@@ -137,6 +137,9 @@ public class SchematicPipe
     public SchematicFlow flow = SchematicFlow.EngineRunning;
     /// <summary>Drawn only while this node is left out: the way air reaches an engine with no turbocharger.</summary>
     public string? onlyWithout;
+    /// <summary>For a pipe out to the open air (no <see cref="to"/>), where it goes, drawn by its arrow: "exhaust", "overboard" (Framework
+    /// 0.385.3). Empty: the arrow alone.</summary>
+    [MustTranslate] public string? outLabel;
     /// <summary>
     /// Flows while this holds instead of while the engine runs (Framework 0.382.0), judged in the system of the node it leaves: power in at an
     /// electric vehicle's charging socket while it charges, engine running or not. Its driver must still work. Null: the engine's running.

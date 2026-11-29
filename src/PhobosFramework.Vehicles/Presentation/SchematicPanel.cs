@@ -124,6 +124,9 @@ public sealed class SchematicPanel
                 Color colour = flowing ? MediumColour(Page.pipes[i].medium) : PhobosWidgets.Off;
                 List<(double x, double y)> points = pipePoints[i];
                 for (int p = 1; p < points.Count; p++) Widgets.DrawLine(At(points[p - 1].x, points[p - 1].y), At(points[p].x, points[p].y), colour, PipeWidth);
+                // Framework 0.385.3 (the owner's screenshot of 29 Nov 2026: "lines going to nowhere"): a pipe out to the open air ends in an
+                // arrow, and says where it goes.
+                if (Page.pipes[i].to.NullOrEmpty() && points.Count >= 2) DrawOpenEnd(Page.pipes[i], At(points[^2].x, points[^2].y), At(points[^1].x, points[^1].y), colour);
                 if (!marks || !flowing) continue;
                 foreach (double d in SchematicRule.MarkDistances(pipeLengths[i], MarkSpacing, phase))
                 {
@@ -340,9 +343,13 @@ public sealed class SchematicPanel
             {
                 // Framework 0.378.0: a narrow tile of a cutaway (the turboshaft's) needs most of its width for its name.
                 float wide = Mathf.Max(rect.width / 3f, Mathf.Min(rect.width - 8f, 120f));
-                Widgets.Label(new Rect(rect.x + 4f, rect.y + 2f, wide, 18f), node.label.CapitalizeFirst());
+                // Framework 0.385.3 (the owner's screenshot of 29 Nov 2026): on a dark backing, so a name reads over a bright picture.
+                string name = node.label.CapitalizeFirst();
+                Widgets.DrawBoxSolid(new Rect(rect.x + 2f, rect.y + 2f, Mathf.Min(wide, Text.CalcSize(name).x + 4f), 16f), LabelBacking);
+                Widgets.Label(new Rect(rect.x + 4f, rect.y + 2f, wide, 18f), name);
                 if (figures && !view.Figure.NullOrEmpty())
                 {
+                    Widgets.DrawBoxSolid(new Rect(rect.x + 2f, rect.y + 17f, Mathf.Min(wide, Text.CalcSize(view.Figure).x + 4f), 15f), LabelBacking);
                     GUI.color = new Color(0.75f, 0.78f, 0.8f);
                     Widgets.Label(new Rect(rect.x + 4f, rect.y + 16f, wide, 18f), view.Figure);
                     GUI.color = Color.white;
@@ -363,6 +370,36 @@ public sealed class SchematicPanel
             }
         }
     }
+
+    /// <summary>
+    /// The open end of a pipe that leaves the page (Framework 0.385.3): an arrowhead along its last run, and its <c>outLabel</c> just past it,
+    /// so an exhaust or an overboard reads as going out, not as a line to nowhere.
+    /// </summary>
+    static void DrawOpenEnd(SchematicPipe pipe, Vector2 from, Vector2 end, Color colour)
+    {
+        Vector2 along = end - from;
+        if (along.sqrMagnitude < 0.01f) return;
+        along.Normalize();
+        var side = new Vector2(-along.y, along.x);
+        Widgets.DrawLine(end, end - along * ArrowLength + side * ArrowLength * 0.6f, colour, PipeWidth);
+        Widgets.DrawLine(end, end - along * ArrowLength - side * ArrowLength * 0.6f, colour, PipeWidth);
+        if (pipe.outLabel.NullOrEmpty()) return;
+        using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleCenter))
+        {
+            Vector2 size = Text.CalcSize(pipe.outLabel) + new Vector2(6f, 0f);
+            // Past the end, in the way it runs: above an upward pipe, beside a sideways one.
+            Vector2 centre = end + new Vector2(along.x * (size.x / 2f + 4f), along.y * (size.y / 2f + 4f));
+            var label = new Rect(centre.x - size.x / 2f, centre.y - size.y / 2f, size.x, size.y);
+            Widgets.DrawBoxSolid(label, LabelBacking);
+            GUI.color = OutLabelColour;
+            Widgets.Label(label, pipe.outLabel);
+            GUI.color = Color.white;
+        }
+    }
+
+    const float ArrowLength = 7f;
+    static readonly Color LabelBacking = new(0f, 0f, 0f, 0.6f);
+    static readonly Color OutLabelColour = new(0.75f, 0.78f, 0.8f);
 
     static void Border(Rect rect, Color colour)
     {

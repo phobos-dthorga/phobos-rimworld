@@ -228,12 +228,14 @@
         <medium>Exhaust</medium>
         <points><li>(590, 80)</li><li>(610, 80)</li><li>(610, 24)</li></points>
         <from>turbo</from>
+        <outLabel>exhaust</outLabel>
       </li>
       <li>
         <medium>Exhaust</medium>
         <points><li>(480, 86)</li><li>(512, 86)</li></points>
         <from>engine</from>
         <onlyWithout>turbo</onlyWithout>
+        <outLabel>exhaust</outLabel>
       </li>
       <!-- Fuel: from the tank through its pump to the injectors. -->
       <li>
@@ -255,6 +257,19 @@
         <points><li>(520, 306)</li><li>(510, 306)</li><li>(510, 196)</li><li>(480, 196)</li></points>
         <from>fuelPump</from>
         <to>engine</to>
+      </li>
+      <!-- Framework 0.385.3 (the owner's screenshot of 29 Nov 2026): the engine turns the belt, the belt the alternator. -->
+      <li>
+        <medium>Drive</medium>
+        <points><li>(220, 181)</li><li>(168, 181)</li></points>
+        <from>engine</from>
+        <to>belt</to>
+      </li>
+      <li>
+        <medium>Drive</medium>
+        <points><li>(148, 172)</li><li>(148, 148)</li></points>
+        <from>belt</from>
+        <to>alternator</to>
       </li>
       <!-- Power: the belt turns the alternator, which charges the battery; the battery's lead to the starter carries only a start. -->
       <li>
@@ -351,6 +366,7 @@
         <points><li>(40, 200)</li><li>(20, 200)</li><li>(20, 340)</li></points>
         <from>cooler</from>
         <drivenBy>waterPump</drivenBy>
+        <outLabel>overboard</outLabel>
       </li>
       <!-- The drive: the engine turns the gearbox, the gearbox the propeller. -->
       <li>
@@ -516,11 +532,13 @@
         <from>intake</from>
         <to>compressor</to>
       </li>
-      <!-- Exhaust: out of the turbine and away. -->
+      <!-- Framework 0.385.3 (the owner's screenshot of 29 Nov 2026): the engine turns the generator through its accessory drive. The exhaust is
+           each child page's: up from a turboshaft, out of the back of a jet. -->
       <li>
-        <medium>Exhaust</medium>
-        <points><li>(520, 110)</li><li>(520, 40)</li></points>
-        <from>turbine</from>
+        <medium>Drive</medium>
+        <points><li>(335, 110)</li><li>(335, 66)</li></points>
+        <from>compressor</from>
+        <to>generator</to>
       </li>
       <!-- Fuel: from the tanks through the filter and this engine's pump to its burners. -->
       <li>
@@ -643,6 +661,15 @@
         <outline>Phobos/VehicleSystems/Schematic/Gas/Turb/Outline</outline>
       </li>
     </nodes>
+    <pipes>
+      <!-- Exhaust: up out of the turbine. -->
+      <li>
+        <medium>Exhaust</medium>
+        <points><li>(520, 110)</li><li>(520, 40)</li></points>
+        <from>turbine</from>
+        <outLabel>exhaust</outLabel>
+      </li>
+    </pipes>
   </Phobos.VehicleSystems.PhobosVehicleSchematicDef>
 
   <!-- Framework 0.382.0 (docs/development/vehicle-schematic.md; the owner's word of 28 Nov 2026, "Let's finish the schematic then"): jets,
@@ -657,7 +684,7 @@
     <nodes>
       <li>
         <key>compressor</key>
-        <label>fan and compressor</label>
+        <label>compressor</label>
         <rect>(300, 110, 80, 80)</rect>
         <role>Engine</role>
         <perEngine>true</perEngine>
@@ -719,6 +746,15 @@
         <outline>Phobos/VehicleSystems/Schematic/Fan/Turb/Outline</outline>
       </li>
     </nodes>
+    <pipes>
+      <!-- Exhaust: out of the back, behind the turbine. -->
+      <li>
+        <medium>Exhaust</medium>
+        <points><li>(560, 150)</li><li>(690, 150)</li></points>
+        <from>turbine</from>
+        <outLabel>exhaust</outLabel>
+      </li>
+    </pipes>
   </Phobos.VehicleSystems.PhobosVehicleSchematicDef>
 
   <!--
@@ -1046,12 +1082,14 @@
         <points><li>(494, 62)</li><li>(494, 14)</li></points>
         <from>boiler</from>
         <drivenBy>tender</drivenBy>
+        <outLabel>chimney</outLabel>
       </li>
       <!-- Power to the lamps and the cab. -->
       <li>
         <medium>Electric</medium>
-        <points><li>(650, 62)</li><li>(706, 62)</li></points>
+        <points><li>(650, 62)</li><li>(690, 62)</li></points>
         <from>turboGenerator</from>
+        <outLabel>lamps</outLabel>
       </li>
       <!-- The brakes at the wheels: what joins what. -->
       <li>
@@ -1274,6 +1312,7 @@
         <points><li>(500, 22)</li><li>(500, 4)</li></points>
         <from>recuperator</from>
         <drivenBy>turbine</drivenBy>
+        <outLabel>exhaust</outLabel>
       </li>
       <!-- The drive: the turbine turns the gearbox, the gearbox the tracks. -->
       <li>
@@ -1315,6 +1354,13 @@
         <points><li>(264, 232)</li><li>(264, 205)</li><li>(484, 205)</li><li>(484, 190)</li></points>
         <from>oilPump</from>
         <to>turbine</to>
+      </li>
+      <!-- Framework 0.385.3: the engine turns the generator. -->
+      <li>
+        <medium>Drive</medium>
+        <points><li>(310, 110)</li><li>(310, 82)</li><li>(270, 82)</li><li>(270, 58)</li></points>
+        <from>compressor</from>
+        <to>alternator</to>
       </li>
       <!-- Power: the generator charges the batteries; the batteries' lead to the starter carries only a start. -->
       <li>

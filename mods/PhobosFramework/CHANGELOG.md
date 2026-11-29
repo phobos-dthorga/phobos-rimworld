@@ -22,6 +22,23 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.385.3] - 2026-11-29 - Draft
+
+The systems schematic's open pipes say where they go
+
+### Fixed
+
+- **The systems schematic's pipes no longer run to nowhere** (the owner's screenshot of the A-10, 29 November 2026): a pipe out to
+  the open air ends in an arrow with its name beside it (exhaust, overboard, chimney, lamps); a jet's exhaust now leaves out of the
+  back, a helicopter's out of the top; and a turning shaft joins each generator and alternator to what turns it (an aircraft's
+  engine, a tank's turbine, a truck's belt). The engine's names on the cutaway sit on a dark backing, so they read over the picture,
+  and a jet's first tile is called the compressor. Not yet tested in game: row 828.
+- For modders: a schematic pipe out to the open air can name where it goes (outLabel).
+
+### Save compatibility
+
+- Safe for saves: nothing new is saved.
+
 ## [0.385.2] - 2026-11-29 - Draft
 
 The landing lights and crew fire suppression icons
