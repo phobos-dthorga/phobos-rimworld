@@ -1,0 +1,51 @@
+{
+  "file": "house-crest-dragonself-passant-paid-2.png",
+  "sha256": "40232668ed4ff2808a452c1751948f4ff739ee6774c7c7564238dcee98b863c2",
+  "date": "2026-11-28T20:11:00",
+  "prompt": "FLAT FRONT VIEW of a heraldic emblem, drawn straight on, with no perspective, tilt or 3D.\n\nImage 1 is the owner's favourite earlier try: keep its colours, fluffy coat and shield only. The pose is NEW.\n\nCreate a house crest of a red, fluffy dragon with a thick soft coat, golden-orange membrane wings, a purple crest and mane streaked with yellow and green running down its neck, swept-back cream horns, amber eyes, and a long tail fading from green to teal to a blue fin-like tip, passant: walking on ALL FOUR legs in side view, one forepaw raised, head up, wings half spread above its back (six limbs: four legs and two wings), on a dark charcoal heater shield with a gold border. A clear, noble face with one visible amber eye.\n\nStyle: a clean modern heraldic emblem: bold flat shapes, a thick dark outline, two or three tones per colour, crisp edges, readable when shrunk to 64 pixels. Not a photograph, not a 3D render, not pixel art, not a sketch.\n\nThe shield fills about 80 percent of a square canvas, centred, on a plain flat dark charcoal background. No text, letters, numbers, banner, motto, crown, logos or watermark.",
+  "seed": 2,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-previews/requests/house-crest-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1292,
+    "input_tokens_details": {
+      "image_tokens": 1024,
+      "text_tokens": 268
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 3048
+  },
+  "cost_usd": 0.0622,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 32.3,
+  "references": [
+    {
+      "image": "assets/phobos-previews/generated/house-crest-dragonself-zimage/house-crest-dragonself-zimage-315.png",
+      "sha256": "7fd8f5d4ff6cf4d3d783af29219c5749aa4cd76ee1b3cc3d0c63ff62eae4446b",
+      "role": "the owner's favourite of our earlier tries: keep its colours, coat and shield only; the pose is new"
+    }
+  ]
+}
