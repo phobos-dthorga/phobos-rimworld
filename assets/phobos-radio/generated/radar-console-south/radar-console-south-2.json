@@ -1,0 +1,51 @@
+{
+  "file": "radar-console-south-2.png",
+  "sha256": "7818a230b7c76e03af90fade3020cbcee3862d1d2d5266f28b0cd7b8b467c3e5",
+  "date": "2026-11-29T19:56:46",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite for a radar operator's console in a hard-scrabble frontier colony: a long steel desk with a row of equipment cabinets along its back. Image 1 is our approved radio building from the same game: match its outline weight, shading, palette and finish only. Do NOT copy its shape.\n\nLandscape canvas, three wide by two deep. The console fills the canvas with a small even margin on a plain pure white background. Seen from above: along the TOP edge, three tall cabinet tops in a row with small vents; in front of them, three dark round radar screens set into a sloping panel, the middle one larger, each screen a plain dark green glass disc; along the BOTTOM edge, the operator's desk surface with a few small switches and a handset, where the operator sits.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys and olive steel with one faded safety-orange accent, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nThe screens are plain and dark: no picture, sweep, blips, text, letters or numbers on them. No people, chairs, animals, logos or lamps. No floor, ground, shadow outside the console, perspective, tilt or visible side faces. Top surfaces only.",
+  "seed": 2,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/radar-pilot-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 604,
+    "input_tokens_details": {
+      "image_tokens": 256,
+      "text_tokens": 348
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 1976
+  },
+  "cost_usd": 0.0449,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 25.4,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/BaseStation.png",
+      "sha256": "abad7ab3723227773d45c89b0faa3eacff7843c3d79ff7011839cc79601af335",
+      "role": "our approved radio base station from the same mod: match its outline weight, shading, palette and finish only; do not copy its shape"
+    }
+  ]
+}

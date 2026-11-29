@@ -1,0 +1,51 @@
+{
+  "file": "radar-longrange-station-2.png",
+  "sha256": "4ca9d8eb0f2c23ddbd20e51a473597231c8891d351e2a187cfef067efc855041",
+  "date": "2026-11-29T23:05:02",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite for a large long-range warning radar station in a hard-scrabble frontier colony: a broad square transmitter hall whose flat roof carries a massive round concrete tower base and turntable in its middle. Image 1 is our approved small radar station from the same game: match its outline weight, shading, palette, ribbed grey roof panels and finish. Draw a much larger, different building.\n\nDraw the station WITHOUT its rotating antenna: the antenna is drawn separately and turns over the turntable. Show the turntable as a large round steel ring and plate in the exact centre of the canvas, left empty.\n\nSquare canvas. The building fills the canvas with a small even margin on a plain pure white background. Seen from above: a wide flat roof of ribbed grey steel panels in a grid; the big round turntable ring at the centre on a concrete base; four large cooling-fan housings in a row along the top edge; two transformer pens with low walls at the bottom left; heavy cable trays running from the corners to the turntable; roof access hatches; reinforced corner footings.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted industrial greys and concrete with one faded safety-orange accent, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo antenna, array, dish, people, vehicles, animals, text, letters, numbers, logos, dials, screens or lamps. No grass, ground, shadow outside the building, perspective, tilt or visible side faces. Top surfaces only.",
+  "seed": 2,
+  "size": [
+    2048,
+    2048
+  ],
+  "request_file": "assets/phobos-radio/requests/radar-family-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 977,
+    "input_tokens_details": {
+      "image_tokens": 576,
+      "text_tokens": 401
+    },
+    "output_tokens": 3568,
+    "output_tokens_details": {
+      "image_tokens": 3568,
+      "text_tokens": 0
+    },
+    "total_tokens": 4545
+  },
+  "cost_usd": 0.1137,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "2048x2048",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    2048,
+    2048
+  ],
+  "seconds": 45.2,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/GapFiller.png",
+      "sha256": "c2135d406a174aa6fedb7699979847a0c9729db19d986f14259a70f34866e3b0",
+      "role": "our approved gap-filler radar station, the owner's pick: match its outline weight, shading, palette, ribbed grey roof panels and finish; draw a much larger, different building"
+    }
+  ]
+}

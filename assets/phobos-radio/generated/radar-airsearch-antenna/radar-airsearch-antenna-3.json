@@ -1,0 +1,51 @@
+{
+  "file": "radar-airsearch-antenna-3.png",
+  "sha256": "383e8366985bb68cc4716dc66eb07a9964410448776bb39a3bd3451c3e7244b4",
+  "date": "2026-11-29T23:32:06",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite for the rotating antenna of an air-search radar, made to spin about its exact centre: a long, gently curved reflector of SOLID pale grey steel panels (no see-through mesh, no holes), in a neat dark frame, with a round dark rotating hub at the EXACT centre of the canvas. A small feed horn sits close in front of the hub on two short struts, inside the curve; nothing sticks out beyond the reflector's ends or far from the centre. Image 1 is our approved radar station from the same game: match its outline weight, shading, palette and finish only. Do NOT draw the station.\n\nSquare canvas, plain pure white background. The antenna is SYMMETRIC left to right and BALANCED about the canvas centre: the reflector lies horizontally across the middle, its length about 90 percent of the canvas width and its depth about 20 percent, its centre on the canvas centre. Clean, new, undamaged metal, evenly coloured.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys, a few small clean bolts and panel seams, no texture noise, no rust, no dents. Not a photograph, not a 3D render, not pixel art.\n\nNo mesh, holes, wood, tower, building, cables, people, text, letters, numbers, logos or lamps. No floor, ground, shadow outside the antenna, perspective or tilt.",
+  "seed": 3,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/radar-airsearch-antenna-fix-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 926,
+    "input_tokens_details": {
+      "image_tokens": 576,
+      "text_tokens": 350
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2682
+  },
+  "cost_usd": 0.059,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 31.3,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/GapFiller.png",
+      "sha256": "c2135d406a174aa6fedb7699979847a0c9729db19d986f14259a70f34866e3b0",
+      "role": "our approved radar station, the owner's pick: match its outline weight, shading, palette and finish only; do not draw the station"
+    }
+  ]
+}
