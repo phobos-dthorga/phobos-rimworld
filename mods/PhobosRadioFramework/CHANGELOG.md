@@ -23,6 +23,28 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.88.0] - 2026-11-30 - Draft
+
+Three more HF bands and fan dipoles (HF station upgrades, slice C)
+
+### Added
+
+- **80 m, 15 m and 10 m** (the owner's card of 30 November 2026, "Now, with dipoles";
+  [HF station upgrades](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-hf-upgrades.md)): the HF station, the manpack, settlements and other factions' doctors work all five
+  bands, by the same VOACAP and LFMF tables, now holding five bands. 80 m is the night band and the region round you; 15 m and 10 m
+  open far by day on a busy sun and stay shut most of a quiet sun's years. Not yet tested in game: row 859.
+- **Seven new dipoles**: 80 m flat (41 cells), inverted V (29) and shortened (14); 15 m and 10 m flat and inverted V. Each takes the
+  telescopic mast or lattice tower.
+- **Fan wires** for the flat dipoles and inverted Vs of 80, 40 and 20 m: more wires from the same feed, so one antenna works every
+  higher band, each half a decibel below a dipole of its own, drawn hanging from the feed. Not yet tested in game: row 860.
+
+### Compatibility and limits
+
+- The HF tables shipped with the mod grow from 3.3 MB to 7.6 MB, read once when HF is first used. An HF link now weighs five bands
+  instead of two, so its HF share costs about two and a half times as much; links are still worked out when asked, not each tick.
+  Not yet measured in play.
+- 80 m's gap at 3.7 to 3.776 MHz in the Australian class licence is not modelled; the band is one stretch.
+
 ## [0.87.0] - 2026-11-30 - Draft
 
 A battery for every station (HF station upgrades, slice B)

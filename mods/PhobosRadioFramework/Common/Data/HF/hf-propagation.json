@@ -1,12 +1,15 @@
 {
- "made": "2026-11-28",
+ "made": "2026-11-30",
  "from": "VOACAP (voacapl c12a98b)",
  "cells": 19380,
  "bands": [
+  "80m",
   "40m",
-  "20m"
+  "20m",
+  "15m",
+  "10m"
  ],
- "bytes": 3304881,
+ "bytes": 7564407,
  "axes": {
   "months": 12,
   "sunspots": [
@@ -58,8 +61,11 @@
   ],
   "hours": 24,
   "kHz": [
+   3600,
    7100,
-   14200
+   14200,
+   21200,
+   28500
   ]
  },
  "how": "isotropic antennas at both ends, 1 kW, man-made noise remote (164); each cell averaged over longitudes [-90, 0, 90, 180] and bearings [0, 90], in the midpoint's local hours"

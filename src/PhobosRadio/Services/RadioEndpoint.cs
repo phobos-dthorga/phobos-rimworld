@@ -29,6 +29,15 @@ public sealed class RadioEndpoint
     /// <summary>Whether its antenna lies flat, as a dipole does (Radio 0.62.0): HF's ground wave on such a link is horizontally polarised,
     /// and dies within a few kilometres. Whips and masts stand upright.</summary>
     public bool Horizontal { get; init; }
+    /// <summary>
+    /// Its antenna's gain on bands where it differs from <see cref="AntennaGainDbi"/> (Radio 0.88.0): a multi-band antenna's own figures, and
+    /// the bands a fan dipole's wires add, each a little below the dipole's own. Null when every band has the one gain.
+    /// </summary>
+    public IReadOnlyDictionary<BandDef, float>? GainByBand { get; init; }
+
+    /// <summary>Its antenna's gain on a band, in dBi.</summary>
+    public float GainOn(BandDef band) => GainByBand != null && GainByBand.TryGetValue(band, out var gain) ? gain : AntennaGainDbi;
+
     /// <summary>How much of the colony's man-made noise this end's noise blanker cuts, in dB (Radio 0.86.0): 0 without one.</summary>
     public float LocalNoiseCutDb { get; }
 
@@ -55,7 +64,7 @@ public sealed class RadioEndpoint
 
     /// <summary>What this end brings to a link on a band.</summary>
     public EndSide Side(BandDef band) =>
-        new(Physics.Decibels.FromWatts(TransmitPowerWatts), AntennaGainDbi, FeedLossDb(band), ReceiveThroughAmplifiersDb);
+        new(Physics.Decibels.FromWatts(TransmitPowerWatts), GainOn(band), FeedLossDb(band), ReceiveThroughAmplifiersDb);
 
     /// <summary>
     /// The power a station sends through the amplifiers in its cable run, read as they are now (powered or not), and what they cost on
@@ -106,9 +115,29 @@ public sealed class RadioEndpoint
         var antennaBands = antenna.Bands;
         foreach (var band in station.Bands) if (antennaBands.Contains(band)) bands.Add(band);
         // The antenna's own figures, or what its fitted upgrades set (Radio 0.4.0).
+        var gain = RadioUpgrades.Figure(antenna.parent, RadioUpgrades.GainDbi, antenna.Props.gainDbi);
         return new RadioEndpoint(station.parent, antenna.parent.Position, station, bands,
             RadioUpgrades.Figure(antenna.parent, RadioUpgrades.HeightMetres, antenna.Props.heightMetres),
-            RadioUpgrades.Figure(antenna.parent, RadioUpgrades.GainDbi, antenna.Props.gainDbi), feedline, antenna.parent.LabelCap,
-            path.Amplifiers) { Horizontal = antenna.Props.horizontal };
+            gain, feedline, antenna.parent.LabelCap,
+            path.Amplifiers) { Horizontal = antenna.Props.horizontal, GainByBand = GainsByBand(antenna, bands, gain) };
+    }
+
+    /// <summary>
+    /// An antenna's gain band by band where it differs from <paramref name="gain"/> (Radio 0.88.0): its own <c>gainByBand</c>, and each band
+    /// its upgrades add (a fan dipole's wires) at the fan's loss below it. Null when none differs, so a single-band antenna allocates nothing.
+    /// </summary>
+    private static Dictionary<BandDef, float>? GainsByBand(CompAntenna antenna, List<BandDef> bands, float gain)
+    {
+        Dictionary<BandDef, float>? byBand = null;
+        var fanLoss = RadioUpgrades.Figure(antenna.parent, RadioUpgrades.FanBandLossDb, 0f);
+        foreach (var band in bands)
+        {
+            float? own = null;
+            foreach (var entry in antenna.Props.gainByBand) if (entry.band == band) own = entry.gainDbi;
+            if (own == null && fanLoss > 0f && !antenna.Props.bands.Contains(band)) own = gain - fanLoss;
+            if (own == null) continue;
+            (byBand ??= new Dictionary<BandDef, float>())[band] = own.Value;
+        }
+        return byBand;
     }
 }

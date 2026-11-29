@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.87.0, built 30 November 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.88.0, built 30 November 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -122,8 +122,8 @@ figures are here.
   ([the guide](../../docs/player-guide/radio.md#convoys-on-the-world-map)).
 - **The Morse key (0.40.0)**: a station upgrade and a vehicle fitting that keep a convoy in touch by Morse three to four times as far as
   voice, with advice at a quarter of the gap ([the guide](../../docs/player-guide/radio.md#morse)).
-- **HF radio (0.62.0)**, after **HF radio**: an HF station (100 W, SSB voice on 40 m and 20 m), three kinds of dipole for each band
-  and a manpack. Between tiles HF goes by the ground wave over each end's ground (ITU-R P.368, by NTIA's LF/MF model), with the
+- **HF radio (0.62.0)**, after **HF radio**: an HF station (100 W, SSB voice; 40 m and 20 m, with 80 m, 15 m and 10 m from 0.88.0),
+  dipoles for each band (three kinds on 80, 40 and 20 m; flat and inverted V on 15 and 10 m; fan wires from 0.88.0) and a manpack. Between tiles HF goes by the ground wave over each end's ground (ITU-R P.368, by NTIA's LF/MF model), with the
   sky's noise by the sun's cycle, season and hour (VOACAP's predictions). **Masts (0.64.0)**: a dipole's Upgrades button raises
   it on a telescopic mast (15 m) or a lattice tower (25 m): higher for far places by the sky, lower for the region round you.
 - **Upgrades** for the desk and the antennas, fitted by builders.

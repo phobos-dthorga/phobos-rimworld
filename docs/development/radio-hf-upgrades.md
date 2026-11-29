@@ -2,7 +2,8 @@
 
 **Status (30 Nov 2026):** slice A built in Radio 0.86.0 (the HF station's upgrades, the manpack's key, the noise blanker, 3 kHz HF
 channels; rows 850 to 852) and slice B in Radio 0.87.0 with Framework 0.389.0 (the station battery, both chemistries, its two settings,
-off-grid solar; rows 854 to 858); none tested in game. Slices C to G are designed, not built. The owner chose every piece by card on 30 Nov 2026 ("I want to make some
+off-grid solar; rows 854 to 858) and slice C in Radio 0.88.0 (80, 15 and 10 m, seven dipoles, fan wires; rows 859 and 860); none
+tested in game. Slices D to G are designed, not built. The owner chose every piece by card on 30 Nov 2026 ("I want to make some
 upgrades for the HF station! If anything beneficial happens to come out for all the other stations too, then more the merrier"); the
 build goes in the slices [below](#build-order-a), each its own commit.
 
@@ -283,6 +284,11 @@ a dipole of its own (authored, for the wires' interaction). Drawn as extra wires
   more lines; an 80 m dipole takes a field. Outside notices: factions reached at hours they were not.
 - **Risk: none. Cost:** an HF link weighs five bands instead of two, about **2.5 times** the HF part of each link; links are worked out
   when asked, as today. **To be measured** before and after (`perf.py`, asking the owner first).
+- **As built (Radio 0.88.0)**: `hf-tables.py pack` and `ground` with `--bands 80m,40m,20m,15m,10m`: VOACAP's table 7,564,407 bytes (the
+  estimate was about 8 MB), LFMF's 13,824 runs with no failures, 34,666 bytes. The fan dipole's added bands come through the bands'
+  `upgradeFigure` (`hf40Band` to `hf10Band`), so they reach the link as any upgrade-given band does; their gain is the dipole's less the
+  fan's 0.5 dB (`fanBandLossDb`), through the antenna's new per-band gain (`gainByBand`, read by `RadioEndpoint.GainOn`), which the
+  vertical will use too. The fan wires are drawn from the feed, each a little lower than the last (`DipoleLayout`, tested).
 
 ## Build order [A]
 

@@ -13,6 +13,11 @@ public class CompProperties_Antenna : CompProperties
     /// <summary>The antenna lies flat, as a dipole (Radio 0.62.0): HF's ground wave from it is horizontally polarised and dies within a few
     /// kilometres; its strength is the sky. Whips and masts stand upright (the default).</summary>
     public bool horizontal;
+    /// <summary>
+    /// A gain of its own on some bands, in dBi (Radio 0.88.0; docs/development/radio-hf-upgrades.md): where an antenna works several bands
+    /// unevenly (a trap vertical, shortened on 80 m). A band not listed takes <see cref="gainDbi"/>.
+    /// </summary>
+    public List<BandGain> gainByBand = new();
 
     public CompProperties_Antenna() => compClass = typeof(CompAntenna);
 
@@ -22,6 +27,13 @@ public class CompProperties_Antenna : CompProperties
         if (bands.Count == 0) yield return $"{parentDef.defName}: CompProperties_Antenna needs at least one band";
         if (heightMetres <= 0) yield return $"{parentDef.defName}: heightMetres must be positive";
     }
+}
+
+/// <summary>An antenna's gain on one band (Radio 0.88.0).</summary>
+public class BandGain
+{
+    public BandDef? band;
+    public float gainDbi;
 }
 
 public class CompAntenna : ThingComp

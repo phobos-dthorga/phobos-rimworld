@@ -13,6 +13,19 @@ public class DipoleLayoutTests
         DipoleLayout.Pieces(shape, length, mast, 1.5, DipoleLayout.Foot, alongZ, Small, Small, Small, Small);
 
     [Fact]
+    public void AFanDipoleHangsAWireEachWayForEachExtraBandFromItsFeed()
+    {
+        // Radio 0.88.0: a 40 m dipole 21 cells long with 20 m, 15 m and 10 m fans (about 10.5, 7 and 5.2 cells).
+        var plain = DipoleLayout.Pieces(DipoleShape.Flat, 21, 4.5, 1.5, DipoleLayout.Foot, false, Small, Small, Small, Small);
+        var fanned = DipoleLayout.Pieces(DipoleShape.Flat, 21, 4.5, 1.5, DipoleLayout.Foot, false, Small, Small, Small, Small,
+            new[] { 10.5, 7.0, 5.2 });
+        Assert.Equal(plain.Count(p => p.Part == "insulator") + 6, fanned.Count(p => p.Part == "insulator"));
+        Assert.True(fanned.Count(p => p.Part == "wire") > plain.Count(p => p.Part == "wire"));
+        // No fan reaches past the dipole's own ends.
+        Assert.All(fanned.Where(p => p.Part == "insulator"), p => Assert.InRange(p.X, -10.5, 10.5));
+    }
+
+    [Fact]
     public void AFlatDipoleHasAMastAtEachEndAndItsFeedInTheMiddle()
     {
         var pieces = Lay(DipoleShape.Flat);

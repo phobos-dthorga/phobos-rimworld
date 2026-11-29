@@ -34,6 +34,11 @@ public static class RadioUpgrades
     /// radio-hf-upgrades.md): the noise sources' share of its floor, never the sky's noise and never jamming.
     /// </summary>
     public const string NoiseBlankerDb = "noiseBlankerDb";
+    /// <summary>
+    /// What each band a fan dipole's extra wires add gives up against a dipole of its own, in dB (Radio 0.88.0; docs/development/
+    /// radio-hf-upgrades.md): the wires' interaction, authored at 0.5 dB.
+    /// </summary>
+    public const string FanBandLossDb = "fanBandLossDb";
 
     /// <summary>Whether this radio can send Morse (Radio 0.86.0): a station with the Morse key upgrade, or a radio with a key of its own
     /// (the manpack). Read when a link by Morse is looked for, never per frame.</summary>

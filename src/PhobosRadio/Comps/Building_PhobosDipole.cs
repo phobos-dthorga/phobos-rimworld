@@ -56,6 +56,26 @@ public class Building_PhobosDipole : Building
 
     public int MastKind => Mathf.Clamp((int)RadioUpgrades.Figure(this, MastKindFigure, 0f), 0, MastPaths.Length - 1);
 
+    /// <summary>
+    /// A fan dipole's extra wires (Radio 0.88.0): one for each band its upgrades add, as long as that band's half wave, scaled from the
+    /// dipole's own (its length times its frequency over theirs), longest first. Null with none.
+    /// </summary>
+    List<double>? FanLengths(int length)
+    {
+        if (this.TryGetComp<CompAntenna>() is not { } antenna || antenna.Props.bands.Count == 0) return null;
+        List<double>? fans = null;
+        float own = antenna.Props.bands[0].centreMHz;
+        foreach (var band in antenna.Bands)
+        {
+            if (antenna.Props.bands.Contains(band) || band.centreMHz <= own) continue;
+            (fans ??= new List<double>()).Add(length * own / band.centreMHz);
+        }
+        if (fans == null) return null;
+        fans.Sort((a, b) => b.CompareTo(a));
+        if (Seen.Wants("radio.fan-dipole", this)) Seen.Note("radio.fan-dipole", this, fans.Count + " fan wires", def.defName);
+        return fans;
+    }
+
     public override void Print(SectionLayer layer)
     {
         var ext = def.GetModExtension<DipoleExtension>() ?? new DipoleExtension();
@@ -69,7 +89,7 @@ public class Building_PhobosDipole : Building
         Material feed = Mat("HfFeed"), coil = Mat("HfCoil"), insulator = Mat("HfInsulator"), peg = Mat("HfPeg");
         double foot = kind == 2 ? DipoleLayout.TowerFoot : DipoleLayout.Foot;
         List<DipolePiece> pieces = DipoleLayout.Pieces(ext.shape, length, mastCells, mastWidth, foot, alongZ, SizeOf(feed, 0.32), SizeOf(coil, 0.42),
-            SizeOf(insulator, 0.26), TallAs(peg, 0.32));
+            SizeOf(insulator, 0.26), TallAs(peg, 0.32), FanLengths(length));
         if (kind > 0 && Seen.Wants("radio.hf-mast", this, MastPaths[kind]))
             Seen.Note("radio.hf-mast", this, def.label + " on " + MastPaths[kind], MastPaths[kind]);
         Vector3 centre = DrawPos;

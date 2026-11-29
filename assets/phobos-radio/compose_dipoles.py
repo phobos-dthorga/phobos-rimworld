@@ -6,7 +6,9 @@ across the canvas) and an east face (the strip up it), drawn at (length + 6, 6) 
 drawn upright as the game draws trees and at the VHF mast's scale (the owner's word of 28 Nov 2026: "several tiles big, quite like how the
 real life versions can become"), have room above the strip at either end. Drawn at twice the size and scaled down, at 128 px a cell.
 
-    python assets/phobos-radio/compose_dipoles.py --mast 1 --parts 2
+    python assets/phobos-radio/compose_dipoles.py --mast 2 --parts 2
+
+(The picks since Radio 0.64.0: the guyed pole is the wire mast's try 2; checked 30 Nov 2026 by drawing the shipped six again exactly.)
 """
 import argparse
 import hashlib
@@ -40,6 +42,14 @@ DIPOLES = [
     ("Dipole20Vee", 7, "vee", 1.0),
     ("Dipole40Short", 6, "short", 0.8),
     ("Dipole20Short", 4, "short", 0.8),
+    # Radio 0.88.0: 80 m, 15 m and 10 m (docs/development/radio-hf-upgrades.md).
+    ("Dipole80Flat", 41, "flat", 1.0),
+    ("Dipole80Vee", 29, "vee", 1.0),
+    ("Dipole80Short", 14, "short", 0.8),
+    ("Dipole15Flat", 7, "flat", 1.0),
+    ("Dipole15Vee", 5, "vee", 1.0),
+    ("Dipole10Flat", 5, "flat", 1.0),
+    ("Dipole10Vee", 4, "vee", 1.0),
 ]
 
 

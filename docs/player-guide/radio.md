@@ -431,12 +431,23 @@ Construction **6 or more**, free and in radio touch.
 
 ## HF radio
 
-**Research HF radio, build an HF station, and run coax to a dipole outside.** HF (40 m and 20 m, single-sideband voice) is the
-long-distance radio: along the ground a tile or two, and **round the world by the sky when a band is open**:
+**Research HF radio, build an HF station, and run coax to a dipole outside.** HF (80 m, 40 m, 20 m, 15 m and 10 m, single-sideband
+voice) is the long-distance radio: along the ground a tile or two, and **round the world by the sky when a band is open**:
 
-- **A dipole for each band, in three kinds**: a **flat dipole** between two masts (the best signal, the longest strip: 21 cells for
-  40 m, 11 for 20 m), an **inverted V** on one mast (14 and 7 cells, about a decibel less), and a **shortened dipole** with loading
-  coils (6 and 4 cells, several decibels less). Turn it as you place it.
+- **A dipole for each band**, turned as you place it:
+
+  | Band | Flat (best signal) | Inverted V (one mast, a decibel less) | Shortened (coils, several decibels less) |
+  | --- | --- | --- | --- |
+  | **80 m**, the night band | 41 cells | 29 cells | 14 cells |
+  | **40 m** | 21 cells | 14 cells | 6 cells |
+  | **20 m**, the day band | 11 cells | 7 cells | 4 cells |
+  | **15 m**, busy sun | 7 cells | 5 cells | none: already short |
+  | **10 m**, busy sun | 5 cells | 4 cells | none: already short |
+
+- **Fan wires** (a flat dipole's or inverted V's Upgrades button, on 80, 40 and 20 m) hang more wires from the same feed, so one
+  antenna works every higher band, each a little weaker than a dipole of its own.
+- **15 m and 10 m follow the sun's cycle**: open far by day for years when the sun is busy, shut most of the quiet years. The HF
+  bands tab shows which.
 - **The manpack radio** is worn like a hand-held: twenty watts and a tall whip.
 - **Along the ground HF reaches a tile or two from an upright whip** (a tile is about 30 km for HF), much further over the sea, and
   little from a flat dipole, whose strength is the sky. A caravan with a manpack near home stays in touch with an HF station that
