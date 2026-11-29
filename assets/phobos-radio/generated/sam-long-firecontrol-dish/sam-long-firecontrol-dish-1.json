@@ -1,0 +1,51 @@
+{
+  "file": "sam-long-firecontrol-dish-1.png",
+  "sha256": "e5929d38a1f2c226bd6baa78e9c8cc3ee16a4d57446e1c036c5ed24b6eeac485",
+  "date": "2026-11-30T02:58:44",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite for the rotating antenna head of a missile guidance radar, made to spin about its exact centre: TWO long, narrow, SOLID pale grey trough-shaped antennas (no see-through mesh, no holes) crossing each other in a plus shape, one lying horizontally and one vertically, on a dark steel frame with a round hub at the EXACT centre of the canvas, and two small round dishes beside the hub. Image 1 is an approved part from the same game: match its outline weight, shading, palette and finish only. Do NOT copy its shape.\n\nSquare canvas, plain pure white background. BALANCED about the canvas centre, about 85 percent of the canvas wide and tall; each trough is about 16 percent wide.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys and olive steel with at most one faded safety-orange accent, rounded corners, a few small clean details, no texture noise, no rust, no dents. Not a photograph, not a 3D render, not pixel art.\n\nNo mesh, holes, trailer, cabin, building, cables, people, text, letters, numbers, logos or lamps. No floor, ground, shadow outside the head, perspective or tilt.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/air-defence-family-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1335,
+    "input_tokens_details": {
+      "image_tokens": 1024,
+      "text_tokens": 311
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 3091
+  },
+  "cost_usd": 0.0624,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 28.6,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/FireControlShortRangeDish.png",
+      "sha256": "a2715e1fe4a232305fb9d3d243c80a5af9b418869cae43435a339eb2d3bbcd3f",
+      "role": "our approved tracking dish, the owner's pick: match its outline weight, shading, palette and finish only"
+    }
+  ]
+}

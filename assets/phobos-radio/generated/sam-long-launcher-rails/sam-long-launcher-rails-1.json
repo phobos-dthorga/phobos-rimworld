@@ -1,0 +1,51 @@
+{
+  "file": "sam-long-launcher-rails-1.png",
+  "sha256": "b99e8dcf799cb98ed308c9dff9bcb4d5b3e3614fef474f3846a162104534818b",
+  "date": "2026-11-30T02:56:35",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite for the rotating launch rail of a large single-rail anti-aircraft missile launcher, made to spin about its exact centre, drawn EMPTY with no missile: ONE long, heavy steel launch beam running straight UP and DOWN the canvas through a round dark turret drum at the EXACT centre of the canvas, with a hydraulic ram either side of the drum and a small blast shield at the bottom end. Image 1 is an approved part from the same game: match its outline weight, shading, palette and finish only. Do NOT copy its shape.\n\nSquare canvas, plain pure white background. SYMMETRIC left to right, centred exactly on the canvas centre; the beam is about 85 percent of the canvas tall and 14 percent wide; the drum about 32 percent wide.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys and olive steel with at most one faded safety-orange accent, rounded corners, a few small clean details, no texture noise, no rust, no dents. Not a photograph, not a 3D render, not pixel art.\n\nNo missiles, rockets, base, chassis, legs, cables, people, text, letters, numbers, logos or lamps. No floor, ground, shadow outside the part, perspective or tilt.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/air-defence-family-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1345,
+    "input_tokens_details": {
+      "image_tokens": 1024,
+      "text_tokens": 321
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 3101
+  },
+  "cost_usd": 0.0625,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 31.5,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/LauncherShortRangeRails.png",
+      "sha256": "48a96c48b52bc8d18a0162eaa353e4c280367d8fdbc0b16774d6147d176c8f22",
+      "role": "our approved launcher rails, the owner's pick: match its outline weight, shading, palette and finish only"
+    }
+  ]
+}
