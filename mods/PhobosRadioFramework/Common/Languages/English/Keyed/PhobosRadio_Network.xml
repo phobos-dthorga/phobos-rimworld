@@ -11,6 +11,9 @@
   <PhobosRadio_SettingOverhearRaiders>Raiders' radios can be overheard</PhobosRadio_SettingOverhearRaiders>
   <PhobosRadio_SettingOverhearRaidersDesc>Raiders from a faction that keeps radios talk on them as they come. When the colony's stations can hear them and someone is on watch, the raid is held back about two hours with a warning: how many and from which side on a good line, only that something is coming on a poor one. Raiders dropping from orbit are left to radar. Off, raids come as the game sends them.</PhobosRadio_SettingOverhearRaidersDesc>
 
+  <PhobosRadio_SettingCallForLoad>Colonists call a loop vehicle for a load</PhobosRadio_SettingCallForLoad>
+  <PhobosRadio_SettingCallForLoadDesc>A colonist with a hand-held in touch, working far from a loop vehicle's drop-off with several loose stacks around them that the vehicle gathers, calls it on the radio. Once done at its stop, the vehicle drives over, lifts what it gathers there, and goes back to its loop. Needs a vehicle running a loop with a loading grab. Off, loops run only between their own stops.</PhobosRadio_SettingCallForLoadDesc>
+
   <!-- RN3, the roll call. -->
   <PhobosRadioRollCall_NoStation>There is no working radio station on this map.</PhobosRadioRollCall_NoStation>
   <PhobosRadioRollCall_NoWatch>No roll call at {COLONY}: nobody was on watch at the radio.</PhobosRadioRollCall_NoWatch>
@@ -29,6 +32,9 @@
   <!-- RN28 and RN29, calls ahead. -->
   <PhobosRadioAhead_Stranger>A stranger</PhobosRadioAhead_Stranger>
   <PhobosRadioAhead_Bulletin>A space weather bulletin on the HF bands</PhobosRadioAhead_Bulletin>
+
+  <!-- RN18, a call for a load (Radio 0.83.0). -->
+  <PhobosRadioLoad_Called>{CALLER} called {VEHICLE} on the radio to pick up a load.</PhobosRadioLoad_Called>
 
   <!-- RN30, overheard raiders. -->
   <PhobosRadioOverheard_Label>Raiders overheard</PhobosRadioOverheard_Label>

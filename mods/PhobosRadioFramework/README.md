@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.82.0, built 29 November 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.83.0, built 29 November 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -179,6 +179,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Colonists go to a call for help | When a colonist alone is downed or bleeding badly and calls for help on their hand-held, whoever hears it sends the nearest colonist who can doctor, who puts their work aside to carry them to a bed or tend them. The one sent may walk into whatever hurt the first. A station's standing orders must allow it too | On |
 | Colonists take cover on a sighting | When a colonist with a hand-held sees raiders or manhunting animals arrive and calls it in, everyone in touch who does not fight (cannot do violence, or carries no weapon) and is outdoors goes indoors for about an hour, or until the threat is gone. A station's standing orders must allow it too | On |
 | A roll call twice a day | At 08:00 and 20:00 the colonist on watch calls your caravans: each that answers gives its position for the Log and its people feel checked in; one with a radio that does not answer is listed as **not heard from** with its last report. Allies in reach check in at the same time; with nobody on watch, an ally due a check-in loses 1 goodwill | On |
+| Colonists call a loop vehicle for a load | A colonist with a hand-held, working far from a loop vehicle's drop-off with several loose stacks around them, calls the vehicle on the radio: it drives over once done at its stop, lifts what it gathers there and goes back to its loop. Needs Vehicle Framework and a loop vehicle with a loading grab | On |
 | Display mode | How much of the working to show: **Plain** (bars and a reason), **Operator** (adds the band and the margin) or **Engineer** (every term). The outcome is the same in each | Plain |
 | Other factions' doctors and mechanics give advice by radio | When none of your colonists can help, a doctor or mechanic at another faction's settlement in radio reach talks your colonist through tending, an operation or a vehicle repair: allies free once a day, a neutral faction for 3 goodwill a call, never below 0 | On |
 | Neighbours ask for help (by radio, or by runner) | About once a fortnight, a friendly neighbour in radio reach asks by letter for your best doctor or mechanic on the radio for an hour. Yes earns 5 goodwill once the hour is done; no costs nothing. A town your radio cannot reach, within 12 tiles, may send a runner instead: say yes and send someone good enough to that town as a caravan within ten days, for 12 goodwill | On |
@@ -191,7 +192,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Show the grey line on the world map | The day and night edge round the globe while your colony is selected; HF often opens along it at dawn and dusk | Off |
 | Show HF skip zones on the world map | A ring round your colony for each HF band, where the sky first brings it back down this hour | Off |
 | Show a solar flare's reach on the world map | During a solar flare, amber rings over the sunlit half of the planet, where HF is blacked out | Off |
-| Radar warns of drop and air raids | When a radar station sees a drop-pod or air raid coming, the raid arrives later, by how far out the radar saw it (about an hour and a half for an air-search radar), and a letter warns of it, unknown at first and identified partway through. Raids that walk in are not held. Off, raids come as usual and the radars still show what they see. **The radar's buildings arrive once their pictures are in** | On |
+| Radar warns of drop and air raids | When a radar station sees a drop-pod or air raid coming, the raid arrives later, by how far out the radar saw it (about an hour and a half for an air-search radar), and a letter warns of it, unknown at first and identified partway through. Raids that walk in are not held. Off, raids come as usual and the radars still show what they see. | On |
 | Our station's callsign | The callsign on every QSL card the colony receives: letters, digits and a stroke (VK3ABC/P), up to ten. Empty works one out from the colony's place on the planet | Empty |
 
 ## More

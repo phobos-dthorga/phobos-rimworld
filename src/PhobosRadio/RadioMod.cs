@@ -132,6 +132,12 @@ public class RadioSettings : ModSettings
     /// </summary>
     public bool overhearRaiders = true;
 
+    /// <summary>
+    /// Whether a colonist on a hand-held with loose stacks around them, far out, calls a loop vehicle to pick up the load (Radio 0.83.0, RN18;
+    /// needs Vehicle Framework and the route kit). Low risk (a loop runs late), so on.
+    /// </summary>
+    public bool callForLoad = true;
+
     public override void ExposeData()
     {
         base.ExposeData();
@@ -162,6 +168,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref rollCall, "rollCall", true);
         Scribe_Values.Look(ref forewarnings, "forewarnings", true);
         Scribe_Values.Look(ref overhearRaiders, "overhearRaiders", true);
+        Scribe_Values.Look(ref callForLoad, "callForLoad", true);
     }
 }
 
@@ -226,6 +233,7 @@ public class RadioMod : SettingsBookMod
         Tick("radio.forewarnings", "PhobosRadio_SettingForewarnings", () => Settings.forewarnings, x => Settings.forewarnings = x, defaults.forewarnings);
         Tick("radio.overhearRaiders", "PhobosRadio_SettingOverhearRaiders", () => Settings.overhearRaiders, x => Settings.overhearRaiders = x,
             defaults.overhearRaiders);
+        Tick("radio.callForLoad", "PhobosRadio_SettingCallForLoad", () => Settings.callForLoad, x => Settings.callForLoad = x, defaults.callForLoad);
     }
 
     void Tick(string id, string key, System.Func<bool> get, System.Action<bool> set, bool byDefault) =>
@@ -299,6 +307,8 @@ public class RadioMod : SettingsBookMod
         // Radio 0.82.0 (RN3): the network's roll call, on until turned off.
         list.Section("PhobosRadio_SectionNetwork".Translate());
         list.Check("PhobosRadio_SettingRollCall".Translate(), ref s.rollCall, Defaults.rollCall, "PhobosRadio_SettingRollCallDesc".Translate());
+        // Radio 0.83.0 (RN18): a call for a loop vehicle to pick up a load, on until turned off.
+        list.Check("PhobosRadio_SettingCallForLoad".Translate(), ref s.callForLoad, Defaults.callForLoad, "PhobosRadio_SettingCallForLoadDesc".Translate());
     }
 
     static void DrawStations(SettingsList list)

@@ -363,7 +363,7 @@ take cover on a sighting**, both on, and the matching standing orders on a stati
   off the shelf into their pack, as they fetch medicine to carry; it works as a worn one and goes with them in a caravan. They keep it
   when home.
 
-## The network: the roll call and calls ahead (from 0.82.0)
+## The network: the roll call, calls ahead, the road channel and loads (from 0.82.0)
 
 **Keep someone on Radio watch** and the radio tells you where everyone is and what is coming. Each piece has its own setting, all on.
 
@@ -381,6 +381,13 @@ take cover on a sighting**, both on, and the matching standing orders on a stati
   they come. With someone on watch and a station that hears them a few tiles out, the raid is **held about two hours** with a letter: on a
   good line how many and from which side, on a poor one only that something is coming. **Your own jammer deafens you too.** Raiders
   dropping from orbit are left to radar; tribes carry no radios.
+- **The road channel** (from 0.83.0; needs Vehicle Framework): a convoy with a radio hears other travellers within about **3 tiles**, a
+  caravan or town of a faction that keeps radios and is not hostile. When home is out of reach, one heard **warns of an ambush ahead**,
+  as home would, and the ambush choice names who warned.
+- **A call for a load** (from 0.83.0, **Colonists call a loop vehicle for a load**; needs Vehicle Framework): a colonist with a hand-held,
+  at least **60 cells** from a loop vehicle's drop-off with **4 or more loose stacks** around them that the vehicle gathers, calls the
+  nearest loop vehicle with a **loading grab**. Once done at its stop it drives over, lifts what it gathers there, and goes back to its
+  loop; its inspect line says who called it. At most once a day each colonist.
 
 ## School of the Air
 
@@ -468,6 +475,38 @@ jammers do:
   mortar fire. A message says when a call was drowned. **The call goes out at the next alarm once the jamming stops**, so destroy the
   uplink or keep jamming. Your own radios on that map are drowned too.
 - Setting: **Jamming reaches radios**, on by default. Off, jammers blind radar only.
+
+## Radar
+
+**A radar station sees drop pods and aircraft coming long before they land, and holds a drop or air raid back so you have time to
+prepare.** Research **radar** (after local radio), then build a station **under open sky** with power, and a **radar console** beside your
+colony's heart.
+
+| Station | Size | Sees a ten-pod drop | Warning | Power |
+| --- | --- | --- | --- | --- |
+| **Gap-filler radar** | 3 x 3 | about 14 km | about 20 minutes | 600 W |
+| **Air-search radar** | 5 x 5 | about 71 km | about an hour and a half | 2,000 W |
+| **Long-range warning radar** (research long-range radar) | 9 x 9 | to the horizon, about 300 km | up to four hours | 6,000 W |
+
+- **Early warning**: when a radar sees a **drop-pod or air raid** coming, a letter says how many (a range, "7 to 13"), from which side
+  and how long until it lands; a diamond closes on your colony on the world map, and the **Inbound** alert counts down. **Raids that walk
+  in are not held.** Partway through the warning a second letter names who they are.
+- **The scope**: press **Scope** on the console (or **Scope** on a station, to look only). North is up; the sweep turns, rings give the
+  range in kilometres, and each contact is a diamond: **yellow unknown, blue friend, white neutral, red hostile**. **Over the colony** shows
+  aircraft and falling pods over your map.
+- **Radar watch**: give a colonist the **Radar watch** work. They sit at the console only while something is still unknown, and identify
+  it sooner the better their intellectual skill. Without anyone, the radar still warns, just slower to say who.
+- **Upgrades** (the Upgrades button on a station): a **lattice tower** or **tall tower** to see further, an **automatic plot
+  extractor** that identifies as a skilled watch would, and a **radar data link** that shares the radar's picture with another of your
+  colonies your base stations reach by radio, relays and repeaters included.
+- **Siting**: any roof over a station blinds it (an alert says so). A station on a hill, or on a tower, sees further; high ground
+  between it and the raid's way in cuts its warning short.
+- **Weather and jamming**: rain shortens a radar's reach, the small X-band gap-filler most and the long-range radar hardly at all; snow
+  does not. A hostile jammer near a station blinds it to anything beyond how far it can see through the jamming, which is shorter the
+  nearer the jammer; the bigger the radar, the further it sees through.
+- **With other mods**: InterRim Ballistic Missile's enemy missiles and Combat Extended's long-range shells show on the scope and warn you
+  by letter as they head for your lands; Fortified Features Framework's missiles and radars, and a Rimatomics radar dish, are listed too.
+- Setting: **Radar warns of drop and air raids**, on by default. Off, raids come as usual and the radars still show what they see.
 
 ## The logbook and QSL cards
 

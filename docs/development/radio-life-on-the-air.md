@@ -8,7 +8,7 @@ operator decides" (RN4 with RN4b, RN5), is built in Radio Framework 0.73.0
 ([designed and built](#slice-3-acting-on-what-is-heard-radio-framework-0760-28-nov-2026)), not yet tested in game (rows 817 to 820). Slice
 4, "the world answers", is [designed](#slice-4-the-world-answers-radio-framework-0770-and-0800-29-nov-2026): RN32, each settlement's own
 kit, is built in Radio Framework 0.77.0 (row 821); RN24, RN11, RN12, RN13 and RN14 in 0.80.0 (rows 822 to 826), with the first forms of
-[word of mouth](#group-g-word-of-mouth-where-there-is-no-radio) (RN44, RN45; the owner's direction, row 832); the rest of word of mouth (RN45's held warning, RN46 to RN49) in Radio Framework 0.81.0 ([designed and built](#word-of-mouth-the-rest-of-group-g-radio-framework-0810-29-nov-2026), rows 835 to 839). Slice 5, "the network", is [designed](#slice-5-the-network-radio-framework-0820-and-0830-dthorga-framework-03870-29-nov-2026): RN3, RN28, RN29 and RN30 (with the least of EW17) are built in Radio Framework 0.82.0 (rows 840 to 842); RN18 and RN27 are not built yet. None tested in game. Every other
+[word of mouth](#group-g-word-of-mouth-where-there-is-no-radio) (RN44, RN45; the owner's direction, row 832); the rest of word of mouth (RN45's held warning, RN46 to RN49) in Radio Framework 0.81.0 ([designed and built](#word-of-mouth-the-rest-of-group-g-radio-framework-0810-29-nov-2026), rows 835 to 839). Slice 5, "the network", is [designed](#slice-5-the-network-radio-framework-0820-and-0830-dthorga-framework-03870-29-nov-2026): RN3, RN28, RN29 and RN30 (with the least of EW17) are built in Radio Framework 0.82.0 (rows 840 to 842), RN18 and RN27 in Radio Framework 0.83.0 with D'thorga Framework 0.387.0 (rows 843 and 844). None tested in game. Every other
 row is a proposal with the agent's lean. The owner chose by card which groups go deepest and first, and answered the record's four
 questions the same day (below).
 
@@ -260,7 +260,7 @@ Grades are the agent's proposals until the owner confirms them; defaults follow 
 3. **Acting on what is heard**: RN16, RN17, RN10, RN20. **Built, Radio 0.76.0.**
 4. **The world answers**: RN32 first, then RN24, RN11, RN12, RN13, RN14. **Built: RN32 in Radio 0.77.0, the rest in 0.80.0, with the first forms of word of mouth (RN44, RN45).**
 5. **Word of mouth** (the owner's direction of 29 Nov 2026): RN45's held warning, RN46, RN47, RN48, RN49. **Built, Radio 0.81.0.**
-6. **The network**: RN3, RN18, RN27, RN28, RN29; RN30 with EW17. **Built: RN3, RN28, RN29 and RN30 in Radio 0.82.0.**
+6. **The network**: RN3, RN18, RN27, RN28, RN29; RN30 with EW17. **Built: RN3, RN28, RN29 and RN30 in Radio 0.82.0; RN18 and RN27 in Radio 0.83.0 with Framework 0.387.0.**
 7. **The rest**, as the owner picks; group E and the vanilla changes only on the owner's word.
 
 ## As built (Radio Framework 0.63.0, 28 Nov 2026)
@@ -808,6 +808,21 @@ As designed above; not yet tested in game (rows 840 to 842). Only what the desig
   either. The count is the radar's own (the raid's points over the rules' points a raider, with its blur).
 - **Dev action** (Phobos Radio): *Roll call now (this map)*. Calls ahead and raids are tried with the game's own incident tools.
 - **Icons**: none needed (no new button).
+- **Not yet measured with `perf.py`**: owed with slices 1 to 4, asking first.
+
+### As built (Radio Framework 0.83.0, D'thorga Framework 0.387.0, 29 Nov 2026): RN18, RN27
+
+As designed above; not yet tested in game (rows 843 and 844). Only what the design leaves open is written here.
+
+- **RN27**: the Framework asks `ConvoyRadio.RoadChannel`, kept a tenth of a game hour beside the reach home; the radio's tie-in answers in
+  `ConvoyReachSource.RoadChannel`, the best heard of the caravans and towns in range. It is asked only when home is **not** in reach, so
+  home in reach reads as before. The ambush choice's line names who warned.
+- **RN18**: the truck's side is `CompPhobosRoute.CallUp` (D'thorga Framework): a call-up is taken only by a vehicle running a loop on its
+  map **with a loading grab and a gathering run** [A] (a tanker's pump and a tipper with no grab are left out: there is nothing for them to
+  lift); a caller who leaves the map or dies before it arrives drops it. The caller's side is `RadioLoadCalls` in the radio's vehicles
+  tie-in, a map component looking once a game hour; loose stacks are items, not forbidden, in no storage; the vehicle drives to the
+  caller's own cell [A]. The day each colonist last called is not saved [A].
+- **Not built**: a call by remote control (a vehicle driven from a station, not on a loop), and a lift for a person rather than a load.
 - **Not yet measured with `perf.py`**: owed with slices 1 to 4, asking first.
 
 ### The four questions, for the slice

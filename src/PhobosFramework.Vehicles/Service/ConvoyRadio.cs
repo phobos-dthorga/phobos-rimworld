@@ -22,6 +22,12 @@ public interface IConvoyReachSource
 
     /// <summary>A line for the radio's logbook (Framework 0.348.0: the medevac's calls); nothing without the Radio Framework.</summary>
     void Log(string text) { }
+
+    /// <summary>
+    /// Who the convoy hears on the common road channel (Framework 0.387.0, with Radio 0.83.0: life on the air RN27): another faction's
+    /// travellers or a town near it, or null. Nothing without the Radio Framework.
+    /// </summary>
+    string? RoadChannel(Caravan convoy) => null;
 }
 
 /// <summary>
@@ -70,6 +76,24 @@ public static class ConvoyRadio
     public static void Forget(Caravan convoy) => cache.Remove(convoy);
 
     public static bool InTouch(Caravan convoy) => Of(convoy) is { InTouch: true };
+
+    static readonly Dictionary<Caravan, (int tick, string? who)> roadCache = new();
+
+    /// <summary>
+    /// Who the convoy hears on the road channel (Framework 0.387.0; the radio's RN27): other travellers or a town near it, as the Radio
+    /// Framework's tie-in finds them through its one link budget; null without it, or with nobody heard. Kept a tenth of a game hour, as the
+    /// reach home is.
+    /// </summary>
+    public static string? RoadChannel(Caravan convoy)
+    {
+        if (source == null || convoy.Faction != Faction.OfPlayer) return null;
+        int now = Find.TickManager.TicksGame;
+        if (roadCache.TryGetValue(convoy, out var held) && now - held.tick < RoadWork.Interval) return held.who;
+        if (roadCache.Count > 64) roadCache.Clear();
+        string? who = source.RoadChannel(convoy);
+        roadCache[convoy] = (now, who);
+        return who;
+    }
 
     /// <summary>Writes a line in the radio's logbook, when the Radio Framework keeps one (Framework 0.348.0).</summary>
     public static void Log(string text) => source?.Log(text);

@@ -84,6 +84,12 @@
   <!-- The route level: inspect text. -->
   <PhobosRoute_InspectFollowing>Following {AHEAD}, in {LEADER}'s convoy.</PhobosRoute_InspectFollowing>
   <PhobosRoute_InspectLooping>Running its loop: driving to the {TO}.</PhobosRoute_InspectLooping>
+  <!-- Framework 0.387.0: a call-up, one extra pick-up at a caller's place (the radio's RN18). -->
+  <PhobosRoute_InspectCalledUp>Called up by {CALLER}: driving there to pick up a load, then back to its loop.</PhobosRoute_InspectCalledUp>
+  <PhobosRoute_InspectAtCallUp>Picking up {CALLER}'s load, then back to its loop.</PhobosRoute_InspectAtCallUp>
+  <PhobosRoute_CalledUp>{CALLER} called {VEHICLE} on the radio for a load. It goes once it is done at this stop.</PhobosRoute_CalledUp>
+  <PhobosRoute_CallUpDone>{VEHICLE} goes back to its loop.</PhobosRoute_CallUpDone>
+  <PhobosRoute_CallUpRefused>{VEHICLE} cannot take a call-up now: it must be running a loop on this map, with a grab to lift a load, and no other call-up.</PhobosRoute_CallUpRefused>
   <PhobosRoute_InspectChargingAtStop>Running its loop: waiting at the {STOP} for {TIME}, its engine running to charge a low battery.</PhobosRoute_InspectChargingAtStop>
   <!-- Framework 0.299.0: a loop's own work at its stops. -->
   <PhobosRoute_InspectBackingUp>Running its loop: backing up to tip at the drop-off.</PhobosRoute_InspectBackingUp>

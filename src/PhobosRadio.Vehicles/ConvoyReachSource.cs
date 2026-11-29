@@ -95,6 +95,43 @@ public sealed class ConvoyReachSource : IConvoyReachSource
         return ends;
     }
 
+    /// <summary>
+    /// The road channel (Radio 0.83.0; docs/development/radio-life-on-the-air.md, RN27): another faction's caravan or town within the rules'
+    /// tiles of the convoy, not hostile, whose faction carries radios (RN32), heard from the convoy's own radio through the one link budget;
+    /// the best heard, or null. A caravan's set is the rules' field set, a town's its kit. Asked by D'thorga Framework only when an ambush asks,
+    /// at most once a tenth of a game hour for each convoy.
+    /// </summary>
+    public string? RoadChannel(Caravan convoy)
+    {
+        RadioRulesDef rules = RadioRulesDef.Current;
+        if (ConvoyEnd(convoy, ConvoyRadio.Mast(convoy)) is not { } start) return null;
+        RadioEndpoint? field = rules.fieldSet != null ? SettlementRadios.EndFor(rules.fieldSet) : null;
+        string? best = null;
+        LinkOutcome bestOutcome = LinkOutcome.NoContact;
+        void Hear(RelayNode end, string who)
+        {
+            if (LinkBudgetService.EvaluateWorld(start, end, rules) is not { } link || !NetworkRule.Heard(link.Outcome) || link.Outcome <= bestOutcome) return;
+            bestOutcome = link.Outcome;
+            best = who;
+        }
+        bool Near(PlanetTile tile) => tile.Layer == convoy.Tile.Layer && Find.WorldGrid.ApproxDistanceInTiles(convoy.Tile, tile) <= rules.roadChannelTiles;
+        bool Talks(Faction? faction) => faction is { IsPlayer: false } && !faction.HostileTo(Faction.OfPlayer) && SettlementRadios.HasRadio(faction);
+        if (field != null)
+        {
+            foreach (Caravan other in Find.WorldObjects.Caravans)
+            {
+                if (other == convoy || !Talks(other.Faction) || !Near(other.Tile)) continue;
+                Hear(new RelayNode(field, other.Tile, other.LabelCap, other, SiteMetres: RelayNode.SiteOf(other.Tile)), other.LabelCap);
+            }
+        }
+        foreach (Settlement town in Find.WorldObjects.Settlements)
+        {
+            if (!Talks(town.Faction) || !Near(town.Tile) || SettlementRadios.EndOf(town) is not { } end) continue;
+            Hear(end, town.LabelCap);
+        }
+        return best;
+    }
+
     public ConvoyReach? Reach(Caravan convoy, float mastMetres)
     {
         if (ConvoyEnd(convoy, mastMetres) is not { } start) return null;

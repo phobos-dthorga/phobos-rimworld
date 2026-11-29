@@ -22,6 +22,26 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.387.0] - 2026-11-29 - Draft
+
+A loop vehicle called up for a load, and the road channel's warning
+
+### Added
+
+- **A loop vehicle can be called up for a load** (with the Radio Framework's life on the air, RN18): a vehicle running a loop with a
+  loading grab takes a call-up, one extra pick-up stop at a caller's place. Once done at the stop it is at, it drives there, lifts what
+  its Gather what takes, and goes back to its loop where it left off. Its inspect line says who called it. Saved with the loop. Not yet
+  tested in game.
+- **Other travellers warn a convoy of an ambush** (with the Radio Framework's road channel, RN27): when home is not in radio reach,
+  another faction's caravan or town heard on the road channel counts as a warning for the ambush choice, which names them. Without the
+  Radio Framework nothing changes.
+- **For modders**: the convoy reach seam (IConvoyReachSource) gains RoadChannel, with a default answer of none, so an existing source
+  still builds.
+
+### Save compatibility
+
+- Safe in a save in play: a call-up is saved with its vehicle's loop; older saves have none.
+
 ## [0.386.2] - 2026-11-29 - Draft
 
 The tent beds have their own picture

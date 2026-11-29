@@ -194,6 +194,13 @@ public sealed class CompPhobosRoute : VehicleComp
     /// <summary>Compartments whose pump stood idle since the load last fell, and whether the player has been told; never saved.</summary>
     int pumpIdleTries;
     bool pumpIdleTold;
+    /// <summary>
+    /// A call-up (Framework 0.387.0, with the radio's RN18): one extra pick-up stop at a caller's place, taken after the stop it is at and
+    /// worked as a pick-up, then back to the loop where it left off. Saved; invalid when none. <see cref="callUpStop"/>: it is there now.
+    /// </summary>
+    IntVec3 callUpCell = IntVec3.Invalid;
+    Pawn? callUpBy;
+    bool callUpStop;
 
     IVehicleUnloadWorker? Unloader => Vehicle.AllComps.OfType<IVehicleUnloadWorker>().FirstOrDefault();
     IVehicleGatherWorker? Grab => Vehicle.AllComps.OfType<IVehicleGatherWorker>().FirstOrDefault();
@@ -278,6 +285,82 @@ public sealed class CompPhobosRoute : VehicleComp
         if (leg >= at) leg++;
     }
 
+    // ---- A call-up (Framework 0.387.0; the radio's RN18, docs/development/radio-life-on-the-air.md) ----
+
+    /// <summary>Whether it runs a loop on this map now, with a grab to lift a load where it is called: one that can take a call-up.</summary>
+    public bool TakesCallUps => mode == RouteMode.Loop && OnLoopMap && !callUpCell.IsValid && Grab is { CanGatherAtAll: true }
+        && Vehicle.GetComp<CompPhobosGatherRun>() != null;
+
+    /// <summary>Whether its grab would lift this thing on the loop, by its "Gather what".</summary>
+    public bool Gathers(Thing thing) => Vehicle.GetComp<CompPhobosGatherRun>() is { } run && run.WantedOnLoop(thing);
+
+    /// <summary>The loop's drop-off: the first stop after the pick-up, or invalid with no loop.</summary>
+    public IntVec3 DropOff
+    {
+        get
+        {
+            for (var i = 1; i < points.Count && i < stops.Count; i++) if (stops[i]) return points[i];
+            return IntVec3.Invalid;
+        }
+    }
+
+    /// <summary>The colonist it is going to now, called up, or null.</summary>
+    public Pawn? CalledBy => callUpCell.IsValid ? callUpBy : null;
+
+    /// <summary>Takes a call-up: once the stop it is at is done, it drives to the caller's place, lifts what it gathers there, and goes back
+    /// to its loop. Null when taken, or why not.</summary>
+    public string? CallUp(IntVec3 cell, Pawn caller)
+    {
+        if (!TakesCallUps) return "PhobosRoute_CallUpRefused".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
+        callUpCell = cell;
+        callUpBy = caller;
+        callUpStop = false;
+        Messages.Message("PhobosRoute_CalledUp".Translate(Vehicle.LabelShort.Named("VEHICLE"), caller.LabelShort.Named("CALLER")), Vehicle,
+            MessageTypeDefOf.SilentInput, false);
+        if (Seen.Wants("vehicles.route-call-up", Vehicle, "called")) Seen.Note("vehicles.route-call-up", Vehicle, caller.LabelShort, "called");
+        return null;
+    }
+
+    void ClearCallUp()
+    {
+        callUpCell = IntVec3.Invalid;
+        callUpBy = null;
+        callUpStop = false;
+    }
+
+    /// <summary>One look while called up: drive there, then work it as a pick-up, then back to the loop.</summary>
+    void LookCallUp()
+    {
+        var now = Find.TickManager.TicksGame;
+        if (!callUpStop)
+        {
+            if (!RouteRule.Reached(Vehicle.Position.DistanceTo(callUpCell), Rules.loopArriveCells))
+            {
+                DriveToward(callUpCell);
+                return;
+            }
+            callUpStop = true;
+            dwellUntil = now + Rules.loopDwellTicks;
+            orderCell = IntVec3.Invalid;
+            if (Seen.Wants("vehicles.route-call-up", Vehicle, "arrived")) Seen.Note("vehicles.route-call-up", Vehicle, Vehicle.LabelShort, "arrived");
+        }
+        StopWorkStep(callUpCell, dropOff: false);
+        if (!RouteRule.LeavesStop(stopWork == LoopStopWork.Done && workedItself, false, emptied, loadedAny, now >= dwellUntil))
+        {
+            if (stopWork is LoopStopWork.None or LoopStopWork.Done) EngineAtStop();
+            return;
+        }
+        var lifted = loadedAny;
+        EndStopWork();
+        dwellUntil = -1;
+        charging = false;
+        orderCell = IntVec3.Invalid;
+        Messages.Message("PhobosRoute_CallUpDone".Translate(Vehicle.LabelShort.Named("VEHICLE")), Vehicle, MessageTypeDefOf.SilentInput, false);
+        if (Seen.Wants("vehicles.route-call-up", Vehicle, "back"))
+            Seen.Note("vehicles.route-call-up", Vehicle, Vehicle.LabelShort + (lifted ? ", lifted a load" : ", nothing lifted"), "back");
+        ClearCallUp();
+    }
+
     /// <summary>Stops following or the loop, and hands the vehicle back. Its own followers close up behind the one ahead of it.</summary>
     public void Stop(bool quietly = false)
     {
@@ -293,6 +376,7 @@ public sealed class CompPhobosRoute : VehicleComp
         ahead = leader = null;
         points.Clear();
         stops.Clear();
+        ClearCallUp();
         orderCell = IntVec3.Invalid;
         dwellUntil = -1;
         loopMapId = -1;
@@ -367,6 +451,13 @@ public sealed class CompPhobosRoute : VehicleComp
     void LookLooping()
     {
         if (points.Count < 2) return;
+        // Framework 0.387.0 (the radio's RN18): a call-up is taken once the stop it is at is done; a caller gone drops it.
+        if (callUpCell.IsValid && (callUpBy is not { Spawned: true } || callUpBy.Map != Vehicle.Map || callUpBy.Dead) && !callUpStop) ClearCallUp();
+        if (callUpCell.IsValid && (callUpStop || stopWork == LoopStopWork.None && dwellUntil < 0))
+        {
+            LookCallUp();
+            return;
+        }
         leg = Mathf.Clamp(leg, 0, points.Count - 1);
         var point = points[leg];
         // Working at a stop, it stays with the work even where backing up took it beyond the arrival distance (Framework 0.299.0).
@@ -871,11 +962,15 @@ public sealed class CompPhobosRoute : VehicleComp
         {
             return "PhobosRoute_InspectFollowing".Translate((ahead?.LabelShort ?? "?").Named("AHEAD"), (leader?.LabelShort ?? "?").Named("LEADER"));
         }
+        // Framework 0.387.0: on its way to a call-up.
+        if (callUpCell.IsValid && !callUpStop && callUpBy != null)
+            return "PhobosRoute_InspectCalledUp".Translate(callUpBy.LabelShort.Named("CALLER"));
         // Framework 0.299.0: its own work at a stop, said.
         if (stopWork == LoopStopWork.BackingUp) return "PhobosRoute_InspectBackingUp".Translate();
         if (stopWork == LoopStopWork.Unloading) return "PhobosRoute_InspectTipping".Translate();
         if (stopWork == LoopStopWork.Gathering) return "PhobosRoute_InspectLifting".Translate();
         if (stopWork == LoopStopWork.Pumping) return pumpLoading ? "PhobosRoute_InspectFilling".Translate() : "PhobosRoute_InspectPumping".Translate();
+        if (callUpStop && callUpBy != null) return "PhobosRoute_InspectAtCallUp".Translate(callUpBy.LabelShort.Named("CALLER"));
         if (dwellUntil >= 0)
         {
             var left = Mathf.Max(0, dwellUntil - Find.TickManager.TicksGame);
@@ -935,6 +1030,9 @@ public sealed class CompPhobosRoute : VehicleComp
         Scribe_Values.Look(ref backUpFacing, "PhobosRoute_BackUpFacing", -1);
         Scribe_Values.Look(ref pumped, "PhobosRoute_Pumped");
         Scribe_Values.Look(ref pumpLoading, "PhobosRoute_PumpLoading");
+        Scribe_Values.Look(ref callUpCell, "PhobosRoute_CallUpCell", IntVec3.Invalid);
+        Scribe_References.Look(ref callUpBy, "PhobosRoute_CallUpBy");
+        Scribe_Values.Look(ref callUpStop, "PhobosRoute_CallUpStop");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             points ??= new List<IntVec3>();

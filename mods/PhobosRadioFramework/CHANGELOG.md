@@ -23,6 +23,20 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.83.0] - 2026-11-29 - Draft
+
+The road channel and a call for a load
+
+### Added
+
+- **The road channel** (life on the air, slice 5, RN27): a convoy with a radio hears other travellers within 3 tiles, another faction's
+  caravan or town that keeps radios and is not hostile, through the one link budget. When home is out of reach, one heard warns the convoy
+  of an ambush ahead, and the ambush choice names who warned. Needs Vehicle Framework.
+- **A call for a load** (RN18): a colonist with a hand-held in touch, with at least 4 loose stacks around them and 60 cells or more from a
+  loop vehicle's drop-off, calls the nearest loop vehicle with a loading grab. Once done at its stop, it drives over, lifts what it
+  gathers there, and goes back to its loop. At most once a day each colonist. A new setting, on. Needs Vehicle Framework, the route kit and
+  D'thorga Framework 0.387.0. Not yet tested in game.
+
 ## [0.82.0] - 2026-11-29 - Draft
 
 The roll call, the weather net, distress calls and overheard raiders
