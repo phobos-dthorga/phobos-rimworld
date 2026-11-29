@@ -5,7 +5,7 @@
 
 **Why.** The owner asked "What's the analyser bench for?", then "Maybe we can make it a part of the normal game world too?" Today the
 analyser bench (`PhobosVehicles_AnalyserBench`, D'thorga Vehicles) is one part for the Seabed Crawler's advanced laboratory, and nothing
-else. Its picture borrows the laboratory upgrade's icon (the docs pictures audit's G3, being drawn by another session).
+else. It has its own picture since D'thorga Vehicles 0.135.4 (29 Nov 2026, the docs pictures audit's G3, the owner's pick).
 
 ## Read this first
 
@@ -43,7 +43,7 @@ else. Its picture borrows the laboratory upgrade's icon (the docs pictures audit
 | AB4 | **The field laboratory trailer** | The trailer already recorded as [Q10](vehicle-trailers.md) built: a canvas-room laboratory towed behind a truck, set out with a research bench, and with power the analyser bench's link | **Lets** a camp research in the field. **Stops** nothing. **Changes** what a camp brings. **Noticed by** the camp, the research benches | XML and the trailer's own art (paid), on the existing camp and set-out code | None |
 | AB5 | **Traders and loot** | Exotic traders (orbital and caravan) sometimes carry one or two; it turns up in ancient complexes and as a quest reward [A: which lists, read from the game before building] | **Lets** a colony find one before it can make one. **Stops** nothing. **Changes** what is worth buying. **Noticed by** traders, quests | XML patches, as D'thorga Farming adds seed to traders | None |
 | AB6 | **Medicine (later)** | Recorded for a later decision, the owner's card 5: a lab test at the bench that **speeds diagnosis** (a tend bonus for infections and diseases), that **shows a disease's progress precisely**, or that **reveals conditions other mods hide** until symptoms show (D'thorga Medical's planners would then see them at once) | To be answered when chosen | A record of its own, in D'thorga Medical | To be graded |
-| AB7 | **Pictures** | The item's own picture (G3, the other session's), the colony building's (paid, two tries), the trailer's (paid) | | Paid art, one card each, real art before a first test | |
+| AB7 | **Pictures** | The item's own picture (done: G3, Vehicles 0.135.4), the colony building's (paid, two tries), the trailer's (paid) | | Paid art, one card each, real art before a first test | |
 
 **Agent default for the owner to revise: the analyser bench moves to D'thorga Framework's core** as a general part, keeping its defName
 `PhobosVehicles_AnalyserBench` so saves and the Crawler's recipe are unchanged, because the colony building, the vehicle labs and
