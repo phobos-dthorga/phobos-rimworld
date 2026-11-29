@@ -1,0 +1,56 @@
+{
+  "file": "n18p-suppression-crew-1.png",
+  "sha256": "3aeceb938d852b5d579190a85c048317edd74dcb5ebd7caf16718e14123fdf52",
+  "date": "2026-11-28T20:07:23",
+  "prompt": "GAME BUTTON ICON. One small object seen from the side and a little above, centred, as an icon on a command button in a top-down strategy game.\n\nImages 1 and 2 are our approved icons from the same game: match their outline weight, shading, palette and finish only, not their shapes.\n\nCreate an ORIGINAL icon of a vehicle cabin's automatic fire suppression: a padded dark grey vehicle seat seen from the side, a small red fire suppressant bottle fixed upright beside it, and a thin pipe from the bottle up to a nozzle above the seat spraying a white cone of mist down over the seat. The seat must be the main shape, so it cannot be mistaken for the engine's system.\n\nStyle: an icon for the game RimWorld: a very thick near-black outline around every shape, bold simple shapes, flat cel shading with two or three tones per material, a muted palette with one bright accent at most, readable when shrunk to 64 pixels. Not a photograph, not a 3D render, not pixel art.\n\nDraw ONLY the icon, alone on a plain pure white background, filling about three quarters of the canvas. Square canvas. No people, hands, text, letters, numbers, logos or brand marks.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/vehicle-systems/requests/night-18-paid-icons.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 385,
+    "input_tokens_details": {
+      "image_tokens": 128,
+      "text_tokens": 257
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2141
+  },
+  "cost_usd": 0.055,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 28.6,
+  "references": [
+    {
+      "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings/SuppressionEngine.png",
+      "sha256": "8fc3ee98a682fc3b63e746bd0160af20bcdf09a77da261c93de2b36a2b542df0",
+      "role": "our approved icon of the same game (engine fire suppression, the crew system's sibling, picked on 28 Nov 2026): match its outline weight, shading, palette and finish only; do not copy its shape"
+    },
+    {
+      "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings/EcmPod.png",
+      "sha256": "b574ad7e7bb9c59d5551b0236124941b7cce50f5c3d3bc30bbf2bd3bf7881fb7",
+      "role": "our approved icon of the same game (the ECM pod fitting, bought on 25 Nov 2026): match its outline weight, shading, palette and finish only; do not copy its shape"
+    }
+  ]
+}

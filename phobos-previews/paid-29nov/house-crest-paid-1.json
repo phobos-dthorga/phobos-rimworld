@@ -1,0 +1,44 @@
+{
+  "file": "house-crest-paid-1.png",
+  "sha256": "c3ab4d0d29d15e58616bf001ceba293763a461fa52cf17c48e7ad3d744773dcf",
+  "date": "2026-11-28T20:08:26",
+  "prompt": "FLAT FRONT VIEW of a heraldic emblem, drawn straight on, with no perspective, tilt or 3D.\n\nCreate an ORIGINAL house crest: a red dragon rampant (rearing on its hind legs, forelegs raised) with golden-orange wings spread, swept-back cream horns and amber eyes, on a dark charcoal heater shield with a thin gold border.\n\nStyle: a clean modern heraldic emblem: bold flat shapes, a thick dark outline, two or three tones per colour, crisp edges, readable when shrunk to 64 pixels. Not a photograph, not a 3D render, not pixel art, not a sketch.\n\nThe shield fills about 80 percent of a square canvas, centred, on a plain flat dark charcoal background. No text, letters, numbers, banner, motto, crown, logos or watermark.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-previews/requests/house-crest-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/generations",
+  "usage": {
+    "input_tokens": 173,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 173
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 1929
+  },
+  "cost_usd": 0.0535,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 28.5
+}
