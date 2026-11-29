@@ -1,0 +1,13 @@
+{
+  "doc": "D'thorga Framework's Workshop page pictures, drawn by scripts/art/workshop_cards.py (the owner's choice of 30 Nov 2026: pictures first, text behind). Scene sources are the owner's picks of 30 Nov 2026 from the paid tries (assets/phobos-previews/requests/workshop-framework-paid.json); their masters are on the art-masters branch, so a fresh clone draws again after fetching them from there. Screenshots are the owner's own.",
+  "crest": "docs/reference/images/dthorga-crest.png",
+  "folder": "images",
+  "cards": [
+    {"name": "header", "layout": "header", "source": "assets/phobos-previews/generated/workshop-framework-header/workshop-framework-header-2.png",
+     "made": "AI-generated (paid: OpenAI's image model, medium quality), the owner's pick of 30 Nov 2026 (try 2), with the house crest (the owner's pick of 29 Nov 2026).", "title": "Framework", "line": "Vehicle systems, room gases and standby power"},
+    {"name": "gases", "layout": "section", "source": "assets/phobos-previews/generated/workshop-framework-gases/workshop-framework-gases-1.png",
+     "made": "AI-generated (paid: OpenAI's image model, medium quality), the owner's pick of 30 Nov 2026 (try 1).", "headline": "Smoke and carbon monoxide", "line": "Fires fill rooms; only sealed helmets keep it out"},
+    {"name": "power", "layout": "section", "source": "assets/phobos-previews/generated/workshop-framework-power/workshop-framework-power-2.png",
+     "made": "AI-generated (paid: OpenAI's image model, medium quality), the owner's pick of 30 Nov 2026 (try 2).", "headline": "Standby power", "line": "Idle benches draw a tenth; empty rooms go dark"}
+  ]
+}

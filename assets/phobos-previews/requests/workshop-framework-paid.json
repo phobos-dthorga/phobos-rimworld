@@ -1,0 +1,50 @@
+[
+  {
+    "name": "workshop-framework-header",
+    "title": "D'thorga Framework's Workshop page: the header scene",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 1536,
+    "height": 1024,
+    "seeds": [1, 2],
+    "references": [],
+    "art_plan": {
+      "for": "the top of D'thorga Framework's Workshop page (the owner's choice of 30 Nov 2026: pictures first, text behind, paid pictures mixed with what we have)",
+      "how_it_ships": "cropped wide by scripts/art/make_preview.py's card layout, with the house crest and the mod's name laid on by script, never generated; hosted from the public repository",
+      "why": "the owner, 30 Nov 2026: \"We'd have to use paid services for the images, I think, along with a mix of the assets we already have\""
+    },
+    "prompt": "WIDE PAINTED ILLUSTRATION, seen from a low ridge at dusk, for the header of a RimWorld mod's page.\n\nA frontier colony at work as night falls: a big workshop shed with its doors open and a rugged truck inside up on stands under hanging lamps, a helicopter on a pad beside the shed with a mechanic at its open engine cowling, a tall radio mast with a red light, a thin line of smoke from a chimney, and a few colonists in worn work clothes carrying parts and tools. Low hills behind, a dark teal sky with the last amber light on the horizon.\n\nStyle: painterly but clean, muted earth tones with amber lamplight, wide composition with the subject in the middle band, the top quarter and the lower third quieter and darker so words can sit there. Not a photograph, not pixel art.\n\nNo text, no letters, no logos, no watermark."
+  },
+  {
+    "name": "workshop-framework-gases",
+    "title": "D'thorga Framework's Workshop page: room gases and fire",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 1536,
+    "height": 1024,
+    "seeds": [1, 2],
+    "references": [],
+    "art_plan": {
+      "for": "the room gases section of D'thorga Framework's Workshop page",
+      "how_it_ships": "cropped wide as a section card, with its headline laid on by script, never generated",
+      "why": "the owner, 30 Nov 2026, pictures for the Workshop pages from the paid route"
+    },
+    "prompt": "WIDE PAINTED ILLUSTRATION, a frontier colony's stone-walled storeroom just after a fire, seen from the open doorway.\n\nGrey smoke hangs in a layer under the low roof; a charred crate still glows with embers. One colonist in a sealed helmet with an air bottle on their back is opening a vent high on the wall; another, without a mask, holds a cloth over their face and stays back by the door, where cool dusk air and light come in and push the smoke aside.\n\nStyle: painterly but clean, muted earth tones, warm ember light against the cool blue light from the door, wide composition, the lower third darker and uncluttered so words can sit there. Not a photograph, not pixel art.\n\nNo text, no letters, no logos, no watermark."
+  },
+  {
+    "name": "workshop-framework-power",
+    "title": "D'thorga Framework's Workshop page: standby power",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 1536,
+    "height": 1024,
+    "seeds": [1, 2],
+    "references": [],
+    "art_plan": {
+      "for": "the standby power section of D'thorga Framework's Workshop page",
+      "how_it_ships": "cropped wide as a section card, with its headline laid on by script, never generated",
+      "why": "the owner, 30 Nov 2026, pictures for the Workshop pages from the paid route"
+    },
+    "prompt": "WIDE PAINTED ILLUSTRATION, a frontier colony's long workshop at night, seen along its length.\n\nA row of workbenches, a research desk and a television stand mostly dark, each with only a tiny dim standby light; at one bench in the middle a single colonist works under a bright lamp, the only fully lit place. The corridor beyond is dark where nobody is. Cables run along the wall to a bank of batteries with a few green lights.\n\nStyle: painterly but clean, muted earth tones, one warm pool of lamplight in deep blue shadow, wide composition, the lower third darker and uncluttered so words can sit there. Not a photograph, not pixel art.\n\nNo text, no letters, no logos, no watermark."
+  }
+]

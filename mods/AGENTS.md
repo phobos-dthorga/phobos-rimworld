@@ -26,6 +26,13 @@ for word; the root's rules apply here too.
   credentials, subscribe, announce or change an item's visibility; uploads are the owner's press or console. A mod's
   catalogue `hold` stays until the owner lifts it. The uploader writes `About/PublishedFileId.txt` with the item number
   Steam gave: commit it with the catalogue; never invent an item ID.
+- **A Workshop page leads with pictures, and keeps its substance in text** (the owner's choices of 30 Nov 2026: "pictures first,
+  text behind", hosted from this public repository, paid pictures mixed with what we have). Each page has a header card and a card
+  per big feature, each followed by two or three short text bullets; the gotchas, requirements, save safety and Ludeon's disclaimer
+  stay text, and the details link to the player guide. **The pictures are drawn by `python scripts/art/workshop_cards.py
+  workshop/<Mod>/cards.json`**: painted scenes (paid, picked by the owner) and the owner's own screenshots, with every word laid on
+  by script, never generated, so the whole set is drawn again at each release. They live in `workshop/<Mod>/images/` with their
+  records, and the page names them under the catalogue's `imageBase`, which the page check holds to committed files.
 - **Ludeon's EULA** governs every mod: free, with no ads or calls to action of any kind (no donation links
   inside a mod), clearly presented as community-created, and never bundled with the game or its expansions. Every
   mod's description carries the EULA's disclaimer word for word, which `scripts/check-mod-layout.py` enforces:
