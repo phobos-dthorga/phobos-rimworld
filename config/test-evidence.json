@@ -3,6 +3,18 @@
   "doc": "docs/development/in-game-test-pass.md",
   "game": "rimworld",
   "rows": {
+    "874": {"parts": {
+      "the front panel": ["radio.log-tab-panel"],
+      "power through an amplifier": [{"key": "radio.log-tab-power", "expect": {"peakWatts": "> 0"}}]
+    }},
+    "875": {"parts": {
+      "an S-meter below S9": [{"key": "radio.log-tab-smeter", "variant": "below-s9"}],
+      "an S-meter at S9 or over": [{"key": "radio.log-tab-smeter", "variant": "over-s9"}]
+    }},
+    "876": {"parts": {
+      "the log by day": [{"key": "radio.log-tab-view", "variant": "by-day"}],
+      "the logbook's columns": [{"key": "radio.log-tab-view", "variant": "columns"}]
+    }},
     "560": [{"key": "aircraft.aeroplane-roll", "expect": {"cells": ">= 12"}}],
     "562": {"parts": {
       "still bars": [{"key": "vehicles.propellers-drawn", "variant": "still"}],

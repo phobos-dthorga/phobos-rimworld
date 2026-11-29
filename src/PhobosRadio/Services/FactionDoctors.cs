@@ -17,8 +17,20 @@ namespace Phobos.Radio.Services;
 
 /// <summary>A settlement of another faction a carer reaches by radio, and the link's margin.</summary>
 /// <summary>A settlement reached by radio: its margin, and (Radio 0.62.0, for its QSL card) the band and mode of the first hop from our end and
-/// how many relays carried the call; band and mode are null where nobody worked it out.</summary>
-public sealed record FactionDoctorLink(Faction Faction, Settlement Settlement, double MarginDb, BandDef? Band = null, ModeDef? Mode = null, int Relays = 0);
+/// how many relays carried the call; band and mode are null where nobody worked it out.
+/// <para>Radio 0.93.0 (the Log tab's S-meter and power): what our receiver hears on that first hop, in dBm (NaN where nobody worked it out),
+/// what our end sends into it after the amplifiers on its coax, and the radio's own power before them, in watts (0 where unknown).</para></summary>
+public sealed record FactionDoctorLink(Faction Faction, Settlement Settlement, double MarginDb, BandDef? Band = null, ModeDef? Mode = null, int Relays = 0,
+    double ReceivedDbm = double.NaN, float TransmitWatts = 0f, float RigWatts = 0f)
+{
+    /// <summary>A link with what our end of a first hop heard and sent (Radio 0.93.0): <paramref name="first"/>'s A end is ours.</summary>
+    public FactionDoctorLink WithOurEnd(LinkEvaluation? first) => first == null ? this : this with
+    {
+        ReceivedDbm = first.Budget.Reverse.ReceivedDbm,
+        TransmitWatts = first.A.TransmitPowerWatts,
+        RigWatts = first.A.Thing?.TryGetComp<CompRadio>()?.Props.transmitPowerWatts ?? 0f,
+    };
+}
 
 /// <summary>
 /// The doctors of other factions, their terms and who reaches them.
@@ -272,7 +284,8 @@ public static class FactionDoctors
                     LinkEvaluation? first = chain.chain.Path.Count > 1
                         ? LinkBudgetService.EvaluateWorld(chain.nodes[chain.chain.Path[0]], chain.nodes[chain.chain.Path[1]], rules)
                         : null;
-                    return new FactionDoctorLink(faction, settlement, chain.chain.WorstMarginDb, first?.Band, first?.Mode, chain.chain.Relays);
+                    return new FactionDoctorLink(faction, settlement, chain.chain.WorstMarginDb, first?.Band, first?.Mode, chain.chain.Relays)
+                        .WithOurEnd(first);
                 }
             }
         }
@@ -302,7 +315,7 @@ public static class FactionDoctors
             {
                 if (LinkBudgetService.EvaluateWorld(from, end, rules, digital) is not { InTouch: true } link) continue;
                 if (best != null && ally == bestAlly && link.MarginDb <= best.MarginDb) continue;
-                best = new FactionDoctorLink(faction, settlement, link.MarginDb, link.Band, digital, 0);
+                best = new FactionDoctorLink(faction, settlement, link.MarginDb, link.Band, digital, 0).WithOurEnd(link);
                 bestAlly = ally;
             }
         }

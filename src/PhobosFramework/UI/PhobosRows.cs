@@ -1,0 +1,130 @@
+using UnityEngine;
+using Verse;
+
+// Not "Phobos.Framework.UI": a namespace named UI would hide the game's Verse.UI class from every Phobos.Framework.* namespace.
+namespace Phobos.Framework.Interface;
+
+/// <summary>
+/// The pieces a list in a Phobos tab is drawn from (Framework 0.393.0, first for the radio station's Log tab): a section bar with an icon and
+/// a count, an outlined pill and a filled tag for short words, a coloured edge marking a row's kind, a segmented meter, a thin progress bar,
+/// and a framed plaque. Presentation only, on the game's own widgets and fonts; callers pass what to show and handle any click themselves.
+/// </summary>
+public static class PhobosRows
+{
+    public const float SectionHeight = 26f;
+    public const float IconSize = 18f;
+    public const float EdgeWidth = 3f;
+    public const float PillHeight = 16f;
+
+    static readonly Color SectionFill = new(1f, 1f, 1f, 0.05f);
+    static readonly Color SectionRule = new(0.36f, 0.39f, 0.42f);
+    static readonly Color BadgeFill = new(0.23f, 0.26f, 0.30f);
+    static readonly Color TagFill = new(0.18f, 0.21f, 0.24f);
+    static readonly Color TagInk = new(0.81f, 0.84f, 0.86f);
+    static readonly Color BarBack = new(0.17f, 0.19f, 0.21f);
+
+    /// <summary>A section's heading across the width at <paramref name="y"/>: its icon, its label and, at the right, a count in a badge. Returns
+    /// the y below it. Room is left at the right of the bar for <paramref name="rightReserve"/> pixels of the caller's own (a button).</summary>
+    public static float SectionBar(float y, float width, Texture2D? icon, string label, string? count = null, float rightReserve = 0f)
+    {
+        var rect = new Rect(0f, y, width, SectionHeight);
+        Widgets.DrawBoxSolid(rect, SectionFill);
+        Widgets.DrawBoxSolid(new Rect(0f, rect.yMax - 1f, width, 1f), SectionRule);
+        float x = 6f;
+        if (icon != null)
+        {
+            GUI.DrawTexture(new Rect(x, y + (SectionHeight - IconSize) / 2f, IconSize, IconSize), icon, ScaleMode.ScaleToFit);
+            x += IconSize + 6f;
+        }
+        float badge = 0f;
+        if (count != null)
+        {
+            using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleCenter))
+            {
+                badge = Text.CalcSize(count).x + 12f;
+                var box = new Rect(width - badge - 4f, y + (SectionHeight - PillHeight) / 2f, badge, PillHeight);
+                Widgets.DrawBoxSolid(box, BadgeFill);
+                Widgets.Label(box, count);
+            }
+        }
+        using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft))
+        {
+            Widgets.Label(new Rect(x, y, width - x - badge - rightReserve - 10f, SectionHeight), "<b>" + label + "</b>");
+        }
+        return rect.yMax + 4f;
+    }
+
+    /// <summary>An outlined pill of tiny text in a colour at (x, y). Returns its width.</summary>
+    public static float Pill(float x, float y, string text, Color colour)
+    {
+        using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleCenter, colour))
+        {
+            float width = Text.CalcSize(text).x + 10f;
+            var rect = new Rect(x, y, width, PillHeight);
+            GUI.color = colour;
+            Widgets.DrawBox(rect);
+            Widgets.Label(rect, text);
+            return width;
+        }
+    }
+
+    /// <summary>A small filled tag of tiny text at (x, y). Returns its width.</summary>
+    public static float Tag(float x, float y, string text)
+    {
+        using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleCenter, TagInk))
+        {
+            float width = Text.CalcSize(text).x + 8f;
+            var rect = new Rect(x, y, width, PillHeight);
+            Widgets.DrawBoxSolid(rect, TagFill);
+            Widgets.Label(rect, text);
+            return width;
+        }
+    }
+
+    /// <summary>A row's kind as a coloured edge down its left side.</summary>
+    public static void Edge(Rect row, Color colour) => Widgets.DrawBoxSolid(new Rect(row.x, row.y, EdgeWidth, row.height), colour);
+
+    /// <summary>
+    /// A segmented meter, bars rising left to right as a signal meter's do: <paramref name="lit"/> of <paramref name="segments"/> lit, those
+    /// from <paramref name="warnFrom"/> on in the warning colour.
+    /// </summary>
+    public static void SegmentMeter(Rect rect, int lit, int segments, int warnFrom, Color on, Color warn, Color off)
+    {
+        if (segments <= 0) return;
+        float gap = 1f;
+        float barWidth = Mathf.Max(1f, (rect.width - gap * (segments - 1)) / segments);
+        for (int i = 0; i < segments; i++)
+        {
+            float height = rect.height * (0.35f + 0.65f * (i + 1) / segments);
+            var bar = new Rect(rect.x + i * (barWidth + gap), rect.yMax - height, barWidth, height);
+            Widgets.DrawBoxSolid(bar, i >= lit ? off : i >= warnFrom ? warn : on);
+        }
+    }
+
+    /// <summary>A thin progress bar filled to a share.</summary>
+    public static void ThinBar(Rect rect, float share, Color colour)
+    {
+        Widgets.DrawBoxSolid(rect, BarBack);
+        Widgets.DrawBoxSolid(new Rect(rect.x, rect.y, rect.width * Mathf.Clamp01(share), rect.height), colour);
+    }
+
+    /// <summary>A framed plaque, as a certificate hangs: a double frame in <paramref name="frame"/>, an icon and a label in <paramref name="ink"/>.</summary>
+    public static void Plaque(Rect rect, Texture2D? icon, string label, Color frame, Color fill, Color ink)
+    {
+        Widgets.DrawBoxSolid(rect, fill);
+        GUI.color = frame;
+        Widgets.DrawBox(rect, 2);
+        Widgets.DrawBox(rect.ContractedBy(4f));
+        GUI.color = Color.white;
+        float x = rect.x + 8f;
+        if (icon != null)
+        {
+            GUI.DrawTexture(new Rect(x, rect.y + (rect.height - 22f) / 2f, 22f, 22f), icon, ScaleMode.ScaleToFit);
+            x += 28f;
+        }
+        using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, ink))
+        {
+            Widgets.Label(new Rect(x, rect.y + 4f, rect.xMax - x - 8f, rect.height - 8f), label);
+        }
+    }
+}

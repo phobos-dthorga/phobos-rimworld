@@ -630,6 +630,21 @@ way in.** Research **surface-to-air missiles** (after radar). A battery is three
 **Select a radio station or terminal and open its Log tab.** It lists your colonists' radio friends, the settlements in reach, and the
 log, newest first: advice calls, other factions' help, friends made and lost, radio lessons, neighbours' calls and medevacs.
 
+- **The front panel**, at the top: the station's callsign, the time in UTC, its grid square and the date, and **TX**, the watts it
+  sends. That is what goes into its antenna after the strongest working **linear amplifier** on its cable, with the radio's own
+  power beside it; rest the pointer on it to see each amplifier. Under it, counts of your cards, awards, radio friends and
+  settlements in reach, and each award as a framed certificate.
+- **Radio friends**: each colonist's portrait, their friend and faction, and a bar filling towards the next stage (a new friend
+  becomes a friend at 10 hours on the radio, a close friend at 30).
+- **Settlements in reach**, in their faction's colours: an ally or neutral, the band and mode, any relays, the watts sent, and an
+  **S-meter**: bars from S1 to S9 and beyond, as a receiver's meter reads them (each S-unit is 6 dB, as IARU Region 1's
+  recommendation sets it). In the Plain display mode it says a word, such as strong, instead. **Click a settlement** to see it on
+  the world map.
+- **The log by day or as a logbook**: **By day** gives each day a heading and each entry its hour, with a coloured edge and icon for
+  its kind (red for urgent traffic, amber for radio watch, gold for cards). **Logbook** rules it into a station log's columns:
+  date, UTC, call, band, mode, signal report, power and remarks. Only new QSL cards fill every column so far; other entries leave
+  dots. The tab remembers which you chose.
+
 - **QSL cards**: the first contact with each settlement (a faction's doctor or mechanic, a radio friend's chat, a neighbour's call)
   earns its card, shown on the tab in that faction's colours. A card carries the station's **callsign** (its three-letter prefix comes
   from the named place it lies in or nearest to, a mountain range, sea, lake or bay of your world, named under the callsign; the

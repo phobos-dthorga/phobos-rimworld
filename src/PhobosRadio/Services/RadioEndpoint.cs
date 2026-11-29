@@ -70,7 +70,7 @@ public sealed class RadioEndpoint
     /// The power a station sends through the amplifiers in its cable run, read as they are now (powered or not), and what they cost on
     /// receive: each one's loss, as every amplifier is switched out of the line while the station listens.
     /// </summary>
-    private static float ThroughAmplifiers(float driveWatts, IReadOnlyList<CompAmplifier>? amplifiers, out float receiveLossDb)
+    internal static float ThroughAmplifiers(float driveWatts, IReadOnlyList<CompAmplifier>? amplifiers, out float receiveLossDb)
     {
         receiveLossDb = 0f;
         if (amplifiers == null || amplifiers.Count == 0) return driveWatts;

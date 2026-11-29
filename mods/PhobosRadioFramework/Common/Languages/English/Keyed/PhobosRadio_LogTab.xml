@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Radio 0.93.0: the station's Log tab, its new look (the owner's cards of 30 Nov 2026). -->
+  <!-- The front panel. -->
+  <PhobosRadioLog_PanelUtc>{TIME} UTC</PhobosRadioLog_PanelUtc>
+  <PhobosRadioLog_PanelGrid>GRID {GRID} · {STATION}</PhobosRadioLog_PanelGrid>
+  <PhobosRadioLog_PanelPower>TX {WATTS} W</PhobosRadioLog_PanelPower>
+  <PhobosRadioLog_PanelPowerDbm>TX {WATTS} W ({DBM} dBm)</PhobosRadioLog_PanelPowerDbm>
+  <PhobosRadioLog_PowerRigOnly>The radio's own {RIG} W.</PhobosRadioLog_PowerRigOnly>
+  <PhobosRadioLog_PowerAmplified>The radio's {RIG} W, raised by the amplifier.</PhobosRadioLog_PowerAmplified>
+  <PhobosRadioLog_PowerAmplifierOff>The radio's {RIG} W; the amplifier is off.</PhobosRadioLog_PowerAmplifierOff>
+  <PhobosRadioLog_PowerTip>This station sends up to {WATTS} W, into the antenna whose cable runs through its strongest working amplifier. The radio itself puts out {RIG} W.</PhobosRadioLog_PowerTip>
+  <PhobosRadioLog_PowerTipAmplifier>{AMPLIFIER}: {OUTPUT} W out, of the {RATED} W it can give.</PhobosRadioLog_PowerTipAmplifier>
+  <PhobosRadioLog_PowerTipAmplifierOff>{AMPLIFIER}: switched off or unpowered. The signal passes through it a little weaker.</PhobosRadioLog_PowerTipAmplifierOff>
+  <PhobosRadioLog_CountCards>Cards</PhobosRadioLog_CountCards>
+  <PhobosRadioLog_CountAwards>Awards</PhobosRadioLog_CountAwards>
+  <PhobosRadioLog_CountFriends>Friends</PhobosRadioLog_CountFriends>
+  <PhobosRadioLog_CountReach>In reach</PhobosRadioLog_CountReach>
+  <PhobosRadioLog_CardsHeading>QSL cards</PhobosRadioLog_CardsHeading>
+  <!-- Radio friends. -->
+  <PhobosRadioLog_FriendRow>{COLONIST} and {FRIEND} of {FACTION}</PhobosRadioLog_FriendRow>
+  <PhobosRadioLog_FriendSub>{STAGE}, {HOURS} hours on the radio; {NEXT}.</PhobosRadioLog_FriendSub>
+  <PhobosRadioLog_FriendNext>{HOURS} hours to {STAGE}</PhobosRadioLog_FriendNext>
+  <PhobosRadioLog_FriendClosest>as close as radio friends get</PhobosRadioLog_FriendClosest>
+  <!-- Settlements in reach and the S-meter. -->
+  <PhobosRadioLog_BandMode>{BAND} {MODE}</PhobosRadioLog_BandMode>
+  <PhobosRadioLog_ViaOne>via one relay</PhobosRadioLog_ViaOne>
+  <PhobosRadioLog_ViaMany>via {COUNT} relays</PhobosRadioLog_ViaMany>
+  <PhobosRadioLog_SentAt>sent at {WATTS} W</PhobosRadioLog_SentAt>
+  <PhobosRadioLog_SUnits>S{UNITS}</PhobosRadioLog_SUnits>
+  <PhobosRadioLog_SOver>S9+{OVER}</PhobosRadioLog_SOver>
+  <PhobosRadioLog_SBelowOne>below S1</PhobosRadioLog_SBelowOne>
+  <PhobosRadioLog_Plain0>faint</PhobosRadioLog_Plain0>
+  <PhobosRadioLog_Plain1>weak</PhobosRadioLog_Plain1>
+  <PhobosRadioLog_Plain2>fair</PhobosRadioLog_Plain2>
+  <PhobosRadioLog_Plain3>strong</PhobosRadioLog_Plain3>
+  <PhobosRadioLog_Plain4>very strong</PhobosRadioLog_Plain4>
+  <PhobosRadioLog_MeterTipPlain>We hear {PLACE}'s signal as {WORDS}.</PhobosRadioLog_MeterTipPlain>
+  <PhobosRadioLog_MeterTipOperator>Our receiver's S-meter reads {READING} on {PLACE}.</PhobosRadioLog_MeterTipOperator>
+  <PhobosRadioLog_MeterTipEngineer>Our receiver's S-meter reads {READING} on {PLACE}: {DBM} dBm received. On this band S9 is {S9} dBm, and each S-unit is {STEP} dB (IARU Region 1's scale).</PhobosRadioLog_MeterTipEngineer>
+  <PhobosRadioLog_ReachTipJump>Click to see {PLACE} on the world map.</PhobosRadioLog_ReachTipJump>
+  <!-- The log's two views. -->
+  <PhobosRadioLog_ViewByDay>By day</PhobosRadioLog_ViewByDay>
+  <PhobosRadioLog_ViewByDayTip>Show the log by day, newest first.</PhobosRadioLog_ViewByDayTip>
+  <PhobosRadioLog_ViewLogbook>Logbook</PhobosRadioLog_ViewLogbook>
+  <PhobosRadioLog_ViewLogbookTip>Show the log as a station logbook is kept: the date, the time in UTC, the other station's callsign, the band, the mode, the signal report, our power and remarks. Entries from before, and calls with no one station at the far end, leave those cells empty.</PhobosRadioLog_ViewLogbookTip>
+  <PhobosRadioLog_ColDate>DATE</PhobosRadioLog_ColDate>
+  <PhobosRadioLog_ColUtc>UTC</PhobosRadioLog_ColUtc>
+  <PhobosRadioLog_ColCall>CALL</PhobosRadioLog_ColCall>
+  <PhobosRadioLog_ColBand>BAND</PhobosRadioLog_ColBand>
+  <PhobosRadioLog_ColMode>MODE</PhobosRadioLog_ColMode>
+  <PhobosRadioLog_ColReport>RST</PhobosRadioLog_ColReport>
+  <PhobosRadioLog_ColPower>PWR</PhobosRadioLog_ColPower>
+  <PhobosRadioLog_ColRemarks>REMARKS</PhobosRadioLog_ColRemarks>
+  <!-- What each kind of entry is, shown when the pointer rests on it. -->
+  <PhobosRadioLog_KindAdvice>Advice by radio</PhobosRadioLog_KindAdvice>
+  <PhobosRadioLog_KindFactionHelp>Another faction's help</PhobosRadioLog_KindFactionHelp>
+  <PhobosRadioLog_KindFriend>Radio friends</PhobosRadioLog_KindFriend>
+  <PhobosRadioLog_KindLesson>A lesson by radio</PhobosRadioLog_KindLesson>
+  <PhobosRadioLog_KindNeighbour>A neighbour's call</PhobosRadioLog_KindNeighbour>
+  <PhobosRadioLog_KindMedevac>A medevac</PhobosRadioLog_KindMedevac>
+  <PhobosRadioLog_KindQsl>A QSL card</PhobosRadioLog_KindQsl>
+  <PhobosRadioLog_KindAward>An award</PhobosRadioLog_KindAward>
+  <PhobosRadioLog_KindDiplomacy>A call between factions</PhobosRadioLog_KindDiplomacy>
+  <PhobosRadioLog_KindTalk>Colonists talking on the radio</PhobosRadioLog_KindTalk>
+  <PhobosRadioLog_KindWatch>Radio watch</PhobosRadioLog_KindWatch>
+  <PhobosRadioLog_KindUrgent>Urgent traffic</PhobosRadioLog_KindUrgent>
+  <PhobosRadioLog_KindWorld>News on the air</PhobosRadioLog_KindWorld>
+</LanguageData>

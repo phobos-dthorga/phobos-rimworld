@@ -22,6 +22,16 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.393.0] - 2026-11-30 - Draft
+
+Pieces for lists in tabs
+
+### Added
+
+- **Shared pieces for lists in our tabs** (for the Radio Framework 0.93.0's new Log tab): a section bar with an icon and a count,
+  pills and tags, a coloured edge for a row's kind, a segmented signal meter, a thin progress bar and a framed plaque. Nothing a
+  player sees changes by itself.
+
 ## [0.392.0] - 2026-11-30 - Draft
 
 HF bays on vehicles

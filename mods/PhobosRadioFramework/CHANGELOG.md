@@ -23,6 +23,31 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.93.0] - 2026-11-30 - Draft
+
+The Log tab's new look
+
+### Added
+
+- **The station's Log tab has a new look** (the owner's cards of 30 November 2026; [the design](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-logbook-qsl-sstv-morse.md#the-log-tabs-new-look-30-nov-2026)): a front panel with an
+  amber display of the station's callsign, the time in UTC, its grid square and the date, with counters and each award as a framed
+  certificate; radio friends with portraits and a bar towards the next stage; settlements in reach in their faction's colours, with
+  the band, the relays and an S-meter on IARU Region 1's scale; and the log by day or as a station logbook's columns, a choice the
+  game remembers. Rows 874 to 876. Not yet tested in game.
+- **The power the station sends, through its amplifiers** (the owner's addition of 30 November 2026): the panel's TX figure is what
+  goes into the antenna after the strongest working amplifier on that cable, with the radio's own power beside it and each amplifier
+  in its tooltip; each settlement in reach says the watts sent.
+
+### Changed
+
+- **The Log tab draws only what is in view**, and lays the log out once each time an entry is written, where it measured all 200
+  entries every frame while open.
+- A new QSL card's log entry keeps the call, band, mode, report and power, for the logbook's columns.
+
+### Save compatibility
+
+- Safe to add to a save: log entries gain optional details, and older entries load without them, showing empty cells.
+
 ## [0.92.0] - 2026-11-30 - Draft
 
 Calls to other factions from the road

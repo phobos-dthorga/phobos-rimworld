@@ -3,7 +3,7 @@
 **Status (30 Nov 2026):** partly built. The logbook, QSL cards and awards are built in Radio Framework 0.38.0 (with D'thorga Framework
 0.348.0 for the medevac's lines), not yet tested in game: rows 681 and 682. The picture for the doctor is built in 0.39.0 (row 683; its kit's
 picture the owner's pick of two paid tries, US$0.11). The Morse key is built in 0.40.0 with D'thorga Framework 0.350.0 (row 684). The
-Log tab's new look (30 Nov 2026) is designed, with a mock-up page only, not built.
+Log tab's new look (30 Nov 2026) is built in Radio Framework 0.93.0 with D'thorga Framework 0.393.0, not yet tested in game: rows 874 to 876.
 
 The owner chose all four on 27 Nov 2026, after the radio friends, School of the Air, neighbours' calls and the medevac
 ([radio friends, school, medevac](radio-friends-school-medevac.md)). Seven radio features were then built and untested; the logbook makes
@@ -40,8 +40,22 @@ A **Log** tab on the radio station and the radio terminal, as every operator kee
 
 ### The Log tab's new look (30 Nov 2026)
 
-**Status:** designed, mock-up only; nothing in the game yet. The owner asked, from a screenshot of the tab in play, "What can we do to
-'pretty' up this UI and make it much more visually striking?" Until now every section is plain text lines under a medium heading.
+**Status:** built in Radio Framework 0.93.0 (D'thorga Framework 0.393.0 for the shared row pieces), not yet tested in game: rows 874 to
+876. The owner asked, from a screenshot of the tab in play, "What can we do to 'pretty' up this UI and make it much more visually
+striking?" Until then every section was plain text lines under a medium heading. The mock-up the owner approved ("I absolutely love
+this, let's proceed!") is a private page: [the Log tab mock-up](https://claude.ai/artifact/KdXouPgmtMewhSXTUxNYx1).
+
+**The owner's addition (30 Nov 2026), on approving the mock-up:** "let's include the power of the transmission too from the
+transmitter itself and any connected amplifiers". Built as the panel's **TX** figure: the most the station puts into any of its
+antennas after the amplifiers on that antenna's cable (`RadioEndpoint.TransmitPowerWatts`, the figure the link budget uses), the
+radio's own power beside it, and each amplifier on its coax in the tooltip; the logbook view gains a **PWR** column, and each settlement
+in reach says the watts sent on its first hop.
+
+**As built, where it differs from the design below** [A]: the awards sit inside the front panel; the log's icons are the radio's own
+shipped pictures (QSL card, certificate, hand-held, mast, medical chest, base station) and the game's book, so no new art was needed;
+small icons of our own wait for a local night run. Only new QSL card entries fill the logbook's call, band, mode, report and power so
+far; other kinds of entry can fill them as they are next touched. The S-meter reads what our receiver hears on the first hop of the
+link (its reverse direction), so a relayed settlement shows the relay's signal, as a real receiver would.
 
 **The owner's cards (30 Nov 2026):**
 

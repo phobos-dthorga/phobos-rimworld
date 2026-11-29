@@ -156,6 +156,13 @@ public class RadioSettings : ModSettings
     /// </summary>
     public bool callForLoad = true;
 
+    /// <summary>
+    /// Whether the station's Log tab shows the log as a station logbook's columns (date, UTC, call, band, mode, report, power, remarks) rather
+    /// than by day (Radio 0.93.0; the owner's card of 30 Nov 2026, "Both, switchable"). Set by the toggle on the tab itself and remembered; off,
+    /// by day, as the game's own logbooks read.
+    /// </summary>
+    public bool logbookColumns;
+
     public override void ExposeData()
     {
         base.ExposeData();
@@ -191,6 +198,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref forewarnings, "forewarnings", true);
         Scribe_Values.Look(ref overhearRaiders, "overhearRaiders", true);
         Scribe_Values.Look(ref callForLoad, "callForLoad", true);
+        Scribe_Values.Look(ref logbookColumns, "logbookColumns", false);
     }
 }
 
@@ -215,6 +223,14 @@ public class RadioMod : SettingsBookMod
         // Radio 0.53.0: the radio's own patches (the raid warning), each switched off by itself if its target is gone.
         HarmonyPatchApplier.ApplyEach(new Harmony(content.PackageId), typeof(RadioMod).Assembly, "[D'thorga Radio Framework]");
         RegisterSetup();
+    }
+
+    /// <summary>Remembers how the Log tab shows the log (Radio 0.93.0): the logbook's columns, or by day; written to the settings file at once.</summary>
+    public static void RememberLogbookColumns(bool columns)
+    {
+        if (Settings.logbookColumns == columns) return;
+        Settings.logbookColumns = columns;
+        LoadedModManager.GetMod<RadioMod>()?.WriteSettings();
     }
 
     /// <summary>Round values for the setup wizard's metres per cell (Radio 0.55.0); the settings window's slider still takes any half metre.</summary>

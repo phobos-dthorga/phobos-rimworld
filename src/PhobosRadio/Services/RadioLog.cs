@@ -42,14 +42,34 @@ public sealed class RadioLogEntry : IExposable
     public int Tick;
     public RadioLogKind Kind;
     public string Text = "";
+    /// <summary>The contact's details where the call had them (Radio 0.93.0, the logbook view's columns): the other station's callsign, the
+    /// band and mode, the signal report, what our end sent in watts, and the other station's faction. Empty, null or 0 on entries from
+    /// before and on entries with no one station at the far end.</summary>
+    public string Call = "";
+    public BandDef? Band;
+    public ModeDef? Mode;
+    public string Report = "";
+    public float Watts;
+    public Faction? Faction;
 
     public void ExposeData()
     {
         Scribe_Values.Look(ref Tick, "PhobosRadioLogTick");
         Scribe_Values.Look(ref Kind, "PhobosRadioLogKind");
         Scribe_Values.Look(ref Text, "PhobosRadioLogText", "");
+        Scribe_Values.Look(ref Call, "PhobosRadioLogCall", "");
+        Scribe_Defs.Look(ref Band, "PhobosRadioLogBand");
+        Scribe_Defs.Look(ref Mode, "PhobosRadioLogMode");
+        Scribe_Values.Look(ref Report, "PhobosRadioLogReport", "");
+        Scribe_Values.Look(ref Watts, "PhobosRadioLogWatts");
+        Scribe_References.Look(ref Faction, "PhobosRadioLogFaction");
+        Call ??= "";
+        Report ??= "";
     }
 }
+
+/// <summary>A contact's details for a log entry (Radio 0.93.0): see <see cref="RadioLogEntry.Call"/>.</summary>
+public readonly record struct RadioLogContact(string Call, BandDef? Band, ModeDef? Mode, string Report, float Watts, Faction? Faction);
 
 /// <summary>
 /// The logbook: the last entries, newest last. <para>Cost: an entry is a list append when a call happens; nothing else runs.</para>
@@ -63,21 +83,40 @@ public static class RadioLog
 
     public static IReadOnlyList<RadioLogEntry> Entries => entries;
 
-    public static void Clear() => entries = new List<RadioLogEntry>();
+    public static void Clear()
+    {
+        entries = new List<RadioLogEntry>();
+        Version++;
+    }
 
     public static void ExposeData()
     {
         Scribe_Collections.Look(ref entries, "PhobosRadioLog", LookMode.Deep);
-        if (Scribe.mode == LoadSaveMode.PostLoadInit) entries ??= new List<RadioLogEntry>();
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            entries ??= new List<RadioLogEntry>();
+            Version++;
+        }
     }
 
     /// <summary>Writes a line in the logbook.</summary>
-    public static void Add(RadioLogKind kind, string text)
+    public static void Add(RadioLogKind kind, string text) => Add(kind, text, default);
+
+    /// <summary>Writes a line in the logbook with the contact's details (Radio 0.93.0), for the logbook view's columns.</summary>
+    public static void Add(RadioLogKind kind, string text, RadioLogContact contact)
     {
         if (Current.Game == null || text.NullOrEmpty()) return;
-        entries.Add(new RadioLogEntry { Tick = Find.TickManager.TicksGame, Kind = kind, Text = text });
+        entries.Add(new RadioLogEntry
+        {
+            Tick = Find.TickManager.TicksGame, Kind = kind, Text = text, Call = contact.Call ?? "", Band = contact.Band, Mode = contact.Mode,
+            Report = contact.Report ?? "", Watts = contact.Watts, Faction = contact.Faction,
+        });
         if (entries.Count > Keep) entries.RemoveRange(0, entries.Count - Keep);
+        Version++;
     }
+
+    /// <summary>Raised at every entry written (Radio 0.93.0), so the tab lays the log out again only when it changed.</summary>
+    public static int Version { get; private set; }
 }
 
 /// <summary>A QSL card: the first contact with a settlement, as the operators' cards confirm one.</summary>
@@ -362,6 +401,7 @@ public static class RadioQsl
         postedBy.Clear();
         RareStations.Clear();
         QslCalls.Clear();
+        StationLogbook.Clear();
         cards = new List<QslCard>();
         awards = new List<QslAward>();
         certificatesPosted = new List<QslAward>();
@@ -426,7 +466,7 @@ public static class RadioQsl
         string text = "PhobosRadioQsl_Earned".Translate(settlement.LabelCap.Named("PLACE"), faction.Name.Named("FACTION"), colonist.LabelShort.Named("OPERATOR"),
             card.Report.Named("REPORT")).Resolve();
         Messages.Message(text, MessageTypeDefOf.PositiveEvent, historical: false);
-        RadioLog.Add(RadioLogKind.Qsl, text);
+        RadioLog.Add(RadioLogKind.Qsl, text, new RadioLogContact(card.Call, card.Band, card.Mode, card.Report, link.TransmitWatts, faction));
         if (Seen.Wants("radio.qsl-card", colonist)) Seen.Note("radio.qsl-card", colonist, settlement.LabelCap + ", " + card.Report);
         CountAwards();
     }
@@ -492,7 +532,7 @@ public static class RadioQsl
         string text = (card.Kind == QslContact.Rare ? "PhobosRadioQsl_EarnedRare" : "PhobosRadioQsl_EarnedListener").Translate(card.Call.Named("CALL"),
             card.Place.Named("PLACE"), (op?.LabelShort ?? "?").Named("OPERATOR"), card.Report.Named("REPORT")).Resolve();
         Messages.Message(text, MessageTypeDefOf.PositiveEvent, historical: false);
-        RadioLog.Add(RadioLogKind.Qsl, text);
+        RadioLog.Add(RadioLogKind.Qsl, text, new RadioLogContact(card.Call, card.Band, card.Mode, card.Report, 0f, card.Faction));
         CountAwards();
     }
 
