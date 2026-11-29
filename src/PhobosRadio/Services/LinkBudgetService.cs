@@ -242,8 +242,18 @@ public static class LinkBudgetService
     }
 
     /// <summary>The same between two relay nodes, each with its tile and its site.</summary>
-    public static LinkEvaluation? EvaluateWorld(RelayNode a, RelayNode b, RadioRulesDef rules, ModeDef? mode = null) =>
-        EvaluateWorld(a.End, a.Tile, a.SiteMetres, b.End, b.Tile, b.SiteMetres, rules, out _, mode);
+    public static LinkEvaluation? EvaluateWorld(RelayNode a, RelayNode b, RadioRulesDef rules, ModeDef? mode = null)
+    {
+        // Radio 0.101.0: a hop to or between satellites is measured from their exact places, through free space.
+        if (!SpacePath.HasSpaceNode(a, b)) return EvaluateWorld(a.End, a.Tile, a.SiteMetres, b.End, b.Tile, b.SiteMetres, rules, out _, mode);
+        if (SpacePath.NodeMetres(a, b, rules) is not { } metres) return null;
+        LinkEvaluation? link = EvaluateWorld(a.End, b.End, metres, rules, a.SiteMetres, b.SiteMetres, mode, double.NegativeInfinity, a.Tile, b.Tile, space: true);
+        string kind = a.Owner is ISpaceNode && b.Owner is ISpaceNode ? "crosslink" : "up";
+        if (link is { InTouch: true } && Seen.Wants("radio.satellite-hop", a.End.Thing, kind))
+            Seen.Note("radio.satellite-hop", a.End.Thing, a.Label + " to " + b.Label + ", " + (metres / 1000.0).ToString("0") + " km, margin "
+                + link.MarginDb.ToString("0.0") + " dB", kind);
+        return link;
+    }
 
     private static readonly List<WorldRadioJammer> overheadScratch = new();
 

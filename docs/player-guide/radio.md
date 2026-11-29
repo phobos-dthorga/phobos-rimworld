@@ -660,6 +660,21 @@ beneath it; further out it is too low in the sky.
 - Far HF stations (the rare stations, the logbook's distant contacts) are still heard only from homes on the ground.
 - Not yet tested in game.
 
+### Satellites (from 0.101.0, no DLC needed)
+
+1. Research **communications satellites** (after HF radio and advanced fabrication).
+2. Build a **satellite launch silo** (3 × 3, power, **open sky above**) from the Architect's radio tab.
+3. Make a **communications satellite** at the fabrication bench. Colonists load it into the silo like fuel.
+4. Press **Launch satellite**. It rises over the silo and circles the planet, **coming back over the same places every lap**
+   (6 in-game hours).
+
+- **Select a satellite on the world map** to see when it next passes over each of your homes, and for how long.
+- **While a satellite is over two stations, they talk through it**, however far apart on the ground. A convoy beyond every horizon
+  reaches home during a pass.
+- **Satellites in sight of each other pass calls on**, so several on different headings can carry a call round the world.
+- **Gotcha:** the planet does not turn under a satellite, so a place far from its path never sees it. Launch more on other headings.
+- Not yet tested in game.
+
 ## The logbook and QSL cards
 
 **Select a radio station or terminal and open its Log tab.** It lists your colonists' radio friends, the settlements in reach, and the

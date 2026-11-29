@@ -261,7 +261,7 @@ flowchart LR
 
 **Other records that lean on repeaters and relays** (cross-linked both ways, the radio's rule of 28 Nov 2026):
 
-- [Radio between the ground and orbit, and satellites](radio-orbit-and-satellites.md) (Radio 0.100.0 onwards): a home in orbit is a
+- [Radio between the ground and orbit, and satellites](radio-orbit-and-satellites.md) (Radio 0.100.0, 0.101.0): a home in orbit is a
   node like any other, reached straight up through free space; satellites (step 2) are moving repeaters in the same relay search,
   and crosslinks (step 3) let one satellite hand a call to the next. Every hop is still the link budget's to decide.
 - [Life on the air](radio-life-on-the-air.md#repeaters-and-relays-where-each-row-leans-on-them): nets that stay one net through a

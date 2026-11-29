@@ -45,7 +45,7 @@ public interface IRelaySource
 /// </summary>
 public static class RelayNodes
 {
-    static readonly List<IRelaySource> sources = new() { new RelayMastSource(), new HomeStationRelaySource(), new RelayPostSource() };
+    static readonly List<IRelaySource> sources = new() { new RelayMastSource(), new HomeStationRelaySource(), new RelayPostSource(), new SatelliteRelaySource() };
     static readonly RelayLedger ledger = new();
     static readonly Dictionary<object, string> busy = new();
     static Game? ledgerGame;

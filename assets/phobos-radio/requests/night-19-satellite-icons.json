@@ -1,0 +1,94 @@
+[
+ {
+  "name": "n19-sat-launch",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosvanilla, A slim white rocket with a red nose cone rising out of a round open steel silo hatch in the ground, a short bright orange flame and a puff of grey smoke beneath it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One object, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a slim white rocket with a red nose cone rising out of a round open steel silo hatch in the ground, a short bright orange flame and a puff of grey smoke beneath it",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/WorldCover.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/DualBandRadio.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   421,
+   422
+  ],
+  "lora": "phobos-private-vanilla.safetensors",
+  "art_plan": {
+   "for": "the silo's Launch satellite button (docs/development/radio-orbit-and-satellites.md)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/Launch.png",
+   "why": "an icon, made locally (assets/AGENTS.md); owner's go of 30 Nov 2026 for satellites"
+  }
+ },
+ {
+  "name": "n19-sat-passes",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosvanilla, A small satellite with two blue solar panel wings above a curved dashed arc, and a small dish antenna on the ground at the arc's left end pointing up at it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One object, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a small satellite with two blue solar panel wings above a curved dashed arc, and a small dish antenna on the ground at the arc's left end pointing up at it",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/WorldCover.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/DualBandRadio.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   423,
+   424
+  ],
+  "lora": "phobos-private-vanilla.safetensors",
+  "art_plan": {
+   "for": "the Show passes button: when each satellite next comes over (docs/development/radio-orbit-and-satellites.md)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/Passes.png",
+   "why": "an icon, made locally (assets/AGENTS.md); owner's go of 30 Nov 2026 for satellites"
+  }
+ },
+ {
+  "name": "n19-sat-satellite",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosvanilla, A small boxy gold-foil satellite body with two long blue solar panel wings and a small white dish antenna on top. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One object, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a small boxy gold-foil satellite body with two long blue solar panel wings and a small white dish antenna on top",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/WorldCover.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/DualBandRadio.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   425,
+   426
+  ],
+  "lora": "phobos-private-vanilla.safetensors",
+  "art_plan": {
+   "for": "the satellite's world-map icon and its item icon in menus (docs/development/radio-orbit-and-satellites.md)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/Satellite.png",
+   "why": "an icon, made locally (assets/AGENTS.md); owner's go of 30 Nov 2026 for satellites"
+  }
+ },
+ {
+  "name": "n19-sat-crosslink",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosvanilla, Two small satellites with blue solar panel wings facing each other, joined by a straight bright green beam between their small dish antennas. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One object, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "two small satellites with blue solar panel wings facing each other, joined by a straight bright green beam between their small dish antennas",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/WorldCover.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/DualBandRadio.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   427,
+   428
+  ],
+  "lora": "phobos-private-vanilla.safetensors",
+  "art_plan": {
+   "for": "the crosslink button and the link sheet's satellite-to-satellite hop (docs/development/radio-orbit-and-satellites.md)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/Crosslink.png",
+   "why": "an icon, made locally (assets/AGENTS.md); owner's go of 30 Nov 2026 for satellites"
+  }
+ }
+]

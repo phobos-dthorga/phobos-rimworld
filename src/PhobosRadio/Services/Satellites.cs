@@ -1,0 +1,196 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using Phobos.Framework.WorldMap;
+using Phobos.Radio.Physics;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.Radio.Services;
+
+/// <summary>Something above the planet that carries radio: a relay node owned by one is measured from its exact place, not its tile.</summary>
+public interface ISpaceNode
+{
+    /// <summary>The unit direction from the planet's centre to it now.</summary>
+    Vector3 Direction { get; }
+    /// <summary>Its height above the ground, in metres.</summary>
+    double HeightMetres { get; }
+}
+
+/// <summary>
+/// A satellite of the player's, circling the planet as an FM repeater (Radio 0.101.0; docs/development/radio-orbit-and-satellites.md,
+/// step 2). It stands on the surface tile beneath it, so it needs no Odyssey; its place is worked out from the clock by
+/// <see cref="SatelliteOrbitRule"/> and the tile beneath it walked to every <see cref="LookTicks"/>. Cost: a modulo a tick; every
+/// 250 ticks a few multiplications and a short walk over neighbouring tiles; its pass list only while it is selected.
+/// </summary>
+public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
+{
+    public const int LookTicks = 250;
+    Vector3 u, v;
+    long launchedTick;
+    string call = "";
+    readonly List<PlanetTile> scratch = new();
+    string? passCache;
+    int passCacheTick = -99999;
+
+    public string Call => call;
+    public override string Label => call.NullOrEmpty() ? base.Label : call;
+    public double HeightMetres => RadioRulesDef.Current.orbitHeightMetres;
+
+    public Vector3 Direction
+    {
+        get
+        {
+            var rules = RadioRulesDef.Current;
+            double phase = SatelliteOrbitRule.Phase(Find.TickManager.TicksAbs - launchedTick, rules.satelliteLapTicks);
+            Vec3 d = SatelliteOrbitRule.Direction(ToVec(u), ToVec(v), phase);
+            return new Vector3((float)d.X, (float)d.Y, (float)d.Z);
+        }
+    }
+
+    /// <summary>Sets its orbit: straight over the launch tile now, heading the given way.</summary>
+    public void Launch(PlanetTile from, float headingRadians, string callSign)
+    {
+        Vector3 over = Find.WorldGrid.GetTileCenter(from).normalized;
+        var (pu, pv) = SatelliteOrbitRule.Plane(ToVec(over), headingRadians);
+        u = ToUnity(pu);
+        v = ToUnity(pv);
+        launchedTick = Find.TickManager.TicksAbs;
+        call = callSign;
+        Tile = from;
+    }
+
+    public override Vector3 DrawPos => Direction * Find.WorldGrid.Surface.Radius * (1f + RadioRulesDef.Current.satelliteDrawLift);
+
+    protected override void Tick()
+    {
+        base.Tick();
+        if ((Find.TickManager.TicksGame + ID) % LookTicks != 0) return;
+        // Walk to the surface tile beneath it: a few degrees each look, so a short walk.
+        Vector3 target = Direction * Find.WorldGrid.Surface.Radius;
+        PlanetTile here = Tile;
+        for (int step = 0; step < 400; step++)
+        {
+            PlanetTile next = TileAir.StepToward(Find.WorldGrid, here, target, scratch);
+            if (next == here) break;
+            here = next;
+        }
+        if (here != Tile) Tile = here;
+    }
+
+    /// <summary>Its relay node: a repeater at its exact place, its transponder the hop's far end.</summary>
+    public RelayNode? Node() =>
+        SettlementRadios.EndFor(RadioSatelliteDefOf.PhobosRadio_SatelliteTransponder) is { } end
+            ? new RelayNode(end, Tile, Label, this, Repeater: true, Airborne: true, Moving: true)
+            : null;
+
+    public override string GetInspectString()
+    {
+        var text = new StringBuilder(base.GetInspectString());
+        int now = Find.TickManager.TicksGame;
+        if (passCache == null || now - passCacheTick >= LookTicks)
+        {
+            passCache = Satellites.PassText(this);
+            passCacheTick = now;
+        }
+        if (text.Length > 0) text.AppendLine();
+        text.Append(passCache);
+        return text.ToString();
+    }
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Values.Look(ref u, "PhobosSatU");
+        Scribe_Values.Look(ref v, "PhobosSatV");
+        Scribe_Values.Look(ref launchedTick, "PhobosSatLaunched");
+        Scribe_Values.Look(ref call, "PhobosSatCall", "");
+    }
+
+    internal Vec3 U => ToVec(u);
+    internal Vec3 V => ToVec(v);
+    internal long LaunchedTick => launchedTick;
+    static Vec3 ToVec(Vector3 a) => new(a.x, a.y, a.z);
+    static Vector3 ToUnity(Vec3 a) => new((float)a.X, (float)a.Y, (float)a.Z);
+}
+
+/// <summary>Every satellite of the player's offers its relay (Radio 0.101.0).</summary>
+public sealed class SatelliteRelaySource : IRelaySource
+{
+    public IEnumerable<RelayNode> Nodes()
+    {
+        if (Find.WorldObjects == null) yield break;
+        foreach (WorldObject thing in Find.WorldObjects.AllWorldObjects)
+        {
+            if (thing is WorldObject_PhobosSatellite sat && sat.Node() is { } node) yield return node;
+        }
+    }
+}
+
+[DefOf]
+public static class RadioSatelliteDefOf
+{
+    public static ThingDef PhobosRadio_SatelliteTransponder = null!;
+    public static WorldObjectDef PhobosRadio_SatelliteInOrbit = null!;
+    static RadioSatelliteDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RadioSatelliteDefOf));
+}
+
+/// <summary>Launching satellites and saying when they pass (Radio 0.101.0). The silo's button calls <see cref="Launch"/>; nothing else.</summary>
+public static class Satellites
+{
+    /// <summary>Why this silo cannot launch now, or null.</summary>
+    public static string? LaunchRefusal(Building silo)
+    {
+        if (silo.Map is not { } map) return "PhobosRadioSat_NoMap".Translate().Resolve();
+        if (!WorldPlaces.OnSurface(map.Tile)) return "PhobosRadioSat_NotOnGround".Translate().Resolve();
+        if (silo.TryGetComp<CompRefuelable>() is not { } load || load.Fuel < 1f) return "PhobosRadioSat_NotLoaded".Translate().Resolve();
+        if (silo.TryGetComp<CompPowerTrader>() is { PowerOn: false }) return "PhobosRadioSat_NoPower".Translate().Resolve();
+        if (silo.OccupiedRect().Cells.Any(c => c.Roofed(map))) return "PhobosRadioSat_Roofed".Translate().Resolve();
+        return null;
+    }
+
+    /// <summary>Launches the loaded satellite: it is spent from the silo and circles the planet over it, heading a random way.</summary>
+    public static void Launch(Building silo)
+    {
+        if (LaunchRefusal(silo) is { } why)
+        {
+            Messages.Message(why, silo, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        Map map = silo.Map;
+        silo.GetComp<CompRefuelable>().ConsumeFuel(1f);
+        int number = Find.WorldObjects.AllWorldObjects.OfType<WorldObject_PhobosSatellite>().Count() + 1;
+        var sat = (WorldObject_PhobosSatellite)WorldObjectMaker.MakeWorldObject(RadioSatelliteDefOf.PhobosRadio_SatelliteInOrbit);
+        sat.Launch(map.Tile, Rand.Range(0f, 2f * Mathf.PI), "PhobosRadioSat_CallSign".Translate(number.Named("NUMBER")).Resolve());
+        Find.WorldObjects.Add(sat);
+        for (int i = 0; i < 12; i++) FleckMaker.ThrowSmoke(silo.TrueCenter() + new Vector3(Rand.Range(-1.5f, 1.5f), 0f, Rand.Range(-1.5f, 1.5f)), map, 2.5f);
+        FleckMaker.ThrowLightningGlow(silo.TrueCenter(), map, 3f);
+        Find.LetterStack.ReceiveLetter("PhobosRadioSat_LaunchedLabel".Translate(sat.Label.Named("CALL")),
+            "PhobosRadioSat_Launched".Translate(sat.Label.Named("CALL")), LetterDefOf.PositiveEvent, new GlobalTargetInfo(sat));
+        if (Seen.Wants("radio.satellite-launch", silo)) Seen.Note("radio.satellite-launch", silo, sat.Label);
+    }
+
+    /// <summary>When the satellite next stands over each of the player's homes on the ground, in words.</summary>
+    public static string PassText(WorldObject_PhobosSatellite sat)
+    {
+        var rules = RadioRulesDef.Current;
+        double phase = SatelliteOrbitRule.Phase(Find.TickManager.TicksAbs - sat.LaunchedTick, rules.satelliteLapTicks);
+        double mask = rules.orbitMinElevationDegrees * Mathf.Deg2Rad;
+        var lines = new List<string>();
+        foreach (Map map in Find.Maps)
+        {
+            if (!map.IsPlayerHome || !WorldPlaces.OnSurface(map.Tile)) continue;
+            Vector3 c = Find.WorldGrid.GetTileCenter(map.Tile).normalized;
+            SatellitePass? pass = SatelliteOrbitRule.NextPass(new Vec3(c.x, c.y, c.z), sat.U, sat.V, phase, rules.satelliteLapTicks,
+                rules.orbitPlanetRadiusMetres, sat.HeightMetres, mask);
+            NamedArgument home = map.Parent.LabelCap.Named("HOME");
+            lines.Add(pass is not { } p ? "PhobosRadioSat_PassNever".Translate(home).Resolve()
+                : p.Now ? "PhobosRadioSat_PassNow".Translate(home, p.LastsTicks.ToStringTicksToPeriod().Named("LEFT")).Resolve()
+                : "PhobosRadioSat_PassNext".Translate(home, p.StartsInTicks.ToStringTicksToPeriod().Named("IN"),
+                    p.LastsTicks.ToStringTicksToPeriod().Named("FOR")).Resolve());
+        }
+        return lines.Count == 0 ? "PhobosRadioSat_NoHomes".Translate().Resolve() : string.Join("\n", lines);
+    }
+}

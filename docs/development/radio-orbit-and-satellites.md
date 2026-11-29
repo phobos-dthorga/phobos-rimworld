@@ -1,7 +1,7 @@
 # Radio between the ground and orbit, and satellites (30 Nov 2026)
 
-**Status (30 Nov 2026):** step 1 built in Radio 0.100.0 (links between the ground and orbit; row 885); steps 2 and 3 (satellites
-launched from a silo, relaying, and linking to each other) are designed below and being built next. None tested in game.
+**Status (30 Nov 2026):** step 1 built in Radio 0.100.0 (links between the ground and orbit; row 885); steps 2 and 3 built in
+Radio 0.101.0 (satellites from a launch silo relaying calls, and crosslinks between them; rows 886 and 887). None tested in game.
 
 The owner asked, the night of 30 Nov 2026, whether radio between stations in space and on the ground is possible at all, wanting
 satellites "with realistic RF transmissions and the ability to relay between them over great distances, from the ground even", and
@@ -55,7 +55,7 @@ All from [OrbitRule](../../src/PhobosRadio/Physics/OrbitRule.cs): the planet is 
 - **Rare HF stations stay ground-only** (Radio 0.97.1): they are heard by skywave, which a station above the ionosphere cannot use.
 - **Cost**: a cross-layer pair costs two tile centres and a few trigonometric calls more than before, only when a search or call asks.
 
-## Step 2: satellites and the silo (designed)
+## Step 2: satellites and the silo (built, Radio 0.101.0)
 
 - **The launch silo** (3 × 3, power, Architect → D'thorga → Radio after the research "Satellites"): colonists load a satellite
   into it as fuel (one at a time); a **Launch satellite** button puts it in orbit. Owner's choice: "missile silos similar to that of
@@ -71,7 +71,17 @@ All from [OrbitRule](../../src/PhobosRadio/Physics/OrbitRule.cs): the planet is 
   one lap, worked out only while its inspect text shows.
 - **Relays record**: the satellites join `radio-advice-and-relays.md`'s relays as their own kind (cross-link rule).
 
-## Step 3: crosslinks (designed)
+### As built, where it differs from the design above
+
+- **No Odyssey needed** (agent's choice while building): a satellite stands over the surface tile beneath it, and its relay node
+  carries its exact place (`ISpaceNode`), so every hop to it is measured from where it really is, not from a tile.
+- The satellite's repeater is `PhobosRadio_SatelliteTransponder` (VHF and UHF, 5 W, 2 dBi) [authored]; a crosslink uses the same
+  bands [simplification: real crosslinks use microwave or lasers].
+- The launch shows smoke, a flash and a letter, with no rocket to watch yet.
+- Pictures: the agent's leans (silo 2, satellite 2) ship until the owner picks; the button and map icon borrow them until the night
+  run's icons (`night-19-satellite-icons.json`) ship.
+
+## Step 3: crosslinks (built, Radio 0.101.0)
 
 - Two satellites see each other when the straight line between them stays at least 100 km above the ground [authored: the dense
   atmosphere]; the hop is free space on UHF between them. With step 2's relay search, a call can hop ground → satellite → satellite →

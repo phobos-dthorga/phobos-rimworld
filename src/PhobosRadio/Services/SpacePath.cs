@@ -56,6 +56,40 @@ public static class SpacePath
         return Find.WorldGrid.Surface.ApproxDistanceInTiles((float)AngleRadians(a, b));
     }
 
+    /// <summary>
+    /// The straight-line metres between two relay nodes when either is above the planet (Radio 0.101.0): a satellite by its exact place,
+    /// an orbital home at the rules' orbit height. Ground to space needs the minimum elevation; space to space (a crosslink, step 3) needs
+    /// the line between them clear of the planet and its dense air. Null when neither is above the planet, or no line stands.
+    /// </summary>
+    public static double? NodeMetres(RelayNode a, RelayNode b, RadioRulesDef rules)
+    {
+        bool aUp = Above(a, rules, out Vector3 da, out double ha), bUp = Above(b, rules, out Vector3 db, out double hb);
+        if (!aUp && !bUp) return null;
+        double r = rules.orbitPlanetRadiusMetres;
+        double angle = Vector3.Angle(da, db) * Mathf.Deg2Rad;
+        if (aUp && bUp) return SatelliteOrbitRule.CrosslinkMetres(angle, r + ha, r + hb, r + rules.crosslinkGrazingMetres);
+        double h = aUp ? ha : hb;
+        return OrbitRule.Reaches(angle, r, h, rules.orbitMinElevationDegrees * Mathf.Deg2Rad) ? OrbitRule.SlantMetres(angle, r, h) : null;
+    }
+
+    /// <summary>Whether a node is above the planet, with its direction from the centre and its height.</summary>
+    static bool Above(RelayNode node, RadioRulesDef rules, out Vector3 direction, out double heightMetres)
+    {
+        if (node.Owner is ISpaceNode space)
+        {
+            direction = space.Direction;
+            heightMetres = space.HeightMetres;
+            return true;
+        }
+        direction = Find.WorldGrid.GetTileCenter(node.Tile).normalized;
+        bool up = InSpace(node.Tile);
+        heightMetres = up ? rules.orbitHeightMetres : 0;
+        return up;
+    }
+
+    /// <summary>Whether either node is a satellite, so the hop is measured by <see cref="NodeMetres"/>.</summary>
+    public static bool HasSpaceNode(RelayNode a, RelayNode b) => a.Owner is ISpaceNode || b.Owner is ISpaceNode;
+
     /// <summary>Whether a band gets through the ionosphere between the ground and orbit: everything above HF, and HF from the rules' limit up.</summary>
     public static bool Crosses(BandDef band, RadioRulesDef rules) => band.path != BandPath.Hf || band.centreMHz >= rules.orbitIonosphereMHz;
 }

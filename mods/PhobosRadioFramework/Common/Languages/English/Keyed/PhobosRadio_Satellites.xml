@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Satellites (Radio 0.101.0; docs/development/radio-orbit-and-satellites.md). -->
+  <PhobosRadioSat_LaunchLabel>Launch satellite</PhobosRadioSat_LaunchLabel>
+  <PhobosRadioSat_LaunchDesc>Put the loaded satellite in orbit. It rises straight over this place and circles the planet heading a random way, coming back over the same places every lap as a radio repeater.</PhobosRadioSat_LaunchDesc>
+  <PhobosRadioSat_NoMap>The silo is not standing anywhere.</PhobosRadioSat_NoMap>
+  <PhobosRadioSat_NotOnGround>A satellite must be launched from the ground.</PhobosRadioSat_NotOnGround>
+  <PhobosRadioSat_NotLoaded>No satellite is loaded. Colonists load one when one is in stock.</PhobosRadioSat_NotLoaded>
+  <PhobosRadioSat_NoPower>The silo has no power.</PhobosRadioSat_NoPower>
+  <PhobosRadioSat_Roofed>The silo needs open sky: something roofs it over.</PhobosRadioSat_Roofed>
+  <PhobosRadioSat_CallSign>DO-{NUMBER}</PhobosRadioSat_CallSign>
+  <PhobosRadioSat_LaunchedLabel>{CALL} in orbit</PhobosRadioSat_LaunchedLabel>
+  <PhobosRadioSat_Launched>The satellite {CALL} is in orbit. It comes over the same places every lap; select it on the world map to see when it next passes over your homes. While it is over two stations they can talk through it, and satellites in sight of each other pass calls on.</PhobosRadioSat_Launched>
+  <PhobosRadioSat_PassNow>Over {HOME} now, for {LEFT} more.</PhobosRadioSat_PassNow>
+  <PhobosRadioSat_PassNext>Over {HOME} in {IN}, for {FOR}.</PhobosRadioSat_PassNext>
+  <PhobosRadioSat_PassNever>Never comes over {HOME}: its path runs too far away.</PhobosRadioSat_PassNever>
+  <PhobosRadioSat_NoHomes>No home on the ground to pass over.</PhobosRadioSat_NoHomes>
+</LanguageData>

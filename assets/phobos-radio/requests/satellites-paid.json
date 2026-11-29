@@ -1,0 +1,52 @@
+[
+ {
+  "name": "sat-launch-silo",
+  "title": "Satellite launch silo (PhobosRadio_LaunchSilo)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/LauncherLongRange.png",
+    "role": "our approved long-range missile launcher base from the same mod: match its outline weight, shading, palette and finish only; do not draw the launcher"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_LaunchSilo, the satellite launch silo (docs/development/radio-orbit-and-satellites.md; owner's go of 30 Nov 2026: 'missile silos similar to that of IRBM')",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/LaunchSilo.png",
+   "size": "a 3 by 3 building (384 px in game); requested at 1024",
+   "why": "a building in the game world, so the paid service (assets/AGENTS.md); owner allowed 'a few dollars' on 30 Nov 2026"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite for an underground rocket launch silo in a hard-scrabble frontier colony, seen from directly above. Image 1 is our approved missile launcher base from the same game: match its outline weight, shading, palette and finish only. Do NOT draw the launcher.\n\nSquare canvas. The silo fills the canvas with a small even margin on a plain pure white background. Seen from above: a square slab of weathered grey reinforced concrete with rounded corners; in its centre a large round steel hatch, about 70 percent of the canvas width, made of two closed half-circle blast doors meeting in a straight seam across the middle, with heavy hinge blocks on the left and right edges of the circle; a ring of faded safety-orange and black hazard stripes painted round the hatch; four small square vent grilles at the four corners of the slab; a short cable trench running from one vent to the edge.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys and olive steel with one faded safety-orange accent, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no shadow on the ground."
+ },
+ {
+  "name": "sat-satellite-item",
+  "title": "Small communications satellite, packed (PhobosRadio_Satellite)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/MissileLongRange.png",
+    "role": "our approved long-range missile from the same mod, drawn as an item: match its outline weight, shading, palette and finish only; do not draw the missile"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_Satellite, a small communications satellite ready for launch (docs/development/radio-orbit-and-satellites.md)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/Satellite.png",
+   "size": "an item drawn at about 1.3 cells; requested at 1024",
+   "why": "an item lying in stockpiles, so the paid service (assets/AGENTS.md, the owner's card of 22 Nov 2026 on kits and items)"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite for a small communications satellite packed for launch, seen from directly above. Image 1 is our approved missile item from the same game: match its outline weight, shading, palette and finish only. Do NOT draw the missile.\n\nSquare canvas. The object fills about 75 percent of the canvas, centred, on a plain pure white background. Seen from above: a compact box-shaped satellite body wrapped in crinkled gold foil, with its two dark blue solar panel wings folded flat against its sides, a small white dish antenna and two short stub antennas on top, strapped onto a small olive-grey steel transport cradle with two lifting eyes.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys and olive steel with one faded safety-orange accent, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no shadow on the ground."
+ }
+]

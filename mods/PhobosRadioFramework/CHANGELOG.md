@@ -23,6 +23,27 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.101.0] - 2026-11-30 - Draft
+
+Satellites: a launch silo, repeaters in orbit, and crosslinks
+
+### Added
+
+- **Communications satellites and a launch silo**: research communications satellites (after HF radio and advanced fabrication),
+  build a 3 by 3 launch silo, make a satellite at the fabrication bench, and colonists load it. Launch it with open sky above and
+  it circles the planet as an FM repeater, coming back over the same places every lap (6 in-game hours). Select it on the world
+  map to see when it next passes over each home. Needs no Odyssey. Design: docs/development/radio-orbit-and-satellites.md, step 2.
+- **Satellites relay calls**: while a satellite stands over two stations, a call goes up and back down through it, as any relay;
+  and satellites in sight of each other pass a call on (step 3), so a few of them can carry a call round the world.
+- **Pictures**: the silo and the satellite are paid pictures (US$0.24 for four tries); the agent's leans ship for now and the
+  owner's picks replace them. The silo's button and the satellite's map icon borrow those pictures until tonight's local icons ship.
+
+### Compatibility and limits
+
+- The planet does not turn under a satellite, as the game's world does not, so its path over the ground never changes: places far
+  from it never see it. More satellites on other headings cover more of the world. One height for everything in orbit (400 km).
+- Launching shows smoke and a flash and sends a letter; there is no rocket to watch yet. Not yet tested in game.
+
 ## [0.100.0] - 2026-11-30 - Draft
 
 Radio between the ground and orbit

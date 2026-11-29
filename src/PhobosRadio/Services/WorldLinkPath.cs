@@ -44,6 +44,14 @@ public sealed class WorldLinkPath
         HeightAMetres = a.End.AntennaHeightMetres + a.SiteMetres;
         HeightBMetres = b.End.AntennaHeightMetres + b.SiteMetres;
         HorizonMetres = Propagation.RadioHorizonMetres(HeightAMetres, HeightBMetres);
+        // Radio 0.101.0: a hop to or between satellites is free space from their exact places, with no ground to draw.
+        if (SpacePath.HasSpaceNode(a, b))
+        {
+            Metres = SpacePath.NodeMetres(a, b, rules) ?? double.PositiveInfinity;
+            Blocking = WorldTerrain.Blocking.None;
+            Link = LinkBudgetService.EvaluateWorld(a, b, rules, mode);
+            return;
+        }
         // Radio 0.100.0: the slant between the ground and orbit, or infinity across layers with no link.
         Metres = SpacePath.Metres(a.Tile, b.Tile, rules);
         Link = LinkBudgetService.EvaluateWorld(a.End, a.Tile, a.SiteMetres, b.End, b.Tile, b.SiteMetres, rules, out Blocking, mode);
