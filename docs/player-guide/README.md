@@ -1,5 +1,7 @@
 # D'thorga player guide
 
+<img src="../reference/images/dthorga-crest.png" alt="House D'thorga's crest: a red fluffy dragon on all four legs on a dark shield" width="160" align="right">
+
 Start here. House D'thorga's mods for RimWorld 1.7 (also spelt **dthorga**, without the apostrophe) add vehicles that need looking
 after, working trucks and trailers, burns and smoke that matter, doctors who act on their own, factory automation,
 machines that work your fields, a water tap, fixes for other authors' mods, and radio. This guide says what each mod does, what to

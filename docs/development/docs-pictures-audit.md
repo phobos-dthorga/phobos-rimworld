@@ -4,9 +4,10 @@
 turbo-generator wait for the next go) and the owner picked. **Shipped:** nine chapter scenes (`docs/player-guide/banners/`), the
 modders' scene (`docs/reference/images/modding.png`, on the modders' front page and the reference site's), D'thorga Farming's
 Workshop picture (Farming 0.8.1), the head mark as the reference site's logo and favicon, and five icons (Framework 0.385.1,
-Vehicles 0.135.2). **To the paid route, on the owner's word:** the plain crest and the Dragonself crest (the owner likes
-Z-Image 315 of the Dragonself as a starting point), and the dual-band radio, radio coverage, landing lights and crew fire suppression
-icons. Findings D1 to D5 and G2 to G4 still wait for the owner's word.
+Vehicles 0.135.2). **Bought on the owner's word (US$0.80 of a US$2.00 cap) and picked 29 Nov 2026:** the house crest, the owner's
+Dragonself on all four legs (`docs/reference/images/dthorga-crest.png`, at the top of the repository README, the guide's front door and
+the reference site), and the dual-band radio, radio coverage (Radio 0.76.2), landing lights and crew fire suppression (Framework
+0.385.2, Vehicles 0.135.3) icons. Findings D1 to D5 and G2 to G4 still wait for the owner's word.
 
 ## Read this first
 

@@ -1,5 +1,7 @@
 # Phobos RimWorld
 
+<img src="docs/reference/images/dthorga-crest.png" alt="House D'thorga's crest: a red fluffy dragon on all four legs on a dark shield" width="160" align="right">
+
 Community mods for RimWorld 1.7 by **House D'thorga** (also spelt dthorga): vehicles that need looking after and working trucks to
 look after, burns and smoke that matter, doctors who act on their own, hospital equipment, factory automation, machines that work
 your fields, fixes for other mods, plumbing, and a radio framework in which a real link budget decides every contact.
