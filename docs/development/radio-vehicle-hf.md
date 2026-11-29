@@ -3,7 +3,9 @@
 **Status (30 Nov 2026):** slice 1 built in Radio Framework 0.90.0, D'thorga Framework 0.392.0 and D'thorga Vehicles 0.136.0: the
 bays, the three sets, the four antennas, a convoy's way home by HF (voice, Morse, digital), calls passed on from the dual-band radio,
 and engine noise (rows 867 to 871). **Slice 2 built in Radio Framework 0.92.0**: calls to other factions from a convoy, and other
-factions' doctors by HF (rows 872 and 873). **None of it is tested in game.**
+factions' doctors by HF (rows 872 and 873). **The rest built in Radio Framework 0.95.0** (the owner, 30 Nov 2026: "Let's build all
+the things you have stated that hasn't been done yet"): digital requests and the supply drop from the road, and an aircraft's HF in
+flight (rows 878 and 879); eight icons are queued for a local run. **None of it is tested in game.**
 The owner asked for it on 30 Nov 2026 ("Let's create some HF Transceiver upgrades for vehicles") and chose its shape by four cards.
 
 ## Read this first
@@ -137,7 +139,11 @@ the margin is the same.
 - **Engine noise** is one registered function asked once an end each time a link between tiles is weighed; for an end that is not a
   vehicle's HF set it is two comparisons.
 - **The inspect line** reads the fittings only while the vehicle is selected.
-- **To be measured** with `perf.py` on the owner's colony (asking first) once a convoy carries a set.
+- **Measured, before:** the owner's recording of 30 Nov 2026, 00:37 (60 s, two maps, 387 mods, 35 ticks a second): the whole Radio
+  Framework caused **813 ms of the main thread, 1.4%**, 368 ms of it while ticking; its largest parts were the net's recompute (359
+  ms) and the coverage picture (223 ms). **It was taken before 0.90.0 was built, so none of this record's code is in it**: it is the
+  figure to compare against. A second recording with a convoy carrying a set, out of VHF reach of home, is what measures HF in
+  vehicles.
 
 ## Other factions' vehicles
 
@@ -166,9 +172,35 @@ The owner's card 4 also chose **logbook contacts and faction calls from a convoy
 - **Risk: none** beyond the call's own (a misheard request on a marginal line, as from the desk). No setting.
 - **Cost:** nothing runs on its own. The button costs a look over the convoy's people while it is selected. Pressing it runs one
   relay chain search a faction and an end, each answer kept for the rules' `factionReachKeepTicks` (2,500), as the doctors' is.
-- **Not built:** digital requests from the road (the search for digital asks a station; the compact set would need its own way
-  in); the allied supply drop from the road (it lands on the caller's map); an aircraft's HF in flight; other factions' convoys
-  carrying HF.
+- **Digital from the road, as built (0.95.0):** the convoy's search asks for digital too, so a town no voice reaches is reached
+  directly by weak-signal digital where a set in the convoy has a modem (the compact set); the call then offers requests and a
+  check-in only, as from a station. Whether an end sends digital and keeps time is now asked of the end
+  (`RadioDigital.RegisterEnds`), so the set answers for itself and the vehicle's VHF radio is never taken for a modem. **A fault this
+  found:** the compact set's clock was not counted on its digital link home (3 dB lost); fixed.
+- **The supply drop from the road, as built (0.95.0):** offered on a convoy's call, landing at the colony nearest the convoy, as a
+  trader or help does.
+- **Not built:** other factions' convoys carrying HF.
+
+## In flight, as built (Radio 0.95.0) [O]
+
+Card 2 chose HF bays on aircraft; the owner asked for the flight itself on 30 Nov 2026.
+
+- **What happens:** a player's aircraft in flight that carries a set works it **once a tenth of a game hour**: from the tile under
+  it, through its wire aerial, to each home station, by voice, then Morse, then digital, as a convoy does. A set that does not link by
+  itself needs someone aboard able to talk.
+- **What shows it:** the flight's inspect text on the world map (in touch and the band, or the one thing it waits for), and **the
+  in-touch mood for everyone aboard**.
+- **Height:** the aircraft's end is lifted to its cruising height, but HF's ground wave and sky wave here read the antenna's own
+  height, so flying high gains little: honest for HF, and unlike the flying VHF relay
+  ([radio advice and relays](radio-advice-and-relays.md#relays)), which HF never passes through.
+- **Engine noise** applies in the air as on the road (6 dB, the compact set's blanker removes it).
+- **Four questions.** Lets: an aircrew on a long leg stay in touch. Stops: nothing. Changes: a transport's HF fit is worth its
+  weight on legs beyond VHF. Outside notices: the people aboard, by mood; nothing else (a choice: no advice or faction calls from
+  the air).
+- **Risk: none. Cost:** a modulo each tick for every flight; for an aircraft with a set, one link budget for each home station's
+  antenna each tenth of a game hour. The mood reads the kept answer.
+- **Not seen yet:** that the flight's inspect text shows the line (it rests on the game's own world objects listing their comps'
+  lines).
 
 ## What a next game would need
 
@@ -181,7 +213,8 @@ Nothing here is game-free: it is RimWorld's vehicles and this radio's link budge
 - VHF first, HF only when VHF finds none (cheapest, and it leaves every existing convoy as it was).
 - ALE as "works with nobody aboard".
 - Slice 2: the best talker calls; requests go to the nearest colony; the button on any convoy with a radio.
-- The sets borrow the dual-band radio's icon and the antennas the repeater kit's until seven icons are drawn.
+- The sets borrow the dual-band radio's icon and the antennas the repeater kit's until their icons are drawn: eight are queued for a
+  local run (`assets/phobos-radio/requests/night-19-vehicle-hf-icons.json`), the eighth the convoy's call button.
 
 ## Sources
 

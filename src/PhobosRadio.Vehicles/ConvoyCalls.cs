@@ -52,7 +52,8 @@ public static class ConvoyCalls
         return Ends(convoy).Count == 0 ? "PhobosRadioConvoyCall_NoRadio".Translate().Resolve() : null;
     }
 
-    /// <summary>The settlement each faction that talks has in reach of the convoy's radios now, by voice, one a faction.</summary>
+    /// <summary>The settlement each faction that talks has in reach of the convoy's radios now, one a faction: by voice, or (Radio 0.95.0)
+    /// where no voice reaches and a set in the convoy has a modem, by weak-signal digital, for requests and a check-in only.</summary>
     public static List<FactionDoctorLink> InReach(Caravan convoy)
     {
         var links = new List<FactionDoctorLink>();
@@ -61,7 +62,7 @@ public static class ConvoyCalls
         foreach (Faction faction in Find.FactionManager.AllFactionsVisibleInViewOrder)
         {
             if (faction.IsPlayer || !FactionDoctors.Talks(faction)) continue;
-            if (FactionDoctors.ReachToTalk(convoy, convoy.Tile, () => ends, faction) is { } link) links.Add(link);
+            if (FactionDoctors.ReachToTalk(convoy, convoy.Tile, () => ends, faction, digital: true) is { } link) links.Add(link);
         }
         return links;
     }
@@ -74,7 +75,7 @@ public static class ConvoyCalls
             Messages.Message(Refusal(convoy) ?? "PhobosRadioConvoyCall_NobodyAble".Translate().Resolve(), convoy, MessageTypeDefOf.RejectInput, historical: false);
             return;
         }
-        string how = link.Band?.path == BandPath.Hf ? "hf" : "vhf";
+        string how = RadioDigital.IsDigital(link.Mode) ? "digital" : link.Band?.path == BandPath.Hf ? "hf" : "vhf";
         if (Seen.Wants("radio.convoy-call", null, how)) Seen.Note("radio.convoy-call", null, link.Faction.Name + ", " + link.Settlement.LabelCap, how);
         RadioCallDialog.Open(caller, link.Faction, link);
     }

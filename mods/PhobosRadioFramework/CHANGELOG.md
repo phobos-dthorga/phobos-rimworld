@@ -23,6 +23,31 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.95.0] - 2026-11-30 - Draft
+
+HF in vehicles: the rest (digital and supplies from the road, HF in flight)
+
+### Added
+
+- **Digital requests from the road** (the owner's word of 30 November 2026: build what was left; [HF in vehicles](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-vehicle-hf.md)): where no
+  voice reaches a far town, a convoy whose vehicle carries the HF compact all-mode set reaches it by weak-signal digital, for
+  requests and a check-in. Row 878.
+- **The allied supply drop from the road**: a convoy's call offers it too, and it lands at your nearest colony, as a trader or
+  help does. Row 878.
+- **An aircraft works its HF set in flight**: once a tenth of a game hour it tries home through its wire aerial, by voice, then
+  Morse, then digital; the flight's inspect text says how it stands, and the people aboard get the in-touch mood. Its engines
+  cost it 6 dB on receive, unless it carries the compact set. Row 879. Not yet tested in game, any of it.
+
+### Fixed
+
+- **The HF compact set's own clock now counts**: on a digital link home it was asked for 3 dB more signal, as a set with no
+  clock is, because the vehicle's ordinary radio was asked instead of the set.
+
+### Compatibility and limits
+
+- An aircraft in flight is in touch for the mood and its own line only: advice by radio and calls to other factions are not made
+  from the air.
+
 ## [0.94.0] - 2026-11-30 - Draft
 
 Calls in the logbook's columns

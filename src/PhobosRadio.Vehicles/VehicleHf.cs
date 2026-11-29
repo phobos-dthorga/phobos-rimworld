@@ -128,7 +128,10 @@ public static class VehicleHf
 
     /// <summary>Whether the vehicle is on the move: in a convoy that is travelling, or driving on a map.</summary>
     public static bool Moving(VehiclePawn vehicle) =>
-        vehicle.Spawned ? vehicle.vehiclePather is { Moving: true } : vehicle.GetVehicleCaravan() is { } convoy && RoadWork.Moving(convoy);
+        vehicle.Spawned ? vehicle.vehiclePather is { Moving: true }
+        : vehicle.GetVehicleCaravan() is { } convoy ? RoadWork.Moving(convoy)
+        // Radio 0.95.0: in the air its engines run.
+        : vehicle.GetAerialVehicle() is { Flying: true };
 
     /// <summary>Whether this set can work Morse: a key of its own, or the vehicle's Morse key fitting beside it.</summary>
     public static bool Keyed(VehiclePawn vehicle, VehicleHfSetDef set) =>
@@ -257,6 +260,114 @@ public static class VehicleHf
     }
 
     /// <summary>
+    /// The best home station this HF end reaches, and how: by voice first, then by Morse where the set is keyed and a home station has a
+    /// key, then by weak-signal digital where the set has a modem and a home station can send it. Null with no way.
+    /// </summary>
+    static (RelayNode Home, LinkEvaluation Link)? Work(RelayNode start, VehiclePawn vehicle, VehicleHfSetDef set, RadioRulesDef rules, out ModeDef? worked,
+        out string how)
+    {
+        worked = null;
+        how = "voice";
+        (RelayNode Home, LinkEvaluation Link)? found = BestHome(start, null, null, rules);
+        if (found == null && Keyed(vehicle, set) && DefDatabase<ModeDef>.GetNamedSilentFail("PhobosRadio_CW") is { } cw)
+        {
+            found = BestHome(start, cw, station => RadioUpgrades.HasMorseKey(station.parent), rules);
+            worked = cw;
+            how = "morse";
+        }
+        if (found == null && RadioOf(set)?.Props.digitalModem == true && RadioDigital.Mode is { } digital)
+        {
+            found = BestHome(start, digital, station => RadioDigital.Can(station.parent), rules);
+            worked = digital;
+            how = "digital";
+        }
+        return found;
+    }
+
+    /// <summary>The line for a reach home by HF.</summary>
+    static string LineFor(string how, RelayNode home, LinkEvaluation link)
+    {
+        NamedArgument place = home.Label.Named("HOME"), far = (link.DistanceMetres / 1000.0).ToString("0").Named("KM"),
+            spare = link.MarginDb.ToString("0").Named("MARGIN"), band = link.Band.label.Named("BAND");
+        return how switch
+        {
+            "morse" => "PhobosRadioVehicleHf_InTouchMorse".Translate(place, far, band, spare).Resolve(),
+            "digital" => "PhobosRadioVehicleHf_InTouchDigital".Translate(place, far, band, spare).Resolve(),
+            _ => "PhobosRadioVehicleHf_InTouch".Translate(place, far, band, spare).Resolve(),
+        };
+    }
+
+    /// <summary>
+    /// What a tie-in's end answers the radio's digital rules (Radio 0.95.0): a vehicle's HF end sends digital when its set has a modem, and
+    /// keeps time when its set has a clock; a vehicle's other ends (its VHF radio) never do; null for an end that is not a vehicle's.
+    /// </summary>
+    internal static (bool Can, bool Synced)? DigitalOf(RadioEndpoint end)
+    {
+        if (end.Thing is not VehiclePawn vehicle) return null;
+        if (end.Bands.Count == 0 || end.Bands[0].path != BandPath.Hf || SetOf(vehicle) is not { } set || RadioOf(set) is not { } radio) return (false, false);
+        return (radio.Props.digitalModem, radio.Props.timeSynced);
+    }
+
+    // ---- In flight (Radio 0.95.0) ----
+
+    static readonly Dictionary<VehiclePawn, (int tick, double? marginDb, string? line)> aloft = new();
+    static Game? aloftFor;
+    /// <summary>How long a flight's answer is kept, in ticks: a tenth of a game hour, as a convoy's reach is.</summary>
+    internal const int FlightKeepTicks = 250;
+
+    /// <summary>
+    /// Works out an aircraft in flight's reach home by its HF set and keeps it (docs/development/radio-vehicle-hf.md, "In flight"): from the
+    /// tile under it, through its wire aerial, by voice, Morse or digital. A set that does not link by itself needs someone aboard able to
+    /// talk. Called by the flight's own comp once a tenth of a game hour, only for an aircraft that carries a set.
+    /// </summary>
+    public static void FlightLook(AerialVehicleInFlight flight, VehiclePawn vehicle)
+    {
+        if (aloftFor != Current.Game)
+        {
+            aloft.Clear();
+            aloftFor = Current.Game;
+        }
+        if (aloft.Count > 64) aloft.Clear();
+        int now = Find.TickManager.TicksGame;
+        aloft[vehicle] = (now, null, null);
+        if (SetOf(vehicle) is not { } set) return;
+        if (!set.automaticLink && !vehicle.AllPawnsAboard.Any(Able))
+        {
+            aloft[vehicle] = (now, null, Line(HfFault.NoOperator));
+            return;
+        }
+        if (EndOf(vehicle) is not { } end)
+        {
+            aloft[vehicle] = (now, null, Line(WhyNot(vehicle)));
+            return;
+        }
+        PlanetTile tile = WorldHelper.GetNearestTile(flight.DrawPos);
+        if (!tile.Valid) return;
+        double height = Math.Max(0.0, AirCombat.TrackCruiseMetres(vehicle, AirCombat.Track(vehicle), out _) - Phobos.Framework.WorldMap.TileAir.ElevationMetres(tile));
+        var start = new RelayNode(end, tile, vehicle.LabelShort, vehicle, SiteMetres: height, Airborne: true, Moving: true);
+        if (Work(start, vehicle, set, RadioRulesDef.Current, out _, out string how) is not { } reached)
+        {
+            aloft[vehicle] = (now, null, "PhobosRadioVehicleHf_OutOfReach".Translate(end.AntennaLabel.Named("ANTENNA")).Resolve());
+            return;
+        }
+        aloft[vehicle] = (now, reached.Link.MarginDb, LineFor(how, reached.Home, reached.Link));
+        if (Seen.Wants("radio.vehicle-hf-flight", vehicle, how))
+            Seen.Note("radio.vehicle-hf-flight", vehicle, reached.Link.Band.label + ", " + reached.Link.MarginDb.ToString("0") + " dB", how);
+    }
+
+    /// <summary>An aircraft in flight's kept line, while fresh, or null.</summary>
+    public static string? FlightLine(VehiclePawn vehicle) =>
+        aloftFor == Current.Game && aloft.TryGetValue(vehicle, out var held) && Find.TickManager.TicksGame - held.tick < FlightKeepTicks * 2 ? held.line : null;
+
+    /// <summary>What someone aboard an aircraft in flight has to spare home, from its kept answer, or null: the in-touch mood reads it.</summary>
+    internal static double? FlightMargin(Pawn pawn)
+    {
+        if (pawn.Spawned || aloftFor != Current.Game || aloft.Count == 0) return null;
+        return pawn.GetVehicle() is { } vehicle && aloft.TryGetValue(vehicle, out var held) && Find.TickManager.TicksGame - held.tick < FlightKeepTicks * 2
+            ? held.marginDb : null;
+    }
+
+    /// <summary>
     /// The convoy's reach home by its vehicles' HF, or null with no way: by voice first, then by Morse where the set is keyed and a home
     /// station has a key, then by weak-signal digital where the set has a modem and a home station can send it. Asked after the convoy's
     /// VHF found no way home. With <paramref name="sayWhy"/> (a convoy with no other radio), a set aboard that reaches nobody answers out
@@ -272,22 +383,7 @@ public static class VehicleHf
             return new ConvoyReach(false, 0, 0, double.NegativeInfinity, Line(why));
         }
         var start = new RelayNode(hf.End, convoy.Tile, convoy.LabelCap, convoy, SiteMetres: RelayNode.SiteOf(convoy.Tile));
-        CompRadio radio = RadioOf(hf.Set)!;
-        ModeDef? worked = null;
-        string how = "voice";
-        (RelayNode Home, LinkEvaluation Link)? found = BestHome(start, null, null, rules);
-        if (found == null && Keyed(hf.Vehicle, hf.Set) && DefDatabase<ModeDef>.GetNamedSilentFail("PhobosRadio_CW") is { } cw)
-        {
-            found = BestHome(start, cw, station => RadioUpgrades.HasMorseKey(station.parent), rules);
-            worked = cw;
-            how = "morse";
-        }
-        if (found == null && radio.Props.digitalModem && RadioDigital.Mode is { } digital)
-        {
-            found = BestHome(start, digital, station => RadioDigital.Can(station.parent), rules);
-            worked = digital;
-            how = "digital";
-        }
+        var found = Work(start, hf.Vehicle, hf.Set, rules, out ModeDef? worked, out string how);
         if (found is not { } reached)
         {
             if (!sayWhy) return null;
@@ -299,14 +395,7 @@ public static class VehicleHf
         double margin = reached.Link.MarginDb;
         ReachDrawing.Keep(convoy, new List<(PlanetTile From, PlanetTile To, double MarginDb)> { (convoy.Tile, reached.Home.Tile, margin) });
         ConvoyLinks.Keep(convoy, new List<(RelayNode A, RelayNode B, ModeDef? Mode)> { (start, reached.Home, worked) });
-        NamedArgument home = reached.Home.Label.Named("HOME"), far = km.ToString("0").Named("KM"), spare = margin.ToString("0").Named("MARGIN"),
-            band = reached.Link.Band.label.Named("BAND");
-        string line = how switch
-        {
-            "morse" => "PhobosRadioVehicleHf_InTouchMorse".Translate(home, far, band, spare).Resolve(),
-            "digital" => "PhobosRadioVehicleHf_InTouchDigital".Translate(home, far, band, spare).Resolve(),
-            _ => "PhobosRadioVehicleHf_InTouch".Translate(home, far, band, spare).Resolve(),
-        };
+        string line = LineFor(how, reached.Home, reached.Link);
         if (Seen.Wants("radio.vehicle-hf-reach", hf.Vehicle, how))
             Seen.Note("radio.vehicle-hf-reach", hf.Vehicle, hf.Set.label + ", " + reached.Link.Band.label + ", " + margin.ToString("0") + " dB", how);
         // No horizon on HF: the ground wave and the sky carry it past the curve of the world.
@@ -352,6 +441,9 @@ public static class VehicleHfStartup
     static VehicleHfStartup()
     {
         EndNeeds.Register(VehicleHf.EngineNoiseDb);
+        // Radio 0.95.0: the set's own modem and clock answer the digital rules; people aboard an aircraft in flight read its kept reach.
+        RadioDigital.RegisterEnds(VehicleHf.DigitalOf);
+        AwayReach.Register(VehicleHf.FlightMargin);
         foreach (VehicleDef def in DefDatabase<VehicleDef>.AllDefsListForReading)
         {
             if (def.comps.Exists(c => c is CompProperties_PhobosVehicleSystems) && !def.comps.Exists(c => c is CompProperties_PhobosVehicleHf))
@@ -383,4 +475,24 @@ public class CompPhobosVehicleHf : ThingComp
         }
         return "PhobosRadioVehicleHf_Inspect".Translate(named, VehicleHf.AntennaOf(vehicle)!.label.Named("ANTENNA")).Resolve();
     }
+}
+
+/// <summary>
+/// An aircraft in flight's HF set (Radio 0.95.0; docs/development/radio-vehicle-hf.md, "In flight"): once a tenth of a game hour, for a
+/// player's aircraft that carries a set, its reach home is worked out and kept; its inspect text says how it stands. Added to the flight's
+/// world object by the radio's own patch. Cost: a modulo each tick for every flight; for one with a set, one link budget for each home
+/// station's antenna each tenth of an hour. Saves nothing.
+/// </summary>
+public class WorldObjectComp_PhobosFlightHf : WorldObjectComp
+{
+    public override void CompTick()
+    {
+        if ((Find.TickManager.TicksGame + parent.ID) % VehicleHf.FlightKeepTicks != 0) return;
+        if (parent is not AerialVehicleInFlight { Flying: true, Vehicle: { } vehicle } flight || vehicle.Faction != Faction.OfPlayer) return;
+        if (vehicle.GetComp<CompPhobosVehicleSystems>() is not { } systems || !systems.Fittings.Carries(VehicleHf.Grant)) return;
+        VehicleHf.FlightLook(flight, vehicle);
+    }
+
+    public override string? CompInspectStringExtra() =>
+        parent is AerialVehicleInFlight { Vehicle: { } vehicle } ? VehicleHf.FlightLine(vehicle) : null;
 }

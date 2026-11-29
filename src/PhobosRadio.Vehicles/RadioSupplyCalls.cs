@@ -19,7 +19,8 @@ public static class RadioSupplyCalls
     /// <summary>The call's option: refused with the drop's own reason when it cannot be asked for.</summary>
     public static DiaOption? Option(Pawn negotiator, Faction faction, FactionDoctorLink link, Func<DiaNode> back)
     {
-        if (GameComponent_PhobosSupplyDrops.Current is not { } drops || negotiator.Map is not { } map) return null;
+        // Radio 0.95.0: a caller on the road asks for the colony nearest them, as for a trader or help.
+        if (GameComponent_PhobosSupplyDrops.Current is not { } drops || RadioDiplomacy.HomeFor(negotiator) is not { } map) return null;
         int cost = RadioDiplomacy.SupplyGoodwill(RadioDiplomacy.Line(link), GameComponent_PhobosSupplyDrops.GoodwillCost);
         var option = new DiaOption("PhobosSupply_Option".Translate(cost.Named("GOODWILL")));
         if (drops.Refusal(faction, map) is { } refused)

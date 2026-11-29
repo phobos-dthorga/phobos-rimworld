@@ -13,16 +13,25 @@ namespace Phobos.Radio.Services;
 /// </summary>
 public static class AwayReach
 {
-    static Func<Pawn, double?>? kept;
+    static readonly System.Collections.Generic.List<Func<Pawn, double?>> kept = new();
     static Func<Caravan, LinkOutcome?>? keptCaravan;
 
-    public static void Register(Func<Pawn, double?> keptMargin) => kept = keptMargin;
+    /// <summary>Adds a source (Radio 0.95.0: several may answer; the first that knows this colonist does).</summary>
+    public static void Register(Func<Pawn, double?> keptMargin)
+    {
+        if (!kept.Contains(keptMargin)) kept.Add(keptMargin);
+    }
 
     /// <summary>A caravan's kept reach home, as an outcome (Radio 0.44.0).</summary>
     public static void RegisterCaravans(Func<Caravan, LinkOutcome?> keptOutcome) => keptCaravan = keptOutcome;
 
     /// <summary>The kept margin home for this colonist, or null when none is known or there is none.</summary>
-    public static double? KeptMarginDb(Pawn pawn) => kept?.Invoke(pawn);
+    public static double? KeptMarginDb(Pawn pawn)
+    {
+        for (int i = 0; i < kept.Count; i++)
+            if (kept[i](pawn) is { } margin) return margin;
+        return null;
+    }
 
     /// <summary>The kept outcome of this caravan's reach home, or null when none is known or it has no radio.</summary>
     public static LinkOutcome? KeptCaravanOutcome(Caravan caravan) => keptCaravan?.Invoke(caravan);

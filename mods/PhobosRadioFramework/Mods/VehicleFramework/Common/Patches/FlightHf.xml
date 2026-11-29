@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- An aircraft in flight works its HF set (Radio 0.95.0; docs/development/radio-vehicle-hf.md, "In flight"): the flight's world object
+       gains the comp that works out its reach home once a tenth of a game hour and says it in its inspect text. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/WorldObjectDef[defName="AerialVehicle"]/comps</xpath>
+    <value>
+      <li>
+        <compClass>Phobos.Radio.Vehicles.WorldObjectComp_PhobosFlightHf</compClass>
+      </li>
+    </value>
+  </Operation>
+</Patch>

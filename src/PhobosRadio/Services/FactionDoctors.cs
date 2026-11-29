@@ -320,7 +320,8 @@ public static class FactionDoctors
     private static FactionDoctorLink? SearchDigital(PlanetTile tile, IReadOnlyList<RelayNode> froms, RadioRulesDef rules, Faction? only)
     {
         if (RadioDigital.Mode is not { } digital) return null;
-        var senders = froms.Where(from => from.End.Thing != null && RadioDigital.Can(from.End.Thing)).ToList();
+        // Radio 0.95.0: asked of the end, so a vehicle's HF set answers for itself and its VHF radio is never taken for a modem.
+        var senders = froms.Where(from => RadioDigital.Can(from.End)).ToList();
         if (senders.Count == 0) return null;
         FactionDoctorLink? best = null;
         bool bestAlly = false;

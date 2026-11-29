@@ -21,8 +21,10 @@ public class ThoughtWorker_RadioInTouch : ThoughtWorker
         if (!p.Spawned)
         {
             // Radio 0.44.0 (the owner's card of 27 Nov 2026): in a caravan of the player's on the world map, its kept reach home.
-            if (p.GetCaravan() is not { } caravan || caravan.Faction != Faction.OfPlayer) return ThoughtState.Inactive;
-            return StateFor(AwayReach.KeptCaravanOutcome(caravan));
+            if (p.GetCaravan() is { } caravan) return caravan.Faction == Faction.OfPlayer ? StateFor(AwayReach.KeptCaravanOutcome(caravan)) : ThoughtState.Inactive;
+            // Radio 0.95.0 (docs/development/radio-vehicle-hf.md): aboard an aircraft in flight whose HF set reaches home, its kept answer.
+            return p.Faction == Faction.OfPlayer && AwayReach.KeptMarginDb(p) is { } aloft
+                ? StateFor(RadioRulesDef.Current.MarginBands.Classify(aloft)) : ThoughtState.Inactive;
         }
         if (p.Map == null) return ThoughtState.Inactive;
         var net = RadioNet.For(p.Map);

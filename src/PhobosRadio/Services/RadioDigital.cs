@@ -44,6 +44,31 @@ public static class RadioDigital
         return comp.Props.isStation && RadioUpgrades.Figure(radio, DigitalModes, 0f) >= 1f && HasSsb(radio) && !RfInShack(radio);
     }
 
+    static readonly List<System.Func<RadioEndpoint, (bool Can, bool Synced)?>> endSources = new();
+
+    /// <summary>
+    /// A tie-in answers for ends of its own (Radio 0.95.0; docs/development/radio-vehicle-hf.md: a vehicle's HF set, whose modem and clock
+    /// belong to the set, not to the vehicle's own radio): whether the end sends digital and whether its clock is synced, or null for an
+    /// end that is not its own.
+    /// </summary>
+    public static void RegisterEnds(System.Func<RadioEndpoint, (bool Can, bool Synced)?> source)
+    {
+        if (!endSources.Contains(source)) endSources.Add(source);
+    }
+
+    static (bool Can, bool Synced)? OfEnd(RadioEndpoint end)
+    {
+        for (int i = 0; i < endSources.Count; i++)
+            if (endSources[i](end) is { } answer) return answer;
+        return null;
+    }
+
+    /// <summary>Whether this end can send and decode weak-signal digital now: a tie-in's answer for an end of its own, else its radio's.</summary>
+    public static bool Can(RadioEndpoint end) => OfEnd(end) is { } own ? own.Can : end.Thing != null && Can(end.Thing);
+
+    /// <summary>Whether this end's clock is synced: a tie-in's answer for an end of its own, else its radio's.</summary>
+    public static bool Synced(RadioEndpoint end) => OfEnd(end) is { } own ? own.Synced : end.Thing != null && Synced(end.Thing);
+
     /// <summary>Whether its clock is synced: a set with its own (the manpack's GPS), or a station with the beacon monitor's time receiver.</summary>
     public static bool Synced(Thing radio) =>
         radio.TryGetComp<CompRadio>()?.Props.timeSynced == true || RadioUpgrades.Figure(radio, TimeSync, 0f) >= 1f;
@@ -90,7 +115,7 @@ public static class RadioDigital
     {
         var rules = RadioRulesDef.Current;
         double shift = 0;
-        if (linkMode.needsTimeSync && end.Thing != null) shift += StationExtrasRule.TimeSyncShiftDb(Synced(end.Thing), rules.unsyncedDigitalDb);
+        if (linkMode.needsTimeSync && end.Thing != null) shift += StationExtrasRule.TimeSyncShiftDb(Synced(end), rules.unsyncedDigitalDb);
         if (linkMode.byEar && end.Thing is { Spawned: true } station && station.TryGetComp<CompRadio>() is { Props.isStation: true }
             && BestEar(station.Map) is { } share)
         {
