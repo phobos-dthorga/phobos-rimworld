@@ -1,0 +1,51 @@
+{
+  "file": "radar-gapfiller-antenna-1.png",
+  "sha256": "00282d982e4b72be4dd8060c7101a94699a5657dafcecd3151c984e1666e0c48",
+  "date": "2026-11-29T23:00:20",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite for the rotating antenna of a small marine-style radar: a long, slim, horizontal slotted-waveguide bar antenna in a pale grey fibreglass housing, with a short dark rotating pedestal hub at its exact middle. Image 1 is our approved radar station from the same game: match its outline weight, shading, palette and finish only. Do NOT draw the station or anything under the antenna.\n\nSquare canvas, plain pure white background. The antenna lies horizontally across the canvas, centred exactly on the canvas centre, its length about 85 percent of the canvas width and its depth about 12 percent; the round hub sits exactly at the canvas centre. Small rounded end caps; a thin dark seam along its length; a few small bolts on the hub.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo mast, building, cables, people, text, letters, numbers, logos or lamps. No floor, ground, shadow outside the antenna, perspective or tilt.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/radar-family-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 867,
+    "input_tokens_details": {
+      "image_tokens": 576,
+      "text_tokens": 291
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2623
+  },
+  "cost_usd": 0.0587,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 28.1,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/GapFiller.png",
+      "sha256": "c2135d406a174aa6fedb7699979847a0c9729db19d986f14259a70f34866e3b0",
+      "role": "our approved gap-filler radar station, the owner's pick: match its outline weight, shading, palette and finish only; do not draw the station"
+    }
+  ]
+}
