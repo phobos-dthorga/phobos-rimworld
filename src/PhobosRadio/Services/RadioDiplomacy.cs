@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
@@ -73,7 +74,7 @@ public static class RadioDiplomacy
         foreach (Map map in Find.Maps)
         {
             if (!map.IsPlayerHome) continue;
-            float tiles = from.Valid && from.Layer == map.Tile.Layer ? Find.WorldGrid.ApproxDistanceInTiles(from, map.Tile) : 0f;
+            float tiles = from.Valid ? WorldPlaces.TilesApart(from, map.Tile) : 0f;
             if (nearest != null && tiles >= least) continue;
             nearest = map;
             least = tiles;
@@ -203,7 +204,8 @@ public static class RadioDiplomacy
     /// </summary>
     public static int TravelTicks(PlanetTile from, PlanetTile to)
     {
-        float tiles = Find.WorldGrid.ApproxDistanceInTiles(from, to);
+        float tiles = WorldPlaces.TilesApart(from, to);
+        if (float.IsInfinity(tiles)) return ConsoleTraderArrivalTicks;
         int ticks = Mathf.RoundToInt(tiles * CaravanTicksPerMoveUtility.DefaultTicksPerMove * RadioRulesDef.Current.radioTraderTravelFactor);
         return Mathf.Clamp(ticks, LeastArrivalTicks, ConsoleTraderArrivalTicks);
     }
@@ -235,7 +237,7 @@ public static class RadioDiplomacy
         foreach (Settlement settlement in Find.WorldObjects.Settlements)
         {
             if (settlement.Faction is not { } faction || heard.Contains(faction) || !faction.HostileTo(Faction.OfPlayer)) continue;
-            if (Find.WorldGrid.ApproxDistanceInTiles(map.Tile, settlement.Tile) > rules.factionSearchTiles) continue;
+            if (WorldPlaces.TilesApart(map.Tile, settlement.Tile) > rules.factionSearchTiles) continue;
             if (FactionDoctors.EndOf(settlement) is not { } ear) continue;
             foreach (RelayNode station in stations)
             {

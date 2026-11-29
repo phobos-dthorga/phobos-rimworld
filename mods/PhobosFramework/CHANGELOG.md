@@ -22,6 +22,17 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.393.1] - 2026-11-30 - Draft
+
+Distances between layers of the world
+
+### Fixed
+
+- **Distances are measured only between places on the same layer of the world**: the game measures two tiles on the first one's
+  layer, so a home in orbit and a settlement on the ground gave an error each time (or a wrong distance the other way round). A
+  shared measure now counts a place on another layer as never near, and the Radio Framework 0.97.1 uses it everywhere. Not yet
+  tested in game.
+
 ## [0.393.0] - 2026-11-30 - Draft
 
 Pieces for lists in tabs

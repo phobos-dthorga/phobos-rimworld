@@ -18,6 +18,20 @@ public static class WorldPlaces
     /// <summary>Where a thing is on the world: the tile of its map, or of the caravan, aircraft or anything else that holds it.</summary>
     public static PlanetTile TileOf(Thing? thing) => thing?.Tile ?? PlanetTile.Invalid;
 
+    /// <summary>Whether two tiles lie on the same layer of the world (the planet's surface, orbit); false when either is unknown.</summary>
+    public static bool SameLayer(PlanetTile a, PlanetTile b) => a.Valid && b.Valid && a.Layer == b.Layer;
+
+    /// <summary>Whether a tile is on the planet's ground rather than in space (Odyssey's orbit); false when it is unknown.</summary>
+    public static bool OnSurface(PlanetTile tile) => tile.Valid && tile.LayerDef != null && !tile.LayerDef.isSpace;
+
+    /// <summary>
+    /// How many tiles apart two places are, or infinity when they lie on different layers or either is unknown (Framework 0.393.1). The
+    /// game measures both tiles on the first one's layer, so a pair across layers is out of range there (an error each time, the Radio
+    /// Framework's 2,033 in four minutes from an orbital home) or silently wrong. Infinity keeps a "within so many tiles" test and a
+    /// nearest-first order right without a second check: nothing on another layer is ever near.
+    /// </summary>
+    public static float TilesApart(PlanetTile a, PlanetTile b) => SameLayer(a, b) ? Find.WorldGrid.ApproxDistanceInTiles(a, b) : float.PositiveInfinity;
+
     /// <summary>
     /// A place in words, never empty: a settlement's name at the tile, "near" one within <see cref="NearSettlementTiles"/>, else the
     /// tile's biome, else "somewhere" for a tile no longer known.
@@ -30,8 +44,7 @@ public static class WorldPlaces
         float best = NearSettlementTiles;
         foreach (Settlement settlement in Find.WorldObjects.Settlements)
         {
-            if (settlement.Tile.Layer != tile.Layer) continue;
-            float tiles = Find.WorldGrid.ApproxDistanceInTiles(tile, settlement.Tile);
+            float tiles = TilesApart(tile, settlement.Tile);
             if (tiles > best) continue;
             best = tiles;
             nearest = settlement;
@@ -50,8 +63,8 @@ public static class WorldPlaces
         float best = float.MaxValue;
         foreach (Settlement settlement in Find.WorldObjects.Settlements)
         {
-            if (settlement.Faction != Faction.OfPlayer || settlement.Tile.Layer != tile.Layer) continue;
-            float distance = Find.WorldGrid.ApproxDistanceInTiles(tile, settlement.Tile);
+            if (settlement.Faction != Faction.OfPlayer) continue;
+            float distance = TilesApart(tile, settlement.Tile);
             if (distance >= best) continue;
             best = distance;
             nearest = settlement;

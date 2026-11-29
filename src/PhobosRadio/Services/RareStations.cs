@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
@@ -61,9 +62,11 @@ public static class RareStations
         Scribe_Deep.Look(ref OnAir, "PhobosRadioRareStation");
     }
 
-    /// <summary>Whether the colony has an HF station to hear one with.</summary>
+    /// <summary>Whether the colony has an HF station to hear one with: on the planet's surface (Radio 0.97.1), since HF reaches far by the
+    /// sky above the ground, which a home in orbit is above, and the stations it hears are all on the surface.</summary>
     static Map? HfHome() =>
-        Find.Maps?.FirstOrDefault(map => map.IsPlayerHome && RadioNet.For(map).Stations.Any(s => s.Bands.Any(b => b.path == BandPath.Hf)));
+        Find.Maps?.FirstOrDefault(map => map.IsPlayerHome && WorldPlaces.OnSurface(map.Tile)
+            && RadioNet.For(map).Stations.Any(s => s.Bands.Any(b => b.path == BandPath.Hf)));
 
     public static void Hourly()
     {
@@ -81,7 +84,7 @@ public static class RareStations
         {
             int id = Rand.Range(0, surface.TilesCount);
             var tile = new PlanetTile(id, surface);
-            if (Find.WorldGrid.ApproxDistanceInTiles(home.Tile, tile) < MinTiles) continue;
+            if (WorldPlaces.TilesApart(home.Tile, tile) < MinTiles) continue;
             string kind = surface[id].WaterCovered ? "Ship"
                 : GroundWave.GroundOf(surface[id].PrimaryBiome?.defName ?? "") == HfGround.Ice ? "Ice" : "Outpost";
             string call = QslRule.Callsign(QslCalls.PlacePrefixOf(tile), Find.WorldGrid.LongLatOf(tile).y, id) + (kind == "Ship" ? "/MM" : "/P");
@@ -153,7 +156,7 @@ public static class RareStations
     {
         var settlements = Find.WorldObjects.Settlements
             .Where(st => st.Faction is { } f && FactionDoctors.Talks(f) && !RadioQsl.Cards.Any(card => card.Settlement == st))
-            .Where(st => Find.WorldGrid.ApproxDistanceInTiles(home.Tile, st.Tile) <= RadioRulesDef.Current.factionSearchTiles)
+            .Where(st => WorldPlaces.TilesApart(home.Tile, st.Tile) <= RadioRulesDef.Current.factionSearchTiles)
             .OrderBy(st => st.ID).ToList();
         if (settlements.Count == 0) return;
         List<RelayNode> ends = FactionDoctors.StationEnds(home);

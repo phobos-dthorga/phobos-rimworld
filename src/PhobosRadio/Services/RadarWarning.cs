@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using Phobos.Framework.Incidents;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using Phobos.Radio.UI;
 using RimWorld;
@@ -172,7 +173,7 @@ public static class RadarWarning
             foreach (Settlement settlement in Find.WorldObjects.Settlements)
             {
                 if (settlement.Faction != faction) continue;
-                float d = Find.WorldGrid.ApproxDistanceInTiles(home, settlement.Tile);
+                float d = WorldPlaces.TilesApart(home, settlement.Tile);
                 if (d < best)
                 {
                     best = d;
@@ -219,6 +220,8 @@ public static class RadarWarning
             else
             {
                 PlanetTile from = radar.parent.Map.Tile;
+                // Radio 0.97.1: a radar on another layer of the world (an orbital home) sees nothing of a raid's way in here.
+                if (!WorldPlaces.SameLayer(home, from)) continue;
                 double apart = Find.WorldGrid.ApproxDistanceInTiles(home, from) * tileMetres;
                 double towards = apart * Math.Cos((Find.WorldGrid.GetHeadingFromTo(home, from) - bearing) * Mathf.Deg2Rad);
                 double spare = towards * towards - apart * apart + reach * reach;

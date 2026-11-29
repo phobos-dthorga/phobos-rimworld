@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld.Planet;
 using Verse;
@@ -43,9 +44,10 @@ public sealed class WorldLinkPath
         HeightAMetres = a.End.AntennaHeightMetres + a.SiteMetres;
         HeightBMetres = b.End.AntennaHeightMetres + b.SiteMetres;
         HorizonMetres = Propagation.RadioHorizonMetres(HeightAMetres, HeightBMetres);
-        Metres = Find.WorldGrid.ApproxDistanceInTiles(a.Tile, b.Tile) * rules.metresPerWorldTile;
+        Metres = WorldPlaces.TilesApart(a.Tile, b.Tile) * rules.metresPerWorldTile;
         Link = LinkBudgetService.EvaluateWorld(a.End, a.Tile, a.SiteMetres, b.End, b.Tile, b.SiteMetres, rules, out Blocking, mode);
-        if (!WorldTerrain.Profile(a.Tile, b.Tile, Ground)) return;
+        // Radio 0.97.1: two ends on different layers of the world have no link and no ground between them.
+        if (!WorldPlaces.SameLayer(a.Tile, b.Tile) || !WorldTerrain.Profile(a.Tile, b.Tile, Ground)) return;
         if (!rules.terrainBlocksBetweenTiles) return;
         TerrainRule.Edge edge = TerrainRule.Worst(Ground, Metres, HeightAMetres, HeightBMetres);
         if (!edge.Any) return;

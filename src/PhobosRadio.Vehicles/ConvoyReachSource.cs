@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using Phobos.VehicleSystems;
@@ -114,7 +115,7 @@ public sealed class ConvoyReachSource : IConvoyReachSource
             bestOutcome = link.Outcome;
             best = who;
         }
-        bool Near(PlanetTile tile) => tile.Layer == convoy.Tile.Layer && Find.WorldGrid.ApproxDistanceInTiles(convoy.Tile, tile) <= rules.roadChannelTiles;
+        bool Near(PlanetTile tile) => WorldPlaces.TilesApart(convoy.Tile, tile) <= rules.roadChannelTiles;
         bool Talks(Faction? faction) => faction is { IsPlayer: false } && !faction.HostileTo(Faction.OfPlayer) && SettlementRadios.HasRadio(faction);
         if (field != null)
         {
@@ -136,7 +137,8 @@ public sealed class ConvoyReachSource : IConvoyReachSource
     {
         // Radio 0.90.0 (docs/development/radio-vehicle-hf.md): with no VHF radio and no hand-held, a vehicle's HF set is the convoy's radio.
         if (ConvoyEnd(convoy, mastMetres) is not { } start) return VehicleHf.ReachHome(convoy, sayWhy: true);
-        List<RelayNode> homes = HomeEnds();
+        // Radio 0.97.1: only homes on the convoy's own layer of the world; one in orbit is out of a ground radio's reach.
+        List<RelayNode> homes = HomeEnds().Where(home => WorldPlaces.SameLayer(convoy.Tile, home.Tile)).ToList();
         if (homes.Count == 0) return new ConvoyReach(false, 0, 0, double.NegativeInfinity, "PhobosRadioReach_NoStation".Translate().Resolve());
         var rules = RadioRulesDef.Current;
         if (RelayNodes.BestChain(start, homes, RelayNodes.All().ToList()) is { } found)
@@ -181,7 +183,7 @@ public sealed class ConvoyReachSource : IConvoyReachSource
         // Radio 0.89.0: then weak-signal digital, a modem at each end (docs/development/radio-hf-upgrades.md): in touch, but no speech or advice.
         if (ByDigital(convoy, rules) is { } digital) return digital;
         // Out of reach: said against the nearest home, directly.
-        RelayNode nearest = homes.OrderBy(h => Find.WorldGrid.ApproxDistanceInTiles(convoy.Tile, h.Tile)).First();
+        RelayNode nearest = homes.OrderBy(h => WorldPlaces.TilesApart(convoy.Tile, h.Tile)).First();
         // Radio 0.48.0: the hop straight to it, for the link sheet to say why.
         ConvoyLinks.Keep(convoy, new List<(RelayNode A, RelayNode B, ModeDef? Mode)> { (start, nearest, null) });
         double far = Find.WorldGrid.ApproxDistanceInTiles(convoy.Tile, nearest.Tile) * rules.metresPerWorldTile;
@@ -231,7 +233,7 @@ public sealed class ConvoyReachSource : IConvoyReachSource
         }
         RelayNode? best = null;
         double bestMargin = double.NegativeInfinity, bestMetres = 0;
-        foreach (Map map in Find.Maps.Where(m => m.IsPlayerHome))
+        foreach (Map map in Find.Maps.Where(m => m.IsPlayerHome && WorldPlaces.SameLayer(convoy.Tile, m.Tile)))
         {
             foreach (CompRadio station in RadioNet.For(map).Stations)
             {
@@ -274,7 +276,7 @@ public sealed class ConvoyReachSource : IConvoyReachSource
             SiteMetres: RelayNode.SiteOf(convoy.Tile));
         RelayNode? best = null;
         double bestMargin = double.NegativeInfinity, bestMetres = 0;
-        foreach (Map map in Find.Maps.Where(m => m.IsPlayerHome))
+        foreach (Map map in Find.Maps.Where(m => m.IsPlayerHome && WorldPlaces.SameLayer(convoy.Tile, m.Tile)))
         {
             foreach (CompRadio station in RadioNet.For(map).Stations)
             {

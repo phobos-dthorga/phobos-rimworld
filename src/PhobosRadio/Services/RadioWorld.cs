@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
@@ -68,7 +69,7 @@ public static class RadioWorldNews
         foreach (Settlement settlement in Find.WorldObjects.Settlements)
         {
             if (settlement.Faction is not { } faction || !faction.HostileTo(Faction.OfPlayer)) continue;
-            if (Find.WorldGrid.ApproxDistanceInTiles(near, settlement.Tile) > WorldRule.WarnTiles) continue;
+            if (WorldPlaces.TilesApart(near, settlement.Tile) > WorldRule.WarnTiles) continue;
             return new RadioNewsItem("hostile:" + settlement.ID, "PhobosRadioWorld_NewsHostileNear".Translate(faction.Name.Named("FACTION"),
                 settlement.LabelCap.Named("SETTLEMENT")).Resolve());
         }
@@ -129,7 +130,7 @@ public static class RadioWorldNews
         foreach (Caravan caravan in Find.WorldObjects.Caravans)
         {
             if (caravan.Faction is not { IsPlayer: false } faction || faction.HostileTo(Faction.OfPlayer)) continue;
-            if (Find.WorldGrid.ApproxDistanceInTiles(near, caravan.Tile) > WorldRule.NearTiles) continue;
+            if (WorldPlaces.TilesApart(near, caravan.Tile) > WorldRule.NearTiles) continue;
             return new RadioNewsItem("caravan:" + caravan.ID, "PhobosRadioWorld_NewsCaravan".Translate(faction.Name.Named("FACTION")).Resolve());
         }
         return null;

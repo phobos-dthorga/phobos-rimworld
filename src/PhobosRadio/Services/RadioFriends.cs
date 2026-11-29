@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
@@ -260,13 +261,13 @@ public static class RadioFriends
         if (before != null && leader != null && leader != before)
             return new RadioNewsItem("leader", "PhobosRadioWorld_FriendNewsLeader".Translate(leader.LabelShort.Named("LEADER")).Resolve());
         Settlement? theirs = Find.WorldObjects.Settlements.Where(s => s.Faction == faction)
-            .OrderBy(s => Find.WorldGrid.ApproxDistanceInTiles(home, s.Tile)).FirstOrDefault();
+            .OrderBy(s => WorldPlaces.TilesApart(home, s.Tile)).FirstOrDefault();
         if (theirs != null)
         {
             foreach (Settlement other in Find.WorldObjects.Settlements)
             {
                 if (other.Faction is not { } enemy || enemy == faction || !enemy.HostileTo(faction)) continue;
-                if (Find.WorldGrid.ApproxDistanceInTiles(theirs.Tile, other.Tile) > WorldRule.NearTiles) continue;
+                if (WorldPlaces.TilesApart(theirs.Tile, other.Tile) > WorldRule.NearTiles) continue;
                 return new RadioNewsItem("troubles", "PhobosRadioWorld_FriendNewsTroubles".Translate(enemy.Name.Named("ENEMY"),
                     theirs.LabelCap.Named("SETTLEMENT")).Resolve());
             }

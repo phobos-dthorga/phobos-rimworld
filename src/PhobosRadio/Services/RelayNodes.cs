@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
@@ -280,8 +281,8 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder
         Faction? raiders = null;
         foreach (Settlement town in Find.WorldObjects.Settlements)
         {
-            if (town.Faction == null || !town.Faction.HostileTo(Faction.OfPlayer) || town.Tile.Layer != Tile.Layer) continue;
-            double tiles = Find.WorldGrid.ApproxDistanceInTiles(Tile, town.Tile);
+            if (town.Faction == null || !town.Faction.HostileTo(Faction.OfPlayer)) continue;
+            double tiles = WorldPlaces.TilesApart(Tile, town.Tile);
             if (tiles >= nearest) continue;
             nearest = tiles;
             raiders = town.Faction;

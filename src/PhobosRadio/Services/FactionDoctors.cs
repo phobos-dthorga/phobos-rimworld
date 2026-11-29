@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
@@ -276,7 +277,7 @@ public static class FactionDoctors
         foreach (Settlement settlement in Find.WorldObjects.Settlements)
         {
             if (settlement.Faction is not { } faction || (only != null && faction != only) || !Talks(faction)) continue;
-            if (Find.WorldGrid.ApproxDistanceInTiles(tile, settlement.Tile) > rules.factionSearchTiles) continue;
+            if (WorldPlaces.TilesApart(tile, settlement.Tile) > rules.factionSearchTiles) continue;
             if (forHelp && TermsOf(faction) == FactionTerms.Refused) continue;
             if (EndOf(settlement) is not { } end) continue;
             (StandingOf(faction) == FactionStanding.Ally ? allies : others).Add(end);
@@ -328,7 +329,7 @@ public static class FactionDoctors
         foreach (Settlement settlement in Find.WorldObjects.Settlements)
         {
             if (settlement.Faction is not { } faction || (only != null && faction != only) || !Talks(faction)) continue;
-            if (Find.WorldGrid.ApproxDistanceInTiles(tile, settlement.Tile) > rules.factionSearchTiles) continue;
+            if (WorldPlaces.TilesApart(tile, settlement.Tile) > rules.factionSearchTiles) continue;
             if (EndOf(settlement) is not { } end || !end.End.Bands.Any(band => band.path == BandPath.Hf)) continue;
             bool ally = StandingOf(faction) == FactionStanding.Ally;
             if (bestAlly && !ally) continue;

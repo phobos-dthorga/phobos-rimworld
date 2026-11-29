@@ -23,6 +23,18 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.97.1] - 2026-11-30 - Draft
+
+A home in orbit no longer floods the log
+
+### Fixed
+
+- **A home in orbit no longer fills the log with errors every hour**: with an Odyssey orbital platform as a home, the hourly listen
+  for far stations measured from orbit to settlements on the ground, which the game cannot do, and wrote "out of range" errors (2,033
+  in four minutes in the owner's game). Every distance the radio takes now counts a place on another layer of the world as out of
+  reach: no link, no radar contact, no news or warning from across it. HF far contacts and rare stations are heard only from homes
+  on the ground, since HF reaches far by the sky above the ground and a home in orbit is above it. Not yet tested in game.
+
 ## [0.97.0] - 2026-11-30 - Draft
 
 A trap vertical, a long wire and an SWR meter (HF station upgrades, slice E)

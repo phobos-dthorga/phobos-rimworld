@@ -52,7 +52,7 @@ public static class TileAir
     {
         tiles.Clear();
         WorldGrid? grid = Find.WorldGrid;
-        if (grid == null || !OnSurface(from) || !OnSurface(to) || from.Layer != to.Layer) return false;
+        if (grid == null || !WorldPlaces.OnSurface(from) || !WorldPlaces.SameLayer(from, to)) return false;
         Vector3 target = grid.GetTileCenter(to);
         PlanetTile here = from;
         for (int step = 0; step <= MaxWalkTiles; step++)
@@ -97,8 +97,6 @@ public static class TileAir
         highestMountainousMetres = float.NaN;
         for (int i = System.Math.Max(0, first); i <= last && i < tiles.Count; i++) Note(tiles[i], ref highestMetres, ref highestMountainousMetres);
     }
-
-    static bool OnSurface(PlanetTile tile) => tile.Valid && tile.LayerDef != null && !tile.LayerDef.isSpace;
 
     static void Note(PlanetTile tile, ref float highest, ref float highestMountainous)
     {

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
@@ -411,7 +412,8 @@ public class MapComponent_PhobosRadar : MapComponent
         PlanetTile home = map.Tile;
         foreach (RadarTarget target in RadarTargets.InFlight())
         {
-            if (!target.Tile.Valid) continue;
+            // Radio 0.97.1: a colony's picture holds only what flies on its own layer of the world; orbit is OrbitWatch's.
+            if (!WorldPlaces.SameLayer(home, target.Tile)) continue;
             bool seen = false;
             bool remote = true;
             foreach (CompRadar radar in eyes)
@@ -515,6 +517,7 @@ public class MapComponent_PhobosRadar : MapComponent
     public static bool Sees(CompRadar radar, PlanetTile tile, double heightMetres, double squareMetres, RadioRulesDef rules)
     {
         PlanetTile from = radar.parent.Map.Tile;
+        if (!WorldPlaces.SameLayer(from, tile)) return false;
         double metres = Find.WorldGrid.ApproxDistanceInTiles(from, tile) * rules.radarMetresPerWorldTile;
         if (metres > radar.SeesMetres(squareMetres, heightMetres)) return false;
         return !Shadowed(from, tile, radar.HeightMetres, heightMetres, metres, rules);

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
@@ -109,7 +110,7 @@ public static class HfForecast
         {
             foreach (Settlement settlement in Find.WorldObjects.Settlements)
             {
-                if (settlement.Faction is not { } faction || !FactionDoctors.Talks(faction)) continue;
+                if (settlement.Faction is not { } faction || !FactionDoctors.Talks(faction) || !WorldPlaces.SameLayer(map.Tile, settlement.Tile)) continue;
                 int tiles = (int)Find.WorldGrid.ApproxDistanceInTiles(map.Tile, settlement.Tile);
                 if (tiles < 1 || tiles > rules.factionSearchTiles) continue;
                 places.Add((settlement, tiles * rules.hfMetresPerWorldTile / 1000.0));

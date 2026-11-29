@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
@@ -462,7 +463,7 @@ public static class RadioQsl
         Settlement settlement = link.Settlement;
         // Radio 0.70.0: a listener's card for a settlement does not stop it earning its worked card.
         if (settlement.Faction is not { } faction || cards.Any(card => card.Settlement == settlement && card.Kind != QslContact.Listener)) return;
-        int tiles = from.Valid ? (int)Find.WorldGrid.ApproxDistanceInTiles(from, settlement.Tile) : 0;
+        int tiles = WorldPlaces.SameLayer(from, settlement.Tile) ? (int)Find.WorldGrid.ApproxDistanceInTiles(from, settlement.Tile) : 0;
         var card = new QslCard
         {
             Settlement = settlement,

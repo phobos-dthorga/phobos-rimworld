@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Incidents;
 using Phobos.Framework.Skills;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
@@ -97,7 +98,7 @@ public static class RadioWordOfMouthWarning
         foreach (Settlement settlement in Find.WorldObjects.Settlements)
         {
             if (settlement.Faction is not { } faction || faction == raiders || !WordOfMouth.Friendly(faction)) continue;
-            float tiles = Find.WorldGrid.ApproxDistanceInTiles(map.Tile, settlement.Tile);
+            float tiles = WorldPlaces.TilesApart(map.Tile, settlement.Tile);
             if (tiles > WorldRule.WarnTiles || tiles >= best || !WordOfMouth.StandsIn(map, faction)) continue;
             best = tiles;
             nearest = settlement;
@@ -185,7 +186,7 @@ public static class RadioRunners
         foreach (Settlement settlement in Find.WorldObjects.Settlements)
         {
             if (settlement.Faction is not { } faction || !WordOfMouth.Friendly(faction) || requests.Any(r => r.faction == faction)) continue;
-            float tiles = Find.WorldGrid.ApproxDistanceInTiles(map.Tile, settlement.Tile);
+            float tiles = WorldPlaces.TilesApart(map.Tile, settlement.Tile);
             if (tiles > WorldRule.RunnerTiles || tiles >= best || !WordOfMouth.StandsIn(map, faction)) continue;
             best = tiles;
             nearest = settlement;
