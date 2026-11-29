@@ -12,4 +12,11 @@
   <PhobosRadioVehicleHf_Inspect>HF: the {SET} through its {ANTENNA}.</PhobosRadioVehicleHf_Inspect>
   <PhobosRadioVehicleHf_InspectNoAntenna>HF: the {SET} waits for an antenna on the HF antenna mount.</PhobosRadioVehicleHf_InspectNoAntenna>
   <PhobosRadioVehicleHf_InspectWireDown>HF: the {SET}'s wire is rolled up while the vehicle moves.</PhobosRadioVehicleHf_InspectWireDown>
+
+  <!-- Calls to other factions from the road (Radio 0.92.0; slice 2). -->
+  <PhobosRadioConvoyCall_Label>Call a faction</PhobosRadioConvoyCall_Label>
+  <PhobosRadioConvoyCall_Desc>Call a settlement the convoy's radios reach now: its ordinary radio through any relay, or a vehicle's HF set. The convoy's best talker makes the call. A check-in is the convoy's own; a trader or help is sent to your nearest colony. A first call earns a QSL card, worked from the road.</PhobosRadioConvoyCall_Desc>
+  <PhobosRadioConvoyCall_NobodyAble>Nobody in the convoy can make a call: it needs someone who is up, can talk and can do social work.</PhobosRadioConvoyCall_NobodyAble>
+  <PhobosRadioConvoyCall_NoRadio>The convoy has no radio that works now.</PhobosRadioConvoyCall_NoRadio>
+  <PhobosRadioCall_FromTheRoad>You are calling from the road. A trader or help you ask for goes to {HOME}.</PhobosRadioCall_FromTheRoad>
 </LanguageData>

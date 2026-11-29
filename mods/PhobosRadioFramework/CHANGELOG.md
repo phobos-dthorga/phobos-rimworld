@@ -23,6 +23,25 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.92.0] - 2026-11-30 - Draft
+
+Calls to other factions from the road
+
+### Added
+
+- **A convoy can call another faction** (the owner's card of 30 November 2026; [HF in vehicles](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-vehicle-hf.md), slice 2): a new **Call a
+  faction** button on a convoy lists the settlements its radios reach now, by its ordinary radio through any relay or by a vehicle's
+  HF set. The convoy's best talker makes the call: a check-in, a first call's QSL card worked from the road, and a trader or help
+  sent to your nearest colony. Row 872.
+- **Other factions' doctors by HF**: someone tending or repairing in a convoy, or at a camp beside a dual-band vehicle, now reaches
+  another faction's doctor or mechanic through the vehicle's HF set where the ordinary radio finds none. Row 873. Not yet tested in
+  game, either of them.
+
+### Compatibility and limits
+
+- From the road a call goes by voice only: digital requests to far towns still need a station at home. The allied supply drop is
+  not offered from the road.
+
 ## [0.91.0] - 2026-11-30 - Draft
 
 The missile batteries can be built

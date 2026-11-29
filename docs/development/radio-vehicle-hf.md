@@ -2,7 +2,8 @@
 
 **Status (30 Nov 2026):** slice 1 built in Radio Framework 0.90.0, D'thorga Framework 0.392.0 and D'thorga Vehicles 0.136.0: the
 bays, the three sets, the four antennas, a convoy's way home by HF (voice, Morse, digital), calls passed on from the dual-band radio,
-and engine noise (rows 867 to 871); **not yet tested in game**. Slice 2, far towns worked from the road, is designed and not built.
+and engine noise (rows 867 to 871). **Slice 2 built in Radio Framework 0.92.0**: calls to other factions from a convoy, and other
+factions' doctors by HF (rows 872 and 873). **None of it is tested in game.**
 The owner asked for it on 30 Nov 2026 ("Let's create some HF Transceiver upgrades for vehicles") and chose its shape by four cards.
 
 ## Read this first
@@ -123,7 +124,8 @@ the margin is the same.
 - **Changes:** the antenna is chosen for the trip (ground wave near home, the sky for far); halting becomes a radio decision; a
   colonist may be left in the truck to pass calls on; the home HF station and its bands matter to every expedition.
 - **Outside notices:** the people in the convoy and at the camp (mood, advice), the home station's link sheet and the world map's
-  line home. Other factions: nothing until slice 2.
+  line home. Other factions (slice 2): their settlements answer a convoy's call, their goodwill moves with a check-in, their
+  traders and soldiers set out for the colony, and their doctors advise the convoy's carers.
 
 **Risk: none.** Nothing of the player's is put at risk; no setting.
 
@@ -144,18 +146,29 @@ the margin is the same.
 - **Captured:** it keeps whatever is fitted, and the set works for us at once.
 - Several on a map cost nothing: nothing ticks.
 
-## Slice 2, designed and not built: far towns from the road [O]
+## Slice 2, as built: far towns from the road [O]
 
-The owner's card 4 also chose **logbook contacts and faction calls from a convoy**. They are not in slice 1 because the calls,
-the logbook and the QSL cards all start from a station on a home map today; a convoy needs its own entry to each.
+The owner's card 4 also chose **logbook contacts and faction calls from a convoy**; the owner asked for it next by card on 30 Nov
+2026 ("Far towns from the road", against the seven icons first, both together, or a pause for a look in game).
 
-- **What it would do:** a convoy with a working HF set opens the call dialog from its radio button, for towns its HF end reaches;
-  contacts go in the home logbook marked as worked from the road, with their QSL cards; another faction's doctor is reached by HF
-  where VHF finds none.
-- **What it needs:** the faction call and the logbook to take a world end instead of a station; the person's world end
-  (`IRemoteReachSource.WorldEnd`) to offer the HF end beside the VHF one.
-- **Also not built:** an aircraft's HF in flight (its height would matter little on HF; the trailing wire aerial of real aircraft is
-  left out); other factions' convoys carrying HF.
+- **The button:** a convoy with any radio that works has **Call a faction**. Pressed, it lists one settlement a faction that the
+  convoy's ends reach by voice: its VHF radio through any relay, then its vehicles' HF set. **It works for a convoy with only a
+  VHF radio too** [A]: the call is the radio's, not HF's.
+- **Who calls** [A]: the person in the convoy, able to talk, with the highest Social skill. The button says why when nobody can.
+- **What the call does:** the colony's own call dialog. A **check-in** is the convoy's; **a trader or help goes to the colony
+  nearest the convoy** [A] (with no colony, neither is offered); the call goes in the logbook, and a first call earns its **QSL
+  card, its distance and call sign taken from the convoy's tile**.
+- **Other factions' doctors:** a carer in a convoy, or at a camp beside a dual-band vehicle, searches from every end they have: the
+  VHF end first, then the HF set. A convoy with only an HF set now has an end to search from at all.
+- **Four questions.** Lets: diplomacy, trade and help asked for from an expedition. Stops: nothing. Changes: an expedition need not
+  come home, or carry a relay chain, to keep a far faction friendly or to send a trader home. Outside notices: the factions
+  themselves (goodwill, caravans setting out), the logbook and the QSL album.
+- **Risk: none** beyond the call's own (a misheard request on a marginal line, as from the desk). No setting.
+- **Cost:** nothing runs on its own. The button costs a look over the convoy's people while it is selected. Pressing it runs one
+  relay chain search a faction and an end, each answer kept for the rules' `factionReachKeepTicks` (2,500), as the doctors' is.
+- **Not built:** digital requests from the road (the search for digital asks a station; the compact set would need its own way
+  in); the allied supply drop from the road (it lands on the caller's map); an aircraft's HF in flight; other factions' convoys
+  carrying HF.
 
 ## What a next game would need
 
@@ -167,6 +180,7 @@ Nothing here is game-free: it is RimWorld's vehicles and this radio's link budge
 - Every antenna gain, the tuner losses (3 and 10 dB) and the engine's 6 dB.
 - VHF first, HF only when VHF finds none (cheapest, and it leaves every existing convoy as it was).
 - ALE as "works with nobody aboard".
+- Slice 2: the best talker calls; requests go to the nearest colony; the button on any convoy with a radio.
 - The sets borrow the dual-band radio's icon and the antennas the repeater kit's until seven icons are drawn.
 
 ## Sources

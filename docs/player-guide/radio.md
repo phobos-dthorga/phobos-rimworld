@@ -504,6 +504,11 @@ inspect text says so. You need an **HF station at home** with an antenna on a ba
   the halt wire.
 - **From a camp or site**: a colonist's hand-held still talks to the vehicle's **dual-band radio**; where that radio cannot reach
   home, the vehicle's HF set passes the call on. **Someone must sit in the vehicle** for that, unless the set is the compact one.
+- **Call another faction from the road** (from 0.92.0): select the convoy on the world map and press **Call a faction**. It lists
+  the settlements the convoy's radios reach now (its ordinary radio through any relay, or a vehicle's HF set); the convoy's best
+  talker makes the call. **A check-in** is the convoy's own, **a first call earns a QSL card worked from the road**, and **a trader
+  or help you ask for goes to your nearest colony**. Voice only: no digital requests from the road.
+- **Another faction's doctor or mechanic** is reached through the HF set too, where the ordinary radio finds none.
 - An aircraft's HF set counts while it is on the ground or travelling in a convoy, not in flight. Not yet tested in game.
 
 ## Digital messages

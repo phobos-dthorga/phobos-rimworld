@@ -431,6 +431,8 @@
       "passed on with nobody aboard": [{"key": "radio.vehicle-hf-pass-on", "variant": "unattended"}]}},
     "870": {"parts": {"the engine heard": [{"key": "radio.vehicle-hf-engine-noise", "variant": "heard", "expect": {"needDb": "= 6"}}],
       "the engine blanked": [{"key": "radio.vehicle-hf-engine-noise", "variant": "blanked", "expect": {"needDb": "= 0"}}]}},
+    "872": {"parts": {"called by HF": [{"key": "radio.convoy-call", "variant": "hf"}],
+      "called by the ordinary radio": [{"key": "radio.convoy-call", "variant": "vhf"}]}},
     "661": {"parts": {"a doctor's call done": [{"key": "radio.neighbour-call", "variant": "medicine"}],
       "a mechanic's call done": [{"key": "radio.neighbour-call", "variant": "repairs"}]}},
     "659": [{"key": "radio.school-lesson", "variant": "map"}],

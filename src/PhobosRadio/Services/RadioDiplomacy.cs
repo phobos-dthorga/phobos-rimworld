@@ -60,6 +60,27 @@ public static class RadioDiplomacy
         return links;
     }
 
+    /// <summary>
+    /// The colony a call's requests go to (Radio 0.92.0; docs/development/radio-vehicle-hf.md, slice 2): the caller's own map, or for a
+    /// caller on the road the colony nearest their caravan; null with no colony.
+    /// </summary>
+    public static Map? HomeFor(Pawn negotiator)
+    {
+        if (negotiator.Map is { } here) return here;
+        PlanetTile from = negotiator.GetCaravan()?.Tile ?? PlanetTile.Invalid;
+        Map? nearest = null;
+        float least = float.MaxValue;
+        foreach (Map map in Find.Maps)
+        {
+            if (!map.IsPlayerHome) continue;
+            float tiles = from.Valid && from.Layer == map.Tile.Layer ? Find.WorldGrid.ApproxDistanceInTiles(from, map.Tile) : 0f;
+            if (nearest != null && tiles >= least) continue;
+            nearest = map;
+            least = tiles;
+        }
+        return nearest;
+    }
+
     /// <summary>How good a line is, by the link's margin.</summary>
     public static LinkOutcome Line(FactionDoctorLink link) => RadioRulesDef.Current.MarginBands.Classify(link.MarginDb);
 
@@ -171,7 +192,8 @@ public static class RadioDiplomacy
     {
         RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioLog_FactionCall".Translate(negotiator.LabelShort.Named("COLONIST"), faction.Name.Named("FACTION"),
             link.Settlement.LabelCap.Named("SETTLEMENT")).Resolve());
-        RadioQsl.Worked(link, negotiator, negotiator.MapHeld?.Tile ?? PlanetTile.Invalid, QslContact.FactionCall);
+        // Radio 0.92.0: a call from the road is worked from the caravan's own tile.
+        RadioQsl.Worked(link, negotiator, negotiator.MapHeld?.Tile ?? negotiator.GetCaravan()?.Tile ?? PlanetTile.Invalid, QslContact.FactionCall);
         if (Seen.Wants("radio.faction-call", negotiator, what)) Seen.Note("radio.faction-call", negotiator, faction.Name, what);
     }
 

@@ -53,6 +53,12 @@ public interface IRemoteReachSource
     /// margin of any hop before it (a hand-held to a cross-band vehicle); null with none.
     /// </summary>
     (RelayNode End, double HopMarginDb)? WorldEnd(Pawn pawn) => null;
+
+    /// <summary>
+    /// Every end this person can call from between world tiles (Radio 0.92.0: a convoy's VHF radio and its vehicles' HF set), the one
+    /// <see cref="WorldEnd"/> names first; null when the source knows only that one.
+    /// </summary>
+    IReadOnlyList<RelayNode>? WorldEnds(Pawn pawn) => null;
 }
 
 /// <summary>Where a person off the map reaches home by radio, when a tie-in can say (Radio 0.23.0): a convoy's reach home.</summary>
@@ -70,6 +76,9 @@ public static class RemoteReach
 
     /// <summary>This person's end between world tiles, when a tie-in can say (Radio 0.26.0).</summary>
     public static (RelayNode End, double HopMarginDb)? WorldEndOf(Pawn pawn) => source?.WorldEnd(pawn);
+
+    /// <summary>Every end this person can call from between tiles, or null when there is only the one <see cref="WorldEndOf"/> gives.</summary>
+    public static IReadOnlyList<RelayNode>? WorldEndsOf(Pawn pawn) => source?.WorldEnds(pawn);
 }
 
 /// <summary>One adviser found for one carer, and what the call would lift them to.</summary>
@@ -263,7 +272,8 @@ public static class RadioAdvice
         if (def.fromFactions && FactionDoctors.On && RemoteReach.WorldEndOf(carer) is { } end)
         {
             LinkOutcome hop = double.IsPositiveInfinity(end.HopMarginDb) ? LinkOutcome.Clean : rules.MarginBands.Classify(end.HopMarginDb);
-            return SeekFaction(carer, def, end.End.Owner, end.End.Tile, () => new[] { end.End }, hop);
+            // Radio 0.92.0: from every end the carer has (a convoy's VHF radio, then its HF set), the first that reaches.
+            return SeekFaction(carer, def, end.End.Owner, end.End.Tile, () => RemoteReach.WorldEndsOf(carer) ?? new[] { end.End }, hop);
         }
         return null;
     }

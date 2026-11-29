@@ -37,7 +37,8 @@ public static class RadioCallDialog
 
     static DiaNode Root(Pawn negotiator, Faction faction, FactionDoctorLink link)
     {
-        Map map = negotiator.Map;
+        // Radio 0.92.0: a caller on the road asks for the colony nearest them; with no colony, only a check-in.
+        Map? map = RadioDiplomacy.HomeFor(negotiator);
         LinkOutcome line = RadioDiplomacy.Line(link);
         string greeting = "PhobosRadioCall_Greeting".Translate(link.Settlement.LabelCap.Named("SETTLEMENT"), faction.Name.Named("FACTION"),
             LinkText.OutcomeLabel(line).Named("LINE")).Resolve();
@@ -46,9 +47,13 @@ public static class RadioCallDialog
         // Radio 0.89.0: by weak-signal digital only short requests go through; nothing a tie-in adds, which may be talk.
         bool digital = RadioDigital.IsDigital(link.Mode);
         if (digital) greeting += "\n\n" + "PhobosRadioCall_DigitalOnly".Translate().Resolve();
+        if (!negotiator.Spawned && map != null) greeting += "\n\n" + "PhobosRadioCall_FromTheRoad".Translate(map.Parent.LabelCap.Named("HOME")).Resolve();
         var root = new DiaNode(greeting);
-        root.options.Add(TraderOption(negotiator, map, faction, link, line));
-        root.options.Add(AidOption(negotiator, map, faction, link, line));
+        if (map != null)
+        {
+            root.options.Add(TraderOption(negotiator, map, faction, link, line));
+            root.options.Add(AidOption(negotiator, map, faction, link, line));
+        }
         root.options.Add(CheckInOption(negotiator, faction, link));
         if (!digital)
             foreach (CallOption add in extra)

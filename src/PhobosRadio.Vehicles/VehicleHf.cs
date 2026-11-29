@@ -174,7 +174,7 @@ public static class VehicleHf
     }
 
     /// <summary>A person of the player's who can work a radio: not downed, and able to talk.</summary>
-    static bool Able(Pawn pawn) =>
+    internal static bool Able(Pawn pawn) =>
         pawn.Faction == Faction.OfPlayer && pawn.RaceProps.Humanlike && !pawn.Dead && !pawn.Downed
         && pawn.health.capacities.CapableOf(PawnCapacityDefOf.Talking);
 
@@ -212,6 +212,26 @@ public static class VehicleHf
             best = (vehicle, set, end);
         }
         return best;
+    }
+
+    /// <summary>
+    /// The convoy's best HF station as an end between tiles, or null (Radio 0.92.0: for a call to another faction from the road, and
+    /// another faction's doctor): the same vehicle its reach home uses, under the same rules.
+    /// </summary>
+    public static RelayNode? ConvoyNode(Caravan convoy) =>
+        BestIn(convoy, out _) is { } hf ? new RelayNode(hf.End, convoy.Tile, convoy.LabelCap, convoy, SiteMetres: RelayNode.SiteOf(convoy.Tile)) : null;
+
+    /// <summary>
+    /// A vehicle on a map as an HF end between tiles, for a call its dual-band radio passes on, or null: its set and antenna working, and
+    /// someone able aboard to pass the call on unless the set links by itself. <paramref name="unattended"/> says nobody was aboard.
+    /// </summary>
+    public static RelayNode? GatewayNode(VehiclePawn vehicle, out bool unattended)
+    {
+        unattended = false;
+        if (!vehicle.Spawned || SetOf(vehicle) is not { } set || EndOf(vehicle) is not { } end) return null;
+        unattended = !vehicle.AllPawnsAboard.Any(Able);
+        if (unattended && !set.automaticLink) return null;
+        return new RelayNode(end, vehicle.Map.Tile, vehicle.LabelShort, vehicle, SiteMetres: RelayNode.SiteOf(vehicle.Map.Tile));
     }
 
     /// <summary>The best direct link from one end on a tile to a home station that passes <paramref name="suits"/>, in a mode.</summary>
@@ -300,10 +320,7 @@ public static class VehicleHf
     /// </summary>
     public static (Map Home, double MarginDb)? HomeThrough(VehiclePawn vehicle)
     {
-        if (!vehicle.Spawned || SetOf(vehicle) is not { } set || EndOf(vehicle) is not { } end) return null;
-        bool unattended = !vehicle.AllPawnsAboard.Any(Able);
-        if (unattended && !set.automaticLink) return null;
-        var start = new RelayNode(end, vehicle.Map.Tile, vehicle.LabelShort, vehicle, SiteMetres: RelayNode.SiteOf(vehicle.Map.Tile));
+        if (GatewayNode(vehicle, out bool unattended) is not { } start) return null;
         if (BestHome(start, null, null, RadioRulesDef.Current) is not { } reached || reached.Home.Owner is not Map home) return null;
         string how = unattended ? "unattended" : "attended";
         if (Seen.Wants("radio.vehicle-hf-pass-on", vehicle, how))

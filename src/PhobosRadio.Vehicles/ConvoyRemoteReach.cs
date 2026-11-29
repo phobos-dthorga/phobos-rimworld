@@ -47,7 +47,21 @@ public sealed class ConvoyRemoteReach : IRemoteReachSource
     /// </summary>
     public static RelayNode? WorldEndOf(Pawn pawn) =>
         pawn.Spawned ? CrossBand.For(pawn)?.WorldEnd
-        : pawn.GetCaravan() is { } convoy ? ConvoyReachSource.ConvoyEnd(convoy, ConvoyRadio.Mast(convoy)) : null;
+        // Radio 0.92.0: a convoy with no VHF radio calls from its vehicles' HF set.
+        : pawn.GetCaravan() is { } convoy ? ConvoyReachSource.ConvoyEnd(convoy, ConvoyRadio.Mast(convoy)) ?? VehicleHf.ConvoyNode(convoy) : null;
+
+    /// <summary>
+    /// Every end the person calls from (Radio 0.92.0; docs/development/radio-vehicle-hf.md, slice 2): a convoy's VHF radio and its HF set;
+    /// on a map no station serves, the dual-band vehicle's VHF and that vehicle's HF set.
+    /// </summary>
+    public IReadOnlyList<RelayNode>? WorldEnds(Pawn pawn)
+    {
+        if (!pawn.Spawned) return pawn.GetCaravan() is { } convoy ? ConvoyCalls.Ends(convoy) : null;
+        if (CrossBand.For(pawn) is not { } gateway) return null;
+        var ends = new List<RelayNode> { gateway.WorldEnd };
+        if (VehicleHf.GatewayNode(gateway.Vehicle, out _) is { } hf) ends.Add(hf);
+        return ends;
+    }
 
     /// <summary>Radio 0.26.0: the person's end between tiles for another faction's doctor, with the hand-held's hop to a cross-band vehicle.</summary>
     public (RelayNode End, double HopMarginDb)? WorldEnd(Pawn pawn)
