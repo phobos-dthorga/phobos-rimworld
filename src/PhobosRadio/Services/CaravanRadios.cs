@@ -33,6 +33,33 @@ public static class CaravanRadios
         return best;
     }
 
+    /// <summary>
+    /// The caravan's best radio with a Morse key of its own (Radio 0.86.0: the HF manpack), worn or packed, or null when it has none or
+    /// nobody able to use one. Asked only when a convoy's voice search finds no way home.
+    /// </summary>
+    public static CompRadio? BestKeyed(Caravan caravan)
+    {
+        if (caravan.Faction != Faction.OfPlayer) return null;
+        CompRadio? best = null;
+        bool anyAble = false;
+        foreach (Pawn pawn in caravan.PawnsListForReading)
+        {
+            if (!Able(pawn)) continue;
+            anyAble = true;
+            if (pawn.apparel == null) continue;
+            foreach (Apparel worn in pawn.apparel.WornApparel) ConsiderKeyed(worn.TryGetComp<CompRadio>(), ref best);
+        }
+        if (!anyAble) return null;
+        foreach (Thing item in CaravanInventoryUtility.AllInventoryItems(caravan)) ConsiderKeyed(item.TryGetComp<CompRadio>(), ref best);
+        return best;
+    }
+
+    static void ConsiderKeyed(CompRadio? radio, ref CompRadio? best)
+    {
+        if (radio == null || !radio.Props.morseKey) return;
+        if (best == null || radio.Props.transmitPowerWatts > best.Props.transmitPowerWatts) best = radio;
+    }
+
     /// <summary>Whether this hand-held is worn (true) or packed in the goods (false): for the seen-in-play note.</summary>
     public static bool Worn(CompRadio radio) => radio.parent is Apparel { Wearer: not null };
 

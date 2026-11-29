@@ -9,9 +9,11 @@
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeMorseKey</defName>
     <label>Morse key</label>
-    <description>A Morse key and a narrow filter on the desk. With it, the station keeps in touch by Morse with a convoy that also has a key, far beyond the reach of voice: slow, and no speech, but enough to stay in touch and talk a carer through by code.</description>
+    <description>A Morse key and a narrow filter on the station. With it, the station keeps in touch by Morse with a convoy that also has a key, far beyond the reach of voice: slow, and no speech, but enough to stay in touch and talk a carer through by code. On the HF station it works a convoy carrying an HF manpack.</description>
     <buildings>
       <li>PhobosRadio_BaseStation</li>
+      <!-- Radio 0.86.0 (docs/development/radio-hf-upgrades.md): HF is Morse's real home. -->
+      <li>PhobosRadio_HfStation</li>
     </buildings>
     <costList>
       <Steel>8</Steel>

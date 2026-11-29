@@ -1,6 +1,7 @@
 # HF station upgrades, new antennas and three more bands (30 Nov 2026)
 
-**Status (30 Nov 2026):** designed; nothing built yet. The owner chose every piece by card on 30 Nov 2026 ("I want to make some
+**Status (30 Nov 2026):** slice A built in Radio 0.86.0 (the HF station's upgrades, the manpack's key, the noise blanker, 3 kHz HF
+channels); not tested in game (rows 850 to 852). Slices B to G are designed, not built. The owner chose every piece by card on 30 Nov 2026 ("I want to make some
 upgrades for the HF station! If anything beneficial happens to come out for all the other stations too, then more the merrier"); the
 build goes in the slices [below](#build-order-a), each its own commit.
 

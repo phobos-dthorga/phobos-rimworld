@@ -26,8 +26,20 @@ public static class RadioUpgrades
     public const string Repeater = "repeater";
     /// <summary>The station has a Morse key (Radio 0.40.0): 1 with the upgrade.</summary>
     public const string MorseKey = "morseKey";
-    /// <summary>The station has a selective call (Radio 0.73.0, RN4): 1 with the upgrade; a call nobody hears wakes the on-call colonist.</summary>
+    /// <summary>The station has a selective call (Radio 0.73.0, RN4): 1 with the upgrade; a call nobody hears wakes the on-call colonist.
+    /// On the HF station the same figure is its ALE controller (Radio 0.86.0).</summary>
     public const string SelectiveCall = "selectiveCall";
+    /// <summary>
+    /// How much of the colony's own man-made noise a station's noise blanker cuts, in dB (Radio 0.86.0; docs/development/
+    /// radio-hf-upgrades.md): the noise sources' share of its floor, never the sky's noise and never jamming.
+    /// </summary>
+    public const string NoiseBlankerDb = "noiseBlankerDb";
+
+    /// <summary>Whether this radio can send Morse (Radio 0.86.0): a station with the Morse key upgrade, or a radio with a key of its own
+    /// (the manpack). Read when a link by Morse is looked for, never per frame.</summary>
+    public static bool HasMorseKey(Thing radio) =>
+        Figure(radio, MorseKey, 0f) >= 1f || radio.TryGetComp<CompRadio>()?.Props.morseKey == true;
+
 
     /// <summary>Every band an upgrade can give (Radio 0.49.0): those whose Def names an upgrade figure. Read once.</summary>
     private static List<BandDef>? upgradeBands;

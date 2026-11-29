@@ -199,6 +199,29 @@ public class ChannelTests
     }
 
     [Fact]
+    public void AnHfUseTakesOneThreeKilohertzChannel()
+    {
+        // Radio 0.86.0: HF's channels are 3 kHz, and an HF station carries each use in its own SSB or Morse, one channel each: the same
+        // count as one FM use in one 25 kHz channel, so the ledger serves the same radios.
+        Assert.Equal(1, Channels.PerUse(2400, 3000));        // SSB voice
+        Assert.Equal(1, Channels.PerUse(500, 3000));         // Morse
+        Assert.Equal(Channels.PerUse(12500, 25000), Channels.PerUse(2400, 3000));
+    }
+
+    [Fact]
+    public void ANoiseBlankerCutsOnlyNoiseThatIsThere()
+    {
+        Assert.Equal(-96.0, NoiseFloor.BlankedDbm(-90.0, 6), 9);
+        Assert.Equal(-90.0, NoiseFloor.BlankedDbm(-90.0, 0), 9);
+        Assert.True(double.IsNegativeInfinity(NoiseFloor.BlankedDbm(double.NegativeInfinity, 6)));
+        // Under thermal noise the floor falls by less than the cut, never below thermal.
+        var thermal = NoiseFloor.TotalDbm(2400, 10, double.NegativeInfinity);
+        var noisy = NoiseFloor.TotalDbm(2400, 10, -100);
+        var blanked = NoiseFloor.TotalDbm(2400, 10, NoiseFloor.BlankedDbm(-100, 6));
+        Assert.True(blanked < noisy && blanked > thermal);
+    }
+
+    [Fact]
     public void KindsFillBlocksOfTheirOwn()
     {
         // One data link and three voices on the terminal's four channels: the link takes all four, so the voices find no room.

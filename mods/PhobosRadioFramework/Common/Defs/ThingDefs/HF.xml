@@ -85,12 +85,16 @@
       <li Class="Phobos.Radio.CompProperties_FeedlinePort">
         <pipeNet>PhobosRadio_FeedlineNet</pipeNet>
       </li>
+      <!-- Radio 0.86.0 (docs/development/radio-hf-upgrades.md, the owner's cards of 30 Nov 2026): its upgrades, as the VHF desk's. -->
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
     </comps>
     <inspectorTabs>
       <li>Phobos.Radio.UI.ITab_RadioNet</li>
       <li>Phobos.Radio.UI.ITab_RadioLog</li>
       <!-- Radio 0.64.0: the HF bands tab, VOACAP's forecast (left out of 0.62.0's station by mistake). -->
       <li>Phobos.Radio.UI.ITab_RadioHfBands</li>
+      <!-- Radio 0.86.0: the waterfall, shown only while the setting "Show the waterfall on the radio desk" is on, as on the desk. -->
+      <li>Phobos.Radio.UI.ITab_RadioWaterfall</li>
     </inspectorTabs>
     <placeWorkers>
       <li>Phobos.Radio.UI.PlaceWorker_AntennaSiting</li>
@@ -342,7 +346,7 @@
   <ThingDef ParentName="PhobosRadio_HandheldBase">
     <defName>PhobosRadio_Manpack</defName>
     <label>HF manpack radio</label>
-    <description>A twenty-watt HF radio carried on the back with a tall whip, for single-sideband voice on the 40 m and 20 m bands. Heavy, but along the ground its upright whip carries tens of kilometres: a camp or a convoy a tile or two from home can still be heard.</description>
+    <description>A twenty-watt HF radio carried on the back with a tall whip, for single-sideband voice on the 40 m and 20 m bands, with a Morse key in its side. Heavy, but along the ground its upright whip carries tens of kilometres: a camp or a convoy a tile or two from home can still be heard, and by Morse, to an HF station with a key, further still.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/Manpack</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -374,6 +378,8 @@
         <noiseFigureDb>10</noiseFigureDb>
         <antennaGainDbi>-8</antennaGainDbi>
         <antennaHeightMetres>3</antennaHeightMetres>
+        <!-- Radio 0.86.0: its own Morse key, as real military manpacks have a key socket (the owner's card of 30 Nov 2026). -->
+        <morseKey>true</morseKey>
         <engageSound>PhobosRadio_SquelchHandheld</engageSound>
       </li>
     </comps>

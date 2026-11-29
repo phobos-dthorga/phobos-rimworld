@@ -16,14 +16,17 @@ public sealed class StationChannels
 {
     public static readonly StationChannels None = new(0, System.Array.Empty<KindLedger>());
 
-    public StationChannels(int channels, IReadOnlyList<KindLedger> kinds)
+    public StationChannels(int channels, IReadOnlyList<KindLedger> kinds, float widthHz = 0f)
     {
         Channels = channels;
         Kinds = kinds;
+        WidthHz = widthHz;
         foreach (var kind in kinds) InUse += kind.Held;
     }
 
     public int Channels { get; }
+    /// <summary>One channel's width at this station, in Hz (Radio 0.86.0: HF's 3 kHz, VHF's 25 kHz), or 0 for the rules' width.</summary>
+    public float WidthHz { get; }
     /// <summary>Every kind, in the ledger's order (<see cref="ChannelKindDef.InOrder"/>), in use or not.</summary>
     public IReadOnlyList<KindLedger> Kinds { get; }
     public int InUse { get; }
@@ -758,7 +761,7 @@ public sealed class RadioNet : MapComponent
                 ledgers[k] = new KindLedger(kinds[k], shapes[k], counts[k], heldHere, start, Channels.Room(k, counts, shapes, total));
                 start += heldHere;
             }
-            channelsOf[station.parent] = new StationChannels(total, ledgers);
+            channelsOf[station.parent] = new StationChannels(total, ledgers, BandDef.ChannelWidthHzOf(station.Bands));
             if (vehiclesOn.ContainsKey(station.parent) && !operatorAt.ContainsKey(station.parent)) stationsWantingOperator.Add(station.parent);
         }
     }

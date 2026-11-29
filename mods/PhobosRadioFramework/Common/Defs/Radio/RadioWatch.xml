@@ -65,4 +65,28 @@
       <li><name>selectiveCall</name><value>1</value></li>
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- ALE (Radio 0.86.0; docs/development/radio-hf-upgrades.md, the owner's card of 30 Nov 2026): HF's own selective call, automatic link
+       establishment as military and aid HF nets use it (MIL-STD-188-141, named, not read). It sets the selective call's figure: a call nobody
+       hears wakes the on-call colonist. Real ALE also picks the band; the station already weighs every band it shares with the far end and
+       keeps the best, so that part needs nothing more. Cost, work and skill authored, above the selective call's: a controller, not a decoder. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeAle</defName>
+    <label>ALE controller</label>
+    <description>An automatic link controller for the HF set: it listens on every band at once for its own call sign, answers, and rings a bell. With it, a call nobody is listening for wakes the colonist on call: whoever is asleep with radio watch highest in their work.</description>
+    <buildings>
+      <li>PhobosRadio_HfStation</li>
+    </buildings>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <work>800</work>
+    <constructionSkill>4</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <figures>
+      <!-- 1: the station has a selective call (Phobos.Radio.Services.RadioUpgrades.SelectiveCall). -->
+      <li><name>selectiveCall</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 </Defs>

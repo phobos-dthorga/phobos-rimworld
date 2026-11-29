@@ -436,11 +436,23 @@ long-distance radio: along the ground a tile or two, and **round the world by th
   dear and slow). It comes on a 10 m guyed pole (8 m for the V and the shortened one).
 - **Settlements answer on HF**, so calls, advice and radio friends reach far settlements while a band is open. A setting makes the
   comms console call only the factions your radio reaches (off by default).
+- **Select the HF station and press Upgrades** to fit:
+
+  | Upgrade | What it does | Cost |
+  | --- | --- | --- |
+  | **Morse key** | Keeps a convoy with a manpack in touch by Morse, far beyond voice ([Morse](#morse)) | 8 steel, 1 component |
+  | **Second transceiver** | Two channels instead of one, so it serves twice as many radios at once | 20 steel, 2 components |
+  | **ALE controller** | A call nobody hears wakes the colonist on call, as the selective call does on the desk | 10 steel, 2 components |
+  | **Noise blanker** | The colony's own machines' noise a quarter as loud to its receiver (it fits every station) | 5 steel, 1 component |
+
+  **No receive preamplifier on HF**: the sky's own hiss is far louder than any receiver's, so it would gain nothing. HF's channels are
+  3 kHz wide, not VHF's 25 kHz. With "Show the waterfall on the radio desk" on, the HF station has a **Waterfall** tab too.
 
 ## Morse
 
 **A Morse key keeps a convoy in touch with home far beyond the reach of voice.** Fit the **Morse key** upgrade to a base station's desk,
-and the **Morse key** fitting to a convoy vehicle that has the remote control kit's radio.
+and the **Morse key** fitting to a convoy vehicle that has the remote control kit's radio. **On HF**, fit the key to the HF station: the
+**HF manpack** has a key of its own, so a caravan carrying one needs no keyed vehicle.
 
 - Morse is narrow and copied by ear on a weak signal, so it reaches **three to four times as far** as speech between tiles. Direct only:
   relays carry voice, not Morse.

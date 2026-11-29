@@ -25,7 +25,8 @@ public static class LinkText
     public static string ChannelsLine(StationChannels channels)
     {
         var sb = new StringBuilder("PhobosRadio_StationChannels".Translate(channels.InUse.Named("INUSE"), channels.Channels.Named("CHANNELS"),
-            (RadioRulesDef.Current.channelWidthHz / 1000f).ToString("0.#").Named("WIDTH"), channels.Free.Named("FREE")));
+            ((channels.WidthHz > 0 ? channels.WidthHz : RadioRulesDef.Current.channelWidthHz) / 1000f).ToString("0.#").Named("WIDTH"),
+            channels.Free.Named("FREE")));
         var any = false;
         foreach (var kind in channels.Kinds)
         {

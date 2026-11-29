@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.85.0, built 30 November 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.86.0, built 30 November 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -162,6 +162,10 @@ something is selected; then it works for 1.5 ms of each frame, and again only wh
 | Taller pole | Whip | 3 m to 5 m: clears more walls | 20 steel |
 | Mast extension | Mast | 10 m to 15 m: clears walls for longer | 40 steel |
 | Longer collinear | Mast | 3 dBi to 6 dBi of gain (approximate): about twice the signal both ways | 20 steel, 1 component |
+| Morse key (0.40.0; HF station 0.86.0) | Radio desk, HF station | Keeps a convoy in touch by Morse far beyond voice; the HF manpack has a key of its own | 8 steel, 1 component |
+| Second transceiver (HF station 0.86.0) | Radio desk, HF station | A second channel | 20 steel, 2 components |
+| ALE controller (0.86.0) | HF station | A call nobody hears wakes the colonist on call | 10 steel, 2 components |
+| Noise blanker (0.86.0) | Radio desk, terminal, HF station | The colony's machines' noise 6 dB quieter to its receiver; not the sky's, not jamming | 5 steel, 1 component |
 
 An upgrade can be taken off again for about half its materials back.
 

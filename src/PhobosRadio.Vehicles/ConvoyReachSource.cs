@@ -212,11 +212,18 @@ public sealed class ConvoyReachSource : IConvoyReachSource
     /// The convoy's reach home by Morse, when voice has none (docs/development/radio-logbook-qsl-sstv-morse.md, the owner's card: in touch,
     /// and advice at a quarter): a vehicle in it with the Morse key, and a powered base station at home with one, worked directly in the CW
     /// mode, the best margin. No relays carry it: they are voice repeaters. Null when no key pair reaches.
+    /// <para>Radio 0.86.0 (docs/development/radio-hf-upgrades.md): with no keyed vehicle, a manpack's own key, from the manpack itself, to
+    /// a home station with a key on a band they share (the HF station's).</para>
     /// </summary>
     static ConvoyReach? ByMorse(Caravan convoy, RelayNode start, RadioRulesDef rules)
     {
         if (DefDatabase<ModeDef>.GetNamedSilentFail("PhobosRadio_CW") is not { } cw) return null;
-        if (convoy is not VehicleCaravan vehicles || !vehicles.VehiclesListForReading.Any(VehicleRadios.Keys)) return null;
+        if (!(convoy is VehicleCaravan vehicles && vehicles.VehiclesListForReading.Any(VehicleRadios.Keys)))
+        {
+            if (CaravanRadios.BestKeyed(convoy) is not { } manpack) return null;
+            start = new RelayNode(RadioEndpoint.BuiltIn(manpack.parent, IntVec3.Zero, manpack), convoy.Tile, convoy.LabelCap, convoy,
+                SiteMetres: RelayNode.SiteOf(convoy.Tile));
+        }
         RelayNode? best = null;
         double bestMargin = double.NegativeInfinity, bestMetres = 0;
         foreach (Map map in Find.Maps.Where(m => m.IsPlayerHome))
@@ -224,7 +231,7 @@ public sealed class ConvoyReachSource : IConvoyReachSource
             foreach (CompRadio station in RadioNet.For(map).Stations)
             {
                 if (!Phobos.Radio.Services.RadioFlare.Works(station.parent)) continue;
-                if (RadioUpgrades.Figure(station.parent, RadioUpgrades.MorseKey, 0f) < 1f) continue;
+                if (!RadioUpgrades.HasMorseKey(station.parent)) continue;
                 double metres = Find.WorldGrid.ApproxDistanceInTiles(convoy.Tile, map.Tile) * rules.metresPerWorldTile;
                 foreach (RadioEndpoint end in RadioNet.StationEndpoints(station, RadioMod.Settings.metresPerCell))
                 {
@@ -243,7 +250,9 @@ public sealed class ConvoyReachSource : IConvoyReachSource
         double horizon = Propagation.RadioHorizonMetres(start.End.AntennaHeightMetres + start.SiteMetres, best.End.AntennaHeightMetres + best.SiteMetres);
         string line = "PhobosRadioReach_InTouchMorse".Translate(best.Label.Named("HOME"), (bestMetres / 1000.0).ToString("0").Named("KM"),
             bestMargin.ToString("0").Named("MARGIN")).Resolve();
-        if (Seen.Wants("radio.morse-reach", start.End.Thing)) Seen.Note("radio.morse-reach", start.End.Thing, bestMargin.ToString("0") + " dB by Morse");
+        // Radio 0.86.0: which key, the vehicle's or the manpack's own (a variant each, for rows 684 and the manpack's).
+        string keyedBy = start.End.Thing is VehiclePawn ? "Vehicle" : "Manpack";
+        if (Seen.Wants("radio.morse-reach", start.End.Thing, keyedBy)) Seen.Note("radio.morse-reach", start.End.Thing, bestMargin.ToString("0") + " dB by Morse", keyedBy);
         return new ConvoyReach(true, bestMetres / 1000.0, horizon / 1000.0, bestMargin, line, best.Tile, Morse: true);
     }
 

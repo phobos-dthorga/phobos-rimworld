@@ -47,6 +47,13 @@ public static class NoiseFloor
     }
 
     /// <summary>
+    /// The colony's man-made noise after a noise blanker (Radio 0.86.0; docs/development/radio-hf-upgrades.md): <paramref name="cutDb"/>
+    /// less of it, as the receiver gates out its clicks. Nothing nearby (−∞) stays nothing, and no blanker (0 dB or less) cuts nothing.
+    /// </summary>
+    public static double BlankedDbm(double localNoiseDbm, double cutDb) =>
+        double.IsNegativeInfinity(localNoiseDbm) || cutDb <= 0 ? localNoiseDbm : localNoiseDbm - cutDb;
+
+    /// <summary>
     /// A floor with jamming added: the jamming reaching the receiver's input (after its antenna's gain and its cable's loss),
     /// power-summed with the floor it hears anyway. Jamming of −∞ (none) leaves the floor as it was.
     /// </summary>

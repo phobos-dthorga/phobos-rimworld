@@ -21,6 +21,27 @@ public class BandDef : Def
     /// <summary>How a signal travels between tiles on this band (Radio 0.62.0): line of sight (VHF and up, the default), or HF's ground
     /// wave over the tiles' grounds at HF's own scale, with the atmosphere's noise at the receiver.</summary>
     public BandPath path = BandPath.LineOfSight;
+    /// <summary>
+    /// The width of one channel on this band, in Hz, or 0 for the rules' width (25 kHz) (Radio 0.86.0; the owner, 30 Nov 2026: "we
+    /// should probably change the 25 kHz channel width for HF, because on HF, that is [...] humongous"). HF's bands take 3 kHz. Capacity
+    /// only: it is what the link sheet and the waterfall say a channel is, never what decides a contact.
+    /// </summary>
+    public float channelWidthHz;
+
+    /// <summary>One channel's width on this band, in Hz: its own, else the rules'.</summary>
+    public float ChannelWidthHz => channelWidthHz > 0 ? channelWidthHz : RadioRulesDef.Current.channelWidthHz;
+
+    /// <summary>
+    /// A station's channel width, in Hz (Radio 0.86.0): the narrowest of its bands' widths, so an HF station's channels are HF's 3 kHz and
+    /// a VHF desk's the rules' 25 kHz. A station with no bands takes the rules' width.
+    /// </summary>
+    public static float ChannelWidthHzOf(IReadOnlyList<BandDef> bands)
+    {
+        if (bands.Count == 0) return RadioRulesDef.Current.channelWidthHz;
+        var narrowest = float.MaxValue;
+        foreach (var band in bands) narrowest = System.Math.Min(narrowest, band.ChannelWidthHz);
+        return narrowest;
+    }
 
     public override void PostLoad()
     {
@@ -33,6 +54,7 @@ public class BandDef : Def
         foreach (var error in base.ConfigErrors()) yield return error;
         if (lowMHz <= 0 || highMHz <= lowMHz) yield return $"{defName}: lowMHz and highMHz must be positive and in order";
         if (obstructionFactor <= 0) yield return $"{defName}: obstructionFactor must be positive";
+        if (channelWidthHz < 0) yield return $"{defName}: channelWidthHz must be 0 (the rules' width) or positive";
     }
 }
 
@@ -349,7 +371,9 @@ public class RadioRulesDef : Def
 
     /// <summary>
     /// The width of one channel, in Hz: 25 kHz, as on a trunked radio system (the owner, 24 Nov 2026). A mode takes as many as its
-    /// bandwidth needs, rounded up (Radio 0.7.0).
+    /// bandwidth needs, rounded up (Radio 0.7.0). A band may name its own (<see cref="BandDef.channelWidthHz"/>: HF's 3 kHz, Radio 0.86.0).
+    /// <para>The ledger counts every kind's uses at this width. On an HF station each use goes in the station's own SSB or Morse, which
+    /// fits one 3 kHz channel, so it takes one channel there too: the same count, which <c>ChannelsTests</c> holds.</para>
     /// </summary>
     public float channelWidthHz = 25000f;
 

@@ -74,6 +74,9 @@
     <centreMHz>7.1</centreMHz>
     <obstructionFactor>0.5</obstructionFactor>
     <path>Hf</path>
+    <!-- Radio 0.86.0 (the owner, 30 Nov 2026: 25 kHz on HF "is [...] humongous"): 3 kHz channels, as HF's channelised services space their
+         SSB channels (ITU Radio Regulations Appendix 17, named, not read). Capacity only. -->
+    <channelWidthHz>3000</channelWidthHz>
   </Phobos.Radio.BandDef>
 
   <Phobos.Radio.BandDef>
@@ -85,5 +88,6 @@
     <centreMHz>14.2</centreMHz>
     <obstructionFactor>0.5</obstructionFactor>
     <path>Hf</path>
+    <channelWidthHz>3000</channelWidthHz>
   </Phobos.Radio.BandDef>
 </Defs>

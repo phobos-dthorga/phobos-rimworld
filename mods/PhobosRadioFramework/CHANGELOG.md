@@ -23,6 +23,31 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.86.0] - 2026-11-30 - Draft
+
+The HF station's first upgrades (HF station upgrades, slice A)
+
+### Added
+
+- **The HF station takes upgrades** (the owner's cards of 30 November 2026;
+  [HF station upgrades](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-hf-upgrades.md)): the Morse
+  key, the second transceiver, and a new ALE controller, HF's selective call. It shows the Waterfall tab while that setting is on. Not
+  yet tested in game: row 850.
+- **The HF manpack has a Morse key of its own**, so a caravan carrying one stays in touch by Morse with an HF station that has a key,
+  with no keyed vehicle. Not yet tested in game: row 851.
+- **A noise blanker for every station** (the desk, the terminal and the HF station): the colony's own machines' noise 6 dB quieter to
+  its receiver, never the sky's or a jammer's. Not yet tested in game: row 852.
+
+### Changed
+
+- **HF's channels are 3 kHz wide** (the owner's word: 25 kHz on HF "is humongous"). The link sheet and waterfall say so; every use
+  still takes one channel, so who is served does not change. VHF and UHF keep 25 kHz.
+- **The second transceiver's description no longer promises ten colonists**: it doubles the station's channels, whatever it serves.
+
+### Fixed
+
+- **The waterfall's floor counts the receive preamplifier** when no radio is in touch; it read the bare receiver before.
+
 ## [0.85.0] - 2026-11-30 - Draft
 
 Your own missile batteries (radar slice 4, part 1)

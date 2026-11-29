@@ -43,6 +43,12 @@ public class CompProperties_Radio : CompProperties
     /// </summary>
     public bool relays;
     /// <summary>
+    /// Whether the radio has a Morse key of its own (Radio 0.86.0; docs/development/radio-hf-upgrades.md, the owner's card of 30 Nov 2026):
+    /// the HF manpack, as real military manpacks have a key socket. A station gets its key as an upgrade instead
+    /// (<see cref="Services.RadioUpgrades.HasMorseKey"/> reads both).
+    /// </summary>
+    public bool morseKey;
+    /// <summary>
     /// The radio's own gentle squelch as it engages (Radio 0.30.0; the owner, 27 Nov 2026: "a gentle squelch sound for each the vehicles,
     /// pawns, and base-stations whenever they engage the radios"): a hand-held or a vehicle's radio as it comes into touch with a station
     /// (RadioNetSounds), a station as it comes into use (its rare tick). Each kind of radio names its own, as each is its own speaker;

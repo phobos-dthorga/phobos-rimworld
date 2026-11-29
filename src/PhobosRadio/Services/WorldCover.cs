@@ -36,8 +36,8 @@ public sealed class WorldCoverSite
         Relay = relay;
     }
 
-    /// <summary>Whether this end's station has a Morse key (a base station's upgrade).</summary>
-    public static bool HasKey(RelayNode end) => end.End.Thing != null && RadioUpgrades.Figure(end.End.Thing, RadioUpgrades.MorseKey, 0f) >= 1f;
+    /// <summary>Whether this end has a Morse key: a station's upgrade, or a radio's own key (the manpack, Radio 0.86.0).</summary>
+    public static bool HasKey(RelayNode end) => end.End.Thing != null && RadioUpgrades.HasMorseKey(end.End.Thing);
 
     /// <summary>The highest aerial here over its tile's plain: aerial and site together.</summary>
     public double HighestMetres()

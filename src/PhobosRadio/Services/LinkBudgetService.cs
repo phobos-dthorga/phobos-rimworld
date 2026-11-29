@@ -67,13 +67,26 @@ public sealed class LinkEvaluation
 /// </summary>
 public static class LinkBudgetService
 {
+    /// <summary>
+    /// Seen in play (Radio 0.86.0): a station's noise blanker cutting the colony's noise on a link. One figure read first, so a station
+    /// without one costs a comparison; the note itself only while the setting is on and it has not been seen.
+    /// </summary>
+    private static void NoteBlanker(RadioEndpoint station, double heardNoiseDbm)
+    {
+        if (station.LocalNoiseCutDb <= 0f || double.IsNegativeInfinity(heardNoiseDbm) || !Seen.Wants("radio.noise-blanker", station.Thing)) return;
+        Seen.Note("radio.noise-blanker", station.Thing, "colony noise cut", null,
+            new[] { new KeyValuePair<string, double>("cutDb", station.LocalNoiseCutDb) });
+    }
+
     public static LinkEvaluation? Evaluate(Map map, RadioEndpoint a, RadioEndpoint b, NoiseService noise, RadioRulesDef rules,
         float metresPerCell)
     {
         var mode = a.Mode;
         var distanceMetres = a.Cell.DistanceTo(b.Cell) * metresPerCell;
-        var noiseAtA = noise.LocalNoiseDbm(a.Cell, metresPerCell);
-        var noiseAtB = noise.LocalNoiseDbm(b.Cell, metresPerCell);
+        // Radio 0.86.0: each receiver hears the colony's noise less its noise blanker's cut.
+        var noiseAtA = a.HeardNoiseDbm(noise.LocalNoiseDbm(a.Cell, metresPerCell));
+        var noiseAtB = b.HeardNoiseDbm(noise.LocalNoiseDbm(b.Cell, metresPerCell));
+        NoteBlanker(b, noiseAtB);
         var floorAtA = NoiseFloor.TotalDbm(mode.bandwidthHz, a.NoiseFigureDb, noiseAtA);
         var floorAtB = NoiseFloor.TotalDbm(mode.bandwidthHz, b.NoiseFigureDb, noiseAtB);
         var bands = rules.MarginBands;

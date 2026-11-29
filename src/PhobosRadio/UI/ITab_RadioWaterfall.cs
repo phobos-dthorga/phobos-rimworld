@@ -80,7 +80,7 @@ public class ITab_RadioWaterfall : ITab
         GUI.color = new Color(0.62f, 0.66f, 0.72f);
         Widgets.Label(new Rect(rect.x, fall.yMax + 24f, rect.width, 40f),
             radios.Count == 0 ? "PhobosRadio_WaterfallNobody".Translate() : "PhobosRadio_WaterfallNote".Translate(
-                (RadioRulesDef.Current.channelWidthHz / 1000f).ToString("0.#").Named("WIDTH"),
+                (BandDef.ChannelWidthHzOf(station.Bands) / 1000f).ToString("0.#").Named("WIDTH"),
                 Channels.RadiosPerUse(ChannelKindDef.LocalVoice.Mode.dutyCycle).Named("RADIOS")));
         GUI.color = Color.white;
         Text.Font = GameFont.Small;
@@ -113,7 +113,10 @@ public class ITab_RadioWaterfall : ITab
         else
         {
             var mode = station.Mode;
-            floorDbm = (float)NoiseFloor.TotalDbm(mode.bandwidthHz, station.Props.noiseFigureDb, RadioNet.For(station.parent.Map).NoiseAt(station.parent.Position));
+            // Radio 0.86.0: with its preamplifier and noise blanker, as the net weighs its links (it read the bare figure before).
+            floorDbm = (float)NoiseFloor.TotalDbm(mode.bandwidthHz, RadioUpgrades.NoiseFigureDb(station.parent, station.Props.noiseFigureDb),
+                NoiseFloor.BlankedDbm(RadioNet.For(station.parent.Map).NoiseAt(station.parent.Position),
+                    RadioUpgrades.Figure(station.parent, RadioUpgrades.NoiseBlankerDb, 0f)));
             neededDbm = floorDbm + mode.requiredSnrDb;
         }
         // Each served radio on the channel the ledger gives it: the band split into the station's channels (Radio 0.7.0).

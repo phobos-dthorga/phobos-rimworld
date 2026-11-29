@@ -419,7 +419,7 @@ public sealed class RadioCoverage : MapComponent, ICellBoolGiver
         {
             if (thing != station.parent && endpoint.Cell != thing.Position) continue;
             var end = new End(endpoint.Cell, endpoint.AntennaHeightMetres);
-            var noiseAtEnd = noise.LocalNoiseDbm(endpoint.Cell, metresPerCell);
+            var noiseAtEnd = endpoint.HeardNoiseDbm(noise.LocalNoiseDbm(endpoint.Cell, metresPerCell));
             foreach (var kind in Kinds())
             {
                 foreach (var band in kind.Bands)

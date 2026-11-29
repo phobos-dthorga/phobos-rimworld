@@ -29,6 +29,11 @@ public sealed class RadioEndpoint
     /// <summary>Whether its antenna lies flat, as a dipole does (Radio 0.62.0): HF's ground wave on such a link is horizontally polarised,
     /// and dies within a few kilometres. Whips and masts stand upright.</summary>
     public bool Horizontal { get; init; }
+    /// <summary>How much of the colony's man-made noise this end's noise blanker cuts, in dB (Radio 0.86.0): 0 without one.</summary>
+    public float LocalNoiseCutDb { get; }
+
+    /// <summary>The colony's man-made noise at this end's antenna as its receiver hears it, after its noise blanker (Radio 0.86.0).</summary>
+    public double HeardNoiseDbm(double noiseAtAntennaDbm) => Physics.NoiseFloor.BlankedDbm(noiseAtAntennaDbm, LocalNoiseCutDb);
 
     public RadioEndpoint(Thing thing, IntVec3 cell, CompRadio radio, IReadOnlyList<BandDef> bands, float antennaHeightMetres,
         float antennaGainDbi, IReadOnlyList<FeedSegment> feedline, string antennaLabel, IReadOnlyList<CompAmplifier>? amplifiers = null)
@@ -42,6 +47,7 @@ public sealed class RadioEndpoint
         ReceiveThroughAmplifiersDb = receiveLossDb;
         // A station's receive preamplifier (Radio 0.4.0); a hand-held takes no upgrades and keeps its own.
         NoiseFigureDb = RadioUpgrades.NoiseFigureDb(radio.parent, radio.Props.noiseFigureDb);
+        LocalNoiseCutDb = RadioUpgrades.Figure(radio.parent, RadioUpgrades.NoiseBlankerDb, 0f);
         Bands = bands;
         Mode = radio.Mode;
         AntennaLabel = antennaLabel;
