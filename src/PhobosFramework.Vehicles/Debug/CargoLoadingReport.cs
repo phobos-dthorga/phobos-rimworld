@@ -69,7 +69,10 @@ public static class CargoLoadingReport
         var giver = (WorkGiver_Scanner)giverDef.Worker;
         int total = 0, workOff = 0, notAllowed = 0, noWay = 0, noStack = 0, wouldTake = 0;
         string? firstTaker = null;
-        foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned.Concat(map.mapPawns.SpawnedColonyMechs))
+        // A copy, not the map's live lists: asking Vehicle Framework about one pawn can rebuild them mid-walk, which threw
+        // "Collection was modified" before anything was printed (owner's game, 30 Nov 2026).
+        List<Pawn> askable = map.mapPawns.FreeColonistsSpawned.Concat(map.mapPawns.SpawnedColonyMechs).ToList();
+        foreach (Pawn pawn in askable)
         {
             if (pawn.Downed || pawn.Drafted) continue;
             total++;

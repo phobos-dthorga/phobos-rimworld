@@ -22,6 +22,14 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.387.1] - 2026-11-30 - Draft
+
+The loading report runs again
+
+### Fixed
+
+- **The dev action "why is nobody loading this vehicle?" no longer fails before it prints**: it walked the map's live list of colonists while asking Vehicle Framework about each one, and that list changed under it, so it stopped with "Collection was modified" and said nothing. It now works from a copy. Not yet tested in game.
+
 ## [0.387.0] - 2026-11-29 - Draft
 
 A loop vehicle called up for a load, and the road channel's warning
