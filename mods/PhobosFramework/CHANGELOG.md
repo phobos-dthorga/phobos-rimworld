@@ -22,6 +22,16 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.386.1] - 2026-11-29 - Draft
+
+The canvas wall is drawn as canvas
+
+### Fixed
+
+- **The field tent's canvas wall was the game's smooth stone wall, tinted**: it is drawn as canvas now, by script, as the owner chose on
+  17 Nov 2026: a canvas top with sewn seams, the hanging canvas with its folds on an open south side, and poles at its ends, corners and
+  junctions, joining as the game's own walls do. Its menu icon is a short run of it. Not yet seen in game.
+
 ## [0.386.0] - 2026-11-29 - Draft
 
 An aircraft's radar sees through jamming close in

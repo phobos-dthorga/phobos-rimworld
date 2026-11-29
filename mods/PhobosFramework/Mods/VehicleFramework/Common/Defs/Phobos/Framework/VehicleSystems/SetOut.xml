@@ -4,7 +4,8 @@
     Set-out pieces (D'thorga Framework 0.121.0; docs/development/vehicle-trailers.md, B0.4): the canvas room a working trailer pitches beside itself.
     Walls and a door make a real room in the game's eyes, so work and cooking inside lose the outdoor penalties; the canvas roof keeps rain and
     the worst of the weather off. None of them can be built, deconstructed or moved by hand: the trailer that set them out takes them in again.
-    Their pictures are the game's own, used by path and tinted canvas (never copied). Not yet tested in game.
+    Their pictures are our own, tinted canvas: the flap bought, and the wall's atlas drawn by assets/vehicle-systems/draw_canvas_wall.py
+    (Framework 0.386.1; before, the game's smooth wall by path). Not yet tested in game.
   -->
   <ThingDef ParentName="BuildingBase">
     <defName>Phobos_CanvasWall</defName>
@@ -13,7 +14,7 @@
     <thingClass>Phobos.VehicleSystems.Building_PhobosCanvasWall</thingClass>
     <category>Building</category>
     <graphicData>
-      <texPath>Things/Building/Linked/Wall/Wall_Atlas_Smooth</texPath>
+      <texPath>Phobos/VehicleSystems/Camp/CanvasWall_Atlas</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <linkType>CornerFiller</linkType>
       <linkFlags>
@@ -21,7 +22,7 @@
       </linkFlags>
       <color>(176, 164, 128)</color>
     </graphicData>
-    <uiIconPath>Things/Building/Linked/WallSmooth_MenuIcon</uiIconPath>
+    <uiIconPath>Phobos/VehicleSystems/Camp/CanvasWall_MenuIcon</uiIconPath>
     <uiIconColor>(176, 164, 128)</uiIconColor>
     <altitudeLayer>Building</altitudeLayer>
     <passability>Impassable</passability>
