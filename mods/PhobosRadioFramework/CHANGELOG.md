@@ -23,6 +23,15 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.104.0] - 2026-11-30 - Draft
+
+A launch you can watch
+
+### Added
+
+- **A rocket rises from the silo at each launch**: straight up out of the silo with its flame, as a drop pod leaves, with the drop
+  pod's launch sound. Paid picture (the agent's lean ships until the owner picks). Slice 2 of the second night. Not yet seen in game.
+
 ## [0.103.0] - 2026-11-30 - Draft
 
 A window of satellite passes
@@ -71,7 +80,7 @@ Satellites: a launch silo, repeaters in orbit, and crosslinks
 
 - The planet does not turn under a satellite, as the game's world does not, so its path over the ground never changes: places far
   from it never see it. More satellites on other headings cover more of the world. One height for everything in orbit (400 km).
-- Launching shows smoke and a flash and sends a letter; there is no rocket to watch yet. Not yet tested in game.
+- Launching shows smoke and a flash and sends a letter; there is no rocket to watch yet (one rises from 0.104.0). Not yet tested in game.
 
 ## [0.100.0] - 2026-11-30 - Draft
 

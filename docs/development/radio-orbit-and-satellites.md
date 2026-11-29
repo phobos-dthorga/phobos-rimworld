@@ -77,7 +77,7 @@ All from [OrbitRule](../../src/PhobosRadio/Physics/OrbitRule.cs): the planet is 
   carries its exact place (`ISpaceNode`), so every hop to it is measured from where it really is, not from a tile.
 - The satellite's repeater is `PhobosRadio_SatelliteTransponder` (VHF and UHF, 5 W, 2 dBi) [authored]; a crosslink uses the same
   bands [simplification: real crosslinks use microwave or lasers].
-- The launch shows smoke, a flash and a letter, with no rocket to watch yet.
+- The launch shows a rocket rising straight up from the silo (Radio 0.104.0), with smoke, a flash and a letter.
 - Pictures: the owner's picks, silo try 1 and satellite try 2 (Radio 0.101.1); the button and map icon borrow them until the night
   run's icons (`night-19-satellite-icons.json`) ship.
 

@@ -140,6 +140,7 @@ public static class RadioSatelliteDefOf
 {
     public static ThingDef PhobosRadio_SatelliteTransponder = null!;
     public static WorldObjectDef PhobosRadio_SatelliteInOrbit = null!;
+    public static ThingDef PhobosRadio_RocketLeaving = null!;
     static RadioSatelliteDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RadioSatelliteDefOf));
 }
 
@@ -177,6 +178,8 @@ public static class Satellites
         var sat = (WorldObject_PhobosSatellite)WorldObjectMaker.MakeWorldObject(RadioSatelliteDefOf.PhobosRadio_SatelliteInOrbit);
         sat.Launch(map.Tile, Rand.Range(0f, 2f * Mathf.PI), "PhobosRadioSat_CallSign".Translate(number.Named("NUMBER")).Resolve());
         Find.WorldObjects.Add(sat);
+        // Radio 0.104.0: the rocket rises out of the silo, straight up.
+        SkyfallerMaker.SpawnSkyfaller(RadioSatelliteDefOf.PhobosRadio_RocketLeaving, silo.Position, map);
         for (int i = 0; i < 12; i++) FleckMaker.ThrowSmoke(silo.TrueCenter() + new Vector3(Rand.Range(-1.5f, 1.5f), 0f, Rand.Range(-1.5f, 1.5f)), map, 2.5f);
         FleckMaker.ThrowLightningGlow(silo.TrueCenter(), map, 3f);
         Find.LetterStack.ReceiveLetter("PhobosRadioSat_LaunchedLabel".Translate(sat.Label.Named("CALL")),

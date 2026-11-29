@@ -1,0 +1,81 @@
+[
+ {
+  "name": "sat-rocket",
+  "title": "Launch rocket rising (PhobosRadio_RocketLeaving)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1536,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/HfVertical.png",
+    "role": "our approved upright antenna from the same mod: match its camera (steep, from above and slightly in front), outline weight and finish; do not copy its shape"
+   },
+   {
+    "image": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/MissileLongRange.png",
+    "role": "our approved missile from the same mod: match its palette and finish only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_RocketLeaving, the rocket rising from the launch silo (docs/development/radio-orbit-and-satellites.md, slice 2: a launch you can watch)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/Rocket.png",
+   "size": "drawn about 2 cells wide and 4 tall as it rises; requested at 1024 by 1536",
+   "why": "drawn in the game world, so the paid service (assets/AGENTS.md); owner's go of 30 Nov 2026, up to a few dollars, two seeds"
+  },
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, exactly as Image 1 is drawn and as the game RimWorld draws its trees: we look mostly DOWN onto the object; its height is strongly foreshortened; its base at the BOTTOM of the canvas and its nose towards the TOP. No side-on view, no isometric angle, no tilt.\n\nCreate an ORIGINAL game sprite of a small white launch rocket lifting off, nose up. Image 1 is our approved upright antenna: match its camera, outline weight and finish; do not copy its shape. Image 2 is our approved missile: match its palette and finish only.\n\nPortrait canvas. The rocket fills about 85 percent of the canvas height, centred, on a plain pure white background. A slim white rocket body with a red nose cone at the top, a thin black band and two small dark fins near the base, and beneath it a short bright orange and yellow flame with a small puff of pale grey smoke at the very bottom.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no shadow on the ground."
+ },
+ {
+  "name": "sat-linear-item",
+  "title": "Linear-transponder satellite, packed (PhobosRadio_SatelliteLinear)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/Satellite.png",
+    "role": "our approved FM satellite on its cradle, the owner's pick: match its camera, cradle, outline weight, shading and finish; draw a DIFFERENT satellite on the same kind of cradle"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_SatelliteLinear, a linear-transponder satellite ready for launch (slice 4)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteLinear.png",
+   "size": "an item drawn at about 1.3 cells; requested at 1024",
+   "why": "an item lying in stockpiles, so the paid service"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite for a small communications satellite packed for launch, seen from directly above. Image 1 is our approved satellite on its cradle: match its camera, cradle, outline weight, shading and finish, but draw a DIFFERENT satellite.\n\nSquare canvas. The object fills about 75 percent of the canvas, centred, on a plain pure white background. Seen from above: a compact cube-shaped satellite body wrapped in silver-white foil, with four short folded antenna booms along its edges, two small crossed antennas and a small round sensor on top, and dark blue solar cells covering two of its faces, strapped onto the same kind of olive-grey steel transport cradle with two lifting eyes.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no shadow on the ground."
+ },
+ {
+  "name": "sat-geo-item",
+  "title": "Geostationary satellite, packed (PhobosRadio_SatelliteGeo)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/Satellite.png",
+    "role": "our approved FM satellite on its cradle, the owner's pick: match its camera, cradle, outline weight, shading and finish; draw a BIGGER, DIFFERENT satellite on a longer cradle"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_SatelliteGeo, a geostationary satellite ready for launch (slice 4)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteGeo.png",
+   "size": "an item drawn at about 1.6 cells; requested at 1024",
+   "why": "an item lying in stockpiles, so the paid service"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite for a large communications satellite packed for launch, seen from directly above. Image 1 is our approved small satellite on its cradle: match its camera, cradle, outline weight, shading and finish, but draw a BIGGER, DIFFERENT satellite.\n\nSquare canvas. The object fills about 85 percent of the canvas, centred, on a plain pure white background. Seen from above: a long box-shaped satellite body wrapped in crinkled gold foil, a large folded white dish antenna on top taking up half its length, long folded dark blue solar panel wings packed flat along both sides, and a small round engine nozzle at one end, strapped onto a long olive-grey steel transport cradle with four lifting eyes.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no shadow on the ground."
+ }
+]

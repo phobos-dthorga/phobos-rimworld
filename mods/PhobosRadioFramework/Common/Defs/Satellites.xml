@@ -157,6 +157,35 @@
     </comps>
   </ThingDef>
 
+  <!-- Radio 0.104.0: the rocket rising from the silo at a launch, straight up (a flat angle curve), as a drop pod leaves. Looks only: the
+       satellite is in orbit from the moment of launch. Paid art (satellites-2-paid.json); the owner picks. -->
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>PhobosRadio_RocketLeaving</defName>
+    <label>rocket (leaving)</label>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Satellites/Rocket</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutFlying</shaderType>
+      <drawSize>(2,3)</drawSize>
+    </graphicData>
+    <skyfaller>
+      <movementType>Decelerate</movementType>
+      <reversed>true</reversed>
+      <anticipationSound>DropPod_Leaving</anticipationSound>
+      <anticipationSoundTicks>-10</anticipationSoundTicks>
+      <ticksToImpactRange>
+        <min>-60</min>
+        <max>-60</max>
+      </ticksToImpactRange>
+      <angleCurve>
+        <points>
+          <li>(0, 0)</li>
+          <li>(1, 0)</li>
+        </points>
+      </angleCurve>
+    </skyfaller>
+  </ThingDef>
+
   <!-- A satellite in orbit, on the world map. Its icon is the satellite's own picture until the night run's icon ships. -->
   <WorldObjectDef>
     <defName>PhobosRadio_SatelliteInOrbit</defName>
