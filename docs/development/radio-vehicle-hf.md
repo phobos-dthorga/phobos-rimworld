@@ -16,7 +16,7 @@ The owner asked for it on 30 Nov 2026 ("Let's create some HF Transceiver upgrade
 - **Everything builds on [HF, the radio's Phase 2](radio-hf.md)** and [the HF station's upgrades](radio-hf-upgrades.md): the same
   bands, tables, ground wave, Morse and digital modes, and the one link budget.
 - **Cost** (the owner, 30 Nov 2026): "they are expensive, especially the smaller and more featurefull that they get". The figures are
-  the agent's; one question about them is open on the Decisions page (`vehicle-hf-transceiver-part`).
+  the agent's, and **the owner kept them in raw materials** (the Decisions page, 30 Nov 2026; [below](#the-owners-decision-on-cost-30-nov-2026)).
 - Marks: **[O]** the owner's, **[A]** the agent's, for the owner to revise. Every figure is **authored** unless its line names a source.
 
 ## The owner's cards (30 Nov 2026)
@@ -29,6 +29,15 @@ Each card as put; the chosen option first and marked.
 | 2 | Where does a vehicle's HF set go, and which vehicles take one? | **New HF bay, everything**: every land vehicle and boat gains an HF radio bay beside the voice radio bay, and aircraft and helicopters too, with the aircraft's aerial counted as a poor short wire | **New HF bay, land and boats** (the agent's lean): aircraft wait for a record of their own (real aircraft HF needs special antennas). **New HF bay, land only**: boats and aircraft keep what they have. **Share the voice radio bay**: no new bay; a vehicle carries either the dual-band radio or an HF set, never both |
 | 3 | How should a vehicle's HF antenna work? | **Its own bay, three antennas** (the agent's lean): a plain whip (cheap, poor, worst on 80 m); a motorised tuned whip (dear, clearly better on every band); and a long wire on a pole that only works while the vehicle is parked or the convoy halted (cheap, the best of the three). An HF set with no antenna fitted does nothing, and its line says so | **Two antennas, no halt wire**: the whip and the motorised whip only; nothing changes between moving and halted. **The whip comes with the set**: no antenna bay; every set includes a whip with one authored figure, as the manpack |
 | 4 | Should a vehicle's HF set also pass calls on from its dual-band radio? | **Yes, and to other factions**: a call from a hand-held goes home by HF when VHF cannot reach, the HF set is the convoy's own way home on the world map, and it also works far settlements from the road: logbook contacts and faction calls from a convoy, as the home HF station does | **Yes, hand-held to HF home** (the agent's lean): the first two, without the far settlements. **Convoy's own way home only**: hand-helds are passed on by VHF only, as today |
+
+### The owner's decision on cost (30 Nov 2026)
+
+Put on the Decisions page as `vehicle-hf-transceiver-part`: the three sets are priced in raw materials (about 370, 600 and 1,400
+silver's worth); should they be built from a part of their own, made at a bench?
+
+| Chosen | Not chosen |
+| --- | --- |
+| **Keep raw materials, as built** (the agent's lean): steel, plasteel, gold, components and (the compact set) advanced components; nothing new to make or draw | **A transceiver board part**: a new item made at a bench (one paid picture), one in the rack set, two in the mobile, three in the compact; a colony could make, stock and trade them, and the HF station and manpack could use it too. **Keep raw materials, but dearer**: the same recipes at about one and a half times the price |
 
 ## The pieces
 
@@ -154,7 +163,7 @@ Nothing here is game-free: it is RimWorld's vehicles and this radio's link budge
 
 ## Agent defaults, for the owner to revise
 
-- Every cost, weight, draw, work, skill and research gate in the tables above.
+- Every weight, draw, work, skill and research gate in the tables above. The sets' costs are the agent's figures, kept by the owner's decision.
 - Every antenna gain, the tuner losses (3 and 10 dB) and the engine's 6 dB.
 - VHF first, HF only when VHF finds none (cheapest, and it leaves every existing convoy as it was).
 - ALE as "works with nobody aboard".
