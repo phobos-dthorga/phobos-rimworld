@@ -92,6 +92,11 @@ All from [OrbitRule](../../src/PhobosRadio/Physics/OrbitRule.cs): the planet is 
   channels). FM 1 channel (as real FM birds); linear 8 [authored; every mode relayed, a simplification]; geostationary at
   35,786 km over the equator at the silo's longitude, UHF, 50 W, 13 dBi [authored], 4 channels, no Doppler. The silo learns the
   kind loaded through a prefix on `CompRefuelable.Refuel(List<Thing>)` (nobody else patches it).
+- **Slice 5, satellites age** (Radio 0.107.0; the setting **Satellites age**, on by default, as the owner's "real consequences"
+  view suggests; agent's default, for the owner to revise): the battery wears 1/240 a day; below half it is worn and the satellite
+  is silent while the ground beneath it is dark (sun glow under 0.05); a worn one dies about every 60 days on average, and a dead
+  one comes back in sunlight only about every 300 days [all authored, after AO-7]. **Risk** (shared rule): low to medium, one
+  satellite at a time and its cost, never people; its own setting turns it off.
 
 ## Step 3: crosslinks (built, Radio 0.101.0)
 

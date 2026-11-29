@@ -6,6 +6,11 @@
     "886": {"parts": {
       "launch": [{"key": "radio.satellite-launch"}]
     }},
+    "891": {"parts": {
+      "worn, quiet in shadow": [{"key": "radio.satellite-age", "variant": "worn"}],
+      "dead": [{"key": "radio.satellite-age", "variant": "dead"}],
+      "back from the dead": [{"key": "radio.satellite-age", "variant": "revived"}]
+    }},
     "890": {"parts": {
       "linear launched": [{"key": "radio.satellite-kind", "variant": "linear"}],
       "geostationary launched": [{"key": "radio.satellite-kind", "variant": "geostationary"}]

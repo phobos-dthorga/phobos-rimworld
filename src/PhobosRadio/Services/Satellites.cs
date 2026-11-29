@@ -53,6 +53,20 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
     string? passCache;
     int passCacheTick = -99999;
     ThingDef? payloadDef;
+    /// <summary>Its battery's health, 1 new (Radio 0.107.0, slice 5): it wears while the aging setting is on.</summary>
+    float battery = 1f;
+    SatelliteLife life = SatelliteLife.Sound;
+
+    /// <summary>How its life goes (Radio 0.107.0): sound, dead (its battery shorted), or back from the dead in sunlight only, as AO-7.</summary>
+    public enum SatelliteLife { Sound, Dead, Revived }
+
+    /// <summary>Whether it is silent now: dead; or, back from the dead or with a worn battery, in the planet's shadow (a geostationary
+    /// satellite is taken to be always in sunlight, a simplification: real ones pass through the shadow a few weeks a year).</summary>
+    public bool Silent => life == SatelliteLife.Dead
+        || ((life == SatelliteLife.Revived || battery < RadioRulesDef.Current.satelliteWornBattery) && InShadow);
+
+    bool InShadow => !Geostationary && Tile.Valid
+        && GenCelestial.CelestialSunGlow(Tile, Find.TickManager.TicksAbs) < RadioRulesDef.Current.satelliteShadowGlow;
 
     /// <summary>What it carries; a satellite from before Radio 0.106.0 is the first kind, an FM repeater.</summary>
     public PhobosSatellitePayload Payload => PhobosSatellitePayload.Of(payloadDef);
@@ -97,6 +111,7 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
     {
         base.Tick();
         if ((Find.TickManager.TicksGame + ID) % LookTicks != 0) return;
+        if (RadioMod.Settings.satellitesAge) Age();
         // Walk to the surface tile beneath it: a few degrees each look, so a short walk.
         Vector3 target = Direction * Find.WorldGrid.Surface.Radius;
         PlanetTile here = Tile;
@@ -109,8 +124,36 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
         if (here != Tile) Tile = here;
     }
 
-    /// <summary>Its relay node: a repeater at its exact place, its transponder the hop's far end.</summary>
-    public RelayNode? Node() =>
+    /// <summary>
+    /// Ages it once a look (Radio 0.107.0; the setting, on by default): the battery wears over about a game year; a worn satellite may
+    /// one day go dead (its battery shorts), and a dead one may, rarely, come back working in sunlight only, as AO-7 did in 2002 after
+    /// 21 years. Cost: a subtraction and, while worn or dead, one roll a look.
+    /// </summary>
+    void Age()
+    {
+        var rules = RadioRulesDef.Current;
+        battery = Mathf.Max(0f, battery - rules.satelliteBatteryWearPerDay * LookTicks / GenDate.TicksPerDay);
+        if (life == SatelliteLife.Sound && battery < rules.satelliteWornBattery
+            && Rand.MTBEventOccurs(rules.satelliteDeathMeanDays, GenDate.TicksPerDay, LookTicks))
+        {
+            life = SatelliteLife.Dead;
+            Find.LetterStack.ReceiveLetter("PhobosRadioSat_DiedLabel".Translate(Label.Named("CALL")), "PhobosRadioSat_Died".Translate(Label.Named("CALL")),
+                LetterDefOf.NegativeEvent, new GlobalTargetInfo(this));
+            if (Seen.Wants("radio.satellite-age", null, "dead")) Seen.Note("radio.satellite-age", null, Label, "dead");
+        }
+        else if (life == SatelliteLife.Dead && Rand.MTBEventOccurs(rules.satelliteReviveMeanDays, GenDate.TicksPerDay, LookTicks))
+        {
+            life = SatelliteLife.Revived;
+            Find.LetterStack.ReceiveLetter("PhobosRadioSat_RevivedLabel".Translate(Label.Named("CALL")), "PhobosRadioSat_Revived".Translate(Label.Named("CALL")),
+                LetterDefOf.PositiveEvent, new GlobalTargetInfo(this));
+            if (Seen.Wants("radio.satellite-age", null, "revived")) Seen.Note("radio.satellite-age", null, Label, "revived");
+        }
+        else if (life == SatelliteLife.Sound && battery < rules.satelliteWornBattery && InShadow && Seen.Wants("radio.satellite-age", null, "worn"))
+            Seen.Note("radio.satellite-age", null, Label + ", battery " + battery.ToStringPercent(), "worn");
+    }
+
+    /// <summary>Its relay node: a repeater at its exact place, its transponder the hop's far end; none while it is silent.</summary>
+    public RelayNode? Node() => Silent ? null :
         SettlementRadios.EndFor(Payload.transponder ?? RadioSatelliteDefOf.PhobosRadio_SatelliteTransponder) is { } end
             ? new RelayNode(end, Tile, Label, this, Repeater: true, Channels: Payload.channels, Airborne: true, Moving: Moves)
             : null;
@@ -133,6 +176,7 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
         }
         if (text.Length > 0) text.AppendLine();
         if (payloadDef != null) text.AppendLine(payloadDef.LabelCap);
+        text.AppendLine(LifeText());
         text.Append(passCache);
         return text.ToString();
     }
@@ -145,6 +189,21 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
         Scribe_Values.Look(ref launchedTick, "PhobosSatLaunched");
         Scribe_Values.Look(ref call, "PhobosSatCall", "");
         Scribe_Defs.Look(ref payloadDef, "PhobosSatPayload");
+        Scribe_Values.Look(ref battery, "PhobosSatBattery", 1f);
+        Scribe_Values.Look(ref life, "PhobosSatLife", SatelliteLife.Sound);
+    }
+
+    /// <summary>Its life and battery in words, for its inspect text.</summary>
+    string LifeText()
+    {
+        string line = life switch
+        {
+            SatelliteLife.Dead => "PhobosRadioSat_LifeDead".Translate().Resolve(),
+            SatelliteLife.Revived => "PhobosRadioSat_LifeRevived".Translate().Resolve(),
+            _ when battery < RadioRulesDef.Current.satelliteWornBattery => "PhobosRadioSat_LifeWorn".Translate(battery.ToStringPercent().Named("BATTERY")).Resolve(),
+            _ => "PhobosRadioSat_LifeSound".Translate(battery.ToStringPercent().Named("BATTERY")).Resolve(),
+        };
+        return Silent ? line + " " + "PhobosRadioSat_SilentNow".Translate().Resolve() : line;
     }
 
     internal Vec3 U => ToVec(u);

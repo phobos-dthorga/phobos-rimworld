@@ -23,6 +23,17 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.107.0] - 2026-11-30 - Draft
+
+Satellites age
+
+### Added
+
+- **Satellites age** (a setting, on by default): a satellite's battery wears out over about a game year. Once worn it goes quiet
+  whenever it is in the planet's shadow; now and then a worn one goes silent for good, and very rarely a silent one comes back,
+  working in sunlight only, as the real AO-7 did in 2002 after 21 years. Letters tell of both; its inspect text shows its battery.
+  A geostationary satellite never goes quiet in shadow (a simplification). Slice 5 of the second night. Not yet tested in game.
+
 ## [0.106.0] - 2026-11-30 - Draft
 
 More kinds of satellite: linear and geostationary

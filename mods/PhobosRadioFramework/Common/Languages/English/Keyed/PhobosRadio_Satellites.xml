@@ -28,5 +28,16 @@
   <PhobosRadioSat_PassAlways>Always over {HOME}: it never moves in the sky.</PhobosRadioSat_PassAlways>
   <PhobosRadioSat_PassNeverLow>Never over {HOME}: it stands too low in the sky there, or below the horizon.</PhobosRadioSat_PassNeverLow>
   <PhobosRadioSat_LoadedKind>Loaded: {KIND}</PhobosRadioSat_LoadedKind>
+  <PhobosRadio_SettingSatellitesAge>Satellites age</PhobosRadio_SettingSatellitesAge>
+  <PhobosRadio_SettingSatellitesAgeDesc>A satellite's battery wears out over about a year. Once worn, the satellite goes quiet whenever it is in the planet's shadow; now and then a worn one goes dead for good, and very rarely a dead one comes back to life, working in sunlight only, as a real satellite did after 21 years. Off: satellites never age.</PhobosRadio_SettingSatellitesAgeDesc>
+  <PhobosRadioSat_LifeSound>Battery: {BATTERY}.</PhobosRadioSat_LifeSound>
+  <PhobosRadioSat_LifeWorn>Battery worn ({BATTERY}): it goes quiet in the planet's shadow.</PhobosRadioSat_LifeWorn>
+  <PhobosRadioSat_LifeDead>Silent: its battery has failed.</PhobosRadioSat_LifeDead>
+  <PhobosRadioSat_LifeRevived>Back from the dead: it works in sunlight only, with no battery at all.</PhobosRadioSat_LifeRevived>
+  <PhobosRadioSat_SilentNow>Silent now.</PhobosRadioSat_SilentNow>
+  <PhobosRadioSat_DiedLabel>{CALL} silent</PhobosRadioSat_DiedLabel>
+  <PhobosRadioSat_Died>The satellite {CALL} has gone silent: its worn battery has failed, and nothing is heard from it now. Satellites have come back from this before, years later, but do not count on it.</PhobosRadioSat_Died>
+  <PhobosRadioSat_RevivedLabel>{CALL} is back</PhobosRadioSat_RevivedLabel>
+  <PhobosRadioSat_Revived>The satellite {CALL}, silent for so long, is on the air again! Its dead battery has given way completely, so its solar panels feed the radio directly: it works whenever it is in sunlight, and goes quiet in the planet's shadow.</PhobosRadioSat_Revived>
   <PhobosRadioSat_NoHomes>No home on the ground to pass over.</PhobosRadioSat_NoHomes>
 </LanguageData>

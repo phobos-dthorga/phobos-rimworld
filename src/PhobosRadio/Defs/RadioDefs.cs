@@ -758,6 +758,17 @@ public class RadioRulesDef : Def
     public float satelliteSpeedMetresPerSecond = 7670f;
     /// <summary>The most an untracked Doppler shift costs, in dB [authored]: a signal pushed past its channel's edge.</summary>
     public float dopplerLossCapDb = 10f;
+    // Satellites age (Radio 0.107.0, slice 5): every figure authored, after AO-7's story.
+    /// <summary>How much of a satellite's battery wears away a day [authored]: 1/240, so about a game year from new to empty.</summary>
+    public float satelliteBatteryWearPerDay = 1f / 240f;
+    /// <summary>Below this a battery is worn, and its satellite goes quiet in the planet's shadow [authored].</summary>
+    public float satelliteWornBattery = 0.5f;
+    /// <summary>A worn satellite's battery shorts, and it goes dead, about this often on average, in days [authored].</summary>
+    public float satelliteDeathMeanDays = 60f;
+    /// <summary>A dead satellite comes back, in sunlight only, about this rarely on average, in days [authored]: AO-7 took 21 years.</summary>
+    public float satelliteReviveMeanDays = 300f;
+    /// <summary>The sun's glow on the ground beneath, below which a satellite counts as in the planet's shadow [approximation].</summary>
+    public float satelliteShadowGlow = 0.05f;
 
     public Physics.MarginBands MarginBands => new(marginalDb, workableDb, cleanDb);
 

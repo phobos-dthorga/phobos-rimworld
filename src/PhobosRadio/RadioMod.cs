@@ -99,6 +99,12 @@ public class RadioSettings : ModSettings
     public int satelliteLapMinutes = 360;
 
     /// <summary>
+    /// Whether satellites age (Radio 0.107.0): their batteries wear, a worn one goes quiet in the planet's shadow, and now and then one goes
+    /// dead, or rarely comes back. On by default: it can cost a satellite, so it has its own setting (the shared design rule).
+    /// </summary>
+    public bool satellitesAge = true;
+
+    /// <summary>
     /// Whether a hostile settlement that hears a trader caravan asked for by radio may ambush it on its way (Radio 0.53.0; the owner's card of
     /// 27 Nov 2026, "Ambush the trader"). A moderate risk (goodwill spent, a trade lost, no colonist at stake): on by default.
     /// </summary>
@@ -203,6 +209,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref orbitFoundOnlyByRadar, "orbitFoundOnlyByRadar");
         Scribe_Values.Look(ref orbitShownOnlyWhileCovered, "orbitShownOnlyWhileCovered");
         Scribe_Values.Look(ref satelliteLapMinutes, "satelliteLapMinutes", 360);
+        Scribe_Values.Look(ref satellitesAge, "satellitesAge", true);
         Scribe_Values.Look(ref listenersAmbushTraders, "listenersAmbushTraders", true);
         Scribe_Values.Look(ref jammingReachesRadios, "jammingReachesRadios", true);
         Scribe_Values.Look(ref ownCallsign, "ownCallsign", "");
@@ -462,6 +469,8 @@ public class RadioMod : SettingsBookMod
         list.Section("PhobosRadio_SectionSatellites".Translate());
         list.Radio("PhobosRadio_SettingSatelliteLap".Translate(), ref s.satelliteLapMinutes, Defaults.satelliteLapMinutes,
             Services.Satellites.LapPresetMinutes, m => ("PhobosRadio_SettingSatelliteLap" + m).Translate(), tip: "PhobosRadio_SettingSatelliteLapDesc".Translate());
+        list.Check("PhobosRadio_SettingSatellitesAge".Translate(), ref s.satellitesAge, Defaults.satellitesAge,
+            "PhobosRadio_SettingSatellitesAgeDesc".Translate());
     }
 
     static void DrawWorldMap(SettingsList list)
