@@ -66,7 +66,6 @@ public class CompRadar : ThingComp
     private Material? antennaMat;
     private float rainMmPerHour;
     private double burnThroughMetres = double.PositiveInfinity;
-    private static readonly List<RadarJamField> jammers = new();
 
     public CompProperties_Radar Props => (CompProperties_Radar)props;
 
@@ -148,21 +147,7 @@ public class CompRadar : ThingComp
         Map map = parent.Map;
         bool frozen = map.weatherManager.SnowRate > 0.01f || map.mapTemperature.OutdoorTemp <= 0f;
         float rain = frozen ? 0f : map.weatherManager.RainRate * rules.radarRainMmPerHourPerRainRate;
-        double through = double.PositiveInfinity;
-        jammers.Clear();
-        RadarTargets.Jammers(map, jammers);
-        Faction? own = parent.Faction;
-        double resistance = JamResistance;
-        float metresPerCell = RadioMod.Settings.metresPerCell;
-        foreach (RadarJamField field in jammers)
-        {
-            if (field.RadiusCells <= 0f || field.Source == parent) continue;
-            if (field.Faction != null && (field.Faction == own || (own != null && !field.Faction.HostileTo(own)))) continue;
-            float dx = parent.DrawPos.x - field.Centre.x, dz = parent.DrawPos.z - field.Centre.z;
-            double distance = Math.Sqrt(dx * dx + dz * dz);
-            if (distance > rules.radarJamReachRadii * field.RadiusCells) continue;
-            through = Math.Min(through, BurnThroughRule.Range(distance, field.RadiusCells, resistance) * metresPerCell);
-        }
+        double through = RadarJamming.ThroughMetres(parent, JamResistance);
         bool changed = Math.Abs(rain - rainMmPerHour) > 0.01f || !through.Equals(burnThroughMetres);
         rainMmPerHour = rain;
         burnThroughMetres = through;

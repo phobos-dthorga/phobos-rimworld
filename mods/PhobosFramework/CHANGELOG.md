@@ -22,6 +22,21 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.388.0] - 2026-11-30 - Draft
+
+Air defence sees every aircraft, and a held raid can be thinned
+
+### Added
+
+- **A held raid's size can change while it waits** (for the Radio Framework's missile batteries, radar slice 4): the raid and the
+  record that keeps it from being held twice change together, and a raid called off drops its record. Not yet tested in game: rows 847
+  and 848.
+
+### Changed
+
+- **Air defence is told of every hostile aircraft in the air over a map**, on our own flight or another flight mod's (the Harrier's,
+  the Hind's). Before, only aircraft on our own flight were named, so InterRim Ballistic Missile's CIWS never saw the others.
+
 ## [0.387.1] - 2026-11-30 - Draft
 
 The loading report runs again

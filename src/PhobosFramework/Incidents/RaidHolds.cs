@@ -37,6 +37,26 @@ public static class RaidHolds
     public static void MarkHeld(FiringIncident fi, int fireTick) => GameComponent_PhobosRaidHolds.Current?.Add(fi, fireTick);
 
     /// <summary>
+    /// Changes a held raid's points while it waits (Framework 0.388.0; air defence thinning a raid on its way in): the raid's own points and
+    /// its record together, since the record knows its raid by its points. False when no record of ours matches it; nothing is changed then.
+    /// </summary>
+    public static bool SetPoints(FiringIncident fi, float points)
+    {
+        if (fi?.parms == null || GameComponent_PhobosRaidHolds.Current?.Find(fi) is not { } record) return false;
+        fi.parms.points = points;
+        record.points = points;
+        return true;
+    }
+
+    /// <summary>Drops a held raid's record (Framework 0.388.0): the raid was called off before it came. False when none matches it.</summary>
+    public static bool Forget(FiringIncident fi)
+    {
+        if (fi?.parms == null || GameComponent_PhobosRaidHolds.Current is not { } holds || holds.Find(fi) is not { } record) return false;
+        holds.Remove(record);
+        return true;
+    }
+
+    /// <summary>
     /// Called when a stand-down is seen working: another mod's hold let a raid go because it had been held already.
     /// </summary>
     internal static void NoteStoodDown(string whose)

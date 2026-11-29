@@ -1,0 +1,693 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Air defence: your own missile batteries (Radio 0.85.0; docs/development/radar-and-air-defence.md, slice 4: RD10 and RD11; the owner's
+    cards of 30 Nov 2026).
+
+    This folder loads only once LoadFolders.xml lists it, which waits for the launchers', the fire-control radars' and the missiles' own
+    pictures (paid art, the owner's pick, one card each): the owner's rule is real art before a first test. Until then the code runs with no
+    battery to run.
+
+    Three systems, each a launcher and its own fire-control radar, with real envelopes (the owner's card). The sources are listed in the
+    record under "Sources: the three systems"; a figure with one source says approximate, and a figure with none says authored.
+
+      short-range, after the Rapier (the original towed system):
+        range 400 m to 6.8 km (armyrecognition.com); ceiling 3,000 m (missilery.info, FAS); floor authored 0 (it was built against low
+        fliers; missilery.info gives 150 m); single-shot kill 0.7 (missilery.info only: approximate); 4 missiles on the launcher (missilery.info).
+      medium-range, after the basic Hawk (MIM-23A):
+        range to 25 km, ceiling 13,700 m (designation-systems.net); least range 1.5 km and floor 60 m are the improved model's
+        (designation-systems.net: approximate for the basic one); single-shot kill 0.56 (Jane's Land-Based Air Defence 1996-97, as quoted by
+        Wikipedia); 3 missiles on the launcher (designation-systems.net).
+      long-range, after the S-75 Dvina (SA-2):
+        range 7 km to 35 km, ceiling 27 km (FAS); floor 450 m (Vestnik PVO, as quoted by Wikipedia); 1 missile on the launcher (FAS);
+        single-shot kill authored 0.3: none is published, and the Soviet rule of three or four missiles a target (FAS) comes to about two in
+        three for a salvo of three at 0.3.
+
+    Each fire-control radar guides one target at first (the owner's word: "primitive versions handling a single threat but with upgrades,
+    come more benefits"): the Hawk's illuminator and the S-75's Fan Song each engaged one target at a time (16va.be, FAS); the original
+    Rapier's one is inferred. The second tracker and the phased array are authored upgrades.
+
+    Raiders a hit accounts for (1, 2, 3), cycle times, costs, power draws, work and research costs are authored gameplay figures. Missile
+    masses are approximate: about 45 kg, 590 kg and 2,300 kg (Wikipedia's pages for each).
+  -->
+
+  <!-- ===== Research ===== -->
+
+  <ResearchProjectDef>
+    <defName>PhobosRadio_AirDefence</defName>
+    <label>surface-to-air missiles</label>
+    <description>A small guided missile, steered by radio along the line its own radar holds on the target. Unlocks the short-range missile launcher, its fire-control radar and its missiles: enough to shoot at drop pods and low aircraft right over the colony.</description>
+    <baseCost>2400</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_Radar</li>
+    </prerequisites>
+    <researchViewX>13.00</researchViewX>
+    <researchViewY>6.40</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosRadio_MediumAirDefence</defName>
+    <label>medium-range air defence</label>
+    <description>A bigger missile that homes on the echo of a radar kept on its target. Unlocks the medium-range launcher, its illuminator radar and its missiles, which reach raids while they are still tens of kilometres out, and the second tracker upgrade.</description>
+    <baseCost>3600</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_AirDefence</li>
+    </prerequisites>
+    <researchViewX>14.00</researchViewX>
+    <researchViewY>6.40</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosRadio_LongAirDefence</defName>
+    <label>long-range air defence</label>
+    <description>A two-stage missile the size of a small aircraft, for targets flying high and far. Unlocks the long-range launcher, its guidance radar and its missiles. It cannot reach anything flying low.</description>
+    <baseCost>4800</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_MediumAirDefence</li>
+      <li>PhobosRadio_LongRangeRadar</li>
+    </prerequisites>
+    <researchViewX>15.00</researchViewX>
+    <researchViewY>6.40</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosRadio_PhasedArray</defName>
+    <label>phased-array fire control</label>
+    <description>An antenna that steers its beam with no moving parts, fast enough to hold several targets at once. Unlocks the phased-array upgrade for medium and long-range fire-control radars.</description>
+    <baseCost>5000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_LongAirDefence</li>
+    </prerequisites>
+    <researchViewX>16.00</researchViewX>
+    <researchViewY>6.40</researchViewY>
+  </ResearchProjectDef>
+
+  <!-- ===== Missiles: items, hauled to a launcher as fuel is, one spent a shot ===== -->
+
+  <ThingDef Name="PhobosRadio_MissileItemBase" ParentName="ResourceBase" Abstract="True">
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <tickerType>Never</tickerType>
+    <techLevel>Industrial</techLevel>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <tradeability>Sellable</tradeability>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Cook</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers>
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_MissileItemBase">
+    <defName>PhobosRadio_MissileShortRange</defName>
+    <label>short-range missile</label>
+    <description>A small surface-to-air missile for the short-range launcher, steered by radio along its radar's line of sight. It reaches about 7 km out and 3 km up, and is the only missile that arms quickly enough to fire at pods and aircraft right over the colony. Approximate figures, after the Rapier.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/AirDefence/MissileShortRange</texPath>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <stackLimit>8</stackLimit>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Mass>45</Mass>
+      <Flammability>0.6</Flammability>
+      <WorkToMake>6000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>30</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+      <Chemfuel>15</Chemfuel>
+    </costList>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>PhobosRadio_AirDefence</researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_MissileItemBase">
+    <defName>PhobosRadio_MissileMediumRange</defName>
+    <label>medium-range missile</label>
+    <description>A surface-to-air missile for the medium-range launcher. It homes on the echo of the illuminator radar kept on its target, from about 1.5 km to 25 km out and from 60 m up to nearly 14 km. Too slow to arm to fire over the colony itself. Approximate figures, after the Hawk.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/AirDefence/MissileMediumRange</texPath>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <stackLimit>3</stackLimit>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Mass>590</Mass>
+      <Flammability>0.6</Flammability>
+      <WorkToMake>16000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>120</Steel>
+      <Plasteel>10</Plasteel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+      <Chemfuel>60</Chemfuel>
+    </costList>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>PhobosRadio_MediumAirDefence</researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_MissileItemBase">
+    <defName>PhobosRadio_MissileLongRange</defName>
+    <label>long-range missile</label>
+    <description>A two-stage surface-to-air missile for the long-range launcher, steered by radio from its guidance radar. It reaches from about 7 km to 35 km out and up to 27 km, but nothing flying below about 450 m. Approximate figures, after the S-75.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/AirDefence/MissileLongRange</texPath>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Mass>2300</Mass>
+      <Flammability>0.6</Flammability>
+      <WorkToMake>30000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>300</Steel>
+      <Plasteel>20</Plasteel>
+      <ComponentIndustrial>10</ComponentIndustrial>
+      <Chemfuel>150</Chemfuel>
+    </costList>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>PhobosRadio_LongAirDefence</researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- ===== Missiles in flight ===== -->
+
+  <ThingDef Name="PhobosRadio_MissileFlyingBase" ParentName="EtherealThingBase" Abstract="True">
+    <thingClass>Phobos.Radio.PhobosSamMissile</thingClass>
+    <useHitPoints>false</useHitPoints>
+    <drawOffscreen>true</drawOffscreen>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>Skyfaller</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <selectable>false</selectable>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_MissileFlyingBase">
+    <defName>PhobosRadio_MissileShortRangeFlying</defName>
+    <label>short-range missile</label>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/AirDefence/MissileShortRangeFlying</texPath>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_MissileFlyingBase">
+    <defName>PhobosRadio_MissileMediumRangeFlying</defName>
+    <label>medium-range missile</label>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/AirDefence/MissileMediumRangeFlying</texPath>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_MissileFlyingBase">
+    <defName>PhobosRadio_MissileLongRangeFlying</defName>
+    <label>long-range missile</label>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/AirDefence/MissileLongRangeFlying</texPath>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <!-- ===== Launchers and fire-control radars ===== -->
+
+  <ThingDef Name="PhobosRadio_AirDefenceBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>Building</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.5</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <rotatable>false</rotatable>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>PhobosRadio_Architect</designationCategory>
+    <tickerType>Rare</tickerType>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+  </ThingDef>
+
+  <!-- Short-range: after the Rapier. -->
+  <ThingDef ParentName="PhobosRadio_AirDefenceBase">
+    <defName>PhobosRadio_LauncherShortRange</defName>
+    <label>short-range missile launcher</label>
+    <description>A small launcher with four short-range missiles on its rails. It fires at hostile drop pods and aircraft over the colony, and at air raids in their last few kilometres, when a short-range fire-control radar within 25 cells has a free channel and a radar station sees the target. It cannot reach above 3 km, so it does nothing to a drop's carrier on its way in. Needs open sky over all of it.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/AirDefence/LauncherShortRange</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <shadowData>
+        <volume>(1.6,0.5,1.6)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(2,2)</size>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>5000</WorkToBuild>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <costList>
+      <Steel>150</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <uiOrder>2300</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>100</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelLabel>Missiles</fuelLabel>
+        <fuelGizmoLabel>Missiles</fuelGizmoLabel>
+        <outOfFuelMessage>No missiles</outOfFuelMessage>
+        <fuelFilter>
+          <thingDefs>
+            <li>PhobosRadio_MissileShortRange</li>
+          </thingDefs>
+        </fuelFilter>
+        <fuelCapacity>4</fuelCapacity>
+        <fuelMultiplier>1</fuelMultiplier>
+        <initialFuelPercent>0</initialFuelPercent>
+        <autoRefuelPercent>0.99</autoRefuelPercent>
+        <fuelConsumptionRate>0</fuelConsumptionRate>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <showFuelGizmo>true</showFuelGizmo>
+        <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
+        <factorByDifficulty>false</factorByDifficulty>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_SamLauncher">
+        <system>short</system>
+        <minRangeMetres>400</minRangeMetres>
+        <maxRangeMetres>6800</maxRangeMetres>
+        <minHeightMetres>0</minHeightMetres>
+        <maxHeightMetres>3000</maxHeightMetres>
+        <singleShotKill>0.7</singleShotKill>
+        <raidersPerHit>1</raidersPerHit>
+        <cycleTicks>250</cycleTicks>
+        <reloadTicks>90</reloadTicks>
+        <aircraftDamage>120</aircraftDamage>
+        <missileFlyingDef>PhobosRadio_MissileShortRangeFlying</missileFlyingDef>
+        <launchSound>RocketswarmLauncher_Fire</launchSound>
+        <hitSound>Explosion_Bomb</hitSound>
+        <railsTexPath>Phobos/Radio/Things/AirDefence/LauncherShortRangeRails</railsTexPath>
+        <railsDrawSize>(2,2)</railsDrawSize>
+        <missileOffsets>
+          <li>(-0.55,0,0.1)</li>
+          <li>(0.55,0,0.1)</li>
+          <li>(-0.3,0,0.1)</li>
+          <li>(0.3,0,0.1)</li>
+        </missileOffsets>
+        <missileDrawSize>(1,1)</missileDrawSize>
+      </li>
+    </comps>
+    <researchPrerequisites>
+      <li>PhobosRadio_AirDefence</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_AirDefenceBase">
+    <defName>PhobosRadio_FireControlShortRange</defName>
+    <label>short-range fire-control radar</label>
+    <description>A small tracking radar on a trailer. A radar station finds a target; this one holds a narrow beam on it and steers a short-range missile along that line. It guides one missile at one target at a time, for every short-range launcher within 25 cells; the second tracker upgrade makes it two. Needs open sky over all of it.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/AirDefence/FireControlShortRange</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <shadowData>
+        <volume>(1.6,0.6,1.6)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(2,2)</size>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>6000</WorkToBuild>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <costList>
+      <Steel>120</Steel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <uiOrder>2301</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <shortCircuitInRain>true</shortCircuitInRain>
+        <basePowerConsumption>800</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Radio.CompProperties_FireControlRadar">
+        <system>short</system>
+        <bandLabel>K-band</bandLabel>
+        <channels>1</channels>
+        <linkCells>25</linkCells>
+        <!-- Authored: a small tracker, 20 kW peak, 38 dBi from a narrow beam. -->
+        <peakPowerWatts>20000</peakPowerWatts>
+        <antennaGainDbi>38</antennaGainDbi>
+        <dishTexPath>Phobos/Radio/Things/AirDefence/FireControlShortRangeDish</dishTexPath>
+        <dishDrawSize>(1.8,1.8)</dishDrawSize>
+      </li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+    </comps>
+    <researchPrerequisites>
+      <li>PhobosRadio_AirDefence</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- Medium-range: after the basic Hawk. -->
+  <ThingDef ParentName="PhobosRadio_AirDefenceBase">
+    <defName>PhobosRadio_LauncherMediumRange</defName>
+    <label>medium-range missile launcher</label>
+    <description>A towed launcher with three medium-range missiles. It fires at drop and air raids while they are still on their way in, from about 25 km out, when a medium-range illuminator radar within 30 cells has a free channel and the raid has been identified. Its missiles take too long to arm to fire over the colony itself. Needs open sky over all of it.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/AirDefence/LauncherMediumRange</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+      <shadowData>
+        <volume>(2.4,0.6,2.4)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(3,3)</size>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <WorkToBuild>9000</WorkToBuild>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <costList>
+      <Steel>300</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <uiOrder>2310</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>150</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelLabel>Missiles</fuelLabel>
+        <fuelGizmoLabel>Missiles</fuelGizmoLabel>
+        <outOfFuelMessage>No missiles</outOfFuelMessage>
+        <fuelFilter>
+          <thingDefs>
+            <li>PhobosRadio_MissileMediumRange</li>
+          </thingDefs>
+        </fuelFilter>
+        <fuelCapacity>3</fuelCapacity>
+        <fuelMultiplier>1</fuelMultiplier>
+        <initialFuelPercent>0</initialFuelPercent>
+        <autoRefuelPercent>0.99</autoRefuelPercent>
+        <fuelConsumptionRate>0</fuelConsumptionRate>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <showFuelGizmo>true</showFuelGizmo>
+        <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
+        <factorByDifficulty>false</factorByDifficulty>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_SamLauncher">
+        <system>medium</system>
+        <minRangeMetres>1500</minRangeMetres>
+        <maxRangeMetres>25000</maxRangeMetres>
+        <minHeightMetres>60</minHeightMetres>
+        <maxHeightMetres>13700</maxHeightMetres>
+        <singleShotKill>0.56</singleShotKill>
+        <raidersPerHit>2</raidersPerHit>
+        <cycleTicks>500</cycleTicks>
+        <reloadTicks>180</reloadTicks>
+        <aircraftDamage>400</aircraftDamage>
+        <missileFlyingDef>PhobosRadio_MissileMediumRangeFlying</missileFlyingDef>
+        <launchSound>RocketswarmLauncher_Fire</launchSound>
+        <hitSound>Explosion_Bomb</hitSound>
+        <railsTexPath>Phobos/Radio/Things/AirDefence/LauncherMediumRangeRails</railsTexPath>
+        <railsDrawSize>(3,3)</railsDrawSize>
+        <missileOffsets>
+          <li>(-0.7,0,0.2)</li>
+          <li>(0,0,0.2)</li>
+          <li>(0.7,0,0.2)</li>
+        </missileOffsets>
+        <missileDrawSize>(2,2)</missileDrawSize>
+      </li>
+    </comps>
+    <researchPrerequisites>
+      <li>PhobosRadio_MediumAirDefence</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_AirDefenceBase">
+    <defName>PhobosRadio_FireControlMediumRange</defName>
+    <label>medium-range illuminator radar</label>
+    <description>A pair of dishes that keep a steady beam on one target, so a medium-range missile can home on the echo. It lights one target at a time for every medium-range launcher within 30 cells; the second tracker upgrade makes it two, the phased array four. Needs open sky over all of it.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/AirDefence/FireControlMediumRange</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+      <shadowData>
+        <volume>(2.4,0.8,2.4)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(3,3)</size>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <WorkToBuild>10000</WorkToBuild>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <costList>
+      <Steel>300</Steel>
+      <ComponentIndustrial>14</ComponentIndustrial>
+    </costList>
+    <uiOrder>2311</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <shortCircuitInRain>true</shortCircuitInRain>
+        <basePowerConsumption>1500</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Radio.CompProperties_FireControlRadar">
+        <system>medium</system>
+        <bandLabel>X-band</bandLabel>
+        <channels>1</channels>
+        <linkCells>30</linkCells>
+        <!-- Authored: a continuous-wave illuminator, taken as 125 kW peak-equivalent, 42 dBi. -->
+        <peakPowerWatts>125000</peakPowerWatts>
+        <antennaGainDbi>42</antennaGainDbi>
+        <dishTexPath>Phobos/Radio/Things/AirDefence/FireControlMediumRangeDish</dishTexPath>
+        <dishDrawSize>(2.6,2.6)</dishDrawSize>
+      </li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+    </comps>
+    <researchPrerequisites>
+      <li>PhobosRadio_MediumAirDefence</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- Long-range: after the S-75 Dvina. -->
+  <ThingDef ParentName="PhobosRadio_AirDefenceBase">
+    <defName>PhobosRadio_LauncherLongRange</defName>
+    <label>long-range missile launcher</label>
+    <description>A single rail for one long-range missile, on a turning base. It fires at a drop's carrier while it is still far out, from about 35 km, when a long-range guidance radar within 40 cells has a free channel and the raid has been identified. It cannot reach anything flying below about 450 m, so low air raids pass under it, and it cannot fire over the colony itself. One launcher holds one missile: a battery is several. Needs open sky over all of it.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/AirDefence/LauncherLongRange</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(4,4)</drawSize>
+      <shadowData>
+        <volume>(3.2,0.6,3.2)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(4,4)</size>
+    <statBases>
+      <MaxHitPoints>450</MaxHitPoints>
+      <WorkToBuild>12000</WorkToBuild>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <costList>
+      <Steel>450</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <uiOrder>2320</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>200</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelLabel>Missiles</fuelLabel>
+        <fuelGizmoLabel>Missiles</fuelGizmoLabel>
+        <outOfFuelMessage>No missile</outOfFuelMessage>
+        <fuelFilter>
+          <thingDefs>
+            <li>PhobosRadio_MissileLongRange</li>
+          </thingDefs>
+        </fuelFilter>
+        <fuelCapacity>1</fuelCapacity>
+        <fuelMultiplier>1</fuelMultiplier>
+        <initialFuelPercent>0</initialFuelPercent>
+        <autoRefuelPercent>0.99</autoRefuelPercent>
+        <fuelConsumptionRate>0</fuelConsumptionRate>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <showFuelGizmo>true</showFuelGizmo>
+        <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
+        <factorByDifficulty>false</factorByDifficulty>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_SamLauncher">
+        <system>long</system>
+        <minRangeMetres>7000</minRangeMetres>
+        <maxRangeMetres>35000</maxRangeMetres>
+        <minHeightMetres>450</minHeightMetres>
+        <maxHeightMetres>27000</maxHeightMetres>
+        <singleShotKill>0.3</singleShotKill>
+        <raidersPerHit>3</raidersPerHit>
+        <cycleTicks>750</cycleTicks>
+        <reloadTicks>300</reloadTicks>
+        <aircraftDamage>900</aircraftDamage>
+        <missileFlyingDef>PhobosRadio_MissileLongRangeFlying</missileFlyingDef>
+        <launchSound>RocketswarmLauncher_Fire</launchSound>
+        <hitSound>Explosion_Bomb</hitSound>
+        <railsTexPath>Phobos/Radio/Things/AirDefence/LauncherLongRangeRails</railsTexPath>
+        <railsDrawSize>(4,4)</railsDrawSize>
+        <missileOffsets>
+          <li>(0,0,0.3)</li>
+        </missileOffsets>
+        <missileDrawSize>(3,3)</missileDrawSize>
+      </li>
+    </comps>
+    <researchPrerequisites>
+      <li>PhobosRadio_LongAirDefence</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_AirDefenceBase">
+    <defName>PhobosRadio_FireControlLongRange</defName>
+    <label>long-range guidance radar</label>
+    <description>A van with two fan-beam antennas that sweep a slice of sky, track a target in it, and steer a long-range missile to it by radio. It guides missiles at one target at a time for every long-range launcher within 40 cells; the second tracker upgrade makes it two, the phased array four. Needs open sky over all of it.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/AirDefence/FireControlLongRange</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(4,4)</drawSize>
+      <shadowData>
+        <volume>(3.2,0.9,3.2)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(4,4)</size>
+    <statBases>
+      <MaxHitPoints>450</MaxHitPoints>
+      <WorkToBuild>14000</WorkToBuild>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <costList>
+      <Steel>500</Steel>
+      <ComponentIndustrial>18</ComponentIndustrial>
+    </costList>
+    <uiOrder>2321</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <shortCircuitInRain>true</shortCircuitInRain>
+        <basePowerConsumption>2500</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Radio.CompProperties_FireControlRadar">
+        <system>long</system>
+        <bandLabel>S-band</bandLabel>
+        <channels>1</channels>
+        <linkCells>40</linkCells>
+        <!-- Authored: 600 kW peak, 38 dBi. -->
+        <peakPowerWatts>600000</peakPowerWatts>
+        <antennaGainDbi>38</antennaGainDbi>
+        <dishTexPath>Phobos/Radio/Things/AirDefence/FireControlLongRangeDish</dishTexPath>
+        <dishDrawSize>(3.4,3.4)</dishDrawSize>
+      </li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+    </comps>
+    <researchPrerequisites>
+      <li>PhobosRadio_LongAirDefence</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- ===== Upgrades: more targets at once (the owner's card of 30 Nov 2026). Costs, work and skills authored. ===== -->
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeSecondTracker</defName>
+    <label>second tracker</label>
+    <description>A second tracking channel, with its own receiver and command link. The radar guides missiles at two targets at once.</description>
+    <buildings>
+      <li>PhobosRadio_FireControlShortRange</li>
+      <li>PhobosRadio_FireControlMediumRange</li>
+      <li>PhobosRadio_FireControlLongRange</li>
+    </buildings>
+    <costList>
+      <Steel>60</Steel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <work>6000</work>
+    <constructionSkill>8</constructionSkill>
+    <researchPrerequisite>PhobosRadio_MediumAirDefence</researchPrerequisite>
+    <figures>
+      <li><name>fireChannels</name><value>2</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradePhasedArray</defName>
+    <label>phased-array antenna</label>
+    <description>Replaces the turning dishes with a flat array that steers its beam with no moving parts, fast enough to hold four targets at once.</description>
+    <buildings>
+      <li>PhobosRadio_FireControlMediumRange</li>
+      <li>PhobosRadio_FireControlLongRange</li>
+    </buildings>
+    <costList>
+      <Plasteel>60</Plasteel>
+      <ComponentIndustrial>12</ComponentIndustrial>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <work>12000</work>
+    <constructionSkill>10</constructionSkill>
+    <researchPrerequisite>PhobosRadio_PhasedArray</researchPrerequisite>
+    <figures>
+      <li><name>fireChannels</name><value>4</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+</Defs>

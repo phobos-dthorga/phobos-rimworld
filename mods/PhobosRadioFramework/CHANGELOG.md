@@ -23,6 +23,51 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.85.0] - 2026-11-30 - Draft
+
+Your own missile batteries (radar slice 4, part 1)
+
+### Added
+
+- **Surface-to-air missile batteries** (radar slice 4, RD10 and RD11; the owner's cards of 30 November 2026;
+  [radar and air defence](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radar-and-air-defence.md)).
+  Three systems, each a launcher and its own fire-control radar, with envelopes from published figures: short-range (after the Rapier,
+  400 m to 6.8 km, up to 3 km), medium-range (after the basic Hawk, 1.5 to 25 km, 60 m to 13.7 km) and long-range (after the S-75, 7 to
+  35 km, 450 m to 27 km). **The buildings and missiles are not in the game yet**: their Defs wait, unloaded, for their own pictures.
+  Not yet tested in game: rows 845 to 849.
+- **Missiles are items**, made at the fabrication bench and hauled to their launcher as fuel is, one spent a shot. A launcher shows the
+  missiles it holds.
+- **A missile you can see fly**: it leaves the launcher with a smoke trail and steers at its target; the hit or miss is decided as it
+  arrives.
+- **Over the colony the short-range system fires at hostile aircraft and falling drop pods** that a radar station sees. A hit damages
+  an aircraft through its parts; a pod that is hit still lands, with everyone inside downed.
+- **On the world map, batteries fire at a raid the radar is holding back**, while it is inside their reach on its way in. Each hit
+  takes raiders out of the raid that will land; a raid cut down far enough turns back, with a letter.
+- **One target at a time, more with upgrades** (the owner's word): a fire-control radar guides at one target as built, two with the
+  second tracker, four with the phased-array antenna (medium and long range), behind its own research.
+- **Hold fire**, a switch on each fire-control radar.
+- **Two settings**, on the Radar page under Air defence. "Air defence engages inbound raids on the world map": on. "Air defence fires
+  at unidentified contacts": off, so a battery waits until the radar has identified a contact as hostile.
+
+### Balance
+
+- Kill chances are the published ones where one exists (0.7 short, 0.56 medium) and authored where none does (0.3 long, from the
+  Soviet rule of three or four missiles a target); an aircraft that turns and flies low leaves 80 % of it, and a colonist on radar
+  watch or the plot extractor adds 10 points. Raiders a hit accounts for (1, 2 and 3), costs, power and research are authored.
+
+### Compatibility and limits
+
+- **The radio's map scale is 1 m a cell, so a whole map sits inside every missile's real arming distance.** The map is taken to stand
+  for the last half-kilometre of the way in: only a system that arms within 500 m fires over it (the short-range one), and its minimum
+  range is not applied there. A labelled simplification.
+- The medium and long-range systems never fire over the colony itself, only at raids on their way in; the long-range one cannot
+  reach anything below 450 m, so a low air raid passes under it; the short-range one cannot reach a drop's carrier at 5 km up.
+- A raid is thinned only while a radar holds it: a raid with no warning (walk-ins, or too short a warning to hold) is not fired on
+  before it lands.
+- A thinned raid never falls below the least its faction can send; below that it turns back.
+- Other mods' aircraft and countermeasures do not yet lower a missile's chance; radar-aimed guns, enemy gravships and orbital
+  surveillance are the next parts of this slice.
+
 ## [0.84.0] - 2026-11-29 - Draft
 
 The radar can be built

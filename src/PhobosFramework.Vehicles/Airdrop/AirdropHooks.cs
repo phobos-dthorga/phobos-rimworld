@@ -23,8 +23,10 @@ public static class AirdropHooks
             faller.ShootDown();
             return true;
         };
-        AirTargets.Over = map => FlightRegistry.Over(map).Select(f => f.Vehicle).Where(Hostile).Cast<Thing>().ToList();
-        AirTargets.IsHostileInAir = thing => thing is VehiclePawn v && FlightRegistry.InAir(v) && Hostile(v);
+        // Framework 0.388.0: every hostile vehicle in the air over the map, on our own flight or another flight mod's (the Harrier's, the
+        // Hind's), as OnMapFlight tells it; before, only aircraft on our own flight were named, so air defence never saw the others.
+        AirTargets.Over = map => InAirOver(map);
+        AirTargets.IsHostileInAir = thing => thing is VehiclePawn v && v.Spawned && OnMapFlight.Airborne(v) && Hostile(v);
         AirTargets.Hit = (thing, amount) =>
         {
             if (thing is not VehiclePawn v || !v.Spawned) return;
@@ -34,4 +36,15 @@ public static class AirdropHooks
     }
 
     static bool Hostile(VehiclePawn v) => v.Faction != null && v.Faction.HostileTo(Faction.OfPlayer);
+
+    /// <summary>Cost: one pass over the map's spawned pawns, asked only when an air defence looks (every 15 ticks at most while one works).</summary>
+    static List<Thing> InAirOver(Map map)
+    {
+        var found = new List<Thing>();
+        foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
+        {
+            if (pawn is VehiclePawn v && Hostile(v) && OnMapFlight.Airborne(v)) found.Add(v);
+        }
+        return found;
+    }
 }

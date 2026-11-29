@@ -6,7 +6,9 @@ Framework and Dubs Rimatomics ([as built](#slices-1-and-2-as-built-28-nov-2026))
 the sum; Radio Framework 0.79.0, D'thorga Framework 0.386.0, test rows 829 to 831, not yet tested in game;
 [as built](#slice-3-as-built-29-nov-2026)). **The radar's buildings load from Radio Framework 0.84.0**, with the owner's
 picked pictures (paid art, about US$1.13 in all, 29 Nov 2026). One rule was built before them,
-as a fix to code already built: RD7's one hold per raid (Framework 0.383.0, test row 796). Slices 4 to 11 are proposals, each on the
+as a fix to code already built: RD7's one hold per raid (Framework 0.383.0, test row 796). **Slice 4, part 1 is built** (RD10 and RD11: three missile batteries; Radio Framework 0.85.0,
+D'thorga Framework 0.388.0, test rows 845 to 849, not yet tested in game, **not yet in the game: its Defs wait for their pictures**;
+[as built](#slice-4-as-built-30-nov-2026)). The rest of slice 4 and slices 5 to 11 are proposals, each on the
 owner's word ([order of slices](#an-order-of-slices-agents-default)).
 
 **A research record.** The owner, 28 November 2026, asked "what would things like RADAR, ECM, etc. add to the game outside of that than
@@ -495,6 +497,81 @@ The owner opened it on 29 Nov 2026 beside the art pilot, and answered two cards:
   precipitation field (`GlobalAtmosphereInterface`, a sample per tile), instead of the radar's own map's weather. A tie-in by name, offered
   for when the owner switches it on.
 
+## Slice 4 as built (30 Nov 2026)
+
+The owner opened slices 4 and 10 on 30 Nov 2026, "step-wise if necessary". Slice 4 is built in parts; slice 10 is planned after it.
+
+### The owner's cards (30 Nov 2026)
+
+| # | Question | Options, as put | Answer |
+| --- | --- | --- | --- |
+| 14 | What the battery engages | Raiders' aircraft over the map · Falling drop pods · Inbound held raids on the world map · Fortified's missiles and pods (any of them) | **The first three.** Fortified: "Document Fortified as a possible inclusion in the future" (RD15 stays a record) |
+| 15 | How many systems | One system (recommended) · Two · Three systems with real envelopes | **Three, with real envelopes** |
+| 16 | The missile | Decided at launch, a streak drawn (recommended) · A missile you can see fly | **A missile you can see fly** |
+| 17 | Ammunition | Missiles as items (recommended) · A stock refilled with parts · None | **Missiles as items** |
+| 18 | Fire control | One radar a system, one target (recommended) · Shared between systems | In the owner's words: "Can't Fire Control Systems/RADARs in the real world engage multiple threats at a time? We could have primitive versions handling a single threat but with upgrades, come more benefits". **Read as: each system its own fire-control radar, one target at first, upgrades add more** [agent's reading, for the owner to revise] |
+| 19 | Radar-aimed guns | Aircraft and falling pods only (recommended) · Everything in the radar's reach | **Aircraft and falling pods only** |
+| 20 | Enemy gravships (the owner's addition: "I would like the ability to attack enemy Gravships too, perhaps after some upgrades/research") | Warn of one inbound · A ground-to-orbit strike behind research · Shoot down salvager dropships | **All three** (row RD34) |
+| 21 | Orbital surveillance (the owner's addition: "you can only DISCOVER orbital objects with the help of RADAR! Maybe even SEE them too! Both of these will be gated behind a setting") | Settings start off · Settings start on | **Off**: "because of how much of the game it changes for players" (row RD33) |
+| 22 | Quest and scanner sites under "radar only" | Quests and scanners reveal theirs (recommended) · Everything waits for a radar | **Quests and scanners reveal theirs** |
+| 23 | Flying to an undiscovered place | Allowed, and landing discovers it · Refused | **Allowed**: "if you fly somewhere random and discover something, congrats XD The first astronauts would probably applaud you!" |
+| 24 | Which radar reaches orbit | A "space surveillance" upgrade on the long-range radar (recommended) · A new building | **The upgrade** |
+
+### Two rows added by the owner
+
+| # | Row | What it is | Lets · Stops · Changes · Who else notices | Kind and cost | Risk |
+| --- | --- | --- | --- | --- | --- |
+| RD33 | **Orbital surveillance** | Two settings, both off. "Orbital objects are found only by radar": an object in orbit is hidden until a long-range radar with the space-surveillance upgrade sees it, a quest or the player's own orbital scanner points to it, or the player lands there. "Orbital objects show only while a radar covers them": a known object is drawn only while covered | **Lets** the orbit be explored, not handed over. **Stops** knowing every asteroid and station from the start. **Changes** what the long-range radar is for, and where gravships go. **Noticed by** Odyssey's orbit, Vanilla Gravship Expanded's sites, quests | C#: a saved set of discovered objects, three small patches on how the world map shows and selects objects, one look a rare tick a surveillance radar. Off, nothing runs | Game-changing by the owner's word: both **off** |
+| RD34 | **Enemy gravships** (with Vanilla Gravship Expanded chapter 2) | A surveillance radar warns of an enemy gravship or war platform while it is still a countdown; a ground-to-orbit missile, behind research, strikes one in orbit within reach; the short-range system fires at salvager dropships as at pods | **Lets** the colony answer a ship that bombards it from orbit. **Stops** nothing of VGE's own rules: defeat stays its rule. **Changes** how a siege from orbit is met. **Noticed by** VGE's gravship combat | C#, a tie-in assembly loaded only with VGE chapter 2. One look a rare tick while a threat is counting down | Missiles spent; none of the player's lost |
+
+**RD15 (Fortified's network) is not built** (card 14). How it would join, for a later word: our radars as its `IAirSensor`, our launchers
+as its `IMapAirEffector` for pods and missiles, registered through its `MapComponent_AirEffectors.RegisterAll` [read 30 Nov 2026].
+
+### Part 1: the batteries (Radio Framework 0.85.0, D'thorga Framework 0.388.0)
+
+| What | How it is built | Where |
+| --- | --- | --- |
+| The arithmetic | Game-free: inside an envelope (least and greatest range, lowest and highest height); how much of the way in lies inside it; shots in a window by channels, cycle and missiles; a hit chance clamped to 2 to 98 %; a raid's points after hits. 5 tests | `src/PhobosRadio/Physics/AirDefenceRule.cs` |
+| A launcher | `CompSamLauncher`: its envelope, kill chance, raiders a hit, cycle and reload from its Def; its missiles are the game's own refuelling, one item a unit; rails that train, and one drawn missile a missile held | `src/PhobosRadio/Comps/CompAirDefence.cs` |
+| A fire-control radar | `CompFireControlRadar`: serves launchers of its system within its link range; channels (1; the upgrades' figure `fireChannels` makes 2 or 4), each busy until its missile arrives; burn-through against jammers as a search radar's (the shared `RadarJamming`); a Hold fire switch | The same file |
+| Over the map | `MapComponent_PhobosAirDefence`: every 15 ticks, and only while a launcher that may fire over the map is ready, it reads the radar picture over the map (aircraft and falling things, RD6) and sends one missile at each hostile, identified target a free channel can take | `src/PhobosRadio/Services/AirDefence.cs` |
+| The missile | `PhobosSamMissile`, a thing that flies at 1.2 cells a tick [authored, for looks], steering at its target; the hit is rolled as it arrives. Saved | `src/PhobosRadio/Things/PhobosSamMissile.cs` |
+| A hit | An aircraft takes the launcher's damage through its parts (D'thorga Framework's `AirTargets.Hit`; enough brings it down as before). A pod still lands, everyone inside downed [authored, the softer outcome our parachute interception has] | `AirDefence.WreckFalling` |
+| On the world map | Each look of the held raids (250 ticks), a battery whose envelope the raid is inside sends a missile off the map along its bearing, a channel busy for the launcher's cycle. As it leaves the map the hit is rolled: a hit lowers the queued raid's points by the raiders it accounts for at the rules' 90 points a raider, with `RaidHolds.SetPoints` so the one-hold record still knows its raid | `AirDefence.EngageInbound`, `RadarWarning.ShotAtInbound` |
+| Turned back | A raid left under the least its faction can send (or half a raider) is taken out of the game's queue, its record dropped, with a letter | The same |
+| Friend or foe (RD9) | A battery fires only at a hostile faction's thing the radar has identified, or whose raid it identified on the way in; the setting fires at once. Never at anything not hostile | `AirDefence.MayFireAt` |
+| Every aircraft | D'thorga Framework's `AirTargets.Over` now names hostile aircraft on any flight mod's flight, not only ours | `src/PhobosFramework.Vehicles/Airdrop/AirdropHooks.cs` |
+
+**The figures, and where each is from** (Defs: `mods/PhobosRadioFramework/AirDefence/Defs/AirDefence.xml`):
+
+| | Short-range (Rapier) | Medium-range (basic Hawk) | Long-range (S-75 Dvina) |
+| --- | --- | --- | --- |
+| Range | 400 m to 6.8 km [armyrecognition] | 1.5 km [the improved model's, designation-systems: approximate] to 25 km [designation-systems] | 7 to 35 km [FAS] |
+| Height | 0 [authored; missilery.info gives 150 m] to 3,000 m [missilery.info, FAS] | 60 m [the improved model's: approximate] to 13,700 m [designation-systems] | 450 m [Vestnik PVO via Wikipedia] to 27 km [FAS] |
+| Single-shot kill | 0.7 [missilery.info only: approximate; the Falklands record was far lower] | 0.56 [Jane's 1996-97 via Wikipedia] | 0.3 [authored: none published; the Soviet rule was 3 to 4 missiles a target, FAS; in Vietnam about 6.5 fired a claimed kill] |
+| Missiles on a launcher | 4 [missilery.info] | 3 [designation-systems] | 1 [FAS] |
+| Targets at once | 1 [inferred] | 1 [16va.be: "one lock, one kill"] | 1, tracking 6 [FAS] |
+| Raiders a hit | 1 [authored: 1.4 kg warhead, contact fuze] | 2 [authored: 54 kg] | 3 [authored: 200 kg, 65 m lethal radius, FAS] |
+| Fires at | Aircraft and pods over the map; air raids close in | Drop and air raids on their way in | A drop's carrier on its way in |
+
+**The map-scale rule** [simplification, the agent's, for the owner to revise]. The radio's scale is 1 m a cell by default, so a
+250-cell map is 250 m across: inside every one of these missiles' real minimum range. Applied as written, nothing could ever fire over
+a map. The rules take the map to stand for the last half-kilometre of the way in (`samMapMinimumRangeMetres`, 500): a system that arms
+within it fires over the map, with no minimum range there; the others never do. That gives the owner's card ("on a map only the short
+one can fire") from the figures, not from a switch.
+
+**What the envelopes do by themselves.** A drop's carrier comes in at 5,000 m and an air raid at 300 m (the rules, slices 1 and 2). So
+the short-range system cannot reach a drop's carrier (above its 3 km), the long-range one cannot reach an air raid (below its 450 m),
+and the medium one reaches both: the reason the three were built, and none of it is written as a special case.
+
+**Cost.** With no battery: two list counts a tick a map. With one: a look every 15 ticks that first asks whether any launcher is ready
+(a few), and only then reads the radar picture over the map (itself worked out at most every 30 ticks). A missile is one thing for a
+few seconds. The world-map firing rides the held raids' own 250-tick look. **Not yet measured in play** (perf.py, asking first).
+
+**Not built in part 1, said plainly:** radar-aimed guns (RD13); enemy gravships (RD34); orbital surveillance (RD33); other mods'
+countermeasures lowering a missile's chance; jammers escorting a raid on the world map; the batteries' pictures (paid art: a pilot
+first, on the owner's go).
+
 ## Questions for the owner
 
 Put as cards on 28 Nov 2026, and all six answered that day. Each is recorded as it was put: every option, the agent's recommendation
@@ -592,3 +669,19 @@ unless marked.
   battle).
 - **Radar-aimed guns**: Wikipedia, "SCR-584 radar" (secondary, citing War Department technical manuals); FAS on Phalanx. A figure for
   radar against optical aiming with the proximity fuze set aside: **not found**.
+
+### Sources: the three systems (read 30 Nov 2026)
+
+- Rapier: [missilery.info](https://en.missilery.info/node/12977) (range, ceiling, speed, warhead, kill chance, missiles on the launcher);
+  [armyrecognition.com](https://armyrecognition.com/military-products/army/air-defense-systems/air-defense-vehicles/rapier-missile-united-kngdom-uk)
+  (0.4 to 6.8 km); [FAS](https://man.fas.org/dod-101/sys/land/row/rapier.htm); [army-technology.com, Jernas](https://www.army-technology.com/projects/jernas/)
+  (the later model: two targets at once); [Wikipedia](https://en.wikipedia.org/wiki/Rapier_(missile)) (the Falklands record).
+- Hawk: [designation-systems.net](https://designation-systems.net/dusrm/m-23.html) (ranges, heights, warheads, three missiles a launcher);
+  [Wikipedia](https://en.wikipedia.org/wiki/MIM-23_Hawk) for Jane's kill chances (0.56 basic, 0.85 improved);
+  [16va.be](https://16va.be/hawk_eng_part2.html) (one target an illuminator; a veterans' site, not a manual).
+- S-75: [FAS](https://nuke.fas.org/guide/russia/airdef/v-75.htm) (ranges, ceiling, warhead and lethal radius, the Fan Song's six tracks and
+  one engagement, three to four missiles a target); [Wikipedia](https://en.wikipedia.org/wiki/S-75_Dvina) (the 450 m floor, Vietnam's totals).
+- Ground to orbit, for RD34's label: the SC-19's test at 865 km ([Secure World Foundation](https://swfound.org/media/208001/fs24-09_chinese-direct-ascent-anti-satellite-testing.pdf));
+  the SM-3's at about 247 km ([Wikipedia, USA-193](https://en.wikipedia.org/wiki/USA_193)).
+- Not reached: the makers' own pages and Jane's itself. Missile masses in the Defs (45, 590 and 2,300 kg) are approximate, from each
+  missile's Wikipedia page as remembered, not read that day.

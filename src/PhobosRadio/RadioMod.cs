@@ -64,6 +64,18 @@ public class RadioSettings : ModSettings
     public bool radarHoldsRaids = true;
 
     /// <summary>
+    /// Whether missile batteries fire at contacts the radar has not yet identified (Radio 0.85.0; docs/development/radar-and-air-defence.md,
+    /// RD9 and RD10). A moderate risk: off by default; anything hostile is still fired on once identified, and nothing not hostile ever is.
+    /// </summary>
+    public bool airDefenceFiresAtUnidentified;
+
+    /// <summary>
+    /// Whether missile batteries fire at a held raid while it is still on its way in on the world map, thinning it (Radio 0.85.0; RD10, the
+    /// owner's card of 30 Nov 2026). A benefit that spends missiles: on by default.
+    /// </summary>
+    public bool airDefenceEngagesInbound = true;
+
+    /// <summary>
     /// Whether a hostile settlement that hears a trader caravan asked for by radio may ambush it on its way (Radio 0.53.0; the owner's card of
     /// 27 Nov 2026, "Ambush the trader"). A moderate risk (goodwill spent, a trade lost, no colonist at stake): on by default.
     /// </summary>
@@ -154,6 +166,8 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref alliesWarnOfRaids, "alliesWarnOfRaids", true);
         Scribe_Values.Look(ref wordOfMouthRaidWarnings, "wordOfMouthRaidWarnings", true);
         Scribe_Values.Look(ref radarHoldsRaids, "radarHoldsRaids", true);
+        Scribe_Values.Look(ref airDefenceFiresAtUnidentified, "airDefenceFiresAtUnidentified");
+        Scribe_Values.Look(ref airDefenceEngagesInbound, "airDefenceEngagesInbound", true);
         Scribe_Values.Look(ref listenersAmbushTraders, "listenersAmbushTraders", true);
         Scribe_Values.Look(ref jammingReachesRadios, "jammingReachesRadios", true);
         Scribe_Values.Look(ref ownCallsign, "ownCallsign", "");
@@ -216,6 +230,10 @@ public class RadioMod : SettingsBookMod
             x => Settings.wordOfMouthRaidWarnings = x, defaults.wordOfMouthRaidWarnings);
         Tick("radio.radarHoldsRaids", "PhobosRadio_SettingRadarHoldsRaids", () => Settings.radarHoldsRaids, x => Settings.radarHoldsRaids = x,
             defaults.radarHoldsRaids);
+        Tick("radio.airDefenceEngagesInbound", "PhobosRadio_SettingAirDefenceEngagesInbound", () => Settings.airDefenceEngagesInbound,
+            x => Settings.airDefenceEngagesInbound = x, defaults.airDefenceEngagesInbound);
+        Tick("radio.airDefenceFiresAtUnidentified", "PhobosRadio_SettingAirDefenceFiresAtUnidentified", () => Settings.airDefenceFiresAtUnidentified,
+            x => Settings.airDefenceFiresAtUnidentified = x, defaults.airDefenceFiresAtUnidentified);
         Tick("radio.listenersAmbushTraders", "PhobosRadio_SettingListenersAmbushTraders", () => Settings.listenersAmbushTraders,
             x => Settings.listenersAmbushTraders = x, defaults.listenersAmbushTraders);
         Tick("radio.jammingReachesRadios", "PhobosRadio_SettingJammingReachesRadios", () => Settings.jammingReachesRadios,
@@ -374,6 +392,12 @@ public class RadioMod : SettingsBookMod
         list.Section("PhobosRadio_SectionRadarWarning".Translate());
         list.Check("PhobosRadio_SettingRadarHoldsRaids".Translate(), ref s.radarHoldsRaids, Defaults.radarHoldsRaids,
             "PhobosRadio_SettingRadarHoldsRaidsDesc".Translate());
+        // Radio 0.85.0: missile batteries (slice 4). Firing at raids on their way in is on; firing before a contact is identified is off.
+        list.Section("PhobosRadio_SectionAirDefence".Translate());
+        list.Check("PhobosRadio_SettingAirDefenceEngagesInbound".Translate(), ref s.airDefenceEngagesInbound, Defaults.airDefenceEngagesInbound,
+            "PhobosRadio_SettingAirDefenceEngagesInboundDesc".Translate());
+        list.Check("PhobosRadio_SettingAirDefenceFiresAtUnidentified".Translate(), ref s.airDefenceFiresAtUnidentified,
+            Defaults.airDefenceFiresAtUnidentified, "PhobosRadio_SettingAirDefenceFiresAtUnidentifiedDesc".Translate());
     }
 
     static void DrawWorldMap(SettingsList list)

@@ -651,6 +651,30 @@ public class RadioRulesDef : Def
     /// <summary>A jammer further than this many of its radii from a radar is left out of its sums [authored]: by then it barely matters.</summary>
     public float radarJamReachRadii = 3f;
 
+    // Air defence (Radio 0.85.0; docs/development/radar-and-air-defence.md, slice 4: RD10 and RD11). Every figure authored unless it names a
+    // source; each launcher's own envelope and kill probability are in its Def, with their sources in the record.
+
+    /// <summary>How often a map with a working battery looks for something to fire at, in ticks [authored]: a pod falls for a second or two.</summary>
+    public int samLookTicks = 15;
+    /// <summary>
+    /// The longest minimum range a system may have and still fire over the colony's own map, in metres [authored]. A map is a few hundred
+    /// metres across, inside every missile's real arming distance; the map is taken to stand for the last half-kilometre of the way in, so
+    /// only a system that arms within it fires there (the short-range one), and over a map its minimum range is not applied [simplification].
+    /// </summary>
+    public float samMapMinimumRangeMetres = 500f;
+    /// <summary>How high a falling pod is taken to be when a battery fires at it, in metres [authored].</summary>
+    public float samFallingMetres = 300f;
+    /// <summary>What an aircraft over the map leaves of a missile's kill probability [authored]: it turns and flies low.</summary>
+    public float samAircraftTargetFactor = 0.8f;
+    /// <summary>The same for an air raid still on its way in [authored]; a drop's carrier flies straight and takes the whole probability.</summary>
+    public float samAirRaidTargetFactor = 0.8f;
+    /// <summary>What a colonist on radar watch, or the plot extractor, adds to every shot's chance [authored].</summary>
+    public float samWatchBonus = 0.1f;
+    /// <summary>How fast a missile crosses the map, in cells a tick [authored, for looks, as aircraft's own speeds over a map are].</summary>
+    public float samMissileCellsPerTick = 1.2f;
+    /// <summary>A missile still flying after this many ticks destroys itself [authored].</summary>
+    public int samMissileMaxTicks = 900;
+
     public Physics.MarginBands MarginBands => new(marginalDb, workableDb, cleanDb);
 
     private static RadioRulesDef? current;

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using Phobos.Framework.Incidents;
+using Phobos.Radio.Physics;
 using Phobos.Radio.UI;
 using RimWorld;
 using RimWorld.Planet;
@@ -27,6 +28,7 @@ public static class RadarWarning
 {
     private static readonly MethodInfo? resolveFaction = AccessTools.Method(typeof(IncidentWorker_Raid), "TryResolveRaidFaction");
     private static readonly List<PlanetTile> scratch = new();
+    private static readonly FieldInfo? queuedIncidents = AccessTools.Field(typeof(IncidentQueue), "queuedIncidents");
 
     /// <summary>Holds a fresh storyteller drop or air raid a radar sees coming, and warns of it. True when it was held (the caller skips it).</summary>
     public static bool TryHold(FiringIncident fi)
@@ -82,6 +84,65 @@ public static class RadarWarning
             Seen.Note("radio.radar-hold", best.parent, raid.CountText + ", " + CompassOf(bearing) + ", " + delay.ToStringTicksToPeriod(),
                 air ? "air" : "drop");
         return true;
+    }
+
+    /// <summary>The game's queued raid a held raid stands for: the one for its colony and faction due at its tick. Null once it has come.</summary>
+    public static QueuedIncident? QueuedFor(PhobosInboundRaid raid)
+    {
+        foreach (object entry in Find.Storyteller.incidentQueue)
+        {
+            if (entry is QueuedIncident queued && queued.FireTick == raid.fireTick && queued.FiringIncident?.parms is { } parms
+                && parms.target == raid.map && parms.faction == raid.faction && queued.FiringIncident.def?.Worker is IncidentWorker_RaidEnemy)
+                return queued;
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// A missile reached a held raid on its way in (Radio 0.85.0, RD10; the owner's card of 30 Nov 2026). A hit takes the raiders it accounts
+    /// for out of the raid that will land: the queued raid's points fall (<see cref="AirDefenceRule.PointsAfterHits"/>), with the record that
+    /// keeps it from being held twice (<see cref="RaidHolds.SetPoints"/>). A raid left with less than its faction can send at all, or less
+    /// than half a raider, turns back: it is taken out of the game's queue, with a letter.
+    /// </summary>
+    public static void ShotAtInbound(PhobosInboundRaid raid, bool hit, float raidersPerHit, Thing? by)
+    {
+        string kind = raid.air ? "air" : "drop";
+        if (!hit)
+        {
+            if (Seen.Wants("radio.sam-miss-inbound", by, kind)) Seen.Note("radio.sam-miss-inbound", by, AirDefence.Distance(raid.MetresOut) + " out", kind);
+            return;
+        }
+        if (raid.map == null || QueuedFor(raid) is not { } queued) return;
+        var rules = RadioRulesDef.Current;
+        FiringIncident fi = queued.FiringIncident;
+        float before = fi.parms.points;
+        float left = (float)AirDefenceRule.PointsAfterHits(before, 1, raidersPerHit, rules.radarPointsPerRaider);
+        float least = Mathf.Max(rules.radarPointsPerRaider * 0.5f,
+            raid.faction?.def.MinPointsToGeneratePawnGroup(fi.parms.pawnGroupKind ?? PawnGroupKindDefOf.Combat) ?? 0f);
+        raid.shotDown += Mathf.Max(1, Mathf.RoundToInt(raidersPerHit));
+        if (left < least && queuedIncidents?.GetValue(Find.Storyteller.incidentQueue) is List<QueuedIncident> queue && queue.Remove(queued))
+        {
+            RaidHolds.Forget(fi);
+            string who = raid.identified && raid.faction != null ? raid.faction.Name : "PhobosRadar_UnknownContacts".Translate().Resolve();
+            string text = "PhobosAirDefence_TurnedBackText".Translate(raid.map.Parent.LabelCap.Named("COLONY"), who.Named("WHO"),
+                raid.shotDown.Named("DOWN")).Resolve();
+            Find.LetterStack.ReceiveLetter("PhobosAirDefence_TurnedBackLabel".Translate(), text, LetterDefOf.PositiveEvent, new LookTargets(raid.map.Parent));
+            RadioLog.Add(RadioLogKind.Diplomacy, text);
+            if (Seen.Wants("radio.sam-raid-turned-back", by, kind))
+                Seen.Note("radio.sam-raid-turned-back", by, before.ToString("0") + " points, " + raid.shotDown + " shot down", kind);
+            GameComponent_PhobosRadarWarnings.Current?.Remove(raid);
+            return;
+        }
+        left = Mathf.Max(left, least);
+        if (!RaidHolds.SetPoints(fi, left)) fi.parms.points = left;
+        int count = Mathf.Max(1, Mathf.RoundToInt(left / Mathf.Max(1f, rules.radarPointsPerRaider)));
+        raid.countLow = Mathf.Max(1, Mathf.FloorToInt(count * (1f - rules.radarCountBlur)));
+        raid.countHigh = Mathf.CeilToInt(count * (1f + rules.radarCountBlur));
+        Messages.Message("PhobosAirDefence_InboundHit".Translate(raid.map.Parent.LabelCap.Named("COLONY"), raid.CountText.Named("COUNT")),
+            raid.marker is { Destroyed: false } ? new LookTargets(new GlobalTargetInfo(raid.marker)) : new LookTargets(raid.map.Parent),
+            MessageTypeDefOf.PositiveEvent, false);
+        if (Seen.Wants("radio.sam-raid-thinned", by, kind))
+            Seen.Note("radio.sam-raid-thinned", by, before.ToString("0") + " to " + left.ToString("0") + " points", kind);
     }
 
     /// <summary>The air assault's arrival mode (D'thorga Framework's vehicles): raiders' aircraft, flying in low.</summary>
@@ -215,6 +276,8 @@ public sealed class PhobosInboundRaid : IExposable
     public bool air;
     public bool remote;
     public bool identified;
+    /// <summary>Raiders air defence has shot out of it on its way in (Radio 0.85.0).</summary>
+    public int shotDown;
     public WorldObject_PhobosRadarContact? marker;
 
     public string CountText => countLow == countHigh ? countLow.ToString() : "PhobosRadar_CountRange".Translate(countLow.Named("LOW"), countHigh.Named("HIGH")).Resolve();
@@ -240,6 +303,7 @@ public sealed class PhobosInboundRaid : IExposable
         Scribe_Values.Look(ref air, "air");
         Scribe_Values.Look(ref remote, "remote");
         Scribe_Values.Look(ref identified, "identified");
+        Scribe_Values.Look(ref shotDown, "shotDown");
         Scribe_References.Look(ref marker, "marker");
     }
 }
@@ -264,6 +328,29 @@ public class GameComponent_PhobosRadarWarnings : GameComponent
     public IReadOnlyList<PhobosInboundRaid> Inbound => inbound;
 
     public void Add(PhobosInboundRaid raid) => inbound.Add(raid);
+
+    /// <summary>A held raid that will not come after all (air defence turned it back): its blip goes with it.</summary>
+    public void Remove(PhobosInboundRaid raid)
+    {
+        if (raid.marker is { Destroyed: false }) raid.marker.Destroy();
+        inbound.Remove(raid);
+    }
+
+    /// <summary>The raid held for this colony at these ticks: how a missile in flight finds its raid again, a save and load between.</summary>
+    public PhobosInboundRaid? HeldAt(Map map, int heldTick, int fireTick)
+    {
+        foreach (PhobosInboundRaid raid in inbound)
+            if (raid.map == map && raid.heldTick == heldTick && raid.fireTick == fireTick) return raid;
+        return null;
+    }
+
+    /// <summary>Whether the radar has identified a raid of this faction held for this colony (and not yet an hour landed).</summary>
+    public bool IdentifiedFor(Map map, Faction faction)
+    {
+        foreach (PhobosInboundRaid raid in inbound)
+            if (raid.map == map && raid.faction == faction && raid.identified) return true;
+        return false;
+    }
 
     public bool AnyUnknownFor(Map map) => inbound.Any(r => r.map == map && !r.identified && Find.TickManager.TicksGame < r.fireTick);
 
@@ -305,11 +392,18 @@ public class GameComponent_PhobosRadarWarnings : GameComponent
                 inbound.RemoveAt(i);
                 continue;
             }
-            if (raid.identified || now >= raid.fireTick) continue;
-            int? skill = MapComponent_PhobosRadar.For(raid.map).WatchSkill();
-            if (now < raid.heldTick + MapComponent_PhobosRadar.IdentifyShare(skill) * (raid.fireTick - raid.heldTick)) continue;
-            raid.identified = true;
-            Identified(raid, skill);
+            if (now >= raid.fireTick) continue;
+            if (!raid.identified)
+            {
+                int? skill = MapComponent_PhobosRadar.For(raid.map).WatchSkill();
+                if (now >= raid.heldTick + MapComponent_PhobosRadar.IdentifyShare(skill) * (raid.fireTick - raid.heldTick))
+                {
+                    raid.identified = true;
+                    Identified(raid, skill);
+                }
+            }
+            // Radio 0.85.0: the colony's missile batteries fire at it while it is inside their envelopes.
+            AirDefence.EngageInbound(raid, now);
         }
     }
 
@@ -421,6 +515,7 @@ public class WorldObject_PhobosRadarContact : WorldObject
         if (raid?.map == null) return text;
         string line = "PhobosRadar_ContactInspect".Translate(raid.CountText.Named("COUNT"), raid.map.Parent.LabelCap.Named("COLONY"),
             Mathf.Max(0, raid.fireTick - Find.TickManager.TicksGame).ToStringTicksToPeriod().Named("TIME")).Resolve();
+        if (raid.shotDown > 0) line += "\n" + "PhobosAirDefence_ContactShotDown".Translate(raid.shotDown.Named("DOWN")).Resolve();
         return text.NullOrEmpty() ? line : text + "\n" + line;
     }
 

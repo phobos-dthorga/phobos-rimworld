@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Air defence: missile batteries (Radio 0.85.0; docs/development/radar-and-air-defence.md, slice 4). -->
+
+  <!-- The launchers and fire-control radars. -->
+  <PhobosAirDefence_Roofed>Under a roof: it cannot work. It needs open sky over all of it.</PhobosAirDefence_Roofed>
+  <PhobosAirDefence_Off>Not working: it needs power.</PhobosAirDefence_Off>
+  <PhobosAirDefence_ControlInspect>{BAND} fire-control radar. Free to guide at {FREE} of {CHANNELS} targets. Launchers linked: {LAUNCHERS}, with {MISSILES} missiles ready.</PhobosAirDefence_ControlInspect>
+  <PhobosAirDefence_ControlNoLauncher>Waiting for a launcher of its own kind within {CELLS} cells.</PhobosAirDefence_ControlNoLauncher>
+  <PhobosAirDefence_NoSearchRadar>Waiting for a radar station: it fires only at what a working radar station sees.</PhobosAirDefence_NoSearchRadar>
+  <PhobosAirDefence_HoldingFire>Holding fire.</PhobosAirDefence_HoldingFire>
+  <PhobosAirDefence_Jammed>Jammed: it tracks only out to {RANGE}.</PhobosAirDefence_Jammed>
+  <PhobosAirDefence_HoldFire>Hold fire</PhobosAirDefence_HoldFire>
+  <PhobosAirDefence_HoldFireDesc>While on, the launchers this radar guides fire at nothing. Turn it on to save missiles, or while friends you cannot be sure of are in the air.</PhobosAirDefence_HoldFireDesc>
+  <PhobosAirDefence_LauncherInspect>Reaches targets from {MIN} to {MAX} away, between {LOW} and {HIGH} up.</PhobosAirDefence_LauncherInspect>
+  <PhobosAirDefence_LauncherNotOverMap>Its missiles need room to arm: it fires at raids while they are still on their way in, never over the colony itself.</PhobosAirDefence_LauncherNotOverMap>
+  <PhobosAirDefence_LauncherNoControl>Waiting for a fire-control radar of its own kind near by: without one it cannot fire.</PhobosAirDefence_LauncherNoControl>
+  <PhobosAirDefence_LauncherLinked>Guided by {RADAR}.</PhobosAirDefence_LauncherLinked>
+
+  <!-- Raids on their way in. -->
+  <PhobosAirDefence_InboundHit>A missile hit the contacts coming in towards {COLONY}. About {COUNT} still coming.</PhobosAirDefence_InboundHit>
+  <PhobosAirDefence_TurnedBackLabel>Raid turned back</PhobosAirDefence_TurnedBackLabel>
+  <PhobosAirDefence_TurnedBackText>The missiles of {COLONY} have broken up the raid on its way in ({WHO}): about {DOWN} shot down, and too few left to press on. What is left has turned back. It will not arrive.</PhobosAirDefence_TurnedBackText>
+  <PhobosAirDefence_ContactShotDown>Shot down so far: about {DOWN}.</PhobosAirDefence_ContactShotDown>
+
+  <!-- Settings. -->
+  <PhobosRadio_SectionAirDefence>Air defence</PhobosRadio_SectionAirDefence>
+  <PhobosRadio_SettingAirDefenceEngagesInbound>Air defence engages inbound raids on the world map</PhobosRadio_SettingAirDefenceEngagesInbound>
+  <PhobosRadio_SettingAirDefenceEngagesInboundDesc>While a radar holds a drop or air raid back, your missile batteries fire at it as it comes within their reach, and each hit means fewer raiders arrive; a raid cut down far enough turns back. It spends missiles. Off, batteries fire only at what is over the colony.</PhobosRadio_SettingAirDefenceEngagesInboundDesc>
+  <PhobosRadio_SettingAirDefenceFiresAtUnidentified>Air defence fires at unidentified contacts</PhobosRadio_SettingAirDefenceFiresAtUnidentified>
+  <PhobosRadio_SettingAirDefenceFiresAtUnidentifiedDesc>Off, a battery waits until the radar has made out that a contact is hostile, which takes a while and goes faster with a colonist on radar watch; pods that fall with no warning are not fired on. On, it fires at anything hostile at once. It never fires at friends or neutrals either way.</PhobosRadio_SettingAirDefenceFiresAtUnidentifiedDesc>
+</LanguageData>
