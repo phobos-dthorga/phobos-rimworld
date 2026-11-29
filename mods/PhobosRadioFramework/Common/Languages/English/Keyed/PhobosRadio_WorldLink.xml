@@ -16,7 +16,6 @@
   <PhobosRadioWorld_ReasonWeak>Too weak at {KM} km for this radio.</PhobosRadioWorld_ReasonWeak>
   <PhobosRadioWorld_GroundCosts>High ground on the way costs some of the signal: {GROUND}, {AWAY} km from {FROM}.</PhobosRadioWorld_GroundCosts>
 
-  <PhobosRadioWorld_Operator>{BAND}, {MODE}: {MARGIN} dB to spare. {KM} km apart; the two aerials see each other out to {HORIZON} km.</PhobosRadioWorld_Operator>
   <PhobosRadioWorld_OperatorGroundOver>High ground: {GROUND}, {AWAY} km from {FROM}, standing {OVER} m over the line between the aerials. It costs {LOSS} dB.</PhobosRadioWorld_OperatorGroundOver>
   <PhobosRadioWorld_OperatorGroundNear>High ground: {GROUND}, {AWAY} km from {FROM}, passing {UNDER} m under the line between the aerials, close enough to cost {LOSS} dB.</PhobosRadioWorld_OperatorGroundNear>
   <PhobosRadioWorld_Direction>{FROM} to {TO}</PhobosRadioWorld_Direction>
@@ -25,4 +24,8 @@
 
   <PhobosRadioWorld_ShowGround>Show that ground</PhobosRadioWorld_ShowGround>
   <PhobosRadioWorld_ShowGroundTip>Looks at the tile whose high ground stands in the way, on the world map.</PhobosRadioWorld_ShowGroundTip>
+  <!-- Radio 0.99.0: the world sheet in the link window's look (the owner's card of 30 Nov 2026). -->
+  <PhobosRadioWorld_HopCount>hop {HOP} of {HOPS}</PhobosRadioWorld_HopCount>
+  <PhobosRadioWorld_TileHorizon>Horizon</PhobosRadioWorld_TileHorizon>
+  <PhobosRadioWorld_TileHorizonTip>How far apart the two aerials can be and still see each other over the curve of the planet. Further apart than this, the hop is past the horizon.</PhobosRadioWorld_TileHorizonTip>
 </LanguageData>

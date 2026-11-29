@@ -79,8 +79,6 @@
   <PhobosRadio_AntennaBuiltIn>built-in whip</PhobosRadio_AntennaBuiltIn>
 
   <!-- The link-budget window and the station's Net tab. -->
-  <PhobosRadio_ShowMore>Show more</PhobosRadio_ShowMore>
-  <PhobosRadio_ShowLess>Show less</PhobosRadio_ShowLess>
   <PhobosRadio_TabNet>Net</PhobosRadio_TabNet>
   <PhobosRadio_TabBestStation>(their best station)</PhobosRadio_TabBestStation>
 

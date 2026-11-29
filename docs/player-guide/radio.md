@@ -180,7 +180,8 @@ tiles**, or **26 with a Datum's mast up** (Raise the mast, at a halt). In reach:
 - **The path home, seen from the side** (from 0.48.0): a convoy or a caravan on foot with a radio has a **Radio** button on the world
   map, with the same signal bars a hand-held has. Press it for each hop of the way home drawn from the side: the hills of each tile on
   the way, the line between the two aerials, and **the ground that decides in orange**. **Show that ground** looks at its tile.
-  **Show more** gives the figures, as on a map.
+  Under each hop, as in a hand-held's window: the verdict, why a hop fails, tiles with the distance and the **horizon** (how far the
+  two aerials see each other over the curve of the planet), and the figures and tables at **Operator** and **Engineer**.
 - **Planning a relay** (from 0.48.0): in the Radio coverage menu, **Planner: where a new relay mast would reach home** (or relay
   post) paints every tile a new one would itself reach home from. Put it where the vehicle picture has a gap and the planner is bright.
 - **A full relay is marked** (from 0.48.0): the whole network's picture leaves out a relay with every channel in use, marks its tile

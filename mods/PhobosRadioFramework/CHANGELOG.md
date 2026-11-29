@@ -23,6 +23,17 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.99.0] - 2026-11-30 - Draft
+
+The world map's link sheet, the same look
+
+### Added
+
+- **The world map's link sheet has the link window's new look** (the owner's card of 30 November 2026, "Yes, same look"): each hop
+  of a convoy's way home under a heading with its signal bars, then the verdict, why it fails, tiles with what is to spare, the
+  distance and the radio horizon, the antennas, and in Engineer both directions' tables. Plain, Operator and Engineer are buttons, as
+  in a hand-held's window. Row 884. Not yet tested in game.
+
 ## [0.98.0] - 2026-11-30 - Draft
 
 The link window's new look

@@ -3,6 +3,11 @@
   "doc": "docs/development/in-game-test-pass.md",
   "game": "rimworld",
   "rows": {
+    "884": {"parts": {
+      "Plain": [{"key": "radio.world-sheet-look", "variant": "Plain"}],
+      "Operator": [{"key": "radio.world-sheet-look", "variant": "Operator"}],
+      "Engineer": [{"key": "radio.world-sheet-look", "variant": "Engineer"}]
+    }},
     "883": {"parts": {
       "Plain": [{"key": "radio.link-sheet-look", "variant": "Plain"}],
       "Operator": [{"key": "radio.link-sheet-look", "variant": "Operator"}],

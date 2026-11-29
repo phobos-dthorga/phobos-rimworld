@@ -155,44 +155,57 @@ public static class WorldLinkText
         return path.TerrainLossDb >= 1 ? weak + " " + "PhobosRadioWorld_GroundCosts".Translate(Ground(path), Away(path), From(path)).Resolve() : weak;
     }
 
-    public static string Describe(WorldLinkPath path, DisplayMode depth)
+    /// <summary>The two terms that mean something else between tiles, renamed (the ground, and the distance's own law); null for the rest.</summary>
+    public static string? TermName(string key) =>
+        key == LinkDirection.KeyObstruction ? "PhobosRadioWorld_TermGround".Translate().Resolve()
+        : key == LinkDirection.KeyPath ? "PhobosRadioWorld_TermPath".Translate().Resolve()
+        : null;
+
+    /// <summary>What the ground costs a hop, for the Operator depth, or null where nothing stands near the line.</summary>
+    public static string? GroundLine(WorldLinkPath path)
     {
-        RadioRulesDef rules = RadioRulesDef.Current;
-        var sb = new StringBuilder(LinkText.Bars(path.Outcome) + " " + LinkText.OutcomeLabel(path.Outcome));
-        if (Reason(path, rules) is { } reason) sb.Append('\n').Append(reason);
-        if (depth == DisplayMode.Plain || path.Link is not { } link) return sb.ToString();
-
-        sb.Append('\n').Append("PhobosRadioWorld_Operator".Translate(link.Band.LabelCap.ToString().Named("BAND"), link.Mode.LabelCap.ToString().Named("MODE"),
-            link.MarginDb.ToString("0.0").Named("MARGIN"), Km(path.Metres).Named("KM"), Km(path.HorizonMetres).Named("HORIZON")));
-        if (path.EdgeIndex >= 0 && path.TerrainLossDb > 0)
-        {
-            sb.Append('\n').Append(path.Blocking.OverLineMetres > 0
-                ? "PhobosRadioWorld_OperatorGroundOver".Translate(Ground(path), Away(path), From(path),
-                    path.Blocking.OverLineMetres.ToString("0").Named("OVER"), path.TerrainLossDb.ToString("0.0").Named("LOSS"))
-                : "PhobosRadioWorld_OperatorGroundNear".Translate(Ground(path), Away(path), From(path),
-                    (-path.Blocking.OverLineMetres).ToString("0").Named("UNDER"), path.TerrainLossDb.ToString("0.0").Named("LOSS")));
-        }
-        if (depth != DisplayMode.Engineer) return sb.ToString();
-
-        sb.Append('\n');
-        AppendDirection(sb, "PhobosRadioWorld_Direction".Translate(path.A.Label.Named("FROM"), path.B.Label.Named("TO")), link.Budget.Forward, !link.Budget.ReverseLimits);
-        AppendDirection(sb, "PhobosRadioWorld_Direction".Translate(path.B.Label.Named("FROM"), path.A.Label.Named("TO")), link.Budget.Reverse, link.Budget.ReverseLimits);
-        return sb.ToString().TrimEnd();
+        if (path.EdgeIndex < 0 || path.TerrainLossDb <= 0) return null;
+        return path.Blocking.OverLineMetres > 0
+            ? "PhobosRadioWorld_OperatorGroundOver".Translate(Ground(path), Away(path), From(path),
+                path.Blocking.OverLineMetres.ToString("0").Named("OVER"), path.TerrainLossDb.ToString("0.0").Named("LOSS")).Resolve()
+            : "PhobosRadioWorld_OperatorGroundNear".Translate(Ground(path), Away(path), From(path),
+                (-path.Blocking.OverLineMetres).ToString("0").Named("UNDER"), path.TerrainLossDb.ToString("0.0").Named("LOSS")).Resolve();
     }
+}
 
-    /// <summary>One direction's sheet, as the map's link sheet writes it, with the two terms that mean something else between tiles renamed.</summary>
-    static void AppendDirection(StringBuilder sb, string title, LinkDirection direction, bool limits)
+/// <summary>
+/// One hop between world tiles in the map link window's look (Radio 0.99.0; the owner's card of 30 Nov 2026, "Yes, same look"): the
+/// verdict, the reason or what the ground costs as a note, tiles with what is to spare, how far above the noise, the distance and the
+/// radio horizon, the antennas, and in Engineer both directions' tables with the ground and distance named as they mean between tiles.
+/// Plain shows no decibel. Presentation only, built from <see cref="LinkSheetView"/>'s pieces.
+/// </summary>
+public static class WorldLinkView
+{
+    public static float Draw(WorldLinkPath path, DisplayMode depth, float width, float y)
     {
-        sb.AppendLine();
-        sb.AppendLine(limits ? "PhobosRadio_SheetDirectionLimiting".Translate(title.Named("DIRECTION")) : title);
-        foreach (LinkTerm term in direction.Terms)
+        LinkEvaluation? link = path.Link;
+        y = LinkSheetView.Verdict(path.Outcome, link == null ? "" : LinkSheetView.BandText(link, depth), width, y);
+        // The reason a hop fails, or in Plain what the ground costs it; Operator and Engineer give the ground in figures instead.
+        bool inTouch = link?.InTouch == true;
+        if ((!inTouch || depth == DisplayMode.Plain) && WorldLinkText.Reason(path, RadioRulesDef.Current) is { } reason)
+            y = LinkSheetView.Note(reason, inTouch ? PhobosWidgets.Caution : PhobosWidgets.Bad, width, y);
+        var distance = new SheetTile("PhobosRadio_SheetTileDistance".Translate(), LinkSheetView.Distance(path.Metres), Color.white);
+        var horizon = new SheetTile("PhobosRadioWorld_TileHorizon".Translate(), LinkSheetView.Distance(path.HorizonMetres),
+            path.OverHorizon ? PhobosWidgets.Caution : Color.white, "PhobosRadioWorld_TileHorizonTip".Translate());
+        if (depth == DisplayMode.Plain || link == null)
+            y = LinkSheetView.Tiles(new[] { distance, horizon }, width, y);
+        else
         {
-            string value = term.IsLevel ? $"{term.Value:0.0} dBm" : $"{(term.Value >= 0 ? "+" : "")}{term.Value:0.0} dB";
-            string name = term.Key == LinkDirection.KeyObstruction ? "PhobosRadioWorld_TermGround".Translate()
-                : term.Key == LinkDirection.KeyPath ? "PhobosRadioWorld_TermPath".Translate()
-                : term.Key.Translate();
-            sb.AppendLine($"  {name}: {value}");
+            y = LinkSheetView.Tiles(new[] { LinkSheetView.Spare(link), LinkSheetView.AboveNoise(link), distance, horizon }, width, y);
+            if (WorldLinkText.GroundLine(path) is { } ground) y = LinkSheetView.Note(ground, PhobosWidgets.Caution, width, y);
+            y = LinkSheetView.Antennas(link.A.AntennaLabel, link.B.AntennaLabel, width, y);
+            if (depth == DisplayMode.Engineer)
+                y = LinkSheetView.Tables(link, "PhobosRadioWorld_Direction".Translate(path.A.Label.Named("FROM"), path.B.Label.Named("TO")).Resolve(),
+                    "PhobosRadioWorld_Direction".Translate(path.B.Label.Named("FROM"), path.A.Label.Named("TO")).Resolve(), WorldLinkText.TermName, width, y);
         }
+        if (Seen.Wants("radio.world-sheet-look", null, depth.ToString()))
+            Seen.Note("radio.world-sheet-look", null, path.A.Label + " to " + path.B.Label, depth.ToString());
+        return y;
     }
 }
 
@@ -225,7 +238,7 @@ public class Dialog_WorldLink : Window
         preventCameraMotion = false;
     }
 
-    public override Vector2 InitialSize => new(680f, 600f);
+    public override Vector2 InitialSize => new(700f, 640f);
 
     public override void DoWindowContents(Rect inRect)
     {
@@ -254,15 +267,13 @@ public class Dialog_WorldLink : Window
         for (int i = 0; i < current.Count; i++)
         {
             WorldLinkPath hop = current[i];
+            // Radio 0.99.0: a heading bar with the hop's signal bars, its side view, then the sheet in the map window's look.
             string heading = "PhobosRadioWorld_HopTitle".Translate(hop.A.Label.Named("FROM"), hop.B.Label.Named("TO"));
-            using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, RadioPathView.OutcomeColor(hop.Outcome))) Widgets.Label(new Rect(0f, y, view.width, 24f), heading);
-            y += 24f;
+            y = PhobosRows.SectionBar(y, view.width, RadioTextures.SignalFor(hop.Outcome), heading,
+                current.Count > 1 ? "PhobosRadioWorld_HopCount".Translate((i + 1).Named("HOP"), current.Count.Named("HOPS")).Resolve() : null);
             WorldPathProfile.Draw(new Rect(0f, y, view.width, WorldPathProfile.Height), hop, depth);
-            y += WorldPathProfile.Height + 6f;
-            string words = WorldLinkText.Describe(hop, depth);
-            float height = Text.CalcHeight(words, view.width);
-            Widgets.Label(new Rect(0f, y, view.width, height), words);
-            y += height + 4f;
+            y += WorldPathProfile.Height + 8f;
+            y = WorldLinkView.Draw(hop, depth, view.width, y);
             if (WorldLinkText.HasGround(hop))
             {
                 var show = new Rect(0f, y, 220f, 28f);
@@ -274,11 +285,26 @@ public class Dialog_WorldLink : Window
         }
         Widgets.EndScrollView();
         viewHeight = y;
+        Text.Font = GameFont.Small;
+        Text.Anchor = TextAnchor.UpperLeft;
+        GUI.color = Color.white;
 
-        var buttons = new Rect(0f, inRect.height - 32f, inRect.width, 32f);
-        if (depth < DisplayMode.Engineer && Widgets.ButtonText(new Rect(buttons.x, buttons.y, 160f, 32f), "PhobosRadio_ShowMore".Translate())) depth++;
-        if (depth > DisplayMode.Plain && Widgets.ButtonText(new Rect(buttons.x + 170f, buttons.y, 160f, 32f), "PhobosRadio_ShowLess".Translate())) depth--;
-        if (Widgets.ButtonText(new Rect(buttons.xMax - 120f, buttons.y, 120f, 32f), "CloseButton".Translate())) Close();
+        // Radio 0.99.0: the depth, one toggle each, as the map's link window has them.
+        float buttonsY = inRect.height - 32f;
+        DepthToggle(new Rect(0f, buttonsY + 4f, ToggleWidth, 24f), DisplayMode.Plain, "PhobosRadio_DisplayModePlain".Translate(),
+            "PhobosRadio_DisplayModePlainDesc".Translate());
+        DepthToggle(new Rect(ToggleWidth + 4f, buttonsY + 4f, ToggleWidth, 24f), DisplayMode.Operator, "PhobosRadio_DisplayModeOperator".Translate(),
+            "PhobosRadio_DisplayModeOperatorDesc".Translate());
+        DepthToggle(new Rect(2f * (ToggleWidth + 4f), buttonsY + 4f, ToggleWidth, 24f), DisplayMode.Engineer, "PhobosRadio_DisplayModeEngineer".Translate(),
+            "PhobosRadio_DisplayModeEngineerDesc".Translate());
+        if (Widgets.ButtonText(new Rect(inRect.width - 120f, buttonsY, 120f, 32f), "CloseButton".Translate())) Close();
+    }
+
+    const float ToggleWidth = 96f;
+
+    void DepthToggle(Rect rect, DisplayMode mode, string label, string tip)
+    {
+        if (PhobosRows.Toggle(rect, label, depth == mode, tip)) depth = mode;
     }
 }
 

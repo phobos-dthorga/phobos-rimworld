@@ -6,7 +6,8 @@ overlay, and the noise fade (F2) are built in Radio Framework 0.2.0
 ([as built](#as-built-radio-020-24-nov-2026)); RV2, the ray line, and RV4, the side view, in 0.3.0
 ([as built](#as-built-radio-030-24-nov-2026)). Not yet tested in game: rows 456, 457, 459 and 460. Every other idea is unbuilt. The
 owner reopened the radio on seeing the mock-up ([below](#reopened-23-nov-2026)). The link window's lower half has a new look in Radio
-Framework 0.98.0 ([below](#the-link-windows-lower-half-30-nov-2026)), not yet tested in game: row 883.
+Framework 0.98.0 ([below](#the-link-windows-lower-half-30-nov-2026)), and the world map's link sheet in 0.99.0, not yet tested in
+game: rows 883 and 884.
 
 The owner, 23 Nov 2026: "If I were to reopen the Radio mod for Rimworld, what are some strikingly visual ways I could show its
 systems?" Then, of the three ideas the agent put first: "draw the dark mock-up page of the top three, PLEASE <3 But make sure to
@@ -379,8 +380,19 @@ a figure tile), not yet tested in game: row 883. Agent's choices throughout [A],
   a lossless feedline read "+-0.0 dB", and now reads "0.0 dB" (`LinkText.Db`, which the text sheet and the tooltip share).
 - **Cost**: nothing while the window is shut; open, the tables draw about two dozen rows a frame from the sheet's own terms, as the
   text did.
-- **Not changed**: the world map's link sheet (`Dialog_WorldLink`) keeps its words and Show more and Show less; it can take the same
-  look as a follow-up.
+- **The world map's link sheet, the same look** (Radio Framework 0.99.0; the owner's card of 30 Nov 2026, "Yes, same look"): each hop
+  under a heading bar with its signal bars (and "hop 1 of 3" where there are several), its side view, then the verdict; the reason a hop
+  fails (red), or in Plain what the ground costs it (amber), as a note; tiles with what is to spare, how far above the noise, the
+  distance and the **radio horizon** (amber when the hop is past it) in place of "limited by"; the ground in figures as an amber note
+  at Operator depth; the antennas; and at Engineer both directions' tables, the ground and distance terms named as they mean between
+  tiles. The depth is the same three toggles. Its words-only sheet (`WorldLinkText.Describe`) is gone, as nothing else read it. Row 884.
+
+**The owner's card (30 Nov 2026):**
+
+| # | Question | Chosen | Not chosen |
+| --- | --- | --- | --- |
+| 1 | Give the world map's link sheet the same look | **Yes, same look** (the agent's lean) | Not now |
+| 2 | Install 0.98.0 now | **Later** | Now, game is closed |
 
 ## For another game
 
