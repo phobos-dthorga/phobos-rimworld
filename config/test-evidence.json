@@ -6,6 +6,10 @@
     "886": {"parts": {
       "launch": [{"key": "radio.satellite-launch"}]
     }},
+    "889": {"parts": {
+      "without tracking": [{"key": "radio.satellite-doppler", "variant": "untracked"}],
+      "with tracking": [{"key": "radio.satellite-doppler", "variant": "tracked"}]
+    }},
     "888": [{"key": "radio.satellite-passes"}],
     "887": {"parts": {
       "ground to satellite": [{"key": "radio.satellite-hop", "variant": "up"}],

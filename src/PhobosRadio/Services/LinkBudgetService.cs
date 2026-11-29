@@ -136,7 +136,7 @@ public static class LinkBudgetService
     /// </summary>
     static LinkEvaluation? EvaluateWorld(RadioEndpoint a, RadioEndpoint b, double distanceMetres, RadioRulesDef rules, double siteAMetres,
         double siteBMetres, ModeDef? mode, double terrainFigure, RimWorld.Planet.PlanetTile? tileA, RimWorld.Planet.PlanetTile? tileB,
-        bool space = false)
+        bool space = false, double untrackedDopplerElevationRadians = double.NaN)
     {
         // Radio 0.22.0: each end's height above the plain is its aerial and its tile's ground (hilltops), for the horizon and plane earth.
         var heightA = a.AntennaHeightMetres + siteAMetres;
@@ -157,6 +157,9 @@ public static class LinkBudgetService
                 // Radio 0.100.0: ground to orbit is free space, with no ground wave, hills or horizon; HF only from the ionosphere's limit up.
                 if (!SpacePath.Crosses(band, rules)) continue;
                 pathLoss = PathLossDb(distanceMetres, band);
+                if (!double.IsNaN(untrackedDopplerElevationRadians))
+                    pathLoss += DopplerRule.LossDb(DopplerRule.ShiftHz(band.centreMHz, rules.satelliteSpeedMetresPerSecond, untrackedDopplerElevationRadians),
+                        mode.bandwidthHz, rules.dopplerLossCapDb);
                 obstruction = 0;
             }
             else if (band.path == BandPath.Hf)
@@ -246,8 +249,18 @@ public static class LinkBudgetService
     {
         // Radio 0.101.0: a hop to or between satellites is measured from their exact places, through free space.
         if (!SpacePath.HasSpaceNode(a, b)) return EvaluateWorld(a.End, a.Tile, a.SiteMetres, b.End, b.Tile, b.SiteMetres, rules, out _, mode);
-        if (SpacePath.NodeMetres(a, b, rules) is not { } metres) return null;
-        LinkEvaluation? link = EvaluateWorld(a.End, b.End, metres, rules, a.SiteMetres, b.SiteMetres, mode, double.NegativeInfinity, a.Tile, b.Tile, space: true);
+        if (SpacePath.NodeMetres(a, b, rules, out double elevation) is not { } metres) return null;
+        // Radio 0.105.0: a ground station that does not follow the satellite's Doppler shift loses some of the signal near the horizon.
+        RadioEndpoint ground = a.Owner is ISpaceNode ? b.End : a.End;
+        double untracked = double.IsNaN(elevation) || ground.TracksDoppler ? double.NaN : elevation;
+        LinkEvaluation? link = EvaluateWorld(a.End, b.End, metres, rules, a.SiteMetres, b.SiteMetres, mode, double.NegativeInfinity, a.Tile, b.Tile, space: true,
+            untrackedDopplerElevationRadians: untracked);
+        if (link != null && !double.IsNaN(elevation))
+        {
+            string how = ground.TracksDoppler ? "tracked" : "untracked";
+            if (Seen.Wants("radio.satellite-doppler", ground.Thing, how))
+                Seen.Note("radio.satellite-doppler", ground.Thing, a.Label + " to " + b.Label + ", elevation " + (elevation * 180.0 / System.Math.PI).ToString("0") + " degrees", how);
+        }
         string kind = a.Owner is ISpaceNode && b.Owner is ISpaceNode ? "crosslink" : "up";
         if (link is { InTouch: true } && Seen.Wants("radio.satellite-hop", a.End.Thing, kind))
             Seen.Note("radio.satellite-hop", a.End.Thing, a.Label + " to " + b.Label + ", " + (metres / 1000.0).ToString("0") + " km, margin "

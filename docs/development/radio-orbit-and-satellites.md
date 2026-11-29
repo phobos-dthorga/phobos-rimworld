@@ -81,6 +81,14 @@ All from [OrbitRule](../../src/PhobosRadio/Physics/OrbitRule.cs): the planet is 
 - Pictures: the owner's picks, silo try 1 and satellite try 2 (Radio 0.101.1); the button and map icon borrow them until the night
   run's icons (`night-19-satellite-icons.json`) ship.
 
+## Second night, slices 1 to 5 (the owner's go of 30 Nov 2026: "Do everything up to Slice #5")
+
+- **Slice 1, Show passes** (Radio 0.103.0): a window of every satellite's next pass over each home.
+- **Slice 2, a launch you can watch** (Radio 0.104.0): a rocket skyfaller rising straight up from the silo.
+- **Slice 3, Doppler and satellite tracking** (Radio 0.105.0): `DopplerRule` (shift f·v·cos e / c at the real 7.67 km/s, loss
+  20 log10(1 + shift / half the channel), capped at 10 dB [authored]) on ground-to-satellite hops whose ground station lacks the
+  tracking upgrade. Orbital homes stay put; crosslinks leave the shift out [simplification].
+
 ## Step 3: crosslinks (built, Radio 0.101.0)
 
 - Two satellites see each other when the straight line between them stays at least 100 km above the ground [authored: the dense

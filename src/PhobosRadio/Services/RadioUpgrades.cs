@@ -34,6 +34,8 @@ public static class RadioUpgrades
     /// radio-hf-upgrades.md): the noise sources' share of its floor, never the sky's noise and never jamming.
     /// </summary>
     public const string NoiseBlankerDb = "noiseBlankerDb";
+    /// <summary>The satellite tracking upgrade (Radio 0.105.0): 1 when the station follows a satellite's Doppler shift.</summary>
+    public const string DopplerTracking = "dopplerTracking";
     /// <summary>
     /// What each band a fan dipole's extra wires add gives up against a dipole of its own, in dB (Radio 0.88.0; docs/development/
     /// radio-hf-upgrades.md): the wires' interaction, authored at 0.5 dB.

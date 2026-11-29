@@ -47,6 +47,8 @@ public sealed class RadioEndpoint
 
     /// <summary>How much of the colony's man-made noise this end's noise blanker cuts, in dB (Radio 0.86.0): 0 without one.</summary>
     public float LocalNoiseCutDb { get; }
+    /// <summary>Whether this end follows a satellite's Doppler shift (Radio 0.105.0, the satellite tracking upgrade).</summary>
+    public bool TracksDoppler { get; }
 
     /// <summary>The colony's man-made noise at this end's antenna as its receiver hears it, after its noise blanker (Radio 0.86.0).</summary>
     public double HeardNoiseDbm(double noiseAtAntennaDbm) =>
@@ -66,6 +68,7 @@ public sealed class RadioEndpoint
         // A station's receive preamplifier (Radio 0.4.0); a hand-held takes no upgrades and keeps its own.
         NoiseFigureDb = RadioUpgrades.NoiseFigureDb(radio.parent, radio.Props.noiseFigureDb);
         LocalNoiseCutDb = RadioUpgrades.Figure(radio.parent, RadioUpgrades.NoiseBlankerDb, 0f);
+        TracksDoppler = RadioUpgrades.Figure(radio.parent, RadioUpgrades.DopplerTracking, 0f) >= 1f;
         Bands = bands;
         Mode = radio.Mode;
         AntennaLabel = antennaLabel;

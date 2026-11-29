@@ -23,6 +23,18 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.105.0] - 2026-11-30 - Draft
+
+Satellite tracking, against Doppler shift
+
+### Added
+
+- **Doppler shift on satellite passes, and a satellite tracking upgrade** (the owner's answer of 30 Nov 2026: "Later, as a tracking
+  upgrade"): a satellite's signal shifts as it rises and sets, by up to about 3.7 kHz on 2 m and 11 kHz on 70 cm, and a station
+  that does not follow it hears the satellite up to about 4 dB worse on VHF and 9 dB on UHF near the horizon, nothing overhead.
+  The **satellite tracking** upgrade (VHF desk and radio terminal, after communications satellites) follows the shift. An orbital
+  home stays put, so it has none. Slice 3 of the second night. Not yet tested in game.
+
 ## [0.104.0] - 2026-11-30 - Draft
 
 A launch you can watch

@@ -186,6 +186,30 @@
     </skyfaller>
   </ThingDef>
 
+  <!-- Radio 0.105.0: satellite tracking (the owner's answer of 30 Nov 2026: Doppler "Later, as a tracking upgrade"). Real stations retune
+       through a pass, or let the radio follow the shift from the satellite's orbit; without it a pass is a few dB worse near its start and
+       end (Phobos.Radio.Physics.DopplerRule). Cost, work and skill authored. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeSatelliteTracking</defName>
+    <label>satellite tracking</label>
+    <description>A small computer that knows where each of your satellites is and retunes the station as one passes, following the shift in its signal as it rises, flies over and sets. Without it, a satellite is heard worse low in the sky, more on the higher band.</description>
+    <buildings>
+      <li>PhobosRadio_BaseStation</li>
+      <li>PhobosRadio_RadioTerminal</li>
+    </buildings>
+    <costList>
+      <Steel>5</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <work>800</work>
+    <constructionSkill>4</constructionSkill>
+    <researchPrerequisite>PhobosRadio_Satellites</researchPrerequisite>
+    <figures>
+      <!-- 1 = tracks (Phobos.Radio.Services.RadioUpgrades.DopplerTracking). -->
+      <li><name>dopplerTracking</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
   <!-- A satellite in orbit, on the world map. Its icon is the satellite's own picture until the night run's icon ships. -->
   <WorldObjectDef>
     <defName>PhobosRadio_SatelliteInOrbit</defName>

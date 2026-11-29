@@ -61,15 +61,24 @@ public static class SpacePath
     /// an orbital home at the rules' orbit height. Ground to space needs the minimum elevation; space to space (a crosslink, step 3) needs
     /// the line between them clear of the planet and its dense air. Null when neither is above the planet, or no line stands.
     /// </summary>
-    public static double? NodeMetres(RelayNode a, RelayNode b, RadioRulesDef rules)
+    public static double? NodeMetres(RelayNode a, RelayNode b, RadioRulesDef rules) => NodeMetres(a, b, rules, out _);
+
+    /// <summary>
+    /// The same, with the elevation of a satellite seen from the ground end (Radio 0.105.0), for its Doppler shift: NaN for any hop that
+    /// is not ground to a moving satellite (an orbital home stays put; between satellites the shift is left out [simplification]).
+    /// </summary>
+    public static double? NodeMetres(RelayNode a, RelayNode b, RadioRulesDef rules, out double satelliteElevationRadians)
     {
+        satelliteElevationRadians = double.NaN;
         bool aUp = Above(a, rules, out Vector3 da, out double ha), bUp = Above(b, rules, out Vector3 db, out double hb);
         if (!aUp && !bUp) return null;
         double r = rules.orbitPlanetRadiusMetres;
         double angle = Vector3.Angle(da, db) * Mathf.Deg2Rad;
         if (aUp && bUp) return SatelliteOrbitRule.CrosslinkMetres(angle, r + ha, r + hb, r + rules.crosslinkGrazingMetres);
         double h = aUp ? ha : hb;
-        return OrbitRule.Reaches(angle, r, h, rules.orbitMinElevationDegrees * Mathf.Deg2Rad) ? OrbitRule.SlantMetres(angle, r, h) : null;
+        if (!OrbitRule.Reaches(angle, r, h, rules.orbitMinElevationDegrees * Mathf.Deg2Rad)) return null;
+        if ((aUp ? a.Owner : b.Owner) is ISpaceNode) satelliteElevationRadians = OrbitRule.ElevationRadians(angle, r, h);
+        return OrbitRule.SlantMetres(angle, r, h);
     }
 
     /// <summary>Whether a node is above the planet, with its direction from the centre and its height.</summary>

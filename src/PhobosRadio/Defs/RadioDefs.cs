@@ -754,6 +754,10 @@ public class RadioRulesDef : Def
     /// How high above the ground the line between two satellites must stay for them to link, in metres [authored]: 100 km, the dense air.
     /// </summary>
     public float crosslinkGrazingMetres = 100000f;
+    /// <summary>A satellite's speed for its Doppler shift, in m/s: a real low orbit's, 7.67 km/s (Radio 0.105.0), though its lap is slowed for play.</summary>
+    public float satelliteSpeedMetresPerSecond = 7670f;
+    /// <summary>The most an untracked Doppler shift costs, in dB [authored]: a signal pushed past its channel's edge.</summary>
+    public float dopplerLossCapDb = 10f;
 
     public Physics.MarginBands MarginBands => new(marginalDb, workableDb, cleanDb);
 
