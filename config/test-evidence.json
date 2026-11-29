@@ -6,6 +6,7 @@
     "886": {"parts": {
       "launch": [{"key": "radio.satellite-launch"}]
     }},
+    "888": [{"key": "radio.satellite-passes"}],
     "887": {"parts": {
       "ground to satellite": [{"key": "radio.satellite-hop", "variant": "up"}],
       "satellite to satellite": [{"key": "radio.satellite-hop", "variant": "crosslink"}]

@@ -23,6 +23,16 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.103.0] - 2026-11-30 - Draft
+
+A window of satellite passes
+
+### Added
+
+- **Show passes**: a button on the launch silo and on every satellite opens a window listing each of your satellites and when it
+  next comes over each home, and for how long. Its picture comes from the night run once picked; until then it borrows the
+  satellite's own. Slice 1 of the second night (docs/development/radio-orbit-and-satellites.md). Not yet tested in game.
+
 ## [0.102.0] - 2026-11-30 - Draft
 
 A satellite's lap is a setting

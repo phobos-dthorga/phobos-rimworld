@@ -85,6 +85,13 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
             ? new RelayNode(end, Tile, Label, this, Repeater: true, Airborne: true, Moving: true)
             : null;
 
+    public override IEnumerable<Gizmo> GetGizmos()
+    {
+        foreach (Gizmo gizmo in base.GetGizmos()) yield return gizmo;
+        // Radio 0.103.0: every satellite's passes in one window.
+        yield return UI.Window_SatellitePasses.Button();
+    }
+
     public override string GetInspectString()
     {
         var text = new StringBuilder(base.GetInspectString());

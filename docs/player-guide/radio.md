@@ -668,7 +668,8 @@ beneath it; further out it is too low in the sky.
 4. Press **Launch satellite**. It rises over the silo and circles the planet, **coming back over the same places every lap**
    (6 in-game hours by default; mod settings, Radar page, Satellites: 1½ hours as in real life, 3, 6 or 12).
 
-- **Select a satellite on the world map** to see when it next passes over each of your homes, and for how long.
+- **Select a satellite on the world map** to see when it next passes over each of your homes, and for how long; **Show passes**
+  (on the silo or any satellite) lists them all in one window.
 - **While a satellite is over two stations, they talk through it**, however far apart on the ground. A convoy beyond every horizon
   reaches home during a pass.
 - **Satellites in sight of each other pass calls on**, so several on different headings can carry a call round the world.

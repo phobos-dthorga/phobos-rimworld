@@ -18,12 +18,6 @@ public class CompProperties_SatelliteSilo : CompProperties
 /// </summary>
 public class CompSatelliteSilo : ThingComp
 {
-    static Texture2D? launchIcon;
-
-    /// <summary>The night run's button picture, or the silo's own picture until it ships: never the game's red X.</summary>
-    static Texture2D LaunchIcon => launchIcon ??= ContentFinder<Texture2D>.Get("Phobos/Radio/Satellites/Launch", reportFailure: false)
-        ?? ContentFinder<Texture2D>.Get("Phobos/Radio/Things/Satellites/LaunchSilo", reportFailure: false) ?? BaseContent.BadTex;
-
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
@@ -32,10 +26,12 @@ public class CompSatelliteSilo : ThingComp
         {
             defaultLabel = "PhobosRadioSat_LaunchLabel".Translate(),
             defaultDesc = "PhobosRadioSat_LaunchDesc".Translate(),
-            icon = LaunchIcon,
+            icon = UI.SatelliteTextures.Launch,
             action = () => Satellites.Launch(silo),
         };
         if (Satellites.LaunchRefusal(silo) is { } why) launch.Disable(why);
         yield return launch;
+        // Radio 0.103.0: when each satellite next passes over each home.
+        yield return UI.Window_SatellitePasses.Button();
     }
 }
