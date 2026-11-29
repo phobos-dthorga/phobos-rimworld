@@ -7,6 +7,8 @@
   <PhobosRadar_Off>Not working: it needs power.</PhobosRadar_Off>
   <PhobosRadar_Inspect>{BAND} radar, antenna {HEIGHT} m up. Sees a fighter at height to {FIGHTER} km, a ten-pod drop to {DROP} km.</PhobosRadar_Inspect>
   <PhobosRadar_ScopeView>Scope</PhobosRadar_ScopeView>
+  <PhobosRadar_InspectRain>Rain: {RAIN} mm an hour, which shortens its reach.</PhobosRadar_InspectRain>
+  <PhobosRadar_InspectJammed>Jammed: it sees through only to {RANGE}.</PhobosRadar_InspectJammed>
   <PhobosRadar_ScopeViewDesc>Look at the radar picture: what the colony's radars see in the sky around it, and over the colony itself. Colonists keep watch from a radar console.</PhobosRadar_ScopeViewDesc>
   <PhobosRadar_ConsoleInspect>Radars watching: {RADARS} here, {LINKED} by data link from other colonies.</PhobosRadar_ConsoleInspect>
   <PhobosRadar_Scope>Scope</PhobosRadar_Scope>

@@ -23,6 +23,31 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.79.0] - 2026-11-29 - Draft
+
+Radar in rain and under jamming
+
+### Added
+
+- **Rain shortens a radar's reach, by band** (the owner's card of 29 November 2026, radar slice 3;
+  [radar and air defence](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radar-and-air-defence.md), RD4).
+  Rain on the radar's map, out to 20 km round it, costs it reach by the ITU's own rain figures: the gap-filler radar loses a good part of
+  its reach in a storm, the air-search radar a little, the long-range radar almost nothing. The game's rain counts as 6 mm an hour, Atmosphere
+  Overhaul's own figure; snow and freezing weather count as no rain. Its inspect line says when rain is cutting its reach. Not yet tested
+  in game: row 829.
+- **Low flyers hide among the ground's echoes**: a target under 100 m needs a stronger echo to be seen.
+- **A jammed radar sees again close in** (RD5; the owner's card of 28 November 2026, "burn-through by the sum replaces the flat jam
+  radius", and of 29 November, each jammer's strength worked out from its radius). A hostile jammer near a radar station cuts how far it
+  sees, the more the nearer it stands, and a bigger radar sees through further: the long-range radar about five times as far as an
+  aircraft's own radar would. Contacts beyond that leave the scope, and a held raid's warning is shorter. Its inspect line says how far it
+  still sees. Not yet tested in game: row 830.
+
+### Compatibility and limits
+
+- Jammers in flight over a world tile do not yet jam our radars between tiles, and rain is counted only over the radar's own map. With
+  Atmosphere Overhaul active, rain could later be read along a radar's whole path.
+- The radar's buildings still arrive once their pictures are picked.
+
 ## [0.77.0] - 2026-11-29 - Draft
 
 Each settlement's own radio

@@ -40,6 +40,17 @@ public static class TurretPace
     static bool faulted;
 
     /// <summary>The weapon's paces now (full where none applies, or after a fault).</summary>
+    /// <summary>
+    /// Whether the aircraft's radar helps this weapon's aim (Framework 0.386.0, RD5): against its target, through jamming if the target lies
+    /// within the radar's burn-through range; with no target, as the radar works.
+    /// </summary>
+    static bool RadarForTarget(VehiclePawn vehicle, VehicleTurret turret)
+    {
+        if (!turret.targetInfo.IsValid) return AirCombat.Works(vehicle, AirCombat.RadarQuantity);
+        float cells = (turret.targetInfo.Cell - vehicle.Position).LengthHorizontal;
+        return AirCombat.RadarSeesAt(vehicle, cells);
+    }
+
     public static Pace For(VehicleTurret turret)
     {
         if (faulted || turret?.vehicle == null) return Full;
@@ -123,7 +134,7 @@ public static class TurretPace
             bool dark = vehicle.Map.skyManager.CurSkyGlow < air.aimDarkBelowGlow;
             bool weather = When_PoorVisibility.Poor(vehicle);
             double aim = AvionicsAimRule.Factor(aircraftSight, dark, weather, AirCombat.Works(vehicle, AirCombat.NightSightQuantity),
-                AirCombat.Works(vehicle, AirCombat.RadarQuantity), air.aimBasicSight, air.aimNoSight, air.aimBlind, air.radarGivesBack);
+                RadarForTarget(vehicle, turret), air.aimBasicSight, air.aimNoSight, air.aimBlind, air.radarGivesBack);
             pace.accuracy *= (float)aim;
             if (aim < 1 && Seen.Wants("aircraft.avionics-aim", vehicle, aircraftSight.ToString()))
                 Seen.Note("aircraft.avionics-aim", vehicle, turret.key + (dark ? " dark" : "") + (weather ? " weather" : ""), aircraftSight.ToString(),

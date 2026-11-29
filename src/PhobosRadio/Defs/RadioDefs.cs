@@ -609,6 +609,29 @@ public class RadioRulesDef : Def
     /// <summary>How long the data link's reach between two colonies is kept before it is asked again, in ticks (a game hour).</summary>
     public int radarDataLinkKeepTicks = 2500;
 
+    // Radar slice 3 (Radio 0.79.0; RD4 and RD5; the owner's cards of 29 Nov 2026).
+
+    /// <summary>
+    /// Rain in mm/h for each unit of the game's rain rate: 6, Atmosphere Overhaul's own figure when it has no forecast (Acutus,
+    /// GlobalMapWeather, read 29 Nov 2026); the game's rain is 1, so 6 mm/h, moderate rain. Snow and freezing air count as no rain: dry snow
+    /// barely touches radar [simplification].
+    /// </summary>
+    public float radarRainMmPerHourPerRainRate = 6f;
+    /// <summary>How far round a radar its map's rain reaches, in km [authored]: rain is a map's weather, not the planet's.</summary>
+    public float radarRainCellKm = 20f;
+    /// <summary>A target below this height, in metres, is among the ground's echoes [authored].</summary>
+    public float radarClutterMetres = 100f;
+    /// <summary>How much more echo a target among the ground's echoes needs, in dB [authored].</summary>
+    public float radarClutterDb = 10f;
+    /// <summary>
+    /// The reference radar each jammer's radius is calibrated on (the owner's card of 29 Nov 2026, "worked out from its radius"): an aircraft's
+    /// fire-control radar, 10 kW peak, 30 dBi [authored]. A radar of more power and gain sees through jamming further, by the fourth root.
+    /// </summary>
+    public float radarReferencePeakWatts = 10000f;
+    public float radarReferenceGainDbi = 30f;
+    /// <summary>A jammer further than this many of its radii from a radar is left out of its sums [authored]: by then it barely matters.</summary>
+    public float radarJamReachRadii = 3f;
+
     public Physics.MarginBands MarginBands => new(marginalDb, workableDb, cleanDb);
 
     private static RadioRulesDef? current;

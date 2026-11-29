@@ -199,5 +199,17 @@
     <radarPlotExtractorSkill>8</radarPlotExtractorSkill>
     <radarWatchKeepTicks>2500</radarWatchKeepTicks>
     <radarDataLinkKeepTicks>2500</radarDataLinkKeepTicks>
+
+    <!-- Radar slice 3 (Radio 0.79.0; RD4 rain and clutter, RD5 jamming by the sum; the owner's cards of 29 Nov 2026). Rain: 6 mm/h for each
+         unit of the game's rain rate, Atmosphere Overhaul's own figure (Acutus); none in snow or below freezing; over 20 km round the radar.
+         Clutter: a target under 100 m needs 10 dB more. Jamming: each jammer's radius is calibrated on a 10 kW, 30 dBi radar; one further than
+         three of its radii is left out. All authored but the rain figure. -->
+    <radarRainMmPerHourPerRainRate>6</radarRainMmPerHourPerRainRate>
+    <radarRainCellKm>20</radarRainCellKm>
+    <radarClutterMetres>100</radarClutterMetres>
+    <radarClutterDb>10</radarClutterDb>
+    <radarReferencePeakWatts>10000</radarReferencePeakWatts>
+    <radarReferenceGainDbi>30</radarReferenceGainDbi>
+    <radarJamReachRadii>3</radarJamReachRadii>
   </Phobos.Radio.RadioRulesDef>
 </Defs>

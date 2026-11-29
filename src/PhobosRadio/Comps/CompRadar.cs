@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using Phobos.Framework.Rules;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using Phobos.Radio.UI;
@@ -62,6 +64,9 @@ public class CompRadar : ThingComp
     private CompFlickable? flick;
     private bool roofed;
     private Material? antennaMat;
+    private float rainMmPerHour;
+    private double burnThroughMetres = double.PositiveInfinity;
+    private static readonly List<RadarJamField> jammers = new();
 
     public CompProperties_Radar Props => (CompProperties_Radar)props;
 
@@ -84,12 +89,29 @@ public class CompRadar : ThingComp
     /// <summary>The noise its receiver hears, in dBm.</summary>
     public double FloorDbm => NoiseFloor.ThermalDbm(Props.bandwidthHz, Props.noiseFigureDb);
 
-    /// <summary>How far it sees a target of this size at this height, in metres: the sum, cut at the horizon.</summary>
-    public double SeesMetres(double squareMetres, double targetMetres) =>
-        RadarRule.SeenRangeMetres(
-            RadarRule.DetectionRangeMetres(Decibels.FromWatts(Props.peakPowerWatts), Props.antennaGainDbi, Props.megahertz, squareMetres, FloorDbm,
-                RadarRule.FluctuatingTargetSnrDb),
-            HeightMetres, targetMetres);
+    /// <summary>The rain falling on it at its last look, in mm/h (Radio 0.79.0, RD4): its map's rain, none in snow or below freezing.</summary>
+    public float RainMmPerHour => rainMmPerHour;
+
+    /// <summary>How far it sees through the jammers round it at its last look, in metres; infinite when none jams it (Radio 0.79.0, RD5).</summary>
+    public double BurnThroughMetres => burnThroughMetres;
+
+    /// <summary>
+    /// How far it sees a target of this size at this height, in metres: the sum (a target among the ground's echoes needs more), the rain over
+    /// its map out and back (RD4), the horizon, and no further than it sees through the jammers round it (RD5).
+    /// </summary>
+    public double SeesMetres(double squareMetres, double targetMetres)
+    {
+        var rules = RadioRulesDef.Current;
+        double needed = RadarRule.FluctuatingTargetSnrDb + (targetMetres < rules.radarClutterMetres ? rules.radarClutterDb : 0.0);
+        double clear = RadarRule.DetectionRangeMetres(Decibels.FromWatts(Props.peakPowerWatts), Props.antennaGainDbi, Props.megahertz, squareMetres,
+            FloorDbm, needed);
+        double wet = RadarRule.RangeInRainMetres(clear, Props.megahertz, rainMmPerHour, rules.radarRainCellKm * 1000.0);
+        return Math.Min(RadarRule.SeenRangeMetres(wet, HeightMetres, targetMetres), burnThroughMetres);
+    }
+
+    /// <summary>How much better than the reference radar it resists jamming (the fourth root of its power and gain over the reference's).</summary>
+    public double JamResistance => BurnThroughRule.PowerGainFactor(Props.peakPowerWatts, Props.antennaGainDbi,
+        RadioRulesDef.Current.radarReferencePeakWatts, RadioRulesDef.Current.radarReferenceGainDbi);
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
@@ -97,6 +119,7 @@ public class CompRadar : ThingComp
         power = parent.GetComp<CompPowerTrader>();
         flick = parent.GetComp<CompFlickable>();
         LookAtRoof();
+        LookAtWeatherAndJamming();
         MapComponent_PhobosRadar.For(parent.Map).Add(this);
     }
 
@@ -110,6 +133,45 @@ public class CompRadar : ThingComp
     {
         base.CompTickRare();
         LookAtRoof();
+        LookAtWeatherAndJamming();
+    }
+
+    /// <summary>
+    /// The rain on it and the jammers round it, once a rare tick (Radio 0.79.0): rain from its map's weather at Atmosphere Overhaul's 6 mm/h a
+    /// unit of rain rate, none in snow or below freezing; and, of hostile jammers within the rules' reach, the shortest burn-through range.
+    /// Cost: one weather read and one pass over the map's jammers (a few) every 250 ticks.
+    /// </summary>
+    private void LookAtWeatherAndJamming()
+    {
+        if (!parent.Spawned) return;
+        var rules = RadioRulesDef.Current;
+        Map map = parent.Map;
+        bool frozen = map.weatherManager.SnowRate > 0.01f || map.mapTemperature.OutdoorTemp <= 0f;
+        float rain = frozen ? 0f : map.weatherManager.RainRate * rules.radarRainMmPerHourPerRainRate;
+        double through = double.PositiveInfinity;
+        jammers.Clear();
+        RadarTargets.Jammers(map, jammers);
+        Faction? own = parent.Faction;
+        double resistance = JamResistance;
+        float metresPerCell = RadioMod.Settings.metresPerCell;
+        foreach (RadarJamField field in jammers)
+        {
+            if (field.RadiusCells <= 0f || field.Source == parent) continue;
+            if (field.Faction != null && (field.Faction == own || (own != null && !field.Faction.HostileTo(own)))) continue;
+            float dx = parent.DrawPos.x - field.Centre.x, dz = parent.DrawPos.z - field.Centre.z;
+            double distance = Math.Sqrt(dx * dx + dz * dz);
+            if (distance > rules.radarJamReachRadii * field.RadiusCells) continue;
+            through = Math.Min(through, BurnThroughRule.Range(distance, field.RadiusCells, resistance) * metresPerCell);
+        }
+        bool changed = Math.Abs(rain - rainMmPerHour) > 0.01f || !through.Equals(burnThroughMetres);
+        rainMmPerHour = rain;
+        burnThroughMetres = through;
+        if (!changed) return;
+        MapComponent_PhobosRadar.For(map).MarkDirty();
+        if (rain > 0f && Seen.Wants("radio.radar-rain", parent))
+            Seen.Note("radio.radar-rain", parent, rain.ToString("0.0") + " mm/h, " + Props.bandLabel);
+        if (!double.IsPositiveInfinity(through) && Seen.Wants("radio.radar-jammed", parent))
+            Seen.Note("radio.radar-jammed", parent, "sees through to " + (through / 1000.0).ToString("0.0") + " km");
     }
 
     public override void ReceiveCompSignal(string signal)
@@ -156,9 +218,15 @@ public class CompRadar : ThingComp
         var rules = RadioRulesDef.Current;
         double fighter = SeesMetres(5.0, 3000.0) / 1000.0;
         double drop = SeesMetres(10 * rules.radarDropPodSquareMetres, rules.radarDropCarrierMetres) / 1000.0;
-        return "PhobosRadar_Inspect".Translate(Props.bandLabel.Named("BAND"), fighter.ToString("0").Named("FIGHTER"), drop.ToString("0").Named("DROP"),
+        string text = "PhobosRadar_Inspect".Translate(Props.bandLabel.Named("BAND"), fighter.ToString("0").Named("FIGHTER"), drop.ToString("0").Named("DROP"),
             HeightMetres.ToString("0").Named("HEIGHT"));
+        if (rainMmPerHour > 0f) text += "\n" + "PhobosRadar_InspectRain".Translate(rainMmPerHour.ToString("0").Named("RAIN"));
+        if (!double.IsPositiveInfinity(burnThroughMetres))
+            text += "\n" + "PhobosRadar_InspectJammed".Translate(Distance(burnThroughMetres).Named("RANGE"));
+        return text;
     }
+
+    private static string Distance(double metres) => metres < 1000.0 ? metres.ToString("0") + " m" : (metres / 1000.0).ToString("0.0") + " km";
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {

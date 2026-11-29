@@ -48,6 +48,32 @@ public class RadarRuleTests
         Assert.Equal(floor + RadarRule.FluctuatingTargetSnrDb, RadarRule.EchoDbm(80, 33, 3000, 5, metres), 6);
     }
 
+    /// <summary>The record's worked example: heavy rain (25 mm/h), 20 km out and back: about 0.3 dB at 3 GHz, about 28 dB at 10 GHz.</summary>
+    [Fact]
+    public void HeavyRainCostsALowBandLittleAndAHighBandMuch()
+    {
+        Assert.Equal(0.3, 2 * 20 * RadarRule.RainDbPerKm(3000, 25), 1);
+        Assert.Equal(28.0, 2 * 20 * RadarRule.RainDbPerKm(10000, 25), 0);
+        Assert.Equal(0.0, RadarRule.RainDbPerKm(3000, 0));
+    }
+
+    [Fact]
+    public void BetweenTableRowsTheRainFigureLiesBetweenItsNeighbours()
+    {
+        double at9 = RadarRule.RainDbPerKm(9000, 25), at10 = RadarRule.RainDbPerKm(10000, 25), at94 = RadarRule.RainDbPerKm(9400, 25);
+        Assert.InRange(at94, at9, at10);
+    }
+
+    [Fact]
+    public void RainShortensAHighBandRadarFarMoreThanALowOne()
+    {
+        double xBand = RadarRule.RangeInRainMetres(14000, 9400, 25, 20000);
+        double lBand = RadarRule.RangeInRainMetres(300000, 1300, 25, 20000);
+        Assert.InRange(xBand, 1000, 9000);
+        Assert.InRange(lBand, 290000, 300000);
+        Assert.Equal(14000, RadarRule.RangeInRainMetres(14000, 9400, 0, 20000));
+    }
+
     [Fact]
     public void TheHorizonCutsALowFlyerButNotAHighOne()
     {

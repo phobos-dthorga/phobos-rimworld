@@ -2,9 +2,11 @@
 
 **Status (28 Nov 2026):** **slices 1 and 2 are built** (RD1, RD2, RD3, RD6, RD7, RD8, RD9; Radio Framework 0.74.0, D'thorga Framework
 0.384.0, test rows 808 to 813, not yet tested in game), with tie-ins for InterRim Ballistic Missile, Combat Extended, Fortified Features
-Framework and Dubs Rimatomics ([as built](#slices-1-and-2-as-built-28-nov-2026)). **The radar's buildings load only once their pictures
+Framework and Dubs Rimatomics ([as built](#slices-1-and-2-as-built-28-nov-2026)); **slice 3 is built** (RD4 rain and clutter, RD5 jamming by
+the sum; Radio Framework 0.79.0, D'thorga Framework 0.386.0, test rows 829 to 831, not yet tested in game;
+[as built](#slice-3-as-built-29-nov-2026)). **The radar's buildings load only once their pictures
 are picked and shipped** (paid art, the owner's pick; the owner's rule of real art before a first test). One rule was built before them,
-as a fix to code already built: RD7's one hold per raid (Framework 0.383.0, test row 796). Slices 3 to 11 are proposals, each on the
+as a fix to code already built: RD7's one hold per raid (Framework 0.383.0, test row 796). Slices 4 to 11 are proposals, each on the
 owner's word ([order of slices](#an-order-of-slices-agents-default)).
 
 **A research record.** The owner, 28 November 2026, asked "what would things like RADAR, ECM, etc. add to the game outside of that than
@@ -460,6 +462,37 @@ pass over the world's objects at most once a tick for all colonies together, and
   run of 28 Nov 2026; `assets/phobos-radio/requests/radar-pilot-paid.json`), then the family (the other two stations, three antennas,
   two console views), each picked on the Picks page. Then `LoadFolders.xml` lists `Radar`, and the buildings appear.
 - **The `perf.py` recordings**, before and after, on the owner's colony (asking first).
+
+## Slice 3 as built (29 Nov 2026)
+
+The owner opened it on 29 Nov 2026 beside the art pilot, and answered two cards:
+
+| # | Question | Options, as put | Answer |
+| --- | --- | --- | --- |
+| 12 | How each jammer's power is set for the sum | Worked out from its radius (recommended) · Real power figures per jammer | **Worked out from its radius** |
+| 13 | How hard rain hits radar | Realistic, by band (recommended) · Realistic, plus a gentler setting | **Realistic, by band**, "and maybe we can learn a few things from the Atmosphere Overhaul for this?" |
+
+- **Rain (RD4, `RadarRule.RainDbPerKm`, `RangeInRainMetres`)**: ITU-R P.838-3's Table 5 (horizontal polarisation), log-interpolated as
+  the Recommendation does; the radar's map's rain, out and back over the first 20 km [authored]. **From Atmosphere Overhaul** (Acutus,
+  read 29 Nov 2026, not active in the owner's game): its fallback of **6 mm/h for each unit of the game's rain rate**, and **no rain in
+  snow or below freezing** (dry snow barely touches radar). So in the game's rain (6 mm/h) the gap-filler (X band) loses a good part of
+  its short reach in a storm and the long-range radar (L band) almost nothing. Its tests reproduce the worked example's 0.3 dB and 28 dB.
+- **Clutter (RD4)**: a target under 100 m needs 10 dB more echo [authored]: low flyers hide among the ground's echoes.
+- **Jamming by the sum (RD5, `BurnThroughRule` in D'thorga Framework's core, shared by both)**: a radar still sees a target within
+  `radius × factor × √(jammer distance / radius)`: the echo falls as the fourth power, jamming as the square (NAWCWD TP 8347, 4-8). Each
+  jammer's radius is calibrated on a reference radar, an aircraft's fire-control set of 10 kW and 30 dBi [authored], so a reference radar
+  at the field's edge sees as far as the field is wide (card 12: no jammer is retuned). The factor is the fourth root of a radar's power and
+  gain over the reference's: the air-search radar resists about 2.1 times, the long-range radar about 5 times.
+  - **Our radar stations**: the shortest burn-through range from hostile jammers within three of their radii [authored], looked at once a
+    rare tick, caps how far they see, on the world map and over their own map.
+  - **The vehicles' radar**: an aircraft's radar-aided aim (Framework's A10/A11) keeps the radar's help against a target within its
+    burn-through range inside a hostile field, where before the field blinded it whatever the range (**a change to built behaviour**,
+    card 5). Outside a field, and for the warning receiver, nothing changes.
+- **Not done, said plainly**: jammers in flight over a tile (electronic warfare slice 4's world seam) do not yet jam our radars between
+  tiles; a jammer outside a field's three radii is left out; rain is the radar's own map's only.
+- **A follow-up for Atmosphere Overhaul** [A]: with it active, rain could be read tile by tile along a radar's whole path from its world
+  precipitation field (`GlobalAtmosphereInterface`, a sample per tile), instead of the radar's own map's weather. A tie-in by name, offered
+  for when the owner switches it on.
 
 ## Questions for the owner
 

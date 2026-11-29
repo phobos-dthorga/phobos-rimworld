@@ -42,6 +42,30 @@ public static class AirCombat
     public static CompPhobosVehicleSystems? Systems(VehiclePawn? vehicle) =>
         vehicle == null ? null : CompPhobosVehicleSystems.Of(vehicle) ?? vehicle.GetComp<CompPhobosVehicleSystems>();
 
+    /// <summary>
+    /// Whether the vehicle's radar sees a target this many cells away (Framework 0.386.0; docs/development/radar-and-air-defence.md, RD5; the
+    /// owner's cards of 28 and 29 Nov 2026): it works as <see cref="Works"/> says, except that inside a hostile jam field it still sees a target
+    /// within its burn-through range (<see cref="BurnThroughRule"/>, the field's radius calibrated on this radar as the reference), where
+    /// before it saw nothing. A radar jammed for this target says so once, as before.
+    /// </summary>
+    public static bool RadarSeesAt(VehiclePawn vehicle, float targetCells)
+    {
+        if (Systems(vehicle) is not { Usable: true } comp) return false;
+        _ = comp.States;
+        if (!comp.TryGetQuantity(RadarQuantity, out float value) || value < WorkingFrom) return false;
+        if (JamFields.Covering(vehicle) is not { } field) return true;
+        float dx = vehicle.DrawPos.x - field.centre.x, dz = vehicle.DrawPos.z - field.centre.z;
+        double jammer = Math.Sqrt(dx * dx + dz * dz);
+        if (BurnThroughRule.SeesThrough(targetCells, jammer, field.radius))
+        {
+            if (Seen.Wants("vehicles.radar-burn-through", vehicle))
+                Seen.Note("vehicles.radar-burn-through", vehicle, targetCells.ToString("0") + " cells, " + BurnThroughRule.Range(jammer, field.radius).ToString("0") + " through the jamming");
+            return true;
+        }
+        JamFields.Jams(vehicle, RadarQuantity);
+        return false;
+    }
+
     /// <summary>Whether one of the avionics capabilities works now: carried, its part sound enough and powered.</summary>
     public static bool Works(VehiclePawn? vehicle, string quantity)
     {

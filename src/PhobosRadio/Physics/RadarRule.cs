@@ -63,4 +63,48 @@ public static class RadarRule
 
     /// <summary>The needed echo above noise for a target: <see cref="FluctuatingTargetSnrDb"/> unless it is steady.</summary>
     public static double NeededSnrDb(bool fluctuating) => fluctuating ? FluctuatingTargetSnrDb : SteadyTargetSnrDb;
+
+    /// <summary>
+    /// ITU-R Recommendation P.838-3, Table 5: the coefficients k and α for horizontal polarisation, by frequency in GHz, for the specific
+    /// attenuation of rain γ = k R^α dB/km at a rain rate R in mm/h (Radio 0.79.0, row RD4). Between rows, log k and α go with log f, as the
+    /// Recommendation interpolates; below 1 GHz the 1 GHz row (rain barely matters there), above 10 GHz the 10 GHz row (none of ours is higher).
+    /// </summary>
+    private static readonly double[,] RainTable =
+    {
+        { 1.0, 0.0000259, 0.9691 }, { 1.5, 0.0000443, 1.0185 }, { 2.0, 0.0000847, 1.0664 }, { 2.5, 0.0001321, 1.1209 },
+        { 3.0, 0.0001390, 1.2322 }, { 3.5, 0.0001155, 1.4189 }, { 4.0, 0.0001071, 1.6009 }, { 4.5, 0.0001340, 1.6948 },
+        { 5.0, 0.0002162, 1.6969 }, { 5.5, 0.0003909, 1.6499 }, { 6.0, 0.0007056, 1.5900 }, { 7.0, 0.001915, 1.4810 },
+        { 8.0, 0.004115, 1.3905 }, { 9.0, 0.007535, 1.3155 }, { 10.0, 0.01217, 1.2571 },
+    };
+
+    /// <summary>Rain's specific attenuation, in dB a kilometre, one way: ITU-R P.838-3 at this frequency and rain rate.</summary>
+    public static double RainDbPerKm(double megahertz, double mmPerHour)
+    {
+        if (mmPerHour <= 0) return 0.0;
+        double ghz = Math.Clamp(megahertz / 1000.0, RainTable[0, 0], RainTable[RainTable.GetLength(0) - 1, 0]);
+        int row = 0;
+        while (row < RainTable.GetLength(0) - 2 && ghz > RainTable[row + 1, 0]) row++;
+        double f0 = RainTable[row, 0], f1 = RainTable[row + 1, 0];
+        double t = (Math.Log10(ghz) - Math.Log10(f0)) / (Math.Log10(f1) - Math.Log10(f0));
+        double logK = Math.Log10(RainTable[row, 1]) + t * (Math.Log10(RainTable[row + 1, 1]) - Math.Log10(RainTable[row, 1]));
+        double alpha = RainTable[row, 2] + t * (RainTable[row + 1, 2] - RainTable[row, 2]);
+        return Math.Pow(10.0, logK) * Math.Pow(mmPerHour, alpha);
+    }
+
+    /// <summary>A range shortened by an extra two-way loss in dB: the echo falls as the fourth power, so the range by its fortieth in dB.</summary>
+    public static double RangeAfterLossMetres(double metres, double extraLossDb) => metres * Math.Pow(10.0, -Math.Max(0.0, extraLossDb) / 40.0);
+
+    /// <summary>
+    /// How far a radar sees once rain is counted: rain over the first <paramref name="rainCellMetres"/> of the way, out and back, at the
+    /// rain's specific attenuation. Solved by looking again with the shorter range, three times, which settles to well under a metre.
+    /// </summary>
+    public static double RangeInRainMetres(double clearMetres, double megahertz, double mmPerHour, double rainCellMetres)
+    {
+        double gamma = RainDbPerKm(megahertz, mmPerHour);
+        if (gamma <= 0 || clearMetres <= 0) return clearMetres;
+        double range = clearMetres;
+        for (int i = 0; i < 3; i++)
+            range = RangeAfterLossMetres(clearMetres, 2.0 * gamma * Math.Min(range, rainCellMetres) / 1000.0);
+        return range;
+    }
 }

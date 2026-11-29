@@ -40,6 +40,12 @@ public enum RadarIdentity
 public readonly record struct RadarTarget(object Key, PlanetTile Tile, double HeightMetres, double SquareMetres, Faction? Faction, string Label,
     RadarContactKind Kind, bool Transponder, bool Inbound = false);
 
+/// <summary>
+/// A jammer on a map as a radar meets it (Radio 0.79.0, RD5): where it is, its radius in cells (the distance at which the reference radar
+/// just sees through it, its authored strength) and whose it is. The vehicles tie-in feeds D'thorga Framework's jam fields in.
+/// </summary>
+public readonly record struct RadarJamField(Vector3 Centre, float RadiusCells, Faction? Faction, Thing? Source);
+
 /// <summary>Another mod's radar on a colony's map, listed on its console beside ours (Radio 0.74.0): what it is, whether it works, a note.</summary>
 public readonly record struct OtherRadar(Thing Thing, bool Working, string Note);
 
@@ -92,6 +98,7 @@ public static class RadarTargets
     private static readonly List<IRadarTargetSource> sources = new();
     private static readonly List<IMapRadarTargetSource> mapSources = new();
     private static readonly List<IOtherRadarSource> otherSources = new();
+    private static readonly List<Func<Map, IEnumerable<RadarJamField>>> jammerSources = new();
     private static readonly List<RadarTarget> collected = new();
     private static int collectedTick = -1;
 
@@ -108,6 +115,29 @@ public static class RadarTargets
     public static void Register(IOtherRadarSource source)
     {
         if (!otherSources.Contains(source)) otherSources.Add(source);
+    }
+
+    /// <summary>A source of jammers on a map, as radars meet them (Radio 0.79.0, RD5).</summary>
+    public static void RegisterJammers(Func<Map, IEnumerable<RadarJamField>> source)
+    {
+        if (!jammerSources.Contains(source)) jammerSources.Add(source);
+    }
+
+    /// <summary>The jammers on a map now.</summary>
+    public static void Jammers(Map map, List<RadarJamField> into)
+    {
+        for (int i = jammerSources.Count - 1; i >= 0; i--)
+        {
+            try
+            {
+                into.AddRange(jammerSources[i](map));
+            }
+            catch (Exception error)
+            {
+                Log.Warning($"[PhobosRadio] A radar jammer source failed and is switched off: {error}");
+                jammerSources.RemoveAt(i);
+            }
+        }
     }
 
     /// <summary>Other mods' radars on a map, for its console.</summary>
@@ -438,9 +468,15 @@ public class MapComponent_PhobosRadar : MapComponent
         }
         IntVec3 centre = map.Center;
         float metresPerCell = RadioMod.Settings.metresPerCell;
+        double through = 0.0;
+        foreach (CompRadar radar in radars)
+            if (radar.Working) through = Math.Max(through, radar.BurnThroughMetres);
         foreach (MapRadarTarget target in mapTargets)
         {
             if (!target.Thing.Spawned) continue;
+            // Radio 0.79.0 (RD5): a jammed radar sees over its map only within its burn-through range, from where it stands.
+            if (!double.IsPositiveInfinity(through) && radars.All(r => !r.Working || (r.parent.Position - target.Thing.Position).LengthHorizontal * metresPerCell > r.BurnThroughMetres))
+                continue;
             if (!firstSeen.ContainsKey(target.Thing)) firstSeen[target.Thing] = now;
             Vector3 offset = (target.Thing.Position - centre).ToVector3();
             overMap.Add(new RadarContact

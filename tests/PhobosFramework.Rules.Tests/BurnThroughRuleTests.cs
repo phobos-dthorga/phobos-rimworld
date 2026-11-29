@@ -1,0 +1,39 @@
+using Phobos.Framework.Rules;
+using Xunit;
+
+namespace Phobos.Framework.Rules.Tests;
+
+public class BurnThroughRuleTests
+{
+    [Fact]
+    public void AReferenceRadarAtTheFieldsEdgeSeesAsFarAsTheFieldIsWide()
+    {
+        Assert.Equal(44.0, BurnThroughRule.Range(44, 44), 6);
+    }
+
+    [Fact]
+    public void CloserToTheJammerItSeesLessAsTheSquareRoot()
+    {
+        // A quarter of the way out: half the range.
+        Assert.Equal(22.0, BurnThroughRule.Range(11, 44), 6);
+        Assert.Equal(0.0, BurnThroughRule.Range(0, 44), 6);
+        Assert.True(BurnThroughRule.SeesThrough(20, 11, 44));
+        Assert.False(BurnThroughRule.SeesThrough(23, 11, 44));
+    }
+
+    [Fact]
+    public void AFieldWithNoRadiusJamsNothing()
+    {
+        Assert.True(double.IsPositiveInfinity(BurnThroughRule.Range(5, 0)));
+    }
+
+    [Fact]
+    public void ABiggerRadarResistsByTheFourthRootOfItsPowerAndGain()
+    {
+        // Sixteen times the power at the same gain: twice the burn-through range.
+        Assert.Equal(2.0, BurnThroughRule.PowerGainFactor(160000, 30, 10000, 30), 6);
+        // 10 dB more gain at the same power: the fourth root of ten.
+        Assert.Equal(1.778, BurnThroughRule.PowerGainFactor(10000, 40, 10000, 30), 3);
+        Assert.Equal(1.0, BurnThroughRule.PowerGainFactor(0, 30, 10000, 30));
+    }
+}

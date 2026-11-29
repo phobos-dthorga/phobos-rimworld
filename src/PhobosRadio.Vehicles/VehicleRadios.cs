@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using LudeonTK;
 using Phobos.Framework;
 using Phobos.Radio.Services;
@@ -55,6 +56,10 @@ public static class VehicleRadios
         var radarAircraft = new AircraftRadarTargets();
         RadarTargets.Register((IRadarTargetSource)radarAircraft);
         RadarTargets.Register((IMapRadarTargetSource)radarAircraft);
+        // Radio 0.79.0 (RD5): D'thorga Framework's jam fields as radars meet them; the radius is the field's radar reach (a jet's share of its
+        // pods on radar already counted, EW4).
+        RadarTargets.RegisterJammers(map => JamFields.On(map).Where(f => f.radius > 0f)
+            .Select(f => new RadarJamField(f.centre, f.radius, f.faction, f.source)));
         // Radio 0.45.0 (EW1): D'thorga Framework's jam fields that send out radio watts (the Busbar's mast, switched to radios) are noise.
         RadioJamming.Register(JammersFromFields);
         // Radio 0.75.0 (EW10, EW3): the radio jamming pod, over a map in the air and over a world tile in flight.

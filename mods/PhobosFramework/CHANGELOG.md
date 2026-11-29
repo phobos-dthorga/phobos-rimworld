@@ -22,6 +22,23 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.386.0] - 2026-11-29 - Draft
+
+An aircraft's radar sees through jamming close in
+
+### Changed
+
+- **An aircraft's radar helps its aim through jamming at close targets** (the owner's cards of 28 and 29 November 2026, radar slice 3;
+  [radar and air defence](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radar-and-air-defence.md), RD5).
+  Inside a hostile jam field an aircraft's radar used to be blind whatever the range. Now it still helps against a target within its
+  burn-through range: as far as the field is wide at its edge, less the nearer it is to the jammer, by the square root, as the physics
+  goes. Against a farther target it is jammed, as before. Outside a field, and for the warning receiver, nothing changes. Not yet tested
+  in game: row 831.
+
+### Compatibility and limits
+
+- A new shared rule in the core, BurnThroughRule, which the Radio Framework's radar stations use too.
+
 ## [0.385.3] - 2026-11-29 - Draft
 
 The systems schematic's open pipes say where they go
