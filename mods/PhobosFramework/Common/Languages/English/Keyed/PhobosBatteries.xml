@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A building's standby battery (Framework 0.389.0; Phobos.Framework.Power.CompPhobosStandbyBattery). -->
+  <PhobosStandbyBattery_MsgOnBattery>The power is off: {BUILDING} is running on its battery, about {HOURS} hours left.</PhobosStandbyBattery_MsgOnBattery>
+  <PhobosStandbyBattery_MsgLow>{BUILDING}'s battery is running low.</PhobosStandbyBattery_MsgLow>
+  <PhobosStandbyBattery_MsgCutOut>{BUILDING}'s battery has run down and cut out to spare itself: it is dark until the power comes back.</PhobosStandbyBattery_MsgCutOut>
+  <PhobosStandbyBattery_MsgFreezing>{BUILDING}'s battery is run down and freezing in the cold. Warm the room or charge it, or it will crack.</PhobosStandbyBattery_MsgFreezing>
+  <PhobosStandbyBattery_MsgCracked>{BUILDING}'s battery froze and cracked: it is ruined. Fit a new one.</PhobosStandbyBattery_MsgCracked>
+  <PhobosStandbyBattery_MsgWorn>{BUILDING}'s battery is wearing out: it holds {SHARE} of what it did when new.</PhobosStandbyBattery_MsgWorn>
+  <PhobosStandbyBattery_Inspect>{KIND}: {CHARGE} charged.</PhobosStandbyBattery_Inspect>
+  <PhobosStandbyBattery_InspectCharging>Charging.</PhobosStandbyBattery_InspectCharging>
+  <PhobosStandbyBattery_InspectOnBattery>Running on it now.</PhobosStandbyBattery_InspectOnBattery>
+  <PhobosStandbyBattery_InspectCutOut>Run down: cut out.</PhobosStandbyBattery_InspectCutOut>
+  <PhobosStandbyBattery_InspectWorn>Holds {SHARE} of new.</PhobosStandbyBattery_InspectWorn>
+</LanguageData>

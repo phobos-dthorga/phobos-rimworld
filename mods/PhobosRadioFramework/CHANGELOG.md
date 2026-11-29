@@ -23,6 +23,29 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.87.0] - 2026-11-30 - Draft
+
+A battery for every station (HF station upgrades, slice B)
+
+### Added
+
+- **A station battery for the desk, the terminal and the HF station** (the owner's cards of 30 November 2026, "as lifelike as our
+  vehicle sim code is"; [HF station upgrades](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-hf-upgrades.md)). Through a power cut the station runs on it: lead-acid about 7.5
+  hours on the HF station, cutting out at half its charge; lithium (after Microelectronics) about 13.5 hours, down to a tenth, but no
+  charging below freezing. Its charger floats it from the grid and shows in the grid's draw. The same model and figures as the
+  vehicles' house battery. Not yet tested in game: rows 854 and 855.
+- **A lead-acid station battery wears and freezes**: deep drains and sitting run down wear it, and run down in a freezing room it
+  freezes and cracks over about half a day, with messages as each starts. Not yet tested in game: row 856.
+- **A station solar panel** (200 W, after Solar panels) charges the battery by day with no grid at all, so a remote station or a
+  repeater's relay site needs no generator. Not yet tested in game: row 857.
+- **Two settings**, on the Stations and noise page under Station batteries: "Station batteries wear" and "Run-down station batteries
+  freeze", both on.
+
+### Fixed
+
+- **The radio terminal takes upgrades**: it had no Upgrades button, so the aviation and marine transceivers and the selective call
+  listed for it could never be fitted. Row 858.
+
 ## [0.86.0] - 2026-11-30 - Draft
 
 The HF station's first upgrades (HF station upgrades, slice A)

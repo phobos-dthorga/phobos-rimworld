@@ -412,6 +412,23 @@ Construction **6 or more**, free and in radio touch.
 - **No** costs nothing. A letter left unanswered goes after 6 hours.
 - Setting: **Neighbours ask for help by radio**, on by default.
 
+## Station batteries and solar
+
+**Fit a battery to a station so it keeps working through a power cut.** Select the radio desk, the terminal or the HF station and press
+**Upgrades**:
+
+| Upgrade | Through a power cut | Its catch |
+| --- | --- | --- |
+| **Lead-acid station battery** | About 7.5 hours on the HF station, 10 on the desk; cuts out at half its charge | Drawn deep or left run down it wears; **run down in a freezing room it freezes and cracks** |
+| **Lithium station battery** (after Microelectronics) | About 13.5 hours on HF, down to a tenth | **Takes no charge in a room below 0 °C** |
+| **Station solar panel** (after Solar panels) | Charges the battery by day with no power line at all | Needs a battery; does nothing alone |
+
+- The battery charges from the grid while the power is on: the grid shows a little more draw until it is nearly full.
+- Messages say when the station goes onto its battery (with the hours left), runs low, cuts out, starts to freeze, cracks or wears.
+  The station's inspect line shows the charge.
+- **A station with a battery and a solar panel needs no generator**, so a repeater at a far outpost keeps passing calls on through
+  the night. Two settings, both on, switch off the lead-acid battery's wear and freezing.
+
 ## HF radio
 
 **Research HF radio, build an HF station, and run coax to a dipole outside.** HF (40 m and 20 m, single-sideband voice) is the

@@ -1,7 +1,8 @@
 # HF station upgrades, new antennas and three more bands (30 Nov 2026)
 
 **Status (30 Nov 2026):** slice A built in Radio 0.86.0 (the HF station's upgrades, the manpack's key, the noise blanker, 3 kHz HF
-channels); not tested in game (rows 850 to 852). Slices B to G are designed, not built. The owner chose every piece by card on 30 Nov 2026 ("I want to make some
+channels; rows 850 to 852) and slice B in Radio 0.87.0 with Framework 0.389.0 (the station battery, both chemistries, its two settings,
+off-grid solar; rows 854 to 858); none tested in game. Slices C to G are designed, not built. The owner chose every piece by card on 30 Nov 2026 ("I want to make some
 upgrades for the HF station! If anything beneficial happens to come out for all the other stations too, then more the merrier"); the
 build goes in the slices [below](#build-order-a), each its own commit.
 
@@ -159,6 +160,11 @@ The HF station gains the building upgrades comp it lacks, and the existing upgra
   18 (from the figures above).
 - **The battery is lost with the station**: deconstructing returns the upgrade's materials as the framework does for every upgrade;
   the charge is not kept.
+- **How the model is shared, as built** [A]: the vehicles' house battery is XML for their system engine, not code that could be lifted
+  out, so "moved into the Framework" became a **game-free rule with the same figures** (`StorageBatteryRule`, the chemistry Defs in
+  `PhobosBatteries.xml`), and **a gate test holds the vehicles' XML and the Defs to each other figure by figure**
+  (`tests/test_battery_chemistry_matches_vehicles.py`). Nothing about the vehicles' batteries changed. A new battery arrives charged
+  (an agent default). The radio terminal had no upgrades comp, so it gained one with its battery (a fix: three upgrades named it).
 - **Settings** [O, card 8]: **"Station batteries wear"** (low risk: a slow loss shown on the station, on) and **"Run-down station
   batteries freeze"** (moderate: the battery is lost, warned of by a message as it runs down in the cold, on).
 - **Four questions.** Lets: the radio stay up through a power cut, the moment it is needed most. Stops: nothing. Changes: a cold radio

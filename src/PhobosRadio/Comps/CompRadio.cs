@@ -146,7 +146,8 @@ public class CompRadio : ThingComp
         if (!Props.isStation || !parent.Spawned) return;
         var net = RadioNet.For(parent.Map);
         var powerComp = parent.TryGetComp<CompPowerTrader>();
-        var inUse = powerComp != null && Services.RadioFlare.Works(parent) && net.InTouchCount(parent) > 0;
+        var power = Services.RadioFlare.PowerOf(parent);
+        var inUse = powerComp != null && power != Services.StationPower.None && net.InTouchCount(parent) > 0;
         if (inUse != transmitting)
         {
             transmitting = inUse;
@@ -156,11 +157,18 @@ public class CompRadio : ThingComp
                 Props.engageSound.PlayOneShot(new TargetInfo(parent.Position, parent.Map));
                 Seen.Note("radio.engage-squelch", parent, null, "station");
             }
-            if (powerComp != null)
-            {
-                var basePower = ((CompProperties_Power)powerComp.props).PowerConsumption;
-                powerComp.PowerOutput = -(basePower + (inUse ? TransmitDrawWatts : 0f));
-            }
+        }
+        if (powerComp != null)
+        {
+            var basePower = ((CompProperties_Power)powerComp.props).PowerConsumption;
+            var draw = basePower + (inUse ? TransmitDrawWatts : 0f);
+            // Radio 0.87.0 (docs/development/radio-hf-upgrades.md): its standby battery carries that draw while the grid is down, and its
+            // charger adds to the draw while the grid is up. Written only when it changes.
+            var battery = Phobos.Framework.Power.CompPhobosStandbyBattery.For(parent);
+            battery?.Step(RareTicks / (float)GenDate.TicksPerHour, power == Services.StationPower.Battery ? draw : 0f, powerComp.PowerOn,
+                RadioMod.Settings.stationBatteriesWear, RadioMod.Settings.stationBatteriesFreeze);
+            var output = -(draw + (powerComp.PowerOn ? battery?.ChargerWallWatts ?? 0f : 0f));
+            if (output != powerComp.PowerOutput) powerComp.PowerOutput = output;
         }
         // Started or ended only when the state changes; Set returns at once while it already matches.
         squelch.Set(RadioSoundDefOf.PhobosRadio_StationSquelch, transmitting, parent);

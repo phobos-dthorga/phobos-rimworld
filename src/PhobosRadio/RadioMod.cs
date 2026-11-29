@@ -25,6 +25,12 @@ public class RadioSettings : ModSettings
     public bool terminalNoise = true;
     /// <summary>Whether the radio desk shows a Waterfall tab too (Radio 0.6.0; off, the owner's choice of 24 Nov 2026).</summary>
     public bool deskWaterfall;
+    /// <summary>A lead-acid station battery loses capacity to deep drains and to sitting run down (Radio 0.87.0; the owner's card of 30 Nov
+    /// 2026, "as the vehicles'"). A slow loss shown on the station: low risk, so on (docs/development/radio-hf-upgrades.md).</summary>
+    public bool stationBatteriesWear = true;
+    /// <summary>A lead-acid station battery left run down in a freezing room freezes and cracks, and is lost (Radio 0.87.0). Moderate risk,
+    /// warned of as it starts: on.</summary>
+    public bool stationBatteriesFreeze = true;
     /// <summary>
     /// Kinds of advice by radio switched off, by Def name (Radio 0.23.0): only a kind with its own switch, a riskier one (surgery), is listed in
     /// the window, and each starts on (docs/development/radio-advice-and-relays.md, "Risk and settings").
@@ -158,6 +164,8 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref inTouchThought, "inTouchThought", true);
         Scribe_Values.Look(ref terminalNoise, "terminalNoise", true);
         Scribe_Values.Look(ref deskWaterfall, "deskWaterfall", false);
+        Scribe_Values.Look(ref stationBatteriesWear, "stationBatteriesWear", true);
+        Scribe_Values.Look(ref stationBatteriesFreeze, "stationBatteriesFreeze", true);
         Scribe_Collections.Look(ref adviceOff, "adviceOff", LookMode.Value);
         adviceOff ??= new List<string>();
         Scribe_Values.Look(ref factionAdvice, "factionAdvice", true);
@@ -224,6 +232,10 @@ public class RadioMod : SettingsBookMod
             () => Settings.displayMode, x => Settings.displayMode = x, defaults.displayMode,
             (DisplayMode[])System.Enum.GetValues(typeof(DisplayMode)), x => ("PhobosRadio_DisplayMode" + x).Translate());
         Tick("radio.terminalNoise", "PhobosRadio_SettingTerminalNoise", () => Settings.terminalNoise, x => Settings.terminalNoise = x, defaults.terminalNoise);
+        Tick("radio.stationBatteriesWear", "PhobosRadio_SettingStationBatteriesWear", () => Settings.stationBatteriesWear,
+            x => Settings.stationBatteriesWear = x, defaults.stationBatteriesWear);
+        Tick("radio.stationBatteriesFreeze", "PhobosRadio_SettingStationBatteriesFreeze", () => Settings.stationBatteriesFreeze,
+            x => Settings.stationBatteriesFreeze = x, defaults.stationBatteriesFreeze);
         Tick("radio.alliesWarnOfRaids", "PhobosRadio_SettingAlliesWarnOfRaids", () => Settings.alliesWarnOfRaids, x => Settings.alliesWarnOfRaids = x,
             defaults.alliesWarnOfRaids);
         Tick("radio.wordOfMouthRaidWarnings", "PhobosRadio_SettingWordOfMouthRaidWarnings", () => Settings.wordOfMouthRaidWarnings,
@@ -341,6 +353,12 @@ public class RadioMod : SettingsBookMod
         list.Section("PhobosRadio_SectionDesk".Translate());
         list.Check("PhobosRadio_SettingDeskWaterfall".Translate(), ref s.deskWaterfall, Defaults.deskWaterfall,
             "PhobosRadio_SettingDeskWaterfallDesc".Translate());
+        // Radio 0.87.0: the station battery's lead-acid wear and freezing, as the vehicles' house battery; both on until turned off.
+        list.Section("PhobosRadio_SectionBattery".Translate());
+        list.Check("PhobosRadio_SettingStationBatteriesWear".Translate(), ref s.stationBatteriesWear, Defaults.stationBatteriesWear,
+            "PhobosRadio_SettingStationBatteriesWearDesc".Translate());
+        list.Check("PhobosRadio_SettingStationBatteriesFreeze".Translate(), ref s.stationBatteriesFreeze, Defaults.stationBatteriesFreeze,
+            "PhobosRadio_SettingStationBatteriesFreezeDesc".Translate());
         // Radio 0.37.0: relay masts wear and can be raided, off until turned on.
         list.Section("PhobosRadio_SectionRelays".Translate());
         list.Check("PhobosRadio_SettingRelayMastLosses".Translate(), ref s.relayMastLosses, Defaults.relayMastLosses,

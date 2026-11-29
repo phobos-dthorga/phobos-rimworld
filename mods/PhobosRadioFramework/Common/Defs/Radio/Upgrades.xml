@@ -53,6 +53,80 @@
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
+  <!-- The station battery (Radio 0.87.0; docs/development/radio-hf-upgrades.md, the owner's cards of 30 Nov 2026: "as lifelike as our vehicle
+       sim code is", both chemistries as the vehicles'). Each sets the standby battery's figure to its chemistry's level (Framework's
+       PhobosBatteryChemistryDef: 1 lead-acid, 2 lithium); the figures are the vehicles' house battery's, 100 Ah at 12 V. A station keeps
+       working on it through a power cut, and its charger floats it from the grid. Costs: lithium the vehicles' lithium battery's (10 steel,
+       4 components, after Microelectronics); lead-acid, the rest, authored. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeBatteryLeadAcid</defName>
+    <label>lead-acid station battery</label>
+    <description>A heavy deep-cycle battery on a float charger beside the set, as every radio room keeps. When the power fails the station runs on it, for about seven and a half hours on HF, until it cuts out at half its charge to spare itself. Drawn deep or left run down it slowly wears; run down in a freezing room it freezes and cracks.</description>
+    <buildings>
+      <li>PhobosRadio_BaseStation</li>
+      <li>PhobosRadio_RadioTerminal</li>
+      <li>PhobosRadio_HfStation</li>
+    </buildings>
+    <costList>
+      <Steel>20</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <work>600</work>
+    <constructionSkill>3</constructionSkill>
+    <researchPrerequisite>PhobosRadio_LocalRadio</researchPrerequisite>
+    <figures>
+      <!-- Phobos.Framework.Power.CompPhobosStandbyBattery.ChemistryFigure: PhobosFramework_BatteryLeadAcid. -->
+      <li><name>standbyBattery</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeBatteryLithium</defName>
+    <label>lithium station battery</label>
+    <description>A light lithium battery on a charger beside the set. When the power fails the station runs on it nearly to empty, for about thirteen and a half hours on HF. It never wears or freezes, but it will not take a charge in a room below freezing.</description>
+    <buildings>
+      <li>PhobosRadio_BaseStation</li>
+      <li>PhobosRadio_RadioTerminal</li>
+      <li>PhobosRadio_HfStation</li>
+    </buildings>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <work>600</work>
+    <constructionSkill>3</constructionSkill>
+    <researchPrerequisite>MicroelectronicsBasics</researchPrerequisite>
+    <figures>
+      <!-- PhobosFramework_BatteryLithium. -->
+      <li><name>standbyBattery</name><value>2</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- Off-grid solar (Radio 0.87.0; the owner's card of 30 Nov 2026): the vehicles' 200 W panel and its charge controller's 0.85, charging the
+       station's battery by daylight; with no battery fitted it does nothing. The panel is taken as outside, never shaded by the station's
+       roof (a simplification). Cost authored, after the game's solar research. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeSolarPanel</defName>
+    <label>station solar panel</label>
+    <description>A two-hundred-watt solar panel on the roof, wired to the station's battery through a charge controller. By day it charges the battery with no grid at all, so a remote station or a relay hut can stand on its own. It needs a station battery to charge.</description>
+    <buildings>
+      <li>PhobosRadio_BaseStation</li>
+      <li>PhobosRadio_RadioTerminal</li>
+      <li>PhobosRadio_HfStation</li>
+    </buildings>
+    <costList>
+      <Steel>15</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <work>800</work>
+    <constructionSkill>4</constructionSkill>
+    <researchPrerequisite>SolarPanels</researchPrerequisite>
+    <figures>
+      <!-- Phobos.Framework.Power.CompPhobosStandbyBattery.SolarFigure, in watts. -->
+      <li><name>standbySolarWatts</name><value>200</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeSecondTransceiver</defName>
     <label>second transceiver</label>

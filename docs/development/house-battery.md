@@ -111,6 +111,13 @@ touched.
   and unverified.
 - Every other figure (costs, work, skills, self-discharge, tapers) is authored.
 
+## Shared with buildings (Framework 0.389.0)
+
+The same model serves a building's standby battery, first the radio's stations
+([HF station upgrades](radio-hf-upgrades.md#the-station-battery-for-every-station-o)): the game-free `StorageBatteryRule` and the
+chemistry Defs in `PhobosBatteries.xml` carry these figures, and `tests/test_battery_chemistry_matches_vehicles.py` holds this
+battery's XML to them, so a change here that is not made there fails the gate.
+
 ## For a next game
 
 The two generic pieces need nothing game-specific beyond RimWorld's item comps: a game with items that hold a charge and fittings

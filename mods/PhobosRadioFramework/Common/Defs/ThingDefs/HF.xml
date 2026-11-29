@@ -87,6 +87,8 @@
       </li>
       <!-- Radio 0.86.0 (docs/development/radio-hf-upgrades.md, the owner's cards of 30 Nov 2026): its upgrades, as the VHF desk's. -->
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+      <!-- Radio 0.87.0: its standby battery and solar panel, fitted as upgrades (Framework's CompPhobosStandbyBattery). -->
+      <li Class="Phobos.Framework.Power.CompProperties_PhobosStandbyBattery" />
     </comps>
     <inspectorTabs>
       <li>Phobos.Radio.UI.ITab_RadioNet</li>

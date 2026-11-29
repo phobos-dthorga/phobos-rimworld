@@ -22,6 +22,18 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.389.0] - 2026-11-30 - Draft
+
+A standby battery for buildings
+
+### Added
+
+- **A standby battery a building can be fitted with** (for modders: CompPhobosStandbyBattery, and PhobosBatteryChemistryDef for
+  lead-acid and lithium; the owner's cards of 30 November 2026). The vehicles' house battery model, now shared: charge, the charger's
+  taper, self-discharge, cut-off, lithium's cold charging, lead-acid wear and freezing, and an optional solar panel. A test holds its
+  figures to the vehicles' own, so the two never drift. First used by D'thorga Radio Framework's stations; nothing changes for
+  vehicles. Not yet tested in game: rows 854 to 857.
+
 ## [0.388.0] - 2026-11-30 - Draft
 
 Air defence sees every aircraft, and a held raid can be thinned

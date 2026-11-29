@@ -5,6 +5,18 @@ using Verse;
 
 namespace Phobos.Radio.Services;
 
+/// <summary>What a radio works on now (Radio 0.87.0): see <see cref="RadioFlare.PowerOf"/>.</summary>
+public enum StationPower
+{
+    None,
+    /// <summary>Its own power, or it needs none.</summary>
+    Grid,
+    /// <summary>The grid, cut only by the game's flare: the radio's own flare rule keeps it working.</summary>
+    Flare,
+    /// <summary>Its standby battery, while the grid is down.</summary>
+    Battery,
+}
+
 /// <summary>
 /// The radio's own solar flare (Radio 0.72.0; docs/development/radio-hf.md, the owner's card 4 of 28 Nov 2026: "the radio's own flare: HF
 /// out on the sunlit side, stations otherwise working", in place of the game's power cut for stations).
@@ -39,14 +51,27 @@ public static class RadioFlare
     /// Whether a radio, station or amplifier works now: it has power, or it is off only because the game's flare cut the electricity (not
     /// switched off, not broken down, and on a power net).
     /// </summary>
-    public static bool Works(Thing thing)
+    public static bool Works(Thing thing) => PowerOf(thing) != StationPower.None;
+
+    /// <summary>
+    /// What a radio, station or amplifier works on now (Radio 0.87.0 split out of <see cref="Works"/>): its own power or none needed, the
+    /// grid's power cut only by the game's flare, or its standby battery (Framework's <c>CompPhobosStandbyBattery</c>; docs/development/
+    /// radio-hf-upgrades.md) while the grid is down; nothing when switched off or broken down. Only <see cref="StationPower.Battery"/> drains
+    /// the battery.
+    /// </summary>
+    public static StationPower PowerOf(Thing thing)
     {
-        if (thing.TryGetComp<CompPowerTrader>() is not { } power || power.PowerOn) return true;
-        if (!thing.Spawned || power.PowerNet == null || !thing.Map.gameConditionManager.ElectricityDisabled(thing.Map)) return false;
-        if (thing.TryGetComp<CompFlickable>() is { SwitchIsOn: false }) return false;
-        if (thing.TryGetComp<CompBreakdownable>() is { BrokenDown: true }) return false;
-        if (Seen.Wants("radio.flare-station-works", thing)) Seen.Note("radio.flare-station-works", thing, thing.LabelShort);
-        return true;
+        if (thing.TryGetComp<CompPowerTrader>() is not { } power || power.PowerOn) return StationPower.Grid;
+        if (!thing.Spawned) return StationPower.None;
+        if (thing.TryGetComp<CompFlickable>() is { SwitchIsOn: false }) return StationPower.None;
+        if (thing.TryGetComp<CompBreakdownable>() is { BrokenDown: true }) return StationPower.None;
+        if (power.PowerNet != null && thing.Map.gameConditionManager.ElectricityDisabled(thing.Map))
+        {
+            if (Seen.Wants("radio.flare-station-works", thing)) Seen.Note("radio.flare-station-works", thing, thing.LabelShort);
+            return StationPower.Flare;
+        }
+        if (Phobos.Framework.Power.CompPhobosStandbyBattery.For(thing) is { Supplies: true }) return StationPower.Battery;
+        return StationPower.None;
     }
 
     /// <summary>Whether a sky path with this midpoint (a direction from the planet's centre) is blacked out: a flare is on and it is daylight there.</summary>

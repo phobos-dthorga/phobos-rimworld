@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Storage battery chemistries (Framework 0.389.0; docs/development/radio-hf-upgrades.md, the owner's card of 30 Nov 2026: a station battery
+    "as lifelike as our vehicle sim code is"). Each carries the vehicles' house battery figures (Mods/VehicleFramework/.../Systems_HouseBattery.xml
+    and Systems_HouseBatteryLithium.xml; docs/development/house-battery.md, where their sources and labels are); tests/
+    test_battery_chemistry_matches_vehicles.py holds the two to each other. A building takes one as a standby battery through a building
+    upgrade that sets the figure standbyBattery to its upgradeLevel (Phobos.Framework.Power.CompPhobosStandbyBattery).
+    The charger, 10 A at 85 % (the vehicles' shore charger's current; the efficiency authored), is the only figure the vehicles do not have.
+  -->
+  <Phobos.Framework.Power.PhobosBatteryChemistryDef>
+    <defName>PhobosFramework_BatteryLeadAcid</defName>
+    <label>lead-acid battery</label>
+    <description>A deep-cycle lead-acid battery: heavy and cheap. Drawn below half it cuts out to spare itself; run down in deep cold it freezes and cracks; deep drains and sitting run down wear it.</description>
+    <upgradeLevel>1</upgradeLevel>
+    <ampHours>100</ampHours>
+    <volts>12</volts>
+    <cutoff>0.5</cutoff>
+    <lowWarning>0.6</lowWarning>
+    <taperFrom>0.8</taperFrom>
+    <selfDischargePerHour>0.00007</selfDischargePerHour>
+    <freezes>true</freezes>
+    <frostByCelsius>
+      <points>
+        <li>(-40, 1)</li>
+        <li>(-10, 0)</li>
+      </points>
+    </frostByCelsius>
+    <frostByCharge>
+      <points>
+        <li>(0, 1)</li>
+        <li>(0.6, 0)</li>
+      </points>
+    </frostByCharge>
+    <frostThreshold>0.05</frostThreshold>
+    <!-- The vehicles' 2 hit points an hour on a 25-hit-point tray. -->
+    <crackPerHour>0.08</crackPerHour>
+    <wears>true</wears>
+    <cycleWearPerCapacity>0.0008</cycleWearPerCapacity>
+    <depthMultiplier>
+      <points>
+        <li>(0, 6)</li>
+        <li>(0.3, 3)</li>
+        <li>(0.5, 1.5)</li>
+        <li>(0.6, 1)</li>
+        <li>(1, 1)</li>
+      </points>
+    </depthMultiplier>
+    <sulfationPerHour>0.0003</sulfationPerHour>
+    <sulfationByCharge>
+      <points>
+        <li>(0, 1)</li>
+        <li>(0.5, 0.4)</li>
+        <li>(0.55, 0)</li>
+      </points>
+    </sulfationByCharge>
+  </Phobos.Framework.Power.PhobosBatteryChemistryDef>
+
+  <Phobos.Framework.Power.PhobosBatteryChemistryDef>
+    <defName>PhobosFramework_BatteryLithium</defName>
+    <label>lithium battery</label>
+    <description>A lithium iron phosphate battery: light and deep. It gives nearly all its charge before it cuts out and never freezes, but it will not take a charge below freezing.</description>
+    <upgradeLevel>2</upgradeLevel>
+    <ampHours>100</ampHours>
+    <volts>12</volts>
+    <cutoff>0.1</cutoff>
+    <lowWarning>0.2</lowWarning>
+    <taperFrom>0.95</taperFrom>
+    <selfDischargePerHour>0.00004</selfDischargePerHour>
+    <chargeStopCelsius>0</chargeStopCelsius>
+    <chargeFullCelsius>2</chargeFullCelsius>
+  </Phobos.Framework.Power.PhobosBatteryChemistryDef>
+</Defs>

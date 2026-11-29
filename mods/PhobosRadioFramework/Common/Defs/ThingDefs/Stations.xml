@@ -84,6 +84,8 @@
         <pipeNet>PhobosRadio_FeedlineNet</pipeNet>
       </li>
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+      <!-- Radio 0.87.0: its standby battery and solar panel, fitted as upgrades (Framework's CompPhobosStandbyBattery). -->
+      <li Class="Phobos.Framework.Power.CompProperties_PhobosStandbyBattery" />
     </comps>
     <inspectorTabs>
       <li>Phobos.Radio.UI.ITab_RadioNet</li>
@@ -181,6 +183,11 @@
       <li Class="Phobos.Radio.CompProperties_FeedlinePort">
         <pipeNet>PhobosRadio_FeedlineNet</pipeNet>
       </li>
+      <!-- Radio 0.87.0: its upgrades. The aviation and marine transceivers and the selective call named it since 0.49.0, 0.57.0 and 0.73.0,
+           but it had no upgrades comp, so none could be fitted to it. -->
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+      <!-- Radio 0.87.0: its standby battery and solar panel, fitted as upgrades (Framework's CompPhobosStandbyBattery). -->
+      <li Class="Phobos.Framework.Power.CompProperties_PhobosStandbyBattery" />
     </comps>
     <modExtensions>
       <!-- Its computer's noise, authored: -75 dBm at 1 m, out to 8 cells, fading like every source. -->

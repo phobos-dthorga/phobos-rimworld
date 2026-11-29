@@ -95,6 +95,17 @@ public static class BuildingUpgrades
         Messages.Message("PhobosUpgrade_Cancelled".Translate(def.label.Named("UPGRADE")).Resolve(), comp.parent, MessageTypeDefOf.SilentInput, historical: false);
     }
 
+    /// <summary>
+    /// Loses every fitted upgrade that sets <paramref name="figure"/>, with nothing given back (Framework 0.389.0: a standby battery that
+    /// froze and cracked). The caller tells the player why. Returns how many were lost.
+    /// </summary>
+    public static int LoseSetting(CompPhobosBuildingUpgrades comp, string figure)
+    {
+        var lost = comp.Fitted.Where(def => def.Sets(figure)).ToList();
+        foreach (PhobosBuildingUpgradeDef def in lost) comp.SetFitted(def, false);
+        return lost.Count;
+    }
+
     // ---- The colonists' work ----
 
     /// <summary>Puts the carried material into the order, no more than is still wanted, and drops the rest. Returns how many went in.</summary>
