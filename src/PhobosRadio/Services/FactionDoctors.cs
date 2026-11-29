@@ -36,7 +36,6 @@ public static class FactionDoctors
     private static Dictionary<Faction, int> lastUse = new();
     private static readonly Dictionary<(object origin, Faction? only, bool forHelp), (int tick, FactionDoctorLink? link)> reach = new();
     private static readonly HashSet<(Faction faction, SkillDef skill)> wanted = new();
-    private static Thing? radioUnit;
     // Scribe's working lists for the dictionaries above: kept between its passes over a load.
     private static List<Faction>? doctorKeys, mechanicKeys, openedKeys, useKeys;
     private static List<Pawn>? doctorValues, mechanicValues;
@@ -214,9 +213,9 @@ public static class FactionDoctors
     public static FactionDoctorLink? ReachToTalk(object origin, PlanetTile tile, System.Func<IReadOnlyList<RelayNode>> froms, Faction? only = null) =>
         ReachFor(origin, tile, froms, only, forHelp: false);
 
-    /// <summary>Whether a faction would talk now: not hostile, not hidden or defeated, with radio.</summary>
+    /// <summary>Whether a faction would talk now: not hostile, not hidden or defeated, keeping a radio (its settlements' kit, Radio 0.77.0).</summary>
     public static bool Talks(Faction faction) =>
-        !faction.IsPlayer && !faction.Hidden && !faction.defeated && LevelOf(faction) > 0 && StandingOf(faction) != FactionStanding.Hostile;
+        !faction.IsPlayer && !faction.Hidden && !faction.defeated && SettlementRadios.HasRadio(faction) && StandingOf(faction) != FactionStanding.Hostile;
 
     private static FactionDoctorLink? ReachFor(object origin, PlanetTile tile, System.Func<IReadOnlyList<RelayNode>> froms, Faction? only, bool forHelp)
     {
@@ -269,18 +268,8 @@ public static class FactionDoctors
     }
 
     /// <summary>The rules' settlement radio as a far end on no settlement (Radio 0.70.0: a rare station's).</summary>
-    public static RadioEndpoint? RemoteEnd()
-    {
-        radioUnit ??= ThingMaker.MakeThing(RadioAdviceDefOf.PhobosRadio_SettlementRadio);
-        return radioUnit.TryGetComp<CompRadio>() is { } radio ? RadioEndpoint.BuiltIn(radioUnit, IntVec3.Zero, radio) : null;
-    }
+    public static RadioEndpoint? RemoteEnd() => SettlementRadios.EndFor(RadioAdviceDefOf.PhobosRadio_SettlementRadio);
 
-    /// <summary>A settlement's radio as the end of a search: the rules' settlement radio on its tile, its site lifted by the tile's hills.</summary>
-    internal static RelayNode? EndOf(Settlement settlement)
-    {
-        radioUnit ??= ThingMaker.MakeThing(RadioAdviceDefOf.PhobosRadio_SettlementRadio);
-        if (radioUnit.TryGetComp<CompRadio>() is not { } radio) return null;
-        return new RelayNode(RadioEndpoint.BuiltIn(radioUnit, IntVec3.Zero, radio), settlement.Tile, settlement.LabelCap, settlement,
-            SiteMetres: RelayNode.SiteOf(settlement.Tile));
-    }
+    /// <summary>A settlement's radio as the end of a search: its faction's kit on its tile (Radio 0.77.0), or null when it keeps none.</summary>
+    internal static RelayNode? EndOf(Settlement settlement) => SettlementRadios.EndOf(settlement);
 }

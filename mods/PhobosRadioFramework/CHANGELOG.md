@@ -23,6 +23,23 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.77.0] - 2026-11-29 - Draft
+
+Each settlement's own radio
+
+### Changed
+
+- **Each faction's settlements keep a radio that suits them**: none for tribes and medieval towns, as before; a base station for
+  industrial towns, as before; a stronger, quieter set on a taller mast for spacer and more advanced towns, on every band; and the
+  strongest of all for the Empire, with Royalty. Advanced towns are heard further and hear further, and a hostile tribe or medieval
+  town can no longer overhear you ask for a trader. Life on the air, slice 4 begins; figures are the agent's, for the owner to revise.
+  Not yet tested in game.
+
+### Compatibility and limits
+
+- **For modders: a faction's settlement radio is a SettlementRadioKitDef**, chosen by the faction it names or else by tech level, naming a ThingDef
+  with the radio's comp; a kit with no radio means none.
+
 ## [0.76.2] - 2026-11-29 - Draft
 
 The dual-band radio and radio coverage icons

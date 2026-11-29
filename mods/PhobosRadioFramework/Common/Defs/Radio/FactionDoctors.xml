@@ -7,7 +7,8 @@
     to revise: a settlement keeps a 50 W base station on a 20 m mast with a 3 dBi collinear, on both bands, as a well-set colony could.
   -->
 
-  <ThingDef>
+  <!-- Since Radio 0.77.0 (RN32) this is the industrial kit's set (SettlementKits.xml), and the parent of the others. -->
+  <ThingDef Name="PhobosRadio_SettlementRadioBase">
     <defName>PhobosRadio_SettlementRadio</defName>
     <label>settlement radio</label>
     <description>The radio of another faction's settlement. It never stands on a map.</description>

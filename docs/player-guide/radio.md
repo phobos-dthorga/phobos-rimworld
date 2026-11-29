@@ -242,6 +242,13 @@ trade talks. Nothing to press: it happens by itself when both are in radio touch
   more settlements into reach. A call stays open for an hour after its last use, so a convoy's tends an hour apart cost once. Setting:
   **Other factions' doctors and mechanics give advice by radio**, on by default.
 
+## Who keeps a radio
+
+**Each faction's towns keep a radio that suits them** (Radio Framework 0.77.0). Tribes and medieval towns keep **none**: they never
+hear you, help you or overhear you. Industrial towns keep a **base station on a 20 m mast** (VHF, UHF and HF). Spacer and more
+advanced towns keep a **stronger, quieter set on a 30 m mast**, on every band, so they are heard further away; with Royalty, **the
+Empire's** stations are the strongest of all. Every call, friend, doctor and neighbour below reaches only towns with a radio.
+
 ## A radio friend
 
 **A colonist with a radio can make a friend at another faction's settlement and chat with them as recreation.** Nothing to press: a

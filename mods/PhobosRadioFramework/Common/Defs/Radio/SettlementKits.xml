@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Each settlement's own kit (life on the air RN32, Radio 0.77.0; docs/development/radio-life-on-the-air.md). A faction's settlements keep
+    the kit that names the faction, else the first that fits its tech level; with none, no radio at all. Every figure is the agent's,
+    authored [A], for the owner to revise: a well-set colony's base station for industrial towns (the set before RN32), a stronger set on a
+    taller mast for spacer and higher towns, which also work the aviation bands, and a stronger one still for the Empire. Real basis, for
+    the feel only: land-mobile base stations run 25 to 100 W on masts of 15 to 40 m. A modder gives a faction of theirs its own kit here.
+  -->
+
+  <Phobos.Radio.SettlementRadioKitDef>
+    <defName>PhobosRadio_KitNone</defName>
+    <label>no radio</label>
+    <description>Tribes and medieval towns keep no radio: nobody there can hear a call or make one.</description>
+    <minTechLevel>Undefined</minTechLevel>
+    <maxTechLevel>Medieval</maxTechLevel>
+  </Phobos.Radio.SettlementRadioKitDef>
+
+  <Phobos.Radio.SettlementRadioKitDef>
+    <defName>PhobosRadio_KitIndustrial</defName>
+    <label>industrial base station</label>
+    <description>A base station on a 20 m mast, on VHF, UHF and the two HF bands.</description>
+    <minTechLevel>Industrial</minTechLevel>
+    <maxTechLevel>Industrial</maxTechLevel>
+    <radio>PhobosRadio_SettlementRadio</radio>
+  </Phobos.Radio.SettlementRadioKitDef>
+
+  <Phobos.Radio.SettlementRadioKitDef>
+    <defName>PhobosRadio_KitSpacer</defName>
+    <label>spacer base station</label>
+    <description>A stronger, quieter base station on a 30 m mast, on every band, the aviation bands included.</description>
+    <minTechLevel>Spacer</minTechLevel>
+    <maxTechLevel>Archotech</maxTechLevel>
+    <radio>PhobosRadio_SettlementRadioSpacer</radio>
+  </Phobos.Radio.SettlementRadioKitDef>
+
+  <Phobos.Radio.SettlementRadioKitDef>
+    <defName>PhobosRadio_KitEmpire</defName>
+    <label>imperial base station</label>
+    <description>The Empire's licensed stations: the strongest sets on the tallest masts, on every band.</description>
+    <factions>
+      <li MayRequire="Ludeon.RimWorld.Royalty">Empire</li>
+    </factions>
+    <radio>PhobosRadio_SettlementRadioEmpire</radio>
+  </Phobos.Radio.SettlementRadioKitDef>
+
+  <ThingDef ParentName="PhobosRadio_SettlementRadioBase">
+    <defName>PhobosRadio_SettlementRadioSpacer</defName>
+    <label>spacer settlement radio</label>
+    <comps Inherit="False">
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_VHF</li>
+          <li>PhobosRadio_UHF</li>
+          <li>PhobosRadio_HF40</li>
+          <li>PhobosRadio_HF20</li>
+          <li>PhobosRadio_Airband</li>
+          <li>PhobosRadio_MilitaryUHF</li>
+        </bands>
+        <mode>PhobosRadio_VoiceFM</mode>
+        <transmitPowerWatts>100</transmitPowerWatts>
+        <noiseFigureDb>4</noiseFigureDb>
+        <antennaGainDbi>6</antennaGainDbi>
+        <antennaHeightMetres>30</antennaHeightMetres>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_SettlementRadioBase">
+    <defName>PhobosRadio_SettlementRadioEmpire</defName>
+    <label>imperial settlement radio</label>
+    <comps Inherit="False">
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_VHF</li>
+          <li>PhobosRadio_UHF</li>
+          <li>PhobosRadio_HF40</li>
+          <li>PhobosRadio_HF20</li>
+          <li>PhobosRadio_Airband</li>
+          <li>PhobosRadio_MilitaryUHF</li>
+        </bands>
+        <mode>PhobosRadio_VoiceFM</mode>
+        <transmitPowerWatts>250</transmitPowerWatts>
+        <noiseFigureDb>3</noiseFigureDb>
+        <antennaGainDbi>6</antennaGainDbi>
+        <antennaHeightMetres>40</antennaHeightMetres>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

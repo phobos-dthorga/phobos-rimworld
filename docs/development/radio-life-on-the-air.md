@@ -1,11 +1,13 @@
 # Life on the air: colonists who use the radio by themselves (28 Nov 2026)
 
-**Status (28 Nov 2026):** slice 1, "the air is alive", is built in Radio Framework 0.63.0 with D'thorga Framework 0.379.0 (RN1, RN2 and
+**Status (29 Nov 2026):** slice 1, "the air is alive", is built in Radio Framework 0.63.0 with D'thorga Framework 0.379.0 (RN1, RN2 and
 RN6 in part, RN7, RN8, RN9; [as built](#as-built-radio-framework-0630-28-nov-2026)), not yet tested in game (rows 778 to 780). Slice 2, "the
 operator decides" (RN4 with RN4b, RN5), is built in Radio Framework 0.73.0
 ([as built](#as-built-radio-framework-0730-28-nov-2026-slice-2-the-operator-decides)), not yet tested in game (rows 804 and 805). Slice 3,
 "acting on what is heard" (RN16, RN17, RN10, RN20, and RN6's urgent kind), is built in Radio Framework 0.76.0
-([designed and built](#slice-3-acting-on-what-is-heard-radio-framework-0760-28-nov-2026)), not yet tested in game (rows 817 to 820). Every other
+([designed and built](#slice-3-acting-on-what-is-heard-radio-framework-0760-28-nov-2026)), not yet tested in game (rows 817 to 820). Slice
+4, "the world answers", is [designed](#slice-4-the-world-answers-radio-framework-0770-and-0780-29-nov-2026): RN32, each settlement's own
+kit, is built in Radio Framework 0.77.0, not yet tested in game (row 821). Every other
 row is a proposal with the agent's lean. The owner chose by card which groups go deepest and first, and answered the record's four
 questions the same day (below).
 
@@ -255,7 +257,7 @@ Grades are the agent's proposals until the owner confirms them; defaults follow 
 1. **The air is alive**: RN1, RN2, RN6, the talk pass, RN7, RN8, RN9. Colonists talk, and the lamp shows it. Measured first.
 2. **The operator decides**: RN4 and RN5. The autonomy lever. **Built, Radio 0.73.0.**
 3. **Acting on what is heard**: RN16, RN17, RN10, RN20. **Built, Radio 0.76.0.**
-4. **The world answers**: RN32 first, then RN24, RN11, RN12, RN13, RN14.
+4. **The world answers**: RN32 first, then RN24, RN11, RN12, RN13, RN14. **RN32 built, Radio 0.77.0; the rest in 0.78.0.**
 5. **The network**: RN3, RN18, RN27, RN28, RN29; RN30 with EW17.
 6. **The rest**, as the owner picks; group E and the vanilla changes only on the owner's word.
 
@@ -451,6 +453,91 @@ medicine.
 - **Slice 2's three figures** (the retry, the watch's hour, the trader order's hour) moved into the rules Def, as slice 2 promised.
 - **Icons**: nothing new needs one; the column reuses the hand-helds' own pictures.
 - **Not yet measured with `perf.py`**: owed with slices 1 and 2, asking first.
+
+## Slice 4, the world answers (Radio Framework 0.77.0 and 0.78.0, 29 Nov 2026)
+
+RN32, then RN24, RN11, RN12, RN13 and RN14, on the owner's word of 29 Nov 2026 ("Yes, Life on the Air, Slice #4, please"). Written before
+building, with its cost, as the radio's performance rule asks. Every choice below not in the rows is the agent's [A], for the owner to
+revise. RN32 ships alone in 0.77.0, as it changes what is already built; the other five share their news and their evenings and ship
+together in 0.78.0.
+
+**What it lets, stops and changes, and who notices** (the four questions): it **lets** the world beyond the colony talk back: a friend
+calls with news, the neighbours gather on the air in the evening, a colonist's broadcast reaches the caravan, a death is mourned across
+the air; it **stops** one radio for every town, and a radio being only a tool; it **changes** who can be heard (by who they are) and why
+colonists keep chatting; **who notices**: every faction (by its kit), the radio friend and their faction, the neighbours in reach
+(goodwill), colonists at home and away (memories), and the Log.
+
+### RN32, each settlement's own kit (built, Radio 0.77.0)
+
+- **One answer** to "does this faction keep a radio, and which": `SettlementRadios`, read by every reach to a settlement: faction calls
+  and the comms console's reach, other factions' doctors and mechanics, radio friends, neighbours' calls, the trader order, hostile
+  listeners and rare stations. The kits are Defs (`SettlementRadioKitDef`, `SettlementKits.xml`), so a modder gives a faction its own.
+- **The kits** [A, authored]: **none** for tribes and medieval towns (as before: they already had no doctors, friends or calls); the
+  **industrial** base station as before (50 W, 20 m mast, VHF, UHF and the two HF bands); a **spacer** set for spacer, ultra and archotech
+  towns (100 W, 30 m, a quieter receiver, 6 dBi, every band including the aviation bands); and the **Empire's** (with Royalty: 250 W, 40 m),
+  for "the Empire's licensed bands". A kit naming a faction wins over its tech level. Outposts and mining sites are not settlements in the
+  game, so "they carry less" is not built.
+- **What changes for a colony already playing**: a **hostile tribe or medieval town can no longer overhear** a trader request (before, any
+  hostile settlement in reach could); **spacer and higher towns are heard further and hear further**, and the Empire's furthest. Tribes
+  and medieval towns were already out of reach of every call, friend and doctor, so nothing they gave is taken away.
+- **Risk** [A]: low. A colony loses only an ambush its tribal enemies could make, and gains reach to advanced towns. **No setting.**
+- **Cost**: nothing each tick. A faction kind's kit is picked once and kept (Defs never change in play); each kind of set is made once.
+  The reach searches are as before.
+
+### RN24, friends with lives (0.78.0)
+
+- **A weekly look per friendship** [A], spread over the week by colonist. With the friend's faction **defeated** (no settlement left), the
+  friend **flees to the colony** half the time [A]: they arrive at a home map's edge and join, with a letter; otherwise the friendship is
+  lost, as before. With the friend **dead**, the colonist first has **"not heard from"** them (a Log line and a message), and the loss two
+  days later [A]. Otherwise, half the weeks [A], **the friend calls first** with news from their faction's real state: a new leader since
+  their last call, a hostile faction with a settlement within 10 tiles of their nearest one [A] (troubles), or else a line of everyday news
+  (`RadioFriendNewsDef`, agent-authored, for the owner to review). The call needs a listener (slice 2): the colonist on a hand-held in touch,
+  else whoever is listening at home, who passes it on. Heard, it gives the colonist the chat's own memory at the friendship's stage.
+- **Not built**: small requests (medicine, a part), and visits with their faction's visitors.
+- **Cost**: the hourly friendship look already walks the friendships; one in 168 is looked at each hour. The news reads the faction's
+  leader and the world's settlements within 10 tiles of one, once a week per friend.
+
+### RN11, the gossip hour (0.78.0)
+
+- **At 18:00** [A, authored] on each home map with a working station and at least one faction in reach (the reach kept an hour), the air
+  opens for an hour. **The news is built once, at the opening** [A], up to three items from the game's own world: a quest on offer, a
+  settlement gone since the last evening, a faction with a new leader, another faction's caravan within 10 tiles; with none, a line of
+  everyday news. Each item is a Log line.
+- **Who joins**: a colonist picking recreation in the hour goes to the nearest working station and listens there (a gathering at the
+  station's speaker), or, with a hand-held in touch, listens where they stand [A]. It is the game's recreation, Social, not a gathering
+  the game schedules (simpler than the game's party, which needs a spot and a lord [A]).
+- **Goodwill**: each faction in reach at the opening gains 1 goodwill, once a quadrum at most [A, authored].
+- **Cost**: one look per home map per game hour (the hourly hub); the news is one walk over the quests, the factions and the world's
+  caravans, once a day. Listening is the game's own recreation pick.
+
+### RN12, broadcast evenings (0.78.0)
+
+- **A colonist with Artistic or Social at 6 or more** [A], on recreation between 17:00 and 22:00, at a working station's desk, may go on
+  the air for the colony, once a day per map [A], for two hours [A]. While they are on, colonists with a hand-held in touch may pick
+  **listening** as recreation where they stand; the broadcaster's skill sets how much it lifts them [A]. When it ends, colonists **in a
+  caravan the colony's stations reach** get a small "heard the broadcast" memory [A].
+- **Not built**: neighbours' goodwill for a good broadcast, ceremonies heard by radio, and the cab stereo or other mods' radios tuning in.
+- **Cost**: the game's recreation pick asks two cheap questions (the hour, whether today's broadcast is done); the caravans' reach home is
+  searched once when a broadcast ends.
+
+### RN13, breaks on the air (0.78.0)
+
+- **Two minor mental breaks** (the game's own breaks, as Defs), each only for a colonist with a hand-held in touch: **a rant on the open
+  channel** (every other colonist in touch on the map gets a small bad memory [A]) and **the lonely call** (a very low colonist calls out
+  to nobody). Each then wanders sadly, as the game's sad wander. The lonely call is answered one time in four [A]: by a new radio friend
+  (when they have none and a faction is in reach); and one time in thirty [A] a stranger heard it and comes to join (the game's own
+  wanderer joining).
+- **Cost**: only when the game picks a break, which is rare.
+
+### RN14, silent key (0.78.0)
+
+- **When a colonist with a callsign of their own dies** (the rules' hours on the air, slice 3), the Log marks them a silent key, with
+  their callsign. **The memorial net** is held at the next 18:00 on each home map with a working station [A]: every colonist then in touch,
+  at home or in a caravan the stations reach, gets a memory that eases part of the grief [A, authored]. Up to three factions in reach send
+  **condolences**, a Log line each [A].
+- **Not built**: a condolence card painted as a QSL card is.
+- **Cost**: the hourly hub looks at the colonists with hours on the air (the practice record's few) for a death not yet marked; the
+  memorial is one walk at one hour.
 
 ## Questions for the owner
 
