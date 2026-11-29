@@ -294,6 +294,11 @@ flowchart LR
   solar panel let a repeater station keep passing calls on through a blackout, so **a relay site needs no generator**. Digital, like
   Morse, is not carried by relays: they are voice repeaters.
 
+**HF in vehicles leans on the cross-band last hop** ([HF in vehicles](radio-vehicle-hf.md#calls-passed-on-o), Radio 0.90.0): a
+hand-held's call a vehicle's dual-band radio takes goes home by the vehicle's HF set when its VHF chain finds none. It needs nothing
+new from the relays: HF goes straight to a home HF station and is never passed on by a repeater, a mast or a post, which are VHF and
+UHF.
+
 ### The rules
 
 1. **A relay is a hop, never a second system.** Every hop goes through the one link budget: on a map with its walls, between tiles

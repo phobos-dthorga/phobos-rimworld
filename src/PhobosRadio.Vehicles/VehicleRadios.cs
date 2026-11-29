@@ -233,7 +233,7 @@ public static class VehicleRadios
 /// </summary>
 public sealed class RadioComms : IVehicleCommsSource
 {
-    private static readonly string[] Radios = { VehicleRadios.KitGrant, CrossBand.Grant, VehicleRadios.AviationGrant, VehicleRadios.MarineGrant };
+    private static readonly string[] Radios = { VehicleRadios.KitGrant, CrossBand.Grant, VehicleRadios.AviationGrant, VehicleRadios.MarineGrant, VehicleHf.Grant };
 
     public CommsRadio RadioOf(VehiclePawn vehicle)
     {

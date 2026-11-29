@@ -134,7 +134,8 @@ public sealed class ConvoyReachSource : IConvoyReachSource
 
     public ConvoyReach? Reach(Caravan convoy, float mastMetres)
     {
-        if (ConvoyEnd(convoy, mastMetres) is not { } start) return null;
+        // Radio 0.90.0 (docs/development/radio-vehicle-hf.md): with no VHF radio and no hand-held, a vehicle's HF set is the convoy's radio.
+        if (ConvoyEnd(convoy, mastMetres) is not { } start) return VehicleHf.ReachHome(convoy, sayWhy: true);
         List<RelayNode> homes = HomeEnds();
         if (homes.Count == 0) return new ConvoyReach(false, 0, 0, double.NegativeInfinity, "PhobosRadioReach_NoStation".Translate().Resolve());
         var rules = RadioRulesDef.Current;
@@ -173,6 +174,8 @@ public sealed class ConvoyReachSource : IConvoyReachSource
             return new ConvoyReach(true, metres / 1000.0, horizon / 1000.0, found.chain.WorstMarginDb, line, home.Tile);
         }
         ReachDrawing.Keep(convoy, null);
+        // Radio 0.90.0: out of VHF's reach, a vehicle's HF set may still get home: by voice, then by Morse, then by digital.
+        if (VehicleHf.ReachHome(convoy, sayWhy: false) is { } byHf) return byHf;
         // Radio 0.40.0: out of voice reach, but a Morse key at each end may still get through, directly.
         if (ByMorse(convoy, start, rules) is { } morse) return morse;
         // Radio 0.89.0: then weak-signal digital, a modem at each end (docs/development/radio-hf-upgrades.md): in touch, but no speech or advice.
@@ -301,7 +304,7 @@ public sealed class ConvoyReachSource : IConvoyReachSource
 
     public IEnumerable<Gizmo> CaravanGizmos(Caravan convoy)
     {
-        if (ConvoyEnd(convoy, 0f) == null) yield break;
+        if (ConvoyEnd(convoy, 0f) == null && !VehicleHf.AnyIn(convoy)) yield break;
         var build = new Command_Action
         {
             defaultLabel = "PhobosRadio_RelayBuildGizmo".Translate(),

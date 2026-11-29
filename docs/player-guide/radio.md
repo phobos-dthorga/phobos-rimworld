@@ -476,6 +476,36 @@ voice) is the long-distance radio: along the ground a tile or two, and **round t
   **No receive preamplifier on HF**: the sky's own hiss is far louder than any receiver's, so it would gain nothing. HF's channels are
   3 kHz wide, not VHF's 25 kHz. With "Show the waterfall on the radio desk" on, the HF station has a **Waterfall** tab too.
 
+### HF in a vehicle (from 0.90.0)
+
+**Fit an HF set and an HF antenna** to a vehicle: the set goes in its **HF radio bay**, the antenna on its **HF antenna mount**
+(Fittings tab; every powered land vehicle, boat and aircraft has both). **A set with no antenna does nothing**, and the vehicle's
+inspect text says so. You need an **HF station at home** with an antenna on a band the two share.
+
+| HF set | What it does | Cost | Needs |
+| --- | --- | --- | --- |
+| **HF rack set** | Voice. No tuner, no Morse key of its own. 25 kg of your cargo room | 60 steel, 8 components | HF radio research |
+| **HF mobile set** | Voice, a tuner inside, a Morse key in its side. 5 kg | 30 steel, 10 plasteel, 14 components | HF radio research |
+| **HF compact all-mode set** | Voice, tuner, Morse key, digital, a noise blanker, and it works with nobody aboard. 2 kg | 20 plasteel, 8 gold, 10 components, 4 advanced components | Software radio research |
+
+| Antenna | How good | Cost |
+| --- | --- | --- |
+| **HF whip** | Poor: fair on 10 m and 15 m, very weak on 80 m. Works on the move | 15 steel, 1 component |
+| **Motorised HF whip** | Clearly better on every band, and needs no tuner. Works on the move | 25 steel, 5 plasteel, 6 components |
+| **HF halt wire** | The best, **but only while the vehicle stands still**; it wants a tuner. It reaches home by the sky, not along the ground | 20 steel, 10 cloth, 1 component |
+| **HF wire aerial** (aircraft only) | Poor, always up | 10 steel, 2 components |
+
+- **The convoy tries its ordinary radio first.** Only when that finds no way home does the HF set try: by voice, then by Morse
+  (the mobile or compact set, or a rack set with the vehicle's **Morse key** fitting, to a home station with a key), then by digital
+  (the compact set, to a home station with the digital interface). The convoy's radio button names the band.
+- **Someone in the convoy must be able to talk**, unless the set is the compact one.
+- **A tuner matters**: behind the rack set, a whip loses a little and the halt wire a great deal.
+- **On the move the engine drowns weak signals a little** (the compact set's noise blanker cures it). Halting helps twice with
+  the halt wire.
+- **From a camp or site**: a colonist's hand-held still talks to the vehicle's **dual-band radio**; where that radio cannot reach
+  home, the vehicle's HF set passes the call on. **Someone must sit in the vehicle** for that, unless the set is the compact one.
+- An aircraft's HF set counts while it is on the ground or travelling in a convoy, not in flight. Not yet tested in game.
+
 ## Digital messages
 
 **When neither voice nor Morse gets through, digital may.** Fit the **digital interface** (Upgrades) to the HF station or the radio

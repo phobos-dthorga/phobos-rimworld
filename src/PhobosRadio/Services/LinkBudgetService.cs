@@ -143,7 +143,8 @@ public static class LinkBudgetService
         mode ??= a.Mode;
         var floorAtA = NoiseFloor.TotalDbm(mode.bandwidthHz, a.NoiseFigureDb, double.NegativeInfinity);
         var floorAtB = NoiseFloor.TotalDbm(mode.bandwidthHz, b.NoiseFigureDb, double.NegativeInfinity);
-        double shiftA = RadioDigital.NeedShiftDb(a, mode), shiftB = RadioDigital.NeedShiftDb(b, mode);
+        // Radio 0.90.0: and what a tie-in adds at an end of its own (a moving vehicle's engine noise at its HF set).
+        double shiftA = RadioDigital.NeedShiftDb(a, mode) + EndNeeds.Of(a, mode), shiftB = RadioDigital.NeedShiftDb(b, mode) + EndNeeds.Of(b, mode);
         LinkEvaluation? best = null;
         foreach (var band in a.Bands)
         {

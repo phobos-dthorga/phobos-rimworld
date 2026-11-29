@@ -1,0 +1,167 @@
+# HF in vehicles: three sets, four antennas and their bays (30 Nov 2026)
+
+**Status (30 Nov 2026):** slice 1 built in Radio Framework 0.90.0, D'thorga Framework 0.392.0 and D'thorga Vehicles 0.136.0: the
+bays, the three sets, the four antennas, a convoy's way home by HF (voice, Morse, digital), calls passed on from the dual-band radio,
+and engine noise (rows 867 to 871); **not yet tested in game**. Slice 2, far towns worked from the road, is designed and not built.
+The owner asked for it on 30 Nov 2026 ("Let's create some HF Transceiver upgrades for vehicles") and chose its shape by four cards.
+
+## Read this first
+
+- **A set alone does nothing: it needs an antenna.** The set goes in the vehicle's HF radio bay, the antenna on its HF antenna mount.
+- **The antenna is the limit, as on a real mobile station.** Every set sends the same 100 W; the three antennas differ by up to
+  13 dB on 80 m.
+- **The convoy's ordinary radio is tried first.** HF is asked only when VHF, through any relay, finds no way home.
+- **HF goes straight home, never through a relay**: the relays are VHF and UHF repeaters
+  ([radio advice and relays](radio-advice-and-relays.md#relays)).
+- **Everything builds on [HF, the radio's Phase 2](radio-hf.md)** and [the HF station's upgrades](radio-hf-upgrades.md): the same
+  bands, tables, ground wave, Morse and digital modes, and the one link budget.
+- **Cost** (the owner, 30 Nov 2026): "they are expensive, especially the smaller and more featurefull that they get". The figures are
+  the agent's; one question about them is open on the Decisions page (`vehicle-hf-transceiver-part`).
+- Marks: **[O]** the owner's, **[A]** the agent's, for the owner to revise. Every figure is **authored** unless its line names a source.
+
+## The owner's cards (30 Nov 2026)
+
+Each card as put; the chosen option first and marked.
+
+| # | Card | Chosen | Not chosen |
+| --- | --- | --- | --- |
+| 1 | Which HF transceivers should vehicles be able to fit? All 80 m to 10 m, SSB voice, dearer as they get smaller and do more | **Three sets** (the agent's lean). Rack set: big and heavy (about 25 kg), 100 W, voice only, cheapest. Mobile set: dashboard size (about 5 kg), 100 W, built-in tuner and Morse key socket, dear. Compact all-mode set: tiny (about 2 kg), 100 W, tuner, Morse, selective call (ALE), noise blanker, and digital once the stations' digital slice is built; dearest, needs advanced components | **Four sets, with a low-power one**: the three, plus a 20 W set below the rack set (the manpack's insides bolted in): cheap, weak, sips the battery. **Two sets**: only the rack set and the compact all-mode set. **One set with add-on modules**: one 100 W set, and its features (tuner, key, ALE, blanker, digital) each a separate small fitting in bays of their own, as the Morse key is |
+| 2 | Where does a vehicle's HF set go, and which vehicles take one? | **New HF bay, everything**: every land vehicle and boat gains an HF radio bay beside the voice radio bay, and aircraft and helicopters too, with the aircraft's aerial counted as a poor short wire | **New HF bay, land and boats** (the agent's lean): aircraft wait for a record of their own (real aircraft HF needs special antennas). **New HF bay, land only**: boats and aircraft keep what they have. **Share the voice radio bay**: no new bay; a vehicle carries either the dual-band radio or an HF set, never both |
+| 3 | How should a vehicle's HF antenna work? | **Its own bay, three antennas** (the agent's lean): a plain whip (cheap, poor, worst on 80 m); a motorised tuned whip (dear, clearly better on every band); and a long wire on a pole that only works while the vehicle is parked or the convoy halted (cheap, the best of the three). An HF set with no antenna fitted does nothing, and its line says so | **Two antennas, no halt wire**: the whip and the motorised whip only; nothing changes between moving and halted. **The whip comes with the set**: no antenna bay; every set includes a whip with one authored figure, as the manpack |
+| 4 | Should a vehicle's HF set also pass calls on from its dual-band radio? | **Yes, and to other factions**: a call from a hand-held goes home by HF when VHF cannot reach, the HF set is the convoy's own way home on the world map, and it also works far settlements from the road: logbook contacts and faction calls from a convoy, as the home HF station does | **Yes, hand-held to HF home** (the agent's lean): the first two, without the far settlements. **Convoy's own way home only**: hand-helds are passed on by VHF only, as today |
+
+## The pieces
+
+### The bays [O]
+
+- **An HF radio bay** (inside, the voice radio bay's health and hit weights) **and an HF antenna mount** (outside, the lamp bracket's)
+  on every powered vehicle: the land bases, the electric loadout, boats, aircraft, the Busbar generator set and the Trains of the Rim
+  locomotive. **On aircraft the mount is an HF aerial mount**, a role of its own, so a whip is never offered on an aircraft nor a
+  wire aerial on a truck. Not on trailers (unpowered) or submarines (the owner's back burner).
+- **Appended last**, after every other part, so a saved vehicle keeps its parts where they were.
+- They are [the vehicle standard](vehicle-standard.md)'s line VS17.
+
+### The three sets [O]
+
+Every set: 100 W, single-sideband voice, 80 m to 10 m (the common rating of mobile HF sets, approximate).
+
+| | HF rack set | HF mobile set | HF compact all-mode set |
+| --- | --- | --- | --- |
+| Weight (cargo room) | 25 kg | 5 kg | 2 kg |
+| Tuner inside | No | Yes | Yes |
+| Morse key | Only with the vehicle's Morse key fitting | Its own | Its own |
+| Digital (modem and clock) | No | No | Yes |
+| Noise blanker | No | No | Yes, the whole of the engine's 6 dB |
+| Automatic linking (ALE) | No: someone must work it | No | Yes: it works with nobody aboard |
+| Draw at 12 V | 4 A | 3 A | 2.5 A |
+| Cost [A] | 60 steel, 8 components | 30 steel, 10 plasteel, 14 components | 20 plasteel, 8 gold, 10 components, 4 advanced components |
+| About, in silver [A] | 370 | 600 | 1,400 |
+| Work, Construction skill [A] | 3,000, skill 5 | 5,000, skill 7 | 8,000, skill 9 |
+| Research [A] | HF radio | HF radio | Software radio |
+
+- **What ALE is here** [A]: a link between tiles already picks the best band both ends share, which is what real ALE's band choice
+  does ([the HF station's record](radio-hf-upgrades.md#read-this-first) says the same). On a vehicle it is **the set answering by
+  itself**: every other set needs a person of the colony aboard who can talk.
+- **Digital** uses the mode and the home stations' rules of the HF station's slice D: a home station with the digital interface.
+
+### The four antennas [O]
+
+| | HF whip | Motorised HF whip | HF halt wire | HF wire aerial (aircraft) |
+| --- | --- | --- | --- | --- |
+| Gain on 80, 40, 20, 15, 10 m (dBi) | −18, −11, −6, −4, −2 | −12, −7, −3, −2, −1 | −5, −3, −3, −3, −3 | −16, −10, −6, −5, −4 |
+| Up while moving | Yes | Yes | **No** | Yes |
+| Lies | Upright: its ground wave carries | Upright | Flat: the sky carries it | Flat |
+| Behind a set with no tuner | 3 dB worse | Nothing (it tunes itself) | 10 dB worse | 3 dB worse |
+| Height | 3 m | 4 m | 6 m | 2 m |
+| Weight | 3 kg | 8 kg | 6 kg | 3 kg |
+| Cost [A] | 15 steel, 1 component | 25 steel, 5 plasteel, 6 components | 20 steel, 10 cloth, 1 component | 10 steel, 2 components |
+
+- **The gains are authored and approximate.** A short whip is a few hundredths of a wavelength on 80 m, and mobile whips there are
+  commonly put at a few per cent efficient (**unverified**: no source read). The manpack's whip stays at its flat −8 dBi.
+- **The tuner's loss is a stand-in** [A] for the SWR sums the HF station's slice E designs; when that is built, a vehicle's antenna
+  can take the same rule.
+
+### The convoy's way home [O]
+
+1. The convoy's VHF radio, through any relay, as before. Found: nothing here is asked.
+2. **HF voice**, from the vehicle whose set and antenna send the most, straight to each home station's antennas.
+3. **Morse on HF**, where the set is keyed and a home station has a key.
+4. The convoy's VHF Morse and the manpack's digital, as before; and **digital on HF**, where the set has a modem and a home station
+   can send digital.
+
+A convoy with an HF set and no other radio now has its radio button, and its line says the one thing the set waits for: an antenna,
+a halt (the wire), someone able to talk, or power.
+
+### Calls passed on [O]
+
+A hand-held on a camp, site or ambush map already talks to a vehicle's dual-band radio there
+([the cross-band last hop](radio-advice-and-relays.md#as-built-radio-0250-27-nov-2026-the-cross-band-last-hop)). Where that radio's
+VHF finds no way home, **the same vehicle's HF set passes the call on by voice**. With no automatic linking, **someone able to talk
+must be in the vehicle** to pass it on by hand; the compact set does it alone.
+
+### Engine noise [A]
+
+A moving vehicle's engine and ignition cost its HF receiver **6 dB** (authored; real mobile HF stations fight ignition noise). The
+compact set's noise blanker takes all of it away. It is what gives that blanker something to do: between tiles a link has no colony
+noise for a blanker to cut. Written as 6 dB more signal needed at that end, where a real receiver would see a higher noise floor:
+the margin is the same.
+
+## The four questions
+
+- **Lets:** a convoy, a camp or an aircraft on the ground stay in touch with home far beyond VHF and its relays; advice by radio and
+  the in-touch mood reach that far.
+- **Stops:** nothing that worked before. A halt wire stops working on the move; a set with nobody to work it is silent.
+- **Changes:** the antenna is chosen for the trip (ground wave near home, the sky for far); halting becomes a radio decision; a
+  colonist may be left in the truck to pass calls on; the home HF station and its bands matter to every expedition.
+- **Outside notices:** the people in the convoy and at the camp (mood, advice), the home station's link sheet and the world map's
+  line home. Other factions: nothing until slice 2.
+
+**Risk: none.** Nothing of the player's is put at risk; no setting.
+
+## Cost
+
+- **Nothing runs on its own.** A convoy's HF is asked only where its reach home is (at most once a tenth of a game hour a convoy)
+  and **only after VHF found no way**: a look over its vehicles' fittings, then one link budget for each home station's antenna,
+  five HF bands each. A dual-band vehicle whose VHF finds no way asks the same once a tenth of a game hour.
+- **Engine noise** is one registered function asked once an end each time a link between tiles is weighed; for an end that is not a
+  vehicle's HF set it is two comparisons.
+- **The inspect line** reads the fittings only while the vehicle is selected.
+- **To be measured** with `perf.py` on the owner's colony (asking first) once a convoy carries a set.
+
+## Other factions' vehicles
+
+- **In a raid on us, or parked at a base we attack:** an HF set does nothing for another faction: reach home is the player's only.
+  None of the other factions' fit sets carries one.
+- **Captured:** it keeps whatever is fitted, and the set works for us at once.
+- Several on a map cost nothing: nothing ticks.
+
+## Slice 2, designed and not built: far towns from the road [O]
+
+The owner's card 4 also chose **logbook contacts and faction calls from a convoy**. They are not in slice 1 because the calls,
+the logbook and the QSL cards all start from a station on a home map today; a convoy needs its own entry to each.
+
+- **What it would do:** a convoy with a working HF set opens the call dialog from its radio button, for towns its HF end reaches;
+  contacts go in the home logbook marked as worked from the road, with their QSL cards; another faction's doctor is reached by HF
+  where VHF finds none.
+- **What it needs:** the faction call and the logbook to take a world end instead of a station; the person's world end
+  (`IRemoteReachSource.WorldEnd`) to offer the HF end beside the VHF one.
+- **Also not built:** an aircraft's HF in flight (its height would matter little on HF; the trailing wire aerial of real aircraft is
+  left out); other factions' convoys carrying HF.
+
+## What a next game would need
+
+Nothing here is game-free: it is RimWorld's vehicles and this radio's link budget.
+
+## Agent defaults, for the owner to revise
+
+- Every cost, weight, draw, work, skill and research gate in the tables above.
+- Every antenna gain, the tuner losses (3 and 10 dB) and the engine's 6 dB.
+- VHF first, HF only when VHF finds none (cheapest, and it leaves every existing convoy as it was).
+- ALE as "works with nobody aboard".
+- The sets borrow the dual-band radio's icon and the antennas the repeater kit's until seven icons are drawn.
+
+## Sources
+
+- [HF, the radio's Phase 2](radio-hf.md#sources) and [the HF station's upgrades](radio-hf-upgrades.md#sources): VOACAP, LFMF, the
+  FT8 paper, the band plan.
+- Named, not read: MIL-STD-188-141 (ALE). No source was read for mobile whip efficiency; those figures are authored.

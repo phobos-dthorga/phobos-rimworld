@@ -29,6 +29,38 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.90.0] - 2026-11-30 - Draft
+
+HF radio in vehicles
+
+### Added
+
+- **HF sets for vehicles** (the owner's cards of 30 November 2026; [HF in vehicles](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-vehicle-hf.md)): three sets for a vehicle's new HF radio
+  bay, each 100 W of single-sideband voice on 80 m to 10 m, dearer as they shrink and do more: the **HF rack set** (25 kg, voice
+  only), the **HF mobile set** (a tuner and a Morse key inside) and the **HF compact all-mode set** (tuner, key, digital modem and
+  clock, a noise blanker, and automatic linking, so it works with nobody aboard). Where a convoy's ordinary radio finds no way home,
+  its HF set tries: by voice, then by Morse, then by digital. Row 867.
+- **HF antennas for vehicles**, on a mount of their own: the **HF whip** (cheap, poor, worst on 80 m), the **motorised HF whip**
+  (dear, better on every band, tunes itself), the **HF halt wire** (cheap and the best, but only while the vehicle stands still) and,
+  for aircraft, the **HF wire aerial**. A set with no antenna does nothing and says so; a whip or wire behind a set with no tuner
+  loses signal. Row 868.
+- **Calls passed on by HF**: a hand-held on a camp or site map that reaches a vehicle's dual-band radio now gets home through that
+  vehicle's HF set when its VHF finds no way. Someone must sit in the vehicle to pass the call on, unless the set links
+  automatically. Row 869.
+- **Engine noise**: a moving vehicle's own engine costs its HF set 6 dB on receive; the compact set's noise blanker takes it away.
+  Row 870. Not yet tested in game, any of it.
+
+### Compatibility and limits
+
+- HF from a vehicle goes straight to an HF station at home, never through a relay. Working far towns from the road (logbook
+  contacts and faction calls from a convoy) is designed and not built yet. An aircraft's HF set counts on the ground or in a
+  convoy, not in flight. Other factions' vehicles gain nothing from an HF set.
+- The seven fittings borrow the dual-band radio's and the repeater kit's pictures until their own icons are drawn.
+
+### Save compatibility
+
+- Safe to add to a save. It needs D'thorga Framework 0.392.0, which gives the vehicles their HF bays.
+
 ## [0.89.0] - 2026-11-30 - Draft
 
 Digital modes and the radio room (HF station upgrades, slice D)

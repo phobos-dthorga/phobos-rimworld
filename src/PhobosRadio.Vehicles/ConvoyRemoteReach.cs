@@ -70,7 +70,8 @@ public sealed class ConvoyRemoteReach : IRemoteReachSource
         int now = Find.TickManager.TicksGame;
         if (firstKept.TryGetValue(gateway.Vehicle, out var held) && now - held.tick >= 0 && now - held.tick < KeepTicks) return held.first;
         if (firstKept.Count > 64) firstKept.Clear();
-        var first = ConvoyReachSource.ChainHome(gateway.WorldEnd, null, gateway.Vehicle);
+        // Radio 0.90.0 (docs/development/radio-vehicle-hf.md): where its VHF finds no way home, the vehicle's HF set passes the call on.
+        var first = ConvoyReachSource.ChainHome(gateway.WorldEnd, null, gateway.Vehicle) ?? VehicleHf.HomeThrough(gateway.Vehicle);
         firstKept[gateway.Vehicle] = (now, first);
         return first;
     }

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The vehicles' HF radio (Radio 0.90.0; docs/development/radio-vehicle-hf.md). -->
+  <PhobosRadioVehicleHf_InTouch>In touch with {HOME} by HF voice on {BAND}: {KM} km away, {MARGIN} dB to spare.</PhobosRadioVehicleHf_InTouch>
+  <PhobosRadioVehicleHf_InTouchMorse>In touch with {HOME} by Morse only, on HF's {BAND}: {KM} km away, {MARGIN} dB to spare. Too far for speech; advice by Morse is slow.</PhobosRadioVehicleHf_InTouchMorse>
+  <PhobosRadioVehicleHf_InTouchDigital>In touch with {HOME} by digital only, on HF's {BAND}: {KM} km away, {MARGIN} dB to spare. Short messages get through; no speech and no advice.</PhobosRadioVehicleHf_InTouchDigital>
+  <PhobosRadioVehicleHf_OutOfReach>Out of touch: the HF set reaches no HF station at home through its {ANTENNA} now. Another hour, a better antenna or a halt may open a band.</PhobosRadioVehicleHf_OutOfReach>
+  <PhobosRadioVehicleHf_NoAntenna>Out of touch: the HF set has no antenna. Fit one on the vehicle's HF antenna mount.</PhobosRadioVehicleHf_NoAntenna>
+  <PhobosRadioVehicleHf_WireDown>Out of touch: the HF set's wire is rolled up while the convoy moves. Halt to string it out.</PhobosRadioVehicleHf_WireDown>
+  <PhobosRadioVehicleHf_NoOperator>Out of touch: nobody in the convoy can work the HF set.</PhobosRadioVehicleHf_NoOperator>
+  <PhobosRadioVehicleHf_NoPower>Out of touch: the HF set has no power.</PhobosRadioVehicleHf_NoPower>
+  <PhobosRadioVehicleHf_Inspect>HF: the {SET} through its {ANTENNA}.</PhobosRadioVehicleHf_Inspect>
+  <PhobosRadioVehicleHf_InspectNoAntenna>HF: the {SET} waits for an antenna on the HF antenna mount.</PhobosRadioVehicleHf_InspectNoAntenna>
+  <PhobosRadioVehicleHf_InspectWireDown>HF: the {SET}'s wire is rolled up while the vehicle moves.</PhobosRadioVehicleHf_InspectWireDown>
+</LanguageData>

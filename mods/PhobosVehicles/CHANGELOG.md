@@ -13,6 +13,17 @@ tested in game unless an entry says the owner tested it.
   the guide's. The Workshop draft's tested line and trailers are brought into step. Nothing in play changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.136.0] - 2026-11-30 - Draft
+
+HF bays on the Busbar and the trains
+
+### Added
+
+- **The HF radio bay and HF antenna mount on the Busbar generator set and the Trains of the Rim locomotive** (the owner's cards of
+  30 November 2026; [HF in vehicles](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-vehicle-hf.md)): the two designs that write their own parts gain the bays D'thorga Framework 0.392.0
+  gives every other powered vehicle. Appended after every other part, so saved ones keep their parts in place. Row 871. Not yet
+  tested in game.
+
 ## [0.135.4] - 2026-11-29 - Draft
 
 The analyser bench has its own picture

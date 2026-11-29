@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The vehicles' HF radio (Radio 0.90.0; docs/development/radio-vehicle-hf.md; the owner's cards of 30 Nov 2026: "Three sets", "New HF
+       bay, everything", "Its own bay, three antennas"). A set goes in the HF radio bay every powered vehicle has, an antenna on its HF
+       antenna mount (an aircraft's HF aerial mount), and the two together are the vehicle's HF station: Phobos.Radio.Vehicles.VehicleHf
+       reads each set's and each antenna's own Def below. Every set sends 100 watts by single-sideband voice on 80 m to 10 m (the common
+       rating of mobile HF sets, approximate). The owner's word on cost: "they are expensive, especially the smaller and more featurefull
+       that they get". Every cost, weight, load, work, skill and research gate is the agent's proposal for the owner to revise; the sets
+       borrow the dual-band radio's picture and the antennas the repeater kit's until their own icons are drawn. Not yet tested in game. -->
+
+  <!-- ==== The three sets ==== -->
+
+  <Phobos.VehicleSystems.PhobosVehicleFittingDef>
+    <defName>PhobosFitting_HfRackSet</defName>
+    <iconPath>Phobos/Radio/Fittings/DualBandRadio</iconPath>
+    <label>HF rack set</label>
+    <description>A big, heavy HF radio bolted into a rack: single-sideband voice on every HF band from 80 m to 10 m, at a hundred watts. With an HF antenna on the vehicle, a convoy far beyond the reach of its ordinary radio can still talk to an HF station at home. It has no tuner, so a whip or a wire works less well behind it, and no Morse key of its own. Someone must be aboard to work it. It draws on the battery.</description>
+    <roles><li>HfRadioMount</li></roles>
+    <materials><Steel>60</Steel><ComponentIndustrial>8</ComponentIndustrial></materials>
+    <kilograms>25</kilograms>
+    <work>3000</work>
+    <fittedSound>PhobosRadio_CoaxConnector</fittedSound>
+    <minSkill>5</minSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <grants><li>RadioHf</li><li>RadioHfRack</li></grants>
+    <loads>
+      <li>
+        <!-- Listening, and keyed now and then: amps at 12 V on average (authored), halved on a 24 V vehicle by the same rule as the
+             dual-band radio. Shed early: a vehicle that loses it only falls out of touch. -->
+        <name>hfRackSet</name>
+        <label>HF rack set</label>
+        <description>The HF rack set. With power and an antenna, the vehicle can reach an HF station at home.</description>
+        <amps>4</amps>
+        <shedOrder>4</shedOrder>
+        <iconPath>Phobos/Radio/Fittings/DualBandRadio</iconPath>
+        <ampsInputs>
+          <li Class="Phobos.VehicleSystems.Input_TwelveVoltShare" />
+        </ampsInputs>
+      </li>
+    </loads>
+    <feed>
+      <load>hfRackSet</load>
+    </feed>
+  </Phobos.VehicleSystems.PhobosVehicleFittingDef>
+  <Phobos.VehicleSystems.PhobosVehicleFittingDef>
+    <defName>PhobosFitting_HfMobileSet</defName>
+    <iconPath>Phobos/Radio/Fittings/DualBandRadio</iconPath>
+    <label>HF mobile set</label>
+    <description>An HF radio small enough for a dashboard: single-sideband voice on every HF band from 80 m to 10 m, at a hundred watts, with a tuner inside that matches any antenna, and a Morse key in its side for when voice cannot reach. Someone must be aboard to work it. Much dearer than a rack set, and a fifth of the weight. It draws on the battery.</description>
+    <roles><li>HfRadioMount</li></roles>
+    <materials><Steel>30</Steel><Plasteel>10</Plasteel><ComponentIndustrial>14</ComponentIndustrial></materials>
+    <kilograms>5</kilograms>
+    <work>5000</work>
+    <fittedSound>PhobosRadio_CoaxConnector</fittedSound>
+    <minSkill>7</minSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <grants><li>RadioHf</li><li>RadioHfMobile</li></grants>
+    <loads>
+      <li>
+        <!-- Listening, and keyed now and then: amps at 12 V on average (authored), halved on a 24 V vehicle by the same rule as the
+             dual-band radio. Shed early: a vehicle that loses it only falls out of touch. -->
+        <name>hfMobileSet</name>
+        <label>HF mobile set</label>
+        <description>The HF mobile set. With power and an antenna, the vehicle can reach an HF station at home.</description>
+        <amps>3</amps>
+        <shedOrder>4</shedOrder>
+        <iconPath>Phobos/Radio/Fittings/DualBandRadio</iconPath>
+        <ampsInputs>
+          <li Class="Phobos.VehicleSystems.Input_TwelveVoltShare" />
+        </ampsInputs>
+      </li>
+    </loads>
+    <feed>
+      <load>hfMobileSet</load>
+    </feed>
+  </Phobos.VehicleSystems.PhobosVehicleFittingDef>
+  <Phobos.VehicleSystems.PhobosVehicleFittingDef>
+    <defName>PhobosFitting_HfCompactSet</defName>
+    <iconPath>Phobos/Radio/Fittings/DualBandRadio</iconPath>
+    <label>HF compact all-mode set</label>
+    <description>A tiny HF radio that does everything: single-sideband voice on every HF band from 80 m to 10 m at a hundred watts, a tuner that matches any antenna, a Morse key, a modem and a clock for weak-signal digital, a noise blanker that takes the vehicle's own engine out of what it hears on the move, and automatic linking, so it answers and passes calls on with nobody aboard. The dearest set by far. It draws on the battery.</description>
+    <roles><li>HfRadioMount</li></roles>
+    <materials><Plasteel>20</Plasteel><Gold>8</Gold><ComponentIndustrial>10</ComponentIndustrial><ComponentSpacer>4</ComponentSpacer></materials>
+    <kilograms>2</kilograms>
+    <work>8000</work>
+    <fittedSound>PhobosRadio_CoaxConnector</fittedSound>
+    <minSkill>9</minSkill>
+    <researchPrerequisite>PhobosRadio_SoftwareRadio</researchPrerequisite>
+    <grants><li>RadioHf</li><li>RadioHfCompact</li></grants>
+    <loads>
+      <li>
+        <!-- Listening, and keyed now and then: amps at 12 V on average (authored), halved on a 24 V vehicle by the same rule as the
+             dual-band radio. Shed early: a vehicle that loses it only falls out of touch. -->
+        <name>hfCompactSet</name>
+        <label>HF compact all-mode set</label>
+        <description>The HF compact set. With power and an antenna, the vehicle can reach an HF station at home.</description>
+        <amps>2.5</amps>
+        <shedOrder>4</shedOrder>
+        <iconPath>Phobos/Radio/Fittings/DualBandRadio</iconPath>
+        <ampsInputs>
+          <li Class="Phobos.VehicleSystems.Input_TwelveVoltShare" />
+        </ampsInputs>
+      </li>
+    </loads>
+    <feed>
+      <load>hfCompactSet</load>
+    </feed>
+  </Phobos.VehicleSystems.PhobosVehicleFittingDef>
+  <!-- The radios inside them, as things the link budget can read: never on a map (VehicleHf makes one of each and reads it). Noise
+       figures authored; on HF the sky's noise is far above any of them. -->
+  <ThingDef>
+    <defName>PhobosRadio_HfRackUnit</defName>
+    <label>HF rack set</label>
+    <description>The HF rack set in a vehicle's HF radio bay. It never stands on a map.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <graphicData>
+      <texPath>Phobos/Radio/Fittings/DualBandRadio</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Never</tickerType>
+    <selectable>false</selectable>
+    <alwaysHaulable>false</alwaysHaulable>
+    <tradeability>None</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_HF80</li>
+          <li>PhobosRadio_HF40</li>
+          <li>PhobosRadio_HF20</li>
+          <li>PhobosRadio_HF15</li>
+          <li>PhobosRadio_HF10</li>
+        </bands>
+        <mode>PhobosRadio_VoiceSSB</mode>
+        <transmitPowerWatts>100</transmitPowerWatts>
+        <noiseFigureDb>12</noiseFigureDb>
+        <antennaGainDbi>0</antennaGainDbi>
+        <antennaHeightMetres>3</antennaHeightMetres>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef>
+    <defName>PhobosRadio_HfMobileUnit</defName>
+    <label>HF mobile set</label>
+    <description>The HF mobile set in a vehicle's HF radio bay. It never stands on a map.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <graphicData>
+      <texPath>Phobos/Radio/Fittings/DualBandRadio</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Never</tickerType>
+    <selectable>false</selectable>
+    <alwaysHaulable>false</alwaysHaulable>
+    <tradeability>None</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_HF80</li>
+          <li>PhobosRadio_HF40</li>
+          <li>PhobosRadio_HF20</li>
+          <li>PhobosRadio_HF15</li>
+          <li>PhobosRadio_HF10</li>
+        </bands>
+        <mode>PhobosRadio_VoiceSSB</mode>
+        <transmitPowerWatts>100</transmitPowerWatts>
+        <noiseFigureDb>10</noiseFigureDb>
+        <antennaGainDbi>0</antennaGainDbi>
+        <antennaHeightMetres>3</antennaHeightMetres>
+        <morseKey>true</morseKey>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef>
+    <defName>PhobosRadio_HfCompactUnit</defName>
+    <label>HF compact all-mode set</label>
+    <description>The HF compact all-mode set in a vehicle's HF radio bay. It never stands on a map.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <graphicData>
+      <texPath>Phobos/Radio/Fittings/DualBandRadio</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Never</tickerType>
+    <selectable>false</selectable>
+    <alwaysHaulable>false</alwaysHaulable>
+    <tradeability>None</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_HF80</li>
+          <li>PhobosRadio_HF40</li>
+          <li>PhobosRadio_HF20</li>
+          <li>PhobosRadio_HF15</li>
+          <li>PhobosRadio_HF10</li>
+        </bands>
+        <mode>PhobosRadio_VoiceSSB</mode>
+        <transmitPowerWatts>100</transmitPowerWatts>
+        <noiseFigureDb>8</noiseFigureDb>
+        <antennaGainDbi>0</antennaGainDbi>
+        <antennaHeightMetres>3</antennaHeightMetres>
+        <morseKey>true</morseKey>
+        <!-- A modem and a satellite clock of its own, as the manpack has (Radio 0.89.0). -->
+        <digitalModem>true</digitalModem>
+        <timeSynced>true</timeSynced>
+      </li>
+    </comps>
+  </ThingDef>
+  <Phobos.Radio.Vehicles.VehicleHfSetDef>
+    <defName>PhobosVehicleHfSet_Rack</defName>
+    <label>HF rack set</label>
+    <needsGrant>RadioHfRack</needsGrant>
+    <unit>PhobosRadio_HfRackUnit</unit>
+  </Phobos.Radio.Vehicles.VehicleHfSetDef>
+  <Phobos.Radio.Vehicles.VehicleHfSetDef>
+    <defName>PhobosVehicleHfSet_Mobile</defName>
+    <label>HF mobile set</label>
+    <needsGrant>RadioHfMobile</needsGrant>
+    <unit>PhobosRadio_HfMobileUnit</unit>
+    <tuner>true</tuner>
+  </Phobos.Radio.Vehicles.VehicleHfSetDef>
+  <Phobos.Radio.Vehicles.VehicleHfSetDef>
+    <defName>PhobosVehicleHfSet_Compact</defName>
+    <label>HF compact all-mode set</label>
+    <needsGrant>RadioHfCompact</needsGrant>
+    <unit>PhobosRadio_HfCompactUnit</unit>
+    <tuner>true</tuner>
+    <automaticLink>true</automaticLink>
+    <!-- The whole of a moving vehicle's engine noise (PhobosVehicleHfRules, below). -->
+    <noiseBlankerDb>6</noiseBlankerDb>
+  </Phobos.Radio.Vehicles.VehicleHfSetDef>
+
+  <!-- ==== The antennas ==== -->
+  <!-- Every gain is authored and approximate: a short whip is a poor antenna on HF and worst on the longest waves, where it is a few
+       hundredths of a wavelength tall (a mobile whip's efficiency on 80 m is commonly put at a few per cent; unverified, no source read).
+       The whips stand upright, so their ground wave carries; the wires lie flat enough to count as horizontal, so the sky carries them. -->
+
+  <Phobos.VehicleSystems.PhobosVehicleFittingDef>
+    <defName>PhobosFitting_HfWhip</defName>
+    <iconPath>Phobos/Radio/Fittings/RepeaterKit</iconPath>
+    <label>HF whip</label>
+    <description>A steel whip on a spring base with a tapped coil, for the vehicle's HF set. Cheap, and a poor antenna: fair on the shortest HF bands, very weak on the longest. It works on the move. Behind a set with no tuner it loses a little more.</description>
+    <roles><li>HfAntennaMount</li></roles>
+    <materials><Steel>15</Steel><ComponentIndustrial>1</ComponentIndustrial></materials>
+    <kilograms>3</kilograms>
+    <work>900</work>
+    <fittedSound>PhobosRadio_CoaxConnector</fittedSound>
+    <minSkill>3</minSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <grants><li>HfAntennaWhip</li></grants>
+  </Phobos.VehicleSystems.PhobosVehicleFittingDef>
+  <Phobos.VehicleSystems.PhobosVehicleFittingDef>
+    <defName>PhobosFitting_HfTunedWhip</defName>
+    <iconPath>Phobos/Radio/Fittings/RepeaterKit</iconPath>
+    <label>motorised HF whip</label>
+    <description>A tall whip with a big coil that a motor winds to the band in use, for the vehicle's HF set. Clearly better than a plain whip on every band, most of all on the longest, and it tunes itself, so it needs no tuner in the set. It works on the move. Dear, for an antenna.</description>
+    <roles><li>HfAntennaMount</li></roles>
+    <materials><Steel>25</Steel><Plasteel>5</Plasteel><ComponentIndustrial>6</ComponentIndustrial></materials>
+    <kilograms>8</kilograms>
+    <work>2400</work>
+    <fittedSound>PhobosRadio_CoaxConnector</fittedSound>
+    <minSkill>6</minSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <grants><li>HfAntennaTunedWhip</li></grants>
+  </Phobos.VehicleSystems.PhobosVehicleFittingDef>
+  <Phobos.VehicleSystems.PhobosVehicleFittingDef>
+    <defName>PhobosFitting_HfHaltWire</defName>
+    <iconPath>Phobos/Radio/Fittings/RepeaterKit</iconPath>
+    <label>HF halt wire</label>
+    <description>A long wire and a folding pole for the vehicle's HF set, strung out when the vehicle stops and rolled up before it moves. Cheap, and the best of the vehicle antennas: but it only works while the vehicle stands still, and it wants a tuner in the set, losing a great deal without one. It lies flat, so it reaches home by the sky rather than along the ground.</description>
+    <roles><li>HfAntennaMount</li></roles>
+    <materials><Steel>20</Steel><Cloth>10</Cloth><ComponentIndustrial>1</ComponentIndustrial></materials>
+    <kilograms>6</kilograms>
+    <work>900</work>
+    <fittedSound>PhobosRadio_CoaxConnector</fittedSound>
+    <minSkill>3</minSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <grants><li>HfAntennaHaltWire</li></grants>
+  </Phobos.VehicleSystems.PhobosVehicleFittingDef>
+  <Phobos.VehicleSystems.PhobosVehicleFittingDef>
+    <defName>PhobosFitting_HfWireAerial</defName>
+    <iconPath>Phobos/Radio/Fittings/RepeaterKit</iconPath>
+    <label>HF wire aerial</label>
+    <description>A wire from the cabin roof to the tail fin, for the aircraft's HF set. A short wire, and a poor antenna on the longest HF bands, but it is always up. Behind a set with no tuner it loses a little more.</description>
+    <roles><li>HfAerialMount</li></roles>
+    <materials><Steel>10</Steel><ComponentIndustrial>2</ComponentIndustrial></materials>
+    <kilograms>3</kilograms>
+    <work>1500</work>
+    <fittedSound>PhobosRadio_CoaxConnector</fittedSound>
+    <minSkill>5</minSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <grants><li>HfAntennaAircraftWire</li></grants>
+  </Phobos.VehicleSystems.PhobosVehicleFittingDef>
+  <Phobos.Radio.Vehicles.VehicleHfAntennaDef>
+    <defName>PhobosVehicleHfAntenna_Whip</defName>
+    <label>HF whip</label>
+    <needsGrant>HfAntennaWhip</needsGrant>
+    <gainDbi>-6</gainDbi>
+    <gainByBand>
+      <li><band>PhobosRadio_HF80</band><gainDbi>-18</gainDbi></li>
+      <li><band>PhobosRadio_HF40</band><gainDbi>-11</gainDbi></li>
+      <li><band>PhobosRadio_HF20</band><gainDbi>-6</gainDbi></li>
+      <li><band>PhobosRadio_HF15</band><gainDbi>-4</gainDbi></li>
+      <li><band>PhobosRadio_HF10</band><gainDbi>-2</gainDbi></li>
+    </gainByBand>
+    <heightMetres>3</heightMetres>
+    <untunedLossDb>3</untunedLossDb>
+  </Phobos.Radio.Vehicles.VehicleHfAntennaDef>
+  <Phobos.Radio.Vehicles.VehicleHfAntennaDef>
+    <defName>PhobosVehicleHfAntenna_TunedWhip</defName>
+    <label>motorised HF whip</label>
+    <needsGrant>HfAntennaTunedWhip</needsGrant>
+    <gainDbi>-3</gainDbi>
+    <gainByBand>
+      <li><band>PhobosRadio_HF80</band><gainDbi>-12</gainDbi></li>
+      <li><band>PhobosRadio_HF40</band><gainDbi>-7</gainDbi></li>
+      <li><band>PhobosRadio_HF20</band><gainDbi>-3</gainDbi></li>
+      <li><band>PhobosRadio_HF15</band><gainDbi>-2</gainDbi></li>
+      <li><band>PhobosRadio_HF10</band><gainDbi>-1</gainDbi></li>
+    </gainByBand>
+    <heightMetres>4</heightMetres>
+  </Phobos.Radio.Vehicles.VehicleHfAntennaDef>
+  <Phobos.Radio.Vehicles.VehicleHfAntennaDef>
+    <defName>PhobosVehicleHfAntenna_HaltWire</defName>
+    <label>HF halt wire</label>
+    <needsGrant>HfAntennaHaltWire</needsGrant>
+    <gainDbi>-3</gainDbi>
+    <gainByBand>
+      <li><band>PhobosRadio_HF80</band><gainDbi>-5</gainDbi></li>
+    </gainByBand>
+    <heightMetres>6</heightMetres>
+    <horizontal>true</horizontal>
+    <haltedOnly>true</haltedOnly>
+    <untunedLossDb>10</untunedLossDb>
+  </Phobos.Radio.Vehicles.VehicleHfAntennaDef>
+  <Phobos.Radio.Vehicles.VehicleHfAntennaDef>
+    <defName>PhobosVehicleHfAntenna_AircraftWire</defName>
+    <label>HF wire aerial</label>
+    <needsGrant>HfAntennaAircraftWire</needsGrant>
+    <gainDbi>-6</gainDbi>
+    <gainByBand>
+      <li><band>PhobosRadio_HF80</band><gainDbi>-16</gainDbi></li>
+      <li><band>PhobosRadio_HF40</band><gainDbi>-10</gainDbi></li>
+      <li><band>PhobosRadio_HF20</band><gainDbi>-6</gainDbi></li>
+      <li><band>PhobosRadio_HF15</band><gainDbi>-5</gainDbi></li>
+      <li><band>PhobosRadio_HF10</band><gainDbi>-4</gainDbi></li>
+    </gainByBand>
+    <heightMetres>2</heightMetres>
+    <horizontal>true</horizontal>
+    <untunedLossDb>3</untunedLossDb>
+  </Phobos.Radio.Vehicles.VehicleHfAntennaDef>
+
+  <!-- What every set shares: a moving vehicle's own engine and ignition cost its HF receiver 6 dB (authored; real mobile HF stations
+       fight ignition noise), which the compact set's noise blanker takes away. -->
+  <Phobos.Radio.Vehicles.VehicleHfRulesDef>
+    <defName>PhobosVehicleHfRules</defName>
+    <label>vehicle HF rules</label>
+    <engineNoiseDb>6</engineNoiseDb>
+  </Phobos.Radio.Vehicles.VehicleHfRulesDef>
+</Defs>

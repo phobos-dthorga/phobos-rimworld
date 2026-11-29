@@ -114,6 +114,47 @@
       ]
     },
     {
+      "line": "VS17",
+      "label": "an HF radio bay",
+      "status": "built",
+      "kinds": [
+        "land",
+        "fixed-wing",
+        "rotor",
+        "boat"
+      ],
+      "poweredOnly": true,
+      "roles": [
+        "HfRadioMount"
+      ]
+    },
+    {
+      "line": "VS17",
+      "label": "an HF antenna mount",
+      "status": "built",
+      "kinds": [
+        "land",
+        "boat"
+      ],
+      "poweredOnly": true,
+      "roles": [
+        "HfAntennaMount"
+      ]
+    },
+    {
+      "line": "VS17",
+      "label": "an HF aerial mount",
+      "status": "built",
+      "kinds": [
+        "fixed-wing",
+        "rotor"
+      ],
+      "poweredOnly": true,
+      "roles": [
+        "HfAerialMount"
+      ]
+    },
+    {
       "line": "VS6",
       "label": "each engine's own fuel feed and fuel pump",
       "status": "built",

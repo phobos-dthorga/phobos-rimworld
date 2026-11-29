@@ -14,6 +14,20 @@
    "why": "The owner's answer says SSB on VHF is real but less common; an upgrade, not standard kit, matches that.",
    "from": "docs/development/radio-hf-upgrades.md",
    "asked": "2026-11-30"
+  },
+  {
+   "id": "vehicle-hf-transceiver-part",
+   "question": "The vehicles' three HF sets are priced in raw materials (about 370, 600 and 1,400 silver's worth). Should they be built from a part of their own, made at a bench?",
+   "context": "The owner, 30 Nov 2026: \"they are expensive, especially the smaller and more featurefull that they get\". Built in Radio 0.90.0 with raw costs, the agent's proposal. On 19 Nov 2026 the owner preferred an intermediate part over a bigger raw recipe for the gas turbine.",
+   "options": [
+    {"id": "raw-as-built", "label": "Keep raw materials, as built", "detail": "Steel, plasteel, gold, components and (the compact set) advanced components. Nothing new to make or draw."},
+    {"id": "transceiver-board", "label": "A transceiver board part", "detail": "A new item made at a bench (one paid picture), one in the rack set, two in the mobile, three in the compact; a colony can make, stock and trade them, and the HF station and manpack could use it too."},
+    {"id": "dearer-raw", "label": "Keep raw materials, but dearer", "detail": "The same recipes at about one and a half times the price."}
+   ],
+   "lean": "raw-as-built",
+   "why": "The spread already runs nearly four to one from the rack set to the compact set, and the compact set's advanced components gate it late; a new part is worth it only if the stations use it too.",
+   "from": "docs/development/radio-vehicle-hf.md",
+   "asked": "2026-11-30"
   }
  ]
 }

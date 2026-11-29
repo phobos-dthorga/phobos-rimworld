@@ -408,6 +408,38 @@
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
+      <!-- The vehicles' HF radio (docs/development/radio-vehicle-hf.md; the owner's cards of 30 Nov 2026: "New HF bay, everything" and an
+           antenna bay of its own): a bay inside for the Radio Framework's HF set, and a mount outside for its antenna, lost with them.
+           Appended last, so a saved vehicle keeps its parts where they were. Health and hit weights authored: the voice radio bay's, and
+           the lamp bracket's for the mount. -->
+      <li>
+        <role>HfRadioMount</role>
+        <add>
+          <key>PhobosHfRadioMount</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>HF radio bay</label>
+          <health>15</health>
+          <depth>Internal</depth>
+          <hitWeight>0.05</hitWeight>
+          <hitWeightCE>2</hitWeightCE>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+        </add>
+      </li>
+      <li>
+        <role>HfAntennaMount</role>
+        <add>
+          <key>PhobosHfAntennaMount</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>HF antenna mount</label>
+          <health>15</health>
+          <depth>External</depth>
+          <hitWeight>0.15</hitWeight>
+          <hitWeightCE>6</hitWeightCE>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+        </add>
+      </li>
       <li>
         <!-- Framework 0.328.0, radio relays (docs/development/vehicle-road-work.md; the owner's card of 26 Nov 2026: a relay between tiles
              needs a repeater): a small bay beside the control radio for the Radio Framework's repeater kit, appended to every land vehicle so
@@ -1509,6 +1541,40 @@
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
+      <!-- The vehicles' HF radio (docs/development/radio-vehicle-hf.md; the owner's cards of 30 Nov 2026: "New HF bay, everything" and an
+           antenna bay of its own): a bay inside for the Radio Framework's HF set, and a mount outside for its antenna, lost with them.
+           Appended last, so a saved vehicle keeps its parts where they were. Health and hit weights authored: the voice radio bay's, and
+           the lamp bracket's for the mount. -->
+      <li>
+        <role>HfRadioMount</role>
+        <notOnSubmersibles>true</notOnSubmersibles>
+        <add>
+          <key>PhobosHfRadioMount</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>HF radio bay</label>
+          <health>15</health>
+          <depth>Internal</depth>
+          <hitWeight>0.05</hitWeight>
+          <hitWeightCE>2</hitWeightCE>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+        </add>
+      </li>
+      <li>
+        <role>HfAntennaMount</role>
+        <notOnSubmersibles>true</notOnSubmersibles>
+        <add>
+          <key>PhobosHfAntennaMount</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>HF antenna mount</label>
+          <health>15</health>
+          <depth>External</depth>
+          <hitWeight>0.15</hitWeight>
+          <hitWeightCE>6</hitWeightCE>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+        </add>
+      </li>
       <li>
         <!-- Framework 0.356.0 (docs/development/vehicle-standard.md, VS2): as on every land vehicle. -->
         <role>RepeaterMount</role>
@@ -1876,6 +1942,38 @@
           <hitWeight>0.05</hitWeight>
           <hitWeightCE>2</hitWeightCE>
           <cellsOf>Engine</cellsOf>
+        </add>
+      </li>
+      <!-- The vehicles' HF radio (docs/development/radio-vehicle-hf.md; the owner's cards of 30 Nov 2026: "New HF bay, everything" and an
+           antenna bay of its own): a bay inside for the Radio Framework's HF set, and a mount outside for its antenna, lost with them.
+           Appended last, so a saved vehicle keeps its parts where they were. Health and hit weights authored: the voice radio bay's, and
+           the lamp bracket's for the mount. -->
+      <li>
+        <role>HfRadioMount</role>
+        <add>
+          <key>PhobosHfRadioMount</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>HF radio bay</label>
+          <health>15</health>
+          <depth>Internal</depth>
+          <hitWeight>0.05</hitWeight>
+          <hitWeightCE>2</hitWeightCE>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+        </add>
+      </li>
+      <li>
+        <role>HfAerialMount</role>
+        <add>
+          <key>PhobosHfAerialMount</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>HF aerial mount</label>
+          <health>15</health>
+          <depth>External</depth>
+          <hitWeight>0.15</hitWeight>
+          <hitWeightCE>6</hitWeightCE>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
         </add>
       </li>
       <li>

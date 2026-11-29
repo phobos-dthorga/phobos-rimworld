@@ -22,6 +22,22 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.392.0] - 2026-11-30 - Draft
+
+HF bays on vehicles
+
+### Added
+
+- **An HF radio bay and an HF antenna mount on every powered vehicle** (the owner's cards of 30 November 2026;
+  [HF in vehicles](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-vehicle-hf.md)): land vehicles, boats and aircraft, for the Radio Framework 0.90.0's HF sets and antennas. An aircraft's
+  mount is an HF aerial mount, for a wire rather than a whip. Without the Radio Framework the bays stand empty. Row 871. Not yet
+  tested in game.
+
+### Save compatibility
+
+- Safe for saves: the new parts are appended after every other part, so a saved vehicle keeps its parts where they were and gains
+  the two whole. Not on trailers or submarines.
+
 ## [0.391.0] - 2026-11-30 - Draft
 
 A convoy can be in touch by digital

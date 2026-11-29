@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.89.0, built 30 November 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.90.0, built 30 November 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -73,6 +73,9 @@ figures are here.
   way around, **your own included**; Morse and a radio close to its station hold out longest. **From 0.46.0, with The Dead Man's
   Switch**, it also stops an enemy base's reinforcement uplink and fire support uplink calling for help when the alarm trips
   ([the guide](../../docs/player-guide/radio.md#jamming)).
+- **HF in vehicles (0.90.0, with Vehicle Framework)**: three **HF sets** for a vehicle's HF radio bay and four **HF antennas** for
+  its antenna mount, so a convoy far beyond its ordinary radio's reach still gets home, and passes a hand-held's call on
+  ([the guide](../../docs/player-guide/radio.md#hf-in-a-vehicle-from-0900)).
 - **Radios in every vehicle (0.49.0, with Vehicle Framework)**: a **Comms** system on every powered vehicle's Systems tab (radio fitted?
   in touch?), radio bays on aircraft and boats, and radios from the factory: an **aviation radio** in every aircraft, a **dual-band radio**
   in military vehicles, and (0.57.0) a **marine radio** in every new boat, on the **marine band**: a station needs the **marine
