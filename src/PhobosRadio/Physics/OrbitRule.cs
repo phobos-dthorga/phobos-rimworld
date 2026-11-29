@@ -19,6 +19,18 @@ public static class OrbitRule
     public static double HorizonAngleRadians(double planetRadiusMetres, double heightMetres) =>
         heightMetres <= 0 ? 0.0 : Math.Acos(planetRadiusMetres / (planetRadiusMetres + heightMetres));
 
+    /// <summary>
+    /// How high the object stands above the ground station's horizon, in radians (Radio 0.100.0; docs/development/radio-orbit-and-satellites.md):
+    /// atan2(cos γ − R / (R + h), sin γ) for the angle γ between them at the planet's centre. A quarter turn straight overhead, nought on the
+    /// horizon, below nought past it.
+    /// </summary>
+    public static double ElevationRadians(double angleRadians, double planetRadiusMetres, double heightMetres) =>
+        Math.Atan2(Math.Cos(angleRadians) - planetRadiusMetres / (planetRadiusMetres + heightMetres), Math.Sin(Math.Abs(angleRadians)));
+
+    /// <summary>Whether a radio link between a ground station and the object is open: the object at least the minimum elevation up.</summary>
+    public static bool Reaches(double angleRadians, double planetRadiusMetres, double heightMetres, double minElevationRadians) =>
+        heightMetres > 0 && ElevationRadians(angleRadians, planetRadiusMetres, heightMetres) >= minElevationRadians;
+
     /// <summary>Whether the radar sees the object: above its horizon, and no farther than the radar sum's range for the object's size.</summary>
     public static bool Sees(double angleRadians, double planetRadiusMetres, double heightMetres, double rangeMetres) =>
         Math.Abs(angleRadians) <= HorizonAngleRadians(planetRadiusMetres, heightMetres)

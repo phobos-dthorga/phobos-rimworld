@@ -191,6 +191,7 @@
   <PhobosRadio_CoverWorking>Working out radio coverage ({KIND}): {PERCENT} done.</PhobosRadio_CoverWorking>
   <PhobosRadio_CoverShown>Radio coverage ({KIND}): {TILES} tiles in reach. Brighter is stronger; dark red is too weak.</PhobosRadio_CoverShown>
   <PhobosRadioReach_NoStation>Out of radio reach of home: no powered radio station at home.</PhobosRadioReach_NoStation>
+  <PhobosRadioReach_OrbitTooLow>Out of radio reach of {HOME}: it is in orbit, too low in the sky from here. Nearer the ground beneath it, it would stand overhead.</PhobosRadioReach_OrbitTooLow>
   <PhobosRadioReach_RelayBusy>{RELAYS} would pass the call on, but every channel there is in use.</PhobosRadioReach_RelayBusy>
   <PhobosRadio_RelayUse>Passing on {CALLS} calls: {HELD} of {CHANNELS} channels in use.</PhobosRadio_RelayUse>
   <PhobosRadio_RelayUseFull>Passing on {CALLS} calls: all {CHANNELS} channels in use. Another call has to wait, unless it is orders to a vehicle.</PhobosRadio_RelayUseFull>

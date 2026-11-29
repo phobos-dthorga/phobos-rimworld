@@ -732,6 +732,20 @@ public class RadioRulesDef : Def
     /// </summary>
     public float orbitObjectSquareMetres = 1000f;
 
+    // Radio between the ground and orbit (Radio 0.100.0; docs/development/radio-orbit-and-satellites.md, step 1).
+
+    /// <summary>
+    /// How high above a ground station's horizon something in orbit must stand for a radio link, in degrees [authored]: 5, a common
+    /// amateur satellite station's working mask, where trees, buildings and ground noise end the pass.
+    /// </summary>
+    public float orbitMinElevationDegrees = 5f;
+    /// <summary>
+    /// The lowest frequency that passes through the ionosphere between the ground and orbit, in MHz [approximation]: below the F2 layer's
+    /// critical frequency (about 3 to 12 MHz by day and season) a signal bounces back; 12 MHz takes a busy daytime sky, so 20 m and up
+    /// pass and 40 m and down never do. A fixed figure, not the hour's sky.
+    /// </summary>
+    public float orbitIonosphereMHz = 12f;
+
     public Physics.MarginBands MarginBands => new(marginalDb, workableDb, cleanDb);
 
     private static RadioRulesDef? current;

@@ -32,4 +32,21 @@ public class OrbitRuleTests
         Assert.False(OrbitRule.Sees(tenDegrees, Earth, Low, 1_000_000));           // above the horizon, too far for the sum
         Assert.False(OrbitRule.Sees(30 * Math.PI / 180, Earth, Low, 9_000_000));   // below the horizon, however strong
     }
+
+    [Fact]
+    public void ElevationIsAQuarterTurnOverheadAndNoughtOnTheHorizon()
+    {
+        Assert.Equal(90.0, OrbitRule.ElevationRadians(0, Earth, Low) * 180 / Math.PI, 6);
+        Assert.Equal(0.0, OrbitRule.ElevationRadians(OrbitRule.HorizonAngleRadians(Earth, Low), Earth, Low) * 180 / Math.PI, 6);
+        Assert.True(OrbitRule.ElevationRadians(25 * Math.PI / 180, Earth, Low) < 0);   // past the horizon
+    }
+
+    [Fact]
+    public void ALinkNeedsTheMinimumElevation()
+    {
+        double fiveDegrees = 5 * Math.PI / 180;
+        Assert.True(OrbitRule.Reaches(10 * Math.PI / 180, Earth, Low, fiveDegrees));    // about 14 degrees up
+        Assert.False(OrbitRule.Reaches(18 * Math.PI / 180, Earth, Low, fiveDegrees));   // about 1.9 degrees up: above the horizon, below the mask
+        Assert.False(OrbitRule.Reaches(0, Earth, 0, fiveDegrees));                      // nothing in orbit
+    }
 }

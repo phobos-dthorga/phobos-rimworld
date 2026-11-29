@@ -6,13 +6,98 @@
    "question": "The VHF desk is FM-only, so it cannot take the digital interface (digital rides on SSB). Should it get an all-mode transceiver upgrade?",
    "context": "Asked by card on 30 Nov 2026; the answer was \"You can get SSB with VHF and sometimes, UHF, it's just not all that common\", read by the agent as a yes for an uncommon, dearer upgrade. Change it here if that reading is wrong.",
    "options": [
-    {"id": "uncommon-upgrade", "label": "Yes, as an uncommon, dearer upgrade", "detail": "SSB and CW on 2 m and 70 cm (like an IC-9700), priced above the other desk upgrades; with it the desk can take the digital interface. Convoys' FM radios still need FM."},
-    {"id": "desk-stays-fm", "label": "No, the desk stays FM", "detail": "Digital on the HF station and the radio terminal only."},
-    {"id": "later-own-record", "label": "Later, in a record of its own", "detail": "VHF weak-signal work (SSB, FT8, moonbounce-style) waits for its own design."}
+    {
+     "id": "uncommon-upgrade",
+     "label": "Yes, as an uncommon, dearer upgrade",
+     "detail": "SSB and CW on 2 m and 70 cm (like an IC-9700), priced above the other desk upgrades; with it the desk can take the digital interface. Convoys' FM radios still need FM."
+    },
+    {
+     "id": "desk-stays-fm",
+     "label": "No, the desk stays FM",
+     "detail": "Digital on the HF station and the radio terminal only."
+    },
+    {
+     "id": "later-own-record",
+     "label": "Later, in a record of its own",
+     "detail": "VHF weak-signal work (SSB, FT8, moonbounce-style) waits for its own design."
+    }
    ],
    "lean": "uncommon-upgrade",
    "why": "The owner's answer says SSB on VHF is real but less common; an upgrade, not standard kit, matches that.",
    "from": "docs/development/radio-hf-upgrades.md",
+   "asked": "2026-11-30"
+  },
+  {
+   "id": "satellite-lap-time",
+   "question": "How long should a satellite take to go round the planet once?",
+   "context": "A real low orbit takes about 90 minutes, so a pass lasts about 10 minutes: under 20 seconds of play at normal speed. The build uses 6 in-game hours a lap (passes of about 40 in-game minutes), as IRBM's satellites take about 5.",
+   "options": [
+    {
+     "id": "six-hours",
+     "label": "6 in-game hours (as built)",
+     "detail": "Passes long enough to use; a few a day over each place."
+    },
+    {
+     "id": "real-90-minutes",
+     "label": "Real time: 90 in-game minutes",
+     "detail": "Short, frequent passes; hard to catch without automation."
+    },
+    {
+     "id": "setting",
+     "label": "A setting, 6 hours by default",
+     "detail": "Players who want realism can shorten it."
+    }
+   ],
+   "lean": "setting",
+   "why": "Realism balanced with play: harsh modes as settings, a playable default.",
+   "from": "docs/development/radio-orbit-and-satellites.md",
+   "asked": "2026-11-30"
+  },
+  {
+   "id": "satellite-targets",
+   "question": "Should IRBM's interceptors (and later our own) be able to shoot down our satellites?",
+   "context": "IRBM lets the player shoot satellites on the world map. Ours are not exposed to it yet; IRBM is 1.6-only and quiet since June 2026.",
+   "options": [
+    {
+     "id": "not-yet",
+     "label": "Not yet",
+     "detail": "Ours stay safe until a design for anti-satellite play."
+    },
+    {
+     "id": "irbm-tie-in",
+     "label": "Yes, through an IRBM tie-in",
+     "detail": "Enemy factions' interceptors could take them too; a risk, so with its own setting."
+    },
+    {
+     "id": "our-own-asat",
+     "label": "With our own ground-to-orbit missile (RD34)",
+     "detail": "Ties into the radar record's enemy gravship strikes."
+    }
+   ],
+   "lean": "not-yet",
+   "why": "Nothing is lost to a feature the player cannot answer yet; RD34 is the natural place.",
+   "from": "docs/development/radio-orbit-and-satellites.md",
+   "asked": "2026-11-30"
+  },
+  {
+   "id": "satellite-doppler",
+   "question": "Should Doppler shift during a pass matter?",
+   "context": "A satellite's signal shifts about 3.4 kHz on 2 m and 10 kHz on 70 cm as it passes; real operators retune or let the radio track it.",
+   "options": [
+    {
+     "id": "later-upgrade",
+     "label": "Later, as a tracking upgrade",
+     "detail": "Without it a pass is a few dB worse near its edges; with it, clean."
+    },
+    {
+     "id": "never",
+     "label": "No, keep it out",
+     "detail": "Passes work the same from start to end."
+    }
+   ],
+   "lean": "later-upgrade",
+   "why": "It gives the radio desk a real upgrade with a felt effect, at no running cost.",
+   "from": "docs/development/radio-orbit-and-satellites.md",
    "asked": "2026-11-30"
   }
  ]

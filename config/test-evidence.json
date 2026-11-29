@@ -3,6 +3,10 @@
   "doc": "docs/development/in-game-test-pass.md",
   "game": "rimworld",
   "rows": {
+    "885": {"parts": {
+      "VHF or UHF": [{"key": "radio.space-path", "variant": "vhf-up"}],
+      "HF from 20 m up": [{"key": "radio.space-path", "variant": "hf"}]
+    }},
     "884": {"parts": {
       "Plain": [{"key": "radio.world-sheet-look", "variant": "Plain"}],
       "Operator": [{"key": "radio.world-sheet-look", "variant": "Operator"}],

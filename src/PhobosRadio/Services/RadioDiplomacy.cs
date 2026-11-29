@@ -237,7 +237,7 @@ public static class RadioDiplomacy
         foreach (Settlement settlement in Find.WorldObjects.Settlements)
         {
             if (settlement.Faction is not { } faction || heard.Contains(faction) || !faction.HostileTo(Faction.OfPlayer)) continue;
-            if (WorldPlaces.TilesApart(map.Tile, settlement.Tile) > rules.factionSearchTiles) continue;
+            if (SpacePath.GroundTilesApart(map.Tile, settlement.Tile, rules) > rules.factionSearchTiles) continue;
             if (FactionDoctors.EndOf(settlement) is not { } ear) continue;
             foreach (RelayNode station in stations)
             {

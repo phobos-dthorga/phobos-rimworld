@@ -194,6 +194,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [QSL cards in play](radio-qsl-in-play.md) (28 Nov 2026): cards as books, the bureau, the wall, awards, rare stations. Designed.
 - [HF: the radio's Phase 2](radio-hf.md) (27 Nov 2026): skywave, NVIS, band conditions and kit. Slice 1 built (0.62.0); skywave next.
 - [HF station upgrades, new antennas and three more bands](radio-hf-upgrades.md) (30 Nov 2026): the owner's 12 cards; slice A built (0.86.0), B to G designed.
+- [Radio to orbit and satellites](radio-orbit-and-satellites.md) (30 Nov 2026): ground-orbit links (0.100.0), satellites, crosslinks.
 - [HF in vehicles](radio-vehicle-hf.md) (30 Nov 2026): the owner's 4 cards; sets, antennas and bays built (Radio 0.90.0), slice 2 designed.
 - [Radio stations](radio-stations.md) (24 Nov 2026): the radio desk, a radio terminal and amplifier, and upgrades. Partly built.
 - [Radio ties with other mods' things](radio-ties-with-other-mods.md) (27 Nov 2026): radio-like things in the game and mod list, RT1 to RT18. Research.

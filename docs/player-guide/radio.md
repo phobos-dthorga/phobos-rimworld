@@ -648,6 +648,18 @@ way in.** Research **surface-to-air missiles** (after radar). A battery is three
 - Your own things in orbit, places you have a map on and quest sites always show.
 - **On a colony already under way, the first setting hides everything not yet found.** Not yet tested in game.
 
+## Radio to and from orbit (from 0.100.0, needs Odyssey)
+
+A home in orbit (an orbital platform) and a station on the ground talk **straight up through open space**: no hills and no horizon
+in the way, only distance. The home in orbit must stand **at least 5° above the horizon** where you are, which is roughly the region
+beneath it; further out it is too low in the sky.
+
+- **VHF and UHF work** (hand-helds, the desk, convoys' radios), as real astronauts talk to schools on 2 m.
+- **HF works only on 20 m and up** (14 MHz and higher). Lower bands bounce off the sky's charged layers and never reach orbit.
+- A home in orbit can call factions on the ground beneath it, and convoys below it can reach it.
+- Far HF stations (the rare stations, the logbook's distant contacts) are still heard only from homes on the ground.
+- Not yet tested in game.
+
 ## The logbook and QSL cards
 
 **Select a radio station or terminal and open its Log tab.** It lists your colonists' radio friends, the settlements in reach, and the

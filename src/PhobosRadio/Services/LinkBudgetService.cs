@@ -135,7 +135,8 @@ public static class LinkBudgetService
     /// (<see cref="HfService"/>; no horizon and no hills, a smooth Earth). Without the tiles an HF band is left out.
     /// </summary>
     static LinkEvaluation? EvaluateWorld(RadioEndpoint a, RadioEndpoint b, double distanceMetres, RadioRulesDef rules, double siteAMetres,
-        double siteBMetres, ModeDef? mode, double terrainFigure, RimWorld.Planet.PlanetTile? tileA, RimWorld.Planet.PlanetTile? tileB)
+        double siteBMetres, ModeDef? mode, double terrainFigure, RimWorld.Planet.PlanetTile? tileA, RimWorld.Planet.PlanetTile? tileB,
+        bool space = false)
     {
         // Radio 0.22.0: each end's height above the plain is its aerial and its tile's ground (hilltops), for the horizon and plane earth.
         var heightA = a.AntennaHeightMetres + siteAMetres;
@@ -151,7 +152,14 @@ public static class LinkBudgetService
         {
             if (!b.Bands.Contains(band)) continue;
             double pathLoss, obstruction, floorA = floorAtA, floorB = floorAtB, metres = distanceMetres;
-            if (band.path == BandPath.Hf)
+            if (space)
+            {
+                // Radio 0.100.0: ground to orbit is free space, with no ground wave, hills or horizon; HF only from the ionosphere's limit up.
+                if (!SpacePath.Crosses(band, rules)) continue;
+                pathLoss = PathLossDb(distanceMetres, band);
+                obstruction = 0;
+            }
+            else if (band.path == BandPath.Hf)
             {
                 if (tileA is not { } ta || tileB is not { } tb) continue;
                 metres = distanceMetres / rules.metresPerWorldTile * rules.hfMetresPerWorldTile;
@@ -217,8 +225,17 @@ public static class LinkBudgetService
         RimWorld.Planet.PlanetTile tileB, double siteBMetres, RadioRulesDef rules, out WorldTerrain.Blocking blocking, ModeDef? mode = null)
     {
         blocking = WorldTerrain.Blocking.None;
-        // Radio 0.97.1: no link between layers of the world (an orbital home and the surface); the game cannot measure across them.
-        if (!WorldPlaces.SameLayer(tileA, tileB)) return null;
+        // Radio 0.100.0 (docs/development/radio-orbit-and-satellites.md): between the ground and orbit, the straight line through free
+        // space while the one in orbit stands high enough; across any other pair of layers, no link (Radio 0.97.1).
+        if (!WorldPlaces.SameLayer(tileA, tileB))
+        {
+            if (SpacePath.SlantMetres(tileA, tileB, rules) is not { } slant) return null;
+            LinkEvaluation? up = EvaluateWorld(a, b, slant, rules, siteAMetres, siteBMetres, mode, double.NegativeInfinity, tileA, tileB, space: true);
+            if (up != null && Seen.Wants("radio.space-path", a.Thing, up.Band.path == BandPath.Hf ? "hf" : "vhf-up"))
+                Seen.Note("radio.space-path", a.Thing, up.Band.label + ", " + (slant / 1000.0).ToString("0") + " km slant, margin "
+                    + up.MarginDb.ToString("0.0") + " dB", up.Band.path == BandPath.Hf ? "hf" : "vhf-up");
+            return up;
+        }
         double metres = Find.WorldGrid.ApproxDistanceInTiles(tileA, tileB) * rules.metresPerWorldTile;
         blocking = WorldTerrain.Between(tileA, tileB, a.AntennaHeightMetres + siteAMetres, b.AntennaHeightMetres + siteBMetres, metres, rules);
         return EvaluateWorld(a, b, metres, rules, siteAMetres, siteBMetres, mode, blocking.Figure, tileA, tileB);

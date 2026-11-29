@@ -23,6 +23,23 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.100.0] - 2026-11-30 - Draft
+
+Radio between the ground and orbit
+
+### Added
+
+- **Radio reaches between the ground and orbit**: a home in orbit and a station on the ground talk straight up through open space,
+  with no hills or horizon in the way, while the one in orbit stands at least 5 degrees above the horizon. VHF and UHF cross; HF
+  only on 20 m and up, since lower bands bounce off the sky's charged layers. A home in orbit can call factions beneath it, and
+  convoys below can reach it. This replaces 0.97.1's stop-gap, under which nothing crossed. Design:
+  docs/development/radio-orbit-and-satellites.md (step 1). Not yet tested in game.
+
+### Changed
+
+- **0.97.1 said a home in orbit is above the sky HF uses; that was a simplification**: HF above the ionosphere's limit passes through,
+  so 20 m and up now reach orbit. Rare HF stations are still heard only from homes on the ground, since they come by the sky.
+
 ## [0.99.0] - 2026-11-30 - Draft
 
 The world map's link sheet, the same look

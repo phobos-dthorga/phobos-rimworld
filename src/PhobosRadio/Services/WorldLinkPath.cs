@@ -44,9 +44,10 @@ public sealed class WorldLinkPath
         HeightAMetres = a.End.AntennaHeightMetres + a.SiteMetres;
         HeightBMetres = b.End.AntennaHeightMetres + b.SiteMetres;
         HorizonMetres = Propagation.RadioHorizonMetres(HeightAMetres, HeightBMetres);
-        Metres = WorldPlaces.TilesApart(a.Tile, b.Tile) * rules.metresPerWorldTile;
+        // Radio 0.100.0: the slant between the ground and orbit, or infinity across layers with no link.
+        Metres = SpacePath.Metres(a.Tile, b.Tile, rules);
         Link = LinkBudgetService.EvaluateWorld(a.End, a.Tile, a.SiteMetres, b.End, b.Tile, b.SiteMetres, rules, out Blocking, mode);
-        // Radio 0.97.1: two ends on different layers of the world have no link and no ground between them.
+        // Radio 0.97.1: two ends on different layers of the world have no ground between them (a link to orbit is free space).
         if (!WorldPlaces.SameLayer(a.Tile, b.Tile) || !WorldTerrain.Profile(a.Tile, b.Tile, Ground)) return;
         if (!rules.terrainBlocksBetweenTiles) return;
         TerrainRule.Edge edge = TerrainRule.Worst(Ground, Metres, HeightAMetres, HeightBMetres);

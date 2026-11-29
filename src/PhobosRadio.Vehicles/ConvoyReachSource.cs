@@ -137,15 +137,20 @@ public sealed class ConvoyReachSource : IConvoyReachSource
     {
         // Radio 0.90.0 (docs/development/radio-vehicle-hf.md): with no VHF radio and no hand-held, a vehicle's HF set is the convoy's radio.
         if (ConvoyEnd(convoy, mastMetres) is not { } start) return VehicleHf.ReachHome(convoy, sayWhy: true);
-        // Radio 0.97.1: only homes on the convoy's own layer of the world; one in orbit is out of a ground radio's reach.
-        List<RelayNode> homes = HomeEnds().Where(home => WorldPlaces.SameLayer(convoy.Tile, home.Tile)).ToList();
-        if (homes.Count == 0) return new ConvoyReach(false, 0, 0, double.NegativeInfinity, "PhobosRadioReach_NoStation".Translate().Resolve());
+        // Radio 0.100.0: every home is sought, one in orbit too (straight up through free space); the reasons below speak of homes on the
+        // convoy's own layer, as Radio 0.97.1 kept them.
+        List<RelayNode> allHomes = HomeEnds();
+        if (allHomes.Count == 0) return new ConvoyReach(false, 0, 0, double.NegativeInfinity, "PhobosRadioReach_NoStation".Translate().Resolve());
+        List<RelayNode> homes = allHomes.Where(home => WorldPlaces.SameLayer(convoy.Tile, home.Tile)).ToList();
         var rules = RadioRulesDef.Current;
-        if (RelayNodes.BestChain(start, homes, RelayNodes.All().ToList()) is { } found)
+        if (RelayNodes.BestChain(start, allHomes, RelayNodes.All().ToList()) is { } found)
         {
             RelayNode home = found.nodes[found.chain.Path[found.chain.Path.Count - 1]];
-            double metres = Find.WorldGrid.ApproxDistanceInTiles(convoy.Tile, home.Tile) * rules.metresPerWorldTile;
-            double horizon = Propagation.RadioHorizonMetres(start.End.AntennaHeightMetres + start.SiteMetres, home.End.AntennaHeightMetres + home.SiteMetres);
+            double metres = SpacePath.Metres(convoy.Tile, home.Tile, rules);
+            // A home in orbit has no horizon between: the slant is all there is.
+            double horizon = WorldPlaces.SameLayer(convoy.Tile, home.Tile)
+                ? Propagation.RadioHorizonMetres(start.End.AntennaHeightMetres + start.SiteMetres, home.End.AntennaHeightMetres + home.SiteMetres)
+                : metres;
             string line = found.chain.Relays == 0
                 ? "PhobosRadioReach_InTouch".Translate(home.Label.Named("HOME"), (metres / 1000.0).ToString("0").Named("KM"),
                     (horizon / 1000.0).ToString("0").Named("HORIZON"), found.chain.WorstMarginDb.ToString("0").Named("MARGIN")).Resolve()
@@ -182,6 +187,9 @@ public sealed class ConvoyReachSource : IConvoyReachSource
         if (ByMorse(convoy, start, rules) is { } morse) return morse;
         // Radio 0.89.0: then weak-signal digital, a modem at each end (docs/development/radio-hf-upgrades.md): in touch, but no speech or advice.
         if (ByDigital(convoy, rules) is { } digital) return digital;
+        // Radio 0.100.0: every home is in orbit, and none stands high enough in this convoy's sky.
+        if (homes.Count == 0)
+            return new ConvoyReach(false, 0, 0, double.NegativeInfinity, "PhobosRadioReach_OrbitTooLow".Translate(allHomes[0].Label.Named("HOME")).Resolve());
         // Out of reach: said against the nearest home, directly.
         RelayNode nearest = homes.OrderBy(h => WorldPlaces.TilesApart(convoy.Tile, h.Tile)).First();
         // Radio 0.48.0: the hop straight to it, for the link sheet to say why.
