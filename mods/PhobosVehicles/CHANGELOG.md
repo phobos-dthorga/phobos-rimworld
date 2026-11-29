@@ -13,6 +13,15 @@ tested in game unless an entry says the owner tested it.
   the guide's. The Workshop draft's tested line and trailers are brought into step. Nothing in play changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.135.3] - 2026-11-29 - Draft
+
+Crew fire suppression shows its own icon
+
+### Fixed
+
+- **Crew fire suppression showed the suppressant bottle** on the tanker, drill rig, Busbar, survey truck and tipper, the same picture as
+  engine fire suppression beside it. It shows D'thorga Framework 0.385.2's own icon now: a seat under a mist nozzle. Not yet seen in game.
+
 ## [0.135.2] - 2026-11-28 - Draft
 
 Engine fire suppression and the electric pump show their own icons

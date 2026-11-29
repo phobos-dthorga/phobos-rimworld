@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings/SuppressionCrew.png",
+  "source": "assets/vehicle-systems/generated/n18p-suppression-crew/n18p-suppression-crew-2.png",
+  "source_sha256": "880f98f665ab4204b5a6114fd670e8cc5fdae7cfbf21597dc1f099789f94d8e6",
+  "target_sha256": "f069ea2c02899d05ed535a36c2d332466634aaaed969196f9a8125930e04bfa2",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "880f98f665ab4204b5a6114fd670e8cc5fdae7cfbf21597dc1f099789f94d8e6",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-11-29T17:39:31",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

@@ -341,9 +341,9 @@
          light mount every aircraft has, and fitted from the factory (the aircraft loadout's factoryFittings), so a hit that ruins the mount puts
          them out until they are fitted again. It grants LandingLights, which makes the aircraft loadout's "landingLights" load available: its
          beam lights the ground ahead at night while the engines run, and with it burning a night landing is no longer made blind
-         (RoughLandings). The icon borrows the headlights' until its own is drawn (the local night run). Materials, work and skill authored. -->
+         (RoughLandings). Its own icon since Framework 0.385.2 (bought; it borrowed the headlights' before). Materials, work and skill authored. -->
     <defName>PhobosFitting_LandingLights</defName>
-    <iconPath>Phobos/VehicleSystems/Headlights</iconPath>
+    <iconPath>Phobos/VehicleSystems/Fittings/LandingLights</iconPath>
     <label>landing lights</label>
     <description>A pair of sealed-beam lamps under the nose or in the wing roots. At night, while the engines run, they light the ground ahead, so the crew can see where they set down.</description>
     <roles><li>LandingLightMount</li></roles>

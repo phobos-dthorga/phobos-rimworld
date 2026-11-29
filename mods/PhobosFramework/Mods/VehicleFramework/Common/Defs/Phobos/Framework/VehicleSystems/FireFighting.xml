@@ -272,7 +272,7 @@
     <defName>PhobosFitting_SuppressionCrew</defName>
     <label>crew fire suppression</label>
     <description>An automatic fire suppression system for the crew compartment: it puts out a fire there by itself, once, and is spent until a mechanic recharges it with a suppressant bottle.</description>
-    <iconPath>Phobos/VehicleSystems/Things/SuppressantBottle</iconPath>
+    <iconPath>Phobos/VehicleSystems/Fittings/SuppressionCrew</iconPath>
     <roles><li>SuppressionCrewMount</li></roles>
     <materials><PhobosVehicleSystems_SuppressantBottle>1</PhobosVehicleSystems_SuppressantBottle><Steel>15</Steel><ComponentIndustrial>2</ComponentIndustrial></materials>
     <kilograms>25</kilograms>

@@ -22,6 +22,16 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.385.2] - 2026-11-29 - Draft
+
+The landing lights and crew fire suppression icons
+
+### Fixed
+
+- **Landing lights and crew fire suppression had borrowed another's picture**: the landing lights showed the headlights', and crew
+  fire suppression showed the suppressant bottle, the same as the engine's system and the refill. Each has its own now, bought after
+  night 18's local tries were answered "paid solution" and picked by the owner on the Picks page. Not yet seen in game.
+
 ## [0.385.1] - 2026-11-28 - Draft
 
 Five icons drawn for what borrowed another's
