@@ -1,0 +1,52 @@
+[
+  {
+    "name": "g3-tent-bed-south",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [1, 2],
+    "references": [
+      {
+        "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Cabins/CabinLitter_south.png",
+        "role": "our approved bed in a vehicle cabin, seen from directly above (the casualty litter): match its outline weight, shading, palette and finish only; do not copy its shape"
+      },
+      {
+        "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Camp/CamperBed_north.png",
+        "role": "our approved camp bed seen from directly above (the camper bed): match its finish only; do not copy its shape"
+      }
+    ],
+    "art_plan": {
+      "building": "PhobosCabinBed and PhobosCabinBedRoomy, the beds inside a deck tent (Cabins.xml), 1 x 2 drawn at 2 x 2; the master is the south facing (pillow at the top), north and east turned by script",
+      "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Cabins/TentBed_south.png",
+      "size": "drawn at 2 x 2 for a 1 x 2 bed, as the litter; requested at 1024 x 1024, exported at 256",
+      "why": "both tent beds borrow the swag's picture; the docs audit's G3, paid as an in-world piece (the owner, 29 Nov 2026: \"Let's get G3 out of the way\")"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down onto the object from above. Rectangular edges run horizontally and vertically on the canvas. Show no vertical outside faces.\n\nCreate an ORIGINAL game furniture sprite for a bed inside a canvas deck tent pitched on a truck. Images 1 and 2 are our approved beds from the same family, seen from directly above: match their outline weight, shading, palette and finish only. Do NOT copy their shapes.\n\nSquare canvas. The bed is one unit wide and two units long: a tall narrow shape filling about 45 percent of the canvas width and 90 percent of its height, centred, on a plain pure white background.\n\nA thick camping mattress lying on a dark rubber deck mat, seen from directly above: a soft pale grey-green mattress with rounded corners and quilted lines across it, a plump cream pillow at the TOP end, a rust-orange sleeping bag folded back over the lower half, and a small round battery lantern with a warm yellow glow lying on the mat beside the pillow at the top left.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted canvas, olive and rust colours, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo text, letters, numbers, logos, people, animals, vehicles or loose goods. No ground beyond the mat, no shadow outside it, no perspective, no tilt."
+  },
+  {
+    "name": "g3-analyser-bench",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [1, 2],
+    "references": [
+      {
+        "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/Vehicles/Parts/FlightComputer.png",
+        "role": "our approved item from the same game (the flight computer): match its camera, outline weight, shading, palette and finish only; do not copy its shape"
+      },
+      {
+        "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/Vehicles/Parts/ElectricalKit.png",
+        "role": "our approved item from the same game (the electrical kit): match its outline weight and finish only; do not copy its shape"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosVehicles_AnalyserBench (SeabedCrawler/Items.xml): the compact analyser, sample freezer and clean bench the Fathom's laboratory refit is built from, an item lying in stockpiles",
+      "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/SeabedCrawler/AnalyserBench.png",
+      "size": "drawn at the game's 64 px item size; requested at 16 times that, exported at 128",
+      "why": "it borrows the laboratory upgrade's picture; the docs audit's G3, paid as an item lying in stockpiles (the owner, 29 Nov 2026: \"Let's get G3 out of the way\"). A picture only: submarine work stays on the back burner"
+    },
+    "prompt": "GAME ITEM ICON. Camera above the object looking down at about sixty degrees, the way the game RimWorld draws loose items on the floor. One single object, centred, with its long axis level.\n\nCreate an ORIGINAL game item sprite for a compact laboratory bench made to fit inside a small submarine. Images 1 and 2 are our approved items from the same game: match their outline weight, shading, palette and finish only. Do NOT copy their shapes.\n\nDraw ONLY the bench, alone on a plain pure white background, filling about 75 percent of the canvas. Square canvas.\n\nA short steel skid carrying three big shapes side by side: a white analyser cabinet with a small dark glass window and two little sample ports, a squat sample freezer with a frost-blue lid, and a small clear perspex hood over a pale work tray.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, pale panels, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when shrunk to 64 pixels: three big shapes, few small ones.\n\nNo people, hands, animals, vehicles, text, letters, numbers, logos, dials, dust, floor, ground or cast shadow."
+  }
+]

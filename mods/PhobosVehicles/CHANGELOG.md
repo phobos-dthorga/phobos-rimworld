@@ -13,6 +13,16 @@ tested in game unless an entry says the owner tested it.
   the guide's. The Workshop draft's tested line and trailers are brought into step. Nothing in play changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.135.4] - 2026-11-29 - Draft
+
+The analyser bench has its own picture
+
+### Fixed
+
+- **The analyser bench showed the Fathom's laboratory upgrade icon**: it shows a picture of its own now, an analyser cabinet, a sample
+  freezer and a clean hood on one skid. Bought after the docs audit (G3) and picked by the owner on 29 Nov 2026. Nothing else about the
+  bench changes. Not yet seen in game.
+
 ## [0.135.3] - 2026-11-29 - Draft
 
 Crew fire suppression shows its own icon

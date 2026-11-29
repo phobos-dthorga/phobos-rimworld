@@ -142,16 +142,17 @@
 
   <ThingDef ParentName="PhobosCabinFixtureBase" Name="PhobosCabinBedBase">
     <!-- Framework 0.217.0: a bed in a deck tent (the layout's B over b). An ordinary bed, as restful and comfortable as a swag (rest 1.0,
-         comfort 0.75, authored), with a small lamp. Part of the tent: never built, moved or sold. Our swag's picture: it is a swag's mattress. -->
+         comfort 0.75, authored), with a small lamp. Part of the tent: never built, moved or sold. Its own picture since Framework 0.386.2,
+         drawn at 2 x 2 as the litter (bought, the docs audit's G3; before, the swag's). -->
     <defName>PhobosCabinBed</defName>
     <label>tent bed</label>
     <description>A mattress on the deck inside a deck tent, with a lamp hung above it.</description>
     <thingClass>Building_Bed</thingClass>
     <graphicData>
-      <texPath>Phobos/VehicleSystems/Camp/Swag</texPath>
+      <texPath>Phobos/VehicleSystems/Cabins/TentBed</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
-      <shaderType>CutoutComplex</shaderType>
-      <drawSize>(1,2)</drawSize>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(2,2)</drawSize>
     </graphicData>
     <size>(1,2)</size>
     <altitudeLayer>Building</altitudeLayer>

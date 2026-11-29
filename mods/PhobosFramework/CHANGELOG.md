@@ -22,6 +22,16 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.386.2] - 2026-11-29 - Draft
+
+The tent beds have their own picture
+
+### Fixed
+
+- **The beds inside a deck tent showed the swag's picture**: both tent beds, the plain and the roomy, show a camp bed of their own now,
+  a mattress on a low frame with a pillow, a rust-orange sleeping bag folded back and a lantern by the pillow, drawn at 2 x 2 as the
+  cabin's litter is. Bought after the docs audit (G3) and picked by the owner on 29 Nov 2026. Not yet seen in game.
+
 ## [0.386.1] - 2026-11-29 - Draft
 
 The canvas wall is drawn as canvas

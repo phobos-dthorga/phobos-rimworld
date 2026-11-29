@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/SeabedCrawler/AnalyserBench.png",
+  "source": "assets/vehicle-systems/generated/g3-analyser-bench/g3-analyser-bench-1.png",
+  "source_sha256": "446c9e29931ef6b715ba5a7b9c2b021c622303849cd77ec3d66d37e32c325525",
+  "target_sha256": "81c24270764f8e4dc763ec99220f6089243d2250cbf0c95884db2101212138b5",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "446c9e29931ef6b715ba5a7b9c2b021c622303849cd77ec3d66d37e32c325525",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-11-29T22:53:34",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

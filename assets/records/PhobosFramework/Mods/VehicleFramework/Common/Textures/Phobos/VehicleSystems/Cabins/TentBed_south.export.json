@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Cabins/TentBed_south.png",
+  "source": "assets/vehicle-systems/generated/g3-tent-bed-south/g3-tent-bed-south-1.png",
+  "source_sha256": "4a1a939729be7243614a8643ee68426a4a469994fcd2c1f69ba243a90b52c1a7",
+  "target_sha256": "b27f770515a3e563418f6c2077fa224e674963da7eea9af913ffb68d01387c59",
+  "size": [
+    256,
+    256
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "4a1a939729be7243614a8643ee68426a4a469994fcd2c1f69ba243a90b52c1a7",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-11-29T22:53:32",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}
