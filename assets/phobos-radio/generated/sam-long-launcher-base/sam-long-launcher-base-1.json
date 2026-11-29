@@ -1,0 +1,51 @@
+{
+  "file": "sam-long-launcher-base-1.png",
+  "sha256": "641a79d1e677641d5c1dec20837fd85069765bc2a50174f7bb2e551deee043e0",
+  "date": "2026-11-30T02:55:24",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite for the base of a large single-rail anti-aircraft missile launcher in a hard-scrabble frontier colony: a heavy round steel turntable platform set on a cross-shaped steel foundation frame with four broad feet. Image 1 is our approved smaller unit from the same game: match its outline weight, shading, palette and finish. Draw a different, larger unit.\n\nDraw the base WITHOUT its launch rail and without a missile: those are drawn separately and turn over it. Show a round turntable plate in the EXACT centre of the canvas: a flat disc of DARK GREY STEEL with a ring of bolts, left clear of equipment. It must be dark grey, never white.\n\nSquare canvas, plain pure white background. The base fills the canvas with a small even margin. Seen from above: the cross-shaped olive-grey foundation with four broad foot pads at the corners; a wide circular track ring on it; the dark turntable plate at the centre, about 45 percent of the canvas wide; a blast deflector plate at the bottom edge; a small control box and a cable trench at one side.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys and olive steel with at most one faded safety-orange accent, rounded corners, a few small clean details, no texture noise, no rust, no dents. Not a photograph, not a 3D render, not pixel art.\n\nNo missiles, rails, wheels, people, animals, text, letters, numbers, logos, dials or lamps. No floor, ground, grass, shadow outside the base, perspective or tilt.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/air-defence-family-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1415,
+    "input_tokens_details": {
+      "image_tokens": 1024,
+      "text_tokens": 391
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 3171
+  },
+  "cost_usd": 0.0628,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 35.4,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/LauncherShortRange.png",
+      "sha256": "f83ac03a07b45432205f094aefd7225f9f4109289d2de0f8ceb5604163c391b8",
+      "role": "our approved short-range launcher base, the owner's pick: match its outline weight, shading, olive palette and finish; draw a different, larger unit"
+    }
+  ]
+}
