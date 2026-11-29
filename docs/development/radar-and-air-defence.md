@@ -8,7 +8,7 @@ the sum; Radio Framework 0.79.0, D'thorga Framework 0.386.0, test rows 829 to 83
 picked pictures (paid art, about US$1.13 in all, 29 Nov 2026). One rule was built before them,
 as a fix to code already built: RD7's one hold per raid (Framework 0.383.0, test row 796). **Slice 4, part 1 is built** (RD10 and RD11: three missile batteries; Radio Framework 0.85.0,
 D'thorga Framework 0.388.0, test rows 845 to 849, not yet tested in game, **buildable from Radio Framework 0.91.0**, with the owner's picked pictures (paid art, about US$1.66 in all, 30 Nov 2026);
-[as built](#slice-4-as-built-30-nov-2026)). The rest of slice 4 and slices 5 to 11 are proposals, each on the
+[as built](#slice-4-as-built-30-nov-2026)). **Parts 2 and 3 are built** (RD13 radar-aimed guns, RD33 orbital surveillance; Radio Framework 0.96.0, test rows 881 and 882, not yet tested in game). Of slice 4 only RD34 (enemy gravships) remains; it and slices 5 to 11 are proposals, each on the
 owner's word ([order of slices](#an-order-of-slices-agents-default)).
 
 **A research record.** The owner, 28 November 2026, asked "what would things like RADAR, ECM, etc. add to the game outside of that than
@@ -568,9 +568,31 @@ and the medium one reaches both: the reason the three were built, and none of it
 (a few), and only then reads the radar picture over the map (itself worked out at most every 30 ticks). A missile is one thing for a
 few seconds. The world-map firing rides the held raids' own 250-tick look. **Not yet measured in play** (perf.py, asking first).
 
-**Not built in part 1, said plainly:** radar-aimed guns (RD13); enemy gravships (RD34); orbital surveillance (RD33); other mods'
+**Not built in part 1, said plainly:** enemy gravships (RD34); other mods'
 countermeasures lowering a missile's chance; jammers escorting a raid on the world map; nothing else: the batteries' pictures shipped on 30 Nov 2026 (a pilot of four, then eleven; the owner's picks; the
 service refused the second try of each missile, so those three had one try each), and the folder loads from Radio 0.91.0.
+
+### Parts 2 and 3: radar-aimed guns and orbital surveillance (Radio Framework 0.96.0)
+
+| What | How it is built | Where |
+| --- | --- | --- |
+| Radar-aimed guns (RD13) | `RadarGuns.Laying(gun, target)`: a colony turret, a target that is an aircraft in the air (`AirTargets.IsHostileInAir`) or a falling thing, and a working fire-control radar within its link range whose burn-through reaches the target. A postfix on the game's `ShotReport.HitReportFor` multiplies the weapon's factor by 1.5 [authored] | `src/PhobosRadio/Services/RadarGuns.cs` |
+| The same under Combat Extended | A postfix on `Verb_LaunchProjectileCE.ShiftVecReportFor`: aiming accuracy at least 0.9, no lighting or weather shift [authored] | `src/PhobosRadio.CombatExtended/RadarGunsCombatExtended.cs` |
+| Seeing into orbit (RD33) | Game-free `OrbitRule`: the straight-line distance by the law of cosines on the planet's radius, the orbit's height and the angle between radar and object at the planet's centre; above the horizon while the angle is under acos(R / (R + h)); seen when within the radar sum's range for the object's size. 3 tests | `src/PhobosRadio/Physics/OrbitRule.cs` |
+| Discovery | `GameComponent_PhobosOrbitWatch`: a saved set of discovered objects; a look every 250 ticks, only with a setting on, over the orbit's objects for each long-range radar with the upgrade (`spaceSurveillance`). Quest objects, places with a map of the player's and the player's own things are always known | `src/PhobosRadio/Services/OrbitWatch.cs` |
+| Hiding | One postfix, on `WorldObjectSelectionUtility.HiddenBehindTerrainNow`: the game's icons, click and box selection all ask it, and the game draws nothing else for an object in space (`WorldObject.Draw`, read 30 Nov 2026). The plan named three patches; one is enough | The same |
+| The upgrade | A research project and an upgrade for the long-range radar, loaded only with Odyssey | `mods/PhobosRadioFramework/Mods/Odyssey/Defs/SpaceSurveillance.xml` |
+
+**Figures.** The planet's radius is Earth's, 6,371 km. The orbit's height, 400 km, and an orbital object's radar size, 1,000 m², are
+authored. With them the long-range radar (1 MW, 38 dBi, L band) sees about 1,000 km, so about 8 degrees round straight overhead: some
+30 world tiles each way. At 400 km the horizon itself is 19.8 degrees away; the radar sum, not the horizon, is the limit.
+
+**Cost.** Guns: asked once a shot; with no fire-control radar on the map, one list count. Orbit: with both settings off, one flag read
+wherever the game asks whether a world object is hidden; with one on, a look every 250 ticks and two set lookups an object a frame while
+the world map is open. **Not yet measured in play.**
+
+**Said plainly.** Turning the first setting on hides what an existing colony has not yet found. An object another mod draws by its own
+means would still show. Each kind of object having its own radar size is left for later.
 
 ## Questions for the owner
 

@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **96 tie-in folders across eight mods** (recounted 28 Nov 2026: Vehicles 31, Patches 25, Factory Additions 16, Framework 10,
-  Medical 7, Farming 1, Radio Framework 5, Water Tap 1; 114 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **97 tie-in folders across eight mods** (recounted 30 Nov 2026: Vehicles 31, Patches 25, Factory Additions 16, Framework 10,
+  Medical 7, Farming 1, Radio Framework 6, Water Tap 1; 115 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -145,6 +145,7 @@ Hard dependencies: D'thorga Framework and Vanilla Expanded Framework.
 | The Dead Man's Switch II (`Aoba.DeadManSwitch.Core`) | Jam the call (0.46.0): while radio jamming drowns it, a reinforcement uplink or fire support uplink cannot call for help when its base's alarm trips; a postfix on Fortified Features Framework's `CompAlertEffector.CanFire`; its own assembly, `src/PhobosRadio.DeadMansSwitch` ([electronic warfare](electronic-warfare.md), EW18) | `Mods/DeadMansSwitch/Common`, `Mods/DeadMansSwitch/1.7` |
 | InterRim Ballistic Missile (`kazepsi.irbm`) | Radar (0.74.0): our radars see its missiles in flight and warn of one inbound, and IRBM counts a missile our radars see as detected (a postfix on its `RadarUtility.IsMissileDetected` that only adds a detection); its own assembly, `src/PhobosRadio.Irbm` ([radar and air defence](radar-and-air-defence.md)) | `Mods/IRBM/1.7` |
 | Fortified Features Framework (`AOBA.Framework`) | Radar (0.74.0): its missiles and drop-pod tracks on our scope and world map, its radars listed on our console; reading only, joining its network is radar slice 4; its own assembly, `src/PhobosRadio.Fortified` | `Mods/Fortified/1.7` |
+| Odyssey (`Ludeon.RimWorld.Odyssey`) | Space surveillance (0.96.0): a research project and an upgrade for the long-range radar that looks into the orbit Odyssey adds; with either orbital setting on, it finds and shows what is in orbit above it ([radar and air defence](radar-and-air-defence.md), RD33). XML only; the code is in the radio's own assembly and does nothing without the orbit | `Mods/Odyssey` |
 
 ## D'thorga Water Tap
 

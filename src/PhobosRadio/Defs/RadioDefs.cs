@@ -712,6 +712,25 @@ public class RadioRulesDef : Def
     public float samMissileCellsPerTick = 1.2f;
     /// <summary>A missile still flying after this many ticks destroys itself [authored].</summary>
     public int samMissileMaxTicks = 900;
+    /// <summary>
+    /// What a fire-control radar's track multiplies a gun turret's own hit chance by, against an aircraft in the air or a falling thing
+    /// (Radio 0.96.0, RD13) [authored]: half as good again.
+    /// </summary>
+    public float radarGunAccuracyFactor = 1.5f;
+    /// <summary>Under Combat Extended, the least aiming accuracy a radar-laid gun has against the same targets (Radio 0.96.0) [authored].</summary>
+    public float radarGunAimingAccuracy = 0.9f;
+
+    // Orbital surveillance (Radio 0.96.0; RD33). The planet's radius is Earth's mean radius (6,371 km); the rest is authored.
+
+    /// <summary>The planet's radius for looking into orbit, in metres: Earth's mean radius.</summary>
+    public float orbitPlanetRadiusMetres = 6371000f;
+    /// <summary>How high the orbit's objects are taken to circle, in metres [authored]: 400 km, a low orbit.</summary>
+    public float orbitHeightMetres = 400000f;
+    /// <summary>
+    /// An orbital object's radar size, in m² [authored]: a station or a rock, far bigger than an aircraft. With it the long-range radar
+    /// (1 MW, 38 dBi) sees about 1,000 km, so about 8 degrees round straight overhead: some 30 world tiles each way.
+    /// </summary>
+    public float orbitObjectSquareMetres = 1000f;
 
     public Physics.MarginBands MarginBands => new(marginalDb, workableDb, cleanDb);
 

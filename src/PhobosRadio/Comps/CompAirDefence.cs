@@ -191,6 +191,8 @@ public class CompFireControlRadar : ThingComp
             FreeChannels(Find.TickManager.TicksGame).Named("FREE"), channels.Named("CHANNELS"), launchers.Named("LAUNCHERS"), missiles.Named("MISSILES"));
         if (launchers == 0) text += "\n" + "PhobosAirDefence_ControlNoLauncher".Translate(Props.linkCells.ToString("0").Named("CELLS"));
         else if (MapComponent_PhobosRadar.For(parent.Map).WorkingRadarCount == 0) text += "\n" + "PhobosAirDefence_NoSearchRadar".Translate();
+        int guns = RadarGuns.GunsWithin(this);
+        if (guns > 0) text += "\n" + "PhobosAirDefence_ControlGuns".Translate(guns.Named("GUNS"));
         if (holdFire) text += "\n" + "PhobosAirDefence_HoldingFire".Translate();
         if (!double.IsPositiveInfinity(burnThroughMetres))
             text += "\n" + "PhobosAirDefence_Jammed".Translate(AirDefence.Distance(burnThroughMetres).Named("RANGE"));

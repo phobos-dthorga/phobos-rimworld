@@ -23,6 +23,38 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.96.0] - 2026-11-30 - Draft
+
+Radar-aimed guns, and orbital surveillance (radar slice 4, parts 2 and 3)
+
+### Added
+
+- **Radar-aimed guns** (radar slice 4, RD13; the owner's card of 30 November 2026: aircraft and falling pods only). A colony gun
+  turret within reach of a working fire-control radar aims better at a hostile aircraft in the air and at a falling pod; at
+  anything on the ground it aims as before. In the base game its hit chance is half as high again; under Combat Extended its aim
+  is steadier, and darkness and weather no longer spoil it. Any system's fire-control radar serves, and its inspect line counts the
+  turrets it lays. Not yet tested in game: row 881.
+- **Orbital surveillance** (RD33, the owner's words of 30 November 2026; needs Odyssey): a space surveillance upgrade for the
+  long-range radar, behind its own research, and two settings on the Radar page, both off. "Orbital objects are found only by
+  radar" hides asteroids, stations and wrecks in orbit until a radar with the upgrade finds them, a quest or the orbital scanner
+  points to them, or you land there. "Orbital objects show only while a radar covers them" draws a found object only while such a
+  radar sees it. Your own things in orbit, places you have a map on and quest sites always show, and flying anywhere stays allowed.
+  Not yet tested in game: row 882.
+
+### Balance
+
+- The gun bonus (1.5 times; under Combat Extended an aiming accuracy of at least 0.9) is authored. For orbit, the planet's radius
+  is Earth's; the orbit's height (400 km) and an orbital object's radar size (1,000 square metres) are authored, which lets the
+  long-range radar see about 30 world tiles round straight overhead.
+
+### Compatibility and limits
+
+- A radar sees into orbit only more or less overhead; things over the rest of the world need a radar there.
+- Turning "Orbital objects are found only by radar" on takes effect on a colony already under way: everything in orbit not yet
+  found disappears from the world map until found.
+- A world object another mod draws by its own means, not through the game's icons, would still show.
+- These two changes share files and are in one commit.
+
 ## [0.95.0] - 2026-11-30 - Draft
 
 HF in vehicles: the rest (digital and supplies from the road, HF in flight)

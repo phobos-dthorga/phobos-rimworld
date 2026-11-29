@@ -82,6 +82,17 @@ public class RadioSettings : ModSettings
     public bool airDefenceEngagesInbound = true;
 
     /// <summary>
+    /// Whether an object in orbit is hidden on the world map until discovered: by a long-range radar with space surveillance, by a quest,
+    /// or by landing there (Radio 0.96.0; RD33, the owner's words of 30 Nov 2026). It changes a great deal of the game: off by default.
+    /// </summary>
+    public bool orbitFoundOnlyByRadar;
+
+    /// <summary>
+    /// Whether a discovered object in orbit is shown only while a surveillance radar covers it (Radio 0.96.0; RD33). Off by default.
+    /// </summary>
+    public bool orbitShownOnlyWhileCovered;
+
+    /// <summary>
     /// Whether a hostile settlement that hears a trader caravan asked for by radio may ambush it on its way (Radio 0.53.0; the owner's card of
     /// 27 Nov 2026, "Ambush the trader"). A moderate risk (goodwill spent, a trade lost, no colonist at stake): on by default.
     /// </summary>
@@ -183,6 +194,8 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref radarHoldsRaids, "radarHoldsRaids", true);
         Scribe_Values.Look(ref airDefenceFiresAtUnidentified, "airDefenceFiresAtUnidentified");
         Scribe_Values.Look(ref airDefenceEngagesInbound, "airDefenceEngagesInbound", true);
+        Scribe_Values.Look(ref orbitFoundOnlyByRadar, "orbitFoundOnlyByRadar");
+        Scribe_Values.Look(ref orbitShownOnlyWhileCovered, "orbitShownOnlyWhileCovered");
         Scribe_Values.Look(ref listenersAmbushTraders, "listenersAmbushTraders", true);
         Scribe_Values.Look(ref jammingReachesRadios, "jammingReachesRadios", true);
         Scribe_Values.Look(ref ownCallsign, "ownCallsign", "");
@@ -432,6 +445,12 @@ public class RadioMod : SettingsBookMod
             "PhobosRadio_SettingAirDefenceEngagesInboundDesc".Translate());
         list.Check("PhobosRadio_SettingAirDefenceFiresAtUnidentified".Translate(), ref s.airDefenceFiresAtUnidentified,
             Defaults.airDefenceFiresAtUnidentified, "PhobosRadio_SettingAirDefenceFiresAtUnidentifiedDesc".Translate());
+        // Radio 0.96.0: orbital surveillance (RD33). Both off: the owner's word, "because of how much of the game it changes".
+        list.Section("PhobosRadio_SectionOrbit".Translate());
+        list.Check("PhobosRadio_SettingOrbitFoundOnlyByRadar".Translate(), ref s.orbitFoundOnlyByRadar, Defaults.orbitFoundOnlyByRadar,
+            "PhobosRadio_SettingOrbitFoundOnlyByRadarDesc".Translate());
+        list.Check("PhobosRadio_SettingOrbitShownOnlyWhileCovered".Translate(), ref s.orbitShownOnlyWhileCovered,
+            Defaults.orbitShownOnlyWhileCovered, "PhobosRadio_SettingOrbitShownOnlyWhileCoveredDesc".Translate());
     }
 
     static void DrawWorldMap(SettingsList list)

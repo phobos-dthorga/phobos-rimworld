@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Space surveillance (Radio 0.96.0; docs/development/radar-and-air-defence.md, row RD33; the owner's card of 30 Nov 2026: an upgrade on
+    the long-range radar, no new building). Loaded only with Odyssey, which has the orbit. With either orbital setting on, a long-range
+    radar fitted with it finds and shows what is in orbit above it. Cost, work, skill and research cost authored.
+  -->
+  <ResearchProjectDef>
+    <defName>PhobosRadio_SpaceSurveillance</defName>
+    <label>space surveillance</label>
+    <description>Turns the long-range radar's beam upward, with the long listening times needed to pick a small echo out of orbit. Unlocks the space surveillance upgrade for the long-range warning radar, which finds asteroids, stations and ships in orbit above it.</description>
+    <baseCost>3500</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_LongRangeRadar</li>
+    </prerequisites>
+    <researchViewX>14.00</researchViewX>
+    <researchViewY>5.60</researchViewY>
+  </ResearchProjectDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeSpaceSurveillance</defName>
+    <label>space surveillance</label>
+    <description>A second feed and a signal processor that let the long-range radar look up into orbit. It finds what circles more or less overhead, out to about thirty world tiles each way; things over the rest of the world need a radar there.</description>
+    <buildings>
+      <li>PhobosRadio_RadarLongRange</li>
+    </buildings>
+    <costList>
+      <Steel>150</Steel>
+      <Plasteel>40</Plasteel>
+      <ComponentIndustrial>10</ComponentIndustrial>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <work>12000</work>
+    <constructionSkill>9</constructionSkill>
+    <researchPrerequisite>PhobosRadio_SpaceSurveillance</researchPrerequisite>
+    <figures>
+      <li><name>spaceSurveillance</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+</Defs>

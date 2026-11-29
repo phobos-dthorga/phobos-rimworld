@@ -624,8 +624,21 @@ way in.** Research **surface-to-air missiles** (after radar). A battery is three
   no warning are not fired on, unless you turn on **Air defence fires at unidentified contacts** (mod settings, Radar page). It
   never fires at friends or neutrals.
 - **Hold fire** on a fire-control radar stops its launchers, to save missiles.
+- **Gun turrets near a fire-control radar aim better at aircraft and falling pods** (from 0.96.0): any gun turret within its
+  ring, with the radar working. At raiders on the ground they aim as ever.
 - A launcher or radar **under any roof does nothing**; its inspect line says what it waits for.
 - Approximate figures, after the Rapier, the Hawk and the S-75. Not yet tested in game.
+
+### Finding things in orbit (from 0.96.0, needs Odyssey)
+
+**Off unless you turn it on.** Two settings (mod settings, Radar page) change how the orbit is explored:
+
+- **Orbital objects are found only by radar**: asteroids, stations and wrecks are hidden until found. Research **space
+  surveillance** and fit the upgrade to a **long-range radar**; it finds what circles **more or less overhead** (about 30 world
+  tiles each way). A quest or your orbital scanner also reveals its own site, and so does landing there: you may still fly anywhere.
+- **Orbital objects show only while a radar covers them**: a found object is drawn only while such a radar sees it.
+- Your own things in orbit, places you have a map on and quest sites always show.
+- **On a colony already under way, the first setting hides everything not yet found.** Not yet tested in game.
 
 ## The logbook and QSL cards
 

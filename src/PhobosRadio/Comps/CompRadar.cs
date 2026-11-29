@@ -108,6 +108,13 @@ public class CompRadar : ThingComp
         return Math.Min(RadarRule.SeenRangeMetres(wet, HeightMetres, targetMetres), burnThroughMetres);
     }
 
+    /// <summary>
+    /// How far the sum alone lets it see a target of this size, in metres: no horizon, rain or clutter (Radio 0.96.0, for looking up into
+    /// orbit, where the horizon is worked out from the orbit's height instead).
+    /// </summary>
+    public double ClearRangeMetres(double squareMetres) => RadarRule.DetectionRangeMetres(Decibels.FromWatts(Props.peakPowerWatts),
+        Props.antennaGainDbi, Props.megahertz, squareMetres, FloorDbm, RadarRule.FluctuatingTargetSnrDb);
+
     /// <summary>How much better than the reference radar it resists jamming (the fourth root of its power and gain over the reference's).</summary>
     public double JamResistance => BurnThroughRule.PowerGainFactor(Props.peakPowerWatts, Props.antennaGainDbi,
         RadioRulesDef.Current.radarReferencePeakWatts, RadioRulesDef.Current.radarReferenceGainDbi);
