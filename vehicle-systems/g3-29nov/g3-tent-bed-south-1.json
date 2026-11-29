@@ -1,0 +1,56 @@
+{
+  "file": "g3-tent-bed-south-1.png",
+  "sha256": "4a1a939729be7243614a8643ee68426a4a469994fcd2c1f69ba243a90b52c1a7",
+  "date": "2026-11-29T20:04:06",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down onto the object from above. Rectangular edges run horizontally and vertically on the canvas. Show no vertical outside faces.\n\nCreate an ORIGINAL game furniture sprite for a bed inside a canvas deck tent pitched on a truck. Images 1 and 2 are our approved beds from the same family, seen from directly above: match their outline weight, shading, palette and finish only. Do NOT copy their shapes.\n\nSquare canvas. The bed is one unit wide and two units long: a tall narrow shape filling about 45 percent of the canvas width and 90 percent of its height, centred, on a plain pure white background.\n\nA thick camping mattress lying on a dark rubber deck mat, seen from directly above: a soft pale grey-green mattress with rounded corners and quilted lines across it, a plump cream pillow at the TOP end, a rust-orange sleeping bag folded back over the lower half, and a small round battery lantern with a warm yellow glow lying on the mat beside the pillow at the top left.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted canvas, olive and rust colours, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo text, letters, numbers, logos, people, animals, vehicles or loose goods. No ground beyond the mat, no shadow outside it, no perspective, no tilt.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/vehicle-systems/requests/g3-in-world.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 836,
+    "input_tokens_details": {
+      "image_tokens": 512,
+      "text_tokens": 324
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2592
+  },
+  "cost_usd": 0.0584,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 24.7,
+  "references": [
+    {
+      "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Cabins/CabinLitter_south.png",
+      "sha256": "b34174d34b61e26e0f1aeacec0d3f768b1005b5f25237587cad175e9611cc4d1",
+      "role": "our approved bed in a vehicle cabin, seen from directly above (the casualty litter): match its outline weight, shading, palette and finish only; do not copy its shape"
+    },
+    {
+      "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Camp/CamperBed_north.png",
+      "sha256": "f450af6e0ff52e467539e719da7eda6c1381168231bd4f6179db721f3e50c380",
+      "role": "our approved camp bed seen from directly above (the camper bed): match its finish only; do not copy its shape"
+    }
+  ]
+}
