@@ -3,6 +3,14 @@
   "doc": "docs/development/in-game-test-pass.md",
   "game": "rimworld",
   "rows": {
+    "877": {"parts": {
+      "a card's report read off their S-meter": [{"key": "radio.qsl-report-meter"}],
+      "advice by another faction in the logbook's columns": [{"key": "radio.log-contact", "variant": "Advice"}],
+      "a call to a faction in the logbook's columns": [{"key": "radio.log-contact", "variant": "Diplomacy"}],
+      "a new radio friend in the logbook's columns": [{"key": "radio.log-contact", "variant": "Friend"}],
+      "a neighbour's call in the logbook's columns": [{"key": "radio.log-contact", "variant": "Neighbour"}],
+      "a QSL card in the logbook's columns": [{"key": "radio.log-contact", "variant": "Qsl"}]
+    }},
     "874": {"parts": {
       "the front panel": ["radio.log-tab-panel"],
       "power through an amplifier": [{"key": "radio.log-tab-power", "expect": {"peakWatts": "> 0"}}]

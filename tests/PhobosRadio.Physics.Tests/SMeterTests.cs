@@ -43,6 +43,15 @@ public class SMeterTests
     }
 
     [Fact]
+    public void AReportsStrengthIsTheMetersSUnits()
+    {
+        Assert.Equal(7, SMeter.ReportStrength(SMeter.Read(-101.0, 146.0)));
+        Assert.Equal(9, SMeter.ReportStrength(SMeter.Read(-53.0, 146.0)));
+        Assert.Equal(1, SMeter.ReportStrength(SMeter.Read(-160.0, 146.0)));
+        Assert.Equal(5, SMeter.ReportStrength(SMeter.Read(-97.0, 7.1)));
+    }
+
+    [Fact]
     public void PlainWordsRiseWithTheReading()
     {
         Assert.Equal(0, SMeter.PlainStrength(SMeter.Read(-141.0, 146.0)));

@@ -191,7 +191,7 @@ public static class RadioDiplomacy
     public static void Called(Pawn negotiator, Faction faction, FactionDoctorLink link, string what)
     {
         RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioLog_FactionCall".Translate(negotiator.LabelShort.Named("COLONIST"), faction.Name.Named("FACTION"),
-            link.Settlement.LabelCap.Named("SETTLEMENT")).Resolve());
+            link.Settlement.LabelCap.Named("SETTLEMENT")).Resolve(), RadioQsl.ContactOf(link));
         // Radio 0.92.0: a call from the road is worked from the caravan's own tile.
         RadioQsl.Worked(link, negotiator, negotiator.MapHeld?.Tile ?? negotiator.GetCaravan()?.Tile ?? PlanetTile.Invalid, QslContact.FactionCall);
         if (Seen.Wants("radio.faction-call", negotiator, what)) Seen.Note("radio.faction-call", negotiator, faction.Name, what);

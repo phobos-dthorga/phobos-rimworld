@@ -19,16 +19,30 @@ namespace Phobos.Radio.Services;
 /// <summary>A settlement reached by radio: its margin, and (Radio 0.62.0, for its QSL card) the band and mode of the first hop from our end and
 /// how many relays carried the call; band and mode are null where nobody worked it out.
 /// <para>Radio 0.93.0 (the Log tab's S-meter and power): what our receiver hears on that first hop, in dBm (NaN where nobody worked it out),
-/// what our end sends into it after the amplifiers on its coax, and the radio's own power before them, in watts (0 where unknown).</para></summary>
+/// what our end sends into it after the amplifiers on its coax, and the radio's own power before them, in watts (0 where unknown).</para>
+/// <para>Radio 0.94.0 (the owner's card of 30 Nov 2026: the card's report follows the S-meter): what the settlement's receiver hears of
+/// us, in dBm, on the last hop into it (the first, where no relay carries the call), and that hop's frequency in MHz; NaN and 0 where
+/// unknown.</para></summary>
 public sealed record FactionDoctorLink(Faction Faction, Settlement Settlement, double MarginDb, BandDef? Band = null, ModeDef? Mode = null, int Relays = 0,
-    double ReceivedDbm = double.NaN, float TransmitWatts = 0f, float RigWatts = 0f)
+    double ReceivedDbm = double.NaN, float TransmitWatts = 0f, float RigWatts = 0f, double TheyHearDbm = double.NaN, double TheyHearMHz = 0)
 {
-    /// <summary>A link with what our end of a first hop heard and sent (Radio 0.93.0): <paramref name="first"/>'s A end is ours.</summary>
+    /// <summary>A link with what our end of a first hop heard and sent (Radio 0.93.0): <paramref name="first"/>'s A end is ours. Its far end's
+    /// hearing too (0.94.0), which stands for the settlement's where the first hop reaches it.</summary>
     public FactionDoctorLink WithOurEnd(LinkEvaluation? first) => first == null ? this : this with
     {
         ReceivedDbm = first.Budget.Reverse.ReceivedDbm,
         TransmitWatts = first.A.TransmitPowerWatts,
         RigWatts = first.A.Thing?.TryGetComp<CompRadio>()?.Props.transmitPowerWatts ?? 0f,
+        TheyHearDbm = first.Budget.Forward.ReceivedDbm,
+        TheyHearMHz = first.Band.centreMHz,
+    };
+
+    /// <summary>A link with what the settlement hears on the last hop into it (Radio 0.94.0): <paramref name="last"/>'s B end is theirs,
+    /// its A end the relay that passes our call on.</summary>
+    public FactionDoctorLink WithTheirEnd(LinkEvaluation? last) => last == null ? this : this with
+    {
+        TheyHearDbm = last.Budget.Forward.ReceivedDbm,
+        TheyHearMHz = last.Band.centreMHz,
     };
 }
 
@@ -284,8 +298,14 @@ public static class FactionDoctors
                     LinkEvaluation? first = chain.chain.Path.Count > 1
                         ? LinkBudgetService.EvaluateWorld(chain.nodes[chain.chain.Path[0]], chain.nodes[chain.chain.Path[1]], rules)
                         : null;
+                    // Radio 0.94.0: and where relays carry it, the last hop, for what the settlement hears of the call (its card's report):
+                    // one more look, once a search.
+                    int hops = chain.chain.Path.Count;
+                    LinkEvaluation? last = hops > 2
+                        ? LinkBudgetService.EvaluateWorld(chain.nodes[chain.chain.Path[hops - 2]], chain.nodes[chain.chain.Path[hops - 1]], rules)
+                        : null;
                     return new FactionDoctorLink(faction, settlement, chain.chain.WorstMarginDb, first?.Band, first?.Mode, chain.chain.Relays)
-                        .WithOurEnd(first);
+                        .WithOurEnd(first).WithTheirEnd(last);
                 }
             }
         }

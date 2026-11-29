@@ -642,8 +642,10 @@ log, newest first: advice calls, other factions' help, friends made and lost, ra
   the world map.
 - **The log by day or as a logbook**: **By day** gives each day a heading and each entry its hour, with a coloured edge and icon for
   its kind (red for urgent traffic, amber for radio watch, gold for cards). **Logbook** rules it into a station log's columns:
-  date, UTC, call, band, mode, signal report, power and remarks. Only new QSL cards fill every column so far; other entries leave
-  dots. The tab remembers which you chose.
+  date, UTC, call, band, mode, signal report, power and remarks. QSL cards, other factions' advice, calls to factions, new radio
+  friends and neighbours' calls fill every column; entries with no one station at the far end, and older entries, leave dots. The
+  tab remembers which you chose.
+- **A card's signal report** (such as 57) reads its strength off the settlement's S-meter, the same scale as the Log tab's.
 
 - **QSL cards**: the first contact with each settlement (a faction's doctor or mechanic, a radio friend's chat, a neighbour's call)
   earns its card, shown on the tab in that faction's colours. A card carries the station's **callsign** (its three-letter prefix comes

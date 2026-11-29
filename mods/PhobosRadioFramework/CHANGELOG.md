@@ -23,6 +23,22 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.94.0] - 2026-11-30 - Draft
+
+Calls in the logbook's columns
+
+### Added
+
+- **More calls fill the Log tab's logbook columns** (the owner's card of 30 November 2026, "Fill them now"; [the design](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-logbook-qsl-sstv-morse.md#the-log-tabs-new-look-30-nov-2026)):
+  another faction's doctor or mechanic advising, a call to a faction, a new radio friend and a neighbour's call now keep the other
+  station's callsign, the band, mode, signal report and power we sent. Row 877. Not yet tested in game.
+
+### Changed
+
+- **A QSL card's signal report reads off the S-meter** (the owner's card of 30 November 2026, "Match the S-meter"): its strength
+  figure is what the settlement's receiver hears of us, on the same IARU Region 1 scale as the Log tab's meter, where it had been one
+  S-unit for each 3 dB of the link's margin. Readability still comes from the margin. Cards already earned keep their report.
+
 ## [0.93.0] - 2026-11-30 - Draft
 
 The Log tab's new look

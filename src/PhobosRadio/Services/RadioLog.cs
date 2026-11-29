@@ -113,6 +113,8 @@ public static class RadioLog
         });
         if (entries.Count > Keep) entries.RemoveRange(0, entries.Count - Keep);
         Version++;
+        if (contact.Call is { Length: > 0 } && Seen.Wants("radio.log-contact", null, kind.ToString()))
+            Seen.Note("radio.log-contact", null, contact.Call + " " + contact.Report, kind.ToString());
     }
 
     /// <summary>Raised at every entry written (Radio 0.93.0), so the tab lays the log out again only when it changed.</summary>
@@ -425,20 +427,39 @@ public static class RadioQsl
     /// The operators' signal report for a link, readability and strength (RS, 31 to 59; agent's mapping): readable 5 above a workable margin,
     /// 4 when marginal; strength one S-unit for each 3 dB of margin, at least 1. Approximate, and only for the card.
     /// </summary>
-    public static string Report(double marginDb, bool keyed = false)
+    public static string Report(double marginDb, bool keyed = false) => QslRule.Report(Readability(marginDb), MarginStrength(marginDb), keyed);
+
+    /// <summary>
+    /// The report a settlement sends for our signal (Radio 0.94.0; the owner's card of 30 Nov 2026, "Match the S-meter"): readability from the
+    /// link's margin as before, and strength from what its receiver hears of us on IARU Region 1's S-meter scale
+    /// (<see cref="SMeter.ReportStrength"/>), so a card and the Log tab's meter read alike; the margin's own strength where nobody worked out
+    /// what they hear.
+    /// </summary>
+    public static string Report(FactionDoctorLink link, bool keyed)
     {
-        int readability = marginDb >= RadioRulesDef.Current.workableDb ? 5 : marginDb >= RadioRulesDef.Current.marginalDb ? 4 : 3;
-        int strength = System.Math.Max(1, System.Math.Min(9, 1 + (int)System.Math.Floor(System.Math.Max(0.0, marginDb) / 3.0)));
-        // Radio 0.62.0: Morse adds the tone, RST (QslRule.Report).
-        return QslRule.Report(readability, strength, keyed);
+        int strength = double.IsNaN(link.TheyHearDbm) || link.TheyHearMHz <= 0
+            ? MarginStrength(link.MarginDb)
+            : SMeter.ReportStrength(SMeter.Read(link.TheyHearDbm, link.TheyHearMHz));
+        return QslRule.Report(Readability(link.MarginDb), strength, keyed);
     }
+
+    private static int Readability(double marginDb) =>
+        marginDb >= RadioRulesDef.Current.workableDb ? 5 : marginDb >= RadioRulesDef.Current.marginalDb ? 4 : 3;
+
+    /// <summary>The strength figure from a link's margin alone (Radio 0.38.0's rule: one S-unit for each 3 dB, at least 1; agent's mapping).</summary>
+    private static int MarginStrength(double marginDb) =>
+        System.Math.Max(1, System.Math.Min(9, 1 + (int)System.Math.Floor(System.Math.Max(0.0, marginDb) / 3.0)));
+
+    /// <summary>A call's details for its log entry (Radio 0.94.0): the settlement's callsign, the first hop's band and mode, the report it would
+    /// send, what we sent, and its faction, for the Log tab's logbook columns.</summary>
+    public static RadioLogContact ContactOf(FactionDoctorLink link) =>
+        new(QslCalls.Of(link.Settlement), link.Band, link.Mode, Report(link, link.Mode?.keyed == true), link.TransmitWatts, link.Faction);
 
     /// <summary>A call with a settlement happened: the first earns its card, said in a message and in the log, and the awards are counted.
     /// The link (Radio 0.62.0) gives the card its band, mode and relays.</summary>
     public static void Worked(FactionDoctorLink link, Pawn colonist, PlanetTile from, QslContact kind = QslContact.FirstContact)
     {
         Settlement settlement = link.Settlement;
-        double marginDb = link.MarginDb;
         // Radio 0.70.0: a listener's card for a settlement does not stop it earning its worked card.
         if (settlement.Faction is not { } faction || cards.Any(card => card.Settlement == settlement && card.Kind != QslContact.Listener)) return;
         int tiles = from.Valid ? (int)Find.WorldGrid.ApproxDistanceInTiles(from, settlement.Tile) : 0;
@@ -449,7 +470,7 @@ public static class RadioQsl
             Place = settlement.LabelCap,
             Operator = colonist.LabelShort,
             Tick = Find.TickManager.TicksAbs,
-            Report = Report(marginDb, link.Mode?.keyed == true),
+            Report = Report(link, link.Mode?.keyed == true),
             Tiles = tiles,
             Kind = kind,
             Band = link.Band,
@@ -468,6 +489,10 @@ public static class RadioQsl
         Messages.Message(text, MessageTypeDefOf.PositiveEvent, historical: false);
         RadioLog.Add(RadioLogKind.Qsl, text, new RadioLogContact(card.Call, card.Band, card.Mode, card.Report, link.TransmitWatts, faction));
         if (Seen.Wants("radio.qsl-card", colonist)) Seen.Note("radio.qsl-card", colonist, settlement.LabelCap + ", " + card.Report);
+        // Radio 0.94.0: the report read off their S-meter, where the search worked out what they hear of us.
+        if (!double.IsNaN(link.TheyHearDbm) && Seen.Wants("radio.qsl-report-meter", colonist))
+            Seen.Note("radio.qsl-report-meter", colonist, settlement.LabelCap + ", " + card.Report, null,
+                new[] { new KeyValuePair<string, double>("theyHearDbm", link.TheyHearDbm) });
         CountAwards();
     }
 

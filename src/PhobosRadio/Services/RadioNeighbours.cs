@@ -145,18 +145,21 @@ public static class RadioNeighbours
         // Radio 0.68.0: a call from a ham shack goes a little faster.
         job.count = (int)(RadioRulesDef.Current.neighbourCallTicks / HamShack.Factor(desk ?? colonist));
         colonist.jobs.StartJob(job, JobCondition.InterruptForced, null, resumeCurJobAfterwards: true);
-        RadioLog.Add(RadioLogKind.Neighbour, "PhobosRadioLog_NeighbourAccepted".Translate(colonist.LabelShort.Named("COLONIST"), faction.Name.Named("FACTION")).Resolve());
         // Radio 0.38.0: a call with a settlement earns its QSL card, the first time.
         // Radio 0.62.0: the link the stations hold to that faction, kept a while by the search, gives the card its band and mode.
+        // Radio 0.94.0: and the log entry its contact's details, for the Log tab's logbook columns.
+        FactionDoctorLink? link = null;
         if (settlement != null)
         {
             Map map = colonist.Map;
-            FactionDoctorLink link = FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.StationEnds(map), faction) is { } reached
+            link = FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.StationEnds(map), faction) is { } reached
                 && reached.Settlement == settlement
                 ? reached
                 : new FactionDoctorLink(faction, settlement, RadioRulesDef.Current.workableDb);
-            RadioQsl.Worked(link, colonist, map.Tile, QslContact.Neighbour);
         }
+        RadioLog.Add(RadioLogKind.Neighbour, "PhobosRadioLog_NeighbourAccepted".Translate(colonist.LabelShort.Named("COLONIST"), faction.Name.Named("FACTION")).Resolve(),
+            link == null ? default : RadioQsl.ContactOf(link));
+        if (link != null) RadioQsl.Worked(link, colonist, colonist.Map.Tile, QslContact.Neighbour);
     }
 
     /// <summary>A tick of the call: the colonist gains a little of the skill and of Social (the rules' rates).</summary>

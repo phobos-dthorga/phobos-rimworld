@@ -102,7 +102,7 @@ public static class RadioFriends
         string madeText = "PhobosRadioFriend_Made".Translate(colonist.LabelShort.Named("COLONIST"), made.LabelShort.Named("FRIEND"),
             link.Faction.Name.Named("FACTION"), link.Settlement.LabelCap.Named("SETTLEMENT")).Resolve();
         Messages.Message(madeText, colonist, MessageTypeDefOf.PositiveEvent, historical: false);
-        RadioLog.Add(RadioLogKind.Friend, madeText);
+        RadioLog.Add(RadioLogKind.Friend, madeText, RadioQsl.ContactOf(link));
         RadioQsl.Worked(link, colonist, map.Tile, QslContact.Friend);
         if (Seen.Wants("radio.friend-made", colonist)) Seen.Note("radio.friend-made", colonist, made.LabelShort + ", " + link.Faction.Name);
         return made;

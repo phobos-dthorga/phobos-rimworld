@@ -46,6 +46,10 @@ public static class SMeter
         return new SReading(units, 0, units);
     }
 
+    /// <summary>The strength figure of a signal report (the S of RS or RST, 1 to 9) for a reading (Radio 0.94.0; the owner's card of 30 Nov
+    /// 2026: a card's report follows the S-meter): its S-units, at least 1, as an operator reads the meter; S9 and over is 9.</summary>
+    public static int ReportStrength(SReading reading) => Math.Max(1, Math.Min(9, reading.Units));
+
     /// <summary>How strong a reading is in plain words, 0 (faint) to 4 (very strong), for the Plain display mode, which shows no figure
     /// (agent's bands): S1 to S2 faint, S3 to S4 weak, S5 to S6 fair, S7 to S8 strong, S9 and over very strong.</summary>
     public static int PlainStrength(SReading reading) =>

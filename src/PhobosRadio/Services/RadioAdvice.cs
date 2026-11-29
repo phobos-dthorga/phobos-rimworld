@@ -547,7 +547,7 @@ public static class RadioAdvice
             return;
         }
         call.Live = true;
-        RadioLog.Add(RadioLogKind.Advice, Say(offer, "PhobosRadioAdvice_CallOpened", MessageTypeDefOf.SilentInput));
+        RadioLog.Add(RadioLogKind.Advice, Say(offer, "PhobosRadioAdvice_CallOpened", MessageTypeDefOf.SilentInput), ContactOf(offer));
         Worked(offer);
         Thank(offer);
         // Radio 0.26.0, the Elmer: the carer learns the skill half again as fast while talked through (the owner's card).
@@ -636,7 +636,7 @@ public static class RadioAdvice
         if (!lastSaid.TryGetValue((offer.Carer, offer.Def), out var said) || now - said >= SayAgainTicks)
         {
             lastSaid[(offer.Carer, offer.Def)] = now;
-            RadioLog.Add(RadioLogKind.Advice, Say(offer, "PhobosRadioAdvice_Helped", MessageTypeDefOf.PositiveEvent));
+            RadioLog.Add(RadioLogKind.Advice, Say(offer, "PhobosRadioAdvice_Helped", MessageTypeDefOf.PositiveEvent), ContactOf(offer));
             Thank(offer);
             Worked(offer);
         }
@@ -659,10 +659,17 @@ public static class RadioAdvice
     /// <summary>Radio 0.38.0: a call with another faction's settlement earns its QSL card, the first time.</summary>
     private static void Worked(AdviceOffer offer)
     {
-        if (offer.Settlement == null || offer.Faction == null) return;
+        if (FarLink(offer) is not { } link) return;
         PlanetTile from = offer.Carer.Spawned ? offer.Carer.Map.Tile : offer.Carer.GetCaravan()?.Tile ?? PlanetTile.Invalid;
-        RadioQsl.Worked(offer.Link ?? new FactionDoctorLink(offer.Faction, offer.Settlement, offer.MarginDb), offer.Carer, from, QslContact.Advice);
+        RadioQsl.Worked(link, offer.Carer, from, QslContact.Advice);
     }
+
+    /// <summary>The link to another faction's settlement an offer's call goes over, or null for advice from one of our own.</summary>
+    private static FactionDoctorLink? FarLink(AdviceOffer offer) =>
+        offer.Settlement == null || offer.Faction == null ? null : offer.Link ?? new FactionDoctorLink(offer.Faction, offer.Settlement, offer.MarginDb);
+
+    /// <summary>A call's details for its log entry (Radio 0.94.0), where another faction's settlement is at the far end; none otherwise.</summary>
+    private static RadioLogContact ContactOf(AdviceOffer offer) => FarLink(offer) is { } link ? RadioQsl.ContactOf(link) : default;
 
     private static string Say(AdviceOffer offer, string key, MessageTypeDef type)
     {

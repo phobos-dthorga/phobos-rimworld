@@ -3,7 +3,8 @@
 **Status (30 Nov 2026):** partly built. The logbook, QSL cards and awards are built in Radio Framework 0.38.0 (with D'thorga Framework
 0.348.0 for the medevac's lines), not yet tested in game: rows 681 and 682. The picture for the doctor is built in 0.39.0 (row 683; its kit's
 picture the owner's pick of two paid tries, US$0.11). The Morse key is built in 0.40.0 with D'thorga Framework 0.350.0 (row 684). The
-Log tab's new look (30 Nov 2026) is built in Radio Framework 0.93.0 with D'thorga Framework 0.393.0, not yet tested in game: rows 874 to 876.
+Log tab's new look (30 Nov 2026) is built in Radio Framework 0.93.0 with D'thorga Framework 0.393.0, and its follow-up cards in 0.94.0,
+not yet tested in game: rows 874 to 877.
 
 The owner chose all four on 27 Nov 2026, after the radio friends, School of the Air, neighbours' calls and the medevac
 ([radio friends, school, medevac](radio-friends-school-medevac.md)). Seven radio features were then built and untested; the logbook makes
@@ -54,8 +55,22 @@ in reach says the watts sent on its first hop.
 **As built, where it differs from the design below** [A]: the awards sit inside the front panel; the log's icons are the radio's own
 shipped pictures (QSL card, certificate, hand-held, mast, medical chest, base station) and the game's book, so no new art was needed;
 small icons of our own wait for a local night run. Only new QSL card entries fill the logbook's call, band, mode, report and power so
-far; other kinds of entry can fill them as they are next touched. The S-meter reads what our receiver hears on the first hop of the
+far (0.93.0); other kinds of entry filled them from 0.94.0, below. The S-meter reads what our receiver hears on the first hop of the
 link (its reverse direction), so a relayed settlement shows the relay's signal, as a real receiver would.
+
+**The owner's cards after the build (30 Nov 2026):**
+
+| # | Question | Chosen | Not chosen |
+| --- | --- | --- | --- |
+| 4 | Whether a QSL card's signal report follows the S-meter's scale (it was one S-unit per 3 dB of margin; the meter is IARU's 6 dB per S-unit on received power) | **Match the S-meter** (the agent's lean): a new card's strength is what their receiver hears of us; old cards keep theirs | Keep as it is: the card margin-based, the meter a separate reading |
+| 5 | Whether the logbook's columns fill for other kinds of entry with one station at the far end | **Fill them now** (the agent's lean): advice by another faction, calls to factions, new radio friends, neighbours' calls | As each is next touched |
+| 6 | Install 0.93.0 now | **Later**: the owner says when the game is closed | Install now |
+
+**As built in 0.94.0** [A]: the card's strength is the S-units the settlement hears of us (at least 1, at most 9), on the last hop into
+it, so a relayed call is reported as the settlement hears the relay; readability stays the margin's (5 workable, 4 marginal, 3 below).
+The reach search makes one more link evaluation for a relayed settlement, once a search (kept the rules' while). Rare stations' and
+listeners' cards keep the margin's report. A lost friend, a colonist's own advice and the news have no one station at the far end and
+leave the columns empty. Row 877.
 
 **The owner's cards (30 Nov 2026):**
 
