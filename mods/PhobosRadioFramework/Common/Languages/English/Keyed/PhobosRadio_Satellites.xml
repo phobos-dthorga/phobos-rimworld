@@ -14,5 +14,12 @@
   <PhobosRadioSat_PassNow>Over {HOME} now, for {LEFT} more.</PhobosRadioSat_PassNow>
   <PhobosRadioSat_PassNext>Over {HOME} in {IN}, for {FOR}.</PhobosRadioSat_PassNext>
   <PhobosRadioSat_PassNever>Never comes over {HOME}: its path runs too far away.</PhobosRadioSat_PassNever>
+  <PhobosRadio_SectionSatellites>Satellites</PhobosRadio_SectionSatellites>
+  <PhobosRadio_SettingSatelliteLap>Time for a satellite to go round the planet</PhobosRadio_SettingSatelliteLap>
+  <PhobosRadio_SettingSatelliteLapDesc>How long each satellite takes for one lap. A real low orbit takes about an hour and a half, so a pass lasts only about ten minutes; the longer laps give passes long enough to use. Changing it moves every satellite along its path at once.</PhobosRadio_SettingSatelliteLapDesc>
+  <PhobosRadio_SettingSatelliteLap90>1½ hours (real)</PhobosRadio_SettingSatelliteLap90>
+  <PhobosRadio_SettingSatelliteLap180>3 hours</PhobosRadio_SettingSatelliteLap180>
+  <PhobosRadio_SettingSatelliteLap360>6 hours</PhobosRadio_SettingSatelliteLap360>
+  <PhobosRadio_SettingSatelliteLap720>12 hours</PhobosRadio_SettingSatelliteLap720>
   <PhobosRadioSat_NoHomes>No home on the ground to pass over.</PhobosRadioSat_NoHomes>
 </LanguageData>

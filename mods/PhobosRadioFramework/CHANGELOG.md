@@ -23,6 +23,16 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.102.0] - 2026-11-30 - Draft
+
+A satellite's lap is a setting
+
+### Added
+
+- **A setting for how long a satellite takes to go round the planet** (mod settings, Radar page, Satellites): 1½ hours as in real
+  life, 3, 6 or 12 hours; 6 by default, as before. The owner's answer of 30 Nov 2026. Changing it moves every satellite along its
+  path at once. Not yet tested in game.
+
 ## [0.101.1] - 2026-11-30 - Draft
 
 The owner's satellite pictures

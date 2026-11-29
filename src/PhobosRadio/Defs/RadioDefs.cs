@@ -748,11 +748,6 @@ public class RadioRulesDef : Def
 
     // Satellites (Radio 0.101.0; docs/development/radio-orbit-and-satellites.md, steps 2 and 3).
 
-    /// <summary>
-    /// One lap round the planet, in ticks [gameplay]: 15,000 (6 in-game hours), so a pass lasts about 40 in-game minutes. A real low orbit
-    /// takes about 90 minutes, too quick to use at the game's pace; open question in config/decisions.json.
-    /// </summary>
-    public int satelliteLapTicks = 15000;
     /// <summary>How far above the globe a satellite is drawn on the world map, as a share of its radius [authored, looks only].</summary>
     public float satelliteDrawLift = 0.04f;
     /// <summary>

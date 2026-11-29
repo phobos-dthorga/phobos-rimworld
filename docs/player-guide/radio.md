@@ -666,7 +666,7 @@ beneath it; further out it is too low in the sky.
 2. Build a **satellite launch silo** (3 × 3, power, **open sky above**) from the Architect's radio tab.
 3. Make a **communications satellite** at the fabrication bench. Colonists load it into the silo like fuel.
 4. Press **Launch satellite**. It rises over the silo and circles the planet, **coming back over the same places every lap**
-   (6 in-game hours).
+   (6 in-game hours by default; mod settings, Radar page, Satellites: 1½ hours as in real life, 3, 6 or 12).
 
 - **Select a satellite on the world map** to see when it next passes over each of your homes, and for how long.
 - **While a satellite is over two stations, they talk through it**, however far apart on the ground. A convoy beyond every horizon

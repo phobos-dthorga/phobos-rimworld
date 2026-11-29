@@ -93,6 +93,12 @@ public class RadioSettings : ModSettings
     public bool orbitShownOnlyWhileCovered;
 
     /// <summary>
+    /// How long a satellite takes to go round the planet once, in in-game minutes (Radio 0.102.0; the owner's answer of 30 Nov 2026: "A
+    /// setting, 6 hours by default"). 90 is a real low orbit; the longer laps give passes long enough to use at the game's pace.
+    /// </summary>
+    public int satelliteLapMinutes = 360;
+
+    /// <summary>
     /// Whether a hostile settlement that hears a trader caravan asked for by radio may ambush it on its way (Radio 0.53.0; the owner's card of
     /// 27 Nov 2026, "Ambush the trader"). A moderate risk (goodwill spent, a trade lost, no colonist at stake): on by default.
     /// </summary>
@@ -196,6 +202,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref airDefenceEngagesInbound, "airDefenceEngagesInbound", true);
         Scribe_Values.Look(ref orbitFoundOnlyByRadar, "orbitFoundOnlyByRadar");
         Scribe_Values.Look(ref orbitShownOnlyWhileCovered, "orbitShownOnlyWhileCovered");
+        Scribe_Values.Look(ref satelliteLapMinutes, "satelliteLapMinutes", 360);
         Scribe_Values.Look(ref listenersAmbushTraders, "listenersAmbushTraders", true);
         Scribe_Values.Look(ref jammingReachesRadios, "jammingReachesRadios", true);
         Scribe_Values.Look(ref ownCallsign, "ownCallsign", "");
@@ -451,6 +458,10 @@ public class RadioMod : SettingsBookMod
             "PhobosRadio_SettingOrbitFoundOnlyByRadarDesc".Translate());
         list.Check("PhobosRadio_SettingOrbitShownOnlyWhileCovered".Translate(), ref s.orbitShownOnlyWhileCovered,
             Defaults.orbitShownOnlyWhileCovered, "PhobosRadio_SettingOrbitShownOnlyWhileCoveredDesc".Translate());
+        // Radio 0.102.0: the satellites' lap, by preset (the owner's answer of 30 Nov 2026; presets, not a slider).
+        list.Section("PhobosRadio_SectionSatellites".Translate());
+        list.Radio("PhobosRadio_SettingSatelliteLap".Translate(), ref s.satelliteLapMinutes, Defaults.satelliteLapMinutes,
+            Services.Satellites.LapPresetMinutes, m => ("PhobosRadio_SettingSatelliteLap" + m).Translate(), tip: "PhobosRadio_SettingSatelliteLapDesc".Translate());
     }
 
     static void DrawWorldMap(SettingsList list)

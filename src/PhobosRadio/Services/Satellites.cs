@@ -43,8 +43,7 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
     {
         get
         {
-            var rules = RadioRulesDef.Current;
-            double phase = SatelliteOrbitRule.Phase(Find.TickManager.TicksAbs - launchedTick, rules.satelliteLapTicks);
+            double phase = SatelliteOrbitRule.Phase(Find.TickManager.TicksAbs - launchedTick, Satellites.LapTicks);
             Vec3 d = SatelliteOrbitRule.Direction(ToVec(u), ToVec(v), phase);
             return new Vector3((float)d.X, (float)d.Y, (float)d.Z);
         }
@@ -140,6 +139,12 @@ public static class RadioSatelliteDefOf
 /// <summary>Launching satellites and saying when they pass (Radio 0.101.0). The silo's button calls <see cref="Launch"/>; nothing else.</summary>
 public static class Satellites
 {
+    /// <summary>The lap presets the settings offer, in in-game minutes: a real low orbit, then longer laps for play (Radio 0.102.0).</summary>
+    public static readonly int[] LapPresetMinutes = { 90, 180, 360, 720 };
+
+    /// <summary>One lap round the planet now, in ticks, from the setting. Changing it moves every satellite along its path at once.</summary>
+    public static int LapTicks => Mathf.Max(1, RadioMod.Settings.satelliteLapMinutes) * GenDate.TicksPerHour / 60;
+
     /// <summary>Why this silo cannot launch now, or null.</summary>
     public static string? LaunchRefusal(Building silo)
     {
@@ -176,14 +181,14 @@ public static class Satellites
     public static string PassText(WorldObject_PhobosSatellite sat)
     {
         var rules = RadioRulesDef.Current;
-        double phase = SatelliteOrbitRule.Phase(Find.TickManager.TicksAbs - sat.LaunchedTick, rules.satelliteLapTicks);
+        double phase = SatelliteOrbitRule.Phase(Find.TickManager.TicksAbs - sat.LaunchedTick, LapTicks);
         double mask = rules.orbitMinElevationDegrees * Mathf.Deg2Rad;
         var lines = new List<string>();
         foreach (Map map in Find.Maps)
         {
             if (!map.IsPlayerHome || !WorldPlaces.OnSurface(map.Tile)) continue;
             Vector3 c = Find.WorldGrid.GetTileCenter(map.Tile).normalized;
-            SatellitePass? pass = SatelliteOrbitRule.NextPass(new Vec3(c.x, c.y, c.z), sat.U, sat.V, phase, rules.satelliteLapTicks,
+            SatellitePass? pass = SatelliteOrbitRule.NextPass(new Vec3(c.x, c.y, c.z), sat.U, sat.V, phase, LapTicks,
                 rules.orbitPlanetRadiusMetres, sat.HeightMetres, mask);
             NamedArgument home = map.Parent.LabelCap.Named("HOME");
             lines.Add(pass is not { } p ? "PhobosRadioSat_PassNever".Translate(home).Resolve()

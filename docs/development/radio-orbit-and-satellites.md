@@ -101,4 +101,6 @@ All from [OrbitRule](../../src/PhobosRadio/Physics/OrbitRule.cs): the planet is 
 
 Owner's: steps 1 to 3, IRBM-like silos for launching, paid art for the silo and the satellite (owner picks), icons in the local night
 run. Agent's defaults, for the owner to revise: the 5° mask, the 12 MHz ionosphere limit, one 400 km height for all of orbit, the
-6-hour lap, the FM repeater as the first payload, the 100 km grazing height. Open questions are in `config/decisions.json`.
+6-hour lap, the FM repeater as the first payload, the 100 km grazing height. **The owner's answers** (30 Nov 2026, Decisions page): the lap is **a setting, 6 hours by default** (built in Radio 0.102.0: 1½, 3,
+6 or 12 hours); satellites are **not yet** targets for interceptors (RD34 or an IRBM tie-in later); Doppler comes **later, as a
+tracking upgrade** for the radio desk.
