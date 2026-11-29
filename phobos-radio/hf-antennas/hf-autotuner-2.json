@@ -1,0 +1,51 @@
+{
+  "file": "hf-autotuner-2.png",
+  "sha256": "d840fd14f5e6e9abc170ced0dca4a62245a190493aee0d8628881d177f958df8",
+  "date": "2026-11-30T04:42:23",
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, exactly as Image 1 is drawn and as the game RimWorld draws its standing lamps: we look mostly DOWN onto the object's top; its height is foreshortened; its foot at the BOTTOM of the canvas and its top towards the TOP. No side-on view, no isometric angle, no tilt.\n\nCreate an ORIGINAL game building sprite for the feed end of a long-wire shortwave antenna: a weatherproof automatic antenna tuner box on a short steel post. Image 1 is our approved HF wire mast from the same game: match its camera, outline weight, shading, palette and finish; do not copy its shape.\n\nSquare canvas. The object fills about 70 percent of the canvas, centred, on a plain pure white background.\n\nA small square concrete footing; a short thick steel post rising from it; bolted to the post at about chest height a light grey sealed plastic box with a hinged lid and two small cable glands on its underside; a black coax cable running from one gland down the post to the footing; a thick green earth wire from the box to a copper ground rod driven in beside the footing; on top of the box a white ceramic feed-through insulator with a short stub of copper wire pointing up, where the long antenna wire will be joined. NO long antenna wire: it is added separately.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted grey, steel, copper and concrete colours, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo text, letters, numbers, logos, labels, people, animals or ground texture. No shadow outside the object.",
+  "seed": 2,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/hf-antennas-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1916,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 380
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 3672
+  },
+  "cost_usd": 0.0669,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 27.9,
+  "references": [
+    {
+      "image": "assets/phobos-radio/generated/hf-wire-mast/hf-wire-mast-2.png",
+      "sha256": "7256396c16da6a2f45142e5bd9d481ee782f676924c8ae3755894564db27b5a7",
+      "role": "our approved HF wire mast, the owner's pick: match its camera, outline weight, shading, palette and finish; do not copy its shape"
+    }
+  ]
+}
