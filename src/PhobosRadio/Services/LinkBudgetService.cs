@@ -143,6 +143,7 @@ public static class LinkBudgetService
         mode ??= a.Mode;
         var floorAtA = NoiseFloor.TotalDbm(mode.bandwidthHz, a.NoiseFigureDb, double.NegativeInfinity);
         var floorAtB = NoiseFloor.TotalDbm(mode.bandwidthHz, b.NoiseFigureDb, double.NegativeInfinity);
+        double shiftA = RadioDigital.NeedShiftDb(a, mode), shiftB = RadioDigital.NeedShiftDb(b, mode);
         LinkEvaluation? best = null;
         foreach (var band in a.Bands)
         {
@@ -167,8 +168,9 @@ public static class LinkBudgetService
             }
             else WorldLosses(distanceMetres, band, heightA, heightB, terrainFigure, rules, out pathLoss, out obstruction);
             // Radio 0.75.0 (EW3): the jamming at each end, its map's jammers and any overhead, through its own antenna and cable.
-            var sideA = a.Side(band);
-            var sideB = b.Side(band);
+            // Radio 0.89.0: with what each end needs more or less in this mode.
+            var sideA = a.Side(band) with { NeedShiftDb = shiftA };
+            var sideB = b.Side(band) with { NeedShiftDb = shiftB };
             var jamAtA = WorldEndJammingDbm(a, tileA, band, mode.bandwidthHz, sideA);
             var jamAtB = WorldEndJammingDbm(b, tileB, band, mode.bandwidthHz, sideB);
             var forward = new LinkDirection(Inputs(sideA, sideB, pathLoss, obstruction, NoiseFloor.WithJammingDbm(floorB, jamAtB), mode));
@@ -280,11 +282,15 @@ public static class LinkBudgetService
             ReceiveAntennaGainDbi: rx.AntennaGainDbi,
             ReceiveFeedLossDb: rx.FeedLossDb + rx.ReceiveOnlyLossDb,
             NoiseFloorDbm: noiseFloorAtRxDbm,
-            RequiredSnrDb: mode.requiredSnrDb);
+            // Radio 0.89.0: what the receiving end needs more or less in this mode (its operator's ear, its digital clock).
+            RequiredSnrDb: mode.requiredSnrDb + rx.NeedShiftDb);
 }
 
 /// <summary>
 /// What one end brings to a link on one band: its power, its antenna's gain, its cable's loss both ways, and what costs it only on
 /// receive (the amplifiers in its run, switched out of the line; Radio 0.5.0).
 /// </summary>
-public readonly record struct EndSide(double TransmitPowerDbm, double AntennaGainDbi, double FeedLossDb, double ReceiveOnlyLossDb = 0);
+/// <para>Radio 0.89.0: <paramref name="NeedShiftDb"/> is what this end needs more (or less, below 0) when it receives in a mode: its operator's
+/// ear for Morse and SSB voice, its clock for digital (<see cref="RadioDigital.NeedShiftDb"/>). Set only on links between tiles.</para>
+public readonly record struct EndSide(double TransmitPowerDbm, double AntennaGainDbi, double FeedLossDb, double ReceiveOnlyLossDb = 0,
+    double NeedShiftDb = 0);

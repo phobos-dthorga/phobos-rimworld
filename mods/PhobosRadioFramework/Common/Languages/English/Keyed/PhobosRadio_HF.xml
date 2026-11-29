@@ -4,6 +4,9 @@
   <PhobosRadioHf_Tab>HF bands</PhobosRadioHf_Tab>
   <PhobosRadioHf_DevOnly>The forecast for the sky from here, this hour. A band open on most days reaches that far; along the ground it reaches a tile or two besides.</PhobosRadioHf_DevOnly>
   <PhobosRadioHf_Sun>Sunspots now: {SUNSPOTS}. The sun's cycle runs over {YEARS} game years.</PhobosRadioHf_Sun>
+  <PhobosRadioHf_BeaconsTitle>Heard on the beacons now (open today, not just likely):</PhobosRadioHf_BeaconsTitle>
+  <PhobosRadioHf_BeaconsOpen>  {BAND}: open to {PLACES}.</PhobosRadioHf_BeaconsOpen>
+  <PhobosRadioHf_BeaconsNone>  {BAND}: shut to everyone this hour.</PhobosRadioHf_BeaconsNone>
   <PhobosRadioHf_NoTables>The HF tables could not be read.</PhobosRadioHf_NoTables>
   <PhobosRadioHf_BandNoise>{BAND}: the sky's noise here {NOISE} dBm in {KHZ} kHz.</PhobosRadioHf_BandNoise>
   <PhobosRadioHf_Reach>  {KM} km: open on {PERCENT}% of days (highest frequency {MUF} MHz).</PhobosRadioHf_Reach>

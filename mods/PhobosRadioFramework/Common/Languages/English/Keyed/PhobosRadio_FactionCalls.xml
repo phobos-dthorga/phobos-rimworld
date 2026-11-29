@@ -10,6 +10,7 @@
 
   <PhobosRadioCall_Greeting>{SETTLEMENT} of {FACTION} answers on the radio. The line is {LINE}.</PhobosRadioCall_Greeting>
   <PhobosRadioCall_MarginalWarning>It is a poor line: a request may be misheard (about {CHANCE} of the time), the goodwill spent all the same.</PhobosRadioCall_MarginalWarning>
+  <PhobosRadioCall_DigitalOnly>Only digital messages get through to them from here, a few words at a time: requests and a check-in, nothing more.</PhobosRadioCall_DigitalOnly>
   <PhobosRadioCall_CleanLine>It is a clean line: requests cost a little less than over the comms console.</PhobosRadioCall_CleanLine>
   <PhobosRadioCall_Trader>Request a trader caravan from here (cost: {GOODWILL} goodwill; about {TIME} on the way)</PhobosRadioCall_Trader>
   <PhobosRadioCall_TitleNeeded>needs the title {TITLE}</PhobosRadioCall_TitleNeeded>

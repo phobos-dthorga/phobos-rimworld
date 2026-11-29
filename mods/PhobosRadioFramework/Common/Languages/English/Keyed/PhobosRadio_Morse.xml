@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <!-- The Morse key (Radio 0.40.0). -->
+  <PhobosRadioReach_InTouchDigital>In touch with {HOME} by digital messages only: {KM} km away, {MARGIN} dB to spare. Too far for speech or Morse; a few words at a time, no advice.</PhobosRadioReach_InTouchDigital>
   <PhobosRadioReach_InTouchMorse>In touch with {HOME} by Morse only: {KM} km away, {MARGIN} dB to spare. Too far for speech; advice by Morse is slow.</PhobosRadioReach_InTouchMorse>
 </LanguageData>

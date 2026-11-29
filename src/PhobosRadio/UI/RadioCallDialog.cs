@@ -43,12 +43,16 @@ public static class RadioCallDialog
             LinkText.OutcomeLabel(line).Named("LINE")).Resolve();
         if (line == LinkOutcome.Marginal) greeting += "\n\n" + "PhobosRadioCall_MarginalWarning".Translate(Percent(RadioRulesDef.Current.radioMishearChance).Named("CHANCE")).Resolve();
         else if (line == LinkOutcome.Clean) greeting += "\n\n" + "PhobosRadioCall_CleanLine".Translate().Resolve();
+        // Radio 0.89.0: by weak-signal digital only short requests go through; nothing a tie-in adds, which may be talk.
+        bool digital = RadioDigital.IsDigital(link.Mode);
+        if (digital) greeting += "\n\n" + "PhobosRadioCall_DigitalOnly".Translate().Resolve();
         var root = new DiaNode(greeting);
         root.options.Add(TraderOption(negotiator, map, faction, link, line));
         root.options.Add(AidOption(negotiator, map, faction, link, line));
         root.options.Add(CheckInOption(negotiator, faction, link));
-        foreach (CallOption add in extra)
-            if (add(negotiator, faction, link, () => Root(negotiator, faction, link)) is { } option) root.options.Add(option);
+        if (!digital)
+            foreach (CallOption add in extra)
+                if (add(negotiator, faction, link, () => Root(negotiator, faction, link)) is { } option) root.options.Add(option);
         root.options.Add(new DiaOption("(" + "Disconnect".Translate() + ")") { resolveTree = true });
         return root;
     }

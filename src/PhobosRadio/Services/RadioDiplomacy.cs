@@ -34,6 +34,14 @@ public static class RadioDiplomacy
     public static FactionDoctorLink? Reach(Map map, Faction faction) =>
         FactionDoctors.Talks(faction) ? FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.StationEnds(map), faction) : null;
 
+    /// <summary>
+    /// This faction's settlement reached for a request (Radio 0.89.0): by voice as <see cref="Reach"/>, or else directly by weak-signal digital
+    /// from a station that can send it (docs/development/radio-hf-upgrades.md: requests and the logbook, never talk). The call menu and the
+    /// call itself use this; everything that talks uses <see cref="Reach"/>.
+    /// </summary>
+    public static FactionDoctorLink? RequestReach(Map map, Faction faction) =>
+        FactionDoctors.Talks(faction) ? FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.StationEnds(map), faction, digital: true) : null;
+
     static readonly Dictionary<Map, (int tick, List<FactionDoctorLink> links)> inReach = new();
 
     /// <summary>

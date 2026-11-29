@@ -421,4 +421,111 @@
       <li><name>fanBandLossDb</name><value>0.5</value></li>
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+  <!-- Slice D of the HF station upgrades (Radio 0.89.0; docs/development/radio-hf-upgrades.md, the owner's cards of 30 Nov 2026). The figures are
+       read by Phobos.Radio.Services.RadioDigital. Costs, work, skills and research are authored. -->
+  <!-- The digital interface: on a set with single sideband, the HF station's own and the terminal's software radio. The owner's note: digital modes ride on SSB. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeDigitalInterface</defName>
+    <label>digital interface</label>
+    <description>A small computer and a sound-card interface on the set, sending and decoding weak-signal digital messages as tones over single sideband. A few words at a time, but decoded far below the noise: a convoy with an HF manpack, or a far town, stays reachable for short messages and requests when neither voice nor Morse gets through. Its computer can be upset by strong RF from an antenna close by.</description>
+    <buildings>
+      <li>PhobosRadio_HfStation</li>
+      <li>PhobosRadio_RadioTerminal</li>
+    </buildings>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <work>800</work>
+    <constructionSkill>4</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <figures>
+      <li><name>digitalModes</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- The all-mode transceiver for the VHF desk (the owner's answer, read by the agent: SSB on VHF is real but not common, so an upgrade, and dear; config/decisions.json vhf-all-mode-desk). Real basis: all-mode VHF/UHF sets such as Icom's IC-9700, named, not read. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeAllModeTransceiver</defName>
+    <label>all-mode transceiver</label>
+    <description>A dearer, less common VHF and UHF set that adds single sideband and Morse to the desk's FM, as weak-signal operators use on two metres and seventy centimetres. With it the desk can take a digital interface. Convoys' FM radios still need FM.</description>
+    <buildings>
+      <li>PhobosRadio_BaseStation</li>
+    </buildings>
+    <costList>
+      <Steel>40</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <work>1200</work>
+    <constructionSkill>5</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <figures>
+      <li><name>allMode</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- The desk's digital interface: the same figure, after the all-mode transceiver. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeDigitalInterfaceDesk</defName>
+    <label>digital interface</label>
+    <description>A small computer and a sound-card interface on the desk's all-mode set, sending and decoding weak-signal digital messages over single sideband: a few words at a time, far below the noise. Needs the all-mode transceiver first.</description>
+    <buildings>
+      <li>PhobosRadio_BaseStation</li>
+    </buildings>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <work>800</work>
+    <constructionSkill>4</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <prerequisite>PhobosRadio_UpgradeAllModeTransceiver</prerequisite>
+    <figures>
+      <li><name>digitalModes</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- The beacon monitor and time receiver. Real basis: the NCDXF/IARU International Beacon Project and time-signal stations, named, not read. Without time sync, digital needs the rules' unsyncedDigitalDb more. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeBeaconMonitor</defName>
+    <label>beacon monitor</label>
+    <description>A receiver that listens round the clock to beacons all over the world and to a time-signal station. On the HF station's bands tab it shows which far towns each band is really open to now, not just how often it usually is. It keeps the station's clock right too, which digital messages need: without it they need a stronger signal.</description>
+    <buildings>
+      <li>PhobosRadio_HfStation</li>
+      <li>PhobosRadio_RadioTerminal</li>
+      <li>PhobosRadio_BaseStation</li>
+    </buildings>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <work>700</work>
+    <constructionSkill>4</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <figures>
+      <li><name>beaconMonitor</name><value>1</value></li>
+      <li><name>timeSync</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- Ferrite chokes: the cure for RF in the radio room (Phobos.Radio.Services.RadioDigital.RfInShack). -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeFerriteChokes</defName>
+    <label>ferrite chokes</label>
+    <description>Ferrite rings clipped on the coax and power leads, so the antenna's RF stays outside instead of coming back down the cables into the radio room. Cures a digital computer that locks up when the set sends hard into an antenna close by.</description>
+    <buildings>
+      <li>PhobosRadio_HfStation</li>
+      <li>PhobosRadio_RadioTerminal</li>
+      <li>PhobosRadio_BaseStation</li>
+    </buildings>
+    <costList>
+      <Steel>5</Steel>
+    </costList>
+    <work>300</work>
+    <constructionSkill>2</constructionSkill>
+    <researchPrerequisite>PhobosRadio_LocalRadio</researchPrerequisite>
+    <figures>
+      <li><name>ferriteChokes</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 </Defs>

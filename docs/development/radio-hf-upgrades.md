@@ -2,8 +2,9 @@
 
 **Status (30 Nov 2026):** slice A built in Radio 0.86.0 (the HF station's upgrades, the manpack's key, the noise blanker, 3 kHz HF
 channels; rows 850 to 852) and slice B in Radio 0.87.0 with Framework 0.389.0 (the station battery, both chemistries, its two settings,
-off-grid solar; rows 854 to 858) and slice C in Radio 0.88.0 (80, 15 and 10 m, seven dipoles, fan wires; rows 859 and 860); none
-tested in game. Slices D to G are designed, not built. The owner chose every piece by card on 30 Nov 2026 ("I want to make some
+off-grid solar; rows 854 to 858) and slice C in Radio 0.88.0 (80, 15 and 10 m, seven dipoles, fan wires; rows 859 and 860) and slice D in
+Radio 0.89.0 with Framework 0.391.0 (digital, the all-mode desk, the beacon monitor, RF in the shack, the operator's ear; rows 861 to 866);
+none tested in game. Slices E to G are designed, not built. The owner chose every piece by card on 30 Nov 2026 ("I want to make some
 upgrades for the HF station! If anything beneficial happens to come out for all the other stations too, then more the merrier"); the
 build goes in the slices [below](#build-order-a), each its own commit.
 
@@ -120,6 +121,12 @@ The HF station gains the building upgrades comp it lacks, and the existing upgra
   factions (requests answered from further), the logbook (far contacts), the convoy's mood.
 - **Risk: none. Cost:** one more mode weighed only after voice and Morse find nothing, as Morse is now.
 
+**As built (Radio 0.89.0)** [A]: `RadioDigital` decides who can send it (`Can`), on links between tiles through a receiver's need shift
+(`EndSide.NeedShiftDb`, for time sync and the ear); a convoy tries voice, Morse, then digital (`ByDigital`); faction requests try voice,
+then a direct digital hop (`RadioDiplomacy.RequestReach`, used by the call menu only, so nothing that talks goes by digital). The desk's
+digital interface is a second Def with the all-mode transceiver as its prerequisite. **Not built**: many digital signals sharing one
+channel, as no digital use is counted on the map's ledger yet.
+
 ### Beacon monitor and time sync [O]
 
 - **What it is:** an upgrade on the HF station: a receiver listening to beacons round the planet (real basis: the NCDXF/IARU
@@ -208,8 +215,10 @@ The HF station gains the building upgrades comp it lacks, and the existing upgra
 ### The operator's ear [O, with the agent's correction]
 
 - **What it does:** the colonist at the station shifts the signal Morse and SSB voice need by **up to 3 dB** each way from their skill
-  (authored: a beginner needs 3 dB more, a master 3 dB less, the middle none). Digital is unchanged. Which skill is read follows
-  `RadioOperators`; settled when built.
+  (authored: a beginner needs 3 dB more, a master 3 dB less, the middle none). Digital is unchanged.
+- **As built (Radio 0.89.0)** [A, for the owner to revise]: the "skill" is **hours on the air** (`RadioOperators`' practice record),
+  not a vanilla skill; the operator is the most practised colonist on radio watch on the station's map, and with nobody on watch nothing
+  shifts. Only links between tiles, where Morse and SSB are used.
 - **Four questions.** Lets: a skilled operator reach further by ear. Stops: nothing. Changes: who keeps the radio room matters. Outside
   notices: the far parties reached or missed.
 - **Risk: none. Cost:** one figure added to the mode's need when a link is weighed.

@@ -230,7 +230,7 @@ public static class RadioTalk
                 RemoteHome? home = null;
                 foreach (RemoteHome reached in RemoteReach.Of(away))
                 {
-                    if (reached.Home != map || reached.Morse) continue;
+                    if (reached.Home != map || !reached.Speech) continue;
                     home = reached;
                     break;
                 }

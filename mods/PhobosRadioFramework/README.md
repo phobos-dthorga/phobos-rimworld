@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.88.0, built 30 November 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.89.0, built 30 November 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -168,6 +168,10 @@ something is selected; then it works for 1.5 ms of each frame, and again only wh
 | Noise blanker (0.86.0) | Radio desk, terminal, HF station | The colony's machines' noise 6 dB quieter to its receiver; not the sky's, not jamming | 5 steel, 1 component |
 | Lead-acid station battery (0.87.0) | Radio desk, terminal, HF station | Runs the station through a power cut (about 7.5 hours on HF) until half its charge; wears, and freezes run down in the cold | 20 steel, 1 component |
 | Lithium station battery (0.87.0) | Radio desk, terminal, HF station | About 13.5 hours on HF, down to a tenth; never wears or freezes, but takes no charge below 0 °C. After Microelectronics | 10 steel, 4 components |
+| Digital interface (0.89.0) | HF station, terminal; the desk after the all-mode transceiver | Weak-signal digital: about 31 dB further than speech, short messages only (in touch, requests, the logbook) | 10 steel, 3 components |
+| All-mode transceiver (0.89.0) | Radio desk | Single sideband and Morse on VHF and UHF; the desk then takes a digital interface | 40 steel, 6 components |
+| Beacon monitor (0.89.0) | HF station, terminal, desk | Lists the towns each HF band is really open to now; keeps the clock right for digital (else 3 dB worse) | 10 steel, 2 components |
+| Ferrite chokes (0.89.0) | HF station, terminal, desk | Stops RF from a near antenna locking up the digital computer at 100 W or more | 5 steel |
 | Station solar panel (0.87.0) | Radio desk, terminal, HF station | 200 W charging the station's battery by day, with no grid. After Solar panels | 15 steel, 1 component |
 
 An upgrade can be taken off again for about half its materials back.

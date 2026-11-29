@@ -79,6 +79,10 @@ public class ModeDef : Def
     public float transmitEfficiency = 0.6f;
     /// <summary>A keyed tone, as Morse (Radio 0.62.0): its signal report has a third figure, the tone (RST), on a QSL card.</summary>
     public bool keyed;
+    /// <summary>Copied by ear (Radio 0.89.0): Morse and SSB voice, whose need the operator's practice shifts. Digital is decoded by a computer.</summary>
+    public bool byEar;
+    /// <summary>Needs its clock synced to about a second (Radio 0.89.0): weak-signal digital, which needs more without it.</summary>
+    public bool needsTimeSync;
 
     public override IEnumerable<string> ConfigErrors()
     {
@@ -376,6 +380,16 @@ public class RadioRulesDef : Def
     /// fits one 3 kHz channel, so it takes one channel there too: the same count, which <c>ChannelsTests</c> holds.</para>
     /// </summary>
     public float channelWidthHz = 25000f;
+
+    /// <summary>
+    /// The station extras (Radio 0.89.0; docs/development/radio-hf-upgrades.md, all authored): what an operator's ear shifts Morse and SSB
+    /// voice at most, in dB; what weak-signal digital needs more without its clock synced, in dB; and RF in the radio room, from this many
+    /// watts sent into an antenna whose feed is within this many cells of the station.
+    /// </summary>
+    public float operatorEarDb = 3f;
+    public float unsyncedDigitalDb = 3f;
+    public float rfInShackWatts = 100f;
+    public float rfInShackCells = 10f;
 
     /// <summary>
     /// How many vehicles one colonist at a station can drive at once (Radio 0.12.0; docs/development/autonomous-vehicles.md: an agent

@@ -84,6 +84,54 @@ public static class HfForecast
         return result;
     }
 
+    /// <summary>For one band, the settlements the sky reaches from here right now, nearest first (Radio 0.89.0: the beacon monitor).</summary>
+    public sealed record HeardNow(BandDef Band, IReadOnlyList<string> Places);
+
+    /// <summary>How many places the beacon monitor's list names a band at most (agent's choice).</summary>
+    public const int HeardNowMost = 6;
+
+    static readonly Dictionary<Map, (int hour, List<HeardNow> heard)> heardNow = new();
+
+    /// <summary>
+    /// What a beacon monitor hears this hour (Radio 0.89.0; docs/development/radio-hf-upgrades.md): for each HF band the map's stations work,
+    /// the settlements of factions that keep a radio within the faction search's reach whose sky path is open today, by the same held daily
+    /// roll the calls themselves use (<see cref="HfService.SkywaveDb"/>), for flat antennas at 10 m. So it shows today's real openings, where
+    /// the forecast shows only their chance. Worked out once a game hour, only while a station with a monitor shows it.
+    /// </summary>
+    public static IReadOnlyList<HeardNow> Heard(Map map)
+    {
+        int hour = Find.TickManager.TicksAbs / GenDate.TicksPerHour;
+        if (heardNow.TryGetValue(map, out var held) && held.hour == hour) return held.heard;
+        if (heardNow.Count > 8) heardNow.Clear();
+        var rules = RadioRulesDef.Current;
+        var places = new List<(Settlement settlement, double km)>();
+        if (map.Tile.Valid)
+        {
+            foreach (Settlement settlement in Find.WorldObjects.Settlements)
+            {
+                if (settlement.Faction is not { } faction || !FactionDoctors.Talks(faction)) continue;
+                int tiles = (int)Find.WorldGrid.ApproxDistanceInTiles(map.Tile, settlement.Tile);
+                if (tiles < 1 || tiles > rules.factionSearchTiles) continue;
+                places.Add((settlement, tiles * rules.hfMetresPerWorldTile / 1000.0));
+            }
+            places.Sort((a, b) => a.km.CompareTo(b.km));
+        }
+        var heard = new List<HeardNow>();
+        foreach (BandDef band in BandsOf(map))
+        {
+            var open = new List<string>();
+            foreach (var (settlement, km) in places)
+            {
+                if (HfService.SkywaveDb(band, map.Tile, settlement.Tile, km, 10, 10, true, true) == null) continue;
+                open.Add(settlement.LabelCap);
+                if (open.Count >= HeardNowMost) break;
+            }
+            heard.Add(new HeardNow(band, open));
+        }
+        heardNow[map] = (hour, heard);
+        return heard;
+    }
+
     /// <summary>The point this far from a tile along a bearing (degrees clockwise from north), at HF's scale, as longitude and latitude in
     /// degrees, the game's own way (PlanetLayer.LongLatOf).</summary>
     public static Vector2 PointAlong(PlanetTile from, float bearingDegrees, double km)

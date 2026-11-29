@@ -48,6 +48,13 @@ public class CompProperties_Radio : CompProperties
     /// (<see cref="Services.RadioUpgrades.HasMorseKey"/> reads both).
     /// </summary>
     public bool morseKey;
+    /// <summary>A data modem of its own (Radio 0.89.0): the HF manpack sends and decodes weak-signal digital with no upgrade, as real military
+    /// manpacks carry one.</summary>
+    public bool digitalModem;
+    /// <summary>A clock of its own synced to about a second (Radio 0.89.0): the manpack's GPS, so its digital needs no beacon monitor.</summary>
+    public bool timeSynced;
+    /// <summary>Every mode on its bands (Radio 0.89.0): a software radio, the radio terminal, has single sideband without the all-mode transceiver.</summary>
+    public bool allMode;
     /// <summary>
     /// The radio's own gentle squelch as it engages (Radio 0.30.0; the owner, 27 Nov 2026: "a gentle squelch sound for each the vehicles,
     /// pawns, and base-stations whenever they engage the radios"): a hand-held or a vehicle's radio as it comes into touch with a station
@@ -258,6 +265,11 @@ public class CompRadio : ThingComp
         if (powerComp != null && !Services.RadioFlare.Works(parent))
         {
             sb.Append("PhobosRadio_StationWaitingPower".Translate());
+        }
+        // Radio 0.89.0: RF in the radio room locking up its digital interface's computer, and what cures it.
+        else if (Services.RadioUpgrades.Figure(parent, Services.RadioDigital.DigitalModes, 0f) >= 1f && Services.RadioDigital.RfInShack(parent))
+        {
+            sb.AppendLine("PhobosRadio_StationRfInShack".Translate());
         }
         else
         {

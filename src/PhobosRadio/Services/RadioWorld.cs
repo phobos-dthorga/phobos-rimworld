@@ -265,7 +265,7 @@ public static class RadioBroadcast
             foreach (Pawn away in caravan.PawnsListForReading)
             {
                 if (!away.IsColonist || away.Dead || !away.health.capacities.CapableOf(PawnCapacityDefOf.Hearing)) continue;
-                if (!RemoteReach.Of(away).Any(home => home.Home == map && !home.Morse)) continue;
+                if (!RemoteReach.Of(away).Any(home => home.Home == map && home.Speech)) continue;
                 away.needs?.mood?.thoughts?.memories?.TryGainMemory(RadioWorldDefOf.PhobosRadio_HeardBroadcastAway);
                 heard++;
             }

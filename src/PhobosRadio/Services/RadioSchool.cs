@@ -84,7 +84,7 @@ public static class RadioSchool
             {
                 if (!candidate.IsColonist || !CanTeach(candidate)) continue;
                 // Radio 0.40.0: no lessons by Morse: it carries no speech.
-                if (!RemoteReach.Of(candidate).Any(home => home.Home == map && !home.Morse)) break;
+                if (!RemoteReach.Of(candidate).Any(home => home.Home == map && home.Speech)) break;
                 Consider(candidate, null);
             }
         }
@@ -125,7 +125,7 @@ public static class RadioSchool
     {
         if (teacher.Dead || teacher.Destroyed || teacher.Downed || !teacher.Awake()) return false;
         if (teacher.Spawned) return teacher.CurJob is { } job && job.def == RadioSchoolDefOf.PhobosRadio_TeachByRadio && job.targetA.Thing == child;
-        return teacher.GetCaravan() != null && RemoteReach.Of(teacher).Any(home => home.Home == map && !home.Morse);
+        return teacher.GetCaravan() != null && RemoteReach.Of(teacher).Any(home => home.Home == map && home.Speech);
     }
 }
 

@@ -175,6 +175,8 @@ public sealed class ConvoyReachSource : IConvoyReachSource
         ReachDrawing.Keep(convoy, null);
         // Radio 0.40.0: out of voice reach, but a Morse key at each end may still get through, directly.
         if (ByMorse(convoy, start, rules) is { } morse) return morse;
+        // Radio 0.89.0: then weak-signal digital, a modem at each end (docs/development/radio-hf-upgrades.md): in touch, but no speech or advice.
+        if (ByDigital(convoy, rules) is { } digital) return digital;
         // Out of reach: said against the nearest home, directly.
         RelayNode nearest = homes.OrderBy(h => Find.WorldGrid.ApproxDistanceInTiles(convoy.Tile, h.Tile)).First();
         // Radio 0.48.0: the hop straight to it, for the link sheet to say why.
@@ -254,6 +256,45 @@ public sealed class ConvoyReachSource : IConvoyReachSource
         string keyedBy = start.End.Thing is VehiclePawn ? "Vehicle" : "Manpack";
         if (Seen.Wants("radio.morse-reach", start.End.Thing, keyedBy)) Seen.Note("radio.morse-reach", start.End.Thing, bestMargin.ToString("0") + " dB by Morse", keyedBy);
         return new ConvoyReach(true, bestMetres / 1000.0, horizon / 1000.0, bestMargin, line, best.Tile, Morse: true);
+    }
+
+    /// <summary>
+    /// The convoy's reach home by weak-signal digital (Radio 0.89.0; docs/development/radio-hf-upgrades.md, the owner's card of 30 Nov 2026:
+    /// in touch, the logbook and requests), when neither voice nor Morse reaches: a radio in it with a modem of its own (the manpack) and a
+    /// powered home station that can send digital (the interface on a set with SSB, its computer not locked up by RF), worked directly in the
+    /// digital mode, the best margin. No relays carry it. Null when no pair reaches.
+    /// </summary>
+    static ConvoyReach? ByDigital(Caravan convoy, RadioRulesDef rules)
+    {
+        if (RadioDigital.Mode is not { } digital || CaravanRadios.BestDigital(convoy) is not { } modem) return null;
+        var start = new RelayNode(RadioEndpoint.BuiltIn(modem.parent, IntVec3.Zero, modem), convoy.Tile, convoy.LabelCap, convoy,
+            SiteMetres: RelayNode.SiteOf(convoy.Tile));
+        RelayNode? best = null;
+        double bestMargin = double.NegativeInfinity, bestMetres = 0;
+        foreach (Map map in Find.Maps.Where(m => m.IsPlayerHome))
+        {
+            foreach (CompRadio station in RadioNet.For(map).Stations)
+            {
+                if (!Phobos.Radio.Services.RadioFlare.Works(station.parent) || !RadioDigital.Can(station.parent)) continue;
+                double metres = Find.WorldGrid.ApproxDistanceInTiles(convoy.Tile, map.Tile) * rules.metresPerWorldTile;
+                foreach (RadioEndpoint end in RadioNet.StationEndpoints(station, RadioMod.Settings.metresPerCell))
+                {
+                    double site = RelayNode.SiteOf(map.Tile);
+                    if (LinkBudgetService.EvaluateWorld(start.End, start.Tile, start.SiteMetres, end, map.Tile, site, rules, out _, digital) is not { InTouch: true } link) continue;
+                    if (link.MarginDb <= bestMargin) continue;
+                    bestMargin = link.MarginDb;
+                    bestMetres = metres;
+                    best = new RelayNode(end, map.Tile, map.Parent.LabelCap, map, SiteMetres: site);
+                }
+            }
+        }
+        if (best == null) return null;
+        ConvoyLinks.Keep(convoy, new List<(RelayNode A, RelayNode B, ModeDef? Mode)> { (start, best, digital) });
+        double horizon = Propagation.RadioHorizonMetres(start.End.AntennaHeightMetres + start.SiteMetres, best.End.AntennaHeightMetres + best.SiteMetres);
+        string line = "PhobosRadioReach_InTouchDigital".Translate(best.Label.Named("HOME"), (bestMetres / 1000.0).ToString("0").Named("KM"),
+            bestMargin.ToString("0").Named("MARGIN")).Resolve();
+        if (Seen.Wants("radio.digital-reach", start.End.Thing)) Seen.Note("radio.digital-reach", start.End.Thing, bestMargin.ToString("0") + " dB by digital");
+        return new ConvoyReach(true, bestMetres / 1000.0, horizon / 1000.0, bestMargin, line, best.Tile, Digital: true);
     }
 
     // ---- Putting up a relay mast (Radio 0.22.0) ----

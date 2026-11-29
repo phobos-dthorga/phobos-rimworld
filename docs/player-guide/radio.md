@@ -476,6 +476,20 @@ voice) is the long-distance radio: along the ground a tile or two, and **round t
   **No receive preamplifier on HF**: the sky's own hiss is far louder than any receiver's, so it would gain nothing. HF's channels are
   3 kHz wide, not VHF's 25 kHz. With "Show the waterfall on the radio desk" on, the HF station has a **Waterfall** tab too.
 
+## Digital messages
+
+**When neither voice nor Morse gets through, digital may.** Fit the **digital interface** (Upgrades) to the HF station or the radio
+terminal; the radio desk needs the **all-mode transceiver** first.
+
+- It is decoded far below the noise, about 31 dB further than speech, but carries only a few words at a time: **a convoy with an HF
+  manpack stays in touch** (no advice, lessons or chats), and **a far town takes requests**: a trader, aid, a check-in.
+- **Fit a beacon monitor** too: it keeps the clock right, which digital needs (without it, a little weaker), and lists on the HF bands tab
+  which far towns each band is really open to this hour.
+- **Keep antennas away from the radio room**, or fit **ferrite chokes**: at 100 W or more into an antenna within 10 cells, RF gets back
+  in and locks up the digital computer while the set sends. The station's inspect text says so.
+- **Who listens matters**: by Morse and SSB, the colonist on radio watch with the most hours on the air copies weaker signals; a newcomer
+  needs a little more. Digital is decoded by the computer.
+
 ## Morse
 
 **A Morse key keeps a convoy in touch with home far beyond the reach of voice.** Fit the **Morse key** upgrade to a base station's desk,

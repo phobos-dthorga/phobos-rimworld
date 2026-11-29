@@ -37,27 +37,33 @@ public static class CaravanRadios
     /// The caravan's best radio with a Morse key of its own (Radio 0.86.0: the HF manpack), worn or packed, or null when it has none or
     /// nobody able to use one. Asked only when a convoy's voice search finds no way home.
     /// </summary>
-    public static CompRadio? BestKeyed(Caravan caravan)
+    public static CompRadio? BestKeyed(Caravan caravan) => BestWith(caravan, props => props.morseKey);
+
+    /// <summary>The caravan's best radio with a data modem of its own (Radio 0.89.0: the HF manpack), worn or packed, or null.</summary>
+    public static CompRadio? BestDigital(Caravan caravan) => BestWith(caravan, props => props.digitalModem);
+
+    /// <summary>The caravan's most powerful radio whose Def has what <paramref name="has"/> asks, worn or packed, or null when it has none or
+    /// nobody able to use one (Radio 0.89.0, from the Morse key's search).</summary>
+    static CompRadio? BestWith(Caravan caravan, System.Func<CompProperties_Radio, bool> has)
     {
         if (caravan.Faction != Faction.OfPlayer) return null;
         CompRadio? best = null;
         bool anyAble = false;
+        void Consider(CompRadio? radio)
+        {
+            if (radio == null || !has(radio.Props)) return;
+            if (best == null || radio.Props.transmitPowerWatts > best.Props.transmitPowerWatts) best = radio;
+        }
         foreach (Pawn pawn in caravan.PawnsListForReading)
         {
             if (!Able(pawn)) continue;
             anyAble = true;
             if (pawn.apparel == null) continue;
-            foreach (Apparel worn in pawn.apparel.WornApparel) ConsiderKeyed(worn.TryGetComp<CompRadio>(), ref best);
+            foreach (Apparel worn in pawn.apparel.WornApparel) Consider(worn.TryGetComp<CompRadio>());
         }
         if (!anyAble) return null;
-        foreach (Thing item in CaravanInventoryUtility.AllInventoryItems(caravan)) ConsiderKeyed(item.TryGetComp<CompRadio>(), ref best);
+        foreach (Thing item in CaravanInventoryUtility.AllInventoryItems(caravan)) Consider(item.TryGetComp<CompRadio>());
         return best;
-    }
-
-    static void ConsiderKeyed(CompRadio? radio, ref CompRadio? best)
-    {
-        if (radio == null || !radio.Props.morseKey) return;
-        if (best == null || radio.Props.transmitPowerWatts > best.Props.transmitPowerWatts) best = radio;
     }
 
     /// <summary>Whether this hand-held is worn (true) or packed in the goods (false): for the seen-in-play note.</summary>

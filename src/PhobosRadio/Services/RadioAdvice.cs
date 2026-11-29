@@ -31,7 +31,11 @@ public enum AdvicePlace
 }
 
 /// <summary>A home a person off the map reaches by radio: its map, the link's margin, and what the person reaches it through.</summary>
-public readonly record struct RemoteHome(double MarginDb, Map Home, bool Morse = false);
+public readonly record struct RemoteHome(double MarginDb, Map Home, bool Morse = false, bool Digital = false)
+{
+    /// <summary>Whether speech goes over it: not Morse, not digital (Radio 0.89.0).</summary>
+    public bool Speech => !Morse && !Digital;
+}
 
 /// <summary>
 /// Something that can say which colonies a person off the map reaches by radio: the Vehicle Framework tie-in, for convoys. Since Radio
@@ -249,6 +253,8 @@ public static class RadioAdvice
         foreach (RemoteHome remote in RemoteReach.Of(carer))
         {
             // Radio 0.40.0: by Morse, advice is held to a marginal link's share (the owner's card: a quarter).
+            // Radio 0.89.0: digital carries no advice at all (the owner's card: in touch, the logbook and requests only).
+            if (remote.Digital) continue;
             LinkOutcome outcome = rules.MarginBands.Classify(remote.MarginDb);
             if (remote.Morse) outcome = AdviceRule.Worse(outcome, LinkOutcome.Marginal);
             if (SeekAt(carer, def, remote.Home, outcome) is { } offer) return offer;

@@ -13,6 +13,8 @@ namespace Phobos.Radio.UI;
 /// </summary>
 public class ITab_RadioHfBands : ITab
 {
+    Vector2 scroll;
+
     public ITab_RadioHfBands()
     {
         size = new Vector2(460f, 420f);
@@ -47,8 +49,24 @@ public class ITab_RadioHfBands : ITab
                         reach.MufMHz.ToString("0.0").Named("MUF")).Resolve()
                     : "PhobosRadioHf_NoPath".Translate(reach.Km.Named("KM")).Resolve());
         }
+        // Radio 0.89.0: the beacon monitor's list, today's real openings beside the forecast's chance.
+        if (RadioUpgrades.Figure(station, RadioDigital.BeaconMonitor, 0f) >= 1f)
+        {
+            lines.Add("");
+            lines.Add("PhobosRadioHf_BeaconsTitle".Translate().Resolve());
+            foreach (HfForecast.HeardNow heard in HfForecast.Heard(station.Map))
+                lines.Add(heard.Places.Count == 0
+                    ? "PhobosRadioHf_BeaconsNone".Translate(heard.Band.LabelCap.Named("BAND")).Resolve()
+                    : "PhobosRadioHf_BeaconsOpen".Translate(heard.Band.LabelCap.Named("BAND"), string.Join(", ", heard.Places).Named("PLACES")).Resolve());
+            if (Phobos.Radio.Seen.Wants("radio.beacon-monitor", station)) Phobos.Radio.Seen.Note("radio.beacon-monitor", station);
+        }
+        // Radio 0.89.0: five bands run past the panel, so it scrolls (fault found adding 80, 15 and 10 m).
         Text.Font = GameFont.Small;
-        Widgets.Label(outer, string.Join("\n", lines));
+        string text = string.Join("\n", lines);
+        Rect view = new Rect(0f, 0f, outer.width - 16f, Text.CalcHeight(text, outer.width - 16f));
+        Widgets.BeginScrollView(outer, ref scroll, view);
+        Widgets.Label(view, text);
+        Widgets.EndScrollView();
         if (outlooks.Count > 0 && Phobos.Radio.Seen.Wants("radio.hf-band-panel", station))
             Phobos.Radio.Seen.Note("radio.hf-band-panel", station, outlooks.Count + " bands, sunspots " + HfService.SunspotsNow().ToString("0"));
     }
@@ -64,13 +82,20 @@ public static class HfRose
 {
     static readonly Dictionary<int, Material> colours = new();
 
-    /// <summary>Each band's colour, by its place in the band list (agent's choice: warm for the lower band, cool for the higher).</summary>
+    static readonly Color[] Palette =
+    {
+        new(1f, 0.42f, 0.24f, 0.85f), new(1f, 0.68f, 0.22f, 0.85f), new(0.55f, 0.92f, 0.38f, 0.85f), new(0.35f, 0.85f, 1f, 0.85f),
+        new(0.78f, 0.55f, 1f, 0.85f),
+    };
+
+    /// <summary>Each band's colour, by its place in the band list (agent's choice: warm for the lower bands, cool for the higher). Radio 0.89.0:
+    /// five, one a band from 80 m to 10 m; every band but the first had shared one cyan.</summary>
     public static Material ColourFor(int index) => ColourOf(index);
 
     static Material ColourOf(int index)
     {
         if (colours.TryGetValue(index, out Material? held) && held != null) return held;
-        Color c = index == 0 ? new Color(1f, 0.68f, 0.22f, 0.85f) : new Color(0.35f, 0.85f, 1f, 0.85f);
+        Color c = Palette[Mathf.Clamp(index, 0, Palette.Length - 1)];
         return colours[index] = MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.WorldOverlayTransparent, c, 3590);
     }
 

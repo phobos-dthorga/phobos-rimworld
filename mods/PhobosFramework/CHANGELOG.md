@@ -22,6 +22,15 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.391.0] - 2026-11-30 - Draft
+
+A convoy can be in touch by digital
+
+### Changed
+
+- **A convoy's reach home can say it is by digital only** (for modders: ConvoyReach's Digital), for D'thorga Radio Framework 0.89.0's
+  weak-signal digital: in touch, with no speech and no advice. Nothing else changes.
+
 ## [0.390.0] - 2026-11-30 - Draft
 
 Fallout lies where the wind takes it

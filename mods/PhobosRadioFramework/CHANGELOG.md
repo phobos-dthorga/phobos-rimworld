@@ -5,6 +5,12 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+### Added
+
+- **The short-range missile battery's pictures are in** (the owner's picks of 30 November 2026, the air-defence pilot): the launcher's
+  base and its turning rails, the fire-control radar's trailer and its turning dish. The battery still waits, unloaded, for the rest
+  of its family's pictures. The white circle the generator painted in each empty turntable is filled with its ring's own steel.
+
 ### Changed
 
 - **The art and sound records no longer ship in the mod's folder** (the owner's choice of 23 Nov 2026, in the docs rewrite).
@@ -22,6 +28,35 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+
+## [0.89.0] - 2026-11-30 - Draft
+
+Digital modes and the radio room (HF station upgrades, slice D)
+
+### Added
+
+- **Weak-signal digital** (the owner's cards of 30 November 2026; [HF station upgrades](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-hf-upgrades.md)), after FT8: decoded
+  about 21 dB below the noise, about 31 dB further than speech. The **digital interface** fits a set with single sideband (the HF
+  station, the terminal); the HF manpack has a modem and a GPS clock of its own. A convoy reached only by digital is in touch with no
+  advice, lessons or chats; a far town only digital reaches takes requests (trader, aid, check-in) and nothing else. Rows 861, 862.
+- **The all-mode transceiver** for the radio desk: single sideband and Morse on VHF and UHF, dearer, and needed before the desk takes
+  a digital interface (the owner's answer, as the agent read it; open on the Decisions page). Row 863.
+- **The beacon monitor**: the HF bands tab lists the far towns each band is really open to this hour, and it keeps the station's clock
+  synced, without which digital needs 3 dB more. Row 864.
+- **RF in the radio room**: 100 W or more into an antenna within 10 cells locks up the digital computer while it sends; **ferrite
+  chokes** cure it. Row 865.
+- **The operator's ear**: the most practised colonist on radio watch shifts what Morse and SSB need between tiles by up to 3 dB either
+  way, by their hours on the air. Row 866. Not yet tested in game, any of them.
+
+### Fixed
+
+- **The HF bands tab scrolls**: with five bands since 0.88.0 it ran past the bottom of the panel.
+- **The world map's band rose gives each band its own colour**: every band but the lowest had shared one.
+
+### Compatibility and limits
+
+- Digital is not carried by relays, as Morse is not. The channel ledger counts no digital use on the map yet, so many digital signals
+  sharing one channel is not modelled.
 
 ## [0.88.0] - 2026-11-30 - Draft
 

@@ -43,7 +43,7 @@ public class JobDriver_PhobosCallFaction : JobDriver, IRadioDeskCall
                 EndJobWith(JobCondition.Incompletable);
                 return;
             }
-            if (Faction is not { } faction || RadioDiplomacy.Reach(pawn.Map, faction) is not { } link)
+            if (Faction is not { } faction || RadioDiplomacy.RequestReach(pawn.Map, faction) is not { } link)
             {
                 Messages.Message("PhobosRadioCall_LostTouch".Translate(pawn.LabelShort.Named("PAWN"), (Faction?.Name ?? "?").Named("FACTION")).Resolve(),
                     new LookTargets(pawn), MessageTypeDefOf.RejectInput, historical: false);
@@ -82,7 +82,7 @@ public static class CallFactionMenu
         bool any = false;
         foreach (Faction faction in Find.FactionManager.AllFactionsVisibleInViewOrder)
         {
-            if (faction.IsPlayer || RadioDiplomacy.Reach(desk.Map, faction) is not { } link) continue;
+            if (faction.IsPlayer || RadioDiplomacy.RequestReach(desk.Map, faction) is not { } link) continue;
             any = true;
             string label = "PhobosRadioCall_MenuCall".Translate(faction.Name.Named("FACTION"), link.Settlement.LabelCap.Named("SETTLEMENT"),
                 LinkText.OutcomeLabel(RadioDiplomacy.Line(link)).Named("LINE")).Resolve();

@@ -164,6 +164,8 @@
       <li Class="CompProperties_Breakdownable" />
       <li Class="Phobos.Radio.CompProperties_Radio">
         <isStation>true</isStation>
+        <!-- Radio 0.89.0: a software radio works every mode, single sideband included, so it takes a digital interface as it is. -->
+        <allMode>true</allMode>
         <!-- A software radio: its Waterfall tab always shows. -->
         <waterfallBuiltIn>true</waterfallBuiltIn>
         <bands>

@@ -44,6 +44,8 @@
     <dutyCycle>0.4</dutyCycle>
     <transmitEfficiency>0.6</transmitEfficiency>
     <keyed>true</keyed>
+    <!-- Radio 0.89.0: copied by ear, so the operator's practice shifts what it needs (docs/development/radio-hf-upgrades.md). -->
+    <byEar>true</byEar>
   </Phobos.Radio.ModeDef>
 
   <!-- AM voice (Radio 0.49.0), the aviation bands' mode: double-sideband speech fits an 8.33 kHz channel (ICAO's narrowest), so 6 kHz of
@@ -70,6 +72,23 @@
     <requiredSnrDb>10</requiredSnrDb>
     <dutyCycle>0.2</dutyCycle>
     <transmitEfficiency>0.4</transmitEfficiency>
+    <byEar>true</byEar>
+  </Phobos.Radio.ModeDef>
+
+  <!-- Weak-signal digital (Radio 0.89.0; docs/development/radio-hf-upgrades.md, the owner's cards of 30 Nov 2026), after FT8: decodes at about
+       -21 dB signal-to-noise in 2.5 kHz and sends in alternate 15-second periods (sourced: Franke, Somerville and Taylor, "The FT4 and FT8
+       Communication Protocols", QEX July/August 2020; radio-reference-checks.md), so keyed half the time. A constant envelope, so its
+       amplifier runs as efficiently as FM's (0.6, authored). It rides on an SSB transmitter, so only a set with SSB sends it. Its clock must be
+       synced to about a second (the same paper); without it, it needs more (the rules' unsyncedDigitalDb). -->
+  <Phobos.Radio.ModeDef>
+    <defName>PhobosRadio_DigitalWeak</defName>
+    <label>weak-signal digital</label>
+    <description>Short messages sent by computer as tones over single sideband, decoded far below the noise, about 21 dB under it: slow, and it carries no talk, only a few words at a time.</description>
+    <bandwidthHz>2500</bandwidthHz>
+    <requiredSnrDb>-21</requiredSnrDb>
+    <dutyCycle>0.5</dutyCycle>
+    <transmitEfficiency>0.6</transmitEfficiency>
+    <needsTimeSync>true</needsTimeSync>
   </Phobos.Radio.ModeDef>
 
   <Phobos.Radio.ModeDef>

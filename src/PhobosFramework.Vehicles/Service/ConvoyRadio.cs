@@ -10,7 +10,10 @@ namespace Phobos.VehicleSystems;
 /// home it reaches (Framework 0.330.0, for advice by radio), or -1.</summary>
 /// <remarks><paramref name="Morse"/> (Framework, with Radio 0.40.0): in touch only by Morse, which carries no speech: the radio's advice is held
 /// to a marginal link's share, and nothing that needs talk (a lesson, a chat) goes over it.</remarks>
-public readonly record struct ConvoyReach(bool InTouch, double DistanceKm, double HorizonKm, double MarginDb, string Line, int HomeTile = -1, bool Morse = false);
+/// <para>Framework 0.391.0: <paramref name="Digital"/>, reached only by weak-signal digital (the radio's HF station upgrades): in touch, but
+/// with no speech and no advice.</para>
+public readonly record struct ConvoyReach(bool InTouch, double DistanceKm, double HorizonKm, double MarginDb, string Line, int HomeTile = -1, bool Morse = false,
+    bool Digital = false);
 
 /// <summary>Something that can answer whether a convoy is in radio reach of home: the Radio Framework's tie-in, when it is installed.</summary>
 public interface IConvoyReachSource

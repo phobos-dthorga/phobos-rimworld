@@ -34,7 +34,7 @@ public static class FactionDoctors
     private static Dictionary<Faction, Pawn> mechanics = new();
     private static Dictionary<Faction, int> lastOpened = new();
     private static Dictionary<Faction, int> lastUse = new();
-    private static readonly Dictionary<(object origin, Faction? only, bool forHelp), (int tick, FactionDoctorLink? link)> reach = new();
+    private static readonly Dictionary<(object origin, Faction? only, bool forHelp, bool digital), (int tick, FactionDoctorLink? link)> reach = new();
     private static readonly HashSet<(Faction faction, SkillDef skill)> wanted = new();
     // Scribe's working lists for the dictionaries above: kept between its passes over a load.
     private static List<Faction>? doctorKeys, mechanicKeys, openedKeys, useKeys;
@@ -211,29 +211,34 @@ public static class FactionDoctors
     /// the map or convoy searched for, kept a while; <paramref name="froms"/> its radio's ends, tried in turn until one reaches.
     /// </summary>
     public static FactionDoctorLink? Reach(object origin, PlanetTile tile, System.Func<IReadOnlyList<RelayNode>> froms) =>
-        On ? ReachFor(origin, tile, froms, null, forHelp: true) : null;
+        On ? ReachFor(origin, tile, froms, null, forHelp: true, digital: false) : null;
 
     /// <summary>
     /// The settlement of a faction that is not hostile and has radio, that this place reaches, to talk with (Radio 0.29.0: a radio friend),
     /// allies first; or of <paramref name="only"/> that faction. Kept a while, as the doctors' search is.
     /// </summary>
-    public static FactionDoctorLink? ReachToTalk(object origin, PlanetTile tile, System.Func<IReadOnlyList<RelayNode>> froms, Faction? only = null) =>
-        ReachFor(origin, tile, froms, only, forHelp: false);
+    /// <para>Radio 0.89.0: with <paramref name="digital"/>, a settlement no voice reaches may still be reached directly by weak-signal digital
+    /// (short requests and the logbook only, never talk); the link's mode then says so.</para>
+    public static FactionDoctorLink? ReachToTalk(object origin, PlanetTile tile, System.Func<IReadOnlyList<RelayNode>> froms, Faction? only = null,
+        bool digital = false) =>
+        ReachFor(origin, tile, froms, only, forHelp: false, digital);
 
     /// <summary>Whether a faction would talk now: not hostile, not hidden or defeated, keeping a radio (its settlements' kit, Radio 0.77.0).</summary>
     public static bool Talks(Faction faction) =>
         !faction.IsPlayer && !faction.Hidden && !faction.defeated && SettlementRadios.HasRadio(faction) && StandingOf(faction) != FactionStanding.Hostile;
 
-    private static FactionDoctorLink? ReachFor(object origin, PlanetTile tile, System.Func<IReadOnlyList<RelayNode>> froms, Faction? only, bool forHelp)
+    private static FactionDoctorLink? ReachFor(object origin, PlanetTile tile, System.Func<IReadOnlyList<RelayNode>> froms, Faction? only, bool forHelp,
+        bool digital)
     {
         int now = Find.TickManager.TicksGame;
         var rules = RadioRulesDef.Current;
-        var key = (origin, only, forHelp);
+        var key = (origin, only, forHelp, digital);
         if (reach.TryGetValue(key, out var held) && now - held.tick < rules.factionReachKeepTicks)
             return held.link != null && (forHelp ? TermsOf(held.link.Faction) != FactionTerms.Refused : Talks(held.link.Faction)) ? held.link : null;
         if (reach.Count > 64) reach.Clear();
         IReadOnlyList<RelayNode> ends = froms();
         FactionDoctorLink? found = ends.Count == 0 ? null : Search(origin, tile, ends, rules, only, forHelp);
+        if (found == null && digital && ends.Count > 0) found = SearchDigital(tile, ends, rules, only);
         reach[key] = (now, found);
         return found;
     }
@@ -272,6 +277,38 @@ public static class FactionDoctors
             }
         }
         return null;
+    }
+
+    /// <summary>
+    /// A settlement of a faction that talks, reached directly by weak-signal digital from an end that can send it (Radio 0.89.0;
+    /// docs/development/radio-hf-upgrades.md): allies first, then the best margin. A settlement's HF set decodes digital (an agent default:
+    /// any settlement radio with an HF band). No relays carry it. Asked only when voice found none, for requests.
+    /// </summary>
+    private static FactionDoctorLink? SearchDigital(PlanetTile tile, IReadOnlyList<RelayNode> froms, RadioRulesDef rules, Faction? only)
+    {
+        if (RadioDigital.Mode is not { } digital) return null;
+        var senders = froms.Where(from => from.End.Thing != null && RadioDigital.Can(from.End.Thing)).ToList();
+        if (senders.Count == 0) return null;
+        FactionDoctorLink? best = null;
+        bool bestAlly = false;
+        foreach (Settlement settlement in Find.WorldObjects.Settlements)
+        {
+            if (settlement.Faction is not { } faction || (only != null && faction != only) || !Talks(faction)) continue;
+            if (Find.WorldGrid.ApproxDistanceInTiles(tile, settlement.Tile) > rules.factionSearchTiles) continue;
+            if (EndOf(settlement) is not { } end || !end.End.Bands.Any(band => band.path == BandPath.Hf)) continue;
+            bool ally = StandingOf(faction) == FactionStanding.Ally;
+            if (bestAlly && !ally) continue;
+            foreach (RelayNode from in senders)
+            {
+                if (LinkBudgetService.EvaluateWorld(from, end, rules, digital) is not { InTouch: true } link) continue;
+                if (best != null && ally == bestAlly && link.MarginDb <= best.MarginDb) continue;
+                best = new FactionDoctorLink(faction, settlement, link.MarginDb, link.Band, digital, 0);
+                bestAlly = ally;
+            }
+        }
+        if (best != null && Seen.Wants("radio.digital-faction", null))
+            Seen.Note("radio.digital-faction", null, best.Faction.Name + ", " + best.MarginDb.ToString("0") + " dB by digital");
+        return best;
     }
 
     /// <summary>The rules' settlement radio as a far end on no settlement (Radio 0.70.0: a rare station's).</summary>
