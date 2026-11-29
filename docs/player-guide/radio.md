@@ -267,6 +267,26 @@ Empire's** stations are the strongest of all. Every call, friend, doctor and nei
   carry and warn of a hostile town close by. It all goes in the station's **Log**.
 - All of it, word of mouth aside, follows the setting **Colonists talk on the radio by themselves** (on).
 
+## Where the radio cannot reach: word of mouth
+
+**Neighbours with no radio, or out of your stations' reach, still help, more slowly and in person** (Radio Framework 0.81.0). A relay
+or repeater that brings a radio town into reach hands it back to the radio, which is quicker and surer.
+
+- **Raids warned of in person**: when no radar or radio warned of a raid, visitors on your map, or a town within 8 tiles your radio
+  cannot reach, may have seen the raiders: about **one time in three** they warn you, and the raid comes **half as much later** as a
+  radio warning gives. Setting: **Travellers and neighbours warn of raids in person** (on).
+- **A runner with a request**: about once a fortnight, a friendly town your radio cannot reach, within **12 tiles**, may send a runner
+  asking for your healer or builder. Say yes, then **form a caravan** with a colonist good enough at that skill and send them to the
+  town within **ten days**: **12 goodwill** when they arrive. It follows **Neighbours ask for help (by radio, or by runner)** (on).
+- **Pen friends**: a colonist who gets on well with a visitor from such a faction keeps in touch. Each later caravan or visit of that
+  faction brings a **letter** (**+3**) or the **friend in person** (**+5**), with news; and word of their death when it comes.
+- **Ask a caravan to send another**: select a colonist, **right-click the trader**, and pick the kind of caravan. The game's own
+  terms: an **ally**, a good season, **15 goodwill**; it comes in about **two days**. Most useful with the comms console set to need
+  radio reach.
+- **A visiting healer**: select a colonist, **right-click a visitor with Medicine 6 or more**, and ask them to **stay by your doctors**.
+  While they stay, they talk a weaker doctor through tending and operations, on another faction's doctor's terms (free for an ally once
+  a day, **3 goodwill** a time for a neutral faction, never below 0).
+
 ## A radio friend
 
 **A colonist with a radio can make a friend at another faction's settlement and chat with them as recreation.** Nothing to press: a

@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.80.1, built 29 November 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.81.0, built 29 November 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -180,7 +180,8 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Colonists take cover on a sighting | When a colonist with a hand-held sees raiders or manhunting animals arrive and calls it in, everyone in touch who does not fight (cannot do violence, or carries no weapon) and is outdoors goes indoors for about an hour, or until the threat is gone. A station's standing orders must allow it too | On |
 | Display mode | How much of the working to show: **Plain** (bars and a reason), **Operator** (adds the band and the margin) or **Engineer** (every term). The outcome is the same in each | Plain |
 | Other factions' doctors and mechanics give advice by radio | When none of your colonists can help, a doctor or mechanic at another faction's settlement in radio reach talks your colonist through tending, an operation or a vehicle repair: allies free once a day, a neutral faction for 3 goodwill a call, never below 0 | On |
-| Neighbours ask for help by radio | About once a fortnight, a friendly neighbour in radio reach asks by letter for your best doctor or mechanic on the radio for an hour. Yes earns 5 goodwill once the hour is done; no costs nothing | On |
+| Neighbours ask for help (by radio, or by runner) | About once a fortnight, a friendly neighbour in radio reach asks by letter for your best doctor or mechanic on the radio for an hour. Yes earns 5 goodwill once the hour is done; no costs nothing. A town your radio cannot reach, within 12 tiles, may send a runner instead: say yes and send someone good enough to that town as a caravan within ten days, for 12 goodwill | On |
+| Travellers and neighbours warn of raids in person | When no radar or radio warned of a raid, visitors on your map, or a nearby town your radio cannot reach, may have seen the raiders: about one time in three they warn you, and the raid comes half as much later as a radio warning gives | On |
 | Radio advice during surgery | A more skilled colonist in radio touch can talk a surgeon through an operation, raising its chance of success; a dropped call leaves the surgeon at their own skill | On |
 | Jamming reaches radios | A jammer switched to radios (the Busbar's jammer mast, with D'thorga Vehicles) drowns every radio for a long way around, **your own included**: talk, remote-driven vehicles and radio-linked turrets fail, while a radio close to its station, a strong one or Morse gets through. Off, jammers blind radar only | On |
 | The comms console needs radio reach | On, the comms console lists only the factions your stations reach by radio (through relays and, with HF, by the sky) | Off |

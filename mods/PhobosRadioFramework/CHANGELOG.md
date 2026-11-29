@@ -23,6 +23,32 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.81.0] - 2026-11-29 - Draft
+
+Word of mouth: raids warned of, runners, pen friends, caravans asked for and visiting healers
+
+### Added
+
+- **Travellers and neighbours warn of raids in person** (the owner's direction of 29 November 2026: what the radio gives, a colony
+  learns more slowly by word of mouth): when no radar or radio warned of a raid, visitors on the map, or a nearby town the radio cannot
+  reach, warn of it about one time in three, and it comes half as much later as a radio warning gives. A new setting, on.
+- **A runner with a request**: a town the radio cannot reach, within 12 tiles, may send a runner asking for your healer or builder. Say
+  yes and send them as a caravan within ten days, for 12 goodwill. Under the renamed setting "Neighbours ask for help (by radio, or by
+  runner)".
+- **Pen friends by caravan**: a colonist who gets on well with a visitor from a faction the radio cannot reach keeps in touch; later
+  caravans bring letters, the friend in person, or word of their death.
+- **Ask a caravan to send another**: right-click a trader of a faction the radio cannot reach to have another caravan sent, on the game's
+  own terms (an ally, 15 goodwill, the game's wait). It arrives in about two days.
+- **A visiting healer**: right-click a visitor with Medicine 6 or more from a faction the radio cannot reach, to have them stay by your
+  doctors and talk them through tending and operations, on another faction's doctor's terms, in person.
+- Two dev actions: Runner with a request now, and Pen friend letter now (selected colonist). The new words and the letter's mood figures
+  are agent-authored, for the owner's review. Not yet tested in game.
+
+### Save compatibility
+
+- Safe to add to a save in play: runners' requests and pen friendships are saved; a healer asked to stay by is forgotten on a load and
+  asked again.
+
 ## [0.80.1] - 2026-11-29 - Draft
 
 The dual-band radio inside a vehicle shows its own picture

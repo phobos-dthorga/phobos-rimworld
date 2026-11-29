@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Word of mouth, the rest of life on the air's group G (Radio 0.81.0; docs/development/radio-life-on-the-air.md, RN45 to RN49, the owner's
+    direction of 29 Nov 2026). What the radio gives, a colony learns more slowly from people in person, where the radio cannot reach. Mood
+    figures are the agent's, authored [A], for the owner to revise; the words are agent-authored, for the owner's review.
+  -->
+
+  <!-- RN48, RN49: a colonist walks over to ask another faction's person something in person. -->
+  <JobDef>
+    <defName>PhobosRadio_TalkInPerson</defName>
+    <driverClass>Phobos.Radio.Services.JobDriver_PhobosTalkInPerson</driverClass>
+    <reportString>going to talk with TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <!-- RN46: a runner's request for a colonist to come. -->
+  <LetterDef ParentName="CustomChoiceLetterBase">
+    <defName>PhobosRadio_RunnerRequest</defName>
+    <letterClass>Phobos.Radio.Services.ChoiceLetter_PhobosRunner</letterClass>
+  </LetterDef>
+
+  <!-- RN46: why a faction's goodwill rose: a colonist came to help them in person. -->
+  <HistoryEventDef>
+    <defName>PhobosRadio_HelpedInPerson</defName>
+    <label>came to help them in person</label>
+  </HistoryEventDef>
+
+  <!-- RN47: word from a pen friend, by letter or in person. -->
+  <ThoughtDef>
+    <defName>PhobosRadio_PenFriendLetter</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>letter from a friend</label>
+        <description>A caravan brought me a letter from my friend far away. Folded small, a little worn from the road, and all about how they are. I read it twice.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>my friend came to visit</label>
+        <description>My friend from far away came with the caravan this time. We talked until it was time for them to go.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

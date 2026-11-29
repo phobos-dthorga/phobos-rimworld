@@ -393,6 +393,8 @@ public static class RadioWordOfMouth
             {
                 if (lord.faction is not { } faction || faction.IsPlayer || faction.HostileTo(Faction.OfPlayer) || !heard.Add(lord.loadID)) continue;
                 if (lord.ownedPawns.FirstOrDefault(p => p.Spawned && p.RaceProps.Humanlike) is not { } teller) continue;
+                // Radio 0.81.0 (RN47): the group brings pen friends' letters, or the friend in person.
+                RadioPenFriends.GroupArrived(lord, faction, map);
                 Tell(teller, faction, map);
             }
         }

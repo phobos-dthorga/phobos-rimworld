@@ -229,6 +229,8 @@ public sealed class RadioTraderOrder : IExposable
     public int ambush;
     public Faction? ambusher;
     public string from = "";
+    /// <summary>Asked for in person, of a departing caravan, not by radio (Radio 0.81.0, RN48): its arrival notes its own sighting.</summary>
+    public bool byWord;
 
     public RadioTraderOrder() { }
 
@@ -252,6 +254,7 @@ public sealed class RadioTraderOrder : IExposable
         Scribe_Values.Look(ref ambush, "ambush");
         Scribe_References.Look(ref ambusher, "ambusher");
         Scribe_Values.Look(ref from, "from", "");
+        Scribe_Values.Look(ref byWord, "byWord");
     }
 }
 
@@ -322,7 +325,11 @@ public class GameComponent_PhobosRadioDiplomacy : GameComponent
         var before = new HashSet<Pawn>(map.mapPawns.SpawnedPawnsInFaction(order.faction!));
         var parms = new IncidentParms { target = map, faction = order.faction, traderKind = order.kind, forced = true };
         if (!IncidentDefOf.TraderCaravanArrival.Worker.TryExecute(parms)) return false;
-        if (Seen.Wants("radio.trader-arrived", null)) Seen.Note("radio.trader-arrived", null, order.faction!.Name + " from " + order.from);
+        if (order.byWord)
+        {
+            if (Seen.Wants("radio.ask-caravan", null, "arrived")) Seen.Note("radio.ask-caravan", null, order.faction!.Name + ", asked of " + order.from, "arrived");
+        }
+        else if (Seen.Wants("radio.trader-arrived", null)) Seen.Note("radio.trader-arrived", null, order.faction!.Name + " from " + order.from);
         if (order.ambush != 1) return true;
         foreach (Pawn pawn in map.mapPawns.SpawnedPawnsInFaction(order.faction!))
         {

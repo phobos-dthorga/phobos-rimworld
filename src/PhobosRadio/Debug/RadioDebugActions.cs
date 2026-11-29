@@ -189,4 +189,27 @@ public static class RadioDebugActions
         }
         Log.Message(sb.Length == 0 ? "[PhobosRadio] Select a visitor first." : "[PhobosRadio] Word of mouth:\n" + sb);
     }
+
+    /// <summary>Radio 0.81.0 (RN46): a runner comes now with a request, for testing.</summary>
+    [DebugAction(Category, "Runner with a request now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void RunnerNow() => RadioRunners.TrySend(forced: true);
+
+    /// <summary>Radio 0.81.0 (RN47): each selected colonist with a pen friend hears from them now, as if a caravan had come, for testing.</summary>
+    [DebugAction(Category, "Pen friend letter now (selected colonist)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void PenFriendLetterNow()
+    {
+        var sb = new StringBuilder();
+        foreach (var selected in Find.Selector.SelectedObjects)
+        {
+            if (selected is not Pawn { IsColonist: true, Map: { } map } pawn) continue;
+            if (RadioPenFriends.Of(pawn) is not { } held)
+            {
+                sb.AppendLine($"  {pawn.LabelShortCap}: no pen friend");
+                continue;
+            }
+            RadioPenFriends.Deliver(pawn, held, map, inPerson: false);
+            sb.AppendLine($"  {pawn.LabelShortCap}: word from {held.Friend.LabelShortCap}");
+        }
+        Log.Message(sb.Length == 0 ? "[PhobosRadio] Select a colonist first." : "[PhobosRadio] Pen friends:\n" + sb);
+    }
 }

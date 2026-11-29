@@ -274,6 +274,10 @@ flowchart LR
 - [The world answers, as built](radio-life-on-the-air.md#as-built-radio-framework-0800-29-nov-2026) (Radio 0.80.0, RN11, RN14, RN24):
   the gossip hour, a radio friend's call and condolences reach only factions the colony's stations reach, relays and repeaters included, so
   a relay towards the neighbours brings them into the evening. Word of mouth from visiting groups (RN44) needs no reach at all.
+- [Word of mouth, the rest of group G](radio-life-on-the-air.md#word-of-mouth-the-rest-of-group-g-radio-framework-0810-29-nov-2026) (Radio
+  0.81.0, RN45 to RN49): raid warnings in person, runners, pen friends, a caravan asked for in person and a visiting healer stand in for
+  the radio only with a faction it cannot reach, by the same search as faction calls, relays and repeaters included. So **a relay that
+  brings a radio town into reach hands it back to the radio**, quicker and surer; word of mouth stays for towns no kit can reach.
 
 - [Radar and air defence, as built](radar-and-air-defence.md#slices-1-and-2-as-built-28-nov-2026) (Radio 0.74.0): the radar data
   link shares a radar's picture with another colony whose base stations its own reach by radio, relays and repeaters included, so a radar

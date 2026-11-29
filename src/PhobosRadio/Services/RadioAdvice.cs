@@ -26,6 +26,8 @@ public enum AdvicePlace
     AtDesk,
     /// <summary>At another faction's settlement (Radio 0.26.0): their doctor, never on the player's maps.</summary>
     Afar,
+    /// <summary>A visiting healer on the carer's map, asked to stay by (Radio 0.81.0, RN49): no radio on either side.</summary>
+    InPerson,
 }
 
 /// <summary>A home a person off the map reaches by radio: its map, the link's margin, and what the person reaches it through.</summary>
@@ -84,8 +86,11 @@ public sealed class AdviceOffer
         Place = place;
         Station = station;
         Aid = aid != null;
+        // Radio 0.81.0 (RN49): a visiting healer talks the carer through in person, not by radio.
         Reason = faction != null
-            ? (aid != null ? "PhobosRadioAdvice_ReasonFactionAid" : "PhobosRadioAdvice_ReasonFaction").Translate(adviser.LabelShort.Named("ADVISER"),
+            ? (place == AdvicePlace.InPerson
+                ? (aid != null ? "PhobosRadioWoM_ReasonInPersonAid" : "PhobosRadioWoM_ReasonInPerson")
+                : (aid != null ? "PhobosRadioAdvice_ReasonFactionAid" : "PhobosRadioAdvice_ReasonFaction")).Translate(adviser.LabelShort.Named("ADVISER"),
                 faction.Name.Named("FACTION"), def.skill.label.Named("SKILL"), SkillLifts.OwnLevel(adviser, def.skill).Named("LEVEL"),
                 (aid ?? "").Named("AID")).Resolve()
             : (aid != null ? "PhobosRadioAdvice_ReasonAid" : "PhobosRadioAdvice_Reason").Translate(adviser.LabelShort.Named("ADVISER"),
@@ -203,6 +208,30 @@ public static class RadioAdvice
     public static AdviceOffer? Seek(Pawn carer, RadioAdviceDef def)
     {
         if (!Enabled(def) || carer.skills == null) return null;
+        // Radio 0.81.0 (RN49): when nobody by radio can help, a visiting healer asked to stay by, in person.
+        return SeekByRadio(carer, def) ?? (carer.Spawned ? SeekInPerson(carer, def) : null);
+    }
+
+    /// <summary>
+    /// A visiting healer on the carer's map, asked to stay by (Radio 0.81.0, RN49), for medicine another faction's doctor could give: awake and
+    /// well, on no other call, on their faction's terms, more skilled than the carer; in person, so on a clean line. Or null.
+    /// </summary>
+    private static AdviceOffer? SeekInPerson(Pawn carer, RadioAdviceDef def)
+    {
+        if (!def.fromFactions || def.trade || def.skill != SkillDefOf.Medicine) return null;
+        if (RadioHealers.On(carer.Map) is not { } healer || healer == carer || byAdviser.ContainsKey(healer) || healer.Faction is not { } faction) return null;
+        if (healer.Downed || !healer.Awake() || healer.InMentalState || FactionDoctors.TermsOf(faction) == FactionTerms.Refused) return null;
+        var rules = RadioRulesDef.Current;
+        int own = SkillLifts.OwnLevel(carer, def.skill);
+        double aidShare = AidShare(carer, def, LinkOutcome.Clean, out string? aid, out bool picture);
+        int level = AdviceRule.EffectiveLevel(own, SkillLifts.OwnLevel(healer, def.skill),
+            AdviceRule.Share(LinkOutcome.Clean, rules.adviceShareSolid, rules.adviceShareMarginal, aidShare));
+        return level <= own ? null : new AdviceOffer(carer, healer, def, level, LinkOutcome.Clean, AdvicePlace.InPerson, null, aid, faction, picture: picture);
+    }
+
+    /// <summary>The best adviser by radio for a carer now (before Radio 0.81.0, the whole of <see cref="Seek"/>), or null.</summary>
+    private static AdviceOffer? SeekByRadio(Pawn carer, RadioAdviceDef def)
+    {
         var rules = RadioRulesDef.Current;
         if (carer.Spawned)
         {
@@ -438,8 +467,9 @@ public static class RadioAdvice
         var rules = RadioRulesDef.Current;
         foreach (Map map in Find.Maps)
         {
-            // Radio 0.25.0: a map with no station is looked at too when a cross-band vehicle there gives its people a way home.
-            if (RadioNet.For(map).Stations.Count == 0 && !RemoteReach.Serves(map)) continue;
+            // Radio 0.25.0: a map with no station is looked at too when a cross-band vehicle there gives its people a way home; and (Radio
+            // 0.81.0, RN49) when a visiting healer has been asked to stay by.
+            if (RadioNet.For(map).Stations.Count == 0 && !RemoteReach.Serves(map) && RadioHealers.On(map) == null) continue;
             foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
             {
                 // After a load: an adviser still on a call nothing keeps steps away from the radio; the call is opened again below.
@@ -469,7 +499,7 @@ public static class RadioAdvice
         var call = new AdviceCall(offer);
         calls[offer.Carer] = call;
         byAdviser[offer.Adviser] = call;
-        if (offer.Place is AdvicePlace.InBed or AdvicePlace.Afar)
+        if (offer.Place is AdvicePlace.InBed or AdvicePlace.Afar or AdvicePlace.InPerson)
         {
             GoLive(call);
             return;
@@ -495,7 +525,7 @@ public static class RadioAdvice
         if (call.Live) return;
         AdviceOffer offer = call.Offer;
         // Radio 0.26.0: another faction's doctor comes on their terms (an ally's day, a neutral faction's goodwill), or not at all.
-        if (offer.Faction is { } faction && !FactionDoctors.Charge(faction, offer.Adviser, offer.Carer, offer.Def.skill))
+        if (offer.Faction is { } faction && !FactionDoctors.Charge(faction, offer.Adviser, offer.Carer, offer.Def.skill, offer.Place == AdvicePlace.InPerson))
         {
             End(call, dropped: false);
             return;
@@ -507,7 +537,7 @@ public static class RadioAdvice
         // Radio 0.26.0, the Elmer: the carer learns the skill half again as fast while talked through (the owner's card).
         SkillLifts.Teach(offer.Carer, offer.Def.skill, RadioRulesDef.Current.adviceLearnFactor);
         if (Seen.Wants("radio.elmer", offer.Carer, offer.Def.act)) Seen.Note("radio.elmer", offer.Carer, offer.Def.skill.label, offer.Def.act);
-        string variant = offer.Def.act + (offer.Faction != null ? "-faction" : "");
+        string variant = offer.Def.act + (offer.Place == AdvicePlace.InPerson ? "-in-person" : offer.Faction != null ? "-faction" : "");
         if (offer.Picture && Seen.Wants("radio.advice-picture", offer.Carer, offer.Def.act)) Seen.Note("radio.advice-picture", offer.Carer, offer.Def.skill.label, offer.Def.act);
         if (Seen.Wants("radio.advice", offer.Adviser, variant))
             Seen.Note("radio.advice", offer.Adviser, offer.Carer.LabelShort + " at " + offer.Def.skill.label + " " + offer.Level + ", " + offer.Place, variant);
@@ -519,6 +549,12 @@ public static class RadioAdvice
         AdviceOffer offer = call.Offer;
         Pawn carer = offer.Carer, adviser = offer.Adviser;
         if (carer.Destroyed || carer.Dead || !carer.Spawned || !Matches(carer.CurJob, offer.Def) || !Enabled(offer.Def)) return false;
+        if (offer.Place == AdvicePlace.InPerson)
+        {
+            // A visiting healer (Radio 0.81.0, RN49): the call holds while they stay on the carer's map, awake and well, still asked, and friendly.
+            if (RadioHealers.On(carer.Map) != adviser || adviser.Downed || !adviser.Awake() || adviser.InMentalState) return true;
+            return offer.Faction == null || FactionDoctors.StandingOf(offer.Faction) == FactionStanding.Hostile ? true : null;
+        }
         if (offer.Place == AdvicePlace.Afar)
         {
             // Another faction's doctor: the call holds while the faction will still help and the carer is in touch.
@@ -565,14 +601,15 @@ public static class RadioAdvice
     {
         Pawn adviser = offer.Adviser;
         // Radio 0.26.0: another faction's doctor is paid for on their terms; a colonist adviser gains a little Social for the time booked.
-        if (offer.Faction is { } faction) FactionDoctors.Charge(faction, adviser, offer.Carer, offer.Def.skill);
+        if (offer.Faction is { } faction) FactionDoctors.Charge(faction, adviser, offer.Carer, offer.Def.skill, offer.Place == AdvicePlace.InPerson);
         else if (adviser.Spawned && adviser.skills != null)
         {
             var rules = RadioRulesDef.Current;
             adviser.skills.Learn(SkillDefOf.Social, rules.adviceTeachSocialPerTick * offer.Def.bookedTicks);
             if (Seen.Wants("radio.elmer-teacher", adviser)) Seen.Note("radio.elmer-teacher", adviser, offer.Carer.LabelShort + ", booked");
         }
-        if (adviser.Spawned && offer.Place != AdvicePlace.InBed && !byAdviser.ContainsKey(adviser) && Interruptible(adviser) && !adviser.Drafted)
+        // A visiting healer (RN49) is another faction's person: never given a job of ours.
+        if (adviser.Spawned && offer.Place is not (AdvicePlace.InBed or AdvicePlace.InPerson) && !byAdviser.ContainsKey(adviser) && Interruptible(adviser) && !adviser.Drafted)
         {
             Job job = JobMaker.MakeJob(RadioAdviceDefOf.PhobosRadio_AdviseByRadioBooked, offer.Carer, offer.Station == null ? LocalTargetInfo.Invalid : offer.Station);
             // The booked time rides on the job's count: this job hauls nothing.
@@ -588,7 +625,7 @@ public static class RadioAdvice
             Worked(offer);
         }
         if (lastSaid.Count > 256) lastSaid.Clear();
-        string variant = offer.Def.act + (offer.Faction != null ? "-faction" : "") + (offer.Carer.Spawned ? "" : "-road");
+        string variant = offer.Def.act + (offer.Place == AdvicePlace.InPerson ? "-in-person" : offer.Faction != null ? "-faction" : "") + (offer.Carer.Spawned ? "" : "-road");
         if (Seen.Wants("radio.advice", offer.Adviser, variant))
             Seen.Note("radio.advice", offer.Adviser, offer.Carer.LabelShort + " at " + offer.Def.skill.label + " " + offer.Level + (offer.Aid ? ", with the aid" : ""), variant);
     }
@@ -690,6 +727,11 @@ public class GameComponent_RadioAdvice : GameComponent
         RadioBroadcast.Clear();
         RadioSilentKey.Clear();
         RadioWordOfMouth.Clear();
+        // Radio 0.81.0: word of mouth, the rest of group G.
+        RadioRunners.Clear();
+        RadioPenFriends.Clear();
+        RadioHealers.Clear();
+        InPersonTalks.Clear();
     }
 
     public override void ExposeData()
@@ -701,6 +743,8 @@ public class GameComponent_RadioAdvice : GameComponent
         RadioQsl.ExposeData();
         RadioGossipHour.ExposeData();
         RadioSilentKey.ExposeData();
+        RadioRunners.ExposeData();
+        RadioPenFriends.ExposeData();
     }
 
     public override void GameComponentTick()
@@ -731,6 +775,9 @@ public class GameComponent_RadioAdvice : GameComponent
             RadioSilentKey.Hourly();
             RadioGossipHour.Hourly();
             RadioWordOfMouth.Hourly();
+            // Radio 0.81.0 (RN46, RN47): runners' requests and their caravans, and pen friends made among visiting groups.
+            RadioRunners.Hourly();
+            RadioPenFriends.Hourly();
         }
     }
 

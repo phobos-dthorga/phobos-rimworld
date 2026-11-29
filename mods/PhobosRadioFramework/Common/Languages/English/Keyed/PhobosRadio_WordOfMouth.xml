@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Word of mouth, the rest of group G (Radio 0.81.0): where the radio cannot reach, people bring word in person. Agent-authored text, for the owner's review. -->
+
+  <!-- The setting. -->
+  <PhobosRadio_SettingWordOfMouthRaidWarnings>Travellers and neighbours warn of raids in person</PhobosRadio_SettingWordOfMouthRaidWarnings>
+  <PhobosRadio_SettingWordOfMouthRaidWarningsDesc>When raiders head for your colony and nobody warned you by radio, travellers on your map, or a nearby town your radio cannot reach, may have seen them on the road: about one time in three they warn you, and the raid arrives a little later, though not as much later as a warning by radio gives. On by default.</PhobosRadio_SettingWordOfMouthRaidWarningsDesc>
+
+  <!-- RN45: a raid warned of in person. -->
+  <PhobosRadioWoM_RaidWarningLabel>Warned of raiders</PhobosRadioWoM_RaidWarningLabel>
+  <PhobosRadioWoM_RaidWarningVisitor>{NAME} of {FACTION} saw raiders on the road, heading for {COLONY}, and hurried to tell you. They should be here in about {TIME}.</PhobosRadioWoM_RaidWarningVisitor>
+  <PhobosRadioWoM_RaidWarningRunner>A runner from {SETTLEMENT} of {FACTION} came at a run: raiders are on the road to {COLONY}. They should be here in about {TIME}.</PhobosRadioWoM_RaidWarningRunner>
+
+  <!-- RN46: a runner with a request. -->
+  <PhobosRadioWoM_RunnerLabel>A runner from {FACTION}</PhobosRadioWoM_RunnerLabel>
+  <PhobosRadioWoM_RunnerText>A runner from {SETTLEMENT} of {FACTION} has come, footsore and out of breath. Their {ROLE} is gone, and they ask whether someone of yours could come and help: anyone with {SKILL} {LEVEL} or better.\n\nSay yes, and you have {DAYS} days to bring such a colonist to {SETTLEMENT} as a caravan. {FACTION} will be grateful: {GOODWILL} goodwill when they arrive.</PhobosRadioWoM_RunnerText>
+  <PhobosRadioWoM_RunnerHealer>healer</PhobosRadioWoM_RunnerHealer>
+  <PhobosRadioWoM_RunnerBuilder>builder</PhobosRadioWoM_RunnerBuilder>
+  <PhobosRadioWoM_RunnerYes>Tell them we will come</PhobosRadioWoM_RunnerYes>
+  <PhobosRadioWoM_RunnerNo>We cannot spare anyone</PhobosRadioWoM_RunnerNo>
+  <PhobosRadioWoM_RunnerNoneToSend>No town out of radio reach is close enough to send a runner, or nobody here is good enough at Medicine or Construction to ask for.</PhobosRadioWoM_RunnerNoneToSend>
+  <PhobosRadioWoM_RunnerAccepted>{FACTION}'s runner went home with our answer: someone with {SKILL} will come to {SETTLEMENT}.</PhobosRadioWoM_RunnerAccepted>
+  <PhobosRadioWoM_RunnerLapsed>Nobody went to {SETTLEMENT} in time. {FACTION} have stopped waiting.</PhobosRadioWoM_RunnerLapsed>
+  <PhobosRadioWoM_RunnerArrivedLabel>Help came to {FACTION}</PhobosRadioWoM_RunnerArrivedLabel>
+  <PhobosRadioWoM_RunnerArrived>{COLONIST} reached {SETTLEMENT} and set to work. {FACTION} will not forget it: {GOODWILL} goodwill.</PhobosRadioWoM_RunnerArrived>
+
+  <!-- RN47: pen friends by caravan. -->
+  <PhobosRadioWoM_PenFriendMade>{COLONIST} and {FRIEND} of {FACTION} got on so well that they promised to keep in touch, by whatever caravan is going.</PhobosRadioWoM_PenFriendMade>
+  <PhobosRadioWoM_PenFriendLetter>A caravan of {FACTION} brought {COLONIST} a letter from {FRIEND}: {NEWS}.</PhobosRadioWoM_PenFriendLetter>
+  <PhobosRadioWoM_PenFriendVisits>{FRIEND} came with the caravan of {FACTION} to see {COLONIST} again, with news: {NEWS}.</PhobosRadioWoM_PenFriendVisits>
+  <PhobosRadioWoM_PenFriendDied>The caravan brought sad news: {COLONIST}'s friend {FRIEND} has died.</PhobosRadioWoM_PenFriendDied>
+  <PhobosRadioWoM_PenFriendLostTouch>{COLONIST} has lost touch with {FRIEND}: no more letters will come.</PhobosRadioWoM_PenFriendLostTouch>
+
+  <!-- RN48: asking a caravan to send another. -->
+  <PhobosRadioWoM_CaravanOption>Ask {TRADER} to have another caravan sent ({GOODWILL} goodwill)</PhobosRadioWoM_CaravanOption>
+  <PhobosRadioWoM_CaravanRefused>Cannot ask {TRADER} for another caravan: {WHY}</PhobosRadioWoM_CaravanRefused>
+  <PhobosRadioWoM_CaravanAsked>{COLONIST} asked {TRADER} of {FACTION} to have another caravan sent: {KIND}. Word goes home with them, and the caravan should come in about {TIME}. {FACTION} take {GOODWILL} goodwill for it.</PhobosRadioWoM_CaravanAsked>
+
+  <!-- RN49: a visiting healer. -->
+  <PhobosRadioWoM_HealerOption>Ask {HEALER} to stay by our doctors (Medicine {LEVEL})</PhobosRadioWoM_HealerOption>
+  <PhobosRadioWoM_HealerAlready>{HEALER} is already by our doctors.</PhobosRadioWoM_HealerAlready>
+  <PhobosRadioWoM_HealerRefused>{HEALER} will not help us now.</PhobosRadioWoM_HealerRefused>
+  <PhobosRadioWoM_HealerAsked>{COLONIST} asked {HEALER} of {FACTION} to stay by our doctors while they are here. With Medicine {LEVEL}, they can talk a doctor through tending and operations no one of ours can help with.</PhobosRadioWoM_HealerAsked>
+  <PhobosRadioWoM_HealerCallAlly>{HELPER}, {ROLE} of {FACTION}, stands by {CARER} and talks them through it, as a favour between allies.</PhobosRadioWoM_HealerCallAlly>
+  <PhobosRadioWoM_HealerCallNeutral>{HELPER}, {ROLE} of {FACTION}, stands by {CARER} and talks them through it. {FACTION} asks {GOODWILL} goodwill for the help.</PhobosRadioWoM_HealerCallNeutral>
+  <PhobosRadioWoM_ReasonInPerson>Talked through in person by {ADVISER} of {FACTION} ({SKILL} {LEVEL})</PhobosRadioWoM_ReasonInPerson>
+  <PhobosRadioWoM_ReasonInPersonAid>Talked through in person by {ADVISER} of {FACTION} ({SKILL} {LEVEL}), with a {AID} at hand</PhobosRadioWoM_ReasonInPersonAid>
+
+  <!-- RN48, RN49: no way to walk over. -->
+  <PhobosRadioWoM_NoPath>Cannot reach {NAME}</PhobosRadioWoM_NoPath>
+</LanguageData>

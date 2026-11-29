@@ -51,6 +51,13 @@ public class RadioSettings : ModSettings
     public bool alliesWarnOfRaids = true;
 
     /// <summary>
+    /// Whether travellers on the map, or a nearby town the radio does not reach, warn of a raid in person now and then, holding it back a shorter
+    /// while (Radio 0.81.0; docs/development/radio-life-on-the-air.md, RN45, the owner's word-of-mouth direction of 29 Nov 2026). A benefit with
+    /// no risk: on by default, beside the radio's own warning.
+    /// </summary>
+    public bool wordOfMouthRaidWarnings = true;
+
+    /// <summary>
     /// Whether a radar that sees a drop or air raid coming holds it back and warns of it (Radio 0.74.0; docs/development/radar-and-air-defence.md,
     /// RD7; the owner's cards of 28 Nov 2026). A benefit with no risk: on by default. Off, the radars still show what they see.
     /// </summary>
@@ -121,6 +128,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref neighbourCalls, "neighbourCalls", true);
         Scribe_Values.Look(ref relayMastLosses, "relayMastLosses", false);
         Scribe_Values.Look(ref alliesWarnOfRaids, "alliesWarnOfRaids", true);
+        Scribe_Values.Look(ref wordOfMouthRaidWarnings, "wordOfMouthRaidWarnings", true);
         Scribe_Values.Look(ref radarHoldsRaids, "radarHoldsRaids", true);
         Scribe_Values.Look(ref listenersAmbushTraders, "listenersAmbushTraders", true);
         Scribe_Values.Look(ref jammingReachesRadios, "jammingReachesRadios", true);
@@ -176,6 +184,8 @@ public class RadioMod : SettingsBookMod
         Tick("radio.terminalNoise", "PhobosRadio_SettingTerminalNoise", () => Settings.terminalNoise, x => Settings.terminalNoise = x, defaults.terminalNoise);
         Tick("radio.alliesWarnOfRaids", "PhobosRadio_SettingAlliesWarnOfRaids", () => Settings.alliesWarnOfRaids, x => Settings.alliesWarnOfRaids = x,
             defaults.alliesWarnOfRaids);
+        Tick("radio.wordOfMouthRaidWarnings", "PhobosRadio_SettingWordOfMouthRaidWarnings", () => Settings.wordOfMouthRaidWarnings,
+            x => Settings.wordOfMouthRaidWarnings = x, defaults.wordOfMouthRaidWarnings);
         Tick("radio.radarHoldsRaids", "PhobosRadio_SettingRadarHoldsRaids", () => Settings.radarHoldsRaids, x => Settings.radarHoldsRaids = x,
             defaults.radarHoldsRaids);
         Tick("radio.listenersAmbushTraders", "PhobosRadio_SettingListenersAmbushTraders", () => Settings.listenersAmbushTraders,
@@ -304,6 +314,9 @@ public class RadioMod : SettingsBookMod
         // Radio 0.53.0: calling other factions by radio.
         list.Check("PhobosRadio_SettingAlliesWarnOfRaids".Translate(), ref s.alliesWarnOfRaids, Defaults.alliesWarnOfRaids,
             "PhobosRadio_SettingAlliesWarnOfRaidsDesc".Translate());
+        // Radio 0.81.0 (RN45): word of mouth from travellers and towns the radio does not reach, on until turned off.
+        list.Check("PhobosRadio_SettingWordOfMouthRaidWarnings".Translate(), ref s.wordOfMouthRaidWarnings, Defaults.wordOfMouthRaidWarnings,
+            "PhobosRadio_SettingWordOfMouthRaidWarningsDesc".Translate());
         list.Check("PhobosRadio_SettingListenersAmbushTraders".Translate(), ref s.listenersAmbushTraders, Defaults.listenersAmbushTraders,
             "PhobosRadio_SettingListenersAmbushTradersDesc".Translate());
         // Radio 0.64.0: the comms console needs the radio's reach (S3), off until turned on.

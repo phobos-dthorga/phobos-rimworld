@@ -102,7 +102,7 @@ public static class FactionDoctors
     /// The call has been used: an open one goes on; a new one is opened on the faction's terms (an ally's day starts, a neutral faction's
     /// goodwill falls) and the player is told. False when the faction no longer helps.
     /// </summary>
-    public static bool Charge(Faction faction, Pawn helper, Pawn carer, SkillDef skill)
+    public static bool Charge(Faction faction, Pawn helper, Pawn carer, SkillDef skill, bool inPerson = false)
     {
         int now = Find.TickManager.TicksGame;
         FactionTerms terms = TermsOf(faction);
@@ -114,13 +114,20 @@ public static class FactionDoctors
         if (terms == FactionTerms.Goodwill)
             faction.TryAffectGoodwillWith(Faction.OfPlayer, -cost, canSendMessage: true, canSendHostilityLetter: false, reason: RadioAdviceDefOf.PhobosRadio_DoctorByRadio);
         string role = (skill == SkillDefOf.Medicine ? "PhobosRadioAdvice_RoleDoctor" : "PhobosRadioAdvice_RoleMechanic").Translate().Resolve();
-        string text = (terms == FactionTerms.Free ? "PhobosRadioAdvice_FactionCallAlly" : "PhobosRadioAdvice_FactionCallNeutral").Translate(
+        // Radio 0.81.0 (RN49): a visiting healer by the carer's side, on the same terms, in person.
+        string text = (inPerson
+            ? (terms == FactionTerms.Free ? "PhobosRadioWoM_HealerCallAlly" : "PhobosRadioWoM_HealerCallNeutral")
+            : (terms == FactionTerms.Free ? "PhobosRadioAdvice_FactionCallAlly" : "PhobosRadioAdvice_FactionCallNeutral")).Translate(
             helper.LabelShort.Named("HELPER"), role.Named("ROLE"), faction.Name.Named("FACTION"), carer.LabelShort.Named("CARER"),
             cost.Named("GOODWILL")).Resolve();
         Messages.Message(text, new LookTargets(carer), MessageTypeDefOf.NeutralEvent, historical: false);
         RadioLog.Add(RadioLogKind.FactionHelp, text);
         string variant = terms == FactionTerms.Free ? "ally" : "neutral";
-        if (Seen.Wants("radio.faction-doctor", carer, variant)) Seen.Note("radio.faction-doctor", carer, faction.Name + ", " + helper.LabelShort + ", " + skill.label, variant);
+        if (inPerson)
+        {
+            if (Seen.Wants("radio.visiting-healer", carer, "advised")) Seen.Note("radio.visiting-healer", carer, faction.Name + ", " + helper.LabelShort + ", " + variant, "advised");
+        }
+        else if (Seen.Wants("radio.faction-doctor", carer, variant)) Seen.Note("radio.faction-doctor", carer, faction.Name + ", " + helper.LabelShort + ", " + skill.label, variant);
         return true;
     }
 

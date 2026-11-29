@@ -38,4 +38,32 @@ public class WorldRuleTests
     [InlineData(0, 119999, false)]
     [InlineData(0, 120000, true)]
     public void NewsIsToldOnceInTwoDays(int told, int now, bool may) => Assert.Equal(may, WorldRule.MayTell(told, now));
+
+    // Word of mouth, the rest of group G (Radio 0.81.0).
+
+    [Theory]
+    [InlineData(3f, 3750)]
+    [InlineData(1f, 2500)]
+    [InlineData(0f, 2500)]
+    public void WordOnFootHoldsARaidHalfAsLongAsTheRadioAtLeastAnHour(float radioHours, int ticks) =>
+        Assert.Equal(ticks, WorldRule.WordOfMouthHoldTicks(radioHours, 2500));
+
+    [Theory]
+    [InlineData(false, false, true)]
+    [InlineData(false, true, true)]
+    [InlineData(true, false, true)]
+    [InlineData(true, true, false)]
+    public void WordOfMouthStandsInOnlyWhereTheRadioCannot(bool keepsRadio, bool inReach, bool byWord) =>
+        Assert.Equal(byWord, WorldRule.ByWordOfMouth(keepsRadio, inReach));
+
+    [Theory]
+    [InlineData(20, 20, true)]
+    [InlineData(19, 40, false)]
+    [InlineData(40, 19, false)]
+    public void PenFriendsThinkWellOfEachOther(int colonist, int visitor, bool friends) => Assert.Equal(friends, WorldRule.PenFriends(colonist, visitor));
+
+    [Theory]
+    [InlineData(0, 599999, true)]
+    [InlineData(0, 600000, false)]
+    public void ARunnersRequestStandsTenDays(int accepted, int now, bool stands) => Assert.Equal(stands, WorldRule.RunnerStands(accepted, now));
 }

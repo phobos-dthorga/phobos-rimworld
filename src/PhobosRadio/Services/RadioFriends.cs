@@ -238,7 +238,7 @@ public static class RadioFriends
         Pawn? heardBy = RadioAdvice.InTouch(colonist) ? colonist
             : RadioWatch.Hear(map, friend.LabelShort, "PhobosRadioWorld_FriendCallWhat".Translate(colonist.LabelShort.Named("COLONIST")).Resolve(), "friend news");
         if (heardBy == null) return false;
-        RadioNewsItem news = FriendNews(held, faction, map.Tile);
+        RadioNewsItem news = FriendNews(ref held.LastLeader, faction, map.Tile);
         string text = (heardBy == colonist
             ? "PhobosRadioWorld_FriendCalls".Translate(friend.LabelShort.Named("FRIEND"), colonist.LabelShort.Named("COLONIST"), news.Text.Named("NEWS"))
             : "PhobosRadioWorld_FriendCallsPassedOn".Translate(friend.LabelShort.Named("FRIEND"), colonist.LabelShort.Named("COLONIST"),
@@ -250,12 +250,13 @@ public static class RadioFriends
         return true;
     }
 
-    /// <summary>What the friend has to say: a new leader since their last call, a hostile faction close to their nearest town, or everyday news.</summary>
-    private static RadioNewsItem FriendNews(RadioFriendship held, Faction faction, PlanetTile home)
+    /// <summary>What the friend has to say: a new leader since their last call, a hostile faction close to their nearest town, or everyday news.
+    /// Shared with pen friends' letters (Radio 0.81.0, RN47); <paramref name="lastLeader"/> is the leader at the last news, updated.</summary>
+    internal static RadioNewsItem FriendNews(ref Pawn? lastLeader, Faction faction, PlanetTile home)
     {
         Pawn? leader = faction.leader;
-        Pawn? before = held.LastLeader;
-        held.LastLeader = leader;
+        Pawn? before = lastLeader;
+        lastLeader = leader;
         if (before != null && leader != null && leader != before)
             return new RadioNewsItem("leader", "PhobosRadioWorld_FriendNewsLeader".Translate(leader.LabelShort.Named("LEADER")).Resolve());
         Settlement? theirs = Find.WorldObjects.Settlements.Where(s => s.Faction == faction)
