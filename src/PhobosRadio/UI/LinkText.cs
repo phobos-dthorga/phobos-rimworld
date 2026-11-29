@@ -97,11 +97,19 @@ public static class LinkText
     {
         sb.AppendLine();
         sb.AppendLine(limits ? "PhobosRadio_SheetDirectionLimiting".Translate(title.Named("DIRECTION")) : title);
-        foreach (var term in direction.Terms)
-        {
-            var value = term.IsLevel ? $"{term.Value:0.0} dBm" : $"{(term.Value >= 0 ? "+" : "")}{term.Value:0.0} dB";
-            sb.AppendLine($"  {term.Key.Translate()}: {value}");
-        }
+        foreach (var term in direction.Terms) sb.AppendLine($"  {term.Key.Translate()}: {Db(term.Value, term.IsLevel)}");
+    }
+
+    /// <summary>
+    /// A figure as the sheet writes it, to a tenth: a level in dBm ("37.0 dBm"), a gain or loss in dB with its sign ("+3.0 dB", "-57.9 dB").
+    /// One that rounds to nothing is "0.0 dB" (Radio 0.98.0: the owner's screenshot of 30 Nov 2026 showed a lossless feedline as "+-0.0 dB").
+    /// </summary>
+    public static string Db(double value, bool level)
+    {
+        double rounded = System.Math.Round(value, 1);
+        if (level) return (rounded == 0 ? 0.0 : rounded).ToString("0.0") + " dBm";
+        if (System.Math.Abs(rounded) < 0.05) return "0.0 dB";
+        return (rounded > 0 ? "+" : "") + rounded.ToString("0.0") + " dB";
     }
 
     public static string Describe(LinkEvaluation? link, DisplayMode mode)

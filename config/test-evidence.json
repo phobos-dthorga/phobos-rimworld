@@ -3,6 +3,11 @@
   "doc": "docs/development/in-game-test-pass.md",
   "game": "rimworld",
   "rows": {
+    "883": {"parts": {
+      "Plain": [{"key": "radio.link-sheet-look", "variant": "Plain"}],
+      "Operator": [{"key": "radio.link-sheet-look", "variant": "Operator"}],
+      "Engineer": [{"key": "radio.link-sheet-look", "variant": "Engineer"}]
+    }},
     "877": {"parts": {
       "a card's report read off their S-meter": [{"key": "radio.qsl-report-meter"}],
       "advice by another faction in the logbook's columns": [{"key": "radio.log-contact", "variant": "Advice"}],

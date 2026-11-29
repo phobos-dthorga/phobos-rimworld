@@ -18,11 +18,13 @@ public static class BudgetSteps
     private const float LeftMargin = 54f;
     private const float Pad = 8f;
 
-    private static readonly Color Background = new(0.05f, 0.06f, 0.08f);
-    private static readonly Color Gain = new(0.44f, 0.83f, 0.88f);
-    private static readonly Color Loss = new(0.94f, 0.45f, 0.23f);
-    private static readonly Color Floor = new(0.58f, 0.63f, 0.70f);
-    private static readonly Color Needed = new(0.79f, 0.63f, 1f);
+    // The chart's colours, which the sheet's tables below it share (Radio 0.98.0), so a gain, a loss, the floor and what is needed read the
+    // same in both.
+    internal static readonly Color Background = new(0.05f, 0.06f, 0.08f);
+    internal static readonly Color Gain = new(0.44f, 0.83f, 0.88f);
+    internal static readonly Color Loss = new(0.94f, 0.45f, 0.23f);
+    internal static readonly Color Floor = new(0.58f, 0.63f, 0.70f);
+    internal static readonly Color Needed = new(0.79f, 0.63f, 1f);
 
     public static void Draw(Rect rect, LinkEvaluation link, DisplayMode depth)
     {
@@ -78,11 +80,14 @@ public static class BudgetSteps
         // The floor, and what the mode needs above it.
         Widgets.DrawLine(new Vector2(plot.x, Y(floor)), new Vector2(plot.xMax, Y(floor)), Floor, 1f);
         Widgets.DrawLine(new Vector2(plot.x, Y(needed)), new Vector2(plot.xMax, Y(needed)), Needed, 1f);
-        Text.Anchor = TextAnchor.MiddleRight;
+        // Radio 0.98.0: what is needed is labelled above its line and the floor below its own, so the two never print over each other
+        // when the mode needs little above the noise (the owner's screenshot of 30 Nov 2026).
         GUI.color = Floor;
-        Widgets.Label(new Rect(rect.x, Y(floor) - 8f, LeftMargin - 4f, 16f), "PhobosRadio_StepsFloor".Translate());
+        Text.Anchor = TextAnchor.UpperRight;
+        Widgets.Label(new Rect(rect.x, Y(floor), LeftMargin - 4f, 16f), "PhobosRadio_StepsFloor".Translate());
         GUI.color = Needed;
-        Widgets.Label(new Rect(rect.x, Y(needed) - 8f, LeftMargin - 4f, 16f), "PhobosRadio_StepsNeeded".Translate());
+        Text.Anchor = TextAnchor.LowerRight;
+        Widgets.Label(new Rect(rect.x, Y(needed) - 16f, LeftMargin - 4f, 16f), "PhobosRadio_StepsNeeded".Translate());
         GUI.color = Color.white;
 
         // The steps: a level held across each term's width, a riser between them.
@@ -108,10 +113,11 @@ public static class BudgetSteps
 
         if (depth == DisplayMode.Engineer)
         {
-            // Engineer: the level at the start and at the end.
-            Text.Anchor = TextAnchor.LowerLeft;
+            // Engineer: the level at the start and at the end. Radio 0.98.0: the start's under its step, as above it the level sat on the
+            // chart's title (the owner's screenshot of 30 Nov 2026).
+            Text.Anchor = TextAnchor.UpperLeft;
             GUI.color = Gain;
-            Widgets.Label(new Rect(plot.x + 2f, Y(levels[0]) - 16f, stepWidth * 2f, 16f), "PhobosRadio_BudgetLevelDbm".Translate(levels[0].ToString("0").Named("LEVEL")));
+            Widgets.Label(new Rect(plot.x + 2f, Y(levels[0]) + 2f, stepWidth * 2f, 16f), "PhobosRadio_BudgetLevelDbm".Translate(levels[0].ToString("0").Named("LEVEL")));
             GUI.color = Floor;
             Widgets.Label(new Rect(plot.x + stepWidth * (levels.Length - 2), arrive + 14f, stepWidth * 2f, 16f), "PhobosRadio_BudgetLevelDbm".Translate(direction.ReceivedDbm.ToString("0").Named("LEVEL")));
             GUI.color = Color.white;

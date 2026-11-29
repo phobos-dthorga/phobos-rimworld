@@ -23,6 +23,24 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.98.0] - 2026-11-30 - Draft
+
+The link window's new look
+
+### Added
+
+- **The link window's lower half has a new look** (the owner's screenshot of 30 November 2026; [the design](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-visuals.md#the-link-windows-lower-half-30-nov-2026)), as the station's
+  Log tab has: the verdict in the link's colour with its signal bars, tiles with what is to spare, how far above the noise, the
+  distance and which direction limits the link, and the two antennas. In Engineer, each direction's budget is a table, gains blue and
+  losses orange with a bar for their size, the margin lit. Plain, Operator and Engineer are buttons in place of Show more and Show
+  less. Row 883. Not yet tested in game.
+
+### Fixed
+
+- **The step charts' labels no longer print over each other**: the starting level sat on the chart's title, and needed and noise
+  overlapped when the mode needs little above the noise.
+- **A lossless feedline reads 0.0 dB**, where it read +-0.0 dB.
+
 ## [0.97.2] - 2026-11-30 - Draft
 
 Advice and urgent calls no longer trip over the colonist list

@@ -435,10 +435,10 @@ public class ITab_RadioLog : ITab
         y = PhobosRows.SectionBar(y, width, RadioLogIcons.Log, "PhobosRadioLog_Entries".Translate(), RadioLog.Entries.Count.ToString(), 2f * ToggleWidth + 8f);
         // The view's toggle, in the bar: by day, or the logbook's columns. The owner's card: both, switchable, remembered.
         float toggleX = width - 2f * ToggleWidth - 44f;
-        if (Toggle(new Rect(toggleX, barY + 3f, ToggleWidth, PhobosRows.SectionHeight - 6f), "PhobosRadioLog_ViewByDay".Translate(), !columns,
+        if (PhobosRows.Toggle(new Rect(toggleX, barY + 3f, ToggleWidth, PhobosRows.SectionHeight - 6f), "PhobosRadioLog_ViewByDay".Translate(), !columns,
                 "PhobosRadioLog_ViewByDayTip".Translate()))
             RadioMod.RememberLogbookColumns(false);
-        if (Toggle(new Rect(toggleX + ToggleWidth + 2f, barY + 3f, ToggleWidth, PhobosRows.SectionHeight - 6f), "PhobosRadioLog_ViewLogbook".Translate(), columns,
+        if (PhobosRows.Toggle(new Rect(toggleX + ToggleWidth + 2f, barY + 3f, ToggleWidth, PhobosRows.SectionHeight - 6f), "PhobosRadioLog_ViewLogbook".Translate(), columns,
                 "PhobosRadioLog_ViewLogbookTip".Translate()))
             RadioMod.RememberLogbookColumns(true);
         if (RadioLog.Entries.Count == 0) return DimLine(width, y, "PhobosRadioLog_NoEntries".Translate());
@@ -469,20 +469,6 @@ public class ITab_RadioLog : ITab
             y += line.Height + 2f;
         }
         return y + 4f;
-    }
-
-    /// <summary>A toggle button, lit while it is the view shown.</summary>
-    private static bool Toggle(Rect rect, string label, bool lit, string tip)
-    {
-        if (lit) Widgets.DrawBoxSolid(rect, new Color(1f, 1f, 1f, 0.12f));
-        Widgets.DrawHighlightIfMouseover(rect);
-        GUI.color = lit ? Gilt : new Color(1f, 1f, 1f, 0.25f);
-        Widgets.DrawBox(rect);
-        GUI.color = Color.white;
-        using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleCenter, lit ? Color.white : ColoredText.SubtleGrayColor))
-            Widgets.Label(rect, label);
-        TooltipHandler.TipRegion(rect, tip);
-        return !lit && Widgets.ButtonInvisible(rect);
     }
 
     private static float ColumnHeadings(float width, float y)

@@ -25,4 +25,20 @@
   <PhobosRadio_OutcomeMarginal>marginal</PhobosRadio_OutcomeMarginal>
   <PhobosRadio_OutcomeWorkable>workable</PhobosRadio_OutcomeWorkable>
   <PhobosRadio_OutcomeClean>clean</PhobosRadio_OutcomeClean>
+  <!-- Radio 0.98.0: the link window's new lower half (the owner's screenshot of 30 Nov 2026). -->
+  <PhobosRadio_SheetBandPlain>{BAND} {MODE}</PhobosRadio_SheetBandPlain>
+  <PhobosRadio_SheetBandTag>{BAND} · {FREQUENCY} MHz · {MODE}</PhobosRadio_SheetBandTag>
+  <PhobosRadio_SheetMetres>{METRES} m</PhobosRadio_SheetMetres>
+  <PhobosRadio_SheetKm>{KM} km</PhobosRadio_SheetKm>
+  <PhobosRadio_SheetDbUnsigned>{DB} dB</PhobosRadio_SheetDbUnsigned>
+  <PhobosRadio_SheetTileMargin>To spare</PhobosRadio_SheetTileMargin>
+  <PhobosRadio_SheetTileMarginTip>How far the signal arriving is above what the mode needs, in the direction that decides the link. Below zero, the link fails.</PhobosRadio_SheetTileMarginTip>
+  <PhobosRadio_SheetTileAboveNoise>Above the noise</PhobosRadio_SheetTileAboveNoise>
+  <PhobosRadio_SheetTileAboveNoiseTip>The signal-to-noise ratio: how far the signal arriving is above the noise at the receiver.</PhobosRadio_SheetTileAboveNoiseTip>
+  <PhobosRadio_SheetTileDistance>Distance</PhobosRadio_SheetTileDistance>
+  <PhobosRadio_SheetTileLimitedBy>Limited by</PhobosRadio_SheetTileLimitedBy>
+  <PhobosRadio_SheetTileLimitedByTip>A link works both ways. The direction with less to spare decides it.</PhobosRadio_SheetTileLimitedByTip>
+  <PhobosRadio_SheetAntennasLabel>Antennas</PhobosRadio_SheetAntennasLabel>
+  <PhobosRadio_SheetAntennasTo>to</PhobosRadio_SheetAntennasTo>
+  <PhobosRadio_SheetLimitsPill>limits the link</PhobosRadio_SheetLimitsPill>
 </LanguageData>

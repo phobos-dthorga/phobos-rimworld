@@ -138,7 +138,10 @@ mountain.
 
 **How much of the maths to show** (its settings): **Plain** shows bars and one reason in plain words; **Operator** adds the band, the
 signal-to-noise ratio, the margin and which direction limits the link; **Engineer** shows every term. The window a radio's button
-opens can show one level more than your setting.
+opens starts at your setting, and its **Plain**, **Operator** and **Engineer** buttons switch it to any of them. Under its charts it
+shows the verdict in the link's colour, tiles with what is to spare, how far above the noise, the distance and which direction limits
+the link, and the two antennas; in Engineer, each direction's every gain and loss as a table, gains in blue and losses in orange with
+a bar for their size, and the margin lit in the link's colour.
 
 ## Convoys on the world map
 

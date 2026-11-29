@@ -7,7 +7,7 @@ namespace Phobos.Framework.Interface;
 /// <summary>
 /// The pieces a list in a Phobos tab is drawn from (Framework 0.393.0, first for the radio station's Log tab): a section bar with an icon and
 /// a count, an outlined pill and a filled tag for short words, a coloured edge marking a row's kind, a segmented meter, a thin progress bar,
-/// and a framed plaque. Presentation only, on the game's own widgets and fonts; callers pass what to show and handle any click themselves.
+/// and a framed plaque; since 0.394.0 a set of toggles and a figure tile. Presentation only, on the game's own widgets and fonts; callers pass what to show and handle any click themselves.
 /// </summary>
 public static class PhobosRows
 {
@@ -106,6 +106,41 @@ public static class PhobosRows
     {
         Widgets.DrawBoxSolid(rect, BarBack);
         Widgets.DrawBoxSolid(new Rect(rect.x, rect.y, rect.width * Mathf.Clamp01(share), rect.height), colour);
+    }
+
+    static readonly Color ToggleLitFill = new(1f, 1f, 1f, 0.12f);
+    static readonly Color ToggleEdge = new(1f, 1f, 1f, 0.25f);
+    static readonly Color ToggleLitEdge = new(0.85f, 0.68f, 0.23f);
+    static readonly Color TileFill = new(0f, 0f, 0f, 0.25f);
+    static readonly Color TileLabel = new(0.62f, 0.64f, 0.66f);
+
+    /// <summary>
+    /// One button of a set of toggles, lit while its choice is the one shown (Framework 0.394.0; first the radio Log tab's view and the link
+    /// sheet's depth). True when the player picks it; a lit one does nothing when pressed again.
+    /// </summary>
+    public static bool Toggle(Rect rect, string label, bool lit, string? tip = null)
+    {
+        if (lit) Widgets.DrawBoxSolid(rect, ToggleLitFill);
+        Widgets.DrawHighlightIfMouseover(rect);
+        GUI.color = lit ? ToggleLitEdge : ToggleEdge;
+        Widgets.DrawBox(rect);
+        GUI.color = Color.white;
+        using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleCenter, lit ? Color.white : TileLabel))
+            Widgets.Label(rect, label);
+        if (tip != null) TooltipHandler.TipRegion(rect, tip);
+        return !lit && Widgets.ButtonInvisible(rect);
+    }
+
+    /// <summary>A figure in a small dark tile, its label in tiny capitals above it (Framework 0.394.0): the link sheet's margin, distance and
+    /// the like.</summary>
+    public static void Tile(Rect rect, string label, string value, Color valueColour, string? tip = null)
+    {
+        Widgets.DrawBoxSolid(rect, TileFill);
+        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, TileLabel))
+            Widgets.Label(new Rect(rect.x + 6f, rect.y + 2f, rect.width - 10f, 16f), label.ToUpperInvariant());
+        using (new TextBlock(GameFont.Small, TextAnchor.LowerLeft, valueColour))
+            Widgets.Label(new Rect(rect.x + 6f, rect.y, rect.width - 10f, rect.height - 2f), ("<b>" + value + "</b>").Truncate(rect.width - 10f));
+        if (tip != null) TooltipHandler.TipRegion(rect, tip);
     }
 
     /// <summary>A framed plaque, as a certificate hangs: a double frame in <paramref name="frame"/>, an icon and a label in <paramref name="ink"/>.</summary>

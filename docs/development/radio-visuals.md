@@ -1,11 +1,12 @@
 # Radio visuals: showing the link budget as pictures (23 Nov 2026)
 
-**Status (24 Nov 2026):** partly built. RV5 to RV8 and RV3 are built in Radio Framework 0.6.0
+**Status (30 Nov 2026):** partly built. RV5 to RV8 and RV3 are built in Radio Framework 0.6.0
 ([round two](#round-two-rv5-to-rv8-and-rv3-radio-060-24-nov-2026)); not yet tested in game: rows 468 to 472. RV1, the coverage
 overlay, and the noise fade (F2) are built in Radio Framework 0.2.0
 ([as built](#as-built-radio-020-24-nov-2026)); RV2, the ray line, and RV4, the side view, in 0.3.0
 ([as built](#as-built-radio-030-24-nov-2026)). Not yet tested in game: rows 456, 457, 459 and 460. Every other idea is unbuilt. The
-owner reopened the radio on seeing the mock-up ([below](#reopened-23-nov-2026)).
+owner reopened the radio on seeing the mock-up ([below](#reopened-23-nov-2026)). The link window's lower half has a new look in Radio
+Framework 0.98.0 ([below](#the-link-windows-lower-half-30-nov-2026)), not yet tested in game: row 883.
 
 The owner, 23 Nov 2026: "If I were to reopen the Radio mod for Rimworld, what are some strikingly visual ways I could show its
 systems?" Then, of the three ideas the agent put first: "draw the dark mock-up page of the top three, PLEASE <3 But make sure to
@@ -354,6 +355,32 @@ that fiction is gone.
   default"): the colour
   ramp is shared with the coverage overlay (`RadioPalette`); the grain uses Unity's random numbers, never the game's, so the picture
   cannot change what happens in play; it stops while the game is paused.
+
+## The link window's lower half (30 Nov 2026)
+
+The owner, with a screenshot of a hand-held's link window, after the station Log tab's new look
+([logbook record](radio-logbook-qsl-sstv-morse.md#the-log-tabs-new-look-30-nov-2026)): "The text and the lower-half needs similar
+treatment to the above". Built in Radio Framework 0.98.0, with D'thorga Framework 0.394.0 for two shared pieces (a set of toggles and
+a figure tile), not yet tested in game: row 883. Agent's choices throughout [A], in the look the owner approved for the Log tab.
+
+- **The verdict**: a band in the outcome's colour with the Radio button's own signal bars and the outcome's word, the band, frequency
+  and mode at its right (Plain: the band and mode only). Plain depth keeps its one-line reason under it when the link fails.
+- **Figure tiles**: what is to spare, how far above the noise, the distance, and which direction limits the link; Plain keeps the
+  distance and the direction, as Plain never shows a decibel.
+- **The antennas** at the two ends, as tags.
+- **Engineer: each direction's budget as a table**, side by side, in place of the text: gains and losses in the step chart's own
+  colours (RV5, `BudgetSteps`), each with a bar for its size on the scale of that direction's largest; levels in bold; a rule before
+  the signal arriving; the noise floor and what the mode needs in the chart's floor and needed colours; the margin row lit in the
+  outcome's colour; "limits the link" as a pill on the direction that decides. Jamming, where any, is a red-edged strip.
+- **Plain, Operator and Engineer** are three toggles in place of Show more and Show less; the display mode setting still picks the depth
+  the window opens at.
+- **Faults in the owner's screenshot, fixed**: the start level ("37 dBm") sat on the step chart's title, and is now under its step;
+  "needed" and "noise" printed over each other when the mode needs little above the noise, and now sit above and below their lines;
+  a lossless feedline read "+-0.0 dB", and now reads "0.0 dB" (`LinkText.Db`, which the text sheet and the tooltip share).
+- **Cost**: nothing while the window is shut; open, the tables draw about two dozen rows a frame from the sheet's own terms, as the
+  text did.
+- **Not changed**: the world map's link sheet (`Dialog_WorldLink`) keeps its words and Show more and Show less; it can take the same
+  look as a follow-up.
 
 ## For another game
 

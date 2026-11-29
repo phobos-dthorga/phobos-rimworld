@@ -22,6 +22,15 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.394.0] - 2026-11-30 - Draft
+
+Toggles and figure tiles
+
+### Added
+
+- **Two more shared pieces for our tabs and windows** (for the Radio Framework 0.98.0's link window): a set of toggles, one lit for the
+  choice shown, and a figure in a small tile with its label above it. Nothing a player sees changes by itself.
+
 ## [0.393.1] - 2026-11-30 - Draft
 
 Distances between layers of the world
