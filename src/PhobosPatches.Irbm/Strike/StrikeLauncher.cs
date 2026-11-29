@@ -42,11 +42,21 @@ public static class StrikeLauncher
             // No air to carry fallout in space (Rimatomics++ makes the same call): the missile mod's own conditions apply there instead.
             ApplyConditions(map, props, settings.fallout, rimatomicsFallout && !InSpace(map.Tile), rules);
             // Our own fallout, dosing by its age and each person's cover (Patches 0.50.0; the owner's choice of 28 Nov 2026): Rimatomics' gave
-            // about 3 Gy a day in the open and nothing under a roof. Its sky and plants stay; its dose stands down where ours lies.
+            // about 3 Gy a day in the open and nothing under a roof. Its sky and plants stay; its dose stands down where ours lies. On the
+            // ground from Patches 0.52.0: round ground zero (the map's middle, as the strike's own) and downwind, or drifting in from the
+            // struck tile's side on a neighbouring map.
             if (settings.fallout != FalloutMode.None && settings.radiation && zones.fallout && !InSpace(map.Tile))
             {
-                float rate = rules.falloutGraysPerHour * (isTarget ? 1f : rules.neighbourFalloutShare);
-                Phobos.Framework.Health.FalloutFields.Lay(map, rate, rules.falloutDays.RandomInRange, label ?? "a nuclear strike");
+                string source = label ?? "a nuclear strike";
+                if (isTarget)
+                {
+                    Phobos.Framework.Health.FalloutFields.Lay(map, rules.falloutGraysPerHour, map.Center, rules.falloutPattern, zones.fireballRadius, source);
+                }
+                else
+                {
+                    PlanetTile from = target != null ? target.Tile : PlanetTile.Invalid;
+                    Phobos.Framework.Health.FalloutFields.DriftIn(map, rules.falloutGraysPerHour * rules.neighbourFalloutShare, from, rules.falloutPattern, source);
+                }
             }
             if (props.damageTimes > 1) QueueRepeats(map, props, launcher, label);
         }

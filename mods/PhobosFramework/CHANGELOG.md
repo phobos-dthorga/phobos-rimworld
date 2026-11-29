@@ -22,6 +22,33 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.390.0] - 2026-11-30 - Draft
+
+Fallout lies where the wind takes it
+
+### Changed
+
+- **Fallout lies on the ground, round the blast and downwind** (the owner's go-ahead of 30 November 2026, slice 1 of
+  [fallout in the ground](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/ground-fallout.md)): heavy
+  round ground zero, a plume drifting on the wind with hot and cool patches, little upwind, and each person dosed by the cell they
+  stand on. A message names the drift. It fades by the 7:10 rule until negligible instead of stopping on a set day (the owner's card).
+  Not yet tested in game: row 853.
+
+### Added
+
+- **A fallout overlay among the game's own map overlays**, bottom right, on a map with fallout: each cell coloured by its rate in the
+  open, with the reading under the cursor. With Dubs Rimatomics it shows once its radiation detectors are researched (the owner's
+  card); its own icon is still to be drawn, so it borrows the game's pollution one.
+
+### Save compatibility
+
+- Fallout already lying on a map stays as it was saved, evenly over the map until its own end day.
+
+### For modders
+
+- PhobosRadiationBurst gains falloutPattern, and falloutDays now times only Rimatomics' sky; FalloutFields gains Lay at a cell,
+  DriftIn and RateOn, and the old Lay with days is obsolete until the next major version. Dosimeter holds the Geiger research check.
+
 ## [0.389.0] - 2026-11-30 - Draft
 
 A standby battery for buildings

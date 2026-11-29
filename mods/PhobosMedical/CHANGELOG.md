@@ -21,6 +21,16 @@ entry says the owner tested it.
   changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.39.1] - 2026-11-30 - Draft
+
+The Geiger check is shared
+
+### Changed
+
+- **Whether the colony has radiation detectors is now read by D'thorga Framework** (0.390.0), which shows the new fallout overlay
+  only once Dubs Rimatomics' Portable radiation detectors research is done. The doctor's estimate before that research works as it
+  did; nothing in play changes here.
+
 ## [0.39.0] - 2026-11-28 - Draft
 
 The owner's second round of cards (28 November 2026)

@@ -57,6 +57,9 @@ public class PhobosStrikeRulesDef : PhobosRulesDef
     public float falloutGraysPerHour = 1.5f;
     /// <summary>A neighbouring map's share of the target's fallout (authored).</summary>
     public float neighbourFalloutShare = 0.3f;
+    /// <summary>How our fallout lies on the ground (Patches 0.52.0): round ground zero, whose radius is the warhead's fireball where this names
+    /// none, and a plume downwind; D'thorga Framework's default when not written.</summary>
+    public Phobos.Framework.Health.PhobosFalloutPattern? falloutPattern;
     public IntRange cloudLifespanDays = new(2, 40);
     public float holdWhiteMaxSeconds = 8f;
     public float whiteScreenBudgetMs = 40f;

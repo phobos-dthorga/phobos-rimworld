@@ -14,6 +14,12 @@
         <airLength>120</airLength>
         <falloutDays>3~10</falloutDays>
         <falloutGraysPerHour>1</falloutGraysPerHour>
+        <!-- On the ground (Patches 0.52.0): heavy round its 28-cell edge, a plume falling to about a third every 60 cells downwind and
+             starting 8 cells wide either side; the rest as D'thorga Framework's default. Authored. -->
+        <falloutPattern>
+          <plumeLength>60</plumeLength>
+          <plumeWidth>8</plumeWidth>
+        </falloutPattern>
         <onlyWithFuel>true</onlyWithFuel>
       </li>
     </value>

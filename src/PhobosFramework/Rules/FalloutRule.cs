@@ -13,6 +13,17 @@ public static class FalloutRule
 {
     const double Exponent = 1.2;
 
+    /// <summary>The rate in the open below which a fall of fallout is let go, in grays an hour (Framework 0.390.0; authored): 10 µGy an hour,
+    /// some fifty times natural background, a quarter of a milligray a day. Fallout lies until then, rather than ending on a set day.</summary>
+    public const double NegligibleGraysPerHour = 1e-5;
+
+    /// <summary>The age, in hours, at which a fall's rate in the open drops to <paramref name="floor"/>: never before the first hour.</summary>
+    public static double HoursUntil(double floor, double graysPerHourAtFirstHour)
+    {
+        if (graysPerHourAtFirstHour <= floor || floor <= 0) return 1;
+        return Math.Pow(graysPerHourAtFirstHour / floor, 1 / Exponent);
+    }
+
     /// <summary>The dose rate in the open, grays an hour, <paramref name="hours"/> after the blast.</summary>
     public static double RateAt(double hours, double graysPerHourAtFirstHour) =>
         graysPerHourAtFirstHour <= 0 ? 0 : hours <= 1 ? graysPerHourAtFirstHour : graysPerHourAtFirstHour * Math.Pow(hours, -Exponent);

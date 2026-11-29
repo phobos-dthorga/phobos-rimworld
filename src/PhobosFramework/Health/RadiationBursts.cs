@@ -100,11 +100,11 @@ public static class RadiationBursts
             }
             if (Dose(pawn, outside * pass, source, ref most)) dosed++;
         }
-        int falloutDays = Fallout(map, burst, source);
+        int falloutDays = Fallout(map, burst.wholeMap ? map.Center : centre, edge, burst, source);
         FrameworkMod.Logger.Info("Radiation burst (" + source + ", " + burst.kind + ") on " + (map.Parent?.Label ?? "a map")
             + (burst.wholeMap ? ", the whole map" : " at " + centre + ", edge " + edge.ToString("0.#") + " cells, reach " + reach.ToString("0"))
             + ": " + dosed + " dosed (" + aboard + " aboard vehicles, " + sheltered + " under cover), the most " + most.ToString("0.00") + " Gy"
-            + (falloutDays > 0 ? ", fallout for " + falloutDays + " days" : "") + ".");
+            + (falloutDays > 0 ? ", fallout on the ground (Rimatomics' sky for " + falloutDays + " days)" : "") + ".");
         string variant = burst.kind.ToString();
         if (dosed > 0 && Seen.Wants("health.radiation-burst", null, variant))
         {
@@ -122,15 +122,15 @@ public static class RadiationBursts
         return true;
     }
 
-    /// <summary>Dubs Rimatomics' fallout, by name, unless the map has it already: the days registered, or 0.</summary>
-    /// <summary>The burst's fallout: ours, dosing by age and cover, at its rate for its days (Framework 0.364.0); and Dubs Rimatomics' own
-    /// condition, by name, for its sky and plants, unless the map has it already (its dose stands down where ours lies). The days laid, or 0.</summary>
-    static int Fallout(Map map, PhobosRadiationBurst burst, string source)
+    /// <summary>The burst's fallout: ours on the ground round <paramref name="centre"/>, drifting downwind and dosing by age, place and cover
+    /// until it is negligible (Framework 0.364.0, on the ground from 0.390.0); and Dubs Rimatomics' own condition, by name, for its sky and
+    /// plants, for the burst's days, unless the map has it already (its dose stands down where ours lies). Those days, or 0 for no fallout.</summary>
+    static int Fallout(Map map, IntVec3 centre, float edge, PhobosRadiationBurst burst, string source)
     {
         if (burst.falloutDays.max <= 0f) return 0;
         float days = burst.falloutDays.RandomInRange;
         if (days <= 0f) return 0;
-        FalloutFields.Lay(map, burst.falloutGraysPerHour, days, source);
+        FalloutFields.Lay(map, burst.falloutGraysPerHour, centre, burst.falloutPattern, edge, source);
         if (OptionalMods.IsActive(RimatomicsId) && DefDatabase<GameConditionDef>.GetNamedSilentFail(RimatomicsFallout) is { } def
             && !map.GameConditionManager.ConditionIsActive(def))
         {

@@ -4,7 +4,7 @@
        docs/development/radiation-bursts.md; owner, 27 Nov 2026). D'thorga Framework's burst: the dose in the open is graysAtEdge out to
        edgeRadius, then falls by the inverse square and air's attenuation over airLength cells. Every figure is authored. -->
 
-  <!-- The Mini-Nuke: its blast's edge, 27 cells. About 7 Gy at 50 cells in the open, 1 at 100. A day or three of fallout, 0.3 Gy an hour in the open at the first hour (about 1 Gy over
+  <!-- The Mini-Nuke: its blast's edge, 27 cells. About 7 Gy at 50 cells in the open, 1 at 100. Fallout of 0.3 Gy an hour in the open at the first hour (about 1 Gy over
        the first day). -->
   <Operation Class="PatchOperationAddModExtension">
     <xpath>Defs/IRBM.MissileWarheadDef[defName="IRBM_Warhead_Tactical_MiniNuke"]</xpath>
@@ -16,6 +16,14 @@
         <airLength>100</airLength>
         <falloutDays>1~3</falloutDays>
         <falloutGraysPerHour>0.3</falloutGraysPerHour>
+        <!-- On the ground (Patches 0.52.0): heavy round its 27-cell edge, a plume falling to about a third every 70 cells downwind and
+             starting 8 cells wide either side; the rest as D'thorga Framework's default. It lies until negligible: under a milligray an
+             hour on the axis within about 5 days, and gone from its hottest patch in about 300 (five game years). Rimatomics' sky keeps
+             its day or three. Authored. -->
+        <falloutPattern>
+          <plumeLength>70</plumeLength>
+          <plumeWidth>8</plumeWidth>
+        </falloutPattern>
       </li>
     </value>
   </Operation>

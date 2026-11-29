@@ -131,7 +131,8 @@ flowchart LR
 
 - Neutrons are not modelled apart from gamma rays; the shelter shares are gamma figures.
 - Combat Extended's ammunition cooking off (its own detonation path) gives no dose; the game's cook-off does.
-- Fallout is Rimatomics' map-wide condition, not a plume downwind.
+- ~~Fallout is Rimatomics' map-wide condition, not a plume downwind.~~ From Framework 0.390.0 ours lies on the ground round the burst
+  and in a plume downwind, fading until negligible: [fallout in the ground](ground-fallout.md).
 - Nothing here gives a dose to a map with no people on it, and nothing reaches people in caravans or on other maps, except the
   gamma-ray warhead's own neighbouring maps.
 

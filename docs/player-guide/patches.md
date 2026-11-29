@@ -323,11 +323,16 @@ struck map**:
 - **Everyone is struck at once.** People and vehicles first, in the first moments after the flash, then fires and scouring, then
   buildings, items and plants. **Armour does not stop the blast**, and burns go through clothing. People a mod keeps off the map (a
   Custom Base Framework base's reserve) are brought out first, so a struck base has no unhurt garrison waiting.
-- **Fallout:** with D'thorga Medical's radiation model, fallout on every struck map doses everyone there, about **5 Gy over the first
-  day in the open**, falling fast after (7 over two weeks), and less on neighbouring maps. **Shelter decides who lives:** a wooden
-  building halves it, stone walls cut it to a tenth, deep rock to almost nothing. People who arrive later take it too. With Dubs
-  Rimatomics its sky and dying plants come with it, and up to six of its clouds drift across the world. Without Rimatomics, the
-  missile mod's nuclear winter for the look. No fallout in space.
+- **Fallout lies on the ground, and the wind decides where.** With D'thorga Medical's radiation model, fallout comes down round ground
+  zero and drifts **downwind in a plume**; a message says which way. On the plume near ground zero it gives about **5 Gy over the
+  first day in the open**, falling fast after (7 over two weeks); **upwind there is little**, and there are hotter and cooler
+  patches. **It never switches off on a set day**: it fades for years of game time, very low after the first weeks. A neighbouring
+  map gets less, drifting in from the side facing the strike. **Shelter decides who lives:** a wooden building halves it, stone walls
+  cut it to a tenth, deep rock to almost nothing. People who arrive later take it too. **See where it lies with the fallout overlay**
+  (bottom right, beside the game's own overlays; it shows only on a map with fallout, and with Dubs Rimatomics only once **Portable
+  radiation detectors** is researched): hover over a cell for its reading in the open.
+  With Dubs Rimatomics its sky and dying plants come with it for its own days, and up to six of its clouds drift across the world.
+  Without Rimatomics, the missile mod's nuclear winter for the look. No fallout in space.
 - **The screen stays white** until the fireball and blast are done (at most 8 seconds).
 - The missile mod's letter, flash, sound, cloud and world effects are its own, unchanged. Other strategic warheads keep its effects,
   with the fast blast.
@@ -341,8 +346,9 @@ loaded nuclear boiler give everyone nearby a dose of radiation at the flash. **T
 
 - **Distance and cover decide the dose**, as for the strike: walls, roofs, stone and above all rock cut it; a vehicle's hull cuts a little.
   A gas mask does nothing. **A letter names your people dosed**, one letter however many warheads landed at once.
-- **The Mini-Nuke**: deadly near its blast, about 7 Gy (a grave dose) at 50 cells in the open, about 1 Gy at 100; with Dubs Rimatomics,
-  a day or three of fallout. A real Mini-Nuke lands four hits.
+- **The Mini-Nuke**: deadly near its blast, about 7 Gy (a grave dose) at 50 cells in the open, about 1 Gy at 100; fallout on the
+  ground round it and downwind, smaller than a strike's, under a thousandth of a gray an hour on the plume within about five days. A
+  real Mini-Nuke lands four hits, and their fallout drifts the same way. With Dubs Rimatomics, its sky for a day or three.
 - **The antimatter warhead and antigrain things**: a dose with no fallout (a guess at what annihilation would do).
 - **The Surgical and Clean warheads** strike as the extinction-class does, smaller; the Clean one is a neutron bomb, a small blast with
   four times the dose and no fallout.

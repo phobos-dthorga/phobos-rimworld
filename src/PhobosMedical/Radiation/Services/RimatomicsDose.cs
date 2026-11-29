@@ -36,7 +36,6 @@ public static class RimatomicsDose
 
     static Func<Pawn, bool>? isRobot;
     static Func<float>? strengthSetting;
-    static Func<bool>? geigerKnown;
     static SoundDef? geigerTick;
 
     public static void Apply(Harmony harmony)
@@ -77,21 +76,12 @@ public static class RimatomicsDose
         (Type? _, object? settings) = OptionalMods.StaticMember("Rimatomics.RimatomicsMod", "Settings");
         PropertyInfo? strength = settings?.GetType().GetProperty("RadiationStrength");
         if (settings != null && strength != null) strengthSetting = () => strength.GetValue(settings) is float value ? value : 1f;
-        (Type? _, object? research) = OptionalMods.StaticMember("Rimatomics.DubDef", "Geigercounter");
-        PropertyInfo? finished = research?.GetType().GetProperty("IsFinished");
-        if (research != null && finished != null) geigerKnown = () => finished.GetValue(research) is true;
         geigerTick = OptionalMods.StaticMember("Rimatomics.DubDef", "geigerTick").value as SoundDef;
     }
 
-    /// <summary>Whether Rimatomics' Geiger research is done: the colony's dosimeter (owner, 22 Nov 2026). False without Rimatomics.</summary>
-    public static bool GeigerKnown
-    {
-        get
-        {
-            Look();
-            return (geigerKnown?.Invoke() ?? false) || DebugSettings.godMode;
-        }
-    }
+    /// <summary>Whether Rimatomics' Geiger research is done: the colony's dosimeter (owner, 22 Nov 2026). False without Rimatomics. D'thorga
+    /// Framework's <see cref="Phobos.Framework.Health.Dosimeter"/> holds the lookup from Medical 0.39.1, shared with the fallout overlay.</summary>
+    public static bool GeigerKnown => Phobos.Framework.Health.Dosimeter.GeigerResearched;
 
     /// <summary>Takes the dose for a person while the model is on; robots, and everything with the model off, go to Rimatomics.</summary>
     static bool Prefix(Pawn pawn, float strength)

@@ -31,10 +31,14 @@ public class PhobosRadiationBurst : DefModExtension
     public bool wholeMap;
     /// <summary>Whether built roofs and walls shield (false for rays that pass through them); rock always does.</summary>
     public bool buildingsShield = true;
-    /// <summary>Days of fallout on the map; zero for none (Dubs Rimatomics' condition comes with it, for its sky and plants, when active).</summary>
+    /// <summary>Whether the burst leaves fallout (zero for none), and the days Dubs Rimatomics' fallout condition lasts with it, for its sky
+    /// and plants, when active. Our own fallout on the ground fades by the 7:10 rule until it is negligible, not on a set day (Framework 0.390.0).</summary>
     public FloatRange falloutDays = FloatRange.Zero;
-    /// <summary>The fallout's dose rate in the open at the first hour, in grays an hour, falling by the 7:10 rule (Framework 0.364.0).</summary>
+    /// <summary>The fallout's dose rate in the open at the first hour, in grays an hour, falling by the 7:10 rule (Framework 0.364.0): on the
+    /// plume's axis at ground zero, more on a hot spot and less away from it (Framework 0.390.0).</summary>
     public float falloutGraysPerHour;
+    /// <summary>How the fallout lies on the ground (Framework 0.390.0); the default when not written.</summary>
+    public PhobosFalloutPattern? falloutPattern;
     /// <summary>Only while the thing's refuelable store holds at least one unit: a boiler that holds its nuclear charges as fuel gives no
     /// dose when it blows up empty.</summary>
     public bool onlyWithFuel;

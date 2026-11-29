@@ -1,0 +1,25 @@
+[
+ {
+  "name": "fallout-overlay-toggle",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosvanilla, A small square patch of brown ground seen from above, with a soft yellow and orange haze lying across it in a drifting streak, and a bold black and yellow radiation trefoil in its upper corner. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One object, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a small square patch of brown ground seen from above, with a soft yellow and orange haze lying across it in a drifting streak, and a bold black and yellow radiation trefoil in its upper corner",
+  "references": [
+   "mods/PhobosMedical/Mods/Rimatomics/Textures/Phobos/Medical/Protection/RadiationAreaExpand.png",
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/Upgrades/BuildingUpgrades.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   451,
+   452
+  ],
+  "lora": "phobos-private-vanilla.safetensors",
+  "art_plan": {
+   "button": "Fallout overlay toggle (the game's map overlay toggles, bottom right; FalloutOverlay.IconPath, D'thorga Framework 0.390.0)",
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Radiation/FalloutOverlay.png",
+   "why": "an icon only, made locally (assets/AGENTS.md); until a picture ships at this path the toggle borrows the game's pollution overlay icon, and picks this one up with no code change. Queued 30 Nov 2026 for the owner's next GPU go (docs/development/ground-fallout.md)"
+  }
+ }
+]

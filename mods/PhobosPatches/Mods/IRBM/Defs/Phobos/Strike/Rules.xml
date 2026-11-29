@@ -49,13 +49,30 @@
          falling with the same curve. Below about 4 to 6 Gy people mostly live with care; above about 8 few do. -->
     <radiationGraysAtFireballEdge>10</radiationGraysAtFireballEdge>
     <flashBlindChance>0.6</flashBlindChance>
-    <!-- Rimatomics' fallout on a struck map lasts this many days, and its drifting clouds live this many: the ranges its own strike
-         uses (NuclearStrike, WorldObject_ICBMfission.MakeFallout, read 7 Nov 2026). -->
+    <!-- Rimatomics' fallout on a struck map (its sky and plants) lasts this many days, and its drifting clouds live this many: the ranges
+         its own strike uses (NuclearStrike, WorldObject_ICBMfission.MakeFallout, read 7 Nov 2026). Our own fallout on the ground no longer
+         ends with it (Patches 0.52.0). -->
     <falloutDays>10~30</falloutDays>
     <!-- Our fallout (Patches 0.50.0; the owner's choice of 28 Nov 2026): the dose rate in the open at the first hour, in grays an hour,
          falling by the 7:10 rule (Glasstone and Dolan, 9.16): about 5 Gy over the first day, 7 over two weeks. A real megaton ground burst
          gives tens of Gy an hour near ground zero; this is squeezed onto a map. Authored. -->
     <falloutGraysPerHour>1.5</falloutGraysPerHour>
+    <!-- Where our fallout lies (Patches 0.52.0, D'thorga Framework's pattern; docs/development/ground-fallout.md): 1.5 Gy an hour is the
+         rate on the plume's axis at ground zero. Round ground zero it falls to about a third at the warhead's fireball radius (the
+         groundZeroRadius of 0); the plume drifts downwind on a wind rolled at the strike, falling to about a third every 140 cells and
+         starting 18 cells wide either side, growing 0.3 cells a cell; hot and cold patches of about 14 cells, 0.6 to 1.4 times the rate;
+         3 per cent of the rate everywhere, upwind too. It lies until its hottest cell drops below 10 µGy an hour, years of game time on
+         the axis, rather than ending with Rimatomics' sky. A neighbouring map gets the neighbour share, drifting in from the struck tile's
+         side twice as wide, with no ground zero. Every figure authored. -->
+    <falloutPattern>
+      <groundZeroRadius>0</groundZeroRadius>
+      <plumeLength>140</plumeLength>
+      <plumeWidth>18</plumeWidth>
+      <plumeSpread>0.3</plumeSpread>
+      <patchiness>0.4</patchiness>
+      <patchSize>14</patchSize>
+      <everywhere>0.03</everywhere>
+    </falloutPattern>
     <neighbourFalloutShare>0.3</neighbourFalloutShare>
     <cloudLifespanDays>2~40</cloudLifespanDays>
 

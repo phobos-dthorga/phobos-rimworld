@@ -604,7 +604,8 @@ Every figure is authored, a gameplay choice, shaped to agree with Realistic Rain
 
 A weapon whose Def carries `PhobosRadiationBurst` gives everyone of flesh on the map a prompt radiation dose at the flash: the full
 `graysAtEdge` in the open out to the burst's edge, then falling by the inverse square and by the air beyond it. Cover cuts it (roofs,
-stone walls and rock; a vehicle by its hull's share). It may also leave days of fallout. The player's people dosed are told in one letter.
+stone walls and rock; a vehicle by its hull's share). It may also leave fallout on the ground, round the burst and downwind. The player's
+people dosed are told in one letter.
 
 - **It needs D'thorga Medical's radiation model, switched on.** Without it, a burst does nothing at all, fallout included.
 - **Where it fires by itself**: a ThingDef with the game's explosive comp (traps, charges, a boiler that blows up) or an explosive
@@ -650,14 +651,46 @@ A burst from orbit, the same dose everywhere and through built roofs (IRBM's Gam
 | `airLength` | Cells of air that cut the dose to about a third, on top of the inverse square (60) |
 | `wholeMap` | The same dose everywhere on the map, with no centre (false) |
 | `buildingsShield` | Whether built roofs and walls shield; rock always does (true) |
-| `falloutDays` | Days of fallout, a range; 0 for none (0) |
-| `falloutGraysPerHour` | The fallout's dose rate in the open at the first hour, in grays an hour, falling by the 7:10 rule (0) (Framework 0.364.0) |
+| `falloutDays` | Whether it leaves fallout, a range; 0 for none. From Framework 0.390.0 only Dubs Rimatomics' sky and plants last these days: our fallout on the ground fades until it is negligible (0) |
+| `falloutGraysPerHour` | The fallout's dose rate in the open at the first hour, in grays an hour, falling by the 7:10 rule, on the plume's axis at ground zero (0) (Framework 0.364.0) |
+| `falloutPattern` | How the fallout lies on the ground (Framework 0.390.0): the table below; Framework's defaults when left out |
 | `onlyWithFuel` | Only while the thing's `CompRefuelable` holds at least one unit (false) |
 
 Every figure is authored; the shape of the fall-off is the real one.
 
 - **Give fallout both fields.** With `falloutDays` but no `falloutGraysPerHour`, no fallout of ours is laid; only Dubs Rimatomics'
   fallout condition (its sky and plants), where that mod is active.
+
+### How fallout lies on the ground (Framework 0.390.0)
+
+Fallout lies round the burst and in a plume downwind, on a wind rolled when it comes down (falls on one map within an hour share it),
+with patchy hot spots and a little everywhere. Each person takes the rate on their own cell, cut by their cover. It fades by the 7:10
+rule until its hottest cell is under 10 µGy an hour; nothing ends it on a set day. A map holds a few numbers per fall, never a grid.
+The player sees it with the fallout overlay (bottom right), with Dubs Rimatomics once its Geiger research is done
+(`Dosimeter.CanSeeFallout`). `falloutPattern`, every field optional:
+
+```xml
+<falloutPattern>
+  <groundZeroRadius>0</groundZeroRadius>  <!-- 0: the burst's edge -->
+  <plumeLength>70</plumeLength>
+  <plumeWidth>8</plumeWidth>
+</falloutPattern>
+```
+
+| Field | What it does (default) |
+| --- | --- |
+| `groundZeroRadius` | Cells at which the heavy ground round ground zero falls to about a third; 0 for the burst's edge (0) |
+| `plumeLength` | Cells downwind in which the plume falls to about a third (100) |
+| `plumeWidth` | The plume's half-width where it leaves ground zero, in cells (12) |
+| `plumeSpread` | How much wider it grows each cell downwind (0.3) |
+| `patchiness` | Hot and cold patches from 1 minus this to 1 plus this times the rate around them (0.4) |
+| `patchSize` | About how wide a patch is, in cells (14) |
+| `everywhere` | The share of the rate on every cell, upwind too (0.03) |
+
+From code, `FalloutFields.Lay(map, rate, centre, pattern, edge, source)` lays a fall at a cell and
+`FalloutFields.DriftIn(map, rate, fromTile, pattern, source)` one drifting in from another tile; `FalloutFields.RateOn(map, cell)`
+reads the rate in the open on a cell. The old `Lay(map, rate, days, source)` is obsolete: it lays at the map's middle and ignores
+the days, until the next version that raises the first number.
 - The player's settings, in D'thorga Framework's: **Radiation from nuclear blasts** and **Radiation from antimatter blasts**, both on.
 - A burst that reaches across half the map or more first brings out people a mod keeps off the map (next section).
 - To try one without building the weapon, the dev action **Framework: radiation burst at cell (choose a weapon)** gives any carrying

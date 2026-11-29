@@ -21,6 +21,22 @@ says the owner tested it.
   page for this mod. The README and the Workshop draft now name the owner's later passes and the C-17. Nothing in play changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.52.0] - 2026-11-30 - Draft
+
+Fallout lies where the wind takes it
+
+### Changed
+
+- **A strike's fallout lies on the ground, round ground zero and downwind** (the owner's go-ahead of 30 November 2026, slice 1 of
+  [fallout in the ground](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/ground-fallout.md)), with
+  D'thorga Framework 0.390.0: heavy round the fireball, a plume on a wind rolled at the strike, patchy, little upwind. It fades for
+  years of game time instead of stopping after 10 to 30 days; Rimatomics' sky still keeps its days. A neighbouring map's fallout
+  drifts in from the side facing the strike. The Mini-Nuke and the nuclear boiler leave smaller plumes. Not yet tested in game: row 853.
+
+### Save compatibility
+
+- Fallout already lying on a map stays as it was saved, evenly over the map until its own end day.
+
 ## [0.51.0] - 2026-11-28 - Draft
 
 The Prowler's Jamming button

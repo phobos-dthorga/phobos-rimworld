@@ -361,8 +361,8 @@ Suits on inside, off at the door, as a real plant runs it. **Only with Rimatomic
 2. **Keep suits and masks just outside the line**, on a shelf, not forbidden. Gear inside the area is never fetched.
 3. **Keep potassium iodide just outside too.** A colonist going in who is not on iodide takes a tablet first ("Taking potassium
    iodide first"). It is not taken below the preventives' reserve (5 by default). With the radiation model on, iodide fills the thyroid so fallout's radioactive iodine cannot lodge there; it does
-   nothing against the dose itself (without the model, it takes Rimatomics' radiation sickness down). For fallout over the whole map,
-   schedule iodide in a drug policy instead.
+   nothing against the dose itself (without the model, it takes Rimatomics' radiation sickness down). For fallout lying where your people
+   live and work, schedule iodide in a drug policy instead.
 4. A colonist without **75% toxic environment resistance** stops at the line, puts on the fewest, nearest items that get them there
    ("Suiting up"), and takes them off on the way out. Rimatomics' suit and mask give 40% each, so it takes both. Gear they were
    already wearing stays on.
