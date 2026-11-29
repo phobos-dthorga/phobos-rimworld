@@ -42,7 +42,8 @@
     </feed>
   </Phobos.VehicleSystems.PhobosVehicleFittingDef>
 
-  <!-- The radio inside it, as a thing the link budget can read: never on a map (Phobos.Radio.Vehicles.CrossBand makes one and reads it). -->
+  <!-- The radio inside it, as a thing the link budget can read: never on a map (Phobos.Radio.Vehicles.CrossBand makes one and reads it).
+       It shows the fitting's own picture, being the same radio (Radio 0.80.1; before, the repeater kit's). -->
   <ThingDef>
     <defName>PhobosRadio_DualBandUnit</defName>
     <label>dual-band radio</label>
@@ -50,7 +51,7 @@
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <graphicData>
-      <texPath>Phobos/Radio/Fittings/RepeaterKit</texPath>
+      <texPath>Phobos/Radio/Fittings/DualBandRadio</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <tickerType>Never</tickerType>

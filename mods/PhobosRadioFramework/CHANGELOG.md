@@ -23,6 +23,16 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.80.1] - 2026-11-29 - Draft
+
+The dual-band radio inside a vehicle shows its own picture
+
+### Fixed
+
+- **The radio inside the dual-band fitting borrowed the repeater kit's picture**: it never stands on a map, but the game asks every thing
+  for a picture. It has the dual-band radio's own icon now, being the same radio (the docs audit's G3).
+  Nothing in play changes.
+
 ## [0.80.0] - 2026-11-29 - Draft
 
 The world answers: life on the air, slice 4
