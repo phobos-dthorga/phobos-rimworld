@@ -1,8 +1,9 @@
 # The station logbook, QSL cards, a picture for the doctor and the Morse key
 
-**Status (27 Nov 2026):** partly built. The logbook, QSL cards and awards are built in Radio Framework 0.38.0 (with D'thorga Framework
+**Status (30 Nov 2026):** partly built. The logbook, QSL cards and awards are built in Radio Framework 0.38.0 (with D'thorga Framework
 0.348.0 for the medevac's lines), not yet tested in game: rows 681 and 682. The picture for the doctor is built in 0.39.0 (row 683; its kit's
-picture the owner's pick of two paid tries, US$0.11). The Morse key is built in 0.40.0 with D'thorga Framework 0.350.0 (row 684).
+picture the owner's pick of two paid tries, US$0.11). The Morse key is built in 0.40.0 with D'thorga Framework 0.350.0 (row 684). The
+Log tab's new look (30 Nov 2026) is designed, with a mock-up page only, not built.
 
 The owner chose all four on 27 Nov 2026, after the radio friends, School of the Air, neighbours' calls and the medevac
 ([radio friends, school, medevac](radio-friends-school-medevac.md)). Seven radio features were then built and untested; the logbook makes
@@ -36,6 +37,46 @@ A **Log** tab on the radio station and the radio terminal, as every operator kee
   record, stated as a choice.
 - **Risk: none.** **Cost** [A]: an entry is added when a call happens, a list append; the tab costs nothing until it is open, and then
   draws only what fits; the settlements in reach are worked out once an hour while it is open.
+
+### The Log tab's new look (30 Nov 2026)
+
+**Status:** designed, mock-up only; nothing in the game yet. The owner asked, from a screenshot of the tab in play, "What can we do to
+'pretty' up this UI and make it much more visually striking?" Until now every section is plain text lines under a medium heading.
+
+**The owner's cards (30 Nov 2026):**
+
+| # | Question | Chosen | Not chosen |
+| --- | --- | --- | --- |
+| 1 | How far the visual change goes | **The game's own look, plus one bold station front panel at the top** (the agent's lean) | The game's own look only. A full radio-room skin (a dark rig-style panel, amber accents), most striking but against the rule that interfaces follow the game's own patterns |
+| 2 | How the log's entries are laid out | **Both, switchable**: a toggle at the top of the log, remembered per player | Day headers and icon rows alone (the agent's lean). Ham logbook columns alone (DATE, UTC, CALL, BAND, MODE, RST, REMARKS) |
+| 3 | See it before it is built | **A mock-up page first** (the agent's lean) | Straight into the game |
+
+**What changes** [A unless marked]:
+
+- **The station front panel** [O, card 1]: the station's callsign in large type (the "Our station's callsign" setting, or the one worked
+  out), its grid locator, the time in UTC as operators log it, and counters for cards, awards, friends and settlements in reach. Awards
+  sit under it as small framed certificates with a gilt edge, in place of flat brown bars.
+- **Section headings** carry an icon and a count, on the game's own section style.
+- **Radio friends**: the colonist's portrait beside the friend's faction icon in its colour, the stage, and a thin bar towards the next
+  stage (new friend, friend, close friend).
+- **Settlements in reach**: the faction's icon and name in its colour, the standing as a coloured pill (ally, neutral), the band and mode
+  the link uses, "via N relays" where relays carry it, and an **S-meter**. A click jumps to the settlement on the world map.
+- **The S-meter** follows IARU Region 1 Technical Recommendation R.1 (1981): **6 dB per S-unit; S9 is −73 dBm below 30 MHz and −93 dBm
+  above it**, readings past S9 shown as "+10", "+20" and so on. It reads the received power the link sheet already works out
+  (`LinkSheet.ReceivedDbm`), so the reach list carries that figure beside its margin. A real S-meter's calibration varies from set to
+  set; this is the standard's scale, not any one radio's.
+- **The log, day view** [O, card 2]: one header per day, then each line led by its hour; an icon and a coloured left edge for its kind
+  (urgent red, watch amber, a faction's colour for diplomacy, a card for a QSL, a speech mark for talk and the world's news); stripes on
+  alternate rows and a highlight under the mouse, as the game's own lists have; colonists' and factions' names in their colours.
+- **The log, logbook view** [O, card 2]: DATE, UTC, CALL, BAND, MODE, RST, REMARKS, as a station log is kept. An entry that holds no call,
+  band or report leaves those cells empty; entries written from now on keep them where the call had them.
+- **What it adds, the four questions.** It lets the player read the radio's work at a glance; it stops nothing; it changes play only by
+  showing what was already there (which settlements are strong or weak, which calls were urgent); what outside notices is nothing.
+- **Cost** [A]: nothing while the tab is closed, as now. While open, the new look **draws only the rows in view**, with each entry's height
+  measured once when it is written, so it costs less than today's tab, which measures and draws all 200 entries every frame (this record
+  promised "draws only what fits"; the code did not keep the promise). Portraits come from the game's own portrait cache. The S-meter
+  reads a figure the hourly reach search already has. **To be measured** with `perf.py` before and after, on the owner's colony, asking first.
+- **Risk: none.** Saved state gains three optional fields on a log entry (call, band, report); older entries load without them.
 
 ## QSL cards
 
