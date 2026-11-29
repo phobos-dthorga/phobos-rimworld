@@ -290,6 +290,9 @@ flowchart LR
   jamming now reaches calls between tiles at each end, from a jammer on that end's map or an aircraft jamming over its tile, so **a relay
   outside the jammed ground is the way round**: each hop is weighed on its own, and only the hops whose ends are jammed suffer. A relay
   inside it is jammed like any other end.
+- [HF station upgrades: off-grid solar](radio-hf-upgrades.md#off-grid-solar-o) (designed 30 Nov 2026, not built): a station battery and a
+  solar panel let a repeater station keep passing calls on through a blackout, so **a relay site needs no generator**. Digital, like
+  Morse, is not carried by relays: they are voice repeaters.
 
 ### The rules
 

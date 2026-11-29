@@ -11,6 +11,8 @@ art. HF's skywave in play waits for the owner's first look at the radio's rows (
 
 ## Read this first
 
+- **The HF station's upgrades, four new antennas and the 80, 15 and 10 m bands** have a record of their own (30 Nov 2026):
+  [radio-hf-upgrades.md](radio-hf-upgrades.md).
 - **HF stands on our own stations and kit** (the owner, 28 Nov 2026: "it doesn't have to RELY on the comms console"): the console
   needing reach is one optional tie (S3, a setting off by default), never what HF is for.
 - **Three things wait on HF**: the comms console needing reach (RT6, the owner's "later, with HF"), factions beyond about 100 tiles,
