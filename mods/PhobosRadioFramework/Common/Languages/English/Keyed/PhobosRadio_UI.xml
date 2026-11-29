@@ -65,6 +65,12 @@
   <PhobosRadio_PlainReason>Why: {REASON}.</PhobosRadio_PlainReason>
 
   <!-- Station inspect text. -->
+  <PhobosRadio_SwrLine>SWR, {ANTENNA}: {BANDS}; {HOW}.</PhobosRadio_SwrLine>
+  <PhobosRadio_SwrBand>{BAND} {SWR}:1</PhobosRadio_SwrBand>
+  <PhobosRadio_SwrMatched>matched</PhobosRadio_SwrMatched>
+  <PhobosRadio_SwrTunedBySet>the set's tuner matches it, though a little more is lost in the cable</PhobosRadio_SwrTunedBySet>
+  <PhobosRadio_SwrAtAntenna>its own tuner matches it at the antenna</PhobosRadio_SwrAtAntenna>
+  <PhobosRadio_SwrBeyondTuner>beyond the set's tuner: up to {PERCENT}% of the power comes back and is lost</PhobosRadio_SwrBeyondTuner>
   <PhobosRadio_StationRfInShack>RF from a nearby antenna is getting back into the radio room and locking up the digital computer while the set sends. Ferrite chokes on the cables, or the antenna further away, would cure it.</PhobosRadio_StationRfInShack>
   <PhobosRadio_StationWaitingPower>Waiting for power.</PhobosRadio_StationWaitingPower>
   <PhobosRadio_StationNoRadios>No hand-held radios worn on this map, and no vehicle with a radio.</PhobosRadio_StationNoRadios>

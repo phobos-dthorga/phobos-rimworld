@@ -28,6 +28,8 @@ public class Building_PhobosDipole : Building
     const string Parts = "Phobos/Radio/Things/HfParts/";
     /// <summary>Each mast's drawn height in cells (the parts' own, compose_dipoles.py's MASTS): 10, 15 and 25 m, foreshortened.</summary>
     static readonly float[] MastCells = { 4.5f, 6f, 8f };
+    /// <summary>The long wire's tuner on its post, cells tall as drawn (Radio 0.97.0; assets/phobos-radio/compose_dipoles.py's TUNER_CELLS).</summary>
+    const double TunerCells = 1.4;
     static readonly string[] MastPaths = { "HfMastPole", "HfMastTelescopic", "HfMastLattice" };
     static readonly Color WireDark = new(0.09f, 0.09f, 0.10f);
     static readonly Color WireCore = new(0.50f, 0.52f, 0.54f);
@@ -89,7 +91,7 @@ public class Building_PhobosDipole : Building
         Material feed = Mat("HfFeed"), coil = Mat("HfCoil"), insulator = Mat("HfInsulator"), peg = Mat("HfPeg");
         double foot = kind == 2 ? DipoleLayout.TowerFoot : DipoleLayout.Foot;
         List<DipolePiece> pieces = DipoleLayout.Pieces(ext.shape, length, mastCells, mastWidth, foot, alongZ, SizeOf(feed, 0.32), SizeOf(coil, 0.42),
-            SizeOf(insulator, 0.26), TallAs(peg, 0.32), FanLengths(length));
+            SizeOf(insulator, 0.26), TallAs(peg, 0.32), FanLengths(length), ext.shape == DipoleShape.LongWire ? TallAs(Mat("HfAutoTuner"), TunerCells) : null);
         if (kind > 0 && Seen.Wants("radio.hf-mast", this, MastPaths[kind]))
             Seen.Note("radio.hf-mast", this, def.label + " on " + MastPaths[kind], MastPaths[kind]);
         Vector3 centre = DrawPos;
@@ -103,6 +105,7 @@ public class Building_PhobosDipole : Building
                 "coil" => coil,
                 "insulator" => insulator,
                 "peg" => peg,
+                "tuner" => Mat("HfAutoTuner"),
                 "coax" => Tinted("coax", Coax),
                 _ => Tinted("wireDark", WireDark),
             };

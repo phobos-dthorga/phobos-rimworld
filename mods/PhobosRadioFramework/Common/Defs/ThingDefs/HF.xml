@@ -83,6 +83,9 @@
         <noiseFigureDb>10</noiseFigureDb>
         <antennaGainDbi>-20</antennaGainDbi>
         <antennaHeightMetres>2</antennaHeightMetres>
+        <!-- Radio 0.97.0: its built-in tuner matches an antenna up to 3:1 (common for built-in tuners, unverified); beyond, the reflected
+             power is lost (docs/development/radio-hf-upgrades.md, the tuner and the SWR meter). -->
+        <tunerMaxSwr>3</tunerMaxSwr>
         <engageSound>PhobosRadio_SquelchStation</engageSound>
       </li>
       <li Class="Phobos.Radio.CompProperties_FeedlinePort">
@@ -580,6 +583,116 @@
         <gainDbi>1.15</gainDbi>
         <heightMetres>8</heightMetres>
         <horizontal>true</horizontal>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_FeedlinePort"><pipeNet>PhobosRadio_FeedlineNet</pipeNet></li>
+    </comps>
+  </ThingDef>
+
+  <!-- The trap vertical (Radio 0.97.0; docs/development/radio-hf-upgrades.md, the owner's cards of 30 Nov 2026): an upright quarter wave with
+       traps, about 8 m, on radials, working every HF band, so the HF station gets a real ground wave and a low angle for far places. Figures
+       authored: 0 dBi, -3 dBi on 80 m where its loading costs; an SWR on each band that the station's tuner matches (80 m the worst, as a
+       trap vertical's is narrow there); the colony's noise 3 dB louder to it than to a flat wire up high. Its picture is the owner's pick
+       (hf-vertical-1), drawn upright as the VHF mast is, its footing (about a quarter up the picture) on its cell. -->
+  <ThingDef ParentName="PhobosRadio_AntennaBase">
+    <defName>PhobosRadio_HfVertical</defName>
+    <label>trap vertical</label>
+    <description>An eight-metre aluminium tube with two trap coils, standing on a ring of copper radial wires: one antenna for every HF band, upright, so along the ground it reaches tens of kilometres where a flat dipole reaches little, and it throws its signal low for far places. It hears the colony's own noise more than a wire up high, and 80 m costs it some signal. The HF station's tuner matches it on every band.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/HfVertical</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.4,3.6)</drawSize>
+      <drawOffset>(0,0,0.9)</drawOffset>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>1600</WorkToBuild>
+      <Flammability>0.1</Flammability>
+    </statBases>
+    <costList>
+      <Steel>45</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <uiOrder>2127</uiOrder>
+    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <researchPrerequisites Inherit="False">
+      <li>PhobosRadio_HfRadio</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Antenna">
+        <bands>
+          <li>PhobosRadio_HF80</li>
+          <li>PhobosRadio_HF40</li>
+          <li>PhobosRadio_HF20</li>
+          <li>PhobosRadio_HF15</li>
+          <li>PhobosRadio_HF10</li>
+        </bands>
+        <gainDbi>0</gainDbi>
+        <gainByBand>
+          <li><band>PhobosRadio_HF80</band><gainDbi>-3</gainDbi></li>
+        </gainByBand>
+        <heightMetres>8</heightMetres>
+        <swrByBand>
+          <li><band>PhobosRadio_HF80</band><swr>2.4</swr></li>
+          <li><band>PhobosRadio_HF40</band><swr>1.5</swr></li>
+          <li><band>PhobosRadio_HF20</band><swr>1.3</swr></li>
+          <li><band>PhobosRadio_HF15</band><swr>1.5</swr></li>
+          <li><band>PhobosRadio_HF10</band><swr>1.8</swr></li>
+        </swrByBand>
+        <noiseExtraDb>3</noiseExtraDb>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_FeedlinePort">
+        <pipeNet>PhobosRadio_FeedlineNet</pipeNet>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- The long wire (Radio 0.97.0; the owner's cards of 30 Nov 2026): fifteen cells of wire from an automatic tuner on a post up to a guyed
+       pole, working every band poorly but cheaply. Figures authored: -3 dBi, flat enough to count as horizontal, about 6 m on average along
+       its slope; its SWR is wild on every band, but its own tuner at the feed matches it there, so the coax sees none and the tuner costs
+       0.5 dB. Drawn from the owner's picked tuner (hf-autotuner-2) and the dipoles' pole, by Building_PhobosDipole's layout. -->
+  <ThingDef ParentName="PhobosRadio_DipoleBase">
+    <defName>PhobosRadio_HfLongWire</defName>
+    <label>long wire</label>
+    <description>A long wire strung from a weatherproof automatic tuner on a post up to a ten-metre pole, fifteen cells away: cheap and quick, and its tuner makes it work every HF band, but several decibels below a dipole of its own. The field antenna, for where a dipole for each band will not fit.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/HfLongWire</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(21,6)</drawSize>
+      <drawOffset>(0,0,2)</drawOffset>
+    </graphicData>
+    <size>(15,1)</size>
+    <statBases><WorkToBuild>1200</WorkToBuild></statBases>
+    <costList>
+      <Steel>30</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <uiOrder>2128</uiOrder>
+    <modExtensions>
+      <li Class="Phobos.Radio.DipoleExtension">
+        <shape>LongWire</shape>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Antenna">
+        <bands>
+          <li>PhobosRadio_HF80</li>
+          <li>PhobosRadio_HF40</li>
+          <li>PhobosRadio_HF20</li>
+          <li>PhobosRadio_HF15</li>
+          <li>PhobosRadio_HF10</li>
+        </bands>
+        <gainDbi>-3</gainDbi>
+        <heightMetres>6</heightMetres>
+        <horizontal>true</horizontal>
+        <swrByBand>
+          <li><band>PhobosRadio_HF80</band><swr>12</swr></li>
+          <li><band>PhobosRadio_HF40</band><swr>6</swr></li>
+          <li><band>PhobosRadio_HF20</band><swr>4</swr></li>
+          <li><band>PhobosRadio_HF15</band><swr>8</swr></li>
+          <li><band>PhobosRadio_HF10</band><swr>5</swr></li>
+        </swrByBand>
+        <tunerAtAntenna>true</tunerAtAntenna>
+        <antennaTunerLossDb>0.5</antennaTunerLossDb>
       </li>
       <li Class="Phobos.Radio.CompProperties_FeedlinePort"><pipeNet>PhobosRadio_FeedlineNet</pipeNet></li>
     </comps>

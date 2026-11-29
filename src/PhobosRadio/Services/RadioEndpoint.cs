@@ -34,6 +34,13 @@ public sealed class RadioEndpoint
     /// the bands a fan dipole's wires add, each a little below the dipole's own. Null when every band has the one gain.
     /// </summary>
     public IReadOnlyDictionary<BandDef, float>? GainByBand { get; init; }
+    /// <summary>
+    /// What the antenna's match adds to its cable's loss on a band, in dB (Radio 0.97.0; <see cref="Physics.TunerRule"/>): a mismatched line,
+    /// a mismatch beyond the set's tuner, or a tuner at the antenna. Null when every band is matched.
+    /// </summary>
+    public IReadOnlyDictionary<BandDef, float>? MatchLossByBand { get; init; }
+    /// <summary>How much louder the colony's noise is to its antenna, in dB (Radio 0.97.0: the vertical).</summary>
+    public float AntennaNoiseExtraDb { get; init; }
 
     /// <summary>Its antenna's gain on a band, in dBi.</summary>
     public float GainOn(BandDef band) => GainByBand != null && GainByBand.TryGetValue(band, out var gain) ? gain : AntennaGainDbi;
@@ -42,7 +49,9 @@ public sealed class RadioEndpoint
     public float LocalNoiseCutDb { get; }
 
     /// <summary>The colony's man-made noise at this end's antenna as its receiver hears it, after its noise blanker (Radio 0.86.0).</summary>
-    public double HeardNoiseDbm(double noiseAtAntennaDbm) => Physics.NoiseFloor.BlankedDbm(noiseAtAntennaDbm, LocalNoiseCutDb);
+    public double HeardNoiseDbm(double noiseAtAntennaDbm) =>
+        Physics.NoiseFloor.BlankedDbm(double.IsNegativeInfinity(noiseAtAntennaDbm) ? noiseAtAntennaDbm : noiseAtAntennaDbm + AntennaNoiseExtraDb,
+            LocalNoiseCutDb);
 
     public RadioEndpoint(Thing thing, IntVec3 cell, CompRadio radio, IReadOnlyList<BandDef> bands, float antennaHeightMetres,
         float antennaGainDbi, IReadOnlyList<FeedSegment> feedline, string antennaLabel, IReadOnlyList<CompAmplifier>? amplifiers = null)
@@ -64,7 +73,10 @@ public sealed class RadioEndpoint
 
     /// <summary>What this end brings to a link on a band.</summary>
     public EndSide Side(BandDef band) =>
-        new(Physics.Decibels.FromWatts(TransmitPowerWatts), GainOn(band), FeedLossDb(band), ReceiveThroughAmplifiersDb);
+        new(Physics.Decibels.FromWatts(TransmitPowerWatts), GainOn(band), FeedLossDb(band) + MatchLossOn(band), ReceiveThroughAmplifiersDb);
+
+    /// <summary>What the antenna's match adds to the cable's loss on a band, in dB (Radio 0.97.0).</summary>
+    public float MatchLossOn(BandDef band) => MatchLossByBand != null && MatchLossByBand.TryGetValue(band, out var loss) ? loss : 0f;
 
     /// <summary>
     /// The power a station sends through the amplifiers in its cable run, read as they are now (powered or not), and what they cost on
@@ -119,7 +131,32 @@ public sealed class RadioEndpoint
         return new RadioEndpoint(station.parent, antenna.parent.Position, station, bands,
             RadioUpgrades.Figure(antenna.parent, RadioUpgrades.HeightMetres, antenna.Props.heightMetres),
             gain, feedline, antenna.parent.LabelCap,
-            path.Amplifiers) { Horizontal = antenna.Props.horizontal, GainByBand = GainsByBand(antenna, bands, gain) };
+            path.Amplifiers)
+        {
+            Horizontal = antenna.Props.horizontal, GainByBand = GainsByBand(antenna, bands, gain),
+            MatchLossByBand = MatchLossesByBand(station, antenna, bands, feedline), AntennaNoiseExtraDb = antenna.Props.noiseExtraDb,
+        };
+    }
+
+    /// <summary>
+    /// What each band's match adds to the cable's loss (Radio 0.97.0; <see cref="Physics.TunerRule.FeedLossDb"/> less the matched loss): the
+    /// antenna's SWR there, the station's own tuner, or a tuner at the antenna. Null when nothing is added, so a dipole allocates nothing.
+    /// </summary>
+    private static Dictionary<BandDef, float>? MatchLossesByBand(CompRadio station, CompAntenna antenna, List<BandDef> bands, IReadOnlyList<FeedSegment> feedline)
+    {
+        Dictionary<BandDef, float>? byBand = null;
+        foreach (var band in bands)
+        {
+            float swr = antenna.Props.SwrOn(band);
+            if (swr <= 1f && !antenna.Props.tunerAtAntenna) continue;
+            float matched = 0f;
+            foreach (var segment in feedline) matched += segment.LossDb(band);
+            double whole = Physics.TunerRule.FeedLossDb(matched, swr, station.Props.tunerMaxSwr, antenna.Props.tunerAtAntenna, antenna.Props.antennaTunerLossDb);
+            float added = (float)(whole - matched);
+            if (added <= 0f) continue;
+            (byBand ??= new Dictionary<BandDef, float>())[band] = added;
+        }
+        return byBand;
     }
 
     /// <summary>

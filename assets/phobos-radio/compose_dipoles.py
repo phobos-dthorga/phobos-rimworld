@@ -6,7 +6,7 @@ across the canvas) and an east face (the strip up it), drawn at (length + 6, 6) 
 drawn upright as the game draws trees and at the VHF mast's scale (the owner's word of 28 Nov 2026: "several tiles big, quite like how the
 real life versions can become"), have room above the strip at either end. Drawn at twice the size and scaled down, at 128 px a cell.
 
-    python assets/phobos-radio/compose_dipoles.py --mast 2 --parts 2
+    python assets/phobos-radio/compose_dipoles.py --mast 2 --parts 2 --tuner 2
 
 (The picks since Radio 0.64.0: the guyed pole is the wire mast's try 2; checked 30 Nov 2026 by drawing the shipped six again exactly.)
 """
@@ -50,7 +50,14 @@ DIPOLES = [
     ("Dipole15Vee", 5, "vee", 1.0),
     ("Dipole10Flat", 5, "flat", 1.0),
     ("Dipole10Vee", 4, "vee", 1.0),
+    # Radio 0.97.0: the long wire, its tuner on a post at the near end (docs/development/radio-hf-upgrades.md, slice E); needs --tuner.
+    ("HfLongWire", 15, "longwire", 1.0),
 ]
+# The long wire's tuner on its post (Radio 0.97.0): cells tall as drawn, its footing's share down from its top, and its feed-through's.
+# The game's own (DipoleLayout.TunerFoot and TunerTop, Building_PhobosDipole.TunerCells) must match.
+TUNER_CELLS = 1.4
+TUNER_FOOT = 0.86
+TUNER_TOP = 0.04
 
 
 # Background white the background AI kept inside a master, seen through an open structure: cleared in the part after its cut-out, below
@@ -144,7 +151,7 @@ def on_wire(canvas, part, points, t):
     paste_centred(canvas, part.rotate(-angle, expand=True, resample=Image.BICUBIC), x, y)
 
 
-def compose(length, layout, mast_scale, mast, parts, east):
+def compose(length, layout, mast_scale, mast, parts, east, tuner=None):
     feed, coil, egg, peg = parts
     cells_w, cells_h = (HEIGHT, length + 2 * MARGIN) if east else (length + 2 * MARGIN, HEIGHT)
     canvas = Image.new("RGBA", (cells_w * C, cells_h * C), (0, 0, 0, 0))
@@ -168,7 +175,18 @@ def compose(length, layout, mast_scale, mast, parts, east):
 
     feed_p, coil_p, egg_p = fit(feed, width_cells=0.32), fit(coil, width_cells=0.42), fit(egg, width_cells=0.26)
     peg_p = fit(peg, height_cells=0.32)
-    if layout in ("flat", "short"):
+    if layout == "longwire":
+        # Radio 0.97.0: the far mast, the wire sloping up from the tuner's feed-through to its top, the tuner standing at the near end.
+        t = fit(tuner, height_cells=TUNER_CELLS)
+        near, far = 0.5, length - 0.5
+        gx, gy = ground(near)
+        feed_through = (gx, gy - t.height * (TUNER_FOOT - TUNER_TOP))
+        put_mast(far)
+        line = sagged(feed_through, top(far), 0.15 * C)
+        wire(draw, line)
+        canvas.alpha_composite(t, (round(gx - t.width / 2), round(gy - t.height * TUNER_FOOT)))
+        on_wire(canvas, egg_p, line, 0.96)
+    elif layout in ("flat", "short"):
         a, b = 0.5, length - 0.5
         line = sagged(top(a), top(b), 0.12 * C if layout == "flat" else 0.08 * C)
         mid = along(line, 0.5)[0]
@@ -207,7 +225,7 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def record(texture, mast_try, parts_try, mast_src, parts_src):
+def record(texture, mast_try, parts_try, mast_src, parts_src, tuner=None):
     """The texture's record, where the art audit looks for it (scripts/art/art_paths.record_path)."""
     sys.path.insert(0, str(ROOT / "scripts" / "art"))
     import art_paths
@@ -221,7 +239,9 @@ def record(texture, mast_try, parts_try, mast_src, parts_src):
         "`scripts/art/export_sprite.py` and laid out by `assets/phobos-radio/compose_dipoles.py`, which draws the wires and the coax.\n\n"
         f"- Mast: `hf-wire-mast-{mast_try}`, SHA-256 `{sha(mast_src)}`\n"
         f"- Parts: `hf-dipole-parts-{parts_try}`, SHA-256 `{sha(parts_src)}`\n"
-        f"- `{Path(texture).name}`: SHA-256 `{sha(texture)}`\n", encoding="utf-8", newline="\n")
+        + (f"- Tuner: `hf-autotuner-{tuner[0]}` (the owner's pick of 30 Nov 2026, request `assets/phobos-radio/requests/hf-antennas-paid.json`), "
+           f"SHA-256 `{sha(tuner[1])}`\n" if tuner else "")
+        + f"- `{Path(texture).name}`: SHA-256 `{sha(texture)}`\n", encoding="utf-8", newline="\n")
 
 
 PARTS_OUT = OUT / "HfParts"
@@ -244,6 +264,18 @@ def part_record(texture, source_name, source, request):
         "art was uploaded or used. Cut out by `scripts/art/export_sprite.py` in `assets/phobos-radio/compose_dipoles.py`.\n\n"
         f"- Source: `{source_name}`, SHA-256 `{sha(source)}`\n"
         f"- `{Path(texture).name}`: SHA-256 `{sha(texture)}`\n", encoding="utf-8", newline="\n")
+
+
+def export_tuner(tuner_try):
+    """The long wire's tuner on its post (Radio 0.97.0), at 128 px a cell and TUNER_CELLS tall, with its record."""
+    src = HERE / "generated" / "hf-autotuner" / f"hf-autotuner-{tuner_try}.png"
+    PARTS_OUT.mkdir(parents=True, exist_ok=True)
+    im = cut_out(src, 1024, "1:1")
+    im = im.resize((max(1, round(im.width * TUNER_CELLS * SPRITE_CELL / im.height)), round(TUNER_CELLS * SPRITE_CELL)), Image.LANCZOS)
+    im.save(PARTS_OUT / "HfAutoTuner.png")
+    part_record(PARTS_OUT / "HfAutoTuner.png", f"hf-autotuner-{tuner_try}", src, "hf-antennas-paid.json")
+    print("exported the part: HfAutoTuner")
+    return im, src
 
 
 def export_parts(pole_try, telescopic_try, lattice_try, parts_try):
@@ -282,6 +314,7 @@ def main():
     parser.add_argument("--parts", type=int, required=True, help="the picked parts-sheet try")
     parser.add_argument("--telescopic", type=int, help="the wire-mast try for the telescopic mast (Radio 0.64.0)")
     parser.add_argument("--lattice", type=int, help="the picked lattice-tower try (Radio 0.64.0)")
+    parser.add_argument("--tuner", type=int, help="the picked long-wire tuner try (Radio 0.97.0); without it the long wire is skipped")
     parser.add_argument("--out", default=str(OUT))
     args = parser.parse_args()
     if args.telescopic and args.lattice:
@@ -294,14 +327,23 @@ def main():
     mast = cut_out(mast_src, 1024, "2:3")
     parts = split_parts(cut_out(parts_src, 1024, "3:2"))
     shipping = out.resolve() == OUT.resolve()
+    tuner = export_tuner(args.tuner) if args.tuner and shipping else None
+    if args.tuner and not shipping:
+        tuner = (cut_out(HERE / "generated" / "hf-autotuner" / f"hf-autotuner-{args.tuner}.png", 1024, "1:1"),
+                 HERE / "generated" / "hf-autotuner" / f"hf-autotuner-{args.tuner}.png")
     for name, length, layout, scale in DIPOLES:
-        north = compose(length, layout, scale, mast, parts, east=False)
+        if layout == "longwire" and tuner is None:
+            print(f"{name}: skipped (no --tuner)")
+            continue
+        tuner_im = tuner[0] if tuner else None
+        north = compose(length, layout, scale, mast, parts, east=False, tuner=tuner_im)
         north.save(out / f"{name}_north.png")
         north.save(out / f"{name}_south.png")
-        compose(length, layout, scale, mast, parts, east=True).save(out / f"{name}_east.png")
+        compose(length, layout, scale, mast, parts, east=True, tuner=tuner_im).save(out / f"{name}_east.png")
         if shipping:
             for face in ("north", "south", "east"):
-                record(out / f"{name}_{face}.png", args.mast, args.parts, mast_src, parts_src)
+                record(out / f"{name}_{face}.png", args.mast, args.parts, mast_src, parts_src,
+                       (args.tuner, tuner[1]) if layout == "longwire" and tuner else None)
         print(f"{name}: {north.size[0]}x{north.size[1]} north and south, east turned")
 
 

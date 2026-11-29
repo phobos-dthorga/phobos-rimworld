@@ -18,6 +18,25 @@ public class CompProperties_Antenna : CompProperties
     /// unevenly (a trap vertical, shortened on 80 m). A band not listed takes <see cref="gainDbi"/>.
     /// </summary>
     public List<BandGain> gainByBand = new();
+    /// <summary>
+    /// Its standing-wave ratio on some bands (Radio 0.97.0; docs/development/radio-hf-upgrades.md, the tuner and the SWR meter): where it is
+    /// not resonant (the vertical, the long wire). A band not listed is matched (1:1, a simplification for a dipole on its own band).
+    /// </summary>
+    public List<BandSwr> swrByBand = new();
+    /// <summary>A tuner at the antenna itself (Radio 0.97.0: the long wire's automatic tuner): the cable sees no mismatch, and the tuner costs
+    /// <see cref="antennaTunerLossDb"/>.</summary>
+    public bool tunerAtAntenna;
+    public float antennaTunerLossDb = 0.5f;
+    /// <summary>How much louder the colony's own noise is to this antenna, in dB (Radio 0.97.0: an upright vertical hears more of it than a
+    /// flat wire up high; authored 3).</summary>
+    public float noiseExtraDb;
+
+    /// <summary>Its SWR on a band: listed, else matched.</summary>
+    public float SwrOn(BandDef band)
+    {
+        foreach (var entry in swrByBand) if (entry.band == band) return entry.swr;
+        return 1f;
+    }
 
     public CompProperties_Antenna() => compClass = typeof(CompAntenna);
 
@@ -27,6 +46,13 @@ public class CompProperties_Antenna : CompProperties
         if (bands.Count == 0) yield return $"{parentDef.defName}: CompProperties_Antenna needs at least one band";
         if (heightMetres <= 0) yield return $"{parentDef.defName}: heightMetres must be positive";
     }
+}
+
+/// <summary>An antenna's standing-wave ratio on one band (Radio 0.97.0).</summary>
+public class BandSwr
+{
+    public BandDef? band;
+    public float swr = 1f;
 }
 
 /// <summary>An antenna's gain on one band (Radio 0.88.0).</summary>

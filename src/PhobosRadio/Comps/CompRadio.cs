@@ -55,6 +55,9 @@ public class CompProperties_Radio : CompProperties
     public bool timeSynced;
     /// <summary>Every mode on its bands (Radio 0.89.0): a software radio, the radio terminal, has single sideband without the all-mode transceiver.</summary>
     public bool allMode;
+    /// <summary>The highest SWR its own tuner matches (Radio 0.97.0): the HF station's built-in tuner, 3:1 (common, unverified); 0 for a set
+    /// with none, which pays every mismatch.</summary>
+    public float tunerMaxSwr;
     /// <summary>
     /// The radio's own gentle squelch as it engages (Radio 0.30.0; the owner, 27 Nov 2026: "a gentle squelch sound for each the vehicles,
     /// pawns, and base-stations whenever they engage the radios"): a hand-held or a vehicle's radio as it comes into touch with a station
@@ -282,6 +285,12 @@ public class CompRadio : ThingComp
         sb.Append("PhobosRadio_StationAntenna".Translate(net.AntennaLabelFor(parent).ToString().Named("ANTENNA")));
         sb.AppendLine();
         sb.Append(LinkText.ChannelsLine(net.ChannelsOf(parent)));
+        // Radio 0.97.0: the SWR meter, for a set with a tuner of its own (the HF station).
+        if (Services.RadioTuner.MeterText(this) is { } meter)
+        {
+            sb.AppendLine();
+            sb.Append(meter);
+        }
         // Radio 0.63.0 (RN1): who is talking on the air through this station now, as the talk pass started it.
         if (RadioAir.Live)
         {

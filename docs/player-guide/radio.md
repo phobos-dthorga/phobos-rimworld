@@ -444,6 +444,10 @@ voice) is the long-distance radio: along the ground a tile or two, and **round t
   | **15 m**, busy sun | 7 cells | 5 cells | none: already short |
   | **10 m**, busy sun | 5 cells | 4 cells | none: already short |
 
+- **One antenna for every band**: the **trap vertical** (1 cell, upright on its radials) reaches along the ground as only an upright
+  antenna can and throws its signal low for far places; the **long wire** (15 cells, its own tuner at the near end) is cheap and works
+  every band, a few decibels below a dipole. **The HF station's inspect text shows each antenna's SWR** by band: matched, matched by the
+  set's tuner (a little more lost in the cable), matched at the antenna, or beyond the tuner, when power comes back and is lost.
 - **Fan wires** (a flat dipole's or inverted V's Upgrades button, on 80, 40 and 20 m) hang more wires from the same feed, so one
   antenna works every higher band, each a little weaker than a dipole of its own.
 - **15 m and 10 m follow the sun's cycle**: open far by day for years when the sun is busy, shut most of the quiet years. The HF

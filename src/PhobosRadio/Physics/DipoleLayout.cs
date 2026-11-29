@@ -12,6 +12,8 @@ public enum DipoleShape
     Vee,
     /// <summary>Shortened: two masts at its ends, a loading coil in each leg.</summary>
     Short,
+    /// <summary>A long wire (Radio 0.97.0): its automatic tuner on a post at the near end, a mast at the far end, the wire sloping up between.</summary>
+    LongWire,
 }
 
 /// <summary>One piece of a dipole's picture: which part, its centre and size in cells from the building's centre (x east, z north), its
@@ -34,6 +36,9 @@ public static class DipoleLayout
     /// <summary>How much lower each fan wire's end hangs than the last, as a share of the mast picture's height (authored), and the least
     /// height of a fan wire's end above the ground, in cells.</summary>
     public const double FanDropShare = 0.12, FanLeastHeight = 0.4;
+    /// <summary>The long wire's tuner picture (Radio 0.97.0): its footing's share down from its top, and its feed-through's (measured from
+    /// the owner's pick, hf-autotuner-2).</summary>
+    public const double TunerFoot = 0.86, TunerTop = 0.04;
     const int SagSteps = 6;
 
     /// <summary>The pieces for a dipole <paramref name="length"/> cells long, its mast pictures <paramref name="mastCells"/> tall and
@@ -42,7 +47,7 @@ public static class DipoleLayout
     /// little lower than the last, ending in an insulator (docs/development/radio-hf-upgrades.md).</para>
     public static List<DipolePiece> Pieces(DipoleShape shape, int length, double mastCells, double mastWidthCells, double mastFoot, bool alongZ,
         (double w, double h) feed, (double w, double h) coil, (double w, double h) insulator, (double w, double h) peg,
-        IReadOnlyList<double>? fans = null)
+        IReadOnlyList<double>? fans = null, (double w, double h)? tuner = null)
     {
         var pieces = new List<DipolePiece>();
         (double x, double z) Ground(double u) => alongZ ? (0, u) : (u, 0);
@@ -104,6 +109,20 @@ public static class DipoleLayout
             return pieces;
         }
         double a = -half + 0.5, b = half - 0.5;
+        if (shape == DipoleShape.LongWire)
+        {
+            // Radio 0.97.0: the tuner standing at the near end as the masts do, its footing on the ground; the wire from its feed-through
+            // insulator up to the far mast's top.
+            var (tw, th) = tuner ?? (0.6, 1.4);
+            var near = Ground(a);
+            pieces.Add(new DipolePiece("tuner", near.x, near.z + th * (TunerFoot - 0.5), tw, th, 0, 3));
+            (double x, double z) feedThrough = (near.x, near.z + th * (TunerFoot - TunerTop));
+            Mast(b, alongZ ? 3 : 0);
+            var lead = Sagged(feedThrough, Top(b), 0.15);
+            Wire(lead, 2);
+            On("insulator", insulator, lead, 0.96, 4);
+            return pieces;
+        }
         var wire = Sagged(Top(a), Top(b), shape == DipoleShape.Flat ? 0.12 : 0.08);
         var mid = Along(wire, 0.5).p;
         var centre = Ground(0);

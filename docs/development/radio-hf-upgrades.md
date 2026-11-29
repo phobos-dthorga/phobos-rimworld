@@ -3,8 +3,9 @@
 **Status (30 Nov 2026):** slice A built in Radio 0.86.0 (the HF station's upgrades, the manpack's key, the noise blanker, 3 kHz HF
 channels; rows 850 to 852) and slice B in Radio 0.87.0 with Framework 0.389.0 (the station battery, both chemistries, its two settings,
 off-grid solar; rows 854 to 858) and slice C in Radio 0.88.0 (80, 15 and 10 m, seven dipoles, fan wires; rows 859 and 860) and slice D in
-Radio 0.89.0 with Framework 0.391.0 (digital, the all-mode desk, the beacon monitor, RF in the shack, the operator's ear; rows 861 to 866);
-none tested in game. Slices E to G are designed, not built. The owner chose every piece by card on 30 Nov 2026 ("I want to make some
+Radio 0.89.0 with Framework 0.391.0 (digital, the all-mode desk, the beacon monitor, RF in the shack, the operator's ear; rows 861 to 866)
+and slice E in Radio 0.97.0 (the trap vertical, the long wire, the tuner and SWR meter; rows 880 to 882); none tested in game. Slices F
+and G are designed, not built. The owner chose every piece by card on 30 Nov 2026 ("I want to make some
 upgrades for the HF station! If anything beneficial happens to come out for all the other stations too, then more the merrier"); the
 build goes in the slices [below](#build-order-a), each its own commit.
 
@@ -236,6 +237,13 @@ channel, as no digital use is counted on the map's ledger yet.
   Changes: one good dipole against one cheap multi-band wire becomes a real choice. Outside notices: nothing; a choice.
 - **Risk: none. Cost:** a figure per antenna and band, read with the link.
 
+**As built (Radio 0.97.0)** [A]: `TunerRule` (game-free, tested) gives the feed's whole loss from the cable's matched loss, the
+antenna's SWR on the band (`swrByBand`; a band not listed is matched), the set's tuner (`tunerMaxSwr`: the HF station's 3, none on the VHF
+sets) and a tuner at the antenna (`tunerAtAntenna`, 0.5 dB); the endpoint adds what it costs over the matched loss on each band
+(`RadioEndpoint.MatchLossOn`). The meter is a line per antenna on the HF station's inspect text (`RadioTuner`), kept a rare tick.
+**For the vehicles' HF sets** (`radio-vehicle-hf.md`): their antennas' stand-in `untunedLossDb` could become an SWR and the set's tuner
+range under this rule, so stations and vehicles share one model; left to that record's owner session.
+
 ### New antennas [O]
 
 | Antenna | Bands | Gain | Polarisation | Footprint | Notes |
@@ -245,6 +253,12 @@ channel, as no digital use is counted on the map's ledger yet.
 | **Yagi beam on a rotator** | 20, 15, 10 m (a tribander) | **7 dBi forward**, −3 dB at ±33°, about 20 dB less behind (authored, approximate for a three-element tribander) | Horizontal | The lattice tower, 18 m | The beam turns; see below |
 
 **Per-band gain** [A]: an antenna's gain becomes a list by band where it needs one (the vertical on 80 m), falling back to its one figure.
+
+**As built (Radio 0.97.0)** [A]: the vertical, 1 by 1, its picture the owner's pick (`hf-vertical-1`), SWR 2.4 on 80 m down to 1.3 on
+20 m, matched by the HF station's tuner, its colony noise 3 dB louder (`noiseExtraDb`). The long wire, 15 by 1, drawn from the owner's
+picked tuner (`hf-autotuner-2`) and the dipoles' pole by a new `DipoleLayout` shape, `LongWire`, the same in the game and in its
+placement picture; SWR 4 to 12, matched at the antenna. Art: [the batch record](../../assets/phobos-radio/requests/hf-antennas-paid-record.md),
+US$0.256 for four pictures.
 
 **The fan dipole** [O]: an upgrade on each dipole hanging extra wires from the same feed, for every higher band whose half wave fits in
 the dipole's span (an 80 m dipole gains 40, 20, 15 and 10 m; a 40 m gains 20, 15 and 10; a 20 m gains 15 and 10), each **0.5 dB** below
