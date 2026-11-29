@@ -291,6 +291,8 @@ drag (the owner: no drag).
 
 #### Q10. Field laboratory
 
+- **Chosen to build (owner, 29 Nov 2026)**, as row AB4 of [the analyser bench in the wider world](analyser-bench.md), with the
+  analyser bench's link beside the research bench.
 - **What it is:** a canvas-room laboratory: the game's simple research bench and, with power, the multi-analyser link [A].
 - **How:** set-out pieces only; the game's research runs as at home. **Value, honestly:** research is a home activity in most
   colonies; this trailer suits outposts, long expeditions and the survey truck's field research
