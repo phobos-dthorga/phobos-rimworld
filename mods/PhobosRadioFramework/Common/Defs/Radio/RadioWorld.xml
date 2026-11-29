@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Life on the air, slice 4: the world answers (Radio 0.80.0; docs/development/radio-life-on-the-air.md, RN11 to RN14, RN24). The gossip hour,
+    broadcast evenings, breaks on the air, silent keys and friends' news. Chances, durations and mood figures are the agent's, authored [A],
+    for the owner to revise. The everyday news lines are agent-authored creative text, for the owner's review.
+  -->
+
+  <!-- RN11: listening to the gossip hour, at a station's speaker or on a hand-held. -->
+  <JoyGiverDef>
+    <defName>PhobosRadio_GossipHour</defName>
+    <giverClass>Phobos.Radio.Work.JoyGiver_PhobosGossipHour</giverClass>
+    <baseChance>4</baseChance>
+    <jobDef>PhobosRadio_GossipHour</jobDef>
+    <joyKind>Social</joyKind>
+    <canDoWhileInBed>true</canDoWhileInBed>
+    <requiredCapacities>
+      <li>Hearing</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+
+  <JobDef>
+    <defName>PhobosRadio_GossipHour</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosRadioListen</driverClass>
+    <reportString>listening to the gossip hour.</reportString>
+    <joyDuration>2500</joyDuration>
+    <joyMaxParticipants>8</joyMaxParticipants>
+    <joyKind>Social</joyKind>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <!-- RN12: going on the air for the colony, and listening to it. -->
+  <JoyGiverDef>
+    <defName>PhobosRadio_Broadcast</defName>
+    <giverClass>Phobos.Radio.Work.JoyGiver_PhobosBroadcast</giverClass>
+    <baseChance>1.5</baseChance>
+    <jobDef>PhobosRadio_Broadcast</jobDef>
+    <joyKind>Social</joyKind>
+    <requiredCapacities>
+      <li>Talking</li>
+      <li>Hearing</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+
+  <JobDef>
+    <defName>PhobosRadio_Broadcast</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosRadioBroadcast</driverClass>
+    <reportString>broadcasting to the colony.</reportString>
+    <joyDuration>5000</joyDuration>
+    <joyMaxParticipants>1</joyMaxParticipants>
+    <joySkill>Social</joySkill>
+    <joyXpPerTick>0.002</joyXpPerTick>
+    <joyKind>Social</joyKind>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JoyGiverDef>
+    <defName>PhobosRadio_ListenBroadcast</defName>
+    <giverClass>Phobos.Radio.Work.JoyGiver_PhobosListenBroadcast</giverClass>
+    <baseChance>4</baseChance>
+    <jobDef>PhobosRadio_ListenBroadcast</jobDef>
+    <joyKind>Social</joyKind>
+    <canDoWhileInBed>true</canDoWhileInBed>
+    <requiredCapacities>
+      <li>Hearing</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+
+  <JobDef>
+    <defName>PhobosRadio_ListenBroadcast</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosRadioListen</driverClass>
+    <reportString>listening to the colony's broadcast.</reportString>
+    <joyDuration>2500</joyDuration>
+    <joyMaxParticipants>8</joyMaxParticipants>
+    <joyKind>Social</joyKind>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_HeardBroadcastAway</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>heard home on the radio</label>
+        <description>Out here, far from home, I heard the colony's own broadcast on the radio. It was good to hear a voice from home.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- RN13: breaks on the air. Each starts the game's own sad wander, then what was said on the radio. -->
+  <MentalBreakDef>
+    <defName>PhobosRadio_RantOnAir</defName>
+    <label>rant on the radio</label>
+    <mentalState>Wander_Sad</mentalState>
+    <workerClass>Phobos.Radio.Work.MentalBreakWorker_PhobosRantOnAir</workerClass>
+    <baseCommonality>0.5</baseCommonality>
+    <intensity>Minor</intensity>
+  </MentalBreakDef>
+
+  <MentalBreakDef>
+    <defName>PhobosRadio_LonelyCall</defName>
+    <label>lonely call on the radio</label>
+    <mentalState>Wander_Sad</mentalState>
+    <workerClass>Phobos.Radio.Work.MentalBreakWorker_PhobosLonelyCall</workerClass>
+    <baseCommonality>0.5</baseCommonality>
+    <intensity>Minor</intensity>
+  </MentalBreakDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_HeardRantOnRadio</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>heard a rant on the radio</label>
+        <description>Someone went off on the open channel, on and on. I could not get a word in, and now I cannot get it out of my head.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_LonelyCallAnswered</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>someone answered my call</label>
+        <description>I called out on the radio to nobody at all, and somebody answered. I am not as alone as I thought.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- RN14: the memorial net for a silent key. -->
+  <ThoughtDef>
+    <defName>PhobosRadio_MemorialNet</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>joined the memorial net</label>
+        <description>We gathered on the air for someone we lost. Voices from near and far said their names, one after another. It helps.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- RN24: a radio friend called first, with news. -->
+  <ThoughtDef>
+    <defName>PhobosRadio_FriendNews</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my radio friend called</label>
+        <description>My friend far away called me on the radio, just to tell me how things are. It is nice to be thought of.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- RN11: why a faction's goodwill rose: it took part in the colony's gossip hour. -->
+  <HistoryEventDef>
+    <defName>PhobosRadio_GossipHourGoodwill</defName>
+    <label>gossip on the radio</label>
+  </HistoryEventDef>
+
+  <!-- Everyday news, when the world has nothing new (agent-authored, for the owner's review). -->
+  <Phobos.Radio.RadioNewsLinesDef>
+    <defName>PhobosRadio_EverydayNews</defName>
+    <label>everyday news</label>
+    <lines>
+      <li>the well at one of the towns has run sweet again after the rains</li>
+      <li>somebody's goat got onto a roof and would not come down for a day</li>
+      <li>a trader swears the road east is the worst it has been in years</li>
+      <li>a baby was born in one of the towns, and both are well</li>
+      <li>the harvest is late, but they say it will be a good one</li>
+      <li>a wedding is planned for the next quiet season, and everyone is invited</li>
+      <li>an old hand at one of the towns has finally fixed their aerial, and is very pleased about it</li>
+      <li>a dust storm took half a fence away, and the neighbours helped put it back</li>
+      <li>somebody heard a station from very far away last night, faint but clear</li>
+      <li>the children at one of the towns are learning their letters over the radio</li>
+    </lines>
+  </Phobos.Radio.RadioNewsLinesDef>
+</Defs>

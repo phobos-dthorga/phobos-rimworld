@@ -6,8 +6,9 @@ operator decides" (RN4 with RN4b, RN5), is built in Radio Framework 0.73.0
 ([as built](#as-built-radio-framework-0730-28-nov-2026-slice-2-the-operator-decides)), not yet tested in game (rows 804 and 805). Slice 3,
 "acting on what is heard" (RN16, RN17, RN10, RN20, and RN6's urgent kind), is built in Radio Framework 0.76.0
 ([designed and built](#slice-3-acting-on-what-is-heard-radio-framework-0760-28-nov-2026)), not yet tested in game (rows 817 to 820). Slice
-4, "the world answers", is [designed](#slice-4-the-world-answers-radio-framework-0770-and-0780-29-nov-2026): RN32, each settlement's own
-kit, is built in Radio Framework 0.77.0, not yet tested in game (row 821). Every other
+4, "the world answers", is [designed](#slice-4-the-world-answers-radio-framework-0770-and-0800-29-nov-2026): RN32, each settlement's own
+kit, is built in Radio Framework 0.77.0 (row 821); RN24, RN11, RN12, RN13 and RN14 in 0.80.0 (rows 822 to 826), with the first forms of
+[word of mouth](#group-g-word-of-mouth-where-there-is-no-radio) (RN44, RN45; the owner's direction, row 832); none tested in game. Every other
 row is a proposal with the agent's lean. The owner chose by card which groups go deepest and first, and answered the record's four
 questions the same day (below).
 
@@ -257,9 +258,10 @@ Grades are the agent's proposals until the owner confirms them; defaults follow 
 1. **The air is alive**: RN1, RN2, RN6, the talk pass, RN7, RN8, RN9. Colonists talk, and the lamp shows it. Measured first.
 2. **The operator decides**: RN4 and RN5. The autonomy lever. **Built, Radio 0.73.0.**
 3. **Acting on what is heard**: RN16, RN17, RN10, RN20. **Built, Radio 0.76.0.**
-4. **The world answers**: RN32 first, then RN24, RN11, RN12, RN13, RN14. **RN32 built, Radio 0.77.0; the rest in 0.78.0.**
-5. **The network**: RN3, RN18, RN27, RN28, RN29; RN30 with EW17.
-6. **The rest**, as the owner picks; group E and the vanilla changes only on the owner's word.
+4. **The world answers**: RN32 first, then RN24, RN11, RN12, RN13, RN14. **Built: RN32 in Radio 0.77.0, the rest in 0.80.0, with the first forms of word of mouth (RN44, RN45).**
+5. **Word of mouth, next** (the owner's direction of 29 Nov 2026): RN45's held warning, RN46, RN47, RN48, RN49.
+6. **The network**: RN3, RN18, RN27, RN28, RN29; RN30 with EW17.
+7. **The rest**, as the owner picks; group E and the vanilla changes only on the owner's word.
 
 ## As built (Radio Framework 0.63.0, 28 Nov 2026)
 
@@ -454,12 +456,12 @@ medicine.
 - **Icons**: nothing new needs one; the column reuses the hand-helds' own pictures.
 - **Not yet measured with `perf.py`**: owed with slices 1 and 2, asking first.
 
-## Slice 4, the world answers (Radio Framework 0.77.0 and 0.78.0, 29 Nov 2026)
+## Slice 4, the world answers (Radio Framework 0.77.0 and 0.80.0, 29 Nov 2026)
 
 RN32, then RN24, RN11, RN12, RN13 and RN14, on the owner's word of 29 Nov 2026 ("Yes, Life on the Air, Slice #4, please"). Written before
 building, with its cost, as the radio's performance rule asks. Every choice below not in the rows is the agent's [A], for the owner to
 revise. RN32 ships alone in 0.77.0, as it changes what is already built; the other five share their news and their evenings and ship
-together in 0.78.0.
+together in 0.80.0.
 
 **What it lets, stops and changes, and who notices** (the four questions): it **lets** the world beyond the colony talk back: a friend
 calls with news, the neighbours gather on the air in the evening, a colonist's broadcast reaches the caravan, a death is mourned across
@@ -484,7 +486,7 @@ colonists keep chatting; **who notices**: every faction (by its kit), the radio 
 - **Cost**: nothing each tick. A faction kind's kit is picked once and kept (Defs never change in play); each kind of set is made once.
   The reach searches are as before.
 
-### RN24, friends with lives (0.78.0)
+### RN24, friends with lives (0.80.0)
 
 - **A weekly look per friendship** [A], spread over the week by colonist. With the friend's faction **defeated** (no settlement left), the
   friend **flees to the colony** half the time [A]: they arrive at a home map's edge and join, with a letter; otherwise the friendship is
@@ -497,7 +499,7 @@ colonists keep chatting; **who notices**: every faction (by its kit), the radio 
 - **Cost**: the hourly friendship look already walks the friendships; one in 168 is looked at each hour. The news reads the faction's
   leader and the world's settlements within 10 tiles of one, once a week per friend.
 
-### RN11, the gossip hour (0.78.0)
+### RN11, the gossip hour (0.80.0)
 
 - **At 18:00** [A, authored] on each home map with a working station and at least one faction in reach (the reach kept an hour), the air
   opens for an hour. **The news is built once, at the opening** [A], up to three items from the game's own world: a quest on offer, a
@@ -510,7 +512,7 @@ colonists keep chatting; **who notices**: every faction (by its kit), the radio 
 - **Cost**: one look per home map per game hour (the hourly hub); the news is one walk over the quests, the factions and the world's
   caravans, once a day. Listening is the game's own recreation pick.
 
-### RN12, broadcast evenings (0.78.0)
+### RN12, broadcast evenings (0.80.0)
 
 - **A colonist with Artistic or Social at 6 or more** [A], on recreation between 17:00 and 22:00, at a working station's desk, may go on
   the air for the colony, once a day per map [A], for two hours [A]. While they are on, colonists with a hand-held in touch may pick
@@ -520,7 +522,7 @@ colonists keep chatting; **who notices**: every faction (by its kit), the radio 
 - **Cost**: the game's recreation pick asks two cheap questions (the hour, whether today's broadcast is done); the caravans' reach home is
   searched once when a broadcast ends.
 
-### RN13, breaks on the air (0.78.0)
+### RN13, breaks on the air (0.80.0)
 
 - **Two minor mental breaks** (the game's own breaks, as Defs), each only for a colonist with a hand-held in touch: **a rant on the open
   channel** (every other colonist in touch on the map gets a small bad memory [A]) and **the lonely call** (a very low colonist calls out
@@ -529,7 +531,7 @@ colonists keep chatting; **who notices**: every faction (by its kit), the radio 
   wanderer joining).
 - **Cost**: only when the game picks a break, which is rare.
 
-### RN14, silent key (0.78.0)
+### RN14, silent key (0.80.0)
 
 - **When a colonist with a callsign of their own dies** (the rules' hours on the air, slice 3), the Log marks them a silent key, with
   their callsign. **The memorial net** is held at the next 18:00 on each home map with a working station [A]: every colonist then in touch,
@@ -538,6 +540,57 @@ colonists keep chatting; **who notices**: every faction (by its kit), the radio 
 - **Not built**: a condolence card painted as a QSL card is.
 - **Cost**: the hourly hub looks at the colonists with hours on the air (the practice record's few) for a death not yet marked; the
   memorial is one walk at one hour.
+
+### As built (Radio Framework 0.80.0, 29 Nov 2026)
+
+RN24, RN11, RN12, RN13 and RN14 as designed above, with the first forms of RN44 and RN45 ([word of mouth](#group-g-word-of-mouth-where-there-is-no-radio),
+the owner's direction of the same day). Not yet tested in game: rows 822 to 826 and 832. Shipped as **0.80.0**, not 0.78.0 as first
+planned: the radar session's 0.79.0 landed first, and a later version keeps the history in order [A].
+
+- **Figures** are named in `WorldRule` (game-free, tested), not the rules Def, because the rules file held another session's unfinished
+  lines, as slice 2's did; they move into the Def when it is next free.
+- **The gossip hour, broadcasts and breaks on the air** follow the setting *Colonists talk on the radio by themselves* (on): off, none of
+  them happens. **No new setting**: none of these puts a thing or a person at risk (the agent's grade: mood, a little goodwill).
+- **The gossip hour** is recreation (the game's own pick, Social), not a scheduled gathering. At a station the listeners stand round it and
+  chat among themselves; on a hand-held each listens alone.
+- **A broadcast** is a call at a desk (it takes a channel there, as any desk call does). After a load the broadcaster takes the air again by
+  themselves (the live broadcast is never saved).
+- **Reach leans on relays**: the gossip hour opens only with a faction in reach, friends call only from a town in reach, and condolences
+  come from factions in reach, each through the same search as faction calls, [relays and repeaters](radio-advice-and-relays.md#relays)
+  included; so a relay towards the neighbours is what brings them into the evening. Word of mouth needs no reach at all.
+- **Friends' news** reaches only a colonist at home; one away in a caravan is not called yet. A call the colonist cannot hear themselves
+  goes through the listener rule (slice 2), so the selective call may wake someone for it.
+- **A friend who flees** joins the colony at once (as the game's own wanderer joining does), with a letter.
+- **Silent key** looks only at colonists it has seen with a callsign in an hourly look, so a death in the first hour after a load is
+  missed [A]. The memorial is held at the next gossip hour on a home map with a working station, whether or not a faction is in reach.
+- **Word of mouth** listens to every group of a faction not hostile to the colony, with radio or without; an item already told (by radio or
+  a group) is not told again for two days. With nothing new, the group says nothing.
+- **Dev actions** (Phobos Radio): *Gossip hour now*, *Radio friend calls now (selected)*, *Silent key and memorial net now (selected)*
+  (marks a living colonist, for testing) and *Word of mouth now (selected visitor)*. The breaks are tried with the game's own mental break
+  dev tools.
+- **Icons**: none needed; nothing new has a button.
+- **Not yet measured with `perf.py`**: owed with slices 1 to 3, asking first.
+
+## Group G: word of mouth, where there is no radio
+
+**The owner's direction [O]** (29 Nov 2026, on RN32): "For colonies that 'lose features', these could be made up instead by learning social
+cues through traders, word of mouth, etc. things like that." A faction with no radio (tribes, medieval towns) should not simply be silent:
+what the radio gives reaches the colony by **slower, older ways**: trader caravans, visitors and travellers, a runner or messenger, and the
+game's own visitor and caravan events. Each row below stands in for a radio feature, later and less sure, and needs no radio on either side.
+
+**What RN32 actually took away** [C]: little. Tribes and medieval towns already had no radio doctors, friends, neighbours' calls, raid
+warnings or trader requests before RN32 (each asked for a faction "with radio", which was industrial or more since Radio 0.26.0); RN32 took
+away only a hostile tribe's chance to overhear a trader request. The rows below are what such neighbours can give **instead**, which they
+never gave before.
+
+| # | Row | Reads → changes | Lets · Stops · Changes · Who else notices | Kind and cost | Risk and lean |
+| --- | --- | --- | --- | --- | --- |
+| RN44 | **News by word of mouth.** A group of another faction arriving on a home map (traders, visitors, travellers) tells the colony the world's news it carries: a town lost, a new leader, work going, a caravan on the road. Stands in for [the gossip hour](#group-b-colonists-talk-on-the-air-deepest) (RN11) and [friends' news](#group-d-the-world-answers-back-deepest) (RN24) | The game's groups on the map are lords, which the QSL bureau already walks hourly (`RadioQsl.Bureau`) [C]. Change: an hourly look at each new group, telling up to two items of `RadioWorldNews` not told in the last two days | **Lets** a colony with only tribal neighbours hear of the world. **Stops** news coming only by radio. **Changes** a trader's visit into news. **Who notices**: the visiting group, the Log | C#; once a game hour, a walk over each home map's lords (a handful); each group tells once | None. **Built, Radio 0.80.0** |
+| RN45 | **Warnings by word of mouth.** Travellers warn of a hostile town near the colony. Later: a group that has seen a raiding party on the road warns of it, a few hours ahead, as [allies' raid warnings by radio](radio-comms-console.md) do, less often and less surely | First form: a hostile settlement within 8 tiles, told by an arriving group, once in two days [A]. Later: the raid hold (`RaidHolds`, Radio 0.68.1) with a smaller chance and a shorter hold | **Lets** a colony far from the radio still be warned. **Stops** a raid always coming unannounced without radio. **Changes** why a friendly visit matters. **Who notices**: the travellers, the Log; later the raid | C#; with RN44 | None for the first form, **built, Radio 0.80.0**; the held warning is low (the raid still comes), next slice |
+| RN46 | **A runner with a request.** A tribal neighbour sends a runner on foot: "our healer is gone, can your doctor come?", answered by sending a colonist to the town as a caravan, for goodwill. Stands in for [neighbours' calls](radio-friends-school-medevac.md) (Radio 0.36.0) | Neighbours' calls ask only factions in radio reach [C]. Change: a small quest by the game's own quest machinery, from factions without radio, at the same rate | **Lets** tribal neighbours ask for help. **Stops** them being only traders. **Changes** what a doctor's skill is worth. **Who notices**: the runner, the town (goodwill) | XML (a quest) + C#; about once a fortnight, as neighbours' calls | Low: a colonist away for days. Next slice |
+| RN47 | **Pen friends by caravan.** A colonist who chats with a visiting trader may keep up with them: each later caravan of that faction carries a letter, a small mood lift, and news of their life. Stands in for [the radio friend](radio-friends-school-medevac.md) (Radio 0.29.0) and RN24 | The radio friend is a world pawn of the faction [C]. Change: the same friendship, carried by the faction's caravans instead of the air; slower, a letter per visit | **Lets** a colonist befriend a tribe's trader. **Stops** friendship needing a radio. **Changes** what a caravan brings. **Who notices**: the trader, the colonist | C#; on a caravan's arrival only | None. Next slice |
+| RN48 | **Ask the departing caravan.** As a trader caravan leaves, ask it to send another, or a particular kind, at the game's own price and wait. Stands in for [trader requests by radio](radio-comms-console.md) (B1, B2) | Trader requests go through the radio's call menu or the game's console [C]. Change: a button on a leaving caravan's trader, for a faction without radio | **Lets** a tribal neighbour be asked for trade. **Stops** the console being the only way. **Changes** nothing for a radio faction. **Who notices**: the faction (goodwill, as the console charges) | C#; a button, only while a caravan is on the map | Low (goodwill). Next slice |
+| RN49 | **A visiting healer.** A tribal visitor with good Medicine may tend or advise while on the map, if asked, as a radio doctor would. Stands in for [other factions' doctors by radio](radio-advice-and-relays.md) (Radio 0.26.0) | Faction doctors are world pawns reached by radio [C]. Change: a visiting group's best healer, asked through a float menu, gives advice in person on the same terms (allies free, neutral goodwill) | **Lets** a colony far from radio towns get a doctor's help. **Stops** nothing. **Changes** a visit's value. **Who notices**: the healer's faction | C#; on the player's order only | Low. Next slice, only where it makes sense |
 
 ## Questions for the owner
 

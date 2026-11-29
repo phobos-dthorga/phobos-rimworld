@@ -684,6 +684,12 @@ public class GameComponent_RadioAdvice : GameComponent
         RadioAir.Clear();
         RadioWatch.Clear();
         RadioUrgent.Clear();
+        // Radio 0.80.0: life on the air, slice 4.
+        RadioWorldNews.Clear();
+        RadioGossipHour.Clear();
+        RadioBroadcast.Clear();
+        RadioSilentKey.Clear();
+        RadioWordOfMouth.Clear();
     }
 
     public override void ExposeData()
@@ -693,6 +699,8 @@ public class GameComponent_RadioAdvice : GameComponent
         RadioNeighbours.ExposeData();
         RadioLog.ExposeData();
         RadioQsl.ExposeData();
+        RadioGossipHour.ExposeData();
+        RadioSilentKey.ExposeData();
     }
 
     public override void GameComponentTick()
@@ -719,6 +727,10 @@ public class GameComponent_RadioAdvice : GameComponent
             RadioFlare.Hourly();
             // Radio 0.73.0 (RN5): the standing order to ask a trader in, once a day at the rules' hour.
             RadioStandingOrders.Hourly();
+            // Radio 0.80.0 (slice 4): silent keys, the gossip hour with its memorial net, and word of mouth from visiting groups.
+            RadioSilentKey.Hourly();
+            RadioGossipHour.Hourly();
+            RadioWordOfMouth.Hourly();
         }
     }
 

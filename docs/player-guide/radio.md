@@ -249,6 +249,24 @@ hear you, help you or overhear you. Industrial towns keep a **base station on a 
 advanced towns keep a **stronger, quieter set on a 30 m mast**, on every band, so they are heard further away; with Royalty, **the
 Empire's** stations are the strongest of all. Every call, friend, doctor and neighbour below reaches only towns with a radio.
 
+## Evenings on the air
+
+**The neighbours, your colonists and visitors keep the colony in touch with the world** (Radio Framework 0.80.0). Nothing to press.
+
+- **The gossip hour**: at **6 pm**, when your stations reach a neighbour, the air opens for an hour with the day's news. Colonists at
+  their leisure listen at a radio or on a hand-held. Each neighbour in reach gains **1 goodwill**, at most once a season.
+- **Broadcasts**: a colonist with **Artistic or Social 6 or more** may go on the air for the colony from a radio desk between **5 pm and
+  10 pm**, for two hours, once a day. Colonists with a hand-held may listen; colonists away in a caravan your stations reach feel **+3**.
+- **Your radio friend calls first** now and then, with news. When a friend dies they are first **not heard from** for two days; when
+  their people fall, they may **come to join you**.
+- **Breaks on the air**: a colonist with a hand-held may rant on the open channel (**-3** for those listening) or call out to nobody;
+  sometimes someone answers.
+- **Silent key**: when a colonist with a callsign of their own dies, the colony holds a **memorial net** at the next 6 pm: **+4** for
+  six days for everyone in touch, at home or away.
+- **Word of mouth**: visiting traders, visitors and travellers of any faction, **with a radio or without**, tell you the news they
+  carry and warn of a hostile town close by. It all goes in the station's **Log**.
+- All of it, word of mouth aside, follows the setting **Colonists talk on the radio by themselves** (on).
+
 ## A radio friend
 
 **A colonist with a radio can make a friend at another faction's settlement and chat with them as recreation.** Nothing to press: a

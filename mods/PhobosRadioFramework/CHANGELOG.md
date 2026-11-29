@@ -23,6 +23,33 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.80.0] - 2026-11-29 - Draft
+
+The world answers: life on the air, slice 4
+
+### Added
+
+- **The gossip hour**: at six each evening, when your stations reach a neighbour, the air opens for an hour with the day's news from the
+  world (a town lost, a new leader, work going, a caravan on the road). Colonists at their leisure listen at a radio or on a hand-held,
+  and each neighbour in reach is a little warmer towards you, once a season.
+- **Broadcast evenings**: a colonist with a good voice (Artistic or Social 6 or more) may go on the air for the colony from a radio desk
+  in the evening. Anyone with a hand-held can listen, the better the voice the more they enjoy it, and colonists away in a caravan your
+  stations reach are glad to have heard home.
+- **Friends with lives**: a radio friend now calls first now and then, with news of a new leader, trouble near their town, or everyday
+  life. When they die, they are first not heard from for a while; and when their people fall, they may come to the colony to join you.
+- **Breaks on the air**: a colonist with a hand-held in touch may break by ranting on the open channel (everyone listening minds), or by
+  calling out to nobody in the dark, where someone now and then answers: a new radio friend, or rarely a stranger who comes to join.
+- **Silent key**: when a colonist with a callsign of their own dies, the Log marks them a silent key, the colony holds a memorial net that
+  evening for everyone in touch, at home or away, and the neighbours send their condolences.
+- **Word of mouth** (the owner's direction of 29 November 2026): a visiting trader, visitor or traveller of any faction, with a radio or
+  without, tells the colony the world's news it carries, and warns of a hostile town close by. A tribe's caravan now brings what a tribe
+  never could by radio.
+
+### Compatibility and limits
+
+- **No new settings**: all of it follows "Colonists talk on the radio by themselves", except word of mouth, which needs no radio. The
+  everyday news lines are agent-authored, for the owner to review. Not yet tested in game.
+
 ## [0.79.0] - 2026-11-29 - Draft
 
 Radar in rain and under jamming

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -17,11 +18,17 @@ public sealed class RadioFriendship : IExposable
 {
     public Pawn Friend = null!;
     public float Hours;
+    /// <summary>RN24 (Radio 0.80.0): when the friend was first not heard from, after their death; -1 while they are.</summary>
+    public int NotHeardSince = -1;
+    /// <summary>RN24: their faction's leader when the friend last called, for news of a new one.</summary>
+    public Pawn? LastLeader;
 
     public void ExposeData()
     {
         Scribe_References.Look(ref Friend, "PhobosRadioFriend", saveDestroyedThings: true);
         Scribe_Values.Look(ref Hours, "PhobosRadioFriendHours");
+        Scribe_Values.Look(ref NotHeardSince, "PhobosRadioFriendNotHeardSince", -1);
+        Scribe_References.Look(ref LastLeader, "PhobosRadioFriendLastLeader", saveDestroyedThings: true);
     }
 }
 
@@ -133,29 +140,137 @@ public static class RadioFriends
         if (Seen.Wants("radio.friend-goodwill", colonist)) Seen.Note("radio.friend-goodwill", colonist, faction.Name);
     }
 
-    /// <summary>Once a game hour: a friendship whose friend has died or whose faction no longer talks ends, and the colonist mourns it.</summary>
+    /// <summary>
+    /// Once a game hour: a friendship whose friend has died or whose faction no longer talks ends, and the colonist mourns it. Since Radio
+    /// 0.80.0 (RN24, friends with lives): a friend who has died is first "not heard from", and known lost two days later; a friend whose
+    /// faction is defeated may flee to the colony; and once a week, by chance, a friend calls first with news.
+    /// </summary>
     public static void LookOver()
     {
         if (friendships.Count == 0) return;
+        int now = Find.TickManager.TicksGame;
+        long hour = Find.TickManager.TicksAbs / GenDate.TicksPerHour;
         foreach (var pair in friendships.ToList())
         {
             Pawn colonist = pair.Key;
-            Pawn friend = pair.Value.Friend;
+            RadioFriendship held = pair.Value;
+            Pawn friend = held.Friend;
             if (colonist.Dead || colonist.Destroyed)
             {
                 friendships.Remove(colonist);
                 continue;
             }
+            if (friend is { Dead: true })
+            {
+                if (held.NotHeardSince < 0)
+                {
+                    held.NotHeardSince = now;
+                    NotHeard(colonist, friend);
+                    continue;
+                }
+                if (now - held.NotHeardSince < WorldRule.NotHeardTicks) continue;
+            }
+            else if (friend is { Destroyed: false, Faction: { defeated: true } })
+            {
+                friendships.Remove(colonist);
+                if (!Rand.Chance(WorldRule.FleeChance) || !Flee(colonist, friend)) Lose(colonist, friend);
+                continue;
+            }
             bool lost = friend == null || friend.Dead || friend.Destroyed || friend.Faction == null || !FactionDoctors.Talks(friend.Faction);
-            if (!lost) continue;
-            friendships.Remove(colonist);
-            colonist.needs?.mood?.thoughts?.memories?.TryGainMemory(RadioFriendDefOf.PhobosRadio_LostRadioFriend);
-            string name = friend?.LabelShort ?? "?";
-            string lostText = "PhobosRadioFriend_Lost".Translate(colonist.LabelShort.Named("COLONIST"), name.Named("FRIEND")).Resolve();
-            Messages.Message(lostText, colonist.Spawned ? new LookTargets(colonist) : LookTargets.Invalid, MessageTypeDefOf.NegativeEvent, historical: false);
-            RadioLog.Add(RadioLogKind.Friend, lostText);
-            if (Seen.Wants("radio.friend-lost", colonist)) Seen.Note("radio.friend-lost", colonist, name);
+            if (lost)
+            {
+                friendships.Remove(colonist);
+                Lose(colonist, friend);
+                continue;
+            }
+            if (WorldRule.WeeklyTurn(hour, colonist.thingIDNumber) && Rand.Chance(WorldRule.FriendCallChance)) CallsFirst(colonist, held);
         }
+    }
+
+    private static void Lose(Pawn colonist, Pawn? friend)
+    {
+        colonist.needs?.mood?.thoughts?.memories?.TryGainMemory(RadioFriendDefOf.PhobosRadio_LostRadioFriend);
+        string name = friend?.LabelShort ?? "?";
+        string lostText = "PhobosRadioFriend_Lost".Translate(colonist.LabelShort.Named("COLONIST"), name.Named("FRIEND")).Resolve();
+        Messages.Message(lostText, colonist.Spawned ? new LookTargets(colonist) : LookTargets.Invalid, MessageTypeDefOf.NegativeEvent, historical: false);
+        RadioLog.Add(RadioLogKind.Friend, lostText);
+        if (Seen.Wants("radio.friend-lost", colonist)) Seen.Note("radio.friend-lost", colonist, name);
+    }
+
+    /// <summary>RN24: the friend has died, but nobody has said so yet: they have simply not been heard from.</summary>
+    private static void NotHeard(Pawn colonist, Pawn friend)
+    {
+        string text = "PhobosRadioWorld_FriendNotHeard".Translate(colonist.LabelShort.Named("COLONIST"), friend.LabelShort.Named("FRIEND")).Resolve();
+        Messages.Message(text, colonist.Spawned ? new LookTargets(colonist) : LookTargets.Invalid, MessageTypeDefOf.NeutralEvent, historical: false);
+        RadioLog.Add(RadioLogKind.World, text);
+        if (Seen.Wants("radio.friend-life", colonist, "not heard")) Seen.Note("radio.friend-life", colonist, friend.LabelShort, "not heard");
+    }
+
+    /// <summary>RN24: the friend's faction has fallen, and they come to the colony, arriving at a home map's edge to join it.</summary>
+    private static bool Flee(Pawn colonist, Pawn friend)
+    {
+        Map? map = colonist.MapHeld is { IsPlayerHome: true } home ? home : Find.AnyPlayerHomeMap;
+        if (map == null || friend.Spawned || !Find.WorldPawns.Contains(friend)) return false;
+        if (!CellFinder.TryFindRandomEdgeCellWith(c => map.reachability.CanReachColony(c) && !c.Fogged(map), map,
+                CellFinder.EdgeRoadChance_Neutral, out IntVec3 cell)) return false;
+        string was = friend.Faction?.Name ?? "?";
+        Find.WorldPawns.RemovePawn(friend);
+        friend.SetFaction(Faction.OfPlayer);
+        GenSpawn.Spawn(friend, cell, map);
+        Find.LetterStack.ReceiveLetter("PhobosRadioWorld_FriendFleesLabel".Translate(friend.LabelShort.Named("FRIEND")),
+            "PhobosRadioWorld_FriendFlees".Translate(friend.LabelShort.Named("FRIEND"), colonist.LabelShort.Named("COLONIST"), was.Named("FACTION")),
+            LetterDefOf.PositiveEvent, new LookTargets(friend));
+        RadioLog.Add(RadioLogKind.World, "PhobosRadioWorld_FriendFleesLog".Translate(friend.LabelShort.Named("FRIEND"),
+            colonist.LabelShort.Named("COLONIST")).Resolve());
+        if (Seen.Wants("radio.friend-life", friend, "fled")) Seen.Note("radio.friend-life", friend, colonist.LabelShort, "fled");
+        return true;
+    }
+
+    /// <summary>
+    /// RN24: the friend calls first, with news from their faction's real state. The call reaches only a colonist at home, through the colony's
+    /// stations, and needs a listener: the colonist on a hand-held in touch, else whoever is listening, who passes it on. Also the dev
+    /// action's.
+    /// </summary>
+    public static bool CallsFirst(Pawn colonist, RadioFriendship held)
+    {
+        if (held.Friend is not { Dead: false, Faction: { } faction } friend || !colonist.Spawned || colonist.Map is not { } map) return false;
+        if (FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.StationEnds(map), faction) == null) return false;
+        Pawn? heardBy = RadioAdvice.InTouch(colonist) ? colonist
+            : RadioWatch.Hear(map, friend.LabelShort, "PhobosRadioWorld_FriendCallWhat".Translate(colonist.LabelShort.Named("COLONIST")).Resolve(), "friend news");
+        if (heardBy == null) return false;
+        RadioNewsItem news = FriendNews(held, faction, map.Tile);
+        string text = (heardBy == colonist
+            ? "PhobosRadioWorld_FriendCalls".Translate(friend.LabelShort.Named("FRIEND"), colonist.LabelShort.Named("COLONIST"), news.Text.Named("NEWS"))
+            : "PhobosRadioWorld_FriendCallsPassedOn".Translate(friend.LabelShort.Named("FRIEND"), colonist.LabelShort.Named("COLONIST"),
+                heardBy.LabelShort.Named("LISTENER"), news.Text.Named("NEWS"))).Resolve();
+        colonist.needs?.mood?.thoughts?.memories?.TryGainMemory(RadioWorldDefOf.PhobosRadio_FriendNews);
+        RadioLog.Add(RadioLogKind.World, text);
+        Messages.Message(text, colonist, MessageTypeDefOf.NeutralEvent, historical: false);
+        if (Seen.Wants("radio.friend-life", colonist, news.Key)) Seen.Note("radio.friend-life", colonist, friend.LabelShort, news.Key);
+        return true;
+    }
+
+    /// <summary>What the friend has to say: a new leader since their last call, a hostile faction close to their nearest town, or everyday news.</summary>
+    private static RadioNewsItem FriendNews(RadioFriendship held, Faction faction, PlanetTile home)
+    {
+        Pawn? leader = faction.leader;
+        Pawn? before = held.LastLeader;
+        held.LastLeader = leader;
+        if (before != null && leader != null && leader != before)
+            return new RadioNewsItem("leader", "PhobosRadioWorld_FriendNewsLeader".Translate(leader.LabelShort.Named("LEADER")).Resolve());
+        Settlement? theirs = Find.WorldObjects.Settlements.Where(s => s.Faction == faction)
+            .OrderBy(s => Find.WorldGrid.ApproxDistanceInTiles(home, s.Tile)).FirstOrDefault();
+        if (theirs != null)
+        {
+            foreach (Settlement other in Find.WorldObjects.Settlements)
+            {
+                if (other.Faction is not { } enemy || enemy == faction || !enemy.HostileTo(faction)) continue;
+                if (Find.WorldGrid.ApproxDistanceInTiles(theirs.Tile, other.Tile) > WorldRule.NearTiles) continue;
+                return new RadioNewsItem("troubles", "PhobosRadioWorld_FriendNewsTroubles".Translate(enemy.Name.Named("ENEMY"),
+                    theirs.LabelCap.Named("SETTLEMENT")).Resolve());
+            }
+        }
+        return new RadioNewsItem("everyday", RadioWorldNews.Everyday().Text);
     }
 }
 

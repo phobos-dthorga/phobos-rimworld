@@ -144,4 +144,49 @@ public static class RadioDebugActions
     {
         if (Find.CurrentMap is { } map) RadioUrgent.SightingsAgain(map);
     }
+
+    /// <summary>Radio 0.80.0 (RN11): open the gossip hour on this map now, for testing.</summary>
+    [DebugAction(Category, "Gossip hour now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void GossipHourNow()
+    {
+        if (Find.CurrentMap is not { } map) return;
+        Log.Message(RadioGossipHour.OpenOn(map) ? "[PhobosRadio] The gossip hour is open for an hour." : "[PhobosRadio] No faction in reach: no gossip hour.");
+    }
+
+    /// <summary>Radio 0.80.0 (RN24): each selected colonist's radio friend calls now, with news, for testing.</summary>
+    [DebugAction(Category, "Radio friend calls now (selected)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void FriendCallsNow()
+    {
+        var sb = new StringBuilder();
+        foreach (var selected in Find.Selector.SelectedObjects)
+        {
+            if (selected is not Pawn pawn) continue;
+            string result = RadioFriends.Of(pawn) is not { } held ? "no radio friend"
+                : RadioFriends.CallsFirst(pawn, held) ? "called" : "not in reach, or nobody heard";
+            sb.AppendLine($"  {pawn.LabelShortCap}: {result}");
+        }
+        Log.Message(sb.Length == 0 ? "[PhobosRadio] Select a colonist first." : "[PhobosRadio] Radio friend calls:\n" + sb);
+    }
+
+    /// <summary>Radio 0.80.0 (RN14): mark each selected colonist a silent key (alive, for testing) and hold the memorial net on this map now.</summary>
+    [DebugAction(Category, "Silent key and memorial net now (selected)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void SilentKeyNow()
+    {
+        foreach (var selected in Find.Selector.SelectedObjects)
+            if (selected is Pawn { IsColonist: true } pawn) RadioSilentKey.Mark(pawn);
+        if (Find.CurrentMap is { } map) RadioSilentKey.Memorial(map);
+    }
+
+    /// <summary>Radio 0.80.0 (RN44): each selected visitor tells their news now, for testing.</summary>
+    [DebugAction(Category, "Word of mouth now (selected visitor)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void WordOfMouthNow()
+    {
+        var sb = new StringBuilder();
+        foreach (var selected in Find.Selector.SelectedObjects)
+        {
+            if (selected is not Pawn { Faction: { IsPlayer: false } faction, Map: { } map } pawn) continue;
+            sb.AppendLine($"  {pawn.LabelShortCap}: {(RadioWordOfMouth.Tell(pawn, faction, map) ? "told" : "nothing new to tell")}");
+        }
+        Log.Message(sb.Length == 0 ? "[PhobosRadio] Select a visitor first." : "[PhobosRadio] Word of mouth:\n" + sb);
+    }
 }

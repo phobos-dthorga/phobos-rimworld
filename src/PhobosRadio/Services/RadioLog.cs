@@ -32,6 +32,8 @@ public enum RadioLogKind
     Watch,
     /// <summary>Urgent traffic: a colonist's call for help, a sighting reported, and who went (Radio 0.76.0).</summary>
     Urgent,
+    /// <summary>The world answers (Radio 0.80.0): the gossip hour's news, broadcasts, friends' news, silent keys and word of mouth.</summary>
+    World,
 }
 
 /// <summary>One line of the logbook: when, what kind, and the words as they were said then.</summary>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Life on the air, slice 4: the world answers (Radio 0.80.0). -->
+
+  <!-- News from the world (RN11, RN44, RN45). -->
+  <PhobosRadioWorld_NewsSettlementLost>{FACTION} have lost one of their towns</PhobosRadioWorld_NewsSettlementLost>
+  <PhobosRadioWorld_NewsLeader>{FACTION} have a new leader, {LEADER}</PhobosRadioWorld_NewsLeader>
+  <PhobosRadioWorld_NewsQuest>there is talk of work going: {QUEST}</PhobosRadioWorld_NewsQuest>
+  <PhobosRadioWorld_NewsCaravan>a caravan of {FACTION} is on the road not far from here</PhobosRadioWorld_NewsCaravan>
+  <PhobosRadioWorld_NewsHostileNear>{FACTION} hold {SETTLEMENT}, not far from here: watch the roads</PhobosRadioWorld_NewsHostileNear>
+  <PhobosRadioWorld_NewsLine>On the air: {NEWS}.</PhobosRadioWorld_NewsLine>
+
+  <!-- The gossip hour (RN11). -->
+  <PhobosRadioWorld_GossipOpened>The evening's gossip hour opened on the air, with {FACTIONS}.</PhobosRadioWorld_GossipOpened>
+  <PhobosRadioWorld_GossipMessage>The neighbours are on the air for the evening's gossip hour ({FACTIONS}). Colonists at their leisure can listen in at a radio, or on a hand-held.</PhobosRadioWorld_GossipMessage>
+  <PhobosRadioWorld_ReportGossip>listening to the gossip hour.</PhobosRadioWorld_ReportGossip>
+
+  <!-- Broadcast evenings (RN12). -->
+  <PhobosRadioWorld_BroadcastBegins>{NAME} is on the air for the colony this evening. Anyone with a hand-held can listen in.</PhobosRadioWorld_BroadcastBegins>
+  <PhobosRadioWorld_BroadcastEnds>{NAME} has gone off the air. Heard by {AWAY} of our people away from home.</PhobosRadioWorld_BroadcastEnds>
+  <PhobosRadioWorld_ReportListenBroadcast>listening to {NAME} on the radio.</PhobosRadioWorld_ReportListenBroadcast>
+  <PhobosRadioWorld_ReportBroadcast>on the air for the colony.</PhobosRadioWorld_ReportBroadcast>
+
+  <!-- Breaks on the air (RN13). -->
+  <PhobosRadioWorld_Rant>{NAME} has lost it on the open channel, ranting at everyone and no one. {COUNT} others had to listen.</PhobosRadioWorld_Rant>
+  <PhobosRadioWorld_LonelyUnanswered>{NAME} called out on the radio to nobody in particular. Nobody answered.</PhobosRadioWorld_LonelyUnanswered>
+  <PhobosRadioWorld_LonelyAnswered>{NAME} called out on the radio to nobody in particular, and {FRIEND} answered. They talked for a long while.</PhobosRadioWorld_LonelyAnswered>
+  <PhobosRadioWorld_LonelyJoin>{NAME} called out on the radio to nobody in particular. Someone out there heard, and is on their way.</PhobosRadioWorld_LonelyJoin>
+
+  <!-- Silent key (RN14). -->
+  <PhobosRadioWorld_SilentKey>Silent key: {NAME} ({CALLSIGN}) will not be heard on the air again.</PhobosRadioWorld_SilentKey>
+  <PhobosRadioWorld_Memorial>The memorial net for {NAMES}: {COUNT} of our people joined, at home and away.</PhobosRadioWorld_Memorial>
+  <PhobosRadioWorld_MemorialMessage>The colony held a memorial net on the air for {NAMES}. {COUNT} joined.</PhobosRadioWorld_MemorialMessage>
+  <PhobosRadioWorld_Condolence>{FACTION} sent their condolences for {NAMES}.</PhobosRadioWorld_Condolence>
+
+  <!-- Friends with lives (RN24). -->
+  <PhobosRadioWorld_FriendNotHeard>{COLONIST} has not heard from {FRIEND} on the radio for a while.</PhobosRadioWorld_FriendNotHeard>
+  <PhobosRadioWorld_FriendFleesLabel>{FRIEND} has come</PhobosRadioWorld_FriendFleesLabel>
+  <PhobosRadioWorld_FriendFlees>{FRIEND}, {COLONIST}'s friend on the radio, has lost everything: {FACTION} are no more. With nowhere else to go, {FRIEND} has come to us, and asks to stay.\n\n{FRIEND} has joined the colony.</PhobosRadioWorld_FriendFlees>
+  <PhobosRadioWorld_FriendFleesLog>{FRIEND}, {COLONIST}'s radio friend, came to the colony when their people fell.</PhobosRadioWorld_FriendFleesLog>
+  <PhobosRadioWorld_FriendCallWhat>a call for {COLONIST}</PhobosRadioWorld_FriendCallWhat>
+  <PhobosRadioWorld_FriendCalls>{FRIEND} called {COLONIST} on the radio: {NEWS}.</PhobosRadioWorld_FriendCalls>
+  <PhobosRadioWorld_FriendCallsPassedOn>{FRIEND} called for {COLONIST} on the radio, and {LISTENER} passed it on: {NEWS}.</PhobosRadioWorld_FriendCallsPassedOn>
+  <PhobosRadioWorld_FriendNewsLeader>they have a new leader, {LEADER}</PhobosRadioWorld_FriendNewsLeader>
+  <PhobosRadioWorld_FriendNewsTroubles>{ENEMY} have been seen near {SETTLEMENT}, and everyone is on edge</PhobosRadioWorld_FriendNewsTroubles>
+
+  <!-- Word of mouth (RN44, RN45). -->
+  <PhobosRadioWorld_WordOfMouth>{TELLER} of {FACTION} brings word from the road:\n{NEWS}</PhobosRadioWorld_WordOfMouth>
+  <PhobosRadioWorld_WordOfMouthLine>By word of mouth, from {FACTION}: {NEWS}.</PhobosRadioWorld_WordOfMouthLine>
+</LanguageData>
