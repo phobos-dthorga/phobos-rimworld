@@ -1,0 +1,44 @@
+{
+  "file": "workshop-framework-header-2.png",
+  "sha256": "b80388be0b456dcb326525d6663e86ad9d4da9a8212498a88aa09c6901e7d794",
+  "date": "2026-11-30T00:13:59",
+  "prompt": "WIDE PAINTED ILLUSTRATION, seen from a low ridge at dusk, for the header of a RimWorld mod's page.\n\nA frontier colony at work as night falls: a big workshop shed with its doors open and a rugged truck inside up on stands under hanging lamps, a helicopter on a pad beside the shed with a mechanic at its open engine cowling, a tall radio mast with a red light, a thin line of smoke from a chimney, and a few colonists in worn work clothes carrying parts and tools. Low hills behind, a dark teal sky with the last amber light on the horizon.\n\nStyle: painterly but clean, muted earth tones with amber lamplight, wide composition with the subject in the middle band, the top quarter and the lower third quieter and darker so words can sit there. Not a photograph, not pixel art.\n\nNo text, no letters, no logos, no watermark.",
+  "seed": 2,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-previews/requests/workshop-framework-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/generations",
+  "usage": {
+    "input_tokens": 193,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 193
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 1565
+  },
+  "cost_usd": 0.0421,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 33.3
+}
