@@ -226,8 +226,9 @@
     <description>A desk of radar screens where a colonist keeps watch. It shows every radar on this map, and those of other colonies linked by data link. While anything on the scope is still unknown, a colonist on radar watch sits here and makes it out sooner, by their intellectual skill.</description>
     <thingClass>Building</thingClass>
     <graphicData>
+      <!-- One plan view, its operator's edge at the bottom, turned whole as the console is placed, as the base station's is (29 Nov 2026). -->
       <texPath>Phobos/Radio/Things/Radar/Console</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
+      <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(3,2)</drawSize>
       <shadowData>
         <volume>(2.8,0.6,1.6)</volume>

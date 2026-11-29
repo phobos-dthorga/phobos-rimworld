@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/AirSearch.png",
+  "source": "assets/phobos-radio/generated/radar-airsearch-station/radar-airsearch-station-1.png",
+  "source_sha256": "904e1ad44e442f4eca16e025743a81cbbcee3c3eab1c34637c17474d27c48550",
+  "target_sha256": "7eed55e983a670584e43e8bb0958a680cb9bed7622b182ba97707924eb24dccc",
+  "size": [
+    640,
+    640
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "904e1ad44e442f4eca16e025743a81cbbcee3c3eab1c34637c17474d27c48550",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-11-29T23:17:33",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

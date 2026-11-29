@@ -1,0 +1,28 @@
+[
+  {
+    "name": "radar-airsearch-antenna",
+    "title": "Air-search radar, its turning antenna: the one correction (the owner's 'none' of 29 Nov 2026: 'Neither of these are rotatable and #2 looks damaged')",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      3,
+      4
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/GapFiller.png",
+        "role": "our approved radar station, the owner's pick: match its outline weight, shading, palette and finish only; do not draw the station"
+      }
+    ],
+    "art_plan": {
+      "item": "the air-search radar's antenna, drawn turning over its tower by the game",
+      "ships_as": "mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/AirSearchAntenna.png",
+      "size": "drawn at 4.6 cells (589 px); requested at 1024",
+      "why": "part of a building in the game world, so the paid service; drawn alone on white",
+      "note": "the correction: balanced about the canvas centre so it turns cleanly, a solid grey reflector, no see-through mesh, no boom sticking out"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite for the rotating antenna of an air-search radar, made to spin about its exact centre: a long, gently curved reflector of SOLID pale grey steel panels (no see-through mesh, no holes), in a neat dark frame, with a round dark rotating hub at the EXACT centre of the canvas. A small feed horn sits close in front of the hub on two short struts, inside the curve; nothing sticks out beyond the reflector's ends or far from the centre. Image 1 is our approved radar station from the same game: match its outline weight, shading, palette and finish only. Do NOT draw the station.\n\nSquare canvas, plain pure white background. The antenna is SYMMETRIC left to right and BALANCED about the canvas centre: the reflector lies horizontally across the middle, its length about 90 percent of the canvas width and its depth about 20 percent, its centre on the canvas centre. Clean, new, undamaged metal, evenly coloured.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys, a few small clean bolts and panel seams, no texture noise, no rust, no dents. Not a photograph, not a 3D render, not pixel art.\n\nNo mesh, holes, wood, tower, building, cables, people, text, letters, numbers, logos or lamps. No floor, ground, shadow outside the antenna, perspective or tilt."
+  }
+]

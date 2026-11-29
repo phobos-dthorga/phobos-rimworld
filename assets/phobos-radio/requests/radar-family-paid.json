@@ -1,0 +1,117 @@
+[
+  {
+    "name": "radar-gapfiller-antenna",
+    "title": "Gap-filler radar, its turning antenna (Radio 0.74.0; the family after the owner's pilot pick of 29 Nov 2026)",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [1, 2],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/GapFiller.png",
+        "role": "our approved gap-filler radar station, the owner's pick: match its outline weight, shading, palette and finish only; do not draw the station"
+      }
+    ],
+    "art_plan": {
+      "item": "the gap-filler radar's antenna, drawn turning over the station's turntable plate by the game (CompRadar)",
+      "ships_as": "mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/GapFillerAntenna.png",
+      "size": "drawn at 2.6 cells (333 px) over a 3 by 3 station; requested at 1024",
+      "why": "part of a building in the game world, so the paid service; a part that turns is drawn alone on white (assets/AGENTS.md)",
+      "note": "its centre must be the canvas centre: the game turns it about that point"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite for the rotating antenna of a small marine-style radar: a long, slim, horizontal slotted-waveguide bar antenna in a pale grey fibreglass housing, with a short dark rotating pedestal hub at its exact middle. Image 1 is our approved radar station from the same game: match its outline weight, shading, palette and finish only. Do NOT draw the station or anything under the antenna.\n\nSquare canvas, plain pure white background. The antenna lies horizontally across the canvas, centred exactly on the canvas centre, its length about 85 percent of the canvas width and its depth about 12 percent; the round hub sits exactly at the canvas centre. Small rounded end caps; a thin dark seam along its length; a few small bolts on the hub.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo mast, building, cables, people, text, letters, numbers, logos or lamps. No floor, ground, shadow outside the antenna, perspective or tilt."
+  },
+  {
+    "name": "radar-airsearch-station",
+    "title": "Air-search radar, the station without its antenna (Radio 0.74.0)",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [1, 2],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/GapFiller.png",
+        "role": "our approved gap-filler radar station, the owner's pick: match its outline weight, shading, palette, roof panels and finish; draw a larger, different building"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_RadarAirSearch, the 5 by 5 air-search radar",
+      "ships_as": "mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/AirSearch.png",
+      "size": "a 5 by 5 building, drawn at 640 px in game; requested at 1024 (1.6 times)",
+      "why": "a building in the game world, so the paid service",
+      "note": "the antenna is a separate picture, drawn turning over the turntable plate at the canvas centre"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite for an air-search radar station in a hard-scrabble frontier colony: a square fenced compound with a tall steel lattice tower in its middle, an equipment cabin and a generator housing beside it. Image 1 is our approved smaller radar station from the same game: match its outline weight, shading, palette, ribbed grey roof panels and finish. Draw a larger, different layout.\n\nDraw the station WITHOUT its rotating antenna: the antenna is drawn separately and turns over the tower. Show the tower's top as a square lattice platform in the exact centre of the canvas with a round turntable plate on it, left empty.\n\nSquare canvas. The compound fills the canvas with a small even margin on a plain pure white background. Seen from above: the lattice tower's square platform and its four splayed legs at the centre; a ribbed grey equipment cabin along the top edge with a vent box and a door hatch; a smaller generator housing at the bottom left; a cable tray from the cabin to the tower; a low chain-link fence round the edge with a gate at the bottom; concrete footing pads under the tower legs.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted industrial greys with one faded safety-orange accent, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo antenna, dish, people, vehicles, animals, text, letters, numbers, logos, dials, screens or lamps. No grass, ground, shadow outside the compound, perspective, tilt or visible side faces. Top surfaces only."
+  },
+  {
+    "name": "radar-airsearch-antenna",
+    "title": "Air-search radar, its turning antenna (Radio 0.74.0)",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [1, 2],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/GapFiller.png",
+        "role": "our approved radar station, the owner's pick: match its outline weight, shading, palette and finish only; do not draw the station"
+      }
+    ],
+    "art_plan": {
+      "item": "the air-search radar's antenna, drawn turning over its tower by the game",
+      "ships_as": "mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/AirSearchAntenna.png",
+      "size": "drawn at 4.6 cells (589 px); requested at 1024",
+      "why": "part of a building in the game world, so the paid service; drawn alone on white",
+      "note": "its centre must be the canvas centre: the game turns it about that point"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite for the rotating antenna of an air-search radar: a wide curved mesh reflector, like a long shallow orange-peel dish, seen from above as a broad gently curved band of open steel mesh in a frame, with a feed horn on a short boom in front of it and a dark rotating hub at its exact middle. Image 1 is our approved radar station from the same game: match its outline weight, shading, palette and finish only. Do NOT draw the station.\n\nSquare canvas, plain pure white background. The reflector lies horizontally across the canvas, centred exactly on the canvas centre, its length about 90 percent of the canvas width and its depth about 25 percent; the hub sits exactly at the canvas centre, the feed boom pointing towards the bottom edge.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys, the mesh drawn as a fine even grid, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo tower, building, cables, people, text, letters, numbers, logos or lamps. No floor, ground, shadow outside the antenna, perspective or tilt."
+  },
+  {
+    "name": "radar-longrange-station",
+    "title": "Long-range warning radar, the station without its antenna (Radio 0.74.0)",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 2048,
+    "height": 2048,
+    "seeds": [1, 2],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/GapFiller.png",
+        "role": "our approved gap-filler radar station, the owner's pick: match its outline weight, shading, palette, ribbed grey roof panels and finish; draw a much larger, different building"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_RadarLongRange, the 9 by 9 long-range warning radar",
+      "ships_as": "mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/LongRange.png",
+      "size": "a 9 by 9 building, drawn at 1152 px in game; requested at 2048 (1.8 times)",
+      "why": "a building in the game world, so the paid service",
+      "note": "the antenna is a separate picture, drawn turning over the turntable at the canvas centre"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite for a large long-range warning radar station in a hard-scrabble frontier colony: a broad square transmitter hall whose flat roof carries a massive round concrete tower base and turntable in its middle. Image 1 is our approved small radar station from the same game: match its outline weight, shading, palette, ribbed grey roof panels and finish. Draw a much larger, different building.\n\nDraw the station WITHOUT its rotating antenna: the antenna is drawn separately and turns over the turntable. Show the turntable as a large round steel ring and plate in the exact centre of the canvas, left empty.\n\nSquare canvas. The building fills the canvas with a small even margin on a plain pure white background. Seen from above: a wide flat roof of ribbed grey steel panels in a grid; the big round turntable ring at the centre on a concrete base; four large cooling-fan housings in a row along the top edge; two transformer pens with low walls at the bottom left; heavy cable trays running from the corners to the turntable; roof access hatches; reinforced corner footings.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted industrial greys and concrete with one faded safety-orange accent, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo antenna, array, dish, people, vehicles, animals, text, letters, numbers, logos, dials, screens or lamps. No grass, ground, shadow outside the building, perspective, tilt or visible side faces. Top surfaces only."
+  },
+  {
+    "name": "radar-longrange-antenna",
+    "title": "Long-range warning radar, its turning antenna (Radio 0.74.0)",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 2048,
+    "height": 2048,
+    "seeds": [1, 2],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/GapFiller.png",
+        "role": "our approved radar station, the owner's pick: match its outline weight, shading, palette and finish only; do not draw the station"
+      }
+    ],
+    "art_plan": {
+      "item": "the long-range radar's antenna, drawn turning slowly over its turntable by the game",
+      "ships_as": "mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/LongRangeAntenna.png",
+      "size": "drawn at 8.4 cells (1075 px); requested at 2048",
+      "why": "part of a building in the game world, so the paid service; drawn alone on white",
+      "note": "its centre must be the canvas centre: the game turns it about that point"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite for the rotating antenna of a large long-range warning radar: a very wide flat rectangular array of many small antenna elements in neat rows, held in a heavy steel back frame with diagonal bracing, and a large dark rotating hub at its exact middle. Image 1 is our approved radar station from the same game: match its outline weight, shading, palette and finish only. Do NOT draw the station.\n\nSquare canvas, plain pure white background. The array lies horizontally across the canvas, centred exactly on the canvas centre, its length about 90 percent of the canvas width and its depth about 22 percent; the hub sits exactly at the canvas centre. The elements are small evenly spaced pale rectangles in rows; the bracing frame is darker steel behind them.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo tower, building, cables, people, text, letters, numbers, logos or lamps. No floor, ground, shadow outside the antenna, perspective or tilt."
+  }
+]

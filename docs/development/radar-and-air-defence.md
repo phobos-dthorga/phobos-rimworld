@@ -4,8 +4,8 @@
 0.384.0, test rows 808 to 813, not yet tested in game), with tie-ins for InterRim Ballistic Missile, Combat Extended, Fortified Features
 Framework and Dubs Rimatomics ([as built](#slices-1-and-2-as-built-28-nov-2026)); **slice 3 is built** (RD4 rain and clutter, RD5 jamming by
 the sum; Radio Framework 0.79.0, D'thorga Framework 0.386.0, test rows 829 to 831, not yet tested in game;
-[as built](#slice-3-as-built-29-nov-2026)). **The radar's buildings load only once their pictures
-are picked and shipped** (paid art, the owner's pick; the owner's rule of real art before a first test). One rule was built before them,
+[as built](#slice-3-as-built-29-nov-2026)). **The radar's buildings load from Radio Framework 0.84.0**, with the owner's
+picked pictures (paid art, about US$1.13 in all, 29 Nov 2026). One rule was built before them,
 as a fix to code already built: RD7's one hold per raid (Framework 0.383.0, test row 796). Slices 4 to 11 are proposals, each on the
 owner's word ([order of slices](#an-order-of-slices-agents-default)).
 
@@ -458,7 +458,8 @@ pass over the world's objects at most once a tick for all colonies together, and
 
 **Waiting for the owner:**
 
-- **The pictures**: the paid pilot (the gap-filler station and the console's south view, two tries each, at most US$0.40 by the dry
+- **The pictures** (done 29 Nov 2026: shipped in Radio 0.84.0; the console is one plan view the game turns, as the base station's is,
+  so its two further views were not needed): the paid pilot (the gap-filler station and the console's south view, two tries each, at most US$0.40 by the dry
   run of 28 Nov 2026; `assets/phobos-radio/requests/radar-pilot-paid.json`), then the family (the other two stations, three antennas,
   two console views), each picked on the Picks page. Then `LoadFolders.xml` lists `Radar`, and the buildings appear.
 - **The `perf.py` recordings**, before and after, on the owner's colony (asking first).

@@ -23,6 +23,22 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.84.0] - 2026-11-29 - Draft
+
+The radar can be built
+
+### Added
+
+- **The radar stations and the radar console can be built** (the owner's picks of 29 November 2026; radar slices 1 to 3 since 0.74.0,
+  [radar and air defence](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radar-and-air-defence.md)).
+  Their own pictures are in: the gap-filler, air-search and long-range stations, each with its antenna turning on top while it has
+  power, and the console. Research radar after local radio, build a station under open sky and a console, and the colony is warned of
+  drop and air raids; the player guide's Radio chapter has a new Radar section. Not yet tested in game: rows 808 to 813, 829 and 830.
+
+### Compatibility and limits
+
+- The console is one picture the game turns as you place it, as the base station's is.
+
 ## [0.83.0] - 2026-11-29 - Draft
 
 The road channel and a call for a load
