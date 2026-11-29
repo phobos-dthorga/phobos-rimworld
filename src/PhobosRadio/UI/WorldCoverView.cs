@@ -122,8 +122,7 @@ public static class WorldCoverGizmo
                         : "PhobosRadio_CoverGizmoPlanner".Translate(kind.label.Named("KIND"))
                     : "PhobosRadio_CoverGizmo".Translate(kind.label.Named("KIND")),
             defaultDesc = "PhobosRadio_CoverGizmoDesc".Translate(),
-            // The signal picture stands in until the button's own icon is drawn.
-            icon = RadioTextures.Signal,
+            icon = RadioTextures.WorldCover,
             action = () => Find.WindowStack.Add(new FloatMenu(Options(place))),
         };
     }

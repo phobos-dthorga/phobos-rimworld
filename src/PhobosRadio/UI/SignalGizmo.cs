@@ -13,6 +13,9 @@ public static class RadioTextures
     // The remote-control Drive from the station button's own picture (Radio 0.28.0, the owner's night-16 pick).
     public static readonly Texture2D DriveFromStation = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/DriveFromStation");
 
+    // The world map's radio coverage button's own picture (Radio 0.76.2, the owner's pick of the bought tries, 29 Nov 2026).
+    public static readonly Texture2D WorldCover = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/WorldCover");
+
     // One icon per outcome for the Radio button (Radio 0.13.0; drawn by scripts/art/draw_signal_bars.py, the owner's pick of 25 Nov 2026).
     private static readonly Texture2D SignalNone = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/SignalNone");
     private static readonly Texture2D SignalMarginal = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/SignalMarginal");

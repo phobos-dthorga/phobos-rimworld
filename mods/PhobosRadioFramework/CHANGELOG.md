@@ -23,6 +23,17 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.76.2] - 2026-11-29 - Draft
+
+The dual-band radio and radio coverage icons
+
+### Fixed
+
+- **The dual-band radio and the world map's radio coverage button had borrowed another's picture**: the dual-band radio showed the
+  repeater kit's, and the coverage button the signal bars'. Each has its own now: a set with two whips banded blue and orange, and a
+  mast on a map tile with rings of signal round it. Bought after night 18's local tries were answered "paid solution", and picked by
+  the owner on the Picks page on 29 Nov 2026. Not yet seen in game.
+
 ## [0.76.1] - 2026-11-28 - Draft
 
 The lattice tower the owner picked

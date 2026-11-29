@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/WorldCover.png",
+  "source": "assets/vehicle-systems/generated/n18p-radio-coverage/n18p-radio-coverage-1.png",
+  "source_sha256": "4757e79cd2b64c4d9a5359dd405874a01821150707714ef893f111d2f72261eb",
+  "target_sha256": "abba18d4c81081a73490ba2efbe525a05cfd39db0d685b8809ce89d71b23272e",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "4757e79cd2b64c4d9a5359dd405874a01821150707714ef893f111d2f72261eb",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-11-29T17:39:35",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

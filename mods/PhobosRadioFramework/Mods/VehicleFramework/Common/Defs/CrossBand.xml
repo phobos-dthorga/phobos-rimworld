@@ -5,10 +5,10 @@
        (Loadouts_Default.xml). A colonist's hand-held on a map no station serves talks to it on either band, and it sends the call on at once
        between tiles toward home (Phobos.Radio.Vehicles.CrossBand): cross-band repeat, as many dual-band sets do. Cost, research, load, weight,
        work, skill and figures are the agent's proposals for the owner to revise; the radio is a 25 W mobile set on a 3 m whip, as the control
-       radio. It borrows the repeater kit's picture until its own icon is drawn. Not yet tested in game. -->
+       radio. Its own icon since Radio 0.76.2 (bought; it borrowed the repeater kit's before). Not yet tested in game. -->
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_DualBandRadio</defName>
-    <iconPath>Phobos/Radio/Fittings/RepeaterKit</iconPath>
+    <iconPath>Phobos/Radio/Fittings/DualBandRadio</iconPath>
     <label>dual-band radio</label>
     <description>A voice radio on both the VHF and UHF bands, with its own whip. Your colonists' hand-helds talk to it from anywhere it reaches on the same map, and it sends their calls on at once toward home: so someone at a camp, a ruin or a fight away from your colonies can still reach home through the vehicle, and be talked through tending or a repair. It draws a little on the battery.</description>
     <roles><li>VoiceRadioMount</li></roles>
@@ -29,7 +29,7 @@
         <description>The dual-band radio. With power, colonists' hand-helds on this map talk home through the vehicle.</description>
         <amps>2</amps>
         <shedOrder>4</shedOrder>
-        <iconPath>Phobos/Radio/Fittings/RepeaterKit</iconPath>
+        <iconPath>Phobos/Radio/Fittings/DualBandRadio</iconPath>
         <!-- Framework 0.344.0 / Radio 0.37.1 (the fittings audit): authored at 12 V, so it draws half the amps on a 24 V vehicle,
              the same watts; before, it drew the 12 V amps at any voltage. -->
         <ampsInputs>

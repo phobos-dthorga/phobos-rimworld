@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/DualBandRadio.png",
+  "source": "assets/vehicle-systems/generated/n18p-dual-band-radio/n18p-dual-band-radio-2.png",
+  "source_sha256": "0943f32c60a4a028b1913af582d2a8fc39228b2837515fc21d3718e8068ba7e7",
+  "target_sha256": "3e78d94da571e21b09380385d81f86abde2ebe9778ee06ba5fc68ca43435777a",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "0943f32c60a4a028b1913af582d2a8fc39228b2837515fc21d3718e8068ba7e7",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-11-29T17:39:33",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}
