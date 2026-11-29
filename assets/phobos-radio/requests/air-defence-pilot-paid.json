@@ -1,0 +1,94 @@
+[
+  {
+    "name": "sam-short-launcher-base",
+    "title": "Short-range missile launcher, its base without rails (Radio 0.85.0; the pilot of the air-defence family)",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [1, 2],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/GapFiller.png",
+        "role": "our approved gap-filler radar station, the owner's pick: match its outline weight, shading, palette and finish only; do not draw the station"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_LauncherShortRange, the 2 by 2 short-range launcher (docs/development/radar-and-air-defence.md, RD10; the owner's cards of 30 Nov 2026)",
+      "ships_as": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/LauncherShortRange.png",
+      "size": "a 2 by 2 building, drawn at 256 px in game; requested at 1024 (4 times)",
+      "why": "a building in the game world, so the paid service (assets/AGENTS.md)",
+      "note": "the pilot, with the fire-control radar: offered to the owner before the medium and long-range systems and the missiles are asked for; the rails are a separate picture, turned over the turntable by the game"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite for the base of a small towed anti-aircraft missile launcher in a hard-scrabble frontier colony: a low square steel trailer chassis with four outrigger legs. Image 1 is our approved radar station from the same game: match its outline weight, shading, palette and finish only. Do NOT draw the station.\n\nDraw the base WITHOUT its launcher head: the rails and missiles are drawn separately and turn over it. Show a round turntable ring in the EXACT centre of the canvas, left empty, about 45 percent of the canvas width.\n\nSquare canvas. The base fills the canvas with a small even margin on a plain pure white background. Seen from above: a square olive-grey steel chassis deck with rounded corners; the empty round turntable ring at its centre; four short outrigger legs reaching to the four corners, each ending in a round steel foot pad; a small equipment box and a coiled cable on the deck near one edge.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys and olive steel with one faded safety-orange accent, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo missiles, rails, wheels, people, animals, text, letters, numbers, logos, dials or lamps. No floor, ground, grass, shadow outside the base, perspective, tilt or visible side faces. Top surfaces only."
+  },
+  {
+    "name": "sam-short-launcher-rails",
+    "title": "Short-range missile launcher, its turning rails, empty (Radio 0.85.0; pilot)",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [1, 2],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/GapFiller.png",
+        "role": "our approved radar station, the owner's pick: match its outline weight, shading, palette and finish only; do not draw the station"
+      }
+    ],
+    "art_plan": {
+      "item": "the short-range launcher's head, turned to its target's bearing by the game (CompSamLauncher); the game lays one missile a missile held on its rails",
+      "ships_as": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/LauncherShortRangeRails.png",
+      "size": "drawn at 2 cells (256 px); requested at 1024",
+      "why": "part of a building in the game world, so the paid service; a part that turns is drawn alone on white",
+      "note": "its centre must be the canvas centre; it points up the canvas (north) and is drawn empty, missiles laid on by the game"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite for the rotating head of a small anti-aircraft missile launcher, made to spin about its exact centre, drawn EMPTY with no missiles: a round dark turret drum at the EXACT centre of the canvas, with two short launch arms on its left side and two on its right side, four in all, each arm a slim empty steel rail pointing straight UP the canvas. Image 1 is our approved radar station from the same game: match its outline weight, shading, palette and finish only. Do NOT draw the station.\n\nSquare canvas, plain pure white background. The head is SYMMETRIC left to right and centred exactly on the canvas centre; it is about 70 percent of the canvas wide and 55 percent tall. The round drum has a small domed cover and a few bolts. The four rails are parallel, evenly spaced, two each side of the drum, olive-grey steel with a dark groove along each.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys and olive steel, a few small clean bolts and seams, no texture noise, no rust. Not a photograph, not a 3D render, not pixel art.\n\nNo missiles, rockets, base, chassis, legs, cables, people, text, letters, numbers, logos or lamps. No floor, ground, shadow outside the head, perspective or tilt."
+  },
+  {
+    "name": "sam-short-firecontrol-base",
+    "title": "Short-range fire-control radar, its trailer without the dish (Radio 0.85.0; pilot)",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [1, 2],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/GapFiller.png",
+        "role": "our approved gap-filler radar station, the owner's pick: match its outline weight, shading, palette, roof panels and finish; draw a different, smaller unit"
+      }
+    ],
+    "art_plan": {
+      "item": "PhobosRadio_FireControlShortRange, the 2 by 2 tracking radar of the short-range battery",
+      "ships_as": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/FireControlShortRange.png",
+      "size": "a 2 by 2 building, drawn at 256 px in game; requested at 1024 (4 times)",
+      "why": "a building in the game world, so the paid service",
+      "note": "the dish is a separate picture, turned to its target over the mount at the canvas centre"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite for a small tracking-radar trailer in a hard-scrabble frontier colony: a compact square equipment cabin on a trailer chassis with four outrigger legs. Image 1 is our approved radar station from the same game: match its outline weight, shading, palette, ribbed grey roof panels and finish. Draw a different, smaller unit.\n\nDraw it WITHOUT its dish: the dish is drawn separately and turns over it. Show a round mounting ring in the EXACT centre of the canvas roof, left empty, about 35 percent of the canvas width.\n\nSquare canvas. The unit fills the canvas with a small even margin on a plain pure white background. Seen from above: a square cabin roof of ribbed grey steel panels with rounded corners; the empty round mounting ring at its centre; a small vent box and a roof hatch near one corner; a cable drum on the chassis at one side; four short outrigger legs to the corners, each ending in a round steel foot pad.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted industrial greys with one faded safety-orange accent, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo dish, antenna, wheels, people, animals, text, letters, numbers, logos, dials, screens or lamps. No floor, ground, grass, shadow outside the unit, perspective, tilt or visible side faces. Top surfaces only."
+  },
+  {
+    "name": "sam-short-firecontrol-dish",
+    "title": "Short-range fire-control radar, its turning dish (Radio 0.85.0; pilot)",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [1, 2],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/GapFiller.png",
+        "role": "our approved radar station, the owner's pick: match its outline weight, shading, palette and finish only; do not draw the station"
+      }
+    ],
+    "art_plan": {
+      "item": "the short-range fire-control radar's dish, turned to its target's bearing by the game (CompFireControlRadar)",
+      "ships_as": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/FireControlShortRangeDish.png",
+      "size": "drawn at 1.8 cells (230 px); requested at 1024",
+      "why": "part of a building in the game world, so the paid service; a part that turns is drawn alone on white",
+      "note": "balanced about the canvas centre so it turns cleanly; solid, no see-through mesh (the lesson of the air-search antenna's redo, 29 Nov 2026); it looks up the canvas (north)"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite for the rotating dish of a small tracking radar, made to spin about its exact centre: a round, shallow, SOLID pale grey parabolic dish (no see-through mesh, no holes) seen from above and tilted to look UP the canvas, so it shows as a wide oval bowl, with a small feed horn held in front of it on three short struts, on a round dark rotating yoke at the EXACT centre of the canvas. A small boxy optical tracker sits beside the dish on the yoke. Image 1 is our approved radar station from the same game: match its outline weight, shading, palette and finish only. Do NOT draw the station.\n\nSquare canvas, plain pure white background. The dish and yoke are SYMMETRIC left to right and BALANCED about the canvas centre, about 75 percent of the canvas wide; nothing sticks out far from the centre. Clean, new, undamaged metal, evenly coloured.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys, a few small clean bolts and panel seams, no texture noise, no rust, no dents. Not a photograph, not a 3D render, not pixel art.\n\nNo mesh, holes, trailer, cabin, building, cables, people, text, letters, numbers, logos or lamps. No floor, ground, shadow outside the dish, perspective or tilt."
+  }
+]

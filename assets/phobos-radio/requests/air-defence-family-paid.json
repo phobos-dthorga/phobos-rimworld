@@ -1,0 +1,288 @@
+[
+  {
+    "name": "sam-medium-launcher-base",
+    "title": "Medium-range launcher, its base (Radio 0.85.0; the air-defence family after the owner's pilot picks of 30 Nov 2026)",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/LauncherShortRange.png",
+        "role": "our approved short-range launcher base, the owner's pick: match its outline weight, shading, olive palette and finish; draw a different, larger unit"
+      }
+    ],
+    "art_plan": {
+      "item": "Medium-range launcher, its base",
+      "ships_as": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/LauncherMediumRange.png",
+      "size": "a 3 by 3 building (384 px); requested at 1024",
+      "why": "a building, part or item in the game world, so the paid service (assets/AGENTS.md)",
+      "note": "turntables asked for as dark steel plates, never white (the pilot's lesson); a part that turns is drawn alone on white, centred, pointing up the canvas; one missile picture serves the item, the rails and the flight"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite for the base of a towed medium anti-aircraft missile launcher in a hard-scrabble frontier colony: a low two-axle trailer chassis with three long outrigger legs. Image 1 is our approved smaller unit from the same game: match its outline weight, shading, palette and finish. Draw a different, larger unit.\n\nDraw the base WITHOUT its launcher arm and without missiles: those are drawn separately and turn over it. Show a round turntable plate in the EXACT centre of the canvas: a flat disc of DARK GREY STEEL with a ring of bolts, left clear of equipment. It must be dark grey, never white.\n\nSquare canvas, plain pure white background. The base fills the canvas with a small even margin. Seen from above: an olive-grey steel chassis deck; the dark turntable plate at its centre, about 40 percent of the canvas wide; three outrigger legs, one to the top and two to the bottom corners, each ending in a round steel foot pad; a hydraulic pump box and a cable drum on the deck.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys and olive steel with at most one faded safety-orange accent, rounded corners, a few small clean details, no texture noise, no rust, no dents. Not a photograph, not a 3D render, not pixel art.\n\nNo missiles, rails, wheels, people, animals, text, letters, numbers, logos, dials or lamps. No floor, ground, grass, shadow outside the base, perspective or tilt."
+  },
+  {
+    "name": "sam-medium-launcher-rails",
+    "title": "Medium-range launcher, its turning arm, empty (Radio 0.85.0; the air-defence family after the owner's pilot picks of 30 Nov 2026)",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/LauncherShortRangeRails.png",
+        "role": "our approved launcher rails, the owner's pick: match its outline weight, shading, palette and finish only"
+      }
+    ],
+    "art_plan": {
+      "item": "Medium-range launcher, its turning arm, empty",
+      "ships_as": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/LauncherMediumRangeRails.png",
+      "size": "drawn at 3 cells (384 px); requested at 1024",
+      "why": "a building, part or item in the game world, so the paid service (assets/AGENTS.md)",
+      "note": "turntables asked for as dark steel plates, never white (the pilot's lesson); a part that turns is drawn alone on white, centred, pointing up the canvas; one missile picture serves the item, the rails and the flight"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite for the rotating launch arm of a medium anti-aircraft missile launcher, made to spin about its exact centre, drawn EMPTY with no missiles: a round dark turret drum at the EXACT centre of the canvas carrying a wide steel cross-beam, with THREE long empty launch rails side by side, evenly spaced, all pointing straight UP the canvas. Image 1 is an approved part from the same game: match its outline weight, shading, palette and finish only. Do NOT copy its shape.\n\nSquare canvas, plain pure white background. SYMMETRIC left to right, centred exactly on the canvas centre, about 70 percent of the canvas wide and 80 percent tall. Each rail is a slim olive-grey steel beam with a dark groove.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys and olive steel with at most one faded safety-orange accent, rounded corners, a few small clean details, no texture noise, no rust, no dents. Not a photograph, not a 3D render, not pixel art.\n\nNo missiles, rockets, base, chassis, legs, cables, people, text, letters, numbers, logos or lamps. No floor, ground, shadow outside the part, perspective or tilt."
+  },
+  {
+    "name": "sam-medium-firecontrol-base",
+    "title": "Medium-range illuminator radar, its trailer (Radio 0.85.0; the air-defence family after the owner's pilot picks of 30 Nov 2026)",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/FireControlShortRange.png",
+        "role": "our approved short-range fire-control radar trailer, the owner's pick: match its outline weight, shading, grey palette and finish; draw a different, larger unit"
+      }
+    ],
+    "art_plan": {
+      "item": "Medium-range illuminator radar, its trailer",
+      "ships_as": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/FireControlMediumRange.png",
+      "size": "a 3 by 3 building (384 px); requested at 1024",
+      "why": "a building, part or item in the game world, so the paid service (assets/AGENTS.md)",
+      "note": "turntables asked for as dark steel plates, never white (the pilot's lesson); a part that turns is drawn alone on white, centred, pointing up the canvas; one missile picture serves the item, the rails and the flight"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite for a medium radar trailer in a hard-scrabble frontier colony: an equipment cabin on a trailer chassis with four outrigger legs. Image 1 is our approved smaller unit from the same game: match its outline weight, shading, palette and finish. Draw a different, larger unit.\n\nDraw it WITHOUT its antennas: they are drawn separately and turn over it. Show a round turntable plate in the EXACT centre of the canvas: a flat disc of DARK GREY STEEL with a ring of bolts, left clear of equipment. It must be dark grey, never white.\n\nSquare canvas, plain pure white background. The unit fills the canvas with a small even margin. Seen from above: a ribbed grey steel cabin roof; the dark turntable plate at its centre, about 35 percent of the canvas wide; two vent boxes, a roof hatch, a generator housing along one side with a cable tray; four outrigger legs to the corners, each ending in a round steel foot pad.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys and olive steel with at most one faded safety-orange accent, rounded corners, a few small clean details, no texture noise, no rust, no dents. Not a photograph, not a 3D render, not pixel art.\n\nNo dish, antenna, wheels, people, animals, text, letters, numbers, logos, dials, screens or lamps. No floor, ground, grass, shadow outside the unit, perspective or tilt."
+  },
+  {
+    "name": "sam-medium-firecontrol-dish",
+    "title": "Medium-range illuminator radar, its turning pair of dishes (Radio 0.85.0; the air-defence family after the owner's pilot picks of 30 Nov 2026)",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/FireControlShortRangeDish.png",
+        "role": "our approved tracking dish, the owner's pick: match its outline weight, shading, palette and finish only"
+      }
+    ],
+    "art_plan": {
+      "item": "Medium-range illuminator radar, its turning pair of dishes",
+      "ships_as": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/FireControlMediumRangeDish.png",
+      "size": "drawn at 2.6 cells (333 px); requested at 1024",
+      "why": "a building, part or item in the game world, so the paid service (assets/AGENTS.md)",
+      "note": "turntables asked for as dark steel plates, never white (the pilot's lesson); a part that turns is drawn alone on white, centred, pointing up the canvas; one missile picture serves the item, the rails and the flight"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite for the rotating antenna head of an illuminator radar, made to spin about its exact centre: TWO round, shallow, SOLID pale grey dishes side by side (no see-through mesh, no holes), one left and one right of centre, both tilted to look UP the canvas so each shows as a wide oval bowl with a small feed horn on three struts, joined by a dark steel yoke with a round hub at the EXACT centre of the canvas. Image 1 is an approved part from the same game: match its outline weight, shading, palette and finish only. Do NOT copy its shape.\n\nSquare canvas, plain pure white background. SYMMETRIC left to right and BALANCED about the canvas centre, about 85 percent of the canvas wide; nothing sticks out far from the centre.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys and olive steel with at most one faded safety-orange accent, rounded corners, a few small clean details, no texture noise, no rust, no dents. Not a photograph, not a 3D render, not pixel art.\n\nNo mesh, holes, trailer, cabin, building, cables, people, text, letters, numbers, logos or lamps. No floor, ground, shadow outside the head, perspective or tilt."
+  },
+  {
+    "name": "sam-long-launcher-base",
+    "title": "Long-range launcher, its base (Radio 0.85.0; the air-defence family after the owner's pilot picks of 30 Nov 2026)",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/LauncherShortRange.png",
+        "role": "our approved short-range launcher base, the owner's pick: match its outline weight, shading, olive palette and finish; draw a different, larger unit"
+      }
+    ],
+    "art_plan": {
+      "item": "Long-range launcher, its base",
+      "ships_as": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/LauncherLongRange.png",
+      "size": "a 4 by 4 building (512 px); requested at 1024",
+      "why": "a building, part or item in the game world, so the paid service (assets/AGENTS.md)",
+      "note": "turntables asked for as dark steel plates, never white (the pilot's lesson); a part that turns is drawn alone on white, centred, pointing up the canvas; one missile picture serves the item, the rails and the flight"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite for the base of a large single-rail anti-aircraft missile launcher in a hard-scrabble frontier colony: a heavy round steel turntable platform set on a cross-shaped steel foundation frame with four broad feet. Image 1 is our approved smaller unit from the same game: match its outline weight, shading, palette and finish. Draw a different, larger unit.\n\nDraw the base WITHOUT its launch rail and without a missile: those are drawn separately and turn over it. Show a round turntable plate in the EXACT centre of the canvas: a flat disc of DARK GREY STEEL with a ring of bolts, left clear of equipment. It must be dark grey, never white.\n\nSquare canvas, plain pure white background. The base fills the canvas with a small even margin. Seen from above: the cross-shaped olive-grey foundation with four broad foot pads at the corners; a wide circular track ring on it; the dark turntable plate at the centre, about 45 percent of the canvas wide; a blast deflector plate at the bottom edge; a small control box and a cable trench at one side.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys and olive steel with at most one faded safety-orange accent, rounded corners, a few small clean details, no texture noise, no rust, no dents. Not a photograph, not a 3D render, not pixel art.\n\nNo missiles, rails, wheels, people, animals, text, letters, numbers, logos, dials or lamps. No floor, ground, grass, shadow outside the base, perspective or tilt."
+  },
+  {
+    "name": "sam-long-launcher-rails",
+    "title": "Long-range launcher, its turning rail, empty (Radio 0.85.0; the air-defence family after the owner's pilot picks of 30 Nov 2026)",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/LauncherShortRangeRails.png",
+        "role": "our approved launcher rails, the owner's pick: match its outline weight, shading, palette and finish only"
+      }
+    ],
+    "art_plan": {
+      "item": "Long-range launcher, its turning rail, empty",
+      "ships_as": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/LauncherLongRangeRails.png",
+      "size": "drawn at 4 cells (512 px); requested at 1024",
+      "why": "a building, part or item in the game world, so the paid service (assets/AGENTS.md)",
+      "note": "turntables asked for as dark steel plates, never white (the pilot's lesson); a part that turns is drawn alone on white, centred, pointing up the canvas; one missile picture serves the item, the rails and the flight"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite for the rotating launch rail of a large single-rail anti-aircraft missile launcher, made to spin about its exact centre, drawn EMPTY with no missile: ONE long, heavy steel launch beam running straight UP and DOWN the canvas through a round dark turret drum at the EXACT centre of the canvas, with a hydraulic ram either side of the drum and a small blast shield at the bottom end. Image 1 is an approved part from the same game: match its outline weight, shading, palette and finish only. Do NOT copy its shape.\n\nSquare canvas, plain pure white background. SYMMETRIC left to right, centred exactly on the canvas centre; the beam is about 85 percent of the canvas tall and 14 percent wide; the drum about 32 percent wide.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys and olive steel with at most one faded safety-orange accent, rounded corners, a few small clean details, no texture noise, no rust, no dents. Not a photograph, not a 3D render, not pixel art.\n\nNo missiles, rockets, base, chassis, legs, cables, people, text, letters, numbers, logos or lamps. No floor, ground, shadow outside the part, perspective or tilt."
+  },
+  {
+    "name": "sam-long-firecontrol-base",
+    "title": "Long-range guidance radar, its van (Radio 0.85.0; the air-defence family after the owner's pilot picks of 30 Nov 2026)",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/FireControlShortRange.png",
+        "role": "our approved short-range fire-control radar trailer, the owner's pick: match its outline weight, shading, grey palette and finish; draw a different, larger unit"
+      }
+    ],
+    "art_plan": {
+      "item": "Long-range guidance radar, its van",
+      "ships_as": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/FireControlLongRange.png",
+      "size": "a 4 by 4 building (512 px); requested at 1024",
+      "why": "a building, part or item in the game world, so the paid service (assets/AGENTS.md)",
+      "note": "turntables asked for as dark steel plates, never white (the pilot's lesson); a part that turns is drawn alone on white, centred, pointing up the canvas; one missile picture serves the item, the rails and the flight"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite for a large radar guidance van in a hard-scrabble frontier colony: a long box-bodied equipment van on a trailer chassis with four outrigger legs, a generator trailer coupled beside it. Image 1 is our approved smaller unit from the same game: match its outline weight, shading, palette and finish. Draw a different, larger unit.\n\nDraw it WITHOUT its antennas: they are drawn separately and turn over it. Show a round turntable plate in the EXACT centre of the canvas: a flat disc of DARK GREY STEEL with a ring of bolts, left clear of equipment. It must be dark grey, never white.\n\nSquare canvas, plain pure white background. The unit fills the canvas with a small even margin. Seen from above: a long ribbed grey van roof with rounded corners; the dark turntable plate at the canvas centre, about 30 percent of the canvas wide; three vent boxes and two roof hatches; the smaller generator trailer along the bottom edge joined by a cable tray; four outrigger legs with round steel foot pads.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys and olive steel with at most one faded safety-orange accent, rounded corners, a few small clean details, no texture noise, no rust, no dents. Not a photograph, not a 3D render, not pixel art.\n\nNo dish, antenna, wheels, people, animals, text, letters, numbers, logos, dials, screens or lamps. No floor, ground, grass, shadow outside the unit, perspective or tilt."
+  },
+  {
+    "name": "sam-long-firecontrol-dish",
+    "title": "Long-range guidance radar, its turning trough antennas (Radio 0.85.0; the air-defence family after the owner's pilot picks of 30 Nov 2026)",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/FireControlShortRangeDish.png",
+        "role": "our approved tracking dish, the owner's pick: match its outline weight, shading, palette and finish only"
+      }
+    ],
+    "art_plan": {
+      "item": "Long-range guidance radar, its turning trough antennas",
+      "ships_as": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/FireControlLongRangeDish.png",
+      "size": "drawn at 3.4 cells (435 px); requested at 1024",
+      "why": "a building, part or item in the game world, so the paid service (assets/AGENTS.md)",
+      "note": "turntables asked for as dark steel plates, never white (the pilot's lesson); a part that turns is drawn alone on white, centred, pointing up the canvas; one missile picture serves the item, the rails and the flight"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite for the rotating antenna head of a missile guidance radar, made to spin about its exact centre: TWO long, narrow, SOLID pale grey trough-shaped antennas (no see-through mesh, no holes) crossing each other in a plus shape, one lying horizontally and one vertically, on a dark steel frame with a round hub at the EXACT centre of the canvas, and two small round dishes beside the hub. Image 1 is an approved part from the same game: match its outline weight, shading, palette and finish only. Do NOT copy its shape.\n\nSquare canvas, plain pure white background. BALANCED about the canvas centre, about 85 percent of the canvas wide and tall; each trough is about 16 percent wide.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys and olive steel with at most one faded safety-orange accent, rounded corners, a few small clean details, no texture noise, no rust, no dents. Not a photograph, not a 3D render, not pixel art.\n\nNo mesh, holes, trailer, cabin, building, cables, people, text, letters, numbers, logos or lamps. No floor, ground, shadow outside the head, perspective or tilt."
+  },
+  {
+    "name": "sam-short-missile",
+    "title": "Short-range missile: in a stockpile, on the rails and in flight (Radio 0.85.0; the air-defence family after the owner's pilot picks of 30 Nov 2026)",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/LauncherShortRangeRails.png",
+        "role": "our approved launcher rails, the owner's pick: match its outline weight, shading, palette and finish only"
+      }
+    ],
+    "art_plan": {
+      "item": "Short-range missile: in a stockpile, on the rails and in flight",
+      "ships_as": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/MissileShortRange.png",
+      "size": "drawn at 1 to 1.2 cells; requested at 1024",
+      "why": "a building, part or item in the game world, so the paid service (assets/AGENTS.md)",
+      "note": "turntables asked for as dark steel plates, never white (the pilot's lesson); a part that turns is drawn alone on white, centred, pointing up the canvas; one missile picture serves the item, the rails and the flight"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of ONE small, slim surface-to-air missile seen from directly above, lying flat and pointing straight UP the canvas: a thin olive-grey cylinder with a pointed pale nose cone, small swept wings at the middle (two visible, left and right), small tail fins, and a dark rocket nozzle at the bottom end. No flame, no smoke. Image 1 is an approved part from the same game: match its outline weight, shading, palette and finish only. Do NOT copy its shape.\n\nSquare canvas, plain pure white background. The missile is centred on the canvas, about 80 percent of the canvas tall and 9 percent wide in the body, SYMMETRIC left to right.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys and olive steel with at most one faded safety-orange accent, rounded corners, a few small clean details, no texture noise, no rust, no dents. Not a photograph, not a 3D render, not pixel art.\n\nNo flame, smoke, launcher, rails, crate, people, text, letters, numbers, logos or lamps. No floor, ground, shadow, perspective or tilt."
+  },
+  {
+    "name": "sam-medium-missile",
+    "title": "Medium-range missile: in a stockpile, on the arm and in flight (Radio 0.85.0; the air-defence family after the owner's pilot picks of 30 Nov 2026)",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/LauncherShortRangeRails.png",
+        "role": "our approved launcher rails, the owner's pick: match its outline weight, shading, palette and finish only"
+      }
+    ],
+    "art_plan": {
+      "item": "Medium-range missile: in a stockpile, on the arm and in flight",
+      "ships_as": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/MissileMediumRange.png",
+      "size": "drawn at 1.6 to 2 cells; requested at 1024",
+      "why": "a building, part or item in the game world, so the paid service (assets/AGENTS.md)",
+      "note": "turntables asked for as dark steel plates, never white (the pilot's lesson); a part that turns is drawn alone on white, centred, pointing up the canvas; one missile picture serves the item, the rails and the flight"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of ONE medium surface-to-air missile seen from directly above, lying flat and pointing straight UP the canvas: a stout pale grey cylinder with a long pointed nose, and two very long, narrow triangular wings running along the rear two thirds of the body, widest at the tail, with a dark rocket nozzle at the bottom end. No flame, no smoke. Image 1 is an approved part from the same game: match its outline weight, shading, palette and finish only. Do NOT copy its shape.\n\nSquare canvas, plain pure white background. The missile is centred on the canvas, about 85 percent of the canvas tall and 11 percent wide in the body, about 30 percent wide across the wing tips at the tail, SYMMETRIC left to right.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys and olive steel with at most one faded safety-orange accent, rounded corners, a few small clean details, no texture noise, no rust, no dents. Not a photograph, not a 3D render, not pixel art.\n\nNo flame, smoke, launcher, rails, crate, people, text, letters, numbers, logos or lamps. No floor, ground, shadow, perspective or tilt."
+  },
+  {
+    "name": "sam-long-missile",
+    "title": "Long-range missile: in a stockpile, on the rail and in flight (Radio 0.85.0; the air-defence family after the owner's pilot picks of 30 Nov 2026)",
+    "engine": "openai",
+    "quality": "medium",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/LauncherShortRangeRails.png",
+        "role": "our approved launcher rails, the owner's pick: match its outline weight, shading, palette and finish only"
+      }
+    ],
+    "art_plan": {
+      "item": "Long-range missile: in a stockpile, on the rail and in flight",
+      "ships_as": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/MissileLongRange.png",
+      "size": "drawn at 2.4 to 3 cells; requested at 1024",
+      "why": "a building, part or item in the game world, so the paid service (assets/AGENTS.md)",
+      "note": "turntables asked for as dark steel plates, never white (the pilot's lesson); a part that turns is drawn alone on white, centred, pointing up the canvas; one missile picture serves the item, the rails and the flight"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of ONE large two-stage surface-to-air missile seen from directly above, lying flat and pointing straight UP the canvas: a long slim pale grey upper stage with a pointed nose, small nose fins and mid-body cropped wings, on a thicker, shorter olive-grey booster stage with large tail fins (two visible, left and right) and a dark rocket nozzle at the bottom end. No flame, no smoke. Image 1 is an approved part from the same game: match its outline weight, shading, palette and finish only. Do NOT copy its shape.\n\nSquare canvas, plain pure white background. The missile is centred on the canvas, about 90 percent of the canvas tall; the upper stage about 7 percent wide, the booster about 11 percent, the tail fins about 30 percent across; SYMMETRIC left to right.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys and olive steel with at most one faded safety-orange accent, rounded corners, a few small clean details, no texture noise, no rust, no dents. Not a photograph, not a 3D render, not pixel art.\n\nNo flame, smoke, launcher, rails, crate, people, text, letters, numbers, logos or lamps. No floor, ground, shadow, perspective or tilt."
+  }
+]

@@ -219,7 +219,7 @@
     <defName>PhobosRadio_MissileShortRangeFlying</defName>
     <label>short-range missile</label>
     <graphicData>
-      <texPath>Phobos/Radio/Things/AirDefence/MissileShortRangeFlying</texPath>
+      <texPath>Phobos/Radio/Things/AirDefence/MissileShortRange</texPath>
       <drawSize>(1.2,1.2)</drawSize>
     </graphicData>
   </ThingDef>
@@ -228,7 +228,7 @@
     <defName>PhobosRadio_MissileMediumRangeFlying</defName>
     <label>medium-range missile</label>
     <graphicData>
-      <texPath>Phobos/Radio/Things/AirDefence/MissileMediumRangeFlying</texPath>
+      <texPath>Phobos/Radio/Things/AirDefence/MissileMediumRange</texPath>
       <drawSize>(2,2)</drawSize>
     </graphicData>
   </ThingDef>
@@ -237,7 +237,7 @@
     <defName>PhobosRadio_MissileLongRangeFlying</defName>
     <label>long-range missile</label>
     <graphicData>
-      <texPath>Phobos/Radio/Things/AirDefence/MissileLongRangeFlying</texPath>
+      <texPath>Phobos/Radio/Things/AirDefence/MissileLongRange</texPath>
       <drawSize>(3,3)</drawSize>
     </graphicData>
   </ThingDef>

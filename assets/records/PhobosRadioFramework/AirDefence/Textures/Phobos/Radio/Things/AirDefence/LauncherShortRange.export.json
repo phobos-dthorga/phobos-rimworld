@@ -1,0 +1,28 @@
+{
+  "target": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/LauncherShortRange.png",
+  "source": "assets/phobos-radio/generated/sam-short-launcher-base/sam-short-launcher-base-2.png",
+  "source_sha256": "53fc3e0a708a9fcf79045b98dda9106e18f1563f04c78a4edf25e157da7d8658",
+  "target_sha256": "c21734828a0d64c477a637bb5e3355559942ab59ed10406e3893cf6b3117622d",
+  "size": [
+    512,
+    512
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "53fc3e0a708a9fcf79045b98dda9106e18f1563f04c78a4edf25e157da7d8658",
+  "holes": [],
+  "white_left": [
+    {
+      "share": 0.0777,
+      "flat": 0.98,
+      "at": [
+        504,
+        333
+      ]
+    }
+  ],
+  "date": "2026-11-30T02:40:58",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

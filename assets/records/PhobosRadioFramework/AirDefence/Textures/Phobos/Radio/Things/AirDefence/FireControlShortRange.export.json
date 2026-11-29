@@ -1,0 +1,28 @@
+{
+  "target": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/FireControlShortRange.png",
+  "source": "assets/phobos-radio/generated/sam-short-firecontrol-base/sam-short-firecontrol-base-1.png",
+  "source_sha256": "af21421bfc04601a942b2540984ba02e087d1570e4846ba8d9d2fc2d96e80278",
+  "target_sha256": "3791340ee6aa34725751a72b247f9d8fdb5d884d820e01f09be7df5fcc630084",
+  "size": [
+    512,
+    512
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "af21421bfc04601a942b2540984ba02e087d1570e4846ba8d9d2fc2d96e80278",
+  "holes": [],
+  "white_left": [
+    {
+      "share": 0.0194,
+      "flat": 0.96,
+      "at": [
+        502,
+        410
+      ]
+    }
+  ],
+  "date": "2026-11-30T02:41:02",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}
