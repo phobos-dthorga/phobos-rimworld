@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/FireControlLongRangeDish.png",
+  "source": "assets/phobos-radio/generated/sam-long-firecontrol-dish/sam-long-firecontrol-dish-2.png",
+  "source_sha256": "4ede14720a8ce47a51cfa901103f255d32d7c287ae93386414be29108e9b63be",
+  "target_sha256": "83a3a18dfd081405a88e9724b61154ced1a5a05bcacde1584045576c8c2a7c78",
+  "size": [
+    512,
+    512
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "4ede14720a8ce47a51cfa901103f255d32d7c287ae93386414be29108e9b63be",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-11-30T03:18:49",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

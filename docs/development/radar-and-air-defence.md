@@ -7,7 +7,7 @@ the sum; Radio Framework 0.79.0, D'thorga Framework 0.386.0, test rows 829 to 83
 [as built](#slice-3-as-built-29-nov-2026)). **The radar's buildings load from Radio Framework 0.84.0**, with the owner's
 picked pictures (paid art, about US$1.13 in all, 29 Nov 2026). One rule was built before them,
 as a fix to code already built: RD7's one hold per raid (Framework 0.383.0, test row 796). **Slice 4, part 1 is built** (RD10 and RD11: three missile batteries; Radio Framework 0.85.0,
-D'thorga Framework 0.388.0, test rows 845 to 849, not yet tested in game, **not yet in the game: its Defs wait for their pictures**;
+D'thorga Framework 0.388.0, test rows 845 to 849, not yet tested in game, **buildable from Radio Framework 0.91.0**, with the owner's picked pictures (paid art, about US$1.66 in all, 30 Nov 2026);
 [as built](#slice-4-as-built-30-nov-2026)). The rest of slice 4 and slices 5 to 11 are proposals, each on the
 owner's word ([order of slices](#an-order-of-slices-agents-default)).
 
@@ -569,8 +569,8 @@ and the medium one reaches both: the reason the three were built, and none of it
 few seconds. The world-map firing rides the held raids' own 250-tick look. **Not yet measured in play** (perf.py, asking first).
 
 **Not built in part 1, said plainly:** radar-aimed guns (RD13); enemy gravships (RD34); orbital surveillance (RD33); other mods'
-countermeasures lowering a missile's chance; jammers escorting a raid on the world map; the batteries' pictures (paid art: a pilot
-first, on the owner's go).
+countermeasures lowering a missile's chance; jammers escorting a raid on the world map; nothing else: the batteries' pictures shipped on 30 Nov 2026 (a pilot of four, then eleven; the owner's picks; the
+service refused the second try of each missile, so those three had one try each), and the folder loads from Radio 0.91.0.
 
 ## Questions for the owner
 

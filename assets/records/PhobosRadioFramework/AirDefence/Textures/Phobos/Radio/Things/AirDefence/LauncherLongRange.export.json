@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/LauncherLongRange.png",
+  "source": "assets/phobos-radio/generated/sam-long-launcher-base/sam-long-launcher-base-1.png",
+  "source_sha256": "641a79d1e677641d5c1dec20837fd85069765bc2a50174f7bb2e551deee043e0",
+  "target_sha256": "a7ed9f032c5a7f2401e30357eb9fe5b251b96ffd21228ef7b6391833b0374c50",
+  "size": [
+    512,
+    512
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "641a79d1e677641d5c1dec20837fd85069765bc2a50174f7bb2e551deee043e0",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-11-30T03:18:43",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

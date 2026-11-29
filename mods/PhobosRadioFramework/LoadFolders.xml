@@ -9,6 +9,9 @@
     <!-- Radio 0.84.0: the radar's stations, console, upgrades and world contact (Radio 0.74.0 onwards), loaded once their pictures, the
          owner's picks of 29 Nov 2026, were shipped. -->
     <li>Radar</li>
+    <!-- Radio 0.91.0: the missile batteries (launchers, fire-control radars, missiles; Radio 0.85.0), loaded once their pictures, the
+         owner's picks of 30 Nov 2026, were shipped. -->
+    <li>AirDefence</li>
     <li IfModActive="SmashPhil.VehicleFramework">Mods/VehicleFramework/Common</li>
     <li IfModActive="SmashPhil.VehicleFramework">Mods/VehicleFramework/1.7</li>
     <!-- Radio 0.19.0: the remote gun turret as Combat Extended's own turret, with its .50 BMG. -->

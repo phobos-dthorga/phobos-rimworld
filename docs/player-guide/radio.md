@@ -592,6 +592,34 @@ colony's heart.
   by letter as they head for your lands; Fortified Features Framework's missiles and radars, and a Rimatomics radar dish, are listed too.
 - Setting: **Radar warns of drop and air raids**, on by default. Off, raids come as usual and the radars still show what they see.
 
+### Missile batteries (from 0.91.0)
+
+**A missile battery shoots at what the radar sees: aircraft and drop pods over the colony, and raids while they are still on their
+way in.** Research **surface-to-air missiles** (after radar). A battery is three things, all **under open sky** with power:
+
+1. **A radar station** (above), which finds the targets.
+2. **A fire-control radar**, which guides the missiles. It handles **one target at a time**; the **second tracker** upgrade makes it
+   two, the **phased-array antenna** four.
+3. **One or more launchers of the same system**, within the fire-control radar's reach (select it to see the ring and the links).
+
+**Missiles are items**: make them at the **fabrication bench**, and colonists haul them to the launcher as they haul fuel.
+
+| System | Reaches | Height | Missiles held | Fires at |
+| --- | --- | --- | --- | --- |
+| **Short-range** | 400 m to 6.8 km | Up to 3 km | 4 | Aircraft and drop pods **over the colony**; air raids in their last few kilometres |
+| **Medium-range** | 1.5 to 25 km | 60 m to 13.7 km | 3 | Drop and air raids **on their way in** |
+| **Long-range** | 7 to 35 km | 450 m to 27 km | 1 | A drop's carrier **on its way in**; never a low air raid |
+
+- **Only the short-range system fires over the colony itself.** The others need room to arm, and work on raids the radar is holding
+  back: each hit means fewer raiders arrive, and a raid cut down far enough turns back.
+- **A pod that is hit still lands**, with everyone inside downed.
+- **It fires only at what the radar has identified as hostile.** A colonist on radar watch makes that sooner. Pods that fall with
+  no warning are not fired on, unless you turn on **Air defence fires at unidentified contacts** (mod settings, Radar page). It
+  never fires at friends or neutrals.
+- **Hold fire** on a fire-control radar stops its launchers, to save missiles.
+- A launcher or radar **under any roof does nothing**; its inspect line says what it waits for.
+- Approximate figures, after the Rapier, the Hawk and the S-75. Not yet tested in game.
+
 ## The logbook and QSL cards
 
 **Select a radio station or terminal and open its Log tab.** It lists your colonists' radio friends, the settlements in reach, and the

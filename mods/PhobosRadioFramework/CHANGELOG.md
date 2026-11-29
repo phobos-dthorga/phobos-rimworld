@@ -5,12 +5,6 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 ## [Unreleased]
 
-### Added
-
-- **The short-range missile battery's pictures are in** (the owner's picks of 30 November 2026, the air-defence pilot): the launcher's
-  base and its turning rails, the fire-control radar's trailer and its turning dish. The battery still waits, unloaded, for the rest
-  of its family's pictures. The white circle the generator painted in each empty turntable is filled with its ring's own steel.
-
 ### Changed
 
 - **The art and sound records no longer ship in the mod's folder** (the owner's choice of 23 Nov 2026, in the docs rewrite).
@@ -28,6 +22,23 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+
+## [0.91.0] - 2026-11-30 - Draft
+
+The missile batteries can be built
+
+### Added
+
+- **The three missile batteries can be built** (the owner's picks of 30 November 2026; radar slice 4, part 1, since 0.85.0;
+  [radar and air defence](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radar-and-air-defence.md)).
+  Their own pictures are in: each system's launcher with rails that turn to the target, its fire-control radar with a dish or
+  antennas that turn, and its missile, drawn on the rails while loaded and in flight. Research surface-to-air missiles after radar,
+  make missiles at the fabrication bench, and build a launcher within reach of its fire-control radar, both under open sky, with a
+  radar station to find the targets. The player guide's Radio chapter has a new section. Not yet tested in game: rows 845 to 849.
+
+### Compatibility and limits
+
+- One picture serves each missile lying in a stockpile, loaded and in flight; the smoke behind it in flight is the game's.
 
 ## [0.90.0] - 2026-11-30 - Draft
 

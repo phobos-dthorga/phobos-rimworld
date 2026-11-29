@@ -220,7 +220,7 @@
     <label>short-range missile</label>
     <graphicData>
       <texPath>Phobos/Radio/Things/AirDefence/MissileShortRange</texPath>
-      <drawSize>(1.2,1.2)</drawSize>
+      <drawSize>(1.5,1.5)</drawSize>
     </graphicData>
   </ThingDef>
 
@@ -229,7 +229,7 @@
     <label>medium-range missile</label>
     <graphicData>
       <texPath>Phobos/Radio/Things/AirDefence/MissileMediumRange</texPath>
-      <drawSize>(2,2)</drawSize>
+      <drawSize>(2.6,2.6)</drawSize>
     </graphicData>
   </ThingDef>
 
@@ -238,7 +238,7 @@
     <label>long-range missile</label>
     <graphicData>
       <texPath>Phobos/Radio/Things/AirDefence/MissileLongRange</texPath>
-      <drawSize>(3,3)</drawSize>
+      <drawSize>(3.6,3.6)</drawSize>
     </graphicData>
   </ThingDef>
 
@@ -329,12 +329,12 @@
         <railsTexPath>Phobos/Radio/Things/AirDefence/LauncherShortRangeRails</railsTexPath>
         <railsDrawSize>(2,2)</railsDrawSize>
         <missileOffsets>
-          <li>(-0.55,0,0.1)</li>
-          <li>(0.55,0,0.1)</li>
-          <li>(-0.3,0,0.1)</li>
-          <li>(0.3,0,0.1)</li>
+          <li>(-0.84,0,0)</li>
+          <li>(0.84,0,0)</li>
+          <li>(-0.56,0,0)</li>
+          <li>(0.56,0,0)</li>
         </missileOffsets>
-        <missileDrawSize>(1,1)</missileDrawSize>
+        <missileDrawSize>(1.5,1.5)</missileDrawSize>
       </li>
     </comps>
     <researchPrerequisites>
@@ -459,11 +459,11 @@
         <railsTexPath>Phobos/Radio/Things/AirDefence/LauncherMediumRangeRails</railsTexPath>
         <railsDrawSize>(3,3)</railsDrawSize>
         <missileOffsets>
-          <li>(-0.7,0,0.2)</li>
-          <li>(0,0,0.2)</li>
-          <li>(0.7,0,0.2)</li>
+          <li>(-0.69,0,0.1)</li>
+          <li>(0,0,0.1)</li>
+          <li>(0.69,0,0.1)</li>
         </missileOffsets>
-        <missileDrawSize>(2,2)</missileDrawSize>
+        <missileDrawSize>(2.6,2.6)</missileDrawSize>
       </li>
     </comps>
     <researchPrerequisites>
@@ -588,9 +588,9 @@
         <railsTexPath>Phobos/Radio/Things/AirDefence/LauncherLongRangeRails</railsTexPath>
         <railsDrawSize>(4,4)</railsDrawSize>
         <missileOffsets>
-          <li>(0,0,0.3)</li>
+          <li>(0,0,0.1)</li>
         </missileOffsets>
-        <missileDrawSize>(3,3)</missileDrawSize>
+        <missileDrawSize>(3.6,3.6)</missileDrawSize>
       </li>
     </comps>
     <researchPrerequisites>
