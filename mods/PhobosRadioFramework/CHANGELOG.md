@@ -23,6 +23,28 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.106.0] - 2026-11-30 - Draft
+
+More kinds of satellite: linear and geostationary
+
+### Added
+
+- **A linear-transponder satellite**: relays a whole slice of the band, so it carries 8 calls at once where the first kind carries
+  one. Made at the fabrication bench after communications satellites. Paid picture (the agent's lean until the owner picks).
+- **A geostationary satellite** (research: geostationary satellites): it climbs 35,786 km over the equator and never moves in the
+  sky, so it is always up for about a third of the world, but its path loss is so great (about 177 dB on UHF) that a hand-held
+  cannot reach it; a station with a good aerial can. UHF only, after the military's UHF satellites. A dearer satellite: 600 chemfuel.
+- **The silo says which kind is loaded**, and launches that kind.
+
+### Changed
+
+- **The first kind of satellite carries one call at a time**, as real FM satellites do (they are famously crowded), where 0.101.0
+  gave it a relay's usual channels.
+
+### Compatibility and limits
+
+- The silo loads whichever kind of satellite is in stock first; make the kind you want. Slice 4 of the second night. Not yet tested in game.
+
 ## [0.105.0] - 2026-11-30 - Draft
 
 Satellite tracking, against Doppler shift

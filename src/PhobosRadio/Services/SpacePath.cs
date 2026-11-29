@@ -77,7 +77,7 @@ public static class SpacePath
         if (aUp && bUp) return SatelliteOrbitRule.CrosslinkMetres(angle, r + ha, r + hb, r + rules.crosslinkGrazingMetres);
         double h = aUp ? ha : hb;
         if (!OrbitRule.Reaches(angle, r, h, rules.orbitMinElevationDegrees * Mathf.Deg2Rad)) return null;
-        if ((aUp ? a.Owner : b.Owner) is ISpaceNode) satelliteElevationRadians = OrbitRule.ElevationRadians(angle, r, h);
+        if ((aUp ? a.Owner : b.Owner) is ISpaceNode { Moves: true }) satelliteElevationRadians = OrbitRule.ElevationRadians(angle, r, h);
         return OrbitRule.SlantMetres(angle, r, h);
     }
 

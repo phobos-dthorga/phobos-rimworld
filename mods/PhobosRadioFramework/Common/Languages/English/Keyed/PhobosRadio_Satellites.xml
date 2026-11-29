@@ -25,5 +25,8 @@
   <PhobosRadioSat_PassesDesc>See when each of your satellites next comes over each of your homes, and for how long.</PhobosRadioSat_PassesDesc>
   <PhobosRadioSat_PassesTitle>Satellite passes</PhobosRadioSat_PassesTitle>
   <PhobosRadioSat_PassesNone>No satellite of yours is in orbit yet. Launch one from a launch silo.</PhobosRadioSat_PassesNone>
+  <PhobosRadioSat_PassAlways>Always over {HOME}: it never moves in the sky.</PhobosRadioSat_PassAlways>
+  <PhobosRadioSat_PassNeverLow>Never over {HOME}: it stands too low in the sky there, or below the horizon.</PhobosRadioSat_PassNeverLow>
+  <PhobosRadioSat_LoadedKind>Loaded: {KIND}</PhobosRadioSat_LoadedKind>
   <PhobosRadioSat_NoHomes>No home on the ground to pass over.</PhobosRadioSat_NoHomes>
 </LanguageData>

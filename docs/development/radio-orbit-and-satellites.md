@@ -88,6 +88,10 @@ All from [OrbitRule](../../src/PhobosRadio/Physics/OrbitRule.cs): the planet is 
 - **Slice 3, Doppler and satellite tracking** (Radio 0.105.0): `DopplerRule` (shift f·v·cos e / c at the real 7.67 km/s, loss
   20 log10(1 + shift / half the channel), capped at 10 dB [authored]) on ground-to-satellite hops whose ground station lacks the
   tracking upgrade. Orbital homes stay put; crosslinks leave the shift out [simplification].
+- **Slice 4, more kinds** (Radio 0.106.0): `PhobosSatellitePayload` on each satellite item (repeater, height, geostationary,
+  channels). FM 1 channel (as real FM birds); linear 8 [authored; every mode relayed, a simplification]; geostationary at
+  35,786 km over the equator at the silo's longitude, UHF, 50 W, 13 dBi [authored], 4 channels, no Doppler. The silo learns the
+  kind loaded through a prefix on `CompRefuelable.Refuel(List<Thing>)` (nobody else patches it).
 
 ## Step 3: crosslinks (built, Radio 0.101.0)
 

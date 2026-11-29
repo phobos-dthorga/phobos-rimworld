@@ -18,6 +18,29 @@ public class CompProperties_SatelliteSilo : CompProperties
 /// </summary>
 public class CompSatelliteSilo : ThingComp
 {
+    /// <summary>The kind of satellite loaded (Radio 0.106.0): the game's refuel keeps only a count, so the patch below notes the item.</summary>
+    ThingDef? loaded;
+
+    /// <summary>Notes the kind of satellite a colonist loads.</summary>
+    public void NoteLoaded(ThingDef item) => loaded = item;
+
+    /// <summary>The kind loaded, taken out as it is launched.</summary>
+    public ThingDef? TakeLoaded()
+    {
+        ThingDef? kind = loaded;
+        loaded = null;
+        return kind;
+    }
+
+    public override string? CompInspectStringExtra() => loaded != null && parent.TryGetComp<CompRefuelable>() is { Fuel: >= 1f }
+        ? "PhobosRadioSat_LoadedKind".Translate(loaded.LabelCap.Named("KIND")).Resolve() : null;
+
+    public override void PostExposeData()
+    {
+        base.PostExposeData();
+        Scribe_Defs.Look(ref loaded, "PhobosSiloLoaded");
+    }
+
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;

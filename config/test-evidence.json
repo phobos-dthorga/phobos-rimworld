@@ -6,6 +6,10 @@
     "886": {"parts": {
       "launch": [{"key": "radio.satellite-launch"}]
     }},
+    "890": {"parts": {
+      "linear launched": [{"key": "radio.satellite-kind", "variant": "linear"}],
+      "geostationary launched": [{"key": "radio.satellite-kind", "variant": "geostationary"}]
+    }},
     "889": {"parts": {
       "without tracking": [{"key": "radio.satellite-doppler", "variant": "untracked"}],
       "with tracking": [{"key": "radio.satellite-doppler", "variant": "tracked"}]

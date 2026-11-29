@@ -61,11 +61,138 @@
     <thingCategories>
       <li>Manufactured</li>
     </thingCategories>
+    <!-- Radio 0.106.0: one FM channel, as real FM satellites have (and famously crowded). -->
+    <modExtensions>
+      <li Class="Phobos.Radio.Services.PhobosSatellitePayload">
+        <transponder>PhobosRadio_SatelliteTransponder</transponder>
+        <channels>1</channels>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- Radio 0.106.0 (slice 4): a linear-transponder satellite, like RS-44 or FO-29, which carries a slice of the band rather than one
+       channel, so several calls pass at once [authored: 8; a simplification: every mode is relayed, not SSB and CW alone]. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosRadio_SatelliteLinear</defName>
+    <label>linear-transponder satellite</label>
+    <description>A small communications satellite on its transport cradle, with a linear transponder: instead of repeating one channel it relays a whole slice of the band, so several calls can pass through it at once. Load it into a launch silo to put it in orbit.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Satellites/SatelliteLinear</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <healthAffectsPrice>true</healthAffectsPrice>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Mass>60</Mass>
+      <Flammability>0.3</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+      <WorkToMake>32000</WorkToMake>
+    </statBases>
+    <costList>
+      <Plasteel>40</Plasteel>
+      <Gold>10</Gold>
+      <ComponentIndustrial>8</ComponentIndustrial>
+      <ComponentSpacer>3</ComponentSpacer>
+      <Chemfuel>150</Chemfuel>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <recipeUsers>
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <researchPrerequisites>
+        <li>PhobosRadio_Satellites</li>
+      </researchPrerequisites>
+      <skillRequirements>
+        <Crafting>10</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <modExtensions>
+      <li Class="Phobos.Radio.Services.PhobosSatellitePayload">
+        <transponder>PhobosRadio_SatelliteTransponderLinear</transponder>
+        <channels>8</channels>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- Radio 0.106.0 (slice 4): a geostationary satellite, 35,786 km over the equator, after the military UHF satellites reached with a
+       manpack and a small folding yagi: always up over about a third of the world, never moving, but some 177 dB of path loss on UHF, so
+       a hand-held cannot reach it and a station with a good aerial can [authored: 50 W, 13 dBi]. A bigger rocket: more fuel. -->
+  <ResearchProjectDef>
+    <defName>PhobosRadio_GeoSatellites</defName>
+    <label>geostationary satellites</label>
+    <description>Put a big satellite so high over the equator that it keeps pace with the planet and never moves in the sky. It is always up for a third of the world, but so far away that only a station with a good aerial reaches it.</description>
+    <baseCost>4000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_Satellites</li>
+    </prerequisites>
+    <researchViewX>14.00</researchViewX>
+    <researchViewY>4.80</researchViewY>
+  </ResearchProjectDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosRadio_SatelliteGeo</defName>
+    <label>geostationary satellite</label>
+    <description>A large communications satellite on a long transport cradle: a big dish, long solar wings and its own engine to climb to a fixed place over the equator, where it never moves in the sky. Load it into a launch silo to put it in orbit.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Satellites/SatelliteGeo</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <healthAffectsPrice>true</healthAffectsPrice>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Mass>140</Mass>
+      <Flammability>0.3</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+      <WorkToMake>60000</WorkToMake>
+    </statBases>
+    <costList>
+      <Plasteel>120</Plasteel>
+      <Gold>20</Gold>
+      <ComponentIndustrial>12</ComponentIndustrial>
+      <ComponentSpacer>6</ComponentSpacer>
+      <Chemfuel>600</Chemfuel>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <recipeUsers>
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <researchPrerequisites>
+        <li>PhobosRadio_GeoSatellites</li>
+      </researchPrerequisites>
+      <skillRequirements>
+        <Crafting>12</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <modExtensions>
+      <li Class="Phobos.Radio.Services.PhobosSatellitePayload">
+        <transponder>PhobosRadio_SatelliteTransponderGeo</transponder>
+        <heightMetres>35786000</heightMetres>
+        <geostationary>true</geostationary>
+        <channels>4</channels>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <!-- A satellite's repeater as the far end of a hop: never on a map, like a settlement's radio. A few watts and small aerials, after
        AO-91's class of FM satellite [authored]. -->
-  <ThingDef>
+  <ThingDef Name="PhobosRadio_SatelliteTransponderBase">
     <defName>PhobosRadio_SatelliteTransponder</defName>
     <label>satellite repeater</label>
     <description>The radio repeater aboard a satellite in orbit. It never stands on a map.</description>
@@ -90,6 +217,28 @@
         <transmitPowerWatts>5</transmitPowerWatts>
         <noiseFigureDb>2</noiseFigureDb>
         <antennaGainDbi>2</antennaGainDbi>
+        <antennaHeightMetres>0</antennaHeightMetres>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- Radio 0.106.0: the linear and geostationary satellites' repeaters, never on a map. -->
+  <ThingDef ParentName="PhobosRadio_SatelliteTransponderBase">
+    <defName>PhobosRadio_SatelliteTransponderLinear</defName>
+    <label>linear transponder</label>
+  </ThingDef>
+  <ThingDef ParentName="PhobosRadio_SatelliteTransponderBase">
+    <defName>PhobosRadio_SatelliteTransponderGeo</defName>
+    <label>geostationary repeater</label>
+    <comps Inherit="False">
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_UHF</li>
+        </bands>
+        <mode>PhobosRadio_VoiceFM</mode>
+        <transmitPowerWatts>50</transmitPowerWatts>
+        <noiseFigureDb>2</noiseFigureDb>
+        <antennaGainDbi>13</antennaGainDbi>
         <antennaHeightMetres>0</antennaHeightMetres>
       </li>
     </comps>
@@ -143,6 +292,8 @@
         <fuelFilter>
           <thingDefs>
             <li>PhobosRadio_Satellite</li>
+            <li>PhobosRadio_SatelliteLinear</li>
+            <li>PhobosRadio_SatelliteGeo</li>
           </thingDefs>
         </fuelFilter>
         <fuelCapacity>1</fuelCapacity>

@@ -673,6 +673,10 @@ beneath it; further out it is too low in the sky.
 - **While a satellite is over two stations, they talk through it**, however far apart on the ground. A convoy beyond every horizon
   reaches home during a pass.
 - **Satellites in sight of each other pass calls on**, so several on different headings can carry a call round the world.
+- **Three kinds of satellite**: the first (an FM repeater: **one call at a time**), the **linear-transponder** satellite (**8 calls
+  at once**), and, after its own research, the **geostationary** satellite: it hangs still over the equator and is **always up** for
+  about a third of the world, but it is so far away that a **hand-held cannot reach it**; use a station with a good aerial. The
+  silo launches whichever kind it was loaded with (its inspect text says which).
 - **Satellite tracking** (an upgrade for the VHF desk and radio terminal): a satellite's signal slides off frequency as it rises and
   sets (the Doppler shift), so without the upgrade it is heard a few decibels worse low in the sky. With it, the whole pass is clean.
 - **Gotcha:** the planet does not turn under a satellite, so a place far from its path never sees it. Launch more on other headings.

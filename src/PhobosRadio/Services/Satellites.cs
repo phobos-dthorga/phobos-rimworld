@@ -17,6 +17,24 @@ public interface ISpaceNode
     Vector3 Direction { get; }
     /// <summary>Its height above the ground, in metres.</summary>
     double HeightMetres { get; }
+    /// <summary>Whether it moves across the sky (a satellite in a low orbit), so its signal shifts by Doppler (Radio 0.106.0).</summary>
+    bool Moves { get; }
+}
+
+/// <summary>
+/// What a satellite item carries into orbit (Radio 0.106.0; docs/development/radio-orbit-and-satellites.md, slice 4): its repeater, its
+/// height (0 for the rules' low orbit), whether it is geostationary (fixed over the equator), and how many calls it carries at once.
+/// </summary>
+public class PhobosSatellitePayload : DefModExtension
+{
+    public ThingDef? transponder;
+    public float heightMetres;
+    public bool geostationary;
+    public int channels = 1;
+
+    /// <summary>The payload of an item Def, or the first satellite's (an FM repeater in a low orbit) when it carries none.</summary>
+    public static PhobosSatellitePayload Of(ThingDef? item) => item?.GetModExtension<PhobosSatellitePayload>() ?? Default;
+    static readonly PhobosSatellitePayload Default = new();
 }
 
 /// <summary>
@@ -34,15 +52,24 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
     readonly List<PlanetTile> scratch = new();
     string? passCache;
     int passCacheTick = -99999;
+    ThingDef? payloadDef;
+
+    /// <summary>What it carries; a satellite from before Radio 0.106.0 is the first kind, an FM repeater.</summary>
+    public PhobosSatellitePayload Payload => PhobosSatellitePayload.Of(payloadDef);
+    public ThingDef? PayloadDef => payloadDef;
+    public bool Geostationary => Payload.geostationary;
+    public bool Moves => !Geostationary;
 
     public string Call => call;
     public override string Label => call.NullOrEmpty() ? base.Label : call;
-    public double HeightMetres => RadioRulesDef.Current.orbitHeightMetres;
+    public double HeightMetres => Payload.heightMetres > 0f ? Payload.heightMetres : RadioRulesDef.Current.orbitHeightMetres;
 
     public Vector3 Direction
     {
         get
         {
+            // Radio 0.106.0: a geostationary satellite stays over the same point of the equator.
+            if (Geostationary) return u;
             double phase = SatelliteOrbitRule.Phase(Find.TickManager.TicksAbs - launchedTick, Satellites.LapTicks);
             Vec3 d = SatelliteOrbitRule.Direction(ToVec(u), ToVec(v), phase);
             return new Vector3((float)d.X, (float)d.Y, (float)d.Z);
@@ -50,18 +77,21 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
     }
 
     /// <summary>Sets its orbit: straight over the launch tile now, heading the given way.</summary>
-    public void Launch(PlanetTile from, float headingRadians, string callSign)
+    public void Launch(PlanetTile from, float headingRadians, string callSign, ThingDef? payload = null)
     {
+        payloadDef = payload;
         Vector3 over = Find.WorldGrid.GetTileCenter(from).normalized;
         var (pu, pv) = SatelliteOrbitRule.Plane(ToVec(over), headingRadians);
         u = ToUnity(pu);
         v = ToUnity(pv);
+        // Geostationary: over the equator at the silo's longitude (straight over the silo's meridian).
+        if (Geostationary) u = new Vector3(over.x, 0f, over.z).sqrMagnitude > 1e-6f ? new Vector3(over.x, 0f, over.z).normalized : Vector3.right;
         launchedTick = Find.TickManager.TicksAbs;
         call = callSign;
         Tile = from;
     }
 
-    public override Vector3 DrawPos => Direction * Find.WorldGrid.Surface.Radius * (1f + RadioRulesDef.Current.satelliteDrawLift);
+    public override Vector3 DrawPos => Direction * Find.WorldGrid.Surface.Radius * (1f + RadioRulesDef.Current.satelliteDrawLift * (Geostationary ? 2.5f : 1f));
 
     protected override void Tick()
     {
@@ -81,8 +111,8 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
 
     /// <summary>Its relay node: a repeater at its exact place, its transponder the hop's far end.</summary>
     public RelayNode? Node() =>
-        SettlementRadios.EndFor(RadioSatelliteDefOf.PhobosRadio_SatelliteTransponder) is { } end
-            ? new RelayNode(end, Tile, Label, this, Repeater: true, Airborne: true, Moving: true)
+        SettlementRadios.EndFor(Payload.transponder ?? RadioSatelliteDefOf.PhobosRadio_SatelliteTransponder) is { } end
+            ? new RelayNode(end, Tile, Label, this, Repeater: true, Channels: Payload.channels, Airborne: true, Moving: Moves)
             : null;
 
     public override IEnumerable<Gizmo> GetGizmos()
@@ -102,6 +132,7 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
             passCacheTick = now;
         }
         if (text.Length > 0) text.AppendLine();
+        if (payloadDef != null) text.AppendLine(payloadDef.LabelCap);
         text.Append(passCache);
         return text.ToString();
     }
@@ -113,6 +144,7 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
         Scribe_Values.Look(ref v, "PhobosSatV");
         Scribe_Values.Look(ref launchedTick, "PhobosSatLaunched");
         Scribe_Values.Look(ref call, "PhobosSatCall", "");
+        Scribe_Defs.Look(ref payloadDef, "PhobosSatPayload");
     }
 
     internal Vec3 U => ToVec(u);
@@ -141,6 +173,7 @@ public static class RadioSatelliteDefOf
     public static ThingDef PhobosRadio_SatelliteTransponder = null!;
     public static WorldObjectDef PhobosRadio_SatelliteInOrbit = null!;
     public static ThingDef PhobosRadio_RocketLeaving = null!;
+    public static ThingDef PhobosRadio_Satellite = null!;
     static RadioSatelliteDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RadioSatelliteDefOf));
 }
 
@@ -174,9 +207,11 @@ public static class Satellites
         }
         Map map = silo.Map;
         silo.GetComp<CompRefuelable>().ConsumeFuel(1f);
+        // Radio 0.106.0: the kind of satellite the silo was loaded with.
+        ThingDef payload = silo.GetComp<CompSatelliteSilo>()?.TakeLoaded() ?? RadioSatelliteDefOf.PhobosRadio_Satellite;
         int number = Find.WorldObjects.AllWorldObjects.OfType<WorldObject_PhobosSatellite>().Count() + 1;
         var sat = (WorldObject_PhobosSatellite)WorldObjectMaker.MakeWorldObject(RadioSatelliteDefOf.PhobosRadio_SatelliteInOrbit);
-        sat.Launch(map.Tile, Rand.Range(0f, 2f * Mathf.PI), "PhobosRadioSat_CallSign".Translate(number.Named("NUMBER")).Resolve());
+        sat.Launch(map.Tile, Rand.Range(0f, 2f * Mathf.PI), "PhobosRadioSat_CallSign".Translate(number.Named("NUMBER")).Resolve(), payload);
         Find.WorldObjects.Add(sat);
         // Radio 0.104.0: the rocket rises out of the silo, straight up.
         SkyfallerMaker.SpawnSkyfaller(RadioSatelliteDefOf.PhobosRadio_RocketLeaving, silo.Position, map);
@@ -185,6 +220,8 @@ public static class Satellites
         Find.LetterStack.ReceiveLetter("PhobosRadioSat_LaunchedLabel".Translate(sat.Label.Named("CALL")),
             "PhobosRadioSat_Launched".Translate(sat.Label.Named("CALL")), LetterDefOf.PositiveEvent, new GlobalTargetInfo(sat));
         if (Seen.Wants("radio.satellite-launch", silo)) Seen.Note("radio.satellite-launch", silo, sat.Label);
+        string kind = sat.Geostationary ? "geostationary" : sat.Payload.channels > 1 ? "linear" : "fm";
+        if (kind != "fm" && Seen.Wants("radio.satellite-kind", silo, kind)) Seen.Note("radio.satellite-kind", silo, sat.Label + ", " + payload.label, kind);
     }
 
     /// <summary>When the satellite next stands over each of the player's homes on the ground, in words.</summary>
@@ -198,6 +235,14 @@ public static class Satellites
         {
             if (!map.IsPlayerHome || !WorldPlaces.OnSurface(map.Tile)) continue;
             Vector3 c = Find.WorldGrid.GetTileCenter(map.Tile).normalized;
+            NamedArgument here = map.Parent.LabelCap.Named("HOME");
+            if (sat.Geostationary)
+            {
+                double angle = Vector3.Angle(c, sat.Direction) * Mathf.Deg2Rad;
+                lines.Add((OrbitRule.Reaches(angle, rules.orbitPlanetRadiusMetres, sat.HeightMetres, mask) ? "PhobosRadioSat_PassAlways" : "PhobosRadioSat_PassNeverLow")
+                    .Translate(here).Resolve());
+                continue;
+            }
             SatellitePass? pass = SatelliteOrbitRule.NextPass(new Vec3(c.x, c.y, c.z), sat.U, sat.V, phase, LapTicks,
                 rules.orbitPlanetRadiusMetres, sat.HeightMetres, mask);
             NamedArgument home = map.Parent.LabelCap.Named("HOME");
