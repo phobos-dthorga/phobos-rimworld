@@ -10,4 +10,6 @@
 - **Run** (30 Nov 2026, 06:12): four pictures, US$0.237 of the US$1.00 cap; all four on brief, clean white, no tilt or side faces.
 - **Review**: background masks on the processor, then `review_cards.py sprites` (x3 and actual size, soil and stone): 0 loose specks on
   every try; offered on the Picks page. Agent's leans: silo 2 (its hazard ring reads at actual size), satellite 2 (cleaner shape).
-- **Shipped provisionally** (Radio 0.101.0): the leans, so the build loads; the owner's picks replace them in the morning if they differ.
+- **Shipped provisionally** (Radio 0.101.0): the leans, so the build loads.
+- **The owner's picks** (30 Nov 2026, the same night): silo try 1 (not the agent's lean), satellite try 2. Shipped in Radio 0.101.1;
+  masters on art-masters (c43f39f), the unpicked tries on art-references (b2c823d); picks settled.

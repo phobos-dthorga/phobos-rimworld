@@ -23,6 +23,15 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.101.1] - 2026-11-30 - Draft
+
+The owner's satellite pictures
+
+### Changed
+
+- **The launch silo has the owner's picture**: try 1, the darker doors with the thinner hazard ring, in place of the agent's
+  provisional lean. The satellite keeps the picture it had, which the owner picked too. Not yet seen in game.
+
 ## [0.101.0] - 2026-11-30 - Draft
 
 Satellites: a launch silo, repeaters in orbit, and crosslinks
