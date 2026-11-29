@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Life on the air, slice 5, the network (Radio 0.82.0; docs/development/radio-life-on-the-air.md). Figures and words agent-authored [A], for the owner to revise. -->
+<Defs>
+
+  <!-- RN3: a caravan that answered the roll call. -->
+  <ThoughtDef>
+    <defName>PhobosRadio_CheckedIn</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>checked in with home</label>
+        <description>Home called the roll on the radio, and I answered. They know where we are.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- RN3: an ally's check-in that nobody answered, named in the faction's goodwill history. -->
+  <HistoryEventDef>
+    <defName>PhobosRadio_MissedCheckIn</defName>
+    <label>missed check-in on the radio</label>
+  </HistoryEventDef>
+
+  <!-- RN28: the weather net. A neighbour in reach warns of the weather; more neighbours, sooner. -->
+  <Phobos.Radio.RadioForewarningDef>
+    <defName>PhobosRadio_WeatherNet</defName>
+    <label>weather net</label>
+    <incidents>
+      <li>ColdSnap</li>
+      <li>HeatWave</li>
+      <li>ToxicFallout</li>
+      <li>VolcanicWinter</li>
+      <li>Flashstorm</li>
+    </incidents>
+    <from>Neighbours</from>
+    <firstHours>2</firstHours>
+    <perMoreHours>1</perMoreHours>
+    <mostHours>6</mostHours>
+    <letterLabel>Weather warning: {WHAT}</letterLabel>
+    <letterText>{WHO} called on the radio with a weather warning: {WHAT} is on its way to {COLONY}, in about {TIME}.\n\nThere is time to bring people in, light the heaters or fill the stores.</letterText>
+  </Phobos.Radio.RadioForewarningDef>
+
+  <!-- RN28: the space weather bulletin. A neighbour in reach, or failing one the colony's own HF station, warns of a solar flare. -->
+  <Phobos.Radio.RadioForewarningDef>
+    <defName>PhobosRadio_SpaceWeather</defName>
+    <label>space weather bulletin</label>
+    <incidents>
+      <li>SolarFlare</li>
+    </incidents>
+    <from>NeighboursOrHf</from>
+    <firstHours>2</firstHours>
+    <perMoreHours>1</perMoreHours>
+    <mostHours>6</mostHours>
+    <letterLabel>Space weather: {WHAT}</letterLabel>
+    <letterText>{WHO} reported on the radio: {WHAT} is expected over {COLONY} in about {TIME}.\n\nPowered things will stop while it lasts. Radio stations keep working, but calls by the sky fail on the sunlit side.</letterText>
+  </Phobos.Radio.RadioForewarningDef>
+
+  <!-- RN29: distress calls. A stranger calls for themselves before they arrive. -->
+  <Phobos.Radio.RadioForewarningDef>
+    <defName>PhobosRadio_DistressCalls</defName>
+    <label>distress calls</label>
+    <incidents>
+      <li>WandererJoin</li>
+      <li>RefugeePodCrash</li>
+      <li>StrangerInBlackJoin</li>
+    </incidents>
+    <from>Stranger</from>
+    <firstHours>1</firstHours>
+    <perMoreHours>0</perMoreHours>
+    <mostHours>1</mostHours>
+    <letterLabel>A call for help on the radio</letterLabel>
+    <letterText>{WHO} called {COLONY} on the radio, asking for help. Whoever it is will reach the colony in about {TIME}.</letterText>
+  </Phobos.Radio.RadioForewarningDef>
+
+</Defs>

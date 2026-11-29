@@ -172,6 +172,17 @@
     <operatorCallsignHours>12</operatorCallsignHours>
     <practisedMishearFactor>0.4</practisedMishearFactor>
     <abrasiveSlightChance>0.2</abrasiveSlightChance>
+    <!-- The network (Radio 0.82.0 and 0.83.0; life on the air, slice 5). Authored, for the owner to revise. -->
+    <rollCallMorningHour>8</rollCallMorningHour>
+    <rollCallEveningHour>20</rollCallEveningHour>
+    <checkInMissedGoodwill>1</checkInMissedGoodwill>
+    <fieldSet>PhobosRadio_HandheldVHF</fieldSet>
+    <overheardRaidTiles>3</overheardRaidTiles>
+    <overheardRaidHours>2</overheardRaidHours>
+    <roadChannelTiles>3</roadChannelTiles>
+    <liftLooseStacks>4</liftLooseStacks>
+    <liftNearCells>8</liftNearCells>
+    <liftFarCells>60</liftFarCells>
 
     <!-- The vanilla heater turns 175 W into 21 heat per second (Core, Buildings_Temperature.xml). -->
     <heatPerWattSecond>0.12</heatPerWattSecond>

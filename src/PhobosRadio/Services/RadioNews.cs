@@ -71,9 +71,11 @@ internal static class Patch_Storyteller_TryFire_RaidWarning
     static bool Prefix(FiringIncident fi, bool queued, ref bool __result, bool __runOriginal)
     {
         if (!__runOriginal || queued) return true;
-        // A radar's warning first (Radio 0.74.0, RD7), then an ally's, then (Radio 0.81.0, RN45) word of mouth from travellers or a town the
-        // radio does not reach: one hold per raid, whichever gives it.
-        if (!RadarWarning.TryHold(fi) && !RadioNews.TryHold(fi) && !RadioWordOfMouthWarning.TryHold(fi)) return true;
+        // A radar's warning first (Radio 0.74.0, RD7), then the raiders' own radios overheard (Radio 0.82.0, RN30), then an ally's, then
+        // (Radio 0.81.0, RN45) word of mouth from travellers or a town the radio does not reach: one hold per raid, whichever gives it. Last,
+        // an incident that is no raid, heard of first on the radio (Radio 0.82.0, RN28 and RN29).
+        if (!RadarWarning.TryHold(fi) && !RadioOverheardRaiders.TryHold(fi) && !RadioNews.TryHold(fi) && !RadioWordOfMouthWarning.TryHold(fi)
+            && !RadioForewarnings.TryHold(fi)) return true;
         __result = true;
         return false;
     }

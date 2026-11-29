@@ -363,6 +363,25 @@ take cover on a sighting**, both on, and the matching standing orders on a stati
   off the shelf into their pack, as they fetch medicine to carry; it works as a worn one and goes with them in a caravan. They keep it
   when home.
 
+## The network: the roll call and calls ahead (from 0.82.0)
+
+**Keep someone on Radio watch** and the radio tells you where everyone is and what is coming. Each piece has its own setting, all on.
+
+- **The roll call** (**A roll call twice a day**): at **08:00 and 20:00** the colonist on watch calls your caravans. Each one that answers
+  gives its position for the station's Log ("near Amber Anchorage, 14 tiles north-east of home: all well") and its people feel **checked
+  in with home**. A caravan **with a radio** that does not answer, or one heard before that no longer is, brings up a **Not heard from**
+  alert with each colonist's last report and how long ago. A relay or a repeater on the way brings them back. Allies in reach check in
+  at the same time; **with nobody on watch there is no roll call, and an ally due a check-in loses 1 goodwill**. A caravan's reach home
+  needs **Vehicle Framework**, as the evening call does.
+- **Calls ahead** (**Neighbours and strangers call ahead**): a neighbour in reach, not hostile, warns of a **cold snap, heat wave, toxic
+  fallout, volcanic winter or flashstorm** about **2 hours** before it comes, an hour sooner for each further neighbour, up to 6. A
+  **solar flare** is warned of the same way, or with no neighbour by your own **HF station** hearing a space weather bulletin. A **stranger**
+  coming to the colony (a wanderer, a transport pod, the man in black) calls an hour first. The event is only later, never different.
+- **Raiders overheard** (**Raiders' radios can be overheard**): raiders from a faction that keeps radios (industrial or later) talk as
+  they come. With someone on watch and a station that hears them a few tiles out, the raid is **held about two hours** with a letter: on a
+  good line how many and from which side, on a poor one only that something is coming. **Your own jammer deafens you too.** Raiders
+  dropping from orbit are left to radar; tribes carry no radios.
+
 ## School of the Air
 
 - **A child who wants to radio-talk** (the game's own learning) and has no comms console to use goes to radio school at one of our stations instead (from 0.54.0).

@@ -88,7 +88,7 @@ public static class RadarWarning
     public const string AirAssaultMode = "PhobosAirAssault";
 
     /// <summary>The raid's faction, strategy and arrival mode, chosen by the game's own methods in its own order. False if any fails.</summary>
-    private static bool Resolve(IncidentWorker_RaidEnemy worker, IncidentParms parms)
+    internal static bool Resolve(IncidentWorker_RaidEnemy worker, IncidentParms parms)
     {
         if (parms.faction == null)
         {

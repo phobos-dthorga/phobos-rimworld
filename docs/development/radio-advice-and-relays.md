@@ -278,6 +278,10 @@ flowchart LR
   0.81.0, RN45 to RN49): raid warnings in person, runners, pen friends, a caravan asked for in person and a visiting healer stand in for
   the radio only with a faction it cannot reach, by the same search as faction calls, relays and repeaters included. So **a relay that
   brings a radio town into reach hands it back to the radio**, quicker and surer; word of mouth stays for towns no kit can reach.
+- [The network, slice 5](radio-life-on-the-air.md#slice-5-the-network-radio-framework-0820-and-0830-dthorga-framework-03870-29-nov-2026)
+  (Radio 0.82.0 and 0.83.0, RN3, RN27, RN28): a caravan answers the roll call only through its chain home, relays and repeaters included,
+  so **a worn-out or raided relay mast is how a caravan becomes "not heard from"**; the weather net hears neighbours by the faction calls'
+  own search; on the road channel other travellers are a second source beside the convoy's own chain home.
 
 - [Radar and air defence, as built](radar-and-air-defence.md#slices-1-and-2-as-built-28-nov-2026) (Radio 0.74.0): the radar data
   link shares a radar's picture with another colony whose base stations its own reach by radio, relays and repeaters included, so a radar

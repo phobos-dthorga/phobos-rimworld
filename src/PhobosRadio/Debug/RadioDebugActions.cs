@@ -212,4 +212,12 @@ public static class RadioDebugActions
         }
         Log.Message(sb.Length == 0 ? "[PhobosRadio] Select a colonist first." : "[PhobosRadio] Pen friends:\n" + sb);
     }
+
+    /// <summary>Radio 0.82.0 (RN3): the roll call on this map now, whatever the hour, for testing.</summary>
+    [DebugAction(Category, "Roll call now (this map)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void RollCallNow()
+    {
+        string? why = RadioRollCall.Call(Find.CurrentMap, RadioRulesDef.Current);
+        Log.Message("[PhobosRadio] Roll call: " + (why ?? "made; see the station's Log tab."));
+    }
 }

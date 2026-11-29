@@ -732,6 +732,8 @@ public class GameComponent_RadioAdvice : GameComponent
         RadioPenFriends.Clear();
         RadioHealers.Clear();
         InPersonTalks.Clear();
+        // Radio 0.82.0: the network's roll call.
+        RadioRollCall.Clear();
     }
 
     public override void ExposeData()
@@ -745,6 +747,7 @@ public class GameComponent_RadioAdvice : GameComponent
         RadioSilentKey.ExposeData();
         RadioRunners.ExposeData();
         RadioPenFriends.ExposeData();
+        RadioRollCall.ExposeData();
     }
 
     public override void GameComponentTick()
@@ -778,6 +781,8 @@ public class GameComponent_RadioAdvice : GameComponent
             // Radio 0.81.0 (RN46, RN47): runners' requests and their caravans, and pen friends made among visiting groups.
             RadioRunners.Hourly();
             RadioPenFriends.Hourly();
+            // Radio 0.82.0 (RN3): the roll call, at its two hours of each colony's day.
+            RadioRollCall.Hourly();
         }
     }
 

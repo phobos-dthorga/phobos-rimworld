@@ -8,7 +8,7 @@ operator decides" (RN4 with RN4b, RN5), is built in Radio Framework 0.73.0
 ([designed and built](#slice-3-acting-on-what-is-heard-radio-framework-0760-28-nov-2026)), not yet tested in game (rows 817 to 820). Slice
 4, "the world answers", is [designed](#slice-4-the-world-answers-radio-framework-0770-and-0800-29-nov-2026): RN32, each settlement's own
 kit, is built in Radio Framework 0.77.0 (row 821); RN24, RN11, RN12, RN13 and RN14 in 0.80.0 (rows 822 to 826), with the first forms of
-[word of mouth](#group-g-word-of-mouth-where-there-is-no-radio) (RN44, RN45; the owner's direction, row 832); the rest of word of mouth (RN45's held warning, RN46 to RN49) in Radio Framework 0.81.0 ([designed and built](#word-of-mouth-the-rest-of-group-g-radio-framework-0810-29-nov-2026), rows 835 to 839); none tested in game. Every other
+[word of mouth](#group-g-word-of-mouth-where-there-is-no-radio) (RN44, RN45; the owner's direction, row 832); the rest of word of mouth (RN45's held warning, RN46 to RN49) in Radio Framework 0.81.0 ([designed and built](#word-of-mouth-the-rest-of-group-g-radio-framework-0810-29-nov-2026), rows 835 to 839). Slice 5, "the network", is [designed](#slice-5-the-network-radio-framework-0820-and-0830-dthorga-framework-03870-29-nov-2026): RN3, RN28, RN29 and RN30 (with the least of EW17) are built in Radio Framework 0.82.0 (rows 840 to 842); RN18 and RN27 are not built yet. None tested in game. Every other
 row is a proposal with the agent's lean. The owner chose by card which groups go deepest and first, and answered the record's four
 questions the same day (below).
 
@@ -260,7 +260,7 @@ Grades are the agent's proposals until the owner confirms them; defaults follow 
 3. **Acting on what is heard**: RN16, RN17, RN10, RN20. **Built, Radio 0.76.0.**
 4. **The world answers**: RN32 first, then RN24, RN11, RN12, RN13, RN14. **Built: RN32 in Radio 0.77.0, the rest in 0.80.0, with the first forms of word of mouth (RN44, RN45).**
 5. **Word of mouth** (the owner's direction of 29 Nov 2026): RN45's held warning, RN46, RN47, RN48, RN49. **Built, Radio 0.81.0.**
-6. **The network**: RN3, RN18, RN27, RN28, RN29; RN30 with EW17.
+6. **The network**: RN3, RN18, RN27, RN28, RN29; RN30 with EW17. **Built: RN3, RN28, RN29 and RN30 in Radio 0.82.0.**
 7. **The rest**, as the owner picks; group E and the vanilla changes only on the owner's word.
 
 ## As built (Radio Framework 0.63.0, 28 Nov 2026)
@@ -699,6 +699,123 @@ As designed above; not yet tested in game (rows 835 to 839). Only what the desig
   game's own incident tools.
 - **Icons**: none needed; the right-click orders are the game's float menu, which has none.
 - **Not yet measured with `perf.py`**: owed with slices 1 to 4, asking first.
+
+## Slice 5, the network (Radio Framework 0.82.0 and 0.83.0, D'thorga Framework 0.387.0, 29 Nov 2026)
+
+RN3, RN18, RN27, RN28, RN29 and RN30, on the owner's word of 29 Nov 2026 ("Let's proceed", after word of mouth). Written before building,
+with its cost, as the radio's performance rule asks. Every choice not in the rows is the agent's [A], for the owner to revise. Two
+commits: the radio's own rows (RN3, RN28, RN29, RN30) in Radio 0.82.0; the two that need the vehicles' code (RN18, RN27) in D'thorga
+Framework 0.387.0 with Radio 0.83.0.
+
+### RN3, the roll call
+
+- **When**: at 08:00 and 20:00 of each colony's own day [the row's authored hours], from each home map with a working station.
+- **Who calls**: the colonist on watch (slice 2's listener: at a desk, then on a hand-held). With nobody on watch there is no roll call that
+  hour, and the Log says so: **the remedy is a watch-keeper or the selective call, not a setting**, as for every missed call.
+- **Who answers**: each of the player's caravans whose nearest home is this colony. A caravan is **heard** when one of its colonists reaches
+  this colony (`RemoteReach`, the same search the evening call uses, [through relays and repeaters](radio-advice-and-relays.md#relays)):
+  its position report goes in the Log ("Caravan, near Amber Anchorage, 14 tiles north-east of home: all well", or how many are hurt), and its
+  colonists gain a small "checked in" mood. A caravan that **carries a radio but does not answer**, or one heard at an earlier roll call that
+  no longer does, is **not heard from**: an alert names its colonists with their last report and when it was. A caravan that never carried
+  a radio and was never heard is not called for [A]: there is nobody to expect an answer from. **A worn-out or raided relay mast is how a
+  caravan becomes not heard from** (RN3's relay line above).
+- **Ally check-ins join it**: each ally in reach checks in at the roll call, once the radio's own wait between check-ins (five days) is over,
+  with the check-in's goodwill and Social as before (`RadioDiplomacy.CheckIn`). With nobody on watch that hour, an ally due a check-in
+  **misses** it: 1 goodwill, at most once a wait [A]; the owner's design asked that a missed one cost a little.
+- **Limit**: a caravan's reach home comes from the vehicles tie-in today (`ConvoyRemoteReach`, loaded with Vehicle Framework), as the evening
+  call's does. Without Vehicle Framework no caravan answers, and none is listed as not heard from.
+- **Cost**: twice a game day for each colony with a station; one reach search for each away caravan (a handful), kept as it is. The alert
+  reads a list made at the roll call; it computes nothing.
+- **Risk**: low (a little goodwill, seen coming: the station's line says when calls will be missed). Setting **"A roll call twice a day"**,
+  on.
+
+### RN28 and RN29, heard first on the radio
+
+One generic hold for incidents that are not raids, as Defs (`RadioForewarningDef`), so another modder adds an incident in XML [A]:
+
+| Def | Incidents | Who warns | How early |
+| --- | --- | --- | --- |
+| The weather net (RN28) | Cold snap, heat wave, toxic fallout, volcanic winter, flashstorm | A neighbour in reach (not hostile) | 2 hours, and 1 more for each further neighbour in reach, at most 6 [authored] |
+| The space weather bulletin (RN28) | Solar flare | A neighbour in reach, or the colony's own HF station hearing the bulletin | As the weather net |
+| Distress calls (RN29) | A wanderer joining, a refugee's pod crash, a stranger in black | The stranger themselves | 1 hour [authored]: an earlier choice, not a different one |
+
+- **How**: in the radio's one storyteller hook (`RadioNews`'s prefix), a fresh storyteller incident of one of these kinds on a home map with a
+  working station is held and queued again for later, as the raid warnings are, and a letter says what is coming and who said so. **Someone
+  must be listening** (slice 2); a call nobody hears is missed and logged, and the incident comes as the game sends it. It never gates the
+  game's event: a held incident that can no longer fire when it comes up is simply the game's own retry.
+- **Not built** [A]: the neighbours' thank-you check-in, and finding where a stranger is (it waits for direction finding, EW12). Quests
+  with strangers (a refugee chased by raiders) come through the game's quest system, which this hook does not see: left for later.
+- **Cost**: one look at the incident each time the storyteller fires one; for a matching kind on a colony, the faction calls' own list of
+  settlements in reach, kept a game hour.
+- **Risk**: none (a benefit; the event is only later). One setting for both, **"Neighbours and strangers call ahead"**, on [A], so a
+  player who wants the game's own timing keeps it.
+
+### RN30, overheard raiders, with the least of EW17
+
+- **EW17, raiders carry radios, as one figure** [A]: a raid's faction carries radios when its towns keep one (RN32's kit: industrial and
+  later). Its net is one set, the rules' field set (the VHF hand-held), standing a few tiles out along the way the raid comes (the radar's
+  own bearing: the faction's nearest town) [authored: 3 tiles]. Nothing is added to each raider.
+- **RN30**: a fresh storyteller raid that walks in or comes by air on a colony is heard when the colony's best station hears that net,
+  through the one link budget (jamming included: our own jammer deafens us too), **and someone is on watch**. On a clean or workable
+  line the letter gives how many and from which side; on a marginal one, only that something is coming. The raid is held a while
+  [authored: 2 hours] through the Framework's one-hold-per-raid rule (`RaidHolds.MarkHeld`). **Drop-pod raids stay the radar's** (RD7):
+  nobody walks in chattering from orbit. It sits second in the hook, after the radar and before an ally's warning: hearing the raiders
+  themselves is sooner and surer than hearing of them.
+- **Not built**: the raiders hearing us (EW15, record only), and anything that changes the raiders on the map.
+- **Cost**: once per raid: one budget for each of the colony's stations against one far end.
+- **Risk**: none for the player. Setting **"Raiders' radios can be overheard"**, on [A].
+
+### RN27, the road channel
+
+- A convoy carrying a radio (the convoy's own end, as for its reach home) hears **other travellers** on the common road channel: another
+  faction's caravan, or a town, within a few tiles [authored: 3], not hostile, whose faction carries radios (RN32), through the one link
+  budget (the caravan's set is the rules' field set; a town's is its kit). One heard counts as **warned**, beside home in reach, for the
+  ambush choice (EM44): the convoy sees the ambush coming either way. The choice's text names who warned.
+- D'thorga Framework asks through its existing seam (`IConvoyReachSource`, a new member with a default answer), so the Framework still
+  builds and runs without the radio, and the radio's tie-in answers. [What can be a relay between tiles](radio-advice-and-relays.md#what-can-be-a-relay-between-tiles-o):
+  other travellers are a second source beside the convoy's own chain home.
+- **Cost**: asked only when the ambush asks, at most once a tenth of a game hour for each convoy (kept beside its reach home): a pass over
+  the world's caravans and towns by distance, and a budget for the few in range.
+- **Risk**: none. No setting: it only adds a source to a warning that already has its own.
+
+### RN18, a call for a lift or a load
+
+- **The truck's side** (D'thorga Framework): a vehicle running a loop takes a **call-up**: one extra pick-up stop at the caller's place,
+  driven to after the stop it is at, worked as a pick-up (its grab lifts what its "Gather what" allows; without a grab it waits out the
+  stop's time for colonists), then back to the loop where it left off. One call-up at a time; it is saved with the loop.
+- **The caller's side** (the radio's vehicles tie-in): once a game hour, a colonist in touch on a hand-held, awake and not drafted, with at
+  least 4 stacks lying loose within 8 cells that the loop's "Gather what" would take, at least 60 cells from the loop's drop-off
+  [authored], calls the nearest loop vehicle that has a grab and no call-up. At most once a day each. The Log and a message say so.
+- **Cost**: once a game hour for each map with a loop vehicle: a look at the colonists on hand-helds (a few) and the cells round each (a few
+  hundred). Nothing on any tick; the truck's own look is its loop's, once a second.
+- **Risk**: low (a loop runs late). Setting **"Colonists call a loop vehicle for a load"**, on [A].
+
+### As built (Radio Framework 0.82.0, 29 Nov 2026): RN3, RN28, RN29, RN30
+
+As designed above; not yet tested in game (rows 840 to 842). Only what the design leaves open is written here.
+
+- **The code**: `RadioRollCall`, `RadioForewarnings`, `RadioOverheardRaiders` and the alert in `Services/RadioNetwork.cs`; the game-free
+  rules in `Physics/NetworkRule.cs`, tested; the figures in the rules Def (`rollCall*`, `checkInMissedGoodwill`, `fieldSet`,
+  `overheardRaid*`), now that it is free again. **The storyteller hook's order** is the radar, overheard raiders, an ally's warning, word of
+  mouth, then calls ahead: one prefix, no new Harmony patch.
+- **RN3**: a caravan counts as reached when **any** of its colonists reaches the colony (`RemoteReach`); a caravan's radio for "not heard
+  from" is a hand-held it carries, or having been heard before [A] (a convoy's vehicle radio counts once it has answered once). The
+  alert's list is made at each roll call and not saved: after a load it comes back at the next roll call [A]. A missed ally check-in
+  restarts the ally's wait, as a check-in does, so it costs at most once a wait.
+- **RN28, RN29**: the space weather bulletin's flare is a world event: the first colony with a working station hears of it. A call nobody
+  hears is logged as a missed call, as every call is since slice 2.
+- **RN30**: nobody on watch, nothing is logged [A]: a raiders' net is not a call to the colony, so no selective call wakes anyone for it
+  either. The count is the radar's own (the raid's points over the rules' points a raider, with its blur).
+- **Dev action** (Phobos Radio): *Roll call now (this map)*. Calls ahead and raids are tried with the game's own incident tools.
+- **Icons**: none needed (no new button).
+- **Not yet measured with `perf.py`**: owed with slices 1 to 4, asking first.
+
+### The four questions, for the slice
+
+It **lets** the operator know where everyone is, hear raiders and the weather coming, and send a truck where the work is; it **stops** a
+lost caravan going unnoticed and a miner carrying one load 200 cells; it **changes** the operator's day into a routine with a shape, and a
+convoy's radio into a reason to drive with one; **who notices**: allies (check-ins, a missed one), the caravans (mood), the raiders and the
+storyteller's incidents (held), other factions' travellers (heard), the loop's timing, the Log.
 
 ## Questions for the owner
 

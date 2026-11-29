@@ -23,6 +23,30 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.82.0] - 2026-11-29 - Draft
+
+The roll call, the weather net, distress calls and overheard raiders
+
+### Added
+
+- **A roll call twice a day** (life on the air, slice 5): at 08:00 and 20:00 the colonist on watch calls your caravans. Each that answers
+  gives its position for the Log and its people feel checked in; one with a radio that does not answer gets a Not heard from alert with
+  its last report. Allies in reach check in at the same time, and one due a check-in with nobody on watch loses 1 goodwill. A new
+  setting, on. Caravans' reach home needs Vehicle Framework, as the evening call does.
+- **Neighbours and strangers call ahead**: a neighbour in reach warns of a cold snap, heat wave, fallout, flashstorm or solar flare two to
+  six hours before it comes (a flare also by your own HF station), and a stranger coming to the colony calls an hour first. Someone must
+  be listening; the event is only later, never different. A new setting, on. Other modders can add incidents in XML.
+- **Raiders' radios can be overheard**: raiders from a faction that keeps radios talk as they come. With someone on watch and a station
+  that hears them, the raid is held back about two hours with a warning: how many and from which side on a good line, only that
+  something comes on a poor one. Our own jammer deafens us too. Drop-pod raids stay the radar's. A new setting, on.
+- A dev action, Roll call now (this map). The new words and the checked-in mood are agent-authored, for the owner's review. Not yet
+  tested in game.
+
+### Save compatibility
+
+- Safe to add to a save in play: each colonist's last roll call report is saved; the not heard from list is made again at the next roll
+  call.
+
 ## [0.81.0] - 2026-11-29 - Draft
 
 Word of mouth: raids warned of, runners, pen friends, caravans asked for and visiting healers

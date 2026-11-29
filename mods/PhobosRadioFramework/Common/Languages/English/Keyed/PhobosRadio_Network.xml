@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Life on the air, slice 5, the network (Radio 0.82.0 and 0.83.0). Agent-authored words, for the owner's review. -->
+<LanguageData>
+
+  <!-- Settings. -->
+  <PhobosRadio_SectionNetwork>The network</PhobosRadio_SectionNetwork>
+  <PhobosRadio_SettingRollCall>A roll call twice a day</PhobosRadio_SettingRollCall>
+  <PhobosRadio_SettingRollCallDesc>At 08:00 and 20:00 the colonist on watch calls the colony's caravans. Each one that answers gives its position for the Log, and its people feel checked in; one that carries a radio and does not answer is listed as not heard from, with its last report. Allies in reach check in at the same time. With nobody on watch there is no roll call, and an ally due a check-in loses a little goodwill. Off, nobody calls the roll.</PhobosRadio_SettingRollCallDesc>
+  <PhobosRadio_SettingForewarnings>Neighbours and strangers call ahead</PhobosRadio_SettingForewarnings>
+  <PhobosRadio_SettingForewarningsDesc>Neighbours in reach warn of a cold snap, a heat wave, fallout, a flashstorm or a solar flare a few hours before it comes (sooner with more neighbours, and a flare also by the colony's own HF station), and a stranger coming to the colony calls first. Someone must be listening. The event itself is only later, never different. Off, everything comes as the game sends it.</PhobosRadio_SettingForewarningsDesc>
+  <PhobosRadio_SettingOverhearRaiders>Raiders' radios can be overheard</PhobosRadio_SettingOverhearRaiders>
+  <PhobosRadio_SettingOverhearRaidersDesc>Raiders from a faction that keeps radios talk on them as they come. When the colony's stations can hear them and someone is on watch, the raid is held back about two hours with a warning: how many and from which side on a good line, only that something is coming on a poor one. Raiders dropping from orbit are left to radar. Off, raids come as the game sends them.</PhobosRadio_SettingOverhearRaidersDesc>
+
+  <!-- RN3, the roll call. -->
+  <PhobosRadioRollCall_NoStation>There is no working radio station on this map.</PhobosRadioRollCall_NoStation>
+  <PhobosRadioRollCall_NoWatch>No roll call at {COLONY}: nobody was on watch at the radio.</PhobosRadioRollCall_NoWatch>
+  <PhobosRadioRollCall_Heard>Roll call, by {OPERATOR}: {REPORT}</PhobosRadioRollCall_Heard>
+  <PhobosRadioRollCall_Report>{CARAVAN}, {PLACE}, {TILES} tiles {BEARING} of home: {FARES}.</PhobosRadioRollCall_Report>
+  <PhobosRadioRollCall_AllWell>all well</PhobosRadioRollCall_AllWell>
+  <PhobosRadioRollCall_Hurt>{COUNT} hurt</PhobosRadioRollCall_Hurt>
+  <PhobosRadioRollCall_NotHeard>Roll call: nothing heard from {CARAVAN}.</PhobosRadioRollCall_NotHeard>
+  <PhobosRadioRollCall_AllyCheckedIn>Roll call: {REPLY}</PhobosRadioRollCall_AllyCheckedIn>
+  <PhobosRadioRollCall_MissedCheckIn>{FACTION} called to check in, and nobody answered ({GOODWILL} goodwill lost).</PhobosRadioRollCall_MissedCheckIn>
+  <PhobosRadioRollCall_AlertLabel>Not heard from</PhobosRadioRollCall_AlertLabel>
+  <PhobosRadioRollCall_AlertText>These people did not answer the last roll call on the radio:\n\n{LINES}\n\nThey may be out of reach, their radio may be lost, or something may have happened to them. A relay or a repeater on the way can bring them back in reach.</PhobosRadioRollCall_AlertText>
+  <PhobosRadioRollCall_AlertNever>{NAME}: never heard at a roll call.</PhobosRadioRollCall_AlertNever>
+  <PhobosRadioRollCall_AlertLast>{NAME}, last heard {AGO} ago: {REPORT}</PhobosRadioRollCall_AlertLast>
+
+  <!-- RN28 and RN29, calls ahead. -->
+  <PhobosRadioAhead_Stranger>A stranger</PhobosRadioAhead_Stranger>
+  <PhobosRadioAhead_Bulletin>A space weather bulletin on the HF bands</PhobosRadioAhead_Bulletin>
+
+  <!-- RN30, overheard raiders. -->
+  <PhobosRadioOverheard_Label>Raiders overheard</PhobosRadioOverheard_Label>
+  <PhobosRadioOverheard_Text>{LISTENER} overheard raiders of {FACTION} talking on the radio: {COUNT} of them, coming from the {BEARING}. They will reach {COLONY} in about {TIME}.</PhobosRadioOverheard_Text>
+  <PhobosRadioOverheard_Faint>{LISTENER} caught strange voices on the radio, broken up and faint, but clearly armed people on the move. Something is coming to {COLONY}, in about {TIME}.</PhobosRadioOverheard_Faint>
+
+</LanguageData>

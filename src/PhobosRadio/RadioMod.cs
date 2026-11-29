@@ -114,6 +114,24 @@ public class RadioSettings : ModSettings
     /// </summary>
     public bool sightingsTakeCover = true;
 
+    /// <summary>
+    /// Whether the colonist on watch calls the roll of the colony's caravans at 08:00 and 20:00, allies checking in at the same time (Radio
+    /// 0.82.0; docs/development/radio-life-on-the-air.md, RN3). Low risk (an ally's missed check-in costs 1 goodwill, seen coming), so on.
+    /// </summary>
+    public bool rollCall = true;
+
+    /// <summary>
+    /// Whether neighbours in reach warn of the weather and a solar flare, and strangers call before they arrive, holding the game's event a
+    /// few hours (Radio 0.82.0, RN28 and RN29). No risk: on, so a player who wants the game's own timing can turn it off.
+    /// </summary>
+    public bool forewarnings = true;
+
+    /// <summary>
+    /// Whether a colonist on watch can overhear an approaching raid's radios, holding the raid a while (Radio 0.82.0, RN30 with the least of
+    /// EW17). No risk for the player: on.
+    /// </summary>
+    public bool overhearRaiders = true;
+
     public override void ExposeData()
     {
         base.ExposeData();
@@ -141,6 +159,9 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref talkOnAir, "talkOnAir", true);
         Scribe_Values.Look(ref helpCallsSendHelp, "helpCallsSendHelp", true);
         Scribe_Values.Look(ref sightingsTakeCover, "sightingsTakeCover", true);
+        Scribe_Values.Look(ref rollCall, "rollCall", true);
+        Scribe_Values.Look(ref forewarnings, "forewarnings", true);
+        Scribe_Values.Look(ref overhearRaiders, "overhearRaiders", true);
     }
 }
 
@@ -201,6 +222,10 @@ public class RadioMod : SettingsBookMod
             defaults.helpCallsSendHelp);
         Tick("radio.sightingsTakeCover", "PhobosRadio_SettingSightingsTakeCover", () => Settings.sightingsTakeCover, x => Settings.sightingsTakeCover = x,
             defaults.sightingsTakeCover);
+        Tick("radio.rollCall", "PhobosRadio_SettingRollCall", () => Settings.rollCall, x => Settings.rollCall = x, defaults.rollCall);
+        Tick("radio.forewarnings", "PhobosRadio_SettingForewarnings", () => Settings.forewarnings, x => Settings.forewarnings = x, defaults.forewarnings);
+        Tick("radio.overhearRaiders", "PhobosRadio_SettingOverhearRaiders", () => Settings.overhearRaiders, x => Settings.overhearRaiders = x,
+            defaults.overhearRaiders);
     }
 
     void Tick(string id, string key, System.Func<bool> get, System.Action<bool> set, bool byDefault) =>
@@ -271,6 +296,9 @@ public class RadioMod : SettingsBookMod
             "PhobosRadio_SettingHelpCallsSendHelpDesc".Translate());
         list.Check("PhobosRadio_SettingSightingsTakeCover".Translate(), ref s.sightingsTakeCover, Defaults.sightingsTakeCover,
             "PhobosRadio_SettingSightingsTakeCoverDesc".Translate());
+        // Radio 0.82.0 (RN3): the network's roll call, on until turned off.
+        list.Section("PhobosRadio_SectionNetwork".Translate());
+        list.Check("PhobosRadio_SettingRollCall".Translate(), ref s.rollCall, Defaults.rollCall, "PhobosRadio_SettingRollCallDesc".Translate());
     }
 
     static void DrawStations(SettingsList list)
@@ -319,6 +347,11 @@ public class RadioMod : SettingsBookMod
             "PhobosRadio_SettingWordOfMouthRaidWarningsDesc".Translate());
         list.Check("PhobosRadio_SettingListenersAmbushTraders".Translate(), ref s.listenersAmbushTraders, Defaults.listenersAmbushTraders,
             "PhobosRadio_SettingListenersAmbushTradersDesc".Translate());
+        // Radio 0.82.0 (RN30, RN28, RN29): raiders overheard, and neighbours and strangers calling ahead, each on until turned off.
+        list.Check("PhobosRadio_SettingOverhearRaiders".Translate(), ref s.overhearRaiders, Defaults.overhearRaiders,
+            "PhobosRadio_SettingOverhearRaidersDesc".Translate());
+        list.Check("PhobosRadio_SettingForewarnings".Translate(), ref s.forewarnings, Defaults.forewarnings,
+            "PhobosRadio_SettingForewarningsDesc".Translate());
         // Radio 0.64.0: the comms console needs the radio's reach (S3), off until turned on.
         list.Check("PhobosRadio_SettingConsoleNeedsReach".Translate(), ref s.consoleNeedsReach, Defaults.consoleNeedsReach,
             "PhobosRadio_SettingConsoleNeedsReachDesc".Translate());

@@ -556,6 +556,25 @@ public class RadioRulesDef : Def
     /// <summary>The chance an abrasive colonist's chat on a clear link still ends in a slight.</summary>
     public float abrasiveSlightChance = 0.2f;
 
+    // The network (Radio 0.82.0 and 0.83.0; docs/development/radio-life-on-the-air.md, slice 5). Every figure authored, for the owner to revise.
+    /// <summary>The hours of a colony's own day the roll call is made (RN3: the row's 08:00 and 20:00).</summary>
+    public int rollCallMorningHour = 8;
+    public int rollCallEveningHour = 20;
+    /// <summary>The goodwill an ally loses when its check-in at the roll call goes unanswered, at most once a check-in wait.</summary>
+    public int checkInMissedGoodwill = 1;
+    /// <summary>The set people on the move carry, as one figure (EW17's least form): raiders' nets and other travellers on the road channel.</summary>
+    public ThingDef? fieldSet;
+    /// <summary>How far out, in tiles, an approaching raid's net is heard from, along the way it comes (RN30).</summary>
+    public float overheardRaidTiles = 3f;
+    /// <summary>How long an overheard raid is held, in game hours (RN30).</summary>
+    public float overheardRaidHours = 2f;
+    /// <summary>How far, in tiles, a convoy hears other travellers on the road channel (RN27, Radio 0.83.0).</summary>
+    public float roadChannelTiles = 3f;
+    /// <summary>A call for a load (RN18, Radio 0.83.0): how many loose stacks near the caller, within how many cells, how far from the loop's drop-off.</summary>
+    public int liftLooseStacks = 4;
+    public int liftNearCells = 8;
+    public int liftFarCells = 60;
+
     /// <summary>
     /// Heat pushed into the room per watt of waste per second. The vanilla heater turns 175 W into
     /// 21 heat per second, so 0.12 (read from Core's Buildings_Temperature.xml, 19 Oct 2026).
