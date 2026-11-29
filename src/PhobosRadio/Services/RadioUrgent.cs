@@ -49,6 +49,9 @@ public static class RadioUrgent
     private static readonly Dictionary<int, HashSet<string>> reported = new();
     private static readonly Dictionary<string, List<Pawn>> groups = new();
     private static readonly List<Pawn> reporters = new();
+    /// <summary>A copy of one map's free colonists for the loops that start jobs as they go (Radio 0.97.2): a job started there can change
+    /// the game's own list mid-walk. Reused, so they allocate nothing.</summary>
+    private static readonly List<Pawn> colonistsScratch = new();
 
     public static void Clear()
     {
@@ -78,8 +81,11 @@ public static class RadioUrgent
 
     private static void LookForHelp(Map map, RadioNet net, RadioRulesDef rules, int now)
     {
-        foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
+        colonistsScratch.Clear();
+        colonistsScratch.AddRange(map.mapPawns.FreeColonistsSpawned);
+        foreach (Pawn pawn in colonistsScratch)
         {
+            if (!pawn.Spawned) continue;
             HelpTrouble trouble = TroubleOf(pawn, rules, now);
             if (calling.TryGetValue(pawn, out var call))
             {
@@ -335,9 +341,11 @@ public static class RadioUrgent
     private static void TakeCover(Map map, RadioNet net, RadioRulesDef rules)
     {
         int sent = 0;
-        foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
+        colonistsScratch.Clear();
+        colonistsScratch.AddRange(map.mapPawns.FreeColonistsSpawned);
+        foreach (Pawn pawn in colonistsScratch)
         {
-            if (pawn.Drafted || pawn.Downed || !pawn.Awake() || pawn.InMentalState || !NonFighter(pawn)) continue;
+            if (!pawn.Spawned || pawn.Drafted || pawn.Downed || !pawn.Awake() || pawn.InMentalState || !NonFighter(pawn)) continue;
             if (pawn.CurJobDef == RadioUrgentDefOf.PhobosRadio_TakeCover || !RadioAdvice.Interruptible(pawn)) continue;
             if (!(net.IsBusy(pawn) || RadioAdvice.InTouch(pawn))) continue;
             if (pawn.GetRoom() is { PsychologicallyOutdoors: false }) continue;

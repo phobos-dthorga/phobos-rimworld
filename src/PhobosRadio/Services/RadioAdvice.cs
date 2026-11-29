@@ -155,6 +155,9 @@ public static class RadioAdvice
     private static readonly Dictionary<JobDef, List<RadioAdviceDef>> byJob = new();
     private static readonly Dictionary<string, List<RadioAdviceDef>> byAct = new();
     private static readonly Dictionary<Pawn, AdviceCall> calls = new();
+    /// <summary>A copy of one map's free colonists for <see cref="Look"/> to walk (Radio 0.97.2): ending or starting a job there can change
+    /// the game's own list mid-walk. Reused, so the look allocates nothing.</summary>
+    private static readonly List<Pawn> colonistsScratch = new();
     private static readonly Dictionary<Pawn, AdviceCall> byAdviser = new();
     private static readonly Dictionary<Pawn, int> nextTry = new();
     private static readonly Dictionary<(Pawn, RadioAdviceDef), (int tick, AdviceOffer? offer)> offers = new();
@@ -486,8 +489,11 @@ public static class RadioAdvice
             // Radio 0.25.0: a map with no station is looked at too when a cross-band vehicle there gives its people a way home; and (Radio
             // 0.81.0, RN49) when a visiting healer has been asked to stay by.
             if (RadioNet.For(map).Stations.Count == 0 && !RemoteReach.Serves(map) && RadioHealers.On(map) == null) continue;
-            foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
+            colonistsScratch.Clear();
+            colonistsScratch.AddRange(map.mapPawns.FreeColonistsSpawned);
+            foreach (Pawn pawn in colonistsScratch)
             {
+                if (!pawn.Spawned) continue;
                 // After a load: an adviser still on a call nothing keeps steps away from the radio; the call is opened again below.
                 if (pawn.jobs?.curDriver is JobDriver_AdviseByRadio { Booked: false } driver && !byAdviser.ContainsKey(pawn))
                 {

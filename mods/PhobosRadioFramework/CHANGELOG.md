@@ -23,6 +23,17 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.97.2] - 2026-11-30 - Draft
+
+Advice and urgent calls no longer trip over the colonist list
+
+### Fixed
+
+- **Advice by radio no longer stops with "Collection was modified"**: its regular look walked the game's own list of free colonists
+  while ending and starting their jobs, and a job change could alter that list mid-walk (16 errors in a few minutes in the owner's
+  game, and the look was cut short each time). It now walks a copy, as do the call for help and "take cover" after a sighting,
+  which start jobs the same way. Not yet tested in game.
+
 ## [0.97.1] - 2026-11-30 - Draft
 
 A home in orbit no longer floods the log
