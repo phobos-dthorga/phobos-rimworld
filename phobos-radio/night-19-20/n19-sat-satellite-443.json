@@ -1,0 +1,33 @@
+{
+  "file": "n19-sat-satellite-443.png",
+  "sha256": "0ac044c9db5a73b41f2c4454d4e6e308e6291f9a45bdd813af3c6e837627540d",
+  "date": "2026-11-30T08:44:30",
+  "generator": "ComfyUI 0.41.0, local, FLUX.2 Klein 4B base fp8 (Black Forest Labs, Apache 2.0)",
+  "engine": "klein-base",
+  "model": "flux-2-klein-base-4b-fp8.safetensors",
+  "model_sha256": "44bab3a86fe98b85d21dd2a4729ebdc3ae51fb8a39f76e457e18c724219e6840",
+  "prompt": "phobosvanilla, A small boxy gold-foil satellite body with two long blue solar panel wings and a small white dish antenna on top. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One object, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "negative_prompt": "",
+  "seed": 443,
+  "steps": 50,
+  "cfg": 4.0,
+  "sampler": "euler/flux2",
+  "request_file": "assets/phobos-radio/requests/night-19-extra-seeds.json",
+  "size": [
+    1024,
+    1024
+  ],
+  "seconds": 144.2,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/WorldCover.png",
+      "sha256": "abba18d4c81081a73490ba2efbe525a05cfd39db0d685b8809ce89d71b23272e"
+    },
+    {
+      "image": "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/DualBandRadio.png",
+      "sha256": "3e78d94da571e21b09380385d81f86abde2ebe9778ee06ba5fc68ca43435777a"
+    }
+  ],
+  "lora": "phobos-private-vanilla.safetensors",
+  "lora_strength": 1.0
+}

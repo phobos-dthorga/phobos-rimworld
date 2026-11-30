@@ -1,0 +1,33 @@
+{
+  "file": "busbar-exhaust-turbo-generator-11.png",
+  "sha256": "045f8ab18aa41610dae119bfeba60e5fb8a95342dcbeb18d48756acca55669b9",
+  "date": "2026-11-30T09:03:39",
+  "generator": "ComfyUI 0.41.0, local, FLUX.2 Klein 4B base fp8 (Black Forest Labs, Apache 2.0)",
+  "engine": "klein-base",
+  "model": "flux-2-klein-base-4b-fp8.safetensors",
+  "model_sha256": "44bab3a86fe98b85d21dd2a4729ebdc3ae51fb8a39f76e457e18c724219e6840",
+  "prompt": "phobosvanilla, A short grey exhaust pipe with a small round turbine housing in its middle, a compact silver generator bolted to the turbine's side with a thick cable coming out of it, a faint wisp of grey exhaust leaving the pipe's end. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One object, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "negative_prompt": "",
+  "seed": 11,
+  "steps": 50,
+  "cfg": 4.0,
+  "sampler": "euler/flux2",
+  "request_file": "assets/phobos-vehicles/requests/night-19-extra-seeds.json",
+  "size": [
+    1024,
+    1024
+  ],
+  "seconds": 154.9,
+  "references": [
+    {
+      "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings/Turbocharger.png",
+      "sha256": "916cd1de2e3f26a2d047d234f81f0fff9dd3be18fc0d18740360113113dd555a"
+    },
+    {
+      "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/GeneratorSet/Upgrades/HeatExchanger.png",
+      "sha256": "d704e4054487e14af4ee47ee7616132a11cf1bee84dd0cca1ec7c415eeb3b7de"
+    }
+  ],
+  "lora": "phobos-private-vanilla.safetensors",
+  "lora_strength": 1.0
+}
