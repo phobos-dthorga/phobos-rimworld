@@ -772,6 +772,7 @@ public class GameComponent_RadioAdvice : GameComponent
         RadioCampfire.Clear();
         RadarLastTrack.Clear();
         RadarTurkey.Clear();
+        RadioWeatherNet.Clear();
     }
 
     public override void ExposeData()
@@ -823,6 +824,8 @@ public class GameComponent_RadioAdvice : GameComponent
             RadioCampfire.Hourly();
             // Radio 0.128.0 (RR10): a green radar operator's turkey.
             RadarTurkey.Hourly();
+            // Radio 0.129.0 (RR8): weather that has begun, put on the net.
+            RadioWeatherNet.Hourly();
             // Radio 0.66.0: a friendly group on a home map brings the QSL cards awaited by the bureau.
             RadioQsl.Bureau();
             // Radio 0.70.0: rare stations on the air, and listener cards.

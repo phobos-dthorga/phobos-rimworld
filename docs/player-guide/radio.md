@@ -388,6 +388,13 @@ take cover on a sighting**, both on, and the matching standing orders on a stati
   the call down and passes it on: a call for help one moment later, a sighting at once. Over a faint link it may come through garbled:
   who called, but not what about (nobody is sent by themselves then; the message points at them) or not which side. Only urgent calls
   are passed on this way, and only by one person. A repeater or a vehicle with cross-band does it better.
+- **Net control in a fight** (from 0.129.0): while hostiles are on the map, a colonist with **Radio watch** sits at a station's desk
+  even if others are listening on hand-helds. With net control there, a group already reported is called again when it moves to another
+  side, and a call passed on by a colonist goes through at once.
+- **Spotters when the radar is blind** (from 0.129.0): with no working radar on the map, a colonist **drafted and standing still
+  outdoors** with a hand-held in touch sees threats twice as far (about 80 cells) for a sighting.
+- **Weather on the net** (from 0.129.0; rides on **Neighbours and strangers call ahead**): when a flashstorm, toxic fallout, volcanic
+  winter or noxious haze begins, whoever is listening calls it on the net, and everyone in touch who is outdoors and free goes in.
 - **Urgent calls go first**: on a station whose channels are all taken, a call for help or a sighting takes one from colonists
   chatting. If every channel holds something it cannot cut off (orders to vehicles, the guard net), it waits, and the Log says so.
 - **A radio for the sick** (from 0.127.0): a colonist resting in bed for their health with no hand-held of their own is brought one from

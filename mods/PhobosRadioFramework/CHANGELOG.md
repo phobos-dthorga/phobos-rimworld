@@ -30,6 +30,24 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.129.0] - 2026-12-01 - Draft
+
+Net control, spotters and weather on the net
+
+### Added
+
+- **Net control in a fight** (the owner's go of 1 Dec 2026; everyday radio RE12): while hostiles are on the map a colonist with
+  Radio watch keeps a station's desk; reported raiders who move to another side are called again, and a relayed call goes through
+  at once. Rides on Colonists take cover on a sighting. Not yet tested in game.
+- **Spotters when the radar is blind** (RR9): with no working radar, a drafted colonist standing still outdoors with a hand-held
+  sees threats twice as far. Not yet tested in game.
+- **Weather on the net** (RR8): a flashstorm, toxic fallout, volcanic winter or noxious haze beginning is called on the net, and
+  those in touch outdoors go in. Rides on Neighbours and strangers call ahead. Not yet tested in game.
+
+### Save compatibility
+
+- Safe to add to a save; nothing new is saved.
+
 ## [0.128.0] - 2026-12-01 - Draft
 
 The radar in everyday life

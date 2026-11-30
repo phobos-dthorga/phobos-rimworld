@@ -236,6 +236,16 @@
     <scopeTrainingFactor>2</scopeTrainingFactor>
     <turkeySkill>5</turkeySkill>
     <turkeyChancePerHour>0.15</turkeyChancePerHour>
+    <!-- Net control, spotters and weather on the net (Radio 0.129.0; RE12, RR8, RR9). Agent defaults, authored: a moved group is called
+         again after a tenth of an hour; spotters see twice as far with the radar blind; these conditions send those outdoors in. -->
+    <netControlUpdateTicks>250</netControlUpdateTicks>
+    <spotterRangeFactor>2</spotterRangeFactor>
+    <weatherNetConditions>
+      <li>Flashstorm</li>
+      <li>ToxicFallout</li>
+      <li>VolcanicWinter</li>
+      <li MayRequire="Ludeon.RimWorld.Biotech">NoxiousHaze</li>
+    </weatherNetConditions>
 
     <!-- The vanilla heater turns 175 W into 21 heat per second (Core, Buildings_Temperature.xml). -->
     <heatPerWattSecond>0.12</heatPerWattSecond>

@@ -507,6 +507,8 @@
     "928": ["radio.scope-training"],
     "929": ["radio.turkey"],
     "930": [{"key": "radio.strange-signal", "variant": "ghosttrack"}],
+    "932": ["radio.net-control"],
+    "933": ["radio.weather-net"],
     "912": {"parts": {"announced": ["radio.expedition-announced"], "worked through the pile-up": ["radio.expedition-worked"]}},
     "897": {"parts": {"the chain is chosen": ["radio.beacon-chain"],
       "beacons heard with their steps": [{"key": "radio.beacon-steps", "expect": {"weakestWatts": "0.1..100"}}],

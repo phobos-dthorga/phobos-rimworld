@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.128.0, built 1 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.129.0, built 1 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -120,6 +120,8 @@ figures are here.
   faster from those with callsigns; abrasive colonists hog the channel.
 - **Watch that runs itself, and the radar on the net (0.126.0)**: everyone keeps radio and radar watch at low priority; the radar alarm
   wakes a watcher; held raids are called on the net, and their landing sends non-fighters to cover.
+- **Net control, spotters and weather on the net (0.129.0)**: a desk is kept in a fight and moving raiders are called again; drafted
+  spotters see further when the radar is blind; storms and fallout are called on the net and people come in.
 - **The radar in everyday life (0.128.0)**: the last track of something falling; watching the sky for fun; training on the scope;
   a green operator's turkey; the radar's own noise; with Anomaly, a track that should not be there.
 - **Calling other factions on the radio (0.53.0)**: right-click a radio station with a colonist selected to call a faction your radio

@@ -60,6 +60,8 @@ public static class RadioUrgent
     private static readonly List<Pawn> outOfTouch = new();
     /// <summary>Radio 0.120.0 (RN19): for a group seen only by someone out of touch with nobody to relay, when to look for a relay again.</summary>
     private static readonly Dictionary<string, int> relayRetry = new();
+    /// <summary>Radio 0.129.0 (RE12): the side each reported group was last called on, and when, by map and group.</summary>
+    private static readonly Dictionary<(int Map, string Group), (string Side, int Tick)> lastSide = new();
     /// <summary>A copy of one map's free colonists for the loops that start jobs as they go (Radio 0.97.2): a job started there can change
     /// the game's own list mid-walk. Reused, so they allocate nothing.</summary>
     private static readonly List<Pawn> colonistsScratch = new();
@@ -73,6 +75,7 @@ public static class RadioUrgent
         reporters.Clear();
         outOfTouch.Clear();
         relayRetry.Clear();
+        lastSide.Clear();
     }
 
     /// <summary>The urgent look, from the game component at the rules' interval.</summary>
@@ -161,7 +164,8 @@ public static class RadioUrgent
             // Radio 0.120.0 (RN19): set to set to the relay, on no station's channel; the relay takes it down and passes it on a look later.
             call.Relay = relay;
             call.Garbled = way.Faint && Rand.Chance(rules.personRelayMishearChance);
-            call.PassOnAt = now + rules.personRelayDelayTicks;
+            // Radio 0.129.0 (RE12): with net control at a desk, passed on at once.
+            call.PassOnAt = now + (NetControl(map) != null && Hostiles(map) ? 0 : rules.personRelayDelayTicks);
             RadioAir.Begin(new Over(pawn, relay, null, OverKind.Help, now, call.PassOnAt + rules.urgentOverTicks, way.Faint, System.Array.Empty<Thing>()));
             MapRelays.Pause(relay, rules.personRelayPauseTicks);
             RadioLog.Add(RadioLogKind.Urgent, "PhobosRadioRelay_HelpTakenDown".Translate(RadioOperators.Name(pawn).Named("CALLER"),
@@ -321,6 +325,9 @@ public static class RadioUrgent
             members.Add(pawn);
         }
         done.RemoveWhere(key => !groups.ContainsKey(key));
+        lastSide.RemoveAll(pair => pair.Key.Map == map.uniqueID && !groups.ContainsKey(pair.Key.Group));
+        // Radio 0.129.0 (RE12): with net control at a desk, a group already reported is called again when it moves to another side.
+        if (NetControl(map) is { } control) Update(control, map, rules, now);
         bool looked = false;
         relayRetry.RemoveAll(pair => !groups.ContainsKey(pair.Key));
         foreach (var group in groups)
@@ -380,17 +387,74 @@ public static class RadioUrgent
     private static Pawn? FirstToSee(List<Pawn> members, Map map, RadioRulesDef rules, List<Pawn> seers)
     {
         int range = rules.sightCells * rules.sightCells;
+        // Radio 0.129.0 (RR9): with no working radar, a spotter (drafted, still, outdoors) sees further.
+        bool blind = map.GetComponent<MapComponent_PhobosRadar>() is not { WorkingRadarCount: > 0 };
+        int spotterRange = (int)(range * rules.spotterRangeFactor * rules.spotterRangeFactor);
         int looked = 0;
         foreach (Pawn member in members)
         {
             if (++looked > rules.sightMembersLooked) break;
             foreach (Pawn reporter in seers)
             {
-                if ((reporter.Position - member.Position).LengthHorizontalSquared > range) continue;
+                int reach = blind && Spotter(reporter) ? spotterRange : range;
+                if ((reporter.Position - member.Position).LengthHorizontalSquared > reach) continue;
                 if (GenSight.LineOfSight(reporter.Position, member.Position, map, skipFirstCell: true)) return reporter;
             }
         }
         return null;
+    }
+
+    /// <summary>Radio 0.129.0 (RR9): a spotter, drafted and standing still outdoors.</summary>
+    private static bool Spotter(Pawn pawn) => pawn.Drafted && pawn.pather?.MovingNow != true && pawn.GetRoom() is { PsychologicallyOutdoors: true };
+
+    /// <summary>Radio 0.129.0 (RE12): the colonist at a station's desk while hostiles are on the map, or null.</summary>
+    public static Pawn? NetControl(Map map)
+    {
+        RadioWatchState state = RadioWatch.Of(map);
+        return state.AtDesks.Count > 0 ? state.AtDesks[0] : null;
+    }
+
+    /// <summary>Whether hostiles that threaten the colony are on the map now (net control's reason to sit).</summary>
+    public static bool Hostiles(Map map)
+    {
+        foreach (IAttackTarget target in map.attackTargetsCache.TargetsHostileToColony)
+            if (target.Thing is Pawn { Spawned: true, Downed: false } && GenHostility.IsActiveThreatToPlayer(target)) return true;
+        return false;
+    }
+
+    /// <summary>RE12: each reported group whose side has changed is called again by net control, at most once a rules' wait each.</summary>
+    private static void Update(Pawn control, Map map, RadioRulesDef rules, int now)
+    {
+        foreach (var group in groups)
+        {
+            if (!reported[map.uniqueID].Contains(group.Key)) continue;
+            string side = SideOf(group.Value, map);
+            var key = (map.uniqueID, group.Key);
+            if (!lastSide.TryGetValue(key, out var last))
+            {
+                lastSide[key] = (side, now);
+                continue;
+            }
+            if (last.Side == side || now - last.Tick < rules.netControlUpdateTicks) continue;
+            lastSide[key] = (side, now);
+            Pawn first = group.Value[0];
+            string who = first.Faction?.Name ?? GenLabel.BestKindLabel(first, plural: group.Value.Count > 1, pluralCount: group.Value.Count);
+            string text = "PhobosRadioUrgent_NetControlUpdate".Translate(RadioOperators.Name(control).Named("CONTROL"), who.Named("WHO"), side.Named("SIDE")).Resolve();
+            Messages.Message(text, new LookTargets(first), MessageTypeDefOf.ThreatSmall, historical: false);
+            RadioLog.Add(RadioLogKind.Urgent, text);
+            if (Seen.Wants("radio.net-control", control)) Seen.Note("radio.net-control", control, who + ", " + side);
+        }
+    }
+
+    private static string SideOf(List<Pawn> members, Map map)
+    {
+        float x = 0f, z = 0f;
+        foreach (Pawn member in members)
+        {
+            x += member.Position.x;
+            z += member.Position.z;
+        }
+        return RadarWarning.CompassOf((float)SightingRule.Bearing(x / members.Count - map.Center.x, z / members.Count - map.Center.z));
     }
 
     private static void Report(Pawn reporter, List<Pawn> members, Map map, RadioNet net, RadioRulesDef rules, int now, MapWayHome way)
@@ -411,6 +475,7 @@ public static class RadioUrgent
         }
         IntVec3 middle = map.Center;
         string side = RadarWarning.CompassOf((float)SightingRule.Bearing(x / count - middle.x, z / count - middle.z));
+        lastSide[(map.uniqueID, GroupKey(first))] = (side, now);
         string text;
         if (way.Via is { } relay)
         {
@@ -461,6 +526,27 @@ public static class RadioUrgent
         if (sent == 0) return;
         RadioLog.Add(RadioLogKind.Urgent, "PhobosRadioUrgent_TookCover".Translate(sent.Named("COUNT")).Resolve());
         if (Seen.Wants("radio.take-cover", null)) Seen.Note("radio.take-cover", null, sent + " colonists", null, new[] { new KeyValuePair<string, double>("count", sent) });
+    }
+
+    /// <summary>
+    /// Radio 0.129.0 (RR8): everyone in touch who is outdoors, not drafted and free to be interrupted goes in (the take-cover job), as for
+    /// weather. How many went.
+    /// </summary>
+    internal static int GoIndoors(Map map, RadioNet net, RadioRulesDef rules)
+    {
+        int sent = 0;
+        colonistsScratch.Clear();
+        colonistsScratch.AddRange(map.mapPawns.FreeColonistsSpawned);
+        foreach (Pawn pawn in colonistsScratch)
+        {
+            if (!pawn.Spawned || pawn.Drafted || pawn.Downed || !pawn.Awake() || pawn.InMentalState) continue;
+            if (pawn.CurJobDef == RadioUrgentDefOf.PhobosRadio_TakeCover || !RadioAdvice.Interruptible(pawn)) continue;
+            if (!(net.IsBusy(pawn) || RadioAdvice.InTouch(pawn)) || pawn.GetRoom() is { PsychologicallyOutdoors: false }) continue;
+            if (Shelter(pawn, map, rules.coverRegions) is not { } cell) continue;
+            pawn.jobs.StartJob(JobMaker.MakeJob(RadioUrgentDefOf.PhobosRadio_TakeCover, cell), JobCondition.InterruptForced, null, resumeCurJobAfterwards: false);
+            sent++;
+        }
+        return sent;
     }
 
     /// <summary>Who does not fight [A]: one who cannot do violence, or carries no weapon.</summary>

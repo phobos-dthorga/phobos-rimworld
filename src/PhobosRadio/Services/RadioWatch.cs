@@ -146,6 +146,9 @@ public static class RadioWatch
     public static bool WantsWatcher(Map map, Pawn pawn)
     {
         RadioWatchState state = Of(map);
+        // Radio 0.129.0 (RE12): in a fight, net control: a desk is wanted even with hand-helds listening, while nobody sits at one.
+        if (state.HasStation && state.AtDesks.Count == 0 && RadioMod.Settings.sightingsTakeCover && RadioUrgent.Hostiles(map))
+            return state.Watchers.All(watcher => watcher == pawn);
         if (!state.HasStation || state.ListeningBesides(pawn) || state.OnHandhelds.Contains(pawn)) return false;
         // Radio 0.126.0 (RE7): at night, a night owl with the work takes the watch over others.
         if (WatchRoster.LeaveToNightOwl(pawn, WatchWork)) return false;

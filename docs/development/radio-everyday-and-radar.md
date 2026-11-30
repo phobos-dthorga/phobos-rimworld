@@ -111,6 +111,16 @@ every row states its cost before it is built; nothing runs every tick for a whol
 - **RR11**: a `RadioStrangeSignalDef` kind, GhostTrack, offered only where a radar watches; nothing arrives, as the record chose.
 - **RR12**: the noise layers' function rule for our radar comp, first in the list: clicks, "a radar's pulses". Test rows 926 to 931.
 
+### Radio Framework 0.129.0: RE12, RR8, RR9
+
+- **RE12** (`RadioUrgent`, `RadioWatch.WantsWatcher`): "in a fight" is any active threat to the colony on the map; net control is the
+  first colonist at a desk; a moved group is called again at most every 250 ticks [A]. Rides on Colonists take cover on a sighting.
+- **RR8** (`RadioWeatherNet`): the conditions are a list in the rules Def (flashstorm, toxic fallout, volcanic winter, Biotech's
+  noxious haze); a condition already running at the first look after a load is not called. Going in uses the take-cover job, for anyone
+  in touch, outdoors and free (not only those who do not fight).
+- **RR9** (`RadioUrgent.FirstToSee`): a spotter is drafted, standing still and outdoors; "the radar is blind" is no working radar on the
+  map (a jammed one still counts as working). Test rows 932 to 934.
+
 ## Who chose what
 
 - **Owner [O]:** the scope and its words; build the three groups overnight, record recreation; questions to the Decisions page; GPU

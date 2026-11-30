@@ -686,6 +686,14 @@ public class RadioRulesDef : Def
     public int turkeySkill = 5;
     public float turkeyChancePerHour = 0.15f;
 
+    // Net control, spotters and weather on the net (Radio 0.129.0; RE12, RR8, RR9). Authored, for the owner to revise.
+    /// <summary>How long net control waits before calling a group that moved again, in ticks (a tenth of an hour).</summary>
+    public int netControlUpdateTicks = 250;
+    /// <summary>How much further a spotter sees with the radar blind.</summary>
+    public float spotterRangeFactor = 2f;
+    /// <summary>The conditions put on the net as they begin, sending those in touch outdoors indoors.</summary>
+    public List<GameConditionDef>? weatherNetConditions;
+
     /// <summary>
     /// Heat pushed into the room per watt of waste per second. The vanilla heater turns 175 W into
     /// 21 heat per second, so 0.12 (read from Core's Buildings_Temperature.xml, 19 Oct 2026).

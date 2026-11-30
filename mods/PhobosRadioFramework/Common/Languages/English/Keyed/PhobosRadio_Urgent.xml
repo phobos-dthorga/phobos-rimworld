@@ -41,6 +41,11 @@
   <PhobosRadioRelay_Sighting>{RELAY} on the radio, passing on {REPORTER}'s sighting: {WHAT}, on the {SIDE} side.</PhobosRadioRelay_Sighting>
   <PhobosRadioRelay_SightingGarbled>{RELAY} on the radio, passing on {REPORTER}'s sighting: {WHAT}. Which side was lost in the static.</PhobosRadioRelay_SightingGarbled>
 
+  <!-- Net control and weather on the net (Radio 0.129.0, RE12, RR8). Agent-authored, for the owner's review. -->
+  <PhobosRadioUrgent_NetControlUpdate>{CONTROL}, net control: {WHO} now on the {SIDE} side.</PhobosRadioUrgent_NetControlUpdate>
+  <PhobosRadioWeather_Call>{CALLER} on the net: {CONDITION}. Everyone outside, get in.</PhobosRadioWeather_Call>
+  <PhobosRadioWeather_WentIn>On the call, {COUNT} came in out of it.</PhobosRadioWeather_WentIn>
+
   <!-- The air -->
   <PhobosRadioUrgent_OnAir>{FIRST}, urgent</PhobosRadioUrgent_OnAir>
   <PhobosRadioTalk_NameWithCall>{NAME} ({CALLSIGN})</PhobosRadioTalk_NameWithCall>
