@@ -23,6 +23,21 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.113.1] - 2026-11-30 - Draft
+
+The QSL wall turns
+
+### Fixed
+
+- **The QSL wall can be turned** (the owner's report of 30 Nov 2026: it could not be rotated). It turns as other buildings do: facing
+  east or west the cork board lies on its side, its top to the wall, with its cards turned with it; facing south it is drawn upright,
+  as facing north, so the cards are never upside down (agent's choice). Walls already built keep their place. Not yet tested in game:
+  row 899.
+
+### Save compatibility
+
+- Safe to update.
+
 ## [0.113.0] - 2026-11-30 - Draft
 
 Whips per band

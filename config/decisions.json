@@ -26,6 +26,27 @@
    "why": "The owner's answer says SSB on VHF is real but less common; an upgrade, not standard kit, matches that.",
    "from": "docs/development/radio-hf-upgrades.md",
    "asked": "2026-11-30"
+  },
+  {
+   "id": "qsl-wall-south-facing",
+   "question": "A QSL wall turned to face south: draw it upright like north, or upside down as the game turns a picture?",
+   "context": "The QSL wall could not be rotated (the owner's report of 30 Nov 2026); Radio 0.113.1 lets it turn. East and west lay the board on its side, its top to the wall.",
+   "options": [
+    {
+     "id": "south-upright",
+     "label": "Upright, like north",
+     "detail": "The cards always read the right way up; the placing ghost shows it upside down, the built wall upright."
+    },
+    {
+     "id": "south-turned",
+     "label": "Turned all the way, top to the wall",
+     "detail": "Matches the placing ghost and the game's way with single pictures; the board and its cards are upside down on a south-facing wall."
+    }
+   ],
+   "lean": "south-upright",
+   "why": "The wall is there to show the cards; upside-down cards read as a fault.",
+   "from": "mods/PhobosRadioFramework/CHANGELOG.md",
+   "asked": "2026-11-30"
   }
  ]
 }

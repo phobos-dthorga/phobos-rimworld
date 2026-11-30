@@ -22,9 +22,18 @@ public class Building_QslWall : Building_Bookcase
     };
     static readonly Vector2 CardShare = new(0.21f, 0.25f);
 
+    /// <summary>
+    /// The way the board is drawn for the wall's rotation (Radio 0.113.1, the owner's report of 30 Nov 2026 that it would not turn): east
+    /// and west turn the board a quarter, its top to the wall; south draws it as north, upright, so the cards are never upside down (agent's
+    /// choice, in config/decisions.json).
+    /// </summary>
+    static Rot4 BoardRotation(Rot4 rot) => rot == Rot4.South ? Rot4.North : rot;
+
     protected override void DrawAt(Vector3 drawLoc, bool flip = false)
     {
-        Graphic.Draw(drawLoc, Rot4.North, this);
+        Rot4 rot = BoardRotation(Rotation);
+        Graphic.Draw(drawLoc, rot, this);
+        Quaternion turn = Graphic.QuatFromRot(rot);
         Vector2 size = def.graphicData.drawSize;
         float alt = drawLoc.y + 0.01f;
         int slot = 0;
@@ -33,9 +42,10 @@ public class Building_QslWall : Building_Bookcase
             if (slot >= Slots.Length) break;
             if (book is not QslCardBook { Card: { } card }) continue;
             Vector2 at = Slots[slot++];
-            var pos = new Vector3(drawLoc.x + (at.x - 0.5f) * size.x, alt, drawLoc.z + (at.y - 0.5f) * size.y);
+            Vector3 offset = turn * new Vector3((at.x - 0.5f) * size.x, 0f, (at.y - 0.5f) * size.y);
+            var pos = new Vector3(drawLoc.x + offset.x, alt, drawLoc.z + offset.z);
             Material mat = MaterialPool.MatFrom(new MaterialRequest(QslCardArt.Front(card), ShaderDatabase.Cutout));
-            Matrix4x4 matrix = Matrix4x4.TRS(pos, Quaternion.identity, new Vector3(CardShare.x * size.x, 1f, CardShare.y * size.y));
+            Matrix4x4 matrix = Matrix4x4.TRS(pos, turn, new Vector3(CardShare.x * size.x, 1f, CardShare.y * size.y));
             Graphics.DrawMesh(MeshPool.plane10, matrix, mat, 0);
         }
         if (slot > 0 && Seen.Wants("radio.qsl-wall", this)) Seen.Note("radio.qsl-wall", this, slot + " cards shown");

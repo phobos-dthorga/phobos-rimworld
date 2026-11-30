@@ -97,7 +97,6 @@
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2,1.33)</drawSize>
     </graphicData>
-    <rotatable>false</rotatable>
     <size>(2,1)</size>
     <costList>
       <WoodLog>30</WoodLog>
