@@ -1,0 +1,44 @@
+{
+  "file": "p30-dash-chipdetector-1.png",
+  "sha256": "48c4664aa08d7682977becf3faada04a108a4e6ae3b99c6d594b9a4f24d86fca",
+  "date": "2026-11-30T13:38:23",
+  "prompt": "DASHBOARD WARNING LAMP SYMBOL. Create an ORIGINAL symbol for a vehicle dashboard warning lamp, in the plain flat style of the standard symbols on a car's instrument panel: ONE solid flat black silhouette on a plain pure white background, no shading, no gradients, no outline of another colour, no 3D.\n\nThe symbol: a single large oil drop shape; a short bar magnet entering the drop from below, its tip inside the drop shown as a white cut-out; three tiny sharp angular metal flakes clinging to the magnet's tip, also white cut-outs inside the black drop. Bold, simple, readable when shrunk to 24 pixels.\n\nCentred, filling about three quarters of the square canvas. No text, letters, numbers, logos or brand marks.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/paid-icons-30nov.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/generations",
+  "usage": {
+    "input_tokens": 162,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 162
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 1918
+  },
+  "cost_usd": 0.0535,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 25.5
+}
