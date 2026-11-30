@@ -10,7 +10,7 @@ operator decides" (RN4 with RN4b, RN5), is built in Radio Framework 0.73.0
 kit, is built in Radio Framework 0.77.0 (row 821); RN24, RN11, RN12, RN13 and RN14 in 0.80.0 (rows 822 to 826), with the first forms of
 [word of mouth](#group-g-word-of-mouth-where-there-is-no-radio) (RN44, RN45; the owner's direction, row 832); the rest of word of mouth (RN45's held warning, RN46 to RN49) in Radio Framework 0.81.0 ([designed and built](#word-of-mouth-the-rest-of-group-g-radio-framework-0810-29-nov-2026), rows 835 to 839). Slice 5, "the network", is [designed](#slice-5-the-network-radio-framework-0820-and-0830-dthorga-framework-03870-29-nov-2026): RN3, RN28, RN29 and RN30 (with the least of EW17) are built in Radio Framework 0.82.0 (rows 840 to 842), RN18 and RN27 in Radio Framework 0.83.0 with D'thorga Framework 0.387.0 (rows 843 and 844). [Slice 6](#slice-6-the-owners-five-1-dec-2026),
 the owner's five of 1 Dec 2026: RN19, a person as a relay, is built in Radio Framework 0.120.0 (row 914), RN25, the regional net, in 0.121.0 (row 915),
-RN26, the trade net, in 0.122.0 (row 916), RN31, guests and prisoners, in 0.123.0 (row 917); RN43 is designed. None tested in game. Every other
+RN26, the trade net, in 0.122.0 (row 916), RN31, guests and prisoners, in 0.123.0 (row 917), and RN43, the signal that should not be there, in 0.124.0 (row 918). None tested in game. Every other
 row is a proposal with the agent's lean. The owner chose by card which groups go deepest and first, and answered the record's four
 questions the same day (below).
 
@@ -945,7 +945,7 @@ the Decisions page (`relay-classes-between-tiles`).
   call home now" and "Prisoner calls their people now (selected)" (the second ignores the setting). Seen in play: `radio.guest-call`,
   `radio.prisoner-call` with the hours until they come. Test row 917.
 
-### RN43, the signal that should not be there (designed)
+### RN43, the signal that should not be there (Radio Framework 0.124.0)
 
 - **When**: Anomaly active and its content on. Once a night at 02:00 [A] on each home map where someone is listening at a desk or on
   a hand-held (nobody is woken for it), a chance of 3% [A] for each step of the monolith's level, plus one (3% with no monolith yet).
@@ -955,6 +955,13 @@ the Decisions page (`relay-classes-between-tiles`).
 - **Lets** the radio carry Anomaly's dread; **stops** nothing; **changes** who sits the night watch. **Who notices**: the listener and
   the Log. **Risk**: low (mood only), but the owner's record set it **off** by default: the setting **Strange signals at night**.
 - **Cost**: one roll a night a home map, reading the listening look already kept; on a hit, a walk over the silent keys.
+- **As built**: `Services/RadioStrangeSignals.cs`; the kinds are `RadioStrangeSignalDef`s in `Defs/Radio/StrangeSignals.xml` (weight,
+  the monolith level each needs, words, memory, letter or message), so writers can add more. **The numbers station needs no monolith**; a
+  voice on a dead band and a call from the dead need level 1 [A], so a colony with Anomaly in ambient horror, where the monolith never
+  wakes, hears only numbers. A dead band is one the HF forecast opens to no distance on any bearing tonight; a call from the dead picks
+  the silent key the listener thought most of. Memories [A]: -3 for a day, -8 for three days for the dead, which comes as a letter. Dev
+  action "Strange signal now" (ignores the setting and the roll, not Anomaly). Seen in play: `radio.strange-signal`, cases numbers,
+  deadband and thedead. Test row 918.
 
 ## Questions for the owner
 

@@ -807,6 +807,8 @@ public class GameComponent_RadioAdvice : GameComponent
             RadioTradeNet.Hourly();
             // Radio 0.123.0 (RN31): guests call home in the evening; prisoners with a radio may call their people (a setting, off).
             RadioGuests.Hourly();
+            // Radio 0.124.0 (RN43): with Anomaly, a signal that should not be there, once a night by chance (a setting, off).
+            RadioStrangeSignals.Hourly();
             // Radio 0.66.0: a friendly group on a home map brings the QSL cards awaited by the bureau.
             RadioQsl.Bureau();
             // Radio 0.70.0: rare stations on the air, and listener cards.

@@ -205,7 +205,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Every machine is radio noise](radio-machine-noise.md) (30 Nov 2026): the owner's four layers of machine noise. MN1, MN2, MN4 to MN8 built, untested.
 - [Radar and air defence](radar-and-air-defence.md) (28 Nov 2026): radar, our own SAM sites, countermeasures beyond missiles, RD1 to RD32. Research.
 - [The analyser bench in the wider world](analyser-bench.md) (29 Nov 2026): the Crawler's lab part made, sold and used in colonies and vehicles. Design.
-- [Life on the air](radio-life-on-the-air.md) (28 Nov 2026): colonists who talk and act on the radio by themselves, RN1 to RN43; slices 1 to 6 under way.
+- [Life on the air](radio-life-on-the-air.md) (28 Nov 2026): colonists who talk and act on the radio by themselves, RN1 to RN43; slices 1 to 6 built.
 
 ## Art and sound
 

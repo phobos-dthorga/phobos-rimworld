@@ -11,4 +11,8 @@
   <PhobosRadioTalk_CouldNotGetThrough>{CALLER} tried to call {AWAY} this evening and couldn't get through.</PhobosRadioTalk_CouldNotGetThrough>
   <PhobosRadioTalk_CompanyInBed>{OTHER} kept {COLONIST} company on the radio through the night, as they lay in bed.</PhobosRadioTalk_CompanyInBed>
   <PhobosRadioTalk_CompanyAtWork>{OTHER} kept {COLONIST} company on the radio as they worked alone through the night.</PhobosRadioTalk_CompanyAtWork>
+
+  <!-- The signal that should not be there (Radio 0.124.0, RN43; Anomaly only). Agent-authored, for the owner's review. -->
+  <PhobosRadio_SettingStrangeSignals>Strange signals at night</PhobosRadio_SettingStrangeSignals>
+  <PhobosRadio_SettingStrangeSignalsDesc>With Anomaly: now and then, at 02:00, a colonist listening on the radio hears something that should not be there. A numbers station on a channel nobody uses, a voice on a band the night has closed, or a call from a radio operator who died. More often as the monolith wakes. Mood only, but unsettling. Off by default.</PhobosRadio_SettingStrangeSignalsDesc>
 </LanguageData>

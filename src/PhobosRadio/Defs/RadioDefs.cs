@@ -660,6 +660,11 @@ public class RadioRulesDef : Def
     /// <summary>The least time, in game hours, before a prisoner's people arrive after their call: the travel time when it is longer.</summary>
     public float prisonerRaidMinHours = 6f;
 
+    // The signal that should not be there (Radio 0.124.0; docs/development/radio-life-on-the-air.md, RN43). Authored, for the owner to revise.
+    /// <summary>The hour of each colony's night the roll is made, and the chance for each step of the monolith's level, plus one.</summary>
+    public int strangeHour = 2;
+    public float strangeChancePerLevel = 0.03f;
+
     /// <summary>
     /// Heat pushed into the room per watt of waste per second. The vanilla heater turns 175 W into
     /// 21 heat per second, so 0.12 (read from Core's Buildings_Temperature.xml, 19 Oct 2026).

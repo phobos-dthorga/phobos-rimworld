@@ -221,6 +221,10 @@
     <guestCallTicks>420</guestCallTicks>
     <guestCallGoodwill>1</guestCallGoodwill>
     <prisonerRaidMinHours>6</prisonerRaidMinHours>
+    <!-- The signal that should not be there (Radio 0.124.0; life on the air, RN43). Agent defaults, authored: at 02:00, 3% for each step of
+         the monolith's level plus one (3% before the monolith wakes, 15% at its last level). -->
+    <strangeHour>2</strangeHour>
+    <strangeChancePerLevel>0.03</strangeChancePerLevel>
 
     <!-- The vanilla heater turns 175 W into 21 heat per second (Core, Buildings_Temperature.xml). -->
     <heatPerWattSecond>0.12</heatPerWattSecond>

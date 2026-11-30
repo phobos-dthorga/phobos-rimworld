@@ -276,6 +276,11 @@ Empire's** stations are the strongest of all. Every call, friend, doctor and nei
   six days for everyone in touch, at home or away.
 - **Word of mouth**: visiting traders, visitors and travellers of any faction, **with a radio or without**, tell you the news they
   carry and warn of a hostile town close by. It all goes in the station's **Log**.
+- **Strange signals at night** (from 0.124.0; **needs Anomaly**; the setting of that name, **off**): now and then at **02:00** a colonist
+  listening on the radio (at a desk, or awake with a hand-held; nobody is woken for it) hears something that should not be there: a
+  **numbers station** on a channel nobody uses; once the monolith has woken, a **voice on an HF band the night has closed**, or **a call
+  from a silent key**, a radio operator of yours who died, by name. More often as the monolith wakes (3% a night, up to 15%). Mood only:
+  **-3** for a day, **-8** for three days for the dead.
 - All of it, word of mouth aside, follows the setting **Colonists talk on the radio by themselves** (on).
 
 ## Where the radio cannot reach: word of mouth

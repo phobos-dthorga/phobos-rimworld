@@ -289,6 +289,9 @@ public static class RadioSilentKey
     private static List<Pawn> marked = new();
     private static List<string> waiting = new();
 
+    /// <summary>The colonists marked silent keys, oldest first (Radio 0.124.0: a strange signal may carry one's voice, RN43). Read only.</summary>
+    public static IReadOnlyList<Pawn> Keys => marked;
+
     public static void Clear()
     {
         withCalls.Clear();

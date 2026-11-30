@@ -30,6 +30,21 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.124.0] - 2026-12-01 - Draft
+
+Strange signals at night
+
+### Added
+
+- **Signals that should not be there** (the owner's pick of 1 Dec 2026, life on the air RN43; Anomaly only), with the new setting
+  Strange signals at night (off by default). At 02:00, now and then, a colonist listening hears a numbers station, or once the monolith
+  has woken a voice on a band the night has closed or a call from a radio operator of yours who died. More often as the monolith wakes;
+  mood only. Three kinds to begin with, agent-authored for the owner's review. Not yet tested in game.
+
+### Save compatibility
+
+- Safe to add to a save; nothing new is saved.
+
 ## [0.123.0] - 2026-12-01 - Draft
 
 Guests and prisoners

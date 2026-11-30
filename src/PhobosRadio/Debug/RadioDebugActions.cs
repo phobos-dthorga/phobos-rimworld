@@ -111,6 +111,14 @@ public static class RadioDebugActions
         }
     }
 
+    /// <summary>Radio 0.124.0 (RN43): a strange signal on this map now, whatever the setting and the chance (Anomaly still needed).</summary>
+    [DebugAction(Category, "Strange signal now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void StrangeSignalNow()
+    {
+        string? why = RadioStrangeSignals.Hear(Find.CurrentMap);
+        if (why != null) Messages.Message(why, MessageTypeDefOf.RejectInput, historical: false);
+    }
+
     /// <summary>Radio 0.122.0 (RN26): the trade net on this map, now.</summary>
     [DebugAction(Category, "Trade net now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void TradeNetNow()

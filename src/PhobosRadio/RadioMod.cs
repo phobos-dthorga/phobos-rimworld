@@ -183,6 +183,13 @@ public class RadioSettings : ModSettings
     public bool prisonerCalls;
 
     /// <summary>
+    /// Whether, with Anomaly, a colonist listening at night may hear a signal that should not be there (Radio 0.124.0;
+    /// docs/development/radio-life-on-the-air.md, RN43): a numbers station, a voice on a dead band, a call from one who died. Mood only, but
+    /// off by default, as the record chose.
+    /// </summary>
+    public bool strangeSignals;
+
+    /// <summary>
     /// Whether the colonist on watch calls the roll of the colony's caravans at 08:00 and 20:00, allies checking in at the same time (Radio
     /// 0.82.0; docs/development/radio-life-on-the-air.md, RN3). Low risk (an ally's missed check-in costs 1 goodwill, seen coming), so on.
     /// </summary>
@@ -256,6 +263,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref helpCallsSendHelp, "helpCallsSendHelp", true);
         Scribe_Values.Look(ref sightingsTakeCover, "sightingsTakeCover", true);
         Scribe_Values.Look(ref prisonerCalls, "prisonerCalls", false);
+        Scribe_Values.Look(ref strangeSignals, "strangeSignals", false);
         Scribe_Values.Look(ref rollCall, "rollCall", true);
         Scribe_Values.Look(ref forewarnings, "forewarnings", true);
         Scribe_Values.Look(ref overhearRaiders, "overhearRaiders", true);
@@ -345,6 +353,7 @@ public class RadioMod : SettingsBookMod
             defaults.overhearRaiders);
         Tick("radio.callForLoad", "PhobosRadio_SettingCallForLoad", () => Settings.callForLoad, x => Settings.callForLoad = x, defaults.callForLoad);
         Tick("radio.prisonerCalls", "PhobosRadio_SettingPrisonerCalls", () => Settings.prisonerCalls, x => Settings.prisonerCalls = x, defaults.prisonerCalls);
+        Tick("radio.strangeSignals", "PhobosRadio_SettingStrangeSignals", () => Settings.strangeSignals, x => Settings.strangeSignals = x, defaults.strangeSignals);
     }
 
     void Tick(string id, string key, System.Func<bool> get, System.Action<bool> set, bool byDefault) =>
@@ -409,6 +418,9 @@ public class RadioMod : SettingsBookMod
         // Radio 0.63.0: colonists talk on the air by themselves, on until turned off.
         list.Section("PhobosRadio_SectionTalk".Translate());
         list.Check("PhobosRadio_SettingTalkOnAir".Translate(), ref s.talkOnAir, Defaults.talkOnAir, "PhobosRadio_SettingTalkOnAirDesc".Translate());
+        // Radio 0.124.0 (RN43): with Anomaly, signals that should not be there, off until turned on.
+        if (ModsConfig.AnomalyActive)
+            list.Check("PhobosRadio_SettingStrangeSignals".Translate(), ref s.strangeSignals, Defaults.strangeSignals, "PhobosRadio_SettingStrangeSignalsDesc".Translate());
         // Radio 0.76.0 (RN16, RN17): acting on what is heard, each on until turned off.
         list.Section("PhobosRadio_SectionActing".Translate());
         list.Check("PhobosRadio_SettingHelpCallsSendHelp".Translate(), ref s.helpCallsSendHelp, Defaults.helpCallsSendHelp,

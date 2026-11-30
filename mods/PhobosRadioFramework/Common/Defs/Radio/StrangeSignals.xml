@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The signal that should not be there (Radio 0.124.0; docs/development/radio-life-on-the-air.md, RN43). Anomaly only, behind the setting
+    Strange signals at night (off). Each kind: how often among the others (weight), the monolith level it needs, its words and the memory
+    the listener keeps. Words take {LISTENER}, {NUMBERS} (four groups of five figures), {BAND} (an HF band the night has closed), {DEAD} and
+    {CALLSIGN} (a silent key). Agent-authored, for the owner's review; writers are welcome to add kinds.
+  -->
+
+  <Phobos.Radio.Services.RadioStrangeSignalDef>
+    <defName>PhobosRadio_StrangeNumbers</defName>
+    <label>a numbers station</label>
+    <kind>Numbers</kind>
+    <weight>3</weight>
+    <text>At two in the morning {LISTENER} found a voice on a channel nobody uses: flat, patient, reading figures. {NUMBERS}. Then again. Then nothing.</text>
+    <thought>PhobosRadio_HeardStrangeSignal</thought>
+  </Phobos.Radio.Services.RadioStrangeSignalDef>
+
+  <Phobos.Radio.Services.RadioStrangeSignalDef>
+    <defName>PhobosRadio_StrangeDeadBand</defName>
+    <label>a voice on a dead band</label>
+    <kind>DeadBand</kind>
+    <weight>2</weight>
+    <minLevel>1</minLevel>
+    <text>The {BAND} band is closed tonight: the forecast gives it nowhere to go. {LISTENER} heard someone on it anyway, close and clear, talking to someone who never answered.</text>
+    <thought>PhobosRadio_HeardStrangeSignal</thought>
+  </Phobos.Radio.Services.RadioStrangeSignalDef>
+
+  <Phobos.Radio.Services.RadioStrangeSignalDef>
+    <defName>PhobosRadio_StrangeTheDead</defName>
+    <label>a call from a silent key</label>
+    <kind>TheDead</kind>
+    <weight>1</weight>
+    <minLevel>1</minLevel>
+    <letter>true</letter>
+    <text>"{LISTENER}, {LISTENER}, this is {CALLSIGN}. Do you copy?"\n\n{LISTENER} knows that voice. {DEAD} went silent key, and the callsign went with them. The call came twice more, then the band went quiet.</text>
+    <thought>PhobosRadio_HeardTheDead</thought>
+  </Phobos.Radio.Services.RadioStrangeSignalDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_HeardStrangeSignal</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>heard something on the radio</label>
+        <description>There was something on the radio last night that shouldn't have been there. I keep thinking about it.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_HeardTheDead</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>heard the dead on the radio</label>
+        <description>It was their voice. Their callsign. They're dead. I know they're dead.</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
