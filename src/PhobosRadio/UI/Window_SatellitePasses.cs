@@ -90,4 +90,6 @@ public static class SatelliteTextures
 
     public static readonly Texture2D Passes = Or("Phobos/Radio/Satellites/Passes", "Phobos/Radio/Things/Satellites/Satellite");
     public static readonly Texture2D Launch = Or("Phobos/Radio/Satellites/Launch", "Phobos/Radio/Things/Satellites/LaunchSilo");
+    /// <summary>A hop from one satellite to another, on the link sheet (Radio 0.107.4).</summary>
+    public static readonly Texture2D Crosslink = Or("Phobos/Radio/Satellites/Crosslink", "Phobos/Radio/Things/Satellites/Satellite");
 }

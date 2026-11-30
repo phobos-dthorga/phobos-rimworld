@@ -23,6 +23,16 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.107.4] - 2026-11-30 - Draft
+
+The crosslink's picture on the link sheet
+
+### Changed
+
+- **A hop from one satellite to another is marked on the link sheet**: the crosslink picture (the owner's pick from the night run)
+  and a line saying the call was passed on in orbit, with the distance. The picture shipped unused in 0.107.1; the owner chose to
+  use it here. Not yet seen in game.
+
 ## [0.107.3] - 2026-11-30 - Draft
 
 Own icons for the HF antennas, satellite passes and the rare station call

@@ -271,6 +271,14 @@ public class Dialog_WorldLink : Window
             string heading = "PhobosRadioWorld_HopTitle".Translate(hop.A.Label.Named("FROM"), hop.B.Label.Named("TO"));
             y = PhobosRows.SectionBar(y, view.width, RadioTextures.SignalFor(hop.Outcome), heading,
                 current.Count > 1 ? "PhobosRadioWorld_HopCount".Translate((i + 1).Named("HOP"), current.Count.Named("HOPS")).Resolve() : null);
+            // Radio 0.107.4: a hop from one satellite to another (a crosslink) says so, with its own picture.
+            if (hop.A.Owner is Services.ISpaceNode && hop.B.Owner is Services.ISpaceNode)
+            {
+                GUI.DrawTexture(new Rect(0f, y + 1f, 24f, 24f), SatelliteTextures.Crosslink);
+                Widgets.Label(new Rect(30f, y + 3f, view.width - 30f, 24f),
+                    "PhobosRadioWorld_CrosslinkHop".Translate((hop.Metres / 1000.0).ToString("0").Named("KM")));
+                y += 30f;
+            }
             WorldPathProfile.Draw(new Rect(0f, y, view.width, WorldPathProfile.Height), hop, depth);
             y += WorldPathProfile.Height + 8f;
             y = WorldLinkView.Draw(hop, depth, view.width, y);

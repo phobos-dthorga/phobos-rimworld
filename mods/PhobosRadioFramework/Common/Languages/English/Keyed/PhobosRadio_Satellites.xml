@@ -39,5 +39,6 @@
   <PhobosRadioSat_Died>The satellite {CALL} has gone silent: its worn battery has failed, and nothing is heard from it now. Satellites have come back from this before, years later, but do not count on it.</PhobosRadioSat_Died>
   <PhobosRadioSat_RevivedLabel>{CALL} is back</PhobosRadioSat_RevivedLabel>
   <PhobosRadioSat_Revived>The satellite {CALL}, silent for so long, is on the air again! Its dead battery has given way completely, so its solar panels feed the radio directly: it works whenever it is in sunlight, and goes quiet in the planet's shadow.</PhobosRadioSat_Revived>
+  <PhobosRadioWorld_CrosslinkHop>Satellite to satellite: passed on in orbit, {KM} km, high above the ground and the weather.</PhobosRadioWorld_CrosslinkHop>
   <PhobosRadioSat_NoHomes>No home on the ground to pass over.</PhobosRadioSat_NoHomes>
 </LanguageData>
