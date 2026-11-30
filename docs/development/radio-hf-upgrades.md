@@ -326,6 +326,41 @@ a dipole of its own (authored, for the wires' interaction). Drawn as extra wires
   fan's 0.5 dB (`fanBandLossDb`), through the antenna's new per-band gain (`gainByBand`, read by `RadioEndpoint.GainOn`), which the
   vertical will use too. The fan wires are drawn from the feed, each a little lower than the last (`DipoleLayout`, tested).
 
+### Beacons round the world (Radio 0.112.0, 30 Nov 2026) [O]
+
+The owner asked what next, other than testing, and picked by card "Beacons round the world"; the agent had not first checked that the
+beacon monitor (slice D) already listed the towns each band was open to, said so, and asked again. **The owner's cards of 30 Nov 2026:
+all four additions (power steps, a chain round the world, marks on the world map, the logbook), heard through the beacon monitor only.**
+
+**Real basis**, read 30 Nov 2026 at [ncdxf.org/beacon](https://www.ncdxf.org/beacon/) and its
+[schedule](https://www.ncdxf.org/beacon/beaconschedule.html): each beacon sends its callsign at 22 words a minute, "followed by four
+one-second dashes", the callsign and first dash "at 100 watts", the rest "at 10 watts, 1 watt and 100 milliwatts"; on 14.100, 18.110,
+21.150, 24.930 and 28.200 MHz; "once on each band once every three minutes". The schedule lists 18 beacons (the agent's count; the
+page states no number). Neither page gives the beacons' antennas.
+
+| Question | Answer [A] |
+| --- | --- |
+| What it lets the player do | See how good each path is now, not only whether it is open: the weakest dash heard, beacon by beacon, in every direction |
+| What it stops them doing | Nothing |
+| How it changes play | A far call is tried when the beacons say the band is good that way; an antenna or mast is judged by the dashes it brings in |
+| What outside notices | The logbook (each beacon heard the first time) and the world map (rings, a setting); the chain's towns are other factions' |
+
+**Risk**: none to the player's things or people. The world-map rings are a picture, so off by default (the radio's performance rule).
+
+| Piece | As built | Label |
+| --- | --- | --- |
+| The chain | 18 towns of factions that keep a radio, spread round the surface (farthest-point sampling from a town the world's seed picks), kept in the save; a town gone is replaced the next hour | [A]; 18 from the real schedule |
+| A beacon | `PhobosRadio_Beacon`: 20, 17, 15, 12 and 10 m, 100 W, Morse, an upright antenna at 0 dBi on 10 m | Bands and power real; antenna [A]; the HF bands' own frequencies, not the beacons', a simplification |
+| Hearing it | The link budget every call uses, the beacon-to-us direction only, through each of the station's antennas, best kept; the weakest step whose margin is at least the rules' marginal figure (0 dB) | `BeaconRule`, tested |
+| The tab | The chain's count; each band 20 to 10 m with every beacon heard, nearest first, its distance and weakest step; the lower bands, which have no beacons, keep the towns-heard list | |
+| The world map | A ring round each beacon heard, in the colour of its best band, 150 km wide at 100 W to 600 km at 0.1 W | Setting **Show the beacons heard on the world map**, off |
+| The logbook | Radio watch: each beacon the first time it is heard, with band and weakest step | |
+
+**Cost** [A]: once a game hour for each station with a monitor (and when its tab asks for an hour not yet worked): 18 beacons × 5 bands ×
+the station's antennas, each a link over the HF tables with no walk over the ground between (a new `LinkBudgetService.EvaluateHfWorld`,
+as HF reads no hills). The world map's rings, while shown, 12 short arcs a beacon a frame. Nothing per tick. **Not yet tested in game;
+not yet measured** (the radio's rule asks for a `perf.py` recording, on the owner's go).
+
 ## Build order [A]
 
 Each slice its own commit and version, untested until the owner says so.
@@ -347,4 +382,6 @@ Each slice its own commit and version, untested until the owner says so.
 - The Radiocommunications (Amateur Stations) Class Licence 2023 (Australia): bands, **checked** (`radio-reference-checks.md`).
 - VOACAP and LFMF: as [HF, the radio's Phase 2](radio-hf.md#sources).
 - [The house battery, made honest](house-battery.md): the battery's chemistry, cut-offs, wear and freezing, with its own sources.
-- Named, not read: MIL-STD-188-141 (ALE); the NCDXF/IARU International Beacon Project; the ARRL Antenna Book's mismatched-line loss.
+- The NCDXF/IARU International Beacon Project, [ncdxf.org/beacon](https://www.ncdxf.org/beacon/): the dashes' powers, bands and cycle,
+  **read** 30 Nov 2026.
+- Named, not read: MIL-STD-188-141 (ALE); the ARRL Antenna Book's mismatched-line loss.

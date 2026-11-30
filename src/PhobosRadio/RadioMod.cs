@@ -137,6 +137,8 @@ public class RadioSettings : ModSettings
     public bool hfSkipRings;
     /// <summary>The flare's wash on the world map (Radio 0.72.0, RV13): off until picked.</summary>
     public bool hfFlareWash;
+    /// <summary>The beacons the colony's beacon monitors hear, marked on the world map (Radio 0.112.0); a picture, so off by default.</summary>
+    public bool hfBeaconMarks;
 
     /// <summary>
     /// Whether colonists talk on the radio by themselves (Radio 0.63.0; docs/development/radio-life-on-the-air.md, slice 1): chats across the
@@ -221,6 +223,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref hfGreyLine, "hfGreyLine", false);
         Scribe_Values.Look(ref hfSkipRings, "hfSkipRings", false);
         Scribe_Values.Look(ref hfFlareWash, "hfFlareWash", false);
+        Scribe_Values.Look(ref hfBeaconMarks, "hfBeaconMarks", false);
         ownCallsign ??= "";
         Scribe_Values.Look(ref talkOnAir, "talkOnAir", true);
         Scribe_Values.Look(ref helpCallsSendHelp, "helpCallsSendHelp", true);
@@ -490,5 +493,6 @@ public class RadioMod : SettingsBookMod
         list.Check("PhobosRadio_SettingHfGreyLine".Translate(), ref s.hfGreyLine, Defaults.hfGreyLine, "PhobosRadio_SettingHfGreyLineDesc".Translate());
         list.Check("PhobosRadio_SettingHfSkipRings".Translate(), ref s.hfSkipRings, Defaults.hfSkipRings, "PhobosRadio_SettingHfSkipRingsDesc".Translate());
         list.Check("PhobosRadio_SettingHfFlareWash".Translate(), ref s.hfFlareWash, Defaults.hfFlareWash, "PhobosRadio_SettingHfFlareWashDesc".Translate());
+        list.Check("PhobosRadio_SettingHfBeaconMarks".Translate(), ref s.hfBeaconMarks, Defaults.hfBeaconMarks, "PhobosRadio_SettingHfBeaconMarksDesc".Translate());
     }
 }

@@ -403,6 +403,7 @@ public static class RadioQsl
     {
         postedBy.Clear();
         RareStations.Clear();
+        RadioBeacons.Clear();
         QslCalls.Clear();
         StationLogbook.Clear();
         cards = new List<QslCard>();
@@ -413,6 +414,8 @@ public static class RadioQsl
     public static void ExposeData()
     {
         RareStations.ExposeData();
+        // Radio 0.112.0: the beacon chain and the beacons logged.
+        RadioBeacons.ExposeData();
         Scribe_Collections.Look(ref cards, "PhobosRadioQslCards", LookMode.Deep);
         Scribe_Collections.Look(ref awards, "PhobosRadioQslAwards", LookMode.Value);
         Scribe_Collections.Look(ref certificatesPosted, "PhobosRadioQslCertificates", LookMode.Value);

@@ -544,8 +544,12 @@ terminal; the radio desk needs the **all-mode transceiver** first.
 
 - It is decoded far below the noise, about 31 dB further than speech, but carries only a few words at a time: **a convoy with an HF
   manpack stays in touch** (no advice, lessons or chats), and **a far town takes requests**: a trader, aid, a check-in.
-- **Fit a beacon monitor** too: it keeps the clock right, which digital needs (without it, a little weaker), and lists on the HF bands tab
-  which far towns each band is really open to this hour.
+- **Fit a beacon monitor** too: it keeps the clock right, which digital needs (without it, a little weaker), and on the HF bands tab
+  it listens to **the planet's beacon chain**: 18 far towns spread round the world, each sending its call on 20, 17, 15, 12 and 10 m
+  and then four dashes at 100, 10, 1 and 0.1 watts. The tab lists each beacon heard this hour with **the weakest dash you still hear**:
+  down to 0.1 W, the path is excellent; only the 100 W dash, it is barely open. The lower bands, which have no beacons, list the towns
+  heard on the air. Each beacon goes in the logbook the first time it is heard, and **Show the beacons heard on the world map** (the
+  radio's settings, off by default) rings them on the world map.
 - **Keep antennas away from the radio room**, or fit **ferrite chokes**: at 100 W or more into an antenna within 10 cells, RF gets back
   in and locks up the digital computer while the set sends. The station's inspect text says so.
 - **Keep the rec room's television away from the antennas**: while a station sends 100 W or more, anyone watching a television within

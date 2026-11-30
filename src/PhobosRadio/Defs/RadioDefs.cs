@@ -500,6 +500,9 @@ public class RadioRulesDef : Def
     public int factionReachKeepTicks = 2500;
     /// <summary>Settlements further than this in tiles are not looked at (agent default): past three hops of the best masts.</summary>
     public int factionSearchTiles = 100;
+    /// <summary>How many beacons the planet's chain keeps (Radio 0.112.0): the NCDXF/IARU project's schedule lists 18 (ncdxf.org, read 30 Nov
+    /// 2026); fewer where fewer towns keep a radio.</summary>
+    public int beaconChainCount = 18;
 
     // A radio friend (Radio 0.29.0; the owner's card of 27 Nov 2026: "Mood, and a little goodwill"). Every figure an agent default, authored.
     /// <summary>Hours of chat before a new friend is a friend, and before a friend is a close friend.</summary>

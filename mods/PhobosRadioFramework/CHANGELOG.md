@@ -23,6 +23,23 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.112.0] - 2026-11-30 - Draft
+
+Beacons round the world
+
+### Added
+
+- **The planet's beacon chain** (the owner's cards of 30 Nov 2026), after the real NCDXF/IARU beacons: 18 far towns spread round
+  the world each send their call on 20, 17, 15, 12 and 10 m, then four dashes at 100, 10, 1 and 0.1 watts. An HF station with the
+  beacon monitor lists, on its HF bands tab, every beacon it hears this hour with **the weakest dash still heard**, through its own
+  antennas: how good each path is, not only whether it is open. The lower bands keep the towns-heard list. Not yet tested in game.
+- **Each beacon goes in the logbook** (radio watch) the first time it is heard.
+- **A new setting, Show the beacons heard on the world map** (off by default): rings round the beacons heard, in band colours.
+
+### Save compatibility
+
+- Safe to add to a save: the chain is chosen at the first hour after loading and kept in the save from then on.
+
 ## [0.111.0] - 2026-11-30 - Draft
 
 160 m, the top band, and the inverted L

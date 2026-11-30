@@ -258,6 +258,23 @@ public static class LinkBudgetService
         return EvaluateWorld(a, b, metres, rules, siteAMetres, siteBMetres, mode, blocking.Figure, tileA, tileB);
     }
 
+    /// <summary>
+    /// A link between two ends on two tiles of one layer, weighing only their HF bands (Radio 0.112.0, the beacon chain): HF's loss is the
+    /// sky and the ground wave, which read no high ground, so the walk over the ground between the tiles that <see cref="EvaluateWorld(
+    /// RadioEndpoint, RimWorld.Planet.PlanetTile, double, RadioEndpoint, RimWorld.Planet.PlanetTile, double, RadioRulesDef, out
+    /// WorldTerrain.Blocking, ModeDef)"/> takes is left out. Null across layers or with no HF band in common.
+    /// </summary>
+    public static LinkEvaluation? EvaluateHfWorld(RadioEndpoint a, RimWorld.Planet.PlanetTile tileA, double siteAMetres, RadioEndpoint b,
+        RimWorld.Planet.PlanetTile tileB, double siteBMetres, RadioRulesDef rules, ModeDef? mode = null)
+    {
+        if (!WorldPlaces.SameLayer(tileA, tileB)) return null;
+        bool shared = false;
+        foreach (var band in a.Bands) if (band.path == BandPath.Hf && b.Bands.Contains(band)) { shared = true; break; }
+        if (!shared) return null;
+        double metres = Find.WorldGrid.ApproxDistanceInTiles(tileA, tileB) * rules.metresPerWorldTile;
+        return EvaluateWorld(a, b, metres, rules, siteAMetres, siteBMetres, mode, double.NegativeInfinity, tileA, tileB);
+    }
+
     /// <summary>The same between two relay nodes, each with its tile and its site.</summary>
     public static LinkEvaluation? EvaluateWorld(RelayNode a, RelayNode b, RadioRulesDef rules, ModeDef? mode = null)
     {

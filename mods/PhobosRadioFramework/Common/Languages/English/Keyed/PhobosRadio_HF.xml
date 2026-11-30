@@ -4,7 +4,16 @@
   <PhobosRadioHf_Tab>HF bands</PhobosRadioHf_Tab>
   <PhobosRadioHf_DevOnly>The forecast for the sky from here, this hour. A band open on most days reaches that far; along the ground it reaches a tile or two besides.</PhobosRadioHf_DevOnly>
   <PhobosRadioHf_Sun>Sunspots now: {SUNSPOTS}. The sun's cycle runs over {YEARS} game years.</PhobosRadioHf_Sun>
-  <PhobosRadioHf_BeaconsTitle>Heard on the beacons now (open today, not just likely):</PhobosRadioHf_BeaconsTitle>
+  <PhobosRadioHf_BeaconsTitle>On the bands with no beacons, towns heard on the air now (open today, not just likely):</PhobosRadioHf_BeaconsTitle>
+  <!-- Radio 0.112.0: the planet's beacon chain. -->
+  <PhobosRadioHf_ChainTitle>The beacon chain this hour ({COUNT} beacons round the planet; each sends its call, then four dashes at 100, 10, 1 and 0.1 watts, and the weakest dash heard says how good the path is):</PhobosRadioHf_ChainTitle>
+  <PhobosRadioHf_ChainBand>  {BAND}: {BEACONS}.</PhobosRadioHf_ChainBand>
+  <PhobosRadioHf_ChainNone>  {BAND}: no beacon heard this hour.</PhobosRadioHf_ChainNone>
+  <PhobosRadioHf_ChainBeacon>{CALL} at {PLACE}, {KM} km, down to {WATTS} W</PhobosRadioHf_ChainBeacon>
+  <PhobosRadioBeacon_Logged>Heard the beacon {CALL} at {PLACE}, {KM} km away, on {BAND}, down to its {WATTS} watt dash.</PhobosRadioBeacon_Logged>
+  <PhobosRadioBeacon_Report>down to {WATTS} W</PhobosRadioBeacon_Report>
+  <PhobosRadio_SettingHfBeaconMarks>Show the beacons heard on the world map</PhobosRadio_SettingHfBeaconMarks>
+  <PhobosRadio_SettingHfBeaconMarksDesc>Off by default. On, while your colony is selected the world map draws a ring round each beacon your beacon monitors hear this hour, in the colour of the band it comes in best on, wider the weaker the dash still heard. A small drawing cost while shown.</PhobosRadio_SettingHfBeaconMarksDesc>
   <PhobosRadioHf_BeaconsOpen>  {BAND}: open to {PLACES}.</PhobosRadioHf_BeaconsOpen>
   <PhobosRadioHf_BeaconsNone>  {BAND}: shut to everyone this hour.</PhobosRadioHf_BeaconsNone>
   <PhobosRadioHf_NoTables>The HF tables could not be read.</PhobosRadioHf_NoTables>

@@ -50,12 +50,30 @@ public class ITab_RadioHfBands : ITab
                     : "PhobosRadioHf_NoPath".Translate(reach.Km.Named("KM")).Resolve());
         }
         // Radio 0.89.0: the beacon monitor's list, today's real openings beside the forecast's chance.
-        if (RadioUpgrades.Figure(station, RadioDigital.BeaconMonitor, 0f) >= 1f)
+        if (RadioUpgrades.Figure(station, RadioDigital.BeaconMonitor, 0f) >= 1f && station.TryGetComp<CompRadio>() is { } monitor)
         {
+            // Radio 0.112.0: the planet's beacon chain on its bands, each beacon with the weakest of its power steps heard.
+            IReadOnlyList<BandDef> beaconBands = RadioBeacons.Bands;
+            IReadOnlyList<BeaconHeard> beacons = RadioBeacons.Heard(monitor);
+            lines.Add("");
+            lines.Add("PhobosRadioHf_ChainTitle".Translate(RadioBeacons.Chain().Count.Named("COUNT")).Resolve());
+            foreach (BandDef band in HfForecast.BandsOf(station.Map))
+            {
+                if (!System.Linq.Enumerable.Contains(beaconBands, band)) continue;
+                var onBand = new List<string>();
+                foreach (BeaconHeard b in beacons)
+                    if (b.Band == band)
+                        onBand.Add("PhobosRadioHf_ChainBeacon".Translate(b.Call.Named("CALL"), b.Settlement.LabelCap.Named("PLACE"), b.Km.ToString("N0").Named("KM"),
+                            RadioBeacons.Watts(b.WeakestWatts).Named("WATTS")).Resolve());
+                lines.Add(onBand.Count == 0
+                    ? "PhobosRadioHf_ChainNone".Translate(band.LabelCap.Named("BAND")).Resolve()
+                    : "PhobosRadioHf_ChainBand".Translate(band.LabelCap.Named("BAND"), string.Join("; ", onBand).Named("BEACONS")).Resolve());
+            }
             lines.Add("");
             lines.Add("PhobosRadioHf_BeaconsTitle".Translate().Resolve());
             foreach (HfForecast.HeardNow heard in HfForecast.Heard(station.Map))
-                lines.Add(heard.Places.Count == 0
+                if (!System.Linq.Enumerable.Contains(beaconBands, heard.Band))
+                    lines.Add(heard.Places.Count == 0
                     ? "PhobosRadioHf_BeaconsNone".Translate(heard.Band.LabelCap.Named("BAND")).Resolve()
                     : "PhobosRadioHf_BeaconsOpen".Translate(heard.Band.LabelCap.Named("BAND"), string.Join(", ", heard.Places).Named("PLACES")).Resolve());
             if (Phobos.Radio.Seen.Wants("radio.beacon-monitor", station)) Phobos.Radio.Seen.Note("radio.beacon-monitor", station);
@@ -138,6 +156,39 @@ public static class HfPictures
         if (RadioMod.Settings.hfGreyLine) GreyLine();
         if (RadioMod.Settings.hfSkipRings) SkipRings(map);
         if (RadioMod.Settings.hfFlareWash && RadioFlare.On()) FlareWash();
+        if (RadioMod.Settings.hfBeaconMarks) BeaconMarks(map);
+    }
+
+    const int BeaconPieces = 12;
+
+    /// <summary>The beacons the colony's monitors hear this hour (Radio 0.112.0): a ring round each, in the colour of the band it is heard
+    /// best on, wider the weaker the step still heard (150 km at 100 W, 600 km at 0.1 W). Cost: 12 short arcs a beacon, the chain's 18 at
+    /// most; what is heard is worked out once a game hour.</summary>
+    static void BeaconMarks(Map map)
+    {
+        IReadOnlyList<BandDef> bands = HfForecast.BandsOf(map);
+        int count = 0;
+        foreach (BeaconHeard heard in RadioBeacons.HeardOn(map))
+        {
+            int step = System.Array.IndexOf(Physics.BeaconRule.StepsWatts, heard.WeakestWatts);
+            double km = 150 * (1 + System.Math.Max(0, step));
+            Material colour = HfRose.ColourFor(System.Math.Max(0, IndexOf(bands, heard.Band)));
+            Vector3 previous = HfForecast.WorldPointAlong(heard.Settlement.Tile, 0f, km);
+            for (int i = 1; i <= BeaconPieces; i++)
+            {
+                Vector3 point = HfForecast.WorldPointAlong(heard.Settlement.Tile, i * 360f / BeaconPieces, km);
+                WorldArcs.Arc(previous, point, colour, 0.9f);
+                previous = point;
+            }
+            count++;
+        }
+        if (count > 0 && Phobos.Radio.Seen.Wants("radio.beacon-marks", null)) Phobos.Radio.Seen.Note("radio.beacon-marks", null, count + " beacons marked");
+    }
+
+    static int IndexOf(IReadOnlyList<BandDef> bands, BandDef band)
+    {
+        for (int i = 0; i < bands.Count; i++) if (bands[i] == band) return i;
+        return -1;
     }
 
     static Material? wash;

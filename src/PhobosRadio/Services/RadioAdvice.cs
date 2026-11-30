@@ -799,6 +799,8 @@ public class GameComponent_RadioAdvice : GameComponent
             RadioQsl.Bureau();
             // Radio 0.70.0: rare stations on the air, and listener cards.
             RareStations.Hourly();
+            // Radio 0.112.0: the beacon monitors listen to the planet's beacon chain, and log a beacon heard the first time.
+            RadioBeacons.Hourly();
             // Radio 0.72.0: a letter when a solar flare begins (the radio's own flare).
             RadioFlare.Hourly();
             // Radio 0.73.0 (RN5): the standing order to ask a trader in, once a day at the rules' hour.

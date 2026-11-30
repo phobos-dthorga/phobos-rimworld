@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The planet's beacon chain (Radio 0.112.0; docs/development/radio-hf-upgrades.md, "Beacons round the world", the owner's cards of 30 Nov
+    2026). Each beacon of the chain (Phobos.Radio.Services.RadioBeacons) sends as this set: the real NCDXF/IARU beacons' five bands, 20 m
+    to 10 m, at 100 W in Morse, then dashes stepping down to 0.1 W (ncdxf.org/beacon, read 30 Nov 2026). The game hears it at the HF
+    bands' own frequencies, not the beacons' 14.100, 18.110, 21.150, 24.930 and 28.200 MHz, a simplification. The antenna is not stated
+    there: an upright one, 0 dBi on a ten-metre pole, is the agent's (authored). A modder changes the chain's bands or power here.
+  -->
+  <ThingDef>
+    <defName>PhobosRadio_Beacon</defName>
+    <label>beacon</label>
+    <description>A beacon of the planet's chain, in a far town. It never stands on a map.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <graphicData>
+      <texPath>Phobos/Radio/World/RelayMast</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Never</tickerType>
+    <selectable>false</selectable>
+    <alwaysHaulable>false</alwaysHaulable>
+    <tradeability>None</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_HF20</li>
+          <li>PhobosRadio_HF17</li>
+          <li>PhobosRadio_HF15</li>
+          <li>PhobosRadio_HF12</li>
+          <li>PhobosRadio_HF10</li>
+        </bands>
+        <mode>PhobosRadio_CW</mode>
+        <transmitPowerWatts>100</transmitPowerWatts>
+        <noiseFigureDb>6</noiseFigureDb>
+        <antennaGainDbi>0</antennaGainDbi>
+        <antennaHeightMetres>10</antennaHeightMetres>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>
