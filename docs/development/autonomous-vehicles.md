@@ -1,6 +1,6 @@
 # Autonomous vehicles by radio (24 Nov 2026)
 
-**Status (25 Nov 2026):** every step is built: 1 to 5 and 8 in Radio Framework 0.9.0 to 0.14.0, D'thorga Framework 0.278.0 and 0.279.0
+**Status (1 Dec 2026):** every step is built: 1 to 5 and 8 in Radio Framework 0.9.0 to 0.14.0, D'thorga Framework 0.278.0 and 0.279.0
 and D'thorga Vehicles 0.117.0 to 0.117.3; step 6, [the picture link and remote guns](#step-6-the-picture-link-and-remote-guns-framework-02800-radio-0150),
 in Framework 0.280.0 and Radio 0.15.0; step 7a, [the route level](#step-7a-the-route-level-framework-02810), in Framework 0.281.0; step 7b,
 [the mechanitor level](#step-7b-the-mechanitor-level-framework-02820), in Framework 0.282.0; our own remote weapon station (MV8) in
@@ -8,7 +8,7 @@ Vehicles 0.119.0 and Framework 0.285.0 ([its record](vehicle-militarised-service
 Since then (26 Nov 2026): loops work at their stops (Framework 0.299.0 to 0.305.0), the base turret (Radio 0.18.0 to 0.20.0), and
 [step 9, an aircraft's round between places](#step-9-an-aircrafts-round-between-places-framework-03070) (Framework 0.307.0). Left: the
 buttons' own pictures (queued for night 16), crewless rounds, and the turret radio's measurement.
-Nothing is tested in game.
+Nothing is tested in game. [Step 10, crewless trucks in a caravan](#step-10-crewless-trucks-in-a-caravan-designed-1-dec-2026-not-built), is designed (the owner's cards of 1 Dec 2026), not built.
 
 The owner, 24 Nov 2026: "the real feature I wish to implement soon is autonomous vehicles and perhaps their weapon systems too, all
 via our radio framework." **[O]** It builds on what the owner chose on 18 and 19 Nov 2026 in
@@ -686,6 +686,87 @@ powered station's feedline never asks the air. Its hand is its place in the stat
 turrets take theirs after every radio of that kind. **Still to do: the measurement** with `perf.py` on the owner's colony, with several
 turrets placed, before and after (the radio's rule), asked of the owner first.
 
+## Step 10: crewless trucks in a caravan (designed 1 Dec 2026, not built)
+
+The owner, 1 Dec 2026: "Is there someway too we can initiate remote controlled vehicles via the caravan formation screen?" Vehicle
+Framework's caravan window refuses a vehicle with nobody for its driver's seat, so today a kitted truck needs a colonist aboard to join
+a caravan ("Give it a driver before it joins a caravan", the player guide). This step lets it go crewless.
+
+### The owner's cards (1 Dec 2026)
+
+| Question | The owner's choice | What it sets |
+| --- | --- | --- |
+| How crewless vehicles go from the caravan window | **Both, followers first** [O] | 10a: a kitted truck follows a crewed convoy. 10c: a caravan of only crewless trucks is sent as a supply run, driven by radio from home |
+| What keeps a follower following | **A radio link to the leader** [O] | The follower's remote control kit talks to the leader's: channels, reach and jamming apply. Not the route kit's sensors |
+| What radio the leader carries | **The remote control kit** [O] | One fitting, the same as the followers'; its data radio is the control end |
+| Who works the leader's radio | **Nobody: it is automatic** [O] | As real leader-follower truck convoys run: the leader's driver drives, the link carries the followers. No seat or colonist spent |
+| A follower's link fails on the world map | **The convoy stops and says why** [O] | The whole caravan halts with a message naming the truck and the reason, until the link returns or a colonist climbs into its driver's seat. Nothing is left behind |
+| The link on a map (arriving, an ambush, a visit) | **A real radio link** [O] | The radio's link budget between the two kits, with walls, hills, jamming and channels; lost, the follower does its lost-link choice |
+| How a crewless truck gets past "needs a driver" | **Keep the seat; the link counts as the driver** [O] | As step 3: Vehicle Framework says no, we say yes only while linked, so a fault of ours leaves the truck parked |
+
+### What Vehicle Framework checks [code: its source, 1 Dec 2026]
+
+- **The window**: `CaravanHelper.CanStartCaravan` (colonists against each vehicle's `PawnCountToOperate`) and
+  `CaravanFormation.CheckForErrors` ("not enough crew" where fewer are assigned than `PawnCountToOperate`).
+- **Forming**: `LordJob_FormAndSendVehicles.ResolveSeatingAssignments` and `AssignSeats` give drivers by `PawnCountToOperateLeft`; the
+  boarding stage already skips a member with no seat (`LordToil_PrepareCaravan_BoardVehicles`, line 55).
+- **Leaving**: `LordToil_PrepareCaravan_LeaveWithVehicles` reads `CanMoveFinal`, which is `HasEnoughOperators` (our postfix).
+- **The world map**: `VehicleCaravan.VehicleCantMove` reads `CanMoveFinal`, and its inspect text says when a vehicle lacks operators.
+
+So **one answer covers the window and forming**: a follower's `PawnCountToOperate` is 0 [A] (a postfix reading one cached field; the
+window draws it every frame). **Moving covers the rest**: the step-3 postfix on `HasEnoughOperators` answers yes for a follower while
+its link to the leader holds, on a map or off it.
+
+### How it works [A, unless marked]
+
+- **A follower** is a vehicle with a working remote control kit whose switch **"Crewless in a convoy"** is on [A: a switch on the
+  vehicle, so the window needs no new column; it shows only on kitted vehicles]. In the caravan window it needs nobody.
+- **A leader** is a vehicle in the same caravan with a working remote control kit and someone at its wheel [O: the kit; automatic].
+  The window refuses a caravan with followers and no leader, and says so. **Up to four followers per leader** [A: the 18 Nov choice of
+  four followers to a leader; the kit's channels decide in 10b].
+- **Forming and leaving** (on a map): each follower drives itself to the exit behind its leader, linked as in 10b.
+- **On the world map** the caravan moves as one, so a follower is linked while its kit and its leader's kit both work [A: same tile,
+  so reach never fails; nothing on the world map jams yet]. When one fails, the caravan halts [O] with a message naming the truck and
+  why (the kit's reason from Framework 0.396.0), and moves again once it works or a colonist sits in its driver's seat.
+- **Arriving on a map**, each follower takes **Follow** behind its leader. Follow today belongs to the route kit (step 7a); it is
+  opened to the remote control kit's radio as a second way to follow, by the source the vehicle carries [A].
+- **10c, all crewless**: a caravan window holding only followers and no leader is offered as **a supply run** to the chosen tile, driven
+  from home by radio under the supply-run settings [O: "Both"]; built after 10a and 10b.
+
+### The four questions
+
+- **What it lets the player do:** take more trucks on a trip than they have drivers, and spare colonists from driving into danger.
+- **What it stops them doing:** sending followers without a crewed leader; going on when a kit's power fails (the convoy halts).
+- **How it changes the way they play:** the leader becomes the vehicle to protect, and the kits' batteries matter on long trips.
+- **What outside notices:** the halt message and the lost-link letters; on a map, enemies and jammers, through the real link (10b).
+
+### Risk, and its setting
+
+**Moderate [A]:** a convoy can halt far from home when a kit's power fails; the player is told at once and can put a colonist in the
+seat. It never loses a vehicle or a person by itself. **A new setting, "Crewless trucks in caravans", on by default** [A], so it can be
+switched off apart from station driving.
+
+### Its cost (the radio's performance rule)
+
+- **The window and forming:** one cached field read per `PawnCountToOperate` call; the cache changes when the switch, the kit's power
+  or the crew changes.
+- **The world map:** each caravan with followers checks its kits once every 250 ticks (`Feeds.Works` on the leader and each follower;
+  nothing allocated). Caravans with no followers cost nothing.
+- **On a map (10b):** one more link per follower in the radio net's existing pass, only while a follower and its leader share the map;
+  nothing per tick. Following reuses step 7a's repathing.
+- **Measured** with `python scripts/perf.py` (asking first) once 10b is built.
+
+### Slices [A]
+
+| Slice | What | Mod |
+| --- | --- | --- |
+| 10a | The switch, the window and forming, the world-map halt, Follow from the remote kit on arrival | Framework, Radio |
+| 10b | The real link between follower and leader on a map: the leader's kit serves its followers as a station does, with channels | Radio |
+| 10c | A caravan of only followers sent as a supply run | Framework |
+
+**10a and 10b are built together before the first test** [A: the owner's rule of building the whole before a first test], since 10a
+alone would need a stand-in link on a map that 10b replaces.
+
 ## The four questions
 
 - **What it lets the player do:** send a truck where no colonist should go (a supply run past a raid, a fire, a toxic fallout zone),
@@ -747,6 +828,7 @@ turrets placed, before and after (the radio's rule), asked of the owner first.
 | 5 | The operator's job and work type. **Built in Radio 0.12.0** | Radio | 2 |
 | 6 | The picture link and remote guns. **Built in Framework 0.280.0 and Radio 0.15.0**, with the kit as a fitting for any vehicle; the remote guns are other authors' turrets no seat works until MV8 builds ours | Framework, Radio | 5 |
 | 7 | The route level (MV4) and mechanitor level (MV6) feeding the same comp. **Decided by card 25 Nov 2026** ([above](#step-7-the-route-and-mechanitor-levels-decided-25-nov-2026-not-built)): **7a, the route level, built in Framework 0.281.0**; **7b, the mechanitor level, built in Framework 0.282.0** | Framework | 3 |
+| 10 | Crewless trucks in a caravan, [above](#step-10-crewless-trucks-in-a-caravan-designed-1-dec-2026-not-built): **designed 1 Dec 2026, not built** | Framework, Radio | 3, 6, 7a |
 | 8 | Keeping to radio cover, [above](#step-8-keeping-to-radio-cover-framework-02790-radio-0140). **Built in Framework 0.279.0 and Radio 0.14.0; its cost still to be measured** | Framework, Radio | 3 |
 
 **Test rows** come with each step. **Settings**, as listed under risks, come with step 3 and step 6.
