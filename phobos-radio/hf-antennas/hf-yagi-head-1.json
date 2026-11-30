@@ -1,0 +1,51 @@
+{
+  "file": "hf-yagi-head-1.png",
+  "sha256": "03bedb152335ce9cf9d865d6ff27f3b58856439f36646ae4348bff4ebad103d8",
+  "date": "2026-11-30T18:01:48",
+  "prompt": "STRAIGHT TOP-DOWN VIEW, looking directly down from high above, as on a plan drawing. No side-on view, no perspective, no isometric angle, no tilt, no shadow cast on the ground.\n\nCreate an ORIGINAL game sprite part: the head of a three-element shortwave Yagi beam antenna, seen exactly from above, with no tower or mast under it. Image 1 is our approved antenna mast from the same game: match its outline weight, shading, palette and finish only; do not copy its shape or its camera.\n\nSquare canvas. The beam fills about 85 percent of the canvas width, centred, on a plain pure white background.\n\nA straight aluminium boom running from the left edge to the right edge of the beam, horizontal across the canvas; three long thin aluminium elements crossing it at right angles, evenly spaced along the boom, the one at the left end the longest, the middle one a little shorter, the one at the right end the shortest; on each element two small black trap pods, one on each side of the boom; at the centre of the boom a small square steel mounting plate with four bolts and a short black coax cable coiled beside it. Every rod is thin, with a thick near-black outline.\n\nStyle: a sprite part for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted aluminium, steel and black colours, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo text, letters, numbers, logos, labels, people, animals, ground or tower. No shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/hf-yagi-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1885,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 349
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 3641
+  },
+  "cost_usd": 0.0667,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 29.2,
+  "references": [
+    {
+      "image": "assets/phobos-radio/generated/hf-wire-mast/hf-wire-mast-2.png",
+      "sha256": "7256396c16da6a2f45142e5bd9d481ee782f676924c8ae3755894564db27b5a7",
+      "role": "our approved HF wire mast, the owner's pick: match its outline weight, shading, palette and finish only; do not copy its shape or camera"
+    }
+  ]
+}
