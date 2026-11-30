@@ -7,6 +7,8 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 ### Changed
 
+- **The all-mode transceiver stays an uncommon, dearer upgrade for the VHF desk** (the owner confirmed it on 30 Nov 2026, as
+  built in 0.89.0). Nothing in play changes.
 - **The art and sound records no longer ship in the mod's folder** (the owner's choice of 23 Nov 2026, in the docs rewrite).
   The notes saying how each picture and sound was made moved to the repository's assets folder, so installing the mod no longer
   copies them into the game's Mods folder; the next install leaves the old copies in its backup. Nothing a player sees changes.

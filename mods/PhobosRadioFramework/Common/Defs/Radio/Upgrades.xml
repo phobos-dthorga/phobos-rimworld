@@ -503,7 +503,7 @@
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
-  <!-- The all-mode transceiver for the VHF desk (the owner's answer, read by the agent: SSB on VHF is real but not common, so an upgrade, and dear; config/decisions.json vhf-all-mode-desk). Real basis: all-mode VHF/UHF sets such as Icom's IC-9700, named, not read. -->
+  <!-- The all-mode transceiver for the VHF desk (the owner's answer, read by the agent: SSB on VHF is real but not common, so an upgrade, and dear; confirmed by the owner on 30 Nov 2026). Real basis: all-mode VHF/UHF sets such as Icom's IC-9700, named, not read. -->
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeAllModeTransceiver</defName>
     <label>all-mode transceiver</label>

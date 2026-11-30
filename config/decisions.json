@@ -1,31 +1,4 @@
 {
  "schemaVersion": 1,
- "decisions": [
-  {
-   "id": "vhf-all-mode-desk",
-   "question": "The VHF desk is FM-only, so it cannot take the digital interface (digital rides on SSB). Should it get an all-mode transceiver upgrade?",
-   "context": "Asked by card on 30 Nov 2026; the answer was \"You can get SSB with VHF and sometimes, UHF, it's just not all that common\", read by the agent as a yes for an uncommon, dearer upgrade. Change it here if that reading is wrong.",
-   "options": [
-    {
-     "id": "uncommon-upgrade",
-     "label": "Yes, as an uncommon, dearer upgrade",
-     "detail": "SSB and CW on 2 m and 70 cm (like an IC-9700), priced above the other desk upgrades; with it the desk can take the digital interface. Convoys' FM radios still need FM."
-    },
-    {
-     "id": "desk-stays-fm",
-     "label": "No, the desk stays FM",
-     "detail": "Digital on the HF station and the radio terminal only."
-    },
-    {
-     "id": "later-own-record",
-     "label": "Later, in a record of its own",
-     "detail": "VHF weak-signal work (SSB, FT8, moonbounce-style) waits for its own design."
-    }
-   ],
-   "lean": "uncommon-upgrade",
-   "why": "The owner's answer says SSB on VHF is real but less common; an upgrade, not standard kit, matches that.",
-   "from": "docs/development/radio-hf-upgrades.md",
-   "asked": "2026-11-30"
-  }
- ]
+ "decisions": []
 }

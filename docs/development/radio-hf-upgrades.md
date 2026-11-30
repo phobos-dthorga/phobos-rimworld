@@ -73,7 +73,7 @@ lifelike extras, put as the first two cards.
 
 | # | Card | Chosen | Not chosen |
 | --- | --- | --- | --- |
-| 12 | An all-mode transceiver upgrade for the VHF desk (SSB and CW on 2 m and 70 cm), so it can take the digital interface | The owner's words: "You can get SSB with VHF and sometimes, UHF, it's just not all that common". **Read by the agent as yes, an uncommon, dearer upgrade**; held open in `config/decisions.json` (`vhf-all-mode-desk`) for the owner to change | Yes, all-mode upgrade (the agent's lean, as put). No, the desk stays FM. Later, in a record of its own |
+| 12 | An all-mode transceiver upgrade for the VHF desk (SSB and CW on 2 m and 70 cm), so it can take the digital interface | The owner's words: "You can get SSB with VHF and sometimes, UHF, it's just not all that common". **Read by the agent as yes, an uncommon, dearer upgrade**; **confirmed by the owner** on D'thorga Companion's Decisions page, 30 Nov 2026 (`vhf-all-mode-desk`) | Yes, all-mode upgrade (the agent's lean, as put). No, the desk stays FM. Later, in a record of its own |
 
 **A correction the agent made to card 6** [A]: the card said the operator's ear helps "Morse and digital". Digital is decoded by the
 computer, not by ear, so the ear shifts **Morse and SSB voice**; digital is unchanged by who sits at the desk.
@@ -104,7 +104,7 @@ The HF station gains the building upgrades comp it lacks, and the existing upgra
 - **The kit:** a **digital interface** upgrade (a computer and a sound-card interface) on **a station with SSB** (the owner's note):
   the HF station and the radio terminal (a computer and a software radio already, so its upgrade is cheaper). The VHF desk takes it only
   with the all-mode transceiver below.
-- **The all-mode transceiver** [O, card 12 as the agent reads it]: an uncommon, dearer upgrade on the VHF desk giving SSB and CW on 2 m
+- **The all-mode transceiver** [O, card 12; confirmed by the owner, 30 Nov 2026]: an uncommon, dearer upgrade on the VHF desk giving SSB and CW on 2 m
   and 70 cm (real basis: all-mode VHF/UHF sets such as Icom's IC-9700, named, not read). SSB voice is about 9 dB better than FM for the
   same power (2.4 kHz needing 10 dB against 12.5 kHz needing 12; the Modes' own figures), but only between ends that both have SSB:
   settlements' stations, the terminal, another all-mode desk. Convoys' FM radios still need FM.
