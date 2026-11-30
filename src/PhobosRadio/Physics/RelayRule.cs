@@ -83,4 +83,41 @@ public static class RelayRule
         for (int n = bestNode, k = bestHops; k >= 0 && n >= 0; n = came[k][n], k--) path.Insert(0, n);
         return new Chain(true, worst[bestHops][bestNode], path);
     }
+
+    /// <summary>
+    /// The best chain with the relays' classes breaking ties (Radio 0.125.0; the owner's answer of 1 Dec 2026 on the Decisions page, "Class
+    /// breaks ties"): the best chain over every relay first; then, class by class from the lowest (fixed kit before vehicles), the best
+    /// chain through relays of that class or lower, used if its worst hop is within <paramref name="tieDb"/> of the best's. So a fixed mast
+    /// is preferred where it costs little, and a call is never made much worse for it. Each hop is still asked at most once, across the
+    /// passes: the extra passes cost a search over margins already known, not another link sum.
+    /// </summary>
+    public static Chain BestByClass(int nodes, int start, Func<int, bool> isTarget, Func<int, bool> canRelay, Func<int, int, double?> hop, int maxHops,
+        Func<int, int> classOf, double tieDb)
+    {
+        var asked = new Dictionary<(int, int), double?>();
+        double? Hop(int a, int b)
+        {
+            var key = a < b ? (a, b) : (b, a);
+            if (!asked.TryGetValue(key, out var margin)) asked[key] = margin = hop(a, b);
+            return margin;
+        }
+
+        Chain best = Best(nodes, start, isTarget, canRelay, Hop, maxHops);
+        if (!best.Found || best.Relays == 0) return best;
+        var used = 0;
+        for (var i = 1; i < best.Path.Count - 1; i++) used = Math.Max(used, classOf(best.Path[i]));
+        var lower = new SortedSet<int>();
+        for (var i = 0; i < nodes; i++)
+        {
+            if (i == start || isTarget(i) || !canRelay(i)) continue;
+            var c = classOf(i);
+            if (c < used) lower.Add(c);
+        }
+        foreach (var c in lower)
+        {
+            var chain = Best(nodes, start, isTarget, i => canRelay(i) && classOf(i) <= c, Hop, maxHops);
+            if (chain.Found && chain.WorstMarginDb >= best.WorstMarginDb - tieDb) return chain;
+        }
+        return best;
+    }
 }

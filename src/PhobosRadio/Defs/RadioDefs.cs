@@ -350,6 +350,11 @@ public class RadioRulesDef : Def
     public int worldCoverMaxPlaces = 24;
     /// <summary>The most hops a relayed call may take (Radio 0.22.0): two relays, three hops (radio-autonomy's lean, agent default).</summary>
     public int maxRelayHops = 3;
+    /// <summary>
+    /// Radio 0.125.0 (the owner's answer of 1 Dec 2026, "Class breaks ties"): a chain through fixed kit alone is used over one through a
+    /// vehicle when its worst hop is within this many dB of the best's [authored: "a few dB"].
+    /// </summary>
+    public float relayClassTieDb = 3f;
     /// <summary>How many 25 kHz channels a repeater has between tiles (Radio 0.24.0): one pair, in and out, as the relay design leans
     /// (agent default). A relay node can name its own (a relay post's two repeaters).</summary>
     public int repeaterChannels = 2;

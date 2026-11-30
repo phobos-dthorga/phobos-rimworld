@@ -55,6 +55,38 @@ public class RelayRuleTests
         Assert.False(Line(margins, 3, canRelay: i => i != 1).Found);
     }
 
+    /// <summary>Start 0, relay 1 a vehicle (class 2), relay 2 fixed kit (class 1), target 3; a tie within 3 dB.</summary>
+    static RelayRule.Chain ByClass(Dictionary<(int, int), double> margins, double tieDb = 3) =>
+        RelayRule.BestByClass(4, 0, i => i == 3, _ => true,
+            (a, b) => margins.TryGetValue((System.Math.Min(a, b), System.Math.Max(a, b)), out var m) ? m : null, 3, i => i == 1 ? 2 : 1, tieDb);
+
+    [Fact]
+    public void FixedKitWinsATie()
+    {
+        // Through the vehicle 10 dB, through the mast 8 dB: within 3 dB, so the mast.
+        var chain = ByClass(new() { [(0, 1)] = 10, [(1, 3)] = 10, [(0, 2)] = 8, [(2, 3)] = 8 });
+        Assert.Equal(new[] { 0, 2, 3 }, chain.Path);
+        Assert.Equal(8, chain.WorstMarginDb);
+    }
+
+    [Fact]
+    public void AClearlyBetterVehicleStillWins()
+    {
+        // Through the vehicle 20 dB, through the mast 8 dB: far outside the tie, so the vehicle.
+        var chain = ByClass(new() { [(0, 1)] = 20, [(1, 3)] = 20, [(0, 2)] = 8, [(2, 3)] = 8 });
+        Assert.Equal(new[] { 0, 1, 3 }, chain.Path);
+        Assert.Equal(20, chain.WorstMarginDb);
+    }
+
+    [Fact]
+    public void FixedKitAloneAndDirectLinksAreUnchanged()
+    {
+        var chain = ByClass(new() { [(0, 3)] = 15, [(0, 2)] = 30, [(2, 3)] = 30 }, tieDb: 20);
+        Assert.True(chain.Found);
+        Assert.Equal(30, chain.WorstMarginDb);
+        Assert.Equal(new[] { 0, 3 }, ByClass(new() { [(0, 3)] = 15 }).Path);
+    }
+
     [Fact]
     public void NoLinkNoChain()
     {

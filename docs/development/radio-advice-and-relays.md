@@ -306,8 +306,9 @@ UHF.
 0.120.0; the owner's thought of 1 Dec 2026 that relays be "first-class", then "second-class, third-class"). A colonist's call home is
 tried class by class: a station or its repeater, then a cross-band vehicle, and only when neither carries an urgent call, another
 colonist who hears it and reaches home by kit. It needs nothing new from the relays between tiles: the relaying colonist's own way home
-is one of the first two classes. Whether a class rank should also order chains between tiles is open
-([Decisions](radio-life-on-the-air.md#relays-a-class-at-a-time)).
+is one of the first two classes. **Between tiles, class breaks ties** (the owner's answer of 1 Dec 2026; Radio 0.125.0): a chain
+through fixed kit alone is used over one through a vehicle or convoy when it is within 3 dB [A] of the best
+([the classes](radio-life-on-the-air.md#relays-a-class-at-a-time)).
 
 ### The rules
 

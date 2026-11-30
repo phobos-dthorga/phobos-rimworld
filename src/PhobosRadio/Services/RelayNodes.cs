@@ -142,9 +142,17 @@ public static class RelayNodes
             if (other.Owner != relay.Owner) nodes.Add(other);
         int firstTarget = nodes.Count;
         nodes.AddRange(targets);
-        RelayRule.Chain chain = RelayRule.Best(nodes.Count, 0, i => i >= firstTarget, i => i < firstTarget, (a, b) => HopMargin(nodes[a], nodes[b], rules), hops);
+        RelayRule.Chain chain = RelayRule.BestByClass(nodes.Count, 0, i => i >= firstTarget, i => i < firstTarget, (a, b) => HopMargin(nodes[a], nodes[b], rules),
+            hops, i => (int)ClassOf(nodes[i]), rules.relayClassTieDb);
         return chain.Found ? chain.WorstMarginDb : null;
     }
+
+    /// <summary>
+    /// A relay's class between tiles (Radio 0.125.0; the owner's answer of 1 Dec 2026, "Class breaks ties"): a vehicle or a convoy is
+    /// <see cref="RelayClass.Vehicle"/>; everything else (a mast, a relay post, a home station's repeater, a satellite) is fixed kit,
+    /// <see cref="RelayClass.Station"/>. People never relay between tiles.
+    /// </summary>
+    public static RelayClass ClassOf(RelayNode node) => node.Owner is Pawn or RimWorld.Planet.Caravan ? RelayClass.Vehicle : RelayClass.Station;
 
     /// <summary>
     /// The best chain from one end to any of the targets, through the relays, on the world map: the hops' distances at the rules' metres
@@ -174,7 +182,9 @@ public static class RelayNodes
         int firstTarget = nodes.Count;
         nodes.AddRange(targets);
         double? Hop(int a, int b) => HopMargin(nodes[a], nodes[b], rules);
-        RelayRule.Chain chain = RelayRule.Best(nodes.Count, 0, i => i >= firstTarget, i => i < firstTarget, Hop, rules.maxRelayHops);
+        // Radio 0.125.0: the relays' classes break ties, fixed kit before vehicles (the owner's answer of 1 Dec 2026).
+        RelayRule.Chain chain = RelayRule.BestByClass(nodes.Count, 0, i => i >= firstTarget, i => i < firstTarget, Hop, rules.maxRelayHops,
+            i => (int)ClassOf(nodes[i]), rules.relayClassTieDb);
         // The busy line is the convoy's own reach home's; a search aimed at one colony leaves it alone.
         bool own = Equals(holder, from.Owner);
         if (own) busy.Remove(from.Owner);

@@ -166,7 +166,9 @@ tiles**, or **26 with a Datum's mast up** (Raise the mast, at a halt). In reach:
 - **Calls pass through relays**: a convoy of yours **standing still**, or a vehicle **left at a depot**, with a radio and the **repeater
   kit** fitted (a Datum's mast lifts it), or a **relay mast** (Put up a relay mast, on a stopped convoy: 60 steel and 4 components). Up to
   two relays; the convoy's line names them. A relay mast stands until you take it down from the world map. **Hills reach further**: small
-  hills lift an aerial 30 m, large hills 100 m, mountains 300 m.
+  hills lift an aerial 30 m, large hills 100 m, mountains 300 m. **Fixed relays come first** (from 0.125.0): when a way through masts,
+  relay posts, repeaters and satellites alone is about as good (within about 3 dB) as one through a vehicle or convoy, the fixed one
+  carries the call.
 - **High ground on the way blocks the signal** (from 0.41.0): the hills and mountains of the tiles between a convoy and home stand
   in the line between the two aerials. Grazing it costs a little; in a range's shadow the call is lost, and UHF loses more than VHF.
   The convoy's line says when ground is the reason. **Raise the mast, halt on a hill, put a relay on the high ground, or go round.**

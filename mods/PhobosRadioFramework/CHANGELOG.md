@@ -30,6 +30,17 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.125.0] - 2026-12-01 - Draft
+
+Fixed relays first
+
+### Changed
+
+- **A call between tiles prefers fixed relays when it costs little** (the owner's answer of 1 Dec 2026, "Class breaks ties"). Where a
+  chain through masts, relay posts, home repeaters or satellites alone is within about 3 dB of the best chain through a vehicle or a
+  convoy, the fixed one carries the call, leaving vehicles and aircraft free. A call is never made much weaker for it. Not yet tested
+  in game.
+
 ## [0.124.0] - 2026-12-01 - Draft
 
 Strange signals at night

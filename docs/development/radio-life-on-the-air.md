@@ -856,8 +856,12 @@ decides a colonist's way home **class by class**, kit before people:
 
 The agent leans against a deep tree of C# classes (a base relay class with a subclass per kind): the kinds come from tie-in assemblies
 and differ in data (height, channels, who owns them), not in behaviour, so one record and a class rank serve better than inheritance.
-How far to take the rank between tiles (should a chain through a fixed mast beat a stronger one through a halted convoy?) is a question on
-the Decisions page (`relay-classes-between-tiles`).
+How far to take the rank between tiles was put on the Decisions page the same night; **the owner's answer: "Class breaks ties"** [O]
+(the other options: class first, then signal; leave between tiles as it is). Built in Radio Framework 0.125.0: the best chain is found
+as before, then a chain through fixed kit alone (masts, relay posts, home repeaters, satellites) is used instead of one through a
+vehicle or a convoy when its worst hop is within **3 dB** [A] of the best. A call is never made more than that much worse for it, and
+vehicles and aircraft are left free for their own work. Cost: the extra search reads hop margins already worked out, never a new link
+sum (`RelayRule.BestByClass`, tested).
 
 ### RN19, a person as a relay (Radio Framework 0.120.0)
 

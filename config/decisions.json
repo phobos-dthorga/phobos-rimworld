@@ -47,32 +47,6 @@
       ],
       "lean": "when-missing",
       "why": "The group switches already set people in advance; one more button on every colonist buys little."
-    },
-    {
-      "id": "relay-classes-between-tiles",
-      "asked": "2026-12-01",
-      "from": "docs/development/radio-life-on-the-air.md#relays-a-class-at-a-time (Radio Framework 0.120.0)",
-      "question": "Relays as classes: should the class order (fixed kit, then vehicles, then people) also decide which chain carries a call between world tiles?",
-      "context": "Your thought tonight: relays first-class, then second-class, third-class. Built in 0.120.0, on a map: a station or its repeater first, then a cross-band vehicle, then a colonist relaying (urgent calls only). Between tiles today, every relay (mast, relay post, home repeater, satellite, halted convoy, aircraft) is one kind of hop, and the chain with the best worst hop wins, whatever it passes through.",
-      "options": [
-        {
-          "id": "ties-only",
-          "label": "Class breaks ties",
-          "detail": "The best signal still wins; between two chains about as good (within a few dB), the one through fixed kit is used, leaving convoys and aircraft free. Small change, nothing lost."
-        },
-        {
-          "id": "class-first",
-          "label": "Class first, then signal",
-          "detail": "Any chain through fixed kit alone beats one through a vehicle, even a weaker one that still works. More dependable feel, but calls can be fainter than they need be."
-        },
-        {
-          "id": "as-built",
-          "label": "Leave between tiles as it is",
-          "detail": "Classes only on the map, where people come last. Between tiles the best signal always wins."
-        }
-      ],
-      "lean": "ties-only",
-      "why": "It honours the order you described without ever making a call worse: fixed kit is preferred where it costs nothing, and vehicles and aircraft are left free for their own work."
     }
   ]
 }
