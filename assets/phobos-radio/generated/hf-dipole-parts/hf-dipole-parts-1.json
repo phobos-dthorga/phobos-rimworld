@@ -1,0 +1,51 @@
+{
+  "file": "hf-dipole-parts-1.png",
+  "sha256": "ce0f1fb8e6199fd55ea039bce6e8cac6db9114ff97c71c25a15a89c24af2c18a",
+  "date": "2026-11-28T05:45:27",
+  "prompt": "GAME SPRITE PARTS SHEET. Four separate small objects in one row, each seen from above at a slight angle, well apart from each other with plenty of white space between them, all the same size, on a plain pure white background.\n\nCreate ORIGINAL game sprite parts for a wire radio antenna. Image 1 is our approved antenna from the same game: match its outline weight, shading, palette and finish only. Do NOT copy its shape.\n\nLandscape canvas. From left to right:\n1. A small grey weatherproof box (the antenna's centre feed) with a short black coax cable hanging down from its underside and two small terminal posts on its sides.\n2. A loading coil: a short fat cylinder of copper wire wound on a white former, with a small eye at each end.\n3. A white ceramic egg insulator with a short loop of steel wire through each end.\n4. A steel ground peg with a ring at its top, driven into a tiny patch of earth.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted grey, copper, white and steel colours, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo text, letters, numbers, logos, labels, people or ground beyond the peg's tiny patch. No shadow outside the objects. No wires joining the four objects.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/hf-kit-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1004,
+    "input_tokens_details": {
+      "image_tokens": 704,
+      "text_tokens": 300
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 2376
+  },
+  "cost_usd": 0.0483,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 19.8,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Mast.png",
+      "sha256": "bd538397cac78e79d5c6897307349910f249fdeca835e425794503268d867bb6",
+      "role": "our approved VHF mast antenna from the same mod: match its outline weight, shading, palette and finish only; do not copy its shape"
+    }
+  ]
+}
