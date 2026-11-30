@@ -70,6 +70,25 @@ public class DipoleLayoutTests
     }
 
     [Fact]
+    public void AnInvertedLHasAMastAtEachEndItsTunerBesideTheNearOneAndAWireUpThenAcross()
+    {
+        // Radio 0.109.0: the wire climbs from the tuner's feed-through to the near mast's top, then runs across to the far one.
+        var pieces = DipoleLayout.Pieces(DipoleShape.InvertedL, 30, 4.5, 1.5, DipoleLayout.Foot, false, Small, Small, Small, Small,
+            tuner: (0.6, 1.4));
+        var masts = pieces.Where(p => p.Part == "mast").Select(p => p.X).OrderBy(x => x).ToList();
+        Assert.Equal(new[] { -14.5, 14.5 }, masts);
+        var tuner = pieces.Single(p => p.Part == "tuner");
+        Assert.Equal(-14.5 + DipoleLayout.InvertedLTunerStep, tuner.X, 3);
+        double top = 4.5 * DipoleLayout.Foot - 4.5 * 0.03;
+        var wires = pieces.Where(p => p.Part == "wire").ToList();
+        // The upright part: steep, from low by the tuner to the near mast's top.
+        Assert.Contains(wires, w => System.Math.Abs(w.AngleDegrees) > 60 && w.X < -13);
+        Assert.True(wires.Where(w => System.Math.Abs(w.AngleDegrees) < 10).Sum(w => w.Width) >= 28);
+        Assert.All(wires.Where(w => System.Math.Abs(w.AngleDegrees) < 10), w => Assert.InRange(w.Z, top - 0.2, top));
+        Assert.DoesNotContain(pieces, p => p.Part is "feed" or "coax" or "coil" or "peg");
+    }
+
+    [Fact]
     public void ATallerMastLiftsTheWire()
     {
         double low = Lay(DipoleShape.Flat).Where(p => p.Part == "wire").Max(w => w.Z);

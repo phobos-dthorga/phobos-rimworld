@@ -126,6 +126,7 @@
     <comps>
       <li Class="Phobos.Radio.CompProperties_Radio">
         <bands>
+          <li>PhobosRadio_HF160</li>
           <li>PhobosRadio_HF80</li>
           <li>PhobosRadio_HF40</li>
           <li>PhobosRadio_HF30</li>
@@ -161,6 +162,7 @@
     <comps>
       <li Class="Phobos.Radio.CompProperties_Radio">
         <bands>
+          <li>PhobosRadio_HF160</li>
           <li>PhobosRadio_HF80</li>
           <li>PhobosRadio_HF40</li>
           <li>PhobosRadio_HF30</li>
@@ -197,6 +199,7 @@
     <comps>
       <li Class="Phobos.Radio.CompProperties_Radio">
         <bands>
+          <li>PhobosRadio_HF160</li>
           <li>PhobosRadio_HF80</li>
           <li>PhobosRadio_HF40</li>
           <li>PhobosRadio_HF30</li>
@@ -309,6 +312,7 @@
     <needsGrant>HfAntennaWhip</needsGrant>
     <gainDbi>-6</gainDbi>
     <gainByBand>
+      <li><band>PhobosRadio_HF160</band><gainDbi>-25</gainDbi></li>
       <li><band>PhobosRadio_HF80</band><gainDbi>-18</gainDbi></li>
       <li><band>PhobosRadio_HF40</band><gainDbi>-11</gainDbi></li>
       <li><band>PhobosRadio_HF30</band><gainDbi>-8.5</gainDbi></li>
@@ -327,6 +331,7 @@
     <needsGrant>HfAntennaTunedWhip</needsGrant>
     <gainDbi>-3</gainDbi>
     <gainByBand>
+      <li><band>PhobosRadio_HF160</band><gainDbi>-19</gainDbi></li>
       <li><band>PhobosRadio_HF80</band><gainDbi>-12</gainDbi></li>
       <li><band>PhobosRadio_HF40</band><gainDbi>-7</gainDbi></li>
       <li><band>PhobosRadio_HF30</band><gainDbi>-5</gainDbi></li>
@@ -357,6 +362,7 @@
     <needsGrant>HfAntennaAircraftWire</needsGrant>
     <gainDbi>-6</gainDbi>
     <gainByBand>
+      <li><band>PhobosRadio_HF160</band><gainDbi>-23</gainDbi></li>
       <li><band>PhobosRadio_HF80</band><gainDbi>-16</gainDbi></li>
       <li><band>PhobosRadio_HF40</band><gainDbi>-10</gainDbi></li>
       <li><band>PhobosRadio_HF30</band><gainDbi>-8</gainDbi></li>

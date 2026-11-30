@@ -14,6 +14,9 @@ public enum DipoleShape
     Short,
     /// <summary>A long wire (Radio 0.97.0): its automatic tuner on a post at the near end, a mast at the far end, the wire sloping up between.</summary>
     LongWire,
+    /// <summary>An inverted L (Radio 0.109.0): a mast at each end, the tuner standing beside the near one, the wire up the near mast from
+    /// the tuner's feed-through and then across to the far mast's top.</summary>
+    InvertedL,
 }
 
 /// <summary>One piece of a dipole's picture: which part, its centre and size in cells from the building's centre (x east, z north), its
@@ -39,6 +42,9 @@ public static class DipoleLayout
     /// <summary>The long wire's tuner picture (Radio 0.97.0): its footing's share down from its top, and its feed-through's (measured from
     /// the owner's pick, hf-autotuner-2).</summary>
     public const double TunerFoot = 0.86, TunerTop = 0.04;
+    /// <summary>How far along from the inverted L's near mast its tuner stands, in cells (Radio 0.109.0; authored, clear of the mast's
+    /// guys as drawn). compose_dipoles.py's INVERTED_L_STEP must match.</summary>
+    public const double InvertedLTunerStep = 0.9;
     const int SagSteps = 6;
 
     /// <summary>The pieces for a dipole <paramref name="length"/> cells long, its mast pictures <paramref name="mastCells"/> tall and
@@ -121,6 +127,24 @@ public static class DipoleLayout
             var lead = Sagged(feedThrough, Top(b), 0.15);
             Wire(lead, 2);
             On("insulator", insulator, lead, 0.96, 4);
+            return pieces;
+        }
+        if (shape == DipoleShape.InvertedL)
+        {
+            // Radio 0.109.0: the tuner a step along from the near mast's foot, the wire from its feed-through to the near mast's top (the
+            // upright part, drawn as it climbs beside the mast), then across with a little sag to the far mast's top.
+            var (tw, th) = tuner ?? (0.6, 1.4);
+            var beside = Ground(a + InvertedLTunerStep);
+            pieces.Add(new DipolePiece("tuner", beside.x, beside.z + th * (TunerFoot - 0.5), tw, th, 0, 3));
+            (double x, double z) feedThrough = (beside.x, beside.z + th * (TunerFoot - TunerTop));
+            int order = alongZ ? 3 : 0;
+            Mast(a, order);
+            Mast(b, order);
+            Wire(new List<(double x, double z)> { feedThrough, Top(a) }, 2);
+            var across = Sagged(Top(a), Top(b), 0.12);
+            Wire(across, 2);
+            On("insulator", insulator, across, 0.04, 4);
+            On("insulator", insulator, across, 0.96, 4);
             return pieces;
         }
         var wire = Sagged(Top(a), Top(b), shape == DipoleShape.Flat ? 0.12 : 0.08);

@@ -305,6 +305,17 @@
       <li>PhobosRadio_Dipole15Vee</li>
       <li>PhobosRadio_Dipole10Flat</li>
       <li>PhobosRadio_Dipole10Vee</li>
+      <!-- Radio 0.109.0: the WARC dipoles (missed in 0.108.0), 160 m and the inverted L. -->
+      <li>PhobosRadio_Dipole30Flat</li>
+      <li>PhobosRadio_Dipole30Vee</li>
+      <li>PhobosRadio_Dipole17Flat</li>
+      <li>PhobosRadio_Dipole17Vee</li>
+      <li>PhobosRadio_Dipole12Flat</li>
+      <li>PhobosRadio_Dipole12Vee</li>
+      <li>PhobosRadio_Dipole160Flat</li>
+      <li>PhobosRadio_Dipole160Vee</li>
+      <li>PhobosRadio_Dipole160Short</li>
+      <li>PhobosRadio_HfInvertedL</li>
     </buildings>
     <costList>
       <Steel>30</Steel>
@@ -336,6 +347,17 @@
       <li>PhobosRadio_Dipole15Vee</li>
       <li>PhobosRadio_Dipole10Flat</li>
       <li>PhobosRadio_Dipole10Vee</li>
+      <!-- Radio 0.109.0: the WARC dipoles (missed in 0.108.0), 160 m and the inverted L. -->
+      <li>PhobosRadio_Dipole30Flat</li>
+      <li>PhobosRadio_Dipole30Vee</li>
+      <li>PhobosRadio_Dipole17Flat</li>
+      <li>PhobosRadio_Dipole17Vee</li>
+      <li>PhobosRadio_Dipole12Flat</li>
+      <li>PhobosRadio_Dipole12Vee</li>
+      <li>PhobosRadio_Dipole160Flat</li>
+      <li>PhobosRadio_Dipole160Vee</li>
+      <li>PhobosRadio_Dipole160Short</li>
+      <li>PhobosRadio_HfInvertedL</li>
     </buildings>
     <costList>
       <Steel>200</Steel>
@@ -353,6 +375,35 @@
        each half a wave long for a higher band whose wire fits within the dipole's span, so one antenna works several bands, each half a
        decibel below a dipole of its own (authored). On the flat dipoles and inverted Vs; a shortened dipole's coils leave no room for them.
        Costs and work authored. -->
+  <!-- Radio 0.109.0: the 160 m dipoles' fan. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeFanDipole160</defName>
+    <label>fan wires (80 m to 10 m)</label>
+    <description>Eight more wires hung from the same feed point, each half a wave long for 80, 40, 30, 20, 17, 15, 12 or 10 m. The one antenna then works every HF band, each a little weaker than a dipole of its own.</description>
+    <buildings>
+      <li>PhobosRadio_Dipole160Flat</li>
+      <li>PhobosRadio_Dipole160Vee</li>
+    </buildings>
+    <costList>
+      <Steel>40</Steel>
+    </costList>
+    <work>1200</work>
+    <constructionSkill>4</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <figures>
+      <li><name>hf80Band</name><value>1</value></li>
+      <li><name>hf40Band</name><value>1</value></li>
+      <li><name>hf30Band</name><value>1</value></li>
+      <li><name>hf20Band</name><value>1</value></li>
+      <li><name>hf17Band</name><value>1</value></li>
+      <li><name>hf15Band</name><value>1</value></li>
+      <li><name>hf12Band</name><value>1</value></li>
+      <li><name>hf10Band</name><value>1</value></li>
+      <!-- Each band the fan adds, against a dipole of its own (Phobos.Radio.Services.RadioUpgrades.FanBandLossDb; authored). -->
+      <li><name>fanBandLossDb</name><value>0.5</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeFanDipole80</defName>
     <label>fan wires (40 m to 10 m)</label>

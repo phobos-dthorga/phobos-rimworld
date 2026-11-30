@@ -23,8 +23,10 @@ SUNSPOTS = [0, 50, 100, 150, 200]
 LATITUDES = list(range(-80, 81, 10))
 # Path lengths in km, to about half way round (a RimWorld planet at HF's 30 km a tile is about 40,000 km round).
 DISTANCES = [50, 100, 200, 300, 500, 750, 1000, 1500, 2000, 2500, 3000, 4000, 5000, 6000, 8000, 10000, 12500, 15000, 19000]
-# Amateur bands VOACAP covers (2 to 30 MHz), at a frequency in each; 160 m lies below VOACAP's range.
-BANDS = {"80m": 3.60, "40m": 7.10, "30m": 10.12, "20m": 14.20, "17m": 18.10, "15m": 21.20, "12m": 24.94, "10m": 28.50}
+# The amateur HF bands, at a frequency in each. VOACAP is stated for 2 to 30 MHz; 160 m (Radio 0.109.0) is run at 1.84 MHz, below that
+# floor: its absorption term varies smoothly there, and on a probe of 30 Nov 2026 its 1.85 MHz losses came within 2 dB of its own 2.0 MHz
+# ones, so the figures are a mild extrapolation, labelled as such (docs/development/radio-hf.md).
+BANDS = {"160m": 1.84, "80m": 3.60, "40m": 7.10, "30m": 10.12, "20m": 14.20, "17m": 18.10, "15m": 21.20, "12m": 24.94, "10m": 28.50}
 LONGITUDES = [-90, 0, 90, 180]
 BEARINGS = [0, 90]
 # Man-made noise at 3 MHz in VOACAP's scale (-dBW/Hz): 164 is "remote", leaving mostly natural noise; a colony's own sources are the

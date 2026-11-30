@@ -91,7 +91,7 @@ public class Building_PhobosDipole : Building
         Material feed = Mat("HfFeed"), coil = Mat("HfCoil"), insulator = Mat("HfInsulator"), peg = Mat("HfPeg");
         double foot = kind == 2 ? DipoleLayout.TowerFoot : DipoleLayout.Foot;
         List<DipolePiece> pieces = DipoleLayout.Pieces(ext.shape, length, mastCells, mastWidth, foot, alongZ, SizeOf(feed, 0.32), SizeOf(coil, 0.42),
-            SizeOf(insulator, 0.26), TallAs(peg, 0.32), FanLengths(length), ext.shape == DipoleShape.LongWire ? TallAs(Mat("HfAutoTuner"), TunerCells) : null);
+            SizeOf(insulator, 0.26), TallAs(peg, 0.32), FanLengths(length), ext.shape is DipoleShape.LongWire or DipoleShape.InvertedL ? TallAs(Mat("HfAutoTuner"), TunerCells) : null);
         if (kind > 0 && Seen.Wants("radio.hf-mast", this, MastPaths[kind]))
             Seen.Note("radio.hf-mast", this, def.label + " on " + MastPaths[kind], MastPaths[kind]);
         Vector3 centre = DrawPos;

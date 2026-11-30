@@ -435,13 +435,14 @@ Construction **6 or more**, free and in radio touch.
 
 ## HF radio
 
-**Research HF radio, build an HF station, and run coax to a dipole outside.** HF (all eight amateur bands from 80 m to 10 m, single-sideband
+**Research HF radio, build an HF station, and run coax to a dipole outside.** HF (all nine amateur bands from 160 m to 10 m, single-sideband
 voice) is the long-distance radio: along the ground a tile or two, and **round the world by the sky when a band is open**:
 
 - **A dipole for each band**, turned as you place it:
 
   | Band | Flat (best signal) | Inverted V (one mast, a decibel less) | Shortened (coils, several decibels less) |
   | --- | --- | --- | --- |
+  | **160 m**, the top band | 80 cells | 57 cells | 27 cells |
   | **80 m**, the night band | 41 cells | 29 cells | 14 cells |
   | **40 m** | 21 cells | 14 cells | 6 cells |
   | **30 m**, the quiet band | 14 cells | 10 cells | none |
@@ -455,17 +456,22 @@ voice) is the long-distance radio: along the ground a tile or two, and **round t
   where it points, and weak to the sides and behind. **Its rotator turns it for you**: to the colony's latest far call (a town you call,
   a caravan answering the roll call), or, by its button, to the weakest call, or sweeping slowly round while nothing is on. One
   direction at a time: a call the other way may be lost while it points elsewhere.
-- **One antenna for every band**: the **trap vertical** (1 cell, upright on its radials) reaches along the ground as only an upright
-  antenna can and throws its signal low for far places; the **long wire** (15 cells, its own tuner at the near end) is cheap and works
+- **One antenna for every band**: the **trap vertical** (1 cell, upright on its radials; every band from 80 m up) reaches along the
+  ground as only an upright antenna can and throws its signal low for far places; the **long wire** (15 cells, its own tuner at the near end) is cheap and works
   every band, a few decibels below a dipole. **The HF station's inspect text shows each antenna's SWR** by band: matched, matched by the
   set's tuner (a little more lost in the cable), matched at the antenna, or beyond the tuner, when power comes back and is lost.
-- **Fan wires** (a flat dipole's or inverted V's Upgrades button, on 80, 40 and 20 m) hang more wires from the same feed, so one
+- **Fan wires** (a flat dipole's or inverted V's Upgrades button, on 160, 80, 40 and 20 m) hang more wires from the same feed, so one
   antenna works every higher band, each a little weaker than a dipole of its own.
 - **15 m and 10 m follow the sun's cycle**: open far by day for years when the sun is busy, shut most of the quiet years. The HF
   bands tab shows which.
+- **160 m, the top band**, is the lowest: by day the sky swallows it, but along the ground from an upright antenna it reaches
+  furthest of all; by night it covers the region round you, and far away in the long nights of winter. It is noisy, and its
+  dipoles are huge, so its own upright antenna is the **inverted L** (30 cells: a wire up a mast and across to a second one, a tuner
+  at its foot; 160 m and 80 m). The manpack's whip is far too short for it; vehicle sets work it, weakly.
 - **The narrow bands between them (30 m, 17 m and 12 m)** behave like their neighbours: 30 m sits between 40 m and 20 m and is
   rarely shut; 17 m stays open for far places a little longer than 15 m as the sun quietens; 12 m is a busy sun's band. The trap
-  vertical works them only through the station's tuner, a little weaker than on its own bands.
+  vertical works them only through the station's tuner, a little weaker than on its own bands. By custom 30 m is kept for Morse and
+  digital modes; the game leaves that to you.
 - **The manpack radio** is worn like a hand-held: twenty watts and a tall whip.
 - **Along the ground HF reaches a tile or two from an upright whip** (a tile is about 30 km for HF), much further over the sea, and
   little from a flat dipole, whose strength is the sky. A caravan with a manpack near home stays in touch with an HF station that

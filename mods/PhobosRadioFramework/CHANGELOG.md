@@ -23,6 +23,27 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.111.0] - 2026-11-30 - Draft
+
+160 m, the top band, and the inverted L
+
+### Added
+
+- **160 m, the top band** (the owner's card of 30 Nov 2026), the lowest HF band, 1.8 to 1.875 MHz: by day the sky swallows it, but
+  along the ground from an upright antenna it reaches furthest of all; by night it covers the region round you, and far away in
+  winter. Noisy. Its sky tables are VOACAP's run just below the frequencies it is made for, a mild stretch, labelled in the
+  record. The HF station, the long wire (weakly), other factions' settlement radios and the vehicle HF sets (very weakly) work it;
+  the manpack's whip and the trap vertical do not. Not yet tested in game.
+- **Three 160 m dipoles**: flat (80 cells), inverted V (57) and shortened (27), drawn as the 80 m ones, with fan wires for every
+  higher band. Agent-authored costs.
+- **The inverted L**: a wire up a mast and across thirty cells to a second one, its tuner at its foot, for 160 m and 80 m. Upright,
+  so along the ground it carries as the trap vertical does, and it hears a little more of the colony's noise. Agent-authored figures.
+
+### Fixed
+
+- **The WARC dipoles (0.108.0) take the telescopic mast and the lattice tower**, as that entry said they did; they had been left off
+  both upgrades' lists.
+
 ## [0.110.0] - 2026-11-30 - Draft
 
 The radio on the telly (HF station upgrades, slice G)

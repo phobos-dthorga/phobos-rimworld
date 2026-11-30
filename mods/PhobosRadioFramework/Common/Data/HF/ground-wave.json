@@ -2,6 +2,7 @@
  "made": "2026-11-30",
  "from": "NTIA/ITS LFMF (commit 5fd4962)",
  "bands": [
+  "160m",
   "80m",
   "40m",
   "30m",
@@ -11,7 +12,7 @@
   "12m",
   "10m"
  ],
- "bytes": 55408,
+ "bytes": 62322,
  "grounds": [
   "sea",
   "wet",

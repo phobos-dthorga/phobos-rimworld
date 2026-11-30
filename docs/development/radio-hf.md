@@ -413,6 +413,55 @@ bands: the full run (above) had made every band's results, so the work was packi
 **Cost** [A]: the sky table is read once at load into memory, about 4.3 MB more; a call looks up one more band index per band a radio
 names, as before. Nothing new runs per tick. **Not yet tested in game.**
 
+## 160 m, the top band (Radio 0.111.0, 30 Nov 2026)
+
+The owner's card of 30 Nov 2026, "160 m, the top band", with two more answered by card the same day: the trap vertical stays tuned by
+the set's tuner on the WARC bands (as built in 0.108.0), and 30 m stays open to every mode, its band plan mentioned in the guide only.
+
+**The four questions** [A]:
+
+| Question | Answer |
+| --- | --- |
+| What it lets the player do | Talk with the region round the colony by night, and far in winter; reach furthest along the ground by day from an upright antenna |
+| What it stops them doing | Nothing new; its antennas take room (80 cells for the flat dipole) |
+| How it changes play | 160 m is a night and winter band: a colony with an inverted L keeps in touch along the ground by day and by the sky by night |
+| What outside notices | Other factions' settlement radios work it, so they answer on it; the QSL cards and logbook take its calls as any band's |
+
+**Risk**: none to the player's things or people; no setting (agent's grade, for the owner).
+
+### Below VOACAP's floor
+
+VOACAP is stated for 2 to 30 MHz, and ITU-R P.1147 (sky wave below about 1.7 MHz) stops short of it, so 160 m falls between the two
+methods. A probe of 30 Nov 2026 ran voacapl at 1.85, 2.0 and 3.6 MHz on four paths:
+
+| Path (month, sunspots, latitude, length) | Hour | Loss at 1.85 / 2.0 / 3.6 MHz (dB) | Noise at 1.85 / 3.6 MHz (dBW) |
+| --- | --- | --- | --- |
+| January, 50, 40°, 500 km | night | 100 / 100 / 104 | -140 / -147 |
+| January, 50, 40°, 500 km | noon | 167 / 165 / 146 | -158 / -166 |
+| January, 50, 40°, 1500 km | night | 120 / 120 / 121 | -141 / -148 |
+| July, 50, 40°, 1500 km | night | 123 / 123 / 123 | -142 / -148 |
+
+At 1.85 MHz voacapl stays within 2 dB of its own 2.0 MHz figures: its absorption term varies smoothly through the floor. By night 160 m
+loses about what 80 m does; by day 15 to 20 dB more (the sky swallows it); its noise is 6 to 7 dB above 80 m's. All as on the real
+band. **The tables were run at 1.84 MHz and are a mild extrapolation**, labelled so in `hf_tables.py`. The ground wave needs none:
+LFMF covers 10 kHz to 30 MHz.
+
+### As built [A]
+
+| Piece | As built | Label |
+| --- | --- | --- |
+| Band | 1.800 to 1.875 MHz, as the Australian Advanced class has it to the agent's knowledge (the class licence adds 160 m to that class, `radio-reference-checks.md`, but its edges are not recorded there); elsewhere to 2.0 MHz | Edges **unverified**; centre 1.84 |
+| Tables | The full grid run again with nine bands: VOACAP 155,040 runs and LFMF 15,552 points, none failed. **The eight earlier bands came out byte for byte as shipped.** The sky's 13,243,775 bytes (from 11,823,933), the ground wave's 62,322 (from 55,408) | Work folder renamed in place; the eight-band one kept on K: beside it |
+| Dipoles | Flat 80 cells, inverted V 57, shortened 27 (-8 dBi, its coils losing more than 80 m's); a 160 m fan adds every higher band | [A], about twice the 80 m ones' lengths |
+| Inverted L | A wire up the near mast and 30 cells across to a far one; tuner at its foot, matched at the antenna (0.5 dB); 160 m and 80 m; upright, 0 dBi, 3 dB more colony noise | [A]; real ones run a quarter wave and more of wire against radials |
+| Kit that works it | HF station, long wire (-9 dBi: a tenth of a wave), settlement radios and kits, vehicle sets (whips about 7 dB below their 80 m figures) | [A] |
+| Kit that does not | The manpack (one gain for every band, -8 dBi, would overstate a short whip on 160 m by far) and the trap vertical (not made for it) | [A] |
+| Masts | Every 160 m dipole and the inverted L take both mast upgrades; the WARC dipoles too, left off in 0.108.0 (a fix) | |
+| Pictures | Drawn as the others; the 160 m flat one at 32 pixels a cell, so its picture stays under 4,096 pixels wide | |
+
+**Cost** [A]: the sky table is held in memory as read, 1.4 MB more; a call looks up one more band index for a radio that names 160
+m. Nothing runs per tick. **Not yet tested in game.**
+
 ## Sources
 
 - The radio design, `radio-framework-design.md` (18 Oct 2026): the Phase 2 roadmap, the HF and NVIS rows, the sun.

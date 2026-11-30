@@ -75,6 +75,8 @@
     <obstructionFactor>0.5</obstructionFactor>
     <path>Hf</path>
     <channelWidthHz>3000</channelWidthHz>
+    <!-- Radio 0.109.0: so a 160 m dipole's fan wires can add it. -->
+    <upgradeFigure>hf80Band</upgradeFigure>
   </Phobos.Radio.BandDef>
 
   <!-- Radio 0.88.0: 40 m and 20 m carry an upgrade figure too, so a fan dipole's wires add them to a longer dipole
@@ -177,5 +179,21 @@
     <path>Hf</path>
     <channelWidthHz>3000</channelWidthHz>
     <upgradeFigure>hf12Band</upgradeFigure>
+  </Phobos.Radio.BandDef>
+
+  <!-- 160 m, the top band (Radio 0.109.0; the owner's card of 30 Nov 2026, "160 m, the top band"; docs/development/radio-hf.md). Edges 1.800 to
+       1.875 MHz, as the Australian class licence gives it to the Advanced class to the agent's knowledge (unverified: the reference
+       record names the band for that class, not its edges); elsewhere it runs to 2.0 MHz. Its tables were run at 1.84 MHz: VOACAP below its stated 2 MHz floor, a mild extrapolation (the record has the probe). -->
+  <Phobos.Radio.BandDef>
+    <defName>PhobosRadio_HF160</defName>
+    <label>HF (160 m)</label>
+    <description>1.8 to 1.875 MHz. The top band, the lowest of HF: by day the sky swallows it, but along the ground from an upright antenna it reaches furthest of all; by night the region round you, and far away in the long nights of winter. Noisy, and its antennas are huge.</description>
+    <lowMHz>1.8</lowMHz>
+    <highMHz>1.875</highMHz>
+    <centreMHz>1.84</centreMHz>
+    <obstructionFactor>0.5</obstructionFactor>
+    <path>Hf</path>
+    <channelWidthHz>3000</channelWidthHz>
+    <upgradeFigure>hf160Band</upgradeFigure>
   </Phobos.Radio.BandDef>
 </Defs>

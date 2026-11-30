@@ -71,6 +71,7 @@
       <li Class="Phobos.Radio.CompProperties_Radio">
         <isStation>true</isStation>
         <bands>
+          <li>PhobosRadio_HF160</li>
           <li>PhobosRadio_HF80</li>
           <li>PhobosRadio_HF40</li>
           <li>PhobosRadio_HF30</li>
@@ -346,6 +347,159 @@
         <gainDbi>-1</gainDbi>
         <heightMetres>8</heightMetres>
         <horizontal>true</horizontal>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_FeedlinePort"><pipeNet>PhobosRadio_FeedlineNet</pipeNet></li>
+    </comps>
+  </ThingDef>
+
+  <!-- 160 m, the top band (Radio 0.109.0; the owner's card of 30 Nov 2026; docs/development/radio-hf.md): the three dipoles at about twice
+       the 80 m ones' lengths, as the band is half the frequency; on ten-metre masts a sixteenth of a wave up, so they throw nearly
+       straight up, for the region round the colony (the masts lift them). The shortened one's coils lose more than 80 m's: -8 dBi.
+       Costs and work authored, by length. -->
+  <ThingDef ParentName="PhobosRadio_DipoleBase">
+    <defName>PhobosRadio_Dipole160Flat</defName>
+    <label>160 m dipole</label>
+    <description>A half-wave wire for the 160 m band strung flat between two ten-metre masts: the best dipole on the top band, but a strip eighty cells long to keep clear. So low for its wavelength, it throws its signal nearly straight up, for the region round the colony by night. Its strength is the sky; along the ground it reaches little.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Dipole160Flat</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(86,6)</drawSize>
+      <drawOffset>(0,0,2)</drawOffset>
+    </graphicData>
+    <size>(80,1)</size>
+    <statBases><WorkToBuild>4000</WorkToBuild></statBases>
+    <costList>
+      <Steel>160</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <uiOrder>2117</uiOrder>
+    <modExtensions>
+      <li Class="Phobos.Radio.DipoleExtension">
+        <shape>Flat</shape>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Antenna">
+        <bands><li>PhobosRadio_HF160</li></bands>
+        <gainDbi>2.15</gainDbi>
+        <heightMetres>10</heightMetres>
+        <horizontal>true</horizontal>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_FeedlinePort"><pipeNet>PhobosRadio_FeedlineNet</pipeNet></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_DipoleBase">
+    <defName>PhobosRadio_Dipole160Vee</defName>
+    <label>160 m inverted V</label>
+    <description>A 160 m dipole hung from one mast, its two long wires sloping down to pegs: fifty-seven cells long and one mast to raise, for about a decibel less than a flat one. Its strength is the sky; along the ground it reaches little.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Dipole160Vee</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(63,6)</drawSize>
+      <drawOffset>(0,0,2)</drawOffset>
+    </graphicData>
+    <size>(57,1)</size>
+    <statBases><WorkToBuild>2800</WorkToBuild></statBases>
+    <costList>
+      <Steel>90</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <uiOrder>2118</uiOrder>
+    <modExtensions>
+      <li Class="Phobos.Radio.DipoleExtension">
+        <shape>Vee</shape>
+        <mastScale>0.8</mastScale>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Antenna">
+        <bands><li>PhobosRadio_HF160</li></bands>
+        <gainDbi>1.15</gainDbi>
+        <heightMetres>8</heightMetres>
+        <horizontal>true</horizontal>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_FeedlinePort"><pipeNet>PhobosRadio_FeedlineNet</pipeNet></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_DipoleBase">
+    <defName>PhobosRadio_Dipole160Short</defName>
+    <label>160 m shortened dipole</label>
+    <description>A 160 m dipole only twenty-seven cells long, made up to the band with a loading coil in each leg: fits where nothing else on 160 m will, but its coils turn most of the signal into heat. Its strength is the sky; along the ground it reaches little.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Dipole160Short</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(33,6)</drawSize>
+      <drawOffset>(0,0,2)</drawOffset>
+    </graphicData>
+    <size>(27,1)</size>
+    <statBases><WorkToBuild>2600</WorkToBuild></statBases>
+    <costList>
+      <Steel>80</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <uiOrder>2119</uiOrder>
+    <modExtensions>
+      <li Class="Phobos.Radio.DipoleExtension">
+        <shape>Short</shape>
+        <mastScale>0.8</mastScale>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Antenna">
+        <bands><li>PhobosRadio_HF160</li></bands>
+        <gainDbi>-8</gainDbi>
+        <heightMetres>8</heightMetres>
+        <horizontal>true</horizontal>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_FeedlinePort"><pipeNet>PhobosRadio_FeedlineNet</pipeNet></li>
+    </comps>
+  </ThingDef>
+
+  <!-- The inverted L (Radio 0.109.0): the top band's classic upright antenna, a wire up a mast and then across to a second one, fed at
+       its foot by a weatherproof tuner against radial wires in the ground. Upright, so along the ground it carries, as the trap vertical
+       does on the higher bands, and it throws low for far places by night. 160 m and 80 m through its tuner, as the long wire's tuner
+       matches it at the antenna (0.5 dB). Thirty cells across and the ten-metre mast up: about forty metres of wire, a quarter wave and
+       a bit on 160 m. Gain 0 dBi on both, radials and ground taken together, and 3 dB more of the colony's noise than a wire up high, as
+       the trap vertical's (authored). -->
+  <ThingDef ParentName="PhobosRadio_DipoleBase">
+    <defName>PhobosRadio_HfInvertedL</defName>
+    <label>inverted L</label>
+    <description>A wire run up a ten-metre mast and across thirty cells to a second one, fed at its foot by a weatherproof tuner against copper radials in the ground: the top band's upright antenna, for 160 m and 80 m. Along the ground it reaches as only an upright antenna can, and by night it throws its signal low for far places. It hears more of the colony's own noise than a wire up high.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/HfInvertedL</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(36,6)</drawSize>
+      <drawOffset>(0,0,2)</drawOffset>
+    </graphicData>
+    <size>(30,1)</size>
+    <statBases><WorkToBuild>2400</WorkToBuild></statBases>
+    <costList>
+      <Steel>70</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <uiOrder>2119.5</uiOrder>
+    <modExtensions>
+      <li Class="Phobos.Radio.DipoleExtension">
+        <shape>InvertedL</shape>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Antenna">
+        <bands>
+          <li>PhobosRadio_HF160</li>
+          <li>PhobosRadio_HF80</li>
+        </bands>
+        <gainDbi>0</gainDbi>
+        <heightMetres>10</heightMetres>
+        <swrByBand>
+          <li><band>PhobosRadio_HF160</band><swr>8</swr></li>
+          <li><band>PhobosRadio_HF80</band><swr>5</swr></li>
+        </swrByBand>
+        <tunerAtAntenna>true</tunerAtAntenna>
+        <antennaTunerLossDb>0.5</antennaTunerLossDb>
+        <noiseExtraDb>3</noiseExtraDb>
       </li>
       <li Class="Phobos.Radio.CompProperties_FeedlinePort"><pipeNet>PhobosRadio_FeedlineNet</pipeNet></li>
     </comps>
@@ -686,6 +840,7 @@
     <comps>
       <li Class="Phobos.Radio.CompProperties_Antenna">
         <bands>
+          <li>PhobosRadio_HF160</li>
           <li>PhobosRadio_HF80</li>
           <li>PhobosRadio_HF40</li>
           <li>PhobosRadio_HF30</li>
@@ -696,9 +851,14 @@
           <li>PhobosRadio_HF10</li>
         </bands>
         <gainDbi>-3</gainDbi>
+        <!-- Radio 0.109.0: on 160 m fifteen metres of wire is a tenth of a wave, much of it lost in the ground and the tuner (authored). -->
+        <gainByBand>
+          <li><band>PhobosRadio_HF160</band><gainDbi>-9</gainDbi></li>
+        </gainByBand>
         <heightMetres>6</heightMetres>
         <horizontal>true</horizontal>
         <swrByBand>
+          <li><band>PhobosRadio_HF160</band><swr>20</swr></li>
           <li><band>PhobosRadio_HF80</band><swr>12</swr></li>
           <li><band>PhobosRadio_HF40</band><swr>6</swr></li>
           <li><band>PhobosRadio_HF30</band><swr>5</swr></li>

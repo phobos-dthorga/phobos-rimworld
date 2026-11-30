@@ -20,7 +20,7 @@ GROUNDS = [
     ("ice", 3.0, 0.00006),
 ]
 # The same frequencies as the skywave tables (hf_tables.BANDS), so a band reads both at one frequency.
-BANDS = {"80m": 3.60, "40m": 7.10, "30m": 10.12, "20m": 14.20, "17m": 18.10, "15m": 21.20, "12m": 24.94, "10m": 28.50}
+BANDS = {"160m": 1.84, "80m": 3.60, "40m": 7.10, "30m": 10.12, "20m": 14.20, "17m": 18.10, "15m": 21.20, "12m": 24.94, "10m": 28.50}
 POLARISATIONS = [0, 1]  # LFMF: 0 horizontal, 1 vertical
 HEIGHTS = [2, 10, 30]   # metres; LFMF takes antennas under 50 m
 DISTANCES = [1, 2, 3, 5, 7, 10, 15, 20, 30, 50, 70, 100, 150, 200, 300, 500]  # km

@@ -34,7 +34,7 @@ WIRE_DARK = (24, 24, 26, 255)
 WIRE_CORE = (128, 132, 138, 255)
 COAX = (16, 16, 18, 255)
 
-# (defName, cells long, layout, mast scale)
+# (defName, cells long, layout, mast scale[, pixels a cell]): the last only where CELL would make the picture wider than 4096 pixels.
 DIPOLES = [
     ("Dipole40Flat", 21, "flat", 1.0),
     ("Dipole20Flat", 11, "flat", 1.0),
@@ -57,6 +57,11 @@ DIPOLES = [
     ("Dipole17Vee", 6, "vee", 1.0),
     ("Dipole12Flat", 6, "flat", 1.0),
     ("Dipole12Vee", 4, "vee", 1.0),
+    # Radio 0.109.0: 160 m, the top band, and the inverted L (needs --tuner). The flat one is drawn at 32 px a cell to stay under 4096.
+    ("Dipole160Flat", 80, "flat", 1.0, 32),
+    ("Dipole160Vee", 57, "vee", 1.0),
+    ("Dipole160Short", 27, "short", 0.8),
+    ("HfInvertedL", 30, "invertedl", 1.0),
     # Radio 0.97.0: the long wire, its tuner on a post at the near end (docs/development/radio-hf-upgrades.md, slice E); needs --tuner.
     ("HfLongWire", 15, "longwire", 1.0),
 ]
@@ -65,6 +70,8 @@ DIPOLES = [
 TUNER_CELLS = 1.4
 TUNER_FOOT = 0.86
 TUNER_TOP = 0.04
+# The inverted L's tuner, cells along from the near mast (Radio 0.109.0); the game's DipoleLayout.InvertedLTunerStep must match.
+INVERTED_L_STEP = 0.9
 
 
 # Background white the background AI kept inside a master, seen through an open structure: cleared in the part after its cut-out, below
@@ -158,7 +165,7 @@ def on_wire(canvas, part, points, t):
     paste_centred(canvas, part.rotate(-angle, expand=True, resample=Image.BICUBIC), x, y)
 
 
-def compose(length, layout, mast_scale, mast, parts, east, tuner=None):
+def compose(length, layout, mast_scale, mast, parts, east, tuner=None, cell=CELL):
     feed, coil, egg, peg = parts
     cells_w, cells_h = (HEIGHT, length + 2 * MARGIN) if east else (length + 2 * MARGIN, HEIGHT)
     canvas = Image.new("RGBA", (cells_w * C, cells_h * C), (0, 0, 0, 0))
@@ -193,6 +200,25 @@ def compose(length, layout, mast_scale, mast, parts, east, tuner=None):
         wire(draw, line)
         canvas.alpha_composite(t, (round(gx - t.width / 2), round(gy - t.height * TUNER_FOOT)))
         on_wire(canvas, egg_p, line, 0.96)
+    elif layout == "invertedl":
+        # Radio 0.109.0: masts at both ends, the tuner a step along from the near one, the wire up from its feed-through to the near
+        # mast's top and across to the far one's.
+        t = fit(tuner, height_cells=TUNER_CELLS)
+        a, b = 0.5, length - 0.5
+        gx, gy = ground(a + INVERTED_L_STEP)
+        feed_through = (gx, gy - t.height * (TUNER_FOOT - TUNER_TOP))
+        if not east:
+            put_mast(a)
+            put_mast(b)
+        line = sagged(top(a), top(b), 0.12 * C)
+        wire(draw, [feed_through, top(a)])
+        wire(draw, line)
+        if east:
+            put_mast(b)
+            put_mast(a)
+        canvas.alpha_composite(t, (round(gx - t.width / 2), round(gy - t.height * TUNER_FOOT)))
+        for at in (0.04, 0.96):
+            on_wire(canvas, egg_p, line, at)
     elif layout in ("flat", "short"):
         a, b = 0.5, length - 0.5
         line = sagged(top(a), top(b), 0.12 * C if layout == "flat" else 0.08 * C)
@@ -225,7 +251,7 @@ def compose(length, layout, mast_scale, mast, parts, east, tuner=None):
             on_wire(canvas, egg_p, line, 0.9)
             canvas.alpha_composite(peg_p, (round(gx - peg_p.width / 2), round(gy - peg_p.height * 0.75)))
         paste_centred(canvas, feed_p, apex[0], apex[1] + feed_p.height * 0.4)
-    return canvas.resize((cells_w * CELL, cells_h * CELL), Image.LANCZOS)
+    return canvas.resize((cells_w * cell, cells_h * cell), Image.LANCZOS)
 
 
 def sha(path):
@@ -338,19 +364,20 @@ def main():
     if args.tuner and not shipping:
         tuner = (cut_out(HERE / "generated" / "hf-autotuner" / f"hf-autotuner-{args.tuner}.png", 1024, "1:1"),
                  HERE / "generated" / "hf-autotuner" / f"hf-autotuner-{args.tuner}.png")
-    for name, length, layout, scale in DIPOLES:
-        if layout == "longwire" and tuner is None:
+    for name, length, layout, scale, *size in DIPOLES:
+        cell = size[0] if size else CELL
+        if layout in ("longwire", "invertedl") and tuner is None:
             print(f"{name}: skipped (no --tuner)")
             continue
         tuner_im = tuner[0] if tuner else None
-        north = compose(length, layout, scale, mast, parts, east=False, tuner=tuner_im)
+        north = compose(length, layout, scale, mast, parts, east=False, tuner=tuner_im, cell=cell)
         north.save(out / f"{name}_north.png")
         north.save(out / f"{name}_south.png")
-        compose(length, layout, scale, mast, parts, east=True, tuner=tuner_im).save(out / f"{name}_east.png")
+        compose(length, layout, scale, mast, parts, east=True, tuner=tuner_im, cell=cell).save(out / f"{name}_east.png")
         if shipping:
             for face in ("north", "south", "east"):
                 record(out / f"{name}_{face}.png", args.mast, args.parts, mast_src, parts_src,
-                       (args.tuner, tuner[1]) if layout == "longwire" and tuner else None)
+                       (args.tuner, tuner[1]) if layout in ("longwire", "invertedl") and tuner else None)
         print(f"{name}: {north.size[0]}x{north.size[1]} north and south, east turned")
 
 

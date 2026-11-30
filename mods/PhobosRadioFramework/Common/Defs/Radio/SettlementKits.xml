@@ -52,6 +52,7 @@
         <bands>
           <li>PhobosRadio_VHF</li>
           <li>PhobosRadio_UHF</li>
+          <li>PhobosRadio_HF160</li>
           <li>PhobosRadio_HF80</li>
           <li>PhobosRadio_HF40</li>
           <li>PhobosRadio_HF30</li>
@@ -80,6 +81,7 @@
         <bands>
           <li>PhobosRadio_VHF</li>
           <li>PhobosRadio_UHF</li>
+          <li>PhobosRadio_HF160</li>
           <li>PhobosRadio_HF80</li>
           <li>PhobosRadio_HF40</li>
           <li>PhobosRadio_HF30</li>
