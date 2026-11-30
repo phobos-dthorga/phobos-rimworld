@@ -465,7 +465,7 @@
     "850": {"parts": {"the ALE controller fitted to the HF station": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeAle"}],
       "the noise blanker fitted": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeNoiseBlanker"}]}},
     "851": [{"key": "radio.morse-reach", "variant": "Manpack"}],
-    "852": [{"key": "radio.noise-blanker", "expect": {"cutDb": "= 6"}}],
+    "852": [{"key": "radio.noise-blanker", "expect": {"cutDb": "= 20"}}],
     "853": {"parts": {"fallout comes down round ground zero": [{"key": "health.fallout-laid", "variant": "ground zero"}], "fallout drifts in on a neighbouring map": [{"key": "health.fallout-laid", "variant": "drifting in"}], "the overlay shows it": ["health.fallout-overlay"]}},
     "854": {"parts": {"the station runs on its lead-acid battery": [{"key": "framework.standby-battery.supplies", "variant": "PhobosFramework_BatteryLeadAcid"}],
       "it cuts out at its cut-off": [{"key": "framework.standby-battery.cut-out", "variant": "PhobosFramework_BatteryLeadAcid"}],
@@ -607,6 +607,7 @@
     "905": ["vehicles.trailer-arrival-room"],
     "904": {"parts": {"the engines run at a halt": [{"key": "vehicles.caravan-run-engines", "variant": "on"}], "the convoy sets off by itself": [{"key": "vehicles.caravan-run-engines", "variant": "set-off"}]}},
     "903": {"parts": {"the button stays, greyed out with the kit's reason": [{"key": "vehicles.remote-why", "variant": "kit"}], "the inspect text names the missing link": [{"key": "vehicles.remote-why", "variant": "link"}], "a draft refused with the reason": [{"key": "vehicles.remote-why", "variant": "draft"}]}},
+    "911": [{"key": "radio.colony-noise-world", "variant": "hf"}],
     "902": {"parts": {"a named machine": [{"key": "radio.machine-noise", "variant": "named"}], "a machine judged by what it does": [{"key": "radio.machine-noise", "variant": "function"}], "a machine judged by its build menu": [{"key": "radio.machine-noise", "variant": "group"}], "a stray by its power": [{"key": "radio.machine-noise", "variant": "stray"}], "machines close together counted as one": ["radio.machine-noise-merged"]}},
     "901": {"parts": {"hung facing north": [{"key": "radio.qsl-wall-hung", "variant": "north"}], "hung facing east": [{"key": "radio.qsl-wall-hung", "variant": "east"}], "hung facing south": [{"key": "radio.qsl-wall-hung", "variant": "south"}], "hung facing west": [{"key": "radio.qsl-wall-hung", "variant": "west"}]}},
     "797": {"parts": {

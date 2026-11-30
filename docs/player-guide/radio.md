@@ -107,7 +107,9 @@ cannot work it. To hear your boats:
 - **Your own machines** raise the noise near them, fading out towards the edge of their reach: the more power one uses, the louder and
   the further. A machine the radio knows by name has its own noise; others are judged by what they do, then by their build menu, and
   the rest by their power alone, quietly. **Narrow modes hear less of it**: Morse much less than speech, a remote vehicle's video link
-  more.
+  more. **It is far worse on HF**: a solar panel's hiss or an engine's clicks are about 36 dB louder on 40 m than on 2 m, and an HF
+  station hears them at its antenna on every link, so **put HF antennas well away from machinery**. A noise blanker silences clicks
+  but not hiss; *Gentler machine noise on HF* in the mod's settings halves the difference.
 - **A jammer switched to radios** drowns every radio for a long way around, yours included ([Jamming](#jamming), below).
 - **Both directions count, and the worse one decides**: usually the 5 W hand-held, not the 25 W station.
 
@@ -501,7 +503,7 @@ voice) is the long-distance radio: along the ground a tile or two, and **round t
   | **Morse key** | Keeps a convoy with a manpack in touch by Morse, far beyond voice ([Morse](#morse)) | 8 steel, 1 component |
   | **Second transceiver** | Two channels instead of one, so it serves twice as many radios at once | 20 steel, 2 components |
   | **ALE controller** | A call nobody hears wakes the colonist on call, as the selective call does on the desk | 10 steel, 2 components |
-  | **Noise blanker** | The colony's own machines' noise a quarter as loud to its receiver (it fits every station) | 5 steel, 1 component |
+  | **Noise blanker** | The colony's own machines' **clicks** (engines, motors, thermostats) almost silenced at its receiver; no help against a steady hiss (solar panels, lamps) or computers' whistles. It fits every station | 5 steel, 1 component |
 
   **No receive preamplifier on HF**: the sky's own hiss is far louder than any receiver's, so it would gain nothing. HF's channels are
   3 kHz wide, not VHF's 25 kHz. With "Show the waterfall on the radio desk" on, the HF station has a **Waterfall** tab too.

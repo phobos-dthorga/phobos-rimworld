@@ -2,7 +2,9 @@
 
 **Status (30 Nov 2026):** MN1 is built (the noise report, `python scripts/machine-noise.py`, [as built](#mn1-as-built-the-noise-report)),
 and MN2, MN6, MN7 and MN8 in Radio Framework 0.115.0 (the four layers in the game, merged sources, the inspect line and the setting,
-[as built](#mn2-mn6-mn7-and-mn8-as-built-radio-01150)); not yet tested in game (row 902). MN3, MN4, MN5 and MN9 to MN12 are not built. The owner asked for this record the same day, and answered its
+[as built](#mn2-mn6-mn7-and-mn8-as-built-radio-01150)), and MN4 and MN5 in 0.117.0 (the blanker cuts clicks alone, noise by band, world
+links hear the colony, [as built](#mn4-and-mn5-as-built-radio-01170)); not yet tested in game (rows 902 and 911). MN3 and MN9 to MN12
+are not built. The owner asked for this record the same day, and answered its
 seven choices the same day ([the owner's choices](#the-owners-choices)).
 
 **The owner's idea**, 30 Nov 2026: "In order to handle as many things as possible within a player's game that could be sources of
@@ -265,6 +267,35 @@ On the owner's word (30 Nov 2026, "Start MN2 now"). What differs from the design
 - **Cost, not yet measured**: the owner recorded a baseline with the old build on 30 Nov 2026; the recording after waits for this
   install. Expected: one pass over the power nets' machines every 60 ticks (a few hundred lookups in a large colony), and fewer
   sources for the per-cell sum than machines.
+
+## MN4 and MN5 as built (Radio 0.117.0)
+
+On the owner's word (1 Dec 2026, "Kinds matter: blanker + bands"), after ITU-R P.372-18 was read (`radio-reference-checks.md`, "Man-made
+noise by frequency"). **The owner's cards of 1 Dec 2026**, every option as offered, the pick first [O]:
+
+| Question | The owner's pick | Other options offered |
+| --- | --- | --- |
+| Each kind's slope (P.372 gives one for wideband noise only) | **Hash and clicks 27.7 dB a decade, whistles flat** (clicks and whistles authored) | 27.7 for all three; hash only, the rest flat |
+| Should a world link's home end hear the colony? | **Yes, at the home end** | No, map links only |
+| How hard HF is hit (about 36 dB louder on 40 m than 2 m) | **As P.372 says, gentler as a setting** | As P.372, no setting; half the slope always |
+| The blanker's cut, on clicks alone | **20 dB** (authored) | 6 dB; 12 dB |
+
+What was built, and what differs [A]:
+
+- **Noise at a place is kept by kind** (`Physics.LocalNoise`), at the reference frequency, **146 MHz**, where the hand-tagged levels were
+  set [A]; each receiver hears it on its band, each kind shifted by its slope, P.372's range held at 0.3 and 250 MHz (so 70 cm hears what
+  250 MHz would, about 6.5 dB less than 2 m). 40 m hears hash and clicks about 36 dB louder than 2 m, 80 m about 44, 160 m about 52.
+- **A source's reach is the same on every band; only its loudness shifts** [A, for the cost]: one sum over the merged sources per place,
+  whatever the band, then three multiplications per band. Real noise ten times louder would also be heard further; here it is not.
+- **The blanker (MN4)** takes 20 dB from the clicks alone, at every station that fits it; nothing from hash or whistles. **The vehicle
+  HF set's blanker is unchanged**: it already removes the whole of a moving vehicle's engine noise (6 dB against 6).
+- **World links (all HF, convoys, settlements, satellites)**: an end standing on a map (a station, a parked vehicle) now hears its
+  colony's machine noise at its antenna, by band, through its blanker; an end off any map keeps the quiet floor. This makes the HF
+  station's blanker matter on HF for the first time: before, it worked on map links only.
+- **The setting "Gentler machine noise on HF"** (Stations and noise), off by default: every slope halved.
+- **Seen in play**: `radio.colony-noise-world` (HF and VHF) and the blanker's `radio.noise-blanker` (rows 911 and 852).
+- **Cost** [A, not yet measured]: on a map link, two sums at the reference rather than two before, the same; on a world link, one sum
+  per end standing on a map, where none ran before (world links are worked out about once a second).
 
 ## Slices the agent proposes [A]
 

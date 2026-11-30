@@ -29,12 +29,13 @@
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
   <!-- The noise blanker (Radio 0.86.0; docs/development/radio-hf-upgrades.md, the owner's card of 30 Nov 2026), for every station: real noise
-       blankers gate out impulse noise (ignition, switching) in the receiver. Here it takes 6 dB (authored) off the colony's own machines'
-       noise as the station hears it; never the sky's noise, never jamming. Cost, work and skill authored. -->
+       blankers gate out impulse noise (ignition, switching) in the receiver. Here it takes 20 dB (authored) off the clicks among the colony's
+       machines' noise as the station hears it (since Radio 0.117.0; 6 dB off all of it before); never a steady hiss or a whistle, the sky's
+       noise or jamming. Cost, work and skill authored. -->
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeNoiseBlanker</defName>
     <label>noise blanker</label>
-    <description>A circuit in the receiver that silences the sharp clicks and buzz of the colony's own machines (generators, engines, computers) as they arrive. The station hears through that noise as if it were a quarter as loud. It does nothing against the sky's own hiss or against deliberate jamming.</description>
+    <description>A circuit in the receiver that silences the sharp clicks of the colony's own machines (engines, motors, thermostats) as they arrive, almost entirely. It does nothing against a steady hiss (solar panels, lamps, generators' electronics), the whistles of computers, the sky's own noise or deliberate jamming, so it helps most beside a workshop or a generator shed.</description>
     <buildings>
       <li>PhobosRadio_BaseStation</li>
       <li>PhobosRadio_RadioTerminal</li>
@@ -48,8 +49,9 @@
     <constructionSkill>3</constructionSkill>
     <researchPrerequisite>PhobosRadio_LocalRadio</researchPrerequisite>
     <figures>
-      <!-- 6 dB, authored (Phobos.Radio.Services.RadioUpgrades.NoiseBlankerDb). -->
-      <li><name>noiseBlankerDb</name><value>6</value></li>
+      <!-- 20 dB from clicks alone since Radio 0.117.0 (row MN4; the owner's card of 1 Dec 2026), authored: a blanker gates out impulses
+           and does nothing against a steady hiss or a whistle (6 dB from all colony noise before). Phobos.Radio.Services.RadioUpgrades.NoiseBlankerDb. -->
+      <li><name>noiseBlankerDb</name><value>20</value></li>
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 

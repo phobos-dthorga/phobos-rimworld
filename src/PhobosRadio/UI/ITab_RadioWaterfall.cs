@@ -113,10 +113,12 @@ public class ITab_RadioWaterfall : ITab
         else
         {
             var mode = station.Mode;
-            // Radio 0.86.0: with its preamplifier and noise blanker, as the net weighs its links (it read the bare figure before).
-            floorDbm = (float)NoiseFloor.TotalDbm(mode.bandwidthHz, RadioUpgrades.NoiseFigureDb(station.parent, station.Props.noiseFigureDb),
-                NoiseFloor.BlankedDbm(RadioNet.For(station.parent.Map).NoiseAt(station.parent.Position),
-                    RadioUpgrades.Figure(station.parent, RadioUpgrades.NoiseBlankerDb, 0f)));
+            // Radio 0.86.0: with its preamplifier and noise blanker, as the net weighs its links (it read the bare figure before). Radio
+            // 0.117.0: on its first band, the blanker cutting the clicks alone.
+            var heard = RadioNet.For(station.parent.Map).LocalNoiseAt(station.parent.Position).HeardDbm(NoiseService.Slopes,
+                station.Props.bands.Count > 0 ? station.Props.bands[0].centreMHz : 146.0, 0,
+                RadioUpgrades.Figure(station.parent, RadioUpgrades.NoiseBlankerDb, 0f));
+            floorDbm = (float)NoiseFloor.TotalDbm(mode.bandwidthHz, RadioUpgrades.NoiseFigureDb(station.parent, station.Props.noiseFigureDb), heard);
             neededDbm = floorDbm + mode.requiredSnrDb;
         }
         // Each served radio on the channel the ledger gives it: the band split into the station's channels (Radio 0.7.0).

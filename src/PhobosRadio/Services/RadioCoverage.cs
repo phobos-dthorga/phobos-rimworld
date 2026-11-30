@@ -356,7 +356,9 @@ public sealed class RadioCoverage : MapComponent, ICellBoolGiver
     /// </summary>
     private static double Compute(Picture picture, IntVec3 cell, NoiseService noise, RadioRulesDef rules, float metresPerCell)
     {
-        var noiseAtCell = noise.LocalNoiseDbm(cell, metresPerCell);
+        // Radio 0.117.0 (rows MN4, MN5): one sum by kind, heard by band for each combo; a hand-held has no noise blanker.
+        var localAtCell = noise.LocalNoiseAt(cell, metresPerCell);
+        var slopes = NoiseService.Slopes;
         var best = double.NegativeInfinity;
         var map = picture.Subject.Map;
         foreach (var end in picture.Ends)
@@ -368,6 +370,7 @@ public sealed class RadioCoverage : MapComponent, ICellBoolGiver
             {
                 combo.PathLossDb = LinkBudgetService.PathLossDb(distanceMetres, combo.Band);
                 // Radio 0.45.0 (EW1): jamming at the cell on this combo's band, through the hand-held's antenna, as a link works it out.
+                var noiseAtCell = localAtCell.HeardDbm(slopes, combo.Band.centreMHz, 0, 0);
                 combo.FloorAtCellDbm = NoiseFloor.WithJammingDbm(NoiseFloor.TotalDbm(combo.Kind.Mode.bandwidthHz, combo.Kind.NoiseFigureDb, noiseAtCell),
                     LinkBudgetService.JammingAtInputDbm(noise.JammingDbm(cell, metresPerCell, combo.Kind.Mode.bandwidthHz, combo.Band), combo.HandSide));
                 var open = Margin(combo, 0);
@@ -419,7 +422,7 @@ public sealed class RadioCoverage : MapComponent, ICellBoolGiver
         {
             if (thing != station.parent && endpoint.Cell != thing.Position) continue;
             var end = new End(endpoint.Cell, endpoint.AntennaHeightMetres);
-            var noiseAtEnd = endpoint.HeardNoiseDbm(noise.LocalNoiseDbm(endpoint.Cell, metresPerCell));
+            var localAtEnd = noise.LocalNoiseAt(endpoint.Cell, metresPerCell);
             foreach (var kind in Kinds())
             {
                 foreach (var band in kind.Bands)
@@ -429,7 +432,8 @@ public sealed class RadioCoverage : MapComponent, ICellBoolGiver
                         handSide: new EndSide(kind.TransmitPowerDbm, kind.AntennaGainDbi, 0),
                         stationSide: endpoint.Side(band),
                         // Radio 0.45.0 (EW1): jamming at the station's antenna on this band, through its gain and cable.
-                        floorAtStationDbm: NoiseFloor.WithJammingDbm(NoiseFloor.TotalDbm(kind.Mode.bandwidthHz, endpoint.NoiseFigureDb, noiseAtEnd),
+                        floorAtStationDbm: NoiseFloor.WithJammingDbm(NoiseFloor.TotalDbm(kind.Mode.bandwidthHz, endpoint.NoiseFigureDb,
+                                endpoint.HeardNoiseDbm(localAtEnd, band)),
                             LinkBudgetService.JammingAtInputDbm(noise.JammingDbm(endpoint.Cell, metresPerCell, kind.Mode.bandwidthHz, band), endpoint.Side(band)))));
                     picture.LeastBandFactor = first ? band.obstructionFactor : Mathf.Min(picture.LeastBandFactor, band.obstructionFactor);
                     first = false;

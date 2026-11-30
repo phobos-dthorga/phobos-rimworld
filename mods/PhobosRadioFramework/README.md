@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.116.0, built 1 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.117.0, built 1 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -22,6 +22,9 @@ Version 0.116.0, built 1 December 2026 for House D'thorga. **Not yet tested in g
 - **From 0.115.0 every powered machine makes radio noise**, not only generators, batteries and the terminal: solar panels and lamps a
   steady hiss, workbenches and heaters clicks, consoles whistles. **A colony's radios may hear less than before the update**: site
   antennas away from the workshop and the solar field, or narrow which machines count with *Which machines make radio noise*.
+- **From 0.117.0 machine noise depends on the band** (ITU-R P.372's slope): **about 36 dB worse on 40 m than on 2 m**, and HF links
+  hear it at the station's antenna. Put HF antennas well away from machinery, fit a noise blanker for engines and motors (it does
+  nothing against solar panels' hiss), or turn on *Gentler machine noise on HF*.
 - **On the world map (from 0.21.0) a tile counts as 1 km for radio**, a gameplay choice: a convoy with a radio fitted reaches a home
   station with a mast antenna from about 20 tiles, 26 with a Datum's mast up. Needs D'thorga Framework's vehicles.
 - **Relays, from 0.22.0**: a halted convoy or a vehicle at a depot with the **repeater kit**, or a relay mast, passes calls on, up to two
@@ -178,7 +181,7 @@ something is selected; then it works for 1.5 ms of each frame, and again only wh
 | Morse key (0.40.0; HF station 0.86.0) | Radio desk, HF station | Keeps a convoy in touch by Morse far beyond voice; the HF manpack has a key of its own | 8 steel, 1 component |
 | Second transceiver (HF station 0.86.0) | Radio desk, HF station | A second channel | 20 steel, 2 components |
 | ALE controller (0.86.0) | HF station | A call nobody hears wakes the colonist on call | 10 steel, 2 components |
-| Noise blanker (0.86.0) | Radio desk, terminal, HF station | The colony's machines' noise 6 dB quieter to its receiver; not the sky's, not jamming | 5 steel, 1 component |
+| Noise blanker (0.86.0) | Radio desk, terminal, HF station | From 0.117.0: the colony's machines' **clicks** (engines, motors, thermostats) 20 dB quieter to its receiver; not a steady hiss (solar panels, lamps), not whistles (computers), not the sky's noise, not jamming. Before, 6 dB off all of it | 5 steel, 1 component |
 | Lead-acid station battery (0.87.0) | Radio desk, terminal, HF station | Runs the station through a power cut (about 7.5 hours on HF) until half its charge; wears, and freezes run down in the cold | 20 steel, 1 component |
 | Lithium station battery (0.87.0) | Radio desk, terminal, HF station | About 13.5 hours on HF, down to a tenth; never wears or freezes, but takes no charge below 0 °C. After Microelectronics | 10 steel, 4 components |
 | Digital interface (0.89.0) | HF station, terminal; the desk after the all-mode transceiver | Weak-signal digital: about 31 dB further than speech, short messages only (in touch, requests, the logbook) | 10 steel, 3 components |
@@ -212,6 +215,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Neighbours and strangers call ahead | A neighbour in reach warns of a cold snap, heat wave, fallout, flashstorm or solar flare 2 to 6 hours ahead (a flare also by your own HF station), and a stranger coming to the colony calls first; someone must be listening. The event is only later, never different | On |
 | Radio advice during surgery | A more skilled colonist in radio touch can talk a surgeon through an operation, raising its chance of success; a dropped call leaves the surgeon at their own skill | On |
 | Which machines make radio noise | How far the radio guesses: **only machines it knows by name**, **and machines by what they do** (solar panels, lamps, workbenches, heaters, turrets, consoles), **and machines by their build menu**, or **every powered machine**, the rest counted by power alone at a low level. A narrower choice makes a busy colony quieter to its radios | Every powered machine |
+| Gentler machine noise on HF | Machines are far noisier on HF than on VHF and UHF (about 36 dB on 40 m, as measured in real towns); on, that difference is halved | Off |
 | Jamming reaches radios | A jammer switched to radios (the Busbar's jammer mast, with D'thorga Vehicles) drowns every radio for a long way around, **your own included**: talk, remote-driven vehicles and radio-linked turrets fail, while a radio close to its station, a strong one or Morse gets through. Off, jammers blind radar only | On |
 | Strong signals spoil nearby television | While a station sends 100 W or more, a colonist watching a television within 15 cells of one of its antennas gets a small mood hit | On |
 | Station batteries wear | A lead-acid station battery slowly loses what it holds when drawn deep or left run down, with a message when it is worn. Lithium does not wear | On |

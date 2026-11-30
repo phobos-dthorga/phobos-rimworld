@@ -84,12 +84,9 @@ public static class LinkBudgetService
     {
         var mode = a.Mode;
         var distanceMetres = a.Cell.DistanceTo(b.Cell) * metresPerCell;
-        // Radio 0.86.0: each receiver hears the colony's noise less its noise blanker's cut.
-        var noiseAtA = a.HeardNoiseDbm(noise.LocalNoiseDbm(a.Cell, metresPerCell));
-        var noiseAtB = b.HeardNoiseDbm(noise.LocalNoiseDbm(b.Cell, metresPerCell));
-        NoteBlanker(b, noiseAtB);
-        var floorAtA = NoiseFloor.TotalDbm(mode.bandwidthHz, a.NoiseFigureDb, noiseAtA);
-        var floorAtB = NoiseFloor.TotalDbm(mode.bandwidthHz, b.NoiseFigureDb, noiseAtB);
+        // Radio 0.117.0 (rows MN4, MN5): the colony's noise at each antenna by kind, heard by band below, the blanker cutting the clicks.
+        var localAtA = noise.LocalNoiseAt(a.Cell, metresPerCell);
+        var localAtB = noise.LocalNoiseAt(b.Cell, metresPerCell);
         var bands = rules.MarginBands;
 
         LinkEvaluation? best = null;
@@ -97,6 +94,11 @@ public static class LinkBudgetService
         foreach (var band in a.Bands)
         {
             if (!b.Bands.Contains(band)) continue;
+            var noiseAtA = a.HeardNoiseDbm(localAtA, band);
+            var noiseAtB = b.HeardNoiseDbm(localAtB, band);
+            NoteBlanker(b, noiseAtB);
+            var floorAtA = NoiseFloor.TotalDbm(mode.bandwidthHz, a.NoiseFigureDb, noiseAtA);
+            var floorAtB = NoiseFloor.TotalDbm(mode.bandwidthHz, b.NoiseFigureDb, noiseAtB);
             var pathLoss = PathLossDb(distanceMetres, band);
             var obstruction = crossings.LossDb(band);
             var sideA = a.Side(band);
@@ -143,8 +145,9 @@ public static class LinkBudgetService
         var heightB = b.AntennaHeightMetres + siteBMetres;
         // Radio 0.40.0: a link may be worked in another mode than the radio's own (Morse, when both ends have a key).
         mode ??= a.Mode;
-        var floorAtA = NoiseFloor.TotalDbm(mode.bandwidthHz, a.NoiseFigureDb, double.NegativeInfinity);
-        var floorAtB = NoiseFloor.TotalDbm(mode.bandwidthHz, b.NoiseFigureDb, double.NegativeInfinity);
+        // Radio 0.117.0 (the owner's card of 1 Dec 2026): an end standing on a map hears its colony's machine noise, by band below.
+        var localAtA = ColonyNoiseAt(a);
+        var localAtB = ColonyNoiseAt(b);
         // Radio 0.90.0: and what a tie-in adds at an end of its own (a moving vehicle's engine noise at its HF set).
         double shiftA = RadioDigital.NeedShiftDb(a, mode) + EndNeeds.Of(a, mode), shiftB = RadioDigital.NeedShiftDb(b, mode) + EndNeeds.Of(b, mode);
         // Radio 0.109.0 (slice F): a beam's gain is toward the far end, on a link between two tiles of one layer; along the ground the
@@ -160,6 +163,10 @@ public static class LinkBudgetService
         foreach (var band in a.Bands)
         {
             if (!b.Bands.Contains(band)) continue;
+            double heardA = localAtA is { } atA ? a.HeardNoiseDbm(atA, band) : double.NegativeInfinity;
+            double heardB = localAtB is { } atB ? b.HeardNoiseDbm(atB, band) : double.NegativeInfinity;
+            double floorAtA = NoiseFloor.TotalDbm(mode.bandwidthHz, a.NoiseFigureDb, heardA);
+            double floorAtB = NoiseFloor.TotalDbm(mode.bandwidthHz, b.NoiseFigureDb, heardB);
             double pathLoss, obstruction, floorA = floorAtA, floorB = floorAtB, metres = distanceMetres;
             if (space)
             {
@@ -204,8 +211,11 @@ public static class LinkBudgetService
             var reverse = new LinkDirection(Inputs(sideB, sideA, pathLoss, obstruction, NoiseFloor.WithJammingDbm(floorA, jamAtA), mode));
             var budget = new LinkBudget(forward, reverse, rules.MarginBands);
             if (best == null || budget.MarginDb > best.MarginDb)
-                best = new LinkEvaluation(a, b, band, mode, budget, metres, double.NegativeInfinity, double.NegativeInfinity, jamAtA, jamAtB);
+                best = new LinkEvaluation(a, b, band, mode, budget, metres, heardA, heardB, jamAtA, jamAtB);
         }
+        if (best != null && !double.IsNegativeInfinity(best.LocalNoiseAtADbm) && Seen.Wants("radio.colony-noise-world", a.Thing, best.Band.path == BandPath.Hf ? "hf" : "vhf"))
+            Seen.Note("radio.colony-noise-world", a.Thing, best.Band.label + ", colony noise " + best.LocalNoiseAtADbm.ToString("0") + " dBm heard",
+                best.Band.path == BandPath.Hf ? "hf" : "vhf");
         if (best != null && (!double.IsNegativeInfinity(best.JammingAtADbm) || !double.IsNegativeInfinity(best.JammingAtBDbm)))
         {
             var variant = !double.IsNegativeInfinity(best.JammingAtADbm) ? "near end" : "far end";
@@ -216,6 +226,16 @@ public static class LinkBudgetService
             Seen.Note("radio.hf-ground-wave", a.Thing, best.Band.label + ", " + (best.DistanceMetres / 1000.0).ToString("0") + " km, margin "
                 + best.MarginDb.ToString("0.0") + " dB", best.Band.defName);
         return best;
+    }
+
+    /// <summary>
+    /// The colony's machine noise at an end's antenna, when the end stands on a map (a station, a parked vehicle; Radio 0.117.0): null for an
+    /// end away from any map (a caravan, a settlement, a satellite), which keeps its quiet floor. One sum over the map's merged sources.
+    /// </summary>
+    static LocalNoise? ColonyNoiseAt(RadioEndpoint end)
+    {
+        if (end.Thing is not { Spawned: true, Map: { } map }) return null;
+        return RadioNet.For(map).LocalNoiseAt(end.Cell);
     }
 
     /// <summary>

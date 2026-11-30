@@ -9,11 +9,18 @@
   <Phobos.Radio.RadioMachineNoiseDef>
     <defName>PhobosRadio_MachineNoise</defName>
     <label>machine radio noise</label>
+    <!-- Slopes by band (Radio 0.117.0, row MN5): steady hash falls 27.7 dB a decade, ITU-R P.372-18 (09/2026) section 6.1.1, eq. 17 and
+         Table 1 (city, residential and rural alike; valid 0.3 to 250 MHz). P.372 gives that slope for wideband noise only: clicks take
+         the same and whistles none, both authored (the owner's card of 1 Dec 2026). -->
     <kinds>
-      <li><kind>SteadyHash</kind><perWattDbm>-92</perWattDbm><capDbm>-50</capDbm></li>
-      <li><kind>Clicks</kind><perWattDbm>-90</perWattDbm><capDbm>-50</capDbm></li>
-      <li><kind>Whistles</kind><perWattDbm>-97</perWattDbm><capDbm>-60</capDbm></li>
+      <li><kind>SteadyHash</kind><perWattDbm>-92</perWattDbm><capDbm>-50</capDbm><slopeDbPerDecade>27.7</slopeDbPerDecade></li>
+      <li><kind>Clicks</kind><perWattDbm>-90</perWattDbm><capDbm>-50</capDbm><slopeDbPerDecade>27.7</slopeDbPerDecade></li>
+      <li><kind>Whistles</kind><perWattDbm>-97</perWattDbm><capDbm>-60</capDbm><slopeDbPerDecade>0</slopeDbPerDecade></li>
     </kinds>
+    <slopeReferenceMHz>146</slopeReferenceMHz>
+    <slopeLowMHz>0.3</slopeLowMHz>
+    <slopeHighMHz>250</slopeHighMHz>
+    <gentlerSlopeScale>0.5</gentlerSlopeScale>
     <strayKind>SteadyHash</strayKind>
     <strayPerWattDbm>-100</strayPerWattDbm>
     <strayCapDbm>-75</strayCapDbm>

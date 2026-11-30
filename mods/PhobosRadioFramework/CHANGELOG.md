@@ -30,6 +30,28 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.117.0] - 2026-12-01 - Draft
+
+Machine noise by band, and a blanker for clicks
+
+### Added
+
+- **Machine noise depends on the band** (row MN5; ITU-R P.372-18's man-made noise slope, 27.7 dB a decade): a solar panel's hiss or
+  an engine's clicks are about 36 dB louder on 40 m than on 2 m, and a little quieter on 70 cm; computers' whistles are the same on
+  every band. Not yet tested in game: row 911.
+- **HF and other links between tiles hear the colony's machines** at a station's antenna, through its noise blanker; before, they
+  heard none. An HF antenna beside the workshop now hears much less than one out in a field.
+- **A new setting, Gentler machine noise on HF** (Stations and noise), off by default: halves the difference between bands.
+
+### Changed
+
+- **The noise blanker cuts clicks alone, and far more**: 20 dB from engines, motors and thermostats, nothing from a steady hiss
+  (solar panels, lamps) or computers' whistles. Before, 6 dB from all of it. It now also works on HF links.
+
+### Save compatibility
+
+- Safe to update and to remove: nothing is saved. Links near machinery change: weaker on HF, a little stronger on 70 cm.
+
 ## [0.116.0] - 2026-12-01 - Draft
 
 The remote control kit says why it is not working

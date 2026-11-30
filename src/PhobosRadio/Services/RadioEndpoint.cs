@@ -60,10 +60,12 @@ public sealed class RadioEndpoint
     /// <summary>Whether this end follows a satellite's Doppler shift (Radio 0.105.0, the satellite tracking upgrade).</summary>
     public bool TracksDoppler { get; }
 
-    /// <summary>The colony's man-made noise at this end's antenna as its receiver hears it, after its noise blanker (Radio 0.86.0).</summary>
-    public double HeardNoiseDbm(double noiseAtAntennaDbm) =>
-        Physics.NoiseFloor.BlankedDbm(double.IsNegativeInfinity(noiseAtAntennaDbm) ? noiseAtAntennaDbm : noiseAtAntennaDbm + AntennaNoiseExtraDb,
-            LocalNoiseCutDb);
+    /// <summary>
+    /// The colony's machine noise at this end's antenna as its receiver hears it on a band (Radio 0.117.0, rows MN4 and MN5): each kind by
+    /// its slope, the antenna's extra pick-up added, and its noise blanker's cut (Radio 0.86.0) taken from the clicks alone.
+    /// </summary>
+    public double HeardNoiseDbm(Physics.LocalNoise noiseAtAntenna, BandDef band) =>
+        noiseAtAntenna.HeardDbm(NoiseService.Slopes, band.centreMHz, AntennaNoiseExtraDb, LocalNoiseCutDb);
 
     public RadioEndpoint(Thing thing, IntVec3 cell, CompRadio radio, IReadOnlyList<BandDef> bands, float antennaHeightMetres,
         float antennaGainDbi, IReadOnlyList<FeedSegment> feedline, string antennaLabel, IReadOnlyList<CompAmplifier>? amplifiers = null)

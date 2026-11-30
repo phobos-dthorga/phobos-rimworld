@@ -377,6 +377,13 @@ public sealed class RadioNet : MapComponent
         }
     }
 
+    /// <summary>Local noise at a cell from the last snapshot, by kind at the reference frequency (Radio 0.117.0).</summary>
+    public Physics.LocalNoise LocalNoiseAt(IntVec3 cell)
+    {
+        EnsureFresh();
+        return noise.LocalNoiseAt(cell, RadioMod.Settings.metresPerCell);
+    }
+
     /// <summary>Local noise at a cell from the last snapshot, in dBm, or −∞ when nothing reaches it.</summary>
     public double NoiseAt(IntVec3 cell)
     {

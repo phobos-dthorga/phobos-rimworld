@@ -202,22 +202,34 @@ public sealed class NoiseService
     }
 
     /// <summary>
-    /// Local noise at a cell in dBm in the reference bandwidth (12.5 kHz; <see cref="NoiseFloor.TotalDbm"/> scales it to a mode's), or −∞
-    /// when no source reaches it: each source by the inverse-square law, faded to nothing towards its radius
-    /// (<see cref="NoiseFloor.FadeDb"/>), power-summed. Jammers are not in it: they are asked for by band, <see cref="JammingDbm"/>.
+    /// Local noise at a cell in dBm in the reference bandwidth (12.5 kHz; <see cref="NoiseFloor.TotalDbm"/> scales it to a mode's), at the
+    /// reference frequency, all kinds together, or −∞ when no source reaches it. A link's receiver hears it by band and through its noise
+    /// blanker with <see cref="LocalNoiseAt"/> instead (Radio 0.117.0).
     /// </summary>
-    public double LocalNoiseDbm(IntVec3 cell, float metresPerCell)
+    public double LocalNoiseDbm(IntVec3 cell, float metresPerCell) => LocalNoiseAt(cell, metresPerCell).TotalDbm;
+
+    /// <summary>
+    /// Local noise at a cell by kind (Radio 0.117.0, rows MN4 and MN5), at the reference frequency: each source by the inverse-square law,
+    /// faded to nothing towards its radius (<see cref="NoiseFloor.FadeDb"/>), power-summed by kind, so each band can shift each kind by its
+    /// slope and a blanker can cut the clicks alone (<see cref="LocalNoise.HeardDbm"/>). One pass over the merged sources whatever the
+    /// band: a source's reach is the same on every band, only its loudness shifts (a simplification, for the cost). Jammers are not in it:
+    /// they are asked for by band, <see cref="JammingDbm"/>. Allocates nothing.
+    /// </summary>
+    public LocalNoise LocalNoiseAt(IntVec3 cell, float metresPerCell)
     {
-        double milliwatts = 0;
+        var noise = LocalNoise.None;
         foreach (var source in sources)
         {
             var distanceCells = source.Cell.DistanceTo(cell);
             var fade = NoiseFloor.FadeDb(distanceCells, source.RadiusCells, fadeStartFraction);
             if (double.IsNegativeInfinity(fade)) continue;
-            milliwatts += Decibels.ToMilliwatts(NoiseFloor.AtDistanceDbm(source.LevelDbmAt1m, distanceCells * metresPerCell) + fade);
+            noise = noise.Plus(source.Kind, Decibels.ToMilliwatts(NoiseFloor.AtDistanceDbm(source.LevelDbmAt1m, distanceCells * metresPerCell) + fade));
         }
-        return Decibels.MilliwattsToDbm(milliwatts);
+        return noise;
     }
+
+    /// <summary>Each kind's slope by band now, with the player's setting (Radio 0.117.0, row MN5).</summary>
+    public static NoiseSlopes Slopes => RadioMachineNoiseDef.Current.Slopes(RadioMod.Settings.gentlerMachineNoiseOnHf);
 
     /// <summary>
     /// Jamming reaching a 0 dBi antenna at a cell, in dBm within a receiver's bandwidth on one band, or −∞ when no jammer covers that

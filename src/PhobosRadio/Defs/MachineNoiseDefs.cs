@@ -34,6 +34,22 @@ public class RadioMachineNoiseDef : Def
     public int mergeBlockCells = 8;
     /// <summary>A level change smaller than this does not redraw the noise picture.</summary>
     public float signatureStepDb = 3f;
+    /// <summary>
+    /// Noise by band (Radio 0.117.0, row MN5): the frequency the levels are set for (the 2 m band, where the hand-tagged figures were
+    /// authored), and the range ITU-R P.372-18's man-made noise slope is stated valid for (§6.1.1: 0.3 to 250 MHz); outside it the slope's
+    /// ends are held. Each kind's slope is in <see cref="kinds"/>.
+    /// </summary>
+    public float slopeReferenceMHz = 146f;
+    public float slopeLowMHz = 0.3f;
+    public float slopeHighMHz = 250f;
+    /// <summary>The share of each slope kept while the setting "Gentler machine noise on HF" is on. Authored (the owner's card: half).</summary>
+    public float gentlerSlopeScale = 0.5f;
+
+    /// <summary>Each kind's slope by band, softened while the player chose gentler machine noise on HF.</summary>
+    public NoiseSlopes Slopes(bool gentler) => new(slopeReferenceMHz, slopeLowMHz, slopeHighMHz, SlopeOf(NoiseKind.SteadyHash),
+        SlopeOf(NoiseKind.Clicks), SlopeOf(NoiseKind.Whistles), gentler ? gentlerSlopeScale : 1f);
+
+    float SlopeOf(NoiseKind kind) => FiguresFor(kind)?.slopeDbPerDecade ?? 0f;
 
     public MachineNoiseFigures? FiguresFor(NoiseKind kind)
     {
@@ -102,4 +118,6 @@ public class MachineNoiseFigures
     public float perWattDbm = -92f;
     /// <summary>No machine of this kind is louder than this by its watts alone. Authored.</summary>
     public float capDbm = -50f;
+    /// <summary>How much quieter it is a decade higher in frequency, in dB (Radio 0.117.0, row MN5); 0 for the same on every band.</summary>
+    public float slopeDbPerDecade;
 }
