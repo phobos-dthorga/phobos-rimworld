@@ -1,8 +1,8 @@
 # Every machine is radio noise: the four-layer rule (30 Nov 2026)
 
-**Status (30 Nov 2026):** design only; nothing in it is built. The owner asked for this record the same day, and answered its seven
-choices the same day ([the owner's choices](#the-owners-choices)). Row MN1 (a report, no game code) is the first
-slice the agent proposes.
+**Status (30 Nov 2026):** MN1 is built: the noise report, `python scripts/machine-noise.py` ([as built](#mn1-as-built-the-noise-report)),
+a tool with no game code. Nothing in the game is built (MN2 to MN12). The owner asked for this record the same day, and answered its
+seven choices the same day ([the owner's choices](#the-owners-choices)).
 
 **The owner's idea**, 30 Nov 2026: "In order to handle as many things as possible within a player's game that could be sources of
 interference towards a radio transceiver, we'll implement a quadruple-layer rule as follows: Specifically Named Devices -> Devices by
@@ -109,7 +109,7 @@ noon, without anyone writing a figure for that mod's panel.
 
 | Row | What | Kind | Risk and default |
 | --- | --- | --- | --- |
-| MN1 | **The noise report, before any game code**: a tool reads every Def as patched in the owner's mod list and lists each powered ThingDef with the layer that would catch it, the kind and figure it would get, and the strays. Counts per layer at the top | Tool (beside `scripts/query-defs.py`) | None: no game change. **Take first** [A] |
+| MN1 | **The noise report, before any game code** (built: [as built](#mn1-as-built-the-noise-report)): a tool reads every Def as patched in the owner's mod list and lists each powered ThingDef with the layer that would catch it, the kind and figure it would get, and the strays. Counts per layer at the top | Tool (beside `scripts/query-defs.py`) | None: no game change. **Take first** [A] |
 | MN2 | **The cascade itself**: profiles per ThingDef worked out at load, fields falling through, the silent mark, power scaling | C# in `PhobosRadio` | Low, under MN8's setting |
 | MN3 | **Layer 0, the player's word**: a list in the mod settings of every noisy machine type found, each with noisy / quiet / guess | C#, settings | Low |
 | MN4 | **Kinds of noise, and the blanker cuts clicks only**: the noise blanker cuts ignition, motor and thermostat clicks, and does nothing against steady hash or whistles | C# | Low. **Changes built behaviour**: the blanker stops helping beside a solar field |
@@ -175,6 +175,44 @@ The owner answered all seven on D'thorga Companion's Decisions page the same day
 | `machine-noise-band-slope`: noise by band (MN5) | **A slope per kind of noise, from ITU-R P.372**, once read |
 | `machine-noise-on-the-grid`: noise along the power grid (MN9) | **Yes, with the grid slice** |
 | `machine-noise-worn-machines-arc`: worn and broken machines louder (MN11) | **Yes** |
+
+## MN1 as built: the noise report
+
+**`python scripts/machine-noise.py`** (30 Nov 2026, on the owner's go-ahead; `--top N`, `--json`). It reads every ThingDef as the
+owner's game patched it (the file D'thorga Framework writes on a developer's request), resolves inheritance with phobos-modkit's
+`resolve_defs`, reads each class's base from the game's and every active mod's assemblies (metadata only, nothing loaded), and says
+which layer catches each powered machine. The rules are `config/machine-noise.json`: kinds of noise only, no figures. Tests:
+`tests/test_machine_noise.py` (synthetic Defs and classes). About 11 s on the owner's mod list.
+
+**What it found on the owner's game** (patched Defs of 27 Nov 2026; 11,201 ThingDefs; 484 of 484 assemblies read) [C]:
+
+| Layer | Machines | Share |
+| --- | --- | --- |
+| 1. Named | 5 | 1% |
+| 2. By function | 270 | 36% |
+| 3. By group | 212 | 28% |
+| 4. Strays | 262 | 35% |
+
+- **The strays gather in a few mods' own Architect tabs**: Vanilla Chemfuel's pipe networks (38), The Dead Man's Switch (36), Dubs
+  Rimatomics (27), VFE Factory (20), and 19 machines no player can build. One group line each in the rules moves most of them up to
+  layer 3; which kind each tab's machines make is the owner's to choose.
+- **The biggest strays are the loudest-looking machines in the list**: Rimatomics' Sentinel shield (15 kW), The Dead Man's Switch
+  Expedition's warning radar (12 kW), phased-array radar (9 kW) and jammer station (6 kW), IRBM's Stonehenge railgun (12 kW). They
+  are the first candidates for layer 1 (named, with their own figures), as RT11 already suggested for radars.
+- **Three of the agent's first rules were wrong, and the report showed it** [A]: "a powered heat source is a quiet resistive heater"
+  caught sun lamps and refineries (machines that give off heat while running), and, narrowed to the Temperature group, only a cooler,
+  so it is gone (the game's heaters have thermostats and are caught as clicks); the lamp rule came before the class rules, so a
+  glowing furnace counted as a lamp; and the lamp's properties class is in the `RimWorld` namespace, not `Verse`, which the report's
+  own check of the rules' class names caught.
+- **It found a fault in a shared tool first**: phobos-modkit's assembly reader returned nothing for RimWorld 1.7's own assembly (a
+  field naming a type parameter inside a generic), fixed in kit 1.162.1; once it could read our Framework's fields too, the vehicle
+  schema check flagged 16 valid aliased fields, so the reader learnt `LoadAlias` names in 1.163.0.
+- **Limits it states**: 44 class names in Defs that no active assembly defines (some mods' Defs name classes from mods not loaded);
+  inheritance resolved across all mods together; a mod's comp class set in a constructor the rules do not list is missed.
+
+**What a next game would need** [A]: the four-layer walk (`classify`: named, then the first function rule, then the group, then a stray)
+is game-free in shape; what is RimWorld's is reading Defs, comps, classes and the Architect group. Another game would need its own reader
+of objects and their power draw, and its own rules file; the walk could then move to phobos-modkit with RimWorld as its first adapter.
 
 ## Slices the agent proposes [A]
 

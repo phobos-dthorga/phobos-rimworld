@@ -93,6 +93,7 @@ Use the tool before reading raw files; how to use each is in [`scripts/AGENTS.md
 | A fault in the log | `python scripts/triage-log.py` |
 | The game closed by itself | `python scripts/crash-dump.py` |
 | Which mod defines or patches a Def, and the Def as patched | `python scripts/query-defs.py` |
+| Which machines would make radio noise, and by which layer | `python scripts/machine-noise.py` |
 | The game's or another mod's code | `python scripts/query-code.py` |
 | Another author's public source | `python scripts/source-repos.py` |
 | What an update of the game or a tied mod changed | `python scripts/assembly-archive.py compare` |
