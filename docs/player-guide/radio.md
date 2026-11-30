@@ -609,6 +609,9 @@ jammers do:
 prepare.** Research **radar** (after local radio), then build a station **under open sky** with power, and a **radar console** beside your
 colony's heart.
 
+- **The console needs no cable**: it sees every working radar on its map by itself, so leave the coax off. Select it to see how many
+  radars it has: a radar without power, switched off, broken down or with any roof over it is not counted.
+
 | Station | Size | Sees a ten-pod drop | Warning | Power |
 | --- | --- | --- | --- | --- |
 | **Gap-filler radar** | 3 x 3 | about 14 km | about 20 minutes | 600 W |

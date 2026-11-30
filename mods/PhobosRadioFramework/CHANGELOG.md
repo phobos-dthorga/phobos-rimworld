@@ -5,6 +5,11 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+### Fixed
+
+- **The radar console says it needs no cable** (the owner tried to connect one with coax, 1 Dec 2026). Its description and the
+  player guide now say it sees every working radar on its map by itself. Nothing in play changes.
+
 ### Changed
 
 - **The all-mode transceiver stays an uncommon, dearer upgrade for the VHF desk** (the owner confirmed it on 30 Nov 2026, as
