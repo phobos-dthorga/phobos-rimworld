@@ -9,6 +9,8 @@ namespace Phobos.Radio.UI;
 public static class RadioTextures
 {
     public static readonly Texture2D Signal = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/Signal");
+    /// <summary>The station's standing orders button (the owner's pick, 30 Nov 2026); the signal icon if it is ever missing.</summary>
+    public static readonly Texture2D StandingOrders = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/StandingOrders", false) ?? Signal;
 
     // The remote-control Drive from the station button's own picture (Radio 0.28.0, the owner's night-16 pick).
     public static readonly Texture2D DriveFromStation = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/DriveFromStation");

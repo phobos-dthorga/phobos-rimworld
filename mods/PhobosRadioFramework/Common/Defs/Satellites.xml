@@ -369,7 +369,7 @@
     <worldObjectClass>Phobos.Radio.Services.WorldObject_PhobosSatellite</worldObjectClass>
     <texture>World/WorldObjects/Ambush</texture>
     <expandingIcon>true</expandingIcon>
-    <expandingIconTexture>Phobos/Radio/Things/Satellites/Satellite</expandingIconTexture>
+    <expandingIconTexture>Phobos/Radio/Satellites/Satellite</expandingIconTexture>
     <expandingIconPriority>80</expandingIconPriority>
     <canHaveFaction>false</canHaveFaction>
     <useDynamicDrawer>true</useDynamicDrawer>

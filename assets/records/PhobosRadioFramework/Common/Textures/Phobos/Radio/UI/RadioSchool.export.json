@@ -1,0 +1,28 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioSchool.png",
+  "source": "assets/vehicle-systems/generated/n18-radio-school/n18-radio-school-314.png",
+  "source_sha256": "0eae1f9ecc9c73ecf20c3bce82f0e68c4f879994560b53c8d4dcf54df8e6690e",
+  "target_sha256": "2b964bdd9d561c60166b061db39f8218d1176ebf6670c0d60a6d3ba2eff64fef",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "0eae1f9ecc9c73ecf20c3bce82f0e68c4f879994560b53c8d4dcf54df8e6690e",
+  "holes": [],
+  "white_left": [
+    {
+      "share": 0.0036,
+      "flat": 0.86,
+      "at": [
+        602,
+        694
+      ]
+    }
+  ],
+  "date": "2026-11-30T13:25:24",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

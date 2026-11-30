@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/GeneratorSet/Upgrades/ExhaustTurboGenerator.png",
+  "source": "assets/phobos-vehicles/generated/busbar-exhaust-turbo-generator/busbar-exhaust-turbo-generator-403.png",
+  "source_sha256": "ae3aa57e0310d2aea716074f73ef5014fb664d993caca0c312679128306ce1d7",
+  "target_sha256": "d763fd7ea476f215a474af5d4051109ac8b96219335405373d9a10bca62f2372",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "ae3aa57e0310d2aea716074f73ef5014fb664d993caca0c312679128306ce1d7",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-11-30T13:25:02",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

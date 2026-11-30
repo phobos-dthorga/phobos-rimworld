@@ -13,7 +13,9 @@
   "height": 1024,
   "seeds": [
    401,
-   402
+   402,
+   11,
+   403
   ],
   "lora": "phobos-private-vanilla.safetensors",
   "art_plan": {

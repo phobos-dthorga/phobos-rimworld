@@ -87,8 +87,8 @@ public static class ConvoyCalls
         {
             defaultLabel = "PhobosRadioConvoyCall_Label".Translate(),
             defaultDesc = "PhobosRadioConvoyCall_Desc".Translate(),
-            // The game's own "call" picture; ours when it is missing, never the red X.
-            icon = ContentFinder<Texture2D>.Get("UI/Commands/CallAid", reportFailure: false) ?? RadioTextures.Signal,
+            // Our own picture (the owner's pick, 30 Nov 2026); the signal icon if it is ever missing, never the red X.
+            icon = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/CallFaction", reportFailure: false) ?? RadioTextures.Signal,
             action = () => Find.WindowStack.Add(new FloatMenu(Menu(convoy))),
         };
         if (Refusal(convoy) is { } refused) button.Disable(refused);

@@ -13,6 +13,16 @@ tested in game unless an entry says the owner tested it.
   the guide's. The Workshop draft's tested line and trailers are brought into step. Nothing in play changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.136.1] - 2026-11-30 - Draft
+
+The exhaust turbo-generator and the dining annex have their own icons
+
+### Fixed
+
+- **Two upgrade nodes had borrowed another's picture**: the Busbar's exhaust turbo-generator (the turbocharger fitting's) and the
+  Billy field kitchen's dining annex (the game's smooth stone wall). Each has its own now, drawn on night 19 on the owner's graphics
+  card and picked by the owner on 30 Nov 2026. Not yet seen in game.
+
 ## [0.136.0] - 2026-11-30 - Draft
 
 HF bays on the Busbar and the trains

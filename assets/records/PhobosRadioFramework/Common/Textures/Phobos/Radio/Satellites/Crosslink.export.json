@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/Crosslink.png",
+  "source": "assets/phobos-radio/generated/n19-sat-crosslink/n19-sat-crosslink-428.png",
+  "source_sha256": "9109db15a032f6d8c4f205bd362870ec06c73b64e0103df33d51c5ff3ccdbd8f",
+  "target_sha256": "363d8631911bbf3a2e1d7ca13a04f4118c3bd5b970a57d4e939f72a6aab598ff",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "9109db15a032f6d8c4f205bd362870ec06c73b64e0103df33d51c5ff3ccdbd8f",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-11-30T13:25:20",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

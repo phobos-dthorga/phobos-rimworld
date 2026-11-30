@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Radiation/FalloutOverlay.png",
+  "source": "assets/phobos-framework/generated/fallout-overlay-toggle/fallout-overlay-toggle-451.png",
+  "source_sha256": "1f8df3bc9c20a495e7bde13bf7edae536270eef9bad301c83c9a2358029f06cb",
+  "target_sha256": "0a7d1ce02961a955506f3bae33bce124fbf880dd8e4e8f4f4bf7972ed21d85ae",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "1f8df3bc9c20a495e7bde13bf7edae536270eef9bad301c83c9a2358029f06cb",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-11-30T13:24:59",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

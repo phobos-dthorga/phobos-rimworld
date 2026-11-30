@@ -210,12 +210,12 @@ public class CompRadio : ThingComp
         if (Props.isStation)
         {
             yield return SignalGizmo.ForStation(this, net);
-            // Radio 0.73.0 (RN5): what the colonist listening may do unasked. Borrows the radio's signal icon until it has its own.
+            // Radio 0.73.0 (RN5): what the colonist listening may do unasked. Its own icon since the owner's pick of 30 Nov 2026.
             yield return new Command_Action
             {
                 defaultLabel = "PhobosRadioOrders_Button".Translate(),
                 defaultDesc = "PhobosRadioOrders_ButtonDesc".Translate(),
-                icon = Phobos.Radio.UI.RadioTextures.Signal,
+                icon = Phobos.Radio.UI.RadioTextures.StandingOrders,
                 action = () => Find.WindowStack.Add(new Phobos.Radio.UI.Dialog_PhobosStandingOrders(this)),
             };
             // Radio 0.70.0: call a rare station on the air, from an HF station.

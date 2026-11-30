@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/YagiFollowLatest.png",
+  "source": "assets/phobos-radio/generated/n20-yagi-follow-latest/n20-yagi-follow-latest-502.png",
+  "source_sha256": "4b84e4df288970b519abd325f297a6615f19e7e70c66088785ea78b7617a9780",
+  "target_sha256": "9f1e3afd12bdd95b8a67d496f786769292bc7570d9506fdf22572cf7f6fba932",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "4b84e4df288970b519abd325f297a6615f19e7e70c66088785ea78b7617a9780",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-11-30T13:25:27",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

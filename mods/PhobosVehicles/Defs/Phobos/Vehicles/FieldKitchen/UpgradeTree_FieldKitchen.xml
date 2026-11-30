@@ -61,7 +61,7 @@
       <label>Dining annex</label>
       <displayLabel>true</displayLabel>
       <description>A second canvas room pitched against the kitchen tent's front, with a table and four chairs, so the crew eat at a table. It is set out at the next set-up and needs a patch 6 cells longer in front of the trailer.</description>
-      <icon>Things/Building/Linked/WallSmooth_MenuIcon</icon>
+      <icon>Phobos/Vehicles/FieldKitchen/BillyDiningAnnex</icon>
       <work>2000</work>
       <gridCoordinate>(2, 7)</gridCoordinate>
       <drawSize>(80, 80)</drawSize>

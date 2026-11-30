@@ -22,6 +22,16 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.394.1] - 2026-11-30 - Draft
+
+The fallout overlay toggle has its own icon
+
+### Fixed
+
+- **The fallout overlay toggle no longer shows the game's pollution overlay icon**: it has its own, brown ground with a drifting
+  haze and a radiation trefoil, drawn on night 19 on the owner's graphics card and picked by the owner on 30 Nov 2026. Not yet seen
+  in game.
+
 ## [0.394.0] - 2026-11-30 - Draft
 
 Toggles and figure tiles

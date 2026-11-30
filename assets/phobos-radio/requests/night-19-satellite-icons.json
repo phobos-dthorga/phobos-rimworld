@@ -13,7 +13,9 @@
   "height": 1024,
   "seeds": [
    421,
-   422
+   422,
+   11,
+   441
   ],
   "lora": "phobos-private-vanilla.safetensors",
   "art_plan": {
@@ -36,7 +38,9 @@
   "height": 1024,
   "seeds": [
    423,
-   424
+   424,
+   11,
+   442
   ],
   "lora": "phobos-private-vanilla.safetensors",
   "art_plan": {
@@ -59,7 +63,9 @@
   "height": 1024,
   "seeds": [
    425,
-   426
+   426,
+   11,
+   443
   ],
   "lora": "phobos-private-vanilla.safetensors",
   "art_plan": {
@@ -82,7 +88,9 @@
   "height": 1024,
   "seeds": [
    427,
-   428
+   428,
+   11,
+   444
   ],
   "lora": "phobos-private-vanilla.safetensors",
   "art_plan": {

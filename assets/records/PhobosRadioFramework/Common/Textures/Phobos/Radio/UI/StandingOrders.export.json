@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/StandingOrders.png",
+  "source": "assets/phobos-radio/generated/n20-standing-orders/n20-standing-orders-11.png",
+  "source_sha256": "f84d62914843393c722ac91c5cb5a21298783c27ea53c28c2382c5b3c55cbbad",
+  "target_sha256": "49683a484eb2ec20529b05e83349751f5a5a69e6695d31b8b707a41e4f2a3ef4",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "f84d62914843393c722ac91c5cb5a21298783c27ea53c28c2382c5b3c55cbbad",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-11-30T13:25:32",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

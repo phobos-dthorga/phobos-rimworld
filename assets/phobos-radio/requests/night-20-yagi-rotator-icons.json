@@ -1,0 +1,77 @@
+[
+ {
+  "name": "n20-yagi-follow-latest",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosvanilla, A small radio beam antenna seen from above, its row of short metal rods pointing up and to the right at a round white radio wave symbol, a thin curved arrow showing it has turned to face the waves. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One object, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a small radio beam antenna seen from above, its row of short metal rods pointing up and to the right at a round white radio wave symbol, a thin curved arrow showing it has turned to face the waves",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/DriveFromStation.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Signal.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   501,
+   502,
+   11,
+   461
+  ],
+  "lora": "phobos-private-vanilla.safetensors",
+  "art_plan": {
+   "gizmo": "the Yagi's rotator button, mode 'latest call' (Radio slice F; docs/development/radio-hf-upgrades.md, the owner's card 11 of 30 Nov 2026)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/YagiFollowLatest.png",
+   "why": "a gizmo icon, made locally (assets/AGENTS.md); queued ahead of slice F on the owner's card of 30 Nov 2026 ('Yes, three icons')"
+  }
+ },
+ {
+  "name": "n20-yagi-follow-weakest",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosvanilla, A small radio beam antenna seen from above, its row of short metal rods pointing at a faint, thin, broken radio wave symbol with only one small signal bar, as if turning to help a weak signal. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One object, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a small radio beam antenna seen from above, its row of short metal rods pointing at a faint, thin, broken radio wave symbol with only one small signal bar",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/DriveFromStation.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/SignalMarginal.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   503,
+   504,
+   11,
+   462
+  ],
+  "lora": "phobos-private-vanilla.safetensors",
+  "art_plan": {
+   "gizmo": "the Yagi's rotator button, mode 'strongest need' (Radio slice F; the owner's card 11 of 30 Nov 2026)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/YagiFollowWeakest.png",
+   "why": "a gizmo icon, made locally; queued ahead of slice F on the owner's card of 30 Nov 2026"
+  }
+ },
+ {
+  "name": "n20-yagi-sweep",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosvanilla, A small radio beam antenna seen from above in the middle of a wide circular dashed arc with an arrowhead, showing it slowly sweeping round in a full circle, listening. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One object, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a small radio beam antenna seen from above in the middle of a wide circular dashed arc with an arrowhead, sweeping round in a full circle",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/DriveFromStation.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/WorldCover.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   505,
+   506,
+   11,
+   463
+  ],
+  "lora": "phobos-private-vanilla.safetensors",
+  "art_plan": {
+   "gizmo": "the Yagi's rotator button, mode 'sweep' (Radio slice F; the owner's card 11 of 30 Nov 2026)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/YagiSweep.png",
+   "why": "a gizmo icon, made locally; queued ahead of slice F on the owner's card of 30 Nov 2026"
+  }
+ }
+]

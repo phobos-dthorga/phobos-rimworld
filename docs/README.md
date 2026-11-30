@@ -31,11 +31,11 @@ Every mod is RimWorld 1.7 only. These numbers are kept in step with each mod's A
 
 | Mod | Version | README |
 | --- | --- | --- |
-| **D'thorga Framework** | 0.394.0 | [README](../mods/PhobosFramework/README.md) |
-| **D'thorga Vehicles** | 0.136.0 | [README](../mods/PhobosVehicles/README.md) |
+| **D'thorga Framework** | 0.394.1 | [README](../mods/PhobosFramework/README.md) |
+| **D'thorga Vehicles** | 0.136.1 | [README](../mods/PhobosVehicles/README.md) |
 | **D'thorga Medical** | 0.39.1 | [README](../mods/PhobosMedical/README.md) |
 | **D'thorga Factory Additions** | 0.16.0 | [README](../mods/PhobosFactoryAdditions/README.md) |
 | **D'thorga Patches** | 0.52.0 | [README](../mods/PhobosPatches/README.md) |
 | **D'thorga Farming** | 0.8.1 | [README](../mods/PhobosFarming/README.md) |
 | **D'thorga Water Tap** | 0.3.0 | [README](../mods/PhobosWaterTap/README.md) |
-| **D'thorga Radio Framework** | 0.107.0 | [README](../mods/PhobosRadioFramework/README.md) |
+| **D'thorga Radio Framework** | 0.107.1 | [README](../mods/PhobosRadioFramework/README.md) |

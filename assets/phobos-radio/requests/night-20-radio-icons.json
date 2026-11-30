@@ -1,0 +1,52 @@
+[
+ {
+  "name": "n20-rare-station-call",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosvanilla, An old radio handset microphone on a coiled cable with long curved radio wave arcs reaching up to a small bright four-pointed star above a distant ship's mast on the horizon. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One object, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "an old radio handset microphone with long radio wave arcs reaching a small bright star above a distant ship's mast",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Hitch/Hitch.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/DualBandRadio.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   501,
+   502,
+   11,
+   464
+  ],
+  "lora": "phobos-private-vanilla.safetensors",
+  "art_plan": {
+   "fitting": "the HF station's Call the rare station button (Radio Framework 0.70.0) (docs/development/radio-qsl-in-play.md, part 4)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallRareStation.png",
+   "why": "an icon, made locally (assets/AGENTS.md); it borrows the radio's Signal icon since Radio 0.70.0"
+  }
+ },
+ {
+  "name": "n20-standing-orders",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosvanilla, A clipboard with a short checklist of three tick marks, a small radio headset resting across its top corner. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One object, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a clipboard with a three-tick checklist and a small radio headset resting across its corner",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Hitch/Hitch.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/DualBandRadio.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   503,
+   504,
+   11,
+   465
+  ],
+  "lora": "phobos-private-vanilla.safetensors",
+  "art_plan": {
+   "fitting": "the station's standing orders button (Radio Framework 0.73.0, RN5) (docs/development/radio-life-on-the-air.md)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/StandingOrders.png",
+   "why": "an icon, made locally (assets/AGENTS.md); it borrows the radio's Signal icon since Radio 0.73.0, 'until it has its own'"
+  }
+ }
+]

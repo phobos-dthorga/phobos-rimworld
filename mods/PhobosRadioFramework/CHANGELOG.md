@@ -23,6 +23,20 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.107.1] - 2026-11-30 - Draft
+
+Own icons for the HF sets, the convoy's call, standing orders, radio school and satellites
+
+### Fixed
+
+- **Nine buttons, fittings and lessons had borrowed another's picture, and have their own now**: the three vehicle HF sets (all
+  showed the dual-band radio) and the plain HF whip (the repeater kit's), the convoy's Call a faction button (the game's call for
+  aid), the station's standing orders button (the signal icon), radio school (the game's radio talking, so a child's two radio
+  lessons looked alike), the silo's Launch satellite button and the satellite's icon on the world map (the satellite's packed
+  picture). Drawn on nights 19 and 20 on the owner's graphics card and picked by the owner on 30 Nov 2026. The crosslink icon and
+  the Yagi rotator's two follow buttons ship too, for the link sheet and the Yagi (slice F) to use once they are built. The motorised
+  whip, halt wire and aircraft wire aerial still borrow the repeater kit's picture until their paid redraws ship. Not yet seen in game.
+
 ## [0.107.0] - 2026-11-30 - Draft
 
 Satellites age

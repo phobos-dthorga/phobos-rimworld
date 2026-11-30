@@ -13,7 +13,9 @@
   "height": 1024,
   "seeds": [
    401,
-   402
+   402,
+   11,
+   431
   ],
   "lora": "phobos-private-vanilla.safetensors",
   "art_plan": {
@@ -36,7 +38,9 @@
   "height": 1024,
   "seeds": [
    403,
-   404
+   404,
+   11,
+   432
   ],
   "lora": "phobos-private-vanilla.safetensors",
   "art_plan": {
@@ -59,7 +63,9 @@
   "height": 1024,
   "seeds": [
    405,
-   406
+   406,
+   11,
+   433
   ],
   "lora": "phobos-private-vanilla.safetensors",
   "art_plan": {
@@ -82,7 +88,9 @@
   "height": 1024,
   "seeds": [
    407,
-   408
+   408,
+   11,
+   434
   ],
   "lora": "phobos-private-vanilla.safetensors",
   "art_plan": {
@@ -105,7 +113,9 @@
   "height": 1024,
   "seeds": [
    409,
-   410
+   410,
+   11,
+   435
   ],
   "lora": "phobos-private-vanilla.safetensors",
   "art_plan": {
@@ -128,7 +138,9 @@
   "height": 1024,
   "seeds": [
    411,
-   412
+   412,
+   11,
+   436
   ],
   "lora": "phobos-private-vanilla.safetensors",
   "art_plan": {
@@ -151,7 +163,9 @@
   "height": 1024,
   "seeds": [
    413,
-   414
+   414,
+   11,
+   437
   ],
   "lora": "phobos-private-vanilla.safetensors",
   "art_plan": {
@@ -174,7 +188,9 @@
   "height": 1024,
   "seeds": [
    415,
-   416
+   416,
+   11,
+   438
   ],
   "lora": "phobos-private-vanilla.safetensors",
   "art_plan": {
