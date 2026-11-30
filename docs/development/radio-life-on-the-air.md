@@ -9,8 +9,8 @@ operator decides" (RN4 with RN4b, RN5), is built in Radio Framework 0.73.0
 4, "the world answers", is [designed](#slice-4-the-world-answers-radio-framework-0770-and-0800-29-nov-2026): RN32, each settlement's own
 kit, is built in Radio Framework 0.77.0 (row 821); RN24, RN11, RN12, RN13 and RN14 in 0.80.0 (rows 822 to 826), with the first forms of
 [word of mouth](#group-g-word-of-mouth-where-there-is-no-radio) (RN44, RN45; the owner's direction, row 832); the rest of word of mouth (RN45's held warning, RN46 to RN49) in Radio Framework 0.81.0 ([designed and built](#word-of-mouth-the-rest-of-group-g-radio-framework-0810-29-nov-2026), rows 835 to 839). Slice 5, "the network", is [designed](#slice-5-the-network-radio-framework-0820-and-0830-dthorga-framework-03870-29-nov-2026): RN3, RN28, RN29 and RN30 (with the least of EW17) are built in Radio Framework 0.82.0 (rows 840 to 842), RN18 and RN27 in Radio Framework 0.83.0 with D'thorga Framework 0.387.0 (rows 843 and 844). [Slice 6](#slice-6-the-owners-five-1-dec-2026),
-the owner's five of 1 Dec 2026: RN19, a person as a relay, is built in Radio Framework 0.120.0 (row 914), RN25, the regional net, in 0.121.0 (row 915);
-RN26, RN31 and RN43 are designed. None tested in game. Every other
+the owner's five of 1 Dec 2026: RN19, a person as a relay, is built in Radio Framework 0.120.0 (row 914), RN25, the regional net, in 0.121.0 (row 915),
+RN26, the trade net, in 0.122.0 (row 916); RN31 and RN43 are designed. None tested in game. Every other
 row is a proposal with the agent's lean. The owner chose by card which groups go deepest and first, and answered the record's four
 questions the same day (below).
 
@@ -902,7 +902,7 @@ the Decisions page (`relay-classes-between-tiles`).
   standing order. The two factions' goodwill moves only where the game allows it (not for permanent enemies, nor under a quest's lock).
   Dev action "Regional net: neighbour asks us to relay now". Seen in play: `radio.regional-net`, cases closer and goodwill. Test row 915.
 
-### RN26, the trade net (designed)
+### RN26, the trade net (Radio Framework 0.122.0)
 
 - **When**: once a game day at 18:00 [A] on each home map with a working station, if someone listens (missed, the Log says so).
 - **What**: each settlement in reach calls out what it **has plenty of** (its trade stock's three costliest stacks, silver left out)
@@ -913,6 +913,10 @@ the Decisions page (`relay-classes-between-tiles`).
   the factions (a trader comes), the Log. **Risk**: none.
 - **Cost**: once a game day a home map: the reach list (kept an hour); for each settlement in reach, its stock (the game makes it when
   first asked, as a visit would, and keeps it its usual 30 days) and one walk over it; the rules' goods list against its trader kind.
+- **As built**: `Services/RadioTradeNet.cs`, its lines in the Log's "world" kind; the trader order (`RadioStandingOrders.TryAskTrader`)
+  orders the factions in reach by whether they were heard in the last game day. **A side effect, labelled**: a settlement whose stock
+  the net made first no longer shows the game's "restocked since your last visit" until its next restock, as if it had been visited.
+  Who was heard is not saved [A]. Dev action "Trade net now". Seen in play: `radio.trade-net`, with the settlements counted. Test row 916.
 
 ### RN31, guests and prisoners (designed)
 

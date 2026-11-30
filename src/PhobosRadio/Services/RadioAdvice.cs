@@ -763,6 +763,8 @@ public class GameComponent_RadioAdvice : GameComponent
         InPersonTalks.Clear();
         // Radio 0.82.0: the network's roll call.
         RadioRollCall.Clear();
+        // Radio 0.122.0 (RN26): who was heard on the trade net.
+        RadioTradeNet.Clear();
     }
 
     public override void ExposeData()
@@ -797,6 +799,8 @@ public class GameComponent_RadioAdvice : GameComponent
             RadioNeighbours.Hourly();
             // Radio 0.121.0 (RN25): by chance, a neighbour asks the colony's station to pass traffic on to another who cannot hear them.
             RadioRegionalNet.Hourly();
+            // Radio 0.122.0 (RN26): the trade net, once a day at the rules' hour.
+            RadioTradeNet.Hourly();
             // Radio 0.66.0: a friendly group on a home map brings the QSL cards awaited by the bureau.
             RadioQsl.Bureau();
             // Radio 0.70.0: rare stations on the air, and listener cards.

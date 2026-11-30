@@ -30,6 +30,25 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.122.0] - 2026-12-01 - Draft
+
+The trade net
+
+### Added
+
+- **The trade net** (the owner's pick of 1 Dec 2026, life on the air RN26): every evening at 18:00, the settlements your stations
+  reach say what they have plenty of and what they are short of. Whoever is listening logs it in the station's Log, one line a
+  settlement, so you can plan a caravan without the comms console. Not yet tested in game.
+
+### Changed
+
+- **The order to ask an allied trader in asks a faction heard on that day's trade net first.**
+
+### Compatibility and limits
+
+- A settlement whose trade stock the net reads first is stocked then, as a visit would; the game's "restocked since your last visit"
+  then waits for its next restock.
+
 ## [0.121.0] - 2026-12-01 - Draft
 
 The regional net

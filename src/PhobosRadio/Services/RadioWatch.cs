@@ -287,7 +287,8 @@ public static class RadioStandingOrders
         RadioWatchState state = RadioWatch.Of(map, fresh: true);
         Pawn? caller = state.AtDesks.Concat(state.OnHandhelds).FirstOrDefault(p => p.health.capacities.CapableOf(PawnCapacityDefOf.Talking));
         if (caller == null) return "PhobosRadioOrders_TraderNobody".Translate().Resolve();
-        foreach (FactionDoctorLink link in RadioDiplomacy.InReach(map))
+        // Radio 0.122.0 (RN26): a faction heard on today's trade net is asked first.
+        foreach (FactionDoctorLink link in RadioDiplomacy.InReach(map).OrderByDescending(reached => RadioTradeNet.HeardToday(map, reached.Faction)))
         {
             Faction faction = link.Faction;
             if (RadioDiplomacy.TraderRefusal(map, faction) != null) continue;

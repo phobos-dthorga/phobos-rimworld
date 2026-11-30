@@ -339,6 +339,10 @@ station's Log says so, and a neighbour tries once more about three hours later. 
 0.74.0 so is an ally's raid warning: missed, the raid comes unannounced.
 
 - **The station's pane says who is listening**, or that calls will be missed.
+- **The trade net** (from 0.122.0): every evening at 18:00, the settlements your stations reach call out **what they have plenty of**
+  (their three costliest goods for trade) and **what they are short of** (everyday goods their traders deal in and have none of:
+  medicine, components, steel, chemfuel and the like). Whoever is listening logs it: one line a settlement in the station's **Log**
+  tab, and a quiet message. Plan a caravan by it, or let the trader order call the right faction. Nobody listening, it goes by.
 - **Radio watch** is a new work, near the end of the work list. A colonist with it ticked sits at a station's desk and listens while
   nobody else is, an hour at a time, and leaves when someone else is listening or a vehicle needs the console. **It is not ticked for
   colonists already in your colony**: choose who keeps watch.
@@ -350,7 +354,7 @@ station's Log says so, and a neighbour tries once more about three hours later. 
     a message in place of the letter.
   - **Ask an allied trader in when there is silver to spend** (off): once a day in the morning, if the colony has at least the silver
     you set (2,000 to start), the one listening asks an ally in reach to send a trader. Each request costs goodwill, as asking by radio
-    does, and a hostile settlement listening may ambush the caravan.
+    does, and a hostile settlement listening may ambush the caravan. From 0.122.0 it asks a faction heard on that day's trade net first.
   - **Send help to a call for help** and **Pass sightings to everyone** (both on, from 0.76.0): see below.
 
 ## Calls for help and sightings (from 0.76.0)

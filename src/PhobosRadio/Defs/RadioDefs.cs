@@ -643,6 +643,15 @@ public class RadioRulesDef : Def
     public int regionalGoodwill = 2;
     public int regionalBetweenGoodwill = 1;
 
+    // The trade net (Radio 0.122.0; docs/development/radio-life-on-the-air.md, RN26). Every figure authored, for the owner to revise.
+    /// <summary>The hour of each colony's day the trade net is heard (-1: never).</summary>
+    public int tradeNetHour = 18;
+    /// <summary>How many of a settlement's costliest stacks it calls out, and how many goods it is short of.</summary>
+    public int tradeNetPlenty = 3;
+    public int tradeNetShort = 3;
+    /// <summary>The goods a settlement may call itself short of, in order: those its trader deals in and holds none of.</summary>
+    public List<ThingDef>? tradeNetGoods;
+
     /// <summary>
     /// Heat pushed into the room per watt of waste per second. The vanilla heater turns 175 W into
     /// 21 heat per second, so 0.12 (read from Core's Buildings_Temperature.xml, 19 Oct 2026).

@@ -92,6 +92,14 @@ public static class RadioDebugActions
     [DebugAction(Category, "Regional net: neighbour asks us to relay now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void RegionalRelayNow() => RadioRegionalNet.TryRelay(forced: true);
 
+    /// <summary>Radio 0.122.0 (RN26): the trade net on this map, now.</summary>
+    [DebugAction(Category, "Trade net now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void TradeNetNow()
+    {
+        string? why = RadioTradeNet.Hear(Find.CurrentMap);
+        if (why != null) Messages.Message(why, MessageTypeDefOf.RejectInput, historical: false);
+    }
+
     /// <summary>Radio 0.73.0 (RN4): who on this map is listening for calls now, and who the selective call would wake. Reads only.</summary>
     [DebugAction(Category, "Radio watch: who is listening", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void WhoIsListening()

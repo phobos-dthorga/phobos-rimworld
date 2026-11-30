@@ -41,4 +41,14 @@
   <PhobosRadioOverheard_Text>{LISTENER} overheard raiders of {FACTION} talking on the radio: {COUNT} of them, coming from the {BEARING}. They will reach {COLONY} in about {TIME}.</PhobosRadioOverheard_Text>
   <PhobosRadioOverheard_Faint>{LISTENER} caught strange voices on the radio, broken up and faint, but clearly armed people on the move. Something is coming to {COLONY}, in about {TIME}.</PhobosRadioOverheard_Faint>
 
+
+  <!-- The trade net (Radio 0.122.0, RN26). Agent-authored, for the owner's review. -->
+  <PhobosRadioTrade_Caller>the trade net</PhobosRadioTrade_Caller>
+  <PhobosRadioTrade_What>what each settlement has and needs</PhobosRadioTrade_What>
+  <PhobosRadioTrade_Line>Trade net, {SETTLEMENT} of {FACTION}: plenty of {PLENTY}; short of {SHORT}.</PhobosRadioTrade_Line>
+  <PhobosRadioTrade_Stack>{THING} ×{COUNT}</PhobosRadioTrade_Stack>
+  <PhobosRadioTrade_Nothing>nothing to say</PhobosRadioTrade_Nothing>
+  <PhobosRadioTrade_Heard>{LISTENER} logged the trade net: {COUNT} settlements said what they have and what they need. See the station's Log.</PhobosRadioTrade_Heard>
+  <PhobosRadioTrade_NoneInReach>No settlement that trades is in radio reach for the trade net.</PhobosRadioTrade_NoneInReach>
+  <PhobosRadioTrade_Missed>Nobody was listening when the trade net went by.</PhobosRadioTrade_Missed>
 </LanguageData>

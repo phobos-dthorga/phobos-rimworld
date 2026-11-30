@@ -198,6 +198,23 @@
     <regionalCallTicks>1250</regionalCallTicks>
     <regionalGoodwill>2</regionalGoodwill>
     <regionalBetweenGoodwill>1</regionalBetweenGoodwill>
+    <!-- The trade net (Radio 0.122.0; life on the air, RN26). Agent defaults, authored: heard at 18:00; three stacks of plenty and three
+         goods short of, from this list in order (everyday goods a colony trades for). -->
+    <tradeNetHour>18</tradeNetHour>
+    <tradeNetPlenty>3</tradeNetPlenty>
+    <tradeNetShort>3</tradeNetShort>
+    <tradeNetGoods>
+      <li>MedicineIndustrial</li>
+      <li>ComponentIndustrial</li>
+      <li>Steel</li>
+      <li>Chemfuel</li>
+      <li>MedicineHerbal</li>
+      <li>MealSurvivalPack</li>
+      <li>Plasteel</li>
+      <li>Neutroamine</li>
+      <li>WoodLog</li>
+      <li>Cloth</li>
+    </tradeNetGoods>
 
     <!-- The vanilla heater turns 175 W into 21 heat per second (Core, Buildings_Temperature.xml). -->
     <heatPerWattSecond>0.12</heatPerWattSecond>
