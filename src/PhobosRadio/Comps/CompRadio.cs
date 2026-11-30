@@ -224,7 +224,7 @@ public class CompRadio : ThingComp
                 {
                     defaultLabel = "PhobosRadioRare_Call".Translate(rare.Call.Named("CALL")),
                     defaultDesc = "PhobosRadioRare_CallDesc".Translate(rare.Call.Named("CALL")),
-                    icon = Phobos.Radio.UI.RadioTextures.Signal,
+                    icon = Phobos.Radio.UI.RadioTextures.CallRareStation,
                     action = () => RareStations.Work(this),
                 };
             yield break;

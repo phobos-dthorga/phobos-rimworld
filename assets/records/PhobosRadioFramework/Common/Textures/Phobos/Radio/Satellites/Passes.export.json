@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/Passes.png",
+  "source": "assets/phobos-radio/generated/p30-sat-passes/p30-sat-passes-2.png",
+  "source_sha256": "491551dd08a4151c8d933752f129d87b8b1e7324bffde00a48158bf307b71147",
+  "target_sha256": "41236e16edb0920f7bb2e8954b02952bca8e4ac39d01662fddd88c43d9483191",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "491551dd08a4151c8d933752f129d87b8b1e7324bffde00a48158bf307b71147",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-11-30T17:01:11",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

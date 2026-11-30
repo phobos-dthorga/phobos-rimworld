@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Dash/ChipDetector.png",
+  "source": "assets/phobos-radio/generated/p30-dash-chipdetector/p30-dash-chipdetector-1.png",
+  "source_sha256": "48c4664aa08d7682977becf3faada04a108a4e6ae3b99c6d594b9a4f24d86fca",
+  "target_sha256": "37f1e8ca86508e2c19797a20ff958eb0a595c7e8a5f8d3e926c9427c19b5b611",
+  "size": [
+    64,
+    64
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": true,
+  "ai_mask": null,
+  "holes": [],
+  "white_left": [],
+  "date": "2026-11-30T17:01:20",
+  "tool": "export_sprite.py: dark shape to a white silhouette, crop, pad, Lanczos downscale"
+}

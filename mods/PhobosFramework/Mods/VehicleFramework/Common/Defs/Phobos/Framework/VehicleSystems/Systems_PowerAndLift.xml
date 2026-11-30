@@ -59,6 +59,7 @@
              light the lamp. The engine service's oil change clears it. -->
         <name>gearboxMetal</name>
         <description>Metal in the rotor gearbox's oil, shed by wear inside it. The chip light warns before the wear breaks something; an oil change clears it, but anything still wearing brings it back.</description>
+        <telltale>Phobos/VehicleSystems/Dash/ChipDetector</telltale>
         <label>chip detector</label>
         <unit>Fraction</unit>
         <min>0</min>

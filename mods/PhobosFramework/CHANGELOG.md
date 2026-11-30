@@ -22,6 +22,17 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.394.2] - 2026-11-30 - Draft
+
+The chip detector lamp and the route kit have their own pictures
+
+### Fixed
+
+- **The chip detector's lamp has its own dashboard picture**: an oil drop with a magnet catching metal flakes, a white shape the
+  Dashboard tints like the other lamps, on the engines' and rotor gearboxes' chip readings. **The route kit fitting no longer shows
+  the tow hitch**, which said towing, not driving itself: it shows its roof bar of cameras and radar with the controller. Paid
+  redraws picked by the owner on 30 Nov 2026. Not yet seen in game.
+
 ## [0.394.1] - 2026-11-30 - Draft
 
 The fallout overlay toggle has its own icon

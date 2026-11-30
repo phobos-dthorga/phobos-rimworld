@@ -6,8 +6,7 @@
        reads each set's and each antenna's own Def below. Every set sends 100 watts by single-sideband voice on 80 m to 10 m (the common
        rating of mobile HF sets, approximate). The owner's word on cost: "they are expensive, especially the smaller and more featurefull
        that they get". Every cost, weight, load, work, skill and research gate is the agent's proposal for the owner to revise; the sets
-       and the plain whip have their own icons (owner's picks, 30 Nov 2026); the motorised whip, halt wire and aircraft wire aerial
-       borrow the repeater kit's until their paid redraws ship. Not yet tested in game. -->
+       and all four antennas have their own icons (owner's picks, 30 Nov 2026). Not yet tested in game. -->
 
   <!-- ==== The three sets ==== -->
 
@@ -255,7 +254,7 @@
   </Phobos.VehicleSystems.PhobosVehicleFittingDef>
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_HfTunedWhip</defName>
-    <iconPath>Phobos/Radio/Fittings/RepeaterKit</iconPath>
+    <iconPath>Phobos/Radio/Fittings/HfTunedWhip</iconPath>
     <label>motorised HF whip</label>
     <description>A tall whip with a big coil that a motor winds to the band in use, for the vehicle's HF set. Clearly better than a plain whip on every band, most of all on the longest, and it tunes itself, so it needs no tuner in the set. It works on the move. Dear, for an antenna.</description>
     <roles><li>HfAntennaMount</li></roles>
@@ -269,7 +268,7 @@
   </Phobos.VehicleSystems.PhobosVehicleFittingDef>
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_HfHaltWire</defName>
-    <iconPath>Phobos/Radio/Fittings/RepeaterKit</iconPath>
+    <iconPath>Phobos/Radio/Fittings/HfHaltWire</iconPath>
     <label>HF halt wire</label>
     <description>A long wire and a folding pole for the vehicle's HF set, strung out when the vehicle stops and rolled up before it moves. Cheap, and the best of the vehicle antennas: but it only works while the vehicle stands still, and it wants a tuner in the set, losing a great deal without one. It lies flat, so it reaches home by the sky rather than along the ground.</description>
     <roles><li>HfAntennaMount</li></roles>
@@ -283,7 +282,7 @@
   </Phobos.VehicleSystems.PhobosVehicleFittingDef>
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_HfWireAerial</defName>
-    <iconPath>Phobos/Radio/Fittings/RepeaterKit</iconPath>
+    <iconPath>Phobos/Radio/Fittings/HfWireAerial</iconPath>
     <label>HF wire aerial</label>
     <description>A wire from the cabin roof to the tail fin, for the aircraft's HF set. A short wire, and a poor antenna on the longest HF bands, but it is always up. Behind a set with no tuner it loses a little more.</description>
     <roles><li>HfAerialMount</li></roles>

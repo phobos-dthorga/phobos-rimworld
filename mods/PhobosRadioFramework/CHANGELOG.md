@@ -23,6 +23,18 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.107.3] - 2026-11-30 - Draft
+
+Own icons for the HF antennas, satellite passes and the rare station call
+
+### Fixed
+
+- **Six more buttons and fittings had borrowed another's picture, and have their own now**: the motorised HF whip, the HF halt wire
+  and the aircraft's HF wire aerial (all showed the repeater kit), the Show passes button (the satellite's packed picture), the
+  station's Call the rare station button (the signal icon) and the Yagi rotator's sweep button, for the Yagi once it is built. Paid
+  redraws (US$0.98 for the batch of nine, two tries each) after the night runs' tries did not suit, picked by the owner on 30 Nov 2026.
+  The launch rocket keeps the bare rocket shipped in 0.107.2: the owner picked the same try. Not yet seen in game.
+
 ## [0.107.2] - 2026-11-30 - Draft
 
 The launch rocket's flame and smoke are the game's

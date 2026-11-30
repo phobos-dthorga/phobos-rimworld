@@ -6,10 +6,10 @@
        between two stops, with nobody aboard, and stops when its leader is lost. It draws on the battery and works only with that load on.
        Real basis: the US Army's leader-follower trucks, and the four that followed a crewed leader near Puckapunyal in June 2023. Cost:
        an advanced component for its controller, as the owner chose for the remote control kit; load, weight, work and skill authored.
-       It borrows a picture until its own is drawn. Not yet tested in game. -->
+       Its own icon since the owner's pick of 30 Nov 2026. Not yet tested in game. -->
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_RouteKit</defName>
-    <iconPath>Phobos/VehicleSystems/Hitch/Hitch</iconPath>
+    <iconPath>Phobos/VehicleSystems/Fittings/RouteKit</iconPath>
     <label>route kit</label>
     <description>Cameras and a small radar on a bar over the cab, a controller, and servos on the wheel, pedals and gear lever. With it the vehicle can follow a crewed vehicle in a convoy, or run back and forth between two stops you mark, with nobody aboard. It cannot load or unload itself, go anywhere new or fight; if its leader is lost, it stops. It draws on the battery. The driver's seat stays.</description>
     <roles><li>RouteKitMount</li></roles>
@@ -28,7 +28,7 @@
         <description>The route kit's sensors, controller and servos. With power, the vehicle can follow a leader or run its loop by itself.</description>
         <amps>3</amps>
         <shedOrder>9</shedOrder>
-        <iconPath>Phobos/VehicleSystems/Hitch/Hitch</iconPath>
+        <iconPath>Phobos/VehicleSystems/Fittings/RouteKit</iconPath>
         <!-- Framework 0.344.0 / Radio 0.37.1 (the fittings audit): authored at 12 V, so it draws half the amps on a 24 V vehicle,
              the same watts; before, it drew the 12 V amps at any voltage. -->
         <ampsInputs>

@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/YagiSweep.png",
+  "source": "assets/phobos-radio/generated/p30-yagi-sweep/p30-yagi-sweep-2.png",
+  "source_sha256": "52ed461b516d74e0c7a2e02be08577ebaf5aac56e21430d59ae59d1f4e11e2a4",
+  "target_sha256": "7825b4d24eca1d56d29a73c79f4fcc4d465754c4a20ce2458681742a7ec5781a",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "52ed461b516d74e0c7a2e02be08577ebaf5aac56e21430d59ae59d1f4e11e2a4",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-11-30T17:01:16",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}
