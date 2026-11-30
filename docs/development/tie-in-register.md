@@ -80,7 +80,7 @@ All XML; the code is in the Framework.
 | Vanilla Expanded Framework | The garage outpost Def | `Mods/VehicleOutposts` |
 | Vanilla Expanded Framework | The bulk bunker is a factory hopper (Pipe System's mark), for VFE Factory's belts and machines (0.63.0, UH2) | `MayRequire` in `Defs/Phobos/Vehicles/BulkBunker/BulkBunker.xml` |
 | The Dead Man's Switch (`aoba.deadmanswitch.core`) | The bulk bunker links to its automatic benches as a material source (0.63.0, UH2) | `Mods/DeadManSwitch` |
-| D'thorga Radio Framework (`PhobosDthorga.RadioFramework`) | The remote control kit on our five service trucks (0.117.0): its upgrade node, and the vehicle control radio each truck carries once it is fitted ([autonomous vehicles by radio](autonomous-vehicles.md), step 4) | `Mods/RadioFramework` |
+| D'thorga Radio Framework (`PhobosDthorga.RadioFramework`) | The remote control kit's antenna on our five service trucks (0.117.0), shown while the Radio Framework's kit fitting is on; until 0.136.2 the kit was also an upgrade node there ([autonomous vehicles by radio](autonomous-vehicles.md), step 4) | `Mods/RadioFramework` |
 | Vanilla Vehicles Expanded, VFE Power (`vanillaexpanded.vfepower`), RimThunder Core (`RimThunder.Core`) | `MayRequire` research prerequisites | `Defs/Phobos/Vehicles/Research.xml` |
 | RimThunder, Vanilla Vehicles Expanded, Rimefeller, Vanilla Gravship Expanded | Their engines, transmissions, tyres, wheels, radiators, batteries, alternators, tanks, suspension, wiring, exhausts, castings, synthylene and oxygen canisters stand in for our parts, by role | Framework's `PartSupplies.xml` |
 

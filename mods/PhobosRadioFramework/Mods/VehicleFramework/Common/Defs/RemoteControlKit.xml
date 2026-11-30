@@ -5,8 +5,9 @@
        vehicle workshop on any Vehicle Framework vehicle with a D'thorga loadout, in the control radio bay every land vehicle has
        (Loadouts_Default.xml). It grants RemoteControl, which puts the vehicle control radio in place (the Radio Framework's tie-in gives
        every such design the radio and the remote control at start-up, off until this is fitted). It draws on the battery, and works
-       only with that load on. Our five service trucks keep their own upgrade node, which does the same. Its cost matches that node
-       (the owner, 25 Nov 2026: an advanced component). Load, weight, work and skill authored. It borrows the radio's signal icon until
+       only with that load on. Since Radio 0.113.2 it is the only way to fit the kit (the owner's card of 30 Nov 2026, "Fitting only"):
+       our five service trucks had their own upgrade node too, offered beside it, and a truck saved with that node done is given this
+       fitting instead (replacesUpgradeNodes). Its cost matches the node's (the owner, 25 Nov 2026: an advanced component). Load, weight, work and skill authored. It borrows the radio's signal icon until
        its own is drawn. Not yet tested in game. -->
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_RemoteControlKit</defName>
@@ -22,6 +23,8 @@
     <minSkill>4</minSkill>
     <researchPrerequisite>PhobosRadio_RemoteVehicles</researchPrerequisite>
     <grants><li>RemoteControl</li></grants>
+    <!-- The trucks' former upgrade node (D'thorga Vehicles 0.117.0 to 0.136.1). -->
+    <replacesUpgradeNodes><li>PhobosRemoteControlKit</li></replacesUpgradeNodes>
     <loads>
       <li>
         <!-- The data radio on receive, the controller and the servos at rest: about 2 A at 12 V (authored, a mobile radio's standby and a

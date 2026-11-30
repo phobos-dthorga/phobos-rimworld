@@ -1,198 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-  <!-- The remote control kit on our five service trucks (D'thorga Vehicles 0.117.0, Radio Framework 0.12.0, Framework 0.279.0;
-       docs/development/autonomous-vehicles.md, step 4; the owner's card of 24 Nov 2026: "a kit for our trucks"). Loaded only with the
-       Radio Framework. Each truck gets the kit's upgrade node, in row 12 after its own upgrades (a tie-in goes last, never in a row of
-       its own), and names the Radio Framework's vehicle control radio as its fitting, which that node puts in place: every truck is
-       built with the radio and D'thorga Framework's remote control, which stay off the net until the node is fitted. Its cost takes an advanced component for the controller that
-       works the servos (the owner, 25 Nov 2026), as the radio terminal's computer does. The node borrows
-       the radio's signal icon until its own is drawn. Its antenna is drawn on the cab, on layer 4, above the cab armour (0.117.2). Cost and work
-       authored. Not yet tested in game. -->
-  <!-- The Talus tipper truck: the kit's upgrade. -->
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Phobos_Tipper_UpgradeTree"]/nodes</xpath>
-    <value>
-        <li>
-          <key>PhobosRemoteControlKit</key>
-          <label>Remote control kit</label>
-          <displayLabel>true</displayLabel>
-          <description>A data radio and a whip antenna on the cab, and servos on the wheel, pedals and gear lever. With a radio station in reach and a colonist working it, the truck can be driven from the station with nobody aboard. The driver's seat stays, so anyone can still climb in and drive.</description>
-          <upgradeExplanation>Can be driven from a radio station with nobody aboard ("Drive from a station").
-Control radio: 25 W on VHF, a whip about 3 m up.
-If the station loses touch: holds, comes back or carries on, as chosen on the truck.</upgradeExplanation>
-          <icon>Phobos/Radio/UI/Signal</icon>
-          <work>2000</work>
-          <gridCoordinate>(22, 12)</gridCoordinate>
-          <drawSize>(80, 80)</drawSize>
-          <researchPrerequisites>
-            <li>PhobosRadio_RemoteVehicles</li>
-          </researchPrerequisites>
-          <ingredients>
-            <Steel>25</Steel>
-            <ComponentIndustrial>3</ComponentIndustrial>
-            <ComponentSpacer>1</ComponentSpacer>
-          </ingredients>
-        </li>
-    </value>
-  </Operation>
-  <!-- The Talus tipper truck: the radio it carries once the kit is fitted. -->
-  <Operation Class="PatchOperationAddModExtension">
-    <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_Tipper"]</xpath>
-    <value>
-      <li Class="Phobos.Radio.Vehicles.VehicleRadioFitting">
-        <fitting>PhobosRadio_FittingVehicleControl</fitting>
-        <upgradeNode>PhobosRemoteControlKit</upgradeNode>
-      </li>
-    </value>
-  </Operation>
-  <!-- The Ullage bulk tanker: the kit's upgrade. -->
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Phobos_Tanker_UpgradeTree"]/nodes</xpath>
-    <value>
-        <li>
-          <key>PhobosRemoteControlKit</key>
-          <label>Remote control kit</label>
-          <displayLabel>true</displayLabel>
-          <description>A data radio and a whip antenna on the cab, and servos on the wheel, pedals and gear lever. With a radio station in reach and a colonist working it, the truck can be driven from the station with nobody aboard. The driver's seat stays, so anyone can still climb in and drive.</description>
-          <upgradeExplanation>Can be driven from a radio station with nobody aboard ("Drive from a station").
-Control radio: 25 W on VHF, a whip about 3 m up.
-If the station loses touch: holds, comes back or carries on, as chosen on the truck.</upgradeExplanation>
-          <icon>Phobos/Radio/UI/Signal</icon>
-          <work>2000</work>
-          <gridCoordinate>(22, 12)</gridCoordinate>
-          <drawSize>(80, 80)</drawSize>
-          <researchPrerequisites>
-            <li>PhobosRadio_RemoteVehicles</li>
-          </researchPrerequisites>
-          <ingredients>
-            <Steel>25</Steel>
-            <ComponentIndustrial>3</ComponentIndustrial>
-            <ComponentSpacer>1</ComponentSpacer>
-          </ingredients>
-        </li>
-    </value>
-  </Operation>
-  <!-- The Ullage bulk tanker: the radio it carries once the kit is fitted. -->
-  <Operation Class="PatchOperationAddModExtension">
-    <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_Tanker"]</xpath>
-    <value>
-      <li Class="Phobos.Radio.Vehicles.VehicleRadioFitting">
-        <fitting>PhobosRadio_FittingVehicleControl</fitting>
-        <upgradeNode>PhobosRemoteControlKit</upgradeNode>
-      </li>
-    </value>
-  </Operation>
-  <!-- The Kelly drill rig: the kit's upgrade. -->
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Phobos_DrillRig_UpgradeTree"]/nodes</xpath>
-    <value>
-        <li>
-          <key>PhobosRemoteControlKit</key>
-          <label>Remote control kit</label>
-          <displayLabel>true</displayLabel>
-          <description>A data radio and a whip antenna on the cab, and servos on the wheel, pedals and gear lever. With a radio station in reach and a colonist working it, the truck can be driven from the station with nobody aboard. The driver's seat stays, so anyone can still climb in and drive.</description>
-          <upgradeExplanation>Can be driven from a radio station with nobody aboard ("Drive from a station").
-Control radio: 25 W on VHF, a whip about 3 m up.
-If the station loses touch: holds, comes back or carries on, as chosen on the truck.</upgradeExplanation>
-          <icon>Phobos/Radio/UI/Signal</icon>
-          <work>2000</work>
-          <gridCoordinate>(22, 12)</gridCoordinate>
-          <drawSize>(80, 80)</drawSize>
-          <researchPrerequisites>
-            <li>PhobosRadio_RemoteVehicles</li>
-          </researchPrerequisites>
-          <ingredients>
-            <Steel>25</Steel>
-            <ComponentIndustrial>3</ComponentIndustrial>
-            <ComponentSpacer>1</ComponentSpacer>
-          </ingredients>
-        </li>
-    </value>
-  </Operation>
-  <!-- The Kelly drill rig: the radio it carries once the kit is fitted. -->
-  <Operation Class="PatchOperationAddModExtension">
-    <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_DrillRig"]</xpath>
-    <value>
-      <li Class="Phobos.Radio.Vehicles.VehicleRadioFitting">
-        <fitting>PhobosRadio_FittingVehicleControl</fitting>
-        <upgradeNode>PhobosRemoteControlKit</upgradeNode>
-      </li>
-    </value>
-  </Operation>
-  <!-- The Datum survey truck: the kit's upgrade. -->
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Phobos_SurveyTruck_UpgradeTree"]/nodes</xpath>
-    <value>
-        <li>
-          <key>PhobosRemoteControlKit</key>
-          <label>Remote control kit</label>
-          <displayLabel>true</displayLabel>
-          <description>A data radio and a whip antenna on the cab, and servos on the wheel, pedals and gear lever. With a radio station in reach and a colonist working it, the truck can be driven from the station with nobody aboard. The driver's seat stays, so anyone can still climb in and drive.</description>
-          <upgradeExplanation>Can be driven from a radio station with nobody aboard ("Drive from a station").
-Control radio: 25 W on VHF, a whip about 3 m up.
-If the station loses touch: holds, comes back or carries on, as chosen on the truck.</upgradeExplanation>
-          <icon>Phobos/Radio/UI/Signal</icon>
-          <work>2000</work>
-          <gridCoordinate>(22, 12)</gridCoordinate>
-          <drawSize>(80, 80)</drawSize>
-          <researchPrerequisites>
-            <li>PhobosRadio_RemoteVehicles</li>
-          </researchPrerequisites>
-          <ingredients>
-            <Steel>25</Steel>
-            <ComponentIndustrial>3</ComponentIndustrial>
-            <ComponentSpacer>1</ComponentSpacer>
-          </ingredients>
-        </li>
-    </value>
-  </Operation>
-  <!-- The Datum survey truck: the radio it carries once the kit is fitted. -->
-  <Operation Class="PatchOperationAddModExtension">
-    <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_SurveyTruck"]</xpath>
-    <value>
-      <li Class="Phobos.Radio.Vehicles.VehicleRadioFitting">
-        <fitting>PhobosRadio_FittingVehicleControl</fitting>
-        <upgradeNode>PhobosRemoteControlKit</upgradeNode>
-      </li>
-    </value>
-  </Operation>
-  <!-- The Busbar generator set: the kit's upgrade. -->
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Phobos_GeneratorSet_UpgradeTree"]/nodes</xpath>
-    <value>
-        <li>
-          <key>PhobosRemoteControlKit</key>
-          <label>Remote control kit</label>
-          <displayLabel>true</displayLabel>
-          <description>A data radio and a whip antenna on the cab, and servos on the wheel, pedals and gear lever. With a radio station in reach and a colonist working it, the truck can be driven from the station with nobody aboard. The driver's seat stays, so anyone can still climb in and drive.</description>
-          <upgradeExplanation>Can be driven from a radio station with nobody aboard ("Drive from a station").
-Control radio: 25 W on VHF, a whip about 3 m up.
-If the station loses touch: holds, comes back or carries on, as chosen on the truck.</upgradeExplanation>
-          <icon>Phobos/Radio/UI/Signal</icon>
-          <work>2000</work>
-          <gridCoordinate>(22, 12)</gridCoordinate>
-          <drawSize>(80, 80)</drawSize>
-          <researchPrerequisites>
-            <li>PhobosRadio_RemoteVehicles</li>
-          </researchPrerequisites>
-          <ingredients>
-            <Steel>25</Steel>
-            <ComponentIndustrial>3</ComponentIndustrial>
-            <ComponentSpacer>1</ComponentSpacer>
-          </ingredients>
-        </li>
-    </value>
-  </Operation>
-  <!-- The Busbar generator set: the radio it carries once the kit is fitted. -->
-  <Operation Class="PatchOperationAddModExtension">
-    <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_GeneratorSet"]</xpath>
-    <value>
-      <li Class="Phobos.Radio.Vehicles.VehicleRadioFitting">
-        <fitting>PhobosRadio_FittingVehicleControl</fitting>
-        <upgradeNode>PhobosRemoteControlKit</upgradeNode>
-      </li>
-    </value>
-  </Operation>
+  <!-- The remote control kit's antenna on our five service trucks (D'thorga Vehicles 0.117.0, Radio Framework 0.12.0;
+       docs/development/autonomous-vehicles.md, step 4). Loaded only with the Radio Framework. Drawn on the cab, on layer 4, above the
+       cab armour (0.117.2), while the Radio Framework's remote control kit fitting is on the truck.
+       Until 0.136.2 each truck also had the kit as an upgrade node of its own, offered beside the fitting any vehicle takes, so a truck
+       could be given it twice. The owner's card of 30 Nov 2026, "Fitting only", retired the node: the trucks take the kit as a fitting
+       like every other vehicle, and the antenna follows the fitting. A truck saved with the node done is given the fitting at its next
+       load (the fitting's replacesUpgradeNodes). The trucks still carry the vehicle control radio, as every design with a D'thorga
+       loadout does, off the net until the kit is fitted. Not yet tested in game. -->
   <!-- The Talus tipper truck: the kit's antenna on the cab while it is fitted (D'thorga Vehicles 0.117.2, the owner's pick of 25 Nov 2026). -->
   <Operation Class="PatchOperationAdd">
     <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_Tipper"]/comps/li[@Class="Phobos.VehicleSystems.CompProperties_PhobosNodeLooks"]/slots</xpath>
@@ -201,7 +16,7 @@ If the station loses touch: holds, comes back or carries on, as chosen on the tr
         <key>remoteKit</key>
         <looks>
           <li>
-            <node>PhobosRemoteControlKit</node>
+            <fitting>PhobosFitting_RemoteControlKit</fitting>
             <look>
               <graphicData>
                 <texPath>Phobos/Vehicles/Tipper/Tipper_RemoteKit</texPath>
@@ -224,7 +39,7 @@ If the station loses touch: holds, comes back or carries on, as chosen on the tr
         <key>remoteKit</key>
         <looks>
           <li>
-            <node>PhobosRemoteControlKit</node>
+            <fitting>PhobosFitting_RemoteControlKit</fitting>
             <look>
               <graphicData>
                 <texPath>Phobos/Vehicles/BulkTanker/BulkTanker_RemoteKit</texPath>
@@ -247,7 +62,7 @@ If the station loses touch: holds, comes back or carries on, as chosen on the tr
         <key>remoteKit</key>
         <looks>
           <li>
-            <node>PhobosRemoteControlKit</node>
+            <fitting>PhobosFitting_RemoteControlKit</fitting>
             <look>
               <graphicData>
                 <texPath>Phobos/Vehicles/DrillRig/DrillRig_RemoteKit</texPath>
@@ -270,7 +85,7 @@ If the station loses touch: holds, comes back or carries on, as chosen on the tr
         <key>remoteKit</key>
         <looks>
           <li>
-            <node>PhobosRemoteControlKit</node>
+            <fitting>PhobosFitting_RemoteControlKit</fitting>
             <look>
               <graphicData>
                 <texPath>Phobos/Vehicles/SurveyTruck/SurveyTruck_RemoteKit</texPath>
@@ -293,7 +108,7 @@ If the station loses touch: holds, comes back or carries on, as chosen on the tr
         <key>remoteKit</key>
         <looks>
           <li>
-            <node>PhobosRemoteControlKit</node>
+            <fitting>PhobosFitting_RemoteControlKit</fitting>
             <look>
               <graphicData>
                 <texPath>Phobos/Vehicles/GeneratorSet/GeneratorSet_RemoteKit</texPath>

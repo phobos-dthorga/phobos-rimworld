@@ -1218,6 +1218,7 @@ loadouts bind them. Naming one of these puts your fitting on every vehicle that 
 | `kinds` | Only vehicles whose loadout is of one of these kinds, such as `Aircraft` (any). |
 | `alsoLoadouts` | With `kinds`: loadouts, by defName, that may take it whatever their kind (none). Names, not Def references, so a loadout of a mod that is not loaded is never matched and never an error. The litter kits name five land vehicles built as ambulances. |
 | `flatDeckOnly` | Only vehicles whose VehicleDef carries `PhobosFlatDeckExtension` (false). |
+| `replacesUpgradeNodes` | Keys of upgrade nodes this fitting has replaced (none). A vehicle saved with such a node done, whose tree no longer has it, is given the fitting free at its next load, once; an upgrade half-built for it is called off and its materials set down. Nothing changes while a tree still has a node by that key. Framework 0.395.0; the remote control kit names the service trucks' old node. |
 
 **Grants** are words that our code, or your own, reads. Ours include `CargoHook` (a helicopter lifts a vehicle on a sling), `Litter`,
 `FastRope`, `RescueHoist`, `CabinOxygen`, `RecoveryWinch`, `WorkLights`, `Boost` (opens the boost tune), `Turbocharger`, `Fridge`,

@@ -225,7 +225,11 @@ Built 24 Nov 2026, not yet tested in game.
 
 Built 24 Nov 2026, its antenna picture 25 Nov 2026 (Vehicles 0.117.2); not yet tested in game.
 
-- **The upgrade [code: `mods/PhobosVehicles/Mods/RadioFramework/Patches/RemoteControlKit.xml`]:** "Remote control kit" on the
+- **Retired 30 Nov 2026 (Vehicles 0.136.2, Radio 0.113.2, Framework 0.395.0) [O: the owner's card, "Fitting only"]:** the node below
+  was offered beside the kit fitting of step 6, so a truck could be given the kit twice. The trucks now take the fitting like every
+  other vehicle; their antenna overlay follows the fitting, and a truck saved with the node done is given the fitting at its next load
+  (the fitting's `replacesUpgradeNodes`, read by `VehicleFittings.GiveForRetiredUpgrades`). The record below is kept as built.
+- **The upgrade [code: `mods/PhobosVehicles/Mods/RadioFramework/Patches/RemoteControlKit.xml`, until 0.136.1]:** "Remote control kit" on the
   Talus, Ullage, Kelly, Datum and Busbar, loaded only with the Radio Framework (D'thorga Vehicles' tie-in folder `Mods/RadioFramework`).
   It sits at (22, 12) in each tree, after the truck's own upgrades in row 12: a tie-in goes last and never in a row of its own, and
   the tanker's lower rows are full. It needs the research **remote vehicle control** (the radio's, after software radio, 1,500 [A]),
@@ -271,8 +275,8 @@ a marker on its Def (Framework 0.285.0).
   kit", fitted at the vehicle workshop on any Vehicle Framework vehicle with a D'thorga loadout, in a new **control radio bay** every
   land vehicle now has (D'thorga Framework's `Loadouts_Default.xml`, `RemoteKitMount`). Its cost matches the trucks' node (25 steel, 3
   components, an advanced component [O]); 15 kg, 2,000 work, Construction 4 [A]. It draws about 2 A at 12 V on the battery, shed late,
-  and works only with that power on [A]. It needs the research remote vehicle control. Our five trucks keep their node; either puts
-  the radio in place.
+  and works only with that power on [A]. It needs the research remote vehicle control. Our five trucks kept their node beside it
+  until 30 Nov 2026; since then the fitting is the only way, for them too (step 4).
 - **How the radio reaches those vehicles:** at start-up the radio's tie-in gives every design with a D'thorga loadout the vehicle
   control radio and the remote control, off until the kit is in (`VehicleRadios.Fitted`: the node, or the fitting granting
   `RemoteControl` with its load on). Those designs already carry our systems comp, so this changes nothing about how often they tick

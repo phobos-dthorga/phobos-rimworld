@@ -228,7 +228,6 @@ flowchart TB
   PhobosSmokeDischargers["Smoke dischargers"]
   PhobosAmmoLocker["Ammunition locker"]
   PhobosSpallLiner["Spall liner (tie-in: CombatExtended)"]
-  PhobosRemoteControlKit["Remote control kit (tie-in: RadioFramework)"]
   WellDrillingKit["Oil well kit (tie-in: Rimefeller)"]
   DeepchemHead["Deepchem head (tie-in: VanillaChemfuelExpanded)"]
   PhobosArmouredCab --> PhobosHeavyCabPlates
@@ -249,7 +248,7 @@ flowchart TB
   PhobosGunRing --> PhobosMountMaxxProM2HB
   PhobosGunRing --> PhobosMountMaxxProMk19
   classDef tiein stroke-dasharray: 5 5
-  class PhobosSpallLiner,PhobosMountFwM1919,PhobosMountFwPKM,PhobosMountFwMG3,PhobosMountFwM2HB,PhobosMountFwDShK,PhobosMountFwMk19,PhobosMountMaxxProM2HB,PhobosMountMaxxProMk19,PhobosRemoteControlKit,WellDrillingKit,DeepchemHead tiein
+  class PhobosSpallLiner,PhobosMountFwM1919,PhobosMountFwPKM,PhobosMountFwMG3,PhobosMountFwM2HB,PhobosMountFwDShK,PhobosMountFwMk19,PhobosMountMaxxProM2HB,PhobosMountMaxxProMk19,WellDrillingKit,DeepchemHead tiein
 ```
 
 Vehicle Framework nodes (`UpgradeNode`: `work`, `ingredients`, `researchPrerequisites`, `prerequisiteNodes`, `disableIfUpgradeNodesEnabled`,

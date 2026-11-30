@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
@@ -1354,7 +1355,7 @@ public sealed class VehicleFittings
     void Renew(PhobosVehicleFittingDef def, string partKey)
     {
         if (def.renews.Count == 0) return;
-        List<string> keys = def.roles.Where(comp.Props.roleKeys.ContainsKey).SelectMany(role => comp.Props.roleKeys[role]).Distinct().ToList();
+        List<string> keys = PartKeysFor(def).Distinct().ToList();
         if (!keys.Contains(partKey)) return;
         int notYetRenewed = keys.Count(key => key == partKey || FittedOn(key) != def);
         foreach (string quantity in def.renews)
@@ -1592,10 +1593,10 @@ public sealed class VehicleFittings
         {
             if (def == null || factoryGiven.Contains(def.defName)) continue;
             // Framework 0.359.0: a vehicle with no bay for it at all is not marked as given, so it comes with it once a bay is added.
-            if (!def.roles.Any(comp.Props.roleKeys.ContainsKey)) continue;
+            if (!HasBayFor(def)) continue;
             factoryGiven.Add(def.defName);
             if (Has(def) || !Suits(def)) continue;
-            string? key = def.roles.Where(comp.Props.roleKeys.ContainsKey).SelectMany(role => comp.Props.roleKeys[role]).FirstOrDefault(k => FittedOn(k) == null);
+            string? key = FreePartFor(def);
             if (key == null) continue;
             fitted.Add(new FittedPart { partKey = key, def = def });
             (given ??= new List<string>()).Add(def.label);
@@ -1670,10 +1671,10 @@ public sealed class VehicleFittings
         var given = new List<string>();
         foreach (PhobosVehicleFittingDef def in list)
         {
-            if (def == null || olderSaveGiven.Contains(def.defName) || !def.roles.Any(comp.Props.roleKeys.ContainsKey)) continue;
+            if (def == null || olderSaveGiven.Contains(def.defName) || !HasBayFor(def)) continue;
             olderSaveGiven.Add(def.defName);
             if (Has(def)) continue;
-            string? key = def.roles.Where(comp.Props.roleKeys.ContainsKey).SelectMany(role => comp.Props.roleKeys[role]).FirstOrDefault(k => FittedOn(k) == null);
+            string? key = FreePartFor(def);
             if (key == null) continue;
             fitted.Add(new FittedPart { partKey = key, def = def });
             given.Add(def.label);
@@ -1683,6 +1684,87 @@ public sealed class VehicleFittings
         if (Seen.Wants("vehicles.older-save-fitted", comp.Vehicle)) Seen.Note("vehicles.older-save-fitted", comp.Vehicle, string.Join(", ", given));
         if (comp.Vehicle.Faction == Faction.OfPlayer)
             Messages.Message("PhobosVehicleSystems_OlderSaveFitted".Translate(comp.Vehicle.LabelShort.Named("VEHICLE"), given.ToCommaList(useAnd: true).Named("FITTINGS")),
+                comp.Vehicle, MessageTypeDefOf.NeutralEvent, historical: false);
+    }
+
+    /// <summary>Whether this vehicle has a part of any role the fitting goes on.</summary>
+    bool HasBayFor(PhobosVehicleFittingDef def) => def.roles.Any(comp.Props.roleKeys.ContainsKey);
+
+    /// <summary>The keys of this vehicle's parts of the fitting's roles, in role order.</summary>
+    IEnumerable<string> PartKeysFor(PhobosVehicleFittingDef def) => def.roles.Where(comp.Props.roleKeys.ContainsKey).SelectMany(role => comp.Props.roleKeys[role]);
+
+    /// <summary>The first of those parts with no fitting on it; null when every one is taken.</summary>
+    string? FreePartFor(PhobosVehicleFittingDef def) => PartKeysFor(def).FirstOrDefault(k => FittedOn(k) == null);
+
+    // ---- Upgrade nodes retired for a fitting (Framework 0.395.0) ----
+
+    /// <summary>Vehicle Framework's saved list of a vehicle's done upgrades, by node key. Private there, with no setter for one key.</summary>
+    static readonly AccessTools.FieldRef<CompUpgradeTree, HashSet<string>> SavedUpgrades = AccessTools.FieldRefAccess<CompUpgradeTree, HashSet<string>>("upgrades");
+    /// <summary>The key of the node an upgrade in progress is for: its node is left null on load when the tree no longer has it.</summary>
+    static readonly AccessTools.FieldRef<UpgradeInProgress, string> InProgressKey = AccessTools.FieldRefAccess<UpgradeInProgress, string>("nodeKey");
+
+    /// <summary>Each retired node key and the fitting that replaced it, from every fitting's replacesUpgradeNodes; built once.</summary>
+    static Dictionary<string, PhobosVehicleFittingDef>? retiredNodes;
+    static Dictionary<string, PhobosVehicleFittingDef> RetiredNodes => retiredNodes ??= DefDatabase<PhobosVehicleFittingDef>.AllDefsListForReading
+        .SelectMany(def => def.replacesUpgradeNodes.Select(key => (key, def)))
+        .GroupBy(pair => pair.key).ToDictionary(group => group.Key, group => group.First().def);
+
+    /// <summary>An upgrade half-built for a retired node, to be called off at the next rare tick (never at spawn: it sets materials down).
+    /// Not saved: a save made first finds it again at the next load.</summary>
+    UpgradeInProgress? retiredHalfBuilt;
+
+    /// <summary>
+    /// An upgrade node retired in favour of a fitting (Framework 0.395.0; the owner's card of 30 Nov 2026, "Fitting only": the remote control
+    /// kit had been both a node on our five service trucks and a fitting for any vehicle, so a truck could be offered it twice). A vehicle saved
+    /// with such a node done is given the fitting that names it, free, on the first free part it suits, and the key leaves its saved upgrades, so
+    /// it happens once and a fitting the player later takes off stays off. A vehicle with no bay for it, or none free, keeps the key and is
+    /// given it once one is. Only a key its tree no longer has is touched. Says so to the player for their own vehicles. Runs at spawn and
+    /// changes only this vehicle's lists: nothing is spawned. An upgrade half-built for such a node is called off at the next rare tick
+    /// (<see cref="SettleRetiredHalfBuilt"/>).
+    /// </summary>
+    public void GiveForRetiredUpgrades()
+    {
+        if (RetiredNodes.Count == 0 || comp.Vehicle.CompUpgradeTree is not { } tree || tree.Props?.def is not { } treeDef) return;
+        if (tree.upgrade is { node: null } half && InProgressKey(half) is { } halfKey && RetiredNodes.ContainsKey(halfKey) && treeDef.GetNode(halfKey) == null)
+            retiredHalfBuilt = half;
+        HashSet<string>? saved = SavedUpgrades(tree);
+        if (saved == null || saved.Count == 0) return;
+        List<string>? given = null;
+        foreach (string key in saved.ToList())
+        {
+            if (!RetiredNodes.TryGetValue(key, out PhobosVehicleFittingDef? def) || def == null || treeDef.GetNode(key) != null) continue;
+            if (Has(def))
+            {
+                saved.Remove(key);
+                continue;
+            }
+            string? part = HasBayFor(def) ? FreePartFor(def) : null;
+            if (part == null) continue;
+            saved.Remove(key);
+            fitted.Add(new FittedPart { partKey = part, def = def });
+            (given ??= new List<string>()).Add(def.label);
+        }
+        if (given == null) return;
+        Changed();
+        if (comp.Vehicle.Faction == Faction.OfPlayer)
+            Messages.Message("PhobosVehicleSystems_RetiredUpgradeFitted".Translate(comp.Vehicle.LabelShort.Named("VEHICLE"), given.ToCommaList(useAnd: true).Named("FITTINGS")),
+                comp.Vehicle, MessageTypeDefOf.NeutralEvent, historical: false);
+    }
+
+    /// <summary>
+    /// Calls off an upgrade half-built for a retired node (<see cref="GiveForRetiredUpgrades"/>), through Vehicle Framework's own cancel, which
+    /// sets the materials already delivered down beside the vehicle. From the rare tick, on the map; a no-op once it is done or gone.
+    /// </summary>
+    public void SettleRetiredHalfBuilt()
+    {
+        if (retiredHalfBuilt == null) return;
+        UpgradeInProgress half = retiredHalfBuilt;
+        retiredHalfBuilt = null;
+        if (!comp.Vehicle.Spawned || comp.Vehicle.CompUpgradeTree is not { } tree || tree.upgrade != half) return;
+        string label = RetiredNodes.TryGetValue(InProgressKey(half) ?? "", out PhobosVehicleFittingDef? def) && def != null ? def.label : "";
+        tree.ClearUpgrade();
+        if (comp.Vehicle.Faction == Faction.OfPlayer)
+            Messages.Message("PhobosVehicleSystems_RetiredUpgradeCalledOff".Translate(comp.Vehicle.LabelShort.Named("VEHICLE"), label.Named("FITTING")),
                 comp.Vehicle, MessageTypeDefOf.NeutralEvent, historical: false);
     }
 
@@ -1714,7 +1796,7 @@ public sealed class VehicleFittings
 
     /// <summary>Whether a set has a fitting this vehicle would take, or a tune it can take.</summary>
     bool FitsSomething(PhobosVehicleFitSetDef set) =>
-        set.fittings.Any(def => def != null && Suits(def) && def.roles.Any(comp.Props.roleKeys.ContainsKey))
+        set.fittings.Any(def => def != null && Suits(def) && HasBayFor(def))
         || set.tunes.Any(tune => tune != null && !tune.isDefault && CanTune(tune.axis));
 
     public void Apply(PhobosVehicleFitSetDef set)
@@ -1722,7 +1804,7 @@ public sealed class VehicleFittings
         foreach (PhobosVehicleFittingDef def in set.fittings)
         {
             if (!Suits(def)) continue;
-            foreach (string key in def.roles.Where(comp.Props.roleKeys.ContainsKey).SelectMany(role => comp.Props.roleKeys[role]).Distinct().ToList())
+            foreach (string key in PartKeysFor(def).Distinct().ToList())
             {
                 if (FittedOn(key) == null) fitted.Add(new FittedPart { partKey = key, def = def });
             }

@@ -162,6 +162,13 @@ public class PhobosVehicleFittingDef : Def
     public float jamRadiusFactor = 1f;
     /// <summary>A factor on the countermeasure dispensers' magazine: more dispensers.</summary>
     public float cartridgeFactor = 1f;
+    /// <summary>
+    /// Keys of upgrade nodes this fitting has replaced (Framework 0.395.0; the owner's card of 30 Nov 2026, "Fitting only": the remote
+    /// control kit had been both a node on five trucks and a fitting for any vehicle). A vehicle saved with one of these nodes done, whose
+    /// upgrade tree no longer has it, is given this fitting free at its next spawn (VehicleFittings.GiveForRetiredUpgrades). While a tree
+    /// still has a node by that key, nothing changes. Empty: it replaced none.
+    /// </summary>
+    public List<string> replacesUpgradeNodes = new();
 
     /// <summary>Whether the fitting may go on a vehicle with this loadout, by its loadouts list, and its kinds list or the loadouts named
     /// beside it.</summary>

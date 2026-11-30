@@ -23,6 +23,16 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.113.2] - 2026-11-30 - Draft
+
+The remote control kit is a fitting only
+
+### Fixed
+
+- **The remote control kit fitting is now the one way to fit the kit**, on D'thorga Vehicles' five service trucks too, which had
+  offered it twice (D'thorga Vehicles 0.136.2). The fitting names the trucks' old upgrade, so a truck saved with it is given the
+  fitting instead. Row 900. Not yet tested in game.
+
 ## [0.113.1] - 2026-11-30 - Draft
 
 The QSL wall turns

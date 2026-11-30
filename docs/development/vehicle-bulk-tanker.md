@@ -247,7 +247,6 @@ flowchart TB
   PhobosAmmoLocker["Ammunition locker"]
   PhobosSpallLiner["Spall liner (tie-in: CombatExtended)"]
   ReverseOsmosisKit["Reverse-osmosis kit (tie-in: DubsBadHygiene)"]
-  PhobosRemoteControlKit["Remote control kit (tie-in: RadioFramework)"]
   TwoCompartments --> ThreeCompartments
   PhobosArmouredCab --> PhobosHeavyCabPlates
   PhobosArmouredCab --> PhobosSuppressionEngine
@@ -274,7 +273,7 @@ flowchart TB
   any2 --> ElectricPump
   any2 --> HoseReel
   classDef tiein stroke-dasharray: 5 5
-  class PhobosSpallLiner,ReverseOsmosisKit,PhobosMountFwM1919,PhobosMountFwPKM,PhobosMountFwMG3,PhobosRemoteControlKit,PressureVessel,LightPressureVessel,HeavyWallVessel tiein
+  class PhobosSpallLiner,ReverseOsmosisKit,PhobosMountFwM1919,PhobosMountFwPKM,PhobosMountFwMG3,PressureVessel,LightPressureVessel,HeavyWallVessel tiein
 ```
 
 ## As built: toxic sludge to and from the buildings that hold it (27 Nov 2026, D'thorga Framework 0.349.0 and D'thorga Vehicles 0.130.0, Drafts)

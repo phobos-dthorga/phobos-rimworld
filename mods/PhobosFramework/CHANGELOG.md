@@ -22,6 +22,21 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.395.0] - 2026-11-30 - Draft
+
+An upgrade that became a fitting is carried over
+
+### Added
+
+- **A vehicle keeps an upgrade that has become a fitting**: a fitting may name the upgrade nodes it replaces, and a vehicle saved
+  with one of them done is given the fitting, free, at its next load, with a message saying so. One saved partway through such an
+  upgrade has it called off, and what had been brought for it is set down beside the vehicle. First used for the remote control
+  kit on D'thorga Vehicles' trucks (0.136.2). Not yet tested in game.
+
+### For modders
+
+- **replacesUpgradeNodes on a fitting** lists the node keys it replaced; nothing changes while a tree still has a node by that key.
+
 ## [0.394.2] - 2026-11-30 - Draft
 
 The chip detector lamp and the route kit have their own pictures

@@ -260,7 +260,6 @@ flowchart TB
   PhobosSmokeDischargers["Smoke dischargers"]
   PhobosAmmoLocker["Ammunition locker"]
   PhobosSpallLiner["Spall liner (tie-in: CombatExtended)"]
-  PhobosRemoteControlKit["Remote control kit (tie-in: RadioFramework)"]
   PhobosArmouredCab --> PhobosHeavyCabPlates
   PhobosArmouredCab --> PhobosSuppressionEngine
   PhobosArmouredCab --> PhobosSuppressionCrew
@@ -273,7 +272,7 @@ flowchart TB
   PhobosGunRing --> PhobosMountFwPKM
   PhobosGunRing --> PhobosMountFwMG3
   classDef tiein stroke-dasharray: 5 5
-  class PhobosSpallLiner,PhobosMountFwM1919,PhobosMountFwPKM,PhobosMountFwMG3,PhobosRemoteControlKit tiein
+  class PhobosSpallLiner,PhobosMountFwM1919,PhobosMountFwPKM,PhobosMountFwMG3 tiein
 ```
 
 Every node moves a figure; none changes the parts list (principle 8). Node keys are stable once a save can hold them.

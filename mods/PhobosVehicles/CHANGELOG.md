@@ -13,6 +13,23 @@ tested in game unless an entry says the owner tested it.
   the guide's. The Workshop draft's tested line and trailers are brought into step. Nothing in play changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.136.2] - 2026-11-30 - Draft
+
+The remote control kit is offered once on the service trucks
+
+### Fixed
+
+- **The remote control kit was offered twice on the five service trucks**: as an upgrade in each truck's upgrade tree and as a
+  fitting on the Fittings tab, and doing one left the other on offer. By the owner's choice of 30 Nov 2026 the upgrade is gone: the
+  Talus, Ullage, Kelly, Datum and Busbar take the kit as a fitting, like every other vehicle, and the cab antenna now shows whenever
+  the fitting is on. Row 900. Not yet tested in game.
+
+### Save compatibility
+
+- **A truck saved with the old upgrade keeps its kit**: at its next load it is given the fitting, free, in its control radio bay
+  (D'thorga Framework 0.395.0). One saved partway through fitting the upgrade has it called off, with what had been brought for it
+  set down beside the truck.
+
 ## [0.136.1] - 2026-11-30 - Draft
 
 The exhaust turbo-generator and the dining annex have their own icons

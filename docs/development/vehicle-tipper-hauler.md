@@ -179,7 +179,6 @@ flowchart TB
   PhobosGunShield["Gun shield"]
   PhobosSmokeDischargers["Smoke dischargers"]
   PhobosSpallLiner["Spall liner (tie-in: CombatExtended)"]
-  PhobosRemoteControlKit["Remote control kit (tie-in: RadioFramework)"]
   PhobosArmouredCab --> PhobosHeavyCabPlates
   PhobosArmouredCab --> PhobosSuppressionEngine
   PhobosArmouredCab --> PhobosSuppressionCrew
@@ -198,7 +197,7 @@ flowchart TB
   PhobosGunRing --> PhobosMountMaxxProM2HB
   PhobosGunRing --> PhobosMountMaxxProMk19
   classDef tiein stroke-dasharray: 5 5
-  class PhobosSpallLiner,PhobosMountFwM1919,PhobosMountFwPKM,PhobosMountFwMG3,PhobosMountFwM2HB,PhobosMountFwDShK,PhobosMountFwMk19,PhobosMountMaxxProM2HB,PhobosMountMaxxProMk19,PhobosRemoteControlKit tiein
+  class PhobosSpallLiner,PhobosMountFwM1919,PhobosMountFwPKM,PhobosMountFwMG3,PhobosMountFwM2HB,PhobosMountFwDShK,PhobosMountFwMk19,PhobosMountMaxxProM2HB,PhobosMountMaxxProMk19 tiein
 ```
 
 | Node key | Figure it moves | Cost | Research | Prerequisite or exclusive with | Look |

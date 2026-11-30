@@ -824,6 +824,8 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         if (Usable) Fittings.SettleRemovedParts();
         // Aircraft service-life upgrades: a vehicle from an older save keeps what its loadout no longer starts with.
         if (Usable) Fittings.GiveOlderSaveFittings();
+        // Framework 0.395.0: an upgrade node a fitting has replaced (the remote control kit on our trucks) becomes that fitting, once.
+        if (Usable) Fittings.GiveForRetiredUpgrades();
         // Framework 0.356.0: what it left the factory with (a radio on aircraft, military vehicles and boats), once per fitting.
         if (Usable) Fittings.GiveFactoryFittings();
         // Raiders arrive with the journey behind them (Framework 0.192.0, EM5): set once, on another faction's first spawn.
@@ -971,6 +973,8 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     {
         base.CompTickRare();
         VehicleCostMeasure.CheckDone();
+        // Framework 0.395.0: an upgrade half-built for a retired node is called off here, never at spawn (it sets materials down).
+        fittings?.SettleRetiredHalfBuilt();
         RefreshBay();
         DetailTier was = Tier;
         Tier = ReadTier();

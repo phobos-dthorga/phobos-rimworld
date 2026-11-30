@@ -234,13 +234,12 @@ flowchart TB
   PhobosSmokeDischargers["Smoke dischargers"]
   PhobosSpallLiner["Spall liner (tie-in: CombatExtended)"]
   Hydrogeology["Groundwater sensor (tie-in: DubsBadHygiene)"]
-  PhobosRemoteControlKit["Remote control kit (tie-in: RadioFramework)"]
   PhobosArmouredCab --> PhobosHeavyCabPlates
   PhobosArmouredCab --> PhobosSuppressionEngine
   PhobosArmouredCab --> PhobosSuppressionCrew
   PhobosArmouredCab --> PhobosSpallLiner
   classDef tiein stroke-dasharray: 5 5
-  class PhobosSpallLiner,Hydrogeology,PhobosRemoteControlKit tiein
+  class PhobosSpallLiner,Hydrogeology tiein
 ```
 
 Vehicle Framework nodes (`UpgradeNode`: `work`, `ingredients`, `researchPrerequisites`, `prerequisiteNodes`, `disableIfUpgradeNodesEnabled`,
