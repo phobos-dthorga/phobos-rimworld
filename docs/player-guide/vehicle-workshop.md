@@ -20,6 +20,9 @@ road](vehicles-on-the-road.md). [Back to the guide](README.md).
    replacement part fitted there goes in at 60% health instead of 25%.
 5. **Fitting is real work**: materials are brought, a mechanic works for hours, and demanding work needs a minimum Construction
    skill. **Each part takes one fitting, and a fitting is lost if its part is destroyed.**
+6. **In Fittings and tunes, every row is a part, not a fitting.** The route kit is under **sensor bar**, the remote control kit under
+   **control radio bay**, the house battery under **house battery tray**. [Which part takes which fitting](#which-part-takes-which-fitting)
+   lists them all.
 
 ## The workshop buildings
 
@@ -161,6 +164,102 @@ heavy-duty air filter, a deep-cycle battery or a battery warmer. **A fitting is 
   one new engine and one job each, and nothing changes in flight until both are in, so the aircraft never flies with one engine
   stronger than the other. Cancelling or taking them off does both too.
 - **Other mods' vehicles keep their own upgrades and costs**; our fittings go on any vehicle with a loadout.
+
+### Which part takes which fitting
+
+**Look for the part, not the fitting.** The window lists a vehicle's parts, and each part's choices sit on its row. Where two
+fittings share a part (a fridge bay takes one fridge; a control radio bay takes the remote control kit or the mech control link),
+**only one fits at a time**. A vehicle without the part is never offered the fitting. **A fitting you cannot order yet still shows**,
+greyed, with the reason (research not done, the part destroyed). Parts of **other mods' vehicles keep that mod's names**: an
+"Engine", a "Gearbox", a "generator" for the alternator.
+
+#### Keeping it running
+
+| Fitting | Look for the row | Read more |
+| --- | --- | --- |
+| **Uprated radiator** | radiator | [Fittings](#fittings) |
+| **Oil cooler**, **turbocharger**, **block heater**, **heavy-duty air filter**, **snorkel**, **exhaust brake** | engine (one of them per engine) | [Fittings](#fittings) |
+| **Heavy-duty alternator** | alternator (the Busbar's is its **auxiliary generator**) | [Fittings](#fittings) |
+| **Deep-cycle battery**, **battery warmer** | battery (one of the two) | [Batteries](vehicle-systems.md#batteries-and-charging) |
+| **Gear-reduction starter** | starter motor | [Cold starts](vehicle-systems.md#cold-starts) |
+| **Fuel heater** | fuel pump | [Fittings](#fittings) |
+| **Transmission cooler** | transmission or gearbox (none on the Busbar, which drives through electric motors) | [Fittings](#fittings) |
+| **Road tyres**, **all-terrain tyres**, **heavy-duty springs** | each wheel, ordered an axle at a time (one of them per axle) | [Fittings](#fittings) |
+| **Heavy-duty brakes** | each wheel's brake | [Fittings](#fittings) |
+
+#### Living aboard
+
+| Fitting | Look for the row | Read more |
+| --- | --- | --- |
+| **House battery**, **lithium house battery** | house battery tray | [Camp accessories](camping.md#camp-accessories-fridge-house-battery-and-power-outlet) |
+| **Vehicle solar panel** | solar panel mount | [Camp accessories](camping.md#camp-accessories-fridge-house-battery-and-power-outlet) |
+| **Power outlet** | outlet panel | [Camp accessories](camping.md#camp-accessories-fridge-house-battery-and-power-outlet) |
+| **12-volt fridge** | fridge bay | [Camp accessories](camping.md#camp-accessories-fridge-house-battery-and-power-outlet) |
+| **Crew water tank** | water tank bay | [Food and water](camping.md#food-and-water-on-the-road) |
+| **Cab reading light** | cab light mount | [Camping](camping.md) |
+| **Cab stereo** | stereo slot (civilian land vehicles) | [Camping](camping.md) |
+| **Cab insulation** | cab (on other mods' vehicles, the cab, roof or upholstery) | [Fittings](#fittings) |
+| **Cab bunk**, **cab bunk with sleep accelerator** | sleeper berth (civilian wheeled vehicles of 3,500 kg or more) | [Cab bunks](camping.md#sleeping-on-the-road-cab-bunks-and-driving-through-the-night) |
+| **Work lamps** | lamp bracket | [In the dark](vehicles-on-the-road.md#in-the-dark) |
+
+#### Camping
+
+| Fitting | Look for the row | Read more |
+| --- | --- | --- |
+| **Roof tent** | roof mount (civilian land vehicles) | [Camping](camping.md#camping-awning-roof-tent-and-swags) |
+| **Awning**, **side fly**, **walled awning** | side rail | [Camping](camping.md#camping-awning-roof-tent-and-swags) |
+| **Rear tent** | roof mount or side rail | [Camping](camping.md#camping-awning-roof-tent-and-swags) |
+| **Deck tent, light**, **deck tent, roomy** | roof mount, on a flat-deck vehicle | [Camping](camping.md#camping-awning-roof-tent-and-swags) |
+| **Fold-out camper, compact**, **fold-out camper, roomy** | the camper trailer's tent mount | [Camping](camping.md#camping-awning-roof-tent-and-swags) |
+| **Galley** | galley (the C-17, the C-27J and the Trawler) | [Food and water](camping.md#food-and-water-on-the-road) |
+
+#### Range, recovery and fire
+
+| Fitting | Look for the row | Read more |
+| --- | --- | --- |
+| **Auxiliary fuel tank** | auxiliary tank cradle | [Fuel](vehicles-on-the-road.md#fuel-and-what-the-engine-drives) |
+| **Recovery winch** | winch mount | [Recovering a stuck vehicle](vehicles-on-the-road.md#recovering-a-stuck-vehicle) |
+| **Vehicle extinguisher** | extinguisher bracket | [Fire](vehicle-damage-and-repairs.md#fire) |
+| **Engine fire suppression**, **crew fire suppression** | the parts of the same names (armoured and military vehicles) | [Fire](vehicle-damage-and-repairs.md#fire) |
+
+#### Radio (with D'thorga Radio Framework)
+
+| Fitting | Look for the row | Read more |
+| --- | --- | --- |
+| **Dual-band radio**, **marine radio** | voice radio bay | [Convoys](radio.md#convoys-on-the-world-map) |
+| **HF rack set**, **HF mobile set**, **HF compact all-mode set** | HF radio bay | [HF in a vehicle](radio.md#hf-in-a-vehicle-from-0900) |
+| **HF whip**, **motorised HF whip**, **HF halt wire** | HF antenna mount (land vehicles and boats) | [HF in a vehicle](radio.md#hf-in-a-vehicle-from-0900) |
+| **HF wire aerial** | HF aerial mount (aircraft) | [HF in a vehicle](radio.md#hf-in-a-vehicle-from-0900) |
+| **Morse key** | Morse key (Morse key bay on some vehicles) | [Morse](radio.md#morse) |
+| **Repeater kit** | repeater bay | [Convoys](radio.md#convoys-on-the-world-map) |
+| **Aviation radio** | aviation radio bay (aircraft) | [Convoys](radio.md#convoys-on-the-world-map) |
+
+#### Working with nobody aboard
+
+| Fitting | Look for the row | Read more |
+| --- | --- | --- |
+| **Remote control kit** (with D'thorga Radio Framework) | control radio bay | [Driven from a station](vehicles-on-the-road.md#driven-from-a-station) |
+| **Mech control link** (with Biotech) | control radio bay (the same bay: one or the other) | [Mechlinked vehicles](vehicles-on-the-road.md#mechlinked-vehicles-biotech) |
+| **Route kit** | sensor bar (on the cab roof) | [Convoys and loops](vehicles-on-the-road.md#convoys-and-loops) |
+| **Optionally piloted kit** | flight computer bay (an aircraft with the autopilot) | [Convoys and loops](vehicles-on-the-road.md#convoys-and-loops) |
+
+#### Aircraft and helicopters
+
+| Fitting | Look for the row | Read more |
+| --- | --- | --- |
+| **Cargo hook** | hook mount (helicopters) | [Aircraft](aircraft-and-sling-loads.md) |
+| **Fast-rope bar**, **rescue hoist** | fast-rope bar mount, hoist mount (the Osprey) | [The Osprey](working-vehicles.md#v-22-osprey) |
+| **Cabin oxygen** | cabin oxygen panel | [Aircraft](aircraft-and-sling-loads.md) |
+| **Litter kit**, **litter kit with vitals monitor** | cabin (aircraft, and the land vehicles in the table above) | [An air ambulance](aircraft-and-sling-loads.md#an-air-ambulance) |
+| **Navigation set** | avionics bay | [Avionics](aircraft-and-sling-loads.md#avionics) |
+| **Autopilot** | autopilot servos | [Avionics](aircraft-and-sling-loads.md#avionics) |
+| **Night sight** | sensor station | [Avionics](aircraft-and-sling-loads.md#avionics) |
+| **Radar** | radar bay | [Avionics](aircraft-and-sling-loads.md#avionics) |
+| **Self-protection jamming pod**, **radio jamming pod** | pod pylon | [Avionics](aircraft-and-sling-loads.md#avionics) |
+| **Landing lights** | landing lights | [Lights](aircraft-and-sling-loads.md#lights-and-searchlights) |
+| **Searchlight** | searchlight turret (helicopters) | [Lights](aircraft-and-sling-loads.md#lights-and-searchlights) |
+| **Ferry tank** | ferry tank tie-downs | [Engines and fuel tanks](aircraft-and-sling-loads.md#engines-controls-and-fuel-tanks) |
+| **R-195 engine**, **extra flare dispensers** (the Frogfoot); **uprated engines (offered, never fielded)** (the Warthog); **ICAP II suite**, **ICAP III suite** (the Prowler); **Pegasus 11-61 engine** (the Harrier) | that aircraft's engines, dispenser racks or fin-top receivers | [Engines and fuel tanks](aircraft-and-sling-loads.md#engines-controls-and-fuel-tanks) |
 
 ### Tunes
 

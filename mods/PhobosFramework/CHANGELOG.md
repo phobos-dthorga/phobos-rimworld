@@ -7,6 +7,9 @@ tested in game unless an entry says the owner tested it.
 
 ### Changed
 
+- **The player guide says which part takes which fitting**: the vehicle workshop chapter lists all 81 fittings, grouped by what
+  they are for, with the part row to look for in Fittings and tunes (the route kit under sensor bar, the remote control kit under
+  control radio bay). A test keeps every new fitting on the list. Docs only.
 - **The README's links into the player guide follow its vehicle chapters**: Looking after vehicles became five chapters (vehicle systems, damage and repairs, the workshop, on the road, aircraft and sling loads). Docs only.
 - **The README is slimmer**: its gotchas keep only real warnings, about half as long, and what it adds is a short list into the
   guide's chapters. The settings tables gain the 21 settings they lacked, and the README and Workshop draft name what the owner
