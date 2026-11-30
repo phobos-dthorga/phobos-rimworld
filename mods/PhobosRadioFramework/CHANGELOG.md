@@ -23,6 +23,19 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.113.0] - 2026-11-30 - Draft
+
+Whips per band
+
+### Changed
+
+- **A radio's own whip has a figure for each band** (the owner's card of 30 Nov 2026), as antennas already had. The HF manpack's whip,
+  a small share of a wave on the low bands, is now fair on 10 m to 20 m (-2.5 to -8 dBi), weak on 40 m (-15), very weak on 80 m (-22)
+  and barely there on 160 m (-29); it was -8 on every band. So a manpack reaches less far on 40 m and 80 m than before, and a little
+  further on 15 m to 10 m. Agent-authored figures. Not yet tested in game.
+- **The manpack works 160 m**, now that its whip can be weak there, as real military manpacks tune down to it.
+- **The world map's convoy picture weighs the whip band by band** too, as a call does.
+
 ## [0.112.0] - 2026-11-30 - Draft
 
 Beacons round the world

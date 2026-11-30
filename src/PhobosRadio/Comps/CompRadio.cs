@@ -19,6 +19,16 @@ public class CompProperties_Radio : CompProperties
     public float noiseFigureDb = 8f;
     /// <summary>The built-in antenna: a hand-held's rubber duck, or a station's whip when no coax is connected.</summary>
     public float antennaGainDbi;
+    /// <summary>The built-in antenna's gain on bands where it differs from <see cref="antennaGainDbi"/> (Radio 0.113.0, whips per band): a
+    /// short whip on HF is far weaker on the low bands than the high, as an antenna building's <c>gainByBand</c> says.</summary>
+    public List<BandGain> gainByBand = new();
+
+    /// <summary>The built-in antenna's gain on a band, in dBi: its own figure there, else <see cref="antennaGainDbi"/>.</summary>
+    public float GainOn(BandDef band)
+    {
+        foreach (var entry in gainByBand) if (entry.band == band) return entry.gainDbi;
+        return antennaGainDbi;
+    }
     public float antennaHeightMetres = 1.5f;
     public bool isStation;
     /// <summary>

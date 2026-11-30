@@ -129,7 +129,19 @@ public sealed class RadioEndpoint
     /// <summary>An endpoint using the radio's own built-in antenna at the radio's cell.</summary>
     public static RadioEndpoint BuiltIn(Thing thing, IntVec3 cell, CompRadio radio) =>
         new(thing, cell, radio, radio.Props.bands, radio.Props.antennaHeightMetres, radio.Props.antennaGainDbi, NoFeedline,
-            "PhobosRadio_AntennaBuiltIn".Translate());
+            "PhobosRadio_AntennaBuiltIn".Translate())
+        {
+            GainByBand = BuiltInGains(radio.Props),
+        };
+
+    /// <summary>The built-in antenna's own figures by band (Radio 0.113.0, whips per band); null when it has none, so nothing is allocated.</summary>
+    public static Dictionary<BandDef, float>? BuiltInGains(CompProperties_Radio props)
+    {
+        if (props.gainByBand.Count == 0) return null;
+        var byBand = new Dictionary<BandDef, float>();
+        foreach (var entry in props.gainByBand) if (entry.band != null) byBand[entry.band] = entry.gainDbi;
+        return byBand;
+    }
 
     /// <summary>A station heard through an antenna building on its coax; the bands are those both support.</summary>
     public static RadioEndpoint ViaAntenna(CompRadio station, CompAntenna antenna, FeedPath path)

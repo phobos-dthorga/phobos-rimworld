@@ -514,7 +514,6 @@ public static class WorldCover
         combos.Clear();
         CompProperties_Radio? far = kind.Radio;
         if (far == null || Refusal(site, kind) != WorldCoverRefusal.None) return;
-        var farSide = new EndSide(Decibels.FromWatts(far.transmitPowerWatts), far.antennaGainDbi, 0);
         foreach (RelayNode end in site.Ends)
         {
             if (kind.needsKey && !WorldCoverSite.HasKey(end)) continue;
@@ -525,6 +524,8 @@ public static class WorldCover
             foreach (BandDef band in far.bands)
             {
                 if (!end.End.Bands.Contains(band)) continue;
+                // Radio 0.113.0: the far radio's built-in antenna on this band (whips per band), as a contact weighs it.
+                var farSide = new EndSide(Decibels.FromWatts(far.transmitPowerWatts), far.GainOn(band), 0);
                 combos.Add(new Combo(band, mode, farSide, end.End.Side(band), kind.AerialMetres, end.End.AntennaHeightMetres + end.SiteMetres,
                     floorAtFar, floorAtSite));
             }

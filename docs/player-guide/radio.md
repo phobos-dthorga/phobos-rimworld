@@ -472,7 +472,8 @@ voice) is the long-distance radio: along the ground a tile or two, and **round t
   rarely shut; 17 m stays open for far places a little longer than 15 m as the sun quietens; 12 m is a busy sun's band. The trap
   vertical works them only through the station's tuner, a little weaker than on its own bands. By custom 30 m is kept for Morse and
   digital modes; the game leaves that to you.
-- **The manpack radio** is worn like a hand-held: twenty watts and a tall whip.
+- **The manpack radio** is worn like a hand-held: twenty watts and a tall whip, every band from 160 m to 10 m. Its whip is short for HF:
+  fair on 10 m to 20 m, weak on 40 m, very weak on 80 m and barely there on 160 m.
 - **Along the ground HF reaches a tile or two from an upright whip** (a tile is about 30 km for HF), much further over the sea, and
   little from a flat dipole, whose strength is the sky. A caravan with a manpack near home stays in touch with an HF station that
   has an upright antenna, or with another manpack.

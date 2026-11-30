@@ -877,11 +877,11 @@
 
   <!-- The manpack: an HF set on the back with a whip, worn in the belt slot as the hand-helds are, so a colonist carries one radio. Twenty
        watts (a typical military manpack's rating, approximate), SSB, and a short upright whip, which on HF is a poor antenna: -8 dBi
-       across both bands (authored; a short whip does worse on 40 m than on 20 m). Upright, so its ground wave carries. -->
+       on 20 m, and since Radio 0.113.0 a figure for each band, far weaker on the low ones (authored). Upright, so its ground wave carries. -->
   <ThingDef ParentName="PhobosRadio_HandheldBase">
     <defName>PhobosRadio_Manpack</defName>
     <label>HF manpack radio</label>
-    <description>A twenty-watt HF radio carried on the back with a tall whip, for single-sideband voice on every HF band from 80 m to 10 m, with a Morse key and a data modem in its side. Heavy, but along the ground its upright whip carries tens of kilometres: a camp or a convoy a tile or two from home can still be heard, and by Morse, to an HF station with a key, further still.</description>
+    <description>A twenty-watt HF radio carried on the back with a tall whip, for single-sideband voice on every HF band from 160 m to 10 m (on 160 m barely), with a Morse key and a data modem in its side. Heavy, but along the ground its upright whip carries tens of kilometres: a camp or a convoy a tile or two from home can still be heard, and by Morse, to an HF station with a key, further still.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/Manpack</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -905,6 +905,7 @@
     <comps>
       <li Class="Phobos.Radio.CompProperties_Radio">
         <bands>
+          <li>PhobosRadio_HF160</li>
           <li>PhobosRadio_HF80</li>
           <li>PhobosRadio_HF40</li>
           <li>PhobosRadio_HF30</li>
@@ -918,6 +919,19 @@
         <transmitPowerWatts>20</transmitPowerWatts>
         <noiseFigureDb>10</noiseFigureDb>
         <antennaGainDbi>-8</antennaGainDbi>
+        <!-- Radio 0.113.0, whips per band: a whip a few metres long is a small share of a wave on the low bands, so far less of the power
+             leaves it (its radiation resistance falls with the square of the frequency, against the same losses): about 7 dB a halving of
+             the frequency, anchored at -8 dBi on 20 m as before, and a little better than a vehicle's longer whip loses (authored). -->
+        <gainByBand>
+          <li><band>PhobosRadio_HF160</band><gainDbi>-29</gainDbi></li>
+          <li><band>PhobosRadio_HF80</band><gainDbi>-22</gainDbi></li>
+          <li><band>PhobosRadio_HF40</band><gainDbi>-15</gainDbi></li>
+          <li><band>PhobosRadio_HF30</band><gainDbi>-11</gainDbi></li>
+          <li><band>PhobosRadio_HF17</band><gainDbi>-6.5</gainDbi></li>
+          <li><band>PhobosRadio_HF15</band><gainDbi>-5</gainDbi></li>
+          <li><band>PhobosRadio_HF12</band><gainDbi>-3.5</gainDbi></li>
+          <li><band>PhobosRadio_HF10</band><gainDbi>-2.5</gainDbi></li>
+        </gainByBand>
         <antennaHeightMetres>3</antennaHeightMetres>
         <!-- Radio 0.86.0: its own Morse key, as real military manpacks have a key socket (the owner's card of 30 Nov 2026). -->
         <morseKey>true</morseKey>

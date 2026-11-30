@@ -54,7 +54,11 @@ public sealed class ConvoyReachSource : IConvoyReachSource
                 SiteMetres: RelayNode.SiteOf(convoy.Tile));
         }
         float height = mastMetres > radio.Props.antennaHeightMetres ? mastMetres : radio.Props.antennaHeightMetres;
-        var end = new RadioEndpoint(carrier, IntVec3.Zero, radio, radio.Props.bands, height, radio.Props.antennaGainDbi, new List<FeedSegment>(), carrier.LabelShort);
+        var end = new RadioEndpoint(carrier, IntVec3.Zero, radio, radio.Props.bands, height, radio.Props.antennaGainDbi, new List<FeedSegment>(), carrier.LabelShort)
+        {
+            // Radio 0.113.0: its built-in antenna's own figures by band, as a hand-held's.
+            GainByBand = RadioEndpoint.BuiltInGains(radio.Props),
+        };
         return new RelayNode(end, convoy.Tile, convoy.LabelCap, convoy, Repeater: VehicleRadios.Repeats(carrier), SiteMetres: RelayNode.SiteOf(convoy.Tile));
     }
 
