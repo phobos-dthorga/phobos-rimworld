@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    Whose cargo hook and searchlight the Chinook and the Caracal carry (Vehicles 0.138.0; the owner's answer of 1 Dec 2026: "a setting in the
+    main menu for the player to decide. By default, we offer ours ONLY"; docs/development/transport-helicopters.md). Two settings on D'thorga
+    Framework's aircraft page, each Ours (the default), Their author's, or Both; they take effect at the next start, as every setting that
+    changes Defs does. D'thorga Framework registers the flags (TransportHeliFlags); each is on when that side's part should go.
+
+    Ours go through the loadouts: the hook's mount and the searchlight's turret are parts we add, so they are named in withoutRoles and
+    taken out the save-safe way (Framework 0.398.0), and the sling block goes with the hook. Their author's go from their Defs: the cargo
+    sling and searchlight comps, the searchlight's turret, and the cargo net from the build menu. Their code looks each comp up and copes
+    with its absence (read in their Source folder, 1 Dec 2026: FastRope, HeliUpgrades and CompHoist each null-check CompCargoSling). A net
+    still hanging under a helicopter when their hook is switched off is lost with the comp: the setting's description says so.
+  -->
+
+  <!-- Our hook goes (the setting is "their author's only"). -->
+  <Operation Class="Phobos.Framework.Patching.PatchOperationPhobosFlag">
+    <flag>PhobosVehicleSystems.transportHeliDropOurHook</flag>
+    <operations>
+      <li Class="PatchOperationRemove">
+        <xpath>Defs/Phobos.VehicleSystems.PhobosVehicleLoadoutDef[defName="PhobosVehicleLoadout_Chinook" or defName="PhobosVehicleLoadout_Caracal"]/sling</xpath>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.VehicleSystems.PhobosVehicleLoadoutDef[defName="PhobosVehicleLoadout_Chinook" or defName="PhobosVehicleLoadout_Caracal"]/withoutRoles</xpath>
+        <value>
+          <li>HookMount</li>
+        </value>
+      </li>
+    </operations>
+  </Operation>
+
+  <!-- Our searchlight goes (the setting is "their author's only"). -->
+  <Operation Class="Phobos.Framework.Patching.PatchOperationPhobosFlag">
+    <flag>PhobosVehicleSystems.transportHeliDropOurSearchlight</flag>
+    <operations>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.VehicleSystems.PhobosVehicleLoadoutDef[defName="PhobosVehicleLoadout_Chinook" or defName="PhobosVehicleLoadout_Caracal"]/withoutRoles</xpath>
+        <value>
+          <li>SearchlightMount</li>
+        </value>
+      </li>
+    </operations>
+  </Operation>
+
+  <!-- Their author's hook goes (the setting is "ours only", the default): the comp from both, and the cargo nets from the build menu. A net
+       already built stays, as a stockpile. -->
+  <Operation Class="Phobos.Framework.Patching.PatchOperationPhobosFlag">
+    <flag>PhobosVehicleSystems.transportHeliDropTheirHook</flag>
+    <operations>
+      <li Class="PatchOperationRemove">
+        <xpath>Defs/Vehicles.VehicleDef[defName="Chinook_Helicopter" or defName="Caracal_Helicopter"]/comps/li[@Class="TransportHelicopters.CompProperties_CargoSling"]</xpath>
+      </li>
+      <li Class="PatchOperationRemove">
+        <xpath>Defs/ThingDef[@Name="Heli_CargoNetBase"]/designationCategory</xpath>
+      </li>
+    </operations>
+  </Operation>
+
+  <!-- Their author's searchlight goes (the setting is "ours only", the default): its turret and the comp that aims the light. -->
+  <Operation Class="Phobos.Framework.Patching.PatchOperationPhobosFlag">
+    <flag>PhobosVehicleSystems.transportHeliDropTheirSearchlight</flag>
+    <operations>
+      <li Class="PatchOperationRemove">
+        <xpath>Defs/Vehicles.VehicleDef[defName="Chinook_Helicopter" or defName="Caracal_Helicopter"]/comps/li[@Class="Vehicles.CompProperties_VehicleTurrets"]/turrets/li[key="searchlight"]</xpath>
+      </li>
+      <li Class="PatchOperationRemove">
+        <xpath>Defs/Vehicles.VehicleDef[defName="Chinook_Helicopter" or defName="Caracal_Helicopter"]/comps/li[@Class="TransportHelicopters.CompProperties_Searchlight"]</xpath>
+      </li>
+    </operations>
+  </Operation>
+</Patch>

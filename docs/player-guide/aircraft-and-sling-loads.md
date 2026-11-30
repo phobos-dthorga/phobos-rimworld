@@ -252,8 +252,8 @@ hurt, a load on the hook drops, and over a building, rough ground or water it is
 ## Carrying a vehicle on a sling
 
 1. **Fit the helicopter a cargo hook** (Fittings and tunes). The **Cherokee**, the **Louie**, the **Hind**, the **Chinook**, the
-   **Caracal**, and RimArrow's **Ka-27PS** and **Mi-38** have a mount for one. The Chinook's and Caracal's own hook carries their
-   cargo nets; ours is the one that lifts a vehicle.
+   **Caracal**, and RimArrow's **Ka-27PS** and **Mi-38** have a mount for one. On the Chinook and Caracal, **whose hook is a setting**
+   (D'thorga Framework's aircraft page): ours, which lifts a vehicle, by default; their author's, which carries cargo nets; or both.
 2. **Put a sling set in its cargo** (made at the vehicle parts bench).
 3. **Press Lift a vehicle** and pick one of yours parked outdoors nearby. A colonist hooks it up.
 4. **It flies with the helicopter, drawn under it.** The Hind, Chinook and Caracal fly across the map: its load hangs under it there and comes down

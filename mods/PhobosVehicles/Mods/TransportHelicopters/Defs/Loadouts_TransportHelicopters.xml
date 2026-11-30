@@ -8,53 +8,16 @@
     VTOL framework's catch-all, with an authored turboshaft and no figures of their own. Not yet tested in game.
 
     Their author's own features are left alone: the cargo-net hook, rescue hoist, fast rope, medevac cabin, searchlight and flares. So no
-    rescue hoist, fast-rope bar or litter kit of ours is offered on them (no RopeMount, HoistMount or Cabin role). Our cargo hook is offered,
-    for vehicles, which their net hook cannot lift (agent's choice, in config/decisions.json for the owner to revise).
+    rescue hoist, fast-rope bar or litter kit of ours is offered on them (no RopeMount, HoistMount or Cabin role). Whose cargo hook and
+    searchlight they carry is a setting, ours only by default (the owner's answer of 1 Dec 2026; Vehicles 0.138.0).
 
     Source key, read 1 Dec 2026 (the record has the links): TM = US Army TM 1-1520-240-10, CH-47D Operator's Manual (primary); AWC-712 = US
     Army Aviation Warfighting Center, "CH-47D Power Plants" handout, Oct 2005 (primary); E.006 = EASA engine type certificate data sheet
     E.006 issue 08, Makila 2A/2A1 (primary); Airbus = Airbus's H225M technical information and its May 2022 brochure (primary).
   -->
 
-  <!--
-    The CH-47D's two Lycoming T55-L-712 turboshafts. 3,750 shp for 10 minutes and 4,500 shp in emergency with one engine out (primary:
-    AWC-712); 3,000 shp standard, the continuous rating (secondary: Army Technology; aviastar.org, 2,237 kW). So shares of 1, 1.25 and 1.5.
-    Power turbine inlet temperature limits (primary: TM, figure 5-2-1): 780 degrees C continuous, 890 for 10 minutes, 930 in emergency. The
-    TM also gives 810 degrees for 30 minutes, but no source gave that rating's power, so it is left out. The emergency rating's time is
-    authored: the TM asks for an engine inspection after 30 minutes of it in all, read here as 30 minutes a use (a simplification). Rated
-    output speed 15,066 rpm (primary: Honeywell's T55 brochure, all variants). Speed percentages above 100 are authored, as the fleet's.
-    Power per tonne stays the Framework's 250, as on every helicopter of ours, so its hover margin reads as theirs; the real figure, two
-    engines' 4,474 kW continuous over the 22,680 kg (50,000 lb, TM) maximum gross weight, is 197. Empty mass 10,615 kg (23,401 lb; secondary:
-    FAS). Full internal fuel 3,124 kg: 1,028 US gallons (primary: TM table 2-15-1, the six tanks summed, our sum) at 6.7 lb a gallon of JP-8
-    (authored, as the UH-60's).
-    The mod's Block II upgrade is its author's: it moves its own figures, and the engines here stay the D's (the F's T55-GA-714A is in the
-    record).
-  -->
-  <Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
-    <defName>PhobosDrivetrain_T55</defName>
-    <label>turboshafts</label>
-    <engine>
-      <kind>Turboshaft</kind>
-      <ratedRpm>15066</ratedRpm>
-      <kilowattsPerTonne>250</kilowattsPerTonne>
-      <idleFuelShare>0.2</idleFuelShare>
-      <turbine>
-        <idleSpeedPercent>60</idleSpeedPercent>
-        <ratings>
-          <li><name>maxContinuous</name><label>maximum continuous</label><share>1</share><speedPercent>100</speedPercent><temperatureLimit>780</temperatureLimit></li>
-          <li><name>takeoff</name><label>ten-minute</label><share>1.25</share><speedPercent>102</speedPercent><temperatureLimit>890</temperatureLimit><minutes>10</minutes></li>
-          <li><name>contingency</name><label>one engine out</label><share>1.5</share><speedPercent>104</speedPercent><temperatureLimit>930</temperatureLimit><minutes>30</minutes><engineOutOnly>true</engineOutOnly></li>
-        </ratings>
-      </turbine>
-    </engine>
-    <transmission>
-      <kind>None</kind>
-    </transmission>
-    <mass>
-      <emptyKilograms>10615</emptyKilograms>
-      <fuelKilogramsFull>3124</fuelKilogramsFull>
-    </mass>
-  </Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
+  <!-- The Chinook's engines, the T55-L-712's ladder, live in Drivetrains_RealVehicles.xml since Vehicles 0.138.0, shared with the Cherokee
+       (the owner's answer of 1 Dec 2026). Its empty mass and fuel are set on its loadout below. -->
 
   <!--
     The EC725's two Turbomeca (Safran) Makila 2A1 turboshafts (primary: E.006). With both engines running each gives 1,303 kW, its maximum
@@ -117,6 +80,11 @@
            ten-minute rating. -->
       <set>
         <transmissionLimit>1.25</transmissionLimit>
+        <!-- Empty mass 10,615 kg (23,401 lb; secondary: FAS). Full internal fuel 3,124 kg: 1,028 US gallons (primary: TM table 2-15-1, the
+             six tanks summed, our sum) at 6.7 lb a gallon of JP-8 (authored, as the UH-60's). Here, not on the shared engine, so the
+             Cherokee keeps its own. -->
+        <emptyKilograms>10615</emptyKilograms>
+        <fuelKilogramsFull>3124</fuelKilogramsFull>
       </set>
     </drivetrain>
     <flightProfile>PhobosFlightProfile_Helicopter</flightProfile>
@@ -160,6 +128,9 @@
     <sling>
       <ratedKilograms>11793</ratedKilograms>
     </sling>
+    <!-- Inherited parts this design goes without: empty unless a setting drops our hook mount or searchlight turret
+         (Patches/HooksAndSearchlights_TransportHelicopters.xml, Vehicles 0.138.0). -->
+    <withoutRoles />
     <partRoles>
       <li>
         <!-- The forward and aft rotor transmissions and the combining transmission: the mod gives none, so one part stands for them,
@@ -274,6 +245,9 @@
     <sling>
       <ratedKilograms>4750</ratedKilograms>
     </sling>
+    <!-- Inherited parts this design goes without: empty unless a setting drops our hook mount or searchlight turret
+         (Patches/HooksAndSearchlights_TransportHelicopters.xml, Vehicles 0.138.0). -->
+    <withoutRoles />
     <partRoles>
       <li>
         <!-- The main gearbox: the mod gives none, so it is appended among the engines. Health and hit weight authored, the Hind's. -->

@@ -591,4 +591,42 @@
       <kind>None</kind>
     </transmission>
   </Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
+
+  <!--
+    The CH-47D's two Lycoming T55-L-712 turboshafts. 3,750 shp for 10 minutes and 4,500 shp in emergency with one engine out (primary:
+    AWC-712); 3,000 shp standard, the continuous rating (secondary: Army Technology; aviastar.org, 2,237 kW). So shares of 1, 1.25 and 1.5.
+    Power turbine inlet temperature limits (primary: TM, figure 5-2-1): 780 degrees C continuous, 890 for 10 minutes, 930 in emergency. The
+    TM also gives 810 degrees for 30 minutes, but no source gave that rating's power, so it is left out. The emergency rating's time is
+    authored: the TM asks for an engine inspection after 30 minutes of it in all, read here as 30 minutes a use (a simplification). Rated
+    output speed 15,066 rpm (primary: Honeywell's T55 brochure, all variants). Speed percentages above 100 are authored, as the fleet's.
+    Power per tonne stays the Framework's 250, as on every helicopter of ours, so its hover margin reads as theirs; the real figure, two
+    engines' 4,474 kW continuous over the 22,680 kg (50,000 lb, TM) maximum gross weight, is 197. Masses and fuel are each loadout's.
+    Source key: TM = US Army TM 1-1520-240-10, CH-47D Operator's Manual; AWC-712 = US Army Aviation Warfighting Center, "CH-47D Power
+    Plants" handout, Oct 2005 (both primary; docs/development/transport-helicopters.md has the links).
+    Written for the Chinook (Transport Helicopters, Vehicles 0.137.0) and moved here in Vehicles 0.138.0, shared with Vanilla Vehicles
+    Expanded - Tier 3's Cherokee, a helicopter in the CH-47's mould (the owner's answer of 1 Dec 2026: "Share the T55").
+    The Chinook mod's Block II upgrade is its author's: it moves its own figures, and the engines here stay the D's (the F's T55-GA-714A is in the
+    record).
+  -->
+  <Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
+    <defName>PhobosDrivetrain_T55</defName>
+    <label>turboshafts</label>
+    <engine>
+      <kind>Turboshaft</kind>
+      <ratedRpm>15066</ratedRpm>
+      <kilowattsPerTonne>250</kilowattsPerTonne>
+      <idleFuelShare>0.2</idleFuelShare>
+      <turbine>
+        <idleSpeedPercent>60</idleSpeedPercent>
+        <ratings>
+          <li><name>maxContinuous</name><label>maximum continuous</label><share>1</share><speedPercent>100</speedPercent><temperatureLimit>780</temperatureLimit></li>
+          <li><name>takeoff</name><label>ten-minute</label><share>1.25</share><speedPercent>102</speedPercent><temperatureLimit>890</temperatureLimit><minutes>10</minutes></li>
+          <li><name>contingency</name><label>one engine out</label><share>1.5</share><speedPercent>104</speedPercent><temperatureLimit>930</temperatureLimit><minutes>30</minutes><engineOutOnly>true</engineOutOnly></li>
+        </ratings>
+      </turbine>
+    </engine>
+    <transmission>
+      <kind>None</kind>
+    </transmission>
+  </Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
 </Defs>

@@ -25,6 +25,22 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.398.0] - 2026-12-01 - Draft
+
+Whose hook and searchlight on the Chinook and Caracal
+
+### Added
+
+- **Two settings choose whose cargo hook and whose searchlight the Chinook and the Caracal carry** (the owner's answer of 1 December 2026: "a setting in the main menu for the player to decide. By default, we offer ours ONLY"): on the aircraft page, shown only with Transport Helicopters: Chinook & Caracal active, each Ours only (the default), Their author's only, or Both. Ours lifts vehicles; theirs carries cargo nets and a searchlight the co-pilot aims. Each takes effect at the next start. Not yet tested in game: row 908 of the test pass.
+
+### For modders
+
+- **A loadout can go without a part its parent adds**: list the role in withoutRoles, and the part is taken out the save-safe way a military vehicle's civilian bays are, its place recorded so a saved vehicle keeps every other part's wear. Naming a role the loadout does not add is a config error.
+
+### Save compatibility
+
+- **Set down any cargo net a Chinook or Caracal is carrying before choosing Ours only** for the hook (the default): a net still hanging is lost.
+
 ## [0.397.0] - 2026-12-01 - Draft
 
 Convoys run their engines at a halt, and trailers stay hitched coming into a map

@@ -13,13 +13,26 @@ tested in game unless an entry says the owner tested it.
   the guide's. The Workshop draft's tested line and trailers are brought into step. Nothing in play changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.138.0] - 2026-12-01 - Draft
+
+The owner's answers for the Chinook, the Caracal and the Cherokee
+
+### Changed
+
+- **The Chinook and the Caracal carry our cargo hook and searchlight by default, and their author's by choice** (the owner's answer of 1 December 2026): two settings on D'thorga Framework's aircraft page choose ours, their author's or both, for each. By default their author's cargo-net hook and searchlight are gone, and the cargo nets are off the build menu; nets already built stay as storage. Not yet tested in game: row 908 of the test pass.
+- **The Cherokee runs the Chinook's real T55 engines** (the owner's answer of 1 December 2026): a ten-minute rating and a stronger one-engine-out rating in place of the authored ones, so it carries more on one engine. Its weight, fuel, hook and drive limit are as before. Not yet tested in game: row 909.
+
+### Save compatibility
+
+- **Set down any cargo net a Chinook or Caracal is carrying before installing**: with the default settings their author's hook goes, and a net still hanging is lost.
+
 ## [0.137.0] - 2026-12-01 - Draft
 
 The Chinook and the Caracal in the fold
 
 ### Added
 
-- **The Chinook and the Caracal run their real systems** (the owner's request of 1 December 2026, with potemkinvillager's Transport Helicopters: Chinook & Caracal): two real turboshafts each through a rotor drive (the Chinook's T55s with their ten-minute and one-engine-out ratings, the Caracal's Makilas held by their gearbox's torque limit), full navigation, an autopilot and a warning receiver, and our cargo hook for lifting vehicles, rated at 11,793 kg on the Chinook and 4,750 kg on the Caracal, beside their own cargo-net hook. Chaff and flare cartridges against other mods' air defence (120 and 60) come only with their own Self-Protection Suite upgrade. Their own hoist, fast rope, medevac cabin, searchlight and flares are left alone, so no rescue hoist, fast-rope bar or litter kit of ours is offered on them. Not yet tested in game: rows 904 and 905 of the test pass.
+- **The Chinook and the Caracal run their real systems** (the owner's request of 1 December 2026, with potemkinvillager's Transport Helicopters: Chinook & Caracal): two real turboshafts each through a rotor drive (the Chinook's T55s with their ten-minute and one-engine-out ratings, the Caracal's Makilas held by their gearbox's torque limit), full navigation, an autopilot and a warning receiver, and our cargo hook for lifting vehicles, rated at 11,793 kg on the Chinook and 4,750 kg on the Caracal, beside their own cargo-net hook. Chaff and flare cartridges against other mods' air defence (120 and 60) come only with their own Self-Protection Suite upgrade. Their own hoist, fast rope, medevac cabin, searchlight and flares are left alone, so no rescue hoist, fast-rope bar or litter kit of ours is offered on them. Not yet tested in game: rows 906 and 907 of the test pass (904 and 905 until Vehicles 0.138.0, which another change used too).
 
 ### Compatibility and limits
 

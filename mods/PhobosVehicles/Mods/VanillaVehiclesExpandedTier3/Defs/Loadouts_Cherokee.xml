@@ -9,9 +9,8 @@
     lift before it launches. Its front and rear transmissions and rotor masts are its rotor drive (power and lift design, Framework
     0.12.0). Its drive limit, 0.9 of both engines' maximum continuous, is authored: no published figure for the CH-47's combining
     or rotor transmissions was found (8 Nov 2026), though a CH-47A/B Army document says the "transmission torque limit is reached
-    before engine power limit" (seen only as a search excerpt). The turboshaft's ratings
-    and limits are the Framework's authored helicopter turboshaft (Drivetrains.xml), whose one sourced figure is the CH-47's T55
-    (secondary, low quality). Not yet tested in game.
+    before engine power limit" (seen only as a search excerpt). Since Vehicles 0.138.0
+    its engines are the CH-47D's T55-L-712, with their real ratings (the owner's answer of 1 Dec 2026). Not yet tested in game.
   -->
   <Phobos.VehicleSystems.PhobosVehicleLoadoutDef ParentName="PhobosVehicleLoadoutAircraft">
     <defName>PhobosVehicleLoadout_VVE_Cherokee</defName>
@@ -33,8 +32,11 @@
       <li><def>PhobosVehicleSystem_FlightHydraulics</def></li>
     </systems>
     <drivetrain>
-      <!-- Framework 0.254.0: the twin turboshaft, whose contingency rating opens only with an engine out. -->
-      <def>PhobosDrivetrain_AeroTurboshaftTwin</def>
+      <!-- Vehicles 0.138.0 (the owner's answer of 1 Dec 2026, "Share the T55"): the CH-47D's T55-L-712, the Chinook's ladder
+           (Drivetrains_RealVehicles.xml), whose emergency rating opens only with an engine out. Before, the Framework's authored twin
+           turboshaft (Framework 0.254.0). The drive limit stays the authored 0.9 below: the CH-47D's 7,500 shp, found since, gives the Chinook
+           1.25. -->
+      <def>PhobosDrivetrain_T55</def>
       <set>
         <transmissionLimit>0.9</transmissionLimit>
       </set>

@@ -1050,6 +1050,14 @@ public class PhobosVehicleLoadoutDef : Def
     public List<LoadoutSystem> systems = new();
     public List<PartRoleSpec> partRoles = new();
     /// <summary>
+    /// Roles whose added parts this design goes without, though a parent loadout names them (Framework 0.398.0; the owner's answer of 1 Dec
+    /// 2026: the Chinook and Caracal take either our searchlight and hook or their author's, by a setting). A role cannot be bound twice and a
+    /// child cannot take a parent's list entry out, so this is how a child drops an inherited part; an XML patch may fill it from a setting.
+    /// The part is made in its place and taken out at the end with its place recorded, as a military vehicle's civilian bays are, so a saved
+    /// vehicle that had it loads with every other part's wear where it was. Only an added part is taken out; a design's own part never is.
+    /// </summary>
+    public List<string> withoutRoles = new();
+    /// <summary>
     /// Where an added part sits when the role its <c>cellsOf</c> names would put it in the wrong place on this design (Framework 0.166.0;
     /// fault-read A2 of 19 Nov 2026): each entry sends parts placed by one role's cells to another's. The aircraft loadout puts its
     /// generator, battery, starter and cabin fittings on the engine's cells, right for a helicopter whose engine is in the body and wrong
@@ -1097,6 +1105,10 @@ public class PhobosVehicleLoadoutDef : Def
         foreach (string error in base.ConfigErrors()) yield return error;
         var roles = new HashSet<string>();
         var added = new HashSet<string>();
+        foreach (string without in withoutRoles)
+        {
+            if (!partRoles.Any(r => r.role == without && r.add != null)) yield return "withoutRoles names " + without + ", which no part role of this loadout adds";
+        }
         foreach (PartRoleSpec role in partRoles)
         {
             if (role.role.NullOrEmpty()) yield return "a part role has no name";

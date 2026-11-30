@@ -1,8 +1,10 @@
 # The Chinook and Caracal in the fold (1 Dec 2026)
 
 **Status (1 Dec 2026):** built, not yet tested in game: D'thorga Vehicles 0.137.0 (their systems and figures, our dispensers on their
-Self-Protection Suite), D'thorga Patches 0.53.0 (their build costs as parts bills; flare loading under Rearm and refuel). Test rows 904
-and 905. Three choices are open for the owner in `config/decisions.json`.
+Self-Protection Suite), D'thorga Patches 0.53.0 (their build costs as parts bills; flare loading under Rearm and refuel). The owner's
+answers of 1 Dec 2026 built in Vehicles 0.138.0 and Framework 0.398.0: whose hook and searchlight is a setting, ours only by default; the
+Cherokee shares the T55. Test rows 906 and 907 (numbered 904 and 905 until 1 Dec 2026, when another change had used those numbers too),
+908 and 909.
 
 ## Read this first
 
@@ -12,12 +14,12 @@ and 905. Three choices are open for the owner in `config/decisions.json`.
   bring both helicopters into the fold.
 - **Both fly on rabiosus's VTOL Vehicle**, as the Hind and Mongoose do. So they take our helicopter profile and are bound the Hind's way;
   until now they fell to the VTOL framework's catch-all, an authored turboshaft with no figures of their own.
-- **Their author's features are left alone**: the cargo-net hook, rescue hoist, fast rope, medevac cabin, searchlight, flares, Block II
-  and armour kit. No rescue hoist, fast-rope bar or litter kit of ours is offered on them (their loadouts name no rope mount, hoist
-  mount or cabin).
-- **Agent's choices for the owner to revise** (`config/decisions.json`): our vehicle hook is offered beside their net hook; our
-  searchlight fitting stays on offer beside their searchlight (a Framework change would be needed to drop it); and whether the
-  Cherokee should share the Chinook's T55.
+- **Their author's features are left alone**: the rescue hoist, fast rope, medevac cabin, flares, Block II and armour kit. No rescue
+  hoist, fast-rope bar or litter kit of ours is offered on them (their loadouts name no rope mount, hoist mount or cabin).
+- **Hook and searchlight: ours by default, the player's choice** (owner, 1 Dec 2026: "Offer a setting in the main menu for the player to
+  decide. By default, we offer ours ONLY", and the same for the searchlight). See [whose hook and searchlight](#whose-hook-and-searchlight).
+- **The Cherokee shares the T55** (owner, 1 Dec 2026: "Share the T55"). Its authored 0.9 drive limit stays (agent's choice, for the owner
+  to revise): the 7,500 shp found for the Chinook would raise it to 1.25.
 
 ## The judgement (agent's, 1 Dec 2026): well made, by an author whose aircraft we already carry, but busy
 
@@ -80,6 +82,26 @@ drives, 2 rotor sets, 4 actuators **[A]**, 2 pumps, 3 landing gear, 2 tanks **[A
   and its May 2022 brochure (primary).
 - airforce-technology.com, [EC725](https://www.airforce-technology.com/projects/ec-725/) (secondary); Wikipedia,
   [Eurocopter EC725](https://en.wikipedia.org/wiki/Eurocopter_EC725) (secondary, the empty mass).
+
+## Whose hook and searchlight
+
+Two settings on D'thorga Framework's aircraft page, shown only with Transport Helicopters active, each **Ours only** (the default),
+**Their author's only** or **Both**; each takes effect at the next start.
+
+| Setting | Ours goes (their author's only) | Theirs goes (ours only, the default) |
+| --- | --- | --- |
+| Whose cargo hook | Our hook mount (dropped through the loadout's new `withoutRoles`) and the loadout's `sling` block | Their `CompProperties_CargoSling` on both helicopters, and the cargo nets from the build menu (a net already built stays, as storage) |
+| Whose searchlight | Our searchlight turret part (`withoutRoles`) | Their searchlight turret (key `searchlight`) and `CompProperties_Searchlight` |
+
+- **`withoutRoles`** (Framework 0.398.0) is a list on any loadout: roles whose added parts this design goes without, though a parent
+  names them. The part is made in its place and taken out at the end with its place recorded, as a military vehicle's civilian bays are,
+  so a saved vehicle that had it loads with every other part's wear where it was. A role a loadout does not add is a config error.
+- **Their code copes with the missing comps** (read in their Source folder): FastRope, HeliUpgrades and CompHoist each look up the
+  cargo sling and check for none.
+- **Risks, each in the setting's text or here:** a net hanging under a helicopter when their hook is switched off is lost with the comp;
+  a saved helicopter's searchlight turret is left in its save when theirs goes, which Vehicle Framework should drop at load (untested);
+  their own description text still names a searchlight and a cargo hook. Their searchlight's share of the blueprint's cost (40 steel,
+  4 components) stays in our shell whichever way the setting is.
 
 ## Our dispensers come with their Self-Protection Suite
 

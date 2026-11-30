@@ -262,6 +262,13 @@ public class VehicleSystemsSettings : ModSettings
     /// (Framework 0.160.0; owner, 18 Nov 2026: a setting, off by default). Off, they fly as their authors made them. Live, for a helicopter
     /// on the ground; one in the air finishes its flight first.</summary>
     public bool stockHelicoptersFly;
+    /// <summary>Whose cargo hook the Chinook and Caracal (Transport Helicopters, by potemkinvillager) carry: ours, which lifts a vehicle; their
+    /// author's, which carries cargo nets; or both (Framework 0.398.0; the owner's answer of 1 Dec 2026: a setting, ours only by default). Read
+    /// by D'thorga Vehicles' XML patches, so it takes effect at the next start.</summary>
+    public OursOrTheirs transportHeliHook = OursOrTheirs.Ours;
+    /// <summary>Whose searchlight the Chinook and Caracal carry: our searchlight fitting's turret, their author's own, or both (Framework
+    /// 0.398.0; the owner's answer of 1 Dec 2026: as the hook, ours only by default). Takes effect at the next start.</summary>
+    public OursOrTheirs transportHeliSearchlight = OursOrTheirs.Ours;
     /// <summary>Parachute airdrops can hurt people and damage what lands (Framework 0.288.0; docs/development/airdrop.md; the owner's card of
     /// 25 Nov 2026: the real figures, on). Off, everything lands unharmed; the wind still carries it. Live.</summary>
     public bool airdropLandingRisk = true;
@@ -368,6 +375,14 @@ public class VehicleSystemsSettings : ModSettings
     /// <summary>How far the vehicle systems' messages nobody asked for are quietened (Framework 0.186.0, VehicleMessageLevel; owner's
     /// choice of 20 Nov 2026: a setting; agent default: every message, as before). Live.</summary>
     public MessageLevel messageLevel = MessageLevel.All;
+
+    /// <summary>Where another author's vehicle has its own version of something of ours: which the player keeps (Framework 0.398.0).</summary>
+    public enum OursOrTheirs
+    {
+        Ours,
+        Theirs,
+        Both,
+    }
 
     public enum HoverLimit
     {
@@ -549,6 +564,8 @@ public class VehicleSystemsSettings : ModSettings
         Scribe_Values.Look(ref shockSpall, "PhobosVehicleSystems_ShockSpall", true);
         Scribe_Values.Look(ref raidersArriveByAir, "PhobosVehicleSystems_RaidersArriveByAir", true);
         Scribe_Values.Look(ref stockHelicoptersFly, "PhobosVehicleSystems_StockHelicoptersFly", false);
+        Scribe_Values.Look(ref transportHeliHook, "PhobosVehicleSystems_TransportHeliHook", OursOrTheirs.Ours);
+        Scribe_Values.Look(ref transportHeliSearchlight, "PhobosVehicleSystems_TransportHeliSearchlight", OursOrTheirs.Ours);
         Scribe_Values.Look(ref airdropLandingRisk, "PhobosVehicleSystems_AirdropLandingRisk", true);
         Scribe_Values.Look(ref airdropCrewInside, "PhobosVehicleSystems_AirdropCrewInside", false);
         Scribe_Values.Look(ref airdropPackerSkill, "PhobosVehicleSystems_AirdropPackerSkill", false);
@@ -626,6 +643,11 @@ public class VehicleSystemsMod : SettingsBookMod
         RegisterSetup();
         // XML patches (PatchOperationPhobosFlag) run after every mod's constructor, so the flags are ready for them.
         PatchFlags.Register("PhobosVehicleSystems.electricLightning", () => Settings.electricLightning);
+        // Framework 0.398.0: which of the Chinook's and Caracal's hooks and searchlights go, ours or their author's (D'thorga Vehicles' patches).
+        PatchFlags.Register(TransportHeliFlags.DropOurHook, () => Settings.transportHeliHook == VehicleSystemsSettings.OursOrTheirs.Theirs);
+        PatchFlags.Register(TransportHeliFlags.DropTheirHook, () => Settings.transportHeliHook == VehicleSystemsSettings.OursOrTheirs.Ours);
+        PatchFlags.Register(TransportHeliFlags.DropOurSearchlight, () => Settings.transportHeliSearchlight == VehicleSystemsSettings.OursOrTheirs.Theirs);
+        PatchFlags.Register(TransportHeliFlags.DropTheirSearchlight, () => Settings.transportHeliSearchlight == VehicleSystemsSettings.OursOrTheirs.Ours);
         HarmonyPatchApplier.ApplyEach(new Harmony(HarmonyId), typeof(VehicleSystemsMod).Assembly, LogPrefix);
         // Before the load line, which counts them (Framework 0.125.0, UH12).
         LongEventHandler.ExecuteWhenFinished(VehicleLoadOut.AddSwitches);
@@ -734,6 +756,11 @@ public class VehicleSystemsMod : SettingsBookMod
         if (Settings.supplyRunLostLink != SupplyRunLostLink.Hold) report.On("crewless supply runs out of reach: " + Settings.supplyRunLostLink + " (setting)");
         if (!Settings.raidersArriveByAir) report.Off("raiders arriving by aircraft", "off (setting)");
         if (Settings.stockHelicoptersFly) report.On("stock helicopters flying over the map (setting)");
+        if (ModsConfig.IsActive(TransportHeliFlags.PackageId))
+        {
+            if (Settings.transportHeliHook != VehicleSystemsSettings.OursOrTheirs.Ours) report.On("Chinook and Caracal hooks: " + Settings.transportHeliHook + " (setting)");
+            if (Settings.transportHeliSearchlight != VehicleSystemsSettings.OursOrTheirs.Ours) report.On("Chinook and Caracal searchlights: " + Settings.transportHeliSearchlight + " (setting)");
+        }
         if (!Settings.airdropLandingRisk) report.Off("airdrop landing injuries and damage", "off (setting)");
         if (Settings.airdropCrewInside) report.On("vehicles airdropped with their crew inside (setting)");
         if (Settings.airdropPackerSkill) report.On("parachutes can fail by their packer's skill (setting)");
@@ -894,6 +921,14 @@ public class VehicleSystemsMod : SettingsBookMod
         list.Check("PhobosVehicleSystems_SettingRoughLandings".Translate(), ref s.roughLandings, d.roughLandings, "PhobosVehicleSystems_SettingRoughLandingsDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingAvionicsAim".Translate(), ref s.avionicsAim, d.avionicsAim, "PhobosVehicleSystems_SettingAvionicsAimDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingStockHelicopters".Translate(), ref s.stockHelicoptersFly, d.stockHelicoptersFly, "PhobosVehicleSystems_SettingStockHelicoptersDesc".Translate());
+        if (ModsConfig.IsActive(TransportHeliFlags.PackageId))
+        {
+            var choices = (VehicleSystemsSettings.OursOrTheirs[])System.Enum.GetValues(typeof(VehicleSystemsSettings.OursOrTheirs));
+            list.Radio("PhobosVehicleSystems_SettingTransportHeliHook".Translate(), ref s.transportHeliHook, d.transportHeliHook, choices,
+                x => ("PhobosVehicleSystems_TransportHeliHook" + x).Translate(), tip: "PhobosVehicleSystems_SettingTransportHeliHookDesc".Translate(), restart: true);
+            list.Radio("PhobosVehicleSystems_SettingTransportHeliSearchlight".Translate(), ref s.transportHeliSearchlight, d.transportHeliSearchlight, choices,
+                x => ("PhobosVehicleSystems_TransportHeliSearchlight" + x).Translate(), tip: "PhobosVehicleSystems_SettingTransportHeliSearchlightDesc".Translate(), restart: true);
+        }
         if (ModsConfig.IsActive(DmseTieIn.PackageId))
         {
             list.Check("PhobosVehicleSystems_SettingAirDefenceSees".Translate(), ref s.airDefenceSeesAircraft, d.airDefenceSeesAircraft, "PhobosVehicleSystems_SettingAirDefenceSeesDesc".Translate());

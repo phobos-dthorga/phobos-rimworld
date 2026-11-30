@@ -31,7 +31,7 @@ The Chinook and the Caracal built from real parts
 
 ### Changed
 
-- **The Chinook and the Caracal are built from real parts by role** (the owner's request of 1 December 2026, with potemkinvillager's Transport Helicopters: Chinook & Caracal): two turbines each, their rotor drives and rotors, actuators, hydraulic pumps, landing gear, tanks, generators, a battery, wiring and avionics, on shells of 1,000 steel, 70 plasteel and 16 components (Chinook) and 600 steel, 40 plasteel and 12 components (Caracal). Before, they asked for engine blocks and car parts, or raw materials alone without Vanilla Vehicles Expanded. Not yet tested in game: rows 904 and 905 of the test pass.
+- **The Chinook and the Caracal are built from real parts by role** (the owner's request of 1 December 2026, with potemkinvillager's Transport Helicopters: Chinook & Caracal): two turbines each, their rotor drives and rotors, actuators, hydraulic pumps, landing gear, tanks, generators, a battery, wiring and avionics, on shells of 1,000 steel, 70 plasteel and 16 components (Chinook) and 600 steel, 40 plasteel and 12 components (Caracal). Before, they asked for engine blocks and car parts, or raw materials alone without Vanilla Vehicles Expanded. Not yet tested in game: rows 906 and 907 of the test pass (904 and 905 until Vehicles 0.138.0, which another change used too).
 
 ### Save compatibility
 

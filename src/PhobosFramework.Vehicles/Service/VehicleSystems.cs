@@ -245,6 +245,8 @@ public static class VehicleSystems
         // civilian bays. They were made in their places above, so every stage ran as before, and are taken out now with their places recorded
         // for saves (PartsOnLoad).
         if (VehicleClasses.CountsAsMilitary(def, loadout)) added -= TakeOut(def, props, loadout.partRoles.Where(r => r.notOnMilitary));
+        // Framework 0.398.0: roles this design goes without, though a parent names them (withoutRoles), taken out the same save-safe way.
+        if (loadout.withoutRoles.Count > 0) added -= TakeOut(def, props, loadout.partRoles.Where(r => loadout.withoutRoles.Contains(r.role)));
         // Framework 0.256.0: numbered roles roll up into their base role (Engine1 to EngineN are "the engines"), before the reactors are set.
         SystemParts.RollUpFamilies(props);
         // Every bound part reports its hits to the systems (a holed radiator loses coolant).

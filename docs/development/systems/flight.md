@@ -56,7 +56,7 @@ drivetrains](engines-and-drivetrain.md); how the vehicle code is laid out is in 
 | Frog, Toad, Goliath (Vanilla Vehicles Expanded) | Vehicle Framework | StockThrustLift | Lift by thruster; lopsided thrust on fuel |
 | Harrier | Its fixed-wing framework | FixedWingJet | Avionics, dodge scaling, salvo, parts bill |
 | Hind, Mongoose | rabiosus's VTOL framework | Helicopter | Avionics; a hook and hover lift on the Hind |
-| Chinook, Caracal (Transport Helicopters) | rabiosus's VTOL framework | Helicopter | Avionics, hooks and hover lift, bills |
+| Chinook, Caracal (Transport Helicopters) | rabiosus's VTOL framework | Helicopter | Avionics, hooks and hover lift, bills; whose hook and searchlight is a setting |
 | A-10, Su-25 (Close Air Support) | Their framework | FixedWingJet | Avionics, our dodge, parts, bills, handling |
 | EA-6B Prowler | Its framework | FixedWingJet | ICAP fittings, jamming fields, dodge scaling |
 | C-17 Globemaster III | Vehicle Framework | StockAircraft | Four engines by wing; its hold counts as weight |
@@ -479,9 +479,8 @@ Every tie-in is in the [tie-in register](../tie-in-register.md).
 - **The Osprey's terrain radar does nothing** but draw 20 A; the pod and infrared jammer keep working while their loads are shed.
 - **The Hind carries 128 cartridges but has no map salvo**; they are spent only against DMS. So do the Chinook (120) and Caracal
   (60), whose map flares are their author's own, loaded with chemfuel: two stocks of flares on one helicopter.
-- **Two searchlights on the Chinook and Caracal**: their author's own, and our searchlight fitting, still offered on its turret
-  part; and **two hooks**, theirs for cargo nets and ours for vehicles, which nothing stops being used at once (both open questions
-  in `config/decisions.json`).
+- **The Chinook's and Caracal's hook and searchlight are ours or their author's by two settings** (ours only by default, Framework
+  0.398.0); with **Both**, nothing stops both hooks being used at once.
 - **IRBM's radars never see our aircraft**, and DMS's blockades stay blind to them.
 - **The refuel stop** uses the tile nearest the drawn position, so it may be a tile off.
 - **Not built**: A13 (radar strike warning), A15 (cold cockpit), A17 (ejection), L4 (turbine oil feed); AD1, AD4 to AD6 and AD8
