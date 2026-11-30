@@ -32,4 +32,67 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- RE13: a radio for the sick, Doctor work after the game's own tending. -->
+  <JobDef>
+    <defName>PhobosRadio_BringRadio</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosBringRadio</driverClass>
+    <reportString>bringing a radio to a patient.</reportString>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>PhobosRadio_BringRadioToPatient</defName>
+    <label>bring a radio to a patient</label>
+    <giverClass>Phobos.Radio.Work.WorkGiver_PhobosBringRadio</giverClass>
+    <workType>Doctor</workType>
+    <verb>bring a radio to</verb>
+    <gerund>bringing a radio to</gerund>
+    <priorityInType>20</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <!-- RE15: campfire radio on the road. -->
+  <ThoughtDef>
+    <defName>PhobosRadio_CampfireRadio</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>radio by the campfire</label>
+        <description>We sat round the radio tonight, out here in the middle of nowhere, listening to whatever came in. Felt like home for a while.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- RE16: the Elmer, a mentor glad to have helped. -->
+  <ThoughtDef>
+    <defName>PhobosRadio_Elmered</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>helped a newcomer on the air</label>
+        <description>Someone new on the radio, finding their feet. I remember being like that. Good to pass it on.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- RE17: a radio hog, an opinion of the one who held the channel. -->
+  <ThoughtDef>
+    <defName>PhobosRadio_HoggedChannel</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>hogged the radio</label>
+        <baseOpinionOffset>-3</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

@@ -30,6 +30,27 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.127.0] - 2026-12-01 - Draft
+
+Everyday radio
+
+### Added
+
+- **The morning band report** (the owner's go of 1 Dec 2026; everyday radio RE8): at 07:00 whoever listens on a map with an HF
+  station logs each band open (how far, which way) or closed. Not yet tested in game.
+- **A radio for the sick** (RE13): a colonist resting in bed for their health with no hand-held is brought one by a colonist with
+  Doctor work, so company and calls for help reach them. Not yet tested in game.
+- **Campfire radio** (RE15): a caravan resting at night with a radio and two or more colonists gathers round it, +3 for the night.
+  Not yet tested in game.
+- **The Elmer** (RE16): someone new to the air learns twice as fast talking with a colonist who has a callsign, with a little
+  Social; the mentor keeps a good memory. Not yet tested in game.
+- **Radio hogs** (RE17): an abrasive colonist's chats run longer, and one in touch who finds every channel taken while they chat
+  thinks less of them. Not yet tested in game.
+
+### Save compatibility
+
+- Safe to add to a save; nothing new is saved.
+
 ## [0.126.0] - 2026-12-01 - Draft
 
 Watch that runs itself, and the radar on the net

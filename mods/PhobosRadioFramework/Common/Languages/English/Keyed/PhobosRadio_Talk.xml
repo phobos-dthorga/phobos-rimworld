@@ -15,4 +15,13 @@
   <!-- The signal that should not be there (Radio 0.124.0, RN43; Anomaly only). Agent-authored, for the owner's review. -->
   <PhobosRadio_SettingStrangeSignals>Strange signals at night</PhobosRadio_SettingStrangeSignals>
   <PhobosRadio_SettingStrangeSignalsDesc>With Anomaly: now and then, at 02:00, a colonist listening on the radio hears something that should not be there. A numbers station on a channel nobody uses, a voice on a band the night has closed, or a call from a radio operator who died. More often as the monolith wakes. Mood only, but unsettling. Off by default.</PhobosRadio_SettingStrangeSignalsDesc>
+
+  <!-- Everyday radio (Radio 0.127.0, RE8, RE13, RE15, RE17). Agent-authored, for the owner's review. -->
+  <PhobosRadioReport_Text>{LISTENER}'s morning band report: {BANDS}.</PhobosRadioReport_Text>
+  <PhobosRadioReport_Open>{BAND} open to about {KM} km, best to the {WAY}</PhobosRadioReport_Open>
+  <PhobosRadioReport_Closed>{BAND} closed</PhobosRadioReport_Closed>
+  <PhobosRadioSick_Report>bringing a radio to {PATIENT}.</PhobosRadioSick_Report>
+  <PhobosRadioSick_Given>{NURSE} brought {PATIENT} a radio, so they have company and can call for help from their bed.</PhobosRadioSick_Given>
+  <PhobosRadioCampfire_Log>{CARAVAN}: {COUNT} of them sat round the radio by the campfire tonight.</PhobosRadioCampfire_Log>
+  <PhobosRadioHog_Log>{WAITING} couldn't get on the radio while {HOG} hogged the channel.</PhobosRadioHog_Log>
 </LanguageData>

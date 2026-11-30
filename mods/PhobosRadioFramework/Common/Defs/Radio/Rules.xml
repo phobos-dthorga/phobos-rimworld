@@ -225,6 +225,12 @@
          the monolith's level plus one (3% before the monolith wakes, 15% at its last level). -->
     <strangeHour>2</strangeHour>
     <strangeChancePerLevel>0.03</strangeChancePerLevel>
+    <!-- Everyday radio (Radio 0.127.0; RE8, RE16, RE17). Agent defaults, authored: the band report at 07:00; a newcomer learns twice as fast
+         with a mentor, with 200 Social an hour; an abrasive chat lasts half as long again. -->
+    <bandReportHour>7</bandReportHour>
+    <elmerFactor>2</elmerFactor>
+    <elmerSocialXpPerHour>200</elmerSocialXpPerHour>
+    <hogChatFactor>1.5</hogChatFactor>
 
     <!-- The vanilla heater turns 175 W into 21 heat per second (Core, Buildings_Temperature.xml). -->
     <heatPerWattSecond>0.12</heatPerWattSecond>

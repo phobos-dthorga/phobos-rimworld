@@ -283,6 +283,8 @@ Empire's** stations are the strongest of all. Every call, friend, doctor and nei
   **numbers station** on a channel nobody uses; once the monolith has woken, a **voice on an HF band the night has closed**, or **a call
   from a silent key**, a radio operator of yours who died, by name. More often as the monolith wakes (3% a night, up to 15%). Mood only:
   **-3** for a day, **-8** for three days for the dead.
+- **Campfire radio** (from 0.127.0): a caravan of yours resting at night with a radio and two or more colonists sits round it by the
+  campfire: **+3** for the night.
 - All of it, word of mouth aside, follows the setting **Colonists talk on the radio by themselves** (on).
 
 ## Where the radio cannot reach: word of mouth
@@ -355,6 +357,8 @@ station's Log says so, and a neighbour tries once more about three hours later. 
   ticked for everyone** who can do it, once, at the lowest priority (the setting **Everyone keeps radio and radar watch**, on), so
   whoever has nothing better to do keeps the desk. Untick anyone in the Work tab and it stays unticked. **At night a night owl** with the
   work takes the watch over others.
+- **The morning band report** (from 0.127.0): at **07:00**, on a map with an HF station, whoever is listening logs the day's HF
+  outlook in plain words: each band open (how far, which way) or closed. In the station's **Log**, with a quiet message.
 - **The selective call** is a cheap upgrade for the base station or the terminal (5 steel, 1 component). With it, a call nobody hears
   rings and **wakes the colonist asleep with Radio watch highest in their work**, who wakes with the game's "disturbed sleep".
 - **Standing orders**: a button on each station opens a list of what whoever is listening may do without asking you. An order ticked
@@ -385,6 +389,12 @@ take cover on a sighting**, both on, and the matching standing orders on a stati
   are passed on this way, and only by one person. A repeater or a vehicle with cross-band does it better.
 - **Urgent calls go first**: on a station whose channels are all taken, a call for help or a sighting takes one from colonists
   chatting. If every channel holds something it cannot cut off (orders to vehicles, the guard net), it waits, and the Log says so.
+- **A radio for the sick** (from 0.127.0): a colonist resting in bed for their health with no hand-held of their own is brought one from
+  storage by a colonist with **Doctor** work, into their pack, so they have company through the night and can call for help from bed.
+- **The Elmer** (from 0.127.0): someone new to the air who talks with a colonist who already has a callsign learns **twice as fast**
+  towards their own, with a little Social; the mentor is glad of it (+2).
+- **Radio hogs** (from 0.127.0): an **abrasive** colonist's chats run half as long again; a colonist in touch who finds every channel
+  taken while one chats thinks less of them (-3 opinion).
 - **A callsign of their own**: at about 12 hours on the air (chats, calls, company at night) a colonist goes by a callsign, shown
   beside their name in the radio's messages, its Log and a station's pane. A practised voice is misheard less on a faint link; an
   **abrasive** colonist sometimes sours a clear chat, and a **kind** one smooths a chat over.

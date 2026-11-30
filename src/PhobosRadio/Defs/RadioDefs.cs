@@ -670,6 +670,15 @@ public class RadioRulesDef : Def
     public int strangeHour = 2;
     public float strangeChancePerLevel = 0.03f;
 
+    // Everyday radio (Radio 0.127.0; docs/development/radio-everyday-and-radar.md, RE8, RE16, RE17). Authored, for the owner to revise.
+    /// <summary>The hour of each colony's day the HF band report is logged (-1: never).</summary>
+    public int bandReportHour = 7;
+    /// <summary>The Elmer: how much faster one new to the air learns talking with a colonist with a callsign, and the Social it brings an hour.</summary>
+    public float elmerFactor = 2f;
+    public float elmerSocialXpPerHour = 200f;
+    /// <summary>How much longer an abrasive colonist's chat holds the channel.</summary>
+    public float hogChatFactor = 1.5f;
+
     /// <summary>
     /// Heat pushed into the room per watt of waste per second. The vanilla heater turns 175 W into
     /// 21 heat per second, so 0.12 (read from Core's Buildings_Temperature.xml, 19 Oct 2026).

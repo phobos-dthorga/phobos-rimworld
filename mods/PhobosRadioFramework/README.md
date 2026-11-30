@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.126.0, built 1 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.127.0, built 1 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -116,6 +116,8 @@ figures are here.
   gets hold of a radio can call their people through your repeater.
 - **Strange signals at night (0.124.0, Anomaly only)**: with a setting (off), a colonist listening at night may hear a numbers station,
   a voice on a dead band, or a call from one who died.
+- **Everyday radio (0.127.0)**: a morning HF band report; doctors bring radios to the sick; campfire radio on the road; newcomers learn
+  faster from those with callsigns; abrasive colonists hog the channel.
 - **Watch that runs itself, and the radar on the net (0.126.0)**: everyone keeps radio and radar watch at low priority; the radar alarm
   wakes a watcher; held raids are called on the net, and their landing sends non-fighters to cover.
 - **Calling other factions on the radio (0.53.0)**: right-click a radio station with a colonist selected to call a faction your radio

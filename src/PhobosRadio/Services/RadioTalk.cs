@@ -92,7 +92,14 @@ public static class RadioTalk
         for (int i = 0; i < count; i++)
         {
             Pawn pawn = people[(start + i) % n];
-            if (!Ready(pawn, net)) continue;
+            if (!Ready(pawn, net))
+            {
+                // Radio 0.127.0 (RE17): in touch, but every channel taken, while an abrasive colonist chats: the chat roll, then a grudge.
+                if (Free(pawn) && net.IsBusy(pawn)
+                    && Rand.Chance((float)TalkRule.ChancePerLook(rules.talkLookTicks, rules.talkChatGapLoneHours, GenDate.TicksPerHour)))
+                    RadioHogs.NoChannel(pawn, map);
+                continue;
+            }
             if (night && WantsCompany(pawn, map, rules, now))
             {
                 Company(pawn, map, net, rules, now);
@@ -136,7 +143,9 @@ public static class RadioTalk
         pawn.needs?.joy?.GainJoy(rules.talkChatJoy, JoyKindDefOf.Social);
         answer.needs?.joy?.GainJoy(rules.talkChatJoy, JoyKindDefOf.Social);
         int now = Find.TickManager.TicksGame;
-        RadioAir.Begin(new Over(pawn, answer, null, OverKind.Chat, now, now + rules.talkChatTicks, faint, Carriers(net, pawn, answer)));
+        // Radio 0.127.0 (RE17): an abrasive colonist holds the channel longer.
+        int length = Has(pawn, TraitDefOf.Abrasive) || Has(answer, TraitDefOf.Abrasive) ? (int)(rules.talkChatTicks * rules.hogChatFactor) : rules.talkChatTicks;
+        RadioAir.Begin(new Over(pawn, answer, null, OverKind.Chat, now, now + length, faint, Carriers(net, pawn, answer)));
         string variant = slight ? misheard ? "misheard" : "abrasive" : kind && (misheard || abrasive) ? "kind" : misheard ? "misheard" : lone ? "lone" : "company";
         if (Seen.Wants("radio.air-chat", pawn, variant)) Seen.Note("radio.air-chat", pawn, pawn.LabelShort + " to " + answer.LabelShort, variant);
     }

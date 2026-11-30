@@ -93,10 +93,15 @@ public static class WatchRoster
     }
 
     /// <summary>Whether it is night on this map by the rules' hours (the night company's).</summary>
-    public static bool Night(Map map)
+    public static bool Night(Map map) => NightHour(GenLocalDate.HourOfDay(map));
+
+    /// <summary>Whether it is night at a world tile by the rules' hours (Radio 0.127.0: a caravan's campfire).</summary>
+    public static bool NightAt(RimWorld.Planet.PlanetTile tile) =>
+        tile.Valid && NightHour(GenDate.HourOfDay(Find.TickManager.TicksAbs, Find.WorldGrid.LongLatOf(tile).x));
+
+    private static bool NightHour(int hour)
     {
         var rules = RadioRulesDef.Current;
-        int hour = GenLocalDate.HourOfDay(map);
         return rules.talkNightFrom > rules.talkNightTo ? hour >= rules.talkNightFrom || hour < rules.talkNightTo
             : hour >= rules.talkNightFrom && hour < rules.talkNightTo;
     }

@@ -87,6 +87,18 @@ every row states its cost before it is built; nothing runs every tick for a whol
   listens to the radio (a desk first). With nobody, the radar's own letter still comes, as before. "Heard" is everyone awake in touch by
   kit (station or cross-band vehicle) at the first call. Test rows 920 and 921.
 
+### Radio Framework 0.127.0: RE8, RE13, RE15, RE16, RE17
+
+- **RE8** (`RadioBandReport`): a band is open when the forecast's rose opens it to any distance on any bearing; its farthest bearing
+  names the way. Nobody listening, nothing is logged.
+- **RE13** (`Work/BringRadio.cs`): a Doctor work giver (after tending, priority 20 in the type); a patient is one the game says should
+  rest for their health and is in bed. The hand-held goes into their pack, which counts as worn (Radio 0.67.0).
+- **RE15** (`RadioCampfire`): a caravan stopped at night (the night company's hours at its tile), once a game day each.
+- **RE16** (`RadioOperators.Credit`): an over's two people are each other's company; the newcomer's hours are doubled and bring 200
+  Social an hour [A]. Calls at a desk are not overs and count as before.
+- **RE17** (`RadioHogs`, `RadioTalk`): a colonist in touch who is waiting for a channel (the net's "busy") and passes the chat roll a
+  lone worker would; the grudge is the game's social memory, once a day for the same hog. Test rows 922 to 925.
+
 ## Who chose what
 
 - **Owner [O]:** the scope and its words; build the three groups overnight, record recreation; questions to the Decisions page; GPU

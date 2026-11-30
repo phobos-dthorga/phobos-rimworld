@@ -29,14 +29,24 @@ public static class RadioOperators
         int ticks = endTick - over.Start;
         if (ticks <= 0) return;
         float hours = ticks / (float)GenDate.TicksPerHour;
-        Credit(over.Starter, hours);
-        if (over.Other != null) Credit(over.Other, hours);
+        Credit(over.Starter, hours, over.Other);
+        if (over.Other != null) Credit(over.Other, hours, over.Starter);
     }
 
-    private static void Credit(Pawn pawn, float hours)
+    private static void Credit(Pawn pawn, float hours, Pawn? with)
     {
         if (pawn.Dead || !pawn.RaceProps.Humanlike || pawn.Faction != Faction.OfPlayer) return;
         float before = Hours(pawn);
+        // Radio 0.127.0 (RE16, the Elmer): one new to the air, talking with a colonist who has a callsign, learns faster, with a little
+        // Social; the mentor keeps a good memory.
+        if (with != null && !with.Dead && with.Faction == Faction.OfPlayer && before < RadioRulesDef.Current.operatorCallsignHours && CallsignOf(with) != null)
+        {
+            var rules = RadioRulesDef.Current;
+            hours *= rules.elmerFactor;
+            pawn.skills?.Learn(SkillDefOf.Social, rules.elmerSocialXpPerHour * hours);
+            with.needs?.mood?.thoughts?.memories?.TryGainMemory(EverydayDefOf.PhobosRadio_Elmered);
+            if (Seen.Wants("radio.elmer", pawn)) Seen.Note("radio.elmer", pawn, "with " + with.LabelShort);
+        }
         Practice.Add(pawn, PracticeKind, hours);
         float threshold = RadioRulesDef.Current.operatorCallsignHours;
         if (before >= threshold || before + hours < threshold || CallsignOf(pawn) is not { } call) return;
