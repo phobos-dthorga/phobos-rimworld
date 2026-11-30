@@ -30,6 +30,23 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.123.0] - 2026-12-01 - Draft
+
+Guests and prisoners
+
+### Added
+
+- **Guests call home on your radio** (the owner's pick of 1 Dec 2026, life on the air RN31): at 19:00 a guest whose faction keeps
+  radios and is in reach goes to a free station desk and calls home for ten minutes, for 1 goodwill and a better mood. Not yet tested
+  in game.
+- **A prisoner who gets hold of a radio can call their people**, with the new setting Prisoners can call their people (off by default).
+  Only if their hand-held reaches a station of yours with the repeater upgrade and its relays reach a settlement of theirs; then their
+  people come for them. You are warned only if someone is listening. Not yet tested in game.
+
+### Save compatibility
+
+- Safe to add to a save; the prisoners who have called are kept in the save.
+
 ## [0.122.0] - 2026-12-01 - Draft
 
 The trade net

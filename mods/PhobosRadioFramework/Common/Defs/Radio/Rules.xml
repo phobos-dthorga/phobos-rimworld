@@ -215,6 +215,12 @@
       <li>WoodLog</li>
       <li>Cloth</li>
     </tradeNetGoods>
+    <!-- Guests and prisoners (Radio 0.123.0; life on the air, RN31). Agent defaults, authored: guests call home at 19:00 for ten minutes, for
+         1 goodwill; a prisoner's people take at least six hours to come, longer when their settlement is further. -->
+    <guestCallHour>19</guestCallHour>
+    <guestCallTicks>420</guestCallTicks>
+    <guestCallGoodwill>1</guestCallGoodwill>
+    <prisonerRaidMinHours>6</prisonerRaidMinHours>
 
     <!-- The vanilla heater turns 175 W into 21 heat per second (Core, Buildings_Temperature.xml). -->
     <heatPerWattSecond>0.12</heatPerWattSecond>

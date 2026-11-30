@@ -10,7 +10,7 @@ operator decides" (RN4 with RN4b, RN5), is built in Radio Framework 0.73.0
 kit, is built in Radio Framework 0.77.0 (row 821); RN24, RN11, RN12, RN13 and RN14 in 0.80.0 (rows 822 to 826), with the first forms of
 [word of mouth](#group-g-word-of-mouth-where-there-is-no-radio) (RN44, RN45; the owner's direction, row 832); the rest of word of mouth (RN45's held warning, RN46 to RN49) in Radio Framework 0.81.0 ([designed and built](#word-of-mouth-the-rest-of-group-g-radio-framework-0810-29-nov-2026), rows 835 to 839). Slice 5, "the network", is [designed](#slice-5-the-network-radio-framework-0820-and-0830-dthorga-framework-03870-29-nov-2026): RN3, RN28, RN29 and RN30 (with the least of EW17) are built in Radio Framework 0.82.0 (rows 840 to 842), RN18 and RN27 in Radio Framework 0.83.0 with D'thorga Framework 0.387.0 (rows 843 and 844). [Slice 6](#slice-6-the-owners-five-1-dec-2026),
 the owner's five of 1 Dec 2026: RN19, a person as a relay, is built in Radio Framework 0.120.0 (row 914), RN25, the regional net, in 0.121.0 (row 915),
-RN26, the trade net, in 0.122.0 (row 916); RN31 and RN43 are designed. None tested in game. Every other
+RN26, the trade net, in 0.122.0 (row 916), RN31, guests and prisoners, in 0.123.0 (row 917); RN43 is designed. None tested in game. Every other
 row is a proposal with the agent's lean. The owner chose by card which groups go deepest and first, and answered the record's four
 questions the same day (below).
 
@@ -918,7 +918,7 @@ the Decisions page (`relay-classes-between-tiles`).
   the net made first no longer shows the game's "restocked since your last visit" until its next restock, as if it had been visited.
   Who was heard is not saved [A]. Dev action "Trade net now". Seen in play: `radio.trade-net`, with the settlements counted. Test row 916.
 
-### RN31, guests and prisoners (designed)
+### RN31, guests and prisoners (Radio Framework 0.123.0)
 
 - **Guests** (the game's guests of the colony, Hospitality's among them): once a game day at 19:00 [A], a guest whose faction talks and
   is in reach of a station with a free desk goes to that desk and **calls home** for a few minutes. Done: **+1 goodwill** [A] and a mood
@@ -935,6 +935,15 @@ the Decisions page (`relay-classes-between-tiles`).
 - **Cost**: guests once a game day a map (a walk over the map's guests and the reach list, kept an hour). Prisoners once a game hour a
   map, only with the setting on: a walk over the prisoners; for one holding a set, one link sum to each station and one relay chain
   search, once per prisoner.
+- **As built**: `Services/RadioGuests.cs` and `Work/GuestCall.cs` (the guest's job at a desk, a channel there as every desk call). A
+  guest is the game's guest of the colony (guest status Guest, the colony its host) from a faction that talks; Hospitality's guests are
+  such guests, but the job is untried on them [inferred: their lord takes them back when it ends]. A loose set in a prisoner's room is one
+  on the floor or a shelf of that room. A prisoner's set is tried **once** [A], whatever comes of it: their chance is the moment they get
+  hold of a radio. The chain is searched look-only (`RelayNodes.OnwardMargin`: no channel booked) to the three nearest settlements of
+  theirs within the doctors' search radius. Their people come as the game's own raid of that faction, queued for the travel time. The
+  warning goes to the first listener at a desk or on a hand-held; nobody is woken for it, as it is not a call to us. Dev actions "Guests
+  call home now" and "Prisoner calls their people now (selected)" (the second ignores the setting). Seen in play: `radio.guest-call`,
+  `radio.prisoner-call` with the hours until they come. Test row 917.
 
 ### RN43, the signal that should not be there (designed)
 

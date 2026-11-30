@@ -408,6 +408,15 @@ take cover on a sighting**, both on, and the matching standing orders on a stati
   at least **60 cells** from a loop vehicle's drop-off with **4 or more loose stacks** around them that the vehicle gathers, calls the
   nearest loop vehicle with a **loading grab**. Once done at its stop it drives over, lifts what it gathers there, and goes back to its
   loop; its inspect line says who called it. At most once a day each colonist.
+- **Guests call home** (from 0.123.0): at **19:00** a guest of your colony from a faction that keeps radios and is in reach walks to a
+  free station desk and calls home for about ten minutes, one guest a faction each day. Their faction gives **1** goodwill and the guest
+  is glad of it (a good mood for a day). Nothing to set; it needs a free seat and channel at a desk.
+- **Prisoners can call their people** (from 0.123.0; the setting of that name, **off**): a prisoner from a hostile faction who gets hold
+  of a hand-held (**still wearing one from their capture**, or one left loose in their room) calls for rescue, once. It goes only the way
+  real radio would: their set must reach one of your stations **with the repeater upgrade**, and that repeater, through your relays, a
+  settlement of theirs. Then their people come for them, after the travel time from that settlement (six hours at least). **If someone
+  is listening** on the radio then, a letter warns you; if not, they simply come. Take hand-helds off prisoners and keep none in their
+  room.
 
 ## School of the Air
 

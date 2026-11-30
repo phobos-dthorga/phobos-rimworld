@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Guests and prisoners on the radio (Radio 0.123.0; docs/development/radio-life-on-the-air.md, RN31). A guest calls home from a station's
+    desk in the evening; a prisoner who gets hold of a hand-held may call their people through a repeater of ours (a setting, off).
+  -->
+
+  <JobDef>
+    <defName>PhobosRadio_GuestCallHome</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosGuestCall</driverClass>
+    <reportString>calling home by radio.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_CalledHome</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>called home by radio</label>
+        <description>A few minutes with my own people, far away but clear as anything. It helps to hear them.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Why a faction's goodwill rose: one of theirs, our guest, called home on our radio. -->
+  <HistoryEventDef>
+    <defName>PhobosRadio_GuestCalledHome</defName>
+    <label>let their guest call home by radio</label>
+  </HistoryEventDef>
+</Defs>

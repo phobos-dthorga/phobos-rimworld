@@ -177,6 +177,12 @@ public class RadioSettings : ModSettings
     public bool sightingsTakeCover = true;
 
     /// <summary>
+    /// Whether a prisoner from a hostile faction who gets hold of a hand-held may call their people through a repeater of ours (Radio 0.123.0;
+    /// docs/development/radio-life-on-the-air.md, RN31). High risk (a raid, unseen unless someone listens), so off by default.
+    /// </summary>
+    public bool prisonerCalls;
+
+    /// <summary>
     /// Whether the colonist on watch calls the roll of the colony's caravans at 08:00 and 20:00, allies checking in at the same time (Radio
     /// 0.82.0; docs/development/radio-life-on-the-air.md, RN3). Low risk (an ally's missed check-in costs 1 goodwill, seen coming), so on.
     /// </summary>
@@ -249,6 +255,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref talkOnAir, "talkOnAir", true);
         Scribe_Values.Look(ref helpCallsSendHelp, "helpCallsSendHelp", true);
         Scribe_Values.Look(ref sightingsTakeCover, "sightingsTakeCover", true);
+        Scribe_Values.Look(ref prisonerCalls, "prisonerCalls", false);
         Scribe_Values.Look(ref rollCall, "rollCall", true);
         Scribe_Values.Look(ref forewarnings, "forewarnings", true);
         Scribe_Values.Look(ref overhearRaiders, "overhearRaiders", true);
@@ -337,6 +344,7 @@ public class RadioMod : SettingsBookMod
         Tick("radio.overhearRaiders", "PhobosRadio_SettingOverhearRaiders", () => Settings.overhearRaiders, x => Settings.overhearRaiders = x,
             defaults.overhearRaiders);
         Tick("radio.callForLoad", "PhobosRadio_SettingCallForLoad", () => Settings.callForLoad, x => Settings.callForLoad = x, defaults.callForLoad);
+        Tick("radio.prisonerCalls", "PhobosRadio_SettingPrisonerCalls", () => Settings.prisonerCalls, x => Settings.prisonerCalls = x, defaults.prisonerCalls);
     }
 
     void Tick(string id, string key, System.Func<bool> get, System.Action<bool> set, bool byDefault) =>
@@ -412,6 +420,8 @@ public class RadioMod : SettingsBookMod
         list.Check("PhobosRadio_SettingRollCall".Translate(), ref s.rollCall, Defaults.rollCall, "PhobosRadio_SettingRollCallDesc".Translate());
         // Radio 0.83.0 (RN18): a call for a loop vehicle to pick up a load, on until turned off.
         list.Check("PhobosRadio_SettingCallForLoad".Translate(), ref s.callForLoad, Defaults.callForLoad, "PhobosRadio_SettingCallForLoadDesc".Translate());
+        // Radio 0.123.0 (RN31): prisoners who get hold of a radio, high risk, off until turned on.
+        list.Check("PhobosRadio_SettingPrisonerCalls".Translate(), ref s.prisonerCalls, Defaults.prisonerCalls, "PhobosRadio_SettingPrisonerCallsDesc".Translate());
     }
 
     static void DrawStations(SettingsList list)

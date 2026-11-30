@@ -652,6 +652,14 @@ public class RadioRulesDef : Def
     /// <summary>The goods a settlement may call itself short of, in order: those its trader deals in and holds none of.</summary>
     public List<ThingDef>? tradeNetGoods;
 
+    // Guests and prisoners (Radio 0.123.0; docs/development/radio-life-on-the-air.md, RN31). Every figure authored, for the owner to revise.
+    /// <summary>The hour of each colony's day guests call home, how long a call takes in ticks (ten minutes), and its goodwill.</summary>
+    public int guestCallHour = 19;
+    public int guestCallTicks = 420;
+    public int guestCallGoodwill = 1;
+    /// <summary>The least time, in game hours, before a prisoner's people arrive after their call: the travel time when it is longer.</summary>
+    public float prisonerRaidMinHours = 6f;
+
     /// <summary>
     /// Heat pushed into the room per watt of waste per second. The vanilla heater turns 175 W into
     /// 21 heat per second, so 0.12 (read from Core's Buildings_Temperature.xml, 19 Oct 2026).

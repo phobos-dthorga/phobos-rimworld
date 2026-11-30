@@ -765,6 +765,8 @@ public class GameComponent_RadioAdvice : GameComponent
         RadioRollCall.Clear();
         // Radio 0.122.0 (RN26): who was heard on the trade net.
         RadioTradeNet.Clear();
+        // Radio 0.123.0 (RN31): guests' calls and the prisoners who have called.
+        RadioGuests.Clear();
     }
 
     public override void ExposeData()
@@ -779,6 +781,8 @@ public class GameComponent_RadioAdvice : GameComponent
         RadioRunners.ExposeData();
         RadioPenFriends.ExposeData();
         RadioRollCall.ExposeData();
+        // Radio 0.123.0 (RN31): the prisoners who have called their people, never twice.
+        RadioGuests.ExposeData();
     }
 
     public override void GameComponentTick()
@@ -801,6 +805,8 @@ public class GameComponent_RadioAdvice : GameComponent
             RadioRegionalNet.Hourly();
             // Radio 0.122.0 (RN26): the trade net, once a day at the rules' hour.
             RadioTradeNet.Hourly();
+            // Radio 0.123.0 (RN31): guests call home in the evening; prisoners with a radio may call their people (a setting, off).
+            RadioGuests.Hourly();
             // Radio 0.66.0: a friendly group on a home map brings the QSL cards awaited by the bureau.
             RadioQsl.Bureau();
             // Radio 0.70.0: rare stations on the air, and listener cards.

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Guests and prisoners on the radio (Radio 0.123.0, RN31). Agent-authored, for the owner's review. -->
+
+  <!-- Settings -->
+  <PhobosRadio_SettingPrisonerCalls>Prisoners can call their people</PhobosRadio_SettingPrisonerCalls>
+  <PhobosRadio_SettingPrisonerCallsDesc>A prisoner from a hostile faction who gets hold of a hand-held (still wearing one from their capture, or one left lying in their room) may call their people for rescue. Only if their radio reaches one of your stations with the repeater upgrade, and that repeater, through your relays, reaches a settlement of theirs. Their people then come for them, sooner than any raid would. If someone is listening on the radio when it happens, you are warned. Off by default: it can bring a raid you never saw coming.</PhobosRadio_SettingPrisonerCallsDesc>
+
+  <!-- Guests -->
+  <PhobosRadioGuest_Going>{GUEST}, a guest from {FACTION}, is going to the radio to call home to {SETTLEMENT}.</PhobosRadioGuest_Going>
+  <PhobosRadioGuest_Called>{GUEST} called home to {FACTION} on our radio: {GOODWILL} goodwill.</PhobosRadioGuest_Called>
+
+  <!-- Prisoners -->
+  <PhobosRadioPrisoner_Overheard>{LISTENER} heard {PRISONER}, a prisoner, calling {FACTION} on our repeater.</PhobosRadioPrisoner_Overheard>
+  <PhobosRadioPrisoner_Label>Prisoner on the radio: {PRISONER}</PhobosRadioPrisoner_Label>
+  <PhobosRadioPrisoner_Text>{LISTENER} heard a voice on our repeater that should not be there: {PRISONER}, our prisoner, calling {FACTION} at {SETTLEMENT} on a hand-held they got hold of.\n\nThey were heard. Expect {FACTION} to come for {PRISONER} in about {TIME}.\n\nKeep radios away from prisoners: take the hand-held from them, and keep none loose in their room.</PhobosRadioPrisoner_Text>
+</LanguageData>

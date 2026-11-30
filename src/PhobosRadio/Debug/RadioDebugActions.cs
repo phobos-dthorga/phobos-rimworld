@@ -92,6 +92,25 @@ public static class RadioDebugActions
     [DebugAction(Category, "Regional net: neighbour asks us to relay now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void RegionalRelayNow() => RadioRegionalNet.TryRelay(forced: true);
 
+    /// <summary>Radio 0.123.0 (RN31): guests of each faction in reach go to call home now.</summary>
+    [DebugAction(Category, "Guests call home now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void GuestsCallHomeNow()
+    {
+        int went = RadioGuests.GuestsCallHome(Find.CurrentMap, RadioRulesDef.Current);
+        Messages.Message(went + " guest(s) went to call home", MessageTypeDefOf.NeutralEvent, historical: false);
+    }
+
+    /// <summary>Radio 0.123.0 (RN31): the selected prisoner calls their people now, if physics lets them (the setting is not asked).</summary>
+    [DebugAction(Category, "Prisoner calls their people now (selected)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void PrisonerCallsNow()
+    {
+        foreach (Pawn pawn in Find.Selector.SelectedPawns)
+        {
+            string? why = RadioGuests.PrisonerCallNow(pawn);
+            Messages.Message(pawn.LabelShort + ": " + (why ?? "called; their people are coming"), MessageTypeDefOf.NeutralEvent, historical: false);
+        }
+    }
+
     /// <summary>Radio 0.122.0 (RN26): the trade net on this map, now.</summary>
     [DebugAction(Category, "Trade net now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void TradeNetNow()
