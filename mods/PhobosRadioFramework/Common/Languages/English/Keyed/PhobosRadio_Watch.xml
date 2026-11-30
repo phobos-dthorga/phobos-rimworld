@@ -42,4 +42,8 @@
   <PhobosRadioOrders_TraderOnWay>A trader asked for by radio is already on the way.</PhobosRadioOrders_TraderOnWay>
   <PhobosRadioOrders_TraderNobody>Nobody awake is listening at the radio to make the call.</PhobosRadioOrders_TraderNobody>
   <PhobosRadioOrders_TraderNoAlly>No ally in reach can send a trader now.</PhobosRadioOrders_TraderNoAlly>
+
+  <!-- Radio and radar watch that run themselves (Radio 0.126.0, RE7 and RR1). Agent-authored, for the owner's review. -->
+  <PhobosRadio_SettingWatchForEveryone>Everyone keeps radio and radar watch</PhobosRadio_SettingWatchForEveryone>
+  <PhobosRadio_SettingWatchForEveryoneDesc>Ticks Radio watch and Radar watch once, at the lowest priority, for every colonist able to do them, including those already in your colony, so whoever has nothing better to do keeps the desk and the scope. Untick it for anyone in the Work tab and it stays unticked. At night a night owl with the work takes the watch over others. Off, nothing is ticked for you.</PhobosRadio_SettingWatchForEveryoneDesc>
 </LanguageData>

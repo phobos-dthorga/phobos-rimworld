@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Radios in everyday life, and the radar on the net (Radio 0.126.0 onward; docs/development/radio-everyday-and-radar.md). Memories, jobs
+    and work for the rows built from that record. Agent-authored, for the owner's review.
+  -->
+
+  <!-- RR3: a held raid lands, and those who heard the radar's call were ready. -->
+  <ThoughtDef>
+    <defName>PhobosRadio_SawThemComing</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>saw them coming</label>
+        <description>The radar had them long before they landed, and the call came over the net in good time. We were ready.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- RR3: caught outdoors with no radio in touch when they landed. -->
+  <ThoughtDef>
+    <defName>PhobosRadio_CaughtUnawares</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>caught unawares</label>
+        <description>Everyone else knew they were coming. I had no radio, and I was out in the open when they came down.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

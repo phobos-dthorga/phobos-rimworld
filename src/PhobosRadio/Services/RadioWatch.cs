@@ -147,6 +147,8 @@ public static class RadioWatch
     {
         RadioWatchState state = Of(map);
         if (!state.HasStation || state.ListeningBesides(pawn) || state.OnHandhelds.Contains(pawn)) return false;
+        // Radio 0.126.0 (RE7): at night, a night owl with the work takes the watch over others.
+        if (WatchRoster.LeaveToNightOwl(pawn, WatchWork)) return false;
         return state.Watchers.All(watcher => watcher == pawn);
     }
 

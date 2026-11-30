@@ -767,6 +767,8 @@ public class GameComponent_RadioAdvice : GameComponent
         RadioTradeNet.Clear();
         // Radio 0.123.0 (RN31): guests' calls and the prisoners who have called.
         RadioGuests.Clear();
+        // Radio 0.126.0 (RE7): who has had their watch work ticked.
+        WatchRoster.Clear();
     }
 
     public override void ExposeData()
@@ -783,6 +785,8 @@ public class GameComponent_RadioAdvice : GameComponent
         RadioRollCall.ExposeData();
         // Radio 0.123.0 (RN31): the prisoners who have called their people, never twice.
         RadioGuests.ExposeData();
+        // Radio 0.126.0 (RE7): who has had their watch work ticked, so an untick stays.
+        WatchRoster.ExposeData();
     }
 
     public override void GameComponentTick()
@@ -809,6 +813,8 @@ public class GameComponent_RadioAdvice : GameComponent
             RadioGuests.Hourly();
             // Radio 0.124.0 (RN43): with Anomaly, a signal that should not be there, once a night by chance (a setting, off).
             RadioStrangeSignals.Hourly();
+            // Radio 0.126.0 (RE7, RR1): radio and radar watch ticked once for colonists newly met.
+            WatchRoster.Hourly();
             // Radio 0.66.0: a friendly group on a home map brings the QSL cards awaited by the bureau.
             RadioQsl.Bureau();
             // Radio 0.70.0: rare stations on the air, and listener cards.

@@ -183,6 +183,12 @@ public class RadioSettings : ModSettings
     public bool prisonerCalls;
 
     /// <summary>
+    /// Whether Radio watch and Radar watch are ticked, once, at the lowest priority for every free colonist able to do them (Radio 0.126.0;
+    /// docs/development/radio-everyday-and-radar.md, RE7 and RR1). Low risk (some time at a desk), so on.
+    /// </summary>
+    public bool watchForEveryone = true;
+
+    /// <summary>
     /// Whether, with Anomaly, a colonist listening at night may hear a signal that should not be there (Radio 0.124.0;
     /// docs/development/radio-life-on-the-air.md, RN43): a numbers station, a voice on a dead band, a call from one who died. Mood only, but
     /// off by default, as the record chose.
@@ -263,6 +269,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref helpCallsSendHelp, "helpCallsSendHelp", true);
         Scribe_Values.Look(ref sightingsTakeCover, "sightingsTakeCover", true);
         Scribe_Values.Look(ref prisonerCalls, "prisonerCalls", false);
+        Scribe_Values.Look(ref watchForEveryone, "watchForEveryone", true);
         Scribe_Values.Look(ref strangeSignals, "strangeSignals", false);
         Scribe_Values.Look(ref rollCall, "rollCall", true);
         Scribe_Values.Look(ref forewarnings, "forewarnings", true);
@@ -352,6 +359,8 @@ public class RadioMod : SettingsBookMod
         Tick("radio.overhearRaiders", "PhobosRadio_SettingOverhearRaiders", () => Settings.overhearRaiders, x => Settings.overhearRaiders = x,
             defaults.overhearRaiders);
         Tick("radio.callForLoad", "PhobosRadio_SettingCallForLoad", () => Settings.callForLoad, x => Settings.callForLoad = x, defaults.callForLoad);
+        Tick("radio.watchForEveryone", "PhobosRadio_SettingWatchForEveryone", () => Settings.watchForEveryone, x => Settings.watchForEveryone = x,
+            defaults.watchForEveryone);
         Tick("radio.prisonerCalls", "PhobosRadio_SettingPrisonerCalls", () => Settings.prisonerCalls, x => Settings.prisonerCalls = x, defaults.prisonerCalls);
         Tick("radio.strangeSignals", "PhobosRadio_SettingStrangeSignals", () => Settings.strangeSignals, x => Settings.strangeSignals = x, defaults.strangeSignals);
     }
@@ -423,6 +432,9 @@ public class RadioMod : SettingsBookMod
             list.Check("PhobosRadio_SettingStrangeSignals".Translate(), ref s.strangeSignals, Defaults.strangeSignals, "PhobosRadio_SettingStrangeSignalsDesc".Translate());
         // Radio 0.76.0 (RN16, RN17): acting on what is heard, each on until turned off.
         list.Section("PhobosRadio_SectionActing".Translate());
+        // Radio 0.126.0 (RE7, RR1): radio and radar watch for everyone, ticked once at the lowest priority.
+        list.Check("PhobosRadio_SettingWatchForEveryone".Translate(), ref s.watchForEveryone, Defaults.watchForEveryone,
+            "PhobosRadio_SettingWatchForEveryoneDesc".Translate());
         list.Check("PhobosRadio_SettingHelpCallsSendHelp".Translate(), ref s.helpCallsSendHelp, Defaults.helpCallsSendHelp,
             "PhobosRadio_SettingHelpCallsSendHelpDesc".Translate());
         list.Check("PhobosRadio_SettingSightingsTakeCover".Translate(), ref s.sightingsTakeCover, Defaults.sightingsTakeCover,

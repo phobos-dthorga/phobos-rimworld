@@ -32,7 +32,9 @@ public class WorkGiver_RadarWatch : WorkGiver_Scanner
     public override ThingRequest PotentialWorkThingRequest => ThingRequest.ForGroup(ThingRequestGroup.Undefined);
 
     public override bool ShouldSkip(Pawn pawn, bool forced = false) =>
-        RadarWatchDefOf.PhobosRadio_RadarWatch == null || !MapComponent_PhobosRadar.For(pawn.Map).WantsWatch();
+        RadarWatchDefOf.PhobosRadio_RadarWatch == null || !MapComponent_PhobosRadar.For(pawn.Map).WantsWatch()
+        // Radio 0.126.0 (RR1): at night, a night owl with the work takes the watch over others (unless ordered).
+        || (!forced && def.workType is { } work && WatchRoster.LeaveToNightOwl(pawn, work));
 
     public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn) => MapComponent_PhobosRadar.For(pawn.Map).ConsoleThings;
 

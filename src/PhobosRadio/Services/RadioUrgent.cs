@@ -442,7 +442,7 @@ public static class RadioUrgent
     /// The standing order "pass sightings to everyone" (RN17): each colonist in touch who does not fight, outdoors, not drafted and free to be
     /// interrupted, goes to the nearest room indoors and stays a while (the take-cover job).
     /// </summary>
-    private static void TakeCover(Map map, RadioNet net, RadioRulesDef rules)
+    internal static void TakeCover(Map map, RadioNet net, RadioRulesDef rules)
     {
         int sent = 0;
         colonistsScratch.Clear();

@@ -30,6 +30,23 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.126.0] - 2026-12-01 - Draft
+
+Watch that runs itself, and the radar on the net
+
+### Added
+
+- **Everyone keeps radio and radar watch** (the owner's go of 1 Dec 2026; everyday radio RE7 and RR1), a new setting, on: both
+  watches are ticked once at the lowest priority for every colonist able to do them, those already in the colony too, and an untick
+  stays. At night a night owl with the work takes the watch. Not yet tested in game.
+- **The radar on the net** (RR1 to RR3): a held raid with nobody at a scope sounds the radar alarm, waking the on-call watcher; whoever
+  listens calls it on the net, and calls its landing, when non-fighters in touch take cover by the standing order. Those who heard
+  are ready (+3); those caught outdoors with no radio are rattled (-2). Not yet tested in game.
+
+### Save compatibility
+
+- Safe to add to a save. Who has had the watches ticked, and who heard a held raid's call, are kept in the save.
+
 ## [0.125.0] - 2026-12-01 - Draft
 
 Fixed relays first

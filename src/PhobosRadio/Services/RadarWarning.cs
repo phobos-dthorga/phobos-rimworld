@@ -282,6 +282,11 @@ public sealed class PhobosInboundRaid : IExposable
     /// <summary>Raiders air defence has shot out of it on its way in (Radio 0.85.0).</summary>
     public int shotDown;
     public WorldObject_PhobosRadarContact? marker;
+    /// <summary>Radio 0.126.0 (RR2): whether the raid has been put on the net, and its landing called.</summary>
+    public bool announced;
+    public bool landingCalled;
+    /// <summary>Radio 0.126.0 (RR3): the colonists who heard the radar's call on the net.</summary>
+    public List<Pawn>? warned;
 
     public string CountText => countLow == countHigh ? countLow.ToString() : "PhobosRadar_CountRange".Translate(countLow.Named("LOW"), countHigh.Named("HIGH")).Resolve();
 
@@ -308,6 +313,10 @@ public sealed class PhobosInboundRaid : IExposable
         Scribe_Values.Look(ref identified, "identified");
         Scribe_Values.Look(ref shotDown, "shotDown");
         Scribe_References.Look(ref marker, "marker");
+        Scribe_Values.Look(ref announced, "announced");
+        Scribe_Values.Look(ref landingCalled, "landingCalled");
+        Scribe_Collections.Look(ref warned, "warned", LookMode.Reference);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) warned?.RemoveAll(pawn => pawn == null);
     }
 }
 
@@ -395,7 +404,21 @@ public class GameComponent_PhobosRadarWarnings : GameComponent
                 inbound.RemoveAt(i);
                 continue;
             }
-            if (now >= raid.fireTick) continue;
+            // Radio 0.126.0 (RR1 to RR3): the radar alarm and the call on the net once a raid is held, and the second call as it lands.
+            if (!raid.announced)
+            {
+                raid.announced = true;
+                RadarOnTheNet.Held(raid);
+            }
+            if (now >= raid.fireTick)
+            {
+                if (!raid.landingCalled)
+                {
+                    raid.landingCalled = true;
+                    RadarOnTheNet.Landed(raid);
+                }
+                continue;
+            }
             if (!raid.identified)
             {
                 int? skill = MapComponent_PhobosRadar.For(raid.map).WatchSkill();

@@ -351,8 +351,10 @@ station's Log says so, and a neighbour tries once more about three hours later. 
   medicine, components, steel, chemfuel and the like). Whoever is listening logs it: one line a settlement in the station's **Log**
   tab, and a quiet message. Plan a caravan by it, or let the trader order call the right faction. Nobody listening, it goes by.
 - **Radio watch** is a new work, near the end of the work list. A colonist with it ticked sits at a station's desk and listens while
-  nobody else is, an hour at a time, and leaves when someone else is listening or a vehicle needs the console. **It is not ticked for
-  colonists already in your colony**: choose who keeps watch.
+  nobody else is, an hour at a time, and leaves when someone else is listening or a vehicle needs the console. **From 0.126.0 it is
+  ticked for everyone** who can do it, once, at the lowest priority (the setting **Everyone keeps radio and radar watch**, on), so
+  whoever has nothing better to do keeps the desk. Untick anyone in the Work tab and it stays unticked. **At night a night owl** with the
+  work takes the watch over others.
 - **The selective call** is a cheap upgrade for the base station or the terminal (5 steel, 1 component). With it, a call nobody hears
   rings and **wakes the colonist asleep with Radio watch highest in their work**, who wakes with the game's "disturbed sleep".
 - **Standing orders**: a button on each station opens a list of what whoever is listening may do without asking you. An order ticked
@@ -656,7 +658,13 @@ colony's heart.
   range in kilometres, and each contact is a diamond: **yellow unknown, blue friend, white neutral, red hostile**. **Over the colony** shows
   aircraft and falling pods over your map.
 - **Radar watch**: give a colonist the **Radar watch** work. They sit at the console only while something is still unknown, and identify
-  it sooner the better their intellectual skill. Without anyone, the radar still warns, just slower to say who.
+  it sooner the better their intellectual skill. Without anyone, the radar still warns, just slower to say who. From 0.126.0 it is
+  ticked for everyone once, like Radio watch, with night owls taking the night.
+- **The radar on the net** (from 0.126.0): when the radar holds a raid, **the radar alarm** wakes whoever sleeps with Radar watch
+  highest if nobody is at a scope, and whoever is listening (at a scope, a desk or on a hand-held) **calls it on the net**: who, how
+  many, which side, how long. When it lands, a second call: everyone in touch who does not fight takes cover, by the standing order
+  **Pass sightings to everyone**. Those who heard the first call feel **ready** (+3); those caught outdoors with no radio in touch feel
+  **caught unawares** (-2).
 - **Upgrades** (the Upgrades button on a station): a **lattice tower** or **tall tower** to see further, an **automatic plot
   extractor** that identifies as a skilled watch would, and a **radar data link** that shares the radar's picture with another of your
   colonies your base stations reach by radio, relays and repeaters included.
