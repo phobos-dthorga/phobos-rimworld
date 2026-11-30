@@ -302,6 +302,13 @@ hand-held's call a vehicle's dual-band radio takes goes home by the vehicle's HF
 new from the relays: HF goes straight to a home HF station and is never passed on by a repeater, a mast or a post, which are VHF and
 UHF.
 
+**A person as a relay is the last class on a map** ([life on the air, RN19](radio-life-on-the-air.md#relays-a-class-at-a-time), Radio
+0.120.0; the owner's thought of 1 Dec 2026 that relays be "first-class", then "second-class, third-class"). A colonist's call home is
+tried class by class: a station or its repeater, then a cross-band vehicle, and only when neither carries an urgent call, another
+colonist who hears it and reaches home by kit. It needs nothing new from the relays between tiles: the relaying colonist's own way home
+is one of the first two classes. Whether a class rank should also order chains between tiles is open
+([Decisions](radio-life-on-the-air.md#relays-a-class-at-a-time)).
+
 ### The rules
 
 1. **A relay is a hop, never a second system.** Every hop goes through the one link budget: on a map with its walls, between tiles

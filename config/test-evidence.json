@@ -491,6 +491,7 @@
     "895": [{"key": "radio.tvi", "expect": {"watts": ">= 100"}}],
     "913": {"parts": {"announced": ["radio.contest-announced"], "contacts made": [{"key": "radio.contest-contact", "expect": {"contacts": ">= 1"}}],
       "placed": [{"key": "radio.contest-result", "expect": {"placing": ">= 1"}}]}},
+    "914": {"parts": {"call for help passed on": [{"key": "radio.person-relay", "variant": "help"}], "sighting passed on": [{"key": "radio.person-relay", "variant": "sighting"}]}},
     "912": {"parts": {"announced": ["radio.expedition-announced"], "worked through the pile-up": ["radio.expedition-worked"]}},
     "897": {"parts": {"the chain is chosen": ["radio.beacon-chain"],
       "beacons heard with their steps": [{"key": "radio.beacon-steps", "expect": {"weakestWatts": "0.1..100"}}],

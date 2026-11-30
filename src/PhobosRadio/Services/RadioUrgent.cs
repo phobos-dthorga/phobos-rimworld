@@ -40,6 +40,13 @@ public static class RadioUrgent
         public HelpCall(HelpTrouble trouble) => Trouble = trouble;
         public HelpTrouble Trouble { get; }
         public bool Waiting { get; set; }
+        /// <summary>Radio 0.120.0 (RN19): the colonist passing the call on, when no kit carries the caller's own; null otherwise.</summary>
+        public Pawn? Relay { get; set; }
+        /// <summary>The relay's hop was faint and the call lost its detail on the way: who called comes through, not what about.</summary>
+        public bool Garbled { get; set; }
+        /// <summary>When the relay passes it on (a look later), and whether they have.</summary>
+        public int PassOnAt { get; set; }
+        public bool PassedOn { get; set; }
     }
 
     private static readonly Dictionary<Pawn, HelpCall> calling = new();
@@ -49,6 +56,10 @@ public static class RadioUrgent
     private static readonly Dictionary<int, HashSet<string>> reported = new();
     private static readonly Dictionary<string, List<Pawn>> groups = new();
     private static readonly List<Pawn> reporters = new();
+    /// <summary>Radio 0.120.0 (RN19): colonists with a hand-held no kit carries, who may report through a colonist who hears them.</summary>
+    private static readonly List<Pawn> outOfTouch = new();
+    /// <summary>Radio 0.120.0 (RN19): for a group seen only by someone out of touch with nobody to relay, when to look for a relay again.</summary>
+    private static readonly Dictionary<string, int> relayRetry = new();
     /// <summary>A copy of one map's free colonists for the loops that start jobs as they go (Radio 0.97.2): a job started there can change
     /// the game's own list mid-walk. Reused, so they allocate nothing.</summary>
     private static readonly List<Pawn> colonistsScratch = new();
@@ -60,6 +71,8 @@ public static class RadioUrgent
         reported.Clear();
         groups.Clear();
         reporters.Clear();
+        outOfTouch.Clear();
+        relayRetry.Clear();
     }
 
     /// <summary>The urgent look, from the game component at the rules' interval.</summary>
@@ -93,6 +106,7 @@ public static class RadioUrgent
                 {
                     calling.Remove(pawn);
                     RadioAir.End(pawn);
+                    if (call.Relay != null) RadioAir.End(call.Relay);
                     continue;
                 }
                 Advance(pawn, call, map, net, rules, now);
@@ -100,8 +114,17 @@ public static class RadioUrgent
             }
             if (trouble == HelpTrouble.None) continue;
             if (nextCall.TryGetValue(pawn, out var last) && now < last.At && trouble <= last.Trouble) continue;
-            if (!CanCall(pawn, net) || !Alone(pawn, map, rules.talkLoneCells)) continue;
-            StartCall(pawn, trouble, map, net, rules, now);
+            if (!AbleToCall(pawn) || !Alone(pawn, map, rules.talkLoneCells)) continue;
+            // Radio 0.120.0 (RN19): kit first (a station, then a cross-band vehicle); only when neither carries the call, a colonist who hears it.
+            MapWayHome way = MapRelays.ByKit(pawn, net) is var kit and not RelayClass.None ? new MapWayHome(kit)
+                : MapRelays.CouldAsk(pawn) ? MapRelays.PersonFor(pawn, net, rules) : default;
+            if (!way.Found)
+            {
+                // Nobody to relay: look again only after the rules' wait, unless the trouble worsens. With no hand-held, nothing was searched.
+                if (MapRelays.CouldAsk(pawn)) nextCall[pawn] = (now + rules.personRelayRetryTicks, trouble);
+                continue;
+            }
+            StartCall(pawn, trouble, map, net, rules, now, way);
         }
     }
 
@@ -116,8 +139,10 @@ public static class RadioUrgent
     }
 
     /// <summary>Awake, able to talk, with a hand-held in touch with the colony's stations (served, waiting for a channel, or through a vehicle).</summary>
-    private static bool CanCall(Pawn pawn, RadioNet net) =>
-        pawn.Awake() && pawn.health.capacities.CapableOf(PawnCapacityDefOf.Talking) && (net.IsBusy(pawn) || RadioAdvice.InTouch(pawn));
+    private static bool CanCall(Pawn pawn, RadioNet net) => AbleToCall(pawn) && MapRelays.ByKit(pawn, net) != RelayClass.None;
+
+    /// <summary>Awake and able to talk: whether a colonist can make a call at all, whatever carries it.</summary>
+    private static bool AbleToCall(Pawn pawn) => pawn.Awake() && pawn.health.capacities.CapableOf(PawnCapacityDefOf.Talking);
 
     /// <summary>No other colonist able to help within the rules' cells.</summary>
     private static bool Alone(Pawn pawn, Map map, int cells)
@@ -127,32 +152,74 @@ public static class RadioUrgent
         return true;
     }
 
-    private static void StartCall(Pawn pawn, HelpTrouble trouble, Map map, RadioNet net, RadioRulesDef rules, int now)
+    private static void StartCall(Pawn pawn, HelpTrouble trouble, Map map, RadioNet net, RadioRulesDef rules, int now, MapWayHome way)
     {
         var call = new HelpCall(trouble);
         calling[pawn] = call;
-        var stations = new List<Thing>(1);
-        if (net.ServedBy(pawn) is { } station) stations.Add(station);
-        bool faint = net.TryGetBest(pawn, out var link) && link?.Outcome == LinkOutcome.Marginal;
-        RadioAir.Begin(new Over(pawn, null, null, OverKind.Help, now, now + rules.urgentOverTicks, faint, stations));
+        if (way.Via is { } relay)
+        {
+            // Radio 0.120.0 (RN19): set to set to the relay, on no station's channel; the relay takes it down and passes it on a look later.
+            call.Relay = relay;
+            call.Garbled = way.Faint && Rand.Chance(rules.personRelayMishearChance);
+            call.PassOnAt = now + rules.personRelayDelayTicks;
+            RadioAir.Begin(new Over(pawn, relay, null, OverKind.Help, now, call.PassOnAt + rules.urgentOverTicks, way.Faint, System.Array.Empty<Thing>()));
+            MapRelays.Pause(relay, rules.personRelayPauseTicks);
+            RadioLog.Add(RadioLogKind.Urgent, "PhobosRadioRelay_HelpTakenDown".Translate(RadioOperators.Name(pawn).Named("CALLER"),
+                RadioOperators.Name(relay).Named("RELAY")).Resolve());
+            if (Seen.Wants("radio.person-relay", relay, "help"))
+                Seen.Note("radio.person-relay", relay, pawn.LabelShort + (call.Garbled ? ", garbled" : ""), "help",
+                    new[] { new KeyValuePair<string, double>("hopMarginDb", way.HopMarginDb) });
+            Advance(pawn, call, map, net, rules, now);
+            return;
+        }
+        BeginUrgent(pawn, OverKind.Help, net, rules, now);
         Advance(pawn, call, map, net, rules, now);
+    }
+
+    /// <summary>An urgent over from a colonist in touch by kit, carried by the station that serves them (if one does yet).</summary>
+    private static void BeginUrgent(Pawn speaker, OverKind kind, RadioNet net, RadioRulesDef rules, int now)
+    {
+        var stations = new List<Thing>(1);
+        if (net.ServedBy(speaker) is { } station) stations.Add(station);
+        bool faint = net.TryGetBest(speaker, out var link) && link?.Outcome == LinkOutcome.Marginal;
+        RadioAir.Begin(new Over(speaker, null, null, kind, now, now + rules.urgentOverTicks, faint, stations));
     }
 
     /// <summary>
     /// A call on the air: heard once the hand-held has a channel (the urgent kind takes one from chatter at the net's next pass); with every
-    /// channel held by kinds it cannot take from, it waits, and the Log says so; given up when its over ends unserved.
+    /// channel held by kinds it cannot take from, it waits, and the Log says so; given up when its over ends unserved. Since Radio 0.120.0 a
+    /// call a colonist relays goes through the relay's own hand-held, once they pass it on.
     /// </summary>
     private static void Advance(Pawn pawn, HelpCall call, Map map, RadioNet net, RadioRulesDef rules, int now)
     {
         string name = RadioOperators.Name(pawn);
-        if (!RadioAir.Urgent(pawn))
+        Pawn speaker = pawn;
+        if (call.Relay is { } relay)
+        {
+            if (!call.PassedOn)
+            {
+                if (now < call.PassOnAt) return;
+                if (relay.Destroyed || !relay.Spawned || relay.Map != map || !AbleToCall(relay) || MapRelays.ByKit(relay, net) == RelayClass.None)
+                {
+                    calling.Remove(pawn);
+                    RadioAir.End(pawn);
+                    nextCall[pawn] = (now + rules.personRelayRetryTicks, call.Trouble);
+                    RadioLog.Add(RadioLogKind.Urgent, "PhobosRadioRelay_Lost".Translate(name.Named("CALLER"), RadioOperators.Name(relay).Named("RELAY")).Resolve());
+                    return;
+                }
+                call.PassedOn = true;
+                BeginUrgent(relay, OverKind.Help, net, rules, now);
+            }
+            speaker = relay;
+        }
+        if (!RadioAir.Urgent(speaker))
         {
             calling.Remove(pawn);
             nextCall[pawn] = (now + rules.helpRetryTicks, call.Trouble);
             RadioLog.Add(RadioLogKind.Urgent, "PhobosRadioUrgent_NoChannelGaveUp".Translate(name.Named("CALLER")).Resolve());
             return;
         }
-        bool served = net.ServedBy(pawn) != null || (!net.IsBusy(pawn) && RadioAdvice.InTouch(pawn));
+        bool served = net.ServedBy(speaker) != null || (!net.IsBusy(speaker) && RadioAdvice.InTouch(speaker));
         if (!served)
         {
             if (call.Waiting) return;
@@ -163,15 +230,19 @@ public static class RadioUrgent
         }
         calling.Remove(pawn);
         nextCall[pawn] = (now + rules.helpRetryTicks, call.Trouble);
-        string what = TroubleText(call.Trouble);
-        Pawn? listener = RadioWatch.Hear(map, name, what, "help", notThis: pawn);
+        string what = call.Garbled ? "PhobosRadioRelay_TroubleGarbled".Translate().Resolve() : TroubleText(call.Trouble);
+        Pawn? listener = RadioWatch.Hear(map, name, what, "help", notThis: speaker);
         if (listener == null) return;
-        string heard = "PhobosRadioUrgent_HelpHeard".Translate(name.Named("CALLER"), what.Named("WHAT"), listener.LabelShort.Named("LISTENER")).Resolve();
+        string heard = call.Relay is { } passer
+            ? "PhobosRadioRelay_HelpHeard".Translate(name.Named("CALLER"), what.Named("WHAT"), RadioOperators.Name(passer).Named("RELAY"),
+                listener.LabelShort.Named("LISTENER")).Resolve()
+            : "PhobosRadioUrgent_HelpHeard".Translate(name.Named("CALLER"), what.Named("WHAT"), listener.LabelShort.Named("LISTENER")).Resolve();
         Messages.Message(heard, new LookTargets(pawn), MessageTypeDefOf.NegativeHealthEvent, historical: false);
         RadioLog.Add(RadioLogKind.Urgent, heard);
         string variant = call.Trouble.ToString().ToLowerInvariant();
         if (Seen.Wants("radio.help-call", pawn, variant)) Seen.Note("radio.help-call", pawn, "heard by " + listener.LabelShort, variant);
-        if (call.Trouble >= HelpTrouble.Bleeding && RadioMod.Settings.helpCallsSendHelp && RadioStandingOrders.SendsHelp(map)) SendHelp(pawn, map);
+        // A garbled call says who, not what: nobody is sent to an unknown trouble (the Log and the message point at the caller).
+        if (!call.Garbled && call.Trouble >= HelpTrouble.Bleeding && RadioMod.Settings.helpCallsSendHelp && RadioStandingOrders.SendsHelp(map)) SendHelp(pawn, map);
     }
 
     private static string TroubleText(HelpTrouble trouble) => trouble switch
@@ -251,6 +322,7 @@ public static class RadioUrgent
         }
         done.RemoveWhere(key => !groups.ContainsKey(key));
         bool looked = false;
+        relayRetry.RemoveAll(pair => !groups.ContainsKey(pair.Key));
         foreach (var group in groups)
         {
             if (done.Contains(group.Key)) continue;
@@ -259,10 +331,24 @@ public static class RadioUrgent
                 Reporters(map, net);
                 looked = true;
             }
-            if (reporters.Count == 0) return;
-            if (FirstToSee(group.Value, map, rules) is not { } reporter) continue;
+            if (reporters.Count == 0 && outOfTouch.Count == 0) return;
+            if (FirstToSee(group.Value, map, rules, reporters) is { } reporter)
+            {
+                done.Add(group.Key);
+                Report(reporter, group.Value, map, net, rules, now, default);
+                continue;
+            }
+            // Radio 0.120.0 (RN19): seen only by someone no kit carries: a colonist who hears them passes it on, looked for at the rules' wait.
+            if (outOfTouch.Count == 0 || (relayRetry.TryGetValue(group.Key, out int at) && now < at)) continue;
+            if (FirstToSee(group.Value, map, rules, outOfTouch) is not { } seer) continue;
+            MapWayHome way = MapRelays.PersonFor(seer, net, rules);
+            if (!way.Found)
+            {
+                relayRetry[group.Key] = now + rules.personRelayRetryTicks;
+                continue;
+            }
             done.Add(group.Key);
-            Report(reporter, group.Value, map, net, rules, now);
+            Report(seer, group.Value, map, net, rules, now, way);
         }
     }
 
@@ -278,23 +364,27 @@ public static class RadioUrgent
     private static void Reporters(Map map, RadioNet net)
     {
         reporters.Clear();
+        outOfTouch.Clear();
         foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
         {
             if (pawn.Downed || !pawn.Awake() || pawn.InMentalState || !pawn.health.capacities.CapableOf(PawnCapacityDefOf.Talking)
                 || !pawn.health.capacities.CapableOf(PawnCapacityDefOf.Sight)) continue;
-            if (net.IsBusy(pawn) || RadioAdvice.InTouch(pawn)) reporters.Add(pawn);
+            if (MapRelays.ByKit(pawn, net) != RelayClass.None) reporters.Add(pawn);
+            // Radio 0.120.0 (RN19): a hand-held no kit carries, which a colonist in touch may still hear.
+            else if (MapRelays.CouldAsk(pawn)) outOfTouch.Add(pawn);
         }
     }
 
-    /// <summary>The first colonist who has a member of the group in sight within the rules' cells: a distance first, a line of sight only then.</summary>
-    private static Pawn? FirstToSee(List<Pawn> members, Map map, RadioRulesDef rules)
+    /// <summary>The first of these colonists who has a member of the group in sight within the rules' cells: a distance first, a line of sight
+    /// only then.</summary>
+    private static Pawn? FirstToSee(List<Pawn> members, Map map, RadioRulesDef rules, List<Pawn> seers)
     {
         int range = rules.sightCells * rules.sightCells;
         int looked = 0;
         foreach (Pawn member in members)
         {
             if (++looked > rules.sightMembersLooked) break;
-            foreach (Pawn reporter in reporters)
+            foreach (Pawn reporter in seers)
             {
                 if ((reporter.Position - member.Position).LengthHorizontalSquared > range) continue;
                 if (GenSight.LineOfSight(reporter.Position, member.Position, map, skipFirstCell: true)) return reporter;
@@ -303,7 +393,7 @@ public static class RadioUrgent
         return null;
     }
 
-    private static void Report(Pawn reporter, List<Pawn> members, Map map, RadioNet net, RadioRulesDef rules, int now)
+    private static void Report(Pawn reporter, List<Pawn> members, Map map, RadioNet net, RadioRulesDef rules, int now, MapWayHome way)
     {
         Pawn first = members[0];
         int count = members.Count;
@@ -321,11 +411,25 @@ public static class RadioUrgent
         }
         IntVec3 middle = map.Center;
         string side = RadarWarning.CompassOf((float)SightingRule.Bearing(x / count - middle.x, z / count - middle.z));
-        var stations = new List<Thing>(1);
-        if (net.ServedBy(reporter) is { } station) stations.Add(station);
-        bool faint = net.TryGetBest(reporter, out var link) && link?.Outcome == LinkOutcome.Marginal;
-        RadioAir.Begin(new Over(reporter, null, null, OverKind.Sighting, now, now + rules.urgentOverTicks, faint, stations));
-        string text = "PhobosRadioUrgent_Sighting".Translate(RadioOperators.Name(reporter).Named("REPORTER"), what.Named("WHAT"), side.Named("SIDE")).Resolve();
+        string text;
+        if (way.Via is { } relay)
+        {
+            // Radio 0.120.0 (RN19): set to set to the relay, who passes it on at once over their own kit. A faint hop may lose which side.
+            bool garbled = way.Faint && Rand.Chance(rules.personRelayMishearChance);
+            RadioAir.Begin(new Over(reporter, relay, null, OverKind.Sighting, now, now + rules.urgentOverTicks, way.Faint, System.Array.Empty<Thing>()));
+            BeginUrgent(relay, OverKind.Sighting, net, rules, now);
+            MapRelays.Pause(relay, rules.personRelayPauseTicks);
+            text = (garbled ? "PhobosRadioRelay_SightingGarbled" : "PhobosRadioRelay_Sighting").Translate(RadioOperators.Name(relay).Named("RELAY"),
+                RadioOperators.Name(reporter).Named("REPORTER"), what.Named("WHAT"), side.Named("SIDE")).Resolve();
+            if (Seen.Wants("radio.person-relay", relay, "sighting"))
+                Seen.Note("radio.person-relay", relay, reporter.LabelShort + (garbled ? ", garbled" : ""), "sighting",
+                    new[] { new KeyValuePair<string, double>("hopMarginDb", way.HopMarginDb) });
+        }
+        else
+        {
+            BeginUrgent(reporter, OverKind.Sighting, net, rules, now);
+            text = "PhobosRadioUrgent_Sighting".Translate(RadioOperators.Name(reporter).Named("REPORTER"), what.Named("WHAT"), side.Named("SIDE")).Resolve();
+        }
         Messages.Message(text, new LookTargets(reporter, first), MessageTypeDefOf.ThreatSmall, historical: false);
         RadioLog.Add(RadioLogKind.Urgent, text);
         string variant = animals ? "animals" : first.Faction != null ? "raiders" : "others";
@@ -388,11 +492,14 @@ public static class RadioUrgent
     public static string? CallNow(Pawn pawn)
     {
         if (!pawn.Spawned || RadioNet.For(pawn.Map) is not { } net) return "not on a map";
-        if (!CanCall(pawn, net)) return "no hand-held in touch, asleep or unable to talk";
+        if (!AbleToCall(pawn)) return "asleep or unable to talk";
+        // Radio 0.120.0: as a real call goes, kit first and then a colonist who hears them (RN19).
+        MapWayHome way = MapRelays.ForUrgent(pawn, net, RadioRulesDef.Current);
+        if (!way.Found) return "no hand-held in touch, and nobody in touch hears theirs";
         calling.Remove(pawn);
         nextCall.Remove(pawn);
         HelpTrouble trouble = TroubleOf(pawn, RadioRulesDef.Current, Find.TickManager.TicksGame);
-        StartCall(pawn, trouble == HelpTrouble.None ? HelpTrouble.Attacked : trouble, pawn.Map, net, RadioRulesDef.Current, Find.TickManager.TicksGame);
+        StartCall(pawn, trouble == HelpTrouble.None ? HelpTrouble.Attacked : trouble, pawn.Map, net, RadioRulesDef.Current, Find.TickManager.TicksGame, way);
         return null;
     }
 

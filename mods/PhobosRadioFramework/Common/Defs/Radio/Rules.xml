@@ -182,6 +182,15 @@
     <liftLooseStacks>4</liftLooseStacks>
     <liftNearCells>8</liftNearCells>
     <liftFarCells>60</liftFarCells>
+    <!-- A person as a relay (Radio 0.120.0; life on the air, RN19). Agent defaults, authored: the three nearest colonists within 80 cells are
+         tried; a relayed call for help is heard one urgent look later; nobody to relay, look again after three looks; the relay stops for
+         three seconds; over a faint hop, half the calls lose their detail. -->
+    <personRelayCells>80</personRelayCells>
+    <personRelayLooked>3</personRelayLooked>
+    <personRelayDelayTicks>250</personRelayDelayTicks>
+    <personRelayRetryTicks>750</personRelayRetryTicks>
+    <personRelayPauseTicks>180</personRelayPauseTicks>
+    <personRelayMishearChance>0.5</personRelayMishearChance>
 
     <!-- The vanilla heater turns 175 W into 21 heat per second (Core, Buildings_Temperature.xml). -->
     <heatPerWattSecond>0.12</heatPerWattSecond>

@@ -30,6 +30,27 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.120.0] - 2026-12-01 - Draft
+
+A person as a relay
+
+### Added
+
+- **A colonist can pass on a call their friend's radio cannot get home** (the owner's pick of 1 Dec 2026, life on the air RN19). When
+  a colonist in trouble or seeing a threat has a hand-held nothing carries home (no station, no cross-band vehicle), the nearest
+  colonist in touch who hears them takes the call down and passes it on: a call for help a little later, a sighting at once. Over a
+  faint link the detail may be lost; a garbled call for help sends nobody by itself. Only urgent calls, one relay at most. Not yet
+  tested in game.
+
+### Changed
+
+- **What carries a colonist's call home is now decided in one place, class by class**: a station or its repeater, then a cross-band
+  vehicle, then (urgent calls only) another colonist. Calls that worked before work the same way.
+
+### Save compatibility
+
+- Safe to add to a save; nothing new is saved.
+
 ## [0.119.0] - 2026-12-01 - Draft
 
 Radio contests

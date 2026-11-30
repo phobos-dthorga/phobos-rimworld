@@ -619,6 +619,19 @@ public class RadioRulesDef : Def
     public int liftNearCells = 8;
     public int liftFarCells = 60;
 
+    // A person as a relay (Radio 0.120.0; docs/development/radio-life-on-the-air.md, RN19). Every figure authored, for the owner to revise.
+    /// <summary>How far from a caller, in cells, colonists are looked at as a relay, and how many of the nearest have their link worked out.</summary>
+    public int personRelayCells = 80;
+    public int personRelayLooked = 3;
+    /// <summary>How long the relay takes to pass a call for help on, in ticks: a call relayed is heard this much later.</summary>
+    public int personRelayDelayTicks = 250;
+    /// <summary>Ticks before a colonist out of touch with nobody to relay for them looks for one again, unless their trouble worsens.</summary>
+    public int personRelayRetryTicks = 750;
+    /// <summary>How long the relay stops what they are doing to take the call down, in ticks (three seconds).</summary>
+    public int personRelayPauseTicks = 180;
+    /// <summary>The chance a call relayed over a faint hop loses its detail on the way.</summary>
+    public float personRelayMishearChance = 0.5f;
+
     /// <summary>
     /// Heat pushed into the room per watt of waste per second. The vanilla heater turns 175 W into
     /// 21 heat per second, so 0.12 (read from Core's Buildings_Temperature.xml, 19 Oct 2026).

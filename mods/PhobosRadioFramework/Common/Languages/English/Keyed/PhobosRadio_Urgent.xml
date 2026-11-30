@@ -33,6 +33,14 @@
   <PhobosRadioUrgent_Sighting>{REPORTER} on the radio: {WHAT}, on the {SIDE} side.</PhobosRadioUrgent_Sighting>
   <PhobosRadioUrgent_TookCover>On the sighting, {COUNT} who do not fight went indoors to take cover.</PhobosRadioUrgent_TookCover>
 
+  <!-- A person as a relay (Radio 0.120.0, RN19). Agent-authored, for the owner's review. -->
+  <PhobosRadioRelay_HelpTakenDown>{CALLER} can't reach home on their own radio, but {RELAY} hears them and is taking the call down to pass it on.</PhobosRadioRelay_HelpTakenDown>
+  <PhobosRadioRelay_HelpHeard>Call for help, passed on by {RELAY}: {CALLER} is in trouble, {WHAT}, and {LISTENER} heard.</PhobosRadioRelay_HelpHeard>
+  <PhobosRadioRelay_TroubleGarbled>the rest lost in the static</PhobosRadioRelay_TroubleGarbled>
+  <PhobosRadioRelay_Lost>{RELAY} could no longer pass on {CALLER}'s call for help. {CALLER} will try again if they are still in trouble.</PhobosRadioRelay_Lost>
+  <PhobosRadioRelay_Sighting>{RELAY} on the radio, passing on {REPORTER}'s sighting: {WHAT}, on the {SIDE} side.</PhobosRadioRelay_Sighting>
+  <PhobosRadioRelay_SightingGarbled>{RELAY} on the radio, passing on {REPORTER}'s sighting: {WHAT}. Which side was lost in the static.</PhobosRadioRelay_SightingGarbled>
+
   <!-- The air -->
   <PhobosRadioUrgent_OnAir>{FIRST}, urgent</PhobosRadioUrgent_OnAir>
   <PhobosRadioTalk_NameWithCall>{NAME} ({CALLSIGN})</PhobosRadioTalk_NameWithCall>

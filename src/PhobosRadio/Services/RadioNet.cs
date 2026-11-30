@@ -391,6 +391,20 @@ public sealed class RadioNet : MapComponent
         return noise.LocalNoiseDbm(cell, RadioMod.Settings.metresPerCell);
     }
 
+    /// <summary>
+    /// The link between two colonists' own hand-helds, set to set with no station between (Radio 0.120.0, RN19: a person as a relay), against the
+    /// noise every other link on the map was worked out against; null when either has no hand-held or they share no band. Worked out each
+    /// time it is asked, never kept: only a relay search for an urgent call asks, for at most the rules' few colonists.
+    /// </summary>
+    public LinkEvaluation? HandheldLink(Pawn from, Pawn to)
+    {
+        EnsureFresh();
+        if (PawnHandhelds.First(from) is not { } a || PawnHandhelds.First(to) is not { } b) return null;
+        var metresPerCell = RadioMod.Settings.metresPerCell;
+        return LinkBudgetService.Evaluate(map, RadioEndpoint.BuiltIn(a.parent, from.Position, a), RadioEndpoint.BuiltIn(b.parent, to.Position, b), noise,
+            RadioRulesDef.Current, metresPerCell);
+    }
+
     private void EnsureFresh()
     {
         if (dirty) Recompute();

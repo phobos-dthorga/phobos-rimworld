@@ -8,7 +8,9 @@ operator decides" (RN4 with RN4b, RN5), is built in Radio Framework 0.73.0
 ([designed and built](#slice-3-acting-on-what-is-heard-radio-framework-0760-28-nov-2026)), not yet tested in game (rows 817 to 820). Slice
 4, "the world answers", is [designed](#slice-4-the-world-answers-radio-framework-0770-and-0800-29-nov-2026): RN32, each settlement's own
 kit, is built in Radio Framework 0.77.0 (row 821); RN24, RN11, RN12, RN13 and RN14 in 0.80.0 (rows 822 to 826), with the first forms of
-[word of mouth](#group-g-word-of-mouth-where-there-is-no-radio) (RN44, RN45; the owner's direction, row 832); the rest of word of mouth (RN45's held warning, RN46 to RN49) in Radio Framework 0.81.0 ([designed and built](#word-of-mouth-the-rest-of-group-g-radio-framework-0810-29-nov-2026), rows 835 to 839). Slice 5, "the network", is [designed](#slice-5-the-network-radio-framework-0820-and-0830-dthorga-framework-03870-29-nov-2026): RN3, RN28, RN29 and RN30 (with the least of EW17) are built in Radio Framework 0.82.0 (rows 840 to 842), RN18 and RN27 in Radio Framework 0.83.0 with D'thorga Framework 0.387.0 (rows 843 and 844). None tested in game. Every other
+[word of mouth](#group-g-word-of-mouth-where-there-is-no-radio) (RN44, RN45; the owner's direction, row 832); the rest of word of mouth (RN45's held warning, RN46 to RN49) in Radio Framework 0.81.0 ([designed and built](#word-of-mouth-the-rest-of-group-g-radio-framework-0810-29-nov-2026), rows 835 to 839). Slice 5, "the network", is [designed](#slice-5-the-network-radio-framework-0820-and-0830-dthorga-framework-03870-29-nov-2026): RN3, RN28, RN29 and RN30 (with the least of EW17) are built in Radio Framework 0.82.0 (rows 840 to 842), RN18 and RN27 in Radio Framework 0.83.0 with D'thorga Framework 0.387.0 (rows 843 and 844). [Slice 6](#slice-6-the-owners-five-1-dec-2026),
+the owner's five of 1 Dec 2026: RN19, a person as a relay, is built in Radio Framework 0.120.0 (row 914); RN25, RN26, RN31 and RN43 are
+designed. None tested in game. Every other
 row is a proposal with the agent's lean. The owner chose by card which groups go deepest and first, and answered the record's four
 questions the same day (below).
 
@@ -831,6 +833,111 @@ It **lets** the operator know where everyone is, hear raiders and the weather co
 lost caravan going unnoticed and a miner carrying one load 200 cells; it **changes** the operator's day into a routine with a shape, and a
 convoy's radio into a reason to drive with one; **who notices**: allies (check-ins, a missed one), the caravans (mood), the raiders and the
 storyteller's incidents (held), other factions' travellers (heard), the loop's timing, the Log.
+
+## Slice 6, the owner's five (1 Dec 2026)
+
+The owner, 1 Dec 2026: "Let's get started on the following built, step-wise if necessary: RN19, RN25, RN26, RN31, RN43", with
+authority to go as far as possible overnight and questions to D'thorga Companion's Decisions page [O]. One release each, in that order.
+Every figure below is the agent's, authored [A], unless marked [O]. None is tested in game.
+
+### Relays, a class at a time
+
+The owner, the same night, while RN19 was being built: "We should probably start thinking about making relays a first-class
+function/class, etc. and then as you go down from there, second-class, third-class" [O]. **The agent's reading**, for the owner to
+correct: relays between world tiles are already one thing (`RelayNode`, every source behind `IRelaySource`, one chain rule, one channel
+ledger: [relays](radio-advice-and-relays.md#relays)); what was not one thing is the map's end of a call. RN19 makes it one: `MapRelays`
+decides a colonist's way home **class by class**, kit before people:
+
+| Class | What carries the call | Since |
+| --- | --- | --- |
+| 1, Station | A station of the colony's, directly or through its repeater (served, or waiting for a channel) | Radio 0.1 |
+| 2, Vehicle | A vehicle's cross-band radio on the map, on to a station between tiles | Radio 0.25.0 |
+| 3, Person | Another colonist who hears the caller set to set and reaches home by class 1 or 2 (RN19): urgent traffic only, one at most | Radio 0.120.0 |
+
+The agent leans against a deep tree of C# classes (a base relay class with a subclass per kind): the kinds come from tie-in assemblies
+and differ in data (height, channels, who owns them), not in behaviour, so one record and a class rank serve better than inheritance.
+How far to take the rank between tiles (should a chain through a fixed mast beat a stronger one through a halted convoy?) is a question on
+the Decisions page (`relay-classes-between-tiles`).
+
+### RN19, a person as a relay (Radio Framework 0.120.0)
+
+- **When**: a colonist calls for help (RN16) or sees a threat (RN17) and **no kit carries their hand-held**: no station hears it and no
+  cross-band vehicle takes it. Then the nearest colonists who reach home by kit themselves are tried, up to three within 80 cells, and
+  the first whose own hand-held hears the caller's, set to set through the one link budget (walls, distance, noise), takes the call down.
+- **Slower**: a relayed call for help is heard one urgent look later (250 ticks); a sighting is passed on at once [A], since it is
+  news of something still arriving.
+- **Mistakes**: over a faint hop, half the calls lose their detail [A]. A garbled call for help says who called, not what about, and
+  **nobody is sent by the standing order** (the message still points at the caller, for the player); a garbled sighting loses which side.
+- **One relay at most**, never a person through a person; **only urgent traffic**, never chatter, as the row says.
+- **Who notices**: the relay stops what they are doing for three seconds to take it down (only if nothing ordered or urgent is put
+  aside), keys up on their own channel, and the over counts towards their hours on the air; the Log says who passed what on.
+- **Lets** a well-placed colonist hold a spread-out party together; **stops** an urgent call dying at a hill; **changes** where a work
+  party stands (in earshot of someone in touch). **Risk**: none; no setting (the owner's answer of 28 Nov: kit is the remedy, and this
+  is the last resort before it).
+- **Cost**: by kit, two reads of what the net holds. A person is looked for only for an urgent call no kit carries: one walk over the
+  map's free colonists (flags and positions), then at most three link sums; nobody to relay, the caller looks again only after 750
+  ticks unless their trouble worsens, and a group seen only out of touch is retried on the same wait. Nothing is saved.
+- **As built**: `Services/MapRelays.cs` (the classes, the person search, the pause), `RadioNet.HandheldLink` (set to set, against the
+  map's noise snapshot), `RadioUrgent` (calls and sightings through it). Seen in play: `radio.person-relay`, cases help and sighting, with
+  the hop's margin. Test row 914.
+
+### RN25, the regional net (designed)
+
+- **When**: once a game hour, a chance roll (on average every 8 days [A]) for each home map with a working station, while **neighbours'
+  calls** are on (the setting this rides on). Of the settlements in reach (`RadioDiplomacy.InReach`, one a faction, kept an hour), a pair
+  of two factions that talk, are not hostile to each other, and **do not hear each other**: their own kits' world link, worked out once
+  for each pair, has no contact.
+- **What**: one of them asks our station to pass traffic on to the other (a call for help to an ally, a trade request, news: flavour
+  text [A]). Heard only if someone listens (RN4); missed, it is logged and not tried again.
+- **Then**: a letter as for a neighbour's call (yes or no), or by the standing order **answer neighbours** at once: the colonist best at
+  Social goes to a desk or a hand-held for half an hour, holding a channel. Done in full: **+2 goodwill with each** faction [A], and the
+  two factions' own goodwill rises by 1 [A], since the hub brings them closer.
+- **Lets** a well-placed station become a hub; **stops** nothing; **changes** where a station is worth building (between two
+  neighbours who cannot hear each other). **Who notices**: both factions, and each other. Hostile listeners hearing a busy hub (EW15)
+  are not built. **Risk**: none.
+- **Cost**: one roll a game hour; on a hit, the reach list (already kept an hour) and one world link sum for each pair, at most 28
+  pairs for eight factions [A], and a look over the colonists for the best at Social.
+
+### RN26, the trade net (designed)
+
+- **When**: once a game day at 18:00 [A] on each home map with a working station, if someone listens (missed, the Log says so).
+- **What**: each settlement in reach calls out what it **has plenty of** (its trade stock's three costliest stacks, silver left out)
+  and what it is **short of** (goods from a list in the rules Def that its trader deals in and holds none of: medicine, components,
+  steel, chemfuel and the like [A]). The Log keeps one line a settlement; one quiet message says the net was heard.
+- **And**: the standing order **ask an allied trader in** prefers a faction heard on that day's net.
+- **Lets** the player plan a caravan; **stops** blind trips; **changes** what radio reach is worth: market knowledge. **Who notices**:
+  the factions (a trader comes), the Log. **Risk**: none.
+- **Cost**: once a game day a home map: the reach list (kept an hour); for each settlement in reach, its stock (the game makes it when
+  first asked, as a visit would, and keeps it its usual 30 days) and one walk over it; the rules' goods list against its trader kind.
+
+### RN31, guests and prisoners (designed)
+
+- **Guests** (the game's guests of the colony, Hospitality's among them): once a game day at 19:00 [A], a guest whose faction talks and
+  is in reach of a station with a free desk goes to that desk and **calls home** for a few minutes. Done: **+1 goodwill** [A] and a mood
+  memory for the guest. **Risk**: none.
+- **Prisoners**: a prisoner whose faction is hostile and keeps radio, who **gets hold of a hand-held** (still wearing one from capture, or
+  one left loose in their cell), can call their people **only the way physics allows**: their set must reach a home station of ours
+  that has a **repeater**, and that repeater's chain must reach a settlement of their faction. Then their people come for them: a raid
+  of that faction, sooner than the storyteller would send one (after the travel time from that settlement, at least six hours [A]). If
+  someone was listening when the prisoner called, a letter warns the player; if not, the raid simply comes. A prisoner calls once.
+- **Lets** guests' factions grow closer; **stops** a careless armoury; **changes** where radios are kept, and what a repeater costs in
+  security. **Who notices**: the guest's or prisoner's faction, the colony's listener, the storyteller (a raid).
+- **Risk**: prisoners' calls **high** (a raid, unseen unless someone listens): a setting **Prisoners can call their people**, **off** by
+  default (the shared rule). Guests' calls: on, with no setting.
+- **Cost**: guests once a game day a map (a walk over the map's guests and the reach list, kept an hour). Prisoners once a game hour a
+  map, only with the setting on: a walk over the prisoners; for one holding a set, one link sum to each station and one relay chain
+  search, once per prisoner.
+
+### RN43, the signal that should not be there (designed)
+
+- **When**: Anomaly active and its content on. Once a night at 02:00 [A] on each home map where someone is listening at a desk or on
+  a hand-held (nobody is woken for it), a chance of 3% [A] for each step of the monolith's level, plus one (3% with no monolith yet).
+- **What**: one of three, from Defs in XML [A]: **a numbers station** (a flat voice reading groups of five figures on a channel nobody
+  uses); **a voice on a dead band** (a band the night has closed); **a call from one who died**: a colonist with a callsign who is now a
+  silent key (RN14) calls the listener by name. The listener gets a mood memory (worse for the dead); the Log keeps it.
+- **Lets** the radio carry Anomaly's dread; **stops** nothing; **changes** who sits the night watch. **Who notices**: the listener and
+  the Log. **Risk**: low (mood only), but the owner's record set it **off** by default: the setting **Strange signals at night**.
+- **Cost**: one roll a night a home map, reading the listening look already kept; on a hit, a walk over the silent keys.
 
 ## Questions for the owner
 

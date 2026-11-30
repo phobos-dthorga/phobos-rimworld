@@ -365,6 +365,11 @@ take cover on a sighting**, both on, and the matching standing orders on a stati
 - **A sighting**: a colonist with a hand-held who sees raiders or manhunting animals arrive, within about 40 cells, calls it in: how
   many, who, and which side of the map. Everyone in touch who **does not fight** (cannot do violence, or carries no weapon) and is
   outdoors goes into the nearest room indoors for about an hour, or until the threat is gone. The game's own raid letter still comes.
+- **Someone passes it on** (from 0.120.0): a colonist whose own hand-held can't reach home (no station hears it, no cross-band
+  vehicle takes it) is still heard if a colonist in touch is near enough to hear them radio to radio. That colonist stops a moment, takes
+  the call down and passes it on: a call for help one moment later, a sighting at once. Over a faint link it may come through garbled:
+  who called, but not what about (nobody is sent by themselves then; the message points at them) or not which side. Only urgent calls
+  are passed on this way, and only by one person. A repeater or a vehicle with cross-band does it better.
 - **Urgent calls go first**: on a station whose channels are all taken, a call for help or a sighting takes one from colonists
   chatting. If every channel holds something it cannot cut off (orders to vehicles, the guard net), it waits, and the Log says so.
 - **A callsign of their own**: at about 12 hours on the air (chats, calls, company at night) a colonist goes by a callsign, shown
