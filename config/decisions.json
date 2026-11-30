@@ -47,6 +47,177 @@
    "why": "The wall is there to show the cards; upside-down cards read as a fault.",
    "from": "mods/PhobosRadioFramework/CHANGELOG.md",
    "asked": "2026-11-30"
+  },
+  {
+   "id": "machine-noise-fields-fall-through",
+   "question": "Machine radio noise: does a machine take its whole noise profile from the first layer that knows it, or does each field (kind of noise, noise per watt, when it is noisy) fall through the layers on its own?",
+   "context": "The owner's four layers (named, by function, by group, strays by power draw), 30 Nov 2026. Row MN2.",
+   "options": [
+    {
+     "id": "field-by-field",
+     "label": "Field by field",
+     "detail": "A named machine can give only its kind of noise and still take its per-watt figure from its function; like a style sheet's cascade."
+    },
+    {
+     "id": "whole-profile",
+     "label": "Whole profile from the first layer",
+     "detail": "Simpler to explain: the first layer that knows the machine decides everything about it."
+    }
+   ],
+   "lean": "field-by-field",
+   "why": "Most tags will only know part of a machine; falling through field by field means nobody has to write every figure for every machine.",
+   "from": "docs/development/radio-machine-noise.md",
+   "asked": "2026-11-30"
+  },
+  {
+   "id": "machine-noise-strays",
+   "question": "Machine radio noise: how are strays (machines no named, function or group rule knows) counted?",
+   "context": "The owner, 30 Nov 2026: the last layer is 'to catch strays that we hadn't accounted for'. Watts alone guess badly (a resistive heater is quiet, an LED driver loud).",
+   "options": [
+    {
+     "id": "low-capped-per-watt",
+     "label": "A low, capped figure, scaled by watts",
+     "detail": "Counted as steady hash at a deliberately low per-watt figure, never louder than a classified machine; listed in the noise report (MN1) so they can be classified."
+    },
+    {
+     "id": "full-per-watt",
+     "label": "Full figure by watts",
+     "detail": "Every stray as loud as its power draw says; more noise from unknown mods, more wrong guesses."
+    },
+    {
+     "id": "silent-but-reported",
+     "label": "Silent, but reported",
+     "detail": "Strays make no noise; the report lists them for us to classify by hand."
+    }
+   ],
+   "lean": "low-capped-per-watt",
+   "why": "It keeps the owner's intent (strays are caught) while a wrong guess stays small.",
+   "from": "docs/development/radio-machine-noise.md",
+   "asked": "2026-11-30"
+  },
+  {
+   "id": "machine-noise-depth-default",
+   "question": "Machine radio noise: the setting 'How far the game guesses machine noise' (MN8). What should its default be?",
+   "context": "Turning the layers on makes existing colonies noisier after the update. Risk graded low (weaker links, shown before they bite).",
+   "options": [
+    {
+     "id": "everything",
+     "label": "Everything, strays included",
+     "detail": "Every powered machine counts; the fullest picture."
+    },
+    {
+     "id": "up-to-group",
+     "label": "Up to group",
+     "detail": "Strays stay silent by default."
+    },
+    {
+     "id": "up-to-function",
+     "label": "Up to function",
+     "detail": "Only machines a function rule recognises, plus named ones."
+    },
+    {
+     "id": "named-only",
+     "label": "Named only",
+     "detail": "As today, plus any new named tags."
+    }
+   ],
+   "lean": "everything",
+   "why": "The owner wants strays caught, and the stray figure is deliberately low; a player who wants less picks a shallower depth.",
+   "from": "docs/development/radio-machine-noise.md",
+   "asked": "2026-11-30"
+  },
+  {
+   "id": "machine-noise-player-override",
+   "question": "Machine radio noise: should players get a 'layer 0' in the mod settings to mark any machine type noisy, quiet or 'let the game guess'?",
+   "context": "With about 360 mods, some guesses will be wrong. Row MN3.",
+   "options": [
+    {
+     "id": "yes-in-settings",
+     "label": "Yes, in the mod settings",
+     "detail": "A list of every noisy machine type found, each with noisy / quiet / guess; fixes a wrong guess without XML."
+    },
+    {
+     "id": "no",
+     "label": "No",
+     "detail": "Corrections come only through our XML and tie-ins."
+    }
+   ],
+   "lean": "yes-in-settings",
+   "why": "A wrong guess is then the player's to fix in a minute, not a bug report.",
+   "from": "docs/development/radio-machine-noise.md",
+   "asked": "2026-11-30"
+  },
+  {
+   "id": "machine-noise-band-slope",
+   "question": "Machine radio noise: should a machine's noise depend on the band, falling with frequency so HF suffers far more than UHF (MN5)?",
+   "context": "Today local noise is the same on every band. ITU-R P.372 (section 6.1) gives man-made noise curves; its coefficients are not yet read for this record.",
+   "options": [
+    {
+     "id": "slope-per-kind",
+     "label": "A slope per kind of noise, from P.372",
+     "detail": "Steady hash, clicks and whistles each fall at their own rate; read into radio-reference-checks.md first."
+    },
+    {
+     "id": "one-slope",
+     "label": "One slope for all",
+     "detail": "P.372's business-area curve for every machine."
+    },
+    {
+     "id": "no-slope",
+     "label": "No slope",
+     "detail": "Noise stays the same on every band."
+    }
+   ],
+   "lean": "slope-per-kind",
+   "why": "It makes 'use UHF beside the workshop, HF out at the antenna farm' a real choice, with a published source behind it.",
+   "from": "docs/development/radio-machine-noise.md",
+   "asked": "2026-11-30"
+  },
+  {
+   "id": "machine-noise-on-the-grid",
+   "question": "Machine radio noise: should noise also travel along the power grid, so a station on the same power net hears a noisy machine wherever it is (MN9)?",
+   "context": "Real mains wiring carries noise and radiates it. Cost: one sum per power net and one lookup per station.",
+   "options": [
+    {
+     "id": "yes-second-slice",
+     "label": "Yes, with the grid slice",
+     "detail": "With chokes and line filters (MN10) to fight it, and 'give the shack its own grid' as advice."
+    },
+    {
+     "id": "later",
+     "label": "Later, in a record of its own"
+    },
+    {
+     "id": "no",
+     "label": "No",
+     "detail": "Noise travels through the air only."
+    }
+   ],
+   "lean": "yes-second-slice",
+   "why": "It is cheap, realistic, and gives the chokes and filters the design already lists something to do.",
+   "from": "docs/development/radio-machine-noise.md",
+   "asked": "2026-11-30"
+  },
+  {
+   "id": "machine-noise-worn-machines-arc",
+   "question": "Machine radio noise: should worn machines (low hit points) and broken-down ones be louder, as arcing (MN11)?",
+   "context": "One read of hit points and of CompBreakdownable per machine per snapshot.",
+   "options": [
+    {
+     "id": "yes",
+     "label": "Yes",
+     "detail": "Repairs then matter for the radio too; the waterfall shows a failing machine."
+    },
+    {
+     "id": "no",
+     "label": "No",
+     "detail": "Noise depends only on what the machine is and its power."
+    }
+   ],
+   "lean": "yes",
+   "why": "It is cheap and links two things the player already looks after.",
+   "from": "docs/development/radio-machine-noise.md",
+   "asked": "2026-11-30"
   }
  ]
 }

@@ -110,6 +110,10 @@ Two notes on RT11's realism. Grow-lamp ballasts and older television sets are we
 **[unverified: from the agent's memory, no source read]**. A radar transmits far above our two bands; the noise it would add down
 here comes from its power supply and pulse circuits, so its figure is authored, not derived.
 
+**RT11 grows into a rule for every machine** (30 Nov 2026): [every machine is radio noise](radio-machine-noise.md), the owner's four
+layers (named, by function, by group, strays by power draw). RT11's named machines become its layer 1, and its cost warning is answered
+there by merging nearby sources (row MN6).
+
 ### Calls made by signal
 
 | # | Tie | Reads → changes | Lets · Stops · Changes · Who else notices | Kind and cost | Risk and lean |

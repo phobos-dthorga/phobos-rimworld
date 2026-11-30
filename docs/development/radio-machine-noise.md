@@ -1,0 +1,184 @@
+# Every machine is radio noise: the four-layer rule (30 Nov 2026)
+
+**Status (30 Nov 2026):** design only; nothing in it is built. The owner asked for this record the same day. Seven choices wait on
+the owner in `config/decisions.json` ([listed below](#choices-waiting-on-the-owner)). Row MN1 (a report, no game code) is the first
+slice the agent proposes.
+
+**The owner's idea**, 30 Nov 2026: "In order to handle as many things as possible within a player's game that could be sources of
+interference towards a radio transceiver, we'll implement a quadruple-layer rule as follows: Specifically Named Devices -> Devices by
+Function (if available but otherwise defer to the next layer) -> Devices by Group -> How much power is consumed by any particular
+device at that moment in time." And, on the agent's answer that power draw alone guesses badly: "The final layer was more to catch
+strays that we hadn't accounted for".
+
+It builds on [radio ties with other mods' things](radio-ties-with-other-mods.md#noise-and-walls-by-xml-alone) (row RT11, which
+tags machines one at a time and warns of the cost) and [electronic warfare](electronic-warfare.md) (EW2, noise scaled to a mode's
+bandwidth; the "noise seam" for sources that are not colony buildings).
+
+How to read it: **[C]** read from code, **[D]** from a Def, **[inferred]** the agent's reading, **[authored]** a figure we would
+make up and label, **[unverified]** a real-world claim with no source read for this record. **[O]** the owner's choice, **[A]** the
+agent's default or lean, for the owner to revise.
+
+## Read this first
+
+- **Only five machines make radio noise today** [C]: the wood-fired and chemfuel generators, the geothermal generator and the battery
+  (`mods/PhobosRadioFramework/Common/Patches/Noise.xml`), and the radio terminal (`Stations.xml`). Every other machine, in the game or
+  in any of the owner's ~360 mods, is radio-silent. That gap is what this record fills.
+- **The cost is the whole design.** Today each noise source is added up at both ends of every link and for every cell the coverage
+  picture paints (`NoiseService.LocalNoiseDbm` [C]). The four layers turn *every* powered building into a source. **Without merging
+  nearby sources (MN6) this would be a performance hog**, and the radio's first rule is performance.
+- **Watts alone guess badly** [A, the agent's disagreement, accepted by the owner]: radio noise comes from switching, not from how much
+  power is used. A 2 kW resistive heater is close to silent; a 50 W LED driver or a solar inverter can wipe out HF **[unverified: hams'
+  common experience, no source read]**. So power draw **scales** the upper layers, and on its own it only **catches strays** (the
+  owner's intent) with a deliberately low figure.
+- **Turning it on makes existing colonies noisier.** Links that worked may weaken after the update. The setting (MN8) lets the player
+  pick how deep the guessing goes.
+- **Nothing here is tested in game**, and nothing is built.
+
+## How the radio's noise works today
+
+| Piece | What it does | Where |
+| --- | --- | --- |
+| `RadioNoiseExtension` | A level at 1 m in dBm in 12.5 kHz, a radius in cells, when it is noisy (always, connected, powered on), and whether it is a computer (the terminal-noise setting) | `src/PhobosRadio/Defs/Extensions.cs` [C] |
+| The snapshot | Every 60 ticks (`recomputeIntervalTicks` [D]) or when the net is marked dirty, walks `map.listerBuildings.allBuildingsColonist`, keeps those whose Def has the extension and is active | `NoiseService.Snapshot` [C] |
+| The sum | Each source by the inverse-square law, faded to nothing towards its radius, power-summed at a cell | `NoiseService.LocalNoiseDbm`, `NoiseFloor.FadeDb` [C] |
+| Bandwidth | Noise is quoted in 12.5 kHz and scaled to the mode's bandwidth (EW2) | `NoiseFloor.TotalDbm` [C] |
+| The noise blanker | Cuts **all** colony noise by its figure, whatever kind it is | `NoiseFloor.BlankedDbm` [C], Radio 0.86.0 |
+| Band | Local noise is the same on every band | `LocalNoiseDbm` takes no band [C] |
+
+## The four layers, and a fifth on top
+
+Each machine's **noise profile** is worked out **once, when the game loads**, per ThingDef, and kept. The most specific layer that knows
+a field wins (MN2).
+
+| Layer | What it reads | Who writes it | Example |
+| --- | --- | --- | --- |
+| **0. The player's word** [A] | A per-machine choice in the mod settings: noisy, quiet, or let the game guess | The player, in game | "My modded fridge is wrongly loud: quiet" |
+| **1. Named devices** [O] | `RadioNoiseExtension` on that ThingDef, by our XML or a tie-in | Us | The geothermal generator, −55 dBm at 1 m, 16 cells |
+| **2. By function** [O] | The Def's comps and classes (table below) | The function table, ours | Anything with `CompPowerPlantSolar`, or a mod's class that inherits from it |
+| **3. By group** [O] | The build-menu category (`designationCategory`): Power, Production, Temperature, Security, Joy, Misc... | The group table, ours | An unknown Production building |
+| **4. Strays** [O] | Only its power draw right now, at a low "unknown electronics" figure | Nobody: the catch-all | A modded machine nobody classified |
+
+**A "silent" mark** [A]: layer 0 or 1 can say a machine is **quiet**, which stops the cascade. Without it, "we checked, it is quiet"
+reads the same as "unknown", and a lower layer's guess wins.
+
+### By function: what the game's own code shows
+
+Every type below was confirmed in the game's code with `scripts/query-code.py` (30 Nov 2026) [C]. **Mods inherit from these**: DMSE's
+`CompPowerPlantPhotovoltaic` inherits from `CompPowerPlant` [C], and Vanilla Expanded's `PipeSystem.CompPowerPlantNeedResource`
+likewise [C]. So the function test follows inheritance, most specific type first.
+
+| What the Def has | Kind of noise it is given [A] |
+| --- | --- |
+| `CompPowerPlantSolar` (and anything inheriting) | Steady hash: an inverter |
+| `CompPowerPlantWind`, `CompPowerPlantWater` | Steady hash: generator and inverter |
+| `CompPowerPlant` with a fuel (`CompRefuelable`) | Clicks: ignition |
+| `CompPowerPlant` of any other kind (steam, gravcore, ancient reactor...) | Steady hash |
+| `CompPowerBattery` | Steady hash, quiet: a charge controller |
+| `CompTempControl` (heaters, coolers) | Clicks: compressor and thermostat |
+| `CompHeatPusherPowered` with no temperature control | Quiet: a resistive load |
+| `CompGlower` with power (lamps, sun lamps) | Steady hash: ballast or LED driver |
+| `Building_WorkTable` with power | Clicks: motors |
+| `Building_CommsConsole`, `Building_ResearchBench` | Whistles: digital electronics |
+| `Building_TurretGun` with power | Clicks, short bursts: traverse motors |
+
+### Strays (layer 4)
+
+A machine that no other layer knows gets **only** a low, capped "unknown electronics" figure **[authored]**, scaled by its power draw
+right now, of the steady-hash kind. That way it is counted, but never louder than a machine we did classify. **MN1's report lists
+every stray**, so that each one we care about can be moved up into layers 1 to 3.
+
+## Each field falls through on its own (MN2)
+
+A profile is several fields, and each one comes from the most specific layer that knows it, like a style sheet's cascade [A]:
+
+| Field | Usually comes from |
+| --- | --- |
+| **Kind of noise** (steady hash, clicks, whistles, quiet) | Layer 1, else 2, else 3, else "steady hash" |
+| **Noise per watt** (dBm at 1 m per watt, in 12.5 kHz) | Layer 2 or 3 **[authored]** |
+| **Watts right now** | Read live at each snapshot from `CompPowerTrader` |
+| **A fixed level** (ignores watts) | Layer 1 only, as the five tagged machines have now |
+| **When it is noisy** | Any layer; default "while powered on" |
+
+**Level = noise per watt + 10·log₁₀(watts now)**, so **doubling the power adds 3 dB**. Power changes during play: benches drop to
+`idlePowerDraw` when nobody works at them [C], solar follows the sun, heaters cycle. So a solar field is quiet at night and loud at
+noon, without anyone writing a figure for that mod's panel.
+
+## The rows
+
+**Kind**: XML, C#, or a tool. **Risk** follows the shared design rule (a riskier behaviour has a setting; high or higher starts off).
+
+| Row | What | Kind | Risk and default |
+| --- | --- | --- | --- |
+| MN1 | **The noise report, before any game code**: a tool reads every Def as patched in the owner's mod list and lists each powered ThingDef with the layer that would catch it, the kind and figure it would get, and the strays. Counts per layer at the top | Tool (beside `scripts/query-defs.py`) | None: no game change. **Take first** [A] |
+| MN2 | **The cascade itself**: profiles per ThingDef worked out at load, fields falling through, the silent mark, power scaling | C# in `PhobosRadio` | Low, under MN8's setting |
+| MN3 | **Layer 0, the player's word**: a list in the mod settings of every noisy machine type found, each with noisy / quiet / guess | C#, settings | Low |
+| MN4 | **Kinds of noise, and the blanker cuts clicks only**: the noise blanker cuts ignition, motor and thermostat clicks, and does nothing against steady hash or whistles | C# | Low. **Changes built behaviour**: the blanker stops helping beside a solar field |
+| MN5 | **Noise by band**: each kind carries a slope, falling with frequency, so HF suffers far more than UHF. The slope's source is ITU-R P.372's man-made noise curves ([P.372-18, 09/2026](https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.372-18-202609-I!!PDF-E.pdf), section 6.1); **its coefficients are not yet read** and go into `radio-reference-checks.md` before any figure is used | C# in the physics library, with its rule tests | Low |
+| MN6 | **Merging nearby sources**: every source in the same block of cells (8 × 8 [A]) becomes one source at their power-weighted centre. Forty sun lamps become a few sources | C# | None: no change a player can see beyond rounding. **Comes with MN2, never after it** |
+| MN7 | **Why it is noisy, shown**: the inspect pane and the link sheet say which layer decided, e.g. "Radio noise: by function (inverter), 1.2 kW → −62 dBm at 1 m" | C#, UI | None |
+| MN8 | **The setting: how far the game guesses machine noise**: named only / up to function / up to group / everything, strays included | C#, settings | Low. Default in `config/decisions.json` |
+| MN9 | **Noise along the power grid**: each power net carries the summed noise of the machines on it, at a fixed loss **[authored]**; a radio station on that net hears it wherever the machine is. A station on its own net, fed by its own battery, is quieter | C# | Low |
+| MN10 | **Chokes and line filters**: a ferrite choke fitted to one machine cuts its noise; a line filter on a power conduit cuts grid noise past it. The design lists them already ("ferrite chokes and filters (research)") | XML and C#: research, a fitting, a conduit | None: only helps |
+| MN11 | **Worn and broken machines arc**: below a share of its hit points **[authored]**, or while broken down (`CompBreakdownable` [C]), a machine is louder | C# | Low |
+| MN12 | **The Elmer names the culprit**: radio advice ([radio advice and relays](radio-advice-and-relays.md)) can name the noisiest machine heard at a station, and where it is | C# | None |
+
+**Later, through the noise seam EW1 planned** ([electronic warfare](electronic-warfare.md)): vehicles' engine ignition (EW25), shield
+belts and other powered apparel, other factions' buildings. Not rows here yet.
+
+## The four questions
+
+- **Lets the player**: see why reception is bad and fix it: site antennas away from the workshop and the solar field, give the
+  station its own grid, fit chokes and filters, mend broken machines, pick a noise blanker where it helps.
+- **Stops the player**: putting the radio shack anywhere at no cost; relying on the noise blanker against every kind of noise (MN4).
+- **Changes how they play**: the base layout gains a "quiet corner" for the radio; repairs matter for the radio as well as for the
+  machine; UHF becomes the answer beside a noisy workshop where HF fails (MN5).
+- **Noticed outside the machine**: every link ending near it, the coverage picture, the waterfall, the link sheet's "why" line (MN7),
+  and the Elmer's advice (MN12). **No person, faction or letter beyond that**: a choice this record states [A], for the first slices.
+
+## Risk
+
+**Low** [A, for the owner to confirm]. What the player can lose: weaker links, and so slower calls, a missed call or, at worst, a
+remote-driven vehicle on a link that was already marginal losing touch. It comes slowly (machines are built one at a time), it is shown
+on the coverage picture and the link sheet before it bites, and nothing is lost at once. So MN8's setting starts on, at the depth the
+owner picks.
+
+## What it costs, and how it is kept cheap
+
+The radio's rule: a design states its cost before it is built, and it is measured with `scripts/perf.py` before and after, on the
+owner's colony (asked first, with a save first).
+
+| Work | When | Cost |
+| --- | --- | --- |
+| Profile per ThingDef (layers 1 to 4, the player's word) | Once at load, and again when the player changes a layer-0 choice | One pass over every ThingDef: a type check per comp. Kept in a dictionary; "quiet" is kept too, so it is never worked out again |
+| The snapshot | As today: every 60 ticks or when the net is dirty | **Walks power nets** (`map.powerNetManager`), not every building: unpowered machines make no noise. Per machine: one dictionary lookup and one read of its power |
+| Rounding | In the snapshot | Each source's level is rounded to 3 dB steps **[authored]** before it goes into the signature, so a thermostat's swing does not redraw the coverage picture every pass |
+| Radius from level | In the snapshot | A source's radius is where it falls below the thermal floor, so quiet sources reach only a few cells and cost nothing beyond |
+| Merging (MN6) | In the snapshot | Sources in the same 8 × 8 block become one. A colony of a few hundred machines becomes tens of sources |
+| Grid noise (MN9) | In the snapshot | One sum per power net; one lookup per station |
+| The sum at a cell | Each end of each link; each painted cell while the picture is shown | Unchanged in form, over the merged sources |
+
+**If merging is not enough** [A]: the next step is a coarse noise grid worked out once per snapshot (one figure per block), read at a
+cell in one lookup, with only the sources in the same block summed exactly. Built only if `perf.py` shows it is needed.
+
+## Choices waiting on the owner
+
+In `config/decisions.json`, from this record, asked 30 Nov 2026:
+
+| Decision | The agent's lean |
+| --- | --- |
+| `machine-noise-fields-fall-through`: one profile from the first layer that knows the machine, or field by field? | Field by field |
+| `machine-noise-strays`: how strays are counted | A low, capped figure, scaled by watts |
+| `machine-noise-depth-default`: MN8's default depth | Everything, strays included |
+| `machine-noise-player-override`: a layer 0 in the settings? | Yes |
+| `machine-noise-band-slope`: noise by band (MN5) | A slope per kind, from ITU-R P.372, once read |
+| `machine-noise-on-the-grid`: noise along the power grid (MN9) | Yes, with the second slice |
+| `machine-noise-worn-machines-arc`: worn and broken machines louder (MN11) | Yes |
+
+## Slices the agent proposes [A]
+
+1. **MN1**, the report. No game code; shows how many machines each layer catches and lists the strays, before any figure is written.
+2. **MN2, MN6, MN7, MN8** together: the cascade, merged sources, the "why" line and the setting. Measured with `perf.py` before and
+   after.
+3. **MN4, MN5**: kinds of noise and bands (after P.372 is read into `radio-reference-checks.md`).
+4. **MN9, MN10**: the grid and its filters.
+5. **MN3, MN11, MN12**: the player's word, arcing, the Elmer.
