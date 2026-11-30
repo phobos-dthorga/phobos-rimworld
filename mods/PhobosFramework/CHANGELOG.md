@@ -25,6 +25,22 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.398.1] - 2026-12-01 - Draft
+
+Convoys keep their route through a bog or an ambush wait
+
+### Fixed
+
+- **A convoy freed from soft ground, or done waiting after turning back from an ambush, drives on by itself**: it used to lose its
+  route when it stopped, so once freed it sat on the tile, still showing where it was going, until the player sent it again. The wait
+  alone now holds it. Seen in the owner's save PG5, where the HEMTT convoy bogged twice on one tile on the way home.
+- **A convoy sent on after a load no longer sinks again on the tile it stands on**: the first look after a load only notes its tile,
+  so the ground is judged only on tiles it drives onto. Not yet tested in game.
+
+### Save compatibility
+
+- Safe. A convoy that already lost its route in a save needs to be sent once more; after that it keeps it.
+
 ## [0.398.0] - 2026-12-01 - Draft
 
 Whose hook and searchlight on the Chinook and Caracal

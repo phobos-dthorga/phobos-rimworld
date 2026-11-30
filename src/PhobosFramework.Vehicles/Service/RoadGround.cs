@@ -56,13 +56,16 @@ public static class RoadGround
         }
     }
 
-    /// <summary>The vehicle sticks: the convoy stops, and is held for as long as its best way out takes; stone can free it sooner.</summary>
+    /// <summary>
+    /// The vehicle sticks: the convoy stops, and is held for as long as its best way out takes; stone can free it sooner. The hold alone
+    /// stops it (its vehicles refuse to move while it lasts), so it keeps its route and drives on by itself when freed (Framework 0.398.1:
+    /// stopping its pather here threw the route away, and a freed convoy sat on the tile until the player sent it again).
+    /// </summary>
     static void Bog(WorldComponent_PhobosRoadWork work, VehicleCaravan convoy, VehiclePawn stuck)
     {
         bool winch = convoy.VehiclesListForReading.Any(v => v.GetComp<CompPhobosHitch>() is { CanWinch: true });
         bool tow = convoy.VehiclesListForReading.Any(v => v != stuck && v.GetComp<CompPhobosHitch>() != null);
         BogRecovery way = GroundRule.Best(winch, tow);
-        convoy.vehiclePather.StopDead();
         work.Hold(convoy, Find.TickManager.TicksGame + (int)(GroundRule.Hours(way) * GenDate.TicksPerHour), HoldBogged, stuck);
         string wayText = way switch
         {

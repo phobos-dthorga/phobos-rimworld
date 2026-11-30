@@ -246,7 +246,8 @@ public static class AmbushChoices
         }
         if (choice == AmbushChoice.TurnBack)
         {
-            convoy.vehiclePather.StopDead();
+            // The wait alone stops it (its vehicles refuse to move while it lasts), so it keeps its route and drives on when the wait ends
+            // (Framework 0.398.1: stopping its pather threw the route away).
             WorldComponent_PhobosRoadWork.Current?.Hold(convoy, Find.TickManager.TicksGame + (int)(AmbushRule.TurnBackHoldHours * GenDate.TicksPerHour), RoadGround.HoldAmbush, null);
         }
         string text = choice == AmbushChoice.DriveThrough

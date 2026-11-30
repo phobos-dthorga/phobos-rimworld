@@ -241,8 +241,9 @@ public sealed class WorldComponent_PhobosRoadWork : WorldComponent
     List<GritMark> grit = new();
     /// <summary>The Taluses spreading grit as they drive (EM39).</summary>
     List<VehiclePawn> spreaders = new();
-    /// <summary>The tile each moving convoy was last seen on, to know when it reaches a new one. Derived, never saved: after a load the first
-    /// look counts the tile it stands on as reached.</summary>
+    /// <summary>The tile each moving convoy was last seen on, to know when it reaches a new one. Derived, never saved: the first look at a
+    /// convoy, after a load or as it sets off, only notes the tile it stands on (Framework 0.398.1: counting it as reached sank a convoy again
+    /// on the soft tile it had been freed from, each time it was sent on after a load).</summary>
     readonly Dictionary<Caravan, PlanetTile> lastTiles = new();
     /// <summary>Gritted tiles and until when, for the path costs' frequent question. Derived, rebuilt when grit is laid or wears off.</summary>
     Dictionary<PlanetTile, int>? gritUntil;
@@ -333,13 +334,14 @@ public sealed class WorldComponent_PhobosRoadWork : WorldComponent
         gritUntil = null;
     }
 
-    /// <summary>True, once, when a moving convoy stands on a tile other than the one it was last seen on.</summary>
+    /// <summary>True, once, when a moving convoy stands on a tile other than the one it was last seen on; never at the first look.</summary>
     public bool Reached(Caravan caravan, out PlanetTile tile)
     {
         tile = caravan.Tile;
-        if (lastTiles.TryGetValue(caravan, out PlanetTile last) && last == tile) return false;
+        bool seen = lastTiles.TryGetValue(caravan, out PlanetTile last);
+        if (seen && last == tile) return false;
         lastTiles[caravan] = tile;
-        return true;
+        return seen;
     }
 
     public override void WorldComponentTick()

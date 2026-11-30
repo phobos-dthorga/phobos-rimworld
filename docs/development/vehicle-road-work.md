@@ -279,7 +279,8 @@ with Framework 0.317.0 to 0.321.0 loads with its bores in place.
   (nothing) to three times it (all) [A]. **Armour**: the vehicles' mean outer armour against sharp hits, Vehicle Framework's own ratings
   with upgrades, full at 1.0 without Combat Extended and 10 mm with it [A]. **Any vehicle that cannot move rules both out.**
 - **Getting through**: the convoy goes on its way. **Turning back**: it stops and waits **4 hours** [A] for the road to clear (its
-  vehicles refuse to move, and the inspect pane counts it down). **A failed roll**: the game's ambush.
+  vehicles refuse to move, and the inspect pane counts it down), keeping its route, and drives on by itself when the wait ends
+  (Framework 0.398.1). **A failed roll**: the game's ambush.
 - **Cost to run**: nothing until an ambush; the convoy's move check looks at the wait list only while a convoy waits.
 
 ### A trailer on wrecked gear (EM42)
@@ -367,7 +368,9 @@ radio mast, is its own round, below. Not yet tested in game (rows 594 to 599).
   grants the winch, the stuck one included) about 1.5 hours [A]; **another vehicle with a hitch** about 3 hours [A]; otherwise **waiting
   for the ground to firm up**, about 24 hours [A] (the world map has no weather to dry it, so this is a fixed wait, a simplification).
   **Lay stone under the wheels**, on the stuck vehicle, uses 10 stone chunks [A] from the convoy's cargo, towed trailers too, and frees it
-  at once. The convoy's wait shares the ambush's (its vehicles refuse to move, the line counts down), with its cause saved.
+  at once. The convoy's wait shares the ambush's (its vehicles refuse to move, the line counts down), with its cause saved;
+  it keeps its route and drives on by itself when freed (Framework 0.398.1). The ground is looked at only on a tile the convoy drives
+  onto: the first look at a convoy, after a load or as it sets off, only notes the tile it stands on.
 
 ### Grit on snow (EM39)
 
