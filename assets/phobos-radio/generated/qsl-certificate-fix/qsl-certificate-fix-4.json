@@ -1,0 +1,51 @@
+{
+  "file": "qsl-certificate-fix-4.png",
+  "sha256": "aad481e5399faa8fac3d086774b92c98d196bd4659b98eec3d4d25780c5b2d1b",
+  "date": "2026-11-28T12:32:01",
+  "prompt": "STRAIGHT FRONT VIEW, looking directly at a framed certificate hung on a wall, flat on. No angle, no tilt, no perspective.\n\nCreate an ORIGINAL game building sprite for a framed radio award certificate, of the kind radio amateurs hang above their station. Image 1 is our approved radio desk from the same game: match its outline weight, shading, palette and finish only. Do NOT copy its shape.\n\nSquare canvas. The frame fills about 80 percent of the canvas, centred, on a plain pure white background.\n\nA polished dark wooden frame with a thin gold inner edge around a cream certificate; on the certificate a decorative border, a small drawing of an INVENTED alien planet (made-up irregular continents and a ring of tiny moons, NOT Earth: no Americas, Africa, Europe or Asia) with curved radio waves around it at the top, an empty band across the middle where words would go, and a red wax seal with a ribbon at the bottom corner.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted warm colours with the gold and red seal, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo text, letters, numbers, logos or people. No shadow outside the frame.",
+  "seed": 4,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/qsl-in-play-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 534,
+    "input_tokens_details": {
+      "image_tokens": 256,
+      "text_tokens": 278
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2290
+  },
+  "cost_usd": 0.0561,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 30.9,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/BaseStation.png",
+      "sha256": "abad7ab3723227773d45c89b0faa3eacff7843c3d79ff7011839cc79601af335",
+      "role": "our approved radio base station from the same mod: match its outline weight, shading, palette and finish only; do not copy its shape"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "file": "hf-station-1.png",
+  "sha256": "d07202b45476b1732cebd1b62bdd262e5ff79959002d79439252574f5d761260",
+  "date": "2026-11-28T05:42:53",
+  "prompt": "STRAIGHT TOP-DOWN VIEW, looking directly down onto a desk, exactly as Image 1 is drawn. No side-on view, no isometric angle, no tilt.\n\nCreate an ORIGINAL game building sprite for a high-frequency (shortwave) radio station on a desk: the bigger, older sibling of the VHF base station in Image 1, from the same game. Image 1 is our approved VHF base station: match its camera, outline weight, shading, palette and finish. Do NOT copy its layout.\n\nSquare canvas. The desk fills about 85 percent of the canvas, centred, on a plain pure white background.\n\nSeen from directly above: a steel desk top; on it a wide, deep HF transceiver with a large tuning knob and a row of small knobs and one round analogue meter face; a separate square antenna tuner box with two big knobs; a heavy power supply box; a desk microphone on a short stand towards the bottom edge, where the operator sits; a Morse key beside it; a thick black coax cable leaving the back edge at the top. Muted dark grey and black boxes, steel desk, one small amber lamp.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo text, letters, numbers, logos, labels, screens with writing, people or chair. No shadow outside the desk.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/hf-kit-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 578,
+    "input_tokens_details": {
+      "image_tokens": 256,
+      "text_tokens": 322
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2334
+  },
+  "cost_usd": 0.0563,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 29.4,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/BaseStation.png",
+      "sha256": "abad7ab3723227773d45c89b0faa3eacff7843c3d79ff7011839cc79601af335",
+      "role": "our approved VHF radio base station from the same mod: match its camera, outline weight, shading, palette and finish; do not copy its layout"
+    }
+  ]
+}

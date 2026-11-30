@@ -1,0 +1,56 @@
+{
+  "file": "hf-manpack-1.png",
+  "sha256": "2bc2d071016d13a4d6695c0cc34669f8681f855e8712edcd50bfd2277ac9b7e0",
+  "date": "2026-11-28T05:43:58",
+  "prompt": "GAME ITEM SPRITE. One single object seen from above at a slight angle, centred, like an item lying on the ground in a top-down strategy game.\n\nCreate an ORIGINAL game item sprite for a military-style HF manpack radio, carried on the back. Images 1 and 2 are our approved radio items from the same game: match their outline weight, shading, palette and finish only. Do NOT copy their shapes.\n\nDraw ONLY the object, alone on a plain pure white background, filling about 75 percent of the canvas. Square canvas.\n\nA rugged olive-drab radio set in a canvas carrying frame with two padded shoulder straps, a front panel with a few round knobs and one small connector, a battery box clipped beneath it, a coiled black handset cord with a telephone-style handset, and a long folded whip antenna lying along one side.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted olive, black and steel colours, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo text, letters, numbers, logos, labels, people, animals or ground. No shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/hf-kit-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 393,
+    "input_tokens_details": {
+      "image_tokens": 128,
+      "text_tokens": 265
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2149
+  },
+  "cost_usd": 0.055,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 30.7,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Handheld.png",
+      "sha256": "e1fea8cc2c0b19b6b051b41db196155dcd15795d1fe0ee969025cb32062f994d",
+      "role": "our approved hand-held radio item from the same mod: match its outline weight, shading, palette and finish only; do not copy its shape"
+    },
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SSTVKit.png",
+      "sha256": "6cf28dd0a2a067e8d10831c4ddec4579d0a530cc38a0ee987f676124fc4751ea",
+      "role": "our approved radio kit item from the same mod: match its outline weight, shading and finish only; do not copy its shape"
+    }
+  ]
+}

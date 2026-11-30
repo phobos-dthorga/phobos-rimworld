@@ -1,0 +1,51 @@
+{
+  "file": "qsl-card-item-2.png",
+  "sha256": "719c80a0cf52854ce61fc649355cd66a1e7e7093abcf6bae7d7862772cbaf33a",
+  "date": "2026-11-28T08:33:33",
+  "prompt": "GAME ITEM SPRITE. One single object seen from directly above, centred, like an item lying on the ground in a top-down strategy game.\n\nCreate an ORIGINAL game item sprite for a radio amateur's QSL card: a single stiff postcard that confirms a radio contact. Image 1 is our approved radio item from the same game: match its outline weight, shading, palette and finish only. Do NOT copy its shape.\n\nDraw ONLY the card, alone on a plain pure white background, lying flat and straight, filling about 70 percent of the canvas width. Square canvas.\n\nA landscape-shaped card with a slightly worn cream border; its face shows a small painted landscape (a ridge of hills under a pale sky and a tiny radio mast on the ridge); a bold dark band across the top where a station's callsign would go, left plain; a small square stamp-like box in one corner, left plain.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around the card, soft flat cel shading with two or three tones per area, muted warm colours, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo text, letters, numbers, logos, people or animals. No shadow outside the card.",
+  "seed": 2,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/qsl-in-play-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 333,
+    "input_tokens_details": {
+      "image_tokens": 64,
+      "text_tokens": 269
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2089
+  },
+  "cost_usd": 0.0545,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 26.5,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SSTVKit.png",
+      "sha256": "6cf28dd0a2a067e8d10831c4ddec4579d0a530cc38a0ee987f676124fc4751ea",
+      "role": "our approved radio item from the same mod: match its outline weight, shading, palette and finish only; do not copy its shape"
+    }
+  ]
+}

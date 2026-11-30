@@ -1,0 +1,51 @@
+{
+  "file": "qsl-wall-1.png",
+  "sha256": "b4b819f8de04d0c9fcea1d332c7c5079a03f264260c101451aeeda0f3cb1ee4a",
+  "date": "2026-11-28T08:34:00",
+  "prompt": "STRAIGHT FRONT VIEW, looking directly at a board hung on a wall, flat on, as a game draws a picture on a wall. No angle, no tilt, no perspective.\n\nCreate an ORIGINAL game building sprite for a wooden display board that holds postcards, as a radio amateur pins up the cards from stations they have contacted. Image 1 is our approved radio desk from the same game: match its outline weight, shading, palette and finish only. Do NOT copy its shape.\n\nLandscape canvas. The board fills about 85 percent of the canvas width, centred, on a plain pure white background.\n\nA dark varnished wooden frame around a cork board; on the cork, six EMPTY postcard-sized slots in two rows of three, each marked only by four small brass corner clips, the cork showing through: the cards are added separately. A small brass plate centred on the frame's bottom edge, left plain.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted warm wood, cork and brass colours, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo text, letters, numbers, logos, people, cards or pictures in the slots. No shadow outside the board.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/qsl-in-play-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 528,
+    "input_tokens_details": {
+      "image_tokens": 256,
+      "text_tokens": 272
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 1900
+  },
+  "cost_usd": 0.0446,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 25.6,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/BaseStation.png",
+      "sha256": "abad7ab3723227773d45c89b0faa3eacff7843c3d79ff7011839cc79601af335",
+      "role": "our approved radio base station from the same mod: match its outline weight, shading, palette and finish only; do not copy its shape"
+    }
+  ]
+}
