@@ -23,6 +23,26 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.108.0] - 2026-11-30 - Draft
+
+The WARC bands: 30 m, 17 m and 12 m
+
+### Added
+
+- **Three more HF bands, 30 m, 17 m and 12 m**, the narrow bands between the others (the owner's card of 30 Nov 2026), so HF has every
+  amateur band from 80 m to 10 m. 30 m sits between 40 m and 20 m and is rarely shut; 17 m is a day band for far places that holds
+  on a little longer than 15 m as the sun quietens; 12 m opens on a busy sun. Their sky and ground-wave tables come from the same
+  runs as the other bands'. Band edges as commonly allocated, not checked against the ITU's regulations. Not yet tested in game.
+- **A dipole and an inverted V for each**: 30 m 14 and 10 cells, 17 m 8 and 6, 12 m 6 and 4, drawn as the other dipoles are, on
+  the same masts and mast upgrades. Agent-authored costs.
+
+### Changed
+
+- **Every HF set that worked 15 m and 10 m works the three too**: the HF station, the manpack, the trap vertical, the long wire,
+  other factions' settlement radios and the vehicle HF sets, with the vehicle whips' strength on each set between their
+  neighbours'. The trap vertical's coils are not tuned for them, so the station's tuner matches it there, losing a little.
+- **Fan wires add them**: on an 80 m dipole all seven higher bands, on 40 m from 30 m up, on 20 m from 17 m up. Same cost.
+
 ## [0.107.4] - 2026-11-30 - Draft
 
 The crosslink's picture on the link sheet

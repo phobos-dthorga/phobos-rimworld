@@ -50,6 +50,13 @@ DIPOLES = [
     ("Dipole15Vee", 5, "vee", 1.0),
     ("Dipole10Flat", 5, "flat", 1.0),
     ("Dipole10Vee", 4, "vee", 1.0),
+    # Radio 0.108.0: the WARC bands, 30 m, 17 m and 12 m (docs/development/radio-hf.md).
+    ("Dipole30Flat", 14, "flat", 1.0),
+    ("Dipole30Vee", 10, "vee", 1.0),
+    ("Dipole17Flat", 8, "flat", 1.0),
+    ("Dipole17Vee", 6, "vee", 1.0),
+    ("Dipole12Flat", 6, "flat", 1.0),
+    ("Dipole12Vee", 4, "vee", 1.0),
     # Radio 0.97.0: the long wire, its tuner on a post at the near end (docs/development/radio-hf-upgrades.md, slice E); needs --tuner.
     ("HfLongWire", 15, "longwire", 1.0),
 ]

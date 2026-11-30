@@ -30,8 +30,8 @@ from radio import ground_wave, hf_tables  # noqa: E402
 
 ROOT = HERE.parent
 DISTRO = "Ubuntu-24.04"
-# The bands HF's first slice uses (the owner's card: 40 m and 20 m first); the worker keeps every band's results for later slices.
-FIRST_BANDS = ["40m", "20m"]
+# Every amateur HF band the worker runs (since Radio 0.108.0, with the WARC bands, the radio's whole set); --bands packs fewer.
+ALL_BANDS = list(hf_tables.BANDS)
 
 
 def work_folder(explicit=None):
@@ -82,7 +82,7 @@ def pack(args):
     if not cells:
         print(f"no results in {folder / 'raw'}: run first")
         return 1
-    bands = args.bands.split(",") if args.bands else FIRST_BANDS
+    bands = args.bands.split(",") if args.bands else ALL_BANDS
     data = hf_tables.pack(cells, bands)
     out = folder / "hf-propagation.bin"
     out.write_bytes(data)
@@ -114,6 +114,11 @@ def ground(args):
     folder = work_folder(args.folder)
     folder.mkdir(parents=True, exist_ok=True)
     raw = folder / "ground-wave-raw.json"
+    if args.repack:
+        if not raw.is_file():
+            print(f"no results at {raw}: run ground first")
+            return 1
+        return pack_ground(args, folder, raw)
     print(f"running {len(ground_wave.jobs())} ground-wave points through LFMF in {args.distro}, {args.parallel} at a time, low priority")
     done = subprocess.run(["wsl", "-d", args.distro, "-u", "root", "--", "python3", wsl_path(HERE / "radio" / "ground_wave.py"), wsl_path(raw),
                            "--parallel", str(args.parallel)], capture_output=True, text=True)
@@ -121,7 +126,11 @@ def ground(args):
     if done.returncode != 0 or '"failures": 0' not in done.stdout:
         print("the worker failed or some points did not run; nothing packed")
         return 1
-    bands = args.bands.split(",") if args.bands else FIRST_BANDS
+    return pack_ground(args, folder, raw)
+
+
+def pack_ground(args, folder, raw):
+    bands = args.bands.split(",") if args.bands else ALL_BANDS
     data = ground_wave.pack(ground_wave.load(str(raw)), bands)
     out = folder / "ground-wave.bin"
     out.write_bytes(data)
@@ -156,13 +165,14 @@ def main(argv=None):
     r = sub.add_parser("run", help="every path through voacapl, then pack")
     r.add_argument("--parallel", type=int, default=8, help="voacapl runs at once (default 8, leaving the game its cores)")
     r.add_argument("--months", type=int, nargs="*", help="only these months (default all twelve)")
-    r.add_argument("--bands", help="bands to pack, comma-separated (default the first slice's: 40m,20m)")
+    r.add_argument("--bands", help="bands to pack, comma-separated (default all eight)")
     p = sub.add_parser("pack", help="pack the results again")
-    p.add_argument("--bands", help="bands to pack, comma-separated (default 40m,20m)")
+    p.add_argument("--bands", help="bands to pack, comma-separated (default all eight)")
     sub.add_parser("show", help="the packed file's axes and size")
     g = sub.add_parser("ground", help="the ground wave through LFMF, then pack")
     g.add_argument("--parallel", type=int, default=8, help="LFMF runs at once (default 8)")
-    g.add_argument("--bands", help="bands to pack, comma-separated (default 40m,20m)")
+    g.add_argument("--bands", help="bands to pack, comma-separated (default all eight)")
+    g.add_argument("--repack", action="store_true", help="pack the kept results again, without running LFMF")
     sub.add_parser("ship", help="copy both packed tables into the radio mod")
     args = parser.parse_args(argv)
     return {"run": run, "pack": pack, "show": show, "ground": ground, "ship": ship}[args.command](args)

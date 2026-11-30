@@ -356,7 +356,7 @@
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeFanDipole80</defName>
     <label>fan wires (40 m to 10 m)</label>
-    <description>Four more wires hung from the same feed point, each half a wave long for 40 m, 20 m, 15 m or 10 m. The one antenna then works every HF band, each a little weaker than a dipole of its own.</description>
+    <description>Seven more wires hung from the same feed point, each half a wave long for 40, 30, 20, 17, 15, 12 or 10 m. The one antenna then works every HF band, each a little weaker than a dipole of its own.</description>
     <buildings>
       <li>PhobosRadio_Dipole80Flat</li>
       <li>PhobosRadio_Dipole80Vee</li>
@@ -369,8 +369,11 @@
     <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
     <figures>
       <li><name>hf40Band</name><value>1</value></li>
+      <li><name>hf30Band</name><value>1</value></li>
       <li><name>hf20Band</name><value>1</value></li>
+      <li><name>hf17Band</name><value>1</value></li>
       <li><name>hf15Band</name><value>1</value></li>
+      <li><name>hf12Band</name><value>1</value></li>
       <li><name>hf10Band</name><value>1</value></li>
       <!-- Each band the fan adds, against a dipole of its own (Phobos.Radio.Services.RadioUpgrades.FanBandLossDb; authored). -->
       <li><name>fanBandLossDb</name><value>0.5</value></li>
@@ -379,8 +382,8 @@
 
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeFanDipole40</defName>
-    <label>fan wires (20 m to 10 m)</label>
-    <description>Three more wires hung from the same feed point, each half a wave long for 20 m, 15 m or 10 m. The one antenna then works four bands, each added one a little weaker than a dipole of its own.</description>
+    <label>fan wires (30 m to 10 m)</label>
+    <description>Six more wires hung from the same feed point, each half a wave long for 30, 20, 17, 15, 12 or 10 m. The one antenna then works seven bands, each added one a little weaker than a dipole of its own.</description>
     <buildings>
       <li>PhobosRadio_Dipole40Flat</li>
       <li>PhobosRadio_Dipole40Vee</li>
@@ -392,8 +395,11 @@
     <constructionSkill>4</constructionSkill>
     <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
     <figures>
+      <li><name>hf30Band</name><value>1</value></li>
       <li><name>hf20Band</name><value>1</value></li>
+      <li><name>hf17Band</name><value>1</value></li>
       <li><name>hf15Band</name><value>1</value></li>
+      <li><name>hf12Band</name><value>1</value></li>
       <li><name>hf10Band</name><value>1</value></li>
       <!-- Each band the fan adds, against a dipole of its own (Phobos.Radio.Services.RadioUpgrades.FanBandLossDb; authored). -->
       <li><name>fanBandLossDb</name><value>0.5</value></li>
@@ -402,8 +408,8 @@
 
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeFanDipole20</defName>
-    <label>fan wires (15 m and 10 m)</label>
-    <description>Two more wires hung from the same feed point, half a wave long for 15 m and for 10 m. The one antenna then works three bands, each added one a little weaker than a dipole of its own.</description>
+    <label>fan wires (17 m to 10 m)</label>
+    <description>Four more wires hung from the same feed point, each half a wave long for 17, 15, 12 or 10 m. The one antenna then works five bands, each added one a little weaker than a dipole of its own.</description>
     <buildings>
       <li>PhobosRadio_Dipole20Flat</li>
       <li>PhobosRadio_Dipole20Vee</li>
@@ -415,7 +421,9 @@
     <constructionSkill>4</constructionSkill>
     <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
     <figures>
+      <li><name>hf17Band</name><value>1</value></li>
       <li><name>hf15Band</name><value>1</value></li>
+      <li><name>hf12Band</name><value>1</value></li>
       <li><name>hf10Band</name><value>1</value></li>
       <!-- Each band the fan adds, against a dipole of its own (Phobos.Radio.Services.RadioUpgrades.FanBandLossDb; authored). -->
       <li><name>fanBandLossDb</name><value>0.5</value></li>

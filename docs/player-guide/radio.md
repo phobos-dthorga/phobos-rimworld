@@ -435,7 +435,7 @@ Construction **6 or more**, free and in radio touch.
 
 ## HF radio
 
-**Research HF radio, build an HF station, and run coax to a dipole outside.** HF (80 m, 40 m, 20 m, 15 m and 10 m, single-sideband
+**Research HF radio, build an HF station, and run coax to a dipole outside.** HF (all eight amateur bands from 80 m to 10 m, single-sideband
 voice) is the long-distance radio: along the ground a tile or two, and **round the world by the sky when a band is open**:
 
 - **A dipole for each band**, turned as you place it:
@@ -444,8 +444,11 @@ voice) is the long-distance radio: along the ground a tile or two, and **round t
   | --- | --- | --- | --- |
   | **80 m**, the night band | 41 cells | 29 cells | 14 cells |
   | **40 m** | 21 cells | 14 cells | 6 cells |
+  | **30 m**, the quiet band | 14 cells | 10 cells | none |
   | **20 m**, the day band | 11 cells | 7 cells | 4 cells |
+  | **17 m**, day, far | 8 cells | 6 cells | none: already short |
   | **15 m**, busy sun | 7 cells | 5 cells | none: already short |
+  | **12 m**, busy sun | 6 cells | 4 cells | none: already short |
   | **10 m**, busy sun | 5 cells | 4 cells | none: already short |
 
 - **One antenna for every band**: the **trap vertical** (1 cell, upright on its radials) reaches along the ground as only an upright
@@ -456,6 +459,9 @@ voice) is the long-distance radio: along the ground a tile or two, and **round t
   antenna works every higher band, each a little weaker than a dipole of its own.
 - **15 m and 10 m follow the sun's cycle**: open far by day for years when the sun is busy, shut most of the quiet years. The HF
   bands tab shows which.
+- **The narrow bands between them (30 m, 17 m and 12 m)** behave like their neighbours: 30 m sits between 40 m and 20 m and is
+  rarely shut; 17 m stays open for far places a little longer than 15 m as the sun quietens; 12 m is a busy sun's band. The trap
+  vertical works them only through the station's tuner, a little weaker than on its own bands.
 - **The manpack radio** is worn like a hand-held: twenty watts and a tall whip.
 - **Along the ground HF reaches a tile or two from an upright whip** (a tile is about 30 km for HF), much further over the sea, and
   little from a flat dipole, whose strength is the sky. A caravan with a manpack near home stays in touch with an HF station that

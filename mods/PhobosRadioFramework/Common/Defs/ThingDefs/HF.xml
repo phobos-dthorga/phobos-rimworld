@@ -73,8 +73,11 @@
         <bands>
           <li>PhobosRadio_HF80</li>
           <li>PhobosRadio_HF40</li>
+          <li>PhobosRadio_HF30</li>
           <li>PhobosRadio_HF20</li>
+          <li>PhobosRadio_HF17</li>
           <li>PhobosRadio_HF15</li>
+          <li>PhobosRadio_HF12</li>
           <li>PhobosRadio_HF10</li>
         </bands>
         <mode>PhobosRadio_VoiceSSB</mode>
@@ -622,8 +625,11 @@
         <bands>
           <li>PhobosRadio_HF80</li>
           <li>PhobosRadio_HF40</li>
+          <li>PhobosRadio_HF30</li>
           <li>PhobosRadio_HF20</li>
+          <li>PhobosRadio_HF17</li>
           <li>PhobosRadio_HF15</li>
+          <li>PhobosRadio_HF12</li>
           <li>PhobosRadio_HF10</li>
         </bands>
         <gainDbi>0</gainDbi>
@@ -634,8 +640,13 @@
         <swrByBand>
           <li><band>PhobosRadio_HF80</band><swr>2.4</swr></li>
           <li><band>PhobosRadio_HF40</band><swr>1.5</swr></li>
+          <!-- The WARC bands (Radio 0.108.0): a trap vertical's coils are not tuned for them, as a common three-trap vertical's are
+               not, so the station's tuner matches it there from a high SWR (authored, 3:1). -->
+          <li><band>PhobosRadio_HF30</band><swr>3</swr></li>
           <li><band>PhobosRadio_HF20</band><swr>1.3</swr></li>
+          <li><band>PhobosRadio_HF17</band><swr>3</swr></li>
           <li><band>PhobosRadio_HF15</band><swr>1.5</swr></li>
+          <li><band>PhobosRadio_HF12</band><swr>3</swr></li>
           <li><band>PhobosRadio_HF10</band><swr>1.8</swr></li>
         </swrByBand>
         <noiseExtraDb>3</noiseExtraDb>
@@ -677,8 +688,11 @@
         <bands>
           <li>PhobosRadio_HF80</li>
           <li>PhobosRadio_HF40</li>
+          <li>PhobosRadio_HF30</li>
           <li>PhobosRadio_HF20</li>
+          <li>PhobosRadio_HF17</li>
           <li>PhobosRadio_HF15</li>
+          <li>PhobosRadio_HF12</li>
           <li>PhobosRadio_HF10</li>
         </bands>
         <gainDbi>-3</gainDbi>
@@ -687,8 +701,11 @@
         <swrByBand>
           <li><band>PhobosRadio_HF80</band><swr>12</swr></li>
           <li><band>PhobosRadio_HF40</band><swr>6</swr></li>
+          <li><band>PhobosRadio_HF30</band><swr>5</swr></li>
           <li><band>PhobosRadio_HF20</band><swr>4</swr></li>
+          <li><band>PhobosRadio_HF17</band><swr>6</swr></li>
           <li><band>PhobosRadio_HF15</band><swr>8</swr></li>
+          <li><band>PhobosRadio_HF12</band><swr>6.5</swr></li>
           <li><band>PhobosRadio_HF10</band><swr>5</swr></li>
         </swrByBand>
         <tunerAtAntenna>true</tunerAtAntenna>
@@ -730,8 +747,11 @@
         <bands>
           <li>PhobosRadio_HF80</li>
           <li>PhobosRadio_HF40</li>
+          <li>PhobosRadio_HF30</li>
           <li>PhobosRadio_HF20</li>
+          <li>PhobosRadio_HF17</li>
           <li>PhobosRadio_HF15</li>
+          <li>PhobosRadio_HF12</li>
           <li>PhobosRadio_HF10</li>
         </bands>
         <mode>PhobosRadio_VoiceSSB</mode>
@@ -746,6 +766,210 @@
         <timeSynced>true</timeSynced>
         <engageSound>PhobosRadio_SquelchHandheld</engageSound>
       </li>
+    </comps>
+  </ThingDef>
+
+  <!-- The WARC bands (the owner's card of 30 Nov 2026): a 30 m dipole of each kind, sized as the others are. -->
+  <ThingDef ParentName="PhobosRadio_DipoleBase">
+    <defName>PhobosRadio_Dipole30Flat</defName>
+    <label>30 m dipole</label>
+    <description>A half-wave wire for the 30 m band, flat between two ten-metre masts, 14 cells long. Open regionally by day and far by night on this quiet band. Its strength is the sky; along the ground it reaches little.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Dipole30Flat</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(20,6)</drawSize>
+      <drawOffset>(0,0,2)</drawOffset>
+    </graphicData>
+    <size>(14,1)</size>
+    <statBases><WorkToBuild>1200</WorkToBuild></statBases>
+    <costList>
+      <Steel>50</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <uiOrder>2125</uiOrder>
+    <modExtensions>
+      <li Class="Phobos.Radio.DipoleExtension">
+        <shape>Flat</shape>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Antenna">
+        <bands><li>PhobosRadio_HF30</li></bands>
+        <gainDbi>2.15</gainDbi>
+        <heightMetres>10</heightMetres>
+        <horizontal>true</horizontal>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_FeedlinePort"><pipeNet>PhobosRadio_FeedlineNet</pipeNet></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_DipoleBase">
+    <defName>PhobosRadio_Dipole30Vee</defName>
+    <label>30 m inverted V</label>
+    <description>A 30 m dipole hung from one mast, its wires sloping to pegs: 10 cells long, for about a decibel less than a flat one. Its strength is the sky; along the ground it reaches little.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Dipole30Vee</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(16,6)</drawSize>
+      <drawOffset>(0,0,2)</drawOffset>
+    </graphicData>
+    <size>(10,1)</size>
+    <statBases><WorkToBuild>900</WorkToBuild></statBases>
+    <costList>
+      <Steel>30</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <uiOrder>2126</uiOrder>
+    <modExtensions>
+      <li Class="Phobos.Radio.DipoleExtension">
+        <shape>Vee</shape>
+        <mastScale>0.8</mastScale>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Antenna">
+        <bands><li>PhobosRadio_HF30</li></bands>
+        <gainDbi>1.15</gainDbi>
+        <heightMetres>8</heightMetres>
+        <horizontal>true</horizontal>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_FeedlinePort"><pipeNet>PhobosRadio_FeedlineNet</pipeNet></li>
+    </comps>
+  </ThingDef>
+
+  <!-- The WARC bands (the owner's card of 30 Nov 2026): a 17 m dipole of each kind, sized as the others are. -->
+  <ThingDef ParentName="PhobosRadio_DipoleBase">
+    <defName>PhobosRadio_Dipole17Flat</defName>
+    <label>17 m dipole</label>
+    <description>A half-wave wire for the 17 m band, flat between two ten-metre masts, 8 cells long. A daylight band for far places. Its strength is the sky; along the ground it reaches little.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Dipole17Flat</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(14,6)</drawSize>
+      <drawOffset>(0,0,2)</drawOffset>
+    </graphicData>
+    <size>(8,1)</size>
+    <statBases><WorkToBuild>1200</WorkToBuild></statBases>
+    <costList>
+      <Steel>40</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <uiOrder>2131</uiOrder>
+    <modExtensions>
+      <li Class="Phobos.Radio.DipoleExtension">
+        <shape>Flat</shape>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Antenna">
+        <bands><li>PhobosRadio_HF17</li></bands>
+        <gainDbi>2.15</gainDbi>
+        <heightMetres>10</heightMetres>
+        <horizontal>true</horizontal>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_FeedlinePort"><pipeNet>PhobosRadio_FeedlineNet</pipeNet></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_DipoleBase">
+    <defName>PhobosRadio_Dipole17Vee</defName>
+    <label>17 m inverted V</label>
+    <description>A 17 m dipole hung from one mast, its wires sloping to pegs: 6 cells long, for about a decibel less than a flat one. Its strength is the sky; along the ground it reaches little.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Dipole17Vee</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(12,6)</drawSize>
+      <drawOffset>(0,0,2)</drawOffset>
+    </graphicData>
+    <size>(6,1)</size>
+    <statBases><WorkToBuild>900</WorkToBuild></statBases>
+    <costList>
+      <Steel>25</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <uiOrder>2132</uiOrder>
+    <modExtensions>
+      <li Class="Phobos.Radio.DipoleExtension">
+        <shape>Vee</shape>
+        <mastScale>0.8</mastScale>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Antenna">
+        <bands><li>PhobosRadio_HF17</li></bands>
+        <gainDbi>1.15</gainDbi>
+        <heightMetres>8</heightMetres>
+        <horizontal>true</horizontal>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_FeedlinePort"><pipeNet>PhobosRadio_FeedlineNet</pipeNet></li>
+    </comps>
+  </ThingDef>
+
+  <!-- The WARC bands (the owner's card of 30 Nov 2026): a 12 m dipole of each kind, sized as the others are. -->
+  <ThingDef ParentName="PhobosRadio_DipoleBase">
+    <defName>PhobosRadio_Dipole12Flat</defName>
+    <label>12 m dipole</label>
+    <description>A half-wave wire for the 12 m band, flat between two ten-metre masts, 6 cells long. A daylight band for far places on a busy sun. Its strength is the sky; along the ground it reaches little.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Dipole12Flat</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(12,6)</drawSize>
+      <drawOffset>(0,0,2)</drawOffset>
+    </graphicData>
+    <size>(6,1)</size>
+    <statBases><WorkToBuild>1200</WorkToBuild></statBases>
+    <costList>
+      <Steel>35</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <uiOrder>2135</uiOrder>
+    <modExtensions>
+      <li Class="Phobos.Radio.DipoleExtension">
+        <shape>Flat</shape>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Antenna">
+        <bands><li>PhobosRadio_HF12</li></bands>
+        <gainDbi>2.15</gainDbi>
+        <heightMetres>10</heightMetres>
+        <horizontal>true</horizontal>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_FeedlinePort"><pipeNet>PhobosRadio_FeedlineNet</pipeNet></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_DipoleBase">
+    <defName>PhobosRadio_Dipole12Vee</defName>
+    <label>12 m inverted V</label>
+    <description>A 12 m dipole hung from one mast, its wires sloping to pegs: 4 cells long, for about a decibel less than a flat one. Its strength is the sky; along the ground it reaches little.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Dipole12Vee</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(10,6)</drawSize>
+      <drawOffset>(0,0,2)</drawOffset>
+    </graphicData>
+    <size>(4,1)</size>
+    <statBases><WorkToBuild>900</WorkToBuild></statBases>
+    <costList>
+      <Steel>20</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <uiOrder>2136</uiOrder>
+    <modExtensions>
+      <li Class="Phobos.Radio.DipoleExtension">
+        <shape>Vee</shape>
+        <mastScale>0.8</mastScale>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Antenna">
+        <bands><li>PhobosRadio_HF12</li></bands>
+        <gainDbi>1.15</gainDbi>
+        <heightMetres>8</heightMetres>
+        <horizontal>true</horizontal>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_FeedlinePort"><pipeNet>PhobosRadio_FeedlineNet</pipeNet></li>
     </comps>
   </ThingDef>
 </Defs>

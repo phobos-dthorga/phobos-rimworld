@@ -54,8 +54,11 @@
           <li>PhobosRadio_UHF</li>
           <li>PhobosRadio_HF80</li>
           <li>PhobosRadio_HF40</li>
+          <li>PhobosRadio_HF30</li>
           <li>PhobosRadio_HF20</li>
+          <li>PhobosRadio_HF17</li>
           <li>PhobosRadio_HF15</li>
+          <li>PhobosRadio_HF12</li>
           <li>PhobosRadio_HF10</li>
           <li>PhobosRadio_Airband</li>
           <li>PhobosRadio_MilitaryUHF</li>
@@ -79,8 +82,11 @@
           <li>PhobosRadio_UHF</li>
           <li>PhobosRadio_HF80</li>
           <li>PhobosRadio_HF40</li>
+          <li>PhobosRadio_HF30</li>
           <li>PhobosRadio_HF20</li>
+          <li>PhobosRadio_HF17</li>
           <li>PhobosRadio_HF15</li>
+          <li>PhobosRadio_HF12</li>
           <li>PhobosRadio_HF10</li>
           <li>PhobosRadio_Airband</li>
           <li>PhobosRadio_MilitaryUHF</li>

@@ -395,6 +395,24 @@ the loss rises smoothly towards it. The game maps its own year onto the year's f
 **Shipping** [A]: the packed file goes into the mod with slice 1, with VOACAP named in `THIRD_PARTY_NOTICES.md` then; the same voacapl
 and grid give the same tables, so nothing generated is committed before.
 
+## The WARC bands (Radio 0.108.0, 30 Nov 2026)
+
+The owner's card of 30 Nov 2026, "The WARC bands (30, 17, 12 m)", after "What's next, other than testing?". It completes HF's amateur
+bands: the full run (above) had made every band's results, so the work was packing, Defs and kit, with no new run.
+
+| Piece | As built | Label |
+| --- | --- | --- |
+| Bands | 30 m 10.10 to 10.15 MHz, 17 m 18.068 to 18.168, 12 m 24.89 to 24.99; each at the frequency its table was run at (10.12, 18.10, 24.94) | Edges as commonly allocated, **unverified** against the ITU Radio Regulations |
+| Tables | Both packed with all eight bands: the sky's 11,823,933 bytes (from 7,564,407 for five), the ground wave's 55,408 (from 34,666) | `hf-tables.py pack`; `ground --repack`, new, packs the kept LFMF results without running it again |
+| Dipoles | A flat and an inverted V for each: 30 m 14 and 10 cells, 17 m 8 and 6, 12 m 6 and 4; gains, heights and masts as the 15 m pair's; no shortened kind, as for 15 and 10 m | [A], lengths at 1 m a cell as the others |
+| Multi-band kit | Every set naming 15 m and 10 m names the three too: the HF station, manpack, settlement radios and kits, the vehicle HF sets; the vehicle whips' gains set between their neighbours' | [A] |
+| Trap vertical | SWR 3:1 on the three, matched by the station's tuner: a common trap vertical's coils are tuned for 80, 40, 20, 15 and 10 m only | [A], 3:1 authored |
+| Long wire | SWR between its neighbours' figures; its own tuner matches it anyway | [A] |
+| Fan wires | The 80 m fan adds all seven higher bands, the 40 m fan six (30 m up), the 20 m fan four (17 m up); same steel and 0.5 dB each | [A]; the steel unchanged, a simplification |
+
+**Cost** [A]: the sky table is read once at load into memory, about 4.3 MB more; a call looks up one more band index per band a radio
+names, as before. Nothing new runs per tick. **Not yet tested in game.**
+
 ## Sources
 
 - The radio design, `radio-framework-design.md` (18 Oct 2026): the Phase 2 roadmap, the HF and NVIS rows, the sun.

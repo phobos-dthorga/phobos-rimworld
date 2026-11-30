@@ -128,8 +128,11 @@
         <bands>
           <li>PhobosRadio_HF80</li>
           <li>PhobosRadio_HF40</li>
+          <li>PhobosRadio_HF30</li>
           <li>PhobosRadio_HF20</li>
+          <li>PhobosRadio_HF17</li>
           <li>PhobosRadio_HF15</li>
+          <li>PhobosRadio_HF12</li>
           <li>PhobosRadio_HF10</li>
         </bands>
         <mode>PhobosRadio_VoiceSSB</mode>
@@ -160,8 +163,11 @@
         <bands>
           <li>PhobosRadio_HF80</li>
           <li>PhobosRadio_HF40</li>
+          <li>PhobosRadio_HF30</li>
           <li>PhobosRadio_HF20</li>
+          <li>PhobosRadio_HF17</li>
           <li>PhobosRadio_HF15</li>
+          <li>PhobosRadio_HF12</li>
           <li>PhobosRadio_HF10</li>
         </bands>
         <mode>PhobosRadio_VoiceSSB</mode>
@@ -193,8 +199,11 @@
         <bands>
           <li>PhobosRadio_HF80</li>
           <li>PhobosRadio_HF40</li>
+          <li>PhobosRadio_HF30</li>
           <li>PhobosRadio_HF20</li>
+          <li>PhobosRadio_HF17</li>
           <li>PhobosRadio_HF15</li>
+          <li>PhobosRadio_HF12</li>
           <li>PhobosRadio_HF10</li>
         </bands>
         <mode>PhobosRadio_VoiceSSB</mode>
@@ -302,8 +311,11 @@
     <gainByBand>
       <li><band>PhobosRadio_HF80</band><gainDbi>-18</gainDbi></li>
       <li><band>PhobosRadio_HF40</band><gainDbi>-11</gainDbi></li>
+      <li><band>PhobosRadio_HF30</band><gainDbi>-8.5</gainDbi></li>
       <li><band>PhobosRadio_HF20</band><gainDbi>-6</gainDbi></li>
+      <li><band>PhobosRadio_HF17</band><gainDbi>-5</gainDbi></li>
       <li><band>PhobosRadio_HF15</band><gainDbi>-4</gainDbi></li>
+      <li><band>PhobosRadio_HF12</band><gainDbi>-3</gainDbi></li>
       <li><band>PhobosRadio_HF10</band><gainDbi>-2</gainDbi></li>
     </gainByBand>
     <heightMetres>3</heightMetres>
@@ -317,8 +329,11 @@
     <gainByBand>
       <li><band>PhobosRadio_HF80</band><gainDbi>-12</gainDbi></li>
       <li><band>PhobosRadio_HF40</band><gainDbi>-7</gainDbi></li>
+      <li><band>PhobosRadio_HF30</band><gainDbi>-5</gainDbi></li>
       <li><band>PhobosRadio_HF20</band><gainDbi>-3</gainDbi></li>
+      <li><band>PhobosRadio_HF17</band><gainDbi>-2.5</gainDbi></li>
       <li><band>PhobosRadio_HF15</band><gainDbi>-2</gainDbi></li>
+      <li><band>PhobosRadio_HF12</band><gainDbi>-1.5</gainDbi></li>
       <li><band>PhobosRadio_HF10</band><gainDbi>-1</gainDbi></li>
     </gainByBand>
     <heightMetres>4</heightMetres>
@@ -344,8 +359,11 @@
     <gainByBand>
       <li><band>PhobosRadio_HF80</band><gainDbi>-16</gainDbi></li>
       <li><band>PhobosRadio_HF40</band><gainDbi>-10</gainDbi></li>
+      <li><band>PhobosRadio_HF30</band><gainDbi>-8</gainDbi></li>
       <li><band>PhobosRadio_HF20</band><gainDbi>-6</gainDbi></li>
+      <li><band>PhobosRadio_HF17</band><gainDbi>-5.5</gainDbi></li>
       <li><band>PhobosRadio_HF15</band><gainDbi>-5</gainDbi></li>
+      <li><band>PhobosRadio_HF12</band><gainDbi>-4.5</gainDbi></li>
       <li><band>PhobosRadio_HF10</band><gainDbi>-4</gainDbi></li>
     </gainByBand>
     <heightMetres>2</heightMetres>

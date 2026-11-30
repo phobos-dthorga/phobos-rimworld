@@ -135,4 +135,47 @@
     <channelWidthHz>3000</channelWidthHz>
     <upgradeFigure>hf10Band</upgradeFigure>
   </Phobos.Radio.BandDef>
+
+  <!-- The WARC bands (Radio, the owner's card of 30 Nov 2026: "The WARC bands (30, 17, 12 m)"): narrow bands between the others, as
+       commonly allocated since the 1979 World Administrative Radio Conference, edges not checked here against the ITU Radio Regulations
+       (unverified). Each at the frequency the HF tables were made at. They come with their own dipoles and on every multi-band set; 30 m
+       is by band plan for Morse and digital modes, which the game does not enforce. -->
+  <Phobos.Radio.BandDef>
+    <defName>PhobosRadio_HF30</defName>
+    <label>HF (30 m)</label>
+    <description>10.1 to 10.15 MHz. The quiet band between 40 m and 20 m, by custom for Morse and digital modes: regional by day and far by night, rarely closed.</description>
+    <lowMHz>10.1</lowMHz>
+    <highMHz>10.15</highMHz>
+    <centreMHz>10.12</centreMHz>
+    <obstructionFactor>0.5</obstructionFactor>
+    <path>Hf</path>
+    <channelWidthHz>3000</channelWidthHz>
+    <upgradeFigure>hf30Band</upgradeFigure>
+  </Phobos.Radio.BandDef>
+
+  <Phobos.Radio.BandDef>
+    <defName>PhobosRadio_HF17</defName>
+    <label>HF (17 m)</label>
+    <description>18.068 to 18.168 MHz. A daylight band for far places, between 20 m and 15 m, open longer than 15 m on a quiet sun.</description>
+    <lowMHz>18.068</lowMHz>
+    <highMHz>18.168</highMHz>
+    <centreMHz>18.1</centreMHz>
+    <obstructionFactor>0.5</obstructionFactor>
+    <path>Hf</path>
+    <channelWidthHz>3000</channelWidthHz>
+    <upgradeFigure>hf17Band</upgradeFigure>
+  </Phobos.Radio.BandDef>
+
+  <Phobos.Radio.BandDef>
+    <defName>PhobosRadio_HF12</defName>
+    <label>HF (12 m)</label>
+    <description>24.89 to 24.99 MHz. A daylight band for far places on a busy sun, between 15 m and 10 m; on a quiet sun often shut.</description>
+    <lowMHz>24.89</lowMHz>
+    <highMHz>24.99</highMHz>
+    <centreMHz>24.94</centreMHz>
+    <obstructionFactor>0.5</obstructionFactor>
+    <path>Hf</path>
+    <channelWidthHz>3000</channelWidthHz>
+    <upgradeFigure>hf12Band</upgradeFigure>
+  </Phobos.Radio.BandDef>
 </Defs>
