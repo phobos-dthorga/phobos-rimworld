@@ -1,7 +1,7 @@
 # Every machine is radio noise: the four-layer rule (30 Nov 2026)
 
-**Status (30 Nov 2026):** design only; nothing in it is built. The owner asked for this record the same day. Seven choices wait on
-the owner in `config/decisions.json` ([listed below](#choices-waiting-on-the-owner)). Row MN1 (a report, no game code) is the first
+**Status (30 Nov 2026):** design only; nothing in it is built. The owner asked for this record the same day, and answered its seven
+choices the same day ([the owner's choices](#the-owners-choices)). Row MN1 (a report, no game code) is the first
 slice the agent proposes.
 
 **The owner's idea**, 30 Nov 2026: "In order to handle as many things as possible within a player's game that could be sources of
@@ -52,7 +52,7 @@ a field wins (MN2).
 
 | Layer | What it reads | Who writes it | Example |
 | --- | --- | --- | --- |
-| **0. The player's word** [A] | A per-machine choice in the mod settings: noisy, quiet, or let the game guess | The player, in game | "My modded fridge is wrongly loud: quiet" |
+| **0. The player's word** [O] | A per-machine choice in the mod settings: noisy, quiet, or let the game guess | The player, in game | "My modded fridge is wrongly loud: quiet" |
 | **1. Named devices** [O] | `RadioNoiseExtension` on that ThingDef, by our XML or a tie-in | Us | The geothermal generator, −55 dBm at 1 m, 16 cells |
 | **2. By function** [O] | The Def's comps and classes (table below) | The function table, ours | Anything with `CompPowerPlantSolar`, or a mod's class that inherits from it |
 | **3. By group** [O] | The build-menu category (`designationCategory`): Power, Production, Temperature, Security, Joy, Misc... | The group table, ours | An unknown Production building |
@@ -83,13 +83,13 @@ likewise [C]. So the function test follows inheritance, most specific type first
 
 ### Strays (layer 4)
 
-A machine that no other layer knows gets **only** a low, capped "unknown electronics" figure **[authored]**, scaled by its power draw
+A machine that no other layer knows gets **only** a low, capped "unknown electronics" figure **[authored]** [O], scaled by its power draw
 right now, of the steady-hash kind. That way it is counted, but never louder than a machine we did classify. **MN1's report lists
 every stray**, so that each one we care about can be moved up into layers 1 to 3.
 
 ## Each field falls through on its own (MN2)
 
-A profile is several fields, and each one comes from the most specific layer that knows it, like a style sheet's cascade [A]:
+A profile is several fields, and each one comes from the most specific layer that knows it, like a style sheet's cascade [O]:
 
 | Field | Usually comes from |
 | --- | --- |
@@ -116,7 +116,7 @@ noon, without anyone writing a figure for that mod's panel.
 | MN5 | **Noise by band**: each kind carries a slope, falling with frequency, so HF suffers far more than UHF. The slope's source is ITU-R P.372's man-made noise curves ([P.372-18, 09/2026](https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.372-18-202609-I!!PDF-E.pdf), section 6.1); **its coefficients are not yet read** and go into `radio-reference-checks.md` before any figure is used | C# in the physics library, with its rule tests | Low |
 | MN6 | **Merging nearby sources**: every source in the same block of cells (8 × 8 [A]) becomes one source at their power-weighted centre. Forty sun lamps become a few sources | C# | None: no change a player can see beyond rounding. **Comes with MN2, never after it** |
 | MN7 | **Why it is noisy, shown**: the inspect pane and the link sheet say which layer decided, e.g. "Radio noise: by function (inverter), 1.2 kW → −62 dBm at 1 m" | C#, UI | None |
-| MN8 | **The setting: how far the game guesses machine noise**: named only / up to function / up to group / everything, strays included | C#, settings | Low. Default in `config/decisions.json` |
+| MN8 | **The setting: how far the game guesses machine noise**: named only / up to function / up to group / everything, strays included | C#, settings | Low. **Default: everything, strays included** [O] |
 | MN9 | **Noise along the power grid**: each power net carries the summed noise of the machines on it, at a fixed loss **[authored]**; a radio station on that net hears it wherever the machine is. A station on its own net, fed by its own battery, is quieter | C# | Low |
 | MN10 | **Chokes and line filters**: a ferrite choke fitted to one machine cuts its noise; a line filter on a power conduit cuts grid noise past it. The design lists them already ("ferrite chokes and filters (research)") | XML and C#: research, a fitting, a conduit | None: only helps |
 | MN11 | **Worn and broken machines arc**: below a share of its hit points **[authored]**, or while broken down (`CompBreakdownable` [C]), a machine is louder | C# | Low |
@@ -160,19 +160,21 @@ owner's colony (asked first, with a save first).
 **If merging is not enough** [A]: the next step is a coarse noise grid worked out once per snapshot (one figure per block), read at a
 cell in one lookup, with only the sources in the same block summed exactly. Built only if `perf.py` shows it is needed.
 
-## Choices waiting on the owner
+## The owner's choices
 
-In `config/decisions.json`, from this record, asked 30 Nov 2026:
+Asked in `config/decisions.json` on 30 Nov 2026, and removed from it once answered.
 
-| Decision | The agent's lean |
+The owner answered all seven on D'thorga Companion's Decisions page the same day, each as the agent leaned [O]:
+
+| Decision | The owner's answer |
 | --- | --- |
-| `machine-noise-fields-fall-through`: one profile from the first layer that knows the machine, or field by field? | Field by field |
-| `machine-noise-strays`: how strays are counted | A low, capped figure, scaled by watts |
-| `machine-noise-depth-default`: MN8's default depth | Everything, strays included |
-| `machine-noise-player-override`: a layer 0 in the settings? | Yes |
-| `machine-noise-band-slope`: noise by band (MN5) | A slope per kind, from ITU-R P.372, once read |
-| `machine-noise-on-the-grid`: noise along the power grid (MN9) | Yes, with the second slice |
-| `machine-noise-worn-machines-arc`: worn and broken machines louder (MN11) | Yes |
+| `machine-noise-fields-fall-through`: one profile from the first layer that knows the machine, or field by field? | **Field by field** (MN2) |
+| `machine-noise-strays`: how strays are counted | **A low, capped figure, scaled by watts** (layer 4) |
+| `machine-noise-depth-default`: MN8's default depth | **Everything, strays included** |
+| `machine-noise-player-override`: a layer 0 in the settings? | **Yes, in the mod settings** (MN3) |
+| `machine-noise-band-slope`: noise by band (MN5) | **A slope per kind of noise, from ITU-R P.372**, once read |
+| `machine-noise-on-the-grid`: noise along the power grid (MN9) | **Yes, with the grid slice** |
+| `machine-noise-worn-machines-arc`: worn and broken machines louder (MN11) | **Yes** |
 
 ## Slices the agent proposes [A]
 
