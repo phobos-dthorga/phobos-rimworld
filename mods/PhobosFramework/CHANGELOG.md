@@ -25,6 +25,22 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.397.0] - 2026-12-01 - Draft
+
+Convoys run their engines at a halt, and trailers stay hitched coming into a map
+
+### Added
+
+- **A stopped convoy can run its engines on the world map**: the Run engines button idles every engine that starts, so air brakes pump up and hydraulics come up to pressure without going into the map (the owner's report of 1 Dec 2026). Fuel burns at idle; a convoy with somewhere to go sets off by itself once nothing holds it back, and the switch goes off as it moves. Not yet tested in game: row 904.
+
+### Fixed
+
+- **A hitched trailer no longer comes off when its convoy goes into a map**: a convoy comes in at the map's edge, where the place in line behind its vehicle was off the map, so the trailer was set down unhitched. Now the vehicle is moved forward over clear ground until the trailer stands in line behind it, still hitched (the owner's report of 1 Dec 2026). Not yet tested in game: row 905.
+
+### Save compatibility
+
+- A caravan saves whether it is running its engines; an older save loads with it off.
+
 ## [0.396.0] - 2026-12-01 - Draft
 
 Remote driving says what is missing

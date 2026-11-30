@@ -1161,7 +1161,10 @@ public sealed class Powertrain
             VehicleFuel.GiveBack(comp.Vehicle, (float)(share * fuel.FuelCapacity), FuelUse.Engine, comp);
             if (Seen.Wants("vehicles.descent-regen", comp.Vehicle)) Seen.Note("vehicles.descent-regen", comp.Vehicle, Result.RegenKw.ToString("0") + " kW");
         }
-        if (!followsModel && tuned == 1) return;
+        // Framework 0.397.0: a halted convoy running its engines on the world map (CaravanIdling). Vehicle Framework burns nothing for a caravan
+        // that stands, so its idle is ours to burn, as Vehicle Framework would burn it idling on a map, whatever the fuel setting.
+        bool idleOffMap = !comp.Vehicle.Spawned && comp.EngineRunningRaw && !comp.Moving;
+        if (!followsModel && tuned == 1 && !idleOffMap) return;
         // Standing work turns the engine with nobody driving (Framework 0.131.0): the model burns for it too, where the work says it may
         // and the fuel follows the model; otherwise the work burns its own fixed rate, as before.
         bool working = comp.WorkTurningEngine && followsModel && comp.WorkFuelFromModel;
@@ -1173,7 +1176,8 @@ public sealed class Powertrain
         double vfPerHour = onMap ? fuel.FuelEfficiency / 24.0 : FuelRules.WorldPerHour(fuel.ConsumptionRateWorldPerTick, ElapsedRule.TicksPerHour);
         double vfShare = !comp.EngineRunningRaw ? 0 : comp.Moving ? 1 : onMap ? FuelRateRule.FrameworkIdleShare : 0;
         // The ledger's shaft power is burned with the drive's, on the same Willans line (step S1).
-        double modelShare = FittingRule.TunedFuelShare(followsModel ? FuelKwNow(comp.Engine, comp.WorkFuelFromModel) / NominalCruiseFuelKw : vfShare, tuned);
+        double modelShare = FittingRule.TunedFuelShare(followsModel ? FuelKwNow(comp.Engine, comp.WorkFuelFromModel) / NominalCruiseFuelKw
+            : idleOffMap ? FuelRateRule.FrameworkIdleShare : vfShare, tuned);
         double perHour = FuelRules.ExtraPerHour(vfPerHour, vfShare, modelShare);
         // Step S2 (Framework 0.130.0): through the one fuel service, so the vehicle can say what it burns and why.
         if (perHour > 0) VehicleFuel.Burn(comp.Vehicle, (float)(perHour * hours), FuelUse.Engine, comp);

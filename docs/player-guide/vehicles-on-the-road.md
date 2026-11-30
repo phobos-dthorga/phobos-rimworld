@@ -265,6 +265,12 @@ world map's terrain tab shows each tile's elevation; a map is as high as its til
 - **A convoy is told when the snow comes**: its inspect pane says in how many days snow reaches the
   ground where it stands, or lifts, and the same for where it is going. Snow makes the going slower and thirstier, so leave before
   it or wait.
+- **A convoy held back by its air brakes, or wanting hydraulic pressure, can run its engines where it stands**: press **Run
+  engines** on the stopped caravan. Every engine that starts idles, burning fuel at idle, until the air is up; a convoy with
+  somewhere to go then sets off by itself, and the switch goes off as it moves. No need to go into the map.
+- **A trailer stays hitched when a convoy goes into a map**: the convoy comes in at the edge, and its vehicle is moved forward
+  until the trailer stands in line behind it. Only where there is no clear ground ahead is the trailer set down beside it,
+  unhitched, with a message.
 - **Repairs and jump-starts work on the world map; services and coolant top-ups need a map.** In a stopped caravan with a
   mechanic, press **Repair**; the parts can be anywhere in the convoy's cargo.
 - **The vehicle's systems keep running on the world map**: the three tabs work on a caravan, wear goes on, and a night heater

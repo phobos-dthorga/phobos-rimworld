@@ -520,6 +520,10 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     /// world-map checks; null when it may.</summary>
     public string? MoveRefusal { get; private set; }
 
+    /// <summary>Why the engine will not start now (a flat battery, a cold crank), cached beside <see cref="MoveRefusal"/> at each update
+    /// (Framework 0.397.0): a halted convoy running its engines on the world map leaves such a vehicle's engine off. Null when it starts.</summary>
+    public string? StartRefusal { get; private set; }
+
     /// <summary>
     /// Why colonists should not take this vehicle out on their own now, or null: a stage carrying <see cref="Effect_KeepFromWorkTrips"/>
     /// (boiling over, nearly out of coolant, no oil pressure; Framework 0.183.0, VW8). The player's orders are never refused by it. Cached
@@ -1225,6 +1229,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
             History.Sample(states, now);
             string? refusalBefore = MoveRefusal;
             MoveRefusal = FirstRefusal(draft: false);
+            StartRefusal = FirstRefusal(draft: true);
             WorkTripRefusal = FirstWorkTripRefusal();
             if (MoveRefusal != refusalBefore && VehicleSystemsMod.Logger.DebugEnabled)
             {
@@ -1274,7 +1279,10 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
             if (catchingUpFor != null) Seen.Note("vehicles.trailer-towed-world", vehicle);
             else Seen.Note("vehicles.trailer-towed", vehicle);
         }
-        EngineRunning = hasFuel && (drafted || caravanMoving || flying);
+        // Framework 0.397.0 (the owner's report of 1 Dec 2026): a halted convoy told to run its engines idles them on the world map, so the
+        // air brakes' compressor and the hydraulic pump work without going into the map. Not a trailer (no engine), nor one that will not start.
+        bool idling = caravan != null && !caravanMoving && !IsTrailer && StartRefusal == null && CaravanIdling.On(caravan);
+        EngineRunning = hasFuel && (drafted || caravanMoving || flying || idling);
         EngineRunningRaw = EngineRunning;
         // Framework 0.252.0: an aircraft's engines light in turn from Vehicle Framework's own sign that the engine is on.
         StartSequence.Note(EngineRunningRaw);
@@ -2704,6 +2712,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         Conditions.EvaluateAll();
         RecacheStatFactors();
         MoveRefusal = FirstRefusal(draft: false);
+        StartRefusal = FirstRefusal(draft: true);
         WorkTripRefusal = FirstWorkTripRefusal();
         HealthViewVersion++;
         // A hit that shorts the wiring (G12, Framework 0.123.0) puts its circuits out at once, not at the next update; a repair brings them back.

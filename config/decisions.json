@@ -40,6 +40,27 @@
    "why": "One real engine for two CH-47-shaped helicopters is less to keep, and the generic one already borrows from the T55",
    "from": "docs/development/transport-helicopters.md",
    "asked": "2026-12-01"
+  },
+  {
+   "id": "caravan-idle-auto",
+   "question": "Should a halted convoy run its engines by itself when its air brakes hold it back?",
+   "context": "Framework 0.397.0 added a Run engines button on a stopped caravan. A convoy that has somewhere to go could instead start idling by itself whenever a vehicle's air or hydraulics hold it back, as a driver would.",
+   "options": [
+    {
+     "id": "button",
+     "label": "Button only",
+     "detail": "The player presses Run engines; no fuel burns unless asked"
+    },
+    {
+     "id": "auto",
+     "label": "By itself too",
+     "detail": "A convoy with a destination idles until it can go; a setting to turn it off"
+    }
+   ],
+   "lean": "button",
+   "why": "Fuel is never spent without the player's word, and no new setting is needed; the caravan's text already says why it waits",
+   "from": "docs/player-guide/vehicles-on-the-road.md",
+   "asked": "2026-12-01"
   }
  ]
 }

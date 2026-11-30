@@ -324,7 +324,7 @@
   <PhobosVehicleSystems_MsgWiringShorted>A hit has shorted the {VEHICLE}'s wiring: the {LOADS} no longer work. Repairing the damaged part puts them right.</PhobosVehicleSystems_MsgWiringShorted>
   <PhobosVehicleSystems_MsgSteeringFluidLow>The {VEHICLE}'s power steering is low on fluid. A mechanic can top it up.</PhobosVehicleSystems_MsgSteeringFluidLow>
   <PhobosVehicleSystems_MsgSteeringHeavy>The {VEHICLE}'s power steering has failed, and the driver crawls with the heavy wheel. Repair the steering pump and top up its fluid.</PhobosVehicleSystems_MsgSteeringHeavy>
-  <PhobosVehicleSystems_RefuseAirBrakes>The {VEHICLE}'s air brakes are still held on. Leave the engine running a few minutes to build air pressure.</PhobosVehicleSystems_RefuseAirBrakes>
+  <PhobosVehicleSystems_RefuseAirBrakes>The {VEHICLE}'s air brakes are still held on. Leave the engine running a few minutes to build air pressure; on the road, use the convoy's Run engines.</PhobosVehicleSystems_RefuseAirBrakes>
   <PhobosVehicleSystems_RefuseLiftOff>The {VEHICLE}'s engines cannot lift it as it is: too heavy for this heat, or with engines out. Unload some cargo or passengers, repair its engines, or wait for cooler air.</PhobosVehicleSystems_RefuseLiftOff>
   <PhobosVehicleSystems_RefuseRaisingSteam>The {VEHICLE} has too little steam to move. Keep it drafted with its fire lit until the boiler is up to pressure: from cold that takes hours.</PhobosVehicleSystems_RefuseRaisingSteam>
   <PhobosVehicleSystems_RefusePlugMelted>The {VEHICLE}'s fusible plug has melted and its boiler is vented. A mechanic must fit a new plug before it can raise steam again.</PhobosVehicleSystems_RefusePlugMelted>
@@ -431,6 +431,11 @@
   <PhobosVehicleSystems_CannotJumpStartNoDonorCaravan>No other vehicle in the caravan has the charge to give the {VEHICLE}, and no booster pack aboard has a start left.</PhobosVehicleSystems_CannotJumpStartNoDonorCaravan>
   <PhobosVehicleSystems_CannotJumpStartNoHelper>Nobody in the caravan is able to jump-start the {VEHICLE}.</PhobosVehicleSystems_CannotJumpStartNoHelper>
   <PhobosVehicleSystems_CaravanRefusal>{VEHICLE}: {REASON}</PhobosVehicleSystems_CaravanRefusal>
+  <!-- Framework 0.397.0: a halted convoy runs its engines on the world map, for the air brakes and the hydraulics. -->
+  <PhobosVehicleSystems_CaravanRunEngines>Run engines</PhobosVehicleSystems_CaravanRunEngines>
+  <PhobosVehicleSystems_CaravanRunEnginesDesc>Idle every vehicle's engine while the convoy stands, as a driver would before setting off: air brakes pump up, hydraulics come up to pressure, and fuel burns at idle. A vehicle whose engine will not start stays off. If the convoy has somewhere to go, it sets off by itself once nothing holds it back, and this switches off as it moves.</PhobosVehicleSystems_CaravanRunEnginesDesc>
+  <PhobosVehicleSystems_CaravanRunEnginesLine>Engines running while it stands.</PhobosVehicleSystems_CaravanRunEnginesLine>
+  <PhobosVehicleSystems_CaravanRunEnginesSetOff>{CARAVAN} has set off: its engines ran until nothing held it back.</PhobosVehicleSystems_CaravanRunEnginesSetOff>
   <PhobosVehicleSystems_CaravanCapExplanation>{VEHICLE} held to {CAP} of its speed by its engine or the ground</PhobosVehicleSystems_CaravanCapExplanation>
 
   <!-- Tuning in Vehicle Framework's per-vehicle settings window (settings text, so it may name things plainly) -->

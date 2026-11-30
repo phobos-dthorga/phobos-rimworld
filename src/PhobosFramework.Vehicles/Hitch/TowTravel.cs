@@ -114,6 +114,7 @@ public sealed partial class CompPhobosHitch : IThingHolder
         }
         int now = Find.TickManager.TicksGame;
         if (now < nextSetDownTry) return;
+        MakeRoomBehind(towed, props, map);
         (double hx, double hz) = HitchPoint();
         TrailerPose ideal = HitchRule.AxleFor(hx, hz, Heading(), props.HitchToAxle);
         (double cx, double cz) = HitchRule.CentreOf(ideal, props.AxleToCentre);
@@ -156,6 +157,46 @@ public sealed partial class CompPhobosHitch : IThingHolder
                     new LookTargets(Vehicle, towed), MessageTypeDefOf.NeutralEvent);
             }
         }
+    }
+
+    /// <summary>Most cells a vehicle is moved forward on arrival to make room behind it for what it tows (authored: a long trailer's length).</summary>
+    const int MostArrivalNudge = 12;
+
+    /// <summary>
+    /// Framework 0.397.0 (the owner's report of 1 Dec 2026: hitched trailers came off whenever a convoy went into a map). A convoy comes in at
+    /// the map's edge facing inward, so the place in line behind the vehicle was off the map and the trailer was set down let go (the
+    /// fault-read's H3 rule, below). First the vehicle is moved forward into the map, a cell at a time over clear ground, to the first place
+    /// where the trailer stands in line behind it; found nowhere, it stays where it came in and the old rule applies.
+    /// </summary>
+    void MakeRoomBehind(VehiclePawn towed, TowGeometry props, Map map)
+    {
+        if (Vehicle.vehiclePather is { Moving: true } || InLineFits(towed, props, map, 0, 0)) return;
+        double radians = Heading() * System.Math.PI / 180.0;
+        double dx = System.Math.Sin(radians), dz = System.Math.Cos(radians);
+        IntVec3 from = Vehicle.Position;
+        Rot4 rotation = Vehicle.Rotation;
+        int most = System.Math.Min(MostArrivalNudge, towed.def.Size.z + Vehicle.def.Size.z + 2);
+        for (int k = 1; k <= most; k++)
+        {
+            int ox = (int)System.Math.Round(k * dx), oz = (int)System.Math.Round(k * dz);
+            if (ox == 0 && oz == 0) continue;
+            var cell = new IntVec3(from.x + ox, 0, from.z + oz);
+            // Over clear ground only: whatever stands in the way ends the search, as the vehicle could not drive through it.
+            if (!Clear(Vehicle.VehicleRect(cell, rotation), map, towed)) return;
+            if (!InLineFits(towed, props, map, ox, oz)) continue;
+            Vehicle.Position = cell;
+            // Seen in play (row 905): moved forward on arrival, so what it tows came down in line behind it.
+            if (Seen.Wants("vehicles.trailer-arrival-room", towed)) Seen.Note("vehicles.trailer-arrival-room", towed, Vehicle.LabelShort, k.ToString());
+            return;
+        }
+    }
+
+    /// <summary>Whether the towed vehicle would stand clear in line behind this one, were this one moved by so many cells.</summary>
+    bool InLineFits(VehiclePawn towed, TowGeometry props, Map map, int offsetX, int offsetZ)
+    {
+        (double hx, double hz) = HitchPoint();
+        TrailerPose ideal = HitchRule.AxleFor(hx + offsetX, hz + offsetZ, Heading(), props.HitchToAxle);
+        return PoseFits(ideal, props, towed, map);
     }
 
     /// <summary>A towed thing with no tow geometry left (its Def changed): it comes down near the vehicle, let go.</summary>

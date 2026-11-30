@@ -22,6 +22,15 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
 {
     VehicleCaravan? Caravan => parent as VehicleCaravan;
 
+    /// <summary>Whether the convoy runs its engines while it stands (Framework 0.397.0); <see cref="CaravanIdling"/> decides and sets it. Saved.</summary>
+    public bool RunEngines;
+
+    public override void PostExposeData()
+    {
+        base.PostExposeData();
+        Scribe_Values.Look(ref RunEngines, "PhobosCaravan_RunEngines");
+    }
+
     static IEnumerable<CompPhobosVehicleSystems> Comps(VehicleCaravan caravan) =>
         caravan.VehiclesListForReading.Select(v => v.GetComp<CompPhobosVehicleSystems>()).Where(c => c != null && c.Usable)!;
 
@@ -60,6 +69,8 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
             // Framework 0.317.0 (EM30, EM34): the running survey and the water bore, each on its own line.
             lines.AddRange(RoadWork.InspectLines(caravan));
         }
+        // Framework 0.397.0: running its engines at a halt.
+        if (RunEngines) lines.Add("PhobosVehicleSystems_CaravanRunEnginesLine".Translate().Resolve());
         foreach (CompPhobosVehicleSystems comp in Comps(caravan))
         {
             if (comp.MoveRefusal != null)
@@ -119,6 +130,9 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
             Gizmo? refuel = CargoRefuel.Toggle(comp.Vehicle, comp);
             if (refuel != null) yield return refuel;
         }
+        // Framework 0.397.0: run the engines at a halt, for the air brakes and the hydraulics.
+        Gizmo? runEngines = CaravanIdling.Toggle(caravan);
+        if (runEngines != null) yield return runEngines;
         // Framework 0.199.0: lay a depot here, swap with one, refuel from one (docs/development/vehicle-depots.md).
         foreach (Gizmo depot in DepotGizmos.For(caravan)) yield return depot;
     }
@@ -128,6 +142,8 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
     {
         if ((Find.TickManager.TicksGame + parent.ID) % GenTicks.TickRareInterval != 0 || Caravan is not { } caravan) return;
         using (PhobosTiming.Measure("caravan refuel from cargo")) CargoRefuel.Tick(caravan);
+        // Framework 0.397.0: a convoy that ran its engines at a halt lets the switch go once it moves.
+        if (RunEngines) CaravanIdling.Look(caravan);
     }
 }
 
