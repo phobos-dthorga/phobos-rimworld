@@ -9,5 +9,15 @@
   <PhobosRadioNeighbour_No>Decline</PhobosRadioNeighbour_No>
   <PhobosRadioNeighbour_Busy>{COLONIST} cannot take the call now.</PhobosRadioNeighbour_Busy>
   <PhobosRadioNeighbour_CannotNow>{COLONIST} cannot take the call now: busy, out of radio touch, or the neighbours no longer talk to us.</PhobosRadioNeighbour_CannotNow>
+  <!-- The regional net (Radio 0.121.0, RN25). Agent-authored, for the owner's review. -->
+  <PhobosRadioRegional_Label>{FROM} asks us to pass a message on</PhobosRadioRegional_Label>
+  <PhobosRadioRegional_Text>A call comes in by radio from {SETTLEMENT}, a settlement of {FROM}. They cannot reach {TOSETTLEMENT} of {TO} on their own radio, but our station hears both.\n\nThey ask us to pass on {WHAT}. {COLONIST}, our best with people, could spend half an hour on the radio relaying it. Both would be grateful: {GOODWILL} goodwill from each once it is done, and the two will think a little better of each other. Saying no costs nothing.</PhobosRadioRegional_Text>
+  <PhobosRadioRegional_WhatHelp>a call for help to their friends at {TO}</PhobosRadioRegional_WhatHelp>
+  <PhobosRadioRegional_WhatTrade>a trade request for {TO}</PhobosRadioRegional_WhatTrade>
+  <PhobosRadioRegional_WhatNews>news for {TO}</PhobosRadioRegional_WhatNews>
+  <PhobosRadioRegional_Accepted>{COLONIST} is passing traffic from {FROM} on to {TO}.</PhobosRadioRegional_Accepted>
+  <PhobosRadioRegional_Done>{COLONIST} passed {FROM}'s traffic on to {TO}: {GOODWILL} goodwill from each.</PhobosRadioRegional_Done>
+  <PhobosRadioRegional_DoneCloser>{COLONIST} passed {FROM}'s traffic on to {TO}: {GOODWILL} goodwill from each, and the two think a little better of each other.</PhobosRadioRegional_DoneCloser>
+  <PhobosRadioRegional_NonePossible>No two neighbours in radio reach need our station to pass traffic between them, or nobody is free to do it.</PhobosRadioRegional_NonePossible>
   <PhobosRadioNeighbour_NoneToAsk>No neighbour in radio reach has anyone to ask for.</PhobosRadioNeighbour_NoneToAsk>
 </LanguageData>

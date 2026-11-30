@@ -9,8 +9,8 @@ operator decides" (RN4 with RN4b, RN5), is built in Radio Framework 0.73.0
 4, "the world answers", is [designed](#slice-4-the-world-answers-radio-framework-0770-and-0800-29-nov-2026): RN32, each settlement's own
 kit, is built in Radio Framework 0.77.0 (row 821); RN24, RN11, RN12, RN13 and RN14 in 0.80.0 (rows 822 to 826), with the first forms of
 [word of mouth](#group-g-word-of-mouth-where-there-is-no-radio) (RN44, RN45; the owner's direction, row 832); the rest of word of mouth (RN45's held warning, RN46 to RN49) in Radio Framework 0.81.0 ([designed and built](#word-of-mouth-the-rest-of-group-g-radio-framework-0810-29-nov-2026), rows 835 to 839). Slice 5, "the network", is [designed](#slice-5-the-network-radio-framework-0820-and-0830-dthorga-framework-03870-29-nov-2026): RN3, RN28, RN29 and RN30 (with the least of EW17) are built in Radio Framework 0.82.0 (rows 840 to 842), RN18 and RN27 in Radio Framework 0.83.0 with D'thorga Framework 0.387.0 (rows 843 and 844). [Slice 6](#slice-6-the-owners-five-1-dec-2026),
-the owner's five of 1 Dec 2026: RN19, a person as a relay, is built in Radio Framework 0.120.0 (row 914); RN25, RN26, RN31 and RN43 are
-designed. None tested in game. Every other
+the owner's five of 1 Dec 2026: RN19, a person as a relay, is built in Radio Framework 0.120.0 (row 914), RN25, the regional net, in 0.121.0 (row 915);
+RN26, RN31 and RN43 are designed. None tested in game. Every other
 row is a proposal with the agent's lean. The owner chose by card which groups go deepest and first, and answered the record's four
 questions the same day (below).
 
@@ -881,7 +881,7 @@ the Decisions page (`relay-classes-between-tiles`).
   map's noise snapshot), `RadioUrgent` (calls and sightings through it). Seen in play: `radio.person-relay`, cases help and sighting, with
   the hop's margin. Test row 914.
 
-### RN25, the regional net (designed)
+### RN25, the regional net (Radio Framework 0.121.0)
 
 - **When**: once a game hour, a chance roll (on average every 8 days [A]) for each home map with a working station, while **neighbours'
   calls** are on (the setting this rides on). Of the settlements in reach (`RadioDiplomacy.InReach`, one a faction, kept an hour), a pair
@@ -897,6 +897,10 @@ the Decisions page (`relay-classes-between-tiles`).
   are not built. **Risk**: none.
 - **Cost**: one roll a game hour; on a hit, the reach list (already kept an hour) and one world link sum for each pair, at most 28
   pairs for eight factions [A], and a look over the colonists for the best at Social.
+- **As built**: `Services/RadioRegionalNet.cs`; the call itself is a neighbour's call with a second faction (`RadioNeighbours.Accept`,
+  saved under `PhobosRadioNeighbourRelayTo`; the letter keeps it as `PhobosRadioNeighbourPassTo`), with the same job, channel and
+  standing order. The two factions' goodwill moves only where the game allows it (not for permanent enemies, nor under a quest's lock).
+  Dev action "Regional net: neighbour asks us to relay now". Seen in play: `radio.regional-net`, cases closer and goodwill. Test row 915.
 
 ### RN26, the trade net (designed)
 

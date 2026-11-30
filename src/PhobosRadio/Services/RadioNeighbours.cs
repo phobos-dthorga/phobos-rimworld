@@ -19,8 +19,10 @@ public static class RadioNeighbours
 {
     private static Dictionary<Pawn, Faction> callFaction = new();
     private static Dictionary<Pawn, SkillDef> callSkill = new();
-    private static List<Pawn>? factionKeys, skillKeys;
-    private static List<Faction>? factionValues;
+    /// <summary>Radio 0.121.0 (RN25): for a call that passes traffic on, the faction it goes to.</summary>
+    private static Dictionary<Pawn, Faction> relayTo = new();
+    private static List<Pawn>? factionKeys, skillKeys, relayKeys;
+    private static List<Faction>? factionValues, relayValues;
     private static List<SkillDef>? skillValues;
     /// <summary>When a neighbour whose call nobody heard tries once more (Radio 0.73.0, RN4), or -1. Not saved [A]: a load forgets it.</summary>
     private static int retryAt = -1;
@@ -33,6 +35,7 @@ public static class RadioNeighbours
     {
         callFaction = new Dictionary<Pawn, Faction>();
         callSkill = new Dictionary<Pawn, SkillDef>();
+        relayTo = new Dictionary<Pawn, Faction>();
         retryAt = -1;
         retrying = false;
     }
@@ -42,12 +45,15 @@ public static class RadioNeighbours
     {
         Scribe_Collections.Look(ref callFaction, "PhobosRadioNeighbourFaction", LookMode.Reference, LookMode.Reference, ref factionKeys, ref factionValues);
         Scribe_Collections.Look(ref callSkill, "PhobosRadioNeighbourSkill", LookMode.Reference, LookMode.Def, ref skillKeys, ref skillValues);
+        Scribe_Collections.Look(ref relayTo, "PhobosRadioNeighbourRelayTo", LookMode.Reference, LookMode.Reference, ref relayKeys, ref relayValues);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             callFaction ??= new Dictionary<Pawn, Faction>();
             callSkill ??= new Dictionary<Pawn, SkillDef>();
+            relayTo ??= new Dictionary<Pawn, Faction>();
             callFaction.RemoveAll(pair => pair.Key == null || pair.Value == null);
             callSkill.RemoveAll(pair => pair.Key == null || pair.Value == null || !callFaction.ContainsKey(pair.Key));
+            relayTo.RemoveAll(pair => pair.Key == null || pair.Value == null || !callFaction.ContainsKey(pair.Key));
         }
     }
 
@@ -130,10 +136,13 @@ public static class RadioNeighbours
         return RadioAdvice.InTouch(colonist) || RadioAdvice.NearestDesk(colonist, RadioNet.For(colonist.Map)) != null;
     }
 
-    /// <summary>The player said yes: the colonist goes to the radio for the rules' hour. From the letter.</summary>
-    public static void Accept(Faction faction, Settlement? settlement, Pawn colonist, SkillDef skill)
+    /// <summary>
+    /// The player said yes: the colonist goes to the radio for the rules' hour. From the letter. Since Radio 0.121.0 (RN25) a call may pass
+    /// traffic on to <paramref name="passTo"/>, a second faction: half an hour by the rules, and goodwill with both when done.
+    /// </summary>
+    public static void Accept(Faction faction, Settlement? settlement, Pawn colonist, SkillDef skill, Faction? passTo = null)
     {
-        if (!colonist.Spawned || !Free(colonist) || !FactionDoctors.Talks(faction))
+        if (!colonist.Spawned || !Free(colonist) || !FactionDoctors.Talks(faction) || (passTo != null && !FactionDoctors.Talks(passTo)))
         {
             Messages.Message("PhobosRadioNeighbour_CannotNow".Translate(colonist.LabelShort.Named("COLONIST")).Resolve(), MessageTypeDefOf.RejectInput, historical: false);
             return;
@@ -141,9 +150,11 @@ public static class RadioNeighbours
         Thing? desk = RadioAdvice.InTouch(colonist) ? null : RadioAdvice.NearestDesk(colonist, RadioNet.For(colonist.Map));
         callFaction[colonist] = faction;
         callSkill[colonist] = skill;
+        if (passTo != null) relayTo[colonist] = passTo;
         Job job = JobMaker.MakeJob(RadioNeighbourDefOf.PhobosRadio_NeighbourCallJob, desk == null ? LocalTargetInfo.Invalid : desk);
         // Radio 0.68.0: a call from a ham shack goes a little faster.
-        job.count = (int)(RadioRulesDef.Current.neighbourCallTicks / HamShack.Factor(desk ?? colonist));
+        int ticks = passTo != null ? RadioRulesDef.Current.regionalCallTicks : RadioRulesDef.Current.neighbourCallTicks;
+        job.count = (int)(ticks / HamShack.Factor(desk ?? colonist));
         colonist.jobs.StartJob(job, JobCondition.InterruptForced, null, resumeCurJobAfterwards: true);
         // Radio 0.38.0: a call with a settlement earns its QSL card, the first time.
         // Radio 0.62.0: the link the stations hold to that faction, kept a while by the search, gives the card its band and mode.
@@ -157,8 +168,10 @@ public static class RadioNeighbours
                 ? reached
                 : new FactionDoctorLink(faction, settlement, RadioRulesDef.Current.workableDb);
         }
-        RadioLog.Add(RadioLogKind.Neighbour, "PhobosRadioLog_NeighbourAccepted".Translate(colonist.LabelShort.Named("COLONIST"), faction.Name.Named("FACTION")).Resolve(),
-            link == null ? default : RadioQsl.ContactOf(link));
+        string accepted = passTo != null
+            ? "PhobosRadioRegional_Accepted".Translate(colonist.LabelShort.Named("COLONIST"), faction.Name.Named("FROM"), passTo.Name.Named("TO")).Resolve()
+            : "PhobosRadioLog_NeighbourAccepted".Translate(colonist.LabelShort.Named("COLONIST"), faction.Name.Named("FACTION")).Resolve();
+        RadioLog.Add(RadioLogKind.Neighbour, accepted, link == null ? default : RadioQsl.ContactOf(link));
         if (link != null) RadioQsl.Worked(link, colonist, colonist.Map.Tile, QslContact.Neighbour);
     }
 
@@ -177,6 +190,13 @@ public static class RadioNeighbours
         if (CallOf(colonist) is not { } call) return;
         callFaction.Remove(colonist);
         callSkill.Remove(colonist);
+        // Radio 0.121.0 (RN25): traffic passed on earns with both factions instead.
+        if (relayTo.TryGetValue(colonist, out Faction? to))
+        {
+            relayTo.Remove(colonist);
+            if (done) RadioRegionalNet.Done(colonist, call.faction, to);
+            return;
+        }
         if (!done || !FactionDoctors.Talks(call.faction)) return;
         int goodwill = RadioRulesDef.Current.neighbourGoodwill;
         call.faction.TryAffectGoodwillWith(Faction.OfPlayer, goodwill, canSendMessage: true, canSendHostilityLetter: false,
@@ -196,6 +216,8 @@ public class ChoiceLetter_PhobosNeighbourCall : ChoiceLetter
     private Pawn? colonist;
     private SkillDef? skill;
     private int expiresAt;
+    /// <summary>Radio 0.121.0 (RN25): the faction traffic is passed on to, for a call from the regional net; null for a neighbour's own call.</summary>
+    private Faction? passTo;
 
     public void Set(Faction asking, Settlement from, Pawn asked, SkillDef forSkill, int expires)
     {
@@ -211,6 +233,27 @@ public class ChoiceLetter_PhobosNeighbourCall : ChoiceLetter
         Label = "PhobosRadioNeighbour_Label".Translate(asking.Name.Named("FACTION"));
         Text = "PhobosRadioNeighbour_Text".Translate(asking.Name.Named("FACTION"), from.LabelCap.Named("SETTLEMENT"), asked.LabelShort.Named("COLONIST"),
             role.Named("ROLE"), forSkill.label.Named("SKILL"), RadioRulesDef.Current.neighbourGoodwill.Named("GOODWILL")).Resolve();
+    }
+
+    /// <summary>
+    /// A neighbour asks us to pass traffic on to another who cannot hear them (Radio 0.121.0, RN25): the colonist best at Social, for the rules'
+    /// half hour, for goodwill with both.
+    /// </summary>
+    public void SetRelay(Faction asking, Settlement from, Pawn asked, Faction to, Settlement toSettlement, string what, int expires)
+    {
+        faction = asking;
+        settlement = from;
+        colonist = asked;
+        skill = SkillDefOf.Social;
+        passTo = to;
+        expiresAt = expires;
+        relatedFaction = asking;
+        lookTargets = new LookTargets(asked);
+        radioMode = true;
+        Label = "PhobosRadioRegional_Label".Translate(asking.Name.Named("FROM"), to.Name.Named("TO"));
+        Text = "PhobosRadioRegional_Text".Translate(asking.Name.Named("FROM"), from.LabelCap.Named("SETTLEMENT"), to.Name.Named("TO"),
+            toSettlement.LabelCap.Named("TOSETTLEMENT"), what.Named("WHAT"), asked.LabelShort.Named("COLONIST"),
+            RadioRulesDef.Current.regionalGoodwill.Named("GOODWILL")).Resolve();
     }
 
     private bool Expired => Find.TickManager.TicksGame >= expiresAt;
@@ -230,7 +273,7 @@ public class ChoiceLetter_PhobosNeighbourCall : ChoiceLetter
             {
                 action = () =>
                 {
-                    RadioNeighbours.Accept(faction, settlement, colonist, skill);
+                    RadioNeighbours.Accept(faction, settlement, colonist, skill, passTo);
                     Find.LetterStack.RemoveLetter(this);
                 },
                 resolveTree = true,
@@ -254,6 +297,7 @@ public class ChoiceLetter_PhobosNeighbourCall : ChoiceLetter
         Scribe_References.Look(ref colonist, "PhobosRadioNeighbourColonist");
         Scribe_Defs.Look(ref skill, "PhobosRadioNeighbourSkill");
         Scribe_Values.Look(ref expiresAt, "PhobosRadioNeighbourExpires");
+        Scribe_References.Look(ref passTo, "PhobosRadioNeighbourPassTo");
     }
 }
 

@@ -30,6 +30,21 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.121.0] - 2026-12-01 - Draft
+
+The regional net
+
+### Added
+
+- **Your station can pass traffic between two neighbours who cannot hear each other** (the owner's pick of 1 Dec 2026, life on the
+  air RN25). About every 8 days, one asks by radio; say yes (or let the standing order to answer neighbours do it) and your colonist
+  best with people spends half an hour relaying it, for 2 goodwill from each and a little more goodwill between the two. It rides on
+  the setting for neighbours' calls. Not yet tested in game.
+
+### Save compatibility
+
+- Safe to add to a save; an accepted relay call is saved with the neighbours' calls.
+
 ## [0.120.0] - 2026-12-01 - Draft
 
 A person as a relay

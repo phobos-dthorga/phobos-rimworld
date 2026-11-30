@@ -427,6 +427,10 @@ Construction **6 or more**, free and in radio touch.
   the faction's goodwill rises by **5** once the hour is done.
 - **No** costs nothing. A letter left unanswered goes after 6 hours.
 - Setting: **Neighbours ask for help by radio**, on by default.
+- **The regional net** (from 0.121.0): when your stations reach two neighbours who cannot hear each other, now and then (about every 8
+  days) one asks you to **pass a message on** to the other: a call for help, a trade request, news. Yes sends your colonist best with
+  people to the radio for half an hour; both factions give **2** goodwill when it is done, and think a little better of each other. The
+  standing order **Answer neighbours** says yes by itself. A station between two neighbours makes a good hub.
 
 ## Station batteries and solar
 

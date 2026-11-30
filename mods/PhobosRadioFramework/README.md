@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.120.0, built 1 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.121.0, built 1 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -108,6 +108,8 @@ figures are here.
   framed certificate, or leave it be and hear busier bands.
 - **A person as a relay (0.120.0)**: a colonist whose radio can't reach home in an emergency is heard by one who can, who passes the
   call for help or the sighting on, a little slower and sometimes garbled.
+- **The regional net (0.121.0)**: two neighbours who cannot hear each other but both reach your station ask you to pass traffic on,
+  for goodwill from both.
 - **Calling other factions on the radio (0.53.0)**: right-click a radio station with a colonist selected to call a faction your radio
   reaches: a trader caravan (sooner from a near settlement, cheaper on a clean line), military aid, or a check-in. A marginal line can
   mishear; hostile listeners may ambush the trader. Allies in reach warn of raids. **Two settings, both on.** The console is untouched.

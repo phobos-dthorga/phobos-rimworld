@@ -795,6 +795,8 @@ public class GameComponent_RadioAdvice : GameComponent
             RadioFriends.LookOver();
             // Radio 0.36.0: by chance, a neighbour asks for a colonist on the radio.
             RadioNeighbours.Hourly();
+            // Radio 0.121.0 (RN25): by chance, a neighbour asks the colony's station to pass traffic on to another who cannot hear them.
+            RadioRegionalNet.Hourly();
             // Radio 0.66.0: a friendly group on a home map brings the QSL cards awaited by the bureau.
             RadioQsl.Bureau();
             // Radio 0.70.0: rare stations on the air, and listener cards.

@@ -191,6 +191,13 @@
     <personRelayRetryTicks>750</personRelayRetryTicks>
     <personRelayPauseTicks>180</personRelayPauseTicks>
     <personRelayMishearChance>0.5</personRelayMishearChance>
+    <!-- The regional net (Radio 0.121.0; life on the air, RN25). Agent defaults, authored: a request about every 8 days; the first eight
+         settlements in reach paired up; half an hour on the radio; 2 goodwill from each faction, and 1 between the two. -->
+    <regionalMtbDays>8</regionalMtbDays>
+    <regionalSettlementsLooked>8</regionalSettlementsLooked>
+    <regionalCallTicks>1250</regionalCallTicks>
+    <regionalGoodwill>2</regionalGoodwill>
+    <regionalBetweenGoodwill>1</regionalBetweenGoodwill>
 
     <!-- The vanilla heater turns 175 W into 21 heat per second (Core, Buildings_Temperature.xml). -->
     <heatPerWattSecond>0.12</heatPerWattSecond>

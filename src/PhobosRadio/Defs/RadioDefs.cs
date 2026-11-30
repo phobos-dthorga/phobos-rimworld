@@ -632,6 +632,17 @@ public class RadioRulesDef : Def
     /// <summary>The chance a call relayed over a faint hop loses its detail on the way.</summary>
     public float personRelayMishearChance = 0.5f;
 
+    // The regional net (Radio 0.121.0; docs/development/radio-life-on-the-air.md, RN25). Every figure authored, for the owner to revise.
+    /// <summary>Days on average between two neighbours' requests to pass traffic on, while neighbours' calls are on.</summary>
+    public float regionalMtbDays = 8f;
+    /// <summary>How many of the settlements in reach are paired up, at most (eight give 28 pairs, each one world link sum).</summary>
+    public int regionalSettlementsLooked = 8;
+    /// <summary>How long passing traffic on takes, in ticks (half an hour).</summary>
+    public int regionalCallTicks = 1250;
+    /// <summary>The goodwill each faction gives when it is done, and how much closer the two come to each other.</summary>
+    public int regionalGoodwill = 2;
+    public int regionalBetweenGoodwill = 1;
+
     /// <summary>
     /// Heat pushed into the room per watt of waste per second. The vanilla heater turns 175 W into
     /// 21 heat per second, so 0.12 (read from Core's Buildings_Temperature.xml, 19 Oct 2026).

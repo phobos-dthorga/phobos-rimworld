@@ -88,6 +88,10 @@ public static class RadioDebugActions
     [DebugAction(Category, "Neighbour asks for help now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void NeighbourAsksNow() => RadioNeighbours.TryAsk(forced: true);
 
+    /// <summary>Radio 0.121.0 (RN25): two neighbours who cannot hear each other ask us to pass traffic on, now.</summary>
+    [DebugAction(Category, "Regional net: neighbour asks us to relay now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void RegionalRelayNow() => RadioRegionalNet.TryRelay(forced: true);
+
     /// <summary>Radio 0.73.0 (RN4): who on this map is listening for calls now, and who the selective call would wake. Reads only.</summary>
     [DebugAction(Category, "Radio watch: who is listening", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void WhoIsListening()
