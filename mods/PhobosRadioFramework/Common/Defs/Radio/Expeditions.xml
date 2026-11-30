@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    DX expeditions (Radio 0.117.0; docs/development/radio-contests-and-expeditions.md, the owner's cards of 1 Dec 2026). The expedition's
+    station, never on a map: every HF band, 500 W into an upright antenna at 3 dBi on 10 m (authored: expeditions run amplifiers and
+    verticals by the sea). A modder changes its kit here.
+  -->
+  <ThingDef>
+    <defName>PhobosRadio_Expedition</defName>
+    <label>DX expedition's station</label>
+    <description>The radios of a DX expedition in a far place. It never stands on a map.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <graphicData>
+      <texPath>Phobos/Radio/World/RelayMast</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Never</tickerType>
+    <selectable>false</selectable>
+    <alwaysHaulable>false</alwaysHaulable>
+    <tradeability>None</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_HF160</li>
+          <li>PhobosRadio_HF80</li>
+          <li>PhobosRadio_HF40</li>
+          <li>PhobosRadio_HF30</li>
+          <li>PhobosRadio_HF20</li>
+          <li>PhobosRadio_HF17</li>
+          <li>PhobosRadio_HF15</li>
+          <li>PhobosRadio_HF12</li>
+          <li>PhobosRadio_HF10</li>
+        </bands>
+        <mode>PhobosRadio_VoiceSSB</mode>
+        <transmitPowerWatts>500</transmitPowerWatts>
+        <noiseFigureDb>6</noiseFigureDb>
+        <antennaGainDbi>3</antennaGainDbi>
+        <antennaHeightMetres>10</antennaHeightMetres>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- Sitting at an HF station calling the expedition through its pile-up. -->
+  <JobDef>
+    <defName>PhobosRadio_WorkExpedition</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosWorkExpedition</driverClass>
+    <reportString>calling a DX expedition through the pile-up.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <!-- Worked a DX expedition: a memory, +6 for three days (authored). -->
+  <ThoughtDef>
+    <defName>PhobosRadio_WorkedExpedition</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>worked the DX expedition</label>
+        <description>Hours in the pile-up, and then they came back with my call. A far, rare place in my logbook.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

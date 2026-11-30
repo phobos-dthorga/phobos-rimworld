@@ -195,6 +195,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [QSL cards, worked out](radio-qsl-cards.md) (28 Nov 2026): callsigns, grid locators, notes; a drawn front and back. Built (0.58.0, 0.59.0).
 - [QSL cards in play](radio-qsl-in-play.md) (28 Nov 2026): cards as books, the bureau, the wall, awards, rare stations. Designed.
 - [HF: the radio's Phase 2](radio-hf.md) (27 Nov 2026): skywave, NVIS, band conditions and kit. Slice 1 built (0.62.0); skywave next.
+- [Contests and DX expeditions](radio-contests-and-expeditions.md) (1 Dec 2026): the owner's five cards; DX expeditions built (0.118.0), contests designed.
 - [HF station upgrades, new antennas and three more bands](radio-hf-upgrades.md) (30 Nov 2026): the owner's 12 cards; slice A built (0.86.0), B to G designed.
 - [Radio to orbit and satellites](radio-orbit-and-satellites.md) (30 Nov 2026): links to orbit (0.100.0), satellites and crosslinks (0.101.0).
 - [HF in vehicles](radio-vehicle-hf.md) (30 Nov 2026): the owner's 4 cards; sets, antennas and bays built (Radio 0.90.0), slice 2 designed.

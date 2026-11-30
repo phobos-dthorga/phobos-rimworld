@@ -30,6 +30,23 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.118.0] - 2026-12-01 - Draft
+
+DX expeditions
+
+### Added
+
+- **DX expeditions** (the owner's cards of 1 Dec 2026): about once a year a letter days ahead says a radio expedition is going on the
+  air from a far place where nobody keeps a radio, for 3 to 7 days on every HF band. Right-click an HF station with a colonist to
+  **Call the expedition**: they sit up to four hours calling through the pile-up, getting through sooner with a strong signal and good
+  Social. Worked, it earns a card through the bureau, the award Worked a DX expedition and a happy operator. Rare stations stay as
+  they were. Agent-authored figures. Not yet tested in game.
+- **A new setting, DX expeditions a year**: none, 1 (default), 2 or 4.
+
+### Save compatibility
+
+- Safe to add to a save; an expedition announced is kept in the save.
+
 ## [0.117.0] - 2026-12-01 - Draft
 
 Machine noise by band, and a blanker for clicks

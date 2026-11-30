@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.117.0, built 1 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.118.0, built 1 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -102,6 +102,8 @@ figures are here.
 - **The station logbook (0.38.0)**: a Log tab on the station with radio friends, settlements in reach, every call, and QSL cards
   drawn in each faction's colours; awards for sets of cards lift the mood of those who work the radio
   ([the guide](../../docs/player-guide/radio.md#the-logbook-and-qsl-cards)).
+- **DX expeditions (0.118.0)**: about once a year, announced days ahead, a far expedition on the air for days on every HF band;
+  right-click an HF station with a colonist to call it through the pile-up, for a card, an award and a happy operator.
 - **Calling other factions on the radio (0.53.0)**: right-click a radio station with a colonist selected to call a faction your radio
   reaches: a trader caravan (sooner from a near settlement, cheaper on a clean line), military aid, or a check-in. A marginal line can
   mishear; hostile listeners may ambush the trader. Allies in reach warn of raids. **Two settings, both on.** The console is untouched.
@@ -227,6 +229,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Radar warns of drop and air raids | When a radar station sees a drop-pod or air raid coming, the raid arrives later, by how far out the radar saw it (about an hour and a half for an air-search radar), and a letter warns of it, unknown at first and identified partway through. Raids that walk in are not held. Off, raids come as usual and the radars still show what they see. | On |
 | Time for a satellite to go round the planet | How long each of your satellites takes for one lap: 1½ hours as in real life (passes of about ten minutes), 3, 6 or 12 hours. Longer laps give longer passes | 6 hours |
 | Satellites age | Satellite batteries wear out over about a year: a worn one goes quiet over the night side, one may go silent for good, and very rarely one comes back working in sunlight only. Off: satellites never age | On |
+| DX expeditions a year | How often a radio expedition goes on the air from a far place for a few days, announced by a letter days ahead: none, 1, 2 or 4 a year | 1 |
 | Our station's callsign | The callsign on every QSL card the colony receives: letters, digits and a stroke (VK3ABC/P), up to ten. Empty works one out from the colony's place on the planet | Empty |
 
 ## More

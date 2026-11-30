@@ -261,6 +261,9 @@ public class CompRadio : ThingComp
         foreach (FloatMenuOption option in base.CompFloatMenuOptions(selPawn)) yield return option;
         if (!Props.isStation || !parent.Spawned || parent.Faction != Faction.OfPlayer) yield break;
         foreach (FloatMenuOption option in Work.CallFactionMenu.For(parent, selPawn)) yield return option;
+        // Radio 0.117.0: call a DX expedition through its pile-up, from an HF station.
+        if (Bands.Any(b => b.path == BandPath.Hf))
+            foreach (FloatMenuOption option in Work.WorkExpeditionMenu.For(this, selPawn)) yield return option;
     }
 
     /// <summary>While a station is selected, the map shows its coverage (Radio 0.2.0); the picture's own service does the work.</summary>

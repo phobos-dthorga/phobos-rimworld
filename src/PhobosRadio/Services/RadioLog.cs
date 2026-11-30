@@ -211,6 +211,8 @@ public enum QslContact
     Rare,
     /// <summary>Heard, not worked: their signal reached us, ours did not reach them (Radio 0.70.0). Counts toward no award.</summary>
     Listener,
+    /// <summary>A DX expedition worked through its pile-up (Radio 0.117.0).</summary>
+    Expedition,
 }
 
 /// <summary>
@@ -372,6 +374,8 @@ public enum QslAward
     AllLandmasses,
     /// <summary>A rare station worked (Radio 0.70.0).</summary>
     RareStation,
+    /// <summary>A DX expedition worked (Radio 0.117.0).</summary>
+    Expedition,
 }
 
 /// <summary>
@@ -404,6 +408,7 @@ public static class RadioQsl
         postedBy.Clear();
         RareStations.Clear();
         RadioBeacons.Clear();
+        RadioExpeditions.Clear();
         QslCalls.Clear();
         StationLogbook.Clear();
         cards = new List<QslCard>();
@@ -416,6 +421,8 @@ public static class RadioQsl
         RareStations.ExposeData();
         // Radio 0.112.0: the beacon chain and the beacons logged.
         RadioBeacons.ExposeData();
+        // Radio 0.117.0: a DX expedition announced or on the air.
+        RadioExpeditions.ExposeData();
         Scribe_Collections.Look(ref cards, "PhobosRadioQslCards", LookMode.Deep);
         Scribe_Collections.Look(ref awards, "PhobosRadioQslAwards", LookMode.Value);
         Scribe_Collections.Look(ref certificatesPosted, "PhobosRadioQslCertificates", LookMode.Value);
@@ -560,7 +567,7 @@ public static class RadioQsl
     public static void Earn(QslCard card, Pawn? op)
     {
         cards.Add(card);
-        string text = (card.Kind == QslContact.Rare ? "PhobosRadioQsl_EarnedRare" : "PhobosRadioQsl_EarnedListener").Translate(card.Call.Named("CALL"),
+        string text = (card.Kind switch { QslContact.Rare => "PhobosRadioQsl_EarnedRare", QslContact.Expedition => "PhobosRadioQsl_EarnedExpedition", _ => "PhobosRadioQsl_EarnedListener" }).Translate(card.Call.Named("CALL"),
             card.Place.Named("PLACE"), (op?.LabelShort ?? "?").Named("OPERATOR"), card.Report.Named("REPORT")).Resolve();
         Messages.Message(text, MessageTypeDefOf.PositiveEvent, historical: false);
         RadioLog.Add(RadioLogKind.Qsl, text, new RadioLogContact(card.Call, card.Band, card.Mode, card.Report, 0f, card.Faction));
@@ -572,6 +579,7 @@ public static class RadioQsl
         // Radio 0.70.0: a listener's card is heard, not worked, and counts toward no award.
         List<QslCard> cards = RadioQsl.cards.Where(card => card.Kind != QslContact.Listener).ToList();
         if (cards.Any(card => card.Kind == QslContact.Rare)) Give(QslAward.RareStation);
+        if (cards.Any(card => card.Kind == QslContact.Expedition)) Give(QslAward.Expedition);
         var factions = cards.Select(card => card.Faction).Where(f => f != null).Distinct().ToList();
         var withRadio = Find.FactionManager.AllFactionsListForReading.Where(FactionDoctors.Talks).ToList();
         if (factions.Count >= ManyFactions) Give(QslAward.ThreeFactions);
@@ -614,6 +622,7 @@ public static class RadioQsl
         QslAward.FarSide => "PhobosRadioQsl_AwardFarSide".Translate(FarSideKm.Named("KM")).Resolve(),
         QslAward.AllLandmasses => "PhobosRadioQsl_AwardAllLandmasses".Translate().Resolve(),
         QslAward.RareStation => "PhobosRadioQsl_AwardRareStation".Translate().Resolve(),
+        QslAward.Expedition => "PhobosRadioQsl_AwardExpedition".Translate().Resolve(),
         _ => "PhobosRadioQsl_AwardTenSettlements".Translate(ManySettlements.Named("COUNT")).Resolve(),
     };
 

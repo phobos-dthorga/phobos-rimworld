@@ -367,8 +367,9 @@ Generated from the mod's source code and language files by `python scripts/doc-t
 | Orbital objects show only while a radar covers them | An object in orbit is drawn on the world map only while a long-range radar with space surveillance sees it. Out of a radar's sight it is still known and can be flown to, but it is not drawn. Places you have a map on, quest sites and your own things always show. | Off | Radar | Orbital surveillance (needs Odyssey) |
 | Time for a satellite to go round the planet | How long each satellite takes for one lap. A real low orbit takes about an hour and a half, so a pass lasts only about ten minutes; the longer laps give passes long enough to use. Changing it moves every satellite along its path at once. | 360 | Radar | Satellites |
 | Satellites age | A satellite's battery wears out over about a year. Once worn, the satellite goes quiet whenever it is in the planet's shadow; now and then a worn one goes dead for good, and very rarely a dead one comes back to life, working in sunlight only, as a real satellite did after 21 years. Off: satellites never age. | On | Radar | Satellites |
+| DX expeditions a year | How often a radio expedition goes on the air from a far place for a few days, announced by a letter days ahead. A year is 60 days. | 1 | Radar | Expeditions and contests |
 
-36 settings, in the order the settings window draws them. **Default** is what the game uses until the setting is changed. A setting the window shows only in some games (another mod active, another setting on) is listed all the same.
+37 settings, in the order the settings window draws them. **Default** is what the game uses until the setting is changed. A setting the window shows only in some games (another mod active, another setting on) is listed all the same.
 
 Saved, but not found drawn in the window by the reader (kept by the window itself, or drawn by code it cannot follow): `adviceOff`, `ownCallsign`, `logbookColumns`.
 <!-- end generated -->

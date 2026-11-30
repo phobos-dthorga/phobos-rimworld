@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- DX expeditions (Radio 0.118.0; docs/development/radio-contests-and-expeditions.md). -->
+  <PhobosRadioDx_Label>DX expedition: {CALL}</PhobosRadioDx_Label>
+  <PhobosRadioDx_Text>A radio expedition is setting up at {PLACE}, a far place where nobody keeps a radio. It goes on the air as {CALL} in {DAYS} days, on every HF band, for {LENGTH} days.\n\nEveryone who hears it will be calling at once. To try for it, right-click an HF station with a colonist while it is on the air: they sit up to four hours calling through the crowd. A clear signal and a good talker get through soonest; the HF bands tab and the beacons say when a band is good that way.\n\nA worked expedition's card comes through the bureau later.</PhobosRadioDx_Text>
+  <PhobosRadioDx_Nowhere>an unnamed shore</PhobosRadioDx_Nowhere>
+  <PhobosRadioDx_Started>The DX expedition {CALL} at {PLACE} is on the air. HF stations can call it now.</PhobosRadioDx_Started>
+  <PhobosRadioDx_Ended>The DX expedition {CALL} at {PLACE} has gone off the air.</PhobosRadioDx_Ended>
+  <PhobosRadioDx_Menu>Call the expedition {CALL} at {PLACE}</PhobosRadioDx_Menu>
+  <PhobosRadioDx_NoneOnAir>no expedition is on the air</PhobosRadioDx_NoneOnAir>
+  <PhobosRadioDx_NotYet>not on the air for {DAYS} days yet</PhobosRadioDx_NotYet>
+  <PhobosRadioDx_Already>{CALL} is already in the logbook</PhobosRadioDx_Already>
+  <PhobosRadioDx_NoHf>this station has no HF</PhobosRadioDx_NoHf>
+  <PhobosRadioDx_NoLuck>{PAWN} gave up calling {CALL} for now: the crowd was too thick, or the band not open that way. Try again later, at another hour or on another band.</PhobosRadioDx_NoLuck>
+  <PhobosRadioQsl_EarnedExpedition>Through the pile-up! {OPERATOR} worked the DX expedition {CALL} at {PLACE}, report {REPORT}. Its card will come through the bureau.</PhobosRadioQsl_EarnedExpedition>
+  <PhobosRadioQsl_AwardExpedition>Worked a DX expedition</PhobosRadioQsl_AwardExpedition>
+  <PhobosRadio_SectionOnTheAir>Expeditions and contests</PhobosRadio_SectionOnTheAir>
+  <PhobosRadio_SettingExpeditions>DX expeditions a year</PhobosRadio_SettingExpeditions>
+  <PhobosRadio_SettingExpeditionsDesc>How often a radio expedition goes on the air from a far place for a few days, announced by a letter days ahead. A year is 60 days.</PhobosRadio_SettingExpeditionsDesc>
+  <PhobosRadio_SettingExpeditions0>None</PhobosRadio_SettingExpeditions0>
+  <PhobosRadio_SettingExpeditions1>1 a year</PhobosRadio_SettingExpeditions1>
+  <PhobosRadio_SettingExpeditions2>2 a year</PhobosRadio_SettingExpeditions2>
+  <PhobosRadio_SettingExpeditions4>4 a year</PhobosRadio_SettingExpeditions4>
+</LanguageData>
