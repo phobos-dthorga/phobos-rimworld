@@ -119,6 +119,24 @@ public class CompRadio : ThingComp
         Scribe_Values.Look(ref orderTraderSilver, "PhobosRadio_OrderTraderSilver", RadioStandingOrders.DefaultTraderSilver);
         Scribe_Values.Look(ref orderSendHelp, "PhobosRadio_OrderSendHelp", true);
         Scribe_Values.Look(ref orderPassSightings, "PhobosRadio_OrderPassSightings", true);
+        // Radio 0.130.0 (RE10): until when a tune-up holds, and who did it.
+        Scribe_Values.Look(ref tunedUntil, "PhobosRadio_TunedUntil", -1);
+        Scribe_Values.Look(ref tunedBy, "PhobosRadio_TunedBy");
+    }
+
+    /// <summary>Radio 0.130.0 (RE10): until when a colonist's tune-up holds (ticks), and their name.</summary>
+    public int tunedUntil = -1;
+    public string? tunedBy;
+
+    /// <summary>Whether a tune-up holds now.</summary>
+    public bool Tuned => Props.isStation && Find.TickManager != null && tunedUntil > Find.TickManager.TicksGame;
+
+    /// <summary>A colonist has tuned this station up (Radio 0.130.0, RE10): it gains a little for the rules' days.</summary>
+    public void TuneUp(Pawn by)
+    {
+        tunedUntil = Find.TickManager.TicksGame + (int)(RadioRulesDef.Current.tuneDays * GenDate.TicksPerDay);
+        tunedBy = by.LabelShort;
+        if (parent.Spawned) Services.RadioNet.For(parent.Map).MarkDirty();
     }
 
     private readonly List<BandDef> bands = new();
@@ -283,6 +301,10 @@ public class CompRadio : ThingComp
         if (!Props.isStation || !parent.Spawned) return string.Empty;
         var net = RadioNet.For(parent.Map);
         var sb = new StringBuilder();
+        // Radio 0.130.0 (RE10): a tune-up holding.
+        if (Tuned)
+            sb.AppendLine("PhobosRadioTinker_Inspect".Translate((tunedBy ?? "?").Named("NAME"), RadioRulesDef.Current.tuneGainDb.ToString("0.#").Named("DB"),
+                (tunedUntil - Find.TickManager.TicksGame).ToStringTicksToPeriod().Named("TIME")).Resolve());
         var powerComp = parent.TryGetComp<CompPowerTrader>();
         if (powerComp != null && !Services.RadioFlare.Works(parent))
         {

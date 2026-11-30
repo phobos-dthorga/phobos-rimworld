@@ -246,6 +246,12 @@
       <li>VolcanicWinter</li>
       <li MayRequire="Ludeon.RimWorld.Biotech">NoxiousHaze</li>
     </weatherNetConditions>
+    <!-- Tinkering and the logbook (Radio 0.130.0; RE10, RE11). Agent defaults, authored: a tune-up gives 1 dB for three days; a kept
+         logbook lasts a day; the bureau posts by drop pod after three days with nothing delivered. -->
+    <tuneGainDb>1</tuneGainDb>
+    <tuneDays>3</tuneDays>
+    <logbookKeepTicks>60000</logbookKeepTicks>
+    <logbookMailAfterTicks>180000</logbookMailAfterTicks>
 
     <!-- The vanilla heater turns 175 W into 21 heat per second (Core, Buildings_Temperature.xml). -->
     <heatPerWattSecond>0.12</heatPerWattSecond>

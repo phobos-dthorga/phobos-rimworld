@@ -421,6 +421,8 @@ public static class RadioQsl
         awards = new List<QslAward>();
         certificatesPosted = new List<QslAward>();
         contestCertificates = new List<string>();
+        logbookKeptTick = -999999;
+        lastPostedTick = -999999;
     }
 
     public static void ExposeData()
@@ -436,6 +438,9 @@ public static class RadioQsl
         Scribe_Collections.Look(ref awards, "PhobosRadioQslAwards", LookMode.Value);
         Scribe_Collections.Look(ref certificatesPosted, "PhobosRadioQslCertificates", LookMode.Value);
         Scribe_Collections.Look(ref contestCertificates, "PhobosRadioQslContestCertificates", LookMode.Value);
+        // Radio 0.130.0 (RE11): when the logbook was last kept, and when the bureau last delivered.
+        Scribe_Values.Look(ref logbookKeptTick, "PhobosRadioLogbookKept", -999999);
+        Scribe_Values.Look(ref lastPostedTick, "PhobosRadioQslLastPosted", -999999);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             cards ??= new List<QslCard>();
@@ -544,42 +549,93 @@ public static class RadioQsl
 
     private static void Post(Pawn carrier, Faction faction)
     {
-        var posted = new List<Thing>();
-        foreach (QslCard card in cards)
-        {
-            if (card.Delivered) continue;
-            QslCardBook book = QslCardBook.Make(card);
-            if (GenPlace.TryPlaceThing(book, carrier.Position, carrier.Map, ThingPlaceMode.Near)) posted.Add(book);
-            card.Delivered = true;
-        }
-        // Radio 0.68.0: each award's framed certificate, packed to be placed.
-        foreach (QslAward award in awards)
-        {
-            if (certificatesPosted.Contains(award)) continue;
-            Thing certificate = ThingMaker.MakeThing(RadioQslDefOf.PhobosRadio_QslCertificate);
-            certificate.SetFaction(Faction.OfPlayer);
-            certificate.TryGetComp<CompQslCertificate>()?.SetAward(AwardLabel(award));
-            Thing packed = MinifyUtility.MakeMinified(certificate);
-            if (GenPlace.TryPlaceThing(packed, carrier.Position, carrier.Map, ThingPlaceMode.Near)) posted.Add(packed);
-            certificatesPosted.Add(award);
-            if (Seen.Wants("radio.qsl-certificate", carrier, award.ToString())) Seen.Note("radio.qsl-certificate", carrier, AwardLabel(award), award.ToString());
-        }
-        // Radio 0.119.0: contest certificates, framed the same way.
-        foreach (string label in contestCertificates)
-        {
-            Thing certificate = ThingMaker.MakeThing(RadioQslDefOf.PhobosRadio_QslCertificate);
-            certificate.SetFaction(Faction.OfPlayer);
-            certificate.TryGetComp<CompQslCertificate>()?.SetAward(label);
-            Thing packed = MinifyUtility.MakeMinified(certificate);
-            if (GenPlace.TryPlaceThing(packed, carrier.Position, carrier.Map, ThingPlaceMode.Near)) posted.Add(packed);
-            if (Seen.Wants("radio.qsl-certificate", carrier, "Contest")) Seen.Note("radio.qsl-certificate", carrier, label, "Contest");
-        }
-        contestCertificates.Clear();
+        List<Thing> posted = Gather(carrier);
         if (posted.Count == 0) return;
+        posted.RemoveAll(thing => !GenPlace.TryPlaceThing(thing, carrier.Position, carrier.Map, ThingPlaceMode.Near));
+        lastPostedTick = Find.TickManager.TicksGame;
         string text = "PhobosRadioQsl_BureauPost".Translate(posted.Count.Named("COUNT"), faction.Name.Named("FACTION")).Resolve();
         Messages.Message(text, new LookTargets(posted), MessageTypeDefOf.PositiveEvent, historical: false);
         RadioLog.Add(RadioLogKind.Qsl, text);
         if (Seen.Wants("radio.qsl-bureau", carrier)) Seen.Note("radio.qsl-bureau", carrier, posted.Count + " cards by " + faction.Name);
+    }
+
+    /// <summary>
+    /// Everything the bureau holds for the colony, made and marked as delivered: each card waiting, each award's framed certificate (Radio
+    /// 0.68.0) and contest certificates (Radio 0.119.0). Placed by the caller (Radio 0.130.0: near a visitor, or by post).
+    /// </summary>
+    private static List<Thing> Gather(Pawn? noteFor)
+    {
+        var posted = new List<Thing>();
+        foreach (QslCard card in cards)
+        {
+            if (card.Delivered) continue;
+            posted.Add(QslCardBook.Make(card));
+            card.Delivered = true;
+        }
+        foreach (QslAward award in awards)
+        {
+            if (certificatesPosted.Contains(award)) continue;
+            posted.Add(Certificate(AwardLabel(award)));
+            certificatesPosted.Add(award);
+            if (Seen.Wants("radio.qsl-certificate", noteFor, award.ToString())) Seen.Note("radio.qsl-certificate", noteFor, AwardLabel(award), award.ToString());
+        }
+        foreach (string label in contestCertificates)
+        {
+            posted.Add(Certificate(label));
+            if (Seen.Wants("radio.qsl-certificate", noteFor, "Contest")) Seen.Note("radio.qsl-certificate", noteFor, label, "Contest");
+        }
+        contestCertificates.Clear();
+        return posted;
+    }
+
+    private static Thing Certificate(string label)
+    {
+        Thing certificate = ThingMaker.MakeThing(RadioQslDefOf.PhobosRadio_QslCertificate);
+        certificate.SetFaction(Faction.OfPlayer);
+        certificate.TryGetComp<CompQslCertificate>()?.SetAward(label);
+        return MinifyUtility.MakeMinified(certificate);
+    }
+
+    // ---- Radio 0.130.0 (RE11): keeping the logbook ----
+
+    /// <summary>When the logbook was last kept at a desk, and when the bureau last delivered. Saved.</summary>
+    private static int logbookKeptTick = -999999;
+    private static int lastPostedTick = -999999;
+
+    /// <summary>Whether the bureau holds anything for the colony.</summary>
+    public static bool AnythingWaiting => cards.Any(card => !card.Delivered) || awards.Any(award => !certificatesPosted.Contains(award)) || contestCertificates.Count > 0;
+
+    /// <summary>Whether the logbook wants keeping: something waits, and it has not been kept within the rules' day.</summary>
+    public static bool LogbookWanted => AnythingWaiting && Find.TickManager.TicksGame - logbookKeptTick > RadioRulesDef.Current.logbookKeepTicks;
+
+    public static void LogbookKept(Pawn keeper)
+    {
+        logbookKeptTick = Find.TickManager.TicksGame;
+        RadioLog.Add(RadioLogKind.Qsl, "PhobosRadioQsl_LogbookKept".Translate(keeper.LabelShort.Named("KEEPER")).Resolve());
+        if (Seen.Wants("radio.logbook-kept", keeper)) Seen.Note("radio.logbook-kept", keeper);
+    }
+
+    /// <summary>
+    /// Once a game hour: with the logbook kept lately and nothing delivered for the rules' days, the bureau posts what it holds by drop pod
+    /// to the colony's first home.
+    /// </summary>
+    public static void MailIfKept()
+    {
+        var rules = RadioRulesDef.Current;
+        int now = Find.TickManager.TicksGame;
+        if (!AnythingWaiting || now - logbookKeptTick > rules.logbookMailAfterTicks || now - lastPostedTick < rules.logbookMailAfterTicks) return;
+        Map? home = Find.Maps.Where(map => map.IsPlayerHome).OrderBy(map => map.uniqueID).FirstOrDefault();
+        if (home == null) return;
+        List<Thing> posted = Gather(null);
+        if (posted.Count == 0) return;
+        lastPostedTick = now;
+        IntVec3 at = DropCellFinder.TradeDropSpot(home);
+        DropPodUtility.DropThingsNear(at, home, posted, canRoofPunch: false, forbid: false);
+        string text = "PhobosRadioQsl_Mailed".Translate(posted.Count.Named("COUNT")).Resolve();
+        Messages.Message(text, new LookTargets(new TargetInfo(at, home)), MessageTypeDefOf.PositiveEvent, historical: false);
+        RadioLog.Add(RadioLogKind.Qsl, text);
+        if (Seen.Wants("radio.qsl-mailed", null)) Seen.Note("radio.qsl-mailed", null, posted.Count + " things", null,
+            new[] { new KeyValuePair<string, double>("things", posted.Count) });
     }
 
     /// <summary>

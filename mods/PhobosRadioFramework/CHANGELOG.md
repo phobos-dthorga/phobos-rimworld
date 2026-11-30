@@ -30,6 +30,22 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.130.0] - 2026-12-01 - Draft
+
+Tinkering and the logbook
+
+### Added
+
+- **Tinkering** (the owner's go of 1 Dec 2026; everyday radio RE10): a colonist with a callsign who can craft sometimes tunes a
+  station up as recreation (radio tinkering, a recreation of its own): +1 dB at every antenna for three days, in its pane. Not yet
+  tested in game.
+- **Keeping the logbook** (RE11): a Radio watch job at a desk while the QSL bureau holds anything; kept, the bureau posts by drop pod
+  after three days with no visitor. Not yet tested in game.
+
+### Save compatibility
+
+- Safe to add to a save; a station's tune-up and when the logbook was kept are kept in the save.
+
 ## [0.129.0] - 2026-12-01 - Draft
 
 Net control, spotters and weather on the net

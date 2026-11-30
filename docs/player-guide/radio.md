@@ -358,6 +358,10 @@ station's Log says so, and a neighbour tries once more about three hours later. 
   ticked for everyone** who can do it, once, at the lowest priority (the setting **Everyone keeps radio and radar watch**, on), so
   whoever has nothing better to do keeps the desk. Untick anyone in the Work tab and it stays unticked. **At night a night owl** with the
   work takes the watch over others.
+- **Tinkering** (from 0.130.0): a colonist with a callsign of their own who can craft sometimes spends their recreation tuning a
+  station up: **+1 dB at every antenna for three days**, shown in the station's pane. Radio tinkering is a recreation of its own.
+- **Keeping the logbook** (from 0.130.0): while the QSL bureau holds cards or certificates, a colonist with **Radio watch** spends half an
+  hour at a desk on the logbook. With it kept, and no visitors for three days, **the bureau posts what it holds by drop pod**.
 - **The morning band report** (from 0.127.0): at **07:00**, on a map with an HF station, whoever is listening logs the day's HF
   outlook in plain words: each band open (how far, which way) or closed. In the station's **Log**, with a quiet message.
 - **The selective call** is a cheap upgrade for the base station or the terminal (5 steel, 1 component). With it, a call nobody hears

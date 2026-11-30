@@ -118,4 +118,53 @@
       <li>Sight</li>
     </requiredCapacities>
   </JoyGiverDef>
+
+  <!-- RE10: tinkering with a station, a radio lover's own recreation. -->
+  <JoyKindDef>
+    <defName>PhobosRadio_Tinkering</defName>
+    <label>radio tinkering</label>
+  </JoyKindDef>
+
+  <JobDef>
+    <defName>PhobosRadio_Tinker</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosTinker</driverClass>
+    <reportString>tuning up the radio station.</reportString>
+    <joyDuration>2000</joyDuration>
+    <joyMaxParticipants>1</joyMaxParticipants>
+    <joyKind>PhobosRadio_Tinkering</joyKind>
+    <joySkill>Crafting</joySkill>
+    <joyXpPerTick>0.002</joyXpPerTick>
+  </JobDef>
+
+  <JoyGiverDef>
+    <defName>PhobosRadio_Tinker</defName>
+    <giverClass>Phobos.Radio.Work.JoyGiver_PhobosTinker</giverClass>
+    <baseChance>0.8</baseChance>
+    <jobDef>PhobosRadio_Tinker</jobDef>
+    <joyKind>PhobosRadio_Tinkering</joyKind>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+
+  <!-- RE11: keeping the logbook, Radio watch work. -->
+  <JobDef>
+    <defName>PhobosRadio_KeepLogbook</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosKeepLogbook</driverClass>
+    <reportString>keeping the radio logbook.</reportString>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>PhobosRadio_KeepLogbook</defName>
+    <label>keep the radio logbook</label>
+    <giverClass>Phobos.Radio.Work.WorkGiver_PhobosKeepLogbook</giverClass>
+    <workType>PhobosRadio_RadioWatch</workType>
+    <verb>keep the logbook at</verb>
+    <gerund>keeping the logbook at</gerund>
+    <priorityInType>50</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+      <li>Sight</li>
+    </requiredCapacities>
+  </WorkGiverDef>
 </Defs>

@@ -43,7 +43,10 @@ public sealed class RadioEndpoint
     public float AntennaNoiseExtraDb { get; init; }
 
     /// <summary>Its antenna's gain on a band, in dBi.</summary>
-    public float GainOn(BandDef band) => GainByBand != null && GainByBand.TryGetValue(band, out var gain) ? gain : AntennaGainDbi;
+    public float GainOn(BandDef band) => (GainByBand != null && GainByBand.TryGetValue(band, out var gain) ? gain : AntennaGainDbi) + TunedDb;
+
+    /// <summary>Radio 0.130.0 (RE10): what a station's last tune-up adds at its antennas, in dB, while it lasts; 0 otherwise.</summary>
+    public float TunedDb { get; internal set; }
 
     /// <summary>A beam antenna's rotator (Radio 0.109.0, the Yagi): the antenna's comp, or null for an antenna that hears every way alike.</summary>
     public CompYagi? Beam { get; init; }

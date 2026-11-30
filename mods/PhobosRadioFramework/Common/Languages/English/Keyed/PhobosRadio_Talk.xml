@@ -24,4 +24,10 @@
   <PhobosRadioSick_Given>{NURSE} brought {PATIENT} a radio, so they have company and can call for help from their bed.</PhobosRadioSick_Given>
   <PhobosRadioCampfire_Log>{CARAVAN}: {COUNT} of them sat round the radio by the campfire tonight.</PhobosRadioCampfire_Log>
   <PhobosRadioHog_Log>{WAITING} couldn't get on the radio while {HOG} hogged the channel.</PhobosRadioHog_Log>
+
+  <!-- Tinkering and the logbook (Radio 0.130.0, RE10, RE11). Agent-authored, for the owner's review. -->
+  <PhobosRadioTinker_Done>{NAME} spent a while tuning up the station: re-tuned the aerial, resealed the connectors. It is a little better for a few days.</PhobosRadioTinker_Done>
+  <PhobosRadioTinker_Inspect>Tuned up by {NAME}: +{DB} dB for {TIME} more.</PhobosRadioTinker_Inspect>
+  <PhobosRadioQsl_LogbookKept>{KEEPER} brought the radio logbook up to date and sent the cards off to the bureau.</PhobosRadioQsl_LogbookKept>
+  <PhobosRadioQsl_Mailed>The QSL bureau posted {COUNT} cards and certificates by drop pod: the logbook was kept, and no visitors had come by.</PhobosRadioQsl_Mailed>
 </LanguageData>

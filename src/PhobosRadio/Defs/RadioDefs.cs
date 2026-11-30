@@ -694,6 +694,14 @@ public class RadioRulesDef : Def
     /// <summary>The conditions put on the net as they begin, sending those in touch outdoors indoors.</summary>
     public List<GameConditionDef>? weatherNetConditions;
 
+    // Tinkering and the logbook (Radio 0.130.0; RE10, RE11). Authored, for the owner to revise.
+    /// <summary>What a tune-up adds at a station's antennas, in dB, and for how many days.</summary>
+    public float tuneGainDb = 1f;
+    public float tuneDays = 3f;
+    /// <summary>How long a kept logbook counts, in ticks (a day), and how long without a delivery before the bureau posts by drop pod (three days).</summary>
+    public int logbookKeepTicks = 60000;
+    public int logbookMailAfterTicks = 180000;
+
     /// <summary>
     /// Heat pushed into the room per watt of waste per second. The vanilla heater turns 175 W into
     /// 21 heat per second, so 0.12 (read from Core's Buildings_Temperature.xml, 19 Oct 2026).

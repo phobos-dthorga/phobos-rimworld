@@ -121,6 +121,15 @@ every row states its cost before it is built; nothing runs every tick for a whol
 - **RR9** (`RadioUrgent.FirstToSee`): a spotter is drafted, standing still and outdoors; "the radar is blind" is no working radar on the
   map (a jammed one still counts as working). Test rows 932 to 934.
 
+### Radio Framework 0.130.0: RE10, RE11
+
+- **RE10** (`Work/Tinker.cs`, `CompRadio.TuneUp`): a recreation of its own kind (radio tinkering) for a colonist with a callsign and
+  Crafting not disabled, at the nearest free desk of a station not already tuned; the gain is added at every antenna of that station
+  (`RadioEndpoint.TunedDb`, read in `GainOn`), so every link from it and the link sheet show it. The station saves until when and who.
+- **RE11** (`RadioQsl`): the bureau's delivery was split into gathering and placing, so a visitor's delivery is as before and the post by
+  drop pod sends the same things. The job is Radio watch work (priority 50 in the type), offered while anything waits and the logbook
+  was not kept within a day. Test rows 935 and 936.
+
 ## Who chose what
 
 - **Owner [O]:** the scope and its words; build the three groups overnight, record recreation; questions to the Decisions page; GPU

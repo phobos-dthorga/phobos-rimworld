@@ -826,6 +826,8 @@ public class GameComponent_RadioAdvice : GameComponent
             RadarTurkey.Hourly();
             // Radio 0.129.0 (RR8): weather that has begun, put on the net.
             RadioWeatherNet.Hourly();
+            // Radio 0.130.0 (RE11): the bureau posts by drop pod when the logbook is kept and no visitor has come.
+            RadioQsl.MailIfKept();
             // Radio 0.66.0: a friendly group on a home map brings the QSL cards awaited by the bureau.
             RadioQsl.Bureau();
             // Radio 0.70.0: rare stations on the air, and listener cards.

@@ -849,7 +849,10 @@ public sealed class RadioNet : MapComponent
     /// </summary>
     public static List<RadioEndpoint> StationEndpoints(CompRadio station, float metresPerCell)
     {
+        // Radio 0.130.0 (RE10): a station tuned up lately gains a little at every antenna.
+        float tuned = station.Tuned ? RadioRulesDef.Current.tuneGainDb : 0f;
         var ends = new List<RadioEndpoint> { RadioEndpoint.BuiltIn(station.parent, station.parent.Position, station) };
+        ends[0].TunedDb = tuned;
         var port = station.parent.TryGetComp<CompFeedlinePort>();
         if (port?.PipeNet == null) return ends;
         foreach (var antenna in FeedlineService.AntennasOn(port))
@@ -858,6 +861,7 @@ public sealed class RadioNet : MapComponent
             var path = FeedlineService.Path(port.PipeNet, station.parent, antenna.parent, metresPerCell);
             if (path == null) continue;
             var end = RadioEndpoint.ViaAntenna(station, antenna, path);
+            end.TunedDb = tuned;
             if (end.Bands.Count > 0) ends.Add(end);
         }
         return ends;
