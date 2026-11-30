@@ -17,6 +17,8 @@
   <PhobosRadio_SectionDesk>The radio desk</PhobosRadio_SectionDesk>
   <PhobosRadio_SectionRelays>Relay masts</PhobosRadio_SectionRelays>
   <PhobosRadio_SectionBattery>Station batteries</PhobosRadio_SectionBattery>
+  <PhobosRadio_SettingStrongSignalsSpoilTelevision>Strong signals spoil nearby television</PhobosRadio_SettingStrongSignalsSpoilTelevision>
+  <PhobosRadio_SettingStrongSignalsSpoilTelevisionDesc>While a station sends a hundred watts or more, a colonist watching a television within fifteen cells of one of its antennas gets a small mood hit, as a neighbour's set does near a radio room. On by default.</PhobosRadio_SettingStrongSignalsSpoilTelevisionDesc>
   <PhobosRadio_SettingStationBatteriesWear>Station batteries wear</PhobosRadio_SettingStationBatteriesWear>
   <PhobosRadio_SettingStationBatteriesWearDesc>A lead-acid station battery slowly loses what it holds when drawn deep or left run down, as a vehicle's house battery does; a message says when it is worn. Lithium does not wear. On by default.</PhobosRadio_SettingStationBatteriesWearDesc>
   <PhobosRadio_SettingStationBatteriesFreeze>Run-down station batteries freeze</PhobosRadio_SettingStationBatteriesFreeze>

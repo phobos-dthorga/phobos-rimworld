@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.109.0, built 30 November 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.110.0, built 30 November 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -205,6 +205,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Neighbours and strangers call ahead | A neighbour in reach warns of a cold snap, heat wave, fallout, flashstorm or solar flare 2 to 6 hours ahead (a flare also by your own HF station), and a stranger coming to the colony calls first; someone must be listening. The event is only later, never different | On |
 | Radio advice during surgery | A more skilled colonist in radio touch can talk a surgeon through an operation, raising its chance of success; a dropped call leaves the surgeon at their own skill | On |
 | Jamming reaches radios | A jammer switched to radios (the Busbar's jammer mast, with D'thorga Vehicles) drowns every radio for a long way around, **your own included**: talk, remote-driven vehicles and radio-linked turrets fail, while a radio close to its station, a strong one or Morse gets through. Off, jammers blind radar only | On |
+| Strong signals spoil nearby television | While a station sends 100 W or more, a colonist watching a television within 15 cells of one of its antennas gets a small mood hit | On |
 | Station batteries wear | A lead-acid station battery slowly loses what it holds when drawn deep or left run down, with a message when it is worn. Lithium does not wear | On |
 | Run-down station batteries freeze | A lead-acid station battery left run down in a freezing room freezes, cracks over about half a day and is lost, with a warning as it starts | On |
 | The comms console needs radio reach | On, the comms console lists only the factions your stations reach by radio (through relays and, with HF, by the sky) | Off |

@@ -23,6 +23,17 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.110.0] - 2026-11-30 - Draft
+
+The radio on the telly (HF station upgrades, slice G)
+
+### Added
+
+- **TVI** (the owner's card of 30 November 2026; [HF station upgrades](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-hf-upgrades.md)): while a station sends 100 W or more, a
+  colonist watching a television within 15 cells of one of its antennas gets a small mood hit, "radio on the telly again" (-2, for a
+  couple of hours). The thought's words are agent-authored, held for the owner's review. Not yet tested in game: row 895.
+- **A setting**, on the Stations and noise page under Noise: "Strong signals spoil nearby television", on.
+
 ## [0.109.0] - 2026-11-30 - Draft
 
 A Yagi beam that turns to the call (HF station upgrades, slice F)

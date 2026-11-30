@@ -542,6 +542,8 @@ terminal; the radio desk needs the **all-mode transceiver** first.
   which far towns each band is really open to this hour.
 - **Keep antennas away from the radio room**, or fit **ferrite chokes**: at 100 W or more into an antenna within 10 cells, RF gets back
   in and locks up the digital computer while the set sends. The station's inspect text says so.
+- **Keep the rec room's television away from the antennas**: while a station sends 100 W or more, anyone watching a television within
+  15 cells of one of its antennas grumbles about the radio on the telly (a small mood hit; a setting turns it off).
 - **Who listens matters**: by Morse and SSB, the colonist on radio watch with the most hours on the air copies weaker signals; a newcomer
   needs a little more. Digital is decoded by the computer.
 

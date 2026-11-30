@@ -31,6 +31,9 @@ public class RadioSettings : ModSettings
     /// <summary>A lead-acid station battery left run down in a freezing room freezes and cracks, and is lost (Radio 0.87.0). Moderate risk,
     /// warned of as it starts: on.</summary>
     public bool stationBatteriesFreeze = true;
+    /// <summary>A station sending 100 W or more spoils a nearby television, a small mood hit (Radio 0.110.0; the owner's card of 30 Nov 2026).
+    /// Low risk, so on (docs/development/radio-hf-upgrades.md).</summary>
+    public bool strongSignalsSpoilTelevision = true;
     /// <summary>
     /// Kinds of advice by radio switched off, by Def name (Radio 0.23.0): only a kind with its own switch, a riskier one (surgery), is listed in
     /// the window, and each starts on (docs/development/radio-advice-and-relays.md, "Risk and settings").
@@ -196,6 +199,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref deskWaterfall, "deskWaterfall", false);
         Scribe_Values.Look(ref stationBatteriesWear, "stationBatteriesWear", true);
         Scribe_Values.Look(ref stationBatteriesFreeze, "stationBatteriesFreeze", true);
+        Scribe_Values.Look(ref strongSignalsSpoilTelevision, "strongSignalsSpoilTelevision", true);
         Scribe_Collections.Look(ref adviceOff, "adviceOff", LookMode.Value);
         adviceOff ??= new List<string>();
         Scribe_Values.Look(ref factionAdvice, "factionAdvice", true);
@@ -275,6 +279,8 @@ public class RadioMod : SettingsBookMod
             () => Settings.displayMode, x => Settings.displayMode = x, defaults.displayMode,
             (DisplayMode[])System.Enum.GetValues(typeof(DisplayMode)), x => ("PhobosRadio_DisplayMode" + x).Translate());
         Tick("radio.terminalNoise", "PhobosRadio_SettingTerminalNoise", () => Settings.terminalNoise, x => Settings.terminalNoise = x, defaults.terminalNoise);
+        Tick("radio.strongSignalsSpoilTelevision", "PhobosRadio_SettingStrongSignalsSpoilTelevision", () => Settings.strongSignalsSpoilTelevision,
+            x => Settings.strongSignalsSpoilTelevision = x, defaults.strongSignalsSpoilTelevision);
         Tick("radio.stationBatteriesWear", "PhobosRadio_SettingStationBatteriesWear", () => Settings.stationBatteriesWear,
             x => Settings.stationBatteriesWear = x, defaults.stationBatteriesWear);
         Tick("radio.stationBatteriesFreeze", "PhobosRadio_SettingStationBatteriesFreeze", () => Settings.stationBatteriesFreeze,
@@ -390,6 +396,9 @@ public class RadioMod : SettingsBookMod
         list.Section("PhobosRadio_SectionNoise".Translate());
         list.Check("PhobosRadio_SettingTerminalNoise".Translate(), ref s.terminalNoise, Defaults.terminalNoise,
             "PhobosRadio_SettingTerminalNoiseDesc".Translate());
+        // Radio 0.110.0: TVI, a station's strong signal spoiling a nearby television; on until turned off.
+        list.Check("PhobosRadio_SettingStrongSignalsSpoilTelevision".Translate(), ref s.strongSignalsSpoilTelevision,
+            Defaults.strongSignalsSpoilTelevision, "PhobosRadio_SettingStrongSignalsSpoilTelevisionDesc".Translate());
         // Radio 0.45.0: a jammer's noise drowns radios nearby, on until turned off.
         list.Check("PhobosRadio_SettingJammingReachesRadios".Translate(), ref s.jammingReachesRadios, Defaults.jammingReachesRadios,
             "PhobosRadio_SettingJammingReachesRadiosDesc".Translate());

@@ -184,6 +184,8 @@ public class CompRadio : ThingComp
         squelch.Set(RadioSoundDefOf.PhobosRadio_StationSquelch, transmitting, parent);
         if (transmitting)
         {
+            // Radio 0.110.0 (slice G): a strong signal spoils a television close to an antenna.
+            Services.RadioTvi.Spoil(this);
             GenTemperature.PushHeat(parent, WasteHeatWatts * RadioRulesDef.Current.heatPerWattSecond * RareTicks / 60f);
         }
     }

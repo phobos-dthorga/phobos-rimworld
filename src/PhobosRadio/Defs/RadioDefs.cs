@@ -390,6 +390,10 @@ public class RadioRulesDef : Def
     public float unsyncedDigitalDb = 3f;
     public float rfInShackWatts = 100f;
     public float rfInShackCells = 10f;
+    /// <summary>TVI (Radio 0.110.0; docs/development/radio-hf-upgrades.md, slice G, authored): from this many watts sent, a television within
+    /// this many cells of the antenna is spoilt.</summary>
+    public float tviWatts = 100f;
+    public float tviCells = 15f;
 
     /// <summary>
     /// How many vehicles one colonist at a station can drive at once (Radio 0.12.0; docs/development/autonomous-vehicles.md: an agent

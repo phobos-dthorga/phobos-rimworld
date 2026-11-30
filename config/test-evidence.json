@@ -484,6 +484,7 @@
     "893": {"parts": {"it turns to the latest call": [{"key": "radio.yagi-turned", "variant": "LatestCall"}],
       "it turns to the weakest call": [{"key": "radio.yagi-turned", "variant": "StrongestNeed"}]}},
     "894": [{"key": "radio.yagi-gain", "expect": {"gainDbi": "-14..7.5"}}],
+    "895": [{"key": "radio.tvi", "expect": {"watts": ">= 100"}}],
     "867": {"parts": {"home by HF voice": [{"key": "radio.vehicle-hf-reach", "variant": "voice"}],
       "home by Morse on HF": [{"key": "radio.vehicle-hf-reach", "variant": "morse"}],
       "home by digital on HF": [{"key": "radio.vehicle-hf-reach", "variant": "digital"}]}},

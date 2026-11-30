@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- TVI (Radio 0.110.0; docs/development/radio-hf-upgrades.md, slice G, the owner's card of 30 Nov 2026): a colonist watching a television
+       near an antenna sending 100 W or more (the rules' tviWatts and tviCells) while the station is on the air. A small mood hit, -2,
+       lasting a little after (about 2.4 hours); authored. Given by Phobos.Radio.Services.RadioTvi, behind the setting "Strong signals spoil
+       nearby television". The thought's words are agent-authored, held for the owner's review. -->
+  <ThoughtDef>
+    <defName>PhobosRadio_Tvi</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>radio on the telly again</label>
+        <description>Every time I sit down to watch something, the radio room next door turns the picture to snow and the sound to buzzing.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

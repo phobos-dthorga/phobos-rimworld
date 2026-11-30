@@ -5,7 +5,8 @@ channels; rows 850 to 852) and slice B in Radio 0.87.0 with Framework 0.389.0 (t
 off-grid solar; rows 854 to 858) and slice C in Radio 0.88.0 (80, 15 and 10 m, seven dipoles, fan wires; rows 859 and 860) and slice D in
 Radio 0.89.0 with Framework 0.391.0 (digital, the all-mode desk, the beacon monitor, RF in the shack, the operator's ear; rows 861 to 866)
 and slice E in Radio 0.97.0 (the trap vertical, the long wire, the tuner and SWR meter; rows 880 to 882) and slice F in Radio 0.109.0
-(the Yagi beam and its rotator; rows 893 and 894); none tested in game. Slice G is designed, not built. The owner chose every piece by card on 30 Nov 2026 ("I want to make some
+(the Yagi beam and its rotator; rows 893 and 894) and slice G in Radio 0.110.0 (TVI and its setting; row 895): every slice built, none
+tested in game. The owner chose every piece by card on 30 Nov 2026 ("I want to make some
 upgrades for the HF station! If anything beneficial happens to come out for all the other stations too, then more the merrier"); the
 build goes in the slices [below](#build-order-a), each its own commit.
 
@@ -209,6 +210,9 @@ channel, as no digital use is counted on the map's ledger yet.
 - **What happens:** while a station sends 100 W or more, a colonist watching a television within **15 cells** of it (authored) gets a
   small mood thought, **"Radio on the telly again" (−2, authored)**, for as long as they watch and a little after.
 - **Setting** [A]: **"Strong signals spoil nearby television"**, on (low risk: a small mood hit).
+- **As built (Radio 0.110.0)** [A]: `RadioTvi.Spoil`, called from a station's rare tick while it sends, finds the colonists on the game's
+  `WatchTelevision` job whose television is within the rules' `tviCells` of an antenna sending `tviWatts` or more (through its
+  amplifiers), and gives them `PhobosRadio_Tvi` (-2, 0.1 days, one at a time).
 - **Four questions.** Lets: nothing. Stops: nothing. Changes: where the radio room sits against the rec room. Outside notices: the
   colonists, by mood; the colony feels the station.
 - **Cost:** while a station sends at that power, a look every rare tick at the colonists watching television on its map.
