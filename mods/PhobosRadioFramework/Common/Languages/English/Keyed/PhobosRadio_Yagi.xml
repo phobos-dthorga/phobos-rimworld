@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The Yagi beam's rotator (Radio 0.109.0; Phobos.Radio.CompYagi). -->
+  <PhobosRadioYagi_ModeLatestCall>Beam: latest call</PhobosRadioYagi_ModeLatestCall>
+  <PhobosRadioYagi_ModeStrongestNeed>Beam: weakest call</PhobosRadioYagi_ModeStrongestNeed>
+  <PhobosRadioYagi_ModeSweep>Beam: sweep</PhobosRadioYagi_ModeSweep>
+  <PhobosRadioYagi_ModeDesc>What the rotator turns the beam to. Now: {NOW}. Latest call: the colony's most recent far call. Weakest call: the one with the least signal to spare lately. Sweep: as latest call, then slowly round while nothing is on. Click for: {NEXT}.</PhobosRadioYagi_ModeDesc>
+  <PhobosRadioYagi_ModeSet>{ANTENNA}'s rotator: {MODE}.</PhobosRadioYagi_ModeSet>
+  <PhobosRadioYagi_Pointing>Beam pointing {DIRECTION} ({DEGREES} degrees).</PhobosRadioYagi_Pointing>
+  <PhobosRadioYagi_Turning>Turning to {DIRECTION}.</PhobosRadioYagi_Turning>
+  <PhobosRadioYagi_Sweeping>Sweeping round, listening.</PhobosRadioYagi_Sweeping>
+</LanguageData>

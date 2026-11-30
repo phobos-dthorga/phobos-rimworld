@@ -451,6 +451,10 @@ voice) is the long-distance radio: along the ground a tile or two, and **round t
   | **12 m**, busy sun | 6 cells | 4 cells | none: already short |
   | **10 m**, busy sun | 5 cells | 4 cells | none: already short |
 
+- **A beam for the far calls**: the **Yagi beam** (an 18 m tower; 20, 17, 15, 12 and 10 m) is about five times as strong as a dipole
+  where it points, and weak to the sides and behind. **Its rotator turns it for you**: to the colony's latest far call (a town you call,
+  a caravan answering the roll call), or, by its button, to the weakest call, or sweeping slowly round while nothing is on. One
+  direction at a time: a call the other way may be lost while it points elsewhere.
 - **One antenna for every band**: the **trap vertical** (1 cell, upright on its radials) reaches along the ground as only an upright
   antenna can and throws its signal low for far places; the **long wire** (15 cells, its own tuner at the near end) is cheap and works
   every band, a few decibels below a dipole. **The HF station's inspect text shows each antenna's SWR** by band: matched, matched by the

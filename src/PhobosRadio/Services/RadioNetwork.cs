@@ -127,6 +127,9 @@ public static class RadioRollCall
                     member.needs?.mood?.thoughts?.memories?.TryGainMemory(RadioNetworkDefOf.PhobosRadio_CheckedIn);
                 }
                 RadioLog.Add(RadioLogKind.Watch, "PhobosRadioRollCall_Heard".Translate(op.LabelShort.Named("OPERATOR"), report.Named("REPORT")).Resolve());
+                // Radio 0.109.0 (slice F): the caravan's answer turns the colony's beams toward it.
+                RadioBeams.Heard(map.Tile, caravan.Tile, members.SelectMany(member => RemoteReach.Of(member)).Where(home => home.Home == map)
+                    .Select(home => home.MarginDb).DefaultIfEmpty(0).Max());
                 if (Seen.Wants("radio.roll-call", members[0], "answered"))
                     Seen.Note("radio.roll-call", members[0], caravan.LabelCap + ", " + report, "answered");
                 continue;

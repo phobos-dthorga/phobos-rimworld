@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The Yagi beam on a rotator (Radio 0.109.0; docs/development/radio-hf-upgrades.md, slice F, the owner's cards of 30 Nov 2026 and their
+       note that rotators "rotate in the direction for where the signal is"). A three-element five-band beam for 20, 17, 15, 12 and 10 m (the WARC bands since Radio 0.108.0) on an 18 m lattice
+       tower: about 7 dBi where it points, 3 dB down at 33 degrees either side and 20 dB down behind (approximate for a three-element
+       tribander, authored from common makers' figures). Its rotator turns it to the latest call, the weakest, or sweeps while idle
+       (Phobos.Radio.CompYagi). The tower is the owner's picked lattice tower part, drawn 6 cells tall for 18 m (the dipoles draw it 8 tall for
+       25 m), its foot on its cell; the head is the owner's pick of hf-yagi-paid.json, drawn on top and turned each frame. Cost authored: the
+       tower dominates it. In its own file so the HF bands' work in HF.xml goes on beside it. -->
+  <ThingDef ParentName="PhobosRadio_AntennaBase">
+    <defName>PhobosRadio_HfYagi</defName>
+    <label>Yagi beam</label>
+    <description>A three-element beam antenna for the 20, 17, 15, 12 and 10 m bands on an eighteen-metre lattice tower, turned by a rotator. Where it points it is about five times as strong as a dipole; to the sides much less, and behind it hardly at all. Its rotator turns it to the colony's latest far call, or to the weakest one, or sweeps it round while nothing is on: one direction at a time.</description>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/HfParts/HfMastLattice</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.21,6)</drawSize>
+      <drawOffset>(0,0,2.82)</drawOffset>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>4500</WorkToBuild>
+      <Flammability>0.1</Flammability>
+    </statBases>
+    <costList>
+      <Steel>220</Steel>
+      <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <uiOrder>2129</uiOrder>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <researchPrerequisites Inherit="False">
+      <li>PhobosRadio_HfRadio</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Antenna">
+        <bands>
+          <li>PhobosRadio_HF20</li>
+          <li>PhobosRadio_HF17</li>
+          <li>PhobosRadio_HF15</li>
+          <li>PhobosRadio_HF12</li>
+          <li>PhobosRadio_HF10</li>
+        </bands>
+        <gainDbi>7</gainDbi>
+        <heightMetres>18</heightMetres>
+        <horizontal>true</horizontal>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_Yagi">
+        <halfPowerWidthDegrees>66</halfPowerWidthDegrees>
+        <frontToBackDb>20</frontToBackDb>
+        <headWidthCells>5</headWidthCells>
+        <topHeightCells>5.7</topHeightCells>
+        <!-- The mounting plate in the owner's pick (hf-yagi-head-1), measured from the picture: the beam turns about it. -->
+        <pivot>(0.45,0.505)</pivot>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_FeedlinePort">
+        <pipeNet>PhobosRadio_FeedlineNet</pipeNet>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

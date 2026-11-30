@@ -1,0 +1,27 @@
+[
+ {
+  "name": "hf-yagi-head",
+  "title": "The Yagi beam's head, turned by its rotator (part of PhobosRadio_HfYagi)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "assets/phobos-radio/generated/hf-wire-mast/hf-wire-mast-2.png",
+    "role": "our approved HF wire mast, the owner's pick: match its outline weight, shading, palette and finish only; do not copy its shape or camera"
+   }
+  ],
+  "art_plan": {
+   "item": "the head of PhobosRadio_HfYagi, the Yagi beam on a rotator (Radio 0.109.0 slice F; docs/development/radio-hf-upgrades.md, the owner's cards of 30 Nov 2026): drawn by the game on top of the approved lattice tower, turned to the beam's bearing each frame",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/HfParts/HfYagiHead.png",
+   "size": "drawn about 4 cells across on top of the tower; requested at 1024",
+   "why": "part of a building in the game world, so the paid service (assets/AGENTS.md); the owner's card of 30 Nov 2026: paid, the third of three pictures. Attempt 1 was the pilot (US$0.067), inspected at native size and passed before attempt 2 was paid for"
+  },
+  "prompt": "STRAIGHT TOP-DOWN VIEW, looking directly down from high above, as on a plan drawing. No side-on view, no perspective, no isometric angle, no tilt, no shadow cast on the ground.\n\nCreate an ORIGINAL game sprite part: the head of a three-element shortwave Yagi beam antenna, seen exactly from above, with no tower or mast under it. Image 1 is our approved antenna mast from the same game: match its outline weight, shading, palette and finish only; do not copy its shape or its camera.\n\nSquare canvas. The beam fills about 85 percent of the canvas width, centred, on a plain pure white background.\n\nA straight aluminium boom running from the left edge to the right edge of the beam, horizontal across the canvas; three long thin aluminium elements crossing it at right angles, evenly spaced along the boom, the one at the left end the longest, the middle one a little shorter, the one at the right end the shortest; on each element two small black trap pods, one on each side of the boom; at the centre of the boom a small square steel mounting plate with four bolts and a short black coax cable coiled beside it. Every rod is thin, with a thick near-black outline.\n\nStyle: a sprite part for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted aluminium, steel and black colours, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo text, letters, numbers, logos, labels, people, animals, ground or tower. No shadow outside the object."
+ }
+]

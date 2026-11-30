@@ -23,6 +23,25 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.109.0] - 2026-11-30 - Draft
+
+A Yagi beam that turns to the call (HF station upgrades, slice F)
+
+### Added
+
+- **A Yagi beam on a rotator** (the owner's cards of 30 November 2026, "rotate in the direction for where the signal is";
+  [HF station upgrades](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-hf-upgrades.md)): a three-element beam for 20, 17, 15, 12 and 10 m on an 18 m lattice tower, about
+  7 dBi where it points and much less to the sides and behind. It turns, at a real rotator's pace, to the colony's latest far call (a
+  town called or a caravan answering the roll call), or to the weakest, or sweeps while idle, by its button; its head, the owner's pick,
+  turns on the tower. Not yet tested in game: row 893.
+- **Links between places on the ground now weigh where a beam points**: its gain toward the far end, so a call the other way may be
+  lost. Row 894.
+
+### Compatibility and limits
+
+- One direction at a time: two far calls in different directions share one beam. Calls inside the map and to satellites take its
+  forward gain whichever way it points.
+
 ## [0.108.0] - 2026-11-30 - Draft
 
 The WARC bands: 30 m, 17 m and 12 m

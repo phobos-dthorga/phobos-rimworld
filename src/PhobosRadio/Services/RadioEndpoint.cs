@@ -45,6 +45,16 @@ public sealed class RadioEndpoint
     /// <summary>Its antenna's gain on a band, in dBi.</summary>
     public float GainOn(BandDef band) => GainByBand != null && GainByBand.TryGetValue(band, out var gain) ? gain : AntennaGainDbi;
 
+    /// <summary>A beam antenna's rotator (Radio 0.109.0, the Yagi): the antenna's comp, or null for an antenna that hears every way alike.</summary>
+    public CompYagi? Beam { get; init; }
+
+    /// <summary>
+    /// Its antenna's gain on a band toward a bearing (degrees clockwise from north), in dBi (Radio 0.109.0): a beam's pattern off where it points
+    /// (<see cref="Physics.BeamRule.GainDbi"/>), with its forward gain the antenna's own; every other antenna's gain alike every way.
+    /// </summary>
+    public float GainToward(BandDef band, double bearing) => Beam == null ? GainOn(band)
+        : (float)Physics.BeamRule.GainDbi(GainOn(band), Beam.Bearing, bearing, Beam.Props.halfPowerWidthDegrees, Beam.Props.frontToBackDb);
+
     /// <summary>How much of the colony's man-made noise this end's noise blanker cuts, in dB (Radio 0.86.0): 0 without one.</summary>
     public float LocalNoiseCutDb { get; }
     /// <summary>Whether this end follows a satellite's Doppler shift (Radio 0.105.0, the satellite tracking upgrade).</summary>
@@ -138,6 +148,7 @@ public sealed class RadioEndpoint
         {
             Horizontal = antenna.Props.horizontal, GainByBand = GainsByBand(antenna, bands, gain),
             MatchLossByBand = MatchLossesByBand(station, antenna, bands, feedline), AntennaNoiseExtraDb = antenna.Props.noiseExtraDb,
+            Beam = antenna.parent.TryGetComp<CompYagi>(),
         };
     }
 

@@ -461,6 +461,8 @@ public static class RadioQsl
     public static void Worked(FactionDoctorLink link, Pawn colonist, PlanetTile from, QslContact kind = QslContact.FirstContact)
     {
         Settlement settlement = link.Settlement;
+        // Radio 0.109.0 (slice F): every call with a settlement turns the colony's beams toward it, card or no card.
+        RadioBeams.Heard(from, settlement.Tile, link.MarginDb);
         // Radio 0.70.0: a listener's card for a settlement does not stop it earning its worked card.
         if (settlement.Faction is not { } faction || cards.Any(card => card.Settlement == settlement && card.Kind != QslContact.Listener)) return;
         int tiles = WorldPlaces.SameLayer(from, settlement.Tile) ? (int)Find.WorldGrid.ApproxDistanceInTiles(from, settlement.Tile) : 0;

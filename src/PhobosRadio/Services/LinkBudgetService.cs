@@ -147,6 +147,15 @@ public static class LinkBudgetService
         var floorAtB = NoiseFloor.TotalDbm(mode.bandwidthHz, b.NoiseFigureDb, double.NegativeInfinity);
         // Radio 0.90.0: and what a tie-in adds at an end of its own (a moving vehicle's engine noise at its HF set).
         double shiftA = RadioDigital.NeedShiftDb(a, mode) + EndNeeds.Of(a, mode), shiftB = RadioDigital.NeedShiftDb(b, mode) + EndNeeds.Of(b, mode);
+        // Radio 0.109.0 (slice F): a beam's gain is toward the far end, on a link between two tiles of one layer; along the ground the
+        // bearing from each end to the other (degrees clockwise from north).
+        double? bearingAB = null, bearingBA = null;
+        if ((a.Beam != null || b.Beam != null) && tileA is { } fromTile && tileB is { } toTile && fromTile != toTile
+            && Phobos.Framework.WorldMap.WorldPlaces.SameLayer(fromTile, toTile))
+        {
+            bearingAB = Find.WorldGrid.GetHeadingFromTo(fromTile, toTile);
+            bearingBA = Find.WorldGrid.GetHeadingFromTo(toTile, fromTile);
+        }
         LinkEvaluation? best = null;
         foreach (var band in a.Bands)
         {
@@ -184,6 +193,11 @@ public static class LinkBudgetService
             // Radio 0.89.0: with what each end needs more or less in this mode.
             var sideA = a.Side(band) with { NeedShiftDb = shiftA };
             var sideB = b.Side(band) with { NeedShiftDb = shiftB };
+            if (bearingAB is { } ab && a.Beam != null) sideA = sideA with { AntennaGainDbi = a.GainToward(band, ab) };
+            if (bearingBA is { } ba && b.Beam != null) sideB = sideB with { AntennaGainDbi = b.GainToward(band, ba) };
+            if (bearingAB != null && (a.Beam ?? b.Beam) is { } beam && Seen.Wants("radio.yagi-gain", beam.parent))
+                Seen.Note("radio.yagi-gain", beam.parent, band.label, null, new[] { new System.Collections.Generic.KeyValuePair<string, double>("gainDbi",
+                    a.Beam != null ? sideA.AntennaGainDbi : sideB.AntennaGainDbi) });
             var jamAtA = WorldEndJammingDbm(a, tileA, band, mode.bandwidthHz, sideA);
             var jamAtB = WorldEndJammingDbm(b, tileB, band, mode.bandwidthHz, sideB);
             var forward = new LinkDirection(Inputs(sideA, sideB, pathLoss, obstruction, NoiseFloor.WithJammingDbm(floorB, jamAtB), mode));

@@ -4,8 +4,8 @@
 channels; rows 850 to 852) and slice B in Radio 0.87.0 with Framework 0.389.0 (the station battery, both chemistries, its two settings,
 off-grid solar; rows 854 to 858) and slice C in Radio 0.88.0 (80, 15 and 10 m, seven dipoles, fan wires; rows 859 and 860) and slice D in
 Radio 0.89.0 with Framework 0.391.0 (digital, the all-mode desk, the beacon monitor, RF in the shack, the operator's ear; rows 861 to 866)
-and slice E in Radio 0.97.0 (the trap vertical, the long wire, the tuner and SWR meter; rows 880 to 882); none tested in game. Slices F
-and G are designed, not built. The owner chose every piece by card on 30 Nov 2026 ("I want to make some
+and slice E in Radio 0.97.0 (the trap vertical, the long wire, the tuner and SWR meter; rows 880 to 882) and slice F in Radio 0.109.0
+(the Yagi beam and its rotator; rows 893 and 894); none tested in game. Slice G is designed, not built. The owner chose every piece by card on 30 Nov 2026 ("I want to make some
 upgrades for the HF station! If anything beneficial happens to come out for all the other stations too, then more the merrier"); the
 build goes in the slices [below](#build-order-a), each its own commit.
 
@@ -251,6 +251,15 @@ range under this rule, so stations and vehicles share one model; left to that re
 | **Trap vertical with radials** | 80, 40, 20, 15, 10 m | 0 dBi, −3 dBi on 80 m (authored) | Upright: a real ground wave | 1 cell, the radials buried | Noisier on receive than a dipole: hears the colony's noise **3 dB** louder (authored). About 8 m tall |
 | **Long wire with automatic tuner** | Every band | −3 dBi (authored) | Flat enough to count as horizontal | A pole and a wire to another pole, 15 cells | Cheap; its own tuner box at the feed |
 | **Yagi beam on a rotator** | 20, 15, 10 m (a tribander) | **7 dBi forward**, −3 dB at ±33°, about 20 dB less behind (authored, approximate for a three-element tribander) | Horizontal | The lattice tower, 18 m | The beam turns; see below |
+
+**The Yagi, as built (Radio 0.109.0)** [A]: `BeamRule` (game-free, tested) gives the pattern, 12·(θ/θ3dB)² dB off the axis floored at the
+front-to-back ratio (the shape ITU-R F.1336's reference patterns use, named, not read), and the rotator's turn the short way round.
+`CompYagi` keeps the bearing, the mode (the gizmo, with the three night-20 icons) and the last eight far contacts, which
+`RadioBeams.Heard` passes it from `RadioQsl.Worked` (every settlement call) and the roll call's answers; it turns once a rare tick and
+is drawn each frame, eased between. `RadioEndpoint.GainToward` and `LinkBudgetService.EvaluateWorld` apply it only between two tiles of
+one layer. **Bands**: 20, 17, 15, 12 and 10 m, a five-band beam, once the WARC bands landed (Radio 0.108.0). **Art**: the head, the
+owner's pick (try 1; [record](../../assets/phobos-radio/requests/hf-yagi-paid-record.md), US$0.134), on the picked lattice tower drawn 6
+cells tall for 18 m. **Cost**: a turn step per beam each rare tick, a few sums per link between tiles, one mesh drawn per beam a frame.
 
 **Per-band gain** [A]: an antenna's gain becomes a list by band where it needs one (the vertical on 80 m), falling back to its one figure.
 

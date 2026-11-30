@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.108.0, built 30 November 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.109.0, built 30 November 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -144,6 +144,7 @@ figures are here.
 | Numbered medical chest (0.23.0) | Drug lab, 20 steel + 15 cloth + 1 medicine | An item: carried, in a convoy or kept nearby, it lets advice by radio close a sixth more of the skill gap for medicine. Never used up |
 | Slow-scan camera kit (0.39.0) | Machining table, 15 steel + 3 components | An item: at hand, it lets advice by radio close a sixth more of the gap on a clean link, for tending, surgery and vehicle repairs. Never used up |
 | Trap vertical (0.97.0) | Architect → D'thorga → Radio, 45 steel + 2 components, after HF radio | 1 × 1, about 8 m, every HF band (0 dBi, −3 on 80 m), upright: a real ground wave; SWR 1.3 to 2.4, matched by the HF station's tuner |
+| Yagi beam (0.109.0) | Architect → D'thorga → Radio, 220 steel + 5 components, after HF radio | 1 × 1, an 18 m lattice tower; 20, 17, 15, 12 and 10 m; about 7 dBi where it points, 3 dB down at 33° off, 20 dB down behind; its rotator turns it to the latest or weakest far call, or sweeps |
 | Long wire (0.97.0) | Architect → D'thorga → Radio, 30 steel + 3 components, after HF radio | 15 × 1, an automatic tuner on a post to a 10 m pole, every HF band at −3 dBi; its own tuner matches it, for 0.5 dB |
 | Heavy linear amplifier (0.5.0) | Architect → D'thorga → Radio, 80 steel + 4 components + 1 advanced component | The same, up to 400 W; 40 W on standby, four times the draw and heat while sending |
 
