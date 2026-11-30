@@ -29,7 +29,6 @@
          takes one operator. Authored, an agent default for the owner to revise. -->
     <vehiclesPerOperator>2</vehiclesPerOperator>
 
-    <noiseRadiusDefaultCells>12</noiseRadiusDefaultCells>
     <!-- A source's noise fades smoothly to nothing over the last third of its radius, so its edge is a glow, not a ring (the
          owner's choice, 23 Nov 2026). An authored simplification: real noise has no radius. 1 keeps the old hard edge. -->
     <noiseFadeStartFraction>0.67</noiseFadeStartFraction>

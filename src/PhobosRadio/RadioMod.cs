@@ -119,6 +119,11 @@ public class RadioSettings : ModSettings
     /// by default. Off, jammers still blind radar as before.
     /// </summary>
     public bool jammingReachesRadios = true;
+    /// <summary>
+    /// How far the radio guesses which machines make noise (Radio 0.115.0; docs/development/radio-machine-noise.md, row MN8; the owner's
+    /// card of 30 Nov 2026: everything, strays included). A machine tagged for the radio always counts.
+    /// </summary>
+    public Physics.NoiseGuessDepth machineNoiseDepth = Physics.NoiseGuessDepth.Everything;
 
     /// <summary>
     /// The colony's own callsign on its QSL cards (Radio 0.62.0; the owner's leftover from the QSL record, 28 Nov 2026): empty works one out
@@ -218,6 +223,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref satellitesAge, "satellitesAge", true);
         Scribe_Values.Look(ref listenersAmbushTraders, "listenersAmbushTraders", true);
         Scribe_Values.Look(ref jammingReachesRadios, "jammingReachesRadios", true);
+        Scribe_Values.Look(ref machineNoiseDepth, "machineNoiseDepth", Physics.NoiseGuessDepth.Everything);
         Scribe_Values.Look(ref ownCallsign, "ownCallsign", "");
         Scribe_Values.Look(ref consoleNeedsReach, "consoleNeedsReach", false);
         Scribe_Values.Look(ref hfGreyLine, "hfGreyLine", false);
@@ -397,6 +403,10 @@ public class RadioMod : SettingsBookMod
     {
         RadioSettings s = Settings;
         list.Section("PhobosRadio_SectionNoise".Translate());
+        // Radio 0.115.0 (row MN8): how far the radio guesses machine noise; everything, strays included, until changed.
+        list.Radio("PhobosRadio_SettingMachineNoiseDepth".Translate(), ref s.machineNoiseDepth, Defaults.machineNoiseDepth,
+            (Physics.NoiseGuessDepth[])System.Enum.GetValues(typeof(Physics.NoiseGuessDepth)),
+            d => ("PhobosRadio_MachineNoiseDepth" + d).Translate(), d => ("PhobosRadio_MachineNoiseDepth" + d + "Desc").Translate());
         list.Check("PhobosRadio_SettingTerminalNoise".Translate(), ref s.terminalNoise, Defaults.terminalNoise,
             "PhobosRadio_SettingTerminalNoiseDesc".Translate());
         // Radio 0.110.0: TVI, a station's strong signal spoiling a nearby television; on until turned off.

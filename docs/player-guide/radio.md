@@ -9,6 +9,9 @@ This is the first step, local radio on one map. [Back to the guide](README.md).
 ## Read this first (gotchas)
 
 - **Needs D'thorga Framework and Vanilla Expanded Framework** (the coax is the latter's pipe network; the upgrades are the former's).
+- **Every powered machine makes radio noise** (from Radio Framework 0.115.0): solar panels and lamps a steady hiss, workbenches,
+  heaters and engines clicks, consoles whistles. Keep antennas away from the workshop and the solar field, or choose **Which machines
+  make radio noise** in the mod's settings. Select a machine to see its noise at the foot of its inspect pane.
 - **The radio terminal is noisy by design**: its computer drowns antennas within a few metres, its own stub included. Site antennas
   away from it, or switch **Radio terminals make radio noise** off in the mod's settings. **Amplifiers only help antennas whose coax
   passes through them.**
@@ -101,8 +104,10 @@ cannot work it. To hear your boats:
   sees over walls**, and the last few cells near the hand-held bite.
 - **Natural rock** blocks almost everything. **A mountain base needs coax out to an antenna on the surface.**
 - **The roof over each end**: a built roof costs a little, thin mountain roof a lot, overhead mountain nearly everything.
-- **Your own generators and batteries** raise the noise near them, fading out towards the edge of their reach. **Narrow modes hear
-  less of it**: Morse much less than speech, a remote vehicle's video link more.
+- **Your own machines** raise the noise near them, fading out towards the edge of their reach: the more power one uses, the louder and
+  the further. A machine the radio knows by name has its own noise; others are judged by what they do, then by their build menu, and
+  the rest by their power alone, quietly. **Narrow modes hear less of it**: Morse much less than speech, a remote vehicle's video link
+  more.
 - **A jammer switched to radios** drowns every radio for a long way around, yours included ([Jamming](#jamming), below).
 - **Both directions count, and the worse one decides**: usually the 5 W hand-held, not the 25 W station.
 

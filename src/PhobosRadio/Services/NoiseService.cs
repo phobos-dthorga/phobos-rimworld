@@ -6,9 +6,9 @@ using Verse;
 namespace Phobos.Radio.Services;
 
 /// <summary>
-/// The colony's own electrical noise. A snapshot is taken once per recompute by scanning the colonist
-/// buildings whose Defs carry <see cref="RadioNoiseExtension"/>; endpoints then sum the few sources in
-/// range. Nothing here walks cells, and asking about a cell allocates nothing (the coverage overlay asks for every cell it paints).
+/// The colony's own electrical noise. A snapshot is taken once per recompute from the map's power nets: every machine the owner's four
+/// layers make noisy (<see cref="MachineNoiseProfiles"/>; since Radio 0.115.0, only Defs tagged with <see cref="RadioNoiseExtension"/>
+/// before), merged by block; endpoints then sum the few sources in range. Nothing here walks cells, and asking about a cell allocates nothing (the coverage overlay asks for every cell it paints).
 /// <para>Since Radio 0.45.0 it holds the map's jammers too (<see cref="RadioJamming"/>; docs/development/electronic-warfare.md, EW1), while the
 /// setting "Jamming reaches radios" is on. A jammer has no radius: its noise falls off by free space across the whole map, as a signal does.
 /// Cost: one more source per jammer, summed at each end of each link and each painted cell; jammers are few (none to three on a map).</para>
@@ -20,12 +20,15 @@ public sealed class NoiseService
         public readonly IntVec3 Cell;
         public readonly float LevelDbmAt1m;
         public readonly int RadiusCells;
+        /// <summary>What kind of noise it is (Radio 0.115.0): kept for the noise blanker and the bands (rows MN4 and MN5).</summary>
+        public readonly NoiseKind Kind;
 
-        public Source(IntVec3 cell, float levelDbmAt1m, int radiusCells)
+        public Source(IntVec3 cell, float levelDbmAt1m, int radiusCells, NoiseKind kind)
         {
             Cell = cell;
             LevelDbmAt1m = levelDbmAt1m;
             RadiusCells = radiusCells;
+            Kind = kind;
         }
     }
 
@@ -48,29 +51,15 @@ public sealed class NoiseService
         public bool Covers(BandDef band) => Bands == null || Bands.Contains(band);
     }
 
-    private static Dictionary<ThingDef, RadioNoiseExtension>? noisyDefs;
     private static double allBandsSpanHz = -1;
     private readonly List<Source> sources = new();
+    /// <summary>The snapshot's machines before merging, the merged sources and the merge's scratch table, kept so a snapshot allocates nothing.</summary>
+    private readonly List<NoisePoint> points = new();
+    private readonly List<NoisePoint> merged = new();
+    private readonly Dictionary<(int, int, NoiseKind), (double x, double z, double mw, int radius)> mergeWork = new();
     private readonly List<Jam> jams = new();
     private readonly List<RadioJammer> collected = new();
     private float fadeStartFraction = 1f;
-
-    private static Dictionary<ThingDef, RadioNoiseExtension> NoisyDefs
-    {
-        get
-        {
-            if (noisyDefs == null)
-            {
-                noisyDefs = new Dictionary<ThingDef, RadioNoiseExtension>();
-                foreach (var def in DefDatabase<ThingDef>.AllDefsListForReading)
-                {
-                    var extension = def.GetModExtension<RadioNoiseExtension>();
-                    if (extension != null) noisyDefs[def] = extension;
-                }
-            }
-            return noisyDefs;
-        }
-    }
 
     public int SourceCount => sources.Count;
 
@@ -109,25 +98,68 @@ public sealed class NoiseService
     /// </summary>
     public int Signature { get; private set; }
 
+    /// <summary>
+    /// The colony's machines as noise (Radio 0.115.0; docs/development/radio-machine-noise.md, rows MN2, MN6 and MN8): every machine on a
+    /// power net, and the few tagged types noisy without power, each by the owner's four layers and the depth the player chose, then
+    /// merged by block and kind. Cost: one pass over the map's power nets (never every building, never GetComp), a dictionary lookup per
+    /// machine, and the merge; the per-cell sum then runs over the merged sources only.
+    /// </summary>
     public void Snapshot(Map map, RadioRulesDef rules)
     {
         sources.Clear();
+        points.Clear();
         fadeStartFraction = rules.noiseFadeStartFraction;
-        var signature = 17;
-        if (NoisyDefs.Count > 0)
+        RadioMachineNoiseDef machines = RadioMachineNoiseDef.Current;
+        NoiseGuessDepth depth = RadioMod.Settings.machineNoiseDepth;
+        foreach (PowerNet net in map.powerNetManager.AllNetsListForReading)
         {
-            foreach (var building in map.listerBuildings.allBuildingsColonist)
-            {
-                if (!NoisyDefs.TryGetValue(building.def, out var extension) || !IsActive(building, extension)) continue;
-                var radius = extension.radiusCells > 0 ? extension.radiusCells : rules.noiseRadiusDefaultCells;
-                sources.Add(new Source(building.Position, extension.noiseDbmAt1m, radius));
-                signature = unchecked(signature * 31 + Gen.HashCombineInt(building.Position.GetHashCode(), radius)
-                                      + extension.noiseDbmAt1m.GetHashCode());
-            }
+            foreach (CompPowerTrader trader in net.powerComps) Count(trader.parent, trader, machines, depth);
+            foreach (CompPowerBattery battery in net.batteryComps) Count(battery.parent, battery, machines, depth);
+        }
+        foreach (ThingDef def in MachineNoiseProfiles.AlwaysNoisy)
+            foreach (Building building in map.listerBuildings.AllBuildingsColonistOfDef(def)) Count(building, null, machines, depth);
+
+        MachineNoise.Merge(points, machines.mergeBlockCells, merged, mergeWork);
+        if (merged.Count < points.Count && Seen.Wants("radio.machine-noise-merged"))
+            Seen.Note("radio.machine-noise-merged", null, points.Count + " machines as " + merged.Count + " sources");
+        var signature = 17;
+        foreach (NoisePoint point in merged)
+        {
+            double level = Decibels.MilliwattsToDbm(point.Milliwatts);
+            sources.Add(new Source(new IntVec3(point.X, 0, point.Z), (float)level, point.RadiusCells, point.Kind));
+            signature = unchecked(signature * 31 + Gen.HashCombineInt(Gen.HashCombineInt(point.X, point.Z), point.RadiusCells)
+                                  + MachineNoise.Step(level, machines.signatureStepDb) * 7 + (int)point.Kind);
         }
         signature = SnapshotJammers(map, signature);
         Signature = unchecked(signature * 31 + sources.Count * 7 + jams.Count);
     }
+
+    /// <summary>One machine into the snapshot, when its layer counts and it is making noise now.</summary>
+    private void Count(ThingWithComps thing, CompPower? power, RadioMachineNoiseDef machines, NoiseGuessDepth depth)
+    {
+        if (thing is not Building building || building.Faction != Faction.OfPlayer || !building.Spawned) return;
+        if (MachineNoiseProfiles.For(building.def) is not { } profile || !MachineNoise.Allows(depth, profile.Layer)) return;
+        if ((power == null) != (profile.When == NoiseWhen.Always)) return;  // an always-noisy type is counted by its Def, once
+        if (profile.Computer && !RadioMod.Settings.terminalNoise) return;
+        if (!IsActive(profile.When, power)) return;
+        float watts = power == null ? machines.wattsWithoutTrader : MachineNoiseProfiles.WattsOf(power, machines);
+        double level = profile.LevelDbm(watts);
+        if (double.IsNegativeInfinity(level)) return;
+        points.Add(new NoisePoint(building.Position.x, building.Position.z, Decibels.ToMilliwatts(level), profile.Radius(level, machines),
+                                  profile.Kind));
+        // Seen in play (Radio 0.115.0, row 902): a machine counted, by the layer that decided it.
+        string layer = LayerWord(profile.Layer);
+        if (Seen.Wants("radio.machine-noise", building, layer))
+            Seen.Note("radio.machine-noise", building, profile.Why + ", " + level.ToString("0") + " dBm at 1 m", layer);
+    }
+
+    static string LayerWord(NoiseLayer layer) => layer switch
+    {
+        NoiseLayer.Named => "named",
+        NoiseLayer.Function => "function",
+        NoiseLayer.Group => "group",
+        _ => "stray",
+    };
 
     /// <summary>The map's jammers, while the setting lets them reach radios (Radio 0.45.0, EW1).</summary>
     private int SnapshotJammers(Map map, int signature)
@@ -152,18 +184,18 @@ public sealed class NoiseService
         return signature;
     }
 
-    private static bool IsActive(Building building, RadioNoiseExtension extension)
+    /// <summary>Whether a machine is making noise now, from the power comp the net handed over (no GetComp).</summary>
+    private static bool IsActive(NoiseWhen when, CompPower? power)
     {
-        if (extension.computerNoise && !RadioMod.Settings.terminalNoise) return false;
-        switch (extension.noiseWhen)
+        switch (when)
         {
             case NoiseWhen.Always:
                 return true;
             case NoiseWhen.Connected:
-                return building.TryGetComp<CompPower>()?.PowerNet != null;
+                return power?.PowerNet != null;
             default:
-                var trader = building.TryGetComp<CompPowerTrader>();
-                if (trader == null || !trader.PowerOn) return false;
+                if (power is not CompPowerTrader trader) return power is CompPowerBattery { PowerNet: not null };
+                if (!trader.PowerOn) return false;
                 // A generator out of fuel stays "on" and simply produces nothing.
                 return trader is not CompPowerPlant plant || plant.PowerOutput > 0f;
         }

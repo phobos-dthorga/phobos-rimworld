@@ -20,12 +20,25 @@ public enum NoiseWhen
     Always,
 }
 
-/// <summary>On a building Def: it raises the local noise floor around it while active.</summary>
+/// <summary>
+/// On a building Def: it raises the local noise floor around it while active. Layer 1 of the owner's four (Radio 0.115.0;
+/// docs/development/radio-machine-noise.md): <b>each field left out falls through</b> to what the machine does, then its group
+/// (<see cref="RadioMachineNoiseDef"/>), so a tag may give only a kind, or only a level.
+/// </summary>
 public class RadioNoiseExtension : DefModExtension
 {
-    /// <summary>The noise it radiates, as a level at one metre in dBm in a 12.5 kHz channel. Authored.</summary>
-    public float noiseDbmAt1m = -70f;
-    /// <summary>How far it is counted, in cells; 0 means the rules Def's default.</summary>
+    /// <summary>
+    /// The noise it radiates, as a level at one metre in dBm in a 12.5 kHz channel, whatever its power. Authored. Left out (since Radio
+    /// 0.115.0; it was −70 before), the level comes from its kind's noise per watt and the watts it uses or makes at the time.
+    /// </summary>
+    public float noiseDbmAt1m = float.NaN;
+    /// <summary>What kind of noise it makes; left out, what it does or its group decides (Radio 0.115.0).</summary>
+    public Physics.NoiseKind kind = Physics.NoiseKind.Unset;
+    /// <summary>It makes no radio noise worth counting, whatever the layers below would guess (Radio 0.115.0).</summary>
+    public bool silent;
+    /// <summary>What makes its noise, in a few plain words, shown on it; left out, the layer below's words (Radio 0.115.0).</summary>
+    [MustTranslate] public string? why;
+    /// <summary>How far it is counted, in cells; 0 means scaled from its level (Radio 0.115.0; the rules Def's default before).</summary>
     public int radiusCells;
     public NoiseWhen noiseWhen = NoiseWhen.PowerOn;
     /// <summary>

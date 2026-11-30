@@ -1,7 +1,8 @@
 # Every machine is radio noise: the four-layer rule (30 Nov 2026)
 
-**Status (30 Nov 2026):** MN1 is built: the noise report, `python scripts/machine-noise.py` ([as built](#mn1-as-built-the-noise-report)),
-a tool with no game code. Nothing in the game is built (MN2 to MN12). The owner asked for this record the same day, and answered its
+**Status (30 Nov 2026):** MN1 is built (the noise report, `python scripts/machine-noise.py`, [as built](#mn1-as-built-the-noise-report)),
+and MN2, MN6, MN7 and MN8 in Radio Framework 0.115.0 (the four layers in the game, merged sources, the inspect line and the setting,
+[as built](#mn2-mn6-mn7-and-mn8-as-built-radio-01150)); not yet tested in game (row 902). MN3, MN4, MN5 and MN9 to MN12 are not built. The owner asked for this record the same day, and answered its
 seven choices the same day ([the owner's choices](#the-owners-choices)).
 
 **The owner's idea**, 30 Nov 2026: "In order to handle as many things as possible within a player's game that could be sources of
@@ -232,6 +233,38 @@ vacuum gear (15), The Dead Man's Switch Expedition's air-defence tab (15) and Ri
 **What a next game would need** [A]: the four-layer walk (`classify`: named, then the first function rule, then the group, then a stray)
 is game-free in shape; what is RimWorld's is reading Defs, comps, classes and the Architect group. Another game would need its own reader
 of objects and their power draw, and its own rules file; the walk could then move to phobos-modkit with RimWorld as its first adapter.
+
+## MN2, MN6, MN7 and MN8 as built (Radio 0.115.0)
+
+On the owner's word (30 Nov 2026, "Start MN2 now"). What differs from the design above, and what was chosen in building it [A]:
+
+- **The rules are one Def, `RadioMachineNoiseDef`** (`Common/Defs/Radio/MachineNoise.xml`): the function rules (a comp or class,
+  optionally with or without another comp, or only in a group), the groups by defName (a group from a mod not loaded is no error),
+  each kind's noise per watt and cap, the stray's figures, and the reach, merge and rounding figures. **The report reads the same file**,
+  so the game and `scripts/machine-noise.py` cannot disagree; its JSON draft is gone.
+- **A tag's fields fall through** [O]: `RadioNoiseExtension` gains `kind`, `silent` and `why`, and its level now defaults to "from its
+  watts" (it was −70 dBm). The five hand-tagged machines keep their levels and reaches, and gained their kinds.
+- **The figures** [authored, ballpark]: per watt, steady hash −92 dBm, clicks −90, whistles −97, set beside the hand-tagged machines (a
+  1 kW chemfuel generator at −60 dBm is −90 a watt; the terminal's 150 W at −75 about −97); caps −50, −50 and −60; a stray −100 a watt,
+  capped at −75. A machine with no power trader of its own (a battery) counts 5 W.
+- **Reach follows loudness** [A], a change from "where it falls below the thermal floor" in the cost section: that is about 1.8 km for a
+  1 kW generator, the whole map, and would make every source cost every cell. Instead 12 cells at −70 dBm, scaled by the inverse-square
+  law (6 dB louder, twice as far), held to 3 to 24 cells. The old 12-cell default rule is gone.
+- **The snapshot walks the map's power nets** (machines and batteries), never every building and never `GetComp`; tagged types noisy
+  without power are found by Def. Every 60 ticks, as before.
+- **Merging (MN6)**: sources of one kind in the same 8 by 8 block become one at their power-weighted centre, with the largest reach;
+  the noise picture redraws only when a merged source moves, changes kind or its level crosses a 3 dB step.
+- **The inspect line (MN7) is a postfix on `Building.GetInspectStringLowPriority`** [A], not a comp on every machine: the game asks
+  only the selected building for it, so nothing runs for the rest of the map, and no other active mod patches it
+  (`scripts/query-patches.py`). Plain mode: "Radio noise: a steady hiss from an inverter while it runs." Operator and Engineer add the
+  level at 1 m and the layer ("judged by what it does").
+- **The setting (MN8)**, *Which machines make radio noise*, in Stations and noise: four choices, every powered machine by default [O].
+- **The twelve machines chosen by card** have tags of their own in `Patches/Noise.xml`, each applied only when its Def exists
+  [authored levels, ballpark]: the Tesla coil loudest (−40 dBm, clicks: a spark gap), the Sentinel −45, the zero-point generator −50.
+- **Seen in play**: `radio.machine-noise` per layer and `radio.machine-noise-merged` (row 902).
+- **Cost, not yet measured**: the owner recorded a baseline with the old build on 30 Nov 2026; the recording after waits for this
+  install. Expected: one pass over the power nets' machines every 60 ticks (a few hundred lookups in a large colony), and fewer
+  sources for the per-cell sum than machines.
 
 ## Slices the agent proposes [A]
 

@@ -10,6 +10,7 @@
     <value>
       <li Class="Phobos.Radio.RadioNoiseExtension">
         <noiseDbmAt1m>-60</noiseDbmAt1m>
+        <kind>Clicks</kind>
         <radiusCells>12</radiusCells>
         <noiseWhen>PowerOn</noiseWhen>
       </li>
@@ -21,6 +22,7 @@
     <value>
       <li Class="Phobos.Radio.RadioNoiseExtension">
         <noiseDbmAt1m>-55</noiseDbmAt1m>
+        <kind>SteadyHash</kind>
         <radiusCells>16</radiusCells>
         <noiseWhen>PowerOn</noiseWhen>
       </li>
@@ -32,9 +34,193 @@
     <value>
       <li Class="Phobos.Radio.RadioNoiseExtension">
         <noiseDbmAt1m>-85</noiseDbmAt1m>
+        <kind>SteadyHash</kind>
         <radiusCells>6</radiusCells>
         <noiseWhen>Connected</noiseWhen>
       </li>
     </value>
+  </Operation>
+
+  <!-- Radio 0.115.0: the twelve machines the owner chose for layer 1 by card (30 Nov 2026), each only when its mod is loaded (a missing
+       Def matches nothing). Kinds and levels authored, ballpark (docs/development/radio-machine-noise.md, "The stray tabs"). -->
+  <!-- Rimatomics' Sentinel shield, 15 kW. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="RimatomicsShieldGenerator"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="RimatomicsShieldGenerator"]</xpath>
+      <value>
+        <li Class="Phobos.Radio.RadioNoiseExtension">
+          <noiseDbmAt1m>-45</noiseDbmAt1m>
+          <kind>SteadyHash</kind>
+          <why>its shield's high-voltage supply</why>
+          <radiusCells>24</radiusCells>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <!-- Rimatomics' Tesla coil: a spark gap, about the loudest radio noise there is. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="PPCTeslaCoil"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="PPCTeslaCoil"]</xpath>
+      <value>
+        <li Class="Phobos.Radio.RadioNoiseExtension">
+          <noiseDbmAt1m>-40</noiseDbmAt1m>
+          <kind>Clicks</kind>
+          <why>its sparks</why>
+          <radiusCells>24</radiusCells>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <!-- Rimatomics' Punisher railgun: pulsed power. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="PPCRailgun"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="PPCRailgun"]</xpath>
+      <value>
+        <li Class="Phobos.Radio.RadioNoiseExtension">
+          <noiseDbmAt1m>-55</noiseDbmAt1m>
+          <kind>Clicks</kind>
+          <why>its capacitor chargers</why>
+          <radiusCells>16</radiusCells>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <!-- Rimatomics' Marauder railgun: pulsed power. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="PPCMarauder"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="PPCMarauder"]</xpath>
+      <value>
+        <li Class="Phobos.Radio.RadioNoiseExtension">
+          <noiseDbmAt1m>-55</noiseDbmAt1m>
+          <kind>Clicks</kind>
+          <why>its capacitor chargers</why>
+          <radiusCells>16</radiusCells>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <!-- Rimatomics' HEL laser. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="PPCHEL"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="PPCHEL"]</xpath>
+      <value>
+        <li Class="Phobos.Radio.RadioNoiseExtension">
+          <noiseDbmAt1m>-58</noiseDbmAt1m>
+          <kind>SteadyHash</kind>
+          <why>its laser's power supply</why>
+          <radiusCells>14</radiusCells>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <!-- Rimatomics' Obelisk laser. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="PPCObelisk"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="PPCObelisk"]</xpath>
+      <value>
+        <li Class="Phobos.Radio.RadioNoiseExtension">
+          <noiseDbmAt1m>-58</noiseDbmAt1m>
+          <kind>SteadyHash</kind>
+          <why>its laser's power supply</why>
+          <radiusCells>14</radiusCells>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <!-- Rimatomics' ADS dish (it beams far above the radio's bands; its supply is what is heard). -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="PPCADS"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="PPCADS"]</xpath>
+      <value>
+        <li Class="Phobos.Radio.RadioNoiseExtension">
+          <noiseDbmAt1m>-62</noiseDbmAt1m>
+          <kind>SteadyHash</kind>
+          <why>its dish's power supply</why>
+          <radiusCells>12</radiusCells>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <!-- The Dead Man's Switch's central command core, 5 kW. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="DMS_GestaltEngine"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="DMS_GestaltEngine"]</xpath>
+      <value>
+        <li Class="Phobos.Radio.RadioNoiseExtension">
+          <noiseDbmAt1m>-55</noiseDbmAt1m>
+          <kind>Whistles</kind>
+          <why>its computers</why>
+          <radiusCells>16</radiusCells>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <!-- The Dead Man's Switch's zero-point generator core. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="DMS_ZeroPointGenerator"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="DMS_ZeroPointGenerator"]</xpath>
+      <value>
+        <li Class="Phobos.Radio.RadioNoiseExtension">
+          <noiseDbmAt1m>-50</noiseDbmAt1m>
+          <kind>SteadyHash</kind>
+          <why>its power converters</why>
+          <radiusCells>20</radiusCells>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <!-- The Dead Man's Switch Expedition's solar shielding device, 5 kW. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="DMSE_SolarShield"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="DMSE_SolarShield"]</xpath>
+      <value>
+        <li Class="Phobos.Radio.RadioNoiseExtension">
+          <noiseDbmAt1m>-52</noiseDbmAt1m>
+          <kind>SteadyHash</kind>
+          <why>its shield's power supply</why>
+          <radiusCells>18</radiusCells>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <!-- The Dead Man's Switch Legion's integrated detection array, 2.5 kW. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="DMSL_Building_IntegratedDetectionArray"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="DMSL_Building_IntegratedDetectionArray"]</xpath>
+      <value>
+        <li Class="Phobos.Radio.RadioNoiseExtension">
+          <noiseDbmAt1m>-58</noiseDbmAt1m>
+          <kind>Whistles</kind>
+          <why>its signal processors</why>
+          <radiusCells>14</radiusCells>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <!-- The Dead Man's Switch's Gatekeeper turret, 2 kW. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="DMS_Turret_GateKeeper"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="DMS_Turret_GateKeeper"]</xpath>
+      <value>
+        <li Class="Phobos.Radio.RadioNoiseExtension">
+          <noiseDbmAt1m>-60</noiseDbmAt1m>
+          <kind>Clicks</kind>
+          <why>its motors and chargers</why>
+          <radiusCells>12</radiusCells>
+        </li>
+      </value>
+    </match>
   </Operation>
 </Patch>

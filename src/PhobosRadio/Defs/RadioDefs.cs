@@ -401,8 +401,7 @@ public class RadioRulesDef : Def
     /// </summary>
     public int vehiclesPerOperator = 2;
 
-    // Noise sources without a radius of their own reach this far.
-    public int noiseRadiusDefaultCells = 12;
+    // Noise sources without a radius of their own reach as far as their level carries them: RadioMachineNoiseDef (Radio 0.115.0).
     /// <summary>
     /// Where a source's noise starts to fade, as a fraction of its radius; it reaches nothing at the radius (the owner's choice of a
     /// taper, 23 Nov 2026). 1 keeps the old hard edge. Authored.

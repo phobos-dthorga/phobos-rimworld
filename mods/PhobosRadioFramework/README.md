@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.114.0, built 30 November 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.115.0, built 30 November 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -19,6 +19,9 @@ Version 0.114.0, built 30 November 2026 for House D'thorga. **Not yet tested in 
   are D'thorga Framework's. Load it after Core, the DLCs, Harmony, Vanilla Expanded Framework and D'thorga Framework; its About
   file asks for that order, so RimSort sorts it for you. Harmony comes with D'thorga Framework.
 - **RimWorld 1.7 only.**
+- **From 0.115.0 every powered machine makes radio noise**, not only generators, batteries and the terminal: solar panels and lamps a
+  steady hiss, workbenches and heaters clicks, consoles whistles. **A colony's radios may hear less than before the update**: site
+  antennas away from the workshop and the solar field, or narrow which machines count with *Which machines make radio noise*.
 - **On the world map (from 0.21.0) a tile counts as 1 km for radio**, a gameplay choice: a convoy with a radio fitted reaches a home
   station with a mast antenna from about 20 tiles, 26 with a Datum's mast up. Needs D'thorga Framework's vehicles.
 - **Relays, from 0.22.0**: a halted convoy or a vehicle at a depot with the **repeater kit**, or a relay mast, passes calls on, up to two
@@ -155,8 +158,12 @@ figures are here.
 - **Natural rock**, 30 dB a cell, whatever the heights.
 - **The roof over each antenna**: a built roof a little, thin mountain roof a lot, overhead mountain almost everything.
 - **Coax length**: 8 dB per 100 m on VHF, more on UHF.
-- **Your own generators and batteries** raise the noise near them, fading smoothly to nothing over the last third of their reach:
-  12 cells for a generator, 6 for a battery (an authored simplification).
+- **Your own machines** raise the noise near them, fading smoothly to nothing over the last third of their reach (an authored
+  simplification). From 0.115.0 every powered machine counts, by what the radio knows of it: its own figures (generators, batteries,
+  the terminal and a dozen large machines from Rimatomics and The Dead Man's Switch), else what it does, else its build menu, else its
+  power alone at a low level. Its noise grows with the power it uses now (twice the power, 3 dB more), and its reach with its noise,
+  3 to 24 cells. Machines close together are counted as one, so a big colony costs no more to work out. Selecting a machine shows its
+  noise at the foot of its inspect pane.
 
 **Coverage** counts every door as closed and takes the better of the VHF and UHF hand-helds on each spot. It costs nothing until
 something is selected; then it works for 1.5 ms of each frame, and again only when a wall, roof, antenna or noise source changes.
@@ -204,6 +211,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Raiders' radios can be overheard | Raiders from a faction that keeps radios talk as they come: with someone on watch and a station that hears them, the raid is held back about two hours with a warning (how many and which side on a good line, only that something comes on a poor one). Raiders dropping from orbit are left to radar | On |
 | Neighbours and strangers call ahead | A neighbour in reach warns of a cold snap, heat wave, fallout, flashstorm or solar flare 2 to 6 hours ahead (a flare also by your own HF station), and a stranger coming to the colony calls first; someone must be listening. The event is only later, never different | On |
 | Radio advice during surgery | A more skilled colonist in radio touch can talk a surgeon through an operation, raising its chance of success; a dropped call leaves the surgeon at their own skill | On |
+| Which machines make radio noise | How far the radio guesses: **only machines it knows by name**, **and machines by what they do** (solar panels, lamps, workbenches, heaters, turrets, consoles), **and machines by their build menu**, or **every powered machine**, the rest counted by power alone at a low level. A narrower choice makes a busy colony quieter to its radios | Every powered machine |
 | Jamming reaches radios | A jammer switched to radios (the Busbar's jammer mast, with D'thorga Vehicles) drowns every radio for a long way around, **your own included**: talk, remote-driven vehicles and radio-linked turrets fail, while a radio close to its station, a strong one or Morse gets through. Off, jammers blind radar only | On |
 | Strong signals spoil nearby television | While a station sends 100 W or more, a colonist watching a television within 15 cells of one of its antennas gets a small mood hit | On |
 | Station batteries wear | A lead-acid station battery slowly loses what it holds when drawn deep or left run down, with a message when it is worn. Lithium does not wear | On |

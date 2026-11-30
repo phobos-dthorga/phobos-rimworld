@@ -195,6 +195,8 @@
       <!-- Its computer's noise, authored: -75 dBm at 1 m, out to 8 cells, fading like every source. -->
       <li Class="Phobos.Radio.RadioNoiseExtension">
         <noiseDbmAt1m>-75</noiseDbmAt1m>
+        <kind>Whistles</kind>
+        <why>its computer</why>
         <radiusCells>8</radiusCells>
         <noiseWhen>PowerOn</noiseWhen>
         <computerNoise>true</computerNoise>

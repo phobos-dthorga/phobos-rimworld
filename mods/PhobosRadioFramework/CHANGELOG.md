@@ -25,6 +25,37 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.115.0] - 2026-11-30 - Draft
+
+Every machine is radio noise
+
+### Added
+
+- **Every powered machine makes radio noise** (the owner's four layers of 30 Nov 2026, rows MN2, MN6 to MN8 of the machine noise
+  record): a machine's own figures first, else what it does (solar panels and lamps a steady hiss, fuelled generators, heaters,
+  workbenches and turrets clicks, consoles whistles), else its build menu, else its power alone at a low level. Its noise grows with
+  the power it uses at the time, and machines close together are counted as one so it stays cheap. Selecting a machine shows its noise
+  at the foot of its inspect pane. Not yet tested in game: row 902.
+- **A new setting, Which machines make radio noise** (Stations and noise): only machines known by name, and by what they do, and by
+  their build menu, or every powered machine (the default).
+- **Twelve large machines have figures of their own** (the owner's cards): Rimatomics' Sentinel shield, Tesla coil, railguns, lasers
+  and ADS dish, and The Dead Man's Switch's command core, zero-point generator, solar shield, detection array and Gatekeeper, each only
+  when its mod is loaded.
+
+### Changed
+
+- **A noise source's reach now follows its loudness**, 3 to 24 cells, rather than 12 cells for any without its own. The five machines
+  tagged before keep their figures.
+
+### Balance
+
+- **Radios hear more noise in a busy colony**, as machines that were silent to the radio now count. Antennas sited away from the
+  workshop and the solar field hear better; the setting narrows which machines count.
+
+### Save compatibility
+
+- Safe to update and to remove: nothing is saved. A colony's links may weaken after the update.
+
 ## [0.114.0] - 2026-11-30 - Draft
 
 The QSL wall hangs on a wall

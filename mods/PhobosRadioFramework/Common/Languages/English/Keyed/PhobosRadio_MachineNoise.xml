@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Every machine is radio noise (Radio 0.115.0; docs/development/radio-machine-noise.md, rows MN2, MN7 and MN8). -->
+  <PhobosRadio_SettingMachineNoiseDepth>Which machines make radio noise</PhobosRadio_SettingMachineNoiseDepth>
+  <PhobosRadio_MachineNoiseDepthNamedOnly>Only machines the radio knows by name</PhobosRadio_MachineNoiseDepthNamedOnly>
+  <PhobosRadio_MachineNoiseDepthNamedOnlyDesc>Only the machines given their own radio noise: generators, batteries, the radio terminal and the few large machines named for it. Everything else is quiet to the radio.</PhobosRadio_MachineNoiseDepthNamedOnlyDesc>
+  <PhobosRadio_MachineNoiseDepthUpToFunction>And machines by what they do</PhobosRadio_MachineNoiseDepthUpToFunction>
+  <PhobosRadio_MachineNoiseDepthUpToFunctionDesc>Also every machine the radio can judge by what it does: solar panels and wind turbines (a steady hiss from their inverters), fuelled generators (ignition clicks), heaters and coolers, lamps, workbenches, turrets and consoles.</PhobosRadio_MachineNoiseDepthUpToFunctionDesc>
+  <PhobosRadio_MachineNoiseDepthUpToGroup>And machines by their build menu</PhobosRadio_MachineNoiseDepthUpToGroup>
+  <PhobosRadio_MachineNoiseDepthUpToGroupDesc>Also every other machine in a build menu the radio knows: production, power, temperature, security, recreation and the like, each with the noise its kind of machine makes.</PhobosRadio_MachineNoiseDepthUpToGroupDesc>
+  <PhobosRadio_MachineNoiseDepthEverything>Every powered machine (default)</PhobosRadio_MachineNoiseDepthEverything>
+  <PhobosRadio_MachineNoiseDepthEverythingDesc>Also every machine nothing else knows, counted only by the power it uses, at a low level: never louder than a machine the radio can judge. Noise is strongest beside a machine and fades within a few dozen steps, so a radio set away from the workshop hears better.</PhobosRadio_MachineNoiseDepthEverythingDesc>
+
+  <PhobosRadio_MachineNoiseKindSteadyHash>a steady hiss</PhobosRadio_MachineNoiseKindSteadyHash>
+  <PhobosRadio_MachineNoiseKindClicks>clicks</PhobosRadio_MachineNoiseKindClicks>
+  <PhobosRadio_MachineNoiseKindWhistles>whistles</PhobosRadio_MachineNoiseKindWhistles>
+  <PhobosRadio_MachineNoiseKindQuiet>nothing</PhobosRadio_MachineNoiseKindQuiet>
+  <PhobosRadio_MachineNoiseKindUnset>noise</PhobosRadio_MachineNoiseKindUnset>
+  <PhobosRadio_MachineNoiseLayerNamed>known to the radio</PhobosRadio_MachineNoiseLayerNamed>
+  <PhobosRadio_MachineNoiseLayerFunction>judged by what it does</PhobosRadio_MachineNoiseLayerFunction>
+  <PhobosRadio_MachineNoiseLayerGroup>judged by its kind of building</PhobosRadio_MachineNoiseLayerGroup>
+  <PhobosRadio_MachineNoiseLayerStray>guessed from its power</PhobosRadio_MachineNoiseLayerStray>
+  <PhobosRadio_MachineNoiseStrayWhy>unknown electronics</PhobosRadio_MachineNoiseStrayWhy>
+
+  <PhobosRadio_MachineNoisePlain>Radio noise: {KIND} from {WHY} while it runs.</PhobosRadio_MachineNoisePlain>
+  <PhobosRadio_MachineNoiseLevel>Radio noise: {KIND} from {WHY}, {DBM} dBm at 1 m ({LAYER}).</PhobosRadio_MachineNoiseLevel>
+  <PhobosRadio_MachineNoiseAtRest>Radio noise: {KIND} from {WHY} while it runs; quiet now ({LAYER}).</PhobosRadio_MachineNoiseAtRest>
+</LanguageData>

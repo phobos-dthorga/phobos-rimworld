@@ -80,10 +80,10 @@ class Layers(unittest.TestCase):
                                     extensions='<li Class="Phobos.Radio.RadioNoiseExtension"/>'))
         self.assertEqual(found['layer'], 'named')
 
-    def test_a_machine_chosen_for_layer_1_is_named_before_its_figures_exist(self):
-        rules = {**RULES, 'toName': {'Coil': 'a Tesla coil'}}
+    def test_a_machine_our_patches_tag_is_named_though_the_patched_file_predates_it(self):
+        rules = {**RULES, 'ourTags': {'Coil': {'kind': 'clicks', 'why': 'its sparks'}}}
         found = noise.classify(thing('Coil', power('CompPowerTrader', 200), 'SomeModsTab'), self.types, rules, self.unknown)
-        self.assertEqual((found['layer'], found['kind'], found['why']), ('named', 'figures to write', 'a Tesla coil'))
+        self.assertEqual((found['layer'], found['kind'], found['why']), ('named', 'clicks', 'its sparks'))
 
     def test_a_def_with_no_name_is_left_out(self):
         self.assertIsNone(self.classify(ET.fromstring('<ThingDef><comps>' + power('CompPowerTrader', 5) + '</comps></ThingDef>')))
@@ -126,15 +126,17 @@ class Layers(unittest.TestCase):
 
 
 class RulesFile(unittest.TestCase):
-    def test_every_rule_names_a_target_a_kind_and_a_reason(self):
-        with open(os.path.join(ROOT, 'config', 'machine-noise.json'), encoding='utf-8') as handle:
-            rules = json.load(handle)
+    def test_the_games_rules_read_from_the_radios_def_and_patches(self):
+        rules = noise.load_rules()
+        self.assertTrue(rules['function'])
         for rule in rules['function']:
             self.assertTrue(rule.get('comp') or rule.get('thingClass'), rule)
-            self.assertTrue(rule['kind'] and rule['why'], rule)
+            self.assertIn(rule['kind'], ('steady hash', 'clicks', 'whistles'), rule)
+            self.assertTrue(rule['why'], rule)
         for group, rule in rules['groups'].items():
             self.assertTrue(rule['kind'] and rule['why'], group)
-        self.assertTrue(rules['stray']['kind'])
+        self.assertEqual(rules['ourTags']['PPCTeslaCoil']['kind'], 'clicks')
+        self.assertEqual(rules['ourTags']['Battery']['kind'], 'steady hash')
         self.assertIn(rules['named'], noise.rule_names(rules))
 
 

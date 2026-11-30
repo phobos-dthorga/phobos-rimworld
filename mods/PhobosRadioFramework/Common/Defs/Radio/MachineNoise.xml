@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Every machine is radio noise (Radio 0.115.0; docs/development/radio-machine-noise.md; the owner's four layers of 30 Nov 2026): a
+       machine's own tag first (RadioNoiseExtension), then what it does (function, first match wins), then its Architect group, and a
+       stray at a low figure by its power. Another mod adds a rule or a group with a patch. Every figure is authored, set beside the
+       machines tagged by hand: a 1 kW chemfuel generator at -60 dBm at 1 m is -90 dBm a watt, the radio terminal's 150 W at -75 is
+       about -97. The kinds and groups are the agent's draft and the owner's cards of 30 Nov 2026; scripts/machine-noise.py reports
+       which layer catches each machine in a mod list. -->
+  <Phobos.Radio.RadioMachineNoiseDef>
+    <defName>PhobosRadio_MachineNoise</defName>
+    <label>machine radio noise</label>
+    <kinds>
+      <li><kind>SteadyHash</kind><perWattDbm>-92</perWattDbm><capDbm>-50</capDbm></li>
+      <li><kind>Clicks</kind><perWattDbm>-90</perWattDbm><capDbm>-50</capDbm></li>
+      <li><kind>Whistles</kind><perWattDbm>-97</perWattDbm><capDbm>-60</capDbm></li>
+    </kinds>
+    <strayKind>SteadyHash</strayKind>
+    <strayPerWattDbm>-100</strayPerWattDbm>
+    <strayCapDbm>-75</strayCapDbm>
+    <wattsWithoutTrader>5</wattsWithoutTrader>
+    <radiusReferenceDbm>-70</radiusReferenceDbm>
+    <radiusReferenceCells>12</radiusReferenceCells>
+    <radiusLeastCells>3</radiusLeastCells>
+    <radiusMostCells>24</radiusMostCells>
+    <mergeBlockCells>8</mergeBlockCells>
+    <signatureStepDb>3</signatureStepDb>
+    <function>
+      <li><comp>RimWorld.CompPowerPlantSolar</comp><kind>SteadyHash</kind><why>an inverter</why></li>
+      <li><comp>RimWorld.CompPowerPlantWind</comp><kind>SteadyHash</kind><why>a generator and an inverter</why></li>
+      <li><comp>RimWorld.CompPowerPlantWater</comp><kind>SteadyHash</kind><why>a generator and an inverter</why></li>
+      <li><comp>RimWorld.CompPowerPlant</comp><with>RimWorld.CompRefuelable</with><kind>Clicks</kind><why>an engine's ignition</why></li>
+      <li><comp>RimWorld.CompPowerPlant</comp><kind>SteadyHash</kind><why>a generator</why></li>
+      <li><comp>RimWorld.CompPowerBattery</comp><kind>SteadyHash</kind><why>a charge controller</why></li>
+      <li><comp>RimWorld.CompTempControl</comp><kind>Clicks</kind><why>a compressor and a thermostat</why></li>
+      <li><thingClass>RimWorld.Building_CommsConsole</thingClass><kind>Whistles</kind><why>digital electronics</why></li>
+      <li><thingClass>RimWorld.Building_ResearchBench</thingClass><kind>Whistles</kind><why>digital electronics</why></li>
+      <li><thingClass>RimWorld.Building_TurretGun</thingClass><kind>Clicks</kind><why>traverse motors</why></li>
+      <li><thingClass>RimWorld.Building_WorkTable</thingClass><kind>Clicks</kind><why>motors</why></li>
+      <li><comp>Verse.CompGlower</comp><kind>SteadyHash</kind><why>a ballast or an LED driver</why></li>
+    </function>
+    <groups>
+      <li><group>Power</group><kind>SteadyHash</kind><why>power gear</why></li>
+      <li><group>Production</group><kind>Clicks</kind><why>machinery</why></li>
+      <li><group>Temperature</group><kind>Clicks</kind><why>climate machinery</why></li>
+      <li><group>Security</group><kind>Clicks</kind><why>motors</why></li>
+      <li><group>Joy</group><kind>Whistles</kind><why>screens and electronics</why></li>
+      <li><group>Furniture</group><kind>SteadyHash</kind><why>household electrics</why></li>
+      <li><group>Misc</group><kind>SteadyHash</kind><why>household electrics</why></li>
+      <li><group>Ship</group><kind>SteadyHash</kind><why>ship systems</why></li>
+      <li><group>Biotech</group><kind>Whistles</kind><why>electronics</why></li>
+      <li><group>Structure</group><kind>Clicks</kind><why>door motors</why></li>
+      <li><group>Odyssey</group><kind>SteadyHash</kind><why>ship systems</why></li>
+      <li><group>Hygiene</group><kind>Clicks</kind><why>pumps and heaters</why></li>
+      <!-- The owner's cards of 30 Nov 2026, for the four Architect tabs holding the most strays. -->
+      <li><group>VCHE_PipeNetworks</group><kind>Clicks</kind><why>pumps and refinery motors</why></li>
+      <li><group>DMS_Category</group><kind>SteadyHash</kind><why>power electronics</why></li>
+      <li><group>Rimatomics</group><kind>SteadyHash</kind><why>generators and high-voltage gear</why></li>
+      <li><group>VFEFactory_Factories</group><kind>Clicks</kind><why>motors and conveyors</why></li>
+    </groups>
+  </Phobos.Radio.RadioMachineNoiseDef>
+</Defs>

@@ -4,8 +4,9 @@ The owner's rule (docs/development/radio-machine-noise.md): a machine's noise co
 does (its comps and class), then from its Architect group, and a stray that nothing knows is still counted by its power draw. This
 report reads every ThingDef as the owner's game patched it (the file D'thorga Framework writes on a developer's request; dev mode,
 then a restart), resolves inheritance, reads each class's bases from the game's and the active mods' assemblies (metadata only,
-nothing loaded), and says which layer catches each powered machine. It writes no figures: config/machine-noise.json holds only
-the kind of noise each rule would give. It reads the game's files only.
+nothing loaded), and says which layer catches each powered machine, by the same rules the game reads (the radio's
+RadioMachineNoiseDef, mods/PhobosRadioFramework/Common/Defs/Radio/MachineNoise.xml, and our named tags in its Patches/Noise.xml). It
+reads the game's files only.
 
     python scripts/machine-noise.py                 the counts per layer, then each layer's machines and the strays
     python scripts/machine-noise.py --top 60        more rows in each table
@@ -17,6 +18,7 @@ from contextlib import closing
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import re
 import sqlite3
 import sys
 import xml.etree.ElementTree as ET
@@ -26,7 +28,27 @@ import _modkit  # noqa: E402  (the shared tools' import path)
 import deploy  # noqa: E402  (shared path settings)
 
 ROOT = Path(__file__).resolve().parents[1]
-RULES = ROOT / 'config' / 'machine-noise.json'
+RADIO = ROOT / 'mods' / 'PhobosRadioFramework' / 'Common'
+RULES = RADIO / 'Defs' / 'Radio' / 'MachineNoise.xml'      # the same Def the game reads (Radio 0.115.0)
+OUR_TAGS = RADIO / 'Patches' / 'Noise.xml'                     # our named tags, read here too, as a patched-Defs file may predate them
+KINDS = {'SteadyHash': 'steady hash', 'Clicks': 'clicks', 'Whistles': 'whistles', 'Quiet': 'quiet'}
+# Facts about the game the rules rest on, not choices: what makes a Def a machine, its power comp, and the comp class each properties
+# class sets in its constructor (read in the game's code with scripts/query-code.py, 30 Nov 2026; CompProperties_Power sets none, so a
+# power comp always names its class).
+GAME = {
+    'named': 'Phobos.Radio.RadioNoiseExtension',
+    'machines': ['RimWorld.CompPowerTrader', 'RimWorld.CompPowerBattery'],
+    'power': 'RimWorld.CompProperties_Power',
+    'defaultComps': {
+        'RimWorld.CompProperties_Battery': 'RimWorld.CompPowerBattery',
+        'RimWorld.CompProperties_Glower': 'Verse.CompGlower',
+        'Verse.CompProperties_HeatPusher': 'Verse.CompHeatPusher',
+        'RimWorld.CompProperties_TempControl': 'RimWorld.CompTempControl',
+        'RimWorld.CompProperties_Breakdownable': 'RimWorld.CompBreakdownable',
+        'RimWorld.CompProperties_Refuelable': 'RimWorld.CompRefuelable',
+        'RimWorld.CompProperties_Flickable': 'RimWorld.CompFlickable',
+    },
+}
 GAME_VERSION = '1.7'
 PREFERRED_NAMESPACES = ('Verse.', 'RimWorld.')   # where a short class name is looked for first, as most Defs mean the game's
 
@@ -139,14 +161,38 @@ def classify(node, types, rules, unknown):
            'watts': watts, 'power': way, 'machine': machine}
     if named:
         return {**row, 'layer': 'named', 'kind': 'its own figures', 'why': 'tagged by us'}
-    if row['def'] in rules.get('toName', {}):  # chosen for layer 1; its figures are still to write
-        return {**row, 'layer': 'named', 'kind': 'figures to write', 'why': rules['toName'][row['def']]}
+    if row['def'] in rules.get('ourTags', {}):  # tagged in our patches, which a patched-Defs file may predate
+        return {**row, 'layer': 'named', **rules['ourTags'][row['def']]}
     for number, rule in enumerate(rules['function']):
         if matches(rule, comp_classes, thing_class, group, types):
             return {**row, 'layer': 'function', 'kind': rule['kind'], 'why': rule['why'], 'rule': number}
     if group in rules['groups']:
         return {**row, 'layer': 'group', 'kind': rules['groups'][group]['kind'], 'why': rules['groups'][group]['why']}
     return {**row, 'layer': 'stray', 'kind': rules['stray']['kind'], 'why': rules['stray']['why']}
+
+
+def load_rules(rules_file=RULES, tags_file=OUR_TAGS):
+    """The rules as the report uses them: the radio's RadioMachineNoiseDef read from its XML, the game's facts above, and the Defs our
+    noise patches tag by name (with their kinds)."""
+    root = ET.parse(rules_file).getroot()
+    node = next(child for child in root if child.tag.endswith('RadioMachineNoiseDef'))
+    function = []
+    for li in node.find('function'):
+        rule = {key: li.findtext(key).strip() for key in ('comp', 'thingClass', 'with', 'without', 'group') if li.find(key) is not None}
+        function.append({**rule, 'kind': KINDS.get(li.findtext('kind'), li.findtext('kind')), 'why': li.findtext('why')})
+    groups = {li.findtext('group'): {'kind': KINDS.get(li.findtext('kind'), li.findtext('kind')), 'why': li.findtext('why')}
+              for li in node.find('groups')}
+    stray = {'kind': KINDS.get(node.findtext('strayKind') or 'SteadyHash'), 'why': 'unknown electronics'}
+    tags = {}
+    for operation in ET.parse(tags_file).getroot().iter('Operation'):
+        xpath = operation.findtext('xpath') or ''
+        li = operation.find('.//li')
+        if li is None or 'RadioNoiseExtension' not in (li.get('Class') or ''):
+            continue
+        kind = KINDS.get(li.findtext('kind') or '', 'its own figures')
+        for name in re.findall(r'defName="([^"]+)"', xpath):
+            tags[name] = {'kind': kind, 'why': li.findtext('why') or 'tagged in our patches'}
+    return {**GAME, 'function': function, 'groups': groups, 'stray': stray, 'ourTags': tags}
 
 
 def rule_label(rule):
@@ -313,7 +359,7 @@ def main(argv=None):
         return 2
     defs_index, _ = defs.ensure(install, cache)
     patched_index, _ = patched_defs.ensure(dump, cache)
-    rules = json.loads(RULES.read_text(encoding='utf-8'))
+    rules = load_rules()
 
     owner, assemblies = mods_and_assemblies(defs_index, game)
     bases, read, unread = read_bases(assemblies)
