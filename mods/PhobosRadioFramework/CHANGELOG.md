@@ -23,6 +23,22 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.114.0] - 2026-11-30 - Draft
+
+The QSL wall hangs on a wall
+
+### Changed
+
+- **The QSL wall hangs on a wall, like a wall lamp** (the owner's answer of 30 Nov 2026: "a thinnish sliver, like you're viewing it
+  from the top-down"). It takes one cell in front of a wall, faces the wall, and is drawn as the board's edge against it; each card
+  shows as a thin edge in front of the board. It still holds six cards, is browsed as a bookcase is, and still makes a ham shack. The
+  front view stays as its icon in the Architect menu. Not yet tested in game: row 901.
+
+### Save compatibility
+
+- Safe to update. A QSL wall already built stays where it stood, now one cell and drawn towards the way it faced, with its cards;
+  if it does not sit against a wall, uninstall it and hang it on one.
+
 ## [0.113.2] - 2026-11-30 - Draft
 
 The remote control kit is a fitting only

@@ -86,18 +86,45 @@
 
   <!-- Part 2 (Radio 0.68.0): the QSL wall, the game's own bookcase holding QSL cards (the owner's words: "make it like how the bookshelf
        operates"), drawn as a cork board with the cards' own fronts in its six slots; and an award's framed certificate, art admired from a
-       distance, posted by the bureau. Costs, beauty and work authored. -->
+       distance, posted by the bureau. Costs, beauty and work authored.
+       Since Radio 0.114.0 it hangs on a wall as the game's wall lamp does (the owner's answer of 30 Nov 2026: "a thinnish sliver, like
+       you're viewing it from the top-down ... a wall-mountable item, just like a wall-light"): one cell in front of a wall, drawn as the
+       board's edge against the wall's face, browsed as a bookcase is. One cell, because the game finds and removes wall attachments by
+       their own cell only; six cards still fit. The sliver is cut from the board's picture by script; the front view stays as its icon. -->
   <ThingDef ParentName="BookcaseBase">
     <defName>PhobosRadio_QslWall</defName>
     <label>QSL wall</label>
-    <description>A cork board in a wooden frame for the QSL cards your stations have received, six to a board, each showing its own picture. Colonists take a card down to read it, as from a bookcase, and the cards make the room a little more beautiful. A room with a radio station and a QSL wall is a ham shack.</description>
+    <description>A cork board in a wooden frame, hung on a wall, for the QSL cards your stations have received: six to a board. Colonists take a card down to read it, as from a bookcase, and the cards make the room a little more beautiful. A room with a radio station and a QSL wall is a ham shack.</description>
     <thingClass>Phobos.Radio.Building_QslWall</thingClass>
     <graphicData>
-      <texPath>Phobos/Radio/Things/QslWall</texPath>
+      <texPath>Phobos/Radio/Things/QslWall_Sliver</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(2,1.33)</drawSize>
+      <drawSize>(1,0.125)</drawSize>
+      <drawOffsetNorth>(0,0,0.43)</drawOffsetNorth>
+      <drawOffsetSouth>(0,0,-0.43)</drawOffsetSouth>
+      <drawOffsetEast>(0.43,0,0)</drawOffsetEast>
+      <drawOffsetWest>(-0.43,0,0)</drawOffsetWest>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
     </graphicData>
-    <size>(2,1)</size>
+    <uiIconPath>Phobos/Radio/Things/QslWall</uiIconPath>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>North</defaultPlacingRot>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>0</pathCost>
+    <fillPercent>0</fillPercent>
+    <castEdgeShadows>false</castEdgeShadows>
+    <staticSunShadowHeight>0</staticSunShadowHeight>
+    <preventDroppingThingsOn>false</preventDroppingThingsOn>
+    <canOverlapZones>true</canOverlapZones>
+    <terrainAffordanceNeeded IsNull="True" />
+    <overrideMinifiedRot>North</overrideMinifiedRot>
+    <placeWorkers>
+      <li>Placeworker_AttachedToWall</li>
+    </placeWorkers>
     <costList>
       <WoodLog>30</WoodLog>
     </costList>
@@ -108,7 +135,9 @@
       <Beauty>2</Beauty>
     </statBases>
     <building>
-      <maxItemsInCell>3</maxItemsInCell>
+      <isEdifice>false</isEdifice>
+      <isAttachment>true</isAttachment>
+      <maxItemsInCell>6</maxItemsInCell>
       <fixedStorageSettings>
         <filter>
           <thingDefs>

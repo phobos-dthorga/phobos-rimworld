@@ -600,6 +600,7 @@
     "815": {"parts": {"radios": [{"key": "vehicles.aircraft-jam-choice", "variant": "Radios"}], "both": [{"key": "vehicles.aircraft-jam-choice", "variant": "Both"}]}},
     "816": {"parts": {"a jammed end": [{"key": "radio.jamming-world", "variant": "near end"}, {"key": "radio.jamming-world", "variant": "far end"}], "a pod overhead": [{"key": "radio.jam-pod", "variant": "holding"}, {"key": "radio.jam-pod", "variant": "transit"}]}},
     "784": ["radio.qsl-card-area"],
+    "901": {"parts": {"hung facing north": [{"key": "radio.qsl-wall-hung", "variant": "north"}], "hung facing east": [{"key": "radio.qsl-wall-hung", "variant": "east"}], "hung facing south": [{"key": "radio.qsl-wall-hung", "variant": "south"}], "hung facing west": [{"key": "radio.qsl-wall-hung", "variant": "west"}]}},
     "797": {"parts": {
       "the wall shows its cards": ["radio.qsl-wall"],
       "a certificate is posted": ["radio.qsl-certificate"],

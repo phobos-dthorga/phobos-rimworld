@@ -742,8 +742,10 @@ log, newest first: advice calls, other factions' help, friends made and lost, ra
 - **Cards you can hold**: each card also comes as a real card, **by the QSL bureau**: the next friendly trader or visiting group
   brings every card awaited, all together. Colonists read them for recreation like books, and keep them on a shelf; a card lifts
   the reader's mood a little, more from far away.
-- **The QSL wall and the ham shack**: build a **QSL wall** (Architect, radio) and colonists hang the cards on it, six to a board,
-  each showing its picture; they read them from there. A room with a radio station and a QSL wall is a **ham shack**: radio work
+- **The QSL wall and the ham shack**: hang a **QSL wall** (Architect, radio) on a wall, as you would a wall lamp: place it in the
+  cell in front of the wall and turn it (Q and E) until it faces the wall. It is drawn as the board's edge against the wall, and
+  colonists pin the cards on it, six to a board; each card shows as a thin edge in front of the board. Select the board to browse its
+  cards, as with a bookcase; colonists read them from there. A room with a radio station and a QSL wall is a **ham shack**: radio work
   there goes 10% faster, and radio operators enjoy a decent one (+2). Each award comes as a **framed certificate** to place;
   colonists admire it as art.
 - **The QSL album**: on the Log tab, **Open the album** shows every card, newest first, by faction or farthest first.
