@@ -39,7 +39,26 @@
   "Biotech": {"kind": "whistles", "why": "electronics"},
   "Structure": {"kind": "clicks", "why": "door motors"},
   "Odyssey": {"kind": "steady hash", "why": "ship systems"},
-  "Hygiene": {"kind": "clicks", "why": "pumps and heaters"}
+  "Hygiene": {"kind": "clicks", "why": "pumps and heaters"},
+  "VCHE_PipeNetworks": {"kind": "clicks", "why": "pumps and refinery motors"},
+  "DMS_Category": {"kind": "steady hash", "why": "power electronics"},
+  "Rimatomics": {"kind": "steady hash", "why": "generators and high-voltage gear"},
+  "VFEFactory_Factories": {"kind": "clicks", "why": "motors and conveyors"}
+ },
+ "toNameAbout": "Machines the owner chose for layer 1 (cards of 30 Nov 2026): named, with figures of their own written in the game's work (MN2), not yet.",
+ "toName": {
+  "DMS_GestaltEngine": "The Dead Man's Switch's biggest: the central command core",
+  "DMS_ZeroPointGenerator": "The Dead Man's Switch's biggest: the zero-point generator core",
+  "DMSE_SolarShield": "The Dead Man's Switch's biggest: the solar shielding device",
+  "DMSL_Building_IntegratedDetectionArray": "The Dead Man's Switch's biggest: the integrated detection array",
+  "DMS_Turret_GateKeeper": "The Dead Man's Switch's biggest: the Gatekeeper",
+  "RimatomicsShieldGenerator": "Rimatomics' Sentinel shield, the biggest stray",
+  "PPCObelisk": "Rimatomics' energy weapons: the Obelisk laser",
+  "PPCRailgun": "Rimatomics' energy weapons: the Punisher railgun",
+  "PPCMarauder": "Rimatomics' energy weapons: the Marauder railgun",
+  "PPCHEL": "Rimatomics' energy weapons: the HEL laser",
+  "PPCTeslaCoil": "Rimatomics' energy weapons: the Tesla coil",
+  "PPCADS": "Rimatomics' energy weapons: the ADS dish"
  },
  "stray": {"kind": "steady hash", "why": "unknown electronics"}
 }

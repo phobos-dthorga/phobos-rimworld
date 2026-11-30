@@ -131,7 +131,7 @@ def classify(node, types, rules, unknown):
         unknown[thing_written] += 1
     machine = any(types.derives(c, m) for c in comp_classes for m in rules['machines'])
     named = is_named(node, types, rules)
-    if not machine and not named:
+    if (not machine and not named) or not node.findtext('defName'):
         return None
     watts, way = watts_of(comps, types, rules)
     group = (node.findtext('designationCategory') or '').strip() or None
@@ -139,6 +139,8 @@ def classify(node, types, rules, unknown):
            'watts': watts, 'power': way, 'machine': machine}
     if named:
         return {**row, 'layer': 'named', 'kind': 'its own figures', 'why': 'tagged by us'}
+    if row['def'] in rules.get('toName', {}):  # chosen for layer 1; its figures are still to write
+        return {**row, 'layer': 'named', 'kind': 'figures to write', 'why': rules['toName'][row['def']]}
     for number, rule in enumerate(rules['function']):
         if matches(rule, comp_classes, thing_class, group, types):
             return {**row, 'layer': 'function', 'kind': rule['kind'], 'why': rule['why'], 'rule': number}
@@ -231,7 +233,8 @@ def build_report(machines, rules, facts, unknown, unknown_rules, top):
                                              [[layer, kind, n] for (layer, kind), n in sorted(kinds.items())]))
 
     named = [m for m in counted if m['layer'] == 'named']
-    report.section(LAYERS[0][1], Table(['Def', 'Mod', 'Watts'], [[m['def'], m['mod'], watt_text(m)] for m in named][:top],
+    report.section(LAYERS[0][1], Table(['Def', 'Mod', 'Watts', 'Kind'], [[m['def'], m['mod'], watt_text(m), m['kind']]
+                                                                        for m in sorted(named, key=sort_key)][:top],
                                        total=len(named)))
 
     by_rule = defaultdict(list)

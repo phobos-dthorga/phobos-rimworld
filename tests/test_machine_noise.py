@@ -80,6 +80,14 @@ class Layers(unittest.TestCase):
                                     extensions='<li Class="Phobos.Radio.RadioNoiseExtension"/>'))
         self.assertEqual(found['layer'], 'named')
 
+    def test_a_machine_chosen_for_layer_1_is_named_before_its_figures_exist(self):
+        rules = {**RULES, 'toName': {'Coil': 'a Tesla coil'}}
+        found = noise.classify(thing('Coil', power('CompPowerTrader', 200), 'SomeModsTab'), self.types, rules, self.unknown)
+        self.assertEqual((found['layer'], found['kind'], found['why']), ('named', 'figures to write', 'a Tesla coil'))
+
+    def test_a_def_with_no_name_is_left_out(self):
+        self.assertIsNone(self.classify(ET.fromstring('<ThingDef><comps>' + power('CompPowerTrader', 5) + '</comps></ThingDef>')))
+
     def test_a_mods_class_built_on_a_known_one_is_caught_by_function(self):
         found = self.classify(thing('Panel', power('SomeMod.CompBrightPanel', -900)))
         self.assertEqual((found['layer'], found['kind'], found['watts'], found['power']), ('function', 'steady hash', 900.0, 'makes'))

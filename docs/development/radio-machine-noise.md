@@ -210,6 +210,25 @@ which layer catches each powered machine. The rules are `config/machine-noise.js
 - **Limits it states**: 44 class names in Defs that no active assembly defines (some mods' Defs name classes from mods not loaded);
   inheritance resolved across all mods together; a mod's comp class set in a constructor the rules do not list is missed.
 
+### The stray tabs: the owner's cards (30 Nov 2026)
+
+The four Architect tabs holding the most strays, asked by card the same day; every option as offered, the owner's pick first [O]. In
+`config/machine-noise.json` (`groups`, and `toName` for the machines chosen for layer 1, whose figures are written with MN2).
+
+| Tab (strays) | The owner's pick | Other options offered |
+| --- | --- | --- |
+| Vanilla Chemfuel's pipe networks (38: pumpjacks, refineries, collectors, 150 to 700 W) | **Clicks**: pumps and refinery motors, cut by the noise blanker | Steady hash (harsher near a refinery yard); leave them strays |
+| The Dead Man's Switch (36, very mixed) | **Steady hash for the tab, and its five biggest named**: the central command core, zero-point generator core, solar shielding device (5 kW each), integrated detection array (2.5 kW), Gatekeeper | Steady hash for the whole tab; whistles for the whole tab; leave them strays |
+| Dubs Rimatomics (27) | **Steady hash for the tab, and the Sentinel and the energy weapons named**: the Sentinel shield (15 kW) and the Obelisk, Punisher, Marauder, HEL, Tesla Coil and ADS mounts | Steady hash for the whole tab; clicks for the whole tab; leave them strays |
+| VFE Factory's factories (20: automated bays, forge, cannery, 450 to 800 W) | **Clicks**: motors and conveyors, as the game's own workbenches | Steady hash (harsher beside a factory floor); leave them strays |
+
+**A correction to the Rimatomics card** [A]: it called the Liberator an energy weapon; the Liberator is Rimatomics' missile silo
+(`MissileSilo`). Its energy weapons are the six mounts above, so those are the ones named; the silo stays in the tab's steady hash.
+
+**After the cards**: 748 machines; **17 named (2%), 270 by function (36%), 320 by group (43%), 141 strays (19%)**, from 262 strays
+before. The largest stray tabs left are machines no player can build (19), BfG's astro-biotech (17), Vanilla Gravship Expanded's
+vacuum gear (15), The Dead Man's Switch Expedition's air-defence tab (15) and Rimefeller (13).
+
 **What a next game would need** [A]: the four-layer walk (`classify`: named, then the first function rule, then the group, then a stray)
 is game-free in shape; what is RimWorld's is reading Defs, comps, classes and the Architect group. Another game would need its own reader
 of objects and their power draw, and its own rules file; the walk could then move to phobos-modkit with RimWorld as its first adapter.
