@@ -22,6 +22,10 @@ public enum Refusal
     Violation,
     /// <summary>It needs a rare tool and the player keeps those for their own bills.</summary>
     RareTool,
+    /// <summary>A replacement part fits, but none of the grade the player set (Medical 0.40.0).</summary>
+    BelowGrade,
+    /// <summary>Only artificial parts fit, and the patient's beliefs object to them (Medical 0.40.0).</summary>
+    Belief,
     /// <summary>No recipe fixes the condition.</summary>
     NoRecipe,
 }

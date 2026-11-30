@@ -150,3 +150,42 @@ public class TriageRuleTests
         Assert.True(TriageRule.Score(TriageCategory.Urgent, 12f, 12f) < TriageRule.Score(TriageCategory.Urgent, 12f, 24f));
     }
 }
+
+public class PartGradeRuleTests
+{
+    static readonly PartGradeThresholds T = new(0.75f, 1.25f, 1.5f);
+
+    [Fact]
+    public void MakeshiftTakesAnythingThatFillsTheGap()
+    {
+        // A peg leg (0.6) and a nutrient port (0.2) both fill a gap.
+        Assert.True(PartGradeRule.Meets(0.6f, PartGrade.Makeshift, T));
+        Assert.True(PartGradeRule.Meets(0.2f, PartGrade.Makeshift, T));
+    }
+
+    [Fact]
+    public void EachGradeStartsAtItsThresholdExactly()
+    {
+        Assert.False(PartGradeRule.Meets(0.6f, PartGrade.Prosthetic, T));
+        Assert.True(PartGradeRule.Meets(0.75f, PartGrade.Prosthetic, T));
+        Assert.True(PartGradeRule.Meets(1f, PartGrade.Prosthetic, T));
+        Assert.False(PartGradeRule.Meets(1f, PartGrade.Bionic, T));
+        Assert.True(PartGradeRule.Meets(1.25f, PartGrade.Bionic, T));
+        Assert.False(PartGradeRule.Meets(1.4f, PartGrade.Archotech, T));
+        Assert.True(PartGradeRule.Meets(1.5f, PartGrade.Archotech, T));
+    }
+
+    [Fact]
+    public void AnAuthoredFigureRoundedInFloatStillMeetsItsOwnGrade()
+    {
+        // 0.1 + 0.65 is not exactly 0.75 in floating point; a part authored at 0.75 must not miss the prosthetic grade.
+        Assert.True(PartGradeRule.Meets(0.1f + 0.65f, PartGrade.Prosthetic, T));
+    }
+
+    [Fact]
+    public void AGradeAsksNoMoreThanItsThreshold()
+    {
+        Assert.Equal(0f, PartGradeRule.MinimumEfficiency(PartGrade.Makeshift, T));
+        Assert.Equal(1.25f, PartGradeRule.MinimumEfficiency(PartGrade.Bionic, T));
+    }
+}

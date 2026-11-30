@@ -232,6 +232,12 @@ its name.
 - **A healer mech serum for the dying**, if you switch it on (Settings, Triage; off by default): for an expectant patient, the doctors
   give one from stock, but only when the serum would mend the very condition killing them (it mends whatever the game judges worst).
   A letter tells you, so a 1,300-silver item is never spent without your knowing.
+- **Replacement parts for missing body parts**, if you switch them on (Settings, Triage, Replacement parts; **off for everyone by
+  default**): by group, and with a button on anyone missing a part. The doctors fit a part from stock where a leg, hand, eye or organ
+  is gone, never cutting off a part someone still has. **You set the lowest grade they may fit** (anything that fills the gap,
+  prosthetic, bionic or archotech; prosthetic by default); of the parts good enough they fit the cheapest, so your best parts wait for
+  your own orders. Natural organs in stock count too. **Someone whose beliefs object to artificial parts** (a body purist) gets only
+  natural ones, unless you switch that off. The bill is withdrawn if the part grows back.
 - **Oxygen, rest and time are not operations**: carbon monoxide or burn shock is tagged, but nothing is queued.
 - **No surgery in a hyperbaric chamber**: move the patient to a hospital bed.
 - Drug addictions are left alone: their treatment is the drug, your policy and time.

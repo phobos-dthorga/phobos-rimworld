@@ -1,0 +1,139 @@
+using System.Collections.Generic;
+using Phobos.Framework.Health;
+using Phobos.Triage.Defs;
+using Phobos.Triage.Rules;
+using RimWorld;
+using Verse;
+
+namespace Phobos.Triage.Services;
+
+/// <summary>
+/// What a patient's body says about replacement parts (Medical 0.40.0): which parts are missing with nothing fitted in their place, and
+/// which bill already on them fits one. Reads only.
+/// </summary>
+public static class PartPlanner
+{
+    /// <summary>A body part gone with nothing fitted over it: the game marks only the topmost part of what was lost.</summary>
+    public static bool Replaceable(Pawn pawn, BodyPartRecord part) => !pawn.health.hediffSet.PartOrAnyAncestorHasDirectlyAddedParts(part);
+
+    /// <summary>Whether the person is missing a part a replacement could fill: the per-person button shows only then.</summary>
+    public static bool MissesAPart(Pawn pawn)
+    {
+        List<Hediff>? hediffs = pawn.health?.hediffSet?.hediffs;
+        if (hediffs == null) return false;
+        for (int i = 0; i < hediffs.Count; i++)
+        {
+            if (hediffs[i] is Hediff_MissingPart { Part: { } part } && Replaceable(pawn, part)) return true;
+        }
+        return false;
+    }
+
+    /// <summary>Whether this very part is still missing, with nothing fitted over it.</summary>
+    public static bool StillMissing(Pawn pawn, BodyPartRecord part)
+    {
+        List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
+        for (int i = 0; i < hediffs.Count; i++)
+        {
+            if (hediffs[i] is Hediff_MissingPart && hediffs[i].Part == part) return Replaceable(pawn, part);
+        }
+        return false;
+    }
+
+    /// <summary>A bill on the patient, ours or the player's, that fits a part here or on a part above it (an arm where the hand is gone).</summary>
+    public static Bill_Medical? FindBill(Pawn pawn, BodyPartRecord part)
+    {
+        List<Bill> bills = pawn.BillStack.Bills;
+        for (int i = 0; i < bills.Count; i++)
+        {
+            if (bills[i] is not Bill_Medical medical || medical.Part == null || PartIndex.Of(medical.recipe) == null) continue;
+            for (BodyPartRecord? up = part; up != null; up = up.parent)
+            {
+                if (medical.Part == up) return medical;
+            }
+        }
+        return null;
+    }
+}
+
+public static partial class TriagePlanner
+{
+    /// <summary>
+    /// Queues the operation that fits a replacement part where one is missing (Medical 0.40.0), through the game's own bill: only parts of
+    /// the grade the player set or better, natural ones always and artificial ones unless the patient's beliefs object, chosen by the same
+    /// rule as any operation (most likely to succeed, then cheapest), so the lowest grade that qualifies goes first. Null, with the
+    /// reason, when none can be. Never a message for a refusal: a missing part is no emergency, and the inspect line says why.
+    /// </summary>
+    static Bill_Medical? TryQueuePart(Pawn pawn, Map map, Hediff missing, bool doctorExists, in OperationLimits limits, PhobosTriageRulesDef rules,
+        TriageSettings settings, TriageBillLedger? ledger, out Refusal refusal)
+    {
+        candidates.Clear();
+        candidateRecipes.Clear();
+        candidateParts.Clear();
+        IReadOnlyList<PartInfo> parts = PartIndex.For(missing.Part.def);
+        PartGradeThresholds grades = rules.PartGrades;
+        List<RecipeDef> raceRecipes = pawn.def.AllRecipes;
+        bool belowGrade = false, objected = false;
+        int beliefs = -1;
+        for (int i = 0; i < parts.Count; i++)
+        {
+            PartInfo info = parts[i];
+            RecipeDef recipe = info.Recipe;
+            // Only what the health tab would offer this body: a human's bionic leg is not an animal's.
+            if (!raceRecipes.Contains(recipe) || !TryPart(pawn, recipe, missing, out BodyPartRecord? part)) continue;
+            if (!PartGradeRule.Meets(info.Efficiency, settings.partsMinimumGrade, grades))
+            {
+                belowGrade = true;
+                continue;
+            }
+            if (info.Artificial && settings.partsRespectBeliefs)
+            {
+                if (beliefs < 0) beliefs = PartBeliefs.ObjectsToArtificialParts(pawn) ? 1 : 0;
+                if (beliefs == 1)
+                {
+                    objected = true;
+                    continue;
+                }
+            }
+            bool careAllows = Patients.CareAllows(pawn, MedicalCareCategory.NoMeds, info.NeedsMedicine);
+            bool violation = recipe.Worker.IsViolationOnPawn(pawn, part, Faction.OfPlayer);
+            candidates.Add(new OperationCandidate(recipe.AvailableNow, doctorExists, doctorExists ? BestSurgeon(map, recipe, pawn) : -1f,
+                recipe.surgerySuccessChanceFactor, recipe.deathOnFailedSurgeryChance, IngredientsPresent(recipe, map), info.IngredientCost,
+                careAllows, violation, false));
+            candidateRecipes.Add(recipe);
+            candidateParts.Add(part);
+        }
+        int chosen = OperationChoiceRule.Choose(candidates, limits, out refusal);
+        if (chosen < 0)
+        {
+            if (candidates.Count == 0) refusal = objected ? Refusal.Belief : belowGrade ? Refusal.BelowGrade : Refusal.NoRecipe;
+            if (refusal == Refusal.Belief && Medical.Seen.Wants("medical.triage-part-belief", pawn)) Medical.Seen.Note("medical.triage-part-belief", pawn, missing.Part.Label);
+            return null;
+        }
+        RecipeDef chosenRecipe = candidateRecipes[chosen];
+        Bill_Medical? bill = HealthCardUtility.CreateSurgeryBill(pawn, chosenRecipe, candidateParts[chosen], null, false);
+        if (bill == null) return null;
+        ledger?.Add(bill);
+        if (settings.messages)
+        {
+            Messages.Message("PhobosTriage_MessagePartQueued".Translate(pawn.LabelShort.Named("PATIENT"), missing.Part.Label.Named("PART"),
+                chosenRecipe.LabelCap.Named("OPERATION")), pawn, MessageTypeDefOf.NeutralEvent);
+        }
+        if (Medical.Seen.Wants("medical.triage-part", pawn))
+        {
+            Medical.Seen.Note("medical.triage-part", pawn, chosenRecipe.defName + " for " + missing.Part.Label + ", grade " + settings.partsMinimumGrade);
+        }
+        return bill;
+    }
+
+    /// <summary>
+    /// Whether one of our part bills should stay: the part still missing, the person still set to have parts fitted, the part still of the
+    /// grade set, and their beliefs not against it. Withdrawn otherwise, so a part that grew back is never cut off for a new one.
+    /// </summary>
+    static bool PartBillStillWanted(Pawn pawn, Bill_Medical bill, PartInfo info, bool partsWanted, bool careOk)
+    {
+        if (!partsWanted || !careOk || bill.Part == null || !PartPlanner.StillMissing(pawn, bill.Part)) return false;
+        TriageSettings settings = TriageMod.Settings;
+        if (!PartGradeRule.Meets(info.Efficiency, settings.partsMinimumGrade, PhobosTriageRulesDef.Current.PartGrades)) return false;
+        return !(info.Artificial && settings.partsRespectBeliefs && PartBeliefs.ObjectsToArtificialParts(pawn));
+    }
+}

@@ -10,4 +10,6 @@
   <PhobosBurns_SectionCausticAround>Around the colony</PhobosBurns_SectionCausticAround>
   <PhobosDosing_SectionSelf>Taking their own medicine</PhobosDosing_SectionSelf>
   <PhobosTriage_SectionLimits>Limits and order</PhobosTriage_SectionLimits>
+  <PhobosTriage_SectionParts>Replacement parts</PhobosTriage_SectionParts>
+  <PhobosTriage_SectionPartsDesc>Who gets a missing body part replaced without your orders, by default. Off for everyone until you choose.</PhobosTriage_SectionPartsDesc>
 </LanguageData>

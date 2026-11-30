@@ -21,6 +21,24 @@ entry says the owner tested it.
   changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.40.0] - 2026-12-01 - Draft
+
+Doctors replace missing body parts (the owner's cards of 1 December 2026)
+
+### Added
+
+- **Doctors can fit a replacement part where a body part is missing**, from what is in stock, once you switch it on by group in
+  Triage's settings or with the new button on someone missing a part. Off for everyone by default. They fit the cheapest part at or
+  above the lowest grade you set (prosthetic by default), only where the part is actually gone, and natural organs count too.
+  Details in the [player guide](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/player-guide/medical.md#triage).
+- **Beliefs against artificial parts are respected**: a body purist gets only natural parts, unless you switch that off.
+
+### Compatibility and limits
+
+- Works with Medical System Expansion 2's parts, found by what each operation does. A bill of ours is withdrawn if the part grows
+  back, such as from a regeneration serum, but one queued just as it regrows could still reach a doctor in the seconds between
+  checks. Not yet tested in game.
+
 ## [0.39.1] - 2026-11-30 - Draft
 
 The Geiger check is shared

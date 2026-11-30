@@ -98,7 +98,7 @@ public static class OperationIndex
         all = list;
     }
 
-    static void ReadIngredients(RecipeDef recipe, float rareValue, out bool needsMedicine, out bool needsRareTool, out float cost)
+    internal static void ReadIngredients(RecipeDef recipe, float rareValue, out bool needsMedicine, out bool needsRareTool, out float cost)
     {
         needsMedicine = false;
         needsRareTool = false;

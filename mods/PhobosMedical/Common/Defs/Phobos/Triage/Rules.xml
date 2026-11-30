@@ -35,5 +35,12 @@
          a message: their treatment is the drug, its schedule or time. Found by what the game says the condition is, not by name
          (owner's rule, 6 Nov 2026). -->
     <excludeChemicalDependencies>true</excludeChemicalDependencies>
+
+    <!-- Replacement parts for missing body parts (Medical 0.40.0): the efficiency, against a natural part, each grade the player
+         may set as the lowest starts at. Read from what a part does, never its name (authored, against the parts in the owner's
+         game: a simple prosthetic arm 0.75, the game's bionics 1.25, its archotech parts 1.5; a peg leg 0.6 is makeshift). -->
+    <partGradeProsthetic>0.75</partGradeProsthetic>
+    <partGradeBionic>1.25</partGradeBionic>
+    <partGradeArchotech>1.5</partGradeArchotech>
   </Phobos.Triage.Defs.PhobosTriageRulesDef>
 </Defs>

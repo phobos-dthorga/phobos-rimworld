@@ -33,6 +33,23 @@
   <PhobosTriage_AuthorityLifeSavingAndCrippling>to save life or a limb</PhobosTriage_AuthorityLifeSavingAndCrippling>
   <PhobosTriage_AuthorityAnyRepair>for any repair</PhobosTriage_AuthorityAnyRepair>
 
+  <PhobosTriage_SettingPartsGroupDesc>The doctors fit a replacement part where a body part is missing, from what you have in stock. Each person missing a part also has a button of their own.</PhobosTriage_SettingPartsGroupDesc>
+  <PhobosTriage_SettingPartsGrade>The lowest grade of part they may fit</PhobosTriage_SettingPartsGrade>
+  <PhobosTriage_SettingPartsGradeDesc>Parts below this wait for your own order. Of the parts good enough, the doctors fit the one most likely to go well, then the cheapest, so better parts are kept for when you choose. Natural parts, such as a kidney in stock, count as prosthetic grade.</PhobosTriage_SettingPartsGradeDesc>
+  <PhobosTriage_PartGradeMakeshift>Anything that fills the gap</PhobosTriage_PartGradeMakeshift>
+  <PhobosTriage_PartGradeMakeshiftDesc>Any part at all, a peg leg or a wooden hand among them.</PhobosTriage_PartGradeMakeshiftDesc>
+  <PhobosTriage_PartGradeProsthetic>Prosthetic or better</PhobosTriage_PartGradeProsthetic>
+  <PhobosTriage_PartGradeBionic>Bionic or better</PhobosTriage_PartGradeBionic>
+  <PhobosTriage_PartGradeArchotech>Archotech only</PhobosTriage_PartGradeArchotech>
+  <PhobosTriage_PartGradeDesc>A part that works at least {PERCENT}% as well as a natural one.</PhobosTriage_PartGradeDesc>
+  <PhobosTriage_SettingPartsBeliefs>Respect beliefs against artificial parts</PhobosTriage_SettingPartsBeliefs>
+  <PhobosTriage_SettingPartsBeliefsDesc>Someone whose beliefs object to artificial parts, a body purist for one, is given only natural ones. Off, they get whatever qualifies, and may be unhappy with it.</PhobosTriage_SettingPartsBeliefsDesc>
+
+  <PhobosTriage_PartsLabel>Replace missing parts: {CHOICE}</PhobosTriage_PartsLabel>
+  <PhobosTriage_PartsDesc>Whether the doctors fit a replacement part where this person is missing one, from what you have in stock, without your orders. Bills they queue appear in the operations list like any other and are withdrawn if the part grows back; bills you add are never touched.</PhobosTriage_PartsDesc>
+  <PhobosTriage_PartsOff>no</PhobosTriage_PartsOff>
+  <PhobosTriage_PartsOn>yes</PhobosTriage_PartsOn>
+
   <PhobosTriage_InspectLine>Triage: {CATEGORY}. {DETAIL}</PhobosTriage_InspectLine>
   <PhobosTriage_CategoryImmediate>immediate</PhobosTriage_CategoryImmediate>
   <PhobosTriage_CategoryUrgent>urgent</PhobosTriage_CategoryUrgent>
@@ -50,6 +67,7 @@
 
   <PhobosTriage_MessageQueued>{PATIENT}: the doctors will operate. {OPERATION}, for {CONDITION}.</PhobosTriage_MessageQueued>
   <PhobosTriage_MessageHeld>{PATIENT}: {CONDITION} needs an operation, and it must wait. {WHY}</PhobosTriage_MessageHeld>
+  <PhobosTriage_MessagePartQueued>{PATIENT}: the doctors will fit a new {PART}. {OPERATION}.</PhobosTriage_MessagePartQueued>
   <PhobosTriage_MessageNoOne>{PATIENT}: {CONDITION} needs an operation and no one here can do it: {WHY}.</PhobosTriage_MessageNoOne>
 
   <PhobosTriage_RefusalItem>an ingredient or tool is missing</PhobosTriage_RefusalItem>
@@ -60,6 +78,8 @@
   <PhobosTriage_RefusalCareLevel>their care level forbids the medicine it needs</PhobosTriage_RefusalCareLevel>
   <PhobosTriage_RefusalViolation>it would wrong their people</PhobosTriage_RefusalViolation>
   <PhobosTriage_RefusalRareTool>it needs a rare tool kept for your own orders</PhobosTriage_RefusalRareTool>
+  <PhobosTriage_RefusalBelowGrade>every part known for it is below the grade you allow</PhobosTriage_RefusalBelowGrade>
+  <PhobosTriage_RefusalBelief>their beliefs forbid an artificial part</PhobosTriage_RefusalBelief>
   <PhobosTriage_RefusalNoRecipe>no known operation fixes it</PhobosTriage_RefusalNoRecipe>
   <PhobosTriage_RefusalNone>nothing stands in the way</PhobosTriage_RefusalNone>
 </LanguageData>

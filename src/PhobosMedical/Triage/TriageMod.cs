@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Phobos.Framework;
 using Phobos.Framework.Health;
 using Phobos.Medical;
+using Phobos.Triage.Defs;
 using Phobos.Triage.Rules;
 using Phobos.Triage.Services;
 using Verse;
@@ -25,6 +26,24 @@ public class TriageSettings : ModSettings
     /// <summary>Give an item that mends the worst condition (the healer mech serum) to someone dying whom nothing else can save (Medical
     /// 0.33.0). Off: a costly item at once is a high risk (the owner's card of 27 Nov 2026).</summary>
     public bool healerSerum;
+    /// <summary>Fit a replacement part where a body part is missing (Medical 0.40.0), by group; each person may be set on their own. Off for
+    /// everyone by default (the owner's card of 1 Dec 2026: "Own switch, off").</summary>
+    public bool partsColonist;
+    public bool partsSlave;
+    public bool partsPrisoner;
+    public bool partsGuest;
+    /// <summary>The lowest grade of part fitted without orders (the owner's card: "a minimum grade you set"; the agent's default).</summary>
+    public PartGrade partsMinimumGrade = PartGrade.Prosthetic;
+    /// <summary>Leave out artificial parts for a patient whose beliefs object to them (the owner's card: on by default).</summary>
+    public bool partsRespectBeliefs = true;
+
+    public bool PartsDefaultFor(PatientGroup group) => group switch
+    {
+        PatientGroup.Slave => partsSlave,
+        PatientGroup.Prisoner => partsPrisoner,
+        PatientGroup.Guest => partsGuest,
+        _ => partsColonist,
+    };
 
     public TriageAuthority DefaultFor(PatientGroup group) => group switch
     {
@@ -48,6 +67,12 @@ public class TriageSettings : ModSettings
         Scribe_Values.Look(ref messages, "PhobosTriage_Messages", true);
         Scribe_Values.Look(ref triageOrdering, "PhobosTriage_TriageOrdering", true);
         Scribe_Values.Look(ref healerSerum, "PhobosTriage_HealerSerum", false);
+        Scribe_Values.Look(ref partsColonist, "PhobosTriage_PartsColonist", false);
+        Scribe_Values.Look(ref partsSlave, "PhobosTriage_PartsSlave", false);
+        Scribe_Values.Look(ref partsPrisoner, "PhobosTriage_PartsPrisoner", false);
+        Scribe_Values.Look(ref partsGuest, "PhobosTriage_PartsGuest", false);
+        Scribe_Values.Look(ref partsMinimumGrade, "PhobosTriage_PartsMinimumGrade", PartGrade.Prosthetic);
+        Scribe_Values.Look(ref partsRespectBeliefs, "PhobosTriage_PartsRespectBeliefs", true);
     }
 }
 
@@ -75,9 +100,17 @@ public static class TriageMod
         if (Settings.triageOrdering) report.On("doctors take the worst case first"); else report.Off("doctors take the worst case first", "setting");
         if (HealerSerum.Recipes.Count == 0) report.Off("a healer serum for the dying", "no such item");
         else if (Settings.healerSerum) report.On("a healer serum for the dying"); else report.Off("a healer serum for the dying", "setting");
+        if (!Settings.enabled) report.Off("replacement parts for missing body parts", "setting");
+        else report.On("replacement parts for missing body parts: colonists " + OnOff(Settings.partsColonist) + ", slaves " + OnOff(Settings.partsSlave)
+            + ", prisoners " + OnOff(Settings.partsPrisoner) + ", guests " + OnOff(Settings.partsGuest) + ", " + Settings.partsMinimumGrade.ToString().ToLowerInvariant()
+            + " grade or better" + (Settings.partsRespectBeliefs ? ", beliefs respected" : ", beliefs ignored"));
+        int parts = PartIndex.Count;
+        report.On(parts + " operation" + (parts == 1 ? "" : "s") + " indexed that fit a replacement part");
         if (Settings.messages) report.On("messages"); else report.Off("messages", "setting");
         return report;
     }
+
+    static string OnOff(bool on) => on ? "on" : "off";
 
     static string Word(TriageAuthority authority) => authority switch
     {
@@ -108,6 +141,31 @@ public static class TriageMod
         list.Check("PhobosTriage_SettingHealerSerum".Translate(), ref s.healerSerum, d.healerSerum, "PhobosTriage_SettingHealerSerumDesc".Translate());
         list.Check("PhobosTriage_SettingOrdering".Translate(), ref s.triageOrdering, d.triageOrdering, "PhobosTriage_SettingOrderingDesc".Translate());
         list.Check("PhobosTriage_SettingMessages".Translate(), ref s.messages, d.messages, "PhobosTriage_SettingMessagesDesc".Translate());
+        list.Section("PhobosTriage_SectionParts".Translate());
+        list.Note("PhobosTriage_SectionPartsDesc".Translate());
+        list.Check("PhobosTriage_GroupColonists".Translate(), ref s.partsColonist, d.partsColonist, "PhobosTriage_SettingPartsGroupDesc".Translate());
+        list.Check("PhobosTriage_GroupSlaves".Translate(), ref s.partsSlave, d.partsSlave, "PhobosTriage_SettingPartsGroupDesc".Translate());
+        list.Check("PhobosTriage_GroupPrisoners".Translate(), ref s.partsPrisoner, d.partsPrisoner, "PhobosTriage_SettingPartsGroupDesc".Translate());
+        list.Check("PhobosTriage_GroupGuests".Translate(), ref s.partsGuest, d.partsGuest, "PhobosTriage_SettingPartsGroupDesc".Translate());
+        list.Radio("PhobosTriage_SettingPartsGrade".Translate(), ref s.partsMinimumGrade, d.partsMinimumGrade, (PartGrade[])System.Enum.GetValues(typeof(PartGrade)),
+            GradeLabel, GradeTip, "PhobosTriage_SettingPartsGradeDesc".Translate());
+        list.Check("PhobosTriage_SettingPartsBeliefs".Translate(), ref s.partsRespectBeliefs, d.partsRespectBeliefs, "PhobosTriage_SettingPartsBeliefsDesc".Translate());
+    }
+
+    static string GradeLabel(PartGrade grade) => grade switch
+    {
+        PartGrade.Prosthetic => "PhobosTriage_PartGradeProsthetic".Translate(),
+        PartGrade.Bionic => "PhobosTriage_PartGradeBionic".Translate(),
+        PartGrade.Archotech => "PhobosTriage_PartGradeArchotech".Translate(),
+        _ => "PhobosTriage_PartGradeMakeshift".Translate(),
+    };
+
+    /// <summary>The figure behind each grade, from the rules Def: the settings window may show it whatever the display mode.</summary>
+    static string? GradeTip(PartGrade grade)
+    {
+        if (grade == PartGrade.Makeshift) return "PhobosTriage_PartGradeMakeshiftDesc".Translate();
+        float minimum = PartGradeRule.MinimumEfficiency(grade, PhobosTriageRulesDef.Current.PartGrades);
+        return "PhobosTriage_PartGradeDesc".Translate((minimum * 100f).ToString("0").Named("PERCENT"));
     }
 
     static void AuthorityRow(SettingsList list, string groupKey, TriageAuthority current, TriageAuthority byDefault) =>

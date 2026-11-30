@@ -33,8 +33,15 @@ public class PhobosTriageRulesDef : PhobosRulesDef
     public float rareToolMarketValue = 300f;
     /// <summary>Drug addictions and gene-driven chemical dependencies are left out of the pass entirely (owner's rule, 6 Nov 2026).</summary>
     public bool excludeChemicalDependencies = true;
+    /// <summary>A replacement part at least this good against a natural one is prosthetic grade (authored: a simple prosthetic arm is 0.75).</summary>
+    public float partGradeProsthetic = 0.75f;
+    /// <summary>Bionic grade (authored: the game's bionics are 1.25).</summary>
+    public float partGradeBionic = 1.25f;
+    /// <summary>Archotech grade (authored: the game's archotech parts are 1.5).</summary>
+    public float partGradeArchotech = 1.5f;
 
     public ClassThresholds Thresholds => new(lethalCapacityLevel, cripplingCapacityLevel, cripplingOffset);
+    public PartGradeThresholds PartGrades => new(partGradeProsthetic, partGradeBionic, partGradeArchotech);
     public TriageBands Bands => new(immediateHours, urgentHours, immediateVitalLevel);
 
     public static PhobosTriageRulesDef Current => Current<PhobosTriageRulesDef>();

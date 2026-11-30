@@ -37,7 +37,7 @@ public sealed class TriageEntry
 /// operation the rules choose through the game's own bill, withdraws the mod's own bills once a condition is gone, and tags
 /// each patient for the doctors' order of work. The map component calls it on the rules Def's interval; nothing else mutates.
 /// </summary>
-public static class TriagePlanner
+public static partial class TriagePlanner
 {
     static readonly List<OperationCandidate> candidates = new();
     static readonly List<RecipeDef> candidateRecipes = new();
@@ -86,6 +86,8 @@ public static class TriagePlanner
         TriageAuthority authority = settings.enabled ? (TriageAuthority)PatientPreferences.Choice(pawn, TriagePreferences.Authority) : TriageAuthority.None;
         bool careOk = Patients.CareAllows(pawn, MedicalCareCategory.NoMeds, false);
         bool doctorExists = Doctors.AnyAvailableFor(pawn);
+        // Replacement parts have their own switch, by group and per person (Medical 0.40.0), apart from how far the doctors may go.
+        bool partsWanted = settings.enabled && PatientPreferences.Choice(pawn, TriagePreferences.Parts) == TriagePreferences.PartsOn;
         // While something holds this patient from surgery, nothing new is queued and no bill is withdrawn for it (agent choice, 7 Nov 2026).
         bool barred = Patients.SurgeryBarred(pawn, out string? holdReason);
         entry.HoldReason = holdReason;
@@ -98,6 +100,15 @@ public static class TriagePlanner
             if (!hediff.Visible || !hediff.def.isBad) continue;
             // Drug addictions and dependencies are never operated on, tagged or messaged (owner, 6 Nov 2026).
             if (rules.excludeChemicalDependencies && ConditionReader.IsChemicalDependency(hediff)) continue;
+            // A missing part with nothing fitted over it: a replacement part, queued on its own switch (Medical 0.40.0).
+            Bill_Medical? partBill = null;
+            Refusal partRefusal = Refusal.None;
+            if (hediff is Hediff_MissingPart && hediff.Part != null && PartPlanner.Replaceable(pawn, hediff.Part))
+            {
+                partBill = PartPlanner.FindBill(pawn, hediff.Part);
+                if (partBill == null && partsWanted && careOk && !barred && pawn.BillStack.Count < rules.maxBillsPerPatient)
+                    partBill = TryQueuePart(pawn, map, hediff, doctorExists, limits, rules, settings, ledger, out partRefusal);
+            }
             ConditionReading reading = ConditionReader.Read(pawn, hediff);
             ConditionClass conditionClass = ConditionClassRule.Classify(reading, thresholds);
             IReadOnlyList<OperationInfo> operations = OperationIndex.For(hediff.def);
@@ -106,8 +117,8 @@ public static class TriagePlanner
             classes[hediff] = conditionClass;
             float hours = Framework.Rules.ConditionDangerRule.ExpectedHoursToDeath(reading.DeathMtbDays, reading.Severity, reading.LethalSeverity,
                 reading.SeverityPerDay, hediff.BleedRate > 0f ? bleedHours : -1f);
-            Bill_Medical? existing = FindBill(pawn, hediff);
-            Refusal refusal = Refusal.None;
+            Bill_Medical? existing = FindBill(pawn, hediff) ?? partBill;
+            Refusal refusal = partRefusal;
             bool held = false;
             // Only a condition some operation removes is ever queued or reported: oxygen, rest and time are not operations.
             if (existing == null && operations.Count > 0 && careOk && AuthorityRule.Allows(authority, conditionClass) && pawn.BillStack.Count < rules.maxBillsPerPatient)
@@ -144,7 +155,7 @@ public static class TriagePlanner
         bool serumWanted = settings.enabled && settings.healerSerum && HealerSerum.Recipes.Count > 0 && careOk && !barred
             && AuthorityRule.Allows(authority, ConditionClass.Lethal) && entry.Worst != null && entry.WorstClass == ConditionClass.Lethal
             && HealerSerum.WouldMend(pawn, entry.Worst);
-        if (ledger != null) WithdrawStale(pawn, ledger, careOk, authority, serumWanted);
+        if (ledger != null) WithdrawStale(pawn, ledger, careOk, authority, serumWanted, partsWanted);
         var reading2 = new PatientReading(entry.HoursToDeath, entry.WorstClass, ConditionReader.LowestVital(pawn), entry.NeedsOperation, entry.Feasible);
         entry.Category = TriageRule.Categorise(reading2, bands);
         if (entry.Category == TriageCategory.Expectant && HealerSerum.Recipes.Count > 0)
@@ -308,9 +319,10 @@ public static class TriagePlanner
 
     /// <summary>
     /// Withdraws our bills whose condition is gone, or that the player's care level or the pawn's authority no longer allows. A healer serum
-    /// of ours names no condition, so it stays only while it is still wanted: the condition it would mend is still the one killing them.
+    /// of ours names no condition, so it stays only while it is still wanted: the condition it would mend is still the one killing them. A
+    /// replacement part of ours stays only while the part is missing and the person's settings still want it (Medical 0.40.0).
     /// </summary>
-    static void WithdrawStale(Pawn pawn, TriageBillLedger ledger, bool careOk, TriageAuthority authority, bool serumWanted)
+    static void WithdrawStale(Pawn pawn, TriageBillLedger ledger, bool careOk, TriageAuthority authority, bool serumWanted, bool partsWanted)
     {
         ledger.OnStack(pawn.BillStack, ownBills);
         for (int i = 0; i < ownBills.Count; i++)
@@ -319,6 +331,11 @@ public static class TriagePlanner
             if (HealerSerum.IsSerum(bill.recipe))
             {
                 if (!serumWanted) ledger.Withdraw(bill);
+                continue;
+            }
+            if (PartIndex.Of(bill.recipe) is { } part)
+            {
+                if (!PartBillStillWanted(pawn, bill, part, partsWanted, careOk)) ledger.Withdraw(bill);
                 continue;
             }
             Hediff? target = null;

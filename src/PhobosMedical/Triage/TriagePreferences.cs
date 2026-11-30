@@ -18,13 +18,31 @@ public static class TriagePreferences
     /// <summary>The button's own icon, a scalpel across a red cross; a missing texture falls back to the framework's default.</summary>
     public const string AuthorityIconPath = "Phobos/Triage/UI/AuthorityIcon";
 
+    /// <summary>
+    /// Whether the doctors fit a replacement part where a body part is missing (Medical 0.40.0): off or on, the default from the person's
+    /// group. Shown only on someone missing a part, so it never crowds the bar of a whole colonist; the group settings cover the rest.
+    /// </summary>
+    public static readonly PatientPreference Parts = new(
+        "PhobosTriage_Parts", "PhobosTriage_PartsLabel", "PhobosTriage_PartsDesc",
+        new[] { "PhobosTriage_PartsOff", "PhobosTriage_PartsOn" },
+        PartsDefaultFor, applies: PartPlanner.MissesAPart, iconPath: PartsIconPath);
+
+    /// <summary>The game's own picture of a body part in its case, as on every prosthetic and bionic item; a missing texture falls back to
+    /// the framework's default.</summary>
+    public const string PartsIconPath = "Things/Item/Health/HealthItem";
+
+    public const int PartsOn = 1;
+
     static TriagePreferences()
     {
         PatientPreferences.Register(Authority);
+        PatientPreferences.Register(Parts);
         PatientPreferences.RegisterInspectLine(TriageText.InspectLine);
     }
 
     static int DefaultFor(Pawn pawn) => (int)TriageMod.Settings.DefaultFor(Patients.GroupOf(pawn) ?? PatientGroup.Colonist);
+
+    static int PartsDefaultFor(Pawn pawn) => TriageMod.Settings.PartsDefaultFor(Patients.GroupOf(pawn) ?? PatientGroup.Colonist) ? PartsOn : 0;
 }
 
 /// <summary>The words a player reads: the triage line and the reasons. Everything comes from Keyed strings; nothing names a mod.</summary>

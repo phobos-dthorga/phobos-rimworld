@@ -342,7 +342,12 @@ part reads:
 </modExtensions>
 ```
 
-Thresholds, bands and the bill cap live in `Common/Defs/Phobos/Triage/Rules.xml` (one `PhobosTriageRulesDef`, first loaded wins).
+**Replacement parts** (Medical 0.40.0; [record](../development/triage-replacement-parts.md)) are found by their worker instead: any
+recipe whose worker is the game's `Recipe_InstallArtificialBodyPart` (or a subclass) with an added part, or `Recipe_InstallNaturalBodyPart`,
+by the body parts in its `appliedOnFixedBodyParts`. Its grade is the added part's `partEfficiency` (a natural part counts as 1). A part
+recipe with `neverAutoQueue` set is never fitted by the doctors on their own. The per-person switch is saved as `PhobosTriage_Parts`.
+
+Thresholds, bands, the part grades and the bill cap live in `Common/Defs/Phobos/Triage/Rules.xml` (one `PhobosTriageRulesDef`, first loaded wins).
 The per-person authority is D'thorga Framework's patient comp; the saved key is `PhobosTriage_Authority`. A mod holds surgery for
 a patient (as the hyperbaric chamber does) through the Framework's `Patients.SurgeryBarred`, described in [the triage
 record](../development/archive/triage.md).
