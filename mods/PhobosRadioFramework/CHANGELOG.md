@@ -23,6 +23,18 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.107.2] - 2026-11-30 - Draft
+
+The launch rocket's flame and smoke are the game's
+
+### Changed
+
+- **The satellite rocket's flame and smoke are drawn by the game, not painted on its picture** (the owner, on the Picks page of 30 Nov
+  2026: "The plume (smoke and flames) need to be rendered as SFX by the game instead; not drawn"). As it climbs out of the silo, a fire
+  glow burns under its nozzle, smoke trails behind and sparks fly now and then, wherever the game shows its own effects. The rocket's
+  picture is a paid redraw of the bare rocket (US$0.10 of a US$0.98 batch), the agent's lean shipped until the owner picks. It costs a
+  few effects a tick for the one-minute climb, only on screen. Not yet seen in game.
+
 ## [0.107.1] - 2026-11-30 - Draft
 
 Own icons for the HF sets, the convoy's call, standing orders, radio school and satellites

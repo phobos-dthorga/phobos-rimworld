@@ -84,7 +84,12 @@ All from [OrbitRule](../../src/PhobosRadio/Physics/OrbitRule.cs): the planet is 
 ## Second night, slices 1 to 5 (the owner's go of 30 Nov 2026: "Do everything up to Slice #5")
 
 - **Slice 1, Show passes** (Radio 0.103.0): a window of every satellite's next pass over each home.
-- **Slice 2, a launch you can watch** (Radio 0.104.0): a rocket skyfaller rising straight up from the silo.
+- **Slice 2, a launch you can watch** (Radio 0.104.0): a rocket skyfaller rising straight up from the silo. **Since Radio 0.107.2 the
+  game draws its flame and smoke** (the owner, on the Picks page of 30 Nov 2026: "The plume (smoke and flames) need to be rendered as
+  SFX by the game instead; not drawn"): `PhobosRocketLeaving` throws a fire glow under the nozzle each tick, smoke every second tick
+  and sparks every fifth, and the picture is the bare rocket (paid redraw, `paid-icons-30nov.json`). **Cost**: one skyfaller for its
+  60-tick climb, at most three flecks a tick, only where the game would show flecks at all (`ShouldSpawnMotesAt`: on screen); nothing
+  saved. Not measured (a launch is a rare, one-minute event); figures authored.
 - **Slice 3, Doppler and satellite tracking** (Radio 0.105.0): `DopplerRule` (shift f·v·cos e / c at the real 7.67 km/s, loss
   20 log10(1 + shift / half the channel), capped at 10 dB [authored]) on ground-to-satellite hops whose ground station lacks the
   tracking upgrade. Orbital homes stay put; crosslinks leave the shift out [simplification].

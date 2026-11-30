@@ -1,0 +1,258 @@
+[
+ {
+  "name": "p30-hf-tuned-whip",
+  "title": "The motorised HF whip fitting",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CoaxIcon.png",
+    "role": "our approved icon of the same game (the radio's coax icon, bought on 25 Nov 2026): match its outline weight, shading, palette and finish only; do not copy its shape"
+   },
+   {
+    "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings/EcmPod.png",
+    "role": "our approved icon of the same game (the ECM pod fitting, bought on 25 Nov 2026): match its outline weight, shading, palette and finish only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "fitting": "PhobosFitting_HfTunedWhip, the motorised HF whip (borrows the repeater kit's icon)",
+   "ships_as": "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/HfTunedWhip.png",
+   "size": "exported at 128",
+   "why": "night 19's local tries were answered on the Picks page (owner, 30 Nov 2026): \"Need a paid solution.\" Cap US$1.50 for this request (owner's card)."
+  },
+  "prompt": "GAME BUTTON ICON. One small subject seen from the side and a little above, centred, as an icon on a command button in a top-down strategy game.\n\nImages 1 and 2 are our approved icons from the same game: match their outline weight, shading, palette and finish only, not their shapes.\n\nCreate an ORIGINAL icon of a vehicle's motorised HF whip aerial, the kind radio amateurs call a screwdriver antenna: a FAT upright grey cylinder, about a third of the total height, with a band of copper coil winding visible through a clear window around its middle, standing on a small square mounting plate, and a long thin black whip rod rising straight up from the cylinder's top. It must read as an aerial with a motor-driven coil, not a thermometer or a test tube.\n\nStyle: an icon for the game RimWorld: a very thick near-black outline around every shape, bold simple shapes, flat cel shading with two or three tones per material, a muted palette with one bright accent at most, readable when shrunk to 64 pixels. Not a photograph, not a 3D render, not pixel art.\n\nDraw ONLY the icon, alone on a plain pure white background, filling about three quarters of the canvas. Square canvas. No people, hands, text, letters, numbers, logos or brand marks."
+ },
+ {
+  "name": "p30-hf-halt-wire",
+  "title": "The HF halt wire fitting",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CoaxIcon.png",
+    "role": "our approved icon of the same game (the radio's coax icon, bought on 25 Nov 2026): match its outline weight, shading, palette and finish only; do not copy its shape"
+   },
+   {
+    "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings/EcmPod.png",
+    "role": "our approved icon of the same game (the ECM pod fitting, bought on 25 Nov 2026): match its outline weight, shading, palette and finish only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "fitting": "PhobosFitting_HfHaltWire, the HF halt wire (borrows the repeater kit's icon)",
+   "ships_as": "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/HfHaltWire.png",
+   "size": "exported at 128",
+   "why": "night 19's local tries were answered on the Picks page (owner, 30 Nov 2026): \"Need a paid solution.\" Cap US$1.50 for this request (owner's card)."
+  },
+  "prompt": "GAME BUTTON ICON. One small subject seen from the side and a little above, centred, as an icon on a command button in a top-down strategy game.\n\nImages 1 and 2 are our approved icons from the same game: match their outline weight, shading, palette and finish only, not their shapes.\n\nCreate an ORIGINAL icon of an HF field aerial put up at a halt: a short telescopic metal mast standing on the ground, held by three thin guy lines, with a long thin copper wire running from the mast's top, sloping down to the right, to a small wooden cable reel with coiled copper wire sitting on the ground. A small white egg-shaped insulator where the wire meets the mast.\n\nStyle: an icon for the game RimWorld: a very thick near-black outline around every shape, bold simple shapes, flat cel shading with two or three tones per material, a muted palette with one bright accent at most, readable when shrunk to 64 pixels. Not a photograph, not a 3D render, not pixel art.\n\nDraw ONLY the icon, alone on a plain pure white background, filling about three quarters of the canvas. Square canvas. No people, hands, text, letters, numbers, logos or brand marks."
+ },
+ {
+  "name": "p30-hf-wire-aerial",
+  "title": "The aircraft HF wire aerial fitting",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CoaxIcon.png",
+    "role": "our approved icon of the same game (the radio's coax icon, bought on 25 Nov 2026): match its outline weight, shading, palette and finish only; do not copy its shape"
+   },
+   {
+    "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings/EcmPod.png",
+    "role": "our approved icon of the same game (the ECM pod fitting, bought on 25 Nov 2026): match its outline weight, shading, palette and finish only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "fitting": "PhobosFitting_HfWireAerial, the aircraft HF wire aerial (borrows the repeater kit's icon)",
+   "ships_as": "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/HfWireAerial.png",
+   "size": "exported at 128",
+   "why": "night 19's local tries were answered on the Picks page (owner, 30 Nov 2026): \"Need a paid solution.\" Cap US$1.50 for this request (owner's card)."
+  },
+  "prompt": "GAME BUTTON ICON. One small subject seen from the side and a little above, centred, as an icon on a command button in a top-down strategy game.\n\nImages 1 and 2 are our approved icons from the same game: match their outline weight, shading, palette and finish only, not their shapes.\n\nCreate an ORIGINAL icon of an aircraft's HF wire aerial: the rear of a small grey aircraft seen from the side, only its tail end: a swept vertical tail fin on the right and a short thin mast standing on the top of the fuselage on the left, with ONE thin taut black wire stretched from the top of the mast to the top of the tail fin, and a small white egg-shaped insulator at each end of the wire.\n\nStyle: an icon for the game RimWorld: a very thick near-black outline around every shape, bold simple shapes, flat cel shading with two or three tones per material, a muted palette with one bright accent at most, readable when shrunk to 64 pixels. Not a photograph, not a 3D render, not pixel art.\n\nDraw ONLY the icon, alone on a plain pure white background, filling about three quarters of the canvas. Square canvas. No people, hands, text, letters, numbers, logos or brand marks."
+ },
+ {
+  "name": "p30-sat-passes",
+  "title": "The Show passes button",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CoaxIcon.png",
+    "role": "our approved icon of the same game (the radio's coax icon, bought on 25 Nov 2026): match its outline weight, shading, palette and finish only; do not copy its shape"
+   },
+   {
+    "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings/EcmPod.png",
+    "role": "our approved icon of the same game (the ECM pod fitting, bought on 25 Nov 2026): match its outline weight, shading, palette and finish only; do not copy its shape"
+   },
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/Satellite.png",
+    "role": "our approved satellite icon (the owner's pick of 30 Nov 2026): draw this same satellite, small, on the arc"
+   }
+  ],
+  "art_plan": {
+   "for": "the Show passes button: when each satellite next comes over (SatelliteTextures.Passes)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Satellites/Passes.png",
+   "size": "exported at 128",
+   "why": "night 19's local tries were answered on the Picks page (owner, 30 Nov 2026): \"Need a paid solution.\" Cap US$1.50 for this request (owner's card)."
+  },
+  "prompt": "GAME BUTTON ICON. One small subject seen from the side and a little above, centred, as an icon on a command button in a top-down strategy game.\n\nImages 1 and 2 are our approved icons from the same game: match their outline weight, shading, palette and finish only, not their shapes.\n\nCreate an ORIGINAL icon of a satellite pass: at the bottom left, a small grey dish antenna on a short stand, tilted up; a dashed curved arc rising from the left edge, over the top and down to the right edge, like a rainbow; a small satellite, exactly the design shown in Image 3, sitting on the arc near its highest point; two small ticks on the arc marking the times it rises and sets.\n\nStyle: an icon for the game RimWorld: a very thick near-black outline around every shape, bold simple shapes, flat cel shading with two or three tones per material, a muted palette with one bright accent at most, readable when shrunk to 64 pixels. Not a photograph, not a 3D render, not pixel art.\n\nDraw ONLY the icon, alone on a plain pure white background, filling about three quarters of the canvas. Square canvas. No people, hands, text, letters, numbers, logos or brand marks."
+ },
+ {
+  "name": "p30-route-kit",
+  "title": "The route kit fitting",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CoaxIcon.png",
+    "role": "our approved icon of the same game (the radio's coax icon, bought on 25 Nov 2026): match its outline weight, shading, palette and finish only; do not copy its shape"
+   },
+   {
+    "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings/EcmPod.png",
+    "role": "our approved icon of the same game (the ECM pod fitting, bought on 25 Nov 2026): match its outline weight, shading, palette and finish only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "fitting": "PhobosFitting_RouteKit (Fittings_Route.xml): it borrows the tow hitch's picture",
+   "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings/RouteKit.png",
+   "size": "exported at 128",
+   "why": "night 18's local tries were answered on the Picks page (owner, 30 Nov 2026): \"Need a paid solution.\" Cap US$1.50 for this request (owner's card)."
+  },
+  "prompt": "GAME BUTTON ICON. One small subject seen from the side and a little above, centred, as an icon on a command button in a top-down strategy game.\n\nImages 1 and 2 are our approved icons from the same game: match their outline weight, shading, palette and finish only, not their shapes.\n\nCreate an ORIGINAL icon of a vehicle's self-driving route kit, two parts side by side: on the left, a black roof bar with three small round camera lenses along its front and a small white radar dome in its middle; on the right, a small grey controller box with a green status light, joined to the bar by a short black coiled cable. It must read as cameras and a radar on a vehicle roof, not a sign or a lamp.\n\nStyle: an icon for the game RimWorld: a very thick near-black outline around every shape, bold simple shapes, flat cel shading with two or three tones per material, a muted palette with one bright accent at most, readable when shrunk to 64 pixels. Not a photograph, not a 3D render, not pixel art.\n\nDraw ONLY the icon, alone on a plain pure white background, filling about three quarters of the canvas. Square canvas. No people, hands, text, letters, numbers, logos or brand marks."
+ },
+ {
+  "name": "p30-yagi-sweep",
+  "title": "The Yagi rotator sweep button",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CoaxIcon.png",
+    "role": "our approved icon of the same game (the radio's coax icon, bought on 25 Nov 2026): match its outline weight, shading, palette and finish only; do not copy its shape"
+   },
+   {
+    "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings/EcmPod.png",
+    "role": "our approved icon of the same game (the ECM pod fitting, bought on 25 Nov 2026): match its outline weight, shading, palette and finish only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "gizmo": "the Yagi rotator button, mode sweep (Radio slice F, not yet built)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/YagiSweep.png",
+   "size": "exported at 128",
+   "why": "night 20's local tries were answered on the Picks page (owner, 30 Nov 2026): \"Need a paid solution.\" Cap US$1.50 for this request (owner's card)."
+  },
+  "prompt": "GAME BUTTON ICON. One small subject seen from the side and a little above, centred, as an icon on a command button in a top-down strategy game.\n\nImages 1 and 2 are our approved icons from the same game: match their outline weight, shading, palette and finish only, not their shapes.\n\nCreate an ORIGINAL icon of a Yagi beam aerial seen from directly above: a straight horizontal boom with five short crossbars of decreasing length, like a fish skeleton, in the centre; around it, a thick curved arrow running almost all the way round in a circle, showing the aerial turning a full circle.\n\nStyle: an icon for the game RimWorld: a very thick near-black outline around every shape, bold simple shapes, flat cel shading with two or three tones per material, a muted palette with one bright accent at most, readable when shrunk to 64 pixels. Not a photograph, not a 3D render, not pixel art.\n\nDraw ONLY the icon, alone on a plain pure white background, filling about three quarters of the canvas. Square canvas. No people, hands, text, letters, numbers, logos or brand marks."
+ },
+ {
+  "name": "p30-rare-station-call",
+  "title": "The Call the rare station button",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CoaxIcon.png",
+    "role": "our approved icon of the same game (the radio's coax icon, bought on 25 Nov 2026): match its outline weight, shading, palette and finish only; do not copy its shape"
+   },
+   {
+    "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Fittings/EcmPod.png",
+    "role": "our approved icon of the same game (the ECM pod fitting, bought on 25 Nov 2026): match its outline weight, shading, palette and finish only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "fitting": "the HF station's Call the rare station button (Radio 0.70.0); borrows the Signal icon",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallRareStation.png",
+   "size": "exported at 128",
+   "why": "night 20's local tries were answered on the Picks page (owner, 30 Nov 2026): \"Need a paid solution.\" Cap US$1.50 for this request (owner's card)."
+  },
+  "prompt": "GAME BUTTON ICON. One small subject seen from the side and a little above, centred, as an icon on a command button in a top-down strategy game.\n\nImages 1 and 2 are our approved icons from the same game: match their outline weight, shading, palette and finish only, not their shapes.\n\nCreate an ORIGINAL icon of calling a rare radio station: at the bottom left, a dark grey desk microphone on a round base; three curved radio wave arcs spreading up and to the right; at the top right, far away and small, a lonely snowy island with one small tent and a tall thin antenna mast beside it, and a small gold star just above the mast.\n\nStyle: an icon for the game RimWorld: a very thick near-black outline around every shape, bold simple shapes, flat cel shading with two or three tones per material, a muted palette with one bright accent at most, readable when shrunk to 64 pixels. Not a photograph, not a 3D render, not pixel art.\n\nDraw ONLY the icon, alone on a plain pure white background, filling about three quarters of the canvas. Square canvas. No people, hands, text, letters, numbers, logos or brand marks."
+ },
+ {
+  "name": "p30-dash-chipdetector",
+  "title": "The chip detector's dashboard lamp",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [],
+  "art_plan": {
+   "telltale": "the chip detector's lamp (oilMetal and gearboxMetal)",
+   "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Dash/ChipDetector.png",
+   "size": "cut to a white shape on transparency at 64, like the other dash telltales",
+   "why": "night 19's local tries were answered on the Picks page (owner, 30 Nov 2026): \"Need a paid solution.\" Cap US$1.50 for this request (owner's card)."
+  },
+  "prompt": "DASHBOARD WARNING LAMP SYMBOL. Create an ORIGINAL symbol for a vehicle dashboard warning lamp, in the plain flat style of the standard symbols on a car's instrument panel: ONE solid flat black silhouette on a plain pure white background, no shading, no gradients, no outline of another colour, no 3D.\n\nThe symbol: a single large oil drop shape; a short bar magnet entering the drop from below, its tip inside the drop shown as a white cut-out; three tiny sharp angular metal flakes clinging to the magnet's tip, also white cut-outs inside the black drop. Bold, simple, readable when shrunk to 24 pixels.\n\nCentred, filling about three quarters of the square canvas. No text, letters, numbers, logos or brand marks."
+ },
+ {
+  "name": "p30-sat-rocket",
+  "title": "Launch rocket rising, without its plume (PhobosRadio_RocketLeaving)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1536,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/HfVertical.png",
+    "role": "our approved upright antenna from the same mod: match its camera (steep, from above and slightly in front), outline weight and finish; do not copy its shape"
+   },
+   {
+    "image": "mods/PhobosRadioFramework/AirDefence/Textures/Phobos/Radio/Things/AirDefence/MissileLongRange.png",
+    "role": "our approved missile from the same mod: match its palette and finish only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "thing": "PhobosRadio_RocketLeaving's graphic",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/Rocket.png",
+   "size": "exported as the current Rocket.png",
+   "why": "the owner, on the Picks page of 30 Nov 2026: \"The plume (smoke and flames) need to be rendered as SFX by the game instead; not drawn.\" So the rocket is drawn bare and the game draws its smoke and flame. Cap US$1.50 for this request (owner's card)."
+  },
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, exactly as Image 1 is drawn and as the game RimWorld draws its trees: we look mostly DOWN onto the object; its height is strongly foreshortened; its base at the BOTTOM of the canvas and its nose towards the TOP. No side-on view, no isometric angle, no tilt.\n\nCreate an ORIGINAL game sprite of a small white launch rocket, nose up. Image 1 is our approved upright antenna: match its camera, outline weight and finish; do not copy its shape. Image 2 is our approved missile: match its palette and finish only.\n\nPortrait canvas. The rocket fills about 85 percent of the canvas height, centred, on a plain pure white background. A slim white rocket body with a red nose cone at the top, a thin black band and two small dark fins near the base, and a short dark engine nozzle at the very bottom. NO flame, NO smoke, NO exhaust, NO fire of any kind: the bare rocket only; the game draws its exhaust separately.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no shadow on the ground."
+ }
+]
