@@ -16,7 +16,8 @@ patched mods and for anyone taking a patch over.
 - [Visit Settlements patches](../development/archive/visit-settlements-patches.md): the battle map that closed, and the food
   drops.
 - [Close Air Support's A-10 and Su-25](../development/archive/close-air-support-jets.md), [UH-60M Black
-  Hawk](../development/archive/uh60-blackhawk.md) and [C-17 Globemaster III](../development/archive/c17-globemaster.md): each
+  Hawk](../development/archive/uh60-blackhawk.md), [C-17 Globemaster III](../development/archive/c17-globemaster.md) and [the Chinook and
+  Caracal](../development/transport-helicopters.md): each
   aircraft brought into the fold.
 - [Soldiers keep their guns](../development/soldiers-keep-their-guns.md), [mech rechargers that draw real
   power](../development/archive/mech-recharging-real-power.md) and [drones called

@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Transport Helicopters: Chinook & Caracal by potemkinvillager (potemkinvillager.transporthelicopters, Workshop 3847663436, updated
+    29 Nov 2026), taken into the fold at the owner's request of 1 Dec 2026 (docs/development/transport-helicopters.md). Both fly on
+    rabiosus's VTOL Vehicle, as the same author's Hind and Mongoose do, so they take the helicopter profile and are bound as the Hind is: two
+    engines by their own parts (EngineStarboard first, EnginePort second) and a rotor drive appended among them. Until now they fell to the
+    VTOL framework's catch-all, with an authored turboshaft and no figures of their own. Not yet tested in game.
+
+    Their author's own features are left alone: the cargo-net hook, rescue hoist, fast rope, medevac cabin, searchlight and flares. So no
+    rescue hoist, fast-rope bar or litter kit of ours is offered on them (no RopeMount, HoistMount or Cabin role). Our cargo hook is offered,
+    for vehicles, which their net hook cannot lift (agent's choice, in config/decisions.json for the owner to revise).
+
+    Source key, read 1 Dec 2026 (the record has the links): TM = US Army TM 1-1520-240-10, CH-47D Operator's Manual (primary); AWC-712 = US
+    Army Aviation Warfighting Center, "CH-47D Power Plants" handout, Oct 2005 (primary); E.006 = EASA engine type certificate data sheet
+    E.006 issue 08, Makila 2A/2A1 (primary); Airbus = Airbus's H225M technical information and its May 2022 brochure (primary).
+  -->
+
+  <!--
+    The CH-47D's two Lycoming T55-L-712 turboshafts. 3,750 shp for 10 minutes and 4,500 shp in emergency with one engine out (primary:
+    AWC-712); 3,000 shp standard, the continuous rating (secondary: Army Technology; aviastar.org, 2,237 kW). So shares of 1, 1.25 and 1.5.
+    Power turbine inlet temperature limits (primary: TM, figure 5-2-1): 780 degrees C continuous, 890 for 10 minutes, 930 in emergency. The
+    TM also gives 810 degrees for 30 minutes, but no source gave that rating's power, so it is left out. The emergency rating's time is
+    authored: the TM asks for an engine inspection after 30 minutes of it in all, read here as 30 minutes a use (a simplification). Rated
+    output speed 15,066 rpm (primary: Honeywell's T55 brochure, all variants). Speed percentages above 100 are authored, as the fleet's.
+    Power per tonne stays the Framework's 250, as on every helicopter of ours, so its hover margin reads as theirs; the real figure, two
+    engines' 4,474 kW continuous over the 22,680 kg (50,000 lb, TM) maximum gross weight, is 197. Empty mass 10,615 kg (23,401 lb; secondary:
+    FAS). Full internal fuel 3,124 kg: 1,028 US gallons (primary: TM table 2-15-1, the six tanks summed, our sum) at 6.7 lb a gallon of JP-8
+    (authored, as the UH-60's).
+    The mod's Block II upgrade is its author's: it moves its own figures, and the engines here stay the D's (the F's T55-GA-714A is in the
+    record).
+  -->
+  <Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
+    <defName>PhobosDrivetrain_T55</defName>
+    <label>turboshafts</label>
+    <engine>
+      <kind>Turboshaft</kind>
+      <ratedRpm>15066</ratedRpm>
+      <kilowattsPerTonne>250</kilowattsPerTonne>
+      <idleFuelShare>0.2</idleFuelShare>
+      <turbine>
+        <idleSpeedPercent>60</idleSpeedPercent>
+        <ratings>
+          <li><name>maxContinuous</name><label>maximum continuous</label><share>1</share><speedPercent>100</speedPercent><temperatureLimit>780</temperatureLimit></li>
+          <li><name>takeoff</name><label>ten-minute</label><share>1.25</share><speedPercent>102</speedPercent><temperatureLimit>890</temperatureLimit><minutes>10</minutes></li>
+          <li><name>contingency</name><label>one engine out</label><share>1.5</share><speedPercent>104</speedPercent><temperatureLimit>930</temperatureLimit><minutes>30</minutes><engineOutOnly>true</engineOutOnly></li>
+        </ratings>
+      </turbine>
+    </engine>
+    <transmission>
+      <kind>None</kind>
+    </transmission>
+    <mass>
+      <emptyKilograms>10615</emptyKilograms>
+      <fuelKilogramsFull>3124</fuelKilogramsFull>
+    </mass>
+  </Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
+
+  <!--
+    The EC725's two Turbomeca (Safran) Makila 2A1 turboshafts (primary: E.006). With both engines running each gives 1,303 kW, its maximum
+    continuous, take-off and 30-minute ratings alike: the data sheet says power is held by the first limit reached, the engine's control
+    capping torque at 551 N m to protect the main gearbox (551 N m at 22,962 rpm is about 1,325 kW, our arithmetic). Airbus's 1,567 kW
+    take-off figure is above that cap and is not used. With one engine out: 1,608 kW without a time limit, 1,668 kW for 2 minutes and
+    1,776 kW for 30 seconds, so shares of 1.234, 1.280 and 1.363. The first has no time limit; our ladder needs one above maximum
+    continuous, so it is given 600 minutes, beyond the 4 h 30 min the standard tanks last (Airbus): unlimited in practice. Temperature limits (T45): 754 degrees C continuous and 814 with one engine
+    out (primary: E.006); the 2-minute and 30-second ratings' limits are not in it, authored at 830 and 845. Rated output speed 22,962 rpm
+    (E.006's 100 % N2). Power per tonne stays the Framework's 250; the real figure, 2,606 kW over the 11,000 kg maximum take-off weight
+    (Airbus), is 237. Empty mass 5,330 kg (secondary: Wikipedia, citing Airbus). Full fuel 2,277 kg, the standard tanks (primary: Airbus).
+  -->
+  <Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
+    <defName>PhobosDrivetrain_Makila</defName>
+    <label>turboshafts</label>
+    <engine>
+      <kind>Turboshaft</kind>
+      <ratedRpm>22962</ratedRpm>
+      <kilowattsPerTonne>250</kilowattsPerTonne>
+      <idleFuelShare>0.2</idleFuelShare>
+      <turbine>
+        <idleSpeedPercent>60</idleSpeedPercent>
+        <ratings>
+          <li><name>maxContinuous</name><label>maximum continuous</label><share>1</share><speedPercent>100</speedPercent><temperatureLimit>754</temperatureLimit></li>
+          <li><name>oeiContinuous</name><label>one engine out, continuous</label><share>1.234</share><speedPercent>102</speedPercent><temperatureLimit>814</temperatureLimit><minutes>600</minutes><engineOutOnly>true</engineOutOnly></li>
+          <li><name>oeiTwoMinutes</name><label>two minutes, one engine out</label><share>1.280</share><speedPercent>103</speedPercent><temperatureLimit>830</temperatureLimit><minutes>2</minutes><engineOutOnly>true</engineOutOnly></li>
+          <li><name>contingency</name><label>thirty seconds, one engine out</label><share>1.363</share><speedPercent>104.5</speedPercent><temperatureLimit>845</temperatureLimit><minutes>0.5</minutes><engineOutOnly>true</engineOutOnly></li>
+        </ratings>
+      </turbine>
+    </engine>
+    <transmission>
+      <kind>None</kind>
+    </transmission>
+    <mass>
+      <emptyKilograms>5330</emptyKilograms>
+      <fuelKilogramsFull>2277</fuelKilogramsFull>
+    </mass>
+  </Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
+
+  <Phobos.VehicleSystems.PhobosVehicleLoadoutDef ParentName="PhobosVehicleLoadoutAircraft">
+    <defName>PhobosVehicleLoadout_Chinook</defName>
+    <label>heavy transport helicopter (twin turboshaft)</label>
+    <priority>Vehicle</priority>
+    <!-- Stones and grit thrown into the intakes on rough ground, 0.4 (authored: its engines sit high on the aft pylon, but its downwash
+         is heavy). A tank group in each sponson, each feeding its own engine, with a cross-feed (primary: TM, left and right tanks). -->
+    <intakeDebris>0.4</intakeDebris>
+    <sideTanks>true</sideTanks>
+    <selector>
+      <vehicleDefs>
+        <li>Chinook_Helicopter</li>
+      </vehicleDefs>
+    </selector>
+    <systems>
+      <li><def>PhobosVehicleSystem_RotorDrive</def></li>
+    </systems>
+    <drivetrain>
+      <def>PhobosDrivetrain_T55</def>
+      <!-- The rotor drive's limit: 5,593 kW, about 7,500 shp, on two engines (secondary: aviastar.org, Jane's-style data for the CH-47D;
+           the TM gives only torque percentages), over two engines' 6,000 shp continuous, so 1.25: exactly both engines at their
+           ten-minute rating. -->
+      <set>
+        <transmissionLimit>1.25</transmissionLimit>
+      </set>
+    </drivetrain>
+    <flightProfile>PhobosFlightProfile_Helicopter</flightProfile>
+    <!-- Ceiling 6,096 m (20,000 ft) for the CH-47F Block II (primary: Boeing); no figure for the D was found, so the F's stands in (a
+         simplification). Built to cruise at 1,000 m, as every helicopter of ours (authored). Unpressurised, it never cruises where its crew
+         needs oxygen. -->
+    <cruise>
+      <designMetres>1000</designMetres>
+      <ceilingMetres>6000</ceilingMetres>
+      <lift>Rotor</lift>
+    </cruise>
+    <avionics>
+      <!-- The AN/ASN-128B Doppler and GPS navigation set, and the Advanced Flight Control System's attitude, heading, airspeed and altitude
+           holds (primary: TM, chapters 2 and 3). -->
+      <navigation>Full</navigation>
+      <autopilot>true</autopilot>
+      <!-- Door guns only: no weapon sight. Its AN/AVS-7 shows night-vision goggle symbology, which this does not model. No radar was found
+           on the D. -->
+      <sight>None</sight>
+      <nightSight>false</nightSight>
+      <radar>false</radar>
+      <!-- The AN/APR-39A(V)1 radar warning receiver (primary: TM 4-1-1). Its dispensers come with the author's Self-Protection Suite
+           (Patches/SelfProtection_TransportHelicopters.xml): four AN/ALE-47 dispensers of up to 30 cartridges each (primary: TM 4-1-17),
+           so 120 (our sum). -->
+      <warning>true</warning>
+      <countermeasures>true</countermeasures>
+      <countermeasuresByUpgrade>true</countermeasuresByUpgrade>
+      <countermeasureCartridges>120</countermeasureCartridges>
+      <oxygen>false</oxygen>
+      <!-- To another mod's air defence (DMS Expedition's scales, authored): 143 kt, 265 km/h, at 50,000 lb (secondary: FAS), the UH-60's
+           speed; larger than the Hind's 2.0, with its long twin-rotor fuselage. -->
+      <airTrack>
+        <speed>8</speed>
+        <cruiseMetres>1000</cruiseMetres>
+        <lowCruiseMetres>1000</lowCruiseMetres>
+        <size>2.5</size>
+      </airTrack>
+    </avionics>
+    <!-- Sling loads: the centre hook's 26,000 lb, 11,793 kg (primary: TM 5-4-3; the forward and aft hooks take 17,000 lb each and
+         25,000 lb in tandem). Ours lifts vehicles; the author's own hook keeps its cargo nets. -->
+    <sling>
+      <ratedKilograms>11793</ratedKilograms>
+    </sling>
+    <partRoles>
+      <li>
+        <!-- The forward and aft rotor transmissions and the combining transmission: the mod gives none, so one part stands for them,
+             appended among the engines on the aft pylon. Health and hit weight authored, the Hind's. -->
+        <role>RotorDrive</role>
+        <all>true</all>
+        <find>
+          <li>
+            <keyContainsAny>
+              <li>Gearbox</li>
+              <li>Transmission</li>
+              <li>RotorMast</li>
+            </keyContainsAny>
+          </li>
+        </find>
+        <add>
+          <key>PhobosMainGearbox</key>
+          <label>rotor transmissions</label>
+          <health>40</health>
+          <hitWeight>0.3</hitWeight>
+          <cellsOf>Engine1</cellsOf>
+        </add>
+      </li>
+      <li>
+        <!-- A hook mount under the belly for the cargo hook fitting: appended, so a hook is lost with its mount. Health and place
+             authored, as on the Hind. -->
+        <role>HookMount</role>
+        <add>
+          <key>PhobosHookMount</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>hook mount</label>
+          <health>40</health>
+          <cellsOf>RotorDrive</cellsOf>
+        </add>
+      </li>
+      <li>
+        <role>Engine1</role>
+        <find>
+          <li>
+            <keyContains>EngineStarboard</keyContains>
+          </li>
+        </find>
+      </li>
+      <li>
+        <role>Engine2</role>
+        <find>
+          <li>
+            <keyContains>EnginePort</keyContains>
+          </li>
+        </find>
+      </li>
+    </partRoles>
+  </Phobos.VehicleSystems.PhobosVehicleLoadoutDef>
+
+  <Phobos.VehicleSystems.PhobosVehicleLoadoutDef ParentName="PhobosVehicleLoadoutAircraft">
+    <defName>PhobosVehicleLoadout_Caracal</defName>
+    <label>transport helicopter (twin turboshaft)</label>
+    <priority>Vehicle</priority>
+    <!-- Grit thrown into the intakes on rough ground, 0.5 (authored: the fleet's middling figure; sand filters are an option on the type,
+         not modelled). Its main tanks lie under the cabin floor (secondary: airforce-technology.com), not one a side, so no side tanks. -->
+    <intakeDebris>0.5</intakeDebris>
+    <selector>
+      <vehicleDefs>
+        <li>Caracal_Helicopter</li>
+      </vehicleDefs>
+    </selector>
+    <systems>
+      <li><def>PhobosVehicleSystem_RotorDrive</def></li>
+    </systems>
+    <drivetrain>
+      <def>PhobosDrivetrain_Makila</def>
+      <!-- The main gearbox's limit: 2,600 kW on two engines (secondary and weak: a 2004 Eurocopter release reposted on a forum; the type
+           certificate says only "refer to the flight manual"), over two engines' 2,606 kW continuous, so 1.0. It agrees with the engines'
+           own torque cap, set to protect this gearbox (E.006). -->
+      <set>
+        <transmissionLimit>1.0</transmissionLimit>
+      </set>
+    </drivetrain>
+    <flightProfile>PhobosFlightProfile_Helicopter</flightProfile>
+    <!-- Maximum altitude 20,000 ft, 6,096 m (primary: Airbus's brochure). Built to cruise at 1,000 m, as every helicopter of ours
+         (authored). -->
+    <cruise>
+      <designMetres>1000</designMetres>
+      <ceilingMetres>6000</ceilingMetres>
+      <lift>Rotor</lift>
+    </cruise>
+    <avionics>
+      <!-- Doppler, GPS and inertial navigation (secondary: airforce-technology.com) and a four-axis autopilot (primary: Airbus's brochure). -->
+      <navigation>Full</navigation>
+      <autopilot>true</autopilot>
+      <!-- Door guns only: no weapon sight. The search radar and FLIR of some search-and-rescue builds are not on the mod's: none here. -->
+      <sight>None</sight>
+      <nightSight>false</nightSight>
+      <radar>false</radar>
+      <!-- A radar warning receiver (the French Caracal's Thales Sherloc-SF; secondary, from reports of a 2010 Thales release). Its chaff and
+           flare dispensers (MBDA ELIPS-NG on the French aircraft, same source) come with the author's Self-Protection Suite. No cartridge
+           count was found: 60 is authored, the UH-60's. -->
+      <warning>true</warning>
+      <countermeasures>true</countermeasures>
+      <countermeasuresByUpgrade>true</countermeasuresByUpgrade>
+      <countermeasureCartridges>60</countermeasureCartridges>
+      <oxygen>false</oxygen>
+      <!-- To another mod's air defence (authored): 262 km/h recommended cruise (primary: Airbus), the UH-60's speed and the Hind's size. -->
+      <airTrack>
+        <speed>8</speed>
+        <cruiseMetres>1000</cruiseMetres>
+        <lowCruiseMetres>1000</lowCruiseMetres>
+        <size>2.0</size>
+      </airTrack>
+    </avionics>
+    <!-- Sling loads: 4,750 kg on its cargo hook (primary: Airbus). Ours lifts vehicles; the author's own hook keeps its cargo nets. -->
+    <sling>
+      <ratedKilograms>4750</ratedKilograms>
+    </sling>
+    <partRoles>
+      <li>
+        <!-- The main gearbox: the mod gives none, so it is appended among the engines. Health and hit weight authored, the Hind's. -->
+        <role>RotorDrive</role>
+        <all>true</all>
+        <find>
+          <li>
+            <keyContainsAny>
+              <li>Gearbox</li>
+              <li>Transmission</li>
+              <li>RotorMast</li>
+            </keyContainsAny>
+          </li>
+        </find>
+        <add>
+          <key>PhobosMainGearbox</key>
+          <label>main rotor gearbox</label>
+          <health>40</health>
+          <hitWeight>0.3</hitWeight>
+          <cellsOf>Engine1</cellsOf>
+        </add>
+      </li>
+      <li>
+        <role>HookMount</role>
+        <add>
+          <key>PhobosHookMount</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>hook mount</label>
+          <health>40</health>
+          <cellsOf>RotorDrive</cellsOf>
+        </add>
+      </li>
+      <li>
+        <role>Engine1</role>
+        <find>
+          <li>
+            <keyContains>EngineStarboard</keyContains>
+          </li>
+        </find>
+      </li>
+      <li>
+        <role>Engine2</role>
+        <find>
+          <li>
+            <keyContains>EnginePort</keyContains>
+          </li>
+        </find>
+      </li>
+    </partRoles>
+  </Phobos.VehicleSystems.PhobosVehicleLoadoutDef>
+</Defs>

@@ -1,7 +1,7 @@
 # D'thorga Patches
 
 Fixes and patches for other authors' mods, each switched on only while that mod is active. It copies nothing from them. It covers
-**Harrier VTOL Attack Aircraft** and **Close Air Support: A-10 Warthog & Su-25 Frogfoot** by potemkinvillager, **UH-60M Black
+**Harrier VTOL Attack Aircraft**, **Close Air Support: A-10 Warthog & Su-25 Frogfoot** and **Transport Helicopters: Chinook & Caracal** by potemkinvillager, **UH-60M Black
 Hawk** and **C-17 Globemaster III** by z3nt3, **InterRim Ballistic Missile** by Psionic Zephyr, **RimPacts**, **Visit
 Settlements** by Nina.Goblin, **Vehicle Framework**, **Vanilla Expanded Framework**'s outposts, **Vanilla Factions Expanded -
 Classical**, **Nice Research Tab** by Andromeda, **Spaceship Turret Hull** by MK and **Combat Extended** (with **Simple sidearms**
@@ -11,7 +11,7 @@ munitions, **Biotech**'s mech rechargers and **The Dead Man's Switch**'s drone p
 One of House D'thorga's mods (also spelt dthorga). It replaces two earlier mods, merged into it on 7 November 2026: **D'thorga
 Vehicle Patches** and **D'thorga Missile Patches** ([why](../../docs/development/mod-consolidation.md)).
 
-Version 0.52.0, built 30 November 2026 for House D'thorga. **Partly tested in game:** the Vehicle Framework fires part (owner,
+Version 0.53.0, built 1 December 2026 for House D'thorga. **Partly tested in game:** the Vehicle Framework fires part (owner,
 10 November 2026: the stuck fires went out), one missile strike on an earlier version (owner, 7 November 2026), the Prison Labor
 guard, drone platforms kept topped up and drones called home in time, soldiers going back to their own guns, sidearms that loop
 being stopped, mech rechargers drawing real power, and the Nice Research Tab guard. Everything else is not yet tested in game.
@@ -44,8 +44,8 @@ in the [changelog](CHANGELOG.md).
   - **With Close Air Support, Realistic handling** (off). On, the A-10 is much slower and loses more speed with an engine out, and
     the Su-25 a little slower; it takes effect at the next start.
 - **Safe to add to a running colony.** A Harrier, A-10 or Su-25 you already built keeps working and gains its new parts at full
-  health, and a Black Hawk or C-17 already built keeps working; only new builds pay the new cost. Bombs already made stay as they
-  are. **Finish or cancel a Harrier, Black Hawk or C-17 frame before installing**: a frame keeps what was delivered and then asks
+  health, and a Black Hawk, C-17, Chinook or Caracal already built keeps working; only new builds pay the new cost. Bombs already made stay as they
+  are. **Finish or cancel a Harrier, Black Hawk, C-17, Chinook or Caracal frame before installing**: a frame keeps what was delivered and then asks
   for the new list.
 - **Before removing it:** delete any bomb or rocket bills you added at an ammunition fabricator and any heavy casting bills at a
   rotary forger; **with Combat Extended, use up or sell your bomb cases, bomb fills and missile seeker heads**, delete their
@@ -79,7 +79,8 @@ One line each; the guide's [Patches chapter](../../docs/player-guide/patches.md)
   just above basic work instead of near the bottom with hauling; with The Dead Man's Switch, its ucas may do it too.
 - **Harrier VTOL Attack Aircraft**: built from real parts, fourteen parts with flight controls that ground it when damaged, loads
   fully beside RimPacts, its sortie's map stays open, and a temporary disassembly trace.
-- **UH-60M Black Hawk, C-17 Globemaster III, Close Air Support's A-10 and Su-25**: built from real parts by role.
+- **UH-60M Black Hawk, C-17 Globemaster III, Close Air Support's A-10 and Su-25, the Chinook and the Caracal**: built from real parts by role;
+  the Chinook's and Caracal's flares are loaded under Rearm and refuel too.
 - **With Combat Extended**: bombs, missiles and jamming pods that cost what they weigh, each bomb on a steel bomb case; bombs and
   rockets at The Dead Man's Switch's ammunition fabricator; soldiers who go back to their own guns, and sidearms that stop looping
   with Simple Sidearms; a temporary guard for ammo sets that would stop Combat Extended's ammo setup.

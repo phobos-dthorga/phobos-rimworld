@@ -1,4 +1,45 @@
 {
  "schemaVersion": 1,
- "decisions": []
+ "decisions": [
+  {
+   "id": "transport-helis-our-hook",
+   "question": "Offer our vehicle cargo hook on the Chinook and the Caracal, beside their own cargo-net hook?",
+   "context": "Transport Helicopters' own hook lifts cargo nets only (goods and downed people), never a vehicle. Ours lifts vehicles. With both, a Chinook could carry a net and a vehicle at once; the real CH-47 has three hooks, the EC725 one.",
+   "options": [
+    {"id": "offer", "label": "Offer ours too", "detail": "Ours lifts vehicles at the real hook ratings; theirs keeps the nets"},
+    {"id": "caracal-off", "label": "Chinook only", "detail": "The Caracal keeps its one real hook, theirs"},
+    {"id": "stand-down", "label": "Stand ours down", "detail": "As on the Cherokee with Cherokee Sling: neither lifts a vehicle"}
+   ],
+   "lean": "offer",
+   "why": "Lifting a vehicle is the Chinook's best-known job and their hook cannot do it; the two do different work",
+   "from": "docs/development/transport-helicopters.md",
+   "asked": "2026-12-01"
+  },
+  {
+   "id": "transport-helis-searchlight",
+   "question": "Keep our searchlight fitting on offer for the Chinook and the Caracal, which already carry their author's searchlight?",
+   "context": "Every helicopter gets our searchlight turret part and fitting (the vehicle standard, VS9). Both of these have a working searchlight of their author's, worked by the co-pilot. Turning ours off for them needs a small Framework change: a loadout that can drop an inherited part role.",
+   "options": [
+    {"id": "keep", "label": "Keep both", "detail": "As today: ours is an optional fitting, never fitted from the factory"},
+    {"id": "drop", "label": "Drop ours on these two", "detail": "A Framework change: a loadout may drop an inherited role"}
+   ],
+   "lean": "drop",
+   "why": "Two searchlights on one nose is the kind of doubling the vehicle standard was written to stop; theirs already lights the ground",
+   "from": "docs/development/transport-helicopters.md",
+   "asked": "2026-12-01"
+  },
+  {
+   "id": "cherokee-t55",
+   "question": "Give Vanilla Vehicles Expanded's Cherokee the Chinook's T55 engines?",
+   "context": "The Cherokee is drawn after the CH-47 and runs our generic helicopter turboshaft, whose one sourced figure is the T55's. The Chinook now has the T55's own ladder.",
+   "options": [
+    {"id": "share", "label": "Share the T55", "detail": "The Cherokee runs the same real engine ladder"},
+    {"id": "keep", "label": "Keep it generic", "detail": "The Cherokee is a fictional design; leave it as it is"}
+   ],
+   "lean": "share",
+   "why": "One real engine for two CH-47-shaped helicopters is less to keep, and the generic one already borrows from the T55",
+   "from": "docs/development/transport-helicopters.md",
+   "asked": "2026-12-01"
+  }
+ ]
 }

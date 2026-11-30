@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    Our chaff and flare magazine on the Chinook and the Caracal comes with their author's own Self-Protection Suite (Vehicles 0.137.0;
+    docs/development/transport-helicopters.md), as the C-27J's comes with its defensive aids node: each loadout carries countermeasures only
+    by upgrade (countermeasuresByUpgrade), and this raises Phobos_Countermeasures on the author's node. Nothing else in the node or the tree
+    is changed: no node is added, moved or relinked. The author's flares fight on the map; ours are spent only against another mod's air
+    defence (The Dead Man's Switch), as the Hind's are. If the node is renamed or gone, the patch does nothing and the helicopter has
+    no magazine of ours.
+  -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Chinook_UpgradeTree"]/nodes/li[key="Chinook_SelfProtection"]/upgrades</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Chinook_UpgradeTree"]/nodes/li[key="Chinook_SelfProtection"]/upgrades</xpath>
+      <value>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>Phobos_Countermeasures</def>
+              <value>1</value>
+            </li>
+          </vehicleStats>
+        </li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Chinook_UpgradeTree"]/nodes/li[key="Chinook_SelfProtection"]</xpath>
+      <value>
+        <upgrades>
+          <li Class="Vehicles.StatUpgrade">
+            <vehicleStats>
+              <li>
+                <def>Phobos_Countermeasures</def>
+                <value>1</value>
+              </li>
+            </vehicleStats>
+          </li>
+        </upgrades>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Caracal_UpgradeTree"]/nodes/li[key="Caracal_FlareDispensers"]/upgrades</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Caracal_UpgradeTree"]/nodes/li[key="Caracal_FlareDispensers"]/upgrades</xpath>
+      <value>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>Phobos_Countermeasures</def>
+              <value>1</value>
+            </li>
+          </vehicleStats>
+        </li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Caracal_UpgradeTree"]/nodes/li[key="Caracal_FlareDispensers"]</xpath>
+      <value>
+        <upgrades>
+          <li Class="Vehicles.StatUpgrade">
+            <vehicleStats>
+              <li>
+                <def>Phobos_Countermeasures</def>
+                <value>1</value>
+              </li>
+            </vehicleStats>
+          </li>
+        </upgrades>
+      </value>
+    </nomatch>
+  </Operation>
+</Patch>

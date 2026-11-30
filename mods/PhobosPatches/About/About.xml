@@ -4,7 +4,7 @@
   <name>D'thorga Patches</name>
   <author>Phobos A. D'thorga</author>
   <url>https://github.com/phobos-dthorga/phobos-rimworld</url>
-  <modVersion>0.52.0</modVersion>
+  <modVersion>0.53.0</modVersion>
   <description>Fixes and patches for other authors' mods, each switched on only while that mod is active. It copies nothing from them. It replaces D'thorga Vehicle Patches and D'thorga Missile Patches: switch those off when you switch this on.
 
 Harrier VTOL Attack Aircraft:
@@ -22,6 +22,10 @@ A sortie's map stays open while the jet is flying over it with its pilot aboard,
 UH-60M Black Hawk:
 
 Built from real parts by role: two turbines, its rotor drive and rotors, servos, hydraulics, landing gear, tanks, electrics and avionics, where it asked for steel and components alone.
+
+Transport Helicopters: Chinook &amp; Caracal:
+
+Both helicopters built from real parts by role: two turbines, their rotor drives and rotors, actuators, hydraulics, landing gear, tanks, electrics and avionics, in place of engine blocks and car parts. Their flares can also be loaded under Rearm and refuel.
 
 Close Air Support: A-10 Warthog &amp; Su-25 Frogfoot:
 
@@ -92,6 +96,7 @@ Community-created content by House D'thorga (also spelt dthorga). Portions of th
     <li>potemkinvillager.CloseAirSupport</li>
     <li>potemkinvillager.ea6bprowler</li>
     <li>z3nt3.uh60blackhawk</li>
+    <li>potemkinvillager.transporthelicopters</li>
     <li>z3nt3.c17globemaster</li>
     <li>ninagoblin.visitsettlements</li>
     <li>OskarPotocki.VFE.Classical</li>

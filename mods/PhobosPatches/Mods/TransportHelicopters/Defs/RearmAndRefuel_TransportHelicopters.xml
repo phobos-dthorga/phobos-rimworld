@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Transport Helicopters' flare loading under Rearm and refuel as well as Hauling (Patches 0.53.0; docs/development/transport-helicopters.md;
+       docs/development/rearm-and-refuel-work.md): the same class as its own Heli_LoadFlares, offered again so that armourers and drones keep
+       the Chinook's and the Caracal's dispensers loaded without waiting on the haulers, as the Hind's rearming is. -->
+  <WorkGiverDef>
+    <defName>PhobosRearmRefuel_LoadFlaresTransportHelicopters</defName>
+    <label>load flares into a helicopter</label>
+    <giverClass>TransportHelicopters.WorkGiver_LoadFlares</giverClass>
+    <workType>PhobosRearmRefuel</workType>
+    <verb>load flares into</verb>
+    <gerund>loading flares into</gerund>
+    <priorityInType>85</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+</Defs>

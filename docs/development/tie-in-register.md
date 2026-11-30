@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **97 tie-in folders across eight mods** (recounted 30 Nov 2026: Vehicles 31, Patches 25, Factory Additions 16, Framework 10,
-  Medical 7, Farming 1, Radio Framework 6, Water Tap 1; 115 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **99 tie-in folders across eight mods** (recounted 1 Dec 2026: Vehicles 32, Patches 26, Factory Additions 16, Framework 10,
+  Medical 7, Farming 1, Radio Framework 6, Water Tap 1; 117 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -67,6 +67,7 @@ All XML; the code is in the Framework.
 | EA-6B Prowler (`potemkinvillager.ea6bprowler`) | Aircraft loadout and its ICAP upgrades (0.99.0) | `Mods/EA6BProwler` |
 | Close Air Support (`potemkinvillager.CloseAirSupport`) | Loadouts for the A-10 and Su-25, which start as their early versions, and their service-life fittings | `Mods/CloseAirSupport` |
 | UH-60 Black Hawk (`z3nt3.uh60blackhawk`), C-17 Globemaster III (`z3nt3.c17globemaster`) | Aircraft loadouts | `Mods/UH60Blackhawk`, `Mods/C17Globemaster` |
+| Transport Helicopters: Chinook & Caracal (`potemkinvillager.transporthelicopters`) | Loadouts for both: real turboshafts, rotor drive, avionics, our vehicle hook; our dispensers come with its own Self-Protection Suite node (0.137.0) | `Mods/TransportHelicopters` |
 | GTek L-ATV (`killerbot.jltv`), MaxxPro (`killerbot.navistarmaxxpro`) | Loadouts; the MaxxPro's M2HB and Mk 19 as extra gun ring mounts (Vehicles 0.125.0) | `Mods/GTekLATV`, `Mods/GTekMaxxPro` |
 | Frontline Workshop (`serinairo.frontlineworkshop`), BMP-1 (`turbo.rimworld.bmp1ifv`) | Loadouts; with Combat Extended too, Frontline's six standalone guns as extra gun ring mounts (Vehicles 0.125.0) | `Mods/FrontlineWorkshop`, `Mods/FrontlineWorkshopCE`, `Mods/BMP1` |
 | RimArrow: Search and Rescue (`rimarrow.srt`) | Helicopter loadouts for the Ka-27PS and the Mi-38: turboshafts, rotor drive, hydraulics, sling, hook mount, litter cabin (0.65.0) | `Mods/RimArrowSearchRescue` |
@@ -167,6 +168,7 @@ C# lives in `src/PhobosPatches.*`. Rows marked **fault** are in [patches for oth
 | Harrier, Hind, Mongoose, Close Air Support, EA-6B Prowler, with Combat Extended | Bombs and missiles built from parts at their real weight; the missile seeker head | XML (`Mods/AircraftMunitions`) | `Mods/HindHelicopter`, `Mods/MongooseHelicopter` (their missiles) |
 | Close Air Support (`potemkinvillager.CloseAirSupport`) | Shell cost, parts and parts bill for the A-10 and Su-25; realistic handling, a setting (off) | XML + C# (its settings) | `Mods/CloseAirSupport` |
 | UH-60 Black Hawk, C-17 Globemaster III | Shell cost and parts bill | XML | `Mods/UH60Blackhawk`, `Mods/C17Globemaster` |
+| Transport Helicopters: Chinook & Caracal (`potemkinvillager.transporthelicopters`) | Shell cost and parts bill for both; its flare loading also under Rearm and refuel (0.53.0) | XML | `Mods/TransportHelicopters` |
 | EA-6B Prowler | Parts list, parts bill and shell cost; rearm one kind at a time; its dodge follows its controls and warning receiver, with a chaff and flares button; the ICAP upgrades widen its jamming field; realistic handling, off (0.33.0) | XML + C# | `Mods/EA6BProwler` |
 | RimThunder (`RimThunder.Core`) | Heavy castings in batches at DMS Expedition's lathe | XML | `Mods/RimThunder` |
 | Vehicle Framework | Fires a vehicle can never lose (**fault**, temporary); the game's progress bar on its work (**fault**) | C# | `Mods/VehicleFramework` |

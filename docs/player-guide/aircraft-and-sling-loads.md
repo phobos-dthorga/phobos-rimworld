@@ -99,7 +99,7 @@ its part, a kit stops working until repaired.
 | Less fire dodged | 15% |
 | More fuel burned | 7.5% |
 
-- **A twin helicopter's emergency power opens only with an engine out** (the Black Hawk, Hind, Mongoose and Osprey). With both engines sound they stop at their take-off rating, so **a very heavy hover in hot or thin air may strain
+- **A twin helicopter's emergency power opens only with an engine out** (the Black Hawk, Hind, Mongoose, Chinook, Caracal and Osprey). With both engines sound they stop at their take-off rating, so **a very heavy hover in hot or thin air may strain
   them**; with one engine out the other may run at its short emergency rating, hot.
 - **An aircraft's generator** gives about half its output at ground idle and all of it from cruise.
 - **Twins keep a tank on each side, with a cross-feed button:**
@@ -251,17 +251,18 @@ hurt, a load on the hook drops, and over a building, rough ground or water it is
 
 ## Carrying a vehicle on a sling
 
-1. **Fit the helicopter a cargo hook** (Fittings and tunes). The **Cherokee**, the **Louie**, the **Hind**, and RimArrow's
-   **Ka-27PS** and **Mi-38** have a mount for one.
+1. **Fit the helicopter a cargo hook** (Fittings and tunes). The **Cherokee**, the **Louie**, the **Hind**, the **Chinook**, the
+   **Caracal**, and RimArrow's **Ka-27PS** and **Mi-38** have a mount for one. The Chinook's and Caracal's own hook carries their
+   cargo nets; ours is the one that lifts a vehicle.
 2. **Put a sling set in its cargo** (made at the vehicle parts bench).
 3. **Press Lift a vehicle** and pick one of yours parked outdoors nearby. A colonist hooks it up.
-4. **It flies with the helicopter, drawn under it.** The Hind flies across the map: its load hangs under it there and comes down
+4. **It flies with the helicopter, drawn under it.** The Hind, Chinook and Caracal fly across the map: its load hangs under it there and comes down
    once it has landed.
 5. **Where it lands, the game pauses and asks where to put the load**: click open ground within reach, or
    right-click to let the crew pick the nearest clear spot. If there was no room, press **Set the load down** once there is.
 
 **From a hover**: a helicopter flying over the map by itself (the Osprey; the Cherokee, the Louie and the
-Mosquito with their setting on; and the Hind) can lift without landing.
+Mosquito with their setting on; and the Hind, Chinook and Caracal) can lift without landing.
 
 - Press **Lift a vehicle** in the air; once the load is hooked up, the helicopter hovers beside it and takes it.
 - In the air with a load, **Set load down here** picks a spot, and the helicopter hovers beside it and lowers it.
@@ -380,7 +381,7 @@ airdrop is replaced by ours while it is on).
   water in tanks): the water comes out of the tank when you order the run.
 - **It needs water within reach, open sky over the fire, its crew, fuel and flying weather**; the button says what is missing.
 - **A full bucket puts out the fires on about 3 cells across.**
-- **The Hind cannot fly water drop runs.**
+- **The Hind, Chinook and Caracal cannot fly water drop runs.**
 - Click the helicopter while it flies to see what it is doing.
 
 ## An air ambulance
@@ -438,7 +439,7 @@ With **The Dead Man's Switch - Expedition**:
   may lock on and fire. A hit damages it, and people in its seats can be hurt. **It comes down at a crash site only if it can no
   longer fly**: controls shot away, every engine out or the airframe broken. Otherwise it flies on, damaged.
 - **Before sending one near a defence, a prompt names the danger** and asks you to confirm.
-- **Warning receivers** (the Harrier, the Hind and the Mongoose) tell you when a radar tracks the aircraft, locks on, or launches
+- **Warning receivers** (the Harrier, the Hind, the Mongoose, the Chinook and the Caracal) tell you when a radar tracks the aircraft, locks on, or launches
   at it. Shot out or without power, they are silent.
 - **Low flyers are seen later**: helicopters and the low cruise stay under the radars' horizon longer.
 - **A closed sky**: attacking a base whose alarm closes its airspace, your aircraft there cannot take off until the alert ends.
@@ -450,7 +451,8 @@ With **The Dead Man's Switch - Expedition**:
   Keep them in storage.
 - **Colonists doing hauling work load them into a parked aircraft's dispensers** by themselves, once ten or more are missing.
   **Never into its cargo**: cartridges in the cargo are not fired. The inspect text says how many are loaded.
-- **The dispensers hold 60 in a Harrier and 128 in a Hind.**
+- **The dispensers hold 60 in a Harrier and 128 in a Hind.** The Chinook (120) and Caracal (60) have them only once their own
+  **Self-Protection Suite** upgrade is fitted; their own flares, loaded with chemfuel, are a separate stock for fights on the map.
 - **Aircraft with dispensers fire two at every missile.** With a working warning receiver a shot is much less likely to hit;
   without one, they fire late and help less.
 - **The Harrier's Chaff and flares button**, on a map in the air (with D'thorga Patches), makes it harder to hit for ten seconds.

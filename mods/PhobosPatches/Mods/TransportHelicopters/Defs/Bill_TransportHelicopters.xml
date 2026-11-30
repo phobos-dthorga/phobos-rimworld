@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    What the Chinook and the Caracal are built from, by role (Patches 0.53.0; docs/development/transport-helicopters.md;
+    docs/development/parts-bills.md), as the UH-60's are. Each blueprint's cost is cut to its shell (Patches/Cost_TransportHelicopters.xml),
+    with Vanilla Vehicles Expanded's engine blocks and car parts gone from it; each role is filled at start-up by an installed mod's part
+    where it suits the helicopter's weight (Vanilla Vehicles Expanded's among them), and by ours otherwise. What each part costs is the
+    shared table's, held for the owner's review.
+  -->
+
+  <!--
+    The CH-47: two T55 turboshafts on the aft pylon; the forward and aft rotor transmissions and the combining transmission that joins
+    the engines (the engines' own small transmissions counted in it); two three-bladed rotors; four landing-gear legs; three hydraulic
+    systems (two for the flight controls, one utility); a generator on each rotor transmission. From memory of the CH-47 operator's
+    manual's layout, unverified. Authored: six control actuators (three under each swashplate), one fuel tank a side (the real aircraft
+    has several cells in each sponson), and the battery and wiring counts.
+  -->
+  <Phobos.VehicleSystems.PhobosVehicleBillDef>
+    <defName>PhobosBill_Chinook</defName>
+    <label>Chinook parts</label>
+    <target>Chinook_Helicopter_Blueprint</target>
+    <tags>
+      <li>Turbine</li>
+    </tags>
+    <parts>
+      <Engine1>1</Engine1>
+      <Engine2>1</Engine2>
+      <RotorDrive>3</RotorDrive>
+      <RotorBlades>2</RotorBlades>
+      <Actuator>6</Actuator>
+      <HydraulicPump>3</HydraulicPump>
+      <HydraulicLines>1</HydraulicLines>
+      <LandingGear>4</LandingGear>
+      <FuelTank>2</FuelTank>
+      <Alternator>2</Alternator>
+      <Battery>1</Battery>
+      <Wiring>1</Wiring>
+      <Avionics>1</Avionics>
+    </parts>
+  </Phobos.VehicleSystems.PhobosVehicleBillDef>
+
+  <!--
+    The EC725 Caracal: two Makila 2A1 turboshafts; the main gearbox and the tail drive; the main and tail rotors; three main servos and a
+    tail servo; two hydraulic systems; a nose wheel and two main wheels; a generator on each engine. Authored, from the type's usual layout:
+    the servo count, one fuel tank a side, and the battery and wiring counts.
+  -->
+  <Phobos.VehicleSystems.PhobosVehicleBillDef>
+    <defName>PhobosBill_Caracal</defName>
+    <label>Caracal parts</label>
+    <target>Caracal_Helicopter_Blueprint</target>
+    <tags>
+      <li>Turbine</li>
+    </tags>
+    <parts>
+      <Engine1>1</Engine1>
+      <Engine2>1</Engine2>
+      <RotorDrive>2</RotorDrive>
+      <RotorBlades>2</RotorBlades>
+      <Actuator>4</Actuator>
+      <HydraulicPump>2</HydraulicPump>
+      <HydraulicLines>1</HydraulicLines>
+      <LandingGear>3</LandingGear>
+      <FuelTank>2</FuelTank>
+      <Alternator>2</Alternator>
+      <Battery>1</Battery>
+      <Wiring>1</Wiring>
+      <Avionics>1</Avionics>
+    </parts>
+  </Phobos.VehicleSystems.PhobosVehicleBillDef>
+</Defs>

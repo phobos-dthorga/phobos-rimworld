@@ -148,6 +148,10 @@ that overturns an earlier one says so. Engine rows from the same records are in 
 | 26 Nov | Supply drops by comms request (15 goodwill, a day apart); the player picks food, medicine or materials | owner's card | As recommended | [drop], Allied supply drops |
 | 26 Nov | C-27J at the Osprey's scale; hold 2 x 5, 8,600 kg; all four fits; art by fal, cap after the plan | owner's card | As recommended | [c27], The owner's decisions |
 | 26 Nov | C-27J LAPES on by default, against the high-risk rule | owner's card | "Yes, on by default" | [c27], LAPES |
+| 1 Dec | The Chinook and Caracal in the fold; their own hoist, ropes, medevac, searchlight and flares left alone | owner | "Bring these two aircraft into the fold" | [th], Read this first |
+| 1 Dec | Our vehicle hook offered beside their own net hook (open in `config/decisions.json`) | agent choice | Their hook cannot lift a vehicle | [th], Read this first |
+| 1 Dec | Our dispensers only with their Self-Protection Suite, by a stat added to their node | agent choice | As the C-27J's; no free flares | [th], Our dispensers |
+| 1 Dec | Power per tonne kept at the Framework's 250 on both, real figures noted | agent choice | Hover margin reads as the fleet's | [th], Figures |
 
 [fo]: ../archive/vehicle-flight-over-the-map.md
 [av]: ../archive/vehicle-avionics.md
@@ -156,6 +160,7 @@ that overturns an earlier one says so. Engine rows from the same records are in 
 [c17]: ../archive/c17-globemaster.md
 [drop]: ../airdrop.md
 [c27]: ../vehicle-c27j.md
+[th]: ../transport-helicopters.md
 [cas]: ../archive/close-air-support-jets.md
 [pr]: ../archive/ea6b-prowler.md
 [pl]: ../archive/vehicle-power-and-lift-design.md

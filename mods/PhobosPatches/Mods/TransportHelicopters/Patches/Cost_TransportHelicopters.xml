@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    The Chinook's and the Caracal's blueprint costs cut to their shells (Patches 0.53.0); their parts bills (Defs/Bill_TransportHelicopters.xml)
+    add the engines, rotor drives, rotors, actuators, hydraulics, landing gear, tanks, electrics and avionics at start-up. D'thorga Patches
+    loads after Transport Helicopters, so this replaces whichever cost its author's own patch left: the one with Vanilla Vehicles Expanded's
+    engine blocks and car parts, or its raw-materials cost without that mod. Each shell keeps the airframe's steel, plasteel for its armoured
+    seats and composite blades' share, and the components no part carries (the door guns and the searchlight fitted as standard among them).
+    All authored. Steel stays first: Vehicle Framework reads a vehicle's first cost for its destruction sound.
+  -->
+
+  <!-- Chinook. Stock: 1,160 steel, 70 plasteel, 53 components, 2 engine blocks and 34 car parts (1,400, 150 and 70 without Vanilla Vehicles
+       Expanded). -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleBuildDef[defName="Chinook_Helicopter_Blueprint"]/costList</xpath>
+    <value>
+      <costList>
+        <Steel>1000</Steel>
+        <Plasteel>70</Plasteel>
+        <ComponentIndustrial>16</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+
+  <!-- Caracal. Stock: 700 steel, 40 plasteel, 32 components, 2 engine blocks and 23 car parts. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleBuildDef[defName="Caracal_Helicopter_Blueprint"]/costList</xpath>
+    <value>
+      <costList>
+        <Steel>600</Steel>
+        <Plasteel>40</Plasteel>
+        <ComponentIndustrial>12</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+</Patch>

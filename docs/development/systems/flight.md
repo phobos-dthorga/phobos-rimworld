@@ -3,7 +3,7 @@
 **Status (23 Nov 2026):** living; written from the code at D'thorga Framework 0.267.0, Vehicles 0.113.3 and Patches 0.40.0. Built:
 our own flight over a map (hover, circling, rolling take-off and landing, ropes and hoist, raiders by air), leaving and arriving
 in flight, cruising height, lift-off limits, the sling, refuelling on a journey, avionics, aim, dodging, countermeasures, jamming,
-the DMS air-defence tie-in and eleven aircraft in the fold. **Passed in game by the owner:** rows 49, 55, 140, 147, 187, 197, 199,
+the DMS air-defence tie-in and thirteen aircraft in the fold (the Chinook and Caracal added 1 Dec 2026, Vehicles 0.137.0). **Passed in game by the owner:** rows 49, 55, 140, 147, 187, 197, 199,
 254 and 282; row 57 in part. **Not yet tested in game:** everything else, including the hover, circling and the rolling take-off.
 
 This page says how aircraft fly and fight now. Why they are this way is in the [decision log](../decisions/flight.md) and the
@@ -18,8 +18,8 @@ drivetrains](engines-and-drivetrain.md); how the vehicle code is laid out is in 
 - **Our flight is opt-in per Def.** A `CompProperties_PhobosFlight` on the VehicleDef turns it on. It ships on the V-22 Osprey,
   and on Vanilla Vehicles Expanded's Mosquito, Cherokee and Louie behind "Stock helicopters fly over the map" (off). With that
   setting off, those three fly as Vehicle Framework made them.
-- **Every other aircraft flies on its own author's code.** The Harrier (its fixed-wing framework), the Hind and Mongoose
-  (rabiosus's VTOL framework), Close Air Support's jets, the Prowler, the C-17, the UH-60 and RimArrow's helicopters. We read
+- **Every other aircraft flies on its own author's code.** The Harrier (its fixed-wing framework), the Hind, Mongoose, Chinook
+  and Caracal (rabiosus's VTOL framework), Close Air Support's jets, the Prowler, the C-17, the UH-60 and RimArrow's helicopters. We read
   their flight phase and airborne state by member name, and scale their figures; we never fly, aim or fire for them.
 - **One figure runs our flight: the hover margin** (1 means just enough lift). At 1 or more it hovers. Down to
   `forwardFlightShare` (0.6) it can only fly forward. Down to `rollingShare` (the Osprey's 0.886) it can leave the ground rolling.
@@ -37,7 +37,7 @@ drivetrains](engines-and-drivetrain.md); how the vehicle code is laid out is in 
   read as not working whatever their health.
 - **Countermeasures are a magazine, never cargo.** Cartridges in the cargo are never fired; haulers top the magazine up.
 - **Two dodges, never both.** Ours (`mapEvasion`) is set only on the A-10 and Su-25, whose mod has none. The Harrier's and the
-  Prowler's own dodges are scaled by a postfix. The Hind's and Mongoose's are left alone.
+  Prowler's own dodges are scaled by a postfix. The Hind's, Mongoose's, Chinook's and Caracal's are left alone.
 - **Turning the engines off in the air lands the aircraft**; the separate **Cut engines** button drops it as a fall.
 - **A raiders' aircraft is never a prize.** Shot down it is a wreck with no hull; with its crew lost on the ground it is scuttled.
 - **Almost everything is derived.** Speed, margin, cruise legs, salvo windows, jam fields and tracks are worked out again after a
@@ -56,6 +56,7 @@ drivetrains](engines-and-drivetrain.md); how the vehicle code is laid out is in 
 | Frog, Toad, Goliath (Vanilla Vehicles Expanded) | Vehicle Framework | StockThrustLift | Lift by thruster; lopsided thrust on fuel |
 | Harrier | Its fixed-wing framework | FixedWingJet | Avionics, dodge scaling, salvo, parts bill |
 | Hind, Mongoose | rabiosus's VTOL framework | Helicopter | Avionics; a hook and hover lift on the Hind |
+| Chinook, Caracal (Transport Helicopters) | rabiosus's VTOL framework | Helicopter | Avionics, hooks and hover lift, bills |
 | A-10, Su-25 (Close Air Support) | Their framework | FixedWingJet | Avionics, our dodge, parts, bills, handling |
 | EA-6B Prowler | Its framework | FixedWingJet | ICAP fittings, jamming fields, dodge scaling |
 | C-17 Globemaster III | Vehicle Framework | StockAircraft | Four engines by wing; its hold counts as weight |
@@ -157,14 +158,14 @@ drivetrains](engines-and-drivetrain.md); how the vehicle code is laid out is in 
 ### The sling
 
 - **Any vehicle whose loadout has a `sling` block** gets the hook comp; it works with a fitted cargo hook and a sling set aboard.
-  Loadouts with a sling: the Osprey (4,536 kg), the Hind, the UH-60, the Cherokee, the Louie and RimArrow's helicopters. Ours
+  Loadouts with a sling: the Osprey (4,536 kg), the Hind, the UH-60, the Chinook (11,793 kg), the Caracal (4,750 kg), the Cherokee, the Louie and RimArrow's helicopters. Ours
   stands down on the Cherokee when Cherokee Sling is installed.
 - **Capacity** falls 1 % for each °C above 15 °C, at most 30 % ("Hot days lift less"; authored).
 - **A load** is refused if it is the aircraft itself, another aircraft, beyond 25 cells, roofed, moving, under a lord, hitched,
   or too heavy to hover with. **Overload and weather are warnings**: the lift goes ahead and strains the hook mount by the
   overload share, plus 0.25 in bad weather.
 - **Slung flight** is 0.7 of speed on the map and between tiles, and burns 1.3 × fuel a tile (authored).
-- **From a hover** (our flight, or the Hind) the aircraft flies to beside the load and hooks it, sets it down from the air, or
+- **From a hover** (our flight, or a VTOL-framework helicopter: the Hind, Chinook, Caracal) the aircraft flies to beside the load and hooks it, sets it down from the air, or
   releases it. A drop does nothing at 2 m or less and destroys the load at 40 m or more; a release from cruise is from 30 m, a
   crash drop from 15 m. Released over the world map, the load becomes a wreck site a caravan can recover. A hull can hang too.
 - **The water bucket**: 3,000 litres, 100 a cell, 50-cell reach (authored).
@@ -220,7 +221,7 @@ drivetrains](engines-and-drivetrain.md); how the vehicle code is laid out is in 
 - **The salvo** ("Chaff and flares"): 2 cartridges for +0.25 for 600 ticks, in the air, with dispensers working.
 - **Lopsided thrust** ("Lopsided thrust unsettles twin jets", on): asymmetry from each engine's output and arm; dodge × (1 − yaw ×
   asymmetry) and fuel × (1 + yaw × 0.5 × asymmetry), authored. On the C-17 and the thrust pods it moves fuel only.
-- **The magazine** holds the fit's cartridges (UH-60 60, C-17 120, A-10 240, Su-25 128, Prowler 60, Harrier 60, Hind 128) ×
+- **The magazine** holds the fit's cartridges (UH-60 60, C-17 120, A-10 240, Su-25 128, Prowler 60, Harrier 60, Hind 128, Chinook 120, Caracal 60) ×
   the fittings' factor. Cartridges are made ten at a time at the parts bench (10 steel, 20 chemfuel). Haulers top up once ten
   are missing. Another faction's aircraft is stocked once with 25 to 75 %. The loaded weight counts as mass.
 - **The ECM pod** (any aircraft, on its pylon): an unmanned turret's shot misses 30 % of the time, combined with any dodge.
@@ -253,6 +254,7 @@ drivetrains](engines-and-drivetrain.md); how the vehicle code is laid out is in 
 | EA-6B Prowler | Basic nav, radar, basic sight, warning, CM, oxygen | author's, scaled | Five parts; bill | ICAP II, III; "Realistic handling" off |
 | Harrier | Full nav, autopilot, full sight, warning, CM, oxygen | author's, scaled | Ten parts; bill | Harrier Plus |
 | Hind, Mongoose | Full nav, full sight, warning (+ CM, autopilot; night sight) | their own | none of ours | — |
+| Chinook, Caracal | Full nav, autopilot, warning; CM with their author's Self-Protection Suite | their own | 2 engines, 3 or 2 rotor drives …; bills | Generic refits |
 
 - **The jets start as their early versions**: the Harrier as a day-attack AV-8B, the A-10A, the first Su-25, the 1976 ICAP
   Prowler. A Harrier from an older save gets its night sight and radar once, free. Upgrades come as our fittings beside the
@@ -442,7 +444,9 @@ Every tie-in is in the [tie-in register](../tie-in-register.md).
   node of a flight path, the crash event, drawing, boarding and turret firing; its launch and ignition events; some private fields
   read by name.
 - **Vanilla Vehicles Expanded and Tier 3**: our flight on the Mosquito, Cherokee and Louie (a setting), stock profiles, hooks.
-- **rabiosus's VTOL framework** (Hind, Mongoose): flight state, airborne state and the Hind's hover pilot, by name.
+- **rabiosus's VTOL framework** (Hind, Mongoose, Chinook, Caracal): flight state, airborne state and the hover pilot, by name.
+- **Transport Helicopters** (potemkinvillager's Chinook and Caracal): loadouts, parts, bills, and our dispensers' stat added to
+  its own Self-Protection Suite node by an XML patch; its flare loading offered under Rearm and refuel.
 - **The Harrier's framework**: phase by `CompHarrier.landingPhase`, `FlightState` and taxiing; pad landings gated by the hover
   limit from D'thorga Patches; dodge scaled and the salvo registered.
 - **Close Air Support, the EA-6B Prowler, the C-17 and the UH-60** (z3nt3's): loadouts, parts, bills, realistic handling, the
@@ -467,13 +471,17 @@ Every tie-in is in the [tie-in register](../tie-in-register.md).
 
 - **Below Full drivetrain, no flight limit applies**, every engine out included (inferred from the code).
 - **Only the Osprey has a rolling share**, so no other aircraft rolls; `TooHeavy` always uses the rotor rule.
-- **The landing check judges only lift-checked aircraft**: never the Hind, Mongoose or Harrier.
+- **The landing check judges only lift-checked aircraft**: never the Hind, Mongoose, Chinook, Caracal or Harrier.
 - **A blocked rolling-landing strip** makes the aircraft circle; it never looks for another strip.
 - **VTOL Vehicle's airborne state is read under two names** (`IsAirborne` and `IsFlying`); not checked against the installed mod.
 - **A raiders' aircraft lifts off without the rolling check**; one that cannot hover comes down at the next judge.
 - **Night counts twice in aim**: night is also poor visibility, so without a night sight the factor is 0.49 (inferred).
 - **The Osprey's terrain radar does nothing** but draw 20 A; the pod and infrared jammer keep working while their loads are shed.
-- **The Hind carries 128 cartridges but has no map salvo**; they are spent only against DMS.
+- **The Hind carries 128 cartridges but has no map salvo**; they are spent only against DMS. So do the Chinook (120) and Caracal
+  (60), whose map flares are their author's own, loaded with chemfuel: two stocks of flares on one helicopter.
+- **Two searchlights on the Chinook and Caracal**: their author's own, and our searchlight fitting, still offered on its turret
+  part; and **two hooks**, theirs for cargo nets and ours for vehicles, which nothing stops being used at once (both open questions
+  in `config/decisions.json`).
 - **IRBM's radars never see our aircraft**, and DMS's blockades stay blind to them.
 - **The refuel stop** uses the tile nearest the drawn position, so it may be a tile off.
 - **Not built**: A13 (radar strike warning), A15 (cold cockpit), A17 (ejection), L4 (turbine oil feed); AD1, AD4 to AD6 and AD8
@@ -503,7 +511,7 @@ None of these is a test in game.
   map](../archive/vehicle-flight-over-the-map.md), [avionics](../archive/vehicle-avionics.md), [sling
   loads](../archive/vehicle-sling-design.md), [power and lift](../archive/vehicle-power-and-lift-design.md), [Close Air Support's
   jets](../archive/close-air-support-jets.md), [the EA-6B Prowler](../archive/ea6b-prowler.md), [the UH-60M Black
-  Hawk](../archive/uh60-blackhawk.md), [the C-17](../archive/c17-globemaster.md), and, with [upgrades and
+  Hawk](../archive/uh60-blackhawk.md), [the C-17](../archive/c17-globemaster.md), [the Chinook and Caracal](../transport-helicopters.md), and, with [upgrades and
   fittings](upgrades-and-fittings.md), [aircraft service-life upgrades](../archive/aircraft-service-life-upgrades.md).
 - **Records kept in place** (they cover flight and another system): [thin air, turbines and aircraft
   fuel](../vehicle-altitude-and-turbines.md), [refuelling from cargo](../vehicle-cargo-refuel.md), [air-defence

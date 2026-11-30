@@ -21,6 +21,22 @@ says the owner tested it.
   page for this mod. The README and the Workshop draft now name the owner's later passes and the C-17. Nothing in play changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.53.0] - 2026-12-01 - Draft
+
+The Chinook and the Caracal built from real parts
+
+### Added
+
+- **Their flares are loaded under Rearm and refuel** as well as hauling, as the Hind's rearming is.
+
+### Changed
+
+- **The Chinook and the Caracal are built from real parts by role** (the owner's request of 1 December 2026, with potemkinvillager's Transport Helicopters: Chinook & Caracal): two turbines each, their rotor drives and rotors, actuators, hydraulic pumps, landing gear, tanks, generators, a battery, wiring and avionics, on shells of 1,000 steel, 70 plasteel and 16 components (Chinook) and 600 steel, 40 plasteel and 12 components (Caracal). Before, they asked for engine blocks and car parts, or raw materials alone without Vanilla Vehicles Expanded. Not yet tested in game: rows 904 and 905 of the test pass.
+
+### Save compatibility
+
+- **A Chinook or Caracal already built keeps working**; only new builds pay the new cost. **Finish or cancel a Chinook or Caracal frame before installing**: a frame keeps what was delivered and then asks for the new list.
+
 ## [0.52.0] - 2026-11-30 - Draft
 
 Fallout lies where the wind takes it

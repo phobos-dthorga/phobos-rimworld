@@ -1,0 +1,101 @@
+# The Chinook and Caracal in the fold (1 Dec 2026)
+
+**Status (1 Dec 2026):** built, not yet tested in game: D'thorga Vehicles 0.137.0 (their systems and figures, our dispensers on their
+Self-Protection Suite), D'thorga Patches 0.53.0 (their build costs as parts bills; flare loading under Rearm and refuel). Test rows 904
+and 905. Three choices are open for the owner in `config/decisions.json`.
+
+## Read this first
+
+- **What it is:** Transport Helicopters: Chinook & Caracal by potemkinvillager (`potemkinvillager.transporthelicopters`, Workshop
+  3847663436, updated 29 Nov 2026), the author of the Harrier, Hind, Mongoose, Close Air Support and the Prowler. It replaces the
+  author's two earlier mods, `potemkinvillager.ch47chinook` and `potemkinvillager.caracalhelicopter`. The owner asked on 1 Dec 2026 to
+  bring both helicopters into the fold.
+- **Both fly on rabiosus's VTOL Vehicle**, as the Hind and Mongoose do. So they take our helicopter profile and are bound the Hind's way;
+  until now they fell to the VTOL framework's catch-all, an authored turboshaft with no figures of their own.
+- **Their author's features are left alone**: the cargo-net hook, rescue hoist, fast rope, medevac cabin, searchlight, flares, Block II
+  and armour kit. No rescue hoist, fast-rope bar or litter kit of ours is offered on them (their loadouts name no rope mount, hoist
+  mount or cabin).
+- **Agent's choices for the owner to revise** (`config/decisions.json`): our vehicle hook is offered beside their net hook; our
+  searchlight fitting stays on offer beside their searchlight (a Framework change would be needed to drop it); and whether the
+  Cherokee should share the Chinook's T55.
+
+## The judgement (agent's, 1 Dec 2026): well made, by an author whose aircraft we already carry, but busy
+
+- **For it:** it ships its own `Source/` folder (read directly, no decompile) and its own field checks; its Defs are carefully commented
+  with each change's reason; it keeps the old mods' save keys so their saves load; its parts cover every footprint cell, so Combat
+  Extended hits land; Combat Extended and Vanilla Vehicles Expanded are both optional and handled.
+- **Against it:** 38 Harmony patches (`query-patches.py mod "Transport Helicopters*"`), several prefixes able to skip the original, most
+  on its own framework's damage and flight (low-tech armour, no self-blast while airborne, flight readouts); one postfix shares
+  `CompUpgradeTree.NodeUnlocked` with our "needs any one of" links, both postfixes. 136 subscribers and one comment, no author reply
+  yet. Each helicopter has only five parts (fuselage, cockpit, two engines, fuel tanks), so our rotor drive is appended.
+
+## The four questions
+
+| Question | Answer |
+| --- | --- |
+| What it lets the player do | Fly a Chinook and a Caracal whose engines and rotor drive wear, fail and are repaired like the fleet's; lift a vehicle on our hook (11.8 t on the Chinook, 4.75 t on the Caracal) |
+| What it stops them doing | Building them from engine blocks and car parts; hovering heavier than the engines and gearbox allow |
+| How it changes play | An engine lost is a reason to lighten the load and go home on the other's one-engine-out rating; the Chinook becomes the fleet's heavy lifter |
+| What outside it notices | Another mod's air defence sees their real size and speed and, with the Self-Protection Suite, is fooled by our cartridges; armourers load their flares; a raider's helicopter runs the same systems |
+
+## Figures
+
+In the loadout file with their sources; the links are below. Read 1 Dec 2026 by a research agent; nothing here is tested in game.
+
+| Figure | Chinook (CH-47D) | Caracal (EC725) |
+| --- | --- | --- |
+| Engines | 2 × T55-L-712: 3,000 shp continuous **[S]**, 3,750 for 10 min and 4,500 in emergency with one out **[P]**; 780 / 890 / 930 °C **[P]**; 15,066 rpm **[P]** | 2 × Makila 2A1: 1,303 kW with both running (torque-capped), 1,608 / 1,668 / 1,776 kW with one out (unlimited / 2 min / 30 s) **[P]**; 754 and 814 °C **[P]**, 830 and 845 °C **[A]**; 22,962 rpm **[P]** |
+| Rotor drive limit | 1.25 of both engines' continuous: 7,500 shp **[S]** | 1.0: 2,600 kW **[S, weak]**, matching the engines' torque cap **[P]** |
+| Empty mass, fuel | 10,615 kg **[S]**; 3,124 kg (1,028 US gal **[P]** at 6.7 lb/gal **[A]**) | 5,330 kg **[S]**; 2,277 kg **[P]** |
+| Ceiling | 6,000 m (the F's 20,000 ft **[P]**; none found for the D) | 6,000 m (20,000 ft **[P]**) |
+| Hook (ours) | 11,793 kg, the centre hook's 26,000 lb **[P]** | 4,750 kg **[P]** |
+| Avionics | Full navigation (Doppler and GPS), autopilot (AFCS holds), APR-39 warning receiver **[P]** | Full navigation, four-axis autopilot **[P]**, radar warning receiver **[S]** |
+| Cartridges (with the suite) | 120: four ALE-47 of 30 **[P]**, our sum | 60 **[A]**: no count found |
+| Air track (DMS) | speed 8, size 2.5 **[A]** | speed 8, size 2.0 **[A]** |
+
+**[P]** primary, **[S]** secondary, **[A]** authored. Power per tonne stays the Framework's 250 on both, as on every helicopter of ours,
+so the hover margin reads as theirs; the real figures over maximum gross weight are 197 (Chinook) and 237 (Caracal). The T55's
+30-minute rating (810 °C) is left out: no source gave its power. Airbus's 1,567 kW take-off figure for the Makila is above the engine
+data sheet's torque cap and is not used. The research agent found no source for AN/AAR-60 or SAPHIR-M on the Caracal: the French fit
+is Thales Sherloc-SF, MWS-20 and MBDA ELIPS-NG; export H225Ms carry Saab IDAS.
+
+**Parts bills** (Patches): Chinook: 2 engines, 3 rotor drives (forward, aft and combining transmissions), 2 rotor sets, 6 actuators
+**[A]**, 3 hydraulic pumps, 4 landing gear, 2 fuel tanks **[A]**, 2 generators, battery, wiring, avionics. Caracal: 2 engines, 2 rotor
+drives, 2 rotor sets, 4 actuators **[A]**, 2 pumps, 3 landing gear, 2 tanks **[A]**, 2 generators, battery, wiring, avionics. Shells
+**[A]**: Chinook 1,000 steel, 70 plasteel, 16 components; Caracal 600 steel, 40 plasteel, 12 components.
+
+### Sources
+
+- US Army, TM 1-1520-240-10, CH-47D Operator's Manual (primary), mirrored at
+  [ch-47helicopters.tpub.com](https://ch-47helicopters.tpub.com/TM-1-1520-240-10/index.htm).
+- US Army Aviation Warfighting Center, "CH-47D Power Plants" handout, Oct 2005 (primary), at
+  [chinook-helicopter.com](http://www.chinook-helicopter.com/standards/Army_D_Model_AQC_Classes/Engine_712.pdf).
+- Honeywell, T55 turboshaft brochure (primary), at
+  [honeywellaerospace.com](https://www.honeywellaerospace.com/content/dam/aerobt/en/documents/landing-pages/brochures/Brochure_Honeywell_T55_Turboshaft_Engine.pdf).
+- Boeing, [H-47 Chinook](https://www.boeing.com/defense/military-rotorcraft/h-47-chinook) (primary, CH-47F Block II).
+- FAS, [CH-47 Chinook](https://man.fas.org/dod-101/sys/ac/h-47.htm) (secondary); aviastar.org (secondary, the transmission rating).
+- EASA, engine type certificate data sheet E.006, Makila 2A/2A1, issue 08 (primary), at
+  [easa.europa.eu](https://www.easa.europa.eu/de/downloads/7791/en).
+- Airbus, [H225M technical information](https://www.airbus.com/en/products-services/helicopters/military-helicopters/h225m/h225m-technical-information)
+  and its May 2022 brochure (primary).
+- airforce-technology.com, [EC725](https://www.airforce-technology.com/projects/ec-725/) (secondary); Wikipedia,
+  [Eurocopter EC725](https://en.wikipedia.org/wiki/Eurocopter_EC725) (secondary, the empty mass).
+
+## Our dispensers come with their Self-Protection Suite
+
+Each loadout carries countermeasures only by upgrade (`countermeasuresByUpgrade`, as on the C-27J), and an XML patch adds the
+`Phobos_Countermeasures` stat to the author's own suite node (`Chinook_SelfProtection`, `Caracal_FlareDispensers`). Nothing else in their
+trees changes: no node is added, moved or relinked. Their flares fight on the map; ours are spent only against The Dead Man's Switch's
+air defence on the world map, as the Hind's are. So a helicopter with the suite carries two stocks: their flares, loaded with chemfuel,
+and our cartridges.
+
+## Other factions' vehicles
+
+A raider's or an enemy base's Chinook or Caracal gets the same systems; its parts can be shot out on the ground, and a captured one
+keeps them. Our magazine is stocked once for another faction's aircraft only if its suite is fitted.
+
+## Risk
+
+Nothing new puts the player's things at risk. A Chinook or Caracal already built keeps working; its new rotor drive and hook mount are
+appended at full health. **Finish or cancel a frame before installing D'thorga Patches**: a frame keeps what was delivered and then asks
+for the new list. If the author renames a suite node, our patch does nothing and the helicopter simply has no magazine of ours.
