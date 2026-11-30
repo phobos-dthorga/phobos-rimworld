@@ -803,6 +803,8 @@ public class GameComponent_RadioAdvice : GameComponent
             RadioBeacons.Hourly();
             // Radio 0.117.0: DX expeditions announced, on the air and off again.
             RadioExpeditions.Hourly();
+            // Radio 0.119.0: contests announced, running and scored.
+            RadioContests.Hourly();
             // Radio 0.72.0: a letter when a solar flare begins (the radio's own flare).
             RadioFlare.Hourly();
             // Radio 0.73.0 (RN5): the standing order to ask a trader in, once a day at the rules' hour.

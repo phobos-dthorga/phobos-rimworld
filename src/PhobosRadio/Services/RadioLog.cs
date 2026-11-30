@@ -399,6 +399,11 @@ public static class RadioQsl
     private static readonly HashSet<int> postedBy = new();
     /// <summary>The awards whose framed certificate the bureau has posted (Radio 0.68.0); awards from before are posted with the next visitors.</summary>
     private static List<QslAward> certificatesPosted = new();
+    /// <summary>Contest certificates awaiting the bureau (Radio 0.119.0), each its words.</summary>
+    private static List<string> contestCertificates = new();
+
+    /// <summary>A contest's certificate, sent with the bureau's next delivery (Radio 0.119.0).</summary>
+    public static void PostCertificate(string label) => contestCertificates.Add(label);
 
     public static IReadOnlyList<QslCard> Cards => cards;
     public static IReadOnlyList<QslAward> Awards => awards;
@@ -409,11 +414,13 @@ public static class RadioQsl
         RareStations.Clear();
         RadioBeacons.Clear();
         RadioExpeditions.Clear();
+        RadioContests.Clear();
         QslCalls.Clear();
         StationLogbook.Clear();
         cards = new List<QslCard>();
         awards = new List<QslAward>();
         certificatesPosted = new List<QslAward>();
+        contestCertificates = new List<string>();
     }
 
     public static void ExposeData()
@@ -423,14 +430,18 @@ public static class RadioQsl
         RadioBeacons.ExposeData();
         // Radio 0.117.0: a DX expedition announced or on the air.
         RadioExpeditions.ExposeData();
+        // Radio 0.119.0: a contest announced or running, and the colony's entry.
+        RadioContests.ExposeData();
         Scribe_Collections.Look(ref cards, "PhobosRadioQslCards", LookMode.Deep);
         Scribe_Collections.Look(ref awards, "PhobosRadioQslAwards", LookMode.Value);
         Scribe_Collections.Look(ref certificatesPosted, "PhobosRadioQslCertificates", LookMode.Value);
+        Scribe_Collections.Look(ref contestCertificates, "PhobosRadioQslContestCertificates", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             cards ??= new List<QslCard>();
             awards ??= new List<QslAward>();
             certificatesPosted ??= new List<QslAward>();
+            contestCertificates ??= new List<string>();
         }
     }
 
@@ -516,7 +527,7 @@ public static class RadioQsl
     /// </summary>
     public static void Bureau()
     {
-        if ((!cards.Any(card => !card.Delivered) && awards.All(certificatesPosted.Contains)) || Find.Maps == null) return;
+        if ((!cards.Any(card => !card.Delivered) && awards.All(certificatesPosted.Contains) && contestCertificates.Count == 0) || Find.Maps == null) return;
         foreach (Map map in Find.Maps)
         {
             if (!map.IsPlayerHome) continue;
@@ -553,6 +564,17 @@ public static class RadioQsl
             certificatesPosted.Add(award);
             if (Seen.Wants("radio.qsl-certificate", carrier, award.ToString())) Seen.Note("radio.qsl-certificate", carrier, AwardLabel(award), award.ToString());
         }
+        // Radio 0.119.0: contest certificates, framed the same way.
+        foreach (string label in contestCertificates)
+        {
+            Thing certificate = ThingMaker.MakeThing(RadioQslDefOf.PhobosRadio_QslCertificate);
+            certificate.SetFaction(Faction.OfPlayer);
+            certificate.TryGetComp<CompQslCertificate>()?.SetAward(label);
+            Thing packed = MinifyUtility.MakeMinified(certificate);
+            if (GenPlace.TryPlaceThing(packed, carrier.Position, carrier.Map, ThingPlaceMode.Near)) posted.Add(packed);
+            if (Seen.Wants("radio.qsl-certificate", carrier, "Contest")) Seen.Note("radio.qsl-certificate", carrier, label, "Contest");
+        }
+        contestCertificates.Clear();
         if (posted.Count == 0) return;
         string text = "PhobosRadioQsl_BureauPost".Translate(posted.Count.Named("COUNT"), faction.Name.Named("FACTION")).Resolve();
         Messages.Message(text, new LookTargets(posted), MessageTypeDefOf.PositiveEvent, historical: false);

@@ -108,6 +108,10 @@ public class RadioSettings : ModSettings
     public bool satellitesAge = true;
     /// <summary>DX expeditions a year (Radio 0.118.0; the owner's card of 1 Dec 2026: rates as settings, the agent's defaults); 0 for none.</summary>
     public int expeditionsPerYear = 1;
+    /// <summary>Contest weekends a year (Radio 0.119.0; the owner's card of 1 Dec 2026), 0 for none.</summary>
+    public int contestsPerYear = 4;
+    /// <summary>A running contest crowds its HF bands, raising their noise (Radio 0.119.0; the owner's card: on, with a setting).</summary>
+    public bool contestCrowding = true;
 
     /// <summary>
     /// Whether a hostile settlement that hears a trader caravan asked for by radio may ambush it on its way (Radio 0.53.0; the owner's card of
@@ -229,6 +233,8 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref satelliteLapMinutes, "satelliteLapMinutes", 360);
         Scribe_Values.Look(ref satellitesAge, "satellitesAge", true);
         Scribe_Values.Look(ref expeditionsPerYear, "expeditionsPerYear", 1);
+        Scribe_Values.Look(ref contestsPerYear, "contestsPerYear", 4);
+        Scribe_Values.Look(ref contestCrowding, "contestCrowding", true);
         Scribe_Values.Look(ref listenersAmbushTraders, "listenersAmbushTraders", true);
         Scribe_Values.Look(ref jammingReachesRadios, "jammingReachesRadios", true);
         Scribe_Values.Look(ref machineNoiseDepth, "machineNoiseDepth", Physics.NoiseGuessDepth.Everything);
@@ -509,6 +515,11 @@ public class RadioMod : SettingsBookMod
         list.Section("PhobosRadio_SectionOnTheAir".Translate());
         list.Radio("PhobosRadio_SettingExpeditions".Translate(), ref s.expeditionsPerYear, Defaults.expeditionsPerYear,
             Services.RadioExpeditions.PerYearPresets, n => ("PhobosRadio_SettingExpeditions" + n).Translate(), tip: "PhobosRadio_SettingExpeditionsDesc".Translate());
+        // Radio 0.119.0: contests, by preset, and their crowding.
+        list.Radio("PhobosRadio_SettingContests".Translate(), ref s.contestsPerYear, Defaults.contestsPerYear,
+            Services.RadioContests.PerYearPresets, n => ("PhobosRadio_SettingContests" + n).Translate(), tip: "PhobosRadio_SettingContestsDesc".Translate());
+        list.Check("PhobosRadio_SettingContestCrowding".Translate(), ref s.contestCrowding, Defaults.contestCrowding,
+            "PhobosRadio_SettingContestCrowdingDesc".Translate());
     }
 
     static void DrawWorldMap(SettingsList list)

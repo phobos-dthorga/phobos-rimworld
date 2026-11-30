@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Radio contests (Radio 0.119.0; docs/development/radio-contests-and-expeditions.md, the owner's cards of 1 Dec 2026). Names and words
+    are agent-authored, held for the owner's review; a modder or writer adds a contest here. Real basis, for the feel only: contests leave
+    out the WARC bands, and night sprints run on the low bands. The field and middle score are authored [A].
+  -->
+  <Phobos.Radio.ContestDef>
+    <defName>PhobosRadio_ContestRimDx</defName>
+    <label>Rim DX Contest</label>
+    <description>Two days of every station on the planet calling every other: work as many as you can, from as many named places as you can.</description>
+    <bands>
+      <li>PhobosRadio_HF160</li>
+      <li>PhobosRadio_HF80</li>
+      <li>PhobosRadio_HF40</li>
+      <li>PhobosRadio_HF20</li>
+      <li>PhobosRadio_HF15</li>
+      <li>PhobosRadio_HF10</li>
+    </bands>
+    <durationDays>2</durationDays>
+    <field>200</field>
+    <middleScore>60</middleScore>
+    <crowdingDb>3</crowdingDb>
+  </Phobos.Radio.ContestDef>
+
+  <Phobos.Radio.ContestDef>
+    <defName>PhobosRadio_ContestLongNight</defName>
+    <label>Long Night Sprint</label>
+    <description>One day and night on the low bands, when the sky carries them furthest after dark.</description>
+    <bands>
+      <li>PhobosRadio_HF160</li>
+      <li>PhobosRadio_HF80</li>
+      <li>PhobosRadio_HF40</li>
+    </bands>
+    <durationDays>1</durationDays>
+    <field>120</field>
+    <middleScore>30</middleScore>
+    <crowdingDb>3</crowdingDb>
+  </Phobos.Radio.ContestDef>
+
+  <JobDef>
+    <defName>PhobosRadio_WorkContest</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosWorkContest</driverClass>
+    <reportString>working a radio contest.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <!-- Worked the contest: a memory, +3 for two days (authored). -->
+  <ThoughtDef>
+    <defName>PhobosRadio_WorkedContest</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>worked the radio contest</label>
+        <description>Call after call after call, every one a new voice from somewhere. Exhausting, and wonderful.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

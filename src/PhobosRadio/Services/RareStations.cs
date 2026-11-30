@@ -75,6 +75,8 @@ public static class RareStations
         if (HfHome() is not { } home) return;
         if (OnAir == null && Rand.MTBEventOccurs(MeanDays, GenDate.TicksPerDay, GenDate.TicksPerHour)) Start(home);
         Listen(home);
+        // Radio 0.119.0: a contest fills the bands, so more is heard.
+        if (RadioContests.Running) Listen(home);
     }
 
     static void Start(Map home)

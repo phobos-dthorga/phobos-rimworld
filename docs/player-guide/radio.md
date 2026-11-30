@@ -766,6 +766,11 @@ log, newest first: advice calls, other factions' help, friends made and lost, ra
   station with a colonist: Call the expedition**. They sit up to four hours calling through the crowd: a signal with room to spare
   and a good talker (Social) get through soonest; the beacons and the HF bands tab say when a band is good that way. Worked, it
   earns a card through the bureau, the award **Worked a DX expedition**, and a happy operator.
+- **Radio contests**: a few times a year (the radio's settings: **Contest weekends a year**) a letter announces a contest: a day or
+  two of every station calling every other on its bands. **Right-click an HF station with a colonist: Work the contest**. They sit up
+  to four hours making contacts; each is a point, and each new named place worked multiplies the score. At the end a letter gives
+  the colony's placing, and a framed certificate comes with the bureau. Or leave it be: the bands are just busy (a little more
+  noise on them, the setting **Contests crowd the HF bands**), and more far stations are heard.
 - **Listener cards**: a settlement your station hears but cannot reach sends a listener's card, heard only.
 - **More awards**: every kind of land a station stands on, 10 and 25 grid squares, a contact 10,000 km away or more (HF reaches
   that far), and every landmass with a station on it.

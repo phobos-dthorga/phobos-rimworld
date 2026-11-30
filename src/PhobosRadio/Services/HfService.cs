@@ -85,8 +85,12 @@ public static class HfService
     }
 
     /// <summary>A receiver's floor with the atmosphere's noise added (power sum), or the floor as it was without it.</summary>
-    public static double FloorWithAtmosphereDbm(double floorDbm, BandDef band, PlanetTile tile, double bandwidthHz) =>
-        NoiseDbm(band, tile, bandwidthHz) is { } noise ? 10 * Math.Log10(Math.Pow(10, floorDbm / 10) + Math.Pow(10, noise / 10)) : floorDbm;
+    public static double FloorWithAtmosphereDbm(double floorDbm, BandDef band, PlanetTile tile, double bandwidthHz)
+    {
+        double floor = NoiseDbm(band, tile, bandwidthHz) is { } noise ? 10 * Math.Log10(Math.Pow(10, floorDbm / 10) + Math.Pow(10, noise / 10)) : floorDbm;
+        // Radio 0.119.0: a running contest's crowd on its bands, while the setting allows (a simplification: the whole floor raised).
+        return floor + RadioContests.CrowdingDb(band);
+    }
 
     /// <summary>
     /// The skywave between two tiles now, in dB, or null when the band is shut on that path (Radio 0.64.0; slice 2): VOACAP's loss at the

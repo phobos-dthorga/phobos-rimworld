@@ -30,6 +30,24 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.119.0] - 2026-12-01 - Draft
+
+Radio contests
+
+### Added
+
+- **Radio contests** (the owner's cards of 1 Dec 2026): a few times a year a letter announces a contest, a day or two of every
+  station calling every other on its bands. Right-click an HF station with a colonist to **Work the contest**: up to four hours of
+  contacts, each a point, each new named place multiplying the score. At the end a letter gives the placing, and a framed
+  certificate comes through the bureau. Or leave it be: busier bands, and more listener cards. Two contests to begin with,
+  agent-authored for the owner's review. Not yet tested in game.
+- **Two new settings**: Contest weekends a year (none, 2, 4 by default, or 8) and Contests crowd the HF bands (on by default: about
+  3 dB more noise on a running contest's bands).
+
+### Save compatibility
+
+- Safe to add to a save; a contest announced or running, and the colony's entry, are kept in the save.
+
 ## [0.118.0] - 2026-12-01 - Draft
 
 DX expeditions
