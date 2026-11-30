@@ -37,6 +37,11 @@ public interface IRemoteControlSource
     /// <see cref="Fitted"/>.
     /// </summary>
     bool Carried(VehiclePawn vehicle) => Fitted(vehicle);
+    /// <summary>
+    /// Why the kit it carries does not work now, as a whole sentence in-world (its power, its part), or null where it cannot say (Framework
+    /// 0.396.0): the disabled button and the inspect text show it, so a kit that stops never goes quiet.
+    /// </summary>
+    string? WhyNotWorking(VehiclePawn vehicle) => null;
     /// <summary>The vehicle's link now. Read from what the source already worked out; nothing is worked out here.</summary>
     RemoteLink LinkOf(VehiclePawn vehicle);
     /// <summary>The player asked for the vehicle to be driven, or let it go: the source works its link out again at once.</summary>
@@ -86,6 +91,16 @@ public static class RemoteControl
         foreach (var source in sources) if (source.Key == key && source.Fitted(vehicle)) return source;
         return null;
     }
+
+    /// <summary>
+    /// The station-driven source whose kit is on this vehicle, working or not (Framework 0.396.0), so its button can stay and say why it
+    /// cannot be pressed rather than vanish.
+    /// </summary>
+    public static IRemoteControlSource? CarriedStationSource(VehiclePawn vehicle) => CarriedSource(vehicle, null);
+
+    /// <summary>Why this source's kit on the vehicle does not work, as a whole sentence; never null (Framework 0.396.0).</summary>
+    public static string WhyKitDown(IRemoteControlSource source, VehiclePawn vehicle) =>
+        source.WhyNotWorking(vehicle) ?? "PhobosRemote_KitDownUnknown".Translate().Resolve();
 
     /// <summary>The station-driven source whose kit this vehicle carries (the radio's), or null (Framework 0.281.0).</summary>
     public static IRemoteControlSource? StationSource(VehiclePawn vehicle)
@@ -368,8 +383,10 @@ public sealed class CompPhobosRemoteControl : VehicleComp
     {
         foreach (var gizmo in base.CompGetGizmosExtra()) yield return gizmo;
         var vehicle = Vehicle;
-        // A vehicle whose kit has failed keeps its buttons (Framework 0.284.0), so the player can still let it go.
-        if (vehicle.Faction != Faction.OfPlayer || RemoteControl.SourceFor(vehicle) == null && Current == null) yield break;
+        // A vehicle whose kit has failed keeps its buttons (Framework 0.284.0), so the player can still let it go; and since 0.396.0 one
+        // whose kit was not working before it was ever asked keeps its button too, greyed out with the reason, rather than showing none.
+        var idle = RemoteControl.CarriedStationSource(vehicle);
+        if (vehicle.Faction != Faction.OfPlayer || RemoteControl.SourceFor(vehicle) == null && Current == null && idle == null) yield break;
         // The station's button (Framework 0.281.0: only for a station source; a route has buttons of its own).
         if ((RemoteControl.StationSource(vehicle) ?? (wanted && Current is { StationToggle: true } held ? held : null)) is { Enabled: true } station)
         {
@@ -381,6 +398,22 @@ public sealed class CompPhobosRemoteControl : VehicleComp
                 isActive = () => wanted && Current is { StationToggle: true },
                 toggleAction = () => SetWanted(!(wanted && Current is { StationToggle: true })),
             };
+        }
+        else if (idle is { Enabled: true })
+        {
+            var off = new Command_Toggle
+            {
+                defaultLabel = "PhobosRemote_GizmoDrive".Translate(),
+                defaultDesc = "PhobosRemote_GizmoDriveDesc".Translate(),
+                icon = idle.Icon ?? SystemIcons.Switch,
+                isActive = () => false,
+                toggleAction = () => { },
+            };
+            var reason = RemoteControl.WhyKitDown(idle, vehicle);
+            off.Disable("PhobosRemote_GizmoDriveKitDown".Translate(reason.Named("REASON")).Resolve());
+            // Seen in play (row 903): the button stayed, greyed out with the kit's reason.
+            if (Seen.Wants("vehicles.remote-why", vehicle, "kit")) Seen.Note("vehicles.remote-why", vehicle, reason, "kit");
+            yield return off;
         }
         yield return new Command_Action
         {
@@ -403,11 +436,51 @@ public sealed class CompPhobosRemoteControl : VehicleComp
         _ => "PhobosRemote_GizmoLostHold".Translate(),
     };
 
+    /// <summary>
+    /// Refuses a draft that Vehicle Framework would refuse anyway with its own few words ("not enough to operate"), when the player has asked
+    /// a station to drive this vehicle and none does yet (Framework 0.396.0): it says which link is missing instead. Read before Vehicle
+    /// Framework's own check, from fields kept at the last look; a vehicle with someone at its wheel is never refused here.
+    /// </summary>
+    public override AcceptanceReport CanDraft()
+    {
+        if (!WantedByStation || Vehicle.HasEnoughOperators) return true;
+        var why = KitDown && Current is { } source ? RemoteControl.WhyKitDown(source, Vehicle)
+            : lostWhy ?? "PhobosRemote_WhyUnknown".Translate().Resolve();
+        // Seen in play (row 903): a draft refused with the missing link named.
+        if (Seen.Wants("vehicles.remote-why", Vehicle, "draft")) Seen.Note("vehicles.remote-why", Vehicle, why, "draft");
+        return new AcceptanceReport("PhobosRemote_DraftNotLinked".Translate(Vehicle.LabelShort.Named("VEHICLE"), why.Named("REASON")).Resolve());
+    }
+
     public override string CompInspectStringExtra()
     {
+        if (!wanted)
+        {
+            // Framework 0.396.0: a kit on the vehicle that does not work says why, though nobody has asked for it yet.
+            if (Vehicle.Faction == Faction.OfPlayer && RemoteControl.StationSource(Vehicle) == null
+                && RemoteControl.CarriedStationSource(Vehicle) is { Enabled: true } idle)
+            {
+                return "PhobosRemote_InspectKitIdle".Translate(RemoteControl.WhyKitDown(idle, Vehicle).Named("REASON")).Resolve();
+            }
+            return string.Empty;
+        }
         // A route says its own (CompPhobosRoute, Framework 0.281.0).
-        if (!wanted || Current is not { Enabled: true, StationToggle: true }) return string.Empty;
-        if (KitDown) return "PhobosRemote_InspectKitDown".Translate();
+        if (Current is not { Enabled: true, StationToggle: true } current) return string.Empty;
+        if (KitDown) return "PhobosRemote_InspectKitDown".Translate() + "\n" + RemoteControl.WhyKitDown(current, Vehicle);
+        var line = StateLine();
+        // Framework 0.396.0: while no station drives it, the missing link in its source's words (no station hears it, nobody at the
+        // console, channels full, jammed), the reason the lost-link letter gives.
+        if (lostWhy != null && state is RemoteState.Unlinked or RemoteState.Waiting or RemoteState.Holding or RemoteState.ComingBack
+            or RemoteState.CarryingOn)
+        {
+            line += "\n" + lostWhy;
+            // Seen in play (row 903): the inspect text named the missing link.
+            if (Seen.Wants("vehicles.remote-why", Vehicle, "link")) Seen.Note("vehicles.remote-why", Vehicle, lostWhy, "link");
+        }
+        return line;
+    }
+
+    string StateLine()
+    {
         return state switch
         {
             RemoteState.Unlinked => "PhobosRemote_InspectUnlinked".Translate(),

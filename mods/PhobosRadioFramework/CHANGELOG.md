@@ -25,6 +25,14 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.116.0] - 2026-12-01 - Draft
+
+The remote control kit says why it is not working
+
+### Changed
+
+- **The remote control kit says why it is not working**: a flat battery, a shed load or a part shot away, in the words D'thorga Framework 0.396.0 shows on the greyed-out Drive from a station button and the truck's inspect text. Needs D'thorga Framework 0.396.0. Not yet tested in game: row 903.
+
 ## [0.115.0] - 2026-11-30 - Draft
 
 Every machine is radio noise

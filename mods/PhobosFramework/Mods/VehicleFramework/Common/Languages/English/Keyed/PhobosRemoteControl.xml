@@ -43,6 +43,12 @@
   <PhobosRemote_InspectCrew>Someone is at the wheel, so no station drives it.</PhobosRemote_InspectCrew>
   <!-- Framework 0.284.0: a kit still fitted but not working. -->
   <PhobosRemote_InspectKitDown>Its control kit has no power or is damaged: holding here until it works again.</PhobosRemote_InspectKitDown>
+  <!-- Framework 0.396.0: every link in the chain says why it is missing. {REASON} is a whole sentence: the kit's power or part, or the
+       radio's own reason (no station hears it, nobody at the console, channels full, jammed). -->
+  <PhobosRemote_InspectKitIdle>Remote control kit not working. {REASON}</PhobosRemote_InspectKitIdle>
+  <PhobosRemote_GizmoDriveKitDown>The remote control kit is not working, so no station can drive this vehicle. {REASON}</PhobosRemote_GizmoDriveKitDown>
+  <PhobosRemote_KitDownUnknown>Its power or its part has failed.</PhobosRemote_KitDownUnknown>
+  <PhobosRemote_DraftNotLinked>No station drives {VEHICLE} yet, and nobody is at its wheel. {REASON}</PhobosRemote_DraftNotLinked>
 
   <!-- Letters. -->
   <PhobosRemote_LostLabel>Link lost: {VEHICLE}</PhobosRemote_LostLabel>

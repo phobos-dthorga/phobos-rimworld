@@ -299,6 +299,10 @@ public sealed class RadioRemoteControl : IRemoteControlSource, IRemoteCoverSourc
 
     public bool Carried(VehiclePawn vehicle) => vehicle.GetComp<CompRadio>() != null && VehicleRadios.Carried(vehicle);
 
+    /// <summary>Why the kit is on but not working (Radio 0.116.0): its part shot away, or what its feed lacks, in the Framework's words.</summary>
+    public string? WhyNotWorking(VehiclePawn vehicle) =>
+        Feeds.WhyNot(vehicle, VehicleRadios.KitGrant, "PhobosRadio_RemoteKitWhat".Translate().Resolve());
+
     public RemoteCover? CoverOf(Map map) => RemoteCoverMap.CoverOf(map);
 
     public RemoteLink LinkOf(VehiclePawn vehicle)

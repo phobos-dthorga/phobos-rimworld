@@ -44,6 +44,21 @@ public static class Feeds
         };
     }
 
+    /// <summary>
+    /// Why a fitting granting this ability that the vehicle carries does not work now, in words for the player, or null when it works or
+    /// none is carried (Framework 0.396.0): its part shot away, or what its feed is short of (<see cref="Refusal"/>).
+    /// </summary>
+    public static string? WhyNot(CompPhobosVehicleSystems? comp, string ability, string what)
+    {
+        if (comp == null || !comp.Fittings.Carries(ability)) return null;
+        if (!comp.Fittings.Grants(ability)) return "PhobosFeeds_PartDown".Translate(what.Named("WHAT"), comp.Vehicle.LabelShort.Named("VEHICLE")).Resolve();
+        return Refusal(comp, ForAbility(comp, ability), what);
+    }
+
+    /// <summary>As <see cref="WhyNot(CompPhobosVehicleSystems?, string, string)"/>, for a vehicle.</summary>
+    public static string? WhyNot(VehiclePawn vehicle, string ability, string what) =>
+        WhyNot(vehicle.GetComp<CompPhobosVehicleSystems>(), ability, what);
+
     /// <summary>The feed of the fitting that grants this ability, if one is fitted.</summary>
     public static FeedSpec? ForAbility(CompPhobosVehicleSystems? comp, string ability) => comp?.Fittings.FeedFor(ability);
 

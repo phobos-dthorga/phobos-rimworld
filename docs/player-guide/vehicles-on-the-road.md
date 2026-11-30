@@ -70,6 +70,9 @@ and life on the road](camping.md). [Back to the guide](README.md).
   the vehicle loses its link.
 - **Press "Drive from a station"**, wait for a station to reach it, then **draft it and give it orders as usual**. It holds a
   control channel at that station while the button is on; **turn it off to park it** and free the channel.
+- **If it will not go, read its inspect text**: it names what is missing (no station hears it, nobody at the console, the channels
+  are full, jamming), and drafting it says the same. With the kit's battery flat, its load shed or its part shot away, the button
+  stays greyed out and says which.
 - **Choose what it does if the link is lost**: **hold** where it is (the default), **come back** toward its station, or **carry
   on** with its last drive. It waits ten seconds first, in case the link returns. A letter tells you, and another when a station has
   it again.

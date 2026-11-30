@@ -25,6 +25,22 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.396.0] - 2026-12-01 - Draft
+
+Remote driving says what is missing
+
+### Fixed
+
+- **A remote control kit with no power keeps its Drive from a station button**: before, the button vanished without a word while the kit's battery was flat, its load shed or its part shot away. Now it stays greyed out and says why, and the truck's inspect text says so too. Not yet tested in game: row 903.
+
+### Changed
+
+- **A truck waiting for a station says which link is missing**: its inspect text adds why no station drives it (none can hear it, nobody at the console, the operator's hands are full, the channels are full, or jamming), the reason the lost-link letter gives, and drafting it is refused with that reason instead of the vague "not enough to operate". Not yet tested in game: row 903.
+
+### For modders
+
+- **IRemoteControlSource.WhyNotWorking** lets a source say why the kit it carries does not work (null by default), and **Feeds.WhyNot** gives any powered fitting's reason, its part shot away included.
+
 ## [0.395.0] - 2026-11-30 - Draft
 
 An upgrade that became a fitting is carried over

@@ -228,6 +228,8 @@
   <PhobosFeeds_EngineOff>{VEHICLE}'s engine must be running for {WHAT} to work.</PhobosFeeds_EngineOff>
   <PhobosFeeds_NoPower>{VEHICLE} has no power for {WHAT}: the battery is flat, or the load has been shed. Run the engine to charge it.</PhobosFeeds_NoPower>
   <PhobosFeeds_Short>{VEHICLE} has too little {SUPPLY} for {WHAT}.</PhobosFeeds_Short>
+  <!-- Framework 0.396.0: a fitting carried on a part that has been shot away or broken. -->
+  <PhobosFeeds_PartDown>On {VEHICLE}, {WHAT} is damaged beyond use: repair the part it is fitted to.</PhobosFeeds_PartDown>
   <!-- Crews in danger (Framework 0.115.0, C2). -->
   <PhobosVehicleSystems_AlertCrewInDanger>Crew in danger</PhobosVehicleSystems_AlertCrewInDanger>
   <PhobosVehicleSystems_AlertCrewInDangerDesc>People are still aboard these vehicles:\n\n{VEHICLES}\n\nGet them out, or put the fire out and repair what stopped the vehicle.</PhobosVehicleSystems_AlertCrewInDangerDesc>
