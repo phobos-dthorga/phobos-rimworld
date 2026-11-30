@@ -167,4 +167,10 @@
       <li>Sight</li>
     </requiredCapacities>
   </WorkGiverDef>
+
+  <!-- RE9: a trader caravan overheard setting out, asked to call here instead. -->
+  <LetterDef ParentName="CustomChoiceLetterBase">
+    <defName>PhobosRadio_DivertTrader</defName>
+    <letterClass>Phobos.Radio.Services.ChoiceLetter_PhobosDivertTrader</letterClass>
+  </LetterDef>
 </Defs>

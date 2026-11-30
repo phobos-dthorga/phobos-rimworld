@@ -358,6 +358,12 @@ station's Log says so, and a neighbour tries once more about three hours later. 
   ticked for everyone** who can do it, once, at the lowest priority (the setting **Everyone keeps radio and radar watch**, on), so
   whoever has nothing better to do keeps the desk. Untick anyone in the Work tab and it stays unticked. **At night a night owl** with the
   work takes the watch over others.
+- **Listening to the region** (from 0.131.0; rides on **Neighbours ask for help**): about every 6 days, whoever is listening overhears
+  other people's business. A friendly settlement in reach calling its friends for help becomes a request like a runner's (bring someone
+  good enough as a caravan within 10 days, for goodwill); a trader caravan setting out from a settlement in reach can be asked to **come
+  here instead, for nothing**.
+- **Found radios** (from 0.131.0): about one map in four with ruins on it holds an old, battered hand-held by a wall (forbidden at first).
+  Whoever of yours first takes it up reads its last log: a quest to an item stash, as the game's own.
 - **Tinkering** (from 0.130.0): a colonist with a callsign of their own who can craft sometimes spends their recreation tuning a
   station up: **+1 dB at every antenna for three days**, shown in the station's pane. Radio tinkering is a recreation of its own.
 - **Keeping the logbook** (from 0.130.0): while the QSL bureau holds cards or certificates, a colonist with **Radio watch** spends half an

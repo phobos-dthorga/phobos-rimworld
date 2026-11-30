@@ -702,6 +702,14 @@ public class RadioRulesDef : Def
     public int logbookKeepTicks = 60000;
     public int logbookMailAfterTicks = 180000;
 
+    // The region and found radios (Radio 0.131.0; RE9, RE14). Authored, for the owner to revise.
+    /// <summary>Days on average between two things overheard on the air, while someone listens.</summary>
+    public float regionListenMtbDays = 6f;
+    /// <summary>The chance a map with ruins holds an old radio, the walls of no faction it needs, and how battered the radio is.</summary>
+    public float foundRadioChance = 0.25f;
+    public int foundRuinsWalls = 8;
+    public FloatRange foundRadioHitPoints = new(0.3f, 0.6f);
+
     /// <summary>
     /// Heat pushed into the room per watt of waste per second. The vanilla heater turns 175 W into
     /// 21 heat per second, so 0.12 (read from Core's Buildings_Temperature.xml, 19 Oct 2026).

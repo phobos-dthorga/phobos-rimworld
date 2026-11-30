@@ -119,6 +119,22 @@ public static class RadioDebugActions
         if (why != null) Messages.Message(why, MessageTypeDefOf.RejectInput, historical: false);
     }
 
+    /// <summary>Radio 0.131.0 (RE9): overhear the region now.</summary>
+    [DebugAction(Category, "Overhear the region now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void OverhearNow()
+    {
+        string? why = RadioRegion.TryOverhear(forced: true);
+        if (why != null) Messages.Message(why, MessageTypeDefOf.RejectInput, historical: false);
+    }
+
+    /// <summary>Radio 0.131.0 (RE14): an old radio in this map's ruins now, whatever the chance.</summary>
+    [DebugAction(Category, "Place an old radio in the ruins", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void PlaceOldRadio()
+    {
+        Thing? radio = RadioFoundRadios.Place(Find.CurrentMap, RadioRulesDef.Current);
+        Messages.Message(radio == null ? "no ruins with enough walls of no faction" : "placed: " + radio.Position, MessageTypeDefOf.NeutralEvent, historical: false);
+    }
+
     /// <summary>Radio 0.122.0 (RN26): the trade net on this map, now.</summary>
     [DebugAction(Category, "Trade net now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void TradeNetNow()

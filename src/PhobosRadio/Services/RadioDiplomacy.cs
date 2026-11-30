@@ -214,7 +214,7 @@ public static class RadioDiplomacy
     /// Whether a hostile listener waylays the caravan (the owner's card: ambush the trader): each hostile settlement that hears the colony's
     /// stations adds the rules' chance; ambushed, it is lost or arrives hurt, half and half (authored). 0 none, 1 hurt, 2 lost.
     /// </summary>
-    static (int, Faction?) Ambush(Map map)
+    internal static (int, Faction?) Ambush(Map map)
     {
         if (!RadioMod.Settings.listenersAmbushTraders) return (0, null);
         List<Faction> listeners = Listeners(map);

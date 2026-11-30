@@ -48,4 +48,17 @@
 
   <!-- RN48, RN49: no way to walk over. -->
   <PhobosRadioWoM_NoPath>Cannot reach {NAME}</PhobosRadioWoM_NoPath>
+
+  <!-- Listening to the region and found radios (Radio 0.131.0, RE9, RE14). Agent-authored, for the owner's review. -->
+  <PhobosRadioRegion_Log>{LISTENER} overheard {FACTION} on the air.</PhobosRadioRegion_Log>
+  <PhobosRadioRegion_HelpLabel>{FACTION} calling for help</PhobosRadioRegion_HelpLabel>
+  <PhobosRadioRegion_HelpText>{LISTENER}, listening on the radio, overheard {SETTLEMENT} of {FACTION} calling its friends: their {ROLE} is gone, and they need someone with {SKILL} {LEVEL} or better.\n\nWe could answer. Say yes, and you have {DAYS} days to bring such a colonist to {SETTLEMENT} as a caravan. {FACTION} will be grateful: {GOODWILL} goodwill when they arrive.</PhobosRadioRegion_HelpText>
+  <PhobosRadioRegion_TraderLabel>{FACTION} trader on the move</PhobosRadioRegion_TraderLabel>
+  <PhobosRadioRegion_TraderText>{LISTENER}, listening on the radio, overheard a {KIND} of {FACTION} setting out from {SETTLEMENT} for somewhere else.\n\nWe could call them and ask them to come here instead. It costs nothing to ask; they come after the trip from {SETTLEMENT}.</PhobosRadioRegion_TraderText>
+  <PhobosRadioRegion_TraderYes>Ask them to come here</PhobosRadioRegion_TraderYes>
+  <PhobosRadioRegion_TraderNo>Let them go</PhobosRadioRegion_TraderNo>
+  <PhobosRadioRegion_TraderGone>They no longer deal with us, or the colony is gone.</PhobosRadioRegion_TraderGone>
+  <PhobosRadioRegion_Diverted>The {FACTION} caravan from {SETTLEMENT} turned for us: expect them in about {TIME}.</PhobosRadioRegion_Diverted>
+  <PhobosRadioFound_Log>{FINDER} took up an old hand-held found in the ruins, and read its last log: a place, and a list of what was hidden there.</PhobosRadioFound_Log>
+  <PhobosRadioFound_Discovery>{FINDER} read the last log of an old hand-held found in the ruins</PhobosRadioFound_Discovery>
 </LanguageData>

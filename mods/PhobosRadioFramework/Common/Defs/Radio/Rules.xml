@@ -252,6 +252,12 @@
     <tuneDays>3</tuneDays>
     <logbookKeepTicks>60000</logbookKeepTicks>
     <logbookMailAfterTicks>180000</logbookMailAfterTicks>
+    <!-- The region and found radios (Radio 0.131.0; RE9, RE14). Agent defaults, authored: something overheard about every 6 days; a quarter
+         of maps with ruins (8 walls of no faction or more) hold an old radio, at 30 to 60% of its hit points. -->
+    <regionListenMtbDays>6</regionListenMtbDays>
+    <foundRadioChance>0.25</foundRadioChance>
+    <foundRuinsWalls>8</foundRuinsWalls>
+    <foundRadioHitPoints>0.3~0.6</foundRadioHitPoints>
 
     <!-- The vanilla heater turns 175 W into 21 heat per second (Core, Buildings_Temperature.xml). -->
     <heatPerWattSecond>0.12</heatPerWattSecond>

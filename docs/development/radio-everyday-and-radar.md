@@ -1,7 +1,8 @@
 # Radios in everyday life, and the radar on the net (1 Dec 2026)
 
-**Status (1 Dec 2026):** designed; built a batch at a time overnight (see each row's status). Recreation (RE1 to RE6) is recorded
-only, on the owner's word. None is tested in game.
+**Status (1 Dec 2026):** built overnight in Radio Framework 0.126.0 to 0.131.0: every row of "work at the desk", "gear and surroundings"
+and "radar and radio together" except **RR4** (talked down in bad weather), which waits for our own flight. Recreation (RE1 to RE6) is
+recorded only, on the owner's word. None is tested in game ([as built](#as-built)).
 
 The owner, 1 Dec 2026: "I want to work on more emergent gameplay involving our current radio functionality, things like pawns
 interacting with radios available to them either in their gear or environs whether it's for recreation or other uses. I want some
@@ -129,6 +130,17 @@ every row states its cost before it is built; nothing runs every tick for a whol
 - **RE11** (`RadioQsl`): the bureau's delivery was split into gathering and placing, so a visitor's delivery is as before and the post by
   drop pod sends the same things. The job is Radio watch work (priority 50 in the type), offered while anything waits and the logbook
   was not kept within a day. Test rows 935 and 936.
+
+### Radio Framework 0.131.0: RE9, RE14; RR4 not built
+
+- **RE9** (`RadioRegion`): help heard by radio is the runner's request (`ChoiceLetter_PhobosRunner.SetOverheard`), answered the same way;
+  a diverted trader is the radio's own trader order, with the usual chance a hostile listener waylays it, at no goodwill and no cooldown
+  (the caravan was going somewhere anyway [A]). Rides on Neighbours ask for help.
+- **RE14** (`RadioFoundRadios`): "ruins" are eight or more impassable buildings of no faction (walls, mostly) [A]; the radio is the rules'
+  field set (the VHF hand-held), forbidden, beside one; read when it is worn, carried or in the pack of a free colonist, checked hourly.
+  The quest is the game's `OpportunitySite_ItemStash`; without it, only the Log.
+- **RR4, talked down in bad weather: not built.** Our own flight (MV1) is not built, and Vehicle Framework's landing has no hook of
+  ours: it waits for MV1 or a read of how an aircraft lands, and then for RD29. Test rows 937 and 938.
 
 ## Who chose what
 

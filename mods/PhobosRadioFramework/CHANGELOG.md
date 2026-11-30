@@ -30,6 +30,23 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.131.0] - 2026-12-01 - Draft
+
+Listening to the region, and found radios
+
+### Added
+
+- **Listening to the region** (the owner's go of 1 Dec 2026; everyday radio RE9): about every 6 days whoever is listening overhears
+  a friendly settlement calling for help (a request like a runner's) or a trader caravan setting out (ask it here, for nothing).
+  Rides on Neighbours ask for help. Not yet tested in game.
+- **Found radios** (RE14): a map with ruins may hold an old hand-held; whoever first takes it up reads its last log, a quest to an
+  item stash. Not yet tested in game.
+
+### Save compatibility
+
+- Safe to add to a save; the maps looked at and the old radios not yet read are kept in the save. Maps already open when the mod is
+  updated are looked at once too, so an old radio may turn up in ruins you know.
+
 ## [0.130.0] - 2026-12-01 - Draft
 
 Tinkering and the logbook

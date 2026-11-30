@@ -152,6 +152,9 @@ public static class RadioRunners
     /// <summary>The requests the colony has said yes to and not yet answered.</summary>
     public static IReadOnlyList<RunnerRequest> Waiting => requests;
 
+    /// <summary>Whether a request of this faction is waiting (Radio 0.131.0: one heard on the radio waits as a runner's does).</summary>
+    public static bool WaitingFor(Faction faction) => requests.Any(r => r.faction == faction);
+
     /// <summary>Once a game hour: a caravan at a waiting request's town answers it; by chance, a runner comes.</summary>
     public static void Hourly()
     {
@@ -195,7 +198,7 @@ public static class RadioRunners
     }
 
     /// <summary>Medicine or Construction, whichever the map's colonists are better at, at the minimum or more; or null.</summary>
-    private static SkillDef? BestSkill(Map map, int minLevel)
+    internal static SkillDef? BestSkill(Map map, int minLevel)
     {
         SkillDef? best = null;
         int bestLevel = minLevel - 1;
@@ -275,6 +278,23 @@ public class ChoiceLetter_PhobosRunner : ChoiceLetter
     private SkillDef? skill;
     private int minLevel;
     private int expiresAt;
+    /// <summary>Radio 0.131.0 (RE9): heard on the radio, not brought by a runner; only the words differ.</summary>
+    private bool overheard;
+
+    /// <summary>
+    /// A settlement in reach overheard calling its friends for help (Radio 0.131.0, RE9): the same request as a runner's, in other words, the
+    /// listener named.
+    /// </summary>
+    public void SetOverheard(Faction asking, Settlement from, SkillDef forSkill, int level, int expires, Pawn listener)
+    {
+        Set(asking, from, forSkill, level, expires);
+        overheard = true;
+        string role = (forSkill == SkillDefOf.Medicine ? "PhobosRadioWoM_RunnerHealer" : "PhobosRadioWoM_RunnerBuilder").Translate().Resolve();
+        Label = "PhobosRadioRegion_HelpLabel".Translate(asking.Name.Named("FACTION"));
+        Text = "PhobosRadioRegion_HelpText".Translate(listener.LabelShort.Named("LISTENER"), asking.Name.Named("FACTION"), from.LabelCap.Named("SETTLEMENT"),
+            role.Named("ROLE"), forSkill.label.Named("SKILL"), level.Named("LEVEL"), (WorldRule.RunnerTicks / GenDate.TicksPerDay).Named("DAYS"),
+            WorldRule.RunnerGoodwill.Named("GOODWILL")).Resolve();
+    }
 
     public void Set(Faction asking, Settlement from, SkillDef forSkill, int level, int expires)
     {
@@ -331,6 +351,7 @@ public class ChoiceLetter_PhobosRunner : ChoiceLetter
         Scribe_Defs.Look(ref skill, "PhobosRadioRunnerSkill");
         Scribe_Values.Look(ref minLevel, "PhobosRadioRunnerMinLevel");
         Scribe_Values.Look(ref expiresAt, "PhobosRadioRunnerExpires");
+        Scribe_Values.Look(ref overheard, "PhobosRadioRunnerOverheard");
     }
 }
 

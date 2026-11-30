@@ -773,6 +773,7 @@ public class GameComponent_RadioAdvice : GameComponent
         RadarLastTrack.Clear();
         RadarTurkey.Clear();
         RadioWeatherNet.Clear();
+        RadioFoundRadios.Clear();
     }
 
     public override void ExposeData()
@@ -791,6 +792,8 @@ public class GameComponent_RadioAdvice : GameComponent
         RadioGuests.ExposeData();
         // Radio 0.126.0 (RE7): who has had their watch work ticked, so an untick stays.
         WatchRoster.ExposeData();
+        // Radio 0.131.0 (RE14): the maps looked at for old radios, and those not yet read.
+        RadioFoundRadios.ExposeData();
     }
 
     public override void GameComponentTick()
@@ -828,6 +831,9 @@ public class GameComponent_RadioAdvice : GameComponent
             RadioWeatherNet.Hourly();
             // Radio 0.130.0 (RE11): the bureau posts by drop pod when the logbook is kept and no visitor has come.
             RadioQsl.MailIfKept();
+            // Radio 0.131.0 (RE9, RE14): the region overheard, and old radios found in ruins.
+            RadioRegion.Hourly();
+            RadioFoundRadios.Hourly();
             // Radio 0.66.0: a friendly group on a home map brings the QSL cards awaited by the bureau.
             RadioQsl.Bureau();
             // Radio 0.70.0: rare stations on the air, and listener cards.

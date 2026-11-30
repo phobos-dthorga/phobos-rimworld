@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.130.0, built 1 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.131.0, built 1 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -124,6 +124,8 @@ figures are here.
   spotters see further when the radar is blind; storms and fallout are called on the net and people come in.
 - **The radar in everyday life (0.128.0)**: the last track of something falling; watching the sky for fun; training on the scope;
   a green operator's turkey; the radar's own noise; with Anomaly, a track that should not be there.
+- **The region and found radios (0.131.0)**: overheard calls for help and traders you can divert; old hand-helds in ruins whose last log
+  leads to a stash.
 - **Tinkering and the logbook (0.130.0)**: radio lovers tune stations up (+1 dB for three days); a kept logbook brings QSL cards by drop
   pod when no visitors come.
 - **Calling other factions on the radio (0.53.0)**: right-click a radio station with a colonist selected to call a faction your radio
