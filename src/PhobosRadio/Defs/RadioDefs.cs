@@ -679,6 +679,13 @@ public class RadioRulesDef : Def
     /// <summary>How much longer an abrasive colonist's chat holds the channel.</summary>
     public float hogChatFactor = 1.5f;
 
+    // The radar in everyday life (Radio 0.128.0; RR7, RR10). Authored, for the owner to revise.
+    /// <summary>How much faster a radar watcher learns with a better one on watch beside them.</summary>
+    public float scopeTrainingFactor = 2f;
+    /// <summary>A green radar operator: Intellectual this or less; and the chance an hour on watch they log a flock of birds, once a day at most.</summary>
+    public int turkeySkill = 5;
+    public float turkeyChancePerHour = 0.15f;
+
     /// <summary>
     /// Heat pushed into the room per watt of waste per second. The vanilla heater turns 175 W into
     /// 21 heat per second, so 0.12 (read from Core's Buildings_Temperature.xml, 19 Oct 2026).

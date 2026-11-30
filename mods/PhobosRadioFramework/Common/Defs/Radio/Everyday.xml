@@ -95,4 +95,27 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- RR6: watching the sky at a radar console, the game's own telescope recreation. -->
+  <JobDef>
+    <defName>PhobosRadio_SkyWatch</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosSkyWatch</driverClass>
+    <reportString>following satellites on the radar.</reportString>
+    <joyDuration>2500</joyDuration>
+    <joyMaxParticipants>1</joyMaxParticipants>
+    <joyKind>Telescope</joyKind>
+    <joySkill>Intellectual</joySkill>
+    <joyXpPerTick>0.002</joyXpPerTick>
+  </JobDef>
+
+  <JoyGiverDef>
+    <defName>PhobosRadio_SkyWatch</defName>
+    <giverClass>Phobos.Radio.Work.JoyGiver_PhobosSkyWatch</giverClass>
+    <baseChance>0.6</baseChance>
+    <jobDef>PhobosRadio_SkyWatch</jobDef>
+    <joyKind>Telescope</joyKind>
+    <requiredCapacities>
+      <li>Sight</li>
+    </requiredCapacities>
+  </JoyGiverDef>
 </Defs>

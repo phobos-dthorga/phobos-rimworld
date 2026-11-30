@@ -547,6 +547,9 @@ public class MapComponent_PhobosRadar : MapComponent
         return faction.HostileTo(Faction.OfPlayer) ? RadarIdentity.Hostile : RadarIdentity.Neutral;
     }
 
+    /// <summary>The things that fall from the sky onto a map (Radio 0.128.0: the last track, RR5, reads them too).</summary>
+    public static List<ThingDef> FallingThingDefs => FallingDefs();
+
     private static List<ThingDef> FallingDefs() =>
         fallingDefs ??= DefDatabase<ThingDef>.AllDefsListForReading.Where(d => d.thingClass != null && typeof(Skyfaller).IsAssignableFrom(d.thingClass)
             && d.skyfaller != null && !d.skyfaller.reversed).ToList();

@@ -37,6 +37,16 @@
     <thought>PhobosRadio_HeardTheDead</thought>
   </Phobos.Radio.Services.RadioStrangeSignalDef>
 
+  <!-- Radio 0.128.0 (RR11): the track that should not be there, on the radar's scope. -->
+  <Phobos.Radio.Services.RadioStrangeSignalDef>
+    <defName>PhobosRadio_StrangeGhostTrack</defName>
+    <label>a track that should not be there</label>
+    <kind>GhostTrack</kind>
+    <weight>2</weight>
+    <text>{LISTENER} watched a contact close on the colony from the {SIDE}: steady, low, coming straight in. They called it on the net. It reached the edge of the map, and the scope showed nothing. Nobody came.</text>
+    <thought>PhobosRadio_HeardStrangeSignal</thought>
+  </Phobos.Radio.Services.RadioStrangeSignalDef>
+
   <ThoughtDef>
     <defName>PhobosRadio_HeardStrangeSignal</defName>
     <durationDays>1</durationDays>

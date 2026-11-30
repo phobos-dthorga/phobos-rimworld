@@ -84,4 +84,9 @@
   <PhobosRadarNet_Held>{CALLER} on the net: radar contact, {WHO}, {COUNT}, from the {SIDE}, about {TIME} out.</PhobosRadarNet_Held>
   <PhobosRadarNet_Landing>{CALLER} on the net: they're coming down now, {SIDE} side. Get under cover.</PhobosRadarNet_Landing>
   <PhobosRadarNet_Alarm>The radar alarm woke {NAME}: something on the scope, and nobody watching.</PhobosRadarNet_Alarm>
+
+  <!-- The radar in everyday life (Radio 0.128.0, RR5, RR6, RR10). Agent-authored, for the owner's review. -->
+  <PhobosRadarTrack_Landed>The radar followed it all the way down: {THING} came down on the {SIDE} side.</PhobosRadarTrack_Landed>
+  <PhobosRadarSky_Log>{NAME} spent a while at the radar console following our satellites over: {COUNT} up there tonight.</PhobosRadarSky_Log>
+  <PhobosRadarTurkey_Log>{NAME} on the net: "Contact, bearing {BEARING}, low and slow, a lot of them... Correction. Turkey."</PhobosRadarTurkey_Log>
 </LanguageData>

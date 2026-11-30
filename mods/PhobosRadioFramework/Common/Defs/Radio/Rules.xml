@@ -231,6 +231,11 @@
     <elmerFactor>2</elmerFactor>
     <elmerSocialXpPerHour>200</elmerSocialXpPerHour>
     <hogChatFactor>1.5</hogChatFactor>
+    <!-- The radar in everyday life (Radio 0.128.0; RR7, RR10). Agent defaults, authored: twice as fast with a better watcher beside;
+         a green operator is Intellectual 5 or less, 15% an hour on watch, once a day at most. -->
+    <scopeTrainingFactor>2</scopeTrainingFactor>
+    <turkeySkill>5</turkeySkill>
+    <turkeyChancePerHour>0.15</turkeyChancePerHour>
 
     <!-- The vanilla heater turns 175 W into 21 heat per second (Core, Buildings_Temperature.xml). -->
     <heatPerWattSecond>0.12</heatPerWattSecond>

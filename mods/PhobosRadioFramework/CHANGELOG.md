@@ -30,6 +30,30 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.128.0] - 2026-12-01 - Draft
+
+The radar in everyday life
+
+### Added
+
+- **The last track** (the owner's go of 1 Dec 2026; everyday radio RR5): something falling alone on a home map with a working
+  radar is followed down; a message says where, and a colonist downed there calls for help. Not yet tested in game.
+- **Watching the sky** (RR6): at night, with a satellite of yours up, a colonist may sit at a radar console for recreation.
+  Not yet tested in game.
+- **Training on the scope** (RR7): a radar watcher learns twice as fast with a better one on watch beside them.
+- **Turkey!** (RR10): a green radar operator sometimes calls a flock of birds as a contact, then corrects it. Flavour,
+  agent-authored for the owner's review.
+- **A track that should not be there** (RR11; Anomaly, behind Strange signals at night): a fourth strange signal, on the radar's
+  scope.
+
+### Changed
+
+- **Our radars are machine noise** (RR12): their pulses count as clicks on the radio, which the noise blanker cuts.
+
+### Save compatibility
+
+- Safe to add to a save; nothing new is saved.
+
 ## [0.127.0] - 2026-12-01 - Draft
 
 Everyday radio

@@ -281,7 +281,8 @@ Empire's** stations are the strongest of all. Every call, friend, doctor and nei
 - **Strange signals at night** (from 0.124.0; **needs Anomaly**; the setting of that name, **off**): now and then at **02:00** a colonist
   listening on the radio (at a desk, or awake with a hand-held; nobody is woken for it) hears something that should not be there: a
   **numbers station** on a channel nobody uses; once the monolith has woken, a **voice on an HF band the night has closed**, or **a call
-  from a silent key**, a radio operator of yours who died, by name. More often as the monolith wakes (3% a night, up to 15%). Mood only:
+  from a silent key**, a radio operator of yours who died, by name; with a radar watching (from 0.128.0), **a track that should not be
+  there** closes on the colony on the scope, and nobody comes. More often as the monolith wakes (3% a night, up to 15%). Mood only:
   **-3** for a day, **-8** for three days for the dead.
 - **Campfire radio** (from 0.127.0): a caravan of yours resting at night with a radio and two or more colonists sits round it by the
   campfire: **+3** for the night.
@@ -675,6 +676,14 @@ colony's heart.
   many, which side, how long. When it lands, a second call: everyone in touch who does not fight takes cover, by the standing order
   **Pass sightings to everyone**. Those who heard the first call feel **ready** (+3); those caught outdoors with no radio in touch feel
   **caught unawares** (-2).
+- **The last track** (from 0.128.0): something falling alone on your map while a radar works (a pod crash, a ship chunk, a supply pod)
+  is followed down, and a message says which side it landed on. A colonist of yours downed where it fell calls for help.
+- **Watching the sky** (from 0.128.0): at night, with a satellite of yours in orbit, a colonist may sit at a radar console for fun,
+  following the satellites over (the game's telescope recreation).
+- **Training on the scope** (from 0.128.0): a radar watcher learns twice as fast with a better one on watch beside them.
+- **"Turkey!"** (from 0.128.0): a green operator (Intellectual 5 or less) on radar watch sometimes calls a flock of birds as a contact,
+  and corrects it. Once a day at most.
+- **The radar is noisy** (from 0.128.0): a running radar's pulses are machine noise on the radio, clicks the noise blanker cuts.
 - **Upgrades** (the Upgrades button on a station): a **lattice tower** or **tall tower** to see further, an **automatic plot
   extractor** that identifies as a skilled watch would, and a **radar data link** that shares the radar's picture with another of your
   colonies your base stations reach by radio, relays and repeaters included.

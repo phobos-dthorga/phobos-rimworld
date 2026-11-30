@@ -770,6 +770,8 @@ public class GameComponent_RadioAdvice : GameComponent
         // Radio 0.126.0 (RE7): who has had their watch work ticked.
         WatchRoster.Clear();
         RadioCampfire.Clear();
+        RadarLastTrack.Clear();
+        RadarTurkey.Clear();
     }
 
     public override void ExposeData()
@@ -819,6 +821,8 @@ public class GameComponent_RadioAdvice : GameComponent
             // Radio 0.127.0 (RE8, RE15): the morning band report, and campfire radio on the road.
             RadioBandReport.Hourly();
             RadioCampfire.Hourly();
+            // Radio 0.128.0 (RR10): a green radar operator's turkey.
+            RadarTurkey.Hourly();
             // Radio 0.66.0: a friendly group on a home map brings the QSL cards awaited by the bureau.
             RadioQsl.Bureau();
             // Radio 0.70.0: rare stations on the air, and listener cards.

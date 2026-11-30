@@ -15,6 +15,8 @@ public enum RadioStrangeSignalKind
     DeadBand,
     /// <summary>One who died, a silent key, calls the listener by name; needs a silent key.</summary>
     TheDead,
+    /// <summary>Radio 0.128.0 (RR11): a contact closing on the colony on the radar's scope that never arrives; needs a radar watching.</summary>
+    GhostTrack,
 }
 
 /// <summary>
@@ -70,10 +72,13 @@ public static class RadioStrangeSignals
         if (RadioWatch.Of(map, fresh: true).FirstListener is not { } listener) return "nobody is listening";
         BandDef? dead = DeadBand(map);
         Pawn? key = SilentKeyFor(listener);
+        bool radar = map.GetComponent<MapComponent_PhobosRadar>() is { } picture && picture.Watching().Count > 0;
         var kinds = DefDatabase<RadioStrangeSignalDef>.AllDefsListForReading.Where(def => def.minLevel <= Level
-            && (def.kind != RadioStrangeSignalKind.DeadBand || dead != null) && (def.kind != RadioStrangeSignalKind.TheDead || key != null)).ToList();
+            && (def.kind != RadioStrangeSignalKind.DeadBand || dead != null) && (def.kind != RadioStrangeSignalKind.TheDead || key != null)
+            && (def.kind != RadioStrangeSignalKind.GhostTrack || radar)).ToList();
         if (!kinds.TryRandomElementByWeight(def => def.weight, out RadioStrangeSignalDef signal)) return "no kind of signal fits";
-        string text = signal.text.Formatted(listener.LabelShort.Named("LISTENER"), Numbers().Named("NUMBERS"), (dead?.label ?? "").Named("BAND"),
+        string side = RadarWarning.CompassOf(Rand.RangeInclusive(0, 15) * 22.5f);
+        string text = signal.text.Formatted(listener.LabelShort.Named("LISTENER"), side.Named("SIDE"), Numbers().Named("NUMBERS"), (dead?.label ?? "").Named("BAND"),
             (key?.LabelShort ?? "").Named("DEAD"), (key == null ? "" : RadioOperators.CallsignOf(key) ?? key.LabelShort).Named("CALLSIGN")).Resolve();
         if (signal.thought != null) listener.needs?.mood?.thoughts?.memories?.TryGainMemory(signal.thought);
         RadioLog.Add(RadioLogKind.World, text);

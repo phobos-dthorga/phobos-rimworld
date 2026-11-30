@@ -99,6 +99,18 @@ every row states its cost before it is built; nothing runs every tick for a whol
 - **RE17** (`RadioHogs`, `RadioTalk`): a colonist in touch who is waiting for a channel (the net's "busy") and passes the chat roll a
   lone worker would; the grudge is the game's social memory, once a day for the same hog. Test rows 922 to 925.
 
+### Radio Framework 0.128.0: RR5, RR6, RR7, RR10, RR11, RR12
+
+- **RR5** (`RadarLastTrack`): read every 250 ticks from the radar warnings' look; a thing falling is one of the game's skyfallers (the
+  radar's own list); "alone" means the only one to land on that map in that look [A], so a raid's pods (several at once) give no
+  message. A downed colonist within 6 cells calls for help as one alone would.
+- **RR6** (`Work/SkyWatch.cs`): the game's telescope recreation, at night (22:00 to 06:00), with a satellite of the player's in orbit, at
+  a free radar console; Research work not disabled.
+- **RR7** (`JobDriver_RadarWatch`): a better watcher (Intellectual) on radar watch at the same time doubles the other's learning [A].
+- **RR10** (`RadarTurkey`): 15% an hour [A] with a watcher of Intellectual 5 or less at a scope, once a game day a map.
+- **RR11**: a `RadioStrangeSignalDef` kind, GhostTrack, offered only where a radar watches; nothing arrives, as the record chose.
+- **RR12**: the noise layers' function rule for our radar comp, first in the list: clicks, "a radar's pulses". Test rows 926 to 931.
+
 ## Who chose what
 
 - **Owner [O]:** the scope and its words; build the three groups overnight, record recreation; questions to the Decisions page; GPU

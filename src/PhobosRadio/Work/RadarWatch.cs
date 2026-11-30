@@ -54,6 +54,17 @@ public class WorkGiver_RadarWatch : WorkGiver_Scanner
 public class JobDriver_RadarWatch : JobDriver
 {
     private IntVec3 seat = IntVec3.Invalid;
+    /// <summary>Radio 0.128.0 (RR7): whether a better watcher is at a console too, looked at every 250 ticks. Not saved.</summary>
+    private bool taught;
+
+    /// <summary>Another colonist on radar watch now with better Intellectual, or null.</summary>
+    private Pawn? Teacher()
+    {
+        int mine = pawn.skills?.GetSkill(SkillDefOf.Intellectual)?.Level ?? 0;
+        foreach (Pawn other in pawn.Map.mapPawns.FreeColonistsSpawned)
+            if (other != pawn && other.jobs?.curDriver is JobDriver_RadarWatch && (other.skills?.GetSkill(SkillDefOf.Intellectual)?.Level ?? 0) > mine) return other;
+        return null;
+    }
 
     public override bool TryMakePreToilReservations(bool errorOnFailed) =>
         pawn.Reserve(job.targetA, job, 1, -1, null, errorOnFailed) && RadioSeats.Claim(pawn, job, job.targetA.Thing, ref seat, errorOnFailed);
@@ -74,8 +85,14 @@ public class JobDriver_RadarWatch : JobDriver
         watch.tickIntervalAction = delta =>
         {
             RadioSeats.AtDesk(pawn, job.targetA.Thing, delta);
-            if (pawn.IsHashIntervalTick(250, delta)) MapComponent_PhobosRadar.For(pawn.Map).NoteWatch(pawn);
-            pawn.skills?.Learn(SkillDefOf.Intellectual, 0.02f * delta);
+            if (pawn.IsHashIntervalTick(250, delta))
+            {
+                MapComponent_PhobosRadar.For(pawn.Map).NoteWatch(pawn);
+                // Radio 0.128.0 (RR7): another on radar watch who knows more teaches as they go.
+                taught = Teacher() is { } teacher;
+                if (taught && Seen.Wants("radio.scope-training", pawn)) Seen.Note("radio.scope-training", pawn);
+            }
+            pawn.skills?.Learn(SkillDefOf.Intellectual, (taught ? RadioRulesDef.Current.scopeTrainingFactor : 1f) * 0.02f * delta);
         };
         watch.defaultCompleteMode = ToilCompleteMode.Never;
         yield return watch;

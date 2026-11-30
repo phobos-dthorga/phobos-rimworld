@@ -393,6 +393,8 @@ public class GameComponent_PhobosRadarWarnings : GameComponent
     {
         int now = Find.TickManager.TicksGame;
         if (now % LookTicks != 0) return;
+        // Radio 0.128.0 (RR5): something falling alone on a home map, followed down.
+        RadarLastTrack.Look();
         LookForInbound();
         if (inbound.Count == 0) return;
         for (int i = inbound.Count - 1; i >= 0; i--)

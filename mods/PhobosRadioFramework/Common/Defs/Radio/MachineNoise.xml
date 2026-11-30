@@ -32,6 +32,9 @@
     <mergeBlockCells>8</mergeBlockCells>
     <signatureStepDb>3</signatureStepDb>
     <function>
+      <!-- Radio 0.128.0 (RR12): our own radars' pulses, impulsive, so the noise blanker cuts them. Before the generators, as the first match
+           decides. -->
+      <li><comp>Phobos.Radio.CompRadar</comp><kind>Clicks</kind><why>a radar's pulses</why></li>
       <li><comp>RimWorld.CompPowerPlantSolar</comp><kind>SteadyHash</kind><why>an inverter</why></li>
       <li><comp>RimWorld.CompPowerPlantWind</comp><kind>SteadyHash</kind><why>a generator and an inverter</why></li>
       <li><comp>RimWorld.CompPowerPlantWater</comp><kind>SteadyHash</kind><why>a generator and an inverter</why></li>
