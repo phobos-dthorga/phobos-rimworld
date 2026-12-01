@@ -289,7 +289,7 @@ public static class LongTermCare
         DosingSettings s = DosingMod.Settings;
         if (!s.enabled || !(CareModeRule.SelfMay(s.strainMode) || CareModeRule.SelfMay(s.addictionMode) || CareModeRule.SelfMay(s.oldWoundsMode)
             || CareModeRule.SelfMay(s.missingPartMode) || CareModeRule.SelfMay(s.reservoirMode))) return null;
-        if (!DoseService.MayTakeOwnPreventive(pawn, s) || !DoseService.IsEligible(pawn, s)) return null;
+        if (!SelfCare.May(pawn, s, SelfCareCase.UnderCare)) return null;
         PhobosDosingRulesDef rules = PhobosDosingRulesDef.Current;
         IReadOnlyList<PhobosCareNeedDef> needs = CareNeeds.Ordered;
         for (int i = 0; i < needs.Count; i++)

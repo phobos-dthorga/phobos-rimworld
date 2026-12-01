@@ -65,7 +65,7 @@ public static class ExposureService
     {
         DosingSettings settings = DosingMod.Settings;
         if (!settings.enabled || !CareModeRule.SelfMay(settings.toxicMode) || DoseIndex.ToxicOptions.Count == 0) return null;
-        if (!DoseService.MayTakeOwnPreventive(pawn, settings) || !DoseService.IsEligible(pawn, settings)) return null;
+        if (!SelfCare.May(pawn, settings, SelfCareCase.UnderCare)) return null;
         if (!ToxicNow(pawn, PhobosDosingRulesDef.Current)) return null;
         if (DoseService.SelfCareDecide(pawn, DoseNeed.Toxic, DoseIndex.ToxicOptions, ToxicCare, false).Chosen is not DoseVerdict chosen || chosen.Item == null) return null;
         if (Medical.Seen.Wants("medical.toxic-self", pawn)) Medical.Seen.Note("medical.toxic-self", pawn, chosen.Option.Def.label);
@@ -75,7 +75,8 @@ public static class ExposureService
     /// <summary>
     /// The job for someone caught in vacuum to take a vacuum-resisting dose they carry, or null. Asked from the constant think tree,
     /// ahead of the game's search for air, for every humanlike every half second or so: the first test is whether the map is in
-    /// vacuum at all. Nobody drafted, down, raging, in their own care or under a direct order is interrupted.
+    /// vacuum at all. Nobody drafted, down, raging, in their own care or under a direct order is interrupted; lying in bed does not stop
+    /// it (the self-care rule's vacuum case).
     /// </summary>
     public static Job? VacuumJob(Pawn pawn)
     {
@@ -84,9 +85,7 @@ public static class ExposureService
         DosingSettings settings = DosingMod.Settings;
         if (!settings.enabled || !settings.vacuumRescue || DoseIndex.VacuumOptions.Count == 0) return null;
         if (pawn.inventory == null || pawn.inventory.innerContainer.Count == 0) return null;
-        if (pawn.Drafted || pawn.Downed || pawn.InMentalState || !pawn.Awake() || PawnUtility.PlayerForcedJobNowOrSoon(pawn)) return null;
-        if (pawn.CurJobDef == JobDefOf.Ingest) return null;
-        if (pawn.DevelopmentalStage != DevelopmentalStage.Adult || !DoseService.MaySelfMedicate(pawn, settings) || !DoseService.IsEligible(pawn, settings)) return null;
+        if (pawn.CurJobDef == JobDefOf.Ingest || !SelfCare.May(pawn, settings, SelfCareCase.Vacuum)) return null;
         if (!CaughtInVacuum(pawn)) return null;
         if (DoseService.SelfCareDecide(pawn, DoseNeed.Vacuum, DoseIndex.VacuumOptions, VacuumCare, true).Chosen is not DoseVerdict chosen || chosen.Item == null) return null;
         if (Medical.Seen.Wants("medical.vacuum-self", pawn)) Medical.Seen.Note("medical.vacuum-self", pawn, chosen.Option.Def.label);

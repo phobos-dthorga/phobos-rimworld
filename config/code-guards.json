@@ -213,6 +213,21 @@
           "why": "a stretcher's carry, not a treatment: any of the colony's people downed on the ground (not only flesh), strangers in need and enemies to capture"
         }
       ]
+    },
+    {
+      "id": "self-care-rule",
+      "rule": "Who may take a dose for themself (may fetch their own, an adult flesh body, up and about, not in a doctor's care) is one rule; a dose never writes its own up-and-about check.",
+      "use": "SelfCare.Block / May (src/PhobosMedical/Dosing/Services/SelfCare.cs)",
+      "pattern": "\\.Downed\\s*\\|\\|\\s*\\w+\\.Drafted|\\.Drafted\\s*\\|\\|\\s*\\w+\\.Downed|!\\s*\\w+\\.Downed\\s*&&\\s*!\\s*\\w+\\.Drafted|MayTakeOwnPreventive",
+      "files": [
+        "src/PhobosMedical/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosMedical/Dosing/Services/SelfCare.cs",
+          "why": "the shared place itself"
+        }
+      ]
     }
   ]
 }

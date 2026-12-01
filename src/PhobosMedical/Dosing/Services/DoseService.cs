@@ -453,13 +453,11 @@ public static class DoseService
     public static SelfBlock SelfBlockFor(Pawn pawn, DosingSettings settings, PhobosDosingRulesDef rules)
     {
         if (!settings.selfMedication) return SelfBlock.Disabled;
-        if (!MaySelfMedicate(pawn, settings)) return SelfBlock.NotEligible;
-        if (pawn.health?.hediffSet == null || !pawn.Spawned) return SelfBlock.NotEligible;
+        if (!MaySelfMedicate(pawn, settings) || pawn.health?.hediffSet == null || !pawn.Spawned) return SelfBlock.NotEligible;
         float pain = pawn.health.hediffSet.PainTotal;
         if (pain < SelfDoseRule.Threshold(rules.selfPainThreshold, DrugDesire(pawn), rules.selfInterestOffset, rules.selfFascinationOffset)) return SelfBlock.NotEnoughPain;
-        if (pawn.DevelopmentalStage != DevelopmentalStage.Adult) return SelfBlock.NotEligible;
-        if (pawn.Downed || pawn.Drafted || pawn.InMentalState || !pawn.Awake()) return SelfBlock.NotUpAndAbout;
-        if (pawn.InBed() || HealthAIUtility.ShouldSeekMedicalRest(pawn)) return SelfBlock.UnderMedicalRest;
+        SelfBlock block = SelfCare.Block(pawn, settings, SelfCareCase.Painkiller);
+        if (block != SelfBlock.None) return block;
         if (pawn.IsTeetotaler()) return SelfBlock.Teetotaler;
         if (PainIsWelcome(pawn)) return SelfBlock.PainWelcome;
         return SelfBlock.None;
@@ -551,14 +549,6 @@ public static class DoseService
         return PreventionService.SelfJob(pawn) ?? ExposureService.SelfToxicJob(pawn) ?? VaccinationService.SelfJob(pawn) ?? Needs.LongTermCare.SelfJob(pawn);
     }
 
-    /// <summary>
-    /// Who may take a preventive on their own, whatever the outbreak: the people who may fetch their own painkillers, adult, flesh, up
-    /// and about, and not resting for medical reasons (those are the doctors'). Cheapest tests first.
-    /// </summary>
-    public static bool MayTakeOwnPreventive(Pawn pawn, DosingSettings settings) =>
-        MaySelfMedicate(pawn, settings) && pawn.Spawned && pawn.health?.hediffSet != null && pawn.RaceProps.IsFlesh
-        && pawn.DevelopmentalStage == DevelopmentalStage.Adult && !pawn.Downed && !pawn.Drafted && !pawn.InMentalState && pawn.Awake()
-        && !pawn.InBed() && !HealthAIUtility.ShouldSeekMedicalRest(pawn);
 
     /// <summary>
     /// What this pawn would take against the outbreak diseases they are unprotected from (Medical 0.28.0): the doctors' safety and

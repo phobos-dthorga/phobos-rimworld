@@ -32,6 +32,10 @@ Round two of the code tidy (the owner's cards of 1 December 2026)
   no care, as the doctors already did. Their inspect text names who they leave alone, and why. Not yet tested in game.
 - **Radiation medicine is never handed to someone raging**: a pill may still go to someone up and about, as before. Not yet tested in
   game.
+- **Colonists without a flesh body no longer fetch their own painkillers** (the owner's card, "self-care rule"): every dose someone
+  takes for themself (painkillers, preventives, vaccines, protection from toxins and vacuum, long-term needs) now asks one rule of who
+  may, where six checks each wrote their own; the preventives already left such colonists out. Someone caught in vacuum still takes
+  what they carry even in bed, and never during your direct order. Not yet tested in game.
 - **Every treatment asks one patient rule** (D'thorga Framework 0.399.0): who the patient is, where they lie, their care setting and
   not raging, so doses, devices, the rinse, the pressure chamber, radiation medicine and the bed machines answer alike. Otherwise
   nothing changes in play.

@@ -47,7 +47,7 @@ public static class VaccinationService
         for (int i = 0; i < pawns.Count; i++)
         {
             Pawn pawn = pawns[i];
-            if (!pawn.RaceProps.Humanlike || !DoseService.MayTakeOwnPreventive(pawn, settings) || !DoseService.IsEligible(pawn, settings)) continue;
+            if (!pawn.RaceProps.Humanlike || !SelfCare.May(pawn, settings, SelfCareCase.UnderCare)) continue;
             if (Collect(pawn, selfTargets) > 0 && Decide(pawn, selfTargets).Chosen != null) found.Add(pawn);
         }
     }
@@ -62,7 +62,7 @@ public static class VaccinationService
         if (!settings.enabled || !CareModeRule.SelfMay(settings.vaccinationMode) || DoseIndex.VaccineOptions.Count == 0 || pawn.Map == null) return null;
         IReadOnlyList<Pawn> takers = SelfTakers(pawn.Map);
         if (takers.Count == 0 || !Listed(takers, pawn)) return null;
-        if (!DoseService.MayTakeOwnPreventive(pawn, settings) || Collect(pawn, selfTargets) == 0) return null;
+        if (!SelfCare.May(pawn, settings, SelfCareCase.UnderCare) || Collect(pawn, selfTargets) == 0) return null;
         if (Decide(pawn, selfTargets).Chosen is not DoseVerdict chosen || chosen.Item == null) return null;
         if (Medical.Seen.Wants("medical.vaccination-self", pawn)) Medical.Seen.Note("medical.vaccination-self", pawn, chosen.Option.Def.label);
         return DrugAIUtility.IngestAndTakeToInventoryJob(chosen.Item, pawn, 1);
