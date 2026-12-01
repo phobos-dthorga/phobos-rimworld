@@ -266,6 +266,16 @@
     <sstvFriendMtbDays>5</sstvFriendMtbDays>
     <sstvAlbumMax>60</sstvAlbumMax>
     <sstvMapShotsMax>12</sstvMapShotsMax>
+    <!-- Pirate and propaganda stations (Radio 0.134.0; Ideology; PP1 to PP5). Agent defaults, authored: heard within 40 tiles, 19:00 to
+         22:00; one percent of certainty an hour for a sure listener, more for the unsure; our own broadcast gives two percent back; a pirate
+         station logged three nights with a beam antenna is fixed; a raided one is off the air for 60 days. -->
+    <propagandaTiles>40</propagandaTiles>
+    <propagandaFromHour>19</propagandaFromHour>
+    <propagandaToHour>22</propagandaToHour>
+    <propagandaCertaintyPerHour>0.01</propagandaCertaintyPerHour>
+    <propagandaCounterCertainty>0.02</propagandaCounterCertainty>
+    <propagandaFixNights>3</propagandaFixNights>
+    <propagandaSilenceDays>60</propagandaSilenceDays>
 
     <!-- The vanilla heater turns 175 W into 21 heat per second (Core, Buildings_Temperature.xml). -->
     <heatPerWattSecond>0.12</heatPerWattSecond>

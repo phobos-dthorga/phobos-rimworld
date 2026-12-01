@@ -776,6 +776,7 @@ public class GameComponent_RadioAdvice : GameComponent
         RadioFoundRadios.Clear();
         RadioEme.Clear();
         RadioSstv.Clear();
+        RadioPropaganda.Clear();
     }
 
     public override void ExposeData()
@@ -798,6 +799,8 @@ public class GameComponent_RadioAdvice : GameComponent
         RadioFoundRadios.ExposeData();
         // Radio 0.133.0 (SS1 to SS6): the SSTV album.
         RadioSstv.ExposeData();
+        // Radio 0.134.0 (PP5): the nights logged, the sites found, the stations silenced.
+        RadioPropaganda.ExposeData();
     }
 
     public override void GameComponentTick()
@@ -840,6 +843,8 @@ public class GameComponent_RadioAdvice : GameComponent
             RadioFoundRadios.Hourly();
             // Radio 0.133.0 (SS5): a radio friend's picture, now and then.
             RadioSstv.Hourly();
+            // Radio 0.134.0 (PP1 to PP5): foreign stations in the evening hours, and their sites.
+            RadioPropaganda.Hourly();
             // Radio 0.66.0: a friendly group on a home map brings the QSL cards awaited by the bureau.
             RadioQsl.Bureau();
             // Radio 0.70.0: rare stations on the air, and listener cards.

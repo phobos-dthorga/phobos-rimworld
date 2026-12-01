@@ -189,6 +189,12 @@ public class RadioSettings : ModSettings
     public bool watchForEveryone = true;
 
     /// <summary>
+    /// Whether foreign factions' pirate and propaganda stations reach the colony's people (Radio 0.134.0; Ideology only;
+    /// docs/development/radio-eme-sstv-propaganda.md, PP1 to PP5). Moderate risk (certainty slowly lost, seen in the Log): on, the owner's card.
+    /// </summary>
+    public bool propagandaOnAir = true;
+
+    /// <summary>
     /// Whether, with Anomaly, a colonist listening at night may hear a signal that should not be there (Radio 0.124.0;
     /// docs/development/radio-life-on-the-air.md, RN43): a numbers station, a voice on a dead band, a call from one who died. Mood only, but
     /// off by default, as the record chose.
@@ -270,6 +276,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref sightingsTakeCover, "sightingsTakeCover", true);
         Scribe_Values.Look(ref prisonerCalls, "prisonerCalls", false);
         Scribe_Values.Look(ref watchForEveryone, "watchForEveryone", true);
+        Scribe_Values.Look(ref propagandaOnAir, "propagandaOnAir", true);
         Scribe_Values.Look(ref strangeSignals, "strangeSignals", false);
         Scribe_Values.Look(ref rollCall, "rollCall", true);
         Scribe_Values.Look(ref forewarnings, "forewarnings", true);
@@ -361,6 +368,8 @@ public class RadioMod : SettingsBookMod
         Tick("radio.callForLoad", "PhobosRadio_SettingCallForLoad", () => Settings.callForLoad, x => Settings.callForLoad = x, defaults.callForLoad);
         Tick("radio.watchForEveryone", "PhobosRadio_SettingWatchForEveryone", () => Settings.watchForEveryone, x => Settings.watchForEveryone = x,
             defaults.watchForEveryone);
+        Tick("radio.propagandaOnAir", "PhobosRadio_SettingPropaganda", () => Settings.propagandaOnAir, x => Settings.propagandaOnAir = x,
+            defaults.propagandaOnAir);
         Tick("radio.prisonerCalls", "PhobosRadio_SettingPrisonerCalls", () => Settings.prisonerCalls, x => Settings.prisonerCalls = x, defaults.prisonerCalls);
         Tick("radio.strangeSignals", "PhobosRadio_SettingStrangeSignals", () => Settings.strangeSignals, x => Settings.strangeSignals = x, defaults.strangeSignals);
     }
@@ -427,6 +436,9 @@ public class RadioMod : SettingsBookMod
         // Radio 0.63.0: colonists talk on the air by themselves, on until turned off.
         list.Section("PhobosRadio_SectionTalk".Translate());
         list.Check("PhobosRadio_SettingTalkOnAir".Translate(), ref s.talkOnAir, Defaults.talkOnAir, "PhobosRadio_SettingTalkOnAirDesc".Translate());
+        // Radio 0.134.0 (PP1 to PP5): with Ideology, foreign stations' broadcasts, on until turned off.
+        if (ModsConfig.IdeologyActive)
+            list.Check("PhobosRadio_SettingPropaganda".Translate(), ref s.propagandaOnAir, Defaults.propagandaOnAir, "PhobosRadio_SettingPropagandaDesc".Translate());
         // Radio 0.124.0 (RN43): with Anomaly, signals that should not be there, off until turned on.
         if (ModsConfig.AnomalyActive)
             list.Check("PhobosRadio_SettingStrangeSignals".Translate(), ref s.strangeSignals, Defaults.strangeSignals, "PhobosRadio_SettingStrangeSignalsDesc".Translate());

@@ -823,6 +823,22 @@ nearer: you need a lot of signal, because so little comes back.
   interface (an hour), and a **framed SSTV picture** (beauty 12) comes out packed, to place where you like. The album keeps 60
   pictures (12 of them pictures of your colony); one marked to print is kept until printed.
 
+## Pirate and propaganda stations (from 0.134.0, needs Ideology)
+
+**Other factions use the radio to win your people over.** The setting **Pirate and propaganda stations** (on) switches it all off.
+
+- **Who broadcasts**: a faction with radio whose ideoligion is not yours, from its settlement nearest your colony within about 40 tiles,
+  in the evening (**19:00 to 22:00**). A hostile one runs a **pirate station**; others broadcast **propaganda**.
+- **Who hears it**: your colonists in radio touch (a hand-held, or at a desk) of another ideoligion than theirs. Each hour they hear it
+  they **lose a little certainty** in their own beliefs: about 1% for someone sure of their faith, more for the unsure. The Log says each
+  evening who was on the air and how many heard.
+- **What you can do**:
+  - **Jam it**: a colonist where your jammer drowns the air does not hear it.
+  - **Drown it out**: on a day your colony holds its own **broadcast evening**, the foreign station reaches nobody, and those who
+    listen to yours grow a little surer (2%).
+  - **Find it and take it** (pirate stations only): with a **Yagi** (a beam antenna) on the map, three nights of logging fix where the
+    station is. A letter shows its site on the world map, held by its faction. Take it, and the broadcasts stop for 60 days.
+
 ## The logbook and QSL cards
 
 **Select a radio station or terminal and open its Log tab.** It lists your colonists' radio friends, the settlements in reach, and the

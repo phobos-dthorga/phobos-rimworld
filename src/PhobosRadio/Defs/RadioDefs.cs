@@ -721,6 +721,20 @@ public class RadioRulesDef : Def
     public int sstvAlbumMax = 60;
     public int sstvMapShotsMax = 12;
 
+    // Pirate and propaganda stations (Radio 0.134.0; Ideology; PP1 to PP5). Authored, for the owner to revise.
+    /// <summary>How far a foreign station is heard from, in tiles (HF in the evening reaches far).</summary>
+    public float propagandaTiles = 40f;
+    /// <summary>The evening hours stations broadcast, from and to (the map's hours).</summary>
+    public int propagandaFromHour = 19;
+    public int propagandaToHour = 22;
+    /// <summary>Certainty lost an hour by a colonist who hears it, at full certainty (half again for each step below; 0.01 is one percent).</summary>
+    public float propagandaCertaintyPerHour = 0.01f;
+    /// <summary>Certainty our own broadcast evening gives a listener on a day a foreign station is on the air.</summary>
+    public float propagandaCounterCertainty = 0.02f;
+    /// <summary>Nights a pirate station must be logged with a beam antenna before it is fixed, and days a raided one stays off the air.</summary>
+    public int propagandaFixNights = 3;
+    public float propagandaSilenceDays = 60f;
+
     /// <summary>
     /// Heat pushed into the room per watt of waste per second. The vanilla heater turns 175 W into
     /// 21 heat per second, so 0.12 (read from Core's Buildings_Temperature.xml, 19 Oct 2026).

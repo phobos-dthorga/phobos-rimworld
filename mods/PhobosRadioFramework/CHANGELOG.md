@@ -30,6 +30,22 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.134.0] - 2026-12-01 - Draft
+
+Pirate and propaganda stations
+
+### Added
+
+- **Pirate and propaganda stations** (the owner's go of 1 Dec 2026, with the card "certainty drifts, setting on"; Ideology only),
+  with the new setting Pirate and propaganda stations (on): factions with radio of another ideoligion broadcast in the evening and
+  colonists in touch who hear them lose a little certainty, the unsure most. Jamming keeps it from them, a broadcast evening of your
+  own drowns it out and steadies those who listen, and a pirate station logged with a beam antenna is found and can be raided. Not
+  yet tested in game.
+
+### Save compatibility
+
+- Safe to add to a save; the nights logged, a pirate station's site and stations silenced are kept in the save.
+
 ## [0.133.0] - 2026-12-01 - Draft
 
 SSTV pictures

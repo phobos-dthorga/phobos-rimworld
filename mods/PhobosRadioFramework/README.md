@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.133.0, built 1 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.134.0, built 1 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -132,6 +132,8 @@ figures are here.
   spoiled by a weak link; an album, and prints to frame.
 - **Orbit bounce (0.132.0)**: with the digital interface and good kit, bounce off asteroids, stations and your satellites to reach far
   settlements and your other colonies: contacts, cards, requests and the radar's data link.
+- **Pirate and propaganda stations (0.134.0, Ideology only)**: foreign stations wear at your people's certainty in the evening; jam them,
+  drown them out, or find a pirate station and take it.
 - **Calling other factions on the radio (0.53.0)**: right-click a radio station with a colonist selected to call a faction your radio
   reaches: a trader caravan (sooner from a near settlement, cheaper on a clean line), military aid, or a check-in. A marginal line can
   mishear; hostile listeners may ambush the trader. Allies in reach warn of raids. **Two settings, both on.** The console is untouched.
@@ -235,6 +237,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Strange signals at night | **Anomaly only.** Now and then at 02:00 a colonist listening hears something that should not be there: a numbers station, a voice on a band the night has closed, a call from a radio operator who died. More often as the monolith wakes. Mood only | Off |
 | Colonists talk on the radio by themselves | Colonists with a hand-held in touch chat across the map now and then (most often when working alone), call someone close who is away in a caravan in the evening, and keep a colonist in bed company through the night. A colonist's hand-held lights the station's lamp only while they really talk. Off, the radio is quiet as before | On |
 | Everyone keeps radio and radar watch | Ticks Radio watch and Radar watch once, at the lowest priority, for every colonist able to do them, those already in the colony too; an untick stays. At night a night owl takes the watch | On |
+| Pirate and propaganda stations | **Ideology only.** Factions of another ideoligion broadcast in the evening, and colonists in touch who hear them slowly lose certainty, the unsure most. Jam it, drown it out with your own broadcast evening, or find a pirate station with a beam antenna and raid it | On |
 | Colonists go to a call for help | When a colonist alone is downed or bleeding badly and calls for help on their hand-held, whoever hears it sends the nearest colonist who can doctor, who puts their work aside to carry them to a bed or tend them. The one sent may walk into whatever hurt the first. A station's standing orders must allow it too | On |
 | Colonists take cover on a sighting | When a colonist with a hand-held sees raiders or manhunting animals arrive and calls it in, everyone in touch who does not fight (cannot do violence, or carries no weapon) and is outdoors goes indoors for about an hour, or until the threat is gone. A station's standing orders must allow it too | On |
 | A roll call twice a day | At 08:00 and 20:00 the colonist on watch calls your caravans: each that answers gives its position for the Log and its people feel checked in; one with a radio that does not answer is listed as **not heard from** with its last report. Allies in reach check in at the same time; with nobody on watch, an ally due a check-in loses 1 goodwill | On |

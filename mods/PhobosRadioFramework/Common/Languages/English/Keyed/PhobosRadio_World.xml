@@ -47,4 +47,15 @@
   <!-- Word of mouth (RN44, RN45). -->
   <PhobosRadioWorld_WordOfMouth>{TELLER} of {FACTION} brings word from the road:\n{NEWS}</PhobosRadioWorld_WordOfMouth>
   <PhobosRadioWorld_WordOfMouthLine>By word of mouth, from {FACTION}: {NEWS}.</PhobosRadioWorld_WordOfMouthLine>
+
+  <!-- Pirate and propaganda stations (Radio 0.134.0, PP1 to PP5; Ideology). Agent-authored, for the owner's review. -->
+  <PhobosRadio_SettingPropaganda>Pirate and propaganda stations</PhobosRadio_SettingPropaganda>
+  <PhobosRadio_SettingPropagandaDesc>With Ideology: factions with radio whose ideoligion is not yours broadcast in the evening, and your colonists in radio touch who hear them slowly lose certainty in their own beliefs, the unsure most. A jammer covering them keeps it from them; a broadcast evening of your own that day drowns it out; a hostile faction's pirate station, logged three nights with a beam antenna, is found on the world map and can be raided. On by default.</PhobosRadio_SettingPropagandaDesc>
+  <PhobosRadioPropaganda_Pirate>A pirate station of {FACTION} near {SETTLEMENT} was on the air tonight, preaching {IDEO}: {HEARD} of ours heard it, {JAMMED} were spared by our jamming.</PhobosRadioPropaganda_Pirate>
+  <PhobosRadioPropaganda_Propaganda>{FACTION}'s station at {SETTLEMENT} broadcast for {IDEO} tonight: {HEARD} of ours heard it, {JAMMED} were spared by our jamming.</PhobosRadioPropaganda_Propaganda>
+  <PhobosRadioPropaganda_Countered>{FACTION}'s station at {SETTLEMENT} broadcast for {IDEO} tonight, but our own broadcast evening drowned it out: {HEARD} of ours were on the air.</PhobosRadioPropaganda_Countered>
+  <PhobosRadioPropaganda_SiteLabel>{FACTION} pirate station</PhobosRadioPropaganda_SiteLabel>
+  <PhobosRadioPropaganda_FixedLabel>Pirate station found</PhobosRadioPropaganda_FixedLabel>
+  <PhobosRadioPropaganda_FixedText>Night after night our operators took bearings on {FACTION}'s pirate station with the beam antenna, and the lines cross. We know where it is now.\n\nIt is held, as you would expect. Take it, and the broadcasts stop for a good while.</PhobosRadioPropaganda_FixedText>
+  <PhobosRadioPropaganda_Silenced>{FACTION}'s pirate station is off the air.</PhobosRadioPropaganda_Silenced>
 </LanguageData>

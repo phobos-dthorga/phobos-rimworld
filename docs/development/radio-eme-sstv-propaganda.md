@@ -1,6 +1,6 @@
 # Orbit bounce, SSTV pictures, and propaganda stations (1 Dec 2026)
 
-**Status (1 Dec 2026):** the orbit bounce (Radio Framework 0.132.0) and SSTV pictures (0.133.0) are built; propaganda is designed. None is tested in game.
+**Status (1 Dec 2026):** all three built: the orbit bounce (Radio Framework 0.132.0), SSTV pictures (0.133.0), and pirate and propaganda stations (0.134.0). None is tested in game.
 
 The owner, 1 Dec 2026, after the agent's list of next steps: **"Let's do the following: EME off orbital objects; SSTV picture swaps with
 procedural generation where appropriate; Pirate and propaganda stations for those with Ideology"** [O]. Answered by card the same night
@@ -114,6 +114,19 @@ moods, the Log. **Risk**: **moderate** (certainty slowly lost, seen in the Log a
 - **SS5, SS6** (`Work/Sstv.cs`, `UI/Dialog_SstvAlbum.cs`): a quarter hour to swap; printing is Radio watch work at a station with the digital
   interface; the print reuses the award certificate's frame picture with the SSTV picture drawn in it, so no new art was needed. Test
   rows 942 to 944.
+
+### Radio Framework 0.134.0: PP1 to PP5
+
+- **PP1** (`RadioPropaganda.StationsFor`): a faction counts when it keeps radio and its primary ideoligion is not the colony's; its station
+  is its settlement nearest the map within 40 tiles [A], on the same layer. Hostile: a pirate station.
+- **PP2**: a colonist hears it when awake, in touch by kit or at a desk, of another ideoligion than the station's; the loss an hour is the
+  rules' 1% times (1.5 − certainty) [A], through the game's own `OffsetCertainty`.
+- **PP3**: jamming at the colonist's own cell (the radio's built check for calls out, `JammedCalls.Jammed`).
+- **PP4**: our broadcast evening that day (RN12) means nobody of ours loses certainty to it; a listener of our ideoligion who hears our
+  broadcast on a day a foreign station is on the air gains 2% [A].
+- **PP5**: a pirate station logged on evenings with a Yagi among the colony's buildings counts a night; at three, the game's outpost site
+  (held by the faction, labelled as its pirate station) is placed 2 to 6 tiles from its settlement. When the site is gone (taken or
+  left), the faction is off the air for 60 days. Test rows 945 to 947.
 
 ## Who chose what
 

@@ -134,6 +134,8 @@ public class JobDriver_PhobosRadioListen : JobDriver
         if (Broadcast)
         {
             if (Seen.Wants("radio.broadcast-heard", pawn)) Seen.Note("radio.broadcast-heard", pawn, Factor().ToString("0.00"));
+            // Radio 0.134.0 (PP4): our own broadcast, heard on a day a foreign station is on the air, steadies the listener's belief.
+            RadioPropaganda.HeardOurBroadcast(pawn);
             return;
         }
         string variant = job.targetA.HasThing ? "station" : "handheld";
