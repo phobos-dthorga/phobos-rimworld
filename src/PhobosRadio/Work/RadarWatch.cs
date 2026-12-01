@@ -51,9 +51,8 @@ public class WorkGiver_RadarWatch : WorkGiver_Scanner
 }
 
 /// <summary>A colonist on watch at a radar console (Radio 0.74.0): seated as at a radio desk, while anything is still unknown.</summary>
-public class JobDriver_RadarWatch : JobDriver
+public class JobDriver_RadarWatch : JobDriver_PhobosAtDesk
 {
-    private IntVec3 seat = IntVec3.Invalid;
     /// <summary>Radio 0.128.0 (RR7): whether a better watcher is at a console too, looked at every 250 ticks. Not saved.</summary>
     private bool taught;
 
@@ -66,25 +65,18 @@ public class JobDriver_RadarWatch : JobDriver
         return null;
     }
 
-    public override bool TryMakePreToilReservations(bool errorOnFailed) =>
-        pawn.Reserve(job.targetA, job, 1, -1, null, errorOnFailed) && RadioSeats.Claim(pawn, job, job.targetA.Thing, ref seat, errorOnFailed);
+    protected override bool HoldsDesk => true;
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
         this.FailOn(() => job.targetA.Thing.TryGetComp<CompRadarConsole>() is not { Working: true } || !MapComponent_PhobosRadar.For(pawn.Map).WantsWatch());
-        yield return RadioSeats.GoTo(job.targetA.Thing, () => seat);
-        var watch = ToilMaker.MakeToil("PhobosRadio_RadarWatch");
-        watch.initAction = () =>
+        yield return GoToDesk(forbiddenFails: true);
+        var watch = Seated("PhobosRadio_RadarWatch", () =>
         {
-            RadioSeats.NoteSeated(pawn, job.targetA.Thing);
             MapComponent_PhobosRadar.For(pawn.Map).NoteWatch(pawn);
             if (Seen.Wants("radio.radar-watch", pawn)) Seen.Note("radio.radar-watch", pawn, "at " + job.targetA.Thing.LabelShort);
-        };
-        watch.handlingFacing = true;
-        watch.tickIntervalAction = delta =>
+        }, delta =>
         {
-            RadioSeats.AtDesk(pawn, job.targetA.Thing, delta);
             if (pawn.IsHashIntervalTick(250, delta))
             {
                 MapComponent_PhobosRadar.For(pawn.Map).NoteWatch(pawn);
@@ -93,14 +85,9 @@ public class JobDriver_RadarWatch : JobDriver
                 if (taught && Seen.Wants("radio.scope-training", pawn)) Seen.Note("radio.scope-training", pawn);
             }
             pawn.skills?.Learn(SkillDefOf.Intellectual, (taught ? RadioRulesDef.Current.scopeTrainingFactor : 1f) * 0.02f * delta);
-        };
+        });
         watch.defaultCompleteMode = ToilCompleteMode.Never;
         yield return watch;
     }
 
-    public override void ExposeData()
-    {
-        base.ExposeData();
-        Scribe_Values.Look(ref seat, "PhobosRadio_Seat", IntVec3.Invalid);
-    }
 }

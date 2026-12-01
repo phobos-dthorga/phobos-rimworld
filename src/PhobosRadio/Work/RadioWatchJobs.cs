@@ -47,18 +47,15 @@ public class WorkGiver_RadioWatch : WorkGiver_Scanner
 /// when someone else is listening again (looked at every 250 ticks, from the kept answer) or when a vehicle needs the console. Listening
 /// takes no channel. Holds a seat, not the station, so others may still call from a terminal's other seat.
 /// </summary>
-public class JobDriver_PhobosRadioWatch : JobDriver
+public class JobDriver_PhobosRadioWatch : JobDriver_PhobosAtDesk
 {
     private const int LookTicks = 250;
     private bool atDesk;
-    private IntVec3 seat = IntVec3.Invalid;
 
     /// <summary>Whether they have reached the desk and are listening, not still walking.</summary>
     public bool AtDesk => atDesk;
 
     public Thing? Station => job?.targetA.Thing;
-
-    public override bool TryMakePreToilReservations(bool errorOnFailed) => RadioSeats.Claim(pawn, job, job.targetA.Thing, ref seat, errorOnFailed);
 
     /// <summary>A watch begun: the next look counts this colonist as on watch, so a second colonist does not set off too.</summary>
     public override void Notify_Starting()
@@ -69,25 +66,18 @@ public class JobDriver_PhobosRadioWatch : JobDriver
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
         this.FailOn(() => !RadioFlare.Works(job.targetA.Thing));
-        yield return RadioSeats.GoTo(job.targetA.Thing, () => seat);
-        Toil watch = ToilMaker.MakeToil("PhobosRadio_RadioWatch");
-        watch.initAction = () =>
+        yield return GoToDesk(forbiddenFails: true);
+        Toil watch = Seated("PhobosRadio_RadioWatch", () =>
         {
             atDesk = true;
-            RadioSeats.NoteSeated(pawn, job.targetA.Thing);
             RadioWatch.MarkDirty(pawn.Map);
             if (Seen.Wants("radio.watch-on", pawn)) Seen.Note("radio.watch-on", pawn, job.targetA.Thing.LabelShort);
-        };
-        watch.tickIntervalAction = delta =>
+        }, delta =>
         {
-            Thing desk = job.targetA.Thing;
-            RadioSeats.AtDesk(pawn, desk, delta);
             if (!pawn.IsHashIntervalTick(LookTicks, delta)) return;
-            if (RadioNet.For(pawn.Map).WantsOperator(desk) || !RadioWatch.WantsWatcher(pawn.Map, pawn)) EndJobWith(JobCondition.Succeeded);
-        };
-        watch.handlingFacing = true;
+            if (RadioNet.For(pawn.Map).WantsOperator(job.targetA.Thing) || !RadioWatch.WantsWatcher(pawn.Map, pawn)) EndJobWith(JobCondition.Succeeded);
+        });
         watch.defaultCompleteMode = ToilCompleteMode.Never;
         watch.socialMode = RandomSocialMode.Normal;
         watch.AddFinishAction(() =>
@@ -102,6 +92,5 @@ public class JobDriver_PhobosRadioWatch : JobDriver
     {
         base.ExposeData();
         Scribe_Values.Look(ref atDesk, "PhobosRadio_AtDesk");
-        Scribe_Values.Look(ref seat, "PhobosRadio_Seat", IntVec3.Invalid);
     }
 }

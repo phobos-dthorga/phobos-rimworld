@@ -13,13 +13,12 @@ namespace Phobos.Radio.Work;
 /// picture is about two minutes; ours and theirs, and the talk around them), then the swap. Whom to is handed over as the job starts and saved
 /// with it.
 /// </summary>
-public class JobDriver_PhobosSendSstv : JobDriver
+public class JobDriver_PhobosSendSstv : JobDriver_PhobosAtDesk
 {
     internal static (Settlement Settlement, Pawn? Friend)? Pending;
 
     private Settlement? settlement;
     private Pawn? friend;
-    private IntVec3 seat = IntVec3.Invalid;
 
     public override void Notify_Starting()
     {
@@ -30,20 +29,14 @@ public class JobDriver_PhobosSendSstv : JobDriver
         Pending = null;
     }
 
-    public override bool TryMakePreToilReservations(bool errorOnFailed) => RadioSeats.Claim(pawn, job, job.targetA.Thing, ref seat, errorOnFailed);
-
     public override string GetReport() =>
         "PhobosRadioSstv_Report".Translate((friend?.LabelShort ?? settlement?.LabelCap.ToString() ?? "?").Named("OTHER")).Resolve();
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        this.FailOnDespawnedOrNull(TargetIndex.A);
         this.FailOn(() => settlement == null || settlement.Destroyed || !RadioFlare.Works(job.targetA.Thing));
-        yield return RadioSeats.GoTo(job.targetA.Thing, () => seat);
-        Toil send = ToilMaker.MakeToil("PhobosRadio_SendSstv");
-        send.initAction = () => RadioSeats.NoteSeated(pawn, job.targetA.Thing);
-        send.tickIntervalAction = delta => RadioSeats.AtDesk(pawn, job.targetA.Thing, delta);
-        send.handlingFacing = true;
+        yield return GoToDesk();
+        Toil send = Seated("PhobosRadio_SendSstv");
         send.defaultCompleteMode = ToilCompleteMode.Delay;
         send.defaultDuration = RadioRulesDef.Current.sstvSendTicks;
         send.WithProgressBarToilDelay(TargetIndex.A);
@@ -59,7 +52,6 @@ public class JobDriver_PhobosSendSstv : JobDriver
         base.ExposeData();
         Scribe_References.Look(ref settlement, "PhobosRadio_SstvSettlement");
         Scribe_References.Look(ref friend, "PhobosRadio_SstvFriend");
-        Scribe_Values.Look(ref seat, "PhobosRadio_Seat", IntVec3.Invalid);
     }
 }
 
@@ -126,21 +118,14 @@ public class WorkGiver_PhobosPrintSstv : WorkGiver_Scanner
     public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false) => JobMaker.MakeJob(RadioSstvDefOf.PhobosRadio_PrintSstv, t);
 }
 
-public class JobDriver_PhobosPrintSstv : JobDriver
+public class JobDriver_PhobosPrintSstv : JobDriver_PhobosAtDesk
 {
-    private IntVec3 seat = IntVec3.Invalid;
-
-    public override bool TryMakePreToilReservations(bool errorOnFailed) => RadioSeats.Claim(pawn, job, job.targetA.Thing, ref seat, errorOnFailed);
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
         this.FailOn(() => RadioSstv.NextToPrint == null);
-        yield return RadioSeats.GoTo(job.targetA.Thing, () => seat);
-        Toil print = ToilMaker.MakeToil("PhobosRadio_PrintSstv");
-        print.initAction = () => RadioSeats.NoteSeated(pawn, job.targetA.Thing);
-        print.tickIntervalAction = delta => RadioSeats.AtDesk(pawn, job.targetA.Thing, delta);
-        print.handlingFacing = true;
+        yield return GoToDesk(forbiddenFails: true);
+        Toil print = Seated("PhobosRadio_PrintSstv");
         print.defaultCompleteMode = ToilCompleteMode.Delay;
         print.defaultDuration = GenDate.TicksPerHour;
         print.WithProgressBarToilDelay(TargetIndex.A);
@@ -148,9 +133,4 @@ public class JobDriver_PhobosPrintSstv : JobDriver
         yield return Toils_General.Do(() => RadioSstv.Printed(pawn, job.targetA.Thing));
     }
 
-    public override void ExposeData()
-    {
-        base.ExposeData();
-        Scribe_Values.Look(ref seat, "PhobosRadio_Seat", IntVec3.Invalid);
-    }
 }

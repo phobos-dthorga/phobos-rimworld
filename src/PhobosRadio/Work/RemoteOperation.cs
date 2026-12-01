@@ -50,34 +50,27 @@ public class WorkGiver_RemoteOperation : WorkGiver_Scanner
 /// them as its operator, at its next pass. Holds the station, so one colonist drives from it at a time; since Radio 0.51.0 they sit in one
 /// of its seats, and a terminal's other seat stays free for someone else's call.
 /// </summary>
-public class JobDriver_RemoteOperation : JobDriver
+public class JobDriver_RemoteOperation : JobDriver_PhobosAtDesk
 {
     private bool atConsole;
-    private IntVec3 seat = IntVec3.Invalid;
 
     /// <summary>Whether they have reached the station and are working it, not still walking.</summary>
     public bool AtConsole => atConsole;
 
     public Thing? Station => job?.targetA.Thing;
 
-    public override bool TryMakePreToilReservations(bool errorOnFailed) =>
-        pawn.Reserve(job.targetA, job, 1, -1, null, errorOnFailed) && RadioSeats.Claim(pawn, job, job.targetA.Thing, ref seat, errorOnFailed);
+    protected override bool HoldsDesk => true;
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
         this.FailOn(() => !RadioNet.For(pawn.Map).HasVehiclesToDrive(job.targetA.Thing));
-        yield return RadioSeats.GoTo(job.targetA.Thing, () => seat);
-        var work = ToilMaker.MakeToil("PhobosRadio_OperateStation");
-        work.initAction = () =>
+        yield return GoToDesk(forbiddenFails: true);
+        var work = Seated("PhobosRadio_OperateStation", () =>
         {
             atConsole = true;
-            RadioSeats.NoteSeated(pawn, job.targetA.Thing);
             RadioNet.For(pawn.Map).MarkDirty();
             if (Seen.Wants("radio.operator", pawn)) Seen.Note("radio.operator", pawn, "at " + job.targetA.Thing.LabelShort);
-        };
-        work.handlingFacing = true;
-        work.tickIntervalAction = delta => RadioSeats.AtDesk(pawn, job.targetA.Thing, delta);
+        });
         work.defaultCompleteMode = ToilCompleteMode.Never;
         work.AddFinishAction(() =>
         {
@@ -91,6 +84,5 @@ public class JobDriver_RemoteOperation : JobDriver
     {
         base.ExposeData();
         Scribe_Values.Look(ref atConsole, "PhobosRadio_AtConsole");
-        Scribe_Values.Look(ref seat, "PhobosRadio_Seat", IntVec3.Invalid);
     }
 }

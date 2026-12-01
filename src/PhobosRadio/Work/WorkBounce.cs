@@ -11,22 +11,15 @@ namespace Phobos.Radio.Work;
 /// A colonist at a station working a bounce off an object in orbit (Radio 0.132.0; docs/development/radio-eme-sstv-propaganda.md, EM4): an hour
 /// at the desk, sending and listening in weak-signal digital, then the contact.
 /// </summary>
-public class JobDriver_PhobosWorkBounce : JobDriver
+public class JobDriver_PhobosWorkBounce : JobDriver_PhobosAtDesk
 {
     private const int Ticks = 2500;
-    private IntVec3 seat = IntVec3.Invalid;
-
-    public override bool TryMakePreToilReservations(bool errorOnFailed) => RadioSeats.Claim(pawn, job, job.targetA.Thing, ref seat, errorOnFailed);
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        this.FailOnDespawnedOrNull(TargetIndex.A);
         this.FailOn(() => !RadioFlare.Works(job.targetA.Thing));
-        yield return RadioSeats.GoTo(job.targetA.Thing, () => seat);
-        Toil work = ToilMaker.MakeToil("PhobosRadio_WorkBounce");
-        work.initAction = () => RadioSeats.NoteSeated(pawn, job.targetA.Thing);
-        work.tickIntervalAction = delta => RadioSeats.AtDesk(pawn, job.targetA.Thing, delta);
-        work.handlingFacing = true;
+        yield return GoToDesk();
+        Toil work = Seated("PhobosRadio_WorkBounce");
         work.defaultCompleteMode = ToilCompleteMode.Delay;
         work.defaultDuration = Ticks;
         work.WithProgressBarToilDelay(TargetIndex.A);
@@ -39,11 +32,6 @@ public class JobDriver_PhobosWorkBounce : JobDriver
         });
     }
 
-    public override void ExposeData()
-    {
-        base.ExposeData();
-        Scribe_Values.Look(ref seat, "PhobosRadio_Seat", IntVec3.Invalid);
-    }
 }
 
 /// <summary>The station's right-click option to work a bounce (EM4).</summary>

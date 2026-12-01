@@ -10,28 +10,17 @@ namespace Phobos.Radio.Work;
 /// A colonist sits at an HF station calling a DX expedition through its pile-up (Radio 0.117.0; docs/development/radio-contests-and-
 /// expeditions.md): up to four hours, a try each half hour (<see cref="RadioExpeditions.Try"/>), ending once through.
 /// </summary>
-public class JobDriver_PhobosWorkExpedition : JobDriver
+public class JobDriver_PhobosWorkExpedition : JobDriver_PhobosAtDesk
 {
-    private IntVec3 seat = IntVec3.Invalid;
     private int nextTry;
     private bool through;
 
-    public override bool TryMakePreToilReservations(bool errorOnFailed) => RadioSeats.Claim(pawn, job, job.targetA.Thing, ref seat, errorOnFailed);
-
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        this.FailOnDespawnedOrNull(TargetIndex.A);
         this.FailOn(() => !RadioFlare.Works(job.targetA.Thing) || RadioExpeditions.Current is not { OnAir: true });
-        yield return RadioSeats.GoTo(job.targetA.Thing, () => seat);
-        Toil call = ToilMaker.MakeToil("PhobosRadio_WorkExpedition");
-        call.initAction = () =>
+        yield return GoToDesk();
+        Toil call = Seated("PhobosRadio_WorkExpedition", () => nextTry = Find.TickManager.TicksGame + RadioExpeditions.TryTicks, delta =>
         {
-            RadioSeats.NoteSeated(pawn, job.targetA.Thing);
-            nextTry = Find.TickManager.TicksGame + RadioExpeditions.TryTicks;
-        };
-        call.tickIntervalAction = delta =>
-        {
-            RadioSeats.AtDesk(pawn, job.targetA.Thing, delta);
             if (Find.TickManager.TicksGame < nextTry) return;
             nextTry = Find.TickManager.TicksGame + RadioExpeditions.TryTicks;
             if (job.targetA.Thing.TryGetComp<CompRadio>() is { } station && RadioExpeditions.Try(station, pawn))
@@ -39,8 +28,7 @@ public class JobDriver_PhobosWorkExpedition : JobDriver
                 through = true;
                 EndJobWith(JobCondition.Succeeded);
             }
-        };
-        call.handlingFacing = true;
+        });
         call.defaultCompleteMode = ToilCompleteMode.Delay;
         call.defaultDuration = RadioExpeditions.SittingTicks;
         call.AddFinishAction(() =>
@@ -53,7 +41,6 @@ public class JobDriver_PhobosWorkExpedition : JobDriver
     public override void ExposeData()
     {
         base.ExposeData();
-        Scribe_Values.Look(ref seat, "PhobosRadio_Seat", IntVec3.Invalid);
         Scribe_Values.Look(ref nextTry, "PhobosRadio_DxNextTry");
         Scribe_Values.Look(ref through, "PhobosRadio_DxThrough");
     }

@@ -12,17 +12,15 @@ namespace Phobos.Radio.Work;
 /// The friendship grows each tick; the mood lift and the goodwill come when the chat ends. It ends when recreation is full, after the
 /// job's time, or when the radio loses touch.
 /// </summary>
-public class JobDriver_PhobosRadioChat : JobDriver, IRadioDeskCall
+public class JobDriver_PhobosRadioChat : JobDriver_PhobosAtDesk, IRadioDeskCall
 {
     private int chatted;
     private bool chatting;
-    private IntVec3 seat = IntVec3.Invalid;
 
     /// <summary>Radio 0.51.0: chatting at a desk takes a channel there.</summary>
     public Thing? CallingFrom => chatting && job.targetA.HasThing ? job.targetA.Thing : null;
 
-    public override bool TryMakePreToilReservations(bool errorOnFailed) =>
-        job.targetC.Thing is Building_Bed || !job.targetA.HasThing || RadioSeats.Claim(pawn, job, job.targetA.Thing, ref seat, errorOnFailed);
+    public override bool TryMakePreToilReservations(bool errorOnFailed) => job.targetC.Thing is Building_Bed || base.TryMakePreToilReservations(errorOnFailed);
 
     public override string GetReport()
     {
@@ -41,29 +39,12 @@ public class JobDriver_PhobosRadioChat : JobDriver, IRadioDeskCall
             chat = Toils_LayDown.LayDown(TargetIndex.C, hasBed: true, lookForOtherJobs: false);
             chat.AddFailCondition(() => !chat.actor.Awake());
         }
-        else
+        else if (HasDesk)
         {
-            if (job.targetA.HasThing)
-            {
-                this.FailOnDespawnedOrNull(TargetIndex.A);
-                yield return RadioSeats.GoTo(job.targetA.Thing, () => seat);
-            }
-            chat = ToilMaker.MakeToil("PhobosRadio_RadioChat");
-            if (job.targetA.HasThing)
-            {
-                chat.handlingFacing = true;
-                chat.AddPreInitAction(() =>
-                {
-                    chatting = true;
-                    RadioSeats.NoteSeated(pawn, job.targetA.Thing);
-                });
-                chat.AddPreTickIntervalAction(delta =>
-                {
-                    if (RadioSeats.HungUpBusy(this, pawn, job.targetA.Thing, delta)) return;
-                    RadioSeats.AtDesk(pawn, job.targetA.Thing, delta);
-                });
-            }
+            yield return GoToDesk();
+            chat = Seated("PhobosRadio_RadioChat", () => chatting = true, hangsUpBusy: true);
         }
+        else chat = ToilMaker.MakeToil("PhobosRadio_RadioChat");
         chat.AddPreTickIntervalAction(delta =>
         {
             chatted += delta;
@@ -96,6 +77,5 @@ public class JobDriver_PhobosRadioChat : JobDriver, IRadioDeskCall
         base.ExposeData();
         Scribe_Values.Look(ref chatted, "PhobosRadio_Chatted");
         Scribe_Values.Look(ref chatting, "PhobosRadio_Chatting");
-        Scribe_Values.Look(ref seat, "PhobosRadio_Seat", IntVec3.Invalid);
     }
 }

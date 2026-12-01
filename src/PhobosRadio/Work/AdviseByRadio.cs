@@ -11,10 +11,9 @@ namespace Phobos.Radio.Work;
 /// B the desk, when there is one. A call for a job on a map lasts until <see cref="RadioAdvice"/> ends it; a booked call (help given on the
 /// road or in trade talks, which have no job of their own) lasts the Def's booked time, carried on the job's count.
 /// </summary>
-public class JobDriver_AdviseByRadio : JobDriver, IRadioDeskCall
+public class JobDriver_AdviseByRadio : JobDriver_PhobosAtDesk, IRadioDeskCall
 {
     private bool talking;
-    private IntVec3 seat = IntVec3.Invalid;
 
     /// <summary>Radio 0.51.0: talking at a desk takes a channel there.</summary>
     public Thing? CallingFrom => talking && job.targetB.HasThing ? job.targetB.Thing : null;
@@ -22,31 +21,22 @@ public class JobDriver_AdviseByRadio : JobDriver, IRadioDeskCall
     /// <summary>Whether they are at the radio and talking, not still walking to the desk.</summary>
     public bool Talking => talking;
 
+    protected override TargetIndex DeskIndex => TargetIndex.B;
+
     public bool Booked => job.def == RadioAdviceDefOf.PhobosRadio_AdviseByRadioBooked;
 
     public Pawn? Carer => job.targetA.Thing as Pawn;
-
-    public override bool TryMakePreToilReservations(bool errorOnFailed) => !job.targetB.HasThing || RadioSeats.Claim(pawn, job, job.targetB.Thing, ref seat, errorOnFailed);
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
         // Saved on a hand-held before Radio 0.135.0: advice's calls are never saved, so there is nothing to go on with.
         if (!job.targetB.HasThing) yield break;
-        this.FailOnDespawnedOrNull(TargetIndex.B);
-        yield return RadioSeats.GoTo(job.targetB.Thing, () => seat);
-        var talk = ToilMaker.MakeToil("PhobosRadio_AdviseByRadio");
-        talk.initAction = () =>
+        yield return GoToDesk();
+        var talk = Seated("PhobosRadio_AdviseByRadio", () =>
         {
             talking = true;
-            RadioSeats.NoteSeated(pawn, job.targetB.Thing);
             if (!Booked && Carer != null) RadioAdvice.Arrived(pawn, Carer);
-        };
-        talk.handlingFacing = true;
-        talk.tickIntervalAction = delta =>
-        {
-            if (RadioSeats.HungUpBusy(this, pawn, job.targetB.Thing, delta)) return;
-            RadioSeats.AtDesk(pawn, job.targetB.Thing, delta);
-        };
+        }, hangsUpBusy: true);
         if (Booked)
         {
             talk.defaultCompleteMode = ToilCompleteMode.Delay;
@@ -65,6 +55,5 @@ public class JobDriver_AdviseByRadio : JobDriver, IRadioDeskCall
     {
         base.ExposeData();
         Scribe_Values.Look(ref talking, "PhobosRadio_Talking");
-        Scribe_Values.Look(ref seat, "PhobosRadio_Seat", IntVec3.Invalid);
     }
 }

@@ -52,6 +52,8 @@ Calls on the go
 - **Advice and the desk jobs share the one call runner**: advice from a hand-held runs as every other call on the go does, and the
   desk jobs only work at a desk. A call saved mid-way on a hand-held by an older version carries on beside the colonist's work. Nothing
   else changes in play.
+- **Every desk job sits down the same way**: walking to a seat, facing the desk, the chair's comfort and hanging up when the station
+  is full are one shared step for all twenty desk and console jobs. Nothing changes in play; a job saved mid-way keeps its seat.
 
 ### Save compatibility
 

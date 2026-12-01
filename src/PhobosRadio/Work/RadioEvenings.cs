@@ -153,36 +153,26 @@ public class JobDriver_PhobosRadioListen : JobDriver
 /// Going on the air for the colony (RN12) from a station's desk, where the call takes a channel as any desk call does. The broadcast is live
 /// for the map while the colonist sits at the desk; those away in reach hear it when it ends.
 /// </summary>
-public class JobDriver_PhobosRadioBroadcast : JobDriver, IRadioDeskCall
+public class JobDriver_PhobosRadioBroadcast : JobDriver_PhobosAtDesk, IRadioDeskCall
 {
     private int broadcast;
     private bool onAir;
-    private IntVec3 seat = IntVec3.Invalid;
 
     public Thing? CallingFrom => onAir && job.targetA.HasThing ? job.targetA.Thing : null;
-
-    public override bool TryMakePreToilReservations(bool errorOnFailed) => RadioSeats.Claim(pawn, job, job.targetA.Thing, ref seat, errorOnFailed);
 
     public override string GetReport() => "PhobosRadioWorld_ReportBroadcast".Translate().Resolve();
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        this.FailOnDespawnedOrNull(TargetIndex.A);
-        yield return RadioSeats.GoTo(job.targetA.Thing, () => seat);
+        yield return GoToDesk();
         Map? map = null;
-        Toil air = ToilMaker.MakeToil("PhobosRadio_Broadcast");
-        air.handlingFacing = true;
-        air.AddPreInitAction(() =>
+        Toil air = Seated("PhobosRadio_Broadcast", () =>
         {
             onAir = true;
             map = pawn.Map;
-            RadioSeats.NoteSeated(pawn, job.targetA.Thing);
             RadioBroadcast.Begin(pawn);
-        });
-        air.AddPreTickIntervalAction(delta =>
+        }, delta =>
         {
-            if (RadioSeats.HungUpBusy(this, pawn, job.targetA.Thing, delta)) return;
-            RadioSeats.AtDesk(pawn, job.targetA.Thing, delta);
             broadcast += delta;
             if (pawn.IsHashIntervalTick(250, delta))
             {
@@ -195,7 +185,7 @@ public class JobDriver_PhobosRadioBroadcast : JobDriver, IRadioDeskCall
                 RadioBroadcast.Resume(pawn);
             }
             JoyUtility.JoyTickCheckEnd(pawn, delta, JoyTickFullJoyAction.None);
-        });
+        }, hangsUpBusy: true);
         air.AddFinishAction(() =>
         {
             if (!onAir) return;
@@ -214,6 +204,5 @@ public class JobDriver_PhobosRadioBroadcast : JobDriver, IRadioDeskCall
         base.ExposeData();
         Scribe_Values.Look(ref broadcast, "PhobosRadio_Broadcast");
         Scribe_Values.Look(ref onAir, "PhobosRadio_OnAir");
-        Scribe_Values.Look(ref seat, "PhobosRadio_Seat", IntVec3.Invalid);
     }
 }

@@ -32,26 +32,19 @@ public static class SkyWatch
 }
 
 /// <summary>At a radar console (target A), following our satellites over for the job's time, as recreation.</summary>
-public class JobDriver_PhobosSkyWatch : JobDriver
+public class JobDriver_PhobosSkyWatch : JobDriver_PhobosAtDesk
 {
-    private IntVec3 seat = IntVec3.Invalid;
 
-    public override bool TryMakePreToilReservations(bool errorOnFailed) =>
-        pawn.Reserve(job.targetA, job, 1, -1, null, errorOnFailed) && RadioSeats.Claim(pawn, job, job.targetA.Thing, ref seat, errorOnFailed);
+    protected override bool HoldsDesk => true;
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
-        yield return RadioSeats.GoTo(job.targetA.Thing, () => seat);
-        Toil watch = ToilMaker.MakeToil("PhobosRadio_SkyWatch");
-        watch.initAction = () => RadioSeats.NoteSeated(pawn, job.targetA.Thing);
-        watch.tickIntervalAction = delta =>
+        yield return GoToDesk(forbiddenFails: true);
+        Toil watch = Seated("PhobosRadio_SkyWatch", tick: delta =>
         {
-            RadioSeats.AtDesk(pawn, job.targetA.Thing, delta);
             pawn.skills?.Learn(SkillDefOf.Intellectual, 0.01f * delta);
             JoyUtility.JoyTickCheckEnd(pawn, delta, JoyTickFullJoyAction.EndJob, 1f, job.targetA.Thing as Building);
-        };
-        watch.handlingFacing = true;
+        });
         watch.defaultCompleteMode = ToilCompleteMode.Delay;
         watch.defaultDuration = job.def.joyDuration;
         watch.AddFinishAction(() =>
@@ -64,9 +57,4 @@ public class JobDriver_PhobosSkyWatch : JobDriver
         yield return watch;
     }
 
-    public override void ExposeData()
-    {
-        base.ExposeData();
-        Scribe_Values.Look(ref seat, "PhobosRadio_Seat", IntVec3.Invalid);
-    }
 }

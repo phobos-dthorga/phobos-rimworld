@@ -12,12 +12,11 @@ namespace Phobos.Radio.Work;
 /// gaining one of the teacher's best skills at the game's lesson rate times the rules' radio factor, the teacher Social at the game's rate,
 /// and both the game's thoughts for a lesson.
 /// </summary>
-public class JobDriver_PhobosRadioSchool : JobDriver, IRadioDeskCall
+public class JobDriver_PhobosRadioSchool : JobDriver_PhobosAtDesk, IRadioDeskCall
 {
     private SkillDef? taughtSkill;
     private int sinceThoughts;
     private bool learning;
-    private IntVec3 seat = IntVec3.Invalid;
 
     /// <summary>
     /// Radio 0.51.0: learning at a desk takes a channel there, unless the teacher sits beside them at it: a lesson in person (the owner's
@@ -25,9 +24,6 @@ public class JobDriver_PhobosRadioSchool : JobDriver, IRadioDeskCall
     /// </summary>
     public Thing? CallingFrom => learning && job.targetA.Thing is { } desk
         && !(RadioSchool.TeacherOf(pawn) is { } teacher && RadioSchool.Together(teacher, pawn, desk)) ? desk : null;
-
-    public override bool TryMakePreToilReservations(bool errorOnFailed) =>
-        !job.targetA.HasThing || RadioSeats.Claim(pawn, job, job.targetA.Thing, ref seat, errorOnFailed);
 
     public override string GetReport()
     {
@@ -47,30 +43,27 @@ public class JobDriver_PhobosRadioSchool : JobDriver, IRadioDeskCall
                 teacher.jobs.EndCurrentJob(JobCondition.Succeeded);
             RadioSchool.SetTeacher(pawn, null);
         });
-        bool atDesk = job.targetA.HasThing;
-        if (atDesk)
+        System.Action<int> each = delta =>
         {
-            this.FailOnDespawnedOrNull(TargetIndex.A);
-            this.FailOn(() => !Phobos.Radio.Services.RadioFlare.Works(job.targetA.Thing));
-            yield return RadioSeats.GoTo(job.targetA.Thing, () => seat);
-        }
-        else this.FailOn(() => pawn.IsHashIntervalTick(250) && !RadioAdvice.InTouch(pawn));
-        Toil learn = ToilMaker.MakeToil("PhobosRadio_RadioSchool");
-        learn.initAction = () =>
-        {
-            learning = true;
-            if (atDesk) RadioSeats.NoteSeated(pawn, job.targetA.Thing);
-        };
-        learn.AddFinishAction(() => learning = false);
-        learn.tickIntervalAction = delta =>
-        {
-            if (atDesk && RadioSeats.HungUpBusy(this, pawn, job.targetA.Thing, delta)) return;
-            if (atDesk) RadioSeats.AtDesk(pawn, job.targetA.Thing, delta);
             Lesson(delta);
             LearningUtility.LearningTickCheckEnd(pawn, delta);
         };
+        Toil learn;
+        if (HasDesk)
+        {
+            this.FailOn(() => !Phobos.Radio.Services.RadioFlare.Works(job.targetA.Thing));
+            yield return GoToDesk();
+            learn = Seated("PhobosRadio_RadioSchool", () => learning = true, each, hangsUpBusy: true);
+        }
+        else
+        {
+            this.FailOn(() => pawn.IsHashIntervalTick(250) && !RadioAdvice.InTouch(pawn));
+            learn = ToilMaker.MakeToil("PhobosRadio_RadioSchool");
+            learn.initAction = () => learning = true;
+            learn.tickIntervalAction = each;
+        }
+        learn.AddFinishAction(() => learning = false);
         if (DefDatabase<EffecterDef>.GetNamedSilentFail("Radiotalking") is { } talking) learn.WithEffect(talking, TargetIndex.A);
-        learn.handlingFacing = atDesk;
         learn.defaultCompleteMode = ToilCompleteMode.Never;
         learn.socialMode = RandomSocialMode.Off;
         yield return learn;
@@ -120,7 +113,6 @@ public class JobDriver_PhobosRadioSchool : JobDriver, IRadioDeskCall
         Scribe_Defs.Look(ref taughtSkill, "PhobosRadio_TaughtSkill");
         Scribe_Values.Look(ref sinceThoughts, "PhobosRadio_SinceThoughts");
         Scribe_Values.Look(ref learning, "PhobosRadio_Learning");
-        Scribe_Values.Look(ref seat, "PhobosRadio_Seat", IntVec3.Invalid);
     }
 }
 
@@ -128,10 +120,9 @@ public class JobDriver_PhobosRadioSchool : JobDriver, IRadioDeskCall
 /// A teacher giving a radio lesson on the map (Radio 0.31.0) at a station's desk (target B); on a hand-held it is a call on the go since Radio
 /// 0.135.0 (<see cref="LessonOnTheGo"/>). Target A is the child. It lasts while the child is at radio school with them as teacher.
 /// </summary>
-public class JobDriver_PhobosTeachByRadio : JobDriver, IRadioDeskCall
+public class JobDriver_PhobosTeachByRadio : JobDriver_PhobosAtDesk, IRadioDeskCall
 {
     private bool talking;
-    private IntVec3 seat = IntVec3.Invalid;
 
     /// <summary>Radio 0.51.0: teaching at a desk takes a channel there, unless the child sits beside them at it, in person.</summary>
     public Thing? CallingFrom => talking && job.targetB.Thing is { } desk && !(job.targetA.Thing is Pawn child && RadioSchool.Together(pawn, child, desk)) ? desk : null;
@@ -139,8 +130,7 @@ public class JobDriver_PhobosTeachByRadio : JobDriver, IRadioDeskCall
     /// <summary>Whether they are at the radio, not still walking to the desk.</summary>
     public bool Talking => talking;
 
-    public override bool TryMakePreToilReservations(bool errorOnFailed) =>
-        !job.targetB.HasThing || RadioSeats.Claim(pawn, job, job.targetB.Thing, ref seat, errorOnFailed);
+    protected override TargetIndex DeskIndex => TargetIndex.B;
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
@@ -155,20 +145,8 @@ public class JobDriver_PhobosTeachByRadio : JobDriver, IRadioDeskCall
             });
             yield break;
         }
-        this.FailOnDespawnedOrNull(TargetIndex.B);
-        yield return RadioSeats.GoTo(job.targetB.Thing, () => seat);
-        Toil teach = ToilMaker.MakeToil("PhobosRadio_TeachByRadio");
-        teach.initAction = () =>
-        {
-            talking = true;
-            RadioSeats.NoteSeated(pawn, job.targetB.Thing);
-        };
-        teach.handlingFacing = true;
-        teach.tickIntervalAction = delta =>
-        {
-            if (RadioSeats.HungUpBusy(this, pawn, job.targetB.Thing, delta)) return;
-            RadioSeats.AtDesk(pawn, job.targetB.Thing, delta);
-        };
+        yield return GoToDesk();
+        Toil teach = Seated("PhobosRadio_TeachByRadio", () => talking = true, hangsUpBusy: true);
         teach.defaultCompleteMode = ToilCompleteMode.Never;
         teach.socialMode = RandomSocialMode.Off;
         teach.activeSkill = () => SkillDefOf.Social;
@@ -180,6 +158,5 @@ public class JobDriver_PhobosTeachByRadio : JobDriver, IRadioDeskCall
     {
         base.ExposeData();
         Scribe_Values.Look(ref talking, "PhobosRadio_Talking");
-        Scribe_Values.Look(ref seat, "PhobosRadio_Seat", IntVec3.Invalid);
     }
 }

@@ -12,30 +12,24 @@ namespace Phobos.Radio.Work;
 /// seat, and once seated, with a channel free and the faction still in reach, the call opens; the call holds the channel a moment after.
 /// Target A is the desk; the faction is the job's comms target, as the game's console job keeps it.
 /// </summary>
-public class JobDriver_PhobosCallFaction : JobDriver, IRadioDeskCall
+public class JobDriver_PhobosCallFaction : JobDriver_PhobosAtDesk, IRadioDeskCall
 {
     /// <summary>How long the colonist stays on the line once the call opens, holding the channel (authored: a game minute or so).</summary>
     const int OnTheLineTicks = FactionCallOnTheGo.OnTheLineTicks;
 
-    private IntVec3 seat = IntVec3.Invalid;
     private bool calling;
 
     public Thing? CallingFrom => calling ? job.targetA.Thing : null;
 
     Faction? Faction => job.commTarget as Faction;
 
-    public override bool TryMakePreToilReservations(bool errorOnFailed) => RadioSeats.Claim(pawn, job, job.targetA.Thing, ref seat, errorOnFailed);
-
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        this.FailOnDespawnedOrNull(TargetIndex.A);
         this.FailOn(() => !Phobos.Radio.Services.RadioFlare.Works(job.targetA.Thing));
-        yield return RadioSeats.GoTo(job.targetA.Thing, () => seat);
-        Toil call = ToilMaker.MakeToil("PhobosRadio_CallFaction");
-        call.initAction = () =>
+        yield return GoToDesk();
+        Toil call = Seated("PhobosRadio_CallFaction", () =>
         {
             Thing desk = job.targetA.Thing;
-            RadioSeats.NoteSeated(pawn, desk);
             if (!RadioNet.For(pawn.Map).DeskHasRoom(desk))
             {
                 Messages.Message("PhobosRadio_DeskCallBusy".Translate(pawn.LabelShort.Named("PAWN"), desk.LabelShort.Named("DESK")).Resolve(),
@@ -52,9 +46,7 @@ public class JobDriver_PhobosCallFaction : JobDriver, IRadioDeskCall
             }
             calling = true;
             RadioCallDialog.Open(pawn, faction, link);
-        };
-        call.tickIntervalAction = delta => RadioSeats.AtDesk(pawn, job.targetA.Thing, delta);
-        call.handlingFacing = true;
+        });
         call.defaultCompleteMode = ToilCompleteMode.Delay;
         call.defaultDuration = OnTheLineTicks;
         call.AddFinishAction(() => calling = false);
@@ -64,7 +56,6 @@ public class JobDriver_PhobosCallFaction : JobDriver, IRadioDeskCall
     public override void ExposeData()
     {
         base.ExposeData();
-        Scribe_Values.Look(ref seat, "PhobosRadio_Seat", IntVec3.Invalid);
         Scribe_Values.Look(ref calling, "PhobosRadio_Calling");
     }
 }

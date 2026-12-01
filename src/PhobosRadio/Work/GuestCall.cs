@@ -11,34 +11,18 @@ namespace Phobos.Radio.Work;
 /// (target A), then the job's count in ticks on the radio, taking a channel there as every call at a desk does. Done in full, their faction
 /// thinks a little better of the colony and the guest is glad of it.
 /// </summary>
-public class JobDriver_PhobosGuestCall : JobDriver, IRadioDeskCall
+public class JobDriver_PhobosGuestCall : JobDriver_PhobosAtDesk, IRadioDeskCall
 {
     private int talked;
     private bool talking;
-    private IntVec3 seat = IntVec3.Invalid;
 
     public Thing? CallingFrom => talking && job.targetA.HasThing ? job.targetA.Thing : null;
 
-    public override bool TryMakePreToilReservations(bool errorOnFailed) => RadioSeats.Claim(pawn, job, job.targetA.Thing, ref seat, errorOnFailed);
-
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        this.FailOnDespawnedOrNull(TargetIndex.A);
         this.FailOn(() => !RadioFlare.Works(job.targetA.Thing));
-        yield return RadioSeats.GoTo(job.targetA.Thing, () => seat);
-        Toil talk = ToilMaker.MakeToil("PhobosRadio_GuestCall");
-        talk.initAction = () =>
-        {
-            talking = true;
-            RadioSeats.NoteSeated(pawn, job.targetA.Thing);
-        };
-        talk.tickIntervalAction = delta =>
-        {
-            if (RadioSeats.HungUpBusy(this, pawn, job.targetA.Thing, delta)) return;
-            RadioSeats.AtDesk(pawn, job.targetA.Thing, delta);
-            talked += delta;
-        };
-        talk.handlingFacing = true;
+        yield return GoToDesk();
+        Toil talk = Seated("PhobosRadio_GuestCall", () => talking = true, delta => talked += delta, hangsUpBusy: true);
         talk.defaultCompleteMode = ToilCompleteMode.Delay;
         talk.defaultDuration = System.Math.Max(60, job.count);
         talk.socialMode = RandomSocialMode.Off;
@@ -56,6 +40,5 @@ public class JobDriver_PhobosGuestCall : JobDriver, IRadioDeskCall
         base.ExposeData();
         Scribe_Values.Look(ref talked, "PhobosRadio_Talked");
         Scribe_Values.Look(ref talking, "PhobosRadio_Talking");
-        Scribe_Values.Look(ref seat, "PhobosRadio_Seat", IntVec3.Invalid);
     }
 }

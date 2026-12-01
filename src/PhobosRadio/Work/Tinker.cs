@@ -23,24 +23,14 @@ public class JoyGiver_PhobosTinker : JoyGiver
 }
 
 /// <summary>At a station's desk (target A), tuning it up for the job's time, as recreation.</summary>
-public class JobDriver_PhobosTinker : JobDriver
+public class JobDriver_PhobosTinker : JobDriver_PhobosAtDesk
 {
-    private IntVec3 seat = IntVec3.Invalid;
-
-    public override bool TryMakePreToilReservations(bool errorOnFailed) => RadioSeats.Claim(pawn, job, job.targetA.Thing, ref seat, errorOnFailed);
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
-        yield return RadioSeats.GoTo(job.targetA.Thing, () => seat);
-        Toil tinker = ToilMaker.MakeToil("PhobosRadio_Tinker");
-        tinker.initAction = () => RadioSeats.NoteSeated(pawn, job.targetA.Thing);
-        tinker.tickIntervalAction = delta =>
-        {
-            RadioSeats.AtDesk(pawn, job.targetA.Thing, delta);
-            JoyUtility.JoyTickCheckEnd(pawn, delta, JoyTickFullJoyAction.None, 1f, job.targetA.Thing as Building);
-        };
-        tinker.handlingFacing = true;
+        yield return GoToDesk(forbiddenFails: true);
+        Toil tinker = Seated("PhobosRadio_Tinker", tick: delta =>
+            JoyUtility.JoyTickCheckEnd(pawn, delta, JoyTickFullJoyAction.None, 1f, job.targetA.Thing as Building));
         tinker.defaultCompleteMode = ToilCompleteMode.Delay;
         tinker.defaultDuration = job.def.joyDuration;
         tinker.WithProgressBarToilDelay(TargetIndex.A);
@@ -56,11 +46,6 @@ public class JobDriver_PhobosTinker : JobDriver
         });
     }
 
-    public override void ExposeData()
-    {
-        base.ExposeData();
-        Scribe_Values.Look(ref seat, "PhobosRadio_Seat", IntVec3.Invalid);
-    }
 }
 
 /// <summary>
@@ -87,21 +72,14 @@ public class WorkGiver_PhobosKeepLogbook : WorkGiver_Scanner
 }
 
 /// <summary>Half an hour at a desk (target A) with the logbook.</summary>
-public class JobDriver_PhobosKeepLogbook : JobDriver
+public class JobDriver_PhobosKeepLogbook : JobDriver_PhobosAtDesk
 {
     private const int Ticks = 1250;
-    private IntVec3 seat = IntVec3.Invalid;
-
-    public override bool TryMakePreToilReservations(bool errorOnFailed) => RadioSeats.Claim(pawn, job, job.targetA.Thing, ref seat, errorOnFailed);
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
-        yield return RadioSeats.GoTo(job.targetA.Thing, () => seat);
-        Toil write = ToilMaker.MakeToil("PhobosRadio_KeepLogbook");
-        write.initAction = () => RadioSeats.NoteSeated(pawn, job.targetA.Thing);
-        write.tickIntervalAction = delta => RadioSeats.AtDesk(pawn, job.targetA.Thing, delta);
-        write.handlingFacing = true;
+        yield return GoToDesk(forbiddenFails: true);
+        Toil write = Seated("PhobosRadio_KeepLogbook");
         write.defaultCompleteMode = ToilCompleteMode.Delay;
         write.defaultDuration = Ticks;
         write.WithProgressBarToilDelay(TargetIndex.A);
@@ -109,11 +87,6 @@ public class JobDriver_PhobosKeepLogbook : JobDriver
         yield return Toils_General.Do(() => RadioQsl.LogbookKept(pawn));
     }
 
-    public override void ExposeData()
-    {
-        base.ExposeData();
-        Scribe_Values.Look(ref seat, "PhobosRadio_Seat", IntVec3.Invalid);
-    }
 }
 
 [DefOf]
