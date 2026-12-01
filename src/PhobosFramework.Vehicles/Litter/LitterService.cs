@@ -5,6 +5,7 @@ using Phobos.Framework.Rules;
 using RimWorld;
 using Verse;
 using Verse.AI;
+using Phobos.Framework.Persistence;
 
 namespace Phobos.VehicleSystems;
 
@@ -30,7 +31,8 @@ public static class LitterService
     static readonly MapPatientCache<Pawn> casualties = new(RebuildCasualties);
     /// <summary>Squared distance from a patient to their bed, by load ID, and when it was found: a bed search is dear, and a doctor
     /// looking for work asks about every casualty.</summary>
-    static readonly Dictionary<int, (int tick, int distanceSquared)> bedDistances = new();
+    // Framework 0.399.0 (the owner's card of 1 Dec 2026, "stale caches"): the core's tick cache, emptied as a game starts or loads.
+    static readonly TickCache<int, int> bedDistances = new(CacheIntervalTicks, 256);
 
     // ---- The toggle ----
 
@@ -158,15 +160,10 @@ public static class LitterService
 
     static int BedDistanceSquared(Pawn patient, Pawn carrier)
     {
-        int now = Find.TickManager.TicksGame;
-        if (bedDistances.TryGetValue(patient.thingIDNumber, out (int tick, int distanceSquared) known) && now - known.tick < CacheIntervalTicks)
-        {
-            return known.distanceSquared;
-        }
-        if (bedDistances.Count > 256) bedDistances.Clear();
+        if (bedDistances.TryGet(patient.thingIDNumber, out int known)) return known;
         Building_Bed? bed = RestUtility.FindBedFor(patient, carrier, checkSocialProperness: false, ignoreOtherReservations: false, patient.GuestStatus);
         int distance = bed == null ? LitterRule.NoBed : bed.Position.DistanceToSquared(patient.Position);
-        bedDistances[patient.thingIDNumber] = (now, distance);
+        bedDistances.Set(patient.thingIDNumber, distance);
         return distance;
     }
 

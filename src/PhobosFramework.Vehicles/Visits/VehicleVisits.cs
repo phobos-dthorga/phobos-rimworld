@@ -6,6 +6,7 @@ using RimWorld;
 using Vehicles;
 using Verse;
 using Verse.AI;
+using Phobos.Framework.Persistence;
 
 namespace Phobos.VehicleSystems;
 
@@ -173,25 +174,19 @@ public static class VehicleVisits
 
     // ---- Which vehicles ----
 
-    static readonly Dictionary<Map, (int tick, List<CompPhobosVehicleSystems> comps)> candidates = new();
-    static Game? candidatesGame;
+    // Framework 0.399.0 (the owner's card of 1 Dec 2026, "stale caches"): the core's tick cache, emptied as a game starts or loads.
+    static readonly TickCache<Map, List<CompPhobosVehicleSystems>> candidates = new(LookTicks, 32);
 
     /// <summary>The colony's parked vehicles on this map with our systems: a short list, read again every 250 ticks.</summary>
     public static List<CompPhobosVehicleSystems> Candidates(Map map)
     {
-        if (candidatesGame != Current.Game)
-        {
-            candidates.Clear();
-            candidatesGame = Current.Game;
-        }
-        int now = Find.TickManager.TicksGame;
-        if (candidates.TryGetValue(map, out var known) && now - known.tick < LookTicks) return known.comps;
+        if (candidates.TryGet(map, out var known)) return known;
         var comps = new List<CompPhobosVehicleSystems>();
         foreach (Pawn pawn in map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
         {
             if (pawn is VehiclePawn vehicle && vehicle.GetComp<CompPhobosVehicleSystems>() is { Usable: true } comp) comps.Add(comp);
         }
-        candidates[map] = (now, comps);
+        candidates.Set(map, comps);
         return comps;
     }
 

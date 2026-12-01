@@ -6,6 +6,7 @@ using SmashTools.Targeting;
 using Vehicles;
 using Vehicles.World;
 using Verse;
+using Phobos.Framework.Persistence;
 
 namespace Phobos.VehicleSystems;
 
@@ -26,7 +27,8 @@ public static class Medevac
     const int KeepTicks = 250;
 
     static readonly Dictionary<int, int> broughtHome = new();
-    static readonly Dictionary<Caravan, (int tick, VehiclePawn? aircraft, string? why)> answers = new();
+    // Framework 0.399.0 (the owner's card of 1 Dec 2026, "stale caches"): the core's tick cache, emptied as a game starts or loads.
+    static readonly TickCache<Caravan, (VehiclePawn? aircraft, string? why)> answers = new(KeepTicks, 64);
 
     /// <summary>A patient set down at home by a medevac: the litters leave them for the beds a while.</summary>
     public static void BroughtHome(Pawn patient) => broughtHome[patient.thingIDNumber] = Find.TickManager.TicksGame + LeftAloneTicks;
@@ -51,15 +53,13 @@ public static class Medevac
     /// <summary>The aircraft that would answer, or null with the reason (kept a tenth of a game hour).</summary>
     public static VehiclePawn? Answering(Caravan convoy, out string? why)
     {
-        int now = Find.TickManager.TicksGame;
-        if (answers.TryGetValue(convoy, out var held) && now - held.tick >= 0 && now - held.tick < KeepTicks)
+        if (answers.TryGet(convoy, out var held))
         {
             why = held.why;
             return held.aircraft;
         }
-        if (answers.Count > 64) answers.Clear();
         VehiclePawn? aircraft = Search(convoy, out why);
-        answers[convoy] = (now, aircraft, why);
+        answers.Set(convoy, (aircraft, why));
         return aircraft;
     }
 
@@ -108,7 +108,7 @@ public static class Medevac
     /// <summary>The player called a medevac: the answering aircraft takes off for the convoy. Says what it did, or why not.</summary>
     public static void Call(Caravan convoy)
     {
-        answers.Remove(convoy);
+        answers.Forget(convoy);
         if (Answering(convoy, out string? why) is not { } aircraft)
         {
             Messages.Message(why ?? "", convoy, MessageTypeDefOf.RejectInput, historical: false);
@@ -117,7 +117,7 @@ public static class Medevac
         var data = new TargetData<GlobalTargetInfo>();
         data.targets.Add(new GlobalTargetInfo(convoy.Tile));
         aircraft.CompVehicleLauncher.Launch(data, new ArrivalAction_PhobosMedevac(aircraft, convoy));
-        answers.Remove(convoy);
+        answers.Forget(convoy);
         string called = "PhobosMedevac_Called".Translate(aircraft.LabelShort.Named("VEHICLE"), convoy.LabelCap.Named("CONVOY")).Resolve();
         Messages.Message(called, convoy, MessageTypeDefOf.PositiveEvent, historical: false);
         ConvoyRadio.Log(called);

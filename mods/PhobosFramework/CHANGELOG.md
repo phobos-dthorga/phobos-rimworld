@@ -43,6 +43,10 @@ Split attention
 - **Prisoners are never picked to cook on the road**: road work, contracts, repairs, jump-starts and cooking now pick from the same people,
   colonists and slaves of yours (the owner's card), so a slave can also help with repairs and jump-starts. Not yet tested in game.
 - **A convoy resting for the night can use a garage**, as depots and repairs already allowed. Not yet tested in game.
+- **Answers kept a few seconds no longer outlive the game they came from** (the owner's card, "stale caches"): the medevac's answer, a
+  convoy's radio reach and road channel, a stretcher patient's distance to a bed, and the vehicles colonists may visit are kept by one
+  shared cache, emptied whenever a game starts or loads. Before, loading an earlier save could briefly reuse answers from the later
+  timeline. Not yet tested in game.
 - **Tending on a stretcher follows the same doctor rule as everywhere else** (the owner's card, "core rule plus hands"): Doctor work switched
   on, awake, and working hands, which every doctor pick now asks; a colony mechanoid that doctors may tend there too. Not yet tested in game.
 

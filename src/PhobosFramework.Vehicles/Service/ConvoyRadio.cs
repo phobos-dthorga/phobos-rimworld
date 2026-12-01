@@ -3,6 +3,7 @@ using RimWorld;
 using RimWorld.Planet;
 using Vehicles;
 using Verse;
+using Phobos.Framework.Persistence;
 
 namespace Phobos.VehicleSystems;
 
@@ -45,7 +46,8 @@ public static class ConvoyRadio
     public const float MastMetres = 10f;
 
     static IConvoyReachSource? source;
-    static readonly Dictionary<Caravan, (int tick, ConvoyReach? reach)> cache = new();
+    // Framework 0.399.0 (the owner's card of 1 Dec 2026, "stale caches"): the core's tick cache, emptied as a game starts or loads.
+    static readonly TickCache<Caravan, ConvoyReach?> cache = new(RoadWork.Interval * 2, 64);
 
     public static void Register(IConvoyReachSource reachSource) => source = reachSource;
 
@@ -60,11 +62,9 @@ public static class ConvoyRadio
     public static ConvoyReach? Of(Caravan convoy)
     {
         if (source == null || convoy.Faction != Faction.OfPlayer) return null;
-        int now = Find.TickManager.TicksGame;
-        if (cache.TryGetValue(convoy, out var held) && now - held.tick < RoadWork.Interval) return held.reach;
-        if (cache.Count > 64) cache.Clear();
+        if (cache.TryGet(convoy, out ConvoyReach? held, RoadWork.Interval)) return held;
         ConvoyReach? reach = source.Reach(convoy, Mast(convoy));
-        cache[convoy] = (now, reach);
+        cache.Set(convoy, reach);
         return reach;
     }
 
@@ -73,14 +73,14 @@ public static class ConvoyRadio
     /// 0.353.0: the in-touch mood reads it, which must never compute).
     /// </summary>
     public static ConvoyReach? Kept(Caravan convoy) =>
-        cache.TryGetValue(convoy, out var held) && Find.TickManager.TicksGame - held.tick < RoadWork.Interval * 2 ? held.reach : null;
+        cache.TryGet(convoy, out ConvoyReach? held) ? held : null;
 
     /// <summary>Asks again at once: a mast went up or down.</summary>
-    public static void Forget(Caravan convoy) => cache.Remove(convoy);
+    public static void Forget(Caravan convoy) => cache.Forget(convoy);
 
     public static bool InTouch(Caravan convoy) => Of(convoy) is { InTouch: true };
 
-    static readonly Dictionary<Caravan, (int tick, string? who)> roadCache = new();
+    static readonly TickCache<Caravan, string?> roadCache = new(RoadWork.Interval, 64);
 
     /// <summary>
     /// Who the convoy hears on the road channel (Framework 0.387.0; the radio's RN27): other travellers or a town near it, as the Radio
@@ -90,12 +90,7 @@ public static class ConvoyRadio
     public static string? RoadChannel(Caravan convoy)
     {
         if (source == null || convoy.Faction != Faction.OfPlayer) return null;
-        int now = Find.TickManager.TicksGame;
-        if (roadCache.TryGetValue(convoy, out var held) && now - held.tick < RoadWork.Interval) return held.who;
-        if (roadCache.Count > 64) roadCache.Clear();
-        string? who = source.RoadChannel(convoy);
-        roadCache[convoy] = (now, who);
-        return who;
+        return roadCache.Get(convoy, source.RoadChannel);
     }
 
     /// <summary>Writes a line in the radio's logbook, when the Radio Framework keeps one (Framework 0.348.0).</summary>
