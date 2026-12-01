@@ -659,21 +659,14 @@ public static class FireFightingDefOf
 
 /// <summary>Names the player's vehicles on a map whose fitted suppression system is spent, and whose extinguisher is empty (FR10), so a
 /// crew is not sent into a fight trusting a system that has already fired. Presentation only.</summary>
-public class Alert_PhobosSuppressionSpent : Alert
+public class Alert_PhobosSuppressionSpent : Phobos.Framework.Interface.Alert_PhobosNamed
 {
-    readonly List<Thing> culprits = new();
-    readonly List<string> lines = new();
+    public Alert_PhobosSuppressionSpent() : base("PhobosFireFighting_SpentAlert".Translate()) { }
 
-    public Alert_PhobosSuppressionSpent()
-    {
-        defaultLabel = "PhobosFireFighting_SpentAlert".Translate();
-        defaultPriority = AlertPriority.Medium;
-    }
+    protected override TaggedString Intro => "PhobosFireFighting_SpentIntro".Translate();
 
-    void Refresh()
+    protected override void Collect()
     {
-        culprits.Clear();
-        lines.Clear();
         foreach (Map map in Find.Maps)
         {
             foreach (Pawn pawn in map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
@@ -683,7 +676,6 @@ public class Alert_PhobosSuppressionSpent : Alert
                 FireZones down = fitted & ~comp.Ready;
                 bool empty = comp.ExtinguisherFittedAtAll && comp.Charges <= 0;
                 if (down == FireZones.None && !empty) continue;
-                culprits.Add(vehicle);
                 Seen.Note("vehicles.suppression-alert", vehicle);
                 var what = new List<string>();
                 foreach (FireZones zone in new[] { FireZones.EngineBay, FireZones.CrewCompartment })
@@ -691,16 +683,8 @@ public class Alert_PhobosSuppressionSpent : Alert
                     if ((down & zone) != 0) what.Add(FireFighting.ZoneWord(zone));
                 }
                 if (empty) what.Add("PhobosFireFighting_AlertExtinguisher".Translate());
-                lines.Add("PhobosFireFighting_SpentLine".Translate(vehicle.LabelShort.Named("VEHICLE"), string.Join(", ", what).Named("WHAT")).Resolve());
+                Name(vehicle, "PhobosFireFighting_SpentLine".Translate(vehicle.LabelShort.Named("VEHICLE"), string.Join(", ", what).Named("WHAT")).Resolve());
             }
         }
     }
-
-    public override AlertReport GetReport()
-    {
-        Refresh();
-        return culprits.Count == 0 ? AlertReport.Inactive : AlertReport.CulpritsAre(culprits);
-    }
-
-    public override TaggedString GetExplanation() => "PhobosFireFighting_SpentIntro".Translate() + "\n\n" + string.Join("\n", lines);
 }

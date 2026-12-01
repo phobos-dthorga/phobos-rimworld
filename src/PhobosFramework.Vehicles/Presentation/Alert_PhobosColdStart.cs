@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using Phobos.Framework.Interface;
 using RimWorld;
 using Vehicles;
 using Verse;
@@ -11,24 +11,17 @@ namespace Phobos.VehicleSystems;
 /// anyone needs one. Presentation only: whether a vehicle starts is its systems' own answer (CanDraft), asked only of vehicles not
 /// already running, and only on a cold map.
 /// </summary>
-public class Alert_PhobosColdStart : Alert
+public class Alert_PhobosColdStart : Alert_PhobosNamed
 {
     /// <summary>Outdoors this cold, the alert looks even without a cold snap (authored: where diesel gels and batteries sag).</summary>
     public const float BitterCelsius = -15f;
 
-    readonly List<Thing> culprits = new();
-    readonly List<string> lines = new();
+    public Alert_PhobosColdStart() : base("PhobosVehicleSystems_ColdStartAlert".Translate()) { }
 
-    public Alert_PhobosColdStart()
-    {
-        defaultLabel = "PhobosVehicleSystems_ColdStartAlert".Translate();
-        defaultPriority = AlertPriority.Medium;
-    }
+    protected override TaggedString Intro => "PhobosVehicleSystems_ColdStartIntro".Translate();
 
-    void Refresh()
+    protected override void Collect()
     {
-        culprits.Clear();
-        lines.Clear();
         foreach (Map map in Find.Maps)
         {
             if (!Cold(map)) continue;
@@ -38,22 +31,12 @@ public class Alert_PhobosColdStart : Alert
                 if (vehicle.GetComp<CompPhobosVehicleSystems>() is not { Usable: true } comp) continue;
                 AcceptanceReport starts = comp.CanDraft();
                 if (starts.Accepted || starts.Reason.NullOrEmpty()) continue;
-                culprits.Add(vehicle);
                 Seen.Note("vehicles.cold-start-alert", vehicle);
-                lines.Add("PhobosVehicleSystems_ColdStartLine".Translate(vehicle.LabelShort.Named("VEHICLE"), starts.Reason.Named("REASON")).Resolve());
+                Name(vehicle, "PhobosVehicleSystems_ColdStartLine".Translate(vehicle.LabelShort.Named("VEHICLE"), starts.Reason.Named("REASON")).Resolve());
             }
         }
     }
 
     static bool Cold(Map map) =>
         map.gameConditionManager.ConditionIsActive(GameConditionDefOf.ColdSnap) || map.mapTemperature.OutdoorTemp <= BitterCelsius;
-
-    public override AlertReport GetReport()
-    {
-        Refresh();
-        return culprits.Count == 0 ? AlertReport.Inactive : AlertReport.CulpritsAre(culprits);
-    }
-
-    public override TaggedString GetExplanation() =>
-        "PhobosVehicleSystems_ColdStartIntro".Translate() + "\n\n" + string.Join("\n", lines);
 }

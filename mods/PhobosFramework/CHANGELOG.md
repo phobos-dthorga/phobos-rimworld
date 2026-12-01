@@ -35,6 +35,12 @@ Split attention
   work: shown in the health tab, it slows all their work by about 15% until it ends. The radio's calls on the go are its first use
   (advising and teaching by radio while working). Not yet tested in game.
 
+### Changed
+
+- **The vehicles' alerts share one shape** (the owner's card of 1 Dec 2026, "pure tidy"): broken glass, spent liners, cold starts, crews
+  in danger, bay trips and spent fire suppression are built on one alert base in the Framework core, which any of our mods may use. Each
+  keeps its own rules, such as the bay trips' home maps and twelve-line cap. Nothing changes in play.
+
 ### Fixed
 
 - **A flying vehicle is never "at rest"** (the owner's card of 1 Dec 2026, from a sweep of repeated rules): hitching, recovery, the loading
