@@ -774,6 +774,7 @@ public class GameComponent_RadioAdvice : GameComponent
         RadarTurkey.Clear();
         RadioWeatherNet.Clear();
         RadioFoundRadios.Clear();
+        RadioEme.Clear();
     }
 
     public override void ExposeData()

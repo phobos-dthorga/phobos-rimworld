@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.131.0, built 1 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.132.0, built 1 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -128,6 +128,8 @@ figures are here.
   leads to a stash.
 - **Tinkering and the logbook (0.130.0)**: radio lovers tune stations up (+1 dB for three days); a kept logbook brings QSL cards by drop
   pod when no visitors come.
+- **Orbit bounce (0.132.0)**: with the digital interface and good kit, bounce off asteroids, stations and your satellites to reach far
+  settlements and your other colonies: contacts, cards, requests and the radar's data link.
 - **Calling other factions on the radio (0.53.0)**: right-click a radio station with a colonist selected to call a faction your radio
   reaches: a trader caravan (sooner from a near settlement, cheaper on a clean line), military aid, or a check-in. A marginal line can
   mishear; hostile listeners may ambush the trader. Allies in reach warn of raids. **Two settings, both on.** The console is untouched.

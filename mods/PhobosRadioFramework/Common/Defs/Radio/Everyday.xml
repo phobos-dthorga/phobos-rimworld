@@ -173,4 +173,25 @@
     <defName>PhobosRadio_DivertTrader</defName>
     <letterClass>Phobos.Radio.Services.ChoiceLetter_PhobosDivertTrader</letterClass>
   </LetterDef>
+
+  <!-- Radio 0.132.0 (EM4; docs/development/radio-eme-sstv-propaganda.md): working a bounce off an object in orbit. -->
+  <JobDef>
+    <defName>PhobosRadio_WorkBounce</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosWorkBounce</driverClass>
+    <reportString>working a bounce off an object in orbit.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_WorkedBounce</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>worked a bounce</label>
+        <description>Our signal went up, hit something in orbit, and came down on the far side of the world. And they answered.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

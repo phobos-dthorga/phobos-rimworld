@@ -30,6 +30,22 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.132.0] - 2026-12-01 - Draft
+
+Orbit bounce
+
+### Added
+
+- **Bouncing off objects in orbit** (the owner's go of 1 Dec 2026, "EME off orbital objects"): a station with the digital
+  interface on a band that reaches orbit can bounce off Odyssey's objects in orbit or our satellites to settlements anywhere both
+  ends see the object. Work a bounce from the station's right-click menu for a contact, its own QSL card and the award Worked by
+  bounce; ask far factions for traders, aid or check-ins; colonies that share a bounce are linked for the radar's data link. Not yet
+  tested in game.
+
+### Save compatibility
+
+- Safe to add to a save; nothing new is saved but the cards and award.
+
 ## [0.131.0] - 2026-12-01 - Draft
 
 Listening to the region, and found radios

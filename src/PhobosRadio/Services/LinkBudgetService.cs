@@ -138,7 +138,7 @@ public static class LinkBudgetService
     /// </summary>
     static LinkEvaluation? EvaluateWorld(RadioEndpoint a, RadioEndpoint b, double distanceMetres, RadioRulesDef rules, double siteAMetres,
         double siteBMetres, ModeDef? mode, double terrainFigure, RimWorld.Planet.PlanetTile? tileA, RimWorld.Planet.PlanetTile? tileB,
-        bool space = false, double untrackedDopplerElevationRadians = double.NaN)
+        bool space = false, double untrackedDopplerElevationRadians = double.NaN, double bounceSquareMetres = 0, double bounceRangeBMetres = 0)
     {
         // Radio 0.22.0: each end's height above the plain is its aerial and its tile's ground (hilltops), for the horizon and plane earth.
         var heightA = a.AntennaHeightMetres + siteAMetres;
@@ -172,7 +172,9 @@ public static class LinkBudgetService
             {
                 // Radio 0.100.0: ground to orbit is free space, with no ground wave, hills or horizon; HF only from the ionosphere's limit up.
                 if (!SpacePath.Crosses(band, rules)) continue;
-                pathLoss = PathLossDb(distanceMetres, band);
+                // Radio 0.132.0 (EM1): a bounce off an object in orbit is the bistatic sum over both ranges, never two hops.
+                pathLoss = bounceSquareMetres > 0 ? EmeRule.LossDb(band.centreMHz, bounceSquareMetres, distanceMetres, bounceRangeBMetres)
+                    : PathLossDb(distanceMetres, band);
                 if (!double.IsNaN(untrackedDopplerElevationRadians))
                     pathLoss += DopplerRule.LossDb(DopplerRule.ShiftHz(band.centreMHz, rules.satelliteSpeedMetresPerSecond, untrackedDopplerElevationRadians),
                         mode.bandwidthHz, rules.dopplerLossCapDb);
@@ -296,6 +298,16 @@ public static class LinkBudgetService
     }
 
     /// <summary>The same between two relay nodes, each with its tile and its site.</summary>
+    /// <summary>
+    /// A bounce off an object in orbit between two ends on the ground (Radio 0.132.0; docs/development/radio-eme-sstv-propaganda.md, EM1): free
+    /// of the ground and the horizon, as a path through space is, with the bistatic loss over the two slant ranges and the object's radar size
+    /// in place of free space. HF only from the ionosphere's limit up, as for any path to orbit.
+    /// </summary>
+    public static LinkEvaluation? EvaluateBounce(RelayNode a, RelayNode b, double rangeAMetres, double rangeBMetres, double squareMetres, RadioRulesDef rules,
+        ModeDef? mode = null) =>
+        EvaluateWorld(a.End, b.End, rangeAMetres, rules, a.SiteMetres, b.SiteMetres, mode, double.NegativeInfinity, a.Tile, b.Tile, space: true,
+            bounceSquareMetres: squareMetres, bounceRangeBMetres: rangeBMetres);
+
     public static LinkEvaluation? EvaluateWorld(RelayNode a, RelayNode b, RadioRulesDef rules, ModeDef? mode = null)
     {
         // Radio 0.101.0: a hop to or between satellites is measured from their exact places, through free space.

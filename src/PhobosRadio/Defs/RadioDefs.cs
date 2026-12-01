@@ -828,6 +828,8 @@ public class RadioRulesDef : Def
     /// (1 MW, 38 dBi) sees about 1,000 km, so about 8 degrees round straight overhead: some 30 world tiles each way.
     /// </summary>
     public float orbitObjectSquareMetres = 1000f;
+    /// <summary>Radio 0.132.0 (EM2): one of our satellites' radar size as a passive reflector for a bounce, m² [authored: a small satellite].</summary>
+    public float satelliteReflectorSquareMetres = 2f;
 
     // Radio between the ground and orbit (Radio 0.100.0; docs/development/radio-orbit-and-satellites.md, step 1).
 

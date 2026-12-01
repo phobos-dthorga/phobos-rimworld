@@ -41,7 +41,10 @@ public static class RadioDiplomacy
     /// call itself use this; everything that talks uses <see cref="Reach"/>.
     /// </summary>
     public static FactionDoctorLink? RequestReach(Map map, Faction faction) =>
-        FactionDoctors.Talks(faction) ? FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.StationEnds(map), faction, digital: true) : null;
+        FactionDoctors.Talks(faction)
+            // Radio 0.132.0 (EM5): where neither voice nor direct digital reaches, an open bounce off an object in orbit does.
+            ? FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.StationEnds(map), faction, digital: true) ?? RadioEme.ReachFor(map, faction)
+            : null;
 
     static readonly Dictionary<Map, (int tick, List<FactionDoctorLink> links)> inReach = new();
 

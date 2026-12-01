@@ -347,6 +347,8 @@ public class MapComponent_PhobosRadar : MapComponent
                     break;
                 }
             }
+            // Radio 0.132.0 (EM6): or a bounce off an object in orbit the two colonies share.
+            if (!reached && RadioEme.Linked(other, map)) reached = true;
             if (!reached) continue;
             linked.AddRange(sharing);
             if (Seen.Wants("radio.radar-datalink")) Seen.Note("radio.radar-datalink", sharing[0].parent, "to " + map.Parent.LabelCap);

@@ -286,6 +286,8 @@ public class CompRadio : ThingComp
             // Radio 0.119.0: work a radio contest.
             foreach (FloatMenuOption option in Work.WorkContestMenu.For(this, selPawn)) yield return option;
         }
+        // Radio 0.132.0 (EM4): work a bounce off an object in orbit, from a station that can.
+        foreach (FloatMenuOption option in Work.WorkBounceMenu.For(this, selPawn)) yield return option;
     }
 
     /// <summary>While a station is selected, the map shows its coverage (Radio 0.2.0); the picture's own service does the work.</summary>
@@ -301,6 +303,9 @@ public class CompRadio : ThingComp
         if (!Props.isStation || !parent.Spawned) return string.Empty;
         var net = RadioNet.For(parent.Map);
         var sb = new StringBuilder();
+        // Radio 0.132.0 (EM4): bounces open off objects in orbit, from this station.
+        if (System.Linq.Enumerable.ToList(RadioEme.From(parent)) is { Count: > 0 } bounces)
+            sb.AppendLine("PhobosRadioEme_Inspect".Translate(bounces.Count.Named("COUNT"), bounces[0].Reflector.Label.Named("OBJECT")).Resolve());
         // Radio 0.130.0 (RE10): a tune-up holding.
         if (Tuned)
             sb.AppendLine("PhobosRadioTinker_Inspect".Translate((tunedBy ?? "?").Named("NAME"), RadioRulesDef.Current.tuneGainDb.ToString("0.#").Named("DB"),

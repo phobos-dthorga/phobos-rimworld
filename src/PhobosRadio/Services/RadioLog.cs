@@ -213,6 +213,8 @@ public enum QslContact
     Listener,
     /// <summary>A DX expedition worked through its pile-up (Radio 0.117.0).</summary>
     Expedition,
+    /// <summary>A settlement worked by a bounce off an object in orbit (Radio 0.132.0); its own card, beside any other of that settlement.</summary>
+    Bounce,
 }
 
 /// <summary>
@@ -376,6 +378,8 @@ public enum QslAward
     RareStation,
     /// <summary>A DX expedition worked (Radio 0.117.0).</summary>
     Expedition,
+    /// <summary>A settlement worked by a bounce off an object in orbit (Radio 0.132.0).</summary>
+    Bounce,
 }
 
 /// <summary>
@@ -490,7 +494,9 @@ public static class RadioQsl
         // Radio 0.109.0 (slice F): every call with a settlement turns the colony's beams toward it, card or no card.
         RadioBeams.Heard(from, settlement.Tile, link.MarginDb);
         // Radio 0.70.0: a listener's card for a settlement does not stop it earning its worked card.
-        if (settlement.Faction is not { } faction || cards.Any(card => card.Settlement == settlement && card.Kind != QslContact.Listener)) return;
+        // Radio 0.132.0: a bounce earns its own card once a settlement, beside any other.
+        if (settlement.Faction is not { } faction
+            || cards.Any(card => card.Settlement == settlement && card.Kind != QslContact.Listener && (kind != QslContact.Bounce || card.Kind == QslContact.Bounce))) return;
         int tiles = WorldPlaces.SameLayer(from, settlement.Tile) ? (int)Find.WorldGrid.ApproxDistanceInTiles(from, settlement.Tile) : 0;
         var card = new QslCard
         {
@@ -658,6 +664,7 @@ public static class RadioQsl
         List<QslCard> cards = RadioQsl.cards.Where(card => card.Kind != QslContact.Listener).ToList();
         if (cards.Any(card => card.Kind == QslContact.Rare)) Give(QslAward.RareStation);
         if (cards.Any(card => card.Kind == QslContact.Expedition)) Give(QslAward.Expedition);
+        if (cards.Any(card => card.Kind == QslContact.Bounce)) Give(QslAward.Bounce);
         var factions = cards.Select(card => card.Faction).Where(f => f != null).Distinct().ToList();
         var withRadio = Find.FactionManager.AllFactionsListForReading.Where(FactionDoctors.Talks).ToList();
         if (factions.Count >= ManyFactions) Give(QslAward.ThreeFactions);
@@ -701,6 +708,7 @@ public static class RadioQsl
         QslAward.AllLandmasses => "PhobosRadioQsl_AwardAllLandmasses".Translate().Resolve(),
         QslAward.RareStation => "PhobosRadioQsl_AwardRareStation".Translate().Resolve(),
         QslAward.Expedition => "PhobosRadioQsl_AwardExpedition".Translate().Resolve(),
+        QslAward.Bounce => "PhobosRadioQsl_AwardBounce".Translate().Resolve(),
         _ => "PhobosRadioQsl_AwardTenSettlements".Translate(ManySettlements.Named("COUNT")).Resolve(),
     };
 

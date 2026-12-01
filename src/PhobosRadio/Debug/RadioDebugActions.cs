@@ -135,6 +135,18 @@ public static class RadioDebugActions
         Messages.Message(radio == null ? "no ruins with enough walls of no faction" : "placed: " + radio.Position, MessageTypeDefOf.NeutralEvent, historical: false);
     }
 
+    /// <summary>Radio 0.132.0 (EM2 to EM6): the bounces open from this map now, to the log.</summary>
+    [DebugAction(Category, "Log bounces open now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void LogBounces()
+    {
+        RadioEme.Clear();
+        var open = RadioEme.Open(Find.CurrentMap);
+        if (open.Count == 0) Log.Message("[D'thorga Radio] no bounce open: no station with weak-signal digital on a band to orbit, nothing both ends see, or too weak");
+        foreach (EmeLink link in open)
+            Log.Message("[D'thorga Radio] bounce off " + link.Reflector.Label + " (" + link.Reflector.SquareMetres + " m²) to "
+                + (link.Settlement?.LabelCap ?? link.Colony?.Parent.LabelCap ?? "?") + ": " + link.Link.Band.label + ", margin " + link.Link.MarginDb.ToString("0.0") + " dB");
+    }
+
     /// <summary>Radio 0.122.0 (RN26): the trade net on this map, now.</summary>
     [DebugAction(Category, "Trade net now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void TradeNetNow()

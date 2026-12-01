@@ -41,4 +41,11 @@
   <PhobosRadioSat_Revived>The satellite {CALL}, silent for so long, is on the air again! Its dead battery has given way completely, so its solar panels feed the radio directly: it works whenever it is in sunlight, and goes quiet in the planet's shadow.</PhobosRadioSat_Revived>
   <PhobosRadioWorld_CrosslinkHop>Satellite to satellite: passed on in orbit, {KM} km, high above the ground and the weather.</PhobosRadioWorld_CrosslinkHop>
   <PhobosRadioSat_NoHomes>No home on the ground to pass over.</PhobosRadioSat_NoHomes>
+
+  <!-- Orbit bounce (Radio 0.132.0, EM1 to EM6). Agent-authored, for the owner's review. -->
+  <PhobosRadioEme_Menu>Work a bounce off {OBJECT} ({COUNT} far stations open)</PhobosRadioEme_Menu>
+  <PhobosRadioEme_Inspect>Bounce open off {OBJECT}: {COUNT} far stations in reach.</PhobosRadioEme_Inspect>
+  <PhobosRadioEme_Worked>{NAME} worked {SETTLEMENT} of {FACTION} by a bounce off {OBJECT}, {MARGIN} dB to spare.</PhobosRadioEme_Worked>
+  <PhobosRadioEme_Gone>{NAME} listened for an hour, but the bounce had gone.</PhobosRadioEme_Gone>
+  <PhobosRadioQsl_AwardBounce>Worked by bounce</PhobosRadioQsl_AwardBounce>
 </LanguageData>

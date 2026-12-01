@@ -791,6 +791,22 @@ beneath it; further out it is too low in the sky.
 - **Gotcha:** the planet does not turn under a satellite, so a place far from its path never sees it. Launch more on other headings.
 - Not yet tested in game.
 
+## Bouncing off objects in orbit (from 0.132.0)
+
+**A station can bounce its signal off something in orbit and reach the far side of the world.** It works as real "moonbounce" does,
+nearer: you need a lot of signal, because so little comes back.
+
+- **What you need**: a station with the **digital interface** upgrade (weak-signal digital) on a band that reaches orbit (VHF and up),
+  and a good aerial and power: a Yagi and an amplifier help a great deal.
+- **What you bounce off**: with **Odyssey**, the asteroids, stations and wrecks in orbit (big, and they stay put over the world, so a
+  bounce off one holds while both ends see it); and **your own satellites** (small, and moving, so only in short passes and only with
+  very good kit). Both ends must see the object at least 5° above their horizon.
+- **What it brings**: the station's pane says when a bounce is open and off what. **Right-click the station with a colonist: Work a
+  bounce**: an hour of patient digital, then a contact with a far settlement, its **QSL card** (a card of its own, even for a settlement
+  you have worked before) and the award **Worked by bounce**. **Requests**: a faction no voice or direct digital reaches can still be
+  asked for a trader, aid or a check-in while a bounce to it is open. **Your own colonies** that share a bounce count as linked (the
+  radar's data link carries over it).
+
 ## The logbook and QSL cards
 
 **Select a radio station or terminal and open its Log tab.** It lists your colonists' radio friends, the settlements in reach, and the
