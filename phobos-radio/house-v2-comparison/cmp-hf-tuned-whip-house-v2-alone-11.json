@@ -1,0 +1,23 @@
+{
+  "file": "cmp-hf-tuned-whip-house-v2-alone-11.png",
+  "sha256": "e8e183f08213760d2840dec2bc10926bc74db3a85d7057f965bcb46fbe0d411f",
+  "date": "2026-12-01T12:49:33",
+  "generator": "ComfyUI 0.41.0, local, FLUX.2 Klein 4B base fp8 (Black Forest Labs, Apache 2.0)",
+  "engine": "klein-base",
+  "model": "flux-2-klein-base-4b-fp8.safetensors",
+  "model_sha256": "44bab3a86fe98b85d21dd2a4729ebdc3ae51fb8a39f76e457e18c724219e6840",
+  "prompt": "phobosdthorga, A tall whip aerial standing upright with a fat cylindrical copper coil in a clear tube at its middle and a small grey motor housing at its base. A small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette. One object, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "negative_prompt": "",
+  "seed": 11,
+  "steps": 50,
+  "cfg": 4.0,
+  "sampler": "euler/flux2",
+  "request_file": "assets/phobos-radio/requests/house-v2-comparison.json",
+  "size": [
+    1024,
+    1024
+  ],
+  "seconds": 43.6,
+  "lora": "phobos-private-house-v2.safetensors",
+  "lora_strength": 1.0
+}

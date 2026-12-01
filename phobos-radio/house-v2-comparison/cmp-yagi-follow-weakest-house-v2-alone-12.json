@@ -1,0 +1,23 @@
+{
+  "file": "cmp-yagi-follow-weakest-house-v2-alone-12.png",
+  "sha256": "407c95d109f6cd1771c0067b55fa907b327e1a18d867c0486d1937d7981cd52a",
+  "date": "2026-12-01T13:29:10",
+  "generator": "ComfyUI 0.41.0, local, FLUX.2 Klein 4B base fp8 (Black Forest Labs, Apache 2.0)",
+  "engine": "klein-base",
+  "model": "flux-2-klein-base-4b-fp8.safetensors",
+  "model_sha256": "44bab3a86fe98b85d21dd2a4729ebdc3ae51fb8a39f76e457e18c724219e6840",
+  "prompt": "phobosdthorga, A small radio beam antenna seen from above, its row of short metal rods pointing at a faint, thin, broken radio wave symbol with only one small signal bar, as if turning to help a weak signal. A small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette. One object, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "negative_prompt": "",
+  "seed": 12,
+  "steps": 50,
+  "cfg": 4.0,
+  "sampler": "euler/flux2",
+  "request_file": "assets/phobos-radio/requests/house-v2-comparison.json",
+  "size": [
+    1024,
+    1024
+  ],
+  "seconds": 39.3,
+  "lora": "phobos-private-house-v2.safetensors",
+  "lora_strength": 1.0
+}
