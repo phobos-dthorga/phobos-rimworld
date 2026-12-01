@@ -178,6 +178,8 @@
       "a ground strike": [{"key": "airdrop.lapes-release", "variant": "struck"}],
       "going round off the line": [{"key": "airdrop.lapes-pass", "variant": "go-round"}],
       "called off when sent elsewhere": [{"key": "airdrop.lapes-pass", "variant": "called-off"}]}},
+    "978": {"parts": {"a full-price load is sold to a town": [{"key": "vehicles.bulk-sale", "variant": "full"}],
+      "a poorer load is sold for less": [{"key": "vehicles.bulk-sale", "variant": "poorer"}]}},
     "977": {"parts": {"an aircraft lands to help an ambushed convoy": ["patches.rimmarket-help-by-air"]}},
     "970": {"parts": {"a crewless truck asks for a trade at a friendly town": [{"key": "vehicles.radio-trade", "variant": "asked"}],
       "the best negotiator sits at a station and is on the line": [{"key": "radio.trade-call", "variant": "station"}],

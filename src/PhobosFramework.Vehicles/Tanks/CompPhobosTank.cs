@@ -978,6 +978,16 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
         AfterLoadChange();
     }
 
+    /// <summary>Empties this much of the selected compartment into a sale (Framework 0.401.0). BulkOrders has already checked and been paid.</summary>
+    public void SendBulk(float units)
+    {
+        TankCompartment compartment = Selected;
+        compartment.amount = Mathf.Max(0f, compartment.amount - units);
+        // Emptied, it forgets its load as every other drain does.
+        if (!compartment.HasLoad) compartment.Clear();
+        AfterLoadChange();
+    }
+
     /// <summary>
     /// Takes up to this much of a fluid out of the compartments holding it, for a part of the trailer that uses it (Framework 0.121.0: the shower
     /// trailer's stand-in water tower). Returns what came out, and the worst quality it came from.

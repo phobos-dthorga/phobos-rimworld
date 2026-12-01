@@ -1,6 +1,6 @@
 # The bulk tanker: design (8 Nov 2026)
 
-**Status (17 Nov 2026):** built in D'thorga Framework 0.34.0 and D'thorga Vehicles 0.12.0 (8 Nov 2026), the first vehicle of ours,
+**Status (2 Dec 2026):** bulk selling built (Framework 0.401.0, [below](#bulk-selling-owners-cards-2-dec-2026-built-in-framework-04010)); first built in D'thorga Framework 0.34.0 and D'thorga Vehicles 0.12.0 (8 Nov 2026), the first vehicle of ours,
 and grown since: the second wave of fluids (Framework 0.35.0, Vehicles 0.13.0), compartments (0.37.0, 0.15.0), bulk buying at a
 settlement (0.38.0, 0.16.0), chemfuel into generators and crude through Rimefeller's pipeline (Framework 0.109.0, Vehicles 0.52.0), and
 an electric pump that runs on the battery with the engine off (Framework 0.116.0, Vehicles 0.57.0), and an upgrade tree that branches
@@ -307,3 +307,34 @@ made generic so other containers can be added, "and perhaps vice versa". The des
 ## Bulk trading and quests (owner's decisions, 9 Nov 2026; not built)
 
 **Bulk buying only at a settlement the player has travelled to**, with the tanker in the caravan: "the player should have reasons to go out and explore, not an easy way to sit at home". No buying from visiting traders or orbital traders. **As built, 9 Nov 2026 (Framework 0.38.0, Vehicles 0.16.0, Drafts; not yet tested in game):** a Bulk order button on the caravan, priced by the game's own `TradeUtility.GetPricePlayerBuy` with the caravan's best negotiator, buying only, leaving `RimWorld.TradeDeal` alone: at least seven mods on the owner's list patch its `TryExecute`. What a settlement offers is its trader's own `WillTrade`. It lets the player fill up far from home; it stops them buying from home, or buying the same fluid at one settlement twice in 15 days (authored); it changes the tanker into a reason to travel. The amount is set in a small window with the game's own count control, `TransferableUIUtility.DoCountAdjustInterface` (Framework 0.39.0, owner's choice: interfaces follow the game's patterns), which needs no patch. Agent's choice: fluids that exist only in pipes are not sold. **Quests come later**, generic and in the Framework, so other vehicles of ours can use them too.
+
+
+## Bulk selling (owner's cards, 2 Dec 2026; built in Framework 0.401.0)
+
+The owner, 2 Dec 2026, after the bulk order was made to work over the radio: "Design it with cards". The 9 Nov choice of buying only is
+widened by this: a tanker at a town may now sell a compartment's fluid as well as buy one, in person or with a colonist on the radio.
+
+| Question | Chosen [O] | The other options |
+| --- | --- | --- |
+| The price | **The game's sell price**: what the town pays for the same amount as items in the trade window, by the negotiator's skill (`TradeUtility.GetPricePlayerSell`); never beats the vanilla economy | A bulk discount (about 80%, the fluid still to be put in containers); a bulk premium for a big delivery |
+| How much a town takes | **What its silver pays**: the town pays from the silver in its own trade stock, as in the trade window | Unlimited; a fixed cap a visit |
+| When it buys that fluid again | **The same wait as buying** (the tank's `bulkRestockDays`, 15 by default), shared per town and fluid | A wait of its own; no wait |
+| A load of poor quality (Dubs Bad Hygiene's water) | **Cheaper by quality** | Refused until treated; quality ignored |
+
+**How it works [A, unless marked]:**
+- **A Bulk sale button** beside Bulk order on a tanker in a caravan at a town; it sells the **selected compartment's** fluid, the one the
+  compartment button picks. The game's own trade icon until one of ours is drawn [A].
+- **Which fluids**: those with an item form that the town's trader would buy as items (its `WillTrade`), as buying asks.
+- **Quality factor [A, figures for the owner to revise]**: treated water sells at the full price, untreated at 75%, contaminated at 40%.
+- **The amount** is set in a window with the game's count control, up to the least of what the compartment holds and what the town's
+  silver pays, in whole items. Payment is rounded down, so a sale never pays more than the trade window would.
+- **The town** takes the fluid into its trade stock as items, pays its own silver into the caravan, and the game is told of the trade
+  (`Faction.Notify_PlayerTraded`), as the trade window does.
+- **By radio** (Framework 0.400.2's rule): with nobody aboard, the colonist on the line for the vehicle's trade at that town negotiates, and
+  the stop counts the sale as a trade.
+
+**The four questions:** it lets the player turn a tanker's load into silver at a town; it stops them selling more than a town can pay, or the
+same fluid to one town twice within its wait; it makes the tanker a trade vehicle both ways, so a run can carry fuel out and come home with
+silver; outside notices the town's stock and silver, and the game's own trade record (goodwill from trading).
+
+**Risk:** none beyond a sale the player chooses; no setting [A]. **Cost:** a button and a menu, worked out only when shown.

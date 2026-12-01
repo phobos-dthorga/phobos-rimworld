@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Phobos.Framework.Rules;
 using RimWorld.Planet;
+using UnityEngine;
 using Verse;
 
 namespace Phobos.VehicleSystems;
@@ -29,6 +30,29 @@ public static class TankGizmos
         if (settlement == null) yield break;
         if (tank.Compartments.Count > 1) yield return OneTanker(CompartmentButton(tank), tank);
         yield return OneTanker(BulkOrderButton(tank, settlement), tank);
+        yield return OneTanker(BulkSaleButton(tank, settlement), tank);
+    }
+
+    /// <summary>The game's own trade picture for the sale until one of ours is drawn (it is confirmed in the game: the caravan's Trade button).</summary>
+    static Texture2D SaleIcon => saleIcon ??= ContentFinder<Texture2D>.Get("UI/Commands/Trade", reportFailure: false) ?? SystemIcons.For(Icons + "BulkOrder");
+    static Texture2D? saleIcon;
+
+    /// <summary>Framework 0.401.0: selling the selected compartment's fluid to the town.</summary>
+    static Gizmo BulkSaleButton(CompPhobosTank tank, Settlement settlement)
+    {
+        var command = new Command_Action
+        {
+            defaultLabel = "PhobosVehicleSystems_TankGizmoBulkSale".Translate().Resolve(),
+            defaultDesc = "PhobosVehicleSystems_TankGizmoBulkSaleDesc".Translate(settlement.LabelCap.Named("SETTLEMENT")).Resolve(),
+            icon = SaleIcon,
+            action = () =>
+            {
+                if (BulkOrders.SaleOffer(tank, settlement) is { } offer) Find.WindowStack.Add(new Dialog_PhobosBulkSale(tank, settlement, offer));
+            },
+        };
+        string? refused = BulkOrders.SaleRefusal(tank, settlement);
+        if (refused != null) command.Disable(refused);
+        return command;
     }
 
     /// <summary>A caravan shows every tanker's buttons at once. Grouped, one click would act on them all, and a bulk order's menu would only ever be the first tanker's.</summary>

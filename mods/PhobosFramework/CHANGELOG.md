@@ -25,6 +25,17 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.401.0] - 2026-12-02 - Draft
+
+Bulk selling
+
+### Added
+
+- **A tanker sells its load to a town** (the owner's cards of 2 Dec 2026): Bulk sale, beside Bulk order, sells the selected compartment's
+  fluid at the game's own price for the same goods, paid from the town's own silver, so a town buys no more than it can pay for. Untreated
+  water fetches 75% and contaminated water 40% of the price (agent's figures). The same 15-day wait as buying covers selling. With nobody
+  aboard, the colonist on the radio line negotiates. Not yet tested in game.
+
 ## [0.400.2] - 2026-12-02 - Draft
 
 ### Fixed

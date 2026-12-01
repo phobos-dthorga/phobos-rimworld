@@ -30,4 +30,31 @@ public class BulkOrderRuleTests
     [InlineData(120201, 200, 60000, 3)]
     public void RestockDaysRoundUp(int next, int now, int perDay, int expected) =>
         Assert.Equal(expected, BulkOrderRule.DaysUntilRestock(next, now, perDay));
+
+    [Theory]
+    [InlineData(0, 1f)]
+    [InlineData(1, 0.75f)]
+    [InlineData(2, 0.4f)]
+    [InlineData(5, 0.4f)]
+    [InlineData(-1, 1f)]
+    public void APoorerLoadSellsForLess(int quality, float expected) =>
+        Assert.Equal(expected, BulkOrderRule.SaleQualityFactor(quality));
+
+    [Theory]
+    [InlineData(3000f, 1f, 100000, 1.5f, 3000)]
+    [InlineData(3000f, 1f, 900, 1.5f, 600)]
+    [InlineData(3000f, 10f, 900, 15f, 60)]
+    [InlineData(5f, 10f, 900, 1f, 0)]
+    [InlineData(3000f, 1f, 0, 1f, 0)]
+    [InlineData(3000f, 1f, 900, 0f, 0)]
+    public void ATownTakesWhatTheLoadHoldsAndItsSilverPays(float held, float unitsPerItem, int silver, float price, int expected) =>
+        Assert.Equal(expected, BulkOrderRule.MaxSaleItems(held, unitsPerItem, silver, price));
+
+    [Theory]
+    [InlineData(1.55f, 100, 155)]
+    [InlineData(1.559f, 100, 155)]
+    [InlineData(0.3f, 3, 0)]
+    [InlineData(2f, 0, 0)]
+    public void ASalePaysRoundedDown(float price, int items, int expected) =>
+        Assert.Equal(expected, BulkOrderRule.Payment(price, items));
 }

@@ -59,6 +59,18 @@
   <PhobosVehicleSystems_TankBulkNotTrading>{SETTLEMENT} is not trading right now.</PhobosVehicleSystems_TankBulkNotTrading>
   <PhobosVehicleSystems_TankBulkNoNegotiator>Nobody in this caravan can negotiate.</PhobosVehicleSystems_TankBulkNoNegotiator>
   <PhobosVehicleSystems_TankBulkWaitRadio>Nobody is on the radio for this vehicle yet.</PhobosVehicleSystems_TankBulkWaitRadio>
+  <PhobosVehicleSystems_TankGizmoBulkSale>Bulk sale</PhobosVehicleSystems_TankGizmoBulkSale>
+  <PhobosVehicleSystems_TankGizmoBulkSaleDesc>Sell the selected compartment's load to {SETTLEMENT} at its price for the same amount as goods, paid from the town's own silver. A poorer load fetches less.</PhobosVehicleSystems_TankGizmoBulkSaleDesc>
+  <PhobosVehicleSystems_TankBulkSaleEmpty>The selected compartment is empty.</PhobosVehicleSystems_TankBulkSaleEmpty>
+  <PhobosVehicleSystems_TankBulkSaleNotWanted>{SETTLEMENT} does not buy {CONTENTS}.</PhobosVehicleSystems_TankBulkSaleNotWanted>
+  <PhobosVehicleSystems_TankBulkSaleWait>The town has bought or sold this lately; it will deal in it again in {DAYS} days.</PhobosVehicleSystems_TankBulkSaleWait>
+  <PhobosVehicleSystems_TankBulkSaleNoSilver>{SETTLEMENT} has no silver left to pay with.</PhobosVehicleSystems_TankBulkSaleNoSilver>
+  <PhobosVehicleSystems_TankBulkSaleChanged>Something changed since the window opened; open it again.</PhobosVehicleSystems_TankBulkSaleChanged>
+  <PhobosVehicleSystems_TankBulkSaleTitle>Sell {CONTENTS} to {SETTLEMENT}</PhobosVehicleSystems_TankBulkSaleTitle>
+  <PhobosVehicleSystems_TankBulkSaleAmount>{UNITS} {UNIT} for {PAY} silver</PhobosVehicleSystems_TankBulkSaleAmount>
+  <PhobosVehicleSystems_TankBulkSaleTownSilver>{SETTLEMENT} has {SILVER} silver to pay with.</PhobosVehicleSystems_TankBulkSaleTownSilver>
+  <PhobosVehicleSystems_TankBulkSell>Sell</PhobosVehicleSystems_TankBulkSell>
+  <PhobosVehicleSystems_TankBulkSold>{VEHICLE} sold {UNITS} {UNIT} of {CONTENTS} to {SETTLEMENT} for {PAY} silver.</PhobosVehicleSystems_TankBulkSold>
   <PhobosVehicleSystems_TankBulkNothing>This settlement sells nothing this tank can carry.</PhobosVehicleSystems_TankBulkNothing>
   <PhobosVehicleSystems_TankBulkOffer>{CONTENTS}, {PRICE} silver per 100 {UNIT}</PhobosVehicleSystems_TankBulkOffer>
   <PhobosVehicleSystems_TankBulkAmount>{UNITS} {UNIT} for {COST} silver</PhobosVehicleSystems_TankBulkAmount>

@@ -507,6 +507,12 @@ goes when it drives off.
   the same number box and arrows as the trade window. You pay the game's price with the caravan's silver; what is on offer depends on
   what the settlement trades, only fluids that exist as items can be bought, and the same fluid can't be bought there again for 15
   days. Visiting traders don't sell by the tanker-load.
+- **Bulk selling** (from Framework 0.401.0): at a settlement, pick the compartment and press **Bulk sale**. The town pays the game's own
+  price for the same amount as goods (chemfuel, say), by your negotiator's skill, **from its own silver**, so it buys no more than it can
+  pay for. **Untreated water fetches 75% and contaminated water 40%** of the price (with Dubs Bad Hygiene). Once a town has bought or sold
+  a fluid with you, it deals in it again after the same 15 days. The fluid becomes goods in the town's stock.
+- **With nobody aboard**, the colonist on the radio for the tanker's trade at that town negotiates bulk orders and sales (with D'thorga
+  Radio Framework; see [Trading by radio](radio.md#trading-by-radio-from-0136)).
 - **Reverse-osmosis kit** (Dubs Bad Hygiene only; an upgrade, drawn as a cabinet on the Ullage behind the cab; it needs a liquid tank): **Treat water** passes the tank's untreated water (from a river, a bore or a well) through its membrane, **about 470 litres an hour**, and it comes out **clean to drink**. **A quarter of what passes runs off as reject**, so you end with less than you started with. It draws **1,500 W**: from the truck's own electrics, about 62 A, alongside the electric pump; with the engine off it runs the battery down. Its membrane wears: **a mechanic fits a new membrane cartridge** (made at the vehicle parts bench) when it is spent. The button says how much is left to treat and how much membrane is left.
 
 ## Busbar generator set
