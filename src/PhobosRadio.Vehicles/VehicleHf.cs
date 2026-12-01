@@ -129,7 +129,7 @@ public static class VehicleHf
     /// <summary>Whether the vehicle is on the move: in a convoy that is travelling, or driving on a map.</summary>
     public static bool Moving(VehiclePawn vehicle) =>
         vehicle.Spawned ? vehicle.vehiclePather is { Moving: true }
-        : vehicle.GetVehicleCaravan() is { } convoy ? RoadWork.Moving(convoy)
+        : vehicle.GetVehicleCaravan() is { } convoy ? VehicleMotion.Moving(convoy)
         // Radio 0.95.0: in the air its engines run.
         : vehicle.GetAerialVehicle() is { Flying: true };
 

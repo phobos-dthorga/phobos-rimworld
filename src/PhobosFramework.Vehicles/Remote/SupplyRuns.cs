@@ -350,7 +350,7 @@ public sealed class CompPhobosSupplyRun : VehicleComp
             Head(convoy, next);
             return;
         }
-        if (VehicleAutoDrive.HeadingFor(Vehicle, exitCell) && VehicleAutoDrive.Moving(Vehicle)) return;
+        if (VehicleAutoDrive.HeadingFor(Vehicle, exitCell) && VehicleMotion.Moving(Vehicle)) return;
         if (VehicleAutoDrive.CannotDrive(Vehicle) is { } refused || !VehicleAutoDrive.StartEngine(Vehicle, out _) || !VehicleAutoDrive.DriveTo(Vehicle, exitCell))
         {
             exitCell = IntVec3.Invalid;
@@ -413,7 +413,7 @@ public sealed class CompPhobosSupplyRun : VehicleComp
             Parked();
             return;
         }
-        if (VehicleAutoDrive.HeadingFor(Vehicle, parkTarget) && VehicleAutoDrive.Moving(Vehicle)) return;
+        if (VehicleAutoDrive.HeadingFor(Vehicle, parkTarget) && VehicleMotion.Moving(Vehicle)) return;
         if (parkTries++ >= MostParkTries || VehicleAutoDrive.CannotDrive(Vehicle) != null || !VehicleAutoDrive.StartEngine(Vehicle, out _)
             || !VehicleAutoDrive.DriveTo(Vehicle, parkTarget))
             Parked();

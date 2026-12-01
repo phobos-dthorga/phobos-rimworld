@@ -145,7 +145,7 @@ public sealed partial class CompPhobosHitch : VehicleComp
         // The vehicle that drives the line, not this one: towed, its own wheels never "move" (the fault-read of 21 Nov 2026, H15: a cart
         // could be coupled behind a plough while the tractor drove).
         VehiclePawn head = HeadOf(Vehicle);
-        if (head.vehiclePather is { Moving: true }) return "PhobosHitch_Moving".Translate(head.LabelShort.Named("TRACTOR")).Resolve();
+        if (!VehicleMotion.AtRest(head)) return "PhobosHitch_Moving".Translate(head.LabelShort.Named("TRACTOR")).Resolve();
         return null;
     }
 

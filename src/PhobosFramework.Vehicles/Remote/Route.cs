@@ -610,7 +610,7 @@ public sealed class CompPhobosRoute : VehicleComp
             stopWork = LoopStopWork.Done;
             return;
         }
-        if (VehicleAutoDrive.Moving(Vehicle) && VehicleAutoDrive.HeadingFor(Vehicle, backUpCell)) return;
+        if (VehicleMotion.Moving(Vehicle) && VehicleAutoDrive.HeadingFor(Vehicle, backUpCell)) return;
         var facing = backUpFacing >= 0 ? new Rot4(backUpFacing) : Vehicle.Rotation;
         if (Vehicle.Position == backUpCell)
         {

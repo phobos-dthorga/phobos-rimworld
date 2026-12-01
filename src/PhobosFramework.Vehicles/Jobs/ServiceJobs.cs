@@ -45,7 +45,7 @@ static class ServiceTargets
     }
 
     public static bool Workable(Pawn pawn, VehiclePawn vehicle, bool forced) =>
-        vehicle.Spawned && !vehicle.Drafted && !vehicle.vehiclePather.Moving && !vehicle.IsForbidden(pawn) && (forced || !Phobos.Framework.Environment.AttachedFires.OnFire(vehicle));
+        vehicle.Spawned && !vehicle.Drafted && VehicleMotion.AtRest(vehicle) && !vehicle.IsForbidden(pawn) && (forced || !Phobos.Framework.Environment.AttachedFires.OnFire(vehicle));
 
     /// <summary>
     /// How much of each supply others of the pawn's faction are bringing to this vehicle now, or null for none (Framework 0.340.2). With

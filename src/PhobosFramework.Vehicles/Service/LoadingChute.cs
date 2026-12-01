@@ -23,7 +23,7 @@ public static class LoadingChute
         if (held.Count == 0) return null;
         VehiclePawn? vehicle = VehicleAt(chute.Spout, map, building.Faction);
         if (vehicle == null) return "PhobosVehicleSystems_ChuteNoVehicle".Translate().Resolve();
-        if (vehicle.vehiclePather is { Moving: true }) return "PhobosVehicleSystems_ChuteVehicleMoving".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve();
+        if (!VehicleMotion.AtRest(vehicle)) return "PhobosVehicleSystems_ChuteVehicleMoving".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve();
         double free = vehicle.GetStatValue(VehicleStatDefOf.CargoCapacity) - MassUtility.InventoryMass(vehicle);
         int passed = 0;
         foreach (Thing thing in held)

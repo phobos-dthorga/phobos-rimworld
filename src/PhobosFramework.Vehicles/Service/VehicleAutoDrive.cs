@@ -227,8 +227,6 @@ public static class VehicleAutoDrive
     /// <summary>Whether it is on a drive somewhere else: a Goto the player or someone else gave.</summary>
     public static bool HeadingElsewhere(VehiclePawn vehicle, IntVec3 cell) => vehicle.CurJobDef == JobDefOf.Goto && vehicle.CurJob.targetA.Cell != cell;
 
-    /// <summary>Whether it is rolling now.</summary>
-    public static bool Moving(VehiclePawn vehicle) => vehicle.vehiclePather is { Moving: true };
 
     /// <summary>Stops our drive where it is; another order is left alone.</summary>
     public static void Halt(VehiclePawn vehicle, IntVec3 cell)
@@ -242,6 +240,6 @@ public static class VehicleAutoDrive
     public static void ClearOrders(VehiclePawn vehicle)
     {
         if (vehicle.CurJobDef == JobDefOf.Goto) vehicle.jobs.EndCurrentJob(JobCondition.InterruptForced);
-        if (Moving(vehicle)) vehicle.vehiclePather?.StopDead();
+        if (VehicleMotion.Moving(vehicle)) vehicle.vehiclePather?.StopDead();
     }
 }

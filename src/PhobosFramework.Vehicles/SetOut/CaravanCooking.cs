@@ -7,6 +7,7 @@ using UnityEngine;
 using Vehicles;
 using Vehicles.World;
 using Verse;
+using Phobos.Framework.WorldMap;
 
 namespace Phobos.VehicleSystems;
 
@@ -254,7 +255,7 @@ public class PhobosCaravanCooking : WorldComponent
 
         // Whoever the recipe's own work type and speed allow: the game's simple meal names cooking and cooking speed.
         List<Pawn> cooks = caravan.PawnsListForReading
-            .Where(p => p.RaceProps.Humanlike && !p.Downed && !p.Dead && p.skills != null
+            .Where(p => CaravanHands.CanWork(p) && p.skills != null
                 && (recipe.requiredGiverWorkType == null || !p.WorkTypeIsDisabled(recipe.requiredGiverWorkType))
                 && (recipe.workSpeedStat == null || p.GetStatValue(recipe.workSpeedStat) > 0f)
                 && (crews == null || !crews.Contains(p)))

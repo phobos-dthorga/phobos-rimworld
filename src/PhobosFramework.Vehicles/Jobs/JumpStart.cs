@@ -8,6 +8,7 @@ using Vehicles;
 using Vehicles.World;
 using Verse;
 using Verse.AI;
+using Phobos.Framework.WorldMap;
 
 namespace Phobos.VehicleSystems;
 
@@ -118,7 +119,7 @@ public static class JumpStarts
             defaultDesc = "PhobosVehicleSystems_CaravanJumpStartDesc".Translate(vehicle).Resolve(),
             icon = SystemIcons.For("Phobos/VehicleSystems/JumpStart"),
         };
-        Pawn? helper = caravan.PawnsListForReading.FirstOrDefault(p => p is not VehiclePawn && p.IsColonist && !p.Downed);
+        Pawn? helper = CaravanHands.Best(caravan, null);
         if (route.Missing == JumpStartMissing.Kit)
         {
             command.Disable("PhobosVehicleSystems_CannotJumpStartNoKitCaravan".Translate(vehicle).Resolve());

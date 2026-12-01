@@ -57,7 +57,7 @@ public static class Depots
     public static string? LeaveRefusal(VehicleCaravan caravan)
     {
         if (caravan.Faction != Faction.OfPlayer) return "PhobosDepot_NotOurs".Translate().Resolve();
-        if (caravan.vehiclePather is { MovingNow: true }) return "PhobosDepot_Moving".Translate().Resolve();
+        if (VehicleMotion.Moving(caravan)) return "PhobosDepot_Moving".Translate().Resolve();
         if (CargoRefuel.NoLandingReason(caravan.Tile) is { } ground) return ground;
         foreach (WorldObject thing in Find.WorldObjects.ObjectsAt(caravan.Tile))
         {
@@ -172,7 +172,7 @@ public static class Depots
     /// must stand on the depot's tile; the hitch says the rest.</summary>
     public static string? HookUpRefusal(VehicleCaravan caravan, VehiclePawn tractor, VehiclePawn? trailer)
     {
-        if (caravan.vehiclePather is { MovingNow: true }) return "PhobosDepot_Moving".Translate().Resolve();
+        if (VehicleMotion.Moving(caravan)) return "PhobosDepot_Moving".Translate().Resolve();
         if (tractor.GetComp<CompPhobosHitch>() is not { } hitch) return "PhobosHitch_NotFitted".Translate(tractor.LabelShort.Named("TRACTOR")).Resolve();
         if (trailer == null) return hitch.Refusal();
         if (At(caravan.Tile) is not { } depot || !depot.Vehicles.Contains(trailer)) return "PhobosDepot_NoDepotHere".Translate().Resolve();

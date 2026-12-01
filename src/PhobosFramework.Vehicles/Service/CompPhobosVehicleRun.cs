@@ -83,7 +83,7 @@ public abstract class CompPhobosVehicleRun : VehicleComp, IVehicleWantsDriver
             lastPosition = Vehicle.Position;
             lastMovedTick = now;
         }
-        bool underWay = engineOn && !otherOrders && (VehicleAutoDrive.HeadingFor(Vehicle, standCell) || VehicleAutoDrive.Moving(Vehicle));
+        bool underWay = engineOn && !otherOrders && (VehicleAutoDrive.HeadingFor(Vehicle, standCell) || VehicleMotion.Moving(Vehicle));
         return VehicleRunRule.Watch(engineOn, otherOrders, underWay, now - lastMovedTick, StuckTicks, Vehicle.Position == standCell);
     }
 

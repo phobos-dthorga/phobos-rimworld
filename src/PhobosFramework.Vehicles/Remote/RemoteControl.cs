@@ -295,7 +295,7 @@ public sealed class CompPhobosRemoteControl : VehicleComp
         }
         var before = state;
         var after = RemoteControlRule.Next(before, want, link.Linked, lostSinceTick < 0 ? 0 : now - lostSinceTick,
-            PhobosRemoteControlRulesDef.Current.lostLinkDelayTicks, choice, VehicleAutoDrive.Moving(vehicle), kitDown);
+            PhobosRemoteControlRulesDef.Current.lostLinkDelayTicks, choice, VehicleMotion.Moving(vehicle), kitDown);
         if (after == before) return;
         state = after;
         Changed(vehicle, before, after, kitDown);

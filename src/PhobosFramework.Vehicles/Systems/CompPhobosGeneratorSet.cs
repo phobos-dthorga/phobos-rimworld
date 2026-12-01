@@ -542,7 +542,7 @@ public class CompPhobosGeneratorSet : CompPhobosSetUp, IVehicleEngineDemand, IVe
         if (!target.Spawned || target.Map != Vehicle.Map) return "PhobosVehicleSystems_LeadNotHere".Translate(name).Resolve();
         if (target.GetComp<CompPhobosVehicleSystems>()?.HasLeadBattery() != true) return "PhobosVehicleSystems_LeadNoBattery".Translate(name).Resolve();
         if (ServiceLeads.SourceFor(target) is { } other && other != this) return "PhobosVehicleSystems_LeadTaken".Translate(name, other.Vehicle.LabelShort.Named("SOURCE")).Resolve();
-        if (target.vehiclePather != null && target.vehiclePather.Moving) return "PhobosVehicleSystems_LeadMoving".Translate(name).Resolve();
+        if (!VehicleMotion.AtRest(target)) return "PhobosVehicleSystems_LeadMoving".Translate(name).Resolve();
         if (!InReach(target)) return "PhobosVehicleSystems_LeadTooFar".Translate(name, LeadReach.Named("CELLS")).Resolve();
         return null;
     }

@@ -320,7 +320,7 @@ public sealed class CompPhobosCamp : VehicleComp, IThingHolder, IVehicleLookSwit
         NamedArgument name = Vehicle.LabelShort.Named("VEHICLE");
         if (bunkSleeper != pawn || !BunkFitted) return "PhobosBunk_NotTheirs".Translate(name).Resolve();
         if (!Vehicle.Spawned || Vehicle.Map != pawn.MapHeld) return "PhobosCamp_NotHere".Translate(name).Resolve();
-        if (Vehicle.vehiclePather is { Moving: true } || Vehicle.Drafted) return "PhobosBunk_Running".Translate(name).Resolve();
+        if (!VehicleMotion.AtRest(Vehicle) || Vehicle.Drafted) return "PhobosBunk_Running".Translate(name).Resolve();
         if (Phobos.Framework.Environment.AttachedFires.OnFire(Vehicle)) return "PhobosBunk_Burning".Translate(name).Resolve();
         if (GenHostility.AnyHostileActiveThreatToPlayer(Vehicle.Map, countDormantPawnsAsHostile: false)) return "PhobosBunk_Danger".Translate().Resolve();
         if (PassengerSeat() == null) return "PhobosBunk_NoSeat".Translate(name).Resolve();
@@ -919,8 +919,7 @@ public sealed class CompPhobosCamp : VehicleComp, IThingHolder, IVehicleLookSwit
         NamedArgument name = Vehicle.LabelShort.Named("VEHICLE");
         if (!Vehicle.Spawned) return "PhobosCamp_NotHere".Translate(name).Resolve();
         if (IsPitched) return "PhobosCamp_AlreadyUp".Translate(name).Resolve();
-        if (Vehicle.vehiclePather is { Moving: true }) return "PhobosCamp_Moving".Translate(name).Resolve();
-        if (OnMapFlight.Airborne(Vehicle)) return "PhobosCamp_Moving".Translate(name).Resolve();
+        if (!VehicleMotion.AtRest(Vehicle)) return "PhobosCamp_Moving".Translate(name).Resolve();
         if (Hitches.Towing(Vehicle) is { } towedBy) return "PhobosTrailer_SetUpWhileTowed".Translate(name, towedBy.Vehicle.LabelShort.Named("TRACTOR")).Resolve();
         if (!HasCampGear) return "PhobosCamp_NothingToSetOut".Translate(name).Resolve();
         return CurrentPlan?.refusal;

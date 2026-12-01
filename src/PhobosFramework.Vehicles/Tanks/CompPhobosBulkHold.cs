@@ -92,10 +92,10 @@ public class CompPhobosBulkHold : VehicleComp, IBulkHold, IVehicleCarriedLoad
     {
         NamedArgument name = Vehicle.LabelShort.Named("VEHICLE");
         if (!Vehicle.Spawned) return "PhobosBulk_NotOnMap".Translate(name).Resolve();
-        if (Vehicle.vehiclePather is { Moving: true }) return "PhobosBulk_StandStill".Translate(name).Resolve();
+        if (!VehicleMotion.AtRest(Vehicle)) return "PhobosBulk_StandStill".Translate(name).Resolve();
         // Towed, its own wheels never "move": the hitch sets it down cell by cell behind the vehicle that drives (the fault-read of 21
         // Nov 2026, B4: a chaser bin poured, and laid a trail of heaps, while its tractor drove).
-        if (CompPhobosHitch.HeadOf(Vehicle) is { } head && head != Vehicle && head.vehiclePather is { Moving: true })
+        if (CompPhobosHitch.HeadOf(Vehicle) is { } head && head != Vehicle && !VehicleMotion.AtRest(head))
         {
             return "PhobosBulk_StandStill".Translate(name).Resolve();
         }

@@ -54,7 +54,7 @@ public static class ConvoyRadio
 
     /// <summary>The convoy's mast height now: a Datum's boom raised at a halt, or nothing.</summary>
     public static float Mast(Caravan convoy) =>
-        WorldComponent_PhobosRoadWork.Current?.JobOf<RoadMast>(convoy) is { heldUp: null } && !RoadWork.Moving(convoy) ? MastMetres : 0f;
+        WorldComponent_PhobosRoadWork.Current?.JobOf<RoadMast>(convoy) is { heldUp: null } && !VehicleMotion.Moving(convoy) ? MastMetres : 0f;
 
     /// <summary>The convoy's reach home, or null with no radio tie-in or no radio to ask with; kept for a tenth of a game hour.</summary>
     public static ConvoyReach? Of(Caravan convoy)

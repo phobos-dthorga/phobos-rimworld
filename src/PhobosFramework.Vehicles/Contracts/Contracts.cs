@@ -6,6 +6,7 @@ using RimWorld.Planet;
 using Vehicles;
 using Vehicles.World;
 using Verse;
+using Phobos.Framework.WorldMap;
 
 namespace Phobos.VehicleSystems;
 
@@ -367,10 +368,7 @@ public static class Contracts
         TankLarder.Vehicles(caravan).Where(v => Fits(def, v)).OrderByDescending(v => v.CompFueledTravel?.Fuel ?? 0f).FirstOrDefault();
 
     /// <summary>The caravan's best hand for the work: a person fit to work, with the most of the contract's skill.</summary>
-    static Pawn? BestHand(PhobosContractDef def, Caravan caravan) => caravan.PawnsListForReading
-        .Where(p => p.RaceProps.Humanlike && p.Faction == Faction.OfPlayer && !p.Downed && !p.Dead && p.skills != null
-            && (def.skill == null || !p.skills.GetSkill(def.skill).TotallyDisabled))
-        .OrderByDescending(p => def.skill == null ? 0 : p.skills.GetSkill(def.skill).Level).FirstOrDefault();
+    static Pawn? BestHand(PhobosContractDef def, Caravan caravan) => CaravanHands.Best(caravan, def.skill);
 
     /// <summary>Why this caravan cannot do the work now, in-world, or null; with the vehicle and the hand that would.</summary>
     public static string? WorkRefusal(WorldObjectComp_PhobosContract contract, Caravan caravan, out VehiclePawn? vehicle, out Pawn? hand)

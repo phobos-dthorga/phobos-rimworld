@@ -225,7 +225,7 @@ public sealed class CompPhobosSling : VehicleComp, IThingHolder, IKeepsTicking
             return "PhobosSling_TooFar".Translate(load.LabelShort.Named("LOAD"), Rules.slingReachCells.Named("CELLS")).Resolve();
         }
         if (load.OccupiedRect().Any(cell => cell.Roofed(load.Map))) return "PhobosSling_Roofed".Translate(load.LabelShort.Named("LOAD")).Resolve();
-        if (load.vehiclePather != null && load.vehiclePather.Moving) return "PhobosSling_Moving".Translate(load.LabelShort.Named("LOAD")).Resolve();
+        if (!VehicleMotion.AtRest(load)) return "PhobosSling_Moving".Translate(load.LabelShort.Named("LOAD")).Resolve();
         // A vehicle getting ready to leave in a caravan belongs to that group's orders; lifted off the map, the group would go on ordering
         // a vehicle that is not there.
         if (load.GetLord() != null) return "PhobosSling_UnderOrders".Translate(load.LabelShort.Named("LOAD")).Resolve();

@@ -215,7 +215,7 @@ public static class CaravanDrinking
         return found;
     }
 
-    static bool StandingStill(Caravan caravan) => caravan is VehicleCaravan vehicles ? !vehicles.vehiclePather.MovingNow : !caravan.pather.MovingNow;
+    static bool StandingStill(Caravan caravan) => !VehicleMotion.Moving(caravan);
 
     /// <summary>
     /// A shower on the road is hot while the packed water heater has chemfuel, and Dubs' own check then follows (a hot shower eases

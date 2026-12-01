@@ -35,6 +35,17 @@ Split attention
   work: shown in the health tab, it slows all their work by about 15% until it ends. The radio's calls on the go are its first use
   (advising and teaching by radio while working). Not yet tested in game.
 
+### Fixed
+
+- **A flying vehicle is never "at rest"** (the owner's card of 1 Dec 2026, from a sweep of repeated rules): hitching, recovery, the loading
+  chute, servicing, the generator lead, sling loads, bulk holds, bay trips, bunks, camping and stretchers all wait until it lands, as visits
+  already did. Every one of these refusals now asks one rule. Not yet tested in game.
+- **Prisoners are never picked to cook on the road**: road work, contracts, repairs, jump-starts and cooking now pick from the same people,
+  colonists and slaves of yours (the owner's card), so a slave can also help with repairs and jump-starts. Not yet tested in game.
+- **A convoy resting for the night can use a garage**, as depots and repairs already allowed. Not yet tested in game.
+- **Tending on a stretcher follows the same doctor rule as everywhere else** (the owner's card, "core rule plus hands"): Doctor work switched
+  on, awake, and working hands, which every doctor pick now asks; a colony mechanoid that doctors may tend there too. Not yet tested in game.
+
 ### Save compatibility
 
 - Safe to add to a save; the condition is saved with the colonist and goes by itself when nothing holds it.

@@ -90,7 +90,7 @@ public static class AmbushChoices
     /// <summary>Whether this ambush asks the player first: a convoy of the player's vehicles on the move, with the setting on.</summary>
     public static bool Offers(IncidentParms parms) =>
         !running && GameAmbush != null && VehicleSystemsMod.Settings.ambushChoices && parms.target is VehicleCaravan convoy && convoy.Faction == Faction.OfPlayer
-        && RoadWork.Moving(convoy);
+        && VehicleMotion.Moving(convoy);
 
     public readonly struct Odds
     {

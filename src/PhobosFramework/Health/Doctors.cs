@@ -17,7 +17,9 @@ public static class Doctors
     public static bool CanDoctorNow(Pawn pawn) =>
         (pawn.IsFreeColonist || pawn.IsColonyMech) && !pawn.Downed && !pawn.Dead && pawn.Awake() && !pawn.InMentalState && !pawn.InBed()
         && pawn.workSettings != null && pawn.workSettings.WorkIsActive(WorkTypeDefOf.Doctor)
-        && !pawn.WorkTypeIsDisabled(WorkTypeDefOf.Doctor);
+        && !pawn.WorkTypeIsDisabled(WorkTypeDefOf.Doctor)
+        // Framework 0.399.0 (the owner's card of 1 Dec 2026, "core rule plus hands"): tending needs working hands, as the stretcher asked.
+        && pawn.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation);
 
     /// <summary>
     /// A doctor's Medicine level: their skill, or a mechanoid's fixed level for all its work (the game's <c>mechFixedSkillLevel</c>, 10

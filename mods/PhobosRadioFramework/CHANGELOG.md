@@ -54,6 +54,7 @@ Calls on the go
   else changes in play.
 - **Every desk job sits down the same way**: walking to a seat, facing the desk, the chair's comfort and hanging up when the station
   is full are one shared step for all twenty desk and console jobs. Nothing changes in play; a job saved mid-way keeps its seat.
+- **Convoys on the radio ask the Framework's one "is it moving" rule**: nothing changes in play.
 - **One rule for who can use a radio**: awake, up, in their right mind and, for a spoken call, able to talk and hear, asked the same
   way everywhere; each feature's own extras (not drafted, not in bed) stay as they were. Working an orbit bounce and sending a picture
   are typed and watched, so they still need no voice, at the desk or on a hand-held. Nothing changes in play.

@@ -341,7 +341,7 @@ public sealed class ConvoyReachSource : IConvoyReachSource
 
     public static string? MastRefusal(Caravan convoy)
     {
-        if (RoadWork.Moving(convoy)) return "PhobosRadio_RelayRefuseMoving".Translate().Resolve();
+        if (VehicleMotion.Moving(convoy)) return "PhobosRadio_RelayRefuseMoving".Translate().Resolve();
         if (WorldObject_PhobosRelayMast.At(convoy.Tile)) return "PhobosRadio_RelayRefuseHere".Translate().Resolve();
         int steel = Carried(convoy, ThingDefOf.Steel).Sum(t => t.stackCount);
         int components = Carried(convoy, ThingDefOf.ComponentIndustrial).Sum(t => t.stackCount);
@@ -405,7 +405,7 @@ public sealed class VehicleRelaySource : IRelaySource
         if (Find.WorldObjects == null) yield break;
         foreach (WorldObject place in Find.WorldObjects.AllWorldObjects)
         {
-            if (place is VehicleCaravan convoy && convoy.Faction == Faction.OfPlayer && !RoadWork.Moving(convoy))
+            if (place is VehicleCaravan convoy && convoy.Faction == Faction.OfPlayer && !VehicleMotion.Moving(convoy))
             {
                 if (ConvoyReachSource.ConvoyEnd(convoy, ConvoyRadio.Mast(convoy)) is { } end) yield return end;
             }

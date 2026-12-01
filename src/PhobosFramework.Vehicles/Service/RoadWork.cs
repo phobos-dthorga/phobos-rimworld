@@ -7,6 +7,7 @@ using UnityEngine;
 using Vehicles;
 using Vehicles.World;
 using Verse;
+using Phobos.Framework.WorldMap;
 
 namespace Phobos.VehicleSystems;
 
@@ -418,7 +419,7 @@ public static class RoadWork
     {
         foreach (Caravan caravan in Find.WorldObjects.Caravans)
         {
-            if (caravan is not VehicleCaravan convoy || convoy.Faction != Faction.OfPlayer || !Moving(convoy)) continue;
+            if (caravan is not VehicleCaravan convoy || convoy.Faction != Faction.OfPlayer || !VehicleMotion.Moving(convoy)) continue;
             SurveyStep(convoy);
             // Framework 0.325.0 (EM43, EM39): the ground under a convoy reaching a new tile.
             if (work.Reached(convoy, out PlanetTile tile)) RoadGround.Entered(work, convoy, tile);
@@ -426,10 +427,6 @@ public static class RoadWork
         foreach (RoadHaltJob job in work.Jobs.ToList()) JobStep(work, job);
     }
 
-    /// <summary>Whether a convoy is driving now (Vehicle Framework's own pather; the game's reads still).</summary>
-    // Framework 0.353.0: a caravan on foot moves by the game's own pather (a caravan with a radio can now put up a relay mast, at a halt).
-    public static bool Moving(Caravan caravan) =>
-        caravan is VehicleCaravan vehicles ? vehicles.vehiclePather?.MovingNow == true : caravan.pather?.MovingNow == true;
 
     /// <summary>The convoy's people in a driving seat now.</summary>
     static HashSet<Pawn> Drivers(Caravan caravan) => TankLarder.Vehicles(caravan).SelectMany(VehicleStory.Drivers).ToHashSet();
@@ -438,10 +435,7 @@ public static class RoadWork
     public static Pawn? Hand(Caravan caravan, SkillDef skill, bool notDriving)
     {
         HashSet<Pawn>? drivers = notDriving ? Drivers(caravan) : null;
-        return caravan.PawnsListForReading
-            .Where(p => p.RaceProps.Humanlike && p.Faction == Faction.OfPlayer && !p.Downed && !p.Dead && p.skills != null
-                && !p.skills.GetSkill(skill).TotallyDisabled && (drivers == null || !drivers.Contains(p)))
-            .OrderByDescending(p => p.skills.GetSkill(skill).Level).FirstOrDefault();
+        return CaravanHands.Best(caravan, skill, drivers == null ? null : p => !drivers.Contains(p));
     }
 
     // ---- Halt jobs: started, stepped and ended the same way ----
@@ -449,7 +443,7 @@ public static class RoadWork
     /// <summary>Why no halt job can run on this convoy here, or null: shared by every job's refusal.</summary>
     static string? HaltRefusal(Caravan caravan)
     {
-        if (Moving(caravan)) return "PhobosRoadWork_BoreMoving".Translate().Resolve();
+        if (VehicleMotion.Moving(caravan)) return "PhobosRoadWork_BoreMoving".Translate().Resolve();
         if (CaravanVisitUtility.SettlementVisitedNow(caravan) != null) return "PhobosRoadWork_BoreSettlement".Translate().Resolve();
         return null;
     }
@@ -484,7 +478,7 @@ public static class RoadWork
             work.Remove(job);
             return;
         }
-        if (Moving(caravan))
+        if (VehicleMotion.Moving(caravan))
         {
             End(job, job.LeftText(), MessageTypeDefOf.CautionInput);
             return;
@@ -915,7 +909,7 @@ public static class RoadWork
             return "PhobosFleet_DoingAmbushWait".Translate(time.Named("TIME")).Resolve();
         }
         if (work.JobOn(vehicle) is { } job) return job.heldUp != null ? "PhobosRoadWork_InspectJobHeldUp".Translate(job.heldUp.Named("REASON")).Resolve() : job.InspectLine();
-        if (!Moving(convoy)) return null;
+        if (!VehicleMotion.Moving(convoy)) return null;
         if (work.Spreaders.Contains(vehicle)) return "PhobosFleet_DoingGritting".Translate().Resolve();
         if (vehicle.GetComp<CompPhobosSurveyTruck>() is { RoadSurvey: true, LongRangeFitted: true }) return "PhobosFleet_DoingRoadSurvey".Translate().Resolve();
         return null;

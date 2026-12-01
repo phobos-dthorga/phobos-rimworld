@@ -49,7 +49,7 @@ public static class LitterService
     public static string? SwitchOnRefusal(CompPhobosLitter litter)
     {
         NamedArgument vehicle = litter.Vehicle.LabelShort.Named("VEHICLE");
-        if (litter.Vehicle.vehiclePather is { Moving: true }) return "PhobosLitter_Moving".Translate(vehicle).Resolve();
+        if (!VehicleMotion.AtRest(litter.Vehicle)) return "PhobosLitter_Moving".Translate(vehicle).Resolve();
         if (OnMapFlight.Airborne(litter.Vehicle)) return "PhobosLitter_Airborne".Translate(vehicle).Resolve();
         return null;
     }

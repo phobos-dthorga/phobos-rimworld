@@ -163,7 +163,7 @@ public sealed partial class CompPhobosHitch
         if (pending != null) return "PhobosRecovery_WaitingToHitch".Translate(Vehicle.LabelShort.Named("TRACTOR"), pending.LabelShort.Named("TOWED")).Resolve();
         if (Hitches.Towing(Vehicle) is { } by) return "PhobosRecovery_BeingTowed".Translate(Vehicle.LabelShort.Named("TRACTOR"), by.Vehicle.LabelShort.Named("TOW")).Resolve();
         if (Vehicle.AllPawnsAboard.Count == 0) return "PhobosRecovery_NobodyAboard".Translate(Vehicle.LabelShort.Named("TRACTOR")).Resolve();
-        if (Vehicle.vehiclePather is { Moving: true }) return "PhobosHitch_Moving".Translate(Vehicle.LabelShort.Named("TRACTOR")).Resolve();
+        if (!VehicleMotion.AtRest(Vehicle)) return "PhobosHitch_Moving".Translate(Vehicle.LabelShort.Named("TRACTOR")).Resolve();
         return WinchFeedRefusal();
     }
 
@@ -195,7 +195,7 @@ public sealed partial class CompPhobosHitch
         if (Beside(stuck)) return "PhobosRecovery_AlreadyBeside".Translate(stuck.LabelShort.Named("TOWED"), Vehicle.LabelShort.Named("TRACTOR")).Resolve();
         if (stuck is VehiclePawn moving)
         {
-            if (moving.vehiclePather is { Moving: true }) return "PhobosRecovery_TowedMoving".Translate(stuck.LabelShort.Named("TOWED")).Resolve();
+            if (!VehicleMotion.AtRest(moving)) return "PhobosRecovery_TowedMoving".Translate(stuck.LabelShort.Named("TOWED")).Resolve();
             // Framework 0.120.5 (fault-read H7): as the hitch refuses since 0.111.0, the winch leaves a vehicle set up for work where it stands.
             if (SetUpRefusal(moving) is { } setUp) return setUp;
         }

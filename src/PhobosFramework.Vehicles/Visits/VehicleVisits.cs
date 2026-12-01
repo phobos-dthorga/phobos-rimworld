@@ -223,7 +223,7 @@ public static class VehicleVisits
         VehiclePawn vehicle = comp.Vehicle;
         if (!Enabled || !comp.OpenToColony) return false;
         if (!vehicle.Spawned || vehicle.Map != pawn.Map || vehicle.Faction != Faction.OfPlayer) return false;
-        if (vehicle.Drafted || vehicle.vehiclePather is { Moving: true } || OnMapFlight.Airborne(vehicle)) return false;
+        if (vehicle.Drafted || !VehicleMotion.AtRest(vehicle)) return false;
         if (Phobos.Framework.Environment.AttachedFires.OnFire(vehicle)) return false;
         if (climbIn && FreeSeat(vehicle, pawn) == null) return false;
         return pawn.CanReach(vehicle, PathEndMode.Touch, Danger.Some);
@@ -447,7 +447,7 @@ public static class VehicleVisits
         if (!Enabled || !comp.OpenToColony) return "";
         if (GenHostility.AnyHostileActiveThreatToPlayer(vehicle.Map, countDormantPawnsAsHostile: false)) return "PhobosVisit_OutDanger";
         if (Phobos.Framework.Environment.AttachedFires.OnFire(vehicle)) return "PhobosVisit_OutFire";
-        if (vehicle.Drafted || vehicle.vehiclePather is { Moving: true }) return "PhobosVisit_OutMoving";
+        if (vehicle.Drafted || !VehicleMotion.AtRest(vehicle)) return "PhobosVisit_OutMoving";
         if (visit.def != VehicleVisitDefOf.PhobosVisit_Warm && HealthAIUtility.ShouldSeekMedicalRest(pawn)) return "PhobosVisit_OutUnwell";
         if (pawn.InMentalState) return "";
         if (VisitRule.OverTime(visit.since, Find.TickManager.TicksGame, visit.def.maxHours, GenDate.TicksPerHour)) return "";

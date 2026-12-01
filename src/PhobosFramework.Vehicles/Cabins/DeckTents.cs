@@ -149,7 +149,7 @@ public static class DeckTents
         NamedArgument name = vehicle.LabelShort.Named("VEHICLE");
         if (!camp.DeckTentFitted || !camp.IsTentSleeper(pawn)) return "PhobosBunk_NotTheirs".Translate(name).Resolve();
         if (!vehicle.Spawned || vehicle.Map != pawn.MapHeld) return "PhobosCamp_NotHere".Translate(name).Resolve();
-        if (vehicle.vehiclePather is { Moving: true } || vehicle.Drafted) return "PhobosBunk_Running".Translate(name).Resolve();
+        if (!VehicleMotion.AtRest(vehicle) || vehicle.Drafted) return "PhobosBunk_Running".Translate(name).Resolve();
         if (InDanger(vehicle)) return "PhobosBunk_Danger".Translate().Resolve();
         if (!VehicleCabins.Offered(vehicle)) return "PhobosCamp_NotHere".Translate(name).Resolve();
         if (VehicleCabins.EnterRefusal(vehicle) is { } refusal) return refusal;

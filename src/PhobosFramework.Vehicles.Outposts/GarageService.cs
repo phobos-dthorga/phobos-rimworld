@@ -30,7 +30,7 @@ public static class GarageService
     public static string? ConvoyRefusal(VehicleCaravan convoy)
     {
         if (convoy.VehiclesListForReading.Count == 0) return "PhobosGarage_RefusedNoVehicles".Translate();
-        if (convoy.vehiclePather.Moving) return "PhobosGarage_RefusedMoving".Translate();
+        if (VehicleMotion.Moving(convoy)) return "PhobosGarage_RefusedMoving".Translate();
         if (convoy.AerialVehicle || convoy.VehiclesListForReading.Any(v => !v.VehicleDef.canCaravan)) return "PhobosGarage_RefusedAircraft".Translate();
         return null;
     }

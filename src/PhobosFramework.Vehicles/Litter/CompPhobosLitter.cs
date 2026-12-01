@@ -85,7 +85,7 @@ public sealed class CompPhobosLitter : VehicleComp, IThingHolder, IKeepsTicking
         // Framework 0.335.0 (EM21(d)): an enemy is taken only where the game would let your people capture them, and is captured aboard.
         if (patient.HostileTo(Faction.OfPlayer) && !Capturable(patient)) return "PhobosLitter_Hostile".Translate(patient.LabelShort.Named("PATIENT")).Resolve();
         if (!Vehicle.Spawned || patient.MapHeld != Vehicle.Map) return "PhobosLitter_NotHere".Translate(vehicle).Resolve();
-        if (Vehicle.vehiclePather is { Moving: true }) return "PhobosLitter_Moving".Translate(vehicle).Resolve();
+        if (!VehicleMotion.AtRest(Vehicle)) return "PhobosLitter_Moving".Translate(vehicle).Resolve();
         // A helicopter that flies on the map by itself (the Hind) is spawned while in the air: nobody is carried up to it.
         if (OnMapFlight.Airborne(Vehicle)) return "PhobosLitter_Airborne".Translate(vehicle).Resolve();
         return null;
@@ -240,10 +240,8 @@ public sealed class CompPhobosLitter : VehicleComp, IThingHolder, IKeepsTicking
         }
     }
 
-    static bool CanTend(Pawn doctor) =>
-        doctor.RaceProps.Humanlike && doctor.Faction == Faction.OfPlayer && !doctor.Downed && !doctor.Dead && !doctor.InMentalState
-        && (doctor.story == null || !doctor.WorkTypeIsDisabled(WorkTypeDefOf.Doctor))
-        && doctor.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation);
+    // Framework 0.399.0 (the owner's card of 1 Dec 2026): the core's one rule for who can doctor now, which needs working hands too.
+    static bool CanTend(Pawn doctor) => Phobos.Framework.Health.Doctors.CanDoctorNow(doctor);
 
     Medicine? BestMedicine(Pawn patient)
     {
@@ -339,7 +337,7 @@ public sealed class CompPhobosLitter : VehicleComp, IThingHolder, IKeepsTicking
             icon = SystemIcons.For("Phobos/VehicleSystems/Litter/Unload"),
             action = () => UnloadAll(),
         };
-        if (Vehicle.vehiclePather is { Moving: true }) unload.Disable("PhobosLitter_Moving".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve());
+        if (!VehicleMotion.AtRest(Vehicle)) unload.Disable("PhobosLitter_Moving".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve());
         else if (OnMapFlight.Airborne(Vehicle)) unload.Disable("PhobosLitter_Airborne".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve());
         yield return unload;
     }
