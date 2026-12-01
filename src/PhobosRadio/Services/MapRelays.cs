@@ -100,8 +100,7 @@ public static class MapRelays
 
     /// <summary>Able to take a call down and pass it on: up, awake, in their right mind, able to hear and talk.</summary>
     private static bool CanRelay(Pawn pawn) =>
-        !pawn.Downed && pawn.Awake() && !pawn.InMentalState && pawn.health.capacities.CapableOf(PawnCapacityDefOf.Talking)
-        && pawn.health.capacities.CapableOf(PawnCapacityDefOf.Hearing);
+        RadioUsers.Able(pawn);
 
     /// <summary>
     /// The relay stops a moment to take the call down (RN19's "who notices"): a short wait, where nothing ordered or urgent is put aside, and

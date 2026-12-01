@@ -44,8 +44,7 @@ public static class RadioSchool
     /// </summary>
     public static bool CanTeach(Pawn teacher)
     {
-        if (teacher.DevelopmentalStage != DevelopmentalStage.Adult || teacher.Downed || !teacher.Awake() || teacher.InMentalState || teacher.Drafted) return false;
-        if (!teacher.health.capacities.CapableOf(PawnCapacityDefOf.Talking) || !teacher.health.capacities.CapableOf(PawnCapacityDefOf.Hearing)) return false;
+        if (teacher.DevelopmentalStage != DevelopmentalStage.Adult || !RadioUsers.Able(teacher) || teacher.Drafted) return false;
         if (teacher.WorkTagIsDisabled(WorkTags.Social) || teacher.skills == null) return false;
         if (Childcare is { } childcare && (teacher.WorkTypeIsDisabled(childcare) || teacher.workSettings == null || !teacher.workSettings.WorkIsActive(childcare))) return false;
         if (RadioAdvice.CallBy(teacher) != null || RadioAdvice.CallOf(teacher) != null || Teaching(teacher) || RadioCallsOnTheGo.Of(teacher) != null) return false;

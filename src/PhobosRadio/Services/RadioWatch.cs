@@ -290,7 +290,7 @@ public static class RadioStandingOrders
             return "PhobosRadioOrders_TraderNotEnough".Translate(silver.Named("SILVER"), station.orderTraderSilver.Named("THRESHOLD")).Resolve();
         if (GameComponent_PhobosRadioDiplomacy.Current?.HasOrderFor(map) == true) return "PhobosRadioOrders_TraderOnWay".Translate().Resolve();
         RadioWatchState state = RadioWatch.Of(map, fresh: true);
-        Pawn? caller = state.AtDesks.Concat(state.OnHandhelds).FirstOrDefault(p => p.health.capacities.CapableOf(PawnCapacityDefOf.Talking));
+        Pawn? caller = state.AtDesks.Concat(state.OnHandhelds).FirstOrDefault(RadioUsers.Talks);
         if (caller == null) return "PhobosRadioOrders_TraderNobody".Translate().Resolve();
         // Radio 0.122.0 (RN26): a faction heard on today's trade net is asked first.
         foreach (FactionDoctorLink link in RadioDiplomacy.InReach(map).OrderByDescending(reached => RadioTradeNet.HeardToday(map, reached.Faction)))

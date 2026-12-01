@@ -16,7 +16,7 @@ namespace Phobos.Radio.Work;
 public abstract class MentalBreakWorker_PhobosOnAir : MentalBreakWorker
 {
     public override bool BreakCanOccur(Pawn pawn) =>
-        RadioAir.Live && pawn.IsColonist && pawn.Spawned && pawn.health.capacities.CapableOf(PawnCapacityDefOf.Talking) && RadioAdvice.InTouch(pawn)
+        RadioAir.Live && pawn.IsColonist && pawn.Spawned && RadioUsers.Talks(pawn) && RadioAdvice.InTouch(pawn)
         && base.BreakCanOccur(pawn);
 
     public override bool TryStart(Pawn pawn, string reason, bool causedByMood)

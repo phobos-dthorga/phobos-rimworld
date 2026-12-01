@@ -155,6 +155,9 @@ Not yet tested in game (rows 948 to 956).
   ending and advice's own call end each other. **The desk jobs are desk-only** (tidied the same day, the owner's card "tidy both now"): a
   job saved mid-call on a hand-held before 0.135.0 carries on as a call on the go (evening, neighbour, lesson), or ends (advice, whose
   calls were never saved). Endings shared with the desk jobs: `RadioContests.SittingEnded`, `RadioExpeditions.NoLuck`, `RadioSstv.SendDone`.
+- **Spoken or not** (found tidying, the owner's card "one 'can talk' rule"): `CallNeeds.Voice`, true by default; the orbit bounce and
+  pictures are weak-signal digital, typed and watched, so they need no voice, as their desk menus always had it. Who can use a radio at
+  all is one rule, `RadioUsers.Able`, which every radio feature now asks.
 - **Split attention** is D'thorga Framework's `SplitAttention` (core, `Phobos.Framework.Work`), held by key, so any mod may use it.
 - **Recreation stays recreation** [A]: the gossip hour, listening to a broadcast and a radio friend's chat are free-time activities, and
   keep their jobs.

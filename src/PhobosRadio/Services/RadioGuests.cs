@@ -59,8 +59,7 @@ public static class RadioGuests
     /// <summary>Whether this pawn is a guest of the colony from another faction that talks on the radio, able to make a call now.</summary>
     public static bool GuestWhoMayCall(Pawn pawn) =>
         pawn.guest is { GuestStatus: GuestStatus.Guest } && pawn.HostFaction == Faction.OfPlayer && pawn.Faction is { IsPlayer: false } faction
-        && FactionDoctors.Talks(faction) && !pawn.Downed && pawn.Awake() && !pawn.InMentalState && !pawn.Drafted
-        && pawn.health.capacities.CapableOf(PawnCapacityDefOf.Talking) && pawn.health.capacities.CapableOf(PawnCapacityDefOf.Hearing);
+        && FactionDoctors.Talks(faction) && RadioUsers.Able(pawn) && !pawn.Drafted;
 
     /// <summary>One guest of each faction in reach goes to a free desk and calls home. Returns how many went.</summary>
     public static int GuestsCallHome(Map map, RadioRulesDef rules)
@@ -123,8 +122,8 @@ public static class RadioGuests
         foreach (Pawn prisoner in map.mapPawns.PrisonersOfColonySpawned.ToList())
         {
             if (prisonersCalled.Contains(prisoner) || prisoner.Faction is not { } faction || !faction.HostileTo(Faction.OfPlayer)) continue;
-            if (!SettlementRadios.HasRadio(faction) || prisoner.Downed || !prisoner.Awake() || prisoner.InMentalState) continue;
-            if (!prisoner.health.capacities.CapableOf(PawnCapacityDefOf.Talking) || !prisoner.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation)) continue;
+            if (!SettlementRadios.HasRadio(faction) || !RadioUsers.Able(prisoner, hear: false)) continue;
+            if (!prisoner.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation)) continue;
             if (PrisonerSet(prisoner) is not { } set) continue;
             TryCall(prisoner, set, faction, map, rules);
         }

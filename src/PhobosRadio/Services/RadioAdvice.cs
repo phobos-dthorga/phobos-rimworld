@@ -361,9 +361,8 @@ public static class RadioAdvice
     /// on, on no other call, and doing nothing more urgent (in bed counts as free: the call needs no job there).</summary>
     public static bool Eligible(Pawn adviser, RadioAdviceDef def)
     {
-        if (adviser.Downed || !adviser.Awake() || adviser.InMentalState || adviser.Drafted || adviser.GetLord() != null) return false;
+        if (!RadioUsers.Able(adviser) || adviser.Drafted || adviser.GetLord() != null) return false;
         if (byAdviser.ContainsKey(adviser) || calls.ContainsKey(adviser) || RadioCallsOnTheGo.Of(adviser) != null) return false;
-        if (!adviser.health.capacities.CapableOf(PawnCapacityDefOf.Talking) || !adviser.health.capacities.CapableOf(PawnCapacityDefOf.Hearing)) return false;
         if (def.workType != null)
         {
             if (adviser.WorkTypeIsDisabled(def.workType) || adviser.workSettings == null || !adviser.workSettings.WorkIsActive(def.workType)) return false;

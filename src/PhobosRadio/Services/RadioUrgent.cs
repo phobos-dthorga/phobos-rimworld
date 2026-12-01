@@ -145,7 +145,7 @@ public static class RadioUrgent
     private static bool CanCall(Pawn pawn, RadioNet net) => AbleToCall(pawn) && MapRelays.ByKit(pawn, net) != RelayClass.None;
 
     /// <summary>Awake and able to talk: whether a colonist can make a call at all, whatever carries it.</summary>
-    private static bool AbleToCall(Pawn pawn) => pawn.Awake() && pawn.health.capacities.CapableOf(PawnCapacityDefOf.Talking);
+    private static bool AbleToCall(Pawn pawn) => pawn.Awake() && RadioUsers.Talks(pawn);
 
     /// <summary>No other colonist able to help within the rules' cells.</summary>
     private static bool Alone(Pawn pawn, Map map, int cells)
@@ -374,8 +374,7 @@ public static class RadioUrgent
         outOfTouch.Clear();
         foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
         {
-            if (pawn.Downed || !pawn.Awake() || pawn.InMentalState || !pawn.health.capacities.CapableOf(PawnCapacityDefOf.Talking)
-                || !pawn.health.capacities.CapableOf(PawnCapacityDefOf.Sight)) continue;
+            if (!RadioUsers.Able(pawn, hear: false) || !pawn.health.capacities.CapableOf(PawnCapacityDefOf.Sight)) continue;
             if (MapRelays.ByKit(pawn, net) != RelayClass.None) reporters.Add(pawn);
             // Radio 0.120.0 (RN19): a hand-held no kit carries, which a colonist in touch may still hear.
             else if (MapRelays.CouldAsk(pawn)) outOfTouch.Add(pawn);

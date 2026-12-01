@@ -28,6 +28,10 @@ public sealed class CallNeeds
     /// <summary>Whether it needs close attention, splitting the caller's attention from their own work while it lasts (the owner's card).</summary>
     public bool Close { get; init; }
 
+    /// <summary>Whether the call is spoken, so the caller must be able to talk and hear; weak-signal digital and pictures are typed and
+    /// watched, and need neither (as the orbit bounce and picture menus always had it).</summary>
+    public bool Voice { get; init; } = true;
+
     /// <summary>Whether the slow-scan camera kit must be at hand (the owner's word: the kit is what lets a hand-held send pictures).</summary>
     public bool Picture { get; init; }
 }
@@ -65,7 +69,7 @@ public static class RadioRoutes
     {
         carrier = null;
         if (!pawn.Spawned || pawn.Map is not { } map) return "PhobosRadioGo_NotInTouch".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
-        if (CannotTalkNow(pawn) is { } now) return now;
+        if (CannotTalkNow(pawn, needs.Voice) is { } now) return now;
         if (CallerRefusal(pawn, needs) is { } caller) return caller;
         if (RadioCallsOnTheGo.Of(pawn) != null || RadioAdvice.CallBy(pawn) != null)
             return "PhobosRadioGo_AlreadyOnCall".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
@@ -98,7 +102,7 @@ public static class RadioRoutes
     public static string? StillHolds(Pawn pawn, Thing? carrier, CallNeeds needs)
     {
         if (!pawn.Spawned || pawn.Map is not { } map) return "PhobosRadioGo_NotInTouch".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
-        if (CannotTalkNow(pawn) is { } now) return now;
+        if (CannotTalkNow(pawn, needs.Voice) is { } now) return now;
         if (!RadioAdvice.InTouch(pawn)) return "PhobosRadioGo_NotInTouch".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
         if (!needs.Afar) return null;
         if (carrier is not { Spawned: true } || carrier.Map != map || !RadioFlare.Works(carrier)) return "CannotUseNoPower".Translate();
@@ -127,13 +131,12 @@ public static class RadioRoutes
     public static bool SameShack(Thing serving, Thing carrier) =>
         serving == carrier || (ShackOf(serving) is { } room && ShackOf(carrier) == room);
 
-    /// <summary>Why this colonist cannot talk on the radio at all now (asleep, downed, in a mental state, unable to talk or hear), or null.</summary>
-    public static string? CannotTalkNow(Pawn pawn)
+    /// <summary>Why this colonist cannot use the radio at all now (asleep, downed, in a mental state; for a spoken call, unable to talk or
+    /// hear), or null: <see cref="RadioUsers"/>' rule, with its reason.</summary>
+    public static string? CannotTalkNow(Pawn pawn, bool voice = true)
     {
-        if (pawn.Dead || pawn.Downed || !pawn.Awake() || pawn.InMentalState)
-            return "PhobosRadioGo_CannotNow".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
-        if (!pawn.health.capacities.CapableOf(PawnCapacityDefOf.Talking) || !pawn.health.capacities.CapableOf(PawnCapacityDefOf.Hearing))
-            return "PhobosRadioCall_CannotTalk".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
+        if (!RadioUsers.Able(pawn, talk: false, hear: false)) return "PhobosRadioGo_CannotNow".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
+        if (voice && !RadioUsers.Able(pawn)) return "PhobosRadioCall_CannotTalk".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
         return null;
     }
 
@@ -146,8 +149,7 @@ public static class RadioRoutes
 
     private static string? CallerRefusal(Pawn pawn, CallNeeds needs)
     {
-        if (!pawn.health.capacities.CapableOf(PawnCapacityDefOf.Talking))
-            return "PhobosRadioCall_CannotTalk".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
+        if (needs.Voice && !RadioUsers.Talks(pawn)) return "PhobosRadioCall_CannotTalk".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
         return needs.Caller?.Invoke(pawn);
     }
 

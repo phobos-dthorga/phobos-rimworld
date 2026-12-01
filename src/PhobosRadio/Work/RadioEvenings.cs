@@ -53,7 +53,7 @@ public class JoyGiver_PhobosBroadcast : JoyGiver
     {
         if (!RadioAir.Live || !pawn.Spawned || !pawn.IsColonist || pawn.Map is not { } map) return null;
         if (!WorldRule.BroadcastHours(GenLocalDate.HourOfDay(map)) || RadioBroadcast.DoneToday(map) || RadioBroadcast.Live(map) != null) return null;
-        if (RadioBroadcast.Voice(pawn) < WorldRule.BroadcastSkill || !pawn.health.capacities.CapableOf(PawnCapacityDefOf.Talking)) return null;
+        if (RadioBroadcast.Voice(pawn) < WorldRule.BroadcastSkill || !RadioUsers.Talks(pawn)) return null;
         if (RadioAdvice.NearestDesk(pawn, RadioNet.For(map)) is not { } desk) return null;
         return JobMaker.MakeJob(def.jobDef, desk);
     }

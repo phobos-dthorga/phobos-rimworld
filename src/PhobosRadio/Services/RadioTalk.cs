@@ -67,9 +67,7 @@ public static class RadioTalk
     }
 
     private static bool Free(Pawn pawn) =>
-        pawn.Spawned && !pawn.Dead && !pawn.Downed && pawn.RaceProps.Humanlike && pawn.Awake() && !pawn.InMentalState && !pawn.Drafted
-        && pawn.GetLord() == null && pawn.health.capacities.CapableOf(PawnCapacityDefOf.Talking)
-        && pawn.health.capacities.CapableOf(PawnCapacityDefOf.Hearing) && !RadioAir.OnAir(pawn);
+        pawn.Spawned && pawn.RaceProps.Humanlike && RadioUsers.Able(pawn) && !pawn.Drafted && pawn.GetLord() == null && !RadioAir.OnAir(pawn);
 
     /// <summary>Nobody else of the colony within the rules' cells: someone working alone.</summary>
     private static bool Lone(Pawn pawn, Map map, int cells)
@@ -232,7 +230,7 @@ public static class RadioTalk
             {
                 if (!away.IsColonist || away.IsSlave || away.Dead || away.Downed || !away.RaceProps.Humanlike) continue;
                 if (calledDay.TryGetValue(away, out var last) && last == day) continue;
-                if (!away.health.capacities.CapableOf(PawnCapacityDefOf.Talking)) continue;
+                if (!RadioUsers.Talks(away)) continue;
                 if (Closest(away, map, rules, out var tie) is not { } caller) continue;
                 if (!CanCall(caller, net)) continue;
                 calledDay[away] = day;

@@ -289,7 +289,7 @@ public class JoyGiver_PhobosRadioChat : JoyGiver
     private Job? Give(Pawn pawn, bool inBed)
     {
         if (!pawn.Spawned || !pawn.IsColonist || pawn.Map is not { } map || RadioNet.For(map).Stations.Count == 0) return null;
-        if (!pawn.health.capacities.CapableOf(PawnCapacityDefOf.Talking) || !pawn.health.capacities.CapableOf(PawnCapacityDefOf.Hearing)) return null;
+        if (!RadioUsers.Talks(pawn) || !RadioUsers.Hears(pawn)) return null;
         bool handHeld = RadioAdvice.InTouch(pawn);
         Thing? desk = null;
         if (!handHeld)

@@ -130,8 +130,7 @@ public static class RadioNeighbours
     /// <summary>Whether a colonist can take a neighbour's call now: as an adviser can, on a hand-held in touch or with a desk to walk to.</summary>
     public static bool Free(Pawn colonist)
     {
-        if (colonist.Downed || !colonist.Awake() || colonist.InMentalState || colonist.Drafted || colonist.InBed()) return false;
-        if (!colonist.health.capacities.CapableOf(PawnCapacityDefOf.Talking) || !colonist.health.capacities.CapableOf(PawnCapacityDefOf.Hearing)) return false;
+        if (!RadioUsers.Able(colonist) || colonist.Drafted || colonist.InBed()) return false;
         if (RadioAdvice.CallBy(colonist) != null || RadioAdvice.CallOf(colonist) != null || callFaction.ContainsKey(colonist)) return false;
         return RadioAdvice.InTouch(colonist) || RadioAdvice.NearestDesk(colonist, RadioNet.For(colonist.Map)) != null;
     }

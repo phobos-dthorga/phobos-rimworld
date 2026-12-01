@@ -44,8 +44,8 @@ public static class WorkBounceMenu
         if (open.Count == 0) yield break;
         EmeLink best = open[0];
         string label = "PhobosRadioEme_Menu".Translate(best.Reflector.Label.Named("OBJECT"), open.Count.Named("COUNT")).Resolve();
-        string? refused = (!RadioFlare.Works(station.parent) ? "CannotUseNoPower".Translate().Resolve() : null)
-            ?? (!RadioSeats.CanSit(pawn, station.parent) ? "PhobosRadioCall_NoSeat".Translate().Resolve() : null);
+        // Radio 0.135.0: the route's answer, as every desk menu gives it.
+        string? refused = RadioRoutes.AtDesk(pawn, station.parent, RadioCallNeeds.Bounce);
         if (refused != null)
         {
             yield return new FloatMenuOption(label + ": " + refused, null);

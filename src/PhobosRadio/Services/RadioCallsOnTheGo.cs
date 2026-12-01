@@ -270,11 +270,15 @@ public static class RadioCallNeeds
         Carrier = station => station.TryGetComp<CompRadio>() is { } radio ? RadioExpeditions.Refusal(radio) : "PhobosRadioDx_NoHf".Translate().Resolve(),
     };
 
+    /// <summary>Working an orbit bounce, at a desk only: weak-signal digital, typed rather than spoken.</summary>
+    public static readonly CallNeeds Bounce = new() { Afar = true, Voice = false };
+
     /// <summary>Sending a picture: a station with the digital interface, and on the go the slow-scan camera kit at hand.</summary>
     public static readonly CallNeeds Sstv = new()
     {
         Afar = true,
         Picture = true,
+        Voice = false,
         Carrier = station => RadioSstv.CanSend(station) ? null : "PhobosRadioSstv_NeedsInterface".Translate().Resolve(),
     };
 }

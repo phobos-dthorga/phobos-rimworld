@@ -72,7 +72,7 @@ public static class CaravanRadios
     /// <summary>A person of the player's who can use a radio: not downed, and able to talk.</summary>
     static bool Able(Pawn pawn) =>
         pawn.Faction == Faction.OfPlayer && pawn.RaceProps.Humanlike && !pawn.Dead && !pawn.Downed
-        && pawn.health.capacities.CapableOf(PawnCapacityDefOf.Talking);
+        && RadioUsers.Talks(pawn);
 
     /// <summary>Keeps the better of the two: a hand-held (worn radio, never a station, never a pawn's built-in), the most power, then the highest.</summary>
     internal static void Consider(CompRadio? radio, ref CompRadio? best)
