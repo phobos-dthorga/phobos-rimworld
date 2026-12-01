@@ -53,6 +53,18 @@ public sealed class TickCache<TKey, TValue> : TickCaches.IEmptied where TKey : n
         held[key] = (Find.TickManager.TicksGame, value);
     }
 
+    /// <summary>Every kept answer still fresh (younger than <paramref name="maxAge"/>, or the cache's own age): for a reader that looks over
+    /// them all, such as who a vehicle's radio passes on now.</summary>
+    public IEnumerable<KeyValuePair<TKey, TValue>> Fresh(int? maxAge = null)
+    {
+        int now = Find.TickManager.TicksGame;
+        int age = maxAge ?? maxAgeTicks;
+        foreach (var entry in held)
+        {
+            if (now >= entry.Value.Tick && now - entry.Value.Tick < age) yield return new KeyValuePair<TKey, TValue>(entry.Key, entry.Value.Value);
+        }
+    }
+
     public void Forget(TKey key) => held.Remove(key);
 
     public void Empty() => held.Clear();

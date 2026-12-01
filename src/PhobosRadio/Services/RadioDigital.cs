@@ -73,8 +73,8 @@ public static class RadioDigital
     public static bool Synced(Thing radio) =>
         radio.TryGetComp<CompRadio>()?.Props.timeSynced == true || RadioUpgrades.Figure(radio, TimeSync, 0f) >= 1f;
 
-    static readonly Dictionary<int, (int tick, bool locked)> shack = new();
     const int ShackKeepTicks = 250;
+    static readonly Phobos.Framework.Persistence.TickCache<int, bool> shack = new(ShackKeepTicks, 256);
 
     /// <summary>
     /// Whether RF comes back into this station's radio room now: it sends the rules' watts or more (through its amplifiers) into an antenna on
@@ -83,9 +83,7 @@ public static class RadioDigital
     public static bool RfInShack(Thing station)
     {
         if (!station.Spawned || station.TryGetComp<CompRadio>() is not { Props.isStation: true } radio) return false;
-        int now = Find.TickManager.TicksGame;
-        if (shack.TryGetValue(station.thingIDNumber, out var held) && now - held.tick >= 0 && now - held.tick < ShackKeepTicks) return held.locked;
-        if (shack.Count > 256) shack.Clear();
+        if (shack.TryGet(station.thingIDNumber, out bool held)) return held;
         var rules = RadioRulesDef.Current;
         bool chokes = RadioUpgrades.Figure(station, FerriteChokes, 0f) >= 1f;
         bool locked = false;
@@ -101,7 +99,7 @@ public static class RadioDigital
                 }
             }
         }
-        shack[station.thingIDNumber] = (now, locked);
+        shack.Set(station.thingIDNumber, locked);
         if (locked && Seen.Wants("radio.rf-in-shack", station)) Seen.Note("radio.rf-in-shack", station);
         return locked;
     }

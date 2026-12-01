@@ -71,24 +71,17 @@ public sealed class ConvoyRemoteReach : IRemoteReachSource
     }
 
     /// <summary>The first colony each gateway vehicle reaches, kept a tenth of a game hour, as a convoy's reach is: a call's look asks often.</summary>
-    static readonly Dictionary<VehiclePawn, (int tick, (Map Home, double MarginDb)? first)> firstKept = new();
     const int KeepTicks = 250;
+    static readonly Phobos.Framework.Persistence.TickCache<VehiclePawn, (Map Home, double MarginDb)?> firstKept = new(KeepTicks, 64);
 
     /// <summary>The first colony a gateway vehicle reaches, as last worked out, while fresh; never searches (Radio 0.34.0: the mood reads it).</summary>
     public static (Map Home, double MarginDb)? KeptFirstHome(CrossBand.Gateway gateway) =>
-        firstKept.TryGetValue(gateway.Vehicle, out var held) && Find.TickManager.TicksGame - held.tick < KeepTicks * 2 ? held.first : null;
+        firstKept.TryGet(gateway.Vehicle, out var first, KeepTicks * 2) ? first : null;
 
     /// <summary>The first colony a gateway vehicle reaches, searched when the kept answer is stale.</summary>
-    internal static (Map Home, double MarginDb)? FirstHome(CrossBand.Gateway gateway)
-    {
-        int now = Find.TickManager.TicksGame;
-        if (firstKept.TryGetValue(gateway.Vehicle, out var held) && now - held.tick >= 0 && now - held.tick < KeepTicks) return held.first;
-        if (firstKept.Count > 64) firstKept.Clear();
-        // Radio 0.90.0 (docs/development/radio-vehicle-hf.md): where its VHF finds no way home, the vehicle's HF set passes the call on.
-        var first = ConvoyReachSource.ChainHome(gateway.WorldEnd, null, gateway.Vehicle) ?? VehicleHf.HomeThrough(gateway.Vehicle);
-        firstKept[gateway.Vehicle] = (now, first);
-        return first;
-    }
+    // Radio 0.90.0 (docs/development/radio-vehicle-hf.md): where its VHF finds no way home, the vehicle's HF set passes the call on.
+    internal static (Map Home, double MarginDb)? FirstHome(CrossBand.Gateway gateway) =>
+        firstKept.Get(gateway.Vehicle, vehicle => ConvoyReachSource.ChainHome(gateway.WorldEnd, null, vehicle) ?? VehicleHf.HomeThrough(vehicle));
 
     static IEnumerable<RemoteHome> ThroughGateway(Pawn pawn)
     {

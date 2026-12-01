@@ -160,7 +160,8 @@ public static class RadioAdvice
     private static readonly List<Pawn> colonistsScratch = new();
     private static readonly Dictionary<Pawn, AdviceCall> byAdviser = new();
     private static readonly Dictionary<Pawn, int> nextTry = new();
-    private static readonly Dictionary<(Pawn, RadioAdviceDef), (int tick, AdviceOffer? offer)> offers = new();
+    /// <summary>Each carer's offer for an act, kept the rules' adviceOfferKeepTicks (passed at each ask).</summary>
+    private static readonly Phobos.Framework.Persistence.TickCache<(Pawn, RadioAdviceDef), AdviceOffer?> offers = new(GenDate.TicksPerHour, 256);
     private static readonly Dictionary<(Pawn, RadioAdviceDef), int> lastSaid = new();
     private static AdviceOffer? tradeShown;
     private static bool ready;
@@ -207,7 +208,7 @@ public static class RadioAdvice
         calls.Clear();
         byAdviser.Clear();
         nextTry.Clear();
-        offers.Clear();
+        offers.Empty();
         lastSaid.Clear();
         tradeShown = null;
         SkillLifts.ClearTeaching();
@@ -349,11 +350,9 @@ public static class RadioAdvice
     /// <summary>An offer for a carer and act, kept a short while (an act with no job asks many times in a moment).</summary>
     private static AdviceOffer? Offer(Pawn carer, RadioAdviceDef def)
     {
-        int now = Find.TickManager.TicksGame;
-        if (offers.TryGetValue((carer, def), out var held) && now - held.tick < RadioRulesDef.Current.adviceOfferKeepTicks) return held.offer;
-        if (offers.Count > 256) offers.Clear();
+        if (offers.TryGet((carer, def), out AdviceOffer? held, RadioRulesDef.Current.adviceOfferKeepTicks)) return held;
         AdviceOffer? offer = Seek(carer, def);
-        offers[(carer, def)] = (now, offer);
+        offers.Set((carer, def), offer);
         return offer;
     }
 

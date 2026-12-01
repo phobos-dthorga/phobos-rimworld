@@ -77,6 +77,10 @@ Calls on the go
 - **One rule for who can use a radio**: awake, up, in their right mind and, for a spoken call, able to talk and hear, asked the same
   way everywhere; each feature's own extras (not drafted, not in bed) stay as they were. Working an orbit bounce and sending a picture
   are typed and watched, so they still need no voice, at the desk or on a hand-held. Nothing changes in play.
+- **Answers the radio keeps a few seconds use the Framework's shared cache** (the owner's card, "stale caches", round two): a convoy
+  vehicle's way home, a hand-held's cross-band vehicle, an aircraft's HF reach in flight, other factions' doctors, advice offers, RF in
+  the shack, settlements in reach and the SWR meter. Each is emptied when a game starts or loads, so loading an earlier save never
+  reuses an answer from the later one. Not yet tested in game.
 
 ### Save compatibility
 

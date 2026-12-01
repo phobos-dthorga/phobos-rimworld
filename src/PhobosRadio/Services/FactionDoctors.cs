@@ -61,7 +61,9 @@ public static class FactionDoctors
     private static Dictionary<Faction, Pawn> mechanics = new();
     private static Dictionary<Faction, int> lastOpened = new();
     private static Dictionary<Faction, int> lastUse = new();
-    private static readonly Dictionary<(object origin, Faction? only, bool forHelp, bool digital), (int tick, FactionDoctorLink? link)> reach = new();
+    /// <summary>Each search's answer, kept for the rules' factionReachKeepTicks (passed at each ask, as the rules may change).</summary>
+    private static readonly Phobos.Framework.Persistence.TickCache<(object origin, Faction? only, bool forHelp, bool digital), FactionDoctorLink?> reach =
+        new(GenDate.TicksPerHour, 64);
     private static readonly HashSet<(Faction faction, SkillDef skill)> wanted = new();
     // Scribe's working lists for the dictionaries above: kept between its passes over a load.
     private static List<Faction>? doctorKeys, mechanicKeys, openedKeys, useKeys;
@@ -77,7 +79,7 @@ public static class FactionDoctors
         mechanics = new Dictionary<Faction, Pawn>();
         lastOpened = new Dictionary<Faction, int>();
         lastUse = new Dictionary<Faction, int>();
-        reach.Clear();
+        reach.Empty();
         wanted.Clear();
     }
 
@@ -257,16 +259,14 @@ public static class FactionDoctors
     private static FactionDoctorLink? ReachFor(object origin, PlanetTile tile, System.Func<IReadOnlyList<RelayNode>> froms, Faction? only, bool forHelp,
         bool digital)
     {
-        int now = Find.TickManager.TicksGame;
         var rules = RadioRulesDef.Current;
         var key = (origin, only, forHelp, digital);
-        if (reach.TryGetValue(key, out var held) && now - held.tick < rules.factionReachKeepTicks)
-            return held.link != null && (forHelp ? TermsOf(held.link.Faction) != FactionTerms.Refused : Talks(held.link.Faction)) ? held.link : null;
-        if (reach.Count > 64) reach.Clear();
+        if (reach.TryGet(key, out FactionDoctorLink? held, rules.factionReachKeepTicks))
+            return held != null && (forHelp ? TermsOf(held.Faction) != FactionTerms.Refused : Talks(held.Faction)) ? held : null;
         IReadOnlyList<RelayNode> ends = froms();
         FactionDoctorLink? found = ends.Count == 0 ? null : Search(origin, tile, ends, rules, only, forHelp);
         if (found == null && digital && ends.Count > 0) found = SearchDigital(tile, ends, rules, only);
-        reach[key] = (now, found);
+        reach.Set(key, found);
         return found;
     }
 

@@ -31,9 +31,8 @@ public static class CrossBand
     /// <summary>A vehicle a hand-held talks home through: the vehicle, the hand-held's link to it, and the vehicle's end between tiles.</summary>
     public sealed record Gateway(VehiclePawn Vehicle, double MapMarginDb, RelayNode WorldEnd);
 
-    static readonly Dictionary<Pawn, (int tick, Gateway? gateway)> kept = new();
+    static readonly Phobos.Framework.Persistence.TickCache<Pawn, Gateway?> kept = new(KeepTicks, 256);
     static Thing? voiceUnit;
-    static Game? keptFor;
 
     /// <summary>The dual-band radio itself: one stateless set, its figures from its Def, never on a map.</summary>
     internal static CompRadio? Voice
@@ -58,31 +57,21 @@ public static class CrossBand
     /// </summary>
     public static Gateway? For(Pawn pawn)
     {
-        if (keptFor != Current.Game)
-        {
-            kept.Clear();
-            keptFor = Current.Game;
-        }
-        int now = Find.TickManager.TicksGame;
-        if (kept.TryGetValue(pawn, out var held) && now - held.tick < KeepTicks) return held.gateway;
-        if (kept.Count > 256) kept.Clear();
+        if (kept.TryGet(pawn, out Gateway? held)) return held;
         Gateway? found = Search(pawn);
-        kept[pawn] = (now, found);
+        kept.Set(pawn, found);
         if (found != null && Seen.Wants("radio.cross-band", pawn)) Seen.Note("radio.cross-band", pawn, found.Vehicle.LabelShort);
         return found;
     }
 
     /// <summary>This colonist's kept gateway, while it is fresh, or null: never searches (the mood and the vehicle's line read it).</summary>
-    public static Gateway? Kept(Pawn pawn) =>
-        keptFor == Current.Game && kept.TryGetValue(pawn, out var held) && Find.TickManager.TicksGame - held.tick < KeepTicks * 2 ? held.gateway : null;
+    public static Gateway? Kept(Pawn pawn) => kept.TryGet(pawn, out Gateway? held, KeepTicks * 2) ? held : null;
 
     /// <summary>The colonists whose hand-helds this vehicle's dual-band radio passes on now, from the kept answers.</summary>
     public static IEnumerable<Pawn> Serving(VehiclePawn vehicle)
     {
-        if (keptFor != Current.Game) yield break;
-        int now = Find.TickManager.TicksGame;
-        foreach (var entry in kept)
-            if (entry.Value.gateway?.Vehicle == vehicle && now - entry.Value.tick < KeepTicks * 2 && entry.Key.Spawned) yield return entry.Key;
+        foreach (var entry in kept.Fresh(KeepTicks * 2))
+            if (entry.Value?.Vehicle == vehicle && entry.Key.Spawned) yield return entry.Key;
     }
 
     /// <summary>

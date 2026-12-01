@@ -101,38 +101,6 @@
         {
           "path": "src/PhobosFramework.Vehicles/SetOut/CaravanCooking.cs",
           "why": "kept inside the world component, so it goes with the game, and guarded against the clock going back"
-        },
-        {
-          "path": "src/PhobosRadio.Vehicles/ConvoyRemoteReach.cs",
-          "why": "waiting: round two's radio work moves it onto TickCache (the owner's cards of 1 Dec 2026); remove this line when it has"
-        },
-        {
-          "path": "src/PhobosRadio.Vehicles/CrossBand.cs",
-          "why": "waiting: round two's radio work moves it onto TickCache (the owner's cards of 1 Dec 2026); remove this line when it has"
-        },
-        {
-          "path": "src/PhobosRadio.Vehicles/VehicleHf.cs",
-          "why": "waiting: round two's radio work moves it onto TickCache (the owner's cards of 1 Dec 2026); remove this line when it has"
-        },
-        {
-          "path": "src/PhobosRadio/Services/FactionDoctors.cs",
-          "why": "waiting: round two's radio work moves it onto TickCache (the owner's cards of 1 Dec 2026); remove this line when it has"
-        },
-        {
-          "path": "src/PhobosRadio/Services/RadioAdvice.cs",
-          "why": "waiting: round two's radio work moves it onto TickCache (the owner's cards of 1 Dec 2026); remove this line when it has"
-        },
-        {
-          "path": "src/PhobosRadio/Services/RadioDigital.cs",
-          "why": "waiting: round two's radio work moves it onto TickCache (the owner's cards of 1 Dec 2026); remove this line when it has"
-        },
-        {
-          "path": "src/PhobosRadio/Services/RadioDiplomacy.cs",
-          "why": "waiting: round two's radio work moves it onto TickCache (the owner's cards of 1 Dec 2026); remove this line when it has"
-        },
-        {
-          "path": "src/PhobosRadio/Services/RadioTuner.cs",
-          "why": "waiting: round two's radio work moves it onto TickCache (the owner's cards of 1 Dec 2026); remove this line when it has"
         }
       ]
     },

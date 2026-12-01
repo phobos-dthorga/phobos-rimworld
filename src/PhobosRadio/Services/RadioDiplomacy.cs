@@ -46,7 +46,7 @@ public static class RadioDiplomacy
             ? FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.StationEnds(map), faction, digital: true) ?? RadioEme.ReachFor(map, faction)
             : null;
 
-    static readonly Dictionary<Map, (int tick, List<FactionDoctorLink> links)> inReach = new();
+    static readonly Phobos.Framework.Persistence.TickCache<Map, List<FactionDoctorLink>> inReach = new(GenDate.TicksPerHour, 8);
 
     /// <summary>
     /// The settlement each faction that talks on the radio has in reach of this map's stations, one a faction, worked out once a game hour
@@ -54,13 +54,11 @@ public static class RadioDiplomacy
     /// </summary>
     public static IReadOnlyList<FactionDoctorLink> InReach(Map map)
     {
-        int now = Find.TickManager.TicksGame;
-        if (inReach.TryGetValue(map, out var held) && now - held.tick >= 0 && now - held.tick < GenDate.TicksPerHour) return held.links;
-        if (inReach.Count > 8) inReach.Clear();
+        if (inReach.TryGet(map, out List<FactionDoctorLink> held)) return held;
         var links = new List<FactionDoctorLink>();
         foreach (Faction faction in Find.FactionManager.AllFactionsListForReading)
             if (!faction.IsPlayer && Reach(map, faction) is { } link) links.Add(link);
-        inReach[map] = (now, links);
+        inReach.Set(map, links);
         return links;
     }
 

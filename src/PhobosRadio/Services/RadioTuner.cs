@@ -14,17 +14,15 @@ namespace Phobos.Radio.Services;
 /// </summary>
 public static class RadioTuner
 {
-    static readonly Dictionary<int, (int tick, string text)> kept = new();
     const int KeepTicks = 250;
+    static readonly Phobos.Framework.Persistence.TickCache<int, string> kept = new(KeepTicks, 128);
 
     /// <summary>The meter's lines for a station with a tuner, or null for one without, or with no antenna on its coax.</summary>
     public static string? MeterText(CompRadio station)
     {
         if (station.Props.tunerMaxSwr <= 0f || !station.parent.Spawned) return null;
-        int now = Find.TickManager.TicksGame;
         int id = station.parent.thingIDNumber;
-        if (kept.TryGetValue(id, out var held) && now - held.tick >= 0 && now - held.tick < KeepTicks) return held.text.Length == 0 ? null : held.text;
-        if (kept.Count > 128) kept.Clear();
+        if (kept.TryGet(id, out string held)) return held.Length == 0 ? null : held;
         var sb = new StringBuilder();
         Map map = station.parent.Map;
         foreach (RadioEndpoint end in RadioNet.StationEndpoints(station, RadioMod.Settings.metresPerCell))
@@ -44,7 +42,7 @@ public static class RadioTuner
                 Seen.Note("radio.swr-meter", station.parent, end.AntennaLabel, kind, new[] { new KeyValuePair<string, double>("swr", worst) });
         }
         string text = sb.ToString();
-        kept[id] = (now, text);
+        kept.Set(id, text);
         return text.Length == 0 ? null : text;
     }
 

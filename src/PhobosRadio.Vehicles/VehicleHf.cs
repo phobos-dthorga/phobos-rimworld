@@ -310,10 +310,9 @@ public static class VehicleHf
 
     // ---- In flight (Radio 0.95.0) ----
 
-    static readonly Dictionary<VehiclePawn, (int tick, double? marginDb, string? line)> aloft = new();
-    static Game? aloftFor;
     /// <summary>How long a flight's answer is kept, in ticks: a tenth of a game hour, as a convoy's reach is.</summary>
     internal const int FlightKeepTicks = 250;
+    static readonly Phobos.Framework.Persistence.TickCache<VehiclePawn, (double? marginDb, string? line)> aloft = new(FlightKeepTicks * 2, 64);
 
     /// <summary>
     /// Works out an aircraft in flight's reach home by its HF set and keeps it (docs/development/radio-vehicle-hf.md, "In flight"): from the
@@ -322,23 +321,16 @@ public static class VehicleHf
     /// </summary>
     public static void FlightLook(AerialVehicleInFlight flight, VehiclePawn vehicle)
     {
-        if (aloftFor != Current.Game)
-        {
-            aloft.Clear();
-            aloftFor = Current.Game;
-        }
-        if (aloft.Count > 64) aloft.Clear();
-        int now = Find.TickManager.TicksGame;
-        aloft[vehicle] = (now, null, null);
+        aloft.Set(vehicle, (null, null));
         if (SetOf(vehicle) is not { } set) return;
         if (!set.automaticLink && !vehicle.AllPawnsAboard.Any(Able))
         {
-            aloft[vehicle] = (now, null, Line(HfFault.NoOperator));
+            aloft.Set(vehicle, (null, Line(HfFault.NoOperator)));
             return;
         }
         if (EndOf(vehicle) is not { } end)
         {
-            aloft[vehicle] = (now, null, Line(WhyNot(vehicle)));
+            aloft.Set(vehicle, (null, Line(WhyNot(vehicle))));
             return;
         }
         PlanetTile tile = WorldHelper.GetNearestTile(flight.DrawPos);
@@ -347,24 +339,22 @@ public static class VehicleHf
         var start = new RelayNode(end, tile, vehicle.LabelShort, vehicle, SiteMetres: height, Airborne: true, Moving: true);
         if (Work(start, vehicle, set, RadioRulesDef.Current, out _, out string how) is not { } reached)
         {
-            aloft[vehicle] = (now, null, "PhobosRadioVehicleHf_OutOfReach".Translate(end.AntennaLabel.Named("ANTENNA")).Resolve());
+            aloft.Set(vehicle, (null, "PhobosRadioVehicleHf_OutOfReach".Translate(end.AntennaLabel.Named("ANTENNA")).Resolve()));
             return;
         }
-        aloft[vehicle] = (now, reached.Link.MarginDb, LineFor(how, reached.Home, reached.Link));
+        aloft.Set(vehicle, (reached.Link.MarginDb, LineFor(how, reached.Home, reached.Link)));
         if (Seen.Wants("radio.vehicle-hf-flight", vehicle, how))
             Seen.Note("radio.vehicle-hf-flight", vehicle, reached.Link.Band.label + ", " + reached.Link.MarginDb.ToString("0") + " dB", how);
     }
 
     /// <summary>An aircraft in flight's kept line, while fresh, or null.</summary>
-    public static string? FlightLine(VehiclePawn vehicle) =>
-        aloftFor == Current.Game && aloft.TryGetValue(vehicle, out var held) && Find.TickManager.TicksGame - held.tick < FlightKeepTicks * 2 ? held.line : null;
+    public static string? FlightLine(VehiclePawn vehicle) => aloft.TryGet(vehicle, out var held) ? held.line : null;
 
     /// <summary>What someone aboard an aircraft in flight has to spare home, from its kept answer, or null: the in-touch mood reads it.</summary>
     internal static double? FlightMargin(Pawn pawn)
     {
-        if (pawn.Spawned || aloftFor != Current.Game || aloft.Count == 0) return null;
-        return pawn.GetVehicle() is { } vehicle && aloft.TryGetValue(vehicle, out var held) && Find.TickManager.TicksGame - held.tick < FlightKeepTicks * 2
-            ? held.marginDb : null;
+        if (pawn.Spawned) return null;
+        return pawn.GetVehicle() is { } vehicle && aloft.TryGet(vehicle, out var held) ? held.marginDb : null;
     }
 
     /// <summary>
