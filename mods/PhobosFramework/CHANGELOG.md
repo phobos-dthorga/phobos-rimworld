@@ -43,6 +43,11 @@ Split attention
 - **Prisoners are never picked to cook on the road**: road work, contracts, repairs, jump-starts and cooking now pick from the same people,
   colonists and slaves of yours (the owner's card), so a slave can also help with repairs and jump-starts. Not yet tested in game.
 - **A convoy resting for the night can use a garage**, as depots and repairs already allowed. Not yet tested in game.
+- **Hitching up a trailer or hooking a sling load stops when the vehicle moves off** (the owner's card, "jobs that don't recheck"): before,
+  the colonist went on coupling while the tractor drove away; now the work stops and keeps its progress, as camping and trailer set-up
+  already did. A helicopter may still hover over the load. Not yet tested in game.
+- **Taking food or a drink from a parked vehicle stops if the vehicle can no longer be used**: drafted, driving off, taking off, on fire or
+  closed to the colony, checked each second as visits already were. Not yet tested in game.
 - **Answers kept a few seconds no longer outlive the game they came from** (the owner's card, "stale caches"): the medevac's answer, a
   convoy's radio reach and road channel, a stretcher patient's distance to a bed, and the vehicles colonists may visit are kept by one
   shared cache, emptied whenever a game starts or loads. Before, loading an earlier save could briefly reuse answers from the later

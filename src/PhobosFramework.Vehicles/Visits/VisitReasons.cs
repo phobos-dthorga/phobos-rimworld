@@ -161,97 +161,101 @@ public class VisitWorker_Nap : VisitWorker
     const float RestedLevel = 0.98f;
 }
 
-/// <summary>A visit's walk and climb: to the vehicle, a moment climbing in, then aboard in a free passenger seat.</summary>
-public class JobDriver_PhobosVisitVehicle : JobDriver
+/// <summary>
+/// A walk to a parked vehicle (target A), a moment there with a bar, then the act (Framework 0.399.0; the owner's card of 1 Dec 2026, "jobs
+/// that don't recheck"): visits, food and drink. Checked once a second, as the bunk's walk is (the check tests the path): the job stops when the
+/// vehicle may no longer be used (drafted, moving or flying, on fire, closed to the colony, out of reach), which before only visits asked.
+/// </summary>
+public abstract class JobDriver_PhobosAtParkedVehicle : JobDriver
 {
-    const int ClimbTicks = 90;
+    protected VehiclePawn Vehicle => (VehiclePawn)job.targetA.Thing;
 
-    VehiclePawn Vehicle => (VehiclePawn)job.targetA.Thing;
+    /// <summary>How long the moment at the vehicle lasts, in ticks.</summary>
+    protected abstract int WaitTicks { get; }
+
+    /// <summary>Whether the colonist climbs in (a seat must be free), rather than taking something at the side.</summary>
+    protected virtual bool ClimbsIn => false;
+
+    /// <summary>The job's own reason to go on: the food still in the cargo, the visit still known.</summary>
+    protected virtual bool StillWanted => true;
+
+    protected abstract string ActName { get; }
+
+    /// <summary>The act, done at the vehicle at the end of the moment.</summary>
+    protected abstract void Act();
 
     public override bool TryMakePreToilReservations(bool errorOnFailed) => true;
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        PhobosVehicleVisitDef? visit = VehicleVisits.DefForJob(job.def);
         this.FailOnDespawnedOrNull(TargetIndex.A);
-        this.FailOn(() => visit == null);
-        // Checked once a second, as the bunk's walk is: the check tests the path.
+        this.FailOn(() => !StillWanted);
         this.FailOn(() => pawn.IsHashIntervalTick(GenTicks.TicksPerRealSecond)
-            && (Vehicle.GetComp<CompPhobosVehicleSystems>() is not { } comp || !VehicleVisits.MayUse(comp, pawn, climbIn: true)));
+            && (Vehicle.GetComp<CompPhobosVehicleSystems>() is not { } comp || !VehicleVisits.MayUse(comp, pawn, ClimbsIn)));
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
-        yield return Toils_General.Wait(ClimbTicks).WithProgressBarToilDelay(TargetIndex.A);
-        Toil climb = ToilMaker.MakeToil("ClimbInToVisit");
-        climb.initAction = () => VehicleVisits.Begin(pawn, Vehicle, visit!);
-        climb.defaultCompleteMode = ToilCompleteMode.Instant;
-        yield return climb;
+        yield return Toils_General.Wait(WaitTicks).WithProgressBarToilDelay(TargetIndex.A);
+        Toil act = ToilMaker.MakeToil(ActName);
+        act.initAction = Act;
+        act.defaultCompleteMode = ToilCompleteMode.Instant;
+        yield return act;
     }
 }
 
-/// <summary>PV4: to the vehicle, a moment at its cargo, a portion of food taken out, then eaten by the game's own eating.</summary>
-public class JobDriver_PhobosTakeFoodFromVehicle : JobDriver
+/// <summary>A visit's walk and climb: to the vehicle, a moment climbing in, then aboard in a free passenger seat.</summary>
+public class JobDriver_PhobosVisitVehicle : JobDriver_PhobosAtParkedVehicle
 {
-    const int TakeTicks = 60;
+    PhobosVehicleVisitDef? Visit => VehicleVisits.DefForJob(job.def);
 
-    VehiclePawn Vehicle => (VehiclePawn)job.targetA.Thing;
+    protected override int WaitTicks => 90;
+    protected override bool ClimbsIn => true;
+    protected override bool StillWanted => Visit != null;
+    protected override string ActName => "ClimbInToVisit";
+
+    protected override void Act() => VehicleVisits.Begin(pawn, Vehicle, Visit!);
+}
+
+/// <summary>PV4: to the vehicle, a moment at its cargo, a portion of food taken out, then eaten by the game's own eating.</summary>
+public class JobDriver_PhobosTakeFoodFromVehicle : JobDriver_PhobosAtParkedVehicle
+{
     Thing Food => job.targetB.Thing;
 
-    public override bool TryMakePreToilReservations(bool errorOnFailed) => true;
+    protected override int WaitTicks => 60;
+    protected override bool StillWanted => Food != null && !Food.Destroyed && Vehicle.inventory?.innerContainer?.Contains(Food) == true;
+    protected override string ActName => "TakeFoodFromVehicle";
 
-    protected override IEnumerable<Toil> MakeNewToils()
+    protected override void Act()
     {
-        this.FailOnDespawnedOrNull(TargetIndex.A);
-        this.FailOn(() => Food == null || Food.Destroyed || Vehicle.inventory?.innerContainer?.Contains(Food) != true);
-        yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
-        yield return Toils_General.Wait(TakeTicks).WithProgressBarToilDelay(TargetIndex.A);
-        Toil take = ToilMaker.MakeToil("TakeFoodFromVehicle");
-        take.initAction = () =>
-        {
-            Thing source = Food;
-            ThingDef def = source.def;
-            bool chilled = Vehicle.GetComp<CompPhobosVehicleSystems>()?.ChilledTemperature(source) != null;
-            int count = System.Math.Min(System.Math.Max(1, job.count), source.stackCount);
-            string label = source.LabelNoCount;
-            ThingOwner packs = pawn.inventory.innerContainer;
-            // Counted by what left the cargo: a portion that merges into a stack the colonist already carries is still taken (ThingMoves).
-            int moved = ThingMoves.Transfer(Vehicle.inventory.innerContainer, source, packs, count);
-            if (moved <= 0) return;
-            // The stack the portion went into (fault-read F9): one that stacks with what was taken, never another of its kind.
-            Thing? taken = packs.Contains(source) ? source : packs.FirstOrDefault(t => t.def == def && t.CanStackWith(source));
-            if (taken == null) return;
-            Job eat = JobMaker.MakeJob(JobDefOf.Ingest, taken);
-            eat.count = moved;
-            pawn.jobs.jobQueue.EnqueueFirst(eat);
-            string from = chilled ? "chilled" : "cargo";
-            if (Seen.Wants("vehicles.visit-food", Vehicle, from)) Seen.Note("vehicles.visit-food", Vehicle, pawn.LabelShort + ": " + label, from);
-            VehicleVisits.LogFirstToday(Vehicle, VehicleVisitDefOf.PhobosLog_VisitFood, pawn);
-        };
-        take.defaultCompleteMode = ToilCompleteMode.Instant;
-        yield return take;
+        Thing source = Food;
+        ThingDef def = source.def;
+        bool chilled = Vehicle.GetComp<CompPhobosVehicleSystems>()?.ChilledTemperature(source) != null;
+        int count = System.Math.Min(System.Math.Max(1, job.count), source.stackCount);
+        string label = source.LabelNoCount;
+        ThingOwner packs = pawn.inventory.innerContainer;
+        // Counted by what left the cargo: a portion that merges into a stack the colonist already carries is still taken (ThingMoves).
+        int moved = ThingMoves.Transfer(Vehicle.inventory.innerContainer, source, packs, count);
+        if (moved <= 0) return;
+        // The stack the portion went into (fault-read F9): one that stacks with what was taken, never another of its kind.
+        Thing? taken = packs.Contains(source) ? source : packs.FirstOrDefault(t => t.def == def && t.CanStackWith(source));
+        if (taken == null) return;
+        Job eat = JobMaker.MakeJob(JobDefOf.Ingest, taken);
+        eat.count = moved;
+        pawn.jobs.jobQueue.EnqueueFirst(eat);
+        string from = chilled ? "chilled" : "cargo";
+        if (Seen.Wants("vehicles.visit-food", Vehicle, from)) Seen.Note("vehicles.visit-food", Vehicle, pawn.LabelShort + ": " + label, from);
+        VehicleVisits.LogFirstToday(Vehicle, VehicleVisitDefOf.PhobosLog_VisitFood, pawn);
     }
 }
 
 /// <summary>PV5: to the vehicle, and a drink from its crew water tank (the Dubs Bad Hygiene tie-in's rules).</summary>
-public class JobDriver_PhobosDrinkFromVehicle : JobDriver
+public class JobDriver_PhobosDrinkFromVehicle : JobDriver_PhobosAtParkedVehicle
 {
-    const int DrinkTicks = 120;
+    protected override int WaitTicks => 120;
+    protected override bool StillWanted => LifeAboard.Drink != null;
+    protected override string ActName => "DrinkFromVehicle";
 
-    VehiclePawn Vehicle => (VehiclePawn)job.targetA.Thing;
-
-    public override bool TryMakePreToilReservations(bool errorOnFailed) => true;
-
-    protected override IEnumerable<Toil> MakeNewToils()
+    protected override void Act()
     {
-        this.FailOnDespawnedOrNull(TargetIndex.A);
-        this.FailOn(() => LifeAboard.Drink == null);
-        yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
-        yield return Toils_General.Wait(DrinkTicks).WithProgressBarToilDelay(TargetIndex.A);
-        Toil drink = ToilMaker.MakeToil("DrinkFromVehicle");
-        drink.initAction = () =>
-        {
-            if (LifeAboard.Drink?.Invoke(Vehicle, pawn) == true && Seen.Wants("vehicles.visit-drink", Vehicle)) Seen.Note("vehicles.visit-drink", Vehicle, pawn.LabelShort);
-        };
-        drink.defaultCompleteMode = ToilCompleteMode.Instant;
-        yield return drink;
+        if (LifeAboard.Drink?.Invoke(Vehicle, pawn) == true && Seen.Wants("vehicles.visit-drink", Vehicle)) Seen.Note("vehicles.visit-drink", Vehicle, pawn.LabelShort);
     }
 }
 

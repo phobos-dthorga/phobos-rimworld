@@ -64,7 +64,7 @@ public class WorkGiver_PhobosTrailerSetUp : VehicleWorkGiver
     public override bool CanBeWorkedOn(VehiclePawn vehicle) => HandSetUps.On(vehicle) is { } setUp && setUp.HandOrderRefusal() == null;
 }
 
-public class JobDriver_PhobosTrailerSetUp : PhobosResumableVehicleWork, Phobos.Framework.Interface.IDrawsOwnWorkBar
+public class JobDriver_PhobosTrailerSetUp : PhobosVehicleOrderWork
 {
     protected override JobDef JobDef => VehicleSystemsJobDefOf.PhobosVehicleSystems_TrailerSetUp;
 
@@ -73,7 +73,10 @@ public class JobDriver_PhobosTrailerSetUp : PhobosResumableVehicleWork, Phobos.F
     /// <summary>Setting up and packing up keep their own work.</summary>
     protected override string ResumeOrder => HandSetUps.On(Vehicle)?.HandOrder.ToString() ?? "";
 
-    protected override bool OrderStands => HandSetUps.On(Vehicle) != null;
+    protected override bool HasOrder => HandSetUps.On(Vehicle) != null;
+
+    /// <summary>The trailer was hitched or taken away: the order's own refusal.</summary>
+    protected override bool CannotWork => HandSetUps.On(Vehicle)?.HandOrderRefusal() != null;
 
     protected override StatDef Stat => StatDefOf.ConstructionSpeed;
 
@@ -84,16 +87,5 @@ public class JobDriver_PhobosTrailerSetUp : PhobosResumableVehicleWork, Phobos.F
         ? "PhobosTrailer_ReportPackingUp".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve()
         : base.GetReport();
 
-    protected override IEnumerable<Toil> MakeNewToils()
-    {
-        // The order was called off, or the trailer was hitched or taken away: stop.
-        this.FailOn(() => HandSetUps.On(Vehicle) is not { } setUp || setUp.HandOrderRefusal() != null);
-        foreach (Toil toil in WorkBars.WithBar(base.MakeNewToils(), EffecterDef != null, GetProgressPct)) yield return toil;
-    }
-
-    protected override void WorkComplete(Pawn actor)
-    {
-        HandSetUps.On(Vehicle)?.HandWorkDone(actor);
-        ReadyForNextToil();
-    }
+    protected override void OrderDone(Pawn actor) => HandSetUps.On(Vehicle)?.HandWorkDone(actor);
 }

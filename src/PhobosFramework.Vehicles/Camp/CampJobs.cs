@@ -65,7 +65,7 @@ public class WorkGiver_PhobosCamp : VehicleWorkGiver
     public override bool CanBeWorkedOn(VehiclePawn vehicle) => CampOrders.On(vehicle) is { } camp && camp.OrderRefusal() == null;
 }
 
-public class JobDriver_PhobosCamp : PhobosResumableVehicleWork, Phobos.Framework.Interface.IDrawsOwnWorkBar
+public class JobDriver_PhobosCamp : PhobosVehicleOrderWork
 {
     protected override JobDef JobDef => VehicleCampDefOf.PhobosVehicleSystems_CampWork;
 
@@ -74,7 +74,10 @@ public class JobDriver_PhobosCamp : PhobosResumableVehicleWork, Phobos.Framework
     /// <summary>Pitching camp and packing it up keep their own work.</summary>
     protected override string ResumeOrder => CampOrders.On(Vehicle)?.Order.ToString() ?? "";
 
-    protected override bool OrderStands => CampOrders.On(Vehicle) != null;
+    protected override bool HasOrder => CampOrders.On(Vehicle) != null;
+
+    /// <summary>The vehicle was moved or taken away: the order's own refusal.</summary>
+    protected override bool CannotWork => CampOrders.On(Vehicle)?.OrderRefusal() != null;
 
     protected override StatDef Stat => StatDefOf.ConstructionSpeed;
 
@@ -85,18 +88,7 @@ public class JobDriver_PhobosCamp : PhobosResumableVehicleWork, Phobos.Framework
         ? "PhobosCamp_ReportPackingUp".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve()
         : base.GetReport();
 
-    protected override IEnumerable<Toil> MakeNewToils()
-    {
-        // The order was called off, or the vehicle was moved or taken away: stop.
-        this.FailOn(() => CampOrders.On(Vehicle) is not { } camp || camp.OrderRefusal() != null);
-        foreach (Toil toil in WorkBars.WithBar(base.MakeNewToils(), EffecterDef != null, GetProgressPct)) yield return toil;
-    }
-
-    protected override void WorkComplete(Pawn actor)
-    {
-        CampOrders.On(Vehicle)?.WorkDone();
-        ReadyForNextToil();
-    }
+    protected override void OrderDone(Pawn actor) => CampOrders.On(Vehicle)?.WorkDone();
 }
 
 /// <summary>

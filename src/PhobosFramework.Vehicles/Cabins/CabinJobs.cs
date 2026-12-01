@@ -23,15 +23,7 @@ public class JobDriver_PhobosEnterCabin : JobDriver
     {
         this.FailOnDespawnedOrNull(TargetIndex.A);
         this.FailOn(() => !VehicleCabins.Offered(Vehicle) || VehicleCabins.EnterRefusal(Vehicle, 0) != null);
-        if (Carried != null)
-        {
-            // On the whole job only that the person still exists: once lifted they are no longer spawned (fault-read 25 Nov 2026, C1).
-            // That they stand on the map and are not forbidden matters for the walk to them, as for the game's own carry to bed.
-            this.FailOnDestroyedOrNull(TargetIndex.B);
-            yield return Toils_Goto.GotoThing(TargetIndex.B, PathEndMode.ClosestTouch)
-                .FailOnDespawnedNullOrForbidden(TargetIndex.B).FailOnSomeonePhysicallyInteracting(TargetIndex.B);
-            yield return Toils_Haul.StartCarryThing(TargetIndex.B);
-        }
+        if (Carried != null) foreach (Toil toil in CabinCarry.PickUp(this)) yield return toil;
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
         Toil wait = Toils_General.Wait(VehicleCabins.PassTicks, TargetIndex.A);
         wait.WithProgressBarToilDelay(TargetIndex.A);
@@ -74,15 +66,7 @@ public class JobDriver_PhobosLeaveCabin : JobDriver
     {
         this.FailOnDespawnedOrNull(TargetIndex.A);
         this.FailOn(() => VehicleCabins.LeaveRefusal(WayOut.Vehicle) != null);
-        if (Carried != null)
-        {
-            // On the whole job only that the person still exists: once lifted they are no longer spawned (fault-read 25 Nov 2026, C1).
-            // That they stand on the map and are not forbidden matters for the walk to them, as for the game's own carry to bed.
-            this.FailOnDestroyedOrNull(TargetIndex.B);
-            yield return Toils_Goto.GotoThing(TargetIndex.B, PathEndMode.ClosestTouch)
-                .FailOnDespawnedNullOrForbidden(TargetIndex.B).FailOnSomeonePhysicallyInteracting(TargetIndex.B);
-            yield return Toils_Haul.StartCarryThing(TargetIndex.B);
-        }
+        if (Carried != null) foreach (Toil toil in CabinCarry.PickUp(this)) yield return toil;
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.OnCell);
         Toil wait = Toils_General.Wait(VehicleCabins.PassTicks, TargetIndex.A);
         wait.WithProgressBarToilDelay(TargetIndex.A);
@@ -216,5 +200,19 @@ public class FloatMenuOptionProvider_PhobosLeaveCabin : FloatMenuOptionProvider
                 pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
             }
         }, MenuOptionPriority.High);
+    }
+}
+
+/// <summary>Carrying a downed person (target B) into or out of a cabin first: one step for both ways (Framework 0.399.0, from the sweep).</summary>
+static class CabinCarry
+{
+    public static IEnumerable<Toil> PickUp(JobDriver driver)
+    {
+        // On the whole job only that the person still exists: once lifted they are no longer spawned (fault-read 25 Nov 2026, C1).
+        // That they stand on the map and are not forbidden matters for the walk to them, as for the game's own carry to bed.
+        driver.FailOnDestroyedOrNull(TargetIndex.B);
+        yield return Toils_Goto.GotoThing(TargetIndex.B, PathEndMode.ClosestTouch)
+            .FailOnDespawnedNullOrForbidden(TargetIndex.B).FailOnSomeonePhysicallyInteracting(TargetIndex.B);
+        yield return Toils_Haul.StartCarryThing(TargetIndex.B);
     }
 }

@@ -20,26 +20,18 @@ public class WorkGiver_PhobosHitchUp : VehicleWorkGiver
     public override bool CanBeWorkedOn(VehiclePawn vehicle) => Hitches.WaitingOn(vehicle) != null;
 }
 
-public class JobDriver_PhobosHitchUp : PhobosResumableVehicleWork, Phobos.Framework.Interface.IDrawsOwnWorkBar
+public class JobDriver_PhobosHitchUp : PhobosVehicleOrderWork
 {
     protected override JobDef JobDef => VehicleSystemsJobDefOf.PhobosVehicleSystems_HitchUp;
 
     protected override float TotalWork => PhobosVehicleRulesDef.Current<PhobosVehicleRulesDef>().hitchUpWork;
 
-    protected override bool OrderStands => Hitches.WaitingOn(Vehicle) != null;
+    protected override bool HasOrder => Hitches.WaitingOn(Vehicle) != null;
+
+    /// <summary>Framework 0.399.0: the trailer or the tractor waiting for it has moved off (before, only leaving the map stopped the work).</summary>
+    protected override bool CannotWork => base.CannotWork || Hitches.WaitingOn(Vehicle) is { } hitch && !VehicleMotion.AtRest(hitch.Vehicle);
 
     protected override StatDef Stat => StatDefOf.GeneralLaborSpeed;
 
-    protected override IEnumerable<Toil> MakeNewToils()
-    {
-        // The vehicle gave up the hitch, or drove off: stop.
-        this.FailOn(() => Hitches.WaitingOn(Vehicle) == null);
-        foreach (Toil toil in WorkBars.WithBar(base.MakeNewToils(), EffecterDef != null, GetProgressPct)) yield return toil;
-    }
-
-    protected override void WorkComplete(Pawn actor)
-    {
-        Hitches.WaitingOn(Vehicle)?.CoupledBy(actor);
-        ReadyForNextToil();
-    }
+    protected override void OrderDone(Pawn actor) => Hitches.WaitingOn(Vehicle)?.CoupledBy(actor);
 }

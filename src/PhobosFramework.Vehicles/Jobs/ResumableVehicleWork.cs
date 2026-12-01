@@ -74,3 +74,35 @@ public abstract class PhobosResumableVehicleWork : JobDriver_WorkVehicle
         Scribe_Values.Look(ref resumeKey, "PhobosVehicleSystems_ResumeKey");
     }
 }
+
+/// <summary>
+/// Work on an order a vehicle waits for (Framework 0.399.0; the owner's card of 1 Dec 2026, "jobs that don't recheck"): setting up camp, hitching
+/// up, hooking a sling load, setting a trailer up by hand. The bar is drawn as the game's own, the order keeps its work when interrupted, and the
+/// job stops as soon as the order is called off or can no longer be worked: by default when the vehicle worked on is no longer at rest
+/// (<see cref="VehicleMotion.AtRest"/>). Each order says only what it is and what finishing it does.
+/// </summary>
+public abstract class PhobosVehicleOrderWork : PhobosResumableVehicleWork, Phobos.Framework.Interface.IDrawsOwnWorkBar
+{
+    /// <summary>Whether the order still stands.</summary>
+    protected abstract bool HasOrder { get; }
+
+    /// <summary>Whether the order can no longer be worked now: by default, the vehicle has moved or taken off.</summary>
+    protected virtual bool CannotWork => !VehicleMotion.AtRest(Vehicle);
+
+    protected override bool OrderStands => HasOrder;
+
+    protected override IEnumerable<Toil> MakeNewToils()
+    {
+        this.FailOn(() => !HasOrder || CannotWork);
+        foreach (Toil toil in WorkBars.WithBar(base.MakeNewToils(), EffecterDef != null, GetProgressPct)) yield return toil;
+    }
+
+    /// <summary>The work is done: the order is told who finished it.</summary>
+    protected abstract void OrderDone(Pawn actor);
+
+    protected override void WorkComplete(Pawn actor)
+    {
+        OrderDone(actor);
+        ReadyForNextToil();
+    }
+}

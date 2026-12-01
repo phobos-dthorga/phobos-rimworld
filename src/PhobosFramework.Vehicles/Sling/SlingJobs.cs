@@ -68,26 +68,16 @@ public class WorkGiver_PhobosSlingHookUp : VehicleWorkGiver
     public override bool CanBeWorkedOn(VehiclePawn vehicle) => SlingWaits.WaitingOn(vehicle) != null;
 }
 
-public class JobDriver_PhobosSlingHookUp : PhobosResumableVehicleWork, Phobos.Framework.Interface.IDrawsOwnWorkBar
+public class JobDriver_PhobosSlingHookUp : PhobosVehicleOrderWork
 {
     protected override JobDef JobDef => VehicleSystemsJobDefOf.PhobosVehicleSystems_SlingHookUp;
 
     protected override float TotalWork => PhobosVehicleRulesDef.Current<PhobosVehicleRulesDef>().slingHookUpWork;
 
-    protected override bool OrderStands => SlingWaits.WaitingOn(Vehicle) != null;
+    /// <summary>The helicopter still waits over the load. It hovers, so only the load must be at rest (the base's check, Framework 0.399.0).</summary>
+    protected override bool HasOrder => SlingWaits.WaitingOn(Vehicle) != null;
 
     protected override StatDef Stat => StatDefOf.GeneralLaborSpeed;
 
-    protected override IEnumerable<Toil> MakeNewToils()
-    {
-        // The helicopter gave up the lift, or flew off: stop.
-        this.FailOn(() => SlingWaits.WaitingOn(Vehicle) == null);
-        foreach (Toil toil in WorkBars.WithBar(base.MakeNewToils(), EffecterDef != null, GetProgressPct)) yield return toil;
-    }
-
-    protected override void WorkComplete(Pawn actor)
-    {
-        SlingWaits.WaitingOn(Vehicle)?.HookedUp(actor);
-        ReadyForNextToil();
-    }
+    protected override void OrderDone(Pawn actor) => SlingWaits.WaitingOn(Vehicle)?.HookedUp(actor);
 }
