@@ -249,6 +249,8 @@ The owner's cards are 11 to 14 in [the cards as put](#the-cards-as-put).
 
 **Leaned on by trading by radio** ([autonomous vehicles, step 11](autonomous-vehicles.md#step-11-trading-by-radio-designed-1-dec-2026)):
 a colonist's station or caravan radio reaches a town's radio, or a truck's at its gate, through any relays here; it needs nothing new of them.
+**Leaned on by the fleet's position beacons** (an idea, [the fleet on the air](radio-fleet-ideas.md#1-position-beacons-as-aprs-does-o-picked-the-agents-first-recommendation)):
+relays would carry vehicles' beacons as APRS digipeaters do.
 
 A relay passes a call on, so two radios that cannot reach each other can still talk. The owner's own examples: Hiddensoul works his
 base radio from bed with a hand-held, and the owner's Zastone set does the same (cross-band repeat).
