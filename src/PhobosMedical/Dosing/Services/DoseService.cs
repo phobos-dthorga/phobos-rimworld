@@ -320,7 +320,7 @@ public static class DoseService
             DoseVerdict verdict = decision.Verdicts[chosen];
             if (verdict.Item == null)
             {
-                Thing? item = ownOnly ? Carried(patient, verdict.Option.Def) : own ? FindOwnItem(patient, verdict.Option.Def) : FindItem(doctor, patient, verdict.Option.Def);
+                Thing? item = ownOnly ? TreatmentSupplies.Carried(patient, verdict.Option.Def) : own ? FindOwnItem(patient, verdict.Option.Def) : FindItem(doctor, patient, verdict.Option.Def);
                 verdict = new DoseVerdict(verdict.Option, item, verdict.Present, verdict.Refusal, verdict.Score);
                 decision.Verdicts[chosen] = verdict;
             }
@@ -395,16 +395,7 @@ public static class DoseService
         return count;
     }
 
-    static bool Carries(Pawn pawn, ThingDef def)
-    {
-        ThingOwner<Thing>? inventory = pawn.inventory?.innerContainer;
-        if (inventory == null) return false;
-        for (int i = 0; i < inventory.Count; i++)
-        {
-            if (inventory[i].def == def) return true;
-        }
-        return false;
-    }
+    static bool Carries(Pawn pawn, ThingDef def) => TreatmentSupplies.Carried(pawn, def) != null;
 
     /// <summary>
     /// The D'thorga Framework protective-gear line's question (Framework 0.327.0): may this pawn take this preventive dose at the line?
@@ -583,7 +574,7 @@ public static class DoseService
             bool allowed = present && refusal == DoseRefusal.None;
             if (allowed && everyItem)
             {
-                item = ownOnly ? Carried(pawn, option.Def) : FindOwnItem(pawn, option.Def);
+                item = ownOnly ? TreatmentSupplies.Carried(pawn, option.Def) : FindOwnItem(pawn, option.Def);
                 allowed = item != null;
             }
             candidates.Add(new DoseCandidate(option.Effect, allowed));
@@ -593,16 +584,6 @@ public static class DoseService
         return decision;
     }
 
-    static Thing? Carried(Pawn pawn, ThingDef def)
-    {
-        ThingOwner<Thing>? inventory = pawn.inventory?.innerContainer;
-        if (inventory == null) return null;
-        for (int i = 0; i < inventory.Count; i++)
-        {
-            if (inventory[i].def == def) return inventory[i];
-        }
-        return null;
-    }
 
     /// <summary>
     /// The drug policy's word on a preventive. It has a tick only for a drug taken for pleasure or one that addicts; for those it decides
@@ -630,21 +611,10 @@ public static class DoseService
         return SelfDoseRule.PolicyAllows(entry.allowedForJoy, entry.allowScheduled, desire);
     }
 
-    /// <summary>The pawn's own inventory, then the nearest reachable stack by the game's own tests for a drug a pawn fetches.</summary>
-    static Thing? FindOwnItem(Pawn pawn, ThingDef def)
-    {
-        ThingOwner<Thing>? inventory = pawn.inventory?.innerContainer;
-        if (inventory != null)
-        {
-            for (int i = 0; i < inventory.Count; i++)
-            {
-                if (inventory[i].def == def) return inventory[i];
-            }
-        }
-        if (pawn.Map == null) return null;
-        return GenClosest.ClosestThingReachable(pawn.Position, pawn.Map, ThingRequest.ForDef(def), PathEndMode.ClosestTouch, TraverseParms.For(pawn), 9999f,
-            thing => thing.IngestibleNow && !thing.IsForbidden(pawn) && !thing.IsBurning() && pawn.CanReserve(thing, 10, 1) && thing.IsSociallyProper(pawn));
-    }
+    /// <summary>The one treatment search (Framework's TreatmentSupplies), with the game's own tests for a drug a pawn fetches: fit to eat now,
+    /// and socially proper to take.</summary>
+    static Thing? FindOwnItem(Pawn pawn, ThingDef def) =>
+        TreatmentSupplies.Find(pawn, def, SupplyHold.OneOfStack, Danger.Deadly, thing => thing.IngestibleNow && thing.IsSociallyProper(pawn));
 
     /// <summary>The job for a doctor to give the chosen item, or null. With <paramref name="explain"/> (the doctor's right-click), the
     /// first refusal is set as the reason the menu shows; an ordinary look for work builds no text nobody will read.</summary>
@@ -721,46 +691,11 @@ public static class DoseService
     static bool WillTake(Pawn patient, ThingDef def) => def.GetCompProperties<CompProperties_Drug>() == null || patient.CanTakeDrug(def);
 
     /// <summary>A cheap test that some of the item exists for this doctor, so a refusal can be named without any path search.</summary>
-    static bool IsPresent(Pawn? doctor, Pawn patient, ThingDef def)
-    {
-        if (doctor?.inventory != null)
-        {
-            ThingOwner<Thing> inventory = doctor.inventory.innerContainer;
-            for (int i = 0; i < inventory.Count; i++)
-            {
-                if (inventory[i].def == def) return true;
-            }
-        }
-        return patient.Map != null && patient.Map.listerThings.ThingsOfDef(def).Count > 0;
-    }
+    static bool IsPresent(Pawn? doctor, Pawn patient, ThingDef def) =>
+        (doctor != null && TreatmentSupplies.Carried(doctor, def) != null) || (patient.Map != null && patient.Map.listerThings.ThingsOfDef(def).Count > 0);
 
-    static Thing? FindItem(Pawn? doctor, Pawn patient, ThingDef def)
-    {
-        if (doctor?.inventory != null)
-        {
-            ThingOwner<Thing> inventory = doctor.inventory.innerContainer;
-            for (int i = 0; i < inventory.Count; i++)
-            {
-                if (inventory[i].def == def) return inventory[i];
-            }
-        }
-        Map map = patient.Map;
-        if (map == null) return null;
-        Pawn seeker = doctor ?? patient;
-        List<Thing> things = map.listerThings.ThingsOfDef(def);
-        Thing? best = null;
-        float bestDistance = float.MaxValue;
-        for (int i = 0; i < things.Count; i++)
-        {
-            Thing thing = things[i];
-            if (!thing.Spawned) continue;
-            // Distance first: the reservation and reach checks are the costly ones, and only a stack nearer than the best so far can win.
-            float distance = (thing.Position - seeker.Position).LengthHorizontalSquared;
-            if (distance >= bestDistance || thing.IsForbidden(seeker) || thing.IsBurning()) continue;
-            if (doctor != null && (!doctor.CanReserve(thing, 10, 1) || !doctor.CanReach(thing, PathEndMode.ClosestTouch, Danger.Some))) continue;
-            bestDistance = distance;
-            best = thing;
-        }
-        return best;
-    }
+    /// <summary>The one treatment search: what the doctor carries, else the nearest stack they reach and hold, by a walk of some danger at
+    /// most (as before). With no doctor (the dev action), the nearest usable stack to the patient.</summary>
+    static Thing? FindItem(Pawn? doctor, Pawn patient, ThingDef def) =>
+        doctor != null ? TreatmentSupplies.Find(doctor, def, SupplyHold.OneOfStack, Danger.Some) : TreatmentSupplies.Nearest(patient, def);
 }

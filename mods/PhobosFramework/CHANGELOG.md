@@ -57,6 +57,9 @@ Split attention
 
 ### Changed
 
+- **One search for a treatment's item** (the owner's card of 1 Dec 2026, "medicine searches"): what the doctor carries first, then the
+  nearest stack they can reach and hold, never a burning or forbidden one, and the hold its check asks is the hold its job takes. D'thorga
+  Medical's doses, devices and radiation medicine use it from 0.41.0. Nothing changes in play by itself.
 - **One patient rule for every treatment** (the owner's card of 1 Dec 2026, "machines respect No care"): who the doctors look after,
   where the patient lies (lying, in bed, on the ground or anywhere), whether their care setting lets doctors act and whether they are
   raging, asked in one place by any of our mods. D'thorga Medical's treatments and bedside machines ask it from 0.41.0. Nothing changes

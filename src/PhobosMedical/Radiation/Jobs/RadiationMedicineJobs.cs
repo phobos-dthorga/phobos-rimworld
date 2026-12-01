@@ -29,33 +29,11 @@ public class WorkGiver_PhobosRadiationMedicine : WorkGiver_Scanner
 }
 
 /// <summary>
-/// Carry one radiation medicine to the patient, who takes it: the game's own feed-a-patient toils, as the dosing part's job, so the
-/// item's outcomes apply as its Def says. Target A is the item, B the patient. Gives up once the patient no longer needs it.
+/// Carry one radiation medicine to the patient, who takes it: the shared give-an-item job (<see cref="Medical.Jobs.JobDriver_PhobosGiveIngestible"/>),
+/// so the item's outcomes apply as its Def says, and pills the doctor carries are used first (Medical 0.41.0). Target A is the item, B the
+/// patient. Gives up once the patient no longer needs it.
 /// </summary>
-public class JobDriver_PhobosRadiationMedicine : JobDriver
+public class JobDriver_PhobosRadiationMedicine : Medical.Jobs.JobDriver_PhobosGiveIngestible
 {
-    const TargetIndex ItemInd = TargetIndex.A;
-    const TargetIndex PatientInd = TargetIndex.B;
-
-    Thing Item => job.targetA.Thing;
-    Pawn Patient => job.targetB.Pawn;
-
-    public override bool TryMakePreToilReservations(bool errorOnFailed)
-    {
-        if (!FieldCare.Reserve(pawn, Patient, job, errorOnFailed)) return false;
-        if (!pawn.Reserve(Item, job, 10, 1, null, errorOnFailed)) return false;
-        job.count = 1;
-        return true;
-    }
-
-    protected override IEnumerable<Toil> MakeNewToils()
-    {
-        this.FailOnDespawnedNullOrForbidden(PatientInd);
-        this.FailOn(() => Patient.Dead || RadiationMedicine.Needed(Patient) != Item.def);
-        yield return Toils_Goto.GotoThing(ItemInd, PathEndMode.ClosestTouch).FailOnForbidden(ItemInd);
-        yield return Toils_Ingest.PickupIngestible(ItemInd, Patient);
-        yield return Toils_Goto.GotoThing(PatientInd, PathEndMode.Touch);
-        yield return Toils_Ingest.ChewIngestible(Patient, 1f, ItemInd).FailOnCannotTouch(PatientInd, PathEndMode.Touch);
-        yield return Toils_Ingest.FinalizeIngest(Patient, ItemInd);
-    }
+    protected override bool StillNeeded() => RadiationMedicine.Needed(Patient) == Item?.def;
 }

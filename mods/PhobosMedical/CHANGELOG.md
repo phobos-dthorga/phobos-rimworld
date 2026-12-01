@@ -36,6 +36,9 @@ Round two of the code tidy (the owner's cards of 1 December 2026)
   takes for themself (painkillers, preventives, vaccines, protection from toxins and vacuum, long-term needs) now asks one rule of who
   may, where six checks each wrote their own; the preventives already left such colonists out. Someone caught in vacuum still takes
   what they carry even in bed, and never during your direct order. Not yet tested in game.
+- **A doctor gives radiation medicine from their own pack first** (the owner's card, "medicine searches"), as doses and devices
+  already did, before walking for a stack. Doses, devices and radiation medicine now find their item through one search, in D'thorga
+  Framework 0.399.0, which holds the item the same way its check asked. Not yet tested in game.
 - **Every treatment asks one patient rule** (D'thorga Framework 0.399.0): who the patient is, where they lie, their care setting and
   not raging, so doses, devices, the rinse, the pressure chamber, radiation medicine and the bed machines answer alike. Otherwise
   nothing changes in play.
@@ -45,6 +48,7 @@ Round two of the code tidy (the owner's cards of 1 December 2026)
 - **The game's own surgeons respect every reason an operation must wait**, as Triage does: the check moved to D'thorga Framework
   (0.399.0), which asks every registered reason, where ours asked only the pressure chamber's. Only the chamber registers one so far,
   so nothing changes in play yet.
+- **No doctor fetches a device or radiation medicine from a burning stack**, as doses already avoided. Not yet tested in game.
 - **Ordering a doctor to rinse a patient by right-click works while another doctor is caring for them on the ground**, as every
   other right-click medical order does; before, the other doctor's hold refused it. Not yet tested in game.
 

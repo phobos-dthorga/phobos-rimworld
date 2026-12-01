@@ -228,6 +228,21 @@
           "why": "the shared place itself"
         }
       ]
+    },
+    {
+      "id": "treatment-supplies",
+      "rule": "A treatment finds its item through the one search: what the seeker carries first, then the nearest stack they can reach and hold, never a burning or forbidden one; the hold it checks is the hold its driver takes.",
+      "use": "TreatmentSupplies.Find / Carried and SupplyHold (src/PhobosFramework/Health/TreatmentSupplies.cs)",
+      "pattern": "ClosestThingReachable\\(|inventory\\[i\\]\\.def\\s*==|innerContainer\\.FirstOrDefault\\(",
+      "files": [
+        "src/PhobosMedical/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosMedical/Equipment/Services/RinseService.cs",
+          "why": "finds a safety shower to walk to, not an item to carry: a station is used where it stands"
+        }
+      ]
     }
   ]
 }

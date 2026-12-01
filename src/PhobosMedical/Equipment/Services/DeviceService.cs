@@ -116,20 +116,15 @@ public static class DeviceService
         return null;
     }
 
-    /// <summary>One the doctor carries, else the nearest one they can reach and reserve.</summary>
     /// <summary>Whether this worker may take a lane's device work: a lane that asks for Doctor work needs it switched on, and caring
     /// work open, as Search and Rescue's own treatment lanes do.</summary>
     public static bool MayWorkLane(Pawn worker, PhobosDeviceWorkExtension? lane) =>
         lane == null || !lane.requireDoctorWork || DeviceRule.MayDoFieldDeviceWork(worker.WorkTagIsDisabled(WorkTags.Caring),
             worker.workSettings?.EverWork == true ? worker.workSettings.GetPriority(WorkTypeDefOf.Doctor) : 0);
 
-    public static Thing? FindDevice(Pawn doctor, ThingDef def)
-    {
-        Thing? carried = doctor.inventory?.innerContainer.FirstOrDefault(thing => thing.def == def);
-        if (carried != null) return carried;
-        return GenClosest.ClosestThingReachable(doctor.Position, doctor.Map, ThingRequest.ForDef(def), PathEndMode.ClosestTouch,
-            TraverseParms.For(doctor), 9999f, thing => !thing.IsForbidden(doctor) && doctor.CanReserve(thing));
-    }
+    /// <summary>The one treatment search: one the doctor carries, else the nearest one they can reach and hold (as the driver holds it), never
+    /// a burning one.</summary>
+    public static Thing? FindDevice(Pawn doctor, ThingDef def) => TreatmentSupplies.Find(doctor, def, SupplyHold.OneDevice);
 
     /// <summary>Gives or keeps up the device's treatment. The condition sets its own effect on breathing; a tube also bypasses the
     /// upper-airway conditions it gets past.</summary>

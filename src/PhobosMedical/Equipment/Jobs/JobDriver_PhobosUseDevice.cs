@@ -35,7 +35,7 @@ public class JobDriver_PhobosUseDevice : JobDriver
         if (!FieldCare.Reserve(pawn, Patient, job, errorOnFailed)) return false;
         if (pawn.inventory == null || !pawn.inventory.Contains(Device))
         {
-            if (!pawn.Reserve(Device, job, 1, 1, null, errorOnFailed)) return false;
+            if (!SupplyHold.OneDevice.Take(pawn, Device, job, errorOnFailed)) return false;
         }
         return true;
     }

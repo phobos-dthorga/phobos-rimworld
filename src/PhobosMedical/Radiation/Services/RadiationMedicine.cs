@@ -108,8 +108,8 @@ public static class RadiationMedicine
             return null;
         }
         if (!FieldCare.CanReserve(doctor, patient, explain)) return null;
-        Thing? item = GenClosest.ClosestThingReachable(doctor.Position, doctor.Map, ThingRequest.ForDef(medicine), PathEndMode.ClosestTouch,
-            TraverseParms.For(doctor), 9999f, thing => !thing.IsForbidden(doctor) && doctor.CanReserve(thing));
+        // The one treatment search: pills the doctor carries first, never a burning stack (the owner's card, "medicine searches").
+        Thing? item = TreatmentSupplies.Find(doctor, medicine, SupplyHold.OneOfStack);
         if (item == null)
         {
             if (explain) JobFailReason.Is("PhobosRadiation_NoMedicine".Translate(medicine.label.Named("MEDICINE")));
