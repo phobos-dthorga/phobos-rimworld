@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Radio 0.136.0 (docs/development/autonomous-vehicles.md, step 11; the owner's card of 1 Dec 2026: the best negotiator is called "as a
+       doctor to a patient"): the call to a radio station for a trade by radio goes right after the game's emergency work, so ordinary work
+       gives way while sleep, starvation, a fight and the draft come first. Conditional, so a mod that rebuilt the colonist think tree sees no
+       error; the call then waits for the colonist to be idle instead. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThinkTreeDef[defName="Humanlike"]//li[@Class="JobGiver_Work"][emergency="true"]</xpath>
+    <match Class="PatchOperationInsert">
+      <xpath>Defs/ThinkTreeDef[defName="Humanlike"]//li[@Class="JobGiver_Work"][emergency="true"]</xpath>
+      <order>Append</order>
+      <value>
+        <li Class="Phobos.Radio.Work.JobGiver_PhobosRadioTrade" />
+      </value>
+    </match>
+  </Operation>
+</Patch>

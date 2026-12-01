@@ -9,6 +9,7 @@ Since then (26 Nov 2026): loops work at their stops (Framework 0.299.0 to 0.305.
 [step 9, an aircraft's round between places](#step-9-an-aircrafts-round-between-places-framework-03070) (Framework 0.307.0). Left: the
 buttons' own pictures (queued for night 16), crewless rounds, and the turret radio's measurement.
 Nothing is tested in game. [Step 10, crewless trucks in a caravan](#step-10-crewless-trucks-in-a-caravan-designed-1-dec-2026-not-built), is designed (the owner's cards of 1 Dec 2026), not built.
+[Step 11, trading by radio](#step-11-trading-by-radio-designed-1-dec-2026), is built (Framework 0.400.0, Radio 0.136.0; the owner's cards of 1 Dec 2026), not yet tested in game.
 
 The owner, 24 Nov 2026: "the real feature I wish to implement soon is autonomous vehicles and perhaps their weapon systems too, all
 via our radio framework." **[O]** It builds on what the owner chose on 18 and 19 Nov 2026 in
@@ -766,6 +767,122 @@ switched off apart from station driving.
 
 **10a and 10b are built together before the first test** [A: the owner's rule of building the whole before a first test], since 10a
 alone would need a stand-in link on a map that 10b replaces.
+
+## Step 11: trading by radio (designed 1 Dec 2026)
+
+The owner, 1 Dec 2026, after asking how a truck with a remote kit could drive to a friendly town to trade: "Yes, I wish for fully crewless
+trading in the way you suggested. Pawns should be called to the radio stations as well in times where they are needed for situations like
+this too, so that the vehicles in question are not left stranded. It also doesn't necessarily have to be a crewed radio station at your
+home colony either, it could be elsewhere in the world or even on the global map, just as long as all the requirements are met still."
+
+**The suggestion it answers**: a crewless supply-run truck drives to a friendly town; a colonist on a radio somewhere haggles over the air,
+as with an orbital trader, and the goods change hands at the truck. Before this step a supply run refused another faction's town as a
+stop, the remote control kit drove only on a map, and the game's town trade needed a negotiator riding with the goods.
+
+### The owner's cards (1 Dec 2026)
+
+Each card as put: the chosen option first and marked [O], the others kept so a later change of mind starts from the same list.
+
+| Question | Chosen [O] | The other options |
+| --- | --- | --- |
+| How the trade happens | **A letter, the line held**: the letter says the truck is at the town and who is on the line; its button opens the game's trade window; the colonist holds the line until the trade or the end of the stop's wait | The window opens by itself as the colonist sits (as the comms console does); standing orders only (a sell list and a buy list per stop, traded automatically); the letter, then standing orders if the window was not opened in time |
+| What the call must reach | **The town's radio or the truck's**: either, through relays; tribal towns with no radio trade through the truck at their gate | The town's radio only; the truck's radio only |
+| Who is called | **The best negotiator, anyone**: the best trade price among colonists who can talk, hear and reach, whatever their work settings; called as a doctor is to a patient: ordinary work dropped, never sleep, starvation, a fight or drafting | Only colonists with "Remote operation" work, by its priority; a new "Radio trade" work type; the player picks the negotiator per stop |
+| Nobody trades in the wait | **It goes on after its wait**, saying why nobody traded | It waits until a trade; it waits up to a game day more while still calling |
+| Bought goods that don't fit | **Left in a depot on the town's tile**, with a message; a later run or a caravan fetches them | The trade is refused while it would overload the truck; the truck overloads and waits |
+| How wide the calling is | **One duty list**: a general list of radio duties a vehicle posts; trade first, and remote driving's call for an operator moves onto it | Trade only for now |
+| Crewless aircraft rounds | **Yes, the same way**: with nobody aboard, a round's Trade stop trades by radio; with a pilot aboard, the pilot trades as before | Trucks only |
+| Gifts | **Trade or Give per town stop**, giving needing nobody on the radio, as the aircraft's gift stop | Trade only |
+
+### What the game does [code: RimWorld 1.7 and Vehicle Framework, decompiled 1 Dec 2026, kept in `.local/`]
+
+- **A town's trade goes through the negotiator's caravan**: `Settlement_TraderTracker.ColonyThingsWillingToBuy`, `GiveSoldThingToTrader`
+  and `GiveSoldThingToPlayer` each start from `playerNegotiator.GetCaravan()`. A negotiator at a station is in no caravan, and one in a
+  caravan elsewhere is in the wrong one.
+- **`TradeDeal.AddAllTradeables`** offers an item only if it lies in a sellable position, unless the negotiator is a world pawn: a
+  colonist on a map would see none of the truck's cargo.
+- **`Dialog_Trade.SetupPlayerCaravanVariables`** shows the negotiator's own caravan's mass and speed, whatever the goods.
+- **Vehicle Framework patches the same three town methods** (aircraft cargo; bought goods into a vehicle) and `InSellablePosition`.
+- So the trade uses **a go-between trader of our own** (`RemoteTrader`, an `ITrader`): the town's kind, stock, prices and currency, and the
+  truck's convoy as the player's side. Vehicle Framework's patches on the town's tracker are not reached, so nothing of theirs is changed.
+  Two postfixes: `TradeDeal.InSellablePosition` answers yes for our trader's goods, and `SetupPlayerCaravanVariables` shows no caravan
+  for it (the depot covers the load, as chosen).
+
+### How it works [A, unless marked]
+
+- **Stops**: a supply run takes a town that is not hostile as a stop [O]. A town stop **trades by radio** (its default) **or gives** [O], or
+  only waits; delivering and fetching stay for depots and colonies. A town that turned hostile on the way gets nothing, and the truck goes on.
+- **Arriving to trade**, the truck first takes back what a depot on the town's tile holds, as far as it fits (an earlier trade's overflow), then
+  **posts a trade duty** on the radio and waits its set time. Leaving withdraws it.
+- **The duty list** (`RadioDuties`, Radio Framework) [O]: one list of what vehicles need someone on the radio for, each duty saying what the
+  call needs (`CallNeeds`), how a colonist is called (urgent, or by a work type), and what happens on the line. Two kinds now:
+  - **Trade**: urgent, anyone, as above.
+  - **Drive** (moved onto it) [O]: a station serving a vehicle with nobody working it, as before; called by the "Remote operation" work
+    type and its priorities, unchanged in play.
+- **Who answers a trade duty** [O]: the colonist with the best trade price among the player's people who can talk and hear, are not downed,
+  drafted, asleep, starving or in a mental state, and either
+  - stand on **any map of the player's** with a working station that has a free channel and whose radio reaches the town's radio or the
+    truck's [O: "elsewhere in the world"], or
+  - travel in **a caravan on the world map** whose radio (a vehicle's set, or a hand-held worn or packed) reaches [O: "even on the global map"].
+  Reach is the one link budget through any relays (`RelayNodes.BestChain`), the worse direction deciding. The colonist is chosen when the
+  duty is posted and looked at again every 250 ticks: one who can no longer come is replaced by the next best, with a message.
+- **Being called** [O: as a doctor]: a job giver right after the game's emergency work in the colonist think tree. The colonist walks to the
+  station, sits, and takes a channel (`TakesChannel`). In a caravan there is no walking: they are on the line at once.
+- **On the line** [O: the letter]: one letter a stop names the truck, the town, the colonist and the station. Its button opens the game's own
+  trade window with that colonist as negotiator and the truck's cargo as the goods, while the line holds; afterwards it says why not.
+- **The trade** [code above]: sold goods go to the town's stock; bought goods go into the truck while its convoy has the mass for them, and
+  the rest into a depot on the town's tile [O], with a message. **People and animals are neither sold nor bought by radio** [A]: nobody
+  aboard can look after them.
+- **After the wait** [O]: it goes on to its next stop; if nobody traded, its message says why (nobody could reach, nobody free, or the
+  window was not opened).
+- **Aircraft** [O]: a crewless round's Trade stop posts the same duty, the aircraft standing as a caravan beside the town. With a pilot
+  aboard, the pilot trades as before.
+- **Gifts** [O]: the aircraft round's gift moves to one shared place (`TownTrade.Give`), used by both.
+
+### The four questions
+
+- **What it lets the player do**: trade at friendly towns with nobody aboard, from any station of theirs or a caravan's radio; give a
+  truckload as a gift; keep a regular trade route running on a supply run.
+- **What it stops them doing**: trading people or animals by radio; trading with a town no radio of theirs reaches (unless the truck's own
+  radio is reached); loading a truck past its capacity (the rest waits in a depot).
+- **How it changes the way they play**: the best negotiator becomes the colony's radio trader, called away from work when a truck arrives;
+  relays and station reach decide which towns are trade partners from home.
+- **What outside notices**: the town (its stock, goodwill and the game's own record of the trade); the station logbook (a line per trade
+  call) [A]; the letters and messages; a depot left on the world map; caravan events on the empty truck, as before.
+
+### Other factions' vehicles
+
+**Nothing [A, a choice stated]**: trading by radio is an order the player gives to their own vehicle; a raider's vehicle, one parked at a
+base we attack, and one we capture run no supply run or round until the player gives it one, and then it is the player's.
+
+### Risk, and its setting
+
+**Low [A]**: a trade loses nothing the player did not agree to in the window; the truck's road risks are the supply run's, unchanged; the
+colonist called away from work is seen at once, and never from sleep, a fight or the draft. **A new Radio Framework setting, "Trade by radio
+for crewless vehicles", on by default** [A]: off, no trade duty is posted and town stops only wait or give.
+
+### Its cost (the radio's performance rule)
+
+- **Nothing while no truck waits at a trade stop.** A posted duty costs nothing until its next look.
+- **A look** (every 250 ticks a waiting truck): the chosen colonist's cheap checks (a few fields). A new choice, when needed, walks the
+  player's maps' colonists and caravans (a few dozen), cheap checks first, then reach for each station or caravan with a candidate: one
+  `BestChain` over a handful of nodes, kept for a tenth of a game hour a station and duty.
+- **The job giver**: one dictionary lookup a colonist a think pass (does a duty call this colonist?), nothing allocated.
+- **Drive duties**: the radio net's existing pass, no new work.
+- **Measured** with `python scripts/perf.py` (asking first) once the owner has a truck at a town.
+
+### Where the code goes
+
+| Piece | Where |
+| --- | --- |
+| The go-between trader, the trade ask, the two trade-window postfixes | D'thorga Framework core (`Trade/`): any mod's remote trade can use it |
+| Town stops, the arrival and overflow depot, crewless rounds' trade stop, `TownGifts`, the seam `IConvoyReachSource.AskTrade` | D'thorga Framework (vehicles) |
+| `RadioDuties`, the trade duty, choosing and calling the colonist, the job, the letter, the setting; drive duties on the list | Radio Framework |
+| The truck's radio end, caravans' radio ends, posting the ask through the seam | Radio Framework's vehicles tie-in |
+
+**For a next game**: the go-between trader is RimWorld's own trade window seen from elsewhere; another game needs its trade screen's
+equivalent of "whose goods" and "who haggles". The duty list's idea (a thing posts a need; the best person who can reach it is called) is
+game-free, its code is not yet.
 
 ## The four questions
 

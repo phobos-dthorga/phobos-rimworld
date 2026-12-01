@@ -127,7 +127,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFactory` | 14 | 0 | 0 | 0 |
 | `PhobosFactory.Hygiene` | 4 | 0 | 0 | 0 |
 | `PhobosFarming` | 5 | 0 | 0 | 0 |
-| `PhobosFramework` | 13 | 3 | 1 | 0 |
+| `PhobosFramework` | 15 | 3 | 1 | 0 |
 | `PhobosFramework.Vehicles` | 123 | 16 | 0 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
@@ -152,7 +152,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 1 | 0 | 0 | 0 |
 
-219 patched methods named in attributes, 30 patch classes that find their target by name (`TargetMethod`), and 26 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+221 patched methods named in attributes, 30 patch classes that find their target by name (`TargetMethod`), and 26 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -200,7 +200,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework</code>: 13 patched methods, 3 by name</summary>
+<details><summary><code>PhobosFramework</code>: 15 patched methods, 3 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework/`) |
 | --- | --- | --- |
@@ -208,6 +208,7 @@ Every HarmonyPatch attribute was read.
 | `Bill_Medical.ShouldDoNow` | postfix | `Health/SurgeryBars.cs` |
 | `CompExplosive.Detonate` | prefix | `Health/RadiationBurstPatches.cs` |
 | `DesignationCategoryDef.ResolvedAllowedDesignators (getter)` | postfix | `UI/ArchitectSubTabs.cs` |
+| `Dialog_Trade.SetupPlayerCaravanVariables` | prefix | `Trade/RemoteTrader.cs` |
 | `MainTabWindow_Architect.CacheDesPanels` | postfix | `UI/ArchitectSubTabs.cs` |
 | `MusicManagerPlay.ChooseNextSong` | prefix | `Sounds/SongChoiceGuard.cs` |
 | `Pawn_ApparelTracker.Wear` | prefix | `Items/StackedApparel.cs` |
@@ -217,6 +218,7 @@ Every HarmonyPatch attribute was read.
 | `SkillRecord.Learn` | prefix | `Skills/LearnWhileHelped.cs` |
 | `Storyteller.TryFire` | prefix, finalizer | `Incidents/RaidHolds.cs` |
 | `TendUtility.DoTend` | prefix, finalizer | `Skills/TendActScope.cs` |
+| `TradeDeal.InSellablePosition` | postfix | `Trade/RemoteTrader.cs` |
 | by name in TargetMethod (3 classes) | prefix, postfix, finalizer | `Incidents/RaidHolds.cs` |
 
 </details>

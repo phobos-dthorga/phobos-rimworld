@@ -48,6 +48,8 @@ public static class VehicleRadios
         VehicleComms.Register(new RadioComms());
         // Radio 0.21.0 (EM33): a convoy's reach home on the world map, asked by D'thorga Framework.
         ConvoyRadio.Register(new ConvoyReachSource());
+        // Radio 0.136.0: a caravan's own vehicle set answers trade duties before a hand-held does.
+        RadioDuties.CaravanEnd = ConvoyReachSource.CaravanEnd;
         // Radio 0.22.0: halted convoys and vehicles parked at depots relay calls on.
         RelayNodes.Register(new VehicleRelaySource());
         // Radio 0.50.0 (EW7): aircraft in flight with the repeater kit relay from their height, holding station or in transit.

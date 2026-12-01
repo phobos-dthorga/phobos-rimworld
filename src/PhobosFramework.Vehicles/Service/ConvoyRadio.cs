@@ -32,6 +32,16 @@ public interface IConvoyReachSource
     /// travellers or a town near it, or null. Nothing without the Radio Framework.
     /// </summary>
     string? RoadChannel(Caravan convoy) => null;
+
+    /// <summary>
+    /// Asks for someone on the radio to trade for a vehicle at a town (Framework 0.400.0, with Radio 0.136.0: trading by radio, the owner's
+    /// cards of 1 Dec 2026). Null when it is asked (a colonist is called as one can be), else why it cannot be: the setting off, or no radio
+    /// tie-in. The ask is withdrawn by setting its <see cref="Phobos.Framework.Trade.RemoteTradeAsk.Withdrawn"/>.
+    /// </summary>
+    string? AskTrade(Phobos.Framework.Trade.RemoteTradeAsk ask) => "PhobosTownTrade_NoRadio".Translate().Resolve();
+
+    /// <summary>Why no trade by radio can be asked for now, or null (Framework 0.400.0): asked as a town stop is set to trade.</summary>
+    string? TradeRefusal() => "PhobosTownTrade_NoRadio".Translate().Resolve();
 }
 
 /// <summary>
@@ -92,6 +102,13 @@ public static class ConvoyRadio
         if (source == null || convoy.Faction != Faction.OfPlayer) return null;
         return roadCache.Get(convoy, source.RoadChannel);
     }
+
+    /// <summary>Asks the radio for someone to trade for a vehicle at a town (Framework 0.400.0): null when asked, else why not.</summary>
+    public static string? AskTrade(Phobos.Framework.Trade.RemoteTradeAsk ask) =>
+        source == null ? "PhobosTownTrade_NoRadio".Translate().Resolve() : source.AskTrade(ask);
+
+    /// <summary>Why a town stop cannot trade by radio now, or null (Framework 0.400.0).</summary>
+    public static string? TradeRefusal() => source == null ? "PhobosTownTrade_NoRadio".Translate().Resolve() : source.TradeRefusal();
 
     /// <summary>Writes a line in the radio's logbook, when the Radio Framework keeps one (Framework 0.348.0).</summary>
     public static void Log(string text) => source?.Log(text);

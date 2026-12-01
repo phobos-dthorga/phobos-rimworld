@@ -104,7 +104,9 @@ and life on the road](camping.md). [Back to the guide](README.md).
 - **An aircraft flies a round between places by itself**, with its **pilot aboard**. Press **Plan a round**: where it stands is the first
   stop; click the next places on the world map (up to eight), picking a **landing spot** on each place with a map; right-click when done.
   Then **Fly its round**. At each stop it waits (an hour unless you set **Waits at stops**) for colonists to unload, load and **refuel**
-  it, then flies on if it has the fuel for the next leg. On open ground it lands as a caravan. It never stops at an enemy's town.
+  it, then flies on if it has the fuel for the next leg. On open ground it lands as a caravan. It never stops at an enemy's town. At an
+  ally's town it **trades** (someone aboard trades with the town) or **gives** its load; **with nobody aboard, it trades by radio**, as a
+  supply run does.
 - **Supply runs by air** (from Framework 0.340.0): for a helicopter with the sling and a sling set, **Its stops** also sets the sling at
   each stop. **Sling: lift the nearest filled cargo net here** (or **pick what to lift here**) hooks it up before it leaves; it is set down
   where it lands at the next place with a map, **without pausing the game**. At a stop on open ground, **Sling: leave its load here**
@@ -424,8 +426,9 @@ as trade requests, in quarters; as often as trade requests by default.
 ### Supply runs
 
 **A truck that can take the route kit can run supplies on its own.** **Plan a supply run** (on the map or on the world map) and pick
-its stops: **depots**, **open ground**, or **your colonies** (it drives in at the map's edge). In **Its stops**, set each to **deliver its
-load**, **fetch the depot's goods** or **only wait**, and how long it waits. **Start the run** and it goes round and round.
+its stops: **depots**, **open ground**, **friendly towns**, or **your colonies** (it drives in at the map's edge). In **Its stops**, set
+each to **deliver its load**, **fetch the depot's goods** or **only wait**, and how long it waits; a town stop **trades by radio**, **gives its
+load as a gift** or only waits. **Start the run** and it goes round and round.
 
 - **With a driver aboard**, the driver drives it. **With nobody aboard**, its **route kit** does, if fitted and powered.
 - **With D'thorga Radio Framework**, a crewless run is driven by radio: **Crewless supply runs need radio reach** (Remote section) asks for
@@ -435,6 +438,11 @@ load**, **fetch the depot's goods** or **only wait**, and how long it waits. **S
 - **At a colony, give its stop a loading list** (in **Its stops**, pick the stop, then **Loading list**): your people carry those
   things to it while it waits, less what it already carries. **It leaves as soon as all of it is loaded, or with part of it when its
   waiting time is up**, and says which. Fetching is from depots.
+- **At a friendly town, with nobody aboard, it trades by radio** (needs D'thorga Radio Framework): your best negotiator whose radio
+  reaches the town's radio or the truck's is called to a station, or answers from a caravan's radio, and a **letter** opens the game's
+  trade window. **What you sell comes out of the truck; what you buy goes into it**, and anything that does not fit waits in a **depot at
+  the town**, taken back on the next visit. People and animals are not traded this way. If nobody trades during its wait, it goes on and
+  says why. More in the radio chapter, [Trading by radio](radio.md#trading-by-radio-from-0136).
 - **At a colony it parks to be loaded** (from Framework 0.335.0): beside the things on its loading list, or by your nearest
   stockpile when it delivers. **Its stops**, then the stop, then **Where it parks here**, picks the spot yourself. If it cannot get
   there, it waits where it stands.

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trading by radio at a town (Framework 0.400.0; docs/development/autonomous-vehicles.md, step 11): a vehicle with nobody aboard at a
+     friendly town, traded for by a colonist on a radio elsewhere. Agent-authored, held for the owner's review. -->
+<LanguageData>
+  <PhobosTownTrade_NoRadio>trading needs someone on a radio, and there is no radio to call with.</PhobosTownTrade_NoRadio>
+  <PhobosTownTrade_Hostile>{PLACE} is no longer friendly.</PhobosTownTrade_Hostile>
+  <PhobosTownTrade_Traded>{VEHICLE} traded at {PLACE} and sets off.</PhobosTownTrade_Traded>
+  <PhobosTownTrade_TradedLeft>{VEHICLE} traded at {PLACE} and sets off. {COUNT} things it bought did not fit and wait in a depot there.</PhobosTownTrade_TradedLeft>
+  <PhobosTownTrade_NotTraded>{VEHICLE} sets off from {PLACE} without trading: {REASON}</PhobosTownTrade_NotTraded>
+  <PhobosTownTrade_WhyNotOpened>nobody opened the trade while it waited.</PhobosTownTrade_WhyNotOpened>
+</LanguageData>

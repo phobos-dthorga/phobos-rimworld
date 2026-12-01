@@ -47,7 +47,7 @@
   <PhobosRound_ReadyToTrade>{VEHICLE} has landed beside {PLACE} on its round and waits {WAIT} for you to trade.</PhobosRound_ReadyToTrade>
   <PhobosRound_GiftGiven>{VEHICLE} has handed everything aboard to {PLACE} as a gift.</PhobosRound_GiftGiven>
   <PhobosRound_GiftNothing>{VEHICLE} reached {PLACE} with nothing aboard to give.</PhobosRound_GiftNothing>
-  <PhobosRound_GiftRefused>{VEHICLE} gave nothing: the town it flew to is gone or no longer friendly.</PhobosRound_GiftRefused>
+  <PhobosRound_GiftRefused>{VEHICLE} gave nothing: the town is gone or no longer friendly.</PhobosRound_GiftRefused>
   <PhobosRound_WaitFuel>it needs about {NEEDED} fuel for the leg to {PLACE} and has {ABOARD}. Refuel it and it flies on.</PhobosRound_WaitFuel>
 
   <!-- Inspect lines. -->

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trading by radio (Radio 0.136.0; docs/development/autonomous-vehicles.md, step 11): a colonist called to a radio for a vehicle with
+     nobody aboard at a friendly town. Agent-authored, held for the owner's review. -->
+<LanguageData>
+  <PhobosRadioTrade_SettingOff>trading by radio is switched off.</PhobosRadioTrade_SettingOff>
+  <PhobosRadioTrade_WhyNoReach>no radio of yours reaches the town or the vehicle, from any colony or caravan.</PhobosRadioTrade_WhyNoReach>
+  <PhobosRadioTrade_WhyNobodyFree>nobody able to talk trade was free to take the radio.</PhobosRadioTrade_WhyNobodyFree>
+  <PhobosRadioTrade_Called>{PAWN} is called to {STATION} to trade by radio for {VEHICLE} at {PLACE}.</PhobosRadioTrade_Called>
+  <PhobosRadioTrade_CannotCome>{PAWN} can no longer hold the radio for {VEHICLE}; someone else will be called.</PhobosRadioTrade_CannotCome>
+  <PhobosRadioTrade_NoLongerWaiting>the vehicle is no longer waiting to trade.</PhobosRadioTrade_NoLongerWaiting>
+  <PhobosRadioTrade_NotYetOnLine>{PAWN} is not on the radio yet.</PhobosRadioTrade_NotYetOnLine>
+  <PhobosRadioTrade_NobodyOnLine>nobody is on the radio for it now.</PhobosRadioTrade_NobodyOnLine>
+  <PhobosRadioTrade_LetterLabel>Trade by radio: {PLACE}</PhobosRadioTrade_LetterLabel>
+  <PhobosRadioTrade_LetterText>{VEHICLE} has reached {PLACE} with nobody aboard, and {PAWN} is on the radio from {STATION}, ready to trade with the town for it.\n\nWhat you sell comes out of {VEHICLE}; what you buy goes into it, and anything that does not fit is left in a depot at the town. People and animals are not traded this way.\n\n{PAWN} holds the line for {WAIT}, until {VEHICLE} moves on.</PhobosRadioTrade_LetterText>
+  <PhobosRadioTrade_LetterTrade>Trade by radio</PhobosRadioTrade_LetterTrade>
+  <PhobosRadioLog_TradeCall>{PAWN} came on the radio to trade with {PLACE} for {VEHICLE}.</PhobosRadioLog_TradeCall>
+</LanguageData>

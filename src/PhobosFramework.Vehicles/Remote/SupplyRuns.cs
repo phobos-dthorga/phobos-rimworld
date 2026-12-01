@@ -21,6 +21,10 @@ public enum SupplyStopAction
     Deliver,
     /// <summary>Takes everything the depot on the tile holds that it can carry. Not on a map: colonists load it there by hand.</summary>
     Fetch,
+    /// <summary>At another faction's town (Framework 0.400.0): a colonist trades for it by radio while it waits (the owner's cards of 1 Dec 2026).</summary>
+    Trade,
+    /// <summary>At another faction's town (Framework 0.400.0): gives everything it carries for goodwill, as an aircraft's gift stop does.</summary>
+    Gift,
 }
 
 /// <summary>Whether a crewless run needs radio reach home the whole way, or only to set off and at its stops (a setting; the owner's card).</summary>
@@ -49,6 +53,9 @@ public sealed class SupplyStop : IExposable
     public List<ThingDefCountClass> load = new();
     /// <summary>At a colony: where the player wants it to park (Framework 0.335.0), or invalid to park near what it loads.</summary>
     public IntVec3 parkCell = IntVec3.Invalid;
+
+    /// <summary>Another faction's town at this stop (Framework 0.400.0), or null.</summary>
+    public Settlement? Town => place is Settlement { Faction: { } faction } town && faction != Faction.OfPlayer ? town : null;
 
     /// <summary>A colony map of the player's at this stop, entered at its edge.</summary>
     public Map? HomeMap => place is MapParent { HasMap: true, Faction.IsPlayer: true } parent ? parent.Map : null;
@@ -114,6 +121,13 @@ public sealed class CompPhobosSupplyRun : VehicleComp
     /// <summary>Where it is driving to park at a colony stop (Framework 0.335.0), or invalid; and whether it has parked there.</summary>
     IntVec3 parkTarget = IntVec3.Invalid;
     bool parked;
+    /// <summary>
+    /// Its trade by radio at a town stop (Framework 0.400.0), why it could not be asked, and whether it was asked this stop; never saved:
+    /// asked again at the next look after a load.
+    /// </summary>
+    Phobos.Framework.Trade.RemoteTradeAsk? tradeAsk;
+    string? tradeWhy;
+    bool tradeAsked;
     /// <summary>How many times it has set off for its parking place this stop; after a few it parks where it stands (not saved).</summary>
     int parkTries;
     const int MostParkTries = 3;
@@ -133,13 +147,17 @@ public sealed class CompPhobosSupplyRun : VehicleComp
         if (!RoundRule.MayAdd(stops.Count, stops.Count > 0 && stops[stops.Count - 1].tile == target.Tile))
             return stops.Count >= RoundRule.MostStops ? "PhobosRound_RefuseTooMany".Translate(RoundRule.MostStops.Named("MOST")).Resolve()
                 : "PhobosRound_RefuseSameAsLast".Translate().Resolve();
-        if (target.WorldObject is Settlement { Faction: { } faction } && faction != Faction.OfPlayer)
+        // Framework 0.400.0 (the owner's cards of 1 Dec 2026): a town not hostile to the player is a stop, to trade by radio or give.
+        if (target.WorldObject is Settlement { Faction: { } faction } town && faction != Faction.OfPlayer && !TownTrade.Friendly(town))
             return "PhobosSupplyRun_RefuseTown".Translate().Resolve();
         return null;
     }
 
     public void BeginPlan()
     {
+        if (tradeAsk != null) tradeAsk.Withdrawn = true;
+        tradeAsk = null;
+        tradeAsked = false;
         running = false;
         stops.Clear();
         at = -1;
@@ -153,13 +171,25 @@ public sealed class CompPhobosSupplyRun : VehicleComp
     public void AddStop(PlanetTile tile, WorldObject? place)
     {
         stops.Add(new SupplyStop { tile = tile, place = place is Caravan ? null : place });
+        // Framework 0.400.0: a town stop trades by radio where it can, else only waits until the player sets it.
+        if (stops[stops.Count - 1].Town != null)
+            stops[stops.Count - 1].action = ActionRefusal(stops.Count - 1, SupplyStopAction.Trade) == null ? SupplyStopAction.Trade : SupplyStopAction.Wait;
         Messages.Message("PhobosRound_StopAdded".Translate(Vehicle.LabelShort.Named("VEHICLE"), stops.Count.Named("INDEX"), stops[stops.Count - 1].Label.Named("PLACE")),
             MessageTypeDefOf.SilentInput, false);
     }
 
-    /// <summary>Why this stop cannot be set to this, or null: fetching is from a depot, never from a colony's map.</summary>
-    public string? ActionRefusal(int index, SupplyStopAction action) =>
-        action == SupplyStopAction.Fetch && stops[index].HomeMap != null ? "PhobosSupplyRun_RefuseFetchOnMap".Translate().Resolve() : null;
+    /// <summary>
+    /// Why this stop cannot be set to this, or null: fetching is from a depot, never from a colony's map; trading and giving are at another
+    /// faction's town only, which takes nothing else (Framework 0.400.0); trading needs the radio's answer.
+    /// </summary>
+    public string? ActionRefusal(int index, SupplyStopAction action)
+    {
+        bool town = stops[index].Town != null;
+        if (action is SupplyStopAction.Trade or SupplyStopAction.Gift)
+            return !town ? "PhobosSupplyRun_RefuseTownOnly".Translate().Resolve() : action == SupplyStopAction.Trade ? ConvoyRadio.TradeRefusal() : null;
+        if (town && action != SupplyStopAction.Wait) return "PhobosSupplyRun_RefuseAtTown".Translate().Resolve();
+        return action == SupplyStopAction.Fetch && stops[index].HomeMap != null ? "PhobosSupplyRun_RefuseFetchOnMap".Translate().Resolve() : null;
+    }
 
     public void SetAction(int index, SupplyStopAction action)
     {
@@ -210,6 +240,9 @@ public sealed class CompPhobosSupplyRun : VehicleComp
 
     public void Stop()
     {
+        if (tradeAsk != null) tradeAsk.Withdrawn = true;
+        tradeAsk = null;
+        tradeAsked = false;
         running = false;
         waitUntil = -1;
         waitingWhy = null;
@@ -552,10 +585,25 @@ public sealed class CompPhobosSupplyRun : VehicleComp
         int now = Find.TickManager.TicksGame;
         if (waitUntil < 0)
         {
-            Arrive(target, convoy);
             waitUntil = now + target.waitTicks;
+            tradeAsked = false;
+            Arrive(target, convoy);
+        }
+        // Framework 0.400.0: at a town to trade, a colonist is asked for on the radio as it arrives, and again after a load.
+        if (target.action == SupplyStopAction.Trade && target.Town is { } town && !tradeAsked && !RoundRule.WaitOver(now, waitUntil))
+        {
+            tradeAsked = true;
+            tradeAsk = TownTrade.Ask(Vehicle, convoy, town, waitUntil, out tradeWhy);
+            if (tradeAsk != null) TownTrade.TakeBackOverflow(Vehicle, convoy);
         }
         if (!RoundRule.WaitOver(now, waitUntil)) return;
+        if (tradeAsked)
+        {
+            TownTrade.Finish(Vehicle, tradeAsk, tradeWhy);
+            tradeAsk = null;
+            tradeWhy = null;
+            tradeAsked = false;
+        }
         if (LeaveRefusal(convoy) is { } leave)
         {
             Waits(leave);
@@ -578,13 +626,19 @@ public sealed class CompPhobosSupplyRun : VehicleComp
     void Arrive(SupplyStop stop, VehicleCaravan? convoy)
     {
         waitingWhy = null;
+        // Framework 0.400.0: at a town, a gift is the shared one, and trading is asked for by the look.
+        if (stop.Town is { } town)
+        {
+            if (stop.action == SupplyStopAction.Gift) TownTrade.Give(Vehicle, town);
+            return;
+        }
         int moved = stop.action switch
         {
             SupplyStopAction.Deliver => Deliver(stop),
             SupplyStopAction.Fetch => convoy != null ? Fetch(stop, convoy) : 0,
             _ => 0,
         };
-        if (stop.action == SupplyStopAction.Wait) return;
+        if (stop.action is SupplyStopAction.Wait or SupplyStopAction.Trade or SupplyStopAction.Gift) return;
         Messages.Message(("PhobosSupplyRun_" + stop.action).Translate(Vehicle.LabelShort.Named("VEHICLE"), moved.Named("COUNT"), stop.Label.Named("PLACE")),
             Vehicle.Spawned ? (LookTargets)Vehicle : convoy, MessageTypeDefOf.TaskCompletion, false);
         string variant = stop.action == SupplyStopAction.Deliver ? "deliver" : "fetch";
@@ -740,7 +794,8 @@ public static class SupplyRunPlanner
             Messages.Message(why, MessageTypeDefOf.RejectInput, false);
             return false;
         }
-        WorldObject? place = target.WorldObject is MapParent { HasMap: true, Faction.IsPlayer: true } or PhobosSlingWreck { IsDepot: true } ? target.WorldObject : null;
+        WorldObject? place = target.WorldObject is MapParent { HasMap: true, Faction.IsPlayer: true } or PhobosSlingWreck { IsDepot: true }
+            || target.WorldObject is Settlement { Faction.IsPlayer: false } ? target.WorldObject : null;
         run.AddStop(target.Tile, place);
         return false;
     }

@@ -5,9 +5,9 @@
 
   <!-- The buttons -->
   <PhobosSupplyRun_Plan>Plan a supply run</PhobosSupplyRun_Plan>
-  <PhobosSupplyRun_PlanDesc>Pick the run's stops on the world map, up to {MOST}: depots, open ground, and your own colonies, where it drives in at the map's edge. Where it stands now is its first stop. Right-click when done.</PhobosSupplyRun_PlanDesc>
+  <PhobosSupplyRun_PlanDesc>Pick the run's stops on the world map, up to {MOST}: depots, open ground, friendly towns, and your own colonies, where it drives in at the map's edge. Where it stands now is its first stop. Right-click when done.</PhobosSupplyRun_PlanDesc>
   <PhobosSupplyRun_Stops>Its stops</PhobosSupplyRun_Stops>
-  <PhobosSupplyRun_StopsDesc>Set what it does at each stop (deliver its load, fetch a depot's goods, or only wait) and how long it waits there.</PhobosSupplyRun_StopsDesc>
+  <PhobosSupplyRun_StopsDesc>Set what it does at each stop (deliver its load, fetch a depot's goods, trade or give at a town, or only wait) and how long it waits there.</PhobosSupplyRun_StopsDesc>
   <PhobosSupplyRun_StartGizmo>Start the run</PhobosSupplyRun_StartGizmo>
   <PhobosSupplyRun_StartGizmoDesc>Set off round its stops, again and again. With nobody aboard, its route kit drives it, as far as radio reach allows.</PhobosSupplyRun_StartGizmoDesc>
   <PhobosSupplyRun_StopGizmo>Stop the run</PhobosSupplyRun_StopGizmo>
@@ -16,8 +16,12 @@
   <PhobosSupplyRun_ActionWait>only wait</PhobosSupplyRun_ActionWait>
   <PhobosSupplyRun_ActionDeliver>deliver its load</PhobosSupplyRun_ActionDeliver>
   <PhobosSupplyRun_ActionFetch>fetch the depot's goods</PhobosSupplyRun_ActionFetch>
+  <PhobosSupplyRun_ActionTrade>trade by radio</PhobosSupplyRun_ActionTrade>
+  <PhobosSupplyRun_ActionGift>give its load as a gift</PhobosSupplyRun_ActionGift>
   <PhobosSupplyRun_WaitFor>Wait {WAIT}</PhobosSupplyRun_WaitFor>
-  <PhobosSupplyRun_RefuseTown>Not another faction's town.</PhobosSupplyRun_RefuseTown>
+  <PhobosSupplyRun_RefuseTown>Not a town hostile to you.</PhobosSupplyRun_RefuseTown>
+  <PhobosSupplyRun_RefuseTownOnly>Only at another faction's town.</PhobosSupplyRun_RefuseTownOnly>
+  <PhobosSupplyRun_RefuseAtTown>At a town it can only trade, give or wait.</PhobosSupplyRun_RefuseAtTown>
   <PhobosSupplyRun_RefuseFetchOnMap>At a colony, give it a loading list instead: your people load it while it waits.</PhobosSupplyRun_RefuseFetchOnMap>
   <PhobosSupplyRun_RefuseLoadOffMap>Only at one of your colonies, where people can load it.</PhobosSupplyRun_RefuseLoadOffMap>
   <PhobosSupplyRun_LoadList>Loading list ({COUNT} kinds)</PhobosSupplyRun_LoadList>

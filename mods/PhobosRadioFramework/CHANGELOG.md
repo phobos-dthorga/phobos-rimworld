@@ -30,6 +30,24 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.136.0] - 2026-12-01 - Draft
+
+Trading by radio
+
+### Added
+
+- **Trading by radio for crewless vehicles** (the owner's cards of 1 Dec 2026): when a truck or aircraft with nobody aboard waits at a
+  friendly town to trade, the colony's best negotiator whose radio reaches the town's radio or the vehicle's is called: to a station on
+  any of your maps, or on the line at once from a caravan's radio. They drop ordinary work, never sleep, food, a fight or the draft. A
+  letter's button opens the game's trade window while they hold the line; if nobody trades, the vehicle goes on after its wait and says
+  why. Not yet tested in game.
+- **A new setting, Colonists trade by radio for crewless vehicles**, on by default, in the radio's settings with the network's calls.
+
+### Changed
+
+- **One duty list for what vehicles need someone on the radio for**: trades, and remote driving's call for an operator, which still calls
+  by the Remote operation work and its priorities. Nothing changes for remote driving.
+
 ## [0.135.0] - 2026-12-01 - Draft
 
 Calls on the go

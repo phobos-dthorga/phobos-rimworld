@@ -226,6 +226,13 @@ public class RadioSettings : ModSettings
     public bool callForLoad = true;
 
     /// <summary>
+    /// Whether a crewless vehicle waiting at a friendly town to trade calls the colony's best negotiator to a radio that reaches it (Radio
+    /// 0.136.0; docs/development/autonomous-vehicles.md, step 11, the owner's cards of 1 Dec 2026). Low risk (a colonist leaves ordinary
+    /// work for a while; nothing is traded without the player), so on.
+    /// </summary>
+    public bool tradeByRadio = true;
+
+    /// <summary>
     /// Whether the station's Log tab shows the log as a station logbook's columns (date, UTC, call, band, mode, report, power, remarks) rather
     /// than by day (Radio 0.93.0; the owner's card of 30 Nov 2026, "Both, switchable"). Set by the toggle on the tab itself and remembered; off,
     /// by day, as the game's own logbooks read.
@@ -282,6 +289,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref forewarnings, "forewarnings", true);
         Scribe_Values.Look(ref overhearRaiders, "overhearRaiders", true);
         Scribe_Values.Look(ref callForLoad, "callForLoad", true);
+        Scribe_Values.Look(ref tradeByRadio, "tradeByRadio", true);
         Scribe_Values.Look(ref logbookColumns, "logbookColumns", false);
     }
 }
@@ -366,6 +374,7 @@ public class RadioMod : SettingsBookMod
         Tick("radio.overhearRaiders", "PhobosRadio_SettingOverhearRaiders", () => Settings.overhearRaiders, x => Settings.overhearRaiders = x,
             defaults.overhearRaiders);
         Tick("radio.callForLoad", "PhobosRadio_SettingCallForLoad", () => Settings.callForLoad, x => Settings.callForLoad = x, defaults.callForLoad);
+        Tick("radio.tradeByRadio", "PhobosRadio_SettingTradeByRadio", () => Settings.tradeByRadio, x => Settings.tradeByRadio = x, defaults.tradeByRadio);
         Tick("radio.watchForEveryone", "PhobosRadio_SettingWatchForEveryone", () => Settings.watchForEveryone, x => Settings.watchForEveryone = x,
             defaults.watchForEveryone);
         Tick("radio.propagandaOnAir", "PhobosRadio_SettingPropaganda", () => Settings.propagandaOnAir, x => Settings.propagandaOnAir = x,
@@ -456,6 +465,8 @@ public class RadioMod : SettingsBookMod
         list.Check("PhobosRadio_SettingRollCall".Translate(), ref s.rollCall, Defaults.rollCall, "PhobosRadio_SettingRollCallDesc".Translate());
         // Radio 0.83.0 (RN18): a call for a loop vehicle to pick up a load, on until turned off.
         list.Check("PhobosRadio_SettingCallForLoad".Translate(), ref s.callForLoad, Defaults.callForLoad, "PhobosRadio_SettingCallForLoadDesc".Translate());
+        // Radio 0.136.0 (autonomous vehicles, step 11): the best negotiator called to the radio for a crewless vehicle at a town, on until turned off.
+        list.Check("PhobosRadio_SettingTradeByRadio".Translate(), ref s.tradeByRadio, Defaults.tradeByRadio, "PhobosRadio_SettingTradeByRadioDesc".Translate());
         // Radio 0.123.0 (RN31): prisoners who get hold of a radio, high risk, off until turned on.
         list.Check("PhobosRadio_SettingPrisonerCalls".Translate(), ref s.prisonerCalls, Defaults.prisonerCalls, "PhobosRadio_SettingPrisonerCallsDesc".Translate());
     }

@@ -110,6 +110,13 @@ public sealed class CompPhobosRound : VehicleComp
     /// kept until it lands at a stop with its round stopped. Vehicle Framework's crew check reads it (RemoteControlOperatorsPatch). Saved.
     /// </summary>
     bool crewless;
+    /// <summary>
+    /// A crewless round's trade by radio at this stop (Framework 0.400.0; the owner's card of 1 Dec 2026: "Yes, the same way"), and why it
+    /// could not be asked; never saved: asked again at the next look after a load.
+    /// </summary>
+    Phobos.Framework.Trade.RemoteTradeAsk? tradeAsk;
+    string? tradeWhy;
+    bool tradeAsked;
 
     /// <summary>What the optionally piloted kit grants (Fittings_Uncrewed.xml); its fitting's feed says what powers it.</summary>
     public const string KitGrant = "CrewlessFlight";
@@ -273,15 +280,31 @@ public sealed class CompPhobosRound : VehicleComp
             waitUntil = now + stops[at].waitTicks;
             string variant = caravan != null ? "tile" : "map";
             if (Seen.Wants("aircraft.round-stop", Vehicle, variant)) Seen.Note("aircraft.round-stop", Vehicle, stops[at].Label, variant);
-            // At an ally's town to trade (Framework 0.315.0): the game's own Trade button is on the caravan now.
-            if (caravan != null && stops[at].Town is { } town && stops[at].action == RoundStopAction.Trade)
+            // At an ally's town to trade (Framework 0.315.0): the game's own Trade button is on the caravan now, with someone aboard.
+            tradeAsked = false;
+            if (caravan != null && stops[at].Town is { } town && stops[at].action == RoundStopAction.Trade && !NobodyAboard(caravan))
             {
                 Messages.Message("PhobosRound_ReadyToTrade".Translate(Vehicle.LabelShort.Named("VEHICLE"), town.LabelCap.Named("PLACE"),
                     stops[at].waitTicks.ToStringTicksToPeriod().Named("WAIT")), caravan, MessageTypeDefOf.PositiveEvent, false);
                 if (Seen.Wants("aircraft.round-trade", Vehicle)) Seen.Note("aircraft.round-trade", Vehicle, town.LabelCap);
             }
         }
+        // Framework 0.400.0: with nobody aboard, the trade is by radio: asked as it lands, and again after a load.
+        bool tradesByRadio = caravan != null && stops[at].Town != null && stops[at].action == RoundStopAction.Trade && NobodyAboard(caravan);
+        if (tradesByRadio && tradeAsk == null && !tradeAsked && !RoundRule.WaitOver(now, waitUntil))
+        {
+            tradeAsked = true;
+            tradeAsk = TownTrade.Ask(Vehicle, caravan!, stops[at].Town!, waitUntil, out tradeWhy);
+            if (tradeAsk != null) TownTrade.TakeBackOverflow(Vehicle, caravan!);
+        }
         if (!RoundRule.WaitOver(now, waitUntil)) return;
+        if (tradeAsked)
+        {
+            TownTrade.Finish(Vehicle, tradeAsk, tradeWhy);
+            tradeAsk = null;
+            tradeWhy = null;
+            tradeAsked = false;
+        }
         // Framework 0.340.0 (supply runs by air): the sling's order at this stop, before it leaves.
         if (SlingAtStop(stops[at], caravan) is { } slingWait)
         {
@@ -301,6 +324,10 @@ public sealed class CompPhobosRound : VehicleComp
         }
         Fly(next, caravan);
     }
+
+    /// <summary>Whether nobody aboard can trade (Framework 0.400.0): the game's own pick of a negotiator, which Vehicle Framework extends to those
+    /// aboard its vehicles, finds no one.</summary>
+    static bool NobodyAboard(Caravan caravan) => BestCaravanPawnUtility.FindBestNegotiator(caravan) == null;
 
     /// <summary>
     /// The sling's order at a stop, as its wait ends (Framework 0.340.0; the owner's cards of 27 Nov 2026). Leave, at a tile: the load goes
@@ -683,29 +710,15 @@ public class ArrivalAction_PhobosRoundGift : VehicleArrivalAction
         flight?.SwitchToCaravan();
     }
 
+    /// <summary>The shared gift at a town (Framework 0.400.0: <see cref="TownTrade.Give"/>, also a supply run's).</summary>
     void Give()
     {
-        if (town is not { Spawned: true, Faction: { } faction } || faction.HostileTo(Faction.OfPlayer))
+        if (town == null)
         {
             Messages.Message("PhobosRound_GiftRefused".Translate(vehicle.LabelShort.Named("VEHICLE")), MessageTypeDefOf.NegativeEvent, false);
             return;
         }
-        // Framework 0.340.0: the sling set stays aboard; the next stop's lift needs it.
-        List<Thing> items = vehicle.inventory.innerContainer.Where(thing => thing is not Pawn && thing.def != VehicleSystemsThingDefOf.PhobosVehicleSystems_SlingSet).ToList();
-        if (items.Count == 0)
-        {
-            Messages.Message("PhobosRound_GiftNothing".Translate(vehicle.LabelShort.Named("VEHICLE"), town.LabelCap.Named("PLACE")), MessageTypeDefOf.NeutralEvent, false);
-            return;
-        }
-        var pod = new ActiveTransporterInfo();
-        foreach (Thing item in items)
-        {
-            vehicle.inventory.innerContainer.Remove(item);
-            pod.innerContainer.TryAdd(item, canMergeWithExistingStacks: false);
-        }
-        FactionGiftUtility.GiveGift(new List<ActiveTransporterInfo> { pod }, town);
-        Seen.Note("aircraft.round-gift", vehicle, town.LabelCap);
-        Messages.Message("PhobosRound_GiftGiven".Translate(vehicle.LabelShort.Named("VEHICLE"), town.LabelCap.Named("PLACE")), town, MessageTypeDefOf.PositiveEvent, false);
+        TownTrade.Give(vehicle, town);
     }
 
     public override void ExposeData()

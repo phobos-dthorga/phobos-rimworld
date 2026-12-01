@@ -137,6 +137,27 @@ public sealed class ConvoyReachSource : IConvoyReachSource
         return best;
     }
 
+    /// <summary>
+    /// A trade by radio for a vehicle at a town (Radio 0.136.0; docs/development/autonomous-vehicles.md, step 11): onto the duty list, with the
+    /// far ends a negotiator's radio may reach (the owner's card, "Town or truck"): the town's own radio, where its faction keeps one, and the
+    /// convoy's radio parked at the gate, which the townsfolk talk through.
+    /// </summary>
+    public string? AskTrade(Phobos.Framework.Trade.RemoteTradeAsk ask) =>
+        RadioDuties.Ask(ask, () => TradeEnds(ask));
+
+    public string? TradeRefusal() => RadioDuties.TradeRefusal();
+
+    static IReadOnlyList<RelayNode> TradeEnds(Phobos.Framework.Trade.RemoteTradeAsk ask)
+    {
+        var ends = new List<RelayNode>(2);
+        if (SettlementRadios.EndOf(ask.Town) is { } town) ends.Add(town);
+        if (ConvoyEnd(ask.Goods, ConvoyRadio.Mast(ask.Goods)) is { } truck) ends.Add(truck);
+        return ends;
+    }
+
+    /// <summary>A caravan's radio for the duty list (Radio 0.136.0): its best vehicle set, its aerial on a mast when one is up, else a hand-held.</summary>
+    public static RelayNode? CaravanEnd(Caravan caravan) => ConvoyEnd(caravan, ConvoyRadio.Mast(caravan));
+
     public ConvoyReach? Reach(Caravan convoy, float mastMetres)
     {
         // Radio 0.90.0 (docs/development/radio-vehicle-hf.md): with no VHF radio and no hand-held, a vehicle's HF set is the convoy's radio.

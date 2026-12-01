@@ -25,6 +25,26 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.400.0] - 2026-12-01 - Draft
+
+Trading by radio
+
+### Added
+
+- **Supply runs stop at friendly towns** (the owner's cards of 1 Dec 2026): a town that is not hostile can be a stop, set to trade by
+  radio (its default) or to give the truck's load as a gift. With nobody aboard, a colonist on a radio elsewhere trades for it with the
+  Radio Framework; what is bought goes into the truck, and anything that does not fit waits in a depot at the town, taken back at the next
+  visit. People and animals are not traded this way. Not yet tested in game.
+- **Crewless aircraft rounds trade by radio too**: with nobody aboard, a round's Trade stop at an ally's town is traded the same way. With
+  a pilot aboard, the pilot trades as before. Not yet tested in game.
+- **A go-between trader for trades made away from the goods**, for any mod: the game's own trade window, with the town's stock and prices
+  and a caravan's goods, for a negotiator who is not with them. Not yet tested in game.
+
+### Changed
+
+- **A town's gift is one shared rule**, used by aircraft rounds and supply runs alike; its refusal no longer speaks of flying. Nothing
+  else in play changes.
+
 ## [0.399.0] - 2026-12-01 - Draft
 
 Split attention

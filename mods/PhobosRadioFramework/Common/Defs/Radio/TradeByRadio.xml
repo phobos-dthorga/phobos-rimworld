@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Radio 0.136.0 (docs/development/autonomous-vehicles.md, step 11): trading by radio for a vehicle with nobody aboard at a friendly town.
+       The letter that a colonist is on the line, whose button opens the game's own trade window, and the job of holding the line. -->
+  <LetterDef ParentName="CustomChoiceLetterBase">
+    <defName>PhobosRadio_TradeByRadio</defName>
+    <letterClass>Phobos.Radio.Services.ChoiceLetter_PhobosRadioTrade</letterClass>
+  </LetterDef>
+
+  <JobDef>
+    <defName>PhobosRadio_TradeByRadio</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosRadioTrade</driverClass>
+    <reportString>trading by radio at TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+</Defs>

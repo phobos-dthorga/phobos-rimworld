@@ -361,6 +361,24 @@ Only a colonist with no hand-held in touch still walks to a desk.
   and a guest's call home.
 - **Not yet**: colonists **riding in a vehicle** are not on the radio yet.
 
+## Trading by radio (from 0.136)
+
+**A truck or aircraft with nobody aboard can trade at a friendly town while a colonist haggles over the radio.** Set a supply run's town stop
+(or a crewless aircraft round's) to **trade by radio**. Needs Vehicle Framework and D'thorga Framework's supply runs or rounds.
+
+- **Who is called**: the colonist with the best trade price who can talk and hear, and whose radio **reaches the town's radio or the
+  vehicle's** (through relays): at a station on **any of your maps**, or in a **caravan** with a radio, who is on the line at once.
+  Towns whose faction keeps no radio can still trade through the vehicle's own set.
+- **They drop ordinary work** to go, as a doctor does for a patient, but **never sleep, food, a fight or the draft**. Too tired or hungry
+  on the line, they leave, and the next best is called.
+- **A letter says they are on the line**; its **Trade by radio** button opens the game's own trade window, for as long as the vehicle
+  waits. What you sell comes out of the vehicle; what you buy goes into it, and **what does not fit waits in a depot at the town**.
+  **People and animals are not traded this way.**
+- **Nobody reaches, or nobody is free**: the vehicle goes on after its wait and says why. A **relay** or a better aerial is the first
+  answer to reach.
+- **Setting**: **Colonists trade by radio for crewless vehicles** (on by default; the network's calls in the radio's settings). Off,
+  those stops only wait.
+
 ## Radio watch and standing orders (from 0.73.0)
 
 **A call from outside is heard only while someone is listening.** That is someone at a station's desk, or an awake colonist, not

@@ -28,12 +28,13 @@ public class WorkGiver_RemoteOperation : WorkGiver_Scanner
 
     public override ThingRequest PotentialWorkThingRequest => ThingRequest.ForGroup(ThingRequestGroup.Undefined);
 
-    public override bool ShouldSkip(Pawn pawn, bool forced = false) => RadioNet.For(pawn.Map).StationsWantingOperator.Count == 0;
+    // Radio 0.136.0 (the owner's card of 1 Dec 2026, "One duty list"): the drive duties are read from the duty list, as trades are.
+    public override bool ShouldSkip(Pawn pawn, bool forced = false) => RadioDuties.StationsToDrive(pawn.Map).Count == 0;
 
-    public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn) => RadioNet.For(pawn.Map).StationsWantingOperator;
+    public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn) => RadioDuties.StationsToDrive(pawn.Map);
 
     public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false) =>
-        RadioNet.For(pawn.Map).WantsOperator(t) && !t.IsForbidden(pawn) && pawn.CanReserve(t, 1, -1, null, forced) && RadioSeats.CanSit(pawn, t);
+        RadioDuties.WantsDriver(t) && !t.IsForbidden(pawn) && pawn.CanReserve(t, 1, -1, null, forced) && RadioSeats.CanSit(pawn, t);
 
     public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)
     {
