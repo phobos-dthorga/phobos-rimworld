@@ -58,6 +58,7 @@
   <PhobosVehicleSystems_TankGizmoBulkOrderDesc>Buy a fluid from {SETTLEMENT} straight into the selected compartment, paying with the silver in this caravan.</PhobosVehicleSystems_TankGizmoBulkOrderDesc>
   <PhobosVehicleSystems_TankBulkNotTrading>{SETTLEMENT} is not trading right now.</PhobosVehicleSystems_TankBulkNotTrading>
   <PhobosVehicleSystems_TankBulkNoNegotiator>Nobody in this caravan can negotiate.</PhobosVehicleSystems_TankBulkNoNegotiator>
+  <PhobosVehicleSystems_TankBulkWaitRadio>Nobody is on the radio for this vehicle yet.</PhobosVehicleSystems_TankBulkWaitRadio>
   <PhobosVehicleSystems_TankBulkNothing>This settlement sells nothing this tank can carry.</PhobosVehicleSystems_TankBulkNothing>
   <PhobosVehicleSystems_TankBulkOffer>{CONTENTS}, {PRICE} silver per 100 {UNIT}</PhobosVehicleSystems_TankBulkOffer>
   <PhobosVehicleSystems_TankBulkAmount>{UNITS} {UNIT} for {COST} silver</PhobosVehicleSystems_TankBulkAmount>

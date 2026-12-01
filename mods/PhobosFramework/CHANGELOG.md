@@ -25,6 +25,14 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.400.2] - 2026-12-02 - Draft
+
+### Fixed
+
+- **A tanker's bulk order works over the radio** (the owner's report of 2 Dec 2026: "Nobody in this caravan can negotiate" with a
+  colonist on the line): with nobody aboard, the colonist on the radio for its trade at that town negotiates the order, at their price,
+  and the stop counts it as a trade. Before they are on the line, the button says nobody is on the radio yet. Not yet tested in game.
+
 ## [0.400.1] - 2026-12-01 - Draft
 
 ### Fixed

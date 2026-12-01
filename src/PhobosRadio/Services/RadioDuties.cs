@@ -125,6 +125,7 @@ public static class RadioDuties
     {
         if (duty.Called != pawn) return;
         duty.OnLine = true;
+        duty.Ask.OnTheLine = pawn;
         duty.Ask.Why = null;
         if (duty.Lettered) return;
         duty.Lettered = true;
@@ -141,7 +142,9 @@ public static class RadioDuties
     /// <summary>The colonist left the station (their job ended): off the line until they are back.</summary>
     public static void OffLine(TradeDuty duty, Pawn pawn)
     {
-        if (duty.Called == pawn && duty.Station != null) duty.OnLine = false;
+        if (duty.Called != pawn || duty.Station == null) return;
+        duty.OnLine = false;
+        duty.Ask.OnTheLine = null;
     }
 
     /// <summary>Why the trade window cannot open for this vehicle now, in the player's words, or null.</summary>
@@ -182,6 +185,7 @@ public static class RadioDuties
         duty.Station = null;
         duty.FromCaravan = null;
         duty.OnLine = false;
+        duty.Ask.OnTheLine = null;
     }
 
     static void Keep(TradeDuty duty)

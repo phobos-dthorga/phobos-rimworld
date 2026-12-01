@@ -24,7 +24,23 @@ public sealed class RemoteTradeAsk
         UntilTick = untilTick;
         Stow = stow;
         Overflow = overflow;
+        byShown.Set(shown, this);
     }
+
+    /// <summary>The latest ask for each thing, kept two game days and emptied when a game starts or loads (Framework 0.400.2).</summary>
+    static readonly Phobos.Framework.Persistence.TickCache<Thing, RemoteTradeAsk> byShown = new(2 * GenDate.TicksPerDay, 64);
+
+    /// <summary>The open ask for this thing (a vehicle waiting at a town to trade), or null (Framework 0.400.2: the tank's bulk order reads it).</summary>
+    public static RemoteTradeAsk? OpenFor(Thing shown) => byShown.TryGet(shown, out RemoteTradeAsk ask) && ask.Open ? ask : null;
+
+    /// <summary>
+    /// The colonist on the line for this trade now, set by whoever serves it (the Radio Framework's duty list), or null (Framework 0.400.2).
+    /// Any other trade with the town while they hold the line (the tank's bulk order) uses them as its negotiator.
+    /// </summary>
+    public Pawn? OnTheLine { get; set; }
+
+    /// <summary>Notes that something changed hands by another way than the trade window (the tank's bulk order).</summary>
+    public void NoteTraded() => Traded = true;
 
     public Settlement Town { get; }
 

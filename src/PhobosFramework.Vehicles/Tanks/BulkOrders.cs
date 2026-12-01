@@ -53,14 +53,26 @@ public static class BulkOrders
 
     static string LedgerKey(Settlement settlement, PhobosTankContentsDef fluid) => settlement.ID + "/" + fluid.defName;
 
+    /// <summary>
+    /// Who talks the order through: the best negotiator in the caravan, or (Framework 0.400.2, the owner's report of 2 Dec 2026) with nobody
+    /// aboard, the colonist on the radio line for this vehicle's trade at this town.
+    /// </summary>
     static Pawn? Negotiator(VehiclePawn vehicle, Settlement settlement) =>
-        vehicle.GetVehicleCaravan() is { } caravan ? BestCaravanPawnUtility.FindBestNegotiator(caravan, settlement.Faction, settlement.TraderKind) : null;
+        (vehicle.GetVehicleCaravan() is { } caravan ? BestCaravanPawnUtility.FindBestNegotiator(caravan, settlement.Faction, settlement.TraderKind) : null)
+        ?? ByRadio(vehicle, settlement)?.OnTheLine;
+
+    /// <summary>This vehicle's open trade by radio at this town, or null.</summary>
+    static Phobos.Framework.Trade.RemoteTradeAsk? ByRadio(VehiclePawn vehicle, Settlement settlement) =>
+        Phobos.Framework.Trade.RemoteTradeAsk.OpenFor(vehicle) is { } ask && ask.Town == settlement ? ask : null;
 
     /// <summary>Why this settlement will not take a bulk order at all, in-world, or null.</summary>
     public static string? SettlementRefusal(VehiclePawn vehicle, Settlement settlement)
     {
         if (!settlement.CanTradeNow || settlement.TraderKind == null) return "PhobosVehicleSystems_TankBulkNotTrading".Translate(settlement.LabelCap.Named("SETTLEMENT")).Resolve();
-        if (Negotiator(vehicle, settlement) == null) return "PhobosVehicleSystems_TankBulkNoNegotiator".Translate().Resolve();
+        if (Negotiator(vehicle, settlement) == null)
+            return ByRadio(vehicle, settlement) is { } ask
+                ? ask.Why ?? "PhobosVehicleSystems_TankBulkWaitRadio".Translate().Resolve()
+                : "PhobosVehicleSystems_TankBulkNoNegotiator".Translate().Resolve();
         return null;
     }
 
@@ -129,6 +141,12 @@ public static class BulkOrders
             owed -= taken;
         }
         tank.ReceiveBulk(offer.Fluid, units);
+        // Framework 0.400.2: bought over the radio, the trade stop counts it as traded.
+        if (ByRadio(vehicle, settlement) is { } byRadio)
+        {
+            byRadio.NoteTraded();
+            if (Seen.Wants("vehicles.bulk-by-radio", vehicle)) Seen.Note("vehicles.bulk-by-radio", vehicle, settlement.LabelCap);
+        }
         Ledger?.Record(LedgerKey(settlement, offer.Fluid), Find.TickManager.TicksGame + tank.Props.bulkRestockDays * GenDate.TicksPerDay);
         Messages.Message("PhobosVehicleSystems_TankBulkBought".Translate(vehicle.LabelShort.Named("VEHICLE"), units.ToString("N0").Named("UNITS"), offer.Fluid.unitLabel.Named("UNIT"), offer.Fluid.label.Named("CONTENTS"), cost.Named("COST")), caravan, MessageTypeDefOf.TaskCompletion, historical: false);
         return true;

@@ -30,6 +30,13 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.136.1] - 2026-12-02 - Draft
+
+### Fixed
+
+- **The colonist on the line for a trade by radio is the negotiator for a tanker's bulk order too** (with D'thorga Framework 0.400.2):
+  the duty list now says who holds the line, and stops saying so as they leave it. Not yet tested in game.
+
 ## [0.136.0] - 2026-12-01 - Draft
 
 Trading by radio
