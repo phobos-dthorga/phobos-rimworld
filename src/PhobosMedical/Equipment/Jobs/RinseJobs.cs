@@ -55,8 +55,8 @@ public class WorkGiver_PhobosRinsePatient : WorkGiver_Scanner
     public override Job? JobOnThing(Pawn pawn, Thing t, bool forced = false)
     {
         if (t is not Pawn patient) return null;
-        Job? job = RinseService.RinsePatientJob(pawn, patient);
-        if (job == null && forced && patient != pawn && RinseService.IsPatientNeedingRinse(patient) && FieldCare.CanReserve(pawn, patient))
+        Job? job = RinseService.RinsePatientJob(pawn, patient, forced);
+        if (job == null && forced && patient != pawn && RinseService.IsPatientNeedingRinse(patient) && FieldCare.CanReserve(pawn, patient, forced))
         {
             JobFailReason.Is("PhobosMedical_NoRinseStation".Translate());
         }

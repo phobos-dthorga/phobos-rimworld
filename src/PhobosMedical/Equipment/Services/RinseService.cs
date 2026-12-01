@@ -78,9 +78,11 @@ public static class RinseService
         return station == null ? null : JobMaker.MakeJob(MedicalDefOf.PhobosMedical_Rinse, station);
     }
 
-    public static Job? RinsePatientJob(Pawn doctor, Pawn patient)
+    /// <summary>The doctor's job, or null. <paramref name="forced"/> (a player's right-click) ignores another doctor's hold, as every other
+    /// right-click medical order does (FieldCare).</summary>
+    public static Job? RinsePatientJob(Pawn doctor, Pawn patient, bool forced = false)
     {
-        if (patient == doctor || !IsPatientNeedingRinse(patient) || !FieldCare.CanReserve(doctor, patient)) return null;
+        if (patient == doctor || !IsPatientNeedingRinse(patient) || !FieldCare.CanReserve(doctor, patient, forced)) return null;
         Thing? station = ClosestStation(doctor, forSelf: false);
         if (station == null) return null;
         Job job = JobMaker.MakeJob(MedicalDefOf.PhobosMedical_RinsePatient, station, patient);

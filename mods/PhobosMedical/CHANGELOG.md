@@ -30,6 +30,8 @@ Round two of the code tidy (the owner's cards of 1 December 2026)
 - **The game's own surgeons respect every reason an operation must wait**, as Triage does: the check moved to D'thorga Framework
   (0.399.0), which asks every registered reason, where ours asked only the pressure chamber's. Only the chamber registers one so far,
   so nothing changes in play yet.
+- **Ordering a doctor to rinse a patient by right-click works while another doctor is caring for them on the ground**, as every
+  other right-click medical order does; before, the other doctor's hold refused it. Not yet tested in game.
 
 ## [0.40.0] - 2026-12-01 - Draft
 
