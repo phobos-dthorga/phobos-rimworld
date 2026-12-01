@@ -3,8 +3,10 @@ using HarmonyLib;
 using Phobos.Framework;
 using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Vehicles;
+using Vehicles.World;
 using Verse;
 using Verse.Sound;
 
@@ -519,19 +521,58 @@ public static class RemoteControlOperatorsPatch
     public static void Postfix(VehiclePawn __instance, ref bool __result)
     {
         if (__result) return;
-        // Framework 0.310.0: an aircraft flying its round with nobody aboard, by its optionally piloted kit, in the air and between places too.
-        if (__instance.GetComp<CompPhobosRound>() is { FliesCrewless: true })
-        {
-            __result = true;
-            return;
-        }
-        // Framework 0.329.0: a truck on its supply run with nobody aboard, by its route kit, between places and at its stops.
-        if (__instance.GetComp<CompPhobosSupplyRun>() is { DrivesCrewless: true })
+        // Framework 0.310.0 and 0.329.0: an aircraft on its round or a truck on its supply run with nobody aboard, between places too.
+        if (CrewlessOnTheRoad.Drives(__instance))
         {
             __result = true;
             return;
         }
         if (!__instance.Spawned) return;
         if (__instance.GetComp<CompPhobosRemoteControl>() is { Drives: true }) __result = true;
+    }
+}
+
+/// <summary>
+/// Whether we drive a vehicle with nobody aboard off the map (Framework 0.400.1, one place for it): an aircraft flying its round by its
+/// optionally piloted kit (0.310.0), or a truck on its supply run by its route kit (0.329.0). Each reads one saved field of its comp.
+/// </summary>
+public static class CrewlessOnTheRoad
+{
+    public static bool Drives(VehiclePawn vehicle) =>
+        vehicle.GetComp<CompPhobosRound>() is { FliesCrewless: true } || vehicle.GetComp<CompPhobosSupplyRun>() is { DrivesCrewless: true };
+
+    /// <summary>Whether every vehicle of this caravan is one we drive with nobody aboard, so nobody aboard need be up and well to move it.</summary>
+    public static bool Convoy(Caravan caravan)
+    {
+        if (caravan is not VehicleCaravan convoy || convoy.VehiclesListForReading.Count == 0) return false;
+        foreach (VehiclePawn vehicle in convoy.VehiclesListForReading)
+            if (!Drives(vehicle)) return false;
+        return true;
+    }
+}
+
+/// <summary>
+/// Vehicle Framework counts a caravan as able to move with nobody up and well aboard only when its vehicles have no driver's seat at all
+/// (IsAutonomousCaravan). Ours keep their seat and are driven with nobody aboard by a kit, so a crewless supply run or round stopped on the
+/// world map as "Everyone is downed" (the owner's report of 1 Dec 2026, a crewless tanker leaving its colony). Postfixes on the game's two
+/// caravan checks: they change only a "yes", only for a caravan whose every vehicle we drive with nobody aboard; nothing is worked out but
+/// a field or two per vehicle, and only when the answer was "yes".
+/// </summary>
+[HarmonyPatch(typeof(Caravan), nameof(Caravan.AllOwnersDowned), MethodType.Getter)]
+public static class CrewlessConvoyNotDownedPatch
+{
+    public static void Postfix(Caravan __instance, ref bool __result)
+    {
+        if (__result && CrewlessOnTheRoad.Convoy(__instance)) __result = false;
+    }
+}
+
+/// <summary>The mental-break half of <see cref="CrewlessConvoyNotDownedPatch"/>: a crewless convoy has nobody aboard to break.</summary>
+[HarmonyPatch(typeof(Caravan), nameof(Caravan.AllOwnersHaveMentalBreak), MethodType.Getter)]
+public static class CrewlessConvoyNoBreakPatch
+{
+    public static void Postfix(Caravan __instance, ref bool __result)
+    {
+        if (__result && CrewlessOnTheRoad.Convoy(__instance)) __result = false;
     }
 }

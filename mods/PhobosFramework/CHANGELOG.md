@@ -25,6 +25,15 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.400.1] - 2026-12-01 - Draft
+
+### Fixed
+
+- **A crewless supply run no longer stops on the world map as "Everyone is downed"** (the owner's report of 1 Dec 2026: a tanker with
+  nobody aboard left its colony and stopped at once). Vehicle Framework counts a caravan as able to move with nobody well aboard only when
+  its vehicles have no driver's seat; ours keep the seat and are driven by the route kit, or an aircraft's optionally piloted kit, so a
+  caravan of only such vehicles now moves on, and a stopped one sets off again by itself. Not yet tested in game.
+
 ## [0.400.0] - 2026-12-01 - Draft
 
 Trading by radio
