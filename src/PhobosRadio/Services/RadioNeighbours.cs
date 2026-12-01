@@ -127,12 +127,18 @@ public static class RadioNeighbours
         return false;
     }
 
-    /// <summary>Whether a colonist can take a neighbour's call now: as an adviser can, on a hand-held in touch or with a desk to walk to.</summary>
+    /// <summary>Whether this colonist is on a neighbour's call now.</summary>
+    public static bool OnCall(Pawn colonist) => callFaction.ContainsKey(colonist);
+
+    /// <summary>
+    /// Whether a colonist can take a neighbour's call now: free to take a call, on a hand-held through the one gate (in bed too), or with a
+    /// desk to walk to, never from bed (the owner's rule, 1 Dec 2026).
+    /// </summary>
     public static bool Free(Pawn colonist)
     {
-        if (!RadioUsers.Able(colonist) || colonist.Drafted || colonist.InBed()) return false;
-        if (RadioAdvice.CallBy(colonist) != null || RadioAdvice.CallOf(colonist) != null || callFaction.ContainsKey(colonist)) return false;
-        return RadioAdvice.InTouch(colonist) || RadioAdvice.NearestDesk(colonist, RadioNet.For(colonist.Map)) != null;
+        if (!RadioUsers.FreeForCall(colonist)) return false;
+        if (colonist.Spawned && RadioRoutes.OnTheGo(colonist, RadioCallNeeds.Local, out _) == null) return true;
+        return RadioUsers.FreeForCall(colonist, toDesk: true) && colonist.Map != null && RadioAdvice.NearestDesk(colonist, RadioNet.For(colonist.Map)) != null;
     }
 
     /// <summary>
@@ -147,7 +153,7 @@ public static class RadioNeighbours
             return;
         }
         // Radio 0.135.0 (OG2): on a hand-held in touch, the call runs beside whatever the colonist is doing.
-        bool onTheGo = RadioCallsOnTheGo.CanTake(colonist);
+        bool onTheGo = RadioRoutes.OnTheGo(colonist, RadioCallNeeds.Local, out Thing? carrier) == null;
         Thing? desk = onTheGo ? null : RadioAdvice.NearestDesk(colonist, RadioNet.For(colonist.Map));
         callFaction[colonist] = faction;
         callSkill[colonist] = skill;
@@ -155,7 +161,7 @@ public static class RadioNeighbours
         // Radio 0.68.0: a call from a ham shack goes a little faster.
         int ticks = passTo != null ? RadioRulesDef.Current.regionalCallTicks : RadioRulesDef.Current.neighbourCallTicks;
         ticks = (int)(ticks / HamShack.Factor(desk ?? colonist));
-        if (onTheGo) RadioCallsOnTheGo.Start(new NeighbourCallOnTheGo(), colonist, RadioNet.For(colonist.Map).ServedBy(colonist), ticks);
+        if (onTheGo) RadioCallsOnTheGo.Start(new NeighbourCallOnTheGo(), colonist, carrier, ticks);
         else
         {
             Job job = JobMaker.MakeJob(RadioNeighbourDefOf.PhobosRadio_NeighbourCallJob, desk == null ? LocalTargetInfo.Invalid : desk);

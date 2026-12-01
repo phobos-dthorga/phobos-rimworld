@@ -360,15 +360,15 @@ public static class RadioAdvice
     /// on, on no other call, and doing nothing more urgent (in bed counts as free: the call needs no job there).</summary>
     public static bool Eligible(Pawn adviser, RadioAdviceDef def)
     {
-        if (!RadioUsers.Able(adviser) || adviser.Drafted || adviser.GetLord() != null) return false;
-        if (byAdviser.ContainsKey(adviser) || calls.ContainsKey(adviser) || RadioCallsOnTheGo.Of(adviser) != null) return false;
+        if (!RadioUsers.FreeForCall(adviser)) return false;
         if (def.workType != null)
         {
             if (adviser.WorkTypeIsDisabled(def.workType) || adviser.workSettings == null || !adviser.workSettings.WorkIsActive(def.workType)) return false;
         }
         else if (adviser.WorkTagIsDisabled(WorkTags.Social)) return false;
         // Radio 0.135.0 (OG3): on a hand-held in touch, advice runs beside the adviser's own work, unless that work is advisable itself.
-        return adviser.InBed() || Interruptible(adviser) || (RadioCallsOnTheGo.CanTake(adviser) && !DoingAdvisableWork(adviser));
+        return adviser.InBed() || Interruptible(adviser)
+            || (RadioRoutes.OnTheGo(adviser, RadioCallNeeds.LocalClose, out _) == null && !DoingAdvisableWork(adviser));
     }
 
     /// <summary>Whether a colonist is doing work that advice could be given on themselves (surgery, a repair): hands and mind already busy
@@ -558,7 +558,7 @@ public static class RadioAdvice
         }
         // Radio 0.135.0 (OG3): on a hand-held, the call runs beside the adviser's work as every call on the go does, their attention split.
         if (offer.Place == AdvicePlace.InPlace
-            && !RadioCallsOnTheGo.Start(new AdviceOnTheGo { carer = offer.Carer }, offer.Adviser, RadioNet.For(offer.Adviser.Map).ServedBy(offer.Adviser), int.MaxValue))
+            && !RadioCallsOnTheGo.Start(new AdviceOnTheGo { carer = offer.Carer }, offer.Adviser, RadioRoutes.LocalCarrier(offer.Adviser), int.MaxValue))
         {
             End(call, dropped: false);
             return;
@@ -649,8 +649,9 @@ public static class RadioAdvice
         }
         // A visiting healer (RN49) is another faction's person: never given a job of ours. Radio 0.135.0 (OG3): on a hand-held, the booked
         // time runs beside the adviser's work; only at a desk is it a job.
-        if (offer.Place == AdvicePlace.InPlace && !byAdviser.ContainsKey(adviser) && RadioCallsOnTheGo.CanTake(adviser))
-            RadioCallsOnTheGo.Start(new AdviceOnTheGo { carer = offer.Carer, booked = true }, adviser, RadioNet.For(adviser.Map).ServedBy(adviser), offer.Def.bookedTicks);
+        if (offer.Place == AdvicePlace.InPlace && !byAdviser.ContainsKey(adviser)
+            && RadioRoutes.OnTheGo(adviser, RadioCallNeeds.LocalClose, out Thing? carrier) == null)
+            RadioCallsOnTheGo.Start(new AdviceOnTheGo { carer = offer.Carer, booked = true }, adviser, carrier, offer.Def.bookedTicks);
         else if (adviser.Spawned && offer.Place == AdvicePlace.AtDesk && !byAdviser.ContainsKey(adviser) && Interruptible(adviser) && !adviser.Drafted)
         {
             Job job = JobMaker.MakeJob(RadioAdviceDefOf.PhobosRadio_AdviseByRadioBooked, offer.Carer, offer.Station == null ? LocalTargetInfo.Invalid : offer.Station);

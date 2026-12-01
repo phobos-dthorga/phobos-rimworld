@@ -141,7 +141,7 @@ public class JobDriver_PhobosTeachByRadio : JobDriver_PhobosAtDesk, IRadioDeskCa
         {
             yield return Toils_General.Do(() =>
             {
-                if (job.targetA.Thing is Pawn learner) RadioCallsOnTheGo.Start(new LessonOnTheGo { child = learner }, pawn, RadioNet.For(pawn.Map).ServedBy(pawn), int.MaxValue);
+                if (job.targetA.Thing is Pawn learner) RadioCallsOnTheGo.Start(new LessonOnTheGo { child = learner }, pawn, RadioRoutes.LocalCarrier(pawn), int.MaxValue);
             });
             yield break;
         }

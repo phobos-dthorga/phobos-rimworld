@@ -10,6 +10,9 @@
 
   <PhobosRadioGo_NotInTouch>{PAWN}'s radio reaches no station</PhobosRadioGo_NotInTouch>
   <PhobosRadioGo_AlreadyOnCall>{PAWN} is already on a call</PhobosRadioGo_AlreadyOnCall>
+  <PhobosRadioGo_Drafted>{PAWN} is drafted: their radio is on the guard net</PhobosRadioGo_Drafted>
+  <PhobosRadioGo_InDuty>{PAWN} is taking part in a gathering or duty</PhobosRadioGo_InDuty>
+  <PhobosRadioGo_NoStationHere>{PAWN} is in touch only through a vehicle's radio, and no station here can carry this call</PhobosRadioGo_NoStationHere>
   <PhobosRadioGo_NoCameraKit>{PAWN} has no slow-scan camera kit at hand</PhobosRadioGo_NoCameraKit>
   <PhobosRadioGo_NoCarrier>neither the {STATION} nor a station in its room can make this call ({WHY})</PhobosRadioGo_NoCarrier>
   <PhobosRadioGo_CannotNow>{PAWN} cannot talk on the radio now</PhobosRadioGo_CannotNow>

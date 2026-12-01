@@ -118,7 +118,8 @@ public static class WatchRoster
         bool found = false;
         foreach (Pawn other in map.mapPawns.FreeColonistsSpawned)
         {
-            if (other == pawn || other.Downed || !other.Awake() || other.Drafted || other.InMentalState) continue;
+            // Up and free to keep the watch: able to use a radio and hear it (the one rule), not drafted.
+            if (other == pawn || !RadioUsers.Able(other, talk: false) || other.Drafted) continue;
             if (other.story?.traits?.HasTrait(owl) != true || other.workSettings is not { } settings || !settings.WorkIsActive(work)) continue;
             found = true;
             break;

@@ -82,6 +82,14 @@ Calls on the go
   the air, propaganda, radio watch and calling a truck for a load. Asleep colonists now miss the memorial net and rants, deaf colonists
   are no longer counted as warned, and colonists at a desk now hear the radar's warning. Jamming and belief stay each feature's own.
   Not yet tested in game.
+- **One check for "already on a radio call"** (the owner's card, "free to take a call"): advising or being advised, teaching, a
+  neighbour's call, a call on the go or a call at a desk, asked by advice, neighbours' calls, lessons, evening calls, the night watch
+  and load calls. Someone in bed may now take a neighbour's or an evening call on a hand-held, but nobody is sent from bed to a desk.
+  Not yet tested in game.
+- **Automatic calls on a hand-held pass the same gate as the Radio calls button** (the owner's card, "one gate for hand-held calls"):
+  advice, lessons, neighbours' and evening calls now respect a full station, and the button refuses a drafted colonist (their radio is
+  on the guard net) or one in a gathering, as the automatic calls did. Someone in touch only through a vehicle's cross-band radio takes
+  calls on the map through it, but no call afar. Not yet tested in game.
 - **Answers the radio keeps a few seconds use the Framework's shared cache** (the owner's card, "stale caches", round two): a convoy
   vehicle's way home, a hand-held's cross-band vehicle, an aircraft's HF reach in flight, other factions' doctors, advice offers, RF in
   the shack, settlements in reach and the SWR meter. Each is emptied when a game starts or loads, so loading an earlier save never

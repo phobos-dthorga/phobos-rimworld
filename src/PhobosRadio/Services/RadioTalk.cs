@@ -66,8 +66,7 @@ public static class RadioTalk
         return net.ServedBy(pawn) != null && net.TryGetBest(pawn, out var link) && link != null && link.Outcome != LinkOutcome.NoContact;
     }
 
-    private static bool Free(Pawn pawn) =>
-        pawn.Spawned && pawn.RaceProps.Humanlike && RadioUsers.Able(pawn) && !pawn.Drafted && pawn.GetLord() == null && !RadioAir.OnAir(pawn);
+    private static bool Free(Pawn pawn) => pawn.Spawned && pawn.RaceProps.Humanlike && RadioUsers.FreeForCall(pawn);
 
     /// <summary>Nobody else of the colony within the rules' cells: someone working alone.</summary>
     private static bool Lone(Pawn pawn, Map map, int cells)
@@ -271,20 +270,23 @@ public static class RadioTalk
         return best;
     }
 
-    /// <summary>Whether a colonist at home can make a call now: free and not in bed, with a hand-held in touch (the call goes on beside their
-    /// work, Radio 0.135.0), or doing nothing that may not be put aside, with a station's desk to walk to.</summary>
+    /// <summary>Whether a colonist at home can make a call now: free, on a hand-held through the one gate (the call goes on beside their work,
+    /// Radio 0.135.0; in bed too), or doing nothing that may not be put aside, with a station's desk to walk to, never from bed (the owner's
+    /// rule, 1 Dec 2026).</summary>
     private static bool CanCall(Pawn caller, RadioNet net) =>
-        Free(caller) && !caller.InBed()
-        && ((Ready(caller, net) && RadioCallsOnTheGo.CanTake(caller)) || (RadioAdvice.Interruptible(caller) && RadioAdvice.NearestDesk(caller, net) != null));
+        Free(caller)
+        && (RadioRoutes.OnTheGo(caller, RadioCallNeeds.Local, out _) == null
+            || (RadioUsers.FreeForCall(caller, toDesk: true) && RadioAdvice.Interruptible(caller) && RadioAdvice.NearestDesk(caller, net) != null));
 
     private static void StartCall(Pawn caller, Pawn away, TalkRule.Tie tie, bool faint, RadioNet net, RadioRulesDef rules)
     {
-        // Radio 0.135.0 (OG1): on a hand-held in touch, the call runs beside whatever the caller is doing.
-        if (Ready(caller, net) && RadioCallsOnTheGo.CanTake(caller))
+        // Radio 0.135.0 (OG1): on a hand-held, through the one gate, the call runs beside whatever the caller is doing.
+        if (RadioRoutes.OnTheGo(caller, RadioCallNeeds.Local, out Thing? carrier) == null)
         {
-            RadioCallsOnTheGo.Start(new EveningCallOnTheGo { away = away, tie = (int)tie, faint = faint }, caller, net.ServedBy(caller), rules.talkEveningCallTicks);
+            RadioCallsOnTheGo.Start(new EveningCallOnTheGo { away = away, tie = (int)tie, faint = faint }, caller, carrier, rules.talkEveningCallTicks);
             return;
         }
+        if (caller.InBed()) return;
         Thing? desk = RadioAdvice.NearestDesk(caller, net);
         if (desk == null) return;
         Job job = JobMaker.MakeJob(RadioTalkDefOf.PhobosRadio_EveningCall, desk);

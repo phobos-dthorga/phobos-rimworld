@@ -23,7 +23,7 @@ public class JobDriver_PhobosNeighbourCall : JobDriver_PhobosAtDesk, IRadioDeskC
         // Saved mid-call on a hand-held before Radio 0.135.0: the rest of the call goes on beside the colonist's work.
         if (!job.targetA.HasThing)
         {
-            yield return Toils_General.Do(() => RadioCallsOnTheGo.Start(new NeighbourCallOnTheGo(), pawn, RadioNet.For(pawn.Map).ServedBy(pawn),
+            yield return Toils_General.Do(() => RadioCallsOnTheGo.Start(new NeighbourCallOnTheGo(), pawn, RadioRoutes.LocalCarrier(pawn),
                 System.Math.Max(60, job.count) - talked));
             yield break;
         }

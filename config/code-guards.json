@@ -227,6 +227,37 @@
           "why": "reporters and relays are callers, not listeners: their relay class (MapRelays.ByKit) decides how an urgent call gets home; take cover asks OnNet"
         }
       ]
+    },
+    {
+      "id": "radio-free-for-call",
+      "rule": "Whether a colonist is already on a radio call, and so free to take one, is one rule; in bed is free on a hand-held, never sent to a desk.",
+      "use": "RadioUsers.OnACall / FreeForCall (src/PhobosRadio/Services/RadioUsers.cs)",
+      "pattern": "RadioAdvice\\.CallBy\\(\\w+\\)\\s*[!=]=\\s*null|RadioAdvice\\.CallOf\\(\\w+\\)\\s*[!=]=\\s*null|RadioCallsOnTheGo\\.Of\\(\\w+\\)\\s*[!=]=\\s*null",
+      "files": [
+        "src/PhobosRadio/**/*.cs",
+        "src/PhobosRadio.*/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosRadio/Services/RadioAir.cs",
+          "why": "the over-and-desk-call piece the shared rule reads (RadioAir.OnAir)"
+        },
+        {
+          "path": "src/PhobosRadio/Services/RadioCallsOnTheGo.cs",
+          "why": "advice on the go ends with advice's own call: whether that call still stands, not whether anyone is free"
+        }
+      ]
+    },
+    {
+      "id": "radio-call-gate",
+      "rule": "A call on the go, the player's or an automatic one, passes the one gate and runs through the carrier it names; nothing starts one with its own test or the serving station by hand.",
+      "use": "RadioRoutes.OnTheGo (and LocalCarrier for a call it already let through) (src/PhobosRadio/Services/RadioRoutes.cs)",
+      "pattern": "\\bCanTake\\(|RadioCallsOnTheGo\\.Start\\([^;]*ServedBy\\(",
+      "files": [
+        "src/PhobosRadio/**/*.cs",
+        "src/PhobosRadio.*/**/*.cs"
+      ],
+      "except": []
     }
   ]
 }

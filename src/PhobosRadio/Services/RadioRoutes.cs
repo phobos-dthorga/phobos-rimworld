@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI.Group;
 
 namespace Phobos.Radio.Services;
 
@@ -61,9 +62,12 @@ public static class RadioRoutes
     }
 
     /// <summary>
-    /// Why this colonist cannot make the call on the go now, or null with the station that carries it (<paramref name="carrier"/>): for a
-    /// call on the map, the station serving their radio; for a call afar, the first station that can carry it, among the serving station and
-    /// those in its room.
+    /// The one gate for a call on the go, the player's and the automatic calls' alike (Radio 0.135.0; the owner's card of 1 Dec 2026, "one
+    /// gate for hand-held calls"): why this colonist cannot make the call on the go now, or null with the station that carries it
+    /// (<paramref name="carrier"/>): for a call on the map, the station serving their radio; for a call afar, the first station that can
+    /// carry it, among the serving station and those in its room. Drafted (the guard net), in a lord's duty, or already on a call refuse it.
+    /// A colonist in touch only through a cross-band vehicle (no station here serves them) makes a call on the map through the vehicle,
+    /// with no station as its carrier, but no call afar: no station here can carry it (the agent's choice, for the owner to revise).
     /// </summary>
     public static string? OnTheGo(Pawn pawn, CallNeeds needs, out Thing? carrier)
     {
@@ -71,12 +75,15 @@ public static class RadioRoutes
         if (!pawn.Spawned || pawn.Map is not { } map) return "PhobosRadioGo_NotInTouch".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
         if (CannotTalkNow(pawn, needs.Voice) is { } now) return now;
         if (CallerRefusal(pawn, needs) is { } caller) return caller;
-        if (RadioCallsOnTheGo.Of(pawn) != null || RadioAdvice.CallBy(pawn) != null)
-            return "PhobosRadioGo_AlreadyOnCall".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
+        if (pawn.Drafted) return "PhobosRadioGo_Drafted".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
+        if (pawn.GetLord() != null) return "PhobosRadioGo_InDuty".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
+        if (RadioUsers.OnACall(pawn)) return "PhobosRadioGo_AlreadyOnCall".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
         if (needs.Picture && !HasCameraKit(pawn)) return "PhobosRadioGo_NoCameraKit".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
         var net = RadioNet.For(map);
-        if (net.ServedBy(pawn) is not { } serving || !RadioAdvice.InTouch(pawn))
-            return net.IsBusy(pawn) ? "PhobosRadioCall_NoChannel".Translate().Resolve() : "PhobosRadioGo_NotInTouch".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
+        if (net.IsBusy(pawn)) return "PhobosRadioCall_NoChannel".Translate().Resolve();
+        if (!RadioAdvice.InTouch(pawn)) return "PhobosRadioGo_NotInTouch".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
+        if (net.ServedBy(pawn) is not { } serving)
+            return needs.Afar ? "PhobosRadioGo_NoStationHere".Translate(pawn.LabelShort.Named("PAWN")).Resolve() : null;
         if (!needs.Afar)
         {
             carrier = serving;
@@ -96,6 +103,13 @@ public static class RadioRoutes
         }
         return "PhobosRadioGo_NoCarrier".Translate(serving.LabelShort.Named("STATION"), (first ?? "CannotUseNoPower".Translate().Resolve()).Named("WHY")).Resolve();
     }
+
+    /// <summary>
+    /// The station carrying a call on the map that the gate (<see cref="OnTheGo"/>) already let through: the station serving the colonist's
+    /// radio, or none when they are in touch through a cross-band vehicle. For a call admitted earlier: advice going live once both ends
+    /// agree, or a call saved mid-way by an older version carrying on.
+    /// </summary>
+    public static Thing? LocalCarrier(Pawn pawn) => pawn.Map is { } map ? RadioNet.For(map).ServedBy(pawn) : null;
 
     /// <summary>Whether a call on the go through <paramref name="carrier"/> still has its route: the caller in touch, the carrier working and still
     /// reached (the serving station, or one in its room), and still able to carry it.</summary>

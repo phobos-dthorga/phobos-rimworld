@@ -1,5 +1,6 @@
 using RimWorld;
 using Verse;
+using Verse.AI.Group;
 
 namespace Phobos.Radio.Services;
 
@@ -36,4 +37,18 @@ public static class RadioUsers
     /// <para>Cost: a few capacity reads and the net's kept lookups, as each copy cost before.</para>
     /// </summary>
     public static bool OnNet(Pawn pawn) => !pawn.Dead && pawn.Awake() && Hears(pawn) && InTouch(pawn);
+
+    /// <summary>
+    /// Already on a radio call of any kind (Radio 0.135.0; the owner's card of 1 Dec 2026, "free to take a call"): in an over, advising or
+    /// being advised, teaching a lesson, on a neighbour's call, on a call on the go, or doing a radio job that is a call at a desk.
+    /// </summary>
+    public static bool OnACall(Pawn pawn) => RadioAir.OnAir(pawn) || RadioSchool.Teaching(pawn) || RadioNeighbours.OnCall(pawn);
+
+    /// <summary>
+    /// Free to take a call now (the owner's card, "free to take a call"): able to use a radio by voice, not drafted or in a lord's duty, and
+    /// on no call already. The owner's rule on beds: someone in bed may take a call on a hand-held, but is never sent to a desk
+    /// (<paramref name="toDesk"/>). How the call is carried on a hand-held is the one gate, <see cref="RadioRoutes.OnTheGo"/>.
+    /// </summary>
+    public static bool FreeForCall(Pawn pawn, bool toDesk = false) =>
+        Able(pawn) && !pawn.Drafted && pawn.GetLord() == null && !OnACall(pawn) && !(toDesk && pawn.InBed());
 }

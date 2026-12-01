@@ -163,6 +163,22 @@ Not yet tested in game (rows 948 to 956).
   keep their jobs.
 - **The button** borrows the shipped call-a-faction picture, so no new art is owed.
 
+## Round two: one gate and who hears (Radio Framework 0.135.0, 1 Dec 2026)
+
+From the code tidy's round two (`code-tidy-2026-12-01.md`, the owner's cards "who hears colony news", "free to take a call" and "one gate
+for hand-held calls"). Not yet tested in game (rows 974 to 976).
+
+- **One gate**: `RadioRoutes.OnTheGo` is asked by the Radio calls button and by every automatic call (advice, lessons, neighbours' and
+  evening calls), which pass on the carrier it names; `RadioCallsOnTheGo.CanTake` is gone. Its drafted and gathering refusals joined the
+  gate, so the button now refuses a drafted colonist (the guard net). A call the gate let through earlier (advice going live, a call saved
+  by an older version) takes `RadioRoutes.LocalCarrier`.
+- **Cross-band only** [A, for the owner to revise; `config/decisions.json`]: a colonist in touch only through a vehicle's cross-band radio
+  (no station here serves them) makes calls on the map through it, with no station as carrier, as `StillHolds` already allowed; a call
+  afar is refused ("no station here can carry this call"). Relays: [Relays](radio-advice-and-relays.md#relays).
+- **Free to take a call**: `RadioUsers.OnACall` (an over, advice either way, a lesson, a neighbour's call, a call on the go, a desk call)
+  and `RadioUsers.FreeForCall`. The owner's rule on beds: in bed is free on a hand-held, never sent to a desk.
+- **Who hears**: `RadioUsers.OnNet`, awake, able to hear, and in touch by hand-held (a full station still heard) or at a working desk.
+
 ## Not built
 
 - **An HF manpack as its own carrier** (a contest or expedition straight from the manpack, no station): the contest and expedition services

@@ -107,10 +107,6 @@ public static class RadioCallsOnTheGo
         return null;
     }
 
-    /// <summary>Whether a colonist could take a call on the go now, beside whatever they are doing: in touch, able to talk, on no other call.</summary>
-    public static bool CanTake(Pawn pawn) =>
-        pawn.Spawned && !pawn.Drafted && pawn.GetLord() == null && Of(pawn) == null && RadioAdvice.CallBy(pawn) == null
-        && RadioRoutes.CannotTalkNow(pawn) == null && RadioAdvice.InTouch(pawn);
 
     /// <summary>Starts a call through <paramref name="carrier"/> for <paramref name="length"/> ticks. False when the caller is already on one.</summary>
     public static bool Start(RadioCallOnTheGo call, Pawn caller, Thing? carrier, int length)

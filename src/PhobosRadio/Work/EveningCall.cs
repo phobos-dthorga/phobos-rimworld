@@ -45,7 +45,7 @@ public class JobDriver_PhobosEveningCall : JobDriver_PhobosAtDesk, IRadioDeskCal
             yield return Toils_General.Do(() =>
             {
                 if (away != null) RadioCallsOnTheGo.Start(new EveningCallOnTheGo { away = away, tie = tie, faint = faint }, pawn,
-                    RadioNet.For(pawn.Map).ServedBy(pawn), System.Math.Max(60, job.count) - talked);
+                    RadioRoutes.LocalCarrier(pawn), System.Math.Max(60, job.count) - talked);
             });
             yield break;
         }
