@@ -297,7 +297,6 @@ public static class FlightGizmos
             yield return takeOff;
             yield break;
         }
-        bool busy = flight.State is FlightState.LiftingOff or FlightState.ComingDown or FlightState.TakeoffRoll or FlightState.RollingLanding or FlightState.LineWork;
         var flyTo = new Command_Action
         {
             defaultLabel = "PhobosFlight_FlyTo".Translate(),
@@ -305,7 +304,7 @@ public static class FlightGizmos
             icon = Icon("FlyTo"),
             action = () => Find.Targeter.BeginTargeting(CellsOnly, target => flight.FlyTo(target.Cell)),
         };
-        if (busy) flyTo.Disable("PhobosFlight_RefuseNotFlying".Translate(who));
+        if (flight.FlyToRefusal(IntVec3.Invalid) is { } flyToRefused) flyTo.Disable(flyToRefused);
         yield return flyTo;
 
         var hold = new Command_Action
@@ -337,7 +336,7 @@ public static class FlightGizmos
             icon = Icon("Circle"),
             action = () => Find.Targeter.BeginTargeting(CellsOnly, target => flight.Circle(target.Cell)),
         };
-        if (busy || flight.State == FlightState.Settling) circle.Disable("PhobosFlight_RefuseNotFlying".Translate(who));
+        if (flight.CircleRefusal(IntVec3.Invalid) is { } circleRefused) circle.Disable(circleRefused);
         yield return circle;
 
         foreach (Gizmo gizmo in LineGizmos(flight)) yield return gizmo;
@@ -374,7 +373,7 @@ public static class FlightGizmos
             action = () => LandingTargeter.Instance.BeginTargeting(vehicle, vehicle.Map, (target, rot) => flight.Land(target.Cell, rot),
                 target => flight.LandRefusal(target.Cell, vehicle.Rotation) == null, allowRotating: vehicle.VehicleDef.rotatable),
         };
-        if (busy || flight.State == FlightState.Settling) land.Disable("PhobosFlight_RefuseNotFlying".Translate(who));
+        if (flight.LandRefusal() is { } landRefused) land.Disable(landRefused);
         yield return land;
     }
 

@@ -29,8 +29,7 @@ public partial class CompPhobosFlight
         VehiclePawn v = Vehicle;
         NamedArgument who = v.LabelShort.Named("VEHICLE");
         if (Dropping) return "PhobosAirdrop_RefuseBusy".Translate(who).Resolve();
-        if (!Airborne || state is FlightState.LiftingOff or FlightState.ComingDown or FlightState.Settling or FlightState.TakeoffRoll or FlightState.RollingLanding)
-            return "PhobosFlight_RefuseNotFlying".Translate(who).Resolve();
+        if (!Airborne || !FlightStates.Steady(state)) return "PhobosFlight_RefuseNotFlying".Translate(who).Resolve();
         if (FireTank is not { Fitted: true } tank) return "PhobosFireTank_RefuseNone".Translate(who).Resolve();
         if (tank.Litres < LitresPerCell) return "PhobosFireTank_RefuseEmpty".Translate(who).Resolve();
         if (cell.IsValid && !cell.InBounds(v.Map)) return "PhobosAirdrop_RefuseOffMap".Translate().Resolve();

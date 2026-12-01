@@ -62,6 +62,9 @@ Split attention
 - **A galley cooks in a caravan, and the landing check judges world-map arrivals**: a quick lookup of a vehicle's systems found only vehicles
   on a map, so a galley never counted on the road and an aircraft's landing in thin air was never judged. Off-map callers (cooking, deck
   tents, countermeasure magazines, the landing check, armour and glass) now use one lookup that finds the vehicle anywhere. Not yet tested in game.
+- **The flight buttons ask the orders' own refusals** (the owner's card, "flight buttons"): each order's allowed flight states are named in one
+  place, and the buttons no longer keep their own list. Land is now offered while an aircraft is still lifting off, as the order always
+  allowed, and is greyed with its reason while a load hangs on the hook. Not yet tested in game.
 
 ### Save compatibility
 

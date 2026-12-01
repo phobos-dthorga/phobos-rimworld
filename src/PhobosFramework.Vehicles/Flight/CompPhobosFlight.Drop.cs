@@ -159,8 +159,7 @@ public partial class CompPhobosFlight
         VehiclePawn v = Vehicle;
         NamedArgument who = v.LabelShort.Named("VEHICLE");
         if (Dropping) return "PhobosAirdrop_RefuseBusy".Translate(who).Resolve();
-        if (!Airborne || state is FlightState.LiftingOff or FlightState.ComingDown or FlightState.Settling or FlightState.TakeoffRoll or FlightState.RollingLanding)
-            return "PhobosFlight_RefuseNotFlying".Translate(who).Resolve();
+        if (!Airborne || !FlightStates.Steady(state)) return "PhobosFlight_RefuseNotFlying".Translate(who).Resolve();
         if (Airdrop.Refusal(v, out _) is { } why) return why;
         if (cell.IsValid && AirdropTargeter.PointRefusal(v.Map, cell) is { } point) return point;
         return null;

@@ -50,8 +50,7 @@ public partial class CompPhobosFlight
         VehiclePawn v = Vehicle;
         NamedArgument who = v.LabelShort.Named("VEHICLE");
         if (Dropping) return "PhobosAirdrop_RefuseBusy".Translate(who).Resolve();
-        if (!Airborne || state is FlightState.LiftingOff or FlightState.ComingDown or FlightState.Settling or FlightState.TakeoffRoll or FlightState.RollingLanding)
-            return "PhobosFlight_RefuseNotFlying".Translate(who).Resolve();
+        if (!Airborne || !FlightStates.Steady(state)) return "PhobosFlight_RefuseNotFlying".Translate(who).Resolve();
         if (!CanLapes) return "PhobosAirdrop_RefuseLapesCannot".Translate(who).Resolve();
         if (!v.HasEnoughOperators) return "PhobosFlight_RefuseCrew".Translate(who).Resolve();
         VehiclePawn? load = LapesLoad();

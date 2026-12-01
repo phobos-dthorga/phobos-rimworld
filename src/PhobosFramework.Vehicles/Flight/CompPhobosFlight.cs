@@ -39,6 +39,31 @@ public enum FlightState
 }
 
 /// <summary>
+/// Which flight states each order may be given from, in one place (Framework 0.399.0; docs/development/code-tidy-2026-12-01.md, round two):
+/// the orders' refusals ask these, and the buttons ask the refusals. Before, each order and the buttons kept a hand-written list, and the Land
+/// button was greyed while lifting off though the order took it. On the ground every order but taking off is refused first; at the lines,
+/// the orders that ask LinesOutRefusal are refused before these are asked.
+/// </summary>
+public static class FlightStates
+{
+    /// <summary>Steady flight: hovering, flying to a point, circling, or at its lines. Not climbing off, coming down, settling or on a strip.
+    /// Circling, drop passes, LAPES and water passes are given only from here.</summary>
+    public static bool Steady(FlightState state) => state is FlightState.Hover or FlightState.Moving or FlightState.Orbit or FlightState.LineWork;
+
+    /// <summary>Flying to a point: steady, or settling onto a spot (the landing is called off and it climbs again).</summary>
+    public static bool MayFlyTo(FlightState state) => Steady(state) || state == FlightState.Settling;
+
+    /// <summary>Landing: steady, or still lifting off.</summary>
+    public static bool MayLand(FlightState state) => Steady(state) || state == FlightState.LiftingOff;
+
+    /// <summary>Setting off for another place from the air: steady, or rolling along a strip to take off.</summary>
+    public static bool MayDepartFromAir(FlightState state) => Steady(state) || state == FlightState.TakeoffRoll;
+
+    /// <summary>Cutting the engines: in the air and not already coming down or on a strip (steady, lifting off or settling).</summary>
+    public static bool MayCutEngines(FlightState state) => Steady(state) || state is FlightState.LiftingOff or FlightState.Settling;
+}
+
+/// <summary>
 /// Our own flight over a map, on any vehicle whose Def carries these properties (D'thorga Framework 0.147.0;
 /// docs/development/vehicle-flight-over-the-map.md, the hover half). Every figure authored per aircraft; another author gives a vehicle
 /// of theirs our flight by adding this in XML.
@@ -544,7 +569,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         VehiclePawn v = Vehicle;
         NamedArgument who = v.LabelShort.Named("VEHICLE");
         if (LinesOutRefusal() is { } lines) return lines;
-        if (state is FlightState.LiftingOff or FlightState.ComingDown or FlightState.Settling or FlightState.RollingLanding) return "PhobosFlight_RefuseNotFlying".Translate(who).Resolve();
+        if (!FlightStates.MayDepartFromAir(state)) return "PhobosFlight_RefuseNotFlying".Translate(who).Resolve();
         if (!v.HasEnoughOperators) return "PhobosFlight_RefuseCrew".Translate(who).Resolve();
         if (v.CompFueledTravel is { } fuel && fuel.Fuel <= 0f) return "PhobosFlight_RefuseNoFuel".Translate(who).Resolve();
         return null;
@@ -705,14 +730,13 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         SyncPosition();
     }
 
-    /// <summary>Why it may not be sent to this point now, or null.</summary>
+    /// <summary>Why it may not be sent to this point now, or null. An invalid cell skips the point (the button asks so).</summary>
     public string? FlyToRefusal(IntVec3 cell)
     {
         if (LinesOutRefusal() is { } lines) return lines;
         NamedArgument who = Vehicle.LabelShort.Named("VEHICLE");
-        if (!Airborne || state is FlightState.LiftingOff or FlightState.ComingDown or FlightState.TakeoffRoll or FlightState.RollingLanding)
-            return "PhobosFlight_RefuseNotFlying".Translate(who).Resolve();
-        if (!cell.InBounds(Vehicle.Map)) return "PhobosFlight_RefuseOffMap".Translate(who).Resolve();
+        if (!Airborne || !FlightStates.MayFlyTo(state)) return "PhobosFlight_RefuseNotFlying".Translate(who).Resolve();
+        if (cell.IsValid && !cell.InBounds(Vehicle.Map)) return "PhobosFlight_RefuseOffMap".Translate(who).Resolve();
         return null;
     }
 
@@ -774,15 +798,23 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         (targetX, targetZ) = Clamped((float)(x + Math.Sin(rad) * stop), (float)(z + Math.Cos(rad) * stop));
     }
 
-    /// <summary>Why it may not land on this cell facing this way, or null.</summary>
-    public string? LandRefusal(IntVec3 cell, Rot4 rot)
+    /// <summary>Why it may not land anywhere now, or null: its lines, its state and a load on the hook, before any spot is chosen (the button
+    /// asks this; the order asks it through <see cref="LandRefusal(IntVec3, Rot4)"/>).</summary>
+    public string? LandRefusal()
     {
         if (LinesOutRefusal() is { } lines) return lines;
         NamedArgument who = Vehicle.LabelShort.Named("VEHICLE");
-        if (!Airborne || state is FlightState.ComingDown or FlightState.TakeoffRoll or FlightState.RollingLanding or FlightState.Settling)
-            return "PhobosFlight_RefuseNotFlying".Translate(who).Resolve();
+        if (!Airborne || !FlightStates.MayLand(state)) return "PhobosFlight_RefuseNotFlying".Translate(who).Resolve();
         // Framework 0.161.0: a load hanging below would be landed on; it is set down first.
         if (Vehicle.GetComp<CompPhobosSling>() is { Carried: { } load }) return "PhobosFlight_RefuseLandWithLoad".Translate(who, load.LabelShort.Named("LOAD")).Resolve();
+        return null;
+    }
+
+    /// <summary>Why it may not land on this cell facing this way, or null.</summary>
+    public string? LandRefusal(IntVec3 cell, Rot4 rot)
+    {
+        if (LandRefusal() is { } refused) return refused;
+        NamedArgument who = Vehicle.LabelShort.Named("VEHICLE");
         if (NeedsRollingLanding())
         {
             // Framework 0.151.0: it cannot hover, so it lands on a strip of its full roll ahead of the spot, facing as asked.
@@ -821,14 +853,13 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
 
     // ---- Circling (Framework 0.153.0; the design's slice 5) ----
 
-    /// <summary>Why it may not be told to circle this point now, or null.</summary>
+    /// <summary>Why it may not be told to circle this point now, or null. An invalid cell skips the point (the button asks so).</summary>
     public string? CircleRefusal(IntVec3 cell)
     {
         if (LinesOutRefusal() is { } lines) return lines;
         NamedArgument who = Vehicle.LabelShort.Named("VEHICLE");
-        if (!Airborne || state is FlightState.LiftingOff or FlightState.ComingDown or FlightState.Settling or FlightState.TakeoffRoll or FlightState.RollingLanding)
-            return "PhobosFlight_RefuseNotFlying".Translate(who).Resolve();
-        if (!cell.InBounds(Vehicle.Map)) return "PhobosFlight_RefuseOffMap".Translate(who).Resolve();
+        if (!Airborne || !FlightStates.Steady(state)) return "PhobosFlight_RefuseNotFlying".Translate(who).Resolve();
+        if (cell.IsValid && !cell.InBounds(Vehicle.Map)) return "PhobosFlight_RefuseOffMap".Translate(who).Resolve();
         return null;
     }
 
@@ -1355,7 +1386,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
 
     /// <summary>Why the engines cannot be cut now, or null: only in the air, and not while it is already coming down or rolling.</summary>
     public string? CutEnginesRefusal() =>
-        !Airborne || state is FlightState.ComingDown or FlightState.TakeoffRoll or FlightState.RollingLanding
+        !Airborne || !FlightStates.MayCutEngines(state)
             ? "PhobosFlight_RefuseNotFlying".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve() : null;
 
     /// <summary>
