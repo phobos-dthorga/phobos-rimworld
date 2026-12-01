@@ -54,6 +54,7 @@ Generated from the project files by `python scripts/doc-tables.py --write`: chan
 | `PhobosPatches.NiceResearchTab` | `mods/PhobosPatches/Mods/NiceResearchTab/` | `PhobosFramework` | none | yes | none |
 | `PhobosPatches.Outposts` | `mods/PhobosPatches/Mods/Outposts/` | `PhobosFramework` | `Outposts`, `Vehicles`, `SmashTools` | yes | none |
 | `PhobosPatches.Prowler` | `mods/PhobosPatches/Mods/EA6BProwler/` | `PhobosFramework`, `PhobosFramework.Vehicles` | `Vehicles`, `SmashTools` | yes | none |
+| `PhobosPatches.RimMarket` | `mods/PhobosPatches/Mods/RimMarket/` | `PhobosFramework` | `Vehicles`, `SmashTools` | yes | none |
 | `PhobosPatches.RimPacts` | `mods/PhobosPatches/Mods/RimPacts/` | `PhobosFramework` | none | yes | `PhobosPatches.Rules.Tests` |
 | `PhobosPatches.VehicleFramework` | `mods/PhobosPatches/Mods/VehicleFramework/` | `PhobosFramework` | `Vehicles`, `SmashTools` | yes | `PhobosPatches.Rules.Tests` |
 | `PhobosPatches.VisitSettlements` | `mods/PhobosPatches/Mods/VisitSettlements/` | `PhobosFramework` | none | yes | `PhobosPatches.Rules.Tests` |
@@ -65,7 +66,7 @@ Generated from the project files by `python scripts/doc-tables.py --write`: chan
 | `PhobosRadio.Vehicles` | `mods/PhobosRadioFramework/Mods/VehicleFramework/` | `PhobosRadio`, `PhobosFramework`, `PhobosFramework.Vehicles` | `Vehicles`, `SmashTools` | no | none |
 | `PhobosWaterTap` | `mods/PhobosWaterTap/` | `PhobosFramework.Hygiene` | `BadHygiene` | no | `PhobosWaterTap.Rules.Tests` |
 
-35 projects (28 using Harmony) and 7 test projects. Read from each project file as written: MSBuild is not run, so a value set only in `Directory.Build.props` or `Directory.Build.targets` is not shown. Harmony: its own C# files have `using HarmonyLib` or a `[HarmonyPatch]`. Test projects: those that reference the project or compile its files.
+36 projects (29 using Harmony) and 7 test projects. Read from each project file as written: MSBuild is not run, so a value set only in `Directory.Build.props` or `Directory.Build.targets` is not shown. Harmony: its own C# files have `using HarmonyLib` or a `[HarmonyPatch]`. Test projects: those that reference the project or compile its files.
 <!-- end generated -->
 
 What the table cannot read from the files, kept by hand:
@@ -144,6 +145,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosPatches.NiceResearchTab` | 1 | 0 | 0 | 0 |
 | `PhobosPatches.Outposts` | 1 | 0 | 0 | 0 |
 | `PhobosPatches.Prowler` | 0 | 2 | 0 | 0 |
+| `PhobosPatches.RimMarket` | 1 | 0 | 0 | 0 |
 | `PhobosPatches.RimPacts` | 0 | 0 | 1 | 0 |
 | `PhobosPatches.VehicleFramework` | 5 | 0 | 0 | 0 |
 | `PhobosPatches.VisitSettlements` | 0 | 0 | 3 | 0 |
@@ -152,7 +154,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 1 | 0 | 0 | 0 |
 
-223 patched methods named in attributes, 30 patch classes that find their target by name (`TargetMethod`), and 26 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+224 patched methods named in attributes, 30 patch classes that find their target by name (`TargetMethod`), and 26 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -510,6 +512,14 @@ Every HarmonyPatch attribute was read.
 | Patched method | Kinds | Where (in `src/PhobosPatches.Prowler/`) |
 | --- | --- | --- |
 | by name in TargetMethod (2 classes) | postfix | `ProwlerPatches.cs` |
+
+</details>
+
+<details><summary><code>PhobosPatches.RimMarket</code>: 1 patched method</summary>
+
+| Patched method | Kinds | Where (in `src/PhobosPatches.RimMarket/`) |
+| --- | --- | --- |
+| `LaunchProtocol.GetArrivalOptions` | postfix | `HelpConvoyByAir.cs` |
 
 </details>
 

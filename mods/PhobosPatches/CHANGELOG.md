@@ -21,6 +21,15 @@ says the owner tested it.
   page for this mod. The README and the Workshop draft now name the owner's later passes and the C-17. Nothing in play changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.54.0] - 2026-12-01 - Draft
+
+### Added
+
+- **Aircraft can help RimMarket's ambushed trade convoys** (the owner's report and card of 1 Dec 2026): with RimMarket and Vehicle
+  Framework, an aircraft in flight gets Help the convoy (land beside it) at a convoy under attack, landing as a caravan and joining the fight
+  as a caravan on the ground would. Before, it could only form a caravan there. A bridge between two mods, not a fix of either. Not yet
+  tested in game.
+
 ## [0.53.0] - 2026-12-01 - Draft
 
 The Chinook and the Caracal built from real parts

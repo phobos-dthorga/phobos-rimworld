@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- D'thorga Patches' RimMarket assembly (from 0.54.0): Vehicle Framework aircraft help RimMarket's ambushed trade convoys. It lives in
+       Mods/RimMarket/<version>, which LoadFolders.xml loads only while both RimMarket and Vehicle Framework are active. RimMarket's convoy
+       and battle are found by name, so its assembly is never referenced; Vehicle Framework's is referenced from the installed mod and
+       never copied. RimWorld 1.7 only. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Phobos.RimMarketPatches</RootNamespace>
+    <AssemblyName>PhobosPatches.RimMarket</AssemblyName>
+    <ModFolder>PhobosPatches</ModFolder>
+    <TieInFolder>Mods/RimMarket/</TieInFolder>
+    <UsesHarmony>true</UsesHarmony>
+    <Version>0.54.0</Version>
+    <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../PhobosFramework/PhobosFramework.csproj" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Vehicles">
+      <HintPath>$(VehicleFrameworkAssemblies)\Vehicles.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="SmashTools">
+      <HintPath>$(VehicleFrameworkAssemblies)\SmashTools.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

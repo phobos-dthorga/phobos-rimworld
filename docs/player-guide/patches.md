@@ -455,6 +455,12 @@ says why: founding one that way looks able to fail part-way and lose the vehicle
 game). **Leave the vehicles somewhere first and come on foot.** The setting **Refuse to found an outpost from a caravan with vehicles**
 puts the original behaviour back, with no restart.
 
+## RimMarket's trade convoys and aircraft
+
+With RimMarket and Vehicle Framework, **an aircraft in flight can help an ambushed trade convoy**: send it to the convoy on the world map
+and pick **Help the convoy (land beside it)**. It lands as a caravan on the convoy's tile and joins the fight, as a caravan on the ground
+does with RimMarket's own **Help the convoy**. If the fight is over by the time it lands, it says so and stays there as a caravan.
+
 ## Vehicle Framework and Combat Extended
 
 - **Fires a vehicle could never put out are put out**: a second fire on one vehicle, or one left on a map the vehicle has left, goes

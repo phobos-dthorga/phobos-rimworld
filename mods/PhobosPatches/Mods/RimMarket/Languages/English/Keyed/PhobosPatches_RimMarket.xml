@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- D'thorga Patches 0.54.0: aircraft help an ambushed trade convoy. Agent-authored, held for the owner's review. -->
+<LanguageData>
+  <PhobosPatches_HelpConvoyByAir>Help the convoy (land beside it)</PhobosPatches_HelpConvoyByAir>
+  <PhobosPatches_HelpConvoyOver>{VEHICLE} landed, but the fight at the convoy is over.</PhobosPatches_HelpConvoyOver>
+</LanguageData>
