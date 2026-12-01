@@ -220,19 +220,12 @@ public class CompPhobosFieldRun : CompPhobosVehicleRun
     public void Order(Zone area)
     {
         if (Running) return;
-        if (Vehicle.HasEnoughOperators)
+        StartOrWaitForDriver(() => Start(area), () => CannotStart(area, needsDriver: false), () =>
         {
-            Start(area);
-            return;
-        }
-        if (CannotStart(area, needsDriver: false) is { } refused)
-        {
-            Messages.Message(refused, Vehicle, MessageTypeDefOf.RejectInput, historical: false);
-            return;
-        }
-        waiting = true;
-        waitingZone = area;
-        CallForDriver(Worker!.OrderLabel.UncapitalizeFirst(), "field");
+            waiting = true;
+            waitingZone = area;
+            CallForDriver(Worker!.OrderLabel.UncapitalizeFirst(), "field");
+        });
     }
 
     public void Start(Zone area)

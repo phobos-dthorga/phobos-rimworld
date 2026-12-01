@@ -1,3 +1,4 @@
+using Phobos.Framework.Persistence;
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
@@ -45,14 +46,9 @@ public static class DeckTents
     /// cabin since Framework 0.230.0, so a walk-in cabin can take its vehicle's cab temperature.
     /// </summary>
     static readonly Dictionary<Map, CompPhobosVehicleCabin> open = new();
-    static Game? game;
+    static readonly PerGame game = new(() => open.Clear());
 
-    static void Check()
-    {
-        if (game == Current.Game) return;
-        open.Clear();
-        game = Current.Game;
-    }
+    static void Check() => game.Check();
 
     /// <summary>How many cabins and deck tents are open: the temperature answer does nothing while there are none.</summary>
     public static int OpenCount => open.Count;
@@ -165,14 +161,9 @@ public static class DeckTents
 public static class TentSleepers
 {
     static readonly Dictionary<Pawn, CompPhobosCamp> assigned = new();
-    static Game? game;
+    static readonly PerGame game = new(() => assigned.Clear());
 
-    static void Check()
-    {
-        if (game == Current.Game) return;
-        assigned.Clear();
-        game = Current.Game;
-    }
+    static void Check() => game.Check();
 
     internal static void Note(CompPhobosCamp camp, Pawn pawn, bool sleeps)
     {

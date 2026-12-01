@@ -428,36 +428,10 @@ public partial class CompPhobosGatherRun
     }
 
     /// <summary>Deliver pressed: at once with a driver aboard; otherwise, if nothing else stands in the way, it waits for one.</summary>
-    void OrderDelivery()
-    {
-        if (Vehicle.HasEnoughOperators)
-        {
-            StartDelivery();
-            return;
-        }
-        if (CannotDeliver(needsDriver: false) is { } refused)
-        {
-            Messages.Message(refused, Vehicle, MessageTypeDefOf.RejectInput, historical: false);
-            return;
-        }
-        WaitForDriver(ErrandWaiting.Deliver);
-    }
+    void OrderDelivery() => StartOrWaitForDriver(StartDelivery, () => CannotDeliver(needsDriver: false), () => WaitForDriver(ErrandWaiting.Deliver));
 
     /// <summary>Gather pressed: as Deliver.</summary>
-    void OrderGather()
-    {
-        if (Vehicle.HasEnoughOperators)
-        {
-            Start();
-            return;
-        }
-        if (CannotStart(needsDriver: false) is { } refused)
-        {
-            Messages.Message(refused, Vehicle, MessageTypeDefOf.RejectInput, historical: false);
-            return;
-        }
-        WaitForDriver(ErrandWaiting.Gather);
-    }
+    void OrderGather() => StartOrWaitForDriver(Start, () => CannotStart(needsDriver: false), () => WaitForDriver(ErrandWaiting.Gather));
 
     /// <summary>Why the other errand's button is greyed out while one waits, or null.</summary>
     string? BusyWaiting(ErrandWaiting button) => waitingFor != ErrandWaiting.None && waitingFor != button

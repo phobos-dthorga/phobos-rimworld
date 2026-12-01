@@ -1,3 +1,4 @@
+using Phobos.Framework.Persistence;
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
@@ -17,14 +18,9 @@ namespace Phobos.VehicleSystems;
 public static class BunkSleepers
 {
     static readonly Dictionary<Pawn, CompPhobosCamp> assigned = new();
-    static Game? game;
+    static readonly PerGame game = new(() => assigned.Clear());
 
-    static void Check()
-    {
-        if (game == Current.Game) return;
-        assigned.Clear();
-        game = Current.Game;
-    }
+    static void Check() => game.Check();
 
     internal static void Note(CompPhobosCamp camp, Pawn? before, Pawn? now)
     {

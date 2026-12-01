@@ -129,7 +129,7 @@ public sealed class CompPhobosArticulated : VehicleComp
         int now = Find.TickManager.TicksGame;
         if (Vehicle.Faction != Faction.OfPlayer || now < nextSay) return;
         nextSay = now + SayTicks;
-        Messages.Message(text, Vehicle, MessageTypeDefOf.RejectInput, historical: false);
+        VehicleNotices.Tell(Vehicle, text, MessageTypeDefOf.RejectInput);
     }
 
     public override void PostExposeData()

@@ -1,3 +1,4 @@
+using Phobos.Framework.Persistence;
 using System;
 using System.Collections.Generic;
 using Phobos.Framework.Vehicles.Rules;
@@ -55,7 +56,11 @@ public static class JamFields
     static readonly Dictionary<Map, (int tick, List<JamField> fields)> byMap = new();
     /// <summary>The player's vehicles told they are jammed, so each is told once while it stays inside.</summary>
     static readonly HashSet<VehiclePawn> told = new();
-    static Game? game;
+    static readonly PerGame game = new(() =>
+    {
+        byMap.Clear();
+        told.Clear();
+    });
 
     static PhobosVehicleRulesDef Rules => PhobosVehicleRulesDef.Current<PhobosVehicleRulesDef>();
 
@@ -81,13 +86,7 @@ public static class JamFields
     /// <summary>Whether any jammer could have a field: always, since our own ground jammers are built in.</summary>
     public static bool Any => sources.Count > 0;
 
-    static void Check()
-    {
-        if (game == Current.Game) return;
-        byMap.Clear();
-        told.Clear();
-        game = Current.Game;
-    }
+    static void Check() => game.Check();
 
     /// <summary>The fields on this map now, read again at most once a second.</summary>
     public static IReadOnlyList<JamField> On(Map map)

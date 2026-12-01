@@ -1,3 +1,4 @@
+using Phobos.Framework.Persistence;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
@@ -459,14 +460,9 @@ public sealed class CompPhobosSetOut : VehicleComp, ISetUpPart, IThingHolder
 public static class SetOuts
 {
     static readonly Dictionary<Thing, CompPhobosSetOut> owners = new();
-    static Game? game;
+    static readonly PerGame game = new(() => owners.Clear());
 
-    static void Check()
-    {
-        if (game == Current.Game) return;
-        owners.Clear();
-        game = Current.Game;
-    }
+    static void Check() => game.Check();
 
     internal static void Register(CompPhobosSetOut setOut)
     {

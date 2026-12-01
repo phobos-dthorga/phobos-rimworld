@@ -418,7 +418,7 @@ public class PhobosCaravanCooking : WorldComponent
         }
     }
 
-    static void Tell(string text, Caravan caravan, MessageTypeDef type) => Messages.Message(text, caravan, type, historical: false);
+    static void Tell(string text, Caravan caravan, MessageTypeDef type) => VehicleNotices.Send(text, caravan, type, historical: false);
 
     public override void ExposeData()
     {

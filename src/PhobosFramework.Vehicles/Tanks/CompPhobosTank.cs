@@ -894,7 +894,7 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
         if (cells > 0) PollutionUtility.GrowPollutionAt(Vehicle.Position, Vehicle.Map, cells);
     }
 
-    void Tell(string text, MessageTypeDef type) => Messages.Message(text, Vehicle, type, historical: false);
+    void Tell(string text, MessageTypeDef type) => VehicleNotices.Tell(Vehicle, text, type);
 
     // ---- Services the gizmos and the purge job call. ----
 

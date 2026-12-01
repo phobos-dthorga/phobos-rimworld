@@ -406,7 +406,7 @@ public class CompPhobosTipper : CompPhobosSetUp, IVehicleEngineDemand, IVehicleG
         return false;
     }
 
-    void Tell(string text, MessageTypeDef type) => Messages.Message(text, Vehicle, type, historical: false);
+    void Tell(string text, MessageTypeDef type) => VehicleNotices.Tell(Vehicle, text, type);
 
     /// <summary>The game's work bar while it tips (owner, 12 Nov 2026): the share of the load put down so far.</summary>
     public override void PostDraw()

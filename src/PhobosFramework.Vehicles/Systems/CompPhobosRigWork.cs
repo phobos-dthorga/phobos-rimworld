@@ -324,7 +324,7 @@ public abstract class CompPhobosRigWork : CompPhobosSetUp, IVehicleEngineDemand
 
     protected override string SetUpRefusal => "PhobosVehicleSystems_RigSetUpRefusal".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
 
-    protected void Tell(string text, MessageTypeDef type) => Messages.Message(text, Vehicle, type, historical: false);
+    protected void Tell(string text, MessageTypeDef type) => VehicleNotices.Tell(Vehicle, text, type);
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {

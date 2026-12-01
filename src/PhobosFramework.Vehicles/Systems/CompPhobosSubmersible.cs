@@ -311,8 +311,8 @@ public class CompPhobosSubmersible : VehicleComp
     void Tell(string text, MessageTypeDef type)
     {
         if (Vehicle.Faction != Faction.OfPlayer) return;
-        if (Caravan is { } caravan) Messages.Message(text, caravan, type, historical: false);
-        else if (Vehicle.Spawned) Messages.Message(text, Vehicle, type, historical: false);
+        if (Caravan is { } caravan) VehicleNotices.Send(text, caravan, type, historical: false);
+        else if (Vehicle.Spawned) VehicleNotices.Tell(Vehicle, text, type);
     }
 
     /// <summary>Starts it down, or says why not. The one way any order to dive reaches the vehicle.</summary>

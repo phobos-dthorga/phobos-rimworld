@@ -467,7 +467,7 @@ public class CompPhobosGeneratorSet : CompPhobosSetUp, IVehicleEngineDemand, IVe
         }
     }
 
-    void Tell(string text, MessageTypeDef type) => Messages.Message(text, Vehicle, type, historical: false);
+    void Tell(string text, MessageTypeDef type) => VehicleNotices.Tell(Vehicle, text, type);
 
     // ---- The service lead (Framework 0.101.0; docs/development/vehicle-upgrades-round-two.md) ----
 

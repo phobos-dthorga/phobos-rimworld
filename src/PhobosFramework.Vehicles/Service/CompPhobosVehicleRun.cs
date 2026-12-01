@@ -93,6 +93,26 @@ public abstract class CompPhobosVehicleRun : VehicleComp, IVehicleWantsDriver
     // ---- Calling for a driver (Framework 0.177.0) ----
 
     /// <summary>
+    /// An errand's order (Framework 0.399.0: the field run's and the gathering run's orders each wrote this out): at once with a driver
+    /// aboard; otherwise, unless <paramref name="refusalWithoutDriver"/> (the errand's own refusal, asked as if a driver were aboard) names
+    /// something else in the way, <paramref name="wait"/> records what waits and calls for a driver. A refusal is said, never silent.
+    /// </summary>
+    protected void StartOrWaitForDriver(System.Action start, System.Func<string?> refusalWithoutDriver, System.Action wait)
+    {
+        if (Vehicle.HasEnoughOperators)
+        {
+            start();
+            return;
+        }
+        if (refusalWithoutDriver() is { } refused)
+        {
+            Messages.Message(refused, Vehicle, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        wait();
+    }
+
+    /// <summary>
     /// Calls for a driver and says so: a colonist with Drive work comes, and the comp starts its errand once the crew is aboard.
     /// <paramref name="what"/> names the errand in the player's language; <paramref name="seenAs"/> is the case its note carries.
     /// </summary>

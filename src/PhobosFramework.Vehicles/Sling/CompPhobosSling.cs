@@ -471,15 +471,9 @@ public sealed class CompPhobosSling : VehicleComp, IThingHolder, IKeepsTicking
     }
 
     /// <summary>Messages go through here so the self-test can run a lift without telling the player about it.</summary>
-    static void Say(string text, MessageTypeDef type, bool historical = true)
-    {
-        if (!VehicleNotices.Quiet) Messages.Message(text, type, historical);
-    }
+    static void Say(string text, MessageTypeDef type, bool historical = true) => VehicleNotices.Send(text, type, historical);
 
-    static void Say(string text, LookTargets where, MessageTypeDef type, bool historical = true)
-    {
-        if (!VehicleNotices.Quiet) Messages.Message(text, where, type, historical);
-    }
+    static void Say(string text, LookTargets where, MessageTypeDef type, bool historical = true) => VehicleNotices.Send(text, where, type, historical);
 
     /// <summary>The helicopter has lifted off through Vehicle Framework's own launch: the load goes with it.</summary>
     void OnLaunch() => TakeLoad();

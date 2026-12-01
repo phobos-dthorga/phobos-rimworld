@@ -43,6 +43,9 @@ Split attention
 - **One way to list a map's vehicles and a caravan's vehicles** (the owner's card, "pure tidy"): about 25 loops that each picked the vehicles
   out of a faction's pawns, and the caravan loops that each added what it tows and its towed cargo, now ask shared helpers. Each keeps its own
   side (the player's, or the vehicle's own) and its own filters. Nothing changes in play.
+- **Smaller repeats in the vehicles' code are written once** (the owner's card, "pure tidy"): an aircraft's stop for fuel, a convoy's fill
+  order and hold-up, an errand's "start now or call a driver", the vehicles' message shorthands (so the self-test's silence reaches them all),
+  and the lists kept for one game only, which now share one reset in the Framework core. Nothing changes in play.
 
 ### Fixed
 

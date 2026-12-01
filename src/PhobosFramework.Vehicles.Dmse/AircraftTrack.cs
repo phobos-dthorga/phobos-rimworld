@@ -1,3 +1,4 @@
+using Phobos.Framework.Persistence;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Fortified;
@@ -153,20 +154,20 @@ public class PhobosAircraftTrackProvider : AirTrackProvider
     static readonly List<IAirTrack> cache = new();
     static readonly HashSet<int> known = new();
     static int cacheTick = -1;
-    static Game? game;
+
+    /// <summary>A loaded game starts afresh (Framework 0.120.5, fault-read A7): world object IDs repeat between games, so a flight launched
+    /// again after a load could look known and DMS woke late; and the last game's flights were handed out until the first tick.</summary>
+    static readonly PerGame game = new(() =>
+    {
+        known.Clear();
+        cache.Clear();
+        cacheTick = -1;
+    });
 
     public override void CollectTracks(List<IAirTrack> into)
     {
         if (!VehicleSystemsMod.Settings.airDefenceSeesAircraft) return;
-        // A loaded game starts afresh (Framework 0.120.5, fault-read A7): world object IDs repeat between games, so a flight launched again
-        // after a load could look known and DMS woke late; and the last game's flights were handed out until the first tick.
-        if (game != Current.Game)
-        {
-            game = Current.Game;
-            known.Clear();
-            cache.Clear();
-            cacheTick = -1;
-        }
+        game.Check();
         int now = Find.TickManager.TicksGame;
         if (now != cacheTick)
         {

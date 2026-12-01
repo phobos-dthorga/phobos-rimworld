@@ -102,7 +102,7 @@ public static class CargoRefuel
         }
         if (wanting == null) return;
         double stopTicks = 0;
-        foreach (VehiclePawn vehicle in wanting.OrderBy(v => v.CompFueledTravel.FuelPercent))
+        foreach (VehiclePawn vehicle in EmptiestFirst(wanting))
         {
             CompFueledTravel fuel = vehicle.CompFueledTravel;
             int carried = Carried(vehicle);
@@ -128,13 +128,27 @@ public static class CargoRefuel
                 if (Seen.Wants("vehicles.cargo-refuel-towed", vehicle)) Seen.Note("vehicles.cargo-refuel-towed", vehicle, fromTow + " " + fuel.Props.fuelType.defName);
             }
             if (pour > fromTow) fuel.ConsumeFuelFromInventory(pour - fromTow);
-            stopTicks += CargoFuelRule.StopTicks(pour, fuel.FuelCapacity, rules.refuelStopHoursPerTank, GenDate.TicksPerHour);
+            stopTicks += PourTicks(pour, fuel, rules);
             Messages.Message("PhobosVehicleSystems_CargoRefuelled".Translate(vehicle.LabelShort.Named("VEHICLE"), pour.Named("AMOUNT"),
                 fuel.Props.fuelType.label.Named("FUEL"), Carried(vehicle).Named("LEFT")).Resolve(), caravan, MessageTypeDefOf.SilentInput, historical: false);
             if (SeenInPlay.On) Seen.Note("vehicles.cargo-refuel", vehicle, pour + " " + fuel.Props.fuelType.defName);
         }
-        // The stop: Vehicle Framework pays a leg's cost at one a tick, so the pouring's ticks added to it hold the caravan up as long.
-        if (stopTicks > 0) pather.nextTileCostLeft += (float)stopTicks;
+        HoldConvoy(caravan, stopTicks);
+    }
+
+    /// <summary>The order a convoy's vehicles are filled in: the emptiest first, one without a fuel tank last (Framework 0.399.0: the cargo
+    /// top-up and the depot's fill shared it by copy).</summary>
+    internal static IEnumerable<VehiclePawn> EmptiestFirst(IEnumerable<VehiclePawn> vehicles) => vehicles.OrderBy(v => v.CompFueledTravel?.FuelPercent ?? 1f);
+
+    /// <summary>How long pouring this much into one vehicle takes, in ticks: the rule's hours for a full tank, by the share poured.</summary>
+    internal static double PourTicks(int units, CompFueledTravel fuel, PhobosVehicleRulesDef rules) =>
+        CargoFuelRule.StopTicks(units, fuel.FuelCapacity, rules.refuelStopHoursPerTank, GenDate.TicksPerHour);
+
+    /// <summary>The stop holds a moving convoy up: Vehicle Framework pays a leg's cost at one a tick, so the pouring's ticks added to it hold
+    /// the caravan up as long. A standing convoy loses nothing.</summary>
+    internal static void HoldConvoy(VehicleCaravan caravan, double stopTicks)
+    {
+        if (caravan.vehiclePather is { Moving: true } pather && stopTicks > 0) pather.nextTileCostLeft += (float)stopTicks;
     }
 
     /// <summary>The toggle for one vehicle of a caravan: shown while the caravan carries its fuel, or while it is on (so it can be
@@ -287,11 +301,7 @@ public static class CargoRefuel
         if (pour <= 0) return;
         TakeAboard(vehicle, pour);
         fuel.Refuel(pour);
-        double stopTicks = CargoFuelRule.StopTicks(pour, fuel.FuelCapacity, rules.refuelStopHoursPerTank, GenDate.TicksPerHour)
-            + System.Math.Max(0f, rules.refuelLandingHours) * GenDate.TicksPerHour;
-        comp.LandedRefuelUntil = Find.TickManager.TicksGame + System.Math.Max(1, (int)System.Math.Ceiling(stopTicks));
-        comp.LandedHoldApplied = true;
-        vehicle.CompVehicleLauncher.inFlight = false;
+        double stopTicks = SetDownForFuel(vehicle, comp, pour, rules);
         Messages.Message("PhobosVehicleSystems_FlightRefuelled".Translate(vehicle.LabelShort.Named("VEHICLE"), pour.Named("AMOUNT"), fuelName.Named("FUEL"),
             CarriedAboard(vehicle).Named("LEFT"), ((int)stopTicks).ToStringTicksToPeriod().Named("TIME")).Resolve(),
             flight, MessageTypeDefOf.SilentInput, historical: false);
@@ -311,17 +321,26 @@ public static class CargoRefuel
         if (got <= 0) return false;
         fuel.Refuel(got);
         comp.FuelDirt.FilledFromDepot(got, age);
-        double stopTicks = CargoFuelRule.StopTicks(got, fuel.FuelCapacity, rules.refuelStopHoursPerTank, GenDate.TicksPerHour)
-            + System.Math.Max(0f, rules.refuelLandingHours) * GenDate.TicksPerHour;
-        comp.LandedRefuelUntil = Find.TickManager.TicksGame + System.Math.Max(1, (int)System.Math.Ceiling(stopTicks));
-        comp.LandedHoldApplied = true;
-        vehicle.CompVehicleLauncher.inFlight = false;
+        double stopTicks = SetDownForFuel(vehicle, comp, got, rules);
         Messages.Message("PhobosDepot_AircraftStopped".Translate(vehicle.LabelShort.Named("VEHICLE"), depot.LabelCap.Named("DEPOT"), got.Named("AMOUNT"),
             fuel.Props.fuelType.label.Named("FUEL"), ((int)stopTicks).ToStringTicksToPeriod().Named("TIME")).Resolve(), flight, MessageTypeDefOf.SilentInput, historical: false);
         if (Seen.Wants("vehicles.depot", vehicle, "aircraft-stop")) Seen.Note("vehicles.depot", vehicle, got + " units", "aircraft-stop");
         LandingCheck.Apply(vehicle, landing, flight);
         depot.RemoveIfEmpty();
         return true;
+    }
+
+    /// <summary>
+    /// The aircraft sets down on the world map for the time this pour takes and the landing's own hours, and is held there (Framework 0.399.0:
+    /// a stop for the fuel aboard and a stop at a depot wrote it out twice). Returns the stop's length in ticks.
+    /// </summary>
+    static double SetDownForFuel(VehiclePawn vehicle, CompPhobosVehicleSystems comp, int units, PhobosVehicleRulesDef rules)
+    {
+        double stopTicks = PourTicks(units, vehicle.CompFueledTravel, rules) + System.Math.Max(0f, rules.refuelLandingHours) * GenDate.TicksPerHour;
+        comp.LandedRefuelUntil = Find.TickManager.TicksGame + System.Math.Max(1, (int)System.Math.Ceiling(stopTicks));
+        comp.LandedHoldApplied = true;
+        vehicle.CompVehicleLauncher.inFlight = false;
+        return stopTicks;
     }
 
     /// <summary>

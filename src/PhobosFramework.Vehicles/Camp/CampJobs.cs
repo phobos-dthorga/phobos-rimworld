@@ -1,3 +1,4 @@
+using Phobos.Framework.Persistence;
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
@@ -15,14 +16,9 @@ namespace Phobos.VehicleSystems;
 public static class CampOrders
 {
     static readonly HashSet<CompPhobosCamp> waiting = new();
-    static Game? game;
+    static readonly PerGame game = new(() => waiting.Clear());
 
-    static void Check()
-    {
-        if (game == Current.Game) return;
-        waiting.Clear();
-        game = Current.Game;
-    }
+    static void Check() => game.Check();
 
     public static void Note(CompPhobosCamp camp, bool isWaiting)
     {

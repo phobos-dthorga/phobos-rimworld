@@ -294,7 +294,7 @@ public static class Depots
         PhobosVehicleRulesDef rules = PhobosVehicleRulesDef.Current<PhobosVehicleRulesDef>();
         double stopTicks = 0;
         int total = 0;
-        foreach (VehiclePawn vehicle in caravan.VehiclesListForReading.OrderBy(v => v.CompFueledTravel?.FuelPercent ?? 1f))
+        foreach (VehiclePawn vehicle in CargoRefuel.EmptiestFirst(caravan.VehiclesListForReading))
         {
             int want = WantedFrom(depot!, vehicle);
             if (want <= 0) continue;
@@ -305,9 +305,9 @@ public static class Depots
             fuel.Refuel(got);
             vehicle.GetComp<CompPhobosVehicleSystems>()?.FuelDirt.FilledFromDepot(got, age);
             total += got;
-            stopTicks += CargoFuelRule.StopTicks(got, fuel.FuelCapacity, rules.refuelStopHoursPerTank, GenDate.TicksPerHour);
+            stopTicks += CargoRefuel.PourTicks(got, fuel, rules);
         }
-        if (caravan.vehiclePather is { Moving: true } pather && stopTicks > 0) pather.nextTileCostLeft += (float)stopTicks;
+        CargoRefuel.HoldConvoy(caravan, stopTicks);
         Messages.Message("PhobosDepot_Refuelled".Translate(caravan.LabelShort.Named("CONVOY"), total.Named("AMOUNT")).Resolve(), caravan,
             MessageTypeDefOf.TaskCompletion, historical: false);
         if (Seen.Wants("vehicles.depot", caravan.VehiclesListForReading.FirstOrDefault(), "refuel-convoy"))

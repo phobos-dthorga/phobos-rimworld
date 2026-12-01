@@ -1,3 +1,4 @@
+using Phobos.Framework.Persistence;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
@@ -568,15 +569,9 @@ public sealed partial class CompPhobosHitch : VehicleComp
 
     // ---- What the player sees ----
 
-    static void Say(string text, MessageTypeDef type, bool historical = true)
-    {
-        if (!VehicleNotices.Quiet) Messages.Message(text, type, historical);
-    }
+    static void Say(string text, MessageTypeDef type, bool historical = true) => VehicleNotices.Send(text, type, historical);
 
-    static void Say(string text, LookTargets where, MessageTypeDef type, bool historical = true)
-    {
-        if (!VehicleNotices.Quiet) Messages.Message(text, where, type, historical);
-    }
+    static void Say(string text, LookTargets where, MessageTypeDef type, bool historical = true) => VehicleNotices.Send(text, where, type, historical);
 
     internal Command_Action UnhitchGizmo() => new Command_Action
     {
@@ -712,15 +707,9 @@ public static class Hitches
 {
     static readonly Dictionary<VehiclePawn, CompPhobosHitch> towing = new();
     static readonly HashSet<CompPhobosHitch> waiting = new();
-    static Game? game;
+    static readonly PerGame game = new(() => { towing.Clear(); waiting.Clear(); });
 
-    static void Check()
-    {
-        if (game == Current.Game) return;
-        towing.Clear();
-        waiting.Clear();
-        game = Current.Game;
-    }
+    static void Check() => game.Check();
 
     public static void Note(CompPhobosHitch hitch, VehiclePawn trailer)
     {
