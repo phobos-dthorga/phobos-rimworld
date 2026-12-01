@@ -338,9 +338,9 @@ public sealed class CompPhobosSurveyTruck : CompPhobosRigWork
     /// <summary>Whether a survey truck is set up on this map, for whatever asks after a powered deep scanner.</summary>
     public static bool AnySetUp(Map map)
     {
-        foreach (Pawn pawn in map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
+        foreach (VehiclePawn vehicle in MapVehicles.Players(map))
         {
-            if (pawn is VehiclePawn vehicle && vehicle.GetComp<CompPhobosSurveyTruck>() is { Deployed: true }) return true;
+            if (vehicle.GetComp<CompPhobosSurveyTruck>() is { Deployed: true }) return true;
         }
         return false;
     }

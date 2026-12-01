@@ -46,9 +46,9 @@ public static class LoadingChute
     static VehiclePawn? VehicleAt(IntVec3 cell, Map map, Faction? side)
     {
         if (side == null || !cell.InBounds(map)) return null;
-        foreach (Pawn pawn in map.mapPawns.SpawnedPawnsInFaction(side))
+        foreach (VehiclePawn vehicle in MapVehicles.Of(map, side))
         {
-            if (pawn is VehiclePawn vehicle && vehicle.OccupiedRect().Contains(cell)) return vehicle;
+            if (vehicle.OccupiedRect().Contains(cell)) return vehicle;
         }
         return null;
     }

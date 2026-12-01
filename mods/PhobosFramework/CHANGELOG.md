@@ -40,6 +40,9 @@ Split attention
 - **The vehicles' alerts share one shape** (the owner's card of 1 Dec 2026, "pure tidy"): broken glass, spent liners, cold starts, crews
   in danger, bay trips and spent fire suppression are built on one alert base in the Framework core, which any of our mods may use. Each
   keeps its own rules, such as the bay trips' home maps and twelve-line cap. Nothing changes in play.
+- **One way to list a map's vehicles and a caravan's vehicles** (the owner's card, "pure tidy"): about 25 loops that each picked the vehicles
+  out of a faction's pawns, and the caravan loops that each added what it tows and its towed cargo, now ask shared helpers. Each keeps its own
+  side (the player's, or the vehicle's own) and its own filters. Nothing changes in play.
 
 ### Fixed
 

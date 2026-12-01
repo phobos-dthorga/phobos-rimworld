@@ -32,9 +32,9 @@ public static class JumpStarts
         if (!flat.Spawned || system.jumpStart == null) return null;
         VehiclePawn? best = null;
         float bestDistance = float.MaxValue;
-        foreach (Pawn pawn in flat.Map.mapPawns.SpawnedPawnsInFaction(flat.Faction))
+        foreach (VehiclePawn candidate in MapVehicles.Of(flat.Map, flat.Faction))
         {
-            if (pawn == flat || pawn is not VehiclePawn candidate) continue;
+            if (candidate == flat) continue;
             float distance = candidate.Position.DistanceTo(flat.Position);
             if (distance > system.jumpStart.reach || distance >= bestDistance) continue;
             if (candidate.GetComp<CompPhobosVehicleSystems>()?.CanDonate(system) != true) continue;

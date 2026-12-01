@@ -109,9 +109,9 @@ public static class Convoys
     {
         var all = new List<CompPhobosRoute>();
         if (!leader.Spawned) return all;
-        foreach (var pawn in leader.Map.mapPawns.SpawnedPawnsInFaction(leader.Faction))
+        foreach (VehiclePawn v in MapVehicles.Of(leader.Map, leader.Faction))
         {
-            if (pawn is VehiclePawn v && v.GetComp<CompPhobosRoute>() is { Mode: RouteMode.Follow } r && r.Leader == leader) all.Add(r);
+            if (v.GetComp<CompPhobosRoute>() is { Mode: RouteMode.Follow } r && r.Leader == leader) all.Add(r);
         }
         var ordered = new List<CompPhobosRoute>();
         Thing current = leader;

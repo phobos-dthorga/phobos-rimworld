@@ -21,9 +21,9 @@ public class Alert_PhobosGlassGone : Alert_PhobosNamed
         if (!VehicleSystemsMod.Settings.vehicleGlass) return;
         foreach (Map map in Find.Maps)
         {
-            foreach (Pawn pawn in map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
+            foreach (VehiclePawn vehicle in MapVehicles.Players(map))
             {
-                if (pawn is not VehiclePawn vehicle || !Glass.Gone(vehicle)) continue;
+                if (!Glass.Gone(vehicle)) continue;
                 Seen.Note("vehicles.glass-alert", vehicle);
                 Name(vehicle, "PhobosVehicleSystems_GlassGoneLine".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve());
             }

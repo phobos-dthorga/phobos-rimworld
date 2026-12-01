@@ -380,7 +380,7 @@ public sealed class CompPhobosDrillRig : CompPhobosRigWork
         {
             if (thing.Position.InHorDistOf(here, InsectQuietCells) && thing.TryGetComp<CompCreatesInfestations>().CantFireBecauseCreatedInfestationRecently) return true;
         }
-        return map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer).Any(p => p != Vehicle && p is VehiclePawn other && other.Position.InHorDistOf(here, InsectQuietCells)
+        return MapVehicles.Players(map).Any(other => other != Vehicle && other.Position.InHorDistOf(here, InsectQuietCells)
             && other.GetComp<CompPhobosDrillRig>() is { InsectsRecently: true });
     }
 

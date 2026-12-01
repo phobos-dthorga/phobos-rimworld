@@ -136,9 +136,9 @@ public class CompPhobosFireTank : VehicleComp, IVehicleCarriedLoad
         VehiclePawn v = Vehicle;
         if (v.Faction == null) return null;
         CellRect rect = v.OccupiedRect();
-        foreach (Pawn pawn in v.Map.mapPawns.SpawnedPawnsInFaction(v.Faction))
+        foreach (VehiclePawn other in MapVehicles.Of(v.Map, v.Faction))
         {
-            if (pawn == v || pawn is not VehiclePawn other || other.GetComp<CompPhobosTank>() is not { } tank) continue;
+            if (other == v || other.GetComp<CompPhobosTank>() is not { } tank) continue;
             if (rect.ClosestCellTo(other.Position).DistanceTo(other.Position) > tank.Props.hoseReach) continue;
             if (tank.FireWater(out _) >= 1f) return tank;
         }

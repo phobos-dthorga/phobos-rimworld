@@ -29,9 +29,8 @@ public static class TowedLarderFood
         Thing? best = null;
         VehiclePawn? from = null;
         float bestScore = 0f;
-        foreach (VehiclePawn towed in Hitches.InTow(caravan))
+        foreach ((VehiclePawn towed, ThingOwner cargo) in Hitches.TowedCargo(caravan))
         {
-            if (towed.inventory?.innerContainer is not { } cargo) continue;
             for (int index = 0; index < cargo.Count; index++)
             {
                 Thing thing = cargo[index];
@@ -81,9 +80,8 @@ public static class TankLarder
     /// <summary>Every vehicle of the caravan and every one it tows.</summary>
     public static IEnumerable<VehiclePawn> Vehicles(Caravan caravan)
     {
-        if (caravan is not VehicleCaravan vehicles || caravan.Faction != Faction.OfPlayer) yield break;
-        foreach (VehiclePawn vehicle in vehicles.VehiclesListForReading) yield return vehicle;
-        foreach (VehiclePawn towed in Hitches.InTow(caravan)) yield return towed;
+        if (caravan is not VehicleCaravan || caravan.Faction != Faction.OfPlayer) yield break;
+        foreach (VehiclePawn vehicle in Hitches.AllVehicles(caravan)) yield return vehicle;
     }
 
     /// <summary>The meals the caravan's tanks and packed stores could make, added to <paramref name="into"/>; false with none.</summary>
@@ -138,9 +136,8 @@ public static class TowedLarder
     {
         into.Clear();
         if (caravan is not VehicleCaravan || caravan.Faction != Faction.OfPlayer) return false;
-        foreach (VehiclePawn towed in Hitches.InTow(caravan))
+        foreach ((VehiclePawn _, ThingOwner cargo) in Hitches.TowedCargo(caravan))
         {
-            if (towed.inventory?.innerContainer is not { } cargo) continue;
             for (int index = 0; index < cargo.Count; index++)
             {
                 if (cargo[index].def.IsNutritionGivingIngestible) into.Add(cargo[index]);

@@ -114,9 +114,9 @@ public static class WaterDrops
         found = IntVec3.Invalid;
         tank = null;
         float best = float.MaxValue;
-        foreach (Pawn pawn in map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
+        foreach (VehiclePawn vehicle in MapVehicles.Players(map))
         {
-            if (pawn is not VehiclePawn vehicle || vehicle == helicopter || vehicle.GetComp<CompPhobosTank>() is not { } holder) continue;
+            if (vehicle == helicopter || vehicle.GetComp<CompPhobosTank>() is not { } holder) continue;
             if (holder.FireWater(out _) < Mathf.Max(1f, (float)litres) || vehicle.Position.Roofed(map) || vehicle.Position.DistanceTo(pad) > reach) continue;
             float circuit = vehicle.Position.DistanceTo(pad) + vehicle.Position.DistanceTo(fire);
             if (circuit >= best) continue;

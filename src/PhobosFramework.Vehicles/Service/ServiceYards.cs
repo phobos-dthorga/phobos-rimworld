@@ -176,15 +176,7 @@ public sealed class MapComponent_PhobosServiceYards : MapComponent
         }
     }
 
-    List<VehiclePawn> PlayersVehicles()
-    {
-        var found = new List<VehiclePawn>();
-        foreach (Pawn pawn in map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
-        {
-            if (pawn is VehiclePawn vehicle) found.Add(vehicle);
-        }
-        return found;
-    }
+    List<VehiclePawn> PlayersVehicles() => new(MapVehicles.Players(map));
 
     /// <summary>
     /// The yard's dyno line: its own vehicles that wait for dyno work, and any of the player's standing in reach of one of its dyno bays

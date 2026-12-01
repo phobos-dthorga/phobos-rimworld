@@ -30,9 +30,9 @@ public static class ShortCircuitReachesVehicles
         if (net == null || map == null || VehicleSystemsMod.Settings.showOnly) return;
         PhobosVehicleConditionDef? shorted = DefDatabase<PhobosVehicleConditionDef>.GetNamedSilentFail(Condition);
         if (shorted == null) return;
-        foreach (Pawn pawn in map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
+        foreach (VehiclePawn vehicle in MapVehicles.Players(map))
         {
-            if (pawn is not VehiclePawn vehicle || vehicle.GetComp<CompPhobosVehicleSystems>() is not { Usable: true } comp || !OnNet(vehicle, map, net)) continue;
+            if (vehicle.GetComp<CompPhobosVehicleSystems>() is not { Usable: true } comp || !OnNet(vehicle, map, net)) continue;
             comp.AddCondition(Role, shorted, Severity, System, CauseNote.Words("PhobosVehicleSystems_CauseShortCircuit", vehicle.Tile));
             Messages.Message("PhobosVehicleSystems_ShortCircuitReached".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve(), vehicle, MessageTypeDefOf.NegativeEvent);
             Seen.Note("vehicles.short-circuit-surge", vehicle);

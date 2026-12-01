@@ -182,9 +182,9 @@ public static class VehicleVisits
     {
         if (candidates.TryGet(map, out var known)) return known;
         var comps = new List<CompPhobosVehicleSystems>();
-        foreach (Pawn pawn in map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
+        foreach (VehiclePawn vehicle in MapVehicles.Players(map))
         {
-            if (pawn is VehiclePawn vehicle && vehicle.GetComp<CompPhobosVehicleSystems>() is { Usable: true } comp) comps.Add(comp);
+            if (vehicle.GetComp<CompPhobosVehicleSystems>() is { Usable: true } comp) comps.Add(comp);
         }
         candidates.Set(map, comps);
         return comps;

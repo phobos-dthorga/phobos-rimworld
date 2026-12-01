@@ -42,14 +42,7 @@ public sealed class WaterAboard : CaravanWater.ISource
         waters ??= DefDatabase<PhobosTankContentsDef>.AllDefsListForReading.Where(def => def.ports.Any(port => port is Port_DubsPlumbing)).ToList();
 
     /// <summary>Every vehicle of the caravan, and everything it tows (a towed vehicle rides in its hitch and is no member).</summary>
-    static IEnumerable<VehiclePawn> Carriers(Caravan caravan)
-    {
-        foreach (Pawn pawn in caravan.PawnsListForReading)
-        {
-            if (pawn is VehiclePawn vehicle) yield return vehicle;
-        }
-        foreach (VehiclePawn towed in Hitches.InTow(caravan)) yield return towed;
-    }
+    static IEnumerable<VehiclePawn> Carriers(Caravan caravan) => Hitches.AllVehicles(caravan);
 
     public float Litres(Caravan caravan)
     {

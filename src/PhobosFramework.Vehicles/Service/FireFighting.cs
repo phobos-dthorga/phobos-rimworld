@@ -669,9 +669,9 @@ public class Alert_PhobosSuppressionSpent : Phobos.Framework.Interface.Alert_Pho
     {
         foreach (Map map in Find.Maps)
         {
-            foreach (Pawn pawn in map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
+            foreach (VehiclePawn vehicle in MapVehicles.Players(map))
             {
-                if (pawn is not VehiclePawn vehicle || FireFighting.CompOf(vehicle) is not { } comp) continue;
+                if (FireFighting.CompOf(vehicle) is not { } comp) continue;
                 FireZones fitted = comp.Fitted;
                 FireZones down = fitted & ~comp.Ready;
                 bool empty = comp.ExtinguisherFittedAtAll && comp.Charges <= 0;

@@ -57,10 +57,7 @@ public static class Contracts
     {
         foreach (Map map in Find.Maps)
         {
-            foreach (Pawn pawn in map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
-            {
-                if (pawn is VehiclePawn vehicle) yield return vehicle;
-            }
+            foreach (VehiclePawn vehicle in MapVehicles.Players(map)) yield return vehicle;
         }
         foreach (Caravan caravan in Find.WorldObjects.Caravans)
         {
@@ -276,9 +273,9 @@ public static class Contracts
     public static IEnumerable<Thing> Carried(Caravan caravan)
     {
         foreach (Thing thing in CaravanInventoryUtility.AllInventoryItems(caravan)) yield return thing;
-        foreach (VehiclePawn towed in Hitches.InTow(caravan))
+        foreach ((VehiclePawn _, ThingOwner cargo) in Hitches.TowedCargo(caravan))
         {
-            foreach (Thing thing in towed.inventory.innerContainer) yield return thing;
+            foreach (Thing thing in cargo) yield return thing;
         }
     }
 

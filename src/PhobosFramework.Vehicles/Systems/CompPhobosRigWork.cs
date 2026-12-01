@@ -347,9 +347,9 @@ public abstract class WorkGiver_PhobosRigWork : WorkGiver_Scanner
 
     public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)
     {
-        foreach (Pawn other in pawn.Map.mapPawns.SpawnedPawnsInFaction(pawn.Faction))
+        foreach (VehiclePawn vehicle in MapVehicles.Of(pawn.Map, pawn.Faction))
         {
-            if (other is VehiclePawn vehicle && WorkOf(vehicle) is { Deployed: true }) yield return vehicle;
+            if (WorkOf(vehicle) is { Deployed: true }) yield return vehicle;
         }
     }
 

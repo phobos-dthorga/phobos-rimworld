@@ -41,9 +41,9 @@ public class Zone_PhobosVehiclePark : Zone
     public override string GetInspectString()
     {
         int parked = 0;
-        foreach (Pawn pawn in Map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
+        foreach (VehiclePawn vehicle in MapVehicles.Players(Map))
         {
-            if (pawn is VehiclePawn vehicle && Map.zoneManager.ZoneAt(vehicle.Position) == this) parked++;
+            if (Map.zoneManager.ZoneAt(vehicle.Position) == this) parked++;
         }
         return "PhobosVehiclePark_Inspect".Translate(parked.Named("COUNT")).Resolve();
     }

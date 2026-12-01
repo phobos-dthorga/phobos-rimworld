@@ -681,8 +681,8 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
     public static IEnumerable<VehiclePawn> WithinHose(VehiclePawn self, float reach)
     {
         if (!self.Spawned) yield break;
-        foreach (Pawn pawn in self.Map.mapPawns.SpawnedPawnsInFaction(self.Faction))
-            if (pawn != self && pawn is VehiclePawn other && other.Position.DistanceTo(self.Position) <= reach) yield return other;
+        foreach (VehiclePawn other in MapVehicles.Of(self.Map, self.Faction))
+            if (other != self && other.Position.DistanceTo(self.Position) <= reach) yield return other;
     }
 
     /// <summary>The player's other tanks within reach of the hose.</summary>

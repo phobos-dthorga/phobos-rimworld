@@ -28,9 +28,8 @@ public class Alert_PhobosCrewInDanger : Alert_PhobosNamed
         if (!PhobosRulesDef.Current<PhobosKnockOutRulesDef>().crewsBailOut) return;
         foreach (Map map in Find.Maps)
         {
-            foreach (Pawn pawn in map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
+            foreach (VehiclePawn vehicle in MapVehicles.Players(map))
             {
-                if (pawn is not VehiclePawn vehicle) continue;
                 CompPhobosVehicleSystems? comp = vehicle.GetComp<CompPhobosVehicleSystems>();
                 if (comp == null || !comp.Usable) continue;
                 CrewDanger danger = CrewBailOut.Danger(comp);

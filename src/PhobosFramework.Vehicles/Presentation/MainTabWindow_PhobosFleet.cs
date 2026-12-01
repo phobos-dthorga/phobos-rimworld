@@ -513,9 +513,9 @@ public class MainTabWindow_PhobosFleet : MainTabWindow
             if (Widgets.ButtonText(button, "PhobosFleet_ConvoyAdd".Translate()))
             {
                 var options = new List<FloatMenuOption>();
-                foreach (Pawn pawn in vehicle.Map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
+                foreach (VehiclePawn other in MapVehicles.Players(vehicle.Map))
                 {
-                    if (pawn is not VehiclePawn other || other == vehicle || other.GetComp<CompPhobosRoute>() is not { Mode: RouteMode.None } candidate
+                    if (other == vehicle || other.GetComp<CompPhobosRoute>() is not { Mode: RouteMode.None } candidate
                         || !RouteControl.KitWorks(other)) continue;
                     options.Add(new FloatMenuOption(other.LabelShortCap, () =>
                     {
@@ -531,9 +531,9 @@ public class MainTabWindow_PhobosFleet : MainTabWindow
         if (kit && route!.Mode == RouteMode.None && Widgets.ButtonText(button, "PhobosFleet_ConvoyFollow".Translate()))
         {
             var options = new List<FloatMenuOption>();
-            foreach (Pawn pawn in vehicle.Map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
+            foreach (VehiclePawn other in MapVehicles.Players(vehicle.Map))
             {
-                if (pawn is not VehiclePawn other || other == vehicle) continue;
+                if (other == vehicle) continue;
                 options.Add(new FloatMenuOption(other.LabelShortCap, () =>
                 {
                     if (route.Follow(other) is { } why) Messages.Message(why, vehicle, MessageTypeDefOf.RejectInput, false);

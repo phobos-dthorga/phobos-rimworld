@@ -21,9 +21,9 @@ public class Alert_PhobosLinerSpent : Alert_PhobosNamed
     {
         foreach (Map map in Find.Maps)
         {
-            foreach (Pawn pawn in map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
+            foreach (VehiclePawn vehicle in MapVehicles.Players(map))
             {
-                if (pawn is not VehiclePawn vehicle || vehicle.statHandler?.GetComponent(Spall.LinerKey) is not { } liner) continue;
+                if (vehicle.statHandler?.GetComponent(Spall.LinerKey) is not { } liner) continue;
                 if (Spall.StateOf(vehicle, liner) != LinerState.Spent) continue;
                 Seen.Note("vehicles.spall-liner-alert", vehicle);
                 Name(vehicle, "PhobosVehicleSystems_LinerSpentLine".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve());

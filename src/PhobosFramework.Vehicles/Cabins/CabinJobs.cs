@@ -155,9 +155,9 @@ public class FloatMenuOptionProvider_PhobosCarryCabin : FloatMenuOptionProvider
         // Into each of the player's vehicles with a cabin on this map: with the setting off, nobody is carried in (carrying out, above, still
         // works, so nobody is left inside; Framework 0.211.1).
         if (!VehicleCabins.Enabled) yield break;
-        foreach (Pawn other in clickedPawn.Map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
+        foreach (VehiclePawn vehicle in MapVehicles.Players(clickedPawn.Map))
         {
-            if (other is not VehiclePawn vehicle || !VehicleCabins.Offered(vehicle)) continue;
+            if (!VehicleCabins.Offered(vehicle)) continue;
             NamedArgument name = vehicle.LabelShort.Named("VEHICLE");
             if (VehicleCabins.EnterRefusal(vehicle, 2) is string why)
             {

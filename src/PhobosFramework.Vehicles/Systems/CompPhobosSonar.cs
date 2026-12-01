@@ -229,9 +229,9 @@ public static class SonarPings
         Map map = pinger.Map;
         VehiclePawn? nearest = null;
         float nearestDistance = float.MaxValue;
-        foreach (Pawn pawn in map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
+        foreach (VehiclePawn listener in MapVehicles.Players(map))
         {
-            if (pawn is not VehiclePawn listener || !CanHear(listener, map)) continue;
+            if (!CanHear(listener, map)) continue;
             float distance = listener.Position.DistanceTo(pinger.Position);
             if (distance >= heardWithin || distance >= nearestDistance) continue;
             nearest = listener;

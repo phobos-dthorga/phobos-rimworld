@@ -415,7 +415,7 @@ public class FloatMenuOptionProvider_PhobosLitter : FloatMenuOptionProvider
         Pawn carrier = context.FirstSelectedPawn;
         if (carrier == clickedPawn) yield break;
         Map map = clickedPawn.Map;
-        var litters = map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer).OfType<VehiclePawn>()
+        var litters = MapVehicles.Players(map)
             .Select(v => v.GetComp<CompPhobosLitter>()).Where(c => c is { KitFitted: true })
             .OrderBy(c => c!.Vehicle.Position.DistanceToSquared(clickedPawn.Position)).Take(MostVehicles).ToList();
         foreach (CompPhobosLitter? litter in litters)

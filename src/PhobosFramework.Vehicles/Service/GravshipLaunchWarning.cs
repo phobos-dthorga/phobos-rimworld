@@ -31,9 +31,9 @@ public static class GravshipOverhangWarning
     /// <summary>The player's vehicles that will ride along (centre on the floor) with a cell of their body off it.</summary>
     public static IEnumerable<VehiclePawn> Overhanging(Building_GravEngine engine)
     {
-        foreach (Pawn pawn in engine.Map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
+        foreach (VehiclePawn vehicle in MapVehicles.Players(engine.Map))
         {
-            if (pawn is not VehiclePawn vehicle || !engine.ValidSubstructureAt(vehicle.Position)) continue;
+            if (!engine.ValidSubstructureAt(vehicle.Position)) continue;
             foreach (IntVec3 cell in vehicle.OccupiedRect())
             {
                 if (engine.ValidSubstructureAt(cell)) continue;

@@ -27,9 +27,9 @@ static class ServiceTargets
 {
     public static IEnumerable<Thing> Vehicles(Pawn pawn)
     {
-        foreach (Pawn other in pawn.Map.mapPawns.SpawnedPawnsInFaction(pawn.Faction))
+        foreach (VehiclePawn vehicle in MapVehicles.Of(pawn.Map, pawn.Faction))
         {
-            if (other is VehiclePawn vehicle && vehicle.GetComp<CompPhobosVehicleSystems>()?.Usable == true) yield return vehicle;
+            if (vehicle.GetComp<CompPhobosVehicleSystems>()?.Usable == true) yield return vehicle;
         }
     }
 

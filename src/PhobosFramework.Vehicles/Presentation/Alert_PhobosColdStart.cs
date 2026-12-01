@@ -25,9 +25,9 @@ public class Alert_PhobosColdStart : Alert_PhobosNamed
         foreach (Map map in Find.Maps)
         {
             if (!Cold(map)) continue;
-            foreach (Pawn pawn in map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
+            foreach (VehiclePawn vehicle in MapVehicles.Players(map))
             {
-                if (pawn is not VehiclePawn vehicle || vehicle.Drafted) continue;
+                if (vehicle.Drafted) continue;
                 if (vehicle.GetComp<CompPhobosVehicleSystems>() is not { Usable: true } comp) continue;
                 AcceptanceReport starts = comp.CanDraft();
                 if (starts.Accepted || starts.Reason.NullOrEmpty()) continue;

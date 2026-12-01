@@ -140,13 +140,9 @@ public class PhobosCaravanCooking : WorldComponent
     /// </summary>
     static CaravanKitchen? Kitchen(Caravan caravan)
     {
-        foreach (Pawn pawn in caravan.PawnsListForReading)
+        foreach (VehiclePawn vehicle in Hitches.AllVehicles(caravan))
         {
-            if (pawn is VehiclePawn vehicle && vehicle.def.GetModExtension<PhobosCaravanCookingExtension>() is { } rules) return OnWheels(vehicle, rules);
-        }
-        foreach (VehiclePawn towed in Hitches.InTow(caravan))
-        {
-            if (towed.def.GetModExtension<PhobosCaravanCookingExtension>() is { } rules) return OnWheels(towed, rules);
+            if (vehicle.def.GetModExtension<PhobosCaravanCookingExtension>() is { } rules) return OnWheels(vehicle, rules);
         }
         // Framework 0.366.0 (the vehicle standard's batch 4): a galley fitted to a vehicle of the caravan, after a field kitchen and before a box.
         foreach (Pawn pawn in caravan.PawnsListForReading)

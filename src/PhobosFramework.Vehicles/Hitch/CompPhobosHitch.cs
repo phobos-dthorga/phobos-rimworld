@@ -756,6 +756,29 @@ public static class Hitches
         }
     }
 
+    /// <summary>
+    /// Every vehicle of the caravan, then every one it tows (a towed vehicle rides in its hitch and is no member): Framework 0.399.0, for the
+    /// loops that each wrote this out. No faction filter: a caller that wants only the player's says so.
+    /// </summary>
+    public static IEnumerable<VehiclePawn> AllVehicles(Caravan caravan)
+    {
+        foreach (Pawn pawn in caravan.PawnsListForReading)
+        {
+            if (pawn is VehiclePawn vehicle) yield return vehicle;
+        }
+        foreach (VehiclePawn towed in InTow(caravan)) yield return towed;
+    }
+
+    /// <summary>The cargo of each vehicle the caravan tows, with the vehicle (Framework 0.399.0): a towed trailer rides in its hitch, so the
+    /// caravan's own packs never hold what it carries.</summary>
+    public static IEnumerable<(VehiclePawn Towed, ThingOwner Cargo)> TowedCargo(Caravan caravan)
+    {
+        foreach (VehiclePawn towed in InTow(caravan))
+        {
+            if (towed.inventory?.innerContainer is { } cargo) yield return (towed, cargo);
+        }
+    }
+
     /// <summary>The hitch towing this trailer now, or null.</summary>
     public static CompPhobosHitch? Towing(VehiclePawn trailer)
     {
