@@ -56,6 +56,9 @@ Split attention
   timeline. Not yet tested in game.
 - **Tending on a stretcher follows the same doctor rule as everywhere else** (the owner's card, "core rule plus hands"): Doctor work switched
   on, awake, and working hands, which every doctor pick now asks; a colony mechanoid that doctors may tend there too. Not yet tested in game.
+- **A vehicle with a dry tank can run errands on its battery** (the owner's card of 1 Dec 2026, "battery errands"): a generator set with
+  charge in its hybrid battery could be driven by hand on an empty tank but was refused every errand; errands now ask the battery first, as
+  driving by hand does. Not yet tested in game.
 
 ### Save compatibility
 

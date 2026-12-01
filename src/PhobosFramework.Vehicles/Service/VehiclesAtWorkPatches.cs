@@ -75,7 +75,7 @@ public static class VehiclesAtWorkCanMovePatch
 
 /// <summary>
 /// Its message when a trip is called off ("{vehicle} {why}, so {driver} walks") would otherwise blame damage for our refusal. Where the
-/// vehicle has fuel and Vehicle Framework itself would let it move, the reason is ours, so ours is given: a refusal to move, or a fault
+/// vehicle has fuel (or a battery drive that can move it) and Vehicle Framework itself would let it move, the reason is ours, so ours is given: a refusal to move, or a fault
 /// that keeps it from work trips (VW8).
 /// </summary>
 [HarmonyPatch]
@@ -87,7 +87,7 @@ public static class VehiclesAtWorkWhyStuckPatch
 
     public static void Postfix(Pawn v, ref string __result)
     {
-        if (v is not VehiclePawn vehicle || !vehicle.CanMove || vehicle.CompFueledTravel is { EmptyTank: true }) return;
+        if (v is not VehiclePawn vehicle || !vehicle.CanMove || VehicleAutoDrive.OutOfFuel(vehicle)) return;
         string? refusal = MoveRefusals.For(vehicle);
         if (refusal != null)
         {

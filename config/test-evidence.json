@@ -531,6 +531,7 @@
       "split attention": [{"key": "radio.split-attention", "detail": "working the contest"}]}},
     "955": [{"key": "radio.on-the-go-ordered", "variant": "ExpeditionOnTheGo"}],
     "956": [{"key": "radio.on-the-go-ordered", "variant": "SstvOnTheGo"}],
+    "962": ["vehicles.errand-on-battery"],
     "947": {"parts": {"found": ["radio.propaganda-fixed"], "silenced": ["radio.propaganda-silenced"]}},
     "912": {"parts": {"announced": ["radio.expedition-announced"], "worked through the pile-up": ["radio.expedition-worked"]}},
     "897": {"parts": {"the chain is chosen": ["radio.beacon-chain"],

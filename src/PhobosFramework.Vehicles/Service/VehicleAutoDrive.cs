@@ -45,7 +45,7 @@ public static class VehicleAutoDrive
             if (Seen.Wants("vehicles.errand-refused", vehicle)) Seen.Note("vehicles.errand-refused", vehicle, refused);
             return refused;
         }
-        if (vehicle.CompFueledTravel is { EmptyTank: true }) return "PhobosAutoDrive_NoFuel".Translate(name).Resolve();
+        if (OutOfFuel(vehicle)) return "PhobosAutoDrive_NoFuel".Translate(name).Resolve();
         if (!vehicle.CanMove) return "PhobosAutoDrive_CannotMove".Translate(name).Resolve();
         if (!needsDriver && !vehicle.HasEnoughOperators) return null;
         if (!vehicle.Drafted)
@@ -54,8 +54,19 @@ public static class VehicleAutoDrive
             if (!draft.Accepted) return draft.Reason.NullOrEmpty() ? "PhobosAutoDrive_NoDriver".Translate(name).Resolve() : draft.Reason;
         }
         if (!vehicle.CanMoveFinal) return "PhobosAutoDrive_NoDriver".Translate(name).Resolve();
+        // Seen in play (Framework 0.399.0): an errand may set off on the battery with an empty tank.
+        if (vehicle.CompFueledTravel is { EmptyTank: true } && Seen.Wants("vehicles.errand-on-battery", vehicle)) Seen.Note("vehicles.errand-on-battery", vehicle);
         return null;
     }
+
+    /// <summary>
+    /// The tank is empty and nothing else can move the vehicle on the map: a battery drive with enough charge to creep (the generator set's
+    /// hybrid, <see cref="IVehicleBatteryDrive.CanCreep"/>) still can, as Vehicle Framework's own draft and move orders already allow
+    /// (BatteryDriveDraftPatch, BatteryDriveMovePatch). Before Framework 0.399.0 an errand refused on the tank alone. Map only: the battery
+    /// never moves a vehicle on the world map.
+    /// </summary>
+    public static bool OutOfFuel(VehiclePawn vehicle) =>
+        vehicle.CompFueledTravel is { EmptyTank: true } && CompPhobosVehicleSystems.Of(vehicle)?.BatteryDrive is not { CanCreep: true };
 
     /// <summary>
     /// Switches the engine on if it is off, as a driver would. Returns whether it is on now; <paramref name="started"/> says whether this call
