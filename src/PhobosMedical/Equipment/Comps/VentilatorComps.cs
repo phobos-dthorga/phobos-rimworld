@@ -52,7 +52,7 @@ public class CompPhobosVentilator : ThingComp
         VentilatorStatus.NeedsTube => "PhobosMedical_VentilatorNeedsTube".Translate(TreatmentPass.Names(pass.NeedingTube).Named("PATIENTS")),
         VentilatorStatus.NotNeeded => "PhobosMedical_VentilatorNotNeeded".Translate(TreatmentPass.Names(pass.NotNeeding).Named("PATIENTS")),
         _ => "PhobosMedical_VentilatorWaiting".Translate(),
-    }).Resolve();
+    }).Resolve() + LinkedBeds.HeldLine(pass.Held);
 }
 
 /// <summary>

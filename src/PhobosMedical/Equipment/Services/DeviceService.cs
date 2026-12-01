@@ -44,9 +44,10 @@ public static class DeviceService
     /// <summary>The map's patients who need some device now, rebuilt at most every few seconds.</summary>
     public static IReadOnlyList<Pawn> PatientsNeedingDevices(Map map) => patients.Get(map, CacheIntervalTicks);
 
-    /// <summary>Someone the doctors look after, lying down (in bed or downed), whose care setting lets doctors act.</summary>
+    /// <summary>The one patient rule: someone the doctors look after, lying down (in bed or downed), whose care setting lets doctors act
+    /// (with medicine, for a device used up).</summary>
     public static bool IsPatient(Pawn pawn, PhobosPatientDeviceExtension device) =>
-        Patients.IsLyingPatient(pawn) && Patients.CareAllows(pawn, MedicalCareCategory.NoMeds, requireMedicine: device.consumed);
+        Patients.Treatable(pawn, PatientPlace.Lying, MedicalCareCategory.NoMeds, requireMedicine: device.consumed);
 
     /// <summary>Whether this device would help this patient now, and if not, why not.</summary>
     public static DeviceRefusal Refusal(Pawn patient, PhobosPatientDeviceExtension device)

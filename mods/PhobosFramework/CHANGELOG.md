@@ -37,6 +37,10 @@ Split attention
 
 ### Changed
 
+- **One patient rule for every treatment** (the owner's card of 1 Dec 2026, "machines respect No care"): who the doctors look after,
+  where the patient lies (lying, in bed, on the ground or anywhere), whether their care setting lets doctors act and whether they are
+  raging, asked in one place by any of our mods. D'thorga Medical's treatments and bedside machines ask it from 0.41.0. Nothing changes
+  in play by itself.
 - **The vehicles' alerts share one shape** (the owner's card of 1 Dec 2026, "pure tidy"): broken glass, spent liners, cold starts, crews
   in danger, bay trips and spent fire suppression are built on one alert base in the Framework core, which any of our mods may use. Each
   keeps its own rules, such as the bay trips' home maps and twelve-line cap. Nothing changes in play.

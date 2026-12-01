@@ -12,6 +12,7 @@
   <PhobosMedical_StatusNoOxygen>Out of oxygen: waiting for canisters or a connected oxygen pipe.</PhobosMedical_StatusNoOxygen>
   <PhobosMedical_StatusWaiting>Waiting for a patient who needs oxygen.</PhobosMedical_StatusWaiting>
   <PhobosMedical_StatusTreating>Giving oxygen to {PATIENTS}.</PhobosMedical_StatusTreating>
+  <PhobosMedical_StatusNoCare>Not treating {PATIENTS}: their medical care is set to no care.</PhobosMedical_StatusNoCare>
   <PhobosMedical_StatusNotNeeded>Breathing well enough without it: {PATIENTS}. Oxygen starts if breathing weakens, or after smoke or fumes.</PhobosMedical_StatusNotNeeded>
 
   <PhobosMedical_VentilatorSwitchedOff>Switched off, so it breathes for nobody.</PhobosMedical_VentilatorSwitchedOff>

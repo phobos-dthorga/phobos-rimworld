@@ -30,12 +30,12 @@ public class CompPhobosBurnCare : ThingComp
         pass = BurnCareService.Care(this);
     }
 
-    public override string CompInspectStringExtra() => BurnCareService.StatusOf(this, pass) switch
+    public override string CompInspectStringExtra() => (BurnCareService.StatusOf(this, pass) switch
     {
         BurnCareStatus.SwitchedOff => "PhobosMedical_BurnBedSwitchedOff".Translate(),
         BurnCareStatus.NoPower => "PhobosMedical_BurnBedNoPower".Translate(),
         BurnCareStatus.Treating => "PhobosMedical_BurnBedTreating".Translate(TreatmentPass.Names(pass.Treated).Named("PATIENTS")),
         BurnCareStatus.NotNeeded => "PhobosMedical_BurnBedNotNeeded".Translate(TreatmentPass.Names(pass.NotNeeding).Named("PATIENTS")),
         _ => "PhobosMedical_BurnBedWaiting".Translate(),
-    };
+    }).Resolve() + LinkedBeds.HeldLine(pass.Held);
 }

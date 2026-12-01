@@ -20,7 +20,7 @@ public static class OxygenService
     {
         if (!CanSupply(machine)) return TreatmentPass.None;
         var rules = PhobosRulesDef.Current<PhobosMedicalRulesDef>();
-        List<Pawn> occupants = Occupants(machine).Distinct().ToList();
+        List<Pawn> occupants = LinkedBeds.MayTreat(Occupants(machine), out List<Pawn> held);
         List<Pawn> needing = occupants.Where(pawn => NeedsOxygen(pawn, rules)).ToList();
         List<Pawn> notNeeding = occupants.Where(pawn => !needing.Contains(pawn)).ToList();
         List<Pawn> patients = OxygenRule.WorstFirst(needing, Breathing, machine.Props.maxPatients);
@@ -29,7 +29,7 @@ public static class OxygenService
         CompRefuelable? fuel = machine.Fuel;
         if (fuel != null && patients.Count > 0)
             fuel.ConsumeFuel(OxygenRule.FuelForInterval(patients.Count, machine.Props.fuelPerPatientHour, intervalTicks));
-        return new TreatmentPass(patients, notNeeding);
+        return new TreatmentPass(patients, notNeeding, held);
     }
 
     public static OxygenStatus StatusOf(CompPhobosOxygenSupply machine, TreatmentPass pass) =>
@@ -71,7 +71,7 @@ public static class OxygenService
             List<Thing> things = cell.GetThingList(map);
             for (int i = 0; i < things.Count; i++)
             {
-                if (things[i] is Pawn pawn && Patients.IsLyingPatient(pawn)) yield return pawn;
+                if (things[i] is Pawn pawn && Patients.IsFleshPerson(pawn) && Patients.IsLyingDown(pawn)) yield return pawn;
             }
         }
     }

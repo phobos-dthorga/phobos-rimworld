@@ -17,10 +17,10 @@ public static class BurnCareService
     public static TreatmentPass Care(CompPhobosBurnCare care)
     {
         if (care.parent is not Building_Bed bed || !care.parent.Spawned || StatusOf(care, 0, 0) != BurnCareStatus.Waiting) return TreatmentPass.None;
-        List<Pawn> occupants = bed.CurOccupants.ToList();
+        List<Pawn> occupants = LinkedBeds.MayTreat(bed.CurOccupants, out List<Pawn> held);
         List<Pawn> patients = occupants.Where(HasOpenBurn).ToList();
         foreach (Pawn patient in patients) MedicalTreatment.GiveOrRefresh(patient, care.Props.treatment);
-        return new TreatmentPass(patients, occupants.Where(pawn => !patients.Contains(pawn)).ToList());
+        return new TreatmentPass(patients, occupants.Where(pawn => !patients.Contains(pawn)).ToList(), held);
     }
 
     public static BurnCareStatus StatusOf(CompPhobosBurnCare care, TreatmentPass pass) =>

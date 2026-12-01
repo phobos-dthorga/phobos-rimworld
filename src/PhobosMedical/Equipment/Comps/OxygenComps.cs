@@ -76,7 +76,7 @@ public class CompPhobosOxygenSupply : ThingComp
             OxygenStatus.Treating => "PhobosMedical_StatusTreating".Translate(TreatmentPass.Names(pass.Treated).Named("PATIENTS")),
             OxygenStatus.NotNeeded => "PhobosMedical_StatusNotNeeded".Translate(TreatmentPass.Names(pass.NotNeeding).Named("PATIENTS")),
             _ => "PhobosMedical_StatusWaiting".Translate(),
-        }).Resolve();
+        }).Resolve() + LinkedBeds.HeldLine(pass.Held);
         // A chamber also says why an operation its patient waits for isn't being done.
         if (parent is Building_Bed bed && ChamberService.IsChamber(bed) && ChamberService.OccupantWaitingForSurgery(bed) is Pawn waiting)
             status += "\n" + "PhobosMedical_ChamberNoSurgery".Translate(waiting.LabelShort.Named("PATIENT")).Resolve();

@@ -4,19 +4,22 @@ using Verse;
 
 namespace Phobos.Framework.Health;
 
-/// <summary>One pass of a treating building: who it treated, and who it found in its beds but left alone because they don't need it.
-/// The second list is what lets the inspect text say why a patient gets nothing. Derived, so never saved.</summary>
+/// <summary>One pass of a treating building: who it treated, who it found in its beds but left alone because they don't need it, and
+/// who the patient rule held back (<see cref="Patients.MayTreat"/>: set to no care). The other lists are what let the inspect text say why
+/// a patient gets nothing. Derived, so never saved.</summary>
 public sealed class TreatmentPass
 {
     public static readonly TreatmentPass None = new(new List<Pawn>(), new List<Pawn>());
 
     public readonly List<Pawn> Treated;
     public readonly List<Pawn> NotNeeding;
+    public readonly List<Pawn> Held;
 
-    public TreatmentPass(List<Pawn> treated, List<Pawn> notNeeding)
+    public TreatmentPass(List<Pawn> treated, List<Pawn> notNeeding, List<Pawn>? held = null)
     {
         Treated = treated;
         NotNeeding = notNeeding;
+        Held = held ?? new List<Pawn>();
     }
 
     public static string Names(List<Pawn> pawns) => string.Join(", ", pawns.Select(p => p.LabelShort));

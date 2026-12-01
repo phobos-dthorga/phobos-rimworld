@@ -27,14 +27,12 @@ public static class ChamberService
     public static IReadOnlyList<Pawn> PatientsForChamber(Map map) => waiting.Get(map, CacheIntervalTicks);
 
     /// <summary>
-    /// A patient a doctor should carry to a chamber: one of the colony's people (prisoners and guests included, as the chamber must then
-    /// be a bed for them), downed and not yet in a bed, who needs oxygen, with a
-    /// care setting that lets doctors act. Patients already in a bed stay where they are (the game's own rescue has placed them).
+    /// A patient a doctor should carry to a chamber: by the one patient rule, one of the colony's people (prisoners and guests included, as
+    /// the chamber must then be a bed for them), downed and not yet in a bed, with a care setting that lets doctors act; and who needs
+    /// oxygen. Patients already in a bed stay where they are (the game's own rescue has placed them).
     /// </summary>
     public static bool WantsChamber(Pawn patient) =>
-        Patients.IsFleshPerson(patient) && patient.Downed && !patient.InBed()
-        && Patients.CareAllows(patient, MedicalCareCategory.NoMeds, requireMedicine: false)
-        && OxygenService.NeedsOxygen(patient, PhobosRulesDef.Current<PhobosMedicalRulesDef>());
+        Patients.Treatable(patient, PatientPlace.OnTheGround) && OxygenService.NeedsOxygen(patient, PhobosRulesDef.Current<PhobosMedicalRulesDef>());
 
     /// <summary>The nearest chamber that is ready to treat (switched on, powered, fuelled), free for this patient, and reachable.</summary>
     public static Building_Bed? FreeChamberFor(Pawn patient, Pawn doctor)

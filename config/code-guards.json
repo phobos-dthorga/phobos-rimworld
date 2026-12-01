@@ -186,6 +186,33 @@
           "why": "the shared place itself"
         }
       ]
+    },
+    {
+      "id": "patient-rule",
+      "rule": "Whether doctors may treat a patient (who, where they lie, the care setting, not raging) is one rule; a treatment never builds it from Patients' pieces.",
+      "use": "Patients.Treatable / MayTreat / WhyNotTreat (src/PhobosFramework/Health/Patients.cs)",
+      "pattern": "Patients\\.CareAllows\\(|CareLevel\\([^)]*\\)\\s*!=\\s*MedicalCareCategory\\.NoCare|\\.Downed\\s*&&\\s*!\\s*\\w+\\.InBed\\(\\)",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosFramework/Health/Patients.cs",
+          "why": "the shared place itself"
+        },
+        {
+          "path": "src/PhobosMedical/Triage/Services/TriagePlanner.cs",
+          "why": "operations, not treatments: Triage reads the care setting to choose, explain and hold bills, as the game's own bills do"
+        },
+        {
+          "path": "src/PhobosMedical/Triage/Services/TriagePlanner.Parts.cs",
+          "why": "operations, not treatments: replacement parts follow the bill's own medicine rule"
+        },
+        {
+          "path": "src/PhobosFramework.Vehicles/Litter/LitterService.cs",
+          "why": "a stretcher's carry, not a treatment: any of the colony's people downed on the ground (not only flesh), strangers in need and enemies to capture"
+        }
+      ]
     }
   ]
 }

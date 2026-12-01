@@ -71,6 +71,6 @@ public class CompPhobosBedsideTreatment : ThingComp
             OxygenStatus.Treating => (prefix + "Treating").Translate(TreatmentPass.Names(pass.Treated).Named("PATIENTS")),
             OxygenStatus.NotNeeded => (prefix + "NotNeeded").Translate(TreatmentPass.Names(pass.NotNeeding).Named("PATIENTS")),
             _ => (prefix + "Waiting").Translate(),
-        }).Resolve();
+        }).Resolve() + LinkedBeds.HeldLine(pass.Held);
     }
 }

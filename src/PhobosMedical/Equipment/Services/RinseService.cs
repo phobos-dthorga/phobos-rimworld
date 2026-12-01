@@ -47,7 +47,7 @@ public static class RinseService
     public static IReadOnlyList<Pawn> PatientsNeedingRinse(Map map) => patients.Get(map, CacheIntervalTicks);
 
     public static bool IsPatientNeedingRinse(Pawn pawn) =>
-        Patients.IsLyingPatient(pawn) && Patients.CareAllows(pawn, MedicalCareCategory.NoMeds, requireMedicine: false) && NeedsRinse(pawn);
+        Patients.Treatable(pawn, PatientPlace.Lying) && NeedsRinse(pawn);
 
     /// <summary>The nearest usable station this pawn can walk to: for themselves (within a run) or to fetch water for a patient.</summary>
     public static Thing? ClosestStation(Pawn walker, bool forSelf)

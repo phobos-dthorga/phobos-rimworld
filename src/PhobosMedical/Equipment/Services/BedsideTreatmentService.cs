@@ -15,14 +15,14 @@ public static class BedsideTreatmentService
     public static TreatmentPass Supply(CompPhobosBedsideTreatment machine, int intervalTicks)
     {
         if (!machine.parent.Spawned || machine.Facility == null || StatusOf(machine, 0, 0) != OxygenStatus.Waiting) return TreatmentPass.None;
-        List<Pawn> occupants = LinkedBeds.Patients(machine.Facility).Distinct().ToList();
+        List<Pawn> occupants = LinkedBeds.MayTreat(LinkedBeds.Patients(machine.Facility), out List<Pawn> held);
         List<Pawn> needing = occupants.Where(pawn => !pawn.Dead && Needs(pawn, machine.Props.tag)).Take(machine.Props.maxPatients).ToList();
         List<Pawn> notNeeding = occupants.Where(pawn => !needing.Contains(pawn)).ToList();
         foreach (Pawn patient in needing) MedicalTreatment.GiveOrRefresh(patient, machine.Props.treatment);
         CompRefuelable? fuel = machine.Fuel;
         if (fuel != null && needing.Count > 0)
             fuel.ConsumeFuel(OxygenRule.FuelForInterval(needing.Count, machine.Props.fuelPerPatientHour, intervalTicks));
-        return new TreatmentPass(needing, notNeeding);
+        return new TreatmentPass(needing, notNeeding, held);
     }
 
     public static bool Needs(Pawn pawn, string tag)

@@ -12,6 +12,29 @@ public enum PatientGroup
     Guest,
 }
 
+/// <summary>Where a treatment finds its patient (Framework 0.399.0, the one patient rule: <see cref="Patients.Treatable"/>).</summary>
+public enum PatientPlace
+{
+    /// <summary>Downed or in a bed: where most treatments are given.</summary>
+    Lying,
+    /// <summary>In a bed: a bed's own machines.</summary>
+    InBed,
+    /// <summary>Downed and not in a bed: carried somewhere first, such as a pressure chamber.</summary>
+    OnTheGround,
+    /// <summary>Anywhere, up and about included: a medicine someone can be handed on their feet, such as radiation pills.</summary>
+    Anywhere,
+}
+
+/// <summary>Why the one patient rule refuses someone, in the order it asks: who they are, where they are, the care setting, then a rage.</summary>
+public enum PatientRefusal
+{
+    None,
+    NotPatient,
+    NotThere,
+    Care,
+    Raging,
+}
+
 /// <summary>
 /// Which pawns the player's doctors look after, and under what care. One answer for every Phobos mod, so a patient Emergency
 /// Dosing treats is a patient Triage triages. Nothing here changes game state.
@@ -70,6 +93,40 @@ public static class Patients
 
     /// <summary>The player's medical care setting for the pawn; no care for a pawn with no settings.</summary>
     public static MedicalCareCategory CareLevel(Pawn pawn) => pawn.playerSettings?.medCare ?? MedicalCareCategory.NoCare;
+
+    /// <summary>Whether the patient is where a treatment finds them.</summary>
+    public static bool At(Pawn pawn, PatientPlace place) => place switch
+    {
+        PatientPlace.Lying => IsLyingDown(pawn),
+        PatientPlace.InBed => pawn.InBed(),
+        PatientPlace.OnTheGround => OnTheGround(pawn),
+        _ => true,
+    };
+
+    /// <summary>
+    /// The one patient rule for a treatment (Framework 0.399.0; the owner's card of 1 Dec 2026, "machines respect No care"): one of the
+    /// colony's flesh people, where the treatment finds them, with a care setting that lets doctors act at the treatment's level, and not
+    /// raging. Every treatment of ours asks it, or <see cref="MayTreat"/> where it chooses who its patients are itself (animals, a bed's
+    /// occupants); what each treatment needs on top (a condition, a free bed) stays at the treatment.
+    /// </summary>
+    public static bool Treatable(Pawn pawn, PatientPlace place, MedicalCareCategory minimum = MedicalCareCategory.NoMeds, bool requireMedicine = false) =>
+        WhyNotTreatable(pawn, place, minimum, requireMedicine) == PatientRefusal.None;
+
+    /// <summary>Why <see cref="Treatable"/> refuses, for a right-click's reason; None when it does not.</summary>
+    public static PatientRefusal WhyNotTreatable(Pawn pawn, PatientPlace place, MedicalCareCategory minimum = MedicalCareCategory.NoMeds, bool requireMedicine = false) =>
+        !IsFleshPerson(pawn) ? PatientRefusal.NotPatient : WhyNotTreat(pawn, place, minimum, requireMedicine);
+
+    /// <summary>The patient rule without its "who": for a treatment that picks its own patients (the colony's animals, a bed's occupants).</summary>
+    public static bool MayTreat(Pawn pawn, PatientPlace place, MedicalCareCategory minimum = MedicalCareCategory.NoMeds, bool requireMedicine = false) =>
+        WhyNotTreat(pawn, place, minimum, requireMedicine) == PatientRefusal.None;
+
+    /// <summary>Why <see cref="MayTreat"/> refuses; None when it does not.</summary>
+    public static PatientRefusal WhyNotTreat(Pawn pawn, PatientPlace place, MedicalCareCategory minimum = MedicalCareCategory.NoMeds, bool requireMedicine = false)
+    {
+        if (!At(pawn, place)) return PatientRefusal.NotThere;
+        if (!CareAllows(pawn, minimum, requireMedicine)) return PatientRefusal.Care;
+        return pawn.InAggroMentalState ? PatientRefusal.Raging : PatientRefusal.None;
+    }
 
     /// <summary>
     /// Whether the player's care setting lets doctors act: never under no care, never under no medicine when the act needs

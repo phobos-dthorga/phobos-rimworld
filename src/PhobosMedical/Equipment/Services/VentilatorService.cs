@@ -10,20 +10,23 @@ using Verse;
 
 namespace Phobos.Medical.Services;
 
-/// <summary>One ventilator pass: who it breathed for, who needs a tube first, and who breathes well enough. Derived, never saved.</summary>
+/// <summary>One ventilator pass: who it breathed for, who needs a tube first, who breathes well enough, and who the patient rule held
+/// back. Derived, never saved.</summary>
 public sealed class VentilatorPass
 {
-    public static readonly VentilatorPass None = new(new List<Pawn>(), new List<Pawn>(), new List<Pawn>());
+    public static readonly VentilatorPass None = new(new List<Pawn>(), new List<Pawn>(), new List<Pawn>(), new List<Pawn>());
 
     public readonly List<Pawn> Treated;
     public readonly List<Pawn> NeedingTube;
     public readonly List<Pawn> NotNeeding;
+    public readonly List<Pawn> Held;
 
-    public VentilatorPass(List<Pawn> treated, List<Pawn> needingTube, List<Pawn> notNeeding)
+    public VentilatorPass(List<Pawn> treated, List<Pawn> needingTube, List<Pawn> notNeeding, List<Pawn> held)
     {
         Treated = treated;
         NeedingTube = needingTube;
         NotNeeding = notNeeding;
+        Held = held;
     }
 }
 
@@ -37,7 +40,8 @@ public static class VentilatorService
         var treated = new List<Pawn>();
         var needingTube = new List<Pawn>();
         var notNeeding = new List<Pawn>();
-        foreach (Pawn patient in LinkedBeds.Patients(machine.Facility).Distinct())
+        List<Pawn> occupants = LinkedBeds.MayTreat(LinkedBeds.Patients(machine.Facility), out List<Pawn> held);
+        foreach (Pawn patient in occupants)
         {
             if (!patient.RaceProps.IsFlesh || patient.Dead || !VentilatorRule.Needs(Hediff_PhobosOnOxygen.BreathingWithoutTreatments(patient), rules.ventilatorBreathingFloor))
                 notNeeding.Add(patient);
@@ -47,7 +51,7 @@ public static class VentilatorService
                 treated.Add(patient);
         }
         foreach (Pawn patient in treated) MedicalTreatment.GiveOrRefresh(patient, machine.Props.treatment ?? MedicalDefOf.PhobosMedical_Ventilated);
-        return new VentilatorPass(treated, needingTube, notNeeding);
+        return new VentilatorPass(treated, needingTube, notNeeding, held);
     }
 
     public static VentilatorStatus StatusOf(CompPhobosVentilator machine, VentilatorPass pass)

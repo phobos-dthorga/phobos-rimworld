@@ -25,6 +25,17 @@ entry says the owner tested it.
 
 Round two of the code tidy (the owner's cards of 1 December 2026)
 
+### Changed
+
+- **Bedside machines leave alone a patient set to no care** (the owner's card, "machines respect No care"): the oxygen supply, the
+  ventilator, the burn unit bed and the nebuliser, and any machine built on them, no longer treat someone whose medical care is set to
+  no care, as the doctors already did. Their inspect text names who they leave alone, and why. Not yet tested in game.
+- **Radiation medicine is never handed to someone raging**: a pill may still go to someone up and about, as before. Not yet tested in
+  game.
+- **Every treatment asks one patient rule** (D'thorga Framework 0.399.0): who the patient is, where they lie, their care setting and
+  not raging, so doses, devices, the rinse, the pressure chamber, radiation medicine and the bed machines answer alike. Otherwise
+  nothing changes in play.
+
 ### Fixed
 
 - **The game's own surgeons respect every reason an operation must wait**, as Triage does: the check moved to D'thorga Framework

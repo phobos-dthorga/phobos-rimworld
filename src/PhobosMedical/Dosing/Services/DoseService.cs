@@ -82,8 +82,7 @@ public static class DoseService
     /// <summary>Resting (downed or in bed) and in enough pain or losing to a disease, under the player's care at the setting's level or better.</summary>
     public static bool IsPatient(Pawn pawn, DosingSettings settings, PhobosDosingRulesDef rules)
     {
-        if (!AnimalCare.IsPersonOrCoveredAnimal(pawn) || !Patients.CareAllows(pawn, settings.minimumCare, true) || pawn.InAggroMentalState) return false;
-        return NeedsDose(pawn, settings, rules);
+        return IsEligible(pawn, settings) && NeedsDose(pawn, settings, rules);
     }
 
     /// <summary>Any reason a doctor would come with a dose: a care need that is switched on, given through the dosing job, and wanted now.</summary>
@@ -101,9 +100,10 @@ public static class DoseService
     /// <summary>Whether a need applies to this patient at all: every need to a person, only the needs marked for animals to an animal.</summary>
     static bool Covers(PhobosCareNeedDef need, Pawn pawn) => need.forAnimals || !pawn.RaceProps.Animal;
 
-    /// <summary>One of the player's people, under care at the setting's level or better, and not raging: who the dosing part looks after at all.</summary>
+    /// <summary>One of the player's people or a covered animal, by the one patient rule anywhere (each need asks where): under care at the
+    /// setting's level or better, and not raging. Who the dosing part looks after at all.</summary>
     public static bool IsEligible(Pawn pawn, DosingSettings settings) =>
-        AnimalCare.IsPersonOrCoveredAnimal(pawn) && Patients.CareAllows(pawn, settings.minimumCare, true) && !pawn.InAggroMentalState;
+        AnimalCare.IsPersonOrCoveredAnimal(pawn) && Patients.MayTreat(pawn, PatientPlace.Anywhere, settings.minimumCare, true);
 
     /// <summary>
     /// A patient in bed with a disease that can kill and that is winning the race against their immunity, read from the game's own rates: every
@@ -143,8 +143,9 @@ public static class DoseService
     public static void ExplainNotPatient(Pawn pawn, DosingSettings settings, PhobosDosingRulesDef rules)
     {
         if (!AnimalCare.IsPersonOrCoveredAnimal(pawn) || !NeedsDose(pawn, settings, rules)) return;
-        if (!Patients.CareAllows(pawn, settings.minimumCare, true)) JobFailReason.Is("PhobosDosing_RefusalCare".Translate());
-        else if (pawn.InAggroMentalState) JobFailReason.Is("PhobosDosing_RefusalMentalState".Translate());
+        PatientRefusal refusal = Patients.WhyNotTreat(pawn, PatientPlace.Anywhere, settings.minimumCare, true);
+        if (refusal == PatientRefusal.Care) JobFailReason.Is("PhobosDosing_RefusalCare".Translate());
+        else if (refusal == PatientRefusal.Raging) JobFailReason.Is("PhobosDosing_RefusalMentalState".Translate());
     }
 
     public static DoseNeed NeedOf(Pawn pawn, PhobosDosingRulesDef rules) =>

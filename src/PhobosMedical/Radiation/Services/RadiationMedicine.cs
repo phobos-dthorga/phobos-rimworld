@@ -93,13 +93,18 @@ public static class RadiationMedicine
         }
     }
 
-    /// <summary>A doctor's job to give this patient what they need, or null; with <paramref name="explain"/>, says why not.</summary>
+    /// <summary>
+    /// A doctor's job to give this patient what they need, or null; with <paramref name="explain"/>, says why not. The one patient rule,
+    /// anywhere: a pill can be handed to someone up and about, but never to someone raging (the owner's card of 1 Dec 2026).
+    /// </summary>
     public static Job? MakeJob(Pawn doctor, Pawn patient, bool explain)
     {
         if (patient == doctor || Needed(patient) is not { } medicine) return null;
-        if (!Phobos.Framework.Health.Patients.CareAllows(patient, MedicalCareCategory.HerbalOrWorse, requireMedicine: true))
+        PatientRefusal refusal = Phobos.Framework.Health.Patients.WhyNotTreatable(patient, PatientPlace.Anywhere, MedicalCareCategory.HerbalOrWorse, requireMedicine: true);
+        if (refusal != PatientRefusal.None)
         {
-            if (explain) JobFailReason.Is("PhobosRadiation_RefusalCare".Translate());
+            if (explain && refusal == PatientRefusal.Care) JobFailReason.Is("PhobosRadiation_RefusalCare".Translate());
+            else if (explain && refusal == PatientRefusal.Raging) JobFailReason.Is("PhobosRadiation_RefusalRaging".Translate());
             return null;
         }
         if (!FieldCare.CanReserve(doctor, patient, explain)) return null;
