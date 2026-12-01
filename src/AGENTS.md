@@ -59,10 +59,9 @@ for word; the root's rules apply here too.
   the content mod. One provider per Def or service, no circular dependencies. Other authors must be able
   to use a framework without our content mods. Name meaningful constants; derive displayed figures from
   the authoritative rule; extract duplication when you meet it, not later.
-- **A rule gathered into one shared place gets a code guard in the same change** (owner's cards, 1 Dec 2026: "lock it in", and a new
-  copy fails the gate): an entry in `config/code-guards.json` naming the rule, the shared place, a narrow pattern and every file allowed
-  its own copy with why (phobos-modkit's `code guards`, `docs/code-guards.md`). Before gathering a repeated rule, ask `code repeats`
-  where its copies are and which have drifted; `docs/development/code-tidy-2026-12-01.md` is the first record of it.
+- **Code kept in one place is held by a code guard**: the shared rule, `external/phobos-modkit/rules/one-place.md` (moved there on the
+  owner's card of 1 Dec 2026, "Yes, every repository"). This repository's guards are `config/code-guards.json`; its first record is
+  `docs/development/code-tidy-2026-12-01.md`.
 - **Generic functions go to the Framework core** (owner, 8 November 2026). Any function that can reasonably be made
   generic, or that more than one Phobos mod or part uses, goes into D'thorga Framework's core (`src/PhobosFramework`,
   `mods/PhobosFramework`'s root folders) in the same change as its first consumer, even while only one consumer exists:
