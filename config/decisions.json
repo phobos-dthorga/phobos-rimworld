@@ -47,6 +47,32 @@
       ],
       "lean": "when-missing",
       "why": "The group switches already set people in advance; one more button on every colonist buys little."
+    },
+    {
+      "id": "style-model-house-v2-default",
+      "asked": "2026-12-01",
+      "from": "night 21 (.local/art/night-21-review/house-v1-vs-v2.png; request assets/phobos-radio/requests/house-v2-comparison.json)",
+      "question": "Local icons: should the new style model house-v2 (197 of our pictures) replace house-v1 (151) for future local runs?",
+      "context": "Compared on the four icons nights 19-20 failed at (tuned whip, wire aerial, both Yagi follow buttons), each with and without reference pictures, seeds 11 and 12. house-v2 draws bigger, bolder objects that fill the frame; house-v1 alone drew some tiny. Neither model fixed the subjects themselves: the whip is still a thermometer, the wire aerial still no wire. Only house-v2 with references drew the Yagi buttons' turning arrow and wave arcs at all. Nothing was flagged as a near-copy.",
+      "options": [
+        {
+          "id": "use-v2",
+          "label": "Use house-v2 from now on",
+          "detail": "Keep house-v1 on disk for comparison; hard technical objects still go to the paid route."
+        },
+        {
+          "id": "keep-v1",
+          "label": "Keep house-v1",
+          "detail": "house-v2 stays on disk, unused."
+        },
+        {
+          "id": "both",
+          "label": "Draw both on the next night",
+          "detail": "Each icon request gets a house-v2 route beside house-v1 for a few more nights before choosing."
+        }
+      ],
+      "lean": "use-v2",
+      "why": "It is no worse anywhere on the sheet and better framed in most; the failures are the base model not knowing a loading coil or a Yagi, which no style training fixes."
     }
   ]
 }
