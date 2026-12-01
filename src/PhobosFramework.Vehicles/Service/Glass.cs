@@ -131,7 +131,7 @@ public static class Glass
         double shareBefore = Share(glass);
         glass.SetHealth(Mathf.Max(0f, glass.Health - amount));    // raises Vehicle Framework's HealthChanged itself
         GlassState after = StateOf(glass);
-        CompPhobosVehicleSystems? comp = CompPhobosVehicleSystems.Of(vehicle) ?? vehicle.GetComp<CompPhobosVehicleSystems>();
+        CompPhobosVehicleSystems? comp = CompPhobosVehicleSystems.Anywhere(vehicle);
         comp?.Repairs.Invalidate();
         Splinter(vehicle, glass, shareBefore - Share(glass), after == GlassState.Gone && before != GlassState.Gone);
         if (after == before) return;

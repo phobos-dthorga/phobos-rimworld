@@ -175,7 +175,7 @@ public class PhobosCaravanCooking : WorldComponent
     static PhobosCaravanCookingExtension? GalleyOf(VehiclePawn vehicle)
     {
         galleys ??= DefDatabase<PhobosVehicleFittingDef>.AllDefsListForReading.Where(d => d.HasModExtension<PhobosCaravanCookingExtension>()).ToList();
-        if (galleys.Count == 0 || CompPhobosVehicleSystems.Of(vehicle) is not { } comp || !comp.Fittings.Grants(GalleyGrant)) return null;
+        if (galleys.Count == 0 || CompPhobosVehicleSystems.Anywhere(vehicle) is not { } comp || !comp.Fittings.Grants(GalleyGrant)) return null;
         foreach (PhobosVehicleFittingDef def in galleys)
         {
             if (comp.Fittings.Has(def)) return def.GetModExtension<PhobosCaravanCookingExtension>();

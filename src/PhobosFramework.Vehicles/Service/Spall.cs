@@ -413,7 +413,7 @@ public static class Spall
         VehicleComponent? liner = vehicle?.statHandler?.GetComponent(LinerKey);
         if (liner == null) return;
         liner.SetHealth(whole ? liner.MaxHealth : 0f);    // raises Vehicle Framework's HealthChanged itself
-        CompPhobosVehicleSystems? comp = CompPhobosVehicleSystems.Of(vehicle!) ?? vehicle!.GetComp<CompPhobosVehicleSystems>();
+        CompPhobosVehicleSystems? comp = CompPhobosVehicleSystems.Anywhere(vehicle);
         // Remembered, or the next look reads the fitting or removal as damage ("came under fire").
         comp?.RememberAllPartHealths();
         comp?.Repairs.Invalidate();

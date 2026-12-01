@@ -40,7 +40,7 @@ public static class AirCombat
 
     /// <summary>The vehicle's systems, spawned or not (an aircraft in flight on the world map is not spawned).</summary>
     public static CompPhobosVehicleSystems? Systems(VehiclePawn? vehicle) =>
-        vehicle == null ? null : CompPhobosVehicleSystems.Of(vehicle) ?? vehicle.GetComp<CompPhobosVehicleSystems>();
+        CompPhobosVehicleSystems.Anywhere(vehicle);
 
     /// <summary>
     /// Whether the vehicle's radar sees a target this many cells away (Framework 0.386.0; docs/development/radar-and-air-defence.md, RD5; the

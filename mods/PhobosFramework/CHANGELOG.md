@@ -59,6 +59,9 @@ Split attention
 - **A vehicle with a dry tank can run errands on its battery** (the owner's card of 1 Dec 2026, "battery errands"): a generator set with
   charge in its hybrid battery could be driven by hand on an empty tank but was refused every errand; errands now ask the battery first, as
   driving by hand does. Not yet tested in game.
+- **A galley cooks in a caravan, and the landing check judges world-map arrivals**: a quick lookup of a vehicle's systems found only vehicles
+  on a map, so a galley never counted on the road and an aircraft's landing in thin air was never judged. Off-map callers (cooking, deck
+  tents, countermeasure magazines, the landing check, armour and glass) now use one lookup that finds the vehicle anywhere. Not yet tested in game.
 
 ### Save compatibility
 

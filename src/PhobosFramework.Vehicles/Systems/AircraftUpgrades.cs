@@ -42,7 +42,7 @@ public class PhobosSystemsUpgrade : Upgrade
 
     void Rebuild(VehiclePawn vehicle, string how)
     {
-        (CompPhobosVehicleSystems.Of(vehicle) ?? vehicle.GetComp<CompPhobosVehicleSystems>())?.Notify_FittingsChanged();
+        CompPhobosVehicleSystems.Anywhere(vehicle)?.Notify_FittingsChanged();
         string key = node?.key ?? "";
         if (Seen.Wants("vehicles.upgrade-rebuilds-systems", vehicle, key)) Seen.Note("vehicles.upgrade-rebuilds-systems", vehicle, how, key);
     }

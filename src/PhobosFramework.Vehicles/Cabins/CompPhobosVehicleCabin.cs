@@ -77,7 +77,7 @@ public class CompPhobosVehicleCabin : ThingComp
         get
         {
             if (!Props.deckTent) return Props.layouts.Count > 0;
-            VehicleFittings? fittings = CompPhobosVehicleSystems.Of(Vehicle)?.Fittings;
+            VehicleFittings? fittings = CompPhobosVehicleSystems.Anywhere(Vehicle)?.Fittings;
             return Props.layouts.Any(layout => Holds(layout, fittings));
         }
     }
@@ -87,7 +87,7 @@ public class CompPhobosVehicleCabin : ThingComp
     {
         get
         {
-            VehicleFittings? fittings = CompPhobosVehicleSystems.Of(Vehicle)?.Fittings;
+            VehicleFittings? fittings = CompPhobosVehicleSystems.Anywhere(Vehicle)?.Fittings;
             foreach (CabinLayoutSpec layout in Props.layouts)
             {
                 if (Holds(layout, fittings)) return layout;

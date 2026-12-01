@@ -275,7 +275,19 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     // Weak: loading a game despawns nothing, and a plain dictionary would keep the last game's vehicles.
     static readonly ConditionalWeakTable<VehiclePawn, CompPhobosVehicleSystems> spawned = new();
 
+    /// <summary>
+    /// The vehicle's systems from the table of vehicles on a map (one table read): only for a vehicle spawned on a map, and only with systems
+    /// that are usable. Use it on hot paths that run on a map (ticks, the path follower, draft and fuel patches). Wherever the vehicle may be off
+    /// a map (in a caravan, in flight on the world map, a fitting or upgrade being worked out) use <see cref="Anywhere"/>.
+    /// </summary>
     public static CompPhobosVehicleSystems? Of(VehiclePawn vehicle) => spawned.TryGetValue(vehicle, out CompPhobosVehicleSystems? comp) ? comp : null;
+
+    /// <summary>
+    /// The vehicle's systems, on a map or off it (Framework 0.399.0): the table first, then the comp search, so a vehicle in a caravan or in
+    /// flight on the world map is found too. Before, callers off the map asked <see cref="Of"/> and found nothing (a galley in a caravan never
+    /// cooked). Null for no vehicle, or one without systems.
+    /// </summary>
+    public static CompPhobosVehicleSystems? Anywhere(VehiclePawn? vehicle) => vehicle == null ? null : Of(vehicle) ?? vehicle.GetComp<CompPhobosVehicleSystems>();
 
     /// <summary>The vehicle's drivetrain or turbine, built on first use from its loadout; null when it has none.</summary>
     public Powertrain? Powertrain

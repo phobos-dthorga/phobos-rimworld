@@ -41,7 +41,8 @@ public static class LandingCheck
     static Powertrain? Judge(VehiclePawn vehicle)
     {
         if (VehicleSystemsMod.Settings.drivetrainMode != DrivetrainMode.Full) return null;
-        Powertrain? train = CompPhobosVehicleSystems.Of(vehicle)?.Powertrain;
+        // Framework 0.399.0: on the world map the aircraft is not spawned, so the table alone (Of) never found its engines.
+        Powertrain? train = CompPhobosVehicleSystems.Anywhere(vehicle)?.Powertrain;
         return train is { ChecksLiftAtLaunch: true } ? train : null;
     }
 
@@ -88,7 +89,7 @@ public static class LandingCheck
     public static void Apply(VehiclePawn vehicle, Outcome outcome, GlobalTargetInfo where)
     {
         if (outcome == Outcome.Fine) return;
-        CompPhobosVehicleSystems? comp = CompPhobosVehicleSystems.Of(vehicle);
+        CompPhobosVehicleSystems? comp = CompPhobosVehicleSystems.Anywhere(vehicle);
         string key;
         switch (outcome)
         {
