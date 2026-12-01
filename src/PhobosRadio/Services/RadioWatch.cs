@@ -106,7 +106,7 @@ public static class RadioWatch
         foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
         {
             if (pawn.jobs?.curDriver is Work.JobDriver_PhobosRadioWatch) state.Watchers.Add(pawn);
-            if (pawn.Downed || !CanHear(pawn)) continue;
+            if (pawn.Downed || !RadioUsers.Hears(pawn)) continue;
             if (!pawn.Awake())
             {
                 if (pawn.workSettings == null || pawn.WorkTypeIsDisabled(WatchWork) || !pawn.workSettings.WorkIsActive(WatchWork)) continue;
@@ -125,12 +125,11 @@ public static class RadioWatch
                 state.AtDesks.Add(pawn);
                 continue;
             }
-            // A drafted colonist's hand-held is on the guard net (slice 1), not the home net that calls come in on.
-            if (!pawn.Drafted && RadioAdvice.InTouch(pawn)) state.OnHandhelds.Add(pawn);
+            // Who hears is the one rule (RadioUsers.OnNet, as asked piece by piece above); a drafted colonist's hand-held is on the guard net
+            // (slice 1), not the home net that calls come in on: the watch's own extra.
+            if (!pawn.Drafted && RadioUsers.InTouch(pawn)) state.OnHandhelds.Add(pawn);
         }
     }
-
-    private static bool CanHear(Pawn pawn) => pawn.health?.capacities?.CapableOf(PawnCapacityDefOf.Hearing) ?? false;
 
     /// <summary>The station desk this colonist is at now, or null: on radio watch, working the console for vehicles, or on a call there.</summary>
     public static Thing? DeskOf(Pawn pawn) => pawn.jobs?.curDriver switch

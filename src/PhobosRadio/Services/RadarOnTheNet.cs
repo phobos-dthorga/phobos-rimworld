@@ -31,9 +31,8 @@ public static class RadarOnTheNet
         Messages.Message(text, new LookTargets(caller), MessageTypeDefOf.ThreatSmall, historical: false);
         // Who heard it: everyone in touch now (by kit), and the caller.
         raid.warned ??= new List<Pawn>();
-        var net = RadioNet.For(map);
         foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
-            if (pawn == caller || (pawn.Awake() && MapRelays.ByKit(pawn, net) != RelayClass.None)) raid.warned.Add(pawn);
+            if (pawn == caller || RadioUsers.OnNet(pawn)) raid.warned.Add(pawn);
         if (Seen.Wants("radio.radar-net", caller, "held"))
             Seen.Note("radio.radar-net", caller, who, "held", new[] { new KeyValuePair<string, double>("heard", raid.warned.Count) });
     }
@@ -63,7 +62,7 @@ public static class RadarOnTheNet
                 memories.TryGainMemory(RadarNetDefOf.PhobosRadio_SawThemComing);
                 ready++;
             }
-            else if (pawn.Awake() && pawn.GetRoom() is { PsychologicallyOutdoors: true } && MapRelays.ByKit(pawn, net) == RelayClass.None)
+            else if (pawn.Awake() && pawn.GetRoom() is { PsychologicallyOutdoors: true } && !RadioUsers.OnNet(pawn))
             {
                 memories.TryGainMemory(RadarNetDefOf.PhobosRadio_CaughtUnawares);
                 caught++;

@@ -211,6 +211,22 @@
           "why": "finds a safety shower to walk to, not an item to carry: a station is used where it stands"
         }
       ]
+    },
+    {
+      "id": "radio-who-hears",
+      "rule": "Who hears the colony's news on the radio (awake, able to hear, in touch by hand-held or at a desk) is one rule; a feature never builds it from the net's pieces.",
+      "use": "RadioUsers.OnNet / InTouch (src/PhobosRadio/Services/RadioUsers.cs)",
+      "pattern": "DeskOf\\(\\w+\\)\\s*==\\s*null|MapRelays\\.ByKit\\([^)]*\\)\\s*[!=]=\\s*RelayClass\\.None|IsBusy\\(\\w+\\)\\s*\\|\\|\\s*RadioAdvice\\.InTouch",
+      "files": [
+        "src/PhobosRadio/**/*.cs",
+        "src/PhobosRadio.*/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosRadio/Services/RadioUrgent.cs",
+          "why": "reporters and relays are callers, not listeners: their relay class (MapRelays.ByKit) decides how an urgent call gets home; take cover asks OnNet"
+        }
+      ]
     }
   ]
 }

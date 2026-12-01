@@ -103,14 +103,13 @@ public static class RadioPropaganda
 
     private static void Broadcast(Map map, Station station, RadioRulesDef rules)
     {
-        var net = RadioNet.For(map);
         Ideo theirs = station.Faction.ideos.PrimaryIdeo;
         bool countered = RadioBroadcast.DoneToday(map);
         int heard = 0, jammed = 0;
         foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
         {
-            if (pawn.ideo is not { } tracker || pawn.Ideo is not { } own || own == theirs || !pawn.Awake() || pawn.InMentalState) continue;
-            if (MapRelays.ByKit(pawn, net) == RelayClass.None && RadioWatch.DeskOf(pawn) == null) continue;
+            // Who hears is the one rule; belief and a mental state are propaganda's own.
+            if (pawn.ideo is not { } tracker || pawn.Ideo is not { } own || own == theirs || pawn.InMentalState || !RadioUsers.OnNet(pawn)) continue;
             if (JammedCalls.Jammed(map, pawn.Position, out _))
             {
                 jammed++;

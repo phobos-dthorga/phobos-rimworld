@@ -350,7 +350,7 @@ public static class RadioSilentKey
         int joined = 0;
         foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
         {
-            if (!RadioAdvice.InTouch(pawn) && RadioWatch.DeskOf(pawn) == null) continue;
+            if (!RadioUsers.OnNet(pawn)) continue;
             pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(RadioWorldDefOf.PhobosRadio_MemorialNet);
             joined++;
         }

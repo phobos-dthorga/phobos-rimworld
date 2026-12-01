@@ -35,7 +35,7 @@ public class MentalBreakWorker_PhobosRantOnAir : MentalBreakWorker_PhobosOnAir
     protected override void OnAir(Pawn pawn)
     {
         int heard = 0;
-        foreach (Pawn other in pawn.Map.mapPawns.FreeColonistsSpawned.Where(p => p != pawn && RadioAdvice.InTouch(p)).ToList())
+        foreach (Pawn other in pawn.Map.mapPawns.FreeColonistsSpawned.Where(p => p != pawn && RadioUsers.OnNet(p)).ToList())
         {
             other.needs?.mood?.thoughts?.memories?.TryGainMemory(RadioWorldDefOf.PhobosRadio_HeardRantOnRadio, pawn);
             heard++;

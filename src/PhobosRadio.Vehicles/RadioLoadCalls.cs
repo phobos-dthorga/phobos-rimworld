@@ -37,9 +37,9 @@ public static class RadioLoadCalls
         foreach (Pawn colonist in map.mapPawns.FreeColonistsSpawned)
         {
             if (trucks.Count == 0) return;
-            if (colonist.Drafted || colonist.Downed || !colonist.Awake() || colonist.InMentalState) continue;
+            if (colonist.Drafted || colonist.Downed || colonist.InMentalState || !RadioUsers.OnNet(colonist)) continue;
             if (calledDay.TryGetValue(colonist, out int last) && last == day) continue;
-            if (PawnHandhelds.First(colonist) == null || !RadioAdvice.InTouch(colonist)) continue;
+            if (PawnHandhelds.First(colonist) == null) continue;
             List<Thing> loose = Loose(colonist, map, rules.liftNearCells);
             if (loose.Count < rules.liftLooseStacks) continue;
             CompPhobosRoute? pick = null;

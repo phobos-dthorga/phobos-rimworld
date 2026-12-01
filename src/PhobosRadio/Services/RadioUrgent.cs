@@ -513,9 +513,8 @@ public static class RadioUrgent
         colonistsScratch.AddRange(map.mapPawns.FreeColonistsSpawned);
         foreach (Pawn pawn in colonistsScratch)
         {
-            if (!pawn.Spawned || pawn.Drafted || pawn.Downed || !pawn.Awake() || pawn.InMentalState || !NonFighter(pawn)) continue;
+            if (!pawn.Spawned || pawn.Drafted || pawn.Downed || pawn.InMentalState || !NonFighter(pawn) || !RadioUsers.OnNet(pawn)) continue;
             if (pawn.CurJobDef == RadioUrgentDefOf.PhobosRadio_TakeCover || !RadioAdvice.Interruptible(pawn)) continue;
-            if (!(net.IsBusy(pawn) || RadioAdvice.InTouch(pawn))) continue;
             if (pawn.GetRoom() is { PsychologicallyOutdoors: false }) continue;
             if (Shelter(pawn, map, rules.coverRegions) is not { } cell) continue;
             Job job = JobMaker.MakeJob(RadioUrgentDefOf.PhobosRadio_TakeCover, cell);
@@ -538,9 +537,9 @@ public static class RadioUrgent
         colonistsScratch.AddRange(map.mapPawns.FreeColonistsSpawned);
         foreach (Pawn pawn in colonistsScratch)
         {
-            if (!pawn.Spawned || pawn.Drafted || pawn.Downed || !pawn.Awake() || pawn.InMentalState) continue;
+            if (!pawn.Spawned || pawn.Drafted || pawn.Downed || pawn.InMentalState || !RadioUsers.OnNet(pawn)) continue;
             if (pawn.CurJobDef == RadioUrgentDefOf.PhobosRadio_TakeCover || !RadioAdvice.Interruptible(pawn)) continue;
-            if (!(net.IsBusy(pawn) || RadioAdvice.InTouch(pawn)) || pawn.GetRoom() is { PsychologicallyOutdoors: false }) continue;
+            if (pawn.GetRoom() is { PsychologicallyOutdoors: false }) continue;
             if (Shelter(pawn, map, rules.coverRegions) is not { } cell) continue;
             pawn.jobs.StartJob(JobMaker.MakeJob(RadioUrgentDefOf.PhobosRadio_TakeCover, cell), JobCondition.InterruptForced, null, resumeCurJobAfterwards: false);
             sent++;

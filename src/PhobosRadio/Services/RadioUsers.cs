@@ -21,4 +21,19 @@ public static class RadioUsers
     /// </summary>
     public static bool Able(Pawn pawn, bool talk = true, bool hear = true) =>
         !pawn.Dead && !pawn.Downed && pawn.Awake() && !pawn.InMentalState && (!talk || Talks(pawn)) && (!hear || Hears(pawn));
+
+    /// <summary>
+    /// In touch with the colony's net now: sitting at a working station's desk, or on a radio a station serves (busy channels included: a
+    /// full station is still heard), or through a cross-band vehicle. Needs a pawn on a map.
+    /// </summary>
+    public static bool InTouch(Pawn pawn) =>
+        (RadioWatch.DeskOf(pawn) is { } desk && RadioFlare.Works(desk)) || RadioAdvice.InTouch(pawn) || RadioNet.For(pawn.Map).IsBusy(pawn);
+
+    /// <summary>
+    /// Who hears the colony's news on the radio (Radio 0.135.0; the owner's card of 1 Dec 2026, "who hears colony news"): awake, able to hear,
+    /// and in touch by hand-held or at a desk, everywhere: the radar's warnings, take cover, the memorial net, a rant, propaganda and radio
+    /// watch. What a feature adds (jamming, belief, the guard net for the drafted) stays written at that feature.
+    /// <para>Cost: a few capacity reads and the net's kept lookups, as each copy cost before.</para>
+    /// </summary>
+    public static bool OnNet(Pawn pawn) => !pawn.Dead && pawn.Awake() && Hears(pawn) && InTouch(pawn);
 }

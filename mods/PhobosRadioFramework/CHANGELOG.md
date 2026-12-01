@@ -77,6 +77,11 @@ Calls on the go
 - **One rule for who can use a radio**: awake, up, in their right mind and, for a spoken call, able to talk and hear, asked the same
   way everywhere; each feature's own extras (not drafted, not in bed) stay as they were. Working an orbit bounce and sending a picture
   are typed and watched, so they still need no voice, at the desk or on a hand-held. Nothing changes in play.
+- **Who hears the colony's news on the radio is one rule** (the owner's card of 1 Dec 2026, "who hears colony news"): awake, able to
+  hear, and in touch on a hand-held or sitting at a station's desk, for the radar's warnings, taking cover, the memorial net, a rant on
+  the air, propaganda, radio watch and calling a truck for a load. Asleep colonists now miss the memorial net and rants, deaf colonists
+  are no longer counted as warned, and colonists at a desk now hear the radar's warning. Jamming and belief stay each feature's own.
+  Not yet tested in game.
 - **Answers the radio keeps a few seconds use the Framework's shared cache** (the owner's card, "stale caches", round two): a convoy
   vehicle's way home, a hand-held's cross-band vehicle, an aircraft's HF reach in flight, other factions' doctors, advice offers, RF in
   the shack, settlements in reach and the SWR meter. Each is emptied when a game starts or loads, so loading an earlier save never
