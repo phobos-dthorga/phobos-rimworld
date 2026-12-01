@@ -154,6 +154,12 @@ public static class RadioCallsOnTheGo
         if (Of(pawn) is { } call) End(call, done: false, why: null);
     }
 
+    /// <summary>Ends this colonist's call quietly, as done: its owner ended it (advice the carer finished).</summary>
+    public static void Release(Pawn pawn)
+    {
+        if (Of(pawn) is { } call) End(call, done: true, why: null);
+    }
+
     /// <summary>Every <see cref="LookTicks"/> ticks, from the game component: each call goes on, steps, or ends.</summary>
     public static void Look()
     {
@@ -338,21 +344,35 @@ public sealed class LessonOnTheGo : RadioCallOnTheGo
     }
 }
 
-/// <summary>An adviser's booked time on the radio (help with an act that has no job), on the go.</summary>
-public sealed class BookedAdviceOnTheGo : RadioCallOnTheGo
+/// <summary>
+/// Advice by radio from a hand-held, on the go: a live call, which lasts while advice's own call does (<see cref="RadioAdvice"/> ends it), or
+/// booked time after help with an act that has no job. Either way the adviser's attention is split, and nobody is advised by someone busy
+/// with advisable work of their own.
+/// </summary>
+public sealed class AdviceOnTheGo : RadioCallOnTheGo
 {
     public Pawn? carer;
+    public bool booked;
 
     public override CallNeeds Needs => RadioCallNeeds.LocalClose;
     public override string Label => "PhobosRadioGo_LabelAdvice".Translate((carer?.LabelShort ?? "?").Named("CARER")).Resolve();
     public override bool SaysDropped => false;
 
-    protected internal override void Ended(bool done) { }
+    // A live call whose advice has gone (ended by the carer, or not kept by a load: advice's calls are never saved) ends with it.
+    protected internal override string? Holds() =>
+        RadioAdvice.DoingAdvisableWork(caller) || caller.GetLord() != null || (!booked && RadioAdvice.CallBy(caller) == null) ? "" : null;
+
+    // The route broke or the player hung up: advice's own call ends too, and the carer goes on alone.
+    protected internal override void Ended(bool done)
+    {
+        if (!booked) RadioAdvice.Stopped(caller);
+    }
 
     public override void ExposeData()
     {
         base.ExposeData();
         Scribe_References.Look(ref carer, "PhobosRadio_Carer");
+        Scribe_Values.Look(ref booked, "PhobosRadio_Booked");
     }
 }
 

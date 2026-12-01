@@ -8,8 +8,8 @@ using Verse.AI;
 namespace Phobos.Radio.Work;
 
 /// <summary>
-/// An evening call to someone close who is away (Radio 0.63.0; docs/development/radio-life-on-the-air.md, RN8): at a station's desk (target A)
-/// or where the colonist stands with a hand-held in touch, for the job's count in ticks. Whom they call is handed over as the job starts
+/// An evening call to someone close who is away (Radio 0.63.0; docs/development/radio-life-on-the-air.md, RN8): at a station's desk (target A),
+/// for the job's count in ticks. On a hand-held it is a call on the go since Radio 0.135.0 (<see cref="EveningCallOnTheGo"/>). Whom they call is handed over as the job starts
 /// (<see cref="Pending"/>) and saved with the job. A desk with no channel for the call hangs up at once, and the caller could not get through.
 /// </summary>
 public class JobDriver_PhobosEveningCall : JobDriver, IRadioDeskCall
@@ -36,35 +36,39 @@ public class JobDriver_PhobosEveningCall : JobDriver, IRadioDeskCall
         faint = pending.Faint;
     }
 
-    public override bool TryMakePreToilReservations(bool errorOnFailed) =>
-        !job.targetA.HasThing || RadioSeats.Claim(pawn, job, job.targetA.Thing, ref seat, errorOnFailed);
+    public override bool TryMakePreToilReservations(bool errorOnFailed) => !job.targetA.HasThing || RadioSeats.Claim(pawn, job, job.targetA.Thing, ref seat, errorOnFailed);
 
     public override string GetReport() => "PhobosRadioTalk_EveningCallReport".Translate((away?.LabelShort ?? "?").Named("AWAY")).Resolve();
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        bool atDesk = job.targetA.HasThing;
-        this.FailOn(() => away == null || away.Dead || away.Destroyed);
-        if (atDesk)
+        // Saved mid-call on a hand-held before Radio 0.135.0: the rest of the call goes on beside the caller's work.
+        if (!job.targetA.HasThing)
         {
-            this.FailOnDespawnedOrNull(TargetIndex.A);
-            yield return RadioSeats.GoTo(job.targetA.Thing, () => seat);
+            yield return Toils_General.Do(() =>
+            {
+                if (away != null) RadioCallsOnTheGo.Start(new EveningCallOnTheGo { away = away, tie = tie, faint = faint }, pawn,
+                    RadioNet.For(pawn.Map).ServedBy(pawn), System.Math.Max(60, job.count) - talked);
+            });
+            yield break;
         }
-        else this.FailOn(() => pawn.IsHashIntervalTick(250) && !RadioAdvice.InTouch(pawn));
+        this.FailOn(() => away == null || away.Dead || away.Destroyed);
+        this.FailOnDespawnedOrNull(TargetIndex.A);
+        yield return RadioSeats.GoTo(job.targetA.Thing, () => seat);
         Toil talk = ToilMaker.MakeToil("PhobosRadio_EveningCall");
         talk.initAction = () =>
         {
             talking = true;
-            if (atDesk) RadioSeats.NoteSeated(pawn, job.targetA.Thing);
-            if (away != null) RadioTalk.CallBegan(pawn, away, faint, atDesk ? job.targetA.Thing : null);
+            RadioSeats.NoteSeated(pawn, job.targetA.Thing);
+            if (away != null) RadioTalk.CallBegan(pawn, away, faint, job.targetA.Thing);
         };
         talk.tickIntervalAction = delta =>
         {
-            if (atDesk && RadioSeats.HungUpBusy(this, pawn, job.targetA.Thing, delta)) return;
-            if (atDesk) RadioSeats.AtDesk(pawn, job.targetA.Thing, delta);
+            if (RadioSeats.HungUpBusy(this, pawn, job.targetA.Thing, delta)) return;
+            RadioSeats.AtDesk(pawn, job.targetA.Thing, delta);
             talked += delta;
         };
-        talk.handlingFacing = atDesk;
+        talk.handlingFacing = true;
         talk.defaultCompleteMode = ToilCompleteMode.Delay;
         talk.defaultDuration = System.Math.Max(60, job.count);
         talk.socialMode = RandomSocialMode.Off;

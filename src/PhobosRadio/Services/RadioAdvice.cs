@@ -558,12 +558,14 @@ public static class RadioAdvice
             End(call, dropped: false);
             return;
         }
-        call.Live = true;
-        if (offer.Place == AdvicePlace.InPlace)
+        // Radio 0.135.0 (OG3): on a hand-held, the call runs beside the adviser's work as every call on the go does, their attention split.
+        if (offer.Place == AdvicePlace.InPlace
+            && !RadioCallsOnTheGo.Start(new AdviceOnTheGo { carer = offer.Carer }, offer.Adviser, RadioNet.For(offer.Adviser.Map).ServedBy(offer.Adviser), int.MaxValue))
         {
-            Phobos.Framework.Work.SplitAttention.Begin(offer.Adviser, RadioCallsOnTheGo.AttentionKey);
-            if (Seen.Wants("radio.split-attention", offer.Adviser)) Seen.Note("radio.split-attention", offer.Adviser, "advice: " + offer.Def.act);
+            End(call, dropped: false);
+            return;
         }
+        call.Live = true;
         RadioLog.Add(RadioLogKind.Advice, Say(offer, "PhobosRadioAdvice_CallOpened", MessageTypeDefOf.SilentInput), ContactOf(offer));
         Worked(offer);
         Thank(offer);
@@ -595,10 +597,10 @@ public static class RadioAdvice
             return InTouch(carer) ? null : true;
         }
         if (adviser.Destroyed || adviser.Dead || !adviser.Spawned || adviser.Downed || !adviser.Awake() || adviser.InMentalState || adviser.Drafted) return true;
-        // Radio 0.135.0 (OG3): on a hand-held, the call holds while the adviser can still talk and is not doing advisable work of their own.
+        // Radio 0.135.0 (OG3): on a hand-held, the call holds while the adviser's call on the go does (the runner checks its route).
         if (offer.Place == AdvicePlace.InPlace)
         {
-            if (RadioRoutes.CannotTalkNow(adviser) != null || DoingAdvisableWork(adviser) || adviser.GetLord() != null) return true;
+            if (RadioCallsOnTheGo.Of(adviser) is not AdviceOnTheGo { booked: false } onTheGo || onTheGo.carer != carer) return true;
         }
         else if (offer.Place == AdvicePlace.InBed ? !adviser.InBed() : adviser.CurJob?.def != RadioAdviceDefOf.PhobosRadio_AdviseByRadio) return true;
         if (!InTouch(carer)) return true;
@@ -621,7 +623,7 @@ public static class RadioAdvice
         if (!calls.TryGetValue(offer.Carer, out var held) || held != call) return;
         calls.Remove(offer.Carer);
         byAdviser.Remove(offer.Adviser);
-        if (offer.Place == AdvicePlace.InPlace) Phobos.Framework.Work.SplitAttention.End(offer.Adviser, RadioCallsOnTheGo.AttentionKey);
+        if (offer.Place == AdvicePlace.InPlace) RadioCallsOnTheGo.Release(offer.Adviser);
         SkillLifts.StopTeaching(offer.Carer);
         nextTry[offer.Carer] = Find.TickManager.TicksGame + RadioRulesDef.Current.adviceRetryTicks;
         if (offer.Adviser.CurJob is { } job && job.def == RadioAdviceDefOf.PhobosRadio_AdviseByRadio && job.targetA.Thing == offer.Carer)
@@ -647,11 +649,11 @@ public static class RadioAdvice
             adviser.skills.Learn(SkillDefOf.Social, rules.adviceTeachSocialPerTick * offer.Def.bookedTicks);
             if (Seen.Wants("radio.elmer-teacher", adviser)) Seen.Note("radio.elmer-teacher", adviser, offer.Carer.LabelShort + ", booked");
         }
-        // A visiting healer (RN49) is another faction's person: never given a job of ours.
-        // Radio 0.135.0 (OG3): on a hand-held, the booked time runs beside the adviser's work.
+        // A visiting healer (RN49) is another faction's person: never given a job of ours. Radio 0.135.0 (OG3): on a hand-held, the booked
+        // time runs beside the adviser's work; only at a desk is it a job.
         if (offer.Place == AdvicePlace.InPlace && !byAdviser.ContainsKey(adviser) && RadioCallsOnTheGo.CanTake(adviser))
-            RadioCallsOnTheGo.Start(new BookedAdviceOnTheGo { carer = offer.Carer }, adviser, RadioNet.For(adviser.Map).ServedBy(adviser), offer.Def.bookedTicks);
-        else if (adviser.Spawned && offer.Place is not (AdvicePlace.InBed or AdvicePlace.InPerson) && !byAdviser.ContainsKey(adviser) && Interruptible(adviser) && !adviser.Drafted)
+            RadioCallsOnTheGo.Start(new AdviceOnTheGo { carer = offer.Carer, booked = true }, adviser, RadioNet.For(adviser.Map).ServedBy(adviser), offer.Def.bookedTicks);
+        else if (adviser.Spawned && offer.Place == AdvicePlace.AtDesk && !byAdviser.ContainsKey(adviser) && Interruptible(adviser) && !adviser.Drafted)
         {
             Job job = JobMaker.MakeJob(RadioAdviceDefOf.PhobosRadio_AdviseByRadioBooked, offer.Carer, offer.Station == null ? LocalTargetInfo.Invalid : offer.Station);
             // The booked time rides on the job's count: this job hauls nothing.

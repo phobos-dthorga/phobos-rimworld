@@ -8,7 +8,7 @@ namespace Phobos.Radio.Work;
 
 /// <summary>
 /// An hour on the radio for a neighbour who asked (Radio 0.32.0; docs/development/radio-friends-school-medevac.md): at the station's desk
-/// (target A) or where the colonist stands with a hand-held, for the job's count in ticks. Done in full, the neighbour's goodwill rises.
+/// (target A), for the job's count in ticks. On a hand-held it is a call on the go since Radio 0.135.0 (<see cref="NeighbourCallOnTheGo"/>). Done in full, the neighbour's goodwill rises.
 /// </summary>
 public class JobDriver_PhobosNeighbourCall : JobDriver, IRadioDeskCall
 {
@@ -24,27 +24,29 @@ public class JobDriver_PhobosNeighbourCall : JobDriver, IRadioDeskCall
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        bool atDesk = job.targetA.HasThing;
-        if (atDesk)
+        // Saved mid-call on a hand-held before Radio 0.135.0: the rest of the call goes on beside the colonist's work.
+        if (!job.targetA.HasThing)
         {
-            this.FailOnDespawnedOrNull(TargetIndex.A);
-            yield return RadioSeats.GoTo(job.targetA.Thing, () => seat);
+            yield return Toils_General.Do(() => RadioCallsOnTheGo.Start(new NeighbourCallOnTheGo(), pawn, RadioNet.For(pawn.Map).ServedBy(pawn),
+                System.Math.Max(60, job.count) - talked));
+            yield break;
         }
-        else this.FailOn(() => pawn.IsHashIntervalTick(250) && !RadioAdvice.InTouch(pawn));
+        this.FailOnDespawnedOrNull(TargetIndex.A);
+        yield return RadioSeats.GoTo(job.targetA.Thing, () => seat);
         Toil talk = ToilMaker.MakeToil("PhobosRadio_NeighbourCall");
         talk.initAction = () =>
         {
             talking = true;
-            if (atDesk) RadioSeats.NoteSeated(pawn, job.targetA.Thing);
+            RadioSeats.NoteSeated(pawn, job.targetA.Thing);
         };
         talk.tickIntervalAction = delta =>
         {
-            if (atDesk && RadioSeats.HungUpBusy(this, pawn, job.targetA.Thing, delta)) return;
-            if (atDesk) RadioSeats.AtDesk(pawn, job.targetA.Thing, delta);
+            if (RadioSeats.HungUpBusy(this, pawn, job.targetA.Thing, delta)) return;
+            RadioSeats.AtDesk(pawn, job.targetA.Thing, delta);
             talked += delta;
             RadioNeighbours.Talking(pawn, delta);
         };
-        talk.handlingFacing = atDesk;
+        talk.handlingFacing = true;
         talk.defaultCompleteMode = ToilCompleteMode.Delay;
         talk.defaultDuration = System.Math.Max(60, job.count);
         talk.socialMode = RandomSocialMode.Off;

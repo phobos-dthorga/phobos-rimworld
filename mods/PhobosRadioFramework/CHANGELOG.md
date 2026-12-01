@@ -49,6 +49,9 @@ Calls on the go
 - **Every call asks one route service** (the owner's question: make stations and relays "some kind of genericized object"): the desk
   menus and the hand-held's menu give the same answers and reasons, and any station carries a call by what it has, never by what it is.
   Nothing changes at the desk.
+- **Advice and the desk jobs share the one call runner**: advice from a hand-held runs as every other call on the go does, and the
+  desk jobs only work at a desk. A call saved mid-way on a hand-held by an older version carries on beside the colonist's work. Nothing
+  else changes in play.
 
 ### Save compatibility
 

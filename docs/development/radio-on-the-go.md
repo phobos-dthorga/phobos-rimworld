@@ -151,8 +151,10 @@ Not yet tested in game (rows 948 to 956).
   expedition and a picture never took a channel; only a faction call and a broadcast did. So `CallNeeds` keeps "goes through a station"
   (`Afar`) apart from "takes a channel there" (`TakesChannel`), and calls on the go follow the desk.
 - **Calls on the go**: `RadioCallOnTheGo` and its kinds (evening, neighbour, lesson, booked advice, faction, broadcast, contest, expedition,
-  picture), saved under `PhobosRadioCallsOnTheGo`. Live advice on a hand-held uses advice's own no-job path (as from bed), with split
-  attention while live. Endings shared with the desk jobs: `RadioContests.SittingEnded`, `RadioExpeditions.NoLuck`, `RadioSstv.SendDone`.
+  picture, advice), saved under `PhobosRadioCallsOnTheGo`. Advice on a hand-held, live or booked, is one kind (`AdviceOnTheGo`) whose
+  ending and advice's own call end each other. **The desk jobs are desk-only** (tidied the same day, the owner's card "tidy both now"): a
+  job saved mid-call on a hand-held before 0.135.0 carries on as a call on the go (evening, neighbour, lesson), or ends (advice, whose
+  calls were never saved). Endings shared with the desk jobs: `RadioContests.SittingEnded`, `RadioExpeditions.NoLuck`, `RadioSstv.SendDone`.
 - **Split attention** is D'thorga Framework's `SplitAttention` (core, `Phobos.Framework.Work`), held by key, so any mod may use it.
 - **Recreation stays recreation** [A]: the gossip hour, listening to a broadcast and a radio friend's chat are free-time activities, and
   keep their jobs.

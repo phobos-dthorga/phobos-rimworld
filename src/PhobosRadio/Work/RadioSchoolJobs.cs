@@ -125,8 +125,8 @@ public class JobDriver_PhobosRadioSchool : JobDriver, IRadioDeskCall
 }
 
 /// <summary>
-/// A teacher giving a radio lesson on the map (Radio 0.31.0): at a station's desk (target B) or where they stand with a hand-held. Target A is
-/// the child. It lasts while the child is at radio school with them as teacher.
+/// A teacher giving a radio lesson on the map (Radio 0.31.0) at a station's desk (target B); on a hand-held it is a call on the go since Radio
+/// 0.135.0 (<see cref="LessonOnTheGo"/>). Target A is the child. It lasts while the child is at radio school with them as teacher.
 /// </summary>
 public class JobDriver_PhobosTeachByRadio : JobDriver, IRadioDeskCall
 {
@@ -146,27 +146,29 @@ public class JobDriver_PhobosTeachByRadio : JobDriver, IRadioDeskCall
     {
         this.FailOn(() => job.targetA.Thing is not Pawn child || child.Dead || RadioSchool.TeacherOf(child) != pawn
             || child.CurJob?.def.driverClass != typeof(JobDriver_PhobosRadioSchool));
-        bool atDesk = job.targetB.HasThing;
-        if (atDesk)
+        // Saved on a hand-held before Radio 0.135.0: the lesson goes on beside the teacher's work.
+        if (!job.targetB.HasThing)
         {
-            this.FailOnDespawnedOrNull(TargetIndex.B);
-            yield return RadioSeats.GoTo(job.targetB.Thing, () => seat);
+            yield return Toils_General.Do(() =>
+            {
+                if (job.targetA.Thing is Pawn learner) RadioCallsOnTheGo.Start(new LessonOnTheGo { child = learner }, pawn, RadioNet.For(pawn.Map).ServedBy(pawn), int.MaxValue);
+            });
+            yield break;
         }
+        this.FailOnDespawnedOrNull(TargetIndex.B);
+        yield return RadioSeats.GoTo(job.targetB.Thing, () => seat);
         Toil teach = ToilMaker.MakeToil("PhobosRadio_TeachByRadio");
         teach.initAction = () =>
         {
             talking = true;
-            if (atDesk) RadioSeats.NoteSeated(pawn, job.targetB.Thing);
+            RadioSeats.NoteSeated(pawn, job.targetB.Thing);
         };
-        if (atDesk)
+        teach.handlingFacing = true;
+        teach.tickIntervalAction = delta =>
         {
-            teach.handlingFacing = true;
-            teach.tickIntervalAction = delta =>
-            {
-                if (RadioSeats.HungUpBusy(this, pawn, job.targetB.Thing, delta)) return;
-                RadioSeats.AtDesk(pawn, job.targetB.Thing, delta);
-            };
-        }
+            if (RadioSeats.HungUpBusy(this, pawn, job.targetB.Thing, delta)) return;
+            RadioSeats.AtDesk(pawn, job.targetB.Thing, delta);
+        };
         teach.defaultCompleteMode = ToilCompleteMode.Never;
         teach.socialMode = RandomSocialMode.Off;
         teach.activeSkill = () => SkillDefOf.Social;
