@@ -710,6 +710,17 @@ public class RadioRulesDef : Def
     public int foundRuinsWalls = 8;
     public FloatRange foundRadioHitPoints = new(0.3f, 0.6f);
 
+    // SSTV pictures (Radio 0.133.0; docs/development/radio-eme-sstv-propaganda.md, SS1 to SS6). Authored, for the owner to revise.
+    /// <summary>How long a swap takes at the desk, in ticks (a quarter hour); the chance a picture back is a portrait; a swap's goodwill, once a day.</summary>
+    public int sstvSendTicks = 625;
+    public float sstvPortraitChance = 0.35f;
+    public int sstvGoodwill = 1;
+    /// <summary>Days on average between two pictures a radio friend sends by themselves, while someone listens.</summary>
+    public float sstvFriendMtbDays = 5f;
+    /// <summary>How many pictures the album keeps, and of them map shots (which hold their pixels in the save).</summary>
+    public int sstvAlbumMax = 60;
+    public int sstvMapShotsMax = 12;
+
     /// <summary>
     /// Heat pushed into the room per watt of waste per second. The vanilla heater turns 175 W into
     /// 21 heat per second, so 0.12 (read from Core's Buildings_Temperature.xml, 19 Oct 2026).

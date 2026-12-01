@@ -258,6 +258,14 @@
     <foundRadioChance>0.25</foundRadioChance>
     <foundRuinsWalls>8</foundRuinsWalls>
     <foundRadioHitPoints>0.3~0.6</foundRadioHitPoints>
+    <!-- SSTV pictures (Radio 0.133.0; SS1 to SS6). Agent defaults, authored: a swap is a quarter hour at the desk; a third of pictures back
+         are portraits; 1 goodwill a day for swaps with a faction; a friend's own picture about every 5 days; 60 pictures kept, 12 map shots. -->
+    <sstvSendTicks>625</sstvSendTicks>
+    <sstvPortraitChance>0.35</sstvPortraitChance>
+    <sstvGoodwill>1</sstvGoodwill>
+    <sstvFriendMtbDays>5</sstvFriendMtbDays>
+    <sstvAlbumMax>60</sstvAlbumMax>
+    <sstvMapShotsMax>12</sstvMapShotsMax>
 
     <!-- The vanilla heater turns 175 W into 21 heat per second (Core, Buildings_Temperature.xml). -->
     <heatPerWattSecond>0.12</heatPerWattSecond>

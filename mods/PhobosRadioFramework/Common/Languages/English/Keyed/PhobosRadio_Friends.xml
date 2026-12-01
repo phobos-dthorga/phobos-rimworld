@@ -4,4 +4,25 @@
   <PhobosRadioFriend_Made>{COLONIST} has struck up a friendship on the radio with {FRIEND} of {FACTION}, at {SETTLEMENT}.</PhobosRadioFriend_Made>
   <PhobosRadioFriend_Lost>{COLONIST} has lost their radio friend {FRIEND}.</PhobosRadioFriend_Lost>
   <PhobosRadioFriend_Report>chatting with {FRIEND} by radio.</PhobosRadioFriend_Report>
+
+  <!-- SSTV pictures (Radio 0.133.0, SS1 to SS6). Agent-authored, for the owner's review. -->
+  <PhobosRadioSstv_MenuFriend>Send an SSTV picture to {FRIEND}</PhobosRadioSstv_MenuFriend>
+  <PhobosRadioSstv_MenuSettlement>Send an SSTV picture to {SETTLEMENT} ({FACTION})</PhobosRadioSstv_MenuSettlement>
+  <PhobosRadioSstv_NeedsInterface>needs the digital interface upgrade</PhobosRadioSstv_NeedsInterface>
+  <PhobosRadioSstv_Report>swapping SSTV pictures with {OTHER}.</PhobosRadioSstv_Report>
+  <PhobosRadioSstv_Lost>{NAME} sent a picture, but the link went before one came back.</PhobosRadioSstv_Lost>
+  <PhobosRadioSstv_Swapped>{NAME} swapped SSTV pictures with {OTHER}. See the station's Log: Pictures.</PhobosRadioSstv_Swapped>
+  <PhobosRadioSstv_FriendSent>{FRIEND}, {COLONIST}'s radio friend, sent a picture by SSTV; {LISTENER} caught it. See the station's Log: Pictures.</PhobosRadioSstv_FriendSent>
+  <PhobosRadioSstv_Printed>{NAME} printed and framed the picture from {FROM}.</PhobosRadioSstv_Printed>
+  <PhobosRadioSstv_PrintInspect>An SSTV picture from {FROM} ({CALL}).</PhobosRadioSstv_PrintInspect>
+  <PhobosRadioSstv_OpenAlbum>Pictures ({COUNT})</PhobosRadioSstv_OpenAlbum>
+  <PhobosRadioSstv_AlbumTitle>SSTV pictures</PhobosRadioSstv_AlbumTitle>
+  <PhobosRadioSstv_AlbumEmpty>No pictures yet. Send one from a station with the digital interface: right-click it with a colonist.</PhobosRadioSstv_AlbumEmpty>
+  <PhobosRadioSstv_ClickToOpen>Click to see it large, and to have it printed.</PhobosRadioSstv_ClickToOpen>
+  <PhobosRadioSstv_Sent>Sent by {FROM}</PhobosRadioSstv_Sent>
+  <PhobosRadioSstv_ToPrint>to print</PhobosRadioSstv_ToPrint>
+  <PhobosRadioSstv_Print>Print and frame</PhobosRadioSstv_Print>
+  <PhobosRadioSstv_Unprint>Don't print</PhobosRadioSstv_Unprint>
+  <PhobosRadioSstv_PrintTip>A colonist with Radio watch prints it at a station with the digital interface: an hour at the desk, then a framed picture to place.</PhobosRadioSstv_PrintTip>
+  <PhobosRadioSstv_Back>Back to the album</PhobosRadioSstv_Back>
 </LanguageData>

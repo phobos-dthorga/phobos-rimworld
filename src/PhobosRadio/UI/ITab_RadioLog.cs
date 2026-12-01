@@ -214,6 +214,10 @@ public class ITab_RadioLog : ITab
         if (count > 0 && Widgets.ButtonText(new Rect(width - AlbumWidth - 44f, barY + 2f, AlbumWidth, PhobosRows.SectionHeight - 4f),
                 "PhobosRadioQsl_OpenAlbum".Translate()))
             Find.WindowStack.Add(new Dialog_QslAlbum());
+        // Radio 0.133.0 (SS6): the SSTV pictures, beside the cards.
+        if (RadioSstv.Album.Count > 0 && Widgets.ButtonText(new Rect(width - 2f * AlbumWidth - 52f, barY + 2f, AlbumWidth, PhobosRows.SectionHeight - 4f),
+                "PhobosRadioSstv_OpenAlbum".Translate(RadioSstv.Album.Count.Named("COUNT"))))
+            Find.WindowStack.Add(new Dialog_SstvAlbum());
         if (count == 0) return DimLine(width, y, "PhobosRadioLog_NoCards".Translate());
         int perRow = Mathf.Max(1, (int)((width + Gap) / (CardWidth + Gap)));
         for (int i = 0; i < count; i++)

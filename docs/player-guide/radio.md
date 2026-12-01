@@ -807,6 +807,22 @@ nearer: you need a lot of signal, because so little comes back.
   asked for a trader, aid or a check-in while a bounce to it is open. **Your own colonies** that share a bounce count as linked (the
   radar's data link carries over it).
 
+## SSTV pictures (from 0.133.0)
+
+**Swap pictures over the radio, as slow-scan television.** It needs a station with the **digital interface** upgrade.
+
+- **Send one**: right-click the station with a colonist: **Send an SSTV picture to** your colonist's radio friend, or to a settlement
+  in reach. A quarter of an hour at the desk; a picture comes back. What you send is **a picture of your colony** if its map is on
+  screen at the time (the middle of your view), else the colonist's portrait; what comes back is **their place** (drawn from their
+  biome, hills, sky and sea), or sometimes **their portrait**. A swap with a faction gives 1 goodwill, once a day.
+- **The link shows**: a picture over a weak link comes with noise, and over a very weak one the lines slip sideways and some are lost,
+  as real SSTV does. A clean link gives a clean picture.
+- **Friends send pictures too**, now and then, while someone is listening.
+- **The album**: the station's **Log** tab, **Pictures**: every picture sent and received, newest first. Click one to see it large,
+  with the sender's callsign. **Print and frame** marks it: a colonist with **Radio watch** prints it at a station with the digital
+  interface (an hour), and a **framed SSTV picture** (beauty 12) comes out packed, to place where you like. The album keeps 60
+  pictures (12 of them pictures of your colony); one marked to print is kept until printed.
+
 ## The logbook and QSL cards
 
 **Select a radio station or terminal and open its Log tab.** It lists your colonists' radio friends, the settlements in reach, and the

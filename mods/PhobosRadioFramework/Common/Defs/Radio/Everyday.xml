@@ -194,4 +194,64 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- Radio 0.133.0 (SS5, SS6; docs/development/radio-eme-sstv-propaganda.md): SSTV swaps and prints. -->
+  <JobDef>
+    <defName>PhobosRadio_SendSstv</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosSendSstv</driverClass>
+    <reportString>swapping SSTV pictures.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>PhobosRadio_PrintSstv</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosPrintSstv</driverClass>
+    <reportString>printing an SSTV picture.</reportString>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>PhobosRadio_PrintSstv</defName>
+    <label>print SSTV pictures</label>
+    <giverClass>Phobos.Radio.Work.WorkGiver_PhobosPrintSstv</giverClass>
+    <workType>PhobosRadio_RadioWatch</workType>
+    <verb>print a picture at</verb>
+    <gerund>printing a picture at</gerund>
+    <priorityInType>45</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <!-- A framed SSTV print: the award certificate's frame, with the picture drawn in it (CompSstvPrint). -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosRadio_SstvPrint</defName>
+    <label>framed SSTV picture</label>
+    <description>A picture that came over the radio by slow-scan television, printed and framed, static and all. A window on somewhere else.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/QslCertificate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Mass>1.5</Mass>
+      <Beauty>12</Beauty>
+      <WorkToBuild>1</WorkToBuild>
+    </statBases>
+    <comps>
+      <li>
+        <compClass>Phobos.Radio.Services.CompSstvPrint</compClass>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

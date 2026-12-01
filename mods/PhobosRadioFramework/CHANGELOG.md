@@ -30,6 +30,22 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.133.0] - 2026-12-01 - Draft
+
+SSTV pictures
+
+### Added
+
+- **SSTV picture swaps** (the owner's go of 1 Dec 2026, with the cards "places, portraits, map shots" and "album, and print to
+  frame"): from a station with the digital interface, send a picture to a radio friend or a settlement in reach and get one back;
+  friends send their own now and then. Pictures of places are drawn from the world, portraits are the game's own, and a picture of
+  your colony is taken from the screen; a weak link spoils them as real SSTV does. An album in the station's Log, and framed prints
+  (beauty 12). Not yet tested in game.
+
+### Save compatibility
+
+- Safe to add to a save. The album is kept in the save; a picture of your colony keeps its small picture (about 20 KB), at most 12.
+
 ## [0.132.0] - 2026-12-01 - Draft
 
 Orbit bounce

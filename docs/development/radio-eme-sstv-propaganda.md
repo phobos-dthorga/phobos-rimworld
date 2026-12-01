@@ -1,6 +1,6 @@
 # Orbit bounce, SSTV pictures, and propaganda stations (1 Dec 2026)
 
-**Status (1 Dec 2026):** the orbit bounce is built (Radio Framework 0.132.0); SSTV and propaganda are designed. None is tested in game.
+**Status (1 Dec 2026):** the orbit bounce (Radio Framework 0.132.0) and SSTV pictures (0.133.0) are built; propaganda is designed. None is tested in game.
 
 The owner, 1 Dec 2026, after the agent's list of next steps: **"Let's do the following: EME off orbital objects; SSTV picture swaps with
 procedural generation where appropriate; Pirate and propaganda stations for those with Ideology"** [O]. Answered by card the same night
@@ -101,6 +101,19 @@ moods, the Log. **Risk**: **moderate** (certainty slowly lost, seen in the Log a
 - **EM4** (`Work/WorkBounce.cs`): an hour's job at the desk; a settlement not yet worked by bounce first. **EM5**:
   `RadioDiplomacy.RequestReach` falls back to the bounce. **EM6**: the radar's data link (`MapComponent_PhobosRadar.Linked`). Test rows
   939 to 941.
+
+### Radio Framework 0.133.0: SS1 to SS6
+
+- **SS1** (`UI/SstvArt.cs`): a place is the QSL card painter's scene (its pixels, `QslCardArt.Pixels`, split out so they can be read), at the
+  card's 256 by 176; the callsign is laid on where the picture is shown (the album), not into its pixels.
+- **SS2**: the game's portrait cache (`PortraitsCache.Get`), read back once; a portrait of someone gone falls back to their place.
+- **SS3** (`RadioSstv.TakeMapShot`): the middle quarter of the screen at the end of the frame the swap ends in, while that colony's map is
+  on screen, scaled to 160 by 128 and saved as PNG. **A limit, labelled**: anything over the middle of the screen at that moment (an open
+  window) is in the picture.
+- **SS4**: the spoiling is seeded by the picture, so it looks the same each time; clean at 15 dB or more [A].
+- **SS5, SS6** (`Work/Sstv.cs`, `UI/Dialog_SstvAlbum.cs`): a quarter hour to swap; printing is Radio watch work at a station with the digital
+  interface; the print reuses the award certificate's frame picture with the SSTV picture drawn in it, so no new art was needed. Test
+  rows 942 to 944.
 
 ## Who chose what
 

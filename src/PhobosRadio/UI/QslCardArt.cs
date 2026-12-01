@@ -53,6 +53,17 @@ public static class QslCardArt
 
     static Texture2D Paint(QslCard card)
     {
+        Color[] pixels = Pixels(card);
+        var picture = new Texture2D(Width, Height, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
+        picture.SetPixels(pixels);
+        picture.Apply(false, true);
+        return picture;
+    }
+
+    /// <summary>The card's front as pixels, <see cref="Width"/> by <see cref="Height"/>, bottom row first (Radio 0.133.0: an SSTV picture of a
+    /// place starts from them, as the texture is not kept readable).</summary>
+    public static Color[] Pixels(QslCard card)
+    {
         int seed = card.Settlement?.ID ?? card.Tick;
         // Radio 0.70.0: a rare station has no settlement; its card keeps its tile.
         PlanetTile tile = card.Settlement?.Tile ?? (card.TileId >= 0 ? new PlanetTile(card.TileId, Find.WorldGrid.Surface) : PlanetTile.Invalid);
@@ -136,11 +147,7 @@ public static class QslCardArt
                 for (int x = 0; x < Width; x++)
                     pixels[y * Width + x] = (y + x / 9) % 11 == 0 ? Color.Lerp(sea, Color.white, 0.35f) : sea;
         }
-
-        var picture = new Texture2D(Width, Height, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
-        picture.SetPixels(pixels);
-        picture.Apply(false, true);
-        return picture;
+        return pixels;
     }
 
     static void Disc(Color[] pixels, int cx, int cy, int r, Color colour)

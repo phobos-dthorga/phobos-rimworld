@@ -288,6 +288,8 @@ public class CompRadio : ThingComp
         }
         // Radio 0.132.0 (EM4): work a bounce off an object in orbit, from a station that can.
         foreach (FloatMenuOption option in Work.WorkBounceMenu.For(this, selPawn)) yield return option;
+        // Radio 0.133.0 (SS5): send an SSTV picture to a radio friend or a settlement in reach.
+        foreach (FloatMenuOption option in Work.SendSstvMenu.For(this, selPawn)) yield return option;
     }
 
     /// <summary>While a station is selected, the map shows its coverage (Radio 0.2.0); the picture's own service does the work.</summary>

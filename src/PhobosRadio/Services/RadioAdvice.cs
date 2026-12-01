@@ -775,6 +775,7 @@ public class GameComponent_RadioAdvice : GameComponent
         RadioWeatherNet.Clear();
         RadioFoundRadios.Clear();
         RadioEme.Clear();
+        RadioSstv.Clear();
     }
 
     public override void ExposeData()
@@ -795,6 +796,8 @@ public class GameComponent_RadioAdvice : GameComponent
         WatchRoster.ExposeData();
         // Radio 0.131.0 (RE14): the maps looked at for old radios, and those not yet read.
         RadioFoundRadios.ExposeData();
+        // Radio 0.133.0 (SS1 to SS6): the SSTV album.
+        RadioSstv.ExposeData();
     }
 
     public override void GameComponentTick()
@@ -835,6 +838,8 @@ public class GameComponent_RadioAdvice : GameComponent
             // Radio 0.131.0 (RE9, RE14): the region overheard, and old radios found in ruins.
             RadioRegion.Hourly();
             RadioFoundRadios.Hourly();
+            // Radio 0.133.0 (SS5): a radio friend's picture, now and then.
+            RadioSstv.Hourly();
             // Radio 0.66.0: a friendly group on a home map brings the QSL cards awaited by the bureau.
             RadioQsl.Bureau();
             // Radio 0.70.0: rare stations on the air, and listener cards.
