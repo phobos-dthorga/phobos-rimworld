@@ -231,6 +231,15 @@ class LoraExperimentTests(unittest.TestCase):
     def test_a_thin_sprite_never_collapses_to_nothing(self):
         self.assertEqual(lora_experiment.fit_long_side(1, 1000), (16, 1024))
 
+    def test_the_tally_counts_each_style_models_picks_against_its_tries(self):
+        v2 = {'lora': 'phobos-private-house-v2.safetensors', 'date': '2026-12-02T03:00:00'}
+        old = {'lora': 'phobos-private-vanilla.safetensors', 'date': '2026-11-05T01:00:00'}
+        picked = [(v2, 'n22-icon'), (old, 'n4-icon')]
+        tried = [(v2, 'n22-icon'), (v2, 'n22-icon'), (old, 'n4-icon'), ({'date': '2026-11-07'}, 'n3-depth'), (v2, 'cmp-whip-house-v2-refs')]
+        self.assertEqual(lora_experiment.tally_rows(picked, tried),
+                         [('house-v2', 1, 3, '2026-12-02', '2026-12-02'), ('vanilla', 1, 2, '2026-11-05', '2026-11-05'),
+                          ('none', 0, 1, '2026-11-07', '2026-11-07')])
+
     def test_captions_describe_the_subject_after_the_trigger(self):
         self.assertEqual(lora_experiment.caption_for('HospitalBed_south', 'phobosvanilla'), 'phobosvanilla, hospital bed')
         self.assertEqual(lora_experiment.caption_for('MedicineUltratech_a', 'phobosvanilla'), 'phobosvanilla, medicine ultratech')

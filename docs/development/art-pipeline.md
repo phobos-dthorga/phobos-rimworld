@@ -37,7 +37,7 @@ Verified against the records on 17 Nov 2026 (the engine named in each texture's 
 
 | What | Route | Engine in a request | Since | Where it is recorded |
 | --- | --- | --- | --- | --- |
-| Machines, furniture, items and button icons | Local: ComfyUI on the owner's graphics card, **FLUX.2 Klein 4B base with references** (our stand-in drawings and picks, and the game's sprites, which never leave the PC), often with the **private v1 style model** | `klein-base` | 5 Nov 2026 | [Models](#models), [art backlog](art-backlog.md) |
+| Machines, furniture, items and button icons | Local: ComfyUI on the owner's graphics card, **FLUX.2 Klein 4B base with references** (our stand-in drawings and picks, and the game's sprites, which never leave the PC), with **house-v2**, the style model trained on our own picks (owner, 1 Dec 2026; [Style training](#style-training)) | `klein-base` | 5 Nov 2026 | [Models](#models), [art backlog](art-backlog.md) |
 | Vehicle bodies, their overlays, fittings and parts, and some vehicle icons | Paid: **the OpenAI image API** (gpt-image-2), with only our own art as references | `openai` | 8 Nov 2026, the owner's pick | [Paid generation rules](paid-image-generation-rules.md) |
 | Vehicle east and south facings, paint masks and the 64 px icon | Code, from the north body: `scripts/art/export_vehicle.py` turns it, so the facings never drift | none | 8 Nov 2026 | [Vehicle paint masks](vehicle-paint-masks.md) |
 | Workshop preview backgrounds | Local: **Flux.1-schnell**; the names are added by `scripts/art/make_preview.py`. Z-Image (`zimage`) was tried for backgrounds; all seven shipped previews are Flux.1-schnell | `schnell` | 19 Oct 2026 | [Preview backgrounds](../../assets/phobos-previews/README.md) |
@@ -233,6 +233,18 @@ machine or item has a Def.
 **Exporting:** `scripts/art/export_sprite.py` clears only the white background now, because clearing all white made the burn bed's mattress see-through. Use `--all-white` where background shows through the object, as with the stand's loop of tube.
 
 ### Style training
+
+**The style model in use is house-v2** (owner, 1 Dec 2026: "let's use house-v2 from now on and measure its further results as we go"):
+new local icon requests name `"lora": "phobos-private-house-v2.safetensors"` with the trigger word `phobosdthorga` in place of
+`phobosvanilla`, and keep their references. It was trained on night 21 from the 197 local pictures on `art-masters`, with house-v1's
+settings (`lora_experiment.py picks`). Against house-v1 it drew bigger, bolder icons that fill the frame, but neither fixed subjects
+the base model does not know (a loading coil, a Yagi): **those still go to the paid route**. The older models stay on disk for
+comparison.
+
+**How well each model does is `python scripts/art/lora_experiment.py tally`**: each style model's pictures picked (on `art-masters`)
+against all its tries (both art branches), leaving out requests named `cmp-*`, which are drawn only to compare. On 1 Dec 2026, before
+house-v2's first night: the vanilla model 158 of 711 (22%), house-v1 15 of 65 (23%). Fetch both branches first; tries count only once
+archived.
 
 **Two fixes the first real run needed (5 Nov 2026, on the 12 GB card):**
 

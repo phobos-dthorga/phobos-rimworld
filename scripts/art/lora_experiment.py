@@ -338,16 +338,50 @@ def compare(request_file, work, name, trigger):
     print(f'{len(requests)} comparison requests in {target}, using {outputs[-1].name}')
 
 
+COMPARISON_PREFIX = 'cmp-'  # Requests drawn only to compare style models (house-v2-comparison.json): never meant to ship.
+
+
+def tally_rows(picked, tried):
+    """The pick rate of each style model (owner, 1 Dec 2026: "measure its further results as we go"). Both arguments are lists of
+    (record, request name) for local pictures: picked from art-masters, tried from art-references plus the picked ones. A style model
+    is the record's `lora`, or "none" for references alone. Comparison requests are left out, since nobody meant to pick them.
+    Returns rows of (model, picked, tried, first date, last date), most tried first."""
+    counts = {}
+    for kept, pictures in ((True, picked), (False, tried)):
+        for record, request in pictures:
+            if request.startswith(COMPARISON_PREFIX):
+                continue
+            model = Path(record.get('lora') or 'none').stem.replace('phobos-private-', '')
+            row = counts.setdefault(model, {'picked': 0, 'tried': 0, 'dates': []})
+            row['picked' if kept else 'tried'] += 1
+            if record.get('date'):
+                row['dates'].append(str(record['date'])[:10])
+    rows = [(model, row['picked'], row['picked'] + row['tried'], min(row['dates'], default=''), max(row['dates'], default=''))
+            for model, row in counts.items()]
+    return sorted(rows, key=lambda row: -row[2])
+
+
+def tally(masters='origin/art-masters', references='origin/art-references'):
+    """Prints each style model's pick rate across the two art branches. Fetch the branches first for the newest picks."""
+    picked = [(record, request) for _, record, request in branch_picks(masters)]
+    tried = [(record, request) for _, record, request in branch_picks(references)]
+    print(f'| Style model | Picked | Tried | Pick rate | First | Last |\n| --- | --- | --- | --- | --- | --- |')
+    for model, kept, total, first, last in tally_rows(picked, tried):
+        print(f'| {model} | {kept} | {total} | {kept / total:.0%} | {first} | {last} |')
+    print(f'\nLocal pictures only, from {masters} (picked) and {references} (not picked); requests named {COMPARISON_PREFIX}* left out. '
+          'Pictures not yet archived count nowhere.')
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('step', choices=('requests', 'assemble', 'compare', 'compare-models', 'retrain', 'install', 'picks'))
-    parser.add_argument('source', help='a folder of PNGs; for compare, a request file; for retrain, the earlier experiment name; '
-                        'for picks, an art branch such as origin/art-masters; for install, anything (-)')
+    parser.add_argument('step', choices=('requests', 'assemble', 'compare', 'compare-models', 'retrain', 'install', 'picks', 'tally'))
+    parser.add_argument('source', nargs='?', help='a folder of PNGs; for compare, a request file; for retrain, the earlier experiment '
+                        'name; for picks, an art branch such as origin/art-masters; for install, anything (-); tally takes none')
     parser.add_argument('--low-vram', choices=('on', 'off'), help='the text encoder squeezed for a small card (default on); '
                         'picks with off also writes config-lowvram.yaml as a fallback')
     parser.add_argument('--tag', action='append', default=[], help='picks: PATTERN=WORDS, words added to the caption of every '
                         'branch path the glob pattern matches; repeatable')
-    parser.add_argument('--name', required=True)
+    parser.add_argument('--name', help='the experiment; every step but tally needs it')
     parser.add_argument('--trigger', default='phobosstyle')
     parser.add_argument('--steps', type=int)
     parser.add_argument('--lr', type=float)
@@ -356,6 +390,11 @@ def main(argv=None):
     parser.add_argument('--caption-suffix', default='', help='assemble: words added to every caption, such as the fixed view phrase')
     parser.add_argument('--loras', default='', help='compare-models: comma-separated LoRA file names')
     args = parser.parse_args(argv)
+    if args.step == 'tally':
+        tally()
+        return 0
+    if not args.name or not args.source:
+        parser.error(f'{args.step} needs a source and --name')
     work = WORK_ROOT / args.name
     if args.step == 'requests':
         write_requests(args.source, work)
