@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "description": "Rules this repository keeps in one place (the owner's cards of 1 Dec 2026: lock in the code tidy, and a new copy fails the gate). The rounds that gathered them: docs/development/code-tidy-2026-12-01.md and docs/development/radio-on-the-go.md.",
+  "guards": [
+    {
+      "id": "vehicle-at-rest",
+      "rule": "A 'not while it is moving' refusal asks whether the vehicle is at rest (not moving and not flying), never its pather by hand.",
+      "use": "VehicleMotion.AtRest (src/PhobosFramework.Vehicles/Service/VehicleMotion.cs)",
+      "pattern": "vehiclePather\\s*(?:is\\s*\\{\\s*Moving:\\s*true\\s*\\}|\\??\\.Moving\\b)[^;{]*\\)\\s*return\\s+\"",
+      "files": [
+        "src/PhobosFramework.Vehicles/**/*.cs",
+        "src/PhobosFramework.Vehicles.*/**/*.cs",
+        "src/PhobosRadio.Vehicles/**/*.cs"
+      ],
+      "strings": true,
+      "except": [
+        {
+          "path": "src/PhobosFramework.Vehicles/Sling/WaterDrop.cs",
+          "why": "a helicopter drops water in flight: only rolling refuses it, never flying"
+        },
+        {
+          "path": "src/PhobosFramework.Vehicles/Flight/CompPhobosFlight.cs",
+          "why": "take-off refuses a vehicle still rolling on the ground; flight has its own named states (FlightStates)"
+        },
+        {
+          "path": "src/PhobosFramework.Vehicles/Service/FleetService.cs",
+          "why": "a status line saying what the vehicle is doing, not a refusal"
+        }
+      ]
+    },
+    {
+      "id": "caravan-moving-helper",
+      "rule": "Whether a vehicle or a caravan is travelling has one answer; no feature keeps its own Moving helper.",
+      "use": "VehicleMotion.Moving (src/PhobosFramework.Vehicles/Service/VehicleMotion.cs)",
+      "pattern": "static\\s+bool\\s+Moving\\s*\\(",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosFramework.Vehicles/Service/VehicleMotion.cs",
+          "why": "the shared place itself"
+        },
+        {
+          "path": "src/PhobosRadio.Vehicles/VehicleHf.cs",
+          "why": "whether its engines run for the HF set, which counts flight; asks VehicleMotion for the rest"
+        }
+      ]
+    },
+    {
+      "id": "systems-lookup",
+      "rule": "Finding a vehicle's systems off the map uses the one lookup that falls back, never 'Of(...) ?? GetComp' by hand.",
+      "use": "CompPhobosVehicleSystems.Anywhere (src/PhobosFramework.Vehicles/Systems/CompPhobosVehicleSystems.cs)",
+      "pattern": "\\.Of\\([^)]*\\)\\s*\\?\\?\\s*[^;]*GetComp<CompPhobosVehicleSystems>",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosFramework.Vehicles/Systems/CompPhobosVehicleSystems.cs",
+          "why": "the shared place itself"
+        }
+      ]
+    },
+    {
+      "id": "send-nearest-vehicle",
+      "rule": "A vehicle's 'send someone' button sends through the shared sender, which picks the nearest colonist with working hands and says who went.",
+      "use": "VehicleSend.Nearest (src/PhobosFramework.Vehicles/Service/VehicleSend.cs)",
+      "pattern": "SendNearest\\.Find\\(",
+      "files": [
+        "src/PhobosFramework.Vehicles/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosFramework.Vehicles/Service/VehicleSend.cs",
+          "why": "the shared place itself"
+        },
+        {
+          "path": "src/PhobosFramework.Vehicles/Service/FireFighting.cs",
+          "why": "the extinguisher uses it from aboard or sends someone, with its own words (the code tidy record, left on purpose)"
+        }
+      ]
+    },
+    {
+      "id": "hand-made-tick-cache",
+      "rule": "An answer kept by game tick goes through TickCache, which ignores answers from a later tick and is emptied when a game starts or loads.",
+      "use": "Phobos.Framework.Persistence.TickCache (src/PhobosFramework/Persistence/TickCache.cs)",
+      "pattern": "Dictionary<[^;=]*\\(\\s*int\\s+tick\\b",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosFramework/Persistence/TickCache.cs",
+          "why": "the shared place itself"
+        },
+        {
+          "path": "src/PhobosFramework.Vehicles/Service/JamFields.cs",
+          "why": "already guarded against the clock going back, and pruned of closed maps (the code tidy record)"
+        },
+        {
+          "path": "src/PhobosFramework.Vehicles/SetOut/CaravanCooking.cs",
+          "why": "kept inside the world component, so it goes with the game, and guarded against the clock going back"
+        },
+        {
+          "path": "src/PhobosRadio.Vehicles/ConvoyRemoteReach.cs",
+          "why": "waiting: round two's radio work moves it onto TickCache (the owner's cards of 1 Dec 2026); remove this line when it has"
+        },
+        {
+          "path": "src/PhobosRadio.Vehicles/CrossBand.cs",
+          "why": "waiting: round two's radio work moves it onto TickCache (the owner's cards of 1 Dec 2026); remove this line when it has"
+        },
+        {
+          "path": "src/PhobosRadio.Vehicles/VehicleHf.cs",
+          "why": "waiting: round two's radio work moves it onto TickCache (the owner's cards of 1 Dec 2026); remove this line when it has"
+        },
+        {
+          "path": "src/PhobosRadio/Services/FactionDoctors.cs",
+          "why": "waiting: round two's radio work moves it onto TickCache (the owner's cards of 1 Dec 2026); remove this line when it has"
+        },
+        {
+          "path": "src/PhobosRadio/Services/RadioAdvice.cs",
+          "why": "waiting: round two's radio work moves it onto TickCache (the owner's cards of 1 Dec 2026); remove this line when it has"
+        },
+        {
+          "path": "src/PhobosRadio/Services/RadioDigital.cs",
+          "why": "waiting: round two's radio work moves it onto TickCache (the owner's cards of 1 Dec 2026); remove this line when it has"
+        },
+        {
+          "path": "src/PhobosRadio/Services/RadioDiplomacy.cs",
+          "why": "waiting: round two's radio work moves it onto TickCache (the owner's cards of 1 Dec 2026); remove this line when it has"
+        },
+        {
+          "path": "src/PhobosRadio/Services/RadioTuner.cs",
+          "why": "waiting: round two's radio work moves it onto TickCache (the owner's cards of 1 Dec 2026); remove this line when it has"
+        }
+      ]
+    },
+    {
+      "id": "radio-can-talk",
+      "rule": "Whether someone can use a radio by voice is one rule; radio code never reads the Talking capacity by hand.",
+      "use": "RadioUsers.Able / Talks / Hears (src/PhobosRadio/Services/RadioUsers.cs)",
+      "pattern": "CapableOf\\(\\s*PawnCapacityDefOf\\.Talking\\s*\\)",
+      "files": [
+        "src/PhobosRadio/**/*.cs",
+        "src/PhobosRadio.*/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosRadio/Services/RadioUsers.cs",
+          "why": "the shared place itself"
+        }
+      ]
+    },
+    {
+      "id": "radio-desk-seat",
+      "rule": "A radio desk job sits down through the shared seated step, never by walking to its seat by hand.",
+      "use": "JobDriver_PhobosAtDesk (src/PhobosRadio/Work/AtDesk.cs)",
+      "pattern": "RadioSeats\\.GoTo\\(",
+      "files": [
+        "src/PhobosRadio/**/*.cs",
+        "src/PhobosRadio.*/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosRadio/Work/AtDesk.cs",
+          "why": "the shared place itself"
+        },
+        {
+          "path": "src/PhobosRadio/Services/RadioSeats.cs",
+          "why": "where the walk is defined"
+        }
+      ]
+    },
+    {
+      "id": "caravan-hands",
+      "rule": "Who in a caravan can be put to work is one rule: colonists and slaves of the player's, alive and up, never prisoners or guests.",
+      "use": "Phobos.Framework.WorldMap.CaravanHands (src/PhobosFramework/WorldMap/CaravanHands.cs)",
+      "pattern": "PawnsListForReading\\s*\\.\\s*(?:Where|FirstOrDefault)\\([^;]*(?:IsColonist|Faction\\s*==\\s*Faction\\.OfPlayer)[^;]*(?:skills|WorkTagIsDisabled|WorkTypeIsDisabled)",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosFramework/WorldMap/CaravanHands.cs",
+          "why": "the shared place itself"
+        }
+      ]
+    }
+  ]
+}

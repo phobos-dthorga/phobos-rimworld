@@ -179,7 +179,7 @@ public static class VehicleHf
     /// <summary>A person of the player's who can work a radio: not downed, and able to talk.</summary>
     internal static bool Able(Pawn pawn) =>
         pawn.Faction == Faction.OfPlayer && pawn.RaceProps.Humanlike && !pawn.Dead && !pawn.Downed
-        && pawn.health.capacities.CapableOf(PawnCapacityDefOf.Talking);
+        && RadioUsers.Talks(pawn);
 
     /// <summary>Whether any vehicle of this convoy carries an HF set, working or not: so the convoy has its radio button.</summary>
     public static bool AnyIn(Caravan convoy) =>

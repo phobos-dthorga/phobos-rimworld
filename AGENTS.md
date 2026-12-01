@@ -118,6 +118,8 @@ Use the tool before reading raw files; how to use each is in [`scripts/AGENTS.md
 | Whether textures need encoding | `python scripts/textures.py` |
 | What is safely copied; copying trainings and models | `python scripts/safe-copies.py` |
 | Harmony targets and by-name lookups | `python scripts/check-targets.py` |
+| Whether a rule we keep in one place has a new copy | `python -m phobos_modkit code guards --root ../../..` (from `external/phobos-modkit/python`; the gate's "code guards") |
+| Which blocks of our code repeat, and which copies have drifted apart | `python -m phobos_modkit code repeats --root ../../..` (same folder; a report, never a gate failure) |
 | The generated tables in our docs (projects, Harmony patches, mod needs) | `python scripts/doc-tables.py` (`--write`) |
 
 ## Git and publication boundaries
