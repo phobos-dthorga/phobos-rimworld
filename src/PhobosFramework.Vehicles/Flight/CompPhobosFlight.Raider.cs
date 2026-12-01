@@ -197,8 +197,7 @@ public partial class CompPhobosFlight
             if (!pawn.Dead && !pawn.Destroyed) Find.WorldPawns.PassToWorld(pawn, PawnDiscardDecideMode.Decide);
         }
         raider = null;
-        state = FlightState.Ground;
-        FlightRegistry.Remove(this);
+        ResetToGround();
         StopTicking();
         v.Destroy(DestroyMode.Vanish);
     }

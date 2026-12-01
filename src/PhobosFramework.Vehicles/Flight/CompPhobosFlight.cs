@@ -354,8 +354,23 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
     /// <summary>Back to the ground state with nothing under way: no target, landing, circle, roll, journey or raid.</summary>
     void Grounded()
     {
-        EndFlightSound();
         ReturnLinesAboard();
+        ResetToGround();
+        raider = null;
+        drop = null;
+        StopTicking();
+    }
+
+    /// <summary>
+    /// The one reset to the ground state (Framework 0.399.0; docs/development/code-tidy-2026-12-01.md, round two): its sound ended, standing
+    /// still and level, no target, landing, circle, roll, journey or arrival, and out of the airborne list. Every way out of the air asks it:
+    /// put down on a map, handed over to the world map, taken off a removed map, a raider gone over the edge, and despawned in the air. Each
+    /// keeps its own steps (the lines, a drop, the raid, the tick). Before, five copies each cleared their own share; the removed map's left a
+    /// landing, a rolling landing and a journey behind.
+    /// </summary>
+    void ResetToGround()
+    {
+        EndFlightSound();
         state = FlightState.Ground;
         climb = 0f;
         speed = 0f;
@@ -366,12 +381,10 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         rollFromX = rollFromZ = float.NaN;
         departNodes = null;
         departAction = null;
-        raider = null;
-        drop = null;
         inTransit = false;
         hoverCosted = false;
         Vehicle.Transform.rotation = 0f;
-        StopTicking();
+        FlightRegistry.Remove(this);
     }
 
     public override void OnDestroy()
@@ -678,16 +691,9 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         departAction = null;
         // Framework 0.288.0: a drop cut short by the edge ends here; what did not go stays aboard for home.
         EndDrop(null);
-        state = FlightState.Ground;
-        climb = 0f;
-        speed = 0f;
-        ClearTarget();
-        orbitX = orbitZ = float.NaN;
-        v.Transform.rotation = 0f;
-        FlightRegistry.Remove(this);
+        ResetToGround();
         StopTicking();
         Seen.Note("aircraft.flight-departed", v);
-        EndFlightSound();
         // Fault-read H2 (Framework 0.163.0): patients on its litters stay aboard; the litter would set them down as it despawns.
         v.GetComp<CompPhobosLitter>()?.HoldThroughDespawn();
         v.DeSpawn(DestroyMode.Vanish);
@@ -1602,29 +1608,19 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
     void PutDown(IntVec3 cell, Rot4 rot)
     {
         VehiclePawn v = Vehicle;
-        EndFlightSound();    // Framework 0.174.0
-        state = FlightState.Ground;
-        climb = 0f;
-        speed = 0f;
-        ClearTarget();
-        landCell = IntVec3.Invalid;
-        landRolling = false;
-        orbitX = orbitZ = float.NaN;
-        v.Transform.rotation = 0f;
+        ResetToGround();
         CellRect was = v.OccupiedRect();
         v.FullRotation = new Rot8(rot);
         if (v.Position != cell) v.Position = cell;
         // Fault-read F7 (Framework 0.163.0): the ground it left and the ground it stands on now.
         RecalculatePathCost(v, was);
         RecalculatePathCost(v, v.OccupiedRect());
-        hoverCosted = false;
         Vector3 c = v.TrueCenter();
         x = c.x;
         z = c.z;
         heading = rot.AsAngle;
         v.vehiclePather.ResetToCurrentPosition();
         v.DrawTracker.tweener.ResetTweenedPosToRoot();
-        FlightRegistry.Remove(this);
         // A raiders' aircraft goes on thinking on the ground (Framework 0.157.0); rotors still turning run down first (Framework 0.173.0).
         if (raider == null && !RotorsWantTicks) StopTicking();
         // Framework 0.161.0: down with a load still on the hook (its release off when it came down): set down beside it.

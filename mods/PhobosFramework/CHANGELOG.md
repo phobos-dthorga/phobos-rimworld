@@ -65,6 +65,9 @@ Split attention
 - **The flight buttons ask the orders' own refusals** (the owner's card, "flight buttons"): each order's allowed flight states are named in one
   place, and the buttons no longer keep their own list. Land is now offered while an aircraft is still lifting off, as the order always
   allowed, and is greyed with its reason while a load hangs on the hook. Not yet tested in game.
+- **An aircraft in the air over a map that closes forgets its landing** (the owner's card, "flight reset"): every way out of the air now
+  goes through one reset to the ground. Before, the closing map's path kept a landing spot, a rolling landing and its roll start, which a
+  later flight could pick up. Not yet tested in game.
 
 ### Save compatibility
 

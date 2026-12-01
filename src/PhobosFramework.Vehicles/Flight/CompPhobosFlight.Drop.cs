@@ -123,15 +123,8 @@ public partial class CompPhobosFlight
         }
         Map map = v.Map;
         PlanetTile tile = map.Tile;
-        state = FlightState.Ground;
-        climb = 0f;
-        speed = 0f;
-        ClearTarget();
-        orbitX = orbitZ = float.NaN;
-        v.Transform.rotation = 0f;
-        FlightRegistry.Remove(this);
+        ResetToGround();
         StopTicking();
-        EndFlightSound();
         v.GetComp<CompPhobosLitter>()?.HoldThroughDespawn();
         v.DeSpawn(DestroyMode.Vanish);
         map.GetDetachedMapComponent<VehiclePositionManager>()?.ReleaseClaimed(v);
