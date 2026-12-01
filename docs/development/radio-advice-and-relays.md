@@ -267,6 +267,9 @@ flowchart LR
 - [Life on the air](radio-life-on-the-air.md#repeaters-and-relays-where-each-row-leans-on-them): nets that stay one net through a
   repeater, the roll call, the evening call home, a call for help, a person as a relay, the regional net, and the owner's answer that a
   call nobody hears is solved by repeaters and relays, not a setting (RN2 to RN33).
+- [Radio on the go](radio-on-the-go.md#1-one-route-for-every-call-the-owners-question) (Radio 0.135.0): a call made while
+  working rides on the hand-held being served by a station, and a long call is carried on by that station or another in its room, so a
+  repeater or relay that keeps a colonist in touch is what lets them talk, advise or call a faction without leaving their work.
 - [Radio watch, as built](radio-life-on-the-air.md#as-built-radio-framework-0730-28-nov-2026-slice-2-the-operator-decides) (Radio
   0.73.0): a colonist whose hand-held is in touch, directly or through a vehicle's cross-band, counts as listening for calls, so a
   repeater or relay that keeps a hand-held in touch keeps the colony from missing them.

@@ -50,16 +50,7 @@ public class JobDriver_PhobosSendSstv : JobDriver
         yield return send;
         yield return Toils_General.Do(() =>
         {
-            if (settlement?.Faction is not { } faction) return;
-            Map map = job.targetA.Thing.Map;
-            FactionDoctorLink? link = FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.StationEnds(map), faction);
-            if (link == null || link.Settlement != settlement)
-            {
-                Messages.Message("PhobosRadioSstv_Lost".Translate(pawn.LabelShort.Named("NAME")).Resolve(), new LookTargets(pawn), MessageTypeDefOf.NeutralEvent,
-                    historical: false);
-                return;
-            }
-            RadioSstv.Swapped(pawn, job.targetA.Thing, settlement, friend, (float)link.MarginDb);
+            if (settlement != null) RadioSstv.SendDone(pawn, job.targetA.Thing, settlement, friend);
         });
     }
 
@@ -78,18 +69,10 @@ public static class SendSstvMenu
     public static IEnumerable<FloatMenuOption> For(CompRadio station, Pawn pawn)
     {
         if (!pawn.IsColonistPlayerControlled || station.parent.Map != pawn.Map || !station.Props.isStation) yield break;
-        Map map = pawn.Map;
-        var targets = new List<(string Label, Settlement Settlement, Pawn? Friend)>();
-        if (RadioFriends.Of(pawn)?.Friend is { Dead: false, Faction: { } faction } friend
-            && FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.StationEnds(map), faction) is { } friendLink)
-            targets.Add(("PhobosRadioSstv_MenuFriend".Translate(friend.LabelShort.Named("FRIEND")).Resolve(), friendLink.Settlement, friend));
-        foreach (FactionDoctorLink link in RadioDiplomacy.InReach(map).Take(6))
-            targets.Add(("PhobosRadioSstv_MenuSettlement".Translate(link.Settlement.LabelCap.Named("SETTLEMENT"), link.Faction.Name.Named("FACTION")).Resolve(),
-                link.Settlement, null));
+        var targets = Targets(pawn, pawn.Map);
         if (targets.Count == 0) yield break;
-        string? refused = (!RadioSstv.CanSend(station.parent) ? "PhobosRadioSstv_NeedsInterface".Translate().Resolve() : null)
-            ?? (!RadioFlare.Works(station.parent) ? "CannotUseNoPower".Translate().Resolve() : null)
-            ?? (!RadioSeats.CanSit(pawn, station.parent) ? "PhobosRadioCall_NoSeat".Translate().Resolve() : null);
+        // Radio 0.135.0: the route's answer, the same a hand-held gets.
+        string? refused = RadioRoutes.AtDesk(pawn, station.parent, RadioCallNeeds.Sstv);
         Thing desk = station.parent;
         foreach (var target in targets)
         {
@@ -105,6 +88,20 @@ public static class SendSstvMenu
                 JobDriver_PhobosSendSstv.Pending = null;
             });
         }
+    }
+
+    /// <summary>Whom a colonist can send a picture to from this map: their radio friend, and the settlements the stations reach (up to six).
+    /// The desk's menu and the hand-held's ask the same list (Radio 0.135.0).</summary>
+    public static List<(string Label, Settlement Settlement, Pawn? Friend)> Targets(Pawn pawn, Map map)
+    {
+        var targets = new List<(string Label, Settlement Settlement, Pawn? Friend)>();
+        if (RadioFriends.Of(pawn)?.Friend is { Dead: false, Faction: { } faction } friend
+            && FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.StationEnds(map), faction) is { } friendLink)
+            targets.Add(("PhobosRadioSstv_MenuFriend".Translate(friend.LabelShort.Named("FRIEND")).Resolve(), friendLink.Settlement, friend));
+        foreach (FactionDoctorLink link in RadioDiplomacy.InReach(map).Take(6))
+            targets.Add(("PhobosRadioSstv_MenuSettlement".Translate(link.Settlement.LabelCap.Named("SETTLEMENT"), link.Faction.Name.Named("FACTION")).Resolve(),
+                link.Settlement, null));
+        return targets;
     }
 }
 

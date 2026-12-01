@@ -21,5 +21,7 @@ public static class CarriedRadioButton
         if (!RadioNet.Counts(pawn) || PawnHandhelds.Carried(pawn) is not { } radio) yield break;
         RadioNet.For(pawn.Map).TryGetBest(pawn, out var link);
         yield return SignalGizmo.ForHandheld(radio, link);
+        // Radio 0.135.0: the calls it can make while its carrier works.
+        if (pawn.IsColonistPlayerControlled) yield return HandheldCalls.Button(pawn);
     }
 }

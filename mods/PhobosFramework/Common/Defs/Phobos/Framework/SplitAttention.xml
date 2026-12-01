@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Framework 0.399.0 (Phobos.Framework.Work.SplitAttention; the owner's card of 1 Dec 2026, for the radio's calls on the go: "small cut,
+       close calls"). Held while a person does something that needs close attention beside their work, such as talking someone through
+       surgery by radio. The 15% is the agent's authored figure, a gameplay choice. Not yet tested in game. -->
+  <HediffDef>
+    <defName>PhobosSplitAttention</defName>
+    <label>split attention</label>
+    <description>Doing two things at once: their own work, and something beside it that needs close attention, such as talking someone through their work by radio. Everything they do goes a little slower until it ends.</description>
+    <hediffClass>Phobos.Framework.Work.Hediff_SplitAttention</hediffClass>
+    <defaultLabelColor>(0.75, 0.8, 0.95)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <statFactors>
+          <WorkSpeedGlobal>0.85</WorkSpeedGlobal>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

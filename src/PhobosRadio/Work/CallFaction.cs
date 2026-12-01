@@ -15,7 +15,7 @@ namespace Phobos.Radio.Work;
 public class JobDriver_PhobosCallFaction : JobDriver, IRadioDeskCall
 {
     /// <summary>How long the colonist stays on the line once the call opens, holding the channel (authored: a game minute or so).</summary>
-    const int OnTheLineTicks = 120;
+    const int OnTheLineTicks = FactionCallOnTheGo.OnTheLineTicks;
 
     private IntVec3 seat = IntVec3.Invalid;
     private bool calling;
@@ -102,14 +102,6 @@ public static class CallFactionMenu
         if (!any) yield return new FloatMenuOption("PhobosRadioCall_MenuNone".Translate(), null);
     }
 
-    /// <summary>Why this colonist cannot call from this desk now, or null.</summary>
-    static string? Refusal(Thing desk, Pawn pawn)
-    {
-        if (!Phobos.Radio.Services.RadioFlare.Works(desk)) return "CannotUseNoPower".Translate();
-        if (!pawn.health.capacities.CapableOf(PawnCapacityDefOf.Talking)) return "PhobosRadioCall_CannotTalk".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
-        if (pawn.skills?.GetSkill(SkillDefOf.Social) is { TotallyDisabled: true }) return "CannotPrioritizeWorkTypeDisabled".Translate(SkillDefOf.Social.LabelCap);
-        if (!RadioSeats.CanSit(pawn, desk)) return "PhobosRadioCall_NoSeat".Translate();
-        if (!RadioNet.For(desk.Map).DeskHasRoom(desk)) return "PhobosRadioCall_NoChannel".Translate();
-        return null;
-    }
+    /// <summary>Why this colonist cannot call from this desk now, or null: the route's answer (Radio 0.135.0), the same a hand-held gets.</summary>
+    static string? Refusal(Thing desk, Pawn pawn) => RadioRoutes.AtDesk(pawn, desk, RadioCallNeeds.FactionCall);
 }

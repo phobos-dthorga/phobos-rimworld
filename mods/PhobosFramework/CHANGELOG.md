@@ -25,6 +25,20 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.399.0] - 2026-12-01 - Draft
+
+Split attention
+
+### Added
+
+- **Split attention**, a condition any of our mods may give a colonist while they do something that needs close attention beside their
+  work: shown in the health tab, it slows all their work by about 15% until it ends. The radio's calls on the go are its first use
+  (advising and teaching by radio while working). Not yet tested in game.
+
+### Save compatibility
+
+- Safe to add to a save; the condition is saved with the colonist and goes by itself when nothing holds it.
+
 ## [0.398.1] - 2026-12-01 - Draft
 
 Convoys keep their route through a bog or an ambush wait

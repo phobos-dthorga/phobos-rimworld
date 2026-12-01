@@ -231,6 +231,8 @@ public class CompRadio : ThingComp
         var net = RadioNet.For(wearer.Map);
         net.TryGetBest(wearer, out var link);
         yield return SignalGizmo.ForHandheld(this, link);
+        // Radio 0.135.0: every call this hand-held can make while its wearer works, through the stations it reaches.
+        if (wearer.IsColonistPlayerControlled && PawnHandhelds.First(wearer) == this) yield return Phobos.Radio.UI.HandheldCalls.Button(wearer);
     }
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()

@@ -147,15 +147,22 @@ public static class RadioNeighbours
             Messages.Message("PhobosRadioNeighbour_CannotNow".Translate(colonist.LabelShort.Named("COLONIST")).Resolve(), MessageTypeDefOf.RejectInput, historical: false);
             return;
         }
-        Thing? desk = RadioAdvice.InTouch(colonist) ? null : RadioAdvice.NearestDesk(colonist, RadioNet.For(colonist.Map));
+        // Radio 0.135.0 (OG2): on a hand-held in touch, the call runs beside whatever the colonist is doing.
+        bool onTheGo = RadioCallsOnTheGo.CanTake(colonist);
+        Thing? desk = onTheGo ? null : RadioAdvice.NearestDesk(colonist, RadioNet.For(colonist.Map));
         callFaction[colonist] = faction;
         callSkill[colonist] = skill;
         if (passTo != null) relayTo[colonist] = passTo;
-        Job job = JobMaker.MakeJob(RadioNeighbourDefOf.PhobosRadio_NeighbourCallJob, desk == null ? LocalTargetInfo.Invalid : desk);
         // Radio 0.68.0: a call from a ham shack goes a little faster.
         int ticks = passTo != null ? RadioRulesDef.Current.regionalCallTicks : RadioRulesDef.Current.neighbourCallTicks;
-        job.count = (int)(ticks / HamShack.Factor(desk ?? colonist));
-        colonist.jobs.StartJob(job, JobCondition.InterruptForced, null, resumeCurJobAfterwards: true);
+        ticks = (int)(ticks / HamShack.Factor(desk ?? colonist));
+        if (onTheGo) RadioCallsOnTheGo.Start(new NeighbourCallOnTheGo(), colonist, RadioNet.For(colonist.Map).ServedBy(colonist), ticks);
+        else
+        {
+            Job job = JobMaker.MakeJob(RadioNeighbourDefOf.PhobosRadio_NeighbourCallJob, desk == null ? LocalTargetInfo.Invalid : desk);
+            job.count = ticks;
+            colonist.jobs.StartJob(job, JobCondition.InterruptForced, null, resumeCurJobAfterwards: true);
+        }
         // Radio 0.38.0: a call with a settlement earns its QSL card, the first time.
         // Radio 0.62.0: the link the stations hold to that faction, kept a while by the search, gives the card its band and mode.
         // Radio 0.94.0: and the log entry its contact's details, for the Log tab's logbook columns.

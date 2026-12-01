@@ -127,7 +127,8 @@ public static class RadioAir
     public static bool OnAir(Pawn pawn) => Of(pawn) != null || OnAirByJob(pawn);
 
     private static bool OnAirByJob(Pawn pawn) =>
-        pawn.jobs?.curDriver is IRadioDeskCall || RadioAdvice.CallOf(pawn) != null || RadioAdvice.CallBy(pawn) != null;
+        pawn.jobs?.curDriver is IRadioDeskCall || RadioAdvice.CallOf(pawn) != null || RadioAdvice.CallBy(pawn) != null
+        || RadioCallsOnTheGo.Of(pawn) != null;
 
     /// <summary>
     /// Whether this colonist is speaking now, rather than listening: in an over the two take turns; on a call to someone off the map, the

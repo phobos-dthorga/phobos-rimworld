@@ -341,6 +341,26 @@ talk on the radio by themselves** (on by default) switches it all off.
 - **The guard net**: when you draft colonists, their hand-helds go on a channel of their own that takes priority over chatter, so a
   full station never cuts off a fight.
 
+## Calls on the go (from 0.135.0)
+
+**A colonist with a hand-held in touch talks on the radio while they go on working**, as people do with a real hand-held, even mid-job.
+Only a colonist with no hand-held in touch still walks to a desk.
+
+- **By themselves**: evening calls, neighbours' calls, advice by radio and radio-school lessons now run **beside** whatever the
+  colonist is doing. Advising and teaching need **close attention**: while one lasts the colonist has **split attention** (shown in
+  their health tab) and works **about 15% slower**. Chats, evening calls and neighbours' calls cost nothing.
+- **Radio calls button**: select a colonist with a hand-held for every call they can make from where they stand: **call a faction**,
+  **go on the air for the colony**, **work the contest**, **call the expedition**, and **send a picture**. Each line says **through**
+  which station it goes, or why it cannot. While a call is on, the button offers to **hang up**. Working the contest needs close
+  attention too.
+- **Which station carries a call**: the station the hand-held reaches, or **another station in the same room** (a shack's radios are
+  wired together). So an **HF station in the same room as your VHF base station** lets a hand-held work HF contests and expeditions, and
+  a station with the **digital interface** lets it send pictures. That station needs a free channel for a faction call or a broadcast.
+- **Pictures need the slow-scan camera kit at hand** (in the colonist's pack or close by).
+- **Still at the desk**: tuning a station up, the logbook, printing pictures, the radar scope, bouncing off orbit, the vehicle console,
+  and a guest's call home.
+- **Not yet**: colonists **riding in a vehicle** are not on the radio yet.
+
 ## Radio watch and standing orders (from 0.73.0)
 
 **A call from outside is heard only while someone is listening.** That is someone at a station's desk, or an awake colonist, not

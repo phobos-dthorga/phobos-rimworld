@@ -48,8 +48,9 @@ public static class RadioSchool
         if (!teacher.health.capacities.CapableOf(PawnCapacityDefOf.Talking) || !teacher.health.capacities.CapableOf(PawnCapacityDefOf.Hearing)) return false;
         if (teacher.WorkTagIsDisabled(WorkTags.Social) || teacher.skills == null) return false;
         if (Childcare is { } childcare && (teacher.WorkTypeIsDisabled(childcare) || teacher.workSettings == null || !teacher.workSettings.WorkIsActive(childcare))) return false;
-        if (RadioAdvice.CallBy(teacher) != null || RadioAdvice.CallOf(teacher) != null || Teaching(teacher)) return false;
-        return !teacher.Spawned || RadioAdvice.Interruptible(teacher);
+        if (RadioAdvice.CallBy(teacher) != null || RadioAdvice.CallOf(teacher) != null || Teaching(teacher) || RadioCallsOnTheGo.Of(teacher) != null) return false;
+        // Radio 0.135.0 (OG4): on a hand-held in touch, a lesson runs beside the teacher's own work.
+        return !teacher.Spawned || RadioAdvice.Interruptible(teacher) || (RadioCallsOnTheGo.CanTake(teacher) && !RadioAdvice.DoingAdvisableWork(teacher));
     }
 
     /// <summary>
@@ -124,7 +125,9 @@ public static class RadioSchool
     public static bool StillTeaching(Pawn teacher, Pawn child, Map map)
     {
         if (teacher.Dead || teacher.Destroyed || teacher.Downed || !teacher.Awake()) return false;
-        if (teacher.Spawned) return teacher.CurJob is { } job && job.def == RadioSchoolDefOf.PhobosRadio_TeachByRadio && job.targetA.Thing == child;
+        if (teacher.Spawned)
+            return (teacher.CurJob is { } job && job.def == RadioSchoolDefOf.PhobosRadio_TeachByRadio && job.targetA.Thing == child)
+                || RadioCallsOnTheGo.Of(teacher) is LessonOnTheGo { child: { } taught } && taught == child;
         return teacher.GetCaravan() != null && RemoteReach.Of(teacher).Any(home => home.Home == map && home.Speech);
     }
 }
@@ -153,7 +156,10 @@ public class LearningGiver_PhobosRadioSchool : LearningGiver
         RadioSchool.SetTeacher(pawn, teacher);
         if (teacher != null)
             RadioLog.Add(RadioLogKind.Lesson, "PhobosRadioLog_Lesson".Translate(teacher.LabelShort.Named("TEACHER"), pawn.LabelShort.Named("CHILD")).Resolve());
-        if (teacher is { Spawned: true })
+        // Radio 0.135.0 (OG4): a teacher on a hand-held, not sharing the child's desk, teaches beside their own work.
+        if (teacher is { Spawned: true } && teacherDesk == null && RadioCallsOnTheGo.CanTake(teacher))
+            RadioCallsOnTheGo.Start(new LessonOnTheGo { child = pawn }, teacher, RadioNet.For(teacher.Map).ServedBy(teacher), int.MaxValue);
+        else if (teacher is { Spawned: true })
         {
             Job teach = JobMaker.MakeJob(RadioSchoolDefOf.PhobosRadio_TeachByRadio, pawn, teacherDesk == null ? LocalTargetInfo.Invalid : teacherDesk);
             teacher.jobs.StartJob(teach, JobCondition.InterruptForced, null, resumeCurJobAfterwards: true);

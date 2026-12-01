@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Radio 0.135.0: calls on the go, made on a hand-held while the colonist goes on working (docs/development/radio-on-the-go.md). -->
+  <PhobosRadioGo_Button>Radio calls</PhobosRadioGo_Button>
+  <PhobosRadioGo_ButtonDesc>Calls {PAWN} can make on this radio while going on with whatever they are doing: other factions, going on the air for the colony, the contest, the expedition and pictures. Each goes through a station the radio reaches, which must be able to make the call.</PhobosRadioGo_ButtonDesc>
+  <PhobosRadioGo_ButtonDescOn>{PAWN} is on the radio now: {CALL}.</PhobosRadioGo_ButtonDescOn>
+  <PhobosRadioGo_HangUp>Hang up ({CALL})</PhobosRadioGo_HangUp>
+  <PhobosRadioGo_MenuBroadcast>Go on the air for the colony</PhobosRadioGo_MenuBroadcast>
+  <PhobosRadioGo_Through>(through the {STATION})</PhobosRadioGo_Through>
+
+  <PhobosRadioGo_NotInTouch>{PAWN}'s radio reaches no station</PhobosRadioGo_NotInTouch>
+  <PhobosRadioGo_AlreadyOnCall>{PAWN} is already on a call</PhobosRadioGo_AlreadyOnCall>
+  <PhobosRadioGo_NoCameraKit>{PAWN} has no slow-scan camera kit at hand</PhobosRadioGo_NoCameraKit>
+  <PhobosRadioGo_NoCarrier>neither the {STATION} nor a station in its room can make this call ({WHY})</PhobosRadioGo_NoCarrier>
+  <PhobosRadioGo_CannotNow>{PAWN} cannot talk on the radio now</PhobosRadioGo_CannotNow>
+  <PhobosRadioGo_Dropped>{PAWN}'s call dropped ({CALL}): {WHY}.</PhobosRadioGo_Dropped>
+
+  <PhobosRadioGo_LabelEvening>an evening call to {AWAY}</PhobosRadioGo_LabelEvening>
+  <PhobosRadioGo_LabelNeighbour>a neighbour's call</PhobosRadioGo_LabelNeighbour>
+  <PhobosRadioGo_LabelLesson>a lesson for {CHILD}</PhobosRadioGo_LabelLesson>
+  <PhobosRadioGo_LabelAdvice>talking {CARER} through their work</PhobosRadioGo_LabelAdvice>
+  <PhobosRadioGo_LabelFaction>a call to {FACTION}</PhobosRadioGo_LabelFaction>
+  <PhobosRadioGo_LabelBroadcast>on the air for the colony</PhobosRadioGo_LabelBroadcast>
+  <PhobosRadioGo_LabelContest>working the contest</PhobosRadioGo_LabelContest>
+  <PhobosRadioGo_LabelExpedition>calling the expedition</PhobosRadioGo_LabelExpedition>
+  <PhobosRadioGo_LabelSstv>sending a picture to {OTHER}</PhobosRadioGo_LabelSstv>
+</LanguageData>

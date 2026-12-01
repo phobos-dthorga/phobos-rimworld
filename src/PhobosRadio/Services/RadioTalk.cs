@@ -273,15 +273,23 @@ public static class RadioTalk
         return best;
     }
 
-    /// <summary>Whether a colonist at home can make a call now: free, not in bed, doing nothing that may not be put aside, with a hand-held in
-    /// touch or a station's desk to walk to.</summary>
+    /// <summary>Whether a colonist at home can make a call now: free and not in bed, with a hand-held in touch (the call goes on beside their
+    /// work, Radio 0.135.0), or doing nothing that may not be put aside, with a station's desk to walk to.</summary>
     private static bool CanCall(Pawn caller, RadioNet net) =>
-        Free(caller) && !caller.InBed() && RadioAdvice.Interruptible(caller) && (Ready(caller, net) || RadioAdvice.NearestDesk(caller, net) != null);
+        Free(caller) && !caller.InBed()
+        && ((Ready(caller, net) && RadioCallsOnTheGo.CanTake(caller)) || (RadioAdvice.Interruptible(caller) && RadioAdvice.NearestDesk(caller, net) != null));
 
     private static void StartCall(Pawn caller, Pawn away, TalkRule.Tie tie, bool faint, RadioNet net, RadioRulesDef rules)
     {
-        Thing? desk = Ready(caller, net) ? null : RadioAdvice.NearestDesk(caller, net);
-        Job job = JobMaker.MakeJob(RadioTalkDefOf.PhobosRadio_EveningCall, desk == null ? LocalTargetInfo.Invalid : desk);
+        // Radio 0.135.0 (OG1): on a hand-held in touch, the call runs beside whatever the caller is doing.
+        if (Ready(caller, net) && RadioCallsOnTheGo.CanTake(caller))
+        {
+            RadioCallsOnTheGo.Start(new EveningCallOnTheGo { away = away, tie = (int)tie, faint = faint }, caller, net.ServedBy(caller), rules.talkEveningCallTicks);
+            return;
+        }
+        Thing? desk = RadioAdvice.NearestDesk(caller, net);
+        if (desk == null) return;
+        Job job = JobMaker.MakeJob(RadioTalkDefOf.PhobosRadio_EveningCall, desk);
         job.count = rules.talkEveningCallTicks;
         JobDriver_PhobosEveningCall.Pending = (away, (int)tie, faint);
         caller.jobs.StartJob(job, JobCondition.InterruptForced, null, resumeCurJobAfterwards: true);

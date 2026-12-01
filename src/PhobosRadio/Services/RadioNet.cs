@@ -829,6 +829,8 @@ public sealed class RadioNet : MapComponent
             }
         }
         handhelds.Clear();
+        // Radio 0.135.0: a long call made on the go asks its carrier for a channel, as a call at its desk would.
+        RadioCallsOnTheGo.AddCarrierCalls(map, deskCalls);
         foreach (var pawn in map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
         {
             if (pawn.RaceProps.Humanlike) continue;

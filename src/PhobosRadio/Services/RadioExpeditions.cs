@@ -152,6 +152,14 @@ public static class RadioExpeditions
         return null;
     }
 
+    /// <summary>A colonist's sitting at the pile-up ended with no luck (Radio 0.135.0: one ending for the desk and the hand-held).</summary>
+    public static void NoLuck(Pawn pawn)
+    {
+        if (Current is { } dx)
+            Messages.Message("PhobosRadioDx_NoLuck".Translate(pawn.LabelShort.Named("PAWN"), dx.Call.Named("CALL")).Resolve(), new LookTargets(pawn),
+                MessageTypeDefOf.NeutralEvent, historical: false);
+    }
+
     /// <summary>
     /// One try at the pile-up by a colonist at a station: true when the expedition picks them out, and the card is earned. Each try teaches
     /// a little Social, through or not.

@@ -140,6 +140,19 @@ public static class RadioContests
     }
 
     /// <summary>
+    /// A colonist's sitting at the contest has ended (Radio 0.135.0: one ending for the desk and the hand-held): what they made and the run's
+    /// totals, and a good memory when they made any.
+    /// </summary>
+    public static void SittingEnded(Pawn pawn, int made)
+    {
+        if (Current is not { } run) return;
+        Messages.Message("PhobosRadioContest_Sitting".Translate(pawn.LabelShort.Named("PAWN"), made.Named("MADE"), run.Contacts.Named("TOTAL"),
+            run.Areas.Count.Named("AREAS"), run.Score.Named("SCORE")).Resolve(), new LookTargets(pawn), MessageTypeDefOf.NeutralEvent, historical: false);
+        if (made > 0 && DefDatabase<ThoughtDef>.GetNamedSilentFail("PhobosRadio_WorkedContest") is { } thought)
+            pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(thought);
+    }
+
+    /// <summary>
     /// One half hour of a colonist working the contest from a station: a few towns with radio weighed in turn, each worked once when the
     /// link holds on a contest band, and, while any contest band is open, the other contest stations a good talker reaches. Returns the
     /// contacts made.

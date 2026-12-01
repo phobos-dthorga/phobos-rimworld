@@ -45,9 +45,7 @@ public class JobDriver_PhobosWorkExpedition : JobDriver
         call.defaultDuration = RadioExpeditions.SittingTicks;
         call.AddFinishAction(() =>
         {
-            if (!through && RadioExpeditions.Current is { } dx)
-                Messages.Message("PhobosRadioDx_NoLuck".Translate(pawn.LabelShort.Named("PAWN"), dx.Call.Named("CALL")).Resolve(), new LookTargets(pawn),
-                    MessageTypeDefOf.NeutralEvent, historical: false);
+            if (!through) RadioExpeditions.NoLuck(pawn);
         });
         yield return call;
     }
@@ -68,10 +66,8 @@ public static class WorkExpeditionMenu
     {
         if (!pawn.IsColonistPlayerControlled || station.parent.Map != pawn.Map || RadioExpeditions.Current is not { } dx) yield break;
         string label = "PhobosRadioDx_Menu".Translate(dx.Call.Named("CALL"), dx.Place.Named("PLACE")).Resolve();
-        string? refused = RadioExpeditions.Refusal(station)
-            ?? (!RadioFlare.Works(station.parent) ? "CannotUseNoPower".Translate().Resolve() : null)
-            ?? (!pawn.health.capacities.CapableOf(PawnCapacityDefOf.Talking) ? "PhobosRadioCall_CannotTalk".Translate(pawn.LabelShort.Named("PAWN")).Resolve() : null)
-            ?? (!RadioSeats.CanSit(pawn, station.parent) ? "PhobosRadioCall_NoSeat".Translate().Resolve() : null);
+        // Radio 0.135.0: the route's answer, the same a hand-held gets.
+        string? refused = RadioRoutes.AtDesk(pawn, station.parent, RadioCallNeeds.Expedition);
         if (refused != null)
         {
             yield return new FloatMenuOption(label + ": " + refused, null);

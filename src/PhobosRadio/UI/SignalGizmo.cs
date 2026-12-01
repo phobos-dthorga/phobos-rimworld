@@ -14,6 +14,9 @@ public static class RadioTextures
     /// <summary>The HF station's Call the rare station button (the owner's pick, 30 Nov 2026); the signal icon if it is ever missing.</summary>
     public static readonly Texture2D CallRareStation = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/CallRareStation", false) ?? Signal;
 
+    /// <summary>The hand-held's Radio calls button (Radio 0.135.0): the call-a-faction picture already shipped; the signal icon if it is ever missing.</summary>
+    public static readonly Texture2D RadioCalls = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/CallFaction", false) ?? Signal;
+
     // The remote-control Drive from the station button's own picture (Radio 0.28.0, the owner's night-16 pick).
     public static readonly Texture2D DriveFromStation = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/DriveFromStation");
 

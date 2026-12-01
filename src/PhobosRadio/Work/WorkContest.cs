@@ -39,14 +39,7 @@ public class JobDriver_PhobosWorkContest : JobDriver
         work.handlingFacing = true;
         work.defaultCompleteMode = ToilCompleteMode.Delay;
         work.defaultDuration = RadioContests.SittingTicks;
-        work.AddFinishAction(() =>
-        {
-            if (RadioContests.Current is not { } run) return;
-            Messages.Message("PhobosRadioContest_Sitting".Translate(pawn.LabelShort.Named("PAWN"), made.Named("MADE"), run.Contacts.Named("TOTAL"),
-                run.Areas.Count.Named("AREAS"), run.Score.Named("SCORE")).Resolve(), new LookTargets(pawn), MessageTypeDefOf.NeutralEvent, historical: false);
-            if (made > 0 && DefDatabase<ThoughtDef>.GetNamedSilentFail("PhobosRadio_WorkedContest") is { } thought)
-                pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(thought);
-        });
+        work.AddFinishAction(() => RadioContests.SittingEnded(pawn, made));
         yield return work;
     }
 
@@ -66,10 +59,8 @@ public static class WorkContestMenu
     {
         if (!pawn.IsColonistPlayerControlled || station.parent.Map != pawn.Map || RadioContests.Current is not { } run) yield break;
         string label = "PhobosRadioContest_Menu".Translate(run.Label.Named("CONTEST")).Resolve();
-        string? refused = RadioContests.Refusal(station)
-            ?? (!RadioFlare.Works(station.parent) ? "CannotUseNoPower".Translate().Resolve() : null)
-            ?? (!pawn.health.capacities.CapableOf(PawnCapacityDefOf.Talking) ? "PhobosRadioCall_CannotTalk".Translate(pawn.LabelShort.Named("PAWN")).Resolve() : null)
-            ?? (!RadioSeats.CanSit(pawn, station.parent) ? "PhobosRadioCall_NoSeat".Translate().Resolve() : null);
+        // Radio 0.135.0: the route's answer, the same a hand-held gets.
+        string? refused = RadioRoutes.AtDesk(pawn, station.parent, RadioCallNeeds.Contest);
         if (refused != null)
         {
             yield return new FloatMenuOption(label + ": " + refused, null);

@@ -30,6 +30,30 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.135.0] - 2026-12-01 - Draft
+
+Calls on the go
+
+### Added
+
+- **Calls on the go** (the owner's direction of 1 Dec 2026: colonists use hand-helds "while they're doing other tasks, just as you would
+  in real life"): with a hand-held in touch, evening calls, neighbours' calls, advice by radio and radio-school lessons run beside the
+  colonist's work instead of stopping it. Advising and teaching need close attention: the colonist works about 15% slower while one lasts
+  (the owner's card). Not yet tested in game.
+- **A Radio calls button on hand-helds**: call a faction, go on the air for the colony, work the contest, call the expedition or send a
+  picture while working, each through the station the radio reaches or another in the same room, which must be able to make the call.
+  Pictures need the slow-scan camera kit at hand. Each line says which station carries it, or why it cannot. Not yet tested in game.
+
+### Changed
+
+- **Every call asks one route service** (the owner's question: make stations and relays "some kind of genericized object"): the desk
+  menus and the hand-held's menu give the same answers and reasons, and any station carries a call by what it has, never by what it is.
+  Nothing changes at the desk.
+
+### Save compatibility
+
+- Safe to add to a save; calls on the go are kept in the save. Riding in a vehicle does not put a colonist on the radio yet.
+
 ## [0.134.0] - 2026-12-01 - Draft
 
 Pirate and propaganda stations

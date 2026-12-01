@@ -115,6 +115,23 @@ public static class RadioSstv
     }
 
     /// <summary>
+    /// A picture's sending has finished (Radio 0.135.0: one ending for the desk and the hand-held): the swap, when the stations still reach that
+    /// settlement; else the sender is told it was lost.
+    /// </summary>
+    public static void SendDone(Pawn sender, Thing station, Settlement settlement, Pawn? friend)
+    {
+        if (settlement.Faction is not { } faction || station.Map is not { } map) return;
+        FactionDoctorLink? link = FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.StationEnds(map), faction);
+        if (link == null || link.Settlement != settlement)
+        {
+            Messages.Message("PhobosRadioSstv_Lost".Translate(sender.LabelShort.Named("NAME")).Resolve(), new LookTargets(sender), MessageTypeDefOf.NeutralEvent,
+                historical: false);
+            return;
+        }
+        Swapped(sender, station, settlement, friend, (float)link.MarginDb);
+    }
+
+    /// <summary>
     /// A swap done at a desk: ours sent (a map shot when the colony's map is on screen, else the sender's portrait), and theirs received
     /// (their place, or now and then their portrait), spoiled by the link's margin.
     /// </summary>
