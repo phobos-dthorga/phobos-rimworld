@@ -19,20 +19,10 @@ public static class TankPurgeSend
         NamedArgument name = vehicle.LabelShort.Named("VEHICLE");
         if (!VehicleWater.CanDraw(vehicle, tank.Props.purgeLitres, out string? why))
             return "PhobosVehicleSystems_TankCannotPurge".Translate(name, (why ?? "").Named("REASON")).Resolve();
-        Pawn? worker = Phobos.Framework.Work.SendNearest.Find(vehicle,
-            pawn => (pawn.health?.capacities?.CapableOf(PawnCapacityDefOf.Manipulation) ?? false) && StandCell(vehicle, pawn).IsValid, PathEndMode.Touch, draftedToo: true);
-        if (worker == null) return "PhobosVehicleSystems_SendNobody".Translate(name).Resolve();
-        Phobos.Framework.Work.SendNearest.Order(worker, JobMaker.MakeJob(TankDefOf.PhobosVehicleSystems_PurgeTank, vehicle, StandCell(vehicle, worker)));
-        Messages.Message("PhobosVehicleSystems_SentTo".Translate(worker.LabelShort.Named("PAWN"), "PhobosVehicleSystems_SentPurge".Translate(name).Named("WORK")),
-            worker, MessageTypeDefOf.SilentInput, historical: false);
-        if (Seen.Wants("vehicles.send-nearest", vehicle, "purge")) Seen.Note("vehicles.send-nearest", vehicle, worker.LabelShort, "purge");
-        return null;
+        return VehicleSend.Nearest(vehicle, pawn => VehicleSend.StandCell(vehicle, pawn).IsValid,
+            worker => Phobos.Framework.Work.SendNearest.Order(worker, JobMaker.MakeJob(TankDefOf.PhobosVehicleSystems_PurgeTank, vehicle, VehicleSend.StandCell(vehicle, worker))),
+            "PhobosVehicleSystems_SentPurge".Translate(name).Resolve(), "purge");
     }
-
-    /// <summary>The standable cell beside the vehicle nearest the worker that they can reach, as the right-click picks it.</summary>
-    internal static IntVec3 StandCell(VehiclePawn vehicle, Pawn worker) =>
-        vehicle.SurroundingCells.Where(c => c.InBounds(vehicle.Map) && c.Standable(vehicle.Map) && worker.CanReach(c, PathEndMode.OnCell, Danger.Some))
-            .OrderBy(c => c.DistanceToSquared(worker.Position)).FirstOrFallback(IntVec3.Invalid);
 }
 
 /// <summary>The right-click order to purge an empty tank of what it last held. Says why not when it cannot be done.</summary>
@@ -57,8 +47,7 @@ public class FloatMenuOptionProvider_PhobosPurgeTank : FloatMenuOptionProvider
             return new FloatMenuOption("PhobosVehicleSystems_TankCannotPurge".Translate(name, (why ?? "").Named("REASON")), null);
         }
         Pawn worker = context.FirstSelectedPawn;
-        IntVec3 cell = vehicle.SurroundingCells.Where(c => c.InBounds(vehicle.Map) && c.Standable(vehicle.Map) && worker.CanReach(c, PathEndMode.OnCell, Danger.Some))
-            .OrderBy(c => c.DistanceToSquared(worker.Position)).FirstOrFallback(IntVec3.Invalid);
+        IntVec3 cell = VehicleSend.StandCell(vehicle, worker);
         if (!cell.IsValid) return new FloatMenuOption("PhobosVehicleSystems_TankCannotPurgeNoPath".Translate(name), null);
         string label = "PhobosVehicleSystems_TankPurgeOption".Translate(name, tank.ResidueLabels.Named("CONTENTS"));
         return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(label, () =>

@@ -88,15 +88,9 @@ public static class VehicleClaimSend
     {
         if (!VehicleClaims.Offered(vehicle)) return null;
         if (VehicleClaims.Refusal(vehicle) is string why) return why;
-        NamedArgument name = vehicle.LabelShort.Named("VEHICLE");
-        Pawn? worker = Phobos.Framework.Work.SendNearest.Find(vehicle, pawn => pawn.health?.capacities?.CapableOf(PawnCapacityDefOf.Manipulation) ?? false,
-            PathEndMode.Touch, draftedToo: true);
-        if (worker == null) return "PhobosVehicleSystems_SendNobody".Translate(name).Resolve();
-        Phobos.Framework.Work.SendNearest.Order(worker, JobMaker.MakeJob(VehicleClaimDefOf.PhobosVehicleSystems_ClaimVehicle, vehicle));
-        Messages.Message("PhobosVehicleSystems_SentTo".Translate(worker.LabelShort.Named("PAWN"), "PhobosVehicleSystems_SentClaim".Translate(name).Named("WORK")),
-            worker, MessageTypeDefOf.SilentInput, historical: false);
-        if (Seen.Wants("vehicles.send-nearest", vehicle, "claim")) Seen.Note("vehicles.send-nearest", vehicle, worker.LabelShort, "claim");
-        return null;
+        return VehicleSend.Nearest(vehicle, _ => true,
+            worker => Phobos.Framework.Work.SendNearest.Order(worker, JobMaker.MakeJob(VehicleClaimDefOf.PhobosVehicleSystems_ClaimVehicle, vehicle)),
+            "PhobosVehicleSystems_SentClaim".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve(), "claim");
     }
 }
 

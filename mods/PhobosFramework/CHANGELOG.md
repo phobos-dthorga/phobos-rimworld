@@ -48,6 +48,8 @@ Split attention
   already did. A helicopter may still hover over the load. Not yet tested in game.
 - **Taking food or a drink from a parked vehicle stops if the vehicle can no longer be used**: drafted, driving off, taking off, on fire or
   closed to the colony, checked each second as visits already were. Not yet tested in game.
+- **The vehicles' "send someone" buttons share one shape**: claiming, purging and filling a tank and jump-starting send the nearest
+  colonist with working hands the same way, and tanks find their neighbours within hose reach by one rule. Nothing changes in play.
 - **Answers kept a few seconds no longer outlive the game they came from** (the owner's card, "stale caches"): the medevac's answer, a
   convoy's radio reach and road channel, a stretcher patient's distance to a bed, and the vehicles colonists may visit are kept by one
   shared cache, emptied whenever a game starts or loads. Before, loading an earlier save could briefly reuse answers from the later

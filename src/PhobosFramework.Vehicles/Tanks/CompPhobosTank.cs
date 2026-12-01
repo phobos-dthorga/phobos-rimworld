@@ -676,15 +676,20 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
     bool TakesNow(PhobosTankContentsDef fluid) =>
         PumpReady && mode == TankPumpMode.Load && !stalled && Selected.contents == fluid && Space > 0.5f && ShellTakesLoad && PumpBlocked() == null;
 
+    /// <summary>The same side's other vehicles within a hose's reach of this one, centre to centre (Framework 0.399.0: one loop for the tank's
+    /// neighbours, refuelling and drill rigs, from the sweep). The fire tank measures to an aircraft's nearest cell instead, on purpose.</summary>
+    public static IEnumerable<VehiclePawn> WithinHose(VehiclePawn self, float reach)
+    {
+        if (!self.Spawned) yield break;
+        foreach (Pawn pawn in self.Map.mapPawns.SpawnedPawnsInFaction(self.Faction))
+            if (pawn != self && pawn is VehiclePawn other && other.Position.DistanceTo(self.Position) <= reach) yield return other;
+    }
+
     /// <summary>The player's other tanks within reach of the hose.</summary>
     IEnumerable<CompPhobosTank> TanksBeside()
     {
-        if (!Vehicle.Spawned) yield break;
-        foreach (Pawn pawn in Vehicle.Map.mapPawns.SpawnedPawnsInFaction(Vehicle.Faction))
-        {
-            if (pawn == Vehicle || pawn is not VehiclePawn other || other.Position.DistanceTo(Vehicle.Position) > Props.hoseReach) continue;
+        foreach (VehiclePawn other in WithinHose(Vehicle, Props.hoseReach))
             if (other.GetComp<CompPhobosTank>() is { } tank) yield return tank;
-        }
     }
 
     // Framework 0.283.0: a load passes between two tanks only with a pump on one side (TankRule.Transfers); two trailers by gravity alone move nothing.

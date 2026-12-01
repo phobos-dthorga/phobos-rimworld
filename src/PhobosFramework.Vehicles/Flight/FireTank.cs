@@ -226,15 +226,10 @@ public static class FireTankSend
         CompPhobosFireTank? tank = vehicle.GetComp<CompPhobosFireTank>();
         if (tank == null) return null;
         if (tank.FillRefusal() is { } refused) return refused;
-        NamedArgument name = vehicle.LabelShort.Named("VEHICLE");
-        Pawn? worker = Phobos.Framework.Work.SendNearest.Find(vehicle,
-            pawn => (pawn.health?.capacities?.CapableOf(PawnCapacityDefOf.Manipulation) ?? false) && TankPurgeSend.StandCell(vehicle, pawn).IsValid,
-            PathEndMode.Touch, draftedToo: true);
-        if (worker == null) return "PhobosVehicleSystems_SendNobody".Translate(name).Resolve();
-        Phobos.Framework.Work.SendNearest.Order(worker, JobMaker.MakeJob(FireTankDefOf.PhobosVehicleSystems_PumpFireTank, vehicle, TankPurgeSend.StandCell(vehicle, worker)));
-        Messages.Message("PhobosVehicleSystems_SentTo".Translate(worker.LabelShort.Named("PAWN"), "PhobosFireTank_SentPump".Translate(name).Named("WORK")),
-            worker, MessageTypeDefOf.SilentInput, historical: false);
-        return null;
+        return VehicleSend.Nearest(vehicle, pawn => VehicleSend.StandCell(vehicle, pawn).IsValid,
+            worker => Phobos.Framework.Work.SendNearest.Order(worker,
+                JobMaker.MakeJob(FireTankDefOf.PhobosVehicleSystems_PumpFireTank, vehicle, VehicleSend.StandCell(vehicle, worker))),
+            "PhobosFireTank_SentPump".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve(), "fire-tank");
     }
 }
 

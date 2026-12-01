@@ -125,10 +125,8 @@ public class Port_VehicleFuel : TankPort
     public override float Give(CompPhobosTank tank, float most, out string? reason)
     {
         reason = null;
-        VehiclePawn self = tank.Vehicle;
-        foreach (Pawn pawn in self.Map.mapPawns.SpawnedPawnsInFaction(self.Faction))
+        foreach (VehiclePawn other in CompPhobosTank.WithinHose(tank.Vehicle, tank.Props.hoseReach))
         {
-            if (pawn == self || pawn is not VehiclePawn other || other.Position.DistanceTo(self.Position) > tank.Props.hoseReach) continue;
             CompFueledTravel? fuel = other.CompFueledTravel;
             if (fuel == null || fuel.Props.electricPowered || fuel.Props.fuelType != thing) continue;
             float room = fuel.FuelCapacity - fuel.Fuel;
@@ -289,10 +287,8 @@ public class Port_RigBuffer : TankPort
     {
         reason = null;
         if (thing == null) return 0f;
-        VehiclePawn self = tank.Vehicle;
-        foreach (Pawn pawn in self.Map.mapPawns.SpawnedPawnsInFaction(self.Faction))
+        foreach (VehiclePawn other in CompPhobosTank.WithinHose(tank.Vehicle, tank.Props.hoseReach))
         {
-            if (pawn == self || pawn is not VehiclePawn other || other.Position.DistanceTo(self.Position) > tank.Props.hoseReach) continue;
             float taken = other.GetComp<CompPhobosDrillRig>()?.TakeFromBuffer(thing, most) ?? 0f;
             if (taken > 0f) return taken;
         }

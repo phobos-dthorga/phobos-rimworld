@@ -80,9 +80,7 @@ public static class JumpStarts
     }
 
     /// <summary>A standable cell beside the flat vehicle the helper can reach, or Invalid.</summary>
-    public static IntVec3 WorkCell(Pawn helper, VehiclePawn flat) =>
-        flat.SurroundingCells.Where(c => c.InBounds(flat.Map) && c.Standable(flat.Map) && helper.CanReach(c, PathEndMode.OnCell, Danger.Some))
-            .OrderBy(c => c.DistanceToSquared(helper.Position)).FirstOrFallback(IntVec3.Invalid);
+    public static IntVec3 WorkCell(Pawn helper, VehiclePawn flat) => VehicleSend.StandCell(flat, helper);
 
     /// <summary>Orders the job: A the flat vehicle, B what the helper carries (the kit or the booster pack, or nothing), C the cell; the
     /// donor (or nothing) rides in the first queue.</summary>
@@ -178,9 +176,8 @@ public static class JumpStartSend
         NamedArgument vehicle = flat.LabelShort.Named("VEHICLE");
         VehiclePawn? donor = JumpStarts.FindDonor(flat, need.Def);
         string? firstRefusal = null;
-        Pawn? helper = Phobos.Framework.Work.SendNearest.Find(flat, pawn =>
+        return VehicleSend.Nearest(flat, pawn =>
         {
-            if (!(pawn.health?.capacities?.CapableOf(PawnCapacityDefOf.Manipulation) ?? false)) return false;
             JumpStartRoute route = JumpStarts.Plan(donor, JumpStarts.NeedsKit && donor != null ? JumpStarts.FindKit(pawn) : null, () => JumpStarts.FindPack(pawn));
             string? why = route.Missing switch
             {
@@ -190,14 +187,11 @@ public static class JumpStartSend
             };
             firstRefusal ??= why;
             return why == null;
-        }, PathEndMode.Touch, draftedToo: true);
-        if (helper == null) return firstRefusal ?? "PhobosVehicleSystems_SendNobody".Translate(vehicle).Resolve();
-        JumpStartRoute chosen = JumpStarts.Plan(donor, JumpStarts.NeedsKit && donor != null ? JumpStarts.FindKit(helper) : null, () => JumpStarts.FindPack(helper));
-        JumpStarts.Order(helper, flat, chosen, JumpStarts.WorkCell(helper, flat));
-        Messages.Message("PhobosVehicleSystems_SentTo".Translate(helper.LabelShort.Named("PAWN"), "PhobosVehicleSystems_SentJumpStart".Translate(vehicle).Named("WORK")),
-            helper, MessageTypeDefOf.SilentInput, historical: false);
-        if (Seen.Wants("vehicles.send-nearest", flat, "jump-start")) Seen.Note("vehicles.send-nearest", flat, helper.LabelShort, "jump-start");
-        return null;
+        }, helper =>
+        {
+            JumpStartRoute chosen = JumpStarts.Plan(donor, JumpStarts.NeedsKit && donor != null ? JumpStarts.FindKit(helper) : null, () => JumpStarts.FindPack(helper));
+            JumpStarts.Order(helper, flat, chosen, JumpStarts.WorkCell(helper, flat));
+        }, "PhobosVehicleSystems_SentJumpStart".Translate(vehicle).Resolve(), "jump-start", () => firstRefusal);
     }
 }
 
