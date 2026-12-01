@@ -49,6 +49,9 @@ Split attention
 
 ### Fixed
 
+- **The game's own surgeons respect every registered reason an operation must wait** (the owner's card of 1 Dec 2026, "surgery
+  bars"): any of our mods may register one, and both the game's surgeons and Triage now ask them all; before, the game's surgeons
+  heard only D'thorga Medical's pressure chamber. Only the chamber registers one so far, so nothing changes in play yet.
 - **A flying vehicle is never "at rest"** (the owner's card of 1 Dec 2026, from a sweep of repeated rules): hitching, recovery, the loading
   chute, servicing, the generator lead, sling loads, bulk holds, bay trips, bunks, camping and stretchers all wait until it lands, as visits
   already did. Every one of these refusals now asks one rule. Not yet tested in game.

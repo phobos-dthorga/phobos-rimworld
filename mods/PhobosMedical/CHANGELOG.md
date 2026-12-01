@@ -21,6 +21,16 @@ entry says the owner tested it.
   changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.41.0] - 2026-12-01 - Draft
+
+Round two of the code tidy (the owner's cards of 1 December 2026)
+
+### Fixed
+
+- **The game's own surgeons respect every reason an operation must wait**, as Triage does: the check moved to D'thorga Framework
+  (0.399.0), which asks every registered reason, where ours asked only the pressure chamber's. Only the chamber registers one so far,
+  so nothing changes in play yet.
+
 ## [0.40.0] - 2026-12-01 - Draft
 
 Doctors replace missing body parts (the owner's cards of 1 December 2026)

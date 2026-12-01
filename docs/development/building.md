@@ -127,12 +127,12 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFactory` | 14 | 0 | 0 | 0 |
 | `PhobosFactory.Hygiene` | 4 | 0 | 0 | 0 |
 | `PhobosFarming` | 5 | 0 | 0 | 0 |
-| `PhobosFramework` | 12 | 3 | 1 | 0 |
+| `PhobosFramework` | 13 | 3 | 1 | 0 |
 | `PhobosFramework.Vehicles` | 123 | 16 | 0 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Rimefeller` | 1 | 0 | 0 | 0 |
-| `PhobosMedical` | 11 | 0 | 4 | 0 |
+| `PhobosMedical` | 10 | 0 | 4 | 0 |
 | `PhobosMedical.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosPatches.AircraftRearm` | 0 | 0 | 10 | 0 |
 | `PhobosPatches.Biotech` | 2 | 0 | 0 | 0 |
@@ -200,11 +200,12 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework</code>: 12 patched methods, 3 by name</summary>
+<details><summary><code>PhobosFramework</code>: 13 patched methods, 3 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework/`) |
 | --- | --- | --- |
 | `BackCompatibility.GetBackCompatibleType` | postfix | `Persistence/ClassFamilies.cs` |
+| `Bill_Medical.ShouldDoNow` | postfix | `Health/SurgeryBars.cs` |
 | `CompExplosive.Detonate` | prefix | `Health/RadiationBurstPatches.cs` |
 | `DesignationCategoryDef.ResolvedAllowedDesignators (getter)` | postfix | `UI/ArchitectSubTabs.cs` |
 | `MainTabWindow_Architect.CacheDesPanels` | postfix | `UI/ArchitectSubTabs.cs` |
@@ -386,11 +387,10 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosMedical</code>: 11 patched methods</summary>
+<details><summary><code>PhobosMedical</code>: 10 patched methods</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosMedical/`) |
 | --- | --- | --- |
-| `Bill_Medical.ShouldDoNow` | postfix | `Equipment/Patches/MedicalPatches.cs` |
 | `CompResourceStorage.AmountCanAccept (getter)` | postfix | `Equipment/Patches/MedicalPatches.cs` |
 | `ForbidUtility.InAllowedArea` | postfix | `Protection/ProtectionPart.cs` |
 | `Game.FinalizeInit` | postfix | `Equipment/Patches/MedicalPatches.cs` |

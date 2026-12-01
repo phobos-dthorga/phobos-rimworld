@@ -23,20 +23,6 @@ public static class StoreAcceptPatch
 }
 
 /// <summary>
-/// No operation on a patient lying in a pressure chamber (the owner, 7 Nov 2026): the surgeon can't reach them through it. The game
-/// has no extension point for "this bed allows no surgery", and a medical bill's readiness is its virtual ShouldDoNow, so a postfix
-/// turns it off for that patient only. The bill stays and runs once they are moved; the chamber's inspect line says so.
-/// </summary>
-[HarmonyPatch(typeof(Bill_Medical), nameof(Bill_Medical.ShouldDoNow))]
-public static class NoSurgeryInChamberPatch
-{
-    public static void Postfix(Bill_Medical __instance, ref bool __result)
-    {
-        if (__result && ChamberService.BlocksSurgery(__instance)) __result = false;
-    }
-}
-
-/// <summary>
 /// The one-time letter recommending Vanilla Gravship Expanded (the owner, 7 Nov 2026). A postfix on the game's last start-up step
 /// shows it once a colony is ready, new or loaded, with nothing saved in the game: a game component would leave a class name in the
 /// save. <see cref="RecommendationService"/> decides whether it is due.
