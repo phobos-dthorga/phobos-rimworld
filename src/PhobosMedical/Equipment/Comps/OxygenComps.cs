@@ -34,13 +34,8 @@ public class CompProperties_PhobosOxygenSupply : CompProperties
     public CompProperties_PhobosOxygenSupply() => compClass = typeof(CompPhobosOxygenSupply);
 }
 
-public class CompPhobosOxygenSupply : ThingComp
+public class CompPhobosOxygenSupply : CompPhobosBedMachine
 {
-    const int RareTickInterval = 250;
-
-    /// <summary>Who it served and who it left alone on its last pass, for the inspect text. Derived, so never saved.</summary>
-    TreatmentPass pass = TreatmentPass.None;
-    readonly SustainedSound flowing = new();
     /// <summary>Whether it treated anyone at its last pass; null until its first pass after spawning, so a load replays no start sound.</summary>
     bool? treatingBefore;
 
@@ -48,26 +43,24 @@ public class CompPhobosOxygenSupply : ThingComp
     public CompFacility? Facility => parent.TryGetComp<CompFacility>();
     public CompRefuelable? Fuel => parent.TryGetComp<CompRefuelable>();
 
-    public override void CompTickRare()
+    protected override SoundDef? WorkingSound => Props.flowingSound;
+
+    protected override TreatmentPass Treat()
     {
-        base.CompTickRare();
-        pass = OxygenService.Supply(this, RareTickInterval);
-        bool treating = pass.Treated.Count > 0;
+        TreatmentPass next = OxygenService.Supply(this, RareTickInterval);
+        bool treating = next.Treated.Count > 0;
         if (treating && treatingBefore == false) Props.startSound?.PlayOneShot(new TargetInfo(parent.Position, parent.Map));
         treatingBefore = treating;
-        flowing.Set(Props.flowingSound, treating, parent);
+        return next;
     }
 
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
     {
-        flowing.End();
         treatingBefore = null;
         base.PostDeSpawn(map, mode);
     }
 
-    public override string CompInspectStringExtra()
-    {
-        string status = (OxygenService.StatusOf(this, pass) switch
+    protected override string StatusLine() => (OxygenService.StatusOf(this, pass) switch
         {
             OxygenStatus.SwitchedOff => "PhobosMedical_StatusSwitchedOff".Translate(),
             OxygenStatus.NoPower => "PhobosMedical_StatusNoPower".Translate(),
@@ -76,7 +69,11 @@ public class CompPhobosOxygenSupply : ThingComp
             OxygenStatus.Treating => "PhobosMedical_StatusTreating".Translate(TreatmentPass.Names(pass.Treated).Named("PATIENTS")),
             OxygenStatus.NotNeeded => "PhobosMedical_StatusNotNeeded".Translate(TreatmentPass.Names(pass.NotNeeding).Named("PATIENTS")),
             _ => "PhobosMedical_StatusWaiting".Translate(),
-        }).Resolve() + LinkedBeds.HeldLine(pass.Held);
+        }).Resolve();
+
+    public override string CompInspectStringExtra()
+    {
+        string status = base.CompInspectStringExtra();
         // A chamber also says why an operation its patient waits for isn't being done.
         if (parent is Building_Bed bed && ChamberService.IsChamber(bed) && ChamberService.OccupantWaitingForSurgery(bed) is Pawn waiting)
             status += "\n" + "PhobosMedical_ChamberNoSurgery".Translate(waiting.LabelShort.Named("PATIENT")).Resolve();

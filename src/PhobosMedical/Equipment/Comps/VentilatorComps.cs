@@ -21,38 +21,25 @@ public class CompProperties_PhobosVentilator : CompProperties
     public CompProperties_PhobosVentilator() => compClass = typeof(CompPhobosVentilator);
 }
 
-public class CompPhobosVentilator : ThingComp
+public class CompPhobosVentilator : CompPhobosBedMachine
 {
-    /// <summary>Its last pass, for the inspect text. Derived, so never saved.</summary>
-    VentilatorPass pass = VentilatorPass.None;
-    readonly SustainedSound working = new();
-
     public CompProperties_PhobosVentilator Props => (CompProperties_PhobosVentilator)props;
     public CompFacility? Facility => parent.TryGetComp<CompFacility>();
 
-    public override void CompTickRare()
-    {
-        base.CompTickRare();
-        pass = VentilatorService.Supply(this);
-        working.Set(Props.workingSound, pass.Treated.Count > 0, parent);
-    }
+    protected override TreatmentPass Treat() => VentilatorService.Supply(this);
 
-    public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
-    {
-        working.End();
-        base.PostDeSpawn(map, mode);
-    }
+    protected override SoundDef? WorkingSound => Props.workingSound;
 
-    public override string CompInspectStringExtra() => (VentilatorService.StatusOf(this, pass) switch
+    protected override string StatusLine() => (VentilatorService.StatusOf(this, pass) switch
     {
         VentilatorStatus.SwitchedOff => "PhobosMedical_VentilatorSwitchedOff".Translate(),
         VentilatorStatus.NoPower => "PhobosMedical_StatusNoPower".Translate(),
         VentilatorStatus.NoBed => "PhobosMedical_StatusNoBed".Translate(),
         VentilatorStatus.Treating => "PhobosMedical_VentilatorTreating".Translate(TreatmentPass.Names(pass.Treated).Named("PATIENTS")),
-        VentilatorStatus.NeedsTube => "PhobosMedical_VentilatorNeedsTube".Translate(TreatmentPass.Names(pass.NeedingTube).Named("PATIENTS")),
+        VentilatorStatus.NeedsTube => "PhobosMedical_VentilatorNeedsTube".Translate(TreatmentPass.Names(pass.Waiting).Named("PATIENTS")),
         VentilatorStatus.NotNeeded => "PhobosMedical_VentilatorNotNeeded".Translate(TreatmentPass.Names(pass.NotNeeding).Named("PATIENTS")),
         _ => "PhobosMedical_VentilatorWaiting".Translate(),
-    }).Resolve() + LinkedBeds.HeldLine(pass.Held);
+    }).Resolve();
 }
 
 /// <summary>

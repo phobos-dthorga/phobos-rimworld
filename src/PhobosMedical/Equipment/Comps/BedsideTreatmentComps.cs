@@ -33,32 +33,17 @@ public class CompProperties_PhobosBedsideTreatment : CompProperties
     }
 }
 
-public class CompPhobosBedsideTreatment : ThingComp
+public class CompPhobosBedsideTreatment : CompPhobosBedMachine
 {
-    const int RareTickInterval = 250;
-
-    /// <summary>Its last pass, for the inspect text. Derived, so never saved.</summary>
-    TreatmentPass pass = TreatmentPass.None;
-    readonly SustainedSound working = new();
-
     public CompProperties_PhobosBedsideTreatment Props => (CompProperties_PhobosBedsideTreatment)props;
     public CompFacility? Facility => parent.TryGetComp<CompFacility>();
     public CompRefuelable? Fuel => parent.TryGetComp<CompRefuelable>();
 
-    public override void CompTickRare()
-    {
-        base.CompTickRare();
-        pass = BedsideTreatmentService.Supply(this, RareTickInterval);
-        working.Set(Props.workingSound, pass.Treated.Count > 0, parent);
-    }
+    protected override TreatmentPass Treat() => BedsideTreatmentService.Supply(this, RareTickInterval);
 
-    public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
-    {
-        working.End();
-        base.PostDeSpawn(map, mode);
-    }
+    protected override SoundDef? WorkingSound => Props.workingSound;
 
-    public override string CompInspectStringExtra()
+    protected override string StatusLine()
     {
         OxygenStatus status = BedsideTreatmentService.StatusOf(this, pass);
         string prefix = Props.statusKeyPrefix;
@@ -71,6 +56,6 @@ public class CompPhobosBedsideTreatment : ThingComp
             OxygenStatus.Treating => (prefix + "Treating").Translate(TreatmentPass.Names(pass.Treated).Named("PATIENTS")),
             OxygenStatus.NotNeeded => (prefix + "NotNeeded").Translate(TreatmentPass.Names(pass.NotNeeding).Named("PATIENTS")),
             _ => (prefix + "Waiting").Translate(),
-        }).Resolve() + LinkedBeds.HeldLine(pass.Held);
+        }).Resolve();
     }
 }

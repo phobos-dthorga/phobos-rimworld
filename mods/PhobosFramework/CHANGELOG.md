@@ -57,6 +57,9 @@ Split attention
 
 ### Changed
 
+- **A shared shape for doctor work that goes to a patient** (the owner's card, "pure tidy"): any of our mods may build on it, and a bed
+  machine's pass can now name who needs something first (a ventilator's tube). D'thorga Medical uses both from 0.41.0. Nothing changes in
+  play.
 - **The shared tick cache can list its fresh answers**, for a reader that looks over them all (the radio's cross-band vehicles, moved onto
   it in Radio 0.135.0). Nothing changes in play.
 - **One search for a treatment's item** (the owner's card of 1 Dec 2026, "medicine searches"): what the doctor carries first, then the

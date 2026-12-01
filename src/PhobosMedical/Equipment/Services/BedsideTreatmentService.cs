@@ -18,10 +18,7 @@ public static class BedsideTreatmentService
         List<Pawn> occupants = LinkedBeds.MayTreat(LinkedBeds.Patients(machine.Facility), out List<Pawn> held);
         List<Pawn> needing = occupants.Where(pawn => !pawn.Dead && Needs(pawn, machine.Props.tag)).Take(machine.Props.maxPatients).ToList();
         List<Pawn> notNeeding = occupants.Where(pawn => !needing.Contains(pawn)).ToList();
-        foreach (Pawn patient in needing) MedicalTreatment.GiveOrRefresh(patient, machine.Props.treatment);
-        CompRefuelable? fuel = machine.Fuel;
-        if (fuel != null && needing.Count > 0)
-            fuel.ConsumeFuel(OxygenRule.FuelForInterval(needing.Count, machine.Props.fuelPerPatientHour, intervalTicks));
+        LinkedBeds.Give(needing, machine.Props.treatment, machine.Fuel, machine.Props.fuelPerPatientHour, intervalTicks);
         return new TreatmentPass(needing, notNeeding, held);
     }
 
@@ -40,9 +37,8 @@ public static class BedsideTreatmentService
 
     static OxygenStatus StatusOf(CompPhobosBedsideTreatment machine, int patients, int notNeeding)
     {
-        CompPowerTrader? power = machine.parent.TryGetComp<CompPowerTrader>();
         bool hasFuel = machine.Fuel == null || machine.Fuel.HasFuel;
         int beds = machine.Facility?.LinkedBuildings?.Count ?? 0;
-        return OxygenRule.Status(FlickUtility.WantsToBeOn(machine.parent), power == null || power.PowerOn, beds, hasFuel, patients, notNeeding);
+        return OxygenRule.Status(FlickUtility.WantsToBeOn(machine.parent), LinkedBeds.Powered(machine.parent), beds, hasFuel, patients, notNeeding);
     }
 }

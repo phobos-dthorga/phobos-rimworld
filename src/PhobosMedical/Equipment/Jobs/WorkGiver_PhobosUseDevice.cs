@@ -13,31 +13,16 @@ namespace Phobos.Medical.Jobs;
 /// cache and delegates every decision to <see cref="DeviceService"/>; it changes nothing itself. A <see cref="PhobosDeviceWorkExtension"/>
 /// on the WorkGiverDef makes it one lane: some devices only, or a lane in another mod's work type (Search and Rescue's field rescue).
 /// </summary>
-public class WorkGiver_PhobosUseDevice : WorkGiver_Scanner
+public class WorkGiver_PhobosUseDevice : WorkGiver_PhobosPatients
 {
     PhobosDeviceWorkExtension? Lane => def?.GetModExtension<PhobosDeviceWorkExtension>();
 
-    public override ThingRequest PotentialWorkThingRequest => ThingRequest.ForGroup(ThingRequestGroup.Pawn);
+    protected override IEnumerable<Pawn> Patients(Map map) => DeviceService.PatientsNeedingDevices(map);
 
-    public override PathEndMode PathEndMode => PathEndMode.Touch;
+    protected override bool NoneWaiting(Map map) => DeviceService.PatientsNeedingDevices(map).Count == 0;
 
-    public override Danger MaxPathDanger(Pawn pawn) => Danger.Deadly;
+    protected override bool Off(Pawn worker) => DeviceService.Devices.Count == 0 || !DeviceService.MayWorkLane(worker, Lane);
 
-    // A forced check is the doctor's right-click: the game offers nothing at all when this skips, so the cached list (a few seconds
-    // old) must not hide a patient or the reason they get nothing.
-    public override bool ShouldSkip(Pawn pawn, bool forced = false) =>
-        DeviceService.Devices.Count == 0 || pawn.Map == null || !DeviceService.MayWorkLane(pawn, Lane)
-        || (!forced && DeviceService.PatientsNeedingDevices(pawn.Map).Count == 0);
-
-    public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn) => DeviceService.PatientsNeedingDevices(pawn.Map);
-
-    public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
-    {
-        if (t is not Pawn patient || patient == pawn) return false;
-        if (!FieldCare.CanReserve(pawn, patient, forced)) return false;
-        return DeviceService.MakeJob(pawn, patient, explain: forced, lane: Lane?.needs) != null;
-    }
-
-    public override Job? JobOnThing(Pawn pawn, Thing t, bool forced = false) =>
-        t is Pawn patient ? DeviceService.MakeJob(pawn, patient, lane: Lane?.needs) : null;
+    protected override Job? JobFor(Pawn doctor, Pawn patient, bool forced, bool explain) =>
+        DeviceService.MakeJob(doctor, patient, explain, lane: Lane?.needs);
 }

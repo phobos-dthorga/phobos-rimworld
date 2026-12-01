@@ -10,32 +10,13 @@ using Verse;
 
 namespace Phobos.Medical.Services;
 
-/// <summary>One ventilator pass: who it breathed for, who needs a tube first, who breathes well enough, and who the patient rule held
-/// back. Derived, never saved.</summary>
-public sealed class VentilatorPass
-{
-    public static readonly VentilatorPass None = new(new List<Pawn>(), new List<Pawn>(), new List<Pawn>(), new List<Pawn>());
-
-    public readonly List<Pawn> Treated;
-    public readonly List<Pawn> NeedingTube;
-    public readonly List<Pawn> NotNeeding;
-    public readonly List<Pawn> Held;
-
-    public VentilatorPass(List<Pawn> treated, List<Pawn> needingTube, List<Pawn> notNeeding, List<Pawn> held)
-    {
-        Treated = treated;
-        NeedingTube = needingTube;
-        NotNeeding = notNeeding;
-        Held = held;
-    }
-}
-
-/// <summary>Decides and does the ventilating. The comp and its inspect text only call this.</summary>
+/// <summary>Decides and does the ventilating: its pass is the bed machines' shared one, with those who need a breathing tube first as its
+/// waiting list. The comp and its inspect text only call this.</summary>
 public static class VentilatorService
 {
-    public static VentilatorPass Supply(CompPhobosVentilator machine)
+    public static TreatmentPass Supply(CompPhobosVentilator machine)
     {
-        if (!Working(machine)) return VentilatorPass.None;
+        if (!Working(machine)) return TreatmentPass.None;
         var rules = PhobosRulesDef.Current<PhobosMedicalRulesDef>();
         var treated = new List<Pawn>();
         var needingTube = new List<Pawn>();
@@ -50,16 +31,15 @@ public static class VentilatorService
             else if (treated.Count < machine.Props.maxPatients)
                 treated.Add(patient);
         }
-        foreach (Pawn patient in treated) MedicalTreatment.GiveOrRefresh(patient, machine.Props.treatment ?? MedicalDefOf.PhobosMedical_Ventilated);
-        return new VentilatorPass(treated, needingTube, notNeeding, held);
+        LinkedBeds.Give(treated, machine.Props.treatment ?? MedicalDefOf.PhobosMedical_Ventilated);
+        return new TreatmentPass(treated, notNeeding, held, waiting: needingTube);
     }
 
-    public static VentilatorStatus StatusOf(CompPhobosVentilator machine, VentilatorPass pass)
+    public static VentilatorStatus StatusOf(CompPhobosVentilator machine, TreatmentPass pass)
     {
-        CompPowerTrader? power = machine.parent.TryGetComp<CompPowerTrader>();
         int beds = machine.Facility?.LinkedBuildings?.Count ?? 0;
-        return VentilatorRule.Status(FlickUtility.WantsToBeOn(machine.parent), power == null || power.PowerOn, beds,
-            pass.Treated.Count, pass.NeedingTube.Count, pass.NotNeeding.Count);
+        return VentilatorRule.Status(FlickUtility.WantsToBeOn(machine.parent), LinkedBeds.Powered(machine.parent), beds,
+            pass.Treated.Count, pass.Waiting.Count, pass.NotNeeding.Count);
     }
 
     /// <summary>Whether this patient lies in a bed with a working ventilator that would breathe for them once a tube is in.</summary>
@@ -81,9 +61,7 @@ public static class VentilatorService
 
     static bool Working(CompPhobosVentilator machine)
     {
-        if (!machine.parent.Spawned || machine.Facility == null || !FlickUtility.WantsToBeOn(machine.parent)) return false;
-        CompPowerTrader? power = machine.parent.TryGetComp<CompPowerTrader>();
-        return power == null || power.PowerOn;
+        return machine.parent.Spawned && machine.Facility != null && FlickUtility.WantsToBeOn(machine.parent) && LinkedBeds.Powered(machine.parent);
     }
 
 }

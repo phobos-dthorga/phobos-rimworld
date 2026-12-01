@@ -258,6 +258,17 @@
         "src/PhobosRadio.*/**/*.cs"
       ],
       "except": []
+    },
+    {
+      "id": "medical-patient-work-giver",
+      "rule": "Doctor work that goes to a patient is built on the shared patient work giver, which holds the patient, skips an empty list and lets a right-click explain.",
+      "use": "WorkGiver_PhobosPatients (src/PhobosFramework/Health/WorkGiver_PhobosPatients.cs)",
+      "pattern": ":\\s*WorkGiver_Scanner\\b",
+      "files": [
+        "src/PhobosMedical/**/*.cs",
+        "src/PhobosMedical.*/**/*.cs"
+      ],
+      "except": []
     }
   ]
 }

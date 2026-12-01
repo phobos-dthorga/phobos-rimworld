@@ -17,8 +17,10 @@ namespace Phobos.Dosing.Services;
 public static class PreventionService
 {
     static readonly MapPatientCache<HediffDef> outbreaks = new(RebuildOutbreaks);
-    static readonly MapPatientCache<Pawn> selfTakers = new(RebuildSelfTakers);
-    static readonly List<HediffDef> selfTargets = new();
+    static readonly SelfTakers selfTakers = new(
+        map => SelfOpen(DosingMod.Settings) && Outbreaks(map).Count > 0,
+        (pawn, targets) => Collect(pawn, PhobosDosingRulesDef.Current, targets),
+        (pawn, targets) => DoseService.SelfPreventionDecide(pawn, targets));
 
     /// <summary>The outbreak diseases some indexed item prevents that one of the player's people on the map visibly has.</summary>
     public static IReadOnlyList<HediffDef> Outbreaks(Map map) => outbreaks.Get(map, PhobosDosingRulesDef.Current.recomputeIntervalTicks);
@@ -53,22 +55,8 @@ public static class PreventionService
         return into.Count;
     }
 
-    /// <summary>The people on a map who would take a preventive on their own now, as last worked out.</summary>
-    static IReadOnlyList<Pawn> SelfTakers(Map map) => selfTakers.Get(map, PhobosDosingRulesDef.Current.recomputeIntervalTicks);
-
-    static void RebuildSelfTakers(Map map, List<Pawn> found)
-    {
-        DosingSettings settings = DosingMod.Settings;
-        if (!settings.enabled || !CareModeRule.SelfMay(settings.preventionMode) || DoseIndex.PreventionOptions.Count == 0 || Outbreaks(map).Count == 0) return;
-        PhobosDosingRulesDef rules = PhobosDosingRulesDef.Current;
-        IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
-        for (int i = 0; i < pawns.Count; i++)
-        {
-            Pawn pawn = pawns[i];
-            if (!pawn.RaceProps.Humanlike || !SelfCare.May(pawn, settings, SelfCareCase.UnderCare)) continue;
-            if (Collect(pawn, rules, selfTargets) > 0 && DoseService.SelfPreventionDecide(pawn, selfTargets).Chosen != null) found.Add(pawn);
-        }
-    }
+    static bool SelfOpen(DosingSettings settings) =>
+        settings.enabled && CareModeRule.SelfMay(settings.preventionMode) && DoseIndex.PreventionOptions.Count > 0;
 
     /// <summary>
     /// The game's own ingest job for the preventive this person would take, or null. Asked for every humanlike choosing a job, so the
@@ -76,23 +64,8 @@ public static class PreventionService
     /// </summary>
     public static Job? SelfJob(Pawn pawn)
     {
-        DosingSettings settings = DosingMod.Settings;
-        if (!settings.enabled || !CareModeRule.SelfMay(settings.preventionMode) || DoseIndex.PreventionOptions.Count == 0 || pawn.Map == null) return null;
-        IReadOnlyList<Pawn> takers = SelfTakers(pawn.Map);
-        if (takers.Count == 0 || !Contains(takers, pawn)) return null;
-        // The list can be up to an interval old: ask again before sending them off (they may have taken it, or been drafted, since).
-        if (!SelfCare.May(pawn, settings, SelfCareCase.UnderCare) || Collect(pawn, PhobosDosingRulesDef.Current, selfTargets) == 0) return null;
-        if (DoseService.SelfPreventionDecide(pawn, selfTargets).Chosen is not DoseVerdict chosen || chosen.Item == null) return null;
+        if (!SelfOpen(DosingMod.Settings) || selfTakers.Chosen(pawn) is not DoseVerdict chosen) return null;
         if (Medical.Seen.Wants("medical.prevention-self", pawn)) Medical.Seen.Note("medical.prevention-self", pawn, chosen.Option.Def.label);
         return DrugAIUtility.IngestAndTakeToInventoryJob(chosen.Item, pawn, 1);
-    }
-
-    static bool Contains(IReadOnlyList<Pawn> pawns, Pawn pawn)
-    {
-        for (int i = 0; i < pawns.Count; i++)
-        {
-            if (pawns[i] == pawn) return true;
-        }
-        return false;
     }
 }

@@ -16,8 +16,7 @@ namespace Phobos.Dosing.Services;
 /// </summary>
 public static class VaccinationService
 {
-    static readonly List<HediffDef> selfTargets = new();
-    static readonly MapPatientCache<Pawn> selfTakers = new(RebuildSelfTakers);
+    static readonly SelfTakers selfTakers = new(_ => SelfOpen(DosingMod.Settings), Collect, Decide);
 
     /// <summary>The vaccine conditions this person lacks, for vaccines on their map; their count.</summary>
     public static int Collect(Pawn pawn, List<HediffDef> into)
@@ -37,20 +36,8 @@ public static class VaccinationService
         return into.Count;
     }
 
-    static IReadOnlyList<Pawn> SelfTakers(Map map) => selfTakers.Get(map, PhobosDosingRulesDef.Current.recomputeIntervalTicks);
-
-    static void RebuildSelfTakers(Map map, List<Pawn> found)
-    {
-        DosingSettings settings = DosingMod.Settings;
-        if (!settings.enabled || !CareModeRule.SelfMay(settings.vaccinationMode) || DoseIndex.VaccineOptions.Count == 0) return;
-        IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
-        for (int i = 0; i < pawns.Count; i++)
-        {
-            Pawn pawn = pawns[i];
-            if (!pawn.RaceProps.Humanlike || !SelfCare.May(pawn, settings, SelfCareCase.UnderCare)) continue;
-            if (Collect(pawn, selfTargets) > 0 && Decide(pawn, selfTargets).Chosen != null) found.Add(pawn);
-        }
-    }
+    static bool SelfOpen(DosingSettings settings) =>
+        settings.enabled && CareModeRule.SelfMay(settings.vaccinationMode) && DoseIndex.VaccineOptions.Count > 0;
 
     static DoseDecision Decide(Pawn pawn, List<HediffDef> targets) =>
         DoseService.SelfCareDecide(pawn, DoseNeed.Vaccination, DoseIndex.VaccineOptions, new CareContext(CareSeriousness.Minor, targets, true), false);
@@ -58,22 +45,8 @@ public static class VaccinationService
     /// <summary>The game's own ingest job for the vaccine this person would take, or null. Cheapest tests first.</summary>
     public static Job? SelfJob(Pawn pawn)
     {
-        DosingSettings settings = DosingMod.Settings;
-        if (!settings.enabled || !CareModeRule.SelfMay(settings.vaccinationMode) || DoseIndex.VaccineOptions.Count == 0 || pawn.Map == null) return null;
-        IReadOnlyList<Pawn> takers = SelfTakers(pawn.Map);
-        if (takers.Count == 0 || !Listed(takers, pawn)) return null;
-        if (!SelfCare.May(pawn, settings, SelfCareCase.UnderCare) || Collect(pawn, selfTargets) == 0) return null;
-        if (Decide(pawn, selfTargets).Chosen is not DoseVerdict chosen || chosen.Item == null) return null;
+        if (!SelfOpen(DosingMod.Settings) || selfTakers.Chosen(pawn) is not DoseVerdict chosen) return null;
         if (Medical.Seen.Wants("medical.vaccination-self", pawn)) Medical.Seen.Note("medical.vaccination-self", pawn, chosen.Option.Def.label);
         return DrugAIUtility.IngestAndTakeToInventoryJob(chosen.Item, pawn, 1);
-    }
-
-    static bool Listed(IReadOnlyList<Pawn> pawns, Pawn pawn)
-    {
-        for (int i = 0; i < pawns.Count; i++)
-        {
-            if (pawns[i] == pawn) return true;
-        }
-        return false;
     }
 }

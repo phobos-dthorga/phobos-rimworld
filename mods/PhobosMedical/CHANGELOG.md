@@ -39,6 +39,9 @@ Round two of the code tidy (the owner's cards of 1 December 2026)
 - **A doctor gives radiation medicine from their own pack first** (the owner's card, "medicine searches"), as doses and devices
   already did, before walking for a stack. Doses, devices and radiation medicine now find their item through one search, in D'thorga
   Framework 0.399.0, which holds the item the same way its check asked. Not yet tested in game.
+- **The doctors' jobs, work and bed machines share their common parts** (the owner's card, "pure tidy"): the dose, radiation medicine,
+  device and rinse jobs; the five kinds of doctor work that go to a patient; prevention's and vaccination's lists of who takes their own;
+  and the four bed machines' pass, sound and inspect text. Each keeps its own rules. Nothing changes in play.
 - **Every treatment asks one patient rule** (D'thorga Framework 0.399.0): who the patient is, where they lie, their care setting and
   not raging, so doses, devices, the rinse, the pressure chamber, radiation medicine and the bed machines answer alike. Otherwise
   nothing changes in play.

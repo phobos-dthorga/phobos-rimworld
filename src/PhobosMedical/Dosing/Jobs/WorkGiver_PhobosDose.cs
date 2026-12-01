@@ -15,32 +15,20 @@ namespace Phobos.Dosing.Jobs;
 /// so a ward full of patients whose last dose is still working costs a doctor looking for work nothing; a right-click reads the patient
 /// directly and still says why.
 /// </summary>
-public class WorkGiver_PhobosDose : WorkGiver_Scanner
+public class WorkGiver_PhobosDose : WorkGiver_PhobosPatients
 {
-    public override ThingRequest PotentialWorkThingRequest => ThingRequest.ForGroup(ThingRequestGroup.Pawn);
+    protected override IEnumerable<Pawn> Patients(Map map) => PatientCache.Patients(map);
 
-    public override PathEndMode PathEndMode => PathEndMode.Touch;
+    protected override bool NoneWaiting(Map map) => PatientCache.Patients(map).Count == 0;
 
-    public override Danger MaxPathDanger(Pawn pawn) => Danger.Deadly;
+    protected override bool Off(Pawn worker) => !DosingMod.Settings.enabled || !DoseIndex.Any;
 
-    public override bool ShouldSkip(Pawn pawn, bool forced = false) =>
-        // A forced check is the doctor's right-click: the game offers nothing at all when this skips, so the cached list (up to
-        // 250 ticks old) must not hide a patient or their refusal there.
-        !DosingMod.Settings.enabled || !DoseIndex.Any || pawn.Map == null || (!forced && PatientCache.Patients(pawn.Map).Count == 0);
-
-    public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn) => PatientCache.Patients(pawn.Map);
-
-    public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
+    protected override bool Admits(Pawn doctor, Pawn patient, bool forced)
     {
-        if (t is not Pawn patient || patient == pawn) return false;
-        if (!DoseService.IsPatient(patient, DosingMod.Settings, PhobosDosingRulesDef.Current))
-        {
-            if (forced) DoseService.ExplainNotPatient(patient, DosingMod.Settings, PhobosDosingRulesDef.Current);
-            return false;
-        }
-        if (!FieldCare.CanReserve(pawn, patient, forced)) return false;
-        return DoseService.MakeJob(pawn, patient, explain: forced) != null;
+        if (DoseService.IsPatient(patient, DosingMod.Settings, PhobosDosingRulesDef.Current)) return true;
+        if (forced) DoseService.ExplainNotPatient(patient, DosingMod.Settings, PhobosDosingRulesDef.Current);
+        return false;
     }
 
-    public override Job? JobOnThing(Pawn pawn, Thing t, bool forced = false) => t is Pawn patient ? DoseService.MakeJob(pawn, patient, explain: forced) : null;
+    protected override Job? JobFor(Pawn doctor, Pawn patient, bool forced, bool explain) => DoseService.MakeJob(doctor, patient, explain);
 }

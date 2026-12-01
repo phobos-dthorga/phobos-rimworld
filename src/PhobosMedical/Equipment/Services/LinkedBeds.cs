@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Health;
+using Phobos.Medical.Rules;
 using RimWorld;
 using Verse;
 
@@ -30,6 +31,16 @@ public static class LinkedBeds
         foreach (Pawn pawn in occupants.Distinct()) (Phobos.Framework.Health.Patients.MayTreat(pawn, PatientPlace.Lying) ? treatable : held).Add(pawn);
         return treatable;
     }
+
+    /// <summary>Gives or keeps up the treatment for each patient, and burns the machine's fuel for them over the pass, if it has a fuel comp.</summary>
+    public static void Give(List<Pawn> patients, HediffDef treatment, CompRefuelable? fuel = null, float fuelPerPatientHour = 0f, int intervalTicks = 0)
+    {
+        foreach (Pawn patient in patients) MedicalTreatment.GiveOrRefresh(patient, treatment);
+        if (fuel != null && patients.Count > 0) fuel.ConsumeFuel(OxygenRule.FuelForInterval(patients.Count, fuelPerPatientHour, intervalTicks));
+    }
+
+    /// <summary>Whether a machine has power: switched on to the grid's power, or needing none.</summary>
+    public static bool Powered(Thing machine) => machine.TryGetComp<CompPowerTrader>() is not { } power || power.PowerOn;
 
     /// <summary>The inspect line for occupants the patient rule held back, or nothing.</summary>
     public static string HeldLine(List<Pawn> held) =>

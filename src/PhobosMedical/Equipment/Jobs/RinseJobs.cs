@@ -39,24 +39,18 @@ public class JobDriver_PhobosRinse : JobDriver
 }
 
 /// <summary>Doctor work: draw water at a safety shower and rinse the acid off a patient who can't walk. All decisions are <see cref="RinseService"/>'s.</summary>
-public class WorkGiver_PhobosRinsePatient : WorkGiver_Scanner
+public class WorkGiver_PhobosRinsePatient : WorkGiver_PhobosPatients
 {
-    public override ThingRequest PotentialWorkThingRequest => ThingRequest.ForGroup(ThingRequestGroup.Pawn);
-    public override PathEndMode PathEndMode => PathEndMode.Touch;
-    public override Danger MaxPathDanger(Pawn pawn) => Danger.Deadly;
+    protected override IEnumerable<Pawn> Patients(Map map) => RinseService.PatientsNeedingRinse(map);
 
-    public override bool ShouldSkip(Pawn pawn, bool forced = false) =>
-        pawn.Map == null || RinseService.StationDefs.Count == 0 || (!forced && RinseService.PatientsNeedingRinse(pawn.Map).Count == 0);
+    protected override bool NoneWaiting(Map map) => RinseService.PatientsNeedingRinse(map).Count == 0;
 
-    public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn) => RinseService.PatientsNeedingRinse(pawn.Map);
+    protected override bool Off(Pawn worker) => RinseService.StationDefs.Count == 0;
 
-    public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false) => JobOnThing(pawn, t, forced) != null;
-
-    public override Job? JobOnThing(Pawn pawn, Thing t, bool forced = false)
+    protected override Job? JobFor(Pawn doctor, Pawn patient, bool forced, bool explain)
     {
-        if (t is not Pawn patient) return null;
-        Job? job = RinseService.RinsePatientJob(pawn, patient, forced);
-        if (job == null && forced && patient != pawn && RinseService.IsPatientNeedingRinse(patient) && FieldCare.CanReserve(pawn, patient, forced))
+        Job? job = RinseService.RinsePatientJob(doctor, patient, forced);
+        if (job == null && explain && patient != doctor && RinseService.IsPatientNeedingRinse(patient) && FieldCare.CanReserve(doctor, patient, forced))
         {
             JobFailReason.Is("PhobosMedical_NoRinseStation".Translate());
         }
@@ -65,21 +59,19 @@ public class WorkGiver_PhobosRinsePatient : WorkGiver_Scanner
 }
 
 /// <summary>Target A is the station, B the patient: draw water at the station, carry it over and rinse.</summary>
-public class JobDriver_PhobosRinsePatient : JobDriver
+public class JobDriver_PhobosRinsePatient : JobDriver_PhobosAtPatient
 {
     Thing Station => job.targetA.Thing;
-    Pawn Patient => job.targetB.Pawn;
 
-    // On the ground the hold on the patient keeps other doctors away, never a carrier (FieldCare).
-    public override bool TryMakePreToilReservations(bool errorOnFailed) =>
-        FieldCare.Reserve(pawn, Patient, job, errorOnFailed) && pawn.Reserve(Station, job, 1, -1, null, errorOnFailed);
+    // The station is held whole, as one shower serves one rinse at a time.
+    protected override bool HoldA(bool errorOnFailed) => pawn.Reserve(Station, job, 1, -1, null, errorOnFailed);
+
+    protected override bool StillNeeded() => RinseService.NeedsRinse(Patient);
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
         this.FailOnDespawnedOrNull(TargetIndex.A);
-        this.FailOnDespawnedNullOrForbidden(TargetIndex.B);
-        this.FailOn(() => Patient.Dead || !RinseService.NeedsRinse(Patient));
-        Seen.WhenFieldCareGaveWay(this, () => job.targetB.Pawn);
+        FailOnPatientGone();
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
         yield return Toils_General.Do(() =>
         {

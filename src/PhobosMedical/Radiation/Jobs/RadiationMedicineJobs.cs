@@ -11,21 +11,13 @@ namespace Phobos.Radiation.Jobs;
 /// Doctor work: give a dosed person the radiation medicine they need (D'thorga Medical 0.24.0, RM5). Delegates the choice to
 /// <see cref="RadiationMedicine"/>; mutates nothing itself.
 /// </summary>
-public class WorkGiver_PhobosRadiationMedicine : WorkGiver_Scanner
+public class WorkGiver_PhobosRadiationMedicine : WorkGiver_PhobosPatients
 {
-    public override ThingRequest PotentialWorkThingRequest => ThingRequest.ForGroup(ThingRequestGroup.Pawn);
+    protected override IEnumerable<Pawn> Patients(Map map) => RadiationMedicine.Patients(map);
 
-    public override PathEndMode PathEndMode => PathEndMode.Touch;
+    protected override bool Off(Pawn worker) => !RadiationPart.On;
 
-    public override Danger MaxPathDanger(Pawn pawn) => Danger.Deadly;
-
-    public override bool ShouldSkip(Pawn pawn, bool forced = false) => !RadiationPart.On || pawn.Map == null;
-
-    public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn) => RadiationMedicine.Patients(pawn.Map);
-
-    public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false) => t is Pawn patient && RadiationMedicine.MakeJob(pawn, patient, forced) != null;
-
-    public override Job? JobOnThing(Pawn pawn, Thing t, bool forced = false) => t is Pawn patient ? RadiationMedicine.MakeJob(pawn, patient, forced) : null;
+    protected override Job? JobFor(Pawn doctor, Pawn patient, bool forced, bool explain) => RadiationMedicine.MakeJob(doctor, patient, explain);
 }
 
 /// <summary>

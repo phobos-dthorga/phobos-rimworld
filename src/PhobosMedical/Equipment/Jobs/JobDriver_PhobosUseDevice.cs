@@ -12,13 +12,11 @@ namespace Phobos.Medical.Jobs;
 /// Take one device to the patient and use it. A kit is fitted once and used up; a sustained device (a hand pump) is worked for as
 /// long as the patient needs it, up to one turn, then kept. Target A is the device (in the doctor's inventory or on the map), B the patient.
 /// </summary>
-public class JobDriver_PhobosUseDevice : JobDriver
+public class JobDriver_PhobosUseDevice : JobDriver_PhobosAtPatient
 {
-    const TargetIndex DeviceInd = TargetIndex.A;
-    const TargetIndex PatientInd = TargetIndex.B;
+    const TargetIndex DeviceInd = ItemInd;
 
     Thing Device => job.targetA.Thing;
-    Pawn Patient => job.targetB.Pawn;
     PhobosPatientDeviceExtension Extension => DeviceService.Extension(Device.def);
 
     int ticksSinceRefresh;
@@ -29,30 +27,14 @@ public class JobDriver_PhobosUseDevice : JobDriver
         Scribe_Values.Look(ref ticksSinceRefresh, "PhobosMedical_TicksSinceRefresh");
     }
 
-    public override bool TryMakePreToilReservations(bool errorOnFailed)
-    {
-        // On the ground the hold keeps other doctors away, never a carrier: a pump gives way to the carry to a bed (FieldCare).
-        if (!FieldCare.Reserve(pawn, Patient, job, errorOnFailed)) return false;
-        if (pawn.inventory == null || !pawn.inventory.Contains(Device))
-        {
-            if (!SupplyHold.OneDevice.Take(pawn, Device, job, errorOnFailed)) return false;
-        }
-        return true;
-    }
+    // A pump gives way to the carry to a bed (field care's hold); the device is held as its search checked it.
+    protected override bool HoldA(bool errorOnFailed) => InPack || SupplyHold.OneDevice.Take(pawn, Device, job, errorOnFailed);
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        this.FailOnDespawnedNullOrForbidden(PatientInd);
-        this.FailOn(() => Patient.Dead);
-        Seen.WhenFieldCareGaveWay(this, () => job.targetB.Pawn);
-        Toil fromInventory = Toils_Misc.TakeItemFromInventoryToCarrier(pawn, DeviceInd);
-        Toil toPatient = Toils_Goto.GotoThing(PatientInd, PathEndMode.Touch);
-        yield return Toils_Jump.JumpIf(fromInventory, () => pawn.inventory != null && pawn.inventory.Contains(Device));
-        yield return Toils_Goto.GotoThing(DeviceInd, PathEndMode.ClosestTouch).FailOnSomeonePhysicallyInteracting(DeviceInd);
-        yield return Toils_Haul.StartCarryThing(DeviceInd, subtractNumTakenFromJobCount: true);
-        yield return Toils_Jump.Jump(toPatient);
-        yield return fromInventory;
-        yield return toPatient;
+        FailOnPatientGone();
+        foreach (Toil toil in FetchThenGoToPatient(Toils_Goto.GotoThing(DeviceInd, PathEndMode.ClosestTouch).FailOnSomeonePhysicallyInteracting(DeviceInd),
+            Toils_Haul.StartCarryThing(DeviceInd, subtractNumTakenFromJobCount: true))) yield return toil;
 
         Toil use = Toils_General.Wait(Extension.workTicks, PatientInd).WithProgressBarToilDelay(PatientInd).FailOnCannotTouch(PatientInd, PathEndMode.Touch);
         // A kit is checked once, before it is fitted; a pump stops as soon as the patient no longer needs it.

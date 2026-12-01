@@ -19,7 +19,7 @@ public static class BurnCareService
         if (care.parent is not Building_Bed bed || !care.parent.Spawned || StatusOf(care, 0, 0) != BurnCareStatus.Waiting) return TreatmentPass.None;
         List<Pawn> occupants = LinkedBeds.MayTreat(bed.CurOccupants, out List<Pawn> held);
         List<Pawn> patients = occupants.Where(HasOpenBurn).ToList();
-        foreach (Pawn patient in patients) MedicalTreatment.GiveOrRefresh(patient, care.Props.treatment);
+        LinkedBeds.Give(patients, care.Props.treatment);
         return new TreatmentPass(patients, occupants.Where(pawn => !patients.Contains(pawn)).ToList(), held);
     }
 
@@ -28,8 +28,7 @@ public static class BurnCareService
 
     static BurnCareStatus StatusOf(CompPhobosBurnCare care, int patients, int notNeeding)
     {
-        CompPowerTrader? power = care.parent.TryGetComp<CompPowerTrader>();
-        return BurnCareRule.Status(FlickUtility.WantsToBeOn(care.parent), power == null || power.PowerOn, patients, notNeeding);
+        return BurnCareRule.Status(FlickUtility.WantsToBeOn(care.parent), LinkedBeds.Powered(care.parent), patients, notNeeding);
     }
 
     /// <summary>An unhealed burn. A scar is not an open burn, and any mod can mark its own burn Def with the extension.</summary>
