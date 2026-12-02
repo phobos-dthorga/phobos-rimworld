@@ -23,6 +23,34 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The README is slimmer**: what the mod needs, its real gotchas, what it adds with its figures, its settings and links; the
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
+## [0.142.0] - 2026-12-03 - Draft
+
+Data links, the first slice: every link now has a speed, shown and not yet used for anything (the owner's "Go", and their answers of
+3 Dec 2026). Not yet tested in game.
+
+### Added
+
+- **The link sheet shows how fast data would run, each way**, on the map and between places: **Data, sending** and **Data, receiving**.
+  Rest the pointer on one for the modem and why the two ways differ; at Engineer depth it also gives Shannon's limit, the most any modem could
+  pass. Where nothing gets through it says none, and why.
+- **A setting: How fast a data link runs** (Radar page, Data links): **As clear as the signal is** (Shannon's limit, less what a modem falls
+  short of it; the default), **In steps**, or **One speed**. All three are there to try.
+- **Two upgrades for the radio desk and the radio terminal**: the **data modem** (15 steel, 2 components; up to 48 kbit/s on one narrow channel) and,
+  after it, the **wide data modem** (20 steel, 3 components, 1 advanced component; up to 400 kbit/s on a strong signal). Every FM radio already has a
+  slow modem of 1,200 bit/s built in. Industrial towns have the data modem; spacer towns and the Empire have both.
+
+### Compatibility and limits
+
+- **Nothing in play is slower or faster yet.** The speeds are for looking at until something is sent with them.
+- **Relay masts, relay posts and voice satellites pass on calls, not data.**
+- Every modem figure is authored, save the 1,200 and 9,600 bit/s of packet radio and the weak-signal mode's 6 bit/s; a test holds them all under
+  Shannon's limit. The descriptions are the agent's own words.
+
+### For modders
+
+- A ModeDef may carry a modem (its shortfall, top speed, fixed speed and steps) and name a basicModem; a radio takes modems and relayOnly. A
+  modem faster than Shannon's limit allows is a config error.
+
 ## [0.141.0] - 2026-12-03 - Draft
 
 Calls on the go reach further (the owner's answers of 3 Dec 2026). Not yet tested in game.

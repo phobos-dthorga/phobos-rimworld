@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.141.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.142.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -135,6 +135,8 @@ figures are here.
   leads to a stash.
 - **Tinkering and the logbook (0.130.0)**: radio lovers tune stations up (+1 dB for three days); a kept logbook brings QSL cards by drop
   pod when no visitors come.
+- **Data links (0.142.0)**: the link sheet shows how fast data would run each way, by the signal and the modems at both ends; a data modem and a
+  wide data modem are station upgrades. Shown only: nothing is sent with them yet.
 - **SSTV pictures (0.133.0)**: swap pictures with radio friends and settlements: their place or portrait, yours or a shot of your colony,
   spoiled by a weak link; an album, and prints to frame.
 - **Orbit bounce (0.132.0)**: with the digital interface and good kit, bounce off asteroids, stations and your satellites to reach far
@@ -274,6 +276,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Radar warns of drop and air raids | When a radar station sees a drop-pod or air raid coming, the raid arrives later, by how far out the radar saw it (about an hour and a half for an air-search radar), and a letter warns of it, unknown at first and identified partway through. Raids that walk in are not held. Off, raids come as usual and the radars still show what they see. | On |
 | Time for a satellite to go round the planet | How long each of your satellites takes for one lap: 1½ hours as in real life (passes of about ten minutes), 3, 6 or 12 hours. Longer laps give longer passes | 6 hours |
 | Satellites age | Satellite batteries wear out over about a year: a worn one goes quiet over the night side, one may go silent for good, and very rarely one comes back working in sunlight only. Off: satellites never age | On |
+| How fast a data link runs | How the link sheet's data speeds are worked out: **as clear as the signal is** (smoothly, by Shannon's limit less what a modem falls short of it), **in steps** (each modem shifts between a few speeds), or **one speed** (a link carries data at it, or none) | As clear as the signal is |
 | DX expeditions a year | How often a radio expedition goes on the air from a far place for a few days, announced by a letter days ahead: none, 1, 2 or 4 a year | 1 |
 | Contest weekends a year | How often a radio contest runs, announced a few days ahead: none, 2, 4 or 8 a year | 4 |
 | Contests crowd the HF bands | While a contest runs, its bands carry about 3 dB more noise, so far calls on them are harder that weekend | On |

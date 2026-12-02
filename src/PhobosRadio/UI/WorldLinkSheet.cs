@@ -202,10 +202,15 @@ public static class WorldLinkView
         var horizon = new SheetTile("PhobosRadioWorld_TileHorizon".Translate(), LinkSheetView.Distance(path.HorizonMetres),
             path.OverHorizon ? PhobosWidgets.Caution : Color.white, "PhobosRadioWorld_TileHorizonTip".Translate());
         if (depth == DisplayMode.Plain || link == null)
+        {
             y = LinkSheetView.Tiles(new[] { distance, horizon }, width, y);
+            // Radio 0.142.0 (DL1): the link as data, in Plain too.
+            if (link != null) y = LinkSheetView.Tiles(LinkSheetView.DataTiles(link, path.A.Label, path.B.Label, depth), width, y);
+        }
         else
         {
             y = LinkSheetView.Tiles(new[] { LinkSheetView.Spare(link), LinkSheetView.AboveNoise(link), distance, horizon }, width, y);
+            y = LinkSheetView.Tiles(LinkSheetView.DataTiles(link, path.A.Label, path.B.Label, depth), width, y);
             if (WorldLinkText.GroundLine(path) is { } ground) y = LinkSheetView.Note(ground, PhobosWidgets.Caution, width, y);
             y = LinkSheetView.Antennas(link.A.AntennaLabel, link.B.AntennaLabel, width, y);
             if (depth == DisplayMode.Engineer)

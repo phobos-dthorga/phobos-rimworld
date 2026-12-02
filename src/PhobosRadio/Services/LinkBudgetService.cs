@@ -37,6 +37,10 @@ public sealed class LinkEvaluation
         LocalNoiseAtBDbm = localNoiseAtBDbm;
     }
 
+    /// <summary>What it carries as data, kept by <see cref="RadioData.Of"/>, and the rule it was worked out by (Radio 0.142.0).</summary>
+    internal DataLink? Data;
+    internal DataSpeedChoice DataBy;
+
     public LinkOutcome Outcome => Budget.Outcome;
     public double MarginDb => Budget.MarginDb;
     public bool InTouch => Outcome >= LinkOutcome.Workable;

@@ -14,10 +14,17 @@ namespace Phobos.Radio.Physics;
 /// </summary>
 public static class OtherMode
 {
+    /// <summary>The signal over the noise in another width on the same path, in dB, from this width's (Radio 0.142.0); the same approximation.</summary>
+    public static double SnrDb(double snrDb, double bandwidthHz, double otherBandwidthHz)
+    {
+        if (bandwidthHz <= 0 || otherBandwidthHz <= 0) throw new ArgumentOutOfRangeException(nameof(bandwidthHz), "Bandwidths must be positive.");
+        return snrDb - 10.0 * Math.Log10(otherBandwidthHz / bandwidthHz);
+    }
+
     /// <summary>The margin, in dB, of another mode on the same path, from this mode's margin.</summary>
     public static double MarginDb(double marginDb, double bandwidthHz, double requiredSnrDb, double otherBandwidthHz, double otherRequiredSnrDb)
     {
         if (bandwidthHz <= 0 || otherBandwidthHz <= 0) throw new ArgumentOutOfRangeException(nameof(bandwidthHz), "Bandwidths must be positive.");
-        return marginDb - 10.0 * Math.Log10(otherBandwidthHz / bandwidthHz) - (otherRequiredSnrDb - requiredSnrDb);
+        return SnrDb(marginDb, bandwidthHz, otherBandwidthHz) - (otherRequiredSnrDb - requiredSnrDb);
     }
 }

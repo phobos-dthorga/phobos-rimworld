@@ -1,8 +1,9 @@
 # Data over the radio: bit rate, downloads and uploads (3 Dec 2026)
 
-**Status (3 Dec 2026):** research and record. No part of it is in the game: no code, no Defs, no setting, no test rows. A working
-mock-up page runs the idea on the mod's own link figures ([the mock-up page](#the-mock-up-page)). The owner has answered its six
-questions ([the answers](#questions-for-the-owner)).
+**Status (3 Dec 2026):** slice 1 built in Radio Framework 0.142.0 ([as built](#slice-1-as-built-radio-framework-01420-3-dec-2026)): the speed
+rule, its setting and the first modems, shown on the link sheets. Not yet tested in game. The rest is research. A working mock-up page runs the
+idea on the mod's own link figures ([the mock-up page](#the-mock-up-page)). The owner has answered its six questions
+([the answers](#questions-for-the-owner)), and said "Go ^ ^" to slices 1 and 2 the same day.
 
 The owner, 3 December 2026: "I want to explore the idea of adding bitrate, downloads, uploads, etc. to our radio mod for Rimworld but
 I'm not sure how to go about it. What can you suggest along these lines to help me explore how this could possibly work? This is
@@ -27,11 +28,11 @@ How to read it:
   (`external/phobos-modkit/rules/designs.md`).
 - **Cost** is stated for every row, as the radio's rules require (`src/PhobosRadio/AGENTS.md`, "Performance first"). Every cost here
   is a reading of the code, not a measurement.
-- **Lean**: **Take** (worth building first), **Later**, **Ask** (needs the owner's answer), **Record only**.
+- **Lean**: **Take** (worth building first), **Later**, **Ask** (needs the owner's answer); the rest are kept for the record.
 
 ## Read this first
 
-- **Nothing is built.** Every row is a proposal. Each slice waits for the owner's word.
+- **A row not named as built is a proposal.** Each slice waits for the owner's word; the owner gave it for slices 1 and 2.
 - **Start from what is worth moving, not from the bit rate** [A]. A bit rate by itself is a bar that fills. It earns its place when
   payloads differ in size a thousand-fold, so that band, modem, antenna and relay change what the colony can do
   ([sizes](#sizes-and-the-clock)).
@@ -329,6 +330,25 @@ and 2). The order after that is the agent's.
 3. **The first new download**: the weather satellite and the HF weather chart (DL15, DL33, DL5).
 4. **The backbone**: DL22 to DL28 with the world-map beams (DL55). The owner's second centre.
 5. **Data on the ground and uploads**: DL7, DL39, DL48, then the rest as the owner picks.
+
+## Slice 1, as built (Radio Framework 0.142.0, 3 Dec 2026)
+
+DL1 with its setting, DL8 and the test. **Shown, not yet used**: nothing in play takes longer or less time.
+
+| Part | Where | As built |
+| --- | --- | --- |
+| The rule | `src/PhobosRadio/Physics/DataSpeed.cs` | Game-free: Shannon's limit, the three ways of working a speed out, the answer the other way needs, and the fault check. Tests in `tests/PhobosRadio.Physics.Tests/DataSpeedTests.cs`, one of which reads the shipped modems |
+| Modems | `ModeDef.modem` and `basicModem`; `Defs/Radio/Modes.xml` | Four: weak-signal digital (6.1 bit/s), control data (1,200 bit/s, in every FM radio), the data modem and the wide data modem, with the mock-up's figures |
+| Who has one | `RadioData.ModemsOf` | A radio's basic modem, its Def's `modems`, a station's upgrades (a figure each, as bands have), and weak-signal digital where `RadioDigital.Can` says so. On HF only what fits a 3 kHz channel. `relayOnly` radios have none |
+| A link's speed | `RadioData.Of` | The link's own signal-to-noise each way, moved to the modem's width (`OtherMode.SnrDb`), less what that end needs more in the mode. The best modem the ends share is taken for each way by itself |
+| Shown | `LinkSheetView.DataTiles` | Two tiles on both sheets, at every depth: a speed is no decibel, so Plain shows it too |
+
+- **Cost, as built:** a few logarithms for each shared modem, once for each link a window shows, kept on the link until it is worked out
+  again or the setting changes. Nothing otherwise.
+- **The colony's own noise is taken to widen with the channel**, as `OtherMode` says: near a noisy machine the wide modem does a little better
+  in life than shown.
+- **Agent's choices, for the owner to revise:** both modem upgrades need only **local radio** researched; their costs; which towns have which; one
+  figure for each modem rather than levels; data shown on a link voice cannot use (it needs less signal).
 
 ## The cards as put
 

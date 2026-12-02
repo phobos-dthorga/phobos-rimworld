@@ -13,6 +13,8 @@ public sealed class RadioEndpoint
     private static readonly List<FeedSegment> NoFeedline = new();
 
     public Thing Thing { get; }
+    /// <summary>The radio behind it (Radio 0.142.0: its modems): the vehicle's own, or one of its sets'.</summary>
+    public CompRadio Radio { get; }
     public IntVec3 Cell { get; }
     public float AntennaHeightMetres { get; }
     public float AntennaGainDbi { get; }
@@ -82,6 +84,7 @@ public sealed class RadioEndpoint
         float antennaGainDbi, IReadOnlyList<FeedSegment> feedline, string antennaLabel, IReadOnlyList<CompAmplifier>? amplifiers = null)
     {
         Thing = thing;
+        Radio = radio;
         Cell = cell;
         AntennaHeightMetres = antennaHeightMetres;
         AntennaGainDbi = antennaGainDbi;

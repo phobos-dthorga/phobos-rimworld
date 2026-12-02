@@ -54,6 +54,8 @@
           <li>PhobosRadio_VHF</li>
         </bands>
         <mode>PhobosRadio_ControlData</mode>
+        <!-- Radio 0.142.0: it passes calls and control on, and has no modem of its own. -->
+        <relayOnly>true</relayOnly>
         <channelKind>PhobosRadio_KindVehicleControl</channelKind>
         <transmitPowerWatts>50</transmitPowerWatts>
         <noiseFigureDb>8</noiseFigureDb>

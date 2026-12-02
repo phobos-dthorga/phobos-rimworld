@@ -43,6 +43,8 @@ public static class LinkSheetView
         y = depth == DisplayMode.Plain
             ? Tiles(new[] { distance, limitedBy }, width, y)
             : Tiles(new[] { Spare(link), AboveNoise(link), distance, limitedBy }, width, y);
+        // Radio 0.142.0 (DL1): what the link would carry as data, each way.
+        y = Tiles(DataTiles(link, "PhobosRadio_DataHandheld".Translate(), "PhobosRadio_DataStation".Translate(), depth), width, y);
         y = Antennas(link.A.AntennaLabel, link.B.AntennaLabel, width, y);
         if (depth == DisplayMode.Engineer)
         {
@@ -73,6 +75,42 @@ public static class LinkSheetView
     public static SheetTile AboveNoise(LinkEvaluation link) => new("PhobosRadio_SheetTileAboveNoise".Translate(),
         "PhobosRadio_SheetDbUnsigned".Translate(link.Budget.Limiting.SnrDb.ToString("0.0").Named("DB")).Resolve(), Color.white,
         "PhobosRadio_SheetTileAboveNoiseTip".Translate());
+
+    /// <summary>
+    /// The link as data (Radio 0.142.0; docs/development/radio-data-links.md, DL1): its speed from the first end to the second, and back, with the modem and
+    /// why in the tooltip; at Engineer depth the limit its channel sets too. Plain shows the same speeds, as they are no decibel.
+    /// </summary>
+    public static SheetTile[] DataTiles(LinkEvaluation link, string first, string second, DisplayMode depth)
+    {
+        DataLink data = RadioData.Of(link);
+        return new[]
+        {
+            DataTile("PhobosRadio_SheetTileSending".Translate(), data.Forward, data.Why, first, second, first, second, depth),
+            DataTile("PhobosRadio_SheetTileReceiving".Translate(), data.Reverse, data.Why, second, first, first, second, depth),
+        };
+    }
+
+    private static SheetTile DataTile(string label, DataWay way, NoData why, string from, string to, string first, string second, DisplayMode depth)
+    {
+        if (way.Bps <= 0 || way.Modem == null)
+            return new SheetTile(label, "PhobosRadio_DataNone".Translate(), ColoredText.SubtleGrayColor, NoDataText(why, first, second));
+        string tip = "PhobosRadio_DataTip".Translate(from.Named("FROM"), to.Named("TO"), way.Modem.label.Named("MODEM"), RadioData.Speed(way.Bps).Named("SPEED")).Resolve();
+        if (depth == DisplayMode.Engineer)
+            tip += "\n\n" + "PhobosRadio_DataTipLimit".Translate(RadioData.Speed(way.LimitBps).Named("LIMIT"),
+                (way.Modem.bandwidthHz / 1000f).ToString("0.#").Named("WIDTH")).Resolve();
+        return new SheetTile(label, RadioData.Speed(way.Bps), Color.white, tip);
+    }
+
+    /// <summary>Why a link carries no data, in the player's words.</summary>
+    public static string NoDataText(NoData why, string first, string second) => why switch
+    {
+        NoData.FirstPassesOn => "PhobosRadio_NoDataPassesOn".Translate(first.Named("NAME")).Resolve(),
+        NoData.SecondPassesOn => "PhobosRadio_NoDataPassesOn".Translate(second.Named("NAME")).Resolve(),
+        NoData.FirstHasNone => "PhobosRadio_NoDataNoModem".Translate(first.Named("NAME")).Resolve(),
+        NoData.SecondHasNone => "PhobosRadio_NoDataNoModem".Translate(second.Named("NAME")).Resolve(),
+        NoData.NoneShared => "PhobosRadio_NoDataNoneShared".Translate().Resolve(),
+        _ => "PhobosRadio_NoDataTooWeak".Translate().Resolve(),
+    };
 
     /// <summary>The verdict: the outcome's signal bars and word in its colour on a band of that colour, <paramref name="right"/> (the band and
     /// mode) at its right. Returns the y below it.</summary>

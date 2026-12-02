@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Data over the radio (Radio 0.142.0; docs/development/radio-data-links.md). "Speed" and "width", never "bandwidth", which is Biotech's word. -->
+  <PhobosRadio_SectionData>Data links</PhobosRadio_SectionData>
+  <PhobosRadio_SettingDataSpeed>How fast a data link runs</PhobosRadio_SettingDataSpeed>
+  <PhobosRadio_DataSpeedShannon>As clear as the signal is</PhobosRadio_DataSpeedShannon>
+  <PhobosRadio_DataSpeedShannonDesc>The speed rises smoothly as the signal clears, by Claude Shannon's limit for a channel in noise, less what each modem falls short of it. Every decibel counts: a better antenna or a satellite higher in the sky is always faster, up to the modem's top speed.</PhobosRadio_DataSpeedShannonDesc>
+  <PhobosRadio_DataSpeedSteps>In steps</PhobosRadio_DataSpeedSteps>
+  <PhobosRadio_DataSpeedStepsDesc>Each modem has a few speeds and shifts up to the next when the signal is clear enough, as many real modems do. Small improvements may change nothing until the next step.</PhobosRadio_DataSpeedStepsDesc>
+  <PhobosRadio_DataSpeedFixed>One speed</PhobosRadio_DataSpeedFixed>
+  <PhobosRadio_DataSpeedFixedDesc>Each modem has one speed. A link either carries data at that speed or carries none, as old packet radio did. The simplest to plan with.</PhobosRadio_DataSpeedFixedDesc>
+
+  <PhobosRadio_SpeedPlain>{SPEED} bit/s</PhobosRadio_SpeedPlain>
+  <PhobosRadio_SpeedKilo>{SPEED} kbit/s</PhobosRadio_SpeedKilo>
+  <PhobosRadio_SpeedMega>{SPEED} Mbit/s</PhobosRadio_SpeedMega>
+
+  <!-- The link sheets. -->
+  <PhobosRadio_SheetTileSending>Data, sending</PhobosRadio_SheetTileSending>
+  <PhobosRadio_SheetTileReceiving>Data, receiving</PhobosRadio_SheetTileReceiving>
+  <PhobosRadio_DataHandheld>the hand-held</PhobosRadio_DataHandheld>
+  <PhobosRadio_DataStation>the station</PhobosRadio_DataStation>
+  <PhobosRadio_DataNone>none</PhobosRadio_DataNone>
+  <PhobosRadio_DataTip>From {FROM} to {TO}, data runs at {SPEED} ({MODEM}). The two ways can differ: each depends on the power sent and the noise heard at the far end. The far end answers for every piece, so the other way must work too.</PhobosRadio_DataTip>
+  <PhobosRadio_DataTipLimit>No modem could pass {LIMIT} here: that is Shannon's limit for a channel {WIDTH} kHz wide with this signal over this noise.</PhobosRadio_DataTipLimit>
+  <PhobosRadio_NoDataPassesOn>{NAME} only passes calls on. It has no modem, so it carries no data.</PhobosRadio_NoDataPassesOn>
+  <PhobosRadio_NoDataNoModem>No data: {NAME} has no modem that works on this band.</PhobosRadio_NoDataNoModem>
+  <PhobosRadio_NoDataNoneShared>No data: the two ends have no modem in common.</PhobosRadio_NoDataNoneShared>
+  <PhobosRadio_NoDataTooWeak>No data: the signal is too weak for any modem the two ends share, one way or the other.</PhobosRadio_NoDataTooWeak>
+</LanguageData>

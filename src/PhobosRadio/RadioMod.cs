@@ -113,6 +113,11 @@ public class RadioSettings : ModSettings
     /// dead, or rarely comes back. On by default: it can cost a satellite, so it has its own setting (the shared design rule).
     /// </summary>
     public bool satellitesAge = true;
+    /// <summary>
+    /// How a data link's speed is worked out (Radio 0.142.0; docs/development/radio-data-links.md, DL1; the owner's answer of 3 Dec 2026: all three
+    /// offered, "Shannon's Limit will [be] the default for now, subject to change as I test out the new features").
+    /// </summary>
+    public Physics.DataSpeedChoice dataSpeed = Physics.DataSpeedChoice.Shannon;
     /// <summary>DX expeditions a year (Radio 0.118.0; the owner's card of 1 Dec 2026: rates as settings, the agent's defaults); 0 for none.</summary>
     public int expeditionsPerYear = 1;
     /// <summary>Contest weekends a year (Radio 0.119.0; the owner's card of 1 Dec 2026), 0 for none.</summary>
@@ -274,6 +279,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref orbitShownOnlyWhileCovered, "orbitShownOnlyWhileCovered");
         Scribe_Values.Look(ref satelliteLapMinutes, "satelliteLapMinutes", 360);
         Scribe_Values.Look(ref satellitesAge, "satellitesAge", true);
+        Scribe_Values.Look(ref dataSpeed, "dataSpeed", Physics.DataSpeedChoice.Shannon);
         Scribe_Values.Look(ref expeditionsPerYear, "expeditionsPerYear", 1);
         Scribe_Values.Look(ref contestsPerYear, "contestsPerYear", 4);
         Scribe_Values.Look(ref contestCrowding, "contestCrowding", true);
@@ -584,6 +590,11 @@ public class RadioMod : SettingsBookMod
             Services.Satellites.LapPresetMinutes, m => ("PhobosRadio_SettingSatelliteLap" + m).Translate(), tip: "PhobosRadio_SettingSatelliteLapDesc".Translate());
         list.Check("PhobosRadio_SettingSatellitesAge".Translate(), ref s.satellitesAge, Defaults.satellitesAge,
             "PhobosRadio_SettingSatellitesAgeDesc".Translate());
+        // Radio 0.142.0: how a data link's speed is worked out; all three offered (the owner's answer of 3 Dec 2026).
+        list.Section("PhobosRadio_SectionData".Translate());
+        list.Radio("PhobosRadio_SettingDataSpeed".Translate(), ref s.dataSpeed, Defaults.dataSpeed,
+            (Physics.DataSpeedChoice[])System.Enum.GetValues(typeof(Physics.DataSpeedChoice)), c => ("PhobosRadio_DataSpeed" + c).Translate(),
+            c => ("PhobosRadio_DataSpeed" + c + "Desc").Translate());
         // Radio 0.118.0: DX expeditions, by preset (docs/development/radio-contests-and-expeditions.md).
         list.Section("PhobosRadio_SectionOnTheAir".Translate());
         list.Radio("PhobosRadio_SettingExpeditions".Translate(), ref s.expeditionsPerYear, Defaults.expeditionsPerYear,

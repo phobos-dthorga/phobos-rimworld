@@ -40,6 +40,10 @@
           <li>PhobosRadio_HF10</li>
         </bands>
         <mode>PhobosRadio_VoiceFM</mode>
+        <!-- Radio 0.142.0 (DL8): industrial towns have a data modem; spacer towns and the Empire the wide one too (SettlementKits.xml). -->
+        <modems>
+          <li>PhobosRadio_DataNarrow</li>
+        </modems>
         <transmitPowerWatts>50</transmitPowerWatts>
         <noiseFigureDb>6</noiseFigureDb>
         <antennaGainDbi>3</antennaGainDbi>

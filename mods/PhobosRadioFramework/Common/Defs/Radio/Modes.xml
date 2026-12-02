@@ -14,6 +14,8 @@
     <requiredSnrDb>12</requiredSnrDb>
     <dutyCycle>0.2</dutyCycle>
     <transmitEfficiency>0.6</transmitEfficiency>
+    <!-- Radio 0.142.0: every FM radio carries the slow modem, as packet radio's 1,200 bit/s tones fit any voice set. -->
+    <basicModem>PhobosRadio_ControlData</basicModem>
   </Phobos.Radio.ModeDef>
 
   <!-- The remote control of vehicles (Radio 0.9.0; docs/development/autonomous-vehicles.md). Every figure below is authored, an agent
@@ -30,6 +32,17 @@
     <requiredSnrDb>6</requiredSnrDb>
     <dutyCycle>0.5</dutyCycle>
     <transmitEfficiency>0.6</transmitEfficiency>
+    <!-- Radio 0.142.0 (docs/development/radio-data-links.md): 1,200 bit/s, packet radio's old speed (the Bell 202 tones sent through a voice
+         radio). One speed whichever rule the player chose: its tones cannot run faster, so its shortfall is large [authored, set so that it
+         reaches its one speed at the signal it needs]. -->
+    <modem>
+      <shortfallDb>17.6</shortfallDb>
+      <topBitsPerSecond>1200</topBitsPerSecond>
+      <fixedBitsPerSecond>1200</fixedBitsPerSecond>
+      <steps>
+        <li><snrDb>6</snrDb><bitsPerSecond>1200</bitsPerSecond></li>
+      </steps>
+    </modem>
   </Phobos.Radio.ModeDef>
 
   <!-- Morse (Radio 0.40.0; docs/development/radio-logbook-qsl-sstv-morse.md): on-off keyed CW in a 500 Hz filter, about 14 dB less noise
@@ -89,6 +102,64 @@
     <dutyCycle>0.5</dutyCycle>
     <transmitEfficiency>0.6</transmitEfficiency>
     <needsTimeSync>true</needsTimeSync>
+    <!-- Radio 0.142.0: 77 bits of message in a 12.64-second transmission, so about 6 bit/s while it sends (the same paper); one speed. -->
+    <modem>
+      <shortfallDb>6.7</shortfallDb>
+      <topBitsPerSecond>6.1</topBitsPerSecond>
+      <fixedBitsPerSecond>6.1</fixedBitsPerSecond>
+      <steps>
+        <li><snrDb>-21</snrDb><bitsPerSecond>6.1</bitsPerSecond></li>
+      </steps>
+    </modem>
+  </Phobos.Radio.ModeDef>
+
+  <!-- The data modems (Radio 0.142.0; docs/development/radio-data-links.md, DL8). Both stay under Shannon's limit at every signal, whichever of
+       the three rules the player chose (a test and the Def's own check hold them to it). Every speed, shortfall and step is authored, an agent
+       default for the owner to revise; the fixed 9,600 bit/s is packet radio's faster speed, sent through an FM radio's data socket. -->
+  <Phobos.Radio.ModeDef>
+    <defName>PhobosRadio_DataNarrow</defName>
+    <label>data modem</label>
+    <description>Files and pictures as data on one narrow channel. It speeds up as the signal clears and slows down as it fades.</description>
+    <bandwidthHz>12500</bandwidthHz>
+    <requiredSnrDb>0</requiredSnrDb>
+    <dutyCycle>1</dutyCycle>
+    <transmitEfficiency>0.5</transmitEfficiency>
+    <modem>
+      <shortfallDb>6</shortfallDb>
+      <topBitsPerSecond>48000</topBitsPerSecond>
+      <fixedBitsPerSecond>9600</fixedBitsPerSecond>
+      <steps>
+        <li><snrDb>0</snrDb><bitsPerSecond>2400</bitsPerSecond></li>
+        <li><snrDb>6</snrDb><bitsPerSecond>4800</bitsPerSecond></li>
+        <li><snrDb>12</snrDb><bitsPerSecond>9600</bitsPerSecond></li>
+        <li><snrDb>18</snrDb><bitsPerSecond>19200</bitsPerSecond></li>
+        <li><snrDb>24</snrDb><bitsPerSecond>38400</bitsPerSecond></li>
+      </steps>
+      <upgradeFigure>dataModem</upgradeFigure>
+    </modem>
+  </Phobos.Radio.ModeDef>
+
+  <Phobos.Radio.ModeDef>
+    <defName>PhobosRadio_DataWide</defName>
+    <label>wide data modem</label>
+    <description>Data across a channel eight times as wide. Much faster where the signal is strong; wider means more noise, so it gives up sooner.</description>
+    <bandwidthHz>100000</bandwidthHz>
+    <requiredSnrDb>0</requiredSnrDb>
+    <dutyCycle>1</dutyCycle>
+    <transmitEfficiency>0.4</transmitEfficiency>
+    <modem>
+      <shortfallDb>6</shortfallDb>
+      <topBitsPerSecond>400000</topBitsPerSecond>
+      <fixedBitsPerSecond>64000</fixedBitsPerSecond>
+      <steps>
+        <li><snrDb>0</snrDb><bitsPerSecond>16000</bitsPerSecond></li>
+        <li><snrDb>6</snrDb><bitsPerSecond>32000</bitsPerSecond></li>
+        <li><snrDb>12</snrDb><bitsPerSecond>64000</bitsPerSecond></li>
+        <li><snrDb>18</snrDb><bitsPerSecond>128000</bitsPerSecond></li>
+        <li><snrDb>24</snrDb><bitsPerSecond>256000</bitsPerSecond></li>
+      </steps>
+      <upgradeFigure>wideDataModem</upgradeFigure>
+    </modem>
   </Phobos.Radio.ModeDef>
 
   <Phobos.Radio.ModeDef>

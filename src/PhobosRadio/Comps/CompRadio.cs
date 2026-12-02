@@ -63,6 +63,11 @@ public class CompProperties_Radio : CompProperties
     public bool digitalModem;
     /// <summary>A clock of its own synced to about a second (Radio 0.89.0): the manpack's GPS, so its digital needs no beacon monitor.</summary>
     public bool timeSynced;
+    /// <summary>Data modems built in (Radio 0.142.0; docs/development/radio-data-links.md, DL8), beside the basic one its mode gives: a settlement's, a
+    /// mail satellite's. A station of the colony's gets its own as upgrades.</summary>
+    public List<ModeDef> modems = new();
+    /// <summary>It only passes calls on and has no modem (Radio 0.142.0): a relay mast's radio, a voice satellite's repeater.</summary>
+    public bool relayOnly;
     /// <summary>Every mode on its bands (Radio 0.89.0): a software radio, the radio terminal, has single sideband without the all-mode transceiver.</summary>
     public bool allMode;
     /// <summary>The highest SWR its own tuner matches (Radio 0.97.0): the HF station's built-in tuner, 3:1 (common, unverified); 0 for a set
@@ -84,6 +89,8 @@ public class CompProperties_Radio : CompProperties
         if (bands.Count == 0) yield return $"{parentDef.defName}: CompProperties_Radio needs at least one band";
         if (mode == null) yield return $"{parentDef.defName}: CompProperties_Radio needs a mode";
         if (transmitPowerWatts <= 0) yield return $"{parentDef.defName}: transmitPowerWatts must be positive";
+        foreach (ModeDef modem in modems)
+            if (modem?.modem == null) yield return $"{parentDef.defName}: {modem?.defName ?? "a modem"} carries no data (it has no modem)";
     }
 }
 

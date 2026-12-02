@@ -178,6 +178,22 @@ shows the verdict in the link's colour, tiles with what is to spare, how far abo
 the link, and the two antennas; in Engineer, each direction's every gain and loss as a table, gains in blue and losses in orange with
 a bar for their size, and the margin lit in the link's colour.
 
+### How fast data runs (from 0.142.0)
+
+**The link sheet's "Data, sending" and "Data, receiving" say how fast files would move over a link, each way.** Nothing is sent with
+them yet: they are there to look at and plan with.
+
+- **Both ends need the same kind of modem.** Every FM radio has a slow one (1,200 bit/s). The radio desk and the radio terminal take a
+  **data modem** (up to 48 kbit/s), then a **wide data modem** (up to 400 kbit/s on a strong signal), from their **Upgrades** button.
+  Industrial towns have the first, spacer towns and the Empire both.
+- **A clearer signal is faster**, so antennas, height and quiet surroundings count for data as for voice. The two ways often differ:
+  a strong station is heard well by a hand-held, and hears it back less well.
+- **It says none when nothing gets through, and why** when you rest the pointer on it. Relay masts, relay posts and voice satellites
+  pass on calls only.
+- **Choose how speeds are worked out** in the mod's settings (Radar page, **Data links**): smoothly with the signal (the default), in
+  steps, or one speed for each modem.
+- Not yet tested in game.
+
 ## Convoys on the world map
 
 **A convoy with a working radio on any of its vehicles can reach home** while it is near: the **dual-band radio**, the **remote control

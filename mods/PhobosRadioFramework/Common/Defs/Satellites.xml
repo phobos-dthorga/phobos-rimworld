@@ -214,6 +214,7 @@
           <li>PhobosRadio_UHF</li>
         </bands>
         <mode>PhobosRadio_VoiceFM</mode>
+        <relayOnly>true</relayOnly>
         <transmitPowerWatts>5</transmitPowerWatts>
         <noiseFigureDb>2</noiseFigureDb>
         <antennaGainDbi>2</antennaGainDbi>
@@ -240,6 +241,7 @@
           <li>PhobosRadio_MilitaryUHF</li>
         </bands>
         <mode>PhobosRadio_VoiceFM</mode>
+        <relayOnly>true</relayOnly>
         <transmitPowerWatts>50</transmitPowerWatts>
         <noiseFigureDb>2</noiseFigureDb>
         <antennaGainDbi>13</antennaGainDbi>

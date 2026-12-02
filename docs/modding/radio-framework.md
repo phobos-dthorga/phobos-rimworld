@@ -13,6 +13,10 @@ Everything is a Def:
   or antenna then has it only while one of its fitted upgrades sets that figure to 1 (the aviation bands, given by the aviation
   transceiver and aviation antennas upgrades); a radio's built-in antenna works only its own Def's bands. Aircraft carry the
   `PhobosRadio_FittingAviation` radio, and every powered vehicle shows a `PhobosVehicleSystem_Comms` system (with Vehicle Framework).
+- **A mode that carries data** (0.142.0) has a `modem`: `shortfallDb` (how far it falls short of Shannon's limit), `topBitsPerSecond`,
+  `fixedBitsPerSecond` and `steps` (each a `snrDb` and its `bitsPerSecond`), one set of figures for each way the player may choose to work speeds
+  out. With an `upgradeFigure` in it, an upgrade that sets that figure to 1 gives the modem to a station. A figure above Shannon's limit for the
+  mode's `bandwidthHz` is a config error. `basicModem` on a voice mode is the modem every radio talking in it has.
 - One `Phobos.Radio.RadioRulesDef`: the tuning values, including coverage's limits.
 - `Phobos.Radio.ChannelKindDef` (0.8.0): a kind of channel use, with a `label`, a `mode` and an `order` (lower is served first
   when channels are short), and `preempts` (0.9.0: when every station it reaches is full, it takes channels from the kinds
@@ -26,7 +30,8 @@ Everything is a Def:
 - `Phobos.Radio.Services.CarriedRadios` (0.10.0): the net counts a radio comp on any spawned pawn of the colony that is not a
   person. Register an `ICarriedRadioRule` to say what yours does: `Off`, `StandingBy` (links shown, no channel asked) or `InUse`;
   with no rule answering it is in use.
-- `Phobos.Radio.CompProperties_Radio`, on any apparel or building; its `channelKind` (0.8.0) names its kind, local voice when
+- `Phobos.Radio.CompProperties_Radio`, on any apparel or building; its `modems` (0.142.0) are data modems built in, and `relayOnly` marks one
+  that passes calls on and has none; its `channelKind` (0.8.0) names its kind, local voice when
   empty; a station's `channels` (0.7.0) is how many 25 kHz channels it
   brings to the ledger (`RadioRulesDef.channelWidthHz`); a mode takes as many as its `bandwidthHz` needs, and radios share one by
   turns as its `dutyCycle` allows.

@@ -73,6 +73,10 @@
           <li>PhobosRadio_MilitaryUHF</li>
         </bands>
         <mode>PhobosRadio_VoiceFM</mode>
+        <modems>
+          <li>PhobosRadio_DataNarrow</li>
+          <li>PhobosRadio_DataWide</li>
+        </modems>
         <transmitPowerWatts>100</transmitPowerWatts>
         <noiseFigureDb>4</noiseFigureDb>
         <antennaGainDbi>6</antennaGainDbi>
@@ -102,6 +106,10 @@
           <li>PhobosRadio_MilitaryUHF</li>
         </bands>
         <mode>PhobosRadio_VoiceFM</mode>
+        <modems>
+          <li>PhobosRadio_DataNarrow</li>
+          <li>PhobosRadio_DataWide</li>
+        </modems>
         <transmitPowerWatts>250</transmitPowerWatts>
         <noiseFigureDb>3</noiseFigureDb>
         <antennaGainDbi>6</antennaGainDbi>
@@ -129,6 +137,9 @@
           <li>PhobosRadio_HF10</li>
         </bands>
         <mode>PhobosRadio_VoiceFM</mode>
+        <modems>
+          <li>PhobosRadio_DataNarrow</li>
+        </modems>
         <transmitPowerWatts>400</transmitPowerWatts>
         <noiseFigureDb>6</noiseFigureDb>
         <antennaGainDbi>8</antennaGainDbi>
@@ -166,6 +177,10 @@
           <li>PhobosRadio_MilitaryUHF</li>
         </bands>
         <mode>PhobosRadio_VoiceFM</mode>
+        <modems>
+          <li>PhobosRadio_DataNarrow</li>
+          <li>PhobosRadio_DataWide</li>
+        </modems>
         <transmitPowerWatts>1000</transmitPowerWatts>
         <noiseFigureDb>4</noiseFigureDb>
         <antennaGainDbi>9</antennaGainDbi>
@@ -205,6 +220,10 @@
           <li>PhobosRadio_MilitaryUHF</li>
         </bands>
         <mode>PhobosRadio_VoiceFM</mode>
+        <modems>
+          <li>PhobosRadio_DataNarrow</li>
+          <li>PhobosRadio_DataWide</li>
+        </modems>
         <transmitPowerWatts>1500</transmitPowerWatts>
         <noiseFigureDb>3</noiseFigureDb>
         <antennaGainDbi>10</antennaGainDbi>

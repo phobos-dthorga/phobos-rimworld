@@ -593,6 +593,50 @@
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
+  <!-- The data modems (Radio 0.142.0; docs/development/radio-data-links.md, DL8): each gives the station the mode whose upgradeFigure it sets
+       (Modes.xml). Costs, work and skills authored. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeDataModem</defName>
+    <label>data modem</label>
+    <description>A box that turns files and pictures into tones a radio can send, and back. It works on one narrow channel: the clearer the signal, the faster it runs. Both ends need one. The link sheet shows the speed each way.</description>
+    <buildings>
+      <li>PhobosRadio_BaseStation</li>
+      <li>PhobosRadio_RadioTerminal</li>
+    </buildings>
+    <costList>
+      <Steel>15</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <work>700</work>
+    <constructionSkill>4</constructionSkill>
+    <researchPrerequisite>PhobosRadio_LocalRadio</researchPrerequisite>
+    <figures>
+      <li><name>dataModem</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeWideDataModem</defName>
+    <label>wide data modem</label>
+    <description>A faster modem that spreads its signal over a channel eight times as wide. On a strong signal it runs many times as fast; on a weak one the extra width only lets in more noise, and the narrow modem does better. The station uses whichever is faster. Spacer towns and geostationary satellites have one.</description>
+    <buildings>
+      <li>PhobosRadio_BaseStation</li>
+      <li>PhobosRadio_RadioTerminal</li>
+    </buildings>
+    <costList>
+      <Steel>20</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <work>1200</work>
+    <constructionSkill>6</constructionSkill>
+    <prerequisite>PhobosRadio_UpgradeDataModem</prerequisite>
+    <researchPrerequisite>PhobosRadio_LocalRadio</researchPrerequisite>
+    <figures>
+      <li><name>wideDataModem</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
   <!-- Ferrite chokes: the cure for RF in the radio room (Phobos.Radio.Services.RadioDigital.RfInShack). -->
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeFerriteChokes</defName>

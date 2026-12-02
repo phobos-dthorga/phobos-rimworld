@@ -585,6 +585,8 @@
     "944": ["radio.sstv-print"],
     "945": {"parts": {"a pirate station": [{"key": "radio.propaganda", "variant": "pirate"}], "propaganda": [{"key": "radio.propaganda", "variant": "propaganda"}]}},
     "946": [{"key": "radio.propaganda", "variant": "countered"}],
+    "1025": [{"key": "radio.data-speed", "expect": {"sendingBps": "> 0"}}],
+    "1026": {"parts": {"as clear as the signal": [{"key": "radio.data-speed", "variant": "Shannon"}], "in steps": [{"key": "radio.data-speed", "variant": "Steps"}], "one speed": [{"key": "radio.data-speed", "variant": "Fixed"}]}},
     "1021": {"parts": {"a call passed on to a station in another room": ["radio.cross-band-link"]}},
     "1022": {"parts": {
       "a faction call through the home station": [{"key": "radio.call-through-home", "variant": "FactionCallOnTheGo"}],

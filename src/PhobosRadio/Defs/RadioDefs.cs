@@ -83,6 +83,10 @@ public class ModeDef : Def
     public bool byEar;
     /// <summary>Needs its clock synced to about a second (Radio 0.89.0): weak-signal digital, which needs more without it.</summary>
     public bool needsTimeSync;
+    /// <summary>What this mode carries as data (Radio 0.142.0; docs/development/radio-data-links.md, DL1), or null for a mode that carries none.</summary>
+    public RadioModem? modem;
+    /// <summary>The modem every radio that talks in this mode has built in (Radio 0.142.0): the slow one every FM set carries.</summary>
+    public ModeDef? basicModem;
 
     public override IEnumerable<string> ConfigErrors()
     {
@@ -90,7 +94,45 @@ public class ModeDef : Def
         if (bandwidthHz <= 0) yield return $"{defName}: bandwidthHz must be positive";
         if (dutyCycle <= 0 || dutyCycle > 1) yield return $"{defName}: dutyCycle must be in (0, 1]";
         if (transmitEfficiency <= 0 || transmitEfficiency > 1) yield return $"{defName}: transmitEfficiency must be in (0, 1]";
+        if (modem != null && Physics.DataSpeed.Fault(modem.Figures(this)) is { } fault) yield return $"{defName}: {fault}";
+        if (basicModem != null && basicModem.modem == null) yield return $"{defName}: basicModem {basicModem.defName} carries no data (it has no modem)";
     }
+}
+
+/// <summary>
+/// What a mode carries as data (Radio 0.142.0; docs/development/radio-data-links.md, DL1 and DL8): its figures for each of the three ways the player
+/// may choose to work a speed out, so a modder's modem works whichever it is. Its width and the signal it needs are the mode's own.
+/// </summary>
+public class RadioModem
+{
+    /// <summary>How far short of Shannon's limit it falls, in dB.</summary>
+    public float shortfallDb = 6f;
+    /// <summary>The fastest it runs on any signal, in bits a second.</summary>
+    public float topBitsPerSecond;
+    /// <summary>Its one speed while the player has chosen fixed speeds, in bits a second.</summary>
+    public float fixedBitsPerSecond;
+    /// <summary>Its steps while the player has chosen steps, the weakest signal first.</summary>
+    public List<RadioModemStep> steps = new();
+    /// <summary>The figure an upgrade sets to 1 to give it to a station, as a band's does; empty for a modem only built in.</summary>
+    public string? upgradeFigure;
+
+    private Physics.ModemFigures? figures;
+
+    /// <summary>Its figures for the sums, with the mode's width and need; made once.</summary>
+    public Physics.ModemFigures Figures(ModeDef mode)
+    {
+        if (figures != null) return figures;
+        var list = new List<Physics.ModemStep>(steps.Count);
+        foreach (RadioModemStep step in steps) list.Add(new Physics.ModemStep(step.snrDb, step.bitsPerSecond));
+        return figures = new Physics.ModemFigures(mode.bandwidthHz, mode.requiredSnrDb, shortfallDb, topBitsPerSecond, fixedBitsPerSecond, list);
+    }
+}
+
+/// <summary>One step of a modem in XML: from this much signal over the noise, in dB, it runs at this many bits a second.</summary>
+public class RadioModemStep
+{
+    public float snrDb;
+    public float bitsPerSecond;
 }
 
 /// <summary>
