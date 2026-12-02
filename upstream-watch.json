@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-01T06:50:57Z",
+ "checked": "2026-12-02T13:51:29Z",
  "clonesRead": 24,
  "days": 30,
  "findings": [
@@ -32,6 +32,26 @@
    "ours": "src/PhobosPatches.CombatExtended/KeepGuns/SidearmLoopGuard.cs:110",
    "repository": "https://github.com/CombatExtended-Continued/CombatExtended",
    "subject": "Use ammo gen per mag override for ad hoc mag size"
+  },
+  {
+   "commit": "f44e40b",
+   "date": "2026-11-17",
+   "link": "https://github.com/CH4ACKO3/SearchAndRescue/commit/f44e40b",
+   "member": "SearchAndRescueCoordinator.EdgeWeight",
+   "mod": "Search and Rescue",
+   "ours": "src/PhobosMedical/Triage/Patches/NearestHelpsPatches.cs:84",
+   "repository": "https://github.com/CH4ACKO3/SearchAndRescue",
+   "subject": "Support cross-floor rescue with Strata and As Above, So Below II"
+  },
+  {
+   "commit": "f44e40b",
+   "date": "2026-11-17",
+   "link": "https://github.com/CH4ACKO3/SearchAndRescue/commit/f44e40b",
+   "member": "SearchAndRescueCoordinator.IsFieldResponder",
+   "mod": "Search and Rescue",
+   "ours": "src/PhobosMedical/Triage/Patches/NearestHelpsPatches.cs:85",
+   "repository": "https://github.com/CH4ACKO3/SearchAndRescue",
+   "subject": "Support cross-floor rescue with Strata and As Above, So Below II"
   },
   {
    "commit": "f44e40b",
@@ -172,6 +192,26 @@
    "ours": "src/PhobosFactory/Patches/BillRepairPatches.cs:32",
    "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
    "subject": "Progress bar configurable via xml"
+  },
+  {
+   "commit": "ce880d2d",
+   "date": "2026-12-01",
+   "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/ce880d2d",
+   "member": "VehicleCaravanTicksPerMoveUtility.GetTicksPerMove",
+   "mod": "Vehicle Framework",
+   "ours": "src/PhobosFramework.Vehicles/Service/Patches.cs:404",
+   "repository": "https://github.com/SmashPhil/Vehicle-Framework",
+   "subject": "VF-416: Refactor world pathfinder to waylith jobs."
+  },
+  {
+   "commit": "ce880d2d",
+   "date": "2026-12-01",
+   "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/ce880d2d",
+   "member": "VehicleCaravanPathingHelper.EstimatedTicksToArrive",
+   "mod": "Vehicle Framework",
+   "ours": "src/PhobosFramework.Vehicles/Camp/NightDriving.cs:301",
+   "repository": "https://github.com/SmashPhil/Vehicle-Framework",
+   "subject": "VF-416: Refactor world pathfinder to waylith jobs."
   },
   {
    "commit": "bd1052b4",
