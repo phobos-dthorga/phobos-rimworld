@@ -16,7 +16,12 @@ public static class CaravanTouch
 {
     public static LinkOutcome? KeptOutcome(Caravan caravan)
     {
-        if (ConvoyRadio.Kept(caravan) is not { } reach) return null;
+        return ConvoyRadio.Kept(caravan) is { } reach ? OutcomeOf(reach) : null;
+    }
+
+    /// <summary>A way home as an outcome: in touch is workable at least, short of it faint at most.</summary>
+    internal static LinkOutcome OutcomeOf(ConvoyReach reach)
+    {
         LinkOutcome outcome = RadioRulesDef.Current.MarginBands.Classify(reach.MarginDb);
         if (reach.InTouch && outcome < LinkOutcome.Workable) return LinkOutcome.Workable;
         if (!reach.InTouch && outcome >= LinkOutcome.Workable) return LinkOutcome.Marginal;

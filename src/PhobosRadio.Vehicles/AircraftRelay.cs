@@ -37,17 +37,13 @@ public sealed class AircraftRelaySource : IRelaySource
         {
             if (place is not AerialVehicleInFlight { Flying: true } flight || flight.Vehicle is not { } vehicle || vehicle.Faction != Faction.OfPlayer) continue;
             if (!VehicleRadios.Repeats(vehicle)) continue;
-            if (!VehicleVoice.Any(vehicle)) continue;
-            bool holding = HoldStation.Holding(flight);
-            PlanetTile tile = holding && HoldStation.Of(flight) is { } hold ? hold.Centre : FlightPlace.TileUnder(flight);
-            if (!tile.Valid) continue;
-            double heightMetres = System.Math.Max(0.0, AirCombat.TrackCruiseMetres(vehicle, AirCombat.Track(vehicle), out _) - TileAir.ElevationMetres(tile));
-            var variant = holding ? "holding" : "transit";
-            if (Seen.Wants("radio.airborne-relay", vehicle, variant))
-                Seen.Note("radio.airborne-relay", vehicle, heightMetres.ToString("0") + " m over the ground", variant);
-            foreach (CompRadio radio in VehicleVoice.Of(vehicle))
-                yield return new RelayNode(RadioEndpoint.BuiltIn(vehicle, IntVec3.Zero, radio), tile, vehicle.LabelShort, vehicle,
-                    Repeater: true, SiteMetres: heightMetres, Airborne: true, Moving: !holding);
+            foreach (RelayNode node in FlightRadio.VoiceEnds(flight, repeats: true))
+            {
+                string variant = node.Moving ? "transit" : "holding";
+                if (Seen.Wants("radio.airborne-relay", vehicle, variant))
+                    Seen.Note("radio.airborne-relay", vehicle, node.SiteMetres.ToString("0") + " m over the ground", variant);
+                yield return node;
+            }
         }
     }
 }

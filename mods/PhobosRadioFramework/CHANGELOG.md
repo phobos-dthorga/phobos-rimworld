@@ -30,6 +30,19 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.139.0] - 2026-12-03 - Draft
+
+Every radio counts: aircraft, satellites and parked vehicles (the owner's cards of 2 Dec 2026). Not yet tested in game.
+
+### Added
+
+- **Aircraft in flight use every radio aboard** (the owner's card, "Everything a convoy can"). An aircraft's aviation and dual-band radios
+  now reach home from its height, straight or through relays, beside its HF set. Its panel on the world map says so, and the map draws its
+  way home and how far it reaches.
+- **The Radio button and Call a faction on an aircraft in flight**, as a convoy has. From height its ordinary radio reaches towns hundreds
+  of tiles away. A trader or help goes to the nearest colony.
+- **People in the air get advice by radio** and the in-touch mood from any radio aboard, not the HF set alone.
+
 ## [0.138.1] - 2026-12-03 - Draft
 
 The owner's report of 2 Dec 2026: the radio's features looked switched off on many vehicles. Not yet tested in game.

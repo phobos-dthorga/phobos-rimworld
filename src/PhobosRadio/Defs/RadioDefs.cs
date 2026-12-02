@@ -526,6 +526,10 @@ public class RadioRulesDef : Def
     /// <summary>Settlements further than this in tiles are not looked at by VHF, UHF and relays (agent default): past three hops of the best
     /// masts.</summary>
     public int factionSearchTiles = 100;
+    /// <summary>The same from an aircraft in flight, at most (Radio 0.139.0): it looks as far as its own radio horizon, which is hundreds of tiles.</summary>
+    public int factionSearchAirTiles = 400;
+    /// <summary>And of each faction only this many of the nearest settlements, from the air (Radio 0.139.0).</summary>
+    public int factionSearchAirTowns = 3;
     /// <summary>How far HF looks for a settlement, in tiles, straight and through no relay (Radio 0.137.0; the owner's card of 2 Dec 2026,
     /// "Everything planet-wide"): 0 for the whole planet.</summary>
     public int hfSearchTiles = 0;

@@ -4,6 +4,7 @@ using Phobos.Radio.Services;
 using Phobos.VehicleSystems;
 using RimWorld.Planet;
 using Vehicles;
+using Vehicles.World;
 using Verse;
 
 namespace Phobos.Radio.Vehicles;
@@ -25,16 +26,20 @@ public sealed class ConvoyRemoteReach : IRemoteReachSource
             foreach (RemoteHome home in ThroughGateway(pawn)) yield return home;
             yield break;
         }
-        if (pawn.GetCaravan() is not { } convoy) yield break;
+        // Radio 0.139.0: an aircraft in flight's way home serves whoever is aboard, as a convoy's does.
+        Caravan? convoy = pawn.GetCaravan();
+        AerialVehicleInFlight? flight = convoy == null ? FlightRadio.FlightOf(pawn) : null;
         // Out of reach of every colony, no search aimed at one could reach it either: the same relays, fewer targets.
-        if (ConvoyRadio.Of(convoy) is not { InTouch: true } reach || reach.HomeTile < 0) yield break;
+        if ((convoy != null ? ConvoyRadio.Of(convoy) : flight != null ? FlightRadio.Of(flight) : null) is not { InTouch: true } reach || reach.HomeTile < 0) yield break;
         Map? first = Find.Maps.FirstOrDefault(map => map.Tile == reach.HomeTile);
         if (first != null) yield return new RemoteHome(reach.MarginDb, first, reach.Morse, reach.Digital);
         // Radio 0.40.0: by Morse there are no relays, so no other colony is reached through one; nor by digital (Radio 0.89.0).
         if (reach.Morse || reach.Digital) yield break;
         foreach (Map colony in Find.Maps.Where(map => map.IsPlayerHome && map != first).ToList())
         {
-            if (ConvoyReachSource.MarginTo(convoy, colony) is { } margin) yield return new RemoteHome(margin, colony);
+            double? margin = convoy != null ? ConvoyReachSource.MarginTo(convoy, colony)
+                : FlightRadio.VoiceEnds(flight!) is { Count: > 0 } starts ? ConvoyReachSource.ChainHome(starts, colony, (flight!.Vehicle, colony))?.MarginDb : null;
+            if (margin is { } spare) yield return new RemoteHome(spare, colony);
         }
     }
 
@@ -48,7 +53,10 @@ public sealed class ConvoyRemoteReach : IRemoteReachSource
     public static RelayNode? WorldEndOf(Pawn pawn) =>
         pawn.Spawned ? CrossBand.For(pawn)?.WorldEnd
         // Radio 0.92.0: a convoy with no VHF radio calls from its vehicles' HF set.
-        : pawn.GetCaravan() is { } convoy ? ConvoyReachSource.ConvoyEnds(convoy).FirstOrDefault() ?? VehicleHf.ConvoyNode(convoy) : null;
+        : pawn.GetCaravan() is { } convoy ? ConvoyReachSource.ConvoyEnds(convoy).FirstOrDefault() ?? VehicleHf.ConvoyNode(convoy)
+        : FlightRadio.FlightOf(pawn) is { } flight ? FlightRadio.Ends(flight).FirstOrDefault() : null;
+
+    public PlanetTile TileOf(Pawn pawn) => FlightRadio.FlightOf(pawn) is { } flight ? FlightRadio.PlaceOf(flight, flight.Vehicle).Tile : PlanetTile.Invalid;
 
     /// <summary>
     /// Every end the person calls from (Radio 0.92.0; docs/development/radio-vehicle-hf.md, slice 2): a convoy's VHF radio and its HF set;
@@ -56,7 +64,8 @@ public sealed class ConvoyRemoteReach : IRemoteReachSource
     /// </summary>
     public IReadOnlyList<RelayNode>? WorldEnds(Pawn pawn)
     {
-        if (!pawn.Spawned) return pawn.GetCaravan() is { } convoy ? ConvoyCalls.Ends(convoy) : null;
+        if (!pawn.Spawned)
+            return pawn.GetCaravan() is { } convoy ? AwayCalls.Ends(convoy) : FlightRadio.FlightOf(pawn) is { } flight ? FlightRadio.Ends(flight) : null;
         if (CrossBand.For(pawn) is not { } gateway) return null;
         var ends = new List<RelayNode> { gateway.WorldEnd };
         if (VehicleHf.GatewayNode(gateway.Vehicle, out _) is { } hf) ends.Add(hf);

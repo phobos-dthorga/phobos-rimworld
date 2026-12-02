@@ -6,17 +6,17 @@
   <PhobosRadioVehicleHf_InTouchDigital>In touch with {HOME} by digital only, on HF's {BAND}: {KM} km away, {MARGIN} dB to spare. Short messages get through; no speech and no advice.</PhobosRadioVehicleHf_InTouchDigital>
   <PhobosRadioVehicleHf_OutOfReach>Out of touch: the HF set reaches no HF station at home through its {ANTENNA} now. Another hour, a better antenna or a halt may open a band.</PhobosRadioVehicleHf_OutOfReach>
   <PhobosRadioVehicleHf_NoAntenna>Out of touch: the HF set has no antenna. Fit one on the vehicle's HF antenna mount.</PhobosRadioVehicleHf_NoAntenna>
-  <PhobosRadioVehicleHf_WireDown>Out of touch: the HF set's wire is rolled up while the convoy moves. Halt to string it out.</PhobosRadioVehicleHf_WireDown>
-  <PhobosRadioVehicleHf_NoOperator>Out of touch: nobody in the convoy can work the HF set.</PhobosRadioVehicleHf_NoOperator>
+  <PhobosRadioVehicleHf_WireDown>Out of touch: the HF set's wire is rolled up on the move. Halt to string it out.</PhobosRadioVehicleHf_WireDown>
+  <PhobosRadioVehicleHf_NoOperator>Out of touch: nobody aboard can work the HF set.</PhobosRadioVehicleHf_NoOperator>
   <PhobosRadioVehicleHf_NoPower>Out of touch: the HF set has no power.</PhobosRadioVehicleHf_NoPower>
   <PhobosRadioVehicleHf_Inspect>HF: the {SET} through its {ANTENNA}.</PhobosRadioVehicleHf_Inspect>
   <PhobosRadioVehicleHf_InspectNoAntenna>HF: the {SET} waits for an antenna on the HF antenna mount.</PhobosRadioVehicleHf_InspectNoAntenna>
   <PhobosRadioVehicleHf_InspectWireDown>HF: the {SET}'s wire is rolled up while the vehicle moves.</PhobosRadioVehicleHf_InspectWireDown>
 
-  <!-- Calls to other factions from the road (Radio 0.92.0; slice 2). -->
+  <!-- Calls to other factions from the road (Radio 0.92.0; slice 2) and the air (Radio 0.139.0). -->
   <PhobosRadioConvoyCall_Label>Call a faction</PhobosRadioConvoyCall_Label>
-  <PhobosRadioConvoyCall_Desc>Call a settlement the convoy's radios reach now: its ordinary radio through any relay, or a vehicle's HF set. The convoy's best talker makes the call. A check-in is the convoy's own; a trader or help is sent to your nearest colony. A first call earns a QSL card, worked from the road.</PhobosRadioConvoyCall_Desc>
-  <PhobosRadioConvoyCall_NobodyAble>Nobody in the convoy can make a call: it needs someone who is up, can talk and can do social work.</PhobosRadioConvoyCall_NobodyAble>
-  <PhobosRadioConvoyCall_NoRadio>The convoy has no radio that works now.</PhobosRadioConvoyCall_NoRadio>
-  <PhobosRadioCall_FromTheRoad>You are calling from the road. A trader or help you ask for goes to {HOME}.</PhobosRadioCall_FromTheRoad>
+  <PhobosRadioConvoyCall_Desc>Call a settlement the radios here reach now: an ordinary radio through any relay, or an HF set. The best talker here makes the call. A trader or help is sent to your nearest colony. A first call earns a QSL card, worked from where you are.</PhobosRadioConvoyCall_Desc>
+  <PhobosRadioConvoyCall_NobodyAble>Nobody here can make a call: it needs someone who is up, can talk and can do social work.</PhobosRadioConvoyCall_NobodyAble>
+  <PhobosRadioConvoyCall_NoRadio>No radio here works now.</PhobosRadioConvoyCall_NoRadio>
+  <PhobosRadioCall_FromTheRoad>You are calling from away. A trader or help you ask for goes to {HOME}.</PhobosRadioCall_FromTheRoad>
 </LanguageData>

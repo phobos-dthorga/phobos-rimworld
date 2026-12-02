@@ -59,6 +59,9 @@ public interface IRemoteReachSource
     /// <see cref="WorldEnd"/> names first; null when the source knows only that one.
     /// </summary>
     IReadOnlyList<RelayNode>? WorldEnds(Pawn pawn) => null;
+
+    /// <summary>The world tile a person on no map and in no caravan is over (Radio 0.139.0: aboard an aircraft in flight); invalid when not known.</summary>
+    PlanetTile TileOf(Pawn pawn) => PlanetTile.Invalid;
 }
 
 /// <summary>Where a person off the map reaches home by radio, when a tie-in can say (Radio 0.23.0): a convoy's reach home.</summary>
@@ -79,6 +82,9 @@ public static class RemoteReach
 
     /// <summary>Every end this person can call from between tiles, or null when there is only the one <see cref="WorldEndOf"/> gives.</summary>
     public static IReadOnlyList<RelayNode>? WorldEndsOf(Pawn pawn) => source?.WorldEnds(pawn);
+
+    /// <summary>The world tile a person is on or over (Radio 0.139.0): the map that holds them, their caravan's, or a tie-in's answer; invalid with none.</summary>
+    public static PlanetTile TileOf(Pawn pawn) => pawn.MapHeld?.Tile ?? pawn.GetCaravan()?.Tile ?? source?.TileOf(pawn) ?? PlanetTile.Invalid;
 }
 
 /// <summary>One adviser found for one carer, and what the call would lift them to.</summary>
@@ -687,8 +693,7 @@ public static class RadioAdvice
     private static void Worked(AdviceOffer offer)
     {
         if (FarLink(offer) is not { } link) return;
-        PlanetTile from = offer.Carer.Spawned ? offer.Carer.Map.Tile : offer.Carer.GetCaravan()?.Tile ?? PlanetTile.Invalid;
-        RadioQsl.Worked(link, offer.Carer, from, QslContact.Advice);
+        RadioQsl.Worked(link, offer.Carer, RemoteReach.TileOf(offer.Carer), QslContact.Advice);
     }
 
     /// <summary>The link to another faction's settlement an offer's call goes over, or null for advice from one of our own.</summary>

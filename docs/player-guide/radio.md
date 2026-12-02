@@ -101,6 +101,16 @@ hand-helds and a station's built-in whip cannot work them. To hear your aircraft
 3. Every aircraft already has its **aviation radio**, fitted at the factory (10 W). Its **Comms** system on the Systems tab then reads
    **in touch** while it is on the map within reach of that mast.
 
+**In flight too** (from 0.139.0): select the aircraft on the world map.
+
+- **Its panel says whether it reaches home**, by its aviation radio, its dual-band radio or its HF set, whichever serves best. **Home needs a
+  station that works one of them**: the two fittings above for the aviation radio, any VHF station for the dual-band radio, an HF station for HF.
+- **Height is reach.** From 3,000 m it is heard over 200 tiles away. The ring round it shows how far, and a line shows its way home.
+- **Radio** opens its way home seen from the side, as for a convoy. **Call a faction** calls any town its radios reach, by the best talker
+  aboard. Most industrial towns have no aviation radio, so **a dual-band radio or an HF set reaches more of them**. A trader or help goes to
+  your nearest colony.
+- The people aboard get the **in-touch mood** and **advice by radio**.
+
 A station with both shows the air band and military UHF on its Waterfall tab. **Jamming reaches these bands too.**
 
 ## Talking to boats
@@ -667,9 +677,8 @@ inspect text says so. You need an **HF station at home** with an antenna on a ba
   talker makes the call. **A check-in** is the convoy's own, **a first call earns a QSL card worked from the road**, and **a trader
   or help you ask for goes to your nearest colony**, and so does an **allied supply drop**. Where no voice reaches a town, a convoy with the **compact set** still gets a request or a check-in through by **digital** (from 0.95.0).
 - **Another faction's doctor or mechanic** is reached through the HF set too, where the ordinary radio finds none.
-- **An aircraft works its HF set in flight too** (from 0.95.0): select it on the world map and its inspect text says whether it
-  is in touch with home and on which band; the people aboard get the in-touch mood. Advice and calls to other factions are
-  not made from the air. Not yet tested in game.
+- **An aircraft works its HF set in flight too** (from 0.95.0), beside its other radios: home, advice and calls to other factions
+  ([talking to aircraft](#talking-to-aircraft)). Not yet tested in game.
 
 ## Digital messages
 

@@ -39,7 +39,7 @@ public static class RadioCallDialog
 
     static DiaNode Root(Pawn negotiator, Faction faction, FactionDoctorLink link)
     {
-        // Radio 0.92.0: a caller on the road asks for the colony nearest them; with no colony, only a check-in.
+        // Radio 0.92.0: a caller away from home asks for the colony nearest them; with no colony, only a check-in.
         Map? map = RadioDiplomacy.HomeFor(negotiator);
         LinkOutcome line = RadioDiplomacy.Line(link);
         string greeting = "PhobosRadioCall_Greeting".Translate(link.Settlement.LabelCap.Named("SETTLEMENT"), faction.Name.Named("FACTION"),
@@ -51,7 +51,7 @@ public static class RadioCallDialog
         if (digital) greeting += "\n\n" + "PhobosRadioCall_DigitalOnly".Translate().Resolve();
         // Radio 0.137.0: by Morse the whole call goes through, a letter at a time.
         if (RadioMorse.IsMorse(link.Mode)) greeting += "\n\n" + "PhobosRadioCall_ByMorse".Translate().Resolve();
-        if (!negotiator.Spawned && map != null) greeting += "\n\n" + "PhobosRadioCall_FromTheRoad".Translate(map.Parent.LabelCap.Named("HOME")).Resolve();
+        if (map != null && map != negotiator.MapHeld) greeting += "\n\n" + "PhobosRadioCall_FromTheRoad".Translate(map.Parent.LabelCap.Named("HOME")).Resolve();
         var root = new DiaNode(greeting);
         if (map != null)
         {

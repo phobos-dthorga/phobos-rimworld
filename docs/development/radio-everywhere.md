@@ -1,6 +1,6 @@
 # Every radio counts: vehicles, aircraft and satellites (3 Dec 2026)
 
-**Status (3 Dec 2026):** RV1 (every radio on the road) is built in Radio Framework 0.138.1; RV2 to RV6 are designed, for 0.139.0. Nothing is tested in game.
+**Status (3 Dec 2026):** RV1 (every radio on the road, Radio Framework 0.138.1) and RV2 (aircraft in flight, 0.139.0) are built; RV3 to RV6 are designed, for 0.139.0. Nothing is tested in game.
 
 The owner, 2 Dec 2026, with two pictures (a satellite, and an A-10 in flight, neither with anything to do by radio): **"When it comes to
 satellites, certain vehicles, aircraft, etc. it looks as if all the radio features we have so carefully designed are not enabled for them?
@@ -95,6 +95,14 @@ first, and one link budget decides every contact.
 - **At home as anywhere**: the vehicle's own battery powers it, so it works in a power cut. Hostile factions can be called from home as from
   a desk.
 - **It is no station**: it is not listened to, carries no hand-held's call, and agrees no regular calls.
+
+**As built (RV2):**
+
+- **The way home is worked out when the aircraft's panel asks**, and once a tenth of a game hour with the in-touch mood on and people aboard.
+  With the mood off and nothing selected it costs nothing.
+- **On a refuel stop** the aircraft counts as a vehicle standing on that tile, with its hills and not its cruising height.
+- **The reach ring is drawn as a plain circle.** The game's own ring would count through every tile inside it each time the aircraft crossed one.
+- **Advice by radio** reaches the people aboard, which HF's record had left out.
 
 ## How a call finds its way
 

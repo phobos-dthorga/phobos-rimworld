@@ -25,7 +25,8 @@ public static class ReachDrawing
     const float HomeMastMetres = 10f;
 
     static readonly Dictionary<object, List<(PlanetTile From, PlanetTile To, double MarginDb)>?> chains = new();
-    static Material? hopMaterial, weakMaterial;
+    static Material? hopMaterial, weakMaterial, ringMaterial;
+    static Material RingMaterial => ringMaterial ??= MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.WorldOverlayTransparent, new Color(1f, 1f, 1f, 0.35f), 3589);
     static Material HopMaterial => hopMaterial ??= MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.WorldOverlayTransparent, new Color(0.45f, 0.9f, 0.55f, 0.75f), 3590);
     static Material WeakMaterial => weakMaterial ??= MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.WorldOverlayTransparent, new Color(1f, 0.7f, 0.25f, 0.9f), 3591);
 
@@ -52,16 +53,38 @@ public static class ReachDrawing
                     Ring(convoy.Tile, ends.MaxBy(end => end.End.AntennaHeightMetres)!);
                     // Asks the convoy's reach as its line does (kept, so no new search most frames), then draws the chain it found.
                     _ = ConvoyRadio.Of(convoy);
-                    if (chains.TryGetValue(convoy, out var hops) && hops is { Count: > 0 })
-                    {
-                        double weakest = hops.Min(h => h.MarginDb);
-                        foreach (var hop in hops)
-                            Arc(Find.WorldGrid.GetTileCenter(hop.From), Find.WorldGrid.GetTileCenter(hop.To), hop.MarginDb <= weakest ? WeakMaterial : HopMaterial,
-                                hop.MarginDb <= weakest ? 1.2f : 0.8f);
-                    }
+                    Hops(convoy, null);
+                    break;
+                // Radio 0.139.0: an aircraft in flight, its hops from where it is.
+                case AerialVehicleInFlight { Vehicle: { } vehicle } flight when FlightRadio.HasRadio(flight):
+                    _ = FlightRadio.Of(flight);
+                    if (FlightRadio.VoiceEnds(flight) is { Count: > 0 } aloft) FlightRing(flight, aloft[0]);
+                    Hops(vehicle, flight.DrawPos);
                     break;
             }
         }
+    }
+
+    /// <summary>The kept chain of a caller, its weakest hop in amber; the first from <paramref name="from"/> when the caller is between tiles.</summary>
+    static void Hops(object caller, Vector3? from)
+    {
+        if (!chains.TryGetValue(caller, out var hops) || hops is not { Count: > 0 }) return;
+        double weakest = hops.Min(h => h.MarginDb);
+        for (int i = 0; i < hops.Count; i++)
+        {
+            bool weak = hops[i].MarginDb <= weakest;
+            Vector3 start = i == 0 && from is { } exact ? exact.normalized * Find.WorldGrid.Surface.Radius : Find.WorldGrid.GetTileCenter(hops[i].From);
+            Arc(start, Find.WorldGrid.GetTileCenter(hops[i].To), weak ? WeakMaterial : HopMaterial, weak ? 1.2f : 0.8f);
+        }
+    }
+
+    /// <summary>The horizon ring of an aircraft in flight (Radio 0.139.0), drawn as a circle: the game's own ring would flood every tile inside.</summary>
+    static void FlightRing(AerialVehicleInFlight flight, RelayNode end)
+    {
+        double metres = Propagation.RadioHorizonMetres(end.End.AntennaHeightMetres + end.SiteMetres, HomeMastMetres);
+        float tilesPerRadian = Find.WorldGrid.Surface.ApproxDistanceInTiles(1f);
+        float degrees = (float)(metres / RadioRulesDef.Current.metresPerWorldTile) / tilesPerRadian * Mathf.Rad2Deg;
+        Phobos.Radio.UI.WorldArcs.Ring(flight.DrawPos, degrees, Find.WorldGrid.Surface.Radius, RingMaterial, 0.6f);
     }
 
     /// <summary>A ring at the radio horizon between this end and a home station's mast on level ground, in world tiles.</summary>

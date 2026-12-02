@@ -275,7 +275,7 @@ public sealed class ConvoyReachSource : IConvoyReachSource
         string? reachLine = ConvoyRadio.Of(convoy)?.Line;
         yield return Phobos.Radio.UI.WorldLinkGizmo.Make(convoy.LabelCap, CaravanTouch.KeptOutcome(convoy), reachLine, () => ConvoyLinks.Paths(convoy));
         // Radio 0.92.0 (docs/development/radio-vehicle-hf.md, slice 2): call another faction from the road.
-        yield return ConvoyCalls.Button(convoy);
+        yield return AwayCalls.Button(AwayCalls.From(convoy));
         // Radio 0.42.0: the cover picture's button, as on a colony, a mast or a post.
         foreach (Gizmo cover in Phobos.Radio.UI.WorldCoverGizmo.For(convoy)) yield return cover;
     }

@@ -89,13 +89,13 @@ public static class RadioDiplomacy
     }
 
     /// <summary>
-    /// The colony a call's requests go to (Radio 0.92.0; docs/development/radio-vehicle-hf.md, slice 2): the caller's own map, or for a
-    /// caller on the road the colony nearest their caravan; null with no colony.
+    /// The colony a call's requests go to (Radio 0.92.0; docs/development/radio-vehicle-hf.md, slice 2): the map the caller is on when it is a home or
+    /// has a station of its own, else (on the road, in the air, at a camp) the colony nearest them; null with no colony.
     /// </summary>
     public static Map? HomeFor(Pawn negotiator)
     {
-        if (negotiator.Map is { } here) return here;
-        PlanetTile from = negotiator.GetCaravan()?.Tile ?? PlanetTile.Invalid;
+        if (negotiator.MapHeld is { } here && (here.IsPlayerHome || RadioNet.For(here).Stations.Count > 0)) return here;
+        PlanetTile from = RemoteReach.TileOf(negotiator);
         Map? nearest = null;
         float least = float.MaxValue;
         foreach (Map map in Find.Maps)
@@ -220,8 +220,8 @@ public static class RadioDiplomacy
     {
         RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioLog_FactionCall".Translate(negotiator.LabelShort.Named("COLONIST"), faction.Name.Named("FACTION"),
             link.Settlement.LabelCap.Named("SETTLEMENT")).Resolve(), RadioQsl.ContactOf(link));
-        // Radio 0.92.0: a call from the road is worked from the caravan's own tile.
-        RadioQsl.Worked(link, negotiator, negotiator.MapHeld?.Tile ?? negotiator.GetCaravan()?.Tile ?? PlanetTile.Invalid, QslContact.FactionCall);
+        // Radio 0.92.0: a call from the road is worked from the caravan's own tile; from the air (0.139.0), from the tile beneath.
+        RadioQsl.Worked(link, negotiator, RemoteReach.TileOf(negotiator), QslContact.FactionCall);
         if (Seen.Wants("radio.faction-call", negotiator, what)) Seen.Note("radio.faction-call", negotiator, faction.Name, what);
         if (RadioMorse.IsMorse(link.Mode) && Seen.Wants("radio.faction-morse", negotiator, what)) Seen.Note("radio.faction-morse", negotiator, faction.Name, what);
     }

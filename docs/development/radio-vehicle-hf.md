@@ -183,6 +183,9 @@ The owner's card 4 also chose **logbook contacts and faction calls from a convoy
 
 ## In flight, as built (Radio 0.95.0) [O]
 
+**Since Radio 0.139.0 the HF set is one of an aircraft's radios in flight**, with advice and calls to other factions from the air
+([every radio counts](radio-everywhere.md#rv2-aircraft-in-flight)). This section stands as it was first built.
+
 Card 2 chose HF bays on aircraft; the owner asked for the flight itself on 30 Nov 2026.
 
 - **What happens:** a player's aircraft in flight that carries a set works it **once a tenth of a game hour**: from the tile under

@@ -400,16 +400,37 @@ public static class FactionDoctors
         return near.MarginDb >= rules.cleanDb || near.MarginDb >= far.MarginDb ? near : far;
     }
 
+    /// <summary>
+    /// The settlements a search near a place looks at: those within the rules' <see cref="RadioRulesDef.factionSearchTiles"/>; from an aircraft in
+    /// flight (Radio 0.139.0), as far as its own radio horizon, no more than <see cref="RadioRulesDef.factionSearchAirTiles"/>, and of each faction
+    /// only the nearest few, since hundreds may lie beneath one.
+    /// </summary>
+    private static IEnumerable<Settlement> TownsNear(PlanetTile tile, RelayNode from, RadioRulesDef rules, System.Predicate<Faction> asks)
+    {
+        float reach = rules.factionSearchTiles;
+        if (from.Airborne)
+            reach = UnityEngine.Mathf.Clamp((float)(Propagation.RadioHorizonMetres(from.End.AntennaHeightMetres + from.SiteMetres, 0) / rules.metresPerWorldTile),
+                reach, UnityEngine.Mathf.Max(reach, rules.factionSearchAirTiles));
+        var near = new List<(Settlement Town, float Tiles)>();
+        foreach (Settlement settlement in Find.WorldObjects.Settlements)
+        {
+            if (settlement.Faction is not { } faction || !asks(faction)) continue;
+            float tiles = SpacePath.GroundTilesApart(tile, settlement.Tile, rules);
+            if (tiles <= reach) near.Add((settlement, tiles));
+        }
+        return from.Airborne
+            ? near.GroupBy(place => place.Town.Faction).SelectMany(towns => towns.OrderBy(place => place.Tiles).Take(rules.factionSearchAirTowns)).Select(place => place.Town)
+            : near.Select(place => place.Town);
+    }
+
     private static FactionDoctorLink? Search(object origin, PlanetTile tile, IReadOnlyList<RelayNode> froms, RadioRulesDef rules, Faction? only, AskFor ask)
     {
         var allies = new List<RelayNode>();
         var others = new List<RelayNode>();
-        foreach (Settlement settlement in Find.WorldObjects.Settlements)
+        foreach (Settlement settlement in TownsNear(tile, froms[0], rules, faction => Asks(faction, only, ask)))
         {
-            if (settlement.Faction is not { } faction || !Asks(faction, only, ask)) continue;
-            if (SpacePath.GroundTilesApart(tile, settlement.Tile, rules) > rules.factionSearchTiles) continue;
             if (EndOf(settlement) is not { } end) continue;
-            (StandingOf(faction) == FactionStanding.Ally ? allies : others).Add(end);
+            (StandingOf(settlement.Faction) == FactionStanding.Ally ? allies : others).Add(end);
         }
         if (allies.Count == 0 && others.Count == 0) return null;
         List<RelayNode> relays = RelayNodes.All().ToList();
