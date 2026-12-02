@@ -29,7 +29,7 @@ public readonly struct PartGradeThresholds
     }
 }
 
-/// <summary>The one place that says whether a part is good enough for the grade the player set.</summary>
+/// <summary>The one place that says which grade a part is, and whether it is good enough for the grade the player set.</summary>
 public static class PartGradeRule
 {
     /// <summary>Efficiencies are authored to two places; this keeps 0.75 from failing a 0.75 threshold through float rounding.</summary>
@@ -43,6 +43,14 @@ public static class PartGradeRule
         PartGrade.Archotech => t.Archotech,
         _ => 0f,
     };
+
+    /// <summary>The highest grade the part reaches.</summary>
+    public static PartGrade GradeOf(float efficiency, in PartGradeThresholds t)
+    {
+        if (Meets(efficiency, PartGrade.Archotech, t)) return PartGrade.Archotech;
+        if (Meets(efficiency, PartGrade.Bionic, t)) return PartGrade.Bionic;
+        return Meets(efficiency, PartGrade.Prosthetic, t) ? PartGrade.Prosthetic : PartGrade.Makeshift;
+    }
 
     public static bool Meets(float efficiency, PartGrade grade, in PartGradeThresholds t) =>
         efficiency + Tolerance >= MinimumEfficiency(grade, t);

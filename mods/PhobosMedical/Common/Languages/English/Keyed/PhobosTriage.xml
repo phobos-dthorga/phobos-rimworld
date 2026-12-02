@@ -41,7 +41,7 @@
 
   <PhobosTriage_SettingPartsGroupDesc>The doctors fit a replacement part where a body part is missing, from what you have in stock. Each person also has a button of their own, so you can set someone before they lose a part.</PhobosTriage_SettingPartsGroupDesc>
   <PhobosTriage_SettingPartsGrade>The lowest grade of part they may fit</PhobosTriage_SettingPartsGrade>
-  <PhobosTriage_SettingPartsGradeDesc>Parts below this wait for your own order. Of the parts good enough, the doctors fit the one most likely to go well, then the cheapest, so better parts are kept for when you choose. Natural parts, such as a kidney in stock, count as prosthetic grade.</PhobosTriage_SettingPartsGradeDesc>
+  <PhobosTriage_SettingPartsGradeDesc>Parts below this wait for your own order. The doctors fit the best you have of the grade you set, and use a better grade only when you have none of it, so better parts are kept for when you choose. Natural parts, such as a kidney in stock, count as prosthetic grade.</PhobosTriage_SettingPartsGradeDesc>
   <PhobosTriage_PartGradeMakeshift>Anything that fills the gap</PhobosTriage_PartGradeMakeshift>
   <PhobosTriage_PartGradeMakeshiftDesc>Any part at all, a peg leg or a wooden hand among them.</PhobosTriage_PartGradeMakeshiftDesc>
   <PhobosTriage_PartGradeProsthetic>Prosthetic or better</PhobosTriage_PartGradeProsthetic>

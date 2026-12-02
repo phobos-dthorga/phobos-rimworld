@@ -1,31 +1,4 @@
 {
   "schemaVersion": 1,
-  "decisions": [
-    {
-      "id": "triage-parts-which-within-grade",
-      "asked": "2026-12-01",
-      "from": "docs/development/triage-replacement-parts.md (D'thorga Medical 0.40.0)",
-      "question": "Replacement parts: of the parts at or above the lowest grade you set, which should the doctors fit?",
-      "context": "You chose a minimum grade (prosthetic by default). Built so far: the cheapest that qualifies, by Triage's usual rule (most likely to succeed, then cheapest). With prosthetic as the minimum and a bionic leg also in stock, the simple prosthetic leg is fitted.",
-      "options": [
-        {
-          "id": "cheapest",
-          "label": "The cheapest that qualifies",
-          "detail": "Saves your better parts for when you place them yourself. As built."
-        },
-        {
-          "id": "best",
-          "label": "The best in stock",
-          "detail": "Fits the best part you have, so the minimum only stops anything worse."
-        },
-        {
-          "id": "best-rare-held",
-          "label": "The best, rare held back",
-          "detail": "The best in stock, but parts worth more than Triage's rare cut-off (300 silver) wait for your order."
-        }
-      ],
-      "lean": "cheapest",
-      "why": "The grade already says what is good enough; going cheapest keeps a bionic or archotech part for the colonist you choose, and nothing costly is spent unasked."
-    }
-  ]
+  "decisions": []
 }

@@ -47,9 +47,10 @@ public static partial class TriagePlanner
 {
     /// <summary>
     /// Queues the operation that fits a replacement part where one is missing (Medical 0.40.0), through the game's own bill: only parts of
-    /// the grade the player set or better, natural ones always and artificial ones unless the patient's beliefs object, chosen by the same
-    /// rule as any operation (most likely to succeed, then cheapest), so the lowest grade that qualifies goes first. Null, with the
-    /// reason, when none can be. Never a message for a refusal: a missing part is no emergency, and the inspect line says why.
+    /// the grade the player set or better, natural ones always and artificial ones unless the patient's beliefs object. The grade set comes
+    /// first, and a better one only when none of it can be fitted; within a grade, the best part in stock (Medical 0.45.0, the owner's
+    /// answers of 3 Dec 2026). Null, with the reason, when none can be. Never a message for a refusal: a missing part is no emergency, and
+    /// the inspect line says why.
     /// </summary>
     static Bill_Medical? TryQueuePart(Pawn pawn, Map map, Hediff missing, bool doctorExists, in OperationLimits limits, PhobosTriageRulesDef rules,
         TriageSettings settings, TriageBillLedger? ledger, out Refusal refusal)
@@ -86,7 +87,7 @@ public static partial class TriagePlanner
             bool violation = recipe.Worker.IsViolationOnPawn(pawn, part, Faction.OfPlayer);
             candidates.Add(new OperationCandidate(recipe.AvailableNow, doctorExists, doctorExists ? BestSurgeon(map, recipe, pawn) : -1f,
                 recipe.surgerySuccessChanceFactor, recipe.deathOnFailedSurgeryChance, IngredientsPresent(recipe, map), info.IngredientCost,
-                careAllows, violation, false));
+                careAllows, violation, false, PartGradeRule.GradeOf(info.Efficiency, grades), info.Efficiency));
             candidateRecipes.Add(recipe);
             candidateParts.Add(part);
         }
@@ -110,7 +111,22 @@ public static partial class TriagePlanner
         {
             Medical.Seen.Note("medical.triage-part", pawn, chosenRecipe.defName + " for " + missing.Part.Label + ", grade " + settings.partsMinimumGrade);
         }
+        string choice = BetterGradeKept(chosen, limits) ? "better-kept" : candidates[chosen].Grade > settings.partsMinimumGrade ? "better-used" : "only-grade";
+        if (Medical.Seen.Wants("medical.triage-part-grade", pawn, choice))
+        {
+            Medical.Seen.Note("medical.triage-part-grade", pawn, chosenRecipe.defName + ", " + candidates[chosen].Grade + " with " + settings.partsMinimumGrade + " set", choice);
+        }
         return bill;
+    }
+
+    /// <summary>Whether a part of a better grade could have been fitted and was left in stock.</summary>
+    static bool BetterGradeKept(int chosen, in OperationLimits limits)
+    {
+        for (int i = 0; i < candidates.Count; i++)
+        {
+            if (candidates[i].Grade > candidates[chosen].Grade && OperationChoiceRule.RefusalOf(candidates[i], limits) == Refusal.None) return true;
+        }
+        return false;
     }
 
     /// <summary>

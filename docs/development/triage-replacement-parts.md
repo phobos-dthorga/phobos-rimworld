@@ -1,6 +1,7 @@
 # Doctors replace missing body parts (1 Dec 2026)
 
-**Status (3 Dec 2026):** built in D'thorga Medical 0.40.0, its button on every patient from 0.44.0; not yet tested in game (rows 910, 1019).
+**Status (3 Dec 2026):** built in D'thorga Medical 0.40.0, its button on every patient from 0.44.0, the
+grade set fitted first from 0.45.0; not yet tested in game (rows 910, 1019, 1024).
 
 ## Where it came from
 
@@ -45,6 +46,22 @@ The chosen option is first and marked.
 - A Triage level: a new step on the existing ladder ("any repair and missing parts"); one control, but parts only with every other
   repair allowed.
 
+### 5. Which of the parts good enough (3 Dec 2026)
+
+Asked on the Decisions page: "of the parts at or above the lowest grade you set, which should the doctors fit?"
+
+- **First answer: the best in stock.** Fits the best part you have, so the minimum only stops anything worse.
+- The cheapest that qualifies (the agent's lean, as 0.40.0 built it).
+- The best, rare held back: parts worth more than Triage's rare cut-off (300 silver) wait for an order.
+
+The same day the owner took it back: **"Oh wait, it should be according to the setting made by the player."** Offered a second setting
+(best or cheapest), the grade set as the only grade fitted, or the first answer as it stood, they pointed out that a setting already
+exists. So the last card took their own setting as its example, "bionic or better", with a bionic leg and an archotech leg in stock:
+
+- **Chosen: the bionic leg, as I set.** The grade set comes first; with none of it in stock, a better one, as "or better" says.
+- The archotech leg: the best in stock, always.
+- Bionic only, never archotech: with no bionic leg they wait, and the setting loses its "or better".
+
 ## The four questions
 
 - **What it lets the player do:** have the doctors fit replacement parts from stock after a fight, without opening every health tab,
@@ -78,8 +95,10 @@ says when one is queued. **Off by default all the same, by the owner's card.**
 - **The grade** is the part's own efficiency against a natural part (the game's `partEfficiency`; a natural part counts as 1), read
   against thresholds in the rules Def (authored, from the parts in the owner's game: a simple prosthetic arm 0.75, the game's
   bionics 1.25, its archotech parts 1.5; a peg leg 0.6 is makeshift). **Agent default: prosthetic.**
-- **Of the parts good enough, Triage's own choice rule picks** (most likely to succeed, then cheapest), so the lowest grade that
-  qualifies goes first. **Agent choice**, recorded in `config/decisions.json` for the owner to revise. The part itself never counts
+- **The grade set is fitted first** (0.45.0, the owner's card 5; `OperationChoiceRule`): the lowest grade at or above the one set that
+  can be fitted now, so a better one only when none of the set grade is in stock or allowed. **Within a grade, the best part**, from the
+  owner's first answer, then the most likely to succeed, then the cheapest (**agent choice**: it only matters where a mod has several
+  parts of one grade). Until 0.45.0 it was the most likely to succeed, then the cheapest, whatever the grade. The part itself never counts
   as a "rare tool", so the rare-tool setting does not hold parts back: the grade governs them.
 - **Beliefs** are read by effect (`PartBeliefs`): a belief that makes its holder unhappy while carrying artificial parts, through the
   game's "has a prosthetic" thoughts or any unhappy thought of the holder's under the game's body-modification issue (Vanilla Memes

@@ -87,6 +87,33 @@ public class OperationChoiceRuleTests
         Assert.Equal(0, OperationChoiceRule.Choose(new[] { Candidate(cost: 50f), Candidate(cost: 500f) }, Limits, out _));
     }
 
+    static OperationCandidate Part(PartGrade grade, float efficiency, float factor = 1f, float cost = 100f, bool items = true) =>
+        new(true, true, 0.9f, factor, 0.025f, items, cost, true, false, false, grade, efficiency);
+
+    [Fact]
+    public void TheGradeSetComesFirstEvenWhenABetterPartIsLikelierOrCheaper()
+    {
+        // The owner's example: a bionic leg and an archotech leg in stock, with "bionic or better" set.
+        var legs = new[] { Part(PartGrade.Archotech, 1.5f, factor: 1.05f, cost: 50f), Part(PartGrade.Bionic, 1.25f, cost: 1000f) };
+        Assert.Equal(1, OperationChoiceRule.Choose(legs, Limits, out _));
+    }
+
+    [Fact]
+    public void ABetterGradeIsUsedWhenNoneOfTheGradeSetIsInStock()
+    {
+        var legs = new[] { Part(PartGrade.Bionic, 1.25f, items: false), Part(PartGrade.Archotech, 1.5f) };
+        Assert.Equal(1, OperationChoiceRule.Choose(legs, Limits, out Refusal nearest));
+        Assert.Equal(Refusal.None, nearest);
+    }
+
+    [Fact]
+    public void WithinAGradeTheBestPartWinsThenTheLikeliestThenTheCheapest()
+    {
+        Assert.Equal(1, OperationChoiceRule.Choose(new[] { Part(PartGrade.Bionic, 1.25f, cost: 50f), Part(PartGrade.Bionic, 1.4f, cost: 900f) }, Limits, out _));
+        Assert.Equal(1, OperationChoiceRule.Choose(new[] { Part(PartGrade.Bionic, 1.25f, factor: 0.9f, cost: 50f), Part(PartGrade.Bionic, 1.25f) }, Limits, out _));
+        Assert.Equal(1, OperationChoiceRule.Choose(new[] { Part(PartGrade.Bionic, 1.25f, cost: 900f), Part(PartGrade.Bionic, 1.25f, cost: 50f) }, Limits, out _));
+    }
+
     [Fact]
     public void TheNearestRefusalIsReportedAndRiskIsAgainstTheLimit()
     {
@@ -180,6 +207,15 @@ public class PartGradeRuleTests
     {
         // 0.1 + 0.65 is not exactly 0.75 in floating point; a part authored at 0.75 must not miss the prosthetic grade.
         Assert.True(PartGradeRule.Meets(0.1f + 0.65f, PartGrade.Prosthetic, T));
+    }
+
+    [Fact]
+    public void APartIsTheHighestGradeItReaches()
+    {
+        Assert.Equal(PartGrade.Makeshift, PartGradeRule.GradeOf(0.6f, T));
+        Assert.Equal(PartGrade.Prosthetic, PartGradeRule.GradeOf(1f, T));
+        Assert.Equal(PartGrade.Bionic, PartGradeRule.GradeOf(1.4f, T));
+        Assert.Equal(PartGrade.Archotech, PartGradeRule.GradeOf(1.5f, T));
     }
 
     [Fact]

@@ -44,9 +44,13 @@ public readonly struct OperationCandidate
     public readonly bool CareAllows;
     public readonly bool Violation;
     public readonly bool NeedsRareTool;
+    /// <summary>For an operation that fits a replacement part, the part's grade and efficiency (Medical 0.45.0); the same for every other.</summary>
+    public readonly PartGrade Grade;
+    public readonly float PartEfficiency;
 
     public OperationCandidate(bool researchDone, bool doctorExists, float bestDoctorSuccess, float successFactor, float deathOnFailure,
-        bool ingredientsPresent, float ingredientCost, bool careAllows, bool violation, bool needsRareTool)
+        bool ingredientsPresent, float ingredientCost, bool careAllows, bool violation, bool needsRareTool,
+        PartGrade grade = PartGrade.Makeshift, float partEfficiency = 0f)
     {
         ResearchDone = researchDone;
         DoctorExists = doctorExists;
@@ -58,6 +62,8 @@ public readonly struct OperationCandidate
         CareAllows = careAllows;
         Violation = violation;
         NeedsRareTool = needsRareTool;
+        Grade = grade;
+        PartEfficiency = partEfficiency;
     }
 }
 
@@ -78,7 +84,8 @@ public readonly struct OperationLimits
 
 /// <summary>
 /// Picks the operation the doctors queue for a condition: the one most likely to succeed, then the cheapest; and when none
-/// can be queued, the refusal nearest to being fixable, so the message says the one thing the player could change.
+/// can be queued, the refusal nearest to being fixable, so the message says the one thing the player could change. Between
+/// replacement parts the grade nearest the one the player set comes first, then the best part of that grade (Medical 0.45.0).
 /// </summary>
 public static class OperationChoiceRule
 {
@@ -115,8 +122,6 @@ public static class OperationChoiceRule
     public static int Choose(IReadOnlyList<OperationCandidate> candidates, in OperationLimits limits, out Refusal nearest)
     {
         int best = -1;
-        float bestSuccess = -1f;
-        float bestCost = float.MaxValue;
         nearest = candidates.Count == 0 ? Refusal.NoRecipe : Refusal.NoRecipe;
         for (int i = 0; i < candidates.Count; i++)
         {
@@ -127,15 +132,18 @@ public static class OperationChoiceRule
                 if (refusal < nearest) nearest = refusal;
                 continue;
             }
-            float success = ExpectedSuccess(c);
-            if (success > bestSuccess || (success == bestSuccess && c.IngredientCost < bestCost))
-            {
-                best = i;
-                bestSuccess = success;
-                bestCost = c.IngredientCost;
-            }
+            if (best < 0 || Better(c, candidates[best])) best = i;
         }
         if (best >= 0) nearest = Refusal.None;
         return best;
+    }
+
+    /// <summary>Candidates below the grade set never get here, so the lowest grade among them is the one nearest to it.</summary>
+    static bool Better(in OperationCandidate c, in OperationCandidate than)
+    {
+        if (c.Grade != than.Grade) return c.Grade < than.Grade;
+        if (c.PartEfficiency != than.PartEfficiency) return c.PartEfficiency > than.PartEfficiency;
+        float success = ExpectedSuccess(c), thanSuccess = ExpectedSuccess(than);
+        return success != thanSuccess ? success > thanSuccess : c.IngredientCost < than.IngredientCost;
     }
 }

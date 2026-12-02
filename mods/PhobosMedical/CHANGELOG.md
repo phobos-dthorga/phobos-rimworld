@@ -21,6 +21,16 @@ entry says the owner tested it.
   changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.45.0] - 2026-12-03 - Draft
+
+The owner's answer of 3 December 2026 on replacement parts
+
+### Changed
+
+- **The grade you set decides which replacement part the doctors fit.** They fit the best you have of that grade, and use a better grade
+  only when you have none of it. Set to bionic, with a bionic leg and an archotech leg in stock, they fit the bionic one. It was the
+  likeliest to go well, then the cheapest, whatever its grade. Not yet tested in game.
+
 ## [0.44.0] - 2026-12-03 - Draft
 
 The owner's answers of 3 December 2026

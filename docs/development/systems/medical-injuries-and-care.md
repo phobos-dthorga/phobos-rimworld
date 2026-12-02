@@ -441,7 +441,7 @@ guests never. With "any repair", a condition classed other is queued when an ope
 - **Replacement parts** (Medical 0.40.0) are indexed apart (`PartIndex`): every recipe fitting an artificial or natural part, by the
   body part it fits. A missing part with nothing fitted over it gets one on its own switch (by group, and per person as
   `PhobosTriage_Parts`), at or above the grade set, natural parts always and artificial ones unless the patient's beliefs object
-  (`PartBeliefs`). Our part bills are withdrawn once the part is no longer missing ([record](../triage-replacement-parts.md)).
+  (`PartBeliefs`). The grade set goes first, then the best part of that grade (Medical 0.45.0). Our part bills are withdrawn once the part is no longer missing ([record](../triage-replacement-parts.md)).
 - **The choice** (`OperationChoiceRule`): the highest expected success (the recipe's factor times the best qualifying doctor's
   chance, clamped at 0.98 as the game clamps), then the cheapest. **Refusals**, nearest to fixable first, so the message names
   one thing to change: a missing item, skill, no doctor, research, too risky, care level, a violation, a rare tool, no recipe.

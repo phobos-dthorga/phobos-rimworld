@@ -7,7 +7,7 @@ neither is required.
 One of House D'thorga's mods (also spelt dthorga). **How to play it is in the player guide's [medical
 chapter](../../docs/player-guide/medical.md)**; this README holds the gotchas, the settings and the links.
 
-Version 0.44.0, built 3 December 2026 for House D'thorga. **Partly tested in game:** the owner has tested radiation control on
+Version 0.45.0, built 3 December 2026 for House D'thorga. **Partly tested in game:** the owner has tested radiation control on
 D'thorga Medical (11 November 2026), burns, dosing, the oxygen concentrator, the burn unit bed and the save bridge on the five
 mods it replaced (3 to 6 November 2026), and, on D'thorga Medical itself, doctors' work with many wounded, field care giving way to
 the carry, and, with Rimatomics, radiation sickness running its real course and converting once. Everything else is not yet tested
@@ -159,7 +159,7 @@ this page to defaults** at the bottom of a page.
 | In an emergency, the nearest drops ordinary work | For someone down outside a bed or bleeding badly; never a meal, sleep, another patient or your own order | On |
 | Tell me when an operation is queued, or when no one can do one | Messages, naming what is missing | On |
 | Replacement parts: Your colonists / Your slaves / Your prisoners / Guests | The doctors fit a replacement part from stock where a body part is missing; each person missing one has a button too | Off |
-| The lowest grade of part they may fit | Anything that fills the gap, prosthetic, bionic or archotech; of the parts good enough, the cheapest goes first | Prosthetic or better |
+| The lowest grade of part they may fit | Anything that fills the gap, prosthetic, bionic or archotech; the grade you set goes first, and a better one only when you have none of it | Prosthetic or better |
 | Respect beliefs against artificial parts | Someone whose beliefs object (a body purist) gets only natural parts | On |
 | ***Radiation*** | | |
 | Radiation sickness runs its real course | Off: Dubs Rimatomics' own radiation sickness, as before | On |
