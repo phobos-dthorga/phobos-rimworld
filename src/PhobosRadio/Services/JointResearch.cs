@@ -33,6 +33,8 @@ public sealed class JointRound : IExposable
     public bool last;
     /// <summary>What its notes are worth, in points, once they are home.</summary>
     public float worth;
+    /// <summary>What the town adds on top, as it was good at the project and taken up with its field when this was sent (Radio 0.161.0).</summary>
+    public float extra;
 
     public void ExposeData()
     {
@@ -43,6 +45,7 @@ public sealed class JointRound : IExposable
         Scribe_Values.Look(ref colonist, "PhobosJointColonist", "");
         Scribe_Values.Look(ref last, "PhobosJointLast");
         Scribe_Values.Look(ref worth, "PhobosJointWorth");
+        Scribe_Values.Look(ref extra, "PhobosJointExtra");
     }
 }
 
@@ -94,6 +97,8 @@ public sealed class JointPartner : IExposable
     public ResearchProjectDef? lastWord;
     /// <summary>What the work they were last sent was about: their own problem is worked on at its pace.</summary>
     public ResearchProjectDef? lastAbout;
+    /// <summary>Who did most of that work, for a paper's authors (Radio 0.161.0).</summary>
+    public string lastColonist = "";
 
     /// <summary>Projects' worth of bench work sent to them.</summary>
     public float sent;
@@ -127,6 +132,7 @@ public sealed class JointPartner : IExposable
         Scribe_Values.Look(ref askDone, "PhobosJointAskDone");
         Scribe_Defs.Look(ref lastWord, "PhobosJointLastWord");
         Scribe_Defs.Look(ref lastAbout, "PhobosJointLastAbout");
+        Scribe_Values.Look(ref lastColonist, "PhobosJointLastColonist", "");
         Scribe_Values.Look(ref sent, "PhobosJointSent");
         Scribe_Values.Look(ref rounds, "PhobosJointRounds");
         Scribe_Values.Look(ref finished, "PhobosJointFinished");
@@ -138,8 +144,8 @@ public sealed class JointPartner : IExposable
     }
 }
 
-/// <summary>A project that could be worked on with a town, or why not.</summary>
-public sealed record JointChoice(ResearchProjectDef Project, string? Refusal);
+/// <summary>A project that could be worked on with a town, or why not, with its field and whether the town is good at it.</summary>
+public sealed record JointChoice(ResearchProjectDef Project, string? Refusal, JointFieldDef? Field, bool GoodAt);
 
 /// <summary>What a joint project waits for, for the player's words.</summary>
 public enum JointWait { Bench, Round, Reading, Ask, TheirPart, Ready, None }
@@ -148,7 +154,8 @@ public enum JointWait { Bench, Round, Reading, Ask, TheirPart, Ready, None }
 /// Research done with a friendly town's researcher, by mail (Radio 0.160.0; docs/development/radio-data-links.md, "Joint research with friendly towns", slice
 /// J1: DL58 to DL62, DL65 and DL66; the owner's idea of 3 Dec 2026). The colony researches as it always does; what its people did is sent up as working papers,
 /// the town works on them, and its notes, read in at a bench, add a share of that work to the project. They ask a little bench work back. Nothing is bought
-/// or sold: the gain is always a part of the colony's own work, so there is no price to work round.
+/// or sold: the gain is always a part of the colony's own work, so there is no price to work round. A town adds more in a field it is good at
+/// (<see cref="JointFields"/>), and papers are written through a project's run (<see cref="JointPapers"/>; slice J2, Radio 0.161.0).
 /// <para>Any mod's research is handled by the game's own answers (<see cref="ResearchProjectDef.CanStartNow"/> and
 /// <see cref="ResearchProjectDef.CanBeResearchedAt"/>), asked again at every step; points go in by the game's own <see cref="ResearchManager.AddProgress"/> and
 /// nothing else.</para>
@@ -177,6 +184,8 @@ public static class JointResearch
         records = new Dictionary<string, float>();
         nextId = 1;
         JointResearchers.Clear();
+        JointFields.Clear();
+        JointPapers.Clear();
     }
 
     public static void ExposeData()
@@ -184,6 +193,7 @@ public static class JointResearch
         Scribe_Collections.Look(ref partners, "PhobosJointPartners", LookMode.Deep);
         Scribe_Collections.Look(ref records, "PhobosJointRecords", LookMode.Value, LookMode.Value);
         Scribe_Values.Look(ref nextId, "PhobosJointNextId", 1);
+        JointPapers.ExposeData();
         partners ??= new List<JointPartner>();
         records ??= new Dictionary<string, float>();
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
@@ -211,12 +221,13 @@ public static class JointResearch
         return null;
     }
 
-    /// <summary>Every project that could be begun now, with why it cannot be done with this town: the one in hand first, then the cheapest.</summary>
+    /// <summary>Every project that could be begun now, with why it cannot be done with this town: the one in hand first, then what the town is good at, then the cheapest.</summary>
     public static List<JointChoice> Choices(Map home, Settlement town)
     {
         ResearchProjectDef? current = Find.ResearchManager.GetProject();
-        return DefDatabase<ResearchProjectDef>.AllDefsListForReading.Where(Possible).Select(project => new JointChoice(project, ProjectRefusal(project, home, town)))
-            .OrderBy(choice => choice.Refusal != null).ThenBy(choice => choice.Project != current).ThenBy(choice => choice.Project.Cost).ToList();
+        return DefDatabase<ResearchProjectDef>.AllDefsListForReading.Where(Possible)
+            .Select(project => new JointChoice(project, ProjectRefusal(project, home, town), JointFields.Of(project), JointFields.GoodAt(town, project)))
+            .OrderBy(choice => choice.Refusal != null).ThenBy(choice => choice.Project != current).ThenBy(choice => !choice.GoodAt).ThenBy(choice => choice.Project.Cost).ToList();
     }
 
     static string? ProjectRefusal(ResearchProjectDef project, Map home, Settlement town)
@@ -417,7 +428,8 @@ public static class JointResearch
         float work = NextWork(partner);
         if (SatelliteMail.SendSized(JointResearchDefOf.PhobosRadio_MailResearch, partner.HomeMap!, partner.town!, KilobytesOf(work),
                 (float)JointWorkRule.PartnerHours(work, project.Cost, Figures)) is not { } item) return;
-        partner.round = new JointRound { mail = item.id, work = work, project = project, colonist = MostBy(partner) };
+        partner.round = new JointRound { mail = item.id, work = work, project = project, colonist = MostBy(partner), extra = JointFields.ExtraFor(partner.town, project) };
+        partner.lastColonist = partner.round.colonist;
         partner.work -= work;
         partner.by.Clear();
         partner.rounds++;
@@ -428,6 +440,8 @@ public static class JointResearch
         Messages.Message(text, new GlobalTargetInfo(partner.town!), MessageTypeDefOf.SilentInput, historical: false);
         if (Seen.Wants("radio.joint-sent"))
             Seen.Note("radio.joint-sent", null, project.label + " to " + partner.townName, null, new[] { new KeyValuePair<string, double>("work", work), new KeyValuePair<string, double>("part", work / Math.Max(1f, project.Cost)) });
+        if (partner.round.extra > 0f && Seen.Wants("radio.joint-field"))
+            Seen.Note("radio.joint-field", null, project.label + " (" + JointFields.Of(project)?.label + ") to " + partner.townName, null, new[] { new KeyValuePair<string, double>("extra", partner.round.extra) });
     }
 
     static string MostBy(JointPartner partner) => partner.by.Count == 0 ? "" : partner.by.MaxBy(pair => pair.Value).Key;
@@ -464,7 +478,7 @@ public static class JointResearch
         ResearchProjectDef? about = round.project;
         float cost = Math.Max(1f, about?.Cost ?? 1f);
         // What they add is by how well they knew the colony when they worked on it.
-        round.worth = round.work * (float)JointWorkRule.Share(partner.Trust, Figures);
+        round.worth = round.work * (float)JointWorkRule.Share(partner.Trust, Figures, round.extra);
         round.stage = JointRoundStage.Home;
         partner.sent += Math.Min(1f, round.work / cost);
         bool done = about is { IsFinished: true };
@@ -473,7 +487,9 @@ public static class JointResearch
             partner.asked = (float)JointWorkRule.Ask(round.worth, Figures);
             partner.askDone = 0f;
         }
-        string written = JointLetters.Write(partner, round, item, home, done);
+        // The last paper comes with the last word on a project.
+        bool paper = done && JointPapers.Results(partner, about!, home);
+        string written = JointLetters.Write(partner, round, item, home, done, paper);
         partner.letters.Add(new JointLetter { at = Find.TickManager.TicksAbs, about = about?.LabelCap ?? "", text = written });
         if (partner.letters.Count > MostLetters) partner.letters.RemoveAt(0);
         // Their part in a finished project is thanked for once, with the last word on it.
@@ -542,6 +558,40 @@ public static class JointResearch
         }
         Messages.Message("PhobosRadioJoint_ReadIn".Translate(reader.LabelShort.Named("PAWN"), partner.researcher.Named("RESEARCHER"), project.label.Named("PROJECT"), points.ToString("N0").Named("POINTS")),
             reader, MessageTypeDefOf.PositiveEvent, historical: false);
+        if (partner.HomeMap is { } home) JointPapers.AfterNotes(partner, project, reader, home);
+    }
+
+    // ---- The start a paper gives ----
+
+    /// <summary>
+    /// What a paper's small start would go to now, and how many points it would be: the project in hand, when it is in the paper's field and is not the paper's own. One shared
+    /// with a town has room only for what a partner may still add. Null when there is none, and the start waits.
+    /// </summary>
+    public static (ResearchProjectDef Project, float Points)? StartFor(JointPaper paper, float part)
+    {
+        if (Find.ResearchManager.GetProject() is not { } project || project.defName == paper.ProjectName || !Possible(project) || JointFields.Of(project) != paper.Field) return null;
+        float points = Math.Min(part * project.Cost, project.Cost - Find.ResearchManager.GetProgress(project));
+        if (partners.FirstOrDefault(partner => partner.project == project) is { } with) points = Math.Min(points, Room(with));
+        return points > 0f ? (project, points) : null;
+    }
+
+    /// <summary>Gives a paper's start to the project in hand. Where a town shares that project, the points count as a partner's, never as bench work to send. False when the start waits.</summary>
+    internal static bool GiveStart(JointPaper paper, float part, Pawn reader)
+    {
+        if (StartFor(paper, part) == null) return false;
+        Count();
+        if (StartFor(paper, part) is not { } start) return false;
+        Find.ResearchManager.AddProgress(start.Project, start.Points, reader);
+        if (partners.FirstOrDefault(partner => partner.project == start.Project) is { } with)
+        {
+            with.given += start.Points;
+            with.counted = start.Project.IsFinished ? start.Project.Cost : Find.ResearchManager.GetProgress(start.Project);
+        }
+        Messages.Message("PhobosRadioPapers_StartGiven".Translate(reader.LabelShort.Named("PAWN"), paper.Title.Named("TITLE"), start.Project.label.Named("PROJECT"), start.Points.ToString("0.#").Named("POINTS")),
+            reader, MessageTypeDefOf.PositiveEvent, historical: false);
+        if (Seen.Wants("radio.joint-paper-start", reader))
+            Seen.Note("radio.joint-paper-start", reader, paper.Title + ": " + start.Project.label, null, new[] { new KeyValuePair<string, double>("points", start.Points) });
+        return true;
     }
 
     /// <summary>The points a colonist does in a tick at a bench on a project: the game's own sum.</summary>
@@ -583,7 +633,7 @@ public static class JointResearch
         float given = partner?.project == project ? partner!.given : 0f;
         return JointWorkRule.Plan(project.Cost, Find.ResearchManager.GetProgress(project), given, partner?.Trust ?? 0f, BestPerHour(home, project), RadioRulesDef.Current.jointBenchHoursADay,
             work => SatelliteMail.Estimate(JointResearchDefOf.PhobosRadio_MailResearch, home, town, KilobytesOf((float)work), (float)JointWorkRule.PartnerHours(work, project.Cost, Figures)) is { } ticks
-                ? ticks / (double)GenDate.TicksPerHour : null, Figures);
+                ? ticks / (double)GenDate.TicksPerHour : null, Figures, JointFields.ExtraFor(town, project));
     }
 
     // ---- Words ----
@@ -642,4 +692,8 @@ public sealed class SatelliteMailJointResearch : SatelliteMailWorker
 {
     public override void Answered(SatelliteMailItem item, Map home, Settlement town) => JointResearch.Answered(item, home);
     public override void Lost(SatelliteMailItem item) => JointResearch.Lost(item);
+    public override void Printed(Thing content)
+    {
+        if (content is JointPaper paper) JointPapers.Printed(paper);
+    }
 }

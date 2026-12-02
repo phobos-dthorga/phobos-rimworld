@@ -815,5 +815,9 @@ public class GameComponent_PhobosSatelliteMail : GameComponent
         DeskWork.ExposeData();
     }
 
-    public override void FinalizeInit() => DeskWork.TeachReadingPolicies();
+    public override void FinalizeInit()
+    {
+        DeskWork.TeachReadingPolicies();
+        JointPapers.TeachStorage();
+    }
 }

@@ -12,7 +12,8 @@ day** ([the second and third rounds](#the-cards-of-the-second-and-third-rounds))
 owner's hard-core mode. Slices 6 and 7 are not built. **Joint research with friendly towns** (rows DL58 to DL81,
 [its section](#joint-research-with-friendly-towns)) is the owner's idea of the same day, its ten cards answered and
 [its mock-up page](#the-joint-research-mock-up) made; **its first slice, J1, is built in 0.160.0**
-([as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)) and not yet tested in game; J2 to J5 wait for the owner's word.
+([as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)), **and its second, J2, in 0.161.0** ([as built](#slice-j2-as-built-radio-framework-01610-3-dec-2026)): fields, papers and folders. Neither is
+tested in game yet; J3 to J5 wait for the owner's word.
 
 The owner, 3 December 2026: "I want to explore the idea of adding bitrate, downloads, uploads, etc. to our radio mod for Rimworld but
 I'm not sure how to go about it. What can you suggest along these lines to help me explore how this could possibly work? This is
@@ -266,7 +267,7 @@ the radio's rule: **a picture that is off, or whose thing is not selected, costs
 ### Group I. Joint research with friendly towns
 
 Recorded on the owner's word of 3 Dec 2026. **DL58 to DL62, DL65 and DL66 are built** (Radio Framework 0.160.0,
-[as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)); the rest is a proposal. The reasoning, the figures and what was read are in
+[as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)), **and DL63, DL64, DL68 and DL81** (0.161.0, [as built](#slice-j2-as-built-radio-framework-01610-3-dec-2026)); the rest is a proposal. The reasoning, the figures and what was read are in
 [its section](#joint-research-with-friendly-towns). Two more marks are used in this group: **[G]** read from the game's own code for this
 record (build 1.7.9805), **[RC]** read from Research Commission's code and summarised in our words.
 
@@ -442,8 +443,8 @@ The owner's card of 3 Dec 2026 chose all four [O]. **Each limit is the agent's**
 
 ## Joint research with friendly towns
 
-**Recorded 3 Dec 2026 on the owner's word. Slice J1 is built** ([as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)), **and not yet
-tested in game; the rest is a proposal.** The rows are
+**Recorded 3 Dec 2026 on the owner's word. Slices J1** ([as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)) **and J2**
+([as built](#slice-j2-as-built-radio-framework-01610-3-dec-2026)) **are built, and not yet tested in game; the rest is a proposal.** The rows are
 [group I](#group-i-joint-research-with-friendly-towns); the cards and the owner's answers are
 [below](#the-cards-on-joint-research).
 
@@ -629,6 +630,8 @@ colonist [C: radio friends are built; whether they need a pawn for the far end i
 **The owner's** [O]: a few papers through a project's run, made as the QSL cards are, kept on bookshelves, and several put together in a folder
 without harm to any of them. **The agent's** [A]: how many, what each holds, and every figure here.
 
+**Built in 0.161.0**; where the building changed what is written here, [its section](#slice-j2-as-built-radio-framework-01610-3-dec-2026) says so.
+
 **The papers.** Three a project: *first findings* at about a third, *the method* at about two-thirds, *results* at the end. Each is printed at
 the station as a book copy is [C: an hour at the desk, with the materials fetched].
 
@@ -715,7 +718,7 @@ Graded as `external/phobos-modkit/rules/designs.md` asks; each grade is the agen
 
 ### Joint research: an order of slices (agent's lean)
 
-Each waits for the owner's word. **J1 is built** ("Go ahead with the first slice", 3 Dec 2026 [O]).
+Each waits for the owner's word. **J1 and J2 are built** ("Go ahead with the first slice", then "Go ahead with the next slice", 3 Dec 2026 [O]).
 
 | Slice | What | Rows |
 | --- | --- | --- |
@@ -951,7 +954,51 @@ fields (J2) a town's share is 0.40, and 0.55 at full trust.
 - **Cost, as built.** Nothing with no partner. With a project under way, once a game hour: each colonist's research record and a few sums. A researcher looking for work reads a list
   of partners. A letter is one run of the grammar. The window reads its state once a second, and its lists once a game hour. **Not measured yet.**
 - **Risk** (`designs.md`): low. Papers aboard a satellite that dies are lost, and the work in them goes back to be sent again. One setting, **Research together with friendly towns**, on.
-- **What J2 needs:** a field for a project and fields for a town, read in `JointWorkRule.Share`; and the papers.
+- **What J2 needed:** a field for a project and fields for a town, read in `JointWorkRule.Share`; and the papers. [Built next](#slice-j2-as-built-radio-framework-01610-3-dec-2026).
+
+## Slice J2, as built (Radio Framework 0.161.0, 3 Dec 2026)
+
+DL63, DL64, DL68 and DL81: what a project is about, what a town is good at, and [the papers and the folder](#papers-and-the-folder). It leans on no
+[relay](radio-advice-and-relays.md#relays) of its own. No Harmony patch.
+
+| Part | Where | As built |
+| --- | --- | --- |
+| The sums | `src/PhobosFramework/Rules/JointWorkRule.cs`, `SeededPickRule.cs` (Framework 0.412.0) | Game-free, tested: what a field and an interest add, and a weighted choice from a seed |
+| A project's field (DL63) | `Services/JointFields.cs`, `Defs/JointFieldDef.cs`, `Defs/Radio/JointFields.xml` | Everything it unlocks (things to build, sow and make, floors, operations) goes by the tests of ten fields; the highest sum wins. Its own name and its tab's only where that says nothing. General otherwise. Never saved |
+| A town's fields (DL64) | `JointFields.Of(town)` | Two or three, by the town's number, the world's seed, its land and its faction's tech level; one of them each quadrum is what it is taken up with. On its pane on the world map and in the window |
+| A paper (DL68) | `Things/JointPaper.cs`, `Services/JointPapers.cs`, `Defs/Radio/JointPapers.xml`, `UI/Dialog_JointPaper.cs` | The game's book class. Its words are put together once by the game's grammar and kept; its figure is drawn from its seed, and its words say what the figure shows. On the QSL cards' stock. Printed as data from another home is |
+| Its start | `JointResearch.StartFor`, `GiveStart` | 2% of the project in hand, in the paper's field and not its own. On a project shared with a town it counts as the partner's part, so the 40% still holds, and it is never sent as bench work |
+| The folder (DL81) | `Things/PaperFolder.cs`, `UI/Window_PapersAndFolders.cs` | A book with a store of its own. One window picks the papers, as the game lets only one book be selected at a time |
+| Papers fetched | `Work/PaperFiling.cs` | Hauling work, above ordinary hauling, as the player asked for it |
+
+`tests/test_joint_letters.py` puts every paper together in every state, as it does the letters.
+
+**The sorting was run over the owner's mod list** with a script that reads the same Def [C: 623 projects]: machines 104, medicine 100, arms 72, general 65, making 57, power 52, building 49,
+clothing 38, food 32, signals 31, growing 23. The game itself may sort a few differently; the dev action lists them.
+
+**The figures, all authored** [A], beside [the table's](#joint-research-the-figures-all-authored): papers at a third and two thirds of the project; 5 cloth or 3 wood to print one; an hour to read
+one through; +3 mood for five days for the colonist named on it; 3 silver; 24 papers a folder; within three cells counts as together.
+
+- **The agent's choices, for the owner to revise** [A]:
+  - **Each paper is written once a game** for a project, however often it is let go and shared again, so papers cannot be farmed.
+  - **The colonist named on it** is whoever did most of the work last sent.
+  - **A general paper's start goes to a general project.** No town is good at general research.
+  - **A new folder is made where most of the papers are.** A folder names itself after what its papers share, until it is renamed.
+  - **Someone reading a folder** reads a paper whose start is of use now, then one not read through.
+  - **Old shelves and reading policies** that allow all three of the game's plain books are taught to allow papers and folders, once a game.
+  - **No new setting**: all of it is under **Research together with friendly towns**.
+- **Changed from the record, and why** [A]:
+  - **A paper's words are kept as written**, not worked out again from its seed, as the letters' are: it reads the same after its lines are changed or a mod is gone.
+  - **The folder weighs the same whatever is in it, and is worth nothing itself**: the game counts what is inside things when it adds up wealth, so a folder worth its papers would count them
+    twice. A simplification, labelled.
+  - **The news and the research net** (DL77) do not speak of a town's interest yet.
+- **Read in the game's code for this** [G]: a book burnt or destroyed is the folder's own doing, so its papers go with it; a shelf taken down drops its books, the folder among them; wealth counts
+  what is inside. **Not tried in game:** a folder in a caravan.
+- **Found on the way:** every kind of book could be given to a new colonist as a belonging, so a recorded lesson or a printed copy could have been, blank. Closed for all four of ours.
+- **The pictures are the game's own books**, the folder's tinted as card. Pictures of our own wait for the owner's word and credit.
+- **Cost, as built.** One pass over what research unlocks, the first time a project's field is asked for; then each project's and town's once. A paper is two runs of the grammar. A hauler
+  looking for work reads one count while nothing is to be brought. The window looks up the home's papers once in 60 ticks while open. **Not measured yet.**
+- **Risk** (`designs.md`): low. A paper burnt is lost, and a folder burnt is all its papers; both say so.
 
 ## The cards as put
 
@@ -1010,7 +1057,7 @@ The last answer says what comes first, not when: building waits for the owner's 
   mod's research; papers through a project's run and the folder for them; and the ten answers in [its cards](#the-cards-on-joint-research).
 - **The agent's, on joint research:** rounds, measured bench work, every figure and its correction after the mock-up, the fields, the checks against abuse, three papers a project, 2% a
   paper, 24 papers a folder, and the order of its slices.
-- **The agent's, in slice J1:** what its section lists as added and as changed from the record.
+- **The agent's, in slices J1 and J2:** what their sections list as added, chosen and changed from the record.
 - **The agent's, in slice 5:** what its section lists as changed from the card; the levels of 8; four hours of desk work each; the paper; the sizes and the experience.
 
 ## Commands to run again

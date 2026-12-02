@@ -73,13 +73,13 @@ public static class JointLetters
         public bool ValidateRule(Rule rule) => true;
     }
 
-    internal static string Write(JointPartner partner, JointRound round, SatelliteMailItem item, Map home, bool done)
+    internal static string Write(JointPartner partner, JointRound round, SatelliteMailItem item, Map home, bool done, bool paper)
     {
         float days = (Find.TickManager.TicksAbs - item.sentAt) / (float)GenDate.TicksPerDay;
-        return Write(partner, round.project, round.colonist, round.worth, done, days, item.satellite, home, Gen.HashCombineInt(partner.id * 397 + partner.rounds, (int)item.sentAt));
+        return Write(partner, round.project, round.colonist, round.worth, done, paper, days, item.satellite, home, Gen.HashCombineInt(partner.id * 397 + partner.rounds, (int)item.sentAt));
     }
 
-    static string Write(JointPartner partner, ResearchProjectDef? project, string colonist, float worth, bool done, float days, WorldObject_PhobosSatellite? satellite, Map home, int seed)
+    static string Write(JointPartner partner, ResearchProjectDef? project, string colonist, float worth, bool done, bool paper, float days, WorldObject_PhobosSatellite? satellite, Map home, int seed)
     {
         if (partner.manner?.words is not { } words) return "";
         Rand.PushState(seed);
@@ -101,6 +101,7 @@ public static class JointLetters
             Fact("faction", partner.faction?.Name);
             Fact("project", project?.label);
             Fact("thing", thing);
+            Fact("field", JointFields.Of(project)?.label);
             Fact("satellite", satellite?.Label);
             Fact("time", ((int)(days * GenDate.TicksPerDay)).ToStringTicksToPeriod());
             Fact("weather", home.weatherManager?.curWeather?.label);
@@ -116,6 +117,8 @@ public static class JointLetters
             Says("slow", days > SlowDays);
             Says("done", done);
             Says("asks", worth > 0f);
+            Says("inField", JointFields.GoodAt(partner.town, project));
+            Says("hasPaper", paper);
             request.customizer = new Least(partner.used, facts);
             return GrammarResolver.Resolve("r_letter", request, "PhobosRadio joint letter").Trim();
         }
@@ -126,7 +129,7 @@ public static class JointLetters
     }
 
     /// <summary>One thing the project would let the colony make or build, in words; null when it unlocks nothing with a name.</summary>
-    static string? ThingOf(ResearchProjectDef? project) =>
+    internal static string? ThingOf(ResearchProjectDef? project) =>
         project?.UnlockedDefs?.Where(def => def is ThingDef or TerrainDef && !def.label.NullOrEmpty()).RandomElementWithFallback()?.label;
 
     /// <summary>For testing: two letters of every manner at each degree of trust, on projects that could be begun now.</summary>
@@ -142,7 +145,7 @@ public static class JointLetters
             {
                 var partner = new JointPartner { town = town, faction = town.Faction, townName = town.Label, researcher = JointResearchers.Of(town).Name, manner = manner, sent = sent, asked = 60f };
                 for (int i = 0; i < 2; i++)
-                    text.AppendLine("--- " + manner.LabelCap + ", " + JointResearch.TrustText(partner.Trust)).AppendLine(Write(partner, projects.RandomElement(), colonist, 100f, i == 1, 1f + 4f * i, null, home,
+                    text.AppendLine("--- " + manner.LabelCap + ", " + JointResearch.TrustText(partner.Trust)).AppendLine(Write(partner, projects.RandomElement(), colonist, 100f, i == 1, i == 1, 1f + 4f * i, null, home,
                         Rand.Int)).AppendLine();
             }
         return text.ToString();

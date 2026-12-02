@@ -20,6 +20,23 @@ public class JointWorkRuleTests
     }
 
     [Fact]
+    public void APartnerAddsMoreToWhatTheyAreGoodAt()
+    {
+        Assert.Equal(0, JointWorkRule.Extra(false, false, Figures), 6);
+        Assert.Equal(0.55, JointWorkRule.Share(0, Figures, JointWorkRule.Extra(true, false, Figures)), 6);
+        // The most a partner ever adds: a friend, in their own field, while they are taken up with it.
+        Assert.Equal(0.75, JointWorkRule.Share(1, Figures, JointWorkRule.Extra(true, true, Figures)), 6);
+    }
+
+    [Fact]
+    public void AProjectTheyAreGoodAtIsDoneNoLaterAndIsStillMostlyOurs()
+    {
+        JointWorkPlan With(double extra) => JointWorkRule.Plan(2000, 0, 0, 0, Normal, 8, _ => 40, Figures, extra)!.Value;
+        Assert.True(With(0.2).HoursTogether <= With(0).HoursTogether);
+        Assert.True(With(0.2).PartnerPoints <= Figures.most * 2000 + 1e-6);
+    }
+
+    [Fact]
     public void TrustCountsProjectsOfWorkAndStopsAtThree()
     {
         Assert.Equal(0, JointWorkRule.Trust(0, Figures));

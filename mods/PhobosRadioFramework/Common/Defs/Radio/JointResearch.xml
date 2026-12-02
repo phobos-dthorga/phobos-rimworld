@@ -6,7 +6,8 @@
 
     How a letter is made: r_letter is put together from the parts below and from the writer's own manner (opening, remark, closing). What really happened is given
     as [researcher], [colonist], [home], [town], [faction], [project], [thing], [satellite], [time], [weather] and [hours], and as questions a line may ask in
-    brackets before its arrow: trust (0 a stranger, 1 known, 2 a friend), hasThing, cold, hot, high (a satellite that never sets), slow, done and asks. A line
+    brackets before its arrow: trust (0 a stranger, 1 known, 2 a friend), hasThing, cold, hot, high (a satellite that never sets), slow, done, asks, inField (the
+    project is in a field the town is good at; only then may a line use [field]) and hasPaper (the last paper on a finished project comes with it). A line
     is not used again until every other that fits has been. Add lines freely; a new manner is a JointMannerDef with a rule pack of its own.
   -->
   <HistoryEventDef>
@@ -27,6 +28,11 @@
     <replyKilobytes>1000</replyKilobytes>
     <answerHours>8~36</answerHours>
     <everyDays>0</everyDays>
+    <!-- For the papers written through a project's run (JointPapers.xml): cloth or wood, for each one printed. -->
+    <printCosts>
+      <Cloth>5</Cloth>
+      <WoodLog>3</WoodLog>
+    </printCosts>
   </Phobos.Radio.SatelliteMailDef>
 
   <JobDef>
@@ -64,8 +70,10 @@
     <rulePack>
       <rulesStrings>
         <li>r_letter(asks==true,done==false)->[opening] [journey]\n\n[finding] [remark]\n\n[ask]\n\n[closing]</li>
-        <li>r_letter(asks==true,done==true)->[opening] [journey]\n\n[finding]\n\n[ending] [remark]\n\n[ask]\n\n[closing]</li>
-        <li>r_letter(asks==false)->[opening]\n\n[ending] [remark]\n\n[closing]</li>
+        <li>r_letter(asks==true,done==true,hasPaper==false)->[opening] [journey]\n\n[finding]\n\n[ending] [remark]\n\n[ask]\n\n[closing]</li>
+        <li>r_letter(asks==true,done==true,hasPaper==true)->[opening] [journey]\n\n[finding]\n\n[ending] [paper]\n\n[ask]\n\n[closing]</li>
+        <li>r_letter(asks==false,hasPaper==false)->[opening]\n\n[ending] [remark]\n\n[closing]</li>
+        <li>r_letter(asks==false,hasPaper==true)->[opening]\n\n[ending] [remark]\n\n[paper]\n\n[closing]</li>
 
         <li>you(hasColonist==true)->[colonist]</li>
         <li>you(hasColonist==false)->colleague</li>
@@ -107,6 +115,19 @@
         <li>finding->The bad results in [project] all came from one batch. We boiled everything, began again, and they went away.</li>
         <li>finding->You wrote a question mark beside one number in [project]. I have spent most of my time on that number. You may take the question mark off.</li>
         <li>finding->I have drawn [project] as one long line instead of a table. Look at where it bends. That is where to work next.</li>
+        <li>finding(inField==true)->You came to the right town with [project]. We know [field] here better than we know each other.</li>
+        <li>finding(inField==true)->There are four of us in [town] who care about [field], and all four have had their hands on your figures. They are better for it.</li>
+        <li>finding(inField==true)->I learned [field] from my aunt, who would have told you that [project] goes wrong at the beginning or not at all. I looked at the beginning. She was right.</li>
+        <li>finding(inField==true)->On [project]: we keep old notebooks on [field] here, and somebody wrote down your hardest number forty years ago. It differs from yours in the last place.</li>
+        <li>finding(inField==true)->[project] is close to what we do here every day, so this went quickly. I did the next part as well, since I was standing there.</li>
+
+        <!-- The last paper, which comes with the last letter. -->
+        <li>paper(hasPaper==true)->Our last paper on [project] comes with this, with both our names on it. Print it and put it where somebody will find it.</li>
+        <li>paper(hasPaper==true)->I have written up the results and signed my half. Your half is empty, and I find I do not like to look at it, so please be quick.</li>
+        <li>paper(hasPaper==true)->With this is the paper on our results. I argued with you in it twice, and let you win once.</li>
+        <li>paper(hasPaper==true)->The paper is with this letter. My copy is already on the shelf here, between the almanac and a book on bees.</li>
+        <li>paper(hasPaper==true)->I send the last paper too. If there is a mistake in it, it is on page three, and it is mine.</li>
+        <li>paper(hasPaper==true)->You will find our paper with this. Somebody at [town] has read it already and asked a question, so it is a real one.</li>
 
         <!-- A project that is done. -->
         <li>ending->So [project] is finished. I keep turning the page to see what we do next.</li>

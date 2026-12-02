@@ -494,32 +494,8 @@ public class ITab_RadioLog : StationTab
         }
     }
 
-    /// <summary>The stock by the sender's tech level (Phobos.Radio.Physics.QslArtRule.Stock); a gilt edge for a faction with royal titles.</summary>
-    private static void Stock(QslCard card, out Color paper, out Color ink, out Color edge, out int edgeWidth)
-    {
-        Color colour = card.Faction?.Color ?? Color.gray;
-        edgeWidth = 2;
-        switch (Phobos.Radio.Physics.QslArtRule.Stock((int)(card.Faction?.def.techLevel ?? TechLevel.Industrial)))
-        {
-            case Phobos.Radio.Physics.QslStock.Hide:
-                paper = new Color(0.36f, 0.25f, 0.16f); ink = new Color(0.95f, 0.90f, 0.80f); edge = new Color(0.22f, 0.14f, 0.08f); edgeWidth = 3;
-                break;
-            case Phobos.Radio.Physics.QslStock.Parchment:
-                paper = new Color(0.86f, 0.79f, 0.62f); ink = new Color(0.20f, 0.15f, 0.10f); edge = new Color(0.55f, 0.42f, 0.25f);
-                break;
-            case Phobos.Radio.Physics.QslStock.Glossy:
-                paper = new Color(0.08f, 0.12f, 0.16f); ink = new Color(0.85f, 0.95f, 1f); edge = new Color(0.20f, 0.80f, 0.90f);
-                break;
-            default:
-                paper = new Color(0.93f, 0.93f, 0.90f); ink = new Color(0.12f, 0.12f, 0.14f); edge = colour;
-                break;
-        }
-        if (card.Faction?.def.HasRoyalTitles == true)
-        {
-            edge = new Color(0.86f, 0.68f, 0.20f);
-            edgeWidth = 3;
-        }
-    }
+    private static void Stock(QslCard card, out Color paper, out Color ink, out Color edge, out int edgeWidth) =>
+        (paper, ink, edge, edgeWidth) = PaperStock.Of(card.Faction?.def.techLevel ?? TechLevel.Industrial, card.Faction?.Color ?? Color.gray, card.Faction?.def.HasRoyalTitles == true);
 
     private static void DrawFront(Rect rect, QslCard card)
     {

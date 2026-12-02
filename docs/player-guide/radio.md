@@ -1147,6 +1147,7 @@ they arrive.
 | What | How much |
 | --- | --- |
 | What their notes add | **40%** of the bench work you sent, rising to **55%** as they come to know you |
+| In a field the town is good at (from 0.161.0) | **15% more**, and **5% more** again while they are taken up with it. So 75% at the very most |
 | The most they do of one project | 40%. The rest is yours |
 | What they ask back | Bench work on a problem of their own, worth **15%** of what their notes gave. **The next round waits for it** |
 | How big a round is | 50 kB for each point of work, each way: 1 MB at least, 64 MB at most |
@@ -1162,6 +1163,39 @@ they arrive.
 - **Choose when to send**: untick **Send rounds without asking**, and press **Send a round now** when it suits you.
 - **The letters stay in the window**, up to 40 from each researcher.
 - Turn it off in mod settings (Calling page, **Research together with friendly towns**). What was under way is kept.
+- Not yet tested in game.
+
+#### What a town is good at (from 0.161.0)
+
+**Every town is good at two or three fields of research, and helps more with those.** Select a town on the world map to see them, or look under its name in the Joint research window.
+
+- **The fields**: growing, food and drink, medicine, arms, clothing and armour, power and heat, making and materials, building, engines and machines, signals and computing.
+- **A project's field is worked out from what it unlocks**, for any mod's research. A project that fits nowhere is **general**: no town is good at it, and it can still be shared.
+- **Towns differ by land and by how advanced they are.** A cold town is more often good at clothing and heat, a fertile one at growing.
+- **One field is what they are taken up with now.** It changes each quadrum.
+- In the list of projects, what the town is good at comes first, with a coloured edge. Point at a project to read what it would add.
+
+#### Papers, and the folders to keep them in (from 0.161.0)
+
+**You and the town's researcher write three papers about each project you share**: the first findings (about a third of the way), the method (about two thirds), and the results, with their
+last letter.
+
+1. A message says a paper is written. **Somebody on radio watch prints it** at a station, with **5 cloth or 3 wood** in one stack.
+2. The colonist whose name is on it gets **+3 mood for five days**.
+3. It stands on a **bookshelf** and is read like a book. Select it and press **Open** to see its summary, its figure and both signatures.
+4. **The first time it is read through** (about an hour), it gives **2% of a project's cost** to the research you have in hand, if that is in the **same field** and is not the paper's own project.
+   If not, the start waits for a later reading. Each paper does this once.
+
+**To put papers in a folder:** select a paper, or a bookshelf with one on it, and press **Papers**. Tick two or more, then **New folder**.
+
+- **Papers on one shelf, or lying within three cells of each other, go in at once.** The others are brought by somebody who hauls.
+- **A folder holds 24 papers and takes one place on a shelf.** It costs nothing. It names itself after what is in it, and you can rename it.
+- **Nothing is lost by it.** Take one paper out, take all out, or move everything into another folder. An empty folder is gone.
+- **Whoever reads a folder reads the papers in it**, one that can help with the research in hand first.
+- **If a folder burns, its papers burn with it.**
+- A green edge in the window means the paper can still give its start.
+- Only these papers go in: not books, and not another mod's papers.
+- Each paper is written **once a game**: letting a project go and sharing it again gives no second set.
 - Not yet tested in game.
 
 ### Data between your own homes (from 0.153.0)

@@ -13,6 +13,7 @@
     <description>A book that came as data from another of your homes, printed and bound at the radio desk. It reads like the book it was made from, a little less well, and is worth no more than its paper.</description>
     <thingClass>Phobos.Radio.BookCopy</thingClass>
     <tradeability>Sellable</tradeability>
+    <possessionCount>0</possessionCount>
     <graphicData>
       <texPath>Things/Item/Book/Novel/Novel</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -53,6 +54,7 @@
     <description>A skilled colonist's lesson, recorded at a radio station and kept with the notes that go with it. Others read and listen to it in their own time and learn from it, up to a level below what the teacher knew. Each person can learn only so much from one lesson. It can be copied to your other homes as data.</description>
     <thingClass>Phobos.Radio.RecordedLesson</thingClass>
     <tradeability>Sellable</tradeability>
+    <possessionCount>0</possessionCount>
     <graphicData>
       <texPath>Things/Item/Book/Textbook/Textbook</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -160,16 +162,16 @@
   <JobDef>
     <defName>PhobosRadio_PrintHomeData</defName>
     <driverClass>Phobos.Radio.Work.JobDriver_PhobosPrintHomeData</driverClass>
-    <reportString>printing what came from another home.</reportString>
+    <reportString>printing what came as data.</reportString>
   </JobDef>
 
   <WorkGiverDef>
     <defName>PhobosRadio_PrintHomeData</defName>
-    <label>print data from other homes</label>
+    <label>print what came as data</label>
     <giverClass>Phobos.Radio.Work.WorkGiver_PhobosPrintHomeData</giverClass>
     <workType>PhobosRadio_RadioWatch</workType>
-    <verb>print what came from another home at</verb>
-    <gerund>printing what came from another home at</gerund>
+    <verb>print what came as data at</verb>
+    <gerund>printing what came as data at</gerund>
     <priorityInType>47</priorityInType>
     <requiredCapacities>
       <li>Manipulation</li>

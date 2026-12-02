@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using HarmonyLib;
 using Phobos.Radio.Services;
 using RimWorld;
 using Verse;
@@ -17,10 +16,6 @@ namespace Phobos.Radio;
 /// </summary>
 public class BookCopy : Book
 {
-    static readonly AccessTools.FieldRef<Book, string> TitleRef = AccessTools.FieldRefAccess<Book, string>("title");
-    static readonly AccessTools.FieldRef<Book, string> FlavorRef = AccessTools.FieldRefAccess<Book, string>("descriptionFlavor");
-    static readonly AccessTools.FieldRef<Book, bool> StaleRef = AccessTools.FieldRefAccess<Book, bool>("descCanBeInvalidated");
-
     ThingDef? original;
 
     /// <summary>What its original was: a novel, a textbook, a schematic, another mod's kind.</summary>
@@ -51,9 +46,7 @@ public class BookCopy : Book
             if (book.BookComp.Doers.FirstOrDefault(theirs => theirs.GetType() == doer.GetType()) is { } from) CopyFields(from, doer, Share(doer, was, now));
         }
         copy.SetJoyFactor(book.JoyFactor * BookUtility.GetNovelJoyFactorForQuality(now) / BookUtility.GetNovelJoyFactorForQuality(was));
-        TitleRef(copy) = "PhobosRadioHomes_CopyTitle".Translate(book.Title.Named("TITLE")).Resolve();
-        FlavorRef(copy) = book.FlavorUI;
-        StaleRef(copy) = true;
+        BookWords.Set(copy, "PhobosRadioHomes_CopyTitle".Translate(book.Title.Named("TITLE")).Resolve(), book.FlavorUI);
         return copy;
     }
 

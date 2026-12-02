@@ -96,6 +96,14 @@ public static class RadioDebugActions
     [DebugAction(Category, "Joint research: log sample letters", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void LogJointLetters() => Log.Message("[PhobosRadio]\n" + JointLetters.Samples(Find.CurrentMap));
 
+    /// <summary>Radio 0.161.0: writes every project's field to the log, so the sorting can be read with any mod list.</summary>
+    [DebugAction(Category, "Joint research: log every project's field", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void LogJointFields() => Log.Message("[PhobosRadio]\n" + JointFields.Everything());
+
+    /// <summary>Radio 0.161.0: nine papers, on three projects, beside the cell clicked, and their words in the log.</summary>
+    [DebugAction(Category, "Joint research: make sample papers", actionType = DebugActionType.ToolMap, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void MakeJointPapers() => Log.Message("[PhobosRadio]\n" + JointPapers.Samples(Find.CurrentMap, Verse.UI.MouseCell()));
+
     /// <summary>Radio 0.36.0: a neighbour asks now, for testing, if any can (the letter, as by chance).</summary>
     [DebugAction(Category, "Neighbour asks for help now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void NeighbourAsksNow() => RadioNeighbours.TryAsk(forced: true);

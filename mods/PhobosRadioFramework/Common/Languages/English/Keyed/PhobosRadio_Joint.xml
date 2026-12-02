@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <!-- Research done together with a town (Radio 0.160.0; docs/development/radio-data-links.md, "Joint research with friendly towns"). Agent-authored, for the
-       owner's review. The letters' own words are in Defs/Radio/JointResearch.xml. -->
+       owner's review. The letters' own words are in Defs/Radio/JointResearch.xml, and the papers' in JointPapers.xml. -->
   <PhobosRadio_SettingJointResearch>Research together with friendly towns</PhobosRadio_SettingJointResearch>
   <PhobosRadio_SettingJointResearchDesc>From a station's mail window you can share a research project with the researcher of a friendly town. The work your own people do at the bench goes up by satellite as working papers; the town works on it and sends back notes worth a part of it. They ask for a little bench work in return. Nothing is bought or sold. With this off, nothing more is sent, counted or asked; what was under way is kept.</PhobosRadio_SettingJointResearchDesc>
 
@@ -37,7 +37,15 @@
   <PhobosRadioJoint_TrustNew>beginning to know you</PhobosRadioJoint_TrustNew>
   <PhobosRadioJoint_TrustKnown>knows your work</PhobosRadioJoint_TrustKnown>
   <PhobosRadioJoint_TrustFriend>a friend</PhobosRadioJoint_TrustFriend>
-  <PhobosRadioJoint_TrustTip>Their notes are worth {SHARE} of the bench work you send, and up to {MOST} once they know you well. That grows with the work you send them, over all your projects.\n\nProjects finished together: {FINISHED}\nRounds sent: {ROUNDS}</PhobosRadioJoint_TrustTip>
+  <PhobosRadioJoint_TrustTip>Their notes are worth {SHARE} of the bench work you send, and up to {MOST} once they know you well. That grows with the work you send them, over all your projects.\n\nA project in a field they are good at adds {FIELD}, and {INTEREST} more while they are taken up with that field.\n\nProjects finished together: {FINISHED}\nRounds sent: {ROUNDS}</PhobosRadioJoint_TrustTip>
+
+  <!-- What a town is good at (Radio 0.161.0). -->
+  <PhobosRadioJoint_GoodAt>Good at research in {FIELDS}. Now taken up with {INTEREST}.</PhobosRadioJoint_GoodAt>
+  <PhobosRadioJoint_GoodAtLead>Good at:</PhobosRadioJoint_GoodAtLead>
+  <PhobosRadioJoint_InterestTip>They are taken up with this now, and add a little more to it. That changes with the quadrum.</PhobosRadioJoint_InterestTip>
+  <PhobosRadioJoint_FieldNone>In no field of its own.</PhobosRadioJoint_FieldNone>
+  <PhobosRadioJoint_FieldGood>Field: {FIELD}. {RESEARCHER}'s town is good at it, so their notes are worth {EXTRA} more of the bench work you send.</PhobosRadioJoint_FieldGood>
+  <PhobosRadioJoint_FieldOther>Field: {FIELD}. {RESEARCHER} can help with it, but it is not what their town is good at.</PhobosRadioJoint_FieldOther>
 
   <!-- What it waits for. -->
   <PhobosRadioJoint_WaitRound>{RESEARCHER} has your papers.</PhobosRadioJoint_WaitRound>
@@ -72,4 +80,56 @@
   <PhobosRadioJoint_LetterHeld>Worked notes on {PROJECT} have come from {RESEARCHER} of {TOWN}. You have no project with them now, so the {POINTS} points in them are kept for the next one you share. With them is a letter.</PhobosRadioJoint_LetterHeld>
   <PhobosRadioJoint_LetterLast>{PROJECT} is done, and {RESEARCHER} of {TOWN} has written about it.</PhobosRadioJoint_LetterLast>
   <PhobosRadioJoint_LetterLog>A letter came from {RESEARCHER} of {TOWN} about {PROJECT}.</PhobosRadioJoint_LetterLog>
+
+  <!-- The papers two researchers write together (Radio 0.161.0). Their own words are in Defs/Radio/JointPapers.xml. -->
+  <PhobosRadioPapers_Written>{PAWN} and {RESEARCHER} of {TOWN} have written a paper together: {TITLE}.</PhobosRadioPapers_Written>
+  <PhobosRadioPapers_Open>Open</PhobosRadioPapers_Open>
+  <PhobosRadioPapers_OpenDesc>Look at this paper: what it says, its figure, and who signed it.</PhobosRadioPapers_OpenDesc>
+  <PhobosRadioPapers_StageFindings>first findings</PhobosRadioPapers_StageFindings>
+  <PhobosRadioPapers_StageMethod>method</PhobosRadioPapers_StageMethod>
+  <PhobosRadioPapers_StageResults>results</PhobosRadioPapers_StageResults>
+  <PhobosRadioPapers_General>general</PhobosRadioPapers_General>
+  <PhobosRadioPapers_Head>{STAGE} · {FIELD} · {DATE}</PhobosRadioPapers_Head>
+  <PhobosRadioPapers_Authors>{HOMEAUTHOR}, {HOME}\n{TOWNAUTHOR}, {TOWN}, {FACTION}</PhobosRadioPapers_Authors>
+  <PhobosRadioPapers_Figure>Figure 1. {MEASURE} against {AGAINST}.</PhobosRadioPapers_Figure>
+  <PhobosRadioPapers_Start>Read through, it gives a start of {PART} to the next research in {FIELD} you take up, other than {PROJECT}. Once.</PhobosRadioPapers_Start>
+  <PhobosRadioPapers_StartGeneral>Read through, it gives a start of {PART} to the next research you take up that has no field of its own, other than {PROJECT}. Once.</PhobosRadioPapers_StartGeneral>
+  <PhobosRadioPapers_StartSpent>Read through, and its start has been used.</PhobosRadioPapers_StartSpent>
+  <PhobosRadioPapers_StartGiven>{PAWN} has read "{TITLE}", and it helps with {PROJECT}: {POINTS} points.</PhobosRadioPapers_StartGiven>
+
+  <!-- The folders they are kept in. -->
+  <PhobosRadioPapers_Folder>papers</PhobosRadioPapers_Folder>
+  <PhobosRadioPapers_FolderOn>papers on {ABOUT}</PhobosRadioPapers_FolderOn>
+  <PhobosRadioPapers_FolderTitle>Folder: {NAME} ({COUNT})</PhobosRadioPapers_FolderTitle>
+  <PhobosRadioPapers_FolderBenefit>Papers inside: {COUNT}, with room for {ROOM}. Still able to give a start: {UNREAD}.</PhobosRadioPapers_FolderBenefit>
+  <PhobosRadioPapers_NotNow>That cannot be done now: the papers, or the folder, are not on a shelf or lying where they can be taken from.</PhobosRadioPapers_NotNow>
+  <PhobosRadioPapers_Put>Papers put in the folder of {FOLDER}: {COUNT}.</PhobosRadioPapers_Put>
+  <PhobosRadioPapers_ToBring>Still to be brought to it by somebody who hauls: {COUNT}.</PhobosRadioPapers_ToBring>
+  <PhobosRadioPapers_NoRoom>It holds {ROOM}, so this many are left out: {COUNT}.</PhobosRadioPapers_NoRoom>
+
+  <!-- The window of papers and folders. -->
+  <PhobosRadioPapers_Gizmo>Papers</PhobosRadioPapers_Gizmo>
+  <PhobosRadioPapers_GizmoDesc>See the research papers here, put several together in a folder, and take them out again.</PhobosRadioPapers_GizmoDesc>
+  <PhobosRadioPapers_Title>Research papers</PhobosRadioPapers_Title>
+  <PhobosRadioPapers_Intro>Tick papers and put them in a folder. Those on one shelf, or lying together, go in at once; the others are brought by somebody who hauls. Nothing is lost: any paper can be taken out again. A green edge means a paper can still give a start.</PhobosRadioPapers_Intro>
+  <PhobosRadioPapers_SectionPapers>Papers in no folder</PhobosRadioPapers_SectionPapers>
+  <PhobosRadioPapers_LyingAbout>Lying about</PhobosRadioPapers_LyingAbout>
+  <PhobosRadioPapers_AllFiled>Every paper here is in a folder.</PhobosRadioPapers_AllFiled>
+  <PhobosRadioPapers_None>There are no papers here yet. Three are written as you research a project together with a town, and each is printed at your station.</PhobosRadioPapers_None>
+  <PhobosRadioPapers_Line>{STAGE} · {FIELD} · with {TOWNAUTHOR}</PhobosRadioPapers_Line>
+  <PhobosRadioPapers_ClickToOpen>Click to open it.</PhobosRadioPapers_ClickToOpen>
+  <PhobosRadioPapers_GoesTo>to be brought to the folder of {FOLDER}</PhobosRadioPapers_GoesTo>
+  <PhobosRadioPapers_NoNeed>Leave it where it is</PhobosRadioPapers_NoNeed>
+  <PhobosRadioPapers_NewFolder>New folder ({COUNT})</PhobosRadioPapers_NewFolder>
+  <PhobosRadioPapers_IntoChosen>Into the folder chosen ({COUNT})</PhobosRadioPapers_IntoChosen>
+  <PhobosRadioPapers_TickTwo>Tick two papers or more.</PhobosRadioPapers_TickTwo>
+  <PhobosRadioPapers_TickAndChoose>Tick a paper, and choose a folder on the right.</PhobosRadioPapers_TickAndChoose>
+  <PhobosRadioPapers_SectionFolders>Folders</PhobosRadioPapers_SectionFolders>
+  <PhobosRadioPapers_NoFolders>No folders yet. Tick two papers or more on the left and press New folder.</PhobosRadioPapers_NoFolders>
+  <PhobosRadioPapers_InHand>Somebody has this folder in their hands. Nothing can go in or out until they put it down.</PhobosRadioPapers_InHand>
+  <PhobosRadioPapers_TakeOut>Take out</PhobosRadioPapers_TakeOut>
+  <PhobosRadioPapers_Rename>Rename</PhobosRadioPapers_Rename>
+  <PhobosRadioPapers_Pour>Move all to</PhobosRadioPapers_Pour>
+  <PhobosRadioPapers_PourTip>Put everything in this folder into another one. This folder is gone once it is empty.</PhobosRadioPapers_PourTip>
+  <PhobosRadioPapers_TakeAll>Take all out</PhobosRadioPapers_TakeAll>
 </LanguageData>

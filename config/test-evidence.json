@@ -251,6 +251,20 @@
     "1068": [{"key": "radio.joint-read", "expect": {"points": "> 0"}}],
     "1069": [{"key": "radio.joint-ask-done", "expect": {"points": "> 0"}}],
     "1071": [{"key": "radio.joint-finished", "expect": {"theirShare": "> 0"}}],
+    "1074": [{"key": "radio.joint-field", "expect": {"extra": "> 0"}}],
+    "1075": {"parts": {
+      "the first findings": [{"key": "radio.joint-paper-written", "variant": "Findings"}],
+      "the method": [{"key": "radio.joint-paper-written", "variant": "Method"}],
+      "the results": [{"key": "radio.joint-paper-written", "variant": "Results"}],
+      "one printed, its author pleased": ["radio.joint-paper-printed"]
+    }},
+    "1076": [{"key": "radio.joint-paper-start", "expect": {"points": "> 0"}}],
+    "1077": {"parts": {
+      "put together": [{"key": "radio.joint-folder", "expect": {"papers": "> 1"}}],
+      "taken out": [{"key": "radio.joint-paper-out", "expect": {"papers": "> 0"}}]
+    }},
+    "1078": ["radio.joint-paper-brought"],
+    "1079": ["radio.joint-folder-read"],
     "1064": {"parts": {"a door standing by": [{"key": "radio.machine-standby", "variant": "Mostly"}],
       "a bench with nobody at it": [{"key": "radio.machine-standby", "variant": "Unattended"}],
       "a turret with no target": [{"key": "radio.machine-standby", "variant": "NoTarget"}],

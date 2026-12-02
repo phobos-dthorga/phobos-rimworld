@@ -1,4 +1,3 @@
-using HarmonyLib;
 using Phobos.Radio.Services;
 using RimWorld;
 using Verse;
@@ -11,10 +10,6 @@ namespace Phobos.Radio;
 /// </summary>
 public class RecordedLesson : Book
 {
-    static readonly AccessTools.FieldRef<Book, string> TitleRef = AccessTools.FieldRefAccess<Book, string>("title");
-    static readonly AccessTools.FieldRef<Book, string> FlavorRef = AccessTools.FieldRefAccess<Book, string>("descriptionFlavor");
-    static readonly AccessTools.FieldRef<Book, bool> StaleRef = AccessTools.FieldRefAccess<Book, bool>("descCanBeInvalidated");
-
     SkillDef? skill;
     string teacher = "?", teacherId = "";
     int level;
@@ -40,9 +35,8 @@ public class RecordedLesson : Book
         lesson.teacher = teacher;
         lesson.teacherId = teacherId;
         lesson.level = level;
-        TitleRef(lesson) = "PhobosRadioHomes_LessonTitle".Translate(skill.LabelCap.Named("SKILL"), teacher.Named("TEACHER")).Resolve();
-        FlavorRef(lesson) = "PhobosRadioHomes_LessonWords".Translate(skill.label.Named("SKILL"), teacher.Named("TEACHER"), level.Named("LEVEL")).Resolve();
-        StaleRef(lesson) = true;
+        BookWords.Set(lesson, "PhobosRadioHomes_LessonTitle".Translate(skill.LabelCap.Named("SKILL"), teacher.Named("TEACHER")).Resolve(),
+            "PhobosRadioHomes_LessonWords".Translate(skill.label.Named("SKILL"), teacher.Named("TEACHER"), level.Named("LEVEL")).Resolve());
         return lesson;
     }
 

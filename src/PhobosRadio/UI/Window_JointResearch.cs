@@ -12,8 +12,8 @@ using Verse;
 namespace Phobos.Radio.UI;
 
 /// <summary>
-/// Research done together with a town (Radio 0.160.0; docs/development/radio-data-links.md, DL58): the towns in reach and who does their research, the project
-/// under way with one of them and what it waits for, or the projects to choose from and what each would gain, and every letter that has come. Presentation only:
+/// Research done together with a town (Radio 0.160.0; docs/development/radio-data-links.md, DL58): the towns in reach, who does their research and what each is good at
+/// (0.161.0), the project under way with one of them and what it waits for, or the projects to choose from and what each would gain, and every letter that has come. Presentation only:
 /// <see cref="JointResearch"/> decides and does.
 /// <para>Cost: nothing while shut. Open, what it shows is read again every 60 ticks; the towns, the projects and what the chosen one would gain every game hour, or
 /// when something is chosen.</para>
@@ -117,6 +117,9 @@ public class Window_JointResearch : Window
         int now = Find.TickManager.TicksGame;
         if (now - readTick >= ReadTicks || now < readTick) Read();
         using (new TextBlock(GameFont.Medium)) Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 34f), "PhobosRadioJoint_Title".Translate());
+        var papers = new Rect(inRect.xMax - 190f, inRect.y, 150f, 30f);
+        TooltipHandler.TipRegion(papers, "PhobosRadioPapers_GizmoDesc".Translate());
+        if (Widgets.ButtonText(papers, "PhobosRadioPapers_Gizmo".Translate())) Window_PapersAndFolders.Open(home);
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(new Rect(inRect.x, inRect.y + 34f, inRect.width, 36f), "PhobosRadioJoint_Intro".Translate());
         var body = new Rect(inRect.x, inRect.y + 74f, inRect.width, inRect.height - 74f - CloseButSize.y - 8f);
         Towns(new Rect(body.x, body.y, TownsWidth, body.height));
@@ -176,19 +179,55 @@ public class Window_JointResearch : Window
     /// <summary>Who they are, and how well they know the colony.</summary>
     float Person(Rect rect)
     {
-        var card = new Rect(rect.x, rect.y, rect.width, 62f);
+        var card = new Rect(rect.x, rect.y, rect.width, 84f);
         Widgets.DrawBoxSolid(card, new Color(1f, 1f, 1f, 0.04f));
         PhobosRows.Edge(card, Theirs);
         using (new TextBlock(GameFont.Medium, TextAnchor.UpperLeft)) Widgets.Label(new Rect(card.x + 14f, card.y + 4f, card.width - 250f, 30f), person!.Name.Truncate(card.width - 252f));
         string who = "PhobosRadioJoint_Who".Translate((person.Manner?.label ?? "").Named("MANNER"), town!.Label.Named("TOWN"), (town.Faction?.Name ?? "").Named("FACTION"), QslCalls.Of(town).Named("CALL")).Resolve();
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(new Rect(card.x + 14f, card.y + 36f, card.width - 250f, 20f), who.Truncate(card.width - 252f));
+        Fields(new Rect(card.x + 14f, card.y + 58f, card.width - 24f, 22f), town);
         float trust = partner?.Trust ?? 0f;
         var known = new Rect(card.xMax - 226f, card.y + 8f, 216f, 46f);
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperRight)) Widgets.Label(new Rect(known.x, known.y, known.width, 20f), JointResearch.TrustText(trust));
         PhobosRows.ThinBar(new Rect(known.x + 60f, known.y + 26f, known.width - 60f, 6f), trust, Theirs);
         TooltipHandler.TipRegion(known, "PhobosRadioJoint_TrustTip".Translate(JointWorkRule.Share(trust, JointResearch.Figures).ToString("P0").Named("SHARE"),
-            JointWorkRule.Share(1, JointResearch.Figures).ToString("P0").Named("MOST"), (partner?.finished ?? 0).Named("FINISHED"), (partner?.rounds ?? 0).Named("ROUNDS")));
+            JointWorkRule.Share(1, JointResearch.Figures).ToString("P0").Named("MOST"), JointWorkRule.Extra(true, false, JointResearch.Figures).ToString("P0").Named("FIELD"),
+            (JointWorkRule.Extra(true, true, JointResearch.Figures) - JointWorkRule.Extra(true, false, JointResearch.Figures)).ToString("P0").Named("INTEREST"), (partner?.finished ?? 0).Named("FINISHED"), (partner?.rounds ?? 0).Named("ROUNDS")));
         return card.yMax + 8f;
+    }
+
+    /// <summary>What the town is good at, the field it is taken up with now in the warm colour.</summary>
+    static void Fields(Rect rect, Settlement of)
+    {
+        JointFieldDef? interest = JointFields.InterestOf(of);
+        float x = rect.x;
+        using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, Soft))
+        {
+            string lead = "PhobosRadioJoint_GoodAtLead".Translate().Resolve();
+            Widgets.Label(new Rect(x, rect.y, rect.width, rect.height), lead);
+            x += Text.CalcSize(lead).x + 8f;
+        }
+        foreach (JointFieldDef field in JointFields.Of(of))
+        {
+            using var block = new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, field == interest ? Theirs : Color.white);
+            string name = field.LabelCap;
+            float wide = Text.CalcSize(name).x + 24f;
+            if (x + wide > rect.xMax) break;
+            var spot = new Rect(x, rect.y, wide, rect.height);
+            Icon(new Rect(x, rect.y + 2f, 18f, 18f), field, 1f);
+            Widgets.Label(new Rect(x + 22f, rect.y, wide - 20f, rect.height), name);
+            TooltipHandler.TipRegion(spot, field.description + (field == interest ? "\n\n" + "PhobosRadioJoint_InterestTip".Translate().Resolve() : ""));
+            x += wide + 12f;
+        }
+    }
+
+    static void Icon(Rect rect, JointFieldDef? field, float strength)
+    {
+        if (field?.Icon is not { } icon) return;
+        Color was = GUI.color;
+        GUI.color = new Color(1f, 1f, 1f, strength);
+        GUI.DrawTexture(rect, icon, ScaleMode.ScaleToFit);
+        GUI.color = was;
     }
 
     void Projects(Rect rect)
@@ -215,11 +254,13 @@ public class Window_JointResearch : Window
             var row = new Rect(0f, i * ProjectHeight, view.width, ProjectHeight - 2f);
             if (choice.Project == project) Widgets.DrawHighlightSelected(row);
             Widgets.DrawHighlightIfMouseover(row);
+            if (choice.GoodAt && choice.Refusal == null) PhobosRows.Edge(row, Theirs);
+            Icon(new Rect(8f, row.y + 4f, 20f, 20f), choice.Field, choice.GoodAt ? 1f : 0.35f);
             using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft, choice.Refusal == null ? Color.white : PhobosWidgets.Off))
-                Widgets.Label(new Rect(8f, row.y, row.width * 0.5f, row.height), choice.Project.LabelCap.ToString().Truncate(row.width * 0.5f - 4f));
+                Widgets.Label(new Rect(34f, row.y, row.width * 0.5f - 26f, row.height), choice.Project.LabelCap.ToString().Truncate(row.width * 0.5f - 30f));
             using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleRight, Soft))
                 Widgets.Label(new Rect(row.width * 0.5f + 8f, row.y, row.width * 0.5f - 16f, row.height), (choice.Refusal ?? CostText(choice.Project)).Truncate(row.width * 0.5f - 18f));
-            if (Mouse.IsOver(row)) TooltipHandler.TipRegion(row, choice.Refusal ?? choice.Project.description);
+            if (Mouse.IsOver(row)) TooltipHandler.TipRegion(row, (choice.Refusal ?? choice.Project.description) + "\n\n" + FieldText(choice));
             if (!Widgets.ButtonInvisible(row) || choice.Refusal != null) continue;
             project = choice.Project;
             plan = JointResearch.Plan(project, home, town!);
@@ -237,6 +278,10 @@ public class Window_JointResearch : Window
         }
         Widgets.EndGroup();
     }
+
+    string FieldText(JointChoice choice) => choice.Field == null ? "PhobosRadioJoint_FieldNone".Translate().Resolve()
+        : (choice.GoodAt ? "PhobosRadioJoint_FieldGood" : "PhobosRadioJoint_FieldOther").Translate(choice.Field.label.Named("FIELD"), person!.Name.Named("RESEARCHER"),
+            JointFields.ExtraFor(town, choice.Project).ToString("P0").Named("EXTRA")).Resolve();
 
     static string CostText(ResearchProjectDef project) =>
         "PhobosRadioJoint_Cost".Translate(Find.ResearchManager.GetProgress(project).ToString("N0").Named("DONE"), project.Cost.ToString("N0").Named("COST")).Resolve();

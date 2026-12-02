@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The papers of joint research and the folders they are kept in (Radio 0.161.0; docs/development/radio-data-links.md, "Joint research with friendly towns", slice
+    J2; the papers, the folder and the small start a paper gives are the owner's). Every figure and every word here is agent-authored, for the owner's review. The
+    pictures are the game's own books, used in place, the folder's tinted as manila card.
+
+    How a paper is made: r_title and r_summary are put together from the lines below. What it is about is given as [project], [field], [thing], [home], [town],
+    [colonist], [researcher], [measure] and [against], and as questions a line may ask in brackets before its arrow: stage (0 the findings, 1 the method, 2 the
+    results), shape (Climbs, Levels, Peaks, Falls or Dips: what its figure does), hasThing and hasField. A line that uses [field], [measure] or [against] must ask
+    hasField==true, and one that uses [thing] must ask hasThing==true. Every title names the project. Add lines freely.
+  -->
+
+  <!-- No quality of its own: it is as good as the work it is about. -->
+  <ThingDef ParentName="BookBase">
+    <defName>PhobosRadio_JointPaper</defName>
+    <label>research paper</label>
+    <description>A short paper on one piece of research, written by two people who worked on it together: one of yours, and one in a far town. Both have signed it.\n\nIt stands on a shelf and is read like a book. Whoever reads it through gives a small start to other research in the same field, once for each paper. Several can be kept together in a folder.</description>
+    <thingClass>Phobos.Radio.JointPaper</thingClass>
+    <tradeability>Sellable</tradeability>
+    <possessionCount>0</possessionCount>
+    <graphicData>
+      <texPath>Things/Item/Book/Schematic/Schematic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Item/Book/Schematic/Schematic</uiIconPath>
+    <thingSetMakerTags Inherit="False" />
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <Mass>0.1</Mass>
+      <MarketValue>3</MarketValue>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Book">
+        <pickWeight>0</pickWeight>
+        <nameMaker>Namer_Schematic</nameMaker>
+        <descriptionMaker>Description_Schematic</descriptionMaker>
+        <openGraphic>
+          <texPath>Things/Item/Book/Schematic/Schematic_Open</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>0.7</drawSize>
+        </openGraphic>
+        <verticalGraphic>
+          <texPath>Things/Item/Book/Schematic/Schematic_Vertical</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <addTopAltitudeBias>true</addTopAltitudeBias>
+        </verticalGraphic>
+        <doers>
+          <li Class="Phobos.Radio.BookOutcomeProperties_JointPaper">
+            <readHours>1</readHours>
+            <startPart>0.02</startPart>
+          </li>
+        </doers>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- It exists only with papers in it, which keep their own worth: it has none, and cannot be bought, made or burnt at a bench. Its weight is fixed, a simplification. -->
+  <ThingDef ParentName="BookBase">
+    <defName>PhobosRadio_PaperFolder</defName>
+    <label>manila folder</label>
+    <description>A card folder with research papers in it, kept whole. It takes one place on a shelf however many it holds, and whoever reads from it reads the papers inside. Any paper can be taken out again, and the folder is gone when the last one is.\n\nWhat becomes of the folder becomes of the papers in it.</description>
+    <thingClass>Phobos.Radio.PaperFolder</thingClass>
+    <tradeability>None</tradeability>
+    <burnableByRecipe>false</burnableByRecipe>
+    <possessionCount>0</possessionCount>
+    <graphicData>
+      <texPath>Things/Item/Book/Textbook/Textbook</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(222, 190, 122)</color>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Item/Book/Textbook/Textbook</uiIconPath>
+    <thingSetMakerTags Inherit="False" />
+    <statBases>
+      <Mass>0.5</Mass>
+      <MarketValue>0</MarketValue>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Book">
+        <pickWeight>0</pickWeight>
+        <nameMaker>Namer_TextBook</nameMaker>
+        <descriptionMaker>Description_SkillBook</descriptionMaker>
+        <openGraphic>
+          <texPath>Things/Item/Book/Textbook/Textbook_Open</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <color>(222, 190, 122)</color>
+          <drawSize>0.7</drawSize>
+        </openGraphic>
+        <verticalGraphic>
+          <texPath>Things/Item/Book/Textbook/Textbook_Vertical</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <color>(222, 190, 122)</color>
+          <addTopAltitudeBias>true</addTopAltitudeBias>
+        </verticalGraphic>
+        <doers>
+          <li Class="Phobos.Radio.BookOutcomeProperties_PaperFolder">
+            <room>24</room>
+          </li>
+        </doers>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_NameOnPaper</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my name on a paper</label>
+        <description>There it is in print, next to the name of somebody I have never met. I have read it twice, and not for what it says.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <JobDef>
+    <defName>PhobosRadio_FilePaper</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosFilePaper</driverClass>
+    <reportString>bringing TargetA to its folder.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <!-- Above ordinary hauling (15): the player asked for these by hand. -->
+  <WorkGiverDef>
+    <defName>PhobosRadio_FilePapers</defName>
+    <label>bring papers to their folder</label>
+    <giverClass>Phobos.Radio.Work.WorkGiver_PhobosFilePapers</giverClass>
+    <workType>Hauling</workType>
+    <verb>bring to their folder the papers at</verb>
+    <gerund>bringing papers to their folder from</gerund>
+    <priorityInType>40</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <!-- ==================== What every paper is made of ==================== -->
+  <RulePackDef>
+    <defName>PhobosRadio_JointPaperWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <!-- Titles. -->
+        <li>r_title(stage==0)->[project]: first findings</li>
+        <li>r_title(stage==0)->what the first trials of [project] tell us</li>
+        <li>r_title(stage==0)->three questions about [project]</li>
+        <li>r_title(stage==0)->notes toward [project], from [home] and [town]</li>
+        <li>r_title(stage==0)->[project]: where we began, and why we began again</li>
+        <li>r_title(stage==0,hasThing==true)->what [project] asks of the [thing]</li>
+        <li>r_title(stage==0,hasField==true)->[project], a first look: [measure] and [against]</li>
+        <li>r_title(stage==0,hasField==true)->[project] as a question of [field]</li>
+        <li>r_title(stage==1)->a method for [project]</li>
+        <li>r_title(stage==1)->[project], step by step</li>
+        <li>r_title(stage==1)->a shorter way through [project]</li>
+        <li>r_title(stage==1)->[project] on one bench, with what was to hand</li>
+        <li>r_title(stage==1)->how to repeat our work on [project], and what to leave out</li>
+        <li>r_title(stage==1,hasThing==true)->[project]: making the [thing] the same way twice</li>
+        <li>r_title(stage==1,hasField==true)->[project]: how we measured [measure]</li>
+        <li>r_title(stage==1,hasField==true)->[measure] and how to find it, for those at work on [project]</li>
+        <li>r_title(stage==2)->[project]: results from two benches</li>
+        <li>r_title(stage==2)->[project], as worked out at [home] and [town]</li>
+        <li>r_title(stage==2)->what held and what did not: the end of [project]</li>
+        <li>r_title(stage==2)->[project], concluded</li>
+        <li>r_title(stage==2)->the whole of [project] in one table</li>
+        <li>r_title(stage==2,hasThing==true)->[project] and the [thing]: the last word, for now</li>
+        <li>r_title(stage==2,hasField==true)->how [measure] depends on [against]: the results of [project]</li>
+        <li>r_title(stage==2,hasField==true)->[project]: a small addition to [field]</li>
+
+        <!-- What each of the three says, in order. -->
+        <li>r_summary(stage==0,hasField==true)->[aim] [trial]\n\n[figure] [doubt]</li>
+        <li>r_summary(stage==0,hasField==false)->[aim] [trial] [doubt]</li>
+        <li>r_summary(stage==1,hasField==true)->[way] [step]\n\n[figure] [care]</li>
+        <li>r_summary(stage==1,hasField==false)->[way] [step] [care]</li>
+        <li>r_summary(stage==2,hasField==true)->[result] [proof]\n\n[figure] [left]\n\n[thanks]</li>
+        <li>r_summary(stage==2,hasField==false)->[result] [proof] [left]\n\n[thanks]</li>
+
+        <!-- The findings: what they set out to do. -->
+        <li>aim->We set out to learn whether [project] could be managed at all with what there is at [home] and at [town]. It can.</li>
+        <li>aim->There are old accounts of [project], and no two of them agree. We began by believing none of them.</li>
+        <li>aim->One of us wanted to know how [project] works. The other wanted to know why it usually does not. These turned out to be one question.</li>
+        <li>aim->This is the first third of the work on [project], set down early so that others can stop us if we are going the wrong way.</li>
+        <li>aim(hasField==true)->Most of what is written on [field] leaves out [project], or puts it in a footnote. We have started at the footnote.</li>
+        <li>aim(hasThing==true)->Everybody can use the [thing] and few can say why it works. We take it as the way in to [project].</li>
+
+        <li>trial->Each trial was run twice, once at each bench, by people who could not see each other's figures.</li>
+        <li>trial->The first eleven trials failed in the same way, which we took as encouragement.</li>
+        <li>trial->We changed one thing at a time and wrote down the weather.</li>
+        <li>trial->At [home] the work was done by day and at [town] mostly by night, and it made no difference to the figures, though it did to the handwriting.</li>
+        <li>trial->We used what was to hand, and list all of it at the end, so that nobody need buy anything to prove us wrong.</li>
+        <li>trial(hasThing==true)->A rough [thing] was made at each bench, from the same drawing. Both are kept, and both can be seen on request.</li>
+
+        <li>doubt->We are sure of the direction and not of the size.</li>
+        <li>doubt->Two results do not fit, and we print them anyway.</li>
+        <li>doubt->It is early, and we would not yet build anything on this that stands over a bed.</li>
+        <li>doubt->What we cannot explain is marked with a small cross. There are nine small crosses.</li>
+        <li>doubt->If the next trials go the other way we shall say so in the same size of print.</li>
+
+        <!-- The method: how it is done. -->
+        <li>way->What follows is how to go about [project] with one bench, two hands and some patience.</li>
+        <li>way->We give the whole of our method for [project], with the mistakes left in, as they take longest to find.</li>
+        <li>way->The usual way through [project] has nine steps. We did it with and without each of them, and five remain.</li>
+        <li>way->A method is only good if somebody else can use it, so every step here was worked out at one bench and tried at the other from the written page alone.</li>
+        <li>way(hasThing==true)->This paper is about the making of the [thing], and leaves the rest of [project] to the next.</li>
+        <li>way(hasField==true)->Those used to [field] will know the first half of this. We ask them to read it anyway, as that is where we went wrong.</li>
+
+        <li>step->The second step must not be hurried. We have hurried it for you, four times, and describe the results.</li>
+        <li>step->Where we write "a little", we mean what fits on the end of a knife, and we enclose a drawing of the knife.</li>
+        <li>step->It should take one person about two days, or two people about three.</li>
+        <li>step->If it has not worked by evening it is not going to, and it is better to sleep and begin again.</li>
+        <li>step->We found it best to do the last step first, as that is the one that uses up the materials.</li>
+        <li>step(hasThing==true)->Keep the first [thing] you make. It will be poor, and it is the one to measure the others by.</li>
+
+        <li>care->Do it in a room with a window.</li>
+        <li>care->It has been tried as far as page six by somebody who knew nothing of the work, and they had no questions until page seven, which we have written again.</li>
+        <li>care->We would be glad to hear from anybody who can leave out another step.</li>
+        <li>care->The method is the same in cold weather, but slower, as is everything.</li>
+        <li>care->One of us does the fourth step left-handed. We do not think this matters, and mention it only to be complete.</li>
+
+        <!-- The results: what they found, and who is thanked. -->
+        <li>result->[project] works. We give the figures for it in full, from both benches, side by side.</li>
+        <li>result->We report that [project] is within the reach of ordinary people with ordinary tools, in about the time it takes to argue about it.</li>
+        <li>result->This closes our work on [project]. Of the questions we began with, two are answered, and the third was the wrong question.</li>
+        <li>result->What we thought at the start of [project] was about half right. This paper is about the other half.</li>
+        <li>result(hasThing==true)->The [thing] does what it should, and goes on doing it. That is the main result of [project] and took the longest to be sure of.</li>
+        <li>result(hasField==true)->We offer this as a small and solid addition to [field], and the end of a good deal of guessing about [project].</li>
+
+        <li>proof->The two benches agree to within one part in thirty, which is better than the two authors did at first.</li>
+        <li>proof->Everything here has been done at least five times, and by at least one person who hoped it would fail.</li>
+        <li>proof->Between us we used up three notebooks, and every page of them is accounted for.</li>
+        <li>proof->We went back and repeated the first trials with what we know now, and they behaved.</li>
+        <li>proof->The full tables are kept at [home] and at [town], in case something should happen to either.</li>
+
+        <li>left->One thing is left to explain, and we have agreed to leave it to somebody younger.</li>
+        <li>left->We do not know whether it holds in places much warmer or colder than ours, and would like to be told.</li>
+        <li>left->The points we could not explain at the start have all been dealt with, except one, which we have grown fond of.</li>
+        <li>left->There is more to find here, and neither of us could promise to leave it alone.</li>
+        <li>left->It may be that there is a simpler way. If so it was not for want of looking.</li>
+
+        <li>thanks->We thank everyone at [home] and [town] who held something, fetched something, or kept quiet when asked.</li>
+        <li>thanks->[colonist] wishes to thank [researcher], and [researcher] wishes to thank [colonist]. Neither would agree to leave it out.</li>
+        <li>thanks->Our thanks to the operators at both ends, without whom this would have been two worse papers.</li>
+        <li>thanks->The authors have never met. They would like it known that this is nobody's fault, and may yet be put right.</li>
+        <li>thanks->We thank the people who cooked. No work on [project] was ever done before breakfast.</li>
+        <li>thanks->For the paper this is printed on, and for not asking too soon what it was all for, we thank our neighbours.</li>
+
+        <!-- What its figure shows, as drawn. -->
+        <li>figure(hasField==true,shape==Climbs)->Figure 1 shows [measure] against [against]. It climbs all the way across, and we ran out of patience before it ran out of slope.</li>
+        <li>figure(hasField==true,shape==Climbs)->In figure 1, [measure] is set against [against]. The one goes up with the other, as far as we could take it.</li>
+        <li>figure(hasField==true,shape==Climbs)->See figure 1, of [measure] against [against]. More gives more. We looked hard for a catch.</li>
+        <li>figure(hasField==true,shape==Levels)->Figure 1 shows [measure] against [against]. It climbs at first and then levels off, so there is a point past which nothing is gained.</li>
+        <li>figure(hasField==true,shape==Levels)->In figure 1, [measure] is set against [against]. Most of the gain is in the first third. The rest is effort.</li>
+        <li>figure(hasField==true,shape==Levels)->See figure 1, of [measure] against [against]. After the bend it hardly moves, and neither, by then, did we.</li>
+        <li>figure(hasField==true,shape==Peaks)->Figure 1 shows [measure] against [against]. It rises to a best place and falls away again on the far side. Find that place and stay there.</li>
+        <li>figure(hasField==true,shape==Peaks)->In figure 1, [measure] is set against [against]. There is such a thing as too much, and the figure shows where it starts.</li>
+        <li>figure(hasField==true,shape==Peaks)->See figure 1, of [measure] against [against]. The top of it is the number people will want. It is further along than we had guessed.</li>
+        <li>figure(hasField==true,shape==Falls)->Figure 1 shows [measure] against [against]. It falls from the start and does not turn back.</li>
+        <li>figure(hasField==true,shape==Falls)->In figure 1, [measure] is set against [against]. The more of the one, the less of the other, at both benches and on every day we tried.</li>
+        <li>figure(hasField==true,shape==Falls)->See figure 1, of [measure] against [against]. It goes down steeply and then more kindly.</li>
+        <li>figure(hasField==true,shape==Dips)->Figure 1 shows [measure] against [against]. It dips in the middle and comes up again, which we did not expect and have now seen forty times.</li>
+        <li>figure(hasField==true,shape==Dips)->In figure 1, [measure] is set against [against]. Both ends are high and the middle is low. We have no good name for this and have stopped trying to find one.</li>
+        <li>figure(hasField==true,shape==Dips)->See figure 1, of [measure] against [against]. The low place is real. We have each been to it.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+</Defs>

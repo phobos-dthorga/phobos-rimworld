@@ -29,8 +29,8 @@ public sealed class PrintWaiting : IExposable
 }
 
 /// <summary>
-/// Printing what came as data from another home (Radio 0.153.0; docs/development/radio-data-links.md): Radio watch work at a station's desk, with cloth or wood
-/// for the paper. Nothing is made from nothing: until the materials are there, it waits and says so.
+/// Printing what came as data, from another home (Radio 0.153.0; docs/development/radio-data-links.md) or from a town a paper was written with (0.161.0): Radio watch
+/// work at a station's desk, with cloth or wood for the paper. Nothing is made from nothing: until the materials are there, it waits and says so.
 /// <para>Cost: nothing while nothing waits.</para>
 /// </summary>
 public static class HomePrinting
@@ -61,6 +61,12 @@ public static class HomePrinting
             Messages.Message(text, content, MessageTypeDefOf.PositiveEvent, historical: false);
             return;
         }
+        Wait(def, content, there, from, text);
+    }
+
+    /// <summary>Something to be printed at a home with its kind's materials, and what is said of it.</summary>
+    public static void Wait(SatelliteMailDef def, Thing content, Map there, string from, string text)
+    {
         waiting.Add(new PrintWaiting { def = def, content = content, home = there.Parent, from = from });
         Messages.Message(text + " " + "PhobosRadioHomes_ToPrint".Translate(CostText(def).Named("COST")).Resolve(), there.Parent, MessageTypeDefOf.PositiveEvent, historical: false);
     }
@@ -95,6 +101,7 @@ public static class HomePrinting
         paper.Destroy();
         waiting.Remove(print);
         GenPlace.TryPlaceThing(content, desk.Position, desk.Map, ThingPlaceMode.Near);
+        def.Worker.Printed(content);
         string text = "PhobosRadioHomes_Printed".Translate(printer.LabelShort.Named("PAWN"), content.LabelNoCount.Named("THING"), print.from.Named("FROM")).Resolve();
         Messages.Message(text, content, MessageTypeDefOf.PositiveEvent, historical: false);
         RadioLog.Add(RadioLogKind.Talk, text);

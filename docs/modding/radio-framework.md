@@ -29,6 +29,14 @@ Everything is a Def:
   lines may use the round's facts (`[project]`, `[colonist]` and others) and ask about them (`trust==2`, `slow==true`); the Def's summary in the source lists both. Give six openings and six
   closings for each trust. **What a round is worth** and the rest of its figures are `jointWork`, `jointResearchGoodwillLeast`, `jointResearchGoodwill` and
   `jointBenchHoursADay` in `RadioRulesDef`.
+- **A field of research** (0.161.0) is a `Phobos.Radio.JointFieldDef`. Its `tests` are what puts a project in it: each has any of `kinds` (`Plant`, `Food`, `Medicine`, `Drug`, `BodyPart`,
+  `Surgery`, `Weapon`, `Turret`, `Apparel`, `Power`, `Bench`, `Floor`, `Vehicle`), `categories`, `designations` (architect tabs), `words` (the beginnings of words in a name) and a `weight`.
+  Everything a project unlocks goes by every field's tests and the highest sum wins; only where nothing it unlocks says anything do the `words` look at the project's own name and its tab's.
+  `commonality`, `cold`, `hot`, `coast`, `hills`, `fertile` and `leastTech` say which towns are good at it; `figure` (`Curve`, `Bars`, `Scatter`), `measures` and `against` are for its papers'
+  figures. **To see where every project of your list went**, use the dev action **Joint research: log every project's field**. What a field adds is `fieldShare` and `interestShare` in `jointWork`.
+- **What a joint paper says** (0.161.0) is the rule pack `PhobosRadio_JointPaperWords`, with `r_title` and `r_summary`; the comment at the top of `JointPapers.xml` lists its facts and questions.
+  When papers are written, and how near counts as together, are `jointPaperFindingsAt`, `jointPaperMethodAt` and `paperReachCells` in `RadioRulesDef`; a paper's start and reading time, and a
+  folder's room, are on the two things' book comps (`startPart`, `readHours`, `room`). Every building of the game's bookcase class gets the **Papers** button by itself.
 - **A kind of mail between the player's own homes** (0.153.0) is the same Def with `betweenHomes`: by microwave where links join the homes, else by satellite. `oneWay` means no
   answer comes back; `printCosts` is what printing it takes, any one of them; `sendingTakesIt` means the thing itself goes. Its worker gives the things to choose from (`Choices`),
   makes what crosses (`Pack`), and acts when it is there (`Reached`, with `HomePrinting.Take` for a thing to print) or answered (`AnsweredHome`). Shipped ones:
@@ -471,7 +479,8 @@ vehicle](../vehicle-systems-modding.md#a-fitting-for-your-own-vehicle) and [Part
 
 With dev mode on, under **Actions → Phobos Radio**: log the selected pawns' sheets, log the noise at a cell, recompute the net
 now, and time one whole coverage pass of the selected station or antenna (it pauses the game while it runs). For joint research: gather
-a round's bench work at once, and write sample letters of every manner to the log.
+a round's bench work at once, write sample letters of every manner to the log, list every project's field, and make sample papers
+at a cell.
 
 ## Rebuilding
 

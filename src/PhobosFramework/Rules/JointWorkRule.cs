@@ -13,6 +13,9 @@ public class JointWorkFigures
     public float share = 0.4f;
     /// <summary>How much more, with a partner who knows you well.</summary>
     public float trustShare = 0.15f;
+    /// <summary>How much more when the work is of a kind the partner is good at, and again when it is what they are taken up with now (Framework 0.412.0).</summary>
+    public float fieldShare = 0.15f;
+    public float interestShare = 0.05f;
     /// <summary>How many whole projects' worth of work, sent over time, make a partner who knows you well.</summary>
     public float trustProjects = 3f;
     /// <summary>The most of a project the partner does, over all its rounds.</summary>
@@ -50,8 +53,11 @@ public static class JointWorkRule
     public static double Trust(double projectsSent, JointWorkFigures figures) =>
         figures.trustProjects <= 0 ? 1 : Math.Clamp(projectsSent / figures.trustProjects, 0, 1);
 
-    /// <summary>How much they add for each point of work sent.</summary>
-    public static double Share(double trust, JointWorkFigures figures) => figures.share + figures.trustShare * Math.Clamp(trust, 0, 1);
+    /// <summary>What being good at it, and being taken up with it now, put on top of a partner's share (Framework 0.412.0).</summary>
+    public static double Extra(bool goodAt, bool interested, JointWorkFigures figures) => (goodAt ? figures.fieldShare : 0) + (interested ? figures.interestShare : 0);
+
+    /// <summary>How much they add for each point of work sent, with <see cref="Extra"/> on top.</summary>
+    public static double Share(double trust, JointWorkFigures figures, double extra = 0) => figures.share + figures.trustShare * Math.Clamp(trust, 0, 1) + extra;
 
     /// <summary>
     /// The work of one's own in a project since it was last looked at: what the project gained, and never more than what one's people are known to have done
@@ -88,15 +94,15 @@ public static class JointWorkRule
     /// <summary>
     /// What a project would take alone and together, an hour at a time, with rounds sent as soon as they can be. <paramref name="pointsPerHour"/> is at the
     /// bench and <paramref name="benchHoursADay"/> the hours a day someone is at it; <paramref name="away"/> says how many hours a round is gone for, the
-    /// partner's own included, by its work, or null when none can get through. Null when nobody is at the bench at all.
+    /// partner's own included, by its work, or null when none can get through; <paramref name="extra"/> is <see cref="Extra"/>'s. Null when nobody is at the bench at all.
     /// </summary>
     public static JointWorkPlan? Plan(double cost, double progress, double given, double trust, double pointsPerHour, double benchHoursADay, Func<double, double?> away,
-        JointWorkFigures figures)
+        JointWorkFigures figures, double extra = 0)
     {
         const int MostHours = 24 * 600;
         double left = cost - progress, hourly = pointsPerHour * benchHoursADay / 24;
         if (left <= 0 || hourly <= 0) return null;
-        double alone = left / hourly, share = Share(trust, figures), gathered = 0, partner = 0, busy = 0, outUntil = -1, worth = 0;
+        double alone = left / hourly, share = Share(trust, figures, extra), gathered = 0, partner = 0, busy = 0, outUntil = -1, worth = 0;
         int rounds = 0;
         for (int hour = 0; hour < MostHours; hour++)
         {

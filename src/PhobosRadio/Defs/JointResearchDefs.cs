@@ -8,7 +8,8 @@ namespace Phobos.Radio;
 /// How a town's researcher writes (Radio 0.160.0; docs/development/radio-data-links.md, DL65 and DL66): one word for them, and the openings, remarks and
 /// closings that are theirs. A modder adds a manner with a Def and a rule pack; nothing in code names one.
 /// <para>Its rules are written as the game's own grammar is. They may use [researcher], [colonist], [home], [town], [faction], [project], [thing], [satellite],
-/// [time], [weather] and [hours], and ask about trust (0 a stranger, 1 known, 2 a friend), hasColonist, hasThing, cold, hot, high, slow, done and asks.</para>
+/// [time], [weather] and [hours], and ask about trust (0 a stranger, 1 known, 2 a friend), hasColonist, hasThing, cold, hot, high, slow, done and asks. Since
+/// Radio 0.161.0 also [field], for a line that asks inField==true (the project is in a field the town is good at), and hasPaper (its last paper comes with the letter).</para>
 /// </summary>
 public class JointMannerDef : Def
 {
@@ -31,6 +32,12 @@ public static class JointResearchDefOf
     public static SatelliteMailDef PhobosRadio_MailResearch = null!;
     /// <summary>What every researcher's letters are put together from.</summary>
     public static RulePackDef PhobosRadio_JointLetter = null!;
+    /// <summary>What a paper's title and summary are put together from.</summary>
+    public static RulePackDef PhobosRadio_JointPaperWords = null!;
+    public static ThingDef PhobosRadio_JointPaper = null!;
+    public static ThingDef PhobosRadio_PaperFolder = null!;
+    public static ThoughtDef PhobosRadio_NameOnPaper = null!;
+    public static JobDef PhobosRadio_FilePaper = null!;
     public static JobDef PhobosRadio_ReadJointNotes = null!;
     public static JobDef PhobosRadio_WorkOnTownsProblem = null!;
     /// <summary>Why a faction's goodwill changed: research done together.</summary>

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The fields of research a town may be good at (Radio 0.161.0; docs/development/radio-data-links.md, DL63 and DL64). Agent-authored, for the owner's review.
+
+    A project's field is read from what it unlocks, so research from a mod nobody has looked at finds its own: each thing it unlocks goes by every test below,
+    and the field with the most of them has it. A test passes when any one of its lists matches: what kind of thing it is by the game's own flags, a thing
+    category it is in (or one above it), the architect tab it is built from, or a word in its name (from the start of a word, so "pump" finds "pumps").
+    Where nothing it unlocks says anything, the words are looked for in the project's own name and its tab's. A project that still says nothing is general,
+    and no town is especially good at it.
+
+    commonality and the land's weights say how often a town has the field: cold (below freezing on average), hot (above 25 degrees), coast, hills (large or
+    more) and fertile (a growing season of most of the year). leastTech is the tech level a town's faction needs.
+    measures and against are what a joint paper's figure shows up its side and along its foot, and figure is how it is drawn.
+  -->
+
+  <Phobos.Radio.JointFieldDef>
+    <defName>PhobosRadio_FieldGrowing</defName>
+    <label>growing</label>
+    <description>Crops, soil, and the keeping of animals.</description>
+    <iconThing>RawPotatoes</iconThing>
+    <order>10</order>
+    <commonality>1.2</commonality>
+    <fertile>2</fertile>
+    <cold>0.6</cold>
+    <figure>Curve</figure>
+    <tests>
+      <li><kinds><li>Plant</li></kinds><weight>2</weight></li>
+      <li><words><li>hydropon</li><li>crop</li><li>farm</li><li>soil</li><li>compost</li><li>fertili</li><li>irrigat</li><li>sprinkler</li><li>greenhouse</li><li>sun lamp</li><li>animal</li><li>livestock</li><li>beehive</li><li>beekeep</li><li>sow</li><li>harvest</li><li>orchard</li><li>tree</li><li>aquaculture</li><li>aquarium</li><li>fish</li></words><weight>2</weight></li>
+    </tests>
+    <measures><li>yield per plant</li><li>days to ripen</li><li>share of seeds that come up</li><li>weight gained</li></measures>
+    <against><li>water given</li><li>hours of light</li><li>depth of soil</li><li>days since sowing</li></against>
+  </Phobos.Radio.JointFieldDef>
+
+  <Phobos.Radio.JointFieldDef>
+    <defName>PhobosRadio_FieldFood</defName>
+    <label>food and drink</label>
+    <description>Cooking, brewing, and keeping food from spoiling.</description>
+    <iconThing>MealFine</iconThing>
+    <order>20</order>
+    <hot>1.4</hot>
+    <coast>1.4</coast>
+    <figure>Bars</figure>
+    <tests>
+      <li><kinds><li>Food</li></kinds><weight>1.2</weight></li>
+      <li><words><li>stove</li><li>oven</li><li>cook</li><li>kitchen</li><li>brew</li><li>ferment</li><li>wort</li><li>beer</li><li>wine</li><li>distill</li><li>butcher</li><li>nutrient</li><li>meal</li><li>bakery</li><li>canning</li><li>freezer</li><li>fridge</li><li>refrigerat</li><li>larder</li><li>grill</li><li>frying</li><li>meat drying</li><li>liquor</li><li>smoker</li></words><weight>2</weight></li>
+    </tests>
+    <measures><li>days it keeps</li><li>strength of the brew</li><li>how many liked it</li><li>weight lost</li></measures>
+    <against><li>salt added</li><li>warmth of the store</li><li>days left to stand</li><li>size of the batch</li></against>
+  </Phobos.Radio.JointFieldDef>
+
+  <Phobos.Radio.JointFieldDef>
+    <defName>PhobosRadio_FieldMedicine</defName>
+    <label>medicine</label>
+    <description>Medicines and drugs, surgery, and parts for the body.</description>
+    <iconThing>MedicineIndustrial</iconThing>
+    <order>30</order>
+    <commonality>1.1</commonality>
+    <figure>Curve</figure>
+    <tests>
+      <li><kinds><li>Medicine</li><li>Drug</li><li>BodyPart</li><li>Surgery</li></kinds><weight>1.5</weight></li>
+      <li><words><li>hospital</li><li>medic</li><li>surg</li><li>prosthe</li><li>bionic</li><li>vitals</li><li>implant</li><li>neuro</li><li>drug</li><li>vaccin</li><li>blood</li><li>hemogen</li><li>genes</li><li>genetic</li><li>genepack</li><li>xeno</li><li>clinic</li><li>patient</li><li>anaesthe</li><li>dialysis</li><li>ventilator</li></words><weight>1.5</weight></li>
+    </tests>
+    <measures><li>days to mend</li><li>height of the fever</li><li>patients up and about</li><li>pulse at rest</li></measures>
+    <against><li>dose</li><li>hours after treatment</li><li>age of the patient</li><li>days in bed</li></against>
+  </Phobos.Radio.JointFieldDef>
+
+  <Phobos.Radio.JointFieldDef>
+    <defName>PhobosRadio_FieldArms</defName>
+    <label>arms</label>
+    <description>Weapons, ammunition, turrets, and what keeps people out.</description>
+    <iconThing>Gun_Revolver</iconThing>
+    <order>40</order>
+    <hills>1.3</hills>
+    <figure>Scatter</figure>
+    <tests>
+      <li><kinds><li>Weapon</li><li>Turret</li></kinds><weight>1</weight></li>
+      <li><categories><li>MortarShells</li><li>Ammo</li></categories><designations><li>Security</li></designations><weight>1</weight></li>
+      <li><words><li>turret</li><li>mortar</li><li>ammo</li><li>shell</li><li>missile</li><li>trap</li><li>barricade</li><li>gun</li><li>rifle</li><li>explosive</li><li>warhead</li><li>bunker</li></words><weight>0.8</weight></li>
+    </tests>
+    <measures><li>hits in a hundred</li><li>depth in steel</li><li>spread at the target</li><li>rounds to failure</li></measures>
+    <against><li>range</li><li>charge of powder</li><li>warmth of the barrel</li><li>strength of the wind</li></against>
+  </Phobos.Radio.JointFieldDef>
+
+  <Phobos.Radio.JointFieldDef>
+    <defName>PhobosRadio_FieldClothing</defName>
+    <label>clothing and armour</label>
+    <description>What people wear, for warmth, for work and for war.</description>
+    <iconThing>Apparel_Parka</iconThing>
+    <order>50</order>
+    <cold>1.8</cold>
+    <figure>Bars</figure>
+    <tests>
+      <li><kinds><li>Apparel</li></kinds><weight>1</weight></li>
+      <li><words><li>tailor</li><li>loom</li><li>weav</li><li>textile</li><li>armor</li><li>armour</li><li>helmet</li><li>leather</li></words><weight>1.5</weight></li>
+    </tests>
+    <measures><li>warmth kept</li><li>wear after a season</li><li>blows turned</li><li>weight carried</li></measures>
+    <against><li>number of layers</li><li>weight of the cloth</li><li>times washed</li><li>days worn</li></against>
+  </Phobos.Radio.JointFieldDef>
+
+  <Phobos.Radio.JointFieldDef>
+    <defName>PhobosRadio_FieldPower</defName>
+    <label>power and heat</label>
+    <description>Making power, keeping it, and warming or cooling a place with it.</description>
+    <iconThing>WoodFiredGenerator</iconThing>
+    <order>60</order>
+    <leastTech>Industrial</leastTech>
+    <cold>1.4</cold>
+    <hot>1.2</hot>
+    <figure>Curve</figure>
+    <tests>
+      <li><kinds><li>Power</li></kinds><weight>2</weight></li>
+      <li><designations><li>Power</li><li>Temperature</li></designations><weight>1</weight></li>
+      <li><words><li>generator</li><li>battery</li><li>solar</li><li>wind turbine</li><li>geothermal</li><li>watermill</li><li>reactor</li><li>nuclear</li><li>transformer</li><li>heater</li><li>cooler</li><li>air condition</li><li>boiler</li><li>radiator</li><li>electric</li></words><weight>1.2</weight></li>
+    </tests>
+    <measures><li>power given</li><li>charge kept</li><li>heat lost</li><li>fuel burnt</li></measures>
+    <against><li>strength of the wind</li><li>hours run</li><li>load</li><li>warmth outside</li></against>
+  </Phobos.Radio.JointFieldDef>
+
+  <Phobos.Radio.JointFieldDef>
+    <defName>PhobosRadio_FieldMaking</defName>
+    <label>making and materials</label>
+    <description>Workbenches, metals, stone and chemistry: what other things are made from.</description>
+    <iconThing>ComponentIndustrial</iconThing>
+    <order>70</order>
+    <commonality>1.1</commonality>
+    <hills>1.8</hills>
+    <figure>Scatter</figure>
+    <tests>
+      <li><kinds><li>Bench</li></kinds><weight>1</weight></li>
+      <li><categories><li>ResourcesRaw</li><li>Manufactured</li></categories><designations><li>Production</li></designations><weight>0.8</weight></li>
+      <li><words><li>smelt</li><li>machining</li><li>fabricat</li><li>forge</li><li>smith</li><li>refin</li><li>drill</li><li>mining</li><li>quarry</li><li>furnace</li><li>foundry</li><li>chemical</li><li>assembl</li><li>conveyor</li><li>factory</li><li>stonecut</li></words><weight>1.2</weight></li>
+    </tests>
+    <measures><li>strength</li><li>parts an hour</li><li>share wasted</li><li>purity</li></measures>
+    <against><li>heat of the furnace</li><li>carbon added</li><li>speed of the lathe</li><li>size of the grain</li></against>
+  </Phobos.Radio.JointFieldDef>
+
+  <Phobos.Radio.JointFieldDef>
+    <defName>PhobosRadio_FieldBuilding</defName>
+    <label>building</label>
+    <description>Houses, floors, furniture, water and everything people live with.</description>
+    <iconThing>Table2x2c</iconThing>
+    <order>80</order>
+    <figure>Bars</figure>
+    <tests>
+      <li><kinds><li>Floor</li></kinds><weight>0.7</weight></li>
+      <li><designations><li>Structure</li><li>Floors</li><li>Furniture</li><li>Joy</li><li>Ideology</li></designations><weight>0.9</weight></li>
+      <li><words><li>floor</li><li>wall</li><li>bridge</li><li>door</li><li>furniture</li><li>bed</li><li>plumbing</li><li>toilet</li><li>bath</li><li>shower</li><li>water</li><li>sewage</li><li>carpet</li><li>brick</li><li>concrete</li><li>roof</li><li>tunnel</li><li>pottery</li><li>statue</li><li>sculpt</li></words><weight>0.9</weight></li>
+    </tests>
+    <measures><li>load borne</li><li>warmth kept</li><li>years it stands</li><li>days to build</li></measures>
+    <against><li>thickness</li><li>stone used</li><li>span</li><li>hands at work</li></against>
+  </Phobos.Radio.JointFieldDef>
+
+  <Phobos.Radio.JointFieldDef>
+    <defName>PhobosRadio_FieldMachines</defName>
+    <label>engines and machines</label>
+    <description>Vehicles, aircraft, ships, and machines that walk by themselves.</description>
+    <iconThing>Chemfuel</iconThing>
+    <order>90</order>
+    <leastTech>Industrial</leastTech>
+    <coast>1.3</coast>
+    <figure>Curve</figure>
+    <tests>
+      <li><kinds><li>Vehicle</li></kinds><weight>2</weight></li>
+      <li><designations><li>Vehicles</li><li>Ship</li><li>Odyssey</li></designations><weight>1</weight></li>
+      <li><words><li>vehicle</li><li>truck</li><li>engine</li><li>aircraft</li><li>helicopter</li><li>boat</li><li>shuttle</li><li>rocket</li><li>launch</li><li>transport pod</li><li>grav</li><li>mech</li><li>android</li><li>robot</li><li>drone</li><li>gestat</li><li>thruster</li><li>hangar</li><li>garage</li><li>propulsion</li><li>motor</li><li>trailer</li><li>tractor</li><li>turboprop</li><li>automotive</li><li>towing</li><li>hull</li><li>rail</li><li>railroad</li></words><weight>1.3</weight></li>
+    </tests>
+    <measures><li>pull at the hook</li><li>fuel for a day's road</li><li>hours between failures</li><li>shake at the mounts</li></measures>
+    <against><li>turns a minute</li><li>load</li><li>slope of the road</li><li>hours since oil</li></against>
+  </Phobos.Radio.JointFieldDef>
+
+  <Phobos.Radio.JointFieldDef>
+    <defName>PhobosRadio_FieldSignals</defName>
+    <label>signals and computing</label>
+    <description>Radio, radar, sensors, and machines that reckon.</description>
+    <iconThing>ComponentSpacer</iconThing>
+    <order>100</order>
+    <leastTech>Industrial</leastTech>
+    <hills>1.2</hills>
+    <figure>Scatter</figure>
+    <tests>
+      <li><words><li>radio</li><li>comms</li><li>antenna</li><li>transceiver</li><li>radar</li><li>sensor</li><li>scanner</li><li>console</li><li>computer</li><li>server</li><li>satellite</li><li>microelectronic</li><li>television</li><li>jammer</li><li>beacon</li><li>repeater</li><li>sonar</li><li>hydrophone</li><li>hologra</li><li>research bench</li><li>telescope</li><li>persona</li><li>subcore</li></words><weight>2</weight></li>
+    </tests>
+    <measures><li>noise on the line</li><li>range heard</li><li>errors in a thousand</li><li>sums a second</li></measures>
+    <against><li>height of the mast</li><li>frequency</li><li>hour of the day</li><li>warmth of the set</li></against>
+  </Phobos.Radio.JointFieldDef>
+</Defs>

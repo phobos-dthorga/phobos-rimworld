@@ -23,6 +23,36 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The README is slimmer**: what the mod needs, its real gotchas, what it adds with its figures, its settings and links; the
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
+## [0.161.0] - 2026-12-03 - Draft
+
+What towns are good at, and the papers you write together (slice J2 of joint research; the papers and the folder are the owner's idea). Needs D'thorga Framework 0.412.0. Not yet
+tested in game.
+
+### Added
+
+- **Every town is good at two or three fields of research**, such as medicine, arms or growing. A project in one of them gains 15% more of the bench work you send, and 5% more while the
+  town is taken up with that field, which changes each quadrum. So help runs from 40% to 75%.
+- **You can see what each is good at** on the town's pane on the world map and in the Joint research window, where a town's own kind of project comes first in the list.
+- **Every project finds its field by what it unlocks**, so research from any mod is sorted with no work by anybody. What fits nowhere is general.
+- **Three papers are written through a shared project**: the first findings, the method, and the results. Each has its own title, summary, drawn figure and both signatures, and is printed
+  at your station with 5 cloth or 3 wood. The colonist whose name is on it is pleased.
+- **Papers stand on bookshelves and are read like books.** The first time one is read through, it gives 2% of a project's cost to your next research in the same field, once.
+- **Papers can be put together in a manila folder**, up to 24 of them, whole, in one place on the shelf. Press Papers on a paper, a folder or a bookshelf. Those on one shelf or lying
+  together go in at once; the rest are brought by somebody who hauls. Any paper can be taken out again.
+- **Letters mention more**: what the town knows about your field, and the paper that comes with the last one.
+- **For modders:** a field is a Def with tests in XML, and the papers' words are a rule pack. See the modders' page.
+
+The papers' words, the fields and every figure are agent-authored and wait for the owner's review.
+
+### Fixed
+
+- **A new colonist can no longer start with a blank recorded lesson or printed copy** among their belongings, as any kind of book could be given to them.
+
+### Save compatibility
+
+- Safe to add to a running colony. Bookshelves and reading policies that allow all the game's plain books allow papers and folders too, once, when the save is first loaded. Removing the
+  mod loses the papers and folders; the research done stays.
+
 ## [0.160.0] - 2026-12-03 - Draft
 
 Research together with friendly towns, by satellite mail (the owner's idea of 3 Dec 2026; slice J1). Needs D'thorga Framework 0.411.0. Not yet tested in game.
