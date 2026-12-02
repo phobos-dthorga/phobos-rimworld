@@ -24,6 +24,7 @@
   <!-- Buttons. -->
   <PhobosRemote_GizmoDrive>Drive from a station</PhobosRemote_GizmoDrive>
   <PhobosRemote_GizmoDriveDesc>Lets a radio station drive this vehicle while nobody is at its wheel: once a station has it, draft it and give it orders as usual. It holds a control channel at that station while this is on, and a colonist at the wheel still drives it the ordinary way. Turn it off to park it and free the channel.</PhobosRemote_GizmoDriveDesc>
+  <PhobosRemote_GizmoLostRoadDesc>What {VEHICLE} does on the road when nobody drives it by radio: no operator free, or no radio that reaches it. It stands still for a game hour first. A vehicle with a working route kit drives itself and needs no operator.</PhobosRemote_GizmoLostRoadDesc>
   <PhobosRemote_GizmoLostHold>If the link is lost: hold</PhobosRemote_GizmoLostHold>
   <PhobosRemote_GizmoLostComeBack>If the link is lost: come back</PhobosRemote_GizmoLostComeBack>
   <PhobosRemote_GizmoLostCarryOn>If the link is lost: carry on</PhobosRemote_GizmoLostCarryOn>

@@ -44,11 +44,17 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
     /// <summary>With nobody aboard, it was sent on its way by the player's order, given by radio (Framework 0.407.0, <see cref="RoadOrders"/>). Saved.</summary>
     public bool SentByRadio;
 
-    /// <summary>So sent, it drove out of radio reach and holds where it is, its route kept. Saved.</summary>
+    /// <summary>Ordered somewhere, it stands still now, its route kept: nobody has told it yet, nobody is at its controls, or it cannot go. Saved.</summary>
+    public bool Standing;
+
+    /// <summary>It stands still for want of an operator, and the player was told. Saved.</summary>
     public bool HeldForLink;
 
-    /// <summary>So sent, nothing more is asked of its radio link this trip. Saved.</summary>
+    /// <summary>It carries out its standing order for a lost link (turning back, or carrying on) until it arrives. Saved.</summary>
     public bool GoesAlone;
+
+    /// <summary>Since when it has had no operator, or -1. Saved.</summary>
+    public int LostSince = -1;
 
     /// <summary>Where it was when it was sent: where it turns back to, if it is set to. Saved.</summary>
     public RimWorld.Planet.PlanetTile SentFrom = RimWorld.Planet.PlanetTile.Invalid;
@@ -64,7 +70,9 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
     {
         base.PostExposeData();
         Scribe_Values.Look(ref SentByRadio, "PhobosCaravan_SentByRadio");
+        Scribe_Values.Look(ref Standing, "PhobosCaravan_Standing");
         Scribe_Values.Look(ref HeldForLink, "PhobosCaravan_HeldForLink");
+        Scribe_Values.Look(ref LostSince, "PhobosCaravan_LostSince", -1);
         Scribe_Values.Look(ref GoesAlone, "PhobosCaravan_GoesAlone");
         Scribe_Values.Look(ref SentFrom, "PhobosCaravan_SentFrom", RimWorld.Planet.PlanetTile.Invalid);
         Scribe_Values.Look(ref RunEngines, "PhobosCaravan_RunEngines");

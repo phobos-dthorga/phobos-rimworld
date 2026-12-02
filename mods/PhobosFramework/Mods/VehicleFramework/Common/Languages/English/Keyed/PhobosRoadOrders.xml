@@ -3,16 +3,20 @@
      Agent-authored, held for the owner's review. -->
 <LanguageData>
   <PhobosRoadOrder_Sent>{PAWN} sends {CARAVAN} to {PLACE} by radio, from {STATION}.</PhobosRoadOrder_Sent>
+  <PhobosRoadOrder_Driven>{PAWN} drives {CARAVAN} to {PLACE} by radio, from {STATION}.</PhobosRoadOrder_Driven>
   <PhobosRoadOrder_SetsOff>{CARAVAN} sets off for {PLACE} with nobody aboard.</PhobosRoadOrder_SetsOff>
   <PhobosRoadOrder_Waits>{CARAVAN} cannot set off for {PLACE} yet: {REASON}</PhobosRoadOrder_Waits>
+  <PhobosRoadOrder_Stops>{CARAVAN} has stopped on its way to {PLACE}: {REASON}</PhobosRoadOrder_Stops>
   <PhobosRoadOrder_NoKit>{VEHICLE} has nobody aboard to drive, and no working route kit or remote control kit.</PhobosRoadOrder_NoKit>
   <PhobosRoadOrder_NoFuel>{VEHICLE} is out of fuel.</PhobosRoadOrder_NoFuel>
-  <PhobosRoadOrder_LinkBack>{CARAVAN} is back in radio reach and drives on.</PhobosRoadOrder_LinkBack>
-  <PhobosRoadOrder_LostHold>{CARAVAN} drove out of radio reach of home and holds where it is until reach comes back.</PhobosRoadOrder_LostHold>
-  <PhobosRoadOrder_LostTurnBack>{CARAVAN} drove out of radio reach of home and turns back to where it set off.</PhobosRoadOrder_LostTurnBack>
-  <PhobosRoadOrder_LostCarryOn>{CARAVAN} drove out of radio reach of home and carries on.</PhobosRoadOrder_LostCarryOn>
-  <PhobosRoadOrder_InspectDriving>Driving with nobody aboard, sent by radio.</PhobosRoadOrder_InspectDriving>
-  <PhobosRoadOrder_InspectHeld>Out of radio reach of home: it holds here until reach comes back.</PhobosRoadOrder_InspectHeld>
+  <PhobosRoadOrder_NoOperator>nobody is at the radio to drive it.</PhobosRoadOrder_NoOperator>
+  <PhobosRoadOrder_LinkBack>{PAWN} is at the radio, and {CARAVAN} drives on.</PhobosRoadOrder_LinkBack>
+  <PhobosRoadOrder_LostHold>{CARAVAN} holds where it is until somebody drives it by radio again: {REASON}</PhobosRoadOrder_LostHold>
+  <PhobosRoadOrder_LostTurnBack>{CARAVAN} has nobody driving it by radio and turns back to where it set off: {REASON}</PhobosRoadOrder_LostTurnBack>
+  <PhobosRoadOrder_LostCarryOn>{CARAVAN} has nobody driving it by radio and carries on by itself: {REASON}</PhobosRoadOrder_LostCarryOn>
+  <PhobosRoadOrder_InspectDriving>Driving with nobody aboard.</PhobosRoadOrder_InspectDriving>
+  <PhobosRoadOrder_InspectOperated>Driven by radio: {PAWN} is at the controls.</PhobosRoadOrder_InspectOperated>
   <PhobosRoadOrder_InspectWaits>Waiting for its order by radio: {REASON}</PhobosRoadOrder_InspectWaits>
-  <PhobosRoadOrder_InspectCalled>Waiting for its order by radio: {PAWN} is on the way to a station.</PhobosRoadOrder_InspectCalled>
+  <PhobosRoadOrder_InspectStopped>Stopped on its way: {REASON}</PhobosRoadOrder_InspectStopped>
+  <PhobosRoadOrder_InspectCalled>{PAWN} is on the way to the radio for it.</PhobosRoadOrder_InspectCalled>
 </LanguageData>

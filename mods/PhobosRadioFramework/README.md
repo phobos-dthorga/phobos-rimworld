@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.147.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.148.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -137,8 +137,9 @@ figures are here.
   pod when no visitors come.
 - **Data links (0.142.0)**: the link sheet shows how fast data would run each way, by the signal and the modems at both ends; a data modem and a
   wide data modem are station upgrades.
-- **Crewless trucks by radio (0.136.0, 0.146.0)**, with Vehicle Framework: colonists trade at friendly towns for trucks with nobody aboard, and send them on their way, on a
-  hand-held where they stand if a station carries it on.
+- **Crewless trucks by radio (0.136.0, 0.146.0, 0.148.0)**, with Vehicle Framework: colonists trade at friendly towns for trucks with nobody aboard, and send them on their way, on a
+  hand-held where they stand if a station carries it on. One without a route kit
+  is driven by radio until it arrives.
 - **Satellite mail (0.144.0)**: a mail satellite takes letters, picture swaps and requests for scanned books to towns round the world and brings the answers
   back; a transfer pauses when it sets and goes on at its next pass. **What is aboard when a satellite dies is lost.** The passes window shows each
   satellite crossing your sky and what the pass carries.

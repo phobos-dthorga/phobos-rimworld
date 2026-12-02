@@ -21,4 +21,12 @@
     <reportString>sending a vehicle on its way by radio at TargetA.</reportString>
     <casualInterruptible>false</casualInterruptible>
   </JobDef>
+
+  <!-- Radio 0.148.0: one with no route kit is driven all the way (the owner's answer of 3 Dec 2026). -->
+  <JobDef>
+    <defName>PhobosRadio_DriveByRadio</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosRadioTrade</driverClass>
+    <reportString>driving a vehicle by radio at TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
 </Defs>

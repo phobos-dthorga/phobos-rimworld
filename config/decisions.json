@@ -2,51 +2,30 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "road-order-how-much-radio",
+      "id": "road-order-drive-by-handheld",
       "asked": "2026-12-03",
-      "from": "docs/development/autonomous-vehicles.md, step 12 (Framework 0.407.0, Radio 0.146.0)",
-      "question": "Sending a crewless truck across the world map: how much does it need from somebody on the radio?",
-      "context": "Built so far: one colonist tells it where to go and is free again at once. The truck then drives itself, with a route kit or a remote control kit, and keeps to radio reach by the supply runs' two settings.",
+      "from": "docs/development/autonomous-vehicles.md, step 12 (Framework 0.408.0, Radio 0.148.0)",
+      "question": "May a colonist drive a truck across the world from their hand-held, going on with other work?",
+      "context": "A truck without a route kit needs an operator until it arrives. Built so far: they sit at a station, or use their caravan's radio. A hand-held is enough for the one call a route kit needs, and for trading.",
       "options": [
         {
-          "id": "one-call",
-          "label": "One call, then it drives itself",
-          "detail": "Either kit will do. As built."
+          "id": "station-only",
+          "label": "No, at a station or in a caravan",
+          "detail": "Driving takes somebody's whole attention, as it does on a map. As built."
         },
         {
-          "id": "operator-for-remote",
-          "label": "A remote-control truck needs an operator all the way",
-          "detail": "A truck with only the remote control kit keeps a colonist at a station for the whole journey, as on a map. A route kit still needs one call."
+          "id": "handheld-too",
+          "label": "Yes, on a hand-held as well",
+          "detail": "They go on with their work while the truck drives. A route kit is then worth little."
         },
         {
-          "id": "no-call-in-reach",
-          "label": "No call in reach of home",
-          "detail": "A truck in radio reach of home goes at once with nobody called; a colonist is called only where it is not."
+          "id": "handheld-slower",
+          "label": "Yes, but they work slower meanwhile",
+          "detail": "As for the radio calls beside work that already cost attention."
         }
       ],
-      "lean": "one-call",
-      "why": "It is what you described, and a journey of days would take a colonist out of the colony for days."
-    },
-    {
-      "id": "road-order-ends-run",
-      "asked": "2026-12-03",
-      "from": "docs/development/autonomous-vehicles.md, step 12 (Framework 0.407.0)",
-      "question": "You send a truck on a supply run somewhere that is not one of its stops. What happens to its run?",
-      "context": "Built so far: the run ends with a message, its stops are kept, and Start the run takes it up again. An order to one of its own stops never ends it.",
-      "options": [
-        {
-          "id": "ends",
-          "label": "The run ends, its stops kept",
-          "detail": "The truck stays where you sent it until you say otherwise. As built."
-        },
-        {
-          "id": "resumes",
-          "label": "It goes there, then takes up its run again",
-          "detail": "It waits there a while (a game day, as at a town) and then drives on to its next stop by itself."
-        }
-      ],
-      "lean": "ends",
-      "why": "A truck that drives away again from where you put it is the surprise you reported on 3 December."
+      "lean": "station-only",
+      "why": "You chose for maps that a colonist works the console, and it is what makes the route kit worth fitting."
     }
   ]
 }

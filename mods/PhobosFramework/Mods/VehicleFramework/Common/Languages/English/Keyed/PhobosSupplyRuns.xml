@@ -37,7 +37,9 @@
   <!-- What it does -->
   <PhobosSupplyRun_Started>{VEHICLE} sets off on its supply run of {COUNT} stops.</PhobosSupplyRun_Started>
   <PhobosSupplyRun_Stopped>{VEHICLE}'s supply run is stopped.</PhobosSupplyRun_Stopped>
-  <PhobosSupplyRun_EndedByHand>{VEHICLE} is sent somewhere that is not one of its stops, so its supply run is ended. Its stops are kept for next time.</PhobosSupplyRun_EndedByHand>
+  <PhobosSupplyRun_Detour>{VEHICLE} goes to {PLACE} first, stays there for a day, and then takes up its supply run again at {STOP}.</PhobosSupplyRun_Detour>
+  <PhobosSupplyRun_DoingDetour>Going to {PLACE} as ordered, then back to its supply run at {STOP}.</PhobosSupplyRun_DoingDetour>
+  <PhobosSupplyRun_DoingDetourStay>Staying at {PLACE} as ordered for a day, then back to its supply run at {STOP}.</PhobosSupplyRun_DoingDetourStay>
   <PhobosSupplyRun_Waits>{VEHICLE}'s supply run waits: {REASON}</PhobosSupplyRun_Waits>
   <PhobosSupplyRun_Deliver>{VEHICLE} delivered its load at {PLACE}: {COUNT} things.</PhobosSupplyRun_Deliver>
   <PhobosSupplyRun_Fetch>{VEHICLE} fetched {COUNT} things from {PLACE}.</PhobosSupplyRun_Fetch>

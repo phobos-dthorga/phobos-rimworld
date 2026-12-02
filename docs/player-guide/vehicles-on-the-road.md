@@ -458,13 +458,17 @@ load as a gift** or only waits. **Start the run** and it goes round and round.
 **Select it on the world map and right-click where it should go**, as any caravan (from Framework 0.407.0). Select several and send them together.
 
 - **Every vehicle in it needs a working route kit or remote control kit**, fuel, and some charge in its battery.
-- **With D'thorga Radio Framework, somebody tells it by radio.** Anyone free will do, and they are called by themselves: on their **hand-held** where they
-  stand if it reaches a station that can carry the call on, else from a caravan's radio, else by walking to a station. They are free again at once.
-  Without that mod, or with its setting off, the truck goes by itself (with the mod, only in radio reach of home).
+- **With a route kit in each, one radio call is enough** (with D'thorga Radio Framework), and it drives the whole way by itself. Anyone free will do, and
+  they are called by themselves: on their **hand-held** where they stand if it reaches a station that can carry the call on, else from a caravan's radio,
+  else by walking to a station. They are free again at once.
+- **With only a remote control kit, somebody drives it by radio until it arrives** (from 0.408.0): a colonist with **Remote operation** work switched on sits
+  at a station, or uses their caravan's radio, and can drive two at once. Fit a route kit to spare them.
+- **If nobody drives it any more**, it stands still, and after a game hour does what its button **If the link is lost** says: **hold** (the default), **come
+  back** to where it set off, or **carry on**. Select it on the world map to choose.
+- **Without D'thorga Radio Framework, or with its setting off**, a truck with a route kit goes by itself (with the mod, only in radio reach of home).
 - **If it cannot go, a message and its own panel say why**: no radio reaches it, nobody is free, its battery is flat, the kit is broken. It goes as soon as that changes.
-- **On the road it keeps to radio reach** by the supply runs' two settings: out of reach it **holds** (the default), **carries on** or **turns back**.
-- **On a supply run**: right-click one of its own stops and the run goes there now. Right-click **anywhere else and the run ends**, its stops kept;
-  **Start the run** takes it up again.
+- **On a supply run**: right-click one of its own stops and the run goes there now. Right-click **anywhere else and it goes there first**, stays a day, and
+  then **takes up its run again** by itself. To keep it there, stop the run.
 - **Trucks with nobody aboard in a convoy that has people** still wait for drivers.
 
 ### Help from a friendly town

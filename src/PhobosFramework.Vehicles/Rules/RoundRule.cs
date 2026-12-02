@@ -19,6 +19,10 @@ public static class RoundRule
     /// a game day, so there is time to open the trade.</summary>
     public const float DefaultTradeWaitHours = 24f;
 
+    /// <summary>How long a truck on a supply run stays where the player sent it by hand, when that is not one of its stops, before it takes up its run
+    /// again, hours (Framework 0.408.0; the owner's answer of 3 Dec 2026: a game day, as at a town).</summary>
+    public const float DetourWaitHours = 24f;
+
     /// <summary>
     /// Whether a truck standing still, short of the stop it was making for, has arrived at another of its stops (Framework 0.404.0): it stands on
     /// one, and it has been elsewhere since it last left there. The player sent it back by hand, so it stays its time rather than driving on at once.

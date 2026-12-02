@@ -113,6 +113,12 @@ public abstract class RadioDuty
     /// <summary>Whether the colonist called for <paramref name="lead"/> can do this one too.</summary>
     protected internal abstract bool MayJoin(RadioDuty lead);
 
+    /// <summary>Whether its far end may drive out of reach of a colonist it shares with another duty.</summary>
+    protected internal virtual bool Moves => false;
+
+    /// <summary>Whether it can be done this way at all.</summary>
+    protected internal virtual bool MayUse(DutyWay way) => true;
+
     /// <summary>A station that reaches it some way other than by voice to its far ends.</summary>
     protected internal virtual bool AlsoReaches(Thing station, DutyWay way) => false;
 

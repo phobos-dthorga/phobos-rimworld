@@ -417,10 +417,22 @@ public sealed class CompPhobosRemoteControl : VehicleComp
             if (Seen.Wants("vehicles.remote-why", vehicle, "kit")) Seen.Note("vehicles.remote-why", vehicle, reason, "kit");
             yield return off;
         }
-        yield return new Command_Action
+        yield return ChoiceButton("PhobosRemote_GizmoLostDesc".Translate());
+    }
+
+    /// <summary>On the world map (Framework 0.408.0): its standing order for a lost link, which an operated convoy follows there too.</summary>
+    public override IEnumerable<Gizmo> CompCaravanGizmos()
+    {
+        foreach (var gizmo in base.CompCaravanGizmos()) yield return gizmo;
+        if (Vehicle.Faction == Faction.OfPlayer && RemoteControl.On && RemoteControl.CarriedStationSource(Vehicle) != null)
+            yield return ChoiceButton("PhobosRemote_GizmoLostRoadDesc".Translate(Vehicle.LabelShort.Named("VEHICLE")));
+    }
+
+    Command_Action ChoiceButton(string desc) =>
+        new()
         {
             defaultLabel = ChoiceLabel(choice),
-            defaultDesc = "PhobosRemote_GizmoLostDesc".Translate(),
+            defaultDesc = desc,
             icon = SystemIcons.For("Phobos/VehicleSystems/Remote/LostLink"),
             action = () => Find.WindowStack.Add(new FloatMenu(new List<FloatMenuOption>
             {
@@ -429,7 +441,6 @@ public sealed class CompPhobosRemoteControl : VehicleComp
                 new("PhobosRemote_ChoiceCarryOn".Translate(), () => SetChoice(LostLinkChoice.CarryOn)),
             })),
         };
-    }
 
     static string ChoiceLabel(LostLinkChoice choice) => choice switch
     {

@@ -466,9 +466,10 @@ Only a colonist with no hand-held in touch still walks to a desk.
 - **Nobody reaches, or nobody is free**: the vehicle goes on after its wait and says why. A **relay** or a better aerial is the first
   answer to reach.
 - **Sending a vehicle on its way** works the same (from 0.146.0): right-click a place for a truck with nobody aboard, and anyone free who reaches it by radio sends it.
+  **One without a route kit is driven by radio until it arrives** (from 0.148.0), by someone who does **Remote operation** work, at a station or in a caravan with a radio.
   More in [sending a truck with nobody aboard](vehicles-on-the-road.md#sending-a-truck-with-nobody-aboard).
 - **Setting**: **Colonists trade for and send crewless vehicles by radio** (on by default; the network's calls in the radio's settings). Off,
-  those stops only wait, and a truck with nobody aboard sets off by itself only in reach of home.
+  those stops only wait, and a truck with nobody aboard sets off by itself only with a route kit and in reach of home.
 
 ## Radio watch and standing orders (from 0.73.0)
 

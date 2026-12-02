@@ -12,6 +12,10 @@ public static class TradeByRadioDefOf
     public static JobDef PhobosRadio_TradeByRadio = null!;
     /// <summary>Sending a convoy with nobody aboard on its way (Radio 0.146.0): the same job at the desk, its own words.</summary>
     public static JobDef PhobosRadio_SendByRadio = null!;
+    /// <summary>Driving one that has no route kit, until it arrives (Radio 0.148.0).</summary>
+    public static JobDef PhobosRadio_DriveByRadio = null!;
+    /// <summary>The work type whose people drive vehicles by radio, on a map and across the world.</summary>
+    public static WorkTypeDef PhobosRadio_RemoteOperation = null!;
 
     static TradeByRadioDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(TradeByRadioDefOf));
 }
@@ -39,7 +43,7 @@ public class JobGiver_PhobosRadioTrade : ThinkNode_JobGiver
 }
 
 /// <summary>
-/// A colonist on the line for a trade by radio (Radio 0.136.0), or sending a vehicle on its way, which is over at a word (0.146.0): they walk to the station, sit, take a channel, and hold the line while the
+/// A colonist on the line for a trade by radio (Radio 0.136.0), sending a vehicle on its way, which is over at a word, or driving one (0.148.0): they walk to the station, sit, take a channel, and hold the line while the
 /// vehicle waits at the town; seated, the duty list counts them on the line and sends its letter once. The job ends when the trade is over
 /// or someone else is called; leaving takes them off the line until they are back.
 /// </summary>

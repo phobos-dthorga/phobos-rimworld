@@ -10,8 +10,8 @@ Since then (26 Nov 2026): loops work at their stops (Framework 0.299.0 to 0.305.
 buttons' own pictures (queued for night 16), crewless rounds, and the turret radio's measurement.
 Nothing is tested in game. [Step 10, crewless trucks in a caravan](#step-10-crewless-trucks-in-a-caravan-designed-1-dec-2026-not-built), is designed (the owner's cards of 1 Dec 2026), not built.
 [Step 11, trading by radio](#step-11-trading-by-radio-designed-1-dec-2026), is built (Framework 0.400.0, Radio 0.136.0; the owner's cards of 1 Dec 2026). The owner, 3 Dec 2026: "trading by proxy works fantastically well".
-[Step 12, sending crewless trucks by hand](#step-12-sending-crewless-trucks-by-hand-3-dec-2026), and trades and orders on a hand-held, are built (Framework 0.407.0,
-Radio 0.146.0; the owner's word of 3 Dec 2026), not yet tested in game.
+[Step 12, sending crewless trucks by hand](#step-12-sending-crewless-trucks-by-hand-3-dec-2026), and trades and orders on a hand-held, are built (Framework 0.407.0
+and 0.408.0, Radio 0.146.0 and 0.148.0; the owner's word and two answers of 3 Dec 2026), not yet tested in game.
 
 The owner, 24 Nov 2026: "the real feature I wish to implement soon is autonomous vehicles and perhaps their weapon systems too, all
 via our radio framework." **[O]** It builds on what the owner chose on 18 and 19 Nov 2026 in
@@ -894,6 +894,13 @@ that happen, then that's handled automatically by ordering someone to approach s
 [...] Also, if colonists have all the kit necessary on their persons and a relay is near and has the necessary signal conditions, they should be
 able to skip the steps for having to travel to a radio station; they can do what's required wherever they are by radio relay(s)." **[O]**
 
+The owner's two answers of the same day, on the Companion's Decisions page **[O]**:
+
+- **How much radio it needs**: "It depends on whether the Route Kit is installed or not. A singular call gets it started but then the Route Kit can
+  takeover for the duration. Without the Route Kit, a radio link and operator is needed for the entire duration as otherwise, the vehicle in question
+  will either stop and wait, or turn back, depending on which standing orders the player has given it."
+- **An order that takes a truck off its supply run**: "It goes there, then takes up its run again" (a game day's stay, as at a town).
+
 ### What went wrong [code: Vehicle Framework's source; the owner's save]
 
 - **Vehicle Framework takes a right-click for a convoy with nobody aboard**, marks it as travelling, and never moves it: its pather stands still while
@@ -906,31 +913,40 @@ able to skip the steps for having to travel to a radio station; they can do what
 flowchart TD
     A["Right-click a place on the world map<br/>with a convoy that has nobody aboard"] --> B{"On a supply run?"}
     B -- "the place is one of its stops" --> C["The run goes there now"]
-    B -- "it is not" --> D["The run ends, its stops kept"]
+    B -- "it is not" --> D["The run goes there first,<br/>stays a game day,<br/>then takes up its stops"]
     B -- "no run" --> E{"Kit working,<br/>fuel in the tank?"}
-    D --> E
     E -- no --> F["Says why, and waits"]
-    E -- yes --> G{"Who reaches it by radio?"}
-    G -- "a hand-held, through a station" --> H["Sent at once,<br/>their work goes on"]
-    G -- "a caravan's radio" --> H
-    G -- "a station" --> I["A colonist walks to it<br/>and sends the truck"]
-    G -- nobody --> F
-    H --> J["It drives there by itself,<br/>answering to radio reach"]
-    I --> J
+    E -- yes --> K{"A route kit in every vehicle<br/>without a driver?"}
+    K -- yes --> G["One call, by whoever has<br/>the least trouble"]
+    G --> J["It drives there by itself"]
+    K -- no --> I["An operator at a station,<br/>or in a caravan with a radio"]
+    I --> L["They drive it until it arrives"]
+    L -- "no operator for a game hour" --> M["Its standing order:<br/>hold, come back or carry on"]
+    M -- "somebody is back, after a hold" --> L
 ```
 
 - **The order is the game's own** [O]: select, right-click. Several convoys selected together each wait for their own order, and one colonist
   sends them all.
-- **Every vehicle in it without a driver needs a working route kit or remote control kit.** Once told where to go, it drives itself with either.
-- **Who sends it**: any free colonist of the player's who can talk and hear (not a slave or a lodger), whatever their work settings. The least trouble
+- **Every vehicle in it without a driver needs a working route kit or remote control kit.**
+- **With a route kit in each, one call is enough** [O]: the kits drive it there, and no radio reach is asked of it on the way. The supply runs' two reach
+  settings stay the supply runs' own.
+- **With only the remote control kit in one of them, an operator drives it the whole way** [O]: somebody who does **Remote operation** work, at a station
+  or with their caravan's radio, up to the rules' two each (a convoy of several counts as one). Not on a hand-held [A]: on a map the owner
+  chose that "a colonist works the console" (24 Nov 2026). On the Decisions page.
+- **Without an operator it stands still at once, and after a game hour [A] follows that vehicle's standing order** [O], the button it has had since
+  remote driving: **hold** (the default), **come back** to where it set off, or **carry on**. The hour lets one operator relieve another. The button is on the
+  world map now too. Coming back or carrying on, it asks for nobody until it arrives.
+- **An operator leaves it for what ends a trade's call**: the draft, being very tired, starving, or no longer being able to. Somebody else is then called.
+- **Who sends one by a call**: any free colonist of the player's who can talk and hear (not a slave or a lodger), whatever their work settings. The least trouble
   first: one on a hand-held, then one in a caravan with a radio, then the nearest to a station that reaches. They are free again at once. Someone
   already on the line for a trade, whose radio reaches the truck, sends it too.
-- **On the road it answers to radio reach as a supply run does**, by the same two settings (all the way, or only to set off; hold, carry on or turn back).
-  Turning back is to where it was sent from. A hold keeps its route, and it drives on when reach returns.
-- **An order from a caravan's radio out of reach of home** is carried out with no more asked of the link: there was none to home to lose.
-- **A new order on the move, in reach, is heard at once**: somebody's word already drives it. Standing still or out of reach, it needs a person again.
-- **With the setting off, or without the Radio Framework**, nobody is called: it sets off by itself in reach of home (the Radio Framework present), or
-  anywhere (without it), as a crewless supply run does.
+- **A kit that breaks on the way** stops it or changes what it needs: a broken route kit with a working remote control kit calls an operator, and a mended
+  one lets them go. With neither, or with no fuel, it stops and says so.
+- **A new order on the move is heard at once** by its operator, or, driven by its route kit, in reach of home. Otherwise it needs a person again.
+- **On a supply run, an order to somewhere that is not a stop is a detour** [O]: it goes there first, stays a game day, and drives on to the stop it was making
+  for, or the next after the one it stood at. The run itself keeps to radio reach by its own settings; turning back for a lost link gives the detour up.
+- **With the setting off, or without the Radio Framework**, nobody is called: one with route kits sets off by itself in reach of home (the Radio Framework
+  present), or anywhere (without it), as a crewless supply run does. One that needs an operator cannot go, and says why.
 - **A convoy with people aboard but no driver is left to [step 10](#step-10-crewless-trucks-in-a-caravan-designed-1-dec-2026-not-built)**, and so are crewless
   trucks among driven ones.
 
@@ -949,8 +965,9 @@ any on its map; and at home for a colonist a vehicle's dual-band radio passes on
 ### The four questions
 
 - **What it lets the player do**: send a crewless truck anywhere a radio of theirs reaches it, with one right-click; trade and send trucks from
-  wherever a colonist stands with a hand-held.
+  wherever a colonist stands with a hand-held; drive one without a route kit for as long as somebody sits at the radio.
 - **What it stops them doing**: ordering a truck that no radio reaches, whose kit is broken, or whose battery or tank is empty. It says which.
+  A truck without a route kit costs them a colonist for the whole journey.
 - **How it changes the way they play**: hand-helds and repeaters spare the negotiator the walk; a relay near a distant town is what brings a truck home.
 - **What outside notices**: the colonist called away, the channel taken, the truck on the road. No other faction acts on it.
 
@@ -966,9 +983,10 @@ relabelled: **Colonists trade for and send crewless vehicles by radio** (on by d
 
 ### Its cost (the radio's performance rule)
 
-- **For each vehicle convoy of the player's**: a field or two every 250 ticks, and at each order. A crewless one under way asks its kept reach home.
+- **For each vehicle convoy of the player's**: a field or two every 250 ticks, and at each order. A crewless one under way asks whether its kits work.
 - **While an order waits**: one duty on the trade's list, looked at every 250 ticks as a trade is. A choice also asks each free colonist's hand-held route,
   which compares stations; each station's reach is one relay search, kept a game hour.
+- **An operator driving one**: the same duty, its reach worked out again each game hour, and for a second convoy they drive as well.
 - **A held hand-held call**: looked at every 250 ticks with the other calls on the go.
 - **Measured** with `python scripts/perf.py` (asking first), together with step 11's.
 
@@ -1046,7 +1064,7 @@ relabelled: **Colonists trade for and send crewless vehicles by radio** (on by d
 | 7 | The route level (MV4) and mechanitor level (MV6) feeding the same comp. **Decided by card 25 Nov 2026** ([above](#step-7-the-route-and-mechanitor-levels-decided-25-nov-2026-not-built)): **7a, the route level, built in Framework 0.281.0**; **7b, the mechanitor level, built in Framework 0.282.0** | Framework | 3 |
 | 10 | Crewless trucks in a caravan, [above](#step-10-crewless-trucks-in-a-caravan-designed-1-dec-2026-not-built): **designed 1 Dec 2026, not built** | Framework, Radio | 3, 6, 7a |
 | 11 | Trading by radio, [above](#step-11-trading-by-radio-designed-1-dec-2026). **Built in Framework 0.400.0 and Radio 0.136.0** | Framework, Radio | 5, 7a |
-| 12 | Sending crewless trucks by hand, and duties on a hand-held, [above](#step-12-sending-crewless-trucks-by-hand-3-dec-2026). **Built in Framework 0.407.0 and Radio 0.146.0** | Framework, Radio | 11 |
+| 12 | Sending crewless trucks by hand, and duties on a hand-held, [above](#step-12-sending-crewless-trucks-by-hand-3-dec-2026). **Built in Framework 0.407.0 and 0.408.0, Radio 0.146.0 and 0.148.0** | Framework, Radio | 11 |
 | 8 | Keeping to radio cover, [above](#step-8-keeping-to-radio-cover-framework-02790-radio-0140). **Built in Framework 0.279.0 and Radio 0.14.0; its cost still to be measured** | Framework, Radio | 3 |
 
 **Test rows** come with each step. **Settings**, as listed under risks, come with step 3 and step 6.

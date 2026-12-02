@@ -16,8 +16,8 @@ namespace Phobos.Radio.Services;
 /// <item><b>Trade</b> (<see cref="TradeDuty"/>): a vehicle with nobody aboard at a friendly town. The colony's best negotiator who can reach it is
 /// called at once, as a doctor is to a patient (the owner's card: anyone, whatever their work settings; never from sleep, starvation, a fight or
 /// the draft).</item>
-/// <item><b>Order</b> (Radio 0.146.0): a convoy with nobody aboard that the player ordered somewhere on the world map. Any free colonist sends it on
-/// its way, and is free again at once.</item>
+/// <item><b>Order</b> (Radio 0.146.0): a convoy with nobody aboard that the player ordered somewhere on the world map. Any free colonist sends one with
+/// a route kit on its way, and is free again at once; one without it has an operator until it arrives (0.148.0).</item>
 /// <item><b>Drive</b>: a station serving a vehicle with nobody working it (Radio 0.12.0), read here by the "Remote operation" work, which still
 /// calls by its own work type and priorities.</item>
 /// </list>
@@ -216,7 +216,8 @@ public static class RadioDuties
     {
         Pawn pawn = lead.Called!;
         duty.Follows = lead;
-        (duty.Called, duty.Station, duty.FromCaravan, duty.Way) = (pawn, lead.Station, lead.FromCaravan, lead.Way);
+        (duty.Called, duty.Station, duty.FromCaravan, duty.Way, duty.ReachTick) =
+            (pawn, lead.Station, lead.FromCaravan, lead.Way, Find.TickManager.TicksGame);
         duty.Why = null;
         // Done at a word by someone on the line already: that says it.
         if (!lead.OnLine || duty.HoldsLine) Messages.Message(duty.JoinedText(pawn), new LookTargets(pawn), MessageTypeDefOf.NeutralEvent, false);
@@ -249,9 +250,17 @@ public static class RadioDuties
 
     static void Keep(RadioDuty duty)
     {
-        // The one it shares a colonist with looks after them, and lets this one go with them.
-        if (duty.Follows != null) return;
         int now = Find.TickManager.TicksGame;
+        if (duty.Follows is { } lead)
+        {
+            // The one it shares a colonist with looks after them, and lets this one go with them. Only its own reach is looked at here: two convoys
+            // driven by one operator part ways (Radio 0.148.0).
+            if (!duty.Moves || now - duty.ReachTick < ReachKeepTicks) return;
+            duty.ReachTick = now;
+            duty.Reach.Forget((object?)lead.FromCaravan ?? lead.Station!);
+            if (ReachesFromPlaceOf(lead, duty)) return;
+            Release(duty);
+        }
         if (duty.Called is { } pawn)
         {
             bool still = duty.Way switch
@@ -300,6 +309,7 @@ public static class RadioDuties
             // Radio 0.146.0 (the owner's word of 3 Dec 2026): on their hand-held where they are, with no walk to a station.
             foreach (Pawn pawn in able)
             {
+                if (!duty.MayUse(DutyWay.Handheld)) break;
                 float score = duty.Score(pawn, DutyWay.Handheld, null);
                 if (score <= bestScore || duty.HungUp.Contains(pawn) || RadioRoutes.OnTheGo(pawn, duty.GoNeeds, out Thing? carrier) != null || carrier == null) continue;
                 (best, bestStation, bestCaravan, bestWay, bestScore) = (pawn, carrier, null, DutyWay.Handheld, score);
@@ -375,6 +385,9 @@ public static class RadioDuties
         }
         return false;
     });
+
+    /// <summary>How many duties the colonist called for this one serves, itself among them.</summary>
+    public static int SharedBy(RadioDuty lead) => 1 + duties.Count(d => d.Follows == lead);
 
     /// <summary>Whether someone already called for another duty reaches this one's far end from where they are on the radio.</summary>
     public static bool ReachesFromPlaceOf(RadioDuty lead, RadioDuty duty) =>

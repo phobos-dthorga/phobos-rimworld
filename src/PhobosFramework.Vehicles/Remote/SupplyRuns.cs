@@ -63,6 +63,10 @@ public sealed class SupplyStop : IExposable
     /// <summary>How many of this kind its loading list asks for.</summary>
     public int LoadOf(ThingDef def) => load.FirstOrDefault(l => l.thingDef == def)?.count ?? 0;
 
+    /// <summary>Any tile as a stop would name it: the place on it, or where it lies.</summary>
+    public static string LabelOf(PlanetTile tile) =>
+        new SupplyStop { tile = tile, place = tile.Valid ? Find.WorldObjects.ObjectsAt(tile).OfType<MapParent>().FirstOrDefault() : null }.Label;
+
     public string Label => place != null && !place.Destroyed ? place.LabelCap
         : "PhobosRound_TileLabel".Translate(Find.WorldGrid.LongLatOf(tile).x.ToStringLongitude().Named("LONG"),
             Find.WorldGrid.LongLatOf(tile).y.ToStringLatitude().Named("LAT")).Resolve();
@@ -116,6 +120,11 @@ public sealed class CompPhobosSupplyRun : VehicleComp
     string? waitingWhy;
     /// <summary>The tile it set off from, until it has been seen on another (Framework 0.404.0): told from one sent back there by hand.</summary>
     PlanetTile leaving = PlanetTile.Invalid;
+    /// <summary>
+    /// Where the player sent it by hand that is not one of its stops (Framework 0.408.0; the owner's answer of 3 Dec 2026, "It goes there, then takes up its
+    /// run again"), or invalid. It goes there first, waits a game day, and then makes for <see cref="at"/>.
+    /// </summary>
+    PlanetTile detour = PlanetTile.Invalid;
     /// <summary>The edge cell it drives to before leaving a colony's map (Framework 0.332.0), or invalid.</summary>
     IntVec3 exitCell = IntVec3.Invalid;
     /// <summary>Whether colonists are loading it from its stop's list.</summary>
@@ -161,6 +170,7 @@ public sealed class CompPhobosSupplyRun : VehicleComp
         tradeAsk = null;
         tradeAsked = false;
         running = false;
+        detour = PlanetTile.Invalid;
         stops.Clear();
         at = -1;
         waitUntil = -1;
@@ -242,6 +252,7 @@ public sealed class CompPhobosSupplyRun : VehicleComp
         // Framework 0.407.0: on its way somewhere else by an earlier order, it is the run's from now.
         if (Vehicle.GetVehicleCaravan() is { vehiclePather: { Moving: true } pather }) pather.StopDead();
         running = true;
+        detour = PlanetTile.Invalid;
         at = -1;
         waitUntil = -1;
         waitingWhy = null;
@@ -255,6 +266,7 @@ public sealed class CompPhobosSupplyRun : VehicleComp
         tradeAsk = null;
         tradeAsked = false;
         running = false;
+        detour = PlanetTile.Invalid;
         waitUntil = -1;
         waitingWhy = null;
         heldForLink = false;
@@ -309,6 +321,14 @@ public sealed class CompPhobosSupplyRun : VehicleComp
     {
         Map map = Vehicle.Map;
         int here = stops.FindIndex(s => s.tile == map.Tile);
+        // Framework 0.408.0: on a map it was sent to by hand, it stays its time and then goes back to its run.
+        if (here < 0 && detour.Valid && detour == map.Tile)
+        {
+            if (!DetourOver()) return;
+            if (LeaveRefusal(null) is { } stays) Waits(stays);
+            else LeaveMap(map);
+            return;
+        }
         if (here < 0)
         {
             Waits("PhobosRound_WaitNotAtStop".Translate().Resolve());
@@ -361,7 +381,12 @@ public sealed class CompPhobosSupplyRun : VehicleComp
             if (Seen.Wants("vehicles.supply-run", Vehicle, "loaded")) Seen.Note("vehicles.supply-run", Vehicle, loaded ? "all" : "part", "loaded");
         }
         StopLoading();
-        // Framework 0.332.0: it drives to the map's edge before leaving, as any convoy does (Vehicle Framework's own exit spot).
+        LeaveMap(map);
+    }
+
+    /// <summary>Framework 0.332.0: it drives to the map's edge before leaving, as any convoy does (Vehicle Framework's own exit spot).</summary>
+    void LeaveMap(Map map)
+    {
         crewless = !RemoteControl.CrewDrives(Vehicle);
         if (!CellFinderExtended.TryFindBestExitSpot(Vehicle, out IntVec3 edge))
         {
@@ -385,7 +410,8 @@ public sealed class CompPhobosSupplyRun : VehicleComp
             exitCell = IntVec3.Invalid;
             parked = false;
             if (Seen.Wants("vehicles.supply-run", Vehicle, "edge")) Seen.Note("vehicles.supply-run", Vehicle, map.Parent.LabelCap, "edge");
-            int next = Next;
+            int next = detour.Valid ? at : Next;
+            detour = PlanetTile.Invalid;
             VehicleCaravan? convoy = CaravanHelper.ExitMapAndCreateVehicleCaravan(new Pawn[] { Vehicle }, Faction.OfPlayer, map.Tile, stops[next].tile, stops[next].tile, sendMessage: false);
             if (convoy == null)
             {
@@ -522,8 +548,37 @@ public sealed class CompPhobosSupplyRun : VehicleComp
         if (Vehicle.Spawned) Vehicle.Map.GetCachedMapComponent<VehicleReservationManager>().RemoveLister(Vehicle, ReservationType.LoadVehicle);
     }
 
+    /// <summary>Whether its stay where it was sent by hand is over; begun at the first look there.</summary>
+    bool DetourOver()
+    {
+        int now = Find.TickManager.TicksGame;
+        if (waitUntil < 0)
+        {
+            waitUntil = now + RoundRule.WaitTicks(RoundRule.DetourWaitHours);
+            waitingWhy = null;
+            if (Seen.Wants("vehicles.supply-run", Vehicle, "detour")) Seen.Note("vehicles.supply-run", Vehicle, SupplyStop.LabelOf(detour), "detour");
+        }
+        return RoundRule.WaitOver(now, waitUntil);
+    }
+
+    /// <summary>Takes up its way again: to where it was sent by hand, else to its stop.</summary>
+    void HeadOn(VehicleCaravan convoy)
+    {
+        if (!detour.Valid)
+        {
+            Head(convoy, at);
+            return;
+        }
+        waitUntil = -1;
+        waitingWhy = null;
+        heldForLink = false;
+        leaving = convoy.Tile;
+        convoy.vehiclePather.StartPath(detour, null, repathImmediately: true);
+    }
+
     void Head(VehicleCaravan convoy, int next)
     {
+        detour = PlanetTile.Invalid;
         at = next;
         waitUntil = -1;
         waitingWhy = null;
@@ -554,15 +609,11 @@ public sealed class CompPhobosSupplyRun : VehicleComp
         if (at < 0 || at >= stops.Count) at = Mathf.Max(0, stops.FindIndex(s => s.tile == convoy.Tile));
         bool moving = convoy.vehiclePather.Moving;
         // Framework 0.407.0: on its way by the player's own order, which a crewless truck had stood waiting on for ever.
-        if (moving)
-        {
-            TakeHandOrder(convoy);
-            if (!running) return;
-        }
+        if (moving) TakeHandOrder(convoy);
         if (convoy.Tile != leaving) leaving = PlanetTile.Invalid;
         // Framework 0.404.0 (the owner's report of 3 Dec 2026): sent back by hand to one of its stops, it has arrived there and stays its time.
         // Before, it was taken as stopped short of the stop it had been making for, and drove off again at once.
-        if (!moving && convoy.Tile != stops[at].tile)
+        if (!moving && !detour.Valid && convoy.Tile != stops[at].tile)
         {
             int here = stops.FindIndex(s => s.tile == convoy.Tile);
             if (RoundRule.ArrivedAtAnother(here, leaving == convoy.Tile))
@@ -585,7 +636,8 @@ public sealed class CompPhobosSupplyRun : VehicleComp
                     LostLink(convoy, "PhobosSupplyRun_LostHold");
                     return;
                 case SupplyRunLostLink.TurnBack:
-                    int back = (at - 1 + stops.Count) % stops.Count;
+                    // Sent somewhere else by hand, it gives that up and goes back to its run.
+                    int back = detour.Valid ? at : (at - 1 + stops.Count) % stops.Count;
                     LostLink(convoy, "PhobosSupplyRun_LostTurnBack");
                     Head(convoy, back);
                     return;
@@ -604,10 +656,23 @@ public sealed class CompPhobosSupplyRun : VehicleComp
             }
             heldForLink = false;
             Messages.Message("PhobosSupplyRun_LinkBack".Translate(Vehicle.LabelShort.Named("VEHICLE")), convoy, MessageTypeDefOf.PositiveEvent, false);
-            Head(convoy, at);
+            HeadOn(convoy);
             return;
         }
         if (moving) return;
+        if (detour.Valid)
+        {
+            if (convoy.Tile == detour && !DetourOver()) return;
+            if (LeaveRefusal(convoy) is { } stays)
+            {
+                Waits(stays);
+                return;
+            }
+            crewless = !RemoteControl.CrewDrives(Vehicle);
+            if (convoy.Tile == detour) Head(convoy, at);
+            else HeadOn(convoy);
+            return;
+        }
         if (convoy.Tile != target.tile)
         {
             // Stopped short (a load, a fight, the fuel): set off again for where it was going.
@@ -654,18 +719,22 @@ public sealed class CompPhobosSupplyRun : VehicleComp
 
     /// <summary>
     /// The player's own order to a convoy on its run (Framework 0.407.0; the owner's report of 3 Dec 2026, two crewless trucks that would go nowhere
-    /// after trading): to one of its stops, that is where the run goes now, crewless as it would; to anywhere else, the run ends, its stops kept,
-    /// and the order stands. Nothing while it drives its own leg.
+    /// after trading): to one of its stops, that is where the run goes now, crewless as it would; to anywhere else, it goes there first, and then takes
+    /// up its run again (0.408.0, the owner's answer of the same day). Nothing while it drives its own leg.
     /// </summary>
     internal void TakeHandOrder(VehicleCaravan convoy)
     {
         PlanetTile to = convoy.vehiclePather.Destination;
-        bool itsLeg = at >= 0 && at < stops.Count && stops[at].tile == to;
+        bool itsLeg = detour.Valid ? detour == to : at >= 0 && at < stops.Count && stops[at].tile == to;
         bool driven = crewless || RemoteControl.CrewDrives(Vehicle);
         if (itsLeg && driven) return;
-        int stop = itsLeg ? at : stops.FindIndex(s => s.tile == to);
-        if (stop != at)
+        if (!itsLeg)
         {
+            int stop = stops.FindIndex(s => s.tile == to);
+            bool stood = !detour.Valid && at >= 0 && at < stops.Count && convoy.Tile == stops[at].tile;
+            at = stop >= 0 ? stop : RoadOrderRule.StopAfterDetour(at, stops.Count, stood);
+            detour = stop >= 0 ? PlanetTile.Invalid : to;
+            leaving = convoy.Tile;
             if (tradeAsk != null) tradeAsk.Withdrawn = true;
             tradeAsk = null;
             tradeWhy = null;
@@ -673,18 +742,10 @@ public sealed class CompPhobosSupplyRun : VehicleComp
             waitUntil = -1;
             waitingWhy = null;
             heldForLink = false;
+            if (detour.Valid)
+                Messages.Message("PhobosSupplyRun_Detour".Translate(Vehicle.LabelShort.Named("VEHICLE"), SupplyStop.LabelOf(to).Named("PLACE"),
+                    stops[at].Label.Named("STOP")), convoy, MessageTypeDefOf.NeutralEvent, false);
         }
-        if (stop < 0)
-        {
-            running = false;
-            Messages.Message("PhobosSupplyRun_EndedByHand".Translate(Vehicle.LabelShort.Named("VEHICLE")), convoy, MessageTypeDefOf.NeutralEvent, false);
-            if (Seen.Wants("vehicles.supply-run", Vehicle, "ended-by-hand")) Seen.Note("vehicles.supply-run", Vehicle, null, "ended-by-hand");
-            if (crewless) RoadOrders.TakeOver(convoy);
-            crewless = false;
-            return;
-        }
-        if (stop != at) leaving = convoy.Tile;
-        at = stop;
         if (driven) return;
         if (LeaveRefusal(convoy) is { } why)
         {
@@ -693,7 +754,7 @@ public sealed class CompPhobosSupplyRun : VehicleComp
         }
         crewless = true;
         waitingWhy = null;
-        if (Seen.Wants("vehicles.supply-run", Vehicle, "by-hand")) Seen.Note("vehicles.supply-run", Vehicle, stops[at].Label, "by-hand");
+        if (Seen.Wants("vehicles.supply-run", Vehicle, "by-hand")) Seen.Note("vehicles.supply-run", Vehicle, SupplyStop.LabelOf(to), "by-hand");
     }
 
     void LostLink(VehicleCaravan convoy, string key)
@@ -778,6 +839,9 @@ public sealed class CompPhobosSupplyRun : VehicleComp
             if (!running || stops.Count == 0) return null;
             if (waitingWhy != null) return "PhobosSupplyRun_DoingWaiting".Translate(waitingWhy.Named("REASON")).Resolve();
             SupplyStop stop = stops[Mathf.Clamp(at, 0, stops.Count - 1)];
+            if (detour.Valid)
+                return (waitUntil >= 0 ? "PhobosSupplyRun_DoingDetourStay" : "PhobosSupplyRun_DoingDetour").Translate(SupplyStop.LabelOf(detour).Named("PLACE"),
+                    stop.Label.Named("STOP")).Resolve();
             return (crewless ? "PhobosSupplyRun_DoingCrewless" : "PhobosSupplyRun_Doing").Translate(stop.Label.Named("PLACE")).Resolve();
         }
     }
@@ -839,6 +903,7 @@ public sealed class CompPhobosSupplyRun : VehicleComp
         Scribe_Values.Look(ref parkTarget, "PhobosRunParkTarget", IntVec3.Invalid);
         Scribe_Values.Look(ref parked, "PhobosRunParked");
         Scribe_Values.Look(ref leaving, "PhobosRunLeaving", PlanetTile.Invalid);
+        Scribe_Values.Look(ref detour, "PhobosRunDetour", PlanetTile.Invalid);
         if (Scribe.mode == LoadSaveMode.PostLoadInit) stops ??= new List<SupplyStop>();
     }
 }

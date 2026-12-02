@@ -23,6 +23,24 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The README is slimmer**: what the mod needs, its real gotchas, what it adds with its figures, its settings and links; the
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
+## [0.148.0] - 2026-12-03 - Draft
+
+Colonists drive crewless trucks across the world by radio (the owner's answer of 3 Dec 2026). Needs D'thorga Framework 0.408.0. Not yet tested in game.
+
+### Added
+
+- **A truck without a route kit is driven by radio until it arrives.** Right-click a place on the world map for one with only a remote control kit, and somebody who
+  does Remote operation work is called to a station that reaches it, or drives it with their caravan's radio. One colonist drives two. A truck with a route kit still
+  needs one call.
+
+### Changed
+
+- **With the setting for calling colonists off, a truck with only a remote control kit stays where it is and says why.** The setting's tooltip says so.
+
+### For modders
+
+- A RadioDuty can refuse a way of doing it (MayUse), and can say its far end moves (Moves), so its reach is looked at while it shares a colonist.
+
 ## [0.147.0] - 2026-12-03 - Draft
 
 The HF bands tab's new look, and an HF forecast that counts how strong the signal is

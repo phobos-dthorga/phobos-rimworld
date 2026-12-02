@@ -6,30 +6,57 @@ namespace Phobos.Framework.Vehicles.Rules.Tests;
 /// <summary>The player's own order to a convoy with nobody aboard (Framework 0.407.0).</summary>
 public class RoadOrderRuleTests
 {
-    [Theory]
-    // In reach it drives, whatever the settings.
-    [InlineData(false, false, true, true, false, false, RoadOrderStep.Drive)]
-    [InlineData(false, false, true, true, true, false, RoadOrderStep.Drive)]
-    // Out of reach, by the lost-link setting.
-    [InlineData(false, false, false, true, false, false, RoadOrderStep.Hold)]
-    [InlineData(false, false, false, true, true, false, RoadOrderStep.TurnBack)]
-    [InlineData(false, false, false, true, false, true, RoadOrderStep.CarryOn)]
-    // Reach asked only to set off, or it already goes alone: it drives on.
-    [InlineData(false, false, false, false, false, false, RoadOrderStep.Drive)]
-    [InlineData(false, true, false, true, false, false, RoadOrderStep.Drive)]
-    // Held: stays until reach comes back, or the setting no longer asks for it.
-    [InlineData(true, false, false, true, false, false, RoadOrderStep.StayHeld)]
-    [InlineData(true, false, false, true, true, false, RoadOrderStep.StayHeld)]
-    [InlineData(true, false, true, true, false, false, RoadOrderStep.DriveAgain)]
-    [InlineData(true, false, false, false, false, false, RoadOrderStep.DriveAgain)]
-    public void AnswersToReachAsTheSettingsSay(bool held, bool goesAlone, bool inTouch, bool allTheWay, bool turnBack, bool carryOn, RoadOrderStep expected) =>
-        Assert.Equal(expected, RoadOrderRule.Next(held, goesAlone, inTouch, allTheWay, turnBack, carryOn));
+    const int Soon = RoadOrderRule.ReliefTicks - 1;
+    const int Long = RoadOrderRule.ReliefTicks;
 
     [Theory]
-    [InlineData(true, true, true, true)]
-    [InlineData(true, true, false, false)]
-    [InlineData(true, false, true, false)]
-    [InlineData(false, true, true, false)]
-    public void ANewOrderIsHeardAtOnceOnlyOnTheMoveAndInReach(bool sent, bool wasMoving, bool inTouch, bool expected) =>
-        Assert.Equal(expected, RoadOrderRule.HeardOnTheMove(sent, wasMoving, inTouch));
+    // Somebody at its controls: it drives, whatever its standing order.
+    [InlineData(false, true, 0, LostLinkChoice.Hold, RoadOrderStep.Drive)]
+    [InlineData(false, true, 0, LostLinkChoice.ComeBack, RoadOrderStep.Drive)]
+    // Nobody for a moment: it stands, and nothing is acted on.
+    [InlineData(false, false, 0, LostLinkChoice.Hold, RoadOrderStep.Stand)]
+    [InlineData(false, false, Soon, LostLinkChoice.ComeBack, RoadOrderStep.Stand)]
+    [InlineData(false, false, Soon, LostLinkChoice.CarryOn, RoadOrderStep.Stand)]
+    // Too long: by its standing order.
+    [InlineData(false, false, Long, LostLinkChoice.Hold, RoadOrderStep.Hold)]
+    [InlineData(false, false, Long, LostLinkChoice.ComeBack, RoadOrderStep.TurnBack)]
+    [InlineData(false, false, Long, LostLinkChoice.CarryOn, RoadOrderStep.CarryOn)]
+    // Held: until somebody is back.
+    [InlineData(true, false, Long, LostLinkChoice.Hold, RoadOrderStep.StayHeld)]
+    [InlineData(true, false, Long, LostLinkChoice.ComeBack, RoadOrderStep.StayHeld)]
+    [InlineData(true, true, 0, LostLinkChoice.Hold, RoadOrderStep.DriveAgain)]
+    public void AnOperatedConvoyFollowsItsStandingOrder(bool held, bool operated, int lostFor, LostLinkChoice choice, RoadOrderStep expected) =>
+        Assert.Equal(expected, RoadOrderRule.Next(held, operated, lostFor, choice));
+
+    [Theory]
+    [InlineData(RoadOrderStep.Drive, false)]
+    [InlineData(RoadOrderStep.DriveAgain, false)]
+    [InlineData(RoadOrderStep.TurnBack, false)]
+    [InlineData(RoadOrderStep.CarryOn, false)]
+    [InlineData(RoadOrderStep.Stand, true)]
+    [InlineData(RoadOrderStep.StayHeld, true)]
+    [InlineData(RoadOrderStep.Hold, true)]
+    public void ItStandsStillOnlyWhileItWaits(RoadOrderStep step, bool expected) => Assert.Equal(expected, RoadOrderRule.Stands(step));
+
+    [Theory]
+    // Driven by its route kit: in reach.
+    [InlineData(true, true, false, false, true, true)]
+    [InlineData(true, true, false, false, false, false)]
+    // Driven by an operator: while there is one.
+    [InlineData(true, true, true, true, false, true)]
+    [InlineData(true, true, true, false, true, false)]
+    // Standing still, or never sent: somebody has to tell it.
+    [InlineData(true, false, false, false, true, false)]
+    [InlineData(false, true, false, false, true, false)]
+    public void ANewOrderIsHeardAtOnceOnlyByWhoeverDrivesIt(bool sent, bool wasMoving, bool operatorNeeded, bool operated, bool inTouch, bool expected) =>
+        Assert.Equal(expected, RoadOrderRule.HeardOnTheMove(sent, wasMoving, operatorNeeded, operated, inTouch));
+
+    [Theory]
+    [InlineData(1, 3, false, 1)]
+    [InlineData(1, 3, true, 2)]
+    [InlineData(2, 3, true, 0)]
+    [InlineData(-1, 3, false, 0)]
+    [InlineData(0, 0, true, -1)]
+    public void ARunTakesUpWhereItWasInterrupted(int at, int stops, bool stoodAtIt, int expected) =>
+        Assert.Equal(expected, RoadOrderRule.StopAfterDetour(at, stops, stoodAtIt));
 }

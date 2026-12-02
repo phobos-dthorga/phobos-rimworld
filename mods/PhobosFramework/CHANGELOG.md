@@ -25,6 +25,28 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.408.0] - 2026-12-03 - Draft
+
+How much radio a crewless truck needs, and what happens to its supply run (the owner's two answers of 3 Dec 2026). Not yet tested in game.
+
+### Added
+
+- **The button If the link is lost is on the world map too**, for a vehicle with a remote control kit. It says what the vehicle does there when nobody drives it by
+  radio: hold, come back to where it set off, or carry on.
+
+### Changed
+
+- **One call is enough only for a route kit.** A truck with nobody aboard and a route kit drives to where you sent it by itself, with no radio reach asked of it on the
+  way. One with only a remote control kit needs somebody at the radio until it arrives (D'thorga Radio Framework 0.148.0). Without them it stands still, and after a
+  game hour follows its button.
+- **A supply run sent somewhere else goes there first, then takes up its run again.** It stays there a game day and drives on to the stop it was making for. It no
+  longer ends the run.
+- **A crewless truck that cannot go on says why on the way too**: a broken kit, or no fuel.
+
+### For modders
+
+- RoadOrder says whether it needs an operator, and has Leave for when they go; its Shown is a VehiclePawn.
+
 ## [0.407.0] - 2026-12-03 - Draft
 
 Crewless trucks go where you right-click (the owner's report of 3 Dec 2026, two trucks that would not leave a town). Not yet tested in game.
