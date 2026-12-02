@@ -34,6 +34,15 @@ public sealed class WorldLinkPath
     /// <summary>How far the deciding ground is from A, in metres.</summary>
     public readonly double EdgeFromAMetres;
 
+    /// <summary>
+    /// Whether this hop's metres are the radio's squeezed world (Radio 0.136.2): along the ground, at the rules' metresPerWorldTile. A slant to
+    /// orbit and a hop between satellites are real metres already.
+    /// </summary>
+    public bool Squeezed => !SpacePath.HasSpaceNode(A, B) && WorldPlaces.SameLayer(A.Tile, B.Tile);
+
+    /// <summary>A length along this hop in the kilometres a vehicle would travel.</summary>
+    public double RealKm(double metres) => Squeezed ? WorldDistance.KmOfTiles(metres / RadioRulesDef.Current.metresPerWorldTile) : metres / 1000.0;
+
     public bool OverHorizon => Metres > HorizonMetres;
     public LinkOutcome Outcome => Link?.Outcome ?? LinkOutcome.NoContact;
 

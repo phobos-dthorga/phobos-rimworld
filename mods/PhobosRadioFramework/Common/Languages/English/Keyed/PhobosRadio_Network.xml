@@ -20,7 +20,7 @@
   <PhobosRadioRollCall_NoStation>There is no working radio station on this map.</PhobosRadioRollCall_NoStation>
   <PhobosRadioRollCall_NoWatch>No roll call at {COLONY}: nobody was on watch at the radio.</PhobosRadioRollCall_NoWatch>
   <PhobosRadioRollCall_Heard>Roll call, by {OPERATOR}: {REPORT}</PhobosRadioRollCall_Heard>
-  <PhobosRadioRollCall_Report>{CARAVAN}, {PLACE}, {TILES} tiles {BEARING} of home: {FARES}.</PhobosRadioRollCall_Report>
+  <PhobosRadioRollCall_Report>{CARAVAN}, {PLACE}, {KM} km {BEARING} of home: {FARES}.</PhobosRadioRollCall_Report>
   <PhobosRadioRollCall_AllWell>all well</PhobosRadioRollCall_AllWell>
   <PhobosRadioRollCall_Hurt>{COUNT} hurt</PhobosRadioRollCall_Hurt>
   <PhobosRadioRollCall_NotHeard>Roll call: nothing heard from {CARAVAN}.</PhobosRadioRollCall_NotHeard>

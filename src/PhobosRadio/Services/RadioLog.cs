@@ -700,7 +700,7 @@ public static class RadioQsl
     {
         QslAward.ThreeFactions => "PhobosRadioQsl_AwardThreeFactions".Translate(ManyFactions.Named("COUNT")).Resolve(),
         QslAward.AllFactions => "PhobosRadioQsl_AwardAllFactions".Translate().Resolve(),
-        QslAward.LongWay => "PhobosRadioQsl_AwardLongWay".Translate(LongWayTiles.Named("TILES")).Resolve(),
+        QslAward.LongWay => "PhobosRadioQsl_AwardLongWay".Translate(WorldDistance.Text(WorldDistance.KmOfTiles(LongWayTiles)).Named("KM")).Resolve(),
         QslAward.AllBiomes => "PhobosRadioQsl_AwardAllBiomes".Translate().Resolve(),
         QslAward.TenGridSquares => "PhobosRadioQsl_AwardGridSquares".Translate(SomeGrids.Named("COUNT")).Resolve(),
         QslAward.TwentyFiveGridSquares => "PhobosRadioQsl_AwardGridSquares".Translate(ManyGrids.Named("COUNT")).Resolve(),

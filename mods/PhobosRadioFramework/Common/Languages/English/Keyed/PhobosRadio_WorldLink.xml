@@ -7,10 +7,13 @@
   <PhobosRadioWorld_HopTitle>{FROM} to {TO}</PhobosRadioWorld_HopTitle>
   <PhobosRadioWorld_ProfileEnd>{NAME}, aerial {HEIGHT} m up</PhobosRadioWorld_ProfileEnd>
   <PhobosRadioWorld_ProfileDistance>{KM} km</PhobosRadioWorld_ProfileDistance>
+  <PhobosRadioWorld_ProfileDistanceBoth>{KM} km ({RADIOKM} km on the radio's scale)</PhobosRadioWorld_ProfileDistanceBoth>
+  <PhobosRadioWorld_TileRadioDistance>On radio's scale</PhobosRadioWorld_TileRadioDistance>
+  <PhobosRadioWorld_TileRadioDistanceTip>How far apart the two are as the radio counts it. The world is drawn in for radio, so a signal can cross it; compare this with the horizon beside it. The real distance is under the picture.</PhobosRadioWorld_TileRadioDistanceTip>
   <PhobosRadioWorld_ProfileEdge>−{LOSS} dB</PhobosRadioWorld_ProfileEdge>
 
   <PhobosRadioWorld_ReasonBands>The two radios share no band.</PhobosRadioWorld_ReasonBands>
-  <PhobosRadioWorld_ReasonHorizon>Past the horizon: {KM} km apart, and the two aerials see each other only out to {HORIZON} km. A higher aerial at either end reaches further.</PhobosRadioWorld_ReasonHorizon>
+  <PhobosRadioWorld_ReasonHorizon>Past the horizon: {APART} apart, and the two aerials see each other only out to {HORIZON} km. A higher aerial at either end reaches further.</PhobosRadioWorld_ReasonHorizon>
   <PhobosRadioWorld_ReasonHorizonGround>High ground stands in the line as well: {GROUND}, {AWAY} km from {FROM}.</PhobosRadioWorld_ReasonHorizonGround>
   <PhobosRadioWorld_ReasonGround>High ground on the way is blocking it: {GROUND}, {AWAY} km from {FROM}. A higher aerial at either end, a relay on that ground, or a way round it would get through.</PhobosRadioWorld_ReasonGround>
   <PhobosRadioWorld_ReasonWeak>Too weak at {KM} km for this radio.</PhobosRadioWorld_ReasonWeak>

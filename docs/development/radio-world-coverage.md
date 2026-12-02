@@ -378,6 +378,22 @@ A relay says it is on the move with `RelayNode.Moving`, which the flying relay s
 the picture under-promises while one flies. A relay holding station is not on the move and is drawn. Seen in play with the flying
 relay's own row, as nothing sets the flag before it.
 
+## Distances as players read them (2 Dec 2026, Radio Framework 0.136.2)
+
+The owner, on a QSL card reading 72 km: units "need to be converted to *actual measurements* as they would be like for if you travelled
+the same distance with a vehicle". The card held world tiles and called them km; the reach lines showed the 1 km a tile that only the
+radio's physics uses.
+
+| How the reach lines show a distance | |
+| --- | --- |
+| **Real km, physics on its own scale** | **Chosen** [O]: every distance between places in real km; where one is compared with the radio's horizon or on the link sheet, the radio's own figure too, and named so |
+| Everything in real km | Not chosen: horizons scaled up by 30 with the distances, so a VHF horizon would read as hundreds of km |
+| Only cards and reports | Not chosen: the reach lines and link sheets left on the radio's scale |
+
+`WorldDistance` is the one place (30 km a tile, D'thorga Framework's `WorldScaleRule`), held by the code guard `radio-world-km`. HF and radar
+weigh links at 30 km a tile already, and a slant to orbit is real metres, so neither is converted. A card keeps its distance in tiles, so
+old cards needed no conversion. No link's outcome changed.
+
 ## Sources
 
 - International Telecommunication Union, [Recommendation ITU-R P.526-16, "Propagation by diffraction" (11/2025)](https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.526-16-202511-I!!PDF-E.pdf),

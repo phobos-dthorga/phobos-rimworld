@@ -155,7 +155,8 @@ a bar for their size, and the margin lit in the link's colour.
 **A convoy with a radio fitted** (the remote control kit on any of its vehicles) **can reach home** while it is near: the convoy's line
 says whether it is in reach, how far home is, and the horizon of the two aerials. A powered **radio station** at home with a **mast
 antenna** reaches furthest. **For radio, a world tile counts as 1 km** (a gameplay choice), so a convoy reaches home from about **20
-tiles**, or **26 with a Datum's mast up** (Raise the mast, at a halt). In reach:
+tiles**, or **26 with a Datum's mast up** (Raise the mast, at a halt). **Distances are shown as a vehicle would drive them**, about 30 km
+a tile; where one is weighed against the horizon, the radio's own figure stands beside it, marked **on the radio's scale**. In reach:
 
 - **Home warns of ambushes** ahead: each way out is a little likelier.
 - **A caravan on foot can call home too** (from 0.44.0): by a **hand-held**, worn by anyone in it or **packed in its goods**, while
@@ -933,7 +934,7 @@ log, newest first: advice calls, other factions' help, friends made and lost, ra
 - **Listener cards**: a settlement your station hears but cannot reach sends a listener's card, heard only.
 - **More awards**: every kind of land a station stands on, 10 and 25 grid squares, a contact 10,000 km away or more (HF reaches
   that far), and every landmass with a station on it.
-- **Awards**: cards from three factions, from every faction on the air, from 50 km away or more, or from ten settlements each earn an
+- **Awards**: cards from three factions, from every faction on the air, from 1,500 km away or more, or from ten settlements each earn an
   award. Colonists who work the radio (wearing a hand-held, or with a radio friend) are proud of it: **+2** an award, up to **+6**.
 
 ## Try it

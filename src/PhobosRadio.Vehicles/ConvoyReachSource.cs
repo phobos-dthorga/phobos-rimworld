@@ -176,12 +176,19 @@ public sealed class ConvoyReachSource : IConvoyReachSource
             double horizon = WorldPlaces.SameLayer(convoy.Tile, home.Tile)
                 ? Propagation.RadioHorizonMetres(start.End.AntennaHeightMetres + start.SiteMetres, home.End.AntennaHeightMetres + home.SiteMetres)
                 : metres;
-            string line = found.chain.Relays == 0
-                ? "PhobosRadioReach_InTouch".Translate(home.Label.Named("HOME"), (metres / 1000.0).ToString("0").Named("KM"),
+            // Radio 0.136.2 (the owner's card): the real distance, and the radio's own beside its horizon. A home in orbit keeps its slant.
+            bool sameLayer = WorldPlaces.SameLayer(convoy.Tile, home.Tile);
+            string realKm = WorldDistance.Text(sameLayer ? WorldDistance.Km(convoy.Tile, home.Tile) : metres / 1000.0);
+            if (Seen.Wants("radio.real-km-reach", start.End.Thing))
+                Seen.Note("radio.real-km-reach", start.End.Thing, realKm + " km, " + (metres / 1000.0).ToString("0") + " km on the radio's scale");
+            string line = found.chain.Relays == 0 && !sameLayer
+                ? "PhobosRadioReach_InTouchOrbit".Translate(home.Label.Named("HOME"), realKm.Named("KM"), found.chain.WorstMarginDb.ToString("0").Named("MARGIN")).Resolve()
+                : found.chain.Relays == 0
+                ? "PhobosRadioReach_InTouch".Translate(home.Label.Named("HOME"), realKm.Named("KM"), (metres / 1000.0).ToString("0").Named("RADIOKM"),
                     (horizon / 1000.0).ToString("0").Named("HORIZON"), found.chain.WorstMarginDb.ToString("0").Named("MARGIN")).Resolve()
                 : "PhobosRadioReach_InTouchRelayed".Translate(home.Label.Named("HOME"),
                     found.chain.Path.Skip(1).Take(found.chain.Relays).Select(i => found.nodes[i].Label).ToCommaList(useAnd: true).Named("RELAYS"),
-                    (metres / 1000.0).ToString("0").Named("KM"), found.chain.WorstMarginDb.ToString("0").Named("MARGIN")).Resolve();
+                    realKm.Named("KM"), found.chain.WorstMarginDb.ToString("0").Named("MARGIN")).Resolve();
             // Radio 0.37.0: the chain kept for the world map's picture, each hop's margin worked out once here (at most three hops).
             var hops = new List<(PlanetTile From, PlanetTile To, double MarginDb)>();
             for (int h = 0; h + 1 < found.chain.Path.Count; h++)
@@ -230,13 +237,13 @@ public sealed class ConvoyReachSource : IConvoyReachSource
         // Radio 0.48.0: the ground in the way is named with how far off it is, and a call past the horizon says when ground stands in the line too.
         NamedArgument ground = WorldTerrain.GroundLabel(blocking.Tile).Named("GROUND");
         NamedArgument away = blocking.Any
-            ? (Find.WorldGrid.ApproxDistanceInTiles(convoy.Tile, blocking.Tile) * rules.metresPerWorldTile / 1000.0).ToString("0").Named("AWAY")
+            ? WorldDistance.Text(WorldDistance.Km(convoy.Tile, blocking.Tile)).Named("AWAY")
             : "0".Named("AWAY");
+        NamedArgument farKm = WorldDistance.Text(WorldDistance.Km(convoy.Tile, nearest.Tile)).Named("KM");
         string why = blocked
-            ? "PhobosRadioReach_Blocked".Translate(nearest.Label.Named("HOME"), (far / 1000.0).ToString("0").Named("KM"), ground, away,
-                margin.ToString("0").Named("MARGIN")).Resolve()
-            : (far > reachable ? "PhobosRadioReach_OverHorizon" : "PhobosRadioReach_TooWeak").Translate(nearest.Label.Named("HOME"),
-                (far / 1000.0).ToString("0").Named("KM"), (reachable / 1000.0).ToString("0").Named("HORIZON"), margin.ToString("0").Named("MARGIN")).Resolve();
+            ? "PhobosRadioReach_Blocked".Translate(nearest.Label.Named("HOME"), farKm, ground, away, margin.ToString("0").Named("MARGIN")).Resolve()
+            : (far > reachable ? "PhobosRadioReach_OverHorizon" : "PhobosRadioReach_TooWeak").Translate(nearest.Label.Named("HOME"), farKm,
+                (far / 1000.0).ToString("0").Named("RADIOKM"), (reachable / 1000.0).ToString("0").Named("HORIZON"), margin.ToString("0").Named("MARGIN")).Resolve();
         if (far > reachable && blocking.Any && blocking.OverLineMetres > 0) why += " " + "PhobosRadioReach_AlsoGround".Translate(ground, away).Resolve();
         if (blocked && Seen.Wants("radio.terrain-blocked", start.End.Thing))
             Seen.Note("radio.terrain-blocked", start.End.Thing, blocking.LossDb(direct!.Band).ToString("0") + " dB lost to "
@@ -288,7 +295,7 @@ public sealed class ConvoyReachSource : IConvoyReachSource
         // Radio 0.48.0: the one hop by Morse, for the link sheet between tiles.
         ConvoyLinks.Keep(convoy, new List<(RelayNode A, RelayNode B, ModeDef? Mode)> { (start, best, cw) });
         double horizon = Propagation.RadioHorizonMetres(start.End.AntennaHeightMetres + start.SiteMetres, best.End.AntennaHeightMetres + best.SiteMetres);
-        string line = "PhobosRadioReach_InTouchMorse".Translate(best.Label.Named("HOME"), (bestMetres / 1000.0).ToString("0").Named("KM"),
+        string line = "PhobosRadioReach_InTouchMorse".Translate(best.Label.Named("HOME"), WorldDistance.Text(WorldDistance.Km(convoy.Tile, best.Tile)).Named("KM"),
             bestMargin.ToString("0").Named("MARGIN")).Resolve();
         // Radio 0.86.0: which key, the vehicle's or the manpack's own (a variant each, for rows 684 and the manpack's).
         string keyedBy = start.End.Thing is VehiclePawn ? "Vehicle" : "Manpack";
@@ -329,7 +336,7 @@ public sealed class ConvoyReachSource : IConvoyReachSource
         if (best == null) return null;
         ConvoyLinks.Keep(convoy, new List<(RelayNode A, RelayNode B, ModeDef? Mode)> { (start, best, digital) });
         double horizon = Propagation.RadioHorizonMetres(start.End.AntennaHeightMetres + start.SiteMetres, best.End.AntennaHeightMetres + best.SiteMetres);
-        string line = "PhobosRadioReach_InTouchDigital".Translate(best.Label.Named("HOME"), (bestMetres / 1000.0).ToString("0").Named("KM"),
+        string line = "PhobosRadioReach_InTouchDigital".Translate(best.Label.Named("HOME"), WorldDistance.Text(WorldDistance.Km(convoy.Tile, best.Tile)).Named("KM"),
             bestMargin.ToString("0").Named("MARGIN")).Resolve();
         if (Seen.Wants("radio.digital-reach", start.End.Thing)) Seen.Note("radio.digital-reach", start.End.Thing, bestMargin.ToString("0") + " dB by digital");
         return new ConvoyReach(true, bestMetres / 1000.0, horizon / 1000.0, bestMargin, line, best.Tile, Digital: true);

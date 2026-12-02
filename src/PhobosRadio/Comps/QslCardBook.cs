@@ -37,7 +37,7 @@ public class QslCardBook : Book
         string call = Card.Call.Length > 0 ? Card.Call : Card.Place;
         TitleRef(this) = "PhobosRadioQsl_ItemTitle".Translate(call.Named("CALL"), Card.Place.Named("PLACE")).Resolve();
         DescriptionRef(this) = "PhobosRadioQsl_ItemDescription".Translate(Card.Operator.Named("OPERATOR"), call.Named("CALL"),
-            Card.Place.Named("PLACE"), (Card.Faction?.Name ?? "?").Named("FACTION"), Card.Report.Named("REPORT"), Card.Tiles.Named("TILES")).Resolve();
+            Card.Place.Named("PLACE"), (Card.Faction?.Name ?? "?").Named("FACTION"), Card.Report.Named("REPORT"), WorldDistance.Text(WorldDistance.KmOfTiles(Card.Tiles)).Named("KM")).Resolve();
     }
 
     public override void ExposeData()

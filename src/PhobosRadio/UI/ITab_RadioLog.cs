@@ -727,13 +727,16 @@ public class ITab_RadioLog : ITab
         else if (card.Relays > 1) worked += "PhobosRadioQsl_ViaMany".Translate(card.Relays.Named("COUNT")).Resolve();
         string own = Phobos.Radio.Physics.QslRule.CleanCallsign(RadioMod.Settings.ownCallsign);
         string ourCall = own.Length > 0 ? own : card.OurCall.Length > 0 ? card.OurCall : "?";
-        string lines = "PhobosRadioQsl_CardText".Translate(card.Operator.Named("OPERATOR"), card.Report.Named("REPORT"), card.Tiles.Named("TILES"),
+        string lines = "PhobosRadioQsl_CardText".Translate(card.Operator.Named("OPERATOR"), card.Report.Named("REPORT"), WorldDistance.Text(WorldDistance.KmOfTiles(card.Tiles)).Named("KM"),
             date.Named("DATE"), (card.Faction?.Name ?? "?").Named("FACTION"), ourCall.Named("OURCALL"),
             time.Named("UTC"), (card.Grid.Length > 0 ? card.Grid : "?").Named("GRID"), note.Named("NOTE"), worked.Named("WORKED")).Resolve();
         if (card.Band != null && Seen.Wants("radio.qsl-card-band", variant: card.Mode?.defName))
             Seen.Note("radio.qsl-card-band", null, card.Call + ": " + worked + card.Report, card.Mode?.defName);
         GUI.color = ink;
-        Widgets.Label(new Rect(rect.x + 14f, rect.y + 30f, rect.width - 22f, rect.height - 34f), lines);
+        // Radio 0.136.2 (the owner's album, 2 Dec 2026): under the area line where there is one, which the text printed over.
+        float top = card.Area.Length > 0 ? 41f : 30f;
+        Widgets.Label(new Rect(rect.x + 14f, rect.y + top, rect.width - 22f, rect.height - top - 4f), lines);
+        if (Seen.Wants("radio.qsl-card-km")) Seen.Note("radio.qsl-card-km", null, card.Call + ": " + card.Tiles + " tiles, " + WorldDistance.Text(WorldDistance.KmOfTiles(card.Tiles)) + " km");
         Text.Font = GameFont.Small;
         // The operator's signature, a pen squiggle seeded by the name (QslArtRule.Signature).
         var box = new Rect(rect.xMax - 96f, rect.yMax - 30f, 86f, 22f);

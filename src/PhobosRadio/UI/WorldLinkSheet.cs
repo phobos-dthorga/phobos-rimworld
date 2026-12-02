@@ -96,7 +96,7 @@ public static class WorldPathProfile
         Text.Anchor = TextAnchor.LowerLeft;
         Widgets.Label(labels, "PhobosRadioWorld_ProfileEnd".Translate(path.A.Label.Named("NAME"), path.HeightAMetres.ToString("0").Named("HEIGHT")));
         Text.Anchor = TextAnchor.LowerCenter;
-        Widgets.Label(labels, "PhobosRadioWorld_ProfileDistance".Translate(WorldLinkText.Km(path.Metres).Named("KM")));
+        Widgets.Label(labels, WorldLinkText.Apart(path));
         Text.Anchor = TextAnchor.LowerRight;
         Widgets.Label(labels, "PhobosRadioWorld_ProfileEnd".Translate(path.B.Label.Named("NAME"), path.HeightBMetres.ToString("0").Named("HEIGHT")));
         GUI.color = Color.white;
@@ -136,7 +136,13 @@ public static class WorldLinkText
     public static bool HasGround(WorldLinkPath path) => path.EdgeIndex >= 0 && path.Blocking.Any && (path.TerrainLossDb > 0 || path.OverHorizon && path.Blocking.OverLineMetres > 0);
 
     static NamedArgument Ground(WorldLinkPath path) => WorldTerrain.GroundLabel(path.Blocking.Tile).Named("GROUND");
-    static NamedArgument Away(WorldLinkPath path) => Km(path.EdgeFromAMetres).Named("AWAY");
+    static NamedArgument Away(WorldLinkPath path) => WorldDistance.Text(path.RealKm(path.EdgeFromAMetres)).Named("AWAY");
+
+    /// <summary>How far apart the two ends are: the real distance, with the radio's own beside it where the world is squeezed for it (Radio
+    /// 0.136.2; the owner's card of 2 Dec 2026).</summary>
+    public static string Apart(WorldLinkPath path) => path.Squeezed
+        ? "PhobosRadioWorld_ProfileDistanceBoth".Translate(WorldDistance.Text(path.RealKm(path.Metres)).Named("KM"), Km(path.Metres).Named("RADIOKM")).Resolve()
+        : "PhobosRadioWorld_ProfileDistance".Translate(Km(path.Metres).Named("KM")).Resolve();
     static NamedArgument From(WorldLinkPath path) => path.A.Label.Named("FROM");
 
     /// <summary>Why a hop is not in touch, in plain words; or, in touch, what the ground costs it, if anything. Null with nothing to say.</summary>
@@ -147,11 +153,11 @@ public static class WorldLinkText
             return path.TerrainLossDb >= 1 ? "PhobosRadioWorld_GroundCosts".Translate(Ground(path), Away(path), From(path)).Resolve() : null;
         if (path.OverHorizon)
         {
-            string horizon = "PhobosRadioWorld_ReasonHorizon".Translate(Km(path.Metres).Named("KM"), Km(path.HorizonMetres).Named("HORIZON")).Resolve();
+            string horizon = "PhobosRadioWorld_ReasonHorizon".Translate(Apart(path).Named("APART"), Km(path.HorizonMetres).Named("HORIZON")).Resolve();
             return HasGround(path) ? horizon + " " + "PhobosRadioWorld_ReasonHorizonGround".Translate(Ground(path), Away(path), From(path)).Resolve() : horizon;
         }
         if (path.GroundLosesIt(rules)) return "PhobosRadioWorld_ReasonGround".Translate(Ground(path), Away(path), From(path)).Resolve();
-        string weak = "PhobosRadioWorld_ReasonWeak".Translate(Km(path.Metres).Named("KM")).Resolve();
+        string weak = "PhobosRadioWorld_ReasonWeak".Translate(WorldDistance.Text(path.RealKm(path.Metres)).Named("KM")).Resolve();
         return path.TerrainLossDb >= 1 ? weak + " " + "PhobosRadioWorld_GroundCosts".Translate(Ground(path), Away(path), From(path)).Resolve() : weak;
     }
 
@@ -189,7 +195,10 @@ public static class WorldLinkView
         bool inTouch = link?.InTouch == true;
         if ((!inTouch || depth == DisplayMode.Plain) && WorldLinkText.Reason(path, RadioRulesDef.Current) is { } reason)
             y = LinkSheetView.Note(reason, inTouch ? PhobosWidgets.Caution : PhobosWidgets.Bad, width, y);
-        var distance = new SheetTile("PhobosRadio_SheetTileDistance".Translate(), LinkSheetView.Distance(path.Metres), Color.white);
+        // Beside the horizon it is weighed against, so on the same scale, and named as the radio's where the world is squeezed for it.
+        var distance = path.Squeezed
+            ? new SheetTile("PhobosRadioWorld_TileRadioDistance".Translate(), LinkSheetView.Distance(path.Metres), Color.white, "PhobosRadioWorld_TileRadioDistanceTip".Translate())
+            : new SheetTile("PhobosRadio_SheetTileDistance".Translate(), LinkSheetView.Distance(path.Metres), Color.white);
         var horizon = new SheetTile("PhobosRadioWorld_TileHorizon".Translate(), LinkSheetView.Distance(path.HorizonMetres),
             path.OverHorizon ? PhobosWidgets.Caution : Color.white, "PhobosRadioWorld_TileHorizonTip".Translate());
         if (depth == DisplayMode.Plain || link == null)

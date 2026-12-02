@@ -30,6 +30,18 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.136.2] - 2026-12-02 - Draft
+
+### Fixed
+
+- **QSL cards give the real distance** (the owner's report of 2 Dec 2026): they printed world tiles and called them km, so a contact 72
+  tiles away read 72 km; it now reads 2,160 km, as a vehicle would travel it (about 30 km a tile). Cards already in the album, printed
+  cards and the long-way award show it too. Not yet tested in game.
+- **Other distances between places are real as well** (the owner's card): convoys' reach lines, the roll call and the link sheet between
+  tiles. Where a distance is weighed against the radio's horizon, the radio's own figure stands beside it, marked as the radio's scale. How
+  far radios reach is unchanged. Not yet tested in game.
+- **The back of a QSL card no longer prints over its area line.** Not yet tested in game.
+
 ## [0.136.1] - 2026-12-02 - Draft
 
 ### Fixed

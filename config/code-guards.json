@@ -269,6 +269,17 @@
         "src/PhobosMedical.*/**/*.cs"
       ],
       "except": []
+    },
+    {
+      "id": "radio-world-km",
+      "rule": "A distance between places on the world map is shown in the kilometres a vehicle would travel, never the radio's squeezed metres or a count of tiles called kilometres.",
+      "use": "Phobos.Radio.Services.WorldDistance (src/PhobosRadio/Services/WorldDistance.cs)",
+      "pattern": "\\bmetresPerWorldTile\\s*/\\s*1000|[Tt]iles\\)?\\.Named\\(\"KM\"\\)",
+      "files": [
+        "src/PhobosRadio/**/*.cs",
+        "src/PhobosRadio.*/**/*.cs"
+      ],
+      "except": []
     }
   ]
 }

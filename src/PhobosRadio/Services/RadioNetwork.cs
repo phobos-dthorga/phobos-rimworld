@@ -161,7 +161,7 @@ public static class RadioRollCall
         string bearing = RadarWarning.CompassOf(Find.WorldGrid.GetHeadingFromTo(map.Tile, caravan.Tile));
         string fares = hurt == 0 ? "PhobosRadioRollCall_AllWell".Translate().Resolve() : "PhobosRadioRollCall_Hurt".Translate(hurt.Named("COUNT")).Resolve();
         return "PhobosRadioRollCall_Report".Translate(caravan.LabelCap.Named("CARAVAN"), WorldPlaces.Describe(caravan.Tile).Named("PLACE"),
-            Mathf.RoundToInt(tiles).Named("TILES"), bearing.Named("BEARING"), fares.Named("FARES")).Resolve();
+            WorldDistance.Text(WorldDistance.KmOfTiles(tiles)).Named("KM"), bearing.Named("BEARING"), fares.Named("FARES")).Resolve();
     }
 
     /// <summary>An ally due a check-in called and nobody was on watch: a little goodwill, and it calls again after the usual wait.</summary>
