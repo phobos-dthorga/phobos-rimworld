@@ -510,7 +510,8 @@ public static class RoadWork
     public static void End(RoadHaltJob job, string message, MessageTypeDef kind)
     {
         WorldComponent_PhobosRoadWork.Current?.Remove(job);
-        Messages.Message(message, job.caravan, kind, historical: false);
+        // Empty when the work has said so itself (Framework 0.404.0: a town's repair).
+        if (!message.NullOrEmpty()) Messages.Message(message, job.caravan, kind, historical: false);
         job.Ended();
     }
 

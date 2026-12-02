@@ -461,7 +461,14 @@ world map and press **Ask the townsfolk**.
 - **Move cargo between vehicles**: pick any two there, from one convoy or two, towed trailers too, and how much goes each way. It takes about
   **a game hour for 1,000 kg**, at least a quarter hour. No vehicle is loaded past what it carries. **Your depot** there (what a trade left over)
   can be emptied into a vehicle the same way.
-- **The same button stops work in hand.**
+- **Jump-start a low battery**: a quarter hour, from the town's own charger. No second vehicle, kit or booster pack is needed.
+- **Refuel**: with fuel any of your vehicles there carries, as cargo first, then in a tanker. As long as refuelling on the road takes, at least a
+  quarter hour.
+- **Pump between tankers**: as much of one fluid as fits, about **a game hour for 10,000 kg**. The tank must take that fluid, and an empty
+  compartment that held something else must be purged first.
+- **Repairs**: the first waiting one whose **parts are aboard**, in a game hour, by a mechanic with Construction 10. Work that needs a tuning rig
+  stays for home. Ask again for the next.
+- **The same button stops work in hand.** What it cannot do now, the list says why.
 - **At a colony it parks to be loaded** (from Framework 0.335.0): beside the things on its loading list, or by your nearest
   stockpile when it delivers. **Its stops**, then the stop, then **Where it parks here**, picks the spot yourself. If it cannot get
   there, it waits where it stands.

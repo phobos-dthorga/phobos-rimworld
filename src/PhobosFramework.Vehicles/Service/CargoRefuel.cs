@@ -32,7 +32,7 @@ public static class CargoRefuel
         if (!Burns(vehicle)) return 0;
         int total = 0;
         foreach (Thing thing in CompFueledTravel.AllFuelFromInventory(vehicle)) total += thing.stackCount;
-        return total + InTowedTanks(vehicle);
+        return total + InTanks(Towed(vehicle), vehicle.CompFueledTravel.Props.fuelType);
     }
 
     /// <summary>The tank contents a vehicle burns: those whose hose port fills a vehicle that burns this fuel (Port_VehicleFuel).</summary>
@@ -45,13 +45,15 @@ public static class CargoRefuel
         return false;
     }
 
-    /// <summary>The towed tanks of the vehicle's caravan, with their compartments of its fuel.</summary>
-    static IEnumerable<(CompPhobosTank tank, PhobosTankContentsDef contents, float amount)> TowedFuel(VehiclePawn vehicle)
+    /// <summary>The vehicles the vehicle's caravan tows.</summary>
+    static IEnumerable<VehiclePawn> Towed(VehiclePawn vehicle) => vehicle.GetVehicleCaravan() is { } caravan ? Hitches.InTow(caravan) : Enumerable.Empty<VehiclePawn>();
+
+    /// <summary>The tanks among these vehicles, with their compartments of this fuel (Framework 0.404.0: any vehicles', for a town's help).</summary>
+    static IEnumerable<(CompPhobosTank tank, PhobosTankContentsDef contents, float amount)> TankFuel(IEnumerable<VehiclePawn> tankers, ThingDef fuelType)
     {
-        if (vehicle.CompFueledTravel?.Props.fuelType is not { } fuelType || vehicle.GetVehicleCaravan() is not { } caravan) yield break;
-        foreach (VehiclePawn towed in Hitches.InTow(caravan))
+        foreach (VehiclePawn tanker in tankers)
         {
-            if (towed.GetComp<CompPhobosTank>() is not { } tank) continue;
+            if (tanker.GetComp<CompPhobosTank>() is not { } tank) continue;
             foreach (TankCompartment compartment in tank.Compartments)
             {
                 if (compartment.contents is { } contents && compartment.amount >= 1f && FeedsVehicle(contents, fuelType)) yield return (tank, contents, compartment.amount);
@@ -59,19 +61,19 @@ public static class CargoRefuel
         }
     }
 
-    /// <summary>The vehicle's fuel in the tanks its caravan tows, in whole units.</summary>
-    static int InTowedTanks(VehiclePawn vehicle)
+    /// <summary>This fuel in these vehicles' tanks, in whole units.</summary>
+    internal static int InTanks(IEnumerable<VehiclePawn> tankers, ThingDef fuelType)
     {
         float total = 0f;
-        foreach ((_, _, float amount) in TowedFuel(vehicle)) total += amount;
+        foreach ((_, _, float amount) in TankFuel(tankers, fuelType)) total += amount;
         return (int)total;
     }
 
-    /// <summary>Takes up to this many units of the vehicle's fuel from the tanks its caravan tows; returns what came.</summary>
-    static int TakeFromTowedTanks(VehiclePawn vehicle, int most)
+    /// <summary>Takes up to this many units of a fuel from these vehicles' tanks; returns what came.</summary>
+    internal static int TakeFromTanks(IEnumerable<VehiclePawn> tankers, ThingDef fuelType, int most)
     {
         int taken = 0;
-        foreach ((CompPhobosTank tank, PhobosTankContentsDef contents, _) in TowedFuel(vehicle).ToList())
+        foreach ((CompPhobosTank tank, PhobosTankContentsDef contents, _) in TankFuel(tankers, fuelType).ToList())
         {
             if (taken >= most) break;
             float got = tank.TakeOut(contents, most - taken, out int quality);
@@ -121,7 +123,7 @@ public static class CargoRefuel
             }
             comp.CargoFuelGoneTold = false;
             // A towed bowser's tank first (Framework 0.219.0): the cans stay for when it is dry.
-            int fromTow = TakeFromTowedTanks(vehicle, pour);
+            int fromTow = TakeFromTanks(Towed(vehicle), fuel.Props.fuelType, pour);
             if (fromTow > 0)
             {
                 fuel.Refuel(fromTow);

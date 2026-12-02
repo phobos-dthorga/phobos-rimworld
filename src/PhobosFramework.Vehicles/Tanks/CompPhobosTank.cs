@@ -701,9 +701,10 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
 
     /// <summary>Gives up to <paramref name="most"/> of its selected compartment to another tank's compartment, which the caller then adds to; returns what
     /// moved. The worse water of the two is kept (Dubs Bad Hygiene's contamination).</summary>
-    float GiveTo(TankCompartment into, float most)
+    float GiveTo(TankCompartment into, float most) => Give(Selected, into, most);
+
+    float Give(TankCompartment from, TankCompartment into, float most)
     {
-        TankCompartment from = Selected;
         float moved = Mathf.Min(most, from.amount);
         if (moved <= 0f) return 0f;
         from.amount -= moved;
@@ -925,9 +926,10 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
     }
 
     /// <summary>Why the selected compartment cannot be set to this, or null.</summary>
-    public string? CannotHold(PhobosTankContentsDef def)
+    public string? CannotHold(PhobosTankContentsDef def) => CannotHold(Selected, def);
+
+    string? CannotHold(TankCompartment compartment, PhobosTankContentsDef def)
     {
-        TankCompartment compartment = Selected;
         if (compartment.HasLoad) return "PhobosVehicleSystems_TankDrainFirst".Translate(compartment.contents!.label.Named("CONTENTS")).Resolve();
         if (compartment.residue != null && compartment.residue != def) return "PhobosVehicleSystems_TankPurgeFirst".Translate(compartment.residue.label.Named("CONTENTS")).Resolve();
         foreach (TankCompartment other in Compartments)
@@ -940,6 +942,55 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
             }
         }
         return null;
+    }
+
+    // ---- Tank to tank by a friendly town's pump (Framework 0.404.0; docs/development/town-help-by-radio.md, TH4) ----
+
+    /// <summary>The compartments this fluid could be pumped into: those part filled with it, then the empty ones that may hold it.</summary>
+    IEnumerable<TankCompartment> TakersOf(PhobosTankContentsDef fluid) =>
+        Compartments.Where(c => c.HasLoad && c.contents == fluid).Concat(Compartments.Where(c => !c.HasLoad && CannotHold(c, fluid) == null));
+
+    /// <summary>How much more of this fluid the tank has room for, over every compartment that may take it.</summary>
+    public float RoomFor(PhobosTankContentsDef fluid)
+    {
+        float each = CompartmentCapacity;
+        return TakersOf(fluid).Sum(c => Mathf.Max(0f, each - c.amount));
+    }
+
+    /// <summary>Why this fluid cannot be pumped into the tank now, in-world, or null.</summary>
+    public string? TakeRefusal(PhobosTankContentsDef fluid)
+    {
+        if (!ContentsChoices().Contains(fluid)) return "PhobosTownHelp_WhyTankKind".Translate(Vehicle.LabelShort.Named("VEHICLE"), fluid.label.Named("FLUID")).Resolve();
+        if (!ShellTakesLoad) return "PhobosVehicleSystems_TankHoled".Translate().Resolve();
+        if (RoomFor(fluid) >= 1f) return null;
+        return Compartments.Where(c => !c.HasLoad).Select(c => CannotHold(c, fluid)).FirstOrDefault(why => why != null) ?? "PhobosVehicleSystems_TankFull".Translate().Resolve();
+    }
+
+    /// <summary>Pumps up to this much of a fluid out of another tank into this one, as far as it fits, as two tanks side by side pass it: its quality,
+    /// age and ingredients go with it. Returns what moved.</summary>
+    public float PumpFrom(CompPhobosTank source, PhobosTankContentsDef fluid, float most)
+    {
+        if (source == this || TakeRefusal(fluid) != null) return 0f;
+        float each = CompartmentCapacity, total = 0f;
+        foreach (TankCompartment into in TakersOf(fluid).ToList())
+        {
+            // An empty one may no longer take it once another has been filled beside it.
+            if (!into.HasLoad && CannotHold(into, fluid) != null) continue;
+            foreach (TankCompartment from in source.Compartments.Where(c => c.contents == fluid && c.HasLoad).ToList())
+            {
+                float want = Mathf.Min(most - total, Mathf.Max(0f, each - into.amount));
+                bool tankWasEmpty = !HasLoad;
+                float moved = source.Give(from, into, want);
+                if (moved <= 0f) continue;
+                if (tankWasEmpty) temperature = source.temperature;
+                into.contents = fluid;
+                into.residue = null;
+                into.amount += moved;
+                total += moved;
+            }
+        }
+        if (total > 0f) AfterLoadChange();
+        return total;
     }
 
     public void ChooseContents(PhobosTankContentsDef def)

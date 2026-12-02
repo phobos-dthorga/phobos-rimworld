@@ -1264,13 +1264,13 @@ public sealed class VehicleFittings
     }
 
     /// <summary>Does the order, says what was done, and returns the sentence. Materials are the repair's to take.</summary>
-    public string Complete(FitOrder order, Pawn mechanic)
+    public string Complete(FitOrder order, string mechanic)
     {
-        NamedArgument who = mechanic.LabelShort.Named("MECHANIC");
+        NamedArgument who = mechanic.Named("MECHANIC");
         NamedArgument vehicle = comp.Vehicle.LabelShort.Named("VEHICLE");
         if (VehicleSystemsMod.RepairsLog.DebugEnabled)
         {
-            VehicleSystemsMod.RepairsLog.Debug(comp.Vehicle.LabelShort + " (" + comp.Vehicle.ThingID + ") fit order by " + mechanic.LabelShort + ": part " + order.partKey
+            VehicleSystemsMod.RepairsLog.Debug(comp.Vehicle.LabelShort + " (" + comp.Vehicle.ThingID + ") fit order by " + mechanic + ": part " + order.partKey
                 + (order.grade != null ? ", grade " + order.grade.defName : "") + (order.fitting != null ? ", fitting " + order.fitting.defName : "")
                 + (order.tune != null ? ", tune " + order.tune.defName : "") + (order.remove ? ", removal" : ""));
         }

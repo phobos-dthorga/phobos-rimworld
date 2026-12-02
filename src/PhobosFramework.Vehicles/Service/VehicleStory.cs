@@ -144,10 +144,12 @@ public static class VehicleStory
 
     /// <summary>A repair or service done by a mechanic: logged with their name, counted in their records, and a tale when it was done far
     /// from any settlement (a convoy's halt).</summary>
-    public static void Repaired(CompPhobosVehicleSystems comp, Pawn mechanic, string work, bool service)
+    public static void Repaired(CompPhobosVehicleSystems comp, Pawn? mechanic, string name, string work, bool service)
     {
-        if (!Keeps(comp) || mechanic == null) return;
-        Log(comp, service ? VehicleStoryDefOf.PhobosLog_Serviced : VehicleStoryDefOf.PhobosLog_Repaired, who: mechanic.LabelShort, detail: work);
+        if (!Keeps(comp)) return;
+        Log(comp, service ? VehicleStoryDefOf.PhobosLog_Serviced : VehicleStoryDefOf.PhobosLog_Repaired, who: name, detail: work);
+        // A friendly town's mechanic has no record or tale to keep (Framework 0.404.0).
+        if (mechanic == null) return;
         if (mechanic.records != null) mechanic.records.Increment(VehicleStoryDefOf.PhobosRecord_VehicleRepairs);
         if (!service && !comp.Vehicle.Spawned && comp.Vehicle.GetCaravan() != null && mechanic.RaceProps.Humanlike)
         {

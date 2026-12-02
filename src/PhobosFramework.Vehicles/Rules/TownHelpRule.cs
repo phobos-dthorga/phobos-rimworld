@@ -19,6 +19,18 @@ public static class TownHelpRule
     public const float CargoKilogramsPerHour = 1000f;
     public const float LeastHours = 0.25f;
 
+    /// <summary>The townsfolk's pump, kg an hour: quicker than carrying (the agent's figure).</summary>
+    public const float PumpKilogramsPerHour = 10000f;
+
+    /// <summary>A jump-start, hours, and a repair, hours (the agent's figures).</summary>
+    public const float JumpStartHours = 0.25f;
+    public const float RepairHours = 1f;
+
+    /// <summary>The town mechanic's Construction skill (the agent's figure).</summary>
+    public const int MechanicSkill = 10;
+
+    public static float PumpHours(float kilograms) => Math.Max(LeastHours, Math.Max(0f, kilograms) / PumpKilogramsPerHour);
+
     /// <summary>Rounding the game's masses may bring, kg: never a reason to refuse.</summary>
     public const float Slack = 0.01f;
 

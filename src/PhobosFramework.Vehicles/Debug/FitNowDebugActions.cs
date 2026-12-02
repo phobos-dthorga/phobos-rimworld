@@ -88,7 +88,7 @@ public static class FitNowDebugActions
         int done = 0;
         foreach (FitOrder order in comp.Fittings.Orders.ToList())
         {
-            Messages.Message(comp.Fittings.Complete(order, worker), comp.Vehicle, MessageTypeDefOf.TaskCompletion, historical: false);
+            Messages.Message(comp.Fittings.Complete(order, worker.LabelShort), comp.Vehicle, MessageTypeDefOf.TaskCompletion, historical: false);
             done++;
         }
         return done;

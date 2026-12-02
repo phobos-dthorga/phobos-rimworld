@@ -21,6 +21,11 @@ public class TownHelpRuleTests
     public void CargoTakesTimeByItsWeight(float kilograms, float hours) => Assert.Equal(hours, TownHelpRule.CargoHours(kilograms));
 
     [Theory]
+    [InlineData(500f, 0.25f)]
+    [InlineData(20000f, 2f)]     // ten tonnes an hour
+    public void PumpingIsQuickerThanCarrying(float kilograms, float hours) => Assert.Equal(hours, TownHelpRule.PumpHours(kilograms));
+
+    [Theory]
     [InlineData(100f, 100f, 0f, false)]     // just fits
     [InlineData(100f, 150f, 0f, true)]      // past its capacity
     [InlineData(100f, 150f, 60f, false)]    // what it gives makes the room

@@ -14,7 +14,7 @@
 
   <!-- What the town's people do for the vehicles there. -->
   <PhobosTownHelp_Ask>Ask the townsfolk</PhobosTownHelp_Ask>
-  <PhobosTownHelp_AskDesc>Ask the people of {PLACE} to work on your vehicles standing there: they move cargo between any of them, from one convoy to another too. It costs nothing but time, and the vehicles must stay until it is done.\n\nSomeone aboard who can talk asks at the gate. With nobody aboard, a colonist asks over the radio.</PhobosTownHelp_AskDesc>
+  <PhobosTownHelp_AskDesc>Ask the people of {PLACE} to work on your vehicles standing there: they move cargo between any of them, from one convoy to another too, start a low battery, refuel from what you have there, pump from one tanker to another, and do repairs with the parts aboard. It costs nothing but time, and the vehicles must stay until it is done.\n\nSomeone aboard who can talk asks at the gate. With nobody aboard, a colonist asks over the radio.</PhobosTownHelp_AskDesc>
   <PhobosTownHelp_CallFirst>Nobody here can talk to the townsfolk. Call {PLACE} by radio first.</PhobosTownHelp_CallFirst>
   <PhobosTownHelp_NobodyAsks>Nobody aboard can talk to the people of {PLACE}.</PhobosTownHelp_NobodyAsks>
   <PhobosTownHelp_Busy>{VEHICLE} is busy: {WORK}</PhobosTownHelp_Busy>
@@ -46,4 +46,40 @@
   <PhobosTownHelp_CargoLoad>{VEHICLE} after this: {LOAD} of {CAPACITY}</PhobosTownHelp_CargoLoad>
   <PhobosTownHelp_CargoTime>Takes {TIME}</PhobosTownHelp_CargoTime>
   <PhobosTownHelp_CargoConfirm>Ask them to move it</PhobosTownHelp_CargoConfirm>
+
+  <!-- Jump-starts, refuelling, pumping and repairs. -->
+  <PhobosTownHelp_MenuJump>Jump-start {VEHICLE} ({TIME})</PhobosTownHelp_MenuJump>
+  <PhobosTownHelp_MenuJumpNone>Jump-start a vehicle</PhobosTownHelp_MenuJumpNone>
+  <PhobosTownHelp_WhyJumpNone>no battery of this convoy needs it.</PhobosTownHelp_WhyJumpNone>
+  <PhobosTownHelp_DoingJump>starting {VEHICLE}'s battery from their charger</PhobosTownHelp_DoingJump>
+  <PhobosTownHelp_JumpDone>The people of {PLACE} have jump-started {VEHICLE}. Its battery holds enough to start.</PhobosTownHelp_JumpDone>
+  <PhobosTownHelp_JumpNotNeeded>{VEHICLE} no longer needed a jump-start at {PLACE}.</PhobosTownHelp_JumpNotNeeded>
+
+  <PhobosTownHelp_MenuRefuel>Refuel {VEHICLE} with {AMOUNT} {FUEL} of yours here ({TIME})</PhobosTownHelp_MenuRefuel>
+  <PhobosTownHelp_MenuRefuelShort>Refuel {VEHICLE}</PhobosTownHelp_MenuRefuelShort>
+  <PhobosTownHelp_MenuRefuelNone>Refuel a vehicle</PhobosTownHelp_MenuRefuelNone>
+  <PhobosTownHelp_WhyRefuelNone>no vehicle of this convoy has room for fuel.</PhobosTownHelp_WhyRefuelNone>
+  <PhobosTownHelp_WhyNoFuel>none of your vehicles here carries {FUEL}.</PhobosTownHelp_WhyNoFuel>
+  <PhobosTownHelp_DoingRefuel>refuelling {VEHICLE}</PhobosTownHelp_DoingRefuel>
+  <PhobosTownHelp_RefuelDone>The people of {PLACE} have refuelled {VEHICLE} with {AMOUNT} {FUEL}.</PhobosTownHelp_RefuelDone>
+  <PhobosTownHelp_RefuelNone>The people of {PLACE} found no fuel left for {VEHICLE}, or no room for it.</PhobosTownHelp_RefuelNone>
+
+  <PhobosTownHelp_MenuPump>Pump {AMOUNT} {UNIT} of {FLUID} from {VEHICLE} to {OTHER} ({TIME})</PhobosTownHelp_MenuPump>
+  <PhobosTownHelp_MenuPumpShort>Pump {FLUID} from {VEHICLE} to {OTHER}</PhobosTownHelp_MenuPumpShort>
+  <PhobosTownHelp_MenuPumpNone>Pump between tankers</PhobosTownHelp_MenuPumpNone>
+  <PhobosTownHelp_WhyPumpNone>it takes two vehicles with tanks here, one of them in this convoy and one of them holding something.</PhobosTownHelp_WhyPumpNone>
+  <PhobosTownHelp_WhyTankKind>{VEHICLE}'s tank does not hold {FLUID}.</PhobosTownHelp_WhyTankKind>
+  <PhobosTownHelp_DoingPump>pumping {FLUID} from {VEHICLE} to {OTHER}</PhobosTownHelp_DoingPump>
+  <PhobosTownHelp_PumpDone>The people of {PLACE} have pumped {AMOUNT} {UNIT} of {FLUID} from {VEHICLE} to {OTHER}.</PhobosTownHelp_PumpDone>
+  <PhobosTownHelp_PumpNone>The people of {PLACE} could pump no {FLUID} to {OTHER}: nothing was left, or there was no room for it.</PhobosTownHelp_PumpNone>
+
+  <PhobosTownHelp_MenuRepair>Repair {VEHICLE}: {WORK} ({TIME})</PhobosTownHelp_MenuRepair>
+  <PhobosTownHelp_MenuRepairShort>Repair {VEHICLE}</PhobosTownHelp_MenuRepairShort>
+  <PhobosTownHelp_MenuRepairNone>Repair a vehicle</PhobosTownHelp_MenuRepairNone>
+  <PhobosTownHelp_WhyRepairNone>no vehicle of this convoy waits for a repair.</PhobosTownHelp_WhyRepairNone>
+  <PhobosTownHelp_WhyRig>{WORK} needs a tuning rig, at home.</PhobosTownHelp_WhyRig>
+  <PhobosTownHelp_WhySkill>{WORK} is beyond the town's mechanic.</PhobosTownHelp_WhySkill>
+  <PhobosTownHelp_Mechanic>a mechanic of {PLACE}</PhobosTownHelp_Mechanic>
+  <PhobosTownHelp_DoingRepair>repairing {VEHICLE} ({WORK})</PhobosTownHelp_DoingRepair>
+  <PhobosTownHelp_RepairNone>The people of {PLACE} could not finish {VEHICLE}'s repair ({WORK}): its parts are no longer aboard, or it is no longer wanted.</PhobosTownHelp_RepairNone>
 </LanguageData>

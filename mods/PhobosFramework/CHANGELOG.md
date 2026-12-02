@@ -38,6 +38,9 @@ Friendly towns by radio (the owner's reports and cards of 3 Dec 2026). Not yet t
   any two vehicles at the town, of one convoy or two, towed trailers too, and goods go both ways in one order. It is free and takes a game hour
   a tonne, at least a quarter hour; the vehicles must stay. A depot of yours at the town can be emptied into a vehicle the same way. Someone
   aboard asks at the gate, or a colonist asks by radio.
+- **They also jump-start, refuel, pump and repair** (the owner's card, "All four"). A low battery is started from the town's charger, with no
+  donor, kit or booster pack. A tank is filled from fuel any of your vehicles there carries, as cargo or in a tanker. A fluid is pumped from one
+  tanker to another, ten tonnes an hour. A waiting repair whose parts are aboard is done in a game hour; work for a tuning rig stays for home.
 - **A supply run or an aircraft's round waits for the townsfolk** to finish before it leaves.
 
 ### Fixed

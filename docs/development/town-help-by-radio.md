@@ -1,7 +1,7 @@
 # The radio at a friendly town: trade, cargo and help (3 Dec 2026)
 
-**Status:** TH1 (the supply run's faults), TH2 (the radio button) and TH3 (moving cargo) are built (Framework 0.404.0, Radio 0.140.0). TH4 is
-designed, for the same versions.
+**Status (3 Dec 2026):** TH1 (the supply run's faults), TH2 (the radio button), TH3 (moving cargo) and TH4 (the other help) are all built
+(Framework 0.404.0, Radio 0.140.0; test rows 1009 to 1018).
 Nothing is tested in game.
 
 The owner, 3 Dec 2026:
@@ -79,7 +79,7 @@ The chosen option first; the others kept, so a later change of mind starts from 
   told so.
 - **One piece of work at a time on a vehicle** [A]. Splitting or joining convoys at the town does not disturb it.
 
-## TH4: the other help
+## TH4: the other help (built)
 
 Asked for in the same menu, each with its time, each refused with its reason:
 
@@ -89,7 +89,8 @@ Asked for in the same menu, each with its time, each refused with its reason:
 - **Pump between tankers**: one fluid from one tank to another that holds it, or is empty and may hold it, as much as fits. Pumping is quicker
   than carrying [A]: a game hour per 10,000 kg, at least a quarter hour.
 - **Repairs**: the first waiting repair its supplies are aboard for, done by the town's mechanic at Construction 10 [A]. Work needing the
-  tuning rig stays for home. A game hour [A].
+  tuning rig stays for home. A game hour [A]. A rough fix in the field is done only when nothing better is waiting [A]. The logbook names the
+  town's mechanic; a fitting or grade the player has ordered, with its goods aboard, counts as a repair.
 
 **Who asks for it**: the colonist on the line; or, with people aboard one of the convoys there who can talk, they ask at the gate and no radio
 is needed [A].
@@ -126,5 +127,5 @@ captured one is the player's and is served like any other.
 | --- | --- |
 | The trade ask's settable end and its idle time | D'thorga Framework core (`Trade/RemoteTrader.cs`) |
 | The figures (times, weights) | `TownHelpRule`, game-free and tested, in the vehicles' rules |
-| The call, the help, the saved work, the buttons, the window | D'thorga Framework (vehicles): `TownCalls`, `TownHelp`, `Dialog_PhobosTownCargo` |
+| The call, the help, the saved work, the buttons, the window | D'thorga Framework (vehicles): `TownCalls`, `TownHelp`, `TownWorks`, `Dialog_PhobosTownCargo` |
 | The shared line, the calling | Radio Framework (`RadioDuties`) |

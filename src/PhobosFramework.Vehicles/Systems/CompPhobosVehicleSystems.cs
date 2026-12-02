@@ -3686,7 +3686,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         Conditions.ClearBy(service);
         servicedThisRequest.Add(state.Def.defName);
         RecordEvent(VehicleEventKind.Service, state.Def.defName);
-        VehicleStory.Repaired(this, mechanic, service.label, service: true);
+        VehicleStory.Repaired(this, mechanic, mechanic.LabelShort, service.label, service: true);
         if (service.needsRig) Seen.Note("vehicles.rig-service-done", Vehicle, service.label);
         if (serviceRequested && !Props.systems.Any(s => s.def.service != null && !servicedThisRequest.Contains(s.def.defName)
                                                          && !VehicleSystemsMod.Settings.disabledSystems.Contains(s.def.defName)))
@@ -3775,11 +3775,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     /// </summary>
     public bool ReceiveLeadStart(VehiclePawn source)
     {
-        SystemState? need = JumpStartNeed();
-        JumpStartSpec? spec = need?.Def.jumpStart;
-        if (need == null || spec == null) return false;
-        RaiseForStart(need, spec);
-        AfterStart(need);
+        if (!ReceiveTownStart()) return false;
         // Seen in play (Framework 0.295.0, row 58): a start from a generator set's service lead.
         Seen.Note("vehicles.service-lead-start", Vehicle, source.LabelShort);
         if (Vehicle.Faction == Faction.OfPlayer)
@@ -3787,6 +3783,18 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
             Messages.Message("PhobosVehicleSystems_LeadStarted".Translate(source.LabelShort.Named("SOURCE"), Vehicle.LabelShort.Named("VEHICLE")),
                 new LookTargets(Vehicle, source), MessageTypeDefOf.TaskCompletion);
         }
+        return true;
+    }
+
+    /// <summary>A start from a charger that loses nothing to it: a friendly town's (Framework 0.404.0), or a service lead. The caller says so. False
+    /// when nothing needs a start.</summary>
+    public bool ReceiveTownStart()
+    {
+        SystemState? need = JumpStartNeed();
+        JumpStartSpec? spec = need?.Def.jumpStart;
+        if (need == null || spec == null) return false;
+        RaiseForStart(need, spec);
+        AfterStart(need);
         return true;
     }
 

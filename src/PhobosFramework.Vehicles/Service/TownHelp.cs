@@ -56,7 +56,7 @@ public abstract class RoadTownHelp : RoadHaltJob
         if (done < needed - 0.0001f) return;
         string told = Finish();
         TownHelp.Recache(town!);
-        if (Seen.Wants("vehicles.town-help", vehicle, SeenVariant)) Seen.Note("vehicles.town-help", vehicle, told, SeenVariant);
+        if (Seen.Wants("vehicles.town-help", vehicle, SeenVariant)) Seen.Note("vehicles.town-help", vehicle, Doing(), SeenVariant);
         RoadWork.End(this, told, MessageTypeDefOf.TaskCompletion);
     }
 
@@ -323,6 +323,8 @@ public static class TownHelp
             options.Add(refused != null ? new FloatMenuOption(label + ": " + refused, null) : new FloatMenuOption(label, action));
         string? noAsker = AskRefusal(town);
         Add("PhobosTownHelp_MenuCargo".Translate(), noAsker ?? CargoMenuRefusal(town), () => Find.WindowStack.Add(new Dialog_PhobosTownCargo(convoy, town)));
+        foreach (TownWorks.Offer offer in TownWorks.For(convoy, town))
+            Add(offer.Label, offer.Refusal ?? noAsker ?? BusyRefusal(offer.Job!.vehicle!) ?? (offer.Job.other != null ? BusyRefusal(offer.Job.other) : null), () => Order(offer.Job!));
         return options;
     }
 

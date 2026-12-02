@@ -433,6 +433,12 @@ public sealed class VehicleRepairs
         return Pending.FirstOrDefault(r => FittingRule.SkilledEnough(skill, r.MinSkill) && Workable(r));
     }
 
+    /// <summary>The first repair a friendly town's mechanic of this skill could do now, or null (Framework 0.404.0): its supplies aboard, no tuning rig
+    /// needed; a rough fix in the field only when there is nothing better to do.</summary>
+    public RepairWork? TownReady(int skill) =>
+        Pending.Where(r => !r.NeedsRig && FittingRule.SkilledEnough(skill, r.MinSkill) && AffordableOption(r) != null)
+            .OrderBy(r => r.Kind == RepairKind.FieldFix).FirstOrDefault();
+
     /// <summary>The repair of this key, if it is still wanted and could still start.</summary>
     public RepairWork? Find(string key) => Pending.FirstOrDefault(r => r.Key == key && Workable(r));
 
@@ -504,21 +510,31 @@ public sealed class VehicleRepairs
         return repair != null && Do(repair, mechanic);
     }
 
+    /// <summary>The same by a friendly town's mechanic (Framework 0.404.0), who is nobody the game holds: only named.</summary>
+    public bool CompleteByTown(string key, string mechanic)
+    {
+        comp.Fittings.Sweep();
+        RepairWork? repair = Find(key);
+        return repair != null && Do(repair, null, mechanic);
+    }
+
     /// <summary>A seen-in-play figure (Framework 0.337.0): the share of its maximum a part has now.</summary>
     static KeyValuePair<string, double>[] HealthShare(VehicleComponent part) =>
         new[] { new KeyValuePair<string, double>("share", part.MaxHealth > 0f ? part.Health / part.MaxHealth : 0d) };
 
-    bool Do(RepairWork repair, Pawn mechanic)
+    bool Do(RepairWork repair, Pawn mechanic) => Do(repair, mechanic, mechanic.LabelShort);
+
+    bool Do(RepairWork repair, Pawn? mechanic, string name)
     {
         List<(ThingDef def, int count)>? payment = AffordableOption(repair);
         if (VehicleSystemsMod.RepairsLog.DebugEnabled)
         {
-            VehicleSystemsMod.RepairsLog.Debug(comp.Vehicle.LabelShort + " (" + comp.Vehicle.ThingID + ") " + repair.Kind + " '" + repair.Label + "' by " + mechanic.LabelShort + ": "
+            VehicleSystemsMod.RepairsLog.Debug(comp.Vehicle.LabelShort + " (" + comp.Vehicle.ThingID + ") " + repair.Kind + " '" + repair.Label + "' by " + name + ": "
                 + (payment == null ? "supplies not aboard, not done" : "done, using " + (payment.Count == 0 ? "nothing" : string.Join(", ", payment.ConvertAll(p => p.count + " " + p.def.defName)))));
         }
         if (payment == null) return false;
         foreach ((ThingDef def, int count) in payment) comp.TakeFromCargo(def, count);
-        NamedArgument who = mechanic.LabelShort.Named("MECHANIC");
+        NamedArgument who = name.Named("MECHANIC");
         NamedArgument vehicle = comp.Vehicle.LabelShort.Named("VEHICLE");
         string text;
         switch (repair.Kind)
@@ -550,7 +566,7 @@ public sealed class VehicleRepairs
                 if (repair.NeedsRig) Seen.Note("vehicles.rig-service-done", comp.Vehicle, repair.Label);
                 break;
             case RepairKind.Fitting:
-                text = comp.Fittings.Complete(repair.Order!, mechanic);
+                text = comp.Fittings.Complete(repair.Order!, name);
                 break;
             case RepairKind.Reline:
                 // Back to whole: the panels paid for every quarter missing (Framework 0.207.0).
@@ -574,7 +590,7 @@ public sealed class VehicleRepairs
                 // Full again (Framework 0.241.0, FR10(a)).
                 if (comp.Vehicle.GetComp<CompPhobosFireFighting>() is { } refilled) FireFighting.Refilled(refilled, repair.Part!);
                 comp.RememberAllPartHealths();
-                if (Seen.Wants("vehicles.extinguisher-refilled", comp.Vehicle)) Seen.Note("vehicles.extinguisher-refilled", comp.Vehicle, mechanic.LabelShort);
+                if (Seen.Wants("vehicles.extinguisher-refilled", comp.Vehicle)) Seen.Note("vehicles.extinguisher-refilled", comp.Vehicle, name);
                 text = "PhobosFireFighting_Refilled".Translate(who, vehicle).Resolve();
                 break;
             case RepairKind.Recharge:
@@ -601,12 +617,12 @@ public sealed class VehicleRepairs
         }
         comp.AfterRepair();
         // Framework 0.181.0 (EM23, EM13): the logbook, the mechanic's record, and a tale for one done at a convoy's halt.
-        VehicleStory.Repaired(comp, mechanic, repair.Label, service: repair.Kind == RepairKind.ConditionService);
+        VehicleStory.Repaired(comp, mechanic, name, repair.Label, service: repair.Kind == RepairKind.ConditionService);
         if (!comp.Vehicle.Spawned && comp.Vehicle.GetCaravan() != null) Seen.Note("vehicles.convoy-repair", comp.Vehicle, repair.Label);
         if (payment.Exists(line => line.def == VehicleHulls.SalvagedParts)) Seen.Note("vehicles.salvage-fitted", comp.Vehicle, repair.Label);
         Invalidate();
         if (fieldFixRequested && !AnyFieldWork()) fieldFixRequested = false;
-        VehicleNotices.Send(text, comp.Vehicle.Spawned ? comp.Vehicle : LookTargets.Invalid, MessageTypeDefOf.TaskCompletion);
+        VehicleNotices.Send(text.CapitalizeFirst(), comp.Vehicle.Spawned ? comp.Vehicle : LookTargets.Invalid, MessageTypeDefOf.TaskCompletion);
         return true;
     }
 
