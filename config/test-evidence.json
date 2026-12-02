@@ -238,6 +238,7 @@
       "a beam down": [{"key": "radio.backbone-beams", "variant": "down"}]
     }},
     "1055": [{"key": "radio.sky-fault", "variant": "MachineNoise", "expect": {"shortDb": "> 0"}}],
+    "1056": [{"key": "framework.upgraded-moved"}],
     "1050": {"parts": {
       "a letter there": [{"key": "radio.home-data", "variant": "PhobosRadio_HomeLetter"}],
       "someone with nobody there cheered": [{"key": "radio.home-letter", "variant": "other"}],

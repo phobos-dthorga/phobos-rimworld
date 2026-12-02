@@ -122,6 +122,14 @@
        downsides?"). Drawn turning (Graphic_Multi), the masts upright at the VHF mast's scale, several cells tall (the owner's word of
        28 Nov 2026), laid out by assets/phobos-radio/compose_dipoles.py from the picked paid mast and parts. A half-wave dipole's gain is 2.15 dBi in free space (the textbook figure); the inverted V's droop costs about 1 dB and
        the loading coils of a shortened dipole several (approximate, authored). Walked under: only the masts stand on the ground. -->
+  <!-- A wire antenna packed up (Radio 0.154.0): the game's own packed building, drawn as the mast the wire hangs from in a crate, as the
+       antenna's own picture, up to 86 cells long, would be a hair-thin line at that size. -->
+  <ThingDef ParentName="MinifiedThing">
+    <defName>PhobosRadio_PackedWireAntenna</defName>
+    <label>packed wire antenna</label>
+    <thingClass>Phobos.Radio.PackedWireAntenna</thingClass>
+  </ThingDef>
+
   <ThingDef ParentName="BuildingBase" Name="PhobosRadio_DipoleBase" Abstract="True">
     <!-- Radio 0.64.0: drawn from its parts into the map's mesh, with the mast its upgrade names (Building_PhobosDipole); the Def's picture
          is only the placement ghost and the menu icon. -->
@@ -136,6 +144,14 @@
     <rotatable>true</rotatable>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <designationCategory>PhobosRadio_Architect</designationCategory>
+    <!-- Radio 0.154.0: packed up and moved as the upright antennas are (Antennas.xml says how the weight is worked out). -->
+    <minifiedDef>PhobosRadio_PackedWireAntenna</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <building>
+      <uninstallWork>500</uninstallWork>
+    </building>
     <tickerType>Never</tickerType>
     <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
     <statBases>
@@ -161,7 +177,7 @@
       <drawOffset>(0,0,2)</drawOffset>
     </graphicData>
     <size>(21,1)</size>
-    <statBases><WorkToBuild>1800</WorkToBuild></statBases>
+    <statBases><WorkToBuild>1800</WorkToBuild><Mass>30.6</Mass></statBases>
     <costList>
       <Steel>60</Steel>
       <ComponentIndustrial>1</ComponentIndustrial>
@@ -194,7 +210,7 @@
       <drawOffset>(0,0,2)</drawOffset>
     </graphicData>
     <size>(11,1)</size>
-    <statBases><WorkToBuild>1500</WorkToBuild></statBases>
+    <statBases><WorkToBuild>1500</WorkToBuild><Mass>25.6</Mass></statBases>
     <costList>
       <Steel>50</Steel>
       <ComponentIndustrial>1</ComponentIndustrial>
@@ -227,7 +243,7 @@
       <drawOffset>(0,0,2)</drawOffset>
     </graphicData>
     <size>(14,1)</size>
-    <statBases><WorkToBuild>1200</WorkToBuild></statBases>
+    <statBases><WorkToBuild>1200</WorkToBuild><Mass>18.1</Mass></statBases>
     <costList>
       <Steel>35</Steel>
       <ComponentIndustrial>1</ComponentIndustrial>
@@ -261,7 +277,7 @@
       <drawOffset>(0,0,2)</drawOffset>
     </graphicData>
     <size>(7,1)</size>
-    <statBases><WorkToBuild>1000</WorkToBuild></statBases>
+    <statBases><WorkToBuild>1000</WorkToBuild><Mass>15.6</Mass></statBases>
     <costList>
       <Steel>30</Steel>
       <ComponentIndustrial>1</ComponentIndustrial>
@@ -295,7 +311,7 @@
       <drawOffset>(0,0,2)</drawOffset>
     </graphicData>
     <size>(6,1)</size>
-    <statBases><WorkToBuild>1400</WorkToBuild></statBases>
+    <statBases><WorkToBuild>1400</WorkToBuild><Mass>21.2</Mass></statBases>
     <costList>
       <Steel>40</Steel>
       <ComponentIndustrial>2</ComponentIndustrial>
@@ -329,7 +345,7 @@
       <drawOffset>(0,0,2)</drawOffset>
     </graphicData>
     <size>(4,1)</size>
-    <statBases><WorkToBuild>1200</WorkToBuild></statBases>
+    <statBases><WorkToBuild>1200</WorkToBuild><Mass>18.7</Mass></statBases>
     <costList>
       <Steel>35</Steel>
       <ComponentIndustrial>2</ComponentIndustrial>
@@ -367,7 +383,7 @@
       <drawOffset>(0,0,2)</drawOffset>
     </graphicData>
     <size>(80,1)</size>
-    <statBases><WorkToBuild>4000</WorkToBuild></statBases>
+    <statBases><WorkToBuild>4000</WorkToBuild><Mass>80.6</Mass></statBases>
     <costList>
       <Steel>160</Steel>
       <ComponentIndustrial>1</ComponentIndustrial>
@@ -400,7 +416,7 @@
       <drawOffset>(0,0,2)</drawOffset>
     </graphicData>
     <size>(57,1)</size>
-    <statBases><WorkToBuild>2800</WorkToBuild></statBases>
+    <statBases><WorkToBuild>2800</WorkToBuild><Mass>45.6</Mass></statBases>
     <costList>
       <Steel>90</Steel>
       <ComponentIndustrial>1</ComponentIndustrial>
@@ -434,7 +450,7 @@
       <drawOffset>(0,0,2)</drawOffset>
     </graphicData>
     <size>(27,1)</size>
-    <statBases><WorkToBuild>2600</WorkToBuild></statBases>
+    <statBases><WorkToBuild>2600</WorkToBuild><Mass>41.2</Mass></statBases>
     <costList>
       <Steel>80</Steel>
       <ComponentIndustrial>2</ComponentIndustrial>
@@ -474,7 +490,7 @@
       <drawOffset>(0,0,2)</drawOffset>
     </graphicData>
     <size>(30,1)</size>
-    <statBases><WorkToBuild>2400</WorkToBuild></statBases>
+    <statBases><WorkToBuild>2400</WorkToBuild><Mass>36.8</Mass></statBases>
     <costList>
       <Steel>70</Steel>
       <ComponentIndustrial>3</ComponentIndustrial>
@@ -521,7 +537,7 @@
       <drawOffset>(0,0,2)</drawOffset>
     </graphicData>
     <size>(41,1)</size>
-    <statBases><WorkToBuild>2400</WorkToBuild></statBases>
+    <statBases><WorkToBuild>2400</WorkToBuild><Mass>45.6</Mass></statBases>
     <costList>
       <Steel>90</Steel>
       <ComponentIndustrial>1</ComponentIndustrial>
@@ -554,7 +570,7 @@
       <drawOffset>(0,0,2)</drawOffset>
     </graphicData>
     <size>(29,1)</size>
-    <statBases><WorkToBuild>1600</WorkToBuild></statBases>
+    <statBases><WorkToBuild>1600</WorkToBuild><Mass>25.6</Mass></statBases>
     <costList>
       <Steel>50</Steel>
       <ComponentIndustrial>1</ComponentIndustrial>
@@ -588,7 +604,7 @@
       <drawOffset>(0,0,2)</drawOffset>
     </graphicData>
     <size>(14,1)</size>
-    <statBases><WorkToBuild>1800</WorkToBuild></statBases>
+    <statBases><WorkToBuild>1800</WorkToBuild><Mass>28.7</Mass></statBases>
     <costList>
       <Steel>55</Steel>
       <ComponentIndustrial>2</ComponentIndustrial>
@@ -622,7 +638,7 @@
       <drawOffset>(0,0,2)</drawOffset>
     </graphicData>
     <size>(7,1)</size>
-    <statBases><WorkToBuild>1200</WorkToBuild></statBases>
+    <statBases><WorkToBuild>1200</WorkToBuild><Mass>20.6</Mass></statBases>
     <costList>
       <Steel>40</Steel>
       <ComponentIndustrial>1</ComponentIndustrial>
@@ -655,7 +671,7 @@
       <drawOffset>(0,0,2)</drawOffset>
     </graphicData>
     <size>(5,1)</size>
-    <statBases><WorkToBuild>900</WorkToBuild></statBases>
+    <statBases><WorkToBuild>900</WorkToBuild><Mass>13.1</Mass></statBases>
     <costList>
       <Steel>25</Steel>
       <ComponentIndustrial>1</ComponentIndustrial>
@@ -689,7 +705,7 @@
       <drawOffset>(0,0,2)</drawOffset>
     </graphicData>
     <size>(5,1)</size>
-    <statBases><WorkToBuild>1100</WorkToBuild></statBases>
+    <statBases><WorkToBuild>1100</WorkToBuild><Mass>18.1</Mass></statBases>
     <costList>
       <Steel>35</Steel>
       <ComponentIndustrial>1</ComponentIndustrial>
@@ -722,7 +738,7 @@
       <drawOffset>(0,0,2)</drawOffset>
     </graphicData>
     <size>(4,1)</size>
-    <statBases><WorkToBuild>800</WorkToBuild></statBases>
+    <statBases><WorkToBuild>800</WorkToBuild><Mass>13.1</Mass></statBases>
     <costList>
       <Steel>25</Steel>
       <ComponentIndustrial>1</ComponentIndustrial>
@@ -764,11 +780,16 @@
       <MaxHitPoints>120</MaxHitPoints>
       <WorkToBuild>1600</WorkToBuild>
       <Flammability>0.1</Flammability>
+      <Mass>23.7</Mass>
     </statBases>
     <costList>
       <Steel>45</Steel>
       <ComponentIndustrial>2</ComponentIndustrial>
     </costList>
+    <minifiedDrawScale>0.36</minifiedDrawScale>
+    <building>
+      <uninstallWork>500</uninstallWork>
+    </building>
     <uiOrder>2127</uiOrder>
     <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
     <researchPrerequisites Inherit="False">
@@ -826,7 +847,7 @@
       <drawOffset>(0,0,2)</drawOffset>
     </graphicData>
     <size>(15,1)</size>
-    <statBases><WorkToBuild>1200</WorkToBuild></statBases>
+    <statBases><WorkToBuild>1200</WorkToBuild><Mass>16.8</Mass></statBases>
     <costList>
       <Steel>30</Steel>
       <ComponentIndustrial>3</ComponentIndustrial>
@@ -955,7 +976,7 @@
       <drawOffset>(0,0,2)</drawOffset>
     </graphicData>
     <size>(14,1)</size>
-    <statBases><WorkToBuild>1200</WorkToBuild></statBases>
+    <statBases><WorkToBuild>1200</WorkToBuild><Mass>25.6</Mass></statBases>
     <costList>
       <Steel>50</Steel>
       <ComponentIndustrial>1</ComponentIndustrial>
@@ -988,7 +1009,7 @@
       <drawOffset>(0,0,2)</drawOffset>
     </graphicData>
     <size>(10,1)</size>
-    <statBases><WorkToBuild>900</WorkToBuild></statBases>
+    <statBases><WorkToBuild>900</WorkToBuild><Mass>15.6</Mass></statBases>
     <costList>
       <Steel>30</Steel>
       <ComponentIndustrial>1</ComponentIndustrial>
@@ -1023,7 +1044,7 @@
       <drawOffset>(0,0,2)</drawOffset>
     </graphicData>
     <size>(8,1)</size>
-    <statBases><WorkToBuild>1200</WorkToBuild></statBases>
+    <statBases><WorkToBuild>1200</WorkToBuild><Mass>20.6</Mass></statBases>
     <costList>
       <Steel>40</Steel>
       <ComponentIndustrial>1</ComponentIndustrial>
@@ -1056,7 +1077,7 @@
       <drawOffset>(0,0,2)</drawOffset>
     </graphicData>
     <size>(6,1)</size>
-    <statBases><WorkToBuild>900</WorkToBuild></statBases>
+    <statBases><WorkToBuild>900</WorkToBuild><Mass>13.1</Mass></statBases>
     <costList>
       <Steel>25</Steel>
       <ComponentIndustrial>1</ComponentIndustrial>
@@ -1091,7 +1112,7 @@
       <drawOffset>(0,0,2)</drawOffset>
     </graphicData>
     <size>(6,1)</size>
-    <statBases><WorkToBuild>1200</WorkToBuild></statBases>
+    <statBases><WorkToBuild>1200</WorkToBuild><Mass>18.1</Mass></statBases>
     <costList>
       <Steel>35</Steel>
       <ComponentIndustrial>1</ComponentIndustrial>
@@ -1124,7 +1145,7 @@
       <drawOffset>(0,0,2)</drawOffset>
     </graphicData>
     <size>(4,1)</size>
-    <statBases><WorkToBuild>900</WorkToBuild></statBases>
+    <statBases><WorkToBuild>900</WorkToBuild><Mass>10.6</Mass></statBases>
     <costList>
       <Steel>20</Steel>
       <ComponentIndustrial>1</ComponentIndustrial>

@@ -33,6 +33,7 @@
   <PhobosUpgrade_Removed>The {UPGRADE} was taken off the {BUILDING}.</PhobosUpgrade_Removed>
 
   <PhobosUpgrade_InspectFitted>Upgrades: {UPGRADES}.</PhobosUpgrade_InspectFitted>
+  <PhobosUpgrade_StatFitted>Fitted upgrades: {WEIGHT}</PhobosUpgrade_StatFitted>
   <PhobosUpgrade_LineWaiting>Fitting the {UPGRADE}: waiting for {MATERIALS}.</PhobosUpgrade_LineWaiting>
   <PhobosUpgrade_LineFitting>Fitting the {UPGRADE}: {DONE} done.</PhobosUpgrade_LineFitting>
   <PhobosUpgrade_LineRemoving>Taking off the {UPGRADE}: {DONE} done.</PhobosUpgrade_LineRemoving>

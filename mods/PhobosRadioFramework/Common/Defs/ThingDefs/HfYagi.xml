@@ -24,11 +24,16 @@
       <MaxHitPoints>300</MaxHitPoints>
       <WorkToBuild>4500</WorkToBuild>
       <Flammability>0.1</Flammability>
+      <Mass>113</Mass>
     </statBases>
     <costList>
       <Steel>220</Steel>
       <ComponentIndustrial>5</ComponentIndustrial>
     </costList>
+    <minifiedDrawScale>0.24</minifiedDrawScale>
+    <building>
+      <uninstallWork>2000</uninstallWork>
+    </building>
     <uiOrder>2129</uiOrder>
     <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
     <researchPrerequisites Inherit="False">

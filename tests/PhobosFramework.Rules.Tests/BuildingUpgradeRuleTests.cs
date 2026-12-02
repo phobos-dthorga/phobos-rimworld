@@ -57,6 +57,14 @@ public class BuildingUpgradeRuleTests
         Assert.Equal(expected, BuildingUpgradeRule.Refund(count, share));
 
     [Fact]
+    public void AnUpgradeWeighsItsMaterials() =>
+        Assert.Equal(101.2f, BuildingUpgradeRule.Weight(new[] { ("steel", 200), ("components", 2) }, what => what == "steel" ? 0.5f : 0.6f), 3);
+
+    [Fact]
+    public void AFreeUpgradeWeighsNothing() =>
+        Assert.Equal(0f, BuildingUpgradeRule.Weight(new (string, int)[0], _ => 1f));
+
+    [Fact]
     public void AFigureSetByNoUpgradeIsTheBuildingsOwn() =>
         Assert.Equal(30f, BuildingUpgradeRule.Figure(new float[0], 30f));
 

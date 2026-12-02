@@ -67,6 +67,9 @@ with what it does, what it costs and needs, and a **Fit** button that says why w
 materials and fit it under **Construction**. **Take off** gives back about half the materials; **Cancel the work** puts down
 whatever was brought.
 
+**A building that can be packed up keeps its fitted upgrades**, and from 0.410.0 it weighs them too: its information card lists them
+under Mass. **Packing one up while an upgrade is being fitted cancels that work** and leaves what was brought on the ground.
+
 | Building | Upgrade | Needs | What it does |
 | --- | --- | --- | --- |
 | Fuel pump | **Charging cable** | Electricity | Charges the yard's electric vehicles from the colony's power, one at a time, the flattest first |

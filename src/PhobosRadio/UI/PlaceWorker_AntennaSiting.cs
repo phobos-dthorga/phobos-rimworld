@@ -1,4 +1,5 @@
 using Phobos.Radio.Services;
+using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -40,10 +41,15 @@ public class PlaceWorker_AntennaSiting : PlaceWorker
     private static float Height(ThingDef def)
     {
         var antenna = def.GetCompProperties<CompProperties_Antenna>();
-        if (antenna != null) return antenna.heightMetres;
+        if (antenna != null) return Moving(def) is { } moving ? RadioUpgrades.Figure(moving, RadioUpgrades.HeightMetres, antenna.heightMetres) : antenna.heightMetres;
         var radio = def.GetCompProperties<CompProperties_Radio>();
         return radio?.antennaHeightMetres ?? 0f;
     }
+
+    /// <summary>The very antenna being moved (Radio 0.154.0), whose fitted upgrades make it taller than a new one; null when building one.
+    /// The game's install tool places whatever one thing is selected, packed or standing.</summary>
+    private static Thing? Moving(ThingDef def) =>
+        Find.DesignatorManager.SelectedDesignator is Designator_Install && Find.Selector.SingleSelectedThing?.GetInnerIfMinified() is { } thing && thing.def == def ? thing : null;
 
     private static float Line(float x, float y, string text, Color colour)
     {

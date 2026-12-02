@@ -39,6 +39,9 @@ public class CompPhobosBuildingUpgrades : ThingComp
     /// <summary>The figures the fitted upgrades set, each at the largest any of them sets (0.275.0). Derived, never saved.</summary>
     readonly Dictionary<string, float> figures = new();
 
+    /// <summary>What the fitted upgrades weigh, in kg: their materials (0.410.0). Derived, never saved.</summary>
+    float fittedMass;
+
     /// <summary>
     /// Sent to every comp on the building, through the game's own <c>ReceiveCompSignal</c>, when an upgrade is fitted or taken off
     /// (0.275.0), so a comp that works figures out from the upgrades knows to work them out again.
@@ -112,6 +115,7 @@ public class CompPhobosBuildingUpgrades : ThingComp
     {
         grants.Clear();
         figures.Clear();
+        fittedMass = fitted.Sum(def => BuildingUpgradeRule.Weight(def.Cost, what => what.BaseMass));
         foreach (PhobosBuildingUpgradeDef def in fitted)
         {
             foreach (string ability in def.grants) grants.Add(ability);
@@ -123,6 +127,19 @@ public class CompPhobosBuildingUpgrades : ThingComp
         }
     }
 
+    /// <summary>
+    /// A building that can be packed up weighs its fitted upgrades too (0.410.0), so a mast with a steel tower on it is as heavy to carry as
+    /// its parts. The game asks this of every stat, so anything else leaves at once.
+    /// </summary>
+    public override float GetStatOffset(StatDef stat) => stat == StatDefOf.Mass ? fittedMass : base.GetStatOffset(stat);
+
+    public override void GetStatsExplanation(StatDef stat, StringBuilder sb, string whitespace = "")
+    {
+        base.GetStatsExplanation(stat, sb, whitespace);
+        if (stat != StatDefOf.Mass || fittedMass <= 0f) return;
+        sb.AppendLine(whitespace + "PhobosUpgrade_StatFitted".Translate(fittedMass.ToStringByStyle(stat.toStringStyle, ToStringNumberSense.Offset).Named("WEIGHT")).Resolve());
+    }
+
     // ---- The map, the save and the screen ----
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
@@ -130,6 +147,9 @@ public class CompPhobosBuildingUpgrades : ThingComp
         base.PostSpawnSetup(respawningAfterLoad);
         RebuildGrants();
         MapRegistry<CompPhobosBuildingUpgrades>.Add(parent.Map, this);
+        // A building put up with upgrades already on it was packed and moved, as a new one has none. A gravship's landing is no such move.
+        if (!respawningAfterLoad && fitted.Count > 0 && !parent.BeingTransportedOnGravship && Seen.Wants("framework.upgraded-moved", parent, parent.def.defName))
+            Seen.Note("framework.upgraded-moved", parent, parent.def.label + ", " + fitted.Count + " upgrades, " + parent.GetStatValue(StatDefOf.Mass).ToString("0.#") + " kg", parent.def.defName);
     }
 
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)

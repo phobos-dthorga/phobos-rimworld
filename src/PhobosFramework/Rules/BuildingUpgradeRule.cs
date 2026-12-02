@@ -68,6 +68,14 @@ public static class BuildingUpgradeRule
     /// <summary>How many of a material taking an upgrade off gives back: a share of what it cost, rounded down, never below nothing.</summary>
     public static int Refund(int count, float share) => count <= 0 || share <= 0f ? 0 : (int)Math.Floor(count * Math.Min(1f, share));
 
+    /// <summary>What an upgrade weighs fitted, in kg (0.410.0): its materials, each at what one of it weighs. Nothing is lost in fitting.</summary>
+    public static float Weight<T>(IEnumerable<(T what, int count)> cost, Func<T, float> weighs)
+    {
+        float total = 0f;
+        foreach ((T what, int count) in cost) total += Math.Max(0, count) * Math.Max(0f, weighs(what));
+        return total;
+    }
+
     /// <summary>The work taking an upgrade off takes: a share of fitting it (authored by the upgrade).</summary>
     public static float RemoveWork(float fitWork, float share) => Math.Max(0f, fitWork) * Math.Max(0f, share);
 

@@ -25,6 +25,18 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.410.0] - 2026-12-03 - Draft
+
+Fitted upgrades weigh what they are made of (for the owner's word of 3 Dec 2026 that antennas can be packed up and moved). Not yet tested in game.
+
+### Changed
+
+- **A building's fitted upgrades count in its weight.** One that can be packed up is as heavy to carry as all its parts, and its information card lists the upgrades under Mass.
+
+### Save compatibility
+
+- Nothing is saved. Fitted upgrades already stayed with a building that was moved.
+
 ## [0.409.0] - 2026-12-03 - Draft
 
 A bay for the slow-scan console (the owner's word of 3 Dec 2026). Not yet tested in game.

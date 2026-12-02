@@ -58,6 +58,10 @@ public class Building_PhobosDipole : Building
 
     public int MastKind => Mathf.Clamp((int)RadioUpgrades.Figure(this, MastKindFigure, 0f), 0, MastPaths.Length - 1);
 
+    /// <summary>The picture of the mast it hangs from, and of the one it has with no upgrade: a packed antenna shows it (Radio 0.154.0).</summary>
+    public string MastPath => Parts + MastPaths[MastKind];
+    public static string StandardMastPath => Parts + MastPaths[0];
+
     /// <summary>
     /// A fan dipole's extra wires (Radio 0.88.0): one for each band its upgrades add, as long as that band's half wave, scaled from the
     /// dipole's own (its length times its frequency over theirs), longest first. Null with none.

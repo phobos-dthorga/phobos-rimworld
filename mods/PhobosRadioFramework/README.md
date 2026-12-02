@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.153.1, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.154.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -58,6 +58,8 @@ Version 0.153.1, built 3 December 2026 for House D'thorga. **Not yet tested in g
   Framework's remote control, a station drives it with nobody aboard; **from 0.12.0** a colonist assigned to **Remote operation**
   must work the station (two vehicles each), and D'thorga Vehicles' service trucks take the kit after **remote vehicle control**.
 - **The upgrades are experimental**: the desk, the whip and the mast each have an **Upgrades** button.
+- **Antennas pack up and move with their upgrades (0.154.0).** Run coax to the new spot, and let an upgrade being fitted finish first, or that work is cancelled. Stations and
+  amplifiers do not pack up.
 - **Safe to add to a running colony.**
 - **Safe to remove once you deconstruct every radio building and drop every hand-held.** The first load afterwards shows one
   harmless "could not find class" error. Every mod's steps are in [Removing a
@@ -70,6 +72,8 @@ figures are here.
 
 - **Hand-held radios**, VHF and UHF, a **base station** with a built-in whip, **coax feedline**, and **whip and mast antennas**,
   after the **Local radio** research.
+- **Antennas you can move (0.154.0)**: every one packs up with its upgrades, for a quieter spot, a camp or a gravship
+  ([the guide](../../docs/player-guide/radio.md#moving-an-antenna-from-01540)).
 - **A radio terminal**, **linear amplifiers** of 100 W and 400 W for the coax, and a **full-size ground-plane** (0.5.0), after
   **Software radio**, **Linear amplifiers** and **High-power amplifiers**.
 - **A remote gun turret** (0.18.0), after **Remote turrets**: a .50 on a pedestal, connected to a station by coax or, from 0.20.0, in its own radio's reach, firing while a colonist

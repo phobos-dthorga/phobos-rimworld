@@ -12,6 +12,17 @@
     <size>(1,1)</size>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <designationCategory>PhobosRadio_Architect</designationCategory>
+    <!-- Radio 0.154.0 (the owner's word of 3 Dec 2026): an antenna packs up and goes up again somewhere else with every upgrade fitted to it.
+         Each one's Mass is its materials' (0.5 kg a steel, 0.6 kg a component), and its fitted upgrades add theirs (Framework's
+         CompPhobosBuildingUpgrades). The game draws a packed one-cell building at its standing size, so each tall one takes a
+         minifiedDrawScale that fits its crate. The time to take one down (uninstallWork) is authored. -->
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <building>
+      <uninstallWork>300</uninstallWork>
+    </building>
     <tickerType>Never</tickerType>
     <placeWorkers>
       <li>Phobos.Radio.UI.PlaceWorker_AntennaSiting</li>
@@ -36,10 +47,12 @@
       <MaxHitPoints>80</MaxHitPoints>
       <WorkToBuild>400</WorkToBuild>
       <Flammability>0.2</Flammability>
+      <Mass>7.5</Mass>
     </statBases>
     <costList>
       <Steel>15</Steel>
     </costList>
+    <minifiedDrawScale>0.5</minifiedDrawScale>
     <uiOrder>2112</uiOrder>
     <comps>
       <li Class="Phobos.Radio.CompProperties_Antenna">
@@ -72,10 +85,12 @@
       <MaxHitPoints>80</MaxHitPoints>
       <WorkToBuild>600</WorkToBuild>
       <Flammability>0.2</Flammability>
+      <Mass>12.5</Mass>
     </statBases>
     <costList>
       <Steel>25</Steel>
     </costList>
+    <minifiedDrawScale>0.5</minifiedDrawScale>
     <uiOrder>2112</uiOrder>
     <comps>
       <li Class="Phobos.Radio.CompProperties_Antenna">
@@ -112,11 +127,16 @@
       <MaxHitPoints>150</MaxHitPoints>
       <WorkToBuild>1200</WorkToBuild>
       <Flammability>0.2</Flammability>
+      <Mass>30.6</Mass>
     </statBases>
     <costList>
       <Steel>60</Steel>
       <ComponentIndustrial>1</ComponentIndustrial>
     </costList>
+    <minifiedDrawScale>0.3</minifiedDrawScale>
+    <building>
+      <uninstallWork>600</uninstallWork>
+    </building>
     <uiOrder>2113</uiOrder>
     <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
     <comps>

@@ -44,6 +44,27 @@ Research **local radio** (after Microelectronics basics).
 | Mast antenna | Architect, D'thorga, Radio: 60 steel, 1 component | 10 m high, with a little gain. **Sees over walls** |
 | Remote gun turret | Architect, D'thorga, Radio: 120 steel, 6 components, 1 advanced component; after **remote turrets** | A .50 that **fires only while a colonist at a station watches it**: connect it to the station **with coax**, or put it **within radio reach** of one (it then needs its picture through the air, so walls and distance count). That colonist can aim it. **While enemies are about, a colonist with Remote operation takes the console.** It takes one of their two hands, after any vehicles they drive. Haulers feed its belt with steel (**with Combat Extended, colonists reload it with .50 BMG**); it needs power |
 
+### Moving an antenna (from 0.154.0)
+
+**Every antenna packs up and goes up again somewhere else, with every upgrade still on it**: the whips, the mast, the trap vertical, the
+beam, and every wire antenna. Stations, amplifiers and radar do not pack up.
+
+- **To another spot on the same map**: select the antenna, press **Reinstall** and click the new place. Builders take it down, carry it over and put it up. **While you choose, the
+  cursor shows the colony noise there**: "Quiet" is what you want.
+- **To a camp, another colony or a gravship**: press **Uninstall**. The packed antenna goes in a vehicle, a caravan or a transport pod like any other cargo, or into storage. Select
+  it at the other end and press **Install**.
+- **Run coax to the new spot first.** An antenna off the cable does nothing, and a long run loses signal.
+- **Let an upgrade being fitted finish before you move it.** Otherwise that work is cancelled, and what was brought for it is left on the ground.
+- **A wire antenna still needs its whole length clear** at the new place. The 40 m shortened dipole (6 cells), the trap vertical (1 cell) and the mast suit a camp best.
+
+| Antenna | Weighs | Upgrades add |
+| --- | --- | --- |
+| Compact ground-plane, full-size ground-plane | 7.5 kg, 12.5 kg | Taller pole 10 kg |
+| Mast | 31 kg | Mast extension 20 kg; longer collinear 11 kg; aviation antennas 13 kg; marine antenna 8 kg |
+| Trap vertical | 24 kg | |
+| Wire antennas | 11 kg (12 m inverted V) to 81 kg (160 m dipole) | Telescopic mast 15 kg; lattice tower 101 kg; fan wires 8 to 20 kg |
+| Yagi beam | 113 kg | |
+
 ### Working the radio at the desk (from 0.51.0)
 
 - **The base station has one seat and the radio terminal two**, in front of the edge with the microphone or keyboard. The spot shows as

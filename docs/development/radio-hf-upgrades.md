@@ -361,6 +361,18 @@ the station's antennas, each a link over the HF tables with no walk over the gro
 as HF reads no hills). The world map's rings, while shown, 12 short arcs a beacon a frame. Nothing per tick. **Not yet tested in game;
 not yet measured** (the radio's rule asks for a `perf.py` recording, on the owner's go).
 
+## Moving antennas (Radio 0.154.0)
+
+The owner, 3 Dec 2026: "can you make it so that the antennae and all of its possible upgrades can be packed up and reinstalled somewhere else?", for a quieter spot, camping and
+gravship travel. Built, not yet tested in game.
+
+- **Every antenna on the two base Defs is minifiable** (the game's Uninstall, Reinstall and Install). Fitted upgrades are saved on the building's own comp, so they go with it;
+  nothing new is saved. Antennas added later inherit it and need only a `Mass` and, when drawn taller than a cell, a `minifiedDrawScale`.
+- **The weight** is the materials' own: 0.5 kg a steel, 0.6 kg a component. Fitted upgrades add theirs through Framework 0.410.0.
+- **Agent defaults, for the owner to revise**: nothing is lost in a move; taking one down is 300 to 500 work, the mast 600 and the beam 2,000; putting it up is the game's
+  own 150 for anything packed, however tall; a packed wire antenna is drawn as its mast in a crate (`PackedWireAntenna`).
+- **Not in this piece**: stations, amplifiers and radar. They could take the same few lines.
+
 ## Build order [A]
 
 Each slice its own commit and version, untested until the owner says so.

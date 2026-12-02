@@ -23,6 +23,27 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The README is slimmer**: what the mod needs, its real gotchas, what it adds with its figures, its settings and links; the
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
+## [0.154.0] - 2026-12-03 - Draft
+
+Every antenna packs up and goes up again somewhere else (the owner's word of 3 Dec 2026, for a quieter spot, camps and gravships). Not yet tested in game. Needs
+D'thorga Framework 0.410.0.
+
+### Added
+
+- **Antennas can be moved with everything fitted to them**: the whips, the mast, the vertical, the beam and every wire antenna. Select one and press Reinstall for a new spot on
+  the same map, or Uninstall to pack it up and carry it away.
+- **A packed antenna weighs all its parts**: a plain mast about 31 kg, the beam 113 kg, and a lattice tower adds 101 kg to a wire antenna.
+- **While you place one you are moving, its real height is shown**, taller pole or tower and all.
+
+### Changed
+
+- **Antennas now appear in storage and trade lists**, under buildings, as other things you can pack up do.
+
+### Save compatibility
+
+- Safe to add to a running colony: antennas already standing can be moved too. The new kind of packed wire antenna is in a save only while one is packed. Set them up or sell them
+  before removing the mod.
+
 ## [0.153.1] - 2026-12-03 - Draft
 
 The mail window says why a satellite cannot be reached (the owner's own colony, 3 Dec 2026). Not yet tested in game.

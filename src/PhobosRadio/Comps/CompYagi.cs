@@ -201,6 +201,8 @@ public class CompYagi : ThingComp
 
     public override string CompInspectStringExtra()
     {
+        // Packed up (Radio 0.154.0) it points nowhere.
+        if (!parent.Spawned) return string.Empty;
         float? target = Target();
         string line = "PhobosRadioYagi_Pointing".Translate(CompassOf(bearing).Named("DIRECTION"), bearing.ToString("0").Named("DEGREES"));
         if (target is { } to && Mathf.Abs(Mathf.DeltaAngle(bearing, to)) > 0.5f)
