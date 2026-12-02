@@ -60,6 +60,22 @@ public static class RelayNodes
     /// <summary>Every relay now that may pass a call on.</summary>
     public static IEnumerable<RelayNode> All() => sources.SelectMany(s => s.Nodes()).Where(CanRelay);
 
+    /// <summary>Each powered station's ends on each home map, or on one map only, as targets for a call home.</summary>
+    public static List<RelayNode> HomeEnds(Map? only = null)
+    {
+        var ends = new List<RelayNode>();
+        foreach (Map map in Find.Maps.Where(m => m.IsPlayerHome && (only == null || m == only)))
+        {
+            foreach (CompRadio station in RadioNet.For(map).Stations)
+            {
+                if (!RadioFlare.Works(station.parent)) continue;
+                foreach (RadioEndpoint end in RadioNet.StationEndpoints(station, RadioMod.Settings.metresPerCell))
+                    ends.Add(new RelayNode(end, map.Tile, map.Parent.LabelCap, map, SiteMetres: RelayNode.SiteOf(map.Tile)));
+            }
+        }
+        return ends;
+    }
+
     /// <summary>The ledger of this game: started afresh when a game is loaded or begun, since nothing in it is saved.</summary>
     static RelayLedger Ledger
     {

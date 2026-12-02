@@ -33,7 +33,10 @@ public static class JointResearchers
         Rand.PushState(SeedOf(town));
         try
         {
-            return known[town.ID] = new JointResearcher(NameFor(town.Faction), DefDatabase<JointMannerDef>.AllDefsListForReading.RandomElementByWeightWithFallback(manner => manner!.commonality));
+            // An elder is like no other town's researcher.
+            bool elder = JointJourneys.NoRadio(town);
+            return known[town.ID] = new JointResearcher(NameFor(town.Faction), DefDatabase<JointMannerDef>.AllDefsListForReading.Where(manner => manner.elder == elder)
+                .RandomElementByWeightWithFallback(manner => manner!.commonality));
         }
         finally
         {
@@ -73,15 +76,16 @@ public static class JointLetters
         public bool ValidateRule(Rule rule) => true;
     }
 
-    internal static string Write(JointPartner partner, JointRound round, SatelliteMailItem item, Map home, bool done, bool paper, bool again)
+    internal static string Write(JointPartner partner, JointRound round, WorldObject_PhobosSatellite? satellite, Map home, bool done, bool paper, bool again)
     {
-        float days = (Find.TickManager.TicksAbs - item.sentAt) / (float)GenDate.TicksPerDay;
-        return Write(partner, round.project, round.colonist, round.worth, done, paper, days, item.satellite, home, round.brought, again, Gen.HashCombineInt(partner.id * 397 + partner.rounds, (int)item.sentAt));
+        float days = (Find.TickManager.TicksAbs - round.sentAt) / (float)GenDate.TicksPerDay;
+        return Write(partner, round, done, paper, days, satellite, home, again, JointJourneys.NoRadio(partner.town), Gen.HashCombineInt(partner.id * 397 + partner.rounds, (int)round.sentAt));
     }
 
-    static string Write(JointPartner partner, ResearchProjectDef? project, string colonist, float worth, bool done, bool paper, float days, WorldObject_PhobosSatellite? satellite, Map home, JointAsk? brought, bool again, int seed)
+    static string Write(JointPartner partner, JointRound round, bool done, bool paper, float days, WorldObject_PhobosSatellite? satellite, Map home, bool again, bool elder, int seed)
     {
         if (partner.manner?.words is not { } words) return "";
+        (ResearchProjectDef? project, string colonist, float worth, JointAsk? brought) = (round.project, round.colonist, round.worth, round.brought);
         JointAsk? ask = worth > 0f ? partner.ask : null;
         // What was asked for before Radio 0.165.0, or by a mod that is gone, has no words to be thanked in.
         if (brought?.def?.thanks == null) brought = null;
@@ -108,6 +112,7 @@ public static class JointLetters
             Fact("thing", thing);
             Fact("field", JointFields.Of(project)?.label);
             Fact("satellite", satellite?.Label);
+            Fact("visitor", round.visitor);
             Fact("time", ((int)(days * GenDate.TicksPerDay)).ToStringTicksToPeriod());
             Fact("weather", home.weatherManager?.curWeather?.label);
             if (ask != null)
@@ -126,6 +131,9 @@ public static class JointLetters
             float warmth = partner.town is { } town ? GenTemperature.GetTemperatureFromSeasonAtTile(Find.TickManager.TicksAbs, town.Tile) : 15f;
             void Says(string name, bool is_) => request.Constants[name] = is_ ? "true" : "false";
             request.Constants["trust"] = (partner.Trust < 0.34f ? 0 : partner.Trust < 1f ? 1 : 2).ToString();
+            request.Constants["way"] = round.way switch { JointWay.Voice => "voice", JointWay.Road => "road", _ => "mail" };
+            Says("elder", elder);
+            Says("hasVisitor", round.visitor.Length > 0);
             Says("hasColonist", !colonist.NullOrEmpty());
             Says("hasThing", thing != null);
             Says("cold", warmth < 0f);
@@ -154,28 +162,34 @@ public static class JointLetters
     internal static string? ThingOf(ResearchProjectDef? project) =>
         project?.UnlockedDefs?.Where(def => def is ThingDef or TerrainDef && !def.label.NullOrEmpty()).RandomElementWithFallback()?.label;
 
-    /// <summary>For testing: two letters of every manner at each degree of trust, on projects that could be begun now.</summary>
+    /// <summary>For testing: letters of every manner at each degree of trust, by each way its towns are written to, on projects that could be begun now.</summary>
     internal static string Samples(Map home)
     {
         var text = new StringBuilder();
         List<ResearchProjectDef> projects = DefDatabase<ResearchProjectDef>.AllDefsListForReading.Where(JointResearch.Possible).ToList();
-        Settlement? town = Find.WorldObjects.Settlements.FirstOrDefault(each => each.Faction is { IsPlayer: false });
-        if (projects.Count == 0 || town == null) return "No project to write about, or no town to write from.";
+        List<Settlement> towns = Find.WorldObjects.Settlements.Where(each => each.Faction is { IsPlayer: false }).ToList();
+        if (projects.Count == 0 || towns.Count == 0) return "No project to write about, or no town to write from.";
         string colonist = home.mapPawns.FreeColonistsSpawned.FirstOrDefault()?.LabelShort ?? "";
         foreach (JointMannerDef manner in DefDatabase<JointMannerDef>.AllDefsListForReading)
+        {
+            // A town of the right sort where the world has one, so that what it knows and asks for fits.
+            Settlement town = towns.FirstOrDefault(each => JointJourneys.NoRadio(each) == manner.elder) ?? towns[0];
             foreach (float sent in new[] { 0f, 1.5f, 3f })
             {
                 var partner = new JointPartner { town = town, faction = town.Faction, townName = town.Label, researcher = JointResearchers.Of(town).Name, manner = manner, sent = sent, home = home.Parent };
-                for (int i = 0; i < 2; i++)
+                foreach (JointWay way in manner.elder ? new[] { JointWay.Voice, JointWay.Road } : new[] { JointWay.Mail, JointWay.Voice, JointWay.Road })
                 {
+                    bool done = way == JointWay.Road;
                     // Something else asked for, and thanked for, in each.
                     JointAsk brought = JointAsks.New(partner, home, 60f, 1000f);
                     brought.helper = colonist;
                     partner.ask = JointAsks.New(partner, home, 60f, 1000f);
-                    text.AppendLine("--- " + manner.LabelCap + ", " + JointResearch.TrustText(partner.Trust) + "; thanks for: " + brought.def?.label + "; asks for: " + partner.ask.def?.label)
-                        .AppendLine(Write(partner, projects.RandomElement(), colonist, 100f, i == 1, i == 1, 1f + 4f * i, null, home, brought, false, Rand.Int)).AppendLine();
+                    var round = new JointRound { way = way, project = projects.RandomElement(), colonist = colonist, visitor = way == JointWay.Mail ? "" : colonist, worth = 100f, brought = brought };
+                    text.AppendLine("--- " + manner.LabelCap + ", " + JointResearch.TrustText(partner.Trust) + ", by " + way + "; thanks for: " + brought.def?.label + "; asks for: " + partner.ask.def?.label)
+                        .AppendLine(Write(partner, round, done, done, done ? 5f : 1f, null, home, false, manner.elder, Rand.Int)).AppendLine();
                 }
             }
+        }
         return text.ToString();
     }
 }

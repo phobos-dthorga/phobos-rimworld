@@ -28,7 +28,7 @@ public static class HomeReach
     {
         // Radio 0.100.0: every home is sought, one in orbit too (straight up through free space); the reasons speak of homes on the caller's own
         // layer, as Radio 0.97.1 kept them.
-        List<RelayNode> homes = ConvoyReachSource.HomeEnds();
+        List<RelayNode> homes = RelayNodes.HomeEnds();
         if (homes.Count == 0) return new ConvoyReach(false, 0, 0, double.NegativeInfinity, "PhobosRadioReach_NoStation".Translate().Resolve());
         RadioRulesDef rules = RadioRulesDef.Current;
         if (RelayNodes.BestChain(starts, homes, RelayNodes.All().ToList()) is { } found)

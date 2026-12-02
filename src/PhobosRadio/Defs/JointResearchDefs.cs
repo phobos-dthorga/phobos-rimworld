@@ -9,7 +9,9 @@ namespace Phobos.Radio;
 /// closings that are theirs. A modder adds a manner with a Def and a rule pack; nothing in code names one.
 /// <para>Its rules are written as the game's own grammar is. They may use [researcher], [colonist], [home], [town], [faction], [project], [thing], [satellite],
 /// [time], [weather] and [asked], and ask about trust (0 a stranger, 1 known, 2 a friend), hasColonist, hasThing, cold, hot, high, slow, done and asks. Since
-/// Radio 0.161.0 also [field], for a line that asks inField==true (the project is in a field the town is good at), and hasPaper (its last paper comes with the letter).</para>
+/// Radio 0.161.0 also [field], for a line that asks inField==true (the project is in a field the town is good at), and hasPaper (its last paper comes with the letter).
+/// Since Radio 0.168.0 way (how the round went: mail, voice or road), elder (the town keeps no radio) and hasVisitor, for a line that uses [visitor] (who sat with them). A
+/// line that speaks of satellites must ask way==mail, and one that speaks of a station, an operator or printing elder==false.</para>
 /// </summary>
 public class JointMannerDef : Def
 {
@@ -17,6 +19,8 @@ public class JointMannerDef : Def
     public RulePackDef? words;
     /// <summary>How often a researcher is like this, beside the others.</summary>
     public float commonality = 1f;
+    /// <summary>Only for the elders of towns that keep no radio, who are never like the others (Radio 0.168.0).</summary>
+    public bool elder;
 
     public override IEnumerable<string> ConfigErrors()
     {
@@ -37,6 +41,9 @@ public static class JointResearchDefOf
     public static ThingDef PhobosRadio_JointPaper = null!;
     public static ThingDef PhobosRadio_PaperFolder = null!;
     public static ThoughtDef PhobosRadio_NameOnPaper = null!;
+    /// <summary>A case of papers on its way to a town, or of its notes on their way home (Radio 0.168.0), and the mood of whoever sat with a researcher in their own town.</summary>
+    public static ThingDef PhobosRadio_JointCase = null!;
+    public static ThoughtDef PhobosRadio_SatWithResearcher = null!;
     public static JobDef PhobosRadio_FilePaper = null!;
     public static JobDef PhobosRadio_ReadJointNotes = null!;
     public static JobDef PhobosRadio_WorkOnTownsProblem = null!;

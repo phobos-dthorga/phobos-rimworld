@@ -93,6 +93,10 @@ public static class RadioDebugActions
     [DebugAction(Category, "Joint research: gather a round", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void GatherJointRound() => Log.Message($"[PhobosRadio] Work for a round gathered in {JointResearch.GatherNow()} joint project(s).");
 
+    /// <summary>Radio 0.168.0: finishes what every round by road or by voice is doing now, for testing.</summary>
+    [DebugAction(Category, "Joint research: finish this step by road or voice", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void StepJointJourneys() => Log.Message($"[PhobosRadio] {JointJourneys.StepNow()} round(s) by road or voice moved on.");
+
     /// <summary>Radio 0.160.0: writes two letters of every manner, at each degree of trust, to the log, so the words can be read without waiting for them.</summary>
     [DebugAction(Category, "Joint research: log sample letters", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void LogJointLetters() => Log.Message("[PhobosRadio]\n" + JointLetters.Samples(Find.CurrentMap));

@@ -14,7 +14,7 @@ namespace Phobos.Radio.UI;
 /// <summary>
 /// Research done together with a town (Radio 0.160.0; docs/development/radio-data-links.md, DL58): the towns in reach, who does their research and what each is good at
 /// (0.161.0), the project under way with one of them and what it waits for, or the projects to choose from and what each would gain, and every letter that has come. Presentation only:
-/// <see cref="JointResearch"/> decides and does.
+/// <see cref="JointResearch"/> decides and does, and <see cref="JointJourneys"/> for a round by road or by voice (0.168.0).
 /// <para>Cost: nothing while shut. Open, what it shows is read again every 60 ticks; the towns, the projects and what the chosen one would gain every game hour, or
 /// when something is chosen.</para>
 /// </summary>
@@ -35,7 +35,8 @@ public class Window_JointResearch : Window
     ResearchProjectDef? project;
     JointWorkPlan? plan;
     string? refusal;
-    string wait = "", sendRefusal = "", asks = "", helpers = "";
+    string wait = "", sendRefusal = "", packRefusal = "", ways = "", asks = "", helpers = "";
+    JointWay sendWay;
     JointLetter? letter;
     int readTick = -99999, listTick = -99999;
     Vector2 townsScroll, projectsScroll, lettersScroll, textScroll;
@@ -60,6 +61,15 @@ public class Window_JointResearch : Window
         Find.WindowStack.Add(new Window_JointResearch(home, town));
     }
 
+    /// <summary>A station's own button, for a home that has no mail yet (Radio 0.168.0).</summary>
+    public static Command_Action Button(Map home) => new()
+    {
+        defaultLabel = "PhobosRadioJoint_Button".Translate(),
+        defaultDesc = "PhobosRadioJoint_ButtonTip".Translate(),
+        icon = JointResearchDefOf.PhobosRadio_JointPaper.uiIcon,
+        action = () => Open(home, null),
+    };
+
     void Read()
     {
         int now = Find.TickManager.TicksGame;
@@ -68,11 +78,7 @@ public class Window_JointResearch : Window
         if (lists)
         {
             listTick = now;
-            towns = SatelliteMail.Towns(home);
-            // One worked with stays listed while no satellite passes over both: its letters are still there to read.
-            foreach (JointPartner known in JointResearch.Partners)
-                if (known.town is { Destroyed: false } there && !towns.Contains(there)) towns.Add(there);
-            towns = towns.OrderByDescending(each => JointResearch.PartnerOf(each)?.project != null).ThenByDescending(each => JointResearch.PartnerOf(each) != null).ThenBy(each => each.Label).ToList();
+            towns = JointJourneys.Towns(home).OrderByDescending(each => JointResearch.PartnerOf(each)?.project != null).ThenByDescending(each => JointResearch.PartnerOf(each) != null).ThenBy(each => each.Label).ToList();
         }
         if (town == null || town.Destroyed || !towns.Contains(town)) town = towns.FirstOrDefault();
         partner = town == null ? null : JointResearch.PartnerOf(town);
@@ -84,6 +90,8 @@ public class Window_JointResearch : Window
         {
             wait = JointResearch.WaitText(partner);
             sendRefusal = JointResearch.SendRefusal(partner) ?? "";
+            packRefusal = JointResearch.SendRefusal(partner, JointWay.Road) ?? "";
+            sendWay = JointResearch.WayNow(partner) ?? JointResearch.UsualWay(town);
             choices.Clear();
             project = partner.project;
         }
@@ -97,7 +105,13 @@ public class Window_JointResearch : Window
                 if (choices.All(choice => choice.Project != project)) project = choices.FirstOrDefault(choice => choice.Refusal == null)?.Project;
             }
         }
-        if (lists) plan = town == null || project == null ? null : JointResearch.Plan(project, home, town);
+        if (lists) ReadPlan();
+    }
+
+    void ReadPlan()
+    {
+        plan = town == null || project == null ? null : JointResearch.Plan(project, home, town);
+        ways = town == null || project == null ? "" : JointJourneys.WaysText(partner, home, town, project);
     }
 
     void ReadAll()
@@ -144,7 +158,7 @@ public class Window_JointResearch : Window
         var outer = new Rect(0f, y, rect.width, rect.height - y);
         if (towns.Count == 0)
         {
-            using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(outer.ContractedBy(6f), "PhobosRadioMail_NoTowns".Translate());
+            using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(outer.ContractedBy(6f), "PhobosRadioJoint_NoTowns".Translate());
             Widgets.EndGroup();
             return;
         }
@@ -187,7 +201,10 @@ public class Window_JointResearch : Window
         Widgets.DrawBoxSolid(card, new Color(1f, 1f, 1f, 0.04f));
         PhobosRows.Edge(card, Theirs);
         using (new TextBlock(GameFont.Medium, TextAnchor.UpperLeft)) Widgets.Label(new Rect(card.x + 14f, card.y + 4f, card.width - 250f, 30f), person!.Name.Truncate(card.width - 252f));
-        string who = "PhobosRadioJoint_Who".Translate((person.Manner?.label ?? "").Named("MANNER"), town!.Label.Named("TOWN"), (town.Faction?.Name ?? "").Named("FACTION"), QslCalls.Of(town).Named("CALL")).Resolve();
+        bool elder = JointJourneys.NoRadio(town);
+        NamedArgument manner = (person.Manner?.label ?? "").Named("MANNER"), place = town!.Label.Named("TOWN"), faction = (town.Faction?.Name ?? "").Named("FACTION");
+        string who = (elder ? "PhobosRadioJoint_WhoElder".Translate(manner, place, faction) : "PhobosRadioJoint_Who".Translate(manner, place, faction, QslCalls.Of(town).Named("CALL"))).Resolve();
+        if (elder) TooltipHandler.TipRegion(new Rect(card.x, card.y, card.width - 240f, 56f), "PhobosRadioJoint_ElderTip".Translate(town.Label.Named("TOWN"), JointResearch.Figures.voiceMostWork.ToString("N0").Named("MOST")));
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(new Rect(card.x + 14f, card.y + 36f, card.width - 250f, 20f), who.Truncate(card.width - 252f));
         Fields(new Rect(card.x + 14f, card.y + 58f, card.width - 24f, 22f), town);
         float trust = partner?.Trust ?? 0f;
@@ -303,13 +320,14 @@ public class Window_JointResearch : Window
             if (Mouse.IsOver(row)) TooltipHandler.TipRegion(row, (choice.Refusal ?? choice.Project.description) + "\n\n" + FieldText(choice));
             if (!Widgets.ButtonInvisible(row) || choice.Refusal != null) continue;
             project = choice.Project;
-            plan = JointResearch.Plan(project, home, town!);
+            ReadPlan();
         }
         Widgets.EndScrollView();
         if (project != null)
         {
             var foot = new Rect(0f, rect.height - Foot + 6f, rect.width, Foot - 6f);
             using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, Soft)) Widgets.Label(new Rect(6f, foot.y, rect.width - 180f, foot.height), PlanText(project));
+            TooltipHandler.TipRegion(new Rect(6f, foot.y, rect.width - 180f, foot.height), ways);
             if (Widgets.ButtonText(new Rect(foot.xMax - 162f, foot.y + 10f, 160f, 34f), "PhobosRadioJoint_Start".Translate()))
             {
                 JointResearch.Start(project, home, town!);
@@ -360,10 +378,17 @@ public class Window_JointResearch : Window
         }
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft))
         {
-            string gathered = "PhobosRadioJoint_Gathered".Translate(with.work.ToString("N0").Named("WORK"), RadioData.Size(JointWorkRule.Kilobytes(JointResearch.NextWork(with), JointResearch.Figures) * 8000.0).Named("SIZE"),
-                JointResearch.LeastWork(on).ToString("N0").Named("LEAST")).Resolve();
+            JointWay usual = JointResearch.UsualWay(town);
+            NamedArgument work = with.work.ToString("N0").Named("WORK"), least = JointResearch.LeastWork(on, usual).ToString("N0").Named("LEAST");
+            string gathered = (usual == JointWay.Mail
+                ? "PhobosRadioJoint_Gathered".Translate(work, RadioData.Size(JointWorkRule.Kilobytes(JointResearch.NextWork(with, usual), JointResearch.Figures) * 8000.0).Named("SIZE"), least)
+                : "PhobosRadioJoint_GatheredVoice".Translate(work, least, JointResearch.Figures.voiceMostWork.ToString("N0").Named("MOST"))).Resolve();
             Widgets.Label(new Rect(6f, y, rect.width - 12f, 20f), gathered);
             y += 20f;
+            float way = Text.CalcHeight(ways, rect.width - 12f);
+            Widgets.Label(new Rect(6f, y, rect.width - 12f, way), ways);
+            TooltipHandler.TipRegion(new Rect(6f, y, rect.width - 12f, way), PlanText(on));
+            y += way;
             if (with.held >= 1f)
             {
                 Widgets.Label(new Rect(6f, y, rect.width - 12f, 20f), "PhobosRadioJoint_Held".Translate(with.held.ToString("N0").Named("POINTS")));
@@ -372,19 +397,30 @@ public class Window_JointResearch : Window
             float plans = Text.CalcHeight(PlanText(on), rect.width - 12f);
             if (y + plans < rect.height - 40f) Widgets.Label(new Rect(6f, y, rect.width - 12f, plans), PlanText(on));
         }
+        const float Wide = 144f, Step = Wide + 6f;
         float foot = rect.height - 34f;
         bool itself = with.sendsItself;
-        Widgets.CheckboxLabeled(new Rect(6f, foot + 4f, 250f, 24f), "PhobosRadioJoint_SendsItself".Translate(), ref itself);
-        TooltipHandler.TipRegion(new Rect(6f, foot, 250f, 30f), "PhobosRadioJoint_SendsItselfTip".Translate());
+        Widgets.CheckboxLabeled(new Rect(6f, foot + 4f, rect.width - 3f * Step - 12f, 24f), "PhobosRadioJoint_SendsItself".Translate(), ref itself);
+        TooltipHandler.TipRegion(new Rect(6f, foot, rect.width - 3f * Step - 12f, 30f), "PhobosRadioJoint_SendsItselfTip".Translate());
         if (itself != with.sendsItself) JointResearch.SetSendsItself(with, itself);
-        var send = new Rect(rect.width - 330f, foot, 160f, 32f);
-        if (Widgets.ButtonText(send, "PhobosRadioJoint_SendNow".Translate(), active: sendRefusal.Length == 0) && sendRefusal.Length == 0)
+        var pack = new Rect(rect.width - 2f * Step, foot, Wide, 32f);
+        if (JointJourneys.CanCallOff(with))
         {
-            JointResearch.Send(with);
-            ReadAll();
+            TooltipHandler.TipRegion(pack, "PhobosRadioJoint_CallOffTip".Translate());
+            if (Widgets.ButtonText(pack, "PhobosRadioJoint_CallOff".Translate()))
+                Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("PhobosRadioJoint_CallOffSure".Translate(with.researcher.Named("RESEARCHER")), () =>
+                {
+                    JointJourneys.CallOff(with);
+                    ReadAll();
+                }));
         }
-        if (sendRefusal.Length > 0) TooltipHandler.TipRegion(send, sendRefusal);
-        var leave = new Rect(rect.width - 162f, foot, 160f, 32f);
+        else
+        {
+            SendButton(new Rect(rect.width - 3f * Step, foot, Wide, 32f), "PhobosRadioJoint_SendNow".Translate(), sendRefusal,
+                (sendWay == JointWay.Mail ? "PhobosRadioJoint_SendMailTip" : "PhobosRadioJoint_SendVoiceTip").Translate(with.researcher.Named("RESEARCHER")), with, sendWay);
+            SendButton(pack, "PhobosRadioJoint_Pack".Translate(), packRefusal, "PhobosRadioJoint_PackTip".Translate(with.townName.Named("TOWN")), with, JointWay.Road);
+        }
+        var leave = new Rect(rect.width - Step, foot, Wide, 32f);
         TooltipHandler.TipRegion(leave, "PhobosRadioJoint_LetGoTip".Translate());
         if (Widgets.ButtonText(leave, "PhobosRadioJoint_LetGoButton".Translate()))
             Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("PhobosRadioJoint_LetGoSure".Translate(on.label.Named("PROJECT"), with.researcher.Named("RESEARCHER")), () =>
@@ -393,6 +429,14 @@ public class Window_JointResearch : Window
                 ReadAll();
             }));
         Widgets.EndGroup();
+    }
+
+    void SendButton(Rect rect, string label, string refusal, string tip, JointPartner with, JointWay way)
+    {
+        TooltipHandler.TipRegion(rect, refusal.Length > 0 ? refusal : tip);
+        if (!Widgets.ButtonText(rect, label, active: refusal.Length == 0) || refusal.Length > 0) return;
+        JointResearch.Send(with, way);
+        ReadAll();
     }
 
     void Letters(Rect rect)

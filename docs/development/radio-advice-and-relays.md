@@ -248,8 +248,8 @@ The owner's cards are 11 to 14 in [the cards as put](#the-cards-as-put).
 
 ## Relays
 
-**Leaned on by joint research** ([data links, DL70](radio-data-links.md#group-i-joint-research-with-friendly-towns); not built):
-a colonist visiting a town with no radio calls home through any relays here, as every convoy's call does; it needs nothing new of them.
+**Leaned on by joint research** ([slice J4](radio-data-links.md#slice-j4-as-built-radio-framework-01680-3-dec-2026), built in 0.168.0):
+a colonist who stays in a town reads papers home through any relays here, as every caravan's call goes; it needs nothing new of them, but **a voice on every hop**.
 
 **Leaned on by help by radio** ([help by radio](radio-help-and-favours.md#help-by-radio)): a town that asked for someone to come can be talked through it
 once any relays here bring its faction into reach by voice; it needs nothing new of them.

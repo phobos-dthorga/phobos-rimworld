@@ -10,6 +10,10 @@
     project is in a field the town is good at; only then may a line use [field]) and hasPaper (the last paper on a finished project comes with it). A line
     is not used again until every other that fits has been. Add lines freely; a new manner is a JointMannerDef with a rule pack of its own.
 
+    Since 0.168.0 a round may go by a visitor's voice or in a case by road, to towns that keep no radio too, and three more questions say so: way (mail, voice or
+    road), elder (the town keeps no radio) and hasVisitor (only then may a line use [visitor], whoever of the colony's sat with them or brought the case). A line about
+    satellites, the station or its operator must ask way==mail, and one about printing or long sums elder==false. A manner marked elder is only for those towns.
+
     What they ask for, and how they thank for it, comes from the kind of ask (JointAsks.xml, since 0.165.0): [ask] with [asked] and [count], and [thanks] with
     [gave]. The questions for those are asks, again (they asked before and still wait), hasThanks, and learnt (their own doctor or mechanic is the better for
     the finished project; only then may a line use [role]).
@@ -38,6 +42,63 @@
       <WoodLog>3</WoodLog>
     </printCosts>
   </Phobos.Radio.SatelliteMailDef>
+
+  <!--
+    A case of papers on its way by road or by air, or of a town's notes on their way home (Radio 0.168.0). Worth nothing to anybody else, so it cannot be bought or sold.
+    The picture is the game's own schematic, used in place and tinted; a picture of its own waits for the owner.
+  -->
+  <ThingDef>
+    <defName>PhobosRadio_JointCase</defName>
+    <label>case of research papers</label>
+    <description>A stiff case, strapped shut, with research papers in it. Take it to the town it is meant for with a caravan, or send it there as a gift by drop pod or supply run. A case of notes from a town is opened by itself once it is at one of your homes.
+
+If it is lost, the papers in it are lost. Your own bench work is not: it goes with your next papers.</description>
+    <thingClass>Phobos.Radio.JointCase</thingClass>
+    <category>Item</category>
+    <selectable>true</selectable>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Item</altitudeLayer>
+    <tickerType>Never</tickerType>
+    <alwaysHaulable>true</alwaysHaulable>
+    <useHitPoints>true</useHitPoints>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <burnableByRecipe>false</burnableByRecipe>
+    <graphicData>
+      <texPath>Things/Item/Book/Schematic/Schematic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(150, 104, 66)</color>
+      <drawSize>0.95</drawSize>
+    </graphicData>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <DeteriorationRate>1</DeteriorationRate>
+      <Mass>2</Mass>
+      <Flammability>0.7</Flammability>
+      <Beauty>0</Beauty>
+      <MarketValue>0</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_SatWithResearcher</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>sat and talked the work through</label>
+        <description>Somebody in a far town thinks about the same things as I do. We sat and went through it all, and nobody told us to hurry.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 
   <JobDef>
     <defName>PhobosRadio_ReadJointNotes</defName>
@@ -118,15 +179,27 @@
         <li>want(again==true)->My bench has a clear space on it, for what I asked of you. It looks very empty. I say this without any pressure.</li>
 
         <!-- How it came, and how things are there. -->
-        <li>journey->Your papers came down whole, every page of them.</li>
-        <li>journey->[satellite] brought your papers over the hill, and we had the last page as it set.</li>
-        <li>journey->We stood outside to watch [satellite] go over. There was nothing to see. We waved anyway.</li>
-        <li>journey->Your note says [weather] at [home]. I have written it in the margin, as I do with every set of figures.</li>
-        <li>journey->From your bench to mine and back again will be [time], by my count. It is quicker than walking.</li>
-        <li>journey->I printed your papers on the back of old ration lists, so if I quote you the price of beans, forgive me.</li>
-        <li>journey->Half of [town] knew your papers were here before I did. Our operator is not a quiet person.</li>
-        <li>journey(high==true)->[satellite] sits still in our sky all day, like a lamp somebody forgot. It makes writing to you very easy.</li>
-        <li>journey(high==false)->[satellite] gives us a few minutes at a time, so your papers came in pieces. They went back together without a gap.</li>
+        <li>journey(way==mail)->Your papers came down whole, every page of them.</li>
+        <li>journey(way==mail)->[satellite] brought your papers over the hill, and we had the last page as it set.</li>
+        <li>journey(way==mail)->We stood outside to watch [satellite] go over. There was nothing to see. We waved anyway.</li>
+        <li>journey(elder==false)->Your note says [weather] at [home]. I have written it in the margin, as I do with every set of figures.</li>
+        <li>journey(way==mail)->From your bench to mine and back again will be [time], by my count. It is quicker than walking.</li>
+        <li>journey(way==mail)->I printed your papers on the back of old ration lists, so if I quote you the price of beans, forgive me.</li>
+        <li>journey(way==mail)->Half of [town] knew your papers were here before I did. Our operator is not a quiet person.</li>
+        <li>journey(high==true,way==mail)->[satellite] sits still in our sky all day, like a lamp somebody forgot. It makes writing to you very easy.</li>
+        <li>journey(high==false,way==mail)->[satellite] gives us a few minutes at a time, so your papers came in pieces. They went back together without a gap.</li>
+        <li>journey(way==voice,hasVisitor==true)->[visitor] read your papers to me out loud, from the first page to the last. I shut my eyes for the tables. It helps.</li>
+        <li>journey(way==voice,hasVisitor==true)->[visitor] has talked for so long that we brought out the honey, for the throat. Most of a jar is gone.</li>
+        <li>journey(way==voice,hasVisitor==true)->Every word of this goes home through [visitor]. If a number looks odd, ask them before you ask me.</li>
+        <li>journey(way==voice)->I have never had papers read to me before. It is like being a child again, with more sums in it.</li>
+        <li>journey(way==voice)->Half of [town] came in to listen while your papers were read out. Two of them stayed to help.</li>
+        <li>journey(way==voice)->Your papers came to me by ear, so I wrote them down again to have something to look at.</li>
+        <li>journey(way==road)->Your papers came in their case, dry and in order. People here have admired the case. I have tried to turn the talk to the papers.</li>
+        <li>journey(way==road)->The road has brought me your papers, and some of the road with them. I have brushed off page nine, and it is clear enough.</li>
+        <li>journey(way==road)->I opened your case on the big table, with everyone looking on. I think they had hoped for something to eat.</li>
+        <li>journey(way==road)->There is more paper in your case than I have ever had in one place. I have read it in the order it lay.</li>
+        <li>journey(way==road,hasVisitor==true)->[visitor] put your papers into my own hands. I have had letters all my life, and that has not happened often.</li>
+        <li>journey(way==road,hasVisitor==true)->We gave [visitor] supper and asked about [home] until the lamp went out. Then I read your papers, and found you had told me less.</li>
         <li>journey(slow==true)->It has been [time] since you sent this. I had begun to think the worst, and then there you were.</li>
         <li>journey(slow==true)->After so long a silence I went on to the next part without you. Throw away whatever does not fit.</li>
         <li>journey(cold==true)->There is ice on the inside of the window as I write, so forgive the hand.</li>
@@ -135,38 +208,51 @@
         <li>journey(hot==true)->The ink dried on the pen between words today. I have kept my words short.</li>
 
         <!-- What they found. -->
-        <li>finding(hasThing==true)->On the [thing]: your drawing is right, and your tolerance is too kind. Cut it by a third.</li>
-        <li>finding(hasThing==true)->I had the [thing] apart on my table for a day. Two of your three faults are one fault.</li>
+        <li>finding(hasThing==true,elder==false)->On the [thing]: your drawing is right, and your tolerance is too kind. Cut it by a third.</li>
+        <li>finding(hasThing==true,elder==false)->I had the [thing] apart on my table for a day. Two of your three faults are one fault.</li>
         <li>finding(hasThing==true)->Everything you worry about comes back to the [thing]. Settle that first and leave the rest alone until you have the numbers.</li>
         <li>finding(hasThing==true)->I tried the [thing] four ways. The fourth did not need a hammer.</li>
         <li>finding(hasThing==true)->The trouble with the [thing] starts at the corners. Round them, and it has nowhere to start.</li>
         <li>finding(hasThing==true)->We made a rough [thing] and left it out in the weather. It lasted longer than the rough one we made for ourselves.</li>
-        <li>finding(hasThing==true)->Make the [thing] a little heavier than the sums say. The sums have never met our weather.</li>
+        <li>finding(hasThing==true,elder==false)->Make the [thing] a little heavier than the sums say. The sums have never met our weather.</li>
         <li>finding(hasThing==true)->Somebody here remembers the [thing] from a childhood far away, and drew it from memory. The drawing is on page four. It is better than mine.</li>
         <li>finding(hasThing==true)->I asked six people what they would want of the [thing]. Five said the same, and the sixth was right.</li>
-        <li>finding->On [project]: your second table and your fifth cannot both be true. I ran it again, and it is the fifth you should keep.</li>
-        <li>finding->I ran your figures for [project] for a night and a day. They drift by one part in forty, always the same way, so you can correct for it.</li>
+        <li>finding(elder==false)->On [project]: your second table and your fifth cannot both be true. I ran it again, and it is the fifth you should keep.</li>
+        <li>finding(elder==false)->I ran your figures for [project] for a night and a day. They drift by one part in forty, always the same way, so you can correct for it.</li>
         <li>finding->The step you did not trust in [project] is the only one I could not break.</li>
-        <li>finding->You can leave out the whole middle of [project]. I did it twice, with and without, and nobody could tell me which was which.</li>
+        <li>finding(elder==false)->You can leave out the whole middle of [project]. I did it twice, with and without, and nobody could tell me which was which.</li>
         <li>finding->There is a shorter way through the last part of [project]. I have set it out on two pages and marked where it can go wrong.</li>
         <li>finding->I repeated your work on [project] from the start, as if I did not believe you. I do now.</li>
-        <li>finding->For [project] you change two things at once. Change one. I have done the first eight for you.</li>
-        <li>finding->The bad results in [project] all came from one batch. We boiled everything, began again, and they went away.</li>
-        <li>finding->You wrote a question mark beside one number in [project]. I have spent most of my time on that number. You may take the question mark off.</li>
-        <li>finding->I have drawn [project] as one long line instead of a table. Look at where it bends. That is where to work next.</li>
+        <li>finding(elder==false)->For [project] you change two things at once. Change one. I have done the first eight for you.</li>
+        <li>finding(elder==false)->The bad results in [project] all came from one batch. We boiled everything, began again, and they went away.</li>
+        <li>finding(elder==false)->You wrote a question mark beside one number in [project]. I have spent most of my time on that number. You may take the question mark off.</li>
+        <li>finding(elder==false)->I have drawn [project] as one long line instead of a table. Look at where it bends. That is where to work next.</li>
+        <li>finding(elder==true)->On [project]: you have counted the thing, and we have lived with it. Where your number and our habit do not agree, I have said why the habit is there.</li>
+        <li>finding(elder==true)->My grandmother did what you want from [project] with a flat stone and a wet cloth. The wet cloth is the part you are missing.</li>
+        <li>finding(elder==true)->We did your third step of [project] in our way and in yours. Yours is quicker and ours does not go wrong. I have told you how to put the two together.</li>
+        <li>finding(elder==true)->I gave [project] to the children first, because they ask why. They asked why eleven times. I have answers to nine.</li>
+        <li>finding(elder==true)->You do the work of [project] at noon. Do it at first light, when everything is equally cold. I have no number for this, but it is so.</li>
+        <li>finding(elder==true)->Leave [project] alone for a night between the second part and the third. You will think that nothing is happening. Something is.</li>
+        <li>finding(elder==true)->There is a song here with the order of this work in it. By the song, [project] has two of its parts the wrong way round. Try it.</li>
+        <li>finding(elder==true,hasThing==true)->We have no [thing] here, so I asked what it is for, and thought about that instead. You have made it for somebody taller.</li>
+        <li>finding(elder==true,hasThing==true)->The [thing] is a good answer. In the notes I have tried to say what the question was.</li>
         <li>finding(inField==true)->You came to the right town with [project]. We know [field] here better than we know each other.</li>
         <li>finding(inField==true)->There are four of us in [town] who care about [field], and all four have had their hands on your figures. They are better for it.</li>
         <li>finding(inField==true)->I learned [field] from my aunt, who would have told you that [project] goes wrong at the beginning or not at all. I looked at the beginning. She was right.</li>
-        <li>finding(inField==true)->On [project]: we keep old notebooks on [field] here, and somebody wrote down your hardest number forty years ago. It differs from yours in the last place.</li>
+        <li>finding(inField==true,elder==false)->On [project]: we keep old notebooks on [field] here, and somebody wrote down your hardest number forty years ago. It differs from yours in the last place.</li>
         <li>finding(inField==true)->[project] is close to what we do here every day, so this went quickly. I did the next part as well, since I was standing there.</li>
 
         <!-- The last paper, which comes with the last letter. -->
-        <li>paper(hasPaper==true)->Our last paper on [project] comes with this, with both our names on it. Print it and put it where somebody will find it.</li>
+        <li>paper(hasPaper==true,elder==false)->Our last paper on [project] comes with this, with both our names on it. Print it and put it where somebody will find it.</li>
         <li>paper(hasPaper==true)->I have written up the results and signed my half. Your half is empty, and I find I do not like to look at it, so please be quick.</li>
         <li>paper(hasPaper==true)->With this is the paper on our results. I argued with you in it twice, and let you win once.</li>
-        <li>paper(hasPaper==true)->The paper is with this letter. My copy is already on the shelf here, between the almanac and a book on bees.</li>
+        <li>paper(hasPaper==true,elder==false)->The paper is with this letter. My copy is already on the shelf here, between the almanac and a book on bees.</li>
         <li>paper(hasPaper==true)->I send the last paper too. If there is a mistake in it, it is on page three, and it is mine.</li>
         <li>paper(hasPaper==true)->You will find our paper with this. Somebody at [town] has read it already and asked a question, so it is a real one.</li>
+
+        <li>paper(hasPaper==true,elder==true)->Our paper on the results goes with this. I have put my mark on it. People here asked what the mark was for, and now they all want one.</li>
+        <li>paper(hasPaper==true,elder==true)->You asked me to put my name to what we found. I have done it, slowly, and it is straight.</li>
+        <li>paper(hasPaper==true,elder==true)->I keep a copy of our last paper with the seed, which is where we keep what must not be lost.</li>
 
         <!-- A project that is done. -->
         <li>ending(learnt==true)->[project] is done, and somebody here gained more from it than I did: [role]. They have read every page we wrote, and people say it shows.</li>
@@ -203,7 +289,8 @@
         <li>opening(trust==0)->[you]. You write clearly. Good. So will I.</li>
         <li>opening(trust==0)->To whoever keeps the bench at [home]: notes follow.</li>
         <li>opening(trust==1)->[you]. Notes attached.</li>
-        <li>opening(trust==1)->[you], quickly, while the satellite is up.</li>
+        <li>opening(trust==1,way==mail)->[you], quickly, while the satellite is up.</li>
+        <li>opening(trust==1,way!=mail)->[you]. Read this before your supper.</li>
         <li>opening(trust==1)->Good. More papers, [you]. I was running out.</li>
         <li>opening(trust==1)->[you]. I cleared the table when I heard.</li>
         <li>opening(trust==1)->Straight to it, [you].</li>
@@ -332,7 +419,8 @@
         <li>opening(trust==1)->[you], I have been talking to myself about your last page for two days.</li>
         <li>opening(trust==1)->Good news, [you], and then some more good news, and then a small thing that is not.</li>
         <li>opening(trust==1)->There you are, [you]! I had your chair ready, so to speak.</li>
-        <li>opening(trust==2)->[you], you dear thing, I ran to the station when they said it was yours.</li>
+        <li>opening(trust==2,way==mail)->[you], you dear thing, I ran to the station when they said it was yours.</li>
+        <li>opening(trust==2,way!=mail)->[you], you dear thing, I ran to the gate when they said it was from you.</li>
         <li>opening(trust==2)->[you]! I told the whole supper table what you found. They clapped. Politely, but they clapped.</li>
         <li>opening(trust==2)->[you]! I have so much to tell you that I have put the work first, or we should never get to it.</li>
         <li>opening(trust==2)->Dearest [you], the children have drawn you. They have given you wings. I said that was probably right.</li>
@@ -350,17 +438,20 @@
 
         <li>closing(trust==0)->Write soon! Write long!</li>
         <li>closing(trust==0)->With every good wish, and there are many.</li>
-        <li>closing(trust==0)->Oh, they are telling me the satellite is going. Goodbye! Goodbye!</li>
+        <li>closing(trust==0,way==mail)->Oh, they are telling me the satellite is going. Goodbye! Goodbye!</li>
+        <li>closing(trust==0,way!=mail)->Oh, they are calling me to supper. Goodbye! Goodbye!</li>
         <li>closing(trust==0)->It is so good to have met you. I know we have not. You know what I mean.</li>
         <li>closing(trust==0)->Yours, and already thinking of what to say next.</li>
         <li>closing(trust==0)->Waving, from [town].</li>
         <li>closing(trust==1)->With love from all of us and the dog.</li>
         <li>closing(trust==1)->There is more, but the page has ended.</li>
         <li>closing(trust==1)->Tell me everything next time. Leave nothing out.</li>
-        <li>closing(trust==1)->Everyone says hello. I have left the names off, or it would be another megabyte.</li>
+        <li>closing(trust==1,way==mail)->Everyone says hello. I have left the names off, or it would be another megabyte.</li>
+        <li>closing(trust==1,way!=mail)->Everyone says hello. I have left the names off, or we should be here until morning.</li>
         <li>closing(trust==1)->Keep well, keep warm, keep writing!</li>
         <li>closing(trust==1)->Yours, talking still as they seal it.</li>
-        <li>closing(trust==2)->With so much love that our operator has asked me to send it in parts.</li>
+        <li>closing(trust==2,way==mail)->With so much love that our operator has asked me to send it in parts.</li>
+        <li>closing(trust==2,way!=mail)->With so much love that I have had to begin another page for it.</li>
         <li>closing(trust==2)->Your friend, your very great friend.</li>
         <li>closing(trust==2)->Hug somebody at [home] for me. Anybody. You choose.</li>
         <li>closing(trust==2)->I will stop now. I will not stop. I have stopped.</li>
@@ -428,6 +519,132 @@
         <li>closing(trust==2)->Your friend, according to the form.</li>
         <li>closing(trust==2)->Regards, the good ones. I had been saving them.</li>
         <li>closing(trust==2)->Yours, whatever the weather does to the roof.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ==================== Storyteller: an elder ==================== -->
+  <Phobos.Radio.JointMannerDef>
+    <defName>PhobosRadio_MannerStoryteller</defName>
+    <label>storyteller</label>
+    <description>An elder who comes to the point by way of a story. Usually the story was the point.</description>
+    <words>PhobosRadio_WordsStoryteller</words>
+    <elder>true</elder>
+  </Phobos.Radio.JointMannerDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_WordsStoryteller</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>opening(trust==0)->[home], sit down. I will tell you who I am, and then about the work.</li>
+        <li>opening(trust==0)->To [you], whom I have not met. I am [researcher]. People here bring me what they cannot explain.</li>
+        <li>opening(trust==0)->There was once somebody at [home] who wrote to a stranger. This is the stranger.</li>
+        <li>opening(trust==0)->Word from [home] is a new thing in this house. I have given it the good chair.</li>
+        <li>opening(trust==0)->My people say never to answer a letter in the rain. The rain has stopped, so: good day to you all at [home].</li>
+        <li>opening(trust==0)->I knew somebody from near [home] when I was small. They could whistle through a blade of grass. Can you?</li>
+        <li>opening(trust==1)->[you], I have been waiting to tell you how it came out.</li>
+        <li>opening(trust==1)->[you], good. The fire is made up. Where did we leave it?</li>
+        <li>opening(trust==1)->Listen, [you]. This one begins badly and ends well.</li>
+        <li>opening(trust==1)->[you], your work has become a thing that people here ask me about in the evening.</li>
+        <li>opening(trust==1)->Before the work, [you], a short story. There was a person who did not look in the second jar. That is the story.</li>
+        <li>opening(trust==1)->[you], I told your last part to the whole house. They wanted to know who wins.</li>
+        <li>opening(trust==2)->[you], my friend. I have kept the end of it for you.</li>
+        <li>opening(trust==2)->There you are, [you]. I had begun to tell it to the dog.</li>
+        <li>opening(trust==2)->[you], the children play at being you now. One of them is [home], and one of them is the rain.</li>
+        <li>opening(trust==2)->My friend [you], I am old, and you have given me something to get up for. Now, the work.</li>
+        <li>opening(trust==2)->[you], when they tell the story of this house one day, you are in it already.</li>
+        <li>opening(trust==2)->Come in, [you]. That is how we begin with a friend, even when the friend is far away.</li>
+
+        <li>remark->There is a story here about a person who measured the river. The river let them.</li>
+        <li>remark->I have told you only the true parts. The other parts are better, and you may have them when you visit.</li>
+        <li>remark->My mother kept all of this in her head. Now it is in yours as well, which is safer.</li>
+        <li>remark->We have a bell here that nobody remembers hanging up. It has nothing to do with your question.</li>
+        <li>remark->When I was young I thought that old people knew everything. I can tell you now that we know where to look.</li>
+        <li>remark->Somebody always asks me how a story ends. I say that it depends who is listening.</li>
+        <li>remark(trust!=0)->You have begun to write a little as I talk. I am sorry, and I am pleased.</li>
+        <li>remark(trust==2)->If you come here one day, nobody will need to tell me which one is you.</li>
+
+        <li>closing(trust==0)->That is as much as I have for tonight.</li>
+        <li>closing(trust==0)->Go well, and tell me what happened next.</li>
+        <li>closing(trust==0)->The fire is low, so I will stop.</li>
+        <li>closing(trust==0)->May your roof be dry and your figures honest.</li>
+        <li>closing(trust==0)->I have told it as it was.</li>
+        <li>closing(trust==0)->From [researcher], who will be here when you have more.</li>
+        <li>closing(trust==1)->Keep the next part for me.</li>
+        <li>closing(trust==1)->Go well. People here ask after you now.</li>
+        <li>closing(trust==1)->I will hold your place by the fire.</li>
+        <li>closing(trust==1)->Here I stop, at the good part, so that you will write.</li>
+        <li>closing(trust==1)->Sleep well, and count in the morning.</li>
+        <li>closing(trust==1)->May your winter be short.</li>
+        <li>closing(trust==2)->Go well, my friend. The house says so too.</li>
+        <li>closing(trust==2)->There is always more. That is why I like it.</li>
+        <li>closing(trust==2)->Your place by the fire is kept. The dog is in it, but it is kept.</li>
+        <li>closing(trust==2)->I will say your name tonight with the others.</li>
+        <li>closing(trust==2)->Come and hear the rest one day.</li>
+        <li>closing(trust==2)->Until the next, and may there always be a next.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ==================== Of few words: an elder ==================== -->
+  <Phobos.Radio.JointMannerDef>
+    <defName>PhobosRadio_MannerFewWords</defName>
+    <label>of few words</label>
+    <description>An elder who says little, and means all of it.</description>
+    <words>PhobosRadio_WordsFewWords</words>
+    <elder>true</elder>
+  </Phobos.Radio.JointMannerDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_WordsFewWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>opening(trust==0)->I am [researcher]. I know about this.</li>
+        <li>opening(trust==0)->To [home]. We have talked about your work here.</li>
+        <li>opening(trust==0)->[you]. I do not write often. This is worth it.</li>
+        <li>opening(trust==0)->Good day to [home]. Here is what I know.</li>
+        <li>opening(trust==0)->I was asked if I would help. I said yes.</li>
+        <li>opening(trust==0)->You do not know me, [you]. The work will do for that.</li>
+        <li>opening(trust==1)->[you]. It went well.</li>
+        <li>opening(trust==1)->[you]. I thought about it while I walked.</li>
+        <li>opening(trust==1)->Good day, [you]. More.</li>
+        <li>opening(trust==1)->[you]. You did what I said. Good.</li>
+        <li>opening(trust==1)->[you]. I was wrong about one thing. It is put right below.</li>
+        <li>opening(trust==1)->[you]. We use some of this here already.</li>
+        <li>opening(trust==2)->[you]. Friend.</li>
+        <li>opening(trust==2)->[you]. I was glad.</li>
+        <li>opening(trust==2)->Good day, [you]. I have thought about you, and about the work.</li>
+        <li>opening(trust==2)->[you]. I kept this for you and showed it to nobody.</li>
+        <li>opening(trust==2)->It is good to hear from you, [you]. That is a long speech, for me.</li>
+        <li>opening(trust==2)->[you]. The others say that I talk about you. I have done it twice.</li>
+
+        <li>remark->Do it slowly.</li>
+        <li>remark->I have nothing to add. I have thought about it.</li>
+        <li>remark->Ask, if it is not clear. I will say it again, the same way.</li>
+        <li>remark->We did this before there were words for it.</li>
+        <li>remark->Do not tell me how quick it was. Tell me how it was a month later.</li>
+        <li>remark->I walked out to look at the thing itself. Do that too.</li>
+        <li>remark(trust!=0)->You waste less than you did.</li>
+        <li>remark(trust==2)->I do not say this to many people. You may ask me anything.</li>
+
+        <li>closing(trust==0)->That is what I know.</li>
+        <li>closing(trust==0)->Go well.</li>
+        <li>closing(trust==0)->Use it or do not. It is yours.</li>
+        <li>closing(trust==0)->There is more, if this is not enough.</li>
+        <li>closing(trust==0)->I have said it.</li>
+        <li>closing(trust==0)->This is from all of us at [town].</li>
+        <li>closing(trust==1)->Good work.</li>
+        <li>closing(trust==1)->Go well, all of you.</li>
+        <li>closing(trust==1)->I will wait for the next.</li>
+        <li>closing(trust==1)->Rest. Then go on.</li>
+        <li>closing(trust==1)->You will see that it holds.</li>
+        <li>closing(trust==1)->It is enough for today.</li>
+        <li>closing(trust==2)->Go well, friend.</li>
+        <li>closing(trust==2)->Come here one day.</li>
+        <li>closing(trust==2)->I am glad of you.</li>
+        <li>closing(trust==2)->Keep warm. I mean it.</li>
+        <li>closing(trust==2)->What is here is yours.</li>
+        <li>closing(trust==2)->I will be here.</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>

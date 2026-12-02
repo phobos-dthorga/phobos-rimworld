@@ -24,6 +24,8 @@ public class JointAskDef : Def
     public float leastHoursSaved;
     /// <summary>How big it is, in kilobytes, going up with the next papers.</summary>
     public float kilobytes;
+    /// <summary>Only a town with a radio can make use of it, and it cannot be read out by voice (Radio 0.168.0): a picture, or a log of echoes.</summary>
+    public bool needsRadio;
     /// <summary>How many rounds may still go while it is not met. Nought: the next one waits for it.</summary>
     public int patience;
 

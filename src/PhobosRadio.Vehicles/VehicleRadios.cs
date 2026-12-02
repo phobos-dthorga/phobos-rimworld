@@ -75,6 +75,9 @@ public static class VehicleRadios
         WorldCover.Register(new ConvoyCoverSites());
         // Radio 0.44.0: the in-touch mood on the road reads a caravan's kept reach home, never working it out.
         AwayReach.RegisterCaravans(CaravanTouch.KeptOutcome);
+        // Radio 0.168.0: somebody who reads research papers home needs speech, so neither Morse nor digital will do, nor a convoy under way.
+        AwayCallHome.Register(convoy => ConvoyRadio.Of(convoy) is not { } reach ? null
+            : new CallHome(reach is { InTouch: true, Morse: false, Digital: false } && !VehicleMotion.Moving(convoy), reach.Line));
         // Radio 0.54.0: the allied supply drop on the radio call too.
         Phobos.Radio.UI.RadioCallDialog.Register(RadioSupplyCalls.Option);
         if (DefDatabase<RadioCoverKindDef>.GetNamedSilentFail("PhobosRadioCover_VehicleMast") is { } mastKind) mastKind.antennaHeightMetres = ConvoyRadio.MastMetres;

@@ -1173,9 +1173,10 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 
 ### Research together with a town (from 0.160.0)
 
-**You need satellite mail working first**: a satellite that passes over you and the town, and a research bench with power. The town's faction must have a goodwill of 10 or more.
+**You need a research bench with power, and a way to reach the town**: satellite mail (a satellite that passes over you both), or from 0.168.0
+[a colonist who goes there](#towns-with-no-radio-and-papers-by-road-from-01680). The town's faction must have a goodwill of 10 or more.
 
-1. Press **Mail and data** on a station, then **Joint research**.
+1. Press **Mail and data** on a station, then **Joint research**. (With no mail yet, **Joint research** is a button of its own on the station.)
 2. Pick a town. Each has **one researcher**, with a name and a manner of their own.
 3. Pick a project. The window says **how long it would take alone and together**. Press **Begin together**.
 4. **Research that project as you always do.** When a tenth of it has been done at the bench, the work goes up as papers, by itself.
@@ -1195,8 +1196,10 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 - **A faster link helps**: a **data modem**, a better antenna, or a second mail satellite. A colony that researches quickly needs it most.
 - **Nothing is lost if the link is broken.** Rounds wait. If a satellite fails with your papers aboard, the work in them is sent again.
 - **Work left over is kept**: what you had not sent yet, and points of theirs that came too late, go to the next project you share with the same researcher.
+- **If no satellite serves you both**, the window says so, and how long the other ways would take.
 - **One project for each researcher, and one researcher for each project.** You may work with several towns at once.
-- **Which projects?** Any you could begin now at a bench of yours, from any mod, if the town's faction is at least as advanced as the project. Anomaly's knowledge projects cannot be shared.
+- **Which projects?** Any you could begin now at a bench of yours, from any mod, if the town's faction is at least as advanced as the project (towns with no radio know
+  [more in their own fields](#towns-with-no-radio-and-papers-by-road-from-01680)). Anomaly's knowledge projects cannot be shared.
 - **Only your own bench work counts.** Progress from a techprint, or research bought some other way, is never sent.
 - **Choose when to send**: untick **Send rounds without asking**, and press **Send a round now** when it suits you.
 - **The letters stay in the window**, up to 40 from each researcher.
@@ -1212,6 +1215,42 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 - **Towns differ by land and by how advanced they are.** A cold town is more often good at clothing and heat, a fertile one at growing.
 - **One field is what they are taken up with now.** It changes each quadrum.
 - In the list of projects, what the town is good at comes first, with a coloured edge. Point at a project to read what it would add.
+
+#### Towns with no radio, and papers by road (from 0.168.0)
+
+**Tribes and medieval towns keep no radio, so no mail reaches them. Somebody has to go there.** Their researcher is an **elder**, with a manner of their own. There are three ways for papers to go:
+
+| Way | How much | What you do |
+| --- | --- | --- |
+| **By mail** | Up to 64 MB (about 1,300 points) | Nothing. Only to towns with a radio |
+| **Read out by a visitor** | Up to **400 points**, at **100 an hour** each way | Stop a caravan at the town, with a radio that **reaches home**, and stay |
+| **In a case by road** | Any amount | Pack it, take it there, and bring the notes back |
+
+**To have them read out:**
+
+1. Send a caravan with a colonist who can talk, and a hand-held radio or a vehicle with one. If it does not reach home, a relay between the two helps.
+2. Stop at the town. The caravan's **Research together** button opens the window: pick a project there, if you have not yet.
+3. Wait. When your people at home have done enough at the bench, the visitor reads it out; the elder works on it; the visitor reads the notes home. **Any number of rounds goes by itself while they stay.**
+4. With **Send rounds without asking** off, the caravan's **Read the papers out** button starts a round.
+
+- **The visitor learns** (100 experience in Intellectual for each hour of reading), and is in a better mood for five days.
+- **If the call drops, the reading stands still** and goes on when it is back. Nothing is lost.
+
+**To send papers by road:**
+
+1. Press **Pack for the road** in the window. A case appears beside the bench, with **all** the work gathered and whatever they had asked for.
+2. Take it there with a caravan and press **Hand over the papers**. Or send it as a **gift** by drop pod, airdrop or a vehicle's supply run. **Do not sell it there.**
+3. When the notes are ready you get a letter. Press **Take the notes** with a caravan at the town. At any home of yours they are taken out of the case by themselves.
+
+- **You need not fetch them yourself** if somebody who stays there can read them home (up to 400 points), or if the town has a radio and a satellite serves you both: then they come by mail.
+- **The window says how long each way takes**, the quickest first. By road it reckons with people on foot, there and back: a truck is faster.
+- **A case can be lost**: burnt, taken with whoever carried it, or left behind. **Your own bench work never is lost**: it goes with the next papers. What the town had worked out is.
+- **Call it off** in the window stops a round by road or by voice, and throws its case away.
+
+**What an elder knows**: projects as advanced as their own people, and up to **industrial** in the two or three fields the town is good at. They never ask for a radar log, a log of beacons or a picture.
+
+- A town is listed when it is **within 60 tiles by land**, when your mail reaches it, or while a caravan of yours stands there.
+- Not yet tested in game.
 
 #### What a town asks for in return (from 0.165.0)
 

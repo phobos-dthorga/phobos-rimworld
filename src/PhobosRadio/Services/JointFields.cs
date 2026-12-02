@@ -178,7 +178,7 @@ public static class JointFields
 
     /// <summary>The line on a town's pane on the world map; null where no research could be shared.</summary>
     public static string? PaneLine(WorldObject place) =>
-        JointResearch.Offered && place is Settlement { Faction: { } faction } town && FactionDoctors.Talks(faction) && Text(town) is { Length: > 0 } text ? text : null;
+        place is Settlement town && JointJourneys.Workable(town) && Text(town) is { Length: > 0 } text ? text : null;
 
     // ---- Testing ----
 

@@ -11,6 +11,7 @@
     words has the lines a researcher asks in (the symbol ask), which may use [asked] and [count]. thanks has the lines the next letter thanks in (the symbol
     thanks), which may use [gave]; [helper] in a line that asks hasHelper==true; and [noted] in one that asks hasNoted==true. Both may use [home], [town] and [you]
     as any letter may.
+    needsRadio (since 0.168.0) marks what only a town with a radio can make use of, and what cannot be read out by voice.
     The four texts may use {RESEARCHER}, {TOWN}, {ASKED}, {AMOUNT} and {LEFT}, and metText {HELPER} too.
 
     To add a kind of log, no code is needed: the class Phobos.Radio.Services.JointAskWatch counts each hour in which the station works and any one of the things
@@ -110,6 +111,7 @@
     <workerClass>Phobos.Radio.Services.JointAskRadar</workerClass>
     <commonality>1.5</commonality>
     <fields><li>PhobosRadio_FieldArms</li><li>PhobosRadio_FieldMachines</li><li>PhobosRadio_FieldSignals</li></fields>
+    <needsRadio>true</needsRadio>
     <leastHoursSaved>2</leastHoursSaved>
     <hours>24</hours>
     <kilobytes>2000</kilobytes>
@@ -153,6 +155,7 @@
     <workerClass>Phobos.Radio.Services.JointAskSoundings</workerClass>
     <commonality>1.5</commonality>
     <fields><li>PhobosRadio_FieldSignals</li><li>PhobosRadio_FieldPower</li></fields>
+    <needsRadio>true</needsRadio>
     <leastHoursSaved>2</leastHoursSaved>
     <hours>24</hours>
     <kilobytes>300</kilobytes>
@@ -196,6 +199,7 @@
     <description>A still picture of one thing at the home: a work of art, an animal with a name, or something built that the town works on too.</description>
     <workerClass>Phobos.Radio.Services.JointAskPicture</workerClass>
     <commonality>1</commonality>
+    <needsRadio>true</needsRadio>
     <leastHoursSaved>2</leastHoursSaved>
     <kilobytes>30</kilobytes>
     <asksText>In return they ask for a picture of {ASKED}. One of your researchers will go and take it.</asksText>
@@ -254,7 +258,8 @@
     <defName>PhobosRadio_AskSamplesWords</defName>
     <rulePack>
       <rulesStrings>
-        <li>ask->Here is something no satellite can bring: some of your [asked]. [count] would do. If anybody is coming this way, I am easy to find.</li>
+        <li>ask(way==mail)->Here is something no satellite can bring: some of your [asked]. [count] would do. If anybody is coming this way, I am easy to find.</li>
+        <li>ask(way!=mail)->Since people of yours know the way here now: some of your [asked], the next time. [count] would do.</li>
         <li>ask->In return I should like to hold your [asked] in my hand. Send [count] by whoever is travelling. There is no hurry, and the next round need not wait.</li>
         <li>ask->We have read about your [asked] and we have never had any. [count], by road or by air, when somebody has room for it?</li>
         <li>ask->Would you spare some [asked] for my bench? [count] is enough to spoil some, learn something, and have one left for the shelf.</li>

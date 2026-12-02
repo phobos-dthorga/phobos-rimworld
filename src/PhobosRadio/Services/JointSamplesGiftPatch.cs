@@ -6,12 +6,17 @@ using RimWorld.Planet;
 namespace Phobos.Radio.Services;
 
 /// <summary>
-/// Takes the samples a town's researcher asked for out of a gift that reaches the town (Radio 0.165.0; docs/development/radio-data-links.md, DL67), before the game
+/// Takes the samples a town's researcher asked for (Radio 0.165.0; docs/development/radio-data-links.md, DL67), and the case of papers meant for them (0.168.0, DL71), out of
+/// a gift that reaches the town, before the game
 /// counts and takes the rest. The game has one call for every gift that lands, and drop pods, airdrops and supply runs all end in it, so no way of sending them needs
 /// to know of samples. Nothing else is changed; a town nobody waits in costs one look through the towns worked with.
 /// </summary>
 [HarmonyPatch(typeof(FactionGiftUtility), nameof(FactionGiftUtility.GiveGift), new[] { typeof(List<ActiveTransporterInfo>), typeof(Settlement) })]
 public static class JointSamplesGiftPatch
 {
-    public static void Prefix(List<ActiveTransporterInfo> pods, Settlement giveTo) => JointAsks.FromGift(pods, giveTo);
+    public static void Prefix(List<ActiveTransporterInfo> pods, Settlement giveTo)
+    {
+        JointAsks.FromGift(pods, giveTo);
+        JointJourneys.FromGift(pods, giveTo);
+    }
 }

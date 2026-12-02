@@ -197,8 +197,7 @@ public class JointAskSamples : JointAskWorker
 {
     public override bool Fill(JointAsk ask, JointPartner partner, Map home)
     {
-        if (partner.town is not { } town || !WorldPlaces.SameLayer(home.Tile, town.Tile) || Find.WorldGrid.ApproxDistanceInTiles(home.Tile, town.Tile) > Def.mostTiles
-            || !Find.WorldReachability.CanReach(home.Tile, town.Tile)) return false;
+        if (partner.town is not { } town || !JointJourneys.ByRoad(home, town, Def.mostTiles)) return false;
         List<string> categories = JointFields.Of(town).SelectMany(field => field.samples).Distinct().ToList();
         if (categories.Count == 0) return false;
         var found = new List<(ThingDef Thing, int Count)>();
@@ -234,7 +233,9 @@ public static class JointAsks
     /// <summary>What they ask for, for notes worth <paramref name="points"/> of bench work in return. <paramref name="saved"/> is what the notes saved, in hours at the bench.</summary>
     internal static JointAsk New(JointPartner partner, Map home, float points, float saved)
     {
-        var kinds = DefDatabase<JointAskDef>.AllDefsListForReading.Where(kind => kind != partner.lastAsk && kind.leastHoursSaved <= saved && kind.commonality > 0f)
+        bool radio = partner.faction is not { } asking || SettlementRadios.HasRadio(asking);
+        var kinds = DefDatabase<JointAskDef>.AllDefsListForReading
+            .Where(kind => kind != partner.lastAsk && kind.leastHoursSaved <= saved && kind.commonality > 0f && (radio || !kind.needsRadio))
             .Select(kind => (Kind: kind, Weight: kind.commonality * (Suits(kind, partner) ? 1f : Elsewhere))).ToList();
         while (kinds.Count > 0)
         {
@@ -341,9 +342,9 @@ public static class JointAsks
     static int Aboard(Caravan caravan, ThingDef def) => CaravanInventoryUtility.AllInventoryItems(caravan).Where(thing => thing.def == def).Sum(thing => thing.stackCount);
 
     /// <summary>The button of a caravan that stands at a town waiting for samples.</summary>
-    internal static IEnumerable<Gizmo> Gizmos(WorldObject place, Caravan caravan)
+    internal static IEnumerable<Gizmo> Gizmos(Settlement town, Caravan caravan)
     {
-        if (place is not Settlement town || !caravan.IsPlayerControlled || Waiting(town) is not { } partner || CaravanVisitUtility.SettlementVisitedNow(caravan) != town) yield break;
+        if (Waiting(town) is not { } partner) yield break;
         ThingDef sample = partner.ask!.sample!;
         var give = new Command_Action
         {

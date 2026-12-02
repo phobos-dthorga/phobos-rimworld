@@ -39,6 +39,9 @@ public class JointWorkFigures
     /// <summary>How much better a person of theirs is in their own skill for each project finished together in their field, and at most, in levels.</summary>
     public int helperLevels = 2;
     public int helperMostLevels = 4;
+    /// <summary>The most work one round holds when it is read out by voice, and how much of it is read in an hour, either way (Framework 0.417.0).</summary>
+    public float voiceMostWork = 400f;
+    public float voicePointsPerHour = 100f;
 }
 
 /// <summary>What a project would take alone and together, in hours, and how much of it the partner would do.</summary>
@@ -70,12 +73,15 @@ public static class JointWorkRule
     /// </summary>
     public static double Measured(double gained, double? done) => Math.Max(0, done is { } known ? Math.Min(gained, known) : gained);
 
-    /// <summary>How much of the work gathered fits in one round.</summary>
-    public static double RoundWork(double gathered, JointWorkFigures figures) =>
-        figures.kilobytesPerPoint <= 0 ? gathered : Math.Min(gathered, figures.mostKilobytes / figures.kilobytesPerPoint);
+    /// <summary>How much of the work gathered fits in one round: by <paramref name="most"/> where what carries it has a limit of its own (Framework 0.417.0), else by its size.</summary>
+    public static double RoundWork(double gathered, JointWorkFigures figures, double? most = null) =>
+        most is { } limit ? Math.Min(gathered, limit) : figures.kilobytesPerPoint <= 0 ? gathered : Math.Min(gathered, figures.mostKilobytes / figures.kilobytesPerPoint);
 
     /// <summary>The least work that makes a round.</summary>
-    public static double LeastWork(double cost, JointWorkFigures figures) => Math.Min(figures.least * cost, RoundWork(double.MaxValue, figures));
+    public static double LeastWork(double cost, JointWorkFigures figures, double? most = null) => Math.Min(figures.least * cost, RoundWork(double.MaxValue, figures, most));
+
+    /// <summary>How long a round, or the notes on it, takes to read out by voice, in hours: never less than one, since somebody has to say who is calling (Framework 0.417.0).</summary>
+    public static double VoiceHours(double work, JointWorkFigures figures) => figures.voicePointsPerHour <= 0 ? 1 : Math.Max(1, work / figures.voicePointsPerHour);
 
     /// <summary>How big a round is, in kilobytes, each way.</summary>
     public static double Kilobytes(double work, JointWorkFigures figures) =>
@@ -127,10 +133,11 @@ public static class JointWorkRule
     /// <summary>
     /// What a project would take alone and together, an hour at a time, with rounds sent as soon as they can be. <paramref name="pointsPerHour"/> is at the
     /// bench and <paramref name="benchHoursADay"/> the hours a day someone is at it; <paramref name="away"/> says how many hours a round is gone for, the
-    /// partner's own included, by its work, or null when none can get through; <paramref name="extra"/> is <see cref="Extra"/>'s. Null when nobody is at the bench at all.
+    /// partner's own included, by its work, or null when none can get through; <paramref name="extra"/> is <see cref="Extra"/>'s, and <paramref name="most"/> what a round
+    /// may hold where what carries it has a limit of its own. Null when nobody is at the bench at all.
     /// </summary>
     public static JointWorkPlan? Plan(double cost, double progress, double given, double trust, double pointsPerHour, double benchHoursADay, Func<double, double?> away,
-        JointWorkFigures figures, double extra = 0)
+        JointWorkFigures figures, double extra = 0, double? most = null)
     {
         const int MostHours = 24 * 600;
         double left = cost - progress, hourly = pointsPerHour * benchHoursADay / 24;
@@ -154,8 +161,8 @@ public static class JointWorkRule
             if (progress + work >= cost - 1e-9) return new JointWorkPlan(alone, hour + (other + work) / hourly, partner, rounds);
             progress += work;
             gathered += work;
-            if (outUntil >= 0 || busy > 0 || gathered < LeastWork(cost, figures) || Room(cost, progress, given + partner, figures) <= 0) continue;
-            double round = RoundWork(gathered, figures);
+            if (outUntil >= 0 || busy > 0 || gathered < LeastWork(cost, figures, most) || Room(cost, progress, given + partner, figures) <= 0) continue;
+            double round = RoundWork(gathered, figures, most);
             if (away(round) is not { } hours) continue;
             gathered -= round;
             worth = round * share;

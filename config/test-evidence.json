@@ -296,6 +296,21 @@
     }},
     "1084": ["radio.joint-thanked"],
     "1085": [{"key": "radio.joint-helper", "expect": {"levels": "> 0"}}],
+    "1125": {"parts": {
+      "begun with an elder": ["radio.joint-elder"],
+      "papers read out": [{"key": "radio.joint-voice", "variant": "out", "expect": {"work": "> 0"}}],
+      "notes read home": [{"key": "radio.joint-voice", "variant": "back"}, {"key": "radio.joint-notes", "variant": "voice"}],
+      "the visitor is glad of it": ["radio.joint-visitor"]
+    }},
+    "1127": {"parts": {
+      "handed over by a caravan": [{"key": "radio.joint-case", "variant": "caravan", "expect": {"work": "> 0"}}],
+      "notes home in a case": [{"key": "radio.joint-notes", "variant": "case"}]
+    }},
+    "1128": {"parts": {
+      "sent as a gift": [{"key": "radio.joint-case", "variant": "gift", "expect": {"work": "> 0"}}],
+      "notes by their own mail": [{"key": "radio.joint-notes", "variant": "mail"}]
+    }},
+    "1129": ["radio.joint-case-lost"],
     "1064": {"parts": {"a door standing by": [{"key": "radio.machine-standby", "variant": "Mostly"}],
       "a bench with nobody at it": [{"key": "radio.machine-standby", "variant": "Unattended"}],
       "a turret with no target": [{"key": "radio.machine-standby", "variant": "NoTarget"}],

@@ -68,27 +68,11 @@ public sealed class ConvoyReachSource : IConvoyReachSource
     /// </summary>
     public static ReachedHome? ChainHome(IReadOnlyList<RelayNode> starts, Map? only, object leaseHolder)
     {
-        List<RelayNode> targets = HomeEnds(only);
+        List<RelayNode> targets = RelayNodes.HomeEnds(only);
         if (targets.Count == 0) return null;
         if (RelayNodes.BestChain(starts, targets, RelayNodes.All().ToList(), leaseHolder) is not { } found) return null;
         RelayNode last = found.nodes[found.chain.Path[found.chain.Path.Count - 1]];
         return last.Owner is Map home ? new ReachedHome(home, found.chain.WorstMarginDb, last.End.Thing) : null;
-    }
-
-    /// <summary>Each powered station's ends on each home map, or on one map only, as targets.</summary>
-    internal static List<RelayNode> HomeEnds(Map? only = null)
-    {
-        var ends = new List<RelayNode>();
-        foreach (Map map in Find.Maps.Where(m => m.IsPlayerHome && (only == null || m == only)))
-        {
-            foreach (CompRadio station in RadioNet.For(map).Stations)
-            {
-                if (!Phobos.Radio.Services.RadioFlare.Works(station.parent)) continue;
-                foreach (RadioEndpoint end in RadioNet.StationEndpoints(station, RadioMod.Settings.metresPerCell))
-                    ends.Add(new RelayNode(end, map.Tile, map.Parent.LabelCap, map, SiteMetres: RelayNode.SiteOf(map.Tile)));
-            }
-        }
-        return ends;
     }
 
     /// <summary>

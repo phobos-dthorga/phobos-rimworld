@@ -24,6 +24,37 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.168.0] - 2026-12-03 - Draft
+
+Research together with towns that keep no radio, and papers that go by road (slice J4 of joint research). Needs D'thorga Framework 0.417.0. Not yet tested in game.
+
+### Added
+
+- **Tribes and medieval towns can share research too.** Such a town has an **elder**, with a name, a manner and words of their own. They help with what their people know, and with a good deal more in
+  the fields they are good at.
+- **A colonist who stays in a town reads your papers out**, and the notes home again, over the caravan's own radio: 100 points an hour, up to 400 a round. They learn from it, and think well of
+  the visit. It works in towns that do have a radio as well, where no satellite serves you both.
+- **Papers can go by road, in a case.** Press **Pack for the road** in the Joint research window. A case holds any amount of work. Take it there with a caravan, or send it as a gift by drop pod,
+  airdrop or supply run. The notes come home by a caravan, by somebody who reads them out, or by the town's own mail if it has any.
+- **The window says how long each way takes**, the quickest first.
+- **A case can be lost on the road**, and the town's notes with it. Your own bench work never is: it goes with the next papers.
+- **A caravan at a town has new buttons**: Research together, Read the papers out, Hand over the papers, Take the notes.
+- **Call it off**: a round that goes by road or by voice can be stopped.
+- **The town's letters know how the papers came**, and who sat with them.
+- **For modders:** what a town asks for can be kept to towns with a radio, and a manner to elders. See the modders' page.
+
+### Changed
+
+- **You no longer need a satellite to begin.** A station shows **Joint research** by itself once a friendly town is within 60 tiles by land.
+- **A last letter that cannot be fetched yet no longer holds up your next project** with that town.
+
+The words and every figure are agent-authored and wait for the owner's review.
+
+### Save compatibility
+
+- Safe to add to a running colony. Rounds under way go on as they were.
+- Before going back to an older version, let rounds by road and by voice finish, or call them off.
+
 ## [0.167.1] - 2026-12-03 - Draft
 
 Everything that turns now turns smoothly (the owner's report of 3 Dec 2026: "a jerking motion, sort'a like every 60 degrees"). Needs D'thorga Framework 0.416.1. Not yet tested in game.

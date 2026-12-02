@@ -173,4 +173,31 @@ public class JointWorkRuleTests
 
     [Fact]
     public void WithNobodyAtTheBenchThereIsNothingToPlan() => Assert.Null(JointWorkRule.Plan(1000, 0, 0, 0, 0, 8, _ => 10, Figures));
+
+    [Fact]
+    public void ReadOutByVoiceARoundHoldsAsMuchAsSomebodyCanRead()
+    {
+        Assert.Equal(400, JointWorkRule.RoundWork(5000, Figures, Figures.voiceMostWork));
+        Assert.Equal(150, JointWorkRule.RoundWork(150, Figures, Figures.voiceMostWork));
+        // A big project never needs a round too big to be read.
+        Assert.Equal(400, JointWorkRule.LeastWork(20000, Figures, Figures.voiceMostWork));
+        Assert.Equal(60, JointWorkRule.LeastWork(600, Figures, Figures.voiceMostWork), 3);
+    }
+
+    [Fact]
+    public void ReadingOutTakesLongerForMoreAndNeverLessThanAnHour()
+    {
+        Assert.Equal(4, JointWorkRule.VoiceHours(400, Figures), 6);
+        Assert.Equal(1, JointWorkRule.VoiceHours(10, Figures), 6);
+        Assert.Equal(1, JointWorkRule.VoiceHours(0, Figures), 6);
+    }
+
+    [Fact]
+    public void AVisitorWhoStaysMakesAProjectFaster()
+    {
+        double Away(double work) => 2 * JointWorkRule.VoiceHours(work, Figures) + JointWorkRule.PartnerHours(work, 1200, Figures);
+        JointWorkPlan plan = JointWorkRule.Plan(1200, 0, 0, 0, 20.6, 8, work => Away(work), Figures, Figures.fieldShare, Figures.voiceMostWork)!.Value;
+        Assert.True(plan.Rounds > 0);
+        Assert.True(plan.Saves > 0);
+    }
 }

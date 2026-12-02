@@ -13,8 +13,9 @@ owner's hard-core mode. Slices 6 and 7 are not built. **Joint research with frie
 [its section](#joint-research-with-friendly-towns)) is the owner's idea of the same day, its ten cards answered and
 [its mock-up page](#the-joint-research-mock-up) made; **its first slice, J1, is built in 0.160.0**
 ([as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)), **and its second, J2, in 0.161.0** ([as built](#slice-j2-as-built-radio-framework-01610-3-dec-2026)): fields, papers and folders;
-**and its third, J3, in 0.165.0** ([as built](#slice-j3-as-built-radio-framework-01650-3-dec-2026)): what a town asks for, and what its people gain. None is
-tested in game yet; J4 and J5 wait for the owner's word.
+**and its third, J3, in 0.165.0** ([as built](#slice-j3-as-built-radio-framework-01650-3-dec-2026)): what a town asks for, and what its people gain;
+**and its fourth, J4, in 0.168.0** ([as built](#slice-j4-as-built-radio-framework-01680-3-dec-2026)): towns with no radio, and papers by road. None is
+tested in game yet; J5 waits for the owner's word.
 
 The owner, 3 December 2026: "I want to explore the idea of adding bitrate, downloads, uploads, etc. to our radio mod for Rimworld but
 I'm not sure how to go about it. What can you suggest along these lines to help me explore how this could possibly work? This is
@@ -249,7 +250,7 @@ on the same search, and need the first of the two.
 | DL48 | **A mailbox station.** A station holds mail for another that is out of reach now and sends it when the path opens: an HF band's opening is a window, as a satellite's pass is | HF's open hours [C: built] → mail that goes at night | **Lets** HF move files across the planet with nobody at the desk. **Changes**: HF gains a use of its own beside calls. **Notices**: far factions | C#, settled when a band opens | None. **Take**, with DL13: one rule for windows of every kind |
 | DL49 | **A link between the owner's colonies.** Joined by backbone or satellite, two colonies see each other's stock lists and radar | Each colony's state → shown at the other | **Lets** two bases be run as one. **Notices**: both colonies | C# | None. **Later** |
 | DL50 | **A faction's net.** Spacer and Empire towns [C: `SettlementRadios` gives them kit] run a data net: joining it brings bulletins, and what is asked of a member | Faction kit and goodwill → a feed | **Lets** allies matter by data. **Notices**: the faction | C# | None. **Record only** for now |
-| DL51 | **Data as a thing that can be carried.** A storage case written at a station, carried by caravan, vehicle, aircraft or drop pod, read at the other end ([F10](#what-it-found)) | A transfer's bits → an item | **Lets** the biggest loads move by road. **Stops** nothing. **Changes**: the transfer window says "by radio, 4 days; by truck, 1 day". **Notices**: whoever robs the caravan | XML and C# | Moderate: a case lost on the road is data lost [O], and the player sees the risk when choosing. **Later** |
+| DL51 | **Data as a thing that can be carried.** A storage case written at a station, carried by caravan, vehicle, aircraft or drop pod, read at the other end ([F10](#what-it-found)) | A transfer's bits → an item | **Lets** the biggest loads move by road. **Stops** nothing. **Changes**: the transfer window says "by radio, 4 days; by truck, 1 day". **Notices**: whoever robs the caravan | XML and C# | Moderate: a case lost on the road is data lost [O], and the player sees the risk when choosing. **Built for joint research alone** (0.168.0, [as built](#slice-j4-as-built-radio-framework-01680-3-dec-2026)); other mail by carrier is later |
 | DL52 | **A derelict's archive** [a "what if"]. A wreck in orbit or a buried vault sends an archive, slowly, to whoever keeps listening: a season on a poor link, days on a good one, an hour by backbone from a ground station on a mountain | A long transfer (DL2, DL3) → a large reward | **Lets** a long project come from the radio. **Changes** what the whole network is for. **Notices**: other factions racing for it | C#, quests | Low. **Record only**; a goal to design towards |
 
 ### Group H. How it looks
@@ -269,7 +270,8 @@ the radio's rule: **a picture that is off, or whose thing is not selected, costs
 
 Recorded on the owner's word of 3 Dec 2026. **DL58 to DL62, DL65 and DL66 are built** (Radio Framework 0.160.0,
 [as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)), **DL63, DL64, DL68 and DL81** (0.161.0, [as built](#slice-j2-as-built-radio-framework-01610-3-dec-2026)),
-**and DL67 and DL69** (0.165.0, [as built](#slice-j3-as-built-radio-framework-01650-3-dec-2026)); the rest is a proposal. The reasoning, the figures and what was read are in
+**DL67 and DL69** (0.165.0, [as built](#slice-j3-as-built-radio-framework-01650-3-dec-2026)),
+**and DL70 and DL71** (0.168.0, [as built](#slice-j4-as-built-radio-framework-01680-3-dec-2026)); the rest is a proposal. The reasoning, the figures and what was read are in
 [its section](#joint-research-with-friendly-towns). Two more marks are used in this group: **[G]** read from the game's own code for this
 record (build 1.7.9805), **[RC]** read from Research Commission's code and summarised in our words.
 
@@ -446,7 +448,7 @@ The owner's card of 3 Dec 2026 chose all four [O]. **Each limit is the agent's**
 ## Joint research with friendly towns
 
 **Recorded 3 Dec 2026 on the owner's word. Slices J1** ([as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)), **J2**
-([as built](#slice-j2-as-built-radio-framework-01610-3-dec-2026)) **and J3** ([as built](#slice-j3-as-built-radio-framework-01650-3-dec-2026)) **are built, and not yet tested in game; the rest is a proposal.** The rows are
+([as built](#slice-j2-as-built-radio-framework-01610-3-dec-2026)), **J3** ([as built](#slice-j3-as-built-radio-framework-01650-3-dec-2026)) **and J4** ([as built](#slice-j4-as-built-radio-framework-01680-3-dec-2026)) **are built, and not yet tested in game; the rest is a proposal.** The rows are
 [group I](#group-i-joint-research-with-friendly-towns); the cards and the owner's answers are
 [below](#the-cards-on-joint-research).
 
@@ -470,7 +472,7 @@ for our QSL cards and added excellent depth and character just where it needs to
 - **The gain is a share of the colony's own bench work.** With nobody at a bench there is nothing to send, and nothing comes back.
 - **A round is mail** [C: built]. It uses the mail window, the satellites, the microwave links, the channels and the speeds that exist. A faster
   link gives more rounds in a season; a lost link delays a round and loses none of it.
-- **Tribes and medieval towns keep no radio** [D: `PhobosRadio_KitNone`], so they cannot take a round by mail. Row DL70 is their way in.
+- **Tribes and medieval towns keep no radio** [D: `PhobosRadio_KitNone`], so they cannot take a round by mail. Row DL70 is their way in, built in 0.168.0 ([as built](#slice-j4-as-built-radio-framework-01680-3-dec-2026)).
 - **Research Papers is on the owner's list** and already makes a paper for each finished project, which can be lost and the research with it
   [its own description, read; its code not read]. Ours are named as joint papers and hold no research: losing one loses only the paper.
 - **Research Commission's code was read for this** (its version 1022, by Marukun, on the owner's list). What it taught is
@@ -703,7 +705,7 @@ Graded as `external/phobos-modkit/rules/designs.md` asks; each grade is the agen
 | Behaviour | What can be lost | Grade | Setting |
 | --- | --- | --- | --- |
 | Joint projects, rounds, letters, papers | Nothing: time on the air | None | One switch for the whole part |
-| A round aboard a satellite that dies, or in a case lost on the road | That round's papers; the bench work stays, and is sent again | Low | The built "Satellites age"; DL51's |
+| A round aboard a satellite that dies, or in a case lost on the road | That round's papers; the bench work stays, and is sent again | Low | The built "Satellites age"; none for a case, which only the player sends |
 | Going quiet (DL73) | The joint project, a little trust or goodwill, seen coming | Low | Its own, on |
 | A colonist away for a season (DL78) | A person | **High** | **Off**; record only |
 | Rounds overheard (DL79) | Whatever a hostile faction does with it | **High** | **Off**; record only |
@@ -722,7 +724,7 @@ Graded as `external/phobos-modkit/rules/designs.md` asks; each grade is the agen
 
 ### Joint research: an order of slices (agent's lean)
 
-Each waits for the owner's word. **J1, J2 and J3 are built** ("Go ahead with the first slice", then twice "Go ahead with the next slice", 3 Dec 2026 [O]).
+Each waits for the owner's word. **J1 to J4 are built** ("Go ahead with the first slice", then three times "Go ahead with the next slice", 3 Dec 2026 [O]).
 
 | Slice | What | Rows |
 | --- | --- | --- |
@@ -1049,6 +1051,54 @@ and six for samples; 3 goodwill for saying no; 2 levels a project for their help
   itself, so they follow.
 - **Risk** (`designs.md`): low. A few samples and a little goodwill, both by the player's own hand.
 
+## Slice J4, as built (Radio Framework 0.168.0, 3 Dec 2026)
+
+DL70 and DL71, with as much of DL51 as they need: rounds by a visitor's voice, rounds in a case by road, and the towns with no radio that those two let in. **It leans on
+[relays](radio-advice-and-relays.md#relays)**: a visitor's call home is carried by them as every caravan's is.
+
+| Part | Where | As built |
+| --- | --- | --- |
+| The sums | `src/PhobosFramework/Rules/JointWorkRule.cs` (Framework 0.417.0) | Game-free, tested: a round's limit by what carries it, and how long it takes to read out |
+| The journey of a round | `Services/JointJourneys.cs` | Each round has a way (mail, voice, road) and a stage. Once a game hour each round by voice or road moves on |
+| Can a caravan talk home? | `Services/AwayCallHome.cs` | A convoy's own radio answers through Vehicle Framework's tie-in; any other caravan by its best hand-held and the relays. **A voice is needed**: Morse and digital messages do not count, and a convoy must stand still |
+| Who sits with them | `JointJourneys.Speaker` | The colonist of that caravan who can talk and knows most of research |
+| The case | `Things/JointCase.cs`, `Defs/Radio/JointResearch.xml` | One thing, worth nothing, 2 kg, which names its town. The round itself stays in the colony's books: the case only points to it |
+| By gift | `Services/JointSamplesGiftPatch.cs` | The patch J3 made for samples also takes the case out of what lands |
+| The way back | `JointJourneys.Bring` | Whatever there is: the visitor's voice, the town's own mail (`SatelliteMail.SendBack`, the one transfer that begins at a town), or a caravan |
+| Elders | `JointResearch.ElderKnows`, two `JointMannerDef`s marked `elder` | Help up to their own tech level, and up to industrial in their town's fields |
+| Letters | `JointLetters.cs`, `JointResearch.xml` | Know the way, the elder and the visitor; `tests/test_joint_letters.py` reads every letter by every way, and refuses a satellite in one that did not come by it |
+| The window, the caravan's buttons | `UI/Window_JointResearch.cs`, `JointJourneys.Gizmos` | Every way and its time, the quickest first; Pack for the road, Call it off; at the town: Research together, Read the papers out, Hand over the papers, Take the notes |
+
+**The figures, all authored** [A]: 400 points a round by voice (the record's) at 100 an hour each way, an hour at least; 60 tiles by land for a town to be listed; industrial as the most an elder knows;
+100 experience in Intellectual for an hour of reading; +4 mood for five days; a case of 2 kg.
+
+**The four questions** (`designs.md`):
+
+- **Lets**: every friendly faction take part, a colony with no satellite begin, and a big round go whole.
+- **Stops**: nothing that went before. Mail is still tried first wherever there is any.
+- **Changes**: why a colonist goes visiting, what a caravan carries, and what a radio or a relay on the way to a tribe is for.
+- **Notices outside it**: the visitor's skill and mood, relays and convoys' radios, gifts, whoever robs the caravan, and the letters.
+
+- **The agent's choices, for the owner to revise** [A]:
+  - **A round goes by road only when the player packs it.** By itself it goes by mail, or else by a visitor who is there. So no case is ever on the road unasked, and no new setting was needed.
+  - **A case holds all the work gathered**, with no limit.
+  - **Any town may be read to**, not only one with no radio: it is the way in before the first satellite.
+  - **Reading goes on day and night** while somebody stays, and takes nobody from anything else: a caravan that stands still has nothing else to do.
+  - **If the call drops, the reading waits**; it does not begin again.
+  - **A case opens by itself** at any home of the colony's, the hour it is there. Reading the notes in is still work at a bench.
+  - **A case of notes lost makes the round go again whole**, with the work in it, and what the town had done is gone.
+  - **A picture, a radar log and a log of beacons** are not asked of a town with no radio, and cannot be read out: they wait for papers that go by mail or by road.
+  - **A last word that cannot be fetched waits**, and the next project begins without it.
+  - **The case uses the game's own picture of a schematic, tinted**, until the owner wants one of its own.
+- **Changed from the record, and why** [A]:
+  - **Not a storage case written at a station, but papers in a case.** A tribe could not read a storage case. A case for data in general (DL51: letters, books, pictures) is still to come.
+  - **An elder is not held to their fields alone**: what their own people know they help with anyway, as every town does.
+- **Read in the game's code for this** [G]: a thing left on a map that is closed counts as discarded, and one that a kidnapped or foreign pawn carries still exists, so both are asked about; Vehicle Framework
+  counts the people riding in a convoy among the caravan's own, so a passenger can be the one who reads [its code].
+- **Cost, as built.** Nothing with no such round. With one, once a game hour: one walk over the caravans, and while somebody reads, their call home, kept a tenth of a game hour. Which towns are in reach by
+  road is kept an hour, and a journey's time a day. **Not measured yet.**
+- **Risk** (`designs.md`): moderate by road, as the record said, and only by the player's own hand: a case lost is the town's part of one round. None by voice.
+
 ## The cards as put
 
 | Card | Options offered | Chosen |
@@ -1106,7 +1156,7 @@ The last answer says what comes first, not when: building waits for the owner's 
   mod's research; papers through a project's run and the folder for them; and the ten answers in [its cards](#the-cards-on-joint-research).
 - **The agent's, on joint research:** rounds, measured bench work, every figure and its correction after the mock-up, the fields, the checks against abuse, three papers a project, 2% a
   paper, 24 papers a folder, and the order of its slices.
-- **The agent's, in slices J1, J2 and J3:** what their sections list as added, chosen and changed from the record.
+- **The agent's, in slices J1 to J4:** what their sections list as added, chosen and changed from the record.
 - **The agent's, in slice 5:** what its section lists as changed from the card; the levels of 8; four hours of desk work each; the paper; the sizes and the experience.
 
 ## Commands to run again

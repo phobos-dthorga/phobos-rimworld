@@ -26,7 +26,12 @@ COMMON = 'PhobosRadio_JointLetter'
 TRUSTS = ('0', '1', '2')
 # Facts that may be missing, and the question a line must ask before it uses one.
 ONLY_IF = {'thing': ('hasThing', 'true'), 'colonist': ('hasColonist', 'true'), 'field': ('inField', 'true'), 'role': ('learnt', 'true'),
-           'helper': ('hasHelper', 'true'), 'noted': ('hasNoted', 'true')}
+           'helper': ('hasHelper', 'true'), 'noted': ('hasNoted', 'true'), 'satellite': ('way', 'mail'), 'visitor': ('hasVisitor', 'true')}
+# How a round went, whether the town keeps no radio, and whether somebody of the colony's was there: mail never reaches a town with none, and somebody reads what is read.
+JOURNEYS = [dict(way=way, elder=elder, hasVisitor=visitor) for way, elder, visitor in (
+    ('mail', 'false', 'false'), ('voice', 'false', 'true'), ('voice', 'true', 'true'), ('road', 'false', 'false'), ('road', 'false', 'true'), ('road', 'true', 'false'), ('road', 'true', 'true'))]
+# What an elder's letter, or any that did not come by mail, has no business speaking of.
+MAIL_ONLY = re.compile(r'\b(satellite|megabytes?|operator|antenna)\b', re.I)
 # Facts a letter has only where it asks, or only where it thanks: no line but an ask's own, or a thanks', may use them.
 OWN_SYMBOL = {'asked': 'ask', 'count': 'ask', 'gave': 'thanks', 'helper': 'thanks', 'noted': 'thanks'}
 # The questions that change what a letter is made of. The others only choose among lines, so each is tried alone.
@@ -91,10 +96,18 @@ class JointLetters(Grammar):
     def setUpClass(cls):
         cls.packs = packs(DEFS)
         cls.facts, cls.questions = told(CODE)
-        cls.manners = {manner.findtext('defName'): manner.findtext('words') for manner in ET.parse(DEFS).getroot().iter('Phobos.Radio.JointMannerDef')}
+        cls.manners, cls.elders = {}, set()
+        for manner in ET.parse(DEFS).getroot().iter('Phobos.Radio.JointMannerDef'):
+            cls.manners[manner.findtext('defName')] = manner.findtext('words')
+            if manner.findtext('elder') == 'true':
+                cls.elders.add(manner.findtext('defName'))
+
+    def journeys(self, manner):
+        return [journey for journey in JOURNEYS if (journey['elder'] == 'true') == (manner in self.elders)]
 
     def test_every_manner_has_its_words(self):
-        self.assertGreaterEqual(len(self.manners), 4)
+        self.assertGreaterEqual(len(self.manners), 6)
+        self.assertGreaterEqual(len(self.elders), 2)
         for manner, words in self.manners.items():
             self.assertIn(words, self.packs, manner)
 
@@ -104,13 +117,13 @@ class JointLetters(Grammar):
 
     def test_every_letter_can_be_put_together(self):
         self.assertLessEqual(set(FRAME), self.questions)
-        others = sorted(self.questions - {'trust'} - set(FRAME))
+        others = sorted(self.questions - {'trust'} - set(FRAME) - set(JOURNEYS[0]))
         ways = [dict.fromkeys(others, 'false'), dict.fromkeys(others, 'true')] + [dict(dict.fromkeys(others, 'false'), **{one: 'true'}) for one in others]
         for manner, words in self.manners.items():
             rules = self.packs[COMMON] + self.packs[words] + [('ask', [], ''), ('thanks', [], '')]
             for trust, *values in itertools.product(TRUSTS, *[('true', 'false')] * len(FRAME)):
-                for way in ways:
-                    self.check_resolves(manner, 'r_letter', rules, self.facts - set(OWN_SYMBOL), dict(way, trust=trust, **dict(zip(FRAME, values))))
+                for way, journey in itertools.product(ways, self.journeys(manner)):
+                    self.check_resolves(manner, 'r_letter', rules, self.facts - set(OWN_SYMBOL), dict(way, trust=trust, **journey, **dict(zip(FRAME, values))))
 
     def test_a_letter_asks_only_where_something_is_asked_and_thanks_only_where_something_was_given(self):
         rules = self.packs[COMMON]
@@ -124,10 +137,26 @@ class JointLetters(Grammar):
 
     def test_six_openings_and_closings_for_each_degree_of_trust(self):
         for manner, words in self.manners.items():
-            for trust in TRUSTS:
+            for trust, journey in itertools.product(TRUSTS, self.journeys(manner)):
                 for part in ('opening', 'closing'):
-                    lines = [text for word, asks, text in self.packs[words] if word == part and fits(asks, {'trust': trust})]
-                    self.assertGreaterEqual(len(lines), 6, f'{manner}: {part}, trust {trust}')
+                    lines = [text for word, asks, text in self.packs[words] if word == part and fits(asks, dict(journey, trust=trust))]
+                    self.assertGreaterEqual(len(lines), 6, f'{manner}: {part}, trust {trust}, {journey}')
+
+    def test_there_is_enough_to_say_however_a_round_went(self):
+        for journey in JOURNEYS:
+            for part, least in (('journey', 6), ('finding', 8), ('paper', 4), ('ending', 6)):
+                state = dict(journey, hasPaper='true')
+                lines = [text for word, asks, text in self.packs[COMMON] if word == part and fits([ask for ask in asks if ask[0] in state], state)]
+                self.assertGreaterEqual(len(lines), least, f'{part}, {journey}')
+
+    def test_only_a_letter_by_mail_speaks_of_satellites(self):
+        for path in (DEFS, ASKS):
+            for pack, rules in packs(path).items():
+                if path == ASKS and any(pack.startswith('PhobosRadio_Ask' + kind) for kind in ('Radar', 'Soundings', 'Picture')):
+                    continue
+                for word, asks, text in rules:
+                    if MAIL_ONLY.search(SYMBOL.sub('', text)):
+                        self.assertIn(('way', '==', 'mail'), asks, f'{pack}: {text}')
 
 
 class JointAsks(Grammar):
@@ -145,6 +174,11 @@ class JointAsks(Grammar):
                 self.assertTrue(kind.findtext(part), f'{name}: {part}')
             for field in kind.findall('fields/li'):
                 self.assertIn(field.text, self.fields, name)
+
+    def test_a_town_with_no_radio_has_something_to_ask_for(self):
+        without = {name for name, kind in self.kinds.items() if kind.findtext('needsRadio') != 'true'}
+        self.assertLessEqual({'PhobosRadio_AskBench', 'PhobosRadio_AskWeather', 'PhobosRadio_AskSamples'}, without)
+        self.assertNotIn('PhobosRadio_AskPicture', without)
 
     def test_bench_work_is_always_there_to_fall_back_on(self):
         bench = self.kinds['PhobosRadio_AskBench']

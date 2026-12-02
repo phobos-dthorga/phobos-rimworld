@@ -27,8 +27,11 @@ Everything is a Def:
   come back (`Lost`). Shipped one: `SatelliteMailJointResearch`.
 - **How a town's researcher writes** (0.160.0) is a `Phobos.Radio.JointMannerDef`: a `label`, a `commonality`, and `words`, a rule pack with their `opening`, `remark` and `closing`. The
   lines may use the round's facts (`[project]`, `[colonist]` and others) and ask about them (`trust==2`, `slow==true`); the Def's summary in the source lists both. Give six openings and six
-  closings for each trust. **What a round is worth** and the rest of its figures are `jointWork`, `jointResearchGoodwillLeast`, `jointResearchGoodwill` and
-  `jointBenchHoursADay` in `RadioRulesDef`.
+  closings for each trust. `elder` (0.168.0) keeps a manner to towns with no radio, whose researchers have no other. A line may also ask `way==mail`, `way==voice` or `way==road` (how the round
+  went), `elder==true`, and `hasVisitor==true` with the fact `[visitor]` (who sat with them). **A line that speaks of satellites must ask `way==mail`**, and one that speaks of a station or an operator
+  `elder==false`. **What a round is worth** and the rest of its figures are `jointWork`, `jointResearchGoodwillLeast`, `jointResearchGoodwill` and
+  `jointBenchHoursADay` in `RadioRulesDef`. By voice and by road (0.168.0) they are `voiceMostWork` and `voicePointsPerHour` in `jointWork`, and `jointRoadTiles`, `jointElderMostTech` and
+  `jointVisitorLearning`.
 - **A field of research** (0.161.0) is a `Phobos.Radio.JointFieldDef`. Its `tests` are what puts a project in it: each has any of `kinds` (`Plant`, `Food`, `Medicine`, `Drug`, `BodyPart`,
   `Surgery`, `Weapon`, `Turret`, `Apparel`, `Power`, `Bench`, `Floor`, `Vehicle`), `categories`, `designations` (architect tabs), `words` (the beginnings of words in a name) and a `weight`.
   Everything a project unlocks goes by every field's tests and the highest sum wins; only where nothing it unlocks says anything do the `words` look at the project's own name and its tab's.
@@ -41,6 +44,7 @@ Everything is a Def:
   two rule packs: `words` (lines for `ask`, with `[asked]` and `[count]`) and `thanks` (lines for `thanks`, with `[gave]`, and `[helper]` and `[noted]` where a line asks for them). A field's
   `samples` are the categories a town good at it asks for, and its `helperSkill` (`Medicine` or `Construction`) whose help by radio gets better; by how much is `helperLevels` and
   `helperMostLevels` in `jointWork`, and what saying no costs is `jointAskRefusedGoodwill` in `RadioRulesDef`.
+  `needsRadio` (0.168.0) keeps it to towns with a radio, and off a round that is read out.
   **Changed for letters:** a manner's lines use `[asked]` where they used `[hours]`.
 - **What a joint paper says** (0.161.0) is the rule pack `PhobosRadio_JointPaperWords`, with `r_title` and `r_summary`; the comment at the top of `JointPapers.xml` lists its facts and questions.
   When papers are written, and how near counts as together, are `jointPaperFindingsAt`, `jointPaperMethodAt` and `paperReachCells` in `RadioRulesDef`; a paper's start and reading time, and a
@@ -494,7 +498,8 @@ vehicle](../vehicle-systems-modding.md#a-fitting-for-your-own-vehicle) and [Part
 With dev mode on, under **Actions → Phobos Radio**: log the selected pawns' sheets, log the noise at a cell, recompute the net
 now, and time one whole coverage pass of the selected station or antenna (it pauses the game while it runs). For joint research: gather
 a round's bench work at once, write sample letters of every manner to the log, list every project's field, make sample papers
-at a cell, have every town worked with ask for a kind you choose, and meet what they ask.
+at a cell, have every town worked with ask for a kind you choose, meet what they ask, and
+finish what every round by road or by voice is doing now.
 
 ## Rebuilding
 

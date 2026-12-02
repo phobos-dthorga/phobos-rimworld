@@ -264,6 +264,8 @@ public class CompRadio : ThingComp
             };
             // Radio 0.144.0: mail by satellite, once one can be had; Radio 0.153.0: and data between homes.
             if (Services.SatelliteMail.Offered) yield return Phobos.Radio.UI.Window_SatelliteMail.Button(parent.Map);
+            // Radio 0.168.0: before there is any mail, research can still be shared with a town in reach by road.
+            else if (Services.JointJourneys.TownInReach(parent.Map)) yield return Phobos.Radio.UI.Window_JointResearch.Button(parent.Map);
             // Radio 0.70.0: call a rare station on the air, from an HF station.
             if (RareStations.OnAir is { } rare && Bands.Any(b => b.path == BandPath.Hf))
                 yield return new Command_Action

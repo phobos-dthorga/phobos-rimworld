@@ -495,6 +495,12 @@ public class RadioRulesDef : Def
     public int jointResearchGoodwill = 6;
     /// <summary>What turning down something a town asked for in return costs (Radio 0.165.0).</summary>
     public int jointAskRefusedGoodwill = 3;
+    /// <summary>How far away a town may be, in tiles, to be listed for papers taken there by road (Radio 0.168.0).</summary>
+    public float jointRoadTiles = 60f;
+    /// <summary>The highest tech level of project a town with no radio helps with in the fields it is good at; in any other, its own level.</summary>
+    public RimWorld.TechLevel jointElderMostTech = RimWorld.TechLevel.Industrial;
+    /// <summary>What a visitor learns of research in each hour of reading papers out, or notes home.</summary>
+    public float jointVisitorLearning = 100f;
     /// <summary>The hours a day somebody is taken to be at the bench, for what a project would gain.</summary>
     public float jointBenchHoursADay = 8f;
     /// <summary>How far a project has come, as a part of it, when its first and its second paper are written (Radio 0.161.0). The last comes when it is finished.</summary>
