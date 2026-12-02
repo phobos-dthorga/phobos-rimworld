@@ -1,0 +1,51 @@
+{
+  "file": "tracking-beam-stand-1.png",
+  "sha256": "ac428410b80ff6654cfc70fc6faeca6390ccffe13bf8e770aaf2e0b7a4e821c8",
+  "date": "2026-12-03T07:10:21",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite for the stand of a satellite-following radio antenna in a hard-scrabble frontier colony. Image 1 is our approved dish stand from the same game: match its camera, outline weight, shading, palette and finish. Draw a DIFFERENT, lighter stand.\n\nDraw the stand WITHOUT its antenna: the antenna is drawn separately and turns over it. Square canvas, plain pure white background, the stand filling about 90 percent of it. Seen from above: a low four-legged frame of slim galvanised steel tubes spread to the four corners, each foot on its own small square concrete block; thin cross-braces between the legs; at the exact centre of the canvas a small round motor housing with a ring of bolts and a short horizontal axle stub on its left and right; a small grey weatherproof control box fixed to one leg at the lower right, with a black cable running to the motor housing.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys with one small faded safety-orange accent, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nThe gaps between the legs are plain white. No dish, antenna, people, text, letters, numbers, logos, dials or lamps. No grass, ground, shadow, perspective or tilt.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/orbit-gear-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 601,
+    "input_tokens_details": {
+      "image_tokens": 256,
+      "text_tokens": 345
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2357
+  },
+  "cost_usd": 0.0565,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 29.3,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Microwave/DishBase.png",
+      "sha256": "077a63e1ec7acdc39acebf8a3ad9b0ea31e9bddfffaca27582bf3400f1c7a860",
+      "role": "our approved microwave dish stand, the owner's pick: match its camera, outline weight, shading, palette and finish; draw a DIFFERENT, lighter stand"
+    }
+  ]
+}

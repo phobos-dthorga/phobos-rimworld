@@ -1,0 +1,51 @@
+{
+  "file": "tracking-beam-head-2.png",
+  "sha256": "5a26369404dbdd109e6ced4819643d2fc5c8743e4ddd19d33f0ea5892dc9ec29",
+  "date": "2026-12-03T07:11:50",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. \n\nCreate an ORIGINAL game sprite for a pair of satellite radio antennas lying level and aimed towards the TOP of the canvas, seen from straight above. Image 1 is our approved dish from the same game: match its outline weight, shading, palette and finish only; do not copy its shape.\n\nSeen from above: one thick horizontal steel cross-tube across the middle of the canvas, with a round dark hub at the exact centre of the canvas. At its left end, one long straight thin boom running up and down the canvas, with six straight thin metal rods across it, evenly spaced and getting slightly shorter towards the top: a long-ribbed beam antenna. At its right end, a second boom of the same length with twelve much shorter, closely spaced rods across it. Each boom is fixed to the cross-tube at its own middle. Each rod is a clear separate thin bar. A thin black cable runs from each boom along the cross-tube to the hub. Small safety-orange caps on the top ends of the two booms.\n\nSquare canvas, plain pure white background. The booms are about 85 percent of the canvas height.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys with one small faded safety-orange accent, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo stand, pad, building, dish, people, text, letters, numbers, logos or lamps. No ground, shadow, perspective or tilt.",
+  "seed": 2,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/orbit-gear-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 616,
+    "input_tokens_details": {
+      "image_tokens": 256,
+      "text_tokens": 360
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2372
+  },
+  "cost_usd": 0.0565,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 29.0,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Microwave/DishHead.png",
+      "sha256": "a8dcd7abb5667c41f3e15fa02c19d9153d2675787945149b5b28031d186a7bfb",
+      "role": "our approved microwave dish head from the same game: match its outline weight, shading, palette and finish only; do not copy its shape"
+    }
+  ]
+}

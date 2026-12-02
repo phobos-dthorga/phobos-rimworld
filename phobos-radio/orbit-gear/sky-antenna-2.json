@@ -1,0 +1,51 @@
+{
+  "file": "sky-antenna-2.png",
+  "sha256": "514a71ffc2388d6887ac205bb8e1280996e7e9716194b2b92c8cadd2afc7d691",
+  "date": "2026-12-03T07:09:51",
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, exactly as the game RimWorld draws its trees and standing lamps: we look mostly DOWN onto the object's top; its height is strongly foreshortened; its foot at the BOTTOM of the canvas and its top towards the TOP. No side-on view, no isometric angle, no tilt.\n\nCreate an ORIGINAL game building sprite for a small satellite antenna on a short steel pole. Image 1 is our approved antenna from the same game: match its camera, concrete footing, pole, outline weight, shading and finish exactly, but draw a DIFFERENT antenna at its top.\n\nPortrait canvas. The antenna fills about 80 percent of the canvas height, centred, on a plain pure white background.\n\nSeen steeply from above: the same square concrete footing and short foreshortened steel pole; at its top, two thin metal hoops set upright and crossing each other at right angles, like the two beaters of a kitchen whisk, making a round open cage with a small grey cap where the hoops cross on top; just beneath the cage, four short straight rods lying flat, spread like a plus sign; one small safety-orange band round the pole. A black cable runs down the pole to the footing.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys with one small faded safety-orange accent, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo text, letters, numbers, logos, lamps, lights, dishes, birds, people, ground beyond the footing, shadow outside the antenna, landscape or sky.",
+  "seed": 2,
+  "size": [
+    1024,
+    1536
+  ],
+  "request_file": "assets/phobos-radio/requests/orbit-gear-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 580,
+    "input_tokens_details": {
+      "image_tokens": 216,
+      "text_tokens": 364
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 1952
+  },
+  "cost_usd": 0.0447,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1536",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1536
+  ],
+  "seconds": 22.1,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/WhipFullSize.png",
+      "sha256": "1515bc6f4440c97670325176169602a8fc0fba0f9b7359ce8eed3838d9453b02",
+      "role": "our approved ground-plane antenna, the owner's pick: match its steep camera, footing, pole, outline weight, shading and finish exactly; draw a DIFFERENT antenna on the same kind of pole"
+    }
+  ]
+}
