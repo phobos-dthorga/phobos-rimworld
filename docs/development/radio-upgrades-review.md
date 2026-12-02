@@ -1,7 +1,8 @@
 # The radio's upgrades, reassessed (3 Dec 2026)
 
-**Status (3 Dec 2026):** the owner chose every row by card the same day ([the owner's choices](#the-owners-choices)); no row is built, and each slice waits for the owner's word
-("Record only for now").
+**Status (3 Dec 2026):** the owner chose every row by card ([the owner's choices](#the-owners-choices)). **Slice 1 is built in Radio 0.164.0** (RU15 to RU18, the noise
+cures; [as built](#slice-1-as-built-radio-01640); rows 1093 to 1096, not yet tested). RU10 became a heavier tracking beam of its own ([talking to orbit](radio-orbit-gear.md)).
+The other slices are not built, and each waits for the owner's word.
 
 **The owner's request**, 3 Dec 2026, on the offer of a noise canceller: "Yes, that would be a good station upgrade though, let's use this opportunity to reassess all upgrades,
 for stations, antennae, RADARs, and what other things remain. I feel for some objects, antennae especially, the upgrades available are not suitable for some in particular and
@@ -15,8 +16,8 @@ unless it says the page itself was opened; **each figure is read at its source b
 
 ## Read this first
 
-- **Nothing here is built, and none of it is tested in game.**
-- **Every row is chosen, and none is to be built until the owner says so**, slice by slice ([build order](#build-order-a-each-slice-on-the-owners-word)).
+- **Only slice 1 is built, and none of it is tested in game.**
+- **Every row is chosen, and each slice is built when the owner says so** ([build order](#build-order-a-each-slice-on-the-owners-word)).
 - **An upgrade needs no picture** unless it should show on the building. New carried things (RU32 to RU34) need pictures, and the paid picture credit has run out, so they wait.
 - **No row puts the player's people or things at risk**, so none needs a setting of its own by the shared rule. Each only adds or helps, except RU17, which changes what a built
   upgrade does (it helps more).
@@ -212,11 +213,11 @@ as a soft-dep and fallback to uranium which is vanilla."
 
 ## Build order [A], each slice on the owner's word
 
-One version a slice, so each can be installed and tested alone. **None is started.**
+One version a slice, so each can be installed and tested alone.
 
 | Slice | Rows | What |
 | --- | --- | --- |
-| 1 | RU15 to RU18 | The noise cures: the noise canceller, the notch filter, chokes against machine noise, the terminal's Morse key and second receiver |
+| 1, **built** (0.164.0) | RU15 to RU18 | The noise cures: the noise canceller, the notch filter, chokes against machine noise, the terminal's Morse key and second receiver |
 | 2 | RU1, RU4 to RU7, RU9 | Antenna fixes: the antenna preamplifier, radial fields, the long wire, the Yagi, capacity hats, fan wires |
 | 3 | RU19, RU20, RU25, then RU21 | Station and amplifier extras: speech processor, diversity, the harmonic filter; the stations' RTG cell, with the RTG's own record |
 | 4 | RU2, RU12, RU13 (RU10 is built) | Beams and dishes: the link beam, the dishes' tower and radio, troposcatter (after ITU-R P.617 is read) |
@@ -224,3 +225,19 @@ One version a slice, so each can be installed and tested alone. **None is starte
 | 6 | RU3, RU8, RU11, RU14, RU22 | The far future: adaptive array, superconducting coils, cooled preamplifier, laser head, subpersona operator, behind spacer research of their own |
 | Records first | RU30, the RTG building | The over-the-horizon radar and the RTG generator, each a design record with cards of its own |
 | With pictures | RU32 to RU34 | The carried gear, when its pictures can be paid for and picked |
+
+## Slice 1 as built (Radio 0.164.0)
+
+On the owner's word, 3 Dec 2026: "Build slice 1 please". Every figure is authored [A], for the owner to revise.
+
+- **RU15, the noise canceller** takes 20 dB from the one source loudest to that receiver: on its own band, and after its blanker and notch filter. A source here is a merged one, the
+  machines of one kind in the same 8 by 8 cells, which is what a real one does too: it turns a null toward a direction, not toward a machine. It works on VHF and UHF as well,
+  where real ones are rare.
+- **RU16, the notch filter** is the terminal's own figure, 15 dB, as an upgrade for the desk and the HF station.
+- **RU17, the chokes** take 3 dB off all the colony's noise, on HF only and only for a station with coax on that antenna. Chokes already fitted gain it.
+- **RU18 was wrong about the terminal** [C]: it has four channels already, so the desk's second transceiver, whose figure of two replaces the station's own, would have halved them. It
+  has an upgrade of its own instead, the **second software radio**, eight channels for four: twice as many, as the desk's gives. The Morse key is the desk's own.
+- **The culprit is named by band and after the gear** [A], an addition: on HF an engine is about 36 dB louder than at the reference frequency and a console is not, so the same antenna
+  can have two different loudest neighbours. A machine the canceller has silenced is no longer blamed on the link sheet; the antenna's pane speaks of the place, and still names it.
+- **Cost** [not measured]: three more numbers kept with each place's noise, and one comparison a source. Nothing new runs.
+- **Costs to build** [A]: canceller 10 steel and 3 components, notch filter 5 and 1, second software radio 10 and 3 (after software radio); the rest as they were.

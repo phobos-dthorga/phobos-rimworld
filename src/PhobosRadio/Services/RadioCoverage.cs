@@ -370,7 +370,8 @@ public sealed class RadioCoverage : MapComponent, ICellBoolGiver
             {
                 combo.PathLossDb = LinkBudgetService.PathLossDb(distanceMetres, combo.Band);
                 // Radio 0.45.0 (EW1): jamming at the cell on this combo's band, through the hand-held's antenna, as a link works it out.
-                var noiseAtCell = localAtCell.HeardDbm(slopes, combo.Band.centreMHz, NoiseFloor.ToInputDb(combo.Kind.AntennaGainDbi, 0), 0, combo.Kind.WhistleCutDb);
+                var noiseAtCell = localAtCell.HeardDbm(slopes, combo.Band.centreMHz, NoiseFloor.ToInputDb(combo.Kind.AntennaGainDbi, 0),
+                    new NoiseCuts(WhistlesDb: combo.Kind.WhistleCutDb));
                 combo.FloorAtCellDbm = NoiseFloor.WithJammingDbm(NoiseFloor.TotalDbm(combo.Kind.Mode.bandwidthHz, combo.Kind.NoiseFigureDb, noiseAtCell),
                     LinkBudgetService.JammingAtInputDbm(noise.JammingDbm(cell, metresPerCell, combo.Kind.Mode.bandwidthHz, combo.Band), combo.HandSide));
                 var open = Margin(combo, 0);

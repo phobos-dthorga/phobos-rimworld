@@ -24,6 +24,28 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.164.0] - 2026-12-03 - Draft
+
+Cures for the colony's electrical noise, each for its own kind (the owner's choices of 3 Dec 2026). Not yet tested in game.
+
+### Added
+
+- **Noise canceller**, for the radio desk, the radio terminal and the HF station: a second small antenna that silences the one machine loudest at the station's antenna, by 20 dB.
+  It helps greatly where one machine makes most of the noise, and hardly at all among many equal ones. Select the antenna to see which you have.
+- **Notch filter**, for the desk and the HF station: computers' whistles 15 dB quieter. The radio terminal does this already.
+- **Second software radio**, for the radio terminal: eight channels instead of four, so it serves forty radios instead of twenty.
+- **The radio terminal takes a Morse key**, as the desk and the HF station do.
+
+### Changed
+
+- **Ferrite chokes also keep noise out on HF**: 3 dB less of the colony's noise comes in along the coax. Chokes already fitted do this too.
+- **The machine named as the loudest is now the loudest on that radio's own band, after its own gear.** A generator is far louder than a console on HF and not on VHF, and one that
+  a noise canceller has silenced is no longer blamed.
+
+### Save compatibility
+
+- Safe to add to a running colony. Going back to an older version loses the new upgrades, not the stations.
+
 ## [0.163.0] - 2026-12-03 - Draft
 
 The antennas that look up at the sky are in the game, with the owner's picked pictures. Not yet tested in game.

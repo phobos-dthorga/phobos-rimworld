@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.163.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.164.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -50,7 +50,7 @@ Version 0.163.0, built 3 December 2026 for House D'thorga. **Not yet tested in g
   highest. Radio watch is not ticked for colonists already in a save. The station's pane says who is listening.
 - **The hand-held is worn on the belt slot**, so a colonist can't wear a shield belt and a hand-held together. **From 0.67.0 one
   carried in the inventory works as a worn one** (a Combat Extended loadout puts it there): wear it or carry it, not both needed.
-- **Channels, from 0.7.0**: each station serves as many radios as its channels hold (the desk 5, the terminal 20, five to a
+- **Channels, from 0.7.0**: each station serves as many radios as its channels hold (the desk 5, the terminal 20 or 40 with its second software radio, five to a
   25 kHz channel for voice). Past that, a colonist in touch reads **net busy** and gets no "in touch" mood: add a station or a
   second transceiver. **From 0.8.0** the station lists each kind of use apart (local voice for now), with the room left for it. **From 0.9.0**
   the ledger knows two kinds for vehicles driven from a station, whose orders can take a channel from talk. **From 0.10.0**,
@@ -247,17 +247,20 @@ something is selected; then it works for 1.5 ms of each frame, and again only wh
 | Taller pole | Whip | 3 m to 5 m: clears more walls | 20 steel |
 | Mast extension | Mast | 10 m to 15 m: clears walls for longer | 40 steel |
 | Longer collinear | Mast | 3 dBi to 6 dBi of gain (approximate): about twice the signal both ways | 20 steel, 1 component |
-| Morse key (0.40.0; HF station 0.86.0) | Radio desk, HF station | Keeps a convoy in touch by Morse far beyond voice; the HF manpack has a key of its own | 8 steel, 1 component |
+| Morse key (0.40.0; HF station 0.86.0; terminal 0.164.0) | Radio desk, HF station, terminal | Keeps a convoy in touch by Morse far beyond voice; the HF manpack has a key of its own | 8 steel, 1 component |
 | Second transceiver (HF station 0.86.0) | Radio desk, HF station | A second channel | 20 steel, 2 components |
+| Second software radio (0.164.0) | Radio terminal | Eight channels instead of four. After software radio | 10 steel, 3 components |
 | ALE controller (0.86.0) | HF station | A call nobody hears wakes the colonist on call | 10 steel, 2 components |
 | Noise blanker (0.86.0) | Radio desk, terminal, HF station | From 0.117.0: the colony's machines' **clicks** (engines, motors, thermostats) 20 dB quieter to its receiver; not a steady hiss (solar panels, lamps), not whistles (computers), not the sky's noise, not jamming. Before, 6 dB off all of it | 5 steel, 1 component |
+| Noise canceller (0.164.0) | Radio desk, terminal, HF station | The one loudest machine at the station's antenna (with those of its kind right beside it) 20 dB quieter, whatever its kind; little help among many equal ones | 10 steel, 3 components |
+| Notch filter (0.164.0) | Radio desk, HF station | Computers' **whistles** 15 dB quieter; nothing against clicks or hiss | 5 steel, 1 component |
 | Lead-acid station battery (0.87.0) | Radio desk, terminal, HF station | Runs the station through a power cut (about 7.5 hours on HF) until half its charge; wears, and freezes run down in the cold | 20 steel, 1 component |
 | Lithium station battery (0.87.0) | Radio desk, terminal, HF station | About 13.5 hours on HF, down to a tenth; never wears or freezes, but takes no charge below 0 °C. After Microelectronics | 10 steel, 4 components |
 | Cross-band link (0.141.0) | Radio desk, terminal | Passes the calls of the hand-helds it serves to every station of yours on the map, not only those in its room | 15 steel, 2 components |
 | Digital interface (0.89.0) | HF station, terminal; the desk after the all-mode transceiver | Weak-signal digital: about 31 dB further than speech, short messages only (in touch, requests, the logbook) | 10 steel, 3 components |
 | All-mode transceiver (0.89.0) | Radio desk | Single sideband and Morse on VHF and UHF; the desk then takes a digital interface | 40 steel, 6 components |
 | Beacon monitor (0.89.0) | HF station, terminal, desk | Hears the planet's beacon chain (0.112.0): each beacon on 20 to 10 m with the weakest of its 100 to 0.1 W dashes heard; on the lower bands the towns each is open to; keeps the clock right for digital (else 3 dB worse) | 10 steel, 2 components |
-| Ferrite chokes (0.89.0) | HF station, terminal, desk | Stops RF from a near antenna locking up the digital computer at 100 W or more | 5 steel |
+| Ferrite chokes (0.89.0) | HF station, terminal, desk | Stops RF from a near antenna locking up the digital computer at 100 W or more; from 0.164.0 also 3 dB less of the colony's noise on HF, along its coax | 5 steel |
 | Station solar panel (0.87.0) | Radio desk, terminal, HF station | 200 W charging the station's battery by day, with no grid. After Solar panels | 15 steel, 1 component |
 
 An upgrade can be taken off again for about half its materials back.

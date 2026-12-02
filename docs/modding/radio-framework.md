@@ -90,6 +90,8 @@ one from a mod that is not loaded is no error), and takes a `kind`, a `why` and,
 `Mostly` (a door), `Unattended` (a bench with nobody at it) or `NoTarget` (a turret), when it counts a twentieth of its power.
 
 **A station's `whistleCutDb`** (`CompProperties_Radio`, 0.158.0) is how much of computers' whistles its operator is spared; the radio terminal's is 15.
+An upgrade can set the same figure (the notch filter), `noiseBlankerDb` (clicks), `noiseCancellerDb` (the one loudest source at the station's antenna) and
+`chokeNoiseDb` (all the colony's noise, on HF, for a station with coax). An upgrade's figure replaces the building's own and is not added to it, so give `channels` the whole number.
 
 `Common/Patches` shows how the vanilla materials and generators get theirs.
 

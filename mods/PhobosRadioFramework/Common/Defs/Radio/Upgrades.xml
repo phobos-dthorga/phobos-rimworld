@@ -55,6 +55,53 @@
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
+  <!-- The other cures for the colony's noise (Radio 0.164.0; docs/development/radio-upgrades-review.md, RU15 and RU16; the owner's yes and cards of
+       3 Dec 2026). Every figure, cost, work and skill is authored, for the owner to revise.
+       The canceller: real ones (the MFJ-1026 and its kind, 1.8 to 30 MHz) turn a second antenna's signal against the first's until one
+       direction vanishes; the maker gives no figure in dB. Here it works on every band, and what it takes is the loudest one source at the
+       antenna (Phobos.Radio.Services.RadioUpgrades.NoiseCancellerDb): a machine with those of its kind right beside it. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeNoiseCanceller</defName>
+    <label>noise canceller</label>
+    <description>A second small antenna and a box that turns its signal against the first's, until whatever comes from one direction vanishes. It silences the one machine loudest at the station's antenna, with any of its kind right beside it, whatever kind of noise it makes. Select the antenna to see whether that would help: it does where the noise is mostly from one machine, and hardly at all where that machine is only the loudest of many.</description>
+    <buildings>
+      <li>PhobosRadio_BaseStation</li>
+      <li>PhobosRadio_RadioTerminal</li>
+      <li>PhobosRadio_HfStation</li>
+    </buildings>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <work>800</work>
+    <constructionSkill>5</constructionSkill>
+    <researchPrerequisite>PhobosRadio_LocalRadio</researchPrerequisite>
+    <figures>
+      <li><name>noiseCancellerDb</name><value>20</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- The notch filter, for the sets with no software radio to tune beside a whistle: the radio terminal's own figure, 15 dB. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeNotchFilter</defName>
+    <label>notch filter</label>
+    <description>A narrow filter that finds the whistles of computers and consoles among the speech and takes them out, leaving the rest. It does nothing against clicks, which want a noise blanker, or a steady hiss. The radio terminal does this already.</description>
+    <buildings>
+      <li>PhobosRadio_BaseStation</li>
+      <li>PhobosRadio_HfStation</li>
+    </buildings>
+    <costList>
+      <Steel>5</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <work>500</work>
+    <constructionSkill>3</constructionSkill>
+    <researchPrerequisite>PhobosRadio_LocalRadio</researchPrerequisite>
+    <figures>
+      <li><name>whistleCutDb</name><value>15</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
   <!-- The station battery (Radio 0.87.0; docs/development/radio-hf-upgrades.md, the owner's cards of 30 Nov 2026: "as lifelike as our vehicle
        sim code is", both chemistries as the vehicles'). Each sets the standby battery's figure to its chemistry's level (Framework's
        PhobosBatteryChemistryDef: 1 lead-acid, 2 lithium); the figures are the vehicles' house battery's, 100 Ah at 12 V. A station keeps
@@ -148,6 +195,27 @@
     <figures>
       <!-- Radio 0.7.0: the desk's channels, 1 to 2 (authored). -->
       <li><name>channels</name><value>2</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- The terminal's own (Radio 0.164.0; docs/development/radio-upgrades-review.md, RU18): it has four channels already, so the set above, whose
+       two are a figure that replaces the station's, would take channels away. Twice as many, as the desk's does. Authored. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeSecondSoftwareRadio</defName>
+    <label>second software radio</label>
+    <description>Another software-defined radio on the same computer, listening to another stretch of the band. The terminal works eight channels at once instead of four, so it can serve twice as many radios.</description>
+    <buildings>
+      <li>PhobosRadio_RadioTerminal</li>
+    </buildings>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <work>800</work>
+    <constructionSkill>5</constructionSkill>
+    <researchPrerequisite>PhobosRadio_SoftwareRadio</researchPrerequisite>
+    <figures>
+      <li><name>channels</name><value>8</value></li>
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
@@ -637,11 +705,12 @@
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
-  <!-- Ferrite chokes: the cure for RF in the radio room (Phobos.Radio.Services.RadioDigital.RfInShack). -->
+  <!-- Ferrite chokes: the cure for RF in the radio room (Phobos.Radio.Services.RadioDigital.RfInShack), and since Radio 0.164.0 (RU17) for the noise the
+       outside of the coax picks up on HF, 3 dB of it [authored] (Phobos.Radio.Services.RadioEndpoint.ChokedDb). -->
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeFerriteChokes</defName>
     <label>ferrite chokes</label>
-    <description>Ferrite rings clipped on the coax and power leads, so the antenna's RF stays outside instead of coming back down the cables into the radio room. Cures a digital computer that locks up when the set sends hard into an antenna close by.</description>
+    <description>Ferrite rings clipped on the coax and power leads, so the antenna's RF stays outside instead of coming back down the cables into the radio room. Cures a digital computer that locks up when the set sends hard into an antenna close by. They also keep some of the colony's own noise from riding in along the coax on HF.</description>
     <buildings>
       <li>PhobosRadio_HfStation</li>
       <li>PhobosRadio_RadioTerminal</li>
@@ -655,6 +724,7 @@
     <researchPrerequisite>PhobosRadio_LocalRadio</researchPrerequisite>
     <figures>
       <li><name>ferriteChokes</name><value>1</value></li>
+      <li><name>chokeNoiseDb</name><value>3</value></li>
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 </Defs>

@@ -17,7 +17,7 @@ This is the first step, local radio on one map. [Back to the guide](README.md).
   away from it, or switch **Radio terminals make radio noise** off in the mod's settings. **Amplifiers only help antennas whose coax
   passes through them.**
 - **A station serves only as many radios as its channels hold**: the desk five (ten with its second transceiver), the terminal
-  twenty. Past that, a colonist in reach reads **Radio: net busy** and misses the "in touch" mood.
+  twenty (forty with its second software radio). Past that, a colonist in reach reads **Radio: net busy** and misses the "in touch" mood.
 - **The upgrades are experimental**: the desk, whip and mast each have an **Upgrades** button.
 - **Decide Metres per map cell before a colony** (default 1). It changes every contact's range.
 - **A jammer switched to radios drowns your own radios too**, remote-driven vehicles included: switch the Busbar's jammer mast to radar
@@ -193,6 +193,18 @@ cannot work it. To hear your boats:
   - **Repair worn machines.** Below half its hit points a machine arcs, and is up to 12 dB louder, which can be heard four times as far.
   - **The worst neighbours** are spark gaps (Tesla coils, high-voltage fishing gear), railguns, shield generators and sun lamps.
   - **The radio terminal tunes beside computers' whistles**, so near consoles and research benches it hears better than the desk.
+- **Each kind of noise has its own cure**, fitted from the station's **Upgrades** button. Select a machine to see which kind it makes:
+
+  | What you hear | What cures it | Fits | Cost |
+  | --- | --- | --- | --- |
+  | **Clicks**: engines, motors, thermostats, radars | **Noise blanker**: almost silenced | Every station | 5 steel, 1 component |
+  | **Whistles**: computers, consoles, screens | **Notch filter** (from 0.164.0): 15 dB quieter. The terminal does this by itself | Desk, HF station | 5 steel, 1 component |
+  | **A steady hiss**: solar panels, lamps, generators | Only distance, or the canceller when it is mostly one machine | | |
+  | **One loud neighbour**, of any kind | **Noise canceller** (from 0.164.0): that one machine 20 dB quieter | Every station | 10 steel, 3 components |
+  | **All of it, on HF** | **Ferrite chokes**: 3 dB less comes in along the coax (from 0.164.0) | Every station | 5 steel |
+
+  **Before buying a noise canceller, select the antenna.** If its pane says *Mostly from* a machine, the canceller will help greatly. If it says *Loudest of
+  many*, it will hardly help: move the antenna instead. The canceller always takes whichever machine is loudest at the time.
 - **A jammer switched to radios** drowns every radio for a long way around, yours included ([Jamming](#jamming), below).
 - **Both directions count, and the worse one decides**: usually the 5 W hand-held, not the 25 W station.
 
@@ -217,7 +229,7 @@ on which channel; a colonist with no free channel reads **no free channel** ther
 **net busy** on their own Radio button. A vehicle with a radio fitted is listed too, as standing
 by until you ask for it to be driven from a station; then it takes a control channel, and **a colonist assigned to Remote
 operation must work the station** (one each, driving two vehicles at once). How driving from a station works is in [vehicles on the road](vehicles-on-the-road.md#driven-from-a-station). The station's text has a line for each kind of
-use (local voice, guard, urgent, vehicle control and picture): how many channels it holds, for how many radios, and how many more it has room for. The desk's **second transceiver** upgrade adds a channel.
+use (local voice, guard, urgent, vehicle control and picture): how many channels it holds, for how many radios, and how many more it has room for. The desk's **second transceiver** upgrade adds a channel, and the terminal's **second software radio** adds four.
 
 <a id="the-waterfall-tab"></a>
 
@@ -891,7 +903,7 @@ terminal; the radio desk needs the **all-mode transceiver** first.
 
 ## Morse
 
-**A Morse key keeps a convoy in touch with home far beyond the reach of voice.** Fit the **Morse key** upgrade to a base station's desk,
+**A Morse key keeps a convoy in touch with home far beyond the reach of voice.** Fit the **Morse key** upgrade to a base station's desk or a radio terminal,
 and the **Morse key** fitting to a convoy vehicle with any voice radio. **On HF**, fit the key to the HF station: the
 **HF manpack** has a key of its own, so a caravan carrying one needs no keyed vehicle.
 
@@ -1117,7 +1129,7 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 
   | What it says | What to do |
   | --- | --- |
-  | **Drowned out by your colony's machines** | Select the antenna to see its noisiest neighbour, then put it farther from that: **twice as far from the loudest is 6 dB less of its noise**. More antenna gain helps too; a noise blanker cuts clicks, not hiss |
+  | **Drowned out by your colony's machines** | Select the antenna to see its noisiest neighbour, then put it farther from that: **twice as far from the loudest is 6 dB less of its noise**. More antenna gain helps too. A noise blanker cuts clicks, a notch filter whistles, and a noise canceller the one loudest machine |
   | **Drowned out by jamming** | Wait for the jammer to go, or switch yours off |
   | **Too weak, even with no noise here** | An antenna with more gain, or a shorter cable |
   | **No antenna for its bands** | Build a VHF or UHF antenna and connect it to a station with power |

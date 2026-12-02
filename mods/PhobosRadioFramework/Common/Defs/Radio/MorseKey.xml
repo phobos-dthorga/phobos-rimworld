@@ -14,6 +14,8 @@
       <li>PhobosRadio_BaseStation</li>
       <!-- Radio 0.86.0 (docs/development/radio-hf-upgrades.md): HF is Morse's real home. -->
       <li>PhobosRadio_HfStation</li>
+      <!-- Radio 0.164.0 (docs/development/radio-upgrades-review.md, RU18): a software radio sends and hears Morse as readily as anything. -->
+      <li>PhobosRadio_RadioTerminal</li>
     </buildings>
     <costList>
       <Steel>8</Steel>

@@ -37,6 +37,13 @@ public static class RadioUpgrades
     /// radio-hf-upgrades.md): the noise sources' share of its floor, never the sky's noise and never jamming.
     /// </summary>
     public const string NoiseBlankerDb = "noiseBlankerDb";
+    /// <summary>How much of computers' whistles its receiver is spared, in dB (Radio 0.164.0, RU16): a notch filter's, where the set has no figure of
+    /// its own.</summary>
+    public const string WhistleCutDb = "whistleCutDb";
+    /// <summary>How much of the one loudest source at its antenna its receiver is spared, in dB (Radio 0.164.0, RU15): the noise canceller.</summary>
+    public const string NoiseCancellerDb = "noiseCancellerDb";
+    /// <summary>How much less of the colony's noise comes in along its coax on HF, in dB (Radio 0.164.0, RU17): the ferrite chokes.</summary>
+    public const string ChokeNoiseDb = "chokeNoiseDb";
     /// <summary>The satellite tracking upgrade (Radio 0.105.0): 1 when the station follows a satellite's Doppler shift.</summary>
     public const string DopplerTracking = "dopplerTracking";
     /// <summary>The gain of a preamplifier at an antenna that looks up, in dB (Radio 0.155.0, SG3): what arrives is boosted before the cable weakens it. Its

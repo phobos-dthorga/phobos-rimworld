@@ -35,7 +35,7 @@ public class PlaceWorker_AntennaSiting : PlaceWorker
         }
         // Radio 0.158.0: how far the colony lifts the noise here on this antenna's own band, and which machine to blame.
         curY = Line(curX, curY, NoiseText.Line(lift, noise), NoiseText.Colour(lift));
-        if (NoiseText.Loudest(map, center, lift) is { } loudest) curY = Line(curX, curY, loudest, NoiseText.Colour(lift));
+        if (NoiseText.Loudest(map, center, thingDef, lift) is { } loudest) curY = Line(curX, curY, loudest, NoiseText.Colour(lift));
     }
 
     private static float Height(ThingDef def)

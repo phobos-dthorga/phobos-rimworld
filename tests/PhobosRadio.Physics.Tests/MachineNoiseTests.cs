@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Phobos.Radio.Physics;
 using Xunit;
@@ -100,8 +101,8 @@ public class MachineNoiseTests
     public void ASoftwareRadioIsSparedTheWhistlesAlone()
     {
         var noise = LocalNoise.None.Plus(NoiseKind.Whistles, 1).Plus(NoiseKind.Clicks, 1);
-        Assert.Equal(0.14, noise.HeardDbm(Measured, 146, 0, 0, 15), 2);             // the clicks left, and a thirtieth of the whistles
-        Assert.Equal(-15.0, LocalNoise.None.Plus(NoiseKind.Whistles, 1).HeardDbm(Measured, 146, 0, 20, 15), 6);
+        Assert.Equal(0.14, noise.HeardDbm(Measured, 146, 0, new NoiseCuts(WhistlesDb: 15)), 2);             // the clicks left, and a thirtieth of the whistles
+        Assert.Equal(-15.0, LocalNoise.None.Plus(NoiseKind.Whistles, 1).HeardDbm(Measured, 146, 0, new NoiseCuts(20, 15)), 6);
     }
 
     static readonly NoiseSlopes Measured = new(146, 0.3, 250, 27.7, 27.7, 0, 1);
@@ -130,18 +131,47 @@ public class MachineNoiseTests
     {
         // 1 mW each of hash and clicks (0 dBm each, 3 dB together) at the reference: a 20 dB blanker leaves the hash and a hundredth of the clicks.
         var noise = LocalNoise.None.Plus(NoiseKind.SteadyHash, 1).Plus(NoiseKind.Clicks, 1);
-        Assert.Equal(3.01, noise.HeardDbm(Measured, 146, 0, 0), 2);
-        Assert.Equal(0.04, noise.HeardDbm(Measured, 146, 0, 20), 2);
+        Assert.Equal(3.01, noise.HeardDbm(Measured, 146, 0), 2);
+        Assert.Equal(0.04, noise.HeardDbm(Measured, 146, 0, new NoiseCuts(20)), 2);
         var hashOnly = LocalNoise.None.Plus(NoiseKind.SteadyHash, 1);
-        Assert.Equal(0.0, hashOnly.HeardDbm(Measured, 146, 0, 20), 6);
+        Assert.Equal(0.0, hashOnly.HeardDbm(Measured, 146, 0, new NoiseCuts(20)), 6);
+    }
+
+    [Fact]
+    public void ACancellerTakesTheLoudestSourceAndLeavesTheRest()
+    {
+        var canceller = new NoiseCuts(LoudestDb: 20);
+        // One neighbour alone: all of it, down 20 dB.
+        Assert.Equal(-20.0, LocalNoise.None.Plus(NoiseKind.SteadyHash, 1).HeardDbm(Measured, 146, 0, canceller), 6);
+        // Ten equal ones: a tenth of it, under half a decibel.
+        var many = LocalNoise.None;
+        for (int i = 0; i < 10; i++) many = many.Plus(NoiseKind.SteadyHash, 0.1);
+        Assert.Equal(-0.45, many.HeardDbm(Measured, 146, 0, canceller), 2);
+        // Nine tenths from one and a tenth from another: 0.9 goes to 0.009, so 0.109 is left, whatever order they came in.
+        var mostly = LocalNoise.None.Plus(NoiseKind.Clicks, 0.1).Plus(NoiseKind.SteadyHash, 0.9);
+        Assert.Equal(10 * Math.Log10(0.109), mostly.HeardDbm(Measured, 146, 0, canceller), 6);
+        Assert.True(double.IsNegativeInfinity(LocalNoise.None.HeardDbm(Measured, 146, 0, canceller)));
+    }
+
+    [Fact]
+    public void WhichSourceIsLoudestDependsOnTheBandAndOnTheOtherCures()
+    {
+        // At the reference the console is the louder; on 40 m the generator's clicks are about 36 dB up and it is not.
+        var noise = LocalNoise.None.Plus(NoiseKind.Whistles, 1).Plus(NoiseKind.Clicks, 0.1);
+        var canceller = new NoiseCuts(LoudestDb: 20);
+        Assert.Equal(10 * Math.Log10(0.11), noise.HeardDbm(Measured, 146, 0, canceller), 6);
+        double clicksOn40 = 0.1 * Math.Pow(10, Measured.ShiftDb(NoiseKind.Clicks, 7.1) / 10);
+        Assert.Equal(10 * Math.Log10(1 + clicksOn40 / 100), noise.HeardDbm(Measured, 7.1, 0, canceller), 6);
+        // With a notch filter for the console as well, the canceller is free for the clicks.
+        Assert.Equal(10 * Math.Log10(Math.Pow(10, -1.5) + 0.001), noise.HeardDbm(Measured, 146, 0, new NoiseCuts(0, 15, 20)), 6);
     }
 
     [Fact]
     public void AnAntennasExtraPickUpAddsAndNothingStaysNothing()
     {
         var noise = LocalNoise.None.Plus(NoiseKind.Whistles, 1);
-        Assert.Equal(4.0, noise.HeardDbm(Measured, 146, 4, 0), 6);
-        Assert.True(double.IsNegativeInfinity(LocalNoise.None.HeardDbm(Measured, 7.1, 4, 20)));
+        Assert.Equal(4.0, noise.HeardDbm(Measured, 146, 4), 6);
+        Assert.True(double.IsNegativeInfinity(LocalNoise.None.HeardDbm(Measured, 7.1, 4, new NoiseCuts(20))));
         Assert.True(double.IsNegativeInfinity(LocalNoise.None.TotalDbm));
     }
 

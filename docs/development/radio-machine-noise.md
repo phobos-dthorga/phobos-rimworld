@@ -438,7 +438,7 @@ dBm in 12.5 kHz:
 | 2. A source stopped at 24 cells at most | It is counted to where it falls to -125 dBm, about a quiet receiver's own noise, and to 60 cells at most |
 | 3. Whistles filled the channel | A software radio's operator tunes beside them: 15 dB off at the radio terminal. Every other set still hears them whole |
 | 4. Doors and benches counted at full draw | Doors, benches with nobody at them and turrets with no target count a twentieth of their power |
-| 5. No noise-cancelling antenna | Not in this version |
+| 5. No noise-cancelling antenna | Not in this version; built in 0.164.0 |
 
 ### Also built
 
@@ -455,8 +455,7 @@ dBm in 12.5 kHz:
 
 ### Left for later
 
-- **A noise canceller** at the station: a second small antenna that takes away the single loudest source. It is the real answer to one loud neighbour, and needs the loudest source
-  kept with each place's noise.
+- **A noise canceller** at the station: built in Radio 0.164.0, with a notch filter and chokes that keep noise out on HF ([the radio's upgrades](radio-upgrades-review.md), RU15 to RU17).
 - **MN9 and MN10**: noise along the power grid, and the chokes and filters that stop it.
 - **MN3**: the player's own word on each machine.
 - **Noise louder on HF is not heard further** on HF: a source has one reach for every band, for the cost.

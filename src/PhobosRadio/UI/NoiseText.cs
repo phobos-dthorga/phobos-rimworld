@@ -21,7 +21,7 @@ public static class NoiseText
     {
         BandDef? band = BandOf(def);
         LocalNoise local = RadioNet.For(map).LocalNoiseAt(cell);
-        double noise = local.HeardDbm(NoiseService.Slopes, band?.centreMHz ?? 146.0, def.GetCompProperties<CompProperties_Antenna>()?.noiseExtraDb ?? 0f, 0);
+        double noise = local.HeardDbm(NoiseService.Slopes, MHzOf(band), def.GetCompProperties<CompProperties_Antenna>()?.noiseExtraDb ?? 0f);
         if (double.IsNegativeInfinity(noise)) return (0.0, noise);
         double width = NoiseFloor.ReferenceBandwidthHz, quiet = NoiseFloor.ThermalDbm(width, UsualNoiseFigureDb), lifted = NoiseFloor.TotalDbm(width, UsualNoiseFigureDb, noise);
         if (band is { path: BandPath.Hf })
@@ -32,6 +32,8 @@ public static class NoiseText
         }
         return (lifted - quiet, noise);
     }
+
+    private static double MHzOf(BandDef? band) => band?.centreMHz ?? 146.0;
 
     private static BandDef? BandOf(ThingDef def)
     {
@@ -50,10 +52,11 @@ public static class NoiseText
 
     public static Color Colour(double liftDb) => liftDb < LittleNoisy ? Color.white : liftDb < Noisy ? Color.yellow : new Color(1f, 0.5f, 0.35f);
 
-    /// <summary>Which machine makes the most of the noise at a place and how far off it stands, or null where it is quiet.</summary>
-    public static string? Loudest(Map map, IntVec3 cell, double liftDb)
+    /// <summary>Which machine makes the most of the noise an antenna of this type would hear at a place, on the band it is for, and how far off it
+    /// stands, or null where it is quiet.</summary>
+    public static string? Loudest(Map map, IntVec3 cell, ThingDef def, double liftDb)
     {
-        if (liftDb < Quiet || RadioNet.For(map).Noise.LoudestAt(cell, RadioMod.Settings.metresPerCell) is not { } loudest) return null;
+        if (liftDb < Quiet || RadioNet.For(map).Noise.LoudestAt(cell, RadioMod.Settings.metresPerCell, MHzOf(BandOf(def))) is not { } loudest) return null;
         if (Seen.Wants("radio.noise-culprit", loudest.Machine))
             Seen.Note("radio.noise-culprit", loudest.Machine, loudest.Machine.def.label + " at " + cell.DistanceTo(loudest.Machine.Position).ToString("0") + " cells");
         return (loudest.Share > 0.5 ? "PhobosRadio_NoiseMostlyFrom" : "PhobosRadio_NoiseLoudest").Translate(loudest.Machine.LabelShort.Named("MACHINE"),
@@ -65,6 +68,6 @@ public static class NoiseText
     {
         (double lift, double noise) = At(antenna.Map, antenna.Position, antenna.def);
         string line = Line(lift, noise);
-        return Loudest(antenna.Map, antenna.Position, lift) is { } loudest ? line + " " + loudest : line;
+        return Loudest(antenna.Map, antenna.Position, antenna.def, lift) is { } loudest ? line + " " + loudest : line;
     }
 }

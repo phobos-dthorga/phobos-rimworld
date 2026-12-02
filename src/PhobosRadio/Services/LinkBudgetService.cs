@@ -82,15 +82,30 @@ public sealed class LinkEvaluation
 public static class LinkBudgetService
 {
     /// <summary>
-    /// Seen in play (Radio 0.86.0): a station's noise blanker cutting the colony's noise on a link. One figure read first, so a station
-    /// without one costs a comparison; the note itself only while the setting is on and it has not been seen.
+    /// Seen in play: a station's gear sparing it the colony's noise on a link, and by how much (the blanker Radio 0.86.0; the rest Radio 0.164.0, rows
+    /// 1093 to 1095). Each figure is read first, so a station without one costs a comparison; the sums only while the setting is on and it is
+    /// not yet seen.
     /// </summary>
-    private static void NoteBlanker(RadioEndpoint station, double heardNoiseDbm)
+    private static void NoteCures(RadioEndpoint station, in LocalNoise local, BandDef band)
     {
-        if (station.LocalNoiseCutDb <= 0f || double.IsNegativeInfinity(heardNoiseDbm) || !Seen.Wants("radio.noise-blanker", station.Thing)) return;
-        Seen.Note("radio.noise-blanker", station.Thing, "colony noise cut", null,
-            new[] { new KeyValuePair<string, double>("cutDb", station.LocalNoiseCutDb) });
+        if (double.IsNegativeInfinity(local.TotalDbm)) return;
+        NoiseCuts cuts = station.NoiseCuts;
+        if (cuts.ClicksDb > 0 && Seen.Wants("radio.noise-blanker", station.Thing))
+            Seen.Note("radio.noise-blanker", station.Thing, "colony noise cut", null, Db("cutDb", cuts.ClicksDb));
+        if (cuts.LoudestDb > 0 && Seen.Wants("radio.noise-canceller", station.Thing))
+        {
+            NoiseSlopes slopes = NoiseService.Slopes;
+            Seen.Note("radio.noise-canceller", station.Thing, "colony noise cut", null, Db("quieterDb",
+                local.HeardDbm(slopes, band.centreMHz, 0, cuts with { LoudestDb = 0 }) - local.HeardDbm(slopes, band.centreMHz, 0, cuts)));
+        }
+        // A software radio's own cut of the whistles is no upgrade, so only a filter's is noted.
+        if (cuts.WhistlesDb > 0 && station.Radio.Props.whistleCutDb <= 0f && Seen.Wants("radio.notch-filter", station.Thing))
+            Seen.Note("radio.notch-filter", station.Thing, "colony noise cut", null, Db("cutDb", cuts.WhistlesDb));
+        if (station.ChokeNoiseDb > 0f && station.ChokedDb(band) is > 0 and var choked && Seen.Wants("radio.chokes-noise", station.Thing))
+            Seen.Note("radio.chokes-noise", station.Thing, "colony noise cut", null, Db("cutDb", choked));
     }
+
+    private static KeyValuePair<string, double>[] Db(string figure, double db) => new[] { new KeyValuePair<string, double>(figure, db) };
 
     public static LinkEvaluation? Evaluate(Map map, RadioEndpoint a, RadioEndpoint b, NoiseService noise, RadioRulesDef rules,
         float metresPerCell)
@@ -112,7 +127,7 @@ public static class LinkBudgetService
             // Radio 0.158.0: as it reaches each receiver, through its own antenna and cable.
             var noiseAtA = a.HeardNoiseDbm(localAtA, band, sideA);
             var noiseAtB = b.HeardNoiseDbm(localAtB, band, sideB);
-            NoteBlanker(b, noiseAtB);
+            NoteCures(b, localAtB, band);
             var floorAtA = NoiseFloor.TotalDbm(mode.bandwidthHz, a.NoiseFigureDb, noiseAtA);
             var floorAtB = NoiseFloor.TotalDbm(mode.bandwidthHz, b.NoiseFigureDb, noiseAtB);
             var pathLoss = PathLossDb(distanceMetres, band);
@@ -255,6 +270,8 @@ public static class LinkBudgetService
         if (best != null && !double.IsNegativeInfinity(best.LocalNoiseAtADbm) && Seen.Wants("radio.colony-noise-world", a.Thing, best.Band.path == BandPath.Hf ? "hf" : "vhf"))
             Seen.Note("radio.colony-noise-world", a.Thing, best.Band.label + ", colony noise " + best.LocalNoiseAtADbm.ToString("0") + " dBm heard",
                 best.Band.path == BandPath.Hf ? "hf" : "vhf");
+        if (best != null && localAtA is { } nearNoise) NoteCures(a, nearNoise, best.Band);
+        if (best != null && localAtB is { } farNoise) NoteCures(b, farNoise, best.Band);
         if (best != null && (!double.IsNegativeInfinity(best.JammingAtADbm) || !double.IsNegativeInfinity(best.JammingAtBDbm)))
         {
             var variant = !double.IsNegativeInfinity(best.JammingAtADbm) ? "near end" : "far end";

@@ -113,6 +113,28 @@ public readonly struct NoiseSlopes
         double f = Math.Clamp(mhz, LowMHz, HighMHz), reference = Math.Clamp(ReferenceMHz, LowMHz, HighMHz);
         return -slope * Scale * Math.Log10(f / reference);
     }
+
+    /// <summary>What a kind is multiplied by for a receiver on this frequency with these cures (Radio 0.164.0): its slope, less its own cure.</summary>
+    public double Weight(NoiseKind kind, double mhz, in NoiseCuts cuts) => Math.Pow(10.0, (ShiftDb(kind, mhz) - cuts.Of(kind)) / 10.0);
+}
+
+/// <summary>
+/// What a receiver's own gear spares it of machine noise, in dB (Radio 0.164.0; docs/development/radio-upgrades-review.md, RU15 and RU16): a noise
+/// blanker's cut of the clicks, a notch filter's or a software radio's of the whistles, and a noise canceller's of the loudest source alone. Each
+/// is authored in its Def.
+/// </summary>
+public readonly record struct NoiseCuts(double ClicksDb = 0, double WhistlesDb = 0, double LoudestDb = 0)
+{
+    /// <summary>The cure for one kind. A steady hiss has none of its own.</summary>
+    public double Of(NoiseKind kind) => kind switch
+    {
+        NoiseKind.Clicks => Math.Max(ClicksDb, 0),
+        NoiseKind.Whistles => Math.Max(WhistlesDb, 0),
+        _ => 0,
+    };
+
+    /// <summary>The share of the loudest source left after a canceller: 1 without one.</summary>
+    public double LoudestKept => LoudestDb > 0 ? Math.Pow(10.0, -LoudestDb / 10.0) : 1.0;
 }
 
 /// <summary>
@@ -123,28 +145,36 @@ public readonly record struct NoiseMerge(double X, double Z, double Milliwatts, 
 
 /// <summary>
 /// The colony's machine noise at one place, by kind, in milliwatts in 12.5 kHz at the reference frequency (Radio 0.117.0, rows MN4 and MN5):
-/// kept apart so each band can shift each kind by its own slope, and a noise blanker can cut the clicks alone.
+/// kept apart so each band can shift each kind by its own slope, and a noise blanker can cut the clicks alone. Since Radio 0.164.0 it also keeps
+/// the loudest one source of each kind, for a noise canceller: which of the three is loudest depends on the band, as their slopes differ.
 /// </summary>
 public readonly struct LocalNoise
 {
     public readonly double HashMw;
     public readonly double ClicksMw;
     public readonly double WhistlesMw;
+    public readonly double LoudestHashMw;
+    public readonly double LoudestClicksMw;
+    public readonly double LoudestWhistlesMw;
 
-    public LocalNoise(double hashMw, double clicksMw, double whistlesMw)
+    private LocalNoise(double hashMw, double clicksMw, double whistlesMw, double loudestHashMw, double loudestClicksMw, double loudestWhistlesMw)
     {
         HashMw = hashMw;
         ClicksMw = clicksMw;
         WhistlesMw = whistlesMw;
+        LoudestHashMw = loudestHashMw;
+        LoudestClicksMw = loudestClicksMw;
+        LoudestWhistlesMw = loudestWhistlesMw;
     }
 
     public static LocalNoise None => default;
 
+    /// <summary>With one more source: each call is one source, which is how the loudest is known.</summary>
     public LocalNoise Plus(NoiseKind kind, double milliwatts) => kind switch
     {
-        NoiseKind.Clicks => new(HashMw, ClicksMw + milliwatts, WhistlesMw),
-        NoiseKind.Whistles => new(HashMw, ClicksMw, WhistlesMw + milliwatts),
-        _ => new(HashMw + milliwatts, ClicksMw, WhistlesMw),
+        NoiseKind.Clicks => new(HashMw, ClicksMw + milliwatts, WhistlesMw, LoudestHashMw, Math.Max(LoudestClicksMw, milliwatts), LoudestWhistlesMw),
+        NoiseKind.Whistles => new(HashMw, ClicksMw, WhistlesMw + milliwatts, LoudestHashMw, LoudestClicksMw, Math.Max(LoudestWhistlesMw, milliwatts)),
+        _ => new(HashMw + milliwatts, ClicksMw, WhistlesMw, Math.Max(LoudestHashMw, milliwatts), LoudestClicksMw, LoudestWhistlesMw),
     };
 
     /// <summary>All of it at the reference frequency, in dBm; −∞ for none.</summary>
@@ -152,16 +182,20 @@ public readonly struct LocalNoise
 
     /// <summary>
     /// What a receiver on this frequency hears of it, in dBm: each kind shifted by its slope, its antenna's extra pick-up added
-    /// (<paramref name="extraDb"/>), and its noise blanker's cut taken from the clicks alone (row MN4: a blanker gates out impulses, and
-    /// does nothing against a steady hiss or a whistle). Since Radio 0.158.0 a software radio's cut is taken from the whistles alone: a whistle
-    /// stands on one frequency, and its operator sees it and tunes beside it. −∞ for none.
+    /// (<paramref name="extraDb"/>), and what its gear spares it taken off (<paramref name="cuts"/>). A noise blanker's cut is from the clicks
+    /// alone (row MN4: it gates out impulses, and does nothing against a steady hiss or a whistle). A software radio's, and a notch filter's, is
+    /// from the whistles alone: a whistle stands on one frequency, and is tuned beside or notched out. A noise canceller's is from the one source
+    /// loudest to this receiver, after the others: a second antenna's signal is turned against the first's for one direction only, so one loud
+    /// neighbour goes and many equal ones stay. −∞ for none.
     /// </summary>
-    public double HeardDbm(in NoiseSlopes slopes, double mhz, double extraDb, double clickCutDb, double whistleCutDb = 0)
+    public double HeardDbm(in NoiseSlopes slopes, double mhz, double extraDb, in NoiseCuts cuts = default)
     {
-        double clicks = ClicksMw * Math.Pow(10.0, (slopes.ShiftDb(NoiseKind.Clicks, mhz) - Math.Max(clickCutDb, 0)) / 10.0);
-        double hash = HashMw * Math.Pow(10.0, slopes.ShiftDb(NoiseKind.SteadyHash, mhz) / 10.0);
-        double whistles = WhistlesMw * Math.Pow(10.0, (slopes.ShiftDb(NoiseKind.Whistles, mhz) - Math.Max(whistleCutDb, 0)) / 10.0);
-        double total = Decibels.MilliwattsToDbm(clicks + hash + whistles);
+        double hash = slopes.Weight(NoiseKind.SteadyHash, mhz, cuts), clicks = slopes.Weight(NoiseKind.Clicks, mhz, cuts),
+            whistles = slopes.Weight(NoiseKind.Whistles, mhz, cuts);
+        double sum = HashMw * hash + ClicksMw * clicks + WhistlesMw * whistles;
+        if (cuts.LoudestDb > 0)
+            sum -= (1.0 - cuts.LoudestKept) * Math.Max(LoudestHashMw * hash, Math.Max(LoudestClicksMw * clicks, LoudestWhistlesMw * whistles));
+        double total = Decibels.MilliwattsToDbm(sum);
         return double.IsNegativeInfinity(total) ? total : total + extraDb;
     }
 }

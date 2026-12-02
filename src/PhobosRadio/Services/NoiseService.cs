@@ -254,22 +254,31 @@ public sealed class NoiseService
     }
 
     /// <summary>
-    /// Whose noise is the most of what is heard at a cell, and its share of it, at the reference frequency (Radio 0.158.0, row MN12): the loudest
-    /// machine of the loudest merged source there. Null where nothing reaches. Asked for one place at a time, by what the player reads.
+    /// Whose noise is the most of what a receiver hears at a cell, and its share of it (Radio 0.158.0, row MN12): the loudest machine of the
+    /// loudest merged source there. Since Radio 0.164.0 on the receiver's own frequency and after its own gear (<paramref name="cuts"/>), as an engine
+    /// is far louder than a console on HF and not on 2 m, and one a noise canceller has silenced is no longer to blame. Null where nothing reaches.
+    /// Asked for one place at a time, by what the player reads.
     /// </summary>
-    public (Building Machine, double Share)? LoudestAt(IntVec3 cell, float metresPerCell)
+    public (Building Machine, double Share)? LoudestAt(IntVec3 cell, float metresPerCell, double mhz, in NoiseCuts cuts = default)
     {
-        Building? machine = null;
-        double most = 0, total = 0;
+        NoiseSlopes slopes = Slopes;
+        double hash = slopes.Weight(NoiseKind.SteadyHash, mhz, cuts), clicks = slopes.Weight(NoiseKind.Clicks, mhz, cuts),
+            whistles = slopes.Weight(NoiseKind.Whistles, mhz, cuts);
+        Building? machine = null, nextMachine = null;
+        double most = 0, next = 0, total = 0;
         foreach (var source in sources)
         {
-            double milliwatts = source.At(cell, metresPerCell, fadeStartFraction);
-            total += milliwatts;
-            if (milliwatts <= most || source.Loudest is not { Spawned: true }) continue;
-            most = milliwatts;
-            machine = source.Loudest;
+            double heard = source.At(cell, metresPerCell, fadeStartFraction)
+                * (source.Kind == NoiseKind.Clicks ? clicks : source.Kind == NoiseKind.Whistles ? whistles : hash);
+            total += heard;
+            if (heard <= next || source.Loudest is not { Spawned: true }) continue;
+            if (heard > most) (next, nextMachine, most, machine) = (most, machine, heard, source.Loudest);
+            else (next, nextMachine) = (heard, source.Loudest);
         }
-        return machine == null ? null : (machine, most / total);
+        if (machine == null) return null;
+        double kept = most * cuts.LoudestKept;
+        total -= most - kept;
+        return nextMachine != null && next > kept ? (nextMachine, next / total) : (machine, kept / total);
     }
 
     /// <summary>Each kind's slope by band now, with the player's setting (Radio 0.117.0, row MN5).</summary>
