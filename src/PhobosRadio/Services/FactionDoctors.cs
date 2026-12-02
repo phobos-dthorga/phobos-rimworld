@@ -32,6 +32,9 @@ public sealed record FactionDoctorLink(Faction Faction, Settlement Settlement, d
     /// <summary>Our own end of the first hop: the station and the antenna that carry it.</summary>
     public RadioEndpoint? Our { get; init; }
 
+    /// <summary>The satellites a call to a far town goes through (Radio 0.139.0), or null for every other way.</summary>
+    public SatelliteWay? Way { get; init; }
+
     /// <summary>A link with what our end of a first hop heard and sent (Radio 0.93.0): <paramref name="first"/>'s A end is ours. Its far end's
     /// hearing too (0.94.0), which stands for the settlement's where the first hop reaches it.</summary>
     public FactionDoctorLink WithOurEnd(LinkEvaluation? first) => first == null ? this : this with
@@ -315,20 +318,40 @@ public static class FactionDoctors
     public static bool Talks(Faction faction) =>
         !faction.IsPlayer && !faction.Hidden && !faction.defeated && SettlementRadios.HasRadio(faction) && StandingOf(faction) != FactionStanding.Hostile;
 
+    /// <summary>
+    /// By voice, over the ground (kept a while), or by satellite (Radio 0.139.0, kept a far shorter one, as a satellite moves on) where the ground has
+    /// no clean line; Morse and digital only where no voice reaches.
+    /// </summary>
     private static FactionDoctorLink? ReachFor(object origin, PlanetTile tile, System.Func<IReadOnlyList<RelayNode>> froms, Faction? only, AskFor ask,
         ReachBy by)
     {
         var rules = RadioRulesDef.Current;
+        FactionDoctorLink? voice = OverGround(origin, tile, froms, only, ask, ReachBy.Voice, rules);
+        if (!Enough(voice, only, rules))
+            voice = Better(voice, SatelliteReach.Best(origin, froms, only, ask, faction => Asks(faction, only, ask)), rules);
+        return voice != null || by == ReachBy.Voice ? voice : OverGround(origin, tile, froms, only, ask, by, rules);
+    }
+
+    private static FactionDoctorLink? OverGround(object origin, PlanetTile tile, System.Func<IReadOnlyList<RelayNode>> froms, Faction? only, AskFor ask,
+        ReachBy by, RadioRulesDef rules)
+    {
         var key = (origin, only, ask, by);
         if (reach.TryGet(key, out FactionDoctorLink? held, rules.factionReachKeepTicks))
             return held != null && Asks(held.Faction, only, ask) ? held : null;
-        // Morse and digital only where no voice reaches: the voice's own answer is kept for everything that talks, so it is never worked out twice.
-        if (by != ReachBy.Voice && ReachFor(origin, tile, froms, only, ask, ReachBy.Voice) is { } byVoice)
-        {
-            reach.Set(key, byVoice);
-            return byVoice;
-        }
         return WorkOut(key, tile, froms(), rules);
+    }
+
+    /// <summary>Whether nothing further off could be better: a clean line, to the faction asked for or to an ally.</summary>
+    private static bool Enough(FactionDoctorLink? near, Faction? only, RadioRulesDef rules) =>
+        near != null && near.MarginDb >= rules.cleanDb && (only != null || StandingOf(near.Faction) == FactionStanding.Ally);
+
+    /// <summary>The better of a near line and a farther one: an ally before any other, then the near one while it is clean, then the most to spare.</summary>
+    private static FactionDoctorLink? Better(FactionDoctorLink? near, FactionDoctorLink? far, RadioRulesDef rules)
+    {
+        if (near == null || far == null) return near ?? far;
+        bool nearAlly = StandingOf(near.Faction) == FactionStanding.Ally, farAlly = StandingOf(far.Faction) == FactionStanding.Ally;
+        if (nearAlly != farAlly) return nearAlly ? near : far;
+        return near.MarginDb >= rules.cleanDb || near.MarginDb >= far.MarginDb ? near : far;
     }
 
     /// <summary>The searches round antennas others are on (Radio 0.138.0, HP1), kept a rare tick; the key's last part says which are free.</summary>
@@ -350,6 +373,7 @@ public static class FactionDoctors
         RadioRulesDef rules = RadioRulesDef.Current;
         AskFor ask = Talks(faction) ? AskFor.Talk : AskFor.Parley;
         FactionDoctorLink? found = SearchVoice(map, map.Tile, free, rules, faction, ask);
+        if (!Enough(found, faction, rules)) found = Better(found, SatelliteReach.Best((map, which), () => free, faction, ask, other => Asks(other, faction, ask)), rules);
         if (found == null && by == ReachBy.MorseThenDigital) found = SearchMorse(free, rules, faction, ask);
         if (found == null && by != ReachBy.Voice && ask == AskFor.Talk) found = SearchDigital(free, rules, faction);
         around.Set(key, found);
@@ -391,13 +415,7 @@ public static class FactionDoctors
     private static FactionDoctorLink? SearchVoice(object origin, PlanetTile tile, IReadOnlyList<RelayNode> ends, RadioRulesDef rules, Faction? only, AskFor ask)
     {
         FactionDoctorLink? near = Search(origin, tile, ends, rules, only, ask);
-        bool nearAlly = near != null && StandingOf(near.Faction) == FactionStanding.Ally;
-        if (near != null && (nearAlly || only != null) && near.MarginDb >= rules.cleanDb) return near;
-        FactionDoctorLink? far = HfReach.Best(ends, rules, faction => Asks(faction, only, ask));
-        if (near == null || far == null) return near ?? far;
-        bool farAlly = StandingOf(far.Faction) == FactionStanding.Ally;
-        if (nearAlly != farAlly) return nearAlly ? near : far;
-        return near.MarginDb >= rules.cleanDb || near.MarginDb >= far.MarginDb ? near : far;
+        return Enough(near, only, rules) ? near : Better(near, HfReach.Best(ends, rules, faction => Asks(faction, only, ask)), rules);
     }
 
     /// <summary>

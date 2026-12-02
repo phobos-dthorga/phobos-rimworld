@@ -1,6 +1,6 @@
 # Every radio counts: vehicles, aircraft and satellites (3 Dec 2026)
 
-**Status (3 Dec 2026):** RV1 (every radio on the road, Radio Framework 0.138.1), RV2 (aircraft in flight, 0.139.0) and RV3 (aircraft by satellite, 0.139.0) are built; RV4 to RV6 are designed, for 0.139.0. Nothing is tested in game.
+**Status (3 Dec 2026):** RV1 (every radio on the road, Radio Framework 0.138.1), RV2 (aircraft in flight, 0.139.0), RV3 (aircraft by satellite, 0.139.0) and RV4 (far towns by satellite, 0.139.0) are built; RV5 and RV6 are designed, for 0.139.0. Nothing is tested in game.
 
 The owner, 2 Dec 2026, with two pictures (a satellite, and an A-10 in flight, neither with anything to do by radio): **"When it comes to
 satellites, certain vehicles, aircraft, etc. it looks as if all the radio features we have so carefully designed are not enabled for them?
@@ -36,6 +36,7 @@ first, and one link budget decides every contact.
 | A flight's radio was only its HF set's one line | The A-10, Harrier, Frogfoot, Cherokee and Mongoose carry no HF set, so nothing at all |
 | `FactionDoctors.Search` drops towns beyond 100 tiles | A satellite over both ends was never asked about a far town |
 | The geostationary transponder works 70 cm UHF alone | It shares no band with an aircraft's aviation radio |
+| A relay takes two channels a call, and the FM satellite was given one (found while building RV4) | The first kind of satellite carried no call at all from Radio 0.106.0 to 0.138.1 |
 
 ## The parts
 
@@ -82,6 +83,14 @@ first, and one link budget decides every contact.
   satellite, the town of that faction nearest beneath it. The better of it and HF carries the call, an ally before any other.
 - **The menu names the satellite.** The call takes one of its channels while it lasts; a full satellite is passed over.
 - **Answers are kept a tenth of a game hour**, not an hour, since a satellite moves on.
+
+**As built (RV4):**
+
+- **A town points a small beam at the satellite** (12 dBi, authored), as amateur operators do by hand. Without it an industrial town, with its
+  3 dBi mast antenna, would hear the geostationary satellite too faintly to talk.
+- **Any call with a far town books the channel** (a faction call, advice, a radio friend), once it is made, for the relays' game hour.
+- **A satellite's number of conversations is now a channel in and a channel out each**: 1, 8 and 4 of them for the three kinds. Calls by voice take
+  turns, five to a conversation, as at any relay.
 
 ### RV5. The satellite's panel
 

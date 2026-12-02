@@ -14,7 +14,9 @@ public static class FactionCallText
     /// <summary>"Call Ryūmon at Kita (477 km) on HF (20 m) by the Yagi beam: a clean line".</summary>
     public static string Call(FactionDoctorLink link, RimWorld.Planet.PlanetTile from)
     {
-        string how = link.Band == null ? "" : link.Relays > 0
+        string how = link.Band == null ? ""
+            : link.Way is { } way ? "PhobosRadioCall_HowSatellite".Translate(link.Band.label.Named("BAND"), way.Names.Named("SATELLITES")).Resolve()
+            : link.Relays > 0
             ? "PhobosRadioCall_HowRelayed".Translate(link.Band.label.Named("BAND"), link.Relays.Named("RELAYS")).Resolve()
             : "PhobosRadioCall_How".Translate(link.Band.label.Named("BAND"), (link.Our?.AntennaLabel ?? "?").Named("ANTENNA")).Resolve();
         if (RadioMorse.IsMorse(link.Mode) || RadioDigital.IsDigital(link.Mode))

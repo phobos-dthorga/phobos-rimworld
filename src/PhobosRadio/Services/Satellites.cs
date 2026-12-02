@@ -23,7 +23,8 @@ public interface ISpaceNode
 
 /// <summary>
 /// What a satellite item carries into orbit (Radio 0.106.0; docs/development/radio-orbit-and-satellites.md, slice 4): its repeater, its
-/// height (0 for the rules' low orbit), whether it is geostationary (fixed over the equator), and how many calls it carries at once.
+/// height (0 for the rules' low orbit), whether it is geostationary (fixed over the equator), and how many conversations it carries at once, each
+/// a channel in and a channel out (Radio 0.139.0: the number was taken as single channels before, so the first satellite, with one, carried nothing).
 /// </summary>
 public class PhobosSatellitePayload : DefModExtension
 {
@@ -152,10 +153,13 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
             Seen.Note("radio.satellite-age", null, Label + ", battery " + battery.ToStringPercent(), "worn");
     }
 
+    /// <summary>The channels its conversations take, in and out.</summary>
+    public int RelayChannels => Payload.channels * RelayLedger.PerUse;
+
     /// <summary>Its relay node: a repeater at its exact place, its transponder the hop's far end; none while it is silent.</summary>
     public RelayNode? Node() => Silent ? null :
         SettlementRadios.EndFor(Payload.transponder ?? RadioSatelliteDefOf.PhobosRadio_SatelliteTransponder) is { } end
-            ? new RelayNode(end, Tile, Label, this, Repeater: true, Channels: Payload.channels, Airborne: true, Moving: Moves)
+            ? new RelayNode(end, Tile, Label, this, Repeater: true, Channels: RelayChannels, Airborne: true, Moving: Moves)
             : null;
 
     public override IEnumerable<Gizmo> GetGizmos()

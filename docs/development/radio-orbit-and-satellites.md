@@ -94,7 +94,7 @@ All from [OrbitRule](../../src/PhobosRadio/Physics/OrbitRule.cs): the planet is 
   20 log10(1 + shift / half the channel), capped at 10 dB [authored]) on ground-to-satellite hops whose ground station lacks the
   tracking upgrade. Orbital homes stay put; crosslinks leave the shift out [simplification].
 - **Slice 4, more kinds** (Radio 0.106.0): `PhobosSatellitePayload` on each satellite item (repeater, height, geostationary,
-  channels). FM 1 channel (as real FM birds); linear 8 [authored; every mode relayed, a simplification]; geostationary at
+  channels). FM 1 conversation (as real FM birds; given one channel, which carried nothing, until Radio 0.139.0 made each a channel in and one out); linear 8 [authored; every mode relayed, a simplification]; geostationary at
   35,786 km over the equator at the silo's longitude, UHF, 50 W, 13 dBi [authored], 4 channels, no Doppler. The silo learns the
   kind loaded through a prefix on `CompRefuelable.Refuel(List<Thing>)` (nobody else patches it).
 - **Slice 5, satellites age** (Radio 0.107.0; the setting **Satellites age**, on by default, as the owner's "real consequences"

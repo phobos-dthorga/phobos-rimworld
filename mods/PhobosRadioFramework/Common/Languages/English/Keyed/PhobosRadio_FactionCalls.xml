@@ -6,6 +6,7 @@
   <!-- How the call goes: by {BAND} "HF (20 m)" and {ANTENNA} "Yagi beam". -->
   <PhobosRadioCall_How>on {BAND} with the {ANTENNA}</PhobosRadioCall_How>
   <PhobosRadioCall_HowRelayed>on {BAND} through relays ({RELAYS})</PhobosRadioCall_HowRelayed>
+  <PhobosRadioCall_HowSatellite>on {BAND} through {SATELLITES}</PhobosRadioCall_HowSatellite>
   <PhobosRadioCall_HowMode>by {MODE}</PhobosRadioCall_HowMode>
   <PhobosRadioCall_MenuNone>No faction in radio reach to call</PhobosRadioCall_MenuNone>
   <!-- A faction that cannot be called now, and why. -->

@@ -46,6 +46,36 @@ public static class SettlementRadios
         return new RelayNode(end, settlement.Tile, settlement.LabelCap, settlement, SiteMetres: RelayNode.SiteOf(settlement.Tile));
     }
 
+    static readonly Dictionary<ThingDef, RadioEndpoint?> skyEnds = new();
+    static readonly List<FeedSegment> NoFeedline = new();
+
+    /// <summary>
+    /// A settlement's radio for a call through a satellite (Radio 0.139.0; docs/development/radio-everywhere.md, RV4): the same set through the small
+    /// beam its operator points at the sky (the rules' <see cref="RadioRulesDef.townSatelliteGainDbi"/>), since the mast's antenna looks along the
+    /// ground. Null when it keeps no radio. One end a kind of set, made once.
+    /// </summary>
+    public static RelayNode? EndTowardSky(Settlement settlement)
+    {
+        if (EndOf(settlement) is not { } ground) return null;
+        ThingDef set = ground.End.Thing.def;
+        if (!skyEnds.TryGetValue(set, out RadioEndpoint? sky))
+        {
+            if (ground.End.Thing.TryGetComp<CompRadio>() is { } radio)
+            {
+                float beam = RadioRulesDef.Current.townSatelliteGainDbi;
+                var gains = new Dictionary<BandDef, float>();
+                foreach (BandDef band in ground.End.Bands)
+                    if (band.path != BandPath.Hf) gains[band] = System.Math.Max(beam, ground.End.GainOn(band));
+                sky = new RadioEndpoint(ground.End.Thing, IntVec3.Zero, radio, gains.Keys.ToList(), ground.End.AntennaHeightMetres, beam, NoFeedline, ground.End.AntennaLabel)
+                {
+                    GainByBand = gains,
+                };
+            }
+            skyEnds[set] = sky;
+        }
+        return sky == null ? null : ground with { End = sky };
+    }
+
     static readonly Phobos.Framework.Persistence.TickCache<string, Dictionary<Faction, int>> mains = new(GenDate.TicksPerHour, 1);
 
     /// <summary>The ID of a faction's main station (Radio 0.137.0): its oldest town still standing, the lowest ID (an agent's rule: the founding

@@ -135,6 +135,9 @@
          each faction the nearest few. Authored [A]. -->
     <factionSearchAirTiles>400</factionSearchAirTiles>
     <factionSearchAirTowns>3</factionSearchAirTowns>
+    <!-- Far towns by satellite (Radio 0.139.0; docs/development/radio-everywhere.md, RV4): a town's operator points a small beam at the satellite, as
+         amateur operators do by hand. Authored [A]: with it an industrial town hears the geostationary satellite, with about 10 dB to spare. -->
+    <townSatelliteGainDbi>12</townSatelliteGainDbi>
     <!-- HF across the planet (Radio 0.137.0; docs/development/radio-hf-planet.md, the owner's cards of 2 Dec 2026). The reach is the owner's
          (0: the whole planet); the pace, the beam's while and the Morse call's length are agent defaults, authored. -->
     <hfSearchTiles>0</hfSearchTiles>

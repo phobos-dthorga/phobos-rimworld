@@ -18,8 +18,11 @@ public sealed class RelayLedger
 
     readonly Dictionary<object, List<Lease>> byNode = new();
 
+    /// <summary>The channels one use of a channel takes at a relay: one in and one out. A relay with fewer passes on nothing.</summary>
+    public const int PerUse = 2;
+
     /// <summary>A kind's shape at a relay: twice the channels of one use, one in and one out; the same turns.</summary>
-    public static KindShape AtRelay(KindShape shape) => shape with { ChannelsPerUse = Math.Max(1, shape.ChannelsPerUse) * 2 };
+    public static KindShape AtRelay(KindShape shape) => shape with { ChannelsPerUse = Math.Max(1, shape.ChannelsPerUse) * PerUse };
 
     List<Lease> Live(object node, int now)
     {

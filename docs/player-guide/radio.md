@@ -858,9 +858,13 @@ beneath it; further out it is too low in the sky.
   (on the silo or any satellite) lists them all in one window.
 - **While a satellite is over two stations, they talk through it**, however far apart on the ground. A convoy beyond every horizon
   reaches home during a pass.
+- **Call far towns through it** (from 0.139.0): any call to another faction, from a station, a convoy or an aircraft, may go through a
+  satellite overhead to a town beneath it, **on any side of the planet**, or through a second satellite in sight of the first. The menu
+  names the satellite. It is used where no nearer way gives a clean line. **A satellite over both you and the town is needed at that
+  moment**: look again after the next pass.
 - **Satellites in sight of each other pass calls on**, so several on different headings can carry a call round the world.
-- **Three kinds of satellite**: the first (an FM repeater: **one call at a time**), the **linear-transponder** satellite (**8 calls
-  at once**), and, after its own research, the **geostationary** satellite: it hangs still over the equator and is **always up** for
+- **Three kinds of satellite**: the first (an FM repeater: **one conversation at a time**, shared by up to five calls), the **linear-transponder** satellite (**8
+  conversations at once**), and, after its own research, the **geostationary** satellite: it hangs still over the equator and is **always up** for
   about a third of the world, but it is so far away that a **hand-held cannot reach it**; use a station with a good aerial. **An
   aircraft in flight reaches it with its own radio** (from 0.139.0), and so home from far beyond its own reach, as long as a UHF
   station at home reaches the satellite. The silo launches whichever kind it was loaded with (its inspect text says which).

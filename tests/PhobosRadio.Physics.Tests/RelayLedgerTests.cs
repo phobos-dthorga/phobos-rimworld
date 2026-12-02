@@ -20,6 +20,15 @@ public class RelayLedgerTests
     static void Hold(RelayLedger ledger, string caller, int kind, string relay, int now = 0, int until = 100) =>
         ledger.Hold(caller, kind, new object[] { relay }, Kinds, _ => TwoChannels, now, until);
 
+    /// <summary>The first satellite's fault (Radio 0.106.0 to 0.138.1): its one conversation was given one channel.</summary>
+    [Fact]
+    public void OneChannelCarriesNothingAndOneConversationsPairDoes()
+    {
+        var ledger = new RelayLedger();
+        Assert.False(ledger.HasRoom("satellite", "convoy", Voice, Kinds, 1, now: 0));
+        Assert.True(ledger.HasRoom("satellite", "convoy", Voice, Kinds, 1 * RelayLedger.PerUse, now: 0));
+    }
+
     [Fact]
     public void ARelayUseTakesTwiceTheChannelsOneInOneOut()
     {

@@ -34,6 +34,11 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 Every radio counts: aircraft, satellites and parked vehicles (the owner's cards of 2 Dec 2026). Not yet tested in game.
 
+### Fixed
+
+- **The first kind of satellite carries calls.** Since 0.106.0 the FM repeater satellite passed on none at all: a call takes two channels
+  at a relay, one in and one out, and it was given one. The linear and geostationary kinds carried half what they should.
+
 ### Added
 
 - **Aircraft in flight use every radio aboard** (the owner's card, "Everything a convoy can"). An aircraft's aviation and dual-band radios
@@ -45,6 +50,9 @@ Every radio counts: aircraft, satellites and parked vehicles (the owner's cards 
 - **Aircraft call through the geostationary satellite** (the owner's card). It works military UHF as well now, so an aircraft's own radio
   reaches home through it from a third of the planet. Home needs only a UHF station that reaches the satellite. Satellites already in
   orbit have it too.
+- **Far towns by satellite** (the owner's card). A station, convoy or aircraft calls a town anywhere on the planet through a satellite
+  overhead, or through a second one in sight of it. It is used where the ground has no clean line, and the menu names the satellite.
+  The call takes one of its channels for a game hour.
 
 ## [0.138.1] - 2026-12-03 - Draft
 

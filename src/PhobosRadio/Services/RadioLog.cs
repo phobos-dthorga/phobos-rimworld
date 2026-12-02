@@ -493,6 +493,11 @@ public static class RadioQsl
         Settlement settlement = link.Settlement;
         // Radio 0.109.0 (slice F): every call with a settlement turns the colony's beams toward it, card or no card.
         RadioBeams.Heard(from, settlement.Tile, link.MarginDb);
+        // Radio 0.139.0: and one through satellites takes its channels there.
+        RelayNodes.Book(link.Way);
+        if (link.Way is { } way && Seen.Wants("radio.satellite-call", colonist, way.Satellites.Count == 1 ? "one" : "two"))
+            Seen.Note("radio.satellite-call", colonist, settlement.LabelCap + " through " + way.Names + ", " + link.MarginDb.ToString("0") + " dB",
+                way.Satellites.Count == 1 ? "one" : "two");
         // Radio 0.70.0: a listener's card for a settlement does not stop it earning its worked card.
         // Radio 0.132.0: a bounce earns its own card once a settlement, beside any other.
         if (settlement.Faction is not { } faction

@@ -530,6 +530,8 @@ public class RadioRulesDef : Def
     public int factionSearchAirTiles = 400;
     /// <summary>And of each faction only this many of the nearest settlements, from the air (Radio 0.139.0).</summary>
     public int factionSearchAirTowns = 3;
+    /// <summary>A town's antenna for a call through a satellite, in dBi (Radio 0.139.0): a small beam its operator points by hand [authored].</summary>
+    public float townSatelliteGainDbi = 12f;
     /// <summary>How far HF looks for a settlement, in tiles, straight and through no relay (Radio 0.137.0; the owner's card of 2 Dec 2026,
     /// "Everything planet-wide"): 0 for the whole planet.</summary>
     public int hfSearchTiles = 0;

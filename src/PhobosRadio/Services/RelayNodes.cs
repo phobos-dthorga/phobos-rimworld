@@ -119,10 +119,20 @@ public static class RelayNodes
 
     /// <summary>
     /// Whether a new call of this channel kind would find room at this relay now (Radio 0.48.0, for the world map's pictures): the
-    /// ledger's own answer for a caller that holds no place there. It only looks: nothing is booked.
+    /// ledger's own answer for a caller that holds no place there, or for <paramref name="holder"/>. It only looks: nothing is booked.
     /// </summary>
-    public static bool HasRoomFor(RelayNode relay, ChannelKindDef kind) =>
-        Ledger.HasRoom(relay.Owner, NewCaller, kind.LedgerIndex, Shapes, relay.ChannelsOrRules, Find.TickManager.TicksGame);
+    public static bool HasRoomFor(RelayNode relay, ChannelKindDef kind, object? holder = null) =>
+        Ledger.HasRoom(relay.Owner, holder ?? NewCaller, kind.LedgerIndex, Shapes, relay.ChannelsOrRules, Find.TickManager.TicksGame);
+
+    /// <summary>A call to a far town through satellites is made (Radio 0.139.0): it takes a channel at each for the rules' lease, as a chain found by
+    /// <see cref="BestChain(IReadOnlyList{RelayNode}, IReadOnlyList{RelayNode}, IEnumerable{RelayNode}, object)"/> does. Nothing for any other call.</summary>
+    public static void Book(SatelliteWay? way)
+    {
+        if (way == null) return;
+        int now = Find.TickManager.TicksGame;
+        Ledger.Hold(way.Holder, way.Kind.LedgerIndex, way.Satellites.Select(satellite => satellite.Owner), Shapes,
+            owner => way.Satellites.First(satellite => satellite.Owner == owner).ChannelsOrRules, now, now + RadioRulesDef.Current.relayLeaseTicks);
+    }
 
     /// <summary>
     /// What one hop between two nodes has to spare, or null when they are not in touch (Radio 0.41.0: through the tiles' own link budget,
