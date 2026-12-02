@@ -79,6 +79,8 @@
     <skedGoodwill>2</skedGoodwill>
     <skedTryHours>3</skedTryHours>
     <skedMissesToEnd>3</skedMissesToEnd>
+    <!-- A far faction's call with news (Radio 0.138.0, HP3; an agent default): goodwill for the chat, up to the check-in's cap. -->
+    <farNewsGoodwill>1</farNewsGoodwill>
     <radioListenerAmbushChance>0.25</radioListenerAmbushChance>
     <radioAmbushLostShare>0.5</radioAmbushLostShare>
     <radioRaidWarningHours>3</radioRaidWarningHours>

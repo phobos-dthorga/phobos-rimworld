@@ -1,6 +1,6 @@
 # HF across the planet, on the best antenna (2 Dec 2026)
 
-**Status (2 Dec 2026):** the main plan is built in Radio Framework 0.136.3 and 0.137.0; of the four extras, HP1 and HP2 are built in 0.138.0. Nothing is tested in game.
+**Status (2 Dec 2026):** the main plan is built in Radio Framework 0.136.3 and 0.137.0; of the four extras, HP1 to HP3 are built in 0.138.0. Nothing is tested in game.
 
 The owner, 2 Dec 2026: **"It looks as if HF is rarely used right now in the game? I want other factions to be contactable via HF and the
 like ^ ^ Also, it appears right now that the closest antenna to the base station is only taken into account? We need to change that while
@@ -182,6 +182,10 @@ Each is designed here as far as its first slice. Figures are the agent's, to set
 - **Lets**: someone on radio watch matter on HF as they do on VHF. **Stops**: nothing. **Changes**: more events by radio, never more than
   one a day. **Outside**: the calling faction. **Risk: low.** A setting for how often, with off among its values.
 - **Cost**: one roll an hour; a search only when it succeeds, from kept answers.
+- **As built (0.138.0)**: a town past 100 tiles whose HF line is open now. News (four in ten) is the hour, season and temperature there and
+  1 goodwill. A trader (three in ten) costs nothing and may be ambushed as any asked for by radio. Help (three in ten) is the neighbours'
+  hour on the radio, under their own setting. The setting is **Far factions call you**: never, or about every 5, 10 or 20 days; 10 to begin
+  with. **Risk: low.**
 
 ### HP4. Call hostile factions
 
@@ -197,4 +201,4 @@ Each is designed here as far as its first slice. Figures are the agent's, to set
 
 - **Outside the game**: `HfSearchRuleTests` (the bound holds, the search misses nothing), `test_ticking_comps_tick.py` (nothing of ours
   waits for a tick it never gets; it also found the shower trailer's water heater, D'thorga Framework 0.402.1).
-- **In the game**: rows 990 to 997 and, now that the beam turns, 893 of the [in-game list](in-game-test-pass.md).
+- **In the game**: rows 990 to 998 and, now that the beam turns, 893 of the [in-game list](in-game-test-pass.md).

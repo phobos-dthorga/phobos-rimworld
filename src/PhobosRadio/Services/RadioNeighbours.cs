@@ -84,47 +84,53 @@ public static class RadioNeighbours
     /// </summary>
     public static bool TryAsk(bool forced)
     {
-        var rules = RadioRulesDef.Current;
         foreach (Map map in Find.Maps.Where(m => m.IsPlayerHome && RadioNet.For(m).Stations.Count > 0).InRandomOrder())
-        {
-            if (FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map)) is not { } link) continue;
-            Pawn? best = null;
-            SkillDef? bestSkill = null;
-            int bestLevel = rules.neighbourMinSkill - 1;
-            foreach (Pawn colonist in map.mapPawns.FreeColonistsSpawned)
-            {
-                if (!Free(colonist)) continue;
-                foreach (SkillDef skill in new[] { SkillDefOf.Medicine, SkillDefOf.Construction })
-                {
-                    if (colonist.skills?.GetSkill(skill) is not { TotallyDisabled: false } record || record.Level <= bestLevel) continue;
-                    best = colonist;
-                    bestSkill = skill;
-                    bestLevel = record.Level;
-                }
-            }
-            if (best == null || bestSkill == null) continue;
-            // Radio 0.73.0 (RN4, RN4b): the call is heard only if someone listens; one nobody hears is missed, and tried once more later.
-            if (RadioWatch.Hear(map, link.Faction.Name, "PhobosRadioWatch_WhatNeighbour".Translate().Resolve(), "neighbour") is not { } listener)
-            {
-                if (!retrying) retryAt = Find.TickManager.TicksGame + UnityEngine.Mathf.RoundToInt(RadioRulesDef.Current.watchRetryHours * GenDate.TicksPerHour);
-                if (forced) Messages.Message("PhobosRadioWatch_NobodyHeard".Translate(link.Faction.Name.Named("CALLER")).Resolve(), MessageTypeDefOf.RejectInput,
-                    historical: false);
-                return false;
-            }
-            // Radio 0.73.0 (RN5): the standing order to answer neighbours sends the colonist at once, as the letter's yes would.
-            if (RadioStandingOrders.AnswersNeighbours(map) && Free(best) && FactionDoctors.Talks(link.Faction))
-            {
-                Accept(link.Faction, link.Settlement, best, bestSkill);
-                if (CallOf(best) != null) RadioStandingOrders.AnsweredNeighbour(listener, best, link.Faction);
-                return true;
-            }
-            var letter = (ChoiceLetter_PhobosNeighbourCall)LetterMaker.MakeLetter(RadioNeighbourDefOf.PhobosRadio_NeighbourCall);
-            letter.Set(link.Faction, link.Settlement, best, bestSkill, Find.TickManager.TicksGame + rules.neighbourExpiryTicks);
-            Find.LetterStack.ReceiveLetter(letter);
-            return true;
-        }
+            if (FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map)) is { } link && Ask(map, link, forced) is { } heard) return heard;
         if (forced) Messages.Message("PhobosRadioNeighbour_NoneToAsk".Translate().Resolve(), MessageTypeDefOf.RejectInput, historical: false);
         return false;
+    }
+
+    /// <summary>
+    /// This faction asks over this line (Radio 0.138.0: a far one too, <see cref="RadioFarCalls"/>): null with no colonist here good enough, free and
+    /// able, false when nobody heard the call, true when it was asked or answered by order.
+    /// </summary>
+    public static bool? Ask(Map map, FactionDoctorLink link, bool forced)
+    {
+        var rules = RadioRulesDef.Current;
+        Pawn? best = null;
+        SkillDef? bestSkill = null;
+        int bestLevel = rules.neighbourMinSkill - 1;
+        foreach (Pawn colonist in map.mapPawns.FreeColonistsSpawned)
+        {
+            if (!Free(colonist)) continue;
+            foreach (SkillDef skill in new[] { SkillDefOf.Medicine, SkillDefOf.Construction })
+            {
+                if (colonist.skills?.GetSkill(skill) is not { TotallyDisabled: false } record || record.Level <= bestLevel) continue;
+                best = colonist;
+                bestSkill = skill;
+                bestLevel = record.Level;
+            }
+        }
+        if (best == null || bestSkill == null) return null;
+        // Radio 0.73.0 (RN4, RN4b): the call is heard only if someone listens; one nobody hears is missed, and tried once more later.
+        if (RadioWatch.Hear(map, link.Faction.Name, "PhobosRadioWatch_WhatNeighbour".Translate().Resolve(), "neighbour") is not { } listener)
+        {
+            if (!retrying) retryAt = Find.TickManager.TicksGame + UnityEngine.Mathf.RoundToInt(RadioRulesDef.Current.watchRetryHours * GenDate.TicksPerHour);
+            if (forced) Messages.Message("PhobosRadioWatch_NobodyHeard".Translate(link.Faction.Name.Named("CALLER")).Resolve(), MessageTypeDefOf.RejectInput,
+                historical: false);
+            return false;
+        }
+        // Radio 0.73.0 (RN5): the standing order to answer neighbours sends the colonist at once, as the letter's yes would.
+        if (RadioStandingOrders.AnswersNeighbours(map) && Free(best) && FactionDoctors.Talks(link.Faction))
+        {
+            Accept(link.Faction, link.Settlement, best, bestSkill);
+            if (CallOf(best) != null) RadioStandingOrders.AnsweredNeighbour(listener, best, link.Faction);
+            return true;
+        }
+        var letter = (ChoiceLetter_PhobosNeighbourCall)LetterMaker.MakeLetter(RadioNeighbourDefOf.PhobosRadio_NeighbourCall);
+        letter.Set(link.Faction, link.Settlement, best, bestSkill, Find.TickManager.TicksGame + rules.neighbourExpiryTicks);
+        Find.LetterStack.ReceiveLetter(letter);
+        return true;
     }
 
     /// <summary>Whether this colonist is on a neighbour's call now.</summary>

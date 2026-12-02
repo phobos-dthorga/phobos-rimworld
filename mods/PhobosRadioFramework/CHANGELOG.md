@@ -38,6 +38,9 @@ The extras the owner chose with HF across the planet (2 Dec 2026). Not yet teste
 
 - **Regular calls with other factions** (the owner's card, "Scheduled calls"): on a call, agree to talk every 3 days at that hour. Whoever
   is listening takes it by themselves while a band is open, for a little goodwill. Three in a row with nobody listening end it.
+- **Far factions call you** (the owner's card): while a band is open, a faction from beyond the neighbours calls with news, a trader for
+  nothing, or a request for your best doctor or mechanic. Somebody must be listening. A new setting, **Far factions call you**, says how
+  often: about every 10 days to begin with, or never.
 
 ### Changed
 

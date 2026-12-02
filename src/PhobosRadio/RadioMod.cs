@@ -46,6 +46,8 @@ public class RadioSettings : ModSettings
     public bool factionAdvice = true;
     /// <summary>Whether neighbours ask for a colonist on the radio now and then (Radio 0.36.0; on by default, an agent default).</summary>
     public bool neighbourCalls = true;
+    /// <summary>The days between calls from far factions, on average; 0 for none (Radio 0.138.0, HP3; an agent default).</summary>
+    public int farCallDays = 10;
 
     /// <summary>
     /// Whether relay masts left on the world map wear out and can be knocked down by raiders (Radio 0.37.0; the owner's cards of 27 Nov 2026:
@@ -254,6 +256,7 @@ public class RadioSettings : ModSettings
         adviceOff ??= new List<string>();
         Scribe_Values.Look(ref factionAdvice, "factionAdvice", true);
         Scribe_Values.Look(ref neighbourCalls, "neighbourCalls", true);
+        Scribe_Values.Look(ref farCallDays, "farCallDays", 10);
         Scribe_Values.Look(ref relayMastLosses, "relayMastLosses", false);
         Scribe_Values.Look(ref alliesWarnOfRaids, "alliesWarnOfRaids", true);
         Scribe_Values.Look(ref wordOfMouthRaidWarnings, "wordOfMouthRaidWarnings", true);
@@ -525,6 +528,9 @@ public class RadioMod : SettingsBookMod
         // Radio 0.36.0: neighbours asking for help by radio, on until turned off.
         list.Check("PhobosRadio_SettingNeighbourCalls".Translate(), ref s.neighbourCalls, Defaults.neighbourCalls,
             "PhobosRadio_SettingNeighbourCallsDesc".Translate());
+        // Radio 0.138.0 (HP3): far factions calling by HF, by preset.
+        list.Radio("PhobosRadio_SettingFarCalls".Translate(), ref s.farCallDays, Defaults.farCallDays,
+            Services.RadioFarCalls.DaysPresets, days => ("PhobosRadio_SettingFarCalls" + days).Translate(), tip: "PhobosRadio_SettingFarCallsDesc".Translate());
         // Radio 0.53.0: calling other factions by radio.
         list.Check("PhobosRadio_SettingAlliesWarnOfRaids".Translate(), ref s.alliesWarnOfRaids, Defaults.alliesWarnOfRaids,
             "PhobosRadio_SettingAlliesWarnOfRaidsDesc".Translate());

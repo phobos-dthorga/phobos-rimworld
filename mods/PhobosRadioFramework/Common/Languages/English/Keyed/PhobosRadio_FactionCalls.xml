@@ -66,4 +66,18 @@
   <PhobosRadioSked_Kept>{LISTENER} took the regular call from {FACTION} (goodwill +{GOODWILL}).</PhobosRadioSked_Kept>
   <PhobosRadioSked_Shut>No band was open for the regular call with {FACTION}. They will try again next time.</PhobosRadioSked_Shut>
   <PhobosRadioSked_Ended>{FACTION} has stopped its regular calls: nobody was listening {COUNT} times in a row.</PhobosRadioSked_Ended>
+
+  <!-- Far factions calling us. -->
+  <PhobosRadioFar_None>No faction beyond the neighbours is in radio reach now.</PhobosRadioFar_None>
+  <PhobosRadioFar_WhatNews>some news</PhobosRadioFar_WhatNews>
+  <PhobosRadioFar_WhatTrader>an offer</PhobosRadioFar_WhatTrader>
+  <PhobosRadioFar_News>{SETTLEMENT} of {FACTION} called from {KM} km away and talked with {LISTENER}: it is {HOUR}:00 there, {SEASON}, and {TEMPERATURE}.</PhobosRadioFar_News>
+  <PhobosRadioFar_TraderLabel>{FACTION} calling with an offer</PhobosRadioFar_TraderLabel>
+  <PhobosRadioFar_TraderText>{SETTLEMENT} of {FACTION}, {KM} km away, called and talked with {LISTENER}. They would like to trade with us, and can send a {KIND}.\n\nIt costs us nothing, and they would be here in about {TIME}.</PhobosRadioFar_TraderText>
+  <PhobosRadio_SettingFarCalls>Far factions call you</PhobosRadio_SettingFarCalls>
+  <PhobosRadio_SettingFarCallsDesc>How often a faction far across the planet calls your HF station while a band is open: with news, with a trader for nothing, or asking for your best doctor or mechanic for an hour. Somebody must be listening. Never more than one a day.</PhobosRadio_SettingFarCallsDesc>
+  <PhobosRadio_SettingFarCalls0>Never</PhobosRadio_SettingFarCalls0>
+  <PhobosRadio_SettingFarCalls5>About every 5 days</PhobosRadio_SettingFarCalls5>
+  <PhobosRadio_SettingFarCalls10>About every 10 days</PhobosRadio_SettingFarCalls10>
+  <PhobosRadio_SettingFarCalls20>About every 20 days</PhobosRadio_SettingFarCalls20>
 </LanguageData>

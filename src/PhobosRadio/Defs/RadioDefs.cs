@@ -335,6 +335,8 @@ public class RadioRulesDef : Def
     public int skedGoodwill = 2;
     public int skedTryHours = 3;
     public int skedMissesToEnd = 3;
+    /// <summary>The goodwill a far faction's news earns, for the chat, up to the check-in's cap (Radio 0.138.0, HP3; an agent default).</summary>
+    public int farNewsGoodwill = 1;
     /// <summary>The chance each hostile listener ambushes a trader caravan asked for by radio, and the share of ambushes it is lost in.</summary>
     public float radioListenerAmbushChance = 0.25f;
     public float radioAmbushLostShare = 0.5f;
