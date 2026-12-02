@@ -4,7 +4,8 @@
 and MN2, MN6, MN7 and MN8 in Radio Framework 0.115.0 (the four layers in the game, merged sources, the inspect line and the setting,
 [as built](#mn2-mn6-mn7-and-mn8-as-built-radio-01150)), and MN4 and MN5 in 0.117.0 (the blanker cuts clicks alone, noise by band, world
 links hear the colony, [as built](#mn4-and-mn5-as-built-radio-01170)); not yet tested in game (rows 902 and 911). MN3 and MN9 to MN12
-are not built. The owner asked for this record the same day, and answered its
+are not built. **The levels were checked against real limits on 3 Dec 2026 and are too loud**
+([the check](#the-levels-against-real-limits-checked-3-dec-2026)); nothing is changed yet. The owner asked for this record the same day, and answered its
 seven choices the same day ([the owner's choices](#the-owners-choices)).
 
 **The owner's idea**, 30 Nov 2026: "In order to handle as many things as possible within a player's game that could be sources of
@@ -296,6 +297,94 @@ What was built, and what differs [A]:
 - **Seen in play**: `radio.colony-noise-world` (HF and VHF) and the blanker's `radio.noise-blanker` (rows 911 and 852).
 - **Cost** [A, not yet measured]: on a map link, two sums at the reference rather than two before, the same; on a world link, one sum
   per end standing on a map, where none ran before (world links are worked out about once a second).
+
+## The levels against real limits (checked 3 Dec 2026)
+
+The owner, 3 Dec 2026: "colony noise is approx. -73 dBm, so VERY noisy! But in real life, a SDR and even a trained operator, would easily punch through that", and yes to checking
+our levels, figures first. **Nothing in the noise model was changed.** This is the starting point for the owner's own session on calibrating noise in a typical colony.
+
+**The answer: our machines are too loud, by about 10 to 30 dB for the loud ones.** Our steady-hash cap of -50 dBm at 1 m is about 27 dB over what a household appliance is allowed to
+give off, and the whole colony is about 40 dB noisier than a city.
+
+### How it was worked out
+
+The owner's autosave of that day, the machines' levels as `python scripts/machine-noise.py --json` gives them, and the merging and fading copied from the C# into a script [inferred: a
+copy, not the game itself]. Every machine counted as running at its full watts. 2,777 machines merge into 640 sources. The script and its data are in the ignored
+`.local/noise-check-2026-12-03/`.
+
+### Colony noise at the owner's antennas
+
+| Antenna | 2 m / 70 cm, dBm in 12.5 kHz | Loudest nearby |
+| --- | --- | --- |
+| Northern masts, (178, 149) and (182, 149) | -79 / -86 and -75 / -81 | Combat Extended's reinforced autodoors, -70 each at 1 m, though a door is mostly at rest; advanced toilets |
+| Western masts, (22, 178) and (22, 181) | -74 / -81 and -75 / -81 | Research reactor, nuclear bench, Rimatomics machining tables |
+| Southern mast, (46, 36) | -67 / -73 | Solar arrays, a naval turret |
+| Southern whip, (44, 69) | -63 / -70 | Spaceship solar hulls |
+
+This agrees with the owner's reading of about -73 dBm.
+
+### What real machines are allowed
+
+| Limit, United States [47 CFR 15.109](https://www.law.cornell.edu/cfr/text/47/15.109), **read** 3 Dec 2026 | 88 to 216 MHz | 216 to 960 MHz | As our unit at 2 m [inferred] |
+| --- | --- | --- | --- |
+| Home equipment (Class B), at 3 m | 150 microvolts a metre | 200 | about -77 dBm at 1 m |
+| Industrial equipment (Class A), at 10 m | 150 | 210 | about -67 dBm at 1 m |
+
+The last column is our own conversion: free space back to 1 m, a 0 dBi antenna, and the limit's 120 kHz scaled to our 12.5 kHz as plain noise. These are limits, so most real equipment is
+quieter, and badly made or faulty equipment is louder.
+
+Of the owner's machines, 416 are over the industrial limit, 996 over the home limit only, and 1,365 under both. The 1 kW generator's -60 dBm is about 17 dB over the home limit.
+
+### What a real city sounds like
+
+| Place | Noise over a receiver's own thermal floor |
+| --- | --- |
+| ITU-R P.372's city median at 146 MHz, by its formula | about 16.9 dB, so about **-116 dBm** in 12.5 kHz [inferred] |
+| Homes, measured at 112.5 MHz and 221.5 MHz | 17.8 dB and 8.9 dB |
+| Business district, measured at the same two | 28.1 dB and 15.5 dB |
+
+The measurements are Wepman and Sanders, [NTIA Technical Report TR-11-478](https://its.ntia.gov/publications/download/11-478.pdf) (July 2011), Tables 6 and 7, **read** 3 Dec 2026. At 401 MHz the
+noise was too close to their receiver's own to state.
+
+### What each change would do (2 m, dBm)
+
+| Change | Northern masts | Western masts | Southern mast | Southern whip |
+| --- | --- | --- | --- | --- |
+| As now | -79, -75 | -74, -75 | -67 | -63 |
+| Doors quiet at rest | -82, -80 | no change | no change | no change |
+| Nothing above the home limit | -82, -81 | -83, -83 | -78 | -73 |
+| Everything 20 dB quieter | -99, -95 | -94, -95 | -87 | -83 |
+| Home limit less 10 dB, and doors quiet at rest | -93, -95 | -93, -93 | -88 | -83 |
+
+**[A] The agent's lean is the last row**: every figure then has a source, and a colony is still far noisier than a city, as it packs thousands of machines into 250 m.
+
+### Faults found in the model
+
+1. **Machine noise skips the coax and the antenna's gain.** It is added at the receiver as it is, while the signal, and jamming, pass through both. So long coax is punished too hard on
+   receiving: where outside noise is what limits you, real coax weakens the signal and that noise alike.
+2. **A source stops counting at 24 cells at most**, so about 44% of the owner's map is perfectly quiet, and a step over the edge changes a lot.
+3. **Whistles fill the whole channel.** A real one sits on one frequency, and a software radio can tune beside it.
+4. **Doors and workbenches count at their draw** even when nothing is moving.
+5. **There is no noise-cancelling second antenna**, the usual real answer to one loud neighbour.
+
+### The coax grades the owner suggested
+
+The owner, 3 Dec 2026: "We might have to also introduce heavier, thicker, grades of coax too." Loss in dB for 100 m:
+
+| Cable | About 150 MHz | About 450 MHz |
+| --- | --- | --- |
+| Ours today | 8 | 13.9 |
+| RG-213 | 9.2 | 14.4 to 17 |
+| LMR-400 | 4.9 | 8.9 |
+| LMR-600 | 3.3 | 5.6 |
+| Half-inch hardline (LDF4-50A) | 2.7 | 4.9 |
+| Seven-eighths-inch hardline (LDF5-50A) | 1.5 | 2.7 |
+
+Sources: [Raveon's attenuation table](https://www.raveon.com/data_radio_info/table-coax-cable-attenuation-1036/), [SCC ARES/RACES](https://scc-ares-races.org/operations/equipment/antenna/cable) and
+[repeater-builder.com](https://repeater-builder.com/antenna/wa2ise-coaxial-cable.html), **read** 3 Dec 2026, rounded.
+
+**[A] Worth building for a distant antenna site, and little use at home**: the owner's runs are 3 to 25 cells, where a better cable saves 1 to 3 dB. At 100 m on 70 cm it saves about 11 dB.
+`FeedlineService` already adds loss up by each cable's own figure, so grades are mostly Defs and art, plus the pipe net's list of cables.
 
 ## Slices the agent proposes [A]
 
