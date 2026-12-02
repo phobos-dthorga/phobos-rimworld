@@ -25,6 +25,12 @@
   <PhobosTriage_SettingMessagesDesc>A message when the doctors queue an operation, and one when a condition needs an operation nobody here can do, saying what is missing.</PhobosTriage_SettingMessagesDesc>
   <PhobosTriage_SettingOrdering>Doctors take the worst case first</PhobosTriage_SettingOrdering>
   <PhobosTriage_SettingOrderingDesc>With several patients waiting for operations, a doctor goes to the one in the gravest danger rather than the nearest. Off, the game's own order: the nearest.</PhobosTriage_SettingOrderingDesc>
+  <PhobosTriage_SettingNearest>The nearest helper goes</PhobosTriage_SettingNearest>
+  <PhobosTriage_SettingNearestDesc>Someone far from a patient leaves the rescue or tending to a person clearly nearer who does the same work. If nobody nearer comes before long, anyone may go, and sooner for someone bleeding to death. Your own orders are never refused.</PhobosTriage_SettingNearestDesc>
+  <PhobosTriage_SettingNearestCells>Far means more than {CELLS} cells away</PhobosTriage_SettingNearestCells>
+  <PhobosTriage_SettingNearestCellsDesc>Anyone within this distance of the patient may always go. Beyond it, they first look for someone nearer.</PhobosTriage_SettingNearestCellsDesc>
+  <PhobosTriage_SettingNearestCallOff>In an emergency, the nearest drops ordinary work</PhobosTriage_SettingNearestCallOff>
+  <PhobosTriage_SettingNearestCallOffDesc>For someone lying hurt outside a bed or bleeding badly, the nearest helper puts down ordinary work or recreation and goes. Meals, sleep, other patients and your own orders are never interrupted. Off, they go when their job is done.</PhobosTriage_SettingNearestCallOffDesc>
 
   <PhobosTriage_AuthorityLabel>Doctors may operate: {CHOICE}</PhobosTriage_AuthorityLabel>
   <PhobosTriage_AuthorityDesc>How far the doctors may go for this person without your orders. Bills they queue appear in the operations list like any other and are withdrawn once the condition is gone; bills you add are never touched.</PhobosTriage_AuthorityDesc>

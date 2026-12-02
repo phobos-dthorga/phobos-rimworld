@@ -178,6 +178,8 @@
       "a ground strike": [{"key": "airdrop.lapes-release", "variant": "struck"}],
       "going round off the line": [{"key": "airdrop.lapes-pass", "variant": "go-round"}],
       "called off when sent elsewhere": [{"key": "airdrop.lapes-pass", "variant": "called-off"}]}},
+    "980": {"parts": {"a far helper leaves a patient to someone nearer": ["medical.nearest-left"],
+      "the nearer helper is called off ordinary work": ["medical.nearest-called"]}},
     "979": {"parts": {"a card's back shows real km": ["radio.qsl-card-km"],
       "a convoy's reach line shows real km": ["radio.real-km-reach"]}},
     "978": {"parts": {"a full-price load is sold to a town": [{"key": "vehicles.bulk-sale", "variant": "full"}],

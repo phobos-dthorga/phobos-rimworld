@@ -133,7 +133,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Rimefeller` | 1 | 0 | 0 | 0 |
-| `PhobosMedical` | 10 | 0 | 4 | 0 |
+| `PhobosMedical` | 12 | 0 | 6 | 0 |
 | `PhobosMedical.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosPatches.AircraftRearm` | 0 | 0 | 10 | 0 |
 | `PhobosPatches.Biotech` | 2 | 0 | 0 | 0 |
@@ -154,7 +154,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 1 | 0 | 0 | 0 |
 
-224 patched methods named in attributes, 30 patch classes that find their target by name (`TargetMethod`), and 26 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+226 patched methods named in attributes, 30 patch classes that find their target by name (`TargetMethod`), and 28 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -393,7 +393,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosMedical</code>: 10 patched methods</summary>
+<details><summary><code>PhobosMedical</code>: 12 patched methods</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosMedical/`) |
 | --- | --- | --- |
@@ -407,6 +407,8 @@ Every HarmonyPatch attribute was read.
 | `PawnUIOverlay.DrawPawnGUIOverlay` | postfix | `Triage/UI/TriageTagOverlay.cs` |
 | `PregnancyUtility.ApplyBirthOutcome` | postfix | `Radiation/Patches/BirthPatch.cs` |
 | `TendUtility.CalculateBaseTendQuality` | postfix | `Dosing/Patches/FussingPatch.cs` |
+| `WorkGiver_RescueDowned.HasJobOnThing` | postfix | `Triage/Patches/NearestHelpsPatches.cs` |
+| `WorkGiver_Tend.HasJobOnThing` | postfix | `Triage/Patches/NearestHelpsPatches.cs` |
 
 </details>
 

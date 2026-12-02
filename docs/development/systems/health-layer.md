@@ -185,6 +185,7 @@ All under `src/PhobosFramework/` unless named.
 | `Health/CompPhobosPatient.cs` | The comp, its saved choices and buttons, and `PatientCompInjector` |
 | `Health/SurgeryBars.cs` | The bar registry |
 | `Health/FieldCare.cs`, `Rules/FieldCareRule.cs` | The hold and its layer, `PhobosHealthDefOf`; `CareUrgency`, `FieldCareRule`, `LitterRule` |
+| `Rules/NearHelpRule.cs` | `NearHelpRule`, `LeftToNearer`: when a far helper leaves work to someone nearer, and for how long ([record](../nearest-helper-goes.md)) |
 | `Health/MedicalTreatment.cs` | `TreatmentPass`, `MedicalTreatment`, the lapsing treatment comp |
 | `Health/LeavesLasting.cs`, `Rules/LastingRule.cs` | The lasting-condition comp and its rule |
 | `Health/MapPatientCache.cs` | The per-map cache |

@@ -25,6 +25,15 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.402.0] - 2026-12-02 - Draft
+
+The rule behind "the nearest helper goes"
+
+### Added
+
+- **For modders: a shared rule for leaving work to someone nearer** (NearHelpRule and LeftToNearer), first used by D'thorga Medical
+  0.42.0 for patients. It says when a far helper stands back, and for how long at most. Nothing in play changes by itself.
+
 ## [0.401.0] - 2026-12-02 - Draft
 
 Bulk selling

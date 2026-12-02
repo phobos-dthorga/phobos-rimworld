@@ -42,5 +42,15 @@
     <partGradeProsthetic>0.75</partGradeProsthetic>
     <partGradeBionic>1.25</partGradeBionic>
     <partGradeArchotech>1.5</partGradeArchotech>
+
+    <!-- The nearest goes (Medical 0.42.0): how much nearer someone must be for a far helper to leave a patient to them (a share of the
+         helper's own distance), how long the patient may be left (2,500 ticks are an hour in game), the share of their remaining life
+         that may be spent waiting when they are bleeding to death, when a wait is forgotten, and how often the nearest is looked for.
+         How far counts as far is a mod setting. All authored. -->
+    <nearHelpCloserShare>0.5</nearHelpCloserShare>
+    <nearHelpWaitTicks>1250</nearHelpWaitTicks>
+    <nearHelpShareOfLife>0.1</nearHelpShareOfLife>
+    <nearHelpForgetTicks>7500</nearHelpForgetTicks>
+    <nearHelpLookTicks>60</nearHelpLookTicks>
   </Phobos.Triage.Defs.PhobosTriageRulesDef>
 </Defs>

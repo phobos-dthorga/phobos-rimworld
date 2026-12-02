@@ -18,8 +18,12 @@ public sealed class MapComponent_PhobosTriage : MapComponent
     readonly Dictionary<Pawn, TriageEntry> byPawn = new();
     readonly List<Thing> patientsWithBills = new();
 
+    /// <summary>Who a far helper leaves a patient to (Medical 0.42.0).</summary>
+    public NearestHelps Nearest { get; }
+
     public MapComponent_PhobosTriage(Map map) : base(map)
     {
+        Nearest = new NearestHelps(map);
         byMap.AddOrUpdate(map, this);
     }
 
@@ -41,8 +45,10 @@ public sealed class MapComponent_PhobosTriage : MapComponent
 
     public override void MapComponentTick()
     {
+        Nearest.Tick();
         int interval = PhobosTriageRulesDef.Current.recomputeIntervalTicks;
         if (interval <= 0 || (Find.TickManager.TicksGame + map.uniqueID * 37) % interval != 0) return;
+        Nearest.Prune();
         Run();
     }
 

@@ -429,6 +429,10 @@ guests never. With "any repair", a condition classed other is queued when an ope
 
 - **Operations** are every surgery that removes the condition (`removesHediff`), plus what `PhobosTriageExtension.treatsHediffs`
   names on a recipe; `neverAutoQueue` keeps a recipe for the player (`OperationIndex`).
+- **The nearest helper goes** (Medical 0.42.0, `NearestHelps`): two postfixes on the game's rescue and tend work givers, and two by
+  name on Search and Rescue's scheduler, refuse a helper over 50 cells away while someone at most half as far does the same work and
+  can come. That person is called off ordinary work at the map's next tick in an emergency, and after 1,250 ticks anyone may go
+  ([record](../nearest-helper-goes.md)).
 - **Replacement parts** (Medical 0.40.0) are indexed apart (`PartIndex`): every recipe fitting an artificial or natural part, by the
   body part it fits. A missing part with nothing fitted over it gets one on its own switch (by group, and per person as
   `PhobosTriage_Parts`), at or above the grade set, natural parts always and artificial ones unless the patient's beliefs object
@@ -514,6 +518,7 @@ All under `src/PhobosMedical/` unless named.
 | `Triage/TriageMod.cs`, `TriagePreferences.cs` | Settings, the per-person authority registered with the Framework, the inspect line |
 | `Triage/Services/` | `TriagePlanner`, `OperationIndex`, `ConditionReader`, `TriageBillLedger`, the map component |
 | `Triage/Rules/` | Class, authority, operation choice, tag and score |
+| `Triage/Services/NearestHelps.cs`, `Triage/Patches/` | Who a far helper leaves a patient to; the patches that ask |
 | `Triage/Jobs/`, `Triage/UI/` | The ordered operate giver; the tag's style and map overlay |
 | `*/Debug/` | Dev actions (see Tests) |
 | `src/PhobosMedical.UsefulMarks/TriageMarks.cs` | The triage tag as a Useful Marks mark |

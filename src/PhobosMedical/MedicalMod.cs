@@ -49,7 +49,7 @@ public class MedicalMod : SettingsBookMod
     public const string PackageId = "PhobosDthorga.Medical";
     /// <summary>The Harmony ID is the packageId; never change it once the mod is published.</summary>
     public const string HarmonyId = PackageId;
-    public const string ModVersion = "0.41.0";
+    public const string ModVersion = "0.42.0";
     public const string LogPrefix = "[D'thorga Medical]";
 
     /// <summary>The five mods this one replaced: package ID, name, settings folder and Mod class (for the one-time import).</summary>
@@ -86,6 +86,7 @@ public class MedicalMod : SettingsBookMod
         MedicalEquipmentMod.Start();
         Phobos.Radiation.RadiationPart.Start(harmony);
         Protection.ProtectionPart.Start();
+        Phobos.Triage.Patches.SearchAndRescueNearest.Start(harmony);
         LongEventHandler.ExecuteWhenFinished(LogLoaded);
         RegisterSetup();
     }

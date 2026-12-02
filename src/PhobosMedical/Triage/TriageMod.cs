@@ -23,6 +23,12 @@ public class TriageSettings : ModSettings
     public bool allowViolations;
     public bool messages = true;
     public bool triageOrdering = true;
+    /// <summary>A far helper leaves a patient to someone clearly nearer (Medical 0.42.0; the owner's report of 2 Dec 2026).</summary>
+    public bool nearestHelps = true;
+    /// <summary>Beyond this many cells a helper is far (the agent's default).</summary>
+    public float nearestHelpsCells = 50f;
+    /// <summary>In an emergency the nearer helper is called off ordinary work (the agent's default).</summary>
+    public bool nearestHelpsCallOff = true;
     /// <summary>Give an item that mends the worst condition (the healer mech serum) to someone dying whom nothing else can save (Medical
     /// 0.33.0). Off: a costly item at once is a high risk (the owner's card of 27 Nov 2026).</summary>
     public bool healerSerum;
@@ -66,6 +72,9 @@ public class TriageSettings : ModSettings
         Scribe_Values.Look(ref allowViolations, "PhobosTriage_AllowViolations", false);
         Scribe_Values.Look(ref messages, "PhobosTriage_Messages", true);
         Scribe_Values.Look(ref triageOrdering, "PhobosTriage_TriageOrdering", true);
+        Scribe_Values.Look(ref nearestHelps, "PhobosTriage_NearestHelps", true);
+        Scribe_Values.Look(ref nearestHelpsCells, "PhobosTriage_NearestHelpsCells", 50f);
+        Scribe_Values.Look(ref nearestHelpsCallOff, "PhobosTriage_NearestHelpsCallOff", true);
         Scribe_Values.Look(ref healerSerum, "PhobosTriage_HealerSerum", false);
         Scribe_Values.Look(ref partsColonist, "PhobosTriage_PartsColonist", false);
         Scribe_Values.Look(ref partsSlave, "PhobosTriage_PartsSlave", false);
@@ -79,9 +88,10 @@ public class TriageSettings : ModSettings
 /// <summary>
 /// D'thorga Medical's triage part (D'thorga Triage until 7 November 2026): doctors queue the life-saving operations a patient
 /// needs, and take the worst case first. One planning pass per map on an interval, the game's own bills, a per-person authority
-/// through the framework's patient comp, and a prioritised copy of the game's operate giver. Its one Harmony patch is the tag
-/// overlay's postfix on the pawn's name (UI/TriageTagOverlay.cs), which only draws the tag. More Injuries, Search and
-/// Rescue and Hospitality are optional and never named: operations are found by what they remove.
+/// through the framework's patient comp, and a prioritised copy of the game's operate giver. Its Harmony patches are the tag
+/// overlay's postfix on the pawn's name (UI/TriageTagOverlay.cs), which only draws the tag, and the nearest helper's
+/// (Patches/NearestHelpsPatches.cs), which names Search and Rescue when it is there. More Injuries and Hospitality are optional
+/// and never named: operations are found by what they remove.
 /// </summary>
 public static class TriageMod
 {
@@ -98,6 +108,11 @@ public static class TriageMod
         int operations = OperationIndex.All.Count;
         report.On(operations + " operation" + (operations == 1 ? "" : "s") + " indexed by the condition they remove");
         if (Settings.triageOrdering) report.On("doctors take the worst case first"); else report.Off("doctors take the worst case first", "setting");
+        if (!Settings.nearestHelps) report.Off("the nearest helper goes", "setting");
+        else report.On("the nearest helper goes: far is over " + Settings.nearestHelpsCells.ToString("0") + " cells"
+            + (Settings.nearestHelpsCallOff ? ", called off ordinary work in an emergency" : ""));
+        if (Patches.SearchAndRescueNearest.Applied == true) report.On("Search and Rescue's field care follows it");
+        else if (Patches.SearchAndRescueNearest.Applied == false) report.Off("Search and Rescue's field care follows it", Patches.SearchAndRescueNearest.Fault ?? "");
         if (HealerSerum.Recipes.Count == 0) report.Off("a healer serum for the dying", "no such item");
         else if (Settings.healerSerum) report.On("a healer serum for the dying"); else report.Off("a healer serum for the dying", "setting");
         if (!Settings.enabled) report.Off("replacement parts for missing body parts", "setting");
@@ -141,6 +156,11 @@ public static class TriageMod
         list.Check("PhobosTriage_SettingHealerSerum".Translate(), ref s.healerSerum, d.healerSerum, "PhobosTriage_SettingHealerSerumDesc".Translate());
         list.Check("PhobosTriage_SettingOrdering".Translate(), ref s.triageOrdering, d.triageOrdering, "PhobosTriage_SettingOrderingDesc".Translate());
         list.Check("PhobosTriage_SettingMessages".Translate(), ref s.messages, d.messages, "PhobosTriage_SettingMessagesDesc".Translate());
+        list.Section("PhobosTriage_SectionNearest".Translate());
+        list.Check("PhobosTriage_SettingNearest".Translate(), ref s.nearestHelps, d.nearestHelps, "PhobosTriage_SettingNearestDesc".Translate());
+        list.Slider("PhobosTriage_SettingNearestCells".Translate(s.nearestHelpsCells.ToString("0").Named("CELLS")), ref s.nearestHelpsCells,
+            d.nearestHelpsCells, 20f, 200f, "PhobosTriage_SettingNearestCellsDesc".Translate(), x => UnityEngine.Mathf.Round(x / 10f) * 10f);
+        list.Check("PhobosTriage_SettingNearestCallOff".Translate(), ref s.nearestHelpsCallOff, d.nearestHelpsCallOff, "PhobosTriage_SettingNearestCallOffDesc".Translate());
         list.Section("PhobosTriage_SectionParts".Translate());
         list.Note("PhobosTriage_SectionPartsDesc".Translate());
         list.Check("PhobosTriage_GroupColonists".Translate(), ref s.partsColonist, d.partsColonist, "PhobosTriage_SettingPartsGroupDesc".Translate());

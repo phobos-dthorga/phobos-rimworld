@@ -220,6 +220,12 @@ its name.
 | **Minor** (white) | Nothing serious |
 | **Expectant** (black) | Dying of something only an operation fixes, and nobody here can do it |
 
+- **The nearest helper goes.** Someone more than 50 cells from a patient leaves the rescue or tending to a person clearly nearer who
+  does the same work. If the patient is down outside a bed or bleeding badly, that person **drops ordinary work or recreation** and
+  goes. If nobody nearer comes within half an hour in game, or sooner for someone bleeding to death, anyone may go. **Your own orders
+  are never refused**, and with Search and Rescue its field responders follow the rule too. To change the distance or switch it
+  off: Settings, Triage, Who goes to a patient. It goes by work settings, so **give someone at each end of a large base Doctor work**
+  (and Field rescue, with Search and Rescue).
 - **Doctors queue the operation a killing condition needs**, choosing the one most likely to succeed among those your colony can do
   now, with a death risk at the table no higher than the setting (5%). The bill goes to the top of the game's own operations list;
   **bills you added are never withdrawn**.

@@ -99,6 +99,32 @@
       ],
       "lean": "map-calls-only",
       "why": "It keeps what already worked for a call under way, adds nothing the physics has not earned, and the third option is a feature of its own (a channel on another map's station)."
+    },
+    {
+      "id": "nearest-helper-called-off",
+      "asked": "2026-12-02",
+      "from": "docs/development/nearest-helper-goes.md (D'thorga Medical 0.42.0)",
+      "question": "When a far colonist leaves a patient to someone nearer, what should the nearer person do about the job they are on?",
+      "context": "Built so far: for someone down outside a bed or bleeding badly, the nearer person puts down ordinary work or recreation and goes. Meals, sleep, other patients and your own orders are never interrupted. A setting on the Triage page switches it off.",
+      "options": [
+        {
+          "id": "drop-in-emergency",
+          "label": "Drop it in an emergency",
+          "detail": "Only for someone down outside a bed or bleeding badly. As built."
+        },
+        {
+          "id": "finish-first",
+          "label": "Finish the job first",
+          "detail": "Nobody is interrupted; the patient waits for the job to end, up to half an hour before anyone may come."
+        },
+        {
+          "id": "drop-and-wake",
+          "label": "Drop it, and wake sleepers too",
+          "detail": "A sleeping doctor beside the patient is woken as well, and loses that rest."
+        }
+      ],
+      "lean": "drop-in-emergency",
+      "why": "Without it the patient only swaps a long walk for a long wait; waking people would cost a tired colony more than the walk does."
     }
   ]
 }

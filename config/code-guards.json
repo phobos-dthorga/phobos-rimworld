@@ -194,6 +194,10 @@
         {
           "path": "src/PhobosMedical/Dosing/Services/SelfCare.cs",
           "why": "the shared place itself"
+        },
+        {
+          "path": "src/PhobosMedical/Triage/Services/NearestHelps.cs",
+          "why": "who is free to go to a patient, not who may take a dose themself: free of orders, emergencies and other patients, and able to reach them"
         }
       ]
     },

@@ -97,7 +97,7 @@ All XML; the code is in the Framework.
 | Useful Marks (`Andromeda.UsefulMarks`) | Triage tags show as its marks; our overlay stands down | C# | `Mods/UsefulMarks/1.7` |
 | Dubs Rimatomics (`Dubwise.Rimatomics`) | The radiation control line and its designators; potassium iodide taken before going in (0.16.0, SD21) | XML (+ Framework C#) | `Mods/Rimatomics` |
 | VFE Medical (`vanillaexpanded.vfemedical`) | Its intravenous drip stand keeps a burn-shock patient on fluids (0.16.0, SD23) | XML list read by C# | `BurnsAndSmoke/Rules.xml` |
-| Search and Rescue (`ch4acko3.searchandrescue`) | Its field responders use our hand-held kits, as two lanes in its Field rescue work type (0.17.0, SD22) | XML (work givers in its work type) | `Mods/SearchAndRescue` |
+| Search and Rescue (`ch4acko3.searchandrescue`) | Its field responders use our hand-held kits, as two lanes in its Field rescue work type (0.17.0, SD22); its scheduler leaves a patient to the nearest helper (0.42.0, two patches by name) | XML (work givers in its work type) + C#, by name | `Mods/SearchAndRescue`, `Triage/Patches/NearestHelpsPatches.cs` |
 | Atmosphere Overhaul (`acutus.AtmosphereOverhaul.release`), Celsius (`Garwel.Celsius`) | Our fire-heat zones stand down | XML list read by C# | `BurnsAndSmoke/Rules.xml` |
 | More Injuries | Its epinephrine autoinjector is kept out of automatic dosing: its risk is in More Injuries' code, and it is kept for cardiac arrest (0.29.0) | XML | `Mods/MoreInjuries` |
 | Medicines+ (`papito.medicinesplus.at`) | Its addictol is read as an addiction treatment by its condition's class (0.31.0); its clozapine and Hydra by what their Defs say | XML list read by C#, by name | `Dosing/Rules.xml` (`addictionTreatments`) |

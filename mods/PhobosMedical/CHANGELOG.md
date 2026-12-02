@@ -21,6 +21,22 @@ entry says the owner tested it.
   changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.42.0] - 2026-12-02 - Draft
+
+The nearest helper goes (the owner's report of 2 December 2026)
+
+### Added
+
+- **Nobody crosses the map for a patient who has help beside them**: someone more than 50 cells away leaves a rescue or tending to a
+  person clearly nearer who does the same work. In an emergency that person drops ordinary work or recreation and goes. If nobody
+  nearer comes within half an hour in game, or sooner for someone bleeding to death, anyone may go. Three settings on the Triage page;
+  your own orders are never refused.
+
+### Compatibility and limits
+
+- With Search and Rescue, its field responders follow the same rule when they treat, capture and carry. More Injuries' own work, our
+  doses and field kits, and supply runs are not covered. Needs D'thorga Framework 0.402.0. Not yet tested in game.
+
 ## [0.41.0] - 2026-12-01 - Draft
 
 Round two of the code tidy (the owner's cards of 1 December 2026)

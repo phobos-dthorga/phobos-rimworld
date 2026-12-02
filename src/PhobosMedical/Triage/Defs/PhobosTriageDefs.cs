@@ -39,6 +39,16 @@ public class PhobosTriageRulesDef : PhobosRulesDef
     public float partGradeBionic = 1.25f;
     /// <summary>Archotech grade (authored: the game's archotech parts are 1.5).</summary>
     public float partGradeArchotech = 1.5f;
+    /// <summary>The nearest goes (Medical 0.42.0): a far helper leaves a patient to someone at most this share of their own distance away (authored).</summary>
+    public float nearHelpCloserShare = 0.5f;
+    /// <summary>How long a patient may be left to someone nearer before anyone may come: half an hour in game (authored).</summary>
+    public int nearHelpWaitTicks = 1250;
+    /// <summary>For someone bleeding to death, at most this share of the time they have left (authored).</summary>
+    public float nearHelpShareOfLife = 0.1f;
+    /// <summary>A wait nobody has asked about for this long is over, and the next need starts a new one: three hours in game (authored).</summary>
+    public int nearHelpForgetTicks = 7500;
+    /// <summary>How long the nearest person found for a patient is kept before looking again.</summary>
+    public int nearHelpLookTicks = 60;
 
     public ClassThresholds Thresholds => new(lethalCapacityLevel, cripplingCapacityLevel, cripplingOffset);
     public PartGradeThresholds PartGrades => new(partGradeProsthetic, partGradeBionic, partGradeArchotech);
