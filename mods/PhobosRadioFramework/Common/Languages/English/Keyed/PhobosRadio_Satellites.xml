@@ -11,6 +11,13 @@
   <PhobosRadioSat_CallSign>DO-{NUMBER}</PhobosRadioSat_CallSign>
   <PhobosRadioSat_LaunchedLabel>{CALL} in orbit</PhobosRadioSat_LaunchedLabel>
   <PhobosRadioSat_Launched>The satellite {CALL} is in orbit. It comes over the same places every lap; select it on the world map to see when it next passes over your homes. While it is over two stations they can talk through it, and satellites in sight of each other pass calls on.</PhobosRadioSat_Launched>
+  <PhobosRadioSat_Hears>Hears now: {PLACES}.</PhobosRadioSat_Hears>
+  <PhobosRadioSat_HearsOne>{PLACE} on {BAND} ({MARGIN} dB to spare)</PhobosRadioSat_HearsOne>
+  <PhobosRadioSat_HearsMore>and {COUNT} more</PhobosRadioSat_HearsMore>
+  <PhobosRadioSat_HearsNobody>Hears none of your stations, convoys or aircraft now.</PhobosRadioSat_HearsNobody>
+  <PhobosRadioSat_NoCalls>No call passes through it now.</PhobosRadioSat_NoCalls>
+  <PhobosRadioSat_HomeHeard>Hears {HOME} best, on {BAND}, with {MARGIN} dB to spare.</PhobosRadioSat_HomeHeard>
+  <PhobosRadioSat_NoHomeHeard>Hears no home of yours now. A home needs a powered VHF or UHF station with a good aerial, and the satellite above its horizon.</PhobosRadioSat_NoHomeHeard>
   <PhobosRadioSat_PassNow>Over {HOME} now, for {LEFT} more.</PhobosRadioSat_PassNow>
   <PhobosRadioSat_PassNext>Over {HOME} in {IN}, for {FOR}.</PhobosRadioSat_PassNext>
   <PhobosRadioSat_PassNever>Never comes over {HOME}: its path runs too far away.</PhobosRadioSat_PassNever>

@@ -54,6 +54,8 @@ public static class VehicleRadios
         RelayNodes.Register(new VehicleRelaySource());
         // Radio 0.50.0 (EW7): aircraft in flight with the repeater kit relay from their height, holding station or in transit.
         RelayNodes.Register(new AircraftRelaySource());
+        // Radio 0.139.0 (RV5): a satellite's panel names the convoys and aircraft it hears.
+        SatelliteUsers.Register(AwayPlaces);
         // Radio 0.74.0 (radar, RD6 and RD9): aircraft in flight and over a map are radar targets.
         var radarAircraft = new AircraftRadarTargets();
         RadarTargets.Register((IRadarTargetSource)radarAircraft);
@@ -96,6 +98,22 @@ public static class VehicleRadios
             if (radio == null) continue;
             if (!def.comps.Exists(comp => comp is CompProperties_Radio)) def.comps.Add(radio);
             if (!def.comps.Exists(comp => comp is CompProperties_PhobosRemoteControl)) def.comps.Add(new CompProperties_PhobosRemoteControl());
+        }
+    }
+
+    /// <summary>Each caravan and aircraft in flight of the player's with a working radio, as its ends (Radio 0.139.0, for a satellite's panel).</summary>
+    private static IEnumerable<IReadOnlyList<RelayNode>> AwayPlaces()
+    {
+        foreach (RimWorld.Planet.WorldObject place in Find.WorldObjects.AllWorldObjects)
+        {
+            if (place.Faction != RimWorld.Faction.OfPlayer) continue;
+            IReadOnlyList<RelayNode> ends = place switch
+            {
+                RimWorld.Planet.Caravan convoy => AwayCalls.Ends(convoy),
+                global::Vehicles.World.AerialVehicleInFlight { Vehicle: not null } flight => FlightRadio.Ends(flight),
+                _ => System.Array.Empty<RelayNode>(),
+            };
+            if (ends.Count > 0) yield return ends;
         }
     }
 

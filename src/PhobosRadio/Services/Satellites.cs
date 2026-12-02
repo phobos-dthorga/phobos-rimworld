@@ -167,6 +167,8 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
         foreach (Gizmo gizmo in base.GetGizmos()) yield return gizmo;
         // Radio 0.103.0: every satellite's passes in one window.
         yield return UI.Window_SatellitePasses.Button();
+        // Radio 0.139.0 (RV5): the radio's button, to the home it hears best.
+        yield return SatelliteUsers.Button(this);
     }
 
     public override string GetInspectString()
@@ -181,6 +183,8 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
         if (text.Length > 0) text.AppendLine();
         if (payloadDef != null) text.AppendLine(payloadDef.LabelCap);
         text.AppendLine(LifeText());
+        // Radio 0.139.0 (RV5): who it hears, and the calls through it.
+        if (!Silent) text.AppendLine(SatelliteUsers.Text(this));
         text.Append(passCache);
         return text.ToString();
     }

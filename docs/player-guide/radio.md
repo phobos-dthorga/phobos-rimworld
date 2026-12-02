@@ -855,7 +855,8 @@ beneath it; further out it is too low in the sky.
    (6 in-game hours by default; mod settings, Radar page, Satellites: 1½ hours as in real life, 3, 6 or 12).
 
 - **Select a satellite on the world map** to see when it next passes over each of your homes, and for how long; **Show passes**
-  (on the silo or any satellite) lists them all in one window.
+  (on the silo or any satellite) lists them all in one window. Its panel also says **who it hears now** (your homes, convoys and aircraft,
+  from 0.139.0), each with how much it has to spare, and how many calls pass through it. **Radio** shows its link to the home it hears best.
 - **While a satellite is over two stations, they talk through it**, however far apart on the ground. A convoy beyond every horizon
   reaches home during a pass.
 - **Call far towns through it** (from 0.139.0): any call to another faction, from a station, a convoy or an aircraft, may go through a

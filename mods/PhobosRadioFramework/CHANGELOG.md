@@ -53,6 +53,8 @@ Every radio counts: aircraft, satellites and parked vehicles (the owner's cards 
 - **Far towns by satellite** (the owner's card). A station, convoy or aircraft calls a town anywhere on the planet through a satellite
   overhead, or through a second one in sight of it. It is used where the ground has no clean line, and the menu names the satellite.
   The call takes one of its channels for a game hour.
+- **A satellite's panel says who it serves** (the owner's card): the homes, convoys and aircraft it hears now, each with its band and how much
+  it has to spare, and the calls passing through it. Its **Radio** button opens the link to the home it hears best, seen from the side.
 
 ## [0.138.1] - 2026-12-03 - Draft
 
