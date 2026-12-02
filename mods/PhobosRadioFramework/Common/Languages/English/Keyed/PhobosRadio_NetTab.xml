@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Radio 0.143.0: the station's Net tab, its new look (the owner's request of 3 Dec 2026). -->
+  <!-- The front panel. -->
+  <PhobosRadioNet_PanelCount>{INTOUCH} of {TOTAL} on net</PhobosRadioNet_PanelCount>
+  <PhobosRadioNet_PanelOff>OFF</PhobosRadioNet_PanelOff>
+  <PhobosRadioNet_OnAir>ON AIR</PhobosRadioNet_OnAir>
+  <PhobosRadioNet_OnAirTip>Lit while someone is talking through this station.</PhobosRadioNet_OnAirTip>
+  <!-- The channels. -->
+  <PhobosRadioNet_Channels>Channels</PhobosRadioNet_Channels>
+  <PhobosRadioNet_ChannelsCount>{INUSE} of {CHANNELS} in use</PhobosRadioNet_ChannelsCount>
+  <PhobosRadioNet_NoChannels>This station has no channels.</PhobosRadioNet_NoChannels>
+  <PhobosRadioNet_Channel>Ch {CHANNEL}</PhobosRadioNet_Channel>
+  <PhobosRadioNet_ChannelSpan>Ch {FIRST} to {LAST}</PhobosRadioNet_ChannelSpan>
+  <PhobosRadioNet_Sharing>{SHARING} of {TURNS}</PhobosRadioNet_Sharing>
+  <PhobosRadioNet_Free>free</PhobosRadioNet_Free>
+  <PhobosRadioNet_Width>Each channel is {WIDTH} kHz wide</PhobosRadioNet_Width>
+  <PhobosRadioNet_Room>{KIND}: room for {ROOM} more</PhobosRadioNet_Room>
+  <PhobosRadioNet_BlockWho>Taking turns on it: {NAMES}.</PhobosRadioNet_BlockWho>
+  <!-- The radios. -->
+  <PhobosRadioNet_ListOn>On a channel here</PhobosRadioNet_ListOn>
+  <PhobosRadioNet_ListInReach>In reach, not on a channel here</PhobosRadioNet_ListInReach>
+  <PhobosRadioNet_ListOut>Too weak, or out of reach</PhobosRadioNet_ListOut>
+  <PhobosRadioNet_NobodyOn>Nobody is on a channel here.</PhobosRadioNet_NobodyOn>
+  <PhobosRadioNet_Sending>sending</PhobosRadioNet_Sending>
+  <PhobosRadioNet_Busy>no free channel</PhobosRadioNet_Busy>
+  <PhobosRadioNet_StandingBy>standing by</PhobosRadioNet_StandingBy>
+  <PhobosRadioNet_WaitsForOperator>needs an operator</PhobosRadioNet_WaitsForOperator>
+  <PhobosRadioNet_OnOther>on the {STATION}</PhobosRadioNet_OnOther>
+  <PhobosRadioNet_OnOtherTip>Another station serves this radio: the {STATION}.</PhobosRadioNet_OnOtherTip>
+  <PhobosRadioNet_BestHere>best station</PhobosRadioNet_BestHere>
+  <PhobosRadioNet_NotHeard>not heard</PhobosRadioNet_NotHeard>
+  <PhobosRadioNet_Spare>{DB} dB to spare</PhobosRadioNet_Spare>
+  <PhobosRadioNet_Short>{DB} dB short</PhobosRadioNet_Short>
+  <PhobosRadioNet_Find>Click to find {NAME} on the map.</PhobosRadioNet_Find>
+  <PhobosRadioNet_RowTipClick>Click for the full working of this link.</PhobosRadioNet_RowTipClick>
+</LanguageData>

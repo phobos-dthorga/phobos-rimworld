@@ -52,10 +52,6 @@
   <PhobosRadio_NetBusy>Every channel that can hear this radio is taken by others; it waits for one to come free.</PhobosRadio_NetBusy>
   <PhobosRadio_StationChannels>Channels: {INUSE} of {CHANNELS} in use, {WIDTH} kHz each; {FREE} free.</PhobosRadio_StationChannels>
   <PhobosRadio_StationChannelKind>  {KIND}: {HELD} in use by {SERVED} radios; room for {ROOM} more.</PhobosRadio_StationChannelKind>
-  <PhobosRadio_TabOnChannel>(channel {CHANNEL})</PhobosRadio_TabOnChannel>
-  <PhobosRadio_TabBusy>(net busy: no free channel)</PhobosRadio_TabBusy>
-  <PhobosRadio_TabStandingBy>(standing by)</PhobosRadio_TabStandingBy>
-  <PhobosRadio_TabWaitingOperator>(waiting for an operator)</PhobosRadio_TabWaitingOperator>
   <PhobosRadio_WaitingOperator>Waiting for an operator: a colonist must work the station that serves it, and have a hand free for it.</PhobosRadio_WaitingOperator>
   <PhobosRadio_StationOperator>Vehicles on its channels: {COUNT}. {OPERATOR} is working it, and drives up to {MAX} at once.</PhobosRadio_StationOperator>
   <PhobosRadio_StationNoOperator>Vehicles on its channels: {COUNT}. Nobody is working it, so it drives none: a colonist assigned to remote operation will come.</PhobosRadio_StationNoOperator>
@@ -83,7 +79,6 @@
 
   <!-- The link-budget window and the station's Net tab. -->
   <PhobosRadio_TabNet>Net</PhobosRadio_TabNet>
-  <PhobosRadio_TabBestStation>(their best station)</PhobosRadio_TabBestStation>
 
   <!-- The siting preview while placing an antenna or station. -->
   <PhobosRadio_SitingHeight>Antenna height: {HEIGHT} m</PhobosRadio_SitingHeight>

@@ -33,6 +33,12 @@
       "Operator": [{"key": "radio.world-sheet-look", "variant": "Operator"}],
       "Engineer": [{"key": "radio.world-sheet-look", "variant": "Engineer"}]
     }},
+    "1035": {"parts": {
+      "Plain": [{"key": "radio.net-tab-look", "variant": "Plain"}],
+      "Operator": [{"key": "radio.net-tab-look", "variant": "Operator"}],
+      "Engineer": [{"key": "radio.net-tab-look", "variant": "Engineer"}],
+      "the on-air lamp lit": [{"key": "radio.net-tab-on-air"}]
+    }},
     "883": {"parts": {
       "Plain": [{"key": "radio.link-sheet-look", "variant": "Plain"}],
       "Operator": [{"key": "radio.link-sheet-look", "variant": "Operator"}],

@@ -23,6 +23,34 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The README is slimmer**: what the mod needs, its real gotchas, what it adds with its figures, its settings and links; the
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
+## [0.143.0] - 2026-12-03 - Draft
+
+The Net tab's new look
+
+### Added
+
+- **The station's Net tab has a new look** (the owner's request of 3 December 2026; [the design](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-visuals.md#the-net-tabs-new-look-3-dec-2026)),
+  as its Log tab has: the amber front panel with how many radios are on the station, its antennas, the power it sends and a red on-air lamp,
+  and counts of clean, workable, marginal and lost links. Under it, each channel is a block in its use's colour, with a slot for each radio
+  that can share it and the name of whoever is talking now. Row 1035. Not yet tested in game.
+
+### Changed
+
+- **Radios you can reach come first on the Net tab.** Three lists, those on a channel here, those in reach without one, and those too weak or
+  out of reach, replace one mixed list, each row with a portrait and an S-meter. A row out of reach says why on the row itself. Click a portrait to find
+  them on the map; click the row for the full working, as before.
+
+### Fixed
+
+- **The Net and Log tabs stay on the screen**: with a large interface scale or a tall inspect pane, the Log tab's top and its close button
+  could sit above the screen's edge. Both tabs now take no more height than there is.
+- **The Net tab no longer cuts its figures off** after "Limited by:". A station that is off says it is waiting for power, where the tab
+  said nobody wore a radio.
+
+### For modders
+
+- **A kind of channel use can bring its own colour** for the Net tab: the mod extension ChannelKindLook on a ChannelKindDef.
+
 ## [0.142.0] - 2026-12-03 - Draft
 
 Data links, the first slice: every link now has a speed, shown and not yet used for anything (the owner's "Go", and their answers of

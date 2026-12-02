@@ -142,8 +142,8 @@ cannot work it. To hear your boats:
 - **Both directions count, and the worse one decides**: usually the 5 W hand-held, not the 25 W station.
 
 A colonist wearing or carrying a hand-held has a **Radio** button with signal bars; click it for the full working. The station's **Net** tab
-says who is in touch and which antenna it uses: whichever antenna on its coax gives the best link, or its built-in whip if that is
-better or nothing is connected. **Select the station or an antenna and the map shows its coverage**: brighter where a hand-held
+says who is in touch ([below](#the-net-tab)) and which antennas it has: each link uses whichever antenna on its coax is best, or its built-in whip
+if that is better or nothing is connected. **Select the station or an antenna and the map shows its coverage**: brighter where a hand-held
 would reach it well, dark red where it would not, with every door counted as closed. It fills in roughly at once and finely over a
 few seconds, and redraws when you build, so you can see a wall's radio shadow appear. **Select a colonist wearing a hand-held** and a line runs to the antenna they use, in
 the colour of their signal, with a mark on everything in the way: a filled orange square on a wall that cost signal, a hollow ring on
@@ -158,10 +158,24 @@ station is sending. The **full-size ground-plane** is a slightly better whip.
 
 **Channels.** Each station has channels, 25 kHz each, as a trunked radio system does: the desk one, the terminal four. Radios
 share a channel by taking turns, five to a channel for voice. The station's text and **Net** tab say how many are in use and who is
-on which channel; a colonist with no free channel reads **net busy**. A vehicle with a radio fitted is listed too, as standing
+on which channel; a colonist with no free channel reads **no free channel** there, and
+**net busy** on their own Radio button. A vehicle with a radio fitted is listed too, as standing
 by until you ask for it to be driven from a station; then it takes a control channel, and **a colonist assigned to Remote
-operation must work the station** (one each, driving two vehicles at once). How driving from a station works is in [vehicles on the road](vehicles-on-the-road.md#driven-from-a-station). Under the count, a line for each kind of use (local voice
-for now) says how many channels it holds, for how many radios, and how many more it has room for. The desk's **second transceiver** upgrade adds a channel.
+operation must work the station** (one each, driving two vehicles at once). How driving from a station works is in [vehicles on the road](vehicles-on-the-road.md#driven-from-a-station). The station's text has a line for each kind of
+use (local voice, guard, urgent, vehicle control and picture): how many channels it holds, for how many radios, and how many more it has room for. The desk's **second transceiver** upgrade adds a channel.
+
+<a id="the-net-tab"></a>
+
+**The Net tab** (its new look from 0.143.0). Select a station, or press its **Net** button:
+
+- **The front panel**: the station's callsign, how many radios are on it, its antennas and the power it sends. **ON AIR** lights red while
+  someone is talking through it. Under that, how many links are clean, workable, marginal or lost.
+- **The channels**, a block each, in the colour of what uses it: teal for colonists talking, amber for the guard net, red for urgent calls,
+  orange for vehicles' orders, violet for their pictures, grey when free. A slot is filled for each radio sharing it; while one is
+  talking, its slot lights and its name shows.
+- **The radios, in three lists**: on a channel here; in reach but not on a channel here (standing by, waiting for a free channel, or on
+  another station); and too weak or out of reach, with the reason. Each has its S-meter: how strongly the station hears them.
+- **Click a row** for the full working of the link, or **click the portrait** to find them on the map.
 
 **Signs of life.** The desk's lamp lights and its needle swings while it sends; an amplifier's needle shows its output; the
 mast flashes red at night. Select a station and its coax glows, dimming along the cable as it loses the signal. The radio

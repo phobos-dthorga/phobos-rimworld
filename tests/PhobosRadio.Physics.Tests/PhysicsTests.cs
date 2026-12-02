@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System;
+using System.Linq;
 using Phobos.Radio.Physics;
 using Xunit;
 
@@ -196,6 +197,24 @@ public class ChannelTests
         Assert.Equal(2, Channels.ChannelsHeld(6, Voice));
         Assert.Equal(0, Channels.ChannelsHeld(0, Voice));
         Assert.Equal(8, Channels.ChannelsHeld(2, WideData));
+    }
+
+    [Fact]
+    public void AKindsUsesAreItsChannelsOneBlockAtATime()
+    {
+        // Radio 0.143.0, the Net tab's blocks: seven voices from channel 2 fill one channel and take two turns of the next.
+        Assert.Equal(new[] { new ChannelUse(2, 1, 5, 5), new ChannelUse(3, 1, 2, 5) }, Channels.UsesOf(7, Voice, 2));
+        // Two wide links take four channels each, with nobody to share them.
+        Assert.Equal(new[] { new ChannelUse(0, 4, 1, 1), new ChannelUse(4, 4, 1, 1) }, Channels.UsesOf(2, WideData, 0));
+        Assert.Empty(Channels.UsesOf(0, Voice, 0));
+        // Every radio's own channel is the start of the block that counts it, and together the blocks hold what the ledger says.
+        foreach (var shape in VoiceAndData)
+        {
+            var uses = Channels.UsesOf(13, shape, 1);
+            for (var place = 0; place < 13; place++) Assert.Equal(uses[place / shape.RadiosPerUse].Start, Channels.ChannelOf(place, shape, 1));
+            Assert.Equal(Channels.ChannelsHeld(13, shape), uses.Sum(use => use.Width));
+            Assert.Equal(13, uses.Sum(use => use.Sharing));
+        }
     }
 
     [Fact]

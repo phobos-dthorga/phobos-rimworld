@@ -299,6 +299,23 @@
         "src/PhobosRadio.*/**/*.cs"
       ],
       "except": []
+    },
+    {
+      "id": "radio-station-panel",
+      "rule": "A station's front panel and S-meter are drawn in one place, so every tab that shows them reads the same.",
+      "use": "StationPanel (src/PhobosRadio/UI/StationPanel.cs)",
+      "pattern": "\"PhobosRadioLog_(?:PanelPower|Power(?:RigOnly|Amplified|AmplifierOff|Tip)|S(?:Units|Over|BelowOne)|Plain\\d|MeterTip)",
+      "files": [
+        "src/PhobosRadio/**/*.cs",
+        "src/PhobosRadio.*/**/*.cs"
+      ],
+      "strings": true,
+      "except": [
+        {
+          "path": "src/PhobosRadio/UI/StationPanel.cs",
+          "why": "the shared place itself"
+        }
+      ]
     }
   ]
 }

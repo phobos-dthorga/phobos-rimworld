@@ -7,7 +7,8 @@ overlay, and the noise fade (F2) are built in Radio Framework 0.2.0
 ([as built](#as-built-radio-030-24-nov-2026)). Not yet tested in game: rows 456, 457, 459 and 460. Every other idea is unbuilt. The
 owner reopened the radio on seeing the mock-up ([below](#reopened-23-nov-2026)). The link window's lower half has a new look in Radio
 Framework 0.98.0 ([below](#the-link-windows-lower-half-30-nov-2026)), and the world map's link sheet in 0.99.0, not yet tested in
-game: rows 883 and 884.
+game: rows 883 and 884. The station's Net tab has the same look in 0.143.0 ([below](#the-net-tabs-new-look-3-dec-2026)), not yet tested in
+game: row 1035.
 
 The owner, 23 Nov 2026: "If I were to reopen the Radio mod for Rimworld, what are some strikingly visual ways I could show its
 systems?" Then, of the three ideas the agent put first: "draw the dark mock-up page of the top three, PLEASE <3 But make sure to
@@ -393,6 +394,38 @@ a figure tile), not yet tested in game: row 883. Agent's choices throughout [A],
 | --- | --- | --- | --- |
 | 1 | Give the world map's link sheet the same look | **Yes, same look** (the agent's lean) | Not now |
 | 2 | Install 0.98.0 now | **Later** | Now, game is closed |
+
+## The Net tab's new look (3 Dec 2026)
+
+The owner, 3 Dec 2026, with a screenshot of the tab in play: 'This, "Net", window/UI desperately needs to be brought in-line with the other
+UIs of our Radio mod so that it too looks strikingly visual and just pleasant to look at.' Built in Radio Framework 0.143.0, not yet
+tested in game: row 1035. Agent's choices throughout [A], in the look the owner approved for the Log tab
+([logbook record](radio-logbook-qsl-sstv-morse.md#the-log-tabs-new-look-30-nov-2026)) and the link window above.
+
+**What the screenshot showed**: 4 of 47 radios in touch, scattered among 43 that were not, so the ones that matter had to be hunted for; every row's
+figures cut off at "Limited by:"; and margins such as -525.1 dB, which say less than why.
+
+- **The front panel** is the Log tab's own, now shared (`StationPanel`): callsign, how many radios are on the station, its antennas, and the
+  power it sends. Its own parts are an **on-air lamp**, lit while the station answers anyone (`RadioNet.StationKeyed`, what lights the desk's
+  lamp on the map), a count of each outcome in the outcome's colour, and those counts as one bar.
+- **The channels as blocks**: each use of a channel in its kind's colour (a mod extension, `ChannelKindLook`, so another mod's kind brings its
+  own), with a slot for each radio that can take turns on it (`Channels.UsesOf`, tested). While one is sending, its slot and name are lit. A
+  use more than one channel wide is as many blocks wide. Free channels are grey.
+- **Three lists in place of one**: on a channel here; in reach, not on a channel here; too weak or out of reach. Within a list the better outcome comes
+  first, then the name. Never the margin: it changes with every step, and rows would swap places under the pointer.
+- **A row**: a portrait (the vehicle's or turret's own picture where there is no person), the outcome as a pill, what it is doing (sending, no
+  free channel, standing by, needs an operator), then its channel, what is to spare or how far short, the distance and the band. **Out of touch, the
+  reason comes first**, in Plain words at every depth, as that is what there is to do something about. Plain shows no decibel.
+- **The S-meter** is the station's own: the level arriving here, whichever direction limits the link. It can read strong on a marginal link, when
+  it is the hand-held that cannot hear the station; the tooltip names the direction that limits it.
+- **The whole sheet is still the link window**, a click on the row away. A click on the portrait finds them on the map.
+- **Height**: the game puts a tab's foot above the inspect pane and lets its top go where it goes, so the Log tab's 520 units ran off the top
+  of the owner's screen (worked out from the screenshot's scale, about 466 units free; not seen). Both tabs now take at most what is free
+  (`StationTab`).
+- **Cost**: nothing while the tab is shut. Open, the page (`NetRoster`) is put together again only after the net's own recompute, about once a
+  second: one pass over links already worked out, and a sort. Only the rows in view are drawn, about ten, where the old tab drew all 47 a
+  frame. Not measured in game yet.
+- **Not changed**: the Waterfall and HF bands tabs.
 
 ## For another game
 

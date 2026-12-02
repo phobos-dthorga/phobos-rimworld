@@ -12,6 +12,10 @@ public readonly record struct KindShape(int ChannelsPerUse, int RadiosPerUse, bo
 /// <summary>One radio asking for a channel: its id, its kind (an index into the kinds), and the stations it reaches, best first.</summary>
 public readonly record struct ChannelCandidate(int Radio, int Kind, IReadOnlyList<int> StationsBestFirst);
 
+/// <summary>One use of a kind's block of channels (Radio 0.143.0): the channel it starts on, counting from 0, how many it takes, how many
+/// radios or calls share it, and how many can take turns on it.</summary>
+public readonly record struct ChannelUse(int Start, int Width, int Sharing, int Turns);
+
 /// <summary>
 /// The channel ledger (Radio 0.7.0; the owner, 24 Nov 2026, after D'thorga Mechanised Specialist Expansion's BVR channels: "go ahead
 /// and build the channel ledger", and "a channel is 25 kHz each just like a trunked system would be"). A station's channels are a
@@ -183,6 +187,21 @@ public static class Channels
     /// <summary>Which channel a radio's use starts on, counting from 0: its kind's block starts at <paramref name="kindStart"/>.</summary>
     public static int ChannelOf(int place, KindShape shape, int kindStart) =>
         place < 0 ? -1 : kindStart + place / Math.Max(1, shape.RadiosPerUse) * Math.Max(1, shape.ChannelsPerUse);
+
+    /// <summary>
+    /// A kind's channels one use at a time, in order (Radio 0.143.0, for the Net tab): every use full but the last, starting where
+    /// <see cref="ChannelOf"/> places its radios.
+    /// </summary>
+    public static List<ChannelUse> UsesOf(int served, KindShape shape, int kindStart)
+    {
+        var uses = new List<ChannelUse>();
+        var turns = Math.Max(1, shape.RadiosPerUse);
+        for (var first = 0; first < served; first += turns)
+        {
+            uses.Add(new ChannelUse(ChannelOf(first, shape, kindStart), Math.Max(1, shape.ChannelsPerUse), Math.Min(turns, served - first), turns));
+        }
+        return uses;
+    }
 
     private static bool Contains(IReadOnlyList<int> list, int value)
     {

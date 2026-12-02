@@ -23,6 +23,7 @@ Everything is a Def:
   served after it that do not pre-empt, the weakest first and no more than it needs). Kinds fill blocks of channels of their
   own and are listed apart on the station. Ours: `PhobosRadio_KindVehicleControl` (pre-empts), `PhobosRadio_KindVehiclePicture`
   and `PhobosRadio_KindLocalVoice`. Add one for a new use of the radio rather than a second system of frequencies.
+  Its colour on a station's Net tab is the mod extension `Phobos.Radio.ChannelKindLook` (0.143.0), a `color`; pale blue without one.
 - `Phobos.Radio.RadioFittingDef` (0.10.0): a radio fitted to something that wears none, its `radio` the comp's figures as on any
   radio. Ours: `PhobosRadio_FittingVehicleControl`. With Vehicle Framework, a vehicle def names one with the tie-in's
   `Phobos.Radio.Vehicles.VehicleRadioFitting` extension (`fitting`, and `upgradeNode`, the key of the node that fits it; empty

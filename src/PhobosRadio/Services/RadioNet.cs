@@ -123,6 +123,18 @@ public sealed class RadioNet : MapComponent
         return net!;
     }
 
+    private int version;
+
+    /// <summary>Goes up at each recompute (Radio 0.143.0), so a page read from this net knows when to read it again.</summary>
+    public int Version
+    {
+        get
+        {
+            EnsureFresh();
+            return version;
+        }
+    }
+
     /// <summary>Whether a base station stands on this map with no power, and so reaches nobody.</summary>
     public bool HasUnpoweredStation
     {
@@ -474,6 +486,7 @@ public sealed class RadioNet : MapComponent
     {
         var rules = RadioRulesDef.Current;
         dirty = false;
+        version++;
         nextRecomputeTick = Find.TickManager.TicksGame + rules.recomputeIntervalTicks;
         Clear();
         noise.Snapshot(map, rules);

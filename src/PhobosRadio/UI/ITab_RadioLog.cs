@@ -20,7 +20,7 @@ namespace Phobos.Radio.UI;
 /// <para>Cost: nothing until it is open. Open, what is in view is drawn each frame; the log is measured once each time an entry is written,
 /// the station's power once every few seconds and the settlements in reach once a game hour (<see cref="StationLogbook"/>).</para>
 /// </summary>
-public class ITab_RadioLog : ITab
+public class ITab_RadioLog : StationTab
 {
     // Radio 0.58.0: room for the callsign, the locator, the time and the note.
     internal const float CardWidth = 268f;
@@ -28,32 +28,16 @@ public class ITab_RadioLog : ITab
     private const float Gap = 8f;
     private const string GuardKey = "The radio's Log tab";
 
-    // The front panel's colours: a rig's dark faceplate and an amber display (agent's choice, from the mock-up the owner approved).
-    private static readonly Color Faceplate = new(0.13f, 0.15f, 0.17f);
-    private static readonly Color FaceplateTop = new(0.17f, 0.19f, 0.22f);
-    private static readonly Color FaceEdge = new(0.29f, 0.32f, 0.35f);
-    private static readonly Color LcdBack = new(0.09f, 0.07f, 0.04f);
-    private static readonly Color Amber = new(1f, 0.70f, 0.28f);
-    private static readonly Color AmberDim = new(0.79f, 0.54f, 0.21f);
-    private static readonly Color CounterBack = new(0f, 0f, 0f, 0.25f);
     private static readonly Color Gilt = new(0.85f, 0.68f, 0.23f);
     private static readonly Color GiltFill = new(0.16f, 0.14f, 0.08f);
     private static readonly Color GiltInk = new(0.95f, 0.89f, 0.74f);
-    private static readonly Color MeterOn = new(0.56f, 0.82f, 0.44f);
-    private static readonly Color MeterOff = new(0.20f, 0.23f, 0.26f);
     private static readonly Color FriendBar = new(0.36f, 0.62f, 0.80f);
     private static readonly Color Neutral = new(0.64f, 0.64f, 0.64f);
 
     private Vector2 scroll;
     private float viewHeight = 600f;
 
-    public ITab_RadioLog()
-    {
-        size = new Vector2(500f, 520f);
-        labelKey = "PhobosRadioLog_Tab";
-    }
-
-    public override bool IsVisible => SelThing?.TryGetComp<CompRadio>()?.Props.isStation == true;
+    public ITab_RadioLog() : base(520f, "PhobosRadioLog_Tab") { }
 
     protected override void FillTab()
     {
@@ -84,8 +68,6 @@ public class ITab_RadioLog : ITab
 
     // ---------- the front panel ----------
 
-    private const float LcdHeight = 76f;
-    private const float CounterHeight = 34f;
     private const float PlaqueHeight = 34f;
 
     /// <summary>The station's front panel: an amber display with the callsign, the time in UTC, the locator, the date and the power sent; the
@@ -95,46 +77,27 @@ public class ITab_RadioLog : ITab
         Map map = station.Map;
         int awards = RadioQsl.Awards.Count;
         int plaqueRows = (awards + 1) / 2;
-        float height = 10f + LcdHeight + 6f + CounterHeight + 10f + (awards > 0 ? plaqueRows * (PlaqueHeight + 6f) : 20f);
+        float height = StationPanel.Margin + StationPanel.LcdHeight + 6f + StationPanel.CounterHeight + 10f + (awards > 0 ? plaqueRows * (PlaqueHeight + 6f) : 20f);
         var panel = new Rect(0f, y, width, height);
-        Widgets.DrawBoxSolid(panel, Faceplate);
-        Widgets.DrawBoxSolid(new Rect(panel.x, panel.y, panel.width, panel.height * 0.4f), FaceplateTop);
-        GUI.color = FaceEdge;
-        Widgets.DrawBox(panel);
-        GUI.color = Color.white;
+        StationPanel.Plate(panel);
 
-        // The display.
-        var lcd = new Rect(panel.x + 10f, panel.y + 10f, panel.width - 20f, LcdHeight);
-        Widgets.DrawBoxSolid(lcd, LcdBack);
-        GUI.color = Color.black;
-        Widgets.DrawBox(lcd);
         string call = QslCalls.Home(map.Tile);
         int abs = Find.TickManager.TicksAbs;
-        using (new TextBlock(GameFont.Medium, TextAnchor.UpperLeft, Amber))
-            Widgets.Label(new Rect(lcd.x + 10f, lcd.y + 4f, lcd.width * 0.62f, 30f), call.Length > 0 ? call : "—");
-        using (new TextBlock(GameFont.Medium, TextAnchor.UpperRight, Amber))
-            Widgets.Label(new Rect(lcd.x, lcd.y + 4f, lcd.width - 10f, 30f), "PhobosRadioLog_PanelUtc".Translate(StationLogbook.Utc(abs).Named("TIME")));
-        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, AmberDim))
-            Widgets.Label(new Rect(lcd.x + 10f, lcd.y + 32f, lcd.width * 0.6f, 18f),
-                "PhobosRadioLog_PanelGrid".Translate(QslCalls.Locator(map.Tile).Named("GRID"), station.LabelShort.Named("STATION")));
-        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperRight, AmberDim))
-            Widgets.Label(new Rect(lcd.x, lcd.y + 32f, lcd.width - 10f, 18f), GenDate.DateFullStringAt(abs, Find.WorldGrid.LongLatOf(map.Tile)));
-        PowerLine(radio, new Rect(lcd.x + 10f, lcd.y + 50f, lcd.width - 20f, 22f));
-        GUI.color = Color.white;
+        Rect lcd = StationPanel.Display(panel, call.Length > 0 ? call : "—", "PhobosRadioLog_PanelUtc".Translate(StationLogbook.Utc(abs).Named("TIME")),
+            "PhobosRadioLog_PanelGrid".Translate(QslCalls.Locator(map.Tile).Named("GRID"), station.LabelShort.Named("STATION")),
+            GenDate.DateFullStringAt(abs, Find.WorldGrid.LongLatOf(map.Tile)));
+        StationPanel.PowerLine(radio, StationPanel.DisplayLine(lcd));
         if (call.Length > 0 && Seen.Wants("radio.log-tab-panel", station)) Seen.Note("radio.log-tab-panel", station, call);
 
-        // The counters.
-        float counterY = lcd.yMax + 6f;
-        float counterWidth = (lcd.width - 3 * 6f) / 4f;
         int friends = map.mapPawns.FreeColonists.Count(p => RadioFriends.Of(p) is { Friend: not null });
-        Counter(new Rect(lcd.x, counterY, counterWidth, CounterHeight), RadioQsl.Cards.Count, "PhobosRadioLog_CountCards".Translate());
-        Counter(new Rect(lcd.x + (counterWidth + 6f), counterY, counterWidth, CounterHeight), awards, "PhobosRadioLog_CountAwards".Translate());
-        Counter(new Rect(lcd.x + 2 * (counterWidth + 6f), counterY, counterWidth, CounterHeight), friends, "PhobosRadioLog_CountFriends".Translate());
-        Counter(new Rect(lcd.x + 3 * (counterWidth + 6f), counterY, counterWidth, CounterHeight), StationLogbook.Reach(map).Count,
-            "PhobosRadioLog_CountReach".Translate());
+        float countersEnd = StationPanel.Counters(lcd, lcd.yMax + 6f,
+            (RadioQsl.Cards.Count, "PhobosRadioLog_CountCards".Translate(), Color.white),
+            (awards, "PhobosRadioLog_CountAwards".Translate(), Color.white),
+            (friends, "PhobosRadioLog_CountFriends".Translate(), Color.white),
+            (StationLogbook.Reach(map).Count, "PhobosRadioLog_CountReach".Translate(), Color.white));
 
         // The awards, two to a row.
-        float plaqueY = counterY + CounterHeight + 10f;
+        float plaqueY = countersEnd + 10f;
         if (awards == 0)
         {
             using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Color.gray))
@@ -147,59 +110,6 @@ public class ITab_RadioLog : ITab
             PhobosRows.Plaque(plaque, RadioLogIcons.Award, RadioQsl.AwardLabel(RadioQsl.Awards[i]), Gilt, GiltFill, GiltInk);
         }
         return panel.yMax + 8f;
-    }
-
-    /// <summary>What the station sends, through its amplifiers: "TX 400 W" in the display, the radio's own power beside it, each amplifier in
-    /// the tooltip. Engineer mode adds the level in dBm.</summary>
-    private static void PowerLine(CompRadio radio, Rect rect)
-    {
-        StationTransmit power = StationLogbook.PowerOf(radio);
-        string watts = Watts(power.PeakWatts);
-        string tx = RadioMod.Settings.displayMode == DisplayMode.Engineer
-            ? "PhobosRadioLog_PanelPowerDbm".Translate(watts.Named("WATTS"), Decibels.FromWatts(Mathf.Max(power.PeakWatts, 0.001f)).ToString("0.0").Named("DBM")).Resolve()
-            : "PhobosRadioLog_PanelPower".Translate(watts.Named("WATTS")).Resolve();
-        float txWidth;
-        using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft, Amber))
-        {
-            txWidth = Text.CalcSize(tx).x + 10f;
-            Widgets.Label(new Rect(rect.x, rect.y, txWidth, rect.height), tx);
-        }
-        bool anyOn = power.Amplifiers.Any(a => a.Powered);
-        string how = power.Amplifiers.Count == 0
-            ? "PhobosRadioLog_PowerRigOnly".Translate(Watts(power.RigWatts).Named("RIG")).Resolve()
-            : anyOn && power.PeakWatts > power.RigWatts
-                ? "PhobosRadioLog_PowerAmplified".Translate(Watts(power.RigWatts).Named("RIG")).Resolve()
-                : "PhobosRadioLog_PowerAmplifierOff".Translate(Watts(power.RigWatts).Named("RIG")).Resolve();
-        using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, AmberDim))
-            Widgets.Label(new Rect(rect.x + txWidth, rect.y, rect.width - txWidth, rect.height), how);
-        if (Mouse.IsOver(rect)) TooltipHandler.TipRegion(rect, PowerTip(power));
-    }
-
-    private static string PowerTip(StationTransmit power)
-    {
-        var tip = new System.Text.StringBuilder();
-        tip.Append("PhobosRadioLog_PowerTip".Translate(Watts(power.PeakWatts).Named("WATTS"), Watts(power.RigWatts).Named("RIG")).Resolve());
-        foreach (AmplifierLine amplifier in power.Amplifiers)
-        {
-            tip.Append("\n\n");
-            tip.Append(amplifier.Powered
-                ? "PhobosRadioLog_PowerTipAmplifier".Translate(amplifier.Thing.LabelCap.Named("AMPLIFIER"), Watts(amplifier.Watts).Named("OUTPUT"),
-                    Watts(amplifier.RatedWatts).Named("RATED")).Resolve()
-                : "PhobosRadioLog_PowerTipAmplifierOff".Translate(amplifier.Thing.LabelCap.Named("AMPLIFIER")).Resolve());
-        }
-        return tip.ToString();
-    }
-
-    /// <summary>Watts as the display shows them: whole watts, or one decimal below ten (a hand-held's 5 W, a QRP rig's 0.5 W).</summary>
-    private static string Watts(float watts) => watts >= 10f ? watts.ToString("0") : watts.ToString("0.#");
-
-    private static void Counter(Rect rect, int count, string label)
-    {
-        Widgets.DrawBoxSolid(rect, CounterBack);
-        using (new TextBlock(GameFont.Small, TextAnchor.UpperCenter))
-            Widgets.Label(new Rect(rect.x, rect.y + 1f, rect.width, 20f), "<b>" + count + "</b>");
-        using (new TextBlock(GameFont.Tiny, TextAnchor.LowerCenter, ColoredText.SubtleGrayColor))
-            Widgets.Label(new Rect(rect.x, rect.y, rect.width, rect.height - 1f), label);
     }
 
     // ---------- the cards ----------
@@ -218,7 +128,7 @@ public class ITab_RadioLog : ITab
         if (RadioSstv.Album.Count > 0 && Widgets.ButtonText(new Rect(width - 2f * AlbumWidth - 52f, barY + 2f, AlbumWidth, PhobosRows.SectionHeight - 4f),
                 "PhobosRadioSstv_OpenAlbum".Translate(RadioSstv.Album.Count.Named("COUNT"))))
             Find.WindowStack.Add(new Dialog_SstvAlbum());
-        if (count == 0) return DimLine(width, y, "PhobosRadioLog_NoCards".Translate());
+        if (count == 0) return StationPanel.DimLine(width, y, "PhobosRadioLog_NoCards".Translate());
         int perRow = Mathf.Max(1, (int)((width + Gap) / (CardWidth + Gap)));
         for (int i = 0; i < count; i++)
         {
@@ -239,7 +149,7 @@ public class ITab_RadioLog : ITab
         foreach (Pawn colonist in map.mapPawns.FreeColonists)
             if (RadioFriends.Of(colonist) is { Friend: not null } friendship) held.Add((colonist, friendship));
         y = PhobosRows.SectionBar(y, width, RadioLogIcons.Friends, "PhobosRadioLog_Friends".Translate(), held.Count.ToString());
-        if (held.Count == 0) return DimLine(width, y, "PhobosRadioLog_NoFriends".Translate());
+        if (held.Count == 0) return StationPanel.DimLine(width, y, "PhobosRadioLog_NoFriends".Translate());
         RadioRulesDef rules = RadioRulesDef.Current;
         for (int i = 0; i < held.Count; i++)
         {
@@ -283,13 +193,12 @@ public class ITab_RadioLog : ITab
     // ---------- settlements in reach ----------
 
     private const float ReachRowHeight = 42f;
-    private const float MeterWidth = 62f;
 
     private static float Reach(Map map, float width, float y)
     {
         IReadOnlyList<ReachRow> rows = StationLogbook.Reach(map);
         y = PhobosRows.SectionBar(y, width, RadioLogIcons.Reach, "PhobosRadioLog_InReach".Translate(), rows.Count.ToString());
-        if (rows.Count == 0) return DimLine(width, y, "PhobosRadioLog_NoneInReach".Translate());
+        if (rows.Count == 0) return StationPanel.DimLine(width, y, "PhobosRadioLog_NoneInReach".Translate());
         for (int i = 0; i < rows.Count; i++)
         {
             ReachRow reach = rows[i];
@@ -302,7 +211,7 @@ public class ITab_RadioLog : ITab
             FactionIcon(faction, new Rect(9f, y + 9f, 24f, 24f));
 
             float x = 40f;
-            float textRight = width - MeterWidth - 34f;
+            float textRight = width - StationPanel.MeterWidth - 34f;
             string name = faction.Name.Colorize(faction.Color);
             float nameWidth;
             using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft))
@@ -329,9 +238,9 @@ public class ITab_RadioLog : ITab
             if (link.Relays > 0 && tagX < textRight)
                 tagX += PhobosRows.Tag(tagX, lineY, link.Relays == 1 ? "PhobosRadioLog_ViaOne".Translate() : "PhobosRadioLog_ViaMany".Translate(link.Relays.Named("COUNT"))) + 4f;
             if (link.TransmitWatts > 0f && tagX < textRight)
-                PhobosRows.Tag(tagX, lineY, "PhobosRadioLog_SentAt".Translate(Watts(link.TransmitWatts).Named("WATTS")));
+                PhobosRows.Tag(tagX, lineY, "PhobosRadioLog_SentAt".Translate(StationPanel.Watts(link.TransmitWatts).Named("WATTS")));
 
-            Meter(new Rect(width - MeterWidth - 10f, y + 6f, MeterWidth, 30f), link);
+            Meter(new Rect(width - StationPanel.MeterWidth - 10f, y + 6f, StationPanel.MeterWidth, 30f), link);
             if (Mouse.IsOver(row)) TooltipHandler.TipRegion(row, ReachTip(link));
             if (Widgets.ButtonInvisible(row)) CameraJumper.TryJumpAndSelect(link.Settlement);
             y += ReachRowHeight;
@@ -339,47 +248,23 @@ public class ITab_RadioLog : ITab
         return y + 6f;
     }
 
-    /// <summary>The S-meter: bars, and under them the reading (Operator), the reading and the level in dBm (Engineer), or a word (Plain, which
-    /// never shows a decibel).</summary>
+    /// <summary>The S-meter for a settlement's link, where the reach search worked one out.</summary>
     private static void Meter(Rect rect, FactionDoctorLink link)
     {
         if (StationLogbook.Meter(link) is not { } reading) return;
-        PhobosRows.SegmentMeter(new Rect(rect.x, rect.y, rect.width, 14f), reading.Lit, SMeter.Segments, 9, MeterOn, PhobosWidgets.Bad, MeterOff);
-        string label = RadioMod.Settings.displayMode == DisplayMode.Plain ? PlainWords(reading) : ReadingText(reading);
-        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperRight, Amber))
-            Widgets.Label(new Rect(rect.x - 30f, rect.y + 15f, rect.width + 30f, 16f), label);
+        StationPanel.Meter(rect, reading);
         if (Seen.Wants("radio.log-tab-smeter", null, reading.AtOrOverS9 ? "over-s9" : "below-s9"))
-            Seen.Note("radio.log-tab-smeter", null, link.Settlement.LabelCap + ": " + ReadingText(reading), reading.AtOrOverS9 ? "over-s9" : "below-s9",
+            Seen.Note("radio.log-tab-smeter", null, link.Settlement.LabelCap + ": " + StationPanel.ReadingText(reading), reading.AtOrOverS9 ? "over-s9" : "below-s9",
                 new[] { new KeyValuePair<string, double>("receivedDbm", link.ReceivedDbm), new KeyValuePair<string, double>("units", reading.Units) });
     }
-
-    private static string ReadingText(SReading reading) =>
-        reading.Units < 1 ? "PhobosRadioLog_SBelowOne".Translate().Resolve()
-        : reading.OverDb > 0 ? "PhobosRadioLog_SOver".Translate(reading.OverDb.Named("OVER")).Resolve()
-        : "PhobosRadioLog_SUnits".Translate(reading.Units.Named("UNITS")).Resolve();
-
-    private static string PlainWords(SReading reading) => SMeter.PlainStrength(reading) switch
-    {
-        0 => "PhobosRadioLog_Plain0".Translate().Resolve(),
-        1 => "PhobosRadioLog_Plain1".Translate().Resolve(),
-        2 => "PhobosRadioLog_Plain2".Translate().Resolve(),
-        3 => "PhobosRadioLog_Plain3".Translate().Resolve(),
-        _ => "PhobosRadioLog_Plain4".Translate().Resolve(),
-    };
 
     private static string ReachTip(FactionDoctorLink link)
     {
         string place = link.Settlement.LabelCap;
         string tip = "PhobosRadioLog_ReachTipJump".Translate(place.Named("PLACE")).Resolve();
-        if (StationLogbook.Meter(link) is not { } reading) return tip;
-        string meter = RadioMod.Settings.displayMode switch
-        {
-            DisplayMode.Plain => "PhobosRadioLog_MeterTipPlain".Translate(place.Named("PLACE"), PlainWords(reading).Named("WORDS")).Resolve(),
-            DisplayMode.Operator => "PhobosRadioLog_MeterTipOperator".Translate(place.Named("PLACE"), ReadingText(reading).Named("READING")).Resolve(),
-            _ => "PhobosRadioLog_MeterTipEngineer".Translate(place.Named("PLACE"), ReadingText(reading).Named("READING"), link.ReceivedDbm.ToString("0").Named("DBM"),
-                SMeter.S9Dbm(link.Band!.centreMHz).ToString("0").Named("S9"), SMeter.DbPerUnit.ToString("0").Named("STEP")).Resolve(),
-        };
-        return meter + "\n\n" + tip;
+        return StationLogbook.Meter(link) is { } reading
+            ? StationPanel.MeterTip(reading, place, link.ReceivedDbm, link.Band!.centreMHz) + "\n\n" + tip
+            : tip;
     }
 
     /// <summary>A faction's icon in its colour, as the game's Factions tab draws it.</summary>
@@ -389,17 +274,6 @@ public class ITab_RadioLog : ITab
         GUI.color = faction.Color;
         GUI.DrawTexture(rect, icon, ScaleMode.ScaleToFit);
         GUI.color = Color.white;
-    }
-
-    private static float DimLine(float width, float y, string text)
-    {
-        float height;
-        using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, Color.gray))
-        {
-            height = Text.CalcHeight(text, width - 12f);
-            Widgets.Label(new Rect(6f, y, width - 12f, height), text);
-        }
-        return y + height + 8f;
     }
 
     // ---------- the log ----------
@@ -445,7 +319,7 @@ public class ITab_RadioLog : ITab
         if (PhobosRows.Toggle(new Rect(toggleX + ToggleWidth + 2f, barY + 3f, ToggleWidth, PhobosRows.SectionHeight - 6f), "PhobosRadioLog_ViewLogbook".Translate(), columns,
                 "PhobosRadioLog_ViewLogbookTip".Translate()))
             RadioMod.RememberLogbookColumns(true);
-        if (RadioLog.Entries.Count == 0) return DimLine(width, y, "PhobosRadioLog_NoEntries".Translate());
+        if (RadioLog.Entries.Count == 0) return StationPanel.DimLine(width, y, "PhobosRadioLog_NoEntries".Translate());
 
         if (laidVersion != RadioLog.Version || laidWidth != width || laidColumns != columns || laidMap != station.Map) LayOut(station.Map, width, columns);
         if (Seen.Wants("radio.log-tab-view", station, columns ? "columns" : "by-day"))
@@ -563,7 +437,7 @@ public class ITab_RadioLog : ITab
                     entry.Band?.LabelCap.Resolve() ?? "",
                     entry.Mode?.label ?? "",
                     entry.Report,
-                    entry.Watts > 0f ? Watts(entry.Watts) : "",
+                    entry.Watts > 0f ? StationPanel.Watts(entry.Watts) : "",
                 };
                 float rowHeight;
                 using (new TextBlock(GameFont.Tiny)) rowHeight = Mathf.Max(Text.CalcHeight(text, remarksWidth) + 4f, 18f);
