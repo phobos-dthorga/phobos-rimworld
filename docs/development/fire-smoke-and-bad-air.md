@@ -1,7 +1,8 @@
 # Fire, smoke and bad air: people, animals, insects and vehicles take notice (2 Dec 2026)
 
 **Status (2 Dec 2026):** built in D'thorga Framework 0.403.0 and D'thorga Medical 0.43.0, not yet tested in game (rows 981 to 985). Not
-built: a flare-up when a starved room is opened, and airway burns and eschar for animals (both in `config/decisions.json`).
+built: a flare-up when a starved room is opened, and airway burns and eschar for animals (both in `config/decisions.json`),
+and the ideas under [Where it could go next](#where-it-could-go-next).
 
 ## Where it came from
 
@@ -28,6 +29,11 @@ The owner, 2 Dec 2026, four things in one message:
 **Yes, with one correction: smoke does not put a fire out, a lack of air does.** In a closed room the two come together, because the fire
 that fills the room with smoke is using up its air. So the fire starves by the air it has used. The smoke and the carbon monoxide stay
 behind after it is out, which is the dangerous part.
+
+**Why the room's gas and not the smoke itself.** The owner had thought of starving fires by their smoke, for performance, and on hearing how it
+was built: "we'll see how this bad air works out instead" (2 Dec 2026). The room's carbon monoxide is one number per room that the Framework
+already works out, and each fire looks it up when the game updates it, every 150 ticks. Smoke is kept cell by cell, and Combat Extended's is a
+thing on each smoky cell, so judging a room by it means adding them up. Smoke is the fallback where our carbon monoxide is switched off.
 
 ## The four questions
 
@@ -117,6 +123,20 @@ they get out, and leaving fleeing to people and animals.
 - **Work another mod adds** with its own "any danger" answer may still send someone in; they then turn round and leave.
 - **Engine exhaust in a closed room** counts as used-up air too, since it is the same gas.
 - **Other factions' people** keep out by the game's same question, except while a raid or a visit leads them.
+
+## Where it could go next
+
+**Ideas only, nothing built or decided** (2 Dec 2026). The owner: "Maybe we can even expand from it in other ways, actually", and yes to
+writing these down. All five are the agent's proposals. **Agent lean: wait until the owner has seen a few fires with this version**, since its
+limits are authored and may move, then tox gas first. Each needs its four questions and its risk graded before it is built.
+
+| # | Idea | What it would reuse | What it still needs |
+| --- | --- | --- | --- |
+| BA1 | **Tox gas as bad air**: people keep out of it and get out of it | The region list, the danger answer, the way out and the alert | A third reading and limit, through the filter mask rule; a look at what the game and other mods already do about it. It is often outdoors, where the list has hardly been needed, so its cost must be looked at |
+| BA2 | **Workshop fumes and hydrogen**: a badly aired workshop is a place people will not work in, and the alert says why | The same, once those gases exist | The gases and the vents of [ventilation and hydrogen](ventilation-and-hydrogen.md), which the owner deferred on 7 Nov 2026. Without vents the only answer is an open door |
+| BA3 | **Smothering a fire on purpose**: a system floods a sealed room with carbon dioxide or another inert gas | `FireAirRule` and the room gases; the way out for whoever is inside | A room gas of its own that starves fire and suffocates people, a building with a refill, an alarm before it goes off. **High risk: it can kill everyone in the room**, so by the owner's rule its automatic release starts off |
+| BA4 | **Smoking out raiders**: enemies holed up in a closed room break for the door | The way out, which today leaves out anyone with a raid to follow | When a raider gives up the raid's orders for air, and what they do once out. It touches combat, so it needs its own setting |
+| BA5 | **Stale air in old, sealed places**: ancient vaults and deep caves are foul until opened up | The room gases, the alert, sealed helmets | What fills such a room when the map is made, and a sign of it before anyone walks in. It must not break the owner's rule of no oxygen model: the foul air is a gas that is there, never oxygen that is missing |
 
 ## What a next game would need
 
