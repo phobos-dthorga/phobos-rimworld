@@ -1,8 +1,7 @@
 # Fire, smoke and bad air: people, animals, insects and vehicles take notice (2 Dec 2026)
 
-**Status (2 Dec 2026):** built in D'thorga Framework 0.403.0 and D'thorga Medical 0.43.0, not yet tested in game (rows 981 to 985). Not
-built: a flare-up when a starved room is opened, and airway burns and eschar for animals (both in `config/decisions.json`),
-and the ideas under [Where it could go next](#where-it-could-go-next).
+**Status (3 Dec 2026):** built in D'thorga Framework 0.403.0 and D'thorga Medical 0.43.0, with airway burns and eschar for animals in
+Medical 0.44.0; not yet tested in game (rows 981 to 985 and 1020). Not built: a flare-up when a starved room is opened (next), and the ideas under [Where it could go next](#where-it-could-go-next).
 
 ## Where it came from
 
@@ -89,7 +88,13 @@ above are authored for play and are not derived from it.
 - **Insects** take the acute smoke condition alone, at 0.4 of a person's rate, from smoke past 0.1 or used-up air past 0.3, whichever is
   worse (authored). Insects carry no oxygen in their blood, so carbon monoxide itself hardly touches them; it stands here for used-up air.
   It applies beside Combat Extended too, since its own condition leaves them out. They hold their hive and do not flee.
-- **Switching the animals' setting off** takes burn load and burn shock off them at the next look; lungs and blood heal as usual.
+- **Burned throats and tightening limbs** (Medical 0.44.0; the owner's answer of 3 Dec 2026, "Yes, with the operations for animals too",
+  over the agent's lean of leaving them to people). The same rules as for people, on every animal with lungs, wild ones too. **Both
+  operations are ordered by the player**: the doctors queue them by themselves only for people. So a message names one of the player's own
+  animals when it gets either, as nothing else would: the game's alert for a life in danger watches people. A breathing tube stays
+  people's. **Risk: moderate** [A]: hours of warning for the throat, and about half a day for the limb. The animals' setting covers it.
+- **Switching the animals' setting off** takes burn load, burn shock and eschar off them at the next look; lungs, throats and blood heal
+  as usual.
 - **The void's creatures and mechanoids** are left out: nothing says they breathe.
 - An animal's toxic environment resistance is its body's, not a filter's, so it stops none of this.
 

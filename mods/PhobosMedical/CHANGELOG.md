@@ -21,6 +21,21 @@ entry says the owner tested it.
   changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.44.0] - 2026-12-03 - Draft
+
+The owner's answers of 3 December 2026
+
+### Added
+
+- **Animals get burned throats and tightening limbs**, as people do, and the tracheotomy and the escharotomy work on them. A message
+  tells you when one of your own needs either; order it on the animal's health tab. Covered by the setting for animals and insects.
+  Not yet tested in game.
+
+### Changed
+
+- **The button for replacing missing parts is on every patient**, beside the one for operations, so you can set someone before they lose
+  a part. It showed only on someone missing one. Not yet tested in game.
+
 ## [0.43.0] - 2026-12-02 - Draft
 
 Animals and insects in fires

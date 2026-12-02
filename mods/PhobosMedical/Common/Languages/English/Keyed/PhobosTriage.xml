@@ -39,7 +39,7 @@
   <PhobosTriage_AuthorityLifeSavingAndCrippling>to save life or a limb</PhobosTriage_AuthorityLifeSavingAndCrippling>
   <PhobosTriage_AuthorityAnyRepair>for any repair</PhobosTriage_AuthorityAnyRepair>
 
-  <PhobosTriage_SettingPartsGroupDesc>The doctors fit a replacement part where a body part is missing, from what you have in stock. Each person missing a part also has a button of their own.</PhobosTriage_SettingPartsGroupDesc>
+  <PhobosTriage_SettingPartsGroupDesc>The doctors fit a replacement part where a body part is missing, from what you have in stock. Each person also has a button of their own, so you can set someone before they lose a part.</PhobosTriage_SettingPartsGroupDesc>
   <PhobosTriage_SettingPartsGrade>The lowest grade of part they may fit</PhobosTriage_SettingPartsGrade>
   <PhobosTriage_SettingPartsGradeDesc>Parts below this wait for your own order. Of the parts good enough, the doctors fit the one most likely to go well, then the cheapest, so better parts are kept for when you choose. Natural parts, such as a kidney in stock, count as prosthetic grade.</PhobosTriage_SettingPartsGradeDesc>
   <PhobosTriage_PartGradeMakeshift>Anything that fills the gap</PhobosTriage_PartGradeMakeshift>
@@ -52,7 +52,7 @@
   <PhobosTriage_SettingPartsBeliefsDesc>Someone whose beliefs object to artificial parts, a body purist for one, is given only natural ones. Off, they get whatever qualifies, and may be unhappy with it.</PhobosTriage_SettingPartsBeliefsDesc>
 
   <PhobosTriage_PartsLabel>Replace missing parts: {CHOICE}</PhobosTriage_PartsLabel>
-  <PhobosTriage_PartsDesc>Whether the doctors fit a replacement part where this person is missing one, from what you have in stock, without your orders. Bills they queue appear in the operations list like any other and are withdrawn if the part grows back; bills you add are never touched.</PhobosTriage_PartsDesc>
+  <PhobosTriage_PartsDesc>Whether the doctors fit a replacement part where this person is missing one, now or later, from what you have in stock, without your orders. Bills they queue appear in the operations list like any other and are withdrawn if the part grows back; bills you add are never touched.</PhobosTriage_PartsDesc>
   <PhobosTriage_PartsOff>no</PhobosTriage_PartsOff>
   <PhobosTriage_PartsOn>yes</PhobosTriage_PartsOn>
 

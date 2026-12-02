@@ -9,8 +9,8 @@ namespace Phobos.BurnsAndSmoke.Givers;
 /// <summary>
 /// The one engine hook: the game calls every hediff giver in a race's giver sets every 60 ticks per pawn, and tells it about
 /// every condition added. This one is patched into the OrganicStandard set, so it reaches every flesh race, and works on people,
-/// and on animals and insects while their setting is on (Medical 0.43.0: no airway burns, eschar or caustic gas, whose care is for
-/// people), that have burns, are burning, carry one of our conditions, or stand in smoke or carbon monoxide: everyone else costs a few
+/// and on animals and insects while their setting is on (Medical 0.43.0; airway burns and eschar for animals from 0.44.0, caustic gas
+/// for people only), that have burns, are burning, carry one of our conditions, or stand in smoke or carbon monoxide: everyone else costs a few
 /// comparisons. Every pass recomputes the burn load and shock, applies smoke and carbon monoxide, rolls the airway burn, and forms or releases eschar on deeply burned limbs.
 /// </summary>
 public class HediffGiver_PhobosBurns : HediffGiver
@@ -30,6 +30,7 @@ public class HediffGiver_PhobosBurns : HediffGiver
         if (!person && !settings.creatures)
         {
             BurnLoadService.Clear(pawn);
+            EscharService.Clear(pawn);
             return;
         }
         if (BadAir.IsInsect(pawn))
@@ -42,16 +43,20 @@ public class HediffGiver_PhobosBurns : HediffGiver
         float hours = interval / 2500f;
         BurnLoadService.Recompute(pawn, rules, settings, days);
         SmokeExposureService.Apply(pawn, rules, settings, hours);
-        if (!person) return;
         AirwayService.Apply(pawn, rules, settings);
         EscharService.Apply(pawn, rules, settings);
+        if (!person) return;
         CausticService.Apply(pawn, rules, settings, interval);
         CausticService.CheckWashing(pawn, settings);
     }
 
     public override bool OnHediffAdded(Pawn pawn, Hediff hediff)
     {
-        if (!pawn.RaceProps.Humanlike) return false;
+        if (!pawn.RaceProps.Humanlike)
+        {
+            if (BurnsAndSmokeMod.Settings.creatures && BadAir.HasLungs(pawn)) AirwayService.NoteHediffAdded(pawn, hediff);
+            return false;
+        }
         AirwayService.NoteHediffAdded(pawn, hediff);
         ChemicalService.NoteHediffAdded(pawn, hediff);
         return false;

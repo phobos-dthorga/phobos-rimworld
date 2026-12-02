@@ -9,7 +9,7 @@
     <defName>PhobosBurns_Eschar</defName>
     <label>constricting eschar</label>
     <labelNoun>a constricting eschar</labelNoun>
-    <description>Deep burns all round this limb have hardened into a leathery crust that cannot stretch. As the flesh beneath swells, it squeezes the limb tighter, until blood can no longer reach the hand or foot. A doctor can cut through the crust (an escharotomy) to release it. Left alone, the limb is slowly starved and can be lost.</description>
+    <description>Deep burns all round this limb have hardened into a leathery crust that cannot stretch. As the flesh beneath swells, it squeezes the limb tighter, until blood can no longer reach the end of it. A doctor can cut through the crust (an escharotomy) to release it. Left alone, the limb is slowly starved and can be lost.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.9, 0.55, 0.3)</defaultLabelColor>
     <initialSeverity>0.05</initialSeverity>

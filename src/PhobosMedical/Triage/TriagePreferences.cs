@@ -20,12 +20,12 @@ public static class TriagePreferences
 
     /// <summary>
     /// Whether the doctors fit a replacement part where a body part is missing (Medical 0.40.0): off or on, the default from the person's
-    /// group. Shown only on someone missing a part, so it never crowds the bar of a whole colonist; the group settings cover the rest.
+    /// group. On every patient (Medical 0.44.0, the owner's answer "Always, on every patient"), so someone can be set before they lose one.
     /// </summary>
     public static readonly PatientPreference Parts = new(
         "PhobosTriage_Parts", "PhobosTriage_PartsLabel", "PhobosTriage_PartsDesc",
         new[] { "PhobosTriage_PartsOff", "PhobosTriage_PartsOn" },
-        PartsDefaultFor, applies: PartPlanner.MissesAPart, iconPath: PartsIconPath);
+        PartsDefaultFor, iconPath: PartsIconPath);
 
     /// <summary>The game's own picture of a body part in its case, as on every prosthetic and bionic item; a missing texture falls back to
     /// the framework's default.</summary>

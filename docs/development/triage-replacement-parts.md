@@ -1,6 +1,6 @@
 # Doctors replace missing body parts (1 Dec 2026)
 
-**Status (1 Dec 2026):** built in D'thorga Medical 0.40.0, not yet tested in game (row 910).
+**Status (3 Dec 2026):** built in D'thorga Medical 0.40.0, its button on every patient from 0.44.0; not yet tested in game (rows 910, 1019).
 
 ## Where it came from
 
@@ -88,8 +88,8 @@ says when one is queued. **Off by default all the same, by the owner's card.**
 - **Withdrawn** at the next pass (every 250 ticks) once the part is no longer missing (a regeneration serum grew it back), the
   person's switch is off, the grade setting rises above the part, or their beliefs now object. **Known limit:** a bill could still
   reach a doctor in the seconds between a part growing back and the next pass.
-- **The per-person button shows only on someone missing a part** (agent choice, recorded in `config/decisions.json`), so it never
-  crowds every colonist's bar; the group settings cover everyone in advance. Its icon is the game's own body-part item picture
+- **The per-person button shows on every patient** from 0.44.0 (the owner's answer of 3 Dec 2026, "Always, on every patient", over the
+  agent's lean of only when a part is missing, as 0.40.0 built it), so someone can be set before they lose a part. Its icon is the game's own body-part item picture
   (`Things/Item/Health/HealthItem`), as on every prosthetic and bionic item; an icon of our own can join a night run.
 - **Refusals** say why in the triage line, never as a message (a missing part is no emergency): "every part known for it is below the
   grade you allow" and "their beliefs forbid an artificial part" join Triage's reasons.

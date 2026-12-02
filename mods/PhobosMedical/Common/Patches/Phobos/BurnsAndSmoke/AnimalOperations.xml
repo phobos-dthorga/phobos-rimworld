@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The tracheotomy and the escharotomy on animals (Medical 0.44.0, the owner's answer of 3 Dec 2026). Every animal's operations come
+       from this base, as the game's own do; each is offered only on an animal that has the condition. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[@Name="AnimalThingBase"]/recipes</xpath>
+    <value>
+      <li>PhobosBurns_Tracheotomy</li>
+      <li>PhobosBurns_Escharotomy</li>
+    </value>
+  </Operation>
+</Patch>

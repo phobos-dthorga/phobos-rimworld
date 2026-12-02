@@ -23,7 +23,7 @@ guide's Medical chapter](../../player-guide/medical.md).
 - **Burns and smoke hang on one hediff giver.** `HediffGiver_PhobosBurns`, in the game's `OrganicStandard` set (every 60 ticks
   per flesh pawn), acts once per 300 ticks, and only for someone burned, burning, carrying one of
   our conditions, or in smoke, carbon monoxide or tox gas. **Animals** (0.43.0, a setting) take burn load, burn shock, smoke and carbon
-  monoxide; **insects** only the acute smoke condition; airway burns, eschar, acid and tox gas stay people only
+  monoxide, and airway burns and eschar from 0.44.0; **insects** only the acute smoke condition; acid and tox gas stay people only
   ([fire, smoke and bad air](../fire-smoke-and-bad-air.md)).
 - **The burned fraction and burn shock are derived, never trusted from the save.** Each pass reads the burns the pawn has and
   writes both conditions afresh. Tending, healing and Combat Extended's separate burns are all seen.
@@ -94,6 +94,9 @@ All three qualities are authored. A drip never replaces better fluids.
 - **The tracheotomy** (Medicine 6, 2 % death on failure) removes the airway burn and leaves a tracheostomy for five days
   (`Recipe_PhobosRemoveAddHediff`, since the game's own remove surgery does not apply `addsHediff` in 1.7). No research alone;
   More Injuries' Emergency Medicine with it.
+- **On an animal** (0.44.0) the burn sits on the neck, or on the head of a body with none (a snake, a tortoise), and burns on
+  anything that hangs from it count as head and neck burns. Both operations are in `AnimalThingBase`'s recipes; the player orders them,
+  since triage looks after people, and `AnimalCare` sends one message for an animal of theirs.
 
 ### Deep burns on a limb: eschar and the escharotomy
 
@@ -102,7 +105,7 @@ cutting the crust releases it ([NCBI Bookshelf NBK482120, "Escharotomy"](https:/
 has depth but not "all round", so the stand-in is a labelled simplification.
 
 - **It forms** when the open burn damage on an arm or leg reaches 60 % of the limb's health. A limb is found by its tags, so any
-  race's limbs count.
+  race's limbs count, an animal's among them (0.44.0); never the body itself (a snake's).
 - **It tightens** from 0.05 at 1.5 a day (authored): tight, constricting from 0.4, cutting off blood from 0.7 (part efficiency
   -0.7, which triage counts as crippling). It goes once the limb's burns heal below the mark.
 - **Without More Injuries**, a tight eschar deals ischaemic damage once an hour, up to 0.4 at the tightest (authored: a human leg
@@ -637,7 +640,7 @@ Every tie-in is in the [tie-in register](../tie-in-register.md). None is require
 
 ## Limits and known gaps
 
-- **Animals** get no burn load, shock, airway, eschar, smoke or caustic harm; they only move away from heat.
+- **Animals** get no acid or caustic harm, and nobody queues their operations but the player.
 - **A stump past 1.5 days counts as tended**, tended or not; a late tend drops its weight at once. Coverage stands in for skin
   area.
 - **Carbon monoxide is inferred** from smoke and enclosure when the Framework's gas is not running.

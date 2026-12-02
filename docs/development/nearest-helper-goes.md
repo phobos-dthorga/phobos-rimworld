@@ -48,7 +48,8 @@ register of other authors' faults.
   Rescue's treating, capturing and carrying.
 
 **Agent choices, for the owner to revise:** 50 cells, half the distance, half an hour, a tenth of the time left (the last three in the
-triage rules Def), and calling the nearer person off work by default (`config/decisions.json`).
+triage rules Def), and calling the nearer person off work by default,
+which the owner confirmed on 3 Dec 2026 ("Drop it in an emergency").
 
 ## The risk, graded
 

@@ -7,7 +7,7 @@ neither is required.
 One of House D'thorga's mods (also spelt dthorga). **How to play it is in the player guide's [medical
 chapter](../../docs/player-guide/medical.md)**; this README holds the gotchas, the settings and the links.
 
-Version 0.43.0, built 2 December 2026 for House D'thorga. **Partly tested in game:** the owner has tested radiation control on
+Version 0.44.0, built 3 December 2026 for House D'thorga. **Partly tested in game:** the owner has tested radiation control on
 D'thorga Medical (11 November 2026), burns, dosing, the oxygen concentrator, the burn unit bed and the save bridge on the five
 mods it replaced (3 to 6 November 2026), and, on D'thorga Medical itself, doctors' work with many wounded, field care giving way to
 the carry, and, with Rimatomics, radiation sickness running its real course and converting once. Everything else is not yet tested
@@ -38,8 +38,8 @@ in game, nor is the merged mod as a whole.
     act at once.
   - **How far the doctors may operate without orders**: to save life, by default, for colonists, slaves and prisoners; never for
     guests. Each person also has a button.
-  - **Replacing missing body parts is off for everyone** until you switch it on by group (Triage settings) or with the button on
-    someone missing a part. Then the doctors fit prosthetic grade or better from stock by default.
+  - **Replacing missing body parts is off for everyone** until you switch it on by group (Triage settings) or with each
+    person's own button. Then the doctors fit prosthetic grade or better from stock by default.
   - **How much to show** is Plain: no percentages or hours. Operator or Engineer show the figures.
 - **Safe to add to a running colony.** A colony that had already done the research one of this mod's projects replaced gets that
   project free, once.
@@ -105,7 +105,7 @@ this page to defaults** at the bottom of a page.
 | Acid keeps burning until it is washed off | Acid on the skin deepens the burns until rinsed at a safety shower | On |
 | Smoke inhalation | Breathing smoke damages the lungs for days | On |
 | Carbon monoxide | Fires in closed rooms make carbon monoxide | On |
-| Animals and insects suffer too | Animals take smoke, carbon monoxide and burn shock as people do; insects choke on thick smoke and used-up air | On |
+| Animals and insects suffer too | Animals take smoke, carbon monoxide, burn shock, burned throats and tightening limbs as people do; insects choke on thick smoke and used-up air | On |
 | Also apply this mod's smoke inhalation with Combat Extended | Shown only with Combat Extended. Off: Combat Extended's own condition is the one that applies | Off |
 | Coughing | People with smoke, burned or stung airways cough now and then. Stays quiet by itself while another mod gives coughs, and names it | On |
 | Fires heat the air around them in the open | Each fire in the open heats the cells around it | On |

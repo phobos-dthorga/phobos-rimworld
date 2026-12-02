@@ -16,18 +16,6 @@ public static class PartPlanner
     /// <summary>A body part gone with nothing fitted over it: the game marks only the topmost part of what was lost.</summary>
     public static bool Replaceable(Pawn pawn, BodyPartRecord part) => !pawn.health.hediffSet.PartOrAnyAncestorHasDirectlyAddedParts(part);
 
-    /// <summary>Whether the person is missing a part a replacement could fill: the per-person button shows only then.</summary>
-    public static bool MissesAPart(Pawn pawn)
-    {
-        List<Hediff>? hediffs = pawn.health?.hediffSet?.hediffs;
-        if (hediffs == null) return false;
-        for (int i = 0; i < hediffs.Count; i++)
-        {
-            if (hediffs[i] is Hediff_MissingPart { Part: { } part } && Replaceable(pawn, part)) return true;
-        }
-        return false;
-    }
-
     /// <summary>Whether this very part is still missing, with nothing fitted over it.</summary>
     public static bool StillMissing(Pawn pawn, BodyPartRecord part)
     {

@@ -86,8 +86,9 @@ and get them out of the smoke.
   them twice. Carbon monoxide and a closing airway feed More Injuries' hypoxia and brain damage.
 - **With Combat Extended's smoke running**, its smoke inhalation is the one you see; this mod adds the lasting lung damage and the
   carbon monoxide on top.
-- **Animals suffer too**: smoke, carbon monoxide and burn shock, the smallest first. Give a barn a door they can use. Airway burns,
-  the hard burned skin that squeezes a limb, and tox gas harm stay people only.
+- **Animals suffer too**: smoke, carbon monoxide and burn shock, the smallest first. Give a barn a door they can use. Their
+  throats can swell shut and their burned legs tighten as people's do: **a message tells you of your own animals, and you order the
+  tracheotomy or escharotomy on their health tab** (the doctors queue those by themselves only for people). Tox gas harm stays people only.
 - **Insects choke** on thick smoke and used-up air, so a fire in a closed cave can smoke out a hive. They do not run.
 
 **Hold Alt over a cell** to see its temperature near a fire. A full-size fire in the open adds about 600 degrees at the flame, 150
@@ -246,7 +247,7 @@ its name.
   give one from stock, but only when the serum would mend the very condition killing them (it mends whatever the game judges worst).
   A letter tells you, so a 1,300-silver item is never spent without your knowing.
 - **Replacement parts for missing body parts**, if you switch them on (Settings, Triage, Replacement parts; **off for everyone by
-  default**): by group, and with a button on anyone missing a part. The doctors fit a part from stock where a leg, hand, eye or organ
+  default**): by group, and with a button on each person, whole or not. The doctors fit a part from stock where a leg, hand, eye or organ
   is gone, never cutting off a part someone still has. **You set the lowest grade they may fit** (anything that fills the gap,
   prosthetic, bionic or archotech; prosthetic by default); of the parts good enough they fit the cheapest, so your best parts wait for
   your own orders. Natural organs in stock count too. **Someone whose beliefs object to artificial parts** (a body purist) gets only

@@ -218,6 +218,10 @@
       "someone caught in it gets out": ["framework.bad-air-left"]}},
     "982": {"parts": {"a fire runs short of air": ["framework.fire-starved"]}},
     "983": {"parts": {"an animal breathes carbon monoxide": ["medical.animal-in-smoke"]}},
+    "1020": {"parts": {
+      "a burned throat": ["medical.animal-airway"],
+      "a tightening limb": ["medical.animal-eschar"]
+    }},
     "984": {"parts": {"an insect chokes": ["medical.insect-in-smoke"]}},
     "985": {"parts": {"a place near a fire is refused": ["vehicles.vaw-fire-parking"],
       "a trip is sent elsewhere": ["vehicles.vaw-fire-redirected"]}},

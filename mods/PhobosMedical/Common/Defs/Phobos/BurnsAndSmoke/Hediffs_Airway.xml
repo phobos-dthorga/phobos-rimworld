@@ -99,7 +99,7 @@
     <defName>PhobosBurns_Tracheostomy</defName>
     <label>tracheostomy</label>
     <labelNoun>a tracheostomy</labelNoun>
-    <description>An opening cut into the windpipe below a swollen airway, so the patient can breathe past it. It heals closed in a few days. Speaking is hard while it is in.</description>
+    <description>An opening cut into the windpipe below a swollen airway, so the patient can breathe past it. It heals closed in a few days. The voice is all but gone while it is in.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.6, 0.7, 0.9)</defaultLabelColor>
     <isBad>true</isBad>
