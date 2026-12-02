@@ -25,6 +25,14 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.403.1] - 2026-12-03 - Draft
+
+### Changed
+
+- **Finding the tile beneath an aircraft in flight costs next to nothing.** It measured the planet's tiles one by one until it met one near
+  enough; it now steps there from where the aircraft was last. Holding station, refuelling in flight and the radio's flying relays use it.
+  Not yet tested in game.
+
 ## [0.403.0] - 2026-12-02 - Draft
 
 Fire, smoke and bad air

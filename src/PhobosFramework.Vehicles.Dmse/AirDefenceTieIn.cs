@@ -91,8 +91,8 @@ public static class LaunchPromptInFlight
         PlanetTile to = LaunchPrompt.Last(targetData);
         if (!to.Valid) return true;
         // From where it is now (Framework 0.120.5, fault-read A11): the flight's Tile is the last waypoint it reached. Read only on the order.
-        int here = WorldHelper.GetNearestTile(__instance.DrawPos);
-        PlanetTile from = here >= 0 ? (PlanetTile)here : __instance.Tile;
+        PlanetTile here = FlightPlace.TileUnder(__instance);
+        PlanetTile from = here.Valid ? here : __instance.Tile;
         return LaunchPrompt.Confirm(from, to, () => __instance.Launch(targetData, arrivalAction));
     }
 }

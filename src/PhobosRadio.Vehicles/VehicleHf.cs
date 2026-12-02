@@ -358,7 +358,7 @@ public static class VehicleHf
             aloft.Set(vehicle, (null, Line(WhyNot(vehicle))));
             return;
         }
-        PlanetTile tile = WorldHelper.GetNearestTile(flight.DrawPos);
+        PlanetTile tile = FlightPlace.TileUnder(flight);
         if (!tile.Valid) return;
         double height = Math.Max(0.0, AirCombat.TrackCruiseMetres(vehicle, AirCombat.Track(vehicle), out _) - Phobos.Framework.WorldMap.TileAir.ElevationMetres(tile));
         var start = new RelayNode(end, tile, vehicle.LabelShort, vehicle, SiteMetres: height, Airborne: true, Moving: true);

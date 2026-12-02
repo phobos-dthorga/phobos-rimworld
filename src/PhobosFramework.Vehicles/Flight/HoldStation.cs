@@ -125,7 +125,7 @@ public static class HoldStation
     public static string? Refusal(AerialVehicleInFlight flight, VehiclePawn vehicle, PlanetTile tile)
     {
         if (!tile.Valid) return "PhobosHold_NoTile".Translate().Resolve();
-        PlanetTile here = WorldHelper.GetNearestTile(flight.DrawPos);
+        PlanetTile here = FlightPlace.TileUnder(flight);
         MapParent? home = NearestHome(tile);
         if (vehicle.CompFueledTravel is not { } fuel || vehicle.CompVehicleLauncher is not { } launcher) return null;
         float there = Find.WorldGrid.ApproxDistanceInTiles(here, tile);

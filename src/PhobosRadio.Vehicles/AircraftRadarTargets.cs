@@ -29,7 +29,7 @@ public sealed class AircraftRadarTargets : IRadarTargetSource, IMapRadarTargetSo
         foreach (WorldObject place in Find.WorldObjects.AllWorldObjects)
         {
             if (place is not AerialVehicleInFlight { Flying: true } flight || flight.Vehicle is not { } vehicle) continue;
-            PlanetTile tile = WorldHelper.GetNearestTile(flight.DrawPos);
+            PlanetTile tile = FlightPlace.TileUnder(flight);
             if (!tile.Valid) continue;
             AirTrackSpec spec = AirCombat.Track(vehicle);
             double height = System.Math.Max(0.0, AirCombat.TrackCruiseMetres(vehicle, spec, out _) - TileAir.ElevationMetres(tile));

@@ -39,7 +39,7 @@ public sealed class AircraftRelaySource : IRelaySource
             if (!VehicleRadios.Repeats(vehicle)) continue;
             if (!VehicleVoice.Any(vehicle)) continue;
             bool holding = HoldStation.Holding(flight);
-            PlanetTile tile = holding && HoldStation.Of(flight) is { } hold ? hold.Centre : WorldHelper.GetNearestTile(flight.DrawPos);
+            PlanetTile tile = holding && HoldStation.Of(flight) is { } hold ? hold.Centre : FlightPlace.TileUnder(flight);
             if (!tile.Valid) continue;
             double heightMetres = System.Math.Max(0.0, AirCombat.TrackCruiseMetres(vehicle, AirCombat.Track(vehicle), out _) - TileAir.ElevationMetres(tile));
             var variant = holding ? "holding" : "transit";

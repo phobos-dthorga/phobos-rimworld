@@ -29,6 +29,21 @@
       ]
     },
     {
+      "id": "tile-under-a-flight",
+      "rule": "The world tile beneath an aircraft in flight is walked to from where it was last, never searched for over the whole planet.",
+      "use": "FlightPlace.TileUnder (src/PhobosFramework.Vehicles/Flight/FlightPlace.cs)",
+      "pattern": "WorldHelper\\.GetNearestTile\\s*\\(",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosFramework.Vehicles/Flight/FlightPlace.cs",
+          "why": "the shared place itself, for a flight whose last waypoint is off the planet's surface"
+        }
+      ]
+    },
+    {
       "id": "caravan-moving-helper",
       "rule": "Whether a vehicle or a caravan is travelling has one answer; no feature keeps its own Moving helper.",
       "use": "VehicleMotion.Moving (src/PhobosFramework.Vehicles/Service/VehicleMotion.cs)",

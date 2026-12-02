@@ -263,7 +263,7 @@ public static class CargoRefuel
         CompFueledTravel fuel = vehicle.CompFueledTravel;
         PhobosVehicleRulesDef rules = PhobosVehicleRulesDef.Current<PhobosVehicleRulesDef>();
         // Framework 0.199.0 (DP3(b)): passing a depot of ours that holds its fuel, below half a tank, it sets down there and fills up.
-        if (fuel.FuelPercent < Depots.AircraftStopBelow && Depots.StopFor(vehicle, (PlanetTile)WorldHelper.GetNearestTile(flight.DrawPos)) is { } depot
+        if (fuel.FuelPercent < Depots.AircraftStopBelow && Depots.StopFor(vehicle, FlightPlace.TileUnder(flight)) is { } depot
             && StopAtDepot(flight, vehicle, comp, depot, rules))
         {
             return;
@@ -282,7 +282,7 @@ public static class CargoRefuel
             return;
         }
         comp.CargoFuelGoneTold = false;
-        PlanetTile below = (PlanetTile)WorldHelper.GetNearestTile(flight.DrawPos);
+        PlanetTile below = FlightPlace.TileUnder(flight);
         // Framework 0.140.0: nor where it could not hover at its weight in that tile's air, under the refuse setting (LandingCheck).
         LandingCheck.Outcome landing = LandingCheck.Outcome.Fine;
         string? refusal = NoLandingReason(below) ?? LandingCheck.StopRefusal(vehicle, below, out landing);

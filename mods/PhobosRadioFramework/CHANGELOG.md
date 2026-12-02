@@ -45,6 +45,7 @@ The owner's report of 2 Dec 2026: the radio's features looked switched off on ma
 ### Changed
 
 - **A convoy takes HF where its ordinary radio is poor**, not only where that finds no way home at all.
+- **An aircraft in flight is placed at almost no cost** for the radio's relays, radars and jamming pods (D'thorga Framework 0.403.1).
 
 ## [0.138.0] - 2026-12-02 - Draft
 
