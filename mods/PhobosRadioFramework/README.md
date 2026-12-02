@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.156.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.157.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -201,6 +201,9 @@ figures are here.
 | Hand-held radio (VHF) and (UHF) | Machining table, 20 steel + 1 component | 5 W, worn on the belt, ten to a stack. VHF reaches further outdoors; UHF copes better with walls |
 | Radio base station | Architect → D'thorga → Radio, 100 steel + 3 components | 2 × 2, needs power (60 W idle, more while in use), both bands, built-in whip, 25 W |
 | Coax feedline | Architect → D'thorga → Radio, 2 steel per cell | Laid like power conduit, from the station to an antenna. Runs under walls |
+| Low-loss coax (0.157.0) | Architect → D'thorga → Radio, 4 steel per cell | 4.8 dB per 100 m at 146 MHz. Lay it straight over old coax |
+| Half-inch hardline (0.157.0) | Architect → D'thorga → Radio, 6 steel per cell, after linear amplifiers | 2.65 dB per 100 m at 146 MHz |
+| Heavy hardline (0.157.0) | Architect → D'thorga → Radio, 10 steel per cell, after high-power amplifiers | 1.45 dB per 100 m at 146 MHz |
 | Compact ground-plane (the whip) | Architect → D'thorga → Radio, 15 steel | 1 × 1, 3 m high, no gain |
 | Full-size ground-plane (0.5.0) | Architect → D'thorga → Radio, 25 steel | 1 × 1, 3 m high, about 2 dBi: a full quarter-wave radiator |
 | Mast antenna | Architect → D'thorga → Radio, 60 steel + 1 component | 1 × 1, 10 m high, 3 dBi. Sees over walls |
@@ -219,7 +222,7 @@ figures are here.
 - **Walls and closed doors on the straight line**, by material (wood least, plasteel most), only where that line is below 2.5 m.
 - **Natural rock**, 30 dB a cell, whatever the heights.
 - **The roof over each antenna**: a built roof a little, thin mountain roof a lot, overhead mountain almost everything.
-- **Coax length**: 8 dB per 100 m on VHF, more on UHF.
+- **Coax length**: 8 dB per 100 m on VHF, more on UHF, less on HF; 4.8, 2.65 or 1.45 dB with the three heavier cables (0.157.0).
 - **Your own machines** raise the noise near them, fading smoothly to nothing over the last third of their reach (an authored
   simplification). From 0.115.0 every powered machine counts, by what the radio knows of it: its own figures (generators, batteries,
   the terminal and a dozen large machines from Rimatomics and The Dead Man's Switch), else what it does, else its build menu, else its

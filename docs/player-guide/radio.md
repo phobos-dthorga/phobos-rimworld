@@ -39,7 +39,7 @@ Research **local radio** (after Microelectronics basics).
 | --- | --- | --- |
 | Hand-held radio, VHF or UHF | Machining table: 20 steel, 1 component | 5 W, worn on the belt, ten to a stack (a colonist takes one). **VHF reaches further outdoors; UHF copes better with walls** |
 | Radio base station | Architect, D'thorga, Radio: 100 steel, 3 components | 2 x 2, needs power, both bands, a built-in whip |
-| Coax feedline | Architect, D'thorga, Radio: 2 steel a cell | Laid like conduit, from the station to an antenna. Loses signal along its length; runs under walls |
+| Coax feedline | Architect, D'thorga, Radio: 2 steel a cell | Laid like conduit, from the station to an antenna. Loses signal along its length; runs under walls. [Heavier cables](#which-coax-to-lay-from-01570) lose less |
 | Whip antenna | Architect, D'thorga, Radio: 15 steel | 3 m high. The cheap way to get the antenna outside |
 | Mast antenna | Architect, D'thorga, Radio: 60 steel, 1 component | 10 m high, with a little gain. **Sees over walls** |
 | Remote gun turret | Architect, D'thorga, Radio: 120 steel, 6 components, 1 advanced component; after **remote turrets** | A .50 that **fires only while a colonist at a station watches it**: connect it to the station **with coax**, or put it **within radio reach** of one (it then needs its picture through the air, so walls and distance count). That colonist can aim it. **While enemies are about, a colonist with Remote operation takes the console.** It takes one of their two hands, after any vehicles they drive. Haulers feed its belt with steel (**with Combat Extended, colonists reload it with .50 BMG**); it needs power |
@@ -54,7 +54,7 @@ standing orders too. Radar does not pack up.
   cursor shows the colony noise there**: "Quiet" is what you want.
 - **To a camp, another colony or a gravship**: press **Uninstall**. The packed antenna goes in a vehicle, a caravan or a transport pod like any other cargo, or into storage. Select
   it at the other end and press **Install**.
-- **Run coax to the new spot first.** An antenna off the cable does nothing, and a long run loses signal.
+- **Run coax to the new spot first.** An antenna off the cable does nothing, and a long run loses signal, so use [a heavier cable](#which-coax-to-lay-from-01570) for a far one.
 - **Let an upgrade being fitted finish before you move it.** Otherwise that work is cancelled, and what was brought for it is left on the ground.
 - **A radio camp that needs no generator**: a station with a **station battery** and a **station solar panel** fitted ([below](#station-batteries-and-solar)), a mast, and a few
   cells of coax. About 100 kg for the radio desk's, so take a vehicle or a pack animal.
@@ -70,6 +70,25 @@ standing orders too. Radar does not pack up.
 | Radio desk, radio terminal, HF station | 52 kg, 64 kg, 63 kg | Batteries 7 to 11 kg; solar panel 8 kg; the rest 3 to 24 kg each |
 | Linear amplifier, heavy linear amplifier | 21 kg, 43 kg | |
 | Sky antenna, tracking beam (not in the game yet) | 11 kg, 52 kg | Antenna preamplifier 6 kg |
+
+### Which coax to lay (from 0.157.0)
+
+**Near home, ordinary coax is fine. For an antenna more than about 25 cells away, lay low-loss coax; for a distant hilltop, hardline.**
+
+| Cable | Cost a cell | Needs | Signal left after 50 cells, VHF / UHF | After 150 cells, VHF / UHF |
+| --- | --- | --- | --- | --- |
+| Coax feedline | 2 steel | Local radio | 40% / 20% | 6% / 1% |
+| Low-loss coax | 4 steel | Local radio | 58% / 38% | 19% / 6% |
+| Half-inch hardline | 6 steel | Linear amplifiers | 74% / 59% | 40% / 20% |
+| Heavy hardline | 10 steel | High-power amplifiers | 85% / 75% | 61% / 42% |
+
+*With the setting "Metres per map cell" at 1. A link is counted by doubling and halving, so 50% left costs far less reach than it sounds: about a third in the open.*
+
+- **Lay a better cable straight over the old one.** Choose it in the Architect menu and drag along the run. The radio keeps working while builders go along it, and each old cell's
+  steel comes back.
+- **Grades mix in one run.** Every cell counts by its own cable, so you can improve a long run a piece at a time.
+- **HF loses much less in the cable**, so ordinary coax is enough for a wire antenna.
+- **The same saving counts twice**: once on what you send and once on what you hear.
 
 ### Working the radio at the desk (from 0.51.0)
 

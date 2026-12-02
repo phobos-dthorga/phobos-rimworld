@@ -13,6 +13,9 @@
     </resource>
     <pipeDefs>
       <li>PhobosRadio_Coax</li>
+      <li>PhobosRadio_CoaxLowLoss</li>
+      <li>PhobosRadio_CoaxHardline</li>
+      <li>PhobosRadio_CoaxHeavyHardline</li>
     </pipeDefs>
     <overlayOptions>
       <overlayColor>(214, 178, 94)</overlayColor>
@@ -22,17 +25,15 @@
     <enableOverflow>false</enableOverflow>
   </PipeSystem.PipeNetDef>
 
-  <!-- Coax, laid like power conduit. RG-213-like: 8 dB per 100 m at 146 MHz, rising with the square root
-       of frequency (an approximation of the usual coax law). -->
-  <ThingDef ParentName="BuildingBase">
-    <defName>PhobosRadio_Coax</defName>
-    <label>coax feedline</label>
-    <description>Coaxial cable from a radio base station to an antenna. Every metre loses a little signal, more on UHF than VHF, so keep runs short. Can be laid under walls and other buildings.</description>
-    <thingClass>PipeSystem.Building_Pipe</thingClass>
+  <!-- Coax, laid like power conduit. Each grade's loss is per 100 m at 146 MHz, rising with the square root of frequency (an approximation
+       of the usual coax law). The heavier three are Radio 0.157.0 (the owner, 3 Dec 2026: "heavier, thicker, grades of coax too"); every
+       grade shares one net and one replaceTag, so a better cable goes straight over an old one, cell by cell
+       (Phobos.Radio.Building_PhobosCoax). Costs, work and hit points are authored. -->
+  <ThingDef ParentName="BuildingBase" Name="PhobosRadio_CoaxBase" Abstract="True">
+    <thingClass>Phobos.Radio.Building_PhobosCoax</thingClass>
     <category>Building</category>
     <noRightClickDraftAttack>true</noRightClickDraftAttack>
     <graphicData>
-      <texPath>Phobos/Radio/Linked/Coax_Atlas</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <linkType>Basic</linkType>
       <linkFlags>
@@ -42,33 +43,26 @@
         <rect>(0,0.35,1,0.3)</rect>
       </damageData>
     </graphicData>
-    <uiIconPath>Phobos/Radio/UI/CoaxIcon</uiIconPath>
     <uiIconScale>0.7</uiIconScale>
     <building>
       <ai_chillDestination>false</ai_chillDestination>
       <isInert>true</isInert>
       <isEdifice>false</isEdifice>
       <canLandGravshipOn>true</canLandGravshipOn>
-      <blueprintGraphicData>
-        <texPath>Phobos/Radio/Linked/Coax_Blueprint_Atlas</texPath>
-      </blueprintGraphicData>
       <canConstructInCorner>true</canConstructInCorner>
     </building>
+    <replaceTags>
+      <li>PhobosRadio_Coax</li>
+    </replaceTags>
     <drawerType>MapMeshOnly</drawerType>
     <altitudeLayer>Conduits</altitudeLayer>
     <passability>Standable</passability>
     <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
     <resourcesFractionWhenDeconstructed>0</resourcesFractionWhenDeconstructed>
     <statBases>
-      <MaxHitPoints>60</MaxHitPoints>
-      <WorkToBuild>40</WorkToBuild>
-      <Flammability>0.7</Flammability>
       <Beauty>-2</Beauty>
     </statBases>
     <drawStyleCategory>Conduits</drawStyleCategory>
-    <costList>
-      <Steel>2</Steel>
-    </costList>
     <comps>
       <li Class="Phobos.Radio.CompProperties_FeedlinePort">
         <pipeNet>PhobosRadio_FeedlineNet</pipeNet>
@@ -79,14 +73,8 @@
       </li>
     </comps>
     <placeWorkers>
-      <li>PipeSystem.PlaceWorker_Pipe</li>
+      <li>Phobos.Radio.UI.PlaceWorker_Coax</li>
     </placeWorkers>
-    <modExtensions>
-      <li Class="Phobos.Radio.RadioCoaxExtension">
-        <lossDbPer100m>8</lossDbPer100m>
-        <referenceMHz>146</referenceMHz>
-      </li>
-    </modExtensions>
     <rotatable>false</rotatable>
     <selectable>true</selectable>
     <neverMultiSelect>true</neverMultiSelect>
@@ -97,8 +85,137 @@
     <constructEffect>ConstructMetal</constructEffect>
     <clearBuildingArea>false</clearBuildingArea>
     <tickerType>Rare</tickerType>
+  </ThingDef>
+
+  <!-- RG-213-like: 9.2 dB at 150 MHz by the tables. -->
+  <ThingDef ParentName="PhobosRadio_CoaxBase">
+    <defName>PhobosRadio_Coax</defName>
+    <label>coax feedline</label>
+    <description>Coaxial cable from a radio base station to an antenna. Every metre loses a little signal, more on UHF than VHF, so keep runs short. Can be laid under walls and other buildings, and a better cable can be laid straight over it later.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Linked/Coax_Atlas</texPath>
+    </graphicData>
+    <uiIconPath>Phobos/Radio/UI/CoaxIcon</uiIconPath>
+    <building>
+      <blueprintGraphicData>
+        <texPath>Phobos/Radio/Linked/Coax_Blueprint_Atlas</texPath>
+      </blueprintGraphicData>
+    </building>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <WorkToBuild>40</WorkToBuild>
+      <Flammability>0.7</Flammability>
+    </statBases>
+    <costList>
+      <Steel>2</Steel>
+    </costList>
+    <modExtensions>
+      <li Class="Phobos.Radio.RadioCoaxExtension">
+        <lossDbPer100m>8</lossDbPer100m>
+        <referenceMHz>146</referenceMHz>
+      </li>
+    </modExtensions>
     <researchPrerequisites>
       <li>PhobosRadio_LocalRadio</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- LMR-400-like: 4.9 dB at 150 MHz, 8.9 at 450. -->
+  <ThingDef ParentName="PhobosRadio_CoaxBase">
+    <defName>PhobosRadio_CoaxLowLoss</defName>
+    <label>low-loss coax</label>
+    <description>A thicker coaxial cable with foam inside. Every metre loses a little over half of what ordinary coax does, so it is worth it once an antenna stands more than about 25 cells from its station. Lay it straight over old coax to replace it: the radio keeps working meanwhile, and the old cable comes back as steel.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Linked/CoaxLowLoss_Atlas</texPath>
+    </graphicData>
+    <uiIconPath>Phobos/Radio/UI/CoaxLowLossIcon</uiIconPath>
+    <building>
+      <blueprintGraphicData>
+        <texPath>Phobos/Radio/Linked/CoaxLowLoss_Blueprint_Atlas</texPath>
+      </blueprintGraphicData>
+    </building>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>60</WorkToBuild>
+      <Flammability>0.7</Flammability>
+    </statBases>
+    <costList>
+      <Steel>4</Steel>
+    </costList>
+    <modExtensions>
+      <li Class="Phobos.Radio.RadioCoaxExtension">
+        <lossDbPer100m>4.8</lossDbPer100m>
+        <referenceMHz>146</referenceMHz>
+      </li>
+    </modExtensions>
+    <researchPrerequisites>
+      <li>PhobosRadio_LocalRadio</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- LDF4-50A-like: 2.7 dB at 150 MHz, 4.9 at 450. -->
+  <ThingDef ParentName="PhobosRadio_CoaxBase">
+    <defName>PhobosRadio_CoaxHardline</defName>
+    <label>half-inch hardline</label>
+    <description>A corrugated copper tube instead of a braided cable, as broadcast masts use. Every metre loses about a third of what ordinary coax does. For an antenna well away from home. Lay it straight over old coax to replace it.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Linked/CoaxHardline_Atlas</texPath>
+    </graphicData>
+    <uiIconPath>Phobos/Radio/UI/CoaxHardlineIcon</uiIconPath>
+    <building>
+      <blueprintGraphicData>
+        <texPath>Phobos/Radio/Linked/CoaxHardline_Blueprint_Atlas</texPath>
+      </blueprintGraphicData>
+    </building>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>110</WorkToBuild>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <costList>
+      <Steel>6</Steel>
+    </costList>
+    <modExtensions>
+      <li Class="Phobos.Radio.RadioCoaxExtension">
+        <lossDbPer100m>2.65</lossDbPer100m>
+        <referenceMHz>146</referenceMHz>
+      </li>
+    </modExtensions>
+    <researchPrerequisites>
+      <li>PhobosRadio_LinearAmplifiers</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- LDF5-50A-like, seven-eighths of an inch: 1.5 dB at 150 MHz, 2.7 at 450. -->
+  <ThingDef ParentName="PhobosRadio_CoaxBase">
+    <defName>PhobosRadio_CoaxHeavyHardline</defName>
+    <label>heavy hardline</label>
+    <description>Corrugated metal tube nearly an inch thick, the best cable a station can have: every metre loses less than a fifth of what ordinary coax does. Slow and dear to lay, and only worth it for an antenna about a hundred cells off or more. Lay it straight over old coax to replace it.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Linked/CoaxHeavyHardline_Atlas</texPath>
+    </graphicData>
+    <uiIconPath>Phobos/Radio/UI/CoaxHeavyHardlineIcon</uiIconPath>
+    <building>
+      <blueprintGraphicData>
+        <texPath>Phobos/Radio/Linked/CoaxHeavyHardline_Blueprint_Atlas</texPath>
+      </blueprintGraphicData>
+    </building>
+    <statBases>
+      <MaxHitPoints>160</MaxHitPoints>
+      <WorkToBuild>180</WorkToBuild>
+      <Flammability>0.3</Flammability>
+    </statBases>
+    <costList>
+      <Steel>10</Steel>
+    </costList>
+    <modExtensions>
+      <li Class="Phobos.Radio.RadioCoaxExtension">
+        <lossDbPer100m>1.45</lossDbPer100m>
+        <referenceMHz>146</referenceMHz>
+      </li>
+    </modExtensions>
+    <researchPrerequisites>
+      <li>PhobosRadio_HighPowerAmplifiers</li>
     </researchPrerequisites>
   </ThingDef>
 </Defs>

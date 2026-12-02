@@ -386,6 +386,11 @@ Sources: [Raveon's attenuation table](https://www.raveon.com/data_radio_info/tab
 **[A] Worth building for a distant antenna site, and little use at home**: the owner's runs are 3 to 25 cells, where a better cable saves 1 to 3 dB. At 100 m on 70 cm it saves about 11 dB.
 `FeedlineService` already adds loss up by each cable's own figure, so grades are mostly Defs and art, plus the pipe net's list of cables.
 
+**Built the same day in Radio 0.157.0** (the owner: "Make the coax grades too"), not yet tested in game: low-loss (LMR-400's 4.8 dB at 146 MHz), half-inch hardline (2.65) and heavy
+hardline (1.45), laid straight over older coax. LMR-600 was left out, as it sits between two others. Agent defaults, for the owner to revise: 4, 6 and 10 steel a cell; the hardlines
+behind the two linear amplifier projects instead of a project of their own; the old cable refunded in full, as the game does for its power conduits; the cables' colours, and the
+icons, which are our coax icon recoloured.
+
 ## Slices the agent proposes [A]
 
 1. **MN1**, the report. No game code; shows how many machines each layer catches and lists the strays, before any figure is written.

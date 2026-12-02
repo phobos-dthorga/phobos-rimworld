@@ -490,6 +490,19 @@ public class CoaxTests
 
     [Fact]
     public void ZeroLengthIsFree() => Assert.Equal(0.0, Coax.LossDb(0, 8, 146, 146));
+
+    // The four grades' own figures (Radio 0.157.0) against the published ones at 150 and 450 MHz, in dB for 100 m: the square-root law
+    // is within about a decibel of each (docs/development/radio-machine-noise.md has the sources).
+    [Theory]
+    [InlineData(8.0, 9.2, 14.4)]
+    [InlineData(4.8, 4.9, 8.9)]
+    [InlineData(2.65, 2.7, 4.9)]
+    [InlineData(1.45, 1.5, 2.7)]
+    public void EachGradeIsNearItsPublishedLoss(double lossDbPer100m, double at150, double at450)
+    {
+        Assert.InRange(Coax.LossDb(100, lossDbPer100m, 146, 150), at150 - 1.2, at150 + 0.5);
+        Assert.InRange(Coax.LossDb(100, lossDbPer100m, 146, 450), at450 - 1.0, at450 + 0.5);
+    }
 }
 
 public class LinkSheetTests

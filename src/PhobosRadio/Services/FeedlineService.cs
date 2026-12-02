@@ -37,7 +37,8 @@ public readonly record struct FeedCell(IntVec3 Cell, RadioCoaxExtension? Coax, C
 
 /// <summary>
 /// Walks a Vanilla Expanded Framework pipe net as a cable run. VEF keeps a net when a connector joins it and rebuilds it when
-/// one leaves, so a cached route is keyed on the net, its size and the metres a cell stands for.
+/// one leaves, so a cached route is keyed on the net, its size and the metres a cell stands for. A better cable laid over an old one takes
+/// the old one out first, so the net is rebuilt and the routes with it.
 /// </summary>
 public static class FeedlineService
 {

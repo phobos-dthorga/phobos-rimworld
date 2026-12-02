@@ -239,6 +239,7 @@
     }},
     "1055": [{"key": "radio.sky-fault", "variant": "MachineNoise", "expect": {"shortDb": "> 0"}}],
     "1056": [{"key": "framework.upgraded-moved"}],
+    "1063": [{"key": "radio.coax-replaced"}],
     "1062": [{"key": "framework.upgraded-moved", "variant": "PhobosRadio_BaseStation"}, {"key": "framework.upgraded-moved", "variant": "PhobosRadio_RadioTerminal"},
       {"key": "framework.upgraded-moved", "variant": "PhobosRadio_HfStation"}],
     "1057": [{"key": "radio.sky-antenna", "variant": "Domed", "expect": {"marginDb": "> 0"}}],

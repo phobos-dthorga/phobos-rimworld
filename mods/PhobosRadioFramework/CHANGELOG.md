@@ -23,6 +23,20 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The README is slimmer**: what the mod needs, its real gotchas, what it adds with its figures, its settings and links; the
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
+## [0.157.0] - 2026-12-03 - Draft
+
+Three heavier grades of coax, for antennas a long way from their station (the owner's suggestion of 3 Dec 2026). Not yet tested in game.
+
+### Added
+
+- **Low-loss coax, half-inch hardline and heavy hardline**: thicker cables that lose about 60%, a third and under a fifth of what ordinary coax does in every metre. They
+  cost 4, 6 and 10 steel a cell. Low-loss coax needs local radio; the hardlines come with the two linear amplifiers' research.
+- **A better cable goes straight over an old one.** The radio keeps working while builders go along it, and each old cell's steel comes back. Grades can be mixed in one run.
+
+### Save compatibility
+
+- Safe to add to a running colony: coax already laid stays as it is and can be replaced. Take up the new cables before going back to an older version.
+
 ## [0.156.0] - 2026-12-03 - Draft
 
 Stations and amplifiers pack up too (the owner's word of 3 Dec 2026, for camps and gravships). Not yet tested in game.
