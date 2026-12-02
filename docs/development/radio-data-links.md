@@ -4,11 +4,12 @@
 rule, its setting and the first modems, shown on the link sheets; **slice 2 built in 0.144.0**
 ([as built](#slice-2-as-built-radio-framework-01440-3-dec-2026)): satellites carry mail, and the sky arc; **slice 3 built in 0.150.0**
 ([as built](#slice-3-as-built-radio-framework-01500-3-dec-2026)): data takes the channels its width needs; **slice 4 built in 0.151.0, its dishes in
-the game from 0.152.0** ([as built](#slice-4-as-built-radio-framework-01510-3-dec-2026)): microwave links. Not yet tested in game. The rest is research. A working mock-up page runs the
+the game from 0.152.0** ([as built](#slice-4-as-built-radio-framework-01510-3-dec-2026)): microwave links; **slice 5 built in 0.153.0**
+([as built](#slice-5-as-built-radio-framework-01530-3-dec-2026)): what the player's own homes send each other. Not yet tested in game. The rest is research. A working mock-up page runs the
 idea on the mod's own link figures ([the mock-up page](#the-mock-up-page)). The owner has answered its six questions
 ([the answers](#questions-for-the-owner)), and said "Go ^ ^" to slices 1 and 2 the same day. **What comes next was chosen by card the same
 day** ([the second and third rounds](#the-cards-of-the-second-and-third-rounds)): the backbone, with data taking channels first (both built), then the
-owner's hard-core mode. Slices 5 to 7 are not built.
+owner's hard-core mode. Slices 6 and 7 are not built.
 
 The owner, 3 December 2026: "I want to explore the idea of adding bitrate, downloads, uploads, etc. to our radio mod for Rimworld but
 I'm not sure how to go about it. What can you suggest along these lines to help me explore how this could possibly work? This is
@@ -342,8 +343,8 @@ and 2). The order after that is the agent's.
 | --- | --- | --- | --- |
 | 3 | **Data takes the channels its width needs.** A data kind in the ledger, served last; satellite mail is its first user. One setting drives both speed and channels | DL7 | **Built**, 0.150.0 |
 | 4 | **The microwave backbone**: three bands, rain, dish kits for masts, posts and a dish at home, calls carried first, the beams on the world map | DL22 to DL28, DL55 | **Built**, 0.151.0; its dishes from 0.152.0 |
-| 5 | **Data between the player's own colonies**: copies of books, recorded lessons, worked drawings, letters and pictures; by satellite or by backbone | [below](#what-your-own-colonies-send-each-other) | After 4 |
-| 6 | **The backbone's other loads**: satellite mail taken down at a far ground station, and far vehicles' pictures | DL24, DL26 | After 5 |
+| 5 | **Data between the player's own colonies**: copies of books, recorded lessons, worked drawings, letters and pictures; by satellite or by backbone | [below](#what-your-own-colonies-send-each-other) | **Built**, 0.153.0 |
+| 6 | **The backbone's other loads**: satellite mail taken down at a far ground station, and far vehicles' pictures | DL24, DL26 | Next |
 | 7 | **The hard-core mode for what the radio already does** | [below](#the-hard-core-mode) | The rule is reworded (3 Dec 2026); not built |
 
 ## The hard-core mode
@@ -392,7 +393,8 @@ that goes through a relay has a speed yet. Slice 4 needs each hop's speed for th
 
 ## What your own colonies send each other
 
-The owner's card of 3 Dec 2026 chose all four [O]. **Each limit is the agent's** [A], as the card put it, to be balanced in play; none is built.
+The owner's card of 3 Dec 2026 chose all four [O]. **Each limit is the agent's** [A], as the card put it, to be balanced in play. **All four are built**
+([slice 5](#slice-5-as-built-radio-framework-01530-3-dec-2026)), which says where the build differs.
 
 | What | What it does | What stops free goods |
 | --- | --- | --- |
@@ -521,6 +523,39 @@ Both ends send 0.1 W and have a 6 dB receiver; 8 dB over the noise is needed, an
   `mods/PhobosRadioFramework/Backbone/`, loaded since then.
 - **What a next user of it needs** (slices 5 and 6): `Backbone.Fastest` gives a way between two places and its slowest link's speed; `BackboneLink.CarriesUntil` lights its beams.
 
+## Slice 5, as built (Radio Framework 0.153.0, 3 Dec 2026)
+
+[What your own colonies send each other](#what-your-own-colonies-send-each-other), all four kinds. It leans on no [relay](radio-advice-and-relays.md#relays) of its own: the microwave
+links and the mail satellites carry it.
+
+| Part | Where | As built |
+| --- | --- | --- |
+| One mail, two kinds of place | `Services/SatelliteMail.cs` | A piece goes to a town or to another home (`otherHome`), in the same list, window, satellites, memories and channels. Both homes' channels are used, each by its own calls |
+| One way, and directly | `Physics/MailRule.cs` | `OneWay`: done once it is down. `AdvanceDirect`: a microwave leg is across once it has left. Tests in `MailRuleTests` |
+| Microwave first | `SatelliteMail.Way`, `ByMicrowave` | The fastest way by links between the two homes, at its slowest link's slower way. Found or lost on the way, a piece changes over; what had not crossed whole starts again. Its beams carry lights for two looks |
+| A copy of a book | `Things/BookCopy.cs` | One Def for every kind: it takes its original's comp figures, so it looks, opens and teaches as that kind does, scaled to the lower quality by the game's own tables. Only plain books (the game's `Book` class exactly), never a quest a book holds |
+| A recorded lesson | `Things/RecordedLesson.cs`, `Work/HomeData.cs` | A book with a part of its own: experience in one skill up to the teacher's level less one, ten hours of study a person, counted by teacher, skill and level, so a second copy adds nothing |
+| Worked drawings | `Things/WorkedDrawings.cs` | Three Harmony patches: the two places the game finishes a piece say what is being made, and the quality roll is made twice. The game's letter about a masterwork then tells the truth |
+| What is made once, and unfinished work | `Services/DeskWork.cs` | Saved keys; a job broken off goes on from where it was |
+| Printing | `Services/HomePrinting.cs` | Radio watch work: the materials fetched, an hour at the desk |
+| The window | `UI/Window_SatelliteMail.cs` | Homes above towns; a kind that sends a thing opens the list of what there is; what waits to be printed stands under what is under way |
+
+**The figures, all authored** [A]: a letter 2 kB, a picture 30 kB, drawings 8 MB, a book 24 MB, a lesson 60 MB (a mail satellite's memory is 64 MB, so a lesson fills it: a reason to aim
+dishes). A lesson gives 500 experience an hour, what the game's legendary textbook does, for ten hours in all.
+
+- **Changed from the card, and why** [A]. **A lesson teaches at its own home too**, not only elsewhere: a tape does not know where it is, and each person's ten hours already hold it
+  down. **Drawings help only at another home**: where they were drawn, the piece itself is there to look at, and without this each masterwork would have given its own maker a second
+  roll for nothing. **Lessons and drawings take paper too** when they arrive as data.
+- **No value from nothing** (`designs.md`): a copy, a lesson and drawings are worth 8 silver before quality. A copy and a printed lesson are worth less than their cloth or wood; drawings
+  are the one set there is, so printing them makes no second one to sell. Letters and pictures carry no goods.
+- **Simplifications, labelled.** Scanning a book takes no work. Pieces crossing the same microwave link each have its whole speed. A home's wiring between its station and its dishes is
+  taken as there. The teacher's voice needs no microphone upgrade.
+- **Cost, as built.** Nothing while nothing is sent. With a piece under way, every 250 ticks: a kept answer about the way by microwave, or what satellite mail already costs. A lookup of one
+  Def's list when a piece of quality is finished. The map's things are gone through once when a player opens the list of masterworks. **Not measured yet.**
+- **Risk** (`designs.md`): low. Drawings aboard a satellite that dies are lost, with the aging setting to turn that off.
+- **Its pictures** are the game's own textbook, schematic and book pictures, used in place. Pictures of our own for the lesson and the drawings would be two paid pictures, not asked for yet.
+- **Left for later:** data straight between two homes' own VHF or HF stations, with no satellite or dish (DL39, DL48).
+
 ## The cards as put
 
 | Card | Options offered | Chosen |
@@ -573,6 +608,8 @@ The last answer says what comes first, not when: building waits for the owner's 
 - **The agent's, for the owner to revise:** "start from what is worth moving"; real rates with authored sizes; every size,
   shortfall, top speed, step and microwave figure; what slice 2 built of satellite mail, as its section lists; about 12 hops as the higher limit; today's 625 ticks as a swap's time on a clean
   link; the groups, the rows and their leans; the grades of risk; the order of slices.
+
+- **The agent's, in slice 5:** what its section lists as changed from the card; the levels of 8; four hours of desk work each; the paper; the sizes and the experience.
 
 ## Commands to run again
 

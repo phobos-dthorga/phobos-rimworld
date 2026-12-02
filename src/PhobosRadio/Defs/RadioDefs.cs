@@ -477,6 +477,16 @@ public class RadioRulesDef : Def
     /// <summary>The most dishes one relay mast holds [authored].</summary>
     public int backboneDishesPerMast = 4;
 
+    // What the colony's own homes send each other (Radio 0.153.0; docs/development/radio-data-links.md). Every figure authored, for the owner to revise.
+    /// <summary>How well a colonist must know a skill to record a lesson in it, and how long that takes, in game hours.</summary>
+    public int lessonTeacherLevel = 8;
+    public float lessonRecordHours = 4f;
+    /// <summary>How well a colonist must know a piece's making to draw it up, and how long that takes, in game hours.</summary>
+    public int drawingsMakerLevel = 8;
+    public float drawingsHours = 4f;
+    /// <summary>How long printing what came as data takes at the desk, in game hours.</summary>
+    public float dataPrintHours = 1f;
+
     // Margin bands, in dB, above which each outcome starts.
     public float marginalDb = 0f;
     public float workableDb = 6f;

@@ -176,6 +176,10 @@ public static class RadioSstv
     public static void MailedOut(Map home) =>
         Add(new SstvPicture { Kind = SstvKind.Place, Sent = true, From = home.Parent.Label, Call = QslCalls.Home(home.Tile), TileId = home.Tile.tileId });
 
+    /// <summary>Another home's picture came as data (Radio 0.153.0), as clean as it was taken.</summary>
+    public static void MailedFrom(Map there) =>
+        Add(new SstvPicture { Kind = SstvKind.Place, From = there.Parent.Label, Call = QslCalls.Home(there.Tile), TileId = there.Tile.tileId, MarginDb = CleanMarginDb });
+
     /// <summary>A town's picture came by satellite (Radio 0.144.0): sent as data, it is as clean as it was taken.</summary>
     public static void MailedBack(Settlement town)
     {

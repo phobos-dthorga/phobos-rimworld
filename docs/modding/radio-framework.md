@@ -22,6 +22,12 @@ Everything is a Def:
   `goodwillCost`, `everyDays`, a picture (`iconPath` or `iconThing`), its `replies` and `books`, and a `workerClass` (a
   `Phobos.Radio.Services.SatelliteMailWorker`: `Refusal`, `Sent` and `Answered`). Shipped ones: `SatelliteMailLetter`, `SatelliteMailPicture` and
   `SatelliteMailBook`.
+- **A kind of mail between the player's own homes** (0.153.0) is the same Def with `betweenHomes`: by microwave where links join the homes, else by satellite. `oneWay` means no
+  answer comes back; `printCosts` is what printing it takes, any one of them; `sendingTakesIt` means the thing itself goes. Its worker gives the things to choose from (`Choices`),
+  makes what crosses (`Pack`), and acts when it is there (`Reached`, with `HomePrinting.Take` for a thing to print) or answered (`AnsweredHome`). Shipped ones:
+  `HomeDataLetter`, `HomeDataPicture`, `HomeDataBook`, `HomeDataLesson`, `HomeDataDrawings`.
+- **How much a recorded lesson teaches** is `BookOutcomeProperties_RecordedLesson` on `PhobosRadio_RecordedLesson`: `xpPerTick` and `studyHours`. The levels and hours of desk work are in
+  `RadioRulesDef`: `lessonTeacherLevel`, `lessonRecordHours`, `drawingsMakerLevel`, `drawingsHours`, `dataPrintHours`.
 - **A satellite that carries mail**: its item's `Phobos.Radio.Services.PhobosSatellitePayload` names a `mailRadio` (a ThingDef with a radio and its
   `modems`) and `memoryMegabytes`; `relaysCalls` false makes it carry mail alone. The silo's fuel filter lists what it can launch.
 - One `Phobos.Radio.RadioRulesDef`: the tuning values, including coverage's limits.

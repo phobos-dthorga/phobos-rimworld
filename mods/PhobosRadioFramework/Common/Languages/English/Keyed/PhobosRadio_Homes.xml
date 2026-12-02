@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- What the colony's own homes send each other (Radio 0.153.0; docs/development/radio-data-links.md). Agent-authored, for the owner's review. -->
+
+  <!-- The mail window. -->
+  <PhobosRadioHomes_Ours>ours</PhobosRadioHomes_Ours>
+  <PhobosRadioHomes_HomeTip>{HOME}, a home of yours. Send letters, pictures, copies of books, lessons and drawings: by microwave at once where your links join the two homes, else by a mail satellite that passes over both.</PhobosRadioHomes_HomeTip>
+  <PhobosRadioHomes_ByMicrowave>microwave</PhobosRadioHomes_ByMicrowave>
+  <PhobosRadioHomes_PieceThing>{THING} to {HOME}, by {CALL}</PhobosRadioHomes_PieceThing>
+  <PhobosRadioHomes_Left>there in about {TIME}</PhobosRadioHomes_Left>
+  <PhobosRadioHomes_LegsTip>The bars: up from you, down to them. What has crossed stays across: if the satellite sets half-way, the rest goes at its next pass.</PhobosRadioHomes_LegsTip>
+  <PhobosRadioHomes_Crossing>Crossing to {HOME} by microwave.</PhobosRadioHomes_Crossing>
+  <PhobosRadioHomes_PrintTitle>{THING}, from {FROM}</PhobosRadioHomes_PrintTitle>
+  <PhobosRadioHomes_PrintWaits>Here. Waits for someone on radio watch to print it, with {COST} in one stack.</PhobosRadioHomes_PrintWaits>
+
+  <!-- Why nothing can be sent. -->
+  <PhobosRadioHomes_NoStationThere>No radio station at {HOME} has power.</PhobosRadioHomes_NoStationThere>
+  <PhobosRadioHomes_TooSoon>{HOME} had one from you lately. Try again in {TIME}.</PhobosRadioHomes_TooSoon>
+  <PhobosRadioHomes_NoWay>Nothing joins the two homes: no microwave links between this home and {HOME}, and no mail satellite with enough memory that can talk to both.</PhobosRadioHomes_NoWay>
+  <PhobosRadioHomes_NoBook>There is no book here that can be copied. Copies cannot be copied again.</PhobosRadioHomes_NoBook>
+  <PhobosRadioHomes_NoLesson>There is no recorded lesson here. Right-click a station with a colonist who knows a skill well, to record one.</PhobosRadioHomes_NoLesson>
+  <PhobosRadioHomes_NoDrawings>There are no worked drawings here. Right-click a station with a skilled crafter or builder, to draw a masterwork up.</PhobosRadioHomes_NoDrawings>
+
+  <!-- What happened. -->
+  <PhobosRadioHomes_SentMicrowave>On its way to {HOME} by microwave: {KIND}.</PhobosRadioHomes_SentMicrowave>
+  <PhobosRadioHomes_Gone>The {KIND} for {TOWN} has been given up: that home is no longer there.</PhobosRadioHomes_Gone>
+  <PhobosRadioHomes_Arrived>{THING} has reached {HOME} from {FROM}.</PhobosRadioHomes_Arrived>
+  <PhobosRadioHomes_ToPrint>Someone on radio watch will print it, with {COST}.</PhobosRadioHomes_ToPrint>
+  <PhobosRadioHomes_Printed>{PAWN} has printed {THING}, sent from {FROM}.</PhobosRadioHomes_Printed>
+  <PhobosRadioHomes_NoPaper>needs {COST} in one stack</PhobosRadioHomes_NoPaper>
+  <PhobosRadioHomes_LetterThere>The letter from {FROM} has been read out at {HOME}. People there with someone dear at {FROM}: {COUNT}.</PhobosRadioHomes_LetterThere>
+  <PhobosRadioHomes_LetterBackLabel>Letter from {FROM}</PhobosRadioHomes_LetterBackLabel>
+  <PhobosRadioHomes_LetterBack>Your people at {FROM} have written back:\n\n"{REPLY}"</PhobosRadioHomes_LetterBack>
+  <PhobosRadioHomes_LetterLog>Our people at {FROM} wrote back.</PhobosRadioHomes_LetterLog>
+  <PhobosRadioHomes_PictureBack>A picture of {FROM} has come. It is in the station's picture album.</PhobosRadioHomes_PictureBack>
+
+  <!-- Copies, lessons and drawings. -->
+  <PhobosRadioHomes_CopyTitle>{TITLE}, printed copy</PhobosRadioHomes_CopyTitle>
+  <PhobosRadioHomes_LessonTitle>{SKILL}, a lesson by {TEACHER}</PhobosRadioHomes_LessonTitle>
+  <PhobosRadioHomes_LessonWords>{TEACHER} goes through {SKILL} from the beginning, a little too close to the microphone, with notes to follow along. Their own level when they recorded it: {LEVEL}.</PhobosRadioHomes_LessonWords>
+  <PhobosRadioHomes_LessonBenefit>{SKILL}: {XP} experience an hour, up to level {LEVEL}. {HOURS} hours of study in it for each person.</PhobosRadioHomes_LessonBenefit>
+  <PhobosRadioHomes_Learnt>{PAWN} has learnt all there is for them in: {LESSON}.</PhobosRadioHomes_Learnt>
+  <PhobosRadioHomes_DrawingsLabel>drawings: {PIECE}</PhobosRadioHomes_DrawingsLabel>
+  <PhobosRadioHomes_DrawingsWords>Drawn from: {PIECE}. Drawn by: {DRAWER}.</PhobosRadioHomes_DrawingsWords>
+  <PhobosRadioHomes_DrawingsHere>Drawn here, where the piece itself can be looked at: they help only at another home. Send them, or carry them there.</PhobosRadioHomes_DrawingsHere>
+  <PhobosRadioHomes_DrawingsReady>Whoever next makes one here works from them: {PIECE}.</PhobosRadioHomes_DrawingsReady>
+  <PhobosRadioHomes_DrawingsHelped>{PAWN} worked from {DRAWINGS}. It came out {QUALITY}, where it would have been {WAS}.</PhobosRadioHomes_DrawingsHelped>
+  <PhobosRadioHomes_DrawingsUsed>{PAWN} worked from {DRAWINGS}, and wore them out. It came out {QUALITY}, as it would have anyway.</PhobosRadioHomes_DrawingsUsed>
+
+  <!-- Making them at a station. -->
+  <PhobosRadioHomes_MenuLesson>Record a lesson...</PhobosRadioHomes_MenuLesson>
+  <PhobosRadioHomes_MenuDraw>Draw up a masterwork...</PhobosRadioHomes_MenuDraw>
+  <PhobosRadioHomes_NoSeat>no free seat</PhobosRadioHomes_NoSeat>
+  <PhobosRadioHomes_LessonIn>{SKILL} (level {LEVEL})</PhobosRadioHomes_LessonIn>
+  <PhobosRadioHomes_Unfinished>- begun, not finished</PhobosRadioHomes_Unfinished>
+  <PhobosRadioHomes_LessonMade>recorded already; another once they know more</PhobosRadioHomes_LessonMade>
+  <PhobosRadioHomes_DrawingsMade>drawn up already</PhobosRadioHomes_DrawingsMade>
+  <PhobosRadioHomes_DrawingsSkill>needs {SKILL} {LEVEL}</PhobosRadioHomes_DrawingsSkill>
+  <PhobosRadioHomes_DrawingsReach>forbidden, or out of reach</PhobosRadioHomes_DrawingsReach>
+  <PhobosRadioHomes_NoMasterwork>No masterwork here to draw up. Works of art cannot be.</PhobosRadioHomes_NoMasterwork>
+  <PhobosRadioHomes_RecordReport>recording a lesson in {SKILL}.</PhobosRadioHomes_RecordReport>
+  <PhobosRadioHomes_DrawReport>drawing up: {PIECE}.</PhobosRadioHomes_DrawReport>
+  <PhobosRadioHomes_Recorded>{PAWN} has recorded: {LESSON}.</PhobosRadioHomes_Recorded>
+  <PhobosRadioHomes_Drawn>{PAWN} has finished {DRAWINGS}.</PhobosRadioHomes_Drawn>
+</LanguageData>

@@ -985,7 +985,7 @@ beneath it; further out it is too low in the sky.
 
 1. Make a **mail satellite** at the fabrication bench (the same research as the first satellite) and launch it. The **geostationary satellite** carries
    mail too.
-2. Press **Satellite mail** on any radio station. Pick a town, then **Send**. Nobody has to sit at the desk.
+2. Press **Mail and data** on any radio station. Pick a town, then **Send**. Nobody has to sit at the desk.
 
 | What you send | Size | What you get | How often |
 | --- | --- | --- | --- |
@@ -1014,7 +1014,45 @@ beneath it; further out it is too low in the sky.
   Two mail satellites are safer than one.
 - **Show passes** (on the silo, on any satellite, or in the mail window) draws each satellite crossing your sky: the arc it takes, the speed of its data
   beneath, and what the pass carries down and up. **Carries most first** puts the best passes at the top.
-- Mail goes to other factions' towns that are willing to talk, not yet between your own colonies.
+- Mail goes to other factions' towns that are willing to talk, and [between your own homes](#data-between-your-own-homes-from-01530).
+- Not yet tested in game.
+
+### Data between your own homes (from 0.153.0)
+
+**You need a second home of your own, with a radio station that has power at both.** Press **Mail and data** on a station: your other homes are at the top of the list, marked **ours**.
+
+- **By microwave, at once**, where your [microwave links](#microwave-links-from-01520) join the two homes. No satellite is needed.
+- **By mail satellite otherwise**, if one passes over both homes: up from one, down to the other.
+
+| What you send | Size | What it does there | What it costs |
+| --- | --- | --- | --- |
+| **Letter home** | 2 kB each way | Mood for everyone: +3 for three days, **+6 for those with family or a friend here**. An answer comes back and does the same for you | Once in 4 days |
+| **Picture of home** | 30 kB each way | A view of each home for the picture album | Once in 2 days |
+| **Copy of a book** | 24 MB | The same book, **one quality lower**. Yours stays | 30 cloth or 20 wood to print it |
+| **Recorded lesson** | 60 MB | Colonists there learn a skill from yours | 15 cloth or 10 wood to print it |
+| **Worked drawings** | 8 MB | A better chance of good quality on one piece | 5 cloth or 3 wood, and **the drawings go** |
+
+**Printing.** A book, a lesson or drawings wait at the other home until someone with **Radio watch** work prints them at a station: an hour, and the cloth or wood **in one stack**.
+
+**To record a lesson:**
+
+1. Right-click a station with a colonist who has a skill at **level 8 or more**, and pick **Record a lesson...**
+2. It takes four hours at the desk. If they are called away, right-click again later and it goes on from where it was.
+3. The lesson is a book: colonists pick it up in their recreation time, at home or wherever you send it.
+
+- **It teaches up to one level below the teacher's**, at 500 experience an hour. Each person gets **ten hours** out of one lesson, and no more out of copies of it.
+- **A teacher can record the same skill again only once they have gained a level.**
+
+**To draw a masterwork up:**
+
+1. Right-click a station with a colonist who has **Crafting or Construction at 8 or more**, and pick **Draw up a masterwork...** Masterwork and legendary things are listed, except works of art.
+2. They measure the piece, then work four hours at the desk. **Each piece can be drawn up once, ever.**
+3. Send the drawings, or carry them, to another home. **They do nothing where they were drawn.**
+4. Leave them anywhere on that map, not forbidden. Whoever next makes such a piece there has its quality **rolled twice and the better one kept**. The drawings are used up, better or not.
+
+- **Gotcha: in a game already begun**, tick lessons, printed copies and worked drawings in your bookcases and stockpiles. Reading policies are changed for you, once.
+- **Gotcha: what is aboard a satellite when its battery fails is gone**, and for drawings that is the only set.
+- **Copies, lessons and drawings sell for next to nothing.** They are for your own people.
 - Not yet tested in game.
 
 ## Bouncing off objects in orbit (from 0.132.0)

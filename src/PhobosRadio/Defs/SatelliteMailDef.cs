@@ -8,7 +8,8 @@ using Verse;
 namespace Phobos.Radio;
 
 /// <summary>
-/// One kind of thing sent to a town by satellite and answered (Radio 0.144.0; docs/development/radio-data-links.md, DL13): how big it is each way, how
+/// One kind of thing sent to a town by satellite and answered (Radio 0.144.0; docs/development/radio-data-links.md, DL13), or sent to another of the colony's
+/// homes by satellite or microwave (Radio 0.153.0, <see cref="betweenHomes"/>): how big it is each way, how
 /// long the town takes over its answer, what it does to goodwill, and how often a faction will bother. What happens when it is sent and when the answer
 /// comes is its <see cref="workerClass"/>. A modder adds a kind in XML, with a worker of their own where the shipped ones do not fit.
 /// </summary>
@@ -16,7 +17,15 @@ public class SatelliteMailDef : Def
 {
     /// <summary>What sending and answering do.</summary>
     public Type workerClass = typeof(SatelliteMailWorker);
-    /// <summary>What goes to the town, in kilobytes (1,000 bytes).</summary>
+    /// <summary>It goes to the colony's other homes (Radio 0.153.0), and not to towns.</summary>
+    public bool betweenHomes;
+    /// <summary>It is done once it is there: no answer comes back.</summary>
+    public bool oneWay;
+    /// <summary>The thing sent leaves its home, and comes back if it is not sent after all. Otherwise a copy goes.</summary>
+    public bool sendingTakesIt;
+    /// <summary>What printing it at the other home takes: any one of these. With none, it needs no printing.</summary>
+    public List<ThingDefCountClass> printCosts = new();
+    /// <summary>What goes there, in kilobytes (1,000 bytes).</summary>
     public float requestKilobytes = 2f;
     /// <summary>What comes back, in kilobytes.</summary>
     public float replyKilobytes = 2f;
@@ -62,7 +71,8 @@ public class SatelliteMailDef : Def
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
-        if (requestKilobytes <= 0f || replyKilobytes <= 0f) yield return "satellite mail needs a size each way";
+        if (requestKilobytes <= 0f || !oneWay && replyKilobytes <= 0f) yield return "satellite mail needs a size each way";
+        if (betweenHomes && (goodwillCost != 0 || goodwillGain != 0)) yield return "mail between homes has no goodwill";
         if (!typeof(SatelliteMailWorker).IsAssignableFrom(workerClass)) yield return $"{workerClass} is not a SatelliteMailWorker";
     }
 }

@@ -257,7 +257,7 @@ public class CompRadio : ThingComp
                 icon = Phobos.Radio.UI.RadioTextures.StandingOrders,
                 action = () => Find.WindowStack.Add(new Phobos.Radio.UI.Dialog_PhobosStandingOrders(this)),
             };
-            // Radio 0.144.0: mail by satellite, once one can be had.
+            // Radio 0.144.0: mail by satellite, once one can be had; Radio 0.153.0: and data between homes.
             if (Services.SatelliteMail.Offered) yield return Phobos.Radio.UI.Window_SatelliteMail.Button(parent.Map);
             // Radio 0.70.0: call a rare station on the air, from an HF station.
             if (RareStations.OnAir is { } rare && Bands.Any(b => b.path == BandPath.Hf))
@@ -301,6 +301,8 @@ public class CompRadio : ThingComp
         foreach (FloatMenuOption option in Work.WorkBounceMenu.For(this, selPawn)) yield return option;
         // Radio 0.133.0 (SS5): send an SSTV picture to a radio friend or a settlement in reach.
         foreach (FloatMenuOption option in Work.SendSstvMenu.For(this, selPawn)) yield return option;
+        // Radio 0.153.0: record a lesson, or draw a masterwork up, for another home.
+        foreach (FloatMenuOption option in Work.HomeDataMenu.For(this, selPawn)) yield return option;
     }
 
     /// <summary>While a station is selected, the map shows its coverage (Radio 0.2.0); the picture's own service does the work.</summary>

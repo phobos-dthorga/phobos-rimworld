@@ -32,25 +32,25 @@
   <PhobosRadioSat_TileDayDown>Down in a day</PhobosRadioSat_TileDayDown>
   <PhobosRadioSat_TileDayUp>Up in a day</PhobosRadioSat_TileDayUp>
   <PhobosRadioSat_TileDayTip>All of a day's passes together.</PhobosRadioSat_TileDayTip>
-  <PhobosRadioSat_NoteMail>It carries mail: a station's Satellite mail button sends some.</PhobosRadioSat_NoteMail>
+  <PhobosRadioSat_NoteMail>It carries mail: a station's Mail and data button sends some.</PhobosRadioSat_NoteMail>
   <PhobosRadioSat_NoteVoice>It passes calls on and carries no data.</PhobosRadioSat_NoteVoice>
   <PhobosRadioSat_NoteNoLink>It carries mail, but no powered station here can talk to it. It needs a station with a VHF or UHF antenna.</PhobosRadioSat_NoteNoLink>
   <PhobosRadioSat_NoteWeak>It carries mail, but the signal is too weak for any modem you share. A better antenna would help.</PhobosRadioSat_NoteWeak>
 
   <!-- The satellite's panel and the station's pane. -->
   <PhobosRadioMail_Memory>Mail aboard: {HELD} of {ALL}</PhobosRadioMail_Memory>
-  <PhobosRadioMail_StationLine>Satellite mail under way: {COUNT}. {DOING}</PhobosRadioMail_StationLine>
+  <PhobosRadioMail_StationLine>Mail under way: {COUNT}. {DOING}</PhobosRadioMail_StationLine>
 
   <!-- The mail window. -->
-  <PhobosRadioMail_Button>Satellite mail</PhobosRadioMail_Button>
-  <PhobosRadioMail_ButtonDesc>Send letters, swap pictures and ask for books by satellite, with any town a mail satellite passes over. The satellite takes your mail up as it flies over, carries it round the world, and brings the answer back. Nobody needs to sit at the desk.</PhobosRadioMail_ButtonDesc>
-  <PhobosRadioMail_Title>Satellite mail from {HOME}</PhobosRadioMail_Title>
+  <PhobosRadioMail_Button>Mail and data</PhobosRadioMail_Button>
+  <PhobosRadioMail_ButtonDesc>Send letters, swap pictures and ask for books by satellite, with any town a mail satellite passes over. The satellite takes your mail up as it flies over, carries it round the world, and brings the answer back.\n\nBetween your own homes, send copies of books, recorded lessons and worked drawings as well: by microwave at once where your links join them, else by satellite. Nobody needs to sit at the desk.</PhobosRadioMail_ButtonDesc>
+  <PhobosRadioMail_Title>Mail and data from {HOME}</PhobosRadioMail_Title>
   <PhobosRadioMail_SectionSatellites>Satellites that carry mail</PhobosRadioMail_SectionSatellites>
-  <PhobosRadioMail_SectionTowns>Towns in reach</PhobosRadioMail_SectionTowns>
+  <PhobosRadioMail_SectionTowns>Homes and towns</PhobosRadioMail_SectionTowns>
   <PhobosRadioMail_SectionSend>Send</PhobosRadioMail_SectionSend>
   <PhobosRadioMail_SectionSendTo>Send to {TOWN}</PhobosRadioMail_SectionSendTo>
   <PhobosRadioMail_SectionUnderWay>Under way</PhobosRadioMail_SectionUnderWay>
-  <PhobosRadioMail_NoTowns>No town yet. A mail satellite must pass over both your home and the town, and the town must keep a radio and be willing to talk.</PhobosRadioMail_NoTowns>
+  <PhobosRadioMail_NoTowns>Nowhere yet. Your other homes are listed here once you have one. For a town, a mail satellite must pass over both your home and the town, and the town must keep a radio and be willing to talk.</PhobosRadioMail_NoTowns>
   <PhobosRadioMail_NoneUnderWay>Nothing is under way.</PhobosRadioMail_NoneUnderWay>
   <PhobosRadioMail_RowTip>When it next passes over this home, what a pass carries between it and your best station, and how full its memory is. Mail waits in its memory until it flies over where the mail is going.</PhobosRadioMail_RowTip>
   <PhobosRadioMail_RowDead>Silent: its battery has failed.</PhobosRadioMail_RowDead>
@@ -77,14 +77,14 @@
   <PhobosRadioMail_ComingDown>Coming down from {CALL} to {PLACE}.</PhobosRadioMail_ComingDown>
   <PhobosRadioMail_WaitPass>Waits for {CALL} to rise over {PLACE}, in {TIME}.</PhobosRadioMail_WaitPass>
   <PhobosRadioMail_WaitWriting>{TOWN} is working on its answer.</PhobosRadioMail_WaitWriting>
-  <PhobosRadioMail_WaitStation>Waits for a powered station at home.</PhobosRadioMail_WaitStation>
+  <PhobosRadioMail_WaitStation>Waits for a powered station at {PLACE}.</PhobosRadioMail_WaitStation>
   <PhobosRadioMail_WaitSatellite>Waits for a mail satellite that passes over both places.</PhobosRadioMail_WaitSatellite>
   <PhobosRadioMail_WaitSilent>Waits for {CALL}, which is silent now.</PhobosRadioMail_WaitSilent>
   <PhobosRadioMail_WaitModem>Waits for a clearer signal: {CALL} and {PLACE} cannot hear each other well enough.</PhobosRadioMail_WaitModem>
   <PhobosRadioMail_WaitMemory>Waits for room in the memory of {CALL}.</PhobosRadioMail_WaitMemory>
   <PhobosRadioMail_WaitTurn>Waits its turn behind other mail.</PhobosRadioMail_WaitTurn>
   <!-- Radio 0.150.0: data has only the channels that calls leave free. -->
-  <PhobosRadioMail_WaitChannels>Waits for a free channel: calls fill every one at home.</PhobosRadioMail_WaitChannels>
+  <PhobosRadioMail_WaitChannels>Waits for a free channel: calls fill every one.</PhobosRadioMail_WaitChannels>
   <PhobosRadioMail_InPauses>Calls hold every channel, so it crosses in the pauses between them.</PhobosRadioMail_InPauses>
   <PhobosRadioMail_Crossing>Satellite mail, by {CALL}.</PhobosRadioMail_Crossing>
 
@@ -100,7 +100,7 @@
   <PhobosRadioMail_NoneServesBoth>No mail satellite with enough memory can talk to both this home and {TOWN}.</PhobosRadioMail_NoneServesBoth>
 
   <!-- What happened. -->
-  <PhobosRadioMail_Sent>Satellite mail for {TOWN} is ready to go up to {CALL}: {KIND}.</PhobosRadioMail_Sent>
+  <PhobosRadioMail_Sent>Ready to go up to {CALL}, for {TOWN}: {KIND}.</PhobosRadioMail_Sent>
   <PhobosRadioMail_Cancelled>That mail will not be sent.</PhobosRadioMail_Cancelled>
   <PhobosRadioMail_TownGone>Satellite mail: the {KIND} with {TOWN} has been given up. The town is gone, or no longer talks to you.</PhobosRadioMail_TownGone>
   <PhobosRadioMail_LostLabel>Mail lost in orbit</PhobosRadioMail_LostLabel>

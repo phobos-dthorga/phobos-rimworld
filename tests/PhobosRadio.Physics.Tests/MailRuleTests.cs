@@ -19,6 +19,7 @@ public class MailRuleTests
         public MailStage Stage { get; set; }
         public double Done { get; set; }
         public double At { get; set; } = Launched;
+        public bool OneWay { get; init; }
     }
 
     static SkyFigures Over(double alongRadians)
@@ -84,6 +85,50 @@ public class MailRuleTests
         Run(piece, home, town, 1_000);
         Assert.Equal(MailStage.DownToTown, piece.Stage);
         Assert.True(MailRule.Aboard(piece));
+    }
+
+    [Fact]
+    public void ACopyForAnotherHomeIsDoneOnceItIsThere()
+    {
+        SkyFigures home = Over(0), other = Over(2);
+        var piece = new Piece { OneWay = true };
+        double said = MailRule.Finish(piece, Launched, home, other)!.Value;
+        Run(piece, home, other, 10 * Lap);
+        Assert.Equal(MailStage.Home, piece.Stage);
+        // Up over home and down a third of a lap on: never an answer, so never the second way.
+        Assert.InRange(piece.At - said, -5, 255);
+        Assert.InRange(said - Launched, 0, Lap);
+    }
+
+    [Fact]
+    public void BetweenPlacesJoinedDirectlyALegIsAcrossOnceItHasLeft()
+    {
+        // 8 Mbit/s is 11.52 million bits a tick: a 60 MB lesson takes 42 ticks.
+        const double BitsPerTick = 8e6 * SkyFigures.SecondsPerTick;
+        var lesson = new Piece { OneWay = true, RequestBits = 60_000 * 8000.0 };
+        Assert.Equal(41.7, MailRule.FinishDirect(lesson, BitsPerTick) - Launched, 1);
+        MailRule.AdvanceDirect(lesson, Launched + 20, BitsPerTick);
+        Assert.Equal(MailStage.UpFromHome, lesson.Stage);
+        Assert.Equal(20 * BitsPerTick, lesson.Done, 0);
+        MailRule.AdvanceDirect(lesson, Launched + 250, BitsPerTick);
+        Assert.Equal(MailStage.Home, lesson.Stage);
+
+        // A letter is there at once, and its answer back once it is written.
+        var letter = new Piece();
+        double said = MailRule.FinishDirect(letter, BitsPerTick);
+        Assert.Equal(10_000, said - Launched, 0);
+        MailRule.AdvanceDirect(letter, Launched + 250, BitsPerTick);
+        Assert.Equal(MailStage.Answering, letter.Stage);
+        MailRule.AdvanceDirect(letter, Launched + 10_250, BitsPerTick);
+        Assert.Equal(MailStage.Home, letter.Stage);
+    }
+
+    [Fact]
+    public void WhatIsAboardASatelliteIsLeftToItByADirectLink()
+    {
+        var piece = new Piece { Stage = MailStage.DownToTown, OneWay = true, Done = 5 };
+        MailRule.AdvanceDirect(piece, Launched + 250, 1e6);
+        Assert.Equal((MailStage.DownToTown, 5.0), (piece.Stage, piece.Done));
     }
 
     [Fact]

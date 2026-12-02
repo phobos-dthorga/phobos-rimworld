@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using RimWorld.Planet;
@@ -5,13 +6,28 @@ using Verse;
 
 namespace Phobos.Radio.Services;
 
-/// <summary>What sending and answering a kind of satellite mail do, beyond its Def's goodwill (Radio 0.144.0). On its own, nothing.</summary>
+/// <summary>One thing that could be sent: how the list names it, and the thing.</summary>
+public sealed record SatelliteMailChoice(string Label, Thing Thing);
+
+/// <summary>
+/// What sending and answering a kind of mail do, beyond its Def's goodwill (Radio 0.144.0). On its own, nothing. A kind goes to towns, or (Radio 0.153.0, its
+/// Def's <see cref="SatelliteMailDef.betweenHomes"/>) to the colony's other homes.
+/// </summary>
 public class SatelliteMailWorker
 {
     public SatelliteMailDef Def { get; internal set; } = null!;
 
-    /// <summary>A reason of this kind's own why it cannot go now, or null.</summary>
-    public virtual string? Refusal(Map home, Settlement town) => null;
+    /// <summary>A reason of this kind's own why it cannot go now, or null: that there is nothing here to send, for one with a choice of things.</summary>
+    public virtual string? Refusal(Map home, MapParent far) => Choices(home) is { Count: 0 } ? NothingToSend : null;
+
+    /// <summary>The things at home one of which is sent, for a kind that sends a thing; null for one that does not.</summary>
+    public virtual List<SatelliteMailChoice>? Choices(Map home) => null;
+
+    /// <summary>What is said when there is no such thing.</summary>
+    public virtual string NothingToSend => "";
+
+    /// <summary>What crosses when this thing is sent: a copy of it, or the thing itself, off the map (its Def says <see cref="SatelliteMailDef.sendingTakesIt"/>). Null when it is gone.</summary>
+    public virtual Thing? Pack(Thing chosen, Map home) => null;
 
     /// <summary>It was handed to the station.</summary>
     public virtual void Sent(Map home, Settlement town) { }
@@ -19,8 +35,17 @@ public class SatelliteMailWorker
     /// <summary>Its answer is home.</summary>
     public virtual void Answered(Map home, Settlement town) { }
 
-    /// <summary>A line the town writes back, of its Def's own; empty with none.</summary>
-    protected string Reply(Map home, Settlement town) =>
+    /// <summary>It was handed to the station, for another home.</summary>
+    public virtual void SentHome(Map home, Map there) { }
+
+    /// <summary>It has reached the other home whole, with what it brought in <see cref="SatelliteMailItem.content"/>.</summary>
+    public virtual void Reached(SatelliteMailItem item, Map there) { }
+
+    /// <summary>The other home's answer is here.</summary>
+    public virtual void AnsweredHome(Map home, Map there) { }
+
+    /// <summary>A line they write back, of its Def's own; empty with none.</summary>
+    protected string Reply(Map home, MapParent town) =>
         Def.replies.Count == 0 ? "" : Def.replies.RandomElement().Formatted(town.Label.Named("TOWN"), home.Parent.Label.Named("HOME"),
             (town.Faction?.Name ?? "").Named("FACTION")).Resolve();
 }

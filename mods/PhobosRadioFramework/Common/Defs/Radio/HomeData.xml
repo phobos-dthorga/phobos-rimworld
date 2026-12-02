@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    What the colony's own homes send each other (Radio 0.153.0; docs/development/radio-data-links.md, "What your own colonies send each other"; all four are
+    the owner's card of 3 Dec 2026). Every size, time, price and line of text is authored, an agent default for the owner to revise. The pictures of the
+    three things are the game's own books, used in place: a lesson and a set of drawings are kept as bound papers, and a copy looks as its original does.
+  -->
+
+  <!-- A printed copy of a book. Its figures here only stand in until it takes its original's (BookCopy); it is worth less than the cloth or wood in it. -->
+  <ThingDef ParentName="BookBase">
+    <defName>PhobosRadio_BookCopy</defName>
+    <label>printed copy</label>
+    <description>A book that came as data from another of your homes, printed and bound at the radio desk. It reads like the book it was made from, a little less well, and is worth no more than its paper.</description>
+    <thingClass>Phobos.Radio.BookCopy</thingClass>
+    <tradeability>Sellable</tradeability>
+    <graphicData>
+      <texPath>Things/Item/Book/Novel/Novel</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Item/Book/Novel/Novel</uiIconPath>
+    <thingSetMakerTags Inherit="False" />
+    <statBases>
+      <MarketValue>8</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Book">
+        <compClass>Phobos.Radio.CompBookCopy</compClass>
+        <pickWeight>0</pickWeight>
+        <nameMaker>Namer_Novel</nameMaker>
+        <descriptionMaker>Description_Novel</descriptionMaker>
+        <openGraphic>
+          <texPath>Things/Item/Book/Novel/Novel_Open</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>0.7</drawSize>
+        </openGraphic>
+        <verticalGraphic>
+          <texPath>Things/Item/Book/Novel/Novel_Vertical</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <addTopAltitudeBias>true</addTopAltitudeBias>
+        </verticalGraphic>
+        <doers>
+          <li Class="BookOutcomeProperties_JoyFactorModifier" />
+        </doers>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- A recorded lesson: no quality of its own, its teacher's level says how good it is. -->
+  <ThingDef ParentName="BookBase">
+    <defName>PhobosRadio_RecordedLesson</defName>
+    <label>recorded lesson</label>
+    <description>A skilled colonist's lesson, recorded at a radio station and kept with the notes that go with it. Others read and listen to it in their own time and learn from it, up to a level below what the teacher knew. Each person can learn only so much from one lesson. It can be copied to your other homes as data.</description>
+    <thingClass>Phobos.Radio.RecordedLesson</thingClass>
+    <tradeability>Sellable</tradeability>
+    <graphicData>
+      <texPath>Things/Item/Book/Textbook/Textbook</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Item/Book/Textbook/Textbook</uiIconPath>
+    <thingSetMakerTags Inherit="False" />
+    <statBases>
+      <MarketValue>8</MarketValue>
+    </statBases>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Book">
+        <pickWeight>0</pickWeight>
+        <nameMaker>Namer_TextBook</nameMaker>
+        <descriptionMaker>Description_SkillBook</descriptionMaker>
+        <openGraphic>
+          <texPath>Things/Item/Book/Textbook/Textbook_Open</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>0.7</drawSize>
+        </openGraphic>
+        <verticalGraphic>
+          <texPath>Things/Item/Book/Textbook/Textbook_Vertical</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <addTopAltitudeBias>true</addTopAltitudeBias>
+        </verticalGraphic>
+        <doers>
+          <li Class="Phobos.Radio.BookOutcomeProperties_RecordedLesson">
+            <xpPerTick>0.2</xpPerTick>
+            <studyHours>10</studyHours>
+          </li>
+        </doers>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- Drawings of a masterwork: not a book, as there is nothing in them for a reader. -->
+  <ThingDef>
+    <defName>PhobosRadio_WorkedDrawings</defName>
+    <label>worked drawings</label>
+    <description>Every measure of one fine piece, drawn up by someone who knows how it is made. At another of your homes, whoever next makes such a piece works from them and has a better chance of making it well: the quality is rolled twice and the better one kept. One piece uses them up. Keep them anywhere on the map, not forbidden.</description>
+    <thingClass>Phobos.Radio.WorkedDrawings</thingClass>
+    <category>Item</category>
+    <selectable>true</selectable>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Item</altitudeLayer>
+    <tickerType>Rare</tickerType>
+    <alwaysHaulable>true</alwaysHaulable>
+    <useHitPoints>true</useHitPoints>
+    <healthAffectsPrice>true</healthAffectsPrice>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <stackLimit>1</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <graphicData>
+      <texPath>Things/Item/Book/Schematic/Schematic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <DeteriorationRate>5</DeteriorationRate>
+      <Mass>0.2</Mass>
+      <Flammability>1</Flammability>
+      <Beauty>0</Beauty>
+      <MarketValue>8</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_NewsFromHome</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>news from our other home</label>
+        <description>A letter came from our people at the other place. Good to know how they are getting on.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>a letter from someone dear</label>
+        <description>There was a page in it for me, from someone I miss. I have read it more than once.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <JobDef>
+    <defName>PhobosRadio_RecordLesson</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosRecordLesson</driverClass>
+    <reportString>recording a lesson.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>PhobosRadio_DrawMasterwork</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosDrawMasterwork</driverClass>
+    <reportString>drawing up a masterwork.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>PhobosRadio_PrintHomeData</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosPrintHomeData</driverClass>
+    <reportString>printing what came from another home.</reportString>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>PhobosRadio_PrintHomeData</defName>
+    <label>print data from other homes</label>
+    <giverClass>Phobos.Radio.Work.WorkGiver_PhobosPrintHomeData</giverClass>
+    <workType>PhobosRadio_RadioWatch</workType>
+    <verb>print what came from another home at</verb>
+    <gerund>printing what came from another home at</gerund>
+    <priorityInType>47</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <!-- The kinds that go between homes: by satellite as mail does, or by microwave where links join the two. -->
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_HomeLetter</defName>
+    <label>letter home</label>
+    <description>News for everyone at your other home, and a page for those with family or friends here. Their answer comes back.</description>
+    <workerClass>Phobos.Radio.Services.HomeDataLetter</workerClass>
+    <betweenHomes>true</betweenHomes>
+    <order>10</order>
+    <iconPath>UI/Letters/LetterUnopened</iconPath>
+    <requestKilobytes>2</requestKilobytes>
+    <replyKilobytes>2</replyKilobytes>
+    <answerHours>3~10</answerHours>
+    <everyDays>4</everyDays>
+    <replies>
+      <li>All well at {TOWN}. The stove smokes, the new wall leans, and nobody will own up to either. We miss your cooking, whatever we said at the time.</li>
+      <li>Your letter went round the table until the corners wore off. Send more. Tell us about the weather, tell us about anything.</li>
+      <li>We have a bet on which home gets snow first. Please look outside and answer honestly.</li>
+      <li>It is quiet here of an evening. We leave the set on just to hear it hiss, and then there you are, a whole page of you.</li>
+      <li>We have planted a tree by the door at {TOWN}, for when you visit. It is a very small tree. There is no hurry.</li>
+      <li>Nothing broke this week. We are as surprised as you are. Love to everyone at {HOME}.</li>
+    </replies>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_HomePicture</defName>
+    <label>picture of home</label>
+    <description>A view of this home for a view of that one. Both go in the station's picture album, and theirs comes through clean.</description>
+    <workerClass>Phobos.Radio.Services.HomeDataPicture</workerClass>
+    <betweenHomes>true</betweenHomes>
+    <order>20</order>
+    <iconThing>PhobosRadio_SstvPrint</iconThing>
+    <requestKilobytes>30</requestKilobytes>
+    <replyKilobytes>30</replyKilobytes>
+    <answerHours>1~4</answerHours>
+    <everyDays>2</everyDays>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_HomeBook</defName>
+    <label>copy of a book</label>
+    <description>Scan a book you have here, to be printed there. The book stays. The copy is one quality lower, worth no more than its paper, and cannot be copied again.</description>
+    <workerClass>Phobos.Radio.Services.HomeDataBook</workerClass>
+    <betweenHomes>true</betweenHomes>
+    <oneWay>true</oneWay>
+    <order>30</order>
+    <iconThing>Novel</iconThing>
+    <requestKilobytes>24000</requestKilobytes>
+    <everyDays>0</everyDays>
+    <printCosts>
+      <Cloth>30</Cloth>
+      <WoodLog>20</WoodLog>
+    </printCosts>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_HomeLesson</defName>
+    <label>recorded lesson</label>
+    <description>Copy a lesson recorded here. To record one, right-click a station with a colonist who knows a skill well.</description>
+    <workerClass>Phobos.Radio.Services.HomeDataLesson</workerClass>
+    <betweenHomes>true</betweenHomes>
+    <oneWay>true</oneWay>
+    <order>40</order>
+    <iconThing>PhobosRadio_RecordedLesson</iconThing>
+    <requestKilobytes>60000</requestKilobytes>
+    <everyDays>0</everyDays>
+    <printCosts>
+      <Cloth>15</Cloth>
+      <WoodLog>10</WoodLog>
+    </printCosts>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_HomeDrawings</defName>
+    <label>worked drawings</label>
+    <description>Send drawings of a masterwork, for a crafter there to work from. The set goes, and one piece uses it up. To draw one up, right-click a station with a skilled crafter or builder.</description>
+    <workerClass>Phobos.Radio.Services.HomeDataDrawings</workerClass>
+    <betweenHomes>true</betweenHomes>
+    <oneWay>true</oneWay>
+    <sendingTakesIt>true</sendingTakesIt>
+    <order>50</order>
+    <iconThing>PhobosRadio_WorkedDrawings</iconThing>
+    <requestKilobytes>8000</requestKilobytes>
+    <everyDays>0</everyDays>
+    <printCosts>
+      <Cloth>5</Cloth>
+      <WoodLog>3</WoodLog>
+    </printCosts>
+  </Phobos.Radio.SatelliteMailDef>
+</Defs>

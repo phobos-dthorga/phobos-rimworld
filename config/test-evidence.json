@@ -237,6 +237,28 @@
       "a beam carrying a call": [{"key": "radio.backbone-beams", "variant": "carrying"}],
       "a beam down": [{"key": "radio.backbone-beams", "variant": "down"}]
     }},
+    "1050": {"parts": {
+      "a letter there": [{"key": "radio.home-data", "variant": "PhobosRadio_HomeLetter"}],
+      "someone with nobody there cheered": [{"key": "radio.home-letter", "variant": "other"}],
+      "someone with family or a friend there cheered": [{"key": "radio.home-letter", "variant": "close"}],
+      "a picture there": [{"key": "radio.home-data", "variant": "PhobosRadio_HomePicture"}]
+    }},
+    "1051": {"parts": {
+      "by microwave": [{"key": "radio.home-data-way", "variant": "microwave"}],
+      "by satellite": [{"key": "radio.home-data-way", "variant": "satellite"}]
+    }},
+    "1052": {"parts": {
+      "there": [{"key": "radio.home-data", "variant": "PhobosRadio_HomeBook"}],
+      "printed": [{"key": "radio.home-data-printed", "variant": "PhobosRadio_HomeBook"}]
+    }},
+    "1053": {"parts": {
+      "recorded": [{"key": "radio.lesson-recorded", "expect": {"upTo": ">= 7"}}],
+      "learnt from": ["radio.lesson-learnt"]
+    }},
+    "1054": {"parts": {
+      "drawn up": ["radio.drawings-made"],
+      "worked from": [{"key": "radio.drawings-used", "expect": {"quality": ">= 0"}}]
+    }},
     "1049": {"parts": {
       "ground to satellite": [{"key": "radio.sky-side-view", "variant": "ground", "expect": {"degrees": "> 0", "km": "> 0"}}],
       "satellite to satellite": [{"key": "radio.sky-side-view", "variant": "satellites", "expect": {"km": "> 0"}}]

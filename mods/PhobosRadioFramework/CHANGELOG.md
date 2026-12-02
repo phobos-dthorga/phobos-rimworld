@@ -23,6 +23,40 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The README is slimmer**: what the mod needs, its real gotchas, what it adds with its figures, its settings and links; the
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
+## [0.153.0] - 2026-12-03 - Draft
+
+Your own homes send each other books, lessons, drawings, letters and pictures (slice 5 of the data links record). Not yet tested in game.
+
+### Added
+
+- **Your other homes are in the mail window**, above the towns. What you send goes by microwave at once where your links join the two homes, else by a mail satellite that passes over
+  both. Every row says how long it would take, or why it cannot go.
+- **Copies of books**: scan a book you own and have it printed there. The copy is one quality lower, worth no more than its paper, and cannot be copied again.
+- **Recorded lessons**: right-click a station with a colonist who knows a skill well (level 8). Four hours later there is a lesson others read in their own time, up to a level below the
+  teacher's, ten hours of study for each person.
+- **Worked drawings**: a skilled crafter or builder draws a masterwork up, once for each piece. At another home, whoever next makes one has its quality rolled twice and the better one
+  kept. That uses the drawings up.
+- **Letters and pictures between homes**: a letter cheers everyone there for three days, those with family or a friend here twice as much, and an answer comes back.
+- **Printing is Radio watch work** and takes cloth or wood. All three things can also be carried by road or air.
+
+### Changed
+
+- **The station's button is now Mail and data**, as is its window. It also shows once you have a microwave link.
+
+### Save compatibility
+
+- Safe to add. Reading policies in a game already begun are changed once: those that allow textbooks allow lessons, and those that allow every plain book allow copies. Allow the new
+  things in your bookcases and stockpiles yourself. Removing the mod loses the three new things and what is under way.
+
+### Compatibility and limits
+
+- The three new things use the game's own book pictures. A book of another mod's copies if it is an ordinary book; one with code of its own does not.
+
+### For modders
+
+- A kind of mail can go between homes: betweenHomes, oneWay, sendingTakesIt and printCosts on a SatelliteMailDef, with Choices, Pack, Reached, SentHome and AnsweredHome on its worker. A
+  worker's Refusal now takes a MapParent instead of a Settlement.
+
 ## [0.152.0] - 2026-12-03 - Draft
 
 The microwave dishes can be built: their pictures are the owner's picks of 3 Dec 2026. Not yet tested in game.

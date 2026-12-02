@@ -30,6 +30,8 @@ public interface IMailPiece
     double Done { get; set; }
     /// <summary>The tick (since the year nought) it is settled up to.</summary>
     double At { get; set; }
+    /// <summary>Whether it is done once it is there, with no answer coming back (Radio 0.153.0: a copy of something sent to another home).</summary>
+    bool OneWay => false;
 }
 
 /// <summary>A place and its satellite as the mail uses them: the figures (null: no link there now), and the tick their one link is busy up to.</summary>
@@ -64,14 +66,7 @@ public static class MailRule
         {
             if (piece.Stage == MailStage.Answering)
             {
-                double left = piece.AnswerTicks - piece.Done;
-                if (left > to - piece.At)
-                {
-                    piece.Done += to - piece.At;
-                    break;
-                }
-                piece.At += Math.Max(0, left);
-                Next(piece);
+                if (!Answered(piece, to)) break;
                 continue;
             }
             double size = Bits(piece, piece.Stage);
@@ -94,9 +89,63 @@ public static class MailRule
         piece.At = Math.Max(piece.At, to);
     }
 
-    static void Next(IMailPiece piece)
+    /// <summary>
+    /// Moves a piece on between two places joined directly (Radio 0.153.0, by microwave), at so many bits a tick: a leg's bits are across once they have left,
+    /// with no second leg down. One already aboard a satellite is left to it.
+    /// </summary>
+    public static void AdvanceDirect(IMailPiece piece, double to, double bitsPerTick)
     {
-        piece.Stage++;
+        while (piece.At < to && piece.Stage != MailStage.Home)
+        {
+            if (piece.Stage == MailStage.Answering)
+            {
+                if (!Answered(piece, to)) break;
+                continue;
+            }
+            if (!GoesUp(piece.Stage) || bitsPerTick <= 0) break;
+            double needs = (Bits(piece, piece.Stage) - piece.Done) / bitsPerTick;
+            if (needs > to - piece.At)
+            {
+                piece.Done += (to - piece.At) * bitsPerTick;
+                break;
+            }
+            piece.At += Math.Max(0, needs);
+            Next(piece);
+            Next(piece);
+        }
+        piece.At = Math.Max(piece.At, to);
+    }
+
+    /// <summary>The tick it would be done by between two places joined directly, were nothing in its way.</summary>
+    public static double FinishDirect(IMailPiece piece, double bitsPerTick)
+    {
+        double at = piece.At, done = piece.Done;
+        for (MailStage stage = piece.Stage; stage != MailStage.Home; stage = After(piece, stage), done = 0)
+            if (stage == MailStage.Answering) at += piece.AnswerTicks - done;
+            else if (GoesUp(stage)) at += (Bits(piece, stage) - done) / bitsPerTick;
+        return at;
+    }
+
+    /// <summary>The leg after this one: an answer only where one is wanted.</summary>
+    public static MailStage After(IMailPiece piece, MailStage stage) => piece.OneWay && stage >= MailStage.DownToTown ? MailStage.Home : stage + 1;
+
+    /// <summary>The far end works on its answer up to a tick; whether it is done.</summary>
+    static bool Answered(IMailPiece piece, double to)
+    {
+        double left = piece.AnswerTicks - piece.Done;
+        if (left > to - piece.At)
+        {
+            piece.Done += to - piece.At;
+            return false;
+        }
+        piece.At += Math.Max(0, left);
+        Next(piece);
+        return true;
+    }
+
+    internal static void Next(IMailPiece piece)
+    {
+        piece.Stage = After(piece, piece.Stage);
         piece.Done = 0;
     }
 
@@ -105,7 +154,7 @@ public static class MailRule
     {
         if (home == null || town == null) return null;
         double at = piece.At, done = piece.Done;
-        for (MailStage stage = piece.Stage; stage != MailStage.Home; stage++, done = 0)
+        for (MailStage stage = piece.Stage; stage != MailStage.Home; stage = After(piece, stage), done = 0)
         {
             if (stage == MailStage.Answering)
             {
