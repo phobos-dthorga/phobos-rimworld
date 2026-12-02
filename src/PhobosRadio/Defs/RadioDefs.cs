@@ -1013,6 +1013,18 @@ public class RadioRulesDef : Def
     /// </summary>
     public float orbitIonosphereMHz = 12f;
 
+    // Antennas and the sky (Radio 0.155.0; docs/development/radio-orbit-gear.md, SG1 and SG3).
+
+    /// <summary>
+    /// How hot the quiet sky is at 408 MHz, in kelvin [approximate: the colder half of ITU-R P.372-15's maps, not read off them]. With the next figure it
+    /// makes about 65 K on 70 cm and 400 K on 2 m.
+    /// </summary>
+    public float skyKelvinAt408MHz = 21f;
+    /// <summary>The warm ground that leaks into an antenna looking up, in kelvin [authored].</summary>
+    public float skyGroundLeakKelvin = 45f;
+    /// <summary>An antenna preamplifier's noise figure, in dB [authored]: 1, a good one's.</summary>
+    public float antennaPreampNoiseFigureDb = 1f;
+
     // Satellites (Radio 0.101.0; docs/development/radio-orbit-and-satellites.md, steps 2 and 3).
 
     /// <summary>How far above the globe a satellite is drawn on the world map, as a share of its radius [authored, looks only].</summary>

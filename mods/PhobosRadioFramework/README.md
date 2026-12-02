@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.154.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.155.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -153,6 +153,8 @@ figures are here.
   middle needs two.
 - **Data between your own homes (0.153.0)**: copies of books, recorded lessons, drawings of a masterwork, letters and pictures, by microwave at once or by mail
   satellite. What arrives as data is printed by Radio watch work, with cloth or wood.
+- **Antennas for the sky (0.155.0, waiting for their pictures)**: a sky antenna and a tracking beam that follows satellites. **When they arrive, masts will hear poorly
+  overhead, and only a tracking beam will hold a geostationary satellite**; until then nothing changes.
 - **SSTV pictures (0.133.0)**: swap pictures with radio friends and settlements: their place or portrait, yours or a shot of your colony,
   spoiled by a weak link; an album, and prints to frame.
 - **Orbit bounce (0.132.0)**: with the digital interface and good kit, bounce off asteroids, stations and your satellites to reach far

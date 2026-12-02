@@ -39,6 +39,9 @@ public static class RadioUpgrades
     public const string NoiseBlankerDb = "noiseBlankerDb";
     /// <summary>The satellite tracking upgrade (Radio 0.105.0): 1 when the station follows a satellite's Doppler shift.</summary>
     public const string DopplerTracking = "dopplerTracking";
+    /// <summary>The gain of a preamplifier at an antenna that looks up, in dB (Radio 0.155.0, SG3): what arrives is boosted before the cable weakens it. Its
+    /// noise figure is the rules' <see cref="RadioRulesDef.antennaPreampNoiseFigureDb"/>.</summary>
+    public const string AntennaPreampDb = "antennaPreampDb";
     /// <summary>
     /// What each band a fan dipole's extra wires add gives up against a dipole of its own, in dB (Radio 0.88.0; docs/development/
     /// radio-hf-upgrades.md): the wires' interaction, authored at 0.5 dB.

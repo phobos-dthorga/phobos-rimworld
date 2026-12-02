@@ -30,6 +30,8 @@ public class CompProperties_Radio : CompProperties
         return antennaGainDbi;
     }
     public float antennaHeightMetres = 1.5f;
+    /// <summary>An antenna of its own for the sky, in dBi, with round waves (Radio 0.155.0): an aircraft's, on its back. None by default.</summary>
+    public float? skyGainDbi;
     public bool isStation;
     /// <summary>
     /// A software radio's station, whose Waterfall tab always shows (the radio terminal); any other station shows it only while the

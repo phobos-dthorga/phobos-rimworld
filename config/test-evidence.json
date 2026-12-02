@@ -239,6 +239,14 @@
     }},
     "1055": [{"key": "radio.sky-fault", "variant": "MachineNoise", "expect": {"shortDb": "> 0"}}],
     "1056": [{"key": "framework.upgraded-moved"}],
+    "1057": [{"key": "radio.sky-antenna", "variant": "Domed", "expect": {"marginDb": "> 0"}}],
+    "1058": {"parts": {
+      "followed one that passes": [{"key": "radio.sky-mount", "variant": "passing"}],
+      "rested on one that stands still": [{"key": "radio.sky-mount", "variant": "geostationary"}]
+    }},
+    "1059": [{"key": "radio.upright-overhead", "expect": {"lossDb": ">= 3"}}],
+    "1060": [{"key": "radio.sky-antenna", "expect": {"preampDb": "> 0"}}],
+    "1061": [{"key": "radio.bounce-town-beam", "expect": {"marginDb": "> 0"}}],
     "1050": {"parts": {
       "a letter there": [{"key": "radio.home-data", "variant": "PhobosRadio_HomeLetter"}],
       "someone with nobody there cheered": [{"key": "radio.home-letter", "variant": "other"}],

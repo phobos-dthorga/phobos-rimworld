@@ -24,6 +24,8 @@ public sealed class SkyCard
     public readonly SkyFigures? Figures;
     /// <summary>For one that carries mail and cannot talk to this home: why, in one line (Radio 0.153.1).</summary>
     public readonly string? Why;
+    /// <summary>For one whose mail it does hear: whether by an antenna that looks along the ground (Radio 0.155.0).</summary>
+    public readonly bool AlongGround;
     /// <summary>The pass shown, in the satellite's own ticks.</summary>
     public readonly double Rises, Sets;
     public readonly float Daylight;
@@ -40,6 +42,7 @@ public sealed class SkyCard
         if (Track == null) return;
         Figures = satellite.Payload.CarriesMail ? SatelliteSky.Over(satellite, home) : null;
         if (satellite.Payload.CarriesMail && Figures is not { DownBits: > 0, UpBits: > 0 }) Why = SatelliteMail.WhyText(satellite, home);
+        AlongGround = Why == null && Figures != null && SatelliteSky.AlongGround(satellite, home);
         if (Track.Always) return;
         (Rises, Sets) = Track.PassAt(SatelliteSky.Clock(satellite));
         Way = new Vector2[Points];

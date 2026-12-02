@@ -178,6 +178,9 @@ public static class WorldLinkText
         }
         if (path.GroundLosesIt(rules)) return "PhobosRadioWorld_ReasonGround".Translate(Ground(path), Away(path), From(path)).Resolve();
         string weak = "PhobosRadioWorld_ReasonWeak".Translate(WorldDistance.Text(path.RealKm(path.Metres)).Named("KM")).Resolve();
+        // Radio 0.155.0: up there, an antenna that looks along the ground may be what is in its way.
+        if (path.Link.OverheadLossDb >= 3)
+            weak += " " + "PhobosRadioSky_ReasonOverhead".Translate().Resolve();
         return path.TerrainLossDb >= 1 ? weak + " " + "PhobosRadioWorld_GroundCosts".Translate(Ground(path), Away(path), From(path)).Resolve() : weak;
     }
 
@@ -196,6 +199,8 @@ public static class WorldLinkText
     public static string? SkyTermName(string key) =>
         key == LinkDirection.KeyObstruction ? "PhobosRadioWorld_TermSkyClear".Translate().Resolve()
         : key == LinkDirection.KeyPath ? "PhobosRadioWorld_TermSkyPath".Translate().Resolve()
+        : key == LinkDirection.KeyTransmitAntenna ? "PhobosRadioSky_TermTransmitAntenna".Translate().Resolve()
+        : key == LinkDirection.KeyReceiveAntenna ? "PhobosRadioSky_TermReceiveAntenna".Translate().Resolve()
         : null;
 
     /// <summary>The two terms that mean something else between tiles, renamed (the ground, and the distance's own law); null for the rest.</summary>

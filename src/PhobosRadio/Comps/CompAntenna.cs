@@ -31,6 +31,16 @@ public class CompProperties_Antenna : CompProperties
     /// flat wire up high; authored 3).</summary>
     public float noiseExtraDb;
 
+    /// <summary>
+    /// Its gain toward the sky, in dBi, with round waves as satellites send (Radio 0.155.0; docs/development/radio-orbit-gear.md, SG2 and SG4): an antenna
+    /// that looks up. <see cref="gainDbi"/> is then what it hears along the ground. None by default: an antenna that looks along the ground.
+    /// </summary>
+    public float? skyGainDbi;
+    /// <summary>How much less such an antenna hears at the horizon than overhead, in dB; 0 for one that is turned to what it hears.</summary>
+    public float skyEdgeLossDb;
+
+    public bool LooksUp => skyGainDbi != null;
+
     /// <summary>Its SWR on a band: listed, else matched.</summary>
     public float SwrOn(BandDef band)
     {
@@ -45,6 +55,7 @@ public class CompProperties_Antenna : CompProperties
         foreach (var error in base.ConfigErrors(parentDef)) yield return error;
         if (bands.Count == 0) yield return $"{parentDef.defName}: CompProperties_Antenna needs at least one band";
         if (heightMetres <= 0) yield return $"{parentDef.defName}: heightMetres must be positive";
+        if (skyEdgeLossDb < 0) yield return $"{parentDef.defName}: skyEdgeLossDb must not be below 0";
     }
 }
 
@@ -67,6 +78,23 @@ public class CompAntenna : ThingComp
     public CompProperties_Antenna Props => (CompProperties_Antenna)props;
 
     private readonly List<BandDef> bands = new();
+
+    /// <summary>Its gain toward the sky now, in dBi, or null: it does not look up, a roof is over it, or its mount has no power to turn it (Radio 0.155.0).</summary>
+    public float? SkyGainDbi => Props.LooksUp && SkyFault == null ? Props.skyGainDbi : null;
+
+    /// <summary>What keeps an antenna that looks up from hearing the sky, for the player, or null.</summary>
+    public string? SkyFault => !Props.LooksUp || !parent.Spawned ? null
+        : UnderRoof ? "PhobosRadioSky_UnderRoof".Translate().Resolve()
+        : parent.GetComp<CompSkyMount>() is { HasPower: false } ? "PhobosRadioSky_NoPower".Translate().Resolve() : null;
+
+    private bool UnderRoof
+    {
+        get
+        {
+            foreach (var cell in parent.OccupiedRect()) if (parent.Map.roofGrid.Roofed(cell)) return true;
+            return false;
+        }
+    }
 
     /// <summary>The bands this antenna works: its own, and any its fitted upgrades add (Radio 0.49.0: the aviation antennas on a mast).</summary>
     public List<BandDef> Bands
@@ -96,6 +124,12 @@ public class CompAntenna : ThingComp
         if (parent is Building_PhobosDipole && parent.Spawned) parent.DirtyMapMesh(parent.Map);
     }
 
-    public override string CompInspectStringExtra() =>
-        parent.Spawned ? RadioCoverage.For(parent.Map).InspectLine(parent) ?? string.Empty : string.Empty;
+    public override string CompInspectStringExtra()
+    {
+        if (!parent.Spawned) return string.Empty;
+        string line = RadioCoverage.For(parent.Map).InspectLine(parent) ?? string.Empty;
+        if (!Props.LooksUp) return line;
+        string sky = SkyFault ?? "PhobosRadioSky_LooksUp".Translate().Resolve();
+        return line.Length == 0 ? sky : line + "\n" + sky;
+    }
 }

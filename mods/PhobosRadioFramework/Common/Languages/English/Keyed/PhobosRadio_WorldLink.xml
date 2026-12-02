@@ -43,5 +43,5 @@
   <PhobosRadioWorld_ReasonLow>{SATELLITE} is too low in the sky at {PLACE}: {DEGREES}° above the horizon, where a radio needs {NEED}°.</PhobosRadioWorld_ReasonLow>
   <PhobosRadioWorld_ReasonPlanet>The planet is in the way between {FROM} and {TO}.</PhobosRadioWorld_ReasonPlanet>
   <PhobosRadioWorld_TermSkyPath>Distance through space, and the shift in its signal as it passes</PhobosRadioWorld_TermSkyPath>
-  <PhobosRadioWorld_TermSkyClear>Ground in the way (none, through the sky)</PhobosRadioWorld_TermSkyClear>
+  <PhobosRadioWorld_TermSkyClear>Straight antenna and round wave, or the reverse (polarisation)</PhobosRadioWorld_TermSkyClear>
 </LanguageData>

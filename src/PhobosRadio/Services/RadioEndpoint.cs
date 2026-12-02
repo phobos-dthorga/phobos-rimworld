@@ -68,6 +68,28 @@ public sealed class RadioEndpoint
     public float GainToward(BandDef band, double bearing) => Beam == null || Steered ? GainOn(band)
         : (float)Physics.BeamRule.GainDbi(GainOn(band), Beam.Bearing, bearing, Beam.Props.halfPowerWidthDegrees, Beam.Props.frontToBackDb);
 
+    /// <summary>
+    /// How its antenna hears what stands above it, on VHF and up (Radio 0.155.0; <see cref="SkyAntennas"/>): a radio worn or carried is tilted by whoever
+    /// holds it, and anything else with an antenna of its own stands upright.
+    /// </summary>
+    public Physics.SkyShape SkyShape { get; init; }
+    /// <summary>Its antenna's gain toward the sky, in dBi, where it has one of its own (a sky antenna, an aircraft's on its back); null for its gain as it is.</summary>
+    public float? SkyGainDbi { get; init; }
+    /// <summary>How much less a sky antenna hears at the horizon than overhead, in dB.</summary>
+    public float SkyEdgeLossDb { get; init; }
+    /// <summary>Whether its antenna sends and hears round waves, as satellites do, rather than straight ones.</summary>
+    public bool Circular { get; init; }
+    /// <summary>Whether its antenna looks up, and so hears the cold sky rather than the warm ground.</summary>
+    public bool LooksUp { get; init; }
+    /// <summary>The gain of a preamplifier at its antenna, in dB; 0 for none.</summary>
+    public float AntennaPreampDb { get; init; }
+
+    /// <summary>Its antenna's gain by height, on a band.</summary>
+    public Physics.SkyPattern PatternOn(BandDef band) => band.path == BandPath.Hf
+        ? new Physics.SkyPattern(Horizontal ? Physics.SkyShape.HfFlat : Physics.SkyShape.HfUpright, GainOn(band), 0, AntennaHeightMetres, band.centreMHz,
+            Beam?.Props.halfPowerWidthDegrees ?? 0, Beam?.Props.frontToBackDb ?? 0)
+        : new Physics.SkyPattern(SkyShape, SkyGainDbi is { } up ? up + TunedDb : GainOn(band), SkyEdgeLossDb);
+
     /// <summary>How much of the colony's man-made noise this end's noise blanker cuts, in dB (Radio 0.86.0): 0 without one.</summary>
     public float LocalNoiseCutDb { get; }
     /// <summary>Whether this end follows a satellite's Doppler shift (Radio 0.105.0, the satellite tracking upgrade).</summary>
@@ -99,6 +121,9 @@ public sealed class RadioEndpoint
         Mode = radio.Mode;
         Kind = radio.Kind;
         AntennaLabel = antennaLabel;
+        SkyGainDbi = radio.Props.skyGainDbi;
+        Circular = radio.Props.skyGainDbi != null;
+        SkyShape = radio.Props.skyGainDbi != null || radio.parent.def.IsApparel ? Physics.SkyShape.Even : Physics.SkyShape.Upright;
     }
 
     /// <summary>What this end brings to a link on a band.</summary>
@@ -170,6 +195,7 @@ public sealed class RadioEndpoint
         foreach (var band in station.Bands) if (antennaBands.Contains(band)) bands.Add(band);
         // The antenna's own figures, or what its fitted upgrades set (Radio 0.4.0).
         var gain = RadioUpgrades.Figure(antenna.parent, RadioUpgrades.GainDbi, antenna.Props.gainDbi);
+        var skyGain = antenna.SkyGainDbi;
         return new RadioEndpoint(station.parent, antenna.parent.Position, station, bands,
             RadioUpgrades.Figure(antenna.parent, RadioUpgrades.HeightMetres, antenna.Props.heightMetres),
             gain, feedline, antenna.parent.LabelCap,
@@ -178,6 +204,11 @@ public sealed class RadioEndpoint
             Horizontal = antenna.Props.horizontal, GainByBand = GainsByBand(antenna, bands, gain),
             MatchLossByBand = MatchLossesByBand(station, antenna, bands, feedline), AntennaNoiseExtraDb = antenna.Props.noiseExtraDb,
             Beam = antenna.parent.TryGetComp<CompYagi>(),
+            SkyGainDbi = skyGain, SkyEdgeLossDb = antenna.Props.skyEdgeLossDb, Circular = antenna.Props.LooksUp, LooksUp = skyGain != null,
+            // One that looks up and cannot (no power, a roof over it) hears the sky by its sides, as it hears along the ground.
+            SkyShape = !antenna.Props.LooksUp ? Physics.SkyShape.Upright
+                : skyGain != null && antenna.Props.skyEdgeLossDb > 0 ? Physics.SkyShape.Domed : Physics.SkyShape.Even,
+            AntennaPreampDb = RadioUpgrades.Figure(antenna.parent, RadioUpgrades.AntennaPreampDb, 0f),
         };
     }
 

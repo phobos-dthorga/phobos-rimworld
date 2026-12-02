@@ -88,6 +88,15 @@ public sealed class SkyTrack
     /// <summary>A tick at which it stands as high as it ever does.</summary>
     public double HighestTick => Always ? 0.0 : closestPhase / (2.0 * Math.PI) * lapTicks;
 
+    /// <summary>A few moments that stand for a whole pass, from its highest to near its setting: an antenna may hear best at any of them.</summary>
+    public IEnumerable<double> Moments()
+    {
+        yield return HighestTick;
+        if (Always) yield break;
+        yield return HighestTick + 0.25 * PassTicks;
+        yield return HighestTick + 0.45 * PassTicks;
+    }
+
     /// <summary>
     /// Where it stands in the sky, as seen facing across its path: how far along it (−1 where it would rise, 1 where it would set, on a flat horizon)
     /// and how high (0 the horizon, 1 straight overhead). For one that never moves, along is nothing.
@@ -110,6 +119,9 @@ public readonly record struct SkyModem(ModemFigures Figures, double DownSnrDb, d
 /// </summary>
 public sealed record SkyLink(IReadOnlyList<SkyModem> Modems, double FrequencyMHz, double SpeedMetresPerSecond, double DopplerCapDb, bool Tracks)
 {
+    /// <summary>The place's antenna by height (Radio 0.155.0), or null where it hears alike at any: what it gains lower down is told against overhead.</summary>
+    public SkyPattern? Pattern { get; init; }
+
     /// <summary>The share of the time the place may use it (Radio 0.150.0): less than 1 while it runs in the pauses between calls.</summary>
     public double Share { get; init; } = 1.0;
 
@@ -174,9 +186,16 @@ public sealed record SkyLink(IReadOnlyList<SkyModem> Modems, double FrequencyMHz
         return best;
     }
 
-    /// <summary>What standing lower than straight overhead does to the signal at a moment: the farther way, in dB, and the shift of a station that does not follow it, in Hz.</summary>
-    (double FartherDb, double ShiftHz) LowerAt(SkyTrack track, double tick) => (20.0 * Math.Log10(Math.Max(1.0, track.SlantAt(tick) / track.HeightMetres)),
-        Tracks || track.Always ? 0.0 : DopplerRule.ShiftHz(FrequencyMHz, SpeedMetresPerSecond, track.ElevationAt(tick)));
+    /// <summary>
+    /// What standing lower than straight overhead does to the signal at a moment: the farther way with what the antenna hears less (or, below 0, more)
+    /// there than overhead, in dB, and the shift of a station that does not follow it, in Hz.
+    /// </summary>
+    (double FartherDb, double ShiftHz) LowerAt(SkyTrack track, double tick)
+    {
+        double farther = 20.0 * Math.Log10(Math.Max(1.0, track.SlantAt(tick) / track.HeightMetres)), elevation = track.ElevationAt(tick);
+        if (Pattern is { } pattern && pattern.Shape != SkyShape.Even) farther += pattern.GainAt(90.0) - pattern.GainAt(elevation * 180.0 / Math.PI);
+        return (farther, Tracks || track.Always ? 0.0 : DopplerRule.ShiftHz(FrequencyMHz, SpeedMetresPerSecond, elevation));
+    }
 
     double LossDb(double fartherDb, double shiftHz, SkyModem modem) =>
         fartherDb + (shiftHz <= 0 ? 0.0 : DopplerRule.LossDb(shiftHz, modem.Figures.BandwidthHz, DopplerCapDb));
@@ -184,7 +203,7 @@ public sealed record SkyLink(IReadOnlyList<SkyModem> Modems, double FrequencyMHz
     /// <summary>Whether another link would carry the same, to a twentieth of a decibel: what is worked out from one then stands for the other.</summary>
     public bool SameAs(SkyLink other)
     {
-        if (Share != other.Share || Modems.Count != other.Modems.Count || Tracks != other.Tracks || FrequencyMHz != other.FrequencyMHz || DopplerCapDb != other.DopplerCapDb
+        if (Share != other.Share || Pattern != other.Pattern || Modems.Count != other.Modems.Count || Tracks != other.Tracks || FrequencyMHz != other.FrequencyMHz || DopplerCapDb != other.DopplerCapDb
             || SpeedMetresPerSecond != other.SpeedMetresPerSecond) return false;
         for (int i = 0; i < Modems.Count; i++)
             if (!Equals(Modems[i].Figures, other.Modems[i].Figures) || Math.Abs(Modems[i].DownSnrDb - other.Modems[i].DownSnrDb) > 0.05

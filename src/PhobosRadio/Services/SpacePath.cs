@@ -26,12 +26,17 @@ public static class SpacePath
     /// The straight-line metres between a place on the ground and one in orbit, or null: not one of each, or the one in orbit lower than
     /// the minimum elevation.
     /// </summary>
-    public static double? SlantMetres(PlanetTile a, PlanetTile b, RadioRulesDef rules)
+    public static double? SlantMetres(PlanetTile a, PlanetTile b, RadioRulesDef rules) => SlantMetres(a, b, rules, out _);
+
+    /// <summary>The same, with how high the one in orbit stands above the other's horizon, in radians (Radio 0.155.0).</summary>
+    public static double? SlantMetres(PlanetTile a, PlanetTile b, RadioRulesDef rules, out double elevationRadians)
     {
+        elevationRadians = double.NaN;
         if (!a.Valid || !b.Valid || InSpace(a) == InSpace(b)) return null;
         double angle = AngleRadians(a, b);
         double mask = rules.orbitMinElevationDegrees * Mathf.Deg2Rad;
         if (!OrbitRule.Reaches(angle, rules.orbitPlanetRadiusMetres, rules.orbitHeightMetres, mask)) return null;
+        elevationRadians = OrbitRule.ElevationRadians(angle, rules.orbitPlanetRadiusMetres, rules.orbitHeightMetres);
         return OrbitRule.SlantMetres(angle, rules.orbitPlanetRadiusMetres, rules.orbitHeightMetres);
     }
 
@@ -64,12 +69,12 @@ public static class SpacePath
     public static double? NodeMetres(RelayNode a, RelayNode b, RadioRulesDef rules) => NodeMetres(a, b, rules, out _);
 
     /// <summary>
-    /// The same, with the elevation of a satellite seen from the ground end (Radio 0.105.0), for its Doppler shift: NaN for any hop that
-    /// is not ground to a moving satellite (an orbital home stays put; between satellites the shift is left out [simplification]).
+    /// The same, with how high the one above stands, seen from the end on the ground (Radio 0.105.0 for a satellite's Doppler shift; since 0.155.0 for
+    /// anything up there, as antennas hear by height): NaN with both ends up (between satellites the shift is left out [simplification]).
     /// </summary>
-    public static double? NodeMetres(RelayNode a, RelayNode b, RadioRulesDef rules, out double satelliteElevationRadians)
+    public static double? NodeMetres(RelayNode a, RelayNode b, RadioRulesDef rules, out double elevationRadians)
     {
-        satelliteElevationRadians = double.NaN;
+        elevationRadians = double.NaN;
         bool aUp = Above(a, rules, out Vector3 da, out double ha), bUp = Above(b, rules, out Vector3 db, out double hb);
         if (!aUp && !bUp) return null;
         double r = rules.orbitPlanetRadiusMetres;
@@ -77,7 +82,7 @@ public static class SpacePath
         if (aUp && bUp) return SatelliteOrbitRule.CrosslinkMetres(angle, r + ha, r + hb, r + rules.crosslinkGrazingMetres);
         double h = aUp ? ha : hb;
         if (!OrbitRule.Reaches(angle, r, h, rules.orbitMinElevationDegrees * Mathf.Deg2Rad)) return null;
-        if ((aUp ? a.Owner : b.Owner) is ISpaceNode { Moves: true }) satelliteElevationRadians = OrbitRule.ElevationRadians(angle, r, h);
+        elevationRadians = OrbitRule.ElevationRadians(angle, r, h);
         return OrbitRule.SlantMetres(angle, r, h);
     }
 

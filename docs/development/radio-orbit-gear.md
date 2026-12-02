@@ -1,6 +1,7 @@
 # Talking to orbit: antennas, sets and satellites (3 Dec 2026)
 
-**Status (3 Dec 2026):** designed, and wanted soon. SG1 to SG15 are all to be built; none is yet. Slice 1 comes first, and its parts ship together.
+**Status (3 Dec 2026):** slice 1 (SG1 to SG5) is built in Radio Framework 0.155.0, and **SG1 to SG4 stay off until the pictures are in**
+([as built](#slice-1-as-built-radio-framework-01550-3-dec-2026)). SG6 to SG15 are designed and wanted soon; none is built. Nothing is tested in game.
 
 The owner, 3 Dec 2026: **"We need gear/upgrades/equipment/etc that makes it easier to talk with orbital bodies!"** Then, to the agent's ten
 suggestions and its question whether antennas should hear differently overhead: **"I want all of these built! Regarding your question on
@@ -153,6 +154,34 @@ warning's way (`Patch_Storyteller_TryFire_RaidWarning` [C]); the arrival's own c
 
 **It meets work under way.** The microwave slice of data over the radio is being built now, in some of the same code. Slice 1 starts once that
 is committed, or by agreement with its session.
+
+## Slice 1 as built (Radio Framework 0.155.0, 3 Dec 2026)
+
+**The antennas' Defs wait in `mods/PhobosRadioFramework/SkyGear/`**, which `LoadFolders.xml` does not list until the owner has approved and picked their pictures. The rule looks for a
+Def that looks up, so **SG1 switches itself on with that folder**, and never alone. SG5 and the aircraft's antenna work now.
+
+| Part | Where | How it works |
+| --- | --- | --- |
+| The rule (SG1) | `Physics/SkyAntennaRule.cs` (`SkyPattern`, `SkyShape`); tests in `SkyAntennaRuleTests` | The recommendation's average side-lobe pattern with k 0.7: 108°, 54° and 27° wide at 0, 3 and 6 dBi. The 6 dBi mast loses 15.6 dB overhead |
+| Where links read it | `Services/SkyAntennas.cs`, called only from the branch of `LinkBudgetService` for a hop to or from orbit | Gain by height, polarisation (3 dB, shown on the link sheet in the place of what stands in the way), the quiet sky and the preamplifier. Links along the ground never come here |
+| A pass (SG1) | `SkyLink.Pattern`; `SatelliteSky` | The antenna's fall is taken along the arc by the same rule, so the mail, the passes window and calls agree. A home's best station is the one that runs fastest over three moments of a pass, no longer the one that is best overhead |
+| The sky's temperature | `RadioRulesDef`: `skyKelvinAt408MHz` 21, `skyGroundLeakKelvin` 45 [A] | About 65 K on 70 cm and 400 K on 2 m. The maps' own values were not read off |
+| The tracking beam (SG2) | `Comps/CompSkyMount.cs`, `Services/SkyMounts.cs`, `Physics/SkyAim.cs` | 12 dBi, 30 W, 2 × 2, after software radio. It follows the satellite with the home's mail, then the highest, then a geostationary one, else waits where the next one rises |
+| The preamplifier (SG3) | The figure `antennaPreampDb`; Friis's formula in `SkyAntennaRule.NoiseFigureDb` | 20 dB and a 1 dB noise figure. The desk's own preamplifier then counts for nothing |
+| The sky antenna (SG4) | Defs only | 3 dBi overhead, 3 dB less at the horizon, most of the fall low down. After local radio |
+| Towns' beams (SG5) | `RadioEme` takes `SettlementRadios.EndTowardSky` beside the ground end | The better of the two carries the bounce |
+| Advice | `PhobosRadio_Sky.xml` | The passes window, the mail window and a link's reason say when an antenna that looks along the ground is what costs it |
+
+**Simplifications** [A], for the owner to revise: a tracking beam counts as pointed at whichever satellite a link asks about, so one beam serves several at once; its turning is for
+looks. Along the ground both antennas have −6 dBi. Satellites and everything in orbit aim at the planet. HF to orbit keeps its floor and loses nothing to polarisation.
+
+**Cost** (not measured; a recording waits for the folder to load and for the owner's yes): a few logarithms more for each end and band of a hop to orbit, when one is worked out. A
+pass sums the pattern once more at each of its steps. The mount asks what to follow once a rare tick for a map, and while it is on screen works a few sines and draws one mesh a
+frame. **Nothing runs every tick, and links along the ground cost what they did.**
+
+**Pictures**: `assets/phobos-radio/requests/orbit-gear-paid.json`, three pictures at two tries each, **at most US$0.61** by the dry run. Not approved, and nothing is sent.
+
+**Tests in game**: rows 1057 to 1061 of the [test pass](in-game-test-pass.md). Only 1061 can be tried before the pictures are in.
 
 ## Where it goes in the code
 

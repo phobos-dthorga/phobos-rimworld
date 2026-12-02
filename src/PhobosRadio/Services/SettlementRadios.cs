@@ -68,7 +68,7 @@ public static class SettlementRadios
                     if (band.path != BandPath.Hf) gains[band] = System.Math.Max(beam, ground.End.GainOn(band));
                 sky = new RadioEndpoint(ground.End.Thing, IntVec3.Zero, radio, gains.Keys.ToList(), ground.End.AntennaHeightMetres, beam, NoFeedline, ground.End.AntennaLabel)
                 {
-                    GainByBand = gains,
+                    GainByBand = gains, SkyShape = SkyShape.Even, Circular = true, LooksUp = true,
                 };
             }
             skyEnds[set] = sky;

@@ -249,10 +249,8 @@ public sealed class SatelliteRelaySource : IRelaySource
     public IEnumerable<RelayNode> Nodes()
     {
         if (Find.WorldObjects == null) yield break;
-        foreach (WorldObject thing in Find.WorldObjects.AllWorldObjects)
-        {
-            if (thing is WorldObject_PhobosSatellite sat && sat.Node() is { } node) yield return node;
-        }
+        foreach (WorldObject_PhobosSatellite satellite in Satellites.InOrbit())
+            if (satellite.Node() is { } node) yield return node;
     }
 }
 
@@ -270,6 +268,13 @@ public static class RadioSatelliteDefOf
 /// <summary>Launching satellites and saying when they pass (Radio 0.101.0). The silo's button calls <see cref="Launch"/>; nothing else.</summary>
 public static class Satellites
 {
+    /// <summary>Every satellite of the player's, working or not.</summary>
+    public static IEnumerable<WorldObject_PhobosSatellite> InOrbit()
+    {
+        foreach (WorldObject thing in Find.WorldObjects.AllWorldObjects)
+            if (thing is WorldObject_PhobosSatellite satellite) yield return satellite;
+    }
+
     /// <summary>The lap presets the settings offer, in in-game minutes: a real low orbit, then longer laps for play (Radio 0.102.0).</summary>
     public static readonly int[] LapPresetMinutes = { 90, 180, 360, 720 };
 
@@ -299,7 +304,7 @@ public static class Satellites
         silo.GetComp<CompRefuelable>().ConsumeFuel(1f);
         // Radio 0.106.0: the kind of satellite the silo was loaded with.
         ThingDef payload = silo.GetComp<CompSatelliteSilo>()?.TakeLoaded() ?? RadioSatelliteDefOf.PhobosRadio_Satellite;
-        int number = Find.WorldObjects.AllWorldObjects.OfType<WorldObject_PhobosSatellite>().Count() + 1;
+        int number = InOrbit().Count() + 1;
         var sat = (WorldObject_PhobosSatellite)WorldObjectMaker.MakeWorldObject(RadioSatelliteDefOf.PhobosRadio_SatelliteInOrbit);
         sat.Launch(map.Tile, Rand.Range(0f, 2f * Mathf.PI), "PhobosRadioSat_CallSign".Translate(number.Named("NUMBER")).Resolve(), payload);
         Find.WorldObjects.Add(sat);

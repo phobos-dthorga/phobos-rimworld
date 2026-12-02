@@ -23,6 +23,32 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The README is slimmer**: what the mod needs, its real gotchas, what it adds with its figures, its settings and links; the
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
+## [0.155.0] - 2026-12-03 - Draft
+
+Antennas that look up at the sky, ready for their pictures (the owner's word of 3 Dec 2026). Not yet tested in game.
+
+**Your reach to satellites will change when these antennas arrive**, in a later version with their pictures: antennas will hear by height, so a tall mast will be weak toward a
+satellite high overhead, and only a tracking beam will hold a geostationary one. Until then every antenna hears satellites as before.
+
+### Added
+
+- **The sky antenna, the tracking beam and the antenna preamplifier are built but not yet in the game**: they wait for the owner's go-ahead on their pictures. The tracking beam will
+  turn and tilt to follow each satellite across the sky.
+- **Towns turn their beams up for a bounce off something in orbit**, so bounces open more often.
+- **Aircraft have an antenna of their own for satellites**, on their back as real ones do, so they keep their line to a geostationary satellite.
+
+### Changed
+
+- **How fast a data link runs, on One speed, will also keep every antenna hearing satellites alike**, however high they stand (the owner's choice).
+
+### Save compatibility
+
+- Nothing new is saved. Stations and antennas you have are unchanged.
+
+### For modders
+
+- An antenna's comp takes a gain toward the sky, and a radio's an antenna of its own for it. Any antenna that has one switches hearing by height on for the whole game.
+
 ## [0.154.0] - 2026-12-03 - Draft
 
 Every antenna packs up and goes up again somewhere else (the owner's word of 3 Dec 2026, for a quieter spot, camps and gravships). Not yet tested in game. Needs

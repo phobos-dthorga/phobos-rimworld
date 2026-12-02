@@ -60,7 +60,7 @@ public class Window_SatellitePasses : Window
         readTick = Find.TickManager.TicksGame;
         cards.Clear();
         never.Clear();
-        foreach (WorldObject_PhobosSatellite satellite in Find.WorldObjects.AllWorldObjects.OfType<WorldObject_PhobosSatellite>())
+        foreach (WorldObject_PhobosSatellite satellite in Satellites.InOrbit())
             foreach (Map map in Find.Maps)
             {
                 if (!map.IsPlayerHome || !WorldPlaces.OnSurface(map.Tile)) continue;
@@ -195,6 +195,7 @@ public class Window_SatellitePasses : Window
         }
         string note = card.Why is { } why ? "PhobosRadioSat_NoteNoLink".Translate(why.Named("WHY")).Resolve()
             : (card.Satellite.Payload.CarriesMail ? "PhobosRadioSat_NoteMail" : "PhobosRadioSat_NoteVoice").Translate().Resolve();
+        if (card.AlongGround) note += " " + "PhobosRadioSky_LooksAlong".Translate().Resolve();
         float top = rect.y + (at + 1) / 2 * (High + Gap) + 2f;
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, new Color(0.74f, 0.77f, 0.79f))) Widgets.Label(new Rect(rect.x, top, rect.width, rect.yMax - top), note);
     }

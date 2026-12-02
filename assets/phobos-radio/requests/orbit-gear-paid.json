@@ -1,0 +1,80 @@
+[
+ {
+  "name": "sky-antenna",
+  "title": "Sky antenna (PhobosRadio_SkyAntenna)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1536,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/WhipFullSize.png",
+    "role": "our approved ground-plane antenna, the owner's pick: match its steep camera, footing, pole, outline weight, shading and finish exactly; draw a DIFFERENT antenna on the same kind of pole"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_SkyAntenna, a one-cell building drawn at 1.5 by 2.25 cells (Radio 0.155.0; docs/development/radio-orbit-gear.md, SG4)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SkyAntenna.png",
+   "size": "drawn at 1.5 by 2.25 cells; requested at 1024 x 1536",
+   "why": "a building in the game world, so the paid service; NOT YET APPROVED by the owner (docs/development/radio-orbit-gear.md, Art)",
+   "note": "the footing sits where the ground-plane's does, about 28 percent up the picture; physically an eggbeater: two crossed loops about 0.5 m across, with reflector rods beneath"
+  },
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, exactly as the game RimWorld draws its trees and standing lamps: we look mostly DOWN onto the object's top; its height is strongly foreshortened; its foot at the BOTTOM of the canvas and its top towards the TOP. No side-on view, no isometric angle, no tilt.\n\nCreate an ORIGINAL game building sprite for a small satellite antenna on a short steel pole. Image 1 is our approved antenna from the same game: match its camera, concrete footing, pole, outline weight, shading and finish exactly, but draw a DIFFERENT antenna at its top.\n\nPortrait canvas. The antenna fills about 80 percent of the canvas height, centred, on a plain pure white background.\n\nSeen steeply from above: the same square concrete footing and short foreshortened steel pole; at its top, two thin metal hoops set upright and crossing each other at right angles, like the two beaters of a kitchen whisk, making a round open cage with a small grey cap where the hoops cross on top; just beneath the cage, four short straight rods lying flat, spread like a plus sign; one small safety-orange band round the pole. A black cable runs down the pole to the footing.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys with one small faded safety-orange accent, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo text, letters, numbers, logos, lamps, lights, dishes, birds, people, ground beyond the footing, shadow outside the antenna, landscape or sky."
+ },
+ {
+  "name": "tracking-beam-stand",
+  "title": "Tracking beam, its stand without the beams (PhobosRadio_TrackingBeam)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Microwave/DishBase.png",
+    "role": "our approved microwave dish stand, the owner's pick: match its camera, outline weight, shading, palette and finish; draw a DIFFERENT, lighter stand"
+   }
+  ],
+  "art_plan": {
+   "item": "the tracking beam's stand, a 2 by 2 building; the beams are a separate picture the game turns and tilts over it (Radio 0.155.0, SG2)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/TrackingBeamStand.png",
+   "size": "a 2 by 2 building, at most 256 px in game; requested at 1024",
+   "why": "a building in the game world, so the paid service; NOT YET APPROVED by the owner (docs/development/radio-orbit-gear.md, Art)",
+   "note": "the mount's round head must be at the canvas centre"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite for the stand of a satellite-following radio antenna in a hard-scrabble frontier colony. Image 1 is our approved dish stand from the same game: match its camera, outline weight, shading, palette and finish. Draw a DIFFERENT, lighter stand.\n\nDraw the stand WITHOUT its antenna: the antenna is drawn separately and turns over it. Square canvas, plain pure white background, the stand filling about 90 percent of it. Seen from above: a low four-legged frame of slim galvanised steel tubes spread to the four corners, each foot on its own small square concrete block; thin cross-braces between the legs; at the exact centre of the canvas a small round motor housing with a ring of bolts and a short horizontal axle stub on its left and right; a small grey weatherproof control box fixed to one leg at the lower right, with a black cable running to the motor housing.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys with one small faded safety-orange accent, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nThe gaps between the legs are plain white. No dish, antenna, people, text, letters, numbers, logos, dials or lamps. No grass, ground, shadow, perspective or tilt."
+ },
+ {
+  "name": "tracking-beam-head",
+  "title": "Tracking beam, the beams alone, aimed up the canvas (PhobosRadio_TrackingBeam)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Microwave/DishHead.png",
+    "role": "our approved microwave dish head from the same game: match its outline weight, shading, palette and finish only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the two crossed beams and their cross-boom, drawn turned and shortened over the stand by the game as they follow a satellite (Radio 0.155.0, SG2)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/TrackingBeamHead.png",
+   "size": "drawn at about 3 cells; requested at 1024",
+   "why": "part of a building in the game world, so the paid service; a part that turns is drawn alone on white (assets/AGENTS.md); NOT YET APPROVED by the owner",
+   "note": "the middle of its cross-boom must be the canvas centre: the game turns it about that point. Physically two crossed Yagis: about 1.5 to 2 m of boom for 2 m, and a shorter-ribbed one for 70 cm"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. \n\nCreate an ORIGINAL game sprite for a pair of satellite radio antennas lying level and aimed towards the TOP of the canvas, seen from straight above. Image 1 is our approved dish from the same game: match its outline weight, shading, palette and finish only; do not copy its shape.\n\nSeen from above: one thick horizontal steel cross-tube across the middle of the canvas, with a round dark hub at the exact centre of the canvas. At its left end, one long straight thin boom running up and down the canvas, with six straight thin metal rods across it, evenly spaced and getting slightly shorter towards the top: a long-ribbed beam antenna. At its right end, a second boom of the same length with twelve much shorter, closely spaced rods across it. Each boom is fixed to the cross-tube at its own middle. Each rod is a clear separate thin bar. A thin black cable runs from each boom along the cross-tube to the hub. Small safety-orange caps on the top ends of the two booms.\n\nSquare canvas, plain pure white background. The booms are about 85 percent of the canvas height.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted greys with one small faded safety-orange accent, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo stand, pad, building, dish, people, text, letters, numbers, logos or lamps. No ground, shadow, perspective or tilt."
+ }
+]

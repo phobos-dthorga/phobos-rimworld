@@ -64,6 +64,7 @@ beam, and every wire antenna. Stations, amplifiers and radar do not pack up.
 | Trap vertical | 24 kg | |
 | Wire antennas | 11 kg (12 m inverted V) to 81 kg (160 m dipole) | Telescopic mast 15 kg; lattice tower 101 kg; fan wires 8 to 20 kg |
 | Yagi beam | 113 kg | |
+| Sky antenna, tracking beam (not in the game yet) | 11 kg, 52 kg | Antenna preamplifier 6 kg |
 
 ### Working the radio at the desk (from 0.51.0)
 
@@ -970,6 +971,29 @@ beneath it; further out it is too low in the sky.
 - Far HF stations (the rare stations, the logbook's distant contacts) are still heard only from homes on the ground.
 - Not yet tested in game.
 
+### Antennas for the sky (not in the game yet)
+
+**Built in 0.155.0, and waiting for their pictures.** Until those are in, every antenna hears satellites alike, whatever this section says. A later version's changelog will say when
+they arrive.
+
+**When they do, what you build decides what you can reach in orbit.** Real upright antennas hear along the ground, and the more they gain there, the less they hear overhead.
+
+| Antenna | Along the ground | Toward the sky | Good for |
+| --- | --- | --- | --- |
+| Whip on a short pole | As now | Fair, weakest straight overhead | Hand-helds, and the odd pass on 2 m |
+| Mast, above all with the longer collinear | The best | **Poor overhead**, fair low in the sky | Hand-helds, neighbours, convoys |
+| **Sky antenna** | Very little | Good over the whole sky | Every low satellite. Cheap, and needs no power |
+| **Tracking beam** | Very little | **The best**: it follows each satellite | 70 cm from horizon to horizon, **a geostationary satellite**, bounces |
+
+- **Build one for the ground and one for the sky, on the same coax.** A station uses whichever is best for each call by itself.
+- **The geostationary satellite will need a tracking beam.** A mast or a whip no longer reaches it.
+- **The tracking beam follows the satellite that carries your mail first**, then the highest one, and rests on a geostationary one between passes. Select it to see what it follows.
+  Without power, or under a roof, it hears next to nothing.
+- **The antenna preamplifier** (an upgrade for both) boosts what arrives before the cable weakens it, so the antenna can stand far from your machines. It helps most on 70 cm. It
+  takes the place of the desk's preamplifier; the two do not add up.
+- **Hand-helds lose little**: whoever holds one tilts it at the satellite. Aircraft have an antenna of their own for it.
+- **Would you rather keep every antenna alike?** Set **How fast a data link runs** to **One speed**. It also makes data simpler and slower.
+
 ### Satellites (from 0.101.0, no DLC needed)
 
 1. Research **communications satellites** (after HF radio and advanced fabrication).
@@ -1091,7 +1115,9 @@ beneath it; further out it is too low in the sky.
 nearer: you need a lot of signal, because so little comes back.
 
 - **What you need**: a station with the **digital interface** upgrade (weak-signal digital) on a band that reaches orbit (VHF and up),
-  and a good aerial and power: a Yagi and an amplifier help a great deal.
+  and a lot of signal: the **400 W heavy linear amplifier**, the **longer collinear** on a mast and a short cable. The Yagi beam does not help: it is for HF, and a bounce is made on
+  VHF and up. **A town turns its own beam up at what you both see** (from 0.155.0), which helps most. The [tracking beam](#antennas-for-the-sky-not-in-the-game-yet) is what will
+  make bounces easy.
 - **What you bounce off**: with **Odyssey**, the asteroids, stations and wrecks in orbit (big, and they stay put over the world, so a
   bounce off one holds while both ends see it); and **your own satellites** (small, and moving, so only in short passes and only with
   very good kit). Both ends must see the object at least 5° above their horizon.

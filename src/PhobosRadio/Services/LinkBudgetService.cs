@@ -32,10 +32,18 @@ public sealed class LinkEvaluation
         Band = band;
         Mode = mode;
         Budget = budget;
+        NoiseFigureADb = a.NoiseFigureDb;
+        NoiseFigureBDb = b.NoiseFigureDb;
         DistanceMetres = distanceMetres;
         LocalNoiseAtADbm = localNoiseAtADbm;
         LocalNoiseAtBDbm = localNoiseAtBDbm;
     }
+
+    /// <summary>The noise figure each end's floor was worked out by, in dB: its receiver's, but for an antenna that looks up (Radio 0.155.0).</summary>
+    public double NoiseFigureADb { get; init; }
+    public double NoiseFigureBDb { get; init; }
+    /// <summary>What the antenna of an end on the ground loses by looking along the ground and not up at the other, in dB (Radio 0.155.0); 0 on any other link.</summary>
+    public double OverheadLossDb { get; init; }
 
     /// <summary>What it carries as data, kept by <see cref="RadioData.Of"/>, and the rule it was worked out by (Radio 0.142.0).</summary>
     internal DataLink? Data;
@@ -58,9 +66,9 @@ public sealed class LinkEvaluation
         {
             var jamming = JammingAtLimitingReceiverDbm;
             if (double.IsNegativeInfinity(jamming)) return false;
-            var receiver = Budget.ReverseLimits ? A : B;
+            var receiverDb = Budget.ReverseLimits ? NoiseFigureADb : NoiseFigureBDb;
             var local = Budget.ReverseLimits ? LocalNoiseAtADbm : LocalNoiseAtBDbm;
-            var without = NoiseFloor.TotalDbm(Mode.bandwidthHz, receiver.NoiseFigureDb, local);
+            var without = NoiseFloor.TotalDbm(Mode.bandwidthHz, receiverDb, local);
             return Budget.Limiting.Inputs.NoiseFloorDbm - without > RadioRulesDef.Current.jammingRaisesFloorDb;
         }
     }
@@ -143,7 +151,7 @@ public static class LinkBudgetService
     static LinkEvaluation? EvaluateWorld(RadioEndpoint a, RadioEndpoint b, double distanceMetres, RadioRulesDef rules, double siteAMetres,
         double siteBMetres, ModeDef? mode, double terrainFigure, RimWorld.Planet.PlanetTile? tileA, RimWorld.Planet.PlanetTile? tileB,
         bool space = false, double untrackedDopplerElevationRadians = double.NaN, double bounceSquareMetres = 0, double bounceRangeBMetres = 0,
-        bool hfOnly = false)
+        bool hfOnly = false, SkyHop? sky = null)
     {
         // Radio 0.22.0: each end's height above the plain is its aerial and its tile's ground (hilltops), for the horizon and plane earth.
         var heightA = a.AntennaHeightMetres + siteAMetres;
@@ -192,10 +200,10 @@ public static class LinkBudgetService
                 double km = metres / 1000.0;
                 double? groundWave = HfService.GroundWaveDb(band, ta, tb, km, a.AntennaHeightMetres, b.AntennaHeightMetres, a.Horizontal, b.Horizontal);
                 // Radio 0.64.0: the skywave too, when the band is open on this path today; the stronger of the two carries the call.
-                double? sky = HfService.SkywaveDb(band, ta, tb, km, a.AntennaHeightMetres, b.AntennaHeightMetres, a.Horizontal, b.Horizontal);
-                if (groundWave is null && sky is null) continue;
-                pathLoss = System.Math.Min(groundWave ?? double.PositiveInfinity, sky ?? double.PositiveInfinity);
-                if (sky is { } skyLoss && skyLoss < (groundWave ?? double.PositiveInfinity) && Seen.Wants("radio.hf-skywave", a.Thing, band.defName))
+                double? skywave = HfService.SkywaveDb(band, ta, tb, km, a.AntennaHeightMetres, b.AntennaHeightMetres, a.Horizontal, b.Horizontal);
+                if (groundWave is null && skywave is null) continue;
+                pathLoss = System.Math.Min(groundWave ?? double.PositiveInfinity, skywave ?? double.PositiveInfinity);
+                if (skywave is { } skyLoss && skyLoss < (groundWave ?? double.PositiveInfinity) && Seen.Wants("radio.hf-skywave", a.Thing, band.defName))
                     Seen.Note("radio.hf-skywave", a.Thing, band.label + ", " + km.ToString("0") + " km by the sky, loss " + skyLoss.ToString("0") + " dB",
                         band.defName);
                 obstruction = 0;
@@ -217,13 +225,29 @@ public static class LinkBudgetService
             if (bearingAB != null && (a.Beam ?? b.Beam) is { } beam && Seen.Wants("radio.yagi-gain", beam.parent))
                 Seen.Note("radio.yagi-gain", beam.parent, band.label, null, new[] { new System.Collections.Generic.KeyValuePair<string, double>("gainDbi",
                     a.Beam != null ? sideA.AntennaGainDbi : sideB.AntennaGainDbi) });
+            // Jamming comes along the ground, so it is heard by an antenna's gain there, before its gain toward the sky is taken.
             var jamAtA = WorldEndJammingDbm(a, tileA, band, mode.bandwidthHz, sideA);
             var jamAtB = WorldEndJammingDbm(b, tileB, band, mode.bandwidthHz, sideB);
+            // Radio 0.155.0 (SG1): between the ground and orbit, antennas hear by height, round waves or straight, and the quiet sky.
+            double figureA = a.NoiseFigureDb, figureB = b.NoiseFigureDb;
+            if (space)
+            {
+                SkyHop hop = sky ?? SkyHop.None;
+                (sideA, figureA) = SkyAntennas.Toward(a, band, sideA, hop.ElevationARadians, rules);
+                (sideB, figureB) = SkyAntennas.Toward(b, band, sideB, hop.ElevationBRadians, rules);
+                if (figureA != a.NoiseFigureDb) floorA = NoiseFloor.TotalDbm(mode.bandwidthHz, figureA, heardA);
+                if (figureB != b.NoiseFigureDb) floorB = NoiseFloor.TotalDbm(mode.bandwidthHz, figureB, heardB);
+                obstruction = SkyAntennas.PolarisationDb(a, b, band, hop);
+            }
             var forward = new LinkDirection(Inputs(sideA, sideB, pathLoss, obstruction, NoiseFloor.WithJammingDbm(floorB, jamAtB), mode));
             var reverse = new LinkDirection(Inputs(sideB, sideA, pathLoss, obstruction, NoiseFloor.WithJammingDbm(floorA, jamAtA), mode));
             var budget = new LinkBudget(forward, reverse, rules.MarginBands);
             if (best == null || budget.MarginDb > best.MarginDb)
-                best = new LinkEvaluation(a, b, band, mode, budget, metres, heardA, heardB, jamAtA, jamAtB);
+                best = new LinkEvaluation(a, b, band, mode, budget, metres, heardA, heardB, jamAtA, jamAtB)
+                {
+                    NoiseFigureADb = figureA, NoiseFigureBDb = figureB,
+                    OverheadLossDb = sky is { } up ? System.Math.Max(SkyAntennas.OverheadLossDb(a, band, up.ElevationARadians), SkyAntennas.OverheadLossDb(b, band, up.ElevationBRadians)) : 0.0,
+                };
         }
         if (best != null && !double.IsNegativeInfinity(best.LocalNoiseAtADbm) && Seen.Wants("radio.colony-noise-world", a.Thing, best.Band.path == BandPath.Hf ? "hf" : "vhf"))
             Seen.Note("radio.colony-noise-world", a.Thing, best.Band.label + ", colony noise " + best.LocalNoiseAtADbm.ToString("0") + " dBm heard",
@@ -286,8 +310,10 @@ public static class LinkBudgetService
         // space while the one in orbit stands high enough; across any other pair of layers, no link (Radio 0.97.1).
         if (!WorldPlaces.SameLayer(tileA, tileB))
         {
-            if (SpacePath.SlantMetres(tileA, tileB, rules) is not { } slant) return null;
-            LinkEvaluation? up = EvaluateWorld(a, b, slant, rules, siteAMetres, siteBMetres, mode, double.NegativeInfinity, tileA, tileB, space: true);
+            if (SpacePath.SlantMetres(tileA, tileB, rules, out double elevation) is not { } slant) return null;
+            bool aUp = SpacePath.InSpace(tileA);
+            LinkEvaluation? up = EvaluateWorld(a, b, slant, rules, siteAMetres, siteBMetres, mode, double.NegativeInfinity, tileA, tileB, space: true,
+                sky: new SkyHop(aUp ? double.NaN : elevation, aUp ? elevation : double.NaN, false, false));
             if (up != null && Seen.Wants("radio.space-path", a.Thing, up.Band.path == BandPath.Hf ? "hf" : "vhf-up"))
                 Seen.Note("radio.space-path", a.Thing, up.Band.label + ", " + (slant / 1000.0).ToString("0") + " km slant, margin "
                     + up.MarginDb.ToString("0.0") + " dB", up.Band.path == BandPath.Hf ? "hf" : "vhf-up");
@@ -324,9 +350,9 @@ public static class LinkBudgetService
     /// in place of free space. HF only from the ionosphere's limit up, as for any path to orbit.
     /// </summary>
     public static LinkEvaluation? EvaluateBounce(RelayNode a, RelayNode b, double rangeAMetres, double rangeBMetres, double squareMetres, RadioRulesDef rules,
-        ModeDef? mode = null) =>
+        ModeDef? mode, double elevationARadians, double elevationBRadians) =>
         EvaluateWorld(a.End, b.End, rangeAMetres, rules, a.SiteMetres, b.SiteMetres, mode, double.NegativeInfinity, a.Tile, b.Tile, space: true,
-            bounceSquareMetres: squareMetres, bounceRangeBMetres: rangeBMetres);
+            bounceSquareMetres: squareMetres, bounceRangeBMetres: rangeBMetres, sky: new SkyHop(elevationARadians, elevationBRadians, false, false));
 
     public static LinkEvaluation? EvaluateWorld(RelayNode a, RelayNode b, RadioRulesDef rules, ModeDef? mode = null)
     {
@@ -334,11 +360,22 @@ public static class LinkBudgetService
         if (!SpacePath.HasSpaceNode(a, b)) return EvaluateTiles(a.End, a.Tile, a.SiteMetres, b.End, b.Tile, b.SiteMetres, rules, out _, mode, namesHills: false);
         if (SpacePath.NodeMetres(a, b, rules, out double elevation) is not { } metres) return null;
         // Radio 0.105.0: a ground station that does not follow the satellite's Doppler shift loses some of the signal near the horizon.
-        RadioEndpoint ground = a.Owner is ISpaceNode ? b.End : a.End;
-        double untracked = double.IsNaN(elevation) || ground.TracksDoppler ? double.NaN : elevation;
+        bool aSatellite = a.Owner is ISpaceNode, bSatellite = b.Owner is ISpaceNode;
+        RadioEndpoint ground = aSatellite ? b.End : a.End;
+        // One that stays put (a geostationary one) has no shift.
+        bool passes = !double.IsNaN(elevation) && (aSatellite ? a.Owner : b.Owner) is ISpaceNode { Moves: true };
+        double untracked = !passes || ground.TracksDoppler ? double.NaN : elevation;
         LinkEvaluation? link = EvaluateWorld(a.End, b.End, metres, rules, a.SiteMetres, b.SiteMetres, mode, double.NegativeInfinity, a.Tile, b.Tile, space: true,
-            untrackedDopplerElevationRadians: untracked);
-        if (link != null && !double.IsNaN(elevation))
+            untrackedDopplerElevationRadians: untracked, sky: new SkyHop(aSatellite ? double.NaN : elevation, aSatellite ? elevation : double.NaN, aSatellite, bSatellite));
+        if (link != null && ground.LooksUp && !double.IsNaN(elevation) && link.InTouch && Seen.Wants("radio.sky-antenna", ground.Thing, ground.SkyShape.ToString()))
+            Seen.Note("radio.sky-antenna", ground.Thing, a.Label + " to " + b.Label, ground.SkyShape.ToString(), new[]
+            {
+                new KeyValuePair<string, double>("marginDb", link.MarginDb), new KeyValuePair<string, double>("elevation", elevation * 180.0 / System.Math.PI),
+                new KeyValuePair<string, double>("preampDb", ground.AntennaPreampDb),
+            });
+        if (link is { OverheadLossDb: >= 3 } && Seen.Wants("radio.upright-overhead", ground.Thing))
+            Seen.Note("radio.upright-overhead", ground.Thing, a.Label + " to " + b.Label, null, new[] { new KeyValuePair<string, double>("lossDb", link.OverheadLossDb) });
+        if (link != null && passes)
         {
             string how = ground.TracksDoppler ? "tracked" : "untracked";
             if (Seen.Wants("radio.satellite-doppler", ground.Thing, how))
@@ -357,7 +394,8 @@ public static class LinkBudgetService
     /// Nothing is noted or booked. <paramref name="ground"/> is the first end.
     /// </summary>
     public static LinkEvaluation? EvaluateOverhead(RelayNode ground, RadioEndpoint satellite, double heightMetres, RadioRulesDef rules) =>
-        EvaluateWorld(ground.End, satellite, heightMetres, rules, ground.SiteMetres, 0, null, double.NegativeInfinity, null, null, space: true);
+        EvaluateWorld(ground.End, satellite, heightMetres, rules, ground.SiteMetres, 0, null, double.NegativeInfinity, null, null, space: true,
+            sky: new SkyHop(System.Math.PI / 2.0, double.NaN, false, true));
 
     private static readonly List<WorldRadioJammer> overheadScratch = new();
 

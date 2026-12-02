@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Antennas that look up (Radio 0.155.0; docs/development/radio-orbit-gear.md, slice 1: SG2, SG3 and SG4).
+
+    THIS FOLDER IS NOT LOADED YET: LoadFolders.xml lists it once the pictures are in. Until then antennas hear satellites alike at any height, as before
+    (Phobos.Radio.Services.SkyAntennas.Real looks for an antenna that looks up): the rule (SG1) never comes without what answers it.
+
+    Gains are with round waves, as satellites send. The tracking beam's 12 dBi is a real folding crossed Yagi's for UHF satellites (the AV2055-5's data
+    sheet). The sky antenna's 3, its 3 less at the horizon, what either hears along the ground, costs, work, weight and power are authored.
+  -->
+
+  <ThingDef ParentName="PhobosRadio_AntennaBase">
+    <defName>PhobosRadio_SkyAntenna</defName>
+    <label>sky antenna</label>
+    <description>Two crossed loops on a short pole, looking up. It hears satellites and orbit over the whole sky, with no moving parts and no power, and along the ground it hears little. Keep another antenna for hand-helds and neighbours: a station uses whichever is best for each call. Too weak for a satellite that stands still far above. Needs open sky. Connect it to a station with coax.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/SkyGear/SkyAntenna</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5,2.25)</drawSize>
+      <drawOffset>(0,0,0.49)</drawOffset>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>700</WorkToBuild>
+      <Flammability>0.2</Flammability>
+      <Mass>10.6</Mass>
+    </statBases>
+    <costList>
+      <Steel>20</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <minifiedDrawScale>0.5</minifiedDrawScale>
+    <uiOrder>2114</uiOrder>
+    <constructionSkillPrerequisite>3</constructionSkillPrerequisite>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Antenna">
+        <bands>
+          <li>PhobosRadio_VHF</li>
+          <li>PhobosRadio_UHF</li>
+        </bands>
+        <gainDbi>-6</gainDbi>
+        <heightMetres>3</heightMetres>
+        <skyGainDbi>3</skyGainDbi>
+        <skyEdgeLossDb>3</skyEdgeLossDb>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_FeedlinePort">
+        <pipeNet>PhobosRadio_FeedlineNet</pipeNet>
+      </li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+    </comps>
+  </ThingDef>
+
+  <!-- The stand is the building's picture and the beams are drawn over it, turned and foreshortened each frame while on screen (CompSkyMount). -->
+  <ThingDef ParentName="PhobosRadio_AntennaBase">
+    <defName>PhobosRadio_TrackingBeam</defName>
+    <label>tracking beam</label>
+    <description>Two long crossed beams, one for 2 m and one for 70 cm, on a mount that turns and tilts. It follows each of your satellites across the sky, and rests on one that stands still far above between passes. The strongest antenna for orbit a colony can build, and what it takes to hold a far, still satellite. Along the ground it hears little, so keep another antenna for that. Needs power and open sky. Connect it to a station with coax.</description>
+    <tickerType>Rare</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/SkyGear/TrackingBeamStand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <shadowData>
+        <volume>(1.2,0.6,1.2)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(2,2)</size>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>50</pathCost>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <WorkToBuild>3000</WorkToBuild>
+      <Flammability>0.2</Flammability>
+      <Mass>52.4</Mass>
+    </statBases>
+    <costList>
+      <Steel>100</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <building>
+      <uninstallWork>900</uninstallWork>
+    </building>
+    <uiIconPath>Phobos/Radio/Things/SkyGear/TrackingBeamIcon</uiIconPath>
+    <uiOrder>2115</uiOrder>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <researchPrerequisites Inherit="False">
+      <li>PhobosRadio_SoftwareRadio</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>30</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Radio.CompProperties_Antenna">
+        <bands>
+          <li>PhobosRadio_VHF</li>
+          <li>PhobosRadio_UHF</li>
+        </bands>
+        <gainDbi>-6</gainDbi>
+        <heightMetres>4</heightMetres>
+        <skyGainDbi>12</skyGainDbi>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_SkyMount">
+        <headTexPath>Phobos/Radio/Things/SkyGear/TrackingBeamHead</headTexPath>
+        <headDrawSize>(3,3)</headDrawSize>
+        <headOffset>(0,0,0.1)</headOffset>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_FeedlinePort">
+        <pipeNet>PhobosRadio_FeedlineNet</pipeNet>
+      </li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+    </comps>
+  </ThingDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeAntennaPreamp</defName>
+    <label>antenna preamplifier</label>
+    <description>A quiet amplifier in a weatherproof box, right at the antenna. It boosts what arrives before the cable weakens it, so the antenna can stand far from the desk and its machines. It helps most on 70 cm, where the sky is quiet; on 2 m the sky itself is noisier than any radio. Sending is unchanged. It takes the place of a preamplifier at the desk, and the two do not add up.</description>
+    <buildings>
+      <li>PhobosRadio_SkyAntenna</li>
+      <li>PhobosRadio_TrackingBeam</li>
+    </buildings>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <work>800</work>
+    <constructionSkill>5</constructionSkill>
+    <researchPrerequisite>PhobosRadio_LocalRadio</researchPrerequisite>
+    <figures>
+      <!-- 20 dB of gain and the rules' 1 dB noise figure, authored as a good one's (Phobos.Radio.Services.RadioUpgrades.AntennaPreampDb). -->
+      <li><name>antennaPreampDb</name><value>20</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+</Defs>

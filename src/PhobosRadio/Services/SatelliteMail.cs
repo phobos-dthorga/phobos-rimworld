@@ -187,8 +187,8 @@ public static class SatelliteMail
     /// <summary>Every satellite of the player's that carries mail, silent or not.</summary>
     public static IEnumerable<WorldObject_PhobosSatellite> Carriers()
     {
-        foreach (WorldObject thing in Find.WorldObjects.AllWorldObjects)
-            if (thing is WorldObject_PhobosSatellite { Payload.CarriesMail: true } satellite) yield return satellite;
+        foreach (WorldObject_PhobosSatellite satellite in Satellites.InOrbit())
+            if (satellite.Payload.CarriesMail) yield return satellite;
     }
 
     /// <summary>Whether a station offers its mail button: a satellite that carries mail is up or could be built, or a microwave link is aimed.</summary>
@@ -330,10 +330,12 @@ public static class SatelliteMail
         switch (why.Fault)
         {
             case SkyFault.NoAntenna: return "PhobosRadioMail_WhyNoAntenna".Translate(call, SatelliteSky.BandsText(satellite).Named("BANDS")).Resolve();
-            case SkyFault.MachineNoise: return "PhobosRadioMail_WhyNoise".Translate(call, station, db).Resolve();
+            case SkyFault.MachineNoise: return "PhobosRadioMail_WhyNoise".Translate(call, station, db).Resolve()
+                + (why.AlongGround ? " " + "PhobosRadioSky_LooksAlong".Translate().Resolve() : "");
             case SkyFault.Jamming: return "PhobosRadioMail_WhyJammed".Translate(call, station, db).Resolve();
             case SkyFault.TooWeak:
                 string text = "PhobosRadioMail_WhyWeak".Translate(call, station, db).Resolve();
+                if (why.AlongGround) text += " " + "PhobosRadioSky_LooksAlong".Translate().Resolve();
                 return why.NoiseDb < 3 ? text : text + " " + "PhobosRadioMail_WhyWeakNoise".Translate(Db(why.NoiseDb).Named("DB")).Resolve();
             default: return "PhobosRadioMail_RowNoLink".Translate().Resolve();
         }

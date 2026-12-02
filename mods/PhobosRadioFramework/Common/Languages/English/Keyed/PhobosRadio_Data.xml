@@ -8,7 +8,7 @@
   <PhobosRadio_DataSpeedSteps>In steps</PhobosRadio_DataSpeedSteps>
   <PhobosRadio_DataSpeedStepsDesc>Each modem has a few speeds and shifts up to the next when the signal is clear enough, as many real modems do. Small improvements may change nothing until the next step. Data takes one of a station's channels, whatever its modem, or the pauses between calls when none is free.</PhobosRadio_DataSpeedStepsDesc>
   <PhobosRadio_DataSpeedFixed>One speed</PhobosRadio_DataSpeedFixed>
-  <PhobosRadio_DataSpeedFixedDesc>Each modem has one speed. A link either carries data at that speed or carries none, as old packet radio did. The simplest to plan with. Data takes none of a station's channels.</PhobosRadio_DataSpeedFixedDesc>
+  <PhobosRadio_DataSpeedFixedDesc>Each modem has one speed. A link either carries data at that speed or carries none, as old packet radio did. The simplest to plan with. Data takes none of a station's channels, and every antenna hears satellites alike, however high they stand.</PhobosRadio_DataSpeedFixedDesc>
 
   <PhobosRadio_SpeedPlain>{SPEED} bit/s</PhobosRadio_SpeedPlain>
   <PhobosRadio_SpeedKilo>{SPEED} kbit/s</PhobosRadio_SpeedKilo>

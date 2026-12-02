@@ -52,9 +52,10 @@ public static class RadioEme
         Vector3.Angle(Find.WorldGrid.GetTileCenter(tile), reflector.Direction) * Mathf.Deg2Rad;
 
     /// <summary>Whether a ground tile sees the reflector above the rules' least elevation, and the slant range if so.</summary>
-    private static bool Sees(PlanetTile tile, EmeReflector reflector, RadioRulesDef rules, out double slantMetres)
+    private static bool Sees(PlanetTile tile, EmeReflector reflector, RadioRulesDef rules, out double slantMetres, out double elevationRadians)
     {
         double angle = AngleTo(tile, reflector);
+        elevationRadians = OrbitRule.ElevationRadians(angle, rules.orbitPlanetRadiusMetres, reflector.HeightMetres);
         slantMetres = OrbitRule.SlantMetres(angle, rules.orbitPlanetRadiusMetres, reflector.HeightMetres);
         return OrbitRule.Reaches(angle, rules.orbitPlanetRadiusMetres, reflector.HeightMetres, rules.orbitMinElevationDegrees * Mathf.Deg2Rad);
     }
@@ -85,7 +86,9 @@ public static class RadioEme
         foreach (Settlement settlement in Find.WorldObjects.Settlements)
         {
             if (settlement.Faction is not { } faction || !FactionDoctors.Talks(faction) || FactionDoctors.EndOf(settlement) is not { } end) continue;
+            // Radio 0.155.0 (SG5): its ground antenna, which has HF, and the beam its operator turns up at what it bounces off.
             fars.Add((end, settlement, null));
+            if (SettlementRadios.EndTowardSky(settlement) is { } up) fars.Add((up, settlement, null));
         }
         foreach (Map other in Find.Maps)
         {
@@ -94,20 +97,22 @@ public static class RadioEme
         }
         foreach (EmeReflector reflector in Reflectors(rules))
         {
-            if (!Sees(home, reflector, rules, out double nearRange)) continue;
+            if (!Sees(home, reflector, rules, out double nearRange, out double nearHigh)) continue;
             foreach (var far in fars)
             {
-                if (!Sees(far.End.Tile, reflector, rules, out double farRange)) continue;
+                if (!Sees(far.End.Tile, reflector, rules, out double farRange, out double farHigh)) continue;
                 object key = (object?)far.Settlement ?? far.Colony!;
                 foreach (RelayNode near in nears)
                 {
-                    if (LinkBudgetService.EvaluateBounce(near, far.End, nearRange, farRange, reflector.SquareMetres, rules, digital) is not { InTouch: true } link) continue;
+                    if (LinkBudgetService.EvaluateBounce(near, far.End, nearRange, farRange, reflector.SquareMetres, rules, digital, nearHigh, farHigh) is not { InTouch: true } link) continue;
                     if (best.TryGetValue(key, out var had) && had.Link.MarginDb >= link.MarginDb) continue;
                     best[key] = new EmeLink(reflector, near, far.End, link, far.Settlement, far.Colony);
                 }
             }
         }
         var links = best.Values.OrderByDescending(l => l.Link.MarginDb).ToList();
+        if (links.FirstOrDefault(link => link.Settlement != null && link.Far.End.LooksUp) is { } beam && Seen.Wants("radio.bounce-town-beam", null))
+            Seen.Note("radio.bounce-town-beam", null, beam.Far.Label, null, new[] { new KeyValuePair<string, double>("marginDb", beam.Link.MarginDb) });
         if (links.Count > 0 && Seen.Wants("radio.bounce-open", null))
             Seen.Note("radio.bounce-open", null, links.Count + " open from " + map.Parent.LabelCap, links.Any(l => l.Colony != null) ? "colony" : "settlement",
                 new[] { new KeyValuePair<string, double>("marginDb", links[0].Link.MarginDb) });

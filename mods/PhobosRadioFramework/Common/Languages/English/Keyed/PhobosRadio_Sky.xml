@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Antennas toward the sky (Radio 0.155.0; docs/development/radio-orbit-gear.md, slice 1). -->
+  <PhobosRadioSky_LooksUp>It looks up, for satellites and orbit. Along the ground it hears little.</PhobosRadioSky_LooksUp>
+  <PhobosRadioSky_UnderRoof>A roof is over it: it cannot hear the sky.</PhobosRadioSky_UnderRoof>
+  <PhobosRadioSky_NoPower>It has no power to turn: it cannot follow anything across the sky.</PhobosRadioSky_NoPower>
+  <PhobosRadioSky_NothingPasses>Nothing of yours ever passes over here.</PhobosRadioSky_NothingPasses>
+  <PhobosRadioSky_Waiting>Waits where {CALL} rises in {TIME}.</PhobosRadioSky_Waiting>
+  <PhobosRadioSky_RestsOn>Rests on {CALL}: {DIRECTION}, {DEGREES} degrees up.</PhobosRadioSky_RestsOn>
+  <PhobosRadioSky_Follows>Follows {CALL}: {DIRECTION}, {DEGREES} degrees up.</PhobosRadioSky_Follows>
+
+  <!-- Where an antenna that looks along the ground is what costs the most. -->
+  <PhobosRadioSky_LooksAlong>Its antenna looks along the ground. One that looks up, a sky antenna or a tracking beam, would hear it better.</PhobosRadioSky_LooksAlong>
+  <PhobosRadioSky_ReasonOverhead>The antenna looks along the ground, and is weak toward something so high. A sky antenna or a tracking beam is not.</PhobosRadioSky_ReasonOverhead>
+  <PhobosRadioSky_TermTransmitAntenna>Transmitting antenna gain, toward the other end's height</PhobosRadioSky_TermTransmitAntenna>
+  <PhobosRadioSky_TermReceiveAntenna>Receiving antenna gain, toward the other end's height</PhobosRadioSky_TermReceiveAntenna>
+
+</LanguageData>

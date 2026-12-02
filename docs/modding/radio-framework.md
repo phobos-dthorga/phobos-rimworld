@@ -52,6 +52,12 @@ Everything is a Def:
   brings to the ledger (`RadioRulesDef.channelWidthHz`); a mode takes as many as its `bandwidthHz` needs, and radios share one by
   turns as its `dutyCycle` allows.
 - `Phobos.Radio.CompProperties_Antenna` plus `Phobos.Radio.CompProperties_FeedlinePort`, on an antenna building.
+- **An antenna that looks up** (0.155.0) is the same comp with `skyGainDbi`, its gain toward the sky with round (circular) waves; `gainDbi` is then what it hears along the ground,
+  and `skyEdgeLossDb` how much less it hears at the horizon than overhead (0 for one that is turned to what it hears). It needs open sky. **One such Def in the game switches
+  hearing by height on for every antenna**, unless the player's data speed is *One speed*: an upright antenna then follows ITU-R F.1336-5's pattern for its `gainDbi`
+  (`Phobos.Radio.Physics.SkyAntennaRule`). A radio with an antenna of its own for the sky, as an aircraft's, takes `skyGainDbi` on `CompProperties_Radio`.
+- `Phobos.Radio.CompProperties_SkyMount` (0.155.0) beside it turns and tilts the antenna across the sky: `headTexPath` (a picture pointing up, turned about its middle),
+  `headDrawSize`, `headOffset` and `degreesPerTick`. With a power comp, it needs power to hear the sky. `tickerType` Rare.
 - `Phobos.Radio.CompProperties_Amplifier` (`gainDb`, `ratedOutputWatts`, `lossDb`) plus `CompProperties_FeedlinePort` and a power
   comp, on an amplifier building (0.5.0): it counts for an antenna only when the cable path from the station passes through it.
 - Three `DefModExtension`s:
@@ -77,7 +83,7 @@ says whether jamming at that cell drowns the far end's reply, by the rules Def's
 
 **Upgrades** are D'thorga Framework's `Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef` ([building
 upgrades](../framework-modding.md#building-upgrades)): give the building `CompProperties_PhobosBuildingUpgrades` and set the
-figures the radio reads, `heightMetres` and `gainDbi` on an antenna and `noiseFigureReductionDb` and `channels` on a station.
+figures the radio reads, `heightMetres`, `gainDbi` and (0.155.0, on one that looks up) `antennaPreampDb` on an antenna and `noiseFigureReductionDb` and `channels` on a station.
 `Common/Defs/Radio/Upgrades.xml` has ours.
 
 ## Microwave dishes and bands

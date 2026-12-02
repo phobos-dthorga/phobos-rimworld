@@ -51,7 +51,7 @@ public static class LinkText
         if (link.JammingLimits) return "PhobosRadio_ReasonJamming".Translate();
         var limiting = link.Budget.Limiting;
         var noiseAtReceiver = link.Budget.ReverseLimits ? link.LocalNoiseAtADbm : link.LocalNoiseAtBDbm;
-        var thermal = NoiseFloor.ThermalDbm(link.Mode.bandwidthHz, (link.Budget.ReverseLimits ? link.A : link.B).NoiseFigureDb);
+        var thermal = NoiseFloor.ThermalDbm(link.Mode.bandwidthHz, link.Budget.ReverseLimits ? link.NoiseFigureADb : link.NoiseFigureBDb);
         if (!double.IsNegativeInfinity(noiseAtReceiver) && limiting.Inputs.NoiseFloorDbm - thermal > 6.0)
         {
             return "PhobosRadio_ReasonNoise".Translate();

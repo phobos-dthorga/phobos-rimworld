@@ -10,10 +10,16 @@ using Verse;
 namespace Phobos.Radio.Services;
 
 /// <summary>A home's best link with a satellite, and the station whose channels it uses.</summary>
-public sealed record HomeSky(SkyLink Link, Thing Station);
+public sealed record HomeSky(SkyLink Link, Thing Station)
+{
+    /// <summary>What the colony's noise and then any jamming add to the station's floor, in dB.</summary>
+    public double NoiseDb { get; init; }
+    public double JammingDb { get; init; }
+}
 
-/// <summary>Why a home and a satellite over it cannot pass data (Radio 0.153.1): by how many dB, what the home's noise adds, and at which station.</summary>
-public sealed record SkyWhy(SkyFault Fault, double ShortDb, double NoiseDb, Thing? Station);
+/// <summary>Why a home and a satellite over it cannot pass data (Radio 0.153.1): by how many dB, what the home's noise adds, at which station, and whether that
+/// station's antenna looks along the ground, which costs it here (Radio 0.155.0).</summary>
+public sealed record SkyWhy(SkyFault Fault, double ShortDb, double NoiseDb, Thing? Station, bool AlongGround = false);
 
 /// <summary>
 /// What each satellite of the player's can carry over each place (Radio 0.144.0; docs/development/radio-data-links.md, DL10 to DL12 and DL17): its way
@@ -27,7 +33,8 @@ public static class SatelliteSky
 {
     const int HomeKeepTicks = WorldObject_PhobosSatellite.LookTicks, TownKeepTicks = 2500, FiguresKeepTicks = 60000;
 
-    static readonly TickCache<(Map Home, ThingDef Radio, double Height), HomeSky?> homeLinks = new(HomeKeepTicks, 64);
+    static readonly TickCache<(Map Home, ThingDef Radio, double Height), List<HomeSky>> homeLinks = new(HomeKeepTicks, 64);
+    static readonly TickCache<(WorldObject_PhobosSatellite Satellite, Map Home), HomeSky?> homeBest = new(HomeKeepTicks, 64);
     static readonly TickCache<(ThingDef Set, ThingDef Radio, double Height), SkyLink?> townLinks = new(TownKeepTicks, 64);
     static readonly TickCache<(WorldObject_PhobosSatellite Satellite, PlanetTile Tile, int Channels, double Share), SkyFigures> figures = new(FiguresKeepTicks, 1024);
 
@@ -85,19 +92,52 @@ public static class SatelliteSky
         return made;
     }
 
-    static HomeSky? HomeLink(WorldObject_PhobosSatellite satellite, Map home) =>
-        satellite.Payload.mailRadio is not { } radio ? null : homeLinks.Get((home, radio, satellite.HeightMetres), static key =>
+    /// <summary>
+    /// A home's best station for a satellite: the one that runs fastest at a few moments of its pass, in the channels it has (Radio 0.150.0: a terminal's four
+    /// may beat a desk's better antenna and one). By moments, not overhead, since Radio 0.155.0: a mast hears nothing overhead that it hears lower down.
+    /// </summary>
+    static HomeSky? HomeLink(WorldObject_PhobosSatellite satellite, Map home) => homeBest.Get((satellite, home), static key =>
+    {
+        if (Track(key.Satellite, key.Home.Tile) is not { } track) return null;
+        HomeSky? best = null;
+        double bestSpeed = 0;
+        var choice = RadioMod.Settings.dataSpeed;
+        foreach (HomeSky sky in HomeLinks(key.Satellite, key.Home))
         {
-            HomeSky? best = null;
-            double bestSpeed = 0;
-            if (SettlementRadios.EndFor(key.Radio) is not { } far) return null;
+            SkyLink link = sky.Link.Within(DataChannels.Empty(sky.Station), DataChannels.WidthHz(sky.Station), choice);
+            double speed = 0;
+            foreach (double tick in track.Moments())
+            {
+                (double down, double up) = link.SpeedAt(track, tick, choice);
+                speed += down + up;
+            }
+            if (speed > bestSpeed) (best, bestSpeed) = (sky, speed);
+        }
+        return best;
+    });
+
+    /// <summary>Every antenna of a home that could pass data to a satellite of this kind, each link worked out once as if it stood overhead.</summary>
+    static List<HomeSky> HomeLinks(WorldObject_PhobosSatellite satellite, Map home) =>
+        satellite.Payload.mailRadio is not { } radio ? new List<HomeSky>() : homeLinks.Get((home, radio, satellite.HeightMetres), static key =>
+        {
+            var links = new List<HomeSky>();
+            if (SettlementRadios.EndFor(key.Radio) is not { } far) return links;
             foreach (RelayNode end in FactionDoctors.StationEnds(key.Home))
-                // Weighed in the channels its station has (Radio 0.150.0): a terminal's four may beat a desk's better antenna and one.
-                if (Of(end, far, key.Height) is { } link && DataChannels.Empty(end.End.Thing) is { Any: true } room
-                    && Speed(link.Within(room, DataChannels.WidthHz(end.End.Thing), RadioMod.Settings.dataSpeed)) is var speed && speed > bestSpeed)
-                    (best, bestSpeed) = (new HomeSky(link, end.End.Thing), speed);
-            return best;
+                if (DataChannels.Empty(end.End.Thing).Any && LinkBudgetService.EvaluateOverhead(end, far, key.Height, RadioRulesDef.Current) is { } link && Of(link, end) is { } sky)
+                    links.Add(new HomeSky(sky, end.End.Thing) { NoiseDb = NoiseDb(link), JammingDb = JammingDb(link) });
+            return links;
         });
+
+    /// <summary>What the colony's noise adds to a station's floor, in dB: the satellite is the second end, so the first one's floor is the station's.</summary>
+    static double NoiseDb(LinkEvaluation link) => NoisyDbm(link) - NoiseFloor.ThermalDbm(link.Mode.bandwidthHz, link.NoiseFigureADb);
+
+    /// <summary>What jamming adds on top of that, in dB.</summary>
+    static double JammingDb(LinkEvaluation link) => link.Budget.Reverse.Inputs.NoiseFloorDbm - NoisyDbm(link);
+
+    static double NoisyDbm(LinkEvaluation link) => NoiseFloor.TotalDbm(link.Mode.bandwidthHz, link.NoiseFigureADb, link.LocalNoiseAtADbm);
+
+    /// <summary>Whether a home's best station for a satellite hears it by an antenna that looks along the ground, where one that looks up would hear it better.</summary>
+    public static bool AlongGround(WorldObject_PhobosSatellite satellite, Map home) => HomeLink(satellite, home) is { Link.Pattern.Shape: SkyShape.Upright };
 
     /// <summary>
     /// What keeps a home and a satellite that passes over it from passing data, by the station that comes nearest to it, at the best moment of a pass; null
@@ -108,23 +148,21 @@ public static class SatelliteSky
 
     static SkyWhy? WorkOutWhy(WorldObject_PhobosSatellite satellite, Map home)
     {
-        if (satellite.Payload.mailRadio is not { } radio || SettlementRadios.EndFor(radio) is not { } far || Track(satellite, home.Tile) is not { } track) return null;
+        if (satellite.Payload.mailRadio == null || Track(satellite, home.Tile) is not { } track) return null;
         var choice = RadioMod.Settings.dataSpeed;
         SkyWhy? best = null;
         double nearest = double.PositiveInfinity;
-        foreach (RelayNode end in FactionDoctors.StationEnds(home))
+        foreach (HomeSky sky in HomeLinks(satellite, home))
         {
-            if (LinkBudgetService.EvaluateOverhead(end, far, satellite.HeightMetres, RadioRulesDef.Current) is not { } link || Of(link, end) is not { } whole) continue;
-            Thing station = end.End.Thing;
-            if (DataChannels.Empty(station) is not { Any: true } room) continue;
-            (double down, double up) = whole.Within(room, DataChannels.WidthHz(station), choice).ShortAt(track, track.HighestTick, choice);
-            if (System.Math.Max(down, up) >= nearest) continue;
-            nearest = System.Math.Max(down, up);
-            // The satellite is the second end, so what the home hears is the way back: its quiet floor, then the colony's noise, then any jamming.
-            double quiet = NoiseFloor.ThermalDbm(link.Mode.bandwidthHz, link.A.NoiseFigureDb);
-            double noisy = NoiseFloor.TotalDbm(link.Mode.bandwidthHz, link.A.NoiseFigureDb, link.LocalNoiseAtADbm);
-            (SkyFault fault, double shortDb) = SkyFaultRule.Judge(down, up, noisy - quiet, link.Budget.Reverse.Inputs.NoiseFloorDbm - noisy);
-            best = new SkyWhy(fault, shortDb, noisy - quiet, station);
+            SkyLink link = sky.Link.Within(DataChannels.Empty(sky.Station), DataChannels.WidthHz(sky.Station), choice);
+            foreach (double tick in track.Moments())
+            {
+                (double down, double up) = link.ShortAt(track, tick, choice);
+                if (System.Math.Max(down, up) >= nearest) continue;
+                nearest = System.Math.Max(down, up);
+                (SkyFault fault, double shortDb) = SkyFaultRule.Judge(down, up, sky.NoiseDb, sky.JammingDb);
+                best = new SkyWhy(fault, shortDb, sky.NoiseDb, sky.Station, sky.Link.Pattern is { Shape: SkyShape.Upright });
+            }
         }
         return best ?? new SkyWhy(SkyFault.NoAntenna, 0, 0, null);
     }
@@ -153,18 +191,6 @@ public static class SatelliteSky
         var rules = RadioRulesDef.Current;
         List<SkyModem> modems = RadioData.SkyModems(link);
         return modems.Count == 0 ? null
-            : new SkyLink(modems, link.Band.centreMHz, rules.satelliteSpeedMetresPerSecond, rules.dopplerLossCapDb, ground.End.TracksDoppler);
-    }
-
-    /// <summary>The two speeds together were it overhead, to pick a home's best antenna by.</summary>
-    static double Speed(SkyLink link)
-    {
-        double down = 0, up = 0;
-        foreach (SkyModem modem in link.Modems)
-        {
-            down = System.Math.Max(down, DataSpeed.AcknowledgedBps(modem.Figures, modem.DownSnrDb, modem.UpSnrDb, RadioMod.Settings.dataSpeed));
-            up = System.Math.Max(up, DataSpeed.AcknowledgedBps(modem.Figures, modem.UpSnrDb, modem.DownSnrDb, RadioMod.Settings.dataSpeed));
-        }
-        return down + up;
+            : new SkyLink(modems, link.Band.centreMHz, rules.satelliteSpeedMetresPerSecond, rules.dopplerLossCapDb, ground.End.TracksDoppler) { Pattern = SkyAntennas.Real ? ground.End.PatternOn(link.Band) : null };
     }
 }
