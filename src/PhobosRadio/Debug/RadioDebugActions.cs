@@ -280,6 +280,14 @@ public static class RadioDebugActions
     [DebugAction(Category, "Runner with a request now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void RunnerNow() => RadioRunners.TrySend(forced: true);
 
+    /// <summary>Radio 0.159.0: every faction in radio reach is thanked as for a colonist who came, so those at the goodwill limit owe a favour.</summary>
+    [DebugAction(Category, "Factions in reach thank us (favours)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void ThankedNow()
+    {
+        foreach (FactionDoctorLink link in RadioDiplomacy.InReach(Find.CurrentMap))
+            RadioFavours.Thank(link.Faction, Phobos.Radio.Physics.WorldRule.RunnerGoodwill, WordOfMouthDefOf.PhobosRadio_HelpedInPerson);
+    }
+
     /// <summary>Radio 0.81.0 (RN47): each selected colonist with a pen friend hears from them now, as if a caravan had come, for testing.</summary>
     [DebugAction(Category, "Pen friend letter now (selected colonist)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void PenFriendLetterNow()

@@ -45,11 +45,22 @@
 
   <PhobosRadioCall_AmbushLostLabel>Caravan ambushed</PhobosRadioCall_AmbushLostLabel>
   <PhobosRadioCall_AmbushLost>The trader caravan {FACTION} sent was ambushed on its way by {AMBUSHERS}, who had heard it asked for on the radio. It will not come, and the goodwill is spent.</PhobosRadioCall_AmbushLost>
+  <PhobosRadioCall_AmbushLostFree>The trader caravan {FACTION} sent was ambushed on its way by {AMBUSHERS}, who had heard it asked for on the radio. It will not come.</PhobosRadioCall_AmbushLostFree>
   <PhobosRadioCall_AmbushHurtLabel>Caravan arrives hurt</PhobosRadioCall_AmbushHurtLabel>
   <PhobosRadioCall_AmbushHurt>The trader caravan {FACTION} sent was ambushed on its way by {AMBUSHERS}, who had heard it asked for on the radio. They fought their way through and have arrived, hurt.</PhobosRadioCall_AmbushHurt>
 
   <PhobosRadioNews_RaidWarningLabel>Raid warning by radio</PhobosRadioNews_RaidWarningLabel>
   <PhobosRadioNews_RaidWarning>{FACTION} calls from {SETTLEMENT}: raiders are heading for {COLONY}. They should arrive in about {TIME}. Get ready.</PhobosRadioNews_RaidWarning>
+
+  <!-- Favours owed (Radio 0.159.0). Agent-authored, for the owner's review. -->
+  <PhobosRadioFavour_LetterNote>{FACTION} can hardly think better of us than it does. Goodwill there is no room for is not lost: every {WORTH} of it is a favour owed to us, a trader caravan sent for nothing when we ask.</PhobosRadioFavour_LetterNote>
+  <PhobosRadioFavour_Owed>{FACTION} cannot think better of us, and owes us a favour: a trader caravan for nothing. Call them by radio when you want it, or ask one of their traders.</PhobosRadioFavour_Owed>
+  <PhobosRadioFavour_Towards>{FACTION} cannot think better of us, but will remember this ({HELD} of {WORTH} towards a trader caravan sent for nothing).</PhobosRadioFavour_Towards>
+  <PhobosRadioFavour_Greeting>{FACTION} remembers what we have done for them: {HELD} of {WORTH} towards a trader caravan sent for nothing.</PhobosRadioFavour_Greeting>
+  <PhobosRadioFavour_Trader>Request a trader caravan from here (free, as a favour; favours owed to us: {OWED}; about {TIME} on the way)</PhobosRadioFavour_Trader>
+  <PhobosRadioFavour_Misheard>The line breaks up. {FACTION} heard only part of it and nothing will come of it. They still owe us the favour.</PhobosRadioFavour_Misheard>
+  <PhobosRadioFavour_CaravanOption>Ask {TRADER} to have another caravan sent (free: they owe us a favour)</PhobosRadioFavour_CaravanOption>
+  <PhobosRadioFavour_CaravanAsked>{COLONIST} asked {TRADER} of {FACTION} to have another caravan sent: {KIND}. Word goes home with them, and the caravan should come in about {TIME}. It costs us nothing: they owed us a favour.</PhobosRadioFavour_CaravanAsked>
 
   <PhobosRadioLog_FactionCall>{COLONIST} called {FACTION} at {SETTLEMENT}.</PhobosRadioLog_FactionCall>
 

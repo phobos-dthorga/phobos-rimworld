@@ -18,6 +18,14 @@
   <PhobosRadioWoM_RunnerBuilder>builder</PhobosRadioWoM_RunnerBuilder>
   <PhobosRadioWoM_RunnerYes>Tell them we will come</PhobosRadioWoM_RunnerYes>
   <PhobosRadioWoM_RunnerNo>We cannot spare anyone</PhobosRadioWoM_RunnerNo>
+  <!-- The middle way: an hour on the radio (Radio 0.159.0). Agent-authored, for the owner's review. -->
+  <PhobosRadioWoM_ByRadio>Talk them through it by radio (about an hour, {GOODWILL} goodwill)</PhobosRadioWoM_ByRadio>
+  <PhobosRadioWoM_ByRadioWho>Have {COLONIST} talk them through it by radio (about an hour, {GOODWILL} goodwill)</PhobosRadioWoM_ByRadioWho>
+  <PhobosRadioWoM_ByRadioNobody>nobody at home with {SKILL} {LEVEL} or better is free to take a call</PhobosRadioWoM_ByRadioNobody>
+  <PhobosRadioWoM_ByRadioNoReach>we cannot talk with {FACTION} by radio now; say we will come, and call them if that changes</PhobosRadioWoM_ByRadioNoReach>
+  <PhobosRadioWoM_ByRadioAlready>{COLONIST} is on the radio with them now</PhobosRadioWoM_ByRadioAlready>
+  <PhobosRadioWoM_ByRadioDone>{COLONIST} talked {SETTLEMENT} through the worst of it by radio. They would still be glad of someone in person with {SKILL} {LEVEL} or better: {GOODWILL} more goodwill within {TIME}.</PhobosRadioWoM_ByRadioDone>
+  <PhobosRadioWoM_ByRadioCut>{COLONIST}'s call with {SETTLEMENT} was cut short. Call them again, or send someone, within {TIME}.</PhobosRadioWoM_ByRadioCut>
   <PhobosRadioWoM_RunnerNoneToSend>No town out of radio reach is close enough to send a runner, or nobody here is good enough at Medicine or Construction to ask for.</PhobosRadioWoM_RunnerNoneToSend>
   <PhobosRadioWoM_RunnerAccepted>{FACTION}'s runner went home with our answer: someone with {SKILL} will come to {SETTLEMENT}.</PhobosRadioWoM_RunnerAccepted>
   <PhobosRadioWoM_RunnerLapsed>Nobody went to {SETTLEMENT} in time. {FACTION} have stopped waiting.</PhobosRadioWoM_RunnerLapsed>
@@ -52,7 +60,7 @@
   <!-- Listening to the region and found radios (Radio 0.131.0, RE9, RE14). Agent-authored, for the owner's review. -->
   <PhobosRadioRegion_Log>{LISTENER} overheard {FACTION} on the air.</PhobosRadioRegion_Log>
   <PhobosRadioRegion_HelpLabel>{FACTION} calling for help</PhobosRadioRegion_HelpLabel>
-  <PhobosRadioRegion_HelpText>{LISTENER}, listening on the radio, overheard {SETTLEMENT} of {FACTION} calling its friends: their {ROLE} is gone, and they need someone with {SKILL} {LEVEL} or better.\n\nWe could answer. Say yes, and you have {DAYS} days to bring such a colonist to {SETTLEMENT} as a caravan. {FACTION} will be grateful: {GOODWILL} goodwill when they arrive.</PhobosRadioRegion_HelpText>
+  <PhobosRadioRegion_HelpText>{LISTENER}, listening on the radio, overheard {SETTLEMENT} of {FACTION} calling its friends: their {ROLE} is gone, and they need someone with {SKILL} {LEVEL} or better.\n\nWe could answer. Say yes, and you have {DAYS} days to bring such a colonist to {SETTLEMENT} as a caravan. {FACTION} will be grateful: {GOODWILL} goodwill when they arrive.\n\nOr someone could talk them through it on the radio for an hour, for {RADIOGOODWILL} goodwill. We could still go there afterwards, for the rest.</PhobosRadioRegion_HelpText>
   <PhobosRadioRegion_TraderLabel>{FACTION} trader on the move</PhobosRadioRegion_TraderLabel>
   <PhobosRadioRegion_TraderText>{LISTENER}, listening on the radio, overheard a {KIND} of {FACTION} setting out from {SETTLEMENT} for somewhere else.\n\nWe could call them and ask them to come here instead. It costs nothing to ask; they come after the trip from {SETTLEMENT}.</PhobosRadioRegion_TraderText>
   <PhobosRadioRegion_TraderYes>Ask them to come here</PhobosRadioRegion_TraderYes>

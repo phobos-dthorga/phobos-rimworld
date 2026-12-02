@@ -135,7 +135,8 @@ every row states its cost before it is built; nothing runs every tick for a whol
 
 - **RE9** (`RadioRegion`): help heard by radio is the runner's request (`ChoiceLetter_PhobosRunner.SetOverheard`), answered the same way;
   a diverted trader is the radio's own trader order, with the usual chance a hostile listener waylays it, at no goodwill and no cooldown
-  (the caravan was going somewhere anyway [A]). Rides on Neighbours ask for help.
+  (the caravan was going somewhere anyway [A]). Rides on Neighbours ask for help. Since 0.159.0 the request may be answered by radio too
+  ([help by radio](radio-help-and-favours.md)).
 - **RE14** (`RadioFoundRadios`): "ruins" are eight or more impassable buildings of no faction (walls, mostly) [A]; the radio is the rules'
   field set (the VHF hand-held), forbidden, beside one; read when it is worn, carried or in the pack of a free colonist, checked hourly.
   The quest is the game's `OpportunitySite_ItemStash`; without it, only the Log.

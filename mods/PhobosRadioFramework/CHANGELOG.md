@@ -23,6 +23,26 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The README is slimmer**: what the mod needs, its real gotchas, what it adds with its figures, its settings and links; the
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
+## [0.159.0] - 2026-12-03 - Draft
+
+A middle way when a town asks for someone to come, and something in return from a faction that already thinks the best of you (the owner's ideas of 3 Dec 2026). Not yet tested in game.
+
+### Added
+
+- **Talk a town through it by radio instead of going.** When a town has lost its healer or builder, the letter now also offers an hour on the radio, for 5 goodwill; someone can still
+  go within the ten days for the other 7. A letter already waiting has the new choice too, and calling that faction offers it again.
+- **A faction at the goodwill limit owes you a favour**: goodwill you earn by helping that has no room is remembered, and every 12 is a trader caravan for nothing, when you ask.
+
+### Fixed
+
+- **A colonist called away while walking to the desk for a neighbour's call no longer stays on that call for ever**, unable to take another. Anyone already stuck is freed within
+  a game hour.
+- **A trader caravan that cost nothing no longer says goodwill was spent** when it is ambushed on its way.
+
+### Save compatibility
+
+- Safe to add to a running colony. What each faction remembers is saved.
+
 ## [0.158.0] - 2026-12-03 - Draft
 
 The colony's electrical noise, worked out afresh from what real equipment is allowed to give off (the owner's word of 3 Dec 2026). Not yet tested in game.

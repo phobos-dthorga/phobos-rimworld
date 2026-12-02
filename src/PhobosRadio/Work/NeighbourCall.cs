@@ -27,6 +27,13 @@ public class JobDriver_PhobosNeighbourCall : JobDriver_PhobosAtDesk, IRadioDeskC
                 System.Math.Max(60, job.count) - talked));
             yield break;
         }
+        // Radio 0.159.0: the call ends with the job however it ends, the walk to the desk too; before, one drafted on the way stayed on a call for ever.
+        this.FailOn(() => RadioNeighbours.CallOf(pawn) == null);
+        AddFinishAction(_ =>
+        {
+            talking = false;
+            RadioNeighbours.Ended(pawn, done: talked >= job.count - 1);
+        });
         yield return GoToDesk();
         Toil talk = Seated("PhobosRadio_NeighbourCall", () => talking = true, delta =>
         {
@@ -36,11 +43,6 @@ public class JobDriver_PhobosNeighbourCall : JobDriver_PhobosAtDesk, IRadioDeskC
         talk.defaultCompleteMode = ToilCompleteMode.Delay;
         talk.defaultDuration = System.Math.Max(60, job.count);
         talk.socialMode = RandomSocialMode.Off;
-        talk.AddFinishAction(() =>
-        {
-            talking = false;
-            RadioNeighbours.Ended(pawn, done: talked >= job.count - 1);
-        });
         yield return talk;
     }
 

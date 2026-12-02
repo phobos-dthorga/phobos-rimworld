@@ -298,7 +298,7 @@ public static class RadioStandingOrders
             if (RadioDiplomacy.TraderRefusal(map, faction) != null) continue;
             List<TraderKindDef> kinds = faction.def.caravanTraderKinds.Where(kind => kind.requestable).ToList();
             if (kinds.Count == 0) continue;
-            string reply = RadioDiplomacy.RequestTrader(caller, map, faction, kinds.RandomElement(), link);
+            string reply = RadioDiplomacy.RequestTrader(caller, map, faction, kinds.RandomElement(), link, asFavour: false);
             string text = "PhobosRadioOrders_TraderAsked".Translate(caller.LabelShort.Named("LISTENER"), faction.Name.Named("FACTION"),
                 silver.Named("SILVER"), reply.Named("REPLY")).Resolve();
             Messages.Message(text, new LookTargets(caller), MessageTypeDefOf.NeutralEvent, historical: false);

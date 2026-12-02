@@ -68,7 +68,7 @@ public static class RadioRegion
     {
         int arrive = Find.TickManager.TicksGame + RadioDiplomacy.TravelTicks(settlement.Tile, map.Tile);
         (int ambush, Faction? by) = RadioDiplomacy.Ambush(map);
-        GameComponent_PhobosRadioDiplomacy.Current?.Order(new RadioTraderOrder(faction, map, kind, arrive, ambush, by, settlement.LabelCap));
+        GameComponent_PhobosRadioDiplomacy.Current?.Order(new RadioTraderOrder(faction, map, kind, arrive, ambush, by, settlement.LabelCap) { free = true });
         string text = "PhobosRadioRegion_Diverted".Translate(faction.Name.Named("FACTION"), settlement.LabelCap.Named("SETTLEMENT"),
             (arrive - Find.TickManager.TicksGame).ToStringTicksToPeriod().Named("TIME")).Resolve();
         Messages.Message(text, MessageTypeDefOf.PositiveEvent, historical: false);

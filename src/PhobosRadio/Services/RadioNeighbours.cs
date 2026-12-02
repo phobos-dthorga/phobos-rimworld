@@ -64,6 +64,7 @@ public static class RadioNeighbours
     /// <summary>Once a game hour: by chance (the rules' days on average), a neighbour asks.</summary>
     public static void Hourly()
     {
+        LetGoLost();
         var rules = RadioRulesDef.Current;
         // Radio 0.73.0 (RN4): a neighbour whose call nobody heard tries once more, the rules' hours later.
         if (On && retryAt >= 0 && Find.TickManager.TicksGame >= retryAt)
@@ -76,6 +77,18 @@ public static class RadioNeighbours
         }
         if (!On || rules.neighbourMtbDays <= 0f || !Rand.MTBEventOccurs(rules.neighbourMtbDays, GenDate.TicksPerDay, GenDate.TicksPerHour)) return;
         TryAsk(forced: false);
+    }
+
+    /// <summary>
+    /// Ends the calls nobody is on any more (Radio 0.159.0): a colonist called away on the walk to the desk before this version stayed on the call
+    /// for ever, in saves too. Cost: the accepted calls, at most a few, once a game hour.
+    /// </summary>
+    private static void LetGoLost()
+    {
+        if (callFaction.Count == 0) return;
+        foreach (Pawn colonist in callFaction.Keys.ToList())
+            if (colonist.CurJobDef != RadioNeighbourDefOf.PhobosRadio_NeighbourCallJob && RadioCallsOnTheGo.Of(colonist) is not NeighbourCallOnTheGo)
+                Ended(colonist, done: false);
     }
 
     /// <summary>
@@ -217,10 +230,12 @@ public static class RadioNeighbours
             if (done) RadioRegionalNet.Done(colonist, call.faction, to);
             return;
         }
-        if (!done || !FactionDoctors.Talks(call.faction)) return;
+        bool earned = done && FactionDoctors.Talks(call.faction);
         int goodwill = RadioRulesDef.Current.neighbourGoodwill;
-        call.faction.TryAffectGoodwillWith(Faction.OfPlayer, goodwill, canSendMessage: true, canSendHostilityLetter: false,
-            reason: RadioNeighbourDefOf.PhobosRadio_HelpedByRadio);
+        // Radio 0.159.0: an hour given to a town that asked for someone to come counts towards that request.
+        RadioRunners.TalkEnded(colonist, earned ? goodwill : 0);
+        if (!earned) return;
+        RadioFavours.Thank(call.faction, goodwill, RadioNeighbourDefOf.PhobosRadio_HelpedByRadio);
         RadioLog.Add(RadioLogKind.Neighbour, "PhobosRadioLog_NeighbourDone".Translate(colonist.LabelShort.Named("COLONIST"), call.faction.Name.Named("FACTION"),
             goodwill.Named("GOODWILL")).Resolve());
         string variant = call.skill == SkillDefOf.Medicine ? "medicine" : "repairs";
@@ -252,7 +267,8 @@ public class ChoiceLetter_PhobosNeighbourCall : ChoiceLetter
         string role = (forSkill == SkillDefOf.Medicine ? "PhobosRadioAdvice_RoleDoctor" : "PhobosRadioAdvice_RoleMechanic").Translate().Resolve();
         Label = "PhobosRadioNeighbour_Label".Translate(asking.Name.Named("FACTION"));
         Text = "PhobosRadioNeighbour_Text".Translate(asking.Name.Named("FACTION"), from.LabelCap.Named("SETTLEMENT"), asked.LabelShort.Named("COLONIST"),
-            role.Named("ROLE"), forSkill.label.Named("SKILL"), RadioRulesDef.Current.neighbourGoodwill.Named("GOODWILL")).Resolve();
+            role.Named("ROLE"), forSkill.label.Named("SKILL"), RadioRulesDef.Current.neighbourGoodwill.Named("GOODWILL")).Resolve()
+            + RadioFavours.LetterNote(asking, RadioRulesDef.Current.neighbourGoodwill);
     }
 
     /// <summary>

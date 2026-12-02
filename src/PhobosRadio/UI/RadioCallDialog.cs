@@ -52,7 +52,11 @@ public static class RadioCallDialog
         // Radio 0.137.0: by Morse the whole call goes through, a letter at a time.
         if (RadioMorse.IsMorse(link.Mode)) greeting += "\n\n" + "PhobosRadioCall_ByMorse".Translate().Resolve();
         if (map != null && map != negotiator.MapHeld) greeting += "\n\n" + "PhobosRadioCall_FromTheRoad".Translate(map.Parent.LabelCap.Named("HOME")).Resolve();
+        // Radio 0.159.0: what they remember of our help, short of a favour; a favour owed is said where it is asked for.
+        if (RadioFavours.Owed(faction) == 0 && RadioFavours.Remembered(faction) is > 0 and var held)
+            greeting += "\n\n" + "PhobosRadioFavour_Greeting".Translate(faction.Name.Named("FACTION"), held.Named("HELD"), FavourRule.Worth.Named("WORTH")).Resolve();
         var root = new DiaNode(greeting);
+        if (!digital && TalkThroughOption(negotiator, faction) is { } through) root.options.Add(through);
         if (map != null)
         {
             root.options.Add(TraderOption(negotiator, map, faction, link, line));
@@ -69,11 +73,39 @@ public static class RadioCallDialog
         return root;
     }
 
+    /// <summary>The choice to talk a town through it by radio (Radio 0.159.0), naming who would, or no one when nobody can: the request's letter shows
+    /// it too.</summary>
+    public static string TalkThroughLabel(Pawn? helper) => (helper == null
+        ? "PhobosRadioWoM_ByRadio".Translate(RadioRulesDef.Current.neighbourGoodwill.Named("GOODWILL"))
+        : "PhobosRadioWoM_ByRadioWho".Translate(helper.LabelShort.Named("COLONIST"), RadioRulesDef.Current.neighbourGoodwill.Named("GOODWILL"))).Resolve();
+
+    /// <summary>A town of theirs waits for our help (Radio 0.159.0): someone could talk them through it on the radio. Null with no such request.</summary>
+    static DiaOption? TalkThroughOption(Pawn negotiator, Faction faction)
+    {
+        if (RadioRunners.OpenToRadio(faction) is not { skill: { } skill } request) return null;
+        (Pawn? helper, string? refused) = RadioRunners.ByRadio(faction, skill, request.minLevel, negotiator);
+        if (request.Talking) refused = "PhobosRadioWoM_ByRadioAlready".Translate(request.talker!.LabelShort.Named("COLONIST")).Resolve();
+        var option = new DiaOption(TalkThroughLabel(helper));
+        if (refused != null)
+        {
+            option.Disable(refused);
+            return option;
+        }
+        option.action = () =>
+        {
+            if (RadioRunners.Talk(request, negotiator) is { } why) Messages.Message(why, MessageTypeDefOf.RejectInput, historical: false);
+        };
+        option.resolveTree = true;
+        return option;
+    }
+
     static DiaOption TraderOption(Pawn negotiator, Map map, Faction faction, FactionDoctorLink link, LinkOutcome line)
     {
         int cost = -Faction.OfPlayer.CalculateAdjustedGoodwillChange(faction, -RadioDiplomacy.TraderGoodwill(line));
-        var option = new DiaOption("PhobosRadioCall_Trader".Translate(cost.Named("GOODWILL"),
-            RadioDiplomacy.TravelTicks(link.Settlement.Tile, map.Tile).ToStringTicksToPeriod().Named("TIME")).Resolve());
+        string time = RadioDiplomacy.TravelTicks(link.Settlement.Tile, map.Tile).ToStringTicksToPeriod();
+        int owed = RadioFavours.Owed(faction);
+        var option = new DiaOption((owed > 0 ? "PhobosRadioFavour_Trader".Translate(owed.Named("OWED"), time.Named("TIME"))
+            : "PhobosRadioCall_Trader".Translate(cost.Named("GOODWILL"), time.Named("TIME"))).Resolve());
         if (RadioDiplomacy.TraderRefusal(map, faction) is { } refused)
         {
             option.Disable(refused);
@@ -86,7 +118,7 @@ public static class RadioCallDialog
             var pick = new DiaOption(kind.LabelCap);
             if (kind.TitleRequiredToTrade != null && (negotiator.royalty == null || kind.TitleRequiredToTrade.seniority > negotiator.GetCurrentTitleSeniorityIn(faction)))
                 pick.Disable("PhobosRadioCall_TitleNeeded".Translate(kind.TitleRequiredToTrade.GetLabelCapFor(negotiator).Named("TITLE")).Resolve());
-            else pick.linkLateBind = () => Reply(RadioDiplomacy.RequestTrader(negotiator, map, faction, chosen, link));
+            else pick.linkLateBind = () => Reply(RadioDiplomacy.RequestTrader(negotiator, map, faction, chosen, link, asFavour: true));
             kinds.options.Add(pick);
         }
         kinds.options.Add(new DiaOption("GoBack".Translate()) { linkLateBind = () => Root(negotiator, faction, link) });

@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.158.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.159.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -109,7 +109,9 @@ figures are here.
 - **School of the Air (0.35.0, needs Biotech)**: children learn at radio school, at a station's desk or on a hand-held, and take
   lessons from a teacher in radio touch, even one away with a convoy ([the guide](../../docs/player-guide/radio.md#school-of-the-air)).
 - **Neighbours ask for yours (0.36.0)**: now and then a friendly neighbour in radio reach asks for your best doctor or mechanic on the
-  radio for an hour, for 5 goodwill ([the guide](../../docs/player-guide/radio.md#neighbours-ask-for-yours)).
+  radio for an hour, for 5 goodwill ([the guide](../../docs/player-guide/radio.md#neighbours-ask-for-yours)). From 0.159.0 a town that
+  asks for someone to come can be **talked through it by radio** instead, and a faction at 100 goodwill **owes you a free trader caravan**
+  for your help ([favours](../../docs/player-guide/radio.md#favours-owed-to-you)).
 - **The station logbook (0.38.0)**: a Log tab on the station with radio friends, settlements in reach, every call, and QSL cards
   drawn in each faction's colours; awards for sets of cards lift the mood of those who work the radio
   ([the guide](../../docs/player-guide/radio.md#the-logbook-and-qsl-cards)).
@@ -277,7 +279,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Colonists call a loop vehicle for a load | A colonist with a hand-held, working far from a loop vehicle's drop-off with several loose stacks around them, calls the vehicle on the radio: it drives over once done at its stop, lifts what it gathers there and goes back to its loop. Needs Vehicle Framework and a loop vehicle with a loading grab | On |
 | Display mode | How much of the working to show: **Plain** (bars and a reason), **Operator** (adds the band and the margin) or **Engineer** (every term). The outcome is the same in each | Plain |
 | Other factions' doctors and mechanics give advice by radio | When none of your colonists can help, a doctor or mechanic at another faction's settlement in radio reach talks your colonist through tending, an operation or a vehicle repair: allies free once a day, a neutral faction for 3 goodwill a call, never below 0 | On |
-| Neighbours ask for help (by radio, or by runner) | About once a fortnight, a friendly neighbour in radio reach asks by letter for your best doctor or mechanic on the radio for an hour. Yes earns 5 goodwill once the hour is done; no costs nothing. A town your radio cannot reach, within 12 tiles, may send a runner instead: say yes and send someone good enough to that town as a caravan within ten days, for 12 goodwill | On |
+| Neighbours ask for help (by radio, or by runner) | About once a fortnight, a friendly neighbour in radio reach asks by letter for your best doctor or mechanic on the radio for an hour. Yes earns 5 goodwill once the hour is done; no costs nothing. A town your radio cannot reach, within 12 tiles, may send a runner instead: say yes and send someone good enough to that town as a caravan within ten days, for 12 goodwill, or talk them through it by radio once you can reach them | On |
 | Travellers and neighbours warn of raids in person | When no radar or radio warned of a raid, visitors on your map, or a nearby town your radio cannot reach, may have seen the raiders: about one time in three they warn you, and the raid comes half as much later as a radio warning gives | On |
 | Raiders' radios can be overheard | Raiders from a faction that keeps radios talk as they come: with someone on watch and a station that hears them, the raid is held back about two hours with a warning (how many and which side on a good line, only that something comes on a poor one). Raiders dropping from orbit are left to radar | On |
 | Far factions call you | How often a faction far across the planet calls your HF station with news, a trader for nothing or a request for help: never, or about every 5, 10 or 20 days | 10 days |

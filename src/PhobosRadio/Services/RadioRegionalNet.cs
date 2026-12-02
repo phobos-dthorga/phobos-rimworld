@@ -121,8 +121,7 @@ public static class RadioRegionalNet
         foreach (Faction faction in new[] { from, to })
         {
             if (!FactionDoctors.Talks(faction)) continue;
-            faction.TryAffectGoodwillWith(Faction.OfPlayer, goodwill, canSendMessage: true, canSendHostilityLetter: false,
-                reason: RadioNeighbourDefOf.PhobosRadio_HelpedByRadio);
+            RadioFavours.Thank(faction, goodwill, RadioNeighbourDefOf.PhobosRadio_HelpedByRadio);
         }
         bool closer = rules.regionalBetweenGoodwill > 0 && from.CanChangeGoodwillFor(to, rules.regionalBetweenGoodwill)
             && from.TryAffectGoodwillWith(to, rules.regionalBetweenGoodwill, canSendMessage: false, canSendHostilityLetter: false);

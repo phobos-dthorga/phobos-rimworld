@@ -465,10 +465,12 @@ or repeater that brings a radio town into reach hands it back to the radio, whic
 - **A runner with a request**: about once a fortnight, a friendly town your radio cannot reach, within **12 tiles**, may send a runner
   asking for your healer or builder. Say yes, then **form a caravan** with a colonist good enough at that skill and send them to the
   town within **ten days**: **12 goodwill** when they arrive. It follows **Neighbours ask for help (by radio, or by runner)** (on).
+  If a relay or a better antenna brings the town into reach in that time, you can
+  [help them by radio](#help-a-town-by-radio-instead-of-going) instead.
 - **Pen friends**: a colonist who gets on well with a visitor from such a faction keeps in touch. Each later caravan or visit of that
   faction brings a **letter** (**+3**) or the **friend in person** (**+5**), with news; and word of their death when it comes.
 - **Ask a caravan to send another**: select a colonist, **right-click the trader**, and pick the kind of caravan. The game's own
-  terms: an **ally**, a good season, **15 goodwill**; it comes in about **two days**. Most useful with the comms console set to need
+  terms: an **ally**, a good season, **15 goodwill** (nothing if they [owe you a favour](#favours-owed-to-you)); it comes in about **two days**. Most useful with the comms console set to need
   radio reach.
 - **A visiting healer**: select a colonist, **right-click a visitor with Medicine 6 or more**, and ask them to **stay by your doctors**.
   While they stay, they talk a weaker doctor through tending and operations, on another faction's doctor's terms (free for an ally once
@@ -581,7 +583,7 @@ station's Log says so, and a neighbour tries once more about three hours later. 
   work takes the watch over others.
 - **Listening to the region** (from 0.131.0; rides on **Neighbours ask for help**): about every 6 days, whoever is listening overhears
   other people's business. A friendly settlement in reach calling its friends for help becomes a request like a runner's (bring someone
-  good enough as a caravan within 10 days, for goodwill); a trader caravan setting out from a settlement in reach can be asked to **come
+  good enough as a caravan within 10 days, or [talk them through it by radio](#help-a-town-by-radio-instead-of-going), for goodwill); a trader caravan setting out from a settlement in reach can be asked to **come
   here instead, for nothing**.
 - **Found radios** (from 0.131.0): about one map in four with ruins on it holds an old, battered hand-held by a wall (forbidden at first).
   Whoever of yours first takes it up reads its last log: a quest to an item stash, as the game's own.
@@ -599,7 +601,7 @@ station's Log says so, and a neighbour tries once more about three hours later. 
     a message in place of the letter.
   - **Ask an allied trader in when there is silver to spend** (off): once a day in the morning, if the colony has at least the silver
     you set (2,000 to start), the one listening asks an ally in reach to send a trader. Each request costs goodwill, as asking by radio
-    does, and a hostile settlement listening may ambush the caravan. From 0.122.0 it asks a faction heard on that day's trade net first.
+    does (it never spends a favour owed to you), and a hostile settlement listening may ambush the caravan. From 0.122.0 it asks a faction heard on that day's trade net first.
   - **Send help to a call for help** and **Pass sightings to everyone** (both on, from 0.76.0): see below.
 
 ## Calls for help and sightings (from 0.76.0)
@@ -702,6 +704,33 @@ Construction **6 or more**, free and in radio touch.
   days) one asks you to **pass a message on** to the other: a call for help, a trade request, news. Yes sends your colonist best with
   people to the radio for half an hour; both factions give **2** goodwill when it is done, and think a little better of each other. The
   standing order **Answer neighbours** says yes by itself. A station between two neighbours makes a good hub.
+
+### Help a town by radio instead of going
+
+When a town's healer or builder is gone and they ask for someone to come, the letter has **three answers** (from 0.159.0):
+
+| Answer | What it costs | What it earns |
+| --- | --- | --- |
+| **Tell them we will come** | A colonist away for days, as a caravan or by vehicle, within **10 days** | **12 goodwill** when they arrive |
+| **Have ... talk them through it by radio** | About an hour of your best free colonist at that skill, on a hand-held or at a desk | **5 goodwill**, and a little of the skill |
+| **We cannot spare anyone** | Nothing | Nothing |
+
+- **After the radio you can still go**, for the other **7 goodwill**. The two together never earn more than going.
+- **Said you would come, and cannot?** Call that faction by radio: the call offers to talk them through it, until the ten days are up.
+- **The radio answer is greyed out** when none of your stations can talk with them, or nobody good enough is free. It says which.
+- **A call cut short earns nothing**, but costs nothing either: call them again.
+
+### Favours owed to you
+
+**A faction at 100 goodwill cannot think better of you, so it owes you instead** (from 0.159.0). Goodwill you earn by helping them that has
+no room is remembered, and **every 12 is one favour: a trader caravan for nothing**.
+
+- **What counts**: going to a town that asked, an hour on the radio for a neighbour, and messages passed on. One journey at 100 goodwill earns
+  a whole favour; hours on the radio add up to one. Chats and check-ins do not count.
+- **To use it**: call them by radio and ask for a trader caravan, which says **free, as a favour**; or ask a visiting trader, where your
+  radio cannot reach the faction. They must still be an ally, and the usual wait between caravans stands.
+- **At most 3** are owed at once. The **comms console** does not know of favours and still charges goodwill.
+- **A poor line that garbles the request** leaves the favour owed. A caravan ambushed on its way is gone, and the favour with it.
 
 ## Station batteries and solar
 

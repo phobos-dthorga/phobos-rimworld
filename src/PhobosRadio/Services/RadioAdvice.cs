@@ -798,6 +798,8 @@ public class GameComponent_RadioAdvice : GameComponent
         RadioWordOfMouth.Clear();
         // Radio 0.81.0: word of mouth, the rest of group G.
         RadioRunners.Clear();
+        // Radio 0.159.0: what other factions remember of our help.
+        RadioFavours.Clear();
         RadioPenFriends.Clear();
         RadioHealers.Clear();
         InPersonTalks.Clear();
@@ -829,6 +831,8 @@ public class GameComponent_RadioAdvice : GameComponent
         RadioGossipHour.ExposeData();
         RadioSilentKey.ExposeData();
         RadioRunners.ExposeData();
+        // Radio 0.159.0: what other factions remember of our help.
+        RadioFavours.ExposeData();
         RadioPenFriends.ExposeData();
         RadioRollCall.ExposeData();
         // Radio 0.123.0 (RN31): the prisoners who have called their people, never twice.

@@ -115,6 +115,13 @@ public sealed class RunnerRequest : IExposable
     public SkillDef? skill;
     public int minLevel;
     public int accepted;
+    /// <summary>The goodwill an hour on the radio has earned already (Radio 0.159.0), taken off what going in person earns; 0 before.</summary>
+    public int paidByRadio;
+    /// <summary>The colonist sent to the radio for this request (Radio 0.159.0), until their hour ends.</summary>
+    public Pawn? talker;
+
+    /// <summary>Whether someone is on the radio with them now.</summary>
+    public bool Talking => talker != null && RadioNeighbours.OnCall(talker);
 
     public void ExposeData()
     {
@@ -123,6 +130,8 @@ public sealed class RunnerRequest : IExposable
         Scribe_Defs.Look(ref skill, "skill");
         Scribe_Values.Look(ref minLevel, "minLevel");
         Scribe_Values.Look(ref accepted, "accepted");
+        Scribe_Values.Look(ref paidByRadio, "paidByRadio");
+        Scribe_References.Look(ref talker, "talker");
     }
 }
 
@@ -224,6 +233,83 @@ public static class RadioRunners
         if (Seen.Wants("radio.runner", null, "asked")) Seen.Note("radio.runner", null, faction.Name + ", " + skill.label, "asked");
     }
 
+    // ---- By radio (Radio 0.159.0; docs/development/radio-help-and-favours.md, the owner's idea of 3 Dec 2026: a middle way) ----
+
+    /// <summary>
+    /// Who could talk this faction's people through it by radio now, or why nobody can, in the player's words: a home whose stations reach the
+    /// faction by voice, and its best colonist at the skill who is free to take a call. <paramref name="calling"/> is already on the radio with
+    /// them, and may stay on.
+    /// </summary>
+    public static (Pawn? helper, string? refused) ByRadio(Faction faction, SkillDef skill, int minLevel, Pawn? calling = null)
+    {
+        bool reached = false;
+        foreach (Map map in Find.Maps)
+        {
+            if (!map.IsPlayerHome || RadioNet.For(map).Stations.Count == 0 || RadioDiplomacy.Reach(map, faction) == null) continue;
+            reached = true;
+            Pawn? helper = map.mapPawns.FreeColonistsSpawned
+                .Where(p => SkillLifts.OwnLevel(p, skill) >= minLevel && (p == calling || RadioNeighbours.Free(p)))
+                .OrderByDescending(p => SkillLifts.OwnLevel(p, skill)).FirstOrDefault();
+            if (helper != null) return (helper, null);
+        }
+        return (null, reached
+            ? "PhobosRadioWoM_ByRadioNobody".Translate(skill.label.Named("SKILL"), minLevel.Named("LEVEL")).Resolve()
+            : "PhobosRadioWoM_ByRadioNoReach".Translate(faction.Name.Named("FACTION")).Resolve());
+    }
+
+    /// <summary>The player chose the radio, from the letter: the request waits as after a yes, and someone goes to the radio now.</summary>
+    public static void AcceptByRadio(Faction faction, Settlement settlement, SkillDef skill, int minLevel)
+    {
+        var request = new RunnerRequest { faction = faction, settlement = settlement, skill = skill, minLevel = minLevel, accepted = Find.TickManager.TicksGame };
+        requests.Add(request);
+        if (Talk(request, null) is { } refused) Messages.Message(refused, MessageTypeDefOf.RejectInput, historical: false);
+    }
+
+    /// <summary>This faction's request that an hour on the radio could still answer, or null.</summary>
+    public static RunnerRequest? OpenToRadio(Faction faction) => requests.FirstOrDefault(r => r.faction == faction && r.paidByRadio == 0);
+
+    /// <summary>
+    /// Sends the best colonist to the radio for a waiting request: why not, in the player's words, or null when the hour has begun. One already
+    /// <paramref name="calling"/> them ends that call first, and stays on for the hour.
+    /// </summary>
+    public static string? Talk(RunnerRequest request, Pawn? calling)
+    {
+        if (request.faction is not { } faction || request.skill is not { } skill) return null;
+        if (request.Talking) return "PhobosRadioWoM_ByRadioAlready".Translate(request.talker!.LabelShort.Named("COLONIST")).Resolve();
+        (Pawn? helper, string? refused) = ByRadio(faction, skill, request.minLevel, calling);
+        if (helper == null) return refused;
+        if (helper == calling)
+        {
+            RadioCallsOnTheGo.Release(helper);
+            if (helper.jobs?.curDriver is IRadioDeskCall) helper.jobs.EndCurrentJob(JobCondition.Succeeded);
+        }
+        // Accept says why itself, if the colonist cannot take it after all.
+        RadioNeighbours.Accept(faction, request.settlement, helper, skill);
+        if (RadioNeighbours.OnCall(helper)) request.talker = helper;
+        return null;
+    }
+
+    /// <summary>
+    /// A colonist's hour on the radio has ended, earning <paramref name="goodwill"/> (0 cut short): if it was for a request, what is left to earn is
+    /// said, and the request waits on for someone to come. From <see cref="RadioNeighbours.Ended"/>.
+    /// </summary>
+    public static void TalkEnded(Pawn colonist, int goodwill)
+    {
+        if (requests.FirstOrDefault(r => r.talker == colonist) is not { } request) return;
+        request.talker = null;
+        if (request.settlement is not { } town || request.skill is not { } skill) return;
+        if (goodwill > 0) request.paidByRadio = goodwill;
+        string left = Math.Max(0, request.accepted + WorldRule.RunnerTicks - Find.TickManager.TicksGame).ToStringTicksToPeriod();
+        string text = (goodwill > 0
+            ? "PhobosRadioWoM_ByRadioDone".Translate(colonist.LabelShort.Named("COLONIST"), town.LabelCap.Named("SETTLEMENT"), skill.label.Named("SKILL"),
+                request.minLevel.Named("LEVEL"), left.Named("TIME"), FavourRule.StillEarned(goodwill).Named("GOODWILL"))
+            : "PhobosRadioWoM_ByRadioCut".Translate(colonist.LabelShort.Named("COLONIST"), town.LabelCap.Named("SETTLEMENT"), left.Named("TIME"))).Resolve();
+        Messages.Message(text, new LookTargets(colonist), goodwill > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, historical: false);
+        RadioLog.Add(RadioLogKind.Neighbour, text);
+        string variant = goodwill > 0 ? "by radio" : "cut short";
+        if (Seen.Wants("radio.runner", colonist, variant)) Seen.Note("radio.runner", colonist, request.faction?.Name + ", " + skill.label, variant);
+    }
+
     private static void LookAtCaravans()
     {
         int now = Find.TickManager.TicksGame;
@@ -235,9 +321,13 @@ public static class RadioRunners
                 requests.RemoveAt(i);
                 continue;
             }
+            // Radio 0.159.0: an hour on the radio is finished first, so the two together never earn more than going.
+            if (request.Talking) continue;
             if (!WorldRule.RunnerStands(request.accepted, now))
             {
                 requests.RemoveAt(i);
+                // Helped by radio, they were not left waiting.
+                if (request.paidByRadio > 0) continue;
                 RadioLog.Add(RadioLogKind.Neighbour, "PhobosRadioWoM_RunnerLapsed".Translate(faction.Name.Named("FACTION"), town.LabelCap.Named("SETTLEMENT")).Resolve());
                 if (Seen.Wants("radio.runner", null, "lapsed")) Seen.Note("radio.runner", null, faction.Name, "lapsed");
                 continue;
@@ -249,19 +339,19 @@ public static class RadioRunners
                     .OrderByDescending(p => SkillLifts.OwnLevel(p, skill)).FirstOrDefault();
                 if (helper == null) continue;
                 requests.RemoveAt(i);
-                Arrived(faction, town, skill, helper);
+                Arrived(faction, town, skill, helper, request.paidByRadio);
                 break;
             }
         }
     }
 
-    private static void Arrived(Faction faction, Settlement town, SkillDef skill, Pawn helper)
+    private static void Arrived(Faction faction, Settlement town, SkillDef skill, Pawn helper, int paidByRadio)
     {
-        faction.TryAffectGoodwillWith(Faction.OfPlayer, WorldRule.RunnerGoodwill, canSendMessage: true, canSendHostilityLetter: false,
-            reason: WordOfMouthDefOf.PhobosRadio_HelpedInPerson);
+        int goodwill = FavourRule.StillEarned(paidByRadio);
+        RadioFavours.Thank(faction, goodwill, WordOfMouthDefOf.PhobosRadio_HelpedInPerson);
         helper.skills?.Learn(skill, WorldRule.RunnerSkillXp, direct: true);
         string text = "PhobosRadioWoM_RunnerArrived".Translate(helper.LabelShort.Named("COLONIST"), town.LabelCap.Named("SETTLEMENT"),
-            faction.Name.Named("FACTION"), WorldRule.RunnerGoodwill.Named("GOODWILL")).Resolve();
+            faction.Name.Named("FACTION"), goodwill.Named("GOODWILL")).Resolve();
         Find.LetterStack.ReceiveLetter("PhobosRadioWoM_RunnerArrivedLabel".Translate(faction.Name.Named("FACTION")), text, LetterDefOf.PositiveEvent,
             new LookTargets(town));
         RadioLog.Add(RadioLogKind.Neighbour, text);
@@ -293,7 +383,8 @@ public class ChoiceLetter_PhobosRunner : ChoiceLetter
         Label = "PhobosRadioRegion_HelpLabel".Translate(asking.Name.Named("FACTION"));
         Text = "PhobosRadioRegion_HelpText".Translate(listener.LabelShort.Named("LISTENER"), asking.Name.Named("FACTION"), from.LabelCap.Named("SETTLEMENT"),
             role.Named("ROLE"), forSkill.label.Named("SKILL"), level.Named("LEVEL"), (WorldRule.RunnerTicks / GenDate.TicksPerDay).Named("DAYS"),
-            WorldRule.RunnerGoodwill.Named("GOODWILL")).Resolve();
+            WorldRule.RunnerGoodwill.Named("GOODWILL"), RadioRulesDef.Current.neighbourGoodwill.Named("RADIOGOODWILL")).Resolve()
+            + RadioFavours.LetterNote(asking, WorldRule.RunnerGoodwill);
     }
 
     public void Set(Faction asking, Settlement from, SkillDef forSkill, int level, int expires)
@@ -309,7 +400,7 @@ public class ChoiceLetter_PhobosRunner : ChoiceLetter
         Label = "PhobosRadioWoM_RunnerLabel".Translate(asking.Name.Named("FACTION"));
         Text = "PhobosRadioWoM_RunnerText".Translate(asking.Name.Named("FACTION"), from.LabelCap.Named("SETTLEMENT"), role.Named("ROLE"),
             forSkill.label.Named("SKILL"), level.Named("LEVEL"), (WorldRule.RunnerTicks / GenDate.TicksPerDay).Named("DAYS"),
-            WorldRule.RunnerGoodwill.Named("GOODWILL")).Resolve();
+            WorldRule.RunnerGoodwill.Named("GOODWILL")).Resolve() + RadioFavours.LetterNote(asking, WorldRule.RunnerGoodwill);
     }
 
     private bool Expired => Find.TickManager.TicksGame >= expiresAt;
@@ -334,6 +425,22 @@ public class ChoiceLetter_PhobosRunner : ChoiceLetter
                 },
                 resolveTree = true,
             };
+            // Radio 0.159.0: the middle way, for a faction that keeps a radio; a tribe's runner offers only the journey.
+            if (SettlementRadios.HasRadio(faction))
+            {
+                (Pawn? helper, string? refused) = RadioRunners.ByRadio(faction, skill, minLevel);
+                var radio = new DiaOption(UI.RadioCallDialog.TalkThroughLabel(helper))
+                {
+                    action = () =>
+                    {
+                        RadioRunners.AcceptByRadio(faction, settlement, skill, minLevel);
+                        Find.LetterStack.RemoveLetter(this);
+                    },
+                    resolveTree = true,
+                };
+                if (refused != null) radio.Disable(refused);
+                yield return radio;
+            }
             yield return new DiaOption("PhobosRadioWoM_RunnerNo".Translate())
             {
                 action = () => Find.LetterStack.RemoveLetter(this),
@@ -542,14 +649,20 @@ public static class RadioAskCaravan
             Messages.Message(why, trader, MessageTypeDefOf.RejectInput, historical: false);
             return;
         }
-        Faction.OfPlayer.TryAffectGoodwillWith(faction, -RadioDiplomacy.ConsoleTraderGoodwill, canSendMessage: false, canSendHostilityLetter: true,
+        // Radio 0.159.0: a caravan they owe us costs nothing.
+        bool favour = RadioFavours.Owed(faction) > 0;
+        if (favour) RadioFavours.Spend(faction);
+        else Faction.OfPlayer.TryAffectGoodwillWith(faction, -RadioDiplomacy.ConsoleTraderGoodwill, canSendMessage: false, canSendHostilityLetter: true,
             HistoryEventDefOf.RequestedTrader);
         faction.lastTraderRequestTick = Find.TickManager.TicksGame;
         int arrive = Find.TickManager.TicksGame + RadioDiplomacy.ConsoleTraderArrivalTicks;
-        GameComponent_PhobosRadioDiplomacy.Current?.Order(new RadioTraderOrder(faction, map, kind, arrive, 0, null, trader.LabelShort) { byWord = true });
-        string text = "PhobosRadioWoM_CaravanAsked".Translate(colonist.LabelShort.Named("COLONIST"), trader.LabelShort.Named("TRADER"),
-            faction.Name.Named("FACTION"), kind.label.Named("KIND"), RadioDiplomacy.ConsoleTraderArrivalTicks.ToStringTicksToPeriod().Named("TIME"),
-            RadioDiplomacy.ConsoleTraderGoodwill.Named("GOODWILL")).Resolve();
+        GameComponent_PhobosRadioDiplomacy.Current?.Order(new RadioTraderOrder(faction, map, kind, arrive, 0, null, trader.LabelShort) { byWord = true, free = favour });
+        string time = RadioDiplomacy.ConsoleTraderArrivalTicks.ToStringTicksToPeriod();
+        string text = (favour
+            ? "PhobosRadioFavour_CaravanAsked".Translate(colonist.LabelShort.Named("COLONIST"), trader.LabelShort.Named("TRADER"),
+                faction.Name.Named("FACTION"), kind.label.Named("KIND"), time.Named("TIME"))
+            : "PhobosRadioWoM_CaravanAsked".Translate(colonist.LabelShort.Named("COLONIST"), trader.LabelShort.Named("TRADER"),
+                faction.Name.Named("FACTION"), kind.label.Named("KIND"), time.Named("TIME"), RadioDiplomacy.ConsoleTraderGoodwill.Named("GOODWILL"))).Resolve();
         Messages.Message(text, trader, MessageTypeDefOf.NeutralEvent, historical: false);
         RadioLog.Add(RadioLogKind.Diplomacy, text);
         if (Seen.Wants("radio.ask-caravan", colonist, "asked")) Seen.Note("radio.ask-caravan", colonist, faction.Name + ", " + kind.label, "asked");
@@ -690,7 +803,8 @@ public class FloatMenuOptionProvider_PhobosAskCaravan : FloatMenuOptionProvider
         if (RadioAskCaravan.Refusal(map, faction) is { } why) return new FloatMenuOption("PhobosRadioWoM_CaravanRefused".Translate(name, why.Named("WHY")), null);
         Pawn colonist = context.FirstSelectedPawn;
         if (!colonist.CanReach(clickedPawn, PathEndMode.Touch, Danger.Deadly)) return new FloatMenuOption("PhobosRadioWoM_NoPath".Translate(clickedPawn.LabelShort.Named("NAME")), null);
-        string label = "PhobosRadioWoM_CaravanOption".Translate(name, RadioDiplomacy.ConsoleTraderGoodwill.Named("GOODWILL"));
+        string label = RadioFavours.Owed(faction) > 0 ? "PhobosRadioFavour_CaravanOption".Translate(name)
+            : "PhobosRadioWoM_CaravanOption".Translate(name, RadioDiplomacy.ConsoleTraderGoodwill.Named("GOODWILL"));
         return new FloatMenuOption(label, () =>
         {
             var menu = kinds.Select(kind => new FloatMenuOption(kind.LabelCap,

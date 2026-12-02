@@ -154,18 +154,22 @@ public static class RadioDiplomacy
     /// <summary>
     /// A trader caravan asked for by radio: the goodwill paid at once; misheard on a marginal line now and then; otherwise sent from the
     /// settlement in reach, arriving after the travel from there (never later than the console's) unless a hostile listener waylays it.
-    /// Returns what the faction says back.
+    /// Returns what the faction says back. Radio 0.159.0: <paramref name="asFavour"/> asks for the caravan for nothing, of a faction that owes one
+    /// (<see cref="RadioFavours"/>); a favour misheard is still owed, as they never knew it was asked for.
     /// </summary>
-    public static string RequestTrader(Pawn negotiator, Map map, Faction faction, TraderKindDef kind, FactionDoctorLink link)
+    public static string RequestTrader(Pawn negotiator, Map map, Faction faction, TraderKindDef kind, FactionDoctorLink link, bool asFavour)
     {
         LinkOutcome line = Line(link);
-        Faction.OfPlayer.TryAffectGoodwillWith(faction, -TraderGoodwill(line), canSendMessage: false, canSendHostilityLetter: true, HistoryEventDefOf.RequestedTrader);
+        bool favour = asFavour && RadioFavours.Owed(faction) > 0;
+        if (!favour)
+            Faction.OfPlayer.TryAffectGoodwillWith(faction, -TraderGoodwill(line), canSendMessage: false, canSendHostilityLetter: true, HistoryEventDefOf.RequestedTrader);
         Called(negotiator, faction, link, "trader");
-        if (Misheard(line)) return MisheardReply(faction);
+        if (Misheard(line)) return favour ? "PhobosRadioFavour_Misheard".Translate(faction.Name.Named("FACTION")).Resolve() : MisheardReply(faction);
+        if (favour) RadioFavours.Spend(faction);
         faction.lastTraderRequestTick = Find.TickManager.TicksGame;
         int arrive = Find.TickManager.TicksGame + TravelTicks(link.Settlement.Tile, map.Tile);
         (int ambush, Faction? by) = Ambush(map);
-        GameComponent_PhobosRadioDiplomacy.Current?.Order(new RadioTraderOrder(faction, map, kind, arrive, ambush, by, link.Settlement.LabelCap));
+        GameComponent_PhobosRadioDiplomacy.Current?.Order(new RadioTraderOrder(faction, map, kind, arrive, ambush, by, link.Settlement.LabelCap) { free = favour });
         return "PhobosRadioCall_TraderSent".Translate(faction.Name.Named("FACTION"), link.Settlement.LabelCap.Named("SETTLEMENT"),
             (arrive - Find.TickManager.TicksGame).ToStringTicksToPeriod().Named("TIME")).Resolve();
     }
@@ -293,6 +297,8 @@ public sealed class RadioTraderOrder : IExposable
     public string from = "";
     /// <summary>Asked for in person, of a departing caravan, not by radio (Radio 0.81.0, RN48): its arrival notes its own sighting.</summary>
     public bool byWord;
+    /// <summary>No goodwill was paid for it (Radio 0.159.0): a favour, or a caravan turned our way. Only the words of an ambush differ.</summary>
+    public bool free;
 
     public RadioTraderOrder() { }
 
@@ -317,6 +323,7 @@ public sealed class RadioTraderOrder : IExposable
         Scribe_References.Look(ref ambusher, "ambusher");
         Scribe_Values.Look(ref from, "from", "");
         Scribe_Values.Look(ref byWord, "byWord");
+        Scribe_Values.Look(ref free, "free");
     }
 }
 
@@ -372,8 +379,9 @@ public class GameComponent_PhobosRadioDiplomacy : GameComponent
             if (order.ambush == 2)
             {
                 orders.RemoveAt(i);
-                Find.LetterStack.ReceiveLetter("PhobosRadioCall_AmbushLostLabel".Translate(), "PhobosRadioCall_AmbushLost".Translate(order.faction.Name.Named("FACTION"),
-                    (order.ambusher?.Name ?? "?").Named("AMBUSHERS")).Resolve(), LetterDefOf.NegativeEvent, new LookTargets(order.map.Parent));
+                Find.LetterStack.ReceiveLetter("PhobosRadioCall_AmbushLostLabel".Translate(), (order.free
+                    ? "PhobosRadioCall_AmbushLostFree".Translate(order.faction.Name.Named("FACTION"), (order.ambusher?.Name ?? "?").Named("AMBUSHERS"))
+                    : "PhobosRadioCall_AmbushLost".Translate(order.faction.Name.Named("FACTION"), (order.ambusher?.Name ?? "?").Named("AMBUSHERS"))).Resolve(), LetterDefOf.NegativeEvent, new LookTargets(order.map.Parent));
                 if (Seen.Wants("radio.trader-ambushed", null, "lost")) Seen.Note("radio.trader-ambushed", null, order.faction.Name, "lost");
                 continue;
             }
