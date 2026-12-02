@@ -7,7 +7,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.402.1, built 2 December 2026 for House D'thorga. **Partly tested in game:** the owner has seen the gas layer and supplied
+Version 0.403.0, built 2 December 2026 for House D'thorga. **Partly tested in game:** the owner has seen the gas layer and supplied
 oxygen working (5 November 2026) and a handful of vehicle features (listed at the end of each [vehicle chapter](../../docs/player-guide/vehicle-systems.md)).
 **Everything else, the health layer and most of the vehicle systems included, is not yet tested in game.**
 
@@ -111,6 +111,8 @@ offers to restart). RimWorld saves only what you change.
 | Page | Setting | What it does | Default |
 | --- | --- | --- | --- |
 | General | Where gases come from | Automatic: the game's and other mods' gases where they exist, the framework's own where nothing else carries one. Or always the framework's own, or never (mods that need one fall back to a simpler estimate) | Automatic |
+| General | People keep out of smoke and carbon monoxide | Nobody goes by themself where the air would harm them, and anyone caught in it gets out. Firefighting, rescue, care and your orders still go in | On |
+| General | Fires in closed rooms run out of air | A fire in a closed room burns low and can go out; an open door or vent feeds it | On |
 | General | Parts for building | Whose parts a build of ours asks for: **Other mods' parts where installed**, or **Always our own parts**. **Needs a restart.** Repairs accept either | Other mods' parts where installed |
 | General | Keep machines and mechanoids topped up | Colonists doing hauling work refill machines that hold a store of material and only offer a right-click fill order, such as a drone platform's steel, and a mechanitor refills mechanoids that carry one, as they repair them (named by D'thorga Patches). Off: by hand only | On |
 | General | How full to fill them (under the one above) | Its own fill level (as the machine's own fill order), at least half, at least three-quarters, or full. Never less than its own level | Its own fill level |

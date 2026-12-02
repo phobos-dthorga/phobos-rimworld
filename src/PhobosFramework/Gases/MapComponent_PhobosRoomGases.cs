@@ -67,6 +67,18 @@ public sealed class MapComponent_PhobosRoomGases : MapComponent
         return gas.index < state.concentration.Length ? state.concentration[gas.index] : 0f;
     }
 
+    /// <summary>Adds to the list every room holding at least this share of a gas, with its share (Framework 0.403.0). A room rebuilt since the
+    /// last pass is left out until the next one.</summary>
+    public void RoomsHolding(PhobosGasDef gas, float atLeast, List<(Room room, float share)> into)
+    {
+        foreach (RoomGasState state in states.Values)
+        {
+            if (gas.index >= state.concentration.Length || state.concentration[gas.index] < atLeast || state.cells.Count == 0) continue;
+            Room? room = map.cellIndices.IndexToCell(state.cells[0]).GetRoom(map);
+            if (room != null && room.ID == state.roomId) into.Add((room, state.concentration[gas.index]));
+        }
+    }
+
     /// <summary>Adds <paramref name="cells"/> cells of gas to the room at a cell. Outdoors, in a doorway or in vacuum it is lost.</summary>
     public void AddGas(IntVec3 cell, PhobosGasDef gas, float cells)
     {

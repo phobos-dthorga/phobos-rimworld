@@ -30,7 +30,9 @@ built](../architecture.md).
   existing gas, the Framework's own, or nothing (and infers). Set to "Never the framework's own gases", fires add no carbon
   monoxide, and D'thorga Medical infers it from smoke and enclosure instead.
 - **No Combat Extended reference.** Its smoke setting, its `SmokeInhalation` condition and its `SmokeSensitivity` stat are read
-  by name. Nothing here adds Combat Extended's black smoke.
+  by name. Its black smoke is read the same way (0.403.0), and nothing here adds to it.
+- **People keep out of bad air, and fires starve in it** (0.403.0): `BadAir` and `FireAir`, described in
+  [fire, smoke and bad air](../fire-smoke-and-bad-air.md).
 - **The protective-gear line's machinery is the Framework's, its patches are not.** The core holds the zones, control points,
   rules and alert with no Harmony. D'thorga Medical's two patches on the game's step and allowed-area checks switch it on.
 
@@ -42,7 +44,7 @@ A consumer asks `PhobosGases` one of a few questions; each answer is 0 to 1.
 
 | Question | Call | Where the answer comes from |
 | --- | --- | --- |
-| How thick is an existing gas here? | `Density(cell, map, kind)` | The thickest reading among the registered carriers (today only the game's gas grid) |
+| How thick is an existing gas here? | `Density(cell, map, kind)` | The thickest reading among the registered carriers (the game's gas grid, and Combat Extended's black smoke while its smoke effects are on: `CombatExtendedSmokeCarrier`, 0.403.0) |
 | How much of the room is an own gas? | `Concentration(cell, map, gas)` | The room's share in `MapComponent_PhobosRoomGases` |
 | What does this pawn breathe? | `Breathed(pawn, kind)` or `Breathed(pawn, gas)` | Density or concentration at its cell, times its mask factor |
 | How enclosed is this cell? | `Enclosure(cell, map)` | 0 unroofed; 0.25 roofed in a room that counts as outdoors; else 1 less the open-roof share |
@@ -283,6 +285,8 @@ reference](../settings-reference.md#dthorga-framework-and-dthorga-vehicle-system
 | Label | Default | Page, section |
 | --- | --- | --- |
 | Where gases come from (Automatic; Always the framework's own gases; Never the framework's own gases) | Automatic | General, Gases |
+| People keep out of smoke and carbon monoxide | On | General, Gases |
+| Fires in closed rooms run out of air | On | General, Gases |
 | Show gases at the mouse (dev mode) | Off | Log and reports, Developer (dev mode only) |
 | Exhaust in closed rooms | Off | Vehicle systems: Display, sound and stories, Stories |
 
@@ -330,12 +334,11 @@ Every tie-in is in the [tie-in register](../tie-in-register.md).
 
 ## Limits and known gaps
 
-- **No air model.** There is no oxygen to run out of, no pressure and no vacuum: carbon monoxide does not displace anything, and
-  a fire does not use up air.
+- **No air model.** There is no oxygen to run out of, no pressure and no vacuum: carbon monoxide does not displace anything.
+  A fire in a closed room does starve (0.403.0), with the room's carbon monoxide standing for the air it has used.
 - **A room mixes at once.** Gas reaches every cell of a room the pass it is added; only doors, vents and roof gaps move it on.
 - **Gravships leave their gases behind.** The game's smoke, Combat Extended's and our room gas all stay on the old map.
-- **No Combat Extended smoke carrier.** A mod that wanted to add Combat Extended's black smoke has no way through the Framework
-  yet.
+- **Combat Extended's smoke is read only.** A mod that wanted to add its black smoke has no way through the Framework yet.
 - **Only carbon monoxide is an own gas.** Hydrogen from an electrolyser, workstation fumes and vents for them are designed and
   not built ([ventilation and hydrogen](../ventilation-and-hydrogen.md)).
 - **A line checks a crossing, not a stay.** Someone painted in, or undrafted inside, stays as they are; the alert names them.

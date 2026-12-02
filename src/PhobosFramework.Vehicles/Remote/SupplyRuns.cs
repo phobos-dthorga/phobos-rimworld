@@ -434,7 +434,7 @@ public sealed class CompPhobosSupplyRun : VehicleComp
         }
         if (!target.IsValid) return IntVec3.Invalid;
         for (int ring = firstRing; ring <= ParkRings; ring++)
-            if (VehicleAutoDrive.TryFindStandCell(Vehicle, target, ring, out IntVec3 cell)) return cell;
+            if (VehicleAutoDrive.TryFindStandCell(Vehicle, target, ring, farthestFirst: false, c => !Phobos.Framework.Environment.FireGround.Near(c, Vehicle.Map), out IntVec3 cell)) return cell;
         return IntVec3.Invalid;
     }
 

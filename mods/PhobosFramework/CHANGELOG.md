@@ -25,6 +25,29 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.403.0] - 2026-12-02 - Draft
+
+Fire, smoke and bad air
+
+### Added
+
+- **People keep out of smoke and carbon monoxide**: nobody goes by themself to haul, work, eat or sleep where the air would harm them, and
+  anyone caught in it gets out; an alert shows the places. Firefighting, rescue, care and your own orders still go in, and so does anyone
+  whose mask stops it. A setting, on. Not yet tested in game.
+- **Fires in closed rooms run out of air**: they burn low and can go out, and an open door or vent feeds them again. A setting, on. Not yet
+  tested in game.
+
+### Fixed
+
+- **Vehicles at Work no longer parks in a fire**: no stopping place within 10 cells of one will do, and a place that catches fire on the way
+  is changed for another. Our own gathering and supply runs keep clear too. The way there may still cross flames. Not yet tested in game.
+- **The smoke alarm senses Combat Extended's smoke**: it read only the game's own smoke and carbon monoxide. Not yet tested in game.
+
+### Compatibility and limits
+
+- **Nobody keeps out of air that harms no one**: carbon monoxide and the game's own smoke count only with D'thorga Medical and its settings
+  for them, Combat Extended's smoke only while its smoke effects are on.
+
 ## [0.402.1] - 2026-12-02 - Draft
 
 ### Fixed

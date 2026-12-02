@@ -199,6 +199,9 @@ coolant or has no oil pressure, its colonists do not take it out for trips or ha
 line says why. A trip already under way may still finish. **Your own orders still go through**, and so do Deliver and Gather. Once
 a mechanic has refilled it, or it has cooled, they use it again.
 
+**They also park clear of fires**: at least ten cells away, and they walk the rest. If the place catches fire on the way, they drive to
+another. **The way there may still pass through flames**, so keep fire between a vehicle and its work in mind.
+
 ## Batteries and charging
 
 ### Jump-starting

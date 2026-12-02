@@ -30,10 +30,12 @@ public static class PhobosGases
         if (!pawn.Spawned || pawn.Map == null) return 0f;
         if (kind == GasKind.Smoke)
         {
-            bool useCe = UsesCombatExtendedSmoke;
+            // Combat Extended's smoke inhalation leaves insects out, so theirs is always the smoke at their cell (Framework 0.403.0).
+            bool insect = BadAir.IsInsect(pawn);
+            bool useCe = UsesCombatExtendedSmoke && !insect;
             float ceSeverity = useCe ? CombatExtendedSmoke.Severity(pawn) : 0f;
             float vanilla = useCe ? 0f : Density(pawn.Position, pawn.Map, kind);
-            return SignalRule.BreathedSmoke(useCe, ceSeverity, vanilla, useCe ? 1f : MaskFactor.Filtered(pawn));
+            return SignalRule.BreathedSmoke(useCe, ceSeverity, vanilla, useCe || insect ? 1f : MaskFactor.Smoke(pawn));
         }
         return Density(pawn.Position, pawn.Map, kind) * MaskFactor.Filtered(pawn);
     }

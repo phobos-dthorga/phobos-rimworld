@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Getting out of smoke and carbon monoxide: the game's own walking driver, with its own report so a player sees why the work stopped. -->
+  <JobDef>
+    <defName>PhobosFramework_LeaveBadAir</defName>
+    <driverClass>JobDriver_Goto</driverClass>
+    <reportString>getting out of bad air.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+  </JobDef>
+</Defs>

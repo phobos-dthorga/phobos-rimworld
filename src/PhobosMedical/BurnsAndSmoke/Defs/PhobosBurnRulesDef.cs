@@ -72,6 +72,15 @@ public class PhobosBurnRulesDef : PhobosRulesDef
     /// <summary>Combat Extended's own figure per 50-tick check, reused for ours.</summary>
     public float acuteSmokePerCheck = 0.045f;
 
+    // Animals and insects (Medical 0.43.0; CreatureExposureRule): authored around the quarter-power rule and a person's 80 years.
+    public float creatureUptakeLeast = 0.5f;
+    public float creatureUptakeMost = 2f;
+    public float humanLifeExpectancy = 80f;
+    /// <summary>The smoke and the used-up air an insect shrugs off, and how hard the rest hits beside a person.</summary>
+    public float insectSmokeFloor = 0.1f;
+    public float insectSpentAirFloor = 0.3f;
+    public float insectExposureFactor = 0.4f;
+
     // Fire heat in the open: the hot zone around a fire whose heat the game would otherwise throw away outdoors.
     /// <summary>How often the zones are rebuilt from the map's fires; the game's own fire does its heat every 150 ticks.</summary>
     public int fireHeatIntervalTicks = 150;

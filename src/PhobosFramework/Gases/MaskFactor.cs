@@ -10,6 +10,16 @@ public static class MaskFactor
 {
     public const string GasMaskTag = "GasMask";
 
+    /// <summary>
+    /// For smoke: Combat Extended's own sensitivity while its smoke is in use, the filter mask's otherwise. An animal wears no mask, and its
+    /// toxic environment resistance is its body's, not a filter's, so it breathes all of it (Framework 0.403.0).
+    /// </summary>
+    public static float Smoke(Pawn pawn)
+    {
+        if (PhobosGases.UsesCombatExtendedSmoke) return UnityEngine.Mathf.Clamp01(CombatExtendedSmoke.Sensitivity(pawn));
+        return pawn.RaceProps.Humanlike ? Filtered(pawn) : 1f;
+    }
+
     /// <summary>For gases a filter mask stops.</summary>
     public static float Filtered(Pawn pawn) =>
         MaskRule.Filtered(ToxicEnvironmentResistance(pawn), WearsGasMaskTag(pawn));
@@ -17,9 +27,9 @@ public static class MaskFactor
     /// <summary>
     /// For gases only sealed headgear stops. Combat Extended's gas masks carry the same smoke-sensitivity offset as its sealed
     /// helmets, so the sensitivity is rebuilt from the worn items that carry no gas-mask tag (0.2.1 fix: a filter mask stopped
-    /// carbon monoxide).
+    /// carbon monoxide). An animal wears no headgear (Framework 0.403.0).
     /// </summary>
-    public static float Unfiltered(Pawn pawn) =>
+    public static float Unfiltered(Pawn pawn) => !pawn.RaceProps.Humanlike ? 1f :
         MaskRule.Unfiltered(MaskRule.IsSealed(CombatExtendedSmoke.Active, SensitivityFromSealingGear(pawn), ToxicEnvironmentResistance(pawn), PhobosGasRulesDef.Current.sealedToxicResistance));
 
     static readonly List<float> offsets = new();

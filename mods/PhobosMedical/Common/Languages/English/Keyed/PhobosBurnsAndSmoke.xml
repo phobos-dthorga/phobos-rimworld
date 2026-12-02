@@ -12,6 +12,8 @@
   <PhobosBurns_CoughSoundsStoodDown>Coughing is quiet: {MOD} already gives people coughs.</PhobosBurns_CoughSoundsStoodDown>
   <PhobosBurns_SettingSmoke>Smoke inhalation</PhobosBurns_SettingSmoke>
   <PhobosBurns_SettingSmokeDesc>Breathing smoke damages the lungs for days and can lead to pneumonia. The smoke itself comes from Combat Extended when that mod's smoke runs, otherwise from the game's own smoke, which fires now make under a roof.</PhobosBurns_SettingSmokeDesc>
+  <PhobosBurns_SettingCreatures>Animals and insects suffer too</PhobosBurns_SettingCreatures>
+  <PhobosBurns_SettingCreaturesDesc>On, animals breathe in smoke and carbon monoxide and can go into burn shock as people do, the smallest the soonest. Insects choke on thick smoke and on the used-up air of a closed room, so a fire can smoke out a hive. Off, only people suffer these.</PhobosBurns_SettingCreaturesDesc>
   <PhobosBurns_SettingCarbonMonoxide>Carbon monoxide</PhobosBurns_SettingCarbonMonoxide>
   <PhobosBurns_SettingCarbonMonoxideDesc>Fires in closed rooms make carbon monoxide, which a gas mask does not stop. It builds in the blood, confuses, drops and kills, and clears slowly in clean air.</PhobosBurns_SettingCarbonMonoxideDesc>
   <PhobosBurns_SettingFireHeat>Fires heat the air around them in the open</PhobosBurns_SettingFireHeat>

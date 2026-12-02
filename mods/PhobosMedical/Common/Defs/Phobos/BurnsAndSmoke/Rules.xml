@@ -61,6 +61,16 @@
     <!-- Combat Extended's own figure per 50-tick check, reused for our acute condition when CE's is not running. -->
     <acuteSmokePerCheck>0.045</acuteSmokePerCheck>
 
+    <!-- Animals and insects (Medical 0.43.0; docs/development/fire-smoke-and-bad-air.md). Carbon monoxide reaches a small animal's blood
+         faster and a big one's slower, by the quarter-power rule, within these limits. Their age counts for burn shock as the same share of
+         a person's 80 years. Insects only choke: on smoke past the first figure or air used up past the second, at the share given. -->
+    <creatureUptakeLeast>0.5</creatureUptakeLeast>
+    <creatureUptakeMost>2</creatureUptakeMost>
+    <humanLifeExpectancy>80</humanLifeExpectancy>
+    <insectSmokeFloor>0.1</insectSmokeFloor>
+    <insectSpentAirFloor>0.3</insectSpentAirFloor>
+    <insectExposureFactor>0.4</insectExposureFactor>
+
     <!-- Fire heat in the open. The game gives a fire's heat to its room and throws it away outdoors; these zones are the local
          heat the room model cannot give. Rebuilt from the map's fires every 150 ticks (the game's own fire cadence). A fire of
          the game's largest size (1.75) adds the peak at its own cell, less for smaller fires, falling with the square of

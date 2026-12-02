@@ -1,6 +1,53 @@
 {
   "schemaVersion": 1,
   "decisions": [
+  {
+   "id": "fire-flare-up-on-opening",
+   "asked": "2026-12-02",
+   "from": "docs/development/fire-smoke-and-bad-air.md (D'thorga Framework 0.403.0)",
+   "question": "Fires now run out of air in closed rooms. Should opening the door on a starved, hot room make it flare up (a backdraught)?",
+   "context": "Built so far: opening the door lets air in, and whatever still burns grows again. Nothing bursts out. A flare-up would be a burst of flame through the doorway, which can badly burn whoever opened it.",
+   "options": [
+    {
+     "id": "no",
+     "label": "No flare-up",
+     "detail": "Opening the door only airs the room and feeds the fire. As built."
+    },
+    {
+     "id": "warned",
+     "label": "A flare-up, with a warning first",
+     "detail": "Smoke puffs round the door of such a room and its inspect text says so; opening it then can burst. Its own setting."
+    },
+    {
+     "id": "warned-off",
+     "label": "The same, off by default",
+     "detail": "Built as a harsher option for those who want it."
+    }
+   ],
+   "lean": "warned-off",
+   "why": "It is real and makes a story, but it can kill a colonist who opens a door by themself, so by your rule on risk it would start off."
+  },
+  {
+   "id": "animal-airway-burns",
+   "asked": "2026-12-02",
+   "from": "docs/development/fire-smoke-and-bad-air.md (D'thorga Medical 0.43.0)",
+   "question": "Animals now suffer smoke, carbon monoxide and burn shock. Should they also get burned airways and the hard burned skin that squeezes a limb?",
+   "context": "Those two need operations (a tracheotomy, an escharotomy) that today are only for people.",
+   "options": [
+    {
+     "id": "no",
+     "label": "Leave them to people",
+     "detail": "As built."
+    },
+    {
+     "id": "with-surgery",
+     "label": "Yes, with the operations for animals too",
+     "detail": "Both conditions and both operations work on your own animals."
+    }
+   ],
+   "lean": "no",
+   "why": "An animal in a fire already has enough to die of, and operating on a burned animal's throat is rarely what anyone wants to manage."
+  },
     {
       "id": "triage-parts-which-within-grade",
       "asked": "2026-12-01",

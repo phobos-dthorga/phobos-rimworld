@@ -68,6 +68,16 @@ public class PhobosGasRulesDef : Defs.PhobosRulesDef
     /// <summary>The framework's carbon monoxide gas, which fires feed. Null if the Def is missing.</summary>
     public PhobosGasDef? fireCarbonMonoxideGas;
 
+    // Framework 0.403.0 (docs/development/fire-smoke-and-bad-air.md); every figure authored.
+    /// <summary>Smoke and carbon monoxide, as shares of a full cell or room, from which people keep out by themselves (what their mask lets through counts).</summary>
+    public float keepOutSmoke = 0.2f;
+    public float keepOutCarbonMonoxide = 0.25f;
+    /// <summary>How much thicker it must be than that before someone already there leaves their work and gets out.</summary>
+    public float leaveBadAirFactor = 1.25f;
+    /// <summary>The share of used-up air (the room's carbon monoxide stands for it) from which fires burn low, and at which there is none left.</summary>
+    public float fireStarvesFrom = 0.6f;
+    public float fireOutOfAirAt = 1f;
+
     public float DoorOpenCoefficient => Rules.GasMixRule.OpeningCoefficient(doorOpenRate, doorOpenIntervalTicks);
     public float DoorClosedCoefficient => Rules.GasMixRule.OpeningCoefficient(doorClosedRate, doorClosedIntervalTicks);
     public float VentCoefficient => Rules.GasMixRule.OpeningCoefficient(ventRate, ventIntervalTicks);

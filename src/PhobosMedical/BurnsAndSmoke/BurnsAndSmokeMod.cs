@@ -36,6 +36,8 @@ public class BurnsAndSmokeSettings : ModSettings
     public bool eschar = true;
     public bool smoke = true;
     public bool carbonMonoxide = true;
+    /// <summary>Animals suffer from smoke, carbon monoxide and burns as people do, and insects from smoke (the owner's report of 2 Dec 2026).</summary>
+    public bool creatures = true;
     /// <summary>Fires in the open heat the cells around them.</summary>
     public bool fireHeatOutdoors = true;
     /// <summary>Fires in large rooms heat the cells around them on top of the room's temperature.</summary>
@@ -68,6 +70,7 @@ public class BurnsAndSmokeSettings : ModSettings
         Scribe_Values.Look(ref causticStripAndRinse, "PhobosBurns_CausticStripAndRinse", false);
         Scribe_Values.Look(ref smoke, "PhobosBurns_Smoke", true);
         Scribe_Values.Look(ref carbonMonoxide, "PhobosBurns_CarbonMonoxide", true);
+        Scribe_Values.Look(ref creatures, "PhobosBurns_Creatures", true);
         Scribe_Values.Look(ref fireHeatOutdoors, "PhobosBurns_FireHeatOutdoors", true);
         Scribe_Values.Look(ref fireHeatIndoors, "PhobosBurns_FireHeatIndoors", true);
         Scribe_Values.Look(ref fleeHotCells, "PhobosBurns_FleeHotCells", true);
@@ -105,6 +108,13 @@ public static class BurnsAndSmokeMod
         return null;
     }
 
+    /// <summary>Tells the Framework what its bad air is bad for (Framework 0.403.0): people keep out of what would harm them, and of nothing else.</summary>
+    internal static void RegisterBadAir()
+    {
+        BadAir.SmokeHarms = () => Settings.smoke;
+        BadAir.CarbonMonoxideHarms = () => Settings.carbonMonoxide;
+    }
+
     internal static LoadReport Report(LoadReport report)
     {
         string? perCellMod = ActivePerCellTemperatureMod();
@@ -122,6 +132,7 @@ public static class BurnsAndSmokeMod
         else report.On(OptionalMods.IsActive(OptionalMods.MoreInjuries) ? "eschar, More Injuries' gangrene for a starved limb" : "eschar, ischaemic damage for a starved limb");
         if (Settings.smoke) report.On("smoke inhalation, " + (PhobosGases.UsesCombatExtendedSmoke ? "Combat Extended's condition as the signal" : "the game's smoke as the signal")); else report.Off("smoke inhalation", "setting");
         if (Settings.carbonMonoxide) report.On("carbon monoxide, " + SmokeExposureService.DescribeCarbonMonoxideSource()); else report.Off("carbon monoxide", "setting");
+        if (Settings.creatures) report.On("animals and insects in fires"); else report.Off("animals and insects in fires", "setting");
         if (!Settings.fireHeatOutdoors) report.Off("fire heat in the open", "setting");
         else if (perCellMod != null) report.Off("fire heat in the open", perCellMod + " models the air cell by cell");
         else report.On("fire heat in the open");
@@ -154,6 +165,7 @@ public static class BurnsAndSmokeMod
         list.Section("PhobosBurns_SectionSmoke".Translate());
         list.Check("PhobosBurns_SettingSmoke".Translate(), ref s.smoke, d.smoke, "PhobosBurns_SettingSmokeDesc".Translate());
         list.Check("PhobosBurns_SettingCarbonMonoxide".Translate(), ref s.carbonMonoxide, d.carbonMonoxide, "PhobosBurns_SettingCarbonMonoxideDesc".Translate());
+        list.Check("PhobosBurns_SettingCreatures".Translate(), ref s.creatures, d.creatures, "PhobosBurns_SettingCreaturesDesc".Translate());
         // Only meaningful beside Combat Extended, so shown only there (settings audit, 20 Nov 2026).
         if (OptionalMods.IsActive(OptionalMods.CombatExtended))
         {

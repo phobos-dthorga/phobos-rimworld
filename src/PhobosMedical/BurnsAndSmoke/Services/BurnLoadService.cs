@@ -129,6 +129,14 @@ public static class BurnLoadService
         WriteBurnShock(pawn, load, rules, settings, days);
     }
 
+    /// <summary>Takes both derived conditions off an animal once its setting is off: nothing would work them out again, so they would stay for life.</summary>
+    public static void Clear(Pawn pawn)
+    {
+        HediffSet set = pawn.health.hediffSet;
+        if (set.GetFirstHediffOfDef(BurnsDefOf.PhobosBurns_BurnLoad) is { } load) pawn.health.RemoveHediff(load);
+        if (set.GetFirstHediffOfDef(BurnsDefOf.PhobosBurns_BurnShock) is { } shock) pawn.health.RemoveHediff(shock);
+    }
+
     static void WriteBurnLoad(Pawn pawn, BurnLoad load, PhobosBurnRulesDef rules, BurnsAndSmokeSettings settings)
     {
         Hediff? existing = pawn.health.hediffSet.GetFirstHediffOfDef(BurnsDefOf.PhobosBurns_BurnLoad);
@@ -193,6 +201,8 @@ public static class BurnLoadService
     static BurnShockReadout Readout(Pawn pawn, BurnLoad load, PhobosBurnRulesDef rules)
     {
         float age = pawn.ageTracker.AgeBiologicalYearsFloat;
+        // An old dog counts as an old person (Medical 0.43.0).
+        if (!pawn.RaceProps.Humanlike) age = CreatureExposureRule.HumanYears(age, pawn.RaceProps.lifeExpectancy, rules.humanLifeExpectancy);
         bool inhalation = pawn.health.hediffSet.HasHediff(BurnsDefOf.PhobosBurns_AirwayBurn)
             || (pawn.health.hediffSet.GetFirstHediffOfDef(BurnsDefOf.PhobosBurns_CarbonMonoxide)?.Severity ?? 0f) >= rules.inhalationCarbonMonoxideThreshold;
         bool inBed = pawn.InBed();
