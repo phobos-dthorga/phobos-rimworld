@@ -100,6 +100,17 @@ public class ChoiceLetter_PhobosDivertTrader : ChoiceLetter
             traderKind.label.Named("KIND")).Resolve();
     }
 
+    /// <summary>The same question, when they call and offer it themselves (Radio 0.138.0, a far faction's call).</summary>
+    public void SetOffered(Faction trader, Settlement from, TraderKindDef traderKind, Map home, Pawn listener, int expires)
+    {
+        Set(trader, from, traderKind, home, listener, expires);
+        radioMode = true;
+        Label = "PhobosRadioFar_TraderLabel".Translate(trader.Name.Named("FACTION"));
+        Text = "PhobosRadioFar_TraderText".Translate(listener.LabelShort.Named("LISTENER"), trader.Name.Named("FACTION"), from.LabelCap.Named("SETTLEMENT"),
+            WorldDistance.Text(WorldDistance.Km(home.Tile, from.Tile)).Named("KM"), traderKind.label.Named("KIND"),
+            RadioDiplomacy.TravelTicks(from.Tile, home.Tile).ToStringTicksToPeriod().Named("TIME")).Resolve();
+    }
+
     private bool Expired => Find.TickManager.TicksGame >= expiresAt;
 
     public override bool CanShowInLetterStack => base.CanShowInLetterStack && !Expired;

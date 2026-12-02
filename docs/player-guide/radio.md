@@ -72,6 +72,9 @@ Research **local radio** (after Microelectronics basics).
 - **Agree a regular call** (from 0.138.0): on a call, choose **Agree to talk every 3 days at this hour**. From then on whoever is listening
   at the radio takes it by themselves, for up to **2 goodwill** each time (to 75). Agree it at an hour when the band is open: a band shut
   at the hour is tried for three hours more. **Three in a row with nobody listening and they stop calling.** End it from the same menu.
+- **Far factions call you** (from 0.138.0): now and then, while a band is open, a faction from beyond your neighbours calls the HF station
+  with news, an offer of a trader for nothing, or a request for your best doctor or mechanic for an hour. **Somebody must be listening.**
+  The radio's settings say how often (**Far factions call you**; about every 10 days to begin with, or never).
 - **The line matters**: a **clean** line makes requests cheaper; on a **marginal** line one request in four is misheard, and the goodwill
   is spent all the same. Raise a mast or use a relay first.
 - **Others listen**: a hostile settlement in reach of your stations may hear you ask for a trader and ambush the caravan. It arrives

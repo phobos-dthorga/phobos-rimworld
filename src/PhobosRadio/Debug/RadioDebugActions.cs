@@ -96,6 +96,13 @@ public static class RadioDebugActions
         foreach (RadioSked sked in System.Linq.Enumerable.ToList(RadioSkeds.All)) RadioSkeds.Take(sked);
     }
 
+    /// <summary>Radio 0.138.0 (HP3): a far faction calls now, if one is in reach by HF.</summary>
+    [DebugAction(Category, "Far faction calls now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void FarCallNow()
+    {
+        if (RadioFarCalls.TryCall() is { } why) Messages.Message(why, MessageTypeDefOf.RejectInput, historical: false);
+    }
+
     /// <summary>Radio 0.121.0 (RN25): two neighbours who cannot hear each other ask us to pass traffic on, now.</summary>
     [DebugAction(Category, "Regional net: neighbour asks us to relay now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void RegionalRelayNow() => RadioRegionalNet.TryRelay(forced: true);

@@ -883,6 +883,8 @@ public class GameComponent_RadioAdvice : GameComponent
             RadioContests.Hourly();
             // Radio 0.138.0 (HP2): regular calls agreed with other factions, at their hour.
             RadioSkeds.Hourly();
+            // Radio 0.138.0 (HP3): by chance, a far faction calls by HF.
+            RadioFarCalls.Hourly();
             // Radio 0.72.0: a letter when a solar flare begins (the radio's own flare).
             RadioFlare.Hourly();
             // Radio 0.73.0 (RN5): the standing order to ask a trader in, once a day at the rules' hour.
