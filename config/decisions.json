@@ -172,6 +172,167 @@
       ],
       "lean": "drop-in-emergency",
       "why": "Without it the patient only swaps a long walk for a long wait; waking people would cost a tired colony more than the walk does."
+    },
+  {
+   "id": "data-links-speed-rule",
+   "asked": "2026-12-03",
+   "from": "docs/development/radio-data-links.md (research; nothing built)",
+   "question": "Data over the radio: how should a data link's speed be decided?",
+   "context": "The link's signal over the noise is already known each way. On the mock-up, one overhead satellite pass carried 2.2 MB with a fixed speed, 8.8 MB with steps, and 11.0 MB with the third rule. A working mock-up runs each option: https://claude.ai/artifact/LZWVuo5Dp583fZNG1wNm3Q",
+   "options": [
+    {
+     "id": "shannon-less-shortfall",
+     "label": "Shannon's limit, less a shortfall",
+     "detail": "Speed = width x log2(1 + signal / noise), with each modem a fixed number of decibels short of that and capped at its top speed. Two authored figures a modem; spare signal becomes speed."
+    },
+    {
+     "id": "steps",
+     "label": "Steps by signal",
+     "detail": "A modem shifts up a step every few decibels. Each step is an authored figure in a Def."
+    },
+    {
+     "id": "fixed",
+     "label": "One fixed speed",
+     "detail": "A modem runs at one speed whenever the link closes. Simplest; spare signal is wasted."
     }
+   ],
+   "lean": "shannon-less-shortfall",
+   "why": "One formula covers the other two as special cases, and it is the only one where a better antenna or a higher pass pays in speed."
+  },
+  {
+   "id": "data-links-built-things-slower",
+   "asked": "2026-12-03",
+   "from": "docs/development/radio-data-links.md (research; nothing built)",
+   "question": "Data over the radio: may things already built (a picture swap, the radar picture) become slower on a poor link?",
+   "context": "Built features take fixed times today, whatever the link. With a speed, their time could follow the link.",
+   "options": [
+    {
+     "id": "never-slower",
+     "label": "Never slower than today",
+     "detail": "Today's time is the time on a poor link; a good link or a better modem only makes it quicker."
+    },
+    {
+     "id": "follows-the-link",
+     "label": "Follows the link fully",
+     "detail": "A poor link is slower than today, a good one quicker. Harsher and more consistent."
+    },
+    {
+     "id": "leave-built-alone",
+     "label": "Leave built things alone",
+     "detail": "Only new downloads and uploads take time by speed; built features keep their fixed times."
+    }
+   ],
+   "lean": "never-slower",
+   "why": "New things taking time is the appeal; a feature that worked yesterday and crawls today reads as a loss. The harsher form could be a setting."
+  },
+  {
+   "id": "data-links-microwave-hops",
+   "asked": "2026-12-03",
+   "from": "docs/development/radio-data-links.md (research; nothing built)",
+   "question": "Data over the radio: how many hops may a chain of microwave relay outposts have?",
+   "context": "Relay chains stop at 3 hops today. On the mock-up two dishes on 20 m towers see 37 tiles over flat ground, so a long backbone needs many outposts; from mountain to mountain, far fewer.",
+   "options": [
+    {
+     "id": "own-limit",
+     "label": "Its own, higher limit",
+     "detail": "A built microwave chain may run to about 12 hops; calls through voice relays keep their 3."
+    },
+    {
+     "id": "no-limit",
+     "label": "No limit",
+     "detail": "As long as the player builds and keeps up the outposts. Each hop is a pair of aimed dishes, so there is one path and no search."
+    },
+    {
+     "id": "keep-three",
+     "label": "Keep 3 hops",
+     "detail": "Backbones stay short, and long ones need mountains or a satellite."
+    }
+   ],
+   "lean": "own-limit",
+   "why": "Three hops is too few for a backbone, and a stated limit keeps its cost known until a long chain has been measured; no limit could follow once it has."
+  },
+  {
+   "id": "data-links-far-satellite",
+   "asked": "2026-12-03",
+   "from": "docs/development/radio-data-links.md (research; nothing built)",
+   "question": "Data over the radio: should the geostationary satellite out-carry the low one, as the physics says?",
+   "context": "On the mock-up, with the same wide modem and a 12 dBi beam, the far satellite carries about 2.4 GB a day with no waiting; the low one carries far less, in a few passes a day. With a small antenna the far one carries little or nothing.",
+   "options": [
+    {
+     "id": "as-physics",
+     "label": "As the physics says",
+     "detail": "The far satellite is the trunk; the low one is for small antennas and a lower cost. Its rocket, research and beam are the price."
+    },
+    {
+     "id": "fewer-channels",
+     "label": "Limit it by channels",
+     "detail": "The far satellite has few data channels, so many users share it and each gets less."
+    },
+    {
+     "id": "ask-later",
+     "label": "Decide when it is built",
+     "detail": "Leave it until the first satellite slice is played."
+    }
+   ],
+   "lean": "as-physics",
+   "why": "The radio's rule is that physics sets the kit; the far satellite already costs more research, a bigger rocket and a good antenna."
+  },
+  {
+   "id": "data-links-carried-storage",
+   "asked": "2026-12-03",
+   "from": "docs/development/radio-data-links.md (research; nothing built)",
+   "question": "Data over the radio: can data also be a thing carried by road, air or drop pod?",
+   "context": "On the mock-up, over 100 tiles a truck beats a 9,600 bit/s link for anything above about 104 MB, and beats microwave only above about 432 GB.",
+   "options": [
+    {
+     "id": "carried-and-lost",
+     "label": "Yes, and it can be lost",
+     "detail": "A storage case written at a station and read at the other end. A case lost on the road is data lost; the player sees the risk when choosing."
+    },
+    {
+     "id": "carried-safe",
+     "label": "Yes, but never lost",
+     "detail": "A case that is robbed or destroyed can be written again at home for nothing."
+    },
+    {
+     "id": "radio-only",
+     "label": "No, by radio only",
+     "detail": "Data stays a matter for the radio; no item."
+    }
+   ],
+   "lean": "carried-and-lost",
+   "why": "It gives vehicles and the radio a choice to make between them, and the biggest loads a way to move before a backbone exists."
+  },
+  {
+   "id": "data-links-first-slice",
+   "asked": "2026-12-03",
+   "from": "docs/development/radio-data-links.md (research; nothing built)",
+   "question": "Data over the radio: when building opens, which slice comes first?",
+   "context": "Nothing is built. The record's order is the agent's lean. A working mock-up runs each option: https://claude.ai/artifact/LZWVuo5Dp583fZNG1wNm3Q",
+   "options": [
+    {
+     "id": "rule-then-satellites",
+     "label": "The speed rule, then satellites",
+     "detail": "Speeds shown on the link sheet first (nothing in play changes), then a pass's take, mail by satellite and the sky picture."
+    },
+    {
+     "id": "weather-satellite",
+     "label": "The weather satellite first",
+     "detail": "The first new download: a picture of the weather on every pass, for any receiver."
+    },
+    {
+     "id": "backbone",
+     "label": "The microwave backbone first",
+     "detail": "Microwave bands, dishes and relay outposts, with the beams on the world map."
+    },
+    {
+     "id": "not-yet",
+     "label": "Not yet",
+     "detail": "Keep it as a record for now."
+    }
+   ],
+   "lean": "rule-then-satellites",
+   "why": "Every other slice needs the rule, and satellites are where the mock-up shows speed mattering most."
+  }
   ]
 }
