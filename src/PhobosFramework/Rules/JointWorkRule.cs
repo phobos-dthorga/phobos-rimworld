@@ -1,0 +1,128 @@
+using System;
+
+namespace Phobos.Framework.Rules;
+
+/// <summary>
+/// The figures two partners share a piece of work by (Framework 0.411.0; the repository's docs/development/radio-data-links.md, "Joint research: the
+/// figures"). All authored, and all but the times are shares of the work's own cost, so they need no tuning for work of another size. A rules Def may hold
+/// one, so each can be changed in XML.
+/// </summary>
+public class JointWorkFigures
+{
+    /// <summary>How much the partner adds for each point of work sent to them.</summary>
+    public float share = 0.4f;
+    /// <summary>How much more, with a partner who knows you well.</summary>
+    public float trustShare = 0.15f;
+    /// <summary>How many whole projects' worth of work, sent over time, make a partner who knows you well.</summary>
+    public float trustProjects = 3f;
+    /// <summary>The most of a project the partner does, over all its rounds.</summary>
+    public float most = 0.4f;
+    /// <summary>The least of a project one round carries.</summary>
+    public float least = 0.1f;
+    /// <summary>How big a round is for each point of work in it, and its least and its most, in kilobytes each way.</summary>
+    public float kilobytesPerPoint = 50f;
+    public float leastKilobytes = 1000f;
+    public float mostKilobytes = 64000f;
+    /// <summary>How long the partner works on the smallest round, and on one of <see cref="longRound"/> of the project or more, in hours.</summary>
+    public float partnerLeastHours = 8f;
+    public float partnerMostHours = 36f;
+    public float longRound = 0.4f;
+    /// <summary>How long reading their answer in takes, in hours of work.</summary>
+    public float readHours = 0.5f;
+    /// <summary>What they ask back, as a part of the work their answer saved.</summary>
+    public float askPart = 0.15f;
+}
+
+/// <summary>What a project would take alone and together, in hours, and how much of it the partner would do.</summary>
+public readonly record struct JointWorkPlan(double HoursAlone, double HoursTogether, double PartnerPoints, int Rounds)
+{
+    /// <summary>The part of the time saved: 0.25 is a quarter sooner. Below nought it would be slower.</summary>
+    public double Saves => HoursAlone <= 0 ? 0 : 1 - HoursTogether / HoursAlone;
+}
+
+/// <summary>
+/// Work shared with a partner far away, in rounds (Framework 0.411.0): what is sent is work really done, the partner adds a share of it, never more than a
+/// set part of the whole, and asks a little back. Nothing is bought or sold, so there is no price to work round. Game-free: points, hours and kilobytes.
+/// </summary>
+public static class JointWorkRule
+{
+    /// <summary>How well the partner knows you, from 0 to 1, by how many projects' worth of work has gone to them.</summary>
+    public static double Trust(double projectsSent, JointWorkFigures figures) =>
+        figures.trustProjects <= 0 ? 1 : Math.Clamp(projectsSent / figures.trustProjects, 0, 1);
+
+    /// <summary>How much they add for each point of work sent.</summary>
+    public static double Share(double trust, JointWorkFigures figures) => figures.share + figures.trustShare * Math.Clamp(trust, 0, 1);
+
+    /// <summary>
+    /// The work of one's own in a project since it was last looked at: what the project gained, and never more than what one's people are known to have done
+    /// in that time (<paramref name="done"/>; null where nothing keeps count of it). Progress from anywhere else is never sent as work.
+    /// </summary>
+    public static double Measured(double gained, double? done) => Math.Max(0, done is { } known ? Math.Min(gained, known) : gained);
+
+    /// <summary>How much of the work gathered fits in one round.</summary>
+    public static double RoundWork(double gathered, JointWorkFigures figures) =>
+        figures.kilobytesPerPoint <= 0 ? gathered : Math.Min(gathered, figures.mostKilobytes / figures.kilobytesPerPoint);
+
+    /// <summary>The least work that makes a round.</summary>
+    public static double LeastWork(double cost, JointWorkFigures figures) => Math.Min(figures.least * cost, RoundWork(double.MaxValue, figures));
+
+    /// <summary>How big a round is, in kilobytes, each way.</summary>
+    public static double Kilobytes(double work, JointWorkFigures figures) =>
+        Math.Clamp(work * figures.kilobytesPerPoint, figures.leastKilobytes, figures.mostKilobytes);
+
+    /// <summary>How long the partner works on a round, in hours: longer for a larger part of the project.</summary>
+    public static double PartnerHours(double work, double cost, JointWorkFigures figures)
+    {
+        double part = cost <= 0 ? 0 : work / cost, span = figures.longRound - figures.least;
+        double along = span <= 0 ? 1 : Math.Clamp((part - figures.least) / span, 0, 1);
+        return figures.partnerLeastHours + (figures.partnerMostHours - figures.partnerLeastHours) * along;
+    }
+
+    /// <summary>What the partner may still add to a project: up to their most, and never past its end.</summary>
+    public static double Room(double cost, double progress, double given, JointWorkFigures figures) =>
+        Math.Max(0, Math.Min(figures.most * cost - given, cost - progress));
+
+    /// <summary>What they ask back for an answer worth so many points, in points of work on something of theirs.</summary>
+    public static double Ask(double worth, JointWorkFigures figures) => Math.Max(0, worth) * figures.askPart;
+
+    /// <summary>
+    /// What a project would take alone and together, an hour at a time, with rounds sent as soon as they can be. <paramref name="pointsPerHour"/> is at the
+    /// bench and <paramref name="benchHoursADay"/> the hours a day someone is at it; <paramref name="away"/> says how many hours a round is gone for, the
+    /// partner's own included, by its work, or null when none can get through. Null when nobody is at the bench at all.
+    /// </summary>
+    public static JointWorkPlan? Plan(double cost, double progress, double given, double trust, double pointsPerHour, double benchHoursADay, Func<double, double?> away,
+        JointWorkFigures figures)
+    {
+        const int MostHours = 24 * 600;
+        double left = cost - progress, hourly = pointsPerHour * benchHoursADay / 24;
+        if (left <= 0 || hourly <= 0) return null;
+        double alone = left / hourly, share = Share(trust, figures), gathered = 0, partner = 0, busy = 0, outUntil = -1, worth = 0;
+        int rounds = 0;
+        for (int hour = 0; hour < MostHours; hour++)
+        {
+            if (outUntil >= 0 && hour >= outUntil)
+            {
+                // Read in, and what they asked for done, before the bench goes back to the project.
+                double gain = Math.Min(worth, Room(cost, progress, given + partner, figures));
+                progress += gain;
+                partner += gain;
+                busy += figures.readHours * pointsPerHour + Ask(worth, figures);
+                outUntil = -1;
+            }
+            double work = hourly, other = Math.Min(work, busy);
+            busy -= other;
+            work = Math.Min(work - other, cost - progress);
+            if (progress + work >= cost - 1e-9) return new JointWorkPlan(alone, hour + (other + work) / hourly, partner, rounds);
+            progress += work;
+            gathered += work;
+            if (outUntil >= 0 || busy > 0 || gathered < LeastWork(cost, figures) || Room(cost, progress, given + partner, figures) <= 0) continue;
+            double round = RoundWork(gathered, figures);
+            if (away(round) is not { } hours) continue;
+            gathered -= round;
+            worth = round * share;
+            outUntil = hour + 1 + hours;
+            rounds++;
+        }
+        return new JointWorkPlan(alone, MostHours, partner, rounds);
+    }
+}

@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Research done together with a town by mail (Radio 0.160.0; docs/development/radio-data-links.md, "Joint research with friendly towns", slice J1). The figures
+    are in the radio's rules Def (jointWork and the joint* fields beside it, at their defaults in code). Every word here is agent-authored, for the owner's review.
+
+    How a letter is made: r_letter is put together from the parts below and from the writer's own manner (opening, remark, closing). What really happened is given
+    as [researcher], [colonist], [home], [town], [faction], [project], [thing], [satellite], [time], [weather] and [hours], and as questions a line may ask in
+    brackets before its arrow: trust (0 a stranger, 1 known, 2 a friend), hasThing, cold, hot, high (a satellite that never sets), slow, done and asks. A line
+    is not used again until every other that fits has been. Add lines freely; a new manner is a JointMannerDef with a rule pack of its own.
+  -->
+  <HistoryEventDef>
+    <defName>PhobosRadio_JointResearch</defName>
+    <label>research done together</label>
+  </HistoryEventDef>
+
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_MailResearch</defName>
+    <label>research papers</label>
+    <description>Working papers on a project you share with a town's researcher. The more bench work they carry, the bigger they are.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailJointResearch</workerClass>
+    <fromItsOwnWindow>true</fromItsOwnWindow>
+    <order>90</order>
+    <iconThing>Schematic</iconThing>
+    <!-- Each round has a size and a time of its own; these are the least of them. -->
+    <requestKilobytes>1000</requestKilobytes>
+    <replyKilobytes>1000</replyKilobytes>
+    <answerHours>8~36</answerHours>
+    <everyDays>0</everyDays>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <JobDef>
+    <defName>PhobosRadio_ReadJointNotes</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosReadJointNotes</driverClass>
+    <reportString>reading in {RESEARCHER}'s notes from {TOWN}.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
+    <defName>PhobosRadio_WorkOnTownsProblem</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosWorkOnTownsProblem</driverClass>
+    <reportString>working on a problem for {RESEARCHER} of {TOWN}.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <!-- Above the game's own research (100), so that notes are read in and favours returned before the next page. -->
+  <WorkGiverDef>
+    <defName>PhobosRadio_JointResearch</defName>
+    <label>work on joint research</label>
+    <giverClass>Phobos.Radio.Work.WorkGiver_PhobosJointResearch</giverClass>
+    <workType>Research</workType>
+    <verb>work on joint research at</verb>
+    <gerund>working on joint research at</gerund>
+    <priorityInType>105</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+  </WorkGiverDef>
+
+  <!-- ==================== What every letter is made of ==================== -->
+  <RulePackDef>
+    <defName>PhobosRadio_JointLetter</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_letter(asks==true,done==false)->[opening] [journey]\n\n[finding] [remark]\n\n[ask]\n\n[closing]</li>
+        <li>r_letter(asks==true,done==true)->[opening] [journey]\n\n[finding]\n\n[ending] [remark]\n\n[ask]\n\n[closing]</li>
+        <li>r_letter(asks==false)->[opening]\n\n[ending] [remark]\n\n[closing]</li>
+
+        <li>you(hasColonist==true)->[colonist]</li>
+        <li>you(hasColonist==false)->colleague</li>
+
+        <!-- How it came, and how things are there. -->
+        <li>journey->Your papers came down whole, every page of them.</li>
+        <li>journey->[satellite] brought your papers over the hill, and we had the last page as it set.</li>
+        <li>journey->We stood outside to watch [satellite] go over. There was nothing to see. We waved anyway.</li>
+        <li>journey->Your note says [weather] at [home]. I have written it in the margin, as I do with every set of figures.</li>
+        <li>journey->From your bench to mine and back again will be [time], by my count. It is quicker than walking.</li>
+        <li>journey->I printed your papers on the back of old ration lists, so if I quote you the price of beans, forgive me.</li>
+        <li>journey->Half of [town] knew your papers were here before I did. Our operator is not a quiet person.</li>
+        <li>journey(high==true)->[satellite] sits still in our sky all day, like a lamp somebody forgot. It makes writing to you very easy.</li>
+        <li>journey(high==false)->[satellite] gives us a few minutes at a time, so your papers came in pieces. They went back together without a gap.</li>
+        <li>journey(slow==true)->It has been [time] since you sent this. I had begun to think the worst, and then there you were.</li>
+        <li>journey(slow==true)->After so long a silence I went on to the next part without you. Throw away whatever does not fit.</li>
+        <li>journey(cold==true)->There is ice on the inside of the window as I write, so forgive the hand.</li>
+        <li>journey(cold==true)->It is too cold to hold a pen for long. I have worked near the stove, and some of the pages smell of it.</li>
+        <li>journey(hot==true)->It is too hot here to think before dark, so all of this was done by lamplight.</li>
+        <li>journey(hot==true)->The ink dried on the pen between words today. I have kept my words short.</li>
+
+        <!-- What they found. -->
+        <li>finding(hasThing==true)->On the [thing]: your drawing is right, and your tolerance is too kind. Cut it by a third.</li>
+        <li>finding(hasThing==true)->I had the [thing] apart on my table for a day. Two of your three faults are one fault.</li>
+        <li>finding(hasThing==true)->Everything you worry about comes back to the [thing]. Settle that first and leave the rest alone until you have the numbers.</li>
+        <li>finding(hasThing==true)->I tried the [thing] four ways. The fourth did not need a hammer.</li>
+        <li>finding(hasThing==true)->The trouble with the [thing] starts at the corners. Round them, and it has nowhere to start.</li>
+        <li>finding(hasThing==true)->We made a rough [thing] and left it out in the weather. It lasted longer than the rough one we made for ourselves.</li>
+        <li>finding(hasThing==true)->Make the [thing] a little heavier than the sums say. The sums have never met our weather.</li>
+        <li>finding(hasThing==true)->Somebody here remembers the [thing] from a childhood far away, and drew it from memory. The drawing is on page four. It is better than mine.</li>
+        <li>finding(hasThing==true)->I asked six people what they would want of the [thing]. Five said the same, and the sixth was right.</li>
+        <li>finding->On [project]: your second table and your fifth cannot both be true. I ran it again, and it is the fifth you should keep.</li>
+        <li>finding->I ran your figures for [project] for a night and a day. They drift by one part in forty, always the same way, so you can correct for it.</li>
+        <li>finding->The step you did not trust in [project] is the only one I could not break.</li>
+        <li>finding->You can leave out the whole middle of [project]. I did it twice, with and without, and nobody could tell me which was which.</li>
+        <li>finding->There is a shorter way through the last part of [project]. I have set it out on two pages and marked where it can go wrong.</li>
+        <li>finding->I repeated your work on [project] from the start, as if I did not believe you. I do now.</li>
+        <li>finding->For [project] you change two things at once. Change one. I have done the first eight for you.</li>
+        <li>finding->The bad results in [project] all came from one batch. We boiled everything, began again, and they went away.</li>
+        <li>finding->You wrote a question mark beside one number in [project]. I have spent most of my time on that number. You may take the question mark off.</li>
+        <li>finding->I have drawn [project] as one long line instead of a table. Look at where it bends. That is where to work next.</li>
+
+        <!-- A project that is done. -->
+        <li>ending->So [project] is finished. I keep turning the page to see what we do next.</li>
+        <li>ending->You have done it. [project] works, at [home] and at [town], and that is twice as many places as before.</li>
+        <li>ending->I have put all our pages on [project] in one box and written both our names on the lid.</li>
+        <li>ending->I told them here that [project] is done. There was a small cheer. It was mostly me.</li>
+        <li>ending->We will use what we learned from [project] before the season is out. People here will not know your name, so I shall keep telling them.</li>
+        <li>ending->I will miss having [project] to think about while I do the washing. Find us another, when you have rested.</li>
+        <li>ending->Keep the last table from [project] somewhere dry. In ten years somebody will need it, and they will not know whom to thank.</li>
+        <li>ending->[project] is closed, as far as either of us can see. I would be glad to be wrong in an interesting way.</li>
+
+        <!-- What they ask for: bench work on their own problem. -->
+        <li>ask->In return: we have a problem of our own here, set out on the last pages. [hours] of somebody's time at a bench would move it along.</li>
+        <li>ask->Now it is your turn to help. On the last page is something that has beaten everyone in [town]. Would you give it [hours]?</li>
+        <li>ask->I would like [hours] of your bench for a question of ours. A second pair of eyes is what it wants, and ours are all the first pair.</li>
+        <li>ask->We have no silver to spend on this and I would not insult you with it. [hours] on our own work, when you can, and we are even.</li>
+        <li>ask->There is a small puzzle at the back, from our workshop. I make it [hours] for somebody like you. It would be a month for us.</li>
+        <li>ask->Please look at the figures at the back. They are ours, they are wrong, and nobody here can see why. [hours] should do it.</li>
+        <li>ask->A favour for a favour: [hours] on the pump problem, which I have drawn as well as I can. People here would be very glad.</li>
+        <li>ask->I have added a question from our own bench. It should take [hours], and I will not send more until you have had time for it.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ==================== Brisk ==================== -->
+  <Phobos.Radio.JointMannerDef>
+    <defName>PhobosRadio_MannerBrisk</defName>
+    <label>brisk</label>
+    <description>Short sentences, straight to the point, and back to work.</description>
+    <words>PhobosRadio_WordsBrisk</words>
+  </Phobos.Radio.JointMannerDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_WordsBrisk</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>opening(trust==0)->[home], this is [researcher] at [town].</li>
+        <li>opening(trust==0)->To [you] at [home]. We have not met. We can do that later.</li>
+        <li>opening(trust==0)->[researcher], [town]. I do the research here. All of it.</li>
+        <li>opening(trust==0)->Papers received, [home]. Let us begin.</li>
+        <li>opening(trust==0)->[you]. You write clearly. Good. So will I.</li>
+        <li>opening(trust==0)->To whoever keeps the bench at [home]: notes follow.</li>
+        <li>opening(trust==1)->[you]. Notes attached.</li>
+        <li>opening(trust==1)->[you], quickly, while the satellite is up.</li>
+        <li>opening(trust==1)->Good. More papers, [you]. I was running out.</li>
+        <li>opening(trust==1)->[you]. I cleared the table when I heard.</li>
+        <li>opening(trust==1)->Straight to it, [you].</li>
+        <li>opening(trust==1)->[you]. Three things, in order of use.</li>
+        <li>opening(trust==2)->[you], you again. Good.</li>
+        <li>opening(trust==2)->[you]. I saved you the interesting part for last.</li>
+        <li>opening(trust==2)->[you]. Yours went to the top of the pile. There is no pile. It would have, though.</li>
+        <li>opening(trust==2)->Old friend. Short letter, long notes.</li>
+        <li>opening(trust==2)->[you]. Sit down first. It is good news.</li>
+        <li>opening(trust==2)->[you]. I stopped everything else for this. Do not tell the council.</li>
+
+        <li>remark->Keep the labels short. I lose the long ones.</li>
+        <li>remark->You write a good table.</li>
+        <li>remark->Number your pages. I dropped them.</li>
+        <li>remark->More of the same, please. It is going well.</li>
+        <li>remark->Do not spend a day on making it neat. I can read it.</li>
+        <li>remark->I work best before anyone is up. So this was mostly me and the rooster.</li>
+        <li>remark(trust!=0)->You have got faster. So have I.</li>
+        <li>remark(trust==2)->I have not said it before, so: this is the best work I do all week.</li>
+
+        <li>closing(trust==0)->Back to work.</li>
+        <li>closing(trust==0)->That is all.</li>
+        <li>closing(trust==0)->Next round when you are ready.</li>
+        <li>closing(trust==0)->End of notes.</li>
+        <li>closing(trust==0)->Send more.</li>
+        <li>closing(trust==0)->Good start.</li>
+        <li>closing(trust==1)->Until the next.</li>
+        <li>closing(trust==1)->Good round. Again.</li>
+        <li>closing(trust==1)->Same again, please.</li>
+        <li>closing(trust==1)->Do not stop now.</li>
+        <li>closing(trust==1)->Eat something. Then go on.</li>
+        <li>closing(trust==1)->Well done. Next.</li>
+        <li>closing(trust==2)->Look after yourself. I need you at that bench.</li>
+        <li>closing(trust==2)->Yours. Busy.</li>
+        <li>closing(trust==2)->Write soon. Write short. Write, though.</li>
+        <li>closing(trust==2)->You know the rest.</li>
+        <li>closing(trust==2)->Sleep. Then send me more.</li>
+        <li>closing(trust==2)->Your friend, in a hurry.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ==================== Careful ==================== -->
+  <Phobos.Radio.JointMannerDef>
+    <defName>PhobosRadio_MannerCareful</defName>
+    <label>careful</label>
+    <description>Checks every figure twice, and says which ones they are not sure of.</description>
+    <words>PhobosRadio_WordsCareful</words>
+  </Phobos.Radio.JointMannerDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_WordsCareful</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>opening(trust==0)->Dear [you], we have not met, so I shall be plain about what I am sure of and what I am not.</li>
+        <li>opening(trust==0)->Dear colleague at [home], I have read your papers through twice before writing a word.</li>
+        <li>opening(trust==0)->Dear [you], I hope this is the right way to write to [home]. Please correct me if it is not.</li>
+        <li>opening(trust==0)->Dear [you], my name is [researcher]. I keep the notebooks at [town].</li>
+        <li>opening(trust==0)->Dear [you], thank you for trusting a stranger with your figures. I have treated them as if they were mine.</li>
+        <li>opening(trust==0)->Dear [you], I would rather be slow than wrong, so this has taken me a little time.</li>
+        <li>opening(trust==1)->Dear [you], I have checked each figure before sending.</li>
+        <li>opening(trust==1)->Dear [you], please read the second page before the first. You will see why.</li>
+        <li>opening(trust==1)->Dear [you], your last set was the cleanest yet.</li>
+        <li>opening(trust==1)->Dear [you], I went over this with the lamp turned up.</li>
+        <li>opening(trust==1)->Dear [you], I found one slip of mine from last time. It is put right on page one, where you cannot miss it.</li>
+        <li>opening(trust==1)->Dear [you], everything below was done at least three times.</li>
+        <li>opening(trust==2)->My dear [you], I no longer check your sums. I hope you know what that means.</li>
+        <li>opening(trust==2)->My dear [you], I kept this back a night, to be sure it was worthy of yours.</li>
+        <li>opening(trust==2)->My dear [you], I have left one page unfinished. I thought you might like to do it.</li>
+        <li>opening(trust==2)->My dear [you], I was going to apologise for the state of this, and then I remembered who I was writing to.</li>
+        <li>opening(trust==2)->My dear [you], I have begun to guess what you will say, and to be pleased when I am wrong.</li>
+        <li>opening(trust==2)->My dear [you], there is one guess in here. I would not send a guess to anyone else.</li>
+
+        <li>remark->I have marked in the margin the three places where I may be wrong.</li>
+        <li>remark->Please tell me if my hand is hard to read. I can print.</li>
+        <li>remark->I keep a copy of every page you send, in order.</li>
+        <li>remark->Where a number is underlined once I am fairly sure, and twice, quite sure. Nothing is underlined three times.</li>
+        <li>remark->I had someone who knows nothing of the work copy it out again, and compared the two. They agree.</li>
+        <li>remark->If any of this surprises you, please do it again before you believe me.</li>
+        <li>remark(trust!=0)->Your way of setting out a page has become mine. I hope you do not mind.</li>
+        <li>remark(trust==2)->I have never worked with anybody I had to explain less to.</li>
+
+        <li>closing(trust==0)->With respect, and some hope.</li>
+        <li>closing(trust==0)->Yours, with every figure checked.</li>
+        <li>closing(trust==0)->I remain, carefully, yours.</li>
+        <li>closing(trust==0)->With thanks, and apologies for the length.</li>
+        <li>closing(trust==0)->Please be patient with me. It is worth it, I am told.</li>
+        <li>closing(trust==0)->Respectfully, from [town].</li>
+        <li>closing(trust==1)->Yours, and looking forward to your corrections.</li>
+        <li>closing(trust==1)->With warm regards, and a clean copy kept here.</li>
+        <li>closing(trust==1)->Yours, with more confidence than last time.</li>
+        <li>closing(trust==1)->Take your time. I shall take mine.</li>
+        <li>closing(trust==1)->With thanks, and one more check after I seal this.</li>
+        <li>closing(trust==1)->Yours, from a tidy desk.</li>
+        <li>closing(trust==2)->Yours always, and for once I have not read this over.</li>
+        <li>closing(trust==2)->With great affection, and the usual footnotes.</li>
+        <li>closing(trust==2)->Be careful. I say it to everyone. To you I mean it.</li>
+        <li>closing(trust==2)->Your friend. Quite sure. Underlined twice.</li>
+        <li>closing(trust==2)->Yours, and keep warm, and keep copies.</li>
+        <li>closing(trust==2)->With all my good wishes, counted and correct.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ==================== Talkative ==================== -->
+  <Phobos.Radio.JointMannerDef>
+    <defName>PhobosRadio_MannerTalkative</defName>
+    <label>talkative</label>
+    <description>Delighted to hear from you, and full of news about everyone in town.</description>
+    <words>PhobosRadio_WordsTalkative</words>
+  </Phobos.Radio.JointMannerDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_WordsTalkative</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>opening(trust==0)->Hello [home]! You would not believe how long it is since anyone sent us papers.</li>
+        <li>opening(trust==0)->Hello, hello, [you] is it? I have so many questions.</li>
+        <li>opening(trust==0)->Hello from [town]! I am [researcher], and I am told I go on a bit. You have been warned.</li>
+        <li>opening(trust==0)->Somebody new! [you], I have told everyone.</li>
+        <li>opening(trust==0)->Oh, this is wonderful. A real bench, with real people at it, at [home]. Where are you? No, the work first.</li>
+        <li>opening(trust==0)->Dear [you], may I say dear? I have said it now.</li>
+        <li>opening(trust==1)->[you]! I was hoping it would be you.</li>
+        <li>opening(trust==1)->[you], sit down with something hot, this is a long one.</li>
+        <li>opening(trust==1)->[you]! Everybody here asks after you now.</li>
+        <li>opening(trust==1)->[you], I have been talking to myself about your last page for two days.</li>
+        <li>opening(trust==1)->Good news, [you], and then some more good news, and then a small thing that is not.</li>
+        <li>opening(trust==1)->There you are, [you]! I had your chair ready, so to speak.</li>
+        <li>opening(trust==2)->[you], you dear thing, I ran to the station when they said it was yours.</li>
+        <li>opening(trust==2)->[you]! I told the whole supper table what you found. They clapped. Politely, but they clapped.</li>
+        <li>opening(trust==2)->[you]! I have so much to tell you that I have put the work first, or we should never get to it.</li>
+        <li>opening(trust==2)->Dearest [you], the children have drawn you. They have given you wings. I said that was probably right.</li>
+        <li>opening(trust==2)->[you]! I was in the middle of a sentence to you when yours arrived, so let me finish it.</li>
+        <li>opening(trust==2)->[you], my favourite person I have never seen!</li>
+
+        <li>remark->My neighbour has had twins, and one of them looks exactly like our pump.</li>
+        <li>remark->What do you eat there? I think about it while I read your tables.</li>
+        <li>remark->I have told the children that [home] is a real place. They want a drawing.</li>
+        <li>remark->There was a dance here last night and I left early to finish this, so you can see how I feel about it.</li>
+        <li>remark->We have a goat that eats paper. It has not had yours. It looked.</li>
+        <li>remark->Somebody in [town] has a cousin who once walked past [home]. They say there was smoke from the chimney. I was so pleased to hear it.</li>
+        <li>remark(trust!=0)->I have started to save up things to tell you. I keep a list by the bed.</li>
+        <li>remark(trust==2)->If you ever come this way there is a bed, and a table with two chairs at it, and I will have the kettle on before you are through the gate.</li>
+
+        <li>closing(trust==0)->Write soon! Write long!</li>
+        <li>closing(trust==0)->With every good wish, and there are many.</li>
+        <li>closing(trust==0)->Oh, they are telling me the satellite is going. Goodbye! Goodbye!</li>
+        <li>closing(trust==0)->It is so good to have met you. I know we have not. You know what I mean.</li>
+        <li>closing(trust==0)->Yours, and already thinking of what to say next.</li>
+        <li>closing(trust==0)->Waving, from [town].</li>
+        <li>closing(trust==1)->With love from all of us and the dog.</li>
+        <li>closing(trust==1)->There is more, but the page has ended.</li>
+        <li>closing(trust==1)->Tell me everything next time. Leave nothing out.</li>
+        <li>closing(trust==1)->Everyone says hello. I have left the names off, or it would be another megabyte.</li>
+        <li>closing(trust==1)->Keep well, keep warm, keep writing!</li>
+        <li>closing(trust==1)->Yours, talking still as they seal it.</li>
+        <li>closing(trust==2)->With so much love that our operator has asked me to send it in parts.</li>
+        <li>closing(trust==2)->Your friend, your very great friend.</li>
+        <li>closing(trust==2)->Hug somebody at [home] for me. Anybody. You choose.</li>
+        <li>closing(trust==2)->I will stop now. I will not stop. I have stopped.</li>
+        <li>closing(trust==2)->Till the next one, and I am counting.</li>
+        <li>closing(trust==2)->All my love, and the twins wave too.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ==================== Dry ==================== -->
+  <Phobos.Radio.JointMannerDef>
+    <defName>PhobosRadio_MannerDry</defName>
+    <label>dry</label>
+    <description>Pretends not to be enjoying this at all.</description>
+    <words>PhobosRadio_WordsDry</words>
+  </Phobos.Radio.JointMannerDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_WordsDry</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>opening(trust==0)->To whoever does the work at [home]: so this is what you people do all day.</li>
+        <li>opening(trust==0)->[home]. Your papers arrived. I had nothing else on.</li>
+        <li>opening(trust==0)->I am [researcher]. I am the research department at [town]. I am also the roof committee.</li>
+        <li>opening(trust==0)->[you]. I was told to expect papers from [home]. I was not told to expect good ones.</li>
+        <li>opening(trust==0)->[you]. Somebody here volunteered me for this. I have found out who.</li>
+        <li>opening(trust==0)->To [you], whom I do not know, about a subject nobody here has asked me about in nine years.</li>
+        <li>opening(trust==1)->[you]. I read it. It was not a waste of my evening.</li>
+        <li>opening(trust==1)->[you]. I looked for a mistake and found only two. One of them was mine.</li>
+        <li>opening(trust==1)->[you]. Against my better judgement I am enjoying this.</li>
+        <li>opening(trust==1)->[you]. More papers. I shall try to contain myself.</li>
+        <li>opening(trust==1)->[you]. I see you are still alive. So is the project. Both are to your credit.</li>
+        <li>opening(trust==1)->[you]. I have been accused of smiling at your last page. I deny it.</li>
+        <li>opening(trust==2)->[you]. I have started saying "we". Please do not mention it.</li>
+        <li>opening(trust==2)->[you]. If you ever stop writing I shall have to talk to the people here.</li>
+        <li>opening(trust==2)->[you]. I put your last page on the wall. It covers a crack.</li>
+        <li>opening(trust==2)->[you]. I have told nobody that I look forward to these. You are now somebody.</li>
+        <li>opening(trust==2)->[you]. They asked me who my friends are, for a form. I put [home]. There was only the one line.</li>
+        <li>opening(trust==2)->[you]. I had an idea at three in the morning and you were not here to be woken for it. Inconvenient.</li>
+
+        <li>remark->The council asked what this is for. I told them morale.</li>
+        <li>remark->My assistant has resigned again. I expect them back by supper.</li>
+        <li>remark->I was asked to add something cheerful. Consider it added.</li>
+        <li>remark->The bench here has three legs and a book. It is a good book. I would like it back one day.</li>
+        <li>remark->There was an explosion, but not in this, so I mention it only for the record.</li>
+        <li>remark->We have a saying here about hard work. I have forgotten it, and nobody minds.</li>
+        <li>remark(trust!=0)->Your handwriting has improved. It may be that my eyes have not.</li>
+        <li>remark(trust==2)->I was asked who taught me to lay out a page like this. I said a place called [home]. It seemed simplest, and it was true.</li>
+
+        <li>closing(trust==0)->Regards, such as they are.</li>
+        <li>closing(trust==0)->Yours, until the roof goes.</li>
+        <li>closing(trust==0)->I expect we shall write again. One does.</li>
+        <li>closing(trust==0)->That is the end. I thought you should know.</li>
+        <li>closing(trust==0)->Yours, under protest.</li>
+        <li>closing(trust==0)->Faithfully, or near enough.</li>
+        <li>closing(trust==1)->Regards. Slightly warmer than last time. Do not read into it.</li>
+        <li>closing(trust==1)->Yours, with something like enthusiasm.</li>
+        <li>closing(trust==1)->Do carry on. It passes the time.</li>
+        <li>closing(trust==1)->Yours, until somebody needs the roof looked at.</li>
+        <li>closing(trust==1)->I have nothing to add, so I have not.</li>
+        <li>closing(trust==1)->Until the next, which I shall also pretend to be surprised by.</li>
+        <li>closing(trust==2)->Yours. I mean that, which is annoying.</li>
+        <li>closing(trust==2)->Stay alive. It would be a great deal of work to find another one.</li>
+        <li>closing(trust==2)->Affectionately. There, it is written down. Burn this.</li>
+        <li>closing(trust==2)->Your friend, according to the form.</li>
+        <li>closing(trust==2)->Regards, the good ones. I had been saving them.</li>
+        <li>closing(trust==2)->Yours, whatever the weather does to the roof.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+</Defs>

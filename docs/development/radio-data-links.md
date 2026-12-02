@@ -10,8 +10,9 @@ idea on the mod's own link figures ([the mock-up page](#the-mock-up-page)). The 
 ([the answers](#questions-for-the-owner)), and said "Go ^ ^" to slices 1 and 2 the same day. **What comes next was chosen by card the same
 day** ([the second and third rounds](#the-cards-of-the-second-and-third-rounds)): the backbone, with data taking channels first (both built), then the
 owner's hard-core mode. Slices 6 and 7 are not built. **Joint research with friendly towns** (rows DL58 to DL81,
-[its section](#joint-research-with-friendly-towns)) is recorded on the owner's word of 3 Dec 2026 and not built; its ten cards are answered,
-and [its mock-up page](#the-joint-research-mock-up) is made.
+[its section](#joint-research-with-friendly-towns)) is the owner's idea of the same day, its ten cards answered and
+[its mock-up page](#the-joint-research-mock-up) made; **its first slice, J1, is built in 0.160.0**
+([as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)) and not yet tested in game; J2 to J5 wait for the owner's word.
 
 The owner, 3 December 2026: "I want to explore the idea of adding bitrate, downloads, uploads, etc. to our radio mod for Rimworld but
 I'm not sure how to go about it. What can you suggest along these lines to help me explore how this could possibly work? This is
@@ -264,7 +265,8 @@ the radio's rule: **a picture that is off, or whose thing is not selected, costs
 
 ### Group I. Joint research with friendly towns
 
-Recorded on the owner's word of 3 Dec 2026; **nothing here is built**. The reasoning, the figures and what was read are in
+Recorded on the owner's word of 3 Dec 2026. **DL58 to DL62, DL65 and DL66 are built** (Radio Framework 0.160.0,
+[as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)); the rest is a proposal. The reasoning, the figures and what was read are in
 [its section](#joint-research-with-friendly-towns). Two more marks are used in this group: **[G]** read from the game's own code for this
 record (build 1.7.9805), **[RC]** read from Research Commission's code and summarised in our words.
 
@@ -440,7 +442,8 @@ The owner's card of 3 Dec 2026 chose all four [O]. **Each limit is the agent's**
 
 ## Joint research with friendly towns
 
-**Recorded 3 Dec 2026 on the owner's word; nothing is built, and nothing here is tested.** The rows are
+**Recorded 3 Dec 2026 on the owner's word. Slice J1 is built** ([as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)), **and not yet
+tested in game; the rest is a proposal.** The rows are
 [group I](#group-i-joint-research-with-friendly-towns); the cards and the owner's answers are
 [below](#the-cards-on-joint-research).
 
@@ -712,7 +715,7 @@ Graded as `external/phobos-modkit/rules/designs.md` asks; each grade is the agen
 
 ### Joint research: an order of slices (agent's lean)
 
-Each waits for the owner's word.
+Each waits for the owner's word. **J1 is built** ("Go ahead with the first slice", 3 Dec 2026 [O]).
 
 | Slice | What | Rows |
 | --- | --- | --- |
@@ -913,6 +916,43 @@ The owner's word, after a geostationary satellite read only "No powered station 
 - **The station named** is the one that comes nearest, at the highest moment of a pass [A]. **Changes nothing about who hears whom.**
 - **Cost:** one link budget for each antenna, once a rare tick, only while such a window is open or mail waits on it. Not measured.
 
+## Slice J1, as built (Radio Framework 0.160.0, 3 Dec 2026)
+
+DL58 to DL62, DL65 and DL66: [joint research](#joint-research-with-friendly-towns) by mail with one named researcher a town, its one ask bench work. It leans on no
+[relay](radio-advice-and-relays.md#relays) of its own: the mail satellites carry it. No Harmony patch.
+
+| Part | Where | As built |
+| --- | --- | --- |
+| The sums | `src/PhobosFramework/Rules/JointWorkRule.cs` (Framework 0.411.0) | Game-free, tested: trust, share, what is measured, a round's size and time, the most a partner does, the ask, and how long a project takes alone and together. A test holds the mock-up's finding: never more than four hours slower than alone |
+| Partners, rounds, letters | `Services/JointResearch.cs` | Saved. Once a game hour the colony's own work is counted, and a round goes by itself when there is enough |
+| Measured, never claimed (DL61) | `JointResearch.Count` | The smaller of what the project gained and what the colonists' own research records gained. Each hour counts for one project. Where nothing writes those records, the project's gain stands |
+| A round is mail (DL59) | `SatelliteMailDef.fromItsOwnWindow`, `SatelliteMail.SendSized` | A piece can now have a size of its own. The passes, memory, channels and waiting are the mail's, unchanged |
+| At the bench (DL60) | `Work/JointResearchJobs.cs` | Research work above ordinary research: notes are read in first, then the town's own problem |
+| The researcher (DL65) | `JointResearchers` in `Services/JointLetters.cs` | A name from the faction's own people, and one of four manners, from the town's number and the world's seed. Saved once worked with. The signature is a QSL card's |
+| The letters (DL66) | `JointLetters`, `Defs/Radio/JointResearch.xml` | The game's grammar over our rule packs: six openings and six closings for each manner and degree of trust. `tests/test_joint_letters.py` puts every letter together in every state |
+| The window | `UI/Window_JointResearch.cs` | Opened from the mail window. It says what a project would gain before it is begun, and the one thing it waits for |
+
+**The figures** are [the table's](#joint-research-the-figures-all-authored), in the radio's rules Def (`jointWork` and the fields beside it), so XML can change them. Without
+fields (J2) a town's share is 0.40, and 0.55 at full trust.
+
+- **Added by the agent, for the owner to revise** [A]. A faction needs a goodwill of 10 before its towns begin. Finishing a project together gives 6 goodwill, once; what has no
+  room under 100 is remembered as [a favour](radio-help-and-favours.md), as every thanks for help is. A finished
+  project's **last word** is sent for when no round is away: 1 MB, no work in it, and a letter comes back. Rounds go by themselves unless the player unticks it for that partner. At
+  most 40 letters are kept from each researcher. Every word of the letters.
+- **Changed from the record, and why** [A]:
+  - **Letters are kept as written**, not as a seed, so that a letter reads the same after its words are changed or a mod is gone.
+  - **The ask is counted in points of bench work**, not in hours, so a slow researcher is not asked for less than a quick one. The window gives it in hours of the best researcher.
+  - **Left-over work and points wait for the next project with the same researcher**, since fields come in J2.
+  - **Work not sent, points left over and the ask belong to the partner**, so letting a project go loses nothing and settles nothing.
+  - **A project whose mod is removed** is let go without a line saying so: its name is gone from the save by then.
+- **Simplifications, labelled.** The town's researcher is a name and a manner, not a person on the world map. The town's weather in a letter is its season's usual temperature. The
+  hours shown take the home's best researcher to be at the bench for eight hours a day.
+- **Not read or tried.** Research mods that change how bench work is done ([the limits above](#any-mods-research)).
+- **Cost, as built.** Nothing with no partner. With a project under way, once a game hour: each colonist's research record and a few sums. A researcher looking for work reads a list
+  of partners. A letter is one run of the grammar. The window reads its state once a second, and its lists once a game hour. **Not measured yet.**
+- **Risk** (`designs.md`): low. Papers aboard a satellite that dies are lost, and the work in them goes back to be sent again. One setting, **Research together with friendly towns**, on.
+- **What J2 needs:** a field for a project and fields for a town, read in `JointWorkRule.Share`; and the papers.
+
 ## The cards as put
 
 | Card | Options offered | Chosen |
@@ -970,6 +1010,7 @@ The last answer says what comes first, not when: building waits for the owner's 
   mod's research; papers through a project's run and the folder for them; and the ten answers in [its cards](#the-cards-on-joint-research).
 - **The agent's, on joint research:** rounds, measured bench work, every figure and its correction after the mock-up, the fields, the checks against abuse, three papers a project, 2% a
   paper, 24 papers a folder, and the order of its slices.
+- **The agent's, in slice J1:** what its section lists as added and as changed from the record.
 - **The agent's, in slice 5:** what its section lists as changed from the card; the levels of 8; four hours of desk work each; the paper; the sizes and the experience.
 
 ## Commands to run again

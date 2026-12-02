@@ -487,6 +487,15 @@ public class RadioRulesDef : Def
     /// <summary>How long printing what came as data takes at the desk, in game hours.</summary>
     public float dataPrintHours = 1f;
 
+    // Joint research with towns (Radio 0.160.0; docs/development/radio-data-links.md, "Joint research: the figures"). Every figure authored, for the owner to revise.
+    /// <summary>What each side does, how big a round is, how long it takes and what is asked back.</summary>
+    public Phobos.Framework.Rules.JointWorkFigures jointWork = new();
+    /// <summary>The least goodwill at which a faction's towns take a project up with the colony, and what finishing one together gives.</summary>
+    public int jointResearchGoodwillLeast = 10;
+    public int jointResearchGoodwill = 6;
+    /// <summary>The hours a day somebody is taken to be at the bench, for what a project would gain.</summary>
+    public float jointBenchHoursADay = 8f;
+
     // Margin bands, in dB, above which each outcome starts.
     public float marginalDb = 0f;
     public float workableDb = 6f;

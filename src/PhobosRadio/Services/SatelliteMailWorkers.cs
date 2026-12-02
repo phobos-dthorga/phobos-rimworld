@@ -35,6 +35,12 @@ public class SatelliteMailWorker
     /// <summary>Its answer is home.</summary>
     public virtual void Answered(Map home, Settlement town) { }
 
+    /// <summary>The same with the piece itself, for a kind whose pieces are not all alike (Radio 0.160.0).</summary>
+    public virtual void Answered(SatelliteMailItem item, Map home, Settlement town) => Answered(home, town);
+
+    /// <summary>A piece to a town will not be answered after all (Radio 0.160.0): called back, lost with its satellite, or the town is no more or will not talk.</summary>
+    public virtual void Lost(SatelliteMailItem item) { }
+
     /// <summary>It was handed to the station, for another home.</summary>
     public virtual void SentHome(Map home, Map there) { }
 

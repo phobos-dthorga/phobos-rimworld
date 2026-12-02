@@ -25,6 +25,19 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.411.0] - 2026-12-03 - Draft
+
+The sums for work shared with a partner far away (for the radio's joint research, 3 Dec 2026). Not yet tested in game.
+
+### Added
+
+- **For modders: work shared in rounds**, as figures a Def can hold and rules that name no game: how much a partner adds, the most they do, what they ask back, and how long a
+  project takes alone and together. D'thorga Radio Framework 0.160.0 is its first user. Nothing in play changes by itself.
+
+### Save compatibility
+
+- Nothing is saved.
+
 ## [0.410.0] - 2026-12-03 - Draft
 
 Fitted upgrades weigh what they are made of (for the owner's word of 3 Dec 2026 that antennas can be packed up and moved). Not yet tested in game.

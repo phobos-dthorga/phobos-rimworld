@@ -36,8 +36,11 @@ public sealed class SatelliteMailItem : IExposable, IMailPiece, ILoadReferenceab
     /// <summary>When its satellite was last chosen, in ticks: one not yet on its way up looks again now and then.</summary>
     public int chosenTick = -99999;
 
-    public double RequestBits => def?.RequestBits ?? 0;
-    public double ReplyBits => def?.ReplyBits ?? 0;
+    /// <summary>A size of its own each way, in kilobytes (Radio 0.160.0: a round of joint research is as big as its work); nought for its kind's.</summary>
+    public float kilobytes;
+
+    public double RequestBits => kilobytes > 0f ? kilobytes * 8000.0 : def?.RequestBits ?? 0;
+    public double ReplyBits => kilobytes > 0f ? kilobytes * 8000.0 : def?.ReplyBits ?? 0;
     public double AnswerTicks => answerTicks;
     public bool OneWay => def is { oneWay: true };
     public MailStage Stage { get => stage; set => stage = value; }
@@ -51,17 +54,7 @@ public sealed class SatelliteMailItem : IExposable, IMailPiece, ILoadReferenceab
     public Map? FarMap => otherHome is { HasMap: true } there && there.Map.IsPlayerHome ? there.Map : null;
 
     /// <summary>The colony it belongs to, while it stands; a home that has moved on (a gravship) leaves its mail to any other with a station.</summary>
-    public Map? HomeMap
-    {
-        get
-        {
-            if (home is { HasMap: true }) return home.Map;
-            Map? other = null;
-            foreach (Map map in Find.Maps)
-                if (map.IsPlayerHome && map.Parent != otherHome && WorldPlaces.OnSurface(map.Tile) && (other == null || RadioNet.For(map).Stations.Count > 0)) other = map;
-            return other;
-        }
-    }
+    public Map? HomeMap => SatelliteMail.HomeOf(home, otherHome);
 
     public string GetUniqueLoadID() => "PhobosRadioMail_" + id;
 
@@ -78,6 +71,7 @@ public sealed class SatelliteMailItem : IExposable, IMailPiece, ILoadReferenceab
         Scribe_References.Look(ref satellite, "PhobosMailSatellite");
         Scribe_Values.Look(ref answerTicks, "PhobosMailAnswerTicks");
         Scribe_Values.Look(ref sentAt, "PhobosMailSentAt");
+        Scribe_Values.Look(ref kilobytes, "PhobosMailKilobytes");
         Scribe_Values.Look(ref stage, "PhobosMailStage");
         Scribe_Values.Look(ref done, "PhobosMailDone");
         Scribe_Values.Look(ref at, "PhobosMailAt");
@@ -182,6 +176,16 @@ public static class SatelliteMail
         turns.RemoveAll(turn => turn?.def == null || turn.faction == null && turn.home == null);
     }
 
+    /// <summary>The map of a home while it stands; one that has moved on (a gravship) leaves what it had under way to any other with a station.</summary>
+    public static Map? HomeOf(MapParent? home, MapParent? besides = null)
+    {
+        if (home is { HasMap: true }) return home.Map;
+        Map? other = null;
+        foreach (Map map in Find.Maps)
+            if (map.IsPlayerHome && map.Parent != besides && WorldPlaces.OnSurface(map.Tile) && (other == null || RadioNet.For(map).Stations.Count > 0)) other = map;
+        return other;
+    }
+
     // ---- Satellites ----
 
     /// <summary>Every satellite of the player's that carries mail, silent or not.</summary>
@@ -249,7 +253,7 @@ public static class SatelliteMail
     public static IEnumerable<SatelliteMailDef> KindsFor(MapParent far)
     {
         bool ours = OwnHome(far);
-        return Kinds.Where(kind => kind.betweenHomes == ours);
+        return Kinds.Where(kind => kind.betweenHomes == ours && !kind.fromItsOwnWindow);
     }
 
     /// <summary>The towns a home's mail could go to now: those that talk and that some mail satellite also passes over, by the town's name.</summary>
@@ -265,16 +269,21 @@ public static class SatelliteMail
     }
 
     /// <summary>When a kind's answer would be home were it sent now, in ticks from now, counting how long such a town takes on average; null when never.</summary>
-    public static int? Estimate(SatelliteMailDef def, Map home, MapParent far)
+    public static int? Estimate(SatelliteMailDef def, Map home, MapParent far) => Estimate(Draft(def, home, far, def.answerHours.Average), home, far);
+
+    /// <summary>The same for a piece of a size of its own, with how long its town will take (Radio 0.160.0).</summary>
+    public static int? Estimate(SatelliteMailDef def, Map home, MapParent far, float kilobytes, float answerHours) =>
+        Estimate(Draft(def, home, far, answerHours, kilobytes), home, far);
+
+    static int? Estimate(SatelliteMailItem draft, Map home, MapParent far)
     {
-        SatelliteMailItem draft = Draft(def, home, far, def.answerHours.Average);
         double? finish = Way(home, far) is { } way ? MailRule.FinishDirect(draft, BitsPerTick(way)) : Best(draft, home, far)?.Finish;
         return finish is { } at ? Mathf.Max(0, (int)(at - Find.TickManager.TicksAbs)) : null;
     }
 
-    static SatelliteMailItem Draft(SatelliteMailDef def, Map home, MapParent far, float answerHours) => new()
+    static SatelliteMailItem Draft(SatelliteMailDef def, Map home, MapParent far, float answerHours, float kilobytes = 0f) => new()
     {
-        def = def, home = home.Parent, town = OwnHome(far) ? null : far as Settlement, otherHome = OwnHome(far) ? far : null, townName = far.Label, answerTicks = answerHours * GenDate.TicksPerHour, sentAt = Find.TickManager.TicksAbs, At = Find.TickManager.TicksAbs,
+        kilobytes = kilobytes, def = def, home = home.Parent, town = OwnHome(far) ? null : far as Settlement, otherHome = OwnHome(far) ? far : null, townName = far.Label, answerTicks = answerHours * GenDate.TicksPerHour, sentAt = Find.TickManager.TicksAbs, At = Find.TickManager.TicksAbs,
     };
 
     /// <summary>Why a home cannot send anything now, or null.</summary>
@@ -387,15 +396,12 @@ public static class SatelliteMail
         SatelliteMailItem item = Draft(def, home, far, def.answerHours.RandomInRange);
         // What was chosen may have burned or left since the list was drawn: then there is nothing to send.
         if (chosen != null && (item.content = def.Worker.Pack(chosen, home)) == null) return;
-        item.id = nextId++;
-        items.Add(item);
+        HandOver(item, home, far);
         turns.RemoveAll(turn => SameTurn(turn, def, far));
         if (def.everyDays > 0f) turns.Add(new SatelliteMailTurn { def = def, faction = faction, home = ours ? far : null, tick = Find.TickManager.TicksGame });
         if (def.goodwillCost > 0 && faction != null)
             faction.TryAffectGoodwillWith(Faction.OfPlayer, -def.goodwillCost, canSendMessage: true, canSendHostilityLetter: false,
                 reason: SatelliteMailDefOf.PhobosRadio_MailBySatellite);
-        item.byMicrowave = Way(home, far) != null;
-        if (!item.byMicrowave) Choose(item, home, far);
         if (ours) def.Worker.SentHome(home, far.Map);
         else if (far is Settlement town) def.Worker.Sent(home, town);
         string text = (item.byMicrowave ? "PhobosRadioHomes_SentMicrowave".Translate(def.label.Named("KIND"), far.LabelCap.Named("HOME"))
@@ -403,6 +409,37 @@ public static class SatelliteMail
         RadioLog.Add(LogKind(item), text);
         Messages.Message(text, new GlobalTargetInfo(far), MessageTypeDefOf.TaskCompletion, historical: false);
         if (Seen.Wants("radio.mail-sent", null, def.defName)) Seen.Note("radio.mail-sent", null, far.LabelCap + " by " + CarrierOf(item), def.defName);
+    }
+
+    /// <summary>Puts a piece with the rest, and chooses what will carry it.</summary>
+    static void HandOver(SatelliteMailItem item, Map home, MapParent far)
+    {
+        item.id = nextId++;
+        items.Add(item);
+        item.byMicrowave = Way(home, far) != null;
+        if (!item.byMicrowave) Choose(item, home, far);
+    }
+
+    /// <summary>
+    /// Sends a town a piece of a size of its own, for a kind that keeps its own rules about when it may go (Radio 0.160.0: a round of joint research). The
+    /// piece, or null when no satellite would bring an answer back, or this home has too much under way.
+    /// </summary>
+    public static SatelliteMailItem? SendSized(SatelliteMailDef def, Map home, Settlement town, float kilobytes, float answerHours)
+    {
+        if (SizedRefusal(def, home, town, kilobytes, answerHours) != null) return null;
+        SatelliteMailItem item = Draft(def, home, town, answerHours, kilobytes);
+        HandOver(item, home, town);
+        if (Seen.Wants("radio.mail-sent", null, def.defName)) Seen.Note("radio.mail-sent", null, town.LabelCap + " by " + CarrierOf(item), def.defName);
+        return item;
+    }
+
+    /// <summary>Why such a piece cannot go to a town now, or null.</summary>
+    public static string? SizedRefusal(SatelliteMailDef def, Map home, Settlement town, float kilobytes, float answerHours)
+    {
+        if (HomeRefusal(home) is { } why) return why;
+        if (SatelliteRefusal(home) is { } none) return none;
+        if (town.Destroyed || town.Faction is not { } faction || !FactionDoctors.Talks(faction)) return "PhobosRadioMail_WillNotTalk".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        return Estimate(def, home, town, kilobytes, answerHours) == null ? "PhobosRadioMail_NoneServesBoth".Translate(town.LabelCap.Named("TOWN")).Resolve() : null;
     }
 
     static string CarrierOf(SatelliteMailItem item) => item.byMicrowave ? "microwave" : item.satellite?.Label ?? "none";
@@ -424,6 +461,7 @@ public static class SatelliteMail
         if (!CanCancel(item)) return;
         items.Remove(item);
         GiveBack(item);
+        item.def?.Worker.Lost(item);
         // Nothing was asked of them, so nothing is owed: the goodwill comes back and they may be written to at once.
         turns.RemoveAll(turn => SameTurn(turn, item.def, item.Far));
         if (item.def is { goodwillCost: > 0 } def && item.town?.Faction is { } faction)
@@ -462,6 +500,7 @@ public static class SatelliteMail
             if (item.def is { betweenHomes: true } ? item.FarMap != null || item.Stage >= MailStage.DownToHome : item.town != null && (item.Stage >= MailStage.DownToHome || item.town is { Destroyed: false, Faction: { } faction } && FactionDoctors.Talks(faction))) continue;
             items.RemoveAt(i);
             GiveBack(item);
+            item.def?.Worker.Lost(item);
             string text = (item.def is { betweenHomes: true } ? "PhobosRadioHomes_Gone" : "PhobosRadioMail_TownGone")
                 .Translate((item.def?.label ?? "?").Named("KIND"), item.townName.Named("TOWN")).Resolve();
             RadioLog.Add(LogKind(item), text);
@@ -591,6 +630,7 @@ public static class SatelliteMail
             foreach (SatelliteMailItem item in with)
             {
                 items.Remove(item);
+                item.def?.Worker.Lost(item);
                 // They may be written to again at once: it was not their doing.
                 turns.RemoveAll(turn => SameTurn(turn, item.def, item.Far));
                 item.content?.Destroy();
@@ -605,17 +645,26 @@ public static class SatelliteMail
 
     static void Arrived(SatelliteMailItem item)
     {
-        if (item.def is not { } def || item.HomeMap is not { } home) return;
+        if (item.def is not { } def) return;
+        if (item.HomeMap is not { } home)
+        {
+            def.Worker.Lost(item);
+            return;
+        }
         if (def.betweenHomes)
         {
             if (!item.OneWay && item.FarMap is { } there) def.Worker.AnsweredHome(home, there);
             return;
         }
-        if (item.town is not { } town) return;
+        if (item.town is not { } town)
+        {
+            def.Worker.Lost(item);
+            return;
+        }
         if (def.goodwillGain > 0 && town.Faction is { } faction && FactionDoctors.Talks(faction))
             faction.TryAffectGoodwillWith(Faction.OfPlayer, def.goodwillGain, canSendMessage: false, canSendHostilityLetter: false,
                 reason: SatelliteMailDefOf.PhobosRadio_MailBySatellite);
-        def.Worker.Answered(home, town);
+        def.Worker.Answered(item, home, town);
         if (item.satellite is not { } satellite) return;
         double hours = (item.At - item.sentAt) / GenDate.TicksPerHour;
         if (Seen.Wants("radio.mail-home", null, def.defName))
@@ -746,18 +795,22 @@ public class GameComponent_PhobosSatelliteMail : GameComponent
     public GameComponent_PhobosSatelliteMail(Game game)
     {
         SatelliteMail.Clear();
+        JointResearch.Clear();
         HomePrinting.Clear();
         DeskWork.Clear();
     }
 
     public override void GameComponentTick()
     {
-        if (Find.TickManager.TicksGame % SatelliteMail.LookTicks == 131) SatelliteMail.Look();
+        int now = Find.TickManager.TicksGame;
+        if (now % SatelliteMail.LookTicks == 131) SatelliteMail.Look();
+        if (now % JointResearch.LookTicks == 407) JointResearch.Look();
     }
 
     public override void ExposeData()
     {
         SatelliteMail.ExposeData();
+        JointResearch.ExposeData();
         HomePrinting.ExposeData();
         DeskWork.ExposeData();
     }

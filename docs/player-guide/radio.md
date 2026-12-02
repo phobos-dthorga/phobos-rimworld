@@ -725,7 +725,8 @@ When a town's healer or builder is gone and they ask for someone to come, the le
 **A faction at 100 goodwill cannot think better of you, so it owes you instead** (from 0.159.0). Goodwill you earn by helping them that has
 no room is remembered, and **every 12 is one favour: a trader caravan for nothing**.
 
-- **What counts**: going to a town that asked, an hour on the radio for a neighbour, and messages passed on. One journey at 100 goodwill earns
+- **What counts**: going to a town that asked, an hour on the radio for a neighbour, messages passed on, and (from 0.160.0) a
+  [research project](#research-together-with-a-town-from-01600) finished together. One journey at 100 goodwill earns
   a whole favour; hours on the radio add up to one. Chats and check-ins do not count.
 - **To use it**: call them by radio and ask for a trader caravan, which says **free, as a favour**; or ask a visiting trader, where your
   radio cannot reach the faction. They must still be an ally, and the usual wait between caravans stands.
@@ -1130,6 +1131,37 @@ they arrive.
 - **Show passes** (on the silo, on any satellite, or in the mail window) draws each satellite crossing your sky: the arc it takes, the speed of its data
   beneath, and what the pass carries down and up. **Carries most first** puts the best passes at the top.
 - Mail goes to other factions' towns that are willing to talk, and [between your own homes](#data-between-your-own-homes-from-01530).
+- Not yet tested in game.
+
+### Research together with a town (from 0.160.0)
+
+**You need satellite mail working first**: a satellite that passes over you and the town, and a research bench with power. The town's faction must have a goodwill of 10 or more.
+
+1. Press **Mail and data** on a station, then **Joint research**.
+2. Pick a town. Each has **one researcher**, with a name and a manner of their own.
+3. Pick a project. The window says **how long it would take alone and together**. Press **Begin together**.
+4. **Research that project as you always do.** When a tenth of it has been done at the bench, the work goes up as papers, by itself.
+5. The town works on it for eight hours to a day and a half, and sends **notes and a letter**.
+6. A researcher **reads the notes in** at a bench, for half an hour, and the project gains points. This is ordinary Research work, and comes first.
+
+| What | How much |
+| --- | --- |
+| What their notes add | **40%** of the bench work you sent, rising to **55%** as they come to know you |
+| The most they do of one project | 40%. The rest is yours |
+| What they ask back | Bench work on a problem of their own, worth **15%** of what their notes gave. **The next round waits for it** |
+| How big a round is | 50 kB for each point of work, each way: 1 MB at least, 64 MB at most |
+| When you finish one together | 6 goodwill (or [towards a favour](#favours-owed-to-you) at 100), and a last letter |
+
+- **It pays most on big projects, and over several with the same researcher.** A small project may be done before a round can come back; the window says so.
+- **A faster link helps**: a **data modem**, a better antenna, or a second mail satellite. A colony that researches quickly needs it most.
+- **Nothing is lost if the link is broken.** Rounds wait. If a satellite fails with your papers aboard, the work in them is sent again.
+- **Work left over is kept**: what you had not sent yet, and points of theirs that came too late, go to the next project you share with the same researcher.
+- **One project for each researcher, and one researcher for each project.** You may work with several towns at once.
+- **Which projects?** Any you could begin now at a bench of yours, from any mod, if the town's faction is at least as advanced as the project. Anomaly's knowledge projects cannot be shared.
+- **Only your own bench work counts.** Progress from a techprint, or research bought some other way, is never sent.
+- **Choose when to send**: untick **Send rounds without asking**, and press **Send a round now** when it suits you.
+- **The letters stay in the window**, up to 40 from each researcher.
+- Turn it off in mod settings (Calling page, **Research together with friendly towns**). What was under way is kept.
 - Not yet tested in game.
 
 ### Data between your own homes (from 0.153.0)

@@ -88,6 +88,14 @@ public static class RadioDebugActions
     [DebugAction(Category, "Satellite mail: finish this leg", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void FinishMailLegs() => Log.Message($"[PhobosRadio] Satellite mail moved on one leg; {SatelliteMail.FinishLegs()} piece(s) still under way.");
 
+    /// <summary>Radio 0.160.0: gives every joint project the bench work its next round needs, for testing.</summary>
+    [DebugAction(Category, "Joint research: gather a round", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void GatherJointRound() => Log.Message($"[PhobosRadio] Work for a round gathered in {JointResearch.GatherNow()} joint project(s).");
+
+    /// <summary>Radio 0.160.0: writes two letters of every manner, at each degree of trust, to the log, so the words can be read without waiting for them.</summary>
+    [DebugAction(Category, "Joint research: log sample letters", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void LogJointLetters() => Log.Message("[PhobosRadio]\n" + JointLetters.Samples(Find.CurrentMap));
+
     /// <summary>Radio 0.36.0: a neighbour asks now, for testing, if any can (the letter, as by chance).</summary>
     [DebugAction(Category, "Neighbour asks for help now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void NeighbourAsksNow() => RadioNeighbours.TryAsk(forced: true);

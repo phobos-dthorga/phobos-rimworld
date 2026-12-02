@@ -243,6 +243,14 @@
       "goodwill remembered towards one": [{"key": "radio.favour", "variant": "towards"}]}},
     "1072": [{"key": "radio.runner", "variant": "by radio"}],
     "1065": [{"key": "radio.noise-culprit"}],
+    "1066": [{"key": "radio.joint-started"}],
+    "1067": {"parts": {
+      "the papers sent": [{"key": "radio.joint-sent", "expect": {"work": "> 0", "part": "> 0"}}],
+      "a letter back": ["radio.joint-letter"]
+    }},
+    "1068": [{"key": "radio.joint-read", "expect": {"points": "> 0"}}],
+    "1069": [{"key": "radio.joint-ask-done", "expect": {"points": "> 0"}}],
+    "1071": [{"key": "radio.joint-finished", "expect": {"theirShare": "> 0"}}],
     "1064": {"parts": {"a door standing by": [{"key": "radio.machine-standby", "variant": "Mostly"}],
       "a bench with nobody at it": [{"key": "radio.machine-standby", "variant": "Unattended"}],
       "a turret with no target": [{"key": "radio.machine-standby", "variant": "NoTarget"}],

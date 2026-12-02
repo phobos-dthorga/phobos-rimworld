@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.159.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.160.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -150,6 +150,9 @@ figures are here.
   back; a transfer pauses when it sets and goes on at its next pass. **What is aboard when a satellite dies is lost.** The passes window shows each
   satellite crossing your sky and what the pass carries. From 0.150.0 mail uses the channels your calls leave free, or the pauses between them; **calls
   always come first**.
+- **Research together with friendly towns (0.160.0)**: share a project by satellite mail with a town's named researcher. They add to the bench work your
+  people do and write letters as they go; in return they ask for a little bench work. Works with any mod's bench research
+  ([the guide](../../docs/player-guide/radio.md#research-together-with-a-town-from-01600)).
 - **Microwave links (0.152.0)**: dishes aimed at each other join your homes, relay masts and relay posts, at up to 336 Mbit/s. Calls cross
   them clearly, and up to twelve links in a row count as one hop. **Rain slows the fast bands and can cut them.** One dish serves one other dish, so a place in the
   middle needs two.

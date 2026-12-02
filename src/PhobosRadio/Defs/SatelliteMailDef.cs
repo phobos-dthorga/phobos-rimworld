@@ -37,6 +37,8 @@ public class SatelliteMailDef : Def
     public int goodwillCost;
     /// <summary>The fewest days between two of this kind to one faction.</summary>
     public float everyDays = 1f;
+    /// <summary>It is sent from a window of its own (Radio 0.160.0: a round of joint research), so it is not among the kinds to choose from.</summary>
+    public bool fromItsOwnWindow;
     /// <summary>Where it stands in the window's list, the lowest first.</summary>
     public int order;
     /// <summary>Its picture: a texture's path, or the picture of a thing.</summary>

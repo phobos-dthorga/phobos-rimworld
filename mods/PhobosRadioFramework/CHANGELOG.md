@@ -23,6 +23,29 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The README is slimmer**: what the mod needs, its real gotchas, what it adds with its figures, its settings and links; the
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
+## [0.160.0] - 2026-12-03 - Draft
+
+Research together with friendly towns, by satellite mail (the owner's idea of 3 Dec 2026; slice J1). Needs D'thorga Framework 0.411.0. Not yet tested in game.
+
+### Added
+
+- **Share a research project with a friendly town.** Press Mail and data on a station, then Joint research. Research as you always do: your people's bench work goes up as papers, the
+  town works on it, and the notes that come back add two fifths of that work to the project, or more once they know you.
+- **The window says what a project would gain before you begin**: the time alone, the time together, and how many rounds. A good link and bigger projects gain most.
+- **One named researcher in each town**, with a manner of their own. They remember you from project to project, and their help grows as they do.
+- **A letter with every set of notes**, about what really happened: the project, who did the work, the weather, how long the mail took. They are kept in the window, signed.
+- **They ask a little back**: some bench work on a problem of their own, about a seventh of what their notes were worth. The next round waits for it.
+- **Finishing a project together** gives 6 goodwill, and a last letter. At 100 goodwill it counts towards a favour.
+- **Any mod's research can be shared** if the game says it can be begun now and it is worked on at a bench. Anomaly's knowledge projects are not.
+- **A setting, Research together with friendly towns**, on the Calling page, on.
+- **For modders:** a researcher's manner is a Def with a rule pack, and a kind of mail may be sent from a window of its own. See the modders' page.
+
+The letters' words are agent-authored and wait for the owner's review.
+
+### Save compatibility
+
+- Safe to add to a running colony. Removing the mod loses the letters and any project's partner; the research done stays.
+
 ## [0.159.0] - 2026-12-03 - Draft
 
 A middle way when a town asks for someone to come, and something in return from a faction that already thinks the best of you (the owner's ideas of 3 Dec 2026). Not yet tested in game.

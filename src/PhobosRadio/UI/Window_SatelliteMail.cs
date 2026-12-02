@@ -245,8 +245,16 @@ public class Window_SatelliteMail : Window
     void Kinds(Rect rect)
     {
         Widgets.BeginGroup(rect);
+        bool joint = JointResearch.Offered;
         float y = PhobosRows.SectionBar(0f, rect.width, SatelliteTextures.Mail, place == null ? "PhobosRadioMail_SectionSend".Translate().Resolve()
-            : "PhobosRadioMail_SectionSendTo".Translate(place.LabelCap.Named("TOWN")).Resolve());
+            : "PhobosRadioMail_SectionSendTo".Translate(place.LabelCap.Named("TOWN")).Resolve(), rightReserve: joint ? 160f : 0f);
+        // Radio 0.160.0: research together with a town has a window of its own, opened at the town chosen here.
+        if (joint)
+        {
+            var open = new Rect(rect.width - 154f, 1f, 150f, 23f);
+            if (Widgets.ButtonText(open, "PhobosRadioJoint_Button".Translate())) Window_JointResearch.Open(home, place as Settlement);
+            TooltipHandler.TipRegion(open, "PhobosRadioJoint_ButtonTip".Translate());
+        }
         var outer = new Rect(0f, y, rect.width, rect.height - y);
         var view = new Rect(0f, 0f, rect.width - 16f, kinds.Count * KindHeight);
         Widgets.BeginScrollView(outer, ref kindsScroll, view);

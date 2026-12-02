@@ -22,6 +22,13 @@ Everything is a Def:
   `goodwillCost`, `everyDays`, a picture (`iconPath` or `iconThing`), its `replies` and `books`, and a `workerClass` (a
   `Phobos.Radio.Services.SatelliteMailWorker`: `Refusal`, `Sent` and `Answered`). Shipped ones: `SatelliteMailLetter`, `SatelliteMailPicture` and
   `SatelliteMailBook`.
+- **A kind of mail sent from a window of its own** (0.160.0) is the same Def with `fromItsOwnWindow`: the mail window does not offer it, and code sends it with
+  `SatelliteMail.SendSized`, each piece of a size of its own. Its worker may act when an answer is home (`Answered` with the piece, the home and the town) and when a piece will not
+  come back (`Lost`). Shipped one: `SatelliteMailJointResearch`.
+- **How a town's researcher writes** (0.160.0) is a `Phobos.Radio.JointMannerDef`: a `label`, a `commonality`, and `words`, a rule pack with their `opening`, `remark` and `closing`. The
+  lines may use the round's facts (`[project]`, `[colonist]` and others) and ask about them (`trust==2`, `slow==true`); the Def's summary in the source lists both. Give six openings and six
+  closings for each trust. **What a round is worth** and the rest of its figures are `jointWork`, `jointResearchGoodwillLeast`, `jointResearchGoodwill` and
+  `jointBenchHoursADay` in `RadioRulesDef`.
 - **A kind of mail between the player's own homes** (0.153.0) is the same Def with `betweenHomes`: by microwave where links join the homes, else by satellite. `oneWay` means no
   answer comes back; `printCosts` is what printing it takes, any one of them; `sendingTakesIt` means the thing itself goes. Its worker gives the things to choose from (`Choices`),
   makes what crosses (`Pack`), and acts when it is there (`Reached`, with `HomePrinting.Take` for a thing to print) or answered (`AnsweredHome`). Shipped ones:
@@ -463,7 +470,8 @@ vehicle](../vehicle-systems-modding.md#a-fitting-for-your-own-vehicle) and [Part
 ## Dev actions
 
 With dev mode on, under **Actions → Phobos Radio**: log the selected pawns' sheets, log the noise at a cell, recompute the net
-now, and time one whole coverage pass of the selected station or antenna (it pauses the game while it runs).
+now, and time one whole coverage pass of the selected station or antenna (it pauses the game while it runs). For joint research: gather
+a round's bench work at once, and write sample letters of every manner to the log.
 
 ## Rebuilding
 

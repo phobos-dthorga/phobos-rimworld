@@ -1,0 +1,150 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using Phobos.Radio.Physics;
+using RimWorld;
+using RimWorld.Planet;
+using Verse;
+using Verse.Grammar;
+
+namespace Phobos.Radio.Services;
+
+/// <summary>Who does the research in a town: their name and how they write.</summary>
+public sealed record JointResearcher(string Name, JointMannerDef? Manner);
+
+/// <summary>
+/// The one researcher each town has (Radio 0.160.0; docs/development/radio-data-links.md, DL65), made from the town's own number and the world's seed, so a town's
+/// is the same whenever it is asked about. Their name is of their faction's own people. Once a project is begun with them, the name is saved with it.
+/// <para>Cost: a name made once a town a session, when its row is first shown.</para>
+/// </summary>
+public static class JointResearchers
+{
+    static readonly Dictionary<int, JointResearcher> known = new();
+
+    public static void Clear() => known.Clear();
+
+    public static int SeedOf(Settlement town) => Gen.HashCombineInt(town.ID, Find.World.info.Seed);
+
+    public static JointResearcher Of(Settlement town)
+    {
+        if (JointResearch.PartnerOf(town) is { } partner) return new JointResearcher(partner.researcher, partner.manner);
+        if (known.TryGetValue(town.ID, out JointResearcher? person)) return person;
+        Rand.PushState(SeedOf(town));
+        try
+        {
+            return known[town.ID] = new JointResearcher(NameFor(town.Faction), DefDatabase<JointMannerDef>.AllDefsListForReading.RandomElementByWeightWithFallback(manner => manner!.commonality));
+        }
+        finally
+        {
+            Rand.PopState();
+        }
+    }
+
+    static string NameFor(Faction? faction)
+    {
+        Gender gender = Rand.Bool ? Gender.Female : Gender.Male;
+        CultureDef? culture = faction?.ideos?.PrimaryCulture ?? faction?.def.allowedCultures?.FirstOrDefault();
+        Name name = PawnBioAndNameGenerator.GenerateFullPawnName(ThingDefOf.Human, primaryCulture: culture, gender: gender, forceNoNick: true);
+        return name is NameTriple { First.Length: > 0, Last.Length: > 0 } full ? full.First + " " + full.Last : name.ToStringShort;
+    }
+}
+
+/// <summary>
+/// A researcher's letters (DL66): put together by the game's grammar from rule packs in XML, and fed what really happened. Written once, when the notes come home,
+/// and kept as written. A line comes back only when every other that fits has been used as often (<see cref="JointPartner.used"/>).
+/// <para>Cost: one run of the grammar a letter.</para>
+/// </summary>
+public static class JointLetters
+{
+    /// <summary>Days from sending to notes home after which a round counts as slow in a letter (authored).</summary>
+    const float SlowDays = 4f;
+
+    /// <summary>Prefers the lines this researcher has used least. Facts (a name, a time) are not lines, and are not remembered.</summary>
+    sealed class Least(Dictionary<int, int> used, HashSet<string> facts) : GrammarRequest.ICustomizer
+    {
+        static int KeyOf(Rule rule) => GenText.StableStringHash(rule.keyword + "|" + rule.Generate());
+
+        public int PriorityBucket(Rule rule) => 1000000 - used.GetValueOrDefault(KeyOf(rule));
+        public void Notify_RuleUsed(Rule rule)
+        {
+            if (!facts.Contains(rule.keyword)) used[KeyOf(rule)] = used.GetValueOrDefault(KeyOf(rule)) + 1;
+        }
+        public bool ValidateRule(Rule rule) => true;
+    }
+
+    internal static string Write(JointPartner partner, JointRound round, SatelliteMailItem item, Map home, bool done)
+    {
+        float days = (Find.TickManager.TicksAbs - item.sentAt) / (float)GenDate.TicksPerDay;
+        return Write(partner, round.project, round.colonist, round.worth, done, days, item.satellite, home, Gen.HashCombineInt(partner.id * 397 + partner.rounds, (int)item.sentAt));
+    }
+
+    static string Write(JointPartner partner, ResearchProjectDef? project, string colonist, float worth, bool done, float days, WorldObject_PhobosSatellite? satellite, Map home, int seed)
+    {
+        if (partner.manner?.words is not { } words) return "";
+        Rand.PushState(seed);
+        try
+        {
+            GrammarRequest request = default;
+            request.Includes.Add(JointResearchDefOf.PhobosRadio_JointLetter);
+            request.Includes.Add(words);
+            var facts = new HashSet<string>();
+            void Fact(string name, string? text)
+            {
+                if (!text.NullOrEmpty() && facts.Add(name)) request.Rules.Add(new Rule_String(name, text));
+            }
+            string? thing = ThingOf(project);
+            Fact("researcher", partner.researcher);
+            Fact("colonist", colonist);
+            Fact("home", home.Parent.Label);
+            Fact("town", partner.townName);
+            Fact("faction", partner.faction?.Name);
+            Fact("project", project?.label);
+            Fact("thing", thing);
+            Fact("satellite", satellite?.Label);
+            Fact("time", ((int)(days * GenDate.TicksPerDay)).ToStringTicksToPeriod());
+            Fact("weather", home.weatherManager?.curWeather?.label);
+            Fact("hours", JointResearch.HoursText(home, project, partner.asked));
+            float warmth = partner.town is { } town ? GenTemperature.GetTemperatureFromSeasonAtTile(Find.TickManager.TicksAbs, town.Tile) : 15f;
+            void Says(string name, bool is_) => request.Constants[name] = is_ ? "true" : "false";
+            request.Constants["trust"] = (partner.Trust < 0.34f ? 0 : partner.Trust < 1f ? 1 : 2).ToString();
+            Says("hasColonist", !colonist.NullOrEmpty());
+            Says("hasThing", thing != null);
+            Says("cold", warmth < 0f);
+            Says("hot", warmth > 30f);
+            Says("high", satellite is { Geostationary: true });
+            Says("slow", days > SlowDays);
+            Says("done", done);
+            Says("asks", worth > 0f);
+            request.customizer = new Least(partner.used, facts);
+            return GrammarResolver.Resolve("r_letter", request, "PhobosRadio joint letter").Trim();
+        }
+        finally
+        {
+            Rand.PopState();
+        }
+    }
+
+    /// <summary>One thing the project would let the colony make or build, in words; null when it unlocks nothing with a name.</summary>
+    static string? ThingOf(ResearchProjectDef? project) =>
+        project?.UnlockedDefs?.Where(def => def is ThingDef or TerrainDef && !def.label.NullOrEmpty()).RandomElementWithFallback()?.label;
+
+    /// <summary>For testing: two letters of every manner at each degree of trust, on projects that could be begun now.</summary>
+    internal static string Samples(Map home)
+    {
+        var text = new StringBuilder();
+        List<ResearchProjectDef> projects = DefDatabase<ResearchProjectDef>.AllDefsListForReading.Where(JointResearch.Possible).ToList();
+        Settlement? town = Find.WorldObjects.Settlements.FirstOrDefault(each => each.Faction is { IsPlayer: false });
+        if (projects.Count == 0 || town == null) return "No project to write about, or no town to write from.";
+        string colonist = home.mapPawns.FreeColonistsSpawned.FirstOrDefault()?.LabelShort ?? "";
+        foreach (JointMannerDef manner in DefDatabase<JointMannerDef>.AllDefsListForReading)
+            foreach (float sent in new[] { 0f, 1.5f, 3f })
+            {
+                var partner = new JointPartner { town = town, faction = town.Faction, townName = town.Label, researcher = JointResearchers.Of(town).Name, manner = manner, sent = sent, asked = 60f };
+                for (int i = 0; i < 2; i++)
+                    text.AppendLine("--- " + manner.LabelCap + ", " + JointResearch.TrustText(partner.Trust)).AppendLine(Write(partner, projects.RandomElement(), colonist, 100f, i == 1, 1f + 4f * i, null, home,
+                        Rand.Int)).AppendLine();
+            }
+        return text.ToString();
+    }
+}

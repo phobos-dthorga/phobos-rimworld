@@ -604,12 +604,7 @@ public class ITab_RadioLog : StationTab
         if (Seen.Wants("radio.qsl-card-km")) Seen.Note("radio.qsl-card-km", null, card.Call + ": " + card.Tiles + " tiles, " + WorldDistance.Text(WorldDistance.KmOfTiles(card.Tiles)) + " km");
         Text.Font = GameFont.Small;
         // The operator's signature, a pen squiggle seeded by the name (QslArtRule.Signature).
-        var box = new Rect(rect.xMax - 96f, rect.yMax - 30f, 86f, 22f);
-        List<(float X, float Y)> pen = Phobos.Radio.Physics.QslArtRule.Signature(card.Operator);
-        var inkLine = new Color(ink.r, ink.g, ink.b, 0.85f);
-        for (int i = 1; i < pen.Count; i++)
-            Widgets.DrawLine(new Vector2(box.x + pen[i - 1].X * box.width, box.yMax - pen[i - 1].Y * box.height),
-                new Vector2(box.x + pen[i].X * box.width, box.yMax - pen[i].Y * box.height), inkLine, 1.5f);
+        PenSignature.Draw(new Rect(rect.xMax - 96f, rect.yMax - 30f, 86f, 22f), card.Operator, new Color(ink.r, ink.g, ink.b, 0.85f));
         GUI.color = Color.white;
         if (card.Call.Length > 0 && Seen.Wants("radio.qsl-card-drawn", variant: card.Kind.ToString()))
             Seen.Note("radio.qsl-card-drawn", null, card.Call + " " + card.Grid, card.Kind.ToString());

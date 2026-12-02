@@ -1,0 +1,645 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Rules;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.Radio.Services;
+
+/// <summary>Where a round of joint research is. Saved by name.</summary>
+public enum JointRoundStage
+{
+    /// <summary>The papers are on their way, with the town, or on their way back.</summary>
+    Away,
+    /// <summary>The notes are home and wait to be read in at a bench.</summary>
+    Home,
+}
+
+/// <summary>One round: the bench work that was sent, and where it is. Saved.</summary>
+public sealed class JointRound : IExposable
+{
+    /// <summary>The piece of mail that carries it.</summary>
+    public int mail;
+    public float work;
+    public JointRoundStage stage;
+    /// <summary>What it was about, for its letter.</summary>
+    public ResearchProjectDef? project;
+    /// <summary>The colonist who did most of it.</summary>
+    public string colonist = "";
+    /// <summary>The last word on a finished project: no work in it, and no notes come back, only a letter.</summary>
+    public bool last;
+    /// <summary>What its notes are worth, in points, once they are home.</summary>
+    public float worth;
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref mail, "PhobosJointMail");
+        Scribe_Values.Look(ref work, "PhobosJointRoundWork");
+        Scribe_Values.Look(ref stage, "PhobosJointStage");
+        Scribe_Defs.Look(ref project, "PhobosJointRoundProject");
+        Scribe_Values.Look(ref colonist, "PhobosJointColonist", "");
+        Scribe_Values.Look(ref last, "PhobosJointLast");
+        Scribe_Values.Look(ref worth, "PhobosJointWorth");
+    }
+}
+
+/// <summary>A letter from a town's researcher, as it was written. Saved.</summary>
+public sealed class JointLetter : IExposable
+{
+    /// <summary>When it came, in ticks since the year nought.</summary>
+    public long at;
+    /// <summary>The project it was about, as it was called then.</summary>
+    public string about = "";
+    public string text = "";
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref at, "PhobosJointAt");
+        Scribe_Values.Look(ref about, "PhobosJointAbout", "");
+        Scribe_Values.Look(ref text, "PhobosJointText", "");
+    }
+}
+
+/// <summary>A researcher in another faction's town, and all that the colony has done with them. Saved from the first project on.</summary>
+public sealed class JointPartner : IExposable
+{
+    public int id;
+    public Settlement? town;
+    public Faction? faction;
+    public string townName = "?";
+    public string researcher = "?";
+    public JointMannerDef? manner;
+    /// <summary>The home the papers go from and come back to.</summary>
+    public MapParent? home;
+
+    /// <summary>The project under way with them, or null.</summary>
+    public ResearchProjectDef? project;
+    /// <summary>What they have added to it so far, and its progress when the colony's own work was last counted.</summary>
+    public float given, counted;
+    /// <summary>Rounds go by themselves as soon as there is work enough.</summary>
+    public bool sendsItself = true;
+    public JointRound? round;
+
+    /// <summary>Bench work gathered and not yet sent, which outlives a project, and who did it.</summary>
+    public float work;
+    public Dictionary<string, float> by = new();
+    /// <summary>Points of theirs that did not fit in the last project, for the next.</summary>
+    public float held;
+    /// <summary>What they have asked for, in points of bench work, and how much of it is done.</summary>
+    public float asked, askDone;
+    /// <summary>The project whose last word is still to be sent.</summary>
+    public ResearchProjectDef? lastWord;
+    /// <summary>What the work they were last sent was about: their own problem is worked on at its pace.</summary>
+    public ResearchProjectDef? lastAbout;
+
+    /// <summary>Projects' worth of bench work sent to them.</summary>
+    public float sent;
+    public int rounds, finished;
+    public List<JointLetter> letters = new();
+    /// <summary>Which lines they have used, and how often, so that none comes back before its turn.</summary>
+    public Dictionary<int, int> used = new();
+
+    public float Trust => (float)JointWorkRule.Trust(sent, JointResearch.Figures);
+    public bool Owes => asked > 0f && askDone < asked;
+    public Map? HomeMap => SatelliteMail.HomeOf(home);
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref id, "PhobosJointId");
+        Scribe_References.Look(ref town, "PhobosJointTown");
+        Scribe_References.Look(ref faction, "PhobosJointFaction");
+        Scribe_Values.Look(ref townName, "PhobosJointTownName", "?");
+        Scribe_Values.Look(ref researcher, "PhobosJointResearcher", "?");
+        Scribe_Defs.Look(ref manner, "PhobosJointManner");
+        Scribe_References.Look(ref home, "PhobosJointHome");
+        Scribe_Defs.Look(ref project, "PhobosJointProject");
+        Scribe_Values.Look(ref given, "PhobosJointGiven");
+        Scribe_Values.Look(ref counted, "PhobosJointCounted");
+        Scribe_Values.Look(ref sendsItself, "PhobosJointSendsItself", true);
+        Scribe_Deep.Look(ref round, "PhobosJointRound");
+        Scribe_Values.Look(ref work, "PhobosJointWork");
+        Scribe_Collections.Look(ref by, "PhobosJointBy", LookMode.Value, LookMode.Value);
+        Scribe_Values.Look(ref held, "PhobosJointHeld");
+        Scribe_Values.Look(ref asked, "PhobosJointAsked");
+        Scribe_Values.Look(ref askDone, "PhobosJointAskDone");
+        Scribe_Defs.Look(ref lastWord, "PhobosJointLastWord");
+        Scribe_Defs.Look(ref lastAbout, "PhobosJointLastAbout");
+        Scribe_Values.Look(ref sent, "PhobosJointSent");
+        Scribe_Values.Look(ref rounds, "PhobosJointRounds");
+        Scribe_Values.Look(ref finished, "PhobosJointFinished");
+        Scribe_Collections.Look(ref letters, "PhobosJointLetters", LookMode.Deep);
+        Scribe_Collections.Look(ref used, "PhobosJointUsed", LookMode.Value, LookMode.Value);
+        by ??= new Dictionary<string, float>();
+        letters ??= new List<JointLetter>();
+        used ??= new Dictionary<int, int>();
+    }
+}
+
+/// <summary>A project that could be worked on with a town, or why not.</summary>
+public sealed record JointChoice(ResearchProjectDef Project, string? Refusal);
+
+/// <summary>What a joint project waits for, for the player's words.</summary>
+public enum JointWait { Bench, Round, Reading, Ask, TheirPart, Ready, None }
+
+/// <summary>
+/// Research done with a friendly town's researcher, by mail (Radio 0.160.0; docs/development/radio-data-links.md, "Joint research with friendly towns", slice
+/// J1: DL58 to DL62, DL65 and DL66; the owner's idea of 3 Dec 2026). The colony researches as it always does; what its people did is sent up as working papers,
+/// the town works on them, and its notes, read in at a bench, add a share of that work to the project. They ask a little bench work back. Nothing is bought
+/// or sold: the gain is always a part of the colony's own work, so there is no price to work round.
+/// <para>Any mod's research is handled by the game's own answers (<see cref="ResearchProjectDef.CanStartNow"/> and
+/// <see cref="ResearchProjectDef.CanBeResearchedAt"/>), asked again at every step; points go in by the game's own <see cref="ResearchManager.AddProgress"/> and
+/// nothing else.</para>
+/// <para>Cost: nothing with no joint project. With one, once a game hour: the research record of each colonist read, and a few sums for each project; a round
+/// on its way costs what its mail does.</para>
+/// </summary>
+public static class JointResearch
+{
+    public const int LookTicks = GenDate.TicksPerHour;
+    /// <summary>The most letters kept from one researcher, the oldest dropped first (an agent default).</summary>
+    const int MostLetters = 40;
+
+    static List<JointPartner> partners = new();
+    static int nextId = 1;
+    /// <summary>What each colonist's research record stood at when it was last read.</summary>
+    static Dictionary<string, float> records = new();
+
+    public static IReadOnlyList<JointPartner> Partners => partners;
+    public static JointWorkFigures Figures => RadioRulesDef.Current.jointWork;
+
+    public static bool On => RadioMod.Settings.jointResearch;
+
+    public static void Clear()
+    {
+        partners = new List<JointPartner>();
+        records = new Dictionary<string, float>();
+        nextId = 1;
+        JointResearchers.Clear();
+    }
+
+    public static void ExposeData()
+    {
+        Scribe_Collections.Look(ref partners, "PhobosJointPartners", LookMode.Deep);
+        Scribe_Collections.Look(ref records, "PhobosJointRecords", LookMode.Value, LookMode.Value);
+        Scribe_Values.Look(ref nextId, "PhobosJointNextId", 1);
+        partners ??= new List<JointPartner>();
+        records ??= new Dictionary<string, float>();
+        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        partners.RemoveAll(partner => partner == null);
+        foreach (JointPartner partner in partners)
+            // A round whose mail is not in the save has nothing to bring it home: its work goes back with the rest.
+            if (partner.round is { stage: JointRoundStage.Away } round && SatelliteMail.Items.All(item => item.id != round.mail)) TakeBack(partner, round);
+    }
+
+    public static JointPartner? PartnerOf(Settlement town) => partners.FirstOrDefault(partner => partner.town == town);
+
+    /// <summary>Whether a home offers it at all.</summary>
+    public static bool Offered => On && SatelliteMail.Offered;
+
+    // ---- Which projects, and with whom ----
+
+    /// <summary>Whether a project is one people research at a bench, and could be begun now, by the game's own answers.</summary>
+    public static bool Possible(ResearchProjectDef project) => project.baseCost > 0f && project.knowledgeCategory == null && project.CanStartNow;
+
+    /// <summary>The powered bench at a home where a project can be researched, or null.</summary>
+    public static Building_ResearchBench? BenchFor(ResearchProjectDef project, Map home)
+    {
+        foreach (Thing thing in home.listerThings.ThingsInGroup(ThingRequestGroup.ResearchBench))
+            if (thing is Building_ResearchBench bench && project.CanBeResearchedAt(bench, ignoreResearchBenchPowerStatus: false)) return bench;
+        return null;
+    }
+
+    /// <summary>Every project that could be begun now, with why it cannot be done with this town: the one in hand first, then the cheapest.</summary>
+    public static List<JointChoice> Choices(Map home, Settlement town)
+    {
+        ResearchProjectDef? current = Find.ResearchManager.GetProject();
+        return DefDatabase<ResearchProjectDef>.AllDefsListForReading.Where(Possible).Select(project => new JointChoice(project, ProjectRefusal(project, home, town)))
+            .OrderBy(choice => choice.Refusal != null).ThenBy(choice => choice.Project != current).ThenBy(choice => choice.Project.Cost).ToList();
+    }
+
+    static string? ProjectRefusal(ResearchProjectDef project, Map home, Settlement town)
+    {
+        if (town.Faction is { } faction && faction.def.techLevel < project.techLevel) return "PhobosRadioJoint_BeyondThem".Translate(town.Label.Named("TOWN")).Resolve();
+        if (partners.FirstOrDefault(partner => partner.project == project) is { } with)
+            return "PhobosRadioJoint_WithAnother".Translate(with.researcher.Named("RESEARCHER"), with.townName.Named("TOWN")).Resolve();
+        return BenchFor(project, home) == null ? "PhobosRadioJoint_NoBench".Translate().Resolve() : null;
+    }
+
+    /// <summary>Why nothing can be begun with a town now, whatever the project; or null.</summary>
+    public static string? TownRefusal(Map home, Settlement town)
+    {
+        if (town.Destroyed || town.Faction is not { } faction || !FactionDoctors.Talks(faction)) return "PhobosRadioMail_WillNotTalk".Translate(town.LabelCap.Named("TOWN")).Resolve();
+        int least = RadioRulesDef.Current.jointResearchGoodwillLeast;
+        if (faction.PlayerGoodwill < least) return "PhobosRadioJoint_GoodwillLow".Translate(faction.Name.Named("FACTION"), least.Named("LEAST")).Resolve();
+        return PartnerOf(town)?.project is { } busy ? "PhobosRadioJoint_Busy".Translate(busy.label.Named("PROJECT")).Resolve() : null;
+    }
+
+    public static string? StartRefusal(ResearchProjectDef project, Map home, Settlement town) =>
+        !On ? "PhobosRadioJoint_Off".Translate().Resolve() : TownRefusal(home, town) ?? (Possible(project) ? ProjectRefusal(project, home, town) : "PhobosRadioJoint_CannotStart".Translate().Resolve());
+
+    /// <summary>Begins a project with a town's researcher. The colony goes on researching it as it always does.</summary>
+    public static void Start(ResearchProjectDef project, Map home, Settlement town)
+    {
+        if (StartRefusal(project, home, town) is { } why)
+        {
+            Messages.Message(why, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        Count();
+        JointPartner? partner = PartnerOf(town);
+        if (partner == null)
+        {
+            JointResearcher person = JointResearchers.Of(town);
+            partners.Add(partner = new JointPartner { id = nextId++, town = town, faction = town.Faction, researcher = person.Name, manner = person.Manner });
+        }
+        partner.townName = town.Label;
+        partner.home = home.Parent;
+        partner.project = project;
+        partner.given = 0f;
+        partner.counted = Find.ResearchManager.GetProgress(project);
+        string text = "PhobosRadioJoint_Started".Translate(partner.researcher.Named("RESEARCHER"), partner.townName.Named("TOWN"), project.label.Named("PROJECT")).Resolve();
+        RadioLog.Add(RadioLogKind.Diplomacy, text);
+        Messages.Message(text, new GlobalTargetInfo(town), MessageTypeDefOf.TaskCompletion, historical: false);
+        if (Seen.Wants("radio.joint-started")) Seen.Note("radio.joint-started", null, partner.researcher + ", " + partner.townName + ": " + project.label);
+    }
+
+    /// <summary>Whether a project's rounds go by themselves, or wait for the player's word.</summary>
+    public static void SetSendsItself(JointPartner partner, bool sends) => partner.sendsItself = sends;
+
+    /// <summary>Lets the project go. Work not sent and points not used wait for the next one with them; what they asked for still stands.</summary>
+    public static void LetGo(JointPartner partner)
+    {
+        if (partner.project is not { } project) return;
+        Count();
+        partner.project = null;
+        KeepNotes(partner);
+        Messages.Message("PhobosRadioJoint_LetGo".Translate(project.label.Named("PROJECT"), partner.researcher.Named("RESEARCHER")).Resolve(), MessageTypeDefOf.TaskCompletion, historical: false);
+    }
+
+    // ---- The colony's own work, counted ----
+
+    /// <summary>
+    /// Counts the bench work done since the last time: for each joint project the smaller of what it gained and what the colony's people researched, as their
+    /// own records have it (DL61), each hour's research counted for one project only. Where nothing writes those records (another mod's own way of researching),
+    /// the project's gain stands.
+    /// </summary>
+    static void Count()
+    {
+        var done = new List<(string Name, float Points)>();
+        var now = new Dictionary<string, float>();
+        float all = 0f, kept = 0f;
+        foreach (Pawn pawn in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_Colonists)
+        {
+            float record = pawn.records?.GetValue(RecordDefOf.ResearchPointsResearched) ?? 0f;
+            kept += record;
+            now[pawn.ThingID] = record;
+            if (!records.TryGetValue(pawn.ThingID, out float before) || record <= before) continue;
+            done.Add((pawn.LabelShort, record - before));
+            all += record - before;
+        }
+        records = now;
+        float left = all;
+        foreach (JointPartner partner in partners)
+        {
+            if (partner.project is not { } project) continue;
+            float progress = project.IsFinished ? project.Cost : Find.ResearchManager.GetProgress(project);
+            float work = (float)JointWorkRule.Measured(progress - partner.counted, kept > 0f ? left : (double?)null);
+            partner.counted = progress;
+            // Switched off, the marks move on and the work is not kept.
+            if (work <= 0f || !On) continue;
+            partner.work += work;
+            if (all <= 0f) continue;
+            left -= work;
+            foreach ((string name, float points) in done) partner.by[name] = partner.by.GetValueOrDefault(name) + work * points / all;
+        }
+    }
+
+    // ---- Every game hour ----
+
+    public static void Look()
+    {
+        if (partners.Count == 0) return;
+        for (int i = partners.Count - 1; i >= 0; i--)
+        {
+            JointPartner partner = partners[i];
+            if (partner.town is { Destroyed: false } town && town.Faction == partner.faction) continue;
+            partners.RemoveAt(i);
+            string text = "PhobosRadioJoint_TownGone".Translate(partner.researcher.Named("RESEARCHER"), partner.townName.Named("TOWN")).Resolve();
+            RadioLog.Add(RadioLogKind.Diplomacy, text);
+            Messages.Message(text, MessageTypeDefOf.NegativeEvent, historical: false);
+        }
+        if (partners.Any(partner => partner.project != null)) Count();
+        if (!On) return;
+        foreach (JointPartner partner in partners)
+        {
+            if (partner.project is { IsFinished: true }) Finished(partner);
+            if (partner.round != null) continue;
+            if (partner.lastWord != null) SendLastWord(partner);
+            else if (partner.sendsItself && partner.project != null && SendRefusal(partner) == null) Send(partner);
+        }
+    }
+
+    /// <summary>With no project to read them into, notes that are home are kept for the next.</summary>
+    static void KeepNotes(JointPartner partner)
+    {
+        if (partner.project != null || partner.round is not { stage: JointRoundStage.Home } round) return;
+        partner.held += round.worth;
+        partner.round = null;
+    }
+
+    static void Finished(JointPartner partner)
+    {
+        if (partner.project is not { } project) return;
+        // Worked on together only if they added to it, or have its papers now; points left over from another project are no part of this one.
+        bool together = partner.given > 0f || partner.round?.project == project;
+        partner.project = null;
+        KeepNotes(partner);
+        if (together)
+        {
+            partner.finished++;
+            // A round still with them brings their last word with it; otherwise one is sent for.
+            if (partner.round == null) partner.lastWord = project;
+        }
+        string text = "PhobosRadioJoint_Finished".Translate(project.LabelCap.Named("PROJECT"), partner.researcher.Named("RESEARCHER"), partner.townName.Named("TOWN"),
+            partner.given.ToString("N0").Named("POINTS")).Resolve();
+        RadioLog.Add(RadioLogKind.Diplomacy, text);
+        Messages.Message(text, MessageTypeDefOf.PositiveEvent, historical: false);
+        if (Seen.Wants("radio.joint-finished"))
+            Seen.Note("radio.joint-finished", null, project.label + " with " + partner.townName, null, new[] { new KeyValuePair<string, double>("theirShare", partner.given / Math.Max(1f, project.Cost)) });
+    }
+
+    // ---- Rounds ----
+
+    static float KilobytesOf(float work) => (float)JointWorkRule.Kilobytes(work, Figures);
+
+    /// <summary>The work the next round would carry.</summary>
+    public static float NextWork(JointPartner partner) => (float)JointWorkRule.RoundWork(partner.work, Figures);
+
+    /// <summary>The least work that makes a round of a project.</summary>
+    public static float LeastWork(ResearchProjectDef project) => (float)JointWorkRule.LeastWork(project.Cost, Figures);
+
+    /// <summary>What the town may still add to the project in hand.</summary>
+    public static float Room(JointPartner partner) => partner.project is not { } project ? 0f
+        : (float)JointWorkRule.Room(project.Cost, Find.ResearchManager.GetProgress(project), partner.given, Figures);
+
+    /// <summary>What a joint project waits for now.</summary>
+    public static JointWait WaitOf(JointPartner partner) =>
+        partner.round is { stage: JointRoundStage.Away } ? JointWait.Round
+        : partner.round != null ? JointWait.Reading
+        : partner.Owes ? JointWait.Ask
+        : partner.project == null ? JointWait.None
+        : Room(partner) <= 0f ? JointWait.TheirPart
+        : partner.work < LeastWork(partner.project) ? JointWait.Bench : JointWait.Ready;
+
+    /// <summary>Why a round cannot go now, or null.</summary>
+    public static string? SendRefusal(JointPartner partner)
+    {
+        if (!On) return "PhobosRadioJoint_Off".Translate().Resolve();
+        if (WaitOf(partner) is not JointWait.Ready || partner.project is not { } project) return WaitText(partner);
+        if (!Possible(project)) return "PhobosRadioJoint_CannotStart".Translate().Resolve();
+        if (partner.town is not { } town || partner.HomeMap is not { } home) return "PhobosRadioMail_WillNotTalk".Translate(partner.townName.Named("TOWN")).Resolve();
+        float work = NextWork(partner);
+        return SatelliteMail.SizedRefusal(JointResearchDefOf.PhobosRadio_MailResearch, home, town, KilobytesOf(work), (float)JointWorkRule.PartnerHours(work, project.Cost, Figures));
+    }
+
+    /// <summary>Sends the work gathered so far, as much as fits in one round.</summary>
+    public static void Send(JointPartner partner)
+    {
+        Count();
+        if (SendRefusal(partner) is { } why)
+        {
+            Messages.Message(why, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        ResearchProjectDef project = partner.project!;
+        float work = NextWork(partner);
+        if (SatelliteMail.SendSized(JointResearchDefOf.PhobosRadio_MailResearch, partner.HomeMap!, partner.town!, KilobytesOf(work),
+                (float)JointWorkRule.PartnerHours(work, project.Cost, Figures)) is not { } item) return;
+        partner.round = new JointRound { mail = item.id, work = work, project = project, colonist = MostBy(partner) };
+        partner.work -= work;
+        partner.by.Clear();
+        partner.rounds++;
+        partner.lastAbout = project;
+        string text = "PhobosRadioJoint_Sent".Translate(RadioData.Size(item.RequestBits).Named("SIZE"), project.label.Named("PROJECT"), partner.researcher.Named("RESEARCHER"),
+            partner.townName.Named("TOWN")).Resolve();
+        RadioLog.Add(RadioLogKind.Diplomacy, text);
+        Messages.Message(text, new GlobalTargetInfo(partner.town!), MessageTypeDefOf.SilentInput, historical: false);
+        if (Seen.Wants("radio.joint-sent"))
+            Seen.Note("radio.joint-sent", null, project.label + " to " + partner.townName, null, new[] { new KeyValuePair<string, double>("work", work), new KeyValuePair<string, double>("part", work / Math.Max(1f, project.Cost)) });
+    }
+
+    static string MostBy(JointPartner partner) => partner.by.Count == 0 ? "" : partner.by.MaxBy(pair => pair.Value).Key;
+
+    static void SendLastWord(JointPartner partner)
+    {
+        if (partner.HomeMap is not { } home || partner.town is not { } town || partner.lastWord is not { } project) return;
+        if (SatelliteMail.SendSized(JointResearchDefOf.PhobosRadio_MailResearch, home, town, KilobytesOf(0f), Figures.partnerLeastHours) is not { } item) return;
+        partner.round = new JointRound { mail = item.id, project = project, colonist = MostBy(partner), last = true };
+        partner.lastWord = null;
+    }
+
+    static JointPartner? Carrying(SatelliteMailItem item) => partners.FirstOrDefault(partner => partner.round is { stage: JointRoundStage.Away } round && round.mail == item.id);
+
+    /// <summary>A round that will not come back: the bench work is still the colony's, and goes with the next one.</summary>
+    internal static void Lost(SatelliteMailItem item)
+    {
+        if (Carrying(item) is { round: { } round } partner) TakeBack(partner, round);
+    }
+
+    static void TakeBack(JointPartner partner, JointRound round)
+    {
+        partner.round = null;
+        partner.work += round.work;
+        if (round.work > 0f) partner.rounds--;
+        if (round.colonist.Length > 0) partner.by[round.colonist] = partner.by.GetValueOrDefault(round.colonist) + round.work;
+        if (round.last) partner.lastWord = round.project;
+    }
+
+    /// <summary>The notes are home, with a letter and what they ask for.</summary>
+    internal static void Answered(SatelliteMailItem item, Map home)
+    {
+        if (Carrying(item) is not { round: { } round } partner) return;
+        ResearchProjectDef? about = round.project;
+        float cost = Math.Max(1f, about?.Cost ?? 1f);
+        // What they add is by how well they knew the colony when they worked on it.
+        round.worth = round.work * (float)JointWorkRule.Share(partner.Trust, Figures);
+        round.stage = JointRoundStage.Home;
+        partner.sent += Math.Min(1f, round.work / cost);
+        bool done = about is { IsFinished: true };
+        if (round.worth > 0f)
+        {
+            partner.asked = (float)JointWorkRule.Ask(round.worth, Figures);
+            partner.askDone = 0f;
+        }
+        string written = JointLetters.Write(partner, round, item, home, done);
+        partner.letters.Add(new JointLetter { at = Find.TickManager.TicksAbs, about = about?.LabelCap ?? "", text = written });
+        if (partner.letters.Count > MostLetters) partner.letters.RemoveAt(0);
+        // Their part in a finished project is thanked for once, with the last word on it.
+        if (done && partner.faction is { } faction && FactionDoctors.Talks(faction))
+            RadioFavours.Thank(faction, RadioRulesDef.Current.jointResearchGoodwill, JointResearchDefOf.PhobosRadio_JointResearch);
+        NamedArgument researcher = partner.researcher.Named("RESEARCHER"), town = partner.townName.Named("TOWN"), project = (about?.label ?? "?").Named("PROJECT");
+        string facts = round.worth <= 0f ? "PhobosRadioJoint_LetterLast".Translate(researcher, town, project).Resolve()
+            : (partner.project != null ? "PhobosRadioJoint_LetterNotes" : "PhobosRadioJoint_LetterHeld").Translate(researcher, town, project, (round.worth + partner.held).ToString("N0").Named("POINTS")).Resolve();
+        Find.LetterStack.ReceiveLetter("PhobosRadioJoint_LetterLabel".Translate(researcher), facts + "\n\n" + written, LetterDefOf.PositiveEvent, new GlobalTargetInfo(partner.town!), partner.faction);
+        RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioJoint_LetterLog".Translate(researcher, town, project).Resolve());
+        if (Seen.Wants("radio.joint-letter", null, partner.manner?.defName)) Seen.Note("radio.joint-letter", null, partner.researcher + ", " + partner.townName, partner.manner?.defName);
+        if (round.worth <= 0f) partner.round = null;
+        KeepNotes(partner);
+    }
+
+    // ---- At the bench ----
+
+    /// <summary>The notes that wait to be read in at a home, the first of them; null with none.</summary>
+    public static JointPartner? Notes(Map home)
+    {
+        if (!On) return null;
+        foreach (JointPartner partner in partners)
+            if (partner is { round.stage: JointRoundStage.Home, project: { } project } && partner.HomeMap == home && Possible(project) && !BeingRead(partner, home)) return partner;
+        return null;
+    }
+
+    static bool BeingRead(JointPartner partner, Map home)
+    {
+        foreach (Pawn pawn in home.mapPawns.FreeColonistsSpawned)
+            if (pawn.CurJobDef == JointResearchDefOf.PhobosRadio_ReadJointNotes && pawn.CurJob.count == partner.id) return true;
+        return false;
+    }
+
+    /// <summary>The first town's problem that waits for bench work at a home; null with none.</summary>
+    public static JointPartner? Problem(Map home)
+    {
+        if (!On) return null;
+        foreach (JointPartner partner in partners)
+            if (partner.Owes && partner.HomeMap == home) return partner;
+        return null;
+    }
+
+    public static JointPartner? ById(int id) => partners.FirstOrDefault(partner => partner.id == id);
+
+    public static bool CanRead(JointPartner partner, Building_ResearchBench bench) =>
+        partner is { round.stage: JointRoundStage.Home, project: { } project } && Possible(project) && project.CanBeResearchedAt(bench, ignoreResearchBenchPowerStatus: false);
+
+    /// <summary>A researcher has read the notes in: the project gains their points, by the game's own call, and what does not fit waits for the next.</summary>
+    public static void ReadIn(JointPartner partner, Pawn reader)
+    {
+        if (partner is not { round: { stage: JointRoundStage.Home } round, project: { } project } || !Possible(project)) return;
+        Count();
+        float worth = round.worth + partner.held, points = Math.Min(worth, Room(partner));
+        partner.round = null;
+        partner.held = worth - points;
+        partner.given += points;
+        Find.ResearchManager.AddProgress(project, points, reader);
+        // Theirs is never counted as the colony's own.
+        partner.counted = project.IsFinished ? project.Cost : Find.ResearchManager.GetProgress(project);
+        if (Seen.Wants("radio.joint-read", reader))
+            Seen.Note("radio.joint-read", reader, project.label + ", " + partner.townName, null, new[] { new KeyValuePair<string, double>("points", points), new KeyValuePair<string, double>("work", round.work) });
+        if (project.IsFinished)
+        {
+            Finished(partner);
+            return;
+        }
+        Messages.Message("PhobosRadioJoint_ReadIn".Translate(reader.LabelShort.Named("PAWN"), partner.researcher.Named("RESEARCHER"), project.label.Named("PROJECT"), points.ToString("N0").Named("POINTS")),
+            reader, MessageTypeDefOf.PositiveEvent, historical: false);
+    }
+
+    /// <summary>The points a colonist does in a tick at a bench on a project: the game's own sum.</summary>
+    public static float PointsPerTick(Pawn pawn, Thing bench, ResearchProjectDef? project) =>
+        pawn.GetStatValue(StatDefOf.ResearchSpeed) * bench.GetStatValue(StatDefOf.ResearchSpeedFactor) * ResearchManager.ResearchPointsPerWorkTick
+        * Find.Storyteller.difficulty.researchSpeedFactor / Math.Max(0.01f, project?.CostFactor(Faction.OfPlayer.def.techLevel) ?? 1f);
+
+    /// <summary>Bench work on the town's own problem. It gives the colony no points and is never counted as work to send. True once it is done.</summary>
+    public static bool WorkOnProblem(JointPartner partner, Pawn pawn, Thing bench, int ticks)
+    {
+        if (!partner.Owes) return true;
+        partner.askDone += PointsPerTick(pawn, bench, partner.lastAbout) * ticks;
+        if (partner.Owes) return false;
+        Messages.Message("PhobosRadioJoint_AskDone".Translate(pawn.LabelShort.Named("PAWN"), partner.researcher.Named("RESEARCHER"), partner.townName.Named("TOWN")), pawn, MessageTypeDefOf.PositiveEvent,
+            historical: false);
+        if (Seen.Wants("radio.joint-ask-done", pawn)) Seen.Note("radio.joint-ask-done", pawn, partner.townName, null, new[] { new KeyValuePair<string, double>("points", partner.asked) });
+        return true;
+    }
+
+    // ---- What it would gain ----
+
+    /// <summary>The best a colonist at a home does in an hour at its best bench for a project; nought with nobody or no bench.</summary>
+    public static float BestPerHour(Map home, ResearchProjectDef? project)
+    {
+        float best = 0f;
+        foreach (Thing thing in home.listerThings.ThingsInGroup(ThingRequestGroup.ResearchBench))
+        {
+            if (thing is not Building_ResearchBench bench || project != null && !project.CanBeResearchedAt(bench, ignoreResearchBenchPowerStatus: false)) continue;
+            foreach (Pawn pawn in home.mapPawns.FreeColonistsSpawned)
+                if (!pawn.WorkTypeIsDisabled(WorkTypeDefOf.Research)) best = Math.Max(best, PointsPerTick(pawn, bench, project));
+        }
+        return best * GenDate.TicksPerHour;
+    }
+
+    /// <summary>How long a project would take alone and with this town, with the home's best researcher at the bench for the rules' hours a day.</summary>
+    public static JointWorkPlan? Plan(ResearchProjectDef project, Map home, Settlement town)
+    {
+        JointPartner? partner = PartnerOf(town);
+        float given = partner?.project == project ? partner!.given : 0f;
+        return JointWorkRule.Plan(project.Cost, Find.ResearchManager.GetProgress(project), given, partner?.Trust ?? 0f, BestPerHour(home, project), RadioRulesDef.Current.jointBenchHoursADay,
+            work => SatelliteMail.Estimate(JointResearchDefOf.PhobosRadio_MailResearch, home, town, KilobytesOf((float)work), (float)JointWorkRule.PartnerHours(work, project.Cost, Figures)) is { } ticks
+                ? ticks / (double)GenDate.TicksPerHour : null, Figures);
+    }
+
+    // ---- Words ----
+
+    /// <summary>Work in points as hours of the home's best researcher, in words: "about 3 hours".</summary>
+    public static string HoursText(Map? home, ResearchProjectDef? project, float points)
+    {
+        float hourly = home == null ? 0f : BestPerHour(home, project);
+        if (hourly <= 0f) hourly = ResearchManager.ResearchPointsPerWorkTick * GenDate.TicksPerHour;
+        int hours = Mathf.Max(1, Mathf.RoundToInt(points / hourly));
+        return hours == 1 ? "PhobosRadioJoint_AnHour".Translate().Resolve() : "PhobosRadioJoint_Hours".Translate(hours.Named("HOURS")).Resolve();
+    }
+
+    /// <summary>How well they know the colony, in words.</summary>
+    public static string TrustText(float trust) => (trust <= 0f ? "PhobosRadioJoint_TrustNone" : trust < 0.34f ? "PhobosRadioJoint_TrustNew" : trust < 1f ? "PhobosRadioJoint_TrustKnown" : "PhobosRadioJoint_TrustFriend")
+        .Translate().Resolve();
+
+    /// <summary>The one thing a joint project waits for.</summary>
+    public static string WaitText(JointPartner partner)
+    {
+        NamedArgument researcher = partner.researcher.Named("RESEARCHER");
+        switch (WaitOf(partner))
+        {
+            case JointWait.Round:
+                SatelliteMailItem? item = SatelliteMail.Items.FirstOrDefault(each => each.id == partner.round!.mail);
+                return item == null ? "PhobosRadioJoint_WaitRound".Translate(researcher).Resolve() : SatelliteMail.WaitText(item);
+            case JointWait.Reading: return "PhobosRadioJoint_WaitReading".Translate(partner.round!.worth.ToString("N0").Named("POINTS")).Resolve();
+            case JointWait.Ask:
+                return "PhobosRadioJoint_WaitAsk".Translate(researcher, HoursText(partner.HomeMap, partner.lastAbout, partner.asked - partner.askDone).Named("HOURS")).Resolve();
+            case JointWait.TheirPart: return "PhobosRadioJoint_WaitTheirPart".Translate(researcher).Resolve();
+            case JointWait.Bench:
+                return "PhobosRadioJoint_WaitBench".Translate(partner.work.ToString("N0").Named("DONE"), LeastWork(partner.project!).ToString("N0").Named("LEAST")).Resolve();
+            case JointWait.Ready: return "PhobosRadioJoint_WaitReady".Translate().Resolve();
+            default: return "PhobosRadioJoint_WaitNone".Translate(researcher).Resolve();
+        }
+    }
+
+    // ---- Testing ----
+
+    /// <summary>For testing: gives every joint project the bench work a round needs.</summary>
+    internal static int GatherNow()
+    {
+        int gathered = 0;
+        foreach (JointPartner partner in partners)
+        {
+            if (partner.project is not { } project) continue;
+            partner.work = Math.Max(partner.work, LeastWork(project));
+            gathered++;
+        }
+        return gathered;
+    }
+}
+
+/// <summary>A round of joint research by mail: what it brings is <see cref="JointResearch"/>'s.</summary>
+public sealed class SatelliteMailJointResearch : SatelliteMailWorker
+{
+    public override void Answered(SatelliteMailItem item, Map home, Settlement town) => JointResearch.Answered(item, home);
+    public override void Lost(SatelliteMailItem item) => JointResearch.Lost(item);
+}

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Research done together with a town (Radio 0.160.0; docs/development/radio-data-links.md, "Joint research with friendly towns"). Agent-authored, for the
+       owner's review. The letters' own words are in Defs/Radio/JointResearch.xml. -->
+  <PhobosRadio_SettingJointResearch>Research together with friendly towns</PhobosRadio_SettingJointResearch>
+  <PhobosRadio_SettingJointResearchDesc>From a station's mail window you can share a research project with the researcher of a friendly town. The work your own people do at the bench goes up by satellite as working papers; the town works on it and sends back notes worth a part of it. They ask for a little bench work in return. Nothing is bought or sold. With this off, nothing more is sent, counted or asked; what was under way is kept.</PhobosRadio_SettingJointResearchDesc>
+
+  <!-- The window. -->
+  <PhobosRadioJoint_Button>Joint research</PhobosRadioJoint_Button>
+  <PhobosRadioJoint_ButtonTip>Share a research project with a friendly town's researcher, by mail. They add to the work your own people do, and write to you as they go.</PhobosRadioJoint_ButtonTip>
+  <PhobosRadioJoint_Title>Joint research</PhobosRadioJoint_Title>
+  <PhobosRadioJoint_Intro>Research a project as you always do. The bench work your people do goes to the town as papers; notes come back and are read in at a bench, and the project gains a part of that work again. In return the town asks for some bench work on a problem of its own.</PhobosRadioJoint_Intro>
+  <PhobosRadioJoint_SectionTowns>Towns and their researchers</PhobosRadioJoint_SectionTowns>
+  <PhobosRadioJoint_SectionProjects>Choose a project to share</PhobosRadioJoint_SectionProjects>
+  <PhobosRadioJoint_SectionUnderWay>Together: {PROJECT}</PhobosRadioJoint_SectionUnderWay>
+  <PhobosRadioJoint_SectionLetters>Letters from {RESEARCHER}</PhobosRadioJoint_SectionLetters>
+  <PhobosRadioJoint_NoLetters>No letters yet. One comes with every set of notes.</PhobosRadioJoint_NoLetters>
+  <PhobosRadioJoint_NoProjects>There is no project that could be begun now.</PhobosRadioJoint_NoProjects>
+  <PhobosRadioJoint_Who>{MANNER} · {TOWN}, {FACTION} · {CALL}</PhobosRadioJoint_Who>
+  <PhobosRadioJoint_Cost>{DONE} of {COST}</PhobosRadioJoint_Cost>
+  <PhobosRadioJoint_Start>Begin together</PhobosRadioJoint_Start>
+  <PhobosRadioJoint_Plan>{PROJECT} from here: about {ALONE} alone, {TOGETHER} together, in {ROUNDS} rounds, of which they would do {POINTS} points. Reckoned with your best researcher at the bench for {HOURS} hours a day.</PhobosRadioJoint_Plan>
+  <PhobosRadioJoint_PlanNone>{PROJECT}: nearly done, or too quickly done for a round to come back in time. They could add nothing to it.</PhobosRadioJoint_PlanNone>
+  <PhobosRadioJoint_PlanNobody>{PROJECT}: nobody here can work on it at a powered bench just now, so there is nothing to send.</PhobosRadioJoint_PlanNobody>
+  <PhobosRadioJoint_BarTip>{OURS} points yours, {THEIRS} points theirs, of {COST}</PhobosRadioJoint_BarTip>
+  <PhobosRadioJoint_Gathered>Bench work to send: {WORK} points, {SIZE} each way. A round needs {LEAST}.</PhobosRadioJoint_Gathered>
+  <PhobosRadioJoint_Held>{POINTS} points of theirs were left over. They go in with the next notes.</PhobosRadioJoint_Held>
+  <PhobosRadioJoint_SendsItself>Send rounds without asking</PhobosRadioJoint_SendsItself>
+  <PhobosRadioJoint_SendsItselfTip>On: a round goes as soon as there is bench work enough for one. Off: it waits for you to press the button, so you can gather more first and choose when your link is busy.</PhobosRadioJoint_SendsItselfTip>
+  <PhobosRadioJoint_SendNow>Send a round now</PhobosRadioJoint_SendNow>
+  <PhobosRadioJoint_LetGoButton>Let it go</PhobosRadioJoint_LetGoButton>
+  <PhobosRadioJoint_LetGoTip>Stop working on this project with them. Nothing is lost: the project keeps its progress, and work not sent waits for the next one you share.</PhobosRadioJoint_LetGoTip>
+  <PhobosRadioJoint_LetGoSure>Stop working on {PROJECT} with {RESEARCHER}? The project keeps its progress. If they have asked for bench work, they will still be waiting for it.</PhobosRadioJoint_LetGoSure>
+
+  <!-- How well they know you. -->
+  <PhobosRadioJoint_TrustNone>has never heard of you</PhobosRadioJoint_TrustNone>
+  <PhobosRadioJoint_TrustNew>beginning to know you</PhobosRadioJoint_TrustNew>
+  <PhobosRadioJoint_TrustKnown>knows your work</PhobosRadioJoint_TrustKnown>
+  <PhobosRadioJoint_TrustFriend>a friend</PhobosRadioJoint_TrustFriend>
+  <PhobosRadioJoint_TrustTip>Their notes are worth {SHARE} of the bench work you send, and up to {MOST} once they know you well. That grows with the work you send them, over all your projects.\n\nProjects finished together: {FINISHED}\nRounds sent: {ROUNDS}</PhobosRadioJoint_TrustTip>
+
+  <!-- What it waits for. -->
+  <PhobosRadioJoint_WaitRound>{RESEARCHER} has your papers.</PhobosRadioJoint_WaitRound>
+  <PhobosRadioJoint_WaitReading>Their notes are here, worth about {POINTS} points. A researcher must read them in at a powered bench that can work on this project.</PhobosRadioJoint_WaitReading>
+  <PhobosRadioJoint_WaitAsk>{RESEARCHER} has asked for bench work on a problem of their own: {HOURS} more. The next round goes after that.</PhobosRadioJoint_WaitAsk>
+  <PhobosRadioJoint_WaitTheirPart>{RESEARCHER} has done as much of this project as a partner can. The rest is yours.</PhobosRadioJoint_WaitTheirPart>
+  <PhobosRadioJoint_WaitBench>Waiting for bench work: {DONE} points gathered of the {LEAST} a round needs. Research this project as you always do.</PhobosRadioJoint_WaitBench>
+  <PhobosRadioJoint_WaitReady>There is bench work enough for a round.</PhobosRadioJoint_WaitReady>
+  <PhobosRadioJoint_WaitNone>You have no project with {RESEARCHER} now.</PhobosRadioJoint_WaitNone>
+  <PhobosRadioJoint_AnHour>about an hour</PhobosRadioJoint_AnHour>
+  <PhobosRadioJoint_Hours>about {HOURS} hours</PhobosRadioJoint_Hours>
+
+  <!-- Why not. -->
+  <PhobosRadioJoint_Off>Research together with towns is switched off.</PhobosRadioJoint_Off>
+  <PhobosRadioJoint_BeyondThem>beyond what {TOWN} knows</PhobosRadioJoint_BeyondThem>
+  <PhobosRadioJoint_WithAnother>you share it with {RESEARCHER} of {TOWN}</PhobosRadioJoint_WithAnother>
+  <PhobosRadioJoint_NoBench>no powered bench here can work on it</PhobosRadioJoint_NoBench>
+  <PhobosRadioJoint_GoodwillLow>{FACTION} does not know you well enough to work with you yet. They would with a goodwill of {LEAST}; letters and calls raise it.</PhobosRadioJoint_GoodwillLow>
+  <PhobosRadioJoint_Busy>They are working on {PROJECT} with you already.</PhobosRadioJoint_Busy>
+  <PhobosRadioJoint_CannotStart>This project cannot be worked on now.</PhobosRadioJoint_CannotStart>
+
+  <!-- What happens. -->
+  <PhobosRadioJoint_Started>{RESEARCHER} of {TOWN} will work on {PROJECT} with you. Papers go as your people do the bench work.</PhobosRadioJoint_Started>
+  <PhobosRadioJoint_LetGo>You no longer share {PROJECT} with {RESEARCHER}.</PhobosRadioJoint_LetGo>
+  <PhobosRadioJoint_Sent>Working papers on {PROJECT} ({SIZE}) are going to {RESEARCHER} of {TOWN}.</PhobosRadioJoint_Sent>
+  <PhobosRadioJoint_ReadIn>{PAWN} has read in {RESEARCHER}'s notes: {PROJECT} gains {POINTS} points.</PhobosRadioJoint_ReadIn>
+  <PhobosRadioJoint_AskDone>{PAWN} has finished the bench work {RESEARCHER} of {TOWN} asked for. It goes with your next papers.</PhobosRadioJoint_AskDone>
+  <PhobosRadioJoint_Finished>{PROJECT} is finished, worked on together with {RESEARCHER} of {TOWN}, who did {POINTS} points of it.</PhobosRadioJoint_Finished>
+  <PhobosRadioJoint_TownGone>{RESEARCHER} can no longer be reached: {TOWN} is not what it was. Your own work is kept.</PhobosRadioJoint_TownGone>
+  <PhobosRadioJoint_LetterLabel>From {RESEARCHER}</PhobosRadioJoint_LetterLabel>
+  <PhobosRadioJoint_LetterNotes>Worked notes on {PROJECT} have come from {RESEARCHER} of {TOWN}. Once a researcher has read them in at a bench, your project gains up to {POINTS} points. With them is a letter.</PhobosRadioJoint_LetterNotes>
+  <PhobosRadioJoint_LetterHeld>Worked notes on {PROJECT} have come from {RESEARCHER} of {TOWN}. You have no project with them now, so the {POINTS} points in them are kept for the next one you share. With them is a letter.</PhobosRadioJoint_LetterHeld>
+  <PhobosRadioJoint_LetterLast>{PROJECT} is done, and {RESEARCHER} of {TOWN} has written about it.</PhobosRadioJoint_LetterLast>
+  <PhobosRadioJoint_LetterLog>A letter came from {RESEARCHER} of {TOWN} about {PROJECT}.</PhobosRadioJoint_LetterLog>
+</LanguageData>
