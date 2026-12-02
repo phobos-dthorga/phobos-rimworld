@@ -21,8 +21,10 @@ guide's Medical chapter](../../player-guide/medical.md).
 - **Three parts, three namespaces.** Burns and smoke (`Phobos.BurnsAndSmoke`), emergency dosing (`Phobos.Dosing`) and triage
   (`Phobos.Triage`) were separate mods; each keeps its classes, Defs, saved keys and rules Def, so old saves load.
 - **Burns and smoke hang on one hediff giver.** `HediffGiver_PhobosBurns`, in the game's `OrganicStandard` set (every 60 ticks
-  per flesh pawn), acts on **humanlike pawns only**, once per 300 ticks, and only for someone burned, burning, carrying one of
-  our conditions, or in smoke, carbon monoxide or tox gas. Animals only move away from heat.
+  per flesh pawn), acts once per 300 ticks, and only for someone burned, burning, carrying one of
+  our conditions, or in smoke, carbon monoxide or tox gas. **Animals** (0.43.0, a setting) take burn load, burn shock, smoke and carbon
+  monoxide; **insects** only the acute smoke condition; airway burns, eschar, acid and tox gas stay people only
+  ([fire, smoke and bad air](../fire-smoke-and-bad-air.md)).
 - **The burned fraction and burn shock are derived, never trusted from the save.** Each pass reads the burns the pawn has and
   writes both conditions afresh. Tending, healing and Combat Extended's separate burns are all seen.
 - **Area and depth are two numbers.** The game's burn severity is depth. Area comes from it by the burn's kind, so a fire's wide
@@ -325,8 +327,8 @@ A condition with no stages (Hydra's) now counts for the redose check, so a dose 
   only an animal with a master or a bond, behind `animalCare` (on). A care need takes animals when its Def says `forAnimals`: pain,
   the disease drug, cures and protection from toxins. Pain counts only past the sedation band (0.8), and the ladder brings it under that
   band. The safety rule adds two refusals after the rest: an item the race cannot swallow (`RaceProperties.CanEverEat`, which refuses an
-  item for people only), and anything addictive. Prevention, the long-term needs, self-medication, burns, smoke and triage stay people
-  only.
+  item for people only), and anything addictive. Prevention, the long-term needs, self-medication, burn and smoke care and triage stay
+  people only (animals do suffer burns and smoke since 0.43.0).
 - **Mechanoid doctors**: every work giver of ours says `canBeDoneByMechs`, as the game's own doctor work does (only its animal tending
   says no). Where a kit asks a Medicine level, the Framework's `Doctors.MedicineLevel` counts a mechanoid's fixed skill
   (`mechFixedSkillLevel`, 10 unless its race says otherwise). `Doctors.CanDoctorNow` and `BestSurgeonSuccess` count the colony's

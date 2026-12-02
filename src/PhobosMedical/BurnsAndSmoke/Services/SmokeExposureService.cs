@@ -66,8 +66,30 @@ public static class SmokeExposureService
         float breathedCo = BreathedCarbonMonoxide(pawn, breathedSmoke);
         if (breathedCo <= 0f) return;
         Hediff? co = pawn.health.hediffSet.GetFirstHediffOfDef(BurnsDefOf.PhobosBurns_CarbonMonoxide);
-        float uptake = CarbonMonoxideRule.Uptake(breathedCo, hours, rules.coUptakePerHourAtFullGas, co?.Severity ?? 0f, rules.coCap);
+        float uptakePerHour = rules.coUptakePerHourAtFullGas;
+        if (!pawn.RaceProps.Humanlike)
+        {
+            uptakePerHour *= CreatureExposureRule.UptakeFactor(pawn.BodySize, rules.creatureUptakeLeast, rules.creatureUptakeMost);
+            Phobos.Medical.Seen.Note("medical.animal-in-smoke", pawn);
+        }
+        float uptake = CarbonMonoxideRule.Uptake(breathedCo, hours, uptakePerHour, co?.Severity ?? 0f, rules.coCap);
         if (uptake > 0f) Raise(pawn, BurnsDefOf.PhobosBurns_CarbonMonoxide, uptake, rules.coCap);
+    }
+
+    /// <summary>
+    /// What a fire's air does to an insect (Medical 0.43.0): the acute smoke condition alone, from the smoke at its cell or the air used up in
+    /// its room, whichever is worse. Combat Extended leaves insects out of its smoke inhalation, so ours applies beside it too.
+    /// </summary>
+    public static void ApplyToInsect(Pawn pawn, PhobosBurnRulesDef rules, BurnsAndSmokeSettings settings, float hours)
+    {
+        if (!settings.smoke || !pawn.Spawned) return;
+        float smoke = PhobosGases.Breathed(pawn, GasKind.Smoke);
+        float spentAir = CarbonMonoxideAt(pawn.Position, pawn.Map);
+        if (smoke <= 0f && spentAir <= 0f) return;
+        float breathed = CreatureExposureRule.InsectBreathed(smoke, rules.insectSmokeFloor, spentAir, rules.insectSpentAirFloor, rules.insectExposureFactor);
+        if (breathed <= 0f) return;
+        Raise(pawn, BurnsDefOf.PhobosBurns_SmokeInhalation, rules.acuteSmokePerCheck * breathed * hours * 2500f / 50f, 1f);
+        Phobos.Medical.Seen.Note("medical.insect-in-smoke", pawn);
     }
 
     /// <summary>Carbon monoxide in the air at a cell, unfiltered (what an alarm there would sense): the framework's gas where it is

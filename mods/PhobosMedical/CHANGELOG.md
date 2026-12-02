@@ -21,6 +21,23 @@ entry says the owner tested it.
   changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.43.0] - 2026-12-02 - Draft
+
+Animals and insects in fires
+
+### Added
+
+- **Animals and insects suffer too**: animals take lung injury, carbon monoxide poisoning and burn shock as people do, the smallest the
+  soonest, and insects choke on thick smoke and used-up air, so a fire can smoke out a hive. A setting, on. Not yet tested in game.
+
+### Dependencies
+
+- **Needs D'thorga Framework 0.403.0**, whose new rule keeps people out of the smoke and carbon monoxide this mod makes harmful.
+
+### Compatibility and limits
+
+- **Airway burns, eschar and tox gas stay people only**: their operations and washing are made for people.
+
 ## [0.42.0] - 2026-12-02 - Draft
 
 The nearest helper goes (the owner's report of 2 December 2026)

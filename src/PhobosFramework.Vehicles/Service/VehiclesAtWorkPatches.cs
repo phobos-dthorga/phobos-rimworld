@@ -113,14 +113,14 @@ static class VehiclesAtWorkBays
     public static CompPhobosDepotBay? BayOf(Pawn pawn) => pawn is VehiclePawn vehicle ? DepotBays.Of(vehicle) : null;
 
     /// <summary>
-    /// The bay's parking cell when the vehicle can drive there: no other vehicle stands on the pad, and Vehicle Framework finds a way (as the
+    /// The bay's parking cell when the vehicle can drive there: no fire near it, no other vehicle on the pad, and Vehicle Framework finds a way (as the
     /// bay's own Go to bay asks). Invalid otherwise, and its own lots then decide.
     /// </summary>
     public static IntVec3 ParkingCell(VehiclePawn vehicle, CompPhobosDepotBay bay)
     {
         IntVec3 cell = bay.ParkingCell(vehicle);
         Map map = vehicle.Map;
-        if (!cell.InBounds(map)) return IntVec3.Invalid;
+        if (!cell.InBounds(map) || Phobos.Framework.Environment.FireGround.Near(cell, map)) return IntVec3.Invalid;
         CellRect pad = bay.Pad;
         foreach (Pawn other in map.mapPawns.AllPawnsSpawned)
         {

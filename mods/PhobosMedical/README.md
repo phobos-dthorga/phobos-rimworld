@@ -7,7 +7,7 @@ neither is required.
 One of House D'thorga's mods (also spelt dthorga). **How to play it is in the player guide's [medical
 chapter](../../docs/player-guide/medical.md)**; this README holds the gotchas, the settings and the links.
 
-Version 0.42.0, built 2 December 2026 for House D'thorga. **Partly tested in game:** the owner has tested radiation control on
+Version 0.43.0, built 2 December 2026 for House D'thorga. **Partly tested in game:** the owner has tested radiation control on
 D'thorga Medical (11 November 2026), burns, dosing, the oxygen concentrator, the burn unit bed and the save bridge on the five
 mods it replaced (3 to 6 November 2026), and, on D'thorga Medical itself, doctors' work with many wounded, field care giving way to
 the carry, and, with Rimatomics, radiation sickness running its real course and converting once. Everything else is not yet tested
@@ -105,6 +105,7 @@ this page to defaults** at the bottom of a page.
 | Acid keeps burning until it is washed off | Acid on the skin deepens the burns until rinsed at a safety shower | On |
 | Smoke inhalation | Breathing smoke damages the lungs for days | On |
 | Carbon monoxide | Fires in closed rooms make carbon monoxide | On |
+| Animals and insects suffer too | Animals take smoke, carbon monoxide and burn shock as people do; insects choke on thick smoke and used-up air | On |
 | Also apply this mod's smoke inhalation with Combat Extended | Shown only with Combat Extended. Off: Combat Extended's own condition is the one that applies | Off |
 | Coughing | People with smoke, burned or stung airways cough now and then. Stays quiet by itself while another mod gives coughs, and names it | On |
 | Fires heat the air around them in the open | Each fire in the open heats the cells around it | On |

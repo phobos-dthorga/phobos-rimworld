@@ -16,6 +16,8 @@ and Rescue**, which handle care where a colonist falls; it handles what happens 
   in bed and watch them.
 - **Carbon monoxide ignores gas masks** and has no smell. Only sealed headgear with its own air keeps it out. It lingers in a shut
   room for hours after a fire: **open a door or a vent**. Hang a smoke and carbon monoxide alarm in bedrooms and hospitals.
+- **People keep out of bad air by themselves**, so work in a smoky room waits. The **Bad air** alert shows where. Open a door or a vent
+  to clear it. Firefighters and rescuers still go in, and so does anyone you order, so check their mask first.
 - **Fires in the open are hot**: standing beside a blaze can cause heatstroke and burns from the hot air. People not drafted move
   away from heat that would burn them; firefighters stay at the fire.
 - **Doctors need Doctor work switched on**, and the skill each operation or kit asks for. When nobody can operate, a message names
@@ -84,7 +86,9 @@ and get them out of the smoke.
   them twice. Carbon monoxide and a closing airway feed More Injuries' hypoxia and brain damage.
 - **With Combat Extended's smoke running**, its smoke inhalation is the one you see; this mod adds the lasting lung damage and the
   carbon monoxide on top.
-- **People only**: animals burn as they always did.
+- **Animals suffer too**: smoke, carbon monoxide and burn shock, the smallest first. Give a barn a door they can use. Airway burns,
+  the hard burned skin that squeezes a limb, and tox gas harm stay people only.
+- **Insects choke** on thick smoke and used-up air, so a fire in a closed cave can smoke out a hive. They do not run.
 
 **Hold Alt over a cell** to see its temperature near a fire. A full-size fire in the open adds about 600 degrees at the flame, 150
 one cell away and nothing past five. In a large room, a fire also heats the cells around it; a room of 30 cells or fewer is heated
@@ -114,6 +118,9 @@ the air cell by cell.
 Fires in closed rooms make carbon monoxide: headache, then dizziness, confusion, collapse and death. **Clean air** clears it: it
 halves about every 5 hours indoors, 3 in the open, and **about every 75 minutes on oxygen**. **Move patients out of the burning
 room**: a patient on oxygen still breathes the room's air.
+
+**Shutting the doors on a fire starves it**: within about an hour the fires burn low and most go out. The room is still deadly then,
+full of smoke and carbon monoxide. Opening a door airs the room and feeds any fire still burning.
 
 **Which smoke colonists breathe:** without Combat Extended, a burning room fills with the game's own smoke. With it, Combat
 Extended's **smoke effects** setting decides: on, its smoke is what colonists breathe; off, the game's smoke takes over. Gas stays

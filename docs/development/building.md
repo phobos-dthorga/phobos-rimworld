@@ -128,8 +128,8 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFactory` | 14 | 0 | 0 | 0 |
 | `PhobosFactory.Hygiene` | 4 | 0 | 0 | 0 |
 | `PhobosFarming` | 5 | 0 | 0 | 0 |
-| `PhobosFramework` | 15 | 3 | 1 | 0 |
-| `PhobosFramework.Vehicles` | 125 | 16 | 0 | 0 |
+| `PhobosFramework` | 17 | 4 | 1 | 0 |
+| `PhobosFramework.Vehicles` | 125 | 18 | 0 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Rimefeller` | 1 | 0 | 0 | 0 |
@@ -154,7 +154,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 1 | 0 | 0 | 0 |
 
-226 patched methods named in attributes, 30 patch classes that find their target by name (`TargetMethod`), and 28 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+228 patched methods named in attributes, 33 patch classes that find their target by name (`TargetMethod`), and 28 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -202,7 +202,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework</code>: 15 patched methods, 3 by name</summary>
+<details><summary><code>PhobosFramework</code>: 17 patched methods, 4 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework/`) |
 | --- | --- | --- |
@@ -211,21 +211,24 @@ Every HarmonyPatch attribute was read.
 | `CompExplosive.Detonate` | prefix | `Health/RadiationBurstPatches.cs` |
 | `DesignationCategoryDef.ResolvedAllowedDesignators (getter)` | postfix | `UI/ArchitectSubTabs.cs` |
 | `Dialog_Trade.SetupPlayerCaravanVariables` | prefix | `Trade/RemoteTrader.cs` |
+| `FireUtility.GetEffectiveVacuumForFire` | postfix | `Gases/BadAirPatches.cs` |
 | `MainTabWindow_Architect.CacheDesPanels` | postfix | `UI/ArchitectSubTabs.cs` |
 | `MusicManagerPlay.ChooseNextSong` | prefix | `Sounds/SongChoiceGuard.cs` |
 | `Pawn_ApparelTracker.Wear` | prefix | `Items/StackedApparel.cs` |
 | `Pawn_JobTracker.StartJob` | postfix | `Work/LoopWatch.cs` |
 | `PlaySettings.DoPlaySettingsGlobalControls` | postfix | `Health/FalloutOverlay.cs` |
 | `Projectile_Explosive.Explode` | prefix | `Health/RadiationBurstPatches.cs` |
+| `Region.DangerFor` | postfix | `Gases/BadAirPatches.cs` |
 | `SkillRecord.Learn` | prefix | `Skills/LearnWhileHelped.cs` |
 | `Storyteller.TryFire` | prefix, finalizer | `Incidents/RaidHolds.cs` |
 | `TendUtility.DoTend` | prefix, finalizer | `Skills/TendActScope.cs` |
 | `TradeDeal.InSellablePosition` | postfix | `Trade/RemoteTrader.cs` |
 | by name in TargetMethod (3 classes) | prefix, postfix, finalizer | `Incidents/RaidHolds.cs` |
+| by name in TargetMethods | postfix | `Gases/BadAirPatches.cs` |
 
 </details>
 
-<details><summary><code>PhobosFramework.Vehicles</code>: 125 patched methods, 16 by name</summary>
+<details><summary><code>PhobosFramework.Vehicles</code>: 125 patched methods, 18 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework.Vehicles/`) |
 | --- | --- | --- |
@@ -361,6 +364,7 @@ Every HarmonyPatch attribute was read.
 | by name in TargetMethod | postfix | `Service/SetAsideResearchPatches.cs` |
 | by name in TargetMethod | prefix | `Service/TurretPacePatches.cs` |
 | by name in TargetMethod | prefix | `Service/VehicleTraps.cs` |
+| by name in TargetMethod (2 classes) | postfix | `Service/VehiclesAtWorkFires.cs` |
 | by name in TargetMethod (7 classes) | postfix | `Service/VehiclesAtWorkPatches.cs` |
 | by name in TargetMethods (2 classes) | prefix, finalizer | `Service/AimScatterPatches.cs` |
 

@@ -2,6 +2,12 @@
 <LanguageData>
   <PhobosFramework_SettingsCategory>D'thorga Framework</PhobosFramework_SettingsCategory>
 
+  <PhobosFramework_SettingKeepOutOfBadAir>People keep out of smoke and carbon monoxide</PhobosFramework_SettingKeepOutOfBadAir>
+  <PhobosFramework_SettingKeepOutOfBadAirDesc>On, nobody goes by themself to haul, work, eat or sleep where the smoke or carbon monoxide would harm them, anyone caught in it gets out, and an alert shows those places. A mask or sealed helmet that stops it lets them in. Firefighting, rescue and care go in all the same, and so does anyone you order there. Animals keep out too; insects hold their ground.</PhobosFramework_SettingKeepOutOfBadAirDesc>
+  <PhobosFramework_SettingFiresNeedAir>Fires in closed rooms run out of air</PhobosFramework_SettingFiresNeedAir>
+  <PhobosFramework_SettingFiresNeedAirDesc>On, a fire in a closed room uses up the air, burns low and can go out. An open door, a vent or a gap in the roof lets in air, and the fire burns on. The room stays full of smoke and carbon monoxide until it is aired.</PhobosFramework_SettingFiresNeedAirDesc>
+  <PhobosFramework_AlertBadAir>Bad air</PhobosFramework_AlertBadAir>
+  <PhobosFramework_AlertBadAirDesc>Places with smoke or carbon monoxide thick enough to harm anyone who breathes it: {COUNT}.\n\nPeople keep out of them by themselves, so work, meals and beds there wait. Firefighting, rescue and care go on.\n\nOpen a door to the outside, or add a vent, to clear the air. Anyone you order in still goes.</PhobosFramework_AlertBadAirDesc>
   <PhobosFramework_SettingGasSourceMode>Where gases come from</PhobosFramework_SettingGasSourceMode>
   <PhobosFramework_SettingGasSourceModeDesc>The framework reuses gases and effects that already exist, from the game or from other mods, and carries its own only where nothing else does. This setting overrides that.</PhobosFramework_SettingGasSourceModeDesc>
   <PhobosFramework_GasSourceModeAutomatic>Automatic</PhobosFramework_GasSourceModeAutomatic>

@@ -3,10 +3,10 @@ using Verse;
 
 namespace Phobos.Framework.Gases;
 
-/// <summary>The carriers the framework knows. The game's is always there; a tie-in assembly may register another at startup.</summary>
+/// <summary>The carriers the framework knows. The game's grid and Combat Extended's smoke (0 without it) are always there; a tie-in assembly may register another at startup.</summary>
 public static class GasCarriers
 {
-    static readonly List<IGasCarrier> carriers = new() { new VanillaGasCarrier() };
+    static readonly List<IGasCarrier> carriers = new() { new VanillaGasCarrier(), new CombatExtendedSmokeCarrier() };
 
     public static IReadOnlyList<IGasCarrier> All => carriers;
 

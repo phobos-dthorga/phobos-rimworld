@@ -599,7 +599,7 @@ public partial class CompPhobosGatherRun : CompPhobosVehicleRun
                 BeginWork();
                 return;
             }
-            if (VehicleAutoDrive.TryFindStandCell(Vehicle, thing.Position, ring, out IntVec3 cell) && cell != Vehicle.Position)
+            if (VehicleAutoDrive.TryFindStandCell(Vehicle, thing.Position, ring, farthestFirst: false, c => !Phobos.Framework.Environment.FireGround.Near(c, Vehicle.Map), out IntVec3 cell) && cell != Vehicle.Position)
             {
                 Drive(thing, cell);
                 return;

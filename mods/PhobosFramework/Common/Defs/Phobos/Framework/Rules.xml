@@ -35,5 +35,16 @@
     <fireCarbonMonoxidePerSizePerPass>0.4</fireCarbonMonoxidePerSizePerPass>
     <fireCarbonMonoxideMaxPerPass>1</fireCarbonMonoxideMaxPerPass>
     <fireCarbonMonoxideGas>PhobosGas_CarbonMonoxide</fireCarbonMonoxideGas>
+
+    <!-- Framework 0.403.0 (docs/development/fire-smoke-and-bad-air.md): the air people keep out of by themselves, and leave once it is a
+         quarter thicker than that. Smoke 0.2 of a full cell is about 2,600 of Combat Extended's 12,800, where its smoke inhalation heads
+         for about a fifth. All authored. -->
+    <keepOutSmoke>0.2</keepOutSmoke>
+    <keepOutCarbonMonoxide>0.25</keepOutCarbonMonoxide>
+    <leaveBadAirFactor>1.25</leaveBadAirFactor>
+    <!-- Fires use up a closed room's air. There is no oxygen model: the carbon monoxide they made stands for what they used. From 0.6 of a
+         full room they grow less, then shrink, and at 1 there is nothing left to burn with. Authored. -->
+    <fireStarvesFrom>0.6</fireStarvesFrom>
+    <fireOutOfAirAt>1</fireOutOfAirAt>
   </Phobos.Framework.Gases.PhobosGasRulesDef>
 </Defs>

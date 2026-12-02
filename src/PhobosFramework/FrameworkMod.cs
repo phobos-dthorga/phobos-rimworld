@@ -68,6 +68,11 @@ public class FrameworkSettings : ModSettings
     public bool radiationFromNuclear = true;
     /// <summary>The same for antimatter blasts (owner, 27 Nov 2026: a prompt dose, no fallout). On by default, as above.</summary>
     public bool radiationFromAntimatter = true;
+    /// <summary>People keep out of smoke and carbon monoxide by themselves (Gases/BadAir; the owner's report of 2 Dec 2026). On by default: it
+    /// only keeps people from harm, agent default.</summary>
+    public bool keepOutOfBadAir = true;
+    /// <summary>Fires in closed rooms run out of air (Gases/FireAir; the owner's question of 2 Dec 2026). On by default, agent default.</summary>
+    public bool firesNeedAir = true;
     /// <summary>"Seen in play" notes for testing (Framework 0.118.0; owner, 17 Nov 2026: off by default): Debug/SeenInPlay.cs.</summary>
     public bool noteSeenInPlay;
     /// <summary>With dev mode on, a message when a note stands for a test row still waiting (Framework 0.138.0; owner, 18 Nov 2026; off by
@@ -133,6 +138,8 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref rainSoaksFields, "PhobosFramework_RainSoaksFields", false);
         Scribe_Values.Look(ref radiationFromNuclear, "PhobosFramework_RadiationFromNuclear", true);
         Scribe_Values.Look(ref radiationFromAntimatter, "PhobosFramework_RadiationFromAntimatter", true);
+        Scribe_Values.Look(ref keepOutOfBadAir, "PhobosFramework_KeepOutOfBadAir", true);
+        Scribe_Values.Look(ref firesNeedAir, "PhobosFramework_FiresNeedAir", true);
         Scribe_Collections.Look(ref setupSeen, "PhobosFramework_SetupSeen", LookMode.Value, LookMode.Value);
         if (Scribe.mode == LoadSaveMode.LoadingVars || Scribe.mode == LoadSaveMode.PostLoadInit) setupSeen ??= new Dictionary<string, int>();
         if (Scribe.mode == LoadSaveMode.PostLoadInit) standbyPercent = Rules.StandbyPowerRule.ClampPercent(standbyPercent);
@@ -149,7 +156,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.402.1";
+    public const string ModVersion = "0.403.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -212,6 +219,12 @@ public class FrameworkMod : SettingsBookMod
             : CombatExtendedSmoke.Active
                 ? "Combat Extended smoke inhalation: not in use (its smoke effects setting is off), the game's smoke carries fire smoke"
                 : "Combat Extended: not active, the game's smoke carries fire smoke");
+        const string badAir = "people keep out of smoke and carbon monoxide";
+        if (Settings.keepOutOfBadAir) report.On(badAir);
+        else report.Off(badAir, "setting");
+        const string fireAir = "fires in closed rooms run out of air";
+        if (Settings.firesNeedAir) report.On(fireAir);
+        else report.Off(fireAir, "setting");
         int ownGases = DefDatabase<PhobosGasDef>.AllDefsListForReading.Count;
         report.On("own room gases: " + ownGases + " Def" + (ownGases == 1 ? "" : "s") + ", source mode " + Settings.gasSourceMode);
         // Mods register their care choices after this line is written, so it names only the comp; each mod's own line names its choice.
@@ -288,6 +301,10 @@ public class FrameworkMod : SettingsBookMod
         list.Radio("PhobosFramework_SettingGasSourceMode".Translate(), ref s.gasSourceMode, Defaults.gasSourceMode,
             (GasSourceMode[])System.Enum.GetValues(typeof(GasSourceMode)), mode => ("PhobosFramework_GasSourceMode" + mode).Translate(),
             mode => ("PhobosFramework_GasSourceMode" + mode + "Desc").Translate(), "PhobosFramework_SettingGasSourceModeDesc".Translate());
+        list.Check("PhobosFramework_SettingKeepOutOfBadAir".Translate(), ref s.keepOutOfBadAir, Defaults.keepOutOfBadAir,
+            "PhobosFramework_SettingKeepOutOfBadAirDesc".Translate());
+        list.Check("PhobosFramework_SettingFiresNeedAir".Translate(), ref s.firesNeedAir, Defaults.firesNeedAir,
+            "PhobosFramework_SettingFiresNeedAirDesc".Translate());
 
         list.Section("PhobosFramework_SectionBuildCosts".Translate());
         list.Radio("PhobosFramework_SettingBillParts".Translate(), ref s.billPartsSource, Defaults.billPartsSource,

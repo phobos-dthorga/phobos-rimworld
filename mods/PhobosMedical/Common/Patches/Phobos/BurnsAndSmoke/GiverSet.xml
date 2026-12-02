@@ -2,7 +2,8 @@
 <Patch>
   <!-- The one engine hook: the game runs every giver in OrganicStandard every 60 ticks per pawn of every flesh race, and tells
        it about every condition added (Atmosphere Overhaul registers its giver the same way). The giver itself only works on
-       humanlike pawns with burns, on fire, carrying one of our conditions, or standing in smoke. -->
+       people and (while their setting is on) animals with burns, on fire, carrying one of our conditions, or standing in smoke, and on
+       insects in smoke. -->
   <Operation Class="PatchOperationAdd">
     <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers</xpath>
     <value>
