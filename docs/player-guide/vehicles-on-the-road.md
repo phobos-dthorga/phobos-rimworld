@@ -461,8 +461,11 @@ load as a gift** or only waits. **Start the run** and it goes round and round.
 - **With a route kit in each, one radio call is enough** (with D'thorga Radio Framework), and it drives the whole way by itself. Anyone free will do, and
   they are called by themselves: on their **hand-held** where they stand if it reaches a station that can carry the call on, else from a caravan's radio,
   else by walking to a station. They are free again at once.
-- **With only a remote control kit, somebody drives it by radio until it arrives** (from 0.408.0): a colonist with **Remote operation** work switched on sits
-  at a station, or uses their caravan's radio, and can drive two at once. Fit a route kit to spare them.
+- **With only a remote control kit, somebody drives it by radio until it arrives** (from 0.408.0): a colonist with **Remote operation** work switched on, who
+  can drive two at once. Fit a route kit to spare them. They do it from:
+  - **a radio station** that reaches the truck, or
+  - **a convoy, as a passenger** (from 0.409.0): their vehicle needs the **slow-scan console** fitting and a voice radio, with a **clean signal** to the truck, straight or
+    through relays. The driver cannot do it, so bring a second person. More in [the slow-scan console](radio.md#the-slow-scan-console).
 - **If nobody drives it any more**, it stands still, and after a game hour does what its button **If the link is lost** says: **hold** (the default), **come
   back** to where it set off, or **carry on**. Select it on the world map to choose.
 - **Without D'thorga Radio Framework, or with its setting off**, a truck with a route kit goes by itself (with the mod, only in radio reach of home).

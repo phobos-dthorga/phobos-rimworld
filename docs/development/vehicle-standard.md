@@ -73,6 +73,7 @@ where it changes an outcome** (the vehicles' rule: every node moves a figure tha
 | VS15 | A house battery tray | Has (missing on two) | — | — | — | No | Trucks and shunters carry a second battery for the cab's loads; an electric car's traction battery is one | The house battery's own behaviour |
 | VS16 | **A systems schematic page** (added 28 Nov 2026, Framework 0.382.0) | Has (piston, electric, steam, gas turbine) | Has | Has | Has (piston) | No (unpowered) | Synoptic pages in modern aircraft and ships' engine-room panels | The page itself ([the schematic record](vehicle-schematic.md)); the audit reads which page the game chose |
 | VS17 | **An HF radio bay and an HF antenna mount** (added 30 Nov 2026, Framework 0.392.0, Vehicles 0.136.0; [HF in vehicles](radio-vehicle-hf.md)) | Has | Has (an aerial mount, for a wire) | Has (an aerial mount) | Has | No (unpowered) | Expedition trucks, ships and long-range aircraft carry HF beside VHF | Two parts appended last to every base with a voice radio bay; the sets and antennas are the Radio Framework's fittings |
+| VS18 | **A slow-scan bay** (added 3 Dec 2026, Framework 0.409.0, Vehicles 0.139.0; [step 13](autonomous-vehicles.md#step-13-driving-from-a-convoy-the-slow-scan-console-3-dec-2026)) | Has | No | No | No | No (unpowered) | A command vehicle's second seat with a monitor | One part appended last to every land base; the console is the Radio Framework's fitting. Boats wait: added to their base, it would move a saved trawler's parts |
 
 ## How the standard is kept
 

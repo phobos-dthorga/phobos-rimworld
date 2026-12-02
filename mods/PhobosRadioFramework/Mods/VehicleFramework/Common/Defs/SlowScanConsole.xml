@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The slow-scan console (Radio 0.149.0; docs/development/autonomous-vehicles.md, step 13; the owner's word of 3 Dec 2026: "create a SSTV
+       fitting for vehicles that would be the primary, passing requirement for this kind of thing in a caravan [...] It'll piggyback on the SSTV
+       craftable we have now"). Built around the slow-scan camera kit, in the slow-scan bay every land vehicle has (Loadouts_Default.xml). With
+       it working, a passenger drives a truck with nobody aboard from a convoy; and its camera serves as the kit does for advice by radio.
+       Weight is the kit's 4 kg and its bracket and wiring. Cost beside the kit, load, work and skill are agent defaults. Its picture is the kit's
+       own. Not yet tested in game. -->
+  <Phobos.VehicleSystems.PhobosVehicleFittingDef>
+    <defName>PhobosFitting_SlowScanConsole</defName>
+    <iconPath>Phobos/Radio/Things/SSTVKit</iconPath>
+    <label>slow-scan console</label>
+    <description>A slow-scan camera kit bolted in beside a passenger's seat, with a control box, wired to the vehicle's voice radio. Still pictures from another vehicle's remote control kit come in over a voice channel, about one a minute, so a passenger can drive that vehicle from the road while somebody else drives this one. The pictures need a clean signal. Its own camera also serves for advice by radio, as a carried kit does. It draws on the battery.</description>
+    <roles><li>SlowScanMount</li></roles>
+    <materials><PhobosRadio_SSTVKit>1</PhobosRadio_SSTVKit><Steel>10</Steel><ComponentIndustrial>1</ComponentIndustrial></materials>
+    <kilograms>6</kilograms>
+    <work>1200</work>
+    <fittedSound>PhobosRadio_CoaxConnector</fittedSound>
+    <minSkill>4</minSkill>
+    <researchPrerequisite>PhobosRadio_RemoteVehicles</researchPrerequisite>
+    <grants><li>RadioSlowScan</li></grants>
+    <loads>
+      <li>
+        <!-- A small monitor and a scan converter: about 18 W, 1.5 A at 12 V (authored), the same watts on a 24 V vehicle. Shed early: a
+             vehicle that loses it still drives itself. -->
+        <name>slowScan</name>
+        <label>slow-scan console</label>
+        <description>The slow-scan console's monitor and scan converter. With power, a passenger can drive a vehicle with nobody aboard by radio.</description>
+        <amps>1.5</amps>
+        <shedOrder>4</shedOrder>
+        <iconPath>Phobos/Radio/Things/SSTVKit</iconPath>
+        <ampsInputs>
+          <li Class="Phobos.VehicleSystems.Input_TwelveVoltShare" />
+        </ampsInputs>
+      </li>
+    </loads>
+    <feed>
+      <load>slowScan</load>
+    </feed>
+  </Phobos.VehicleSystems.PhobosVehicleFittingDef>
+</Defs>

@@ -13,6 +13,15 @@ tested in game unless an entry says the owner tested it.
   the guide's. The Workshop draft's tested line and trailers are brought into step. Nothing in play changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.139.0] - 2026-12-03 - Draft
+
+A slow-scan bay on the Busbar and the Goat DE2 (the owner's word of 3 Dec 2026). Not yet tested in game.
+
+### Added
+
+- **The Busbar generator set and the Goat DE2 locomotive have the slow-scan bay** every other land vehicle gains in D'thorga Framework 0.409.0, for D'thorga Radio Framework's
+  slow-scan console. It is added after every other part, so one in a save keeps its parts as they were.
+
 ## [0.138.0] - 2026-12-01 - Draft
 
 The owner's answers for the Chinook, the Caracal and the Cherokee

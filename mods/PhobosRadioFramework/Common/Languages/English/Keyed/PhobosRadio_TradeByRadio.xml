@@ -9,7 +9,8 @@
   <PhobosRadioOrder_WhyNoReach>no radio of yours reaches it, from any colony or caravan.</PhobosRadioOrder_WhyNoReach>
   <PhobosRadioOrder_WhyNobodyFree>nobody is free to take the radio.</PhobosRadioOrder_WhyNobodyFree>
   <PhobosRadioOrder_Called>{PAWN} is called to {STATION} to send {VEHICLE} on its way by radio.</PhobosRadioOrder_Called>
-  <PhobosRadioOrder_WhyNoOperator>nobody who does Remote operation work is free to drive it by radio.</PhobosRadioOrder_WhyNoOperator>
+  <PhobosRadioOrder_WhyNoOperator>nobody who does Remote operation work is free to drive it by radio, at a colony or as a passenger beside a slow-scan console.</PhobosRadioOrder_WhyNoOperator>
+  <PhobosRadioOrder_WhyNoReachDrive>no station of yours reaches it, and no convoy with a slow-scan console has a clean signal to it.</PhobosRadioOrder_WhyNoReachDrive>
   <PhobosRadioOrder_CalledToDrive>{PAWN} is called to {STATION} to drive {VEHICLE} by radio until it arrives.</PhobosRadioOrder_CalledToDrive>
   <PhobosRadioOrder_JoinedDrive>{PAWN}, already driving by radio, drives {VEHICLE} too.</PhobosRadioOrder_JoinedDrive>
   <PhobosRadioOrder_Joined>{PAWN}, already called to the radio, sends {VEHICLE} on its way too.</PhobosRadioOrder_Joined>

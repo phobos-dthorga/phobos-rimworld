@@ -608,6 +608,23 @@
           <cellsOf>Engine</cellsOf>
         </add>
       </li>
+      <li>
+        <!-- Framework 0.409.0 (docs/development/autonomous-vehicles.md, step 13; the vehicle standard's VS18): a bay beside a passenger's seat for the
+             Radio Framework's slow-scan console. Appended last, so a saved vehicle keeps its parts where they were. Health and hit weights the
+             repeater bay's. -->
+        <role>SlowScanMount</role>
+        <add>
+          <key>PhobosSlowScanMount</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>slow-scan bay</label>
+          <health>15</health>
+          <depth>Internal</depth>
+          <hitWeight>0.05</hitWeight>
+          <hitWeightCE>2</hitWeightCE>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+        </add>
+      </li>
     </partRoles>
     <!-- Framework 0.356.0 (docs/development/vehicle-standard.md, VS3; the owner's card of 27 Nov 2026: military vehicles come with a
          radio): an armed land vehicle, or one whose loadout is rated military, leaves the factory with the dual-band voice radio in its

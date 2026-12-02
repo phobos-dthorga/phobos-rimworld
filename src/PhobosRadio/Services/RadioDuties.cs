@@ -265,11 +265,12 @@ public static class RadioDuties
         {
             bool still = duty.Way switch
             {
-                DutyWay.Caravan => duty.FromCaravan is { Spawned: true } caravan && pawn.GetCaravan() == caravan && duty.Suits(pawn) && RadioUsers.Able(pawn),
+                DutyWay.Caravan => duty.FromCaravan is { Spawned: true } caravan && pawn.GetCaravan() == caravan && duty.Suits(pawn) && duty.Able(pawn)
+                  && duty.StillIn(caravan, pawn),
                 // The call itself is looked at with every call on the go, its route and its reach with it.
                 DutyWay.Handheld => CallFor(duty) != null,
                 _ => duty.Station is { Spawned: true } station && pawn.Spawned && pawn.Map == station.Map && RadioFlare.Works(station)
-                  && (duty.OnLine ? !MustLeave(pawn) : AbleOnMap(duty, pawn) && AbleToWalk(pawn)),
+                  && (duty.OnLine ? !MustLeave(duty, pawn) : AbleOnMap(duty, pawn) && AbleToWalk(pawn)),
             };
             if (still && duty.Way != DutyWay.Handheld && now - duty.ReachTick >= ReachKeepTicks)
             {
@@ -333,7 +334,7 @@ public static class RadioDuties
         {
             if (caravan.Faction != Faction.OfPlayer) continue;
             Pawn? pawn = duty.BestIn(caravan);
-            if (pawn == null || calledTo.ContainsKey(pawn) || !duty.Suits(pawn) || !RadioUsers.Able(pawn)) continue;
+            if (pawn == null || calledTo.ContainsKey(pawn) || !duty.Suits(pawn) || !duty.Able(pawn)) continue;
             anyAble = true;
             float score = duty.Score(pawn, DutyWay.Caravan, null);
             if (score <= bestScore || !CaravanReaches(duty, caravan)) continue;
@@ -361,16 +362,18 @@ public static class RadioDuties
     /// <summary>Whether a colonist on a map can be on the radio for it now: theirs to do, free, awake, able to talk and hear, not starving, and not in a
     /// group's plan (a caravan forming, a ritual).</summary>
     static bool AbleOnMap(RadioDuty duty, Pawn pawn) =>
-        pawn.IsColonistPlayerControlled && duty.Suits(pawn) && !MustLeave(pawn) && pawn.GetLord() == null;
+        pawn.IsColonistPlayerControlled && duty.Suits(pawn) && !MustLeave(duty, pawn) && pawn.GetLord() == null;
 
     /// <summary>Whether they may be sent to a desk: nobody who needs bed rest is (the owner's rule on beds; on their hand-held they may still answer).</summary>
     static bool AbleToWalk(Pawn pawn) => !HealthAIUtility.ShouldSeekMedicalRest(pawn);
 
     /// <summary>What sends a colonist on the line away, as the card promised (never kept from sleep, food, a fight or the draft): drafted,
-    /// no longer able to use a radio by voice (downed, asleep, in a mental state), starving or very tired.</summary>
-    static bool MustLeave(Pawn pawn) =>
-        pawn.Drafted || !RadioUsers.Able(pawn) || (pawn.needs?.food?.Starving ?? false)
-        || (pawn.needs?.rest is { } rest && rest.CurCategory >= RestCategory.VeryTired);
+    /// no longer able to use a radio for it (downed, asleep, in a mental state), starving or very tired.</summary>
+    static bool MustLeave(RadioDuty duty, Pawn pawn) => pawn.Drafted || !duty.Able(pawn) || Spent(pawn);
+
+    /// <summary>Starving or very tired.</summary>
+    public static bool Spent(Pawn pawn) =>
+        (pawn.needs?.food?.Starving ?? false) || (pawn.needs?.rest is { } rest && rest.CurCategory >= RestCategory.VeryTired);
 
     /// <summary>Whether any of this station's ends reaches any far end of the duty, through any relays, by the one link budget; or the duty's own other way.</summary>
     internal static bool StationReaches(RadioDuty duty, Thing station, DutyWay way) => duty.AlsoReaches(station, way) || Kept(duty, station, () =>
@@ -403,8 +406,14 @@ public static class RadioDuties
             : Array.Empty<RelayNode>();
 
     static bool CaravanReaches(RadioDuty duty, Caravan caravan) => Kept(duty, caravan, () =>
-        CaravanEnds(caravan) is { Count: > 0 } from && duty.FarEnds() is { Count: > 0 } targets
-        && RelayNodes.BestChain(from, targets, RelayNodes.All().ToList(), (duty, "PhobosRadioTrade")) != null);
+    {
+        if (CaravanEnds(caravan) is not { Count: > 0 } from || duty.FarEnds() is not { Count: > 0 } targets
+            || RelayNodes.BestChain(from, targets, RelayNodes.All().ToList(), (duty, "PhobosRadioTrade")) is not { } found) return false;
+        if (found.chain.WorstMarginDb >= duty.CaravanMarginDb) return true;
+        // Heard, but not clearly enough for it: its places at the relays go back.
+        RelayNodes.LetGo((duty, "PhobosRadioTrade"));
+        return false;
+    });
 }
 
 [DefOf]

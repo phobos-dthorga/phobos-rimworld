@@ -232,6 +232,7 @@ greyed, with the reason (research not done, the part destroyed). Parts of **othe
 | **HF wire aerial** | HF aerial mount (aircraft) | [HF in a vehicle](radio.md#hf-in-a-vehicle-from-0900) |
 | **Morse key** | Morse key (Morse key bay on some vehicles) | [Morse](radio.md#morse) |
 | **Repeater kit** | repeater bay | [Convoys](radio.md#convoys-on-the-world-map) |
+| **Slow-scan console** | slow-scan bay (land vehicles) | [The slow-scan console](radio.md#the-slow-scan-console) |
 | **Aviation radio** | aviation radio bay (aircraft) | [Convoys](radio.md#convoys-on-the-world-map) |
 
 #### Working with nobody aboard

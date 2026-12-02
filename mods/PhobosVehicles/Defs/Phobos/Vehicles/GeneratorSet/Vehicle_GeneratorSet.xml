@@ -1240,6 +1240,23 @@
           <last>true</last>
         </add>
       </li>
+      <li>
+        <!-- Vehicles 0.139.0 (docs/development/autonomous-vehicles.md, step 13; the vehicle standard's VS18): a bay beside a passenger's seat for the
+             Radio Framework's slow-scan console. Appended last, so a saved vehicle keeps its parts where they were. Health and hit weights the
+             repeater bay's. -->
+        <role>SlowScanMount</role>
+        <add>
+          <key>PhobosSlowScanMount</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>slow-scan bay</label>
+          <health>15</health>
+          <depth>Internal</depth>
+          <hitWeight>0.05</hitWeight>
+          <hitWeightCE>2</hitWeightCE>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+        </add>
+      </li>
     </partRoles>
   </Phobos.VehicleSystems.PhobosVehicleLoadoutDef>
 </Defs>

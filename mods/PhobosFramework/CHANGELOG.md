@@ -25,6 +25,15 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.409.0] - 2026-12-03 - Draft
+
+A bay for the slow-scan console (the owner's word of 3 Dec 2026). Not yet tested in game.
+
+### Added
+
+- **A slow-scan bay on every land vehicle**, for D'thorga Radio Framework 0.149.0's slow-scan console. It is added after every other part, so a vehicle in a save keeps its
+  parts as they were. Boats and aircraft have none.
+
 ## [0.408.0] - 2026-12-03 - Draft
 
 How much radio a crewless truck needs, and what happens to its supply run (the owner's two answers of 3 Dec 2026). Not yet tested in game.

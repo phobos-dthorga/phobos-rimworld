@@ -216,6 +216,7 @@
       "sent elsewhere, it stays there before its run goes on": [{"key": "vehicles.supply-run", "variant": "detour"}]}},
     "1042": {"parts": {"driven by an operator": [{"key": "vehicles.road-order", "variant": "operated"}],
       "without one, it follows its standing order": ["vehicles.road-order-lost"]}},
+    "1043": [{"key": "vehicles.road-order", "variant": "operated-caravan"}],
     "1041": [{"key": "radio.trade-call", "variant": "handheld"}],
     "1011": {"parts": {"a convoy called the town": [{"key": "vehicles.town-call", "variant": "asked"}],
       "the trade window opened from the convoy": [{"key": "vehicles.town-call", "variant": "opened"}]}},

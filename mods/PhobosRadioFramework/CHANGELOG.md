@@ -23,6 +23,26 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The README is slimmer**: what the mod needs, its real gotchas, what it adds with its figures, its settings and links; the
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
+## [0.149.0] - 2026-12-03 - Draft
+
+Drive a crewless truck from a convoy (the owner's word of 3 Dec 2026). Needs D'thorga Framework 0.409.0. Not yet tested in game.
+
+### Added
+
+- **The slow-scan console, a fitting for land vehicles**, built from a slow-scan camera kit, 10 steel and a component. With it, a passenger who does Remote operation work
+  drives a crewless truck from a convoy, up to two at once. It needs a voice radio on the same vehicle and a clean signal to the truck, straight or through relays.
+- **Its camera counts as the camera kit** for advice by radio and for pictures sent on a hand-held: for everyone in its convoy, and close by it when parked.
+
+### Changed
+
+- **Driving a truck from a caravan now needs that console and a passenger.** In 0.148.0 anybody in a caravan with a radio could do it, the driver too. Sending a truck that has a
+  route kit still takes one call from anybody.
+- **Driving by radio no longer asks the colonist to talk or hear**, at a station or in a convoy.
+
+### For modders
+
+- RadioAdvice.FittedAid lets a tie-in say that something fitted serves as an aid; a RadioDuty can ask a caravan for more signal (CaravanMarginDb) and for where someone sits (StillIn).
+
 ## [0.148.0] - 2026-12-03 - Draft
 
 Colonists drive crewless trucks across the world by radio (the owner's answer of 3 Dec 2026). Needs D'thorga Framework 0.408.0. Not yet tested in game.

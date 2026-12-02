@@ -244,7 +244,7 @@ public static class RoadOrders
                     place.Named("PLACE"), from.Named("STATION")),
             convoy, MessageTypeDefOf.PositiveEvent, false);
         VehiclePawn vehicle = convoy.VehiclesListForReading[0];
-        string variant = operated ? "operated" : kind;
+        string variant = !operated ? kind : kind == "caravan" ? "operated-caravan" : "operated";
         if (Seen.Wants("vehicles.road-order", vehicle, variant)) Seen.Note("vehicles.road-order", vehicle, place + " from " + kind, variant);
     }
 

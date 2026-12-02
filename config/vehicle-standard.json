@@ -155,6 +155,18 @@
       ]
     },
     {
+      "line": "VS18",
+      "label": "a slow-scan bay",
+      "status": "built",
+      "kinds": [
+        "land"
+      ],
+      "poweredOnly": true,
+      "roles": [
+        "SlowScanMount"
+      ]
+    },
+    {
       "line": "VS6",
       "label": "each engine's own fuel feed and fuel pump",
       "status": "built",

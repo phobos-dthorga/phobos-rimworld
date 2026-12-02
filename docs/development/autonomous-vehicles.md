@@ -12,6 +12,8 @@ Nothing is tested in game. [Step 10, crewless trucks in a caravan](#step-10-crew
 [Step 11, trading by radio](#step-11-trading-by-radio-designed-1-dec-2026), is built (Framework 0.400.0, Radio 0.136.0; the owner's cards of 1 Dec 2026). The owner, 3 Dec 2026: "trading by proxy works fantastically well".
 [Step 12, sending crewless trucks by hand](#step-12-sending-crewless-trucks-by-hand-3-dec-2026), and trades and orders on a hand-held, are built (Framework 0.407.0
 and 0.408.0, Radio 0.146.0 and 0.148.0; the owner's word and two answers of 3 Dec 2026), not yet tested in game.
+[Step 13, driving from a convoy with a slow-scan console](#step-13-driving-from-a-convoy-the-slow-scan-console-3-dec-2026), is built (Framework 0.409.0,
+Radio 0.149.0, Vehicles 0.139.0; the owner's word of 3 Dec 2026), not yet tested in game.
 
 The owner, 24 Nov 2026: "the real feature I wish to implement soon is autonomous vehicles and perhaps their weapon systems too, all
 via our radio framework." **[O]** It builds on what the owner chose on 18 and 19 Nov 2026 in
@@ -919,7 +921,7 @@ flowchart TD
     E -- yes --> K{"A route kit in every vehicle<br/>without a driver?"}
     K -- yes --> G["One call, by whoever has<br/>the least trouble"]
     G --> J["It drives there by itself"]
-    K -- no --> I["An operator at a station,<br/>or in a caravan with a radio"]
+    K -- no --> I["An operator at a station,<br/>or a passenger in a convoy<br/>with a slow-scan console"]
     I --> L["They drive it until it arrives"]
     L -- "no operator for a game hour" --> M["Its standing order:<br/>hold, come back or carry on"]
     M -- "somebody is back, after a hold" --> L
@@ -931,8 +933,8 @@ flowchart TD
 - **With a route kit in each, one call is enough** [O]: the kits drive it there, and no radio reach is asked of it on the way. The supply runs' two reach
   settings stay the supply runs' own.
 - **With only the remote control kit in one of them, an operator drives it the whole way** [O]: somebody who does **Remote operation** work, at a station
-  or with their caravan's radio, up to the rules' two each (a convoy of several counts as one). Not on a hand-held [A]: on a map the owner
-  chose that "a colonist works the console" (24 Nov 2026). On the Decisions page.
+  or as a passenger beside a [slow-scan console](#step-13-driving-from-a-convoy-the-slow-scan-console-3-dec-2026), up to the rules' two each (a convoy of several
+  counts as one). Never on a hand-held [O].
 - **Without an operator it stands still at once, and after a game hour [A] follows that vehicle's standing order** [O], the button it has had since
   remote driving: **hold** (the default), **come back** to where it set off, or **carry on**. The hour lets one operator relieve another. The button is on the
   world map now too. Coming back or carrying on, it asks for nobody until it arrives.
@@ -1001,6 +1003,53 @@ relabelled: **Colonists trade for and send crewless vehicles by radio** (on by d
 
 **For a next kind of duty**: a class of `RadioDuty` that says who suits it, how they are scored and what happens on the line; the calling is done.
 
+## Step 13: driving from a convoy, the slow-scan console (3 Dec 2026)
+
+Asked whether a colonist may drive a truck across the world from their hand-held, the owner, 3 Dec 2026: "only at a station or in a caravan, which would be
+useable by a passenger, not the driver. Perhaps we could even create a SSTV fitting for vehicles that would be the primary, passing requirement for this kind of
+thing in a caravan (there would still be signal, bandwidth, etc. requirements as well of course)? It'll piggyback on the SSTV craftable we have now." **[O]**
+
+### How it works [A, unless marked]
+
+- **The slow-scan console is a fitting for land vehicles**, in a bay of its own, built from one **slow-scan camera kit** [O], 10 steel and a component, after remote
+  vehicle control. It draws 1.5 A at 12 V and weighs 6 kg.
+- **It goes on the vehicle the operator rides in.** The truck being driven needs only its remote control kit, whose camera sends the pictures.
+- **A passenger works it** [O], never the driver and never a gunner, and they need **Remote operation** work switched on. Speech and hearing are not needed. If they
+  take the wheel, are very tired or starve, they stop, and the truck looks for somebody else.
+- **One operator to a console, up to two trucks each**, as at a station. A second console in the convoy is a second operator.
+- **The signal must be clean** [the owner's "signal" requirement; the figure is the camera kit's for advice]: the rules' clean margin on the weakest hop, where a
+  spoken order needs only contact. Straight or through relays, from any voice radio the convoy works; its own vehicle must have one.
+- **Bandwidth**: one voice channel at each relay on the way, as a call takes. That is what slow scan is: a still picture in about a minute through a voice channel
+  ([the camera kit's record](radio-logbook-qsl-sstv-morse.md#a-picture-for-the-doctor-sstv)). A relay with no room for a call has none for this.
+- **A passenger is chosen before a station** where both reach, since they have nothing else to do.
+- **A spoken order is as it was**: a truck with a route kit needs one call, and anybody in a caravan with a radio may make it.
+- **Its camera serves as a carried kit does**, for the convoy's people and within 8 cells of the parked vehicle: for advice by radio and for a picture sent on a hand-held.
+
+**A simplification, said plainly**: nobody could steer a real truck by one still picture a minute. Between pictures the remote control kit's controller holds the road, and
+the operator chooses the way and stops for trouble. On the world map a journey of hours between tiles is what that looks like.
+
+### The four questions
+
+- **What it lets the player do**: a convoy brings crewless trucks along, or fetches one, far from any station.
+- **What it stops them doing**: driving one from a caravan with no console, with nobody but a driver aboard, or on a weak signal. The truck's panel says which is missing.
+- **How it changes the way they play**: a second person in the lead vehicle is worth their seat, and a mast or a repeater on the way is worth its steel.
+- **What outside notices**: the channel taken at each relay; the truck on the road, as in step 12.
+
+### Other factions' vehicles
+
+**Nothing [A, a choice stated]**: raiders drive no crewless trucks. A vehicle captured with the bay takes the fitting as ours does.
+
+### Risk and cost
+
+**Low; no setting of its own [A]**: the calling setting of step 12 covers it, and it only ever adds a way to drive. **Cost**: the duty list asks each convoy's fittings while a
+truck waits for an operator, at its 250-tick look; a reach is one relay search, kept a game hour. Advice asks the fittings where it asked for the kit.
+
+### Left out
+
+- **Boats and aircraft have no slow-scan bay.** Added to the boats' shared base, it would move the parts of a trawler already saved. A boat or an aircraft also has no
+  remote control kit to be driven by.
+- **HF**: the search is over the convoy's VHF and UHF radios and the relays, as every order's is. Slow scan over HF is real and would be its own piece.
+
 ## The four questions
 
 - **What it lets the player do:** send a truck where no colonist should go (a supply run past a raid, a fire, a toxic fallout zone),
@@ -1065,6 +1114,7 @@ relabelled: **Colonists trade for and send crewless vehicles by radio** (on by d
 | 10 | Crewless trucks in a caravan, [above](#step-10-crewless-trucks-in-a-caravan-designed-1-dec-2026-not-built): **designed 1 Dec 2026, not built** | Framework, Radio | 3, 6, 7a |
 | 11 | Trading by radio, [above](#step-11-trading-by-radio-designed-1-dec-2026). **Built in Framework 0.400.0 and Radio 0.136.0** | Framework, Radio | 5, 7a |
 | 12 | Sending crewless trucks by hand, and duties on a hand-held, [above](#step-12-sending-crewless-trucks-by-hand-3-dec-2026). **Built in Framework 0.407.0 and 0.408.0, Radio 0.146.0 and 0.148.0** | Framework, Radio | 11 |
+| 13 | Driving from a convoy with a slow-scan console, [above](#step-13-driving-from-a-convoy-the-slow-scan-console-3-dec-2026). **Built in Framework 0.409.0, Radio 0.149.0 and Vehicles 0.139.0** | Framework, Radio, Vehicles | 12 |
 | 8 | Keeping to radio cover, [above](#step-8-keeping-to-radio-cover-framework-02790-radio-0140). **Built in Framework 0.279.0 and Radio 0.14.0; its cost still to be measured** | Framework, Radio | 3 |
 
 **Test rows** come with each step. **Settings**, as listed under risks, come with step 3 and step 6.

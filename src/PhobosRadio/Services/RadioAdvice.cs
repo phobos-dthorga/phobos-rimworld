@@ -445,8 +445,14 @@ public static class RadioAdvice
         return share;
     }
 
-    /// <summary>Whether an aid (the numbered medical chest, the camera kit) is at hand: carried, in the convoy, or near the carer or in their room.</summary>
-    public static bool HasAid(Pawn carer, ThingDef aid)
+    /// <summary>Whether a vehicle's fitting serves as this aid for someone (Radio 0.149.0): the vehicles tie-in's, or null without it.</summary>
+    public static System.Func<Pawn, ThingDef, bool>? FittedAid;
+
+    /// <summary>Whether an aid (the numbered medical chest, the camera kit) is at hand: carried, in the convoy, near the carer or in their room, or
+    /// fitted to a vehicle of theirs.</summary>
+    public static bool HasAid(Pawn carer, ThingDef aid) => Lies(carer, aid) || (FittedAid?.Invoke(carer, aid) ?? false);
+
+    static bool Lies(Pawn carer, ThingDef aid)
     {
         if (carer.inventory?.innerContainer is { } carried)
         {

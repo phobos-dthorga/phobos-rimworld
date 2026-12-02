@@ -312,7 +312,7 @@ trade talks. Nothing to press: it happens by itself when both are in radio touch
   convoy or kept nearby, closes **a sixth more** for medical advice. It is never used up.
 - **A slow-scan camera kit** (machining table, after local radio: 15 steel, 3 components), at hand the same way, sends the adviser a
   picture of the wound or the engine: **a sixth more** for tending, surgery and vehicle repairs, **on a clean link only**. With the
-  chest too, both add.
+  chest too, both add. A vehicle's [slow-scan console](#the-slow-scan-console) serves as the kit for its convoy, and close by it when parked.
 - **Repairs**: a repair that needs more Construction than your mechanic has can be done while someone better talks them through it,
   at home or with the convoy's repair button.
 - **On the road and in trade talks**, which have no job of their own, the adviser stays on the radio for a while afterwards: about
@@ -466,7 +466,7 @@ Only a colonist with no hand-held in touch still walks to a desk.
 - **Nobody reaches, or nobody is free**: the vehicle goes on after its wait and says why. A **relay** or a better aerial is the first
   answer to reach.
 - **Sending a vehicle on its way** works the same (from 0.146.0): right-click a place for a truck with nobody aboard, and anyone free who reaches it by radio sends it.
-  **One without a route kit is driven by radio until it arrives** (from 0.148.0), by someone who does **Remote operation** work, at a station or in a caravan with a radio.
+  **One without a route kit is driven by radio until it arrives** (from 0.148.0), by someone who does **Remote operation** work, at a station or beside a [slow-scan console](#the-slow-scan-console) in a convoy.
   More in [sending a truck with nobody aboard](vehicles-on-the-road.md#sending-a-truck-with-nobody-aboard).
 - **Setting**: **Colonists trade for and send crewless vehicles by radio** (on by default; the network's calls in the radio's settings). Off,
   those stops only wait, and a truck with nobody aboard sets off by itself only with a route kit and in reach of home.
@@ -984,6 +984,21 @@ nearer: you need a lot of signal, because so little comes back.
   you have worked before) and the award **Worked by bounce**. **Requests**: a faction no voice or direct digital reaches can still be
   asked for a trader, aid or a check-in while a bounce to it is open. **Your own colonies** that share a bounce count as linked (the
   radar's data link carries over it).
+
+## The slow-scan console
+
+**A passenger in a convoy can drive a truck with nobody aboard, from the road** (from 0.149.0, with Vehicle Framework).
+
+1. **Build a slow-scan camera kit** (machining table) and fit it as the **slow-scan console** at the vehicle workshop, after remote vehicle control: the kit, 10 steel and
+   a component. It goes in a land vehicle's **slow-scan bay**.
+2. **That vehicle also needs a voice radio**: the dual-band radio, or a remote control kit's.
+3. **Seat a passenger in it** who has **Remote operation** work switched on. **The driver and gunners cannot do it.**
+4. **Right-click a place on the world map for the crewless truck**, which needs a working **remote control kit**. The passenger takes it by themselves.
+
+- **The signal must be clean**, straight or through relays, and each relay needs room for one more call. Contact good enough for speech is not enough for pictures.
+- **One passenger drives up to two trucks.** A second console is a second operator.
+- **If they tire, take the wheel or lose the signal**, the truck stands still, and after a game hour does what its **If the link is lost** button says.
+- **It draws on the battery** (1.5 A), and works only with that load on.
 
 ## SSTV pictures (from 0.133.0)
 

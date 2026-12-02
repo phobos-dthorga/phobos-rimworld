@@ -138,6 +138,8 @@ contact. Working means a call with one of its people: a faction's helper, a radi
   the call's link **clean**, advice closes a sixth more of the skill gap, on top of the chest. A worse link sends no usable picture.
   Real basis: SSTV sends a still picture in about a minute through a voice channel, and noise ruins it well before speech is lost.
 - **Which advice** [A]: tending, surgery and vehicle repairs; not the trade talks.
+- **Fitted to a vehicle** (3 Dec 2026, Radio 0.149.0) [O]: the **slow-scan console** is this kit built in, and serves as it does;
+  a passenger drives crewless trucks with it ([step 13](autonomous-vehicles.md#step-13-driving-from-a-convoy-the-slow-scan-console-3-dec-2026)).
 - **Risk: none.** **Cost** [A]: one more look for an item near the carer when an offer is made, as for the chest.
 
 ## The Morse key

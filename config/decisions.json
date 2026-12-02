@@ -1,31 +1,4 @@
 {
   "schemaVersion": 1,
-  "decisions": [
-    {
-      "id": "road-order-drive-by-handheld",
-      "asked": "2026-12-03",
-      "from": "docs/development/autonomous-vehicles.md, step 12 (Framework 0.408.0, Radio 0.148.0)",
-      "question": "May a colonist drive a truck across the world from their hand-held, going on with other work?",
-      "context": "A truck without a route kit needs an operator until it arrives. Built so far: they sit at a station, or use their caravan's radio. A hand-held is enough for the one call a route kit needs, and for trading.",
-      "options": [
-        {
-          "id": "station-only",
-          "label": "No, at a station or in a caravan",
-          "detail": "Driving takes somebody's whole attention, as it does on a map. As built."
-        },
-        {
-          "id": "handheld-too",
-          "label": "Yes, on a hand-held as well",
-          "detail": "They go on with their work while the truck drives. A route kit is then worth little."
-        },
-        {
-          "id": "handheld-slower",
-          "label": "Yes, but they work slower meanwhile",
-          "detail": "As for the radio calls beside work that already cost attention."
-        }
-      ],
-      "lean": "station-only",
-      "why": "You chose for maps that a colonist works the console, and it is what makes the route kit worth fitting."
-    }
-  ]
+  "decisions": []
 }

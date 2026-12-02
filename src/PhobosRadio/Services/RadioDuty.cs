@@ -119,6 +119,15 @@ public abstract class RadioDuty
     /// <summary>Whether it can be done this way at all.</summary>
     protected internal virtual bool MayUse(DutyWay way) => true;
 
+    /// <summary>What the weakest hop from a caravan must have to spare, in dB (Radio 0.149.0): any contact at all, unless the duty needs more.</summary>
+    protected internal virtual double CaravanMarginDb => double.NegativeInfinity;
+
+    /// <summary>Whether this person in a caravan can go on with it (Radio 0.149.0): beyond being able to use a radio, where they sit.</summary>
+    protected internal virtual bool StillIn(Caravan caravan, Pawn pawn) => true;
+
+    /// <summary>Whether this person can use a radio for it now: by voice, unless the duty needs none.</summary>
+    protected internal virtual bool Able(Pawn pawn) => RadioUsers.Able(pawn);
+
     /// <summary>A station that reaches it some way other than by voice to its far ends.</summary>
     protected internal virtual bool AlsoReaches(Thing station, DutyWay way) => false;
 
