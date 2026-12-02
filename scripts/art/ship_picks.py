@@ -6,6 +6,11 @@ Each pick ships where its request entry's art_plan.ships_as says, exported by sc
 at every try when review_cards.py drew its card), with a record under assets/records that opens with how the picture was made, read
 from the try's own record (its generator and engine), so a local, OpenAI or fal try each says what it is. A try the near-copy check
 flagged against others' art is refused (sort_rules.flagged_in_record). Pictures only; sounds ship through export_sound.py.
+
+A request entry may say more about how its tries ship (3 Dec 2026): "holes" per try, as review_cards.py reads them; art_plan.turns_about,
+the point of the picture the game turns it about, which becomes the sprite's middle; art_plan.ai_off, the
+tries whose cut-out the background AI spoils ([1]); and art_plan.ships_tries, {"2": path}, where one
+try ships somewhere else than ships_as because the owner kept two.
 """
 import argparse
 import hashlib
@@ -42,15 +47,32 @@ def record_text(name: str, pick: str, entry: dict, request: str, try_record: dic
     refs = entry.get('references') or []
     ref_line = (' Its references were our own approved art, for style only; no game or other author\'s art was uploaded or used.'
                 if refs else '')
+    cut = ('by its white alone, as the background AI spoilt its outline' if int(pick) in plan.get('ai_off', [])
+           else 'after the background AI had looked at the master')
     lines = [f'# {target.stem}', '',
              f'{made_with(try_record)} {what}. Picked by the owner on the Picks page (try {pick}). The request is `{request}`.'
-             f'{ref_line}{(" " + note) if note else ""} Exported by `scripts/art/export_sprite.py` at {size} px after the background AI had '
-             'looked at the master, by `scripts/art/ship_picks.py`. The master and its record go to the `art-masters` branch, the other '
-             'tries to `art-references`.',
+             f'{ref_line}{(" " + note) if note else ""} Exported by `scripts/art/export_sprite.py` at {size} px {cut}, by '
+             '`scripts/art/ship_picks.py`. The master and its record go to the `art-masters` branch, the other tries to `art-references`.',
              '',
              f'- Master: `{master.stem}`, SHA-256 `{sha(master)}`',
              f'- `{target.name}`: SHA-256 `{sha(target)}` (see its export.json)']
     return '\n'.join(lines) + '\n'
+
+
+def target_of(entry: dict, pick: str) -> str:
+    """Where a try ships: its own place in art_plan.ships_tries, else art_plan.ships_as."""
+    plan = entry['art_plan']
+    return plan.get('ships_tries', {}).get(pick, plan['ships_as'])
+
+
+def extra_arguments(entry: dict, pick: str) -> list[str]:
+    """What the exporter is told besides the size and shape: the try's holes, and the point the game turns the picture about."""
+    out = [part for x, y in entry.get('holes', {}).get(pick, []) for part in ('--hole', f'{x},{y}')]
+    if about := (entry.get('art_plan') or {}).get('turns_about'):
+        out += ['--centre', f'{about[0]},{about[1]}']
+    if int(pick) in (entry.get('art_plan') or {}).get('ai_off', []):
+        out.append('--ai-off')
+    return out
 
 
 def main(argv=None) -> int:
@@ -72,13 +94,14 @@ def main(argv=None) -> int:
         if flags := sort_rules.flagged_in_record(master):
             print(f'refused {master.name}: near-copy flag against {", ".join(f["source"] for f in flags)}')
             return 1
-        target = ROOT / entry['art_plan']['ships_as']
+        target = ROOT / target_of(entry, pick)
         target.parent.mkdir(parents=True, exist_ok=True)
         # The request's own canvas gives the sprite's shape (28 Nov 2026: a 3:2 board shipped square without it).
         import math
         w, h = int(entry.get('width', 1)), int(entry.get('height', 1))
         aspect = f'{w // math.gcd(w, h)}:{h // math.gcd(w, h)}'
-        subprocess.run([sys.executable, str(HERE / 'export_sprite.py'), str(master), str(target), '--size', str(args.size), '--aspect', aspect],
+        subprocess.run([sys.executable, str(HERE / 'export_sprite.py'), str(master), str(target), '--size', str(args.size), '--aspect', aspect,
+                        *extra_arguments(entry, pick)],
                        check=True, stdout=subprocess.DEVNULL)
         try_record = json.loads(master.with_suffix('.json').read_text(encoding='utf-8'))
         text = record_text(name, pick, entry, request, try_record, master, target, args.size, notes.get(name, ''))

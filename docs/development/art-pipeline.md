@@ -83,7 +83,10 @@ The other routes weighed (Gemini, fal.ai, Midjourney and others, the view-angle 
    inside the object looks like background** (21 Nov 2026: a large enclosed patch in the master's own flat background colour, such
    as a hole showing white); look at the sprite on coloured ground, and if it is a hole, export again with the `--hole X,Y` the
    warning names (that patch only, as far as the outline; `--all-white` clears every pale pixel, pale paint too). The record keeps the
-   holes, so `clean_backgrounds.py stage` clears them again. `export_sprite.py --sweep` checks every shipped sprite the same way
+   holes, so `clean_backgrounds.py stage` clears them again. **A part the game turns is exported with `--centre X,Y`**, its hub's place in
+   the master, so the hub is the sprite's middle; **`--ai-off`** cuts by the white alone where the background AI ate part of the object (3 Dec
+   2026, the microwave dishes; both are kept in the record, and a request names them as `art_plan.turns_about` and `ai_off`, with
+   `ships_tries` where the owner keeps two tries). **`stack_icon.py`** draws the build-menu icon of a building with a turning head. `export_sprite.py --sweep` checks every shipped sprite the same way
    (about 4 minutes; its first run found three, fixed the same day: the run-flat tyres, the service spanner and the long gearing
    tune). **Apply a re-export with `clean_backgrounds.py apply --only NAME`** when only some staged changes are wanted: a full stage
    also rebuilds textures nobody asked to change (21 Nov 2026: the stock engine tune's gauge would have lost a blotch of its face).

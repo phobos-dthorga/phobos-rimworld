@@ -4,8 +4,8 @@
     Microwave links (Radio 0.151.0; docs/development/radio-data-links.md, slice 4, DL22 to DL28): dishes aimed at each other, between homes, relay masts and
     relay posts.
 
-    This folder loads only once LoadFolders.xml lists it, which waits for the dish's own pictures (paid art, the owner's pick): the owner's rule is real art
-    before a first test. Until then the code runs with no dish to aim.
+    The folder has been loaded since Radio 0.152.0, when the dishes' pictures, the owner's picks of 3 Dec 2026, were shipped. The owner kept both stands,
+    one for each size of dish. The head is drawn over the stand and turns about its hub, which is the middle of its picture.
 
     The bands are three of those fixed links use [their edges to the agent's knowledge, unverified]; the owner's card of 3 Dec 2026, "Three bands, real rain".
     Their loss in rain is ITU-R P.838-3's (RadarRule.RainDbPerKm). Widths, speeds, power and receivers are authored: 0.1 W and a 6 dB receiver, as small
@@ -232,6 +232,7 @@
       <Steel>60</Steel>
       <ComponentIndustrial>4</ComponentIndustrial>
     </costList>
+    <uiIconPath>Phobos/Radio/Things/Microwave/DishIcon</uiIconPath>
     <uiOrder>2090</uiOrder>
     <comps>
       <li Class="CompProperties_Power">
@@ -244,7 +245,8 @@
         <diameterMetres>0.6</diameterMetres>
         <heightMetres>6</heightMetres>
         <headTexPath>Phobos/Radio/Things/Microwave/DishHead</headTexPath>
-        <headDrawSize>(2.2,2.2)</headDrawSize>
+        <headDrawSize>(1.9,1.9)</headDrawSize>
+        <headOffset>(0,0,0.04)</headOffset>
       </li>
     </comps>
   </ThingDef>
@@ -254,7 +256,7 @@
     <label>large microwave dish</label>
     <description>A 1.2 m dish on a turning mount. It sends and hears four times as strongly as the 60 cm one, which is what keeps a long link or a 24 GHz one up in the rain. Needs power and open sky. Packed up it is heavy, but a caravan can carry it out to a relay mast or a relay post.</description>
     <graphicData>
-      <texPath>Phobos/Radio/Things/Microwave/DishBase</texPath>
+      <texPath>Phobos/Radio/Things/Microwave/DishBaseLarge</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(3,3)</drawSize>
       <shadowData>
@@ -273,6 +275,7 @@
       <Steel>160</Steel>
       <ComponentIndustrial>8</ComponentIndustrial>
     </costList>
+    <uiIconPath>Phobos/Radio/Things/Microwave/DishLargeIcon</uiIconPath>
     <uiOrder>2095</uiOrder>
     <comps>
       <li Class="CompProperties_Power">
@@ -285,7 +288,8 @@
         <diameterMetres>1.2</diameterMetres>
         <heightMetres>8</heightMetres>
         <headTexPath>Phobos/Radio/Things/Microwave/DishHead</headTexPath>
-        <headDrawSize>(3.4,3.4)</headDrawSize>
+        <headDrawSize>(2.8,2.8)</headDrawSize>
+        <headOffset>(0,0,0.13)</headOffset>
       </li>
     </comps>
   </ThingDef>

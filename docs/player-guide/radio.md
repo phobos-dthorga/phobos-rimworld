@@ -288,9 +288,7 @@ a tile; where one is weighed against the horizon, the radio's own figure stands 
   aircraft as a relay, and **names one relaying on the way** in its pane without drawing it, as its place keeps changing; calls pass
   through it all the same.
 
-### Microwave links (from 0.151.0)
-
-**Not buildable yet**: the dishes wait for their pictures.
+### Microwave links (from 0.152.0)
 
 Two **microwave dishes** aimed at each other join two of your places by a narrow beam. Calls cross it clearly, and a chain of them reaches as far as you
 care to build.

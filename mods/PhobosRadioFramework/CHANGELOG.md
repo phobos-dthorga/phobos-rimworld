@@ -23,6 +23,23 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The README is slimmer**: what the mod needs, its real gotchas, what it adds with its figures, its settings and links; the
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
+## [0.152.0] - 2026-12-03 - Draft
+
+The microwave dishes can be built: their pictures are the owner's picks of 3 Dec 2026. Not yet tested in game.
+
+### Added
+
+- **The microwave dish and the large microwave dish are in the game**, after the research microwave links. What they do is under 0.151.0 below. Each has its own stand, as the owner
+  kept both, and its dish turns toward the place it is aimed at.
+
+### Fixed
+
+- **The mail satellite had borrowed the linear satellite's picture**, and has its own now.
+
+### Save compatibility
+
+- Safe to add. Build, uninstall and fit dishes freely; removing the mod loses them and their links.
+
 ## [0.151.1] - 2026-12-03 - Draft
 
 A satellite is drawn up in the sky (the owner's report, 3 Dec 2026). Not yet tested in game.
@@ -36,8 +53,7 @@ A satellite is drawn up in the sky (the owner's report, 3 Dec 2026). Not yet tes
 
 ## [0.151.0] - 2026-12-03 - Draft
 
-Microwave links join your places by dishes (the owner's cards of 3 Dec 2026; data over the radio, slice 4). **The dishes cannot be built yet**: they wait for the owner's pick of
-their pictures. Not yet tested in game.
+Microwave links join your places by dishes (the owner's cards of 3 Dec 2026; data over the radio, slice 4). **The dishes can be built from 0.152.0.** Not yet tested in game.
 
 ### Added
 

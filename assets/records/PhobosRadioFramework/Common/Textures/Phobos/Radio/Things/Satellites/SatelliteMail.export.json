@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteMail.png",
+  "source": "assets/phobos-radio/generated/sat-mail-item/sat-mail-item-1.png",
+  "source_sha256": "5512ac90eef11776a81e320d3c075ccf4e0ae5795ca8a7863e4b86baf17e704d",
+  "target_sha256": "9337bcb5e699749e8441a47e2a4a616ba76d043fa9edf685a65f5a1aa721b92e",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "5512ac90eef11776a81e320d3c075ccf4e0ae5795ca8a7863e4b86baf17e704d",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-03T05:55:35",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

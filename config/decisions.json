@@ -1,47 +1,4 @@
 {
   "schemaVersion": 1,
-  "decisions": [
-    {
-      "id": "orbit-antennas-simple-depth",
-      "asked": "2026-12-03",
-      "from": "docs/development/radio-orbit-gear.md, SG1",
-      "question": "Should players on the simplest radio setting keep antennas that hear alike in every direction?",
-      "context": "You asked for the realistic option only: a tall ground antenna hears poorly overhead, so satellites want an antenna that looks up. The record has it on for everybody. You have also said players who want a simpler game should get one, through the setting How fast a data link runs.",
-      "options": [
-        {
-          "id": "realistic-for-all",
-          "label": "No, realistic for everybody",
-          "detail": "One rule for every player. As recorded."
-        },
-        {
-          "id": "simple-keeps-old",
-          "label": "Yes, on the simplest setting only",
-          "detail": "On One speed, an ordinary mast reaches satellites as it does today. The two other depths are realistic."
-        }
-      ],
-      "lean": "realistic-for-all",
-      "why": "You said only the realistic one, a cheap sky antenna answers it, and the radio's rule is that settings never change who hears whom."
-    },
-    {
-      "id": "trade-ships-heard-early",
-      "asked": "2026-12-03",
-      "from": "docs/development/radio-orbit-gear.md, SG14",
-      "question": "Should a station that looks at the sky hear a trade ship coming before it arrives?",
-      "context": "The ship would be held back a few hours while you get word of it and what kind of trader it is. Hailing a ship from your station comes either way.",
-      "options": [
-        {
-          "id": "up-to-six-hours",
-          "label": "Yes, up to 6 hours before",
-          "detail": "The better your antenna hears it, the earlier the word. Time to bring goods to the beacon."
-        },
-        {
-          "id": "only-on-arrival",
-          "label": "No, only when it arrives",
-          "detail": "Ships come exactly when the game sends them. Your station only lets you hail them."
-        }
-      ],
-      "lean": "up-to-six-hours",
-      "why": "It gives a better antenna something to do that you notice in play, and it holds nothing dangerous back."
-    }
-  ]
+  "decisions": []
 }

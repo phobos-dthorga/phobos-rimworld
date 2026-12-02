@@ -325,6 +325,15 @@ class ExportBackgroundTests(unittest.TestCase):
         self.assertEqual(result.getpixel((3, 3))[3], 255)
         self.assertEqual(result.getpixel((0, 0))[3], 0)
 
+    def test_a_turning_part_is_centred_on_its_hub(self):
+        # The microwave dish's head, 3 Dec 2026: the game turns a picture about its middle, so the hub must be there.
+        import export_sprite
+        cut = self.white_to_alpha(self.image)  # The object is x and y 2 to 6.
+        sprite = export_sprite.centre_on(cut, (4, 6), margin_fraction=0)
+        self.assertEqual(sprite.size, (6, 8))
+        self.assertEqual(sprite.getpixel((3, 4)), cut.getpixel((4, 6)))
+        self.assertEqual(sprite.getpixel((3, 5))[3], 0, 'below the hub there is nothing')
+
     def ai_case(self):
         """A dark frame enclosing two white rooms side by side: the left is background showing through (the cargo hook's opening, owner,
         12 Nov 2026), the right is white paint (a bed sheet). The AI's mask calls the left background and the right object."""

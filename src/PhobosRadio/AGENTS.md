@@ -46,7 +46,9 @@ open again** (owner, 23 Nov 2026), after its time on the back burner from 9 Nov 
 - **Decibels everywhere.** Gains and losses add in dB; distance follows the inverse-square law (doubling
   it costs 6 dB). Every figure in a Def names its source or says it is authored. The rules Def
   (`RadioRulesDef`) holds the starting values the design says to tune in play; player preferences
-  (display mode, `metresPerCell`, the thought) are mod settings, never physics.
+  (display mode, `metresPerCell`, the thought) are mod settings, never physics. **One setting is the exception** (owner, 3 Dec 2026, by
+  card: "Yes, that one setting"): **How fast a data link runs** (`dataSpeed`) also decides how deeply a link is worked out, from simple
+  rules to Shannon's limit, so hard-core players and those who want an easier game both have theirs. No other setting may.
 - **Channels are capacity, never physics** (owner, 24 Nov 2026: the channel ledger, after the BVR system's). The link budget
   decides every contact; a station's channels (25 kHz each on VHF and UHF, 3 kHz on HF: the owner, 30 Nov 2026, "on HF, that is [...]
   humongous"; shared by radios taking turns) only decide which of those it can hear it serves. A new use of the radio (a caravan call, a data link) is a kind in the ledger with its own mode, never a second system

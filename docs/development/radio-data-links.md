@@ -3,8 +3,8 @@
 **Status (3 Dec 2026):** slice 1 built in Radio Framework 0.142.0 ([as built](#slice-1-as-built-radio-framework-01420-3-dec-2026)): the speed
 rule, its setting and the first modems, shown on the link sheets; **slice 2 built in 0.144.0**
 ([as built](#slice-2-as-built-radio-framework-01440-3-dec-2026)): satellites carry mail, and the sky arc; **slice 3 built in 0.150.0**
-([as built](#slice-3-as-built-radio-framework-01500-3-dec-2026)): data takes the channels its width needs; **slice 4 written in 0.151.0**
-([as built](#slice-4-as-built-radio-framework-01510-3-dec-2026)): microwave links, whose dishes cannot be built until their pictures are picked. Not yet tested in game. The rest is research. A working mock-up page runs the
+([as built](#slice-3-as-built-radio-framework-01500-3-dec-2026)): data takes the channels its width needs; **slice 4 built in 0.151.0, its dishes in
+the game from 0.152.0** ([as built](#slice-4-as-built-radio-framework-01510-3-dec-2026)): microwave links. Not yet tested in game. The rest is research. A working mock-up page runs the
 idea on the mod's own link figures ([the mock-up page](#the-mock-up-page)). The owner has answered its six questions
 ([the answers](#questions-for-the-owner)), and said "Go ^ ^" to slices 1 and 2 the same day. **What comes next was chosen by card the same
 day** ([the second and third rounds](#the-cards-of-the-second-and-third-rounds)): the backbone, with data taking channels first (both built), then the
@@ -341,10 +341,10 @@ and 2). The order after that is the agent's.
 | Slice | What | Rows | State |
 | --- | --- | --- | --- |
 | 3 | **Data takes the channels its width needs.** A data kind in the ledger, served last; satellite mail is its first user. One setting drives both speed and channels | DL7 | **Built**, 0.150.0 |
-| 4 | **The microwave backbone**: three bands, rain, dish kits for masts, posts and a dish at home, calls carried first, the beams on the world map | DL22 to DL28, DL55 | **Written**, 0.151.0; waits for its pictures |
+| 4 | **The microwave backbone**: three bands, rain, dish kits for masts, posts and a dish at home, calls carried first, the beams on the world map | DL22 to DL28, DL55 | **Built**, 0.151.0; its dishes from 0.152.0 |
 | 5 | **Data between the player's own colonies**: copies of books, recorded lessons, worked drawings, letters and pictures; by satellite or by backbone | [below](#what-your-own-colonies-send-each-other) | After 4 |
 | 6 | **The backbone's other loads**: satellite mail taken down at a far ground station, and far vehicles' pictures | DL24, DL26 | After 5 |
-| 7 | **The hard-core mode for what the radio already does** | [below](#the-hard-core-mode) | Needs the reworded rule first |
+| 7 | **The hard-core mode for what the radio already does** | [below](#the-hard-core-mode) | The rule is reworded (3 Dec 2026); not built |
 
 ## The hard-core mode
 
@@ -369,9 +369,9 @@ in-place currently. I wish to implement actual downloading, uploading, bitrate, 
   size in words, and a line passes words at a pace that falls as the signal does, because more is said again. A request of some length takes longer on a
   weak line, and only gets through where enough words do. The words, the pace and how it falls need a source or an "authored" label before
   anything is built: [unverified].
-- **A rule of the radio stands in the way and is the owner's to change.** `src/PhobosRadio/AGENTS.md` says player preferences are "mod settings,
-  never physics", and that the display modes change "only what the UI shows, never the outcome". The data setting already decides how long mail takes. The display
-  modes stay as they are; the proposal is one more sentence: *how deeply the link is worked out is the player's choice too, through this one setting.*
+- **The radio's rule allows it** [O: by card, 3 Dec 2026]. The question: may the rule that player preferences are never physics be reworded, so that **How fast a data
+  link runs** may decide how deeply a link is worked out? Offered: **yes, that one setting (picked; the agent's lean)**; yes, any realism setting; no, keep the rule.
+  `src/PhobosRadio/AGENTS.md` names the exception. The display modes stay as they are: they change only what is shown.
 
 **Where a test of marginal, workable or clean still decides something** (a list drawn up by another session at Radio 0.149.0, f5a0cc321; not checked
 again here, and each place is read afresh when its turn comes):
@@ -451,7 +451,7 @@ orbit rule over two laps.
 
 **Agent's choices, for the owner to revise:** a station button and no pawn work; the three kinds, their sizes, times, goodwill and how often; eight pieces a home; 64 MB and 256 MB;
 the mail satellite's cost and its sharing the first satellite's research; the picture we send being a view of our place, not of the screen (the window is over it); a piece
-may be called back until it has all gone up; what is lost may be asked for again at once; the mail satellite's borrowed picture.
+may be called back until it has all gone up; what is lost may be asked for again at once; the mail satellite's borrowed picture (its own since 0.152.0).
 
 **Left for later:** a channel of the station's for data (DL7, since built as slice 3); crosslinks between mail satellites (DL14); mail between the player's own colonies; weather and survey
 satellites (DL15, DL16); a dish that turns (DL20, DL54).
@@ -516,7 +516,9 @@ Both ends send 0.1 W and have a 6 dB receiver; 8 dB over the noise is needed, an
   setting change. The best ways are worked out once a change, when first asked, and a call search that crosses them skips a link budget. Beams: about a dozen short lines a link,
   only while the world map is shown. **Not measured yet.**
 - **Risk** (`designs.md`): low. A link slows or drops in rain, said beforehand in the window; a mast lost to raiders takes its dishes, only with that setting (off) on.
-- **Waits for pictures.** Its Defs are in `mods/PhobosRadioFramework/Backbone/`, which `LoadFolders.xml` does not list yet, as the radar's were. With no dish there is no button.
+- **Its pictures** (the owner's picks of 3 Dec 2026 on the Picks page; shipped in 0.152.0). Of the stand: try 1, with "Maybe we can use both as two types of differing dishes?", so
+  try 1 stands under the 60 cm dish and try 2 under the 1.2 m one [O]. The dish itself: try 1, the only one made before the paid credit ran out. Their Defs are in
+  `mods/PhobosRadioFramework/Backbone/`, loaded since then.
 - **What a next user of it needs** (slices 5 and 6): `Backbone.Fastest` gives a way between two places and its slowest link's speed; `BackboneLink.CarriesUntil` lights its beams.
 
 ## The cards as put

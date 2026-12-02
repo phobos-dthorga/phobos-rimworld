@@ -33,6 +33,19 @@ class ShipPicksTests(unittest.TestCase):
         self.assertIn('our own approved art, for style only', text)
         self.assertEqual(text.count('SHA-256'), 2)
 
+    def test_a_kept_second_try_ships_to_its_own_place(self):
+        entry = {'art_plan': {'ships_as': 'a/Base.png', 'ships_tries': {'2': 'a/BaseLarge.png'}}}
+        self.assertEqual([ship_picks.target_of(entry, pick) for pick in ('1', '2')], ['a/Base.png', 'a/BaseLarge.png'])
+
+    def test_the_exporter_is_told_the_holes_and_the_turning_point(self):
+        entry = {'holes': {'2': [[3, 4]]}, 'art_plan': {'ships_as': 'a.png', 'turns_about': [5, 6]}}
+        self.assertEqual(ship_picks.extra_arguments(entry, '1'), ['--centre', '5,6'])
+        self.assertEqual(ship_picks.extra_arguments(entry, '2'), ['--hole', '3,4', '--centre', '5,6'])
+
+    def test_the_background_ai_is_left_out_only_where_the_request_says(self):
+        entry = {'art_plan': {'ships_as': 'a.png', 'ai_off': [1]}}
+        self.assertEqual([ship_picks.extra_arguments(entry, pick) for pick in ('1', '2')], [['--ai-off'], []])
+
 
 if __name__ == '__main__':
     unittest.main()

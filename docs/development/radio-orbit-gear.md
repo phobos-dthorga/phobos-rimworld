@@ -72,7 +72,7 @@ they do, and what **notices**.
 
 | Row | What | Lets, stops, changes, notices |
 | --- | --- | --- |
-| **SG1** | **Antennas hear by direction, up as well as round** [O: the realistic option only]. Three parts, below: the shape of an antenna's gain in height, its polarisation, and the quiet of the sky | **Lets** a sky antenna be worth building. **Stops** a mast reaching satellites high overhead on 70 cm, and any home reaching the geostationary one without a sky antenna. **Changes** what is built: one antenna for the ground, another for the sky. **Notices**: every link to and from orbit, satellite mail, the passes window, the link sheet |
+| **SG1** | **Antennas hear by direction, up as well as round** [O: the realistic option, except on the simplest setting]. Three parts, below: the shape of an antenna's gain in height, its polarisation, and the quiet of the sky | **Lets** a sky antenna be worth building. **Stops** a mast reaching satellites high overhead on 70 cm, and any home reaching the geostationary one without a sky antenna. **Changes** what is built: one antenna for the ground, another for the sky. **Notices**: every link to and from orbit, satellite mail, the passes window, the link sheet |
 
 - **The shape.** For an upright antenna, the form of Recommendation ITU-R F.1336-5: its average side-lobe pattern for antennas that are alike
   all round [S1]. The half-power width in height is 107.6° × 10^(−gain ÷ 10): 108° at 0 dBi, 54° at 3 dBi, 27° at 6 dBi. Inside it the gain
@@ -90,8 +90,9 @@ they do, and what **notices**.
   **A quiet preamplifier therefore pays on 70 cm, and hardly on 2 m.** To be set from the maps when built; until then 70 K on 70 cm for an
   antenna pointed up, as some warm ground always leaks in, and 400 K on 2 m [A]. **The sums above leave this out**: receiving is a little
   better than they say on 70 cm, and a little worse on 2 m. Satellites look down at a warm planet, so theirs stays 290 K.
-- **Always on, with no simpler version** [O, as the agent reads "I only want the more realistic option"]. The radio's rule agrees: settings
-  never change who hears whom. [One question](#choices) asks whether the simplest depth should keep today's.
+- **Realistic, except on the simplest setting** [O: the Decisions page, 3 Dec 2026, "Yes, on the simplest setting only"]. With **How fast a data
+  link runs** on **One speed**, every antenna reaches satellites as it does today. The two other choices are realistic. That setting is the
+  one the radio's rules let change how a link is worked out (`src/PhobosRadio/AGENTS.md`).
 - **Where it is told**: the link sheet gains a line for the antenna's gain toward that height, and one for polarisation. The passes window says
   when a station's antenna looks only along the ground and a sky antenna would hear the pass better.
 - **What must still work afterwards** [A]: **aircraft through the geostationary satellite** (RV3 [C], about 10 dB to spare today). Real
@@ -181,7 +182,7 @@ is committed, or by agreement with its session.
 
 | What | What can be lost | Grade | Setting |
 | --- | --- | --- | --- |
-| SG1 | Reach a colony has now: satellites high overhead on 70 cm, and the geostationary one. Nothing is destroyed, and SG2 or SG4 gives it back. **The changelog must say so at the top** | Low | None: the owner wants only the realistic one |
+| SG1 | Reach a colony has now: satellites high overhead on 70 cm, and the geostationary one. Nothing is destroyed, and SG2 or SG4 gives it back. **The changelog must say so at the top** | Low | None of its own: **How fast a data link runs** on **One speed** keeps today's reach |
 | SG13 | Some days of a satellite's best | Low | Under the built **Satellites age** |
 | The rest | Nothing beyond its own cost | None | None |
 
@@ -197,8 +198,9 @@ hand-pointed beam and the antenna preamplifier need icons only. **Not yet approv
 - **The agent's, for the owner to revise** [A]: every figure so marked; the slices and their order; satellites sending circular; the hand-held
   tilted; the sky's temperatures; the aircraft's own sky gain; the manpack only at rest; the dome needing the dual-band radio; the big satellite
   covering what the first one does; SG13 altogether; the console going on beside SG14.
-- **Waiting on the Decisions page**: whether the simplest depth of play keeps today's antennas (lean: no), and whether trade ships are heard
-  coming (lean: yes, up to 6 hours before).
+- **The owner's, on the Decisions page, 3 Dec 2026** [O]. Should players on the simplest radio setting keep antennas that hear alike in every
+  direction? Offered: no, realistic for everybody (the agent's lean); **yes, on the simplest setting only (picked)**. Should a station that looks
+  at the sky hear a trade ship coming before it arrives? Offered: **yes, up to 6 hours before (picked; the agent's lean)**; no, only when it arrives.
 
 ## Sources
 

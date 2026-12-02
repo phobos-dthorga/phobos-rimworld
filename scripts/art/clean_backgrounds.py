@@ -169,7 +169,7 @@ def stage():
         divisor = math.gcd(width, height)
         export(source, STAGE / 'textures' / record['target'], min(width, height), f'{width // divisor}:{height // divisor}',
                record['white_threshold'], record['soft_edge'], record.get('all_white', False), record.get('silhouette', False),
-               record.get('holes', []))
+               record.get('holes', []), record.get('centre'), record.get('ai_off', False))
     bodies = {}
     for record_path in VEHICLE_EXPORT.glob('*.export.json'):
         record = json.loads(record_path.read_text(encoding='utf-8'))

@@ -1,0 +1,20 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Microwave/DishBase.png",
+  "source": "assets/phobos-radio/generated/microwave-dish-base/microwave-dish-base-1.png",
+  "source_sha256": "93435e60cac66f7f2e1c762f634216ef241e15854be90dd1ad84724af0dd603e",
+  "target_sha256": "077a63e1ec7acdc39acebf8a3ad9b0ea31e9bddfffaca27582bf3400f1c7a860",
+  "size": [
+    256,
+    256
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": null,
+  "holes": [],
+  "ai_off": true,
+  "white_left": [],
+  "date": "2026-12-03T05:56:23",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

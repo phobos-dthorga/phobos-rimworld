@@ -38,6 +38,12 @@
   "art_plan": {
    "item": "the microwave dish's stand, a 2 by 2 building; the dish is a separate picture drawn turned towards its partner",
    "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Microwave/DishBase.png",
+      "ai_off": [
+        1
+      ],
+      "ships_tries": {
+        "2": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Microwave/DishBaseLarge.png"
+      },
    "size": "a 2 by 2 building, at most 256 px in game; requested at 1024",
    "why": "a building in the game world, so the paid service; the owner's card of 3 Dec 2026",
    "note": "the turntable plate must be at the canvas centre"
@@ -61,6 +67,7 @@
   "art_plan": {
    "item": "the microwave dish itself, drawn turned towards its partner over the stand by the game",
    "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Microwave/DishHead.png",
+      "turns_about": [516, 652],
    "size": "drawn at about 2 cells; requested at 1024",
    "why": "part of a building in the game world, so the paid service; a part that turns is drawn alone on white (assets/AGENTS.md)",
    "note": "its hub must be the canvas centre: the game turns it about that point"
