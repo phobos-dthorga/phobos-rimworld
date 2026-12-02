@@ -9,7 +9,8 @@ resumed on 23 Nov 2026, after its pause from 9 Nov. **Not yet tested in game.**
 
 Everything is a Def:
 
-- `Phobos.Radio.BandDef` and `Phobos.Radio.ModeDef`: bands and modes. Since 0.49.0 a band may name an `upgradeFigure`: a station
+- `Phobos.Radio.BandDef` and `Phobos.Radio.ModeDef`: bands and modes. A band may have a `shortLabel` (0.147.0; `20 m`), used where its full
+  label does not fit. Since 0.49.0 a band may name an `upgradeFigure`: a station
   or antenna then has it only while one of its fitted upgrades sets that figure to 1 (the aviation bands, given by the aviation
   transceiver and aviation antennas upgrades); a radio's built-in antenna works only its own Def's bands. Aircraft carry the
   `PhobosRadio_FittingAviation` radio, and every powered vehicle shows a `PhobosVehicleSystem_Comms` system (with Vehicle Framework).

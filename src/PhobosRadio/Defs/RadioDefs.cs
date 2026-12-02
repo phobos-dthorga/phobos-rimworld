@@ -18,6 +18,8 @@ public class BandDef : Def
     /// built-in antenna works only its own Def's bands.
     /// </summary>
     public string? upgradeFigure;
+    /// <summary>A name short enough for a table's row, such as "20 m" (Radio 0.147.0, the HF bands tab); its label where it has none.</summary>
+    [MustTranslate] public string? shortLabel;
     /// <summary>How a signal travels between tiles on this band (Radio 0.62.0): line of sight (VHF and up, the default), or HF's ground
     /// wave over the tiles' grounds at HF's own scale, with the atmosphere's noise at the receiver.</summary>
     public BandPath path = BandPath.LineOfSight;
@@ -27,6 +29,9 @@ public class BandDef : Def
     /// only: it is what the link sheet and the waterfall say a channel is, never what decides a contact.
     /// </summary>
     public float channelWidthHz;
+
+    /// <summary>Its short name, or its label.</summary>
+    public string ShortLabel => shortLabel is { Length: > 0 } name ? name : LabelCap.Resolve();
 
     /// <summary>One channel's width on this band, in Hz: its own, else the rules'.</summary>
     public float ChannelWidthHz => channelWidthHz > 0 ? channelWidthHz : RadioRulesDef.Current.channelWidthHz;

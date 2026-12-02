@@ -207,6 +207,15 @@ public static class StationPanel
         _ => "PhobosRadioLog_Plain4".Translate().Resolve(),
     };
 
+    /// <summary>A faction's icon in its colour, as the game's Factions tab draws it.</summary>
+    public static void FactionIcon(Faction? faction, Rect rect)
+    {
+        if (faction?.def.FactionIcon is not { } icon) return;
+        GUI.color = faction.Color;
+        GUI.DrawTexture(rect, icon, ScaleMode.ScaleToFit);
+        GUI.color = Color.white;
+    }
+
     /// <summary>A grey sentence where a list has nothing to show; returns the y below it.</summary>
     public static float DimLine(float width, float y, string text)
     {

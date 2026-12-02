@@ -2,24 +2,59 @@
 <LanguageData>
   <!-- HF's band panel (Radio 0.62.0; shown to every player since 0.64.0, with skywave). -->
   <PhobosRadioHf_Tab>HF bands</PhobosRadioHf_Tab>
-  <PhobosRadioHf_DevOnly>The forecast for the sky from here, this hour. A band open on most days reaches that far; along the ground it reaches a tile or two besides.</PhobosRadioHf_DevOnly>
-  <PhobosRadioHf_Sun>Sunspots now: {SUNSPOTS}. The sun's cycle runs over {YEARS} game years.</PhobosRadioHf_Sun>
-  <PhobosRadioHf_BeaconsTitle>On the bands with no beacons, towns heard on the air now (open today, not just likely):</PhobosRadioHf_BeaconsTitle>
+  <!-- Radio 0.147.0: the HF bands tab's new look (the owner's request of 3 Dec 2026). -->
+  <PhobosRadioHf_PanelOpen>{OPEN} of {BANDS} open</PhobosRadioHf_PanelOpen>
+  <PhobosRadioHf_PanelBest>Farthest now: {BAND}, {KM} km</PhobosRadioHf_PanelBest>
+  <PhobosRadioHf_PanelShut>The sky carries nothing this hour</PhobosRadioHf_PanelShut>
+  <PhobosRadioHf_PanelHour>{HOUR} here</PhobosRadioHf_PanelHour>
+  <PhobosRadioHf_PanelSun>Sunspots</PhobosRadioHf_PanelSun>
+  <PhobosRadioHf_PanelSunTip>How busy the sun is. The more sunspots, the better the higher bands (17 m to 10 m) reach by day.\n\nThe sun swings from quiet to busy and back over {YEARS} game years.</PhobosRadioHf_PanelSunTip>
+  <PhobosRadioHf_FlareLamp>FLARE</PhobosRadioHf_FlareLamp>
+  <PhobosRadioHf_FlareLampTip>Lit during a solar flare, which blacks out HF by the sky wherever it is day.</PhobosRadioHf_FlareLampTip>
+  <PhobosRadioHf_Board>How far each band reaches now</PhobosRadioHf_Board>
+  <PhobosRadioHf_Km>km</PhobosRadioHf_Km>
+  <PhobosRadioHf_PickDay>Click to see the day ahead for places {KM} km away.</PhobosRadioHf_PickDay>
+  <PhobosRadioHf_Percent>{PERCENT}%</PhobosRadioHf_Percent>
+  <PhobosRadioHf_PlainOpen>open</PhobosRadioHf_PlainOpen>
+  <PhobosRadioHf_PlainMorse>Morse</PhobosRadioHf_PlainMorse>
+  <PhobosRadioHf_PlainMaybe>maybe</PhobosRadioHf_PlainMaybe>
+  <PhobosRadioHf_PlainShut>shut</PhobosRadioHf_PlainShut>
+  <PhobosRadioHf_BoardKey>Filled: speech gets through. Outlined: only Morse. Brighter: on more days. Click a distance to see its day below.</PhobosRadioHf_BoardKey>
+  <PhobosRadioHf_BoardKeyGrey>Filled: speech gets through. Outlined: only Morse. Brighter: on more days. Grey name: no antenna for it here. Click a distance to see its day below.</PhobosRadioHf_BoardKeyGrey>
+  <PhobosRadioHf_TipCell>{BAND}, {KM} km away: speech gets through on {PERCENT}% of days at this hour.\n\nThat is with 100 W and a plain dipole at both ends. Higher or bigger antennas reach further.</PhobosRadioHf_TipCell>
+  <PhobosRadioHf_TipCellMorse>{BAND}, {KM} km away: too weak for speech, but Morse gets through on {PERCENT}% of days at this hour.\n\nThat is with 100 W and a plain dipole at both ends. Higher or bigger antennas reach further.</PhobosRadioHf_TipCellMorse>
+  <PhobosRadioHf_TipWeak>{BAND}, {KM} km away: the sky sends it back, but swallows so much on the way that a plain station is not heard at this hour.</PhobosRadioHf_TipWeak>
+  <PhobosRadioHf_TipNoPath>{BAND}, {KM} km away: the sky does not carry it there at this hour.</PhobosRadioHf_TipNoPath>
+  <PhobosRadioHf_TipMuf>Over that distance the sky usually carries up to {MUF} MHz now; this band is at {MHZ} MHz.</PhobosRadioHf_TipMuf>
+  <PhobosRadioHf_TipAntennas>This station's antennas for it: {ANTENNAS}.</PhobosRadioHf_TipAntennas>
+  <PhobosRadioHf_TipNoAntenna>This station has no antenna for it, only its built-in whip. Build a dipole for this band on its coax.</PhobosRadioHf_TipNoAntenna>
+  <PhobosRadioHf_TipNoise>The sky's own noise here: {READING} ({NOISE} dBm in {KHZ} kHz).</PhobosRadioHf_TipNoise>
+  <PhobosRadioHf_Day>The day, for places {KM} km away</PhobosRadioHf_Day>
+  <PhobosRadioHf_DayKey>The strip at the top is day and night here. Dimmer: Morse only, or fewer days. On the right: when each band is open.</PhobosRadioHf_DayKey>
+  <PhobosRadioHf_Now>now</PhobosRadioHf_Now>
+  <PhobosRadioHf_Hour>{HOUR}:00</PhobosRadioHf_Hour>
+  <PhobosRadioHf_OpenNever>shut</PhobosRadioHf_OpenNever>
+  <PhobosRadioHf_OpenAlways>all day</PhobosRadioHf_OpenAlways>
+  <PhobosRadioHf_OpenFrom>{FROM} to {UNTIL} h</PhobosRadioHf_OpenFrom>
+  <PhobosRadioHf_TipHour>{BAND} at {HOUR}, {KM} km away: open on {PERCENT}% of days.</PhobosRadioHf_TipHour>
+  <PhobosRadioHf_TipHourMorse>Morse only.</PhobosRadioHf_TipHourMorse>
+  <PhobosRadioHf_Beacons>Beacons heard this hour</PhobosRadioHf_Beacons>
+  <PhobosRadioHf_BeaconsCount>{HEARD} of {COUNT}</PhobosRadioHf_BeaconsCount>
+  <PhobosRadioHf_NoMonitor>No beacon monitor. Fit one from this station's Upgrades to hear far beacons, and so see which bands are really open now.</PhobosRadioHf_NoMonitor>
+  <PhobosRadioHf_NoBeacons>No beacon heard this hour.</PhobosRadioHf_NoBeacons>
+  <PhobosRadioHf_BeaconsKey>Each beacon sends four dashes: 100, 10, 1 and 0.1 watts. The more you hear, the better the path. All four: excellent. One: barely open.</PhobosRadioHf_BeaconsKey>
+  <PhobosRadioHf_KmAway>{KM} km</PhobosRadioHf_KmAway>
+  <PhobosRadioHf_BeaconAt>{CALL} at {PLACE}, {KM} km away</PhobosRadioHf_BeaconAt>
+  <PhobosRadioHf_BeaconDown>{BAND}: heard down to {WATTS} W</PhobosRadioHf_BeaconDown>
+  <PhobosRadioHf_BeaconFind>Click to find it on the world map.</PhobosRadioHf_BeaconFind>
+  <PhobosRadioHf_Towns>Towns heard now, on the bands with no beacons</PhobosRadioHf_Towns>
+  <PhobosRadioHf_TownsNone>shut to everyone this hour</PhobosRadioHf_TownsNone>
   <!-- Radio 0.112.0: the planet's beacon chain. -->
-  <PhobosRadioHf_ChainTitle>The beacon chain this hour ({COUNT} beacons round the planet; each sends its call, then four dashes at 100, 10, 1 and 0.1 watts, and the weakest dash heard says how good the path is):</PhobosRadioHf_ChainTitle>
-  <PhobosRadioHf_ChainBand>  {BAND}: {BEACONS}.</PhobosRadioHf_ChainBand>
-  <PhobosRadioHf_ChainNone>  {BAND}: no beacon heard this hour.</PhobosRadioHf_ChainNone>
-  <PhobosRadioHf_ChainBeacon>{CALL} at {PLACE}, {KM} km, down to {WATTS} W</PhobosRadioHf_ChainBeacon>
   <PhobosRadioBeacon_Logged>Heard the beacon {CALL} at {PLACE}, {KM} km away, on {BAND}, down to its {WATTS} watt dash.</PhobosRadioBeacon_Logged>
   <PhobosRadioBeacon_Report>down to {WATTS} W</PhobosRadioBeacon_Report>
   <PhobosRadio_SettingHfBeaconMarks>Show the beacons heard on the world map</PhobosRadio_SettingHfBeaconMarks>
   <PhobosRadio_SettingHfBeaconMarksDesc>Off by default. On, while your colony is selected the world map draws a ring round each beacon your beacon monitors hear this hour, in the colour of the band it comes in best on, wider the weaker the dash still heard. A small drawing cost while shown.</PhobosRadio_SettingHfBeaconMarksDesc>
-  <PhobosRadioHf_BeaconsOpen>  {BAND}: open to {PLACES}.</PhobosRadioHf_BeaconsOpen>
-  <PhobosRadioHf_BeaconsNone>  {BAND}: shut to everyone this hour.</PhobosRadioHf_BeaconsNone>
   <PhobosRadioHf_NoTables>The HF tables could not be read.</PhobosRadioHf_NoTables>
-  <PhobosRadioHf_BandNoise>{BAND}: the sky's noise here {NOISE} dBm in {KHZ} kHz.</PhobosRadioHf_BandNoise>
-  <PhobosRadioHf_Reach>  {KM} km: open on {PERCENT}% of days (highest frequency {MUF} MHz).</PhobosRadioHf_Reach>
-  <PhobosRadioHf_NoPath>  {KM} km: no path.</PhobosRadioHf_NoPath>
   <!-- Radio 0.64.0: S3, the comms console needs the radio's reach. -->
   <PhobosRadio_SettingConsoleNeedsReach>The comms console needs radio reach</PhobosRadio_SettingConsoleNeedsReach>
   <PhobosRadio_SettingConsoleNeedsReachDesc>Off by default. On, the comms console lists only the factions your stations can reach by radio, through relays and, with HF, by the sky: a far faction can be called only when a band is open to it. Passing ships are not affected. Off, the console calls every faction as usual.</PhobosRadio_SettingConsoleNeedsReachDesc>

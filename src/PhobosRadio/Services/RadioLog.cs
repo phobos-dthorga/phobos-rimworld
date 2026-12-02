@@ -423,6 +423,8 @@ public static class RadioQsl
         StationLogbook.Clear();
         NetRoster.Clear();
         StationBand.Clear();
+        HfForecast.Clear();
+        HfBoard.Clear();
         cards = new List<QslCard>();
         awards = new List<QslAward>();
         certificatesPosted = new List<QslAward>();

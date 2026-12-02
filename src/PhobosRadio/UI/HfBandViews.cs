@@ -7,90 +7,6 @@ using Verse;
 namespace Phobos.Radio.UI;
 
 /// <summary>
-/// The station's HF band panel (Radio 0.62.0; the owner's cards 13 and 18 of 28 Nov 2026): VOACAP's forecast for each HF band the colony's
-/// stations work, from <see cref="HfForecast"/>: dev mode only in Radio 0.62.0, shown to every player since 0.64.0, when skywave came
-/// into play. Presentation only.
-/// </summary>
-public class ITab_RadioHfBands : ITab
-{
-    Vector2 scroll;
-
-    public ITab_RadioHfBands()
-    {
-        size = new Vector2(460f, 420f);
-        labelKey = "PhobosRadioHf_Tab";
-    }
-
-    public override bool IsVisible =>
-        SelThing?.TryGetComp<CompRadio>() is { Props.isStation: true } radio && System.Linq.Enumerable.Any(radio.Bands, b => b.path == BandPath.Hf);
-
-    protected override void FillTab()
-    {
-        if (SelThing is not { Spawned: true } station) return;
-        Rect outer = new Rect(0f, 0f, size.x, size.y).ContractedBy(10f);
-        var lines = new List<string>
-        {
-            "PhobosRadioHf_DevOnly".Translate().Resolve(),
-            "PhobosRadioHf_Sun".Translate(HfService.SunspotsNow().ToString("0").Named("SUNSPOTS"),
-                RadioRulesDef.Current.hfSolarCycleYears.ToString("0.#").Named("YEARS")).Resolve(),
-        };
-        IReadOnlyList<HfForecast.Outlook> outlooks = HfForecast.Outlooks(station.Map);
-        // Radio 0.72.0: a solar flare blacks out the sunlit side.
-        if (RadioFlare.On()) lines.Add("PhobosRadioHf_Flare".Translate().Resolve());
-        if (outlooks.Count == 0) lines.Add("PhobosRadioHf_NoTables".Translate().Resolve());
-        foreach (HfForecast.Outlook outlook in outlooks)
-        {
-            lines.Add("");
-            lines.Add("PhobosRadioHf_BandNoise".Translate(outlook.Band.LabelCap.Named("BAND"), outlook.NoiseDbm.ToString("0").Named("NOISE"),
-                (outlook.BandwidthHz / 1000.0).ToString("0.#").Named("KHZ")).Resolve());
-            foreach (HfForecast.Reach reach in outlook.ByDistance)
-                lines.Add(reach.HasPath
-                    ? "PhobosRadioHf_Reach".Translate(reach.Km.Named("KM"), (reach.OpenShare * 100).ToString("0").Named("PERCENT"),
-                        reach.MufMHz.ToString("0.0").Named("MUF")).Resolve()
-                    : "PhobosRadioHf_NoPath".Translate(reach.Km.Named("KM")).Resolve());
-        }
-        // Radio 0.89.0: the beacon monitor's list, today's real openings beside the forecast's chance.
-        if (RadioUpgrades.Figure(station, RadioDigital.BeaconMonitor, 0f) >= 1f && station.TryGetComp<CompRadio>() is { } monitor)
-        {
-            // Radio 0.112.0: the planet's beacon chain on its bands, each beacon with the weakest of its power steps heard.
-            IReadOnlyList<BandDef> beaconBands = RadioBeacons.Bands;
-            IReadOnlyList<BeaconHeard> beacons = RadioBeacons.Heard(monitor);
-            lines.Add("");
-            lines.Add("PhobosRadioHf_ChainTitle".Translate(RadioBeacons.Chain().Count.Named("COUNT")).Resolve());
-            foreach (BandDef band in HfForecast.BandsOf(station.Map))
-            {
-                if (!System.Linq.Enumerable.Contains(beaconBands, band)) continue;
-                var onBand = new List<string>();
-                foreach (BeaconHeard b in beacons)
-                    if (b.Band == band)
-                        onBand.Add("PhobosRadioHf_ChainBeacon".Translate(b.Call.Named("CALL"), b.Settlement.LabelCap.Named("PLACE"), b.Km.ToString("N0").Named("KM"),
-                            RadioBeacons.Watts(b.WeakestWatts).Named("WATTS")).Resolve());
-                lines.Add(onBand.Count == 0
-                    ? "PhobosRadioHf_ChainNone".Translate(band.LabelCap.Named("BAND")).Resolve()
-                    : "PhobosRadioHf_ChainBand".Translate(band.LabelCap.Named("BAND"), string.Join("; ", onBand).Named("BEACONS")).Resolve());
-            }
-            lines.Add("");
-            lines.Add("PhobosRadioHf_BeaconsTitle".Translate().Resolve());
-            foreach (HfForecast.HeardNow heard in HfForecast.Heard(station.Map))
-                if (!System.Linq.Enumerable.Contains(beaconBands, heard.Band))
-                    lines.Add(heard.Places.Count == 0
-                    ? "PhobosRadioHf_BeaconsNone".Translate(heard.Band.LabelCap.Named("BAND")).Resolve()
-                    : "PhobosRadioHf_BeaconsOpen".Translate(heard.Band.LabelCap.Named("BAND"), string.Join(", ", heard.Places).Named("PLACES")).Resolve());
-            if (Phobos.Radio.Seen.Wants("radio.beacon-monitor", station)) Phobos.Radio.Seen.Note("radio.beacon-monitor", station);
-        }
-        // Radio 0.89.0: five bands run past the panel, so it scrolls (fault found adding 80, 15 and 10 m).
-        Text.Font = GameFont.Small;
-        string text = string.Join("\n", lines);
-        Rect view = new Rect(0f, 0f, outer.width - 16f, Text.CalcHeight(text, outer.width - 16f));
-        Widgets.BeginScrollView(outer, ref scroll, view);
-        Widgets.Label(view, text);
-        Widgets.EndScrollView();
-        if (outlooks.Count > 0 && Phobos.Radio.Seen.Wants("radio.hf-band-panel", station))
-            Phobos.Radio.Seen.Note("radio.hf-band-panel", station, outlooks.Count + " bands, sunspots " + HfService.SunspotsNow().ToString("0"));
-    }
-}
-
-/// <summary>
 /// The world map's HF band rose (Radio 0.62.0): around the colony, a petal along each of 16 bearings as far as each HF band is open on most
 /// days at this hour, 40 m and 20 m in their own colours (shown to every player since Radio 0.64.0). Presentation only; the figures are
 /// <see cref="HfForecast"/>'s.
@@ -100,20 +16,27 @@ public static class HfRose
 {
     static readonly Dictionary<int, Material> colours = new();
 
+    /// <summary>How see-through the world map's lines are.</summary>
+    const float LineAlpha = 0.85f;
+
     static readonly Color[] Palette =
     {
-        new(1f, 0.42f, 0.24f, 0.85f), new(1f, 0.68f, 0.22f, 0.85f), new(0.55f, 0.92f, 0.38f, 0.85f), new(0.35f, 0.85f, 1f, 0.85f),
-        new(0.78f, 0.55f, 1f, 0.85f),
+        new(0.90f, 0.27f, 0.38f), new(1f, 0.45f, 0.24f), new(1f, 0.68f, 0.22f), new(0.93f, 0.88f, 0.34f), new(0.55f, 0.92f, 0.38f),
+        new(0.28f, 0.84f, 0.62f), new(0.35f, 0.85f, 1f), new(0.45f, 0.60f, 1f), new(0.78f, 0.55f, 1f),
     };
 
-    /// <summary>Each band's colour, by its place in the band list (agent's choice: warm for the lower bands, cool for the higher). Radio 0.89.0:
-    /// five, one a band from 80 m to 10 m; every band but the first had shared one cyan.</summary>
+    /// <summary>Each band's colour, by its place in the band list (agent's choice: warm for the lower bands, cool for the higher), on the world map
+    /// and since Radio 0.147.0 on the HF bands tab. Nine, one a band from 160 m to 10 m: there had been five, so the four highest bands shared one
+    /// violet.</summary>
+    public static Color ColorOf(int index) => Palette[Mathf.Clamp(index, 0, Palette.Length - 1)];
+
     public static Material ColourFor(int index) => ColourOf(index);
 
     static Material ColourOf(int index)
     {
         if (colours.TryGetValue(index, out Material? held) && held != null) return held;
-        Color c = Palette[Mathf.Clamp(index, 0, Palette.Length - 1)];
+        Color c = ColorOf(index);
+        c.a = LineAlpha;
         return colours[index] = MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.WorldOverlayTransparent, c, 3590);
     }
 
@@ -242,7 +165,7 @@ public static class HfPictures
         {
             int skip = 0;
             foreach (HfForecast.Reach reach in outlooks[band].ByDistance)
-                if (reach.HasPath && reach.OpenShare >= HfForecast.OpenShare) { skip = reach.Km; break; }
+                if (reach.Open) { skip = reach.Km; break; }
             if (skip <= 0) continue;
             Vector3 previous = HfForecast.WorldPointAlong(map.Tile, 0f, skip);
             for (int i = 1; i <= RingPieces; i++)

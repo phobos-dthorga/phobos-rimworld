@@ -68,6 +68,7 @@
   <Phobos.Radio.BandDef>
     <defName>PhobosRadio_HF80</defName>
     <label>HF (80 m)</label>
+    <shortLabel>80 m</shortLabel>
     <description>3.5 to 3.8 MHz. The night band: by the sky, the region round you by day (when the sun lets it through) and far by night; along the ground the furthest of the HF bands.</description>
     <lowMHz>3.5</lowMHz>
     <highMHz>3.8</highMHz>
@@ -84,6 +85,7 @@
   <Phobos.Radio.BandDef>
     <defName>PhobosRadio_HF40</defName>
     <label>HF (40 m)</label>
+    <shortLabel>40 m</shortLabel>
     <description>7.0 to 7.2 MHz. Along the ground tens of kilometres from an upright antenna; by the sky, regional by day and far by night.</description>
     <lowMHz>7.0</lowMHz>
     <highMHz>7.2</highMHz>
@@ -99,6 +101,7 @@
   <Phobos.Radio.BandDef>
     <defName>PhobosRadio_HF20</defName>
     <label>HF (20 m)</label>
+    <shortLabel>20 m</shortLabel>
     <description>14.0 to 14.35 MHz. Along the ground a little less than 40 m; by the sky, the day band, far across the world.</description>
     <lowMHz>14.0</lowMHz>
     <highMHz>14.35</highMHz>
@@ -115,6 +118,7 @@
   <Phobos.Radio.BandDef>
     <defName>PhobosRadio_HF15</defName>
     <label>HF (15 m)</label>
+    <shortLabel>15 m</shortLabel>
     <description>21.0 to 21.45 MHz. A day band that opens far across the world when the sun is busy, and stays shut through a quiet sun's years.</description>
     <lowMHz>21.0</lowMHz>
     <highMHz>21.45</highMHz>
@@ -128,6 +132,7 @@
   <Phobos.Radio.BandDef>
     <defName>PhobosRadio_HF10</defName>
     <label>HF (10 m)</label>
+    <shortLabel>10 m</shortLabel>
     <description>28.0 to 29.7 MHz. The highest HF band: worldwide on a busy sun's days with little power, and nearly always shut on a quiet sun.</description>
     <lowMHz>28.0</lowMHz>
     <highMHz>29.7</highMHz>
@@ -145,6 +150,7 @@
   <Phobos.Radio.BandDef>
     <defName>PhobosRadio_HF30</defName>
     <label>HF (30 m)</label>
+    <shortLabel>30 m</shortLabel>
     <description>10.1 to 10.15 MHz. The quiet band between 40 m and 20 m, by custom for Morse and digital modes: regional by day and far by night, rarely closed.</description>
     <lowMHz>10.1</lowMHz>
     <highMHz>10.15</highMHz>
@@ -158,6 +164,7 @@
   <Phobos.Radio.BandDef>
     <defName>PhobosRadio_HF17</defName>
     <label>HF (17 m)</label>
+    <shortLabel>17 m</shortLabel>
     <description>18.068 to 18.168 MHz. A daylight band for far places, between 20 m and 15 m, open longer than 15 m on a quiet sun.</description>
     <lowMHz>18.068</lowMHz>
     <highMHz>18.168</highMHz>
@@ -171,6 +178,7 @@
   <Phobos.Radio.BandDef>
     <defName>PhobosRadio_HF12</defName>
     <label>HF (12 m)</label>
+    <shortLabel>12 m</shortLabel>
     <description>24.89 to 24.99 MHz. A daylight band for far places on a busy sun, between 15 m and 10 m; on a quiet sun often shut.</description>
     <lowMHz>24.89</lowMHz>
     <highMHz>24.99</highMHz>
@@ -187,6 +195,7 @@
   <Phobos.Radio.BandDef>
     <defName>PhobosRadio_HF160</defName>
     <label>HF (160 m)</label>
+    <shortLabel>160 m</shortLabel>
     <description>1.8 to 1.875 MHz. The top band, the lowest of HF: by day the sky swallows it, but along the ground from an upright antenna it reaches furthest of all; by night the region round you, and far away in the long nights of winter. Noisy, and its antennas are huge.</description>
     <lowMHz>1.8</lowMHz>
     <highMHz>1.875</highMHz>

@@ -23,6 +23,35 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The README is slimmer**: what the mod needs, its real gotchas, what it adds with its figures, its settings and links; the
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
+## [0.147.0] - 2026-12-03 - Draft
+
+The HF bands tab's new look, and an HF forecast that counts how strong the signal is
+
+### Added
+
+- **The HF station's HF bands tab has a new look** (the owner's request of 3 December 2026; [the design](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-visuals.md#the-hf-bands-tabs-new-look-3-dec-2026)): the
+  amber front panel with how many bands are open, the farthest of them and how busy the sun is; every band against every distance in the band's
+  own colour; a chart of the whole day, with the hours each band is open; and the beacons heard, each with four marks for its four dashes.
+  Click a distance to see its day, or a beacon to find its town. Row 1038. Not yet tested in game.
+
+### Changed
+
+- **The HF bands tab tells speech from Morse**: filled where speech gets through, outlined where only Morse does. It is worked out for 100 W and a
+  plain dipole at both ends; your own better antennas reach further.
+
+### Fixed
+
+- **The HF forecast no longer calls a band open when nothing could be heard on it.** It had asked only whether the sky sends the band back, never how
+  much of it is left: 160 m read as open to 12,000 km in mid-afternoon. Calls themselves always counted it, so none of them changes. What does:
+  the HF bands tab, the world map's band rose and skip zones, the morning's band report, the towns the beacon monitor lists, which bands can be
+  the dead band of a strange signal, and whether a band is open enough for contest contacts.
+- **The highest HF bands no longer share one colour** on the HF station's tab and the world map: there were five colours for nine bands.
+- **Loading another save no longer shows the last game's HF forecast** until the hour turned.
+
+### For modders
+
+- **A band may have a short label** (shortLabel on BandDef, such as 20 m), used where its full name does not fit; without one, the label is used.
+
 ## [0.146.0] - 2026-12-03 - Draft
 
 Trades and orders on a hand-held (the owner's word of 3 Dec 2026). Needs D'thorga Framework 0.407.0. Not yet tested in game.

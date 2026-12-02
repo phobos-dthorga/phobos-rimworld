@@ -675,8 +675,12 @@ voice) is the long-distance radio: along the ground a tile or two, and **round t
   little from a flat dipole, whose strength is the sky. A caravan with a manpack near home stays in touch with an HF station that
   has an upright antenna, or with another manpack.
 - **By the sky**: 40 m reaches the region round you by day and far by night; 20 m reaches far by day and skips over places close
-  in. A path opens and shuts as the hours turn. **The HF bands tab** on the HF station shows how often each band is open to each
-  distance now, and the world map shows a rose round the colony: how far each band reaches in each direction this hour.
+  in. A path opens and shuts as the hours turn. **The HF bands tab** on the HF station shows it:
+  - **The board**: each band against each distance, now. **Filled: speech gets through. Outlined: only Morse. Dark: shut.** Brighter means open on
+    more days. A grey band name means this station has no antenna for that band.
+  - **The day**: click a distance at the top of the board to see when each band is open that far, hour by hour, with the hours at the right.
+  - **It is worked out for 100 W and a plain dipole at both ends** (from 0.147.0). Higher or bigger antennas reach further.
+  - The world map shows a rose round the colony, in the same colours: how far each band reaches in each direction this hour.
 - **Two pictures on the world map**, each switched on in the radio's mod settings: **the grey line** (day meets night; HF often
   opens along it at dawn and dusk) and **skip zones** (a ring for each band where the sky brings it back down this hour).
 - **Solar flares**: your radio stations keep working through a flare, but HF by the sky is blacked out on the sunlit side of the
@@ -751,8 +755,8 @@ terminal; the radio desk needs the **all-mode transceiver** first.
   manpack stays in touch** (no advice, lessons or chats), and **a far town takes requests**: a trader, aid, a check-in.
 - **Fit a beacon monitor** too: it keeps the clock right, which digital needs (without it, a little weaker), and on the HF bands tab
   it listens to **the planet's beacon chain**: 18 far towns spread round the world, each sending its call on 20, 17, 15, 12 and 10 m
-  and then four dashes at 100, 10, 1 and 0.1 watts. The tab lists each beacon heard this hour with **the weakest dash you still hear**:
-  down to 0.1 W, the path is excellent; only the 100 W dash, it is barely open. The lower bands, which have no beacons, list the towns
+  and then four dashes at 100, 10, 1 and 0.1 watts. The tab lists each beacon heard this hour with **a mark for each dash you
+  still hear**: all four, down to 0.1 W, and the path is excellent; one, the 100 W dash, and it is barely open. Click a beacon to find its town. The lower bands, which have no beacons, list the towns
   heard on the air. Each beacon goes in the logbook the first time it is heard, and **Show the beacons heard on the world map** (the
   radio's settings, off by default) rings them on the world map.
 - **Keep antennas away from the radio room**, or fit **ferrite chokes**: at 100 W or more into an antenna within 10 cells, RF gets back

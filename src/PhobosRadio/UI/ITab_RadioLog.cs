@@ -177,7 +177,7 @@ public class ITab_RadioLog : StationTab
             float high = stage == 0 ? rules.friendHours : rules.friendCloseHours;
             float share = stage >= 2 ? 1f : (friendship.Hours - low) / Mathf.Max(1f, high - low);
             PhobosRows.ThinBar(new Rect(48f, y + FriendRowHeight - 5f, width - 48f - 34f, 3f), share, FriendBar);
-            FactionIcon(faction, new Rect(width - 26f, y + 11f, 20f, 20f));
+            StationPanel.FactionIcon(faction, new Rect(width - 26f, y + 11f, 20f, 20f));
             y += FriendRowHeight;
         }
         return y + 6f;
@@ -208,7 +208,7 @@ public class ITab_RadioLog : StationTab
             if (i % 2 == 1) Widgets.DrawAltRect(row);
             Widgets.DrawHighlightIfMouseover(row);
             PhobosRows.Edge(row, faction.Color);
-            FactionIcon(faction, new Rect(9f, y + 9f, 24f, 24f));
+            StationPanel.FactionIcon(faction, new Rect(9f, y + 9f, 24f, 24f));
 
             float x = 40f;
             float textRight = width - StationPanel.MeterWidth - 34f;
@@ -265,15 +265,6 @@ public class ITab_RadioLog : StationTab
         return StationLogbook.Meter(link) is { } reading
             ? StationPanel.MeterTip(reading, place, link.ReceivedDbm, link.Band!.centreMHz) + "\n\n" + tip
             : tip;
-    }
-
-    /// <summary>A faction's icon in its colour, as the game's Factions tab draws it.</summary>
-    private static void FactionIcon(Faction? faction, Rect rect)
-    {
-        if (faction?.def.FactionIcon is not { } icon) return;
-        GUI.color = faction.Color;
-        GUI.DrawTexture(rect, icon, ScaleMode.ScaleToFit);
-        GUI.color = Color.white;
     }
 
     // ---------- the log ----------

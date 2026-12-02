@@ -208,7 +208,7 @@ public static class RadioContests
     static bool AnyBandOpen(Map map, ContestDef def)
     {
         foreach (HfForecast.Outlook outlook in HfForecast.Outlooks(map))
-            if (def.bands.Contains(outlook.Band) && outlook.ByDistance.Any(r => r.HasPath && r.OpenShare >= HfForecast.OpenShare)) return true;
+            if (def.bands.Contains(outlook.Band) && outlook.ByDistance.Any(r => r.Open)) return true;
         return false;
     }
 

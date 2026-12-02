@@ -25,7 +25,14 @@ public static class HfForecast
     public const double OpenShare = 0.5;
     public const int Bearings = 16;
 
-    public sealed record Reach(int Km, double OpenShare, double MufMHz, bool HasPath);
+    /// <summary>One band to one distance this hour: the share of days the sky bends it back, the highest frequency it does, and what is left of the
+    /// signal (Radio 0.147.0: until then a path counted however weak it was).</summary>
+    public sealed record Reach(int Km, double OpenShare, double MufMHz, HfCarry Carry)
+    {
+        public bool HasPath => Carry != HfCarry.None;
+        /// <summary>Open: something gets through, on more days than not.</summary>
+        public bool Open => HasPath && OpenShare >= HfForecast.OpenShare;
+    }
     public sealed record Outlook(BandDef Band, double NoiseDbm, double BandwidthHz, IReadOnlyList<Reach> ByDistance);
     /// <summary>For one band, how far it is open along each bearing (km; 0 when it is open to none of the distances), clockwise from north.</summary>
     public sealed record Rose(BandDef Band, IReadOnlyList<int> FarthestKm);
@@ -35,6 +42,73 @@ public static class HfForecast
     /// <summary>The HF bands the map's stations work, in their Def order.</summary>
     public static List<BandDef> BandsOf(Map map) =>
         RadioNet.For(map).Stations.SelectMany(s => s.Bands).Where(b => b.path == BandPath.Hf).Distinct().OrderBy(b => b.centreMHz).ToList();
+
+    /// <summary>For one band, the share of days it is open to one distance at each hour of the colony's own day, from midnight: for anything that
+    /// gets through, and for speech.</summary>
+    public sealed record DayOutlook(BandDef Band, IReadOnlyList<double> ByHour, IReadOnlyList<double> Speech);
+
+    static readonly Dictionary<(Map map, int km), (int hour, List<DayOutlook> days)> keptDays = new();
+
+    /// <summary>The time of day at the colony, 0 to 24.</summary>
+    public static float LocalHour(Map map) => map.Tile.Valid ? GenDate.HourFloat(Find.TickManager.TicksAbs, Find.WorldGrid.LongLatOf(map.Tile).x) : 12f;
+
+    /// <summary>
+    /// Each band's day to one distance, as the board's forecast works this hour's (Radio 0.147.0): today's season and sun, the colony's own hours.
+    /// Worked out once a game hour for each distance looked at: 24 table look-ups a band (about a microsecond each).
+    /// </summary>
+    public static IReadOnlyList<DayOutlook> Day(Map map, int km)
+    {
+        int hour = Find.TickManager.TicksAbs / GenDate.TicksPerHour;
+        if (keptDays.TryGetValue((map, km), out var held) && held.hour == hour) return held.days;
+        if (keptDays.Count > 24) keptDays.Clear();
+        var days = new List<DayOutlook>();
+        if (HfService.Sky is { } table && map.Tile.Valid)
+        {
+            Vector2 home = Find.WorldGrid.LongLatOf(map.Tile);
+            double year = HfService.YearFraction(Find.TickManager.TicksAbs, home.x), sun = HfService.SunspotsNow();
+            foreach (BandDef band in BandsOf(map))
+            {
+                int index = table.BandIndex(HfService.KHz(band));
+                if (index < 0) continue;
+                var open = new List<double>();
+                var speech = new List<double>();
+                for (int h = 0; h < GenDate.HoursPerDay; h++)
+                {
+                    HfConditions c = table.Look(index, year, sun, home.y, km, h + 0.5);
+                    HfCarry carry = CarryOf(band, c, km);
+                    open.Add(carry != HfCarry.None ? c.OpenShare : 0.0);
+                    speech.Add(carry == HfCarry.Speech ? c.OpenShare : 0.0);
+                }
+                days.Add(new DayOutlook(band, open, speech));
+            }
+        }
+        keptDays[(map, km)] = (hour, days);
+        return days;
+    }
+
+    /// <summary>What gets through between two plain stations over a path (<see cref="HfCarryRule"/>): the one place the forecast, the world map's
+    /// rose and rings, the band report and the contests ask whether a band is open.</summary>
+    static HfCarry CarryOf(BandDef band, HfConditions c, double km) => c.LossDb is { } loss
+        ? Carry(HfCarryRule.WithDipoles(loss, km, band.centreMHz), hz => SolarCycle.NoiseDbm(c.NoiseDbwPerHz, hz))
+        : HfCarry.None;
+
+    static HfCarry Carry(double lossDb, Func<double, double> noiseDbm)
+    {
+        ModeDef speech = SpeechMode, morse = RadioMorse.Mode ?? speech;
+        return HfCarryRule.Of(lossDb, noiseDbm(speech.bandwidthHz), speech.requiredSnrDb, noiseDbm(morse.bandwidthHz), morse.requiredSnrDb, RadioRulesDef.Current.workableDb);
+    }
+
+    /// <summary>HF's speech, SSB.</summary>
+    static ModeDef SpeechMode => DefDatabase<ModeDef>.GetNamedSilentFail("PhobosRadio_VoiceSSB") ?? DefDatabase<ModeDef>.AllDefsListForReading[0];
+
+    /// <summary>How much daylight the colony has at each hour of its own day, 0 to 1, from midnight.</summary>
+    public static IReadOnlyList<double> Daylight(Map map)
+    {
+        if (!map.Tile.Valid) return Array.Empty<double>();
+        int midnight = Find.TickManager.TicksAbs - (int)(LocalHour(map) * GenDate.TicksPerHour);
+        return Enumerable.Range(0, GenDate.HoursPerDay).Select(h =>
+            (double)GenCelestial.CelestialSunGlow(map.Tile, midnight + (int)((h + 0.5f) * GenDate.TicksPerHour))).ToList();
+    }
 
     public static IReadOnlyList<Outlook> Outlooks(Map map) => For(map).outlooks;
     public static IReadOnlyList<Rose> Roses(Map map) => For(map).roses;
@@ -51,7 +125,7 @@ public static class HfForecast
             Vector2 home = Find.WorldGrid.LongLatOf(map.Tile);
             long now = Find.TickManager.TicksAbs;
             double year = HfService.YearFraction(now, home.x), sun = HfService.SunspotsNow();
-            ModeDef ssb = DefDatabase<ModeDef>.GetNamedSilentFail("PhobosRadio_VoiceSSB") ?? DefDatabase<ModeDef>.AllDefsListForReading[0];
+            ModeDef ssb = SpeechMode;
             foreach (BandDef band in BandsOf(map))
             {
                 int index = table.BandIndex(HfService.KHz(band));
@@ -60,7 +134,7 @@ public static class HfForecast
                 var reach = DistancesKm.Select(km =>
                 {
                     HfConditions c = table.Look(index, year, sun, home.y, km, localHour);
-                    return new Reach(km, c.OpenShare, c.MufMHz, c.LossDb != null);
+                    return new Reach(km, c.OpenShare, c.MufMHz, CarryOf(band, c, km));
                 }).ToList();
                 outlooks.Add(new Outlook(band, HfService.NoiseDbm(band, map.Tile, ssb.bandwidthHz) ?? double.NaN, ssb.bandwidthHz, reach));
                 var farthest = new List<int>(Bearings);
@@ -73,7 +147,7 @@ public static class HfForecast
                         if (RadioFlare.BlackedOut(WorldPointAlong(map.Tile, b * 360f / Bearings, km / 2.0))) continue;
                         Vector2 mid = PointAlong(map.Tile, b * 360f / Bearings, km / 2.0);
                         HfConditions c = table.Look(index, year, sun, mid.y, km, GenDate.HourFloat(now, mid.x));
-                        if (c.LossDb != null && c.OpenShare >= OpenShare) best = km;
+                        if (c.OpenShare >= OpenShare && CarryOf(band, c, km) != HfCarry.None) best = km;
                     }
                     farthest.Add(best);
                 }
@@ -93,11 +167,19 @@ public static class HfForecast
 
     static readonly Dictionary<Map, (int hour, List<HeardNow> heard)> heardNow = new();
 
+    /// <summary>Forgets what was kept, at a new game or a load (Radio 0.147.0: a load at the same hour had kept the last game's maps).</summary>
+    public static void Clear()
+    {
+        kept.Clear();
+        keptDays.Clear();
+        heardNow.Clear();
+    }
+
     /// <summary>
     /// What a beacon monitor hears this hour (Radio 0.89.0; docs/development/radio-hf-upgrades.md): for each HF band the map's stations work,
     /// the settlements of factions that keep a radio, over the whole planet since Radio 0.137.0, whose sky path is open today, by the same held daily
     /// roll the calls themselves use (<see cref="HfService.SkywaveDb"/>), for flat antennas at 10 m. So it shows today's real openings, where
-    /// the forecast shows only their chance. Worked out once a game hour, only while a station with a monitor shows it.
+    /// the forecast shows only their chance; and only those strong enough for Morse or speech (Radio 0.147.0). Worked out once a game hour, only while a station with a monitor shows it.
     /// </summary>
     public static IReadOnlyList<HeardNow> Heard(Map map)
     {
@@ -123,7 +205,8 @@ public static class HfForecast
             var open = new List<string>();
             foreach (var (settlement, km) in places)
             {
-                if (HfService.SkywaveDb(band, map.Tile, settlement.Tile, km, 10, 10, true, true) == null) continue;
+                if (HfService.SkywaveDb(band, map.Tile, settlement.Tile, km, HfCarryRule.HeightMetres, HfCarryRule.HeightMetres, true, true) is not { } loss
+                    || Carry(loss, hz => HfService.NoiseDbm(band, map.Tile, hz) ?? double.PositiveInfinity) == HfCarry.None) continue;
                 open.Add(settlement.LabelCap);
                 if (open.Count >= HeardNowMost) break;
             }

@@ -200,6 +200,43 @@ public class ChannelTests
     }
 
     [Fact]
+    public void AForecastCountsHowStrongTheSkyLeavesIt()
+    {
+        // Radio 0.147.0. 100 W and two dipoles arrive 54.3 dB over the loss. Speech in 2.4 kHz needs 10 dB, Morse in 500 Hz 3 dB, each with 6 to spare.
+        HfCarry Carry(double loss) => HfCarryRule.Of(loss, -107, 10, -113.8, 3, 6);
+        Assert.Equal(HfCarry.Speech, Carry(145));
+        Assert.Equal(HfCarry.Morse, Carry(146));
+        Assert.Equal(HfCarry.Morse, Carry(159));
+        Assert.Equal(HfCarry.None, Carry(160));
+        // 160 m by day over 12,000 km, as the tables have it: bent back every day, and 190 dB under the noise.
+        Assert.Equal(HfCarry.None, Carry(HfCarryRule.WithDipoles(335, 12000, 1.84)));
+        // A dipole 10 m up throws 20 m at a low angle and helps it; 160 m, far nearer the ground than its wavelength, it hinders.
+        Assert.True(HfCarryRule.WithDipoles(150, 1000, 14.2) < 150);
+        Assert.True(HfCarryRule.WithDipoles(150, 1000, 1.84) > 150);
+    }
+
+    [Fact]
+    public void ABandsDayIsItsLongestOpenStretch()
+    {
+        // Radio 0.147.0, the HF bands tab. A day band, 8 to 17; a night band runs over midnight as one stretch.
+        double[] Day(System.Func<int, bool> open) => Enumerable.Range(0, 24).Select(h => open(h) ? 0.8 : 0.2).ToArray();
+        Assert.Equal(new OpenHours(8, 17, 9), HfDayRule.Longest(Day(h => h is >= 8 and < 17), 0.5));
+        Assert.Equal(new OpenHours(19, 6, 11), HfDayRule.Longest(Day(h => h is >= 19 or < 6), 0.5));
+        Assert.Equal(new OpenHours(20, 0, 4), HfDayRule.Longest(Day(h => h >= 20), 0.5));
+        // Of two stretches the longer; never open and never shut each say so.
+        Assert.Equal(new OpenHours(12, 18, 6), HfDayRule.Longest(Day(h => h is 3 or 4 or >= 12 and < 18), 0.5));
+        Assert.True(HfDayRule.Longest(Day(_ => false), 0.5).Never);
+        Assert.True(HfDayRule.Longest(Day(_ => true), 0.5).Always);
+        Assert.True(HfDayRule.Longest(System.Array.Empty<double>(), 0.5).Never);
+        // Between two hours, between their values; across midnight too.
+        double[] ramp = Enumerable.Range(0, 24).Select(h => (double)h).ToArray();
+        Assert.Equal(7.0, HfDayRule.At(ramp, 7.5), 9);
+        Assert.Equal(7.5, HfDayRule.At(ramp, 8.0), 9);
+        Assert.Equal(11.5, HfDayRule.At(ramp, 0.0), 9);
+        Assert.Equal(11.5, HfDayRule.At(ramp, 24.0), 9);
+    }
+
+    [Fact]
     public void ASignalIsAsWideAsItsMode()
     {
         // Radio 0.145.0, the Waterfall tab: 12.5 kHz voice on four 25 kHz channels takes an eighth of the picture; SSB fills most of one HF channel.

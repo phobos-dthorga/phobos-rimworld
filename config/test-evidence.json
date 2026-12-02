@@ -33,6 +33,11 @@
       "Operator": [{"key": "radio.world-sheet-look", "variant": "Operator"}],
       "Engineer": [{"key": "radio.world-sheet-look", "variant": "Engineer"}]
     }},
+    "1038": {"parts": {
+      "Plain": [{"key": "radio.hf-board-look", "variant": "Plain"}],
+      "Operator": [{"key": "radio.hf-board-look", "variant": "Operator"}],
+      "Engineer": [{"key": "radio.hf-board-look", "variant": "Engineer"}]
+    }},
     "1037": {"parts": {
       "Plain": [{"key": "radio.waterfall-look", "variant": "Plain"}],
       "Operator": [{"key": "radio.waterfall-look", "variant": "Operator"}],

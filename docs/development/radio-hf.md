@@ -288,6 +288,9 @@ What the tables say (each figure **from VOACAP**, as averaged here):
 | 40 m, 1,000 km at 40°N, June | Open at night (loss 121 dB), absorbed at noon (161 dB) |
 | 20 m at 40°N, June noon, by length | No path to 300 km, barely at 750 km, open from 1,500 km: the skip zone |
 
+**The open share is not the whole of "open" (3 Dec 2026)**: since Radio 0.147.0 the forecast also asks whether the signal left over is strong enough
+for Morse or speech ([radio-visuals.md](radio-visuals.md#the-forecast-counts-how-strong-it-is)).
+
 **The open share, explained and replaced (28 Nov 2026)**: in the first full run, 20 m over 3,000 km at June noon read open on 0.67 of
 days at sunspots 0 and 0.46 at 100, though the MUF rose. The eight paths behind that cell, run one by one, showed why: VOACAP's method 30
 gives each frequency's MUFday against **the one mode it judges most reliable** at that frequency, and on some paths it picks two F2 hops

@@ -8,7 +8,8 @@ overlay, and the noise fade (F2) are built in Radio Framework 0.2.0
 owner reopened the radio on seeing the mock-up ([below](#reopened-23-nov-2026)). The link window's lower half has a new look in Radio
 Framework 0.98.0 ([below](#the-link-windows-lower-half-30-nov-2026)), and the world map's link sheet in 0.99.0, not yet tested in
 game: rows 883 and 884. The station's Net tab has the same look in 0.143.0 ([below](#the-net-tabs-new-look-3-dec-2026)), not yet tested in
-game: row 1035; and its Waterfall tab in 0.145.0 ([below](#the-waterfall-tabs-new-look-3-dec-2026)), row 1037.
+game: row 1035; its Waterfall tab in 0.145.0 ([below](#the-waterfall-tabs-new-look-3-dec-2026)), row 1037; and the HF
+station's HF bands tab in 0.147.0 ([below](#the-hf-bands-tabs-new-look-3-dec-2026)), row 1038.
 
 The owner, 23 Nov 2026: "If I were to reopen the Radio mod for Rimworld, what are some strikingly visual ways I could show its
 systems?" Then, of the three ideas the agent put first: "draw the dark mock-up page of the top three, PLEASE <3 But make sure to
@@ -449,6 +450,40 @@ own figures, as before.
 - **Cost**: only while open and running. Ten times a second one row of the waterfall and the curve's own small picture (256 by 96) are painted
   and sent to the graphics card, 57,344 points where it was 32,768; but the curve was also 255 lines drawn every frame, and is now one
   picture. Not measured in game yet.
+
+## The HF bands tab's new look (3 Dec 2026)
+
+The second half of the same request. Built in Radio Framework 0.147.0, not yet tested in game: row 1038. Agent's choices throughout [A]. It was a
+table of percentages with a list of beacons under it.
+
+- **The front panel**: callsign; how many bands are open and which reaches farthest; the hour at the colony; sunspots as a meter; a FLARE lamp.
+- **How far each band reaches now**: the bands against seven distances (500 to 12,000 km), each cell in its band's colour, brighter the more days it is
+  open at this hour. **Filled means speech, outlined means Morse only.** Operator and Engineer give the percentage, Plain the words open, Morse,
+  maybe and shut. A grey band name means this station has no antenna for it. A tooltip says why a cell is shut.
+- **The day**, for the distance clicked at the top of the board (2,000 km to start; not saved): a strip of day and night over a ribbon for each band, a
+  line at now, and at the right its longest open stretch (`HfDayRule`, game-free, tested).
+- **Beacons heard**: four marks for each beacon's four dashes on each band; a click jumps to its town. Without a beacon monitor it says to fit one.
+- **Nine colours for nine bands**, red at 160 m to violet at 10 m (`HfRose.ColorOf`), on the world map too. There had been five, so the top
+  bands shared one violet.
+- **The gathering moved out of the tab** to a service (`HfBoard`); the tab only reads.
+- **Cost**: nothing while closed. Open, the page is put together again after the net's recompute, about once a second; the forecast and the day are
+  worked out once a game hour (24 table look-ups a band for the day, about a microsecond each), and the day is one picture, painted only when it
+  changes. Not measured in game yet.
+
+### The forecast counts how strong it is
+
+Drawing the tab from the mod's own tables showed a fault that had been there since the forecast was first made. VOACAP's share of days says whether the
+band is below the highest frequency the sky returns, and nothing about what is left of the signal. By day the low bands are always below it, and the
+sky swallows them: 160 m to 12,000 km at 15:00 read 100% open, about 190 dB under the noise.
+
+- **The rule** (`HfCarryRule`, game-free, tested): a band is open when it is sent back on at least half the days, as before, **and** Morse at least gets
+  through between two plain stations: 100 W and a flat dipole 10 m up at each end, against the sky's own noise. Speech is SSB (2.4 kHz, 10 dB),
+  Morse CW (500 Hz, 3 dB), each with the link budget's 6 dB for a workable link on top, all read from the Defs.
+- **Why plain stations, not the player's own** [A]: the forecast is of the sky, for the whole colony, and the world map has no one station. A beam or a
+  lattice tower does better, and the tooltip says so. A call is still decided by the two real stations' link budget, as it always was.
+- **What it changes**: the tab, the world map's rose and skip zones, the morning's band report, the towns the beacon monitor lists, which bands can be
+  the dead band of a strange signal, and whether a band is open for contest contacts. The beacon chain already counted the loss.
+- **One place asks it** (`HfForecast`), and the code guard `radio-hf-open` keeps it so.
 
 ## For another game
 
