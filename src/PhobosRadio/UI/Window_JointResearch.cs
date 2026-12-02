@@ -35,7 +35,7 @@ public class Window_JointResearch : Window
     ResearchProjectDef? project;
     JointWorkPlan? plan;
     string? refusal;
-    string wait = "", sendRefusal = "";
+    string wait = "", sendRefusal = "", asks = "", helpers = "";
     JointLetter? letter;
     int readTick = -99999, listTick = -99999;
     Vector2 townsScroll, projectsScroll, lettersScroll, textScroll;
@@ -77,6 +77,8 @@ public class Window_JointResearch : Window
         if (town == null || town.Destroyed || !towns.Contains(town)) town = towns.FirstOrDefault();
         partner = town == null ? null : JointResearch.PartnerOf(town);
         person = town == null ? null : JointResearchers.Of(town);
+        asks = partner == null ? "" : JointAsks.WaitText(partner);
+        helpers = JointResearch.HelpersText(town?.Faction);
         if (letter == null || partner == null || !partner.letters.Contains(letter)) letter = partner?.letters.LastOrDefault();
         if (partner?.project != null)
         {
@@ -88,7 +90,7 @@ public class Window_JointResearch : Window
         else if (town != null)
         {
             refusal = JointResearch.TownRefusal(home, town);
-            wait = partner is { } known && (known.Owes || known.round != null) ? JointResearch.WaitText(known) : "";
+            wait = partner is { round: not null } known ? JointResearch.WaitText(known) : "";
             if (lists || choices.Count == 0)
             {
                 choices = refusal == null ? JointResearch.Choices(home, town) : new List<JointChoice>();
@@ -126,7 +128,9 @@ public class Window_JointResearch : Window
         var right = new Rect(body.x + TownsWidth + Gap, body.y, body.width - TownsWidth - Gap, body.height);
         if (town == null || person == null) return;
         float y = Person(right);
-        float letters = Mathf.Max(200f, right.height * 0.42f);
+        bool owed = partner?.ask != null && asks.Length > 0;
+        if (owed) y = Asked(new Rect(right.x, y, right.width, 0f), partner!);
+        float letters = Mathf.Max(190f, right.height * (owed ? 0.34f : 0.42f));
         var middle = new Rect(right.x, y, right.width, right.yMax - letters - Gap - y);
         if (partner?.project != null) UnderWay(middle, partner, partner.project);
         else Projects(middle);
@@ -192,7 +196,43 @@ public class Window_JointResearch : Window
         PhobosRows.ThinBar(new Rect(known.x + 60f, known.y + 26f, known.width - 60f, 6f), trust, Theirs);
         TooltipHandler.TipRegion(known, "PhobosRadioJoint_TrustTip".Translate(JointWorkRule.Share(trust, JointResearch.Figures).ToString("P0").Named("SHARE"),
             JointWorkRule.Share(1, JointResearch.Figures).ToString("P0").Named("MOST"), JointWorkRule.Extra(true, false, JointResearch.Figures).ToString("P0").Named("FIELD"),
-            (JointWorkRule.Extra(true, true, JointResearch.Figures) - JointWorkRule.Extra(true, false, JointResearch.Figures)).ToString("P0").Named("INTEREST"), (partner?.finished ?? 0).Named("FINISHED"), (partner?.rounds ?? 0).Named("ROUNDS")));
+            (JointWorkRule.Extra(true, true, JointResearch.Figures) - JointWorkRule.Extra(true, false, JointResearch.Figures)).ToString("P0").Named("INTEREST"), (partner?.finished ?? 0).Named("FINISHED"), (partner?.rounds ?? 0).Named("ROUNDS"))
+            + (helpers.Length > 0 ? "\n\n" + helpers : ""));
+        return card.yMax + 8f;
+    }
+
+    /// <summary>What they have asked for, how far it is, and the two other answers to it.</summary>
+    float Asked(Rect rect, JointPartner with)
+    {
+        const float Buttons = 160f;
+        JointAsk ask = with.ask!;
+        bool instead = JointAsks.CanInstead(with);
+        float wide = rect.width - Buttons - 34f, high;
+        using (new TextBlock(GameFont.Small)) high = Text.CalcHeight(asks, wide);
+        var card = new Rect(rect.x, rect.y, rect.width, Mathf.Max(instead ? 66f : 40f, high + 24f));
+        Widgets.DrawBoxSolid(card, new Color(1f, 1f, 1f, 0.04f));
+        PhobosRows.Edge(card, with.Owes ? PhobosWidgets.Caution : Theirs);
+        using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft)) Widgets.Label(new Rect(card.x + 14f, card.y + 6f, wide, high), asks);
+        PhobosRows.ThinBar(new Rect(card.x + 14f, card.y + high + 11f, wide, 5f), ask.Part, Theirs);
+        TooltipHandler.TipRegion(new Rect(card.x, card.y, wide + 14f, card.height), (with.Owes ? "PhobosRadioJoint_AskHoldsTip" : "PhobosRadioJoint_AskPatientTip").Translate(with.researcher.Named("RESEARCHER")));
+        var no = new Rect(card.xMax - Buttons - 8f, card.yMax - 34f, Buttons, 28f);
+        TooltipHandler.TipRegion(no, "PhobosRadioJoint_RefuseTip".Translate(RadioRulesDef.Current.jointAskRefusedGoodwill.Named("GOODWILL")));
+        if (Widgets.ButtonText(no, "PhobosRadioJoint_Refuse".Translate()))
+            Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("PhobosRadioJoint_RefuseSure".Translate(with.researcher.Named("RESEARCHER"), RadioRulesDef.Current.jointAskRefusedGoodwill.Named("GOODWILL")), () =>
+            {
+                JointAsks.Refuse(with);
+                ReadAll();
+            }));
+        if (instead)
+        {
+            var bench = new Rect(no.x, card.y + 4f, Buttons, 28f);
+            TooltipHandler.TipRegion(bench, "PhobosRadioJoint_InsteadTip".Translate(JointResearch.HoursText(with.HomeMap, with.lastAbout, ask.points * (1f - ask.Part)).Named("HOURS")));
+            if (Widgets.ButtonText(bench, "PhobosRadioJoint_Instead".Translate()))
+            {
+                JointAsks.Instead(with);
+                ReadAll();
+            }
+        }
         return card.yMax + 8f;
     }
 

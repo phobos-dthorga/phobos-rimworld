@@ -24,6 +24,29 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.165.0] - 2026-12-03 - Draft
+
+What a town asks for in return, and what its own people gain (slice J3 of joint research). Needs D'thorga Framework 0.414.0. Not yet tested in game.
+
+### Added
+
+- **A town now asks for more than bench work.** With its notes it may ask for a **log of your weather**, a **log of what your radar sees**, a **log of the HF beacons you hear**, a **picture**
+  of something at your home, or **a few samples**. It asks only for what you can do at that moment, and mostly for what suits the town's own fields.
+- **Logs keep themselves** while your station (and the radar, or the beacon monitor) has power, and never take longer than the next round needs to be ready. They go up with your next papers.
+- **A picture is of one real thing**: a work of art by its title, an animal of yours by its name, or something built that the town works on too. A researcher goes and takes it.
+- **Samples are something from your stores**, never silver: hand them over from a caravan, or send them as a gift by drop pod, airdrop or supply run. One more round goes while they wait.
+- **Two other answers**, in the Joint research window: **Do bench work instead**, or **Say no**, which costs 3 goodwill.
+- **Their next letter thanks you** for what you sent, and for who did it: what the sky did in your log, the farthest beacon, the picture's thumb.
+- **The town's own people gain too.** After a medical project finished together, that faction's doctor by radio counts as 2 levels better, 4 at most; after one in making or machines, its
+  mechanic does.
+- **For modders:** what a town asks for is a Def, and a new kind of log needs no code. See the modders' page.
+
+The asks, their words and every figure are agent-authored and wait for the owner's review.
+
+### Save compatibility
+
+- Safe to add to a running colony. Bench work a town had asked for before goes on where it was.
+
 ## [0.164.0] - 2026-12-03 - Draft
 
 Cures for the colony's electrical noise, each for its own kind (the owner's choices of 3 Dec 2026). Not yet tested in game.

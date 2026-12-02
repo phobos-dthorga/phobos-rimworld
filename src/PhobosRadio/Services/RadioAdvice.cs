@@ -116,7 +116,8 @@ public sealed class AdviceOffer
             ? (place == AdvicePlace.InPerson
                 ? (aid != null ? "PhobosRadioWoM_ReasonInPersonAid" : "PhobosRadioWoM_ReasonInPerson")
                 : (aid != null ? "PhobosRadioAdvice_ReasonFactionAid" : "PhobosRadioAdvice_ReasonFaction")).Translate(adviser.LabelShort.Named("ADVISER"),
-                faction.Name.Named("FACTION"), def.skill.label.Named("SKILL"), SkillLifts.OwnLevel(adviser, def.skill).Named("LEVEL"),
+                faction.Name.Named("FACTION"), def.skill.label.Named("SKILL"),
+                (place == AdvicePlace.InPerson ? SkillLifts.OwnLevel(adviser, def.skill) : FactionDoctors.Counted(faction, SkillLifts.OwnLevel(adviser, def.skill), def.skill)).Named("LEVEL"),
                 (aid ?? "").Named("AID")).Resolve()
             : (aid != null ? "PhobosRadioAdvice_ReasonAid" : "PhobosRadioAdvice_Reason").Translate(adviser.LabelShort.Named("ADVISER"),
                 def.skill.label.Named("SKILL"), SkillLifts.OwnLevel(adviser, def.skill).Named("LEVEL"), (aid ?? "").Named("AID"))
@@ -308,7 +309,7 @@ public static class RadioAdvice
         int own = SkillLifts.OwnLevel(carer, def.skill);
         var outcome = AdviceRule.Worse(carerOutcome, rules.MarginBands.Classify(link.MarginDb));
         double aidShare = AidShare(carer, def, outcome, out string? aid, out bool picture);
-        int level = AdviceRule.EffectiveLevel(own, SkillLifts.OwnLevel(doctor, def.skill),
+        int level = AdviceRule.EffectiveLevel(own, FactionDoctors.Counted(link.Faction, SkillLifts.OwnLevel(doctor, def.skill), def.skill),
             AdviceRule.Share(outcome, rules.adviceShareSolid, rules.adviceShareMarginal, aidShare));
         return level <= own ? null : new AdviceOffer(carer, doctor, def, level, outcome, AdvicePlace.Afar, null, aid, link.Faction, link.Settlement, link.MarginDb,
             picture) { Link = link };

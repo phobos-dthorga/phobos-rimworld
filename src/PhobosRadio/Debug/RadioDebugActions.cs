@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Text;
 using LudeonTK;
 using Phobos.Radio.Services;
@@ -95,6 +96,15 @@ public static class RadioDebugActions
     /// <summary>Radio 0.160.0: writes two letters of every manner, at each degree of trust, to the log, so the words can be read without waiting for them.</summary>
     [DebugAction(Category, "Joint research: log sample letters", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void LogJointLetters() => Log.Message("[PhobosRadio]\n" + JointLetters.Samples(Find.CurrentMap));
+
+    /// <summary>Radio 0.165.0: every town worked with asks for the kind chosen, where the home could meet it.</summary>
+    [DebugAction(Category, "Joint research: ask for...", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void AskJointly() => Find.WindowStack.Add(new FloatMenu(DefDatabase<JointAskDef>.AllDefsListForReading.Select(kind =>
+        new FloatMenuOption(kind.LabelCap, () => Log.Message($"[PhobosRadio] {JointAsks.AskNow(kind)} town(s) now ask for this: {kind.label}."))).ToList()));
+
+    /// <summary>Radio 0.165.0: what every town worked with has asked for is met.</summary>
+    [DebugAction(Category, "Joint research: meet what is asked", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void MeetJointAsks() => Log.Message($"[PhobosRadio] {JointAsks.MeetNow()} ask(s) met.");
 
     /// <summary>Radio 0.161.0: writes every project's field to the log, so the sorting can be read with any mod list.</summary>
     [DebugAction(Category, "Joint research: log every project's field", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]

@@ -12,8 +12,9 @@ day** ([the second and third rounds](#the-cards-of-the-second-and-third-rounds))
 owner's hard-core mode. Slices 6 and 7 are not built. **Joint research with friendly towns** (rows DL58 to DL81,
 [its section](#joint-research-with-friendly-towns)) is the owner's idea of the same day, its ten cards answered and
 [its mock-up page](#the-joint-research-mock-up) made; **its first slice, J1, is built in 0.160.0**
-([as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)), **and its second, J2, in 0.161.0** ([as built](#slice-j2-as-built-radio-framework-01610-3-dec-2026)): fields, papers and folders. Neither is
-tested in game yet; J3 to J5 wait for the owner's word.
+([as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)), **and its second, J2, in 0.161.0** ([as built](#slice-j2-as-built-radio-framework-01610-3-dec-2026)): fields, papers and folders;
+**and its third, J3, in 0.165.0** ([as built](#slice-j3-as-built-radio-framework-01650-3-dec-2026)): what a town asks for, and what its people gain. None is
+tested in game yet; J4 and J5 wait for the owner's word.
 
 The owner, 3 December 2026: "I want to explore the idea of adding bitrate, downloads, uploads, etc. to our radio mod for Rimworld but
 I'm not sure how to go about it. What can you suggest along these lines to help me explore how this could possibly work? This is
@@ -267,7 +268,8 @@ the radio's rule: **a picture that is off, or whose thing is not selected, costs
 ### Group I. Joint research with friendly towns
 
 Recorded on the owner's word of 3 Dec 2026. **DL58 to DL62, DL65 and DL66 are built** (Radio Framework 0.160.0,
-[as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)), **and DL63, DL64, DL68 and DL81** (0.161.0, [as built](#slice-j2-as-built-radio-framework-01610-3-dec-2026)); the rest is a proposal. The reasoning, the figures and what was read are in
+[as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)), **DL63, DL64, DL68 and DL81** (0.161.0, [as built](#slice-j2-as-built-radio-framework-01610-3-dec-2026)),
+**and DL67 and DL69** (0.165.0, [as built](#slice-j3-as-built-radio-framework-01650-3-dec-2026)); the rest is a proposal. The reasoning, the figures and what was read are in
 [its section](#joint-research-with-friendly-towns). Two more marks are used in this group: **[G]** read from the game's own code for this
 record (build 1.7.9805), **[RC]** read from Research Commission's code and summarised in our words.
 
@@ -443,8 +445,8 @@ The owner's card of 3 Dec 2026 chose all four [O]. **Each limit is the agent's**
 
 ## Joint research with friendly towns
 
-**Recorded 3 Dec 2026 on the owner's word. Slices J1** ([as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)) **and J2**
-([as built](#slice-j2-as-built-radio-framework-01610-3-dec-2026)) **are built, and not yet tested in game; the rest is a proposal.** The rows are
+**Recorded 3 Dec 2026 on the owner's word. Slices J1** ([as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)), **J2**
+([as built](#slice-j2-as-built-radio-framework-01610-3-dec-2026)) **and J3** ([as built](#slice-j3-as-built-radio-framework-01650-3-dec-2026)) **are built, and not yet tested in game; the rest is a proposal.** The rows are
 [group I](#group-i-joint-research-with-friendly-towns); the cards and the owner's answers are
 [below](#the-cards-on-joint-research).
 
@@ -663,9 +665,11 @@ game.
 
 ### What the town asks
 
+**Built in 0.165.0**, but for the last row; where the building changed what is written here, [its section](#slice-j3-as-built-radio-framework-01650-3-dec-2026) says so.
+
 | Kind | What the colony does | Size | Built already? |
 | --- | --- | --- | --- |
-| Bench hours | A researcher works some hours on the town's own problem, for nothing of the colony's own | Small | No |
+| Bench hours | A researcher works some hours on the town's own problem, for nothing of the colony's own | Small | Since J1 |
 | A weather log | The home's weather over some days | Middling | The weather net is [C] |
 | A radar picture | Where a radar stands | Middling | The radar picture is [C] |
 | HF soundings | The bands logged over some days | Small | Beacons and the forecast are [C] |
@@ -718,7 +722,7 @@ Graded as `external/phobos-modkit/rules/designs.md` asks; each grade is the agen
 
 ### Joint research: an order of slices (agent's lean)
 
-Each waits for the owner's word. **J1 and J2 are built** ("Go ahead with the first slice", then "Go ahead with the next slice", 3 Dec 2026 [O]).
+Each waits for the owner's word. **J1, J2 and J3 are built** ("Go ahead with the first slice", then twice "Go ahead with the next slice", 3 Dec 2026 [O]).
 
 | Slice | What | Rows |
 | --- | --- | --- |
@@ -1000,6 +1004,51 @@ one through; +3 mood for five days for the colonist named on it; 3 silver; 24 pa
   looking for work reads one count while nothing is to be brought. The window looks up the home's papers once in 60 ticks while open. **Not measured yet.**
 - **Risk** (`designs.md`): low. A paper burnt is lost, and a folder burnt is all its papers; both say so.
 
+## Slice J3, as built (Radio Framework 0.165.0, 3 Dec 2026)
+
+DL67 and DL69: [what the town asks](#what-the-town-asks), and what its own people gain. It leans on no [relay](radio-advice-and-relays.md#relays) of its own: logs and pictures
+go up with the papers, by satellite.
+
+| Part | Where | As built |
+| --- | --- | --- |
+| The sums | `src/PhobosFramework/Rules/JointWorkRule.cs` (Framework 0.414.0) | Game-free, tested: how long a log is kept, how many make a sample, how much better their people are |
+| A kind of ask | `Defs/JointAskDef.cs`, `Defs/Radio/JointAsks.xml` | What it needs, the fields it suits, its size, what the notes must have saved, how patient they are, its texts and its two packs of words. **A new kind of log is a Def alone** |
+| What counts, and whether it can be met | `Services/JointAsks.cs` (`JointAskWorker` and six of them) | Bench, a log (weather, radar, HF soundings), a picture, samples |
+| Choosing one | `JointAsks.New` | When notes come: among the kinds this home could meet now, by weight, those that suit the town's fields five times as often, never the same twice running while another will do; bench work where nothing else fits |
+| Logs | `JointAskWatch` | An hour counts while the station works and the radar, or the beacon monitor, does. Nobody is needed |
+| A picture | `Work/JointResearchJobs.cs` | Research work, above the bench's. Of a work of art, an animal with a name, or a building from research in the town's fields |
+| Samples | `JointAsks.Gizmos`, `Services/JointSamplesGiftPatch.cs` | A caravan's button at the town; and one Harmony prefix on the game's own call for a gift that lands, which drop pods, airdrops and supply runs all end in |
+| The two other answers | `JointAsks.Instead`, `Refuse` | Bench work worth as much, with what is done counted; or no, for goodwill |
+| The thanks | `JointLetters.cs`, each kind's `thanks` pack | What went up with a round is thanked for in the letter that answers it, with who did it and what was seen |
+| Their own people (DL69) | `JointResearch.HelperLevels`, read in `FactionDoctors.Counted` | Counted for the faction by the fields of projects finished together, and added to its doctor's or mechanic's skill when a call is weighed. The person in the world is not changed |
+
+`tests/test_joint_letters.py` puts every letter together with every kind asked for and thanked for.
+
+**The figures, all authored** [A]: logs of 48 hours (weather) and 24 (radar, HF), never longer than the next round takes to gather and never under 6; 600, 2,000 and 300 kB, and 30 for a picture;
+samples worth 40 silver together, 25 pieces and half of what there is at most, within 60 tiles; one round's patience for samples; notes must have saved two hours at the bench for a log or a picture
+and six for samples; 3 goodwill for saying no; 2 levels a project for their helper, 4 at most.
+
+- **The agent's choices, for the owner to revise** [A]:
+  - **"Let go" is a no that costs 3 goodwill.** The record said only that an ask may be let go. Free, it would make every ask empty.
+  - **Bench work in its place** is always offered, so no ask can stand in the way for good.
+  - **Samples do not hold up the next round**, as a journey takes days; the round after does wait.
+  - **The weather needs no building**: a station keeps the log. No mod of ours has a weather station.
+  - **Samples are never silver, and never what came from a person.** What each field asks for is a list of thing categories, so another mod's crops and cloth count.
+  - **Engines and machines help the mechanic too**, beside making: the record named making alone, and it is vehicles the mechanic talks people through.
+  - **A faction's doctor is better for what any of its towns did with the colony**, since each faction has one. If that town is lost, so is the gain.
+  - **No new setting**: all of it is under **Research together with friendly towns**.
+- **Changed from the record, and why** [A]:
+  - **The letters' fact `[hours]` is now `[asked]`**, as an ask is no longer always hours.
+  - **A picture is not drawn.** What goes up is its size on the air; the town's letter is what the player sees of it. Showing the picture itself could come with the album, later.
+  - **A patient's notes and a crop's figures** are not built, as the record said.
+- **Read in the game's code for this** [G]: every gift that reaches a town by pod goes through one call, and the caravan's own gift window through another, so samples given in that window are only
+  a gift: the button is for them.
+- **Cost, as built.** Nothing with no ask under way. With one, once a game hour: a log looks at the home's stations and radars, and soundings read what the beacon monitor has worked out for
+  that hour already. Choosing an ask looks over the home's buildings and stores once. A gift that lands costs one look through the towns worked with. **Not measured yet.**
+- **Antennas hear satellites by height since 0.163.0**, so a round takes longer over a tall mast and less time over a tracking beam. The estimates in the window ask the mail
+  itself, so they follow.
+- **Risk** (`designs.md`): low. A few samples and a little goodwill, both by the player's own hand.
+
 ## The cards as put
 
 | Card | Options offered | Chosen |
@@ -1057,7 +1106,7 @@ The last answer says what comes first, not when: building waits for the owner's 
   mod's research; papers through a project's run and the folder for them; and the ten answers in [its cards](#the-cards-on-joint-research).
 - **The agent's, on joint research:** rounds, measured bench work, every figure and its correction after the mock-up, the fields, the checks against abuse, three papers a project, 2% a
   paper, 24 papers a folder, and the order of its slices.
-- **The agent's, in slices J1 and J2:** what their sections list as added, chosen and changed from the record.
+- **The agent's, in slices J1, J2 and J3:** what their sections list as added, chosen and changed from the record.
 - **The agent's, in slice 5:** what its section lists as changed from the card; the levels of 8; four hours of desk work each; the paper; the sizes and the experience.
 
 ## Commands to run again

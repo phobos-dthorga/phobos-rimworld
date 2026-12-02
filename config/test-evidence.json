@@ -254,7 +254,7 @@
       "a letter back": ["radio.joint-letter"]
     }},
     "1068": [{"key": "radio.joint-read", "expect": {"points": "> 0"}}],
-    "1069": [{"key": "radio.joint-ask-done", "expect": {"points": "> 0"}}],
+    "1069": [{"key": "radio.joint-ask-done", "variant": "PhobosRadio_AskBench", "expect": {"points": "> 0"}}],
     "1071": [{"key": "radio.joint-finished", "expect": {"theirShare": "> 0"}}],
     "1074": [{"key": "radio.joint-field", "expect": {"extra": "> 0"}}],
     "1075": {"parts": {
@@ -270,6 +270,23 @@
     }},
     "1078": ["radio.joint-paper-brought"],
     "1079": ["radio.joint-folder-read"],
+    "1080": {"parts": {
+      "one asked for": ["radio.joint-ask"],
+      "a weather log kept": [{"key": "radio.joint-ask-done", "variant": "PhobosRadio_AskWeather"}],
+      "a radar log kept": [{"key": "radio.joint-ask-done", "variant": "PhobosRadio_AskRadar"}],
+      "a log of the HF bands kept": [{"key": "radio.joint-ask-done", "variant": "PhobosRadio_AskSoundings"}]
+    }},
+    "1081": [{"key": "radio.joint-ask-done", "variant": "PhobosRadio_AskPicture"}],
+    "1082": {"parts": {
+      "from a caravan": [{"key": "radio.joint-samples", "variant": "caravan", "expect": {"count": "> 0"}}],
+      "as a gift": [{"key": "radio.joint-samples", "variant": "gift", "expect": {"count": "> 0"}}]
+    }},
+    "1083": {"parts": {
+      "bench work instead": ["radio.joint-ask-instead"],
+      "said no": [{"key": "radio.joint-ask-refused", "expect": {"goodwill": "> 0"}}]
+    }},
+    "1084": ["radio.joint-thanked"],
+    "1085": [{"key": "radio.joint-helper", "expect": {"levels": "> 0"}}],
     "1064": {"parts": {"a door standing by": [{"key": "radio.machine-standby", "variant": "Mostly"}],
       "a bench with nobody at it": [{"key": "radio.machine-standby", "variant": "Unattended"}],
       "a turret with no target": [{"key": "radio.machine-standby", "variant": "NoTarget"}],

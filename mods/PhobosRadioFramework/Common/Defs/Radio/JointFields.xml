@@ -11,6 +11,8 @@
 
     commonality and the land's weights say how often a town has the field: cold (below freezing on average), hot (above 25 degrees), coast, hills (large or
     more) and fertile (a growing season of most of the year). leastTech is the tech level a town's faction needs.
+    samples (since 0.165.0) are the thing categories a town good at it asks samples of, and helperSkill is the skill its faction's doctor (Medicine) or mechanic
+    (Construction) by radio is better in after a project in it finished together.
     measures and against are what a joint paper's figure shows up its side and along its foot, and figure is how it is drawn.
   -->
 
@@ -24,6 +26,7 @@
     <fertile>2</fertile>
     <cold>0.6</cold>
     <figure>Curve</figure>
+    <samples><li>PlantFoodRaw</li><li>PlantMatter</li></samples>
     <tests>
       <li><kinds><li>Plant</li></kinds><weight>2</weight></li>
       <li><words><li>hydropon</li><li>crop</li><li>farm</li><li>soil</li><li>compost</li><li>fertili</li><li>irrigat</li><li>sprinkler</li><li>greenhouse</li><li>sun lamp</li><li>animal</li><li>livestock</li><li>beehive</li><li>beekeep</li><li>sow</li><li>harvest</li><li>orchard</li><li>tree</li><li>aquaculture</li><li>aquarium</li><li>fish</li></words><weight>2</weight></li>
@@ -41,6 +44,7 @@
     <hot>1.4</hot>
     <coast>1.4</coast>
     <figure>Bars</figure>
+    <samples><li>PlantFoodRaw</li><li>AnimalProductRaw</li><li>MeatRaw</li></samples>
     <tests>
       <li><kinds><li>Food</li></kinds><weight>1.2</weight></li>
       <li><words><li>stove</li><li>oven</li><li>cook</li><li>kitchen</li><li>brew</li><li>ferment</li><li>wort</li><li>beer</li><li>wine</li><li>distill</li><li>butcher</li><li>nutrient</li><li>meal</li><li>bakery</li><li>canning</li><li>freezer</li><li>fridge</li><li>refrigerat</li><li>larder</li><li>grill</li><li>frying</li><li>meat drying</li><li>liquor</li><li>smoker</li></words><weight>2</weight></li>
@@ -57,6 +61,8 @@
     <order>30</order>
     <commonality>1.1</commonality>
     <figure>Curve</figure>
+    <samples><li>Medicine</li><li>Drugs</li></samples>
+    <helperSkill>Medicine</helperSkill>
     <tests>
       <li><kinds><li>Medicine</li><li>Drug</li><li>BodyPart</li><li>Surgery</li></kinds><weight>1.5</weight></li>
       <li><words><li>hospital</li><li>medic</li><li>surg</li><li>prosthe</li><li>bionic</li><li>vitals</li><li>implant</li><li>neuro</li><li>drug</li><li>vaccin</li><li>blood</li><li>hemogen</li><li>genes</li><li>genetic</li><li>genepack</li><li>xeno</li><li>clinic</li><li>patient</li><li>anaesthe</li><li>dialysis</li><li>ventilator</li></words><weight>1.5</weight></li>
@@ -90,6 +96,7 @@
     <order>50</order>
     <cold>1.8</cold>
     <figure>Bars</figure>
+    <samples><li>Textiles</li></samples>
     <tests>
       <li><kinds><li>Apparel</li></kinds><weight>1</weight></li>
       <li><words><li>tailor</li><li>loom</li><li>weav</li><li>textile</li><li>armor</li><li>armour</li><li>helmet</li><li>leather</li></words><weight>1.5</weight></li>
@@ -126,6 +133,8 @@
     <commonality>1.1</commonality>
     <hills>1.8</hills>
     <figure>Scatter</figure>
+    <samples><li>ResourcesRaw</li><li>StoneBlocks</li></samples>
+    <helperSkill>Construction</helperSkill>
     <tests>
       <li><kinds><li>Bench</li></kinds><weight>1</weight></li>
       <li><categories><li>ResourcesRaw</li><li>Manufactured</li></categories><designations><li>Production</li></designations><weight>0.8</weight></li>
@@ -142,6 +151,7 @@
     <iconThing>Table2x2c</iconThing>
     <order>80</order>
     <figure>Bars</figure>
+    <samples><li>StoneBlocks</li><li>ResourcesRaw</li></samples>
     <tests>
       <li><kinds><li>Floor</li></kinds><weight>0.7</weight></li>
       <li><designations><li>Structure</li><li>Floors</li><li>Furniture</li><li>Joy</li><li>Ideology</li></designations><weight>0.9</weight></li>
@@ -160,6 +170,8 @@
     <leastTech>Industrial</leastTech>
     <coast>1.3</coast>
     <figure>Curve</figure>
+    <samples><li>ResourcesRaw</li></samples>
+    <helperSkill>Construction</helperSkill>
     <tests>
       <li><kinds><li>Vehicle</li></kinds><weight>2</weight></li>
       <li><designations><li>Vehicles</li><li>Ship</li><li>Odyssey</li></designations><weight>1</weight></li>

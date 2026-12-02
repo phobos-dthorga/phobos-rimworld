@@ -16,6 +16,19 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.414.0] - 2026-12-03 - Draft
+
+The sums for what a partner asks back, and what they gain (for the radio's joint research, 3 Dec 2026). Not yet tested in game.
+
+### Added
+
+- **For modders: the other side of work shared with a partner**: how long a log they ask for is kept so that it holds nothing up, how many pieces make a sample, and how much better their own
+  people become. D'thorga Radio Framework 0.165.0 uses all three. Nothing in play changes by itself.
+
+### Save compatibility
+
+- Nothing is saved.
+
 ## [0.412.0] - 2026-12-03 - Draft
 
 The sums for a partner who is better at some things than others (for the radio's joint research, 3 Dec 2026). Not yet tested in game.

@@ -34,6 +34,11 @@ public class JointWorkFigures
     public float readHours = 0.5f;
     /// <summary>What they ask back, as a part of the work their answer saved.</summary>
     public float askPart = 0.15f;
+    /// <summary>The least time a log they asked for is kept, in hours, however soon the next round could go (Framework 0.414.0).</summary>
+    public float watchLeastHours = 6f;
+    /// <summary>How much better a person of theirs is in their own skill for each project finished together in their field, and at most, in levels.</summary>
+    public int helperLevels = 2;
+    public int helperMostLevels = 4;
 }
 
 /// <summary>What a project would take alone and together, in hours, and how much of it the partner would do.</summary>
@@ -90,6 +95,34 @@ public static class JointWorkRule
 
     /// <summary>What they ask back for an answer worth so many points, in points of work on something of theirs.</summary>
     public static double Ask(double worth, JointWorkFigures figures) => Math.Max(0, worth) * figures.askPart;
+
+    /// <summary>How long the bench takes to gather the least a round needs, in hours of the day's own clock (Framework 0.414.0); nought with nobody at it.</summary>
+    public static double GatherHours(double cost, double gathered, double pointsPerHour, double benchHoursADay, JointWorkFigures figures)
+    {
+        double hourly = pointsPerHour * benchHoursADay / 24;
+        return hourly <= 0 ? 0 : Math.Max(0, LeastWork(cost, figures) - gathered) / hourly;
+    }
+
+    /// <summary>
+    /// How long a log they asked for is kept (Framework 0.414.0): as long as that kind of log runs, but no longer than the bench takes to gather the next round anyway,
+    /// so that keeping it holds nothing up; and never less than <see cref="JointWorkFigures.watchLeastHours"/>. With no round to gather for, all of it.
+    /// </summary>
+    public static double WatchHours(double wanted, double? gatherHours, JointWorkFigures figures) =>
+        gatherHours is { } gather ? Math.Clamp(gather, Math.Min(figures.watchLeastHours, wanted), wanted) : wanted;
+
+    /// <summary>
+    /// How many pieces make a sample (Framework 0.414.0): as many as are worth the sum given, at least one and at most <paramref name="most"/>. Nought when a single
+    /// piece is worth more than that, or when it would take more than half of what there is.
+    /// </summary>
+    public static int SampleCount(int have, double price, double worth, int most)
+    {
+        if (price > worth || most < 1) return 0;
+        int count = price <= 0 ? most : Math.Clamp((int)Math.Floor(worth / price), 1, most);
+        return count * 2 > have ? 0 : count;
+    }
+
+    /// <summary>How many levels better a person of theirs is, by the projects finished together in their field (Framework 0.414.0).</summary>
+    public static int HelperLevels(int finished, JointWorkFigures figures) => Math.Clamp(finished * figures.helperLevels, 0, figures.helperMostLevels);
 
     /// <summary>
     /// What a project would take alone and together, an hour at a time, with rounds sent as soon as they can be. <paramref name="pointsPerHour"/> is at the

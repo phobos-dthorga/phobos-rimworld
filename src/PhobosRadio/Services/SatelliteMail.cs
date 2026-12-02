@@ -38,8 +38,10 @@ public sealed class SatelliteMailItem : IExposable, IMailPiece, ILoadReferenceab
 
     /// <summary>A size of its own each way, in kilobytes (Radio 0.160.0: a round of joint research is as big as its work); nought for its kind's.</summary>
     public float kilobytes;
+    /// <summary>What goes with it on the way there only, in kilobytes (Radio 0.165.0: a log or a picture a town asked for).</summary>
+    public float attached;
 
-    public double RequestBits => kilobytes > 0f ? kilobytes * 8000.0 : def?.RequestBits ?? 0;
+    public double RequestBits => (kilobytes > 0f ? kilobytes * 8000.0 : def?.RequestBits ?? 0) + attached * 8000.0;
     public double ReplyBits => kilobytes > 0f ? kilobytes * 8000.0 : def?.ReplyBits ?? 0;
     public double AnswerTicks => answerTicks;
     public bool OneWay => def is { oneWay: true };
@@ -72,6 +74,7 @@ public sealed class SatelliteMailItem : IExposable, IMailPiece, ILoadReferenceab
         Scribe_Values.Look(ref answerTicks, "PhobosMailAnswerTicks");
         Scribe_Values.Look(ref sentAt, "PhobosMailSentAt");
         Scribe_Values.Look(ref kilobytes, "PhobosMailKilobytes");
+        Scribe_Values.Look(ref attached, "PhobosMailAttached");
         Scribe_Values.Look(ref stage, "PhobosMailStage");
         Scribe_Values.Look(ref done, "PhobosMailDone");
         Scribe_Values.Look(ref at, "PhobosMailAt");
@@ -281,9 +284,9 @@ public static class SatelliteMail
         return finish is { } at ? Mathf.Max(0, (int)(at - Find.TickManager.TicksAbs)) : null;
     }
 
-    static SatelliteMailItem Draft(SatelliteMailDef def, Map home, MapParent far, float answerHours, float kilobytes = 0f) => new()
+    static SatelliteMailItem Draft(SatelliteMailDef def, Map home, MapParent far, float answerHours, float kilobytes = 0f, float attached = 0f) => new()
     {
-        kilobytes = kilobytes, def = def, home = home.Parent, town = OwnHome(far) ? null : far as Settlement, otherHome = OwnHome(far) ? far : null, townName = far.Label, answerTicks = answerHours * GenDate.TicksPerHour, sentAt = Find.TickManager.TicksAbs, At = Find.TickManager.TicksAbs,
+        kilobytes = kilobytes, attached = attached, def = def, home = home.Parent, town = OwnHome(far) ? null : far as Settlement, otherHome = OwnHome(far) ? far : null, townName = far.Label, answerTicks = answerHours * GenDate.TicksPerHour, sentAt = Find.TickManager.TicksAbs, At = Find.TickManager.TicksAbs,
     };
 
     /// <summary>Why a home cannot send anything now, or null.</summary>
@@ -422,24 +425,24 @@ public static class SatelliteMail
 
     /// <summary>
     /// Sends a town a piece of a size of its own, for a kind that keeps its own rules about when it may go (Radio 0.160.0: a round of joint research). The
-    /// piece, or null when no satellite would bring an answer back, or this home has too much under way.
+    /// piece, or null when no satellite would bring an answer back, or this home has too much under way. <paramref name="attached"/> goes there only.
     /// </summary>
-    public static SatelliteMailItem? SendSized(SatelliteMailDef def, Map home, Settlement town, float kilobytes, float answerHours)
+    public static SatelliteMailItem? SendSized(SatelliteMailDef def, Map home, Settlement town, float kilobytes, float answerHours, float attached = 0f)
     {
-        if (SizedRefusal(def, home, town, kilobytes, answerHours) != null) return null;
-        SatelliteMailItem item = Draft(def, home, town, answerHours, kilobytes);
+        if (SizedRefusal(def, home, town, kilobytes, answerHours, attached) != null) return null;
+        SatelliteMailItem item = Draft(def, home, town, answerHours, kilobytes, attached);
         HandOver(item, home, town);
         if (Seen.Wants("radio.mail-sent", null, def.defName)) Seen.Note("radio.mail-sent", null, town.LabelCap + " by " + CarrierOf(item), def.defName);
         return item;
     }
 
     /// <summary>Why such a piece cannot go to a town now, or null.</summary>
-    public static string? SizedRefusal(SatelliteMailDef def, Map home, Settlement town, float kilobytes, float answerHours)
+    public static string? SizedRefusal(SatelliteMailDef def, Map home, Settlement town, float kilobytes, float answerHours, float attached = 0f)
     {
         if (HomeRefusal(home) is { } why) return why;
         if (SatelliteRefusal(home) is { } none) return none;
         if (town.Destroyed || town.Faction is not { } faction || !FactionDoctors.Talks(faction)) return "PhobosRadioMail_WillNotTalk".Translate(town.LabelCap.Named("TOWN")).Resolve();
-        return Estimate(def, home, town, kilobytes, answerHours) == null ? "PhobosRadioMail_NoneServesBoth".Translate(town.LabelCap.Named("TOWN")).Resolve() : null;
+        return Estimate(Draft(def, home, town, answerHours, kilobytes, attached), home, town) == null ? "PhobosRadioMail_NoneServesBoth".Translate(town.LabelCap.Named("TOWN")).Resolve() : null;
     }
 
     static string CarrierOf(SatelliteMailItem item) => item.byMicrowave ? "microwave" : item.satellite?.Label ?? "none";

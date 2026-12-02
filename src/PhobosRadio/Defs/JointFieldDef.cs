@@ -35,10 +35,16 @@ public class JointFieldTest
         foreach (JointThingKind kind in kinds)
             if (Is(def, kind)) return true;
         if (designations.Count > 0 && def is BuildableDef { designationCategory: { } tab } && designations.Contains(tab.defName)) return true;
-        if (categories.Count > 0 && def is ThingDef { thingCategories: { } of })
+        return def is ThingDef thing && InCategory(thing, categories) || Says(text);
+    }
+
+    /// <summary>Whether a thing is in one of these categories, by name, or in one below it.</summary>
+    public static bool InCategory(ThingDef thing, List<string> categories)
+    {
+        if (categories.Count > 0 && thing.thingCategories is { } of)
             foreach (ThingCategoryDef category in of)
                 if (categories.Contains(category.defName) || category.Parents.Any(above => categories.Contains(above.defName))) return true;
-        return Says(text);
+        return false;
     }
 
     static bool Is(Def def, JointThingKind kind) => def switch
@@ -83,6 +89,11 @@ public class JointFieldDef : Def
     public float cold = 1f, hot = 1f, coast = 1f, hills = 1f, fertile = 1f;
     /// <summary>The least tech level of a faction whose towns may be good at it.</summary>
     public TechLevel leastTech = TechLevel.Undefined;
+
+    /// <summary>The thing categories, by name, a town good at it asks samples of (Radio 0.165.0); none, and it asks for none.</summary>
+    public List<string> samples = new();
+    /// <summary>The skill in which a faction's own doctor (Medicine) or mechanic (Construction) is better after a project in this field finished together (DL69).</summary>
+    public SkillDef? helperSkill;
 
     /// <summary>How its papers' figures are drawn, what they may show up the side, and against what along the foot.</summary>
     public JointFigure figure;

@@ -86,6 +86,56 @@ public class JointWorkRuleTests
     [Fact]
     public void WhatTheyAskIsNeverMoreThanAPartOfWhatTheySaved() => Assert.Equal(15, JointWorkRule.Ask(100, Figures), 4);
 
+    /// <summary>A log asked for never holds the next round up: it is ready by the time there is work enough to send.</summary>
+    [Theory]
+    [InlineData(600)]
+    [InlineData(3000)]
+    [InlineData(10000)]
+    public void ALogIsKeptNoLongerThanTheNextRoundTakesToGather(double cost)
+    {
+        double gather = JointWorkRule.GatherHours(cost, 0, Normal, 8, Figures), kept = JointWorkRule.WatchHours(48, gather, Figures);
+        Assert.Equal(JointWorkRule.LeastWork(cost, Figures) / (Normal * 8 / 24), gather, 6);
+        Assert.InRange(kept, Figures.watchLeastHours, Math.Max(Figures.watchLeastHours, gather));
+        Assert.InRange(kept, 0, 48);
+    }
+
+    [Fact]
+    public void ALogIsKeptForItsWholeTimeWhenNoRoundWaits()
+    {
+        Assert.Equal(48, JointWorkRule.WatchHours(48, null, Figures), 6);
+        Assert.Equal(6, JointWorkRule.WatchHours(48, 0, Figures), 6);
+        // A log shorter than the least stays as short as it is.
+        Assert.Equal(3, JointWorkRule.WatchHours(3, 0, Figures), 6);
+    }
+
+    [Fact]
+    public void WorkGatheredAlreadyBringsTheNextRoundNearer()
+    {
+        Assert.Equal(0, JointWorkRule.GatherHours(1000, 100, Normal, 8, Figures), 6);
+        Assert.True(JointWorkRule.GatherHours(1000, 50, Normal, 8, Figures) < JointWorkRule.GatherHours(1000, 0, Normal, 8, Figures));
+        Assert.Equal(0, JointWorkRule.GatherHours(1000, 0, 0, 8, Figures), 6);
+    }
+
+    [Theory]
+    [InlineData(200, 1.1, 25)]   // rice: 36 would be worth it, 25 is the most
+    [InlineData(200, 4.0, 10)]
+    [InlineData(200, 18.0, 2)]
+    [InlineData(200, 40.0, 1)]
+    [InlineData(200, 41.0, 0)]   // a single one is worth more than a sample
+    [InlineData(49, 1.1, 0)]     // more than half of what there is
+    [InlineData(50, 1.1, 25)]
+    [InlineData(0, 1.1, 0)]
+    public void ASampleIsAFewAndNeverMoreThanHalf(int have, double price, int count) => Assert.Equal(count, JointWorkRule.SampleCount(have, price, 40, 25));
+
+    [Fact]
+    public void TheirOwnPeopleGetBetterUpToAPoint()
+    {
+        Assert.Equal(0, JointWorkRule.HelperLevels(0, Figures));
+        Assert.Equal(2, JointWorkRule.HelperLevels(1, Figures));
+        Assert.Equal(4, JointWorkRule.HelperLevels(2, Figures));
+        Assert.Equal(4, JointWorkRule.HelperLevels(9, Figures));
+    }
+
     /// <summary>The owner's one condition, "faster in the end": over the game's own range of costs, at three speeds of bench.</summary>
     [Theory]
     [InlineData(300)]

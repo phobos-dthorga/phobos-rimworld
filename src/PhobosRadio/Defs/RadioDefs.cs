@@ -493,6 +493,8 @@ public class RadioRulesDef : Def
     /// <summary>The least goodwill at which a faction's towns take a project up with the colony, and what finishing one together gives.</summary>
     public int jointResearchGoodwillLeast = 10;
     public int jointResearchGoodwill = 6;
+    /// <summary>What turning down something a town asked for in return costs (Radio 0.165.0).</summary>
+    public int jointAskRefusedGoodwill = 3;
     /// <summary>The hours a day somebody is taken to be at the bench, for what a project would gain.</summary>
     public float jointBenchHoursADay = 8f;
     /// <summary>How far a project has come, as a part of it, when its first and its second paper are written (Radio 0.161.0). The last comes when it is finished.</summary>

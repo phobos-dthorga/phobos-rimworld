@@ -1168,7 +1168,7 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 | What their notes add | **40%** of the bench work you sent, rising to **55%** as they come to know you |
 | In a field the town is good at (from 0.161.0) | **15% more**, and **5% more** again while they are taken up with it. So 75% at the very most |
 | The most they do of one project | 40%. The rest is yours |
-| What they ask back | Bench work on a problem of their own, worth **15%** of what their notes gave. **The next round waits for it** |
+| What they ask back | Bench work on a problem of their own, worth **15%** of what their notes gave, or (from 0.165.0) [something else](#what-a-town-asks-for-in-return-from-01650). **The next round waits for it** |
 | How big a round is | 50 kB for each point of work, each way: 1 MB at least, 64 MB at most |
 | When you finish one together | 6 goodwill (or [towards a favour](#favours-owed-to-you) at 100), and a last letter |
 
@@ -1193,6 +1193,32 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 - **Towns differ by land and by how advanced they are.** A cold town is more often good at clothing and heat, a fertile one at growing.
 - **One field is what they are taken up with now.** It changes each quadrum.
 - In the list of projects, what the town is good at comes first, with a coloured edge. Point at a project to read what it would add.
+
+#### What a town asks for in return (from 0.165.0)
+
+**With each set of notes the town asks for one thing.** The letter says what, and the Joint research window shows how far it is. They ask only for what you can do at that moment, and most often
+for what suits the town's own fields.
+
+| They ask for | What you need | What happens |
+| --- | --- | --- |
+| **Bench work** | A research bench with power | A researcher works on their problem, before your own research |
+| **A weather log** | A station with power | Kept by itself, for two days at most |
+| **A radar log** | A radar with power and open sky, and a station with power | Kept by itself, for a day at most |
+| **A log of the HF beacons** | A station with the [beacon monitor](#digital-messages) and power | Kept by itself, for a day at most |
+| **A picture** of one thing of yours | The thing, at home | A researcher goes and takes it |
+| **Samples**, 25 pieces at most | Them in your stores, and the town within 60 tiles with a road or a way to it | You take or send them there |
+
+- **A log never holds you up**: it takes no longer than the bench work for the next round does, and six hours at least. If the power fails it stands still, and goes on after.
+- **Logs and pictures go up with your next papers**, and make them a little bigger.
+- **To give samples:** stop a caravan at the town and press **Hand over samples**. Or send them as a **gift** by drop pod, airdrop or a vehicle's supply run: they are taken out of the gift first.
+  **Do not sell them there**: a sale does not count.
+- **They are patient about samples**: one more round goes before the next waits. You may bring them in parts.
+- **You cannot, or do not want to?** In the window, **Do bench work instead** swaps it for bench work of the same worth. **Say no** drops it: it costs **3 goodwill**, and the work you share goes on.
+- **If the thing is gone** (the animal died, the sculpture burnt), it becomes bench work by itself.
+- **Their next letter thanks you**, by name where somebody did it.
+- **Their own people gain as well.** Each medical project you finish together makes that faction's **doctor by radio 2 levels better**, up to 4. Projects in **making and materials** or **engines and
+  machines** do the same for its **mechanic**. Point at how well they know you, in the window, to read it.
+- Not yet tested in game.
 
 #### Papers, and the folders to keep them in (from 0.161.0)
 

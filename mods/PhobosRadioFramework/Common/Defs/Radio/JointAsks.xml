@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    What a town asks for in return for its research notes (Radio 0.165.0; docs/development/radio-data-links.md, DL67, slice J3). Every figure and every word here is
+    agent-authored, for the owner's review.
+
+    Each kind says what it needs, how often it is asked, the fields it suits, how big it is on its way up, and the least the notes must have saved for it to be
+    asked (leastHoursSaved, in hours of the home's best researcher), so that an ask never costs more than the help was worth. A kind is asked only where the home
+    could meet it at that moment, and never twice running from one town while another will do. A log is kept no longer than the next round takes to gather.
+
+    words has the lines a researcher asks in (the symbol ask), which may use [asked] and [count]. thanks has the lines the next letter thanks in (the symbol
+    thanks), which may use [gave]; [helper] in a line that asks hasHelper==true; and [noted] in one that asks hasNoted==true. Both may use [home], [town] and [you]
+    as any letter may.
+    The four texts may use {RESEARCHER}, {TOWN}, {ASKED}, {AMOUNT} and {LEFT}, and metText {HELPER} too.
+
+    To add a kind of log, no code is needed: the class Phobos.Radio.Services.JointAskWatch counts each hour in which the station works and any one of the things
+    listed under things has power.
+  -->
+
+  <!-- ==================== Bench hours ==================== -->
+  <Phobos.Radio.JointAskDef>
+    <defName>PhobosRadio_AskBench</defName>
+    <label>bench work</label>
+    <description>Hours at a research bench on a problem of the town's own.</description>
+    <workerClass>Phobos.Radio.Services.JointAskBench</workerClass>
+    <commonality>2</commonality>
+    <asksText>In return they ask for bench work on a problem of their own: {AMOUNT}. Your researchers do it before their next project work.</asksText>
+    <waitText>{RESEARCHER} has asked for bench work on a problem of their own: {LEFT} more, by any researcher at a powered bench.</waitText>
+    <metText>{HELPER} has finished the bench work {RESEARCHER} of {TOWN} asked for. It goes with your next papers.</metText>
+    <words>PhobosRadio_AskBenchWords</words>
+    <thanks>PhobosRadio_AskBenchThanks</thanks>
+  </Phobos.Radio.JointAskDef>
+  <RulePackDef>
+    <defName>PhobosRadio_AskBenchWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>ask->In return: we have a problem of our own here, set out on the last pages. [asked] of somebody's time at a bench would move it along.</li>
+        <li>ask->Now it is your turn to help. On the last page is something that has beaten everyone in [town]. Would you give it [asked]?</li>
+        <li>ask->I would like [asked] of your bench for a question of ours. A second pair of eyes is what it wants, and ours are all the first pair.</li>
+        <li>ask->We have no silver to spend on this and I would not insult you with it. [asked] on our own work, when you can, and we are even.</li>
+        <li>ask->There is a small puzzle at the back, from our workshop. I make it [asked] for somebody like you. It would be a month for us.</li>
+        <li>ask->Please look at the figures at the back. They are ours, they are wrong, and nobody here can see why. [asked] should do it.</li>
+        <li>ask->A favour for a favour: [asked] on the pump problem, which I have drawn as well as I can. People here would be very glad.</li>
+        <li>ask->I have added a question from our own bench. It should take [asked], and I will not send more until you have had time for it.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+  <RulePackDef>
+    <defName>PhobosRadio_AskBenchThanks</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>thanks->Our problem is solved. You saw in [gave] what we had walked past for a year.</li>
+        <li>thanks->The answer you sent to our question works. I tried it twice, because I wanted to see it again.</li>
+        <li>thanks->About our problem: I read your pages aloud to the people who had given it up. One of them said a word I will not write down.</li>
+        <li>thanks(hasHelper==true)->Please tell [helper] that our problem is no longer one. The pump has run since the morning your pages came.</li>
+        <li>thanks(hasHelper==true)->Whoever [helper] is, they think in straight lines. Our question had a bend in it, and now it has not.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ==================== A weather log ==================== -->
+  <Phobos.Radio.JointAskDef>
+    <defName>PhobosRadio_AskWeather</defName>
+    <label>weather log</label>
+    <description>The weather over the home, written down hour by hour at the station.</description>
+    <workerClass>Phobos.Radio.Services.JointAskWeather</workerClass>
+    <commonality>1</commonality>
+    <fields><li>PhobosRadio_FieldGrowing</li><li>PhobosRadio_FieldFood</li><li>PhobosRadio_FieldPower</li><li>PhobosRadio_FieldBuilding</li><li>PhobosRadio_FieldClothing</li></fields>
+    <leastHoursSaved>2</leastHoursSaved>
+    <hours>48</hours>
+    <kilobytes>600</kilobytes>
+    <asksText>In return they ask for a log of your weather: {AMOUNT} of it. Your station keeps it by itself while it has power.</asksText>
+    <waitText>Your station is keeping a log of the weather for {RESEARCHER}: {LEFT} more.</waitText>
+    <stoppedText>The log of the weather {RESEARCHER} asked for stands still ({LEFT} more): no station here has power.</stoppedText>
+    <metText>The log of your weather is ready for {RESEARCHER} of {TOWN}. It goes with your next papers.</metText>
+    <words>PhobosRadio_AskWeatherWords</words>
+    <thanks>PhobosRadio_AskWeatherThanks</thanks>
+  </Phobos.Radio.JointAskDef>
+  <RulePackDef>
+    <defName>PhobosRadio_AskWeatherWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>ask->In return I would like your weather. Not the thing itself: [asked] of it, written down by the hour.</li>
+        <li>ask->We are trying to learn where our storms come from. Would you keep a log of the sky at [home] for [asked]?</li>
+        <li>ask->Something costs you nothing and is worth a great deal here: a weather log from [home], [asked] of it, dull hours and all.</li>
+        <li>ask->I keep a map of the weather with a hole in it, and the hole is where you live. A log of [asked] would fill it.</li>
+        <li>ask->Please write down what the sky does over [home] for [asked]. If it does nothing, write that down too.</li>
+        <li>ask->Here is what we need from you: [asked] of weather. People in [town] have opinions about it, and I want numbers.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+  <RulePackDef>
+    <defName>PhobosRadio_AskWeatherThanks</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>thanks->Your weather log is on the wall. The hole in my map is gone.</li>
+        <li>thanks->Thank you for [gave] of weather. I laid it beside ours, and ours is yours a day later. Nobody here had believed me.</li>
+        <li>thanks->The weather log came through clean. I have read all of it, and I think I am the first person to enjoy one.</li>
+        <li>thanks(hasNoted==true)->So much [noted] in your log! I had pictured [home] quite differently, and I have drawn it again.</li>
+        <li>thanks(hasNoted==true)->I see from your log that it was mostly [noted] at [home]. We had the same here, a day behind you, so now I shall know what to wear.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ==================== A radar log ==================== -->
+  <Phobos.Radio.JointAskDef>
+    <defName>PhobosRadio_AskRadar</defName>
+    <label>radar log</label>
+    <description>What the home's radar sees, hour by hour.</description>
+    <workerClass>Phobos.Radio.Services.JointAskRadar</workerClass>
+    <commonality>1.5</commonality>
+    <fields><li>PhobosRadio_FieldArms</li><li>PhobosRadio_FieldMachines</li><li>PhobosRadio_FieldSignals</li></fields>
+    <leastHoursSaved>2</leastHoursSaved>
+    <hours>24</hours>
+    <kilobytes>2000</kilobytes>
+    <asksText>In return they ask for a log of what your radar sees: {AMOUNT} of it. It is kept by itself while a radar and your station work.</asksText>
+    <waitText>Your radar's pictures are being kept for {RESEARCHER}: {LEFT} more.</waitText>
+    <stoppedText>The radar log {RESEARCHER} asked for stands still ({LEFT} more): a radar here must have power and open sky, and a station must have power.</stoppedText>
+    <metText>The radar log is ready for {RESEARCHER} of {TOWN}. It goes with your next papers.</metText>
+    <words>PhobosRadio_AskRadarWords</words>
+    <thanks>PhobosRadio_AskRadarThanks</thanks>
+  </Phobos.Radio.JointAskDef>
+  <RulePackDef>
+    <defName>PhobosRadio_AskRadarWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>ask->They say you have a radar at [home]. I have only ever read about them. May I have what it sees, for [asked]?</li>
+        <li>ask->In return: [asked] of your radar's picture, kept by the hour. We are learning to tell a cloud from a hill, and we need both.</li>
+        <li>ask->I would dearly like a log from your radar, [asked] of it. Birds are welcome in it. Birds are why I ask.</li>
+        <li>ask->Your radar looks over a country that nobody here has walked. Keep its pictures for [asked], please, and send them with your next.</li>
+        <li>ask->What we need is echoes. [asked] of them, from your radar, with the empty hours left in.</li>
+        <li>ask->If your radar can spare [asked], write down what it sees. We will not ask what any of it is.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+  <RulePackDef>
+    <defName>PhobosRadio_AskRadarThanks</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>thanks->Your radar log is the finest thing on my table. I have turned every picture the right way up, I think.</li>
+        <li>thanks->Thank you for [gave] of radar. We have found the hills in it, and one thing that is not a hill and does not move. Please do not tell me.</li>
+        <li>thanks->We have looked at your radar's pictures until we saw them with our eyes shut. They have taught us more than the book did.</li>
+        <li>thanks->The radar log came. Half of [town] has been in to look, and the other half has been told about it.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ==================== HF soundings ==================== -->
+  <Phobos.Radio.JointAskDef>
+    <defName>PhobosRadio_AskSoundings</defName>
+    <label>HF soundings</label>
+    <description>Which beacons the home's beacon monitor hears on the HF bands, hour by hour.</description>
+    <workerClass>Phobos.Radio.Services.JointAskSoundings</workerClass>
+    <commonality>1.5</commonality>
+    <fields><li>PhobosRadio_FieldSignals</li><li>PhobosRadio_FieldPower</li></fields>
+    <leastHoursSaved>2</leastHoursSaved>
+    <hours>24</hours>
+    <kilobytes>300</kilobytes>
+    <asksText>In return they ask for a log of the HF beacons you hear: {AMOUNT} of it. Your beacon monitor keeps it by itself while its station has power.</asksText>
+    <waitText>Your beacon monitor is keeping a log of the HF bands for {RESEARCHER}: {LEFT} more.</waitText>
+    <stoppedText>The log of the HF bands {RESEARCHER} asked for stands still ({LEFT} more): a station here with a beacon monitor must have power.</stoppedText>
+    <metText>The log of the HF bands is ready for {RESEARCHER} of {TOWN}. It goes with your next papers.</metText>
+    <words>PhobosRadio_AskSoundingsWords</words>
+    <thanks>PhobosRadio_AskSoundingsThanks</thanks>
+  </Phobos.Radio.JointAskDef>
+  <RulePackDef>
+    <defName>PhobosRadio_AskSoundingsWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>ask->In return, listen for me. Which beacons can you hear at [home], and when? A log of [asked] would be plenty.</li>
+        <li>ask->I am trying to draw the top of the sky, the part that sends our signals back. For that I need to know what you hear on HF for [asked].</li>
+        <li>ask->Would you keep a list of the beacons you hear, hour by hour, for [asked]? An hour with nothing in it counts. Those are my favourites.</li>
+        <li>ask->We hear one half of the world here and you hear the other. [asked] of your HF bands beside ours, and I could say how the two fit.</li>
+        <li>ask->Leave your monitor on the HF bands for [asked] and send me what it hears. Our operator wants it too, and has asked me to say please.</li>
+        <li>ask->I would like [asked] of beacons from you: who, on which band, and how loud. It is not exciting. It is how everything exciting begins.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+  <RulePackDef>
+    <defName>PhobosRadio_AskSoundingsThanks</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>thanks->Your list of beacons has gone into the big drawing. The sky is lower over you than I had it.</li>
+        <li>thanks->Thank you for [gave] on the HF bands. Our operator has copied it out and sleeps with it under the pillow.</li>
+        <li>thanks->The log of the HF bands is here, silences and all. The silences line up with ours, so they are the sky's and not the kettle's.</li>
+        <li>thanks(hasNoted==true)->You heard [noted] from [home]! I had bet our operator a week of washing-up that nobody could.</li>
+        <li>thanks(hasNoted==true)->I never thought [noted] would reach as far as you. I have moved a line on my chart, and it was a line I was fond of.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ==================== A picture of something ==================== -->
+  <Phobos.Radio.JointAskDef>
+    <defName>PhobosRadio_AskPicture</defName>
+    <label>picture</label>
+    <description>A still picture of one thing at the home: a work of art, an animal with a name, or something built that the town works on too.</description>
+    <workerClass>Phobos.Radio.Services.JointAskPicture</workerClass>
+    <commonality>1</commonality>
+    <leastHoursSaved>2</leastHoursSaved>
+    <kilobytes>30</kilobytes>
+    <asksText>In return they ask for a picture of {ASKED}. One of your researchers will go and take it.</asksText>
+    <waitText>{RESEARCHER} has asked for a picture of {ASKED}. A researcher must go and take it.</waitText>
+    <stoppedText>{RESEARCHER} has asked for a picture of {ASKED}, which is not standing at home just now. It can be taken once it is.</stoppedText>
+    <metText>{HELPER} has taken the picture of {ASKED} for {RESEARCHER} of {TOWN}. It goes with your next papers.</metText>
+    <words>PhobosRadio_AskPictureWords</words>
+    <thanks>PhobosRadio_AskPictureThanks</thanks>
+  </Phobos.Radio.JointAskDef>
+  <RulePackDef>
+    <defName>PhobosRadio_AskPictureWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>ask->In return I would like a picture. Of [asked], please. I have heard about it, and hearing is not seeing.</li>
+        <li>ask->Could somebody take a picture of [asked]? I work with you every day, and I have never seen one thing that you see.</li>
+        <li>ask->This is what I ask: one picture of [asked]. In good light, if you have any.</li>
+        <li>ask->They tell me about [asked], and half of [town] does not believe it. Send a picture and settle it for us.</li>
+        <li>ask->There is a bare nail on my wall. A picture of [asked] would fit it, and we should be even.</li>
+        <li>ask->I know your figures better than my own, and I could not say what stands outside your door. A picture of [asked] would be a start.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+  <RulePackDef>
+    <defName>PhobosRadio_AskPictureThanks</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>thanks->The picture of [gave] is on the nail. People stop in front of it and say nothing, which is high praise here.</li>
+        <li>thanks->So that is [gave]. I had imagined it smaller.</li>
+        <li>thanks->Thank you for the picture of [gave]. I have looked at the things behind it as well. You keep a tidy place.</li>
+        <li>thanks->I have shown everyone [gave]. Somebody asked whether it was real. I said I had it in writing.</li>
+        <li>thanks(hasHelper==true)->Thank [helper] for the picture of [gave]. There is a thumb in one corner, and I would not have it cut off for anything.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ==================== Samples ==================== -->
+  <Phobos.Radio.JointAskDef>
+    <defName>PhobosRadio_AskSamples</defName>
+    <label>samples</label>
+    <description>A few of something the home has in its stores, taken to the town by a caravan, by drop pod, or with anything else that brings it a gift.</description>
+    <workerClass>Phobos.Radio.Services.JointAskSamples</workerClass>
+    <commonality>1</commonality>
+    <leastHoursSaved>6</leastHoursSaved>
+    <!-- A journey takes days, so one more round goes while they wait for it. -->
+    <patience>1</patience>
+    <worth>40</worth>
+    <most>25</most>
+    <mostTiles>60</mostTiles>
+    <asksText>In return they ask for samples: {ASKED}, {AMOUNT} in all, brought to {TOWN} by a caravan or sent as a gift by drop pod or supply run. They will not hold up the next round for it.</asksText>
+    <waitText>{RESEARCHER} has asked for samples: {ASKED}, {LEFT} more, brought to {TOWN} by a caravan or sent there as a gift.</waitText>
+    <metText>{RESEARCHER} of {TOWN} has the samples: {ASKED}, {AMOUNT} in all.</metText>
+    <words>PhobosRadio_AskSamplesWords</words>
+    <thanks>PhobosRadio_AskSamplesThanks</thanks>
+  </Phobos.Radio.JointAskDef>
+  <RulePackDef>
+    <defName>PhobosRadio_AskSamplesWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>ask->Here is something no satellite can bring: some of your [asked]. [count] would do. If anybody is coming this way, I am easy to find.</li>
+        <li>ask->In return I should like to hold your [asked] in my hand. Send [count] by whoever is travelling. There is no hurry, and the next round need not wait.</li>
+        <li>ask->We have read about your [asked] and we have never had any. [count], by road or by air, when somebody has room for it?</li>
+        <li>ask->Would you spare some [asked] for my bench? [count] is enough to spoil some, learn something, and have one left for the shelf.</li>
+        <li>ask->I want to lay some of your [asked] beside ours and see. [count], wrapped well, please. Go on with the work meanwhile.</li>
+        <li>ask->My request is a heavy one this time: [asked], [count] in all. Our gate is the one with the bell.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+  <RulePackDef>
+    <defName>PhobosRadio_AskSamplesThanks</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>thanks->Your [gave] came, and I was wrong: not the same as ours at all. I have never been so pleased about it.</li>
+        <li>thanks->We have weighed your [gave], boiled some, frozen some, and kept the rest to look at.</li>
+        <li>thanks->The [gave] you sent! Here, in my hand! I have put your name on the jar.</li>
+        <li>thanks->Thank you for the [gave]. It is a strange thing to hold something that was at [home] last week.</li>
+        <li>thanks(hasHelper==true)->Please thank [helper] for bringing the [gave] all this way. I hope they were given supper. If not, I shall ask some questions.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+</Defs>

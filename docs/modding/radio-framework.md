@@ -34,6 +34,14 @@ Everything is a Def:
   Everything a project unlocks goes by every field's tests and the highest sum wins; only where nothing it unlocks says anything do the `words` look at the project's own name and its tab's.
   `commonality`, `cold`, `hot`, `coast`, `hills`, `fertile` and `leastTech` say which towns are good at it; `figure` (`Curve`, `Bars`, `Scatter`), `measures` and `against` are for its papers'
   figures. **To see where every project of your list went**, use the dev action **Joint research: log every project's field**. What a field adds is `fieldShare` and `interestShare` in `jointWork`.
+- **What a town asks for in return** (0.165.0) is a `Phobos.Radio.JointAskDef` (`JointAsks.xml`). Its `workerClass` says what counts: `JointAskBench`, `JointAskWatch` (a log: each hour counts
+  while a station works and any one of `things`, by defName, has power; with none listed, the station alone), `JointAskWeather`, `JointAskRadar`, `JointAskSoundings`, `JointAskPicture`,
+  `JointAskSamples`, or a `JointAskWorker` of your own. **A new kind of log needs no code.** `fields` are those it suits, `leastHoursSaved` the least the notes must have saved for it to be asked,
+  `patience` how many rounds still go while it waits, `kilobytes` its size on the way up, and `hours` the most a log is kept; samples use `worth`, `most` and `mostTiles`. It needs four texts and
+  two rule packs: `words` (lines for `ask`, with `[asked]` and `[count]`) and `thanks` (lines for `thanks`, with `[gave]`, and `[helper]` and `[noted]` where a line asks for them). A field's
+  `samples` are the categories a town good at it asks for, and its `helperSkill` (`Medicine` or `Construction`) whose help by radio gets better; by how much is `helperLevels` and
+  `helperMostLevels` in `jointWork`, and what saying no costs is `jointAskRefusedGoodwill` in `RadioRulesDef`.
+  **Changed for letters:** a manner's lines use `[asked]` where they used `[hours]`.
 - **What a joint paper says** (0.161.0) is the rule pack `PhobosRadio_JointPaperWords`, with `r_title` and `r_summary`; the comment at the top of `JointPapers.xml` lists its facts and questions.
   When papers are written, and how near counts as together, are `jointPaperFindingsAt`, `jointPaperMethodAt` and `paperReachCells` in `RadioRulesDef`; a paper's start and reading time, and a
   folder's room, are on the two things' book comps (`startPart`, `readHours`, `room`). Every building of the game's bookcase class gets the **Papers** button by itself.
@@ -481,8 +489,8 @@ vehicle](../vehicle-systems-modding.md#a-fitting-for-your-own-vehicle) and [Part
 
 With dev mode on, under **Actions → Phobos Radio**: log the selected pawns' sheets, log the noise at a cell, recompute the net
 now, and time one whole coverage pass of the selected station or antenna (it pauses the game while it runs). For joint research: gather
-a round's bench work at once, write sample letters of every manner to the log, list every project's field, and make sample papers
-at a cell.
+a round's bench work at once, write sample letters of every manner to the log, list every project's field, make sample papers
+at a cell, have every town worked with ask for a kind you choose, and meet what they ask.
 
 ## Rebuilding
 

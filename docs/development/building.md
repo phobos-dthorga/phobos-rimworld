@@ -149,12 +149,12 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosPatches.RimPacts` | 0 | 0 | 1 | 0 |
 | `PhobosPatches.VehicleFramework` | 5 | 0 | 0 | 0 |
 | `PhobosPatches.VisitSettlements` | 0 | 0 | 3 | 0 |
-| `PhobosRadio` | 11 | 0 | 0 | 0 |
+| `PhobosRadio` | 12 | 0 | 0 | 0 |
 | `PhobosRadio.CombatExtended` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 1 | 0 | 0 | 0 |
 
-233 patched methods named in attributes, 33 patch classes that find their target by name (`TargetMethod`), and 28 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+234 patched methods named in attributes, 33 patch classes that find their target by name (`TargetMethod`), and 28 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -543,13 +543,14 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosRadio</code>: 11 patched methods</summary>
+<details><summary><code>PhobosRadio</code>: 12 patched methods</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosRadio/`) |
 | --- | --- | --- |
 | `Building.GetInspectStringLowPriority` | postfix | `Services/MachineNoiseProfiles.cs` |
 | `Building_CommsConsole.GetCommTargets` | postfix | `Services/ConsoleReach.cs` |
 | `CompRefuelable.Refuel` | prefix | `Comps/SatelliteSiloLoadPatch.cs` |
+| `FactionGiftUtility.GiveGift` | prefix | `Services/JointSamplesGiftPatch.cs` |
 | `Frame.CompleteConstruction` | prefix, finalizer | `Things/WorkedDrawings.cs` |
 | `GenRecipe.PostProcessProduct` | prefix, finalizer | `Things/WorkedDrawings.cs` |
 | `LearningGiver_Radiotalking.CanDo` | postfix | `Services/RadioSchool.cs` |

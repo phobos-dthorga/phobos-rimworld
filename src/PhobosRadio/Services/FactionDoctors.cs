@@ -152,6 +152,12 @@ public static class FactionDoctors
         return FactionDoctorRule.DoctorLevel((int)faction.def.techLevel, rules.factionDoctorIndustrial, rules.factionDoctorSpacer, rules.factionDoctorUltra);
     }
 
+    /// <summary>What a faction's helper is called: a doctor for Medicine, else a mechanic.</summary>
+    public static string RoleOf(SkillDef skill) => (skill == SkillDefOf.Medicine ? "PhobosRadioAdvice_RoleDoctor" : "PhobosRadioAdvice_RoleMechanic").Translate().Resolve();
+
+    /// <summary>A helper's skill as it counts on a call: their own, and what they learnt from research their towns finished with the colony (Radio 0.165.0, DL69).</summary>
+    public static int Counted(Faction faction, int own, SkillDef skill) => own <= 0 ? own : System.Math.Max(own, System.Math.Min(SkillRecord.MaxLevel, own + JointResearch.HelperLevels(faction, skill)));
+
     /// <summary>
     /// The call has been used: an open one goes on; a new one is opened on the faction's terms (an ally's day starts, a neutral faction's
     /// goodwill falls) and the player is told. False when the faction no longer helps.
@@ -167,7 +173,7 @@ public static class FactionDoctors
         int cost = RadioRulesDef.Current.factionNeutralGoodwillCost;
         if (terms == FactionTerms.Goodwill)
             faction.TryAffectGoodwillWith(Faction.OfPlayer, -cost, canSendMessage: true, canSendHostilityLetter: false, reason: RadioAdviceDefOf.PhobosRadio_DoctorByRadio);
-        string role = (skill == SkillDefOf.Medicine ? "PhobosRadioAdvice_RoleDoctor" : "PhobosRadioAdvice_RoleMechanic").Translate().Resolve();
+        string role = RoleOf(skill);
         // Radio 0.81.0 (RN49): a visiting healer by the carer's side, on the same terms, in person.
         string text = (inPerson
             ? (terms == FactionTerms.Free ? "PhobosRadioWoM_HealerCallAlly" : "PhobosRadioWoM_HealerCallNeutral")

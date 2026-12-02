@@ -210,10 +210,12 @@ public static class WorldCoverGizmo
     }
 }
 
-/// <summary>Puts the cover picture's button and line on a world object (Radio 0.42.0), and what a town's researcher is good at (0.161.0). It saves nothing and does nothing each tick.</summary>
+/// <summary>Puts the cover picture's button and line on a world object (Radio 0.42.0), what a town's researcher is good at (0.161.0), and a caravan's button for the samples one waits for (0.165.0). It saves nothing and does nothing each tick.</summary>
 public class WorldObjectComp_PhobosRadioCover : WorldObjectComp
 {
     public override IEnumerable<Gizmo> GetGizmos() => WorldCoverGizmo.For(parent);
+
+    public override IEnumerable<Gizmo> GetCaravanGizmos(Caravan caravan) => JointAsks.Gizmos(parent, caravan);
 
     public override string? CompInspectStringExtra() => WorldCoverGizmo.InspectLine(parent) is not { Length: > 0 } cover ? JointFields.PaneLine(parent)
         : JointFields.PaneLine(parent) is { } fields ? cover + "\n" + fields : cover;

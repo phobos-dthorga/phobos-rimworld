@@ -5,10 +5,14 @@
     are in the radio's rules Def (jointWork and the joint* fields beside it, at their defaults in code). Every word here is agent-authored, for the owner's review.
 
     How a letter is made: r_letter is put together from the parts below and from the writer's own manner (opening, remark, closing). What really happened is given
-    as [researcher], [colonist], [home], [town], [faction], [project], [thing], [satellite], [time], [weather] and [hours], and as questions a line may ask in
+    as [researcher], [colonist], [home], [town], [faction], [project], [thing], [satellite], [time] and [weather], and as questions a line may ask in
     brackets before its arrow: trust (0 a stranger, 1 known, 2 a friend), hasThing, cold, hot, high (a satellite that never sets), slow, done, asks, inField (the
     project is in a field the town is good at; only then may a line use [field]) and hasPaper (the last paper on a finished project comes with it). A line
     is not used again until every other that fits has been. Add lines freely; a new manner is a JointMannerDef with a rule pack of its own.
+
+    What they ask for, and how they thank for it, comes from the kind of ask (JointAsks.xml, since 0.165.0): [ask] with [asked] and [count], and [thanks] with
+    [gave]. The questions for those are asks, again (they asked before and still wait), hasThanks, and learnt (their own doctor or mechanic is the better for
+    the finished project; only then may a line use [role]).
   -->
   <HistoryEventDef>
     <defName>PhobosRadio_JointResearch</defName>
@@ -49,6 +53,28 @@
     <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
   </JobDef>
 
+  <JobDef>
+    <defName>PhobosRadio_TakeJointPicture</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosTakeJointPicture</driverClass>
+    <reportString>taking a picture of {THING} for {RESEARCHER} of {TOWN}.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>PhobosRadio_JointPicture</defName>
+    <label>take pictures for a town</label>
+    <giverClass>Phobos.Radio.Work.WorkGiver_PhobosJointPicture</giverClass>
+    <workType>Research</workType>
+    <verb>take a picture of</verb>
+    <gerund>taking a picture of</gerund>
+    <priorityInType>106</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+      <li>Sight</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+  </WorkGiverDef>
+
   <!-- Above the game's own research (100), so that notes are read in and favours returned before the next page. -->
   <WorkGiverDef>
     <defName>PhobosRadio_JointResearch</defName>
@@ -69,14 +95,27 @@
     <defName>PhobosRadio_JointLetter</defName>
     <rulePack>
       <rulesStrings>
-        <li>r_letter(asks==true,done==false)->[opening] [journey]\n\n[finding] [remark]\n\n[ask]\n\n[closing]</li>
-        <li>r_letter(asks==true,done==true,hasPaper==false)->[opening] [journey]\n\n[finding]\n\n[ending] [remark]\n\n[ask]\n\n[closing]</li>
-        <li>r_letter(asks==true,done==true,hasPaper==true)->[opening] [journey]\n\n[finding]\n\n[ending] [paper]\n\n[ask]\n\n[closing]</li>
-        <li>r_letter(asks==false,hasPaper==false)->[opening]\n\n[ending] [remark]\n\n[closing]</li>
-        <li>r_letter(asks==false,hasPaper==true)->[opening]\n\n[ending] [remark]\n\n[paper]\n\n[closing]</li>
+        <li>r_letter(asks==true,done==false)->[opening] [news]\n\n[finding] [remark]\n\n[want]\n\n[closing]</li>
+        <li>r_letter(asks==true,done==true,hasPaper==false)->[opening] [news]\n\n[finding]\n\n[ending] [remark]\n\n[want]\n\n[closing]</li>
+        <li>r_letter(asks==true,done==true,hasPaper==true)->[opening] [news]\n\n[finding]\n\n[ending] [paper]\n\n[want]\n\n[closing]</li>
+        <li>r_letter(asks==false,hasPaper==false)->[opening] [after]\n\n[ending] [remark]\n\n[closing]</li>
+        <li>r_letter(asks==false,hasPaper==true)->[opening] [after]\n\n[ending] [remark]\n\n[paper]\n\n[closing]</li>
 
         <li>you(hasColonist==true)->[colonist]</li>
         <li>you(hasColonist==false)->colleague</li>
+
+        <!-- What they were sent besides papers is thanked for; and what is still owed is spoken of again, with no new ask. -->
+        <li>news(hasThanks==true)->[journey]\n\n[thanks]</li>
+        <li>news(hasThanks==false)->[journey]</li>
+        <li>after(hasThanks==true)->[thanks]</li>
+        <li>after(hasThanks==false)->I have kept this short, as the work itself is over.</li>
+        <li>after(hasThanks==false)->There are no figures with this one. It feels odd to send you a page without any.</li>
+        <li>after(hasThanks==false)->This is only a letter. I hope that is allowed.</li>
+        <li>want(again==false)->[ask]</li>
+        <li>want(again==true)->I have not forgotten what I asked you for, and I hope you have not either. There is time.</li>
+        <li>want(again==true)->I ask for nothing new this time. What I asked for before would still be very welcome.</li>
+        <li>want(again==true)->I still hope for what I asked of you. I think of it no more than twice a day.</li>
+        <li>want(again==true)->My bench has a clear space on it, for what I asked of you. It looks very empty. I say this without any pressure.</li>
 
         <!-- How it came, and how things are there. -->
         <li>journey->Your papers came down whole, every page of them.</li>
@@ -130,6 +169,9 @@
         <li>paper(hasPaper==true)->You will find our paper with this. Somebody at [town] has read it already and asked a question, so it is a real one.</li>
 
         <!-- A project that is done. -->
+        <li>ending(learnt==true)->[project] is done, and somebody here gained more from it than I did: [role]. They have read every page we wrote, and people say it shows.</li>
+        <li>ending(learnt==true)->We have finished [project]. I gave a copy of everything to [role], who has not been seen at supper since.</li>
+        <li>ending(learnt==true)->That was the last of [project]. If you ever need [role] on the radio, ask. They know a good deal more than they did, and they know who to thank.</li>
         <li>ending->So [project] is finished. I keep turning the page to see what we do next.</li>
         <li>ending->You have done it. [project] works, at [home] and at [town], and that is twice as many places as before.</li>
         <li>ending->I have put all our pages on [project] in one box and written both our names on the lid.</li>
@@ -138,16 +180,6 @@
         <li>ending->I will miss having [project] to think about while I do the washing. Find us another, when you have rested.</li>
         <li>ending->Keep the last table from [project] somewhere dry. In ten years somebody will need it, and they will not know whom to thank.</li>
         <li>ending->[project] is closed, as far as either of us can see. I would be glad to be wrong in an interesting way.</li>
-
-        <!-- What they ask for: bench work on their own problem. -->
-        <li>ask->In return: we have a problem of our own here, set out on the last pages. [hours] of somebody's time at a bench would move it along.</li>
-        <li>ask->Now it is your turn to help. On the last page is something that has beaten everyone in [town]. Would you give it [hours]?</li>
-        <li>ask->I would like [hours] of your bench for a question of ours. A second pair of eyes is what it wants, and ours are all the first pair.</li>
-        <li>ask->We have no silver to spend on this and I would not insult you with it. [hours] on our own work, when you can, and we are even.</li>
-        <li>ask->There is a small puzzle at the back, from our workshop. I make it [hours] for somebody like you. It would be a month for us.</li>
-        <li>ask->Please look at the figures at the back. They are ours, they are wrong, and nobody here can see why. [hours] should do it.</li>
-        <li>ask->A favour for a favour: [hours] on the pump problem, which I have drawn as well as I can. People here would be very glad.</li>
-        <li>ask->I have added a question from our own bench. It should take [hours], and I will not send more until you have had time for it.</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>

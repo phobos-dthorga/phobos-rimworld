@@ -112,9 +112,56 @@ public class JobDriver_PhobosWorkOnTownsProblem : JobDriver_PhobosAtResearchBenc
     {
         this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.InteractionCell);
-        yield return AtBench("PhobosRadio_WorkOnTownsProblem", () => Partner is not { Owes: true } || Bench?.GetComp<CompPowerTrader>() is { PowerOn: false }, delta =>
+        yield return AtBench("PhobosRadio_WorkOnTownsProblem", () => Partner is not { } owed || !JointResearch.AtBench(owed) || Bench?.GetComp<CompPowerTrader>() is { PowerOn: false }, delta =>
         {
             if (Partner is not { } partner || JointResearch.WorkOnProblem(partner, pawn, Bench!, delta)) EndJobWith(JobCondition.Succeeded);
-        }, () => Partner is { asked: > 0f } partner ? partner.askDone / partner.asked : 1f);
+        }, () => Partner?.ask?.Part ?? 1f);
+    }
+}
+
+/// <summary>
+/// The picture a town asked for (Radio 0.165.0; docs/development/radio-data-links.md, DL67): a researcher goes to the thing and takes it, also of an animal that wanders.
+/// <para>Cost: with no joint research, one count read when a researcher looks for work; with some, each town's ask.</para>
+/// </summary>
+public class WorkGiver_PhobosJointPicture : WorkGiver_Scanner
+{
+    public override PathEndMode PathEndMode => PathEndMode.Touch;
+    public override bool ShouldSkip(Pawn pawn, bool forced = false) => JointResearch.Partners.Count == 0 || JointAsks.Picture(pawn.Map) == null;
+    public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn) => JointAsks.Subjects(pawn.Map);
+
+    public override Job? JobOnThing(Pawn pawn, Thing t, bool forced = false)
+    {
+        if (JointAsks.Picture(pawn.Map, t) is not { } partner || t.IsForbidden(pawn) || !pawn.CanReach(t, PathEndMode.Touch, pawn.NormalMaxDanger())) return null;
+        // Not reserved, as the thing itself may be in use; but one goes, not two.
+        foreach (Pawn other in pawn.Map.mapPawns.FreeColonistsSpawned)
+            if (other != pawn && other.CurJobDef == JointResearchDefOf.PhobosRadio_TakeJointPicture && other.CurJob.count == partner.id) return null;
+        Job job = JobMaker.MakeJob(JointResearchDefOf.PhobosRadio_TakeJointPicture, t);
+        job.count = partner.id;
+        return job;
+    }
+}
+
+/// <summary>Taking that picture: some minutes to find the light and stand still.</summary>
+public class JobDriver_PhobosTakeJointPicture : JobDriver
+{
+    const int Ticks = 400;
+
+    JointPartner? Partner => JointResearch.ById(job.count);
+
+    public override bool TryMakePreToilReservations(bool errorOnFailed) => true;
+
+    public override string GetReport() => job.def.reportString.Formatted((Partner?.researcher ?? "?").Named("RESEARCHER"), (Partner?.townName ?? "?").Named("TOWN"), (TargetThingA?.LabelShort ?? "?").Named("THING")).Resolve();
+
+    protected override IEnumerable<Toil> MakeNewToils()
+    {
+        this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
+        this.FailOn(() => JointAsks.Picture(pawn.Map, TargetThingA) == null);
+        yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
+        Toil take = Toils_General.WaitWith(TargetIndex.A, Ticks, useProgressBar: true, maintainPosture: true, face: TargetIndex.A);
+        yield return take;
+        yield return Toils_General.Do(() =>
+        {
+            if (JointAsks.Picture(pawn.Map, TargetThingA) is { } partner) JointAsks.Met(partner, pawn.LabelShort, pawn);
+        });
     }
 }
