@@ -514,8 +514,12 @@ world map and press **Ask the townsfolk**.
 - **Stop and fight**: the game's own ambush.
 - **Drive through** or **Turn back**: each shows **its chance**, which rises with the convoy's speed and the armour on its vehicles.
   Turning back is the likelier escape, but the convoy then **waits 4 hours** for the road to clear (its line counts down). **If the
-  chance fails, the ambush goes ahead.** A vehicle that cannot move means you must fight. **Getting through costs a few hits** on each
+  chance fails, the ambush goes ahead.** With a vehicle that cannot move you can do neither. **Getting through costs a few hits** on each
   vehicle, much lighter with armour kits.
+- **Pay them to let you pass** (from 0.415.0), when they are people: **3 silver for each point of their strength, at least 200**, from what
+  the convoy and its trailers carry. The chance they agree is about **60%** with an ordinary speaker aboard, and better with a good one.
+  **If they refuse, you keep the silver** and the ambush goes ahead. A convoy with a broken-down vehicle can pay too. Animals, insects and
+  machines take no money.
 
 A convoy at a halt, or camped for the night, is caught standing and fights. **Choose how to meet an ambush** (Camps section, **on** by
 default) switches the choice off.

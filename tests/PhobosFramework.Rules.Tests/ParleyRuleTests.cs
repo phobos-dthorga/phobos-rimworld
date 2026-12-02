@@ -1,7 +1,7 @@
-using Phobos.Radio.Physics;
+using Phobos.Framework.Rules;
 using Xunit;
 
-namespace PhobosRadio.Physics.Tests;
+namespace Phobos.Framework.Rules.Tests;
 
 /// <summary>Calls to hostile factions (Radio 0.138.0, HP4): chances stay in bounds and rise with the negotiator; prices round up and never fall short.</summary>
 public class ParleyRuleTests

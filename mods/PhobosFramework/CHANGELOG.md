@@ -20,10 +20,19 @@ tested in game unless an entry says the owner tested it.
 
 Middle ways on the road, from a look over every choice window of ours (the owner's question and yes of 3 Dec 2026). Not yet tested in game.
 
+### Added
+
+- **Ambushers can be paid to let a convoy pass.** The ambush window has a fourth choice when people lie in wait: silver from what the convoy carries, by their strength, at least 200. They
+  may refuse, and then you keep the silver and the ambush goes ahead. A convoy that cannot drive away may still pay.
+
 ### Changed
 
 - **A delivery for a settlement's contract can be handed over in parts.** Bring what you have and the rest before time runs out; they pay once all has come. If the rest never comes they
   keep what you brought and give a part of the goodwill.
+
+### Fixed
+
+- **The ambush window names who lies in wait.** It called every ambush one of wild animals, raiders too.
 
 ### Compatibility and limits
 

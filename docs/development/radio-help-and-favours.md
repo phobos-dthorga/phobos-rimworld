@@ -1,6 +1,6 @@
 # Help by radio, and favours owed (3 Dec 2026)
 
-**Status (3 Dec 2026):** built in Radio Framework 0.159.0 (test rows 1072 and 1073) and 0.166.0 (rows 1097 and 1098). Not yet tested in game.
+**Status (3 Dec 2026):** built in Radio Framework 0.159.0 (test rows 1072 and 1073) and 0.166.0 (rows 1097 and 1098; paying ambushers is row 1099). Not yet tested in game.
 
 The owner, 3 Dec 2026, of a letter saying Barracuda's Stream had lost its healer, which offered only to send someone or not: "I would think
 that a middle-of-the-road option should be given for things like this, especially given the features that we now have such as remote

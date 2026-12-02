@@ -5,7 +5,7 @@
 reverse-osmosis kit is built in Framework 0.318.0 and Vehicles 0.124.0 ([as built](#the-reverse-osmosis-kit-as-built-framework-03180-vehicles-01240)), not yet tested in
 game (rows 570 to 572); the survey halt (EM31), the test hole (EM35), tipping into a depot (EM37), ambush choices (EM44) and wrecked
 trailers (EM42) are built in Framework 0.322.0 ([the third round](#the-third-round-the-survey-halt-the-test-hole-tipping-ambushes-and-trailer-faults-framework-03220)),
-not yet tested in game (rows 582 to 586); ground already read (EM32), the quarry halt (EM36), drop and hook (EM41), the
+not yet tested in game (rows 582 to 586); paying ambushers is built in Framework 0.415.0 (row 1099), not yet tested in game; ground already read (EM32), the quarry halt (EM36), drop and hook (EM41), the
 ambush's hits, bogging (EM43) and grit (EM39) are built in Framework 0.324.0 ([the fourth round](#the-fourth-round-read-ground-quarries-drop-and-hook-gauntlets-bogging-and-grit-framework-03240)),
 not yet tested in game (rows 594 to 599); the radio mast (EM33) is built in Framework 0.325.0 and Radio 0.21.0
 ([the radio mast](#the-radio-mast-em33-framework-03250-radio-0210)), not yet tested in game (rows 600 and 601); the Fleet board's road lines, relays and crewless supply runs (EM15) are built in Framework
@@ -282,6 +282,23 @@ with Framework 0.317.0 to 0.321.0 loads with its bores in place.
   vehicles refuse to move, and the inspect pane counts it down), keeping its route, and drives on by itself when the wait ends
   (Framework 0.398.1). **A failed roll**: the game's ambush.
 - **Cost to run**: nothing until an ambush; the convoy's move check looks at the wait list only while a convoy waits.
+
+**Paying them** (Framework 0.415.0 [O]: "All four, please", 3 Dec 2026, [the whole look](radio-help-and-favours.md#the-other-letters-and-windows-3-dec-2026);
+row 1099, not yet tested in game). A fourth choice, when the ambushers are people:
+
+- **The price** is what raiders at home want by radio: 3 silver for each point of the ambush's strength, in 50s, at least 200 [A]. It comes from
+  the silver the convoy carries, its towed trailers' too. No radio is needed: they are within shouting distance.
+- **The second named roll, "they take the silver"** [A]: 25%, and 35% for each point of the best speaker's negotiation ability, never under
+  5% or over 95%: the same rule as the radio's, now one (`ParleyRule`, in the Framework). Refused, no silver is lost.
+- **It works for a convoy that cannot drive away**, which until then could only fight. With nobody aboard to speak, or too little silver, the
+  choice is greyed out and says so.
+- **What it lets and stops**: silver buys a way past a fight the convoy would lose; it stops nothing. **It changes** what a convoy
+  carries: silver on the road is worth something besides trade. **Who notices**: the ambushers, the logbook. **Risk: none** beyond the
+  ambush's own; it follows the same setting.
+- **Other factions' convoys** are still not asked, and ambushers never pay the player.
+
+**A fault found on the way:** the game chooses who lies in wait only as it makes them, after the window was shown, so the window called
+every ambush one of wild animals. Our window now asks the game's own chooser first, and the ambush that follows is held to that faction.
 
 ### A trailer on wrecked gear (EM42)
 

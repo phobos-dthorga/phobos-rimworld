@@ -1,13 +1,19 @@
 using System;
 
-namespace Phobos.Radio.Physics;
+namespace Phobos.Framework.Rules;
 
 /// <summary>
-/// What a hostile faction asks and whether it agrees (Radio 0.138.0; docs/development/radio-hf-planet.md, HP4). Game-free; every figure comes from
-/// the rules and is authored, a gameplay rule and no model of anything real.
+/// What a hostile faction asks and whether it agrees (from Radio 0.138.0; docs/development/radio-hf-planet.md, HP4; in the Framework since 0.415.0,
+/// for ambushers paid on the road too). Game-free; every figure is authored, a gameplay rule and no model of anything real.
 /// </summary>
 public static class ParleyRule
 {
+    /// <summary>The chance attackers take the silver before the speaker's own negotiation ability, and what each point of it adds.</summary>
+    public const float BaseChance = 0.25f, ChancePerNegotiation = 0.35f;
+    /// <summary>The silver attackers want for each point of their strength, and at least.</summary>
+    public const float PayoffPerPoint = 3f;
+    public const int PayoffLeast = 200;
+
     /// <summary>The least and most chance any talk has: never hopeless, never sure.</summary>
     public const double LeastChance = 0.05, MostChance = 0.95;
 

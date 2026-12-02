@@ -5,7 +5,7 @@
 
   <!-- The settings (Framework 0.322.0) -->
   <PhobosVehicleSystems_SettingAmbushChoices>Choose how to meet an ambush</PhobosVehicleSystems_SettingAmbushChoices>
-  <PhobosVehicleSystems_SettingAmbushChoicesDesc>On by default. When a convoy of your vehicles is ambushed while it drives, the game stops and you choose: stop and fight (as the game does), drive through, or turn back. A way out is a chance, shown on each choice, that rises with the convoy's speed and its vehicles' armour; if it fails, the ambush goes ahead. A convoy that turns back waits 4 hours. Off: convoys always fight, as in the game.</PhobosVehicleSystems_SettingAmbushChoicesDesc>
+  <PhobosVehicleSystems_SettingAmbushChoicesDesc>On by default. When a convoy of your vehicles is ambushed while it drives, the game stops and you choose: stop and fight (as the game does), drive through, turn back, or pay them to let you pass. Driving out is a chance, shown on each choice, that rises with the convoy's speed and its vehicles' armour; if it fails, the ambush goes ahead. A convoy that turns back waits 4 hours. People may be paid in silver the convoy carries; they may refuse, and a better speaker has the better chance. Off: convoys always fight, as in the game.</PhobosVehicleSystems_SettingAmbushChoicesDesc>
   <PhobosVehicleSystems_SettingTrailerFaults>Trailers on wrecked gear crawl</PhobosVehicleSystems_SettingTrailerFaults>
   <PhobosVehicleSystems_SettingTrailerFaultsDesc>On by default. A vehicle towing a trailer whose running gear has a wrecked part keeps only a quarter of its speed, and the trailer's damaged running gear wears further while it is dragged. You are warned either way. Off: wrecked trailers are towed at full speed, as before.</PhobosVehicleSystems_SettingTrailerFaultsDesc>
   <PhobosVehicleSystems_SettingTestHoleInsects>Insects in test holes</PhobosVehicleSystems_SettingTestHoleInsects>
@@ -112,10 +112,18 @@
   <PhobosAmbush_Title>Ambush ahead</PhobosAmbush_Title>
   <PhobosAmbush_Text>{CONVOY} has spotted an ambush ahead: {WHO} lying in wait by the way. There is a moment to choose: stop and fight, put the foot down and try to drive through, or turn round and fall back.\n\nThe odds of a way out rise with the convoy's speed and the armour on its vehicles. If a way out fails, the ambush goes ahead.</PhobosAmbush_Text>
   <PhobosAmbush_Animals>wild animals</PhobosAmbush_Animals>
+  <PhobosAmbush_Unknown>an ambush party</PhobosAmbush_Unknown>
+  <PhobosAmbush_PayText>{WHO} might also let the convoy by for silver. They may refuse, and then the ambush goes ahead and you keep your silver.</PhobosAmbush_PayText>
+  <PhobosAmbush_Pay>Pay them {SILVER} silver to let us pass ({CHANCE} they agree)</PhobosAmbush_Pay>
+  <PhobosAmbush_PayNobody>Nobody in the convoy can speak with them.</PhobosAmbush_PayNobody>
+  <PhobosAmbush_PayShort>The convoy carries {HAVE} silver.</PhobosAmbush_PayShort>
+  <PhobosAmbush_PayRefused>{WHO} would not be paid off, and the ambush is sprung. They got none of your silver.</PhobosAmbush_PayRefused>
+  <PhobosAmbush_Paid>{CONVOY} paid {WHO} {SILVER} silver and was let through.</PhobosAmbush_Paid>
+  <PhobosAmbush_LogPaid>paid its way past</PhobosAmbush_LogPaid>
   <PhobosAmbush_Fight>Stop and fight</PhobosAmbush_Fight>
   <PhobosAmbush_DriveThrough>Drive through ({CHANCE} to get past)</PhobosAmbush_DriveThrough>
   <PhobosAmbush_TurnBack>Turn back ({CHANCE} to get away; the convoy stops and waits {HOURS} hours for the road to clear)</PhobosAmbush_TurnBack>
-  <PhobosAmbush_Stuck>{VEHICLE} cannot move: there is no way out but to fight.</PhobosAmbush_Stuck>
+  <PhobosAmbush_Stuck>{VEHICLE} cannot move, so the convoy cannot drive away.</PhobosAmbush_Stuck>
   <PhobosAmbush_Caught>{CONVOY} could not get away: the ambush is sprung.</PhobosAmbush_Caught>
   <PhobosAmbush_DroveThrough>{CONVOY} drove through the ambush and got past, taking {HITS} hits on the way.</PhobosAmbush_DroveThrough>
   <PhobosAmbush_TurnedBack>{CONVOY} turned back from the ambush and got away. It waits {HOURS} hours for the road to clear.</PhobosAmbush_TurnedBack>

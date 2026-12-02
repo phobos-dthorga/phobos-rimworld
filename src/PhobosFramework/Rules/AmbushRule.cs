@@ -11,6 +11,8 @@ public enum AmbushChoice
     DriveThrough,
     /// <summary>Turn round and fall back, losing the way made towards the next tile and some hours.</summary>
     TurnBack,
+    /// <summary>Pay them to let the convoy by (Framework 0.415.0): people only, by <see cref="ParleyRule"/>, never the convoy's speed or armour.</summary>
+    Pay,
 }
 
 /// <summary>
@@ -66,13 +68,13 @@ public static class AmbushRule
     /// <summary>The chance the way out works; 0 to fight, and 0 when a vehicle of the convoy cannot move. A convoy warned by radio from home
     /// gets <see cref="WarnedBonus"/> more, within the same limits.</summary>
     public static float Chance(AmbushChoice choice, float speedTerm, float armourTerm, bool allCanMove, bool warned) =>
-        choice == AmbushChoice.Fight || !allCanMove ? 0f
+        choice is AmbushChoice.Fight or AmbushChoice.Pay || !allCanMove ? 0f
             : Math.Clamp(Chance(choice, speedTerm, armourTerm, allCanMove) + (warned ? WarnedBonus : 0f), Least, Most);
 
     /// <summary>The chance the way out works; 0 to fight, and 0 when a vehicle of the convoy cannot move.</summary>
     public static float Chance(AmbushChoice choice, float speedTerm, float armourTerm, bool allCanMove)
     {
-        if (choice == AmbushChoice.Fight || !allCanMove) return 0f;
+        if (choice is AmbushChoice.Fight or AmbushChoice.Pay || !allCanMove) return 0f;
         float speed = Math.Clamp(speedTerm, 0f, 1f), armour = Math.Clamp(armourTerm, 0f, 1f);
         float chance = choice == AmbushChoice.DriveThrough
             ? DriveThroughBase + DriveThroughArmour * armour + DriveThroughSpeed * speed

@@ -243,6 +243,7 @@
       "goodwill remembered towards one": [{"key": "radio.favour", "variant": "towards"}]}},
     "1072": [{"key": "radio.runner", "variant": "by radio"}],
     "1097": [{"key": "radio.neighbour-call", "variant": "instead"}],
+    "1099": [{"key": "vehicles.road-ambush", "variant": "Pay"}],
     "1098": {"parts": {"a part handed over": [{"key": "vehicles.contract-part", "variant": "given"}],
       "thanks for a part, out of time": [{"key": "vehicles.contract-part", "variant": "thanks", "expect": {"goodwill": "> 0"}}]}},
     "1096": {"parts": {"the second software radio": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeSecondSoftwareRadio"}],

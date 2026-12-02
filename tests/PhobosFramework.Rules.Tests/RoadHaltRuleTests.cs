@@ -47,7 +47,11 @@ public class RoadHaltRuleTests
 public class AmbushRuleTests
 {
     [Fact]
-    public void FightingIsNoRoll() => Assert.Equal(0f, AmbushRule.Chance(AmbushChoice.Fight, 1f, 1f, true));
+    public void FightingIsNoRollAndPayingIsNotThisOne()
+    {
+        Assert.Equal(0f, AmbushRule.Chance(AmbushChoice.Fight, 1f, 1f, true));
+        Assert.Equal(0f, AmbushRule.Chance(AmbushChoice.Pay, 1f, 1f, true, warned: true));
+    }
 
     [Fact]
     public void AVehicleThatCannotMoveRulesOutAWayOut()

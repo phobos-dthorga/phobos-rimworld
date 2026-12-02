@@ -420,14 +420,14 @@ public class RadioRulesDef : Def
     /// ability adds; the days before they are asked for the same again, and the hours before another offer to their raiders; the silver peace costs
     /// for each point of goodwill below nought and at least; the silver raiders want for each point of their strength and at least; and the
     /// hours within which a dare brings their raid.</summary>
-    public float parleyBaseChance = 0.25f;
-    public float parleyChancePerNegotiation = 0.35f;
+    public float parleyBaseChance = Phobos.Framework.Rules.ParleyRule.BaseChance;
+    public float parleyChancePerNegotiation = Phobos.Framework.Rules.ParleyRule.ChancePerNegotiation;
     public float parleyWaitDays = 5f;
     public float payoffWaitHours = 6f;
     public float peaceSilverPerGoodwill = 20f;
     public int peaceLeastSilver = 500;
-    public float payoffSilverPerPoint = 3f;
-    public int payoffLeastSilver = 200;
+    public float payoffSilverPerPoint = Phobos.Framework.Rules.ParleyRule.PayoffPerPoint;
+    public int payoffLeastSilver = Phobos.Framework.Rules.ParleyRule.PayoffLeast;
     public IntRange dareHours = new(6, 24);
     /// <summary>The chance each hostile listener ambushes a trader caravan asked for by radio, and the share of ambushes it is lost in.</summary>
     public float radioListenerAmbushChance = 0.25f;

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using Phobos.Framework;
+using Phobos.Framework.Items;
 using Phobos.Framework.Rules;
 using RimWorld;
 using RimWorld.Planet;
@@ -73,6 +74,7 @@ public static class RoadInsects
 /// 2026: one named roll, shaped by the convoy's state, with its own setting; the game's default, to fight, stays). A convoy on the move
 /// sees the ambush coming and the game stops for the player's choice: fight, as the game would; drive through; or turn back. A way out is
 /// <see cref="AmbushRule.Chance"/>, rolled once; if it fails, the ambush goes ahead as the game's. The rules are here; the dialog only asks.
+/// Framework 0.415.0 (the owner's yes of 3 Dec 2026): people may also be paid to let the convoy by, as raiders at home are by radio.
 /// </summary>
 public static class AmbushChoices
 {
@@ -86,6 +88,49 @@ public static class AmbushChoices
 
     /// <summary>The game's ambush itself, to run once the player has chosen.</summary>
     static readonly System.Reflection.MethodInfo? GameAmbush = AccessTools.Method(typeof(IncidentWorker_Ambush), "TryExecuteWorker");
+
+    /// <summary>Who lies in wait, chosen before the player is asked, while the game's own ambush runs: it would choose again (Framework 0.415.0).</summary>
+    static Faction? lyingInWait;
+
+    /// <summary>The faction the game's ambush must choose now, or null to let it choose.</summary>
+    public static Faction? Decided => running ? lyingInWait : null;
+
+    /// <summary>
+    /// Who lies in wait: the game chooses them only as it makes them, after the player was asked, so until 0.415.0 the window called every
+    /// ambush one of wild animals. Asked of the game's own chooser, so what other mods change there still counts. False when there is nobody, and
+    /// the game is left to say so.
+    /// </summary>
+    static bool ChooseAmbushers(IncidentWorker_Ambush worker, IncidentParms parms)
+    {
+        lyingInWait = null;
+        if (worker.GetType() != typeof(IncidentWorker_Ambush_EnemyFaction)) return true;
+        if (!PawnGroupMakerUtility.TryGetRandomFactionForCombatPawnGroup(parms.points, out Faction faction)) return false;
+        parms.faction = lyingInWait = faction;
+        return true;
+    }
+
+    // ---- Paying them (Framework 0.415.0) ----
+
+    /// <summary>Whether they are people who could be talked to: never insects, machines or animals.</summary>
+    public static bool TakePay(Faction? faction) => faction is { Hidden: false } && faction.def.humanlikeFaction;
+
+    /// <summary>The silver they want: by their strength, as raiders at home do.</summary>
+    public static int Price(IncidentParms parms) => ParleyRule.Price(parms.points, ParleyRule.PayoffPerPoint, ParleyRule.PayoffLeast);
+
+    /// <summary>The silver the convoy carries, its towed trailers' too.</summary>
+    static IEnumerable<Thing> Silver(VehicleCaravan convoy) => Contracts.Carried(convoy).Where(t => t.def == ThingDefOf.Silver);
+
+    /// <summary>The chance they take it, from the convoy's best speaker; 0 with nobody aboard to speak.</summary>
+    public static float PayChance(VehicleCaravan convoy) => BestCaravanPawnUtility.FindBestDiplomat(convoy) is { } speaker
+        ? (float)ParleyRule.Chance(speaker.GetStatValue(StatDefOf.NegotiationAbility), ParleyRule.BaseChance, ParleyRule.ChancePerNegotiation) : 0f;
+
+    /// <summary>Why they cannot be paid now, in-world, or null.</summary>
+    static string? PayRefusal(VehicleCaravan convoy, IncidentParms parms)
+    {
+        if (BestCaravanPawnUtility.FindBestDiplomat(convoy) == null) return "PhobosAmbush_PayNobody".Translate().Resolve();
+        int have = Stacks.Count(Silver(convoy));
+        return have < Price(parms) ? "PhobosAmbush_PayShort".Translate(have.Named("HAVE")).Resolve() : null;
+    }
 
     /// <summary>Whether this ambush asks the player first: a convoy of the player's vehicles on the move, with the setting on.</summary>
     public static bool Offers(IncidentParms parms) =>
@@ -181,13 +226,16 @@ public static class AmbushChoices
 
     /// <summary>
     /// Asks the player, holding the game's ambush until they choose. The game's dialog cannot be closed but by an option (no cancel, no
-    /// accept key), and it closes before the option's action runs, so the choice is made only in the options' actions.
+    /// accept key), and it closes before the option's action runs, so the choice is made only in the options' actions. False when nobody could
+    /// lie in wait, and the game's ambush is to run as it would.
     /// </summary>
-    public static void Offer(IncidentWorker_Ambush worker, IncidentParms parms)
+    public static bool Offer(IncidentWorker_Ambush worker, IncidentParms parms)
     {
+        if (!ChooseAmbushers(worker, parms)) return false;
         var convoy = (VehicleCaravan)parms.target;
         Odds odds = OddsFor(convoy);
-        string who = parms.faction?.Name ?? "PhobosAmbush_Animals".Translate().Resolve();
+        Faction? ambushers = parms.faction;
+        string who = ambushers?.Name ?? (worker is IncidentWorker_Ambush_ManhunterPack ? "PhobosAmbush_Animals" : "PhobosAmbush_Unknown").Translate().Resolve();
         string text = "PhobosAmbush_Text".Translate(convoy.LabelCap.Named("CONVOY"), who.Named("WHO")).Resolve();
         if (odds.WarnedOnRoadBy is { } road)
         {
@@ -201,6 +249,7 @@ public static class AmbushChoices
             if (Seen.Wants("vehicles.radio-reach", convoy.VehiclesListForReading.FirstOrDefault(), "warned"))
                 Seen.Note("vehicles.radio-reach", convoy.VehiclesListForReading.FirstOrDefault(), "ambush warned", "warned");
         }
+        if (TakePay(ambushers)) text += "\n\n" + "PhobosAmbush_PayText".Translate(who.Named("WHO")).Resolve();
         var node = new DiaNode(text);
         DiaOption Option(string label, AmbushChoice choice)
         {
@@ -209,20 +258,30 @@ public static class AmbushChoices
                 resolveTree = true,
                 action = () => Choose(worker, parms, choice),
             };
-            if (choice != AmbushChoice.Fight && odds.Stuck != null) option.Disable(odds.Stuck);
+            // Paying needs nobody to drive: a convoy with a wreck in it may still buy its way out.
+            string? refused = choice switch
+            {
+                AmbushChoice.Fight => null,
+                AmbushChoice.Pay => PayRefusal(convoy, parms),
+                _ => odds.Stuck,
+            };
+            if (refused != null) option.Disable(refused);
             return option;
         }
         node.options.Add(Option("PhobosAmbush_Fight".Translate().Resolve(), AmbushChoice.Fight));
         node.options.Add(Option("PhobosAmbush_DriveThrough".Translate(odds.DriveThrough.ToStringPercent().Named("CHANCE")).Resolve(), AmbushChoice.DriveThrough));
         node.options.Add(Option("PhobosAmbush_TurnBack".Translate(odds.TurnBack.ToStringPercent().Named("CHANCE"),
             AmbushRule.TurnBackHoldHours.ToString("0").Named("HOURS")).Resolve(), AmbushChoice.TurnBack));
+        if (TakePay(ambushers))
+            node.options.Add(Option("PhobosAmbush_Pay".Translate(Price(parms).Named("SILVER"), PayChance(convoy).ToStringPercent().Named("CHANCE")).Resolve(), AmbushChoice.Pay));
         Find.WindowStack.Add(new Dialog_NodeTree(node, delayInteractivity: true, radioMode: false, "PhobosAmbush_Title".Translate().Resolve()));
+        return true;
     }
 
     /// <summary>
     /// The player's choice. To fight is the game's ambush. A way out rolls <b>the named roll "drive through or turn back"</b> once, at
     /// <see cref="OddsFor"/>: getting through keeps the convoy's way; turning back stops it and holds it <see cref="AmbushRule.TurnBackHoldHours"/>
-    /// hours; a failed roll is the game's ambush.
+    /// hours; a failed roll is the game's ambush. To pay rolls <b>"they take the silver"</b> once, at <see cref="PayChance"/>; refused, no silver is lost.
     /// </summary>
     public static void Choose(IncidentWorker_Ambush worker, IncidentParms parms, AmbushChoice choice)
     {
@@ -233,14 +292,22 @@ public static class AmbushChoices
             return;
         }
         Odds odds = OddsFor(convoy);
-        float chance = choice == AmbushChoice.DriveThrough ? odds.DriveThrough : odds.TurnBack;
+        bool pay = choice == AmbushChoice.Pay;
+        if (pay && PayRefusal(convoy, parms) is { } refusal)
+        {
+            Messages.Message(refusal, convoy, MessageTypeDefOf.RejectInput, historical: false);
+            RunGameAmbush(worker, parms);
+            return;
+        }
+        float chance = pay ? PayChance(convoy) : choice == AmbushChoice.DriveThrough ? odds.DriveThrough : odds.TurnBack;
         bool away = Rand.Chance(chance);
         VehicleSystemsMod.Logger.Debug("Ambush on " + convoy.LabelCap + ": " + choice + " at " + chance.ToStringPercent() + ", " + (away ? "got away" : "caught"));
         if (Seen.Wants("vehicles.road-ambush", convoy.VehiclesListForReading.FirstOrDefault(), choice.ToString()))
             Seen.Note("vehicles.road-ambush", convoy.VehiclesListForReading.FirstOrDefault(), chance.ToStringPercent() + ", " + (away ? "away" : "caught"), choice.ToString());
         if (!away)
         {
-            Messages.Message("PhobosAmbush_Caught".Translate(convoy.LabelCap.Named("CONVOY")).Resolve(), convoy, MessageTypeDefOf.ThreatBig, historical: false);
+            Messages.Message((pay ? "PhobosAmbush_PayRefused".Translate((parms.faction?.Name ?? "").Named("WHO")) : "PhobosAmbush_Caught".Translate(convoy.LabelCap.Named("CONVOY")))
+                .Resolve(), convoy, MessageTypeDefOf.ThreatBig, historical: false);
             RunGameAmbush(worker, parms);
             return;
         }
@@ -250,19 +317,32 @@ public static class AmbushChoices
             // (Framework 0.398.1: stopping its pather threw the route away).
             WorldComponent_PhobosRoadWork.Current?.Hold(convoy, Find.TickManager.TicksGame + (int)(AmbushRule.TurnBackHoldHours * GenDate.TicksPerHour), RoadGround.HoldAmbush, null);
         }
-        string text = choice == AmbushChoice.DriveThrough
-            ? "PhobosAmbush_DroveThrough".Translate(convoy.LabelCap.Named("CONVOY"), RunGauntlet(convoy).Named("HITS")).Resolve()
-            : "PhobosAmbush_TurnedBack".Translate(convoy.LabelCap.Named("CONVOY"), AmbushRule.TurnBackHoldHours.ToString("0").Named("HOURS")).Resolve();
+        string text = choice switch
+        {
+            AmbushChoice.Pay => "PhobosAmbush_Paid".Translate(convoy.LabelCap.Named("CONVOY"), Stacks.Spend(Silver(convoy), Price(parms)).Named("SILVER"),
+                (parms.faction?.Name ?? "").Named("WHO")).Resolve(),
+            AmbushChoice.DriveThrough => "PhobosAmbush_DroveThrough".Translate(convoy.LabelCap.Named("CONVOY"), RunGauntlet(convoy).Named("HITS")).Resolve(),
+            _ => "PhobosAmbush_TurnedBack".Translate(convoy.LabelCap.Named("CONVOY"), AmbushRule.TurnBackHoldHours.ToString("0").Named("HOURS")).Resolve(),
+        };
         Messages.Message(text, convoy, MessageTypeDefOf.PositiveEvent, historical: true);
-        foreach (VehiclePawn vehicle in convoy.VehiclesListForReading)
-            VehicleStory.Of(vehicle, RoadWorkDefOf.PhobosLog_AmbushEscaped, detail: (choice == AmbushChoice.DriveThrough ? "PhobosAmbush_LogDrove" : "PhobosAmbush_LogTurned").Translate().Resolve());
+        string how = (choice switch
+        {
+            AmbushChoice.Pay => "PhobosAmbush_LogPaid".Translate(),
+            AmbushChoice.DriveThrough => "PhobosAmbush_LogDrove".Translate(),
+            _ => "PhobosAmbush_LogTurned".Translate(),
+        }).Resolve();
+        foreach (VehiclePawn vehicle in convoy.VehiclesListForReading) VehicleStory.Of(vehicle, RoadWorkDefOf.PhobosLog_AmbushEscaped, detail: how);
     }
 
     static void RunGameAmbush(IncidentWorker_Ambush worker, IncidentParms parms)
     {
         running = true;
         try { GameAmbush?.Invoke(worker, new object[] { parms }); }
-        finally { running = false; }
+        finally
+        {
+            running = false;
+            lyingInWait = null;
+        }
     }
 
     /// <summary>Whether a convoy that turned back is still waiting (read by the caravan's move check: off a map only, and only while any wait).</summary>
@@ -281,8 +361,25 @@ public static class AmbushChoicePatch
 {
     public static bool Prefix(IncidentWorker_Ambush __instance, IncidentParms parms, ref bool __result)
     {
-        if (!AmbushChoices.Offers(parms)) return true;
-        AmbushChoices.Offer(__instance, parms);
+        if (!AmbushChoices.Offers(parms) || !AmbushChoices.Offer(__instance, parms)) return true;
+        __result = true;
+        return false;
+    }
+}
+
+/// <summary>
+/// The ambush that comes is by those the player was told of (Framework 0.415.0). The game's ambush chooses its faction as it makes the attackers,
+/// and has no way to be given one, so while that ambush runs from our choice its chooser answers with the faction already chosen; at any
+/// other time this does nothing. First, so another mod's change to the chooser cannot choose again.
+/// </summary>
+[HarmonyPatch(typeof(PawnGroupMakerUtility), nameof(PawnGroupMakerUtility.TryGetRandomFactionForCombatPawnGroup))]
+public static class AmbushFactionPatch
+{
+    [HarmonyPriority(Priority.First)]
+    public static bool Prefix(ref Faction faction, ref bool __result)
+    {
+        if (AmbushChoices.Decided is not { } decided) return true;
+        faction = decided;
         __result = true;
         return false;
     }
