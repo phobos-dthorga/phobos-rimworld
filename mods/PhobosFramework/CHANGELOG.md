@@ -25,6 +25,30 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.407.0] - 2026-12-03 - Draft
+
+Crewless trucks go where you right-click (the owner's report of 3 Dec 2026, two trucks that would not leave a town). Not yet tested in game.
+
+### Added
+
+- **Send a truck with nobody aboard by right-clicking on the world map.** Select one or several and right-click a place, as with any caravan. Each vehicle
+  needs a working route kit or remote control kit. With D'thorga Radio Framework 0.146.0 a colonist is called to tell it by radio; without that mod the truck
+  goes by itself. It says why when it cannot go, and goes once it can.
+- **On the road it keeps to radio reach** by the supply runs' two settings: out of reach it holds, carries on or turns back to where it was sent from.
+
+### Changed
+
+- **A supply run takes your own orders.** Right-click one of its stops and it goes there now. Right-click anywhere else and the run ends, its stops kept.
+
+### Fixed
+
+- **Two crewless trucks stood for ever after trading**: a right-click marked them as travelling with nobody to drive, and the supply run started afterwards
+  waited for that journey to end. Trucks stuck like this in a save go again by themselves: a run to its stop, others once somebody radios them.
+
+### For modders
+
+- IConvoyReachSource has AskOrder, with a default answer, so a radio tie-in written for an earlier version still works.
+
 ## [0.406.0] - 2026-12-03 - Draft
 
 Work passed on to mechanoids. Nothing a player sees changes by this mod alone. Not yet tested in game.

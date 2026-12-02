@@ -239,6 +239,8 @@ public sealed class CompPhobosSupplyRun : VehicleComp
             Messages.Message(why, Vehicle, MessageTypeDefOf.RejectInput, false);
             return;
         }
+        // Framework 0.407.0: on its way somewhere else by an earlier order, it is the run's from now.
+        if (Vehicle.GetVehicleCaravan() is { vehiclePather: { Moving: true } pather }) pather.StopDead();
         running = true;
         at = -1;
         waitUntil = -1;
@@ -299,12 +301,9 @@ public sealed class CompPhobosSupplyRun : VehicleComp
         if (!RemoteControl.CrewDrives(Vehicle) && !RouteControl.KitWorks(Vehicle)) return "PhobosSupplyRun_WaitNoDriver".Translate().Resolve();
         if (Vehicle.CompFueledTravel is { EmptyTank: true }) return "PhobosSupplyRun_WaitNoFuel".Translate().Resolve();
         if (convoy != null && !RemoteControl.CrewDrives(Vehicle) && ConvoyRadio.Available && !ConvoyRadio.InTouch(convoy))
-            return (FlatBattery ? "PhobosSupplyRun_WaitFlat" : "PhobosSupplyRun_WaitNoReach").Translate().Resolve();
+            return RoadOrders.SilentWhy(Vehicle);
         return null;
     }
-
-    /// <summary>Its battery is too low to start its engine: what keeps a crewless truck silent as well, its radio dead with it.</summary>
-    bool FlatBattery => Vehicle.GetComp<CompPhobosVehicleSystems>() is { StartRefusal: not null } systems && systems.JumpStartNeed() != null;
 
     void LookOnMap()
     {
@@ -554,6 +553,12 @@ public sealed class CompPhobosSupplyRun : VehicleComp
         }
         if (at < 0 || at >= stops.Count) at = Mathf.Max(0, stops.FindIndex(s => s.tile == convoy.Tile));
         bool moving = convoy.vehiclePather.Moving;
+        // Framework 0.407.0: on its way by the player's own order, which a crewless truck had stood waiting on for ever.
+        if (moving)
+        {
+            TakeHandOrder(convoy);
+            if (!running) return;
+        }
         if (convoy.Tile != leaving) leaving = PlanetTile.Invalid;
         // Framework 0.404.0 (the owner's report of 3 Dec 2026): sent back by hand to one of its stops, it has arrived there and stays its time.
         // Before, it was taken as stopped short of the stop it had been making for, and drove off again at once.
@@ -594,7 +599,7 @@ public sealed class CompPhobosSupplyRun : VehicleComp
             if (!ConvoyRadio.InTouch(convoy))
             {
                 // Framework 0.404.0: the battery, not the distance, when that is why nobody hears it.
-                if (FlatBattery) Waits("PhobosSupplyRun_WaitFlat".Translate().Resolve());
+                if (RoadOrders.FlatBattery(Vehicle)) Waits("PhobosSupplyRun_WaitFlat".Translate().Resolve());
                 return;
             }
             heldForLink = false;
@@ -645,6 +650,50 @@ public sealed class CompPhobosSupplyRun : VehicleComp
         }
         crewless = !RemoteControl.CrewDrives(Vehicle);
         Head(convoy, Next);
+    }
+
+    /// <summary>
+    /// The player's own order to a convoy on its run (Framework 0.407.0; the owner's report of 3 Dec 2026, two crewless trucks that would go nowhere
+    /// after trading): to one of its stops, that is where the run goes now, crewless as it would; to anywhere else, the run ends, its stops kept,
+    /// and the order stands. Nothing while it drives its own leg.
+    /// </summary>
+    internal void TakeHandOrder(VehicleCaravan convoy)
+    {
+        PlanetTile to = convoy.vehiclePather.Destination;
+        bool itsLeg = at >= 0 && at < stops.Count && stops[at].tile == to;
+        bool driven = crewless || RemoteControl.CrewDrives(Vehicle);
+        if (itsLeg && driven) return;
+        int stop = itsLeg ? at : stops.FindIndex(s => s.tile == to);
+        if (stop != at)
+        {
+            if (tradeAsk != null) tradeAsk.Withdrawn = true;
+            tradeAsk = null;
+            tradeWhy = null;
+            tradeAsked = false;
+            waitUntil = -1;
+            waitingWhy = null;
+            heldForLink = false;
+        }
+        if (stop < 0)
+        {
+            running = false;
+            Messages.Message("PhobosSupplyRun_EndedByHand".Translate(Vehicle.LabelShort.Named("VEHICLE")), convoy, MessageTypeDefOf.NeutralEvent, false);
+            if (Seen.Wants("vehicles.supply-run", Vehicle, "ended-by-hand")) Seen.Note("vehicles.supply-run", Vehicle, null, "ended-by-hand");
+            if (crewless) RoadOrders.TakeOver(convoy);
+            crewless = false;
+            return;
+        }
+        if (stop != at) leaving = convoy.Tile;
+        at = stop;
+        if (driven) return;
+        if (LeaveRefusal(convoy) is { } why)
+        {
+            Waits(why);
+            return;
+        }
+        crewless = true;
+        waitingWhy = null;
+        if (Seen.Wants("vehicles.supply-run", Vehicle, "by-hand")) Seen.Note("vehicles.supply-run", Vehicle, stops[at].Label, "by-hand");
     }
 
     void LostLink(VehicleCaravan convoy, string key)

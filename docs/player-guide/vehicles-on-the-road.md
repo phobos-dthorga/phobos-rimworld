@@ -442,13 +442,30 @@ load as a gift** or only waits. **Start the run** and it goes round and round.
 - **At a colony, give its stop a loading list** (in **Its stops**, pick the stop, then **Loading list**): your people carry those
   things to it while it waits, less what it already carries. **It leaves as soon as all of it is loaded, or with part of it when its
   waiting time is up**, and says which. Fetching is from depots.
+- **At a colony it parks to be loaded** (from Framework 0.335.0): beside the things on its loading list, or by your nearest
+  stockpile when it delivers. **Its stops**, then the stop, then **Where it parks here**, picks the spot yourself. If it cannot get
+  there, it waits where it stands.
 - **At a friendly town, with nobody aboard, it trades by radio** (needs D'thorga Radio Framework): your best negotiator whose radio
-  reaches the town's radio or the truck's is called to a station, or answers from a caravan's radio, and a **letter** opens the game's
+  reaches the town's radio or the truck's takes the call (on a hand-held, at a station or from a caravan), and a **letter** opens the game's
   trade window. **What you sell comes out of the truck; what you buy goes into it**, and anything that does not fit waits in a **depot at
   the town**, taken back on the next visit. People and animals are not traded this way. If nobody trades during its wait, it goes on and
   says why. More in the radio chapter, [Trading by radio](radio.md#trading-by-radio-from-0136).
 - **Any convoy at a friendly town can call it** (from Framework 0.404.0, with D'thorga Radio Framework), not only one on a run: select it on the
   world map and press **Call**, with the town's name.
+
+### Sending a truck with nobody aboard
+
+**Select it on the world map and right-click where it should go**, as any caravan (from Framework 0.407.0). Select several and send them together.
+
+- **Every vehicle in it needs a working route kit or remote control kit**, fuel, and some charge in its battery.
+- **With D'thorga Radio Framework, somebody tells it by radio.** Anyone free will do, and they are called by themselves: on their **hand-held** where they
+  stand if it reaches a station that can carry the call on, else from a caravan's radio, else by walking to a station. They are free again at once.
+  Without that mod, or with its setting off, the truck goes by itself (with the mod, only in radio reach of home).
+- **If it cannot go, a message and its own panel say why**: no radio reaches it, nobody is free, its battery is flat, the kit is broken. It goes as soon as that changes.
+- **On the road it keeps to radio reach** by the supply runs' two settings: out of reach it **holds** (the default), **carries on** or **turns back**.
+- **On a supply run**: right-click one of its own stops and the run goes there now. Right-click **anywhere else and the run ends**, its stops kept;
+  **Start the run** takes it up again.
+- **Trucks with nobody aboard in a convoy that has people** still wait for drivers.
 
 ### Help from a friendly town
 
@@ -469,9 +486,6 @@ world map and press **Ask the townsfolk**.
 - **Repairs**: the first waiting one whose **parts are aboard**, in a game hour, by a mechanic with Construction 10. Work that needs a tuning rig
   stays for home. Ask again for the next.
 - **The same button stops work in hand.** What it cannot do now, the list says why.
-- **At a colony it parks to be loaded** (from Framework 0.335.0): beside the things on its loading list, or by your nearest
-  stockpile when it delivers. **Its stops**, then the stop, then **Where it parks here**, picks the spot yourself. If it cannot get
-  there, it waits where it stands.
 
 ### The ground: bogging and grit
 

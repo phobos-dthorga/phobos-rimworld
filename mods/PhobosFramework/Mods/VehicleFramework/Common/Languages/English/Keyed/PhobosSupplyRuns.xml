@@ -37,6 +37,7 @@
   <!-- What it does -->
   <PhobosSupplyRun_Started>{VEHICLE} sets off on its supply run of {COUNT} stops.</PhobosSupplyRun_Started>
   <PhobosSupplyRun_Stopped>{VEHICLE}'s supply run is stopped.</PhobosSupplyRun_Stopped>
+  <PhobosSupplyRun_EndedByHand>{VEHICLE} is sent somewhere that is not one of its stops, so its supply run is ended. Its stops are kept for next time.</PhobosSupplyRun_EndedByHand>
   <PhobosSupplyRun_Waits>{VEHICLE}'s supply run waits: {REASON}</PhobosSupplyRun_Waits>
   <PhobosSupplyRun_Deliver>{VEHICLE} delivered its load at {PLACE}: {COUNT} things.</PhobosSupplyRun_Deliver>
   <PhobosSupplyRun_Fetch>{VEHICLE} fetched {COUNT} things from {PLACE}.</PhobosSupplyRun_Fetch>

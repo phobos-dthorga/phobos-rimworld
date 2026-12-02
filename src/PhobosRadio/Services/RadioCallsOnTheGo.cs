@@ -58,6 +58,9 @@ public abstract class RadioCallOnTheGo : IExposable
     /// <summary>The kind's own reason to end now (the one called away, the contest over), or null.</summary>
     protected internal virtual string? Holds() => null;
 
+    /// <summary>The player hung it up from the hand-held's button: told just before it ends.</summary>
+    protected internal virtual void HungUp() { }
+
     /// <summary>The call has ended: <paramref name="done"/> when it ran its time or finished, false when its route broke or it was hung up.</summary>
     protected internal abstract void Ended(bool done);
 
@@ -158,7 +161,9 @@ public static class RadioCallsOnTheGo
     /// <summary>The player hung up this colonist's call, from their hand-held's button.</summary>
     public static void HangUp(Pawn pawn)
     {
-        if (Of(pawn) is { } call) End(call, done: false, why: null);
+        if (Of(pawn) is not { } call) return;
+        call.HungUp();
+        End(call, done: false, why: null);
     }
 
     /// <summary>Ends this colonist's call quietly, as done: its owner ended it (advice the carer finished).</summary>

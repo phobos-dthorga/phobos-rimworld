@@ -10,12 +10,14 @@ namespace Phobos.Radio.Work;
 public static class TradeByRadioDefOf
 {
     public static JobDef PhobosRadio_TradeByRadio = null!;
+    /// <summary>Sending a convoy with nobody aboard on its way (Radio 0.146.0): the same job at the desk, its own words.</summary>
+    public static JobDef PhobosRadio_SendByRadio = null!;
 
     static TradeByRadioDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(TradeByRadioDefOf));
 }
 
 /// <summary>
-/// Calls the colonist the duty list chose to the station for a trade by radio (Radio 0.136.0; docs/development/autonomous-vehicles.md, step
+/// Calls the colonist the duty list chose to the station for a trade by radio, or to send a vehicle on its way (Radio 0.136.0, 0.146.0; docs/development/autonomous-vehicles.md, step
 /// 11; the owner's card of 1 Dec 2026: "as a doctor to a patient"). It sits right after the game's emergency work in the colonist think tree
 /// (Patches/TradeByRadio.xml), so ordinary work gives way, while sleep, starvation, a fight and the draft come first.
 /// <para>Cost: one dictionary lookup a think pass, nothing allocated, while nobody is called.</para>
@@ -27,9 +29,9 @@ public class JobGiver_PhobosRadioTrade : ThinkNode_JobGiver
 
     protected override Job? TryGiveJob(Pawn pawn)
     {
-        if (RadioDuties.CalledTo(pawn) is not { Station: { Spawned: true } station } || station.Map != pawn.Map) return null;
+        if (RadioDuties.DeskOf(pawn) is not { Spawned: true } station || station.Map != pawn.Map) return null;
         if (station.IsForbidden(pawn) || !RadioSeats.CanSit(pawn, station)) return null;
-        Job job = JobMaker.MakeJob(TradeByRadioDefOf.PhobosRadio_TradeByRadio, station);
+        Job job = JobMaker.MakeJob(RadioDuties.CalledTo(pawn)!.Job, station);
         job.expiryInterval = StintTicks;
         job.checkOverrideOnExpire = true;
         return job;
@@ -37,7 +39,7 @@ public class JobGiver_PhobosRadioTrade : ThinkNode_JobGiver
 }
 
 /// <summary>
-/// A colonist on the line for a trade by radio (Radio 0.136.0): they walk to the station, sit, take a channel, and hold the line while the
+/// A colonist on the line for a trade by radio (Radio 0.136.0), or sending a vehicle on its way, which is over at a word (0.146.0): they walk to the station, sit, take a channel, and hold the line while the
 /// vehicle waits at the town; seated, the duty list counts them on the line and sends its letter once. The job ends when the trade is over
 /// or someone else is called; leaving takes them off the line until they are back.
 /// </summary>
@@ -49,7 +51,7 @@ public class JobDriver_PhobosRadioTrade : JobDriver_PhobosAtDesk, IRadioDeskCall
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        this.FailOn(() => !RadioFlare.Works(job.targetA.Thing) || RadioDuties.CalledTo(pawn)?.Station != job.targetA.Thing);
+        this.FailOn(() => !RadioFlare.Works(job.targetA.Thing) || RadioDuties.DeskOf(pawn) != job.targetA.Thing);
         yield return GoToDesk();
         Toil line = Seated("PhobosRadio_TradeByRadio", () =>
         {

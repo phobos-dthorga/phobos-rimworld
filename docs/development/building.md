@@ -129,7 +129,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFactory.Hygiene` | 4 | 0 | 0 | 0 |
 | `PhobosFarming` | 5 | 0 | 0 | 0 |
 | `PhobosFramework` | 18 | 4 | 1 | 0 |
-| `PhobosFramework.Vehicles` | 125 | 18 | 0 | 0 |
+| `PhobosFramework.Vehicles` | 126 | 18 | 0 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Rimefeller` | 1 | 0 | 0 | 0 |
@@ -154,7 +154,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 1 | 0 | 0 | 0 |
 
-229 patched methods named in attributes, 33 patch classes that find their target by name (`TargetMethod`), and 28 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+230 patched methods named in attributes, 33 patch classes that find their target by name (`TargetMethod`), and 28 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -229,7 +229,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework.Vehicles</code>: 125 patched methods, 18 by name</summary>
+<details><summary><code>PhobosFramework.Vehicles</code>: 126 patched methods, 18 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework.Vehicles/`) |
 | --- | --- | --- |
@@ -311,6 +311,7 @@ Every HarmonyPatch attribute was read.
 | `TransferableVehicleWidget.CanCaravan` | postfix | `Hitch/CaravanForming.cs` |
 | `TurretShotReport.HitReportFor` | postfix | `Service/TurretPacePatches.cs` |
 | `VehicleCaravan.Notify_MemberDied` | prefix | `Service/LostConvoys.cs` |
+| `VehicleCaravan_PathFollower.StartPath` | prefix, postfix | `Remote/RoadOrders.cs` |
 | `VehicleCaravanPathingHelper.EstimatedTicksToArrive` | prefix, postfix, finalizer | `Camp/NightDriving.cs` |
 | `VehicleCaravanTicksPerMoveUtility.GetTicksPerMove` | postfix | `Service/Patches.cs` |
 | `VehicleComponent.ApplyEMPDamage` | prefix, postfix, finalizer | `Service/VehicleEmp.cs` |

@@ -534,12 +534,14 @@ public static class RemoteControlOperatorsPatch
 
 /// <summary>
 /// Whether we drive a vehicle with nobody aboard off the map (Framework 0.400.1, one place for it): an aircraft flying its round by its
-/// optionally piloted kit (0.310.0), or a truck on its supply run by its route kit (0.329.0). Each reads one saved field of its comp.
+/// optionally piloted kit (0.310.0), a truck on its supply run by its route kit (0.329.0), or a convoy sent on its way by an order given by
+/// radio (0.407.0). Each reads a saved field or two.
 /// </summary>
 public static class CrewlessOnTheRoad
 {
     public static bool Drives(VehiclePawn vehicle) =>
-        vehicle.GetComp<CompPhobosRound>() is { FliesCrewless: true } || vehicle.GetComp<CompPhobosSupplyRun>() is { DrivesCrewless: true };
+        vehicle.GetComp<CompPhobosRound>() is { FliesCrewless: true } || vehicle.GetComp<CompPhobosSupplyRun>() is { DrivesCrewless: true }
+        || RoadOrders.Drives(vehicle);
 
     /// <summary>Whether every vehicle of this caravan is one we drive with nobody aboard, so nobody aboard need be up and well to move it.</summary>
     public static bool Convoy(Caravan caravan)

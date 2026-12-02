@@ -448,7 +448,9 @@ Only a colonist with no hand-held in touch still walks to a desk.
 
 - **Who is called**: the colonist with the best trade price who can talk and hear, and whose radio **reaches the town's radio or the
   vehicle's** (through relays): at a station on **any of your maps**, or in a **caravan** with a radio, who is on the line at once.
-  Towns whose faction keeps no radio can still trade through the vehicle's own set.
+- **On a hand-held there is no walk** (from 0.146.0): if the colonist's hand-held reaches a station, straight or through repeaters, and that station can reach the
+  town or the vehicle and has a channel free, they take the call where they are and go on working. Its **Radio calls** button hangs up.
+- Towns whose faction keeps no radio can still trade through the vehicle's own set.
 - **They drop ordinary work** to go, as a doctor does for a patient, but **never sleep, food, a fight or the draft**. Too tired or hungry
   on the line, they leave, and the next best is called.
 - **A letter says they are on the line**; its **Trade by radio** button opens the game's own trade window, for as long as the vehicle
@@ -463,8 +465,10 @@ Only a colonist with no hand-held in touch still walks to a desk.
   [help from a friendly town](vehicles-on-the-road.md#help-from-a-friendly-town).
 - **Nobody reaches, or nobody is free**: the vehicle goes on after its wait and says why. A **relay** or a better aerial is the first
   answer to reach.
-- **Setting**: **Colonists trade by radio for crewless vehicles** (on by default; the network's calls in the radio's settings). Off,
-  those stops only wait.
+- **Sending a vehicle on its way** works the same (from 0.146.0): right-click a place for a truck with nobody aboard, and anyone free who reaches it by radio sends it.
+  More in [sending a truck with nobody aboard](vehicles-on-the-road.md#sending-a-truck-with-nobody-aboard).
+- **Setting**: **Colonists trade for and send crewless vehicles by radio** (on by default; the network's calls in the radio's settings). Off,
+  those stops only wait, and a truck with nobody aboard sets off by itself only in reach of home.
 
 ## Radio watch and standing orders (from 0.73.0)
 

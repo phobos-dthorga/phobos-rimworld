@@ -140,6 +140,9 @@ public sealed class ConvoyReachSource : IConvoyReachSource
     public string? AskTrade(Phobos.Framework.Trade.RemoteTradeAsk ask) =>
         RadioDuties.Ask(ask, () => TradeEnds(ask));
 
+    /// <summary>The player's order to a convoy with nobody aboard (Radio 0.146.0): onto the same duty list.</summary>
+    public string? AskOrder(RoadOrder order) => RadioDuties.Ask(new OrderDuty(order));
+
     public string? TradeRefusal() => RadioDuties.TradeRefusal();
 
     /// <summary>Radio 0.140.0 (docs/development/town-help-by-radio.md): the convoy's own buttons ask the duty list, as the letter does.</summary>

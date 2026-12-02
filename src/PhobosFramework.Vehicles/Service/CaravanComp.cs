@@ -41,9 +41,32 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
     /// <summary>How many bought things that did not fit the player has been told of. Never saved.</summary>
     internal int CallLeftTold;
 
+    /// <summary>With nobody aboard, it was sent on its way by the player's order, given by radio (Framework 0.407.0, <see cref="RoadOrders"/>). Saved.</summary>
+    public bool SentByRadio;
+
+    /// <summary>So sent, it drove out of radio reach and holds where it is, its route kept. Saved.</summary>
+    public bool HeldForLink;
+
+    /// <summary>So sent, nothing more is asked of its radio link this trip. Saved.</summary>
+    public bool GoesAlone;
+
+    /// <summary>Where it was when it was sent: where it turns back to, if it is set to. Saved.</summary>
+    public RimWorld.Planet.PlanetTile SentFrom = RimWorld.Planet.PlanetTile.Invalid;
+
+    /// <summary>The order waiting for someone on a radio, and why it waits; asked again at the next look after a load. Never saved.</summary>
+    internal RoadOrder? Order;
+    internal string? OrderWhy;
+
+    /// <summary>An order was just given: looked at from the next tick. Never saved.</summary>
+    internal bool LookSoon;
+
     public override void PostExposeData()
     {
         base.PostExposeData();
+        Scribe_Values.Look(ref SentByRadio, "PhobosCaravan_SentByRadio");
+        Scribe_Values.Look(ref HeldForLink, "PhobosCaravan_HeldForLink");
+        Scribe_Values.Look(ref GoesAlone, "PhobosCaravan_GoesAlone");
+        Scribe_Values.Look(ref SentFrom, "PhobosCaravan_SentFrom", RimWorld.Planet.PlanetTile.Invalid);
         Scribe_Values.Look(ref RunEngines, "PhobosCaravan_RunEngines");
         Scribe_Values.Look(ref RunBySelf, "PhobosCaravan_RunBySelf");
         Scribe_Values.Look(ref BlockedTicks, "PhobosCaravan_BlockedTicks");
@@ -88,6 +111,8 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
             // Framework 0.317.0 (EM30, EM34): the running survey and the water bore, each on its own line.
             lines.AddRange(RoadWork.InspectLines(caravan));
         }
+        // Framework 0.407.0: waiting for its order by radio, or driving by one.
+        if (RoadOrders.InspectLine(this) is { } order) lines.Add(order);
         // Framework 0.397.0: running its engines at a halt.
         if (RunEngines) lines.Add((RunBySelf ? "PhobosVehicleSystems_CaravanRunEnginesSelfLine" : "PhobosVehicleSystems_CaravanRunEnginesLine").Translate().Resolve());
         foreach (CompPhobosVehicleSystems comp in Comps(caravan))
@@ -161,7 +186,12 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
     /// <summary>Framework 0.137.0: the player's caravans top their tanks up from their cargo, at the rare interval, staggered by caravan.</summary>
     public override void CompTick()
     {
-        if ((Find.TickManager.TicksGame + parent.ID) % GenTicks.TickRareInterval != 0 || Caravan is not { } caravan) return;
+        bool rare = (Find.TickManager.TicksGame + parent.ID) % GenTicks.TickRareInterval == 0;
+        if ((!rare && !LookSoon) || Caravan is not { } caravan) return;
+        // Framework 0.407.0: the player's order to a convoy with nobody aboard, at once and at each look.
+        LookSoon = false;
+        if (caravan.Faction == Faction.OfPlayer) RoadOrders.Look(caravan, this);
+        if (!rare) return;
         using (PhobosTiming.Measure("caravan refuel from cargo")) CargoRefuel.Tick(caravan);
         // Framework 0.397.0: a convoy that ran its engines at a halt lets the switch go once it moves.
         if (RunEngines) CaravanIdling.Look(caravan);

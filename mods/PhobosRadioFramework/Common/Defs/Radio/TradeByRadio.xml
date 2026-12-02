@@ -13,4 +13,12 @@
     <reportString>trading by radio at TargetA.</reportString>
     <casualInterruptible>false</casualInterruptible>
   </JobDef>
+
+  <!-- Radio 0.146.0 (step 12): sending a convoy with nobody aboard where the player ordered it on the world map. -->
+  <JobDef>
+    <defName>PhobosRadio_SendByRadio</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosRadioTrade</driverClass>
+    <reportString>sending a vehicle on its way by radio at TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
 </Defs>

@@ -3,6 +3,13 @@
      nobody aboard at a friendly town. Agent-authored, held for the owner's review. -->
 <LanguageData>
   <PhobosRadioTrade_SettingOff>trading by radio is switched off.</PhobosRadioTrade_SettingOff>
+  <!-- Radio 0.146.0 (step 12): on a hand-held, and sending a vehicle on its way. -->
+  <PhobosRadioDuty_FromHandheld>their hand-held, through {STATION}</PhobosRadioDuty_FromHandheld>
+  <PhobosRadioTrade_CalledHandheld>{PAWN} takes the radio for {VEHICLE} at {PLACE} on their hand-held, through {STATION}, and goes on with their work.</PhobosRadioTrade_CalledHandheld>
+  <PhobosRadioOrder_WhyNoReach>no radio of yours reaches it, from any colony or caravan.</PhobosRadioOrder_WhyNoReach>
+  <PhobosRadioOrder_WhyNobodyFree>nobody is free to take the radio.</PhobosRadioOrder_WhyNobodyFree>
+  <PhobosRadioOrder_Called>{PAWN} is called to {STATION} to send {VEHICLE} on its way by radio.</PhobosRadioOrder_Called>
+  <PhobosRadioOrder_Joined>{PAWN}, already called to the radio, sends {VEHICLE} on its way too.</PhobosRadioOrder_Joined>
   <PhobosRadioTrade_WhyNoReach>no radio of yours reaches the town or the vehicle, from any colony or caravan.</PhobosRadioTrade_WhyNoReach>
   <PhobosRadioTrade_WhyNobodyFree>nobody able to talk trade was free to take the radio.</PhobosRadioTrade_WhyNobodyFree>
   <PhobosRadioTrade_Called>{PAWN} is called to {STATION} to trade by radio for {VEHICLE} at {PLACE}.</PhobosRadioTrade_Called>

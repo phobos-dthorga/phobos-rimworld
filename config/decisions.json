@@ -1,4 +1,52 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "road-order-how-much-radio",
+      "asked": "2026-12-03",
+      "from": "docs/development/autonomous-vehicles.md, step 12 (Framework 0.407.0, Radio 0.146.0)",
+      "question": "Sending a crewless truck across the world map: how much does it need from somebody on the radio?",
+      "context": "Built so far: one colonist tells it where to go and is free again at once. The truck then drives itself, with a route kit or a remote control kit, and keeps to radio reach by the supply runs' two settings.",
+      "options": [
+        {
+          "id": "one-call",
+          "label": "One call, then it drives itself",
+          "detail": "Either kit will do. As built."
+        },
+        {
+          "id": "operator-for-remote",
+          "label": "A remote-control truck needs an operator all the way",
+          "detail": "A truck with only the remote control kit keeps a colonist at a station for the whole journey, as on a map. A route kit still needs one call."
+        },
+        {
+          "id": "no-call-in-reach",
+          "label": "No call in reach of home",
+          "detail": "A truck in radio reach of home goes at once with nobody called; a colonist is called only where it is not."
+        }
+      ],
+      "lean": "one-call",
+      "why": "It is what you described, and a journey of days would take a colonist out of the colony for days."
+    },
+    {
+      "id": "road-order-ends-run",
+      "asked": "2026-12-03",
+      "from": "docs/development/autonomous-vehicles.md, step 12 (Framework 0.407.0)",
+      "question": "You send a truck on a supply run somewhere that is not one of its stops. What happens to its run?",
+      "context": "Built so far: the run ends with a message, its stops are kept, and Start the run takes it up again. An order to one of its own stops never ends it.",
+      "options": [
+        {
+          "id": "ends",
+          "label": "The run ends, its stops kept",
+          "detail": "The truck stays where you sent it until you say otherwise. As built."
+        },
+        {
+          "id": "resumes",
+          "label": "It goes there, then takes up its run again",
+          "detail": "It waits there a while (a game day, as at a town) and then drives on to its next stop by itself."
+        }
+      ],
+      "lean": "ends",
+      "why": "A truck that drives away again from where you put it is the surprise you reported on 3 December."
+    }
+  ]
 }

@@ -23,6 +23,26 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The README is slimmer**: what the mod needs, its real gotchas, what it adds with its figures, its settings and links; the
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
+## [0.146.0] - 2026-12-03 - Draft
+
+Trades and orders on a hand-held (the owner's word of 3 Dec 2026). Needs D'thorga Framework 0.407.0. Not yet tested in game.
+
+### Added
+
+- **Colonists send crewless vehicles on their way.** Right-click a place on the world map for a truck with nobody aboard, and anyone free whose radio
+  reaches it is called to send it: from where they stand, from a caravan, or by walking to a station. One colonist sends several.
+- **No walk to the station for a colonist on a hand-held.** When it reaches a station, straight or through repeaters, and that station reaches the town or the
+  truck with a channel free, they trade or send trucks from where they are and go on working. Hang up with the hand-held's Radio calls button.
+
+### Changed
+
+- **The setting for trading by radio covers sending vehicles too**, and is now called Colonists trade for and send crewless vehicles by radio. It keeps the value
+  you chose (on by default). Off, a truck with nobody aboard sets off by itself only in radio reach of home.
+
+### For modders
+
+- A new kind of duty is a class of RadioDuty given to RadioDuties.Ask: who suits it and what happens on the line; finding and calling them is shared.
+
 ## [0.145.0] - 2026-12-03 - Draft
 
 The Waterfall tab's new look
