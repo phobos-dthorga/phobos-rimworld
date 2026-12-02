@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Phobos.Framework.Effects;
 using Phobos.Framework.Rules;
 using Phobos.Radio.Services;
 using Phobos.Radio.UI;
@@ -31,7 +32,8 @@ public class CompProperties_FireControlRadar : CompProperties
     public string? dishTexPath;
     public Vector2 dishDrawSize = new(2f, 2f);
     public Vector3 dishOffset = Vector3.zero;
-    public float scanDegreesPerTick = 1.5f;
+    /// <summary>How fast it scans with nothing to track, in turns a real minute at every game speed (authored, for looks).</summary>
+    public float scanTurnsPerMinute = 10f;
 
     public CompProperties_FireControlRadar() => compClass = typeof(CompFireControlRadar);
 
@@ -61,6 +63,10 @@ public class CompFireControlRadar : ThingComp
     private float aimAngle;
     private int aimUntilTick = -1;
     private Material? dishMat;
+    private readonly TurningPart turning = new();
+
+    /// <summary>How fast a dish or a launcher's rails swing to a target, in degrees a tick (authored, for looks: the shot does not wait for them).</summary>
+    internal const float AimDegreesPerTick = 3f;
 
     public CompProperties_FireControlRadar Props => (CompProperties_FireControlRadar)props;
 
@@ -155,10 +161,10 @@ public class CompFireControlRadar : ThingComp
         base.PostDraw();
         if (Props.dishTexPath.NullOrEmpty()) return;
         dishMat ??= MaterialPool.MatFrom(Props.dishTexPath, ShaderDatabase.Cutout);
-        int now = Find.TickManager.TicksGame;
-        float angle = !Working ? parent.thingIDNumber * 37f % 360f
-            : now <= aimUntilTick ? aimAngle
-            : (now * Props.scanDegreesPerTick + parent.thingIDNumber * 37f) % 360f;
+        float startsAt = parent.thingIDNumber * 37f;
+        float angle = !Working ? turning.Rest(startsAt)
+            : Find.TickManager.TicksGame <= aimUntilTick ? turning.Follow(parent, aimAngle, AimDegreesPerTick)
+            : turning.Spin(parent, startsAt, Props.scanTurnsPerMinute);
         Vector3 pos = parent.DrawPos + Props.dishOffset;
         pos.y = AltitudeLayer.BuildingOnTop.AltitudeFor();
         var matrix = Matrix4x4.TRS(pos, Quaternion.AngleAxis(angle, Vector3.up), new Vector3(Props.dishDrawSize.x, 1f, Props.dishDrawSize.y));
@@ -276,6 +282,7 @@ public class CompSamLauncher : ThingComp
     private int nextLaunchTick;
     private float aimAngle;
     private Material? railsMat;
+    private readonly TurningPart turning = new();
     private Material? missileMat;
 
     public CompProperties_SamLauncher Props => (CompProperties_SamLauncher)props;
@@ -334,7 +341,7 @@ public class CompSamLauncher : ThingComp
         base.PostDraw();
         if (Props.railsTexPath.NullOrEmpty()) return;
         railsMat ??= MaterialPool.MatFrom(Props.railsTexPath, ShaderDatabase.Cutout);
-        Quaternion turn = Quaternion.AngleAxis(aimAngle, Vector3.up);
+        Quaternion turn = Quaternion.AngleAxis(turning.Follow(parent, aimAngle, CompFireControlRadar.AimDegreesPerTick), Vector3.up);
         Vector3 pos = parent.DrawPos + Props.railsOffset;
         pos.y = AltitudeLayer.BuildingOnTop.AltitudeFor();
         Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, turn, new Vector3(Props.railsDrawSize.x, 1f, Props.railsDrawSize.y)), railsMat, 0);

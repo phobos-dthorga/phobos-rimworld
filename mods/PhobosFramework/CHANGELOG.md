@@ -16,6 +16,18 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.416.1] - 2026-12-03 - Draft
+
+A shared way to draw a part that turns, so that it turns smoothly (for the radio's radars and dishes). Not yet tested in game.
+
+### Added
+
+- **For modders**: TurningPart draws a turning part on by the time each frame takes, steadily or toward an angle, at every game speed. Nothing changes in play by itself.
+
+### Save compatibility
+
+- Nothing is saved. Safe to add and to go back from.
+
 ## [0.416.0] - 2026-12-03 - Draft
 
 Building upgrades that show (the owner's direction of 3 Dec 2026, on the radio's antennas). Not yet tested in game.

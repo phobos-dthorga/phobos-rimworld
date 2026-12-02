@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Upgrades;
+using Phobos.Framework.Effects;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -169,7 +170,12 @@ public class CompYagi : ThingComp, IPhobosUpgradePicture
         }
     }
 
-    /// <summary>The bearing as drawn now: eased from the last rare tick's toward this one's, so the beam turns smoothly.</summary>
+    /// <summary>It is drawn turning a little faster than it turns, so the picture keeps up while the game's ticks come in uneven bunches.</summary>
+    const float EasingPace = 1.25f;
+
+    readonly TurningPart turning = new();
+
+    /// <summary>The bearing now, between the last rare tick's and this one's.</summary>
     float DrawnBearing()
     {
         float t = Mathf.Clamp01((Find.TickManager.TicksGame - turnedTick) / (float)GenTicks.TickRareInterval);
@@ -182,7 +188,7 @@ public class CompYagi : ThingComp, IPhobosUpgradePicture
         base.PostDraw();
         (Material head, Vector2 size, Vector2 pivot, float height) = HeadOf(UpgradeView.Now(parent));
         // The picture points to its right (east, 90 degrees): turn it by the bearing less that, clockwise, about its mounting plate.
-        Quaternion turn = Quaternion.AngleAxis(DrawnBearing() - 90f, Vector3.up);
+        Quaternion turn = Quaternion.AngleAxis(turning.Follow(parent, DrawnBearing(), Props.degreesPerTick * EasingPace) - 90f, Vector3.up);
         Vector3 top = parent.DrawPos + new Vector3(0f, 0.05f, height);
         Vector3 pivotOffset = new((0.5f - pivot.x) * size.x, 0f, (pivot.y - 0.5f) * size.y);
         Vector3 at = top + turn * pivotOffset;

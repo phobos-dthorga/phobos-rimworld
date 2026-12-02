@@ -13,10 +13,11 @@ static class Seen
     public static bool Wants(string key, Thing? on = null, string? variant = null) => Debug.SeenInPlay.Wants(key, variant, on);
 
     /// <summary>Notes a feature seen working, with what it was seen on, what was seen, and which case of the feature it was.</summary>
-    public static void Note(string key, Thing? on = null, string? what = null, string? variant = null)
+    public static void Note(string key, Thing? on = null, string? what = null, string? variant = null,
+        System.Collections.Generic.IReadOnlyList<System.Collections.Generic.KeyValuePair<string, double>>? values = null)
     {
         if (!Debug.SeenInPlay.Wants(key, variant, on)) return;
         string? detail = on == null ? what : what == null ? on.LabelShort : on.LabelShort + ": " + what;
-        Debug.SeenInPlay.Note("D'thorga Framework", FrameworkMod.ModVersion, key, detail, on, variant);
+        Debug.SeenInPlay.Note("D'thorga Framework", FrameworkMod.ModVersion, key, detail, on, variant, values);
     }
 }

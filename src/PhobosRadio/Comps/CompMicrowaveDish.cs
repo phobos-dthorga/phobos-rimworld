@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Effects;
 using Phobos.Radio.Services;
 using Phobos.Radio.UI;
 using RimWorld;
@@ -47,8 +48,7 @@ public class CompMicrowaveDish : ThingComp
     CompPowerTrader? power;
     bool roofed;
     Material? headMat;
-    float shown = float.NaN;
-    int shownTick;
+    readonly TurningPart turning = new();
 
     public CompProperties_MicrowaveDish Props => (CompProperties_MicrowaveDish)props;
 
@@ -105,11 +105,8 @@ public class CompMicrowaveDish : ThingComp
         base.PostDraw();
         if (Props.headTexPath.NullOrEmpty()) return;
         headMat ??= MaterialPool.MatFrom(Props.headTexPath, ShaderDatabase.Cutout);
-        int now = Find.TickManager.TicksGame;
         // A free dish rests where its own number says, so a row of them does not stand in step.
-        float wanted = Bearing ?? (float.IsNaN(shown) ? parent.thingIDNumber * 37f % 360f : shown);
-        shown = float.IsNaN(shown) ? wanted : Mathf.MoveTowardsAngle(shown, wanted, Mathf.Max(0, now - shownTick) * TurnDegreesPerTick);
-        shownTick = now;
+        float shown = Bearing is { } wanted ? turning.Follow(parent, wanted, TurnDegreesPerTick) : turning.Rest(parent.thingIDNumber * 37f);
         Vector3 pos = parent.DrawPos + Props.headOffset;
         pos.y = AltitudeLayer.BuildingOnTop.AltitudeFor();
         Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, Quaternion.AngleAxis(shown, Vector3.up), new Vector3(Props.headDrawSize.x, 1f, Props.headDrawSize.y)), headMat, 0);

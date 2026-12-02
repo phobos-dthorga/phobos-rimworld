@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Effects;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -41,8 +42,7 @@ public class CompSkyMount : ThingComp
 
     CompPowerTrader? power;
     Material? headMat;
-    float bearing = float.NaN, elevation;
-    int shownTick;
+    readonly TurningPart bearing = new(), elevation = new();
 
     public CompProperties_SkyMount Props => (CompProperties_SkyMount)props;
 
@@ -78,8 +78,8 @@ public class CompSkyMount : ThingComp
         base.PostDraw();
         if (Props.headTexPath.NullOrEmpty()) return;
         headMat ??= MaterialPool.MatFrom(Props.headTexPath, ShaderDatabase.Cutout);
-        Turn();
-        (double onScreen, double length) = SkyAim.OnScreen(bearing, elevation);
+        (float at, float high) = Turn();
+        (double onScreen, double length) = SkyAim.OnScreen(at, high);
         Vector3 pos = parent.DrawPos + Props.headOffset;
         pos.y = AltitudeLayer.BuildingOnTop.AltitudeFor();
         // Never drawn so short that it cannot be seen.
@@ -87,23 +87,13 @@ public class CompSkyMount : ThingComp
             new Vector3(Props.headDrawSize.x, 1f, Props.headDrawSize.y * Mathf.Max(0.35f, (float)length))), headMat, 0);
     }
 
-    /// <summary>Moves what is shown toward what it follows, by the ticks gone since it was last drawn.</summary>
-    void Turn()
+    /// <summary>Where it points as drawn now: turned and tilted toward what it follows, its bearing and its height in degrees.</summary>
+    (float Bearing, float Elevation) Turn()
     {
-        int now = Find.TickManager.TicksGame;
         // One that never had anything to follow rests where its own number says, so a row of them does not stand in step.
-        if (float.IsNaN(bearing)) (bearing, elevation, shownTick) = (parent.thingIDNumber * 37f % 360f, WaitingDegrees, now - 10000);
-        float step = Mathf.Max(0, now - shownTick) * Props.degreesPerTick;
-        shownTick = now;
-        if (step <= 0 || !HasPower || SkyMounts.Target(parent.Map) is not { } target) return;
-        (float at, float high) = SkyMounts.AimAt(parent.Map.Tile, target.Satellite);
-        if (!target.Up)
-        {
-            at = SkyMounts.RisesAt(parent.Map.Tile, target);
-            high = WaitingDegrees;
-        }
-        bearing = Mathf.Repeat(Mathf.MoveTowardsAngle(bearing, at, step), 360f);
-        elevation = Mathf.MoveTowards(elevation, high, step);
+        if (!HasPower || SkyMounts.Target(parent.Map) is not { } target) return (bearing.Rest(parent.thingIDNumber * 37f), elevation.Rest(WaitingDegrees));
+        (float at, float high) = target.Up ? SkyMounts.AimAt(parent.Map.Tile, target.Satellite) : (SkyMounts.RisesAt(parent.Map.Tile, target), WaitingDegrees);
+        return (bearing.Follow(parent, at, Props.degreesPerTick), elevation.Follow(parent, high, Props.degreesPerTick));
     }
 
     public override string CompInspectStringExtra()

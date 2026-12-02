@@ -347,6 +347,13 @@
           "why": "the shared place itself"
         }
       ]
+    },
+    {
+      "id": "turning-parts",
+      "rule": "A part that turns as it is drawn moves on by the time the frame took, never by game ticks: at fast game speeds many ticks pass between two frames, and it jumps.",
+      "use": "TurningPart (src/PhobosFramework/Effects/TurningPart.cs)",
+      "pattern": "(?:TicksGame|TicksAbs|\\bnow)\\s*\\*\\s*(?:Props\\.)?\\w*[Dd]egrees\\w*",
+      "files": ["src/**/*.cs"]
     }
   ]
 }

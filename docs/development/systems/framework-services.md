@@ -153,6 +153,9 @@ a save does not hold, for phobos-modkit's mood report. It runs while the game wr
   driver that draws the game's bar itself, so D'thorga Patches' Vehicle Framework bar patch leaves it alone.
 - **`FadingOverlay`**: a picture over a building that builds and fades with its state (frost on a cold store), as one long-lived
   mote tinted more or less see-through; motes are not saved, so the owner snaps it to its state after a load.
+- **`TurningPart`** (0.416.1): a part that turns as it is drawn (a radar's antenna, a dish, a launcher's rails). It moves on by the time the frame took (`TurnRule`), steadily or toward
+  an angle, and stands still while paused. **Never work an angle out from game ticks**: six to twelve pass between two frames at the third speed, so 8 degrees a tick was a jump of 48 to
+  96. The code guard `turning-parts` refuses it.
 - **`PhobosWidgets`**: the gauge, warning light, history graph, heading and tachometer every tab draws the same way.
 - **`ITab_PhobosLogbook`**: any thing whose comp keeps a logbook shows it, newest first, each day once as a heading with each
   entry's hour beside its words.

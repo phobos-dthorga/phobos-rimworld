@@ -24,6 +24,30 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.167.1] - 2026-12-03 - Draft
+
+Everything that turns now turns smoothly (the owner's report of 3 Dec 2026: "a jerking motion, sort'a like every 60 degrees"). Needs D'thorga Framework 0.416.1. Not yet tested in game.
+
+### Fixed
+
+- **Radars, fire-control dishes, missile launchers' rails, microwave dishes, tracking beams and the HF Yagi turn smoothly** at every game speed and frame rate. They moved on by game
+  ticks, so at fast speeds a radar leapt 50 to 100 degrees between two frames.
+
+### Changed
+
+- **Radars turn more slowly, as real ones do**: 15, 12 and 6 turns a minute for the gap-filler, the air search and the long-range radar, the same at every game speed. The figures are
+  agent-authored. What they see is unchanged.
+- **A radar that loses power stops where it was**, and fire-control dishes and launchers swing round to a target instead of snapping to it.
+
+### Save compatibility
+
+- Nothing is saved. Safe to add and to go back from.
+
+### For modders
+
+- A radar's turnDegreesPerTick is now turnsPerMinute, and a fire-control radar's scanDegreesPerTick is scanTurnsPerMinute. Ten times the
+  old figure is its old pace at normal speed; nothing is drawn turning faster than 40 a minute.
+
 ## [0.167.0] - 2026-12-03 - Draft
 
 Upgrades that suit the antenna, and antennas that show them (the owner, 3 Dec 2026, of a lattice tower offered on a 160 m dipole: "The tower and any like it should resemble

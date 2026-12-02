@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Phobos.Framework.Effects;
 using Phobos.Framework.Rules;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
@@ -29,8 +30,8 @@ public class CompProperties_Radar : CompProperties
     public Vector2 antennaDrawSize = new(3f, 3f);
     /// <summary>Where the antenna turns, from the station's centre, in cells.</summary>
     public Vector3 antennaOffset = Vector3.zero;
-    /// <summary>How fast it turns, in degrees a game tick (6 = one turn in a game minute's 60 ticks; authored, for looks).</summary>
-    public float turnDegreesPerTick = 6f;
+    /// <summary>How fast it turns, in turns a real minute at every game speed (authored, for looks; a real air search radar turns 5 to 15 times).</summary>
+    public float turnsPerMinute = 12f;
     /// <summary>A short word for the band, for the inspect line ("S band").</summary>
     public string bandLabel = "";
 
@@ -63,6 +64,7 @@ public class CompRadar : ThingComp
     private CompPowerTrader? power;
     private CompFlickable? flick;
     private bool roofed;
+    private readonly TurningPart turning = new();
     private Material? antennaMat;
     private float rainMmPerHour;
     private double burnThroughMetres = double.PositiveInfinity;
@@ -194,7 +196,8 @@ public class CompRadar : ThingComp
         base.PostDraw();
         if (Props.antennaTexPath.NullOrEmpty()) return;
         antennaMat ??= MaterialPool.MatFrom(Props.antennaTexPath, ShaderDatabase.Cutout);
-        float angle = Working ? (Find.TickManager.TicksGame * Props.turnDegreesPerTick + parent.thingIDNumber * 37f) % 360f : parent.thingIDNumber * 37f % 360f;
+        float startsAt = parent.thingIDNumber * 37f;
+        float angle = Working ? turning.Spin(parent, startsAt, Props.turnsPerMinute) : turning.Rest(startsAt);
         Vector3 pos = parent.DrawPos + Props.antennaOffset;
         pos.y = AltitudeLayer.BuildingOnTop.AltitudeFor();
         var matrix = Matrix4x4.TRS(pos, Quaternion.AngleAxis(angle, Vector3.up), new Vector3(Props.antennaDrawSize.x, 1f, Props.antennaDrawSize.y));

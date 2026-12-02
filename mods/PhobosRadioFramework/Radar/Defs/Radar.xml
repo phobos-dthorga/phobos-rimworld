@@ -105,7 +105,7 @@
         <antennaTexPath>Phobos/Radio/Things/Radar/GapFillerAntenna</antennaTexPath>
         <antennaDrawSize>(2.6,2.6)</antennaDrawSize>
         <antennaOffset>(0,0,0.2)</antennaOffset>
-        <turnDegreesPerTick>8</turnDegreesPerTick>
+        <turnsPerMinute>15</turnsPerMinute>
       </li>
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
     </comps>
@@ -156,7 +156,7 @@
         <antennaTexPath>Phobos/Radio/Things/Radar/AirSearchAntenna</antennaTexPath>
         <antennaDrawSize>(4.6,4.6)</antennaDrawSize>
         <antennaOffset>(0,0,0.4)</antennaOffset>
-        <turnDegreesPerTick>6</turnDegreesPerTick>
+        <turnsPerMinute>12</turnsPerMinute>
       </li>
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
     </comps>
@@ -209,7 +209,7 @@
         <antennaTexPath>Phobos/Radio/Things/Radar/LongRangeAntenna</antennaTexPath>
         <antennaDrawSize>(8.4,8.4)</antennaDrawSize>
         <antennaOffset>(0,0,0.8)</antennaOffset>
-        <turnDegreesPerTick>3</turnDegreesPerTick>
+        <turnsPerMinute>6</turnsPerMinute>
       </li>
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
     </comps>
