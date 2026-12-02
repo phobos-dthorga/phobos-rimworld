@@ -493,9 +493,11 @@ public class CompPhobosHeaterPowerSaving : ThingComp, ISetOutLoad
     /// its watts the whole time the trailer was set out, even switched off). Read on the trailer's rare tick.</summary>
     public float WattsNow => Heating ? parent.def.GetModExtension<PhobosSetOutPowerExtension>()?.wattsWorking ?? 0f : 0f;
 
-    public override void CompTickRare()
+    // The heater ticks normally, as Dubs' boiler needs, so the game never gives it a rare tick: this keeps the rare tick's pace itself.
+    public override void CompTick()
     {
-        base.CompTickRare();
+        base.CompTick();
+        if (!parent.IsHashIntervalTick(GenTicks.TickRareInterval)) return;
         // Heard while Dubs' boiler is burning: working, and not idling on its thermostat.
         burner.Set(Props.workingSound, Heating, parent);
         if (parent.TryGetComp<CompRefuelable>() is not { } fuel) return;

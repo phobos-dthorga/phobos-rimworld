@@ -11,6 +11,8 @@
     <defName>PhobosRadio_HfYagi</defName>
     <label>Yagi beam</label>
     <description>A three-element beam antenna for the 20, 17, 15, 12 and 10 m bands on an eighteen-metre lattice tower, turned by a rotator. Where it points it is about five times as strong as a dipole; to the sides much less, and behind it hardly at all. Its rotator turns it to the colony's latest far call, or to the weakest one, or sweeps it round while nothing is on: one direction at a time.</description>
+    <!-- Radio 0.136.3: the rotator turns in its rare tick; the antennas' base never ticks, so until now the beam stayed at north. -->
+    <tickerType>Rare</tickerType>
     <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
       <texPath>Phobos/Radio/Things/HfParts/HfMastLattice</texPath>

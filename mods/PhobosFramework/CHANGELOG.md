@@ -25,6 +25,14 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.402.1] - 2026-12-02 - Draft
+
+### Fixed
+
+- **The shower trailer's water heater saves fuel when plugged in, and is heard burning**: the part that does both waited for a tick the
+  heater never gets, so plugged into power it burned all its chemfuel, where half was promised, and its burner was silent. Found by a new
+  test, after the same fault in the radio's Yagi beam. Not yet tested in game.
+
 ## [0.402.0] - 2026-12-02 - Draft
 
 The rule behind "the nearest helper goes"

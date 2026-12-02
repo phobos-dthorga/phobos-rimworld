@@ -30,6 +30,16 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.136.3] - 2026-12-02 - Draft
+
+### Fixed
+
+- **The Yagi beam's rotator turns** (found looking into why HF is rarely used, the owner's question of 2 Dec 2026): the antenna never got the
+  tick its rotator turns in, so since 0.109.0 the beam stayed pointing north whatever its button said, and places to the south were heard
+  about 20 dB worse than they should be. It now turns as its button says. Not yet tested in game.
+- **For modders: a test finds any part of ours that waits for a tick its building never gets.** It read every part we ship, and the
+  shower trailer's water heater (D'thorga Framework 0.402.1) was the only other one.
+
 ## [0.136.2] - 2026-12-02 - Draft
 
 ### Fixed
