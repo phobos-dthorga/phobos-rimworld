@@ -1,4 +1,4 @@
-"""A build-menu icon for a building the game draws in two parts, a stand and a head that turns (3 Dec 2026: the microwave dishes).
+"""A build-menu icon for a building the game draws in two parts, a stand and a head that turns (3 Dec 2026: the microwave dishes, the tracking beams).
 
     python scripts/art/stack_icon.py STAND.png HEAD.png OUT.png --stand-cells 2 --head-cells 1.9 --offset 0,0.04 --angle 45 [--size 128]
 
@@ -27,9 +27,10 @@ def stack(stand, head, stand_cells, head_cells, offset, angle, size):
 
     def put(picture, cells, east, north, turn):
         side = round(cells * cell)
-        # Turned and scaled premultiplied, so a clear background's colour never bleeds into an edge (export_sprite.py).
-        part = picture.convert('RGBa').resize((side, side), Image.LANCZOS).rotate(-turn, Image.BICUBIC).convert('RGBA')
-        canvas.alpha_composite(part, (round(WORK + east * cell - side / 2), round(WORK - north * cell - side / 2)))
+        # Turned and scaled premultiplied, so a clear background's colour never bleeds into an edge (export_sprite.py);
+        # the canvas grows as it turns, which keeps the corners of a head that fills its picture (the tracking beams).
+        part = picture.convert('RGBa').resize((side, side), Image.LANCZOS).rotate(-turn, Image.BICUBIC, expand=True).convert('RGBA')
+        canvas.alpha_composite(part, (round(WORK + east * cell - part.width / 2), round(WORK - north * cell - part.height / 2)))
 
     put(stand, stand_cells, 0, 0, 0)
     put(head, head_cells, offset[0], offset[1], angle)

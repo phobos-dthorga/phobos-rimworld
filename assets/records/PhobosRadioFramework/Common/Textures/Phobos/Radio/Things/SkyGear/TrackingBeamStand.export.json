@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/TrackingBeamStand.png",
+  "source": "assets/phobos-radio/generated/tracking-beam-stand/tracking-beam-stand-1.png",
+  "source_sha256": "ac428410b80ff6654cfc70fc6faeca6390ccffe13bf8e770aaf2e0b7a4e821c8",
+  "target_sha256": "1188c2343a9a431e55d622330cb6750bbed00e9b6f6c866f0bf6017c1992d0b0",
+  "size": [
+    256,
+    256
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "ac428410b80ff6654cfc70fc6faeca6390ccffe13bf8e770aaf2e0b7a4e821c8",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-03T09:18:27",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

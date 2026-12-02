@@ -53,6 +53,24 @@ public class SkyAntennaRuleTests
         Assert.Equal(12, new SkyPattern(SkyShape.Even, 12).GainAt(5), 6);
     }
 
+    /// <summary>The sky is half of all directions, so no antenna can average more than twice (3.01 dBi) over it. The two shipped sky antennas, as SkyGear.xml
+    /// has them: the large one is nearly there, and is the stronger at every height.</summary>
+    [Fact]
+    public void NoSkyAntennaHearsMoreThanHalfOfAllDirectionsAllows()
+    {
+        static double Average(double gain, double edgeLoss)
+        {
+            // Equal steps of the sine of the height are equal pieces of the sky.
+            double sum = 0;
+            for (int i = 0; i < 1000; i++) sum += System.Math.Pow(10, SkyAntennaRule.DomedGainDbi(gain, edgeLoss, System.Math.Asin((i + 0.5) / 1000) * 180 / System.Math.PI) / 10);
+            return 10 * System.Math.Log10(sum / 1000);
+        }
+        Assert.InRange(Average(2, 4), 0, 1.5);
+        Assert.InRange(Average(3, 1), 2.3, 3.01);
+        for (int height = 0; height <= 90; height += 5)
+            Assert.True(SkyAntennaRule.DomedGainDbi(3, 1, height) > SkyAntennaRule.DomedGainDbi(2, 4, height));
+    }
+
     [Fact]
     public void TheSkyIsQuietOn70CentimetresAndNotOn2Metres()
     {

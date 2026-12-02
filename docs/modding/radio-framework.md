@@ -70,7 +70,7 @@ Everything is a Def:
 - **An antenna that looks up** (0.155.0) is the same comp with `skyGainDbi`, its gain toward the sky with round (circular) waves; `gainDbi` is then what it hears along the ground,
   and `skyEdgeLossDb` how much less it hears at the horizon than overhead (0 for one that is turned to what it hears). It needs open sky. **One such Def in the game switches
   hearing by height on for every antenna**, unless the player's data speed is *One speed*: an upright antenna then follows ITU-R F.1336-5's pattern for its `gainDbi`
-  (`Phobos.Radio.Physics.SkyAntennaRule`). A radio with an antenna of its own for the sky, as an aircraft's, takes `skyGainDbi` on `CompProperties_Radio`.
+  (`Phobos.Radio.Physics.SkyAntennaRule`). **Since 0.163.0 the mod has such antennas itself, so the rule is always on.** A radio with an antenna of its own for the sky, as an aircraft's, takes `skyGainDbi` on `CompProperties_Radio`.
 - `Phobos.Radio.CompProperties_SkyMount` (0.155.0) beside it turns and tilts the antenna across the sky: `headTexPath` (a picture pointing up, turned about its middle),
   `headDrawSize`, `headOffset` and `degreesPerTick`. With a power comp, it needs power to hear the sky. `tickerType` Rare.
 - `Phobos.Radio.CompProperties_Amplifier` (`gainDb`, `ratedOutputWatts`, `lossDb`) plus `CompProperties_FeedlinePort` and a power

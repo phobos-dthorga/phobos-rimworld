@@ -8,9 +8,9 @@ from the try's own record (its generator and engine), so a local, OpenAI or fal 
 flagged against others' art is refused (sort_rules.flagged_in_record). Pictures only; sounds ship through export_sound.py.
 
 A request entry may say more about how its tries ship (3 Dec 2026): "holes" per try, as review_cards.py reads them; art_plan.turns_about,
-the point of the picture the game turns it about, which becomes the sprite's middle; art_plan.ai_off, the
-tries whose cut-out the background AI spoils ([1]); and art_plan.ships_tries, {"2": path}, where one
-try ships somewhere else than ships_as because the owner kept two.
+the point of the picture the game turns it about, which becomes the sprite's middle ({"1": [x, y]} where each try has its own);
+art_plan.ai_off, the tries whose cut-out the background AI spoils ([1]); and art_plan.ships_tries, {"2": path}, where one try ships
+somewhere else than ships_as because the owner kept two.
 """
 import argparse
 import hashlib
@@ -68,7 +68,8 @@ def target_of(entry: dict, pick: str) -> str:
 def extra_arguments(entry: dict, pick: str) -> list[str]:
     """What the exporter is told besides the size and shape: the try's holes, and the point the game turns the picture about."""
     out = [part for x, y in entry.get('holes', {}).get(pick, []) for part in ('--hole', f'{x},{y}')]
-    if about := (entry.get('art_plan') or {}).get('turns_about'):
+    about = (entry.get('art_plan') or {}).get('turns_about')
+    if about := about.get(pick) if isinstance(about, dict) else about:
         out += ['--centre', f'{about[0]},{about[1]}']
     if int(pick) in (entry.get('art_plan') or {}).get('ai_off', []):
         out.append('--ai-off')

@@ -35,7 +35,7 @@ Read from the Defs by a script (40 upgrades, 3 Dec 2026) [D]:
 | Compact and full-size ground-planes | 1: taller pole |
 | Mast antenna | 4: mast extension, longer collinear, aviation antennas, marine antenna |
 | 22 dipoles and the inverted L | 2: telescopic mast, lattice tower; the eight full-size 160, 80, 40 and 20 m dipoles also take fan wires |
-| Sky antenna, tracking beam (not yet in play) | 1: antenna preamplifier |
+| Sky antennas and tracking beams, two of each (in play since Radio 0.163.0) | 1: antenna preamplifier |
 | Three radars | 3 each: a tower, the automatic plot extractor, the radar data link; the long-range one also space surveillance |
 | Three fire-control radars | Second tracker; the two larger also the phased array |
 | **Trap vertical, long wire, Yagi beam** | **None** |
@@ -85,7 +85,7 @@ The masts on the inverted L were looked at and **are kept** [A]: hanging an inve
 
 | Row | What | Where | What it does | Real? | Kind |
 | --- | --- | --- | --- | --- | --- |
-| RU10 | **Longer booms** | Tracking beam | 15 dBi toward the sky for 12 [authored] | Longer crossed beams are the usual step up for satellites and moonbounce [unverified] | Defs, once its folder is in play |
+| RU10 | **Longer booms**: **built in Radio 0.163.0 as a building of its own, the heavy tracking beam**, not an upgrade, after the owner's note on its picture: "One can be the lighter-duty model and the other a more, heavy-duty, upgraded, one?" | Tracking beam | 15 dBi toward the sky for 12 [authored] | A real pair on 5.7 m booms: 14.4 dBic on 2 m, 18.9 on 70 cm ([talking to orbit](radio-orbit-gear.md#sources), S8) | Built |
 | RU11 | **Cooled preamplifier** (far future) | Sky antenna, tracking beam | A preamplifier in a small cryogenic cooler: about 2 dB more on 70 cm toward a cold sky, where it decides an orbit bounce or a far, still satellite; almost nothing on 2 m, where the sky is the noise [authored] | Radio telescopes cool their receivers for exactly this [unverified] | Defs and a line of code; draws power |
 | RU12 | **Tower section and a stronger radio** | Both microwave dishes | The dish from 6 or 8 m up to 20 m, so the horizon comes later; a 1 W radio for 0.1 W, 10 dB more against rain [authored] | Height is what every microwave route is planned round [unverified] | Code, small: the dish reads figures [C: `CompMicrowaveDish`] |
 | RU13 | **Troposcatter set** | Large microwave dish | A link beyond the horizon, with no relay between: to about 250 km, slow, and hungry for power | Typical links are 50 to 250 km, with dishes of 1.2 to 12 m and 10 W to 2 kW ([Wikipedia, "Tropospheric scatter"](https://en.wikipedia.org/wiki/Troposcatter), **read**); the sum is ITU-R P.617, not yet read | Code, medium: a second way across for a link the horizon stops [C: `BackboneState.Horizon`] |
@@ -219,7 +219,7 @@ One version a slice, so each can be installed and tested alone. **None is starte
 | 1 | RU15 to RU18 | The noise cures: the noise canceller, the notch filter, chokes against machine noise, the terminal's Morse key and second receiver |
 | 2 | RU1, RU4 to RU7, RU9 | Antenna fixes: the antenna preamplifier, radial fields, the long wire, the Yagi, capacity hats, fan wires |
 | 3 | RU19, RU20, RU25, then RU21 | Station and amplifier extras: speech processor, diversity, the harmonic filter; the stations' RTG cell, with the RTG's own record |
-| 4 | RU2, RU10, RU12, RU13 | Beams and dishes: the link beam, longer booms, the dishes' tower and radio, troposcatter (after ITU-R P.617 is read) |
+| 4 | RU2, RU12, RU13 (RU10 is built) | Beams and dishes: the link beam, the dishes' tower and radio, troposcatter (after ITU-R P.617 is read) |
 | 5 | RU26 to RU29, RU31, RU23 | Radar: moving-target filter, frequency agility, the watch alarm, the optical tracker, the ready rack, passive radar |
 | 6 | RU3, RU8, RU11, RU14, RU22 | The far future: adaptive array, superconducting coils, cooled preamplifier, laser head, subpersona operator, behind spacer research of their own |
 | Records first | RU30, the RTG building | The over-the-horizon radar and the RTG generator, each a design record with cards of its own |

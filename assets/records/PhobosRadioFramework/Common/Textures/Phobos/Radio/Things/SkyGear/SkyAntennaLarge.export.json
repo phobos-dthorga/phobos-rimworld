@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SkyAntennaLarge.png",
+  "source": "assets/phobos-radio/generated/sky-antenna/sky-antenna-2.png",
+  "source_sha256": "514a71ffc2388d6887ac205bb8e1280996e7e9716194b2b92c8cadd2afc7d691",
+  "target_sha256": "7f4c04081147a1f3c59d10cc6127e6531363756f9a5884893ba9337eff16d45f",
+  "size": [
+    192,
+    288
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "514a71ffc2388d6887ac205bb8e1280996e7e9716194b2b92c8cadd2afc7d691",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-03T09:18:24",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

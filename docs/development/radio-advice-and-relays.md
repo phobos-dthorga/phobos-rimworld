@@ -288,8 +288,8 @@ flowchart LR
 - [Radio between the ground and orbit, and satellites](radio-orbit-and-satellites.md) (Radio 0.100.0, 0.101.0): a home in orbit is a
   node like any other, reached straight up through free space; satellites (step 2) are moving repeaters in the same relay search,
   and crosslinks (step 3) let one satellite hand a call to the next. Every hop is still the link budget's to decide.
-- [Talking to orbit: gear](radio-orbit-gear.md) (slice 1 built in Radio 0.155.0, waiting for its pictures): satellites are the relays it is for. Its rule that antennas hear by height
-  (SG1) will decide each hop between the ground and a satellite, so a satellite relays well only for an antenna that looks up.
+- [Talking to orbit: gear](radio-orbit-gear.md) (slice 1, in the game since Radio 0.163.0): satellites are the relays it is for. Its rule that antennas hear by height
+  (SG1) decides each hop between the ground and a satellite, so a satellite relays well only for an antenna that looks up.
 - [Life on the air](radio-life-on-the-air.md#repeaters-and-relays-where-each-row-leans-on-them): nets that stay one net through a
   repeater, the roll call, the evening call home, a call for help, a person as a relay, the regional net, and the owner's answer that a
   call nobody hears is solved by repeaters and relays, not a setting (RN2 to RN33).

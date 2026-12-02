@@ -23,6 +23,33 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The README is slimmer**: what the mod needs, its real gotchas, what it adds with its figures, its settings and links; the
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
+
+## [0.163.0] - 2026-12-03 - Draft
+
+The antennas that look up at the sky are in the game, with the owner's picked pictures. Not yet tested in game.
+
+**Your reach to satellites changes with this version.** Antennas now hear by height, as real ones do: a tall mast is weak toward a satellite high overhead, and **only a tracking beam
+holds a geostationary one**. If yours goes silent, build a tracking beam. Or set How fast a data link runs to One speed, and every antenna hears satellites as before.
+
+### Added
+
+- **The sky antenna**: cheap, no power, for every low satellite. After local radio.
+- **The large sky antenna**: hears nearly alike over the whole sky, so a low satellite is held from soon after it rises until it sets, and each pass carries more mail.
+- **The tracking beam**: it turns and tilts to follow each satellite, the one with your mail first, and just holds a geostationary one. 2 × 2 cells, 30 W, after software radio.
+- **The heavy tracking beam**: booms twice as long and twice the strength, for a geostationary satellite with strength to spare and more bounces off things in orbit. 3 × 3 cells, 60 W,
+  after communications satellites.
+- **The antenna preamplifier**, an upgrade for all four, so the antenna can stand far from your machines.
+
+Two models of each was the owner's idea, so both tries of every picture are used. The figures are agent-authored, for the owner to revise.
+
+### Changed
+
+- **The passes window, the mail window and a link's reason now say when an antenna that looks along the ground is what costs you a satellite.**
+
+### Save compatibility
+
+- Safe to add to a running colony. Stations, antennas and satellites you have stay; what they reach changes, as above. Pack up or lose the new antennas before removing the mod.
+
 ## [0.161.0] - 2026-12-03 - Draft
 
 What towns are good at, and the papers you write together (slice J2 of joint research; the papers and the folder are the owner's idea). Needs D'thorga Framework 0.412.0. Not yet

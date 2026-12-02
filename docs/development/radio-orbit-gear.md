@@ -1,7 +1,7 @@
 # Talking to orbit: antennas, sets and satellites (3 Dec 2026)
 
-**Status (3 Dec 2026):** slice 1 (SG1 to SG5) is built in Radio Framework 0.155.0, and **SG1 to SG4 stay off until the pictures are in**
-([as built](#slice-1-as-built-radio-framework-01550-3-dec-2026)). SG6 to SG15 are designed and wanted soon; none is built. Nothing is tested in game.
+**Status (3 Dec 2026):** slice 1 (SG1 to SG5) is **in the game since Radio Framework 0.163.0**
+([as built](#slice-1-as-built-radio-framework-01550-and-01630-3-dec-2026)), with the sky antenna and the tracking beam in two models each. SG6 to SG15 are designed and wanted soon; none is built. Nothing is tested in game.
 
 The owner, 3 Dec 2026: **"We need gear/upgrades/equipment/etc that makes it easier to talk with orbital bodies!"** Then, to the agent's ten
 suggestions and its question whether antennas should hear differently overhead: **"I want all of these built! Regarding your question on
@@ -14,7 +14,7 @@ contact.
 
 ## Read this first
 
-- **The colony has no antenna it can point at the sky.** Every VHF and UHF antenna looks along the ground, and the only Yagi is for HF.
+- **Before slice 1 the colony had no antenna it could point at the sky.** Every VHF and UHF antenna looks along the ground, and the only Yagi is for HF.
 - **Real antennas of that kind hear poorly overhead**, and the more gain they have along the ground, the worse it gets. Our sums ignore that
   today. The owner wants it real.
 - **So the overhead rule (SG1) and the first sky antennas (SG2 to SG4) ship in the same version.** SG1 alone would take the geostationary
@@ -155,10 +155,26 @@ warning's way (`Patch_Storyteller_TryFire_RaidWarning` [C]); the arrival's own c
 **It meets work under way.** The microwave slice of data over the radio is being built now, in some of the same code. Slice 1 starts once that
 is committed, or by agreement with its session.
 
-## Slice 1 as built (Radio Framework 0.155.0, 3 Dec 2026)
+## Slice 1 as built (Radio Framework 0.155.0 and 0.163.0, 3 Dec 2026)
 
-**The antennas' Defs wait in `mods/PhobosRadioFramework/SkyGear/`**, which `LoadFolders.xml` does not list until the owner has approved and picked their pictures. The rule looks for a
-Def that looks up, so **SG1 switches itself on with that folder**, and never alone. SG5 and the aircraft's antenna work now.
+**The antennas' Defs are in `mods/PhobosRadioFramework/SkyGear/`**, a folder of their own that `LoadFolders.xml` lists since 0.163.0, when their pictures were in. The rule looks for a Def
+that looks up, so **SG1 came on with that folder**. SG5 and the aircraft's antenna have worked since 0.155.0.
+
+**Two models of each** [O: the owner's notes on the Picks page, 3 Dec 2026]. Of the sky antenna: "One can be smaller and the other can be larger, in some sense?" Of the tracking beam's stand
+and beams: "One can be the lighter-duty model and the other a more, heavy-duty, upgraded, one?" So both tries of every picture are used. Which try is which model, and every figure, is the
+agent's [A]:
+
+| Building | Toward the sky | Size, power | Cost | Needs | What it is for |
+| --- | --- | --- | --- | --- | --- |
+| Sky antenna (try 1) | 2 dBi overhead, −2 at the horizon | 1 cell, none | 15 steel, 1 component | Local radio | An early colony's satellites |
+| Large sky antenna (try 2) | 3 dBi overhead, 2 at the horizon | 1 cell, none | 40 steel, 2 components | Local radio | 4 dB more low down, where a pass spends most of its time, so more mail in each |
+| Tracking beam (try 1) | 12 dBi, followed | 2 × 2, 30 W | 100 steel, 4 components | Software radio | The least that holds a geostationary satellite: 8.5 dB to spare in the table above, 6 needed |
+| Heavy tracking beam (try 2) | 15 dBi, followed | 3 × 3, 60 W | 220 steel, 8 components | Communications satellites | 3 dB more both ways: 11.5 there, and about 17 with the preamplifier and 100 W, which is clean. It is RU10 of [the upgrades reassessed](radio-upgrades-review.md) |
+
+- **Why a bigger sky antenna is not simply stronger**: the sky is half of all directions, so an antenna that hears the whole of it can average 3.01 dBi over it and no more, whatever its
+  size. So the large one is better low down, not overhead. A test holds both to that.
+- **One figure for both bands**: a real pair on 5.7 m booms has 14.4 dBic on 2 m and 18.9 on 70 cm [S8]; the heavy beam's 15 keeps to the lower of the two, about.
+- **SG11, the bounce array, keeps its place**: 18 dBi, on 2 m only. The heavy beam is half way there.
 
 | Part | Where | How it works |
 | --- | --- | --- |
@@ -166,9 +182,9 @@ Def that looks up, so **SG1 switches itself on with that folder**, and never alo
 | Where links read it | `Services/SkyAntennas.cs`, called only from the branch of `LinkBudgetService` for a hop to or from orbit | Gain by height, polarisation (3 dB, shown on the link sheet in the place of what stands in the way), the quiet sky and the preamplifier. Links along the ground never come here |
 | A pass (SG1) | `SkyLink.Pattern`; `SatelliteSky` | The antenna's fall is taken along the arc by the same rule, so the mail, the passes window and calls agree. A home's best station is the one that runs fastest over three moments of a pass, no longer the one that is best overhead |
 | The sky's temperature | `RadioRulesDef`: `skyKelvinAt408MHz` 21, `skyGroundLeakKelvin` 45 [A] | About 65 K on 70 cm and 400 K on 2 m. The maps' own values were not read off |
-| The tracking beam (SG2) | `Comps/CompSkyMount.cs`, `Services/SkyMounts.cs`, `Physics/SkyAim.cs` | 12 dBi, 30 W, 2 × 2, after software radio. It follows the satellite with the home's mail, then the highest, then a geostationary one, else waits where the next one rises |
+| The tracking beam (SG2), the lighter of two | `Comps/CompSkyMount.cs`, `Services/SkyMounts.cs`, `Physics/SkyAim.cs` | 12 dBi, 30 W, 2 × 2, after software radio. It follows the satellite with the home's mail, then the highest, then a geostationary one, else waits where the next one rises |
 | The preamplifier (SG3) | The figure `antennaPreampDb`; Friis's formula in `SkyAntennaRule.NoiseFigureDb` | 20 dB and a 1 dB noise figure. The desk's own preamplifier then counts for nothing |
-| The sky antenna (SG4) | Defs only | 3 dBi overhead, 3 dB less at the horizon, most of the fall low down. After local radio |
+| The sky antenna (SG4), the smaller of two | Defs only | 2 dBi overhead, 4 dB less at the horizon, most of the fall low down (3 and 3 before its pictures were in). After local radio |
 | Towns' beams (SG5) | `RadioEme` takes `SettlementRadios.EndTowardSky` beside the ground end | The better of the two carries the bounce |
 | Advice | `PhobosRadio_Sky.xml` | The passes window, the mail window and a link's reason say when an antenna that looks along the ground is what costs it |
 
@@ -179,9 +195,10 @@ looks. Along the ground both antennas have −6 dBi. Satellites and everything i
 pass sums the pattern once more at each of its steps. The mount asks what to follow once a rare tick for a map, and while it is on screen works a few sines and draws one mesh a
 frame. **Nothing runs every tick, and links along the ground cost what they did.**
 
-**Pictures**: `assets/phobos-radio/requests/orbit-gear-paid.json`, three pictures at two tries each, **at most US$0.61** by the dry run. Not approved, and nothing is sent.
+**Pictures**: `assets/phobos-radio/requests/orbit-gear-paid.json`, three pictures at two tries each [O: "Yes, you may spend that", up to US$0.61]; about US$0.32 was spent. All six are used.
+Each beam turns about its hub's place in its own try (`turns_about`), and their build-menu icons are laid together from the shipped parts by `scripts/art/stack_icon.py`.
 
-**Tests in game**: rows 1057 to 1061 of the [test pass](in-game-test-pass.md). Only 1061 can be tried before the pictures are in.
+**Tests in game**: rows 1057 to 1061, 1087 and 1088 of the [test pass](in-game-test-pass.md).
 
 ## Where it goes in the code
 
@@ -217,9 +234,9 @@ frame. **Nothing runs every tick, and links along the ground cost what they did.
 
 ## Art
 
-In-world art is paid, on the owner's word. The tracking beam, sky antenna, dish, array, manpack, dome and big satellite each need a picture, at
-about US$0.12 for two tries: **about US$0.85 for all seven**. The beam, dish and array need the part that turns apart from its stand. The
-hand-pointed beam and the antenna preamplifier need icons only. **Not yet approved.**
+**The tracking beam's and the sky antenna's pictures are made and in the game** (0.163.0). In-world art is paid, on the owner's word. The dish, array, manpack, dome and big satellite
+each need a picture, at about US$0.12 for two tries: **about US$0.60 for the five**. The beam, dish and array need the part that turns apart from its stand. The
+hand-pointed beam and the antenna preamplifier need icons only. **Those five are not yet approved.**
 
 ## Choices
 
@@ -250,5 +267,8 @@ Read on 3 Dec 2026. What they say is theirs; every use made of it here is ours, 
 - **S7.** SatNews on SkyTerra 1, [6 December 2010](https://satnews.com/2010/12/06/boeing-skyterra-deployment-delay-satellite/) and
   [14 December 2010](https://satnews.com/2010/12/14/boeing-harris-skyterra-a-delightful-deployment-satellite/): the 22 m reflector that had not
   fully opened, and then did. Read as search results' extracts only.
+- **S8.** M2 Antenna Systems, the manuals of the [2MCP22](https://www.manualslib.com/manual/1414366/M2-Antenna-Systems-2mcp22.html) (144 to 148 MHz, 14.39 dBic, 38° wide,
+  an 18 ft 7 in boom) and the [436CP42UG](https://www.m2inc.com/content/PDF%20MANUALS/70CMANTS/FGMAN436CP42UG.A.pdf) (430 to 438 MHz, 18.9 dBic, 21° wide, 18 ft 10 in), sold as a
+  pair for satellites. Read as search results' extracts only.
 - **Unverified**: the aperture formula at 55% (the usual one, no source read); schools' contacts with the International Space Station in about
   ten minutes, as [life on the air](radio-life-on-the-air.md) cites them.

@@ -1,37 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!--
-    Antennas that look up (Radio 0.155.0; docs/development/radio-orbit-gear.md, slice 1: SG2, SG3 and SG4).
+    Antennas that look up (Radio 0.155.0; docs/development/radio-orbit-gear.md, slice 1: SG2, SG3 and SG4). Loaded since Radio 0.163.0, when their pictures,
+    the owner's picks of 3 Dec 2026, were shipped; the owner kept both tries of each, as a lighter and a heavier model.
 
-    THIS FOLDER IS NOT LOADED YET: LoadFolders.xml lists it once the pictures are in. Until then antennas hear satellites alike at any height, as before
-    (Phobos.Radio.Services.SkyAntennas.Real looks for an antenna that looks up): the rule (SG1) never comes without what answers it.
+    WITH THIS FOLDER LOADED, ANTENNAS HEAR SATELLITES BY HEIGHT (SG1): Phobos.Radio.Services.SkyAntennas.Real looks for an antenna that looks up.
 
     Gains are with round waves, as satellites send. The tracking beam's 12 dBi is a real folding crossed Yagi's for UHF satellites (the AV2055-5's data
-    sheet). The sky antenna's 3, its 3 less at the horizon, what either hears along the ground, costs, work, weight and power are authored.
+    sheet). The heavy one's 15 [authored, one figure for both bands] lies between a real pair's, on 5.7 m booms: 14.4 dBic on 2 m (M2's 2MCP22) and 18.9 on
+    70 cm (M2's 436CP42UG), both by their manuals. A sky antenna's average over the whole sky can be no more than 3 dBi, whatever its size, as the sky is half
+    of all directions (physics; SkyAntennaRuleTests holds both to it). What each hears along the ground, costs, work, weight and power are authored.
   -->
 
   <ThingDef ParentName="PhobosRadio_AntennaBase">
     <defName>PhobosRadio_SkyAntenna</defName>
     <label>sky antenna</label>
-    <description>Two crossed loops on a short pole, looking up. It hears satellites and orbit over the whole sky, with no moving parts and no power, and along the ground it hears little. Keep another antenna for hand-helds and neighbours: a station uses whichever is best for each call. Too weak for a satellite that stands still far above. Needs open sky. Connect it to a station with coax.</description>
+    <description>Two small crossed loops on a short pole, looking up. It hears satellites and orbit over the sky, less well when they are low, with no moving parts and no power. Along the ground it hears little, so keep another antenna for hand-helds and neighbours: a station uses whichever is best for each call. Too weak for a satellite that stands still far above. Needs open sky. Connect it to a station with coax.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/SkyGear/SkyAntenna</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(1.5,2.25)</drawSize>
-      <drawOffset>(0,0,0.49)</drawOffset>
+      <drawSize>(1.3,1.95)</drawSize>
+      <drawOffset>(0,0,0.55)</drawOffset>
     </graphicData>
     <statBases>
       <MaxHitPoints>80</MaxHitPoints>
-      <WorkToBuild>700</WorkToBuild>
+      <WorkToBuild>600</WorkToBuild>
       <Flammability>0.2</Flammability>
-      <Mass>10.6</Mass>
+      <Mass>8.1</Mass>
     </statBases>
     <costList>
-      <Steel>20</Steel>
+      <Steel>15</Steel>
       <ComponentIndustrial>1</ComponentIndustrial>
     </costList>
     <minifiedDrawScale>0.5</minifiedDrawScale>
-    <uiOrder>2114</uiOrder>
+    <uiOrder>2113.1</uiOrder>
     <constructionSkillPrerequisite>3</constructionSkillPrerequisite>
     <comps>
       <li Class="Phobos.Radio.CompProperties_Antenna">
@@ -41,8 +43,49 @@
         </bands>
         <gainDbi>-6</gainDbi>
         <heightMetres>3</heightMetres>
+        <skyGainDbi>2</skyGainDbi>
+        <skyEdgeLossDb>4</skyEdgeLossDb>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_FeedlinePort">
+        <pipeNet>PhobosRadio_FeedlineNet</pipeNet>
+      </li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_AntennaBase">
+    <defName>PhobosRadio_SkyAntennaLarge</defName>
+    <label>large sky antenna</label>
+    <description>Two large crossed loops over a wide reflector, on a taller pole. It hears satellites and orbit nearly alike over the whole sky, so it holds one from soon after it rises until it sets, where the small one fades low down. No moving parts and no power. Along the ground it hears little, so keep another antenna for that. Too weak for a satellite that stands still far above. Needs open sky. Connect it to a station with coax.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/SkyGear/SkyAntennaLarge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.9,2.85)</drawSize>
+      <drawOffset>(0,0,0.85)</drawOffset>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>1300</WorkToBuild>
+      <Flammability>0.2</Flammability>
+      <Mass>21.2</Mass>
+    </statBases>
+    <costList>
+      <Steel>40</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <minifiedDrawScale>0.4</minifiedDrawScale>
+    <uiOrder>2113.2</uiOrder>
+    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Antenna">
+        <bands>
+          <li>PhobosRadio_VHF</li>
+          <li>PhobosRadio_UHF</li>
+        </bands>
+        <gainDbi>-6</gainDbi>
+        <heightMetres>5</heightMetres>
         <skyGainDbi>3</skyGainDbi>
-        <skyEdgeLossDb>3</skyEdgeLossDb>
+        <skyEdgeLossDb>1</skyEdgeLossDb>
       </li>
       <li Class="Phobos.Radio.CompProperties_FeedlinePort">
         <pipeNet>PhobosRadio_FeedlineNet</pipeNet>
@@ -55,7 +98,7 @@
   <ThingDef ParentName="PhobosRadio_AntennaBase">
     <defName>PhobosRadio_TrackingBeam</defName>
     <label>tracking beam</label>
-    <description>Two long crossed beams, one for 2 m and one for 70 cm, on a mount that turns and tilts. It follows each of your satellites across the sky, and rests on one that stands still far above between passes. The strongest antenna for orbit a colony can build, and what it takes to hold a far, still satellite. Along the ground it hears little, so keep another antenna for that. Needs power and open sky. Connect it to a station with coax.</description>
+    <description>Two crossed beams, one for 2 m and one for 70 cm, on a light mount that turns and tilts. It follows each of your satellites across the sky, and rests on one that stands still far above between passes, which it can just hold. Along the ground it hears little, so keep another antenna for that. Needs power and open sky. Connect it to a station with coax.</description>
     <tickerType>Rare</tickerType>
     <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
@@ -84,7 +127,7 @@
       <uninstallWork>900</uninstallWork>
     </building>
     <uiIconPath>Phobos/Radio/Things/SkyGear/TrackingBeamIcon</uiIconPath>
-    <uiOrder>2115</uiOrder>
+    <uiOrder>2113.3</uiOrder>
     <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
     <researchPrerequisites Inherit="False">
       <li>PhobosRadio_SoftwareRadio</li>
@@ -107,8 +150,74 @@
       </li>
       <li Class="Phobos.Radio.CompProperties_SkyMount">
         <headTexPath>Phobos/Radio/Things/SkyGear/TrackingBeamHead</headTexPath>
-        <headDrawSize>(3,3)</headDrawSize>
-        <headOffset>(0,0,0.1)</headOffset>
+        <headDrawSize>(2.6,2.6)</headDrawSize>
+        <headOffset>(0,0,0.05)</headOffset>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_FeedlinePort">
+        <pipeNet>PhobosRadio_FeedlineNet</pipeNet>
+      </li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_AntennaBase">
+    <defName>PhobosRadio_TrackingBeamHeavy</defName>
+    <label>heavy tracking beam</label>
+    <description>Two crossed beams with booms twice as long, on a mount built to carry them. It sends and hears twice as strongly as the lighter tracking beam, so it holds a satellite that stands still far above with strength to spare, and more of the sky's faint things are in reach. It follows each of your satellites by itself, more slowly than the light one. Along the ground it hears little, so keep another antenna for that. Needs power and open sky. Connect it to a station with coax.</description>
+    <tickerType>Rare</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/SkyGear/TrackingBeamHeavyStand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+      <shadowData>
+        <volume>(1.9,0.8,1.9)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(3,3)</size>
+    <fillPercent>0.3</fillPercent>
+    <pathCost>50</pathCost>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>320</MaxHitPoints>
+      <WorkToBuild>5800</WorkToBuild>
+      <Flammability>0.2</Flammability>
+      <Mass>124</Mass>
+    </statBases>
+    <costList>
+      <Steel>220</Steel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <building>
+      <uninstallWork>1600</uninstallWork>
+    </building>
+    <uiIconPath>Phobos/Radio/Things/SkyGear/TrackingBeamHeavyIcon</uiIconPath>
+    <uiOrder>2113.4</uiOrder>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <researchPrerequisites Inherit="False">
+      <li>PhobosRadio_Satellites</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>60</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Radio.CompProperties_Antenna">
+        <bands>
+          <li>PhobosRadio_VHF</li>
+          <li>PhobosRadio_UHF</li>
+        </bands>
+        <gainDbi>-6</gainDbi>
+        <heightMetres>6</heightMetres>
+        <skyGainDbi>15</skyGainDbi>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_SkyMount">
+        <headTexPath>Phobos/Radio/Things/SkyGear/TrackingBeamHeavyHead</headTexPath>
+        <headDrawSize>(4.2,4.2)</headDrawSize>
+        <headOffset>(0,0,0.08)</headOffset>
+        <degreesPerTick>0.25</degreesPerTick>
       </li>
       <li Class="Phobos.Radio.CompProperties_FeedlinePort">
         <pipeNet>PhobosRadio_FeedlineNet</pipeNet>
@@ -123,7 +232,9 @@
     <description>A quiet amplifier in a weatherproof box, right at the antenna. It boosts what arrives before the cable weakens it, so the antenna can stand far from the desk and its machines. It helps most on 70 cm, where the sky is quiet; on 2 m the sky itself is noisier than any radio. Sending is unchanged. It takes the place of a preamplifier at the desk, and the two do not add up.</description>
     <buildings>
       <li>PhobosRadio_SkyAntenna</li>
+      <li>PhobosRadio_SkyAntennaLarge</li>
       <li>PhobosRadio_TrackingBeam</li>
+      <li>PhobosRadio_TrackingBeamHeavy</li>
     </buildings>
     <costList>
       <Steel>10</Steel>
