@@ -41,11 +41,29 @@ public static class RadioDiplomacy
     /// call itself use this; everything that talks uses <see cref="Reach"/>. Radio 0.137.0: before digital, by Morse from a station with a key,
     /// when <paramref name="caller"/> is practised enough to key it.
     /// </summary>
-    public static FactionDoctorLink? RequestReach(Map map, Faction faction, Pawn? caller) =>
-        FactionDoctors.Talks(faction)
-            // Radio 0.132.0 (EM5): where neither voice nor direct digital reaches, an open bounce off an object in orbit does.
-            ? FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map), faction,
-                RadioMorse.Practised(caller) ? ReachBy.MorseThenDigital : ReachBy.Digital) ?? RadioEme.ReachFor(map, faction)
+    public static FactionDoctorLink? RequestReach(Map map, Faction faction, Pawn? caller)
+    {
+        if (!FactionDoctors.Talks(faction)) return null;
+        FactionDoctorLink? link = BestReach(map, faction, caller);
+        // Radio 0.138.0 (HP1): an antenna carries one call at a time, so one somebody is on is passed over for the next best.
+        if (link != null && RadioOnAir.Blocking(map, link, caller) != null)
+        {
+            link = FactionDoctors.ReachAround(map, faction, ByFor(caller), caller);
+            if (link != null && Seen.Wants("radio.next-antenna", link.Our?.Thing)) Seen.Note("radio.next-antenna", link.Our?.Thing, link.Our?.AntennaLabel);
+        }
+        // Radio 0.132.0 (EM5): where neither voice nor direct digital reaches, an open bounce off an object in orbit does.
+        return link ?? RadioEme.ReachFor(map, faction);
+    }
+
+    static ReachBy ByFor(Pawn? caller) => RadioMorse.Practised(caller) ? ReachBy.MorseThenDigital : ReachBy.Digital;
+
+    static FactionDoctorLink? BestReach(Map map, Faction faction, Pawn? caller) =>
+        FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map), faction, ByFor(caller));
+
+    /// <summary>Who is on the one antenna that would reach this faction (Radio 0.138.0, HP1), and what it is called; null when that is not why.</summary>
+    public static (Pawn Who, string Antenna)? WaitsFor(Map map, Faction faction, Pawn? caller) =>
+        FactionDoctors.Talks(faction) && BestReach(map, faction, caller) is { } link && RadioOnAir.Blocking(map, link, caller) is { } who
+            ? (who, link.Our!.AntennaLabel)
             : null;
 
     static readonly Phobos.Framework.Persistence.TickCache<Map, List<FactionDoctorLink>> inReach = new(InReachKeepTicks, 8);
@@ -297,8 +315,8 @@ public sealed class RadioTraderOrder : IExposable
 }
 
 /// <summary>
-/// The radio's calls to other factions that outlast the call (Radio 0.53.0): trader caravans on their way, and when each faction was last
-/// checked in with. Saved. Cost: once every 250 ticks, a look at the caravans on their way (a handful at most).
+/// The radio's calls to other factions that outlast the call (Radio 0.53.0): trader caravans on their way, when each faction was last
+/// checked in with, and the regular calls agreed (Radio 0.138.0). Saved. Cost: once every 250 ticks, a look at the caravans on their way (a handful at most).
 /// </summary>
 public class GameComponent_PhobosRadioDiplomacy : GameComponent
 {
@@ -311,7 +329,8 @@ public class GameComponent_PhobosRadioDiplomacy : GameComponent
     List<Faction>? checkInKeys;
     List<int>? checkInValues;
 
-    public GameComponent_PhobosRadioDiplomacy(Game game) { }
+    // Radio 0.138.0: the regular calls are the game's own, so a new game or a load starts with none.
+    public GameComponent_PhobosRadioDiplomacy(Game game) => RadioSkeds.Clear();
 
     public static GameComponent_PhobosRadioDiplomacy? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosRadioDiplomacy>();
 
@@ -386,6 +405,7 @@ public class GameComponent_PhobosRadioDiplomacy : GameComponent
         base.ExposeData();
         Scribe_Collections.Look(ref orders, "PhobosRadio_TraderOrders", LookMode.Deep);
         Scribe_Collections.Look(ref checkedIn, "PhobosRadio_CheckedIn", LookMode.Reference, LookMode.Value, ref checkInKeys, ref checkInValues);
+        RadioSkeds.ExposeData();
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             orders ??= new List<RadioTraderOrder>();

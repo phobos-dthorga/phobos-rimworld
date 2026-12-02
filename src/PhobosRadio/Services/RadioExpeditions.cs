@@ -129,13 +129,14 @@ public static class RadioExpeditions
 
     static ThingDef? ExpeditionDef => DefDatabase<ThingDef>.GetNamedSilentFail(ExpeditionDefName);
 
-    /// <summary>The best link from a station to the expedition now, or null.</summary>
-    public static LinkEvaluation? LinkTo(CompRadio station, DxExpedition dx)
+    /// <summary>The best link from a station to the expedition now, or null: for a caller, through the antennas nobody else is on (Radio 0.138.0).</summary>
+    public static LinkEvaluation? LinkTo(CompRadio station, DxExpedition dx, Pawn? caller = null)
     {
         if (ExpeditionDef is not { } def || SettlementRadios.EndFor(def) is not { } far || station.parent.Map is not { } map) return null;
         LinkEvaluation? best = null;
         foreach (RadioEndpoint end in RadioNet.StationEndpoints(station, RadioMod.Settings.metresPerCell))
         {
+            if (caller != null && RadioOnAir.UserOf(map, end, caller) != null) continue;
             LinkEvaluation? link = LinkBudgetService.EvaluateHfWorld(end, map.Tile, RelayNode.SiteOf(map.Tile), far, dx.Tile, 0, RadioRulesDef.Current);
             if (link != null && (best == null || link.MarginDb > best.MarginDb)) best = link;
         }
@@ -168,7 +169,9 @@ public static class RadioExpeditions
     {
         if (Current is not { OnAir: true } dx || Worked(dx)) return false;
         op.skills?.Learn(SkillDefOf.Social, 20f);
-        if (LinkTo(station, dx) is not { } link || !PileUpRule.StandsOut(link.MarginDb)) return false;
+        if (LinkTo(station, dx, op) is not { } link) return false;
+        RadioOnAir.Hold(op, link.A, link.Band, TryTicks + RadioCallsOnTheGo.LookTicks);
+        if (!PileUpRule.StandsOut(link.MarginDb)) return false;
         int social = op.skills?.GetSkill(SkillDefOf.Social)?.Level ?? 0;
         if (!Rand.Chance((float)PileUpRule.ChancePerTry(social))) return false;
         RadioQsl.Earn(new QslCard

@@ -33,6 +33,7 @@ public class JobDriver_PhobosWorkExpedition : JobDriver_PhobosAtDesk
         call.defaultDuration = RadioExpeditions.SittingTicks;
         call.AddFinishAction(() =>
         {
+            RadioOnAir.Release(pawn);
             if (!through) RadioExpeditions.NoLuck(pawn);
         });
         yield return call;

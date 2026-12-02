@@ -72,6 +72,13 @@
     <radioCheckInDays>5</radioCheckInDays>
     <radioCheckInGoodwillCap>75</radioCheckInGoodwillCap>
     <radioCheckInSocialXp>200</radioCheckInSocialXp>
+    <!-- Regular calls (Radio 0.138.0; docs/development/radio-hf-planet.md, HP2, the owner's card of 2 Dec 2026, "Scheduled calls"); every
+         figure an agent default: days between them, goodwill for one kept (up to the check-in's cap), hours past its own one is tried while
+         no band is open, and how many in a row with nobody listening end them. -->
+    <skedEveryDays>3</skedEveryDays>
+    <skedGoodwill>2</skedGoodwill>
+    <skedTryHours>3</skedTryHours>
+    <skedMissesToEnd>3</skedMissesToEnd>
     <radioListenerAmbushChance>0.25</radioListenerAmbushChance>
     <radioAmbushLostShare>0.5</radioAmbushLostShare>
     <radioRaidWarningHours>3</radioRaidWarningHours>

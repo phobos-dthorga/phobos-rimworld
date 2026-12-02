@@ -30,6 +30,21 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.138.0] - 2026-12-02 - Draft
+
+The extras the owner chose with HF across the planet (2 Dec 2026). Not yet tested in game.
+
+### Added
+
+- **Regular calls with other factions** (the owner's card, "Scheduled calls"): on a call, agree to talk every 3 days at that hour. Whoever
+  is listening takes it by themselves while a band is open, for a little goodwill. Three in a row with nobody listening end it.
+
+### Changed
+
+- **An HF antenna carries one call at a time** (the owner's card, "One call per antenna"). While somebody calls a faction, answers a
+  neighbour, or works a contest or an expedition on it, the next call goes through the next-best free antenna, or the menu says who is on
+  it. Hand-helds and VHF are not affected.
+
 ## [0.137.0] - 2026-12-02 - Draft
 
 The owner's question and cards of 2 Dec 2026: HF is rarely used, other factions should be in its reach, and only one antenna seemed to

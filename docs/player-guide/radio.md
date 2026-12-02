@@ -64,8 +64,14 @@ Research **local radio** (after Microelectronics basics).
 - **Factions you cannot reach now are listed in grey with the reason** (from 0.137.0): they keep no radio, you need an HF station, a
   Morse key or a colonist with a callsign would do it, no band is open yet (with about how long), or it is too weak today.
 - **Every call uses the best of all your antennas** (from 0.137.0), not the nearest one. Antennas do not add up: one carries the call.
+- **An HF antenna carries one call at a time** (from 0.138.0): while somebody is calling a faction, answering a neighbour, or working a
+  contest or an expedition on it, the next call takes the next-best free one, or the menu says who is on it. **A second HF antenna is
+  worth having** when your colonists like contests. Hand-helds and VHF are not affected.
 - **On the call**: ask for a **trader caravan** (it comes from that settlement, so a near one arrives sooner than the console's two
   days), **military aid**, or **check in** for a little goodwill (every 5 days, up to 75).
+- **Agree a regular call** (from 0.138.0): on a call, choose **Agree to talk every 3 days at this hour**. From then on whoever is listening
+  at the radio takes it by themselves, for up to **2 goodwill** each time (to 75). Agree it at an hour when the band is open: a band shut
+  at the hour is tried for three hours more. **Three in a row with nobody listening and they stop calling.** End it from the same menu.
 - **The line matters**: a **clean** line makes requests cheaper; on a **marginal** line one request in four is misheard, and the goodwill
   is spent all the same. Raise a mast or use a relay first.
 - **Others listen**: a hostile settlement in reach of your stations may hear you ask for a trader and ambush the caravan. It arrives

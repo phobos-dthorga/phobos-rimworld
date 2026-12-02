@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.137.0, built 2 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.138.0, built 2 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -37,6 +37,7 @@ Version 0.137.0, built 2 December 2026 for House D'thorga. **Not yet tested in g
 - **HF reaches every faction with radio, across the planet (0.137.0)**, so expect more radio traffic, some of it about places too far
   to help. Every call uses the best of all your antennas, and the call menu says why a faction cannot be called. Where speech is too
   weak, a **Morse key** on the HF station and a colonist with a callsign carry the whole call.
+- **An HF antenna carries one call at a time (0.138.0)**: a contest on your only beam keeps far calls off it until it ends.
 - **Solar flares (0.72.0)**: radio stations keep working through the game's flare, but HF by the sky is blacked out on the sunlit
   side until it passes.
 - **From 0.73.0 a call is heard only while someone listens**: a neighbour asking for help (and from 0.74.0 an ally's raid warning)

@@ -20,6 +20,7 @@ public static class RadioCallSetup
         CompYagi? beam = link.Our?.Beam;
         beam?.CallTo(link.Settlement.Tile, RadioRulesDef.Current.callBeamTicks);
         int wait = WaitTicks(link, Find.TickManager.TicksGame);
+        RadioOnAir.Hold(caller, link.Our, link.Band, wait + FactionCallOnTheGo.OnTheLineTicks + RadioCallsOnTheGo.LookTicks);
         if (wait <= 0) return;
         bool turning = beam != null && beam.TurnTicks() > 0;
         string text = turning
@@ -29,6 +30,13 @@ public static class RadioCallSetup
                 wait.ToStringTicksToPeriod().Named("TIME")).Resolve();
         Messages.Message(text, new LookTargets(caller), MessageTypeDefOf.SilentInput, historical: false);
         if (turning && Seen.Wants("radio.call-beam", beam!.parent)) Seen.Note("radio.call-beam", beam.parent, link.Settlement.LabelCap);
+    }
+
+    /// <summary>A call that came in is taken for this long (Radio 0.138.0): its antenna is theirs, and its beam turns to the caller.</summary>
+    public static void Answer(Pawn taker, FactionDoctorLink link, int ticks)
+    {
+        link.Our?.Beam?.CallTo(link.Settlement.Tile, ticks);
+        RadioOnAir.Hold(taker, link.Our, link.Band, ticks);
     }
 
     /// <summary>How long until they answer, in ticks, for a call begun at <paramref name="begun"/>: the beam's turn or the keying, whichever is longer.</summary>

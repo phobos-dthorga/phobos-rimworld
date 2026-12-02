@@ -29,6 +29,7 @@ public class JobDriver_PhobosCallFaction : JobDriver_PhobosAtDesk, IRadioDeskCal
     protected override IEnumerable<Toil> MakeNewToils()
     {
         this.FailOn(() => !Phobos.Radio.Services.RadioFlare.Works(job.targetA.Thing));
+        AddFinishAction(_ => RadioOnAir.Release(pawn));
         yield return GoToDesk();
         Toil setUp = Seated("PhobosRadio_CallSetup", () =>
         {

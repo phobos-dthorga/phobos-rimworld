@@ -31,7 +31,8 @@ public static class HfReach
         return hf;
     }
 
-    static bool HasHf(RadioEndpoint end)
+    /// <summary>Whether an end works any HF band.</summary>
+    public static bool HasHf(RadioEndpoint end)
     {
         foreach (BandDef band in end.Bands) if (band.path == BandPath.Hf) return true;
         return false;
