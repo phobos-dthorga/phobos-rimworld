@@ -40,6 +40,16 @@ for word; the root's rules apply here too.
   Studios Inc." and "All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon."
   (`docs/development/rimworld-modding-reference.md`).
 
+## Upgrades and pictures
+
+- **An upgrade and the building's picture agree, both ways** (owner, 3 Dec 2026, of a lattice tower offered on a dipole that showed
+  none: "The tower and any like it should resemble visually what the upgrades can offer and vice versa. It's disingenious otherwise";
+  and "Make it an AGENTS rule"). **What an upgrade adds that could be seen from outside is drawn on the building once it is fitted**:
+  a taller tower stands taller, another antenna is on the mast, wires in the ground are on the ground. **The window that offers it
+  shows that picture before it is ordered**, and its words describe this building, not a family it belongs to. An upgrade whose part
+  cannot be drawn yet waits for its picture, and a picture never shows gear the building does not have. Gear inside a case (a filter,
+  a computer) needs no picture.
+
 ## Versions, changelogs and READMEs
 
 - Version numbers follow the shared rules; classify a change before setting its version.
