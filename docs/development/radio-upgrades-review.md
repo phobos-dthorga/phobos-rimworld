@@ -1,0 +1,226 @@
+# The radio's upgrades, reassessed (3 Dec 2026)
+
+**Status (3 Dec 2026):** the owner chose every row by card the same day ([the owner's choices](#the-owners-choices)); no row is built, and each slice waits for the owner's word
+("Record only for now").
+
+**The owner's request**, 3 Dec 2026, on the offer of a noise canceller: "Yes, that would be a good station upgrade though, let's use this opportunity to reassess all upgrades,
+for stations, antennae, RADARs, and what other things remain. I feel for some objects, antennae especially, the upgrades available are not suitable for some in particular and
+alternatives that do not exist now should be offered instead. I'm also open to the idea of offering new types of upgrades to objects that don't have any as of now, as long as they
+are appropriate and would belong there if it were the real world. We could perhaps even consider some that might fit a far flung future which is fitting for the world of Rimworld,
+and this covers anything under our purview within the Radio mod."
+
+How to read it: **[C]** read from code, **[D]** from a Def, **[A]** the agent's suggestion or figure, for the owner to revise, **[O]** the owner's choice, **[authored]** a figure
+we make up and label, **[unverified]** a real-world claim from memory, with no source read for this record. A source marked **read** was read on 3 Dec 2026, as a search summary
+unless it says the page itself was opened; **each figure is read at its source before the row that uses it is built**.
+
+## Read this first
+
+- **Nothing here is built, and none of it is tested in game.**
+- **Every row is chosen, and none is to be built until the owner says so**, slice by slice ([build order](#build-order-a-each-slice-on-the-owners-word)).
+- **An upgrade needs no picture** unless it should show on the building. New carried things (RU32 to RU34) need pictures, and the paid picture credit has run out, so they wait.
+- **No row puts the player's people or things at risk**, so none needs a setting of its own by the shared rule. Each only adds or helps, except RU17, which changes what a built
+  upgrade does (it helps more).
+- **No faster-than-light radio is offered.** RimWorld's world has none, and it would end the game the radio plays: reach, relays, satellites and the sky.
+- **Figures are ballpark**, as the owner allows, and each says where it comes from.
+
+## What stands today
+
+Read from the Defs by a script (40 upgrades, 3 Dec 2026) [D]:
+
+| Thing | Upgrades it takes today |
+| --- | --- |
+| Radio desk | 19: Morse key, selective call, repeater, receive preamplifier, noise blanker, two batteries, solar panel, second transceiver, aviation and marine transceivers, cross-band link, all-mode transceiver, digital interface, beacon monitor, two data modems, ferrite chokes, satellite tracking |
+| Radio terminal | 14: as the desk, less the Morse key, repeater, preamplifier, second transceiver and all-mode set |
+| HF station | 10: Morse key, ALE controller, noise blanker, two batteries, solar panel, second transceiver, digital interface, beacon monitor, ferrite chokes |
+| Compact and full-size ground-planes | 1: taller pole |
+| Mast antenna | 4: mast extension, longer collinear, aviation antennas, marine antenna |
+| 22 dipoles and the inverted L | 2: telescopic mast, lattice tower; the eight full-size 160, 80, 40 and 20 m dipoles also take fan wires |
+| Sky antenna, tracking beam (not yet in play) | 1: antenna preamplifier |
+| Three radars | 3 each: a tower, the automatic plot extractor, the radar data link; the long-range one also space surveillance |
+| Three fire-control radars | Second tracker; the two larger also the phased array |
+| **Trap vertical, long wire, Yagi beam** | **None** |
+| **Both linear amplifiers, both microwave dishes, the radar console, the three launchers, the remote turret, the launch silo** | **None** |
+| Hand-helds, the HF manpack | None: they are worn, and upgrades are for buildings |
+
+## What does not fit
+
+1. **Three HF antennas have no upgrade at all**: the Yagi stays at 18 m for ever while a plain dipole can go to 25 m, and the long wire is left out of the two masts though raising its
+   far end is the first thing anybody does to one.
+2. **Upright antennas are offered height, and want ground.** What improves a trap vertical or an inverted L is more radial wires under it, and nothing offers that.
+3. **Shortened dipoles are offered only towers**, which do nothing for their real weakness: the coils that turn signal into heat.
+4. **The preamplifier at the antenna exists only for the sky antennas.** Since 0.158.0 the colony's noise comes down the cable with the signal, so a preamplifier at a far mast is
+   what makes a long cable run pay on receive. The owner is moving their antennas to a quiet, distant spot: this is the upgrade for it.
+5. **Only the eight largest dipoles take fan wires.** A 30 m or 15 m dipole can carry wires for the shorter bands just as well.
+6. **The radio terminal cannot take a Morse key or a second receiver**, though a software radio does both more easily than any other set.
+7. **Three kinds of machine noise, one cure.** The blanker cuts clicks. Nothing a desk or an HF station can fit cuts whistles, and nothing anywhere answers one loud neighbour.
+8. **The amplifiers cause the television interference and cannot fit its cure**, a low-pass filter.
+9. **The microwave dishes cannot be raised**, though the horizon is what stops their hops.
+
+The masts on the inverted L were looked at and **are kept** [A]: hanging an inverted L from a tall tower is what operators on the top band really do.
+
+## The rows
+
+**Kind** says what building it takes: Defs alone, or code. **Where** is the building that takes it.
+
+### Antennas near home
+
+| Row | What | Where | What it does | Real? | Kind |
+| --- | --- | --- | --- | --- | --- |
+| RU1 | **Antenna preamplifier, for every VHF and UHF antenna** | Both ground-planes, the mast | On receive the cable's loss stops counting, and the station hears as a quiet preamplifier does (about 1 dB [authored]). Sending is unchanged. Nothing gained beside a loud machine: that noise arrives with the signal | Masthead preamplifiers are standard for weak-signal VHF and for long cable runs [unverified] | Code, small: links along the ground read the figure the sky links already do [C: `SkyAntennas`] |
+| RU2 | **Link beam** | The mast | A small beam antenna clamped under the collinear and aimed once at one far place: a relay, another colony, a regular camp. About 9 dB more that way [authored; a five-element 2 m beam, unverified], nothing elsewhere | Fixed link beams on repeater masts [unverified] | Code: an aim button, the HF beam's rule [C: `BeamRule`] |
+| RU3 | **Adaptive array** (far future) | The mast | A ring of elements and a computer that forms a beam on each caller and a null on the loudest noise: 10 dBi both ways and 10 dB off the colony's noise at that antenna [authored] | Adaptive beam-forming is real and in every modern mobile-phone mast; this one is better than ours [unverified] | Code; a spacer research project of its own |
+
+### HF antennas
+
+| Row | What | Where | What it does | Real? | Kind |
+| --- | --- | --- | --- | --- | --- |
+| RU4 | **Full radial field** | Trap vertical, inverted L | Sixty more wires in the ground under it: about 2.5 dB more on every band | Rudy Severns, N6LF, measured 2.5 dB between 4 and 64 radials on 160 m ([his notes](https://antennasbyn6lf.com/Misc_notes/160_m_vertical_measurements.pdf), **read**) | Code, small: an upgrade figure that adds to an antenna's gain, where today's replaces it [C: `RadioUpgrades.GainDbi`] |
+| RU5 | **The long wire's far pole, and a counterpoise** | Long wire | It joins the telescopic mast (its far end from 6 m to 15 m), and gains a set of counterpoise wires at its tuner: about 1.5 dB [authored, unverified] | The usual two improvements to an end-fed wire [unverified] | Defs, with RU4's figure |
+| RU6 | **A taller tower and a longer boom** | Yagi beam | Tower sections from 18 m to 27 m, for a lower angle to far places. A five-element boom: 9 dBi for 7, a narrower beam (about 52° for 66°), 25 dB front to back for 20 [authored, unverified] | Both are what a station does next after its first beam [unverified] | Defs for the tower; code, small, for the beam's figures. Its picture stays as it is unless redrawn |
+| RU7 | **Capacity hats** | The four shortened dipoles | Spokes at the wire's ends take the place of part of each coil: about 1.5 dB of the 6 dB they lose comes back [authored, unverified] | End loading loses less than coils [unverified] | Defs, with RU4's figure |
+| RU8 | **Superconducting coils** (far future) | The four shortened dipoles | Coils that lose nothing, kept cold by a small cooler that draws power: a six-cell antenna as good as a full-size one [authored] | Laboratories have built small superconducting antennas [unverified]; a colony could not, short of spacer work | Code, small: it needs power |
+| RU9 | **Fan wires for the smaller dipoles** | 30, 17, 15 and 12 m dipoles, flat and V | Each takes wires for the bands shorter than its own, as the large ones do | The same antenna, smaller | Defs alone |
+
+### The sky and the microwave links
+
+| Row | What | Where | What it does | Real? | Kind |
+| --- | --- | --- | --- | --- | --- |
+| RU10 | **Longer booms** | Tracking beam | 15 dBi toward the sky for 12 [authored] | Longer crossed beams are the usual step up for satellites and moonbounce [unverified] | Defs, once its folder is in play |
+| RU11 | **Cooled preamplifier** (far future) | Sky antenna, tracking beam | A preamplifier in a small cryogenic cooler: about 2 dB more on 70 cm toward a cold sky, where it decides an orbit bounce or a far, still satellite; almost nothing on 2 m, where the sky is the noise [authored] | Radio telescopes cool their receivers for exactly this [unverified] | Defs and a line of code; draws power |
+| RU12 | **Tower section and a stronger radio** | Both microwave dishes | The dish from 6 or 8 m up to 20 m, so the horizon comes later; a 1 W radio for 0.1 W, 10 dB more against rain [authored] | Height is what every microwave route is planned round [unverified] | Code, small: the dish reads figures [C: `CompMicrowaveDish`] |
+| RU13 | **Troposcatter set** | Large microwave dish | A link beyond the horizon, with no relay between: to about 250 km, slow, and hungry for power | Typical links are 50 to 250 km, with dishes of 1.2 to 12 m and 10 W to 2 kW ([Wikipedia, "Tropospheric scatter"](https://en.wikipedia.org/wiki/Troposcatter), **read**); the sum is ITU-R P.617, not yet read | Code, medium: a second way across for a link the horizon stops [C: `BackboneState.Horizon`] |
+| RU14 | **Laser head** (far future) | Both microwave dishes | Light in place of microwaves: data many times faster, no radio noise, nothing a jammer can touch; down in rain, fog, snow and smoke | Free-space optical links are real today [unverified] | Code, medium |
+
+### Stations
+
+| Row | What | Where | What it does | Real? | Kind |
+| --- | --- | --- | --- | --- | --- |
+| RU15 | **Noise canceller** [O: yes, 3 Dec 2026] | Desk, terminal, HF station | A second small antenna and a phasing box: the single loudest machine heard at the station's antenna is cut by 20 dB [authored]. One loud neighbour vanishes; among many equal ones it does almost nothing. **The antenna's pane already tells which you have**: "Mostly from" or "Loudest of many" (0.158.0) | The MFJ-1026 and its kind, 1.8 to 30 MHz; its manual gives no figure in dB ([manual](https://www.manualslib.com/manual/1474656/Mfj-Mfj-1026.html), **read**), so 20 dB is ours. On VHF such boxes are rare [unverified] | Code: each place's noise keeps its loudest source apart |
+| RU16 | **Notch filter** | Desk, HF station | Computers' whistles 15 dB quieter, as the terminal hears them already | Automatic notch filters are in most sets since the 1990s [unverified] | Code, tiny: the terminal's figure as an upgrade's |
+| RU17 | **Ferrite chokes also keep machine noise off the cable** | Where the chokes fit now | 3 dB off the colony's noise on HF [authored]. Changes a built upgrade: it helps more | Common-mode chokes are the first cure hams reach for [unverified] | Code, tiny |
+| RU18 | **Morse key and second receiver for the terminal** | Radio terminal | As the desk's: Morse to a convoy with a key, and twice the channels | A software radio does both in software | Defs alone |
+| RU19 | **Speech processor** | HF station, terminal, a desk with the all-mode set | Single-sideband speech 3 dB stronger where it is heard [authored; makers claim 3 to 6, unverified] | In every HF set | Code, small |
+| RU20 | **Diversity reception** | HF station with its second transceiver and two HF antennas | Two receivers on two antennas, so a fade on one is filled by the other: HF speech and Morse need 3 dB less [authored] | Commercial and military HF since the 1930s [unverified] | Code, small |
+| RU21 | **Radioisotope battery** | Every station | A sealed heat source and thermocouples: about 60 W for ever, no charging, no wear, warm to the room. Costs uranium and plasteel [authored] | Remote lighthouses and weather stations ran on them [unverified] | Code, medium: a battery kind that fills itself [C: `PhobosBatteryChemistryDef`] |
+| RU22 | **Subpersona operator** (far future) | Every station | The station keeps radio watch by itself: answers routine calls, logs them, and wakes someone only for what matters. The radar's plot extractor, for the radio | Fiction, of RimWorld's own kind | Code, medium [C: `RadioWatch`] |
+| RU23 | **Passive radar** | Radio terminal | Listens for the echoes of broadcasts off aircraft: a short air picture, to about 100 km, that sends nothing, so it makes no radio noise and gives a homing missile nothing. Needs a broadcast in reach: a town's, or our own propaganda station | A commercial FM passive sensor reaches about 100 km, and researchers have seen aircraft to 150 km; hobbyists build them from software radios ([IEEE Spectrum](https://spectrum.ieee.org/passive-radar-with-sdr), **read**) | Code, medium: one more source for the radar picture |
+| RU24 | **Meteor-burst modem** | Radio terminal | A few words at a time to a far town or colony, off the trails of meteors: any hour, no satellite, no help from the sun. Later, if at all [A] | Real; ranges not read [unverified] | Code, medium |
+
+### Amplifiers
+
+| Row | What | Where | What it does | Real? | Kind |
+| --- | --- | --- | --- | --- | --- |
+| RU25 | **Harmonic filter** | Both linear amplifiers, the HF station | Strong signals no longer spoil nearby television [C: `RadioTvi`] | The low-pass filter, the standard cure for television interference [unverified] | Code, small; the amplifiers gain the upgrades button |
+
+### Radar and air defence
+
+| Row | What | Where | What it does | Real? | Kind |
+| --- | --- | --- | --- | --- | --- |
+| RU26 | **Moving-target filter** | The three radars | A low target among the ground's echoes is seen as well as one in clear sky [C: the sum asks more for it today] | Doppler filtering, in every radar since the 1950s [unverified] | Code, small |
+| RU27 | **Frequency agility** | The three radars and the three fire-control radars | It hops between pulses, so a jammer must come twice as close to blind it [authored; C: `BurnThroughMetres`] | The usual answer to noise jamming [unverified] | Code, small |
+| RU28 | **Watch alarm** | Radar console | A bell wakes the colonist on radar watch when something unknown appears and nobody is at the console: the selective call's twin | Every air-defence room has one | Code, small |
+| RU29 | **Optical tracker** | The three fire-control radars | A camera that tracks with the radar silent: jamming cannot touch it, in clear weather only, at about half the range [authored] | Rapier and Crotale carry one beside the radar [unverified] | Code, medium |
+| RU30 | **Over-the-horizon radar** | A building of its own, by the long-range radar's research | An HF radar that bounces off the sky: coarse contacts 1,000 to 3,000 km out, blind nearer than that, and only while the bands are open, by the HF forecast we already have | Australia's Jindalee network works at 1,000 to 3,000 km ([Defence Science and Technology](https://www.dst.defence.gov.au/innovation/jindalee-operational-radar-network), **read**). Its arrays are kilometres long, so it is a building, not an upgrade | **A record of its own first** |
+| RU31 | **Ready rack** | The three launchers | Missiles kept beside the rails: half the time to reload [authored] | Usual | Code, small |
+
+### Carried gear (not upgrades: new things, which need pictures)
+
+| Row | What | What it does | Real? |
+| --- | --- | --- | --- |
+| RU32 | **Hand-held with a long whip** | About 3 dB more both ways, and awkward in a doorway only in real life [authored, unverified] | The first thing most people buy for a hand-held |
+| RU33 | **Dual-band hand-held** | VHF and UHF in one, using whichever is better | The commonest hand-held there is |
+| RU34 | **Manpack wire kit** | Thrown into a tree when a caravan camps: the manpack reaches home by the sky far better while halted, as the vehicles' halt wire does [C: `PhobosFitting_HfHaltWire`] | Every manpack carries one [unverified] |
+
+**An honest aside [A]:** our hand-held's own antenna counts 0 dBi [D]; a real short flexible one is several decibels worse [unverified]. Making it honest would make the long whip
+matter, and would shorten every hand-held's reach. It is not proposed here; say the word and it becomes a choice.
+
+## What each lets, stops and changes, and who notices
+
+By group, as the shared rule asks of a new behaviour. **Stops** is "nothing" throughout unless said: these only add.
+
+| Rows | Lets the player | Changes how they play | Who else notices |
+| --- | --- | --- | --- |
+| RU1 | Put antennas far from the colony's noise without losing what the cable takes | Siting: distance stops being a tax on hearing | Everyone called from that station; the link sheet |
+| RU2, RU3 | Reach one far place, or everyone, better | The mast becomes worth planning round | Convoys, camps, other colonies |
+| RU4 to RU9 | Improve the HF antenna they have instead of replacing it | Each antenna has a next step that suits it | Far towns, the logbook, contests |
+| RU10, RU11 | Hold the faintest things in the sky | Orbit work has a top end | Satellites, bounce contacts |
+| RU12, RU13, RU14 | Longer, faster or jam-proof links between homes | Fewer relays; weather matters more | Every colony on the link |
+| RU15 to RU17 | Answer each kind of noise with its own cure | Noise becomes a thing to diagnose: which kind, from what | The antenna's pane, the link sheet |
+| RU18 to RU20 | Get more from the set they have | Small steps before a bigger antenna | Whoever they call |
+| RU21, RU22 | Leave a station to itself: no grid, no watch | Relay huts and camps need less care | The watch roster, colonists' sleep |
+| RU23 | See aircraft without sending | A quiet watch for a colony hiding from homing missiles | The radar picture; raiders' aircraft |
+| RU25 | Run high power beside the recreation room | Stops nothing; removes a mood penalty | Colonists watching television |
+| RU26 to RU29, RU31 | Keep the air picture and the missiles working under jamming, low flyers and an empty console | Air defence has answers to each counter | Raiders' aircraft and jammers; the colony's alerts |
+
+## Cost
+
+Radio's first rule is performance, and a design states its cost before it is built [A, none measured]:
+
+- **Every row but four is a figure read when a link or a radar look is worked out, as today's upgrades are**: no new work per tick, per frame or per cell.
+- **RU15, the noise canceller**: each place's noise keeps one more number (its loudest source). The sum is as before.
+- **RU23, passive radar**, and **RU29, the optical tracker**: one more source or check at each radar look (every 30 ticks [D], per station), nothing between.
+- **RU22, the subpersona operator**: it takes work away; nothing added.
+- **RU30** has no cost stated, so by the rule it is not built until its own record states one.
+
+## Offered before, and not repeated here
+
+- **A direction-finding set** (a station upgrade) and **frequency hopping**: [electronic warfare](electronic-warfare.md), rows EW12 and EW23, recorded and not built.
+- **Data kit for relays**: [data links](radio-data-links.md), row DL27.
+- **The sky antennas, their preamplifier and the sets for orbit**: [talking to orbit](radio-orbit-gear.md), SG1 to SG15.
+- **Chokes on single machines, and filters on the power grid**: [machine noise](radio-machine-noise.md), rows MN9 and MN10.
+- **Weather on antennas** (water in coax and sealing tape, lightning and a grounding kit, wind and ice): offered on 30 Nov 2026 and not chosen then
+  ([HF station upgrades](radio-hf-upgrades.md), card 5). They would bring upgrades of their own if the owner ever wants them.
+
+## Left alone, and why
+
+- **Coax**: its grades are its upgrade (0.157.0).
+- **Satellites**: what one carries is chosen when it is built.
+- **The launch silo, the QSL wall, pictures and certificates**: nothing a real one would be fitted with that the game would show.
+- **The remote turret**: a night sight was thought of; how its aim is worked out was not read, so nothing is proposed.
+- **Vehicles' radios and aerials**: they are fittings, with their own record ([HF in vehicles](radio-vehicle-hf.md)); a round of their own if the owner wants one.
+
+## The owner's choices
+
+By card, 3 Dec 2026. Each card as put, with every option offered; the first six let the owner pick any number, and **the owner picked every option on each** [O].
+
+| Card | Options offered | Chosen |
+| --- | --- | --- |
+| Antennas near home | Antenna preamplifier (the agent's lean) · Link beam · Adaptive array, far future | **All three** (RU1 to RU3) |
+| HF antennas | Radials and the long wire's pole (the agent's lean) · The Yagi's tower and longer boom · The shortened dipoles' coils, both kinds · Fan wires for the small dipoles | **All four** (RU4 to RU9) |
+| Stations, besides the noise canceller | Notch filter, chokes and the terminal's key (the agent's lean) · Speech processor and diversity · Radioisotope battery · Subpersona operator, far future | **All four** (RU16 to RU22), with the owner's own words on the battery, below |
+| Amplifiers, dishes and sky antennas | Harmonic filter (the agent's lean) · Dish tower, 1 W radio and longer booms · Cooled preamplifier, far future · Troposcatter and the laser head | **All four** (RU10 to RU14, RU25) |
+| Radar and air defence | Moving-target filter, frequency agility and the watch alarm (the agent's lean) · Optical tracker and ready rack · Passive radar · Over-the-horizon radar, its record first | **All four** (RU23, RU26 to RU31) |
+| Our own RTG: what form | **Both, the stations' cell first** (the agent's lean): the cell as an upgrade now, then the generator building in D'thorga Framework after a record of its own · The generator building only · The station cell only | **Both, the cell first** |
+| Carried gear, which needs pictures | **Record them, build when their pictures can be paid for and picked** (the agent's lean) · Build now with recoloured copies of our own pictures · Leave them out | **Record, build with pictures** (RU32 to RU34) |
+| How to build it all | Slices, starting now (the agent's lean) · **Record only for now** · The far-future rows first | **Record only for now** |
+
+The noise canceller (RU15) had the owner's yes before the cards: "Yes, that would be a good station upgrade". The meteor-burst modem (RU24) was on no card: it stays the agent's
+"later, if at all".
+
+### Our own RTG
+
+The owner, on the stations card: "Perhaps we can make our own RTG that is similar to the one found in Rimatomics? I was going to suggest that we use the Rimatomics RTG as a soft-dep
+but if we make our own, there are no dependencies plus we can improve on it, use our own radiation modelling all the way, etc. ^ ^ Although... we could still use their plutonium
+as a soft-dep and fallback to uranium which is vanilla."
+
+- **Rimatomics' own** [D, `python scripts/query-defs.py patched RimatomicsRTG`, 3 Dec 2026]: one cell, can be packed up, **1,200 W**, for 100 steel, 250 silver, **120 plutonium**,
+  4 components and 1 advanced component. What its own class does beyond making power was not read.
+- **Ours, as chosen** [O]: no dependency; fuelled by Rimatomics' plutonium where that mod is active and by uranium otherwise; our own radiation model throughout.
+- **Two things, the cell first** [O]: RU21's sealed cell for a station (an upgrade, no picture), then a generator building in D'thorga Framework that powers anything.
+- **The building needs a record of its own before it is built** [A]: its output and how it falls over the years, its heat, what a damaged or destroyed one does under our radiation
+  model (a risk, so by the shared rule a grade and a setting), its fuel by either mod, its picture, and how a save keeps it. The cell's figures (RU21's 60 W) are set with it, so the two agree.
+
+## Build order [A], each slice on the owner's word
+
+One version a slice, so each can be installed and tested alone. **None is started.**
+
+| Slice | Rows | What |
+| --- | --- | --- |
+| 1 | RU15 to RU18 | The noise cures: the noise canceller, the notch filter, chokes against machine noise, the terminal's Morse key and second receiver |
+| 2 | RU1, RU4 to RU7, RU9 | Antenna fixes: the antenna preamplifier, radial fields, the long wire, the Yagi, capacity hats, fan wires |
+| 3 | RU19, RU20, RU25, then RU21 | Station and amplifier extras: speech processor, diversity, the harmonic filter; the stations' RTG cell, with the RTG's own record |
+| 4 | RU2, RU10, RU12, RU13 | Beams and dishes: the link beam, longer booms, the dishes' tower and radio, troposcatter (after ITU-R P.617 is read) |
+| 5 | RU26 to RU29, RU31, RU23 | Radar: moving-target filter, frequency agility, the watch alarm, the optical tracker, the ready rack, passive radar |
+| 6 | RU3, RU8, RU11, RU14, RU22 | The far future: adaptive array, superconducting coils, cooled preamplifier, laser head, subpersona operator, behind spacer research of their own |
+| Records first | RU30, the RTG building | The over-the-horizon radar and the RTG generator, each a design record with cards of its own |
+| With pictures | RU32 to RU34 | The carried gear, when its pictures can be paid for and picked |
