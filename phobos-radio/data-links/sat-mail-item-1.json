@@ -1,0 +1,51 @@
+{
+  "file": "sat-mail-item-1.png",
+  "sha256": "5512ac90eef11776a81e320d3c075ccf4e0ae5795ca8a7863e4b86baf17e704d",
+  "date": "2026-12-03T05:08:21",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite for a small data-storage satellite packed for launch, seen from directly above. Image 1 is our approved satellite on its cradle: match its camera, cradle, outline weight, shading and finish, but draw a DIFFERENT satellite.\n\nSquare canvas. The object fills about 75 percent of the canvas, centred, on a plain pure white background. Seen from above: a flat, six-sided satellite body in matt black panels with a wide warm orange band across it, a block of four plain metal memory modules side by side set into its middle, one short coiled helical antenna lying flat along one edge, dark blue solar cells on the remaining faces, strapped onto the same kind of olive-grey steel transport cradle with two lifting eyes.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no envelope symbol, no people, no shadow on the ground.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/data-links-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 546,
+    "input_tokens_details": {
+      "image_tokens": 256,
+      "text_tokens": 290
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2302
+  },
+  "cost_usd": 0.0562,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 40.6,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/Satellite.png",
+      "sha256": "c308d630cb5a6569d38393ff408a298bd7c3c321b7907fe108c65cf01ba39bd0",
+      "role": "our approved FM satellite on its cradle, the owner's pick: match its camera, cradle, outline weight, shading and finish; draw a DIFFERENT satellite on the same kind of cradle"
+    }
+  ]
+}

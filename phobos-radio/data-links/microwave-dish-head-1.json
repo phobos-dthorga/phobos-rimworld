@@ -1,0 +1,51 @@
+{
+  "file": "microwave-dish-head-1.png",
+  "sha256": "37b22ef450eff565207955dba03b42dcff9dffa4ebbbd113e4e8d305705e8e70",
+  "date": "2026-12-03T05:10:23",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY.\n\nCreate an ORIGINAL game sprite for a microwave radio dish standing upright and aimed at the horizon, towards the TOP of the canvas, seen from straight above. Image 1 is our approved radar antenna from the same game: match its outline weight, shading, palette and finish only; do not copy its shape.\n\nBecause the dish stands on edge and we look straight down, we see it edge-on: a wide, shallow, pale grey curved bowl shape like a thick crescent lying across the canvas, its hollow side facing the TOP of the canvas, with three thin struts reaching forward from its rim to a small dark feed horn on its centre line in front of the hollow. Behind the bowl, at the exact centre of the canvas, a round dark steel hub with a ring of bolts and a short bracket holding the bowl.\n\nSquare canvas, plain pure white background. The bowl is about 80 percent of the canvas width. The picture is symmetrical left to right.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted pale greys, one thin faded safety-orange stripe along the rim, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo stand, pad, building, cables, people, text, letters, numbers, logos or lamps. No ground, shadow, perspective or tilt.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/data-links-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 903,
+    "input_tokens_details": {
+      "image_tokens": 576,
+      "text_tokens": 327
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2659
+  },
+  "cost_usd": 0.0589,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 27.4,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/GapFillerAntenna.png",
+      "sha256": "c81cc7323e8bbe00988c4e4f4771ce5bc925f666eb76e0a42b3ee3071370b1b5",
+      "role": "our approved turning radar antenna from the same game: match its outline weight, shading, palette and finish only; do not copy its shape"
+    }
+  ]
+}
