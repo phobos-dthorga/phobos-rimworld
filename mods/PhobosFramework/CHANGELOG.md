@@ -25,6 +25,16 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.406.0] - 2026-12-03 - Draft
+
+Work passed on to mechanoids. Nothing a player sees changes by this mod alone. Not yet tested in game.
+
+### For modders
+
+- **A job of one work type can be offered to mechanoids of another, and to nobody else**, in XML alone: a WorkGiverDef with the class
+  WorkGiver_PhobosMechWork, its own work type and priority, and a PhobosMechWork extension whose sameAs names the original work giver.
+  The original decides everything else. D'thorga Patches uses it for Rimefeller's autoclaves.
+
 ## [0.405.0] - 2026-12-03 - Draft
 
 A starved fire can flare up when its door is opened (the owner's answer of 3 Dec 2026). Not yet tested in game.

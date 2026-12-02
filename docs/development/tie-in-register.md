@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **100 tie-in folders across eight mods** (recounted 1 Dec 2026: Vehicles 32, Patches 27, Factory Additions 16, Framework 10,
-  Medical 7, Farming 1, Radio Framework 6, Water Tap 1; 119 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **101 tie-in folders across eight mods** (recounted 3 Dec 2026: Vehicles 32, Patches 28, Factory Additions 16, Framework 10,
+  Medical 7, Farming 1, Radio Framework 6, Water Tap 1; 120 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -188,6 +188,7 @@ C# lives in `src/PhobosPatches.*`. Rows marked **fault** are in [patches for oth
 | Fortified Features Framework (`AOBA.Framework`) | Haulers keep its drone platforms, and mechanitors its store-carrying mechanoids, topped up with steel (0.22.0, mechanoids with Framework 0.135.0; a `PhobosTopUpDef` naming three members of its platform comp, read by D'thorga Framework) | XML, by name | `Mods/Fortified` |
 | Vanilla Expanded Framework outposts + Vehicle Framework | Refuses founding an outpost from a caravan holding a vehicle (a setting) | C# | `Mods/Outposts` |
 | RimMarket (`forti.rimmarket`) + Vehicle Framework | Aircraft in flight can land to help an ambushed trade convoy, as a ground caravan can (0.54.0; a bridge, not a fault) | C# + language | `Mods/RimMarket` |
+| Rimefeller (`dubwise.rimefeller`) + Biotech (`ludeon.rimworld.biotech`) | Crafting mechanoids load and empty its autoclaves (0.55.0; its two work givers offered again under Crafting through D'thorga Framework's `PhobosMechWork`; an addition, not a fault) | XML | `Mods/Rimefeller` |
 
 ## Local only, outside the repository
 

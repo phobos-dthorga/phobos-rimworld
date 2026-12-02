@@ -21,6 +21,27 @@ says the owner tested it.
   page for this mod. The README and the Workshop draft now name the owner's later passes and the C-17. Nothing in play changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.55.0] - 2026-12-03 - Draft
+
+Crafting mechanoids work the autoclaves
+
+### Added
+
+- **Mechanoids that craft load and empty Rimefeller's autoclaves** (the owner's report of 3 Dec 2026: no mechanoid used them). Rimefeller
+  counts both jobs as hauling, which a fabricor, a uca or a Legion engineer cannot do; only a hauling mechanoid would. They do it before
+  their ordinary crafting bills, and empty before they fill. Colonists and hauling mechanoids keep the work as Hauling. Needs Biotech.
+  Not yet tested in game: row 1036.
+
+### Compatibility and limits
+
+- **Needs D'thorga Framework 0.406.0 or later.**
+- **Rimefeller's other work needed nothing**: crafting mechanoids already run its resource console, mining ones its drilling and cleaning
+  ones its oil clean-up.
+
+### Save compatibility
+
+- Safe to add to a running colony and to remove.
+
 ## [0.54.0] - 2026-12-01 - Draft
 
 ### Added

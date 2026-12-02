@@ -10,7 +10,7 @@
     <ModFolder>PhobosPatches</ModFolder>
     <TieInFolder>Mods/RimMarket/</TieInFolder>
     <UsesHarmony>true</UsesHarmony>
-    <Version>0.54.0</Version>
+    <Version>0.55.0</Version>
     <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
   </PropertyGroup>
   <ItemGroup>

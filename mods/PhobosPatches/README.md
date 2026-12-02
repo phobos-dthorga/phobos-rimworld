@@ -6,12 +6,12 @@ Hawk** and **C-17 Globemaster III** by z3nt3, **InterRim Ballistic Missile** by 
 Settlements** by Nina.Goblin, **Vehicle Framework**, **Vanilla Expanded Framework**'s outposts, **Vanilla Factions Expanded -
 Classical**, **Nice Research Tab** by Andromeda, **Spaceship Turret Hull** by MK and **Combat Extended** (with **Simple sidearms**
 by PeteTimesSix), and RimThunder's heavy casting at The Dead Man's Switch's rotary forger. It also covers the **EA-6B Prowler**'s
-munitions, **Biotech**'s mech rechargers and **The Dead Man's Switch**'s drone platforms.
+munitions, **Biotech**'s mech rechargers, **The Dead Man's Switch**'s drone platforms and **Rimefeller**'s autoclaves.
 
 One of House D'thorga's mods (also spelt dthorga). It replaces two earlier mods, merged into it on 7 November 2026: **D'thorga
 Vehicle Patches** and **D'thorga Missile Patches** ([why](../../docs/development/mod-consolidation.md)).
 
-Version 0.54.0, built 1 December 2026 for House D'thorga. **Partly tested in game:** the Vehicle Framework fires part (owner,
+Version 0.55.0, built 3 December 2026 for House D'thorga. **Partly tested in game:** the Vehicle Framework fires part (owner,
 10 November 2026: the stuck fires went out), one missile strike on an earlier version (owner, 7 November 2026), the Prison Labor
 guard, drone platforms kept topped up and drones called home in time, soldiers going back to their own guns, sidearms that loop
 being stopped, mech rechargers drawing real power, and the Nice Research Tab guard. Everything else is not yet tested in game.
@@ -26,7 +26,7 @@ in the [changelog](CHANGELOG.md).
   going back to their own guns, sidearms that loop being stopped, mech rechargers drawing real power, and the Nice Research Tab
   guard. The list, with dates and what passed only in part, ends the guide's [Patches
   chapter](../../docs/player-guide/patches.md#tested-in-game). **Everything else is not yet tested in game.**
-- **Needs Harmony and D'thorga Framework 0.184.0 or later.** **Load it after the mods it patches**: its About file asks for that
+- **Needs Harmony and D'thorga Framework 0.406.0 or later.** **Load it after the mods it patches**: its About file asks for that
   order, so RimSort sorts it for you. **Switch it on yourself**: nothing else requires it.
 - **RimWorld 1.7 only.**
 - **Each part loads only while its own mods are active**, so it does nothing without them, and a player running none of them sees
@@ -99,6 +99,7 @@ One line each; the guide's [Patches chapter](../../docs/player-guide/patches.md)
 - **RimPacts**: allies' assaults leave empty vehicles alone (temporary), and face a struck town's garrison from before the strike.
 - **Visit Settlements**: a visited settlement's map stays open while your people can still act there, and its food drops work.
 - **Biotech**, a setting: mech rechargers draw power by the size of the mech.
+- **Rimefeller**, with Biotech: mechanoids that craft also load and empty its autoclaves.
 - **Vanilla Factions Expanded - Classical**: a save made during a scorpion raid loads with the raid working (temporary).
 - **Nice Research Tab**: a blank entry can no longer stop the research tab opening (temporary).
 - **Vehicle Framework**: fires a vehicle could never put out are put out, repairs and upgrades show a progress bar, and a vehicle

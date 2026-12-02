@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Crafting mechanoids load and empty Rimefeller's autoclaves (D'thorga Patches 0.55.0, D'thorga Framework 0.406.0; the owner's report of
+    3 Dec 2026 that no mechanoid used them). Rimefeller files both jobs under Hauling, and the crafting mechanoids (a fabricor, a uca, a
+    Legion engineer) do no hauling. Each of its two work givers is offered again under Crafting, to mechanoids alone: D'thorga Framework's
+    WorkGiver_PhobosMechWork puts every question to the original, so Rimefeller's own rules and jobs stand. Colonists and hauling
+    mechanoids keep the work as Hauling.
+
+    Rimefeller's other work already reaches mechanoids (read in its 1.7 build, 3 Dec 2026): it gives every crafting mechanoid its resource
+    console work, drilling is Mining and oil clean-up is Cleaning. Its recipes sit on the game's own benches.
+
+    Above the game's crafting bills (110 at most): a trip takes moments and starts half a day's curing. Emptying comes first, so the next
+    batch can go in. Loaded only with Rimefeller and Biotech. An addition, not a fix of a fault; docs/development/temporary-patches.md
+    notes it under "Left out on purpose". Not yet tested in game.
+  -->
+  <WorkGiverDef>
+    <defName>PhobosPatches_MechsEmptyAutoclave</defName>
+    <label>empty autoclaves (mechanoids)</label>
+    <giverClass>Phobos.Framework.Work.WorkGiver_PhobosMechWork</giverClass>
+    <workType>Crafting</workType>
+    <verb>empty autoclave</verb>
+    <gerund>emptying autoclave</gerund>
+    <priorityInType>125</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <modExtensions>
+      <li Class="Phobos.Framework.Work.PhobosMechWork">
+        <sameAs>EmptyAutoclave</sameAs>
+      </li>
+    </modExtensions>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PhobosPatches_MechsFillAutoclave</defName>
+    <label>fill autoclaves (mechanoids)</label>
+    <giverClass>Phobos.Framework.Work.WorkGiver_PhobosMechWork</giverClass>
+    <workType>Crafting</workType>
+    <verb>fill autoclave</verb>
+    <gerund>filling autoclave</gerund>
+    <priorityInType>124</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <modExtensions>
+      <li Class="Phobos.Framework.Work.PhobosMechWork">
+        <sameAs>FillAutoclave</sameAs>
+      </li>
+    </modExtensions>
+  </WorkGiverDef>
+</Defs>

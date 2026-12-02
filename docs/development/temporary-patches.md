@@ -84,6 +84,8 @@ Patches that add features or integrate mods, not fix faults: the factory belts' 
 
 **Drones called home in time, and their wrecks taken home** (Patches 0.39.0, [record](archive/drone-recall-design.md)) are additions too: Fortified calls its drones home at a fixed two hours of power, by design, and gives nothing for a wreck. The Def names three members of Fortified's `CompDrone` (`PlatformOwner`, `ReturnToPlatform`, `Props.returnToDraftPlatformJob`), read by name, and stands down by itself with a warning if a name goes. The call home can go if Fortified comes to call its drones home by distance: look at `CompDrone.CompTick` (`python scripts/query-code.py show Fortified.CompDrone.CompTick`). The author has not been told; a report is the owner's to ask for.
 
+**Crafting mechanoids at Rimefeller's autoclaves** (Patches 0.55.0) is an addition too: Rimefeller files that work under Hauling, which is a choice and not a fault. Two WorkGiverDefs name its `EmptyAutoclave` and `FillAutoclave`; if either name goes, the game reports a missing reference at start-up. It can go if Rimefeller gives crafting mechanoids that work itself, as it does its resource console (`DefExtensions.ResolveReferences`).
+
 ## How to use this
 
 - **A new patch for another author's fault gets a row here in the same change** (`AGENTS.md`).

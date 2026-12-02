@@ -221,6 +221,10 @@
       "a better part kept in stock": [{"key": "medical.triage-part-grade", "variant": "better-kept"}],
       "a better part used when there is no other": [{"key": "medical.triage-part-grade", "variant": "better-used"}]
     }},
+    "1036": {"parts": {
+      "a crafting mechanoid fills an autoclave": [{"key": "framework.mech-work", "variant": "PhobosPatches_MechsFillAutoclave"}],
+      "a crafting mechanoid empties an autoclave": [{"key": "framework.mech-work", "variant": "PhobosPatches_MechsEmptyAutoclave"}]
+    }},
     "1023": {"parts": {"a door gives its warning": ["framework.flare-up-warned"], "a door bursts into flame": ["framework.flare-up"]}},
     "983": {"parts": {"an animal breathes carbon monoxide": ["medical.animal-in-smoke"]}},
     "1020": {"parts": {

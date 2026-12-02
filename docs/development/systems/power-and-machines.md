@@ -205,6 +205,7 @@ All under `src/PhobosFramework/` unless named.
 | `TopUp/PhobosTopUpDef.cs`, `Rules/TopUpRule.cs` | The Def, member paths read by name; `TopUpLevel`, worth a walk, how much |
 | `TopUp/TopUps.cs` | Which Defs carry a named comp, the wants, the job, both work givers, wreck intake |
 | `TopUp/TopUpExplain.cs` | The "why isn't this topped up" dev action |
+| `Work/MechWork.cs` | `PhobosMechWork` and its work giver: a job offered to mechanoids of another work type |
 | `Bills/BillDefs.cs`, `Bills/PartsBills.cs`, `Rules/BuildBillRule.cs` | Role supplies and bills; applying them at start-up; the game-free bill |
 | `Research/ResearchGrant.cs`, `Research/SetAsideResearch.cs` | The grant and its game component; set-aside tabs |
 | `Rules/ResearchRules.cs`, `Rules/SetAsideRule.cs` | The grant decision, gate waits, field-laboratory research; set-aside |
@@ -223,6 +224,9 @@ The modders' types, linked to [the reference site](https://phobos-dthorga.github
   `capacityMember` with `heldMember`, and `buildings`, `mechanoids`, `vehicles`. Its `ConfigErrors` refuses empty names, a least
   load below 1, and a capacity without what is held. Put it in the `IfModActive` folder of the mod whose comp it names. The work
   givers and the job (`PhobosFramework_TopUp`) are in `TopUp.xml`.
+- **`PhobosMechWork`** (`sameAs`) on a WorkGiverDef whose class is `WorkGiver_PhobosMechWork`: offers that work giver's job to
+  mechanoids of the new Def's work type and to nobody else, since a mechanoid's work types are fixed (Framework 0.406.0; source:
+  `src/PhobosFramework/Work/MechWork.cs`). Every question goes to the original. First used for Rimefeller's autoclaves.
 - **[`PhobosBillDef`][r4]** (`target`, `size`, `tags`, `parts`) and **[`PhobosRoleSupplyDef`][r5]** (`roles`, `item`,
   `itemCount`, `itemCountBySize`, `materials`, `coversWholeBuild`, `substitutes` with `MayRequire`).
 - **[`ResearchReplacesExtension`][r6]** (`replaces`) on a project, and **[`ResearchSetAsideExtension`][r7]** on a tab.

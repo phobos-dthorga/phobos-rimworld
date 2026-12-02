@@ -8,6 +8,8 @@
     <!-- Mech rechargers that draw real power, off by default (docs/development/mech-recharging-real-power.md). -->
     <li IfModActive="ludeon.rimworld.biotech">Mods/Biotech</li>
     <li IfModActive="ludeon.rimworld.biotech">Mods/Biotech/1.7</li>
+    <!-- 0.55.0: crafting mechanoids load and empty Rimefeller's autoclaves (an addition, not a fault). -->
+    <li IfModActiveAll="dubwise.rimefeller,ludeon.rimworld.biotech">Mods/Rimefeller</li>
     <li IfModActive="potemkinvillager.av8bharrier">Mods/HarrierVtol</li>
     <li IfModActive="potemkinvillager.av8bharrier">Mods/HarrierVtol/1.7</li>
     <li IfModActive="potemkinvillager.av8bharrier,potemkinvillager.mi24hindhelicopter,potemkinvillager.mongooseattackhelicopter,potemkinvillager.CloseAirSupport,potemkinvillager.ea6bprowler">Mods/AircraftRearm/1.7</li>
