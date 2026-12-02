@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A colonist calling another faction at a parked vehicle's HF set or dual-band radio (Radio 0.139.0; docs/development/radio-everywhere.md, RV6;
+       the owner's card of 2 Dec 2026, "Aboard and beside it"). People aboard call from the vehicle's own button, with no job. -->
+  <JobDef>
+    <defName>PhobosRadio_CallFactionAtVehicle</defName>
+    <driverClass>Phobos.Radio.Vehicles.JobDriver_PhobosCallFactionAtVehicle</driverClass>
+    <reportString>calling another faction on TargetA's radio.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+</Defs>

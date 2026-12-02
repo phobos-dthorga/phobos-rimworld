@@ -312,7 +312,11 @@ public static class FactionDoctors
 
     /// <summary>A hostile faction's settlement this map's stations reach, to parley (Radio 0.138.0, HP4): by voice, or by Morse.</summary>
     public static FactionDoctorLink? ReachToParley(Map map, Faction faction, ReachBy by) =>
-        ReachFor(map, map.Tile, () => CallEnds(map), faction, AskFor.Parley, by);
+        ReachToParley(map, map.Tile, () => CallEnds(map), faction, by);
+
+    /// <summary>The same from any other radio at home (Radio 0.139.0: a vehicle's).</summary>
+    public static FactionDoctorLink? ReachToParley(object origin, PlanetTile tile, System.Func<IReadOnlyList<RelayNode>> froms, Faction faction, ReachBy by) =>
+        ReachFor(origin, tile, froms, faction, AskFor.Parley, by);
 
     /// <summary>Whether a faction would talk now: not hostile, not hidden or defeated, keeping a radio (its settlements' kit, Radio 0.77.0).</summary>
     public static bool Talks(Faction faction) =>

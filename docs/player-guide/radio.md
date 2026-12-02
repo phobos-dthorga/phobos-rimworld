@@ -677,6 +677,10 @@ inspect text says so. You need an **HF station at home** with an antenna on a ba
   the settlements the convoy's radios reach now (its ordinary radio through any relay, or a vehicle's HF set); the convoy's best
   talker makes the call. **A check-in** is the convoy's own, **a first call earns a QSL card worked from the road**, and **a trader
   or help you ask for goes to your nearest colony**, and so does an **allied supply drop**. Where no voice reaches a town, a convoy with the **compact set** still gets a request or a check-in through by **digital** (from 0.95.0).
+- **A parked vehicle is a small radio station** (from 0.139.0). With an HF set or a **dual-band radio** fitted, on any map, home included:
+  **people aboard** use its **Call a faction** button; or **select a colonist and right-click the vehicle** to send them to its radio. It runs
+  on the vehicle's battery, so **keep one such truck for a power cut**. **Park it away from machinery**: its noise drowns weak signals.
+  From home it calls hostile factions too. Regular calls still need a station.
 - **Another faction's doctor or mechanic** is reached through the HF set too, where the ordinary radio finds none.
 - **An aircraft works its HF set in flight too** (from 0.95.0), beside its other radios: home, advice and calls to other factions
   ([talking to aircraft](#talking-to-aircraft)). Not yet tested in game.

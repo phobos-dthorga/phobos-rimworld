@@ -1,6 +1,6 @@
 # Every radio counts: vehicles, aircraft and satellites (3 Dec 2026)
 
-**Status (3 Dec 2026):** RV1 (every radio on the road, Radio Framework 0.138.1), RV2 (aircraft in flight, 0.139.0), RV3 (aircraft by satellite, 0.139.0), RV4 (far towns by satellite, 0.139.0) and RV5 (a satellite's panel, 0.139.0) are built; RV6 is designed, for 0.139.0. Nothing is tested in game.
+**Status (3 Dec 2026):** RV1 (every radio on the road, Radio Framework 0.138.1), RV2 (aircraft in flight, 0.139.0), RV3 (aircraft by satellite, 0.139.0), RV4 (far towns by satellite, 0.139.0), RV5 (a satellite's panel, 0.139.0) and RV6 (parked vehicles, 0.139.0) are built. Nothing is tested in game.
 
 The owner, 2 Dec 2026, with two pictures (a satellite, and an A-10 in flight, neither with anything to do by radio): **"When it comes to
 satellites, certain vehicles, aircraft, etc. it looks as if all the radio features we have so carefully designed are not enabled for them?
@@ -104,6 +104,16 @@ first, and one link budget decides every contact.
 - **At home as anywhere**: the vehicle's own battery powers it, so it works in a power cut. Hostile factions can be called from home as from
   a desk.
 - **It is no station**: it is not listened to, carries no hand-held's call, and agrees no regular calls.
+
+**As built (RV6):**
+
+- **Only the HF set and the dual-band radio**, as the card says: an aviation or marine radio alone gives a parked vehicle no calls.
+- **An HF set that needs an operator needs nobody aboard** when a colonist stands at it: they are the operator.
+- **The vehicle must stand still** for the colonist beside it; people aboard may call on the move, where the antenna allows.
+- **Where the vehicle stands counts now**: the machine noise at its own cell is heard, for these calls and for a hand-held's call it passes home.
+- **From home the best talker aboard may parley** with a hostile faction. Paying them still takes a powered trade beacon, as at a desk.
+- **Nothing is searched until the list is opened.** Its answers are kept as a convoy's are, and asked afresh when the vehicle's radio, antenna or
+  map changes, or when it stops.
 
 **As built (RV2):**
 

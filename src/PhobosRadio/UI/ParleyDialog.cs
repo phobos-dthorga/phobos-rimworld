@@ -17,7 +17,8 @@ public static class ParleyDialog
             LinkText.OutcomeLabel(RadioDiplomacy.Line(link)).Named("LINE")).Resolve();
         if (RadioMorse.IsMorse(link.Mode)) greeting += "\n\n" + "PhobosRadioCall_ByMorse".Translate().Resolve();
         var root = new DiaNode(greeting);
-        if (negotiator.Map is { } map)
+        // Held, not stood on: they may sit in a vehicle at home (Radio 0.139.0).
+        if (negotiator.MapHeld is { } map)
         {
             string chance = RadioParley.Chance(negotiator).ToStringPercent();
             root.options.Add(Option("PhobosRadioParley_AskPeace".Translate(RadioParley.PeacePrice(faction).Named("SILVER"), chance.Named("CHANCE")).Resolve(),

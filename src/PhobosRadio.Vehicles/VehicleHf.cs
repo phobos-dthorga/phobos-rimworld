@@ -169,7 +169,8 @@ public static class VehicleHf
             if (gain.band != null) (byBand ??= new Dictionary<BandDef, float>())[gain.band] = gain.gainDbi - loss;
         if (loss > 0f && Seen.Wants("radio.vehicle-hf-untuned", vehicle))
             Seen.Note("radio.vehicle-hf-untuned", vehicle, antenna.label, null, new[] { new KeyValuePair<string, double>("lossDb", loss) });
-        return new RadioEndpoint(vehicle, IntVec3.Zero, radio, radio.Props.bands, antenna.heightMetres, antenna.gainDbi - loss, NoFeedline, antenna.LabelCap)
+        // Radio 0.139.0: where it stands on a map, so the machines round it are heard there.
+        return new RadioEndpoint(vehicle, vehicle.Spawned ? vehicle.Position : IntVec3.Zero, radio, radio.Props.bands, antenna.heightMetres, antenna.gainDbi - loss, NoFeedline, antenna.LabelCap)
         {
             Horizontal = antenna.horizontal,
             GainByBand = byBand,
@@ -250,11 +251,15 @@ public static class VehicleHf
     public static RelayNode? GatewayNode(VehiclePawn vehicle, out bool unattended)
     {
         unattended = false;
-        if (!vehicle.Spawned || SetOf(vehicle) is not { } set || EndOf(vehicle) is not { } end) return null;
+        if (!vehicle.Spawned || SetOf(vehicle) is not { } set) return null;
         unattended = !vehicle.AllPawnsAboard.Any(Able);
-        if (unattended && !set.automaticLink) return null;
-        return new RelayNode(end, vehicle.Map.Tile, vehicle.LabelShort, vehicle, SiteMetres: RelayNode.SiteOf(vehicle.Map.Tile));
+        return unattended && !set.automaticLink ? null : StandingNode(vehicle);
     }
+
+    /// <summary>A vehicle on a map as an HF end between tiles, whoever works it, or null: its set and antenna working (Radio 0.139.0).</summary>
+    public static RelayNode? StandingNode(VehiclePawn vehicle) => vehicle.Spawned && EndOf(vehicle) is { } end
+        ? new RelayNode(end, vehicle.Map.Tile, vehicle.LabelShort, vehicle, SiteMetres: RelayNode.SiteOf(vehicle.Map.Tile))
+        : null;
 
     /// <summary>The best direct link from one end on a tile to a home station that passes <paramref name="suits"/>, in a mode.</summary>
     static (RelayNode Home, LinkEvaluation Link)? BestHome(RelayNode start, ModeDef? mode, Func<CompRadio, bool>? suits, RadioRulesDef rules)
@@ -443,7 +448,7 @@ public static class VehicleHfStartup
     }
 }
 
-/// <summary>Gives a vehicle the inspect line for its HF set. Added in code to every design with our vehicle systems; a modder need not write it.</summary>
+/// <summary>Gives a vehicle the inspect line for its HF set, and the button to call other factions. Added in code to every design with our vehicle systems; a modder need not write it.</summary>
 public class CompProperties_PhobosVehicleHf : CompProperties
 {
     public CompProperties_PhobosVehicleHf() => compClass = typeof(CompPhobosVehicleHf);
@@ -451,7 +456,7 @@ public class CompProperties_PhobosVehicleHf : CompProperties
 
 /// <summary>
 /// The vehicle's inspect line for its HF set (Radio 0.90.0): the one thing it waits for (an antenna, or to stand still for its wire),
-/// or which set works through which antenna. Reads the fittings only, while the vehicle is selected; nothing ticks.
+/// or which set works through which antenna; and its button to call other factions. Reads the fittings only, while the vehicle is selected; nothing ticks.
 /// </summary>
 public class CompPhobosVehicleHf : ThingComp
 {
@@ -465,5 +470,12 @@ public class CompPhobosVehicleHf : ThingComp
             case HfFault.WireDown: return "PhobosRadioVehicleHf_InspectWireDown".Translate(named).Resolve();
         }
         return "PhobosRadioVehicleHf_Inspect".Translate(named, VehicleHf.AntennaOf(vehicle)!.label.Named("ANTENNA")).Resolve();
+    }
+
+    /// <summary>Calls to other factions by whoever is aboard, through its HF set or dual-band radio (Radio 0.139.0, RV6).</summary>
+    public override IEnumerable<Gizmo> CompGetGizmosExtra()
+    {
+        foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
+        if (parent is VehiclePawn vehicle && ParkedRadio.Button(vehicle) is { } call) yield return call;
     }
 }

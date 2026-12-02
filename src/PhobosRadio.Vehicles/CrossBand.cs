@@ -131,7 +131,7 @@ public static class CrossBand
             if (LinkBudgetService.Evaluate(map, handEnd, vehicleEnd, net.Noise, rules, RadioMod.Settings.metresPerCell) is not { } link
                 || link.MarginDb < rules.marginalDb) continue;
             if (best != null && link.MarginDb <= best.MapMarginDb) continue;
-            var worldEnd = new RelayNode(RadioEndpoint.BuiltIn(vehicle, IntVec3.Zero, voice), map.Tile, vehicle.LabelShort, vehicle,
+            var worldEnd = new RelayNode(RadioEndpoint.BuiltIn(vehicle, vehicle.Position, voice), map.Tile, vehicle.LabelShort, vehicle,
                 SiteMetres: RelayNode.SiteOf(map.Tile));
             best = new Gateway(vehicle, link.MarginDb, worldEnd);
         }

@@ -59,8 +59,9 @@ public static class RadioCallDialog
             root.options.Add(AidOption(negotiator, map, faction, link, line));
         }
         root.options.Add(CheckInOption(negotiator, faction, link));
-        // Radio 0.138.0 (HP2): a regular call from a colony with stations; a caller on the road has none to take it.
-        if (negotiator.Map is { } here && here == map && !digital) root.options.Add(SkedOption(negotiator, here, faction, link));
+        // Radio 0.138.0 (HP2): a regular call from a colony with stations; a caller on the road has none to take it, nor has one at a
+        // vehicle's radio (0.139.0), which drives away.
+        if (negotiator.Map is { } here && here == map && !digital && link.Our?.Thing is not Pawn) root.options.Add(SkedOption(negotiator, here, faction, link));
         if (!digital)
             foreach (CallOption add in extra)
                 if (add(negotiator, faction, link, () => Root(negotiator, faction, link)) is { } option) root.options.Add(option);

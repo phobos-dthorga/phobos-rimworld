@@ -29,6 +29,8 @@ Version 0.139.0, built 3 December 2026 for House D'thorga. **Not yet tested in g
   dual-band, marine and aviation radios too) reaches a home
   station with a mast antenna from about 20 tiles, 26 with a Datum's mast up. Needs D'thorga Framework's vehicles.
 - **An aircraft in flight has the same, from 0.139.0**: its way home by any radio aboard, the Radio button and **Call a faction**, from its height.
+- **A parked vehicle with an HF set or a dual-band radio calls factions too, from 0.139.0**, by whoever is aboard or stands at it: your radio in a
+  power cut.
 - **Relays, from 0.22.0**: a halted convoy or a vehicle at a depot with the **repeater kit**, or a relay mast, passes calls on, up to two
   relays; hilltops reach further. **From 0.24.0** a relay has two channels (five convoys talking, or two driven trucks), a colony's base
   station relays with the **repeater** upgrade, and a **radio relay post** can be founded from Create outpost (needs an outposts mod).

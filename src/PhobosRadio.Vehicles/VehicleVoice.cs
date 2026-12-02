@@ -31,7 +31,7 @@ public static class VehicleVoice
 
     /// <summary>One of a vehicle's voice radios as an end between tiles, its aerial on a mast of this height when that is higher.</summary>
     public static RadioEndpoint EndOf(VehiclePawn vehicle, CompRadio radio, float mastMetres = 0f) =>
-        new(vehicle, IntVec3.Zero, radio, radio.Props.bands, System.Math.Max(mastMetres, radio.Props.antennaHeightMetres), radio.Props.antennaGainDbi, NoFeedline,
+        new(vehicle, vehicle.Spawned ? vehicle.Position : IntVec3.Zero, radio, radio.Props.bands, System.Math.Max(mastMetres, radio.Props.antennaHeightMetres), radio.Props.antennaGainDbi, NoFeedline,
             vehicle.LabelShort)
         {
             // Radio 0.113.0: its built-in antenna's own figures by band, as a hand-held's.

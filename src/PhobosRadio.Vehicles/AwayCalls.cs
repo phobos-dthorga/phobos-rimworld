@@ -13,10 +13,11 @@ using Verse;
 namespace Phobos.Radio.Vehicles;
 
 /// <summary>Where a call to another faction is made from, for the seen-in-play notes.</summary>
-public enum CallFrom { Road, Air }
+public enum CallFrom { Road, Air, Aboard, Beside }
 
 /// <summary>
-/// A place somebody calls other factions from with a vehicle's radios (Radio 0.139.0): the convoy on the road, the aircraft in the air.
+/// A place somebody calls other factions from with a vehicle's radios (Radio 0.139.0): the convoy on the road, the aircraft in the air, the vehicle
+/// standing on a map (<see cref="ParkedRadio"/>).
 /// </summary>
 /// <param name="From">What kind of place.</param>
 /// <param name="Origin">What the searches keep their answers under: the convoy, or the aircraft over this tile, since it moves on.</param>
@@ -24,7 +25,11 @@ public enum CallFrom { Road, Air }
 /// <param name="Look">Where a message points.</param>
 /// <param name="Ends">Every radio it can call from.</param>
 /// <param name="People">Who is there.</param>
-public sealed record CallSite(CallFrom From, object Origin, PlanetTile Tile, GlobalTargetInfo Look, Func<List<RelayNode>> Ends, IEnumerable<Pawn> People);
+public sealed record CallSite(CallFrom From, object Origin, PlanetTile Tile, GlobalTargetInfo Look, Func<List<RelayNode>> Ends, IEnumerable<Pawn> People)
+{
+    /// <summary>The player's home it stands on, or null away from one: from home, hostile factions are called too, as from a desk.</summary>
+    public Map? Home { get; init; }
+}
 
 /// <summary>
 /// Calls to other factions away from a station's desk, through vehicles' radios (Radio 0.92.0 for a convoy; docs/development/radio-vehicle-hf.md, slice 2;
@@ -83,14 +88,24 @@ public static class AwayCalls
         var links = new List<FactionDoctorLink>();
         List<RelayNode> ends = site.Ends();
         if (ends.Count == 0) return links;
-        // Radio 0.137.0: by Morse where a set has a key and the caller is practised.
-        ReachBy by = RadioMorse.Practised(Caller(site)) ? ReachBy.MorseThenDigital : ReachBy.Digital;
+        bool practised = RadioMorse.Practised(Caller(site));
         foreach (Faction faction in Find.FactionManager.AllFactionsVisibleInViewOrder)
-        {
-            if (faction.IsPlayer || !FactionDoctors.Talks(faction)) continue;
-            if (FactionDoctors.ReachToTalk(site.Origin, site.Tile, () => ends, faction, by) is { } link) links.Add(link);
-        }
+            if (LinkTo(site, faction, practised, () => ends) is { } link) links.Add(link);
         return links;
+    }
+
+    /// <summary>The line to one faction from here now, or null.</summary>
+    public static FactionDoctorLink? LinkTo(CallSite site, Faction faction) => LinkTo(site, faction, RadioMorse.Practised(Caller(site)), site.Ends);
+
+    static FactionDoctorLink? LinkTo(CallSite site, Faction faction, bool practised, Func<IReadOnlyList<RelayNode>> ends)
+    {
+        if (faction.IsPlayer) return null;
+        // Radio 0.137.0: by Morse where a set has a key and the caller is practised.
+        if (FactionDoctors.Talks(faction))
+            return FactionDoctors.ReachToTalk(site.Origin, site.Tile, ends, faction, practised ? ReachBy.MorseThenDigital : ReachBy.Digital);
+        return site.Home != null && RadioParley.Answers(faction)
+            ? FactionDoctors.ReachToParley(site.Origin, site.Tile, ends, faction, practised ? ReachBy.MorseThenDigital : ReachBy.Voice)
+            : null;
     }
 
     /// <summary>Opens the call to this faction's settlement, by whoever there calls best; says why when it cannot.</summary>
@@ -105,13 +120,19 @@ public static class AwayCalls
         RadioCallDialog.Open(caller, link.Faction, link);
     }
 
-    static void Note(CallSite site, FactionDoctorLink link)
+    internal static void Note(CallSite site, FactionDoctorLink link)
     {
         string how = RadioDigital.IsDigital(link.Mode) ? "digital" : link.Band?.path == BandPath.Hf ? "hf" : "vhf";
         string what = link.Faction.Name + ", " + link.Settlement.LabelCap;
         if (site.From == CallFrom.Road)
         {
             if (Seen.Wants("radio.convoy-call", null, how)) Seen.Note("radio.convoy-call", null, what, how);
+        }
+        else if (site.From is CallFrom.Aboard or CallFrom.Beside)
+        {
+            string where = site.From == CallFrom.Aboard ? "aboard" : "beside";
+            if (Seen.Wants("radio.parked-call", null, where)) Seen.Note("radio.parked-call", null, what + ", " + how, where);
+            if (link.Faction.HostileTo(Faction.OfPlayer) && Seen.Wants("radio.parked-parley")) Seen.Note("radio.parked-parley", null, what + ", " + how);
         }
         else if (Seen.Wants("radio.flight-call", null, how))
             Seen.Note("radio.flight-call", null, what + ", " + Find.WorldGrid.ApproxDistanceInTiles(site.Tile, link.Settlement.Tile).ToString("0") + " tiles", how);
@@ -126,19 +147,20 @@ public static class AwayCalls
             defaultDesc = "PhobosRadioConvoyCall_Desc".Translate(),
             // Our own picture (the owner's pick, 30 Nov 2026); the signal icon if it is ever missing, never the red X.
             icon = ContentFinder<Texture2D>.Get("Phobos/Radio/UI/CallFaction", reportFailure: false) ?? RadioTextures.Signal,
-            action = () => Find.WindowStack.Add(new FloatMenu(Menu(site))),
+            action = () => Find.WindowStack.Add(new FloatMenu(Menu(site, link => Call(site, link)))),
         };
         if (Refusal(site) is { } refused) button.Disable(refused);
         return button;
     }
 
-    static List<FloatMenuOption> Menu(CallSite site)
+    /// <summary>A line for each faction in reach from here, each doing <paramref name="choose"/>.</summary>
+    internal static List<FloatMenuOption> Menu(CallSite site, Action<FactionDoctorLink> choose)
     {
         var options = new List<FloatMenuOption>();
         foreach (FactionDoctorLink link in InReach(site))
         {
             FactionDoctorLink chosen = link;
-            options.Add(new FloatMenuOption(FactionCallText.Call(link, site.Tile), () => Call(site, chosen)));
+            options.Add(new FloatMenuOption(FactionCallText.Call(link, site.Tile), () => choose(chosen)));
         }
         if (options.Count == 0) options.Add(new FloatMenuOption("PhobosRadioCall_MenuNone".Translate(), null));
         return options;

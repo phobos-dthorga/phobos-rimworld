@@ -55,6 +55,14 @@ Every radio counts: aircraft, satellites and parked vehicles (the owner's cards 
   The call takes one of its channels for a game hour.
 - **A satellite's panel says who it serves** (the owner's card): the homes, convoys and aircraft it hears now, each with its band and how much
   it has to spare, and the calls passing through it. Its **Radio** button opens the link to the home it hears best, seen from the side.
+- **A parked vehicle is a small radio station** (the owner's card, "Aboard and beside it"). With an HF set or a dual-band radio fitted, whoever
+  is aboard can call other factions, and so can a colonist you send to stand at it (right-click the vehicle). It runs on the vehicle's own
+  battery, so **it works in a power cut**. From home it calls hostile factions too. It agrees no regular calls.
+
+### Changed
+
+- **A vehicle's radio hears the machines round it.** Parked by the workshop or the solar field, its HF set and dual-band radio reach less far
+  than out in the open, as a station's antenna does.
 
 ## [0.138.1] - 2026-12-03 - Draft
 
