@@ -16,12 +16,15 @@ public sealed class StationChannels
 {
     public static readonly StationChannels None = new(0, System.Array.Empty<KindLedger>());
 
-    public StationChannels(int channels, IReadOnlyList<KindLedger> kinds, float widthHz = 0f)
+    public StationChannels(int channels, IReadOnlyList<KindLedger> kinds, float widthHz = 0f, DataUse? data = null)
     {
         Channels = channels;
         Kinds = kinds;
         WidthHz = widthHz;
-        foreach (var kind in kinds) InUse += kind.Held;
+        foreach (var kind in kinds) Calls += kind.Held;
+        Data = data;
+        // Radio 0.150.0: data has only what the calls leave, so a call that came since it last looked takes its channel at once.
+        InUse = Calls + System.Math.Clamp(channels - Calls, 0, data?.Channels ?? 0);
     }
 
     public int Channels { get; }
@@ -29,6 +32,11 @@ public sealed class StationChannels
     public float WidthHz { get; }
     /// <summary>Every kind, in the ledger's order (<see cref="ChannelKindDef.InOrder"/>), in use or not.</summary>
     public IReadOnlyList<KindLedger> Kinds { get; }
+    /// <summary>The channels its calls hold.</summary>
+    public int Calls { get; }
+    /// <summary>The data crossing it now (Radio 0.150.0), or null.</summary>
+    public DataUse? Data { get; }
+    /// <summary>The channels its calls and its data hold.</summary>
     public int InUse { get; }
     public int Free => System.Math.Max(0, Channels - InUse);
 
@@ -823,7 +831,7 @@ public sealed class RadioNet : MapComponent
                 ledgers[k] = new KindLedger(kinds[k], shapes[k], counts[k], heldHere, start, Channels.Room(k, counts, shapes, total));
                 start += heldHere;
             }
-            channelsOf[station.parent] = new StationChannels(total, ledgers, BandDef.ChannelWidthHzOf(station.Bands));
+            channelsOf[station.parent] = new StationChannels(total, ledgers, BandDef.ChannelWidthHzOf(station.Bands), DataChannels.At(station.parent));
             if (vehiclesOn.ContainsKey(station.parent) && !operatorAt.ContainsKey(station.parent)) stationsWantingOperator.Add(station.parent);
         }
     }

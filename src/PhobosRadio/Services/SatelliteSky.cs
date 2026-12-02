@@ -8,6 +8,9 @@ using Verse;
 
 namespace Phobos.Radio.Services;
 
+/// <summary>A home's best link with a satellite, and the station whose channels it uses.</summary>
+public sealed record HomeSky(SkyLink Link, Thing Station);
+
 /// <summary>
 /// What each satellite of the player's can carry over each place (Radio 0.144.0; docs/development/radio-data-links.md, DL10 to DL12 and DL17): its way
 /// across that place's sky, the link between the two worked out once as if it stood overhead, and from both what a pass carries. The mail, the passes
@@ -20,9 +23,9 @@ public static class SatelliteSky
 {
     const int HomeKeepTicks = WorldObject_PhobosSatellite.LookTicks, TownKeepTicks = 2500, FiguresKeepTicks = 60000;
 
-    static readonly TickCache<(Map Home, ThingDef Radio, double Height), SkyLink?> homeLinks = new(HomeKeepTicks, 64);
+    static readonly TickCache<(Map Home, ThingDef Radio, double Height), HomeSky?> homeLinks = new(HomeKeepTicks, 64);
     static readonly TickCache<(ThingDef Set, ThingDef Radio, double Height), SkyLink?> townLinks = new(TownKeepTicks, 64);
-    static readonly TickCache<(WorldObject_PhobosSatellite Satellite, PlanetTile Tile), SkyFigures> figures = new(FiguresKeepTicks, 1024);
+    static readonly TickCache<(WorldObject_PhobosSatellite Satellite, PlanetTile Tile, int Channels, double Share), SkyFigures> figures = new(FiguresKeepTicks, 1024);
 
     /// <summary>The tick now as the satellite's own clock counts it: since its launch.</summary>
     public static double Clock(WorldObject_PhobosSatellite satellite) => Find.TickManager.TicksAbs - satellite.LaunchedTick;
@@ -39,32 +42,54 @@ public static class SatelliteSky
             : SkyTrack.Circling(new Vec3(c.x, c.y, c.z), satellite.U, satellite.V, Satellites.LapTicks, rules.orbitPlanetRadiusMetres, satellite.HeightMetres, mask);
     }
 
-    /// <summary>What it can carry over a home, by the home's best powered antenna; null when it never passes, carries no data, or no station can talk to it.</summary>
-    public static SkyFigures? Over(WorldObject_PhobosSatellite satellite, Map home) => Figures(satellite, home.Tile, HomeLink(satellite, home));
+    /// <summary>What it can carry over a home, by the home's best powered antenna with that station's channels all free (Radio 0.150.0); null when it never
+    /// passes, carries no data, or no station can talk to it.</summary>
+    public static SkyFigures? Over(WorldObject_PhobosSatellite satellite, Map home) =>
+        HomeLink(satellite, home) is { } sky ? Figures(satellite, home.Tile, sky.Link, DataChannels.Empty(sky.Station), sky.Station) : null;
 
-    /// <summary>What it can carry over a town, by the town's own set pointed at the sky.</summary>
-    public static SkyFigures? Over(WorldObject_PhobosSatellite satellite, Settlement town) => Figures(satellite, town.Tile, TownLink(satellite, town));
-
-    static SkyFigures? Figures(WorldObject_PhobosSatellite satellite, PlanetTile tile, SkyLink? link)
+    /// <summary>
+    /// What it carries over a home now, in the room that station's calls leave (Radio 0.150.0), with the station and the room; nothing to carry it with
+    /// when there is none. The calls are asked about only while it is up, or was since the last look.
+    /// </summary>
+    public static (SkyFigures? Sky, Thing? Station, DataRoom Room) Now(WorldObject_PhobosSatellite satellite, Map home, bool besidesData = false)
     {
-        if (link == null) return null;
+        if (HomeLink(satellite, home) is not { } sky) return (null, null, DataRoom.None);
+        double clock = Clock(satellite);
+        if (Track(satellite, home.Tile) is not { } track) return (null, null, DataRoom.None);
+        if (track.PassAt(clock - WorldObject_PhobosSatellite.LookTicks).Rises > clock) return (Over(satellite, home), sky.Station, DataRoom.None);
+        DataRoom room = DataChannels.Now(sky.Station, besidesData);
+        return (room.Any ? Figures(satellite, home.Tile, sky.Link, room, sky.Station) : null, sky.Station, room);
+    }
+
+    /// <summary>What it can carry over a town, by the town's own set pointed at the sky. A town's channels are its own business.</summary>
+    public static SkyFigures? Over(WorldObject_PhobosSatellite satellite, Settlement town) =>
+        Figures(satellite, town.Tile, TownLink(satellite, town), DataRoom.Unlimited, null);
+
+    static SkyFigures? Figures(WorldObject_PhobosSatellite satellite, PlanetTile tile, SkyLink? whole, DataRoom room, Thing? station)
+    {
+        if (whole == null || !room.Any) return null;
         var choice = RadioMod.Settings.dataSpeed;
-        if (figures.TryGet((satellite, tile), out SkyFigures held) && held.Choice == choice && held.Link.SameAs(link)
+        SkyLink link = station == null ? whole : whole.Within(room, DataChannels.WidthHz(station), choice);
+        var key = (satellite, tile, room.Channels, room.Share);
+        if (figures.TryGet(key, out SkyFigures held) && held.Choice == choice && held.Link.SameAs(link)
             && (held.Track.Always || held.Track.LapTicks == Satellites.LapTicks)) return held;
         if (Track(satellite, tile) is not { } track) return null;
         var made = new SkyFigures(track, link, choice);
-        figures.Set((satellite, tile), made);
+        figures.Set(key, made);
         return made;
     }
 
-    static SkyLink? HomeLink(WorldObject_PhobosSatellite satellite, Map home) =>
+    static HomeSky? HomeLink(WorldObject_PhobosSatellite satellite, Map home) =>
         satellite.Payload.mailRadio is not { } radio ? null : homeLinks.Get((home, radio, satellite.HeightMetres), static key =>
         {
-            SkyLink? best = null;
+            HomeSky? best = null;
             double bestSpeed = 0;
             if (SettlementRadios.EndFor(key.Radio) is not { } far) return null;
             foreach (RelayNode end in FactionDoctors.StationEnds(key.Home))
-                if (Of(end, far, key.Height) is { } link && Speed(link) is var speed && speed > bestSpeed) (best, bestSpeed) = (link, speed);
+                // Weighed in the channels its station has (Radio 0.150.0): a terminal's four may beat a desk's better antenna and one.
+                if (Of(end, far, key.Height) is { } link && DataChannels.Empty(end.End.Thing) is { Any: true } room
+                    && Speed(link.Within(room, DataChannels.WidthHz(end.End.Thing), RadioMod.Settings.dataSpeed)) is var speed && speed > bestSpeed)
+                    (best, bestSpeed) = (new HomeSky(link, end.End.Thing), speed);
             return best;
         });
 

@@ -27,7 +27,11 @@ public sealed record NetRow(LinkEvaluation Link, Thing Radio, Pawn? Holder, stri
 
 /// <summary>One use of a station's channels: its kind (null for a free channel), the channels it takes from <paramref name="Start"/> (counting
 /// from 0), how many radios and calls share it of the <paramref name="Turns"/> that can, and those of them that are radios.</summary>
-public sealed record NetUse(ChannelKindDef? Kind, int Start, int Width, int Sharing, int Turns, IReadOnlyList<NetRow> Radios);
+public sealed record NetUse(ChannelKindDef? Kind, int Start, int Width, int Sharing, int Turns, IReadOnlyList<NetRow> Radios)
+{
+    /// <summary>What crosses it, for data (Radio 0.150.0), which no radio of the colony's holds; or null.</summary>
+    public string? Carries { get; init; }
+}
 
 /// <summary>A station's net as the Net tab shows it: the channels one use at a time, every radio in the tab's order, how many radios have
 /// each outcome (by <see cref="LinkOutcome"/>) and how many are in each list (by <see cref="NetPlace"/>).</summary>
@@ -116,6 +120,9 @@ public static class NetRoster
         foreach (KindLedger ledger in channels.Kinds)
             foreach (ChannelUse use in Physics.Channels.UsesOf(ledger.Served, ledger.Shape, ledger.Start))
                 uses.Add(new NetUse(ledger.Kind, use.Start, use.Width, use.Sharing, use.Turns, rows.FindAll(row => row.Channel == use.Start)));
+        // Radio 0.150.0: data has channels its calls leave, after theirs.
+        if (channels.Data is { } data && channels.InUse > channels.Calls && ChannelKindDef.Data is { } kind)
+            uses.Add(new NetUse(kind, channels.Calls, channels.InUse - channels.Calls, 1, 1, Array.Empty<NetRow>()) { Carries = data.What });
         for (int free = channels.InUse; free < channels.Channels; free++)
             uses.Add(new NetUse(null, free, 1, 0, 0, Array.Empty<NetRow>()));
         return uses;

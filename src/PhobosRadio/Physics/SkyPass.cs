@@ -107,26 +107,58 @@ public readonly record struct SkyModem(ModemFigures Figures, double DownSnrDb, d
 /// </summary>
 public sealed record SkyLink(IReadOnlyList<SkyModem> Modems, double FrequencyMHz, double SpeedMetresPerSecond, double DopplerCapDb, bool Tracks)
 {
+    /// <summary>The share of the time the place may use it (Radio 0.150.0): less than 1 while it runs in the pauses between calls.</summary>
+    public double Share { get; init; } = 1.0;
+
+    /// <summary>The same link in the room the place's channels leave for data (Radio 0.150.0): by Shannon's limit a modem wider than that narrows to it.</summary>
+    public SkyLink Within(DataRoom room, double channelWidthHz, DataSpeedChoice choice)
+    {
+        if (room == DataRoom.Unlimited) return this;
+        double width = room.Channels * channelWidthHz;
+        bool fits = true;
+        if (choice == DataSpeedChoice.Shannon)
+            foreach (SkyModem modem in Modems) fits &= modem.Figures.BandwidthHz <= width;
+        if (fits || !room.Any) return room.Share >= 1 ? this : this with { Share = room.Share };
+        var narrowed = new List<SkyModem>(Modems.Count);
+        foreach (SkyModem modem in Modems)
+        {
+            ModemFigures figures = modem.Figures.Within(width, out double gain);
+            narrowed.Add(new SkyModem(figures, modem.DownSnrDb + gain, modem.UpSnrDb + gain));
+        }
+        return this with { Modems = narrowed, Share = room.Share };
+    }
+
     /// <summary>The speeds at a moment, in bits a second: down to the place and up from it; nothing while it is not up.</summary>
     public (double Down, double Up) SpeedAt(SkyTrack track, double tick, DataSpeedChoice choice)
     {
+        (double down, double up, _) = At(track, tick, choice);
+        return (down, up);
+    }
+
+    /// <summary>How wide the modem is that runs fastest at a moment, either way, in Hz; nothing while none does.</summary>
+    public double WidthAt(SkyTrack track, double tick, DataSpeedChoice choice) => At(track, tick, choice).WidthHz;
+
+    (double Down, double Up, double WidthHz) At(SkyTrack track, double tick, DataSpeedChoice choice)
+    {
         double farther = 20.0 * Math.Log10(Math.Max(1.0, track.SlantAt(tick) / track.HeightMetres));
         double shift = Tracks || track.Always ? 0.0 : DopplerRule.ShiftHz(FrequencyMHz, SpeedMetresPerSecond, track.ElevationAt(tick));
-        double down = 0.0, up = 0.0;
+        double down = 0.0, up = 0.0, width = 0.0;
         foreach (SkyModem modem in Modems)
         {
             double loss = farther + (shift <= 0 ? 0.0 : DopplerRule.LossDb(shift, modem.Figures.BandwidthHz, DopplerCapDb));
             double downSnr = modem.DownSnrDb - loss, upSnr = modem.UpSnrDb - loss;
-            down = Math.Max(down, DataSpeed.AcknowledgedBps(modem.Figures, downSnr, upSnr, choice));
-            up = Math.Max(up, DataSpeed.AcknowledgedBps(modem.Figures, upSnr, downSnr, choice));
+            double downs = DataSpeed.AcknowledgedBps(modem.Figures, downSnr, upSnr, choice), ups = DataSpeed.AcknowledgedBps(modem.Figures, upSnr, downSnr, choice);
+            if (downs > down || ups > up) width = Math.Max(width, modem.Figures.BandwidthHz);
+            down = Math.Max(down, downs);
+            up = Math.Max(up, ups);
         }
-        return (down, up);
+        return (down * Share, up * Share, width);
     }
 
     /// <summary>Whether another link would carry the same, to a twentieth of a decibel: what is worked out from one then stands for the other.</summary>
     public bool SameAs(SkyLink other)
     {
-        if (Modems.Count != other.Modems.Count || Tracks != other.Tracks || FrequencyMHz != other.FrequencyMHz || DopplerCapDb != other.DopplerCapDb
+        if (Share != other.Share || Modems.Count != other.Modems.Count || Tracks != other.Tracks || FrequencyMHz != other.FrequencyMHz || DopplerCapDb != other.DopplerCapDb
             || SpeedMetresPerSecond != other.SpeedMetresPerSecond) return false;
         for (int i = 0; i < Modems.Count; i++)
             if (!Equals(Modems[i].Figures, other.Modems[i].Figures) || Math.Abs(Modems[i].DownSnrDb - other.Modems[i].DownSnrDb) > 0.05

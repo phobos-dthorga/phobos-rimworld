@@ -81,7 +81,37 @@ public sealed class SatelliteMailTurn : IExposable
 }
 
 /// <summary>What a piece of mail waits for, for the player's words.</summary>
-public enum MailWait { Moving, NoStation, NoModem, NoSatellite, Silent, Pass, Memory, Turn, Writing }
+public enum MailWait { Moving, NoStation, NoModem, NoSatellite, Silent, Pass, Memory, Turn, Writing, Channels }
+
+/// <summary>A home and a satellite, in the room that home's calls leave (Radio 0.150.0): asked once, when a piece is first there in a look.</summary>
+sealed class HomeMailLink(WorldObject_PhobosSatellite satellite, Map home) : MailLink
+{
+    bool asked;
+    SkyFigures? sky;
+    DataRoom room;
+    Thing? station;
+    bool noted;
+
+    public override SkyFigures? Sky
+    {
+        get
+        {
+            if (asked) return sky;
+            asked = true;
+            (sky, station, room) = SatelliteSky.Now(satellite, home);
+            return sky;
+        }
+    }
+
+    /// <summary>Once something has crossed it in this look, its channels are held until the next.</summary>
+    public void NoteIfUsed()
+    {
+        if (noted || BusyUntil <= 0 || sky == null || station == null || !room.Any) return;
+        noted = true;
+        double width = sky.Link.WidthAt(sky.Track, BusyUntil - satellite.LaunchedTick, sky.Choice);
+        DataChannels.Note(station, width, room, "PhobosRadioMail_Crossing".Translate(satellite.Label.Named("CALL")).Resolve());
+    }
+}
 
 /// <summary>
 /// Mail by satellite (Radio 0.144.0; docs/development/radio-data-links.md, DL2, DL3, DL13 and DL17; the owner's "Go" of 3 Dec 2026, and "I think
@@ -114,6 +144,7 @@ public static class SatelliteMail
         items = new List<SatelliteMailItem>();
         turns = new List<SatelliteMailTurn>();
         nextId = 1;
+        DataChannels.Begin();
     }
 
     public static void ExposeData()
@@ -274,6 +305,7 @@ public static class SatelliteMail
         if (items.Count == 0) return;
         double now = Find.TickManager.TicksAbs;
         links.Clear();
+        DataChannels.Begin();
         Lose();
         for (int i = items.Count - 1; i >= 0; i--)
         {
@@ -295,10 +327,11 @@ public static class SatelliteMail
             MailLink up = NoLink, town = NoLink;
             if (satellite != null)
             {
-                if (home != null) up = LinkOf(satellite, home.Tile, SatelliteSky.Over(satellite, home));
+                if (home != null) up = HomeLinkOf(satellite, home);
                 if (item.town is { Destroyed: false } there) town = LinkOf(satellite, there.Tile, SatelliteSky.Over(satellite, there));
             }
             MailRule.Advance(item, now, satellite?.LaunchedTick ?? 0, up, town, bits => satellite != null && Held(satellite, item) + bits <= satellite.Payload.MemoryBits);
+            (up as HomeMailLink)?.NoteIfUsed();
             if (item.Stage == MailStage.Home) finished.Add(item);
         }
         foreach (SatelliteMailItem item in finished)
@@ -314,6 +347,12 @@ public static class SatelliteMail
     static MailLink LinkOf(WorldObject_PhobosSatellite satellite, PlanetTile tile, SkyFigures? sky)
     {
         if (!links.TryGetValue((satellite.ID, tile), out MailLink? link)) links[(satellite.ID, tile)] = link = new MailLink { Sky = sky };
+        return link;
+    }
+
+    static MailLink HomeLinkOf(WorldObject_PhobosSatellite satellite, Map home)
+    {
+        if (!links.TryGetValue((satellite.ID, home.Tile), out MailLink? link)) links[(satellite.ID, home.Tile)] = link = new HomeMailLink(satellite, home);
         return link;
     }
 
@@ -389,6 +428,7 @@ public static class SatelliteMail
         double clock = SatelliteSky.Clock(satellite);
         double rises = sky.Track.PassAt(clock).Rises;
         if (rises > clock) return (MailWait.Pass, (int)(rises - clock));
+        if (atHome && !SatelliteSky.Now(satellite, home, besidesData: true).Room.Any) return (MailWait.Channels, 0);
         foreach (SatelliteMailItem before in items)
         {
             if (before == item) break;
@@ -413,10 +453,13 @@ public static class SatelliteMail
             MailWait.Memory => "PhobosRadioMail_WaitMemory".Translate(call).Resolve(),
             MailWait.Pass => "PhobosRadioMail_WaitPass".Translate(call, place, ticks.ToStringTicksToPeriod().Named("TIME")).Resolve(),
             MailWait.Turn => "PhobosRadioMail_WaitTurn".Translate().Resolve(),
+            MailWait.Channels => "PhobosRadioMail_WaitChannels".Translate().Resolve(),
             _ when MailRule.GoesUp(item.Stage) => "PhobosRadioMail_GoingUp".Translate(place, call).Resolve(),
             _ => "PhobosRadioMail_ComingDown".Translate(call, place).Resolve(),
         };
-        if (wait is MailWait.Pass or MailWait.Memory or MailWait.Silent or MailWait.NoStation && Seen.Wants("radio.mail-waits", null, wait.ToString()))
+        if (wait == MailWait.Moving && MailRule.AtHome(item.Stage) && item.HomeMap is { } home && item.satellite is { } by
+            && SatelliteSky.Now(by, home, besidesData: true).Room.Pauses) text += " " + "PhobosRadioMail_InPauses".Translate().Resolve();
+        if (wait is MailWait.Pass or MailWait.Memory or MailWait.Channels or MailWait.Silent or MailWait.NoStation && Seen.Wants("radio.mail-waits", null, wait.ToString()))
             Seen.Note("radio.mail-waits", null, text, wait.ToString());
         return text;
     }

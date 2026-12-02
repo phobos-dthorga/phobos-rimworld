@@ -2,9 +2,12 @@
 
 **Status (3 Dec 2026):** slice 1 built in Radio Framework 0.142.0 ([as built](#slice-1-as-built-radio-framework-01420-3-dec-2026)): the speed
 rule, its setting and the first modems, shown on the link sheets; **slice 2 built in 0.144.0**
-([as built](#slice-2-as-built-radio-framework-01440-3-dec-2026)): satellites carry mail, and the sky arc. Not yet tested in game. The rest is research. A working mock-up page runs the
+([as built](#slice-2-as-built-radio-framework-01440-3-dec-2026)): satellites carry mail, and the sky arc; **slice 3 built in 0.150.0**
+([as built](#slice-3-as-built-radio-framework-01500-3-dec-2026)): data takes the channels its width needs. Not yet tested in game. The rest is research. A working mock-up page runs the
 idea on the mod's own link figures ([the mock-up page](#the-mock-up-page)). The owner has answered its six questions
-([the answers](#questions-for-the-owner)), and said "Go ^ ^" to slices 1 and 2 the same day.
+([the answers](#questions-for-the-owner)), and said "Go ^ ^" to slices 1 and 2 the same day. **What comes next was chosen by card the same
+day** ([the second and third rounds](#the-cards-of-the-second-and-third-rounds)): the backbone, with data taking channels first (built), then the
+owner's hard-core mode. Slices 4 to 7 are not built.
 
 The owner, 3 December 2026: "I want to explore the idea of adding bitrate, downloads, uploads, etc. to our radio mod for Rimworld but
 I'm not sure how to go about it. What can you suggest along these lines to help me explore how this could possibly work? This is
@@ -332,6 +335,71 @@ and 2). The order after that is the agent's.
 4. **The backbone**: DL22 to DL28 with the world-map beams (DL55). The owner's second centre.
 5. **Data on the ground and uploads**: DL7, DL39, DL48, then the rest as the owner picks.
 
+**The order from here, after the owner's cards of 3 Dec 2026** (the backbone is the owner's choice; the cutting into slices is the agent's):
+
+| Slice | What | Rows | State |
+| --- | --- | --- | --- |
+| 3 | **Data takes the channels its width needs.** A data kind in the ledger, served last; satellite mail is its first user. One setting drives both speed and channels | DL7 | **Built**, 0.150.0 |
+| 4 | **The microwave backbone**: three bands, rain, dish kits for masts, posts and a dish at home, calls carried first, the beams on the world map | DL22 to DL28, DL55 | Next |
+| 5 | **Data between the player's own colonies**: copies of books, recorded lessons, worked drawings, letters and pictures; by satellite or by backbone | [below](#what-your-own-colonies-send-each-other) | After 4 |
+| 6 | **The backbone's other loads**: satellite mail taken down at a far ground station, and far vehicles' pictures | DL24, DL26 | After 5 |
+| 7 | **The hard-core mode for what the radio already does** | [below](#the-hard-core-mode) | Needs the reworded rule first |
+
+## The hard-core mode
+
+**The owner, 3 Dec 2026, by card** [O]: "Do you think that for the more realistic settings a player can choose, we use a bandwidth (and signal
+quality) equals appropriate bitrate? [...] Lower settings will 'game'ify' it more but for those wanting it hard-core like me, it will be as
+realistic as the real-world." **And to another session the same day, as that session passed it on:** "Regarding where we have simplifications in
+our code like, "the signal must be at least marginal/clean", we are moving towards replacing those with Shannon's Limit instead for the players
+wanting a hard-core mode like me while those wanting a more simplified experience, get a more 'game'ified' one instead, more like the one
+in-place currently. I wish to implement actual downloading, uploading, bitrate, etc."
+
+**One setting, three depths** (the owner's card, "Yes, one setting for both"):
+
+| The setting "How fast a data link runs" | Speed | Channels data takes | What the radio already does (slice 7) |
+| --- | --- | --- | --- |
+| **As clear as the signal is** (the default) | Shannon's limit for the channel's width and the signal over the noise, less the modem's shortfall, up to its top speed | What its width needs: one 25 kHz channel for the data modem, four for the wide one, which narrows itself to those that are free. With none free it runs in the pauses between calls | By how much has to cross and how fast it goes |
+| **In steps** | The modem's steps | One, whatever the modem | As today: marginal, workable, clean |
+| **One speed** | The modem's one speed | None | As today |
+
+- **What Shannon's limit is and is not.** It is the most that can cross a channel of a width with a signal over noise, and it is exact. How far a
+  modem falls short of it, and a modem's top speed, are authored figures. So the rule is the real world's; the kit is ours.
+- **Speech is not data.** FM voice and Morse are not sent as bits, so no bit rate describes them directly. The proposal [A]: everything said has a
+  size in words, and a line passes words at a pace that falls as the signal does, because more is said again. A request of some length takes longer on a
+  weak line, and only gets through where enough words do. The words, the pace and how it falls need a source or an "authored" label before
+  anything is built: [unverified].
+- **A rule of the radio stands in the way and is the owner's to change.** `src/PhobosRadio/AGENTS.md` says player preferences are "mod settings,
+  never physics", and that the display modes change "only what the UI shows, never the outcome". The data setting already decides how long mail takes. The display
+  modes stay as they are; the proposal is one more sentence: *how deeply the link is worked out is the player's choice too, through this one setting.*
+
+**Where a test of marginal, workable or clean still decides something** (a list drawn up by another session at Radio 0.149.0, f5a0cc321; not checked
+again here, and each place is read afresh when its turn comes):
+
+| Area | Places |
+| --- | --- |
+| The core | `Physics/LinkSheet.cs` (`MarginBands`); `Defs/RadioDefs.cs` (the three margins, `MarginBands`); `LinkBudgetService` (`InTouch`: workable or better, used very widely); `NetworkRule`; `AdviceRule` |
+| Advice | `RadioAdvice`: the skill shared, and the picture aid that needs a clean line |
+| Calls | `RadioDiplomacy`: cheaper on a clean line, misheard on a marginal one; `FactionDoctors`; `RadioNeighbours`; `RadioTalk`; `RadioUrgent` |
+| HF and the log | `HfReach`; `HfForecast` with `HfCarryRule`; `RadioBeacons`; `RareStations`; `RadioLog` |
+| The world map | `WorldCover`; `WorldLinkPath`; `MapRelays` |
+| Vehicles | `OrderDuty` (slow-scan driving), `HomeReach`, `CaravanTouch`, `CrossBand`, `FlightRadio`, `VehicleRadios` |
+| Mood | `ThoughtWorker_RadioInTouch` |
+| Timed, not tested | A picture swap takes a fixed 625 ticks; `RadioSstv` spoils the picture by the margin |
+
+**A gap to close first:** `RadioData.Of` gives a speed for one direct link. A chain through relays carries only its worst hop's margin, so nothing
+that goes through a relay has a speed yet. Slice 4 needs each hop's speed for the backbone, and slice 7 uses the same.
+
+## What your own colonies send each other
+
+The owner's card of 3 Dec 2026 chose all four [O]. **Each limit is the agent's** [A], as the card put it, to be balanced in play; none is built.
+
+| What | What it does | What stops free goods |
+| --- | --- | --- |
+| **A copy of a book** | One home scans a book it owns; another prints it | Uses up paper or cloth where it is printed; one quality lower; a copy is never scanned again, and never sells for more than its materials |
+| **A recorded lesson** | A skilled colonist spends hours recording; others elsewhere watch it and gain skill | Only up to a level below the teacher's; each person learns from a lesson once |
+| **Worked drawings** | A crafter who made a masterwork sends the drawings; a crafter at the other home has a better chance of good quality on one such piece | Used up by that one piece |
+| **Letters and pictures** | Colonists in two homes write and swap views, for mood and the album | No goods in it |
+
 ## Slice 1, as built (Radio Framework 0.142.0, 3 Dec 2026)
 
 DL1 with its setting, DL8 and the test. **Shown, not yet used**: nothing in play takes longer or less time.
@@ -384,8 +452,29 @@ orbit rule over two laps.
 the mail satellite's cost and its sharing the first satellite's research; the picture we send being a view of our place, not of the screen (the window is over it); a piece
 may be called back until it has all gone up; what is lost may be asked for again at once; the mail satellite's borrowed picture.
 
-**Left for later:** a channel of the station's for data (DL7: the mail takes none); crosslinks between mail satellites (DL14); mail between the player's own colonies; weather and survey
+**Left for later:** a channel of the station's for data (DL7, since built as slice 3); crosslinks between mail satellites (DL14); mail between the player's own colonies; weather and survey
 satellites (DL15, DL16); a dish that turns (DL20, DL54).
+
+## Slice 3, as built (Radio Framework 0.150.0, 3 Dec 2026)
+
+DL7, with satellite mail as its first user.
+
+| Part | Where | As built |
+| --- | --- | --- |
+| The room data has | `src/PhobosRadio/Physics/DataRoom.cs` | Game-free: the channels calls leave, side by side; with none, the pauses of the quietest channel (two of five radios on it: three fifths of the time). A second transfer finds the pauses taken |
+| A modem in less width | `ModemFigures.Within`, `SkyLink.Within` | Its top speed falls with the width, and the same power in less width lifts the signal over the noise by as many decibels as it was narrowed. Never above Shannon's limit in the new width: a test |
+| Who holds what | `Services/DataChannels.cs` | Reads the net's own count of calls and notes what data used, until the mover's next look. **The ledger is untouched**, so calls are served exactly as if there were no data |
+| Shown | Net tab, the station's channel counts, the mail's wait | A pale blue block with what crosses it; "waits for a free channel"; "in the pauses between them" |
+
+- **Changed from the card, and why** [A]. The card said the wide modem "drops to the narrow modem when fewer are free". A desk has one channel and two at most, so a wide
+  modem there could never have run. And colonists in touch hold a channel all day by taking turns, so on a desk mail would hardly ever have moved. Narrowing step
+  by step, and using the pauses, is what real adaptive and packet radio do [unverified: no source read for this slice], and both keep the owner's rule: the
+  width and the signal give the speed.
+- **Cost, as built.** Nothing while no mail moves. While it does, every 250 ticks and for each satellite up over a home: the net's count, at most a second old,
+  and a few sums; a pass is summed afresh once for each amount of room it meets. **Not measured yet.**
+- **Simplifications, labelled:** the room is read every 250 ticks, so a call may share a channel with data for up to six game minutes on paper, though the call
+  itself is never delayed; a home's data uses the one station whose link and channels together are fastest; a town's channels are not modelled.
+- **Risk** (`designs.md`): low. Mail slows on a busy net. The setting's other two choices ease it.
 
 ## The cards as put
 
@@ -393,6 +482,26 @@ satellites (DL15, DL16); a dish that turns (DL20, DL54).
 | --- | --- | --- |
 | What should this piece of work produce? | **Record and mock-up** (the lean): a design record and a dark working page on the radio's real link figures. **Record only**: the record alone. **Mock-up first**: build the page first, then write the record from what it shows | **Record and mock-up** [O] |
 | Which kinds of traffic to explore in most depth? (several) | **Built things, given a size**: picture swaps, the radar picture, the vehicle camera, trade lists. **New downloads**: weather charts, a satellite's weather picture, survey maps, research data, a quiet dish. **New uploads**: beacons, readings from outposts, a patient's readings, research sent out. **Networks**: a mailbox station, a satellite that takes mail on one pass and delivers on another, microwave links between colonies | **All four** [O] |
+
+### The cards of the second and third rounds
+
+3 Dec 2026, after slice 2 was committed and before it was tested. Every option as offered; the agent's lean in bold.
+
+| Card | Options offered | Chosen [O] |
+| --- | --- | --- |
+| What should be built next? | **Wait for your test**; microwave outposts; weather and survey satellites (the weather on its way, and surveys of places on the world map); linked mail satellites (mail passed between satellites in sight of each other) | **Microwave outposts**, against the lean |
+| Should satellite mail also go between your own colonies? | **Yes, something useful**; yes, letters and pictures only; no, towns only | **Yes, something useful** |
+| Should satellite mail take one of the station's channels? | **Yes, lowest priority**; yes, equal to calls; no, keep it free | In their own words: a speed from the width and the signal's quality for the realistic settings ([the hard-core mode](#the-hard-core-mode)) |
+| The mail satellite's picture? | **A paid picture**; made on the owner's PC; keep the borrowed one | **A paid picture** |
+| Should the realism setting decide the channels too? | **Yes, one setting for both**; two separate settings (real speeds with free channels, or the other way round); always realistic (mail takes its real width on every setting) | **Yes, one setting for both** |
+| Where should the dishes go? | **Every kind of site** (a kit for the relay mast and the staffed relay post, and a dish on the ground at home); new unstaffed microwave towers only; staffed posts only | **Every kind of site** |
+| What should the backbone carry in its first version? (several) | Calls between your places; data between your colonies; satellite mail from afar; far vehicles' pictures | **All four** |
+| How much should weather matter? | **Three bands, real rain** (6 GHz shrugs it off, 10 GHz slows, 24 GHz can be cut; a bigger dish buys safety; a switch turns rain off); three bands, no rain; one band, no rain | **Three bands, real rain** |
+| What should your own colonies send each other? (several) | Copies of books; recorded lessons; worked drawings; letters and pictures | **All four** |
+| May the pictures be bought? | **Yes, up to US$1.00**; the mail satellite only, US$0.25; not yet | **Yes, up to US$1.00** |
+
+**Changed since the last card, by the agent:** the card said a dish "seen from three sides". A stand and a separate dish that turns towards its partner, as our
+radars' antennas do, needs fewer pictures and really points where it is aimed, so those were asked for instead.
 
 ## Questions for the owner
 
@@ -414,6 +523,8 @@ The last answer says what comes first, not when: building waits for the owner's 
 - **The owner's:** the exploration itself; research and record only; a record and a mock-up; all four kinds of traffic in depth;
   satellites as the key; microwave relay outposts; that it be strikingly visual; and the six answers above, among them a choice of all
   three speed rules and that what the radio already does follows its link fully.
+- **The owner's, by the later cards of 3 Dec 2026:** the backbone next; one setting for speed and channels; dishes on every kind of site; all four loads on
+  the backbone; three bands with real rain; all four kinds of data between their own colonies; paid pictures up to US$1.00; and the hard-core mode, in their own words.
 - **The agent's, for the owner to revise:** "start from what is worth moving"; real rates with authored sizes; every size,
   shortfall, top speed, step and microwave figure; what slice 2 built of satellite mail, as its section lists; about 12 hops as the higher limit; today's 625 ticks as a swap's time on a clean
   link; the groups, the rows and their leans; the grades of risk; the order of slices.

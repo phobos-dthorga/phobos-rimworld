@@ -1,0 +1,92 @@
+[
+ {
+  "name": "sat-mail-item",
+  "title": "Mail satellite, packed (PhobosRadio_SatelliteMail)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/Satellite.png",
+    "role": "our approved FM satellite on its cradle, the owner's pick: match its camera, cradle, outline weight, shading and finish; draw a DIFFERENT satellite on the same kind of cradle"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_SatelliteMail, the mail satellite ready for launch (Radio 0.144.0; docs/development/radio-data-links.md, slice 2)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/SatelliteMail.png",
+   "size": "an item drawn at about 1.3 cells; requested at 1024",
+   "why": "an item lying in stockpiles, so the paid service; the owner's card of 3 Dec 2026, up to US$1.00 for the batch"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite for a small data-storage satellite packed for launch, seen from directly above. Image 1 is our approved satellite on its cradle: match its camera, cradle, outline weight, shading and finish, but draw a DIFFERENT satellite.\n\nSquare canvas. The object fills about 75 percent of the canvas, centred, on a plain pure white background. Seen from above: a flat, six-sided satellite body in matt black panels with a wide warm orange band across it, a block of four plain metal memory modules side by side set into its middle, one short coiled helical antenna lying flat along one edge, dark blue solar cells on the remaining faces, strapped onto the same kind of olive-grey steel transport cradle with two lifting eyes.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no envelope symbol, no people, no shadow on the ground."
+ },
+ {
+  "name": "microwave-dish-base",
+  "title": "Microwave dish, its stand without the dish (data links, the backbone)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/GapFiller.png",
+    "role": "our approved gap-filler radar station, the owner's pick: match its outline weight, shading, palette and finish only; draw a smaller, different thing"
+   }
+  ],
+  "art_plan": {
+   "item": "the microwave dish's stand, a 2 by 2 building; the dish is a separate picture drawn turned towards its partner",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Microwave/DishBase.png",
+   "size": "a 2 by 2 building, at most 256 px in game; requested at 1024",
+   "why": "a building in the game world, so the paid service; the owner's card of 3 Dec 2026",
+   "note": "the turntable plate must be at the canvas centre"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite for the stand of a microwave radio dish in a hard-scrabble frontier colony. Image 1 is our approved radar station from the same game: match its outline weight, shading, palette and finish only. Draw a smaller, different thing.\n\nDraw the stand WITHOUT its dish: the dish is drawn separately and turns over it. Square canvas, plain pure white background, the stand filling about 90 percent of it. Seen from above: a square concrete pad with bevelled corners; a short, stout steel tripod bolted to it; at the exact centre of the canvas a round turntable plate with a ring of bolts, left empty; a small grey weatherproof equipment box on the pad at the lower left with a black cable running to the turntable.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted industrial greys with one small faded safety-orange accent, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo dish, antenna, people, text, letters, numbers, logos, dials or lamps. No grass, ground, shadow outside the pad, perspective or tilt."
+ },
+ {
+  "name": "microwave-dish-head",
+  "title": "Microwave dish, the dish alone, aimed up the canvas (data links, the backbone)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Radar/Textures/Phobos/Radio/Things/Radar/GapFillerAntenna.png",
+    "role": "our approved turning radar antenna from the same game: match its outline weight, shading, palette and finish only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the microwave dish itself, drawn turned towards its partner over the stand by the game",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Microwave/DishHead.png",
+   "size": "drawn at about 2 cells; requested at 1024",
+   "why": "part of a building in the game world, so the paid service; a part that turns is drawn alone on white (assets/AGENTS.md)",
+   "note": "its hub must be the canvas centre: the game turns it about that point"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY.\n\nCreate an ORIGINAL game sprite for a microwave radio dish standing upright and aimed at the horizon, towards the TOP of the canvas, seen from straight above. Image 1 is our approved radar antenna from the same game: match its outline weight, shading, palette and finish only; do not copy its shape.\n\nBecause the dish stands on edge and we look straight down, we see it edge-on: a wide, shallow, pale grey curved bowl shape like a thick crescent lying across the canvas, its hollow side facing the TOP of the canvas, with three thin struts reaching forward from its rim to a small dark feed horn on its centre line in front of the hollow. Behind the bowl, at the exact centre of the canvas, a round dark steel hub with a ring of bolts and a short bracket holding the bowl.\n\nSquare canvas, plain pure white background. The bowl is about 80 percent of the canvas width. The picture is symmetrical left to right.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted pale greys, one thin faded safety-orange stripe along the rim, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo stand, pad, building, cables, people, text, letters, numbers, logos or lamps. No ground, shadow, perspective or tilt."
+ },
+ {
+  "name": "microwave-dish-kit",
+  "title": "Microwave dish kit, packed (data links, the backbone)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Satellites/Satellite.png",
+    "role": "our approved packed satellite on its cradle, the owner's pick: match its camera, outline weight, shading and finish only; do not draw a satellite"
+   }
+  ],
+  "art_plan": {
+   "item": "the microwave dish kit, carried to a relay mast or a relay post",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Microwave/DishKit.png",
+   "size": "an item drawn at about 1 cell; requested at 1024",
+   "why": "an item lying in stockpiles, so the paid service; the owner's card of 3 Dec 2026"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite for a packed microwave dish kit, seen from directly above. Image 1 is our approved packed satellite from the same game: match its camera, outline weight, shading and finish only. Do NOT draw a satellite.\n\nSquare canvas. The object fills about 80 percent of the canvas, centred, on a plain pure white background. Seen from above: an open, shallow, square olive-grey crate with steel corner brackets, and packed inside it a round pale grey dish lying face up with a small dark feed horn at its middle on three thin struts, a coil of black cable in one corner of the crate and a folded steel mounting bracket in another.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. No text, no letters, no numbers, no logos, no people, no shadow on the ground."
+ }
+]

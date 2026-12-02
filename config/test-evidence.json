@@ -217,6 +217,11 @@
     "1042": {"parts": {"driven by an operator": [{"key": "vehicles.road-order", "variant": "operated"}],
       "without one, it follows its standing order": ["vehicles.road-order-lost"]}},
     "1043": [{"key": "vehicles.road-order", "variant": "operated-caravan"}],
+    "1044": {"parts": {
+      "on channels of its own": [{"key": "radio.data-channels", "variant": "channels", "expect": {"channels": "> 0"}}],
+      "in the pauses between calls": [{"key": "radio.data-channels", "variant": "pauses", "expect": {"share": "> 0"}}],
+      "waited for a channel": [{"key": "radio.mail-waits", "variant": "Channels"}]
+    }},
     "1041": [{"key": "radio.trade-call", "variant": "handheld"}],
     "1011": {"parts": {"a convoy called the town": [{"key": "vehicles.town-call", "variant": "asked"}],
       "the trade window opened from the convoy": [{"key": "vehicles.town-call", "variant": "opened"}]}},

@@ -85,4 +85,19 @@
       </li>
     </modExtensions>
   </Phobos.Radio.ChannelKindDef>
+
+  <!-- Data (Radio 0.150.0; docs/development/radio-data-links.md, DL7; the owner's card of 3 Dec 2026, "Yes, one setting for both"). The ledger never serves
+       it: data has the channels the calls leave, or the pauses between them. The Def gives the channels it holds a name and a colour. -->
+  <Phobos.Radio.ChannelKindDef>
+    <defName>PhobosRadio_KindData</defName>
+    <label>data</label>
+    <description>Letters, pictures and files crossing as data, such as mail by satellite. Data has only the channels that calls leave free, and gives them up the moment a call needs one.</description>
+    <mode>PhobosRadio_DataNarrow</mode>
+    <order>200</order>
+    <modExtensions>
+      <li Class="Phobos.Radio.ChannelKindLook">
+        <color>(0.45, 0.66, 0.95)</color>
+      </li>
+    </modExtensions>
+  </Phobos.Radio.ChannelKindDef>
 </Defs>

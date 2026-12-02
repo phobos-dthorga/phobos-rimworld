@@ -33,9 +33,10 @@ public interface IMailPiece
 }
 
 /// <summary>A place and its satellite as the mail uses them: the figures (null: no link there now), and the tick their one link is busy up to.</summary>
-public sealed class MailLink
+public class MailLink
 {
-    public SkyFigures? Sky { get; init; }
+    /// <summary>Read only once a piece is at this place, so that one with none there has nothing to work out (Radio 0.150.0).</summary>
+    public virtual SkyFigures? Sky { get; init; }
     public double BusyUntil { get; set; }
 }
 

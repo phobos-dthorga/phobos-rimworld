@@ -962,6 +962,17 @@ beneath it; further out it is too low in the sky.
   answer should be home, and the station's pane says **the one thing it waits for**.
 - **To carry more in a pass:** a **data modem** (about thirty times faster than the slow modem every set has), a better antenna, **satellite tracking**,
   and a satellite whose path runs nearly overhead. A high pass carries about four times a low one.
+- **Your calls come first** (from 0.150.0). Mail has only the **channels** they leave free, and with none free it crosses in the pauses between calls. On a
+  busy desk it can crawl. The **radio terminal** has four channels and is the better home for a **wide data modem**, which needs four side by side and narrows
+  itself to those it gets; a desk has one, or two with the **second transceiver**. The **Net** tab shows data as a pale blue block.
+- **How real it is is your choice**: the setting **How fast a data link runs** (Radar page, Data links).
+
+  | Setting | Speed | Channels |
+  | --- | --- | --- |
+  | **As clear as the signal is** (the default) | The real-world limit for that width and signal, less what the modem falls short of it | As many as its width needs |
+  | **In steps** | The modem's few speeds | One |
+  | **One speed** | One speed, or nothing | None |
+
 - **Gotcha: mail can be lost.** What is in a satellite's memory when its battery fails is gone. A worn satellite also carries nothing over the night side.
   Two mail satellites are safer than one.
 - **Show passes** (on the silo, on any satellite, or in the mail window) draws each satellite crossing your sky: the arc it takes, the speed of its data

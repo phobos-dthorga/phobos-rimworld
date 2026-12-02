@@ -18,7 +18,22 @@ public enum DataSpeedChoice
 public readonly record struct ModemStep(double SnrDb, double BitsPerSecond);
 
 /// <summary>A modem's figures, for every way of working a speed out.</summary>
-public sealed record ModemFigures(double BandwidthHz, double NeedDb, double ShortfallDb, double TopBps, double FixedBps, IReadOnlyList<ModemStep> Steps);
+public sealed record ModemFigures(double BandwidthHz, double NeedDb, double ShortfallDb, double TopBps, double FixedBps, IReadOnlyList<ModemStep> Steps)
+{
+    /// <summary>
+    /// The same modem held to a narrower channel (Radio 0.150.0): its top speed falls with the width, and all its power goes into less width, which
+    /// lifts the signal over the noise by as many decibels as it was narrowed (<paramref name="gainDb"/>). Its own figures where it fits already. The
+    /// steps stay as they are: only Shannon's limit narrows a modem.
+    /// </summary>
+    public ModemFigures Within(double widthHz, out double gainDb)
+    {
+        gainDb = 0;
+        if (widthHz <= 0 || widthHz >= BandwidthHz) return this;
+        double share = widthHz / BandwidthHz;
+        gainDb = -10.0 * Math.Log10(share);
+        return this with { BandwidthHz = widthHz, TopBps = TopBps * share, FixedBps = FixedBps * share };
+    }
+}
 
 /// <summary>
 /// How fast a data link runs (Radio 0.142.0; docs/development/radio-data-links.md, DL1). Game-free. The limit is Shannon's capacity of a

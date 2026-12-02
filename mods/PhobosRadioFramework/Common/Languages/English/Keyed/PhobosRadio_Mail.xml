@@ -83,6 +83,10 @@
   <PhobosRadioMail_WaitModem>Waits for a clearer signal: {CALL} and {PLACE} cannot hear each other well enough.</PhobosRadioMail_WaitModem>
   <PhobosRadioMail_WaitMemory>Waits for room in the memory of {CALL}.</PhobosRadioMail_WaitMemory>
   <PhobosRadioMail_WaitTurn>Waits its turn behind other mail.</PhobosRadioMail_WaitTurn>
+  <!-- Radio 0.150.0: data has only the channels that calls leave free. -->
+  <PhobosRadioMail_WaitChannels>Waits for a free channel: calls fill every one at home.</PhobosRadioMail_WaitChannels>
+  <PhobosRadioMail_InPauses>Calls hold every channel, so it crosses in the pauses between them.</PhobosRadioMail_InPauses>
+  <PhobosRadioMail_Crossing>Satellite mail, by {CALL}.</PhobosRadioMail_Crossing>
 
   <!-- Why nothing can be sent. -->
   <PhobosRadioMail_NotOnGround>Satellite mail works from the ground only.</PhobosRadioMail_NotOnGround>

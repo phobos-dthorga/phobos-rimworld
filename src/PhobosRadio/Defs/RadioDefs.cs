@@ -204,6 +204,26 @@ public class ChannelKindDef : Def
         }
     }
 
+    /// <summary>The defName of the data kind (Radio 0.150.0; docs/development/radio-data-links.md, DL7).</summary>
+    public const string DataName = "PhobosRadio_KindData";
+    private static ChannelKindDef? data;
+    private static bool dataLooked;
+
+    /// <summary>The data kind (Radio 0.150.0): what the channels data holds are shown as. The ledger never serves it, since data has only what the
+    /// calls leave (<see cref="Services.DataChannels"/>). Null if another mod has removed it.</summary>
+    public static ChannelKindDef? Data
+    {
+        get
+        {
+            if (!dataLooked)
+            {
+                data = DefDatabase<ChannelKindDef>.GetNamedSilentFail(DataName);
+                dataLooked = true;
+            }
+            return data;
+        }
+    }
+
     /// <summary>The defName of the urgent kind (Radio 0.76.0; docs/development/radio-life-on-the-air.md, RN6).</summary>
     public const string UrgentVoiceName = "PhobosRadio_KindUrgentVoice";
     private static ChannelKindDef? urgentVoice;

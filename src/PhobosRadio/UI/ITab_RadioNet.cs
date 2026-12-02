@@ -223,6 +223,8 @@ public class ITab_RadioNet : StationTab
         tip.Append('\n').Append(use.Kind.description);
         if (use.Radios.Count > 0)
             tip.Append("\n\n").Append("PhobosRadioNet_BlockWho".Translate(string.Join(", ", use.Radios.Select(row => row.Name)).Named("NAMES")).Resolve());
+        // Data is served last, in whatever is left: how many more there is room for says nothing of it (Radio 0.150.0).
+        if (use.Carries is { } carries) return tip.Append("\n\n").Append(carries).ToString();
         tip.Append('\n').Append("PhobosRadioNet_Room".Translate(use.Kind.LabelCap.Named("KIND"), page.Channels.Of(use.Kind).Room.Named("ROOM")).Resolve());
         return tip.ToString();
     }

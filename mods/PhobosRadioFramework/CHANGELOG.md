@@ -23,6 +23,27 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The README is slimmer**: what the mod needs, its real gotchas, what it adds with its figures, its settings and links; the
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
+## [0.150.0] - 2026-12-03 - Draft
+
+Data takes the channels its width needs (the owner's card of 3 Dec 2026, "Yes, one setting for both"; data over the radio, slice 3). Not yet tested in game.
+
+### Changed
+
+- **Satellite mail now shares the station's channels with your calls, and calls always come first.** Mail has the channels they leave free. With
+  none free it crosses in the pauses between calls, and waits when there are none. The station's pane says which. No call is ever slowed or refused for data.
+- **The setting How fast a data link runs now decides the channels too.** As clear as the signal is (the default): the wide data modem needs four channels side
+  by side and narrows itself to those it gets, slower in step. In steps: one channel, whatever the modem. One speed: none, as before.
+- **What a pass can carry now counts your station's own channels.** With a wide data modem, the radio terminal (four channels) carries more than
+  the desk (one, or two with the second transceiver).
+
+### Added
+
+- **Data on the Net tab**: the channels it holds are a pale blue block, and resting on it says what is crossing.
+
+### For modders
+
+- A new channel kind, PhobosRadio_KindData, names and colours the channels data holds. The ledger never serves it.
+
 ## [0.149.0] - 2026-12-03 - Draft
 
 Drive a crewless truck from a convoy (the owner's word of 3 Dec 2026). Needs D'thorga Framework 0.409.0. Not yet tested in game.
