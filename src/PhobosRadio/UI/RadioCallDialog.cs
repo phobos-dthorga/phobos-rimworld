@@ -57,6 +57,8 @@ public static class RadioCallDialog
             root.options.Add(AidOption(negotiator, map, faction, link, line));
         }
         root.options.Add(CheckInOption(negotiator, faction, link));
+        // Radio 0.138.0 (HP2): a regular call from a colony with stations; a caller on the road has none to take it.
+        if (negotiator.Map is { } here && here == map && !digital) root.options.Add(SkedOption(negotiator, here, faction, link));
         if (!digital)
             foreach (CallOption add in extra)
                 if (add(negotiator, faction, link, () => Root(negotiator, faction, link)) is { } option) root.options.Add(option);
@@ -104,6 +106,17 @@ public static class RadioCallDialog
         if (RadioDiplomacy.CheckInRefusal(faction) is { } refused) option.Disable(refused);
         else option.linkLateBind = () => Reply(RadioDiplomacy.CheckIn(negotiator, faction, link));
         return option;
+    }
+
+    static DiaOption SkedOption(Pawn negotiator, Map map, Faction faction, FactionDoctorLink link)
+    {
+        if (RadioSkeds.With(faction) is { } sked)
+            return new DiaOption("PhobosRadioSked_Stop".Translate(RadioRulesDef.Current.skedEveryDays.ToString("0.#").Named("DAYS"),
+                RadioSkeds.HourOf(sked).Named("HOUR"), sked.kept.Named("KEPT")).Resolve()) { linkLateBind = () => Reply(RadioSkeds.Stop(faction)) };
+        return new DiaOption("PhobosRadioSked_Agree".Translate(RadioRulesDef.Current.skedEveryDays.ToString("0.#").Named("DAYS")).Resolve())
+        {
+            linkLateBind = () => Reply(RadioSkeds.Agree(negotiator, map, faction, link)),
+        };
     }
 
     /// <summary>What the faction said back, and the end of the call.</summary>

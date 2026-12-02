@@ -181,6 +181,8 @@
     "990": {"parts": {"a far town heard by HF": ["radio.hf-planet"]}},
     "992": {"parts": {"a beam turning for a call": ["radio.call-beam"]}},
     "993": {"parts": {"a call worked by Morse": ["radio.faction-morse"]}},
+    "997": {"parts": {"a regular call agreed": [{"key": "radio.sked", "variant": "agreed"}],
+      "one kept": [{"key": "radio.sked", "variant": "kept"}]}},
     "996": {"parts": {"a call by the next antenna": ["radio.next-antenna"]}},
     "994": {"parts": {"a main station weighed": ["radio.main-station"]}},
     "980": {"parts": {"a far helper leaves a patient to someone nearer": ["medical.nearest-left"],

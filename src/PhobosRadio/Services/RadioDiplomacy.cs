@@ -315,8 +315,8 @@ public sealed class RadioTraderOrder : IExposable
 }
 
 /// <summary>
-/// The radio's calls to other factions that outlast the call (Radio 0.53.0): trader caravans on their way, and when each faction was last
-/// checked in with. Saved. Cost: once every 250 ticks, a look at the caravans on their way (a handful at most).
+/// The radio's calls to other factions that outlast the call (Radio 0.53.0): trader caravans on their way, when each faction was last
+/// checked in with, and the regular calls agreed (Radio 0.138.0). Saved. Cost: once every 250 ticks, a look at the caravans on their way (a handful at most).
 /// </summary>
 public class GameComponent_PhobosRadioDiplomacy : GameComponent
 {
@@ -329,7 +329,8 @@ public class GameComponent_PhobosRadioDiplomacy : GameComponent
     List<Faction>? checkInKeys;
     List<int>? checkInValues;
 
-    public GameComponent_PhobosRadioDiplomacy(Game game) { }
+    // Radio 0.138.0: the regular calls are the game's own, so a new game or a load starts with none.
+    public GameComponent_PhobosRadioDiplomacy(Game game) => RadioSkeds.Clear();
 
     public static GameComponent_PhobosRadioDiplomacy? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosRadioDiplomacy>();
 
@@ -404,6 +405,7 @@ public class GameComponent_PhobosRadioDiplomacy : GameComponent
         base.ExposeData();
         Scribe_Collections.Look(ref orders, "PhobosRadio_TraderOrders", LookMode.Deep);
         Scribe_Collections.Look(ref checkedIn, "PhobosRadio_CheckedIn", LookMode.Reference, LookMode.Value, ref checkInKeys, ref checkInValues);
+        RadioSkeds.ExposeData();
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             orders ??= new List<RadioTraderOrder>();

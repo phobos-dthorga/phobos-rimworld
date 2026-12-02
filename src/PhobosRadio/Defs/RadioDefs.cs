@@ -329,6 +329,12 @@ public class RadioRulesDef : Def
     public int radioCheckInGoodwillCap = 75;
     /// <summary>The Social experience a check-in gives the one who called.</summary>
     public float radioCheckInSocialXp = 200f;
+    /// <summary>Regular calls (Radio 0.138.0, HP2; agent defaults): the days between them, the goodwill one earns, how many hours past its own one
+    /// is tried while no band is open, and how many in a row with nobody listening end them.</summary>
+    public float skedEveryDays = 3f;
+    public int skedGoodwill = 2;
+    public int skedTryHours = 3;
+    public int skedMissesToEnd = 3;
     /// <summary>The chance each hostile listener ambushes a trader caravan asked for by radio, and the share of ambushes it is lost in.</summary>
     public float radioListenerAmbushChance = 0.25f;
     public float radioAmbushLostShare = 0.5f;

@@ -56,4 +56,14 @@
   <PhobosRadio_SettingAlliesWarnOfRaidsDesc>When raiders head for your colony and an ally's settlement is in reach of your radio stations, the ally calls to warn you, and the raid arrives a few hours later.</PhobosRadio_SettingAlliesWarnOfRaidsDesc>
   <PhobosRadio_SettingListenersAmbushTraders>Hostile listeners can ambush a trader you ask for</PhobosRadio_SettingListenersAmbushTraders>
   <PhobosRadio_SettingListenersAmbushTradersDesc>A hostile settlement in reach of your radio stations may hear you ask for a trader caravan by radio and ambush it on its way: it arrives hurt, or not at all, with the goodwill spent.</PhobosRadio_SettingListenersAmbushTradersDesc>
+
+  <!-- Regular calls: agreed on a call, then taken by whoever listens. -->
+  <PhobosRadioSked_Agree>Agree to talk every {DAYS} days at this hour</PhobosRadioSked_Agree>
+  <PhobosRadioSked_Stop>End our regular calls (every {DAYS} days at {HOUR}:00, {KEPT} kept)</PhobosRadioSked_Stop>
+  <PhobosRadioSked_Agreed>{FACTION} will call every {DAYS} days at about {HOUR}:00.\n\nWhoever is listening at the radio takes the call, if a band is open then. Each one kept earns up to {GOODWILL} goodwill. If nobody is listening a few times in a row, they stop calling.</PhobosRadioSked_Agreed>
+  <PhobosRadioSked_Stopped>{FACTION} will not call any more. They take it well.</PhobosRadioSked_Stopped>
+  <PhobosRadioSked_What>their regular call</PhobosRadioSked_What>
+  <PhobosRadioSked_Kept>{LISTENER} took the regular call from {FACTION} (goodwill +{GOODWILL}).</PhobosRadioSked_Kept>
+  <PhobosRadioSked_Shut>No band was open for the regular call with {FACTION}. They will try again next time.</PhobosRadioSked_Shut>
+  <PhobosRadioSked_Ended>{FACTION} has stopped its regular calls: nobody was listening {COUNT} times in a row.</PhobosRadioSked_Ended>
 </LanguageData>

@@ -88,6 +88,14 @@ public static class RadioDebugActions
     [DebugAction(Category, "Neighbour asks for help now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void NeighbourAsksNow() => RadioNeighbours.TryAsk(forced: true);
 
+    /// <summary>Radio 0.138.0 (HP2): every agreed regular call is due now.</summary>
+    [DebugAction(Category, "Regular calls: take them now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void SkedsNow()
+    {
+        if (RadioSkeds.All.Count == 0) Messages.Message("No regular call is agreed: call a faction and agree one first.", MessageTypeDefOf.RejectInput, historical: false);
+        foreach (RadioSked sked in System.Linq.Enumerable.ToList(RadioSkeds.All)) RadioSkeds.Take(sked);
+    }
+
     /// <summary>Radio 0.121.0 (RN25): two neighbours who cannot hear each other ask us to pass traffic on, now.</summary>
     [DebugAction(Category, "Regional net: neighbour asks us to relay now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void RegionalRelayNow() => RadioRegionalNet.TryRelay(forced: true);

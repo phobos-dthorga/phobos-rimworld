@@ -1,6 +1,6 @@
 # HF across the planet, on the best antenna (2 Dec 2026)
 
-**Status (2 Dec 2026):** the main plan is built in Radio Framework 0.136.3 and 0.137.0; of the four extras, HP1 is built in 0.138.0. Nothing is tested in game.
+**Status (2 Dec 2026):** the main plan is built in Radio Framework 0.136.3 and 0.137.0; of the four extras, HP1 and HP2 are built in 0.138.0. Nothing is tested in game.
 
 The owner, 2 Dec 2026: **"It looks as if HF is rarely used right now in the game? I want other factions to be contactable via HF and the
 like ^ ^ Also, it appears right now that the closest antenna to the base station is only taken into account? We need to change that while
@@ -170,6 +170,10 @@ Each is designed here as far as its first slice. Figures are the agent's, to set
   shut. **Outside**: goodwill, slowly. **Risk: low.**
 - The band outlook built here already says which hours open.
 - **Cost**: one look an hour over the agreed calls.
+- **As built (0.138.0)**: agreed on a call, for every 3 days at that hour. Whoever is listening takes it, on watch or on a hand-held; the
+  selective call wakes the one on call, as for any call. Kept, it earns up to 2 goodwill, to the check-in's cap of 75. A band shut at the
+  hour is tried for 3 hours more, and is nobody's fault. Three in a row with nobody listening end it, at no cost in goodwill. Not by
+  weak-signal digital, which carries no talk.
 
 ### HP3. Far factions call you
 
@@ -193,4 +197,4 @@ Each is designed here as far as its first slice. Figures are the agent's, to set
 
 - **Outside the game**: `HfSearchRuleTests` (the bound holds, the search misses nothing), `test_ticking_comps_tick.py` (nothing of ours
   waits for a tick it never gets; it also found the shower trailer's water heater, D'thorga Framework 0.402.1).
-- **In the game**: rows 990 to 996 and, now that the beam turns, 893 of the [in-game list](in-game-test-pass.md).
+- **In the game**: rows 990 to 997 and, now that the beam turns, 893 of the [in-game list](in-game-test-pass.md).
