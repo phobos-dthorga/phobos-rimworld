@@ -67,3 +67,18 @@ public static class FireAirPatch
         if (Seen.Wants("framework.fire-starved")) Seen.Note("framework.fire-starved", null, (starved * 100f).ToString("0") + "% short of air at " + c);
     }
 }
+
+/// <summary>
+/// A door that may set off a flare-up when opened says so in its inspect text (Framework 0.405.0, <see cref="MapComponent_PhobosFlareUps"/>).
+/// A postfix that only adds a line, asked for the selected door alone. The game's other way, a comp on every door, would cost every door.
+/// </summary>
+[HarmonyPatch(typeof(Building_Door), nameof(Building_Door.GetInspectString))]
+public static class DoorFlareUpInspectPatch
+{
+    public static void Postfix(Building_Door __instance, ref string __result)
+    {
+        if (!__instance.Spawned || MapComponent_PhobosFlareUps.For(__instance.Map)?.Warns(__instance) != true) return;
+        string line = "PhobosFramework_FlareUpInspect".Translate().Colorize(ColorLibrary.RedReadable);
+        __result = __result.NullOrEmpty() ? line : __result + "\n" + line;
+    }
+}

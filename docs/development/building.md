@@ -128,7 +128,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFactory` | 14 | 0 | 0 | 0 |
 | `PhobosFactory.Hygiene` | 4 | 0 | 0 | 0 |
 | `PhobosFarming` | 5 | 0 | 0 | 0 |
-| `PhobosFramework` | 17 | 4 | 1 | 0 |
+| `PhobosFramework` | 18 | 4 | 1 | 0 |
 | `PhobosFramework.Vehicles` | 125 | 18 | 0 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
@@ -154,7 +154,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 1 | 0 | 0 | 0 |
 
-228 patched methods named in attributes, 33 patch classes that find their target by name (`TargetMethod`), and 28 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+229 patched methods named in attributes, 33 patch classes that find their target by name (`TargetMethod`), and 28 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -202,12 +202,13 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework</code>: 17 patched methods, 4 by name</summary>
+<details><summary><code>PhobosFramework</code>: 18 patched methods, 4 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework/`) |
 | --- | --- | --- |
 | `BackCompatibility.GetBackCompatibleType` | postfix | `Persistence/ClassFamilies.cs` |
 | `Bill_Medical.ShouldDoNow` | postfix | `Health/SurgeryBars.cs` |
+| `Building_Door.GetInspectString` | postfix | `Gases/BadAirPatches.cs` |
 | `CompExplosive.Detonate` | prefix | `Health/RadiationBurstPatches.cs` |
 | `DesignationCategoryDef.ResolvedAllowedDesignators (getter)` | postfix | `UI/ArchitectSubTabs.cs` |
 | `Dialog_Trade.SetupPlayerCaravanVariables` | prefix | `Trade/RemoteTrader.cs` |

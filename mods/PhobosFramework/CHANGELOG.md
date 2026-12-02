@@ -25,6 +25,26 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.405.0] - 2026-12-03 - Draft
+
+A starved fire can flare up when its door is opened (the owner's answer of 3 Dec 2026). Not yet tested in game.
+
+### Added
+
+- **Opening the door on a starved, hot room can make it flare up** (a backdraught): flame bursts through the doorway and burns whoever is
+  there, the worse the less air was left, and further from a bigger room. A fire shut in until it has used up the air is ready to do it
+  until the room cools or is aired.
+- **A warning comes first**: smoke puffs round the door, its inspect text says so, and a new alert, Starved fire behind a door, takes you to
+  it. Only a door that has shown its warning for about 14 game minutes can burst. **Firefighters may open one by themselves**: forbid the
+  door to stop them.
+- **Its own setting, on by default**: Opening the door on a starved fire can make it flare up (General, Gases). It needs Fires in closed
+  rooms run out of air.
+
+### Compatibility and limits
+
+- **Breaking down a wall or a door does not set one off**, only opening a door.
+- **Nothing is saved**: after a load the warning runs again before a door can burst.
+
 ## [0.404.0] - 2026-12-03 - Draft
 
 Friendly towns by radio (the owner's reports and cards of 3 Dec 2026). Not yet tested in game.

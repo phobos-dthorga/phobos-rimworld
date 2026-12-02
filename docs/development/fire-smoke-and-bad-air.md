@@ -1,7 +1,7 @@
 # Fire, smoke and bad air: people, animals, insects and vehicles take notice (2 Dec 2026)
 
 **Status (3 Dec 2026):** built in D'thorga Framework 0.403.0 and D'thorga Medical 0.43.0, with airway burns and eschar for animals in
-Medical 0.44.0; not yet tested in game (rows 981 to 985 and 1020). Not built: a flare-up when a starved room is opened (next), and the ideas under [Where it could go next](#where-it-could-go-next).
+Medical 0.44.0 and [the flare-up](#the-flare-up-framework) in Framework 0.405.0; not yet tested in game (rows 981 to 985, 1020 and 1023). Not built: the ideas under [Where it could go next](#where-it-could-go-next).
 
 ## Where it came from
 
@@ -79,6 +79,50 @@ reachability memory is cleared when the list of regions changes, as the game doe
 Real flaming combustion stops at around 15% oxygen in the air (general fire science; no single source checked for this record). The figures
 above are authored for play and are not derived from it.
 
+### The flare-up (Framework)
+
+Framework 0.405.0, 3 Dec 2026. **The owner's answer on D'thorga Companion's Decisions page**, to "Should opening the door on a starved, hot
+room make it flare up (a backdraught)?":
+
+| Option offered | What it was | |
+| --- | --- | --- |
+| No flare-up | Opening the door only airs the room and feeds the fire (as it was) | |
+| **A flare-up, with a warning first** | Smoke puffs round the door of such a room and its inspect text says so; opening it then can burst. Its own setting | **Chosen** |
+| The same, off by default | A harsher option for those who want it (the agent's lean, as it can kill someone who opens a door by themself) | |
+
+- **When a room is ready**: its carbon monoxide is 0.65 of a full room or more, and it is at 80 degrees or hotter. The fire need not still be
+  burning. By the game's own figures (`Fire.DoComplexCalcs`) and ours, a fire adds about 160 degrees for each full room of this gas, before what the walls
+  and roof lose, so a starved room is hot enough while it burns, and cools below 80 within hours (worked out from the code, not seen in play).
+- **The far side must have air**: less than 0.4 of its own used up, and not space. A door between two starved rooms does nothing.
+- **The warning**: every 120 ticks such doors are listed while shut. Smoke puffs round them, their inspect text says why, and the alert
+  **Starved fire behind a door** names them [A: the alert is beyond what the option said, as a puff is easily missed]. A door bursts only once it has
+  warned for 600 ticks, about 14 game minutes [A].
+- **The burst**: on opening, a chance of 0.4 at 0.65 of the air used, rising to 0.9 with none left. A flame explosion at the door, reaching 1.9 cells
+  to 4.9 (a room of 120 cells or more), 12 damage to 24, stopped by walls. It lights what will burn, on both sides. Seven tenths of the
+  room's carbon monoxide burns with it, so it cannot happen again at once, and what fires are left have air again. A message says what happened.
+- **If it does not burst**, the door has been opened, the room airs, and the warning starts over once it is shut.
+- **Whoever opens it sets it off**: a colonist, an animal, a visitor, a raider who can. Nobody is blamed for it.
+
+**What a real one is**: in experiments for NIST by Fleischmann, Pagni and Williamson (University of California, Berkeley), a closed
+compartment was left full of hot unburned gas, then opened; air flowed in under it, the mixture lit, and a fireball came out. They report that unburned fuel past
+about 15% of the gas by mass was needed ([Quantitative Backdraft Experiments, final report, NIST GCR 94-646](https://www.nist.gov/node/605871);
+their 1994 conference paper says 10%. Read as abstracts through a search, not in full). **Simplified**: ours bursts at once, where a real one waits for the air to reach
+something that lights it; carbon monoxide stands for the unburned gas. No figure of ours is taken from theirs.
+
+**The four questions.** *Lets* the player turn a shut burning room into a trap, or wait one out; *stops* nothing; *changes* how a shut-in
+fire is ended: wait, air it through the roof, or send one person in clothing that resists fire; *noticed by* whoever stands there, the things in reach, and
+D'thorga Medical, whose burns, throats and burn shock follow from it.
+
+**Risk: high** [A]: it can badly burn or kill a colonist who opens a door by themself, a firefighter above all. The rule would start it off; **the
+owner chose it on**. Its setting: **Opening the door on a starved fire can make it flare up**, General, Gases, and it needs fires to run out of air.
+
+**Cost**: with no room gas on a map, one count every 120 ticks. With some, a look at the doors of rooms past 0.65 only, and a puff of smoke
+at each such door every 40 ticks. A door being opened costs one count. Not measured.
+
+**Limits**: breaking down a wall or a door, or a door that burns through, does not set it off. With our carbon monoxide switched off (Where gases
+come from: never the framework's own) there are none. Nothing is saved, so after a load the warning runs again first. A door mod whose door
+writes its inspect text without the game's shows no line there, but still puffs and is in the alert.
+
 ### Animals and insects (Medical)
 
 - **Animals** take lung injury, carbon monoxide poisoning, burn load and burn shock as people do, and our acute smoke condition when Combat
@@ -110,6 +154,7 @@ above are authored for play and are not derived from it.
 
 - **Keeping out of bad air: low.** Work in a smoky room waits, and an alert says where. On by default, with its setting.
 - **Fires running out of air: low.** It only weakens fires. On by default, with its setting.
+- **The flare-up: high.** It can kill whoever opens the door. On by default by the owner's choice, with its setting and its warning.
 - **Animals and insects: moderate.** The player can lose several animals in a barn fire over an hour or so in game, with smoke in view and
   the animals running for the door. On by default, with its setting.
 
@@ -145,5 +190,5 @@ limits are authored and may move, then tox gas first. Each needs its four questi
 
 ## What a next game would need
 
-The rules are game-free (`BadAirRule`, `FireAirRule`, `CreatureExposureRule`). Another game needs a reading of its smoke, and its own
+The rules are game-free (`BadAirRule`, `FireAirRule`, `FlareUpRule`, `CreatureExposureRule`). Another game needs a reading of its smoke, and its own
 question of the kind "is this place too dangerous for this person".

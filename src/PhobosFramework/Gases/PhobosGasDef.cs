@@ -78,6 +78,30 @@ public class PhobosGasRulesDef : Defs.PhobosRulesDef
     public float fireStarvesFrom = 0.6f;
     public float fireOutOfAirAt = 1f;
 
+    // Framework 0.405.0, a flare-up when a starved, hot room is opened (Rules/FlareUpRule); every figure authored.
+    /// <summary>The share of used-up air from which a room can flare up (0: never), and how hot it must be, in degrees Celsius.</summary>
+    public float flareUpFrom = 0.65f;
+    public float flareUpHotFrom = 80f;
+    /// <summary>The far side of the door feeds it only while less of its own air than this is used up.</summary>
+    public float flareUpFreshBelow = 0.4f;
+    /// <summary>How long a door must have shown its warning before opening it can burst.</summary>
+    public int flareUpWarningTicks = 600;
+    /// <summary>The chance on opening, at the share it starts from and with no air left.</summary>
+    public float flareUpChanceAtLeast = 0.4f;
+    public float flareUpChanceAtMost = 0.9f;
+    /// <summary>How far the flame reaches from the doorway, in cells, and the size of room that gives the most.</summary>
+    public float flareUpRadiusAtLeast = 1.9f;
+    public float flareUpRadiusAtMost = 4.9f;
+    public int flareUpCellsForMost = 120;
+    /// <summary>The flame damage to each thing reached, at the share it starts from and with no air left.</summary>
+    public int flareUpDamageAtLeast = 12;
+    public int flareUpDamageAtMost = 24;
+    /// <summary>The share of the room's carbon monoxide a burst leaves unburned.</summary>
+    public float flareUpLeaves = 0.3f;
+
+    public Rules.FlareUpFigures FlareUp => new(flareUpFrom, flareUpHotFrom, flareUpFreshBelow, flareUpChanceAtLeast, flareUpChanceAtMost,
+        flareUpRadiusAtLeast, flareUpRadiusAtMost, flareUpCellsForMost, flareUpDamageAtLeast, flareUpDamageAtMost);
+
     public float DoorOpenCoefficient => Rules.GasMixRule.OpeningCoefficient(doorOpenRate, doorOpenIntervalTicks);
     public float DoorClosedCoefficient => Rules.GasMixRule.OpeningCoefficient(doorClosedRate, doorClosedIntervalTicks);
     public float VentCoefficient => Rules.GasMixRule.OpeningCoefficient(ventRate, ventIntervalTicks);

@@ -46,5 +46,22 @@
          full room they grow less, then shrink, and at 1 there is nothing left to burn with. Authored. -->
     <fireStarvesFrom>0.6</fireStarvesFrom>
     <fireOutOfAirAt>1</fireOutOfAirAt>
+    <!-- Framework 0.405.0: opening the door on a starved, hot room can make it flare up (a backdraught). By the game's own figures a fire
+         adds about 160 degrees for each full room of this carbon monoxide, before what the walls lose, so a starved room is past 80 while it
+         burns and cools below it within hours. Damage 12 is a little over the game's flame (10). All authored. -->
+    <flareUpFrom>0.65</flareUpFrom>
+    <flareUpHotFrom>80</flareUpHotFrom>
+    <flareUpFreshBelow>0.4</flareUpFreshBelow>
+    <!-- A door must have shown its warning this long first: 600 ticks, about 14 game minutes. -->
+    <flareUpWarningTicks>600</flareUpWarningTicks>
+    <flareUpChanceAtLeast>0.4</flareUpChanceAtLeast>
+    <flareUpChanceAtMost>0.9</flareUpChanceAtMost>
+    <!-- Cells from the doorway, the most from a room of 120 cells up. -->
+    <flareUpRadiusAtLeast>1.9</flareUpRadiusAtLeast>
+    <flareUpRadiusAtMost>4.9</flareUpRadiusAtMost>
+    <flareUpCellsForMost>120</flareUpCellsForMost>
+    <flareUpDamageAtLeast>12</flareUpDamageAtLeast>
+    <flareUpDamageAtMost>24</flareUpDamageAtMost>
+    <flareUpLeaves>0.3</flareUpLeaves>
   </Phobos.Framework.Gases.PhobosGasRulesDef>
 </Defs>

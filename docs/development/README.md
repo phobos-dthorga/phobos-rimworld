@@ -162,7 +162,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Vaccines and prevention](vaccines-and-prevention.md) (7 Nov 2026): doctors preventing disease in healthy pawns. Record only.
 - [Care needs](medical-care-needs.md) (26 Nov 2026): every medical item given or taken by rule, by need; the owner's answers. Built 0.28.0 to 0.32.0.
 - [Medical care, round two](medical-care-round-two.md) (27 Nov 2026): pain strength, disease classes, animals, a vaccine, spreading disease; cards. Record only.
-- [Fire, smoke and bad air](fire-smoke-and-bad-air.md) (2 Dec 2026): keeping out of smoke, starving fires, animals, parking. Built Medical 0.43.0.
+- [Fire, smoke and bad air](fire-smoke-and-bad-air.md) (2 Dec 2026): keeping out of smoke, starving fires, flare-ups, animals, parking. Built Framework 0.405.0.
 - [The nearest helper goes](nearest-helper-goes.md) (2 Dec 2026): far colonists leave a patient to someone nearer. Built Medical 0.42.0.
 - [Doctors replace missing body parts](triage-replacement-parts.md) (1 Dec 2026): Triage fits parts from stock by grade and belief. Built 0.40.0.
 

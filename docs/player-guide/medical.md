@@ -123,6 +123,14 @@ room**: a patient on oxygen still breathes the room's air.
 **Shutting the doors on a fire starves it**: within about an hour the fires burn low and most go out. The room is still deadly then,
 full of smoke and carbon monoxide. Opening a door airs the room and feeds any fire still burning.
 
+**A starved, hot room can flare up when its door is opened**, and the flame can badly burn whoever is in the doorway. It warns you
+first: **smoke puffs round the door**, its inspect text says so, and the alert **Starved fire behind a door** takes you to it.
+
+- **Firefighters and rescuers may open it by themselves. Forbid the door** to stop them.
+- **To make it safe**, leave it shut until the room cools, within hours, or take out a piece of its roof to air it.
+- **If you must go in**, send one person in clothing that resists fire, and keep the others several cells back.
+- To switch it off: D'thorga Framework's settings, General, **Opening the door on a starved fire can make it flare up**.
+
 **Which smoke colonists breathe:** without Combat Extended, a burning room fills with the game's own smoke. With it, Combat
 Extended's **smoke effects** setting decides: on, its smoke is what colonists breathe; off, the game's smoke takes over. Gas stays
 where it is when a gravship takes off: it does not travel with the ship.

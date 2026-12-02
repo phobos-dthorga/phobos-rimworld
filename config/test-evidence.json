@@ -217,6 +217,7 @@
     "981": {"parts": {"someone keeps out of bad air": ["framework.bad-air-kept-out"],
       "someone caught in it gets out": ["framework.bad-air-left"]}},
     "982": {"parts": {"a fire runs short of air": ["framework.fire-starved"]}},
+    "1023": {"parts": {"a door gives its warning": ["framework.flare-up-warned"], "a door bursts into flame": ["framework.flare-up"]}},
     "983": {"parts": {"an animal breathes carbon monoxide": ["medical.animal-in-smoke"]}},
     "1020": {"parts": {
       "a burned throat": ["medical.animal-airway"],
@@ -1748,6 +1749,9 @@
     }}
   },
   "order": [
+    {"name": "a starved fire's door warns before it bursts", "row": "1023",
+     "first": {"key": "framework.flare-up-warned"},
+     "then": {"key": "framework.flare-up"}},
     {"name": "a loop tanker starts filling before it is full", "row": "548",
      "first": {"key": "vehicles.route-pump", "variant": "filling"},
      "then": {"key": "vehicles.route-pump", "variant": "filled"}},

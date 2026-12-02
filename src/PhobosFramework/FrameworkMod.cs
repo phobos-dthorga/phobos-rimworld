@@ -73,6 +73,9 @@ public class FrameworkSettings : ModSettings
     public bool keepOutOfBadAir = true;
     /// <summary>Fires in closed rooms run out of air (Gases/FireAir; the owner's question of 2 Dec 2026). On by default, agent default.</summary>
     public bool firesNeedAir = true;
+    /// <summary>Opening the door on a starved, hot room can make it flare up (Gases/MapComponent_PhobosFlareUps). On by default: the owner's
+    /// answer of 3 Dec 2026, over the same thing off by default, though it can badly burn whoever opens the door.</summary>
+    public bool flareUps = true;
     /// <summary>"Seen in play" notes for testing (Framework 0.118.0; owner, 17 Nov 2026: off by default): Debug/SeenInPlay.cs.</summary>
     public bool noteSeenInPlay;
     /// <summary>With dev mode on, a message when a note stands for a test row still waiting (Framework 0.138.0; owner, 18 Nov 2026; off by
@@ -140,6 +143,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref radiationFromAntimatter, "PhobosFramework_RadiationFromAntimatter", true);
         Scribe_Values.Look(ref keepOutOfBadAir, "PhobosFramework_KeepOutOfBadAir", true);
         Scribe_Values.Look(ref firesNeedAir, "PhobosFramework_FiresNeedAir", true);
+        Scribe_Values.Look(ref flareUps, "PhobosFramework_FlareUps", true);
         Scribe_Collections.Look(ref setupSeen, "PhobosFramework_SetupSeen", LookMode.Value, LookMode.Value);
         if (Scribe.mode == LoadSaveMode.LoadingVars || Scribe.mode == LoadSaveMode.PostLoadInit) setupSeen ??= new Dictionary<string, int>();
         if (Scribe.mode == LoadSaveMode.PostLoadInit) standbyPercent = Rules.StandbyPowerRule.ClampPercent(standbyPercent);
@@ -156,7 +160,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.404.0";
+    public const string ModVersion = "0.405.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -225,6 +229,9 @@ public class FrameworkMod : SettingsBookMod
         const string fireAir = "fires in closed rooms run out of air";
         if (Settings.firesNeedAir) report.On(fireAir);
         else report.Off(fireAir, "setting");
+        const string flareUps = "opening a starved fire's door can make it flare up";
+        if (MapComponent_PhobosFlareUps.On) report.On(flareUps);
+        else report.Off(flareUps, "setting");
         int ownGases = DefDatabase<PhobosGasDef>.AllDefsListForReading.Count;
         report.On("own room gases: " + ownGases + " Def" + (ownGases == 1 ? "" : "s") + ", source mode " + Settings.gasSourceMode);
         // Mods register their care choices after this line is written, so it names only the comp; each mod's own line names its choice.
@@ -305,6 +312,8 @@ public class FrameworkMod : SettingsBookMod
             "PhobosFramework_SettingKeepOutOfBadAirDesc".Translate());
         list.Check("PhobosFramework_SettingFiresNeedAir".Translate(), ref s.firesNeedAir, Defaults.firesNeedAir,
             "PhobosFramework_SettingFiresNeedAirDesc".Translate());
+        list.Check("PhobosFramework_SettingFlareUps".Translate(), ref s.flareUps, Defaults.flareUps,
+            "PhobosFramework_SettingFlareUpsDesc".Translate(), enabled: s.firesNeedAir);
 
         list.Section("PhobosFramework_SectionBuildCosts".Translate());
         list.Radio("PhobosFramework_SettingBillParts".Translate(), ref s.billPartsSource, Defaults.billPartsSource,

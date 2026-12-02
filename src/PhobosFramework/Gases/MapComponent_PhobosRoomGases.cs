@@ -91,6 +91,13 @@ public sealed class MapComponent_PhobosRoomGases : MapComponent
         state.concentration[g] = GasMixRule.Clamp(state.concentration[g] + cells / state.cellCount, gas.maxConcentration);
     }
 
+    /// <summary>Leaves a room with this share of the gas it holds (Framework 0.405.0: a flare-up burns it).</summary>
+    public void Scale(Room room, PhobosGasDef gas, float share)
+    {
+        if (!states.TryGetValue(room.ID, out RoomGasState? state) || gas.index >= state.concentration.Length) return;
+        state.concentration[gas.index] = GasMixRule.Clamp(state.concentration[gas.index] * share, gas.maxConcentration);
+    }
+
     public override void MapComponentTick()
     {
         if (states.Count == 0 || Find.TickManager.TicksGame % GasMixRule.PassTicks != 0) return;

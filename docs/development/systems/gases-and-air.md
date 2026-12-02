@@ -31,7 +31,8 @@ built](../architecture.md).
   monoxide, and D'thorga Medical infers it from smoke and enclosure instead.
 - **No Combat Extended reference.** Its smoke setting, its `SmokeInhalation` condition and its `SmokeSensitivity` stat are read
   by name. Its black smoke is read the same way (0.403.0), and nothing here adds to it.
-- **People keep out of bad air, and fires starve in it** (0.403.0): `BadAir` and `FireAir`, described in
+- **People keep out of bad air, and fires starve in it** (0.403.0): `BadAir` and `FireAir`; **a starved, hot room can flare up when
+  its door is opened** (0.405.0): `MapComponent_PhobosFlareUps`. Both are described in
   [fire, smoke and bad air](../fire-smoke-and-bad-air.md).
 - **The protective-gear line's machinery is the Framework's, its patches are not.** The core holds the zones, control points,
   rules and alert with no Harmony. D'thorga Medical's two patches on the game's step and allowed-area checks switch it on.
@@ -228,6 +229,7 @@ All under `src/PhobosFramework/` unless named.
 | `Gases/GasKind.cs`, `IGasCarrier.cs`, `GasCarriers.cs`, `VanillaGasCarrier.cs` | Existing gas kinds, the carrier interface, the registry, the game's grid |
 | `Gases/MapComponent_PhobosRoomGases.cs` | The room engine: exchange, fading, rebuilding rooms, saving by cell |
 | `Gases/MapComponent_PhobosFireSmoke.cs` | Smoke and carbon monoxide from roofed fires |
+| `Gases/MapComponent_PhobosFlareUps.cs`, `Alert_PhobosFlareUp.cs`, `Rules/FlareUpRule.cs` | The doors that warn, the burst when one is opened, and its figures |
 | `Gases/MaskFactor.cs`, `Gases/CombatExtendedSmoke.cs` | What a pawn wears; Combat Extended's smoke by name |
 | `Gases/CompPhobosGasEmitter.cs` | The XML gas emitter |
 | `Breathing/PhobosBreathing.cs` | The two oxygen marks and `PhobosBreathing` |
@@ -287,6 +289,7 @@ reference](../settings-reference.md#dthorga-framework-and-dthorga-vehicle-system
 | Where gases come from (Automatic; Always the framework's own gases; Never the framework's own gases) | Automatic | General, Gases |
 | People keep out of smoke and carbon monoxide | On | General, Gases |
 | Fires in closed rooms run out of air | On | General, Gases |
+| Opening the door on a starved fire can make it flare up | On | General, Gases |
 | Show gases at the mouse (dev mode) | Off | Log and reports, Developer (dev mode only) |
 | Exhaust in closed rooms | Off | Vehicle systems: Display, sound and stories, Stories |
 
@@ -352,8 +355,8 @@ Every tie-in is in the [tie-in register](../tie-in-register.md).
 None of these is a test in game.
 
 - **Rule tests** (`tests/PhobosFramework.Rules.Tests`): `GasMixRuleTests`, `SourceRuleTests`, `SignalRuleTests`,
-  `MaskRuleTests`, `EnclosureAndFireSmokeRuleTests`, `BreathingRuleTests` (all in `RuleTests.cs`), `GasMassRuleTests` and
-  `ProtectionRuleTests`.
+  `MaskRuleTests`, `EnclosureAndFireSmokeRuleTests`, `BreathingRuleTests` (all in `RuleTests.cs`), `GasMassRuleTests`,
+  `FlareUpRuleTests` and `ProtectionRuleTests`.
 - **Checkers**: `scripts/check-mod-layout.py` (the language keys); `scripts/check-targets.py` (the patched game members).
 - **Dev actions**: "Framework: log gases at cell", "Framework: add smoke at cell", "Framework: add 1 cell of each own gas to
   room at cell", and the setting "Show gases at the mouse".
