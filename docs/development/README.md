@@ -113,6 +113,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [Farming batch one](farming-batch-one.md) (19 Nov 2026): build design for paddocks, combine, chaser bin, bins; art plan. Built: Farming 0.1.0 to 0.3.3.
 - [Farming batch two](farming-batch-two.md) (20 Nov 2026): build design for tractors, the linkage, plough, cultivator, drill and seed. Record only.
 - [Tractor recordings](farming-tractor-recordings.md) (20 Nov 2026): openly licensed tractor recordings by size. Research only.
+- [Farm production](farming-production.md) (3 Dec 2026): the mill, the oil press, feed and our own crops, FP1 to FP17. Design only.
 
 ### Submarines and long range
 
@@ -165,6 +166,11 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Fire, smoke and bad air](fire-smoke-and-bad-air.md) (2 Dec 2026): keeping out of smoke, starving fires, flare-ups, animals, parking. Built Framework 0.405.0.
 - [The nearest helper goes](nearest-helper-goes.md) (2 Dec 2026): far colonists leave a patient to someone nearer. Built Medical 0.42.0.
 - [Doctors replace missing body parts](triage-replacement-parts.md) (1 Dec 2026): Triage fits parts from stock by grade and belief. Built 0.40.0.
+
+## New ground
+
+- [D'thorga Chemistry](chemistry.md) (3 Dec 2026): lime and urea for the fields, plumes in the ground, clean-up, CH1 to CH39. Design only.
+- [The weather station](weather-station.md) (3 Dec 2026): forecasts with honest odds, frost warnings, balloons, WX1 to WX17. Design only.
 
 ## D'thorga Patches
 
@@ -220,6 +226,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Code tidy, vehicles and Framework](code-tidy-2026-12-01.md) (1 Dec 2026): ten repeated rules and the owner's cards; first group built.
 - [Radio on the go](radio-on-the-go.md) (1 Dec 2026): hand-held calls while working, and one route for every call (OG1 to OG11); building in 0.135.0.
 - [Data over the radio](radio-data-links.md) (3 Dec 2026): speeds, satellites, microwave, joint research (DL1 to DL81). Slices 1 to 5, J1 to J3 built.
+- [The hydrogen line](radio-hydrogen-line.md) (3 Dec 2026): radio astronomy with a horn, a galaxy from the world's seed, HL1 to HL15. Design only.
 
 ## Art and sound
 

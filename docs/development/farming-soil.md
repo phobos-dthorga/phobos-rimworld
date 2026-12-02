@@ -306,6 +306,8 @@ flowchart LR
 - **The real routes belong to the planned chemical industry mod** and replace the simple recipes when it is present [C]: ammonia
   from nitrogen and hydrogen (N2 + 3 H2 -> 2 NH3); nitric acid from ammonia; ammonium nitrate from the two; superphosphate from
   phosphate rock and sulphuric acid (Ca3(PO4)2 + 2 H2SO4 -> Ca(H2PO4)2 + 2 CaSO4).
+- **That mod has its record now**, [D'thorga Chemistry](chemistry.md) (3 Dec 2026), and Farming is its first customer: lime first, then
+  urea, which feeds as ammonium nitrate does and does not explode. Its slice 1 brings this section's goods and the hand soil test.
 - **Ammonium nitrate is also an explosive's feedstock**, a tie-in for that mod, noted and not designed here.
 - **Crops as fuel already exist** in the owner's game: chemfuel from organics, from wood and from canola [Defs]. A farm at scale
   feeds them; the economy check in [farm machines](farming-machines.md) covers it.

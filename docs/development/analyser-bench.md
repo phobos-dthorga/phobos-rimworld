@@ -7,6 +7,8 @@
 analyser bench (`PhobosVehicles_AnalyserBench`, D'thorga Vehicles) is one part for the Seabed Crawler's advanced laboratory, and nothing
 else. It has its own picture since D'thorga Vehicles 0.135.4 (29 Nov 2026, the docs pictures audit's G3, the owner's pick).
 
+**A further use, proposed 3 Dec 2026:** reading soil and water samples for [D'thorga Chemistry](chemistry.md#finding-out-ch24-to-ch27).
+
 ## Read this first
 
 - **It cannot be made today.** Its recipe was set aside with the submarine work (`recipeUsers` empty, `Items.xml`), and its research,

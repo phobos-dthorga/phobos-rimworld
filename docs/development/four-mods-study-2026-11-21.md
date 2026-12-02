@@ -51,7 +51,7 @@ author's unlicensed repository in their own technical document: they read it and
 | LM6 | Our first shader, from plain GLSL text (new in 1.7) | Realistic Rain | Frost on the liquid oxygen store, paddock overlays, gas | Idea |
 | LM7 | A "build a machine for this paddock" button on the growing zone, locked machines naming their research | Farm and Ranch | D'thorga Farming's paddock gizmos | Idea |
 | LM8 | Ready dispatch: a grower sent to the machine once a share of the paddock is ripe, with "Go now" | Farm and Ranch | Farming's field run | Idea |
-| LM9 | Feed grades that give an animal a one-day condition (more produce for more hunger) | Farm and Ranch | A feed mill in the farming side-industry | Idea |
+| LM9 | Feed grades that give an animal a one-day condition (more produce for more hunger) | Farm and Ranch | A feed mill in the farming side-industry ([farm production](farming-production.md), FP7) | Idea |
 | LM10 | Fading wheel tracks behind a field run | Farm and Ranch | Framework.Vehicles, visual, unsaved | Idea |
 | LM11 | A file-driven test channel for a throwaway test colony, never the owner's save | Moving Parts | Framework dev part, with D'thorga Companion | Idea |
 
