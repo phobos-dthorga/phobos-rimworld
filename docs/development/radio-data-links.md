@@ -9,7 +9,9 @@ the game from 0.152.0** ([as built](#slice-4-as-built-radio-framework-01510-3-de
 idea on the mod's own link figures ([the mock-up page](#the-mock-up-page)). The owner has answered its six questions
 ([the answers](#questions-for-the-owner)), and said "Go ^ ^" to slices 1 and 2 the same day. **What comes next was chosen by card the same
 day** ([the second and third rounds](#the-cards-of-the-second-and-third-rounds)): the backbone, with data taking channels first (both built), then the
-owner's hard-core mode. Slices 6 and 7 are not built.
+owner's hard-core mode. Slices 6 and 7 are not built. **Joint research with friendly towns** (rows DL58 to DL81,
+[its section](#joint-research-with-friendly-towns)) is recorded on the owner's word of 3 Dec 2026 and not built; its ten cards are answered,
+and [its mock-up page](#the-joint-research-mock-up) is made.
 
 The owner, 3 December 2026: "I want to explore the idea of adding bitrate, downloads, uploads, etc. to our radio mod for Rimworld but
 I'm not sure how to go about it. What can you suggest along these lines to help me explore how this could possibly work? This is
@@ -213,7 +215,7 @@ on the same search, and need the first of the two.
 | --- | --- | --- | --- | --- | --- |
 | DL33 | **A weather chart by HF broadcast.** A station far away sends charts on a schedule; any HF receiver takes one down (DL5) while the band is open [C: HF openings are built] | The HF path and its hours → a chart → hours of forecast | **Lets** a colony with no satellite see weather coming. **Changes**: an HF receiver is worth having before a transmitter. **Notices**: the weather net | C#, once a broadcast | None. **Take**, with DL15 |
 | DL34 | **A market bulletin.** What towns in reach buy and sell, and their prices, as a list of a few kilobytes | The trade net [C: built] → fuller figures | **Lets** trade be planned before a caravan leaves. **Notices**: the trade window | C# | None. **Later** |
-| DL35 | **Research notes from a friendly faction.** A share of one research project, for goodwill or silver; large (50 MB), so it wants a wide link, a satellite or a carrier ([F10](#what-it-found)) | The game's research system (vanilla precedence) → progress on a project the faction's tech level knows | **Lets** research be bought, at the cost of time on the air. **Stops** nothing. **Changes** what goodwill is worth. **Notices**: the faction, the research tab | C# | Low. **Ask**: how much, and whether it unbalances research mods on the owner's list |
+| DL35 | **Research notes from a friendly faction.** A share of one research project, for goodwill or silver; large (50 MB), so it wants a wide link, a satellite or a carrier ([F10](#what-it-found)) | The game's research system (vanilla precedence) → progress on a project the faction's tech level knows | **Lets** research be bought, at the cost of time on the air. **Stops** nothing. **Changes** what goodwill is worth. **Notices**: the faction, the research tab | C# | Low. **Ask**: how much, and whether it unbalances research mods on the owner's list. **The owner doubted plain exchange** (3 Dec 2026): [group I](#group-i-joint-research-with-friendly-towns) takes its place |
 | DL36 | **Maps and leads.** A faction sends the place of a ruin, a camp or a wreck: a site on the world map | The game's own site and quest systems [not read] → a site | **Lets** exploring start from the radio. **Notices**: the world map, quests | C# | None. **Later** |
 | DL37 | **Listening to the sky.** A quiet dish gathers faint sky signals for research (RN41 of [life on the air](radio-life-on-the-air.md)): listening time is the download, and the faintest things need the longest listening [S: the radiometer equation] | Hours listened, local noise → research | **Lets** a dish do science. **Changes**: radio quiet (the machine-noise rules [C]) becomes worth keeping. **Notices**: research | C#, rarely | None. **Later**; the owner's own interest |
 | DL38 | **What is broadcast can be heard.** A download taken by listening (DL5) is also there for anyone else in reach. Raiders who hear a colony's position beacons know where its caravans are | Who is in reach of a broadcast → what they may act on | **Lets** the player overhear others the same way. **Changes** what is sent in the clear. **Notices**: hostile factions | C# | **High** if raiders act on it: its own setting, **off**. **Ask**, with electronic warfare |
@@ -225,7 +227,7 @@ on the same search, and need the first of the two.
 | DL39 | **Position beacons.** The owner's pick of 26 Nov 2026 ([the fleet on the air](radio-fleet-ideas.md#1-position-beacons-as-aprs-does-o-picked-the-agents-first-recommendation)): a caravan, vehicle or aircraft sends a 100-byte report now and then. Small enough for the weak-signal mode and for any relay | A sender's link home → its place on the world map, as fresh as its last report | **Lets** the player see where their people are without asking. **Stops** nothing. **Notices**: the fleet board, the roll call [C: built] | C#. A report a sender each game hour, settled when sent | Low; see DL38. **Take** |
 | DL40 | **Readings from far places.** A depot's fuel, an outpost's battery, a far weather station: a few bytes each, passed on by relays that carry data (DL27) | A place's state → shown at home, as old as its last report | **Lets** far things be watched. **Changes**: a link lost shows as stale figures, not as nothing | C# | None. **Later** |
 | DL41 | **A patient's readings for a far doctor.** Advice by radio is built [C]: half the skill gap on a workable link. With readings sent as data, more of it | The advice rule → a larger share [authored] | **Lets** a monitor at the bedside matter across the map. **Notices**: the adviser, D'thorga Medical's equipment | C#, in the advice rule | None. **Later**, with Medical |
-| DL42 | **Research sent out.** A finished project's notes sold to a faction for goodwill or silver | DL35 the other way | **Lets** a research-rich colony trade knowledge. **Notices**: the faction | C# | None. **Later**, with DL35 |
+| DL42 | **Research sent out.** A finished project's notes sold to a faction for goodwill or silver | DL35 the other way | **Lets** a research-rich colony trade knowledge. **Notices**: the faction | C# | None. **Later**, with DL35; as teaching a town, see DL72 |
 | DL43 | **Our radar picture for an ally.** The colony's radar picture uploaded to a friendly town: they are warned of raids, and goodwill rises | The radar data link [C: built] → an ally's warning | **Lets** radar earn goodwill. **Notices**: the ally | C# | None. **Later** |
 
 ### Group F. What the radio already does, given a size
@@ -259,6 +261,39 @@ the radio's rule: **a picture that is off, or whose thing is not selected, costs
 | DL55 | **The backbone on the world map.** Beams between outposts, bright by speed, with marks running along them while they carry; a hop in rain dims; a hop down shows broken (RV16 of [radio visuals](radio-visuals.md) asked for this) | Each hop's state → a line | **Lets** the network be seen whole. **Changes** how a fault is found. **Notices**: nothing | C#, drawn only on the world map, with its own switch, off at first if it measures costly | None. **Take** with DL24 |
 | DL56 | **Data on the ray line and the waterfall.** The ray line [C: built, RV2] carries marks whose spacing shows speed; the waterfall [C: built, RV3] shows data as a solid block where speech is bursts | A transfer's speed → what is drawn | **Lets** the player see data against speech. **Notices**: nothing | C#, only while a station is selected | None. **Take** with DL7 |
 | DL57 | **The transfer on the station's pane.** What is moving, how fast, by when, and the one thing it waits for | A transfer's state → inspect text | **Stops** a silent wait (the rule on every gizmo and pane) | C# | None. **Take** with DL2 |
+
+### Group I. Joint research with friendly towns
+
+Recorded on the owner's word of 3 Dec 2026; **nothing here is built**. The reasoning, the figures and what was read are in
+[its section](#joint-research-with-friendly-towns). Two more marks are used in this group: **[G]** read from the game's own code for this
+record (build 1.7.9805), **[RC]** read from Research Commission's code and summarised in our words.
+
+| # | Row | Reads → changes | Lets · Stops · Changes · Who else notices | Kind and cost | Risk and lean |
+| --- | --- | --- | --- | --- | --- |
+| DL58 | **A joint project with a town's researcher.** At a station's mail window the player picks a project the colony could start now and a friendly town that knows its field; one researcher there takes it up | The game's research list [G], the faction's tech level and goodwill, the town's kit [C: `SettlementRadios`] → a joint project, saved | **Lets** research go faster with a friend's help. **Stops** nothing. **Changes** which towns are worth keeping friendly and in reach. **Notices**: the faction, the research tab, the researcher | C#. The list is built when the window opens | None. **Take**, first |
+| DL59 | **A round is two pieces of mail.** Working papers go up, the town works on them for some hours or a day and a half, worked notes come down. A new kind of mail [C: `SatelliteMailDef` and its worker], its size following the bench work it carries | A round's bench work → sizes each way → the mail's own passes, links and channels | **Lets** a slow or broken link still carry the work, later. **Stops** nothing: a lost link delays a round and loses none of it (DL3). **Changes** when the big transfer is started. **Notices**: the mail window, the channels, a satellite's memory | XML and a worker in C#. Mail's own cost, nothing new a tick | None. **Take** |
+| DL60 | **Worked notes give points for a share of the bench work sent** [O: by card]. A researcher reads the notes in at a bench; the project gains points [G: the game's own `AddProgress`] | The bench work a round carried, the town's share [authored] → progress on that project | **Lets** a project finish on about two-thirds of the bench work. **Stops** the town doing most of it: its points never pass a set share of the project. **Changes**: a researcher's hour goes on reading notes in. **Notices**: the research tab; the game's own finished-research window when the notes complete it | C#, once a round | None. **Take** |
+| DL61 | **Bench work is measured, never claimed.** A round carries the smaller of two figures: what the project gained, and what the colony's people researched in that time [G: each person's research record], less anything a town gave | Two readings when a round is sent | **Stops** an empty round, and stops progress that came from elsewhere (a techprint, research bought by another mod, the town's own notes) being sent as work | C#, two sums a round | None. **Take**: this is what makes it safe |
+| DL62 | **Any mod's research, by the game's own test.** A project can be worked on jointly when the game says it can be started now [G: `CanStartNow`], it has a bench cost and no knowledge category, and a powered bench of the colony's can research it [G: `CanBeResearchedAt`]. Asked when listed, when a round is sent and when notes are read in [RC: it checks again when it pays] | The game's own answers → the list | **Lets** another player's mods be handled with no work of ours. **Stops** joint work on anything the game would refuse: unmet techprints, a study not done, knowledge projects | C#. A few checks a project, only while the window is open | Low: a mod that earns research some other way may be listed and never gather work. **Take** |
+| DL63 | **A field for every project, from what it unlocks.** Plants, medicine, arms, power, making, clothing and more, read from the kinds of thing a project unlocks [G: `UnlockedDefs`]; its tab's name where that says nothing; "general" otherwise. The tests are a Def of ours, so a modder adds a field in XML | A project's unlocks → its field, kept once worked out | **Lets** a town be good at something. **Notices**: letters, the paper's picture, the town's ask | XML and C#. Once a project, when first asked; never saved | None. **Take**, with DL64 |
+| DL64 | **A town's fields and this season's interest, from a seed.** Two or three fields a town, from its own number and the world's seed, weighted by its tech level and the land it stands on; one of them is what it works on this quadrum | A seed → fields; the date → the interest | **Lets** the player learn which town to ask about what. **Changes**: a match gives a larger share. **Notices**: the world map's town pane, the news [C: built] | C#, worked out when shown; nothing saved | None. **Take** |
+| DL65 | **One named researcher a town, who remembers you** [O: by card]. A name from the faction's own names, a field, a manner, a callsign and a signature [C: as QSL operators have]. Work carried together builds trust, kept across projects | A seed, and a few saved numbers a town → the share, the letters' tone | **Lets** a friendship form with a person, not a faction. **Changes**: going back to the same town pays. **Notices**: the colonist who did most of the bench work, who is named with them | C#, saved: a few numbers a town worked with | None. **Take** |
+| DL66 | **Letters written from what happened.** Each reply's note is put together by the game's grammar [G; RC uses it for names] from rule packs in XML, fed real facts: the project, a thing it unlocks, the colonist's name, the link it came by, how long it took, the weather, how well they know you | Facts of the round, a saved seed → a letter that reads the same each time | **Lets** every exchange read as its own. **Notices**: the mail window's list of letters | XML and C#, once a reply | None. **Take** |
+| DL67 | **The town's ask** [O: all four kinds, by card]. Each reply asks for something the colony can make: bench hours on the town's own problem; its observations (a weather log, a radar picture, HF soundings, a picture of a named thing); a few samples by road. Kinds are Defs, each saying what counts, how big it is and which fields it suits | What the colony has and does → an upload, or a load for a carrier | **Lets** the colony pay in work and airtime, never in silver. **Stops** the next round until the ask is met or let go. **Changes** what a weather station or a radar is worth, and gives supply runs an errand. **Notices**: the faction | XML and C#, when a reply arrives | None. **Take**: bench hours first |
+| DL68 | **Papers through a project's run** [O]. A few a project, each made from a seed as a QSL card is: a title, both names, a short summary and a drawn figure, on the stock its tech level uses [C: QSL stock]. Each is a thing of the game's book class, so it stands on a bookshelf [G: a bookcase holds books]. Read, it gives what a book gives, and once ever a small start to the next project in its field [O: by card] | The project, its stage, the two authors, a seed → a printed paper | **Lets** the colony keep, shelve and read what it did with whom. **Stops** nothing. **Changes**: a library fills with the colony's own work. **Notices**: the colonist named on it; readers; later letters that mention it | XML and C#. Drawn only while open; the start is given once, when a paper is first read through | Low: a paper burnt or stolen is lost. **Take**, in slice J2 |
+| DL69 | **The town gains too, where it shows** [O: by card]. After a joint project in medicine the town's doctor by radio is better; in making, its mechanic [C: both built] | The project's field → a town's helper | **Lets** the player see the other side gain. **Notices**: every later call for that town's help | C#, read when help is asked | None. **Take**, in slice J3 |
+| DL70 | **Towns with no radio: a visitor relays home** [O: by card]. Tribes and medieval towns keep none [D: `PhobosRadio_KitNone`]. A colonist visiting such a town sits with its elder and relays home over the convoy's own radio [C: convoys' calls are built] | A convoy at a friendly town, in touch with home → rounds by voice, in the fields that town knows | **Lets** every friendly faction take part. **Stops** nothing. **Changes** why a colonist goes visiting. **Notices**: the town, the convoy's radio | C#, with convoys' calls | Low. **Take**, in slice J4 |
+| DL71 | **A round by carrier.** The papers in a storage case, by truck, caravan or drop pod (DL51), where the link is slow. The window says which is quicker ([F10](#what-it-found)) | A round's size, the link's speed, the road → a choice | **Lets** a colony with a poor link still work with a town. **Notices**: whoever robs the caravan | With DL51 | Moderate, as DL51. **Later** |
+| DL72 | **A town writes first.** Its researcher asks for help with the town's own work: bench hours and an ask. In return trust, and a better share next time, never points to keep. A town below a project's level may ask to be taught something the colony has finished (DL42) | The town's interest, goodwill → a letter the player may take up | **Lets** the colony be the one that helps. **Changes** who starts things. **Notices**: the faction | C#, a roll now and then | None. **Later** |
+| DL73 | **Going quiet: the file closes, and a little is lost** [O: by card]. A colony that leaves a round or an ask unanswered for long is warned, then finds the joint project closed | Days with no answer → a warning, then the project closed, a little trust and a little goodwill lost | **Stops** a town being kept waiting for nothing. **Notices**: the researcher, the faction | C#, looked at once a day | Low: seen coming, small. Its own setting, on |
+| DL74 | **A reply can disagree.** Now and then the notes say the two sets of figures do not agree. The player may have the work run again (bench hours, a larger share next round) or let it stand | A roll from the round's seed → a small choice in the letter | **Lets** the letters carry a decision now and then. **Notices**: the researcher | C#, in the reply | None. **Later** |
+| DL75 | **Experiments one site cannot do.** Sounding the HF path between two stations gives a better forecast of openings to that town [C: the HF forecast is built]. Two direction-finders place a hidden transmitter (DL36). Two dishes far apart listen more sharply (DL37) | Two stations' readings → a result that is not research points | **Lets** joint work give something neither side could make. **Notices**: the HF board, the world map | C#, each its own piece | None. **Record only** for now |
+| DL76 | **Review before the last step.** A project nearly done is sent to be checked. It costs a round; a checked project gives the next one in its field a small start [authored] | A finished round → a mark on the field | **Lets** care be worth something. **Changes**: finishing at once or finishing checked | C# | None. **Later** |
+| DL77 | **The research net.** A weekly round on the air where towns say what they are working on [C: nets and schedules are built]. Listening is enough (DL5) | The towns in reach → this season's interests, heard | **Lets** the player find a partner by ear. **Notices**: anyone listening | C#, once a week | None. **Later** |
+| DL78 | **A season away.** With enough trust a town sends a student to work at the colony's benches for a season, or takes one of the colony's | Trust → a guest, or a colonist away [G: the game's own guests and quests, not read] | **Lets** the friendship reach the map. **Notices**: the colony | C#, quests | Moderate: a colonist away can be lost. **Record only** |
+| DL79 | **Rounds overheard.** Papers sent in the clear on VHF or HF can be heard by a hostile faction in reach (DL38); a dish's beam and a satellite's are far harder to hear (DL31) | Who is in reach of the link → what they learn | **Changes** which link carries research. **Notices**: hostile factions | C# | **High** if they act on it: **off** by default. **Record only**, with electronic warfare |
+| DL80 | **Research Commission, side by side: left alone** [O: by card]. That mod sells research for silver and pays for research done; this is neither, and needs nothing from it. Its uploads and downloads (a fixed time of its own [RC]) could have taken our link's real time; the owner chose no tie-in | Nothing | **Notices**: nothing, by choice | None | None. **Not built** |
+| DL81 | **A folder for papers** [O: the owner's own idea]. Several papers are put together in one folder of ours, which takes one place on a shelf. The papers stay whole inside it and come out again. It needs no materials: it is there when papers are put together from a button. Papers on one shelf or in one pile go in at once; papers further apart are fetched by a colonist first [O: by card]. Ours only: Research Papers' own papers are not taken [O: by card] | Papers picked → one folder holding them; a folder emptied is gone | **Lets** a shelf hold a long game's papers. **Stops** nothing. **Changes** how a library is kept. **Notices**: whoever reads from the folder | XML and C#: a thing of the book class with a store of its own inside [inferred from G; not built] | Low: a folder lost is all its papers lost. **Take**, with DL68 |
 
 ## The mock-up page
 
@@ -402,6 +437,319 @@ The owner's card of 3 Dec 2026 chose all four [O]. **Each limit is the agent's**
 | **A recorded lesson** | A skilled colonist spends hours recording; others elsewhere watch it and gain skill | Only up to a level below the teacher's; each person learns from a lesson once |
 | **Worked drawings** | A crafter who made a masterwork sends the drawings; a crafter at the other home has a better chance of good quality on one such piece | Used up by that one piece |
 | **Letters and pictures** | Colonists in two homes write and swap views, for mood and the album | No goods in it |
+
+## Joint research with friendly towns
+
+**Recorded 3 Dec 2026 on the owner's word; nothing is built, and nothing here is tested.** The rows are
+[group I](#group-i-joint-research-with-friendly-towns); the cards and the owner's answers are
+[below](#the-cards-on-joint-research).
+
+**The owner, 3 Dec 2026** [O]: "What if you could collaborate on research with friendly factions over an (intermittent) radio link? I thought
+about maybe exchanging research for likewise research, with some kind of mark-up, but you can still cheese it even then. Plus what's the fun in
+that? [...] It should still at least come at the benefit where you achieved what you wanted to research, faster in the end, and the other party
+was satisfied in some manner too, so both parties leave happy. Oh, and this should absolutely rely on our new mailing, data, download,
+uploading, etc. systems that are taking place."
+
+**And after the agent's first answer** [O]: "this should be something that's highly personalized both where possible and appropriate because
+not only do other players love such things, but I happen to be a player myself!"; "this should be genericized where possible too, so for mods
+and their research we haven't accounted for, they'll just simply be accounted for (as much as reasonably possible) when another player and
+their unique list of said mods loads a game with our code. We can perhaps even take inspiration from, "Research Commission", for this because
+they seem to do it quite well. Lastly, we should perhaps procedurally generate things where appropriate too as that has worked out really well
+for our QSL cards and added excellent depth and character just where it needs to be".
+
+### Joint research: read this first
+
+- **Nothing is traded** [A]. No research is bought or sold, for silver, goodwill or other research. A town does part of the work on a project
+  the colony is researching itself, and is paid in things only that colony can make. So there is no price to work round.
+- **The gain is a share of the colony's own bench work.** With nobody at a bench there is nothing to send, and nothing comes back.
+- **A round is mail** [C: built]. It uses the mail window, the satellites, the microwave links, the channels and the speeds that exist. A faster
+  link gives more rounds in a season; a lost link delays a round and loses none of it.
+- **Tribes and medieval towns keep no radio** [D: `PhobosRadio_KitNone`], so they cannot take a round by mail. Row DL70 is their way in.
+- **Research Papers is on the owner's list** and already makes a paper for each finished project, which can be lost and the research with it
+  [its own description, read; its code not read]. Ours are named as joint papers and hold no research: losing one loses only the paper.
+- **Research Commission's code was read for this** (its version 1022, by Marukun, on the owner's list). What it taught is
+  [below](#what-research-commission-taught); none of its code, words or figures is used.
+- **Every figure here is authored** [A], to be balanced in play.
+
+### How a joint project runs
+
+```mermaid
+sequenceDiagram
+    participant B as The colony's bench
+    participant S as The colony's station
+    participant T as The town's researcher
+    B->>S: Bench work done since the last round
+    S->>T: Working papers go up (mail: a satellite, a link, or a carrier)
+    Note over T: Eight hours to a day and a half of work
+    T->>S: Worked notes come down, with a letter and an ask
+    S->>B: A researcher reads the notes in: the project gains points
+    S->>T: The ask is answered (bench hours, a log, a picture, samples)
+    Note over B,T: The next round may start. When the project is done: the joint paper
+```
+
+1. **Start.** At the mail window: a project from the list (DL62), and a town whose researcher knows its field. One town a project; one project
+   a researcher.
+2. **Work.** The colony researches the project as it always does.
+3. **Send a round.** Once enough bench work has gathered, the papers go up as mail.
+4. **Wait.** The town works on them. The colony keeps researching meanwhile; that work goes in the next round. Work left over when a project ends goes
+   in the next round on a project in the same field.
+5. **Read the notes in.** The reply waits at the station. A researcher spends half an hour with it at a bench, and the project gains its
+   points. If the project is finished already, the points wait for the next one in its field.
+6. **Answer the ask.** The next round to that town waits until the ask is met, or the player lets the project go.
+7. **Papers along the way.** One about a third of the way through, one about two-thirds, one at the end ([below](#papers-and-the-folder)).
+8. **Finish.** The last paper, and what the researcher now thinks of the colony.
+
+### Joint research: the figures, all authored
+
+| What | Figure [A] | Why |
+| --- | --- | --- |
+| The town's share | 0.4 of the bench work a round carried; 0.15 more where the project's field is one of the town's; 0.05 more for this season's interest; up to 0.15 more with trust. So 0.4 to 0.75 | At 0.5 a project is done on two-thirds of the bench work: a third faster, and still mostly the colony's own |
+| The most a town does | 40% of a project's cost, over all rounds and papers' starts | The bench always does more than half |
+| The least a round carries | A tenth of the project's cost | At most about seven rounds a project: enough letters to know someone, few enough to read |
+| A round's size | 50 kB for each point of bench work, each way; never under 1 MB (first written as 20 kB) | A 1,000-point project is the table's 50 MB. At 20 kB every link did equally well |
+| The most a round holds | 64 MB, a mail satellite's memory [C]; by a visitor's voice, 400 points | 1,280 points; a bigger round goes in two, by microwave, or by carrier. Without its own limit a voice out-carried the data modem |
+| The town's time | Eight hours to a day and a half, by the round's part of the project (first written as one to three days) | Many of the game's projects take a colony less than three days |
+| Reading notes in | Half an hour at a bench (first written as an hour) | The reply costs the researcher something |
+| An ask met with bench hours | 15% of the hours the reply saved (first written as four hours, whatever the round) | An ask can never cost more than the help was worth |
+| Late notes and work left over | Kept for the next project in the same field | Nothing sent is wasted |
+| Trust | Grows with the bench work carried together, to its most after about three whole projects; kept across projects | Counting work, never rounds, so many small rounds earn nothing extra |
+
+**The shares are of the project's own cost**, never a number of points, so a list with 500 research projects from fifty mods needs no tuning of them
+[A]. **The times are not**: how fast a colony researches decides how many rounds fit, which is what [the mock-up](#the-joint-research-mock-up) showed. Research Commission meets the same problem another way: it weighs modded research against the game's own before it
+sizes anything [RC].
+
+### Why it cannot be worked round
+
+| The attempt | What stops it |
+| --- | --- |
+| Buy research, sell it on, round a ring of factions | Nothing that can be handed on is ever made |
+| Send empty papers | A round's size, and so its reply, is the bench work measured (DL61) |
+| Count progress from somewhere else as bench work: a techprint, research another mod sold, the town's own notes | The round takes the smaller of what the project gained and what the colony's people researched [G: each person's research record], less what towns gave |
+| Many towns on one project | One town a project |
+| One town on many projects | One project a researcher |
+| Farm trust with tiny projects | Trust counts bench work carried, in shares of a project |
+| Take the notes and skip the ask | The next round waits on the ask |
+| Sell the notes or the papers | Notes are data and never a thing; a printed paper is worth less than what it is printed on |
+| Read one paper again and again, or copy it, for its small start | A paper gives its start once, whoever reads it, and says so afterwards. The copier takes only the game's plain books [C: `BookCopy.CanCopy`], so never a paper |
+| Send a paper's start back to a town as bench work | It counts as given, as a town's points do, so DL61 takes it off |
+| Have the notes finish a chain of projects | The game's `AddProgress` only, on a project the game says can be started now. Never its `FinishProject`, which finishes unfinished earlier projects too [G] |
+
+### Any mod's research
+
+The owner's rule: research from mods nobody has looked at is handled as far as reasonably possible. **So nothing here names a mod or a project.**
+
+- **Which projects.** The game's own answers [G], asked again each time they matter (DL62). They already hold every gate a mod sets through the
+  game's fields: earlier projects, techprints, a required bench and its attachments, a study, a mechanitor, a gravship inspected. Knowledge
+  projects (Anomaly's, and those of Dead Man's Switch on the owner's list) have no bench cost, so they never appear.
+- **Which field.** Read from what a project unlocks (DL63): a new mod's weapons project is "arms" because it unlocks weapons, with no entry
+  of ours. The tests are XML, so a modder corrects or adds one.
+- **Which town knows it.** The faction's tech level at or above the project's, as Research Commission does [RC]; and the town's fields (DL64).
+- **Adding points.** Through the game's own call, so whatever watches research progress sees it happen.
+- **A project whose mod is removed.** Its joint project closes when the save loads, with one line saying so. Nothing is lost: nothing was paid.
+- **A setting for each kind of ask** is not needed: an ask is offered only where the colony has what it takes (a radar, a weather log, a bench).
+
+**Limits, stated** [inferred, none tested]:
+
+- A mod that earns research in some way other than a bench (Vanilla Gravship Expanded's gravtech, which Research Commission leaves out by name
+  [RC]) may be listed and never gather bench work. Harmless, and the list should say why a project has nothing to send.
+- A mod that replaces how bench work is counted (Research Reinvented; not on the owner's list, not read) may not write each person's research
+  record. Then DL61 falls back to the project's own gain, less what towns gave.
+- Semi Random Research (on the owner's list, not read) limits which project may be chosen. Joint work counts only work really done at a bench,
+  so it cannot get round that mod's limit.
+- A mod that acts when a project finishes acts as it always does when the notes complete one. Dead Man's Switch takes goodwill for some of its
+  projects [XML read earlier]; those are knowledge projects and never listed.
+
+### What Research Commission taught
+
+[Research Commission](https://steamcommunity.com/sharedfiles/filedetails/?id=3822832387) is Marukun's mod: a faction pays silver for research
+the colony does on a project the mod makes up, and sells real unfinished projects for silver. Read on 3 Dec 2026 from the build on the owner's
+PC (version 1022), by a helper, and summarised here in our own words. Its author has not seen or endorsed this design.
+
+| What it does [RC] | What we take from it [A] |
+| --- | --- |
+| It chooses projects by the game's own tests, and leaves out whole kinds by their fields: knowledge projects, techprints, a study, a gravship inspection | The same, with fewer exclusions: the game's "can be started now" already holds most of them (DL62) |
+| It checks a project again at the moment it pays, not only when it offers | The same, at sending and at reading in |
+| It adds progress only through the game's own calls, and only buys what could be started now, because finishing a project finishes those before it | `AddProgress` only (DL60) |
+| It never lets a real project be sold, and buys at three times what it pays | No spread is needed where nothing is traded |
+| A faction's tech level decides what it can sell. Beyond that a faction has no character: every choice is a plain roll | Tech level too; then a seed for each town, so a town is someone (DL64, DL65) |
+| Its names and lines come from the game's grammar, with word lists and a memory against repeats | The same means for letters and paper titles (DL66, DL68) |
+| It makes research projects while the game runs, and needs a layer of fixes for five other research mods because of it | We make none, so we need none of that layer |
+| When a project's mod is gone, a download of it vanishes with the silver paid | Close with nothing lost |
+| Its uploads and downloads take a fixed short time | Where both mods are on, they could take our link's real time (DL80) |
+
+### Personal, and made from a seed
+
+The QSL cards showed how far a seed goes [C: `QslRule`, `QslArtRule`]: the same place always gives the same card, and nothing is stored but the
+seed. The same here. **All words live in XML** (rule packs and Defs), as the rule for creative content asks, so writers and players can add to
+them.
+
+| Made from a seed | From what | Where it shows |
+| --- | --- | --- |
+| **The researcher** | The town's number and the world's seed: a name from the faction's own names, a field, a manner (brisk, careful, talkative, dry), a callsign and a signature [C: as QSL operators have] | The mail window, every letter, the paper |
+| **A town's fields** | The same seed, weighted by tech level and the land: a desert town, a cold one, one on the coast | The town's pane; the share (DL64) |
+| **This season's interest** | The seed and the quadrum | The news, the research net (DL77), the share |
+| **A letter** | The round's own seed and its facts: the project, a thing it unlocks, the colonist's name, the link it came by, how long it took, the weather at each end, how well they know each other, whether the colony was late | The mail window's letters |
+| **A paper's title and summary** | The project's own name, how far along it is, the field's words, both authors | The paper, on a shelf or open |
+| **A paper's figure** | A drawn chart from the seed: a curve with its points, bars, or a scatter, by field; on the stock its tech level uses [C: hide, parchment, card, glossy] | The paper, drawn only while open |
+| **The ask** | The town's fields and what the colony has | The reply |
+
+**What is the colony's own in it:** the colonist who did most of the bench work is named in every letter and on the paper; the home's name; its
+link, its weather, its lateness. **What grows:** trust with that one researcher, their tone as it grows, and in time a radio friend for that
+colonist [C: radio friends are built; whether they need a pawn for the far end is not read].
+
+### The joint research mock-up
+
+- **Where:** <https://claude.ai/artifact/8mXSoMjoaGcFrM8dD1AsMY>, a private page only the owner can open, made 3 Dec 2026 on the owner's card. Its source is
+  not in this repository; this section holds what it showed.
+- **What it runs:** the rules above, an hour at a time, over a field's projects one after another with one town. It also makes the towns,
+  researchers, letters and papers from seeds, and has the shelf and folder to try.
+- **Real in it:** 0.00825 research points a tick of work [G: `ResearchPointsPerWorkTick`], which is 20.6 an hour; 28 of the game's projects and their costs
+  [D, the game's]; what a pass carries ([F3](#what-it-found), [F6](#what-it-found)); callsigns' and signatures' rules [C].
+- **Invented in it:** every town, person and word; every figure in the table above; an eight-hour bench day; half of the asks met at the bench; and no order
+  between projects.
+- **Checked outside the browser:** 900 runs (four bench speeds, five links, three shares, three mixes of asks, five lists of projects). In all of them the
+  points added up, no town passed its 40%, no more was sent than was worked, and none was slower than the colony alone by more than four hours. Every
+  letter and paper of 360 towns was put together with no gap in it. The page's buttons were pressed by a script in a browser. **None of this is a test in the game.**
+
+| | Finding | What follows |
+| --- | --- | --- |
+| J-F1 | **The figures first written down failed the owner's one condition, "faster in the end".** At normal research speed and a share of 0.55, a 600-point project took 22% longer than alone; microelectronics (3,000) was 11% faster; at three times the speed most lists gained nothing or lost a little | Corrected in the table above. The causes: an ask's fixed four hours cost more than a small round gave; the town's days outlasted the project; late notes were lost |
+| J-F2 | **Corrected, a list of projects is done 26 to 31% sooner** at normal speed on the data modem, and by up to about a third with a trusted friend in the right field. A 600-point project alone gains 6% | A partnership pays over several projects in a field, not over one small one. The window should say what a project would gain before it starts |
+| J-F3 | **Fast colonies need fast links.** At three times the speed the data modem saves 7 to 13%, the wide one 28% | The link matters, as the owner asked. It did not at 20 kB a point |
+| J-F4 | **Losing the link costs little.** Five days without it in a 51-day run cost two days | The broken link the owner asked for works: rounds wait and nothing is lost |
+| J-F5 | **Papers fill a shelf at once.** Two lists of four projects make 24 papers, a whole bookshelf | The folder is needed from the start, so it belongs in the same slice as the papers |
+| J-F6 | **Two opening lines for each manner and degree of trust are too few**: the same greeting comes back every other letter | About six of each before it is built, and the same for closings. Each is a line of XML |
+| J-F7 | **A paper's start is small where projects are small**: 2% of a 500-point project is 10 points | Keep it: it is a pleasant extra. A player is told the figure |
+
+### Papers and the folder
+
+**The owner's** [O]: a few papers through a project's run, made as the QSL cards are, kept on bookshelves, and several put together in a folder
+without harm to any of them. **The agent's** [A]: how many, what each holds, and every figure here.
+
+**The papers.** Three a project: *first findings* at about a third, *the method* at about two-thirds, *results* at the end. Each is printed at
+the station as a book copy is [C: an hour at the desk, with the materials fetched].
+
+- **It is of the game's book class** [G: `Book`], so it shelves, shows its spine, is read for recreation, and is found by readers as any book is.
+- **The small start** [O: by card]. The first time a paper is read through, the project being researched gains 2% of its cost, if it is in the
+  paper's field and is not the paper's own project. With no such project, the start waits for one. So a whole project's papers are worth at most 6%
+  of one later project. A paper whose start is spent says so.
+- **What is kept:** the project's name, the stage, the authors, the date and a seed. Everything shown is worked out from those, so a paper
+  still reads properly when the project's mod is gone.
+
+**Why a folder.** The game's bookcase counts books, not their size [G: `MaximumBooks`], so three papers a project would fill shelves over a long
+game.
+
+- **The folder looks possible** [inferred from the game's code; not tried]. A bookcase takes anything of the book class that its settings allow, and
+  counts it as one [G]. So the folder is a book of ours with a store of its own inside, and the papers in it are the same things they were.
+- **Putting together.** With two or more papers picked, a button puts them in a folder, with no materials. Papers on one shelf or in one pile go in at
+  once; papers further apart are fetched by a colonist first [O: by card]. Papers can be added later, and one folder's papers put in another.
+- **Taking out.** The folder's window lists its papers, each with a button to open it and one to take it out; one more takes out all. A folder with
+  nothing in it is gone.
+- **Room:** 24 papers, the number the owner gave for a bookshelf: eight projects' worth.
+- **Reading from it.** A reader who takes the folder reads one paper in it, those with a start unspent first. The game's search for something to read
+  sees only what stands on a shelf or lies about [G], so without this the papers inside would never be read.
+- **Its worth and weight** are its papers' together, and nothing more.
+- **If it is destroyed**, its papers go with it. Taking it apart loses none.
+- **To read before it is built** [not read]: what happens to things inside a thing on a shelf when the shelf is taken down, when a caravan packs it,
+  and when wealth is counted.
+
+**Removing the mod** loses the papers and folders, as it does every thing a mod adds. No research is lost: the points are the game's own.
+
+### What the town asks
+
+| Kind | What the colony does | Size | Built already? |
+| --- | --- | --- | --- |
+| Bench hours | A researcher works some hours on the town's own problem, for nothing of the colony's own | Small | No |
+| A weather log | The home's weather over some days | Middling | The weather net is [C] |
+| A radar picture | Where a radar stands | Middling | The radar picture is [C] |
+| HF soundings | The bands logged over some days | Small | Beacons and the forecast are [C] |
+| A picture of a named thing | A still picture, by slow scan or as data | 30 kB | Slow scan is [C] |
+| Samples | A few of something the colony grows or digs, by truck, caravan or pod | A load | Supply runs are [C] |
+| A patient's notes, a crop's figures | With D'thorga Medical and D'thorga Farming | Small | Later |
+
+An ask is a Def (what counts, its size, the fields it suits), so a modder adds a kind in XML.
+
+### Joint research: where it would cost
+
+Stated before anything is built, as the radio's rules ask; **nothing is measured**.
+
+| Work | How often | Cost |
+| --- | --- | --- |
+| The list of projects and towns | Only while the mail window is open | The game's own tests for each project not finished |
+| A project's field | Once a project, when first asked; kept, never saved | A walk over what it unlocks |
+| A round | When sent, and when its notes are read in | Two sums and one call to the game |
+| Rounds in flight | Mail's own look, once in 250 ticks [C] | As mail today |
+| A letter | Once, when a reply arrives | One run of the game's grammar |
+| Going quiet | Once a game day | A few numbers a joint project |
+| A paper's figure, and a folder's list | Only while its window is open | A small drawing |
+
+**Saved:** each joint project (its project, town, rounds, the bench work counted so far, the points given, its ask and its seeds) and, for each
+town worked with, trust and the papers written. Fields, researchers, letters and figures are worked out again from their seeds.
+
+### Joint research: risks and settings
+
+Graded as `external/phobos-modkit/rules/designs.md` asks; each grade is the agent's proposal.
+
+| Behaviour | What can be lost | Grade | Setting |
+| --- | --- | --- | --- |
+| Joint projects, rounds, letters, papers | Nothing: time on the air | None | One switch for the whole part |
+| A round aboard a satellite that dies, or in a case lost on the road | That round's papers; the bench work stays, and is sent again | Low | The built "Satellites age"; DL51's |
+| Going quiet (DL73) | The joint project, a little trust or goodwill, seen coming | Low | Its own, on |
+| A colonist away for a season (DL78) | A person | **High** | **Off**; record only |
+| Rounds overheard (DL79) | Whatever a hostile faction does with it | **High** | **Off**; record only |
+
+### Joint research: where the code would go (agent's default)
+
+- **Game-free rules** in D'thorga Framework's `Rules/`, with tests: the share, the cap, trust, and a round's size from its work. They name no
+  game.
+- **In the radio:** a kind of mail and its worker beside the three there are; a service beside `SatelliteMail` holding the joint projects;
+  Defs for fields, manners and asks; rule packs for the words; an album beside the QSL album's.
+- **No Harmony is needed for the core** [inferred]: the game's research record and its own calls are enough.
+- **It leans on no relay of its own.** Mail's satellites and links carry the rounds, and a visiting colonist's call home (DL70) is an ordinary
+  call, carried by [relays](radio-advice-and-relays.md#relays) as every call is.
+- **For another game** (the shared rule): the rules above, and a person made from a seed, name no game. A next game would need its own list of
+  what can be researched, and its own names.
+
+### Joint research: an order of slices (agent's lean)
+
+Each waits for the owner's word.
+
+| Slice | What | Rows |
+| --- | --- | --- |
+| J1 | A joint project by mail with one named researcher: rounds, measured bench work, points, letters, bench hours as the one ask | DL58 to DL62, DL65, DL66 |
+| J2 | Fields, a town's interests, the papers and the folder | DL63, DL64, DL68, DL81 |
+| J3 | The other asks, and the town's gain | DL67, DL69 |
+| J4 | Towns with no radio, and rounds by carrier | DL70, DL71 |
+| J5 | A town writes first; going quiet; a reply can disagree | DL72 to DL74 |
+| Later | The rest, as the owner picks | DL75 to DL80 |
+
+### Real radio, for joint work
+
+Scientists and amateurs did work this way. **Neither page below was opened**: both lines are from a search's summaries on 3 Dec 2026, so they
+are **[unverified]** and no figure rests on them.
+
+- The International Geophysical Year ran from July 1957 to December 1958, with stations in many countries pooling what each could measure.
+- The ARRL gathered amateurs' reports of VHF propagation for it, under a contract with the United States Air Force, as
+  [an ARRL editorial by David Sumner](https://www.arrl.org/news/it-seems-to-us-technology-and-science-a-two-way-street) is summarised as saying;
+  [a review by Nathaniel Frissell and others](https://www.frontiersin.org/articles/10.3389/fspas.2023.1184171) (Frontiers in Astronomy and
+  Space Sciences, 2023) is summarised as covering amateur radio's part in that year.
+
+### The cards on joint research
+
+3 Dec 2026, three rounds. Every option as offered; the agent's lean in bold.
+
+| Card | Options offered | Chosen [O] |
+| --- | --- | --- |
+| What should the town's reply give? | **Points on the project** (worth about half the bench work sent, when a researcher reads the notes in); a faster bench for some days, with no points; both, each smaller | **Points on the project** |
+| What should the town get? (several) | **Your observations** (weather logs, radar pictures, HF soundings, pictures); **bench hours** on the town's own problem; a gain you can see there (its doctor or mechanic by radio is better); samples by road | **All four** |
+| How personal should the town's researcher be? | **One named researcher** who remembers you; several a town, each with a field; names only | **One named researcher**, and in their own words: "a few research papers are procedurally generated similarly to the QSL cards throughout the projects' run. They can be stored in bookshelfs", several of them put together in "a singular manilla folder object of our own creation", which "should just 'exist' as well when you choose several papers to non-destructively combine with a gizmo action" |
+| How should towns with no radio take part? | **A visitor relays home** over the convoy's own radio; carried notes only; leave them out | **A visitor relays home** |
+| What should a paper do when it is read? | **Read as a book** (recreation and a little Intellectual experience); also a small head start for the next project in its field, once a paper; a keepsake only | **Also a small head start**, against the lean |
+| How should papers get into the folder? | **At once if together** (on one shelf or in one pile; otherwise a colonist fetches them first); always at once, from anywhere on the map; always a colonist's job | **At once if together** |
+| Should the folder hold Research Papers' papers too? | **Both, once its code is read**; ours only; anything a rule in XML calls a paper | **Ours only**, against the lean |
+| What if a round or an ask goes unanswered for long? | **The file closes, a little lost** (trust and goodwill; its own setting, on); the file closes, nothing lost; the researcher remembers (trust falls far, and they may refuse for a season) | **The file closes, a little lost** |
+| What about Research Commission? | **Leave it alone**; a tie-in, switched off at first, that gives its transfers our link's real time; decide later | **Leave it alone** |
+| What comes next for joint research? | **A mock-up page first**; build slice J1; build J1 and J2 together; record only until the data slices are tested | **A mock-up page first** |
 
 ## Slice 1, as built (Radio Framework 0.142.0, 3 Dec 2026)
 
@@ -618,6 +966,10 @@ The last answer says what comes first, not when: building waits for the owner's 
   shortfall, top speed, step and microwave figure; what slice 2 built of satellite mail, as its section lists; about 12 hops as the higher limit; today's 625 ticks as a swap's time on a clean
   link; the groups, the rows and their leans; the grades of risk; the order of slices.
 
+- **The owner's, on joint research (3 Dec 2026):** the idea; that it be no plain exchange; that it be personal, made from seeds, and work with any
+  mod's research; papers through a project's run and the folder for them; and the ten answers in [its cards](#the-cards-on-joint-research).
+- **The agent's, on joint research:** rounds, measured bench work, every figure and its correction after the mock-up, the fields, the checks against abuse, three papers a project, 2% a
+  paper, 24 papers a folder, and the order of its slices.
 - **The agent's, in slice 5:** what its section lists as changed from the card; the levels of 8; four hours of desk work each; the paper; the sizes and the experience.
 
 ## Commands to run again

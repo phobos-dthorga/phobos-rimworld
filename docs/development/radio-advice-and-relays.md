@@ -248,6 +248,9 @@ The owner's cards are 11 to 14 in [the cards as put](#the-cards-as-put).
 
 ## Relays
 
+**Leaned on by joint research** ([data links, DL70](radio-data-links.md#group-i-joint-research-with-friendly-towns); not built):
+a colonist visiting a town with no radio calls home through any relays here, as every convoy's call does; it needs nothing new of them.
+
 **Leaned on by trading by radio** ([autonomous vehicles, step 11](autonomous-vehicles.md#step-11-trading-by-radio-designed-1-dec-2026)):
 a colonist's station or caravan radio reaches a town's radio, or a truck's at its gate, through any relays here; it needs nothing new of them.
 **And by driving a truck from a convoy** ([step 13](autonomous-vehicles.md#step-13-driving-from-a-convoy-the-slow-scan-console-3-dec-2026)): one call's room at each relay, and a clean signal on every hop.
