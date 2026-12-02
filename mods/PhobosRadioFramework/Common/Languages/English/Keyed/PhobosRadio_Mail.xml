@@ -34,8 +34,7 @@
   <PhobosRadioSat_TileDayTip>All of a day's passes together.</PhobosRadioSat_TileDayTip>
   <PhobosRadioSat_NoteMail>It carries mail: a station's Mail and data button sends some.</PhobosRadioSat_NoteMail>
   <PhobosRadioSat_NoteVoice>It passes calls on and carries no data.</PhobosRadioSat_NoteVoice>
-  <PhobosRadioSat_NoteNoLink>It carries mail, but no powered station here can talk to it. It needs a station with a VHF or UHF antenna.</PhobosRadioSat_NoteNoLink>
-  <PhobosRadioSat_NoteWeak>It carries mail, but the signal is too weak for any modem you share. A better antenna would help.</PhobosRadioSat_NoteWeak>
+  <PhobosRadioSat_NoteNoLink>It carries mail, but not to or from here. {WHY}</PhobosRadioSat_NoteNoLink>
 
   <!-- The satellite's panel and the station's pane. -->
   <PhobosRadioMail_Memory>Mail aboard: {HELD} of {ALL}</PhobosRadioMail_Memory>
@@ -57,6 +56,10 @@
   <PhobosRadioMail_RowSilent>Silent until it is back in sunlight.</PhobosRadioMail_RowSilent>
   <PhobosRadioMail_RowNever>Never passes over this home.</PhobosRadioMail_RowNever>
   <PhobosRadioMail_RowNoLink>No powered station here can talk to it.</PhobosRadioMail_RowNoLink>
+  <PhobosRadioMail_RowNoAntenna>No powered station here has an antenna for {BANDS}.</PhobosRadioMail_RowNoAntenna>
+  <PhobosRadioMail_RowNoise>Drowned out by your colony's machines: {DB} dB short.</PhobosRadioMail_RowNoise>
+  <PhobosRadioMail_RowJammed>Drowned out by jamming: {DB} dB short.</PhobosRadioMail_RowJammed>
+  <PhobosRadioMail_RowWeak>Too weak, even with no noise here: {DB} dB short.</PhobosRadioMail_RowWeak>
   <PhobosRadioMail_RowAlways>Always up. An hour carries {DOWN} down and {UP} up.</PhobosRadioMail_RowAlways>
   <PhobosRadioMail_RowNow>Up now, for {TIME} more. A pass carries {DOWN} down and {UP} up.</PhobosRadioMail_RowNow>
   <PhobosRadioMail_RowNext>Rises in {TIME}. A pass carries {DOWN} down and {UP} up.</PhobosRadioMail_RowNext>
@@ -92,7 +95,12 @@
   <PhobosRadioMail_NotOnGround>Satellite mail works from the ground only.</PhobosRadioMail_NotOnGround>
   <PhobosRadioMail_NoStation>No radio station here has power.</PhobosRadioMail_NoStation>
   <PhobosRadioMail_NoSatellite>No satellite of yours carries mail yet. Build a mail satellite and launch it from a launch silo. A geostationary satellite carries mail as well.</PhobosRadioMail_NoSatellite>
-  <PhobosRadioMail_NonePasses>None of your mail satellites can talk to this home: they pass too far away, or no station here has a VHF or UHF antenna that hears them well enough.</PhobosRadioMail_NonePasses>
+  <PhobosRadioMail_NonePasses>None of your mail satellites ever passes over this home. Launch one on another heading.</PhobosRadioMail_NonePasses>
+  <PhobosRadioMail_WhyNoAntenna>{CALL} passes over, but no powered station here has an antenna for {BANDS}. Build one and connect it to a station.</PhobosRadioMail_WhyNoAntenna>
+  <PhobosRadioMail_WhyNoise>{CALL} would be heard here if it were quiet, but the noise of your colony's machines drowns it out at the antenna of the {STATION}. It is {DB} dB short. Put the antenna farther from machines, solar panels and lamps: twice as far from the loudest is 6 dB less of its noise. An antenna with more gain helps too. A noise blanker cuts the clicks of engines and motors, but not a steady hiss.</PhobosRadioMail_WhyNoise>
+  <PhobosRadioMail_WhyJammed>{CALL} would be heard here, but jamming drowns it out at the antenna of the {STATION}. It is {DB} dB short. It comes back when the jammer is gone or switched off.</PhobosRadioMail_WhyJammed>
+  <PhobosRadioMail_WhyWeak>{CALL} and the {STATION} hear each other too weakly, even with no noise here: {DB} dB short. An antenna with more gain or a shorter cable helps both ways.</PhobosRadioMail_WhyWeak>
+  <PhobosRadioMail_WhyWeakNoise>Your colony's machines add {DB} dB of noise on top.</PhobosRadioMail_WhyWeakNoise>
   <PhobosRadioMail_TooMany>This home already has {MOST} pieces of mail under way.</PhobosRadioMail_TooMany>
   <PhobosRadioMail_WillNotTalk>{TOWN} will not talk to you now.</PhobosRadioMail_WillNotTalk>
   <PhobosRadioMail_GoodwillLow>{FACTION} would want {COST} goodwill for it, and has too little to spare for you.</PhobosRadioMail_GoodwillLow>

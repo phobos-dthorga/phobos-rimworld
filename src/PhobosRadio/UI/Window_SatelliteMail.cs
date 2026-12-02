@@ -129,7 +129,7 @@ public class Window_SatelliteMail : Window
     {
         if (satellite.Dead) return "PhobosRadioMail_RowDead".Translate().Resolve();
         if (satellite.Silent) return "PhobosRadioMail_RowSilent".Translate().Resolve();
-        if (sky == null) return (SatelliteSky.Track(satellite, home.Tile) == null ? "PhobosRadioMail_RowNever" : "PhobosRadioMail_RowNoLink").Translate().Resolve();
+        if (sky is not { DownBits: > 0, UpBits: > 0 }) return SatelliteMail.WhyText(satellite, home);
         NamedArgument down = RadioData.Size(sky.DownBits).Named("DOWN"), up = RadioData.Size(sky.UpBits).Named("UP");
         if (sky.Track.Always) return "PhobosRadioMail_RowAlways".Translate(down, up).Resolve();
         double clock = SatelliteSky.Clock(satellite);

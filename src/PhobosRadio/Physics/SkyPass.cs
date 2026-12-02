@@ -85,6 +85,9 @@ public sealed class SkyTrack
 
     public bool UpAt(double tick) => PassAt(tick).Rises <= tick;
 
+    /// <summary>A tick at which it stands as high as it ever does.</summary>
+    public double HighestTick => Always ? 0.0 : closestPhase / (2.0 * Math.PI) * lapTicks;
+
     /// <summary>
     /// Where it stands in the sky, as seen facing across its path: how far along it (−1 where it would rise, 1 where it would set, on a flat horizon)
     /// and how high (0 the horizon, 1 straight overhead). For one that never moves, along is nothing.
@@ -140,12 +143,11 @@ public sealed record SkyLink(IReadOnlyList<SkyModem> Modems, double FrequencyMHz
 
     (double Down, double Up, double WidthHz) At(SkyTrack track, double tick, DataSpeedChoice choice)
     {
-        double farther = 20.0 * Math.Log10(Math.Max(1.0, track.SlantAt(tick) / track.HeightMetres));
-        double shift = Tracks || track.Always ? 0.0 : DopplerRule.ShiftHz(FrequencyMHz, SpeedMetresPerSecond, track.ElevationAt(tick));
+        (double farther, double shift) = LowerAt(track, tick);
         double down = 0.0, up = 0.0, width = 0.0;
         foreach (SkyModem modem in Modems)
         {
-            double loss = farther + (shift <= 0 ? 0.0 : DopplerRule.LossDb(shift, modem.Figures.BandwidthHz, DopplerCapDb));
+            double loss = LossDb(farther, shift, modem);
             double downSnr = modem.DownSnrDb - loss, upSnr = modem.UpSnrDb - loss;
             double downs = DataSpeed.AcknowledgedBps(modem.Figures, downSnr, upSnr, choice), ups = DataSpeed.AcknowledgedBps(modem.Figures, upSnr, downSnr, choice);
             if (downs > down || ups > up) width = Math.Max(width, modem.Figures.BandwidthHz);
@@ -154,6 +156,30 @@ public sealed record SkyLink(IReadOnlyList<SkyModem> Modems, double FrequencyMHz
         }
         return (down * Share, up * Share, width);
     }
+
+    /// <summary>
+    /// How far short of carrying anything it falls at a moment, in dB each way, by the modem that comes nearest (0 or less: that way closes;
+    /// Radio 0.153.1).
+    /// </summary>
+    public (double Down, double Up) ShortAt(SkyTrack track, double tick, DataSpeedChoice choice)
+    {
+        (double farther, double shift) = LowerAt(track, tick);
+        (double Down, double Up) best = (double.PositiveInfinity, double.PositiveInfinity);
+        foreach (SkyModem modem in Modems)
+        {
+            double loss = LossDb(farther, shift, modem), need = modem.Figures.LeastDb(choice);
+            (double Down, double Up) here = (need - modem.DownSnrDb + loss, need - modem.UpSnrDb + loss);
+            if (Math.Max(here.Down, here.Up) < Math.Max(best.Down, best.Up)) best = here;
+        }
+        return best;
+    }
+
+    /// <summary>What standing lower than straight overhead does to the signal at a moment: the farther way, in dB, and the shift of a station that does not follow it, in Hz.</summary>
+    (double FartherDb, double ShiftHz) LowerAt(SkyTrack track, double tick) => (20.0 * Math.Log10(Math.Max(1.0, track.SlantAt(tick) / track.HeightMetres)),
+        Tracks || track.Always ? 0.0 : DopplerRule.ShiftHz(FrequencyMHz, SpeedMetresPerSecond, track.ElevationAt(tick)));
+
+    double LossDb(double fartherDb, double shiftHz, SkyModem modem) =>
+        fartherDb + (shiftHz <= 0 ? 0.0 : DopplerRule.LossDb(shiftHz, modem.Figures.BandwidthHz, DopplerCapDb));
 
     /// <summary>Whether another link would carry the same, to a twentieth of a decibel: what is worked out from one then stands for the other.</summary>
     public bool SameAs(SkyLink other)

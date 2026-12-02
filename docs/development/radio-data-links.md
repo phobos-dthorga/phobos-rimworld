@@ -556,6 +556,15 @@ dishes). A lesson gives 500 experience an hour, what the game's legendary textbo
 - **Its pictures** are the game's own textbook, schematic and book pictures, used in place. Pictures of our own for the lesson and the drawings would be two paid pictures, not asked for yet.
 - **Left for later:** data straight between two homes' own VHF or HF stations, with no satellite or dish (DL39, DL48).
 
+## Why a satellite cannot be reached (Radio Framework 0.153.1, 3 Dec 2026)
+
+The owner's word, after a geostationary satellite read only "No powered station here can talk to it" over a noisy colony: **say that the machines drown it, and how many dB short** [O].
+
+- **Where:** `Physics/SkyFaultRule.cs` (noise or jamming is blamed only where the link would close without it, and only for the way down), `SkyLink.ShortAt`, `SatelliteSky.WhyNot`, and the
+  words in `SatelliteMail.WhyText`. The mail window, the passes window and waiting mail all read it. Tests in `SkyPassTests`.
+- **The station named** is the one that comes nearest, at the highest moment of a pass [A]. **Changes nothing about who hears whom.**
+- **Cost:** one link budget for each antenna, once a rare tick, only while such a window is open or mail waits on it. Not measured.
+
 ## The cards as put
 
 | Card | Options offered | Chosen |

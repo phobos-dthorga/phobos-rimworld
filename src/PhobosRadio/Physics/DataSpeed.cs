@@ -20,6 +20,15 @@ public readonly record struct ModemStep(double SnrDb, double BitsPerSecond);
 /// <summary>A modem's figures, for every way of working a speed out.</summary>
 public sealed record ModemFigures(double BandwidthHz, double NeedDb, double ShortfallDb, double TopBps, double FixedBps, IReadOnlyList<ModemStep> Steps)
 {
+    /// <summary>The least signal over the noise it carries anything at, in dB: what it needs, or its lowest step where speeds go in steps.</summary>
+    public double LeastDb(DataSpeedChoice choice)
+    {
+        if (choice != DataSpeedChoice.Steps || Steps.Count == 0) return NeedDb;
+        double lowest = double.PositiveInfinity;
+        foreach (ModemStep step in Steps) lowest = Math.Min(lowest, step.SnrDb);
+        return Math.Max(NeedDb, lowest);
+    }
+
     /// <summary>
     /// The same modem held to a narrower channel (Radio 0.150.0): its top speed falls with the width, and all its power goes into less width, which
     /// lifts the signal over the noise by as many decibels as it was narrowed (<paramref name="gainDb"/>). Its own figures where it fits already. The

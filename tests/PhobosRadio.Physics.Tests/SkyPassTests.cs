@@ -160,4 +160,32 @@ public class SkyPassTests
         Assert.False(Link(false).SameAs(Link(false, more: 1)));
         Assert.False(Link(false).SameAs(Link(true)));
     }
+
+    [Fact]
+    public void HowFarShortItIsIsWhatClosesIt()
+    {
+        SkyTrack track = Track(8)!;
+        Assert.Equal(track.Highest, track.ElevationAt(track.HighestTick), 6);
+        foreach (DataSpeedChoice choice in Enum.GetValues<DataSpeedChoice>())
+        {
+            (double down, double up) = Link(tracks: false, more: -60).ShortAt(track, track.HighestTick, choice);
+            double worst = Math.Max(down, up);
+            Assert.True(worst > 0);
+            Assert.Equal(0, Link(tracks: false, more: -60 + worst - 0.1).SpeedAt(track, track.HighestTick, choice).Down);
+            Assert.True(Link(tracks: false, more: -60 + worst + 0.1).SpeedAt(track, track.HighestTick, choice).Down > 0);
+        }
+    }
+
+    [Fact]
+    public void NoiseIsBlamedOnlyWhereTheLinkWouldCloseWithoutIt()
+    {
+        Assert.Equal(SkyFault.None, SkyFaultRule.Judge(-1, -3, 20, 0).Fault);
+        // 11 dB to spare in a quiet place and 23 dB of noise on top: 12 dB short, all of it noise.
+        Assert.Equal((SkyFault.MachineNoise, 12.0), SkyFaultRule.Judge(12, -10, 23, 0));
+        Assert.Equal((SkyFault.Jamming, 12.0), SkyFaultRule.Judge(12, -10, 3, 20));
+        // Too weak without the noise as well: what is short is what would still be short in a quiet place.
+        Assert.Equal((SkyFault.TooWeak, 2.0), SkyFaultRule.Judge(12, -10, 10, 0));
+        // The satellite cannot hear the station: no noise at the station is to blame for that.
+        Assert.Equal((SkyFault.TooWeak, 4.0), SkyFaultRule.Judge(12, 4, 23, 0));
+    }
 }

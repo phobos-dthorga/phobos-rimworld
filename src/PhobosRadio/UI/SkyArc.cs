@@ -22,6 +22,8 @@ public sealed class SkyCard
     public readonly Map Home;
     public readonly SkyTrack? Track;
     public readonly SkyFigures? Figures;
+    /// <summary>For one that carries mail and cannot talk to this home: why, in one line (Radio 0.153.1).</summary>
+    public readonly string? Why;
     /// <summary>The pass shown, in the satellite's own ticks.</summary>
     public readonly double Rises, Sets;
     public readonly float Daylight;
@@ -37,6 +39,7 @@ public sealed class SkyCard
         Daylight = GenCelestial.CelestialSunGlow(home.Tile, Find.TickManager.TicksAbs);
         if (Track == null) return;
         Figures = satellite.Payload.CarriesMail ? SatelliteSky.Over(satellite, home) : null;
+        if (satellite.Payload.CarriesMail && Figures is not { DownBits: > 0, UpBits: > 0 }) Why = SatelliteMail.WhyText(satellite, home);
         if (Track.Always) return;
         (Rises, Sets) = Track.PassAt(SatelliteSky.Clock(satellite));
         Way = new Vector2[Points];

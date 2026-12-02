@@ -289,9 +289,54 @@ public static class SatelliteMail
     public static string? SatelliteRefusal(Map home)
     {
         if (!Carriers().Any(satellite => !satellite.Dead)) return "PhobosRadioMail_NoSatellite".Translate().Resolve();
-        if (!Carriers().Any(satellite => !satellite.Dead && SatelliteSky.Over(satellite, home) is { DownBits: > 0, UpBits: > 0 }))
-            return "PhobosRadioMail_NonePasses".Translate().Resolve();
-        return null;
+        List<WorldObject_PhobosSatellite> working = Carriers().Where(satellite => !satellite.Dead).ToList();
+        if (working.Any(satellite => SatelliteSky.Over(satellite, home) is { DownBits: > 0, UpBits: > 0 })) return null;
+        // Radio 0.153.1: what keeps the one nearest to working from it, and what helps.
+        WorldObject_PhobosSatellite? nearest = null;
+        SkyWhy? least = null;
+        foreach (WorldObject_PhobosSatellite satellite in working)
+            if (SatelliteSky.WhyNot(satellite, home) is { } why && (least == null || Order(why) < Order(least))) (nearest, least) = (satellite, why);
+        return nearest == null || least == null ? "PhobosRadioMail_NonePasses".Translate().Resolve() : Advice(nearest, least);
+
+        static double Order(SkyWhy why) => why.Station == null ? double.PositiveInfinity : why.ShortDb;
+    }
+
+    static string Db(double decibels) => System.Math.Max(1, System.Math.Ceiling(decibels)).ToString("0");
+
+    /// <summary>Why a satellite cannot talk to a home, in one short line (Radio 0.153.1).</summary>
+    public static string WhyText(WorldObject_PhobosSatellite satellite, Map home)
+    {
+        if (SatelliteSky.Track(satellite, home.Tile) == null) return "PhobosRadioMail_RowNever".Translate().Resolve();
+        if (!HasStation(home)) return "PhobosRadioMail_NoStation".Translate().Resolve();
+        if (SatelliteSky.WhyNot(satellite, home) is not { } why) return "PhobosRadioMail_RowNoLink".Translate().Resolve();
+        NamedArgument db = Db(why.ShortDb).Named("DB");
+        return why.Fault switch
+        {
+            SkyFault.NoAntenna => "PhobosRadioMail_RowNoAntenna".Translate(SatelliteSky.BandsText(satellite).Named("BANDS")).Resolve(),
+            SkyFault.MachineNoise => "PhobosRadioMail_RowNoise".Translate(db).Resolve(),
+            SkyFault.Jamming => "PhobosRadioMail_RowJammed".Translate(db).Resolve(),
+            SkyFault.TooWeak => "PhobosRadioMail_RowWeak".Translate(db).Resolve(),
+            _ => "PhobosRadioMail_RowNoLink".Translate().Resolve(),
+        };
+    }
+
+    /// <summary>The same at length, with the station that comes nearest and what would help.</summary>
+    static string Advice(WorldObject_PhobosSatellite satellite, SkyWhy why)
+    {
+        NamedArgument call = satellite.Label.Named("CALL"), station = (why.Station?.LabelCap ?? "?").Named("STATION"), db = Db(why.ShortDb).Named("DB");
+        if (Seen.Wants("radio.sky-fault", why.Station, why.Fault.ToString()))
+            Seen.Note("radio.sky-fault", why.Station, satellite.Label, why.Fault.ToString(),
+                new[] { new KeyValuePair<string, double>("shortDb", why.ShortDb), new KeyValuePair<string, double>("noiseDb", why.NoiseDb) });
+        switch (why.Fault)
+        {
+            case SkyFault.NoAntenna: return "PhobosRadioMail_WhyNoAntenna".Translate(call, SatelliteSky.BandsText(satellite).Named("BANDS")).Resolve();
+            case SkyFault.MachineNoise: return "PhobosRadioMail_WhyNoise".Translate(call, station, db).Resolve();
+            case SkyFault.Jamming: return "PhobosRadioMail_WhyJammed".Translate(call, station, db).Resolve();
+            case SkyFault.TooWeak:
+                string text = "PhobosRadioMail_WhyWeak".Translate(call, station, db).Resolve();
+                return why.NoiseDb < 3 ? text : text + " " + "PhobosRadioMail_WhyWeakNoise".Translate(Db(why.NoiseDb).Named("DB")).Resolve();
+            default: return "PhobosRadioMail_RowNoLink".Translate().Resolve();
+        }
     }
 
     /// <summary>Why this kind cannot go to this town, or this other home, now; or null.</summary>
@@ -616,7 +661,8 @@ public static class SatelliteMail
             MailWait.Microwave => "PhobosRadioHomes_Crossing".Translate((item.Far?.Label ?? "?").Named("HOME")).Resolve(),
             MailWait.NoSatellite => "PhobosRadioMail_WaitSatellite".Translate().Resolve(),
             MailWait.Silent => "PhobosRadioMail_WaitSilent".Translate(call).Resolve(),
-            MailWait.NoModem => "PhobosRadioMail_WaitModem".Translate(call, place).Resolve(),
+            MailWait.NoModem => "PhobosRadioMail_WaitModem".Translate(call, place).Resolve()
+                + ((MailRule.AtHome(item.Stage) ? item.HomeMap : item.FarMap) is { } deaf && item.satellite is { } unheard ? " " + WhyText(unheard, deaf) : ""),
             MailWait.Memory => "PhobosRadioMail_WaitMemory".Translate(call).Resolve(),
             MailWait.Pass => "PhobosRadioMail_WaitPass".Translate(call, place, ticks.ToStringTicksToPeriod().Named("TIME")).Resolve(),
             MailWait.Turn => "PhobosRadioMail_WaitTurn".Translate().Resolve(),

@@ -999,6 +999,15 @@ beneath it; further out it is too low in the sky.
   answer should be home, and the station's pane says **the one thing it waits for**.
 - **To carry more in a pass:** a **data modem** (about thirty times faster than the slow modem every set has), a better antenna, **satellite tracking**,
   and a satellite whose path runs nearly overhead. A high pass carries about four times a low one.
+- **If a satellite cannot be reached, its line says why** (from 0.153.1), with how many decibels it is short:
+
+  | What it says | What to do |
+  | --- | --- |
+  | **Drowned out by your colony's machines** | Put the antenna farther from machines, solar panels and lamps: **twice as far from the loudest is 6 dB less of its noise**. More antenna gain helps too; a noise blanker cuts clicks, not hiss |
+  | **Drowned out by jamming** | Wait for the jammer to go, or switch yours off |
+  | **Too weak, even with no noise here** | An antenna with more gain, or a shorter cable |
+  | **No antenna for its bands** | Build a VHF or UHF antenna and connect it to a station with power |
+
 - **Your calls come first** (from 0.150.0). Mail has only the **channels** they leave free, and with none free it crosses in the pauses between calls. On a
   busy desk it can crawl. The **radio terminal** has four channels and is the better home for a **wide data modem**, which needs four side by side and narrows
   itself to those it gets; a desk has one, or two with the **second transceiver**. The **Net** tab shows data as a pale blue block.

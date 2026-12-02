@@ -193,8 +193,8 @@ public class Window_SatellitePasses : Window
                 Tile("PhobosRadioSat_TileDayUp".Translate(), RadioData.Size(figures.UpBits * GenDate.TicksPerDay / card.Track.LapTicks), SkyArc.UpColour, "PhobosRadioSat_TileDayTip".Translate());
             }
         }
-        string note = (!card.Satellite.Payload.CarriesMail ? "PhobosRadioSat_NoteVoice" : card.Figures == null ? "PhobosRadioSat_NoteNoLink"
-            : card.Figures.DownBits <= 0 || card.Figures.UpBits <= 0 ? "PhobosRadioSat_NoteWeak" : "PhobosRadioSat_NoteMail").Translate().Resolve();
+        string note = card.Why is { } why ? "PhobosRadioSat_NoteNoLink".Translate(why.Named("WHY")).Resolve()
+            : (card.Satellite.Payload.CarriesMail ? "PhobosRadioSat_NoteMail" : "PhobosRadioSat_NoteVoice").Translate().Resolve();
         float top = rect.y + (at + 1) / 2 * (High + Gap) + 2f;
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, new Color(0.74f, 0.77f, 0.79f))) Widgets.Label(new Rect(rect.x, top, rect.width, rect.yMax - top), note);
     }

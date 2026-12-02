@@ -23,6 +23,21 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The README is slimmer**: what the mod needs, its real gotchas, what it adds with its figures, its settings and links; the
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
+## [0.153.1] - 2026-12-03 - Draft
+
+The mail window says why a satellite cannot be reached (the owner's own colony, 3 Dec 2026). Not yet tested in game.
+
+### Fixed
+
+- **"No powered station here can talk to it" now says why, and by how many decibels.** The satellite's line reads, for one, "Drowned out by your colony's machines: 12 dB short". The
+  others are jamming, a signal too weak even in a quiet place, and no antenna for its bands.
+- **Below it stands what would help**, for the station that comes nearest to working: where to put the antenna, more gain, or a noise blanker.
+- **The passes window, and mail waiting for a clearer signal, say the same.** A satellite that is up but too weak no longer reads as carrying nothing.
+
+### Save compatibility
+
+- Nothing is saved. What reaches what has not changed.
+
 ## [0.153.0] - 2026-12-03 - Draft
 
 Your own homes send each other books, lessons, drawings, letters and pictures (slice 5 of the data links record). Not yet tested in game.

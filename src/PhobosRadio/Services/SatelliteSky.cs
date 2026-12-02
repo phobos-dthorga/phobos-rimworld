@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Phobos.Framework.Persistence;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
@@ -10,6 +11,9 @@ namespace Phobos.Radio.Services;
 
 /// <summary>A home's best link with a satellite, and the station whose channels it uses.</summary>
 public sealed record HomeSky(SkyLink Link, Thing Station);
+
+/// <summary>Why a home and a satellite over it cannot pass data (Radio 0.153.1): by how many dB, what the home's noise adds, and at which station.</summary>
+public sealed record SkyWhy(SkyFault Fault, double ShortDb, double NoiseDb, Thing? Station);
 
 /// <summary>
 /// What each satellite of the player's can carry over each place (Radio 0.144.0; docs/development/radio-data-links.md, DL10 to DL12 and DL17): its way
@@ -26,6 +30,8 @@ public static class SatelliteSky
     static readonly TickCache<(Map Home, ThingDef Radio, double Height), HomeSky?> homeLinks = new(HomeKeepTicks, 64);
     static readonly TickCache<(ThingDef Set, ThingDef Radio, double Height), SkyLink?> townLinks = new(TownKeepTicks, 64);
     static readonly TickCache<(WorldObject_PhobosSatellite Satellite, PlanetTile Tile, int Channels, double Share), SkyFigures> figures = new(FiguresKeepTicks, 1024);
+
+    static readonly TickCache<(WorldObject_PhobosSatellite Satellite, Map Home), SkyWhy?> whys = new(HomeKeepTicks, 64);
 
     /// <summary>The tick now as the satellite's own clock counts it: since its launch.</summary>
     public static double Clock(WorldObject_PhobosSatellite satellite) => Find.TickManager.TicksAbs - satellite.LaunchedTick;
@@ -93,6 +99,40 @@ public static class SatelliteSky
             return best;
         });
 
+    /// <summary>
+    /// What keeps a home and a satellite that passes over it from passing data, by the station that comes nearest to it, at the best moment of a pass; null
+    /// when nothing does or it never passes. Asked only where a player reads the answer.
+    /// </summary>
+    public static SkyWhy? WhyNot(WorldObject_PhobosSatellite satellite, Map home) =>
+        Over(satellite, home) is { DownBits: > 0, UpBits: > 0 } ? null : whys.Get((satellite, home), static key => WorkOutWhy(key.Satellite, key.Home));
+
+    static SkyWhy? WorkOutWhy(WorldObject_PhobosSatellite satellite, Map home)
+    {
+        if (satellite.Payload.mailRadio is not { } radio || SettlementRadios.EndFor(radio) is not { } far || Track(satellite, home.Tile) is not { } track) return null;
+        var choice = RadioMod.Settings.dataSpeed;
+        SkyWhy? best = null;
+        double nearest = double.PositiveInfinity;
+        foreach (RelayNode end in FactionDoctors.StationEnds(home))
+        {
+            if (LinkBudgetService.EvaluateOverhead(end, far, satellite.HeightMetres, RadioRulesDef.Current) is not { } link || Of(link, end) is not { } whole) continue;
+            Thing station = end.End.Thing;
+            if (DataChannels.Empty(station) is not { Any: true } room) continue;
+            (double down, double up) = whole.Within(room, DataChannels.WidthHz(station), choice).ShortAt(track, track.HighestTick, choice);
+            if (System.Math.Max(down, up) >= nearest) continue;
+            nearest = System.Math.Max(down, up);
+            // The satellite is the second end, so what the home hears is the way back: its quiet floor, then the colony's noise, then any jamming.
+            double quiet = NoiseFloor.ThermalDbm(link.Mode.bandwidthHz, link.A.NoiseFigureDb);
+            double noisy = NoiseFloor.TotalDbm(link.Mode.bandwidthHz, link.A.NoiseFigureDb, link.LocalNoiseAtADbm);
+            (SkyFault fault, double shortDb) = SkyFaultRule.Judge(down, up, noisy - quiet, link.Budget.Reverse.Inputs.NoiseFloorDbm - noisy);
+            best = new SkyWhy(fault, shortDb, noisy - quiet, station);
+        }
+        return best ?? new SkyWhy(SkyFault.NoAntenna, 0, 0, null);
+    }
+
+    /// <summary>The bands a satellite carries data on, for the player.</summary>
+    public static string BandsText(WorldObject_PhobosSatellite satellite) =>
+        satellite.Payload.mailRadio is { } radio && SettlementRadios.EndFor(radio) is { } end ? end.Bands.Select(band => band.label).ToCommaListOr() : "?";
+
     static SkyLink? TownLink(WorldObject_PhobosSatellite satellite, Settlement town)
     {
         if (satellite.Payload.mailRadio is not { } radio || SettlementRadios.EndTowardSky(town) is not { } end) return null;
@@ -105,8 +145,12 @@ public static class SatelliteSky
 
     static SkyLink? Of(RelayNode ground, RadioEndpoint satellite, double heightMetres)
     {
+        return LinkBudgetService.EvaluateOverhead(ground, satellite, heightMetres, RadioRulesDef.Current) is { } link ? Of(link, ground) : null;
+    }
+
+    static SkyLink? Of(LinkEvaluation link, RelayNode ground)
+    {
         var rules = RadioRulesDef.Current;
-        if (LinkBudgetService.EvaluateOverhead(ground, satellite, heightMetres, rules) is not { } link) return null;
         List<SkyModem> modems = RadioData.SkyModems(link);
         return modems.Count == 0 ? null
             : new SkyLink(modems, link.Band.centreMHz, rules.satelliteSpeedMetresPerSecond, rules.dopplerLossCapDb, ground.End.TracksDoppler);
