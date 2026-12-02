@@ -185,6 +185,7 @@
       "at home by the dual-band radio": ["radio.dual-band-station"]}},
     "1002": {"parts": {"home from the air by voice": ["radio.flight-radio"]}},
     "1003": {"parts": {"a faction called from the air": ["radio.flight-call"]}},
+    "1004": {"parts": {"home from the air through a satellite": [{"key": "radio.flight-satellite", "variant": "aviation"}]}},
     "1001": {"parts": {"a call passed on by a repeater beside the dual-band radio": ["radio.road-repeater"]}},
     "999": {"parts": {"peace agreed": [{"key": "radio.parley", "variant": "peace"}],
       "raiders paid to leave": [{"key": "radio.parley", "variant": "payoff"}],

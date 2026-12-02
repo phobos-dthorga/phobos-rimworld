@@ -1,6 +1,6 @@
 # Every radio counts: vehicles, aircraft and satellites (3 Dec 2026)
 
-**Status (3 Dec 2026):** RV1 (every radio on the road, Radio Framework 0.138.1) and RV2 (aircraft in flight, 0.139.0) are built; RV3 to RV6 are designed, for 0.139.0. Nothing is tested in game.
+**Status (3 Dec 2026):** RV1 (every radio on the road, Radio Framework 0.138.1), RV2 (aircraft in flight, 0.139.0) and RV3 (aircraft by satellite, 0.139.0) are built; RV4 to RV6 are designed, for 0.139.0. Nothing is tested in game.
 
 The owner, 2 Dec 2026, with two pictures (a satellite, and an A-10 in flight, neither with anything to do by radio): **"When it comes to
 satellites, certain vehicles, aircraft, etc. it looks as if all the radio features we have so carefully designed are not enabled for them?

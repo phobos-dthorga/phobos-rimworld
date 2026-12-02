@@ -141,7 +141,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosRadio_SatelliteGeo</defName>
     <label>geostationary satellite</label>
-    <description>A large communications satellite on a long transport cradle: a big dish, long solar wings and its own engine to climb to a fixed place over the equator, where it never moves in the sky. Load it into a launch silo to put it in orbit.</description>
+    <description>A large communications satellite on a long transport cradle: a big dish, long solar wings and its own engine to climb to a fixed place over the equator, where it never moves in the sky. It carries UHF calls, and aircraft on military UHF. Load it into a launch silo to put it in orbit.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/Satellites/SatelliteGeo</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -230,16 +230,23 @@
   <ThingDef ParentName="PhobosRadio_SatelliteTransponderBase">
     <defName>PhobosRadio_SatelliteTransponderGeo</defName>
     <label>geostationary repeater</label>
+    <!-- Radio 0.139.0 (docs/development/radio-everywhere.md, RV3; the owner's card of 2 Dec 2026, "Aircraft by satellite"): military UHF too, through
+         a bigger antenna of its own [authored: 20 dBi; the military's UHF satellites carry far bigger ones]. An aircraft's 10 W by AM then has
+         about 10 dB to spare at about 40,000 km: workable, not clean. -->
     <comps Inherit="False">
       <li Class="Phobos.Radio.CompProperties_Radio">
         <bands>
           <li>PhobosRadio_UHF</li>
+          <li>PhobosRadio_MilitaryUHF</li>
         </bands>
         <mode>PhobosRadio_VoiceFM</mode>
         <transmitPowerWatts>50</transmitPowerWatts>
         <noiseFigureDb>2</noiseFigureDb>
         <antennaGainDbi>13</antennaGainDbi>
         <antennaHeightMetres>0</antennaHeightMetres>
+        <gainByBand>
+          <li><band>PhobosRadio_MilitaryUHF</band><gainDbi>20</gainDbi></li>
+        </gainByBand>
       </li>
     </comps>
   </ThingDef>

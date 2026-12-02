@@ -130,12 +130,18 @@ public static class FlightRadio
     }
 
     /// <summary>A seen-in-play note for a flight's way home by its voice radios: which radio, straight or relayed.</summary>
-    internal static void Note(RelayNode start, RelayRule.Chain chain)
+    internal static void Note(RelayNode start, RelayRule.Chain chain, List<RelayNode> nodes)
     {
         if (start.End.Thing is not VehiclePawn vehicle) return;
         string radio = VehicleVoice.NameOf(start.End);
         if (Seen.Wants("radio.flight-radio", vehicle, radio))
             Seen.Note("radio.flight-radio", vehicle, start.SiteMetres.ToString("0") + " m up, " + chain.Relays + " relays, " + chain.WorstMarginDb.ToString("0") + " dB", radio);
+        for (int i = 1; i <= chain.Relays; i++)
+        {
+            RelayNode relay = nodes[chain.Path[i]];
+            if (relay.Owner is ISpaceNode && Seen.Wants("radio.flight-satellite", vehicle, radio))
+                Seen.Note("radio.flight-satellite", vehicle, relay.Label + ", " + chain.WorstMarginDb.ToString("0") + " dB", radio);
+        }
     }
 }
 

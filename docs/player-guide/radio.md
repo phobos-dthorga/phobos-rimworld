@@ -109,6 +109,7 @@ hand-helds and a station's built-in whip cannot work them. To hear your aircraft
 - **Radio** opens its way home seen from the side, as for a convoy. **Call a faction** calls any town its radios reach, by the best talker
   aboard. Most industrial towns have no aviation radio, so **a dual-band radio or an HF set reaches more of them**. A trader or help goes to
   your nearest colony.
+- **Beyond its own reach, a [geostationary satellite](#satellites-from-01010-no-dlc-needed) carries it home.**
 - The people aboard get the **in-touch mood** and **advice by radio**.
 
 A station with both shows the air band and military UHF on its Waterfall tab. **Jamming reaches these bands too.**
@@ -860,8 +861,9 @@ beneath it; further out it is too low in the sky.
 - **Satellites in sight of each other pass calls on**, so several on different headings can carry a call round the world.
 - **Three kinds of satellite**: the first (an FM repeater: **one call at a time**), the **linear-transponder** satellite (**8 calls
   at once**), and, after its own research, the **geostationary** satellite: it hangs still over the equator and is **always up** for
-  about a third of the world, but it is so far away that a **hand-held cannot reach it**; use a station with a good aerial. The
-  silo launches whichever kind it was loaded with (its inspect text says which).
+  about a third of the world, but it is so far away that a **hand-held cannot reach it**; use a station with a good aerial. **An
+  aircraft in flight reaches it with its own radio** (from 0.139.0), and so home from far beyond its own reach, as long as a UHF
+  station at home reaches the satellite. The silo launches whichever kind it was loaded with (its inspect text says which).
 - **Satellites age** (a setting, on by default): batteries wear out over about a year. A worn satellite goes **quiet over the night
   side**; one may go **silent for good**, and very rarely a silent one **comes back**, working in sunlight only. Launch
   replacements as yours wear out. Turn it off in mod settings (Radar page, Satellites).

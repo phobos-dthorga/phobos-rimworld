@@ -42,6 +42,9 @@ Every radio counts: aircraft, satellites and parked vehicles (the owner's cards 
 - **The Radio button and Call a faction on an aircraft in flight**, as a convoy has. From height its ordinary radio reaches towns hundreds
   of tiles away. A trader or help goes to the nearest colony.
 - **People in the air get advice by radio** and the in-touch mood from any radio aboard, not the HF set alone.
+- **Aircraft call through the geostationary satellite** (the owner's card). It works military UHF as well now, so an aircraft's own radio
+  reaches home through it from a third of the planet. Home needs only a UHF station that reaches the satellite. Satellites already in
+  orbit have it too.
 
 ## [0.138.1] - 2026-12-03 - Draft
 

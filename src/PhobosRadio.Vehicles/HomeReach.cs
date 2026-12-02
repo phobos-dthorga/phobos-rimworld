@@ -85,7 +85,7 @@ public static class HomeReach
     static void Note(RelayNode start, RelayRule.Chain chain, List<RelayNode> nodes)
     {
         string detail = chain.Relays + " relays, " + chain.WorstMarginDb.ToString("0") + " dB";
-        if (start.Airborne) FlightRadio.Note(start, chain);
+        if (start.Airborne) FlightRadio.Note(start, chain, nodes);
         else if (start.End.Thing is VehiclePawn)
         {
             // Radio 0.138.1: which of the vehicles' radios carried it (the dual-band and marine radios counted for nothing on the road before).
