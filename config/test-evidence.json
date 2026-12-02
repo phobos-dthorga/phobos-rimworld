@@ -237,6 +237,10 @@
       "a beam carrying a call": [{"key": "radio.backbone-beams", "variant": "carrying"}],
       "a beam down": [{"key": "radio.backbone-beams", "variant": "down"}]
     }},
+    "1049": {"parts": {
+      "ground to satellite": [{"key": "radio.sky-side-view", "variant": "ground", "expect": {"degrees": "> 0", "km": "> 0"}}],
+      "satellite to satellite": [{"key": "radio.sky-side-view", "variant": "satellites", "expect": {"km": "> 0"}}]
+    }},
     "1041": [{"key": "radio.trade-call", "variant": "handheld"}],
     "1011": {"parts": {"a convoy called the town": [{"key": "vehicles.town-call", "variant": "asked"}],
       "the trade window opened from the convoy": [{"key": "vehicles.town-call", "variant": "opened"}]}},

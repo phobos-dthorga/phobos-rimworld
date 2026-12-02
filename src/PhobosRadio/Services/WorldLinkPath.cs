@@ -43,7 +43,14 @@ public sealed class WorldLinkPath
     /// <summary>A length along this hop in the kilometres a vehicle would travel.</summary>
     public double RealKm(double metres) => Squeezed ? WorldDistance.KmOfTiles(metres / RadioRulesDef.Current.metresPerWorldTile) : metres / 1000.0;
 
-    public bool OverHorizon => Metres > HorizonMetres;
+    /// <summary>A hop with an end in space, laid out from the side (Radio 0.151.1), or null for one along the ground.</summary>
+    public readonly SkySideView? Sky;
+
+    /// <summary>The hop's metres as a player reads them: the straight line, even where the planet is in its way and no link measures it.</summary>
+    public double ShownMetres => Sky != null && double.IsInfinity(Metres) ? Sky.StraightMetres : Metres;
+
+    /// <summary>Whether the two ends are past each other's horizon along the ground; a hop to space is judged by how high it stands, never by this.</summary>
+    public bool OverHorizon => Sky == null && Metres > HorizonMetres;
     public LinkOutcome Outcome => Link?.Outcome ?? LinkOutcome.NoContact;
 
     WorldLinkPath(RelayNode a, RelayNode b, RadioRulesDef rules, ModeDef? mode)
@@ -53,6 +60,7 @@ public sealed class WorldLinkPath
         HeightAMetres = a.End.AntennaHeightMetres + a.SiteMetres;
         HeightBMetres = b.End.AntennaHeightMetres + b.SiteMetres;
         HorizonMetres = Propagation.RadioHorizonMetres(HeightAMetres, HeightBMetres);
+        Sky = SpacePath.SideView(a, b, rules);
         // Radio 0.101.0: a hop to or between satellites is free space from their exact places, with no ground to draw.
         if (SpacePath.HasSpaceNode(a, b))
         {

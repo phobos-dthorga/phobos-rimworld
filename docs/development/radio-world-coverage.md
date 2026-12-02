@@ -326,6 +326,13 @@ the network picture) and added the `Airborne` field to `RelayNode` for it, which
 - **The side view** draws each tile on the way as a column: the planet's bulge there, then its hills, so the line between the two
   aerials is straight (the usual way a path profile is drawn). Each end stands on its own tile's high ground. The column that
   decides is orange where it costs signal; Engineer adds its cost.
+- **A hop to or between satellites has its own picture** (Radio 0.151.1; the owner, 3 Dec 2026: "The satellite in the diagram is shown at
+  a flat trajectory when it should be anything but"). The tile picture took a satellite 400 km up for an aerial 0 m up, and weighed it
+  against a horizon of 7 km along the ground. Now `SkySideView` cuts through both ends and the planet's centre, **one scale both ways**: the
+  planet's curve, the satellite at its height, and a line as steep as the satellite stands in that sky. Its distance and angle are the ones the
+  link is judged by (`OrbitRule`), held together by its tests. An orbital home is drawn the same way. The horizon tile becomes how high it stands above
+  the horizon, or between satellites how near the ground the line comes. **Cost:** up to about two hundred small boxes a hop each frame,
+  only while the window is open; not measured.
 - **The words** give, in Plain, why a hop fails or what the ground costs it: past the horizon, high ground (named by the game's word
   for it and its distance from the hop's first end), or too weak. Operator adds band, mode, margin, distance and horizon, and the
   ground's height over or under the line; Engineer adds both directions' sheets.

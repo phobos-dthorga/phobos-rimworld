@@ -31,4 +31,17 @@
   <PhobosRadioWorld_HopCount>hop {HOP} of {HOPS}</PhobosRadioWorld_HopCount>
   <PhobosRadioWorld_TileHorizon>Horizon</PhobosRadioWorld_TileHorizon>
   <PhobosRadioWorld_TileHorizonTip>How far apart the two aerials can be and still see each other over the curve of the planet. Further apart than this, the hop is past the horizon.</PhobosRadioWorld_TileHorizonTip>
+  <!-- Radio 0.151.1: a hop to or between satellites, drawn and judged as one through the sky. -->
+  <PhobosRadioWorld_SkyHeight>{KM} km up</PhobosRadioWorld_SkyHeight>
+  <PhobosRadioWorld_SkyMiddle>{KM} km, {DEGREES}° above the horizon</PhobosRadioWorld_SkyMiddle>
+  <PhobosRadioWorld_Degrees>{DEGREES}°</PhobosRadioWorld_Degrees>
+  <PhobosRadioWorld_TileInTheSky>Above horizon</PhobosRadioWorld_TileInTheSky>
+  <PhobosRadioWorld_TileInTheSkyTip>How high it stands in the sky, seen from the place on the ground: 0° is on the horizon, 90° straight overhead. The higher it stands, the nearer it is and the stronger its signal. A radio needs it at least {NEED}° up.</PhobosRadioWorld_TileInTheSkyTip>
+  <PhobosRadioWorld_TileClear>Clears ground by</PhobosRadioWorld_TileClear>
+  <PhobosRadioWorld_TileClearTip>How near the ground the straight line between the two satellites comes. Under {NEED} km, the planet and its thick air are in the way.</PhobosRadioWorld_TileClearTip>
+  <PhobosRadioWorld_ReasonSet>{SATELLITE} is below the horizon at {PLACE}: the planet is in the way until it comes round again.</PhobosRadioWorld_ReasonSet>
+  <PhobosRadioWorld_ReasonLow>{SATELLITE} is too low in the sky at {PLACE}: {DEGREES}° above the horizon, where a radio needs {NEED}°.</PhobosRadioWorld_ReasonLow>
+  <PhobosRadioWorld_ReasonPlanet>The planet is in the way between {FROM} and {TO}.</PhobosRadioWorld_ReasonPlanet>
+  <PhobosRadioWorld_TermSkyPath>Distance through space, and the shift in its signal as it passes</PhobosRadioWorld_TermSkyPath>
+  <PhobosRadioWorld_TermSkyClear>Ground in the way (none, through the sky)</PhobosRadioWorld_TermSkyClear>
 </LanguageData>

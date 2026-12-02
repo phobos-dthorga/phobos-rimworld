@@ -262,6 +262,8 @@ a tile; where one is weighed against the horizon, the radio's own figure stands 
   the way, the line between the two aerials, and **the ground that decides in orange**. **Show that ground** looks at its tile.
   Under each hop, as in a hand-held's window: the verdict, why a hop fails, tiles with the distance and the **horizon** (how far the
   two aerials see each other over the curve of the planet), and the figures and tables at **Operator** and **Engineer**.
+- **A hop by satellite is drawn up into the sky** (from 0.151.1), true to scale: the planet's curve, the satellite at its height and the
+  line to it. Its tile is how many **degrees above the horizon** it stands. The higher, the nearer and the stronger; a radio needs it at least 5° up.
 - **Planning a relay** (from 0.48.0): in the Radio coverage menu, **Planner: where a new relay mast would reach home** (or relay
   post) paints every tile a new one would itself reach home from. Put it where the vehicle picture has a gap and the planner is bright.
 - **A full relay is marked** (from 0.48.0): the whole network's picture leaves out a relay with every channel in use, marks its tile

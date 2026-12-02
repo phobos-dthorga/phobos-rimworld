@@ -16,7 +16,7 @@ namespace Phobos.Radio.UI;
 /// RV4, between tiles): the first end on the left and the second on the right, each aerial on its tile's high ground; between them the
 /// ground of each tile on the way, raised by the planet's bulge so the line between the aerials is drawn straight; the ground that decides
 /// in orange. The line is coloured by how good the link is. Presentation only, from the hop's <see cref="WorldLinkPath"/>; it costs
-/// nothing while the window is shut.
+/// nothing while the window is shut. A hop with an end in space is <see cref="SkySideProfile"/>'s to draw (Radio 0.151.1).
 /// </summary>
 public static class WorldPathProfile
 {
@@ -94,11 +94,11 @@ public static class WorldPathProfile
         GUI.color = Muted;
         var labels = new Rect(plot.x, rect.yMax - 20f, plot.width, 18f);
         Text.Anchor = TextAnchor.LowerLeft;
-        Widgets.Label(labels, "PhobosRadioWorld_ProfileEnd".Translate(path.A.Label.Named("NAME"), path.HeightAMetres.ToString("0").Named("HEIGHT")));
+        Widgets.Label(labels, WorldLinkText.EndLabel(path.A.Label, path.HeightAMetres));
         Text.Anchor = TextAnchor.LowerCenter;
         Widgets.Label(labels, WorldLinkText.Apart(path));
         Text.Anchor = TextAnchor.LowerRight;
-        Widgets.Label(labels, "PhobosRadioWorld_ProfileEnd".Translate(path.B.Label.Named("NAME"), path.HeightBMetres.ToString("0").Named("HEIGHT")));
+        Widgets.Label(labels, WorldLinkText.EndLabel(path.B.Label, path.HeightBMetres));
         GUI.color = Color.white;
         Text.Anchor = TextAnchor.UpperLeft;
         Text.Font = GameFont.Small;
@@ -142,12 +142,23 @@ public static class WorldLinkText
     /// 0.136.2; the owner's card of 2 Dec 2026).</summary>
     public static string Apart(WorldLinkPath path) => path.Squeezed
         ? "PhobosRadioWorld_ProfileDistanceBoth".Translate(WorldDistance.Text(path.RealKm(path.Metres)).Named("KM"), Km(path.Metres).Named("RADIOKM")).Resolve()
-        : "PhobosRadioWorld_ProfileDistance".Translate(Km(path.Metres).Named("KM")).Resolve();
+        : "PhobosRadioWorld_ProfileDistance".Translate(Km(path.ShownMetres).Named("KM")).Resolve();
+
+    /// <summary>An end on the ground, under a side view: its name and how high its aerial stands.</summary>
+    public static string EndLabel(string name, double heightMetres) =>
+        "PhobosRadioWorld_ProfileEnd".Translate(name.Named("NAME"), heightMetres.ToString("0").Named("HEIGHT")).Resolve();
+
+    /// <summary>How high something in space is, beside it in the side view.</summary>
+    public static string HighUp(double heightMetres) => "PhobosRadioWorld_SkyHeight".Translate((heightMetres / 1000.0).ToString("N0").Named("KM")).Resolve();
+
+    /// <summary>How high the end in space stands above the other's horizon, in degrees.</summary>
+    public static double Degrees(SkySideView sky) => sky.ElevationRadians * 180.0 / Math.PI;
     static NamedArgument From(WorldLinkPath path) => path.A.Label.Named("FROM");
 
     /// <summary>Why a hop is not in touch, in plain words; or, in touch, what the ground costs it, if anything. Null with nothing to say.</summary>
     public static string? Reason(WorldLinkPath path, RadioRulesDef rules)
     {
+        if (path.Sky is { } sky && double.IsInfinity(path.Metres)) return OutOfSight(path, sky, rules);
         if (path.Link == null) return "PhobosRadioWorld_ReasonBands".Translate();
         // Radio 0.151.0: a microwave link carries data with any signal to spare at all, and rain may be what is in its way.
         if (path.Link.Band.Microwave && !path.OverHorizon)
@@ -169,6 +180,23 @@ public static class WorldLinkText
         string weak = "PhobosRadioWorld_ReasonWeak".Translate(WorldDistance.Text(path.RealKm(path.Metres)).Named("KM")).Resolve();
         return path.TerrainLossDb >= 1 ? weak + " " + "PhobosRadioWorld_GroundCosts".Translate(Ground(path), Away(path), From(path)).Resolve() : weak;
     }
+
+    /// <summary>Why no line stands to or between things in space (Radio 0.151.1): the planet is in the way, or the satellite is too low in that sky.</summary>
+    static string OutOfSight(WorldLinkPath path, SkySideView sky, RadioRulesDef rules)
+    {
+        if (sky.BothUp) return "PhobosRadioWorld_ReasonPlanet".Translate(path.A.Label.Named("FROM"), path.B.Label.Named("TO")).Resolve();
+        NamedArgument satellite = (sky.AUp ? path.A : path.B).Label.Named("SATELLITE"), place = (sky.AUp ? path.B : path.A).Label.Named("PLACE");
+        double degrees = Degrees(sky);
+        return degrees < 0 ? "PhobosRadioWorld_ReasonSet".Translate(satellite, place).Resolve()
+            : "PhobosRadioWorld_ReasonLow".Translate(satellite, place, degrees.ToString("0").Named("DEGREES"),
+                rules.orbitMinElevationDegrees.ToString("0").Named("NEED")).Resolve();
+    }
+
+    /// <summary>The same two terms on a hop to or between things in space.</summary>
+    public static string? SkyTermName(string key) =>
+        key == LinkDirection.KeyObstruction ? "PhobosRadioWorld_TermSkyClear".Translate().Resolve()
+        : key == LinkDirection.KeyPath ? "PhobosRadioWorld_TermSkyPath".Translate().Resolve()
+        : null;
 
     /// <summary>The two terms that mean something else between tiles, renamed (the ground, and the distance's own law); null for the rest.</summary>
     public static string? TermName(string key, BandDef band) =>
@@ -207,8 +235,9 @@ public static class WorldLinkView
         // Beside the horizon it is weighed against, so on the same scale, and named as the radio's where the world is squeezed for it.
         var distance = path.Squeezed
             ? new SheetTile("PhobosRadioWorld_TileRadioDistance".Translate(), LinkSheetView.Distance(path.Metres), Color.white, "PhobosRadioWorld_TileRadioDistanceTip".Translate())
-            : new SheetTile("PhobosRadio_SheetTileDistance".Translate(), LinkSheetView.Distance(path.Metres), Color.white);
-        var horizon = new SheetTile("PhobosRadioWorld_TileHorizon".Translate(), LinkSheetView.Distance(path.HorizonMetres),
+            : new SheetTile("PhobosRadio_SheetTileDistance".Translate(), LinkSheetView.Distance(path.ShownMetres), Color.white);
+        // Radio 0.151.1: to space it is how high the satellite stands that counts, and between satellites how near the ground the line comes.
+        var horizon = path.Sky is { } sky ? SkyTile(sky) : new SheetTile("PhobosRadioWorld_TileHorizon".Translate(), LinkSheetView.Distance(path.HorizonMetres),
             path.OverHorizon ? PhobosWidgets.Caution : Color.white, "PhobosRadioWorld_TileHorizonTip".Translate());
         if (depth == DisplayMode.Plain || link == null)
         {
@@ -224,11 +253,25 @@ public static class WorldLinkView
             y = LinkSheetView.Antennas(link.A.AntennaLabel, link.B.AntennaLabel, width, y);
             if (depth == DisplayMode.Engineer)
                 y = LinkSheetView.Tables(link, "PhobosRadioWorld_Direction".Translate(path.A.Label.Named("FROM"), path.B.Label.Named("TO")).Resolve(),
-                    "PhobosRadioWorld_Direction".Translate(path.B.Label.Named("FROM"), path.A.Label.Named("TO")).Resolve(), key => WorldLinkText.TermName(key, link.Band), width, y);
+                    "PhobosRadioWorld_Direction".Translate(path.B.Label.Named("FROM"), path.A.Label.Named("TO")).Resolve(),
+                    key => path.Sky != null ? WorldLinkText.SkyTermName(key) : WorldLinkText.TermName(key, link.Band), width, y);
         }
         if (Seen.Wants("radio.world-sheet-look", null, depth.ToString()))
             Seen.Note("radio.world-sheet-look", null, path.A.Label + " to " + path.B.Label, depth.ToString());
         return y;
+    }
+
+    static SheetTile SkyTile(SkySideView sky)
+    {
+        RadioRulesDef rules = RadioRulesDef.Current;
+        if (sky.BothUp)
+            return new SheetTile("PhobosRadioWorld_TileClear".Translate(), LinkSheetView.Distance(Math.Max(0.0, sky.LowestMetres)),
+                sky.LowestMetres < rules.crosslinkGrazingMetres ? PhobosWidgets.Caution : Color.white,
+                "PhobosRadioWorld_TileClearTip".Translate((rules.crosslinkGrazingMetres / 1000f).ToString("0").Named("NEED")));
+        double degrees = WorldLinkText.Degrees(sky);
+        return new SheetTile("PhobosRadioWorld_TileInTheSky".Translate(), "PhobosRadioWorld_Degrees".Translate(degrees.ToString("0").Named("DEGREES")),
+            degrees < rules.orbitMinElevationDegrees ? PhobosWidgets.Caution : Color.white,
+            "PhobosRadioWorld_TileInTheSkyTip".Translate(rules.orbitMinElevationDegrees.ToString("0").Named("NEED")));
     }
 }
 
@@ -302,8 +345,11 @@ public class Dialog_WorldLink : Window
                     "PhobosRadioWorld_CrosslinkHop".Translate((hop.Metres / 1000.0).ToString("0").Named("KM")));
                 y += 30f;
             }
-            WorldPathProfile.Draw(new Rect(0f, y, view.width, WorldPathProfile.Height), hop, depth);
-            y += WorldPathProfile.Height + 8f;
+            float tall = hop.Sky != null ? SkySideProfile.Height : WorldPathProfile.Height;
+            var picture = new Rect(0f, y, view.width, tall);
+            if (hop.Sky is { } sky) SkySideProfile.Draw(picture, hop, sky);
+            else WorldPathProfile.Draw(picture, hop, depth);
+            y += tall + 8f;
             y = WorldLinkView.Draw(hop, depth, view.width, y);
             if (WorldLinkText.HasGround(hop))
             {

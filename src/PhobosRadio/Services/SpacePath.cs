@@ -81,6 +81,18 @@ public static class SpacePath
         return OrbitRule.SlantMetres(angle, r, h);
     }
 
+    /// <summary>
+    /// A hop with an end in space laid out from the side, as <see cref="NodeMetres(RelayNode, RelayNode, RadioRulesDef)"/> and
+    /// <see cref="SlantMetres"/> measure it (Radio 0.151.1), whether or not a line stands. Null for a hop along one layer of the world, and with neither
+    /// end in space.
+    /// </summary>
+    public static SkySideView? SideView(RelayNode a, RelayNode b, RadioRulesDef rules)
+    {
+        if (!HasSpaceNode(a, b) && WorldPlaces.SameLayer(a.Tile, b.Tile)) return null;
+        bool aUp = Above(a, rules, out Vector3 da, out double ha), bUp = Above(b, rules, out Vector3 db, out double hb);
+        return aUp || bUp ? new SkySideView(Vector3.Angle(da, db) * Mathf.Deg2Rad, rules.orbitPlanetRadiusMetres, ha, hb) : null;
+    }
+
     /// <summary>Whether a node is above the planet, with its direction from the centre and its height.</summary>
     static bool Above(RelayNode node, RadioRulesDef rules, out Vector3 direction, out double heightMetres)
     {

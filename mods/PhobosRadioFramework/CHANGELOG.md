@@ -23,6 +23,17 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The README is slimmer**: what the mod needs, its real gotchas, what it adds with its figures, its settings and links; the
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
+## [0.151.1] - 2026-12-03 - Draft
+
+A satellite is drawn up in the sky (the owner's report, 3 Dec 2026). Not yet tested in game.
+
+### Fixed
+
+- **The path home showed a satellite flat along the ground.** The Radio button's window now draws a hop to a satellite true to scale: the planet's curve, the satellite at its
+  height, and the line as steep as it really stands in the sky there. Satellite to satellite, the planet bulges up between the two. Signals themselves were right and are unchanged.
+- **Such a hop was weighed against a horizon along the ground.** Its tile is now how many degrees above the horizon the satellite stands, or how near the ground the line between two satellites comes.
+- **A satellite out of sight was put down to the radios sharing no band.** The window now says it is below the horizon, too low in the sky, or behind the planet.
+
 ## [0.151.0] - 2026-12-03 - Draft
 
 Microwave links join your places by dishes (the owner's cards of 3 Dec 2026; data over the radio, slice 4). **The dishes cannot be built yet**: they wait for the owner's pick of
