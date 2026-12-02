@@ -1,7 +1,8 @@
 # Data over the radio: bit rate, downloads and uploads (3 Dec 2026)
 
 **Status (3 Dec 2026):** research and record. No part of it is in the game: no code, no Defs, no setting, no test rows. A working
-mock-up page runs the idea on the mod's own link figures ([the mock-up page](#the-mock-up-page)).
+mock-up page runs the idea on the mod's own link figures ([the mock-up page](#the-mock-up-page)). The owner has answered its six
+questions ([the answers](#questions-for-the-owner)).
 
 The owner, 3 December 2026: "I want to explore the idea of adding bitrate, downloads, uploads, etc. to our radio mod for Rimworld but
 I'm not sure how to go about it. What can you suggest along these lines to help me explore how this could possibly work? This is
@@ -34,9 +35,10 @@ How to read it:
 - **Start from what is worth moving, not from the bit rate** [A]. A bit rate by itself is a bar that fills. It earns its place when
   payloads differ in size a thousand-fold, so that band, modem, antenna and relay change what the colony can do
   ([sizes](#sizes-and-the-clock)).
-- **Built things should not get slower** [A, a caution]. New things taking time is the appeal. A picture swap that worked yesterday
-  and crawls today is a loss. The lean: what a built feature takes today is what it takes on a clean link, and a better link or modem
-  only makes it quicker ([an open question](#questions-for-the-owner)).
+- **What the radio already does follows its link fully** [O]: slower than today on a poor link, quicker on a good one. The agent had
+  advised never slower than today; the owner chose otherwise ([the answers](#questions-for-the-owner)).
+- **The player chooses how a speed is worked out** [O]: all three rules are offered, with Shannon's limit the default for now
+  ([the speed rule](#the-speed-rule)).
 - **Today's relays carry voice only.** "Digital, like Morse, is not carried by relays: they are voice repeaters"
   ([relays](radio-advice-and-relays.md#relays)). Data through a relay, a satellite or an outpost needs kit that carries it (rows
   DL18, DL24, DL27).
@@ -79,6 +81,8 @@ that carry data.
 ## The speed rule
 
 A link's signal-to-noise ratio is already known in each direction. Three ways to turn it into a speed were compared on the mock-up.
+**All three are to be offered to the player as a setting, with the third the default** [O]: "Offer each as a choice to the player?
+Shannon's Limit will the default for now, subject to change as I test out the new features".
 
 | Rule | What it is | For | Against |
 | --- | --- | --- | --- |
@@ -95,6 +99,10 @@ A link's signal-to-noise ratio is already known in each direction. Three ways to
   mock-up's own figures pass it.
 - **Where the signal is scarce, wider is not quicker** ([F6](#what-it-found)): to a geostationary satellite with a small antenna, a
   12.5 kHz modem gets 19 kbit/s through and a 100 kHz one hears nothing. This falls out of the rule with no extra code.
+- **What offering all three asks for** [A]: every modem carries figures for each rule (its one speed; its steps; its shortfall and top
+  speed), and the test above holds the first two to the limit as well. A change of the setting during a transfer settles what is
+  already done at the old speed and goes on at the new one. Under the fixed rule a link that closes always gives the same time, so
+  there the answer "follows the link fully" shows only as working or not working.
 - **A link is two-way** (the radio's rule). For an acknowledged transfer the sending direction sets the speed and the other direction
   must only close, since its answers are tiny (row DL6).
 
@@ -183,7 +191,7 @@ on the same search, and need the first of the two.
 | DL22 | **Microwave bands.** Three [authored]: 6 GHz with 10 MHz channels, 10 GHz with 28 MHz, 24 GHz with 56 MHz. Line of sight only; walls and rock stop them outright | `BandDef` [D] → new rows; a rain term in the path | **Lets** speeds a thousand times VHF's. **Stops** any use indoors or over a hill. **Changes**: siting is everything. **Notices**: the link sheet | XML and a rain term in C#. No cost until a link uses them | None. **Take**, the first backbone slice |
 | DL23 | **Dishes.** Gain grows with size and with frequency (0.6 m: 29 dBi at 6 GHz, 41 dBi at 24 GHz [unverified: the usual aperture formula at 55% efficiency, no source read]); the beam narrows to a few degrees, so **a dish serves one direction**: a link is a pair of dishes that face each other | Antenna Defs → a link between two named ends | **Lets** very long, fast hops on little power. **Stops** a dish serving the neighbourhood. **Changes**: links are built, one by one. **Notices**: the map | XML and C# (a dish's aim is saved) | None. **Take** with DL22 |
 | DL24 | **The microwave relay outpost.** A relay post [C: `RelayPostSource`, built] with dishes: a world object on a tile, best on high ground. It receives and sends on afresh, so **a chain runs at its slowest hop** | `RelayRule.Best`'s worst-hop result → a chain's speed | **Lets** two colonies, or a colony and its ground station, be joined by a fast link across the map. **Stops** nothing. **Changes** where outposts go: mountains ([F8](#what-it-found)). **Notices**: the world map (row DL55) | XML, C# and art. The relay search as built | Low: an outpost can be lost (DL28). **Take** |
-| DL25 | **Its own hop limit.** Three hops [D] is too few for a backbone ([F8](#what-it-found)) | A separate limit for microwave chains | **Lets** a backbone cross flat country. **Notices**: nothing | A longer search, only for chains the player has built (each hop is a pair of aimed dishes, so there is one path, not a search) | None. **Ask** |
+| DL25 | **Its own hop limit.** Three hops [D] is too few for a backbone ([F8](#what-it-found)) | A separate limit for microwave chains, about 12 hops [authored]; voice relays keep their 3 [O] | **Lets** a backbone cross flat country. **Notices**: nothing | A longer search, only for chains the player has built (each hop is a pair of aimed dishes, so there is one path, not a search) | None. **Take** with DL24 [O] |
 | DL26 | **The backbone carries speech too.** One 10 MHz link has room for hundreds of voice channels, so calls between two joined colonies stop taking repeater channels | The channel ledger at each end → calls routed over the backbone first | **Lets** busy colonies talk without "the net is busy". **Changes** what a backbone is worth to a player who never moves a file. **Notices**: every caller | C#, in the relay search | None. **Take** with DL24; the reason most players would build one |
 | DL27 | **Relays carry data only with data kit.** A voice repeater [C] passes no data. A relay mast, post or station needs a data relay upgrade; a microwave outpost has it built in | Relay Defs → whether a chain carries data | **Stops** data through a plain repeater. **Changes** which relays are upgraded first | XML | None. **Take** with DL7 |
 | DL28 | **Rain fades the high bands** ([F7](#what-it-found)). The form is ITU-R P.838's [S]; the stretch of a hop under heavy rain is authored | The weather at a hop's ends → dB on that hop | **Lets** a fair-weather link be fast and cheap. **Stops** 24 GHz in a storm. **Changes** band choice by climate. **Notices**: the world map dims the hop (row DL55) | C#. Weather is known only on maps the game has loaded [not read: whether a tile with no map has weather]; elsewhere a seeded chance from the tile's rainfall [authored]. Read when weather changes, never a tick | Low. **Take** with DL22; a harsh form is a setting |
@@ -217,7 +225,7 @@ on the same search, and need the first of the two.
 
 | # | Row | Reads → changes | Lets · Stops · Changes · Who else notices | Kind and cost | Risk and lean |
 | --- | --- | --- | --- | --- | --- |
-| DL44 | **Picture swaps take what the link gives.** 625 ticks today [C] becomes the time on a clean link; a faster modem is quicker; a poor link is no slower than today [A, the caution above] | The swap's link → its time | **Lets** a modem show in something already played. **Stops** nothing | C#, one sum a swap | None. **Ask**: may a poor link be slower than today? |
+| DL44 | **Picture swaps take what the link gives.** 625 ticks today [C] becomes the time on a clean link [A]; a faster modem is quicker, and a poor link is slower than today [O] | The swap's link → its time | **Lets** a modem show in something already played. **Stops** a quick swap over a poor link. **Changes** little on the ground, where links are clean to the horizon ([F1](#what-it-found)); most on HF, through a satellite, and under noise or jamming | C#, one sum a swap | Low: time only. **Later**, and the changelog must say that swaps can now take longer |
 | DL45 | **The radar picture is as fresh as its link.** The shared picture [C] updates at the link's speed: a slow link shows older tracks | The link's speed → the age of far tracks | **Changes**: a good link to the far radar gives earlier warning. **Notices**: raid warnings | C# | Low. **Later** |
 | DL46 | **The camera picture steps down before it drops.** Today the picture link is there or not [C]. With a speed, a weak link gives a coarse picture: aiming by hand is worse, not gone | The picture kind's link → a factor on remote aiming | **Lets** a vehicle be worked at the edge of cover. **Notices**: remote guns | C#, in the remote-gun rule | None. **Later** |
 | DL47 | **The weak-signal mode carries what its speed allows** ([F11](#what-it-found)). "Short requests only" [C] becomes sizes: a request in minutes, a list in most of an hour, nothing larger | The mode's speed → what a contact can ask | **Changes** nothing the player sees, if sizes are chosen to match today | C# | None. **Later**; tidy, not needed |
@@ -229,7 +237,7 @@ on the same search, and need the first of the two.
 | DL48 | **A mailbox station.** A station holds mail for another that is out of reach now and sends it when the path opens: an HF band's opening is a window, as a satellite's pass is | HF's open hours [C: built] → mail that goes at night | **Lets** HF move files across the planet with nobody at the desk. **Changes**: HF gains a use of its own beside calls. **Notices**: far factions | C#, settled when a band opens | None. **Take**, with DL13: one rule for windows of every kind |
 | DL49 | **A link between the owner's colonies.** Joined by backbone or satellite, two colonies see each other's stock lists and radar | Each colony's state → shown at the other | **Lets** two bases be run as one. **Notices**: both colonies | C# | None. **Later** |
 | DL50 | **A faction's net.** Spacer and Empire towns [C: `SettlementRadios` gives them kit] run a data net: joining it brings bulletins, and what is asked of a member | Faction kit and goodwill → a feed | **Lets** allies matter by data. **Notices**: the faction | C# | None. **Record only** for now |
-| DL51 | **Data as a thing that can be carried.** A storage case written at a station, carried by caravan, vehicle, aircraft or drop pod, read at the other end ([F10](#what-it-found)) | A transfer's bits → an item | **Lets** the biggest loads move by road. **Stops** nothing. **Changes**: the transfer window says "by radio, 4 days; by truck, 1 day". **Notices**: whoever robs the caravan | XML and C# | Moderate: a case lost on the road is data lost, and the player sees the risk when choosing. **Ask** |
+| DL51 | **Data as a thing that can be carried.** A storage case written at a station, carried by caravan, vehicle, aircraft or drop pod, read at the other end ([F10](#what-it-found)) | A transfer's bits → an item | **Lets** the biggest loads move by road. **Stops** nothing. **Changes**: the transfer window says "by radio, 4 days; by truck, 1 day". **Notices**: whoever robs the caravan | XML and C# | Moderate: a case lost on the road is data lost [O], and the player sees the risk when choosing. **Later** |
 | DL52 | **A derelict's archive** [a "what if"]. A wreck in orbit or a buried vault sends an archive, slowly, to whoever keeps listening: a season on a poor link, days on a good one, an hour by backbone from a ground station on a mountain | A long transfer (DL2, DL3) → a large reward | **Lets** a long project come from the radio. **Changes** what the whole network is for. **Notices**: other factions racing for it | C#, quests | Low. **Record only**; a goal to design towards |
 
 ### Group H. How it looks
@@ -292,11 +300,11 @@ Graded as `external/phobos-modkit/rules/designs.md` asks; each grade is the agen
 
 | Behaviour | What can be lost | Grade | Setting |
 | --- | --- | --- | --- |
-| Speeds, transfers, passes, the backbone as such | Nothing: time only | None | None needed |
+| Speeds, transfers, passes, the backbone as such | Nothing: time only | None | Which of the three speed rules, for the player to choose; Shannon's limit by default [O] |
 | Mail aboard a satellite that dies (DL13) | The mail, told by letter | Low | Under the built "Satellites age" |
 | Rain fade (DL28) | Time; a link down for a storm | Low | On. A harsh form (longer fades) is a setting, off |
 | Outpost upkeep (DL29) | A link down until a visit | Moderate | On, unless it can strand a colony: then the owner's call |
-| A carried case lost on the road (DL51) | That data, seen coming | Moderate | On |
+| A carried case lost on the road (DL51) | That data, seen coming | Moderate | On [O: it can be lost] |
 | Raiders act on what they overhear (DL38) | A caravan ambushed | **High** | **Off** by default |
 | An outpost raided (DL30) | A built outpost, at once | **High** | **Off** by default |
 
@@ -313,9 +321,10 @@ Graded as `external/phobos-modkit/rules/designs.md` asks; each grade is the agen
 
 ## An order of slices (agent's lean)
 
-Each waits for the owner's word, and each is measured.
+Each waits for the owner's word, and each is measured. **The owner chose where it starts**: the speed rule, then satellites (slices 1
+and 2). The order after that is the agent's.
 
-1. **The rule, shown and not yet used**: DL1, DL8, the test. The link sheet shows speeds; nothing in play changes.
+1. **The rule, shown and not yet used**: DL1 with its setting, DL8, the test. The link sheet shows speeds; nothing in play changes.
 2. **Satellites carry data**: DL2, DL3, DL10 to DL13, DL18, with the sky arc (DL53). The owner's first centre.
 3. **The first new download**: the weather satellite and the HF weather chart (DL15, DL33, DL5).
 4. **The backbone**: DL22 to DL28 with the world-map beams (DL55). The owner's second centre.
@@ -330,27 +339,31 @@ Each waits for the owner's word, and each is measured.
 
 ## Questions for the owner
 
-Each is on the Decisions page (`config/decisions.json`) with its options and the agent's lean.
+**All six answered on the Decisions page, 3 Dec 2026** [O].
 
-1. **How a speed is decided**: one fixed speed, steps by signal, or Shannon's limit less the modem's shortfall.
-2. **Whether a built thing may become slower on a poor link**, or only quicker on a good one.
-3. **How long a microwave chain may be**, since three hops is too few.
-4. **Whether the far satellite should out-carry the near one as physics says** ([F6](#what-it-found)).
-5. **Whether data can be a thing carried by road**, and so lost.
-6. **Which slice comes first**, when building opens.
+| Question | Options offered (the agent's lean in bold) | The owner's answer |
+| --- | --- | --- |
+| How should a data link's speed be decided? | **Shannon's limit, less a shortfall**; steps by signal; one fixed speed | In their own words: "Offer each as a choice to the player? Shannon's Limit will the default for now, subject to change as I test out the new features" |
+| May what the radio already does become slower on a poor link? | **Never slower than today**; follows the link fully; leave it alone | **Follows the link fully**, against the lean |
+| How many hops may a chain of microwave outposts have? | **Its own, higher limit** (about 12); no limit; keep 3 | **Its own, higher limit** |
+| Should the geostationary satellite out-carry the low one? | **As the physics says**; limit it by channels; decide when it is built | **As the physics says** ([F6](#what-it-found)) |
+| Can data also be a thing carried by road, air or drop pod? | **Yes, and it can be lost**; yes, but never lost; no, by radio only | **Yes, and it can be lost** |
+| Which slice comes first, when building opens? | **The speed rule, then satellites**; the weather satellite; the microwave backbone; not yet | **The speed rule, then satellites** |
+
+The last answer says what comes first, not when: building waits for the owner's word.
 
 ## Who chose what
 
 - **The owner's:** the exploration itself; research and record only; a record and a mock-up; all four kinds of traffic in depth;
-  satellites as the key; microwave relay outposts; that it be strikingly visual.
-- **The agent's, for the owner to revise:** "start from what is worth moving"; the lean to Shannon's limit less a shortfall; real
-  rates with authored sizes; every size, shortfall, top speed and microwave figure; the caution that built things should not get
-  slower; the groups, the rows and their leans; the grades of risk; the order of slices.
+  satellites as the key; microwave relay outposts; that it be strikingly visual; and the six answers above, among them a choice of all
+  three speed rules and that what the radio already does follows its link fully.
+- **The agent's, for the owner to revise:** "start from what is worth moving"; real rates with authored sizes; every size,
+  shortfall, top speed, step and microwave figure; about 12 hops as the higher limit; today's 625 ticks as a swap's time on a clean
+  link; the groups, the rows and their leans; the grades of risk; the order of slices.
 
 ## Commands to run again
 
 - The link figures: `python scripts/query-defs.py` for a Def as patched; the rules are in `src/PhobosRadio/Physics/`.
-- The open questions: `python -m phobos_modkit decisions list --root ../../..` (from `external/phobos-modkit/python`).
 - Cost, when something is built: `python scripts/perf.py` (ask first).
 
 ## Real radio, for scale
