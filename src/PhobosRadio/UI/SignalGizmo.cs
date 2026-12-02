@@ -42,6 +42,9 @@ public static class RadioTextures
 /// <summary>The signal-bars gizmo on a worn hand-held or a station. Reads the net; delegates nothing yet.</summary>
 public static class SignalGizmo
 {
+    /// <summary>What a tie-in says of a person no station serves who can point an antenna at the sky (Radio 0.169.0), or null: kept answers only.</summary>
+    public static System.Func<Pawn, string?>? AwayLine;
+
     public static Gizmo ForHandheld(CompRadio radio, LinkEvaluation? link)
     {
         var mode = RadioMod.Settings.displayMode;
@@ -65,6 +68,7 @@ public static class SignalGizmo
             : (busy ? "PhobosRadio_NetBusy".Translate() + "\n" : "") + (standingBy ? "PhobosRadio_StandingBy".Translate() + "\n" : "") +
               (waiting ? "PhobosRadio_WaitingOperator".Translate() + "\n" : "") +
               LinkText.Describe(link, mode);
+        if (link == null && wearer is { Spawned: true } && AwayLine?.Invoke(wearer) is { } away) description = away + "\n" + description;
         // A built-in radio's own label is the vehicle's: name the radio's kind instead.
         var title = radio.parent is Pawn ? radio.Kind.LabelCap.ToString() : radio.parent.LabelCap.ToString();
         return new Command_Action

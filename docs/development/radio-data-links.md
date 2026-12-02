@@ -1060,7 +1060,7 @@ DL70 and DL71, with as much of DL51 as they need: rounds by a visitor's voice, r
 | --- | --- | --- |
 | The sums | `src/PhobosFramework/Rules/JointWorkRule.cs` (Framework 0.417.0) | Game-free, tested: a round's limit by what carries it, and how long it takes to read out |
 | The journey of a round | `Services/JointJourneys.cs` | Each round has a way (mail, voice, road) and a stage. Once a game hour each round by voice or road moves on |
-| Can a caravan talk home? | `Services/AwayCallHome.cs` | A convoy's own radio answers through Vehicle Framework's tie-in; any other caravan by its best hand-held and the relays. **A voice is needed**: Morse and digital messages do not count, and a convoy must stand still |
+| Can a caravan talk home? | `Services/AwayCallHome.cs` | A convoy's own radio answers through Vehicle Framework's tie-in; any other caravan by the radios its people carry (since 0.169.0 every kind, with an antenna pointed at the sky once it stops) and the relays. **A voice is needed**: Morse and digital messages do not count, and a convoy must stand still |
 | Who sits with them | `JointJourneys.Speaker` | The colonist of that caravan who can talk and knows most of research |
 | The case | `Things/JointCase.cs`, `Defs/Radio/JointResearch.xml` | One thing, worth nothing, 2 kg, which names its town. The round itself stays in the colony's books: the case only points to it |
 | By gift | `Services/JointSamplesGiftPatch.cs` | The patch J3 made for samples also takes the case out of what lands |

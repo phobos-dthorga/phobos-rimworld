@@ -1,7 +1,8 @@
 # Talking to orbit: antennas, sets and satellites (3 Dec 2026)
 
 **Status (3 Dec 2026):** slice 1 (SG1 to SG5) is **in the game since Radio Framework 0.163.0**
-([as built](#slice-1-as-built-radio-framework-01550-and-01630-3-dec-2026)), with the sky antenna and the tracking beam in two models each. SG6 to SG15 are designed and wanted soon; none is built. Nothing is tested in game.
+([as built](#slice-1-as-built-radio-framework-01550-and-01630-3-dec-2026)), with the sky antenna and the tracking beam in two models each. **Slice 2 (SG6 to SG8) is built in 0.169.0**, the manpack and the dome waiting for the owner's picks of their pictures ([as built](#slice-2-as-built-radio-framework-01690-framework-04180-vehicles-01400-3-dec-2026)).
+SG9 to SG15 are designed and wanted soon; none is built. Nothing is tested in game.
 
 The owner, 3 Dec 2026: **"We need gear/upgrades/equipment/etc that makes it easier to talk with orbital bodies!"** Then, to the agent's ten
 suggestions and its question whether antennas should hear differently overhead: **"I want all of these built! Regarding your question on
@@ -200,6 +201,53 @@ Each beam turns about its hub's place in its own try (`turns_about`), and their 
 
 **Tests in game**: rows 1057 to 1061, 1087 and 1088 of the [test pass](in-game-test-pass.md).
 
+## Slice 2 as built (Radio Framework 0.169.0, Framework 0.418.0, Vehicles 0.140.0, 3 Dec 2026)
+
+**The manpack's and the dome's Defs are in folders of their own, `RoadSky` and `Mods/VehicleFramework/RoadSky`, which `LoadFolders.xml` lists once their pictures are in.** The beam is loaded.
+
+The owner: **"Go for Slice 2, and the US$0.24 is okay"** [O]. The figures are the table's above; a test holds the shipped Defs to the geostationary satellite 40° up: the manpack 9 to 11 dB to
+spare, the dome 7 to 9, the hand-held's beam short of 6 (`CarriedSkyGearTests`).
+
+| Part | Where | How it works |
+| --- | --- | --- |
+| What is pointed | `Services/SkyGear.cs`: `SkyGear`, `SkyGearExtension`, `HandSkyGear`; `RadioEndpoint.PointAtSky` | An end is told it points an antenna at the sky. Only links to and from orbit read it (`SkyAntennas`) |
+| The manpack (SG6) | `RoadSky/Defs/SatelliteManpack.xml`; `skyAtRest` on the radio | 20 W, 12 dBi circular at rest; a short whip of 0 dBi always |
+| The hand-pointed beam (SG8) | `SkyGear/Defs/HandSkyGear.xml`; `SkyGearExtension` on the item | 10 dBi, linear, for the caravan's most powerful VHF or UHF hand-held. One beam serves one hand-held |
+| A caravan on foot | `CaravanRadios.Ends` | One of each kind of radio worn or packed, a kind another outdoes left out. At rest, with the gear above. Before it only the most powerful counted |
+| Somebody on a map (SG6, SG8) | `StandingSets` in `PhobosRadio.Vehicles` | On a map no station serves, a colonist with the gear is a gateway of their own, as a dual-band vehicle is for others. `ConvoyRemoteReach.GatewayOf` chooses |
+| The dome (SG7) | `SatelliteDome`; `PhobosFitting_SatelliteDome` | Fitted, standing and powered, it is added to the dual-band radio's end wherever one is made (`VehicleVoice.EndOf`): reach home, relays, crewless trucks, a parked vehicle |
+| Its mount | `SatelliteDomeMount`, VS19 of [the vehicle standard](vehicle-standard.md) | One part after all others. **`lastOrder` is new**: a part added last to a loadout others build on would have moved the trawler's own last parts in a save |
+
+**Where it differs from the table above** [A], for the owner to revise:
+
+- **The manpack works on the move as an ordinary 70 cm radio** on its short whip. The table says it works only at rest; that holds for its antenna.
+- **On a map the manpack serves somebody at work in one place**, so tending by advice works. The beam serves only somebody idle, drafted or not. Neither works under a roof.
+- **The dome has a mount of its own**, not the roof mount, which boats and military vehicles lack. It asks for 2,000 kg and up.
+- **An HF manpack no longer silences the hand-held beside it** in a caravan. It did so before because only the most powerful radio counted.
+- **Without Vehicle Framework** a caravan's own line home is not worked out, as before; its calls to factions are.
+
+**Costs, weights, work, skills and research** are all [A]: manpack 50 steel, 5 components, 7 kg, Crafting 7, software radio; beam 20 steel, 1 kg, Crafting 4, local radio; dome 40 steel, 4
+components, 30 kg, 5 A at 12 V, skill 6, software radio.
+
+**Cost to run** (by reading the code; not measured): a caravan's ends are gathered when its reach is asked, as before, and each more kind of radio is one more end in the relay search. On a map of
+the player's that is no home, each colonist's gear is looked over every 250 ticks, and the search runs for those who have any. The dome is a few lookups when its radio's end is made.
+**Nothing runs every tick.**
+
+**Other factions' vehicles**: a raider's vehicle has the mount, empty, and no dome is ever made for it. A captured one takes a dome like any other.
+
+**Risk**: none beyond the gear's own cost, and no setting. **No setting was added.**
+
+**Pictures**: `assets/phobos-radio/requests/orbit-gear-2-paid.json`, the manpack and the dome at two tries each; US$0.218 of the US$0.24 was spent. The beam's was put together for nothing from the
+picked tracking beam (`compose_hand_beam.py`).
+
+**The dome is drawn on any vehicle it is fitted to** [O: the owner's rule of the same day, that an upgrade and the picture agree]. `PhobosFittingPictureExtension` (D'thorga Framework) gives every design
+that can take the fitting one small picture of it, turned with the vehicle. Its places on 52 vehicles of the owner's game were read from each one's own picture [A]: the cab or car roof, the trawler's
+foredeck, the deck behind a turret. Any other vehicle has it on its middle line, ahead of the middle, or behind it where there is a turret. It stays on the middle line because many vehicles face west
+by a mirror image. Not looked at yet: the dome over a roof tent or cab armour, and under a tank's gun turned to the rear. **The fittings window shows the dome itself, not the vehicle with it on**; a
+picture of the vehicle there is still open.
+
+**Tests in game**: rows 1132 to 1137 of the [test pass](in-game-test-pass.md).
+
 ## Where it goes in the code
 
 | Part | Where | Note |
@@ -234,9 +282,9 @@ Each beam turns about its hub's place in its own try (`turns_about`), and their 
 
 ## Art
 
-**The tracking beam's and the sky antenna's pictures are made and in the game** (0.163.0). In-world art is paid, on the owner's word. The dish, array, manpack, dome and big satellite
-each need a picture, at about US$0.12 for two tries: **about US$0.60 for the five**. The beam, dish and array need the part that turns apart from its stand. The
-hand-pointed beam and the antenna preamplifier need icons only. **Those five are not yet approved.**
+**The tracking beam's and the sky antenna's pictures are made and in the game** (0.163.0). In-world art is paid, on the owner's word. The manpack's and the dome's are made
+(slice 2). The dish, array and big satellite each need a picture, at about US$0.12 for two tries: **about US$0.36 for the three**. The beam, dish and array need the part that turns apart from its stand. **Those
+three are not yet approved.**
 
 ## Choices
 

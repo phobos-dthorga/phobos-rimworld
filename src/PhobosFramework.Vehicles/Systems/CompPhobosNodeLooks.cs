@@ -49,6 +49,8 @@ public class NodeLookSlot
     /// picture that stays put.
     /// </summary>
     public List<string> followsTurrets = new();
+    /// <summary>Made at start-up from a fitting's own picture (<see cref="PhobosFittingPictureExtension"/>), not written in XML.</summary>
+    [Unsaved] internal bool ofFitting;
 }
 
 /// <summary>Pictures that change with what is fitted, on any VehicleDef: each slot shows the first of its looks whose upgrade node or
@@ -166,6 +168,7 @@ public class CompPhobosNodeLooks : VehicleComp
             if (look == null) continue;
             GraphicOverlay overlay = GraphicOverlay.Create(look, Vehicle);
             renderer.AddOverlay(key, overlay);
+            if (slot.ofFitting && Seen.Wants("vehicles.fitting-picture", Vehicle, slot.key)) Seen.Note("vehicles.fitting-picture", Vehicle, Vehicle.LabelShort, slot.key);
             if (slot.followsTurrets.Count == 0) continue;
             following.Add((slot, overlay));
             // A picture that turns with a turret, shown (Framework 0.296.0, row 536): the gun shield.

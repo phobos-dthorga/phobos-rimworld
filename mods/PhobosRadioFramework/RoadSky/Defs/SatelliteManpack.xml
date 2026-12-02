@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The satellite manpack (Radio 0.169.0; docs/development/radio-orbit-gear.md, SG6). Its antenna works only at rest: in a caravan that has stopped, or for somebody
+    standing still in the open on a map no station serves (Phobos.Radio.Services.CaravanRadios.Ends, Phobos.Radio.Vehicles.StandingSets).
+    This folder is loaded once its picture, which the owner picks, is in.
+
+    The 12 dBi with round waves is a real folding crossed Yagi's for UHF satellites (L3Harris's RF-3081-AT001 data sheet, 2.95 kg). Its 20 W, its 3 dB of noise
+    figure and its short whip along the ground are authored, as are its weight, cost, work and skill. Not yet tested in game.
+  -->
+  <ThingDef ParentName="PhobosRadio_HandheldBase">
+    <defName>PhobosRadio_SatelliteManpack</defName>
+    <label>satellite manpack</label>
+    <description>A twenty-watt radio on the 70 cm band, carried on the back, with a folding antenna on a tripod that is set up and pointed at a satellite. A caravan that has stopped, or somebody standing still in the open, reaches a satellite that stands still far above at any hour, and calls home from a third of the world. On the move its antenna is folded away, and it is an ordinary radio on a short whip. Worn on the belt, or packed in a caravan's goods.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/SkyGear/SatelliteManpack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <Mass>7</Mass>
+      <WorkToMake>14000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>50</Steel>
+      <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>PhobosRadio_SoftwareRadio</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <displayPriority>313</displayPriority>
+    </recipeMaker>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_UHF</li>
+        </bands>
+        <mode>PhobosRadio_VoiceFM</mode>
+        <transmitPowerWatts>20</transmitPowerWatts>
+        <noiseFigureDb>3</noiseFigureDb>
+        <antennaGainDbi>0</antennaGainDbi>
+        <antennaHeightMetres>1.5</antennaHeightMetres>
+        <skyGainDbi>12</skyGainDbi>
+        <skyAtRest>true</skyAtRest>
+        <engageSound>PhobosRadio_SquelchHandheld</engageSound>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

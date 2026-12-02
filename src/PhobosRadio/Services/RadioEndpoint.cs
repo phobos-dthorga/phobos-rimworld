@@ -79,15 +79,35 @@ public sealed class RadioEndpoint
     /// How its antenna hears what stands above it, on VHF and up (Radio 0.155.0; <see cref="SkyAntennas"/>): a radio worn or carried is tilted by whoever
     /// holds it, and anything else with an antenna of its own stands upright.
     /// </summary>
-    public Physics.SkyShape SkyShape { get; init; }
+    public Physics.SkyShape SkyShape { get; internal set; }
     /// <summary>Its antenna's gain toward the sky, in dBi, where it has one of its own (a sky antenna, an aircraft's on its back); null for its gain as it is.</summary>
-    public float? SkyGainDbi { get; init; }
+    public float? SkyGainDbi { get; internal set; }
     /// <summary>How much less a sky antenna hears at the horizon than overhead, in dB.</summary>
     public float SkyEdgeLossDb { get; init; }
     /// <summary>Whether its antenna sends and hears round waves, as satellites do, rather than straight ones.</summary>
-    public bool Circular { get; init; }
+    public bool Circular { get; internal set; }
     /// <summary>Whether its antenna looks up, and so hears the cold sky rather than the warm ground.</summary>
-    public bool LooksUp { get; init; }
+    public bool LooksUp { get; internal set; }
+    /// <summary>The noise figure of a receiving amplifier at the antenna it points at the sky, in dB (Radio 0.169.0: the satellite dome); null for its radio's.</summary>
+    public float? SkyNoiseFigureDb { get; private set; }
+
+    /// <summary>The noise figure it hears the sky with, in dB, before any preamplifier fitted at a mast's antenna.</summary>
+    public double NoiseFigureTowardSkyDb => SkyNoiseFigureDb ?? NoiseFigureDb;
+
+    /// <summary>
+    /// Points an antenna at the sky from this end (Radio 0.169.0, SG6 to SG8: a manpack's at rest, a hand-pointed beam, a vehicle's dome). Links along the ground
+    /// read nothing of it. Returns this end, so whoever builds it can say so at once; nothing given changes nothing.
+    /// </summary>
+    public RadioEndpoint PointAtSky(SkyGear? gear)
+    {
+        if (gear is not { } antenna) return this;
+        SkyGainDbi = antenna.GainDbi;
+        Circular = antenna.Circular;
+        SkyNoiseFigureDb = antenna.NoiseFigureDb;
+        SkyShape = Physics.SkyShape.Even;
+        LooksUp = true;
+        return this;
+    }
     /// <summary>The gain of a preamplifier at its antenna, in dB; 0 for none.</summary>
     public float AntennaPreampDb { get; init; }
 
@@ -149,9 +169,11 @@ public sealed class RadioEndpoint
         Mode = radio.Mode;
         Kind = radio.Kind;
         AntennaLabel = antennaLabel;
-        SkyGainDbi = radio.Props.skyGainDbi;
-        Circular = radio.Props.skyGainDbi != null;
-        SkyShape = radio.Props.skyGainDbi != null || radio.parent.def.IsApparel ? Physics.SkyShape.Even : Physics.SkyShape.Upright;
+        // A sky antenna that is set up by hand is added by whoever knows the radio is at rest (PointAtSky).
+        bool ownSky = radio.Props.skyGainDbi != null && !radio.Props.skyAtRest;
+        SkyGainDbi = ownSky ? radio.Props.skyGainDbi : null;
+        Circular = ownSky;
+        SkyShape = ownSky || radio.parent.def.IsApparel ? Physics.SkyShape.Even : Physics.SkyShape.Upright;
     }
 
     /// <summary>What this end brings to a link on a band.</summary>

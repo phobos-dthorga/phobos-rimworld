@@ -13,6 +13,14 @@ tested in game unless an entry says the owner tested it.
   the guide's. The Workshop draft's tested line and trailers are brought into step. Nothing in play changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.140.0] - 2026-12-03 - Draft
+
+A satellite dome mount on the Busbar and the Goat DE2 (D'thorga Radio Framework 0.169.0). Needs D'thorga Framework 0.418.0. Not yet tested in game.
+
+### Added
+
+- **The Busbar generator set and the Goat DE2 locomotive have the dome mount** other land vehicles gain in D'thorga Framework 0.418.0, after every other part, so one in a save keeps its parts.
+
 ## [0.139.0] - 2026-12-03 - Draft
 
 A slow-scan bay on the Busbar and the Goat DE2 (the owner's word of 3 Dec 2026). Not yet tested in game.

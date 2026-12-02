@@ -46,15 +46,25 @@ public sealed class ConvoyRemoteReach : IRemoteReachSource
         }
     }
 
-    /// <summary>A map where a dual-band vehicle stands is worth looking at for advice, though no station is there.</summary>
-    public bool Serves(Map map) => !map.IsPlayerHome && CrossBand.AnyOn(map);
+    /// <summary>A map where a dual-band vehicle stands, or somebody with a satellite manpack, is worth looking at for advice, though no station is there.</summary>
+    public bool Serves(Map map) => !map.IsPlayerHome && (CrossBand.AnyOn(map) || StandingSets.AnyOn(map));
+
+    /// <summary>
+    /// What a person on a map no station serves talks home through (Radio 0.169.0): the dual-band vehicle their hand-held reaches, where that gets home; else
+    /// what they point at the sky themselves; else the vehicle all the same, for a call to somebody nearer than home. Null with neither.
+    /// </summary>
+    internal static CrossBand.Gateway? GatewayOf(Pawn pawn)
+    {
+        CrossBand.Gateway? vehicle = CrossBand.For(pawn);
+        return vehicle != null && FirstHome(vehicle) != null ? vehicle : StandingSets.For(pawn) ?? vehicle;
+    }
 
     /// <summary>
     /// A person's end between world tiles, for a call that searches its own chain (radio-elmer's faction doctors): a convoy's radio, or the
     /// dual-band vehicle a spawned colonist's hand-held reaches on a map no station serves; null with neither.
     /// </summary>
     public static RelayNode? WorldEndOf(Pawn pawn) =>
-        pawn.Spawned ? CrossBand.For(pawn)?.WorldEnd
+        pawn.Spawned ? GatewayOf(pawn)?.WorldEnd
         // Radio 0.92.0: a convoy with no VHF radio calls from its vehicles' HF set.
         : pawn.GetCaravan() is { } convoy ? ConvoyReachSource.ConvoyEnds(convoy).FirstOrDefault() ?? VehicleHf.ConvoyNode(convoy)
         : FlightRadio.FlightOf(pawn) is { } flight ? FlightRadio.Ends(flight).FirstOrDefault() : null;
@@ -69,43 +79,44 @@ public sealed class ConvoyRemoteReach : IRemoteReachSource
     {
         if (!pawn.Spawned)
             return pawn.GetCaravan() is { } convoy ? AwayCalls.Ends(convoy) : FlightRadio.FlightOf(pawn) is { } flight ? FlightRadio.Ends(flight) : null;
-        if (CrossBand.For(pawn) is not { } gateway) return null;
+        if (GatewayOf(pawn) is not { } gateway) return null;
         var ends = new List<RelayNode> { gateway.WorldEnd };
-        if (VehicleHf.GatewayNode(gateway.Vehicle, out _) is { } hf) ends.Add(hf);
+        if (gateway.Vehicle is { } vehicle && VehicleHf.GatewayNode(vehicle, out _) is { } hf) ends.Add(hf);
         return ends;
     }
 
     /// <summary>Radio 0.26.0: the person's end between tiles for another faction's doctor, with the hand-held's hop to a cross-band vehicle.</summary>
     public (RelayNode End, double HopMarginDb)? WorldEnd(Pawn pawn)
     {
-        if (pawn.Spawned) return CrossBand.For(pawn) is { } gateway ? (gateway.WorldEnd, gateway.MapMarginDb) : null;
+        if (pawn.Spawned) return GatewayOf(pawn) is { } gateway ? (gateway.WorldEnd, gateway.MapMarginDb) : null;
         return WorldEndOf(pawn) is { } end ? (end, double.PositiveInfinity) : null;
     }
 
-    /// <summary>The first colony each gateway vehicle reaches, kept a tenth of a game hour, as a convoy's reach is: a call's look asks often.</summary>
+    /// <summary>The first colony each gateway reaches, by the vehicle or the person who carries it, kept a tenth of a game hour, as a convoy's reach is: a call's look asks often.</summary>
     const int KeepTicks = 250;
-    static readonly Phobos.Framework.Persistence.TickCache<VehiclePawn, ReachedHome?> firstKept = new(KeepTicks, 64);
+    static readonly Phobos.Framework.Persistence.TickCache<Pawn, ReachedHome?> firstKept = new(KeepTicks, 64);
 
     /// <summary>The first colony a gateway vehicle reaches, as last worked out, while fresh; never searches (Radio 0.34.0: the mood reads it).</summary>
     public static ReachedHome? KeptFirstHome(CrossBand.Gateway gateway) =>
-        firstKept.TryGet(gateway.Vehicle, out var first, KeepTicks * 2) ? first : null;
+        firstKept.TryGet(gateway.Carrier, out var first, KeepTicks * 2) ? first : null;
 
     /// <summary>The first colony a gateway vehicle reaches, searched when the kept answer is stale.</summary>
     // Radio 0.90.0 (docs/development/radio-vehicle-hf.md): where its VHF finds no way home, the vehicle's HF set passes the call on.
     internal static ReachedHome? FirstHome(CrossBand.Gateway gateway) =>
-        firstKept.Get(gateway.Vehicle, vehicle => ConvoyReachSource.ChainHome(new[] { gateway.WorldEnd }, null, vehicle) ?? VehicleHf.HomeThrough(vehicle));
+        firstKept.Get(gateway.Carrier, carrier => ConvoyReachSource.ChainHome(new[] { gateway.WorldEnd }, null, carrier)
+            ?? (carrier is VehiclePawn vehicle ? VehicleHf.HomeThrough(vehicle) : null));
 
     /// <summary>Radio 0.141.0: the station that takes a person's call at the colony their gateway vehicle reaches first, from the kept answers.</summary>
-    public Thing? Station(Pawn pawn) => pawn.Spawned && CrossBand.For(pawn) is { } gateway ? FirstHome(gateway)?.Station : null;
+    public Thing? Station(Pawn pawn) => pawn.Spawned && GatewayOf(pawn) is { } gateway ? FirstHome(gateway)?.Station : null;
 
     static IEnumerable<RemoteHome> ThroughGateway(Pawn pawn)
     {
-        if (CrossBand.For(pawn) is not { } gateway) yield break;
+        if (GatewayOf(pawn) is not { } gateway) yield break;
         if (FirstHome(gateway) is not { } first) yield break;
         yield return new RemoteHome(System.Math.Min(gateway.MapMarginDb, first.MarginDb), first.Home);
         foreach (Map colony in Find.Maps.Where(map => map.IsPlayerHome && map != first.Home).ToList())
         {
-            if (ConvoyReachSource.ChainHome(new[] { gateway.WorldEnd }, colony, (gateway.Vehicle, colony)) is { } other)
+            if (ConvoyReachSource.ChainHome(new[] { gateway.WorldEnd }, colony, (gateway.Carrier, colony)) is { } other)
                 yield return new RemoteHome(System.Math.Min(gateway.MapMarginDb, other.MarginDb), colony);
         }
     }

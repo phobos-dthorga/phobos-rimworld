@@ -12,6 +12,7 @@ it, load it, and see it work. Everything here is XML; no C# is needed. **The exa
   or air, mass). You write a loadout only to give a vehicle different figures, parts or systems.
 - **A part you add to a vehicle goes last** (`<last>true</last>` on the part's `add`). Vehicle Framework saves a vehicle's parts by
   position; a part added in the middle hands its place's saved health to the next part. **Never insert or reorder parts.**
+  To add one to a loadout that others already build on, give it a higher `<lastOrder>` as well (Framework 0.418.0), so it goes after their last parts too.
 - **Name another mod's vehicles only from a folder loaded with that mod** (`IfModActive` in `LoadFolders.xml`), so players without it
   get no errors.
 - **A misspelt vehicle name is not an error.** A loadout's `vehicleDefs` are plain names: a wrong one matches nothing, silently. Check

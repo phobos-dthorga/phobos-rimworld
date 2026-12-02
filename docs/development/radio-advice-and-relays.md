@@ -290,6 +290,7 @@ flowchart LR
   and crosslinks (step 3) let one satellite hand a call to the next. Every hop is still the link budget's to decide.
 - [Talking to orbit: gear](radio-orbit-gear.md) (slice 1, in the game since Radio 0.163.0): satellites are the relays it is for. Its rule that antennas hear by height
   (SG1) decides each hop between the ground and a satellite, so a satellite relays well only for an antenna that looks up.
+  Since slice 2 (0.169.0) a person on a map no station serves can be a way home by themselves, as a dual-band vehicle is for others (`StandingSets`), and is advised through it.
 - [Life on the air](radio-life-on-the-air.md#repeaters-and-relays-where-each-row-leans-on-them): nets that stay one net through a
   repeater, the roll call, the evening call home, a call for help, a person as a relay, the regional net, and the owner's answer that a
   call nobody hears is solved by repeaters and relays, not a setting (RN2 to RN33).

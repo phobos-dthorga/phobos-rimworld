@@ -28,8 +28,12 @@ public static class CrossBand
     /// <summary>How long one answer for a pawn is kept, in ticks: a tenth of a game hour, as a convoy's reach is.</summary>
     const int KeepTicks = 250;
 
-    /// <summary>A vehicle a hand-held talks home through: the vehicle, the hand-held's link to it, and the vehicle's end between tiles.</summary>
-    public sealed record Gateway(VehiclePawn Vehicle, double MapMarginDb, RelayNode WorldEnd);
+    /// <summary>What a person on a map no station serves talks home through: a vehicle, with the hand-held's link to it and the vehicle's end between tiles; or
+    /// since Radio 0.169.0 the person themselves, with what they point at the sky (<see cref="StandingSets"/>) and no hop before it.</summary>
+    public sealed record Gateway(Pawn Carrier, double MapMarginDb, RelayNode WorldEnd)
+    {
+        public VehiclePawn? Vehicle => Carrier as VehiclePawn;
+    }
 
     static readonly Phobos.Framework.Persistence.TickCache<Pawn, Gateway?> kept = new(KeepTicks, 256);
     static Thing? voiceUnit;
@@ -60,7 +64,7 @@ public static class CrossBand
         if (kept.TryGet(pawn, out Gateway? held)) return held;
         Gateway? found = Search(pawn);
         kept.Set(pawn, found);
-        if (found != null && Seen.Wants("radio.cross-band", pawn)) Seen.Note("radio.cross-band", pawn, found.Vehicle.LabelShort);
+        if (found != null && Seen.Wants("radio.cross-band", pawn)) Seen.Note("radio.cross-band", pawn, found.Carrier.LabelShort);
         return found;
     }
 
@@ -71,7 +75,7 @@ public static class CrossBand
     public static IEnumerable<Pawn> Serving(VehiclePawn vehicle)
     {
         foreach (var entry in kept.Fresh(KeepTicks * 2))
-            if (entry.Value?.Vehicle == vehicle && entry.Key.Spawned) yield return entry.Key;
+            if (entry.Value?.Carrier == vehicle && entry.Key.Spawned) yield return entry.Key;
     }
 
     /// <summary>
@@ -131,7 +135,7 @@ public static class CrossBand
             if (LinkBudgetService.Evaluate(map, handEnd, vehicleEnd, net.Noise, rules, RadioMod.Settings.metresPerCell) is not { } link
                 || link.MarginDb < rules.marginalDb) continue;
             if (best != null && link.MarginDb <= best.MapMarginDb) continue;
-            var worldEnd = new RelayNode(RadioEndpoint.BuiltIn(vehicle, vehicle.Position, voice), map.Tile, vehicle.LabelShort, vehicle,
+            var worldEnd = new RelayNode(VehicleVoice.EndOf(vehicle, voice), map.Tile, vehicle.LabelShort, vehicle,
                 SiteMetres: RelayNode.SiteOf(map.Tile));
             best = new Gateway(vehicle, link.MarginDb, worldEnd);
         }
@@ -141,7 +145,7 @@ public static class CrossBand
 
 /// <summary>
 /// Keeps the cross-band answers fresh on a map of the player's that is not a home (Radio 0.34.0): every 250 ticks, only where a dual-band
-/// vehicle stands. Cost: nothing elsewhere; there, one map link budget per colonist with a hand-held for each such vehicle, and the vehicle's
+/// vehicle stands; and since Radio 0.169.0 those of people with something to point at the sky. Cost: nothing at a home; elsewhere a look over people's gear; there, one map link budget per colonist with a hand-held for each such vehicle, and the vehicle's
 /// world chain kept as for advice. Saves nothing.
 /// </summary>
 public sealed class MapComponent_PhobosCrossBand : MapComponent
@@ -152,6 +156,7 @@ public sealed class MapComponent_PhobosCrossBand : MapComponent
     {
         if (Find.TickManager.TicksGame % 250 != 137) return;
         CrossBand.Refresh(map);
+        StandingSets.Refresh(map);
     }
 }
 
@@ -166,11 +171,16 @@ public class CompPhobosCrossBand : ThingComp
 {
     public override string? CompInspectStringExtra()
     {
-        if (parent is not VehiclePawn vehicle || !vehicle.Spawned || !CrossBand.Fitted(vehicle)) return null;
+        if (parent is not VehiclePawn vehicle || !vehicle.Spawned) return null;
+        bool radio = CrossBand.Fitted(vehicle);
+        // Radio 0.169.0 (SG7): its satellite dome, or the one thing it waits for.
+        string? dome = SatelliteDome.On(vehicle) == null ? null : (radio ? "PhobosRadioSky_DomeWorks" : "PhobosRadioSky_DomeNeedsRadio").Translate().Resolve();
+        if (!radio) return dome;
         var serving = CrossBand.Serving(vehicle).Select(p => p.LabelShort).ToList();
-        if (serving.Count == 0) return null;
+        if (serving.Count == 0) return dome;
         if (Seen.Wants("radio.cross-band-serving", vehicle)) Seen.Note("radio.cross-band-serving", vehicle, serving.Count + " people");
-        return "PhobosRadio_CrossBandServing".Translate(serving.ToCommaList(useAnd: true).Named("PEOPLE")).Resolve();
+        string line = "PhobosRadio_CrossBandServing".Translate(serving.ToCommaList(useAnd: true).Named("PEOPLE")).Resolve();
+        return dome == null ? line : dome + "\n" + line;
     }
 }
 

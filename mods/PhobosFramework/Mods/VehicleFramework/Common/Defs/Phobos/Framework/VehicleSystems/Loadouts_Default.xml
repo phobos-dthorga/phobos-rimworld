@@ -625,6 +625,24 @@
           <last>true</last>
         </add>
       </li>
+      <li>
+        <!-- Framework 0.418.0 (docs/development/radio-orbit-gear.md, SG7; the vehicle standard's VS19): a mount on the roof or a mast for the
+             Radio Framework's satellite dome. lastOrder puts it after every part already added last, a loadout's own among them, so a saved
+             vehicle keeps its parts where they were. Health and hit weights the HF antenna mount's. -->
+        <role>SatelliteDomeMount</role>
+        <add>
+          <key>PhobosSatelliteDomeMount</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>satellite dome mount</label>
+          <health>15</health>
+          <depth>External</depth>
+          <hitWeight>0.15</hitWeight>
+          <hitWeightCE>6</hitWeightCE>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+          <lastOrder>1</lastOrder>
+        </add>
+      </li>
     </partRoles>
     <!-- Framework 0.356.0 (docs/development/vehicle-standard.md, VS3; the owner's card of 27 Nov 2026: military vehicles come with a
          radio): an armed land vehicle, or one whose loadout is rated military, leaves the factory with the dual-band voice radio in its
@@ -1638,6 +1656,25 @@
           <hitWeightCE>6</hitWeightCE>
           <cellsOf>Engine</cellsOf>
           <last>true</last>
+        </add>
+      </li>
+      <li>
+        <!-- Framework 0.418.0 (docs/development/radio-orbit-gear.md, SG7; the vehicle standard's VS19): a mount on the roof or a mast for the
+             Radio Framework's satellite dome. lastOrder puts it after every part already added last, a loadout's own among them, so a saved
+             vehicle keeps its parts where they were. Health and hit weights the HF antenna mount's. Not on a submarine. -->
+        <role>SatelliteDomeMount</role>
+        <notOnSubmersibles>true</notOnSubmersibles>
+        <add>
+          <key>PhobosSatelliteDomeMount</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>satellite dome mount</label>
+          <health>15</health>
+          <depth>External</depth>
+          <hitWeight>0.15</hitWeight>
+          <hitWeightCE>6</hitWeightCE>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+          <lastOrder>1</lastOrder>
         </add>
       </li>
     </partRoles>

@@ -1,0 +1,48 @@
+[
+ {
+  "name": "satellite-manpack",
+  "title": "Satellite manpack (PhobosRadio_SatelliteManpack)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Manpack.png",
+    "role": "our approved HF manpack radio from the same game: match its camera, outline weight, shading, palette and finish exactly; draw a DIFFERENT, smaller radio with a different antenna"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_SatelliteManpack, a worn 70 cm set with a folding antenna on a tripod (docs/development/radio-orbit-gear.md, SG6)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteManpack.png",
+   "size": "an item drawn on one cell, at most 128 px; requested at 1024",
+   "why": "an item lying in the game world, so the paid service; approved by the owner on 3 Dec 2026, up to US$0.24 for the two: \"Go for Slice 2, and the US$0.24 is okay\"",
+   "note": "it must not be taken for the HF manpack beside it on a shelf: the crossed antenna folded across its front says which it is"
+  },
+  "prompt": "GAME ITEM SPRITE. One single object seen from above at a slight angle, centred, like an item lying on the ground in a top-down strategy game.\n\nCreate an ORIGINAL game item sprite for a military-style satellite radio carried on the back. Image 1 is our approved HF manpack radio from the same game: match its camera, outline weight, shading, palette and finish exactly, but draw a DIFFERENT, plainly distinguishable object.\n\nDraw ONLY the object, alone on a plain pure white background, filling about 80 percent of the canvas. Square canvas.\n\nA compact sand-tan radio box in a canvas carrying frame with two padded shoulder straps, with two round knobs and one connector on its front. Strapped upright along its right side and standing well above it: a small folding satellite antenna, one straight pale-grey boom with five pairs of short straight metal rods crossing it like plus signs, each pair smaller towards the top. Strapped along its left side: a small folded black tripod. A short coil of black cable joins the antenna to the box. One small faded safety-orange tag on the antenna's tip.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted sand, black and steel colours, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo dish, no telephone handset, no text, letters, numbers, logos, labels, people, animals or ground. No shadow outside the object."
+ },
+ {
+  "name": "satellite-dome",
+  "title": "Satellite dome for vehicles and boats (PhobosFitting_SatelliteDome)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "art_plan": {
+   "item": "PhobosFitting_SatelliteDome, its picture in the fittings window and as laid on our vehicles' roofs (docs/development/radio-orbit-gear.md, SG7)",
+   "ships_as": "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SatelliteDome.png",
+   "size": "about a metre across, under one cell, on a roof; also an icon; requested at 1024",
+   "why": "drawn on vehicles in the game world, so the paid service; a part that sits on a vehicle is drawn alone on white (assets/AGENTS.md); approved by the owner on 3 Dec 2026, up to US$0.24 for the two: \"Go for Slice 2, and the US$0.24 is okay\"",
+   "note": "seen from straight above and round, so one picture serves every facing; the dome's middle must be the canvas centre"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite for a satellite antenna dome that bolts to the roof of a truck or the mast of a boat, seen from straight above.\n\nSeen from above: one smooth closed off-white fibreglass dome, a perfect circle, its middle at the exact centre of the canvas, with two soft rings of shading and one small highlight that show it is rounded like half a ball; a thin dark seam all round near its edge; beneath it, showing only as a narrow border, a round grey steel mounting ring with eight evenly spaced bolts and four short square feet sticking out at the diagonals; one small faded safety-orange stripe on the ring at the top of the canvas. Square canvas, plain pure white background. The object is about 85 percent of the canvas width.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, off-white and muted greys with one small faded safety-orange accent, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo dish, rods, vehicle, roof, people, text, letters, numbers, logos, lamps or holes. No ground, shadow outside the object, perspective or tilt."
+ }
+]

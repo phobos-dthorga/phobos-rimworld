@@ -408,7 +408,8 @@ trade talks. Nothing to press: it happens by itself when both are in radio touch
   station's desk** if they carry no radio.
 - **Who is helped**: a colonist wearing a hand-held in touch with a station, or anyone in a **convoy whose radio reaches home**, or
   (from 0.25.0) a colonist with a hand-held **on a camp, site or ambush map** within reach of a vehicle of yours with the **dual-band
-  radio** fitted, when that vehicle reaches home.
+  radio** fitted, when that vehicle reaches home, or (from 0.169.0) one there whose own
+  [antenna for the sky](#satellites-on-the-road-from-01690) reaches it.
 - **How much**: the carer works as if **half the gap** to the adviser's skill were closed, a **quarter** on a marginal link, a little
   slower while every step is spoken. A Medicine 3 colonist talked through by a Medicine 16 doctor works as Medicine 9. The carer's
   stat card shows the help.
@@ -1092,7 +1093,31 @@ or set **How fast a data link runs** to **One speed** to have it as before.
   far from your machines. It helps most on 70 cm. It takes the place of the desk's preamplifier; the two do not add up. **It gains nothing beside a loud machine**, whose noise arrives
   with the signal, and sending still loses what the cable takes.
 - **Hand-helds lose little**: whoever holds one tilts it at the satellite. Aircraft have an antenna of their own for it.
+- **Away from home** there are three more: see [satellites on the road](#satellites-on-the-road-from-01690).
 - **Would you rather keep every antenna alike?** Set **How fast a data link runs** to **One speed**. It also makes data simpler and slower.
+
+### Satellites on the road (from 0.169.0)
+
+**The manpack and the dome are not in the game yet**: they come with their pictures. The hand-pointed beam is.
+
+**A traveller with the right antenna calls home by satellite, from far beyond any mast.** Nothing to press: the caravan's line says when home is in reach, and how.
+
+| What | For | Works | Reaches a geostationary satellite |
+| --- | --- | --- | --- |
+| **Satellite manpack** (50 steel, 5 components, after **software radio**) | Anyone on foot; worn on the belt or packed in the caravan | **Only at rest**: the caravan has stopped, or the wearer stands or works in one place | **Yes**, at any hour |
+| **Satellite dome** (40 steel, 4 components, after **software radio**) | Land vehicles and boats of 2,000 kg and up, **beside a working dual-band radio** | On the move too. About 5 A on the battery | **Yes** |
+| **Hand-pointed beam** (20 steel, after **local radio**) | A VHF or UHF hand-held | **Only at rest, with both hands free**: somebody at work cannot point it | No: low satellites only |
+
+- **Home must reach the satellite too.** For a geostationary one, that is a [tracking beam](#antennas-for-the-sky-from-01630). The satellite's own line on the world map says whom it hears.
+- **A low satellite must be over both of you** at that moment. With a geostationary one there is no waiting.
+- **On a camp or a site**, somebody with a manpack in the open reaches home by themselves, and can be advised while they tend. **A roof overhead stops it.** Point at their radio button:
+  it says what the antenna waits for, or which home it reaches.
+- **The beam goes in the inventory**, or in the caravan's goods, beside a hand-held. One beam serves one hand-held.
+- **The manpack on the move** is an ordinary 70 cm radio on a short whip.
+- **The dome goes on the satellite dome mount**, a row of its own in [Fittings and tunes](vehicle-workshop.md). The vehicle's pane says so when it lacks its radio. The dome shows on
+  the vehicle: on its roof, its foredeck, or behind its turret.
+- **A caravan now calls with every kind of radio it carries**, so a hand-held still reaches a nearby mast when somebody also has an HF manpack.
+- Not yet tested in game.
 
 ### Satellites (from 0.101.0, no DLC needed)
 
@@ -1114,7 +1139,8 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 - **Satellites in sight of each other pass calls on**, so several on different headings can carry a call round the world.
 - **Four kinds of satellite**: the first (an FM repeater: **one conversation at a time**, shared by up to five calls), the **linear-transponder** satellite (**8
   conversations at once**), and, after its own research, the **geostationary** satellite: it hangs still over the equator and is **always up** for
-  about a third of the world, but it is so far away that a **hand-held cannot reach it**; use a station with a good aerial. **An
+  about a third of the world, but it is so far away that a **hand-held cannot reach it**; use a tracking beam at home, and a
+  [satellite manpack or dome](#satellites-on-the-road-from-01690) away from it. **An
   aircraft in flight reaches it with its own radio** (from 0.139.0), and so home from far beyond its own reach, as long as a UHF
   station at home reaches the satellite. The fourth, the **mail satellite** (from 0.144.0), passes no calls on: it carries [mail](#satellite-mail-from-01440). The
   silo launches whichever kind it was loaded with (its inspect text says which).

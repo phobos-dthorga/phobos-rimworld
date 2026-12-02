@@ -399,11 +399,8 @@ public static class RadioDuties
     /// <summary>A reach kept for a game hour, else worked out now and kept.</summary>
     static bool Kept(RadioDuty duty, object from, Func<bool> work) => duty.Reach.Get(from, _ => work());
 
-    /// <summary>The caravan's radio ends, from the vehicles tie-in when it is loaded (its vehicles' sets), else its best hand-held.</summary>
-    public static Func<Caravan, IReadOnlyList<RelayNode>> CaravanEnds = caravan =>
-        CaravanRadios.BestHandheld(caravan) is { } handheld
-            ? new[] { new RelayNode(RadioEndpoint.BuiltIn(handheld.parent, IntVec3.Zero, handheld), caravan.Tile, caravan.LabelCap, caravan, SiteMetres: RelayNode.SiteOf(caravan.Tile)) }
-            : Array.Empty<RelayNode>();
+    /// <summary>The caravan's radio ends, from the vehicles tie-in when it is loaded (its vehicles' sets), else its people's own radios.</summary>
+    public static Func<Caravan, IReadOnlyList<RelayNode>> CaravanEnds = caravan => CaravanRadios.Ends(caravan, atRest: caravan.pather is not { MovingNow: true });
 
     static bool CaravanReaches(RadioDuty duty, Caravan caravan) => Kept(duty, caravan, () =>
     {

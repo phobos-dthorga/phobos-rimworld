@@ -16,6 +16,23 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.418.0] - 2026-12-03 - Draft
+
+A mount for a satellite dome on land vehicles and boats, and fittings that are drawn on any vehicle, for D'thorga Radio Framework 0.169.0. Not yet tested in game.
+
+### Added
+
+- **A satellite dome mount** on every land vehicle and boat with our systems, submarines and unpowered trailers left out. It stays empty until a dome is fitted.
+
+### Save compatibility
+
+- The mount goes after every other part, so a vehicle in a save keeps its parts and their damage as they were.
+
+### For modders
+
+- PhobosFittingPictureExtension on a fitting draws one small picture on any vehicle while it is fitted, turned with it, at places you give or one worked out.
+- A part added last can say its lastOrder: higher numbers go after lower ones, whatever loadout they come from. Use it for a part added to a loadout that others build on.
+
 ## [0.417.0] - 2026-12-03 - Draft
 
 The sums for work that is read out by voice (for the radio's joint research, 3 Dec 2026). Not yet tested in game.

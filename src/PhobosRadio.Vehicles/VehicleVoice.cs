@@ -31,28 +31,34 @@ public static class VehicleVoice
 
     /// <summary>One of a vehicle's voice radios as an end between tiles, its aerial on a mast of this height when that is higher.</summary>
     public static RadioEndpoint EndOf(VehiclePawn vehicle, CompRadio radio, float mastMetres = 0f) =>
-        new(vehicle, vehicle.Spawned ? vehicle.Position : IntVec3.Zero, radio, radio.Props.bands, System.Math.Max(mastMetres, radio.Props.antennaHeightMetres), radio.Props.antennaGainDbi, NoFeedline,
+        new RadioEndpoint(vehicle, vehicle.Spawned ? vehicle.Position : IntVec3.Zero, radio, radio.Props.bands, System.Math.Max(mastMetres, radio.Props.antennaHeightMetres), radio.Props.antennaGainDbi, NoFeedline,
             vehicle.LabelShort)
         {
             // Radio 0.113.0: its built-in antenna's own figures by band, as a hand-held's.
             GainByBand = RadioEndpoint.BuiltInGains(radio.Props),
-        };
+        }.PointAtSky(radio == CrossBand.Voice ? SatelliteDome.On(vehicle) : null);   // Radio 0.169.0, SG7: the dual-band radio's dome, for the sky alone.
 
     /// <summary>
     /// The convoy's vehicles' voice radios as ends, the strongest first: one of each kind of radio, since they all stand on one tile, on a
-    /// vehicle with the repeater kit where one has it. Empty with none.
+    /// vehicle with the repeater kit where one has it. Since Radio 0.169.0 a radio beside a satellite dome is a kind of its own. Empty with none.
     /// </summary>
     public static List<RelayNode> ConvoyNodes(Caravan convoy, float mastMetres)
     {
         var nodes = new List<RelayNode>();
         if (convoy is not VehicleCaravan vehicles) return nodes;
-        var best = new Dictionary<CompProperties_Radio, (VehiclePawn Vehicle, CompRadio Radio, bool Repeats)>();
+        var best = new Dictionary<(CompProperties_Radio Kind, bool Dome), (VehiclePawn Vehicle, CompRadio Radio, bool Repeats)>();
         foreach (VehiclePawn vehicle in vehicles.VehiclesListForReading)
         {
             bool repeats = VehicleRadios.Repeats(vehicle);
             foreach (CompRadio radio in Of(vehicle))
-                if (!best.TryGetValue(radio.Props, out var held) || repeats && !held.Repeats) best[radio.Props] = (vehicle, radio, repeats);
+            {
+                var kind = (radio.Props, radio == CrossBand.Voice && SatelliteDome.On(vehicle) != null);
+                if (!best.TryGetValue(kind, out var held) || repeats && !held.Repeats) best[kind] = (vehicle, radio, repeats);
+            }
         }
+        // With a dome in the convoy, the same radio without one adds nothing, unless it alone has the repeater kit.
+        foreach (var kind in new List<(CompProperties_Radio Kind, bool Dome)>(best.Keys))
+            if (!kind.Dome && best.TryGetValue((kind.Kind, true), out var domed) && (domed.Repeats || !best[kind].Repeats)) best.Remove(kind);
         if (best.Count == 0) return nodes;
         double site = RelayNode.SiteOf(convoy.Tile);
         foreach (var (vehicle, radio, repeats) in best.Values)

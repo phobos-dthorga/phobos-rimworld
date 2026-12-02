@@ -167,6 +167,19 @@
       ]
     },
     {
+      "line": "VS19",
+      "label": "a satellite dome mount",
+      "status": "built",
+      "kinds": [
+        "land",
+        "boat"
+      ],
+      "poweredOnly": true,
+      "roles": [
+        "SatelliteDomeMount"
+      ]
+    },
+    {
       "line": "VS6",
       "label": "each engine's own fuel feed and fuel pump",
       "status": "built",

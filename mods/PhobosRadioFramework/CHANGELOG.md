@@ -24,6 +24,33 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.169.0] - 2026-12-03 - Draft
+
+Satellites for people on the road (the owner, 3 Dec 2026: "Go for Slice 2"). Needs D'thorga Framework 0.418.0. Not yet tested in game.
+
+### Added
+
+- **The hand-pointed beam**: a light antenna for a hand-held, for low satellites. It takes both hands, so its user must have stopped, with nothing else to do. Too weak for a geostationary
+  satellite. After local radio.
+- **The radio button of somebody away from home** says what their antenna for the sky waits for, or which home it reaches.
+- **Ready, and not yet in the game: the satellite manpack and the satellite dome** for vehicles and boats. Both work in the code; they come into the game with their pictures.
+
+### Changed
+
+- **A caravan's people call with every kind of radio they carry**, not only the most powerful. An HF manpack no longer silences the hand-held beside it.
+
+### Save compatibility
+
+- Safe to add.
+
+### Compatibility and limits
+
+- **Home needs an antenna of its own that reaches the satellite.** For low ones, a sky antenna or a tracking beam does.
+
+### For modders
+
+- A radio's skyAtRest says its skyGainDbi works only at rest. SkyGearExtension makes an item or a fitting an antenna that is pointed at the sky.
+
 ## [0.168.0] - 2026-12-03 - Draft
 
 Research together with towns that keep no radio, and papers that go by road (slice J4 of joint research). Needs D'thorga Framework 0.417.0. Not yet tested in game.

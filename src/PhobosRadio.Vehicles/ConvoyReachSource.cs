@@ -33,15 +33,16 @@ public sealed class ConvoyReachSource : IConvoyReachSource
 
     /// <summary>
     /// Every radio the convoy calls home with, the strongest first: one of each kind its vehicles work (<see cref="VehicleVoice"/>, Radio 0.138.1),
-    /// its aerial at the mast when one is up; with none, the best hand-held worn or packed (Radio 0.44.0; the owner's cards of 27 Nov 2026), held in
-    /// the hand, so no mast lifts it. Empty with no radio. All share one tile and one owner, so a chain takes whichever serves it best.
+    /// its aerial at the mast when one is up; with none, its people's own radios worn or packed (Radio 0.44.0; the owner's cards of 27 Nov 2026), held in
+    /// the hand, so no mast lifts them. Since Radio 0.169.0 a convoy that has stopped also calls from what its people then point at the sky: a satellite
+    /// manpack, or a hand-pointed beam. Empty with no radio. All share one tile and one owner, so a chain takes whichever serves it best.
     /// </summary>
     public static List<RelayNode> ConvoyEnds(Caravan convoy, float mastMetres)
     {
         List<RelayNode> ends = VehicleVoice.ConvoyNodes(convoy, mastMetres);
-        if (ends.Count == 0 && CaravanRadios.BestHandheld(convoy) is { } handheld)
-            ends.Add(new RelayNode(RadioEndpoint.BuiltIn(handheld.parent, IntVec3.Zero, handheld), convoy.Tile, convoy.LabelCap, convoy,
-                SiteMetres: RelayNode.SiteOf(convoy.Tile)));
+        bool atRest = !VehicleMotion.Moving(convoy);
+        if (ends.Count == 0) return CaravanRadios.Ends(convoy, atRest);
+        if (atRest) ends.AddRange(CaravanRadios.Ends(convoy, atRest: true).Where(end => end.End.LooksUp));
         return ends;
     }
 
@@ -150,10 +151,13 @@ public sealed class ConvoyReachSource : IConvoyReachSource
         // Radio 0.90.0 (docs/development/radio-vehicle-hf.md): with no VHF radio and no hand-held, a vehicle's HF set is the convoy's radio.
         if (starts.Count == 0) return VehicleHf.ReachHome(convoy, sayWhy: true);
         RadioRulesDef rules = RadioRulesDef.Current;
-        return HomeReach.Work(convoy, starts, voiceOnly => VehicleHf.ReachHome(convoy, sayWhy: false, voiceOnly),
+        ConvoyReach reach = HomeReach.Work(convoy, starts, voiceOnly => VehicleHf.ReachHome(convoy, sayWhy: false, voiceOnly),
             // Radio 0.40.0: out of voice reach, but a Morse key at each end may still get through, directly. Radio 0.89.0: then weak-signal
             // digital, a modem at each end (docs/development/radio-hf-upgrades.md): in touch, but no speech or advice.
             () => ByMorse(convoy, starts, rules) ?? ByDigital(convoy, rules));
+        // Radio 0.169.0: out of reach on the move, with an antenna its people could point at the sky if they stopped.
+        return !reach.InTouch && VehicleMotion.Moving(convoy) && CaravanRadios.HasSkyGear(convoy)
+            ? reach with { Line = reach.Line + " " + "PhobosRadioSky_StopToSetUp".Translate().Resolve() } : reach;
     }
 
     // ---- Morse (Radio 0.40.0) ----
@@ -345,7 +349,8 @@ public sealed class VehicleRelaySource : IRelaySource
         {
             if (place is VehicleCaravan convoy && convoy.Faction == Faction.OfPlayer && !VehicleMotion.Moving(convoy))
             {
-                foreach (RelayNode end in ConvoyReachSource.ConvoyEnds(convoy)) yield return end;
+                // Its vehicles' radios alone: only a repeater kit passes calls on, and no radio a person carries has one.
+                foreach (RelayNode end in VehicleVoice.ConvoyNodes(convoy, ConvoyRadio.Mast(convoy))) yield return end;
             }
             else if (place is PhobosSlingWreck { IsDepot: true } depot)
             {
@@ -353,7 +358,7 @@ public sealed class VehicleRelaySource : IRelaySource
                 {
                     if (vehicle.Faction != Faction.OfPlayer || !VehicleRadios.Repeats(vehicle)) continue;
                     foreach (CompRadio radio in VehicleVoice.Of(vehicle))
-                        yield return new RelayNode(RadioEndpoint.BuiltIn(vehicle, IntVec3.Zero, radio), depot.Tile, vehicle.LabelShort, vehicle,
+                        yield return new RelayNode(VehicleVoice.EndOf(vehicle, radio), depot.Tile, vehicle.LabelShort, vehicle,
                             Repeater: true, SiteMetres: RelayNode.SiteOf(depot.Tile));
                 }
             }

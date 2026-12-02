@@ -21,7 +21,7 @@ namespace Phobos.Radio.Vehicles;
 public static class ParkedRadio
 {
     /// <summary>What a vehicle's searches keep their answers under: another map, set, antenna or a vehicle that has stopped is asked afresh.</summary>
-    sealed record Origin(VehiclePawn Vehicle, Map Map, VehicleHfSetDef? Set, VehicleHfAntennaDef? Antenna, bool DualBand, bool Moving);
+    sealed record Origin(VehiclePawn Vehicle, Map Map, VehicleHfSetDef? Set, VehicleHfAntennaDef? Antenna, bool DualBand, bool Dome, bool Moving);
 
     /// <summary>Whether this vehicle carries a radio that calls factions from where it stands, working or not.</summary>
     public static bool Offered(VehiclePawn vehicle) =>
@@ -48,7 +48,8 @@ public static class ParkedRadio
     static CallSite Site(CallFrom from, VehiclePawn vehicle, IEnumerable<Pawn> people)
     {
         VehicleHfSetDef? set = VehicleHf.SetOf(vehicle);
-        var origin = new Origin(vehicle, vehicle.Map, set, set == null ? null : VehicleHf.AntennaOf(vehicle), CrossBand.Fitted(vehicle), VehicleHf.Moving(vehicle));
+        var origin = new Origin(vehicle, vehicle.Map, set, set == null ? null : VehicleHf.AntennaOf(vehicle), CrossBand.Fitted(vehicle), SatelliteDome.On(vehicle) != null,
+            VehicleHf.Moving(vehicle));
         return new CallSite(from, origin, vehicle.Map.Tile, vehicle, () => Ends(vehicle), people) { Home = vehicle.Map.IsPlayerHome ? vehicle.Map : null };
     }
 

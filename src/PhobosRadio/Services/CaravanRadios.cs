@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -31,6 +33,84 @@ public static class CaravanRadios
         // Packed in the caravan's goods: someone able takes it out to call (the owner's card: "Worn or packed").
         foreach (Thing item in CaravanInventoryUtility.AllInventoryItems(caravan)) Consider(item.TryGetComp<CompRadio>(), ref best);
         return best;
+    }
+
+    /// <summary>
+    /// The radios this caravan's people call from, the most powerful first, as ends between tiles (Radio 0.169.0; docs/development/radio-orbit-gear.md, SG6 and
+    /// SG8): one of each kind worn or packed, as they all stand on one tile, but for a kind another outdoes in every way. Before it the most powerful alone
+    /// counted, so an HF manpack silenced the hand-held beside it. <paramref name="atRest"/>, a satellite manpack's antenna is set up, and a hand-pointed beam is
+    /// held for the most powerful hand-held it fits. Empty with no radio, or nobody able to use one.
+    /// </summary>
+    public static List<RelayNode> Ends(Caravan caravan, bool atRest)
+    {
+        var nodes = new List<RelayNode>();
+        if (caravan.Faction != Faction.OfPlayer || !caravan.PawnsListForReading.Exists(Able)) return nodes;
+        var radios = new List<CompRadio>();
+        SkyGear? beam = null;
+        void Look(Thing thing)
+        {
+            if (thing.TryGetComp<CompRadio>() is { } radio)
+            {
+                if (Counts(radio) && !radios.Exists(held => held.Props == radio.Props)) radios.Add(radio);
+            }
+            else if (atRest && HandSkyGear.Beam(thing) is { } found && (beam == null || found.GainDbi > beam.Value.GainDbi)) beam = found;
+        }
+        foreach (Pawn pawn in caravan.PawnsListForReading)
+        {
+            if (!Able(pawn) || pawn.apparel == null) continue;
+            foreach (Apparel worn in pawn.apparel.WornApparel) Look(worn);
+        }
+        // Packed in the caravan's goods: someone able takes it out to call (the owner's card: "Worn or packed").
+        foreach (Thing item in CaravanInventoryUtility.AllInventoryItems(caravan)) Look(item);
+        if (radios.Count == 0) return nodes;
+        // Worn before packed where two are as powerful: the order is kept.
+        radios = radios.OrderByDescending(radio => radio.Props.transmitPowerWatts).ToList();
+        double site = RelayNode.SiteOf(caravan.Tile);
+        for (int i = 0; i < radios.Count; i++)
+        {
+            CompRadio radio = radios[i];
+            SkyGear? gear = atRest ? HandSkyGear.Own(radio.Props) : null;
+            if (gear == null && beam != null && HandSkyGear.TakesBeam(radio.Props)) (gear, beam) = (beam, null);
+            if (gear == null && Outdone(radios, i)) continue;
+            nodes.Add(new RelayNode(RadioEndpoint.BuiltIn(radio.parent, IntVec3.Zero, radio).PointAtSky(gear), caravan.Tile, caravan.LabelCap, caravan, SiteMetres: site));
+        }
+        return nodes;
+    }
+
+    /// <summary>Whether a radio earlier in the list (so as powerful or more) has all this one's bands in its mode, with as much gain, height and hearing:
+    /// then this one can add nothing.</summary>
+    static bool Outdone(List<CompRadio> radios, int index)
+    {
+        CompProperties_Radio props = radios[index].Props;
+        for (int i = 0; i < index; i++)
+        {
+            CompProperties_Radio better = radios[i].Props;
+            if (better.mode == props.mode && better.noiseFigureDb <= props.noiseFigureDb && better.antennaHeightMetres >= props.antennaHeightMetres
+                && props.bands.TrueForAll(band => better.bands.Contains(band) && better.GainOn(band) >= props.GainOn(band))) return true;
+        }
+        return false;
+    }
+
+    /// <summary>Whether the caravan has an antenna its people can point at the sky once it stops: what a caravan out of reach on the move is told.</summary>
+    public static bool HasSkyGear(Caravan caravan)
+    {
+        bool beam = false, takes = false;
+        bool Look(Thing thing)
+        {
+            if (thing.TryGetComp<CompRadio>() is not { } radio) beam |= HandSkyGear.Beam(thing) != null;
+            else if (radio.Props.skyAtRest) return true;
+            else takes |= HandSkyGear.TakesBeam(radio.Props);
+            return beam && takes;
+        }
+        foreach (Pawn pawn in caravan.PawnsListForReading)
+        {
+            if (pawn.apparel == null) continue;
+            foreach (Apparel worn in pawn.apparel.WornApparel)
+                if (Look(worn)) return true;
+        }
+        foreach (Thing item in CaravanInventoryUtility.AllInventoryItems(caravan))
+            if (Look(item)) return true;
+        return false;
     }
 
     /// <summary>
@@ -74,12 +154,15 @@ public static class CaravanRadios
         pawn.Faction == Faction.OfPlayer && pawn.RaceProps.Humanlike && !pawn.Dead && !pawn.Downed
         && RadioUsers.Talks(pawn);
 
+    /// <summary>Whether a radio is one a person holds and can call with: never a station, never a pawn's built-in.</summary>
+    static bool Counts(CompRadio radio) =>
+        radio.parent.def.race == null && radio.Props is { isStation: false, mode: not null, transmitPowerWatts: > 0, bands.Count: > 0 };
+
     /// <summary>Keeps the better of the two: a hand-held (worn radio, never a station, never a pawn's built-in), the most power, then the highest.</summary>
     internal static void Consider(CompRadio? radio, ref CompRadio? best)
     {
-        if (radio == null || radio.parent.def.race != null) return;
+        if (radio == null || !Counts(radio)) return;
         CompProperties_Radio props = radio.Props;
-        if (props.isStation || props.mode == null || props.transmitPowerWatts <= 0 || props.bands.Count == 0) return;
         if (best != null)
         {
             CompProperties_Radio held = best.Props;

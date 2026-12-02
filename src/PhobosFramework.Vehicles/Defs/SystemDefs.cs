@@ -539,6 +539,12 @@ public class PartToAdd
     /// to a design that saves already hold takes this</b>, never <see cref="late"/>. Last parts go in the order of the loadout's list.
     /// </summary>
     public bool last;
+    /// <summary>
+    /// Among the parts added <see cref="last"/>, those with a higher number go after all with a lower one, whatever list they come from (Framework 0.418.0).
+    /// A part added to a loadout others build on needs it: a child's own last parts stand after its parent's in the list, so one more in the parent's would
+    /// move them in a saved vehicle (the trawler's bays and galley). <b>Give each later release's parts the next number.</b>
+    /// </summary>
+    public int lastOrder;
 }
 
 /// <summary>One entry of a loadout's cellsOfRemap: parts placed by the cells of <c>from</c> take the cells of <c>to</c> instead.</summary>

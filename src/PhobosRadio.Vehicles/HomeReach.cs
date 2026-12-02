@@ -88,6 +88,12 @@ public static class HomeReach
     static void Note(RelayNode start, RelayRule.Chain chain, List<RelayNode> nodes)
     {
         string detail = chain.Relays + " relays, " + chain.WorstMarginDb.ToString("0") + " dB";
+        // Radio 0.169.0: what was pointed at the sky, where the way home goes up.
+        if (start.End.LooksUp && chain.Relays > 0 && nodes[chain.Path[1]].Owner is ISpaceNode)
+        {
+            string how = start.End.Thing is VehiclePawn ? "dome" : start.End.Radio.Props.skyAtRest ? "manpack" : "beam";
+            if (Seen.Wants("radio.sky-road", start.End.Thing, how)) Seen.Note("radio.sky-road", start.End.Thing, detail, how);
+        }
         if (start.Airborne) FlightRadio.Note(start, chain, nodes);
         else if (start.End.Thing is VehiclePawn)
         {

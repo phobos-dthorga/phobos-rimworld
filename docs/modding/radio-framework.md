@@ -83,6 +83,10 @@ Everything is a Def:
   and `skyEdgeLossDb` how much less it hears at the horizon than overhead (0 for one that is turned to what it hears). It needs open sky. **One such Def in the game switches
   hearing by height on for every antenna**, unless the player's data speed is *One speed*: an upright antenna then follows ITU-R F.1336-5's pattern for its `gainDbi`
   (`Phobos.Radio.Physics.SkyAntennaRule`). **Since 0.163.0 the mod has such antennas itself, so the rule is always on.** A radio with an antenna of its own for the sky, as an aircraft's, takes `skyGainDbi` on `CompProperties_Radio`.
+- **Gear for the sky that is carried** (0.169.0). `skyAtRest` beside `skyGainDbi` on a radio says that antenna is set up by hand: it counts in a caravan that has stopped, or for a wearer standing
+  still in the open. `Phobos.Radio.Services.SkyGearExtension` (`gainDbi`, `circular`, `noiseFigureDb`) on an **item** makes it an antenna to point by hand, for a hand-held in the same inventory
+  or caravan; on a **vehicle fitting** that grants `RadioSatelliteDome` it makes the fitting a dome for the vehicle's dual-band radio.
+  Give such a fitting a `Phobos.VehicleSystems.PhobosFittingPictureExtension` too, so it shows on the vehicle.
 - `Phobos.Radio.CompProperties_SkyMount` (0.155.0) beside it turns and tilts the antenna across the sky: `headTexPath` (a picture pointing up, turned about its middle),
   `headDrawSize`, `headOffset` and `degreesPerTick`. With a power comp, it needs power to hear the sky. `tickerType` Rare.
 - `Phobos.Radio.CompProperties_Amplifier` (`gainDb`, `ratedOutputWatts`, `lossDb`) plus `CompProperties_FeedlinePort` and a power

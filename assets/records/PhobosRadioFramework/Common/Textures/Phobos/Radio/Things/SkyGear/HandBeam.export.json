@@ -1,0 +1,20 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/HandBeam.png",
+  "source": "assets/phobos-radio/generated/hand-beam/hand-beam.png",
+  "source_sha256": "303f64fceac66eb4e593957a3bb3f78e15b2c3ba1b9e919beeada8412e29bc25",
+  "target_sha256": "01b05e0a83ff664b46437c1ef35918f8b36c1af64f273983a631b53e4fa4090f",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": true,
+  "silhouette": false,
+  "ai_mask": null,
+  "holes": [],
+  "ai_off": true,
+  "white_left": [],
+  "date": "2026-12-03T10:13:37",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

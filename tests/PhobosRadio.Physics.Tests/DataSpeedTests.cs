@@ -94,12 +94,9 @@ public class DataSpeedTests
 
     private static List<(string, ModemFigures)> Shipped()
     {
-        DirectoryInfo? at = new(AppContext.BaseDirectory);
-        while (at != null && !Directory.Exists(Path.Combine(at.FullName, "mods", "PhobosRadioFramework"))) at = at.Parent;
-        Assert.NotNull(at);
-        XDocument defs = XDocument.Load(Path.Combine(at!.FullName, "mods", "PhobosRadioFramework", "Common", "Defs", "Radio", "Modes.xml"));
+        XElement defs = ShippedDefs.Load("Common", "Defs", "Radio", "Modes.xml");
         double Figure(XElement of, string name) => double.Parse(of.Element(name)!.Value, CultureInfo.InvariantCulture);
-        return defs.Root!.Elements("Phobos.Radio.ModeDef").Where(m => m.Element("modem") != null).Select(m =>
+        return defs.Elements("Phobos.Radio.ModeDef").Where(m => m.Element("modem") != null).Select(m =>
         {
             XElement modem = m.Element("modem")!;
             return (m.Element("defName")!.Value, new ModemFigures(Figure(m, "bandwidthHz"), Figure(m, "requiredSnrDb"), Figure(modem, "shortfallDb"),

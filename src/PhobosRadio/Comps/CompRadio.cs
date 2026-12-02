@@ -32,6 +32,9 @@ public class CompProperties_Radio : CompProperties
     public float antennaHeightMetres = 1.5f;
     /// <summary>An antenna of its own for the sky, in dBi, with round waves (Radio 0.155.0): an aircraft's, on its back. None by default.</summary>
     public float? skyGainDbi;
+    /// <summary>Its sky antenna is set up by hand and pointed (Radio 0.169.0, SG6: the satellite manpack), so it works only at rest; on the move its radio has
+    /// its whip alone.</summary>
+    public bool skyAtRest;
     public bool isStation;
     /// <summary>
     /// A software radio's station, whose Waterfall tab always shows (the radio terminal); any other station shows it only while the
@@ -94,6 +97,7 @@ public class CompProperties_Radio : CompProperties
         if (bands.Count == 0) yield return $"{parentDef.defName}: CompProperties_Radio needs at least one band";
         if (mode == null) yield return $"{parentDef.defName}: CompProperties_Radio needs a mode";
         if (transmitPowerWatts <= 0) yield return $"{parentDef.defName}: transmitPowerWatts must be positive";
+        if (skyAtRest && skyGainDbi == null) yield return $"{parentDef.defName}: skyAtRest says how skyGainDbi works, and there is none";
         foreach (ModeDef modem in modems)
             if (modem?.modem == null) yield return $"{parentDef.defName}: {modem?.defName ?? "a modem"} carries no data (it has no modem)";
     }

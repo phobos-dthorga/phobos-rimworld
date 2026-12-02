@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The hand-pointed beam (Radio 0.169.0; docs/development/radio-orbit-gear.md, SG8), beside a hand-held. It takes both hands, so it works for a caravan that has
+    stopped, or for somebody standing idle in the open on a map no station serves (Phobos.Radio.Services.CaravanRadios.Ends, Phobos.Radio.Vehicles.StandingSets).
+    Its 10 dBi, weight, cost, work and skill are authored. Not yet tested in game.
+  -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosRadio_HandBeam</defName>
+    <label>hand-pointed beam</label>
+    <description>A light folding antenna on a grip, for a hand-held radio on the 2 m or 70 cm band. Pointed at a satellite by hand, it makes a hand-held heard over most of a pass. It takes both hands, so it works for a caravan that has stopped, or for somebody standing in the open with nothing else to do. Too weak for a satellite that stands still far above. Carry it in the inventory or pack it in a caravan's goods, beside a hand-held.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/SkyGear/HandBeam</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <techLevel>Industrial</techLevel>
+    <stackLimit>10</stackLimit>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Mass>1</Mass>
+      <WorkToMake>2500</WorkToMake>
+      <Flammability>0.3</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <costList>
+      <Steel>20</Steel>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>PhobosRadio_LocalRadio</researchPrerequisite>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>4</Crafting>
+      </skillRequirements>
+      <displayPriority>314</displayPriority>
+    </recipeMaker>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <modExtensions>
+      <li Class="Phobos.Radio.Services.SkyGearExtension">
+        <gainDbi>10</gainDbi>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

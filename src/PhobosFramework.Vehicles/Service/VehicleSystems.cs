@@ -240,7 +240,8 @@ public static class VehicleSystems
         added += EnginePumps.Apply(def, props);
         // Framework 0.366.0 (the vehicle standard, batch 4): parts marked last, at the very end, so a saved vehicle keeps every earlier part
         // where it was. Every role is bound by now, so a part that asks for another role (onlyWithRole) can be judged.
-        added += AppendWhole(def, props, last.Where(r => r.onlyWithRole == null || props.roleKeys.ContainsKey(r.onlyWithRole)));
+        // Framework 0.418.0: in the order of their release first (lastOrder), then of the list; the sort keeps equals as they stood.
+        added += AppendWhole(def, props, last.Where(r => r.onlyWithRole == null || props.roleKeys.ContainsKey(r.onlyWithRole)).OrderBy(r => r.add!.lastOrder));
         // Framework 0.368.0 (the vehicle standard's batch 5, VS11; the owner's cards of 28 Nov 2026): a military vehicle goes without the
         // civilian bays. They were made in their places above, so every stage ran as before, and are taken out now with their places recorded
         // for saves (PartsOnLoad).
@@ -269,6 +270,8 @@ public static class VehicleSystems
         def.comps.Add(props);
         // The work store (Framework 0.272.0): supplies for its services, repairs and fittings are laid out beside it, never in its cargo.
         if (!def.comps.Any(c => c is CompProperties_PhobosWorkStore)) def.comps.Add(new CompProperties_PhobosWorkStore());
+        // Framework 0.418.0: a fitting with a picture of its own is drawn on any design that can take it.
+        FittingPictures.Apply(def, props);
         // Sling loads (Framework 0.92.0): a loadout that rates a cargo hook gives the helicopter its sling, used once a hook is fitted.
         if (loadout.sling != null && !slingStandsDown && !def.comps.Any(c => c is CompProperties_PhobosSling)) def.comps.Add(new CompProperties_PhobosSling());
         // Countermeasures (Framework 0.180.0): an aircraft whose avionics carry chaff and flare dispensers gets their magazine, which haulers
