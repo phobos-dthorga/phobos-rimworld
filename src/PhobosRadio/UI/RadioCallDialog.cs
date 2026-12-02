@@ -32,7 +32,9 @@ public static class RadioCallDialog
 
     public static void Open(Pawn negotiator, Faction faction, FactionDoctorLink link)
     {
-        Find.WindowStack.Add(new Dialog_Negotiation(negotiator, faction, Root(negotiator, faction, link), radioMode: true));
+        Find.WindowStack.Add(new Dialog_Negotiation(negotiator, faction,
+            // Radio 0.138.0 (HP4): a hostile faction has its own talk.
+            faction.HostileTo(Faction.OfPlayer) ? ParleyDialog.Root(negotiator, faction, link) : Root(negotiator, faction, link), radioMode: true));
     }
 
     static DiaNode Root(Pawn negotiator, Faction faction, FactionDoctorLink link)

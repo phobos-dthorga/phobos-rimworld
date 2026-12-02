@@ -80,4 +80,29 @@
   <PhobosRadio_SettingFarCalls5>About every 5 days</PhobosRadio_SettingFarCalls5>
   <PhobosRadio_SettingFarCalls10>About every 10 days</PhobosRadio_SettingFarCalls10>
   <PhobosRadio_SettingFarCalls20>About every 20 days</PhobosRadio_SettingFarCalls20>
+
+  <!-- Calls to hostile factions. -->
+  <PhobosRadioCall_MenuHostile>{CALL} (hostile)</PhobosRadioCall_MenuHostile>
+  <PhobosRadioParley_Greeting>"{SETTLEMENT}, {FACTION}. You have some nerve calling here. Talk."\n\nThe line is {LINE}. Silver is paid only if they agree, by pod from near a powered orbital trade beacon.</PhobosRadioParley_Greeting>
+  <PhobosRadioParley_AskPeace>Ask for peace ({SILVER} silver if they agree, {CHANCE} chance)</PhobosRadioParley_AskPeace>
+  <PhobosRadioParley_PayOff>Pay their raiders to leave ({SILVER} silver if they agree, {CHANCE} chance)</PhobosRadioParley_PayOff>
+  <PhobosRadioParley_Dare>Dare them to attack us</PhobosRadioParley_Dare>
+  <PhobosRadioParley_DareSure>{FACTION} will attack within {HOURS} hours, as strongly as any raid on us now. It cannot be taken back.</PhobosRadioParley_DareSure>
+  <PhobosRadioParley_DareYes>"Come and try it."</PhobosRadioParley_DareYes>
+  <PhobosRadioParley_Dared>{FACTION} laughs, and the line goes dead. Expect them within {HOURS} hours.</PhobosRadioParley_Dared>
+  <PhobosRadioParley_Peace>{FACTION} agrees to peace for {SILVER} silver. They are neutral to us now; how long that lasts is up to us both.</PhobosRadioParley_Peace>
+  <PhobosRadioParley_Leaving>{FACTION} takes {SILVER} silver and calls its raiders home. They will fight back if we shoot at them.</PhobosRadioParley_Leaving>
+  <PhobosRadioParley_Refused>{FACTION} says no. Nothing was paid.</PhobosRadioParley_Refused>
+  <PhobosRadioParley_Misheard>{FACTION} could not make out what we were asking. Nothing was paid. Try again, or wait for a better line.</PhobosRadioParley_Misheard>
+  <PhobosRadioParley_StillHostile>{FACTION} would take the silver, but its people will not have peace with us now. Nothing was paid.</PhobosRadioParley_StillHostile>
+  <PhobosRadioParley_NeverPeace>{FACTION} makes no peace with us now</PhobosRadioParley_NeverPeace>
+  <PhobosRadioParley_OnTheirWay>we dared them, and they are on their way</PhobosRadioParley_OnTheirWay>
+  <PhobosRadioParley_NobodyHere>none of their raiders are here</PhobosRadioParley_NobodyHere>
+  <PhobosRadioParley_NotEnoughSilver>needs {SILVER} silver near a powered orbital trade beacon</PhobosRadioParley_NotEnoughSilver>
+  <PhobosRadioParley_NoRaids>this game's difficulty has no raids</PhobosRadioParley_NoRaids>
+  <PhobosRadioParley_LogDare>{COLONIST} dared {FACTION} to attack us.</PhobosRadioParley_LogDare>
+  <PhobosRadio_SettingCallHostiles>Call hostile factions</PhobosRadio_SettingCallHostiles>
+  <PhobosRadio_SettingCallHostilesDesc>Hostile factions with a radio can be called from a station or a hand-held, to ask for peace or pay their raiders to leave. Silver is paid only if they agree.</PhobosRadio_SettingCallHostilesDesc>
+  <PhobosRadio_SettingDareHostiles>Dare hostile factions to attack</PhobosRadio_SettingDareHostiles>
+  <PhobosRadio_SettingDareHostilesDesc>Adds a choice on those calls that brings a raid from them within a day, as strong as any raid on the colony now. It puts colonists at risk, so it is off until you turn it on.</PhobosRadio_SettingDareHostilesDesc>
 </LanguageData>

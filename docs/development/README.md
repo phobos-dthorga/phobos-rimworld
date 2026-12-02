@@ -203,7 +203,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [HF in vehicles](radio-vehicle-hf.md) (30 Nov 2026): the owner's 4 cards; sets, antennas and bays built (Radio 0.90.0), slice 2 designed.
 - [Radio stations](radio-stations.md) (24 Nov 2026): the radio desk, a radio terminal and amplifier, and upgrades. Partly built.
 - [Radio ties with other mods' things](radio-ties-with-other-mods.md) (27 Nov 2026): radio-like things in the game and mod list, RT1 to RT18. Research.
-- [HF across the planet](radio-hf-planet.md) (2 Dec 2026): every faction by HF, Morse, main stations. Built but for calls to hostile factions (0.138.0).
+- [HF across the planet](radio-hf-planet.md) (2 Dec 2026): every faction by HF, Morse, main stations, regular calls, parleys. Built (0.138.0).
 - [Electronic warfare](electronic-warfare.md) (27 Nov 2026): jamming as radio noise for every aircraft and vehicle, EW1 to EW25. Slices 1 to 4 built, untested.
 - [Every machine is radio noise](radio-machine-noise.md) (30 Nov 2026): the owner's four layers of machine noise. MN1, MN2, MN4 to MN8 built, untested.
 - [Radar and air defence](radar-and-air-defence.md) (28 Nov 2026): radar, our own SAM sites, countermeasures beyond missiles, RD1 to RD32. Research.

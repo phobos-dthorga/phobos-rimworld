@@ -22,9 +22,11 @@ public static class FactionCallText
         string town = SettlementRadios.IsMain(link.Settlement)
             ? "PhobosRadioCall_MainStation".Translate(link.Settlement.LabelCap.Named("SETTLEMENT")).Resolve()
             : link.Settlement.LabelCap;
-        return "PhobosRadioCall_MenuCall".Translate(link.Faction.Name.Named("FACTION"), town.Named("SETTLEMENT"),
+        string call = "PhobosRadioCall_MenuCall".Translate(link.Faction.Name.Named("FACTION"), town.Named("SETTLEMENT"),
             WorldDistance.Text(WorldDistance.Km(from, link.Settlement.Tile)).Named("KM"), how.Named("HOW"),
             LinkText.OutcomeLabel(RadioDiplomacy.Line(link)).Named("LINE")).Resolve();
+        // Radio 0.138.0 (HP4): said plainly, as a call to them is another matter.
+        return link.Faction.HostileTo(Faction.OfPlayer) ? "PhobosRadioCall_MenuHostile".Translate(call.Named("CALL")).Resolve() : call;
     }
 
     /// <summary>The factions a call menu lists greyed, each with why it cannot be called from this map now: those who would talk, and those with

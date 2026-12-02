@@ -75,6 +75,10 @@ Research **local radio** (after Microelectronics basics).
 - **Far factions call you** (from 0.138.0): now and then, while a band is open, a faction from beyond your neighbours calls the HF station
   with news, an offer of a trader for nothing, or a request for your best doctor or mechanic for an hour. **Somebody must be listening.**
   The radio's settings say how often (**Far factions call you**; about every 10 days to begin with, or never).
+- **Call a hostile faction** (from 0.138.0): those with a radio are in the same menu, marked **(hostile)**. **Ask for peace** (up to 2,000
+  silver; they become neutral, not friends) or **pay their raiders on your map to leave**. **Silver is paid only if they agree**, and must
+  lie near a powered **orbital trade beacon**. A better negotiator has the better chance. Some factions never make peace, but any takes
+  silver to leave. A setting, **Dare hostile factions to attack** (off), adds a choice that **brings their raid within a day**.
 - **The line matters**: a **clean** line makes requests cheaper; on a **marginal** line one request in four is misheard, and the goodwill
   is spent all the same. Raise a mast or use a relay first.
 - **Others listen**: a hostile settlement in reach of your stations may hear you ask for a trader and ambush the caravan. It arrives

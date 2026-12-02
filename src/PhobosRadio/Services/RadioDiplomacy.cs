@@ -43,7 +43,9 @@ public static class RadioDiplomacy
     /// </summary>
     public static FactionDoctorLink? RequestReach(Map map, Faction faction, Pawn? caller)
     {
-        if (!FactionDoctors.Talks(faction)) return null;
+        // Radio 0.138.0 (HP4): a hostile faction too, to parley, where the setting allows it.
+        bool talks = FactionDoctors.Talks(faction);
+        if (!talks && !RadioParley.Answers(faction)) return null;
         FactionDoctorLink? link = BestReach(map, faction, caller);
         // Radio 0.138.0 (HP1): an antenna carries one call at a time, so one somebody is on is passed over for the next best.
         if (link != null && RadioOnAir.Blocking(map, link, caller) != null)
@@ -52,13 +54,15 @@ public static class RadioDiplomacy
             if (link != null && Seen.Wants("radio.next-antenna", link.Our?.Thing)) Seen.Note("radio.next-antenna", link.Our?.Thing, link.Our?.AntennaLabel);
         }
         // Radio 0.132.0 (EM5): where neither voice nor direct digital reaches, an open bounce off an object in orbit does.
-        return link ?? RadioEme.ReachFor(map, faction);
+        return link ?? (talks ? RadioEme.ReachFor(map, faction) : null);
     }
 
     static ReachBy ByFor(Pawn? caller) => RadioMorse.Practised(caller) ? ReachBy.MorseThenDigital : ReachBy.Digital;
 
-    static FactionDoctorLink? BestReach(Map map, Faction faction, Pawn? caller) =>
-        FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map), faction, ByFor(caller));
+    static FactionDoctorLink? BestReach(Map map, Faction faction, Pawn? caller) => FactionDoctors.Talks(faction)
+        ? FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map), faction, ByFor(caller))
+        // No bargaining by weak-signal digital: it carries a few words at a time.
+        : FactionDoctors.ReachToParley(map, faction, RadioMorse.Practised(caller) ? ReachBy.MorseThenDigital : ReachBy.Voice);
 
     /// <summary>Who is on the one antenna that would reach this faction (Radio 0.138.0, HP1), and what it is called; null when that is not why.</summary>
     public static (Pawn Who, string Antenna)? WaitsFor(Map map, Faction faction, Pawn? caller) =>
@@ -329,11 +333,12 @@ public class GameComponent_PhobosRadioDiplomacy : GameComponent
     List<Faction>? checkInKeys;
     List<int>? checkInValues;
 
-    // Radio 0.138.0: the regular calls and the last far call are the game's own, so a new game or a load starts with none.
+    // Radio 0.138.0: the regular calls, the last far call and the parleys are the game's own, so a new game or a load starts with none.
     public GameComponent_PhobosRadioDiplomacy(Game game)
     {
         RadioSkeds.Clear();
         RadioFarCalls.Clear();
+        RadioParley.Clear();
     }
 
     public static GameComponent_PhobosRadioDiplomacy? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosRadioDiplomacy>();
@@ -411,6 +416,7 @@ public class GameComponent_PhobosRadioDiplomacy : GameComponent
         Scribe_Collections.Look(ref checkedIn, "PhobosRadio_CheckedIn", LookMode.Reference, LookMode.Value, ref checkInKeys, ref checkInValues);
         RadioSkeds.ExposeData();
         RadioFarCalls.ExposeData();
+        RadioParley.ExposeData();
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             orders ??= new List<RadioTraderOrder>();

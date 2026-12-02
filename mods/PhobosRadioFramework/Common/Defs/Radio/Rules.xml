@@ -81,6 +81,19 @@
     <skedMissesToEnd>3</skedMissesToEnd>
     <!-- A far faction's call with news (Radio 0.138.0, HP3; an agent default): goodwill for the chat, up to the check-in's cap. -->
     <farNewsGoodwill>1</farNewsGoodwill>
+    <!-- Calls to hostile factions (Radio 0.138.0, HP4, the owner's card of 2 Dec 2026, "Call hostile factions"); every figure an agent
+         default: the chance they agree and what each point of negotiation ability adds (1 is an ordinary negotiator: 60%); days before the
+         same is asked again, hours before another offer to their raiders; silver for peace for each point of goodwill below nought (2,000 at
+         the worst) and at least; silver for each point of the raiders' strength and at least; hours within which a dare brings their raid. -->
+    <parleyBaseChance>0.25</parleyBaseChance>
+    <parleyChancePerNegotiation>0.35</parleyChancePerNegotiation>
+    <parleyWaitDays>5</parleyWaitDays>
+    <payoffWaitHours>6</payoffWaitHours>
+    <peaceSilverPerGoodwill>20</peaceSilverPerGoodwill>
+    <peaceLeastSilver>500</peaceLeastSilver>
+    <payoffSilverPerPoint>3</payoffSilverPerPoint>
+    <payoffLeastSilver>200</payoffLeastSilver>
+    <dareHours>6~24</dareHours>
     <radioListenerAmbushChance>0.25</radioListenerAmbushChance>
     <radioAmbushLostShare>0.5</radioAmbushLostShare>
     <radioRaidWarningHours>3</radioRaidWarningHours>

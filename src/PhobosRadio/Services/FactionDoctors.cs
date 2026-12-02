@@ -57,6 +57,10 @@ public sealed record FactionDoctorLink(Faction Faction, Settlement Settlement, d
 /// gets through, also by weak-signal digital, or by Morse first for a caller practised enough to key it.</summary>
 public enum ReachBy { Voice, Digital, MorseThenDigital }
 
+/// <summary>What a settlement is looked for (Radio 0.138.0): to talk with any faction that is not hostile, for its doctor or mechanic on terms it
+/// allows now, or to parley with one that is hostile.</summary>
+public enum AskFor { Talk, Help, Parley }
+
 /// <summary>
 /// The doctors of other factions, their terms and who reaches them.
 /// <para>Cost: nothing each tick. A search runs only when a carer finds no colonist to help them, for a map or a convoy at most once every
@@ -75,7 +79,7 @@ public static class FactionDoctors
     private static Dictionary<Faction, int> lastOpened = new();
     private static Dictionary<Faction, int> lastUse = new();
     /// <summary>Each search's answer, kept for the rules' factionReachKeepTicks (passed at each ask, as the rules may change).</summary>
-    private static readonly Phobos.Framework.Persistence.TickCache<(object origin, Faction? only, bool forHelp, ReachBy by), FactionDoctorLink?> reach =
+    private static readonly Phobos.Framework.Persistence.TickCache<(object origin, Faction? only, AskFor ask, ReachBy by), FactionDoctorLink?> reach =
         new(GenDate.TicksPerHour, 512);
     /// <summary>How long a map's ends for a call are kept, in ticks: a rare tick, so a search a faction does not build them again.</summary>
     const int EndsKeepTicks = 250;
@@ -281,7 +285,7 @@ public static class FactionDoctors
             if (!Talks(faction)) continue;
             foreach (Map map in Find.Maps)
                 if (map.IsPlayerHome && RadioNet.For(map).Stations.Count > 0)
-                    WorkOut((map, faction, false, ReachBy.Voice), map.Tile, CallEnds(map), RadioRulesDef.Current);
+                    WorkOut((map, faction, AskFor.Talk, ReachBy.Voice), map.Tile, CallEnds(map), RadioRulesDef.Current);
             return;
         }
     }
@@ -291,7 +295,7 @@ public static class FactionDoctors
     /// the map or convoy searched for, kept a while; <paramref name="froms"/> its radio's ends, tried in turn until one reaches.
     /// </summary>
     public static FactionDoctorLink? Reach(object origin, PlanetTile tile, System.Func<IReadOnlyList<RelayNode>> froms) =>
-        On ? ReachFor(origin, tile, froms, null, forHelp: true, ReachBy.Voice) : null;
+        On ? ReachFor(origin, tile, froms, null, AskFor.Help, ReachBy.Voice) : null;
 
     /// <summary>
     /// The settlement of a faction that is not hostile and has radio, that this place reaches, to talk with (Radio 0.29.0: a radio friend),
@@ -301,21 +305,25 @@ public static class FactionDoctors
     /// (short requests and the logbook only, never talk); the link's mode then says so. Radio 0.137.0: or by Morse before it.</para>
     public static FactionDoctorLink? ReachToTalk(object origin, PlanetTile tile, System.Func<IReadOnlyList<RelayNode>> froms, Faction? only = null,
         ReachBy by = ReachBy.Voice) =>
-        ReachFor(origin, tile, froms, only, forHelp: false, by);
+        ReachFor(origin, tile, froms, only, AskFor.Talk, by);
+
+    /// <summary>A hostile faction's settlement this map's stations reach, to parley (Radio 0.138.0, HP4): by voice, or by Morse.</summary>
+    public static FactionDoctorLink? ReachToParley(Map map, Faction faction, ReachBy by) =>
+        ReachFor(map, map.Tile, () => CallEnds(map), faction, AskFor.Parley, by);
 
     /// <summary>Whether a faction would talk now: not hostile, not hidden or defeated, keeping a radio (its settlements' kit, Radio 0.77.0).</summary>
     public static bool Talks(Faction faction) =>
         !faction.IsPlayer && !faction.Hidden && !faction.defeated && SettlementRadios.HasRadio(faction) && StandingOf(faction) != FactionStanding.Hostile;
 
-    private static FactionDoctorLink? ReachFor(object origin, PlanetTile tile, System.Func<IReadOnlyList<RelayNode>> froms, Faction? only, bool forHelp,
+    private static FactionDoctorLink? ReachFor(object origin, PlanetTile tile, System.Func<IReadOnlyList<RelayNode>> froms, Faction? only, AskFor ask,
         ReachBy by)
     {
         var rules = RadioRulesDef.Current;
-        var key = (origin, only, forHelp, by);
+        var key = (origin, only, ask, by);
         if (reach.TryGet(key, out FactionDoctorLink? held, rules.factionReachKeepTicks))
-            return held != null && (forHelp ? TermsOf(held.Faction) != FactionTerms.Refused : Talks(held.Faction)) ? held : null;
+            return held != null && Asks(held.Faction, only, ask) ? held : null;
         // Morse and digital only where no voice reaches: the voice's own answer is kept for everything that talks, so it is never worked out twice.
-        if (by != ReachBy.Voice && ReachFor(origin, tile, froms, only, forHelp, ReachBy.Voice) is { } byVoice)
+        if (by != ReachBy.Voice && ReachFor(origin, tile, froms, only, ask, ReachBy.Voice) is { } byVoice)
         {
             reach.Set(key, byVoice);
             return byVoice;
@@ -340,16 +348,17 @@ public static class FactionDoctors
         var key = (map, faction, by, which);
         if (around.TryGet(key, out FactionDoctorLink? kept)) return kept;
         RadioRulesDef rules = RadioRulesDef.Current;
-        FactionDoctorLink? found = SearchVoice(map, map.Tile, free, rules, faction, forHelp: false);
-        if (found == null && by == ReachBy.MorseThenDigital) found = SearchMorse(free, rules, faction);
-        if (found == null && by != ReachBy.Voice) found = SearchDigital(free, rules, faction);
+        AskFor ask = Talks(faction) ? AskFor.Talk : AskFor.Parley;
+        FactionDoctorLink? found = SearchVoice(map, map.Tile, free, rules, faction, ask);
+        if (found == null && by == ReachBy.MorseThenDigital) found = SearchMorse(free, rules, faction, ask);
+        if (found == null && by != ReachBy.Voice && ask == AskFor.Talk) found = SearchDigital(free, rules, faction);
         around.Set(key, found);
         return found;
     }
 
     /// <summary>One search, its answer kept. A voice search looks near home through the relays and over the planet by HF; the others look only for
     /// what they add.</summary>
-    private static FactionDoctorLink? WorkOut((object origin, Faction? only, bool forHelp, ReachBy by) key, PlanetTile tile, IReadOnlyList<RelayNode> ends,
+    private static FactionDoctorLink? WorkOut((object origin, Faction? only, AskFor ask, ReachBy by) key, PlanetTile tile, IReadOnlyList<RelayNode> ends,
         RadioRulesDef rules)
     {
         FactionDoctorLink? found = null;
@@ -357,8 +366,8 @@ public static class FactionDoctors
         {
             found = key.by switch
             {
-                ReachBy.Voice => SearchVoice(key.origin, tile, ends, rules, key.only, key.forHelp),
-                ReachBy.MorseThenDigital => SearchMorse(ends, rules, key.only) ?? SearchDigital(ends, rules, key.only),
+                ReachBy.Voice => SearchVoice(key.origin, tile, ends, rules, key.only, key.ask),
+                ReachBy.MorseThenDigital => SearchMorse(ends, rules, key.only, key.ask) ?? (key.ask == AskFor.Parley ? null : SearchDigital(ends, rules, key.only)),
                 _ => SearchDigital(ends, rules, key.only),
             };
         }
@@ -366,40 +375,45 @@ public static class FactionDoctors
         return found;
     }
 
-    /// <summary>Whether a search may ring this faction: the one asked for or any, one that talks, and for help one whose terms allow it now.</summary>
-    private static bool Asks(Faction faction, Faction? only, bool forHelp) =>
-        (only == null || faction == only) && Talks(faction) && (!forHelp || TermsOf(faction) != FactionTerms.Refused);
+    /// <summary>Whether a search may ring this faction: the one asked for or any; one that talks, for help on terms it allows now, or hostile and
+    /// open to a parley.</summary>
+    private static bool Asks(Faction faction, Faction? only, AskFor ask) => (only == null || faction == only) && ask switch
+    {
+        AskFor.Help => Talks(faction) && TermsOf(faction) != FactionTerms.Refused,
+        AskFor.Parley => RadioParley.Answers(faction),
+        _ => Talks(faction),
+    };
 
     /// <summary>
     /// By voice: near home through the relays first, kept when its line is clean, since nothing beyond could be better to the ear and help from
     /// near comes sooner; else the better of it and the best HF reaches anywhere, an ally before any other.
     /// </summary>
-    private static FactionDoctorLink? SearchVoice(object origin, PlanetTile tile, IReadOnlyList<RelayNode> ends, RadioRulesDef rules, Faction? only, bool forHelp)
+    private static FactionDoctorLink? SearchVoice(object origin, PlanetTile tile, IReadOnlyList<RelayNode> ends, RadioRulesDef rules, Faction? only, AskFor ask)
     {
-        FactionDoctorLink? near = Search(origin, tile, ends, rules, only, forHelp);
+        FactionDoctorLink? near = Search(origin, tile, ends, rules, only, ask);
         bool nearAlly = near != null && StandingOf(near.Faction) == FactionStanding.Ally;
         if (near != null && (nearAlly || only != null) && near.MarginDb >= rules.cleanDb) return near;
-        FactionDoctorLink? far = HfReach.Best(ends, rules, faction => Asks(faction, only, forHelp));
+        FactionDoctorLink? far = HfReach.Best(ends, rules, faction => Asks(faction, only, ask));
         if (near == null || far == null) return near ?? far;
         bool farAlly = StandingOf(far.Faction) == FactionStanding.Ally;
         if (nearAlly != farAlly) return nearAlly ? near : far;
         return near.MarginDb >= rules.cleanDb || near.MarginDb >= far.MarginDb ? near : far;
     }
 
-    private static FactionDoctorLink? Search(object origin, PlanetTile tile, IReadOnlyList<RelayNode> froms, RadioRulesDef rules, Faction? only, bool forHelp)
+    private static FactionDoctorLink? Search(object origin, PlanetTile tile, IReadOnlyList<RelayNode> froms, RadioRulesDef rules, Faction? only, AskFor ask)
     {
         var allies = new List<RelayNode>();
         var others = new List<RelayNode>();
         foreach (Settlement settlement in Find.WorldObjects.Settlements)
         {
-            if (settlement.Faction is not { } faction || !Asks(faction, only, forHelp)) continue;
+            if (settlement.Faction is not { } faction || !Asks(faction, only, ask)) continue;
             if (SpacePath.GroundTilesApart(tile, settlement.Tile, rules) > rules.factionSearchTiles) continue;
             if (EndOf(settlement) is not { } end) continue;
             (StandingOf(faction) == FactionStanding.Ally ? allies : others).Add(end);
         }
         if (allies.Count == 0 && others.Count == 0) return null;
         List<RelayNode> relays = RelayNodes.All().ToList();
-        object holder = (origin, forHelp ? "PhobosRadioFactionDoctor" : "PhobosRadioTalk");
+        object holder = (origin, ask == AskFor.Help ? "PhobosRadioFactionDoctor" : "PhobosRadioTalk");
         foreach (List<RelayNode> targets in new[] { allies, others })
         {
             if (targets.Count == 0) continue;
@@ -433,16 +447,16 @@ public static class FactionDoctors
     {
         if (RadioDigital.Mode is not { } digital) return null;
         // Radio 0.95.0: asked of the end, so a vehicle's HF set answers for itself and its VHF radio is never taken for a modem.
-        FactionDoctorLink? best = HfReach.Best(froms.Where(from => RadioDigital.Can(from.End)).ToList(), rules, faction => Asks(faction, only, false), digital);
+        FactionDoctorLink? best = HfReach.Best(froms.Where(from => RadioDigital.Can(from.End)).ToList(), rules, faction => Asks(faction, only, AskFor.Talk), digital);
         if (best != null && Seen.Wants("radio.digital-faction", null))
             Seen.Note("radio.digital-faction", null, best.Faction.Name + ", " + best.MarginDb.ToString("0") + " dB by digital");
         return best;
     }
 
     /// <summary>The same by Morse (Radio 0.137.0), from an end with a key: the whole call goes through, keyed by hand (<see cref="RadioMorse"/>).</summary>
-    private static FactionDoctorLink? SearchMorse(IReadOnlyList<RelayNode> froms, RadioRulesDef rules, Faction? only) =>
+    private static FactionDoctorLink? SearchMorse(IReadOnlyList<RelayNode> froms, RadioRulesDef rules, Faction? only, AskFor ask) =>
         RadioMorse.Mode is { } morse
-            ? HfReach.Best(froms.Where(from => RadioMorse.Can(from.End)).ToList(), rules, faction => Asks(faction, only, false), morse)
+            ? HfReach.Best(froms.Where(from => RadioMorse.Can(from.End)).ToList(), rules, faction => Asks(faction, only, ask), morse)
             : null;
 
     /// <summary>The rules' settlement radio as a far end on no settlement (Radio 0.70.0: a rare station's).</summary>

@@ -1,6 +1,6 @@
 # HF across the planet, on the best antenna (2 Dec 2026)
 
-**Status (2 Dec 2026):** the main plan is built in Radio Framework 0.136.3 and 0.137.0; of the four extras, HP1 to HP3 are built in 0.138.0. Nothing is tested in game.
+**Status (2 Dec 2026):** built: the main plan in Radio Framework 0.136.3 and 0.137.0, the four extras (HP1 to HP4) in 0.138.0. Nothing is tested in game.
 
 The owner, 2 Dec 2026: **"It looks as if HF is rarely used right now in the game? I want other factions to be contactable via HF and the
 like ^ ^ Also, it appears right now that the closest antenna to the base station is only taken into account? We need to change that while
@@ -147,7 +147,7 @@ What keeps it cheap:
 
 ## The extras (chosen, built after)
 
-Each is designed here as far as its first slice. Figures are the agent's, to settle when it is built.
+Each as it was designed, then as it was built. Figures are the agent's [A].
 
 ### HP1. One call per antenna
 
@@ -196,9 +196,21 @@ Each is designed here as far as its first slice. Figures are the agent's, to set
 - **Risk: high for the taunt, medium for the rest.** A setting each, the taunt's off by default [A]. A permanent enemy never agrees to
   anything.
 - **Cost**: a search when the menu opens, as for any faction.
+- **As built (0.138.0)**, from a station's desk or a hand-held at home, never from a convoy [A]:
+
+| Choice | What it costs | What happens |
+| --- | --- | --- |
+| **Ask for peace** | 20 silver for each point of goodwill below 0 (2,000 at the worst, at least 500), paid only on yes | Their goodwill comes up to 0 and they are neutral, by the game's own rules; it can fall again. Asked once in 5 days. Never from a faction that is everyone's enemy for good |
+| **Pay their raiders to leave** | 3 silver for each point of their strength (at least 200), paid only on yes | Those on the map walk out, and fight back if shot at. Every faction takes it, pirates too. Offered once in 6 hours |
+| **Dare them to attack** (its own setting) | Nothing | A raid of theirs within 6 to 24 hours, as strong as any the colony would meet now. Asked twice. Once in 5 days. No peace until that raid has come: the game would give it to another faction |
+
+- The chance of a yes is 25% and 35% more for each point of the caller's negotiation ability: 60% for an ordinary one, never under 5% or over
+  95%. One call in four on a marginal line is misheard, at no cost. Silver goes as the game's trades do, from near a powered orbital beacon.
+- **Settings**: **Call hostile factions**, on; **Dare hostile factions to attack**, off.
+- **Not checked**: raiders in other mods' vehicles. They are told to leave as anyone is; whether they drive out waits for play.
 
 ## Tests
 
 - **Outside the game**: `HfSearchRuleTests` (the bound holds, the search misses nothing), `test_ticking_comps_tick.py` (nothing of ours
   waits for a tick it never gets; it also found the shower trailer's water heater, D'thorga Framework 0.402.1).
-- **In the game**: rows 990 to 998 and, now that the beam turns, 893 of the [in-game list](in-game-test-pass.md).
+- **In the game**: rows 990 to 999 and, now that the beam turns, 893 of the [in-game list](in-game-test-pass.md).

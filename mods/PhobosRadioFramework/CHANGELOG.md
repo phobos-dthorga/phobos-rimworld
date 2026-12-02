@@ -41,6 +41,9 @@ The extras the owner chose with HF across the planet (2 Dec 2026). Not yet teste
 - **Far factions call you** (the owner's card): while a band is open, a faction from beyond the neighbours calls with news, a trader for
   nothing, or a request for your best doctor or mechanic. Somebody must be listening. A new setting, **Far factions call you**, says how
   often: about every 10 days to begin with, or never.
+- **Hostile factions can be called** (the owner's card): ask for peace, or pay their raiders on the map to leave. Silver is paid only if they
+  agree, from near an orbital trade beacon. New settings: **Call hostile factions**, on, and **Dare hostile factions to attack**, off, which
+  adds a choice that brings their raid within a day.
 
 ### Changed
 

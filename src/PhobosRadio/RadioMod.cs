@@ -48,6 +48,11 @@ public class RadioSettings : ModSettings
     public bool neighbourCalls = true;
     /// <summary>The days between calls from far factions, on average; 0 for none (Radio 0.138.0, HP3; an agent default).</summary>
     public int farCallDays = 10;
+    /// <summary>Whether hostile factions can be called, to ask for peace or pay raiders to leave (Radio 0.138.0, HP4): nothing happens but what the
+    /// player asks for, so on by default (an agent default).</summary>
+    public bool callHostiles = true;
+    /// <summary>Whether they can be dared to attack (Radio 0.138.0, HP4): it brings a raid, so off until turned on (an agent default).</summary>
+    public bool dareHostiles;
 
     /// <summary>
     /// Whether relay masts left on the world map wear out and can be knocked down by raiders (Radio 0.37.0; the owner's cards of 27 Nov 2026:
@@ -257,6 +262,8 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref factionAdvice, "factionAdvice", true);
         Scribe_Values.Look(ref neighbourCalls, "neighbourCalls", true);
         Scribe_Values.Look(ref farCallDays, "farCallDays", 10);
+        Scribe_Values.Look(ref callHostiles, "callHostiles", true);
+        Scribe_Values.Look(ref dareHostiles, "dareHostiles", false);
         Scribe_Values.Look(ref relayMastLosses, "relayMastLosses", false);
         Scribe_Values.Look(ref alliesWarnOfRaids, "alliesWarnOfRaids", true);
         Scribe_Values.Look(ref wordOfMouthRaidWarnings, "wordOfMouthRaidWarnings", true);
@@ -531,6 +538,9 @@ public class RadioMod : SettingsBookMod
         // Radio 0.138.0 (HP3): far factions calling by HF, by preset.
         list.Radio("PhobosRadio_SettingFarCalls".Translate(), ref s.farCallDays, Defaults.farCallDays,
             Services.RadioFarCalls.DaysPresets, days => ("PhobosRadio_SettingFarCalls" + days).Translate(), tip: "PhobosRadio_SettingFarCallsDesc".Translate());
+        // Radio 0.138.0 (HP4): hostile factions called, on until turned off; dared, off until turned on.
+        list.Check("PhobosRadio_SettingCallHostiles".Translate(), ref s.callHostiles, Defaults.callHostiles, "PhobosRadio_SettingCallHostilesDesc".Translate());
+        list.Check("PhobosRadio_SettingDareHostiles".Translate(), ref s.dareHostiles, Defaults.dareHostiles, "PhobosRadio_SettingDareHostilesDesc".Translate());
         // Radio 0.53.0: calling other factions by radio.
         list.Check("PhobosRadio_SettingAlliesWarnOfRaids".Translate(), ref s.alliesWarnOfRaids, Defaults.alliesWarnOfRaids,
             "PhobosRadio_SettingAlliesWarnOfRaidsDesc".Translate());

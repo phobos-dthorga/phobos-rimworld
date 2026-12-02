@@ -337,6 +337,19 @@ public class RadioRulesDef : Def
     public int skedMissesToEnd = 3;
     /// <summary>The goodwill a far faction's news earns, for the chat, up to the check-in's cap (Radio 0.138.0, HP3; an agent default).</summary>
     public int farNewsGoodwill = 1;
+    /// <summary>Calls to hostile factions (Radio 0.138.0, HP4; agent defaults): the chance they agree, and what each point of the caller's negotiation
+    /// ability adds; the days before they are asked for the same again, and the hours before another offer to their raiders; the silver peace costs
+    /// for each point of goodwill below nought and at least; the silver raiders want for each point of their strength and at least; and the
+    /// hours within which a dare brings their raid.</summary>
+    public float parleyBaseChance = 0.25f;
+    public float parleyChancePerNegotiation = 0.35f;
+    public float parleyWaitDays = 5f;
+    public float payoffWaitHours = 6f;
+    public float peaceSilverPerGoodwill = 20f;
+    public int peaceLeastSilver = 500;
+    public float payoffSilverPerPoint = 3f;
+    public int payoffLeastSilver = 200;
+    public IntRange dareHours = new(6, 24);
     /// <summary>The chance each hostile listener ambushes a trader caravan asked for by radio, and the share of ambushes it is lost in.</summary>
     public float radioListenerAmbushChance = 0.25f;
     public float radioAmbushLostShare = 0.5f;

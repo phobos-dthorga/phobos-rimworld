@@ -14,4 +14,10 @@
     <defName>PhobosRadio_CheckedInByRadio</defName>
     <label>checked in by radio</label>
   </HistoryEventDef>
+
+  <!-- Why a hostile faction's goodwill rose: peace agreed by radio (Radio 0.138.0). -->
+  <HistoryEventDef>
+    <defName>PhobosRadio_PeaceByRadio</defName>
+    <label>peace agreed by radio</label>
+  </HistoryEventDef>
 </Defs>
