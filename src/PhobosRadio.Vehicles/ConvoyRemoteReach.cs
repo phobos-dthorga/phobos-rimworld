@@ -9,6 +9,9 @@ using Verse;
 
 namespace Phobos.Radio.Vehicles;
 
+/// <summary>A colony reached between world tiles: its map, how much the weakest hop has to spare, and the station there that takes the call.</summary>
+public readonly record struct ReachedHome(Map Home, double MarginDb, Thing Station);
+
 /// <summary>
 /// Where a person away from home reaches home by radio (Radio 0.23.0, for advice by radio). In a convoy: first the colony the convoy's reach
 /// home finds, as D'thorga Framework keeps it (asked at most once a tenth of a game hour); then, since Radio 0.24.1, each other colony of the
@@ -81,16 +84,19 @@ public sealed class ConvoyRemoteReach : IRemoteReachSource
 
     /// <summary>The first colony each gateway vehicle reaches, kept a tenth of a game hour, as a convoy's reach is: a call's look asks often.</summary>
     const int KeepTicks = 250;
-    static readonly Phobos.Framework.Persistence.TickCache<VehiclePawn, (Map Home, double MarginDb)?> firstKept = new(KeepTicks, 64);
+    static readonly Phobos.Framework.Persistence.TickCache<VehiclePawn, ReachedHome?> firstKept = new(KeepTicks, 64);
 
     /// <summary>The first colony a gateway vehicle reaches, as last worked out, while fresh; never searches (Radio 0.34.0: the mood reads it).</summary>
-    public static (Map Home, double MarginDb)? KeptFirstHome(CrossBand.Gateway gateway) =>
+    public static ReachedHome? KeptFirstHome(CrossBand.Gateway gateway) =>
         firstKept.TryGet(gateway.Vehicle, out var first, KeepTicks * 2) ? first : null;
 
     /// <summary>The first colony a gateway vehicle reaches, searched when the kept answer is stale.</summary>
     // Radio 0.90.0 (docs/development/radio-vehicle-hf.md): where its VHF finds no way home, the vehicle's HF set passes the call on.
-    internal static (Map Home, double MarginDb)? FirstHome(CrossBand.Gateway gateway) =>
+    internal static ReachedHome? FirstHome(CrossBand.Gateway gateway) =>
         firstKept.Get(gateway.Vehicle, vehicle => ConvoyReachSource.ChainHome(new[] { gateway.WorldEnd }, null, vehicle) ?? VehicleHf.HomeThrough(vehicle));
+
+    /// <summary>Radio 0.141.0: the station that takes a person's call at the colony their gateway vehicle reaches first, from the kept answers.</summary>
+    public Thing? Station(Pawn pawn) => pawn.Spawned && CrossBand.For(pawn) is { } gateway ? FirstHome(gateway)?.Station : null;
 
     static IEnumerable<RemoteHome> ThroughGateway(Pawn pawn)
     {

@@ -94,6 +94,8 @@ public static class RadioDiplomacy
     /// </summary>
     public static Map? HomeFor(Pawn negotiator)
     {
+        // Radio 0.141.0: a call a colony's station carries for someone elsewhere is that colony's.
+        if (RadioCallsOnTheGo.Of(negotiator)?.carrier?.MapHeld is { IsPlayerHome: true } carrying) return carrying;
         if (negotiator.MapHeld is { } here && (here.IsPlayerHome || RadioNet.For(here).Stations.Count > 0)) return here;
         PlanetTile from = RemoteReach.TileOf(negotiator);
         Map? nearest = null;

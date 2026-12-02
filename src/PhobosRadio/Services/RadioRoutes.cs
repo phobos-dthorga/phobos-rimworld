@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using Verse;
 using Verse.AI.Group;
@@ -22,6 +23,11 @@ public sealed class CallNeeds
     /// <summary>Whether the call goes beyond the map through a station (its carrier), which must be able to carry it.</summary>
     public bool Afar { get; init; }
 
+    /// <summary>Whether a station at home may carry the call for a colonist on a map of their own, whom only a vehicle's dual-band radio passes on
+    /// (Radio 0.141.0; the owner's answer of 3 Dec 2026, "The home station carries calls afar too"): the vehicle's link home brings the
+    /// colonist's voice to the station, which needs nothing else from them.</summary>
+    public bool ThroughHome { get; init; }
+
     /// <summary>Whether the call takes a channel of its own on its carrier, as it does at a desk (a faction call, a broadcast): the net counts
     /// it, and a carrier with none free cannot carry it.</summary>
     public bool TakesChannel { get; init; }
@@ -43,8 +49,10 @@ public sealed class CallNeeds
 /// declares its bands and modes carries calls with no new code here, and a new kind of call that declares its <see cref="CallNeeds"/> is
 /// open to desks and hand-helds alike.
 /// <para>On the go, the carriers are the station serving the colonist's radio on a channel, then the other working stations in the same room
-/// as it (a shack's radios are wired together, as a real remote base is: the agent's rule, for the owner to revise in config/decisions.json).
-/// </para>
+/// as it (a shack's radios are wired together, as a real remote base is), and with the cross-band link fitted to it every other working
+/// station on its map (Radio 0.141.0; the owner's answer of 3 Dec 2026, "Same room, or anywhere with a fitting"). Where no station on the map
+/// serves the colonist but a vehicle's dual-band radio reaches home, the station it reaches there stands in for the serving one, for the
+/// calls that may go that way (<see cref="CallNeeds.ThroughHome"/>).</para>
 /// <para>Cost: asked when a call starts, a menu opens, or a call on the go is looked at (every 250 ticks): one look up of the serving station
 /// and a look over the map's stations (a handful), comparing rooms. Allocates only the short list it returns.</para>
 /// </summary>
@@ -65,9 +73,9 @@ public static class RadioRoutes
     /// The one gate for a call on the go, the player's and the automatic calls' alike (Radio 0.135.0; the owner's card of 1 Dec 2026, "one
     /// gate for hand-held calls"): why this colonist cannot make the call on the go now, or null with the station that carries it
     /// (<paramref name="carrier"/>): for a call on the map, the station serving their radio; for a call afar, the first station that can
-    /// carry it, among the serving station and those in its room. Drafted (the guard net), in a lord's duty, or already on a call refuse it.
-    /// A colonist in touch only through a cross-band vehicle (no station here serves them) makes a call on the map through the vehicle,
-    /// with no station as its carrier, but no call afar: no station here can carry it (the agent's choice, for the owner to revise).
+    /// carry it, among the serving station and those it passes calls to. Drafted (the guard net), in a lord's duty, or already on a call
+    /// refuse it. A colonist in touch only through a cross-band vehicle (no station here serves them) makes a call on the map through the
+    /// vehicle, with no station as its carrier, and a faction call or a broadcast through the station at home the vehicle reaches.
     /// </summary>
     public static string? OnTheGo(Pawn pawn, CallNeeds needs, out Thing? carrier)
     {
@@ -82,18 +90,18 @@ public static class RadioRoutes
         var net = RadioNet.For(map);
         if (net.IsBusy(pawn)) return "PhobosRadioCall_NoChannel".Translate().Resolve();
         if (!RadioAdvice.InTouch(pawn)) return "PhobosRadioGo_NotInTouch".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
-        if (net.ServedBy(pawn) is not { } serving)
-            return needs.Afar ? "PhobosRadioGo_NoStationHere".Translate(pawn.LabelShort.Named("PAWN")).Resolve() : null;
+        Thing? serving = net.ServedBy(pawn);
         if (!needs.Afar)
         {
             carrier = serving;
             return null;
         }
+        if (serving == null && needs.ThroughHome) serving = RemoteReach.StationOf(pawn);
+        if (serving == null) return "PhobosRadioGo_NoStationHere".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
         string? first = null;
         foreach (Thing candidate in Carriers(serving))
         {
-            string? why = needs.Carrier?.Invoke(candidate);
-            if (why == null && needs.TakesChannel && !net.DeskHasRoom(candidate)) why = "PhobosRadioCall_NoChannel".Translate();
+            string? why = WhyCannotCarry(candidate, needs);
             if (why == null)
             {
                 carrier = candidate;
@@ -101,8 +109,23 @@ public static class RadioRoutes
             }
             first ??= why;
         }
-        return "PhobosRadioGo_NoCarrier".Translate(serving.LabelShort.Named("STATION"), (first ?? "CannotUseNoPower".Translate().Resolve()).Named("WHY")).Resolve();
+        // Radio 0.141.0: another station elsewhere on its map could, so the fitting that would pass the call to it is named.
+        string key = Linked(serving) ? "PhobosRadioGo_NoCarrierLinked"
+            : RadioNet.For(serving.Map).Stations.Any(other => IsCarrier(other.parent) && WhyCannotCarry(other.parent, needs) == null)
+                ? "PhobosRadioGo_NoCarrierNeedsLink" : "PhobosRadioGo_NoCarrier";
+        return key.Translate(serving.LabelShort.Named("STATION"), (first ?? "CannotUseNoPower".Translate().Resolve()).Named("WHY")).Resolve();
     }
+
+    /// <summary>Why this station cannot carry the call now, or null: what it lacks, or a channel of its own for it.</summary>
+    private static string? WhyCannotCarry(Thing station, CallNeeds needs) => needs.Carrier?.Invoke(station)
+        ?? (needs.TakesChannel && !RadioNet.For(station.Map).DeskHasRoom(station) ? "PhobosRadioCall_NoChannel".Translate().Resolve() : null);
+
+    /// <summary>
+    /// The map whose stations a colonist's call afar goes out from (Radio 0.141.0): their own, or the colony a vehicle's dual-band radio reaches
+    /// for them where no station on their map serves them. What the call menu looks for factions from.
+    /// </summary>
+    public static Map? CallMap(Pawn pawn) =>
+        pawn.Map is not { } map ? null : RadioNet.For(map).ServedBy(pawn) == null && RemoteReach.StationOf(pawn) is { } home ? home.Map : map;
 
     /// <summary>
     /// The station carrying a call on the map that the gate (<see cref="OnTheGo"/>) already let through: the station serving the colonist's
@@ -112,38 +135,51 @@ public static class RadioRoutes
     public static Thing? LocalCarrier(Pawn pawn) => pawn.Map is { } map ? RadioNet.For(map).ServedBy(pawn) : null;
 
     /// <summary>Whether a call on the go through <paramref name="carrier"/> still has its route: the caller in touch, the carrier working and still
-    /// reached (the serving station, or one in its room), and still able to carry it.</summary>
+    /// reached (the serving station, or one it passes calls to; through a vehicle, any station of the colony it still reaches), and still able
+    /// to carry it.</summary>
     public static string? StillHolds(Pawn pawn, Thing? carrier, CallNeeds needs)
     {
         if (!pawn.Spawned || pawn.Map is not { } map) return "PhobosRadioGo_NotInTouch".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
         if (CannotTalkNow(pawn, needs.Voice) is { } now) return now;
         if (!RadioAdvice.InTouch(pawn)) return "PhobosRadioGo_NotInTouch".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
         if (!needs.Afar) return null;
-        if (carrier is not { Spawned: true } || carrier.Map != map || !RadioFlare.Works(carrier)) return "CannotUseNoPower".Translate();
-        if (RadioNet.For(map).ServedBy(pawn) is not { } serving || !SameShack(serving, carrier))
+        if (carrier is not { Spawned: true } || !RadioFlare.Works(carrier)) return "CannotUseNoPower".Translate();
+        if (!(RadioNet.For(map).ServedBy(pawn) is { } serving ? PassesTo(serving, carrier)
+              : needs.ThroughHome && RemoteReach.StationOf(pawn) is { } home && home.Map == carrier.Map))
             return "PhobosRadioGo_NotInTouch".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
         if (needs.Picture && !HasCameraKit(pawn)) return "PhobosRadioGo_NoCameraKit".Translate(pawn.LabelShort.Named("PAWN")).Resolve();
         return needs.Carrier?.Invoke(carrier);
     }
 
     /// <summary>The stations a radio served by <paramref name="serving"/> can pass a call into: that station first, then every other working
-    /// station in its room. Stations standing outdoors pass calls only through themselves.</summary>
+    /// station in its room, then, with the cross-band link, every other on its map. Without the link, a station standing outdoors passes calls
+    /// only through itself.</summary>
     public static List<Thing> Carriers(Thing serving)
     {
         var found = new List<Thing>();
         if (IsCarrier(serving)) found.Add(serving);
-        if (serving.Map is not { } map || ShackOf(serving) is not { } room) return found;
+        if (serving.Map is not { } map) return found;
+        Room? room = ShackOf(serving);
+        bool linked = Linked(serving);
+        if (room == null && !linked) return found;
+        int afterRoom = found.Count;
         foreach (CompRadio station in RadioNet.For(map).Stations)
         {
             Thing other = station.parent;
-            if (other != serving && IsCarrier(other) && ShackOf(other) == room) found.Add(other);
+            if (other == serving || !IsCarrier(other)) continue;
+            if (room != null && ShackOf(other) == room) found.Insert(afterRoom++, other);
+            else if (linked) found.Add(other);
         }
         return found;
     }
 
-    /// <summary>Whether two stations are wired together: the same station, or two in the same room indoors.</summary>
-    public static bool SameShack(Thing serving, Thing carrier) =>
-        serving == carrier || (ShackOf(serving) is { } room && ShackOf(carrier) == room);
+    /// <summary>Whether a station passes a call to another: the same station, two in the same room indoors, or, with the cross-band link fitted to
+    /// the first, any two on one map.</summary>
+    public static bool PassesTo(Thing serving, Thing carrier) =>
+        serving == carrier || (ShackOf(serving) is { } room && ShackOf(carrier) == room) || (serving.Map == carrier.Map && Linked(serving));
+
+    /// <summary>Whether this station has the cross-band link fitted (Radio 0.141.0).</summary>
+    private static bool Linked(Thing station) => RadioUpgrades.Figure(station, RadioUpgrades.CrossBandLink, 0f) >= 1f;
 
     /// <summary>Why this colonist cannot use the radio at all now (asleep, downed, in a mental state; for a spoken call, unable to talk or
     /// hear), or null: <see cref="RadioUsers"/>' rule, with its reason.</summary>

@@ -580,6 +580,11 @@
     "944": ["radio.sstv-print"],
     "945": {"parts": {"a pirate station": [{"key": "radio.propaganda", "variant": "pirate"}], "propaganda": [{"key": "radio.propaganda", "variant": "propaganda"}]}},
     "946": [{"key": "radio.propaganda", "variant": "countered"}],
+    "1021": {"parts": {"a call passed on to a station in another room": ["radio.cross-band-link"]}},
+    "1022": {"parts": {
+      "a faction call through the home station": [{"key": "radio.call-through-home", "variant": "FactionCallOnTheGo"}],
+      "a broadcast through the home station": [{"key": "radio.call-through-home", "variant": "BroadcastOnTheGo"}]
+    }},
     "948": [{"key": "radio.on-the-go", "variant": "EveningCallOnTheGo"}],
     "949": [{"key": "radio.on-the-go", "variant": "NeighbourCallOnTheGo"}],
     "950": {"parts": {"advice runs on the go": [{"key": "radio.on-the-go", "variant": "AdviceOnTheGo"}],

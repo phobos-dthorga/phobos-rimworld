@@ -286,8 +286,10 @@ flowchart LR
   repeater or relay that keeps a colonist in touch is what lets them talk, advise or call a faction without leaving their work.
 - [Radio on the go: one gate](radio-on-the-go.md#round-two-one-gate-and-who-hears-radio-framework-01350-1-dec-2026) (Radio 0.135.0, code tidy
   round two): every call on the go, automatic or the player's, passes one gate, and who hears the colony's news is one rule; both need a
-  hand-held in touch, so a repeater or relay that keeps it in touch decides them. Through a vehicle's cross-band radio alone, calls on the
-  map go through (the vehicle is the relay), calls afar do not: a station on that map, or a relay that reaches one, is the answer.
+  hand-held in touch, so a repeater or relay that keeps it in touch decides them.
+- [Radio on the go: the link fitting and calls through home](radio-on-the-go.md#round-three-the-link-fitting-and-calls-through-home-radio-framework-01410-3-dec-2026)
+  (Radio 0.141.0): through a vehicle's cross-band radio alone, calls on the map go through (the vehicle is the relay), and a faction call or a
+  broadcast goes out from the station at home its chain reaches, so a repeater or relay between the two is what lets a camp make them.
 - [Radio watch, as built](radio-life-on-the-air.md#as-built-radio-framework-0730-28-nov-2026-slice-2-the-operator-decides) (Radio
   0.73.0): a colonist whose hand-held is in touch, directly or through a vehicle's cross-band, counts as listening for calls, so a
   repeater or relay that keeps a hand-held in touch keeps the colony from missing them.

@@ -66,12 +66,13 @@ public sealed class ConvoyReachSource : IConvoyReachSource
     /// colony's stations, or only <paramref name="only"/>'s; the places it takes at relays are booked under <paramref name="leaseHolder"/>.
     /// A convoy's end, or a cross-band vehicle's on a map of its own (<see cref="CrossBand"/>).
     /// </summary>
-    public static (Map Home, double MarginDb)? ChainHome(IReadOnlyList<RelayNode> starts, Map? only, object leaseHolder)
+    public static ReachedHome? ChainHome(IReadOnlyList<RelayNode> starts, Map? only, object leaseHolder)
     {
         List<RelayNode> targets = HomeEnds(only);
         if (targets.Count == 0) return null;
         if (RelayNodes.BestChain(starts, targets, RelayNodes.All().ToList(), leaseHolder) is not { } found) return null;
-        return found.nodes[found.chain.Path[found.chain.Path.Count - 1]].Owner is Map home ? (home, found.chain.WorstMarginDb) : null;
+        RelayNode last = found.nodes[found.chain.Path[found.chain.Path.Count - 1]];
+        return last.Owner is Map home ? new ReachedHome(home, found.chain.WorstMarginDb, last.End.Thing) : null;
     }
 
     /// <summary>Each powered station's ends on each home map, or on one map only, as targets.</summary>

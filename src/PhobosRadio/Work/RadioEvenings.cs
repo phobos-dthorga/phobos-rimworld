@@ -170,7 +170,7 @@ public class JobDriver_PhobosRadioBroadcast : JobDriver_PhobosAtDesk, IRadioDesk
         {
             onAir = true;
             map = pawn.Map;
-            RadioBroadcast.Begin(pawn);
+            RadioBroadcast.Begin(pawn, pawn.Map);
         }, delta =>
         {
             broadcast += delta;
@@ -182,7 +182,7 @@ public class JobDriver_PhobosRadioBroadcast : JobDriver_PhobosAtDesk, IRadioDesk
                     return;
                 }
                 // After a load the live broadcast is not remembered (never saved): the broadcaster takes the air again.
-                RadioBroadcast.Resume(pawn);
+                RadioBroadcast.Resume(pawn, pawn.Map);
             }
             JoyUtility.JoyTickCheckEnd(pawn, delta, JoyTickFullJoyAction.None);
         }, hangsUpBusy: true);

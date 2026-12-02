@@ -505,6 +505,30 @@
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
+  <!-- The cross-band link (Radio 0.141.0; docs/development/radio-on-the-go.md, the owner's answer of 3 Dec 2026, "Same room, or anywhere with a
+       fitting"). Real basis: a small link radio in the station that repeats what it hears on to the other stations, as cross-band repeat and
+       club link systems do; named, not read. That it reaches every station on the map is a simplification: no link is worked out for it. Cost,
+       work, skill and research authored. Read by Phobos.Radio.Services.RadioRoutes. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeCrossBandLink</defName>
+    <label>cross-band link</label>
+    <description>A small second radio in the station that repeats the hand-helds it hears on to every other station you have on this map, wherever it stands. A colonist at work can then use an HF station across the colony for a contest or an expedition, or another desk's free channel, through this one. Without it, a station passes calls only to others in its own room.</description>
+    <buildings>
+      <li>PhobosRadio_BaseStation</li>
+      <li>PhobosRadio_RadioTerminal</li>
+    </buildings>
+    <costList>
+      <Steel>15</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <work>700</work>
+    <constructionSkill>4</constructionSkill>
+    <researchPrerequisite>PhobosRadio_LocalRadio</researchPrerequisite>
+    <figures>
+      <li><name>crossBandLink</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
   <!-- The all-mode transceiver for the VHF desk (the owner's answer, read by the agent: SSB on VHF is real but not common, so an upgrade, and dear; confirmed by the owner on 30 Nov 2026). Real basis: all-mode VHF/UHF sets such as Icom's IC-9700, named, not read. -->
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeAllModeTransceiver</defName>

@@ -24,6 +24,10 @@ public abstract class RadioCallOnTheGo : IExposable
     public int talked;
     public int nextStep;
 
+    /// <summary>The map whose stations the call goes out from: its carrier's, which may be a colony's while the caller is elsewhere (Radio
+    /// 0.141.0), else the caller's own.</summary>
+    protected internal Map? CallMap => carrier?.MapHeld ?? caller?.MapHeld;
+
     /// <summary>What the call asks of its route; one static object per kind.</summary>
     public abstract CallNeeds Needs { get; }
 
@@ -121,7 +125,7 @@ public static class RadioCallsOnTheGo
         calls.Add(call);
         if (call.Needs.Close) SplitAttention.Begin(caller, AttentionKey);
         // A call afar asks its carrier for a channel at the net's next look, as a call at a desk does.
-        if (call.Needs.TakesChannel && caller.Map != null) RadioNet.For(caller.Map).MarkDirty();
+        if (call.Needs.TakesChannel && call.CallMap is { } map) RadioNet.For(map).MarkDirty();
         call.Began();
         string variant = call.GetType().Name;
         if (Seen.Wants("radio.on-the-go", caller, variant)) Seen.Note("radio.on-the-go", caller, call.Label, variant);
@@ -140,8 +144,15 @@ public static class RadioCallsOnTheGo
             Messages.Message(refused, new LookTargets(pawn), MessageTypeDefOf.RejectInput, historical: false);
             return;
         }
-        if (Start(call, pawn, carrier, call.OrderedLength) && Seen.Wants("radio.on-the-go-ordered", pawn, call.GetType().Name))
+        Thing? serving = RadioRoutes.LocalCarrier(pawn);
+        if (!Start(call, pawn, carrier, call.OrderedLength)) return;
+        if (Seen.Wants("radio.on-the-go-ordered", pawn, call.GetType().Name))
             Seen.Note("radio.on-the-go-ordered", pawn, call.Label + " through " + (carrier?.LabelShort ?? "?"), call.GetType().Name);
+        if (carrier == null) return;
+        if (serving == null && carrier.Map != pawn.Map && Seen.Wants("radio.call-through-home", pawn, call.GetType().Name))
+            Seen.Note("radio.call-through-home", pawn, call.Label + " through " + carrier.LabelShort, call.GetType().Name);
+        if (serving != null && carrier.GetRoom() != serving.GetRoom() && Seen.Wants("radio.cross-band-link", serving))
+            Seen.Note("radio.cross-band-link", serving, call.Label + " on to " + carrier.LabelShort);
     }
 
     /// <summary>The player hung up this colonist's call, from their hand-held's button.</summary>
@@ -168,7 +179,7 @@ public static class RadioCallsOnTheGo
             if (!calls.Contains(call)) continue;
             string? why = call.caller == null || call.caller.Destroyed ? "" : RadioRoutes.StillHolds(call.caller, call.carrier, call.Needs) ?? call.Holds();
             // The net had no channel on the carrier for it at its last look (never in the first look, before the net has counted it).
-            if (why == null && call.Needs.TakesChannel && now - call.start > LookTicks && call.caller!.Map is { } map && RadioNet.For(map).DeskCallBusy(call.caller))
+            if (why == null && call.Needs.TakesChannel && now - call.start > LookTicks && call.CallMap is { } map && RadioNet.For(map).DeskCallBusy(call.caller!))
                 why = "PhobosRadioCall_NoChannel".Translate();
             if (why != null)
             {
@@ -188,11 +199,12 @@ public static class RadioCallsOnTheGo
         looking.Clear();
     }
 
-    /// <summary>The calls afar on a map, each with the carrier whose channel it takes, for the net to serve as calls at a desk.</summary>
+    /// <summary>The calls afar through a map's stations, each with the carrier whose channel it takes, for the net to serve as calls at a desk; the
+    /// caller may be on another map (Radio 0.141.0).</summary>
     public static void AddCarrierCalls(Map map, List<(Pawn, Thing)> into)
     {
         foreach (RadioCallOnTheGo call in calls)
-            if (call.Needs.TakesChannel && call.carrier is { Spawned: true } carrier && carrier.Map == map && call.caller is { Spawned: true } caller && caller.Map == map)
+            if (call.Needs.TakesChannel && call.carrier is { Spawned: true } carrier && carrier.Map == map && call.caller is { Spawned: true } caller)
                 into.Add((caller, carrier));
     }
 
@@ -202,7 +214,7 @@ public static class RadioCallsOnTheGo
         if (call.caller == null) return;
         RadioOnAir.Release(call.caller);
         if (call.Needs.Close) SplitAttention.End(call.caller, AttentionKey);
-        if (call.Needs.TakesChannel && call.caller.Map != null) RadioNet.For(call.caller.Map).MarkDirty();
+        if (call.Needs.TakesChannel && call.CallMap is { } map) RadioNet.For(map).MarkDirty();
         if (!done && !string.IsNullOrEmpty(why) && call.SaysDropped)
             Messages.Message("PhobosRadioGo_Dropped".Translate(call.caller.LabelShort.Named("PAWN"), call.Label.Named("CALL"), why!.Named("WHY")).Resolve(),
                 new LookTargets(call.caller), MessageTypeDefOf.NeutralEvent, historical: false);
@@ -244,13 +256,14 @@ public static class RadioCallNeeds
     public static readonly CallNeeds FactionCall = new()
     {
         Afar = true,
+        ThroughHome = true,
         TakesChannel = true,
         Caller = pawn => pawn.skills?.GetSkill(SkillDefOf.Social) is { TotallyDisabled: true }
             ? "CannotPrioritizeWorkTypeDisabled".Translate(SkillDefOf.Social.LabelCap).Resolve() : null,
     };
 
     /// <summary>Going on the air for the colony (RN12).</summary>
-    public static readonly CallNeeds Broadcast = new() { Afar = true, TakesChannel = true };
+    public static readonly CallNeeds Broadcast = new() { Afar = true, ThroughHome = true, TakesChannel = true };
 
     /// <summary>Working the contest: a station on a contest band, and close attention.</summary>
     public static readonly CallNeeds Contest = new()
@@ -393,7 +406,7 @@ public sealed class FactionCallOnTheGo : RadioCallOnTheGo
     public override int OrderedLength => OnTheLineTicks;
     public override string Label => "PhobosRadioGo_LabelFaction".Translate((faction?.Name ?? "?").Named("FACTION")).Resolve();
 
-    FactionDoctorLink? Link() => faction != null && caller.Map is { } map ? RadioDiplomacy.RequestReach(map, faction, caller) : null;
+    FactionDoctorLink? Link() => faction != null && CallMap is { } map ? RadioDiplomacy.RequestReach(map, faction, caller) : null;
 
     protected internal override void Began()
     {
@@ -437,15 +450,15 @@ public sealed class BroadcastOnTheGo : RadioCallOnTheGo
     public override CallNeeds Needs => RadioCallNeeds.Broadcast;
     public override int OrderedLength => DefDatabase<JobDef>.GetNamedSilentFail("PhobosRadio_Broadcast")?.joyDuration ?? 5000;
 
-    protected internal override string? Holds() => RadioBroadcast.Live(caller.Map) is { } other && other != caller ? "" : null;
+    protected internal override string? Holds() => CallMap is { } map && RadioBroadcast.Live(map) is { } other && other != caller ? "" : null;
     public override string Label => "PhobosRadioGo_LabelBroadcast".Translate().Resolve();
 
-    protected internal override void Began() => RadioBroadcast.Begin(caller);
+    protected internal override void Began() => RadioBroadcast.Begin(caller, CallMap);
 
     // After a load the live broadcast is not remembered (never saved): the broadcaster takes the air again.
-    protected internal override void Advanced(int ticks) => RadioBroadcast.Resume(caller);
+    protected internal override void Advanced(int ticks) => RadioBroadcast.Resume(caller, CallMap);
 
-    protected internal override void Ended(bool done) => RadioBroadcast.End(caller, caller.MapHeld, talked);
+    protected internal override void Ended(bool done) => RadioBroadcast.End(caller, CallMap, talked);
 }
 
 /// <summary>Working the contest from a hand-held, through an HF station in reach: a try each half hour, for the same four hours as at the desk.</summary>

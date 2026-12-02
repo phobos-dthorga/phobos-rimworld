@@ -24,6 +24,9 @@ public static class RadioUpgrades
     public const string NoiseFigureReductionDb = "noiseFigureReductionDb";
     /// <summary>Whether a station passes calls on between world tiles, 1 for yes (Radio 0.24.0): the repeater.</summary>
     public const string Repeater = "repeater";
+    /// <summary>The cross-band link (Radio 0.141.0): 1 when the station passes the calls of the hand-helds it serves to every other station on its
+    /// map, not only to those in its room (<see cref="RadioRoutes.Carriers"/>).</summary>
+    public const string CrossBandLink = "crossBandLink";
     /// <summary>The station has a Morse key (Radio 0.40.0): 1 with the upgrade.</summary>
     public const string MorseKey = "morseKey";
     /// <summary>The station has a selective call (Radio 0.73.0, RN4): 1 with the upgrade; a call nobody hears wakes the on-call colonist.

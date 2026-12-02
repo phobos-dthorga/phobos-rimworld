@@ -227,8 +227,9 @@ public static class RadioBroadcast
         lastDay.Clear();
     }
 
-    /// <summary>Who is broadcasting on this map now, or null.</summary>
-    public static Pawn? Live(Map map) => live.TryGetValue(map, out Pawn? on) && on.Spawned && on.Map == map && !on.Dead ? on : null;
+    /// <summary>Who is broadcasting on this map now, or null: from the map, or (Radio 0.141.0) from elsewhere through a station on it.</summary>
+    public static Pawn? Live(Map map) => live.TryGetValue(map, out Pawn? on) && on.Spawned && !on.Dead
+        && (on.Map == map || RadioCallsOnTheGo.Of(on) is BroadcastOnTheGo { carrier: { } station } && station.MapHeld == map) ? on : null;
 
     /// <summary>Whether this map has had its broadcast today.</summary>
     public static bool DoneToday(Map map) => lastDay.TryGetValue(map, out int day) && day == GenDate.DaysPassed;
@@ -237,10 +238,10 @@ public static class RadioBroadcast
     public static int Voice(Pawn pawn) =>
         System.Math.Max(pawn.skills?.GetSkill(SkillDefOf.Artistic)?.Level ?? 0, pawn.skills?.GetSkill(SkillDefOf.Social)?.Level ?? 0);
 
-    /// <summary>A broadcast begins: on the air for the map.</summary>
-    public static void Begin(Pawn pawn)
+    /// <summary>A broadcast begins: on the air for the map whose station carries it.</summary>
+    public static void Begin(Pawn pawn, Map? map)
     {
-        if (pawn.Map is not { } map) return;
+        if (map == null) return;
         live[map] = pawn;
         lastDay[map] = GenDate.DaysPassed;
         string text = "PhobosRadioWorld_BroadcastBegins".Translate(RadioOperators.Name(pawn).Named("NAME")).Resolve();
@@ -249,9 +250,9 @@ public static class RadioBroadcast
     }
 
     /// <summary>A broadcast going on after a load, when nothing remembers it: live for its map again, with no new Log line.</summary>
-    public static void Resume(Pawn pawn)
+    public static void Resume(Pawn pawn, Map? map)
     {
-        if (pawn.Map is { } map && Live(map) == null) live[map] = pawn;
+        if (map != null && Live(map) == null) live[map] = pawn;
     }
 
     /// <summary>A broadcast has ended after <paramref name="ticks"/>: the colony's people away and in reach heard it.</summary>

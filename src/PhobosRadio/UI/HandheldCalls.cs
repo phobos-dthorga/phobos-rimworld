@@ -36,18 +36,20 @@ public static class HandheldCalls
             yield break;
         }
         if (!pawn.Spawned || pawn.Map is not { } map) yield break;
+        // Radio 0.141.0: through a vehicle's dual-band radio, a faction call and a broadcast go out from the colony it reaches.
+        Map calling = RadioRoutes.CallMap(pawn) ?? map;
         bool any = false;
         var reached = new HashSet<Faction>();
         foreach (Faction faction in Find.FactionManager.AllFactionsVisibleInViewOrder)
         {
-            if (faction.IsPlayer || RadioDiplomacy.RequestReach(map, faction, pawn) is not { } link) continue;
+            if (faction.IsPlayer || RadioDiplomacy.RequestReach(calling, faction, pawn) is not { } link) continue;
             any = true;
             reached.Add(faction);
-            string label = FactionCallText.Call(link, map.Tile);
+            string label = FactionCallText.Call(link, calling.Tile);
             Faction called = faction;
             yield return Option(pawn, label, RadioCallNeeds.FactionCall, () => new FactionCallOnTheGo { faction = called });
         }
-        if (RadioBroadcast.Live(map) == null)
+        if (RadioBroadcast.Live(calling) == null)
         {
             any = true;
             yield return Option(pawn, "PhobosRadioGo_MenuBroadcast".Translate().Resolve(), RadioCallNeeds.Broadcast, () => new BroadcastOnTheGo());
@@ -70,13 +72,16 @@ public static class HandheldCalls
             yield return Option(pawn, to.Label, RadioCallNeeds.Sstv, () => new SstvOnTheGo { settlement = to.Settlement, friend = to.Friend });
         }
         if (!any) yield return new FloatMenuOption("PhobosRadioCall_MenuNone".Translate(), null);
-        foreach (FloatMenuOption cannot in FactionCallText.Unreached(map, pawn, reached)) yield return cannot;
+        foreach (FloatMenuOption cannot in FactionCallText.Unreached(calling, pawn, reached)) yield return cannot;
     }
 
     static FloatMenuOption Option(Pawn pawn, string label, CallNeeds needs, System.Func<RadioCallOnTheGo> make)
     {
         if (RadioRoutes.OnTheGo(pawn, needs, out Thing? carrier) is { } refused) return new FloatMenuOption(label + ": " + refused, null);
-        string through = "PhobosRadioGo_Through".Translate((carrier?.LabelShort ?? "?").Named("STATION")).Resolve();
+        string station = carrier?.LabelShort ?? "?";
+        string through = carrier != null && carrier.Map != pawn.Map
+            ? "PhobosRadioGo_ThroughHome".Translate(station.Named("STATION"), carrier.Map.Parent.LabelCap.Named("HOME")).Resolve()
+            : "PhobosRadioGo_Through".Translate(station.Named("STATION")).Resolve();
         return new FloatMenuOption(label + " " + through, () => RadioCallsOnTheGo.Order(pawn, make()));
     }
 }

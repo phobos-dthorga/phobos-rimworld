@@ -401,14 +401,14 @@ public static class VehicleHf
     /// "Yes, hand-held to HF home"): for a hand-held's call its dual-band radio passes on, when its VHF finds no way home. Voice only, as
     /// the call is speech. A set with no automatic link needs someone aboard able to pass the call on; one with it stands empty.
     /// </summary>
-    public static (Map Home, double MarginDb)? HomeThrough(VehiclePawn vehicle)
+    public static ReachedHome? HomeThrough(VehiclePawn vehicle)
     {
         if (GatewayNode(vehicle, out bool unattended) is not { } start) return null;
         if (BestHome(start, null, null, RadioRulesDef.Current) is not { } reached || reached.Home.Owner is not Map home) return null;
         string how = unattended ? "unattended" : "attended";
         if (Seen.Wants("radio.vehicle-hf-pass-on", vehicle, how))
             Seen.Note("radio.vehicle-hf-pass-on", vehicle, reached.Link.Band.label + ", " + reached.Link.MarginDb.ToString("0") + " dB", how);
-        return (home, reached.Link.MarginDb);
+        return new ReachedHome(home, reached.Link.MarginDb, reached.Home.End.Thing);
     }
 
     /// <summary>

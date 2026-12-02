@@ -390,6 +390,11 @@ Only a colonist with no hand-held in touch still walks to a desk.
 - **Which station carries a call**: the station the hand-held reaches, or **another station in the same room** (a shack's radios are
   wired together). So an **HF station in the same room as your VHF base station** lets a hand-held work HF contests and expeditions, and
   a station with the **digital interface** lets it send pictures. That station needs a free channel for a faction call or a broadcast.
+- **Stations in different rooms** (from 0.141.0): fit the **cross-band link** (select the radio desk or the radio terminal, **Upgrades**; 15
+  steel, 2 components) to the station your hand-helds reach. It passes their calls to **every station of yours on the map**.
+- **At a camp or a site** (from 0.141.0): a colonist whose hand-held reaches home only through a vehicle's **dual-band radio** can **call a
+  faction** or **go on the air for the colony**, through the station at home the vehicle reaches. What they ask for goes to that colony.
+  Contests, expeditions and pictures still need a station on their own map.
 - **Pictures need the slow-scan camera kit at hand** (in the colonist's pack or close by).
 - **Still at the desk**: tuning a station up, the logbook, printing pictures, the radar scope, bouncing off orbit, the vehicle console,
   and a guest's call home.

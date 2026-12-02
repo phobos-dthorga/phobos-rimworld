@@ -53,58 +53,6 @@
       "lean": "cheapest",
       "why": "The grade already says what is good enough; going cheapest keeps a bionic or archotech part for the colonist you choose, and nothing costly is spent unasked."
     },
-    {
-      "id": "radio-on-the-go-carrier-reach",
-      "asked": "2026-12-01",
-      "from": "docs/development/radio-on-the-go.md (Radio Framework 0.135.0)",
-      "question": "A long call made from a hand-held (a faction call, a contest, a picture): which stations can carry it on?",
-      "context": "Built: the station that serves the hand-held, or another station in the same room as it, as a real shack's radios are wired together (your Hiddensoul and Zastone cross-band examples). So an HF station in the same room as the VHF base station lets a hand-held work a contest.",
-      "options": [
-        {
-          "id": "same-room",
-          "label": "The serving station, or one in its room",
-          "detail": "A shack room with several stations becomes a remote base. As built."
-        },
-        {
-          "id": "anywhere",
-          "label": "Any station of ours on the map",
-          "detail": "Simpler for players: build the HF station anywhere. No physics behind the link between them."
-        },
-        {
-          "id": "fitting",
-          "label": "Same room, or anywhere with a fitting",
-          "detail": "A cross-band link fitting on a station lets it pass calls to every station on the map."
-        }
-      ],
-      "lean": "same-room",
-      "why": "It follows how a real remote base works and makes the shack room matter, while staying one plain rule a player can see in the menu's reasons."
-    },
-    {
-      "id": "radio-cross-band-calls-on-the-go",
-      "asked": "2026-12-01",
-      "from": "docs/development/radio-on-the-go.md, round two (Radio Framework 0.135.0)",
-      "question": "A colonist in touch only through a vehicle's cross-band radio (no station on their map serves them): which calls on the go may they make?",
-      "context": "Built with the one gate for hand-held calls: calls on the map (evening calls, neighbours' calls, advice, lessons) go through the vehicle with no station as carrier, as a call already under way was allowed to; calls afar (a faction call, a broadcast, a contest, a picture) are refused, as no station there can carry them.",
-      "options": [
-        {
-          "id": "map-calls-only",
-          "label": "Calls on the map only",
-          "detail": "As built: the vehicle relays the hand-held home; nothing here can carry a call further."
-        },
-        {
-          "id": "none",
-          "label": "No calls on the go",
-          "detail": "Only a hand-held a station serves takes calls on the go; the cross-band vehicle is for listening and urgent calls."
-        },
-        {
-          "id": "home-station-carries",
-          "label": "The home station carries calls afar too",
-          "detail": "The station at home the vehicle reaches carries faction calls and broadcasts, taking a channel there."
-        }
-      ],
-      "lean": "map-calls-only",
-      "why": "It keeps what already worked for a call under way, adds nothing the physics has not earned, and the third option is a feature of its own (a channel on another map's station)."
-    },
   {
    "id": "data-links-speed-rule",
    "asked": "2026-12-03",

@@ -1,6 +1,6 @@
 # Radio on the go: hand-held calls while working, and one route for every call (1 Dec 2026)
 
-**Status (1 Dec 2026):** built in Radio Framework 0.135.0 (with D'thorga Framework 0.399.0's split attention), except driving (OG11), which is the next step. Nothing is tested in game.
+**Status (3 Dec 2026):** built in Radio Framework 0.135.0 (with D'thorga Framework 0.399.0's split attention), and the cross-band link and calls through home in 0.141.0 ([round three](#round-three-the-link-fitting-and-calls-through-home-radio-framework-01410-3-dec-2026)); not driving (OG11). Nothing is tested in game.
 
 The owner, 1 Dec 2026: **"I want colonists to interact with their handheld radios simply while they're doing other tasks, just as you
 would in real life. It's really easy to multitask and talk on a handheld all at the same time, even while driving. [...] when it comes
@@ -71,7 +71,7 @@ carrier with no new code; a new kind of call that declares its needs is open to 
 - **The net counts a long call on the go as it counts a desk call**: one use of the carrier's local voice kind, so channels stay
   capacity, as the radio's rule says.
 
-**Why same room** [A, for the owner to revise; recorded in `config/decisions.json`]: the owner's own relay examples (Hiddensoul works his
+**Why same room** [A; the owner kept it on 3 Dec 2026 and added the fitting for any other room, round three below]: the owner's own relay examples (Hiddensoul works his
 base radio from bed with a hand-held; the owner's Zastone set does the same, by cross-band repeat) are one radio passing a hand-held's
 call into another. A VHF base station and an HF station in one room are wired together as a real shack's are. Anywhere on the map would be
 simpler, with no physics behind it; a fitting to earn the patch was the card's middle option.
@@ -172,12 +172,39 @@ for hand-held calls"). Not yet tested in game (rows 974 to 976).
   evening calls), which pass on the carrier it names; `RadioCallsOnTheGo.CanTake` is gone. Its drafted and gathering refusals joined the
   gate, so the button now refuses a drafted colonist (the guard net). A call the gate let through earlier (advice going live, a call saved
   by an older version) takes `RadioRoutes.LocalCarrier`.
-- **Cross-band only** [A, for the owner to revise; `config/decisions.json`]: a colonist in touch only through a vehicle's cross-band radio
+- **Cross-band only** [A; changed by the owner's answer of 3 Dec 2026, round three below]: a colonist in touch only through a vehicle's cross-band radio
   (no station here serves them) makes calls on the map through it, with no station as carrier, as `StillHolds` already allowed; a call
   afar is refused ("no station here can carry this call"). Relays: [Relays](radio-advice-and-relays.md#relays).
 - **Free to take a call**: `RadioUsers.OnACall` (an over, advice either way, a lesson, a neighbour's call, a call on the go, a desk call)
   and `RadioUsers.FreeForCall`. The owner's rule on beds: in bed is free on a hand-held, never sent to a desk.
 - **Who hears**: `RadioUsers.OnNet`, awake, able to hear, and in touch by hand-held (a full station still heard) or at a working desk.
+
+## Round three: the link fitting and calls through home (Radio Framework 0.141.0, 3 Dec 2026)
+
+The owner's answers on D'thorga Companion's Decisions page, 3 Dec 2026, with every option offered. Not yet tested in game (rows 1021 and 1022).
+
+| Question | Options offered | Chosen |
+| --- | --- | --- |
+| Which stations can carry a long call on from a hand-held | The serving station, or one in its room (lean, as built); any station of ours on the map; **same room, or anywhere with a fitting** | **Same room, or anywhere with a fitting** |
+| Which calls a colonist in touch only through a vehicle's cross-band radio may make | Calls on the map only (lean, as built); no calls on the go; **the home station carries calls afar too** | **The home station carries calls afar too** |
+
+- **The cross-band link** is an upgrade of the radio desk and the terminal, the two stations hand-helds talk to (`crossBandLink`, read by
+  `RadioRoutes.Carriers` and `PassesTo`). Fitted to the station that **serves** the hand-held, it passes calls to every working station on
+  the map; stations in its room come first. **A simplification** [A]: no link is worked out between the two stations.
+- **The menu says when it would help**: where a station elsewhere on the map could make the call, the refusal names the fitting.
+- **Through home**: the station at the colony the vehicle's chain (or its HF set) reaches first stands in for the serving one
+  (`RemoteReach.StationOf`), with the stations it passes calls to. Only calls that say so (`CallNeeds.ThroughHome`): **a faction call and a
+  broadcast**, as the option described. Factions are looked for from that colony's antennas, what is asked for goes to that colony, and
+  the call takes a channel there. A broadcast is that colony's evening, heard by its people.
+- **It ends** when the vehicle no longer reaches that colony; a change of station within the colony does not end it.
+
+**The four questions.** *Lets* a camp's hand-held do what a desk at home does; *stops* nothing; *changes* where stations are worth building
+(an HF hut by its antenna, away from the workshop's noise, without losing calls on the go) and makes a dual-band vehicle worth bringing to a
+site; *noticed by* the factions called, the colony's listeners, and the home station's channels, which fill with calls from afar.
+**Risk**: none to anyone's things or people, so no setting. **Relays**: [Relays](radio-advice-and-relays.md#relays).
+
+**Cost**: asked where the route already was (a menu opening, a call starting, each call every 250 ticks): one upgrade figure read for the
+serving station, and the vehicle's way home as it is already kept (250 ticks). Nothing new runs on its own. Not measured.
 
 ## Not built
 

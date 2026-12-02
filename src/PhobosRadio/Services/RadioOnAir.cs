@@ -17,10 +17,12 @@ public static class RadioOnAir
 {
     static readonly TickCache<(Map Map, IntVec3 Antenna), (Pawn Who, int Until)> held = new(GenDate.TicksPerDay);
 
-    /// <summary>This colonist is on this end's antenna for a while; nothing for a call on VHF, away from the map, or on one someone else holds.</summary>
+    /// <summary>This colonist is on this end's antenna for a while; nothing for a call on VHF, on an antenna of another map (unless a
+    /// station there carries their call, Radio 0.141.0), or on one someone else holds.</summary>
     public static void Hold(Pawn who, RadioEndpoint? end, BandDef? band, int ticks)
     {
-        if (band is not { path: BandPath.Hf } || end == null || who.MapHeld is not { } map || end.Thing.MapHeld != map || UserOf(map, end, who) != null) return;
+        if (band is not { path: BandPath.Hf } || end == null || end.Thing.MapHeld is not { } map || UserOf(map, end, who) != null) return;
+        if (who.MapHeld != map && RadioCallsOnTheGo.Of(who)?.carrier?.MapHeld != map) return;
         held.Set((map, end.Cell), (who, Find.TickManager.TicksGame + ticks));
     }
 

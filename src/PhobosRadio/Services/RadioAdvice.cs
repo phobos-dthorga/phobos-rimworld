@@ -60,6 +60,9 @@ public interface IRemoteReachSource
     /// </summary>
     IReadOnlyList<RelayNode>? WorldEnds(Pawn pawn) => null;
 
+    /// <summary>The station at home a person on a map reaches through a vehicle's radio there, or null (Radio 0.141.0): it may carry their call on.</summary>
+    Thing? Station(Pawn pawn) => null;
+
     /// <summary>The world tile a person on no map and in no caravan is over (Radio 0.139.0: aboard an aircraft in flight); invalid when not known.</summary>
     PlanetTile TileOf(Pawn pawn) => PlanetTile.Invalid;
 }
@@ -82,6 +85,9 @@ public static class RemoteReach
 
     /// <summary>Every end this person can call from between tiles, or null when there is only the one <see cref="WorldEndOf"/> gives.</summary>
     public static IReadOnlyList<RelayNode>? WorldEndsOf(Pawn pawn) => source?.WorldEnds(pawn);
+
+    /// <summary>The station at home this person reaches through a vehicle's radio on their map (Radio 0.141.0), while it stands; null with none.</summary>
+    public static Thing? StationOf(Pawn pawn) => source?.Station(pawn) is { Spawned: true } station ? station : null;
 
     /// <summary>The world tile a person is on or over (Radio 0.139.0): the map that holds them, their caravan's, or a tie-in's answer; invalid with none.</summary>
     public static PlanetTile TileOf(Pawn pawn) => pawn.MapHeld?.Tile ?? pawn.GetCaravan()?.Tile ?? source?.TileOf(pawn) ?? PlanetTile.Invalid;

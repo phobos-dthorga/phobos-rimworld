@@ -23,12 +23,20 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The README is slimmer**: what the mod needs, its real gotchas, what it adds with its figures, its settings and links; the
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
+## [0.141.0] - 2026-12-03 - Draft
 
+Calls on the go reach further (the owner's answers of 3 Dec 2026). Not yet tested in game.
 
+### Added
 
+- **Cross-band link**, an upgrade for the radio desk and the radio terminal (15 steel, 2 components): a hand-held it serves can make its
+  long calls through **any of your stations on the map**, not only one in the same room. The Radio calls menu says when it would help.
+- **Your home station carries calls for a colonist at a camp or a site**: in touch only through a vehicle's dual-band radio, they can call a
+  faction or go on the air for the colony through the station at home that the vehicle reaches. It needs a channel free there.
 
+### Compatibility and limits
 
-
+- **Contests, expeditions and pictures still need a station on the colonist's own map.**
 
 ## [0.140.0] - 2026-12-03 - Draft
 
