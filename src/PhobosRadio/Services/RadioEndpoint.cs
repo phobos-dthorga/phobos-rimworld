@@ -24,6 +24,8 @@ public sealed class RadioEndpoint
     public float NoiseFigureDb { get; }
     public IReadOnlyList<BandDef> Bands { get; }
     public ModeDef Mode { get; }
+    /// <summary>The kind of channel its radio asks for (Radio 0.138.1: the radio's own, as a vehicle may carry several).</summary>
+    public ChannelKindDef Kind { get; }
     /// <summary>What the sheet calls the antenna: the built-in whip, or a named antenna building.</summary>
     public string AntennaLabel { get; }
     /// <summary>Whether its antenna lies flat, as a dipole does (Radio 0.62.0): HF's ground wave on such a link is horizontally polarised,
@@ -92,6 +94,7 @@ public sealed class RadioEndpoint
         TracksDoppler = RadioUpgrades.Figure(radio.parent, RadioUpgrades.DopplerTracking, 0f) >= 1f;
         Bands = bands;
         Mode = radio.Mode;
+        Kind = radio.Kind;
         AntennaLabel = antennaLabel;
     }
 

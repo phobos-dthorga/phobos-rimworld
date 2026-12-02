@@ -11,7 +11,7 @@
     <defName>PhobosFitting_RepeaterKit</defName>
     <iconPath>Phobos/Radio/Fittings/RepeaterKit</iconPath>
     <label>repeater kit</label>
-    <description>A duplexer and a second receiver for the vehicle's control radio, so it can hear a call and send it on at once. With it, a vehicle standing still on the world map (in a stopped convoy, or left at a depot) passes your convoys' radio calls on toward home. It needs the remote control kit's radio, and draws on the battery.</description>
+    <description>A duplexer and a second receiver for the vehicle's control radio, so it can hear a call and send it on at once. With it, a vehicle standing still on the world map (in a stopped convoy, or left at a depot) passes your convoys' radio calls on toward home. It works with every voice radio the vehicle carries (the dual-band, marine, aviation or remote control kit's), and draws on the battery.</description>
     <roles><li>RepeaterMount</li></roles>
     <materials><Steel>15</Steel><ComponentIndustrial>2</ComponentIndustrial></materials>
     <kilograms>8</kilograms>

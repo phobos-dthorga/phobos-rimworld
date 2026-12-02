@@ -9,7 +9,7 @@
     <defName>PhobosFitting_MorseKey</defName>
     <iconPath>Phobos/Radio/Fittings/RepeaterKit</iconPath>
     <label>Morse key</label>
-    <description>A Morse key and a narrow CW unit for the vehicle's control radio. With a base station at home that has a Morse key too, a convoy keeps in touch with home by Morse far beyond the reach of voice: slow, and no speech, but enough to stay in touch and to be talked through by code. It needs the remote control kit's radio.</description>
+    <description>A Morse key and a narrow CW unit for the vehicle's control radio. With a base station at home that has a Morse key too, a convoy keeps in touch with home by Morse far beyond the reach of voice: slow, and no speech, but enough to stay in touch and to be talked through by code. It works with any voice radio the vehicle carries.</description>
     <roles><li>MorseKeyMount</li></roles>
     <materials><Steel>6</Steel><ComponentIndustrial>1</ComponentIndustrial></materials>
     <kilograms>2</kilograms>

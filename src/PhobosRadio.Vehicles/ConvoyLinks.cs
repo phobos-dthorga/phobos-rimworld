@@ -15,15 +15,15 @@ namespace Phobos.Radio.Vehicles;
 /// </summary>
 public static class ConvoyLinks
 {
-    static readonly Dictionary<Caravan, List<(RelayNode A, RelayNode B, ModeDef? Mode)>> kept = new();
+    static readonly Dictionary<object, List<(RelayNode A, RelayNode B, ModeDef? Mode)>> kept = new();
     static readonly List<WorldLinkPath> built = new();
     static object? builtFrom;
 
-    /// <summary>The hops a caravan's reach check found. Called by that check only.</summary>
-    internal static void Keep(Caravan convoy, List<(RelayNode A, RelayNode B, ModeDef? Mode)> hops)
+    /// <summary>The hops a reach check found for a caller away from home (a caravan, or the aircraft in flight). Called by that check only.</summary>
+    internal static void Keep(object caller, List<(RelayNode A, RelayNode B, ModeDef? Mode)> hops)
     {
         if (kept.Count > 64) kept.Clear();
-        kept[convoy] = hops;
+        kept[caller] = hops;
     }
 
     /// <summary>The caravan's hops home laid out for the sheet, as fresh as its reach check keeps them.</summary>

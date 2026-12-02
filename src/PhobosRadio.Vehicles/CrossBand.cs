@@ -87,6 +87,31 @@ public static class CrossBand
         }
     }
 
+    /// <summary>How long a vehicle's link to its map's stations is kept, in ticks: its Comms reading asks on its own rare step.</summary>
+    const int StationKeepTicks = 600;
+    static readonly Phobos.Framework.Persistence.TickCache<VehiclePawn, LinkEvaluation?> toStation = new(StationKeepTicks, 64);
+
+    /// <summary>
+    /// The best link from this vehicle's dual-band radio to a powered station on its own map, or null with none or no dual-band radio (Radio
+    /// 0.138.1): at home its Comms system reads it, as it reads the vehicle's own set. Cost: one link budget for each station's antenna, once
+    /// in ten seconds a vehicle, while its systems ask.
+    /// </summary>
+    public static LinkEvaluation? ToStation(VehiclePawn vehicle) => !vehicle.Spawned || !Fitted(vehicle) ? null : toStation.Get(vehicle, static v =>
+    {
+        if (Voice is not { } voice) return null;
+        RadioNet net = RadioNet.For(v.Map);
+        RadioEndpoint ours = RadioEndpoint.BuiltIn(v, v.Position, voice);
+        LinkEvaluation? best = null;
+        foreach (CompRadio station in net.Stations)
+        {
+            if (!RadioFlare.Works(station.parent)) continue;
+            foreach (RadioEndpoint end in RadioNet.StationEndpoints(station, RadioMod.Settings.metresPerCell))
+                if (LinkBudgetService.Evaluate(v.Map, ours, end, net.Noise, RadioRulesDef.Current, RadioMod.Settings.metresPerCell) is { } link
+                    && (best == null || link.MarginDb > best.MarginDb)) best = link;
+        }
+        return best;
+    });
+
     static Gateway? Search(Pawn pawn)
     {
         if (!pawn.Spawned || Voice is not { } voice) return null;

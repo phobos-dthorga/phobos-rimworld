@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.138.0, built 2 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.138.1, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -25,7 +25,8 @@ Version 0.138.0, built 2 December 2026 for House D'thorga. **Not yet tested in g
 - **From 0.117.0 machine noise depends on the band** (ITU-R P.372's slope): **about 36 dB worse on 40 m than on 2 m**, and HF links
   hear it at the station's antenna. Put HF antennas well away from machinery, fit a noise blanker for engines and motors (it does
   nothing against solar panels' hiss), or turn on *Gentler machine noise on HF*.
-- **On the world map (from 0.21.0) a tile counts as 1 km for radio**, a gameplay choice: a convoy with a radio fitted reaches a home
+- **On the world map (from 0.21.0) a tile counts as 1 km for radio**, a gameplay choice: a convoy with a working radio on any vehicle (from 0.138.1 the
+  dual-band, marine and aviation radios too) reaches a home
   station with a mast antenna from about 20 tiles, 26 with a Datum's mast up. Needs D'thorga Framework's vehicles.
 - **Relays, from 0.22.0**: a halted convoy or a vehicle at a depot with the **repeater kit**, or a relay mast, passes calls on, up to two
   relays; hilltops reach further. **From 0.24.0** a relay has two channels (five convoys talking, or two driven trucks), a colony's base

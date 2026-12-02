@@ -24,16 +24,17 @@ public static class ReachDrawing
     /// <summary>The far end the ring measures to: a home station's mast on level ground (authored: the mast antenna's height).</summary>
     const float HomeMastMetres = 10f;
 
-    static readonly Dictionary<Caravan, List<(PlanetTile From, PlanetTile To, double MarginDb)>?> chains = new();
+    static readonly Dictionary<object, List<(PlanetTile From, PlanetTile To, double MarginDb)>?> chains = new();
     static Material? hopMaterial, weakMaterial;
     static Material HopMaterial => hopMaterial ??= MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.WorldOverlayTransparent, new Color(0.45f, 0.9f, 0.55f, 0.75f), 3590);
     static Material WeakMaterial => weakMaterial ??= MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.WorldOverlayTransparent, new Color(1f, 0.7f, 0.25f, 0.9f), 3591);
 
-    /// <summary>The chain a convoy's reach check found, or null when it found none. Called by that check only.</summary>
-    internal static void Keep(Caravan convoy, List<(PlanetTile From, PlanetTile To, double MarginDb)>? hops)
+    /// <summary>The chain a reach check found for a caller away from home (a convoy, or the aircraft in flight), or null when it found none. Called by
+    /// that check only.</summary>
+    internal static void Keep(object caller, List<(PlanetTile From, PlanetTile To, double MarginDb)>? hops)
     {
         if (chains.Count > 64) chains.Clear();
-        chains[convoy] = hops;
+        chains[caller] = hops;
     }
 
     /// <summary>Draws what is selected on the world map now.</summary>
@@ -46,8 +47,9 @@ public static class ReachDrawing
             {
                 // Radio 0.44.0: a caravan on foot too, by its hand-held.
                 case Caravan convoy when convoy.Faction == Faction.OfPlayer:
-                    if (ConvoyReachSource.ConvoyEnd(convoy, ConvoyRadio.Mast(convoy)) is not { } end) break;
-                    Ring(convoy.Tile, end);
+                    IReadOnlyList<RelayNode> ends = ConvoyReachSource.ConvoyEnds(convoy);
+                    if (ends.Count == 0) break;
+                    Ring(convoy.Tile, ends.MaxBy(end => end.End.AntennaHeightMetres)!);
                     // Asks the convoy's reach as its line does (kept, so no new search most frames), then draws the chain it found.
                     _ = ConvoyRadio.Of(convoy);
                     if (chains.TryGetValue(convoy, out var hops) && hops is { Count: > 0 })

@@ -169,7 +169,8 @@ a bar for their size, and the margin lit in the link's colour.
 
 ## Convoys on the world map
 
-**A convoy with a radio fitted** (the remote control kit on any of its vehicles) **can reach home** while it is near: the convoy's line
+**A convoy with a working radio on any of its vehicles can reach home** while it is near: the **dual-band radio**, the **remote control
+kit's**, a boat's **marine** or a landed aircraft's **aviation radio**, whichever serves best (home must work its band). The convoy's line
 says whether it is in reach, how far home is, and the horizon of the two aerials. A powered **radio station** at home with a **mast
 antenna** reaches furthest. **For radio, a world tile counts as 1 km** (a gameplay choice), so a convoy reaches home from about **20
 tiles**, or **26 with a Datum's mast up** (Raise the mast, at a halt). **Distances are shown as a vehicle would drive them**, about 30 km
@@ -227,7 +228,7 @@ a tile; where one is weighed against the horizon, the radio's own figure stands 
 - **An aircraft can drop to the convoy** (Airdrop to the convoy, when choosing where to fly): the convoy talks it in, and everything
   dropped joins it.
 - **An aircraft is a flying relay** (from 0.50.0): fit it with the **repeater kit** and the **dual-band radio** (for convoys and
-  hand-helds; with only its aviation radio it passes on aircraft calls). In flight it passes calls on **from its height**: from 3,000 m its
+  hand-helds; its aviation radio passes on aircraft calls). In flight it passes calls on **from its height**: from 3,000 m its
   horizon is over 200 tiles, where a mast's is about 20. Press **Hold station over...** on it in flight to keep it circling over one place
   ([aircraft](aircraft-and-sling-loads.md#holding-station)); it relays **on the way** too. The whole network's picture draws a holding
   aircraft as a relay, and **names one relaying on the way** in its pane without drawing it, as its place keeps changing; calls pass
@@ -651,7 +652,8 @@ inspect text says so. You need an **HF station at home** with an antenna on a ba
 | **HF halt wire** | The best, **but only while the vehicle stands still**; it wants a tuner. It reaches home by the sky, not along the ground | 20 steel, 10 cloth, 1 component |
 | **HF wire aerial** (aircraft only) | Poor, always up | 10 steel, 2 components |
 
-- **The convoy tries its ordinary radio first.** Only when that finds no way home does the HF set try: by voice, then by Morse
+- **The convoy tries its ordinary radio first.** When that finds no way home, the HF set tries: by voice (also where the ordinary radio's
+  line is not clean, and then the better one carries the call), then by Morse
   (the mobile or compact set, or a rack set with the vehicle's **Morse key** fitting, to a home station with a key), then by digital
   (the compact set, to a home station with the digital interface). The convoy's radio button names the band.
 - **Someone in the convoy must be able to talk**, unless the set is the compact one.
@@ -692,7 +694,7 @@ terminal; the radio desk needs the **all-mode transceiver** first.
 ## Morse
 
 **A Morse key keeps a convoy in touch with home far beyond the reach of voice.** Fit the **Morse key** upgrade to a base station's desk,
-and the **Morse key** fitting to a convoy vehicle that has the remote control kit's radio. **On HF**, fit the key to the HF station: the
+and the **Morse key** fitting to a convoy vehicle with any voice radio. **On HF**, fit the key to the HF station: the
 **HF manpack** has a key of its own, so a caravan carrying one needs no keyed vehicle.
 
 - Morse is narrow and copied by ear on a weak signal, so it reaches **three to four times as far** as speech between tiles. Direct only:

@@ -303,14 +303,14 @@ public static class RadioDuties
     /// <summary>A reach kept for a game hour, else worked out now and kept.</summary>
     static bool Kept(TradeDuty duty, object from, Func<bool> work) => duty.Reach.Get(from, _ => work());
 
-    /// <summary>The caravan's radio end, from the vehicles tie-in when it is loaded (a vehicle's set first), else its best hand-held.</summary>
-    public static Func<Caravan, RelayNode?> CaravanEnd = caravan =>
+    /// <summary>The caravan's radio ends, from the vehicles tie-in when it is loaded (its vehicles' sets), else its best hand-held.</summary>
+    public static Func<Caravan, IReadOnlyList<RelayNode>> CaravanEnds = caravan =>
         CaravanRadios.BestHandheld(caravan) is { } handheld
-            ? new RelayNode(RadioEndpoint.BuiltIn(handheld.parent, IntVec3.Zero, handheld), caravan.Tile, caravan.LabelCap, caravan, SiteMetres: RelayNode.SiteOf(caravan.Tile))
-            : null;
+            ? new[] { new RelayNode(RadioEndpoint.BuiltIn(handheld.parent, IntVec3.Zero, handheld), caravan.Tile, caravan.LabelCap, caravan, SiteMetres: RelayNode.SiteOf(caravan.Tile)) }
+            : Array.Empty<RelayNode>();
 
     static bool CaravanReaches(TradeDuty duty, Caravan caravan) => Kept(duty, caravan, () =>
-        CaravanEnd(caravan) is { } from && duty.FarEnds() is { Count: > 0 } targets
+        CaravanEnds(caravan) is { Count: > 0 } from && duty.FarEnds() is { Count: > 0 } targets
         && RelayNodes.BestChain(from, targets, RelayNodes.All().ToList(), (duty, "PhobosRadioTrade")) != null);
 }
 

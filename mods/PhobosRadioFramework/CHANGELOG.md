@@ -30,6 +30,22 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.138.1] - 2026-12-03 - Draft
+
+The owner's report of 2 Dec 2026: the radio's features looked switched off on many vehicles. Not yet tested in game.
+
+### Fixed
+
+- **Every vehicle radio counts on the road** (the owner's report). Only the remote control kit's radio did: a convoy whose vehicles carry
+  the dual-band, marine or aviation radio read as having none, with no way home and no calls. Each now counts, and the best carries the call.
+- **A repeater kit or Morse key works beside any of them**, not the remote control kit's radio alone: in a halted convoy, at a depot and in
+  the air.
+- **A vehicle with only the dual-band radio reads in touch at home** on its Comms system, where it always read out of touch.
+
+### Changed
+
+- **A convoy takes HF where its ordinary radio is poor**, not only where that finds no way home at all.
+
 ## [0.138.0] - 2026-12-02 - Draft
 
 The extras the owner chose with HF across the planet (2 Dec 2026). Not yet tested in game.

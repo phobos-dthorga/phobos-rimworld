@@ -49,7 +49,7 @@ public static class VehicleRadios
         // Radio 0.21.0 (EM33): a convoy's reach home on the world map, asked by D'thorga Framework.
         ConvoyRadio.Register(new ConvoyReachSource());
         // Radio 0.136.0: a caravan's own vehicle set answers trade duties before a hand-held does.
-        RadioDuties.CaravanEnd = ConvoyReachSource.CaravanEnd;
+        RadioDuties.CaravanEnds = ConvoyReachSource.ConvoyEnds;
         // Radio 0.22.0: halted convoys and vehicles parked at depots relay calls on.
         RelayNodes.Register(new VehicleRelaySource());
         // Radio 0.50.0 (EW7): aircraft in flight with the repeater kit relay from their height, holding station or in transit.
@@ -186,9 +186,9 @@ public static class VehicleRadios
     /// <summary>What the Morse key grants (Radio 0.40.0; MorseKey.xml).</summary>
     public const string MorseGrant = "RadioMorse";
 
-    /// <summary>Whether this vehicle can work Morse: its radio fitted and the Morse key on it.</summary>
+    /// <summary>Whether this vehicle can work Morse: a voice radio of any kind working (Radio 0.138.1) and the Morse key on it.</summary>
     public static bool Keys(VehiclePawn vehicle) =>
-        Fitted(vehicle) && vehicle.GetComp<CompPhobosVehicleSystems>() is { } systems && systems.Fittings.Grants(MorseGrant);
+        VehicleVoice.Any(vehicle) && vehicle.GetComp<CompPhobosVehicleSystems>() is { } systems && systems.Fittings.Grants(MorseGrant);
 
     public static bool Carried(VehiclePawn vehicle) =>
         Fitted(vehicle) || vehicle.GetComp<CompPhobosVehicleSystems>() is { } systems && systems.Fittings.Carries(KitGrant);
@@ -229,8 +229,8 @@ public static class VehicleRadios
 
 /// <summary>
 /// The Comms system's answers (Radio 0.49.0; docs/development/vehicle-standard.md, VS1): whether a vehicle carries a working radio (the
-/// remote control kit's, the dual-band radio, an aircraft's aviation radio) and how its own radio's best link to a station on its map stands,
-/// from the net's last pass. Away from a map it says so: a convoy's own radio button tells how it reaches home. Cost: a few fitting lookups and
+/// remote control kit's, the dual-band radio, an aircraft's aviation radio) and how its best link to a station on its map stands, its own radio's
+/// from the net's last pass and the dual-band radio's kept a while (<see cref="CrossBand.ToStation"/>). Away from a map it says so: a convoy's own radio button tells how it reaches home. Cost: a few fitting lookups and
 /// one dictionary lookup each time the systems step, on their own rare schedule.
 /// </summary>
 public sealed class RadioComms : IVehicleCommsSource
@@ -255,7 +255,12 @@ public sealed class RadioComms : IVehicleCommsSource
         if (!vehicle.Spawned) return CommsLink.Away;
         if (vehicle.Faction != RimWorld.Faction.OfPlayer) return CommsLink.OutOfTouch;
         var net = RadioNet.For(vehicle.Map);
-        if (!net.TryGetBest(vehicle, out var link) || link == null) return CommsLink.OutOfTouch;
+        net.TryGetBest(vehicle, out var link);
+        // Radio 0.138.1: the dual-band radio's own link too, the better of the two; before it, a vehicle with no other set always read out of touch.
+        if (CrossBand.ToStation(vehicle) is { } dualBand && (link == null || dualBand.MarginDb > link.MarginDb)) link = dualBand;
+        if (link == null) return CommsLink.OutOfTouch;
+        if (link.InTouch && link.B.Thing != vehicle && !VehicleRadios.OnNet(vehicle) && Seen.Wants("radio.dual-band-station", vehicle))
+            Seen.Note("radio.dual-band-station", vehicle, link.Band.label + ", " + link.MarginDb.ToString("0") + " dB");
         var reading = !link.InTouch && link.JammingLimits ? CommsLink.Jammed
             : link.Outcome == Phobos.Radio.Physics.LinkOutcome.Marginal ? CommsLink.Faint
             : link.InTouch ? CommsLink.InTouch : CommsLink.OutOfTouch;

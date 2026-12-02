@@ -48,7 +48,7 @@ public sealed class ConvoyRemoteReach : IRemoteReachSource
     public static RelayNode? WorldEndOf(Pawn pawn) =>
         pawn.Spawned ? CrossBand.For(pawn)?.WorldEnd
         // Radio 0.92.0: a convoy with no VHF radio calls from its vehicles' HF set.
-        : pawn.GetCaravan() is { } convoy ? ConvoyReachSource.ConvoyEnd(convoy, ConvoyRadio.Mast(convoy)) ?? VehicleHf.ConvoyNode(convoy) : null;
+        : pawn.GetCaravan() is { } convoy ? ConvoyReachSource.ConvoyEnds(convoy).FirstOrDefault() ?? VehicleHf.ConvoyNode(convoy) : null;
 
     /// <summary>
     /// Every end the person calls from (Radio 0.92.0; docs/development/radio-vehicle-hf.md, slice 2): a convoy's VHF radio and its HF set;
@@ -81,7 +81,7 @@ public sealed class ConvoyRemoteReach : IRemoteReachSource
     /// <summary>The first colony a gateway vehicle reaches, searched when the kept answer is stale.</summary>
     // Radio 0.90.0 (docs/development/radio-vehicle-hf.md): where its VHF finds no way home, the vehicle's HF set passes the call on.
     internal static (Map Home, double MarginDb)? FirstHome(CrossBand.Gateway gateway) =>
-        firstKept.Get(gateway.Vehicle, vehicle => ConvoyReachSource.ChainHome(gateway.WorldEnd, null, vehicle) ?? VehicleHf.HomeThrough(vehicle));
+        firstKept.Get(gateway.Vehicle, vehicle => ConvoyReachSource.ChainHome(new[] { gateway.WorldEnd }, null, vehicle) ?? VehicleHf.HomeThrough(vehicle));
 
     static IEnumerable<RemoteHome> ThroughGateway(Pawn pawn)
     {
@@ -90,7 +90,7 @@ public sealed class ConvoyRemoteReach : IRemoteReachSource
         yield return new RemoteHome(System.Math.Min(gateway.MapMarginDb, first.MarginDb), first.Home);
         foreach (Map colony in Find.Maps.Where(map => map.IsPlayerHome && map != first.Home).ToList())
         {
-            if (ConvoyReachSource.ChainHome(gateway.WorldEnd, colony, (gateway.Vehicle, colony)) is { } other)
+            if (ConvoyReachSource.ChainHome(new[] { gateway.WorldEnd }, colony, (gateway.Vehicle, colony)) is { } other)
                 yield return new RemoteHome(System.Math.Min(gateway.MapMarginDb, other.MarginDb), colony);
         }
     }

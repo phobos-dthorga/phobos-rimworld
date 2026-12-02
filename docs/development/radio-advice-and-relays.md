@@ -254,6 +254,8 @@ a colonist's station or caravan radio reaches a town's radio, or a truck's at it
 relays would carry vehicles' beacons as APRS digipeaters do.
 **Leaned on by HF across the planet** ([how a call finds its way](radio-hf-planet.md#how-a-call-finds-its-way)): a call tries relays
 near home first, now from every antenna at once, then HF straight; it needs nothing new of them.
+**Leaned on by every radio counts** ([how a call finds its way](radio-everywhere.md#how-a-call-finds-its-way)): a vehicle's repeater kit passes
+on calls through every voice radio it carries, and a call to a far town books a satellite's channel when it opens.
 
 A relay passes a call on, so two radios that cannot reach each other can still talk. The owner's own examples: Hiddensoul works his
 base radio from bed with a hand-held, and the owner's Zastone set does the same (cross-band repeat).

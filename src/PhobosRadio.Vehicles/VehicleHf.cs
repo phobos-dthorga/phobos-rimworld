@@ -280,11 +280,12 @@ public static class VehicleHf
     /// key, then by weak-signal digital where the set has a modem and a home station can send it. Null with no way.
     /// </summary>
     static (RelayNode Home, LinkEvaluation Link)? Work(RelayNode start, VehiclePawn vehicle, VehicleHfSetDef set, RadioRulesDef rules, out ModeDef? worked,
-        out string how)
+        out string how, bool voiceOnly = false)
     {
         worked = null;
         how = "voice";
         (RelayNode Home, LinkEvaluation Link)? found = BestHome(start, null, null, rules);
+        if (voiceOnly) return found;
         if (found == null && Keyed(vehicle, set) && DefDatabase<ModeDef>.GetNamedSilentFail("PhobosRadio_CW") is { } cw)
         {
             found = BestHome(start, cw, station => RadioUpgrades.HasMorseKey(station.parent), rules);
@@ -385,9 +386,10 @@ public static class VehicleHf
     /// The convoy's reach home by its vehicles' HF, or null with no way: by voice first, then by Morse where the set is keyed and a home
     /// station has a key, then by weak-signal digital where the set has a modem and a home station can send it. Asked after the convoy's
     /// VHF found no way home. With <paramref name="sayWhy"/> (a convoy with no other radio), a set aboard that reaches nobody answers out
-    /// of touch with the reason, so the convoy's line is never blank.
+    /// of touch with the reason, so the convoy's line is never blank. With <paramref name="voiceOnly"/> (Radio 0.138.1, weighed against a poor
+    /// VHF way home), only by voice.
     /// </summary>
-    public static ConvoyReach? ReachHome(Caravan convoy, bool sayWhy)
+    public static ConvoyReach? ReachHome(Caravan convoy, bool sayWhy, bool voiceOnly = false)
     {
         RadioRulesDef rules = RadioRulesDef.Current;
         if (BestIn(convoy, out HfFault why) is not { } hf)
@@ -397,7 +399,7 @@ public static class VehicleHf
             return new ConvoyReach(false, 0, 0, double.NegativeInfinity, Line(why));
         }
         var start = new RelayNode(hf.End, convoy.Tile, convoy.LabelCap, convoy, SiteMetres: RelayNode.SiteOf(convoy.Tile));
-        var found = Work(start, hf.Vehicle, hf.Set, rules, out ModeDef? worked, out string how);
+        var found = Work(start, hf.Vehicle, hf.Set, rules, out ModeDef? worked, out string how, voiceOnly);
         if (found is not { } reached)
         {
             if (!sayWhy) return null;

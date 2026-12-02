@@ -89,7 +89,7 @@ public static class RelayNodes
         }
     }
 
-    static int KindOf(RelayNode node) => (node.End.Thing?.TryGetComp<CompRadio>()?.Kind ?? ChannelKindDef.LocalVoice).LedgerIndex;
+    static int KindOf(RelayNode node) => node.End.Kind.LedgerIndex;
 
     /// <summary>How many calls pass through the relay this owns now, and the channels they hold there.</summary>
     public static (int Calls, int Held) Use(object owner) => Ledger.Use(owner, Shapes, Find.TickManager.TicksGame);
@@ -110,6 +110,9 @@ public static class RelayNodes
     /// physics": between tiles it needs a repeater). Its source declares one, or its radio relays by itself.
     /// </summary>
     public static bool CanRelay(RelayNode node) => node.Repeater || node.End.Thing?.TryGetComp<CompRadio>()?.Props.relays == true;
+
+    /// <summary>A caller whose call goes another way after all lets go of its places at the relays (Radio 0.138.1).</summary>
+    public static void LetGo(object caller) => Ledger.Release(caller);
 
     /// <summary>Nobody's call: asking the ledger with it finds room only where a new caller would.</summary>
     static readonly object NewCaller = new();

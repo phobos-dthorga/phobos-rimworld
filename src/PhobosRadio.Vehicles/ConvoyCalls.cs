@@ -21,12 +21,11 @@ namespace Phobos.Radio.Vehicles;
 /// </summary>
 public static class ConvoyCalls
 {
-    /// <summary>Every end the convoy can call from: its VHF radio (or a hand-held), on a Datum's mast when one is up, then every HF set
+    /// <summary>Every end the convoy can call from: its vehicles' voice radios (or a hand-held), on a Datum's mast when one is up, then every HF set
     /// in it that can be worked.</summary>
     public static List<RelayNode> Ends(Caravan convoy)
     {
-        var ends = new List<RelayNode>();
-        if (ConvoyReachSource.ConvoyEnd(convoy, ConvoyRadio.Mast(convoy)) is { } vhf) ends.Add(vhf);
+        List<RelayNode> ends = ConvoyReachSource.ConvoyEnds(convoy, ConvoyRadio.Mast(convoy));
         ends.AddRange(VehicleHf.ConvoyNodes(convoy));
         return ends;
     }

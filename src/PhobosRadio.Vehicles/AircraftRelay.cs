@@ -16,8 +16,8 @@ namespace Phobos.Radio.Vehicles;
 /// order and in transit"): a player's aircraft in flight on the world map with the repeater kit passes calls on from its height. Height is
 /// what makes it worth having: from 3,000 m its radio horizon is over 200 km, where a mast's is a few tens.
 /// <list type="bullet">
-/// <item>Its radio: the dual-band radio when fitted, so convoys' VHF and UHF calls pass through it; else its aviation radio, so aviation-band
-/// calls do.</item>
+/// <item>Its radios: every voice radio it works (Radio 0.138.1): the dual-band radio, so convoys' VHF and UHF calls pass through it, and its
+/// aviation radio, so aviation-band calls do.</item>
 /// <item>Its height: the height it cruises at (the leg's, or its track's figure), less the ground under it, as the radio's heights are over the
 /// tile's plain; <c>Airborne</c>, so the side view floats it.</item>
 /// <item>Its place: holding station (D'thorga Framework's <see cref="HoldStation"/>), the tile it holds over, fixed, so the network picture
@@ -37,9 +37,7 @@ public sealed class AircraftRelaySource : IRelaySource
         {
             if (place is not AerialVehicleInFlight { Flying: true } flight || flight.Vehicle is not { } vehicle || vehicle.Faction != Faction.OfPlayer) continue;
             if (!VehicleRadios.Repeats(vehicle)) continue;
-            CompRadio? radio = CrossBand.Fitted(vehicle) ? CrossBand.Voice
-                : VehicleRadios.AviationFitted(vehicle) ? vehicle.GetComp<CompRadio>() : null;
-            if (radio == null) continue;
+            if (!VehicleVoice.Any(vehicle)) continue;
             bool holding = HoldStation.Holding(flight);
             PlanetTile tile = holding && HoldStation.Of(flight) is { } hold ? hold.Centre : WorldHelper.GetNearestTile(flight.DrawPos);
             if (!tile.Valid) continue;
@@ -47,8 +45,9 @@ public sealed class AircraftRelaySource : IRelaySource
             var variant = holding ? "holding" : "transit";
             if (Seen.Wants("radio.airborne-relay", vehicle, variant))
                 Seen.Note("radio.airborne-relay", vehicle, heightMetres.ToString("0") + " m over the ground", variant);
-            yield return new RelayNode(RadioEndpoint.BuiltIn(vehicle, IntVec3.Zero, radio), tile, vehicle.LabelShort, vehicle,
-                Repeater: true, SiteMetres: heightMetres, Airborne: true, Moving: !holding);
+            foreach (CompRadio radio in VehicleVoice.Of(vehicle))
+                yield return new RelayNode(RadioEndpoint.BuiltIn(vehicle, IntVec3.Zero, radio), tile, vehicle.LabelShort, vehicle,
+                    Repeater: true, SiteMetres: heightMetres, Airborne: true, Moving: !holding);
         }
     }
 }
