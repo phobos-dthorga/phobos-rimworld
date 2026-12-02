@@ -32,12 +32,22 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
     /// <summary>How long it has run them at this halt because its route waits on something but its battery. Saved.</summary>
     public int BlockedTicks;
 
+    /// <summary>Until when the player's own call to the town it stands at is held (Framework 0.404.0, <see cref="TownCalls"/>); -1 with none. Saved.</summary>
+    public int CallUntil = -1;
+
+    /// <summary>That call; asked again at the next look after a load. Never saved.</summary>
+    internal Phobos.Framework.Trade.RemoteTradeAsk? Call;
+
+    /// <summary>How many bought things that did not fit the player has been told of. Never saved.</summary>
+    internal int CallLeftTold;
+
     public override void PostExposeData()
     {
         base.PostExposeData();
         Scribe_Values.Look(ref RunEngines, "PhobosCaravan_RunEngines");
         Scribe_Values.Look(ref RunBySelf, "PhobosCaravan_RunBySelf");
         Scribe_Values.Look(ref BlockedTicks, "PhobosCaravan_BlockedTicks");
+        Scribe_Values.Look(ref CallUntil, "PhobosCaravan_CallUntil", -1);
     }
 
     static IEnumerable<CompPhobosVehicleSystems> Comps(VehicleCaravan caravan) =>
@@ -141,6 +151,8 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
         // Framework 0.397.0: run the engines at a halt, for the air brakes and the hydraulics.
         Gizmo? runEngines = CaravanIdling.Toggle(caravan);
         if (runEngines != null) yield return runEngines;
+        // Framework 0.404.0: the radio at a friendly town (docs/development/town-help-by-radio.md).
+        foreach (Gizmo call in TownCalls.Gizmos(caravan)) yield return call;
         // Framework 0.199.0: lay a depot here, swap with one, refuel from one (docs/development/vehicle-depots.md).
         foreach (Gizmo depot in DepotGizmos.For(caravan)) yield return depot;
     }
@@ -154,6 +166,7 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
         if (RunEngines) CaravanIdling.Look(caravan);
         // Framework 0.404.0: with nobody aboard, it keeps its battery up by itself.
         if (caravan.Faction == Faction.OfPlayer) CaravanIdling.KeepReady(caravan, this);
+        if (CallUntil >= 0) TownCalls.Look(caravan, this);
     }
 }
 

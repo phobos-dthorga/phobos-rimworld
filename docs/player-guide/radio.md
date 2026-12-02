@@ -408,6 +408,11 @@ Only a colonist with no hand-held in touch still walks to a desk.
 - **A letter says they are on the line**; its **Trade by radio** button opens the game's own trade window, for as long as the vehicle
   waits. What you sell comes out of the vehicle; what you buy goes into it, and **what does not fit waits in a depot at the town**.
   **People and animals are not traded this way.**
+- **Call a town yourself** (from 0.140.0): select **any vehicle convoy standing at a friendly town** on the world map and press **Call**, with the
+  town's name. Someone is called the same way, and the button becomes **Trade by radio** once they are on the line. It works with nobody
+  aboard, on a supply run or not. With people aboard, the game's own Trade button is there too.
+- **One colonist speaks for every convoy of yours at that town.** They hold a call for **a game day**, and let the line go **an hour after
+  the last thing done over it**. **End the call** lets them go at once.
 - **Nobody reaches, or nobody is free**: the vehicle goes on after its wait and says why. A **relay** or a better aerial is the first
   answer to reach.
 - **Setting**: **Colonists trade by radio for crewless vehicles** (on by default; the network's calls in the radio's settings). Off,

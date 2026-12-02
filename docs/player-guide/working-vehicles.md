@@ -511,8 +511,8 @@ goes when it drives off.
   price for the same amount as goods (chemfuel, say), by your negotiator's skill, **from its own silver**, so it buys no more than it can
   pay for. **Untreated water fetches 75% and contaminated water 40%** of the price (with Dubs Bad Hygiene). Once a town has bought or sold
   a fluid with you, it deals in it again after the same 15 days. The fluid becomes goods in the town's stock.
-- **With nobody aboard**, the colonist on the radio for the tanker's trade at that town negotiates bulk orders and sales (with D'thorga
-  Radio Framework; see [Trading by radio](radio.md#trading-by-radio-from-0136)).
+- **With nobody aboard**, the colonist on the radio to that town negotiates bulk orders and sales: press **Call**, with the town's name, on the
+  convoy, or let its supply run ask (with D'thorga Radio Framework; see [Trading by radio](radio.md#trading-by-radio-from-0136)).
 - **Reverse-osmosis kit** (Dubs Bad Hygiene only; an upgrade, drawn as a cabinet on the Ullage behind the cab; it needs a liquid tank): **Treat water** passes the tank's untreated water (from a river, a bore or a well) through its membrane, **about 470 litres an hour**, and it comes out **clean to drink**. **A quarter of what passes runs off as reject**, so you end with less than you started with. It draws **1,500 W**: from the truck's own electrics, about 62 A, alongside the electric pump; with the engine off it runs the battery down. Its membrane wears: **a mechanic fits a new membrane cartridge** (made at the vehicle parts bench) when it is spent. The button says how much is left to treat and how much membrane is left.
 
 ## Busbar generator set

@@ -186,7 +186,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [D'thorga Radio Framework: design](radio-framework-design.md) (18 Oct 2026): the owner's design, a snapshot of the living doc. Phase 1 built.
 - [Radio reference checks](radio-reference-checks.md) (18 Oct 2026): each reference figure checked against its source. Research.
 - [Map scale research](map-scale-research.md) (19 Oct 2026): what a cell and a world tile measure, and why 1 m per cell. Research.
-- [The radio at a friendly town](town-help-by-radio.md) (3 Dec 2026): calls, cargo, fuel and repairs by townsfolk. TH1 built, TH2-TH4 next.
+- [The radio at a friendly town](town-help-by-radio.md) (3 Dec 2026): calls, cargo, fuel and repairs by townsfolk. TH1-TH2 built, TH3-TH4 next.
 - [Autonomous vehicles by radio](autonomous-vehicles.md) (24 Nov 2026): crewless trucks driven and traded for by radio. Steps 1-9 and 11 built; 10 designed.
 - [The fleet on the air](radio-fleet-ideas.md) (1 Dec 2026): ideas after trading by radio (beacons, eavesdropping, convoys, route advice). Ideas only.
 - [Radio visuals](radio-visuals.md) (23 Nov 2026): twenty ways to show the link budget as pictures; coverage, ray line and side view built. Partly built.

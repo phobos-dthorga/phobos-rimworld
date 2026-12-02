@@ -10,6 +10,10 @@
   <PhobosRadioTrade_NoLongerWaiting>the vehicle is no longer waiting to trade.</PhobosRadioTrade_NoLongerWaiting>
   <PhobosRadioTrade_NotYetOnLine>{PAWN} is not on the radio yet.</PhobosRadioTrade_NotYetOnLine>
   <PhobosRadioTrade_NobodyOnLine>nobody is on the radio for it now.</PhobosRadioTrade_NobodyOnLine>
+  <PhobosRadioTrade_Joined>{PAWN}, already called to the radio for {PLACE}, speaks for {VEHICLE} there too.</PhobosRadioTrade_Joined>
+  <PhobosRadioTrade_LetGo>{PAWN} ends the radio call to {PLACE} for {VEHICLE}: nothing more was asked over it.</PhobosRadioTrade_LetGo>
+  <PhobosRadioTrade_TownHasNothing>{PLACE} has nothing to trade now.</PhobosRadioTrade_TownHasNothing>
+  <PhobosRadioTrade_LetterTextCalled>{PAWN} is on the radio from {STATION} to {PLACE}, where {VEHICLE} is standing, ready to trade with the town for it.\n\nWhat you sell comes out of {VEHICLE} and the vehicles with it; what you buy goes into them, and anything that does not fit is left in a depot at the town. People and animals are not traded this way.\n\n{PAWN} holds the line for {WAIT}, and lets it go a while after the last thing done over it. The convoy's own buttons do the same as this letter.</PhobosRadioTrade_LetterTextCalled>
   <PhobosRadioTrade_LetterLabel>Trade by radio: {PLACE}</PhobosRadioTrade_LetterLabel>
   <PhobosRadioTrade_LetterText>{VEHICLE} has reached {PLACE} with nobody aboard, and {PAWN} is on the radio from {STATION}, ready to trade with the town for it.\n\nWhat you sell comes out of {VEHICLE}; what you buy goes into it, and anything that does not fit is left in a depot at the town. People and animals are not traded this way.\n\n{PAWN} holds the line for {WAIT}, until {VEHICLE} moves on.</PhobosRadioTrade_LetterText>
   <PhobosRadioTrade_LetterTrade>Trade by radio</PhobosRadioTrade_LetterTrade>

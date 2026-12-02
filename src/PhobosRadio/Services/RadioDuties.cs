@@ -35,6 +35,12 @@ public sealed class TradeDuty
     /// <summary>Whether the colonist is on the line now: seated at the station, or at once in a caravan.</summary>
     public bool OnLine { get; internal set; }
 
+    /// <summary>
+    /// The duty whose colonist speaks for this one too (Radio 0.140.0; docs/development/town-help-by-radio.md): one call to a town serves every
+    /// vehicle standing at it. Who is called and whether they are on the line are then that one's, copied here; null for a duty with its own.
+    /// </summary>
+    public TradeDuty? Follows { get; internal set; }
+
     /// <summary>When the called colonist's reach was last worked out.</summary>
     internal int ReachTick = -1;
 
@@ -96,8 +102,19 @@ public static class RadioDuties
     public static string? Ask(RemoteTradeAsk ask, Func<IReadOnlyList<RelayNode>> farEnds)
     {
         if (TradeRefusal() is { } off) return off;
-        foreach (TradeDuty old in trades.Where(d => d.Vehicle == ask.Shown).ToList()) Drop(old);
         var duty = new TradeDuty(ask, farEnds);
+        foreach (TradeDuty old in trades.Where(d => d.Vehicle == ask.Shown).ToList())
+        {
+            // Radio 0.140.0: a new ask for the same vehicle at the same town (its run begins while the player's own call is open) keeps the
+            // colonist already called, who would not sit down again for it.
+            old.Ask.Withdrawn = true;
+            if (old.Ask.Town == ask.Town && old.Called != null)
+            {
+                HandOver(old, duty);
+                duty.Lettered = old.Lettered;
+            }
+            Drop(old);
+        }
         trades.Add(duty);
         Keep(duty);
         return null;
@@ -115,6 +132,13 @@ public static class RadioDuties
         for (int i = trades.Count - 1; i >= 0; i--)
         {
             TradeDuty duty = trades[i];
+            if (duty.Ask.Idle && duty.Ask.Open && duty.Called is { } pawn)
+            {
+                // Radio 0.140.0: nothing more asked of them for a while, so they are not kept at the desk.
+                duty.Ask.Withdrawn = true;
+                Messages.Message("PhobosRadioTrade_LetGo".Translate(pawn.LabelShort.Named("PAWN"), duty.Ask.Town.LabelCap.Named("PLACE"),
+                    duty.Vehicle.LabelShort.Named("VEHICLE")).Resolve(), new LookTargets(pawn), MessageTypeDefOf.SilentInput, false);
+            }
             if (!duty.Ask.Open || !RadioMod.Settings.tradeByRadio) Drop(duty);
             else Keep(duty);
         }
@@ -124,6 +148,12 @@ public static class RadioDuties
     public static void OnLine(TradeDuty duty, Pawn pawn)
     {
         if (duty.Called != pawn) return;
+        Speak(duty, pawn);
+        foreach (TradeDuty other in trades.Where(d => d.Follows == duty).ToList()) Speak(other, pawn);
+    }
+
+    static void Speak(TradeDuty duty, Pawn pawn)
+    {
         duty.OnLine = true;
         duty.Ask.OnTheLine = pawn;
         duty.Ask.Why = null;
@@ -131,7 +161,7 @@ public static class RadioDuties
         duty.Lettered = true;
         string from = duty.Station?.LabelShort ?? duty.FromCaravan?.LabelCap ?? "";
         var letter = (ChoiceLetter_PhobosRadioTrade)LetterMaker.MakeLetter(RadioDutiesDefOf.PhobosRadio_TradeByRadio);
-        letter.Set(duty.Vehicle, duty.Ask.Town, pawn, from, duty.Ask.UntilTick);
+        letter.Set(duty.Vehicle, duty.Ask.Town, pawn, from, duty.Ask.UntilTick, duty.Ask.ByHand);
         Find.LetterStack.ReceiveLetter(letter);
         RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioLog_TradeCall".Translate(pawn.LabelShort.Named("PAWN"), duty.Ask.Town.LabelCap.Named("PLACE"),
             duty.Vehicle.LabelShort.Named("VEHICLE")).Resolve());
@@ -143,12 +173,21 @@ public static class RadioDuties
     public static void OffLine(TradeDuty duty, Pawn pawn)
     {
         if (duty.Called != pawn || duty.Station == null) return;
-        duty.OnLine = false;
-        duty.Ask.OnTheLine = null;
+        foreach (TradeDuty each in trades)
+        {
+            if (each != duty && each.Follows != duty) continue;
+            each.OnLine = false;
+            each.Ask.OnTheLine = null;
+        }
     }
 
     /// <summary>Why the trade window cannot open for this vehicle now, in the player's words, or null.</summary>
-    public static string? WhyNoTrade(Thing? vehicle)
+    public static string? WhyNoTrade(Thing? vehicle) =>
+        WhyNoLine(vehicle) ?? (For(vehicle) is { Ask.CanTrade: false } duty
+            ? "PhobosRadioTrade_TownHasNothing".Translate(duty.Ask.Town.LabelCap.Named("PLACE")).Resolve() : null);
+
+    /// <summary>Why nobody is on the line for this vehicle now, in the player's words, or null with someone on it (Radio 0.140.0).</summary>
+    public static string? WhyNoLine(Thing? vehicle)
     {
         if (For(vehicle) is not { } duty || !duty.Ask.Open) return "PhobosRadioTrade_NoLongerWaiting".Translate().Resolve();
         if (!duty.OnLine || duty.Called == null)
@@ -172,14 +211,44 @@ public static class RadioDuties
 
     // ---- Choosing and keeping the colonist ----
 
+    /// <summary>Off the list; a colonist who speaks for another vehicle at the town too stays on the line for that one.</summary>
     static void Drop(TradeDuty duty)
     {
         trades.Remove(duty);
+        if (duty.Called != null && duty.Follows == null && trades.FirstOrDefault(d => d.Follows == duty) is { } next) HandOver(duty, next);
         Release(duty);
+    }
+
+    /// <summary>The colonist called for one duty goes on for another at the same town, at the same desk, with the others they speak for.</summary>
+    static void HandOver(TradeDuty from, TradeDuty to)
+    {
+        to.Follows = from.Follows;
+        (to.Called, to.Station, to.FromCaravan, to.OnLine, to.ReachTick) = (from.Called, from.Station, from.FromCaravan, from.OnLine, from.ReachTick);
+        to.Ask.OnTheLine = to.OnLine ? to.Called : null;
+        to.Ask.Why = null;
+        if (to.Follows == null) calledTo[to.Called!] = to;
+        foreach (TradeDuty other in trades)
+            if (other != to && other.Follows == from) other.Follows = to;
+    }
+
+    /// <summary>This duty shares the colonist already called to the town for another vehicle there (Radio 0.140.0).</summary>
+    static void Join(TradeDuty duty, TradeDuty lead)
+    {
+        Pawn pawn = lead.Called!;
+        duty.Follows = lead;
+        (duty.Called, duty.Station, duty.FromCaravan) = (pawn, lead.Station, lead.FromCaravan);
+        duty.Ask.Why = null;
+        Messages.Message("PhobosRadioTrade_Joined".Translate(pawn.LabelShort.Named("PAWN"), duty.Vehicle.LabelShort.Named("VEHICLE"),
+            duty.Ask.Town.LabelCap.Named("PLACE")).Resolve(), new LookTargets(pawn), MessageTypeDefOf.NeutralEvent, false);
+        if (Seen.Wants("radio.trade-call", pawn, "shared")) Seen.Note("radio.trade-call", pawn, duty.Ask.Town.LabelCap, "shared");
+        if (lead.OnLine) Speak(duty, pawn);
     }
 
     static void Release(TradeDuty duty)
     {
+        // Whoever shared the colonist chooses again at their next look.
+        foreach (TradeDuty other in trades.Where(d => d.Follows == duty).ToList()) Release(other);
+        duty.Follows = null;
         if (duty.Called != null && calledTo.TryGetValue(duty.Called, out TradeDuty? held) && held == duty) calledTo.Remove(duty.Called);
         duty.Called = null;
         duty.Station = null;
@@ -190,6 +259,8 @@ public static class RadioDuties
 
     static void Keep(TradeDuty duty)
     {
+        // The one it shares a colonist with looks after them, and lets this one go with them.
+        if (duty.Follows != null) return;
         int now = Find.TickManager.TicksGame;
         if (duty.Called is { } pawn)
         {
@@ -217,6 +288,11 @@ public static class RadioDuties
     /// </summary>
     static void Choose(TradeDuty duty, int now)
     {
+        if (trades.FirstOrDefault(d => d != duty && d.Called != null && d.Follows == null && d.Ask.Town == duty.Ask.Town) is { } lead)
+        {
+            Join(duty, lead);
+            return;
+        }
         Pawn? best = null;
         Thing? bestStation = null;
         Caravan? bestCaravan = null;
@@ -331,7 +407,7 @@ public class ChoiceLetter_PhobosRadioTrade : ChoiceLetter
     private Thing? vehicle;
     private int untilTick;
 
-    public void Set(Thing forVehicle, Settlement town, Pawn negotiator, string from, int until)
+    public void Set(Thing forVehicle, Settlement town, Pawn negotiator, string from, int until, bool byHand)
     {
         vehicle = forVehicle;
         untilTick = until;
@@ -339,8 +415,12 @@ public class ChoiceLetter_PhobosRadioTrade : ChoiceLetter
         lookTargets = new LookTargets(negotiator);
         radioMode = true;
         Label = "PhobosRadioTrade_LetterLabel".Translate(town.LabelCap.Named("PLACE"));
-        Text = "PhobosRadioTrade_LetterText".Translate(forVehicle.LabelShort.Named("VEHICLE"), town.LabelCap.Named("PLACE"), negotiator.LabelShort.Named("PAWN"),
-            from.Named("STATION"), (until - Find.TickManager.TicksGame).ToStringTicksToPeriod().Named("WAIT")).Resolve();
+        string wait = (until - Find.TickManager.TicksGame).ToStringTicksToPeriod();
+        Text = (byHand
+            ? "PhobosRadioTrade_LetterTextCalled".Translate(forVehicle.LabelShort.Named("VEHICLE"), town.LabelCap.Named("PLACE"), negotiator.LabelShort.Named("PAWN"),
+                from.Named("STATION"), wait.Named("WAIT"))
+            : "PhobosRadioTrade_LetterText".Translate(forVehicle.LabelShort.Named("VEHICLE"), town.LabelCap.Named("PLACE"), negotiator.LabelShort.Named("PAWN"),
+                from.Named("STATION"), wait.Named("WAIT"))).Resolve();
     }
 
     /// <summary>While its trade is on the list, the trade's own end: the stop's wait may have been changed since the letter (Radio 0.140.0).</summary>

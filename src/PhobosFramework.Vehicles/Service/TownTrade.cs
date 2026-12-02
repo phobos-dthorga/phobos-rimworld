@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Trade;
+using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -54,9 +55,15 @@ public static class TownTrade
     /// Asks the radio for someone to trade for the vehicle until <paramref name="untilTick"/>: the ask, or null with why not in
     /// <paramref name="why"/>. Bought goods go aboard while the convoy has the mass for them, the rest into a depot on the town's tile.
     /// </summary>
-    public static RemoteTradeAsk? Ask(VehiclePawn vehicle, VehicleCaravan convoy, Settlement town, int untilTick, out string? why)
+    /// <remarks>Framework 0.404.0: <paramref name="byHand"/>, the player's own call (<see cref="TownCalls"/>); and the line is let go a while after
+    /// the last thing done over it, so a colonist is not kept at a desk for a day.</remarks>
+    public static RemoteTradeAsk? Ask(VehiclePawn vehicle, VehicleCaravan convoy, Settlement town, int untilTick, out string? why, bool byHand = false)
     {
-        var ask = new RemoteTradeAsk(town, convoy, vehicle, untilTick, thing => Stow(vehicle, convoy, thing), thing => LeaveAt(town.Tile, thing));
+        var ask = new RemoteTradeAsk(town, convoy, vehicle, untilTick, thing => Stow(vehicle, convoy, thing), thing => LeaveAt(town.Tile, thing))
+        {
+            ByHand = byHand,
+            IdleTicks = RoundRule.WaitTicks(TownHelpRule.LineIdleHours),
+        };
         why = Friendly(town) ? ConvoyRadio.AskTrade(ask) : "PhobosTownTrade_Hostile".Translate(town.LabelCap.Named("PLACE")).Resolve();
         if (why != null) return null;
         if (Seen.Wants("vehicles.radio-trade", vehicle, "asked")) Seen.Note("vehicles.radio-trade", vehicle, town.LabelCap, "asked");
@@ -105,22 +112,35 @@ public static class TownTrade
 
     /// <summary>
     /// Puts as much of <paramref name="thing"/> aboard as the convoy has mass for; what does not fit is returned (split off), or null when all
-    /// went aboard.
+    /// went aboard. Into <paramref name="vehicle"/> first; with others in the convoy (Framework 0.404.0), each by its own room.
     /// </summary>
     static Thing? Stow(VehiclePawn vehicle, VehicleCaravan convoy, Thing thing)
     {
-        float each = thing.GetStatValue(StatDefOf.Mass);
-        float room = convoy.MassCapacity - convoy.MassUsage;
-        int fits = each <= 0f ? thing.stackCount : Mathf.Clamp(Mathf.FloorToInt(room / each), 0, thing.stackCount);
+        bool alone = convoy.VehiclesListForReading.Count <= 1;
+        Thing? left = thing;
+        foreach (VehiclePawn into in convoy.VehiclesListForReading.OrderByDescending(v => v == vehicle).ToList())
+        {
+            float room = convoy.MassCapacity - convoy.MassUsage;
+            int before = left.stackCount;
+            left = PutIn(into, alone ? room : Mathf.Min(room, RoomIn(into)), left);
+            if (left == null || left.stackCount != before) convoy.RecacheVehicles();
+            if (left == null) return null;
+        }
+        return left;
+    }
+
+    /// <summary>The mass a vehicle's own cargo still has room for.</summary>
+    public static float RoomIn(VehiclePawn vehicle) => vehicle.GetStatValue(VehicleStatDefOf.CargoCapacity) - MassUtility.InventoryMass(vehicle);
+
+    /// <summary>Puts as much of a thing held by nobody into a vehicle as <paramref name="room"/> takes; returns the rest, or null when all went in.</summary>
+    internal static Thing? PutIn(VehiclePawn vehicle, float room, Thing thing)
+    {
+        int fits = TownHelpRule.Fits(thing.GetStatValue(StatDefOf.Mass), thing.stackCount, room);
         if (fits <= 0) return thing;
         Thing? rest = fits < thing.stackCount ? thing.SplitOff(thing.stackCount - fits) : null;
-        if (!vehicle.inventory.innerContainer.TryAdd(thing, canMergeWithExistingStacks: true))
-        {
-            if (rest != null) thing.TryAbsorbStack(rest, respectStackLimit: false);
-            return thing;
-        }
-        convoy.RecacheVehicles();
-        return rest;
+        if (vehicle.inventory.innerContainer.TryAdd(thing, canMergeWithExistingStacks: true)) return rest;
+        if (rest != null) thing.TryAbsorbStack(rest, respectStackLimit: false);
+        return thing;
     }
 
     /// <summary>Leaves a thing in the depot on this tile, made if none.</summary>

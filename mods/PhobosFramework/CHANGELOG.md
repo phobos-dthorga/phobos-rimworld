@@ -29,6 +29,12 @@ tested in game unless an entry says the owner tested it.
 
 Friendly towns by radio (the owner's reports and cards of 3 Dec 2026). Not yet tested in game.
 
+### Added
+
+- **Call a friendly town from any vehicle convoy standing at it** (the owner's report: no option to trade anywhere at a town the trucks were
+  simply driven to). A button on the world map calls a colonist to the radio, then opens the trade window. It works with nobody aboard, on a
+  run or not, and one colonist speaks for every convoy there. Needs D'thorga Radio Framework.
+
 ### Fixed
 
 - **A truck sent back to one of its stops stays there** (the owner's report: sent back to a town three times, it turned for home each time).
@@ -43,6 +49,7 @@ Friendly towns by radio (the owner's reports and cards of 3 Dec 2026). Not yet t
 
 - **A trade stop waits a game day by default** (the owner's card, "Longer wait, then go on"), not an hour, on supply runs and aircraft rounds.
   Stops already planned keep the wait they have.
+- **Goods bought by radio are shared out over the convoy's vehicles**, each by its own room, not all put in one.
 
 ## [0.403.1] - 2026-12-03 - Draft
 

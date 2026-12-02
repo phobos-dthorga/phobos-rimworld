@@ -61,9 +61,9 @@ public static class BulkOrders
         (vehicle.GetVehicleCaravan() is { } caravan ? BestCaravanPawnUtility.FindBestNegotiator(caravan, settlement.Faction, settlement.TraderKind) : null)
         ?? ByRadio(vehicle, settlement)?.OnTheLine;
 
-    /// <summary>This vehicle's open trade by radio at this town, or null.</summary>
+    /// <summary>The open call to this town for this vehicle's convoy, whichever of its vehicles it was asked for (Framework 0.404.0), or null.</summary>
     static Phobos.Framework.Trade.RemoteTradeAsk? ByRadio(VehiclePawn vehicle, Settlement settlement) =>
-        Phobos.Framework.Trade.RemoteTradeAsk.OpenFor(vehicle) is { } ask && ask.Town == settlement ? ask : null;
+        vehicle.GetVehicleCaravan() is { } caravan ? TownCalls.OpenAt(caravan, settlement) : null;
 
     /// <summary>Why this settlement will not take a bulk order at all, in-world, or null.</summary>
     public static string? SettlementRefusal(VehiclePawn vehicle, Settlement settlement)

@@ -34,6 +34,15 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 Friendly towns by radio (the owner's reports and cards of 3 Dec 2026). Not yet tested in game.
 
+### Added
+
+- **A colonist can be called to the radio for any convoy at a friendly town**, from the convoy's own button, not only for a supply run's stop.
+- **One colonist speaks for every vehicle of yours at a town**, rather than each vehicle calling someone of its own.
+
+### Changed
+
+- **The line is let go an hour after the last thing done over it**, so a colonist is not kept at the desk until the truck drives on.
+
 ### Fixed
 
 - **No more red errors from the HF search.** It asked the game how the player's own faction stands with itself, about a thousand errors in

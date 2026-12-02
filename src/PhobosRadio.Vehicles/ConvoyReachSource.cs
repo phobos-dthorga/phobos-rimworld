@@ -141,6 +141,13 @@ public sealed class ConvoyReachSource : IConvoyReachSource
 
     public string? TradeRefusal() => RadioDuties.TradeRefusal();
 
+    /// <summary>Radio 0.140.0 (docs/development/town-help-by-radio.md): the convoy's own buttons ask the duty list, as the letter does.</summary>
+    public string? LineRefusal(Phobos.Framework.Trade.RemoteTradeAsk ask) => RadioDuties.WhyNoLine(ask.Shown);
+
+    public string? TradeWindowRefusal(Phobos.Framework.Trade.RemoteTradeAsk ask) => RadioDuties.WhyNoTrade(ask.Shown);
+
+    public void OpenTrade(Phobos.Framework.Trade.RemoteTradeAsk ask) => RadioDuties.OpenTrade(ask.Shown);
+
     static IReadOnlyList<RelayNode> TradeEnds(Phobos.Framework.Trade.RemoteTradeAsk ask)
     {
         var ends = new List<RelayNode>();

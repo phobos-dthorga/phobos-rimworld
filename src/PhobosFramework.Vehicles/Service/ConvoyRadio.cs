@@ -42,6 +42,15 @@ public interface IConvoyReachSource
 
     /// <summary>Why no trade by radio can be asked for now, or null (Framework 0.400.0): asked as a town stop is set to trade.</summary>
     string? TradeRefusal() => "PhobosTownTrade_NoRadio".Translate().Resolve();
+
+    /// <summary>Why nobody is on the line for this ask now, or null with someone on it (Framework 0.404.0, with Radio 0.140.0).</summary>
+    string? LineRefusal(Phobos.Framework.Trade.RemoteTradeAsk ask) => "PhobosTownTrade_NoRadio".Translate().Resolve();
+
+    /// <summary>Why the trade window cannot open for this ask now, or null (Framework 0.404.0).</summary>
+    string? TradeWindowRefusal(Phobos.Framework.Trade.RemoteTradeAsk ask) => "PhobosTownTrade_NoRadio".Translate().Resolve();
+
+    /// <summary>Opens the trade window for this ask, the colonist on the line as negotiator; says why not otherwise (Framework 0.404.0).</summary>
+    void OpenTrade(Phobos.Framework.Trade.RemoteTradeAsk ask) { }
 }
 
 /// <summary>
@@ -109,6 +118,17 @@ public static class ConvoyRadio
 
     /// <summary>Why a town stop cannot trade by radio now, or null (Framework 0.400.0).</summary>
     public static string? TradeRefusal() => source == null ? "PhobosTownTrade_NoRadio".Translate().Resolve() : source.TradeRefusal();
+
+    /// <summary>Why nobody is on the line for this ask now, or null with someone on it (Framework 0.404.0).</summary>
+    public static string? LineRefusal(Phobos.Framework.Trade.RemoteTradeAsk ask) =>
+        source == null ? "PhobosTownTrade_NoRadio".Translate().Resolve() : source.LineRefusal(ask);
+
+    /// <summary>Why the trade window cannot open for this ask now, or null (Framework 0.404.0).</summary>
+    public static string? TradeWindowRefusal(Phobos.Framework.Trade.RemoteTradeAsk ask) =>
+        source == null ? "PhobosTownTrade_NoRadio".Translate().Resolve() : source.TradeWindowRefusal(ask);
+
+    /// <summary>Opens the trade window for this ask (Framework 0.404.0).</summary>
+    public static void OpenTrade(Phobos.Framework.Trade.RemoteTradeAsk ask) => source?.OpenTrade(ask);
 
     /// <summary>Writes a line in the radio's logbook, when the Radio Framework keeps one (Framework 0.348.0).</summary>
     public static void Log(string text) => source?.Log(text);

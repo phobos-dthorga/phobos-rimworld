@@ -1,6 +1,7 @@
 # The radio at a friendly town: trade, cargo and help (3 Dec 2026)
 
-**Status:** TH1 (the supply run's faults) is built (Framework 0.404.0, Radio 0.140.0). TH2 to TH4 are designed, for the same versions.
+**Status:** TH1 (the supply run's faults) and TH2 (the radio button) are built (Framework 0.404.0, Radio 0.140.0). TH3 and TH4 are designed, for
+the same versions.
 Nothing is tested in game.
 
 The owner, 3 Dec 2026:
@@ -51,7 +52,7 @@ The chosen option first; the others kept, so a later change of mind starts from 
   running the engine may mend, such as leaked-down air brakes. The player's own **Run engines** switch is left alone.
 - **A held truck says its battery is flat** when that is why nobody hears it.
 
-## TH2: the radio button
+## TH2: the radio button (built)
 
 **On any vehicle convoy of the player's standing still at a town that is not hostile** [O]:
 
@@ -61,6 +62,9 @@ The chosen option first; the others kept, so a later change of mind starts from 
 - **The line is held a game day** [A], and let go a game hour after the last thing done over it [A], so a colonist is not kept at the desk.
 - **One colonist serves every convoy at that town** [A]: a second convoy there joins the line already open.
 - **Tanks**: bulk orders and bulk sales use the same line, for any tanker of the convoy.
+- **End the call** lets the colonist go at once [A]. A run's own trade is ended by the run.
+- **Bought goods** fill the vehicle with the most room first, then the others, each by its own room [A].
+- **At a town with nothing to trade** the line is still held when the player called [A]: its people may help.
 
 ## TH3: the townsfolk move cargo
 

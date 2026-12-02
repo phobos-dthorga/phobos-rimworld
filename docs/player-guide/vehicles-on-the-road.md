@@ -447,6 +447,8 @@ load as a gift** or only waits. **Start the run** and it goes round and round.
   trade window. **What you sell comes out of the truck; what you buy goes into it**, and anything that does not fit waits in a **depot at
   the town**, taken back on the next visit. People and animals are not traded this way. If nobody trades during its wait, it goes on and
   says why. More in the radio chapter, [Trading by radio](radio.md#trading-by-radio-from-0136).
+- **Any convoy at a friendly town can call it** (from Framework 0.404.0, with D'thorga Radio Framework), not only one on a run: select it on the
+  world map and press **Call**, with the town's name.
 - **At a colony it parks to be loaded** (from Framework 0.335.0): beside the things on its loading list, or by your nearest
   stockpile when it delivers. **Its stops**, then the stop, then **Where it parks here**, picks the spot yourself. If it cannot get
   there, it waits where it stands.

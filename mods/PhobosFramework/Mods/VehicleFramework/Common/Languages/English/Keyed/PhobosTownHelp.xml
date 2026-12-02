@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The radio at a friendly town (Framework 0.404.0; docs/development/town-help-by-radio.md): calling it for a convoy standing there, and
+     what its people do for the convoy. Agent-authored, held for the owner's review. -->
+<LanguageData>
+  <PhobosTownCall_Call>Call {PLACE}</PhobosTownCall_Call>
+  <PhobosTownCall_CallDesc>Call a colonist to the radio to speak with {PLACE} for this convoy. The best negotiator whose radio reaches the town or the convoy is called, from any of your colonies or caravans. Once they are on the line they can trade with the town for the convoy, whether or not anyone is aboard.\n\nThey hold the line for {WAIT}, and let it go {IDLE} after the last thing done over it.</PhobosTownCall_CallDesc>
+  <PhobosTownCall_NobodyYet>Nobody can take the radio yet: {REASON} Someone is called as soon as they can.</PhobosTownCall_NobodyYet>
+  <PhobosTownCall_Trade>Trade by radio</PhobosTownCall_Trade>
+  <PhobosTownCall_TradeDesc>Trade with {PLACE} through the colonist on the radio. What you sell comes out of this convoy; what you buy goes into it, and anything that does not fit is left in a depot at the town.</PhobosTownCall_TradeDesc>
+  <PhobosTownCall_End>End the call</PhobosTownCall_End>
+  <PhobosTownCall_EndDesc>End the radio call to {PLACE}, so the colonist can go back to their own work. You can call again.</PhobosTownCall_EndDesc>
+  <PhobosTownCall_Ended>The radio call for {CARAVAN} is over.</PhobosTownCall_Ended>
+  <PhobosTownCall_LeftOver>{COUNT} things bought by radio did not fit in {CARAVAN} and wait in a depot at {PLACE}.</PhobosTownCall_LeftOver>
+</LanguageData>

@@ -39,8 +39,29 @@ public sealed class RemoteTradeAsk
     /// </summary>
     public Pawn? OnTheLine { get; set; }
 
-    /// <summary>Notes that something changed hands by another way than the trade window (the tank's bulk order).</summary>
-    public void NoteTraded() => Traded = true;
+    /// <summary>Notes that something changed hands: the trade window's goods, or another way (the tank's bulk order).</summary>
+    public void NoteTraded()
+    {
+        Traded = true;
+        NoteUsed();
+    }
+
+    /// <summary>
+    /// The player asked for this call themselves (Framework 0.404.0; docs/development/town-help-by-radio.md), so it is held at a town that has
+    /// nothing to trade as well: its people may still help. An ask of a run's own is for its trade only.
+    /// </summary>
+    public bool ByHand { get; init; }
+
+    /// <summary>How long the line is held after the last thing done over it; for ever unless the poster says.</summary>
+    public int IdleTicks { get; init; } = int.MaxValue;
+
+    int lastUsedTick = -1;
+
+    /// <summary>Notes that something was done over the line, so it is held a while longer.</summary>
+    public void NoteUsed() => lastUsedTick = Find.TickManager.TicksGame;
+
+    /// <summary>Whether something was done over the line and nothing has been since, for longer than it is held.</summary>
+    public bool Idle => lastUsedTick >= 0 && Find.TickManager.TicksGame - lastUsedTick >= IdleTicks;
 
     public Settlement Town { get; }
 
@@ -60,7 +81,7 @@ public sealed class RemoteTradeAsk
     public Action<Thing> Overflow { get; }
 
     /// <summary>Whether anything changed hands.</summary>
-    public bool Traded { get; internal set; }
+    public bool Traded { get; private set; }
 
     /// <summary>How many bought things did not fit and were left.</summary>
     public int LeftOver { get; internal set; }
@@ -71,10 +92,13 @@ public sealed class RemoteTradeAsk
     /// <summary>Why nobody is on the line for it now, in the player's words, as the server last found; null while someone is.</summary>
     public string? Why { get; set; }
 
-    /// <summary>Whether a trade may still be made: not withdrawn, in time, the town still there and not hostile, the goods beside it.</summary>
+    /// <summary>Whether someone may still be on the line for it: not withdrawn, in time, the town still there and not hostile, the goods beside it.</summary>
     public bool Open => !Withdrawn && Find.TickManager.TicksGame < UntilTick && TownOpen && Goods is { Spawned: true } && Goods.Tile == Town.Tile;
 
-    bool TownOpen => Town is { Spawned: true, Faction: { } faction } && !faction.HostileTo(Faction.OfPlayer) && Town.CanTradeNow;
+    /// <summary>Whether a trade may be made now: open, and the town has something to trade.</summary>
+    public bool CanTrade => Open && Town.CanTradeNow;
+
+    bool TownOpen => Town is { Spawned: true, Faction: { } faction } && !faction.HostileTo(Faction.OfPlayer) && (ByHand || Town.CanTradeNow);
 
     /// <summary>The trader the game's own window opens on for this ask.</summary>
     public RemoteTrader Trader() => new(this);
@@ -104,7 +128,7 @@ public sealed class RemoteTrader : ITrader
 
     public string TraderName => Town.TraderName;
 
-    public bool CanTradeNow => ask.Open;
+    public bool CanTradeNow => ask.CanTrade;
 
     public float TradePriceImprovementOffsetForPlayer => Town.TradePriceImprovementOffsetForPlayer;
 
@@ -119,7 +143,7 @@ public sealed class RemoteTrader : ITrader
     public void GiveSoldThingToTrader(Thing toGive, int countToGive, Pawn playerNegotiator)
     {
         Town.trader.GiveSoldThingToTrader(toGive, countToGive, playerNegotiator);
-        ask.Traded = true;
+        ask.NoteTraded();
         ask.Goods.RecacheInventory();
     }
 
@@ -133,7 +157,7 @@ public sealed class RemoteTrader : ITrader
             ask.LeftOver += rest.stackCount;
             ask.Overflow(rest);
         }
-        ask.Traded = true;
+        ask.NoteTraded();
         ask.Goods.RecacheInventory();
     }
 }
