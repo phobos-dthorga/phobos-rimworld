@@ -23,6 +23,23 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The README is slimmer**: what the mod needs, its real gotchas, what it adds with its figures, its settings and links; the
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
+## [0.145.0] - 2026-12-03 - Draft
+
+The Waterfall tab's new look
+
+### Added
+
+- **The station's Waterfall tab has a new look** (the owner's request of 3 December 2026; [the design](https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/development/radio-visuals.md#the-waterfall-tabs-new-look-3-dec-2026)): the
+  amber front panel with who is talking, how much noise the station hears and the on-air lamp; the band as a glowing, filled curve with a
+  fading trace of its last peaks; and each channel as a coloured plate under its part of the picture, named for whoever is talking on it.
+  Row 1037. Not yet tested in game.
+
+### Changed
+
+- **A voice looks like a voice on the waterfall**: each radio's streak is as wide as its signal really is, and swells and narrows with the
+  words. Every one had been the same thin line. A radio next door no longer runs off the top of the curve, and weak ones show more clearly.
+- **A station that is off says so on its Waterfall tab**, where it had gone on showing noise.
+
 ## [0.144.0] - 2026-12-03 - Draft
 
 Satellites carry data: mail round the world, and the sky arc (the owner's "Go"; data over the radio, slice 2). Not yet tested in game.

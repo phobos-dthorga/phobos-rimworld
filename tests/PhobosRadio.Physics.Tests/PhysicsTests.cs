@@ -200,6 +200,28 @@ public class ChannelTests
     }
 
     [Fact]
+    public void ASignalIsAsWideAsItsMode()
+    {
+        // Radio 0.145.0, the Waterfall tab: 12.5 kHz voice on four 25 kHz channels takes an eighth of the picture; SSB fills most of one HF channel.
+        Assert.Equal(16.0, SignalShape.HalfWidthPoints(12500, 100000, 256));
+        Assert.Equal(102.4, SignalShape.HalfWidthPoints(2400, 3000, 256), 6);
+        // Never wider than the band, never too narrow to see.
+        Assert.Equal(128.0, SignalShape.HalfWidthPoints(50000, 25000, 256));
+        Assert.Equal(SignalShape.LeastHalfWidth, SignalShape.HalfWidthPoints(50, 100000, 256));
+        // Full strength at its centre, 6 dB down at its edge, the same either side, and gone where the drawing stops.
+        Assert.Equal(0.0, SignalShape.DownDb(0));
+        Assert.Equal(6.0, SignalShape.DownDb(1));
+        Assert.Equal(SignalShape.DownDb(1.3), SignalShape.DownDb(-1.3));
+        Assert.True(SignalShape.DownDb(SignalShape.ReachPoints(16) / 16.0) >= SignalShape.LeastDb);
+        // A stressed word fills its width at full strength; a breath narrows and lowers it.
+        Assert.Equal((1.0, 0.0), SignalShape.Spoken(1));
+        Assert.True(SignalShape.Spoken(0).Width < 0.5 && SignalShape.Spoken(0).DownDb > 0);
+        // Brighter with every decibel, weak ones plain to see, and a radio next door still short of full.
+        Assert.Equal(0.0, SignalShape.Brightness(-3));
+        Assert.True(SignalShape.Brightness(17) > 0.3 && SignalShape.Brightness(60) > SignalShape.Brightness(59) && SignalShape.Brightness(100) < 0.95);
+    }
+
+    [Fact]
     public void AKindsUsesAreItsChannelsOneBlockAtATime()
     {
         // Radio 0.143.0, the Net tab's blocks: seven voices from channel 2 fill one channel and take two turns of the next.

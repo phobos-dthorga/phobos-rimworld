@@ -164,6 +164,18 @@ by until you ask for it to be driven from a station; then it takes a control cha
 operation must work the station** (one each, driving two vehicles at once). How driving from a station works is in [vehicles on the road](vehicles-on-the-road.md#driven-from-a-station). The station's text has a line for each kind of
 use (local voice, guard, urgent, vehicle control and picture): how many channels it holds, for how many radios, and how many more it has room for. The desk's **second transceiver** upgrade adds a channel.
 
+<a id="the-waterfall-tab"></a>
+
+**The Waterfall tab** (its new look from 0.145.0) is on the radio terminal; the desk and the HF station have it too with the setting
+**Show the waterfall on the radio desk**, off by default. It shows what the station hears, as a software radio does:
+
+- **Left to right is the channels.** Each has a plate at the foot in its use's colour, the same colours as on the Net tab. While someone
+  talks, the plate shows their name.
+- **The curve** is right now: the higher, the stronger. The low, ragged part is noise. **Above the dashed line, a voice can be understood.**
+  The faint trace is the last few seconds' peaks, sinking.
+- **The picture under it** is the last 13 seconds, newest at the top. Each bright streak is somebody talking, wider on the louder words.
+- **Noise here**, on the front panel, is how much the station hears when nobody talks: less is better. Machines, storms and jamming raise it.
+
 <a id="the-net-tab"></a>
 
 **The Net tab** (its new look from 0.143.0). Select a station, or press its **Net** button:
@@ -179,8 +191,7 @@ use (local voice, guard, urgent, vehicle control and picture): how many channels
 
 **Signs of life.** The desk's lamp lights and its needle swings while it sends; an amplifier's needle shows its output; the
 mast flashes red at night. Select a station and its coax glows, dimming along the cable as it loses the signal. The radio
-terminal's **Waterfall** tab (the desk's too, with the setting **Show the waterfall on the radio desk**, off by default) shows each
-colonist's radio as a streak, brighter for a stronger signal, over the noise it hears; at
+terminal has a **Waterfall** tab ([below](#the-waterfall-tab)); at
 Operator and Engineer the link-budget window adds the budget as steps. A colonist in good contact gets a small **in touch with home** mood, and a fainter one on a weak
 link. **While placing** an antenna or the station, the cursor shows its height, the roof and the noise there; red means overhead
 mountain.

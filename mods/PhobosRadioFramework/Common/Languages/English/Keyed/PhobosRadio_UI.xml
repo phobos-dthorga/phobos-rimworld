@@ -109,10 +109,7 @@
   <PhobosRadio_ProfileDistance>{DISTANCE} m apart</PhobosRadio_ProfileDistance>
   <PhobosRadio_StepsFloor>noise</PhobosRadio_StepsFloor>
   <PhobosRadio_TabWaterfall>Waterfall</PhobosRadio_TabWaterfall>
-  <PhobosRadio_WaterfallTitle>{BAND}: newest at the top, brighter for a stronger signal</PhobosRadio_WaterfallTitle>
   <PhobosRadio_WaterfallNeeded>voice needs {LEVEL} dBm</PhobosRadio_WaterfallNeeded>
-  <PhobosRadio_WaterfallNote>Each streak is a colonist's radio as it arrives here, on the channel the station gave it. Each channel is {WIDTH} kHz; up to {RADIOS} voice radios share one, taking turns.</PhobosRadio_WaterfallNote>
-  <PhobosRadio_WaterfallChannel>ch {CHANNEL}</PhobosRadio_WaterfallChannel>
   <PhobosRadio_WaterfallNobody>No colonist wearing a hand-held is in reach: only the noise this station hears.</PhobosRadio_WaterfallNobody>
   <PhobosRadio_StepsNeeded>needed</PhobosRadio_StepsNeeded>
   <PhobosRadio_StepsMargin>{MARGIN} dB to spare</PhobosRadio_StepsMargin>

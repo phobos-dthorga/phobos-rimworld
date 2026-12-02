@@ -23,10 +23,7 @@ public class ITab_RadioNet : StationTab
 {
     private const string GuardKey = "The radio's Net tab";
     private const float ShareBarHeight = 5f;
-    private const float LampWidth = 62f;
 
-    private static readonly Color OnAir = new(0.80f, 0.17f, 0.13f);
-    private static readonly Color OnAirInk = new(1f, 0.93f, 0.88f);
     /// <summary>The lamp's red, light enough to read on the red a sending row is washed in.</summary>
     private static readonly Color SendingInk = new(1f, 0.52f, 0.45f);
     private static readonly Color Neutral = new(0.64f, 0.64f, 0.64f);
@@ -91,27 +88,17 @@ public class ITab_RadioNet : StationTab
         // An antenna's line is worked out with the links, which a station that is off has none of.
         Rect lcd = StationPanel.Display(panel, call.Length > 0 ? call : station.LabelShortCap, count, page.Works ? net.AntennaLine(station) : "", "");
         Rect line = StationPanel.DisplayLine(lcd);
-        StationPanel.PowerLine(radio, new Rect(line.x, line.y, line.width - LampWidth - 6f, line.height));
-        Lamp(new Rect(line.xMax - LampWidth, line.y + 2f, LampWidth, 17f), page.Works && net.StationKeyed(station), station);
+        StationPanel.PowerLine(radio, new Rect(line.x, line.y, line.width - StationPanel.LampWidth - 6f, line.height));
+        // Lit while the station is answering anyone.
+        bool onAir = page.Works && net.StationKeyed(station);
+        StationPanel.Lamp(line, "PhobosRadioNet_OnAir".Translate(), onAir, StationPanel.OnAir, "PhobosRadioNet_OnAirTip".Translate());
+        if (onAir) Seen.Note("radio.net-tab-on-air", station);
 
         float countersEnd = StationPanel.Counters(lcd, lcd.yMax + 6f, BestFirst.Select(outcome =>
             (page.Outcomes[(int)outcome], LinkText.OutcomeLabel(outcome).CapitalizeFirst(),
                 page.Outcomes[(int)outcome] > 0 ? RadioPathView.OutcomeColor(outcome) : ColoredText.SubtleGrayColor)).ToArray());
         ShareBar(new Rect(lcd.x, countersEnd + 6f, lcd.width, ShareBarHeight), page);
         return panel.yMax + 8f;
-    }
-
-    /// <summary>The on-air lamp: lit red while the station is answering anyone.</summary>
-    private static void Lamp(Rect rect, bool lit, Thing station)
-    {
-        if (lit) Widgets.DrawBoxSolid(rect, OnAir);
-        GUI.color = lit ? OnAirInk : StationPanel.AmberDim;
-        Widgets.DrawBox(rect);
-        using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleCenter, lit ? OnAirInk : StationPanel.AmberDim))
-            Widgets.Label(rect, "PhobosRadioNet_OnAir".Translate());
-        GUI.color = Color.white;
-        TooltipHandler.TipRegionByKey(rect, "PhobosRadioNet_OnAirTip");
-        if (lit) Seen.Note("radio.net-tab-on-air", station);
     }
 
     /// <summary>The radios' outcomes as shares of one bar, best at the left.</summary>
@@ -293,12 +280,12 @@ public class ITab_RadioNet : StationTab
         Color outcome = RadioPathView.OutcomeColor(link.Outcome);
         bool sending = NetRoster.Speaking(station, net, radio);
         if (shaded) Widgets.DrawAltRect(row);
-        if (sending) Widgets.DrawBoxSolid(row, new Color(OnAir.r, OnAir.g, OnAir.b, 0.14f));
+        if (sending) Widgets.DrawBoxSolid(row, new Color(StationPanel.OnAir.r, StationPanel.OnAir.g, StationPanel.OnAir.b, 0.14f));
         Widgets.DrawHighlightIfMouseover(row);
         PhobosRows.Edge(row, outcome);
 
         var portrait = new Rect(row.x + 8f, row.y + 4f, PortraitSize, PortraitSize);
-        Portrait(portrait, radio.Shown, sending ? OnAir : new Color(1f, 1f, 1f, 0.10f));
+        Portrait(portrait, radio.Shown, sending ? StationPanel.OnAir : new Color(1f, 1f, 1f, 0.10f));
 
         float right = row.width - StationPanel.MeterWidth - 46f;
         float x = row.x + TextLeft;

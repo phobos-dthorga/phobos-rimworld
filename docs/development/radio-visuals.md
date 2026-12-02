@@ -8,7 +8,7 @@ overlay, and the noise fade (F2) are built in Radio Framework 0.2.0
 owner reopened the radio on seeing the mock-up ([below](#reopened-23-nov-2026)). The link window's lower half has a new look in Radio
 Framework 0.98.0 ([below](#the-link-windows-lower-half-30-nov-2026)), and the world map's link sheet in 0.99.0, not yet tested in
 game: rows 883 and 884. The station's Net tab has the same look in 0.143.0 ([below](#the-net-tabs-new-look-3-dec-2026)), not yet tested in
-game: row 1035.
+game: row 1035; and its Waterfall tab in 0.145.0 ([below](#the-waterfall-tabs-new-look-3-dec-2026)), row 1037.
 
 The owner, 23 Nov 2026: "If I were to reopen the Radio mod for Rimworld, what are some strikingly visual ways I could show its
 systems?" Then, of the three ideas the agent put first: "draw the dark mock-up page of the top three, PLEASE <3 But make sure to
@@ -425,7 +425,30 @@ figures cut off at "Limited by:"; and margins such as -525.1 dB, which say less 
 - **Cost**: nothing while the tab is shut. Open, the page (`NetRoster`) is put together again only after the net's own recompute, about once a
   second: one pass over links already worked out, and a sort. Only the rows in view are drawn, about ten, where the old tab drew all 47 a
   frame. Not measured in game yet.
-- **Not changed**: the Waterfall and HF bands tabs.
+- **Not changed then**: the Waterfall and HF bands tabs, done next (below).
+
+## The Waterfall tab's new look (3 Dec 2026)
+
+The owner, 3 Dec 2026, offered the two tabs left as they were: "Yes please, do the Waterfall and HF bands tabs next". Built in Radio
+Framework 0.145.0, not yet tested in game: row 1037. Agent's choices throughout [A]. It is RV3's picture still; what it shows is the net's
+own figures, as before.
+
+- **The front panel**: callsign; who is talking, how many, or "listening"; the bands; the **noise the station hears** on an S-meter (the floor
+  its links are weighed against); the on-air lamp, now shared with the Net tab (`StationPanel.Lamp`).
+- **The curve** is filled in the waterfall's own colours with its edge lit, over a dim trace of recent peaks that sinks 8 dB a second. Its scale
+  is ruled in S-units at Operator and in dBm at Engineer; Plain has only the dashed line a voice must reach. **Its top follows the strongest
+  signal**, up at once and down slowly, as on one map signals are huge (F4 above) and a near radio had been a block cut off at the top.
+- **A signal is as wide as its mode** (`SignalShape`, game-free, tested): 12.5 kHz of a 25 kHz channel for FM voice, 2.4 of 3 kHz for SSB, where
+  every one had been eleven points wide. It **swells and narrows with the words**, as FM does with how loud the talker is; the words are a
+  smooth random run for each radio. The shape and the speech are authored looks; the level and when it is sent are the game's.
+- **Brightness is steep near the noise and never quite full** (`SignalShape.Brightness`), so a weak signal shows and one 100 dB up keeps its
+  shape. It was a straight 60 dB, so most colonists were plain white. The colours are the coverage overlay's (`RadioPalette`), and have a key.
+- **Channels** are ruled through both pictures, each ending in a plate in its kind's colour (`ChannelKindLook`), named for whoever is talking.
+- **Off** says it waits for power; it had gone on showing noise. **Paused** says paused.
+- **The gathering moved out of the tab** to a service (`StationBand`), read from the Net tab's page.
+- **Cost**: only while open and running. Ten times a second one row of the waterfall and the curve's own small picture (256 by 96) are painted
+  and sent to the graphics card, 57,344 points where it was 32,768; but the curve was also 255 lines drawn every frame, and is now one
+  picture. Not measured in game yet.
 
 ## For another game
 

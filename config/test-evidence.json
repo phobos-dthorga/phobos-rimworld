@@ -33,6 +33,12 @@
       "Operator": [{"key": "radio.world-sheet-look", "variant": "Operator"}],
       "Engineer": [{"key": "radio.world-sheet-look", "variant": "Engineer"}]
     }},
+    "1037": {"parts": {
+      "Plain": [{"key": "radio.waterfall-look", "variant": "Plain"}],
+      "Operator": [{"key": "radio.waterfall-look", "variant": "Operator"}],
+      "Engineer": [{"key": "radio.waterfall-look", "variant": "Engineer"}],
+      "somebody's streak drawn": [{"key": "radio.waterfall-streak"}]
+    }},
     "1035": {"parts": {
       "Plain": [{"key": "radio.net-tab-look", "variant": "Plain"}],
       "Operator": [{"key": "radio.net-tab-look", "variant": "Operator"}],

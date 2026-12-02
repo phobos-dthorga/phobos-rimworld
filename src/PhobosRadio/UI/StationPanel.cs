@@ -57,6 +57,10 @@ public static class StationPanel
     private static readonly Color LcdBack = new(0.09f, 0.07f, 0.04f);
     public static readonly Color Amber = new(1f, 0.70f, 0.28f);
     public static readonly Color AmberDim = new(0.79f, 0.54f, 0.21f);
+    /// <summary>A lamp's red while something is being sent.</summary>
+    public static readonly Color OnAir = new(0.80f, 0.17f, 0.13f);
+    private static readonly Color LampInk = new(1f, 0.93f, 0.88f);
+    public const float LampWidth = 62f;
     private static readonly Color CounterBack = new(0f, 0f, 0f, 0.25f);
     private static readonly Color MeterOn = new(0.56f, 0.82f, 0.44f);
     private static readonly Color MeterOff = new(0.20f, 0.23f, 0.26f);
@@ -95,6 +99,20 @@ public static class StationPanel
 
     /// <summary>The display's third line.</summary>
     public static Rect DisplayLine(Rect lcd) => new(lcd.x + 10f, lcd.y + 50f, lcd.width - 20f, 22f);
+
+    /// <summary>A lamp at the right end of the display's third line (Radio 0.143.0 on the Net tab; here since 0.145.0): filled in its colour while
+    /// lit, an outline while not.</summary>
+    public static void Lamp(Rect line, string label, bool lit, Color colour, string tip)
+    {
+        var rect = new Rect(line.xMax - LampWidth, line.y + 2f, LampWidth, 17f);
+        if (lit) Widgets.DrawBoxSolid(rect, colour);
+        GUI.color = lit ? LampInk : AmberDim;
+        Widgets.DrawBox(rect);
+        using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleCenter, lit ? LampInk : AmberDim))
+            Widgets.Label(rect, label);
+        GUI.color = Color.white;
+        if (Mouse.IsOver(rect)) TooltipHandler.TipRegion(rect, tip);
+    }
 
     /// <summary>What the station sends, through its amplifiers: "TX 400 W" in the display, the radio's own power beside it, each amplifier in
     /// the tooltip. Engineer mode adds the level in dBm.</summary>

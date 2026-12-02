@@ -422,6 +422,7 @@ public static class RadioQsl
         QslCalls.Clear();
         StationLogbook.Clear();
         NetRoster.Clear();
+        StationBand.Clear();
         cards = new List<QslCard>();
         awards = new List<QslAward>();
         certificatesPosted = new List<QslAward>();

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Radio 0.145.0: the station's Waterfall tab, its new look (the owner's request of 3 Dec 2026). -->
+  <!-- The front panel. -->
+  <PhobosRadioFall_SendingMany>{COUNT} sending</PhobosRadioFall_SendingMany>
+  <PhobosRadioFall_SendingHere>on a call</PhobosRadioFall_SendingHere>
+  <PhobosRadioFall_Listening>listening</PhobosRadioFall_Listening>
+  <PhobosRadioFall_Noise>Noise here</PhobosRadioFall_Noise>
+  <PhobosRadioFall_NoiseDbm>{READING} ({DBM} dBm)</PhobosRadioFall_NoiseDbm>
+  <PhobosRadioFall_NoiseTip>How much noise this station hears when nobody is talking. Less is better: a weak signal has to stand above it.
+
+Machines, lightning and jamming raise it. An antenna further from machines, or a noise blanker, lowers it.</PhobosRadioFall_NoiseTip>
+  <!-- The band now. -->
+  <PhobosRadioFall_NeededPlain>a voice must reach this line</PhobosRadioFall_NeededPlain>
+  <PhobosRadioFall_Dbm>{DBM} dBm</PhobosRadioFall_Dbm>
+  <PhobosRadioFall_CurveTip>What the station hears on its channels right now. The higher, the stronger.
+
+The low, ragged part is noise. A radio that is sending stands up out of it, and its faint trace sinks slowly after it stops. Above the dashed line, a voice can be understood.</PhobosRadioFall_CurveTip>
+  <!-- The waterfall. -->
+  <PhobosRadioFall_Ago>{SECONDS} s ago</PhobosRadioFall_Ago>
+  <PhobosRadioFall_Paused>paused</PhobosRadioFall_Paused>
+  <PhobosRadioFall_Tip>The last few seconds, newest at the top and sliding down. Each bright streak is a radio sending, on the channel the station gave it: brighter for a stronger signal, longer for a longer talk. The speckle is noise.</PhobosRadioFall_Tip>
+  <PhobosRadioFall_KeyNoise>noise</PhobosRadioFall_KeyNoise>
+  <PhobosRadioFall_KeyStrong>strong</PhobosRadioFall_KeyStrong>
+  <PhobosRadioFall_KeyNewest>newest at the top</PhobosRadioFall_KeyNewest>
+</LanguageData>
