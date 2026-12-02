@@ -24,6 +24,19 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.166.0] - 2026-12-03 - Draft
+
+Middle ways, from a look over every letter and choice window of ours (the owner's question and yes of 3 Dec 2026). Not yet tested in game.
+
+### Changed
+
+- **A neighbour's letter no longer depends on one colonist.** If the one they asked for is busy when you open it, the button offers the best person who is free, and says whom they stand in
+  for. The same goes for a message to pass on. Letters already waiting do it too.
+
+### Save compatibility
+
+- Safe to add to a running colony.
+
 ## [0.165.0] - 2026-12-03 - Draft
 
 What a town asks for in return, and what its own people gain (slice J3 of joint research). Needs D'thorga Framework 0.414.0. Not yet tested in game.

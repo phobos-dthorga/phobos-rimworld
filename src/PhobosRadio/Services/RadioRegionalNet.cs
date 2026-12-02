@@ -67,7 +67,7 @@ public static class RadioRegionalNet
         {
             List<Pair> pairs = PairsFor(map, rules);
             if (pairs.Count == 0) continue;
-            Pawn? best = BestAtSocial(map);
+            Pawn? best = RadioNeighbours.BestFree(map, SkillDefOf.Social, 0);
             if (best == null) continue;
             Pair pair = pairs.RandomElement();
             string what = WhatKeys.RandomElement().Translate(pair.To.Faction.Name.Named("TO")).Resolve();
@@ -93,21 +93,6 @@ public static class RadioRegionalNet
         }
         if (forced) Messages.Message("PhobosRadioRegional_NonePossible".Translate().Resolve(), MessageTypeDefOf.RejectInput, historical: false);
         return false;
-    }
-
-    /// <summary>The colonist best at Social who is free to take a call, or null.</summary>
-    private static Pawn? BestAtSocial(Map map)
-    {
-        Pawn? best = null;
-        int bestLevel = -1;
-        foreach (Pawn colonist in map.mapPawns.FreeColonistsSpawned)
-        {
-            if (!RadioNeighbours.Free(colonist) || colonist.skills?.GetSkill(SkillDefOf.Social) is not { TotallyDisabled: false } record) continue;
-            if (record.Level <= bestLevel) continue;
-            best = colonist;
-            bestLevel = record.Level;
-        }
-        return best;
     }
 
     /// <summary>

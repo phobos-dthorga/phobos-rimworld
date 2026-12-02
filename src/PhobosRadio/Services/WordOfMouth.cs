@@ -247,10 +247,7 @@ public static class RadioRunners
         {
             if (!map.IsPlayerHome || RadioNet.For(map).Stations.Count == 0 || RadioDiplomacy.Reach(map, faction) == null) continue;
             reached = true;
-            Pawn? helper = map.mapPawns.FreeColonistsSpawned
-                .Where(p => SkillLifts.OwnLevel(p, skill) >= minLevel && (p == calling || RadioNeighbours.Free(p)))
-                .OrderByDescending(p => SkillLifts.OwnLevel(p, skill)).FirstOrDefault();
-            if (helper != null) return (helper, null);
+            if (RadioNeighbours.BestFree(map, skill, minLevel, calling) is { } helper) return (helper, null);
         }
         return (null, reached
             ? "PhobosRadioWoM_ByRadioNobody".Translate(skill.label.Named("SKILL"), minLevel.Named("LEVEL")).Resolve()

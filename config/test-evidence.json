@@ -242,6 +242,7 @@
     "1073": {"parts": {"a favour owed": [{"key": "radio.favour", "variant": "owed"}], "a free caravan asked for": [{"key": "radio.favour", "variant": "spent"}],
       "goodwill remembered towards one": [{"key": "radio.favour", "variant": "towards"}]}},
     "1072": [{"key": "radio.runner", "variant": "by radio"}],
+    "1097": [{"key": "radio.neighbour-call", "variant": "instead"}],
     "1096": {"parts": {"the second software radio": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeSecondSoftwareRadio"}],
       "a Morse key": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeMorseKey"}]}},
     "1095": [{"key": "radio.chokes-noise", "expect": {"cutDb": "= 3"}}],

@@ -711,6 +711,8 @@ Construction **6 or more**, free and in radio touch.
 
 - **Yes**: the colonist goes to the radio for an hour (a hand-held, or a station's desk), gains a little of that skill and Social, and
   the faction's goodwill rises by **5** once the hour is done.
+- **If the one they asked for is busy** when you open the letter, the button offers the **best person who is free** instead (from 0.166.0).
+  It is greyed out only when nobody good enough is free.
 - **No** costs nothing. A letter left unanswered goes after 6 hours.
 - Setting: **Neighbours ask for help by radio**, on by default.
 - **The regional net** (from 0.121.0): when your stations reach two neighbours who cannot hear each other, now and then (about every 8

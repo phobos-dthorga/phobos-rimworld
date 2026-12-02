@@ -1,6 +1,6 @@
 # Help by radio, and favours owed (3 Dec 2026)
 
-**Status (3 Dec 2026):** built in Radio Framework 0.159.0 (test rows 1072 and 1073). Not yet tested in game.
+**Status (3 Dec 2026):** built in Radio Framework 0.159.0 (test rows 1072 and 1073) and 0.166.0 (row 1097). Not yet tested in game.
 
 The owner, 3 Dec 2026, of a letter saying Barracuda's Stream had lost its healer, which offered only to send someone or not: "I would think
 that a middle-of-the-road option should be given for things like this, especially given the features that we now have such as remote
@@ -54,6 +54,26 @@ Every figure marked [A] is an agent default, authored, for the owner to revise; 
 
 **Cost** [A]: nothing until a letter or a call is opened: then a walk over the home maps' colonists, and the reach search already kept. One number a
 faction is saved, and two values a waiting request.
+
+## The other letters and windows (3 Dec 2026)
+
+The owner: "Are there any other likewise dialog that needs rectifying too?" Every letter, choice window and goodwill reward of ours was
+read; the game's own quests and other authors' were not. Four were offered, and the owner chose "All four, please" [O]:
+
+| Where | What was wrong | What it does now |
+| --- | --- | --- |
+| A neighbour's letter, and a message to pass on | Tied to one colonist: greyed out while they were busy | **Whoever is best and free when the letter is read** (below) |
+| Deliveries in settlements' contracts | All or nothing | [Handed over in parts](vehicle-contracts.md) |
+| Goodwill for a finished contract | Lost at the goodwill limit | Counts towards a favour, as help by radio does |
+| An ambush on a convoy | Fight, drive through or turn back, and no paying | [Paying to be let past](vehicle-road-work.md#ambushes-fight-drive-through-or-turn-back-em44) |
+
+Left as they are: a trader asked to call here (free to ask), trading by radio at a town (can be put off), calls to a hostile faction (peace,
+paying or daring), and small thanks, which give nothing at the limit on purpose.
+
+**Who answers a neighbour** [A]: the one they asked for, if free; else the best of those at that home who is free, at the skill the call
+needs (Medicine or Construction 6 for help, anyone who can talk for a message). The button names them, and whom they stand in for. Nobody
+free is the only reason it is greyed out. The four questions are unchanged: it is the same call, taken by somebody else. **Cost**: a walk over
+one home's colonists when the letter is opened.
 
 ## A fault found on the way
 

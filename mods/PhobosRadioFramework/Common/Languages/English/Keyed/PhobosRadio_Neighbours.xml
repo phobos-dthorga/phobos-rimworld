@@ -7,7 +7,9 @@
   <PhobosRadioNeighbour_Text>A call comes in by radio from {SETTLEMENT}, a settlement of {FACTION}. They are short of {ROLE} and have heard of {COLONIST}'s {SKILL}.\n\nCould {COLONIST} spend an hour on the radio talking them through it? {FACTION} would be grateful: {GOODWILL} goodwill once the hour is done. Saying no costs nothing.</PhobosRadioNeighbour_Text>
   <PhobosRadioNeighbour_Yes>Send {COLONIST} to the radio</PhobosRadioNeighbour_Yes>
   <PhobosRadioNeighbour_No>Decline</PhobosRadioNeighbour_No>
-  <PhobosRadioNeighbour_Busy>{COLONIST} cannot take the call now.</PhobosRadioNeighbour_Busy>
+  <PhobosRadioNeighbour_YesInstead>Send {COLONIST} to the radio ({ASKED} cannot take it now)</PhobosRadioNeighbour_YesInstead>
+  <PhobosRadioNeighbour_YesNobody>Send someone to the radio</PhobosRadioNeighbour_YesNobody>
+  <PhobosRadioNeighbour_NobodyFree>Nobody who could take this call is free now.</PhobosRadioNeighbour_NobodyFree>
   <PhobosRadioNeighbour_CannotNow>{COLONIST} cannot take the call now: busy, out of radio touch, or the neighbours no longer talk to us.</PhobosRadioNeighbour_CannotNow>
   <!-- The regional net (Radio 0.121.0, RN25). Agent-authored, for the owner's review. -->
   <PhobosRadioRegional_Label>{FROM} asks us to pass a message on</PhobosRadioRegional_Label>
