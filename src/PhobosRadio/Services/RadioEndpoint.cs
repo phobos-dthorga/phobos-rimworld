@@ -46,6 +46,13 @@ public sealed class RadioEndpoint
     /// <summary>How much louder the colony's noise is to its antenna, in dB (Radio 0.97.0: the vertical).</summary>
     public float AntennaNoiseExtraDb { get; init; }
 
+    /// <summary>What wires laid on the ground under a flat antenna add straight up, in dB (Radio 0.167.0).</summary>
+    public float OverheadDb { get; init; }
+
+    /// <summary>A beam's width between half-power points in degrees, and how much less it hears behind, in dB (Radio 0.167.0: a longer boom changes both).</summary>
+    public float BeamWidthDegrees { get; init; }
+    public float FrontToBackDb { get; init; }
+
     /// <summary>Its antenna's gain on a band, in dBi.</summary>
     public float GainOn(BandDef band) => (GainByBand != null && GainByBand.TryGetValue(band, out var gain) ? gain : AntennaGainDbi) + TunedDb;
 
@@ -66,7 +73,7 @@ public sealed class RadioEndpoint
     /// (<see cref="Physics.BeamRule.GainDbi"/>), with its forward gain the antenna's own; every other antenna's gain alike every way.
     /// </summary>
     public float GainToward(BandDef band, double bearing) => Beam == null || Steered ? GainOn(band)
-        : (float)Physics.BeamRule.GainDbi(GainOn(band), Beam.Bearing, bearing, Beam.Props.halfPowerWidthDegrees, Beam.Props.frontToBackDb);
+        : (float)Physics.BeamRule.GainDbi(GainOn(band), Beam.Bearing, bearing, BeamWidthDegrees, FrontToBackDb);
 
     /// <summary>
     /// How its antenna hears what stands above it, on VHF and up (Radio 0.155.0; <see cref="SkyAntennas"/>): a radio worn or carried is tilted by whoever
@@ -87,7 +94,7 @@ public sealed class RadioEndpoint
     /// <summary>Its antenna's gain by height, on a band.</summary>
     public Physics.SkyPattern PatternOn(BandDef band) => band.path == BandPath.Hf
         ? new Physics.SkyPattern(Horizontal ? Physics.SkyShape.HfFlat : Physics.SkyShape.HfUpright, GainOn(band), 0, AntennaHeightMetres, band.centreMHz,
-            Beam?.Props.halfPowerWidthDegrees ?? 0, Beam?.Props.frontToBackDb ?? 0)
+            BeamWidthDegrees, FrontToBackDb, OverheadDb)
         : new Physics.SkyPattern(SkyShape, SkyGainDbi is { } up ? up + TunedDb : GainOn(band), SkyEdgeLossDb);
 
     /// <summary>
@@ -148,8 +155,24 @@ public sealed class RadioEndpoint
     }
 
     /// <summary>What this end brings to a link on a band.</summary>
-    public EndSide Side(BandDef band) =>
-        new(Physics.Decibels.FromWatts(TransmitPowerWatts), GainOn(band), FeedLossDb(band) + MatchLossOn(band), ReceiveThroughAmplifiersDb);
+    /// <para>With a preamplifier at the antenna (Radio 0.167.0 along the ground, RU1; toward the sky since 0.155.0) what arrives is not weakened by the cable:
+    /// the receiver's figure is stated at the antenna instead (<see cref="NoiseFigureOn"/>). Sending is as it was.</para>
+    public EndSide Side(BandDef band)
+    {
+        float feed = FeedLossDb(band) + MatchLossOn(band);
+        return new EndSide(Physics.Decibels.FromWatts(TransmitPowerWatts), GainOn(band), feed, PreampOn(band) ? -feed : ReceiveThroughAmplifiersDb);
+    }
+
+    /// <summary>Whether a preamplifier at its antenna works on a band: from VHF up, as on HF the sky's own noise is far above any receiver's.</summary>
+    public bool PreampOn(BandDef band) => AntennaPreampDb > 0 && band.path != BandPath.Hf;
+
+    /// <summary>
+    /// Its receiver's noise figure on a band, in dB (Radio 0.167.0): its own, or with a preamplifier at the antenna the whole chain's, by Friis's formula
+    /// (<see cref="Physics.SkyAntennaRule.NoiseFigureDb"/>). The desk's own preamplifier adds nothing to one at the antenna, so the radio's figure as built is taken.
+    /// </summary>
+    public double NoiseFigureOn(BandDef band) => !PreampOn(band) ? NoiseFigureDb
+        : Physics.SkyAntennaRule.NoiseFigureDb(Radio.Props.noiseFigureDb, FeedLossDb(band) + MatchLossOn(band) + ReceiveThroughAmplifiersDb,
+            Physics.SkyAntennaRule.GroundKelvin, AntennaPreampDb, RadioRulesDef.Current.antennaPreampNoiseFigureDb);
 
     /// <summary>What the antenna's match adds to the cable's loss on a band, in dB (Radio 0.97.0).</summary>
     public float MatchLossOn(BandDef band) => MatchLossByBand != null && MatchLossByBand.TryGetValue(band, out var loss) ? loss : 0f;
@@ -215,16 +238,15 @@ public sealed class RadioEndpoint
         var antennaBands = antenna.Bands;
         foreach (var band in station.Bands) if (antennaBands.Contains(band)) bands.Add(band);
         // The antenna's own figures, or what its fitted upgrades set (Radio 0.4.0).
-        var gain = RadioUpgrades.Figure(antenna.parent, RadioUpgrades.GainDbi, antenna.Props.gainDbi);
+        var figures = AntennaFigures.Now(antenna);
         var skyGain = antenna.SkyGainDbi;
         return new RadioEndpoint(station.parent, antenna.parent.Position, station, bands,
-            RadioUpgrades.Figure(antenna.parent, RadioUpgrades.HeightMetres, antenna.Props.heightMetres),
-            gain, feedline, antenna.parent.LabelCap,
+            figures.HeightMetres, figures.GainDbi, feedline, antenna.parent.LabelCap,
             path.Amplifiers)
         {
-            Horizontal = antenna.Props.horizontal, GainByBand = GainsByBand(antenna, bands, gain),
-            MatchLossByBand = MatchLossesByBand(station, antenna, bands, feedline), AntennaNoiseExtraDb = antenna.Props.noiseExtraDb,
-            Beam = antenna.parent.TryGetComp<CompYagi>(),
+            Horizontal = figures.Horizontal, GainByBand = GainsByBand(figures, bands), OverheadDb = figures.OverheadDb,
+            MatchLossByBand = MatchLossesByBand(station, antenna, bands, feedline, figures.TunerAtAntenna), AntennaNoiseExtraDb = figures.NoiseExtraDb,
+            Beam = antenna.parent.TryGetComp<CompYagi>(), BeamWidthDegrees = figures.BeamWidthDegrees, FrontToBackDb = figures.FrontToBackDb,
             SkyGainDbi = skyGain, SkyEdgeLossDb = antenna.Props.skyEdgeLossDb, Circular = antenna.Props.LooksUp, LooksUp = skyGain != null,
             // One that looks up and cannot (no power, a roof over it) hears the sky by its sides, as it hears along the ground.
             SkyShape = !antenna.Props.LooksUp ? Physics.SkyShape.Upright
@@ -237,16 +259,16 @@ public sealed class RadioEndpoint
     /// What each band's match adds to the cable's loss (Radio 0.97.0; <see cref="Physics.TunerRule.FeedLossDb"/> less the matched loss): the
     /// antenna's SWR there, the station's own tuner, or a tuner at the antenna. Null when nothing is added, so a dipole allocates nothing.
     /// </summary>
-    private static Dictionary<BandDef, float>? MatchLossesByBand(CompRadio station, CompAntenna antenna, List<BandDef> bands, IReadOnlyList<FeedSegment> feedline)
+    private static Dictionary<BandDef, float>? MatchLossesByBand(CompRadio station, CompAntenna antenna, List<BandDef> bands, IReadOnlyList<FeedSegment> feedline, bool tunerAtAntenna)
     {
         Dictionary<BandDef, float>? byBand = null;
         foreach (var band in bands)
         {
             float swr = antenna.Props.SwrOn(band);
-            if (swr <= 1f && !antenna.Props.tunerAtAntenna) continue;
+            if (swr <= 1f && !tunerAtAntenna) continue;
             float matched = 0f;
             foreach (var segment in feedline) matched += segment.LossDb(band);
-            double whole = Physics.TunerRule.FeedLossDb(matched, swr, station.Props.tunerMaxSwr, antenna.Props.tunerAtAntenna, antenna.Props.antennaTunerLossDb);
+            double whole = Physics.TunerRule.FeedLossDb(matched, swr, station.Props.tunerMaxSwr, tunerAtAntenna, antenna.Props.antennaTunerLossDb);
             float added = (float)(whole - matched);
             if (added <= 0f) continue;
             (byBand ??= new Dictionary<BandDef, float>())[band] = added;
@@ -255,20 +277,16 @@ public sealed class RadioEndpoint
     }
 
     /// <summary>
-    /// An antenna's gain band by band where it differs from <paramref name="gain"/> (Radio 0.88.0): its own <c>gainByBand</c>, and each band
-    /// its upgrades add (a fan dipole's wires) at the fan's loss below it. Null when none differs, so a single-band antenna allocates nothing.
+    /// An antenna's gain band by band where it differs from its one gain (Radio 0.88.0; <see cref="AntennaFigures.GainOn"/>). Null when none differs, so a
+    /// single-band antenna allocates nothing.
     /// </summary>
-    private static Dictionary<BandDef, float>? GainsByBand(CompAntenna antenna, List<BandDef> bands, float gain)
+    private static Dictionary<BandDef, float>? GainsByBand(in AntennaFigures figures, List<BandDef> bands)
     {
         Dictionary<BandDef, float>? byBand = null;
-        var fanLoss = RadioUpgrades.Figure(antenna.parent, RadioUpgrades.FanBandLossDb, 0f);
         foreach (var band in bands)
         {
-            float? own = null;
-            foreach (var entry in antenna.Props.gainByBand) if (entry.band == band) own = entry.gainDbi;
-            if (own == null && fanLoss > 0f && !antenna.Props.bands.Contains(band)) own = gain - fanLoss;
-            if (own == null) continue;
-            (byBand ??= new Dictionary<BandDef, float>())[band] = own.Value;
+            float on = figures.GainOn(band);
+            if (on != figures.GainDbi) (byBand ??= new Dictionary<BandDef, float>())[band] = on;
         }
         return byBand;
     }

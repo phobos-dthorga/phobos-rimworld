@@ -22,7 +22,7 @@ public enum SkyShape
 /// <paramref name="EdgeLossDb"/> is a domed antenna's fall at the horizon; <paramref name="BeamWidthDegrees"/> an HF beam's half-power width, 0 for none.
 /// </summary>
 public readonly record struct SkyPattern(SkyShape Shape, double GainDbi, double EdgeLossDb = 0, double HeightMetres = 0, double MHz = 0, double BeamWidthDegrees = 0,
-    double FrontToBackDb = 0)
+    double FrontToBackDb = 0, double OverheadDb = 0)
 {
     /// <summary>The gain towards something this many degrees above the horizon, in dBi.</summary>
     public double GainAt(double elevationDegrees) => Shape switch
@@ -30,7 +30,7 @@ public readonly record struct SkyPattern(SkyShape Shape, double GainDbi, double 
         SkyShape.Upright => SkyAntennaRule.UprightGainDbi(GainDbi, elevationDegrees),
         SkyShape.Domed => SkyAntennaRule.DomedGainDbi(GainDbi, EdgeLossDb, elevationDegrees),
         SkyShape.HfFlat => (BeamWidthDegrees > 0 ? BeamRule.GainDbi(GainDbi, 0, elevationDegrees, BeamWidthDegrees, FrontToBackDb) : GainDbi)
-            + Skywave.ElevationDb(true, HeightMetres, MHz, elevationDegrees),
+            + Skywave.ElevationDb(true, HeightMetres, MHz, elevationDegrees) + WireAntennaRule.TowardDb(OverheadDb, elevationDegrees),
         SkyShape.HfUpright => GainDbi + Skywave.ElevationDb(false, HeightMetres, MHz, elevationDegrees),
         _ => GainDbi,
     };

@@ -517,6 +517,8 @@
         </bands>
         <gainDbi>0</gainDbi>
         <heightMetres>10</heightMetres>
+        <!-- Radio 0.167.0: taller masts lift its upright part, so less of its power warms the ground (Phobos.Radio.Physics.WireAntennaRule). -->
+        <uprightWire>true</uprightWire>
         <swrByBand>
           <li><band>PhobosRadio_HF160</band><swr>8</swr></li>
           <li><band>PhobosRadio_HF80</band><swr>5</swr></li>
@@ -803,6 +805,20 @@
     <researchPrerequisites Inherit="False">
       <li>PhobosRadio_HfRadio</li>
     </researchPrerequisites>
+    <!-- Radio 0.167.0: what its upgrades look like on it, every picture at the same 128 pixels a cell (assets/phobos-radio/compose_upgrades.py). -->
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li>
+            <with><li>PhobosRadio_UpgradeRadialField</li></with>
+            <texPath>Phobos/Radio/Things/VerticalRadials</texPath>
+            <drawSize>(4.523,3.648)</drawSize>
+            <drawOffset>(0,0,0.11)</drawOffset>
+            <altitude>-0.02</altitude>
+          </li>
+        </looks>
+      </li>
+    </modExtensions>
     <comps>
       <li Class="Phobos.Radio.CompProperties_Antenna">
         <bands>
@@ -837,6 +853,7 @@
       <li Class="Phobos.Radio.CompProperties_FeedlinePort">
         <pipeNet>PhobosRadio_FeedlineNet</pipeNet>
       </li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
     </comps>
   </ThingDef>
 

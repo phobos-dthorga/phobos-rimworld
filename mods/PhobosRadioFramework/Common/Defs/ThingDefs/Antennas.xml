@@ -54,6 +54,26 @@
     </costList>
     <minifiedDrawScale>0.5</minifiedDrawScale>
     <uiOrder>2112</uiOrder>
+    <!-- Radio 0.167.0: what its upgrades look like on it, every picture at the same 128 pixels a cell (assets/phobos-radio/compose_upgrades.py). -->
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li>
+            <with><li>PhobosRadio_UpgradeWhipTallerPole</li></with>
+            <texPath>Phobos/Radio/Things/WhipTall</texPath>
+            <drawSize>(1.5,2.75)</drawSize>
+            <drawOffset>(0,0,0.74)</drawOffset>
+            <replaces>true</replaces>
+          </li>
+          <li>
+            <with><li>PhobosRadio_UpgradeGroundPreamp</li></with>
+            <texPath>Phobos/Radio/Things/WhipPreamp</texPath>
+            <drawSize>(1.5,2.25)</drawSize>
+            <drawOffset>(0,0,0.49)</drawOffset>
+          </li>
+        </looks>
+      </li>
+    </modExtensions>
     <comps>
       <li Class="Phobos.Radio.CompProperties_Antenna">
         <bands>
@@ -92,6 +112,26 @@
     </costList>
     <minifiedDrawScale>0.5</minifiedDrawScale>
     <uiOrder>2112</uiOrder>
+    <!-- Radio 0.167.0: what its upgrades look like on it, every picture at the same 128 pixels a cell (assets/phobos-radio/compose_upgrades.py). -->
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li>
+            <with><li>PhobosRadio_UpgradeWhipTallerPole</li></with>
+            <texPath>Phobos/Radio/Things/WhipFullSizeTall</texPath>
+            <drawSize>(1.5,2.75)</drawSize>
+            <drawOffset>(0,0,0.74)</drawOffset>
+            <replaces>true</replaces>
+          </li>
+          <li>
+            <with><li>PhobosRadio_UpgradeGroundPreamp</li></with>
+            <texPath>Phobos/Radio/Things/WhipPreamp</texPath>
+            <drawSize>(1.5,2.25)</drawSize>
+            <drawOffset>(0,0,0.49)</drawOffset>
+          </li>
+        </looks>
+      </li>
+    </modExtensions>
     <comps>
       <li Class="Phobos.Radio.CompProperties_Antenna">
         <bands>
@@ -139,6 +179,75 @@
     </building>
     <uiOrder>2113</uiOrder>
     <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <!-- Radio 0.167.0: what its upgrades look like on it, every picture at the same 128 pixels a cell (assets/phobos-radio/compose_upgrades.py). -->
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li>
+            <with><li>PhobosRadio_UpgradeMastExtension</li></with>
+            <without><li>PhobosRadio_UpgradeLongerCollinear</li></without>
+            <texPath>Phobos/Radio/Things/MastTall</texPath>
+            <drawSize>(3,6)</drawSize>
+            <drawOffset>(0,0,1.82)</drawOffset>
+            <replaces>true</replaces>
+          </li>
+          <li>
+            <with><li>PhobosRadio_UpgradeLongerCollinear</li></with>
+            <without><li>PhobosRadio_UpgradeMastExtension</li></without>
+            <texPath>Phobos/Radio/Things/MastLong</texPath>
+            <drawSize>(3,5.28125)</drawSize>
+            <drawOffset>(0,0,1.46063)</drawOffset>
+            <replaces>true</replaces>
+          </li>
+          <li>
+            <with><li>PhobosRadio_UpgradeMastExtension</li><li>PhobosRadio_UpgradeLongerCollinear</li></with>
+            <texPath>Phobos/Radio/Things/MastTallLong</texPath>
+            <drawSize>(3,6.78125)</drawSize>
+            <drawOffset>(0,0,2.21062)</drawOffset>
+            <replaces>true</replaces>
+          </li>
+          <li>
+            <with><li>PhobosRadio_UpgradeAviationAntennas</li></with>
+            <without><li>PhobosRadio_UpgradeMastExtension</li></without>
+            <texPath>Phobos/Radio/Things/MastAviation</texPath>
+            <drawSize>(3,4.5)</drawSize>
+            <drawOffset>(0,0,1.07)</drawOffset>
+          </li>
+          <li>
+            <with><li>PhobosRadio_UpgradeAviationAntennas</li><li>PhobosRadio_UpgradeMastExtension</li></with>
+            <texPath>Phobos/Radio/Things/MastAviation</texPath>
+            <drawSize>(3,4.5)</drawSize>
+            <drawOffset>(0,0,2.57)</drawOffset>
+          </li>
+          <li>
+            <with><li>PhobosRadio_UpgradeMarineAntenna</li></with>
+            <without><li>PhobosRadio_UpgradeMastExtension</li></without>
+            <texPath>Phobos/Radio/Things/MastMarine</texPath>
+            <drawSize>(3,4.5)</drawSize>
+            <drawOffset>(0,0,1.07)</drawOffset>
+          </li>
+          <li>
+            <with><li>PhobosRadio_UpgradeMarineAntenna</li><li>PhobosRadio_UpgradeMastExtension</li></with>
+            <texPath>Phobos/Radio/Things/MastMarine</texPath>
+            <drawSize>(3,4.5)</drawSize>
+            <drawOffset>(0,0,2.57)</drawOffset>
+          </li>
+          <li>
+            <with><li>PhobosRadio_UpgradeGroundPreamp</li></with>
+            <without><li>PhobosRadio_UpgradeMastExtension</li></without>
+            <texPath>Phobos/Radio/Things/MastPreamp</texPath>
+            <drawSize>(3,4.5)</drawSize>
+            <drawOffset>(0,0,1.07)</drawOffset>
+          </li>
+          <li>
+            <with><li>PhobosRadio_UpgradeGroundPreamp</li><li>PhobosRadio_UpgradeMastExtension</li></with>
+            <texPath>Phobos/Radio/Things/MastPreamp</texPath>
+            <drawSize>(3,4.5)</drawSize>
+            <drawOffset>(0,0,2.57)</drawOffset>
+          </li>
+        </looks>
+      </li>
+    </modExtensions>
     <comps>
       <li Class="Phobos.Radio.CompProperties_Antenna">
         <bands>
@@ -151,7 +260,16 @@
       <!-- RV7 (Radio 0.6.0): a red warning light just over the radome's cap, about 3.1 cells above the footing in the picture. -->
       <li Class="Phobos.Radio.CompProperties_RadioMarks">
         <marks>
-          <li><kind>WarningLight</kind><offset>(0,0,3.16)</offset><size>0.06</size></li>
+          <li>
+            <kind>WarningLight</kind>
+            <offset>(0,0,3.16)</offset>
+            <size>0.06</size>
+            <!-- It stays on the radome's cap (Radio 0.167.0). -->
+            <rises>
+              <li><upgrade>PhobosRadio_UpgradeMastExtension</upgrade><cells>1.5</cells></li>
+              <li><upgrade>PhobosRadio_UpgradeLongerCollinear</upgrade><cells>0.78</cells></li>
+            </rises>
+          </li>
         </marks>
       </li>
       <li Class="Phobos.Radio.CompProperties_FeedlinePort">

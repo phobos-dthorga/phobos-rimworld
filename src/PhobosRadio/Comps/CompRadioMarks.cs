@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Upgrades;
 using UnityEngine;
 using Verse;
 
@@ -12,6 +13,13 @@ public enum RadioMarkKind
     WarningLight,
 }
 
+/// <summary>An upgrade that lifts a mark, and by how many cells.</summary>
+public class RadioMarkRise
+{
+    public PhobosBuildingUpgradeDef upgrade = null!;
+    public float cells;
+}
+
 /// <summary>One mark laid over a building's picture, at an offset from its centre in cells (x right, z up the screen).</summary>
 public class RadioMark
 {
@@ -19,6 +27,8 @@ public class RadioMark
     public Vector3 offset;
     /// <summary>A lamp's or light's size, in cells.</summary>
     public float size = 0.05f;
+    /// <summary>How much higher it stands with an upgrade fitted (Radio 0.167.0): a light on the top of a mast rises with the mast.</summary>
+    public List<RadioMarkRise> rises = new();
     /// <summary>A needle's length from its pivot, in cells.</summary>
     public float length = 0.1f;
 }
@@ -71,6 +81,8 @@ public class CompRadioMarks : ThingComp
         foreach (var mark in Props.marks)
         {
             var at = centre + mark.offset.RotatedBy(rotation);
+            for (int i = 0; i < mark.rises.Count; i++)
+                if (parent.GetComp<CompPhobosBuildingUpgrades>()?.Has(mark.rises[i].upgrade) == true) at.z += mark.rises[i].cells;
             switch (mark.kind)
             {
                 case RadioMarkKind.TransmitLamp:

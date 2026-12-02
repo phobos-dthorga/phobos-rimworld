@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Upgrades;
 using Phobos.Radio.Physics;
+using Phobos.Radio.Services;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -38,6 +40,10 @@ public class CompProperties_Yagi : CompProperties
     public string headTexPath = "Phobos/Radio/Things/HfParts/HfYagiHead";
     public float headWidthCells = 4f, topHeightCells = 5.4f;
     public Vector2 pivot = new(0.5f, 0.5f);
+    /// <summary>The head's picture, its width and its pivot once a longer boom is fitted (Radio 0.167.0): the figure <see cref="CompYagi.BoomElements"/> at five.</summary>
+    public string longHeadTexPath = "Phobos/Radio/Things/HfParts/HfYagiHeadLong";
+    public float longHeadWidthCells = 7f;
+    public Vector2 longPivot = new(0.5f, 0.5f);
 
     public CompProperties_Yagi() => compClass = typeof(CompYagi);
 }
@@ -49,7 +55,7 @@ public class CompProperties_Yagi : CompProperties
 /// its bearing for links between tiles (<see cref="Services.RadioEndpoint.GainToward"/>). It turns once a rare tick and is drawn each frame,
 /// eased between; nothing else runs.
 /// </summary>
-public class CompYagi : ThingComp
+public class CompYagi : ThingComp, IPhobosUpgradePicture
 {
     sealed class Heard : IExposable
     {
@@ -72,6 +78,29 @@ public class CompYagi : ThingComp
     const int Remember = 8;
 
     public CompProperties_Yagi Props => (CompProperties_Yagi)props;
+
+    /// <summary>How many elements the beam has: three, or what a longer boom brings.</summary>
+    public const string BoomElements = "boomElements";
+
+    /// <summary>The head with a set of upgrades: its picture, its size in cells, where in it the beam turns, and how high over the cell it stands.</summary>
+    (Material Head, Vector2 Size, Vector2 Pivot, float Top) HeadOf(UpgradeView view)
+    {
+        bool longer = view.Figure(BoomElements, 3f) >= 5f;
+        Material head = MaterialPool.MatFrom(longer ? Props.longHeadTexPath : Props.headTexPath, ShaderDatabase.Cutout);
+        Texture tex = head.mainTexture;
+        float w = longer ? Props.longHeadWidthCells : Props.headWidthCells, own = parent.GetComp<CompAntenna>().Props.heightMetres;
+        // A taller tower is drawn taller by the same share, and the head stands on its top.
+        return (head, new Vector2(w, tex == null ? w / 3f : w * tex.height / tex.width), longer ? Props.longPivot : Props.pivot,
+            Props.topHeightCells * view.Figure(RadioUpgrades.HeightMetres, own) / own);
+    }
+
+    /// <summary>The head for the upgrades' window, pointing east.</summary>
+    public bool AddPieces(UpgradeView view, List<UpgradePiece> pieces)
+    {
+        (Material head, Vector2 size, Vector2 pivot, float top) = HeadOf(view);
+        pieces.Add(new UpgradePiece(head.mainTexture, new Vector2((0.5f - pivot.x) * size.x, top + (pivot.y - 0.5f) * size.y), size, 0f, Color.white));
+        return false;
+    }
 
     /// <summary>Where the beam points now, degrees clockwise from north.</summary>
     public float Bearing => bearing;
@@ -151,16 +180,14 @@ public class CompYagi : ThingComp
     public override void PostDraw()
     {
         base.PostDraw();
-        Material head = MaterialPool.MatFrom(Props.headTexPath, ShaderDatabase.Cutout);
-        Texture tex = head.mainTexture;
-        float w = Props.headWidthCells, h = tex == null ? w / 3f : w * tex.height / tex.width;
+        (Material head, Vector2 size, Vector2 pivot, float height) = HeadOf(UpgradeView.Now(parent));
         // The picture points to its right (east, 90 degrees): turn it by the bearing less that, clockwise, about its mounting plate.
         Quaternion turn = Quaternion.AngleAxis(DrawnBearing() - 90f, Vector3.up);
-        Vector3 top = parent.DrawPos + new Vector3(0f, 0.05f, Props.topHeightCells);
-        Vector3 pivotOffset = new((0.5f - Props.pivot.x) * w, 0f, (Props.pivot.y - 0.5f) * h);
+        Vector3 top = parent.DrawPos + new Vector3(0f, 0.05f, height);
+        Vector3 pivotOffset = new((0.5f - pivot.x) * size.x, 0f, (pivot.y - 0.5f) * size.y);
         Vector3 at = top + turn * pivotOffset;
         at.y = AltitudeLayer.MetaOverlays.AltitudeFor() - 0.01f;
-        Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, turn, new Vector3(w, 1f, h)), head, 0);
+        Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, turn, new Vector3(size.x, 1f, size.y)), head, 0);
     }
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()

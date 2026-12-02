@@ -42,6 +42,8 @@ public class PhobosBuildingUpgradeDef : Def
     public float removeWorkShare = 0.5f;
     /// <summary>A picture drawn over the building while it is fitted; none where the inspect text is enough.</summary>
     public GraphicData? overlay;
+    /// <summary>False for one no longer offered (0.416.0): a building that has it keeps it, and it can be taken off.</summary>
+    public bool offered = true;
     /// <summary>The overlay's height above the building (authored: just over it).</summary>
     public float overlayAltitude = 0.04f;
 
@@ -92,6 +94,7 @@ public class PhobosBuildingUpgradeDef : Def
             byBuilding = new Dictionary<ThingDef, List<PhobosBuildingUpgradeDef>>();
             foreach (PhobosBuildingUpgradeDef def in DefDatabase<PhobosBuildingUpgradeDef>.AllDefsListForReading)
             {
+                if (!def.offered) continue;
                 foreach (ThingDef fits in def.buildings)
                 {
                     if (fits == null) continue;

@@ -16,6 +16,21 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.416.0] - 2026-12-03 - Draft
+
+Building upgrades that show (the owner's direction of 3 Dec 2026, on the radio's antennas). Not yet tested in game.
+
+### Added
+
+- **The Upgrades window draws the building with each upgrade on it**, where the upgrade changes how it looks, and says what the upgrade would do to that very building where the
+  building can tell. D'thorga Radio Framework's antennas use both.
+- **For modders**: pictures for a building's upgrades in XML, added to the building's own or in its place; a switch that retires an upgrade without taking it from those who have it;
+  and two interfaces, for a building that draws itself and for one that can say what an upgrade does. The modding guide has them.
+
+### Save compatibility
+
+- Safe to add and to go back from.
+
 ## [0.415.0] - 2026-12-03 - Draft
 
 Middle ways on the road, from a look over every choice window of ours (the owner's question and yes of 3 Dec 2026). Not yet tested in game.

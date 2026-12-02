@@ -39,6 +39,20 @@
     <researchPrerequisites Inherit="False">
       <li>PhobosRadio_HfRadio</li>
     </researchPrerequisites>
+    <!-- Radio 0.167.0: its taller tower, drawn at the same scale; the beam on top is the comp's. -->
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li>
+            <with><li>PhobosRadio_UpgradeYagiTower</li></with>
+            <texPath>Phobos/Radio/Things/HfParts/HfMastLattice</texPath>
+            <drawSize>(1.815,9)</drawSize>
+            <drawOffset>(0,0,4.23)</drawOffset>
+            <replaces>true</replaces>
+          </li>
+        </looks>
+      </li>
+    </modExtensions>
     <comps>
       <li Class="Phobos.Radio.CompProperties_Antenna">
         <bands>
@@ -59,10 +73,14 @@
         <topHeightCells>5.7</topHeightCells>
         <!-- The mounting plate in the owner's pick (hf-yagi-head-1), measured from the picture: the beam turns about it. -->
         <pivot>(0.45,0.505)</pivot>
+        <!-- With the longer boom (Radio 0.167.0): the same scale, the plate where the picture has it. -->
+        <longHeadWidthCells>8.484</longHeadWidthCells>
+        <longPivot>(0.3665,0.505)</longPivot>
       </li>
       <li Class="Phobos.Radio.CompProperties_FeedlinePort">
         <pipeNet>PhobosRadio_FeedlineNet</pipeNet>
       </li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
     </comps>
   </ThingDef>
 </Defs>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Radio 0.167.0: what an upgrade would do to this very antenna, and the switch of a dipole fed as an upright. -->
+  <PhobosRadio_UpgradeBySky>By the sky on {BAND}, this antenna would be {NEAR}, {MIDDLE}, {FAR}.</PhobosRadio_UpgradeBySky>
+  <PhobosRadio_UpgradeAt>{CHANGE} to places {TILES} tiles away</PhobosRadio_UpgradeAt>
+  <PhobosRadio_UpgradeSame>the same</PhobosRadio_UpgradeSame>
+  <PhobosRadio_UpgradeLittleStronger>a little stronger</PhobosRadio_UpgradeLittleStronger>
+  <PhobosRadio_UpgradeStronger>stronger</PhobosRadio_UpgradeStronger>
+  <PhobosRadio_UpgradeMuchStronger>much stronger</PhobosRadio_UpgradeMuchStronger>
+  <PhobosRadio_UpgradeLittleWeaker>a little weaker</PhobosRadio_UpgradeLittleWeaker>
+  <PhobosRadio_UpgradeWeaker>weaker</PhobosRadio_UpgradeWeaker>
+  <PhobosRadio_UpgradeMuchWeaker>much weaker</PhobosRadio_UpgradeMuchWeaker>
+  <PhobosRadio_UprightFeedLabel>Feed as an upright</PhobosRadio_UprightFeedLabel>
+  <PhobosRadio_UprightFeedDesc>On: the feed line itself is the antenna, with the long wire across its top. Low and far by night and better along the ground, on this antenna's own band alone, but it hears more of the colony's noise.\n\nOff: an ordinary dipole again, sending mostly upward for the region round the colony, with any fan wires working.</PhobosRadio_UprightFeedDesc>
+</LanguageData>

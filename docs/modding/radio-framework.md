@@ -117,7 +117,11 @@ says whether jamming at that cell drowns the far end's reply, by the rules Def's
 
 **Upgrades** are D'thorga Framework's `Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef` ([building
 upgrades](../framework-modding.md#building-upgrades)): give the building `CompProperties_PhobosBuildingUpgrades` and set the
-figures the radio reads, `heightMetres`, `gainDbi` and (0.155.0, on one that looks up) `antennaPreampDb` on an antenna and `noiseFigureReductionDb` and `channels` on a station.
+figures the radio reads, `heightMetres`, `gainDbi` and `antennaPreampDb` (0.155.0 on one that looks up, 0.167.0 on any) on an antenna and `noiseFigureReductionDb` and `channels` on a station.
+**More figures for antennas (0.167.0)**: `gainAddedDb` is added to the gain on every band, where `gainDbi` replaces it; `uprightFeed` 1 lets a flat wire be fed as an upright, with a switch on
+it; `reflectorWires` 1 lays wires beneath a flat wire, worth what the tile's ground makes them; `beamWidthDegrees`, `frontToBackDb` and `boomElements` are a `CompProperties_Yagi`'s beam, with
+the longer head's picture on the comp (`longHeadTexPath`, `longHeadWidthCells`, `longPivot`), shown from five elements. `uprightWire` on `CompProperties_Antenna` says it is an upright wire with
+a long wire across its top, so a taller mast makes it stronger. **The Upgrades window says what any of them does by the sky** by itself.
 `Common/Defs/Radio/Upgrades.xml` has ours.
 
 ## Microwave dishes and bands

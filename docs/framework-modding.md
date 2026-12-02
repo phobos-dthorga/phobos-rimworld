@@ -261,6 +261,34 @@ Your own comp reads it from `parent.GetComp<CompPhobosBuildingUpgrades>()`: `Gra
 lookup and allocate nothing (from 0.275.0). Where two fitted upgrades set the same figure the larger is used, never the sum, so name
 figures so that larger is better ("noiseFigureReductionDb", not "noiseFigureDb").
 
+**Upgrades that show (0.416.0).** An upgrade that is something you would see on the building should be drawn on it. `overlay`, above, is one picture always added. Where the picture depends
+on what else is fitted, or takes the place of the building's own, put the pictures on the building:
+
+```xml
+<modExtensions>
+  <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+    <looks>
+      <li>
+        <with><li>MyMod_TallerTower</li></with>        <!-- all of these fitted -->
+        <without><li>MyMod_OtherHead</li></without>    <!-- none of these; optional -->
+        <texPath>MyMod/PumpTall</texPath>
+        <drawSize>(1.5,3)</drawSize>
+        <drawOffset>(0,0,0.75)</drawOffset>
+        <altitude>0.02</altitude>                      <!-- over the building's picture; below 0 is under it -->
+        <replaces>true</replaces>                      <!-- in place of the building's own picture; default false -->
+      </li>
+    </looks>
+  </li>
+</modExtensions>
+```
+
+They are printed into the map's mesh, so they cost nothing a frame, and one picture serves every facing. **The Upgrades window draws the building with each upgrade on it** from the same
+list, with nothing more to write. A building that draws itself in code implements `IPhobosUpgradePicture` (give back your pieces for an `UpgradeView`, and draw the map from the same ones),
+and a comp that can say what an upgrade would do to this very building implements `IPhobosUpgradeNote`. Ask the view for figures (`view.Figure("pumpPerHour", yours)`), not the comp, and
+the answer holds for a building as it is or as it would be.
+
+**Retiring an upgrade (0.416.0)**: `<offered>false</offered>`. Nobody can order it any more, and whoever has it keeps it and can take it off. Never delete the Def.
+
 **Hearing a change (0.275.0).** When an upgrade is fitted or taken off, every comp on the building receives
 `CompPhobosBuildingUpgrades.ChangedSignal` through the game's own `ReceiveCompSignal`. A comp that keeps anything worked out from the
 figures marks it stale there, instead of checking every tick:

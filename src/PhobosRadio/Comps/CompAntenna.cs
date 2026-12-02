@@ -1,5 +1,8 @@
 using System.Collections.Generic;
+using Phobos.Framework.Upgrades;
+using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
+using UnityEngine;
 using Verse;
 
 namespace Phobos.Radio;
@@ -30,6 +33,10 @@ public class CompProperties_Antenna : CompProperties
     /// <summary>How much louder the colony's own noise is to this antenna, in dB (Radio 0.97.0: an upright vertical hears more of it than a
     /// flat wire up high; authored 3).</summary>
     public float noiseExtraDb;
+
+    /// <summary>It is an upright wire with a long wire across its top (Radio 0.167.0, the inverted L): the taller its mast, the less of its power warms the ground
+    /// (<see cref="WireAntennaRule.UprightGainDb"/>).</summary>
+    public bool uprightWire;
 
     /// <summary>
     /// Its gain toward the sky, in dBi, with round waves as satellites send (Radio 0.155.0; docs/development/radio-orbit-gear.md, SG2 and SG4): an antenna
@@ -73,11 +80,50 @@ public class BandGain
     public float gainDbi;
 }
 
-public class CompAntenna : ThingComp
+public class CompAntenna : ThingComp, IPhobosUpgradeNote
 {
     public CompProperties_Antenna Props => (CompProperties_Antenna)props;
 
     private readonly List<BandDef> bands = new();
+
+    private bool feedFlat;
+
+    /// <summary>How a dipole with an upright feed is switched (Radio 0.167.0): as the upright, which it is until the player says otherwise, or as the dipole.</summary>
+    public bool FeedSwitchedUpright => !feedFlat;
+
+    /// <summary>Switches a dipole between its two feeds. The net works it in at once.</summary>
+    public void SwitchFeed()
+    {
+        feedFlat = !feedFlat;
+        RadioUpgrades.Notice(parent, CompPhobosBuildingUpgrades.ChangedSignal);
+        if (parent.Spawned) parent.DirtyMapMesh(parent.Map);
+        if (!feedFlat && Seen.Wants("radio.upright-feed", parent)) Seen.Note("radio.upright-feed", parent, "switched to the upright", parent.def.defName);
+    }
+
+    public override void PostExposeData()
+    {
+        base.PostExposeData();
+        Scribe_Values.Look(ref feedFlat, "PhobosAntenna_FeedFlat");
+    }
+
+    private static readonly CachedTexture FeedIcon = new("Phobos/Radio/Things/HfParts/HfAutoTuner");
+
+    public override IEnumerable<Gizmo> CompGetGizmosExtra()
+    {
+        foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
+        if (parent.Faction != RimWorld.Faction.OfPlayer || RadioUpgrades.Figure(parent, RadioUpgrades.UprightFeed, 0f) < 1f) yield break;
+        yield return new Command_Toggle
+        {
+            defaultLabel = "PhobosRadio_UprightFeedLabel".Translate(),
+            defaultDesc = "PhobosRadio_UprightFeedDesc".Translate(),
+            icon = FeedIcon.Texture,
+            isActive = () => FeedSwitchedUpright,
+            toggleAction = SwitchFeed,
+        };
+    }
+
+    /// <summary>What an upgrade would do to this antenna by the sky, in the player's words (Radio 0.167.0).</summary>
+    public string? UpgradeNote(PhobosBuildingUpgradeDef def, UpgradeView without, UpgradeView with) => UI.AntennaText.UpgradeNote(this, without, with);
 
     /// <summary>Its gain toward the sky now, in dBi, or null: it does not look up, a roof is over it, or its mount has no power to turn it (Radio 0.155.0).</summary>
     public float? SkyGainDbi => Props.LooksUp && SkyFault == null ? Props.skyGainDbi : null;
@@ -101,6 +147,13 @@ public class CompAntenna : ThingComp
     {
         get
         {
+            // Fed as an upright, a dipole is one wire on its own band: any fan wires hang idle.
+            if (AntennaFigures.Now(this).FedUpright)
+            {
+                bands.Clear();
+                bands.AddRange(Props.bands);
+                return bands;
+            }
             RadioUpgrades.BandsOf(parent, Props.bands, bands);
             if (bands.Count > Props.bands.Count && Seen.Wants("radio.aviation-bands", parent, "antenna"))
                 Seen.Note("radio.aviation-bands", parent, bands.Count + " bands", "antenna");

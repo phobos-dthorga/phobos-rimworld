@@ -18,6 +18,17 @@ public static class RadioUpgrades
     public const string HeightMetres = "heightMetres";
     /// <summary>An antenna's gain, in dBi: a longer collinear.</summary>
     public const string GainDbi = "gainDbi";
+    /// <summary>What an antenna's own improvement adds to its gain on every band, in dB (Radio 0.167.0): more radials, spokes at the ends of a shortened
+    /// wire, a counterpoise. Added, where <see cref="GainDbi"/> takes the place of the antenna's own.</summary>
+    public const string GainAddedDb = "gainAddedDb";
+    /// <summary>1 when a dipole's feed line can be run as an upright against radials (Radio 0.167.0; the owner's card of 3 Dec 2026); its switch is the
+    /// antenna's own (<see cref="CompAntenna.FedUpright"/>).</summary>
+    public const string UprightFeed = "uprightFeed";
+    /// <summary>1 with wires laid on the ground under a dipole (Radio 0.167.0; the owner's card of 3 Dec 2026): what they add is the ground's own
+    /// (<see cref="Physics.WireAntennaRule.ReflectorDb"/>).</summary>
+    public const string ReflectorWires = "reflectorWires";
+    /// <summary>A beam with a longer boom (Radio 0.167.0): its width between half-power points in degrees, and how much less it hears behind, in dB.</summary>
+    public const string BeamWidthDegrees = "beamWidthDegrees", FrontToBackDb = "frontToBackDb";
     /// <summary>How many 25 kHz channels a station has (Radio 0.7.0): a second transceiver.</summary>
     public const string Channels = "channels";
     /// <summary>How much quieter a station's receiver is, in dB, taken off its noise figure: a receive preamplifier.</summary>

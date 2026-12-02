@@ -70,7 +70,7 @@ public static class StationBand
             if (end.Bands.Count == 0) continue;
             BandDef band = end.Bands[0];
             double heard = end.HeardNoiseDbm(net.LocalNoiseAt(end.Cell), band, end.Side(band));
-            float here = (float)NoiseFloor.TotalDbm(mode.bandwidthHz, end.NoiseFigureDb, heard);
+            float here = (float)NoiseFloor.TotalDbm(mode.bandwidthHz, end.NoiseFigureOn(band), heard);
             if (here >= floor) continue;
             floor = here;
             mhz = band.centreMHz;

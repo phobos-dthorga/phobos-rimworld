@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Phobos.Framework.Interface;
 using RimWorld;
 using UnityEngine;
@@ -23,6 +24,17 @@ public class Dialog_PhobosBuildingUpgrades : Window
     const string GuardKey = "The building upgrades window";
 
     readonly CompPhobosBuildingUpgrades comp;
+    /// <summary>The most pixels a cell is drawn at in an upgrade's picture, and the tallest such a picture is (0.416.0, authored).</summary>
+    const float MostPixelsACell = 44f, TallestPicture = 190f;
+    /// <summary>How long a worked-out picture and note are kept, in seconds: another upgrade fitted shows soon after.</summary>
+    const float KeptSeconds = 1f;
+    /// <summary>The soil-like ground a picture stands on, so dark wires and pale masts both show.</summary>
+    static readonly Color NoteColour = new(0.72f, 0.88f, 1f), PictureGround = new(0.33f, 0.29f, 0.23f);
+
+    /// <summary>What a card shows besides its words: the building with the upgrade on it, where that looks different, and what it would do to this one.</summary>
+    sealed record Shown(List<UpgradePiece>? Pieces, Rect Bounds, List<string> Notes, float Until);
+
+    readonly Dictionary<PhobosBuildingUpgradeDef, Shown> shown = new();
     Vector2 scroll;
     float viewHeight = 400f;
 
@@ -85,11 +97,22 @@ public class Dialog_PhobosBuildingUpgrades : Window
         bool fitted = comp.Has(def);
         // 0.353.1: the upgrade under way, being fitted or taken off, and what it waits for.
         string? order = comp.Ordered == def ? BuildingUpgrades.OrderLine(comp) : null;
-        float height = Mathf.Max(Words(at, def, textWidth, fitted, order, comp.Removing, draw: false) + 12f, ButtonHeight + 16f);
+        Shown extras = ShownFor(def);
+        float words = Mathf.Max(Words(at, def, textWidth, fitted, order, comp.Removing, extras.Notes, draw: false) + 12f, ButtonHeight + 16f);
+        float pixels = extras.Pieces == null ? 0f : Mathf.Min(MostPixelsACell, (at.width - 24f) / extras.Bounds.width, TallestPicture / extras.Bounds.height);
+        float picture = extras.Pieces == null ? 0f : extras.Bounds.height * pixels + 18f;
+        float height = words + picture;
         var card = new Rect(at.x, at.y, at.width, height);
         Widgets.DrawMenuSection(card);
         if (order != null) Widgets.DrawHighlightSelected(card);
-        Words(at, def, textWidth, fitted, order, comp.Removing, draw: true);
+        Words(at, def, textWidth, fitted, order, comp.Removing, extras.Notes, draw: true);
+        if (extras.Pieces != null)
+        {
+            var frame = new Rect(card.x + 6f, card.y + words, card.width - 12f, picture - 6f);
+            Widgets.DrawBoxSolid(frame, PictureGround);
+            UpgradePicture.Draw(frame, extras.Pieces, extras.Bounds, pixels);
+            TooltipHandler.TipRegion(frame, "PhobosUpgrade_PictureTip".Translate(comp.parent.LabelShort.Named("BUILDING")).Resolve());
+        }
 
         var button = new Rect(card.xMax - ButtonWidth - 8f, card.y + 8f, ButtonWidth, ButtonHeight);
         if (order != null)
@@ -120,8 +143,20 @@ public class Dialog_PhobosBuildingUpgrades : Window
         return height;
     }
 
+    /// <summary>An upgrade's picture and notes, worked out about once a second while the window is open.</summary>
+    Shown ShownFor(PhobosBuildingUpgradeDef def)
+    {
+        if (shown.TryGetValue(def, out Shown? held) && Time.realtimeSinceStartup < held.Until) return held;
+        UpgradeView without = UpgradeView.Without(comp, def), with = UpgradeView.With(comp, def);
+        List<UpgradePiece>? pieces = UpgradePicture.Of(comp.parent, with);
+        if (pieces.SequenceEqual(UpgradePicture.Of(comp.parent, without))) pieces = null;
+        List<string> notes = new();
+        foreach (ThingComp part in comp.parent.AllComps) if (part is IPhobosUpgradeNote noted && noted.UpgradeNote(def, without, with) is { Length: > 0 } note) notes.Add(note);
+        return shown[def] = new Shown(pieces, pieces == null ? default : UpgradePicture.Bounds(pieces), notes, Time.realtimeSinceStartup + KeptSeconds);
+    }
+
     /// <summary>The card's words: measured only, or drawn. Returns their height.</summary>
-    static float Words(Rect at, PhobosBuildingUpgradeDef def, float width, bool fitted, string? order, bool removing, bool draw)
+    static float Words(Rect at, PhobosBuildingUpgradeDef def, float width, bool fitted, string? order, bool removing, List<string> notes, bool draw)
     {
         float x = at.x + 8f;
         float y = at.y + 6f;
@@ -132,6 +167,7 @@ public class Dialog_PhobosBuildingUpgrades : Window
         y += Line(x, y, width, name, order != null ? PhobosWidgets.Caution : fitted ? PhobosWidgets.Good : Color.white, draw);
         if (order != null) y += Line(x, y, width, order, PhobosWidgets.Caution, draw);
         y += Line(x, y, width, def.description, new Color(1f, 1f, 1f, 0.85f), draw);
+        foreach (string note in notes) y += Line(x, y, width, note, NoteColour, draw);
         y += Line(x, y, width, "PhobosUpgrade_Cost".Translate(def.CostText.Named("COST")), ColoredText.SubtleGrayColor, draw);
         if (def.prerequisite != null) y += Line(x, y, width, "PhobosUpgrade_BuildsOn".Translate(def.prerequisite.label.Named("FIRST")), ColoredText.SubtleGrayColor, draw);
         if (def.researchPrerequisite != null)

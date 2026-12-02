@@ -133,7 +133,8 @@ public static class HfReach
         EndSide side = node.End.Side(band);
         double floor = HfService.FloorWithAtmosphereDbm(NoiseFloor.TotalDbm(1, node.End.NoiseFigureDb, double.NegativeInfinity), band, node.Tile, 1,
             node.End.NoiseToInputDb(band, side));
-        return new HfSide(side.TransmitPowerDbm + side.AntennaGainDbi - side.FeedLossDb, side.AntennaGainDbi - side.FeedLossDb - side.ReceiveOnlyLossDb
+        double gain = side.AntennaGainDbi + node.End.OverheadDb;
+        return new HfSide(side.TransmitPowerDbm + gain - side.FeedLossDb, gain - side.FeedLossDb - side.ReceiveOnlyLossDb
             + rules.operatorEarDb, floor);
     }
 

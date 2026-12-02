@@ -19,6 +19,10 @@ public enum DipoleShape
     InvertedL,
 }
 
+/// <summary>What a wire antenna's upgrades add to its picture (Radio 0.167.0): spokes at a shortened dipole's wire ends, wires laid on the ground beneath it,
+/// a feed line run as an upright to a tuner and its radials, more radials under an inverted L, and a long wire's counterpoise.</summary>
+public readonly record struct DipoleExtras(bool Hats = false, bool Reflector = false, bool UprightFeed = false, bool Radials = false, bool Counterpoise = false);
+
 /// <summary>One piece of a dipole's picture: which part, its centre and size in cells from the building's centre (x east, z north), its
 /// turn in degrees anticlockwise, and its order (higher drawn over lower).</summary>
 public readonly record struct DipolePiece(string Part, double X, double Z, double Width, double Height, double AngleDegrees, int Order);
@@ -46,6 +50,13 @@ public static class DipoleLayout
     /// guys as drawn). compose_dipoles.py's INVERTED_L_STEP must match.</summary>
     public const double InvertedLTunerStep = 0.9;
     const int SagSteps = 6;
+    /// <summary>Wires on the ground (Radio 0.167.0, authored): how thick, how far radials reach, how far apart reflector wires lie and how long a
+    /// counterpoise's are, in cells; and how long a hat's spokes are.</summary>
+    public const double GroundWireCells = 0.035, RadialCells = 2.2, ReflectorGapCells = 0.32, CounterpoiseCells = 4.5, HatCells = 0.34;
+    /// <summary>Wires each side of the one straight beneath it: seven in all, a field of them, as a few are too few (W4RNL).</summary>
+    const int ReflectorWiresEachSide = 3;
+    /// <summary>How squat a circle on the ground looks, drawn as the antennas are.</summary>
+    const double GroundSquash = 0.8;
 
     /// <summary>The pieces for a dipole <paramref name="length"/> cells long, its mast pictures <paramref name="mastCells"/> tall and
     /// <paramref name="mastWidthCells"/> wide, running along x (north and south facings) or along z (east and west).</summary>
@@ -53,7 +64,7 @@ public static class DipoleLayout
     /// little lower than the last, ending in an insulator (docs/development/radio-hf-upgrades.md).</para>
     public static List<DipolePiece> Pieces(DipoleShape shape, int length, double mastCells, double mastWidthCells, double mastFoot, bool alongZ,
         (double w, double h) feed, (double w, double h) coil, (double w, double h) insulator, (double w, double h) peg,
-        IReadOnlyList<double>? fans = null, (double w, double h)? tuner = null)
+        IReadOnlyList<double>? fans = null, (double w, double h)? tuner = null, DipoleExtras extras = default)
     {
         var pieces = new List<DipolePiece>();
         (double x, double z) Ground(double u) => alongZ ? (0, u) : (u, 0);
@@ -95,13 +106,46 @@ public static class DipoleLayout
             }
         }
 
+        // Radio 0.167.0: a wire laid on the ground, under everything that stands.
+        void Laid((double x, double z) from, (double x, double z) to) => pieces.Add(Segment("ground", from, to, GroundWireCells, -1));
+        void Radials((double x, double z) at, int count, double reach)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                double turn = 2 * Math.PI * (i + 0.5) / count;
+                Laid(at, (at.x + reach * Math.Cos(turn), at.z + reach * GroundSquash * Math.Sin(turn)));
+            }
+        }
+        // The feed line run as an upright: from the wire's middle down to a tuner, with radials in the ground round it.
+        void UprightFeed((double x, double z) from, double u)
+        {
+            var (tw, th) = tuner ?? (0.6, 1.4);
+            var foot = Ground(u);
+            Radials(foot, 12, RadialCells);
+            pieces.Add(new DipolePiece("tuner", foot.x, foot.z + th * (TunerFoot - 0.5), tw, th, 0, 3));
+            Wire(new List<(double x, double z)> { from, (foot.x, foot.z + th * (TunerFoot - TunerTop)) }, 2);
+        }
+        void Reflector()
+        {
+            double reach = length / 2.0 - 0.4;
+            for (int side = -ReflectorWiresEachSide; side <= ReflectorWiresEachSide; side++)
+            {
+                double off = side * ReflectorGapCells;
+                var (near, far) = (Ground(-reach), Ground(reach));
+                (double x, double z) shift = alongZ ? (off, 0) : (0, off);
+                Laid((near.x + shift.x, near.z + shift.z), (far.x + shift.x, far.z + shift.z));
+            }
+        }
+        if (extras.Reflector) Reflector();
+
         double half = length / 2.0;
         if (shape == DipoleShape.Vee)
         {
             var apex = Top(0);
             Mast(0, 0);
             var foot = Ground(0);
-            pieces.Add(Segment("coax", apex, (foot.x, foot.z + mastCells * 0.05), CoaxCells, 1));
+            if (extras.UprightFeed) UprightFeed(apex, InvertedLTunerStep);
+            else pieces.Add(Segment("coax", apex, (foot.x, foot.z + mastCells * 0.05), CoaxCells, 1));
             foreach (double end in new[] { -half + 0.35, half - 0.35 })
             {
                 var g = Ground(end);
@@ -123,6 +167,15 @@ public static class DipoleLayout
             var near = Ground(a);
             pieces.Add(new DipolePiece("tuner", near.x, near.z + th * (TunerFoot - 0.5), tw, th, 0, 3));
             (double x, double z) feedThrough = (near.x, near.z + th * (TunerFoot - TunerTop));
+            if (extras.Counterpoise)
+            {
+                // Three wires from the tuner's foot out along the strip, a little apart.
+                for (int side = -1; side <= 1; side++)
+                {
+                    var end = Ground(a + CounterpoiseCells);
+                    Laid(near, alongZ ? (end.x + side * ReflectorGapCells, end.z) : (end.x, end.z + side * ReflectorGapCells));
+                }
+            }
             Mast(b, alongZ ? 3 : 0);
             var lead = Sagged(feedThrough, Top(b), 0.15);
             Wire(lead, 2);
@@ -137,6 +190,7 @@ public static class DipoleLayout
             var beside = Ground(a + InvertedLTunerStep);
             pieces.Add(new DipolePiece("tuner", beside.x, beside.z + th * (TunerFoot - 0.5), tw, th, 0, 3));
             (double x, double z) feedThrough = (beside.x, beside.z + th * (TunerFoot - TunerTop));
+            if (extras.Radials) Radials(beside, 24, RadialCells * 1.3);
             int order = alongZ ? 3 : 0;
             Mast(a, order);
             Mast(b, order);
@@ -154,7 +208,8 @@ public static class DipoleLayout
         int mastOrder = alongZ ? 3 : 0;
         Mast(a, mastOrder);
         Mast(b, mastOrder);
-        pieces.Add(Segment("coax", mid, centre, CoaxCells, 1));
+        if (extras.UprightFeed) UprightFeed(mid, 0);
+        else pieces.Add(Segment("coax", mid, centre, CoaxCells, 1));
         Wire(wire, 2);
         On("insulator", insulator, wire, 0.04, 4);
         On("insulator", insulator, wire, 0.96, 4);
@@ -162,6 +217,19 @@ public static class DipoleLayout
         {
             On("coil", coil, wire, 0.3, 4);
             On("coil", coil, wire, 0.7, 4);
+            // Radio 0.167.0: four spokes round each end of the wire, just in from its insulator.
+            if (extras.Hats)
+            {
+                foreach (double t in new[] { 0.1, 0.9 })
+                {
+                    var p = Along(wire, t).p;
+                    foreach (double turn in new[] { 35.0, 90.0, 145.0 })
+                    {
+                        double c = Math.Cos(turn * Math.PI / 180) * HatCells, s = Math.Sin(turn * Math.PI / 180) * HatCells;
+                        pieces.Add(Segment("wire", (p.x - c, p.z - s), (p.x + c, p.z + s), WireCells, 4));
+                    }
+                }
+            }
         }
         Fans(mid);
         pieces.Add(new DipolePiece("feed", mid.x, mid.z - feed.h * 0.2, feed.w, feed.h, 0, 5));

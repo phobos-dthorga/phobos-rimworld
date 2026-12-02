@@ -52,7 +52,15 @@ public class CompPhobosBuildingUpgrades : ThingComp
     public PhobosBuildingUpgradeDef? Ordered => ordered;
     public bool Removing => removing;
     public float WorkDone => workDone;
-    public List<PhobosBuildingUpgradeDef> Available => PhobosBuildingUpgradeDef.For(parent.def);
+    /// <summary>The upgrades to show for it: those offered for its kind, and any it has that no longer are, so that can be taken off (0.416.0).</summary>
+    public List<PhobosBuildingUpgradeDef> Available
+    {
+        get
+        {
+            List<PhobosBuildingUpgradeDef> offered = PhobosBuildingUpgradeDef.For(parent.def);
+            return fitted.Exists(def => !offered.Contains(def)) ? offered.Concat(fitted.Where(def => !offered.Contains(def))).ToList() : offered;
+        }
+    }
 
     public bool Has(PhobosBuildingUpgradeDef def) => fitted.Contains(def);
 
@@ -109,6 +117,7 @@ public class CompPhobosBuildingUpgrades : ThingComp
         if (!on) fitted.Remove(def);
         RebuildGrants();
         parent.BroadcastCompSignal(ChangedSignal);
+        if (parent.Spawned && Looks != null) parent.DirtyMapMesh(parent.Map);
     }
 
     void RebuildGrants()
@@ -177,6 +186,33 @@ public class CompPhobosBuildingUpgrades : ThingComp
             delivered ??= new Dictionary<ThingDef, int>();
             delivered.RemoveAll(pair => pair.Key == null);
             RebuildGrants();
+        }
+    }
+
+    /// <summary>What its upgrades look like on it (0.416.0), or null.</summary>
+    List<PhobosUpgradeLook>? Looks => parent.def.GetModExtension<PhobosUpgradeLooksExtension>()?.looks;
+
+    /// <summary>A fitted upgrade whose look takes the place of the building's own picture: a taller mast for the mast.</summary>
+    public override bool DontDrawParent()
+    {
+        if (fitted.Count == 0 || Looks is not { } looks) return false;
+        UpgradeView now = UpgradeView.Now(parent);
+        return looks.Any(look => look.replaces && look.Shows(now));
+    }
+
+    /// <summary>The looks of what is fitted, into the map's mesh with the building (0.416.0): nothing is drawn each frame.</summary>
+    public override void PostPrintOnto(SectionLayer layer)
+    {
+        base.PostPrintOnto(layer);
+        if (fitted.Count == 0 || Looks is not { } looks) return;
+        UpgradeView now = UpgradeView.Now(parent);
+        foreach (PhobosUpgradeLook look in looks)
+        {
+            if (!look.Shows(now)) continue;
+            Vector3 at = parent.DrawPos + look.drawOffset;
+            at.y = parent.DrawPos.y + look.altitude;
+            Printer_Plane.PrintPlane(layer, at, look.drawSize, look.Material);
+            if (Seen.Wants("framework.upgrade-look", parent, look.with[0].defName)) Seen.Note("framework.upgrade-look", parent, look.texPath, look.with[0].defName);
         }
     }
 

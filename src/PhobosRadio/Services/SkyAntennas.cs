@@ -57,9 +57,10 @@ public static class SkyAntennas
         EndSide toward = side with { AntennaGainDbi = GainDbi(end, band, elevationRadians) };
         double kelvin = Real && end.LooksUp && band.path != BandPath.Hf && !double.IsNaN(elevationRadians)
             ? SkyAntennaRule.SkyKelvin(band.centreMHz, rules.skyKelvinAt408MHz, rules.skyGroundLeakKelvin) : SkyAntennaRule.GroundKelvin;
-        if (end.AntennaPreampDb <= 0 && kelvin == SkyAntennaRule.GroundKelvin) return (toward, end.NoiseFigureDb);
+        if (!end.PreampOn(band) && kelvin == SkyAntennaRule.GroundKelvin) return (toward, end.NoiseFigureDb);
         // With a preamplifier at the antenna the desk's own adds nothing, so its radio's figure as built is taken.
-        double cable = side.FeedLossDb + side.ReceiveOnlyLossDb, receiver = end.AntennaPreampDb > 0 ? end.Radio.Props.noiseFigureDb : end.NoiseFigureDb;
+        // The side of an end with a preamplifier at its antenna already leaves the cable out, so the cable is counted from its parts.
+        double cable = side.FeedLossDb + end.ReceiveThroughAmplifiersDb, receiver = end.AntennaPreampDb > 0 ? end.Radio.Props.noiseFigureDb : end.NoiseFigureDb;
         double figure = SkyAntennaRule.NoiseFigureDb(receiver, cable, kelvin, end.AntennaPreampDb, rules.antennaPreampNoiseFigureDb);
         // The figure is then stated at the antenna: what arrives is not weakened by the cable as well. Sending is.
         return (end.AntennaPreampDb > 0 ? toward with { ReceiveOnlyLossDb = -side.FeedLossDb } : toward, figure);

@@ -2,7 +2,8 @@
 
 **Status (3 Dec 2026):** the owner chose every row by card ([the owner's choices](#the-owners-choices)). **Slice 1 is built in Radio 0.164.0** (RU15 to RU18, the noise
 cures; [as built](#slice-1-as-built-radio-01640); rows 1093 to 1096, not yet tested). RU10 became a heavier tracking beam of its own ([talking to orbit](radio-orbit-gear.md)).
-The other slices are not built, and each waits for the owner's word.
+**Slice 2 is built in Radio 0.167.0** with the owner's low-band choices ([the low bands](#the-low-bands-and-the-pictures-owner-3-dec-2026), [as built](#slice-2-as-built-radio-01670);
+rows 1105 to 1111, not yet tested). The other slices are not built, and each waits for the owner's word.
 
 **The owner's request**, 3 Dec 2026, on the offer of a noise canceller: "Yes, that would be a good station upgrade though, let's use this opportunity to reassess all upgrades,
 for stations, antennae, RADARs, and what other things remain. I feel for some objects, antennae especially, the upgrades available are not suitable for some in particular and
@@ -16,9 +17,9 @@ unless it says the page itself was opened; **each figure is read at its source b
 
 ## Read this first
 
-- **Only slice 1 is built, and none of it is tested in game.**
+- **Slices 1 and 2 are built, and none of it is tested in game.**
 - **Every row is chosen, and each slice is built when the owner says so** ([build order](#build-order-a-each-slice-on-the-owners-word)).
-- **An upgrade needs no picture** unless it should show on the building. New carried things (RU32 to RU34) need pictures, and the paid picture credit has run out, so they wait.
+- **An upgrade that would be seen on the building is drawn on it**, and one that is not seen is not offered as if it were (the owner, 3 Dec 2026; the rule is in `mods/AGENTS.md`). New carried things (RU32 to RU34) need pictures, and the paid picture credit has run out, so they wait.
 - **No row puts the player's people or things at risk**, so none needs a setting of its own by the shared rule. Each only adds or helps, except RU17, which changes what a built
   upgrade does (it helps more).
 - **No faster-than-light radio is offered.** RimWorld's world has none, and it would end the game the radio plays: reach, relays, satellites and the sky.
@@ -218,7 +219,7 @@ One version a slice, so each can be installed and tested alone.
 | Slice | Rows | What |
 | --- | --- | --- |
 | 1, **built** (0.164.0) | RU15 to RU18 | The noise cures: the noise canceller, the notch filter, chokes against machine noise, the terminal's Morse key and second receiver |
-| 2 | RU1, RU4 to RU7, RU9 | Antenna fixes: the antenna preamplifier, radial fields, the long wire, the Yagi, capacity hats, fan wires |
+| 2, **built** (0.167.0) | RU1, RU4 to RU7, RU9, and the low bands' two | Antenna fixes: the antenna preamplifier, radial fields, the long wire, the Yagi, capacity hats, fan wires |
 | 3 | RU19, RU20, RU25, then RU21 | Station and amplifier extras: speech processor, diversity, the harmonic filter; the stations' RTG cell, with the RTG's own record |
 | 4 | RU2, RU12, RU13 (RU10 is built) | Beams and dishes: the link beam, the dishes' tower and radio, troposcatter (after ITU-R P.617 is read) |
 | 5 | RU26 to RU29, RU31, RU23 | Radar: moving-target filter, frequency agility, the watch alarm, the optical tracker, the ready rack, passive radar |
@@ -241,3 +242,57 @@ On the owner's word, 3 Dec 2026: "Build slice 1 please". Every figure is authore
   can have two different loudest neighbours. A machine the canceller has silenced is no longer blamed on the link sheet; the antenna's pane speaks of the place, and still names it.
 - **Cost** [not measured]: three more numbers kept with each place's noise, and one comparison a source. Nothing new runs.
 - **Costs to build** [A]: canceller 10 steel and 3 components, notch filter 5 and 1, second software radio 10 and 3 (after software radio); the rest as they were.
+
+## The low bands and the pictures (owner, 3 Dec 2026)
+
+The owner sent the Upgrades window of a 160 m dipole (telescopic mast, lattice tower, fan wires): "It was things like this which felt unsuitable." The cards, as put:
+
+| Card | Options offered | Chosen |
+| --- | --- | --- |
+| What felt unsuitable | The words don't fit · Masts as an upgrade · Fan wires on it · Nothing made for 160 m | **Masts as an upgrade**, **Fan wires on it**, and "The fact that it describes a lattice tower as well when visually, you can see none." |
+| The two masts on 160 m and 80 m | Keep, made honest (the agent's lean) · Only the lattice tower · Neither mast | The owner's own words: "The tower and any like it should resemble visually what the upgrades can offer and vice versa. It's disingenious otherwise in my opinion." |
+| Upgrades made for the low bands | Separate receiving antenna · Feed it as an upright · Reflector wires beneath | **Reflector wires beneath** and **Feed it as an upright** |
+| When | With slice 2, now (the agent's lean) · Only these fixes now · Record only for now | **With slice 2, now** |
+
+**What was wrong** [C]:
+
+- **The mast's words were false on 160 m and 80 m.** They said a higher dipole sends less to the region close by. By our own rule, from 10 m on 160 m: 15 m gives 3.2 dB more near and 3.5 far;
+  25 m gives 6.8 and 7.9. On 80 m the tower still gives 2.9 dB straight up. The words were written for 20 m.
+- **The window never showed the tower.** A fitted mast has been drawn on the map since 0.64.0, and the player who has not bought one could not know.
+- **Five upgrades of the VHF and UHF antennas were never drawn at all**: the ground-planes' taller pole, and the mast's extension, longer collinear, aviation and marine antennas.
+- **A mast on an inverted L did almost nothing by the sky**: the rule for an upright ignores its height.
+- **Two masts cost as one.**
+
+**How the agent read the answers** [A], for the owner to revise:
+
+- **The masts stay, and are shown**: on the map, in the window, and with what they do for that very antenna.
+- **Fan wires are no longer offered on 160 m**, as the owner ticked them as feeling wrong. An antenna that has them keeps them.
+- **An antenna with two masts pays for two.**
+
+## Slice 2 as built (Radio 0.167.0)
+
+With D'thorga Framework 0.416.0. Costs and work are authored [A], and so is every figure not sourced below.
+
+- **The window draws the building** with each upgrade on it, from the same list of pieces as the map's own picture, and says what the upgrade does by the sky for 5, 30 and 80 tiles away,
+  by the links' own rules, so the two cannot differ [C: `AntennaFigures`, `AntennaText`, `UpgradePicture`].
+- **RU1, the antenna preamplifier** for both ground-planes and the mast: 20 dB of gain and a 1 dB noise figure, by Friis's formula, as the sky antennas' [C: `RadioEndpoint.NoiseFigureOn`]. On VHF
+  and up only: on HF the sky is the noise.
+- **RU4, the radial field**: 2.5 dB, N6LF's measurement from 4 to 64 radials on 160 m, used on every band.
+- **RU5, the long wire**: its telescopic far mast counts as 9 m on average for 6. The counterpoise adds 1.5 dB.
+- **RU6, the Yagi**: the taller tower, 27 m; the five-element boom, 9 dBi, 52 degrees and 25 dB, with a picture of its own.
+- **RU7, capacity hats**: 1.5 dB.
+- **RU9, fan wires** for the 30, 17, 15 and 12 m dipoles, 0.5 dB below a dipole each.
+- **The upright feed**, 160 m and 80 m, flat and V: 0 dBi as an upright, with 3 dB more of the colony's noise, the inverted L's figures. It works its own band alone, and a switch makes it a
+  dipole again. Real: MFJ's manual for its MFJ-1777 says to "connect together the bottom ends of the feedline" on 160 m and feed it "against the station ground", with four or more long
+  radials at least ([page 3](https://www.manualslib.com/manual/2456460/Mfj-1777.html?page=3), opened).
+- **Reflector wires**, 160 m and 80 m: 0.2 dB over sea or fresh water, 0.4 wet, 1.0 medium, 1.9 dry or ice, straight up, and nothing at the horizon.
+  **Generous** [A]: those are a full ground screen's figures by L. B. Cebik, W4RNL, from a search summary. His page, opened, says "Simple one wire and multi-wire ground screens are simply not
+  good enough" and wants one 1.5 by 1 wavelengths ([his note](https://antenna2.github.io/cebik/content/wire/nvisht.html); its tables are pictures and were not read). We draw seven wires and
+  let them stand for it: at a true 160 m size it would cover the colony.
+- **Height for an upright wire** (the inverted L, and a dipole fed so): the radiation resistance of a short upright with a long top, 160 pi squared (h / wavelength) squared, at most 36 ohms, against
+  10 ohms lost [authored]. On 160 m telescopic masts give an inverted L 1.9 dB, and towers 3.2.
+- **Pictures**: all put together from our own shipped ones by `assets/phobos-radio/compose_upgrades.py`; nothing was generated.
+- **Cost** [not measured]: the pictures are in the map's mesh; a figure more is read when a link is worked out; the window works its pictures out only while open.
+
+**Still to match, by the same rule** [C]: the radars' taller towers, the larger fire-control radars' phased array, and the preamplifier's box on the sky antennas and tracking beams are named by
+their upgrades and not drawn. The radars' go with slice 5. The box needs a small picture, and nothing stops it going sooner.

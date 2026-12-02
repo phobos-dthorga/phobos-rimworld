@@ -24,6 +24,36 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.167.0] - 2026-12-03 - Draft
+
+Upgrades that suit the antenna, and antennas that show them (the owner, 3 Dec 2026, of a lattice tower offered on a 160 m dipole: "The tower and any like it should resemble
+visually what the upgrades can offer and vice versa"). Needs D'thorga Framework 0.416.0. Not yet tested in game.
+
+### Added
+
+- **The Upgrades window shows the antenna with each upgrade on it**, drawn as it will stand on the map, and says what the upgrade would do by the sky for that very antenna: stronger or
+  weaker to places 5, 30 and 80 tiles away. With decibels in Engineer display.
+- **Upright feed**, for the 160 m and 80 m dipoles: the feed line itself becomes the antenna, for far places by night and better along the ground. A switch on the antenna makes it an
+  ordinary dipole again whenever you want the region close by.
+- **Reflector wires**, for the 160 m and 80 m dipoles: copper on the ground beneath, so less is lost in the soil. A little stronger close by over wet ground, more over dry.
+- **Capacity hats** for the shortened dipoles, a **full radial field** for the trap vertical and the inverted L, and a **telescopic far mast** and **counterpoise wires** for the long wire.
+- **A taller tower and a longer boom for the Yagi beam**: 27 m for 18 m, and five elements for three. The longer beam is stronger and narrower, and draws as it is.
+- **Antenna preamplifier for both ground-planes and the mast**: a long cable no longer costs anything on receive, so they can stand far from the colony's noise.
+- **Fan wires for the 30, 17, 15 and 12 m dipoles**, as the larger ones have.
+
+### Changed
+
+- **Upgrades that were never drawn now are**: the ground-planes' taller pole, and the mast's extension, longer collinear, aviation antennas and marine antenna. The mast's warning light
+  rises with it.
+- **The two masts' words are true on every band.** They said a taller mast sends less to the region close by, which is wrong on 160 m and 80 m: there every metre helps near and far.
+- **An antenna with two masts pays for two**: 60 steel for telescopic masts, 400 steel and 4 components for lattice towers. The one mast of an inverted V costs what it did.
+- **Taller masts help an inverted L** by the sky, where they did almost nothing: about 2 dB on telescopic masts and 3 dB on towers on 160 m.
+- **Fan wires are no longer offered for the 160 m dipoles.** One that has them keeps them, and they can still be taken off.
+
+### Save compatibility
+
+- Safe to add to a running colony. Masts already raised stay, on every antenna. Going back to an older version loses the new upgrades, not the antennas.
+
 ## [0.166.0] - 2026-12-03 - Draft
 
 Middle ways, from a look over every letter and choice window of ours (the owner's question and yes of 3 Dec 2026). Not yet tested in game.

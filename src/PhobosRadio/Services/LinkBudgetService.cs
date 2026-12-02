@@ -33,8 +33,8 @@ public sealed class LinkEvaluation
         Band = band;
         Mode = mode;
         Budget = budget;
-        NoiseFigureADb = a.NoiseFigureDb;
-        NoiseFigureBDb = b.NoiseFigureDb;
+        NoiseFigureADb = a.NoiseFigureOn(band);
+        NoiseFigureBDb = b.NoiseFigureOn(band);
         DistanceMetres = distanceMetres;
         LocalNoiseAtADbm = localNoiseAtADbm;
         LocalNoiseAtBDbm = localNoiseAtBDbm;
@@ -128,8 +128,8 @@ public static class LinkBudgetService
             var noiseAtA = a.HeardNoiseDbm(localAtA, band, sideA);
             var noiseAtB = b.HeardNoiseDbm(localAtB, band, sideB);
             NoteCures(b, localAtB, band);
-            var floorAtA = NoiseFloor.TotalDbm(mode.bandwidthHz, a.NoiseFigureDb, noiseAtA);
-            var floorAtB = NoiseFloor.TotalDbm(mode.bandwidthHz, b.NoiseFigureDb, noiseAtB);
+            var floorAtA = NoiseFloor.TotalDbm(mode.bandwidthHz, a.NoiseFigureOn(band), noiseAtA);
+            var floorAtB = NoiseFloor.TotalDbm(mode.bandwidthHz, b.NoiseFigureOn(band), noiseAtB);
             var pathLoss = PathLossDb(distanceMetres, band);
             var obstruction = crossings.LossDb(band);
             // Radio 0.45.0 (EW1): jamming on this band, through each receiver's own antenna and cable.
@@ -196,8 +196,8 @@ public static class LinkBudgetService
             // Radio 0.89.0: with what each end needs more or less in this mode.
             EndSide sideA = a.Side(band) with { NeedShiftDb = shiftA }, sideB = b.Side(band) with { NeedShiftDb = shiftB };
             double heardA = Heard(a, localAtA, band, sideA), heardB = Heard(b, localAtB, band, sideB);
-            double floorAtA = NoiseFloor.TotalDbm(mode.bandwidthHz, a.NoiseFigureDb, heardA);
-            double floorAtB = NoiseFloor.TotalDbm(mode.bandwidthHz, b.NoiseFigureDb, heardB);
+            double floorAtA = NoiseFloor.TotalDbm(mode.bandwidthHz, a.NoiseFigureOn(band), heardA);
+            double floorAtB = NoiseFloor.TotalDbm(mode.bandwidthHz, b.NoiseFigureOn(band), heardB);
             double pathLoss, obstruction, floorA = floorAtA, floorB = floorAtB, metres = distanceMetres;
             if (space)
             {
@@ -218,7 +218,8 @@ public static class LinkBudgetService
                 double km = metres / 1000.0;
                 double? groundWave = HfService.GroundWaveDb(band, ta, tb, km, a.AntennaHeightMetres, b.AntennaHeightMetres, a.Horizontal, b.Horizontal);
                 // Radio 0.64.0: the skywave too, when the band is open on this path today; the stronger of the two carries the call.
-                double? skywave = HfService.SkywaveDb(band, ta, tb, km, a.AntennaHeightMetres, b.AntennaHeightMetres, a.Horizontal, b.Horizontal);
+                double? skywave = HfService.SkywaveDb(band, ta, tb, km, a.AntennaHeightMetres, b.AntennaHeightMetres, a.Horizontal, b.Horizontal,
+                    a.OverheadDb, b.OverheadDb);
                 if (groundWave is null && skywave is null) continue;
                 pathLoss = System.Math.Min(groundWave ?? double.PositiveInfinity, skywave ?? double.PositiveInfinity);
                 if (skywave is { } skyLoss && skyLoss < (groundWave ?? double.PositiveInfinity) && Seen.Wants("radio.hf-skywave", a.Thing, band.defName))
@@ -244,7 +245,7 @@ public static class LinkBudgetService
             var jamAtA = WorldEndJammingDbm(a, tileA, band, mode.bandwidthHz, sideA);
             var jamAtB = WorldEndJammingDbm(b, tileB, band, mode.bandwidthHz, sideB);
             // Radio 0.155.0 (SG1): between the ground and orbit, antennas hear by height, round waves or straight, and the quiet sky.
-            double figureA = a.NoiseFigureDb, figureB = b.NoiseFigureDb;
+            double figureA = a.NoiseFigureOn(band), figureB = b.NoiseFigureOn(band);
             if (space)
             {
                 SkyHop hop = sky ?? SkyHop.None;

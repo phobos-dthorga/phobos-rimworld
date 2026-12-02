@@ -63,11 +63,11 @@ standing orders too. Radar does not pack up.
 
 | Antenna | Weighs | Upgrades add |
 | --- | --- | --- |
-| Compact ground-plane, full-size ground-plane | 7.5 kg, 12.5 kg | Taller pole 10 kg |
-| Mast | 31 kg | Mast extension 20 kg; longer collinear 11 kg; aviation antennas 13 kg; marine antenna 8 kg |
-| Trap vertical | 24 kg | |
-| Wire antennas | 11 kg (12 m inverted V) to 81 kg (160 m dipole) | Telescopic mast 15 kg; lattice tower 101 kg; fan wires 8 to 20 kg |
-| Yagi beam | 113 kg | |
+| Compact ground-plane, full-size ground-plane | 7.5 kg, 12.5 kg | Taller pole 10 kg; antenna preamplifier 6 kg |
+| Mast | 31 kg | Mast extension 20 kg; longer collinear 11 kg; aviation antennas 13 kg; marine antenna 8 kg; antenna preamplifier 6 kg |
+| Trap vertical | 24 kg | Full radial field 20 kg |
+| Wire antennas | 11 kg (12 m inverted V) to 81 kg (160 m dipole) | Telescopic mast 15 kg and lattice tower 101 kg, twice that where there are two; fan wires 3 to 20 kg; the rest 5 to 20 kg each |
+| Yagi beam | 113 kg | Taller tower 61 kg; longer boom 41 kg |
 | Radio desk, radio terminal, HF station | 52 kg, 64 kg, 63 kg | Batteries 7 to 11 kg; solar panel 8 kg; the rest 3 to 24 kg each |
 | Linear amplifier, heavy linear amplifier | 21 kg, 43 kg | |
 | Sky antenna, large sky antenna | 8 kg, 21 kg | Antenna preamplifier 6 kg |
@@ -215,7 +215,7 @@ would reach it well, dark red where it would not, with every door counted as clo
 few seconds, and redraws when you build, so you can see a wall's radio shadow appear. **Select a colonist wearing a hand-held** and a line runs to the antenna they use, in
 the colour of their signal, with a mark on everything in the way: a filled orange square on a wall that cost signal, a hollow ring on
 one the line passed over, a red diamond on rock. The radio button's window shows the same path from the side. **The desk, whip and mast take upgrades** from their Upgrades button,
-fitted by builders: a quieter receiver for the desk, a taller pole for the whip, and an extension or a longer antenna for the mast.
+fitted by builders: a quieter receiver for the desk, a taller pole for the whip, an extension or a longer antenna for the mast, and an antenna preamplifier for either (from 0.167.0).
 Select the station afterwards and the coverage shows what it bought. **A second station, and amplifiers:** the **radio terminal**
 (research software radio) is a computer driving a software-defined radio, only 10 W but able to hear faint hand-helds the desk
 misses; its little stub antenna works poorly, and its computer makes noise that spoils antennas close to it, so run coax to a whip
@@ -795,8 +795,8 @@ voice) is the long-distance radio: along the ground a tile or two, and **round t
   ground as only an upright antenna can and throws its signal low for far places; the **long wire** (15 cells, its own tuner at the near end) is cheap and works
   every band, a few decibels below a dipole. **The HF station's inspect text shows each antenna's SWR** by band: matched, matched by the
   set's tuner (a little more lost in the cable), matched at the antenna, or beyond the tuner, when power comes back and is lost.
-- **Fan wires** (a flat dipole's or inverted V's Upgrades button, on 160, 80, 40 and 20 m) hang more wires from the same feed, so one
-  antenna works every higher band, each a little weaker than a dipole of its own.
+- **Fan wires** (a flat dipole's or inverted V's Upgrades button, on every band from 80 m to 12 m) hang more wires from the same feed, so one
+  antenna works every higher band, each a little weaker than a dipole of its own. From 0.167.0 they are no longer offered on 160 m; one that has them keeps them.
 - **15 m and 10 m follow the sun's cycle**: open far by day for years when the sun is busy, shut most of the quiet years. The HF
   bands tab shows which.
 - **160 m, the top band**, is the lowest: by day the sky swallows it, but along the ground from an upright antenna it reaches
@@ -823,9 +823,24 @@ voice) is the long-distance radio: along the ground a tile or two, and **round t
   opens along it at dawn and dusk) and **skip zones** (a ring for each band where the sky brings it back down this hour).
 - **Solar flares**: your radio stations keep working through a flare, but HF by the sky is blacked out on the sunlit side of the
   planet until it passes; a letter says so. HF along the ground, the night side, VHF and hand-helds carry on.
-- **Height matters**: a low dipole throws its signal upward, for the region round you; a high one throws it low, for far places.
-  **Select a dipole and press Upgrades** to raise it: a **telescopic mast** (15 m, cheap and quick) or a **lattice tower** (25 m,
-  dear and slow). It comes on a 10 m guyed pole (8 m for the V and the shortened one).
+- **Height matters, and what it does depends on the band.** On the short bands a low dipole throws its signal upward, for the region round you, and a high one throws it low, for far
+  places. **On 160 m and 80 m even a tower is low, so every metre helps near and far.** A dipole comes on 10 m guyed poles (8 m for the V and the shortened one).
+- **Select an antenna and press Upgrades to see what suits it** (from 0.167.0): each upgrade is drawn on it as it will stand, with what it would do by the sky for places 5, 30 and 80
+  tiles away.
+
+  | Upgrade | Fits | What it does | Cost |
+  | --- | --- | --- | --- |
+  | **Telescopic mast** (15 m) | Every dipole, the inverted L, the long wire's far end | Higher, cheap and quick | 30 steel; 60 for two masts |
+  | **Lattice tower** (25 m) | Every dipole, the inverted L | Higher still, dear and slow | 200 steel, 2 components; twice that for two |
+  | **Upright feed** | 160 m and 80 m dipoles, flat and V | The feed line becomes the antenna: low and far by night, better along the ground, and it hears more of the colony's noise. **A switch on the antenna changes it back** for the region close by; fan wires work only then | 30 steel, 2 components |
+  | **Reflector wires** | 160 m and 80 m dipoles, flat and V | Stronger for the region close by: a little over wet ground, more over dry. They do nothing while it is fed as an upright | 40 steel |
+  | **Capacity hats** | The four shortened dipoles | Less signal lost in its coils, on its band | 10 steel |
+  | **Full radial field** | Trap vertical, inverted L | Stronger on every band: an upright antenna works against the ground | 40 steel |
+  | **Counterpoise wires** | Long wire | Stronger on every band | 15 steel |
+  | **Taller tower** (27 m) | Yagi beam | Lower and further | 120 steel, 1 component |
+  | **Longer boom** (five elements) | Yagi beam | Stronger where it points, narrower, and quieter behind | 80 steel, 2 components |
+  | **Fan wires** | Flat and V dipoles, 80 m to 12 m | One antenna for the higher bands too | 5 to 30 steel |
+
 - **Settlements answer on HF, anywhere on the planet** (from 0.137.0; before, only within 3,000 km), while a band is open: calls,
   advice, radio friends, neighbours' news and requests. Some of what you hear will be about places too far to help. A setting makes
   the comms console call only the factions your radio reaches (off by default).
@@ -1073,8 +1088,9 @@ or set **How fast a data link runs** to **One speed** to have it as before.
   and an amplifier; the heavy one has room to spare.
 - **A tracking beam follows the satellite that carries your mail first**, then the highest one, and rests on a geostationary one between passes. Select it to see what it follows.
   Without power, or under a roof, it hears next to nothing.
-- **The antenna preamplifier** (an upgrade for all four) boosts what arrives before the cable weakens it, so the antenna can stand far from your machines. It helps most on 70 cm. It
-  takes the place of the desk's preamplifier; the two do not add up.
+- **The antenna preamplifier** (an upgrade for all four, and from 0.167.0 for both ground-planes and the mast too) boosts what arrives before the cable weakens it, so the antenna can stand
+  far from your machines. It helps most on 70 cm. It takes the place of the desk's preamplifier; the two do not add up. **It gains nothing beside a loud machine**, whose noise arrives
+  with the signal, and sending still loses what the cable takes.
 - **Hand-helds lose little**: whoever holds one tilts it at the satellite. Aircraft have an antenna of their own for it.
 - **Would you rather keep every antenna alike?** Set **How fast a data link runs** to **One speed**. It also makes data simpler and slower.
 

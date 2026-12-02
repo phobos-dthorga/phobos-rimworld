@@ -144,11 +144,12 @@ public static class HfService
     /// open, so a path opens and shuts through the day as the share rises and falls.
     /// </summary>
     public static double? SkywaveDb(BandDef band, PlanetTile tileA, PlanetTile tileB, double km, double heightA, double heightB, bool flatA,
-        bool flatB)
+        bool flatB, double overheadDbA = 0, double overheadDbB = 0)
     {
         if (OpenLossDb(band, tileA, tileB, km) is not { } loss) return null;
         double angle = Skywave.TakeoffDegrees(km);
-        return loss - Skywave.ElevationDb(flatA, heightA, band.centreMHz, angle) - Skywave.ElevationDb(flatB, heightB, band.centreMHz, angle);
+        return loss - Skywave.ElevationDb(flatA, heightA, band.centreMHz, angle) - Skywave.ElevationDb(flatB, heightB, band.centreMHz, angle)
+            - WireAntennaRule.TowardDb(overheadDbA, angle) - WireAntennaRule.TowardDb(overheadDbB, angle);
     }
 
     /// <summary>

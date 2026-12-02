@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The antennas' own upgrades (Radio 0.167.0; docs/development/radio-upgrades-review.md, slice 2 and the low bands; the owner's cards of 3 Dec 2026): each for
+       what that antenna is short of, and each drawn on it (the owner: "The tower and any like it should resemble visually what the upgrades can offer
+       and vice versa"). Figures from a source say so; costs, work and skills are authored. -->
+
+  <!-- The inverted V's one mast. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeVeeMastTelescopic</defName>
+    <label>telescopic mast</label>
+    <description>A light telescopic mast, fifteen metres tall, in place of its pole: cheap and quick to raise. What the height does depends on the band, and is worked out for this antenna here.</description>
+    <buildings>
+      <li>PhobosRadio_Dipole160Vee</li>
+      <li>PhobosRadio_Dipole80Vee</li>
+      <li>PhobosRadio_Dipole40Vee</li>
+      <li>PhobosRadio_Dipole30Vee</li>
+      <li>PhobosRadio_Dipole20Vee</li>
+      <li>PhobosRadio_Dipole17Vee</li>
+      <li>PhobosRadio_Dipole15Vee</li>
+      <li>PhobosRadio_Dipole12Vee</li>
+      <li>PhobosRadio_Dipole10Vee</li>
+    </buildings>
+    <costList>
+      <Steel>30</Steel>
+    </costList>
+    <work>600</work>
+    <constructionSkill>3</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <figures>
+      <li><name>heightMetres</name><value>15</value></li>
+      <li><name>mastKind</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeVeeMastLattice</defName>
+    <label>lattice tower</label>
+    <description>A steel lattice tower, twenty-five metres tall and climbed by its ladder, in place of its pole: dear and slow to raise. What the height does depends on the band, and is worked out for this antenna here.</description>
+    <buildings>
+      <li>PhobosRadio_Dipole160Vee</li>
+      <li>PhobosRadio_Dipole80Vee</li>
+      <li>PhobosRadio_Dipole40Vee</li>
+      <li>PhobosRadio_Dipole30Vee</li>
+      <li>PhobosRadio_Dipole20Vee</li>
+      <li>PhobosRadio_Dipole17Vee</li>
+      <li>PhobosRadio_Dipole15Vee</li>
+      <li>PhobosRadio_Dipole12Vee</li>
+      <li>PhobosRadio_Dipole10Vee</li>
+    </buildings>
+    <costList>
+      <Steel>200</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <work>4000</work>
+    <constructionSkill>6</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <figures>
+      <li><name>heightMetres</name><value>25</value></li>
+      <li><name>mastKind</name><value>2</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- RU5: the wire slopes from its tuner to the far mast, so its height is about the average: 6 m on the pole, 9 m on this [authored]. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeLongWireMast</defName>
+    <label>telescopic far mast</label>
+    <description>A light telescopic mast, fifteen metres tall, at the wire's far end in place of its pole, so the sloping wire hangs higher all the way along. What the height does depends on the band, and is worked out for this antenna here.</description>
+    <buildings>
+      <li>PhobosRadio_HfLongWire</li>
+    </buildings>
+    <costList>
+      <Steel>30</Steel>
+    </costList>
+    <work>600</work>
+    <constructionSkill>3</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <figures>
+      <li><name>heightMetres</name><value>9</value></li>
+      <li><name>mastKind</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- RU5: 1.5 dB [authored, unverified]. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeCounterpoise</defName>
+    <label>counterpoise wires</label>
+    <description>Copper wires laid out from the tuner's foot. An end-fed wire needs something to push against, and bare soil is a poor one: less of its signal is lost, on every band.</description>
+    <buildings>
+      <li>PhobosRadio_HfLongWire</li>
+    </buildings>
+    <costList>
+      <Steel>15</Steel>
+    </costList>
+    <work>600</work>
+    <constructionSkill>3</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <figures>
+      <li><name>gainAddedDb</name><value>1.5</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- RU4: 2.5 dB between 4 and 64 radials, measured on 160 m by Rudy Severns, N6LF (https://antennasbyn6lf.com/Misc_notes/160_m_vertical_measurements.pdf); the same on every band here is ours. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeRadialField</defName>
+    <label>full radial field</label>
+    <description>Sixty more copper wires in the ground round its foot. An upright antenna works against the ground beneath it, and with this many wires far less of its signal warms the soil: stronger on every band.</description>
+    <buildings>
+      <li>PhobosRadio_HfVertical</li>
+      <li>PhobosRadio_HfInvertedL</li>
+    </buildings>
+    <costList>
+      <Steel>40</Steel>
+    </costList>
+    <work>2000</work>
+    <constructionSkill>3</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <figures>
+      <li><name>gainAddedDb</name><value>2.5</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- RU7: 1.5 dB [authored, unverified]. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeCapacityHats</defName>
+    <label>capacity hats</label>
+    <description>Spokes at the wire's two ends that do part of the work of its coils. Less wire in each coil means less signal turned to heat.</description>
+    <buildings>
+      <li>PhobosRadio_Dipole160Short</li>
+      <li>PhobosRadio_Dipole80Short</li>
+      <li>PhobosRadio_Dipole40Short</li>
+      <li>PhobosRadio_Dipole20Short</li>
+    </buildings>
+    <costList>
+      <Steel>10</Steel>
+    </costList>
+    <work>500</work>
+    <constructionSkill>4</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <figures>
+      <li><name>gainAddedDb</name><value>1.5</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- The owner's card of 3 Dec 2026, "Feed it as an upright": the feed line's two sides joined and driven against radials, as MFJ's manual for its MFJ-1777 describes for 160 m. Its gain and noise are the inverted L's (Phobos.Radio.Services.AntennaFigures). -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeUprightFeed</defName>
+    <label>upright feed</label>
+    <description>A tuner at the antenna's foot and copper wires in the ground round it. The feed line itself becomes the antenna, an upright with the long wire across its top: low and far by night, and better along the ground. A switch on the antenna makes it an ordinary dipole again for the region close by.</description>
+    <buildings>
+      <li>PhobosRadio_Dipole160Flat</li>
+      <li>PhobosRadio_Dipole160Vee</li>
+      <li>PhobosRadio_Dipole80Flat</li>
+      <li>PhobosRadio_Dipole80Vee</li>
+    </buildings>
+    <costList>
+      <Steel>30</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <work>2000</work>
+    <constructionSkill>5</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <figures>
+      <li><name>uprightFeed</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- The owner's card of 3 Dec 2026, "Reflector wires beneath": 0.2 to 1.9 dB straight up by the tile's ground: a full ground screen's figures, generous for seven wires (Phobos.Radio.Physics.WireAntennaRule.ReflectorDb). -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeReflectorWires</defName>
+    <label>reflector wires</label>
+    <description>A field of copper wires laid on the ground under the whole antenna, so less of what it sends downward is lost in the soil. It helps the region close round the colony: a little over wet ground, more over dry.</description>
+    <buildings>
+      <li>PhobosRadio_Dipole160Flat</li>
+      <li>PhobosRadio_Dipole160Vee</li>
+      <li>PhobosRadio_Dipole80Flat</li>
+      <li>PhobosRadio_Dipole80Vee</li>
+    </buildings>
+    <costList>
+      <Steel>40</Steel>
+    </costList>
+    <work>1500</work>
+    <constructionSkill>3</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <figures>
+      <li><name>reflectorWires</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- RU6. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeYagiTower</defName>
+    <label>taller tower</label>
+    <description>More sections for its lattice tower, from eighteen metres to twenty-seven, with the rotator and the beam on top. What the height does depends on the band, and is worked out for this antenna here.</description>
+    <buildings>
+      <li>PhobosRadio_HfYagi</li>
+    </buildings>
+    <costList>
+      <Steel>120</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <work>4000</work>
+    <constructionSkill>8</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <figures>
+      <li><name>heightMetres</name><value>27</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- RU6: a common five-element beam's figures [authored, unverified]. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeYagiBoom</defName>
+    <label>longer boom</label>
+    <description>A longer boom with two more elements on it, five in all. The beam is stronger where it points, narrower, and hears less from behind, so it has to be pointed better.</description>
+    <buildings>
+      <li>PhobosRadio_HfYagi</li>
+    </buildings>
+    <costList>
+      <Steel>80</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <work>2500</work>
+    <constructionSkill>8</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <figures>
+      <li><name>gainDbi</name><value>9</value></li>
+      <li><name>beamWidthDegrees</name><value>52</value></li>
+      <li><name>frontToBackDb</name><value>25</value></li>
+      <li><name>boomElements</name><value>5</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- RU1: the sky antennas' preamplifier (SkyGear), for the antennas that look along the ground. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeGroundPreamp</defName>
+    <label>antenna preamplifier</label>
+    <description>A quiet amplifier in a weatherproof box, right at the antenna. It boosts what arrives before the cable weakens it, so the antenna can stand far from the colony's noise without the long cable costing anything on receive. It gains nothing beside a loud machine, whose noise arrives with the signal. Sending is unchanged, and it takes the place of a preamplifier at the desk.</description>
+    <buildings>
+      <li>PhobosRadio_Whip</li>
+      <li>PhobosRadio_WhipFullSize</li>
+      <li>PhobosRadio_Mast</li>
+    </buildings>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <work>800</work>
+    <constructionSkill>5</constructionSkill>
+    <researchPrerequisite>PhobosRadio_LocalRadio</researchPrerequisite>
+    <figures>
+      <li><name>antennaPreampDb</name><value>20</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- RU9: fan wires for the smaller dipoles too, as the larger ones take (Upgrades.xml). -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeFanDipole30</defName>
+    <label>fan wires (20 m to 10 m)</label>
+    <description>Five more wires hung from the same feed point, each half a wave long for 20, 17, 15, 12 or 10 m. The one antenna then works six bands, each added one a little weaker than a dipole of its own.</description>
+    <buildings>
+      <li>PhobosRadio_Dipole30Flat</li>
+      <li>PhobosRadio_Dipole30Vee</li>
+    </buildings>
+    <costList>
+      <Steel>15</Steel>
+    </costList>
+    <work>700</work>
+    <constructionSkill>4</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <figures>
+      <li><name>hf20Band</name><value>1</value></li>
+      <li><name>hf17Band</name><value>1</value></li>
+      <li><name>hf15Band</name><value>1</value></li>
+      <li><name>hf12Band</name><value>1</value></li>
+      <li><name>hf10Band</name><value>1</value></li>
+      <li><name>fanBandLossDb</name><value>0.5</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeFanDipole17</defName>
+    <label>fan wires (15 m to 10 m)</label>
+    <description>Three more wires hung from the same feed point, each half a wave long for 15, 12 or 10 m. The one antenna then works four bands, each added one a little weaker than a dipole of its own.</description>
+    <buildings>
+      <li>PhobosRadio_Dipole17Flat</li>
+      <li>PhobosRadio_Dipole17Vee</li>
+    </buildings>
+    <costList>
+      <Steel>10</Steel>
+    </costList>
+    <work>500</work>
+    <constructionSkill>4</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <figures>
+      <li><name>hf15Band</name><value>1</value></li>
+      <li><name>hf12Band</name><value>1</value></li>
+      <li><name>hf10Band</name><value>1</value></li>
+      <li><name>fanBandLossDb</name><value>0.5</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeFanDipole15</defName>
+    <label>fan wires (12 m and 10 m)</label>
+    <description>Two more wires hung from the same feed point, each half a wave long for 12 or 10 m. The one antenna then works three bands, each added one a little weaker than a dipole of its own.</description>
+    <buildings>
+      <li>PhobosRadio_Dipole15Flat</li>
+      <li>PhobosRadio_Dipole15Vee</li>
+    </buildings>
+    <costList>
+      <Steel>10</Steel>
+    </costList>
+    <work>400</work>
+    <constructionSkill>4</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <figures>
+      <li><name>hf12Band</name><value>1</value></li>
+      <li><name>hf10Band</name><value>1</value></li>
+      <li><name>fanBandLossDb</name><value>0.5</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeFanDipole12</defName>
+    <label>fan wires (10 m)</label>
+    <description>One more wire hung from the same feed point, half a wave long for 10 m. The one antenna then works both bands, the added one a little weaker than a dipole of its own.</description>
+    <buildings>
+      <li>PhobosRadio_Dipole12Flat</li>
+      <li>PhobosRadio_Dipole12Vee</li>
+    </buildings>
+    <costList>
+      <Steel>5</Steel>
+    </costList>
+    <work>300</work>
+    <constructionSkill>4</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <figures>
+      <li><name>hf10Band</name><value>1</value></li>
+      <li><name>fanBandLossDb</name><value>0.5</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+</Defs>

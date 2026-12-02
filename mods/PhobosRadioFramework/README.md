@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.166.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.167.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -200,7 +200,7 @@ figures are here.
 - **HF radio (0.62.0)**, after **HF radio**: an HF station (100 W, SSB voice; 40 m and 20 m, with 80 m, 15 m and 10 m from 0.88.0 30 m, 17 m and 12 m from 0.108.0, and 160 m from 0.111.0),
   dipoles for each band (three kinds on 160, 80, 40 and 20 m; flat and inverted V on the others; fan wires from 0.88.0), an inverted L for 160 m and 80 m and a manpack (its whip far weaker on the low bands, from 0.113.0). Between tiles HF goes by the ground wave over each end's ground (ITU-R P.368, by NTIA's LF/MF model), with the
   sky's noise by the sun's cycle, season and hour (VOACAP's predictions). **Masts (0.64.0)**: a dipole's Upgrades button raises
-  it on a telescopic mast (15 m) or a lattice tower (25 m): higher for far places by the sky, lower for the region round you.
+  it on a telescopic mast (15 m) or a lattice tower (25 m). **From 0.167.0** the Upgrades window draws each upgrade on the antenna and says what it would do near and far.
 - **Upgrades** for the desk and the antennas, fitted by builders.
 
 | Thing | Where | What it is |
@@ -246,6 +246,16 @@ something is selected; then it works for 1.5 ms of each frame, and again only wh
 | --- | --- | --- | --- |
 | Receive preamplifier | Radio desk | Its receiver from 6 dB to 3 dB of noise: hears faint hand-helds better where it is quiet | 10 steel, 1 component |
 | Taller pole | Whip | 3 m to 5 m: clears more walls | 20 steel |
+| Antenna preamplifier (0.167.0; sky antennas 0.163.0) | Both ground-planes, mast; sky antennas and tracking beams | A long cable costs nothing on receive; sending is unchanged; nothing gained beside a loud machine | 10 steel, 2 components |
+| Telescopic mast, lattice tower (0.64.0) | Dipoles, inverted L; the telescopic one the long wire too (0.167.0) | 15 m or 25 m; what that does is worked out for the antenna in the window | 30 steel, or 200 and 2 components; twice that for two masts |
+| Upright feed (0.167.0) | 160 m and 80 m dipoles, flat and V | 0 dBi as an upright on its own band, low and far, 3 dB more of the colony's noise; a switch changes it back | 30 steel, 2 components |
+| Reflector wires (0.167.0) | 160 m and 80 m dipoles, flat and V | 0.2 dB (wet) to 1.9 dB (dry) more straight up | 40 steel |
+| Capacity hats (0.167.0) | Shortened dipoles | 1.5 dB | 10 steel |
+| Full radial field (0.167.0) | Trap vertical, inverted L | 2.5 dB on every band | 40 steel |
+| Counterpoise wires (0.167.0) | Long wire | 1.5 dB on every band | 15 steel |
+| Taller tower (0.167.0) | Yagi beam | 18 m to 27 m | 120 steel, 1 component |
+| Longer boom (0.167.0) | Yagi beam | 7 dBi to 9, 66° wide to 52°, 20 dB less behind to 25 | 80 steel, 2 components |
+| Fan wires (0.88.0; 30, 17, 15 and 12 m 0.167.0) | Flat and V dipoles, 80 m to 12 m | The higher bands too, 0.5 dB below a dipole of their own | 5 to 30 steel |
 | Mast extension | Mast | 10 m to 15 m: clears walls for longer | 40 steel |
 | Longer collinear | Mast | 3 dBi to 6 dBi of gain (approximate): about twice the signal both ways | 20 steel, 1 component |
 | Morse key (0.40.0; HF station 0.86.0; terminal 0.164.0) | Radio desk, HF station, terminal | Keeps a convoy in touch by Morse far beyond voice; the HF manpack has a key of its own | 8 steel, 1 component |

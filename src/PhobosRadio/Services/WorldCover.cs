@@ -444,6 +444,7 @@ public static class WorldCover
         hash = Gen.HashCombineInt(hash, Mathf.RoundToInt(end.End.TransmitPowerWatts * 10f));
         hash = Gen.HashCombineInt(hash, Mathf.RoundToInt(end.End.AntennaGainDbi * 10f));
         hash = Gen.HashCombineInt(hash, Mathf.RoundToInt(end.End.NoiseFigureDb * 10f));
+        hash = Gen.HashCombineInt(hash, Mathf.RoundToInt(end.End.AntennaPreampDb * 10f));
         hash = Gen.HashCombineInt(hash, WorldCoverSite.HasKey(end) ? 1 : 0);
         foreach (BandDef band in end.End.Bands)
             hash = Gen.HashCombineInt(hash, Gen.HashCombineInt(band.shortHash, Mathf.RoundToInt(end.End.FeedLossDb(band) * 10f)));
@@ -522,10 +523,10 @@ public static class WorldCover
             ModeDef? mode = kind.mode ?? (!kind.caller && site.Caller ? end.End.Mode : far.mode);
             if (mode == null) continue;
             double floorAtFar = NoiseFloor.TotalDbm(mode.bandwidthHz, far.noiseFigureDb, double.NegativeInfinity);
-            double floorAtSite = NoiseFloor.TotalDbm(mode.bandwidthHz, end.End.NoiseFigureDb, double.NegativeInfinity);
             foreach (BandDef band in far.bands)
             {
                 if (!end.End.Bands.Contains(band)) continue;
+                double floorAtSite = NoiseFloor.TotalDbm(mode.bandwidthHz, end.End.NoiseFigureOn(band), double.NegativeInfinity);
                 // Radio 0.113.0: the far radio's built-in antenna on this band (whips per band), as a contact weighs it.
                 var farSide = new EndSide(Decibels.FromWatts(far.transmitPowerWatts), far.GainOn(band), 0);
                 combos.Add(new Combo(band, mode, farSide, end.End.Side(band), kind.AerialMetres, end.End.AntennaHeightMetres + end.SiteMetres,

@@ -13,6 +13,7 @@
   <PhobosUpgrade_Research>Needs the research: {RESEARCH}.</PhobosUpgrade_Research>
   <PhobosUpgrade_Skill>Needs a builder of Construction level {LEVEL} or more.</PhobosUpgrade_Skill>
   <PhobosUpgrade_FitButton>Fit</PhobosUpgrade_FitButton>
+  <PhobosUpgrade_PictureTip>How {BUILDING} will look with this on it.</PhobosUpgrade_PictureTip>
   <PhobosUpgrade_FitTip>Builders bring {COST} here, then fit it.</PhobosUpgrade_FitTip>
   <PhobosUpgrade_RemoveButton>Take off</PhobosUpgrade_RemoveButton>
   <PhobosUpgrade_RemoveTip>A builder takes it off. About {PERCENT}% of what it cost comes back.</PhobosUpgrade_RemoveTip>

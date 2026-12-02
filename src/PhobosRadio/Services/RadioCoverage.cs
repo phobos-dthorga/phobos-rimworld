@@ -433,7 +433,7 @@ public sealed class RadioCoverage : MapComponent, ICellBoolGiver
                         handSide: new EndSide(kind.TransmitPowerDbm, kind.AntennaGainDbi, 0),
                         stationSide: endpoint.Side(band),
                         // Radio 0.45.0 (EW1): jamming at the station's antenna on this band, through its gain and cable.
-                        floorAtStationDbm: NoiseFloor.WithJammingDbm(NoiseFloor.TotalDbm(kind.Mode.bandwidthHz, endpoint.NoiseFigureDb,
+                        floorAtStationDbm: NoiseFloor.WithJammingDbm(NoiseFloor.TotalDbm(kind.Mode.bandwidthHz, endpoint.NoiseFigureOn(band),
                                 endpoint.HeardNoiseDbm(localAtEnd, band, endpoint.Side(band))),
                             LinkBudgetService.JammingAtInputDbm(noise.JammingDbm(endpoint.Cell, metresPerCell, kind.Mode.bandwidthHz, band), endpoint.Side(band)))));
                     picture.LeastBandFactor = first ? band.obstructionFactor : Mathf.Min(picture.LeastBandFactor, band.obstructionFactor);

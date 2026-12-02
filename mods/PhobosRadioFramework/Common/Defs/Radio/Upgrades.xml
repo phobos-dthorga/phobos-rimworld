@@ -354,43 +354,35 @@
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
   <!-- The dipoles' masts (Radio 0.64.0; the owner's card of 28 Nov 2026: "make use of all of these", each a real kind with its own
-       advantages). A dipole comes on a guyed steel pole with a pulley (10 m; 8 m for the V and the shortened) and takes either of these;
-       the taller wins if both are fitted. Height is the real trade on HF: low throws the signal upward, for the region round the colony;
-       high throws it low, for far places (docs/development/radio-hf.md, slice 2). Costs and work authored. -->
+       advantages). A dipole comes on guyed steel poles with a pulley (10 m; 8 m for the V and the shortened) and takes either of these;
+       the taller wins if both are fitted. What height does depends on the band: on the short bands low throws the signal upward and high throws it
+       low, while on 160 m and 80 m even 25 m is low, and every metre helps near and far (docs/development/radio-upgrades-review.md, the low bands).
+       Since Radio 0.167.0 a wire between two masts pays for two, the one mast of an inverted V has upgrades of its own below, and the window works the
+       change out for the antenna itself (Phobos.Radio.UI.AntennaText). Costs and work authored. -->
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeMastTelescopic</defName>
-    <label>telescopic mast</label>
-    <description>A light telescopic mast pushed up in sections, fifteen metres tall: cheap and quick to raise. Higher than the pole, so the dipole reaches further by the sky and less of the region close round it.</description>
+    <label>telescopic masts</label>
+    <description>Two light telescopic masts, fifteen metres tall, in place of its poles: cheap and quick to raise. What the height does depends on the band, and is worked out for this antenna here.</description>
     <buildings>
+      <li>PhobosRadio_Dipole160Flat</li>
+      <li>PhobosRadio_Dipole80Flat</li>
       <li>PhobosRadio_Dipole40Flat</li>
+      <li>PhobosRadio_Dipole30Flat</li>
       <li>PhobosRadio_Dipole20Flat</li>
-      <li>PhobosRadio_Dipole40Vee</li>
-      <li>PhobosRadio_Dipole20Vee</li>
+      <li>PhobosRadio_Dipole17Flat</li>
+      <li>PhobosRadio_Dipole15Flat</li>
+      <li>PhobosRadio_Dipole12Flat</li>
+      <li>PhobosRadio_Dipole10Flat</li>
+      <li>PhobosRadio_Dipole160Short</li>
+      <li>PhobosRadio_Dipole80Short</li>
       <li>PhobosRadio_Dipole40Short</li>
       <li>PhobosRadio_Dipole20Short</li>
-      <li>PhobosRadio_Dipole80Flat</li>
-      <li>PhobosRadio_Dipole80Vee</li>
-      <li>PhobosRadio_Dipole80Short</li>
-      <li>PhobosRadio_Dipole15Flat</li>
-      <li>PhobosRadio_Dipole15Vee</li>
-      <li>PhobosRadio_Dipole10Flat</li>
-      <li>PhobosRadio_Dipole10Vee</li>
-      <!-- Radio 0.109.0: the WARC dipoles (missed in 0.108.0), 160 m and the inverted L. -->
-      <li>PhobosRadio_Dipole30Flat</li>
-      <li>PhobosRadio_Dipole30Vee</li>
-      <li>PhobosRadio_Dipole17Flat</li>
-      <li>PhobosRadio_Dipole17Vee</li>
-      <li>PhobosRadio_Dipole12Flat</li>
-      <li>PhobosRadio_Dipole12Vee</li>
-      <li>PhobosRadio_Dipole160Flat</li>
-      <li>PhobosRadio_Dipole160Vee</li>
-      <li>PhobosRadio_Dipole160Short</li>
       <li>PhobosRadio_HfInvertedL</li>
     </buildings>
     <costList>
-      <Steel>30</Steel>
+      <Steel>60</Steel>
     </costList>
-    <work>600</work>
+    <work>1200</work>
     <constructionSkill>3</constructionSkill>
     <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
     <figures>
@@ -401,39 +393,29 @@
 
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeMastLattice</defName>
-    <label>lattice tower</label>
-    <description>A steel lattice tower twenty-five metres tall, climbed by its ladder: dear and slow to raise, but it lifts the dipole high, so it throws its signal low and far by the sky. Close round the colony, a lower mast does better.</description>
+    <label>lattice towers</label>
+    <description>Two steel lattice towers, twenty-five metres tall and climbed by their ladders, in place of its poles: dear and slow to raise. What the height does depends on the band, and is worked out for this antenna here.</description>
     <buildings>
+      <li>PhobosRadio_Dipole160Flat</li>
+      <li>PhobosRadio_Dipole80Flat</li>
       <li>PhobosRadio_Dipole40Flat</li>
+      <li>PhobosRadio_Dipole30Flat</li>
       <li>PhobosRadio_Dipole20Flat</li>
-      <li>PhobosRadio_Dipole40Vee</li>
-      <li>PhobosRadio_Dipole20Vee</li>
+      <li>PhobosRadio_Dipole17Flat</li>
+      <li>PhobosRadio_Dipole15Flat</li>
+      <li>PhobosRadio_Dipole12Flat</li>
+      <li>PhobosRadio_Dipole10Flat</li>
+      <li>PhobosRadio_Dipole160Short</li>
+      <li>PhobosRadio_Dipole80Short</li>
       <li>PhobosRadio_Dipole40Short</li>
       <li>PhobosRadio_Dipole20Short</li>
-      <li>PhobosRadio_Dipole80Flat</li>
-      <li>PhobosRadio_Dipole80Vee</li>
-      <li>PhobosRadio_Dipole80Short</li>
-      <li>PhobosRadio_Dipole15Flat</li>
-      <li>PhobosRadio_Dipole15Vee</li>
-      <li>PhobosRadio_Dipole10Flat</li>
-      <li>PhobosRadio_Dipole10Vee</li>
-      <!-- Radio 0.109.0: the WARC dipoles (missed in 0.108.0), 160 m and the inverted L. -->
-      <li>PhobosRadio_Dipole30Flat</li>
-      <li>PhobosRadio_Dipole30Vee</li>
-      <li>PhobosRadio_Dipole17Flat</li>
-      <li>PhobosRadio_Dipole17Vee</li>
-      <li>PhobosRadio_Dipole12Flat</li>
-      <li>PhobosRadio_Dipole12Vee</li>
-      <li>PhobosRadio_Dipole160Flat</li>
-      <li>PhobosRadio_Dipole160Vee</li>
-      <li>PhobosRadio_Dipole160Short</li>
       <li>PhobosRadio_HfInvertedL</li>
     </buildings>
     <costList>
-      <Steel>200</Steel>
-      <ComponentIndustrial>2</ComponentIndustrial>
+      <Steel>400</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
     </costList>
-    <work>4000</work>
+    <work>8000</work>
     <constructionSkill>6</constructionSkill>
     <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
     <figures>
@@ -454,6 +436,8 @@
       <li>PhobosRadio_Dipole160Flat</li>
       <li>PhobosRadio_Dipole160Vee</li>
     </buildings>
+    <!-- Radio 0.167.0 (the owner, 3 Dec 2026: "Fan wires on it" feels unsuitable): no longer offered on 160 m; one that has them keeps them. -->
+    <offered>false</offered>
     <costList>
       <Steel>40</Steel>
     </costList>
