@@ -83,6 +83,7 @@ public static class RadioJamming
         var bands = new List<BandDef>();
         foreach (var band in DefDatabase<BandDef>.AllDefsListForReading)
         {
+            if (band.Microwave) continue;
             foreach (var range in rangesMHz)
             {
                 if (band.centreMHz < range.min || band.centreMHz > range.max) continue;

@@ -29,6 +29,14 @@ public class BandDef : Def
     /// only: it is what the link sheet and the waterfall say a channel is, never what decides a contact.
     /// </summary>
     public float channelWidthHz;
+    /// <summary>
+    /// The radio unit behind a dish on this band (Radio 0.151.0; docs/development/radio-data-links.md, DL22 to DL28): what makes it a microwave band,
+    /// worked only by a dish aimed at another dish. The unit never stands on a map; its mode is what the beam carries, and must have a modem.
+    /// </summary>
+    public ThingDef? microwaveRadio;
+
+    /// <summary>Whether only dishes work this band (Radio 0.151.0): rain weakens it, and no jammer or machine noise is counted on it yet.</summary>
+    public bool Microwave => microwaveRadio != null;
 
     /// <summary>Its short name, or its label.</summary>
     public string ShortLabel => shortLabel is { Length: > 0 } name ? name : LabelCap.Resolve();
@@ -60,6 +68,10 @@ public class BandDef : Def
         if (lowMHz <= 0 || highMHz <= lowMHz) yield return $"{defName}: lowMHz and highMHz must be positive and in order";
         if (obstructionFactor <= 0) yield return $"{defName}: obstructionFactor must be positive";
         if (channelWidthHz < 0) yield return $"{defName}: channelWidthHz must be 0 (the rules' width) or positive";
+        if (microwaveRadio == null) yield break;
+        if (microwaveRadio.GetCompProperties<CompProperties_Radio>() is not { } radio) yield return $"{defName}: microwaveRadio {microwaveRadio.defName} has no radio comp";
+        else if (!radio.bands.Contains(this) || radio.mode?.modem == null)
+            yield return $"{defName}: microwaveRadio {microwaveRadio.defName} must work this band in a mode with a modem";
     }
 }
 
@@ -449,6 +461,21 @@ public class RadioRulesDef : Def
     /// <summary>How long a call keeps its place at a relay without being asked about again, in ticks (Radio 0.24.0; agent default: a game
     /// hour, ten times the longest a convoy's reach is kept).</summary>
     public int relayLeaseTicks = 2500;
+
+    // Microwave links (Radio 0.151.0; docs/development/radio-data-links.md, DL22 to DL28). Every figure authored, for the owner to revise.
+    /// <summary>The most microwave hops a call or a transfer may take in a row; together they count as one hop of the call's own [authored; the owner's
+    /// answer of 3 Dec 2026 was a higher limit for microwave].</summary>
+    public int backboneMaxHops = 12;
+    /// <summary>Rain in mm an hour for each unit of the game's rain rate, on a microwave link [authored]: 25, the heart of a shower, where
+    /// <see cref="radarRainMmPerHourPerRainRate"/> is the whole map's rain evened out.</summary>
+    public float backboneRainMmPerRainRate = 25f;
+    /// <summary>How much of a hop one shower covers, in km [authored].</summary>
+    public float backboneRainCellKm = 10f;
+    /// <summary>How long two dishes take to find each other, and how long changing a link's band takes, in game hours [authored].</summary>
+    public float backboneAimHours = 1f;
+    public float backboneRefitHours = 4f;
+    /// <summary>The most dishes one relay mast holds [authored].</summary>
+    public int backboneDishesPerMast = 4;
 
     // Margin bands, in dB, above which each outcome starts.
     public float marginalDb = 0f;

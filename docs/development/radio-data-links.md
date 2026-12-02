@@ -3,11 +3,12 @@
 **Status (3 Dec 2026):** slice 1 built in Radio Framework 0.142.0 ([as built](#slice-1-as-built-radio-framework-01420-3-dec-2026)): the speed
 rule, its setting and the first modems, shown on the link sheets; **slice 2 built in 0.144.0**
 ([as built](#slice-2-as-built-radio-framework-01440-3-dec-2026)): satellites carry mail, and the sky arc; **slice 3 built in 0.150.0**
-([as built](#slice-3-as-built-radio-framework-01500-3-dec-2026)): data takes the channels its width needs. Not yet tested in game. The rest is research. A working mock-up page runs the
+([as built](#slice-3-as-built-radio-framework-01500-3-dec-2026)): data takes the channels its width needs; **slice 4 written in 0.151.0**
+([as built](#slice-4-as-built-radio-framework-01510-3-dec-2026)): microwave links, whose dishes cannot be built until their pictures are picked. Not yet tested in game. The rest is research. A working mock-up page runs the
 idea on the mod's own link figures ([the mock-up page](#the-mock-up-page)). The owner has answered its six questions
 ([the answers](#questions-for-the-owner)), and said "Go ^ ^" to slices 1 and 2 the same day. **What comes next was chosen by card the same
-day** ([the second and third rounds](#the-cards-of-the-second-and-third-rounds)): the backbone, with data taking channels first (built), then the
-owner's hard-core mode. Slices 4 to 7 are not built.
+day** ([the second and third rounds](#the-cards-of-the-second-and-third-rounds)): the backbone, with data taking channels first (both built), then the
+owner's hard-core mode. Slices 5 to 7 are not built.
 
 The owner, 3 December 2026: "I want to explore the idea of adding bitrate, downloads, uploads, etc. to our radio mod for Rimworld but
 I'm not sure how to go about it. What can you suggest along these lines to help me explore how this could possibly work? This is
@@ -47,8 +48,8 @@ How to read it:
 - **Today's relays carry voice only.** "Digital, like Morse, is not carried by relays: they are voice repeaters"
   ([relays](radio-advice-and-relays.md#relays)). Data through a relay, a satellite or an outpost needs kit that carries it (rows
   DL18, DL24, DL27).
-- **No microwave band ships.** The design's roadmap has "dishes, microwave, relay outposts" in Phase 3, which is open
-  (`src/PhobosRadio/AGENTS.md`). Every microwave figure here is authored.
+- **The microwave bands are authored** (0.151.0): their widths, speeds, power and receivers. The design's roadmap has "dishes, microwave, relay outposts" in Phase 3, which is
+  open (`src/PhobosRadio/AGENTS.md`).
 - **"Bandwidth" is Biotech's word** for what a mechanitor can control. Player text says **speed** for a data rate and **width** for a
   channel, and never joins the two capacities ([radio ties](radio-ties-with-other-mods.md) already set that aside).
 - **The game's clock is squeezed.** A game hour is 2,500 ticks [C], so one in-world second is 0.69 of a tick. The lean is **real
@@ -340,7 +341,7 @@ and 2). The order after that is the agent's.
 | Slice | What | Rows | State |
 | --- | --- | --- | --- |
 | 3 | **Data takes the channels its width needs.** A data kind in the ledger, served last; satellite mail is its first user. One setting drives both speed and channels | DL7 | **Built**, 0.150.0 |
-| 4 | **The microwave backbone**: three bands, rain, dish kits for masts, posts and a dish at home, calls carried first, the beams on the world map | DL22 to DL28, DL55 | Next |
+| 4 | **The microwave backbone**: three bands, rain, dish kits for masts, posts and a dish at home, calls carried first, the beams on the world map | DL22 to DL28, DL55 | **Written**, 0.151.0; waits for its pictures |
 | 5 | **Data between the player's own colonies**: copies of books, recorded lessons, worked drawings, letters and pictures; by satellite or by backbone | [below](#what-your-own-colonies-send-each-other) | After 4 |
 | 6 | **The backbone's other loads**: satellite mail taken down at a far ground station, and far vehicles' pictures | DL24, DL26 | After 5 |
 | 7 | **The hard-core mode for what the radio already does** | [below](#the-hard-core-mode) | Needs the reworded rule first |
@@ -475,6 +476,48 @@ DL7, with satellite mail as its first user.
 - **Simplifications, labelled:** the room is read every 250 ticks, so a call may share a channel with data for up to six game minutes on paper, though the call
   itself is never delayed; a home's data uses the one station whose link and channels together are fastest; a town's channels are not modelled.
 - **Risk** (`designs.md`): low. Mail slows on a busy net. The setting's other two choices ease it.
+
+## Slice 4, as built (Radio Framework 0.151.0, 3 Dec 2026)
+
+DL22 to DL28 and DL55, calls first. It leans on the [relays](radio-advice-and-relays.md#relays): a relay mast, a relay post and a home's repeater are what a dish joins, and they
+need nothing new for it.
+
+| Part | Where | As built |
+| --- | --- | --- |
+| The sums | `src/PhobosRadio/Physics/BackboneRule.cs` | Game-free, tested: a dish's gain from its size and frequency (55% efficiency), what rain costs a hop, rain where no map is loaded, and the best way along built links (the widest weakest hop, then the fewest) |
+| A link | `Services/Backbone.cs` | Two dishes aimed at each other on one band; saved as two ends, a band and when it is ready. The one link budget decides it, with the dishes' gain, the horizon, the ground and the rain. **Up while data crosses both ways** |
+| Rain | `Services/BackboneWeather.cs` | A loaded map's own weather; elsewhere made up from the tile's yearly rainfall, the same for a quarter of a day over five degrees. The wetter end counts, over ten kilometres at most. Snow and frost are dry |
+| Calls | `RelayNodes.HopMargin`, `Crossed`, `OnAir` | Two places joined by up to 12 links are one hop of a call's three. It is worth the clean line's margin and the weakest link's spare on top. The line home, its sheet and its picture show each link; a QSL card names the band the town heard |
+| Dishes away | `IDishSite`: the mast, the post | A caravan fits and takes down packed dishes. A mast holds four, a post eight. A mast that holds any cannot be taken down; one knocked down by raiders loses them, and the letter says so |
+| Dishes at home | `Comps/CompMicrowaveDish.cs` | Power and open sky. The head turns toward its partner |
+| The window, the alert | `UI/Window_Backbone.cs`, `UI/BackboneView.cs` | A card a dish, with the link sheet's own side view; the places joined; what is wrong in one sentence |
+| The beams | `WorldComponent_PhobosBackboneView` | Brighter and wider the faster, amber in rain, broken when down, lights while it carries |
+
+**The figures, all authored** [A]:
+
+| | 6 GHz | 10 GHz | 24 GHz |
+| --- | --- | --- | --- |
+| Width | 10 MHz | 28 MHz | 56 MHz |
+| Fastest (six bits a second a hertz) | 60 Mbit/s | 168 Mbit/s | 336 Mbit/s |
+| 30 km on 60 cm dishes, dry | Up | Up | Up |
+| The same in 25 mm an hour | Up | Up | **Cut** (held by 1.2 m dishes) |
+| The same in 50 mm an hour | Up | Up | **Cut**, on 1.2 m dishes too |
+
+Both ends send 0.1 W and have a 6 dB receiver; 8 dB over the noise is needed, and the modems fall 6 dB short of Shannon's limit. Test: `BackboneRuleTests.RainDecidesByBandAndDish`.
+
+- **Who chose what.** The owner by card: microwave next, every kind of site, all four loads in the end, three bands with real rain and a switch for it, a higher hop limit. The
+  agent: **the packed dish is the kit** (no kit item, so two pictures fewer); one dish one partner; 12 links as one hop; an hour to aim and four to change bands; the band
+  picked for the player; both settings on; the figures above.
+- **Changed from the rows** [A]. DL27's data kit for relays is not needed here: a dish carries its own modem, and a voice repeater still passes no data on the air.
+- **Simplifications, labelled.** A home's wiring between its stations and its dishes is taken as there. Aiming and changing bands take time but no work from anybody. A beam's
+  clearance over the ground is the radio's existing ground rule, with nothing of its own for the beam's width. Distances are the radio's squeezed kilometre a tile. Dishes away from
+  home need no power and do not break down; the mast's own wear and the post's keeper stand for them. No jamming or listening on microwave yet (DL31).
+- **Cost, as built.** Nothing with no link. With some, every 250 ticks: each end looked at and its rain read; a link is weighed again only when its ends, band, rain or the speed
+  setting change. The best ways are worked out once a change, when first asked, and a call search that crosses them skips a link budget. Beams: about a dozen short lines a link,
+  only while the world map is shown. **Not measured yet.**
+- **Risk** (`designs.md`): low. A link slows or drops in rain, said beforehand in the window; a mast lost to raiders takes its dishes, only with that setting (off) on.
+- **Waits for pictures.** Its Defs are in `mods/PhobosRadioFramework/Backbone/`, which `LoadFolders.xml` does not list yet, as the radar's were. With no dish there is no button.
+- **What a next user of it needs** (slices 5 and 6): `Backbone.Fastest` gives a way between two places and its slowest link's speed; `BackboneLink.CarriesUntil` lights its beams.
 
 ## The cards as put
 

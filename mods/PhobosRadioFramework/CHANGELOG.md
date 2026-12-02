@@ -23,6 +23,38 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The README is slimmer**: what the mod needs, its real gotchas, what it adds with its figures, its settings and links; the
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
+## [0.151.0] - 2026-12-03 - Draft
+
+Microwave links join your places by dishes (the owner's cards of 3 Dec 2026; data over the radio, slice 4). **The dishes cannot be built yet**: they wait for the owner's pick of
+their pictures. Not yet tested in game.
+
+### Added
+
+- **Two microwave dishes**, a 60 cm one and a 1.2 m one that sends and hears four times as strongly. Aim a dish at one other dish: at another home, on a relay mast or at a relay post.
+  They need power and open sky at home. After the new research, microwave links.
+- **Dishes on relay masts and relay posts.** Uninstall a dish at home, carry it there with a caravan and press **Fit a microwave dish**. A mast holds four and a post eight; a place
+  that passes calls on needs two. There they need no power of yours. A mast with dishes on it cannot be taken down until a caravan fetches them.
+- **Calls cross by microwave.** Between two joined places a call is as clear as it can be, and up to twelve links in a row count as one hop of its three, so a chain of dishes
+  takes your repeaters' reach far past the horizon. The link sheet and the line home show each link.
+- **Three bands, and real rain.** 6 GHz hardly notices rain but is the slowest, 24 GHz is the fastest and rain cuts it first, and 10 GHz is between. The band is picked for you and
+  can be changed in four hours.
+- **The Microwave links window**: each link's side view, its speed each way now and in heavy rain, what is in the way when it is down, and every place joined to this one.
+- **Beams on the world map**: blue at full speed, amber as rain slows them, broken red while down, with lights running along them while they carry a call.
+- **Two settings, both on**: Rain weakens microwave links (Radar page, Data links), and Show microwave links on the world map (World map pictures page).
+- **An alert** when a link is down for something you can mend.
+
+### Changed
+
+- The settings page HF on the world map is now called World map pictures.
+
+### Save compatibility
+
+- Safe to add. The links, and the dishes on relay masts, are new saved things; removing the mod loses them.
+
+### For modders
+
+- A band with a microwaveRadio is a microwave band; a building with CompProperties_MicrowaveDish is a dish. Both are XML only. Jammers that name no bands leave microwave alone.
+
 ## [0.150.0] - 2026-12-03 - Draft
 
 Data takes the channels its width needs (the owner's card of 3 Dec 2026, "Yes, one setting for both"; data over the radio, slice 3). Not yet tested in game.

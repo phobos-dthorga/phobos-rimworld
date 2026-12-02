@@ -118,6 +118,13 @@ public class RadioSettings : ModSettings
     /// offered, "Shannon's Limit will [be] the default for now, subject to change as I test out the new features").
     /// </summary>
     public Physics.DataSpeedChoice dataSpeed = Physics.DataSpeedChoice.Shannon;
+    /// <summary>
+    /// Whether rain weakens microwave links (Radio 0.151.0; docs/development/radio-data-links.md, DL25; the owner's card of 3 Dec 2026, "Three bands, real
+    /// rain", with a switch). Low risk (a link slows or drops for a few hours, and the window says so beforehand), so on.
+    /// </summary>
+    public bool rainFadesMicrowave = true;
+    /// <summary>Whether the colony's microwave links are drawn on the world map (Radio 0.151.0): a few lines a frame, only while it is shown, so on.</summary>
+    public bool showMicrowaveBeams = true;
     /// <summary>DX expeditions a year (Radio 0.118.0; the owner's card of 1 Dec 2026: rates as settings, the agent's defaults); 0 for none.</summary>
     public int expeditionsPerYear = 1;
     /// <summary>Contest weekends a year (Radio 0.119.0; the owner's card of 1 Dec 2026), 0 for none.</summary>
@@ -280,6 +287,8 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref satelliteLapMinutes, "satelliteLapMinutes", 360);
         Scribe_Values.Look(ref satellitesAge, "satellitesAge", true);
         Scribe_Values.Look(ref dataSpeed, "dataSpeed", Physics.DataSpeedChoice.Shannon);
+        Scribe_Values.Look(ref rainFadesMicrowave, "rainFadesMicrowave", true);
+        Scribe_Values.Look(ref showMicrowaveBeams, "showMicrowaveBeams", true);
         Scribe_Values.Look(ref expeditionsPerYear, "expeditionsPerYear", 1);
         Scribe_Values.Look(ref contestsPerYear, "contestsPerYear", 4);
         Scribe_Values.Look(ref contestCrowding, "contestCrowding", true);
@@ -372,6 +381,8 @@ public class RadioMod : SettingsBookMod
             x => Settings.airDefenceEngagesInbound = x, defaults.airDefenceEngagesInbound);
         Tick("radio.airDefenceFiresAtUnidentified", "PhobosRadio_SettingAirDefenceFiresAtUnidentified", () => Settings.airDefenceFiresAtUnidentified,
             x => Settings.airDefenceFiresAtUnidentified = x, defaults.airDefenceFiresAtUnidentified);
+        Tick("radio.rainFadesMicrowave", "PhobosRadio_SettingRainFadesMicrowave", () => Settings.rainFadesMicrowave, x => Settings.rainFadesMicrowave = x,
+            defaults.rainFadesMicrowave);
         Tick("radio.listenersAmbushTraders", "PhobosRadio_SettingListenersAmbushTraders", () => Settings.listenersAmbushTraders,
             x => Settings.listenersAmbushTraders = x, defaults.listenersAmbushTraders);
         Tick("radio.jammingReachesRadios", "PhobosRadio_SettingJammingReachesRadios", () => Settings.jammingReachesRadios,
@@ -595,6 +606,9 @@ public class RadioMod : SettingsBookMod
         list.Radio("PhobosRadio_SettingDataSpeed".Translate(), ref s.dataSpeed, Defaults.dataSpeed,
             (Physics.DataSpeedChoice[])System.Enum.GetValues(typeof(Physics.DataSpeedChoice)), c => ("PhobosRadio_DataSpeed" + c).Translate(),
             c => ("PhobosRadio_DataSpeed" + c + "Desc").Translate());
+        // Radio 0.151.0: rain on microwave links.
+        list.Check("PhobosRadio_SettingRainFadesMicrowave".Translate(), ref s.rainFadesMicrowave, Defaults.rainFadesMicrowave,
+            "PhobosRadio_SettingRainFadesMicrowaveDesc".Translate());
         // Radio 0.118.0: DX expeditions, by preset (docs/development/radio-contests-and-expeditions.md).
         list.Section("PhobosRadio_SectionOnTheAir".Translate());
         list.Radio("PhobosRadio_SettingExpeditions".Translate(), ref s.expeditionsPerYear, Defaults.expeditionsPerYear,
@@ -611,6 +625,8 @@ public class RadioMod : SettingsBookMod
         RadioSettings s = Settings;
         // Radio 0.71.0 and 0.72.0: HF's world-map pictures, each off until picked.
         list.Section("PhobosRadio_SectionPictures".Translate());
+        list.Check("PhobosRadio_SettingShowMicrowaveBeams".Translate(), ref s.showMicrowaveBeams, Defaults.showMicrowaveBeams,
+            "PhobosRadio_SettingShowMicrowaveBeamsDesc".Translate());
         list.Check("PhobosRadio_SettingHfGreyLine".Translate(), ref s.hfGreyLine, Defaults.hfGreyLine, "PhobosRadio_SettingHfGreyLineDesc".Translate());
         list.Check("PhobosRadio_SettingHfSkipRings".Translate(), ref s.hfSkipRings, Defaults.hfSkipRings, "PhobosRadio_SettingHfSkipRingsDesc".Translate());
         list.Check("PhobosRadio_SettingHfFlareWash".Translate(), ref s.hfFlareWash, Defaults.hfFlareWash, "PhobosRadio_SettingHfFlareWashDesc".Translate());

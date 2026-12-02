@@ -74,6 +74,20 @@ upgrades](../framework-modding.md#building-upgrades)): give the building `CompPr
 figures the radio reads, `heightMetres` and `gainDbi` on an antenna and `noiseFigureReductionDb` and `channels` on a station.
 `Common/Defs/Radio/Upgrades.xml` has ours.
 
+## Microwave dishes and bands
+
+From 0.151.0. Both are XML only; `Phobos.Radio.Services.Backbone` finds them by what they carry.
+
+- **A band** is a `BandDef` with `microwaveRadio`: a ThingDef that never stands on a map, with a `CompProperties_Radio` whose `bands` hold the band and whose `mode` has a `modem`.
+  Its power and noise figure are the radio's; the antenna's gain is the dish's. A Def that gets this wrong is a config error. Rain on it is worked out from its `centreMHz`, up to
+  24 GHz (above that the 24 GHz figures are used).
+- **A dish** is a building with `Phobos.Radio.CompProperties_MicrowaveDish`: `diameterMetres` (its gain on every band follows), `heightMetres` (its own mount's; on a mast or a
+  post theirs counts), and `headTexPath`, `headDrawSize` and `headOffset` for the turning head, drawn facing north. It must have a `minifiedDef`, as caravans carry it packed.
+- **A place away from a map** that holds dishes implements `Phobos.Radio.Services.IDishSite`.
+- **The figures** are in `RadioRulesDef`: `backboneMaxHops` (12), `backboneRainMmPerRainRate` (25), `backboneRainCellKm` (10), `backboneAimHours` (1), `backboneRefitHours` (4) and
+  `backboneDishesPerMast` (4).
+- **A jammer that names no bands leaves microwave bands alone**, and no machine noise is counted on them.
+
 ## Lamps, needles and warning lights on a building
 
 `Phobos.Radio.CompProperties_RadioMarks` lays small marks over a building's picture, without replacing the art: a transmit lamp that

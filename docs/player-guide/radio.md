@@ -286,6 +286,43 @@ a tile; where one is weighed against the horizon, the radio's own figure stands 
   aircraft as a relay, and **names one relaying on the way** in its pane without drawing it, as its place keeps changing; calls pass
   through it all the same.
 
+### Microwave links (from 0.151.0)
+
+**Not buildable yet**: the dishes wait for their pictures.
+
+Two **microwave dishes** aimed at each other join two of your places by a narrow beam. Calls cross it clearly, and a chain of them reaches as far as you
+care to build.
+
+**To join two homes:**
+
+1. Research **microwave links** (after software radio).
+2. Build a **microwave dish** at each, under open sky, with power (60 W). The **large dish** (80 W) sends and hears four times as strongly.
+3. Select one, press **Microwave links**, then **Aim it at...** and pick the other place. The list says how fast it would run, or what is in the way.
+4. Wait an hour while the dishes find each other.
+
+**To go further,** put dishes on a **relay mast** or a **relay post** between them: uninstall a dish at home, send it with a caravan, and press **Fit a microwave dish** there.
+Nobody needs to power it.
+
+- **One dish serves one other dish.** A place in the middle of a chain needs **two**. A mast holds four, a post eight.
+- **Dishes see only to the horizon**: about 25 world tiles between masts on flat ground, much more from hills. High ground between them can block the beam.
+- **Up to twelve links in a row count as one hop of a call**, which may take three. So a convoy that reaches a joined mast reaches home, however long the chain.
+- **The chain runs at its slowest link.** The window lists every place joined to this one, with that speed.
+- **Rain is the catch on the fast bands:**
+
+  | Band | Fastest | In the rain |
+  | --- | --- | --- |
+  | **6 GHz** | 60 Mbit/s | Hardly notices |
+  | **10 GHz** | 168 Mbit/s | A downpour slows a long link |
+  | **24 GHz** | 336 Mbit/s | Steady rain cuts a long link, unless the dishes are large; a downpour cuts it whatever they are |
+
+  The game picks the fastest band that heavy rain does not cut. **Change band...** swaps it in four hours. A cut link comes back by itself. The setting **Rain weakens
+  microwave links** turns rain off.
+- **On the world map** each link is a beam: blue at full speed, amber as rain slows it, broken red while it is down. Lights run along it while it carries a call.
+- **Gotcha: a relay mast with dishes on it cannot be taken down** until a caravan takes them off. Raiders who knock a mast down destroy its dishes too.
+- **Gotcha: a dish at home under a roof does nothing.** The alert **Microwave link down** names what to mend.
+
+Today the links carry calls. Books, lessons and pictures between your own homes, and a satellite's mail from a far ground station, come later.
+
 ### Talking home from a camp or a site (from 0.25.0)
 
 **Fit the dual-band radio** to a vehicle (a voice radio bay every land vehicle has; 12 steel, 2 components, after local radio; about

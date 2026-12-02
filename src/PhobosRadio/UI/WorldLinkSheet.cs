@@ -149,6 +149,15 @@ public static class WorldLinkText
     public static string? Reason(WorldLinkPath path, RadioRulesDef rules)
     {
         if (path.Link == null) return "PhobosRadioWorld_ReasonBands".Translate();
+        // Radio 0.151.0: a microwave link carries data with any signal to spare at all, and rain may be what is in its way.
+        if (path.Link.Band.Microwave && !path.OverHorizon)
+        {
+            double fade = BackboneWeather.FadeDb(path.Link.Band, path.A.Tile, path.B.Tile, path.Metres, rules);
+            if (path.Link.MarginDb < 0 && path.Link.MarginDb + fade >= 0) return BackboneText.Reason(BackboneState.Rain, "");
+            if (path.Link.MarginDb >= 0 && fade >= 1) return "PhobosRadioMw_RainCosts".Translate().Resolve();
+            if (path.Link.MarginDb >= 0 && path.TerrainLossDb < 1) return null;
+            if (path.Link.MarginDb >= 0) return "PhobosRadioWorld_GroundCosts".Translate(Ground(path), Away(path), From(path)).Resolve();
+        }
         if (path.Link.InTouch)
             return path.TerrainLossDb >= 1 ? "PhobosRadioWorld_GroundCosts".Translate(Ground(path), Away(path), From(path)).Resolve() : null;
         if (path.OverHorizon)
@@ -162,8 +171,8 @@ public static class WorldLinkText
     }
 
     /// <summary>The two terms that mean something else between tiles, renamed (the ground, and the distance's own law); null for the rest.</summary>
-    public static string? TermName(string key) =>
-        key == LinkDirection.KeyObstruction ? "PhobosRadioWorld_TermGround".Translate().Resolve()
+    public static string? TermName(string key, BandDef band) =>
+        key == LinkDirection.KeyObstruction ? (band.Microwave ? "PhobosRadioMw_TermGround".Translate() : "PhobosRadioWorld_TermGround".Translate()).Resolve()
         : key == LinkDirection.KeyPath ? "PhobosRadioWorld_TermPath".Translate().Resolve()
         : null;
 
@@ -215,7 +224,7 @@ public static class WorldLinkView
             y = LinkSheetView.Antennas(link.A.AntennaLabel, link.B.AntennaLabel, width, y);
             if (depth == DisplayMode.Engineer)
                 y = LinkSheetView.Tables(link, "PhobosRadioWorld_Direction".Translate(path.A.Label.Named("FROM"), path.B.Label.Named("TO")).Resolve(),
-                    "PhobosRadioWorld_Direction".Translate(path.B.Label.Named("FROM"), path.A.Label.Named("TO")).Resolve(), WorldLinkText.TermName, width, y);
+                    "PhobosRadioWorld_Direction".Translate(path.B.Label.Named("FROM"), path.A.Label.Named("TO")).Resolve(), key => WorldLinkText.TermName(key, link.Band), width, y);
         }
         if (Seen.Wants("radio.world-sheet-look", null, depth.ToString()))
             Seen.Note("radio.world-sheet-look", null, path.A.Label + " to " + path.B.Label, depth.ToString());

@@ -467,15 +467,16 @@ public static class FactionDoctors
             // The first hop's band and mode, for the QSL card (Radio 0.62.0): one more look at a hop the search just weighed, once
             // a search, which is kept the rules' while.
             LinkEvaluation? first = chain.chain.Path.Count > 1
-                ? LinkBudgetService.EvaluateWorld(chain.nodes[chain.chain.Path[0]], chain.nodes[chain.chain.Path[1]], rules)
+                ? RelayNodes.OnAir(chain.nodes[chain.chain.Path[0]], chain.nodes[chain.chain.Path[1]], rules)
                 : null;
             // Radio 0.94.0: and where relays carry it, the last hop, for what the settlement hears of the call (its card's report):
             // one more look, once a search.
             int hops = chain.chain.Path.Count;
             LinkEvaluation? last = hops > 2
-                ? LinkBudgetService.EvaluateWorld(chain.nodes[chain.chain.Path[hops - 2]], chain.nodes[chain.chain.Path[hops - 1]], rules)
+                ? RelayNodes.OnAir(chain.nodes[chain.chain.Path[hops - 2]], chain.nodes[chain.chain.Path[hops - 1]], rules)
                 : null;
-            return new FactionDoctorLink(faction, settlement, chain.chain.WorstMarginDb, first?.Band, first?.Mode, chain.chain.Relays)
+            // Radio 0.151.0: a call that leaves by microwave is on the air only where the last relay calls the town.
+            return new FactionDoctorLink(faction, settlement, chain.chain.WorstMarginDb, (first ?? last)?.Band, (first ?? last)?.Mode, chain.chain.Relays)
                 .WithOurEnd(first).WithTheirEnd(last);
         }
         return null;

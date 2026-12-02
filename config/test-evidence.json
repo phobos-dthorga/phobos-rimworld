@@ -222,6 +222,21 @@
       "in the pauses between calls": [{"key": "radio.data-channels", "variant": "pauses", "expect": {"share": "> 0"}}],
       "waited for a channel": [{"key": "radio.mail-waits", "variant": "Channels"}]
     }},
+    "1045": {"parts": {
+      "a dish fitted at a mast": [{"key": "radio.backbone-fitted", "variant": "mast"}],
+      "a dish fitted at a relay post": [{"key": "radio.backbone-fitted", "variant": "post"}],
+      "a link up": [{"key": "radio.backbone-link", "expect": {"megabitsPerSecond": "> 0"}}]
+    }},
+    "1046": [{"key": "radio.backbone-call", "expect": {"links": "> 0"}}],
+    "1047": {"parts": {
+      "slowed by rain": [{"key": "radio.backbone-rain", "variant": "slowed", "expect": {"rainMm": "> 0"}}],
+      "cut by rain": [{"key": "radio.backbone-rain", "variant": "cut", "expect": {"rainMm": "> 0"}}]
+    }},
+    "1048": {"parts": {
+      "a beam up": [{"key": "radio.backbone-beams", "variant": "up"}],
+      "a beam carrying a call": [{"key": "radio.backbone-beams", "variant": "carrying"}],
+      "a beam down": [{"key": "radio.backbone-beams", "variant": "down"}]
+    }},
     "1041": [{"key": "radio.trade-call", "variant": "handheld"}],
     "1011": {"parts": {"a convoy called the town": [{"key": "vehicles.town-call", "variant": "asked"}],
       "the trade window opened from the convoy": [{"key": "vehicles.town-call", "variant": "opened"}]}},

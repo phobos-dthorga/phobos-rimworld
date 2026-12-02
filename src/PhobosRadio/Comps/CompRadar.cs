@@ -152,8 +152,7 @@ public class CompRadar : ThingComp
         if (!parent.Spawned) return;
         var rules = RadioRulesDef.Current;
         Map map = parent.Map;
-        bool frozen = map.weatherManager.SnowRate > 0.01f || map.mapTemperature.OutdoorTemp <= 0f;
-        float rain = frozen ? 0f : map.weatherManager.RainRate * rules.radarRainMmPerHourPerRainRate;
+        float rain = BackboneWeather.RainRateOn(map) * rules.radarRainMmPerHourPerRainRate;
         double through = RadarJamming.ThroughMetres(parent, JamResistance);
         bool changed = Math.Abs(rain - rainMmPerHour) > 0.01f || !through.Equals(burnThroughMetres);
         rainMmPerHour = rain;

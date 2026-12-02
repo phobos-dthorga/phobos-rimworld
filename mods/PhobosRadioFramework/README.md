@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.150.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.151.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -144,6 +144,9 @@ figures are here.
   back; a transfer pauses when it sets and goes on at its next pass. **What is aboard when a satellite dies is lost.** The passes window shows each
   satellite crossing your sky and what the pass carries. From 0.150.0 mail uses the channels your calls leave free, or the pauses between them; **calls
   always come first**.
+- **Microwave links (0.151.0; not buildable until their pictures ship)**: dishes aimed at each other join your homes, relay masts and relay posts, at up to 336 Mbit/s. Calls cross
+  them clearly, and up to twelve links in a row count as one hop. **Rain slows the fast bands and can cut them.** One dish serves one other dish, so a place in the
+  middle needs two.
 - **SSTV pictures (0.133.0)**: swap pictures with radio friends and settlements: their place or portrait, yours or a shot of your colony,
   spoiled by a weak link; an album, and prints to frame.
 - **Orbit bounce (0.132.0)**: with the digital interface and good kit, bounce off asteroids, stations and your satellites to reach far
@@ -244,7 +247,7 @@ An upgrade can be taken off again for about half its materials back.
 ## Settings
 
 In **Options > Mod settings > D'thorga Radio Framework**, laid out like the other D'thorga mods' settings: pages down the left
-(General, Colonists on the air, Stations and noise, Calling other people, HF on the world map, Radar), a search box over every page, a
+(General, Colonists on the air, Stations and noise, Calling other people, World map pictures, Radar), a search box over every page, a
 **Changed only** tick, and a button that puts one page back to its defaults.
 
 | Setting | What it does | Default |
@@ -277,6 +280,8 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Station batteries wear | A lead-acid station battery slowly loses what it holds when drawn deep or left run down, with a message when it is worn. Lithium does not wear | On |
 | Run-down station batteries freeze | A lead-acid station battery left run down in a freezing room freezes, cracks over about half a day and is lost, with a warning as it starts | On |
 | The comms console needs radio reach | On, the comms console lists only the factions your stations reach by radio (through relays and, with HF, by the sky) | Off |
+| Rain weakens microwave links (0.151.0) | Rain over either end slows a link, and on the higher bands can cut it until it stops: 6 GHz hardly notices, 24 GHz most. Off, every link runs as if dry | On |
+| Show microwave links on the world map (0.151.0) | A beam along each link: blue at full speed, amber as rain slows it, broken red while down, with lights running along it while it carries a call | On |
 | Show the grey line on the world map | The day and night edge round the globe while your colony is selected; HF often opens along it at dawn and dusk | Off |
 | Show HF skip zones on the world map | A ring round your colony for each HF band, where the sky first brings it back down this hour | Off |
 | Show a solar flare's reach on the world map | During a solar flare, amber rings over the sunlit half of the planet, where HF is blacked out | Off |

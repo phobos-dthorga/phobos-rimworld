@@ -1,0 +1,256 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using Phobos.Framework.Interface;
+using Phobos.Radio.Physics;
+using Phobos.Radio.Services;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.Radio.UI;
+
+/// <summary>The microwave links' pictures: a dish's own head once it ships, else the signal bars (never the red X).</summary>
+[StaticConstructorOnStartup]
+public static class BackboneTextures
+{
+    public static readonly Texture2D Dish = ContentFinder<Texture2D>.Get("Phobos/Radio/Things/Microwave/DishHead", false) ?? RadioTextures.Signal;
+    public static readonly Texture2D TakeDown = ContentFinder<Texture2D>.Get("UI/Designators/Uninstall", false) ?? Dish;
+}
+
+/// <summary>A microwave link in the player's words (Radio 0.151.0). Presentation only; <see cref="Backbone"/> decides.</summary>
+public static class BackboneText
+{
+    /// <summary>How a link stands, in a word or two.</summary>
+    public static string Word(BackboneState state) => (state switch
+    {
+        BackboneState.Up => "PhobosRadioMw_WordUp".Translate(),
+        BackboneState.Aiming => "PhobosRadioMw_WordAiming".Translate(),
+        BackboneState.Rain => "PhobosRadioMw_WordRain".Translate(),
+        _ => "PhobosRadioMw_WordDown".Translate(),
+    }).Resolve();
+
+    /// <summary>Why a link is not up, as a sentence; <paramref name="place"/> is the end at fault, where it is one end's.</summary>
+    public static string Reason(BackboneState state, string place) => (state switch
+    {
+        BackboneState.Aiming => "PhobosRadioMw_ReasonAiming".Translate(),
+        BackboneState.NoDish => "PhobosRadioMw_ReasonNoDish".Translate(place.Named("PLACE")),
+        BackboneState.Roofed => "PhobosRadioMw_ReasonRoofed".Translate(place.Named("PLACE")),
+        BackboneState.Broken => "PhobosRadioMw_ReasonBroken".Translate(place.Named("PLACE")),
+        BackboneState.NoPower => "PhobosRadioMw_ReasonNoPower".Translate(place.Named("PLACE")),
+        BackboneState.Unmanned => "PhobosRadioMw_ReasonUnmanned".Translate(place.Named("PLACE")),
+        BackboneState.WornOut => "PhobosRadioMw_ReasonWornOut".Translate(place.Named("PLACE")),
+        BackboneState.Horizon => "PhobosRadioMw_ReasonHorizon".Translate(),
+        BackboneState.Ground => "PhobosRadioMw_ReasonGround".Translate(),
+        BackboneState.Rain => "PhobosRadioMw_ReasonRain".Translate(),
+        BackboneState.Weak => "PhobosRadioMw_ReasonWeak".Translate(),
+        _ => "PhobosRadioMw_ReasonNone".Translate(),
+    }).Resolve();
+
+    /// <summary>Why a link is not up, with how long is left while its dishes are still being seen to.</summary>
+    public static string Reason(BackboneLink link)
+    {
+        string reason = Reason(link.State, link.Fault?.Label ?? "");
+        int left = link.readyTick - Find.TickManager.TicksGame;
+        return link.State == BackboneState.Aiming && left > 0 ? reason + " " + "PhobosRadioMw_Left".Translate(left.ToStringTicksToPeriod().Named("TIME")).Resolve() : reason;
+    }
+
+    /// <summary>A speed, or that nothing crosses.</summary>
+    public static string Speed(double bitsPerSecond) => bitsPerSecond > 0 ? RadioData.Speed(bitsPerSecond) : "PhobosRadio_DataNone".Translate().Resolve();
+
+    /// <summary>A link in one line for an inspect pane, from one of its ends.</summary>
+    public static string Line(BackboneLink link, WorldObject here)
+    {
+        string there = link.Other(here).Label;
+        return link.Up
+            ? "PhobosRadioMw_LineUp".Translate(there.Named("PLACE"), link.band!.LabelCap.Named("BAND"), Speed(link.SlowerWay).Named("SPEED")).Resolve()
+            : "PhobosRadioMw_LineDown".Translate(there.Named("PLACE"), Reason(link).Named("REASON")).Resolve();
+    }
+
+    /// <summary>A mast's or a post's dishes in lines for its inspect pane, or null with none.</summary>
+    public static string? Lines(WorldObject place)
+    {
+        if (!Backbone.Available) return null;
+        List<BackboneDish> dishes = Backbone.Dishes(place);
+        if (dishes.Count == 0) return null;
+        var text = new StringBuilder();
+        foreach (BackboneDish dish in dishes)
+            if (dish.Link != null) text.AppendLine(Line(dish.Link, place));
+        int free = dishes.Count(dish => dish.Link == null);
+        if (free > 0) text.AppendLine("PhobosRadioMw_DishesFree".Translate(free.Named("COUNT")).Resolve());
+        return text.ToString().TrimEndNewlines();
+    }
+
+    /// <summary>How a link's state is coloured everywhere.</summary>
+    public static Color Colour(BackboneState state) => state switch
+    {
+        BackboneState.Up => PhobosWidgets.Good,
+        BackboneState.Aiming or BackboneState.Rain => PhobosWidgets.Caution,
+        _ => PhobosWidgets.Bad,
+    };
+}
+
+/// <summary>The microwave links' buttons: the window, and fitting and taking down a dish at a mast or a post.</summary>
+public static class BackboneButtons
+{
+    public static Command_Action Open(WorldObject place) => new()
+    {
+        defaultLabel = "PhobosRadioMw_Open".Translate(),
+        defaultDesc = "PhobosRadioMw_OpenDesc".Translate(),
+        icon = BackboneTextures.Dish,
+        action = () => Window_Backbone.Open(place),
+    };
+
+    /// <summary>For a mast or a post itself, while there are dishes in the game.</summary>
+    public static IEnumerable<Gizmo> ForPlace(WorldObject place)
+    {
+        if (Backbone.Available) yield return Open(place);
+    }
+
+    /// <summary>For a caravan of the colony's on its tile.</summary>
+    public static IEnumerable<Gizmo> ForCaravan(Caravan caravan, IDishSite site)
+    {
+        if (!Backbone.Available || !caravan.IsPlayerControlled) yield break;
+        var place = (WorldObject)site;
+        var fit = new Command_Action
+        {
+            defaultLabel = "PhobosRadioMw_Fit".Translate(),
+            defaultDesc = "PhobosRadioMw_FitDesc".Translate(place.LabelCap.Named("PLACE")),
+            icon = BackboneTextures.Dish,
+            action = () =>
+            {
+                List<Thing> kinds = Backbone.Carried(caravan).GroupBy(Backbone.KindOf).Select(group => group.First()).ToList();
+                if (kinds.Count == 1) Backbone.Fit(caravan, site, kinds[0]);
+                else Find.WindowStack.Add(new FloatMenu(kinds.Select(packed => new FloatMenuOption(Backbone.KindOf(packed)!.LabelCap, () => Backbone.Fit(caravan, site, packed))).ToList()));
+            },
+        };
+        if (Backbone.FitRefusal(caravan, site) is { } why) fit.Disable(why);
+        yield return fit;
+        List<BackboneDish> dishes = Backbone.Dishes(place);
+        if (dishes.Count == 0) yield break;
+        yield return new Command_Action
+        {
+            defaultLabel = "PhobosRadioMw_TakeDown".Translate(),
+            defaultDesc = "PhobosRadioMw_TakeDownDesc".Translate(place.LabelCap.Named("PLACE")),
+            icon = BackboneTextures.TakeDown,
+            action = () => Find.WindowStack.Add(new FloatMenu(dishes.Select(dish => new FloatMenuOption(dish.Link == null
+                    ? "PhobosRadioMw_TakeDownFree".Translate(dish.Kind.LabelCap.Named("DISH")).Resolve()
+                    : "PhobosRadioMw_TakeDownAimed".Translate(dish.Kind.LabelCap.Named("DISH"), dish.Link.Other(place).Label.Named("PLACE")).Resolve(),
+                () => Backbone.TakeDown(caravan, site, dish))).ToList())),
+        };
+    }
+}
+
+/// <summary>
+/// The colony's microwave links on the world map (Radio 0.151.0; docs/development/radio-data-links.md, DL55): a beam along each, the brighter the faster it
+/// runs, amber where rain holds it back, and broken where it is down; while a call or data crosses, a light runs along it each way.
+/// <para>Cost: nothing unless the world map is shown, the setting is on and there are links; then about a dozen short lines a link each frame.</para>
+/// </summary>
+public sealed class WorldComponent_PhobosBackboneView : WorldComponent
+{
+    const int Dashes = 9;
+    /// <summary>How many seconds a light takes along a link, and the share of the link it covers (authored, for looks).</summary>
+    const float LightSeconds = 2.4f, LightShare = 0.09f;
+    static readonly Color Beam = new(0.36f, 0.88f, 1f), Wet = new(1f, 0.72f, 0.28f), Down = new(0.95f, 0.36f, 0.30f), Light = new(1f, 1f, 1f, 0.95f);
+    static readonly Dictionary<Color, Material> materials = new();
+
+    public WorldComponent_PhobosBackboneView(World world) : base(world) { }
+
+    static Material For(Color colour)
+    {
+        if (materials.TryGetValue(colour, out Material? material) && material != null) return material;
+        return materials[colour] = MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.WorldOverlayTransparent, colour, 3591);
+    }
+
+    /// <summary>A link's colour: its state's, and while it is up as much nearer amber as rain has slowed it, in five steps, so the materials stay few.</summary>
+    static Color ColourOf(BackboneLink link)
+    {
+        if (link.State is BackboneState.Aiming or BackboneState.Rain) return Wet;
+        if (!link.Up) return Down;
+        (double there, double back) = link.SpeedIn(0, RadioRulesDef.Current);
+        double dry = System.Math.Min(there, back);
+        float share = dry > 0 ? Mathf.Clamp01((float)(link.SlowerWay / dry)) : 1f;
+        Color colour = Color.Lerp(Wet, Beam, Mathf.Round(share * 4f) / 4f);
+        colour.a = 0.9f;
+        return colour;
+    }
+
+    public override void WorldComponentUpdate()
+    {
+        if (Backbone.All.Count == 0 || !RadioMod.Settings.showMicrowaveBeams || !WorldRendererUtility.WorldSelected) return;
+        foreach (BackboneLink link in Backbone.All)
+        {
+            if (link.a.place is not { Destroyed: false } a || link.b.place is not { Destroyed: false } b) continue;
+            Draw(link, a.DrawPos, b.DrawPos);
+        }
+    }
+
+    static void Draw(BackboneLink link, Vector3 from, Vector3 to)
+    {
+        Material material = For(ColourOf(link));
+        if (!link.Up)
+        {
+            for (int i = 0; i < Dashes; i++)
+                WorldArcs.Arc(Vector3.Slerp(from, to, (i + 0.2f) / Dashes), Vector3.Slerp(from, to, (i + 0.7f) / Dashes), material, 0.6f);
+            NoteSeen(link, "down");
+            return;
+        }
+        // Wider the faster: from 1 Mbit/s up, a step a tenfold.
+        float width = Mathf.Clamp(0.7f + 0.25f * Mathf.Log10(Mathf.Max(1f, (float)(link.SlowerWay / 1e6))), 0.7f, 1.4f);
+        WorldArcs.Arc(from, to, material, width);
+        if (link.Carrying)
+        {
+            float at = Time.realtimeSinceStartup / LightSeconds % 1f;
+            RunLight(from, to, at, width);
+            RunLight(to, from, (at + 0.5f) % 1f, width);
+            NoteSeen(link, "carrying");
+        }
+        else NoteSeen(link, "up");
+    }
+
+    static void RunLight(Vector3 from, Vector3 to, float at, float width) =>
+        WorldArcs.Arc(Vector3.Slerp(from, to, at * (1f - LightShare)), Vector3.Slerp(from, to, at * (1f - LightShare) + LightShare), For(Light), width * 1.5f);
+
+    static void NoteSeen(BackboneLink link, string how)
+    {
+        if (Seen.Wants("radio.backbone-beams", null, how)) Seen.Note("radio.backbone-beams", null, link.a.Label + " to " + link.b.Label, how);
+    }
+}
+
+/// <summary>A microwave link is down for something the colony can mend (Radio 0.151.0): not for rain, and not while its dishes are seen to.</summary>
+public class Alert_PhobosBackboneDown : Alert
+{
+    readonly List<GlobalTargetInfo> culprits = new();
+
+    public Alert_PhobosBackboneDown()
+    {
+        defaultLabel = "PhobosRadioMw_AlertLabel".Translate();
+        defaultPriority = AlertPriority.Medium;
+    }
+
+    static IEnumerable<BackboneLink> DownNow() =>
+        Backbone.All.Where(link => link.State is not (BackboneState.Up or BackboneState.Aiming or BackboneState.Rain));
+
+    public override AlertReport GetReport()
+    {
+        culprits.Clear();
+        if (Backbone.All.Count == 0) return AlertReport.Inactive;
+        foreach (BackboneLink link in DownNow())
+        {
+            BackboneEnd end = link.Fault ?? link.a;
+            if (end.building is { Spawned: true } dish) culprits.Add(dish);
+            else if (end.place is { Destroyed: false } place) culprits.Add(place);
+        }
+        return culprits.Count == 0 ? AlertReport.Inactive : AlertReport.CulpritsAre(culprits);
+    }
+
+    public override TaggedString GetExplanation()
+    {
+        var text = new StringBuilder("PhobosRadioMw_AlertDesc".Translate());
+        foreach (BackboneLink link in DownNow())
+            text.AppendLine().Append("  - ").Append("PhobosRadioMw_AlertLine".Translate(link.a.Label.Named("PLACE"), link.b.Label.Named("OTHER"),
+                BackboneText.Reason(link).Named("REASON")).Resolve());
+        return text.ToString();
+    }
+}

@@ -349,6 +349,8 @@ public static class WorldCover
             foreach (RelayNode relay in relays)
                 now = Gen.HashCombineInt(HashEnd(Gen.HashCombineInt(now, relay.Tile.tileId), relay), RelayNodes.HasRoomFor(relay, asks) ? 1 : 0);
             now = Gen.HashCombineInt(now, rules.maxRelayHops);
+            // Radio 0.151.0: and the microwave links that join them.
+            now = Gen.HashCombineInt(now, Backbone.Version);
             if (now == 0) now = 1;
             if (now == signature && hasPass) return;
             signature = now;

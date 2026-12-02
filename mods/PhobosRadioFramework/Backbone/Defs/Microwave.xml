@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Microwave links (Radio 0.151.0; docs/development/radio-data-links.md, slice 4, DL22 to DL28): dishes aimed at each other, between homes, relay masts and
+    relay posts.
+
+    This folder loads only once LoadFolders.xml lists it, which waits for the dish's own pictures (paid art, the owner's pick): the owner's rule is real art
+    before a first test. Until then the code runs with no dish to aim.
+
+    The bands are three of those fixed links use [their edges to the agent's knowledge, unverified]; the owner's card of 3 Dec 2026, "Three bands, real rain".
+    Their loss in rain is ITU-R P.838-3's (RadarRule.RainDbPerKm). Widths, speeds, power and receivers are authored: 0.1 W and a 6 dB receiver, as small
+    outdoor link units have [unverified]. Each carries at most six bits a second for each hertz, and stays under Shannon's limit at every signal (the Def's
+    own check holds it to that).
+  -->
+
+  <ResearchProjectDef>
+    <defName>PhobosRadio_Microwave</defName>
+    <label>microwave links</label>
+    <description>Two dishes that see each other pass a narrow beam between them, hundreds of times faster than any radio people talk on. A chain of them joins homes, relay masts and relay posts far past the horizon, for calls and for data. Unlocks the microwave dishes.</description>
+    <baseCost>1800</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_SoftwareRadio</li>
+    </prerequisites>
+    <researchViewX>14.00</researchViewX>
+    <researchViewY>4.00</researchViewY>
+  </ResearchProjectDef>
+
+  <Phobos.Radio.BandDef>
+    <defName>PhobosRadio_Microwave6</defName>
+    <label>6 GHz</label>
+    <shortLabel>6 GHz</shortLabel>
+    <description>The steady microwave band. Rain hardly touches it, but it is the narrowest and the slowest of the three.</description>
+    <lowMHz>5925</lowMHz>
+    <highMHz>6425</highMHz>
+    <centreMHz>6000</centreMHz>
+    <channelWidthHz>10000000</channelWidthHz>
+    <microwaveRadio>PhobosRadio_Microwave6Unit</microwaveRadio>
+  </Phobos.Radio.BandDef>
+
+  <Phobos.Radio.BandDef>
+    <defName>PhobosRadio_Microwave10</defName>
+    <label>10 GHz</label>
+    <shortLabel>10 GHz</shortLabel>
+    <description>The middle microwave band. Nearly three times as wide as 6 GHz; a downpour slows a long link but seldom cuts it.</description>
+    <lowMHz>10000</lowMHz>
+    <highMHz>10500</highMHz>
+    <centreMHz>10000</centreMHz>
+    <channelWidthHz>28000000</channelWidthHz>
+    <microwaveRadio>PhobosRadio_Microwave10Unit</microwaveRadio>
+  </Phobos.Radio.BandDef>
+
+  <Phobos.Radio.BandDef>
+    <defName>PhobosRadio_Microwave24</defName>
+    <label>24 GHz</label>
+    <shortLabel>24 GHz</shortLabel>
+    <description>The fast microwave band, and the one rain stops. On a long link steady rain cuts it, unless the dishes are large; a downpour cuts it whatever they are.</description>
+    <lowMHz>24000</lowMHz>
+    <highMHz>24250</highMHz>
+    <centreMHz>24000</centreMHz>
+    <channelWidthHz>56000000</channelWidthHz>
+    <microwaveRadio>PhobosRadio_Microwave24Unit</microwaveRadio>
+  </Phobos.Radio.BandDef>
+
+  <Phobos.Radio.ModeDef Name="PhobosRadio_MicrowaveModeBase" Abstract="True">
+    <requiredSnrDb>8</requiredSnrDb>
+    <dutyCycle>1</dutyCycle>
+    <transmitEfficiency>0.2</transmitEfficiency>
+  </Phobos.Radio.ModeDef>
+
+  <Phobos.Radio.ModeDef ParentName="PhobosRadio_MicrowaveModeBase">
+    <defName>PhobosRadio_MicrowaveBeam6</defName>
+    <label>6 GHz beam</label>
+    <description>Data on a 10 MHz beam, calls among it. Needs a signal about 8 dB above the noise (authored).</description>
+    <bandwidthHz>10000000</bandwidthHz>
+    <modem>
+      <shortfallDb>6</shortfallDb>
+      <topBitsPerSecond>60000000</topBitsPerSecond>
+      <fixedBitsPerSecond>15000000</fixedBitsPerSecond>
+      <steps>
+        <li><snrDb>8</snrDb><bitsPerSecond>15000000</bitsPerSecond></li>
+        <li><snrDb>14</snrDb><bitsPerSecond>30000000</bitsPerSecond></li>
+        <li><snrDb>20</snrDb><bitsPerSecond>45000000</bitsPerSecond></li>
+        <li><snrDb>26</snrDb><bitsPerSecond>60000000</bitsPerSecond></li>
+      </steps>
+    </modem>
+  </Phobos.Radio.ModeDef>
+
+  <Phobos.Radio.ModeDef ParentName="PhobosRadio_MicrowaveModeBase">
+    <defName>PhobosRadio_MicrowaveBeam10</defName>
+    <label>10 GHz beam</label>
+    <description>Data on a 28 MHz beam, calls among it. Needs a signal about 8 dB above the noise (authored).</description>
+    <bandwidthHz>28000000</bandwidthHz>
+    <modem>
+      <shortfallDb>6</shortfallDb>
+      <topBitsPerSecond>168000000</topBitsPerSecond>
+      <fixedBitsPerSecond>42000000</fixedBitsPerSecond>
+      <steps>
+        <li><snrDb>8</snrDb><bitsPerSecond>42000000</bitsPerSecond></li>
+        <li><snrDb>14</snrDb><bitsPerSecond>84000000</bitsPerSecond></li>
+        <li><snrDb>20</snrDb><bitsPerSecond>126000000</bitsPerSecond></li>
+        <li><snrDb>26</snrDb><bitsPerSecond>168000000</bitsPerSecond></li>
+      </steps>
+    </modem>
+  </Phobos.Radio.ModeDef>
+
+  <Phobos.Radio.ModeDef ParentName="PhobosRadio_MicrowaveModeBase">
+    <defName>PhobosRadio_MicrowaveBeam24</defName>
+    <label>24 GHz beam</label>
+    <description>Data on a 56 MHz beam, calls among it. Needs a signal about 8 dB above the noise (authored).</description>
+    <bandwidthHz>56000000</bandwidthHz>
+    <modem>
+      <shortfallDb>6</shortfallDb>
+      <topBitsPerSecond>336000000</topBitsPerSecond>
+      <fixedBitsPerSecond>84000000</fixedBitsPerSecond>
+      <steps>
+        <li><snrDb>8</snrDb><bitsPerSecond>84000000</bitsPerSecond></li>
+        <li><snrDb>14</snrDb><bitsPerSecond>168000000</bitsPerSecond></li>
+        <li><snrDb>20</snrDb><bitsPerSecond>252000000</bitsPerSecond></li>
+        <li><snrDb>26</snrDb><bitsPerSecond>336000000</bitsPerSecond></li>
+      </steps>
+    </modem>
+  </Phobos.Radio.ModeDef>
+
+  <!-- The radio behind a dish on each band: never on a map, never an item. Its antenna's gain is the dish's, worked out from its size. -->
+  <ThingDef Name="PhobosRadio_MicrowaveUnitBase" Abstract="True">
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Microwave/DishHead</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Never</tickerType>
+    <selectable>false</selectable>
+    <alwaysHaulable>false</alwaysHaulable>
+    <tradeability>None</tradeability>
+    <useHitPoints>false</useHitPoints>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_MicrowaveUnitBase">
+    <defName>PhobosRadio_Microwave6Unit</defName>
+    <label>6 GHz radio unit</label>
+    <description>The radio behind a microwave dish on 6 GHz. It never stands on a map.</description>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands><li>PhobosRadio_Microwave6</li></bands>
+        <mode>PhobosRadio_MicrowaveBeam6</mode>
+        <transmitPowerWatts>0.1</transmitPowerWatts>
+        <noiseFigureDb>6</noiseFigureDb>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_MicrowaveUnitBase">
+    <defName>PhobosRadio_Microwave10Unit</defName>
+    <label>10 GHz radio unit</label>
+    <description>The radio behind a microwave dish on 10 GHz. It never stands on a map.</description>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands><li>PhobosRadio_Microwave10</li></bands>
+        <mode>PhobosRadio_MicrowaveBeam10</mode>
+        <transmitPowerWatts>0.1</transmitPowerWatts>
+        <noiseFigureDb>6</noiseFigureDb>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_MicrowaveUnitBase">
+    <defName>PhobosRadio_Microwave24Unit</defName>
+    <label>24 GHz radio unit</label>
+    <description>The radio behind a microwave dish on 24 GHz. It never stands on a map.</description>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands><li>PhobosRadio_Microwave24</li></bands>
+        <mode>PhobosRadio_MicrowaveBeam24</mode>
+        <transmitPowerWatts>0.1</transmitPowerWatts>
+        <noiseFigureDb>6</noiseFigureDb>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- The dishes. Packed up, the same dish is what a caravan fits to a relay mast or a relay post. -->
+  <ThingDef Name="PhobosRadio_MicrowaveDishBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>Building</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <rotatable>false</rotatable>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>PhobosRadio_Architect</designationCategory>
+    <tickerType>Rare</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+    </building>
+    <placeWorkers>
+      <li>Phobos.Radio.UI.PlaceWorker_AntennaSiting</li>
+    </placeWorkers>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <researchPrerequisites>
+      <li>PhobosRadio_Microwave</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_MicrowaveDishBase">
+    <defName>PhobosRadio_MicrowaveDish</defName>
+    <label>microwave dish</label>
+    <description>A 60 cm dish on a turning mount, aimed at one other dish: at another of your homes, on a relay mast or at a relay post. Every call and all data between the two places crosses the beam, and a chain of dishes joins places far apart. Needs power and open sky. Pack it up and a caravan can carry it out to a mast or a post, where it needs no power of yours.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Microwave/DishBase</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <shadowData>
+        <volume>(1.4,0.6,1.4)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(2,2)</size>
+    <statBases>
+      <MaxHitPoints>160</MaxHitPoints>
+      <WorkToBuild>2800</WorkToBuild>
+      <Flammability>0.3</Flammability>
+      <Mass>25</Mass>
+      <Beauty>-4</Beauty>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <uiOrder>2090</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>60</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Radio.CompProperties_MicrowaveDish">
+        <diameterMetres>0.6</diameterMetres>
+        <heightMetres>6</heightMetres>
+        <headTexPath>Phobos/Radio/Things/Microwave/DishHead</headTexPath>
+        <headDrawSize>(2.2,2.2)</headDrawSize>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_MicrowaveDishBase">
+    <defName>PhobosRadio_MicrowaveDishLarge</defName>
+    <label>large microwave dish</label>
+    <description>A 1.2 m dish on a turning mount. It sends and hears four times as strongly as the 60 cm one, which is what keeps a long link or a 24 GHz one up in the rain. Needs power and open sky. Packed up it is heavy, but a caravan can carry it out to a relay mast or a relay post.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Microwave/DishBase</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+      <shadowData>
+        <volume>(2.2,0.8,2.2)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(3,3)</size>
+    <statBases>
+      <MaxHitPoints>260</MaxHitPoints>
+      <WorkToBuild>5200</WorkToBuild>
+      <Flammability>0.3</Flammability>
+      <Mass>80</Mass>
+      <Beauty>-8</Beauty>
+    </statBases>
+    <costList>
+      <Steel>160</Steel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <uiOrder>2095</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>80</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Radio.CompProperties_MicrowaveDish">
+        <diameterMetres>1.2</diameterMetres>
+        <heightMetres>8</heightMetres>
+        <headTexPath>Phobos/Radio/Things/Microwave/DishHead</headTexPath>
+        <headDrawSize>(3.4,3.4)</headDrawSize>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

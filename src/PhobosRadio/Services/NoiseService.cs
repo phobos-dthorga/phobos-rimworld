@@ -74,7 +74,8 @@ public sealed class NoiseService
             if (allBandsSpanHz < 0)
             {
                 allBandsSpanHz = 0;
-                foreach (var band in DefDatabase<BandDef>.AllDefsListForReading) allBandsSpanHz += SpanHz(band);
+                // Radio 0.151.0: a jammer that names no bands jams those people talk on; a dish's narrow beam is not among them.
+                foreach (var band in DefDatabase<BandDef>.AllDefsListForReading) if (!band.Microwave) allBandsSpanHz += SpanHz(band);
             }
             return allBandsSpanHz;
         }

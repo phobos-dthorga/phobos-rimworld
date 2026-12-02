@@ -202,7 +202,12 @@ public static class LinkBudgetService
                 floorA = HfService.FloorWithAtmosphereDbm(floorAtA, band, ta, mode.bandwidthHz);
                 floorB = HfService.FloorWithAtmosphereDbm(floorAtB, band, tb, mode.bandwidthHz);
             }
-            else WorldLosses(distanceMetres, band, heightA, heightB, terrainFigure, rules, out pathLoss, out obstruction);
+            else
+            {
+                WorldLosses(distanceMetres, band, heightA, heightB, terrainFigure, rules, out pathLoss, out obstruction);
+                // Radio 0.151.0 (DL25): rain over either end weakens a dish's beam, the higher the band the more.
+                if (band.Microwave && tileA is { } wetA && tileB is { } wetB) obstruction += BackboneWeather.FadeDb(band, wetA, wetB, distanceMetres, rules);
+            }
             // Radio 0.75.0 (EW3): the jamming at each end, its map's jammers and any overhead, through its own antenna and cable.
             // Radio 0.89.0: with what each end needs more or less in this mode.
             var sideA = a.Side(band) with { NeedShiftDb = shiftA };
@@ -364,7 +369,7 @@ public static class LinkBudgetService
     /// </summary>
     private static double WorldEndJammingDbm(RadioEndpoint end, RimWorld.Planet.PlanetTile? tile, BandDef band, double bandwidthHz, in EndSide side)
     {
-        if (!RadioMod.Settings.jammingReachesRadios) return double.NegativeInfinity;
+        if (!RadioMod.Settings.jammingReachesRadios || band.Microwave) return double.NegativeInfinity;
         double milliwatts = 0;
         var map = end.Thing.MapHeld;
         if (map != null && RadioJamming.Any && RadioNet.For(map) is { } net && net.Noise.JammerCount > 0)

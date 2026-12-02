@@ -72,9 +72,12 @@ public static class HomeReach
         var links = new List<(RelayNode A, RelayNode B, ModeDef? Mode)>();
         for (int h = 0; h + 1 < chain.Path.Count; h++)
         {
-            RelayNode a = nodes[chain.Path[h]], b = nodes[chain.Path[h + 1]];
-            hops.Add((a.Tile, b.Tile, LinkBudgetService.EvaluateWorld(a, b, rules)?.MarginDb ?? chain.WorstMarginDb));
-            links.Add((a, b, null));
+            // Radio 0.151.0: a hop by microwave is drawn and listed as the links it crosses.
+            foreach ((RelayNode a, RelayNode b, double? margin) in RelayNodes.Crossed(nodes[chain.Path[h]], nodes[chain.Path[h + 1]], rules))
+            {
+                hops.Add((a.Tile, b.Tile, margin ?? chain.WorstMarginDb));
+                links.Add((a, b, null));
+            }
         }
         ReachDrawing.Keep(caller, hops);
         ConvoyLinks.Keep(caller, links);

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Microwave links (Radio 0.151.0; docs/development/radio-data-links.md, slice 4). -->
+
+  <!-- How a link stands -->
+  <PhobosRadioMw_SomePlace>a place that is gone</PhobosRadioMw_SomePlace>
+  <PhobosRadioMw_WordUp>up</PhobosRadioMw_WordUp>
+  <PhobosRadioMw_WordAiming>being set up</PhobosRadioMw_WordAiming>
+  <PhobosRadioMw_WordRain>cut by rain</PhobosRadioMw_WordRain>
+  <PhobosRadioMw_WordDown>down</PhobosRadioMw_WordDown>
+  <PhobosRadioMw_WordCarrying>carrying a call</PhobosRadioMw_WordCarrying>
+  <PhobosRadioMw_ReasonAiming>The dishes are being set up.</PhobosRadioMw_ReasonAiming>
+  <PhobosRadioMw_ReasonNoDish>The dish at {PLACE} is packed up or gone.</PhobosRadioMw_ReasonNoDish>
+  <PhobosRadioMw_ReasonRoofed>The dish at {PLACE} is under a roof. It needs open sky.</PhobosRadioMw_ReasonRoofed>
+  <PhobosRadioMw_ReasonBroken>The dish at {PLACE} has broken down.</PhobosRadioMw_ReasonBroken>
+  <PhobosRadioMw_ReasonNoPower>The dish at {PLACE} has no power.</PhobosRadioMw_ReasonNoPower>
+  <PhobosRadioMw_ReasonUnmanned>Nobody keeps {PLACE}.</PhobosRadioMw_ReasonUnmanned>
+  <PhobosRadioMw_ReasonWornOut>{PLACE} is worn out and needs a service.</PhobosRadioMw_ReasonWornOut>
+  <PhobosRadioMw_ReasonHorizon>The curve of the planet is in the way: too far for dishes at this height.</PhobosRadioMw_ReasonHorizon>
+  <PhobosRadioMw_ReasonGround>High ground is in the way.</PhobosRadioMw_ReasonGround>
+  <PhobosRadioMw_ReasonRain>Rain is in the way. It comes back by itself when the rain stops.</PhobosRadioMw_ReasonRain>
+  <PhobosRadioMw_ReasonWeak>Too far for dishes of this size.</PhobosRadioMw_ReasonWeak>
+  <PhobosRadioMw_ReasonNone>Nothing is wrong.</PhobosRadioMw_ReasonNone>
+  <PhobosRadioMw_Left>Ready in {TIME}.</PhobosRadioMw_Left>
+  <PhobosRadioMw_LinkLost>The microwave link from {PLACE} is gone: the dish at {OTHER} no longer stands.</PhobosRadioMw_LinkLost>
+
+  <!-- Inspect panes -->
+  <PhobosRadioMw_InspectFree>Not aimed at any other dish yet.</PhobosRadioMw_InspectFree>
+  <PhobosRadioMw_LineUp>Microwave to {PLACE}: {SPEED} on {BAND}.</PhobosRadioMw_LineUp>
+  <PhobosRadioMw_LineDown>Microwave to {PLACE}: {REASON}</PhobosRadioMw_LineDown>
+  <PhobosRadioMw_DishesFree>Microwave dishes not aimed yet: {COUNT}.</PhobosRadioMw_DishesFree>
+
+  <!-- Buttons -->
+  <PhobosRadioMw_Open>Microwave links</PhobosRadioMw_Open>
+  <PhobosRadioMw_OpenDesc>The dishes here, what each is aimed at and how fast it runs, and every place they join this one to.</PhobosRadioMw_OpenDesc>
+  <PhobosRadioMw_Fit>Fit a microwave dish</PhobosRadioMw_Fit>
+  <PhobosRadioMw_FitDesc>Fit one of the caravan's packed dishes to {PLACE}. A place needs one dish for each place it is joined to, so two to pass calls and data on.</PhobosRadioMw_FitDesc>
+  <PhobosRadioMw_FitNone>This caravan carries no packed microwave dish. Uninstall one at home and bring it.</PhobosRadioMw_FitNone>
+  <PhobosRadioMw_FitFull>There is no room for another dish. A relay mast holds {COUNT}; a relay post holds twice that.</PhobosRadioMw_FitFull>
+  <PhobosRadioMw_Fitted>{DISH} fitted at {PLACE}. Aim it from its Microwave links window.</PhobosRadioMw_Fitted>
+  <PhobosRadioMw_TakeDown>Take down a dish</PhobosRadioMw_TakeDown>
+  <PhobosRadioMw_TakeDownDesc>Take a microwave dish off {PLACE}, packed, into the caravan. A link it is aimed along ends.</PhobosRadioMw_TakeDownDesc>
+  <PhobosRadioMw_TakeDownFree>{DISH}, not aimed</PhobosRadioMw_TakeDownFree>
+  <PhobosRadioMw_TakeDownAimed>{DISH}, aimed at {PLACE} (that link ends)</PhobosRadioMw_TakeDownAimed>
+  <PhobosRadioMw_TakenDown>{DISH} taken down from {PLACE}.</PhobosRadioMw_TakenDown>
+  <PhobosRadioMw_MastHoldsDishes>It still holds microwave dishes: {COUNT}. Send a caravan to take them down first.</PhobosRadioMw_MastHoldsDishes>
+  <PhobosRadioMw_RaidedDishes>Microwave dishes lost with it: {COUNT}.</PhobosRadioMw_RaidedDishes>
+
+  <!-- The window -->
+  <PhobosRadioMw_Title>Microwave links: {PLACE}</PhobosRadioMw_Title>
+  <PhobosRadioMw_SectionDishes>Dishes here</PhobosRadioMw_SectionDishes>
+  <PhobosRadioMw_NoDishesHome>No dish stands here. Build a microwave dish under open sky, give it power, and aim it at a dish at another home, on a relay mast or at a relay post.</PhobosRadioMw_NoDishesHome>
+  <PhobosRadioMw_NoDishesAway>No dish is fitted here. Build dishes at home, uninstall them, and send them here with a caravan: one for each place to join, so two to pass calls and data on.</PhobosRadioMw_NoDishesAway>
+  <PhobosRadioMw_FreeDish>{DISH} ({METRES} m), not aimed yet</PhobosRadioMw_FreeDish>
+  <PhobosRadioMw_Aim>Aim it at...</PhobosRadioMw_Aim>
+  <PhobosRadioMw_AimTip>Choose a place with a dish of its own to spare. The list says how fast the link would run, or what is in the way. The band is picked for you, the fastest that heavy rain does not cut; change it afterwards if you like.</PhobosRadioMw_AimTip>
+  <PhobosRadioMw_AimAt>{PLACE}, {KM} km: {SPEED} on {BAND}</PhobosRadioMw_AimAt>
+  <PhobosRadioMw_AimRefused>{PLACE}, {KM} km: {REASON}</PhobosRadioMw_AimRefused>
+  <PhobosRadioMw_AimNowhere>No other place has a dish to spare. Each link needs one at both ends.</PhobosRadioMw_AimNowhere>
+  <PhobosRadioMw_CardTitle>To {PLACE}, {BAND} ({DISH})</PhobosRadioMw_CardTitle>
+  <PhobosRadioMw_TileThere>Sending</PhobosRadioMw_TileThere>
+  <PhobosRadioMw_TileBack>Receiving</PhobosRadioMw_TileBack>
+  <PhobosRadioMw_TileHeavyRain>In heavy rain</PhobosRadioMw_TileHeavyRain>
+  <PhobosRadioMw_TileHeavyRainTip>What the slower way would run at in a downpour of {RAIN} mm an hour. A lower band or larger dishes stand up to rain better.</PhobosRadioMw_TileHeavyRainTip>
+  <PhobosRadioMw_Km>{KM} km</PhobosRadioMw_Km>
+  <PhobosRadioMw_TileRain>Rain now</PhobosRadioMw_TileRain>
+  <PhobosRadioMw_RainNow>{RAIN} mm an hour</PhobosRadioMw_RainNow>
+  <PhobosRadioMw_RainNone>none</PhobosRadioMw_RainNone>
+  <PhobosRadioMw_TileRainTip>At the wetter end of the link. Wet places have rain more often; snow and freezing air count as dry.</PhobosRadioMw_TileRainTip>
+  <PhobosRadioMw_TileLimit>The most there is</PhobosRadioMw_TileLimit>
+  <PhobosRadioMw_TileLimitTip>The fastest anything could run with this signal and this width. Real radios fall short of it.</PhobosRadioMw_TileLimitTip>
+  <PhobosRadioMw_ChangeBand>Change band...</PhobosRadioMw_ChangeBand>
+  <PhobosRadioMw_ChangeBandTip>Both dishes' radios are changed over, and the link is down for {HOURS} hours while they are.</PhobosRadioMw_ChangeBandTip>
+  <PhobosRadioMw_BandNow>{BAND} (now)</PhobosRadioMw_BandNow>
+  <PhobosRadioMw_BandWould>{BAND}: {DRY} when dry, {WET} in heavy rain</PhobosRadioMw_BandWould>
+  <PhobosRadioMw_BandRefused>{BAND}: {REASON}</PhobosRadioMw_BandRefused>
+  <PhobosRadioMw_Details>Link details</PhobosRadioMw_Details>
+  <PhobosRadioMw_DetailsTip>The whole sum: the dishes, the distance, the ground, the rain and the noise.</PhobosRadioMw_DetailsTip>
+  <PhobosRadioMw_Show>Show the far end</PhobosRadioMw_Show>
+  <PhobosRadioMw_ShowTip>Go to the place at the other end on the world map.</PhobosRadioMw_ShowTip>
+  <PhobosRadioMw_Release>End this link</PhobosRadioMw_Release>
+  <PhobosRadioMw_ReleaseTip>Both dishes are free to be aimed at something else.</PhobosRadioMw_ReleaseTip>
+  <PhobosRadioMw_SectionJoined>Places joined to this one</PhobosRadioMw_SectionJoined>
+  <PhobosRadioMw_JoinedLinks>links in a row: {LINKS}</PhobosRadioMw_JoinedLinks>
+  <PhobosRadioMw_JoinedTip>The slowest link on the way decides: {PLACE} to {OTHER}. Click to go there on the world map.</PhobosRadioMw_JoinedTip>
+
+  <!-- The alert -->
+  <PhobosRadioMw_AlertLabel>Microwave link down</PhobosRadioMw_AlertLabel>
+  <PhobosRadioMw_AlertDesc>A microwave link is down, and will stay down until something is done. End the link in its window if you no longer want it.
+</PhobosRadioMw_AlertDesc>
+  <PhobosRadioMw_AlertLine>{PLACE} to {OTHER}: {REASON}</PhobosRadioMw_AlertLine>
+
+  <!-- The link sheet -->
+  <PhobosRadioMw_TermGround>High ground and rain</PhobosRadioMw_TermGround>
+  <PhobosRadioMw_RainCosts>Rain is weakening this link now.</PhobosRadioMw_RainCosts>
+
+  <!-- Settings -->
+  <PhobosRadio_SettingRainFadesMicrowave>Rain weakens microwave links</PhobosRadio_SettingRainFadesMicrowave>
+  <PhobosRadio_SettingRainFadesMicrowaveDesc>Rain over either end of a microwave link slows it, and on the higher bands can cut it until the rain stops. 6 GHz hardly notices; 24 GHz notices most. Off, every link runs as if it were dry.</PhobosRadio_SettingRainFadesMicrowaveDesc>
+  <PhobosRadio_SettingShowMicrowaveBeams>Show microwave links on the world map</PhobosRadio_SettingShowMicrowaveBeams>
+  <PhobosRadio_SettingShowMicrowaveBeamsDesc>Draws a beam along each of your microwave links: blue at full speed, amber as rain slows it, and broken red while it is down. Lights run along it while it carries a call.</PhobosRadio_SettingShowMicrowaveBeamsDesc>
+</LanguageData>

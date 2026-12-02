@@ -67,14 +67,15 @@ public static class RadarRule
     /// <summary>
     /// ITU-R Recommendation P.838-3, Table 5: the coefficients k and α for horizontal polarisation, by frequency in GHz, for the specific
     /// attenuation of rain γ = k R^α dB/km at a rain rate R in mm/h (Radio 0.79.0, row RD4). Between rows, log k and α go with log f, as the
-    /// Recommendation interpolates; below 1 GHz the 1 GHz row (rain barely matters there), above 10 GHz the 10 GHz row (none of ours is higher).
+    /// Recommendation interpolates; below 1 GHz the 1 GHz row (rain barely matters there).
+    /// Radio 0.151.0: the 24 GHz row, for a microwave band of ours; the rows between 10 and 24 GHz are left out, as nothing of ours is there.
     /// </summary>
     private static readonly double[,] RainTable =
     {
         { 1.0, 0.0000259, 0.9691 }, { 1.5, 0.0000443, 1.0185 }, { 2.0, 0.0000847, 1.0664 }, { 2.5, 0.0001321, 1.1209 },
         { 3.0, 0.0001390, 1.2322 }, { 3.5, 0.0001155, 1.4189 }, { 4.0, 0.0001071, 1.6009 }, { 4.5, 0.0001340, 1.6948 },
         { 5.0, 0.0002162, 1.6969 }, { 5.5, 0.0003909, 1.6499 }, { 6.0, 0.0007056, 1.5900 }, { 7.0, 0.001915, 1.4810 },
-        { 8.0, 0.004115, 1.3905 }, { 9.0, 0.007535, 1.3155 }, { 10.0, 0.01217, 1.2571 },
+        { 8.0, 0.004115, 1.3905 }, { 9.0, 0.007535, 1.3155 }, { 10.0, 0.01217, 1.2571 }, { 24.0, 0.1425, 1.0101 },
     };
 
     /// <summary>Rain's specific attenuation, in dB a kilometre, one way: ITU-R P.838-3 at this frequency and rain rate.</summary>

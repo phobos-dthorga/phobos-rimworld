@@ -139,7 +139,28 @@ public static class RelayNodes
     /// high ground between them included). The one hop both searches below ask.
     /// </summary>
     static double? HopMargin(RelayNode a, RelayNode b, RadioRulesDef rules) =>
-        LinkBudgetService.EvaluateWorld(a, b, rules) is { InTouch: true } link ? link.MarginDb : null;
+        Backbone.Between(a, b) is { } way ? Joined(way, rules)
+        : LinkBudgetService.EvaluateWorld(a, b, rules) is { InTouch: true } link ? link.MarginDb : null;
+
+    /// <summary>What a hop by microwave has to spare (Radio 0.151.0; docs/development/radio-data-links.md, DL24): the call crosses as data, so it is as clean
+    /// as speech can be while the links hold, however many there are, and has the weakest one's spare on top.</summary>
+    static double Joined(BackboneWay way, RadioRulesDef rules) => rules.cleanDb + way.Worth;
+
+    /// <summary>One hop of a call's way as it really goes (Radio 0.151.0): itself, or the microwave links it is made of, each with what it has to spare.</summary>
+    public static IEnumerable<(RelayNode A, RelayNode B, double? MarginDb)> Crossed(RelayNode a, RelayNode b, RadioRulesDef rules)
+    {
+        if (Backbone.Between(a, b) is not { } way)
+        {
+            yield return (a, b, LinkBudgetService.EvaluateWorld(a, b, rules)?.MarginDb);
+            yield break;
+        }
+        foreach ((BackboneLink link, bool forward) in Backbone.Links(way))
+            if (link.Nodes is { } ends) yield return (forward ? ends.A : ends.B, forward ? ends.B : ends.A, link.Evaluation?.MarginDb);
+    }
+
+    /// <summary>The hop as a radio link, or null where microwave carries it (Radio 0.151.0): what the two ends hear of each other on the air.</summary>
+    public static LinkEvaluation? OnAir(RelayNode a, RelayNode b, RadioRulesDef rules) =>
+        Backbone.Between(a, b) != null ? null : LinkBudgetService.EvaluateWorld(a, b, rules);
 
     /// <summary>
     /// What a call that has reached this relay has to spare from here to any of the targets, through the other relays, in at most
@@ -241,6 +262,8 @@ public static class RelayNodes
         // A repeater station on a map that this call starts to pass through now, not one it held already (Radio 0.30.0, S166).
         var starting = held.Where(r => r.Owner is Thing { Spawned: true } && !leases.Holds(r.Owner, holder, now)).Select(r => (Thing)r.Owner).ToList();
         leases.Hold(holder, kind, held.Select(r => r.Owner), Shapes, owner => held.First(r => r.Owner == owner).ChannelsOrRules, now, now + rules.relayLeaseTicks);
+        // Radio 0.151.0: the microwave links it crosses carry it for as long as it holds its places.
+        for (int hop = 0; hop + 1 < chain.Path.Count; hop++) Backbone.Carry(nodes[chain.Path[hop]], nodes[chain.Path[hop + 1]], now + rules.relayLeaseTicks);
         // Its courtesy tone and squelch tail there, heard by whoever stands near it (the owner's card of 27 Nov 2026, "At the repeater on its map").
         foreach (Thing station in starting)
         {
@@ -298,9 +321,26 @@ public sealed class RelayMastSource : IRelaySource
 /// mast with a relay radio, built by a convoy at a halt, passing calls on until it is taken down. Its radio is a thing it holds (never on a
 /// map), so a hop to it goes through the one link budget like any other. No power, weather or wear: a simplification of this first slice.
 /// </summary>
-public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder
+public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IDishSite
 {
     ThingOwner<Thing>? held;
+    /// <summary>The packed microwave dishes fitted to it (Radio 0.151.0; docs/development/radio-data-links.md, DL23).</summary>
+    ThingOwner<Thing>? dishes;
+
+    ThingOwner<Thing> DishesHeld => dishes ??= new ThingOwner<Thing>(this, oneStackOnly: false);
+
+    public double DishMetres => Radio?.Props.antennaHeightMetres ?? 0f;
+    public int DishRoom => RadioRulesDef.Current.backboneDishesPerMast - DishesHeld.Count;
+    public IEnumerable<Thing> PackedDishes => DishesHeld;
+    public BackboneState? DishFault => Works ? null : BackboneState.WornOut;
+    public void AddDish(Thing packed) => DishesHeld.TryAdd(packed, canMergeWithExistingStacks: false);
+
+    public Thing? TakeDish(ThingDef kind)
+    {
+        Thing? packed = DishesHeld.FirstOrDefault(thing => Backbone.KindOf(thing) == kind);
+        if (packed != null) DishesHeld.Remove(packed);
+        return packed;
+    }
     /// <summary>How sound the mast is, 1 new (Radio 0.37.0): it wears in the weather while the losses setting is on.</summary>
     float condition = 1f;
     /// <summary>Components a convoy spends to service it (authored).</summary>
@@ -337,8 +377,9 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder
             raiders = town.Faction;
         }
         if (raiders == null || !Rand.MTBEventOccurs((float)RelayMastRule.RaidMeanDays(nearest), GenDate.TicksPerDay, LookTicks)) return;
-        Find.LetterStack.ReceiveLetter("PhobosRadio_RelayRaidedLabel".Translate(), "PhobosRadio_RelayRaided".Translate(LabelCap.Named("MAST"),
-            raiders.Name.Named("FACTION")), LetterDefOf.NegativeEvent, new GlobalTargetInfo(Tile));
+        TaggedString text = "PhobosRadio_RelayRaided".Translate(LabelCap.Named("MAST"), raiders.Name.Named("FACTION"));
+        if (DishesHeld.Count > 0) text += "\n\n" + "PhobosRadioMw_RaidedDishes".Translate(DishesHeld.Count.Named("COUNT"));
+        Find.LetterStack.ReceiveLetter("PhobosRadio_RelayRaidedLabel".Translate(), text, LetterDefOf.NegativeEvent, new GlobalTargetInfo(Tile));
         if (Seen.Wants("radio.relay-mast-lost", null, "raided")) Seen.Note("radio.relay-mast-lost", null, LabelCap, "raided");
         Destroy();
     }
@@ -375,6 +416,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder
     public override IEnumerable<Gizmo> GetCaravanGizmos(Caravan caravan)
     {
         foreach (Gizmo gizmo in base.GetCaravanGizmos(caravan)) yield return gizmo;
+        foreach (Gizmo gizmo in UI.BackboneButtons.ForCaravan(caravan, this)) yield return gizmo;
         if (!RelayMastLosses.On || caravan.Faction != Faction.OfPlayer) yield break;
         var service = new Command_Action
         {
@@ -412,7 +454,8 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder
     public override IEnumerable<Gizmo> GetGizmos()
     {
         foreach (Gizmo gizmo in base.GetGizmos()) yield return gizmo;
-        yield return new Command_Action
+        foreach (Gizmo gizmo in UI.BackboneButtons.ForPlace(this)) yield return gizmo;
+        var takeDown = new Command_Action
         {
             defaultLabel = "PhobosRadio_RelayTakeDown".Translate(),
             defaultDesc = "PhobosRadio_RelayTakeDownDesc".Translate(),
@@ -423,6 +466,9 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder
                 Destroy();
             },
         };
+        // Radio 0.151.0: never with dishes on it, which nobody there could bring home.
+        if (DishesHeld.Count > 0) takeDown.Disable("PhobosRadioMw_MastHoldsDishes".Translate(DishesHeld.Count.Named("COUNT")));
+        yield return takeDown;
     }
 
     public override string GetInspectString()
@@ -432,18 +478,24 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder
         if (RelayMastLosses.On)
             line += "\n" + (Works ? "PhobosRadio_RelayCondition" : "PhobosRadio_RelayConditionWornOut").Translate(condition.ToStringPercent().Named("CONDITION")).Resolve();
         if (RelayNodes.UseLine(this, RadioRulesDef.Current.repeaterChannels) is { } use) line += "\n" + use;
+        if (UI.BackboneText.Lines(this) is { } beams) line += "\n" + beams;
         return text.NullOrEmpty() ? line : text + "\n" + line;
     }
 
     public ThingOwner GetDirectlyHeldThings() => Held;
 
-    public void GetChildHolders(List<IThingHolder> outChildren) => ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, GetDirectlyHeldThings());
+    public void GetChildHolders(List<IThingHolder> outChildren)
+    {
+        ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, GetDirectlyHeldThings());
+        ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, DishesHeld);
+    }
 
     public override void ExposeData()
     {
         base.ExposeData();
         Scribe_Deep.Look(ref held, "PhobosRadio_RelayHeld", this);
         Scribe_Values.Look(ref condition, "PhobosRadio_RelayCondition", 1f);
+        Scribe_Deep.Look(ref dishes, "PhobosRadio_RelayDishes", this);
     }
 }
 

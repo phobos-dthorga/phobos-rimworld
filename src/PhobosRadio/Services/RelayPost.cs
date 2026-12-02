@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Outposts;
 using Phobos.Radio.Physics;
 using RimWorld.Planet;
@@ -21,8 +22,32 @@ public class PhobosRelayPostExtension : OutpostExtension
 /// produces nothing and passes radio calls on from its tile. Its relay radio is made from its Def when first asked for and never saved,
 /// since nothing about it changes (derived state). A post relays while anyone is there to keep it.
 /// </summary>
-public class Outpost_PhobosRelayPost : Outpost
+public class Outpost_PhobosRelayPost : Outpost, IDishSite
 {
+    // Radio 0.151.0 (docs/development/radio-data-links.md, DL23): its microwave dishes are among its own things, so they come home with it when it packs up,
+    // and its own window gives and takes them too.
+    /// <summary>The most dishes a post's own buttons fit [authored]: twice a mast's.</summary>
+    int MostDishes => 2 * RadioRulesDef.Current.backboneDishesPerMast;
+    public double DishMetres => Radio?.Props.antennaHeightMetres ?? 0f;
+    public int DishRoom => MostDishes - PackedDishes.Count();
+    public IEnumerable<Thing> PackedDishes => Things.Where(thing => Backbone.KindOf(thing) != null);
+    public BackboneState? DishFault => Manned ? null : BackboneState.Unmanned;
+    public void AddDish(Thing packed) => AddItem(packed);
+
+    public Thing? TakeDish(ThingDef kind) => PackedDishes.FirstOrDefault(thing => Backbone.KindOf(thing) == kind) is { } packed ? TakeItem(packed) : null;
+
+    public override IEnumerable<Gizmo> GetGizmos()
+    {
+        foreach (Gizmo gizmo in base.GetGizmos()) yield return gizmo;
+        foreach (Gizmo gizmo in UI.BackboneButtons.ForPlace(this)) yield return gizmo;
+    }
+
+    public override IEnumerable<Gizmo> GetCaravanGizmos(Caravan caravan)
+    {
+        foreach (Gizmo gizmo in base.GetCaravanGizmos(caravan)) yield return gizmo;
+        foreach (Gizmo gizmo in UI.BackboneButtons.ForCaravan(caravan, this)) yield return gizmo;
+    }
+
     static readonly PhobosRelayPostExtension Defaults = new();
     Thing? radioUnit;
 
@@ -54,7 +79,8 @@ public class Outpost_PhobosRelayPost : Outpost
         if (!Manned) return "PhobosRadio_RelayPostUnmanned".Translate().Resolve();
         string line = "PhobosRadio_RelayPostLine".Translate((Radio?.Props.antennaHeightMetres ?? 0f).ToString("0").Named("METRES"),
             Figures.channels.Named("CHANNELS")).Resolve();
-        return RelayNodes.UseLine(this, Figures.channels) is { } use ? line + "\n" + use : line;
+        if (RelayNodes.UseLine(this, Figures.channels) is { } use) line += "\n" + use;
+        return UI.BackboneText.Lines(this) is { } beams ? line + "\n" + beams : line;
     }
 }
 
