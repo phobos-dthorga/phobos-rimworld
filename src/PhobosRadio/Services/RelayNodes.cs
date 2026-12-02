@@ -164,8 +164,17 @@ public static class RelayNodes
     /// takes over nor lets go of the places the convoy's own reach home holds. A convoy calling home and one colony at once holds two calls.
     /// </summary>
     public static (RelayRule.Chain chain, List<RelayNode> nodes)? BestChain(RelayNode from, IReadOnlyList<RelayNode> targets, IEnumerable<RelayNode> relays,
-        object? leaseHolder = null)
+        object? leaseHolder = null) => BestChain(new[] { from }, targets, relays, leaseHolder);
+
+    /// <summary>
+    /// The same from a place with several ends (Radio 0.137.0; docs/development/radio-hf-planet.md): every antenna the colony's stations have, or a
+    /// convoy's radios, each first hop on whichever serves it best, so one search gives the best chain over them all and each hop between relays is
+    /// weighed once. The node at the chain's start is the end it uses. <paramref name="froms"/> share one owner and one tile.
+    /// </summary>
+    public static (RelayRule.Chain chain, List<RelayNode> nodes)? BestChain(IReadOnlyList<RelayNode> froms, IReadOnlyList<RelayNode> targets,
+        IEnumerable<RelayNode> relays, object? leaseHolder = null)
     {
+        RelayNode from = froms[0];
         var rules = RadioRulesDef.Current;
         int now = Find.TickManager.TicksGame;
         int kind = KindOf(from);
@@ -181,7 +190,19 @@ public static class RelayNodes
         }
         int firstTarget = nodes.Count;
         nodes.AddRange(targets);
-        double? Hop(int a, int b) => HopMargin(nodes[a], nodes[b], rules);
+        var firstHopFrom = new Dictionary<int, RelayNode>();
+        double? Hop(int a, int b)
+        {
+            if (a != 0 || froms.Count == 1) return HopMargin(nodes[a], nodes[b], rules);
+            double? best = null;
+            foreach (RelayNode end in froms)
+            {
+                if (HopMargin(end, nodes[b], rules) is not { } margin || best is { } held && margin <= held) continue;
+                best = margin;
+                firstHopFrom[b] = end;
+            }
+            return best;
+        }
         // Radio 0.125.0: the relays' classes break ties, fixed kit before vehicles (the owner's answer of 1 Dec 2026).
         RelayRule.Chain chain = RelayRule.BestByClass(nodes.Count, 0, i => i >= firstTarget, i => i < firstTarget, Hop, rules.maxRelayHops,
             i => (int)ClassOf(nodes[i]), rules.relayClassTieDb);
@@ -197,6 +218,11 @@ public static class RelayNodes
                 if (Seen.Wants("radio.relay-busy", from.End.Thing)) Seen.Note("radio.relay-busy", from.End.Thing, busy[from.Owner]);
             }
             return null;
+        }
+        if (firstHopFrom.TryGetValue(chain.Path[1], out RelayNode? used))
+        {
+            nodes[0] = used;
+            kind = KindOf(used);
         }
         var held = chain.Path.Skip(1).Take(chain.Relays).Select(i => nodes[i]).ToList();
         // A repeater station on a map that this call starts to pass through now, not one it held already (Radio 0.30.0, S166).

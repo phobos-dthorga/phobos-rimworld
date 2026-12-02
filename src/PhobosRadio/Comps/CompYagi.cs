@@ -86,10 +86,33 @@ public class CompYagi : ThingComp
         if (heard.Count > Remember) heard.RemoveAt(0);
     }
 
+    /// <summary>How close the beam must point to the one called before the call opens, in degrees either side: half its half-power points.</summary>
+    const float OnTheLineDegrees = 15f;
+
+    float callBearing;
+    int callUntil;
+
+    /// <summary>Turns the beam to a place for a call (Radio 0.137.0): whatever its mode, until the call's while is over.</summary>
+    public void CallTo(PlanetTile far, int forTicks)
+    {
+        if (!parent.Spawned || !far.Valid || !Phobos.Framework.WorldMap.WorldPlaces.SameLayer(parent.Map.Tile, far) || far == parent.Map.Tile) return;
+        callBearing = Find.WorldGrid.GetHeadingFromTo(parent.Map.Tile, far);
+        callUntil = Find.TickManager.TicksGame + forTicks;
+    }
+
+    /// <summary>How long until the beam points at the one it was turned to, in ticks: 0 when it does, or has no call.</summary>
+    public int TurnTicks()
+    {
+        if (Find.TickManager.TicksGame >= callUntil) return 0;
+        float off = (float)BeamRule.OffAxis(bearing, callBearing);
+        return off <= OnTheLineDegrees ? 0 : Mathf.CeilToInt((off - OnTheLineDegrees) / Mathf.Max(0.001f, Props.degreesPerTick));
+    }
+
     /// <summary>Where the beam is turning to, or null when it has nothing to follow.</summary>
     public float? Target()
     {
         int now = Find.TickManager.TicksGame;
+        if (now < callUntil) return callBearing;
         int remember = (int)(Props.rememberHours * GenDate.TicksPerHour);
         var recent = heard.Where(h => now - h.tick <= remember).ToList();
         if (recent.Count == 0) return null;
@@ -107,7 +130,7 @@ public class CompYagi : ThingComp
         drawnFrom = bearing;
         turnedTick = Find.TickManager.TicksGame;
         float? target = Target();
-        if (mode == YagiMode.Sweep && Idle()) bearing = (float)BeamRule.Normalise(bearing + Props.sweepDegreesPerTick * GenTicks.TickRareInterval);
+        if (mode == YagiMode.Sweep && Idle() && turnedTick >= callUntil) bearing = (float)BeamRule.Normalise(bearing + Props.sweepDegreesPerTick * GenTicks.TickRareInterval);
         else if (target is { } to)
         {
             float before = bearing;
@@ -194,6 +217,8 @@ public class CompYagi : ThingComp
         Scribe_Values.Look(ref bearing, "PhobosYagi_Bearing");
         Scribe_Values.Look(ref mode, "PhobosYagi_Mode", YagiMode.LatestCall);
         Scribe_Collections.Look(ref heard, "PhobosYagi_Heard", LookMode.Deep);
+        Scribe_Values.Look(ref callBearing, "PhobosYagi_CallBearing");
+        Scribe_Values.Look(ref callUntil, "PhobosYagi_CallUntil");
         heard ??= new List<Heard>();
         if (Scribe.mode == LoadSaveMode.PostLoadInit) drawnFrom = bearing;
     }

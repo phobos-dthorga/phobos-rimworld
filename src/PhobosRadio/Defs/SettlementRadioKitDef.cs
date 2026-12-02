@@ -20,11 +20,16 @@ public class SettlementRadioKitDef : Def
     public List<FactionDef> factions = new();
     /// <summary>The set the settlement keeps on its tile, never on a map: a ThingDef with the radio's comp. None: no radio at all.</summary>
     public ThingDef? radio;
+    /// <summary>The set a faction's main station keeps (Radio 0.137.0; docs/development/radio-hf-planet.md, the owner's card of 2 Dec 2026): its
+    /// oldest standing town's. None: the same set as its other towns.</summary>
+    public ThingDef? mainRadio;
 
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         if (radio != null && radio.GetCompProperties<CompProperties_Radio>() == null) yield return $"radio {radio.defName} has no radio comp";
+        if (mainRadio != null && mainRadio.GetCompProperties<CompProperties_Radio>() == null) yield return $"mainRadio {mainRadio.defName} has no radio comp";
+        if (mainRadio != null && radio == null) yield return "mainRadio needs a radio for the other towns";
         if (factions.Count == 0 && minTechLevel > maxTechLevel) yield return "minTechLevel is above maxTechLevel";
     }
 }

@@ -113,6 +113,8 @@ public class CompAmplifier : ThingComp
         var station = StationNow;
         if (station == null) return "PhobosRadio_AmplifierNoStation".Translate(Props.ratedOutputWatts.ToString("0").Named("RATED"));
         if (!Powered) return "PhobosRadio_AmplifierUnpowered".Translate();
+        // Radio 0.137.0: on the station's coax, but the cable to every antenna goes another way, so it amplifies nothing.
+        if (!FeedlineService.Carries(this, station)) return "PhobosRadio_AmplifierBypassed".Translate(station.parent.LabelShort.Named("STATION"));
         return "PhobosRadio_AmplifierOutput".Translate(OutputWatts(station).ToString("0").Named("OUTPUT"),
             station.parent.LabelShort.Named("STATION"), Props.ratedOutputWatts.ToString("0").Named("RATED"));
     }

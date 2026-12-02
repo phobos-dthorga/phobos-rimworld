@@ -108,6 +108,8 @@ public static class RareStations
         LinkEvaluation? best = null;
         foreach (RadioEndpoint end in RadioNet.StationEndpoints(station, RadioMod.Settings.metresPerCell))
         {
+            // Radio 0.137.0: the operator turns the beam to a station they mean to work.
+            end.Steered = true;
             LinkEvaluation? link = LinkBudgetService.EvaluateWorld(end, map.Tile, RelayNode.SiteOf(map.Tile), far, rare.Tile, 0, RadioRulesDef.Current, out _);
             if (link != null && (best == null || link.MarginDb > best.MarginDb)) best = link;
         }
@@ -153,23 +155,30 @@ public static class RareStations
         map.mapPawns.FreeColonists.FirstOrDefault(RadioQsl.WorksTheRadio) ?? map.mapPawns.FreeColonists.FirstOrDefault();
 
     /// <summary>A listener's card: a settlement heard at the colony (their signal reaches us) that our signal does not reach, a few weighed
-    /// an hour in turn.</summary>
+    /// an hour in turn, on whichever antenna hears them best, over the whole planet (Radio 0.137.0).</summary>
     static void Listen(Map home)
     {
         var settlements = Find.WorldObjects.Settlements
             .Where(st => st.Faction is { } f && FactionDoctors.Talks(f) && !RadioQsl.Cards.Any(card => card.Settlement == st))
-            .Where(st => WorldPlaces.TilesApart(home.Tile, st.Tile) <= RadioRulesDef.Current.factionSearchTiles)
+            .Where(st => WorldPlaces.SameLayer(home.Tile, st.Tile))
             .OrderBy(st => st.ID).ToList();
         if (settlements.Count == 0) return;
-        List<RelayNode> ends = FactionDoctors.StationEnds(home);
+        List<RelayNode> ends = HfReach.HfEnds(FactionDoctors.CallEnds(home));
         if (ends.Count == 0) return;
-        RelayNode ours = ends[0];
         for (int i = 0; i < System.Math.Min(ListenLooks, settlements.Count); i++)
         {
             Settlement st = settlements[(listenFrom + i) % settlements.Count];
             if (FactionDoctors.EndOf(st) is not { } theirs) continue;
-            LinkEvaluation? link = LinkBudgetService.EvaluateWorld(ours, theirs, RadioRulesDef.Current);
-            if (link == null || link.InTouch || link.Budget.Reverse.MarginDb < RadioRulesDef.Current.marginalDb) continue;
+            LinkEvaluation? link = null;
+            bool worked = false;
+            foreach (RelayNode ours in ends)
+            {
+                LinkEvaluation? heard = LinkBudgetService.EvaluateHfWorld(ours.End, ours.Tile, ours.SiteMetres, theirs.End, theirs.Tile, theirs.SiteMetres,
+                    RadioRulesDef.Current);
+                worked |= heard is { InTouch: true };
+                if (heard != null && (link == null || heard.Budget.Reverse.MarginDb > link.Budget.Reverse.MarginDb)) link = heard;
+            }
+            if (link == null || worked || link.Budget.Reverse.MarginDb < RadioRulesDef.Current.marginalDb) continue;
             Pawn? op = Operator(home);
             RadioQsl.Earn(new QslCard
             {

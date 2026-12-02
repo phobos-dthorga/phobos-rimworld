@@ -58,8 +58,12 @@ Research **local radio** (after Microelectronics basics).
 
 ### Calling other factions on the radio (from 0.53.0)
 
-- **Select a colonist and right-click a radio station**: you can call every faction whose settlement your radio reaches, each with how
-  good the line is. The colonist sits at the desk; the call takes a channel. The game's comms console still reaches every faction.
+- **Select a colonist and right-click a radio station**: you can call every faction whose settlement your radio reaches, each with the
+  distance, the band, the antenna and how good the line is. The colonist sits at the desk; the call takes a channel. The game's comms
+  console still reaches every faction.
+- **Factions you cannot reach now are listed in grey with the reason** (from 0.137.0): they keep no radio, you need an HF station, a
+  Morse key or a colonist with a callsign would do it, no band is open yet (with about how long), or it is too weak today.
+- **Every call uses the best of all your antennas** (from 0.137.0), not the nearest one. Antennas do not add up: one carries the call.
 - **On the call**: ask for a **trader caravan** (it comes from that settlement, so a near one arrives sooner than the console's two
   days), **military aid**, or **check in** for a little goodwill (every 5 days, up to 75).
 - **The line matters**: a **clean** line makes requests cheaper; on a **marginal** line one request in four is misheard, and the goodwill
@@ -262,6 +266,10 @@ trade talks. Nothing to press: it happens by itself when both are in radio touch
 hear you, help you or overhear you. Industrial towns keep a **base station on a 20 m mast** (VHF, UHF and HF). Spacer and more
 advanced towns keep a **stronger, quieter set on a 30 m mast**, on every band, so they are heard further away; with Royalty, **the
 Empire's** stations are the strongest of all. Every call, friend, doctor and neighbour below reaches only towns with a radio.
+
+**Each faction's oldest town is its main station** (from 0.137.0), with a far stronger HF transmitter and antenna than its other towns,
+so it is often the one you hear from the other side of the planet. The call menu says when you are calling one. If it falls, their
+next oldest town takes over.
 
 ## Evenings on the air
 
@@ -560,7 +568,9 @@ voice) is the long-distance radio: along the ground a tile or two, and **round t
 - **A beam for the far calls**: the **Yagi beam** (an 18 m tower; 20, 17, 15, 12 and 10 m) is about five times as strong as a dipole
   where it points, and weak to the sides and behind. **Its rotator turns it for you**: to the colony's latest far call (a town you call,
   a caravan answering the roll call), or, by its button, to the weakest call, or sweeping slowly round while nothing is on. One
-  direction at a time: a call the other way may be lost while it points elsewhere.
+  direction at a time: a caravan the other way may be lost while it points elsewhere. **When you call a faction the beam turns to
+  them first** (from 0.137.0), up to about half a minute at normal speed, and the colonist waits for it. **Before 0.136.3 a fault kept
+  every beam pointing north.**
 - **One antenna for every band**: the **trap vertical** (1 cell, upright on its radials; every band from 80 m up) reaches along the
   ground as only an upright antenna can and throws its signal low for far places; the **long wire** (15 cells, its own tuner at the near end) is cheap and works
   every band, a few decibels below a dipole. **The HF station's inspect text shows each antenna's SWR** by band: matched, matched by the
@@ -592,8 +602,11 @@ voice) is the long-distance radio: along the ground a tile or two, and **round t
 - **Height matters**: a low dipole throws its signal upward, for the region round you; a high one throws it low, for far places.
   **Select a dipole and press Upgrades** to raise it: a **telescopic mast** (15 m, cheap and quick) or a **lattice tower** (25 m,
   dear and slow). It comes on a 10 m guyed pole (8 m for the V and the shortened one).
-- **Settlements answer on HF**, so calls, advice and radio friends reach far settlements while a band is open. A setting makes the
-  comms console call only the factions your radio reaches (off by default).
+- **Settlements answer on HF, anywhere on the planet** (from 0.137.0; before, only within 3,000 km), while a band is open: calls,
+  advice, radio friends, neighbours' news and requests. Some of what you hear will be about places too far to help. A setting makes
+  the comms console call only the factions your radio reaches (off by default).
+- **Roughly, with 100 W and a beam**: a town 500 to 3,000 km away most of the day; 4,000 to 8,000 km only at good hours, and better
+  when the sun is busy. **Morse reaches much further than speech** ([below](#morse)).
 - **Select the HF station and press Upgrades** to fit:
 
   | Upgrade | What it does | Cost |
@@ -673,6 +686,9 @@ and the **Morse key** fitting to a convoy vehicle that has the remote control ki
   relays carry voice, not Morse.
 - A convoy in touch only by Morse keeps the in-touch mood, and advice by radio still helps, but only **a quarter** of the gap. No radio
   lessons or chats go over it.
+- **Morse carries a whole call to another faction** (from 0.137.0) where speech is too weak: a trader, military aid, a check-in. You
+  need the **Morse key on the HF station** and a caller with a **callsign** (12 hours on the air). They key for about half a game hour
+  before the other side answers. A convoy whose HF set has a key can do it too, with no wait.
 
 ## Jamming
 

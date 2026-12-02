@@ -37,12 +37,13 @@ public static class HandheldCalls
         }
         if (!pawn.Spawned || pawn.Map is not { } map) yield break;
         bool any = false;
+        var reached = new HashSet<Faction>();
         foreach (Faction faction in Find.FactionManager.AllFactionsVisibleInViewOrder)
         {
-            if (faction.IsPlayer || RadioDiplomacy.RequestReach(map, faction) is not { } link) continue;
+            if (faction.IsPlayer || RadioDiplomacy.RequestReach(map, faction, pawn) is not { } link) continue;
             any = true;
-            string label = "PhobosRadioCall_MenuCall".Translate(faction.Name.Named("FACTION"), link.Settlement.LabelCap.Named("SETTLEMENT"),
-                LinkText.OutcomeLabel(RadioDiplomacy.Line(link)).Named("LINE")).Resolve();
+            reached.Add(faction);
+            string label = FactionCallText.Call(link, map.Tile);
             Faction called = faction;
             yield return Option(pawn, label, RadioCallNeeds.FactionCall, () => new FactionCallOnTheGo { faction = called });
         }
@@ -69,6 +70,7 @@ public static class HandheldCalls
             yield return Option(pawn, to.Label, RadioCallNeeds.Sstv, () => new SstvOnTheGo { settlement = to.Settlement, friend = to.Friend });
         }
         if (!any) yield return new FloatMenuOption("PhobosRadioCall_MenuNone".Translate(), null);
+        foreach (FloatMenuOption cannot in FactionCallText.Unreached(map, pawn, reached)) yield return cannot;
     }
 
     static FloatMenuOption Option(Pawn pawn, string label, CallNeeds needs, System.Func<RadioCallOnTheGo> make)

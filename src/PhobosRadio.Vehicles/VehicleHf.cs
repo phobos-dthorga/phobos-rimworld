@@ -191,11 +191,25 @@ public static class VehicleHf
     /// </summary>
     static (VehiclePawn Vehicle, VehicleHfSetDef Set, RadioEndpoint End)? BestIn(Caravan convoy, out HfFault why)
     {
-        why = HfFault.None;
-        if (convoy is not VehicleCaravan vehicles || convoy.Faction != Faction.OfPlayer) return null;
-        bool operatorAboard = convoy.PawnsListForReading.Any(Able);
         (VehiclePawn, VehicleHfSetDef, RadioEndpoint)? best = null;
         double bestSent = double.NegativeInfinity;
+        foreach (var hf in UsableIn(convoy, out why))
+        {
+            double sent = Decibels.FromWatts(hf.End.TransmitPowerWatts) + hf.End.Bands.Max(hf.End.GainOn);
+            if (sent <= bestSent) continue;
+            bestSent = sent;
+            best = hf;
+        }
+        return best;
+    }
+
+    /// <summary>Every HF station in the convoy that can be worked now; <paramref name="why"/> says why the first that is aboard cannot.</summary>
+    static List<(VehiclePawn Vehicle, VehicleHfSetDef Set, RadioEndpoint End)> UsableIn(Caravan convoy, out HfFault why)
+    {
+        var usable = new List<(VehiclePawn, VehicleHfSetDef, RadioEndpoint)>();
+        why = HfFault.None;
+        if (convoy is not VehicleCaravan vehicles || convoy.Faction != Faction.OfPlayer) return usable;
+        bool operatorAboard = convoy.PawnsListForReading.Any(Able);
         foreach (VehiclePawn vehicle in vehicles.VehiclesListForReading)
         {
             if (SetOf(vehicle) is not { } set) continue;
@@ -209,20 +223,22 @@ public static class VehicleHf
                 if (why == HfFault.None) why = WhyNot(vehicle);
                 continue;
             }
-            double sent = Decibels.FromWatts(end.TransmitPowerWatts) + end.Bands.Max(end.GainOn);
-            if (sent <= bestSent) continue;
-            bestSent = sent;
-            best = (vehicle, set, end);
+            usable.Add((vehicle, set, end));
         }
-        return best;
+        return usable;
     }
 
     /// <summary>
-    /// The convoy's best HF station as an end between tiles, or null (Radio 0.92.0: for a call to another faction from the road, and
-    /// another faction's doctor): the same vehicle its reach home uses, under the same rules.
+    /// The convoy's best HF station as an end between tiles, or null (Radio 0.92.0: for another faction's doctor): the same vehicle its
+    /// reach home uses, under the same rules.
     /// </summary>
     public static RelayNode? ConvoyNode(Caravan convoy) =>
         BestIn(convoy, out _) is { } hf ? new RelayNode(hf.End, convoy.Tile, convoy.LabelCap, convoy, SiteMetres: RelayNode.SiteOf(convoy.Tile)) : null;
+
+    /// <summary>Every HF station in the convoy as an end (Radio 0.137.0, a call to another faction from the road): each call goes through whichever
+    /// serves it best, as at home.</summary>
+    public static IEnumerable<RelayNode> ConvoyNodes(Caravan convoy) =>
+        UsableIn(convoy, out _).Select(hf => new RelayNode(hf.End, convoy.Tile, convoy.LabelCap, convoy, SiteMetres: RelayNode.SiteOf(convoy.Tile)));
 
     /// <summary>
     /// A vehicle on a map as an HF end between tiles, for a call its dual-band radio passes on, or null: its set and antenna working, and
@@ -306,6 +322,14 @@ public static class VehicleHf
         if (end.Thing is not VehiclePawn vehicle) return null;
         if (end.Bands.Count == 0 || end.Bands[0].path != BandPath.Hf || SetOf(vehicle) is not { } set || RadioOf(set) is not { } radio) return (false, false);
         return (radio.Props.digitalModem, radio.Props.timeSynced);
+    }
+
+    /// <summary>Whether a tie-in's end has a Morse key (Radio 0.137.0): a vehicle's HF set by its own key or the fitting beside it, its other ends
+    /// never; null for an end that is not a vehicle's.</summary>
+    internal static bool? KeyOf(RadioEndpoint end)
+    {
+        if (end.Thing is not VehiclePawn vehicle) return null;
+        return end.Bands.Count > 0 && end.Bands[0].path == BandPath.Hf && SetOf(vehicle) is { } set && Keyed(vehicle, set);
     }
 
     // ---- In flight (Radio 0.95.0) ----
@@ -433,6 +457,8 @@ public static class VehicleHfStartup
         EndNeeds.Register(VehicleHf.EngineNoiseDb);
         // Radio 0.95.0: the set's own modem and clock answer the digital rules; people aboard an aircraft in flight read its kept reach.
         RadioDigital.RegisterEnds(VehicleHf.DigitalOf);
+        // Radio 0.137.0: and its Morse key answers for a call to another faction.
+        RadioMorse.RegisterEnds(VehicleHf.KeyOf);
         AwayReach.Register(VehicleHf.FlightMargin);
         foreach (VehicleDef def in DefDatabase<VehicleDef>.AllDefsListForReading)
         {

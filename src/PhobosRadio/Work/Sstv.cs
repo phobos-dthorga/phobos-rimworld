@@ -88,7 +88,7 @@ public static class SendSstvMenu
     {
         var targets = new List<(string Label, Settlement Settlement, Pawn? Friend)>();
         if (RadioFriends.Of(pawn)?.Friend is { Dead: false, Faction: { } faction } friend
-            && FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.StationEnds(map), faction) is { } friendLink)
+            && FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map), faction) is { } friendLink)
             targets.Add(("PhobosRadioSstv_MenuFriend".Translate(friend.LabelShort.Named("FRIEND")).Resolve(), friendLink.Settlement, friend));
         foreach (FactionDoctorLink link in RadioDiplomacy.InReach(map).Take(6))
             targets.Add(("PhobosRadioSstv_MenuSettlement".Translate(link.Settlement.LabelCap.Named("SETTLEMENT"), link.Faction.Name.Named("FACTION")).Resolve(),

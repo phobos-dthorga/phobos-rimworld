@@ -30,7 +30,7 @@ public class ITab_RadioNet : ITab
         Text.Font = GameFont.Small;
         Widgets.Label(new Rect(outer.x, outer.y, outer.width, 24f),
             pairs.Count == 0 ? "PhobosRadio_StationNoRadios".Translate() : "PhobosRadio_StationInTouch".Translate(net.InTouchCount(station).Named("INTOUCH"), pairs.Count.Named("TOTAL")));
-        Widgets.Label(new Rect(outer.x, outer.y + 24f, outer.width, 24f), "PhobosRadio_StationAntenna".Translate(net.AntennaLabelFor(station).ToString().Named("ANTENNA")));
+        Widgets.Label(new Rect(outer.x, outer.y + 24f, outer.width, 24f), net.AntennaLine(station));
         // The channels, a line for each kind in use (Radio 0.8.0), as tall as it needs.
         var channelsText = LinkText.ChannelsLine(net.ChannelsOf(station));
         var channelsHeight = Text.CalcHeight(channelsText, outer.width);

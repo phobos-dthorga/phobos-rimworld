@@ -376,21 +376,48 @@ public sealed class AdviceOnTheGo : RadioCallOnTheGo
     }
 }
 
-/// <summary>A call to another faction from a hand-held, carried on by a station: the call window opens at once, and the line holds a while.</summary>
+/// <summary>A call to another faction from a hand-held, carried on by a station: the call window opens at once, or once the beam has turned and the
+/// Morse is keyed (Radio 0.137.0, <see cref="RadioCallSetup"/>), and the line holds a while.</summary>
 public sealed class FactionCallOnTheGo : RadioCallOnTheGo
 {
     /// <summary>How long the colonist stays on the line once the call opens, holding the carrier's channel (as at a desk).</summary>
     public const int OnTheLineTicks = 120;
 
     public Faction? faction;
+    /// <summary>Whether the call window has opened; a call saved before Radio 0.137.0 had opened its own at once.</summary>
+    public bool opened = true;
 
     public override CallNeeds Needs => RadioCallNeeds.FactionCall;
+    public override int StepTicks => opened ? 0 : RadioCallsOnTheGo.LookTicks;
     public override int OrderedLength => OnTheLineTicks;
     public override string Label => "PhobosRadioGo_LabelFaction".Translate((faction?.Name ?? "?").Named("FACTION")).Resolve();
 
+    FactionDoctorLink? Link() => faction != null && caller.Map is { } map ? RadioDiplomacy.RequestReach(map, faction, caller) : null;
+
     protected internal override void Began()
     {
-        if (faction != null && caller.Map is { } map && RadioDiplomacy.RequestReach(map, faction) is { } link) UI.RadioCallDialog.Open(caller, faction, link);
+        if (Link() is not { } link) return;
+        RadioCallSetup.Begin(caller, link);
+        if (RadioCallSetup.WaitTicks(link, start) <= 0)
+        {
+            UI.RadioCallDialog.Open(caller, link.Faction, link);
+            return;
+        }
+        opened = false;
+        end = start + RadioCallSetup.MostTicks + OnTheLineTicks;
+        nextStep = start + StepTicks;
+    }
+
+    // They went out of reach while the beam turned or the Morse was keyed.
+    protected internal override string? Holds() => opened || Link() != null ? null
+        : "PhobosRadioCall_OutOfReach".Translate().Resolve();
+
+    protected internal override void Step()
+    {
+        if (opened || Link() is not { } link || RadioCallSetup.WaitTicks(link, start) > 0) return;
+        opened = true;
+        end = Find.TickManager.TicksGame + OnTheLineTicks;
+        UI.RadioCallDialog.Open(caller, link.Faction, link);
     }
 
     protected internal override void Ended(bool done) { }
@@ -399,6 +426,7 @@ public sealed class FactionCallOnTheGo : RadioCallOnTheGo
     {
         base.ExposeData();
         Scribe_References.Look(ref faction, "PhobosRadio_Faction");
+        Scribe_Values.Look(ref opened, "PhobosRadio_Opened", true);
     }
 }
 

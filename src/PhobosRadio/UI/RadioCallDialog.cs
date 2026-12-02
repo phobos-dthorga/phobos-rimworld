@@ -47,6 +47,8 @@ public static class RadioCallDialog
         // Radio 0.89.0: by weak-signal digital only short requests go through; nothing a tie-in adds, which may be talk.
         bool digital = RadioDigital.IsDigital(link.Mode);
         if (digital) greeting += "\n\n" + "PhobosRadioCall_DigitalOnly".Translate().Resolve();
+        // Radio 0.137.0: by Morse the whole call goes through, a letter at a time.
+        if (RadioMorse.IsMorse(link.Mode)) greeting += "\n\n" + "PhobosRadioCall_ByMorse".Translate().Resolve();
         if (!negotiator.Spawned && map != null) greeting += "\n\n" + "PhobosRadioCall_FromTheRoad".Translate(map.Parent.LabelCap.Named("HOME")).Resolve();
         var root = new DiaNode(greeting);
         if (map != null)

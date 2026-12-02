@@ -502,8 +502,20 @@ public class RadioRulesDef : Def
     public int factionCallWindowTicks = 2500;
     /// <summary>How long a search for a faction's settlement in reach is kept, for a map or a convoy (agent default), in ticks.</summary>
     public int factionReachKeepTicks = 2500;
-    /// <summary>Settlements further than this in tiles are not looked at (agent default): past three hops of the best masts.</summary>
+    /// <summary>Settlements further than this in tiles are not looked at by VHF, UHF and relays (agent default): past three hops of the best
+    /// masts.</summary>
     public int factionSearchTiles = 100;
+    /// <summary>How far HF looks for a settlement, in tiles, straight and through no relay (Radio 0.137.0; the owner's card of 2 Dec 2026,
+    /// "Everything planet-wide"): 0 for the whole planet.</summary>
+    public int hfSearchTiles = 0;
+    /// <summary>How often one more faction's reach is worked out afresh for a home with stations, in ticks (Radio 0.137.0, agent default): so every
+    /// faction is fresh within the hour a reach is kept, and no single moment works them all out.</summary>
+    public int factionReachStepTicks = 200;
+    /// <summary>How long a call keeps a beam antenna turned to whoever it is to, in ticks (Radio 0.137.0, agent default: a game hour).</summary>
+    public int callBeamTicks = 2500;
+    /// <summary>How long a call by Morse takes to key and copy before the other side has answered, in ticks (Radio 0.137.0, agent default, authored:
+    /// half a game hour; speech is at once).</summary>
+    public int morseCallTicks = 1250;
     /// <summary>How many beacons the planet's chain keeps (Radio 0.112.0): the NCDXF/IARU project's schedule lists 18 (ncdxf.org, read 30 Nov
     /// 2026); fewer where fewer towns keep a radio.</summary>
     public int beaconChainCount = 18;

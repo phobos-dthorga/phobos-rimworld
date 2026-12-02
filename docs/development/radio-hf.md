@@ -372,7 +372,8 @@ Put as cards when the owner asked to "continue the leftovers"; the chosen option
   wave) favours the sky overhead (NVIS); at 21 m (a half wave) it is in a null overhead and favours far places.
 - **The stronger of the sky and the ground carries the call**; the floor has the sky's noise at each receiver (slice 1).
 - **Settlements have HF** (their radio's bands), so every faction feature that searches for a settlement in reach finds far ones while a
-  band is open; the search keeps its 100 tiles (3,000 km at HF's scale), an existing bound.
+  band is open. The search kept its 100 tiles (3,000 km at HF's scale) until Radio 0.137.0; it is now the
+  [whole planet](radio-hf-planet.md).
 - **S3**: a postfix on the game's console list (`Building_CommsConsole.GetCommTargets`), leaving out factions the colony's radio does not
   reach, while the setting is on; off by default.
 - **Cost**: two table look-ups more per HF link weighed, as links are weighed today; nothing per tick.

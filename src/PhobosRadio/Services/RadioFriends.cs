@@ -91,13 +91,13 @@ public static class RadioFriends
     {
         if (Of(colonist) is { } held && held.Friend is { Dead: false, Destroyed: false } friend && friend.Faction is { } faction)
         {
-            if (!FactionDoctors.Talks(faction) || FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.StationEnds(map), faction) is not { } reached)
+            if (!FactionDoctors.Talks(faction) || FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map), faction) is not { } reached)
                 return null;
             // Radio 0.38.0: a chat with a settlement earns its QSL card, the first time.
             RadioQsl.Worked(reached, colonist, map.Tile, QslContact.Friend);
             return friend;
         }
-        if (FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.StationEnds(map)) is not { } link) return null;
+        if (FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map)) is not { } link) return null;
         if (FactionDoctors.MakePerson(link.Faction, null) is not { } made) return null;
         friendships[colonist] = new RadioFriendship { Friend = made };
         string madeText = "PhobosRadioFriend_Made".Translate(colonist.LabelShort.Named("COLONIST"), made.LabelShort.Named("FRIEND"),
@@ -235,7 +235,7 @@ public static class RadioFriends
     public static bool CallsFirst(Pawn colonist, RadioFriendship held)
     {
         if (held.Friend is not { Dead: false, Faction: { } faction } friend || !colonist.Spawned || colonist.Map is not { } map) return false;
-        if (FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.StationEnds(map), faction) == null) return false;
+        if (FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map), faction) == null) return false;
         Pawn? heardBy = RadioAdvice.InTouch(colonist) ? colonist
             : RadioWatch.Hear(map, friend.LabelShort, "PhobosRadioWorld_FriendCallWhat".Translate(colonist.LabelShort.Named("COLONIST")).Resolve(), "friend news");
         if (heardBy == null) return false;

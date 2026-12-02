@@ -10,7 +10,8 @@ namespace Phobos.Radio.Work;
 /// <summary>
 /// A colonist calling another faction from a radio station's desk (Radio 0.53.0; docs/development/radio-comms-console.md): they take a
 /// seat, and once seated, with a channel free and the faction still in reach, the call opens; the call holds the channel a moment after.
-/// Target A is the desk; the faction is the job's comms target, as the game's console job keeps it.
+/// Target A is the desk; the faction is the job's comms target, as the game's console job keeps it. Since Radio 0.137.0 they first wait while
+/// the beam the call goes through turns, and while a call by Morse is keyed (<see cref="RadioCallSetup"/>).
 /// </summary>
 public class JobDriver_PhobosCallFaction : JobDriver_PhobosAtDesk, IRadioDeskCall
 {
@@ -18,6 +19,8 @@ public class JobDriver_PhobosCallFaction : JobDriver_PhobosAtDesk, IRadioDeskCal
     const int OnTheLineTicks = FactionCallOnTheGo.OnTheLineTicks;
 
     private bool calling;
+    /// <summary>When the call began, for what it waits for; -1 before.</summary>
+    private int begun = -1;
 
     public Thing? CallingFrom => calling ? job.targetA.Thing : null;
 
@@ -27,7 +30,7 @@ public class JobDriver_PhobosCallFaction : JobDriver_PhobosAtDesk, IRadioDeskCal
     {
         this.FailOn(() => !Phobos.Radio.Services.RadioFlare.Works(job.targetA.Thing));
         yield return GoToDesk();
-        Toil call = Seated("PhobosRadio_CallFaction", () =>
+        Toil setUp = Seated("PhobosRadio_CallSetup", () =>
         {
             Thing desk = job.targetA.Thing;
             if (!RadioNet.For(pawn.Map).DeskHasRoom(desk))
@@ -37,15 +40,22 @@ public class JobDriver_PhobosCallFaction : JobDriver_PhobosAtDesk, IRadioDeskCal
                 EndJobWith(JobCondition.Incompletable);
                 return;
             }
-            if (Faction is not { } faction || RadioDiplomacy.RequestReach(pawn.Map, faction) is not { } link)
-            {
-                Messages.Message("PhobosRadioCall_LostTouch".Translate(pawn.LabelShort.Named("PAWN"), (Faction?.Name ?? "?").Named("FACTION")).Resolve(),
-                    new LookTargets(pawn), MessageTypeDefOf.RejectInput, historical: false);
-                EndJobWith(JobCondition.Incompletable);
-                return;
-            }
+            if (Link() is not { } link) return;
             calling = true;
-            RadioCallDialog.Open(pawn, faction, link);
+            begun = Find.TickManager.TicksGame;
+            RadioCallSetup.Begin(pawn, link);
+        }, _ =>
+        {
+            if (Link() is { } link && RadioCallSetup.WaitTicks(link, begun) <= 0) ReadyForNextToil();
+        });
+        setUp.defaultCompleteMode = ToilCompleteMode.Never;
+        setUp.AddFinishAction(() => calling = false);
+        yield return setUp;
+        Toil call = Seated("PhobosRadio_CallFaction", () =>
+        {
+            if (Link() is not { } link) return;
+            calling = true;
+            RadioCallDialog.Open(pawn, link.Faction, link);
         });
         call.defaultCompleteMode = ToilCompleteMode.Delay;
         call.defaultDuration = OnTheLineTicks;
@@ -53,10 +63,21 @@ public class JobDriver_PhobosCallFaction : JobDriver_PhobosAtDesk, IRadioDeskCal
         yield return call;
     }
 
+    /// <summary>The line to the faction now, or null with the job ended and the player told: they went out of reach.</summary>
+    FactionDoctorLink? Link()
+    {
+        if (Faction is { } faction && RadioDiplomacy.RequestReach(pawn.Map, faction, pawn) is { } link) return link;
+        Messages.Message("PhobosRadioCall_LostTouch".Translate(pawn.LabelShort.Named("PAWN"), (Faction?.Name ?? "?").Named("FACTION")).Resolve(),
+            new LookTargets(pawn), MessageTypeDefOf.RejectInput, historical: false);
+        EndJobWith(JobCondition.Incompletable);
+        return null;
+    }
+
     public override void ExposeData()
     {
         base.ExposeData();
         Scribe_Values.Look(ref calling, "PhobosRadio_Calling");
+        Scribe_Values.Look(ref begun, "PhobosRadio_CallBegun", -1);
     }
 }
 
@@ -70,13 +91,12 @@ public static class CallFactionMenu
     {
         if (!pawn.IsColonistPlayerControlled || desk.Map != pawn.Map) yield break;
         string? refused = Refusal(desk, pawn);
-        bool any = false;
+        var reached = new HashSet<Faction>();
         foreach (Faction faction in Find.FactionManager.AllFactionsVisibleInViewOrder)
         {
-            if (faction.IsPlayer || RadioDiplomacy.RequestReach(desk.Map, faction) is not { } link) continue;
-            any = true;
-            string label = "PhobosRadioCall_MenuCall".Translate(faction.Name.Named("FACTION"), link.Settlement.LabelCap.Named("SETTLEMENT"),
-                LinkText.OutcomeLabel(RadioDiplomacy.Line(link)).Named("LINE")).Resolve();
+            if (faction.IsPlayer || RadioDiplomacy.RequestReach(desk.Map, faction, pawn) is not { } link) continue;
+            reached.Add(faction);
+            string label = FactionCallText.Call(link, desk.Map.Tile);
             if (refused != null)
             {
                 yield return new FloatMenuOption(label + ": " + refused, null);
@@ -90,7 +110,8 @@ public static class CallFactionMenu
                 pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
             });
         }
-        if (!any) yield return new FloatMenuOption("PhobosRadioCall_MenuNone".Translate(), null);
+        if (reached.Count == 0) yield return new FloatMenuOption("PhobosRadioCall_MenuNone".Translate(), null);
+        foreach (FloatMenuOption cannot in FactionCallText.Unreached(desk.Map, pawn, reached)) yield return cannot;
     }
 
     /// <summary>Why this colonist cannot call from this desk now, or null: the route's answer (Radio 0.135.0), the same a hand-held gets.</summary>

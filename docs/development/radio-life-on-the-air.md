@@ -475,7 +475,8 @@ colonists keep chatting; **who notices**: every faction (by its kit), the radio 
 
 - **One answer** to "does this faction keep a radio, and which": `SettlementRadios`, read by every reach to a settlement: faction calls
   and the comms console's reach, other factions' doctors and mechanics, radio friends, neighbours' calls, the trader order, hostile
-  listeners and rare stations. The kits are Defs (`SettlementRadioKitDef`, `SettlementKits.xml`), so a modder gives a faction its own.
+  listeners and rare stations. The kits are Defs (`SettlementRadioKitDef`, `SettlementKits.xml`), so a modder gives a faction its own. From Radio 0.137.0 a kit's
+  `mainRadio` is the stronger set of the faction's [main station](radio-hf-planet.md#morse-and-main-stations).
 - **The kits** [A, authored]: **none** for tribes and medieval towns (as before: they already had no doctors, friends or calls); the
   **industrial** base station as before (50 W, 20 m mast, VHF, UHF and the two HF bands); a **spacer** set for spacer, ultra and archotech
   towns (100 W, 30 m, a quieter receiver, 6 dBi, every band including the aviation bands); and the **Empire's** (with Royalty: 250 W, 40 m),

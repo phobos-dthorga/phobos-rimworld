@@ -58,7 +58,8 @@ public sealed class RadioNet : MapComponent
     private readonly List<LinkEvaluation> pairs = new();
     private readonly Dictionary<Pawn, LinkEvaluation> bestByPawn = new();
     private readonly Dictionary<Thing, int> inTouchByStation = new();
-    private readonly Dictionary<Thing, string> antennaLabelByStation = new();
+    /// <summary>What each station's line about its antennas names: the one its best link here uses, or all of them when it has several.</summary>
+    private readonly Dictionary<Thing, (string Label, int Count)> antennasByStation = new();
     private readonly List<CompRadio> stations = new();
     /// <summary>Every radio that goes with a pawn: worn hand-helds, and radios built into vehicles (Radio 0.10.0), with that pawn.</summary>
     private readonly List<(CompRadio radio, Pawn holder)> mobileRadios = new();
@@ -359,10 +360,35 @@ public sealed class RadioNet : MapComponent
     /// <summary>Each station's turns start at its own point in the cycle, so two stations are not keyed in step.</summary>
     private static int Seed(Thing station) => station.thingIDNumber * 37;
 
-    public string AntennaLabelFor(Thing station)
+    /// <summary>The station's line about its antennas, for its inspect text and its tab: the one it has, or every one on its coax, as each call
+    /// is worked on whichever serves it best (Radio 0.137.0; until then the line named only the strongest on this map).</summary>
+    public string AntennaLine(Thing station)
     {
         EnsureFresh();
-        return antennaLabelByStation.TryGetValue(station, out var label) ? label : "PhobosRadio_AntennaBuiltIn".Translate();
+        var (label, count) = antennasByStation.TryGetValue(station, out var held) ? held : ("PhobosRadio_AntennaBuiltIn".Translate().Resolve(), 1);
+        return count > 1
+            ? "PhobosRadio_StationAntennas".Translate(label.Named("ANTENNAS")).Resolve()
+            : "PhobosRadio_StationAntenna".Translate(label.Named("ANTENNA")).Resolve();
+    }
+
+    /// <summary>The antennas on a station's coax by name, the same kind counted once ("2x HF dipole"), or its built-in one alone.</summary>
+    private static (string Label, int Count) AntennasOf(List<RadioEndpoint> ends)
+    {
+        if (ends.Count <= 1) return (ends[0].AntennaLabel, 1);
+        var names = new List<string>();
+        var counts = new List<int>();
+        for (var i = 1; i < ends.Count; i++)
+        {
+            var at = names.IndexOf(ends[i].AntennaLabel);
+            if (at >= 0) counts[at]++;
+            else
+            {
+                names.Add(ends[i].AntennaLabel);
+                counts.Add(1);
+            }
+        }
+        for (var i = 0; i < names.Count; i++) if (counts[i] > 1) names[i] = counts[i] + "x " + names[i];
+        return (string.Join(", ", names), ends.Count - 1);
     }
 
     public void MarkDirty() => dirty = true;
@@ -377,11 +403,15 @@ public sealed class RadioNet : MapComponent
         }
     }
 
-    /// <summary>Local noise at a cell from the last snapshot, by kind at the reference frequency (Radio 0.117.0).</summary>
+    private readonly Dictionary<IntVec3, Physics.LocalNoise> noiseAtCell = new();
+
+    /// <summary>Local noise at a cell from the last snapshot, by kind at the reference frequency (Radio 0.117.0). Kept for the cell until the
+    /// next snapshot (Radio 0.137.0): a call afar weighs the same few antennas against many places.</summary>
     public Physics.LocalNoise LocalNoiseAt(IntVec3 cell)
     {
         EnsureFresh();
-        return noise.LocalNoiseAt(cell, RadioMod.Settings.metresPerCell);
+        if (noiseAtCell.TryGetValue(cell, out var held)) return held;
+        return noiseAtCell[cell] = noise.LocalNoiseAt(cell, RadioMod.Settings.metresPerCell);
     }
 
     /// <summary>Local noise at a cell from the last snapshot, in dBm, or −∞ when nothing reaches it.</summary>
@@ -415,7 +445,7 @@ public sealed class RadioNet : MapComponent
         pairs.Clear();
         bestByPawn.Clear();
         inTouchByStation.Clear();
-        antennaLabelByStation.Clear();
+        antennasByStation.Clear();
         stations.Clear();
         mobileRadios.Clear();
         carriers.Clear();
@@ -447,6 +477,7 @@ public sealed class RadioNet : MapComponent
         nextRecomputeTick = Find.TickManager.TicksGame + rules.recomputeIntervalTicks;
         Clear();
         noise.Snapshot(map, rules);
+        noiseAtCell.Clear();
         CollectStations();
         // Before the check below, so a vehicle's radio still shows "no station" (Radio 0.10.0).
         CollectMobileRadios();
@@ -461,7 +492,6 @@ public sealed class RadioNet : MapComponent
         foreach (var station in stations)
         {
             var stationEnds = StationEndpoints(station, metresPerCell);
-            LinkEvaluation? strongest = null;
             foreach (var (handheld, wearer) in mobileRadios)
             {
                 var handheldEnd = RadioEndpoint.BuiltIn(handheld.parent, wearer.Position, handheld);
@@ -473,7 +503,6 @@ public sealed class RadioNet : MapComponent
                 }
                 if (link == null) continue;
                 pairs.Add(link);
-                if (strongest == null || link.MarginDb > strongest.MarginDb) strongest = link;
                 if (!bestByPawn.TryGetValue(wearer, out var best) || link.MarginDb > best.MarginDb) bestByPawn[wearer] = link;
             }
             // Base turrets' own radios (Radio 0.20.0): fixed, so each is one more link per station, worked out as a hand-held's.
@@ -488,10 +517,9 @@ public sealed class RadioNet : MapComponent
                 }
                 if (link == null) continue;
                 pairs.Add(link);
-                if (strongest == null || link.MarginDb > strongest.MarginDb) strongest = link;
             }
-            // With nobody to reach yet, a mast on the coax is what the station would use, before its built-in whip.
-            antennaLabelByStation[station.parent] = strongest?.B.AntennaLabel ?? stationEnds[stationEnds.Count > 1 ? 1 : 0].AntennaLabel;
+            // Radio 0.137.0: every antenna on its coax, not only the one its best link here uses: a call afar may use another.
+            antennasByStation[station.parent] = AntennasOf(stationEnds);
         }
         if (noise.JammerCount > 0) NoteJammedLinks();
         ServeFromChannels(rules);

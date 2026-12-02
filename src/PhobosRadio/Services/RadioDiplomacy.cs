@@ -33,24 +33,28 @@ public static class RadioDiplomacy
 
     /// <summary>This faction's settlement the colony's stations reach, and how well, or null.</summary>
     public static FactionDoctorLink? Reach(Map map, Faction faction) =>
-        FactionDoctors.Talks(faction) ? FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.StationEnds(map), faction) : null;
+        FactionDoctors.Talks(faction) ? FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map), faction) : null;
 
     /// <summary>
     /// This faction's settlement reached for a request (Radio 0.89.0): by voice as <see cref="Reach"/>, or else directly by weak-signal digital
     /// from a station that can send it (docs/development/radio-hf-upgrades.md: requests and the logbook, never talk). The call menu and the
-    /// call itself use this; everything that talks uses <see cref="Reach"/>.
+    /// call itself use this; everything that talks uses <see cref="Reach"/>. Radio 0.137.0: before digital, by Morse from a station with a key,
+    /// when <paramref name="caller"/> is practised enough to key it.
     /// </summary>
-    public static FactionDoctorLink? RequestReach(Map map, Faction faction) =>
+    public static FactionDoctorLink? RequestReach(Map map, Faction faction, Pawn? caller) =>
         FactionDoctors.Talks(faction)
             // Radio 0.132.0 (EM5): where neither voice nor direct digital reaches, an open bounce off an object in orbit does.
-            ? FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.StationEnds(map), faction, digital: true) ?? RadioEme.ReachFor(map, faction)
+            ? FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map), faction,
+                RadioMorse.Practised(caller) ? ReachBy.MorseThenDigital : ReachBy.Digital) ?? RadioEme.ReachFor(map, faction)
             : null;
 
-    static readonly Phobos.Framework.Persistence.TickCache<Map, List<FactionDoctorLink>> inReach = new(GenDate.TicksPerHour, 8);
+    static readonly Phobos.Framework.Persistence.TickCache<Map, List<FactionDoctorLink>> inReach = new(InReachKeepTicks, 8);
+    /// <summary>How long the list is kept, in ticks (Radio 0.137.0: a rare tick, as each faction's own answer is kept and refreshed in turn).</summary>
+    const int InReachKeepTicks = 250;
 
     /// <summary>
-    /// The settlement each faction that talks on the radio has in reach of this map's stations, one a faction, worked out once a game hour
-    /// (Radio 0.54.0): what the logbook's "Settlements in reach" and the world map's contact arcs both show.
+    /// The settlement each faction that talks on the radio has in reach of this map's stations, one a faction, each worked out about once a game
+    /// hour (Radio 0.54.0): what the logbook's "Settlements in reach" and the world map's contact arcs both show.
     /// </summary>
     public static IReadOnlyList<FactionDoctorLink> InReach(Map map)
     {
@@ -197,6 +201,7 @@ public static class RadioDiplomacy
         // Radio 0.92.0: a call from the road is worked from the caravan's own tile.
         RadioQsl.Worked(link, negotiator, negotiator.MapHeld?.Tile ?? negotiator.GetCaravan()?.Tile ?? PlanetTile.Invalid, QslContact.FactionCall);
         if (Seen.Wants("radio.faction-call", negotiator, what)) Seen.Note("radio.faction-call", negotiator, faction.Name, what);
+        if (RadioMorse.IsMorse(link.Mode) && Seen.Wants("radio.faction-morse", negotiator, what)) Seen.Note("radio.faction-morse", negotiator, faction.Name, what);
     }
 
     /// <summary>

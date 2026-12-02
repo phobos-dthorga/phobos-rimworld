@@ -95,7 +95,7 @@ public static class HfForecast
 
     /// <summary>
     /// What a beacon monitor hears this hour (Radio 0.89.0; docs/development/radio-hf-upgrades.md): for each HF band the map's stations work,
-    /// the settlements of factions that keep a radio within the faction search's reach whose sky path is open today, by the same held daily
+    /// the settlements of factions that keep a radio, over the whole planet since Radio 0.137.0, whose sky path is open today, by the same held daily
     /// roll the calls themselves use (<see cref="HfService.SkywaveDb"/>), for flat antennas at 10 m. So it shows today's real openings, where
     /// the forecast shows only their chance. Worked out once a game hour, only while a station with a monitor shows it.
     /// </summary>
@@ -112,7 +112,7 @@ public static class HfForecast
             {
                 if (settlement.Faction is not { } faction || !FactionDoctors.Talks(faction) || !WorldPlaces.SameLayer(map.Tile, settlement.Tile)) continue;
                 int tiles = (int)Find.WorldGrid.ApproxDistanceInTiles(map.Tile, settlement.Tile);
-                if (tiles < 1 || tiles > rules.factionSearchTiles) continue;
+                if (tiles < 1 || rules.hfSearchTiles > 0 && tiles > rules.hfSearchTiles) continue;
                 places.Add((settlement, tiles * rules.hfMetresPerWorldTile / 1000.0));
             }
             places.Sort((a, b) => a.km.CompareTo(b.km));

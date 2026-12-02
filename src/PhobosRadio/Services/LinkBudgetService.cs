@@ -138,7 +138,8 @@ public static class LinkBudgetService
     /// </summary>
     static LinkEvaluation? EvaluateWorld(RadioEndpoint a, RadioEndpoint b, double distanceMetres, RadioRulesDef rules, double siteAMetres,
         double siteBMetres, ModeDef? mode, double terrainFigure, RimWorld.Planet.PlanetTile? tileA, RimWorld.Planet.PlanetTile? tileB,
-        bool space = false, double untrackedDopplerElevationRadians = double.NaN, double bounceSquareMetres = 0, double bounceRangeBMetres = 0)
+        bool space = false, double untrackedDopplerElevationRadians = double.NaN, double bounceSquareMetres = 0, double bounceRangeBMetres = 0,
+        bool hfOnly = false)
     {
         // Radio 0.22.0: each end's height above the plain is its aerial and its tile's ground (hilltops), for the horizon and plane earth.
         var heightA = a.AntennaHeightMetres + siteAMetres;
@@ -162,7 +163,7 @@ public static class LinkBudgetService
         LinkEvaluation? best = null;
         foreach (var band in a.Bands)
         {
-            if (!b.Bands.Contains(band)) continue;
+            if (!b.Bands.Contains(band) || hfOnly && band.path != BandPath.Hf) continue;
             double heardA = localAtA is { } atA ? a.HeardNoiseDbm(atA, band) : double.NegativeInfinity;
             double heardB = localAtB is { } atB ? b.HeardNoiseDbm(atB, band) : double.NegativeInfinity;
             double floorAtA = NoiseFloor.TotalDbm(mode.bandwidthHz, a.NoiseFigureDb, heardA);
@@ -262,6 +263,14 @@ public static class LinkBudgetService
     /// </summary>
     public static LinkEvaluation? EvaluateWorld(RadioEndpoint a, RimWorld.Planet.PlanetTile tileA, double siteAMetres, RadioEndpoint b,
         RimWorld.Planet.PlanetTile tileB, double siteBMetres, RadioRulesDef rules, out WorldTerrain.Blocking blocking, ModeDef? mode = null)
+        => EvaluateTiles(a, tileA, siteAMetres, b, tileB, siteBMetres, rules, out blocking, mode, namesHills: true);
+
+    /// <summary>
+    /// The same, for a caller with no line to say what stood in the way (<paramref name="namesHills"/> false; Radio 0.137.0): past the horizon
+    /// the ground between the tiles changes nothing (<see cref="WorldLosses"/>), so it is not walked. A search over many far places needs it.
+    /// </summary>
+    static LinkEvaluation? EvaluateTiles(RadioEndpoint a, RimWorld.Planet.PlanetTile tileA, double siteAMetres, RadioEndpoint b,
+        RimWorld.Planet.PlanetTile tileB, double siteBMetres, RadioRulesDef rules, out WorldTerrain.Blocking blocking, ModeDef? mode, bool namesHills)
     {
         blocking = WorldTerrain.Blocking.None;
         // Radio 0.100.0 (docs/development/radio-orbit-and-satellites.md): between the ground and orbit, the straight line through free
@@ -276,7 +285,9 @@ public static class LinkBudgetService
             return up;
         }
         double metres = Find.WorldGrid.ApproxDistanceInTiles(tileA, tileB) * rules.metresPerWorldTile;
-        blocking = WorldTerrain.Between(tileA, tileB, a.AntennaHeightMetres + siteAMetres, b.AntennaHeightMetres + siteBMetres, metres, rules);
+        double heightA = a.AntennaHeightMetres + siteAMetres, heightB = b.AntennaHeightMetres + siteBMetres;
+        if (namesHills || metres <= Propagation.RadioHorizonMetres(heightA, heightB))
+            blocking = WorldTerrain.Between(tileA, tileB, heightA, heightB, metres, rules);
         return EvaluateWorld(a, b, metres, rules, siteAMetres, siteBMetres, mode, blocking.Figure, tileA, tileB);
     }
 
@@ -294,7 +305,7 @@ public static class LinkBudgetService
         foreach (var band in a.Bands) if (band.path == BandPath.Hf && b.Bands.Contains(band)) { shared = true; break; }
         if (!shared) return null;
         double metres = Find.WorldGrid.ApproxDistanceInTiles(tileA, tileB) * rules.metresPerWorldTile;
-        return EvaluateWorld(a, b, metres, rules, siteAMetres, siteBMetres, mode, double.NegativeInfinity, tileA, tileB);
+        return EvaluateWorld(a, b, metres, rules, siteAMetres, siteBMetres, mode, double.NegativeInfinity, tileA, tileB, hfOnly: true);
     }
 
     /// <summary>The same between two relay nodes, each with its tile and its site.</summary>
@@ -311,7 +322,7 @@ public static class LinkBudgetService
     public static LinkEvaluation? EvaluateWorld(RelayNode a, RelayNode b, RadioRulesDef rules, ModeDef? mode = null)
     {
         // Radio 0.101.0: a hop to or between satellites is measured from their exact places, through free space.
-        if (!SpacePath.HasSpaceNode(a, b)) return EvaluateWorld(a.End, a.Tile, a.SiteMetres, b.End, b.Tile, b.SiteMetres, rules, out _, mode);
+        if (!SpacePath.HasSpaceNode(a, b)) return EvaluateTiles(a.End, a.Tile, a.SiteMetres, b.End, b.Tile, b.SiteMetres, rules, out _, mode, namesHills: false);
         if (SpacePath.NodeMetres(a, b, rules, out double elevation) is not { } metres) return null;
         // Radio 0.105.0: a ground station that does not follow the satellite's Doppler shift loses some of the signal near the horizon.
         RadioEndpoint ground = a.Owner is ISpaceNode ? b.End : a.End;

@@ -15,6 +15,9 @@ namespace Phobos.Radio.Services;
 /// <see cref="SolarCycle"/>; this reads the game's time, tiles and biomes.
 /// <para>Cost: the two tables are read from the mod's folder once, the first time an HF band is weighed (3.3 MB and 14 KB); after that
 /// each link a few table look-ups. Nothing per tick, nothing saved: the sun's phase comes from the world's seed.</para>
+/// <para>Radio 0.137.0 (docs/development/radio-hf-planet.md): what the sky does between two tiles on a band, and the atmosphere's noise on a
+/// tile, are kept for <see cref="PathKeepTicks"/>, so every antenna, station and caller weighed on the same path shares one look (about a
+/// microsecond each); an antenna adds only its own sums.</para>
 /// </summary>
 public static class HfService
 {
@@ -65,9 +68,41 @@ public static class HfService
     /// <summary>The band's frequency as the tables hold it, in kHz.</summary>
     public static int KHz(BandDef band) => (int)Math.Round(band.centreMHz * 1000f);
 
+    /// <summary>How long a sky path and a tile's noise are kept, in ticks: a game hour (agent default; the tables' own hour step).</summary>
+    public const int PathKeepTicks = GenDate.TicksPerHour;
+
+    /// <summary>What the sky does between two tiles on a band: its loss between isotropic antennas, or NaN when the band is shut there today,
+    /// and the path's midpoint, for a flare's blackout, which is asked live.</summary>
+    readonly record struct SkyPath(double LossDb, Vector3 Midpoint);
+
+    static readonly Phobos.Framework.Persistence.TickCache<(ushort Band, int A, int B), SkyPath> paths = new(PathKeepTicks, 24000);
+    static readonly Phobos.Framework.Persistence.TickCache<(ushort Band, int Tile), double> noises = new(PathKeepTicks, 12000);
+
+    static int aheadTicks;
+
+    /// <summary>
+    /// Asks what a link would be this many ticks from now (Radio 0.137.0: the call menu's next opening), through the same sums as any link:
+    /// the sky, the hour and the day's roll are that time's, and nothing is kept. Everything else (noise on the map, power) is as it is now.
+    /// </summary>
+    public static T Ahead<T>(int ticks, Func<T> ask)
+    {
+        int before = aheadTicks;
+        aheadTicks = ticks;
+        try
+        {
+            return ask();
+        }
+        finally
+        {
+            aheadTicks = before;
+        }
+    }
+
+    static long TicksAbs => (long)Find.TickManager.TicksAbs + aheadTicks;
+
     /// <summary>The sunspot number now, from the sun's cycle and the world's seed.</summary>
     public static double SunspotsNow() =>
-        SolarCycle.Sunspots(Find.TickManager.TicksAbs / (double)GenDate.TicksPerDay, RadioRulesDef.Current.hfSolarCycleYears, Find.World?.info?.Seed ?? 0);
+        SolarCycle.Sunspots(TicksAbs / (double)GenDate.TicksPerDay, RadioRulesDef.Current.hfSolarCycleYears, Find.World?.info?.Seed ?? 0);
 
     /// <summary>Earth's year fraction for the HF tables at this tick (the rules' start of the game's year on Earth's).</summary>
     public static double YearFraction(long ticksAbs, float longitude) =>
@@ -77,10 +112,15 @@ public static class HfService
     public static double? NoiseDbm(BandDef band, PlanetTile tile, double bandwidthHz)
     {
         if (Sky is not { } table || !tile.Valid || table.BandIndex(KHz(band)) is var index && index < 0) return null;
+        // The orbit layer shares its tile numbers with the ground, so only the surface's are kept.
+        bool keep = aheadTicks == 0 && WorldPlaces.OnSurface(tile);
+        var key = (band.shortHash, tile.tileId);
+        if (keep && noises.TryGet(key, out double held)) return SolarCycle.NoiseDbm(held, bandwidthHz);
         Vector2 longLat = Find.WorldGrid.LongLatOf(tile);
-        long now = Find.TickManager.TicksAbs;
+        long now = TicksAbs;
         HfConditions here = table.Look(index, YearFraction(now, longLat.x), SunspotsNow(), longLat.y, table.DistancesKm[0],
             GenDate.HourFloat(now, longLat.x));
+        if (keep) noises.Set(key, here.NoiseDbwPerHz);
         return SolarCycle.NoiseDbm(here.NoiseDbwPerHz, bandwidthHz);
     }
 
@@ -101,25 +141,54 @@ public static class HfService
     public static double? SkywaveDb(BandDef band, PlanetTile tileA, PlanetTile tileB, double km, double heightA, double heightB, bool flatA,
         bool flatB)
     {
-        if (Sky is not { } table || table.BandIndex(KHz(band)) is var index && index < 0) return null;
-        Vector3 a = Find.WorldGrid.GetTileCenter(tileA), b = Find.WorldGrid.GetTileCenter(tileB);
-        Vector3 mid = (a.normalized + b.normalized).normalized;
-        // Radio 0.72.0: a solar flare blacks out the sky where it is day at the path's midpoint (the radio's own flare).
-        if (RadioFlare.BlackedOut(mid)) return null;
-        float lon = Mathf.Atan2(mid.x, -mid.z) * Mathf.Rad2Deg, lat = Mathf.Asin(Mathf.Clamp(mid.y, -1f, 1f)) * Mathf.Rad2Deg;
-        long now = Find.TickManager.TicksAbs;
-        HfConditions c = table.Look(index, YearFraction(now, lon), SunspotsNow(), lat, km, GenDate.HourFloat(now, lon));
-        if (c.LossDb is not { } loss) return null;
-        int day = (int)(now / GenDate.TicksPerDay);
-        int pair = Gen.HashCombineInt(Math.Min(tileA.tileId, tileB.tileId), Math.Max(tileA.tileId, tileB.tileId));
-        if (Rand.ValueSeeded(Gen.HashCombineInt(Gen.HashCombineInt(day, band.shortHash), pair)) >= c.OpenShare) return null;
+        if (OpenLossDb(band, tileA, tileB, km) is not { } loss) return null;
         double angle = Skywave.TakeoffDegrees(km);
         return loss - Skywave.ElevationDb(flatA, heightA, band.centreMHz, angle) - Skywave.ElevationDb(flatB, heightB, band.centreMHz, angle);
+    }
+
+    /// <summary>
+    /// The sky's loss between two tiles now for isotropic antennas, in dB, or null when the band is shut on that path (Radio 0.137.0): kept a
+    /// game hour for the pair, the same either way round; the flare's blackout is asked live.
+    /// </summary>
+    public static double? OpenLossDb(BandDef band, PlanetTile tileA, PlanetTile tileB, double km)
+    {
+        bool keep = aheadTicks == 0 && WorldPlaces.OnSurface(tileA) && WorldPlaces.OnSurface(tileB);
+        var key = (band.shortHash, Math.Min(tileA.tileId, tileB.tileId), Math.Max(tileA.tileId, tileB.tileId));
+        if (!keep || !paths.TryGet(key, out SkyPath path))
+        {
+            path = WorkOutPath(band, tileA, tileB, km);
+            if (keep) paths.Set(key, path);
+        }
+        // Radio 0.72.0: a solar flare blacks out the sky where it is day at the path's midpoint (the radio's own flare).
+        return double.IsNaN(path.LossDb) || aheadTicks == 0 && RadioFlare.BlackedOut(path.Midpoint) ? null : path.LossDb;
+    }
+
+    static SkyPath WorkOutPath(BandDef band, PlanetTile tileA, PlanetTile tileB, double km)
+    {
+        var shut = new SkyPath(double.NaN, default);
+        if (Sky is not { } table || table.BandIndex(KHz(band)) is var index && index < 0) return shut;
+        Vector3 a = Find.WorldGrid.GetTileCenter(tileA), b = Find.WorldGrid.GetTileCenter(tileB);
+        Vector3 mid = (a.normalized + b.normalized).normalized;
+        float lon = Mathf.Atan2(mid.x, -mid.z) * Mathf.Rad2Deg, lat = Mathf.Asin(Mathf.Clamp(mid.y, -1f, 1f)) * Mathf.Rad2Deg;
+        long now = TicksAbs;
+        HfConditions c = table.Look(index, YearFraction(now, lon), SunspotsNow(), lat, km, GenDate.HourFloat(now, lon));
+        if (c.LossDb is not { } loss) return shut;
+        int day = (int)(now / GenDate.TicksPerDay);
+        int pair = Gen.HashCombineInt(Math.Min(tileA.tileId, tileB.tileId), Math.Max(tileA.tileId, tileB.tileId));
+        if (Rand.ValueSeeded(Gen.HashCombineInt(Gen.HashCombineInt(day, band.shortHash), pair)) >= c.OpenShare) return shut;
+        return new SkyPath(loss, mid);
     }
 
     /// <summary>A tile's ground for HF, by its biome; medium dry ground where the tile cannot be read.</summary>
     public static HfGround GroundAt(PlanetTile tile) =>
         BiomeGround.TryRead(tile, out TileGround read) && read.Biome != null ? GroundWave.GroundOf(read.Biome.defName) : HfGround.Medium;
+
+    /// <summary>The least a ground wave can lose over this distance, in dB, or null without the band: over the sea, both aerials upright at the
+    /// table's tallest (Radio 0.137.0: what a search asks before it reads any ground).</summary>
+    public static double? LeastGroundWaveDb(BandDef band, double km) =>
+        Ground is { } table && table.BandIndex(KHz(band)) is var index && index >= 0
+            ? table.LossDb(index, HfGround.Sea, false, double.MaxValue, double.MaxValue, km)
+            : null;
 
     /// <summary>
     /// The ground wave between two tiles, in dB, or null without the table or the band: half the path over each end's ground (P.368's

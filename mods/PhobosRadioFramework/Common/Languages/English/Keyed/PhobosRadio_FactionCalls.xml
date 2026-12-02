@@ -1,8 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <!-- Calling another faction on the radio (Radio 0.53.0). -->
-  <PhobosRadioCall_MenuCall>Call {FACTION} at {SETTLEMENT} on the radio (a {LINE} line)</PhobosRadioCall_MenuCall>
+  <PhobosRadioCall_MenuCall>Call {FACTION} at {SETTLEMENT}, {KM} km away, {HOW}: a {LINE} line</PhobosRadioCall_MenuCall>
+  <PhobosRadioCall_MainStation>{SETTLEMENT}, their main station</PhobosRadioCall_MainStation>
+  <!-- How the call goes: by {BAND} "HF (20 m)" and {ANTENNA} "Yagi beam". -->
+  <PhobosRadioCall_How>on {BAND} with the {ANTENNA}</PhobosRadioCall_How>
+  <PhobosRadioCall_HowRelayed>on {BAND} through relays ({RELAYS})</PhobosRadioCall_HowRelayed>
+  <PhobosRadioCall_HowMode>by {MODE}</PhobosRadioCall_HowMode>
   <PhobosRadioCall_MenuNone>No faction in radio reach to call</PhobosRadioCall_MenuNone>
+  <!-- A faction that cannot be called now, and why. -->
+  <PhobosRadioCall_MenuCannot>{FACTION}: {WHY}</PhobosRadioCall_MenuCannot>
+  <PhobosRadioCall_WhyNoRadio>they keep no radio</PhobosRadioCall_WhyNoRadio>
+  <PhobosRadioCall_WhyNeedsHf>too far for VHF: needs an HF station with an antenna</PhobosRadioCall_WhyNeedsHf>
+  <PhobosRadioCall_WhyNeedsKey>too weak for speech now, but Morse would get through: needs a Morse key at an HF station</PhobosRadioCall_WhyNeedsKey>
+  <PhobosRadioCall_WhyNeedsOperator>too weak for speech now, but Morse would get through: {PAWN} needs a callsign first ({HOURS} hours on the air)</PhobosRadioCall_WhyNeedsOperator>
+  <PhobosRadioCall_WhyOpensLater>no band is open to them now; one should open in about {TIME}</PhobosRadioCall_WhyOpensLater>
+  <PhobosRadioCall_WhyTooFar>too weak from here today: needs a better antenna, more power, or Morse or digital</PhobosRadioCall_WhyTooFar>
+  <!-- Before they answer. -->
+  <PhobosRadioCall_TurningBeam>{PAWN} is turning the {ANTENNA} toward {SETTLEMENT} (about {TIME}).</PhobosRadioCall_TurningBeam>
+  <PhobosRadioCall_Keying>{PAWN} is calling {SETTLEMENT} by Morse (about {TIME}).</PhobosRadioCall_Keying>
+  <PhobosRadioCall_OutOfReach>they are out of radio reach now</PhobosRadioCall_OutOfReach>
   <PhobosRadioCall_NoSeat>every seat is taken</PhobosRadioCall_NoSeat>
   <PhobosRadioCall_NoChannel>every channel is in use</PhobosRadioCall_NoChannel>
   <PhobosRadioCall_CannotTalk>{PAWN} cannot talk</PhobosRadioCall_CannotTalk>
@@ -11,6 +28,7 @@
   <PhobosRadioCall_Greeting>{SETTLEMENT} of {FACTION} answers on the radio. The line is {LINE}.</PhobosRadioCall_Greeting>
   <PhobosRadioCall_MarginalWarning>It is a poor line: a request may be misheard (about {CHANCE} of the time), the goodwill spent all the same.</PhobosRadioCall_MarginalWarning>
   <PhobosRadioCall_DigitalOnly>Only digital messages get through to them from here, a few words at a time: requests and a check-in, nothing more.</PhobosRadioCall_DigitalOnly>
+  <PhobosRadioCall_ByMorse>You are talking by Morse, a letter at a time: slow, but everything gets through.</PhobosRadioCall_ByMorse>
   <PhobosRadioCall_CleanLine>It is a clean line: requests cost a little less than over the comms console.</PhobosRadioCall_CleanLine>
   <PhobosRadioCall_Trader>Request a trader caravan from here (cost: {GOODWILL} goodwill; about {TIME} on the way)</PhobosRadioCall_Trader>
   <PhobosRadioCall_TitleNeeded>needs the title {TITLE}</PhobosRadioCall_TitleNeeded>

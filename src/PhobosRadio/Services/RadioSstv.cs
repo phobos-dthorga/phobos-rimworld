@@ -121,7 +121,7 @@ public static class RadioSstv
     public static void SendDone(Pawn sender, Thing station, Settlement settlement, Pawn? friend)
     {
         if (settlement.Faction is not { } faction || station.Map is not { } map) return;
-        FactionDoctorLink? link = FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.StationEnds(map), faction);
+        FactionDoctorLink? link = FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map), faction);
         if (link == null || link.Settlement != settlement)
         {
             Messages.Message("PhobosRadioSstv_Lost".Translate(sender.LabelShort.Named("NAME")).Resolve(), new LookTargets(sender), MessageTypeDefOf.NeutralEvent,
@@ -179,7 +179,7 @@ public static class RadioSstv
             foreach (Pawn colonist in map.mapPawns.FreeColonistsSpawned.InRandomOrder())
             {
                 if (RadioFriends.Of(colonist)?.Friend is not { Dead: false, Faction: { } faction } friend) continue;
-                if (FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.StationEnds(map), faction) is not { } link) continue;
+                if (FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map), faction) is not { } link) continue;
                 bool portrait = Rand.Chance(rules.sstvPortraitChance);
                 Add(new SstvPicture { Kind = portrait ? SstvKind.Portrait : SstvKind.Place, From = friend.LabelShort, Call = QslCalls.Of(link.Settlement),
                     Settlement = link.Settlement, TileId = link.Settlement.Tile.tileId, Subject = portrait ? friend : null, MarginDb = (float)link.MarginDb });

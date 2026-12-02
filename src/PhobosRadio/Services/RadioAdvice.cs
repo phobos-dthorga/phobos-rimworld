@@ -257,7 +257,7 @@ public static class RadioAdvice
             {
                 Map map = carer.Map;
                 LinkOutcome own = link.Budget.Outcome;
-                return SeekAt(carer, def, map, own) ?? SeekFaction(carer, def, map, map.Tile, () => FactionDoctors.StationEnds(map), own);
+                return SeekAt(carer, def, map, own) ?? SeekFaction(carer, def, map, map.Tile, () => FactionDoctors.CallEnds(map), own);
             }
             // Radio 0.25.0: no station of theirs serves them (a camp, a site): through a cross-band vehicle on the map, as from a convoy.
         }
@@ -757,6 +757,8 @@ public class GameComponent_RadioAdvice : GameComponent
     private const int TalkOffset = 37;
     /// <summary>Where in its interval the urgent look falls (Radio 0.76.0), apart from the talk pass (authored).</summary>
     private const int UrgentOffset = 113;
+    /// <summary>Where in its interval a faction's reach is worked out afresh (Radio 0.137.0), apart from the others (authored).</summary>
+    private const int ReachOffset = 71;
 
     public GameComponent_RadioAdvice(Game game)
     {
@@ -834,6 +836,9 @@ public class GameComponent_RadioAdvice : GameComponent
         // Radio 0.76.0 (RN16, RN17): calls for help and sightings, a look at the rules' interval.
         int urgent = RadioRulesDef.Current.urgentLookTicks;
         if (urgent > 0 && Find.TickManager.TicksGame % urgent == UrgentOffset % urgent) RadioUrgent.Look();
+        // Radio 0.137.0: one more faction's reach worked out afresh, so none is worked out with all the others on the hour.
+        int reachStep = RadioRulesDef.Current.factionReachStepTicks;
+        if (reachStep > 0 && Find.TickManager.TicksGame % reachStep == ReachOffset % reachStep) FactionDoctors.Refresh();
         // Radio 0.29.0: friendships that have ended are mourned, looked over once a game hour.
         if (Find.TickManager.TicksGame % GenDate.TicksPerHour == 0)
         {

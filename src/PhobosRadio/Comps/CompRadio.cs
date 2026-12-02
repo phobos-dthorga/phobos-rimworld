@@ -332,7 +332,7 @@ public class CompRadio : ThingComp
                 : "PhobosRadio_StationInTouch".Translate(net.InTouchCount(parent).Named("INTOUCH"), pairs.Count.Named("TOTAL")));
         }
         sb.AppendLine();
-        sb.Append("PhobosRadio_StationAntenna".Translate(net.AntennaLabelFor(parent).ToString().Named("ANTENNA")));
+        sb.Append(net.AntennaLine(parent));
         sb.AppendLine();
         sb.Append(LinkText.ChannelsLine(net.ChannelsOf(parent)));
         // Radio 0.97.0: the SWR meter, for a set with a tuner of its own (the HF station).

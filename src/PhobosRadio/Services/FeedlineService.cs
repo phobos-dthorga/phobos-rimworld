@@ -70,6 +70,17 @@ public static class FeedlineService
         return null;
     }
 
+    /// <summary>Whether this amplifier stands in the cable from the station to any antenna on its coax (Radio 0.137.0): the cable is the
+    /// shortest way, so an amplifier on a longer loop is never in it. Reads the kept routes.</summary>
+    public static bool Carries(CompAmplifier amplifier, CompRadio station)
+    {
+        if (station.parent.TryGetComp<CompFeedlinePort>() is not { PipeNet: { } net } port) return false;
+        foreach (var antenna in AntennasOn(port))
+            if (antenna.parent.Spawned && Path(net, station.parent, antenna.parent, RadioMod.Settings.metresPerCell) is { } path && path.Amplifiers.Contains(amplifier))
+                return true;
+        return false;
+    }
+
     /// <summary>
     /// The cable between two things on the same net, or null when no cable path joins them: its coax as segments and the
     /// amplifiers on the way. Breadth-first over the net's cells, cardinal steps; endpoint footprints cost nothing. Kept per net

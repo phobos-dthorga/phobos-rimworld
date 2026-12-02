@@ -194,7 +194,7 @@ public static class RadioTalk
         if (best == null)
         {
             if (RadioFriends.Of(pawn)?.Friend is not { Dead: false, Destroyed: false, Faction: { } faction } friend || !FactionDoctors.Talks(faction)
-                || FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.StationEnds(map), faction) == null) return;
+                || FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map), faction) == null) return;
             friendName = friend.LabelShort;
             // The friendship grows by the night's company, as by a chat.
             RadioFriends.Chatting(pawn, rules.talkCompanyTicks);

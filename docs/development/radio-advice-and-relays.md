@@ -240,7 +240,8 @@ The owner's cards are 11 to 14 in [the cards as put](#the-cards-as-put).
   who can turn up later like any of its people) and the carer, who thinks better of the doctor.
 - **Cost, as built**: nothing each tick. A search runs only when a colonist found no colonist to help, at most once an hour for a map
   or a convoy (kept 2500 ticks), over the settlements within 100 tiles [A] of factions that would help now, allies first: one relay
-  chain search a station end until one reaches. A doctor is made at the next look of the colony (60 ticks), never during a stat read.
+  chain search a station end until one reaches (from Radio 0.137.0 one search from every antenna at once, and
+  [HF over the whole planet](radio-hf-planet.md)). A doctor is made at the next look of the colony (60 ticks), never during a stat read.
   **To measure with `scripts/perf.py`** when the owner says go.
 - **Not built**: another faction's help with the trade talks; the colony advising other factions in return; calling out an aircraft
   when advice is not enough.
@@ -251,6 +252,8 @@ The owner's cards are 11 to 14 in [the cards as put](#the-cards-as-put).
 a colonist's station or caravan radio reaches a town's radio, or a truck's at its gate, through any relays here; it needs nothing new of them.
 **Leaned on by the fleet's position beacons** (an idea, [the fleet on the air](radio-fleet-ideas.md#1-position-beacons-as-aprs-does-o-picked-the-agents-first-recommendation)):
 relays would carry vehicles' beacons as APRS digipeaters do.
+**Leaned on by HF across the planet** ([how a call finds its way](radio-hf-planet.md#how-a-call-finds-its-way)): a call tries relays
+near home first, now from every antenna at once, then HF straight; it needs nothing new of them.
 
 A relay passes a call on, so two radios that cannot reach each other can still talk. The owner's own examples: Hiddensoul works his
 base radio from bed with a hand-held, and the owner's Zastone set does the same (cross-band repeat).

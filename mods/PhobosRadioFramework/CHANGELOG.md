@@ -30,6 +30,34 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.137.0] - 2026-12-02 - Draft
+
+The owner's question and cards of 2 Dec 2026: HF is rarely used, other factions should be in its reach, and only one antenna seemed to
+count. Not yet tested in game.
+
+### Added
+
+- **Other factions can be called by HF anywhere on the planet**, while a band is open to them: calls, requests, check-ins, friends,
+  pictures, neighbours' news and requests, doctors and mechanics. Nothing looked past 100 tiles (3,000 km) before. Hostile listeners who
+  ambush a trader, and a prisoner's call to their people, still look only that far.
+- **The call menu says how a call would go, or why it cannot**: the distance, the band, the antenna and the line; or, in grey, that they
+  keep no radio, what is missing (an HF station, a Morse key, a colonist with a callsign), or about when a band opens.
+- **Morse carries a whole call to another faction** where speech is too weak. It needs a Morse key on the HF station and a caller with a
+  callsign, and takes about half a game hour to key. A convoy's HF set with a key can do it too.
+- **Each faction's oldest town is its main station**, with a far stronger HF transmitter and antenna than its other towns. For modders, a
+  settlement radio kit takes a main radio too.
+- **A Yagi beam turns to whoever you call before the call opens**, and stays there for a game hour.
+
+### Changed
+
+- **Every call uses the best of all your antennas.** The search took the first one that reached at all, tallest first, so a better antenna
+  further along never got its turn. A convoy now tries every HF set it has, too.
+- **The station's inspect text lists all its antennas**, and says each call uses the best. It named only one before.
+- **An amplifier the signal never passes through says so.** One on a longer loop of coax amplifies nothing, but still showed an output.
+- **The beacon monitor and listeners' cards look over the whole planet**, and through every HF antenna.
+- **The radio works out who is in reach a faction at a time**, through the game hour, where it worked out every faction in one tick. What
+  the sky does between two places is worked out once an hour and shared by every antenna. Still to be measured in the game.
+
 ## [0.136.3] - 2026-12-02 - Draft
 
 ### Fixed

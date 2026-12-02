@@ -29,13 +29,29 @@ public static class RadioFlare
 {
     private static bool? wasOn;
 
-    public static void Clear() => wasOn = null;
+    public static void Clear()
+    {
+        wasOn = null;
+        onTick = -1;
+    }
 
     /// <summary>Whether a solar flare is on, on the world or any map.</summary>
     static GameConditionDef? flareDef;
     static bool looked;
+    static int onTick = -1;
+    static bool onNow;
 
+    /// <summary>Asked for every sky path weighed, so looked up once a tick at most and kept for that tick (Radio 0.137.0).</summary>
     public static bool On()
+    {
+        int now = Find.TickManager.TicksGame;
+        if (onTick == now) return onNow;
+        onNow = LookNow();
+        onTick = now;
+        return onNow;
+    }
+
+    static bool LookNow()
     {
         if (!looked)
         {

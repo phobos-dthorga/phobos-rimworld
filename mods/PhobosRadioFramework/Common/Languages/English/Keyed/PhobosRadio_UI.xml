@@ -78,6 +78,7 @@
   <PhobosRadio_StationNoRadios>No hand-held radios worn on this map, and no vehicle with a radio.</PhobosRadio_StationNoRadios>
   <PhobosRadio_StationInTouch>In touch: {INTOUCH} of {TOTAL} radios.</PhobosRadio_StationInTouch>
   <PhobosRadio_StationAntenna>Antenna: {ANTENNA}</PhobosRadio_StationAntenna>
+  <PhobosRadio_StationAntennas>Antennas: {ANTENNAS} (each call uses the best)</PhobosRadio_StationAntennas>
   <PhobosRadio_AntennaBuiltIn>built-in whip</PhobosRadio_AntennaBuiltIn>
 
   <!-- The link-budget window and the station's Net tab. -->
@@ -124,6 +125,7 @@
   <!-- Linear amplifiers. -->
   <PhobosRadio_AmplifierNoStation>Raises a station's signal up to {RATED} W. Join it into the coax between a station and an antenna.</PhobosRadio_AmplifierNoStation>
   <PhobosRadio_AmplifierUnpowered>No power: signals pass through it unamplified.</PhobosRadio_AmplifierUnpowered>
+  <PhobosRadio_AmplifierBypassed>Amplifies nothing: the cable from {STATION} to its antennas goes a shorter way round it. Take that shorter way out, or move the amplifier into it.</PhobosRadio_AmplifierBypassed>
   <PhobosRadio_AmplifierOutput>Raises {STATION}'s signal to {OUTPUT} W (rated {RATED} W), on the antennas whose cable runs through it.</PhobosRadio_AmplifierOutput>
 
   <!-- Feedline ports. -->

@@ -52,10 +52,16 @@ public sealed class RadioEndpoint
     public CompYagi? Beam { get; init; }
 
     /// <summary>
+    /// Whether its beam is counted as turned to whoever it is weighed against (Radio 0.137.0; docs/development/radio-hf-planet.md): for a call
+    /// the colony makes or answers, as the operator turns the beam for it. A contact nobody turns a beam for hears it where it points.
+    /// </summary>
+    public bool Steered { get; internal set; }
+
+    /// <summary>
     /// Its antenna's gain on a band toward a bearing (degrees clockwise from north), in dBi (Radio 0.109.0): a beam's pattern off where it points
     /// (<see cref="Physics.BeamRule.GainDbi"/>), with its forward gain the antenna's own; every other antenna's gain alike every way.
     /// </summary>
-    public float GainToward(BandDef band, double bearing) => Beam == null ? GainOn(band)
+    public float GainToward(BandDef band, double bearing) => Beam == null || Steered ? GainOn(band)
         : (float)Physics.BeamRule.GainDbi(GainOn(band), Beam.Bearing, bearing, Beam.Props.halfPowerWidthDegrees, Beam.Props.frontToBackDb);
 
     /// <summary>How much of the colony's man-made noise this end's noise blanker cuts, in dB (Radio 0.86.0): 0 without one.</summary>

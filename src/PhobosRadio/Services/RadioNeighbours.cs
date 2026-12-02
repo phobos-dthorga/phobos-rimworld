@@ -87,7 +87,7 @@ public static class RadioNeighbours
         var rules = RadioRulesDef.Current;
         foreach (Map map in Find.Maps.Where(m => m.IsPlayerHome && RadioNet.For(m).Stations.Count > 0).InRandomOrder())
         {
-            if (FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.StationEnds(map)) is not { } link) continue;
+            if (FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map)) is not { } link) continue;
             Pawn? best = null;
             SkillDef? bestSkill = null;
             int bestLevel = rules.neighbourMinSkill - 1;
@@ -175,7 +175,7 @@ public static class RadioNeighbours
         if (settlement != null)
         {
             Map map = colonist.Map;
-            link = FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.StationEnds(map), faction) is { } reached
+            link = FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map), faction) is { } reached
                 && reached.Settlement == settlement
                 ? reached
                 : new FactionDoctorLink(faction, settlement, RadioRulesDef.Current.workableDb);

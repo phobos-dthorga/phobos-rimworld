@@ -16,17 +16,18 @@ namespace Phobos.Radio.Vehicles;
 /// faction that talks on the radio. The call is the colony's own (<see cref="RadioCallDialog"/>): a check-in, the logbook and a QSL card
 /// worked from the road, and a trader or help sent to the colony nearest the convoy.
 /// <para>Cost: nothing runs on its own. The button costs a look over the convoy's people while the convoy is selected; the search runs
-/// when the button is pressed, one relay chain search a faction and an end, each answer kept as the doctors' search keeps it (the rules'
+/// when the button is pressed, one search a faction over every end, each answer kept as the doctors' search keeps it (the rules'
 /// factionReachKeepTicks).</para>
 /// </summary>
 public static class ConvoyCalls
 {
-    /// <summary>Every end the convoy can call from: its VHF radio (or a hand-held), on a Datum's mast when one is up, then its HF set.</summary>
+    /// <summary>Every end the convoy can call from: its VHF radio (or a hand-held), on a Datum's mast when one is up, then every HF set
+    /// in it that can be worked.</summary>
     public static List<RelayNode> Ends(Caravan convoy)
     {
         var ends = new List<RelayNode>();
         if (ConvoyReachSource.ConvoyEnd(convoy, ConvoyRadio.Mast(convoy)) is { } vhf) ends.Add(vhf);
-        if (VehicleHf.ConvoyNode(convoy) is { } hf) ends.Add(hf);
+        ends.AddRange(VehicleHf.ConvoyNodes(convoy));
         return ends;
     }
 
@@ -59,10 +60,12 @@ public static class ConvoyCalls
         var links = new List<FactionDoctorLink>();
         List<RelayNode> ends = Ends(convoy);
         if (ends.Count == 0) return links;
+        // Radio 0.137.0: by Morse where a set has a key and the convoy's caller is practised.
+        ReachBy by = RadioMorse.Practised(Caller(convoy)) ? ReachBy.MorseThenDigital : ReachBy.Digital;
         foreach (Faction faction in Find.FactionManager.AllFactionsVisibleInViewOrder)
         {
             if (faction.IsPlayer || !FactionDoctors.Talks(faction)) continue;
-            if (FactionDoctors.ReachToTalk(convoy, convoy.Tile, () => ends, faction, digital: true) is { } link) links.Add(link);
+            if (FactionDoctors.ReachToTalk(convoy, convoy.Tile, () => ends, faction, by) is { } link) links.Add(link);
         }
         return links;
     }
@@ -101,8 +104,7 @@ public static class ConvoyCalls
         foreach (FactionDoctorLink link in InReach(convoy))
         {
             FactionDoctorLink chosen = link;
-            string label = "PhobosRadioCall_MenuCall".Translate(link.Faction.Name.Named("FACTION"), link.Settlement.LabelCap.Named("SETTLEMENT"),
-                LinkText.OutcomeLabel(RadioDiplomacy.Line(link)).Named("LINE")).Resolve();
+            string label = FactionCallText.Call(link, convoy.Tile);
             options.Add(new FloatMenuOption(label, () => Call(convoy, chosen)));
         }
         if (options.Count == 0) options.Add(new FloatMenuOption("PhobosRadioCall_MenuNone".Translate(), null));
