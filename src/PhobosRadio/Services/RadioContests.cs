@@ -145,6 +145,7 @@ public static class RadioContests
     /// </summary>
     public static void SittingEnded(Pawn pawn, int made)
     {
+        RadioOnAir.Release(pawn);
         if (Current is not { } run) return;
         Messages.Message("PhobosRadioContest_Sitting".Translate(pawn.LabelShort.Named("PAWN"), made.Named("MADE"), run.Contacts.Named("TOTAL"),
             run.Areas.Count.Named("AREAS"), run.Score.Named("SCORE")).Resolve(), new LookTargets(pawn), MessageTypeDefOf.NeutralEvent, historical: false);
@@ -163,7 +164,11 @@ public static class RadioContests
         op.skills?.Learn(SkillDefOf.Social, 20f);
         if (!run.Operators.Contains(op.LabelShort)) run.Operators.Add(op.LabelShort);
         var rules = RadioRulesDef.Current;
-        List<RadioEndpoint> ours = RadioNet.StationEndpoints(station, RadioMod.Settings.metresPerCell).ToList();
+        // Radio 0.138.0 (HP1): the antennas nobody else is on; with none, they listen and wait.
+        List<RadioEndpoint> ours = RadioNet.StationEndpoints(station, RadioMod.Settings.metresPerCell)
+            .Where(end => end.Bands.Any(def.bands.Contains) && RadioOnAir.UserOf(map, end, op) == null).ToList();
+        if (ours.Count == 0) return 0;
+        RadioEndpoint used = ours.MaxBy(end => end.Bands.Where(def.bands.Contains).Max(end.GainOn))!;
         var towns = Find.WorldObjects.Settlements.Where(st => st.Faction is { IsPlayer: false } f && SettlementRadios.HasRadio(f)
             && WorldPlaces.SameLayer(st.Tile, map.Tile) && !run.Worked.Contains(st.ID)).OrderBy(st => st.ID).ToList();
         int made = 0;
@@ -176,6 +181,7 @@ public static class RadioContests
                 if (LinkBudgetService.EvaluateHfWorld(end, map.Tile, RelayNode.SiteOf(map.Tile), far, town.Tile, theirs.SiteMetres, rules) is { InTouch: true })
                 {
                     through = true;
+                    used = end;
                     break;
                 }
             if (!through) continue;
@@ -185,6 +191,7 @@ public static class RadioContests
             made++;
         }
         run.Next += TownsATry;
+        RadioOnAir.Hold(op, used, def.bands.FirstOrDefault(used.Bands.Contains), TryTicks + RadioCallsOnTheGo.LookTicks);
         // The other contest stations, which no town stands for: as many as a talker of this skill works in half an hour while a band is open.
         if (made > 0 || AnyBandOpen(map, def))
         {

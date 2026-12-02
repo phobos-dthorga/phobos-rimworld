@@ -35,6 +35,12 @@ public static class FactionCallText
         {
             if (faction.IsPlayer || faction.defeated || reached.Contains(faction) || faction.HostileTo(Faction.OfPlayer)) continue;
             if (!Find.WorldObjects.Settlements.Any(town => town.Faction == faction)) continue;
+            if (RadioDiplomacy.WaitsFor(map, faction, caller) is { } wait)
+            {
+                string busy = "PhobosRadioCall_WhyAntennaBusy".Translate(wait.Antenna.Named("ANTENNA"), wait.Who.LabelShort.Named("PAWN")).Resolve();
+                yield return new FloatMenuOption("PhobosRadioCall_MenuCannot".Translate(faction.Name.Named("FACTION"), busy.Named("WHY")).Resolve(), null);
+                continue;
+            }
             (OutOfReach why, int inTicks) = HfOutlook.WhyNot(map, faction, caller);
             string text = why switch
             {

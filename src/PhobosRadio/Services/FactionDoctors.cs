@@ -323,6 +323,30 @@ public static class FactionDoctors
         return WorkOut(key, tile, froms(), rules);
     }
 
+    /// <summary>The searches round antennas others are on (Radio 0.138.0, HP1), kept a rare tick; the key's last part says which are free.</summary>
+    private static readonly Phobos.Framework.Persistence.TickCache<(Map Map, Faction Faction, ReachBy By, int Which), FactionDoctorLink?> around = new(EndsKeepTicks, 128);
+
+    /// <summary>
+    /// The best way to a faction through the antennas nobody else is on (Radio 0.138.0, HP1; <see cref="RadioOnAir"/>), for a call whose own best
+    /// antenna is taken: by voice, else by what <paramref name="by"/> adds, as <see cref="ReachToTalk"/>. Null when none reaches.
+    /// </summary>
+    public static FactionDoctorLink? ReachAround(Map map, Faction faction, ReachBy by, Pawn? caller)
+    {
+        List<RelayNode> free = RadioOnAir.Free(map, CallEnds(map), caller);
+        if (free.Count == 0) return null;
+        // Which are free, not only how many: one may be let go as another is taken.
+        int which = free.Count;
+        foreach (RelayNode end in free) which = Gen.HashCombineInt(which, end.End.Cell.GetHashCode());
+        var key = (map, faction, by, which);
+        if (around.TryGet(key, out FactionDoctorLink? kept)) return kept;
+        RadioRulesDef rules = RadioRulesDef.Current;
+        FactionDoctorLink? found = SearchVoice(map, map.Tile, free, rules, faction, forHelp: false);
+        if (found == null && by == ReachBy.MorseThenDigital) found = SearchMorse(free, rules, faction);
+        if (found == null && by != ReachBy.Voice) found = SearchDigital(free, rules, faction);
+        around.Set(key, found);
+        return found;
+    }
+
     /// <summary>One search, its answer kept. A voice search looks near home through the relays and over the planet by HF; the others look only for
     /// what they add.</summary>
     private static FactionDoctorLink? WorkOut((object origin, Faction? only, bool forHelp, ReachBy by) key, PlanetTile tile, IReadOnlyList<RelayNode> ends,

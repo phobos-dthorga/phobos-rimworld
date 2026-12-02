@@ -185,6 +185,7 @@ public static class RadioNeighbours
             : "PhobosRadioLog_NeighbourAccepted".Translate(colonist.LabelShort.Named("COLONIST"), faction.Name.Named("FACTION")).Resolve();
         RadioLog.Add(RadioLogKind.Neighbour, accepted, link == null ? default : RadioQsl.ContactOf(link));
         if (link != null) RadioQsl.Worked(link, colonist, colonist.Map.Tile, QslContact.Neighbour);
+        if (link != null) RadioCallSetup.Answer(colonist, link, ticks);
     }
 
     /// <summary>A tick of the call: the colonist gains a little of the skill and of Social (the rules' rates).</summary>
@@ -200,6 +201,7 @@ public static class RadioNeighbours
     public static void Ended(Pawn colonist, bool done)
     {
         if (CallOf(colonist) is not { } call) return;
+        RadioOnAir.Release(colonist);
         callFaction.Remove(colonist);
         callSkill.Remove(colonist);
         // Radio 0.121.0 (RN25): traffic passed on earns with both factions instead.

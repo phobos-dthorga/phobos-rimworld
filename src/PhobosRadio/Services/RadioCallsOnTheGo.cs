@@ -200,6 +200,7 @@ public static class RadioCallsOnTheGo
     {
         calls.Remove(call);
         if (call.caller == null) return;
+        RadioOnAir.Release(call.caller);
         if (call.Needs.Close) SplitAttention.End(call.caller, AttentionKey);
         if (call.Needs.TakesChannel && call.caller.Map != null) RadioNet.For(call.caller.Map).MarkDirty();
         if (!done && !string.IsNullOrEmpty(why) && call.SaysDropped)

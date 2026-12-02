@@ -1,6 +1,6 @@
 # HF across the planet, on the best antenna (2 Dec 2026)
 
-**Status (2 Dec 2026):** the main plan is built in Radio Framework 0.136.3 and 0.137.0; the four extras are designed here, not built. Nothing is tested in game.
+**Status (2 Dec 2026):** the main plan is built in Radio Framework 0.136.3 and 0.137.0; of the four extras, HP1 is built in 0.138.0. Nothing is tested in game.
 
 The owner, 2 Dec 2026: **"It looks as if HF is rarely used right now in the game? I want other factions to be contactable via HF and the
 like ^ ^ Also, it appears right now that the closest antenna to the base station is only taken into account? We need to change that while
@@ -157,6 +157,10 @@ Each is designed here as far as its first slice. Figures are the agent's, to set
   farms earn their place. **Outside**: nothing. **Risk: low.**
 - Hand-helds and the colony's own VHF net are left alone: that is what a repeater's channels already count.
 - **Cost**: one look in a short list when a call is looked for.
+- **As built (0.138.0)**: calls to other factions, neighbours' calls accepted, contests and expeditions hold their HF antenna while they
+  last. A call whose best antenna is taken goes through the best free one; with none, the menu names the antenna and who is on it. News,
+  the trade net, pictures and a doctor's advice do not hold one [A], as nobody sits at them for long. Nothing is saved: a contest holds its
+  antenna again at its next half hour. A second search runs only for a call whose antenna is taken, kept 250 ticks.
 
 ### HP2. Scheduled calls
 
@@ -189,4 +193,4 @@ Each is designed here as far as its first slice. Figures are the agent's, to set
 
 - **Outside the game**: `HfSearchRuleTests` (the bound holds, the search misses nothing), `test_ticking_comps_tick.py` (nothing of ours
   waits for a tick it never gets; it also found the shower trailer's water heater, D'thorga Framework 0.402.1).
-- **In the game**: rows 990 to 995 and, now that the beam turns, 893 of the [in-game list](in-game-test-pass.md).
+- **In the game**: rows 990 to 996 and, now that the beam turns, 893 of the [in-game list](in-game-test-pass.md).

@@ -30,6 +30,16 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.138.0] - 2026-12-02 - Draft
+
+The extras the owner chose with HF across the planet (2 Dec 2026). Not yet tested in game.
+
+### Changed
+
+- **An HF antenna carries one call at a time** (the owner's card, "One call per antenna"). While somebody calls a faction, answers a
+  neighbour, or works a contest or an expedition on it, the next call goes through the next-best free antenna, or the menu says who is on
+  it. Hand-helds and VHF are not affected.
+
 ## [0.137.0] - 2026-12-02 - Draft
 
 The owner's question and cards of 2 Dec 2026: HF is rarely used, other factions should be in its reach, and only one antenna seemed to
