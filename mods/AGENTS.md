@@ -42,13 +42,11 @@ for word; the root's rules apply here too.
 
 ## Upgrades and pictures
 
-- **An upgrade and the building's picture agree, both ways** (owner, 3 Dec 2026, of a lattice tower offered on a dipole that showed
-  none: "The tower and any like it should resemble visually what the upgrades can offer and vice versa. It's disingenious otherwise";
-  and "Make it an AGENTS rule"). **What an upgrade adds that could be seen from outside is drawn on the building once it is fitted**:
-  a taller tower stands taller, another antenna is on the mast, wires in the ground are on the ground. **The window that offers it
-  shows that picture before it is ordered**, and its words describe this building, not a family it belongs to. An upgrade whose part
-  cannot be drawn yet waits for its picture, and a picture never shows gear the building does not have. Gear inside a case (a filter,
-  a computer) needs no picture.
+- **An upgrade and the picture agree, both ways, is a shared rule** (owner, 3 Dec 2026, first stated here):
+  `external/phobos-modkit/rules/designs.md`, read before adding or changing an upgrade.
+- **Here, a building's upgrades are drawn by `PhobosUpgradeLooksExtension`**, or by the building itself through `IPhobosUpgradePicture`,
+  and the Upgrades window then shows them by itself (`docs/framework-modding.md`, "Upgrades that show"). What does not match yet is
+  listed in `docs/development/radio-upgrades-review.md`.
 
 ## Versions, changelogs and READMEs
 

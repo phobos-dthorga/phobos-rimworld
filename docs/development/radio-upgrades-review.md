@@ -19,7 +19,7 @@ unless it says the page itself was opened; **each figure is read at its source b
 
 - **Slices 1 and 2 are built, and none of it is tested in game.**
 - **Every row is chosen, and each slice is built when the owner says so** ([build order](#build-order-a-each-slice-on-the-owners-word)).
-- **An upgrade that would be seen on the building is drawn on it**, and one that is not seen is not offered as if it were (the owner, 3 Dec 2026; the rule is in `mods/AGENTS.md`). New carried things (RU32 to RU34) need pictures, and the paid picture credit has run out, so they wait.
+- **An upgrade that would be seen on the building is drawn on it**, and one that is not seen is not offered as if it were (the owner, 3 Dec 2026; a shared rule for every game since the same day, `rules/designs.md` in phobos-modkit). New carried things (RU32 to RU34) need pictures, and the paid picture credit has run out, so they wait.
 - **No row puts the player's people or things at risk**, so none needs a setting of its own by the shared rule. Each only adds or helps, except RU17, which changes what a built
   upgrade does (it helps more).
 - **No faster-than-light radio is offered.** RimWorld's world has none, and it would end the game the radio plays: reach, relays, satellites and the sky.
