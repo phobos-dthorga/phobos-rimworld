@@ -371,7 +371,8 @@ gravship travel. Built, not yet tested in game.
 - **The weight** is the materials' own: 0.5 kg a steel, 0.6 kg a component. Fitted upgrades add theirs through Framework 0.410.0.
 - **Agent defaults, for the owner to revise**: nothing is lost in a move; taking one down is 300 to 500 work, the mast 600 and the beam 2,000; putting it up is the game's
   own 150 for anything packed, however tall; a packed wire antenna is drawn as its mast in a crate (`PackedWireAntenna`).
-- **Not in this piece**: stations, amplifiers and radar. They could take the same few lines.
+- **Stations and amplifiers too, from Radio 0.156.0** (the owner's yes the same day): the same few lines. A station's battery, charge, standing orders and tune-up are saved on its own
+  comps, so they go with it. Uninstalling is 600 work for a station and 300 for an amplifier [A]. **Radar still does not pack up.**
 
 ## Build order [A]
 

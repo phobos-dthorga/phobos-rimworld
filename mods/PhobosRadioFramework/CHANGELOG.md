@@ -23,6 +23,19 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The README is slimmer**: what the mod needs, its real gotchas, what it adds with its figures, its settings and links; the
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
+## [0.156.0] - 2026-12-03 - Draft
+
+Stations and amplifiers pack up too (the owner's word of 3 Dec 2026, for camps and gravships). Not yet tested in game.
+
+### Added
+
+- **The radio desk, the radio terminal, the HF station and both amplifiers can be moved**, as the antennas can: Reinstall for another spot on the map, Uninstall to pack one up.
+- **A station keeps all it has**: its upgrades, its battery and the battery's charge, its standing orders and a tune-up.
+
+### Save compatibility
+
+- Safe to add to a running colony; stations already standing can be moved too. Nothing new is saved.
+
 ## [0.155.0] - 2026-12-03 - Draft
 
 Antennas that look up at the sky, ready for their pictures (the owner's word of 3 Dec 2026). Not yet tested in game.

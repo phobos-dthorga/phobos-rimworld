@@ -16,7 +16,14 @@
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <designationCategory>PhobosRadio_Architect</designationCategory>
     <tickerType>Rare</tickerType>
+    <!-- Radio 0.156.0 (the owner's word of 3 Dec 2026): packs up and moves with its upgrades, its battery's charge and its standing orders, as the
+         antennas do (Antennas.xml says how the weight is worked out). -->
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
     <building>
+      <uninstallWork>300</uninstallWork>
       <destroySound>BuildingDestroyed_Metal_Small</destroySound>
     </building>
   </ThingDef>
@@ -34,6 +41,7 @@
       <MaxHitPoints>100</MaxHitPoints>
       <WorkToBuild>1000</WorkToBuild>
       <Flammability>0.4</Flammability>
+      <Mass>21.2</Mass>
     </statBases>
     <costList>
       <Steel>40</Steel>
@@ -82,6 +90,7 @@
       <MaxHitPoints>140</MaxHitPoints>
       <WorkToBuild>1800</WorkToBuild>
       <Flammability>0.4</Flammability>
+      <Mass>43</Mass>
     </statBases>
     <costList>
       <Steel>80</Steel>

@@ -48,8 +48,16 @@
       <MaxHitPoints>200</MaxHitPoints>
       <WorkToBuild>2500</WorkToBuild>
       <Flammability>0.6</Flammability>
+      <Mass>63</Mass>
     </statBases>
+    <!-- Radio 0.156.0 (the owner's word of 3 Dec 2026): packs up and moves with its upgrades, its battery's charge and its standing orders, as the
+         antennas do (Antennas.xml says how the weight is worked out). -->
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
     <building>
+      <uninstallWork>600</uninstallWork>
       <destroySound>BuildingDestroyed_Metal_Big</destroySound>
     </building>
     <costList>
