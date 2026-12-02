@@ -1,0 +1,223 @@
+# Talking to orbit: antennas, sets and satellites (3 Dec 2026)
+
+**Status (3 Dec 2026):** designed, and wanted soon. SG1 to SG15 are all to be built; none is yet. Slice 1 comes first, and its parts ship together.
+
+The owner, 3 Dec 2026: **"We need gear/upgrades/equipment/etc that makes it easier to talk with orbital bodies!"** Then, to the agent's ten
+suggestions and its question whether antennas should hear differently overhead: **"I want all of these built! Regarding your question on
+whether antennas hear differently overhead, I only want the more realistic option, whatever that would be, especially if the player has opted
+for such in their settings. But please record all of these as something to be built, and soon at that"** [O].
+
+Marks: [O] the owner's words; [A] authored by the agent, for the owner to revise; [C] read in our code; [G] read in the game's code; [S] from
+a source, listed at the end. The rules of the radio apply (`src/PhobosRadio/AGENTS.md`): performance first, and one link budget decides every
+contact.
+
+## Read this first
+
+- **The colony has no antenna it can point at the sky.** Every VHF and UHF antenna looks along the ground, and the only Yagi is for HF.
+- **Real antennas of that kind hear poorly overhead**, and the more gain they have along the ground, the worse it gets. Our sums ignore that
+  today. The owner wants it real.
+- **So the overhead rule (SG1) and the first sky antennas (SG2 to SG4) ship in the same version.** SG1 alone would take the geostationary
+  satellite away from every home.
+- **The geostationary satellite is the hard one**, about 38,000 km off. In low orbit the 2 m band is easy already; 70 cm is not.
+- **Orbit bounce needs more than gear**: the towns must turn their beams up as well (SG5).
+
+## What was found
+
+Worked out by the agent on 3 Dec 2026 from the shipped figures [C], outside the game. **Nothing here was tested in play.** Each figure is the
+decibels to spare for FM voice, the worse of the two directions, with 20 m of today's coax, no local noise, and the satellites as shipped.
+**6 is the least that counts as in touch, and 15 is clean** [C].
+
+| Set | 2 m, low orbit, overhead | 2 m, low orbit, 5° up | 70 cm, low orbit, overhead | 70 cm, low orbit, 5° up | 70 cm, geostationary, 40° up |
+| --- | --- | --- | --- | --- | --- |
+| **As built today** | | | | | |
+| Hand-held | 24 | 7 | 15 | −7 | −7.7 |
+| VHF desk, mast with the longer collinear | 31 | 14 | 20 | −2 | 1.5 |
+| The best today: radio terminal, tracking, 100 W amplifier, that mast | 34 | 21 | 24 | 10 | **5.0** |
+| **The same sets with SG1** | | | | | |
+| Hand-held, tilted at the satellite by hand | 21 | 4 | 12 | −10 | −10.7 |
+| VHF desk, mast with the longer collinear | 12 | 10 | 1 | −5 | −15.5 |
+| The best today | 16 | 18 | 5 | 7 | **−12.0** |
+| **New gear, with SG1** (a desk with its preamplifier and tracking) | | | | | |
+| Sky antenna (SG4) | 31 | 18 | 20 | 7 | −0.5 |
+| Tracking beam (SG2) | 40 | 27 | 29 | 16 | **8.5** |
+| Tracking beam, antenna preamplifier (SG3), 100 W amplifier | 43 | 30 | 34 | 21 | **14.5** |
+| Satellite dish (SG9), antenna preamplifier, the desk's own 25 W | 51 | 38 | 42 | 29 | **16.5** |
+| Hand-held with the hand-pointed beam (SG8) | 31 | 14 | 22 | 0 | −0.7 |
+| Satellite manpack (SG6), a 70 cm set | none | none | 31 | 18 | **10.0** |
+| Satellite dome on a vehicle (SG7) | 38 | 25 | 28 | 15 | **8.0** |
+
+- **A correction to what the owner was first told**: the best set today was given as about 6 dB, just in touch. Coax loses more on 70 cm than
+  that sum took (2.8 dB for 20 m, not 1.6), so it is **5, just short**. A shorter cable run brings it back to 6.
+- **A short whip beats a tall collinear for the sky.** With SG1 a desk on its plain whip has 13 to spare overhead on 2 m, and on the mast that
+  is 6 dB better along the ground it has 12.
+- **The bounce** [C: `EmeRule`, 1,000 m² at 400 km; an ordinary industrial town's 50 W and 3 dBi; weak-signal digital on 2 m; out / back, 6
+  needed both ways]:
+
+| The object's height at both ends | Today: 400 W and the mast | Tracking beam, SG3, 400 W, and the town's beam turned up (SG5) | The bounce array (SG11) instead of the beam |
+| --- | --- | --- | --- |
+| 75° | −3 / −10 | 12 / 10 | 18 / 16 |
+| 60° | −5 / −12 | 10 / 8 | 16 / 14 |
+| 45° | −8 / −15 | 7 / 5 | 13 / 11 |
+| 30° | −13 / −20 | 2 / −1 | 8 / 5 |
+
+So today a bounce with an ordinary town does not open on 2 m. Stronger towns (spacer, the Empire, a faction's main station) were not worked
+out. These figures leave out any polarisation loss and what the sky's noise costs on 2 m.
+
+## What gets built
+
+Each row answers the four questions of the shared rule on designs: what it **lets** the player do, what it **stops**, how it **changes** what
+they do, and what **notices**.
+
+### The rule
+
+| Row | What | Lets, stops, changes, notices |
+| --- | --- | --- |
+| **SG1** | **Antennas hear by direction, up as well as round** [O: the realistic option only]. Three parts, below: the shape of an antenna's gain in height, its polarisation, and the quiet of the sky | **Lets** a sky antenna be worth building. **Stops** a mast reaching satellites high overhead on 70 cm, and any home reaching the geostationary one without a sky antenna. **Changes** what is built: one antenna for the ground, another for the sky. **Notices**: every link to and from orbit, satellite mail, the passes window, the link sheet |
+
+- **The shape.** For an upright antenna, the form of Recommendation ITU-R F.1336-5: its average side-lobe pattern for antennas that are alike
+  all round [S1]. The half-power width in height is 107.6° × 10^(−gain ÷ 10): 108° at 0 dBi, 54° at 3 dBi, 27° at 6 dBi. Inside it the gain
+  falls by 12 × (angle ÷ width)² dB; outside it follows the recommendation's side-lobe line, with its k of 0.7 for ordinary antennas. **It is
+  stated for 400 MHz to 70 GHz; using it on 2 m is ours** [A].
+- **Antennas that are pointed** (the beam, the dish, the array, the manpack's, the dome, a town's beam) have their full gain where they point.
+  Off it, `BeamRule`'s shape [C], as the HF Yagi has.
+- **A hand-held is tilted by whoever holds it**, as real operators do, so it loses nothing to the shape [A].
+- **HF dipoles** use the rule they already have toward a height (`Skywave.ElevationDb` [C]), on 20 m and up, where HF crosses to orbit.
+- **Polarisation.** Our satellites send circular [A], as many real ones do, so that their tumbling matters less. A straight (linear) antenna
+  catches half of it: **3 dB lost** [S2]. The sky antenna, the beam, the dish, the array, the manpack's and the dome are circular and lose
+  nothing. The hand-pointed beam is linear, as the common real one is.
+- **The quiet sky.** A receiver's floor is taken at 290 K, the warm ground's [C]. An antenna looking up hears the sky instead. Recommendation
+  ITU-R P.372 maps it at 408 MHz and has it fall as the frequency to the power 2.75 [S3], so on 2 m it is about 17 times as hot as at 408 MHz.
+  **A quiet preamplifier therefore pays on 70 cm, and hardly on 2 m.** To be set from the maps when built; until then 70 K on 70 cm for an
+  antenna pointed up, as some warm ground always leaks in, and 400 K on 2 m [A]. **The sums above leave this out**: receiving is a little
+  better than they say on 70 cm, and a little worse on 2 m. Satellites look down at a warm planet, so theirs stays 290 K.
+- **Always on, with no simpler version** [O, as the agent reads "I only want the more realistic option"]. The radio's rule agrees: settings
+  never change who hears whom. [One question](#choices) asks whether the simplest depth should keep today's.
+- **Where it is told**: the link sheet gains a line for the antenna's gain toward that height, and one for polarisation. The passes window says
+  when a station's antenna looks only along the ground and a sky antenna would hear the pass better.
+- **What must still work afterwards** [A]: **aircraft through the geostationary satellite** (RV3 [C], about 10 dB to spare today). Real
+  aircraft carry an antenna of its own on their back for this, so the aviation radio gets a separate gain toward the sky, 2 dBi circular, and
+  keeps what it has. **An orbital home** is taken to aim its antennas at the planet, as satellites do.
+
+### At home
+
+| Row | What | Figures [A unless marked] | Lets, stops, changes, notices |
+| --- | --- | --- | --- |
+| **SG2** | **The tracking beam**: two crossed Yagis (2 m and 70 cm) on a mount that turns and tilts, on a low mast. It follows a pass across the sky, and rests on the geostationary satellite between passes | 12 dBi circular, about 45° wide, both bands. A real folding crossed Yagi for UHF satellites is 12 dBic [S4] | **Lets** a home hold the geostationary satellite, and 70 cm from horizon to horizon. **Stops** nothing: the ground antenna beside it goes on, as a station already takes its best. **Changes** a pass from a figure into something to watch. **Notices**: anyone on the map; its station's pane |
+| **SG3** | **The antenna preamplifier**: an upgrade for the tracking beam, the sky antenna, the dish and the array. It boosts what arrives before the cable weakens it | Noise figure 1 dB, gain 20 dB, so on receive the cable and the station's own receiver hardly matter. Sending is unchanged. It takes the place of the desk's preamplifier, never added to it | **Lets** the antenna stand far from the desk. **Changes** where it is put: far from the generators. **Notices**: the coax view's figures |
+| **SG4** | **The sky antenna** (an "eggbeater"): two crossed loops on a short pole, no moving parts, cheap | 3 dBi circular toward the whole sky, both bands. The fall toward the horizon is to be set when built; the sums take none | **Lets** an early colony use every low satellite well. **Stops** short of the geostationary one. **Notices**: the passes window |
+| **SG9** | **The satellite dish**, 3 m across, on a mount that turns and tilts. 3 × 3 cells | By the aperture formula at 55%: 20 dBi on 70 cm, 10.6 on 2 m | **Lets** a clean geostationary line on the desk's own 25 W, and the most mail in a pass. **Changes** where a colony puts its best radio site. **Notices**: the map. It is DL20 of [data over the radio](radio-data-links.md), with DL54's turning |
+| **SG10** | **Low-loss coax**: a second, dearer cable, laid as the first is | 2.67 dB a 100 m at 150 MHz, from a common half-inch cable's data sheet [S5], against today's 8 at 146 [C]. It saves 1.9 dB in 20 m on 70 cm | **Lets** long runs, for every antenna. **Changes** upgrading: the cable is a choice again. **Notices**: every link through it |
+| **SG11** | **The bounce array**: four long beams on one mount, for 2 m | 18 dBi, about 22° wide | **Lets** bounces hold when the object is lower, so far more of the planet is open. **Stops** nothing. **Notices**: far towns, whose cards and requests come by it |
+
+**SG5. Towns turn their beams up for a bounce** [A]. A town already points a 12 dBi beam at a satellite (`SettlementRadios.EndTowardSky` [C]),
+but a bounce asks for its ground antenna (`RadioEme` calls `FactionDoctors.EndOf` [C]). It takes the sky end too. **The player guide says of
+bounces that "a Yagi and an amplifier help a great deal"**, and today there is no Yagi for VHF or UHF: that line is put right in the same change.
+
+### On the road
+
+| Row | What | Figures [A unless marked] | Lets, stops, changes, notices |
+| --- | --- | --- | --- |
+| **SG6** | **The satellite manpack**: a 70 cm set carried on the back, with a folding crossed Yagi on a tripod. Worn in the belt slot, as the HF manpack is. It works only at rest: in a caravan that has stopped, or for a wearer standing still | 20 W, noise figure 3 dB, 12 dBi circular (the real folding antenna's [S4]) | **Lets** a caravan call home from a third of the planet, at any hour. **Stops** being used on the move. **Changes** how far a caravan dares to go. **Notices**: calls to factions, advice and evening calls home, which already ask what a caravan's radio reaches |
+| **SG7** | **The satellite dome**: a fitting for land vehicles and boats, steadied so that it stays aimed while moving. Beside the dual-band radio, which it needs | 9 dBi circular, noise figure 3 dB, the dual-band radio's 25 W. About a metre across, so it takes a roof or a mast | **Lets** a convoy or a boat use the geostationary satellite while moving. **Stops** small vehicles with no room for it. **Changes** what a command vehicle is. **Notices**: reach home, and crewless trucks driven through relays |
+| **SG8** | **The hand-pointed beam**: a light folding Yagi held in the hand, for a hand-held | 10 dBi, linear, both bands. Its user does nothing else meanwhile | **Lets** a 70 cm hand-held work most of a pass. **Stops** short of the geostationary satellite, until SG12. **Changes** what a lone traveller carries. **Notices**: a caravan's radio |
+
+**A flat vehicle antenna was weighed and set aside as the main one.** A real low-profile one for vehicles on the move is 3 dBic straight up,
+−0.5 at 45° and −3.5 at 20° [S6]. By the same sums that is about −2 to our geostationary satellite, and about 15 to SG12's. So it belongs
+**with SG12**, as the small vehicles' choice.
+
+### In orbit, and who is up there
+
+| Row | What | Figures [A unless marked] | Lets, stops, changes, notices |
+| --- | --- | --- | --- |
+| **SG12** | **The big-antenna geostationary satellite**: a late-game payload whose dish unfolds in orbit like an umbrella | 30 dBi (a dish of about 10 m on 70 cm; a real one for telephones held in the hand is 22 m [S7]), 50 W. A dish that size lights only a small spot, so real ones throw many spots at once. Ours covers the same third of the world as the first one | **Lets** a plain 70 cm hand-held reach it with about 6 dB, and with about 16 through the hand-pointed beam. **Stops** nothing. **Changes** every traveller's reach: the far end of the radio's road. **Notices**: every UHF set in view |
+| **SG13** | **The big dish may not open fully at first**, as a real one did not [S7] | One launch in ten. It works as an ordinary geostationary one until it opens, always within 15 days | **Changes** a launch into a story. **Notices**: a letter each way |
+| **SG14** | **Hail a passing trade ship from your own station.** Right-click a station, then **Hail** and the ship's name. The link budget decides, the ship standing overhead at the orbit's height | The ship: 50 W, 6 dBi circular, on 2 m and 70 cm. In touch, you trade as at the console. **A station that looks at the sky hears a ship coming first**: up to 6 hours before, by how much it has to spare, with what kind of trader it is | **Lets** a colony trade with ships with no comms console, and get its goods ready. **Stops** nothing: the console works as before. **Changes** what a sky antenna is for, besides satellites. **Notices**: a letter, the Log tab, a QSL card from the ship's operator |
+| **SG15** | **Children talk to the crew** (RN39 of [life on the air](radio-life-on-the-air.md); needs Biotech). While a ship is in touch, a child asks it questions, as schools do with the International Space Station in a pass of about ten minutes | Once a ship; a large boost to learning | **Lets** a pass be an event for children. **Notices**: the child's learning and memory, the Log tab |
+
+**What the game does for SG14** [G]: `TradeShip.TryOpenComms` opens the trade window for a negotiator and asks nothing of the console itself, so
+a station may call it. Goods still come from near a trade beacon, as today. Holding an arrival back for the early word would follow the raid
+warning's way (`Patch_Storyteller_TryFire_RaidWarning` [C]); the arrival's own code was not read.
+
+## The order
+
+**Soon** [O: "and soon at that"]. Each slice is its own commit with its own test rows; the cut into slices is the agent's [A].
+
+| Slice | What | Why there |
+| --- | --- | --- |
+| **1** | SG1 with SG2, SG3, SG4 and SG5 | The realistic rule and what answers it, together. **Never SG1 alone** |
+| **2** | SG6, SG7, SG8 | Changes play the most for convoys and boats |
+| **3** | SG9, SG10, SG11 | The dish can share its mount, its turning and its art with the microwave dishes of [data over the radio](radio-data-links.md), slice 4, so it follows them |
+| **4** | SG14, SG15 | People in orbit to talk to |
+| **5** | SG12, SG13, with the flat vehicle antenna | The late game |
+
+**It meets work under way.** The microwave slice of data over the radio is being built now, in some of the same code. Slice 1 starts once that
+is committed, or by agreement with its session.
+
+## Where it goes in the code
+
+| Part | Where | Note |
+| --- | --- | --- |
+| The shape in height, polarisation, sky noise | A new game-free rule in `src/PhobosRadio/Physics/`, with tests against the recommendation's own figures | One place, read by every link |
+| The height of the far end | `SpacePath.NodeMetres` gives it for a moving satellite only | The geostationary one, an orbital home and a trade ship need it too |
+| A pass's take | `SatelliteSky` works a link out as if overhead, and `SkyPass` shifts it by distance along the arc. With SG1 the gain changes along the arc as well | **The mail, the passes window and the sky arc must use the same rule**, or they will disagree with calls |
+| Which antenna a station uses | `FactionDoctors.StationEnds`, whose callers take the best of a station's antennas for each link | A sky antenna counts for little along the ground |
+| The turning mount | `CompYagi` turns round. The sky needs a tilt as well | Shared by the beam, the dish and the array |
+| Towns' beams | `SettlementRadios.EndTowardSky` | SG5 |
+| Away from home | `VehicleRadios`, `CaravanRadios`, `HomeReach`, `FlightRadio` | SG6 to SG8, and the aircraft's own sky gain |
+
+## Cost
+
+| What | When it runs | Cost |
+| --- | --- | --- |
+| SG1 | When a link to orbit is worked out, as now | A few logarithms more for each. Links along the ground: none |
+| A pass's take (SG1) | As now: once, and again when the link, the lap or the setting changes | About twice today's few hundred sums |
+| The turning mounts | The aim once a rare tick, from the clock; drawn each frame only while on screen | One sum and one picture, as the HF Yagi |
+| SG6 to SG8 | When a caravan's or a vehicle's reach is asked, as now | One more set to weigh |
+| SG14 | When a ship comes, and when somebody asks | One link budget for each station antenna |
+
+**Nothing runs every tick.** Slice 1 is measured with `python scripts/perf.py` before and after (ask the owner first).
+
+## Risk
+
+| What | What can be lost | Grade | Setting |
+| --- | --- | --- | --- |
+| SG1 | Reach a colony has now: satellites high overhead on 70 cm, and the geostationary one. Nothing is destroyed, and SG2 or SG4 gives it back. **The changelog must say so at the top** | Low | None: the owner wants only the realistic one |
+| SG13 | Some days of a satellite's best | Low | Under the built **Satellites age** |
+| The rest | Nothing beyond its own cost | None | None |
+
+## Art
+
+In-world art is paid, on the owner's word. The tracking beam, sky antenna, dish, array, manpack, dome and big satellite each need a picture, at
+about US$0.12 for two tries: **about US$0.85 for all seven**. The beam, dish and array need the part that turns apart from its stand. The
+hand-pointed beam and the antenna preamplifier need icons only. **Not yet approved.**
+
+## Choices
+
+- **The owner's** [O]: all of it built, and soon; the realistic way for antennas overhead, and only that.
+- **The agent's, for the owner to revise** [A]: every figure so marked; the slices and their order; satellites sending circular; the hand-held
+  tilted; the sky's temperatures; the aircraft's own sky gain; the manpack only at rest; the dome needing the dual-band radio; the big satellite
+  covering what the first one does; SG13 altogether; the console going on beside SG14.
+- **Waiting on the Decisions page**: whether the simplest depth of play keeps today's antennas (lean: no), and whether trade ships are heard
+  coming (lean: yes, up to 6 hours before).
+
+## Sources
+
+Read on 3 Dec 2026. What they say is theirs; every use made of it here is ours, and none of them endorses it.
+
+- **S1.** ITU-R, [Recommendation F.1336-5](https://www.itu.int/dms_pubrec/itu-r/rec/f/R-REC-F.1336-5-201901-I!!PDF-E.pdf) (January 2019),
+  recommends 2.2 and 2.3: the average side-lobe pattern of omnidirectional antennas, its half-power width, and k.
+- **S2.** AMSAT (the Radio Amateur Satellite Corporation), ["For Beginners"](https://www.amsat.org/wordpress/xtra/Getting%20Started%203.pdf):
+  circular against linear, about 3 dB. Read as a search result's extract only.
+- **S3.** ITU-R, [Recommendation P.372-15](https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.372-15-202109-I!!PDF-E.pdf) (September 2021),
+  section 4.1: the 408 MHz sky maps and equation 14. The maps' own values were not read off.
+- **S4.** L3Harris, [RF-3081-AT001 antenna](https://www.l3harris.com/sites/default/files/2020-07/cs_tc_datasheet_rf-3081-at001_data_sheet.pdf):
+  a folding crossed Yagi, 240 to 380 MHz, 12.0 dBic, 2.95 kg.
+- **S5.** CommScope, [LDF4-50A data sheet](https://zh.commscope.com/globalassets/digizuite/115611-p360-ldf4-50a-external.pdf): 2.67 dB a 100 m
+  at 150 MHz and 4.75 at 450. Read as a search result's extract only.
+- **S6.** L3Harris, [12006-9096-0X vehicular antenna](https://www.l3harris.com/sites/default/files/2020-11/cs-tcom-12006-9096-0x-vehicular-satcom-antenna-spec-sheet.pdf):
+  its gain at three heights, for use on the move.
+- **S7.** SatNews on SkyTerra 1, [6 December 2010](https://satnews.com/2010/12/06/boeing-skyterra-deployment-delay-satellite/) and
+  [14 December 2010](https://satnews.com/2010/12/14/boeing-harris-skyterra-a-delightful-deployment-satellite/): the 22 m reflector that had not
+  fully opened, and then did. Read as search results' extracts only.
+- **Unverified**: the aperture formula at 55% (the usual one, no source read); schools' contacts with the International Space Station in about
+  ten minutes, as [life on the air](radio-life-on-the-air.md) cites them.

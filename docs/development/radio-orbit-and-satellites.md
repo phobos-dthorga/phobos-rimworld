@@ -4,6 +4,8 @@
 Radio 0.101.0 (satellites from a launch silo relaying calls, and crosslinks between them; rows 886 and 887). None tested in game.
 **Since then (3 Dec 2026):** a satellite may carry mail as data, and the passes window draws the sky, both in Radio 0.144.0
 ([data over the radio, slice 2](radio-data-links.md#slice-2-as-built-radio-framework-01440-3-dec-2026)).
+**To be built soon** (the owner, 3 Dec 2026): antennas that look at the sky, sets for the road and a bigger satellite, with antennas that hear by
+height ([talking to orbit](radio-orbit-gear.md)).
 
 The owner asked, the night of 30 Nov 2026, whether radio between stations in space and on the ground is possible at all, wanting
 satellites "with realistic RF transmissions and the ability to relay between them over great distances, from the ground even", and

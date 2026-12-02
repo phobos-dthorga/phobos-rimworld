@@ -1,6 +1,8 @@
 # Orbit bounce, SSTV pictures, and propaganda stations (1 Dec 2026)
 
 **Status (1 Dec 2026):** all three built: the orbit bounce (Radio Framework 0.132.0), SSTV pictures (0.133.0), and pirate and propaganda stations (0.134.0). None is tested in game.
+**Found on 3 Dec 2026**, by sums outside the game: with an ordinary town a bounce does not open on 2 m with any gear we ship. The answer is recorded, to be built soon
+([talking to orbit](radio-orbit-gear.md), SG2, SG3 and SG5).
 
 The owner, 1 Dec 2026, after the agent's list of next steps: **"Let's do the following: EME off orbital objects; SSTV picture swaps with
 procedural generation where appropriate; Pirate and propaganda stations for those with Ideology"** [O]. Answered by card the same night
