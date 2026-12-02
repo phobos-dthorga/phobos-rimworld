@@ -12,6 +12,12 @@
   <!-- The caravan's buttons -->
   <PhobosContract_Fulfil>Fulfil contract</PhobosContract_Fulfil>
   <PhobosContract_FulfilDesc>Hand over what {SETTLEMENT} asked for: {REQUEST}.</PhobosContract_FulfilDesc>
+  <PhobosContract_FulfilPart>Hand over a part</PhobosContract_FulfilPart>
+  <PhobosContract_FulfilPartDesc>Hand over what the caravan has with it: {REQUEST}. {SETTLEMENT} still waits for {LEFT} in all. They keep what you bring, and pay once the rest has come.</PhobosContract_FulfilPartDesc>
+  <PhobosContract_PartConfirm>Hand over {REQUEST} to {SETTLEMENT} now?\n\nThey will wait for the rest, {LEFT}, for {TIME} more, and pay once it has come. If it does not come in time, they keep what you brought, and think a little better of you for it.</PhobosContract_PartConfirm>
+  <PhobosContract_PartGiven>{CARAVAN} handed over {REQUEST} at {SETTLEMENT}. They wait for the rest: {LEFT}, within {TIME}.</PhobosContract_PartGiven>
+  <PhobosContract_PartThanks>Time has run out for the rest of what {SETTLEMENT} asked for, but they are grateful for what you brought: {REQUEST}.</PhobosContract_PartThanks>
+  <PhobosContract_InspectPart>Handed over so far: {REQUEST}. Still to come: {LEFT}.</PhobosContract_InspectPart>
   <PhobosContract_FulfilConfirm>Hand over {REQUEST} to {SETTLEMENT}?</PhobosContract_FulfilConfirm>
   <PhobosContract_StartWork>Start the work</PhobosContract_StartWork>
   <PhobosContract_StartWorkDesc>Start the work {SETTLEMENT} asked for: {REQUEST}. The caravan stays while it is done, and its truck burns its own fuel. Leaving stops the work; what is done is kept.</PhobosContract_StartWorkDesc>

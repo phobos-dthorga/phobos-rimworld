@@ -741,7 +741,8 @@ When a town's healer or builder is gone and they ask for someone to come, the le
 no room is remembered, and **every 12 is one favour: a trader caravan for nothing**.
 
 - **What counts**: going to a town that asked, an hour on the radio for a neighbour, messages passed on, and (from 0.160.0) a
-  [research project](#research-together-with-a-town-from-01600) finished together. One journey at 100 goodwill earns
+  [research project](#research-together-with-a-town-from-01600) finished together, and (from 0.166.0)
+  a [contract](vehicles-on-the-road.md#contracts-from-settlements) done with your vehicles. One journey or contract at 100 goodwill earns
   a whole favour; hours on the radio add up to one. Chats and check-ins do not count.
 - **To use it**: call them by radio and ask for a trader caravan, which says **free, as a favour**; or ask a visiting trader, where your
   radio cannot reach the faction. They must still be an ally, and the usual wait between caravans stands.

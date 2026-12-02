@@ -16,6 +16,23 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.415.0] - 2026-12-03 - Draft
+
+Middle ways on the road, from a look over every choice window of ours (the owner's question and yes of 3 Dec 2026). Not yet tested in game.
+
+### Changed
+
+- **A delivery for a settlement's contract can be handed over in parts.** Bring what you have and the rest before time runs out; they pay once all has come. If the rest never comes they
+  keep what you brought and give a part of the goodwill.
+
+### Compatibility and limits
+
+- **For modders:** goodwill given for help goes through one place, which another mod may keep (D'thorga Radio Framework's favours do), and so does using up goods that lie in several stacks.
+
+### Save compatibility
+
+- Safe to add to a running colony. Contracts already open can be handed over in parts too.
+
 ## [0.414.0] - 2026-12-03 - Draft
 
 The sums for what a partner asks back, and what they gain (for the radio's joint research, 3 Dec 2026). Not yet tested in game.

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Items;
 using Phobos.Framework.Rules;
 using RimWorld;
 using RimWorld.Planet;
@@ -286,69 +287,106 @@ public static class Contracts
         return contract.def?.thingCategory is { } category && thing.def.IsWithinCategory(category);
     }
 
-    /// <summary>Why this caravan cannot hand the contract over now, in-world, or null.</summary>
+    /// <summary>Whether goods or a fluid are handed over, so they may come in parts.</summary>
+    public static bool IsDelivery(PhobosContractDef def) => def.kind is ContractKind.DeliverFluid or ContractKind.DeliverThings;
+
+    /// <summary>What of a delivery is still to come (Framework 0.415.0: a delivery may be handed over in parts).</summary>
+    public static float Left(WorldObjectComp_PhobosContract contract) => ContractRule.Left(contract.amount, contract.done);
+
+    /// <summary>How much of what is asked the caravan has with it.</summary>
+    static float Held(WorldObjectComp_PhobosContract contract, Caravan caravan) =>
+        contract.def is { kind: ContractKind.DeliverFluid, fluid: { } fluid } ? FluidHeld(caravan, fluid)
+            : Stacks.Count(Carried(caravan).Where(t => Counts(contract, t)));
+
+    /// <summary>What the caravan would hand over now: all that is left, or what it has.</summary>
+    public static float HandOverNow(WorldObjectComp_PhobosContract contract, Caravan caravan) => ContractRule.HandOver(Left(contract), Held(contract, caravan));
+
+    /// <summary>Why this caravan has nothing to hand over now, in-world, or null.</summary>
     public static string? FulfilRefusal(WorldObjectComp_PhobosContract contract, Caravan caravan)
     {
-        PhobosContractDef? def = contract.def;
-        if (def == null) return null;
-        if (def.kind == ContractKind.DeliverFluid && def.fluid != null)
-        {
-            float held = FluidHeld(caravan, def.fluid);
-            if (held < contract.amount)
-                return "PhobosContract_ShortFluid".Translate(held.ToString("N0").Named("HAVE"), contract.amount.ToString("N0").Named("WANT"),
-                    def.fluid.unitLabel.Named("UNIT"), def.fluid.label.Named("FLUID")).Resolve();
-            return null;
-        }
-        int have = Carried(caravan).Where(t => Counts(contract, t)).Sum(t => t.stackCount);
-        if (have < contract.amount)
-            return "PhobosContract_ShortThings".Translate(have.Named("HAVE"), Request(def, contract.thing, contract.amount).Named("REQUEST")).Resolve();
-        return null;
+        if (contract.def is not { } def || HandOverNow(contract, caravan) > 0f) return null;
+        if (def is { kind: ContractKind.DeliverFluid, fluid: { } fluid })
+            return "PhobosContract_ShortFluid".Translate(0.ToString("N0").Named("HAVE"), Left(contract).ToString("N0").Named("WANT"),
+                fluid.unitLabel.Named("UNIT"), fluid.label.Named("FLUID")).Resolve();
+        return "PhobosContract_ShortThings".Translate(0.Named("HAVE"), Request(def, contract.thing, Left(contract)).Named("REQUEST")).Resolve();
     }
 
-    /// <summary>Asks the player to confirm the hand-over, as the game's trade request does.</summary>
+    /// <summary>Asks the player to confirm the hand-over, as the game's trade request does; of a part, with what becomes of it.</summary>
     public static void AskToFulfil(WorldObjectComp_PhobosContract contract, Caravan caravan)
     {
-        if (contract.def == null) return;
+        if (contract.def is not { } def) return;
         if (FulfilRefusal(contract, caravan) is { } refused)
         {
             Messages.Message(refused, caravan, MessageTypeDefOf.RejectInput, historical: false);
             return;
         }
-        Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("PhobosContract_FulfilConfirm".Translate(
-            Request(contract.def, contract.thing, contract.amount).Named("REQUEST"), contract.parent.LabelCap.Named("SETTLEMENT")), () => Fulfil(contract, caravan)));
+        float now = HandOverNow(contract, caravan), after = ContractRule.Left(Left(contract), now);
+        string request = Request(def, contract.thing, now);
+        TaggedString text = after <= 0f
+            ? "PhobosContract_FulfilConfirm".Translate(request.Named("REQUEST"), contract.parent.LabelCap.Named("SETTLEMENT"))
+            : "PhobosContract_PartConfirm".Translate(request.Named("REQUEST"), contract.parent.LabelCap.Named("SETTLEMENT"),
+                Request(def, contract.thing, after).Named("LEFT"), TimeLeft(contract).Named("TIME"));
+        Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(text, () => Fulfil(contract, caravan)));
     }
 
-    /// <summary>Takes what was asked from the caravan's tanks or cargo and closes the contract.</summary>
+    /// <summary>How long the contract still runs, in words.</summary>
+    public static string TimeLeft(WorldObjectComp_PhobosContract contract) => (contract.expiration - Find.TickManager.TicksGame).ToStringTicksToPeriod();
+
+    /// <summary>Takes what is still to come, or as much of it as the caravan has, from its tanks or cargo; once all has come, the contract closes.</summary>
     public static void Fulfil(WorldObjectComp_PhobosContract contract, Caravan caravan)
     {
         PhobosContractDef? def = contract.def;
         if (def == null || !contract.Active || FulfilRefusal(contract, caravan) != null) return;
+        float now = HandOverNow(contract, caravan);
         VehiclePawn? doneBy = null;
-        if (def.kind == ContractKind.DeliverFluid && def.fluid != null)
+        if (def is { kind: ContractKind.DeliverFluid, fluid: { } fluid })
         {
-            float left = contract.amount;
+            float left = now;
             foreach (VehiclePawn vehicle in TankLarder.Vehicles(caravan).ToList())
             {
                 if (left <= 0f) break;
                 if (vehicle.GetComp<CompPhobosTank>() is not { } tank) continue;
-                float taken = tank.TakeOut(def.fluid, left, out _);
+                float taken = tank.TakeOut(fluid, left, out _);
                 if (taken > 0f) doneBy ??= vehicle;
                 left -= taken;
             }
         }
         else
         {
-            int left = (int)contract.amount;
-            foreach (Thing thing in Carried(caravan).Where(t => Counts(contract, t)).ToList())
-            {
-                if (left <= 0) break;
-                int take = System.Math.Min(left, thing.stackCount);
-                doneBy ??= thing.ParentHolder is Pawn_InventoryTracker { pawn: VehiclePawn carrier } ? carrier : null;
-                thing.SplitOff(take).Destroy();
-                left -= take;
-            }
+            Stacks.Spend(Carried(caravan).Where(t => Counts(contract, t)), (int)now,
+                stack => doneBy ??= stack.ParentHolder is Pawn_InventoryTracker { pawn: VehiclePawn carrier } ? carrier : null);
         }
-        Done(contract, caravan, doneBy ?? FittingIn(def, caravan));
+        contract.done += now;
+        if (Left(contract) <= 0f)
+        {
+            Done(contract, caravan, doneBy ?? FittingIn(def, caravan));
+            return;
+        }
+        Messages.Message("PhobosContract_PartGiven".Translate(caravan.LabelCap.Named("CARAVAN"), Request(def, contract.thing, now).Named("REQUEST"),
+            contract.parent.LabelCap.Named("SETTLEMENT"), Request(def, contract.thing, Left(contract)).Named("LEFT"), TimeLeft(contract).Named("TIME")), caravan,
+            MessageTypeDefOf.TaskCompletion, historical: false);
+        if (Seen.Wants("vehicles.contract-part", doneBy, "given"))
+            Seen.Note("vehicles.contract-part", doneBy, def.defName + ", " + contract.done + " of " + contract.amount, "given");
+    }
+
+    /// <summary>
+    /// The quest is over with the contract still open. What was handed over of a delivery stays with the settlement, which thinks a little better of
+    /// the player for it, in proportion; a faction turned hostile does not. From the quest's part.
+    /// </summary>
+    public static void EndedOpen(WorldObjectComp_PhobosContract contract)
+    {
+        if (contract.def is { } def && IsDelivery(def) && contract.done > 0f && !contract.parent.Destroyed
+            && contract.parent.Faction is { defeated: false } faction && !faction.HostileTo(Faction.OfPlayer))
+        {
+            int goodwill = ContractRule.PartThanks(contract.done, contract.amount, DiplomacyTuning.Goodwill_QuestTradeRequestCompleted);
+            string given = Request(def, contract.thing, contract.done);
+            Messages.Message("PhobosContract_PartThanks".Translate(contract.parent.LabelCap.Named("SETTLEMENT"), given.Named("REQUEST")), contract.parent,
+                MessageTypeDefOf.NeutralEvent, historical: false);
+            FactionThanks.Give(faction, goodwill, HistoryEventDefOf.QuestGoodwillReward);
+            if (Seen.Wants("vehicles.contract-part", null, "thanks"))
+                Seen.Note("vehicles.contract-part", null, given + " for " + contract.parent.Label, "thanks", new[] { new KeyValuePair<string, double>("goodwill", goodwill) });
+        }
+        contract.Disable();
     }
 
     // ---- Work on site ----
@@ -457,9 +495,8 @@ public static class Contracts
     {
         PhobosContractDef def = contract.def!;
         string request = Request(def, contract.thing, contract.amount);
-        if (contract.parent.Faction != null)
-            Faction.OfPlayer.TryAffectGoodwillWith(contract.parent.Faction, DiplomacyTuning.Goodwill_QuestTradeRequestCompleted, canSendMessage: true,
-                canSendHostilityLetter: true, HistoryEventDefOf.QuestGoodwillReward);
+        if (contract.parent.Faction is { } faction)
+            FactionThanks.Give(faction, DiplomacyTuning.Goodwill_QuestTradeRequestCompleted, HistoryEventDefOf.QuestGoodwillReward);
         if (vehicle != null) VehicleStory.Of(vehicle, ContractDefOf.PhobosLog_Contract, subject: contract.parent.Label, detail: request);
         else VehicleStory.Convoy(caravan, ContractDefOf.PhobosLog_Contract, subject: contract.parent.Label, detail: request);
         if (Seen.Wants("vehicles.contract-done", vehicle, def.kind.ToString()))

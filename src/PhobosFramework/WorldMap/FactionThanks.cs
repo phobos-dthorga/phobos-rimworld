@@ -1,0 +1,24 @@
+using System;
+using RimWorld;
+using Verse;
+
+namespace Phobos.Framework.WorldMap;
+
+/// <summary>
+/// A faction is grateful for help the player gave it (Framework 0.415.0; docs/development/radio-help-and-favours.md): goodwill, as the game gives it.
+/// A mod that remembers what has no room under the game's limit of 100 (D'thorga Radio Framework's favours) keeps the thanks itself.
+/// </summary>
+public static class FactionThanks
+{
+    static Action<Faction, int, HistoryEventDef>? keeper;
+
+    /// <summary>From now on this gives the goodwill, and does with the rest what it likes.</summary>
+    public static void Register(Action<Faction, int, HistoryEventDef> thanks) => keeper = thanks;
+
+    public static void Give(Faction faction, int goodwill, HistoryEventDef reason)
+    {
+        if (goodwill <= 0) return;
+        if (keeper != null) keeper(faction, goodwill, reason);
+        else faction.TryAffectGoodwillWith(Faction.OfPlayer, goodwill, canSendMessage: true, canSendHostilityLetter: true, reason);
+    }
+}

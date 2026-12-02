@@ -5,6 +5,7 @@ using RimWorld;
 using RimWorld.Planet;
 using Vehicles;
 using Vehicles.World;
+using Phobos.Framework.Items;
 using Verse;
 
 namespace Phobos.VehicleSystems;
@@ -116,7 +117,7 @@ public static class BulkOrders
     public static int Silver(VehiclePawn vehicle)
     {
         if (vehicle.GetVehicleCaravan() is not { } caravan) return 0;
-        return CaravanInventoryUtility.AllInventoryItems(caravan).Where(t => t.def == ThingDefOf.Silver).Sum(t => t.stackCount);
+        return Stacks.Count(CaravanInventoryUtility.AllInventoryItems(caravan).Where(t => t.def == ThingDefOf.Silver));
     }
 
     /// <summary>Takes the silver and fills the selected compartment; false (with the reason said) if anything has changed since the menu opened.</summary>
@@ -132,14 +133,7 @@ public static class BulkOrders
             Messages.Message(refused ?? "", MessageTypeDefOf.RejectInput, historical: false);
             return false;
         }
-        int owed = cost;
-        foreach (Thing stack in CaravanInventoryUtility.AllInventoryItems(caravan).Where(t => t.def == ThingDefOf.Silver).ToList())
-        {
-            if (owed <= 0) break;
-            int taken = System.Math.Min(owed, stack.stackCount);
-            stack.SplitOff(taken).Destroy();
-            owed -= taken;
-        }
+        Stacks.Spend(CaravanInventoryUtility.AllInventoryItems(caravan).Where(t => t.def == ThingDefOf.Silver), cost);
         tank.ReceiveBulk(offer.Fluid, units);
         // Framework 0.400.2: bought over the radio, the trade stop counts it as traded.
         if (ByRadio(vehicle, settlement) is { } byRadio)

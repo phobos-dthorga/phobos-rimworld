@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Phobos.Framework;
 using Phobos.Framework.Defs;
+using Phobos.Framework.Items;
 using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
 using Vehicles;
@@ -83,23 +84,7 @@ public sealed class CompPhobosDispensers : VehicleComp, IThingHolder
     {
         if (count <= 0) return true;
         if (Held < count) return false;
-        int left = count;
-        List<Thing> held = magazine.InnerListForReading;
-        for (int i = held.Count - 1; i >= 0 && left > 0; i--)
-        {
-            Thing thing = held[i];
-            int take = Math.Min(left, thing.stackCount);
-            if (take >= thing.stackCount)
-            {
-                magazine.Remove(thing);
-                thing.Destroy();
-            }
-            else
-            {
-                thing.SplitOff(take).Destroy();
-            }
-            left -= take;
-        }
+        Stacks.Spend(magazine.InnerListForReading, count);
         return true;
     }
 

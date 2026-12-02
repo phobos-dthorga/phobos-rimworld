@@ -363,10 +363,13 @@ only while you own a vehicle that can do it.
 
 1. **Accept the quest** and send a caravan to the settlement before the time runs out.
 2. **For a delivery, press Fulfil contract** there: it takes exactly what was asked from the tanks or the cargo, towed trailers too.
+   **With less than was asked, press Hand over a part** (from 0.415.0) and bring the rest before the time runs out, with any caravan. They
+   pay once all of it has come. If the rest never comes, they **keep what you brought** and give a part of the goodwill for it.
 3. **For work, press Start the work** and leave the caravan there. The settlement's line counts the hours. The crew rests at night
    (except for power); the truck burns its own fuel; the better the hand's skill, the faster it goes, and they learn as they work.
    **Leaving stops the work and keeps what is done.**
-4. The quest pays the game's usual rewards into the caravan, and the settlement's faction likes you better.
+4. The quest pays the game's usual rewards into the caravan, and the settlement's faction likes you better by **12 goodwill**. At 100
+   goodwill, with D'thorga Radio Framework, it [owes you a favour](radio.md#favours-owed-to-you) instead.
 
 **How often** is the setting **How often settlements offer contracts** (Crews page, **Contracts**): from never to three times as often
 as trade requests, in quarters; as often as trade requests by default.

@@ -332,6 +332,21 @@
           "why": "the shared place itself"
         }
       ]
+    },
+    {
+      "id": "spend-stacks",
+      "rule": "Using up a number of goods that lie in several stacks is one loop.",
+      "use": "Phobos.Framework.Items.Stacks (src/PhobosFramework/Items/Stacks.cs)",
+      "pattern": "Min\\([^;]*stackCount\\);(?:(?!\\bforeach\\b|\\bwhile\\b)[\\s\\S]){0,300}?SplitOff\\(\\w+\\)\\.Destroy\\(\\)",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosFramework/Items/Stacks.cs",
+          "why": "the shared place itself"
+        }
+      ]
     }
   ]
 }

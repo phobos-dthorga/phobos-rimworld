@@ -32,6 +32,11 @@ Middle ways, from a look over every letter and choice window of ours (the owner'
 
 - **A neighbour's letter no longer depends on one colonist.** If the one they asked for is busy when you open it, the button offers the best person who is free, and says whom they stand in
   for. The same goes for a message to pass on. Letters already waiting do it too.
+- **A contract done for a settlement with your vehicles counts towards a favour** when its faction's goodwill has no room for it. Needs D'thorga Framework 0.415.0.
+
+### Fixed
+
+- **A faction that becomes an ally through your help says so by letter**, as it does after the game's own trade requests.
 
 ### Save compatibility
 

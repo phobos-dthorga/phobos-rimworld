@@ -40,6 +40,33 @@ public class ContractRuleTests
         Assert.Equal(expected, ContractRule.WorkDays(hours, worksAtNight));
 
     [Theory]
+    [InlineData(1000f, 1200f, 1000f)]
+    [InlineData(1000f, 1000f, 1000f)]
+    [InlineData(1000f, 612.7f, 612f)]
+    [InlineData(1000f, 0.4f, 0f)]
+    [InlineData(388f, 388f, 388f)]
+    public void AllThatIsLeftIsHandedOverOrWhatThereIsInWholeUnits(float left, float have, float expected) =>
+        Assert.Equal(expected, ContractRule.HandOver(left, have), 3);
+
+    [Fact]
+    public void PartsAddUpToTheWhole()
+    {
+        float given = 0f;
+        foreach (float load in new[] { 333.3f, 333.3f, 400f }) given += ContractRule.HandOver(ContractRule.Left(1000f, given), load);
+        Assert.Equal(0f, ContractRule.Left(1000f, given));
+        Assert.Equal(1000f, given, 2);
+    }
+
+    [Theory]
+    [InlineData(0f, 1000f, 0)]
+    [InlineData(10f, 1000f, 1)]
+    [InlineData(500f, 1000f, 6)]
+    [InlineData(999f, 1000f, 11)]
+    [InlineData(1f, 3f, 4)]
+    public void APartEarnsItsPartOfTheGoodwill(float given, float asked, int expected) =>
+        Assert.Equal(expected, ContractRule.PartThanks(given, asked, 12));
+
+    [Theory]
     [InlineData(1.1f, 3f, 1.0f)]
     [InlineData(1.13f, 3f, 1.25f)]
     [InlineData(0.1f, 3f, 0f)]

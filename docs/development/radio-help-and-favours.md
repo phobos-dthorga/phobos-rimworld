@@ -1,6 +1,6 @@
 # Help by radio, and favours owed (3 Dec 2026)
 
-**Status (3 Dec 2026):** built in Radio Framework 0.159.0 (test rows 1072 and 1073) and 0.166.0 (row 1097). Not yet tested in game.
+**Status (3 Dec 2026):** built in Radio Framework 0.159.0 (test rows 1072 and 1073) and 0.166.0 (rows 1097 and 1098). Not yet tested in game.
 
 The owner, 3 Dec 2026, of a letter saying Barracuda's Stream had lost its healer, which offered only to send someone or not: "I would think
 that a middle-of-the-road option should be given for things like this, especially given the features that we now have such as remote
@@ -33,7 +33,7 @@ Every figure marked [A] is an agent default, authored, for the owner to revise; 
 ## Favours owed
 
 - **Goodwill with no room is remembered** [A]. Every **12** of it (a journey's worth) is one favour; at most **3** are owed. This counts
-  for help given in person, for neighbours' calls and for the regional net's messages. Small gifts (a chat, a check-in, a guest's call) do not count.
+  for help given in person, for neighbours' calls, for the regional net's messages and (since 0.166.0) for settlements' contracts. Small gifts (a chat, a check-in, a guest's call) do not count.
   Counting what does not fit, and not only goodwill at exactly 100, matters because goodwill above a faction's natural level sinks by itself: 99 is as
   common as 100, and would have earned one point and no favour.
 - **A favour is a trader caravan for nothing** [O], of the kind the player picks: on a radio call, or by asking a visiting trader of a
@@ -63,7 +63,7 @@ read; the game's own quests and other authors' were not. Four were offered, and 
 | Where | What was wrong | What it does now |
 | --- | --- | --- |
 | A neighbour's letter, and a message to pass on | Tied to one colonist: greyed out while they were busy | **Whoever is best and free when the letter is read** (below) |
-| Deliveries in settlements' contracts | All or nothing | [Handed over in parts](vehicle-contracts.md) |
+| Deliveries in settlements' contracts | All or nothing | [Handed over in parts](vehicle-contracts.md#a-delivery-in-parts-and-goodwill-with-no-room-3-dec-2026) |
 | Goodwill for a finished contract | Lost at the goodwill limit | Counts towards a favour, as help by radio does |
 | An ambush on a convoy | Fight, drive through or turn back, and no paying | [Paying to be let past](vehicle-road-work.md#ambushes-fight-drive-through-or-turn-back-em44) |
 

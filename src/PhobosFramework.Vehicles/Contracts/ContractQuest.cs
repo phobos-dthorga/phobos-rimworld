@@ -152,7 +152,7 @@ public class QuestPart_PhobosContract : QuestPart
     }
 
     /// <summary>The quest is over, however it ended: a target still in the player's care goes back to its own (taken home by its people), and
-    /// the settlement's contract closes.</summary>
+    /// the settlement's contract closes, if it is still open.</summary>
     public override void Cleanup()
     {
         base.Cleanup();
@@ -164,7 +164,8 @@ public class QuestPart_PhobosContract : QuestPart
             if (home != null)
                 Messages.Message("PhobosContract_WentHome".Translate(label.Named("TARGET"), home.Name.Named("FACTION")), MessageTypeDefOf.NeutralEvent, historical: false);
         }
-        if (settlement?.GetComponent<WorldObjectComp_PhobosContract>() is { Active: true } comp && comp.def == def) comp.Disable();
+        // Framework 0.415.0: out of time, it is no longer active as the quest ends, and a part delivered is still thanked for.
+        if (def != null && settlement?.GetComponent<WorldObjectComp_PhobosContract>() is { } comp && comp.IsFor(def, thing, amount)) Contracts.EndedOpen(comp);
     }
 
     public override void ExposeData()

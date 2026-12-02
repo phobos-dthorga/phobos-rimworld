@@ -28,7 +28,7 @@ public class WorldObjectComp_PhobosContract : WorldObjectComp
     public ThingDef? thing;
     /// <summary>Litres, things or hours of work.</summary>
     public float amount;
-    /// <summary>Hours of work done so far.</summary>
+    /// <summary>Hours of work done so far; of a delivery, what has been handed over (Framework 0.415.0).</summary>
     public float done;
     public int expiration = -1;
     /// <summary>The caravan doing the work now, or null.</summary>
@@ -46,6 +46,9 @@ public class WorldObjectComp_PhobosContract : WorldObjectComp
     public bool Active => def != null && expiration > Find.TickManager.TicksGame;
 
     public Settlement? Settlement => parent as Settlement;
+
+    /// <summary>Whether this is the contract a quest opened here: the same kind, thing and amount.</summary>
+    public bool IsFor(PhobosContractDef contract, ThingDef? asked, float units) => def == contract && thing == asked && amount == units;
 
     public void Begin(PhobosContractDef contract, ThingDef? asked, float units, int ticks, Pawn? waiting = null)
     {
@@ -93,7 +96,10 @@ public class WorldObjectComp_PhobosContract : WorldObjectComp
         if (!Active || def == null) return null;
         var text = new StringBuilder();
         text.Append("PhobosContract_Inspect".Translate(Contracts.Request(def, thing, amount).Named("REQUEST"),
-            (expiration - Find.TickManager.TicksGame).ToStringTicksToPeriod().Named("TIME")).Resolve());
+            Contracts.TimeLeft(this).Named("TIME")).Resolve());
+        if (Contracts.IsDelivery(def) && done > 0f)
+            text.Append('\n').Append("PhobosContract_InspectPart".Translate(Contracts.Request(def, thing, done).Named("REQUEST"),
+                Contracts.Request(def, thing, Contracts.Left(this)).Named("LEFT")).Resolve());
         if (def.kind == ContractKind.WorkOnSite)
         {
             text.Append('\n').Append("PhobosContract_InspectWork".Translate(done.ToString("0.#").Named("DONE"), amount.ToString("0").Named("HOURS")).Resolve());
@@ -128,10 +134,15 @@ public class WorldObjectComp_PhobosContract : WorldObjectComp
         }
         if (def.kind != ContractKind.WorkOnSite)
         {
+            float left = Contracts.Left(this), now = Contracts.HandOverNow(this, caravan);
+            bool part = now > 0f && now < left;
             var fulfil = new Command_Action
             {
-                defaultLabel = "PhobosContract_Fulfil".Translate(),
-                defaultDesc = "PhobosContract_FulfilDesc".Translate(parent.LabelCap.Named("SETTLEMENT"), Contracts.Request(def, thing, amount).Named("REQUEST")),
+                defaultLabel = (part ? "PhobosContract_FulfilPart" : "PhobosContract_Fulfil").Translate(),
+                defaultDesc = part
+                    ? "PhobosContract_FulfilPartDesc".Translate(parent.LabelCap.Named("SETTLEMENT"), Contracts.Request(def, thing, now).Named("REQUEST"),
+                        Contracts.Request(def, thing, left).Named("LEFT"))
+                    : "PhobosContract_FulfilDesc".Translate(parent.LabelCap.Named("SETTLEMENT"), Contracts.Request(def, thing, left).Named("REQUEST")),
                 icon = FulfilIcon,
                 action = () => Contracts.AskToFulfil(this, caravan),
             };

@@ -49,6 +49,18 @@ public static class ContractRule
         return (int)MathF.Ceiling(hours / SlowestPace / perDay);
     }
 
+    // ---- A delivery handed over in parts (Framework 0.415.0, the owner's yes of 3 Dec 2026) ----
+
+    /// <summary>What is still to come of a delivery; under a hundredth of a unit is nothing.</summary>
+    public static float Left(float asked, float given) => asked - given < 0.01f ? 0f : asked - given;
+
+    /// <summary>What is handed over now: all that is left, or what there is in whole units, so what is left stays a figure people say.</summary>
+    public static float HandOver(float left, float have) => have >= left ? Math.Max(0f, left) : MathF.Floor(Math.Max(0f, have));
+
+    /// <summary>The goodwill for a delivery whose rest never came: the part given, of what the whole earns; at least 1 for anything at all.</summary>
+    public static int PartThanks(float given, float asked, int whole) =>
+        given <= 0f || asked <= 0f || whole <= 0 ? 0 : Math.Clamp((int)(whole * (given / asked)), 1, whole);
+
     /// <summary>The frequency slider's value snapped to its step and kept within its ends.</summary>
     public static float Frequency(float value, float most) =>
         Math.Clamp(MathF.Round(value / FrequencyStep) * FrequencyStep, 0f, most);

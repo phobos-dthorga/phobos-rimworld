@@ -29,12 +29,29 @@ Rows EM45 and EM9 of [emergent play](vehicle-emergent-play.md#h-work-on-the-road
 | How work at a settlement happens | **The caravan stays for the hours**: the truck burns its own fuel, the best hand works at their skill's pace, leaving stops it |
 | How often | **A slider the player sets** ("how often or least often they desire"), and "I'm willing to make exceptions" to the preference for buttons over sliders |
 
+## A delivery in parts, and goodwill with no room (3 Dec 2026)
+
+**Built in Framework 0.415.0 and Radio Framework 0.166.0 (row 1098); not yet tested in game.** The owner asked which other windows offered
+only all or nothing, and chose both of these [O] ([the whole look](radio-help-and-favours.md#the-other-letters-and-windows-3-dec-2026)).
+
+- **Any part of a delivery may be handed over**, in whole units [A], by any caravan, until the time runs out. The quest pays only for the
+  whole: its reward is the game's own and cannot be split.
+- **If the rest never comes**, the settlement keeps the part and gives that part of the 12 goodwill, rounded down, at least 1 [A]: nobody is
+  glad of half a load and angry about it. Nothing if it has turned hostile.
+- **It stops the player doing nothing.** It changes a delivery from one big load into as many journeys as they like, so a small truck
+  can meet a large contract. The settlement, its pane and the quest notice.
+- **Risk: low** [A]: a part given can be lost to the clock, and the window says so before it is given. No setting.
+- **Goodwill with no room** goes to the Radio Framework's favours, if it is installed, through one hook (`FactionThanks`); without it the game's
+  limit stands, as before.
+- **Cost**: nothing but when the button is shown, which already counted the caravan's goods. Nothing new is saved: the hours-done figure
+  counts what was handed over.
+
 ## What it does to the player
 
 | Question | Answer |
 | --- | --- |
 | **What it lets the player do** | Earn silver, goods, goodwill and royal favour with the trucks' own work: a tanker load of chemfuel or water, a tipper load of stone, spare parts, or hours of a survey truck, drill rig or generator set's work at a settlement |
-| **What it stops them doing** | Nothing they could do before. A contract cannot be met with less than it asks; work at a settlement needs the right truck, a fit hand and fuel, and the caravan must stay |
+| **What it stops them doing** | Nothing they could do before. A contract pays only for all it asks (since 0.415.0 a delivery may come in parts); work at a settlement needs the right truck, a fit hand and fuel, and the caravan must stay |
 | **How it changes the way they play** | The service trucks have a reason to leave home: a journey with a cargo or a job at its end, timed against the contract's limit, the night's rest and the fuel |
 | **What outside the thing notices** | The settlement's faction (goodwill, as for a trade request), the game's quest window and rewards, royal favour with Royalty, the truck's logbook ("Worked a contract for ..."), the hand's skill (they learn as they work) |
 
@@ -69,7 +86,7 @@ Shaped line for line as the game's `TradeRequest` quest [code: its Def in Core's
 
 Added to every settlement beside the game's trade request comp (`Patches/.../SettlementContracts.xml`). It holds what is asked, the
 time left, the hours done and the caravan at work; its line on the settlement's inspect pane says all four. A visiting caravan sees one
-button: **Fulfil contract** for a delivery, or **Start the work** / **Stop the work** for work on site. Both use the game's own trade
+button: **Fulfil contract** for a delivery (**Hand over a part** with less than is left, since 0.415.0), or **Start the work** / **Stop the work** for work on site. Both use the game's own trade
 request icon. A disabled button says why (too little in the tanks, no fit hand, out of fuel).
 
 **A convoy counts as at the settlement only while it is not driving on**: the game reads its own pather, and Vehicle Framework drives a

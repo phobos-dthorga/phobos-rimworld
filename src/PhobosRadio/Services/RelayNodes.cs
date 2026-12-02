@@ -5,6 +5,7 @@ using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
+using Phobos.Framework.Items;
 using Verse;
 using Verse.Sound;
 
@@ -388,7 +389,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IDishSite
     public string? ServiceRefusal(Caravan caravan)
     {
         if (condition >= 0.999f) return "PhobosRadio_RelayServiceNotNeeded".Translate().Resolve();
-        int have = CaravanInventoryUtility.AllInventoryItems(caravan).Where(t => t.def == ThingDefOf.ComponentIndustrial).Sum(t => t.stackCount);
+        int have = Stacks.Count(CaravanInventoryUtility.AllInventoryItems(caravan).Where(t => t.def == ThingDefOf.ComponentIndustrial));
         return have < ServiceComponents ? "PhobosRadio_RelayServiceShort".Translate(ServiceComponents.Named("COUNT")).Resolve() : null;
     }
 
@@ -400,14 +401,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IDishSite
             Messages.Message(why, caravan, MessageTypeDefOf.RejectInput, historical: false);
             return;
         }
-        int left = ServiceComponents;
-        foreach (Thing thing in CaravanInventoryUtility.AllInventoryItems(caravan).Where(t => t.def == ThingDefOf.ComponentIndustrial).ToList())
-        {
-            if (left <= 0) break;
-            int take = Mathf.Min(left, thing.stackCount);
-            thing.SplitOff(take).Destroy();
-            left -= take;
-        }
+        Stacks.Spend(CaravanInventoryUtility.AllInventoryItems(caravan).Where(t => t.def == ThingDefOf.ComponentIndustrial), ServiceComponents);
         condition = 1f;
         if (Seen.Wants("radio.relay-mast-lost", null, "serviced")) Seen.Note("radio.relay-mast-lost", null, LabelCap, "serviced");
         Messages.Message("PhobosRadio_RelayServiced".Translate(LabelCap.Named("MAST")), this, MessageTypeDefOf.TaskCompletion, historical: false);

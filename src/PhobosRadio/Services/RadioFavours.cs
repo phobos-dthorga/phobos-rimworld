@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
 using Verse;
@@ -11,8 +12,12 @@ namespace Phobos.Radio.Services;
 /// remembered, and enough of it is a trader caravan for nothing, asked for by radio or of a visiting trader.
 /// <para>Cost: nothing until a faction is helped or asked; a number a faction, saved.</para>
 /// </summary>
+[StaticConstructorOnStartup]
 public static class RadioFavours
 {
+    /// <summary>Radio 0.166.0: what other parts of D'thorga's mods earn (a contract met for a settlement) counts towards a favour too.</summary>
+    static RadioFavours() => FactionThanks.Register(Thank);
+
     private static Dictionary<Faction, int> remembered = new();
     private static List<Faction>? keys;
     private static List<int>? values;
@@ -41,7 +46,8 @@ public static class RadioFavours
     {
         if (!faction.CanChangeGoodwillFor(Faction.OfPlayer, goodwill)) return;
         int over = OverFor(faction, goodwill);
-        faction.TryAffectGoodwillWith(Faction.OfPlayer, goodwill, canSendMessage: true, canSendHostilityLetter: false, reason: reason);
+        // Radio 0.166.0: with the game's letter when it makes them an ally, as its own trade requests have.
+        faction.TryAffectGoodwillWith(Faction.OfPlayer, goodwill, canSendMessage: true, canSendHostilityLetter: true, reason: reason);
         if (over <= 0) return;
         int before = Remembered(faction);
         int now = FavourRule.Add(before, over);

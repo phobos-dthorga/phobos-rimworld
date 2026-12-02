@@ -7,6 +7,7 @@ using RimWorld.Planet;
 using UnityEngine;
 using Vehicles;
 using Vehicles.World;
+using Phobos.Framework.Items;
 using Verse;
 
 namespace Phobos.VehicleSystems;
@@ -174,14 +175,8 @@ public static class TownWorks
     {
         if (!CargoRefuel.Burns(vehicle)) return 0;
         CompFueledTravel fuel = vehicle.CompFueledTravel;
-        int want = CargoFuelRule.TopUpAmount(fuel.Fuel, fuel.FuelCapacity, most), poured = 0;
-        foreach (Thing stack in FuelCargo(town, fuel.Props.fuelType).ToList())
-        {
-            if (poured >= want) break;
-            int take = Mathf.Min(want - poured, stack.stackCount);
-            stack.SplitOff(take).Destroy();
-            poured += take;
-        }
+        int want = CargoFuelRule.TopUpAmount(fuel.Fuel, fuel.FuelCapacity, most);
+        int poured = Stacks.Spend(FuelCargo(town, fuel.Props.fuelType), want);
         if (poured < want) poured += CargoRefuel.TakeFromTanks(TownHelp.VehiclesAt(town), fuel.Props.fuelType, want - poured);
         if (poured > 0) fuel.Refuel(poured);
         return poured;
