@@ -63,9 +63,18 @@ Everything is a Def:
 - Three `DefModExtension`s:
   - `RadioObstructionExtension` (`lossDb` per crossing), on a stuff or building Def;
   - `RadioNoiseExtension` (`noiseDbmAt1m`, `radiusCells`, `noiseWhen` = PowerOn, Connected or Always, and `computerNoise`, true
-    for a computer the setting *Radio terminals make radio noise* may silence), on a building Def. `noiseDbmAt1m` is the noise in
+    for a computer the setting *Radio terminals make radio noise* may silence), on a building Def. **Leave `radiusCells` out**: since 0.158.0 the
+    noise is then counted to where it falls to a quiet receiver's own. Real equipment is limited to about -77 dBm (a home's) or -67 dBm (an
+    industrial one's), so a level above those is a fault or a spark gap. `noiseDbmAt1m` is the noise in
     **12.5 kHz**, one voice channel; since 0.45.0 each mode hears it scaled to its own bandwidth (Morse 14 dB less, a picture 6 dB more);
   - `RadioCoaxExtension` (`lossDbPer100m` at `referenceMHz`), on a coax Def listed in the `PhobosRadio_FeedlineNet` pipe net.
+
+**A machine with no tag** is judged by `PhobosRadio_MachineNoise` (`RadioMachineNoiseDef`, `Common/Defs/Radio/MachineNoise.xml`). Patch a rule into
+its `function` list, where the first match decides, or your Architect tab into `groups`. A rule names a `comp`, a `thingClass` or `things` (defNames;
+one from a mod that is not loaded is no error), and takes a `kind`, a `why` and, from 0.158.0, `mostWatts` (holds only up to that power) and `rest`:
+`Mostly` (a door), `Unattended` (a bench with nobody at it) or `NoTarget` (a turret), when it counts a twentieth of its power.
+
+**A station's `whistleCutDb`** (`CompProperties_Radio`, 0.158.0) is how much of computers' whistles its operator is spared; the radio terminal's is 15.
 
 `Common/Patches` shows how the vanilla materials and generators get theirs.
 

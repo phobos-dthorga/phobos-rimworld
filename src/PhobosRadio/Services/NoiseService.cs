@@ -17,18 +17,30 @@ public sealed class NoiseService
 {
     private readonly struct Source
     {
-        public readonly IntVec3 Cell;
-        public readonly float LevelDbmAt1m;
+        public readonly int X;
+        public readonly int Z;
+        public readonly double MilliwattsAt1m;
         public readonly int RadiusCells;
         /// <summary>What kind of noise it is (Radio 0.115.0): kept for the noise blanker and the bands (rows MN4 and MN5).</summary>
         public readonly NoiseKind Kind;
+        /// <summary>The loudest machine in it (Radio 0.158.0, row MN12), to say who is to blame.</summary>
+        public readonly Building? Loudest;
 
-        public Source(IntVec3 cell, float levelDbmAt1m, int radiusCells, NoiseKind kind)
+        public Source(in NoisePoint point, int radiusCells, Building? loudest)
         {
-            Cell = cell;
-            LevelDbmAt1m = levelDbmAt1m;
+            X = point.X;
+            Z = point.Z;
+            MilliwattsAt1m = point.Milliwatts;
             RadiusCells = radiusCells;
-            Kind = kind;
+            Kind = point.Kind;
+            Loudest = loudest;
+        }
+
+        /// <summary>What it adds at a cell, in milliwatts: 0 past its reach.</summary>
+        public double At(IntVec3 cell, float metresPerCell, float fadeStartFraction)
+        {
+            double x = X - cell.x, z = Z - cell.z;
+            return NoiseFloor.ReachingMilliwatts(MilliwattsAt1m, x * x + z * z, metresPerCell, RadiusCells, fadeStartFraction);
         }
     }
 
@@ -56,7 +68,9 @@ public sealed class NoiseService
     /// <summary>The snapshot's machines before merging, the merged sources and the merge's scratch table, kept so a snapshot allocates nothing.</summary>
     private readonly List<NoisePoint> points = new();
     private readonly List<NoisePoint> merged = new();
-    private readonly Dictionary<(int, int, NoiseKind), (double x, double z, double mw, int radius)> mergeWork = new();
+    private readonly Dictionary<(int, int, NoiseKind), NoiseMerge> mergeWork = new();
+    /// <summary>The machines counted, by their number in <see cref="points"/>.</summary>
+    private readonly List<Building> counted = new();
     private readonly List<Jam> jams = new();
     private readonly List<RadioJammer> collected = new();
     private float fadeStartFraction = 1f;
@@ -109,6 +123,7 @@ public sealed class NoiseService
     {
         sources.Clear();
         points.Clear();
+        counted.Clear();
         fadeStartFraction = rules.noiseFadeStartFraction;
         RadioMachineNoiseDef machines = RadioMachineNoiseDef.Current;
         NoiseGuessDepth depth = RadioMod.Settings.machineNoiseDepth;
@@ -127,10 +142,15 @@ public sealed class NoiseService
         foreach (NoisePoint point in merged)
         {
             double level = Decibels.MilliwattsToDbm(point.Milliwatts);
-            sources.Add(new Source(new IntVec3(point.X, 0, point.Z), (float)level, point.RadiusCells, point.Kind));
-            signature = unchecked(signature * 31 + Gen.HashCombineInt(Gen.HashCombineInt(point.X, point.Z), point.RadiusCells)
+            // Radio 0.158.0: from the merged level, so thirty small machines in one room reach as far as one large one.
+            int radius = point.RadiusCells > 0 ? point.RadiusCells
+                : MachineNoise.RadiusCells(level, machines.reachFloorDbm, RadioMod.Settings.metresPerCell, machines.radiusLeastCells, machines.radiusMostCells);
+            sources.Add(new Source(point, radius, point.Machine >= 0 ? counted[point.Machine] : null));
+            // Not the exact place or reach, which shift a little with every machine's load: the step of the level stands for both.
+            signature = unchecked(signature * 31 + Gen.HashCombineInt(point.X / System.Math.Max(machines.mergeBlockCells, 1), point.Z / System.Math.Max(machines.mergeBlockCells, 1))
                                   + MachineNoise.Step(level, machines.signatureStepDb) * 7 + (int)point.Kind);
         }
+        counted.Clear();
         signature = SnapshotJammers(map, signature);
         Signature = unchecked(signature * 31 + sources.Count * 7 + jams.Count);
     }
@@ -144,10 +164,16 @@ public sealed class NoiseService
         if (profile.Computer && !RadioMod.Settings.terminalNoise) return;
         if (!IsActive(profile.When, power)) return;
         float watts = power == null ? machines.wattsWithoutTrader : MachineNoiseProfiles.WattsOf(power, machines);
-        double level = profile.LevelDbm(watts);
+        bool atRest = profile.AtRest(building);
+        double level = profile.LevelNow(building, watts, atRest, machines);
         if (double.IsNegativeInfinity(level)) return;
-        points.Add(new NoisePoint(building.Position.x, building.Position.z, Decibels.ToMilliwatts(level), profile.Radius(level, machines),
-                                  profile.Kind));
+        points.Add(new NoisePoint(building.Position.x, building.Position.z, Decibels.ToMilliwatts(level), profile.RadiusCells, profile.Kind, counted.Count));
+        counted.Add(building);
+        // Seen in play (Radio 0.158.0, row 1064): a machine standing by, and a worn one arcing.
+        if (atRest && Seen.Wants("radio.machine-standby", building, profile.Rest.ToString()))
+            Seen.Note("radio.machine-standby", building, building.def.label + ", " + level.ToString("0") + " dBm at 1 m", profile.Rest.ToString());
+        if (profile.SoundHitPoints > 0 && building.HitPoints < profile.SoundHitPoints * machines.wornBelowShare && Seen.Wants("radio.machine-worn", building))
+            Seen.Note("radio.machine-worn", building, building.def.label + ", " + profile.WornDb(building, machines).ToString("0") + " dB louder for its wear");
         // Seen in play (Radio 0.115.0, row 902): a machine counted, by the layer that decided it.
         string layer = LayerWord(profile.Layer);
         if (Seen.Wants("radio.machine-noise", building, layer))
@@ -205,13 +231,13 @@ public sealed class NoiseService
     /// <summary>
     /// Local noise at a cell in dBm in the reference bandwidth (12.5 kHz; <see cref="NoiseFloor.TotalDbm"/> scales it to a mode's), at the
     /// reference frequency, all kinds together, or −∞ when no source reaches it. A link's receiver hears it by band and through its noise
-    /// blanker with <see cref="LocalNoiseAt"/> instead (Radio 0.117.0).
+    /// blanker with <see cref="LocalNoiseAt"/> instead (Radio 0.117.0), and through its antenna and cable since Radio 0.158.0.
     /// </summary>
     public double LocalNoiseDbm(IntVec3 cell, float metresPerCell) => LocalNoiseAt(cell, metresPerCell).TotalDbm;
 
     /// <summary>
     /// Local noise at a cell by kind (Radio 0.117.0, rows MN4 and MN5), at the reference frequency: each source by the inverse-square law,
-    /// faded to nothing towards its radius (<see cref="NoiseFloor.FadeDb"/>), power-summed by kind, so each band can shift each kind by its
+    /// faded to nothing towards its radius (<see cref="NoiseFloor.ReachingMilliwatts"/>), power-summed by kind, so each band can shift each kind by its
     /// slope and a blanker can cut the clicks alone (<see cref="LocalNoise.HeardDbm"/>). One pass over the merged sources whatever the
     /// band: a source's reach is the same on every band, only its loudness shifts (a simplification, for the cost). Jammers are not in it:
     /// they are asked for by band, <see cref="JammingDbm"/>. Allocates nothing.
@@ -221,12 +247,29 @@ public sealed class NoiseService
         var noise = LocalNoise.None;
         foreach (var source in sources)
         {
-            var distanceCells = source.Cell.DistanceTo(cell);
-            var fade = NoiseFloor.FadeDb(distanceCells, source.RadiusCells, fadeStartFraction);
-            if (double.IsNegativeInfinity(fade)) continue;
-            noise = noise.Plus(source.Kind, Decibels.ToMilliwatts(NoiseFloor.AtDistanceDbm(source.LevelDbmAt1m, distanceCells * metresPerCell) + fade));
+            double milliwatts = source.At(cell, metresPerCell, fadeStartFraction);
+            if (milliwatts > 0) noise = noise.Plus(source.Kind, milliwatts);
         }
         return noise;
+    }
+
+    /// <summary>
+    /// Whose noise is the most of what is heard at a cell, and its share of it, at the reference frequency (Radio 0.158.0, row MN12): the loudest
+    /// machine of the loudest merged source there. Null where nothing reaches. Asked for one place at a time, by what the player reads.
+    /// </summary>
+    public (Building Machine, double Share)? LoudestAt(IntVec3 cell, float metresPerCell)
+    {
+        Building? machine = null;
+        double most = 0, total = 0;
+        foreach (var source in sources)
+        {
+            double milliwatts = source.At(cell, metresPerCell, fadeStartFraction);
+            total += milliwatts;
+            if (milliwatts <= most || source.Loudest is not { Spawned: true }) continue;
+            most = milliwatts;
+            machine = source.Loudest;
+        }
+        return machine == null ? null : (machine, most / total);
     }
 
     /// <summary>Each kind's slope by band now, with the player's setting (Radio 0.117.0, row MN5).</summary>

@@ -92,15 +92,24 @@ public sealed class RadioEndpoint
 
     /// <summary>How much of the colony's man-made noise this end's noise blanker cuts, in dB (Radio 0.86.0): 0 without one.</summary>
     public float LocalNoiseCutDb { get; }
+    /// <summary>How much of computers' whistles this end is spared, in dB (Radio 0.158.0): a software radio tunes beside them.</summary>
+    public float WhistleCutDb { get; }
     /// <summary>Whether this end follows a satellite's Doppler shift (Radio 0.105.0, the satellite tracking upgrade).</summary>
     public bool TracksDoppler { get; }
 
     /// <summary>
     /// The colony's machine noise at this end's antenna as its receiver hears it on a band (Radio 0.117.0, rows MN4 and MN5): each kind by
-    /// its slope, the antenna's extra pick-up added, and its noise blanker's cut (Radio 0.86.0) taken from the clicks alone.
+    /// its slope, the antenna's extra pick-up added, its noise blanker's cut (Radio 0.86.0) taken from the clicks alone, and since Radio 0.158.0
+    /// as it reaches the receiver, through the antenna and cable of this side of the link (<see cref="NoiseToInputDb"/>).
     /// </summary>
-    public double HeardNoiseDbm(Physics.LocalNoise noiseAtAntenna, BandDef band) =>
-        noiseAtAntenna.HeardDbm(NoiseService.Slopes, band.centreMHz, AntennaNoiseExtraDb, LocalNoiseCutDb);
+    public double HeardNoiseDbm(Physics.LocalNoise noiseAtAntenna, BandDef band, in EndSide side) =>
+        noiseAtAntenna.HeardDbm(NoiseService.Slopes, band.centreMHz, AntennaNoiseExtraDb + NoiseToInputDb(band, side), LocalNoiseCutDb, WhistleCutDb);
+
+    /// <summary>
+    /// What this end's antenna and cable do to noise from all round, in dB to add (Radio 0.158.0; <see cref="Physics.NoiseFloor.ToInputDb"/>): the
+    /// colony's machines, and the atmosphere's on HF. The side says what its receive path costs, which a preamplifier at the antenna makes up.
+    /// </summary>
+    public double NoiseToInputDb(BandDef band, in EndSide side) => Physics.NoiseFloor.ToInputDb(GainOn(band), side.FeedLossDb + side.ReceiveOnlyLossDb);
 
     public RadioEndpoint(Thing thing, IntVec3 cell, CompRadio radio, IReadOnlyList<BandDef> bands, float antennaHeightMetres,
         float antennaGainDbi, IReadOnlyList<FeedSegment> feedline, string antennaLabel, IReadOnlyList<CompAmplifier>? amplifiers = null)
@@ -116,6 +125,7 @@ public sealed class RadioEndpoint
         // A station's receive preamplifier (Radio 0.4.0); a hand-held takes no upgrades and keeps its own.
         NoiseFigureDb = RadioUpgrades.NoiseFigureDb(radio.parent, radio.Props.noiseFigureDb);
         LocalNoiseCutDb = RadioUpgrades.Figure(radio.parent, RadioUpgrades.NoiseBlankerDb, 0f);
+        WhistleCutDb = radio.Props.whistleCutDb;
         TracksDoppler = RadioUpgrades.Figure(radio.parent, RadioUpgrades.DopplerTracking, 0f) >= 1f;
         Bands = bands;
         Mode = radio.Mode;

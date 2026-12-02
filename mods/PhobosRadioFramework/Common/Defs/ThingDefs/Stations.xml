@@ -197,6 +197,8 @@
         <!-- The stub: short for its wavelength, so below a quarter-wave whip; approximate. -->
         <antennaGainDbi>-5</antennaGainDbi>
         <antennaHeightMetres>1</antennaHeightMetres>
+        <!-- Its operator sees a computer's whistle on the screen and tunes beside it (Radio 0.158.0). Authored. -->
+        <whistleCutDb>15</whistleCutDb>
       </li>
       <li Class="Phobos.Radio.CompProperties_FeedlinePort">
         <pipeNet>PhobosRadio_FeedlineNet</pipeNet>
@@ -208,12 +210,11 @@
       <li Class="Phobos.Framework.Power.CompProperties_PhobosStandbyBattery" />
     </comps>
     <modExtensions>
-      <!-- Its computer's noise, authored: -75 dBm at 1 m, out to 8 cells, fading like every source. -->
+      <!-- Its computer's noise, authored: about 20 dB under the limit for home equipment (Radio 0.158.0; -75 dBm, out to 8 cells, before). -->
       <li Class="Phobos.Radio.RadioNoiseExtension">
-        <noiseDbmAt1m>-75</noiseDbmAt1m>
+        <noiseDbmAt1m>-97</noiseDbmAt1m>
         <kind>Whistles</kind>
         <why>its computer</why>
-        <radiusCells>8</radiusCells>
         <noiseWhen>PowerOn</noiseWhen>
         <computerNoise>true</computerNoise>
       </li>

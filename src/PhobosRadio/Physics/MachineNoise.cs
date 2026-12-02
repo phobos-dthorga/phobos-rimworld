@@ -4,9 +4,8 @@ using System.Collections.Generic;
 namespace Phobos.Radio.Physics;
 
 /// <summary>
-/// What kind of radio noise a machine makes (Radio 0.115.0; docs/development/radio-machine-noise.md). Today every kind but
-/// <see cref="Quiet"/> is summed alike; the noise blanker reading the kind (only clicks are blankable) and a slope by band are rows MN4
-/// and MN5, still to build.
+/// What kind of radio noise a machine makes (Radio 0.115.0; docs/development/radio-machine-noise.md). Each kind has its own slope by band, a
+/// noise blanker cuts clicks alone (Radio 0.117.0), and a software radio tunes round whistles (Radio 0.158.0).
 /// </summary>
 public enum NoiseKind
 {
@@ -44,7 +43,10 @@ public enum NoiseGuessDepth
     Everything,
 }
 
-/// <summary>A noise source before merging: a cell, its power in milliwatts at one metre, its reach and its kind.</summary>
+/// <summary>
+/// A noise source: a cell, its power in milliwatts at one metre, its reach in cells (0 for one worked out from its level once merged) and its
+/// kind. <see cref="Machine"/> is the caller's number for the machine it is, and after a merge the loudest of those in it (Radio 0.158.0).
+/// </summary>
 public readonly struct NoisePoint
 {
     public readonly int X;
@@ -52,9 +54,11 @@ public readonly struct NoisePoint
     public readonly double Milliwatts;
     public readonly int RadiusCells;
     public readonly NoiseKind Kind;
+    public readonly int Machine;
 
-    public NoisePoint(int x, int z, double milliwatts, int radiusCells, NoiseKind kind)
+    public NoisePoint(int x, int z, double milliwatts, int radiusCells, NoiseKind kind, int machine = -1)
     {
+        Machine = machine;
         X = x;
         Z = z;
         Milliwatts = milliwatts;
@@ -112,6 +116,12 @@ public readonly struct NoiseSlopes
 }
 
 /// <summary>
+/// Sources being merged (<see cref="MachineNoise.Merge"/>): where they stand by weight, their power, the largest reach among them (0 as soon as
+/// one of them is to be worked out from its level) and the loudest.
+/// </summary>
+public readonly record struct NoiseMerge(double X, double Z, double Milliwatts, int RadiusCells, double LoudestMilliwatts, int Machine);
+
+/// <summary>
 /// The colony's machine noise at one place, by kind, in milliwatts in 12.5 kHz at the reference frequency (Radio 0.117.0, rows MN4 and MN5):
 /// kept apart so each band can shift each kind by its own slope, and a noise blanker can cut the clicks alone.
 /// </summary>
@@ -143,13 +153,14 @@ public readonly struct LocalNoise
     /// <summary>
     /// What a receiver on this frequency hears of it, in dBm: each kind shifted by its slope, its antenna's extra pick-up added
     /// (<paramref name="extraDb"/>), and its noise blanker's cut taken from the clicks alone (row MN4: a blanker gates out impulses, and
-    /// does nothing against a steady hiss or a whistle). −∞ for none.
+    /// does nothing against a steady hiss or a whistle). Since Radio 0.158.0 a software radio's cut is taken from the whistles alone: a whistle
+    /// stands on one frequency, and its operator sees it and tunes beside it. −∞ for none.
     /// </summary>
-    public double HeardDbm(in NoiseSlopes slopes, double mhz, double extraDb, double clickCutDb)
+    public double HeardDbm(in NoiseSlopes slopes, double mhz, double extraDb, double clickCutDb, double whistleCutDb = 0)
     {
         double clicks = ClicksMw * Math.Pow(10.0, (slopes.ShiftDb(NoiseKind.Clicks, mhz) - Math.Max(clickCutDb, 0)) / 10.0);
         double hash = HashMw * Math.Pow(10.0, slopes.ShiftDb(NoiseKind.SteadyHash, mhz) / 10.0);
-        double whistles = WhistlesMw * Math.Pow(10.0, slopes.ShiftDb(NoiseKind.Whistles, mhz) / 10.0);
+        double whistles = WhistlesMw * Math.Pow(10.0, (slopes.ShiftDb(NoiseKind.Whistles, mhz) - Math.Max(whistleCutDb, 0)) / 10.0);
         double total = Decibels.MilliwattsToDbm(clicks + hash + whistles);
         return double.IsNegativeInfinity(total) ? total : total + extraDb;
     }
@@ -157,8 +168,8 @@ public readonly struct LocalNoise
 
 /// <summary>
 /// The arithmetic of machine noise (Radio 0.115.0, rows MN2 and MN6), game-free. <b>Authored simplifications</b>: noise grows with a
-/// machine's power by 10 log10 of its watts (twice the power, 3 dB more), capped; its reach is scaled from its level rather than taken
-/// to the thermal floor, which for a generator would be the whole map; nearby sources are merged so the sum stays cheap.
+/// machine's power by 10 log10 of its watts (twice the power, 3 dB more), capped; it is counted out to where it falls to a quiet receiver's
+/// own floor, but no further than a cap; nearby sources are merged so the sum stays cheap.
 /// </summary>
 public static class MachineNoise
 {
@@ -182,15 +193,23 @@ public static class MachineNoise
     }
 
     /// <summary>
-    /// How far a source of this level is counted, in cells: the reference reach at the reference level, scaled by the inverse-square law
-    /// (20 dB louder reaches ten times as far), held between the least and the most. −∞ reaches nothing.
+    /// How far a source of this level is counted, in cells (Radio 0.158.0): to where the inverse-square law brings it down to
+    /// <paramref name="floorDbm"/>, a quiet receiver's own noise, held between the least and the most. −∞ reaches nothing. Until 0.158.0 it was
+    /// scaled from 12 cells at -70 dBm and held to 24, so a loud machine stopped counting while still far over every receiver's floor.
     /// </summary>
-    public static int RadiusCells(double levelDbm, double referenceDbm, int referenceCells, int leastCells, int mostCells)
+    public static int RadiusCells(double levelDbm, double floorDbm, double metresPerCell, int leastCells, int mostCells)
     {
         if (double.IsNegativeInfinity(levelDbm)) return 0;
-        double cells = referenceCells * Math.Pow(10.0, (levelDbm - referenceDbm) / 20.0);
-        return Math.Clamp((int)Math.Round(cells), leastCells, mostCells);
+        double cells = Math.Pow(10.0, (levelDbm - floorDbm) / 20.0) / Math.Max(metresPerCell, 0.01);
+        return (int)Math.Round(Math.Clamp(cells, leastCells, mostCells));
     }
+
+    /// <summary>
+    /// What a machine's wear adds to its noise, in dB (Radio 0.158.0, row MN11): nothing above <paramref name="soundShare"/> of its hit points,
+    /// then evenly more down to <paramref name="mostDb"/> at none, as worn brushes, cracked insulation and loose joints arc. Authored.
+    /// </summary>
+    public static double WornDb(double share, double soundShare, double mostDb) =>
+        soundShare <= 0 || !(share < soundShare) ? 0.0 : mostDb * (1.0 - Math.Max(share, 0.0) / soundShare);
 
     /// <summary>A level rounded to a step, so small swings (a thermostat, a bench going idle) do not count as a change.</summary>
     public static int Step(double levelDbm, double stepDb) =>
@@ -198,12 +217,13 @@ public static class MachineNoise
 
     /// <summary>
     /// Sources merged by block and kind (row MN6): every source of one kind in the same square of <paramref name="blockCells"/> becomes
-    /// one, at the power-weighted centre of its members, with their power summed and the largest reach among them. Fills
+    /// one, at the power-weighted centre of its members, with their power summed, the largest reach among them (0, to be worked out from the
+    /// sum, as soon as one gives none) and the loudest member's number. Fills
     /// <paramref name="into"/> in a fixed order; a block size under 2 merges nothing. <paramref name="work"/> is a scratch table kept by
     /// the caller, so a snapshot allocates nothing once warm.
     /// </summary>
     public static void Merge(IReadOnlyList<NoisePoint> points, int blockCells, List<NoisePoint> into,
-                             Dictionary<(int, int, NoiseKind), (double x, double z, double mw, int radius)> work)
+                             Dictionary<(int, int, NoiseKind), NoiseMerge> work)
     {
         into.Clear();
         if (blockCells < 2)
@@ -216,14 +236,16 @@ public static class MachineNoise
         {
             if (!(point.Milliwatts > 0)) continue;
             var key = (FloorDiv(point.X, blockCells), FloorDiv(point.Z, blockCells), point.Kind);
-            work.TryGetValue(key, out var sum);
-            work[key] = (sum.x + point.X * point.Milliwatts, sum.z + point.Z * point.Milliwatts, sum.mw + point.Milliwatts,
-                         Math.Max(sum.radius, point.RadiusCells));
+            bool first = !work.TryGetValue(key, out NoiseMerge sum), louder = first || point.Milliwatts > sum.LoudestMilliwatts;
+            work[key] = new NoiseMerge(sum.X + point.X * point.Milliwatts, sum.Z + point.Z * point.Milliwatts, sum.Milliwatts + point.Milliwatts,
+                first ? point.RadiusCells : sum.RadiusCells == 0 || point.RadiusCells == 0 ? 0 : Math.Max(sum.RadiusCells, point.RadiusCells),
+                louder ? point.Milliwatts : sum.LoudestMilliwatts, louder ? point.Machine : sum.Machine);
         }
         foreach (var entry in work)
         {
-            var (x, z, mw, radius) = entry.Value;
-            into.Add(new NoisePoint((int)Math.Round(x / mw), (int)Math.Round(z / mw), mw, radius, entry.Key.Item3));
+            NoiseMerge sum = entry.Value;
+            into.Add(new NoisePoint((int)Math.Round(sum.X / sum.Milliwatts), (int)Math.Round(sum.Z / sum.Milliwatts), sum.Milliwatts, sum.RadiusCells,
+                entry.Key.Item3, sum.Machine));
         }
         into.Sort((a, b) => a.X != b.X ? a.X.CompareTo(b.X) : a.Z != b.Z ? a.Z.CompareTo(b.Z) : a.Kind.CompareTo(b.Kind));
     }

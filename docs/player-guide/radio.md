@@ -10,7 +10,8 @@ This is the first step, local radio on one map. [Back to the guide](README.md).
 
 - **Needs D'thorga Framework and Vanilla Expanded Framework** (the coax is the latter's pipe network; the upgrades are the former's).
 - **Every powered machine makes radio noise** (from Radio Framework 0.115.0): solar panels and lamps a steady hiss, workbenches,
-  heaters and engines clicks, consoles whistles. Keep antennas away from the workshop and the solar field, or choose **Which machines
+  heaters and engines clicks, consoles whistles. Keep antennas away from the workshop and the solar field: **select an antenna and it names
+  its noisiest neighbour** (from 0.158.0). Or choose **Which machines
   make radio noise** in the mod's settings. Select a machine to see its noise at the foot of its inspect pane.
 - **The radio terminal is noisy by design**: its computer drowns antennas within a few metres, its own stub included. Site antennas
   away from it, or switch **Radio terminals make radio noise** off in the mod's settings. **Amplifiers only help antennas whose coax
@@ -51,7 +52,7 @@ beam, and every wire antenna. **From 0.156.0 so do the radio desk, the radio ter
 standing orders too. Radar does not pack up.
 
 - **To another spot on the same map**: select it, press **Reinstall** and click the new place. Builders take it down, carry it over and put it up. **While you choose, the
-  cursor shows the colony noise there**: "Quiet" is what you want.
+  cursor shows the colony noise there** and the machine that makes most of it: "A quiet spot" is what you want.
 - **To a camp, another colony or a gravship**: press **Uninstall**. The packed antenna goes in a vehicle, a caravan or a transport pod like any other cargo, or into storage. Select
   it at the other end and press **Install**.
 - **Run coax to the new spot first.** An antenna off the cable does nothing, and a long run loses signal, so use [a heavier cable](#which-coax-to-lay-from-01570) for a far one.
@@ -88,7 +89,8 @@ standing orders too. Radar does not pack up.
   steel comes back.
 - **Grades mix in one run.** Every cell counts by its own cable, so you can improve a long run a piece at a time.
 - **HF loses much less in the cable**, so ordinary coax is enough for a wire antenna.
-- **The same saving counts twice**: once on what you send and once on what you hear.
+- **In a quiet place the saving counts twice**: once on what you send and once on what you hear. **In a noisy one it mostly helps what you send**, as the
+  cable weakens the colony's noise along with the signal (from 0.158.0).
 
 ### Working the radio at the desk (from 0.51.0)
 
@@ -178,12 +180,18 @@ cannot work it. To hear your boats:
   sees over walls**, and the last few cells near the hand-held bite.
 - **Natural rock** blocks almost everything. **A mountain base needs coax out to an antenna on the surface.**
 - **The roof over each end**: a built roof costs a little, thin mountain roof a lot, overhead mountain nearly everything.
-- **Your own machines** raise the noise near them, fading out towards the edge of their reach: the more power one uses, the louder and
-  the further. A machine the radio knows by name has its own noise; others are judged by what they do, then by their build menu, and
+- **Your own machines** raise the noise near them, weaker with distance: twice as far away is a quarter of the noise. The more power one uses,
+  the louder and the further, up to about 60 cells. A machine the radio knows by name has its own noise; others are judged by what they do, then by their build menu, and
   the rest by their power alone, quietly. **Narrow modes hear less of it**: Morse much less than speech, a remote vehicle's video link
   more. **It is far worse on HF**: a solar panel's hiss or an engine's clicks are about 36 dB louder on 40 m than on 2 m, and an HF
   station hears them at its antenna on every link, so **put HF antennas well away from machinery**. A noise blanker silences clicks
   but not hiss; *Gentler machine noise on HF* in the mod's settings halves the difference.
+- **Finding the noisy neighbour** (from 0.158.0): select an antenna, and its pane says how noisy its spot is, which machine makes the most of
+  it and how far away that is. **Move the antenna or the machine.** What else helps:
+  - **Machines at rest are nearly silent**: doors, workbenches with nobody at them, and turrets with no target.
+  - **Repair worn machines.** Below half its hit points a machine arcs, and is up to 12 dB louder, which can be heard four times as far.
+  - **The worst neighbours** are spark gaps (Tesla coils, high-voltage fishing gear), railguns, shield generators and sun lamps.
+  - **The radio terminal tunes beside computers' whistles**, so near consoles and research benches it hears better than the desk.
 - **A jammer switched to radios** drowns every radio for a long way around, yours included ([Jamming](#jamming), below).
 - **Both directions count, and the worse one decides**: usually the 5 W hand-held, not the 25 W station.
 
@@ -1072,7 +1080,7 @@ they arrive.
 
   | What it says | What to do |
   | --- | --- |
-  | **Drowned out by your colony's machines** | Put the antenna farther from machines, solar panels and lamps: **twice as far from the loudest is 6 dB less of its noise**. More antenna gain helps too; a noise blanker cuts clicks, not hiss |
+  | **Drowned out by your colony's machines** | Select the antenna to see its noisiest neighbour, then put it farther from that: **twice as far from the loudest is 6 dB less of its noise**. More antenna gain helps too; a noise blanker cuts clicks, not hiss |
   | **Drowned out by jamming** | Wait for the jammer to go, or switch yours off |
   | **Too weak, even with no noise here** | An antenna with more gain, or a shorter cable |
   | **No antenna for its bands** | Build a VHF or UHF antenna and connect it to a station with power |
@@ -1262,7 +1270,7 @@ log, newest first: advice calls, other factions' help, friends made and lost, ra
 1. Research local radio. Build the station indoors under a built roof, craft a VHF hand-held and wear it.
 2. Walk outside, then behind a stone wall, then into a mountain: watch the bars, the reason, and the line to the antenna.
 3. Lay coax from the station out to a mast antenna, and see the station switch to it.
-4. Stand near a running generator: the noise appears and the margin falls.
+4. Stand near a running generator: the noise appears and the margin falls. Select an antenna near one: it names the generator.
 5. Select the station: the map shows its coverage. Build a stone wall near a mast and watch its shadow; select a mast near a running
    generator and see the whole map dim.
 6. Open the Engineer sheet: every term should add up to the margin, and the limiting direction should make sense (the 5 W hand-held

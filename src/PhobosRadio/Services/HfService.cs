@@ -124,10 +124,15 @@ public static class HfService
         return SolarCycle.NoiseDbm(here.NoiseDbwPerHz, bandwidthHz);
     }
 
-    /// <summary>A receiver's floor with the atmosphere's noise added (power sum), or the floor as it was without it.</summary>
-    public static double FloorWithAtmosphereDbm(double floorDbm, BandDef band, PlanetTile tile, double bandwidthHz)
+    /// <summary>
+    /// A receiver's floor with the atmosphere's noise added (power sum), or the floor as it was without it. That noise comes through the antenna
+    /// and cable as a signal does (<paramref name="toInputDb"/>; Radio 0.158.0), so on HF, where it is most of the floor, a lossy cable or a
+    /// short antenna costs little on receive.
+    /// </summary>
+    public static double FloorWithAtmosphereDbm(double floorDbm, BandDef band, PlanetTile tile, double bandwidthHz, double toInputDb = 0)
     {
-        double floor = NoiseDbm(band, tile, bandwidthHz) is { } noise ? 10 * Math.Log10(Math.Pow(10, floorDbm / 10) + Math.Pow(10, noise / 10)) : floorDbm;
+        double floor = NoiseDbm(band, tile, bandwidthHz) is { } noise
+            ? 10 * Math.Log10(Math.Pow(10, floorDbm / 10) + Math.Pow(10, (noise + toInputDb) / 10)) : floorDbm;
         // Radio 0.119.0: a running contest's crowd on its bands, while the setting allows (a simplification: the whole floor raised).
         return floor + RadioContests.CrowdingDb(band);
     }

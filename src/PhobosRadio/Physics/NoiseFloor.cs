@@ -61,29 +61,39 @@ public static class NoiseFloor
         double.IsNegativeInfinity(jammingAtInputDbm) ? floorDbm : Decibels.PowerSumDbm(floorDbm, jammingAtInputDbm);
 
     /// <summary>
-    /// A noise source's level at a distance, by the inverse-square law from its level at one metre.
-    /// Distances under one metre count as one metre.
+    /// What an antenna and its cable do to noise arriving from all round, in dB to add at the receiver's input (Radio 0.158.0): the cable
+    /// takes from noise what it takes from a signal, so where noise from outside is what limits a receiver, a long cable costs it little.
+    /// An antenna's gain is taken only where it is a loss (a stub, a trap vertical, a short wire): gain in one direction is paid for in the
+    /// others, so over noise from every side it comes to nothing. Until 0.158.0 noise was taken at the receiver as it was at the antenna.
     /// </summary>
-    public static double AtDistanceDbm(double levelAtOneMetreDbm, double metres)
+    public static double ToInputDb(double antennaGainDbi, double receiveLossDb) => Math.Min(antennaGainDbi, 0.0) - receiveLossDb;
+
+    /// <summary>
+    /// What one source adds at a place, in milliwatts, from its milliwatts at one metre: by the inverse-square law (distances under one metre
+    /// count as one), faded to nothing toward the radius it is counted to (<see cref="FadeWeight"/>). The sum over a colony's sources is taken
+    /// for every cell the coverage picture paints, so this is written without a logarithm, and without a root inside the fade (Radio 0.158.0).
+    /// </summary>
+    public static double ReachingMilliwatts(double milliwattsAtOneMetre, double distanceCellsSquared, double metresPerCell, double radiusCells,
+                                            double fadeStartFraction)
     {
-        var d = Math.Max(metres, 1.0);
-        return levelAtOneMetreDbm - 20.0 * Math.Log10(d);
+        if (distanceCellsSquared >= radiusCells * radiusCells) return 0.0;
+        double milliwatts = milliwattsAtOneMetre / Math.Max(distanceCellsSquared * metresPerCell * metresPerCell, 1.0);
+        double start = radiusCells * fadeStartFraction;
+        return distanceCellsSquared <= start * start ? milliwatts : milliwatts * FadeWeight(Math.Sqrt(distanceCellsSquared), radiusCells, fadeStartFraction);
     }
 
     /// <summary>
-    /// How much a source's noise is faded at a distance, in dB to add: 0 inside the fade, then a smooth fall to nothing (−∞) at the
-    /// source's radius, so its edge is a soft glow rather than a hard ring (the owner's choice, 23 Nov 2026). The fade is a power
-    /// weight of smoothstep(1 − (d − start) / (radius − start)) beginning at <paramref name="fadeStartFraction"/> of the radius.
-    /// <b>An authored simplification</b>, not physics: real noise has no radius. It keeps the radius that makes the sum cheap, with
-    /// no visible edge. A fraction of 1 or more gives the old hard edge.
+    /// The share of a source's noise kept at a distance: all of it inside the fade, then a smooth fall to none at the source's radius, so its
+    /// edge is a soft glow rather than a hard ring (the owner's choice, 23 Nov 2026). It is smoothstep(1 − (d − start) / (radius − start)),
+    /// beginning at <paramref name="fadeStartFraction"/> of the radius. <b>An authored simplification</b>, not physics: real noise has no
+    /// radius. It keeps the radius that makes the sum cheap, with no visible edge. A fraction of 1 or more gives a hard edge.
     /// </summary>
-    public static double FadeDb(double distanceCells, double radiusCells, double fadeStartFraction)
+    public static double FadeWeight(double distanceCells, double radiusCells, double fadeStartFraction)
     {
-        if (radiusCells <= 0 || distanceCells >= radiusCells) return double.NegativeInfinity;
+        if (radiusCells <= 0 || distanceCells >= radiusCells) return 0.0;
         var start = radiusCells * Math.Clamp(fadeStartFraction, 0.0, 1.0);
-        if (distanceCells <= start) return 0.0;
+        if (distanceCells <= start) return 1.0;
         var t = (distanceCells - start) / (radiusCells - start);
-        var weight = 1.0 - t * t * (3.0 - 2.0 * t);
-        return weight <= 0 ? double.NegativeInfinity : 10.0 * Math.Log10(weight);
+        return 1.0 - t * t * (3.0 - 2.0 * t);
     }
 }

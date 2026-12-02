@@ -38,7 +38,7 @@ public class RadioNoiseExtension : DefModExtension
     public bool silent;
     /// <summary>What makes its noise, in a few plain words, shown on it; left out, the layer below's words (Radio 0.115.0).</summary>
     [MustTranslate] public string? why;
-    /// <summary>How far it is counted, in cells; 0 means scaled from its level (Radio 0.115.0; the rules Def's default before).</summary>
+    /// <summary>How far it is counted, in cells; 0, best, means to where its level falls to a quiet receiver's own noise (Radio 0.158.0).</summary>
     public int radiusCells;
     public NoiseWhen noiseWhen = NoiseWhen.PowerOn;
     /// <summary>

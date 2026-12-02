@@ -18,8 +18,12 @@ public sealed class MachineNoiseProfile
     public float FixedDbm = float.NaN;
     public float PerWattDbm;
     public float CapDbm;
-    /// <summary>Its own reach, or 0 for one scaled from its level.</summary>
+    /// <summary>Its own reach, or 0 for one worked out from its level, once merged with its neighbours.</summary>
     public int RadiusCells;
+    /// <summary>When it is only standing by (Radio 0.158.0).</summary>
+    public NoiseRest Rest;
+    /// <summary>Its hit points when sound, or 0 where its Def does not settle them (made of one stuff or another).</summary>
+    public float SoundHitPoints;
     public NoiseWhen When = NoiseWhen.PowerOn;
     public bool Computer;
 
@@ -27,9 +31,38 @@ public sealed class MachineNoiseProfile
     public double LevelDbm(float watts) =>
         !float.IsNaN(FixedDbm) ? FixedDbm : MachineNoise.LevelDbm(PerWattDbm, watts, CapDbm);
 
-    public int Radius(double levelDbm, RadioMachineNoiseDef rules) => RadiusCells > 0
-        ? RadiusCells
-        : MachineNoise.RadiusCells(levelDbm, rules.radiusReferenceDbm, rules.radiusReferenceCells, rules.radiusLeastCells, rules.radiusMostCells);
+    /// <summary>Whether it is only standing by now (Radio 0.158.0). A bench is looked at through the cell its worker stands on, so this costs a
+    /// look at one cell for a bench and nothing for most machines.</summary>
+    public bool AtRest(Building building) => Rest switch
+    {
+        NoiseRest.Mostly => true,
+        NoiseRest.Unattended => !Attended(building),
+        NoiseRest.NoTarget => building is Building_Turret { CurrentTarget.IsValid: false },
+        _ => false,
+    };
+
+    private static bool Attended(Building bench)
+    {
+        // A bench nobody stands at (a machine that works alone) is always at work.
+        if (!bench.def.hasInteractionCell) return true;
+        List<Thing> there = bench.Map.thingGrid.ThingsListAt(bench.InteractionCell);
+        for (int i = 0; i < there.Count; i++)
+            if (there[i] is Pawn { CurJob: { } job } && job.targetA.Thing == bench) return true;
+        return false;
+    }
+
+    /// <summary>What its wear adds to its noise now, in dB (Radio 0.158.0, row MN11).</summary>
+    public double WornDb(Building building, RadioMachineNoiseDef rules) =>
+        SoundHitPoints <= 0 ? 0.0 : MachineNoise.WornDb(building.HitPoints / SoundHitPoints, rules.wornBelowShare, rules.wornMostDb);
+
+    /// <summary>Its level at one metre now, for the watts it uses or makes: standing by or at work, sound or worn. −∞ for none.</summary>
+    public double LevelNow(Building building, float watts, bool atRest, RadioMachineNoiseDef rules)
+    {
+        double level = LevelDbm(float.IsNaN(FixedDbm) && atRest ? watts * rules.restShare : watts);
+        if (double.IsNegativeInfinity(level)) return level;
+        if (atRest && !float.IsNaN(FixedDbm)) level += 10.0 * Math.Log10(Math.Max(rules.restShare, 1e-6f));
+        return level + WornDb(building, rules);
+    }
 }
 
 /// <summary>
@@ -95,7 +128,10 @@ public static class MachineNoiseProfiles
             PerWattDbm = rules.strayPerWattDbm, CapDbm = rules.strayCapDbm,
         };
         if (machine && FirstRule(def, group, rules) is { } rule)
+        {
             Guess(profile, NoiseLayer.Function, rule.kind, rule.why, rules);
+            profile.Rest = rule.rest;
+        }
         else if (machine && group != null && GroupRule(group, rules) is { } byGroup)
             Guess(profile, NoiseLayer.Group, byGroup.kind, byGroup.why, rules);
 
@@ -109,6 +145,7 @@ public static class MachineNoiseProfiles
             profile.When = tag.noiseWhen;
             profile.Computer = tag.computerNoise;
         }
+        if (def.useHitPoints && !def.MadeFromStuff) profile.SoundHitPoints = def.GetStatValueAbstract(StatDefOf.MaxHitPoints);
         return profile.Kind == NoiseKind.Quiet ? null : profile;
     }
 
@@ -129,6 +166,8 @@ public static class MachineNoiseProfiles
         foreach (MachineNoiseRule rule in rules.function)
         {
             if (rule.group != null && rule.group != group) continue;
+            if (rule.things != null && !rule.things.Contains(def.defName)) continue;
+            if (rule.mostWatts > 0 && WattsOf(def) > rule.mostWatts) continue;
             if (rule.thingClass != null && (def.thingClass == null || !rule.thingClass.IsAssignableFrom(def.thingClass))) continue;
             if (rule.comp != null && !HasComp(def, rule.comp)) continue;
             if (rule.with != null && !HasComp(def, rule.with)) continue;
@@ -136,6 +175,13 @@ public static class MachineNoiseProfiles
             return rule;
         }
         return null;
+    }
+
+    /// <summary>The watts a type uses or makes at work, from its power comp's own figure.</summary>
+    static float WattsOf(ThingDef def)
+    {
+        foreach (CompProperties props in def.comps) if (props is CompProperties_Power power) return Math.Abs(power.PowerConsumption);
+        return 0f;
     }
 
     static MachineNoiseGroup? GroupRule(string group, RadioMachineNoiseDef rules)
@@ -172,17 +218,23 @@ public static class MachineNoiseProfiles
         if (For(building.def) is not { } profile || !MachineNoise.Allows(RadioMod.Settings.machineNoiseDepth, profile.Layer)) return null;
         if (profile.Computer && !RadioMod.Settings.terminalNoise) return null;
         string kind = ("PhobosRadio_MachineNoiseKind" + profile.Kind).Translate();
-        if (RadioMod.Settings.displayMode == DisplayMode.Plain)
-            return "PhobosRadio_MachineNoisePlain".Translate(kind.Named("KIND"), profile.Why.Named("WHY"));
         RadioMachineNoiseDef rules = RadioMachineNoiseDef.Current;
+        if (RadioMod.Settings.displayMode == DisplayMode.Plain)
+        {
+            string plain = "PhobosRadio_MachineNoisePlain".Translate(kind.Named("KIND"), profile.Why.Named("WHY"));
+            return profile.WornDb(building, rules) < 1.0 ? plain : plain + " " + "PhobosRadio_MachineNoiseWornPlain".Translate();
+        }
         CompPower? power = building.PowerComp;
         float watts = power is CompPowerBattery || power == null ? rules.wattsWithoutTrader : WattsOf(power, rules);
-        double level = profile.LevelDbm(watts);
+        bool atRest = building.Spawned && profile.AtRest(building);
+        double level = profile.LevelNow(building, watts, atRest, rules);
         string layer = ("PhobosRadio_MachineNoiseLayer" + profile.Layer).Translate();
-        return double.IsNegativeInfinity(level)
+        string line = double.IsNegativeInfinity(level)
             ? "PhobosRadio_MachineNoiseAtRest".Translate(kind.Named("KIND"), profile.Why.Named("WHY"), layer.Named("LAYER"))
-            : "PhobosRadio_MachineNoiseLevel".Translate(kind.Named("KIND"), profile.Why.Named("WHY"), level.ToString("0").Named("DBM"),
-                                                      layer.Named("LAYER"));
+            : (atRest ? "PhobosRadio_MachineNoiseStandby" : "PhobosRadio_MachineNoiseLevel").Translate(kind.Named("KIND"), profile.Why.Named("WHY"),
+                level.ToString("0").Named("DBM"), layer.Named("LAYER"), (-10.0 * Math.Log10(Math.Max(rules.restShare, 1e-6f))).ToString("0").Named("MORE"));
+        double worn = double.IsNegativeInfinity(level) ? 0.0 : profile.WornDb(building, rules);
+        return worn < 1.0 ? line : line + " " + "PhobosRadio_MachineNoiseWorn".Translate(worn.ToString("0").Named("DB"));
     }
 }
 

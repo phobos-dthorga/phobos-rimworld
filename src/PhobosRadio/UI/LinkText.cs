@@ -54,7 +54,8 @@ public static class LinkText
         var thermal = NoiseFloor.ThermalDbm(link.Mode.bandwidthHz, link.Budget.ReverseLimits ? link.NoiseFigureADb : link.NoiseFigureBDb);
         if (!double.IsNegativeInfinity(noiseAtReceiver) && limiting.Inputs.NoiseFloorDbm - thermal > 6.0)
         {
-            return "PhobosRadio_ReasonNoise".Translate();
+            return LoudestNear(link.Budget.ReverseLimits ? link.A : link.B) is { } loudest
+                ? "PhobosRadio_ReasonNoiseFrom".Translate(loudest.Machine.LabelShort.Named("MACHINE")) : "PhobosRadio_ReasonNoise".Translate();
         }
         return limiting.LargestLoss().Key switch
         {
@@ -82,6 +83,13 @@ public static class LinkText
         sb.AppendLine("PhobosRadio_SheetAntennas".Translate(link.A.AntennaLabel.ToString().Named("FIRST"), link.B.AntennaLabel.ToString().Named("SECOND")));
         AppendDirection(sb, "PhobosRadio_DirectionHandheldToStation".Translate(), link.Budget.Forward, !link.Budget.ReverseLimits);
         AppendDirection(sb, "PhobosRadio_DirectionStationToHandheld".Translate(), link.Budget.Reverse, link.Budget.ReverseLimits);
+        // Radio 0.158.0: the colony's noise is in each direction's floor too; these lines say how much reaches each receiver, and from what.
+        if (!double.IsNegativeInfinity(link.LocalNoiseAtADbm) || !double.IsNegativeInfinity(link.LocalNoiseAtBDbm))
+        {
+            sb.AppendLine();
+            AppendNoise(sb, link.A, link.LocalNoiseAtADbm);
+            AppendNoise(sb, link.B, link.LocalNoiseAtBDbm);
+        }
         // Radio 0.45.0 (EW1): jamming is already in each direction's floor above; this line says how much of it is jamming.
         if (!double.IsNegativeInfinity(link.JammingAtADbm) || !double.IsNegativeInfinity(link.JammingAtBDbm))
         {
@@ -89,6 +97,20 @@ public static class LinkText
             sb.AppendLine("PhobosRadio_SheetJamming".Translate(JammingText(link.JammingAtBDbm).Named("ATSECOND"), JammingText(link.JammingAtADbm).Named("ATFIRST")));
         }
         return sb.ToString().TrimEnd();
+    }
+
+    /// <summary>The machine that makes the most of the noise at an end's antenna (Radio 0.158.0), or null for one away from any map or in quiet.</summary>
+    private static (Building Machine, double Share)? LoudestNear(RadioEndpoint end) =>
+        end.Thing.MapHeld is { } map ? RadioNet.For(map).Noise.LoudestAt(end.Cell, RadioMod.Settings.metresPerCell) : null;
+
+    private static void AppendNoise(StringBuilder sb, RadioEndpoint end, double noiseDbm)
+    {
+        if (double.IsNegativeInfinity(noiseDbm)) return;
+        string level = noiseDbm.ToString("0.0");
+        sb.AppendLine(LoudestNear(end) is { } loudest
+            ? "PhobosRadio_SheetNoiseFrom".Translate(end.AntennaLabel.Named("ANTENNA"), level.Named("NOISE"), loudest.Machine.LabelShort.Named("MACHINE"),
+                (loudest.Share * 100).ToString("0").Named("SHARE"))
+            : "PhobosRadio_SheetNoise".Translate(end.AntennaLabel.Named("ANTENNA"), level.Named("NOISE")));
     }
 
     private static string JammingText(double dbm) => double.IsNegativeInfinity(dbm) ? "-" : $"{dbm:0.0} dBm";

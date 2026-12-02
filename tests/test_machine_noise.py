@@ -85,6 +85,14 @@ class Layers(unittest.TestCase):
         found = noise.classify(thing('Coil', power('CompPowerTrader', 200), 'SomeModsTab'), self.types, rules, self.unknown)
         self.assertEqual((found['layer'], found['kind'], found['why']), ('named', 'clicks', 'its sparks'))
 
+    def test_a_rule_by_name_and_a_rule_for_small_machines_only(self):
+        rules = {**RULES, 'function': [{'things': ['Radar'], 'kind': 'clicks', 'why': 'pulses'},
+                                       {'comp': 'RimWorld.CompPowerTrader', 'mostWatts': 120.0, 'kind': 'steady hash', 'why': 'a lamp', 'rest': 'Mostly'}]}
+        found = [noise.classify(thing(name, power('CompPowerTrader', watts), 'Joy'), self.types, rules, self.unknown)
+                 for name, watts in (('Radar', 900), ('Lamp', 30), ('Fridge', 400))]
+        self.assertEqual([(m['layer'], m['why'], m.get('rest')) for m in found],
+                         [('function', 'pulses', None), ('function', 'a lamp', 'Mostly'), ('group', 'screens', None)])
+
     def test_a_def_with_no_name_is_left_out(self):
         self.assertIsNone(self.classify(ET.fromstring('<ThingDef><comps>' + power('CompPowerTrader', 5) + '</comps></ThingDef>')))
 
@@ -130,7 +138,7 @@ class RulesFile(unittest.TestCase):
         rules = noise.load_rules()
         self.assertTrue(rules['function'])
         for rule in rules['function']:
-            self.assertTrue(rule.get('comp') or rule.get('thingClass'), rule)
+            self.assertTrue(rule.get('comp') or rule.get('thingClass') or rule.get('things'), rule)
             self.assertIn(rule['kind'], ('steady hash', 'clicks', 'whistles'), rule)
             self.assertTrue(rule['why'], rule)
         for group, rule in rules['groups'].items():

@@ -3,9 +3,10 @@
 **Status (30 Nov 2026):** MN1 is built (the noise report, `python scripts/machine-noise.py`, [as built](#mn1-as-built-the-noise-report)),
 and MN2, MN6, MN7 and MN8 in Radio Framework 0.115.0 (the four layers in the game, merged sources, the inspect line and the setting,
 [as built](#mn2-mn6-mn7-and-mn8-as-built-radio-01150)), and MN4 and MN5 in 0.117.0 (the blanker cuts clicks alone, noise by band, world
-links hear the colony, [as built](#mn4-and-mn5-as-built-radio-01170)); not yet tested in game (rows 902 and 911). MN3 and MN9 to MN12
-are not built. **The levels were checked against real limits on 3 Dec 2026 and are too loud**
-([the check](#the-levels-against-real-limits-checked-3-dec-2026)); nothing is changed yet. The owner asked for this record the same day, and answered its
+links hear the colony, [as built](#mn4-and-mn5-as-built-radio-01170)); not yet tested in game (rows 902 and 911). **The levels were checked
+against real limits on 3 Dec 2026 and were too loud** ([the check](#the-levels-against-real-limits-checked-3-dec-2026)), and were set afresh the
+same day in 0.158.0, with MN11, MN12 and the model's faults ([as built](#the-noise-worked-out-afresh-as-built-radio-01580); rows 1064 and 1065,
+not yet tested). MN3, MN9 and MN10 are not built. The owner asked for this record the same day, and answered its
 seven choices the same day ([the owner's choices](#the-owners-choices)).
 
 **The owner's idea**, 30 Nov 2026: "In order to handle as many things as possible within a player's game that could be sources of
@@ -301,7 +302,7 @@ What was built, and what differs [A]:
 ## The levels against real limits (checked 3 Dec 2026)
 
 The owner, 3 Dec 2026: "colony noise is approx. -73 dBm, so VERY noisy! But in real life, a SDR and even a trained operator, would easily punch through that", and yes to checking
-our levels, figures first. **Nothing in the noise model was changed.** This is the starting point for the owner's own session on calibrating noise in a typical colony.
+our levels, figures first. This section is the check as it stood before anything changed; [what was built from it](#the-noise-worked-out-afresh-as-built-radio-01580) follows.
 
 **The answer: our machines are too loud, by about 10 to 30 dB for the loud ones.** Our steady-hash cap of -50 dBm at 1 m is about 27 dB over what a household appliance is allowed to
 give off, and the whole colony is about 40 dB noisier than a city.
@@ -390,6 +391,75 @@ Sources: [Raveon's attenuation table](https://www.raveon.com/data_radio_info/tab
 hardline (1.45), laid straight over older coax. LMR-600 was left out, as it sits between two others. Agent defaults, for the owner to revise: 4, 6 and 10 steel a cell; the hardlines
 behind the two linear amplifier projects instead of a project of their own; the old cable refunded in full, as the game does for its power conduits; the cables' colours, and the
 icons, which are our coax icon recoloured.
+
+## The noise worked out afresh, as built (Radio 0.158.0)
+
+The owner, 3 Dec 2026: "You are welcome to do the noise changes as well", for what was to be their own session: "We need to enhance the already present spurious emissions, noise
+interfence, etc. system that's in place whether it's by improving the core simulation code itself, adding more equipment to the schema, or something else entirely!" Every figure
+and choice below is the agent's [A], for the owner to revise. Not yet tested in game (rows 1064 and 1065).
+
+### What it does to the owner's colony
+
+The same autosave and the same copy of the C# as the check above, with benches and turrets standing by; all of them at work adds only 1 to 2 dB [inferred, not read in the game]. In
+dBm in 12.5 kHz:
+
+| Antenna | 2 m before | 2 m now | 70 cm now |
+| --- | --- | --- | --- |
+| Northern masts | -79, -75 | -96, -97 | -102, -102 |
+| Western masts | -74, -75 | -99, -99 | -105, -105 |
+| Southern mast | -67 | -92 | -97 |
+| Southern whip | -63 | -88 | -94 |
+
+- **Still far noisier than a city** (about -116), as thousands of machines stand within 250 m. A station's own noise is about -125 to -119, so siting still matters.
+- **A quiet spot exists now and is worth finding**: the middle of the map is about -102, and about 13% of it is under a station's own noise.
+- **The loudest near each**: a heavy linear amplifier 2 cells from the first northern mast (46% of its noise), the research reactor by the western masts, roll-out solar arrays by the
+  southern mast, and spaceship solar hulls by the southern whip.
+- **Strays fell from 863 machines to 3.** 2,797 machines merge into 663 sources.
+
+### The levels
+
+| Kind | dBm a watt, before and now | Cap, before and now |
+| --- | --- | --- |
+| Steady hash | -92, now **-117** | -50, now **-87** |
+| Clicks | -90, now **-115** | -50, now **-85** |
+| Whistles | -97, now **-119** | -60, now **-90** |
+| Strays | -100, now **-122** | -75, now **-97** |
+
+- **Why 20 dB under the limits** rather than at them: a limit is for the worst spot of the spectrum, and a machine near it there is far quieter everywhere else. So 100 W of steady
+  hash is 20 dB under the home limit, and 1 kW 20 dB under the industrial one.
+- **The named machines** moved down too, by 5 to 30 dB: fuelled generators -80, the geothermal -85, batteries -110, the Tesla coil -45, railguns -68, the Sentinel -70. Two are new: sun
+  lamps at -72 and the high-voltage fisher at -65.
+
+### The model's faults, one by one
+
+| Fault found | What was done |
+| --- | --- |
+| 1. Noise skipped the coax and the antenna | It now passes both: less the cable's loss, and less for an antenna weaker than 0 dBi. **A beam's gain neither adds nor takes away noise**, as machines stand all round it: what it gains one way it loses the others |
+| 2. A source stopped at 24 cells at most | It is counted to where it falls to -125 dBm, about a quiet receiver's own noise, and to 60 cells at most |
+| 3. Whistles filled the channel | A software radio's operator tunes beside them: 15 dB off at the radio terminal. Every other set still hears them whole |
+| 4. Doors and benches counted at full draw | Doors, benches with nobody at them and turrets with no target count a twentieth of their power |
+| 5. No noise-cancelling antenna | Not in this version |
+
+### Also built
+
+- **MN11, worn machines arc**: from half the hit points down, up to 12 dB louder at none. A broken-down machine is off, so it is silent.
+- **MN12, the culprit named**: on a standing antenna's pane, at the cursor while placing one, in a spoilt link's reason and in the Engineer sheet. It names the loudest machine of the
+  merged source that counts most there.
+- **Rules by name and by size**: `things` for a machine the rest would judge wrongly, `mostWatts` so that a fridge with a light in it is not a lamp, and 19 more Architect tabs.
+- **The station's own receiver figure in Net and coverage** reads its quietest antenna.
+
+### Cost
+
+[A, not yet measured.] The sum at one place is as before, over the merged sources, but with a multiplication where each took two logarithms. More sources are near enough to count
+(60 cells, not 24). The loudest machine is looked for only for a selected antenna, one being placed, or an open link sheet. A `perf.py` recording before and after would settle it.
+
+### Left for later
+
+- **A noise canceller** at the station: a second small antenna that takes away the single loudest source. It is the real answer to one loud neighbour, and needs the loudest source
+  kept with each place's noise.
+- **MN9 and MN10**: noise along the power grid, and the chokes and filters that stop it.
+- **MN3**: the player's own word on each machine.
+- **Noise louder on HF is not heard further** on HF: a source has one reach for every band, for the cost.
 
 ## Slices the agent proposes [A]
 

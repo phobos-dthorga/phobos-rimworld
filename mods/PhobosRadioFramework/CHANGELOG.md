@@ -23,6 +23,35 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The README is slimmer**: what the mod needs, its real gotchas, what it adds with its figures, its settings and links; the
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
+## [0.158.0] - 2026-12-03 - Draft
+
+The colony's electrical noise, worked out afresh from what real equipment is allowed to give off (the owner's word of 3 Dec 2026). Not yet tested in game.
+
+**Your radios will hear better after this update**: machines were 10 to 30 dB louder than real ones. A noisy spot is still noisy, and a quiet one is now worth looking for.
+
+### Added
+
+- **An antenna says how noisy its spot is, and which machine is to blame**, with how many cells away it stands. The cursor says the same while you place one.
+- **A link spoilt by noise names the machine**, and the Engineer sheet shows the noise reaching each receiver.
+- **Machines at rest are nearly silent**: doors, empty workbenches and turrets with no target.
+- **Worn machines arc and get louder** below half their hit points, up to 12 dB. Repair them.
+- **A software radio tunes beside computers' whistles**: the radio terminal hears them 15 dB quieter.
+
+### Changed
+
+- **Machines are 25 dB quieter for the power they use**, and the largest no longer drown everything. Spark gaps and railguns are still the worst neighbours.
+- **Noise fades with distance instead of stopping at 24 cells**: a loud machine is now heard, faintly, up to 60 cells away.
+- **Many more machines are judged by what they are**: every turret, radars, oil pumps, vacuum gear, missile launchers, museum cases and farm machines, and a fridge with a light in
+  it is no longer taken for a lamp.
+
+### Fixed
+
+- **Machine noise now comes in through the antenna and its cable, as signals do.** A long cable was making reception look much worse than it is in a noisy colony.
+
+### Save compatibility
+
+- Safe to add to a running colony. Nothing new is saved.
+
 ## [0.157.0] - 2026-12-03 - Draft
 
 Three heavier grades of coax, for antennas a long way from their station (the owner's suggestion of 3 Dec 2026). Not yet tested in game.

@@ -15,6 +15,7 @@ public sealed class LinkEvaluation
     public ModeDef Mode { get; }
     public LinkBudget Budget { get; }
     public double DistanceMetres { get; }
+    /// <summary>The colony's machine noise at each end's receiver input on this link's band, in 12.5 kHz, in dBm, or −∞.</summary>
     public double LocalNoiseAtADbm { get; }
     public double LocalNoiseAtBDbm { get; }
     /// <summary>Jamming at each end's receiver input on this link's band and mode, in dBm, or −∞ (Radio 0.45.0, EW1).</summary>
@@ -106,15 +107,16 @@ public static class LinkBudgetService
         foreach (var band in a.Bands)
         {
             if (!b.Bands.Contains(band)) continue;
-            var noiseAtA = a.HeardNoiseDbm(localAtA, band);
-            var noiseAtB = b.HeardNoiseDbm(localAtB, band);
+            var sideA = a.Side(band);
+            var sideB = b.Side(band);
+            // Radio 0.158.0: as it reaches each receiver, through its own antenna and cable.
+            var noiseAtA = a.HeardNoiseDbm(localAtA, band, sideA);
+            var noiseAtB = b.HeardNoiseDbm(localAtB, band, sideB);
             NoteBlanker(b, noiseAtB);
             var floorAtA = NoiseFloor.TotalDbm(mode.bandwidthHz, a.NoiseFigureDb, noiseAtA);
             var floorAtB = NoiseFloor.TotalDbm(mode.bandwidthHz, b.NoiseFigureDb, noiseAtB);
             var pathLoss = PathLossDb(distanceMetres, band);
             var obstruction = crossings.LossDb(band);
-            var sideA = a.Side(band);
-            var sideB = b.Side(band);
             // Radio 0.45.0 (EW1): jamming on this band, through each receiver's own antenna and cable.
             var jamAtA = JammingAtInputDbm(noise.JammingDbm(a.Cell, metresPerCell, mode.bandwidthHz, band), sideA);
             var jamAtB = JammingAtInputDbm(noise.JammingDbm(b.Cell, metresPerCell, mode.bandwidthHz, band), sideB);
@@ -176,8 +178,9 @@ public static class LinkBudgetService
         foreach (var band in a.Bands)
         {
             if (!b.Bands.Contains(band) || hfOnly && band.path != BandPath.Hf) continue;
-            double heardA = localAtA is { } atA ? a.HeardNoiseDbm(atA, band) : double.NegativeInfinity;
-            double heardB = localAtB is { } atB ? b.HeardNoiseDbm(atB, band) : double.NegativeInfinity;
+            // Radio 0.89.0: with what each end needs more or less in this mode.
+            EndSide sideA = a.Side(band) with { NeedShiftDb = shiftA }, sideB = b.Side(band) with { NeedShiftDb = shiftB };
+            double heardA = Heard(a, localAtA, band, sideA), heardB = Heard(b, localAtB, band, sideB);
             double floorAtA = NoiseFloor.TotalDbm(mode.bandwidthHz, a.NoiseFigureDb, heardA);
             double floorAtB = NoiseFloor.TotalDbm(mode.bandwidthHz, b.NoiseFigureDb, heardB);
             double pathLoss, obstruction, floorA = floorAtA, floorB = floorAtB, metres = distanceMetres;
@@ -207,8 +210,8 @@ public static class LinkBudgetService
                     Seen.Note("radio.hf-skywave", a.Thing, band.label + ", " + km.ToString("0") + " km by the sky, loss " + skyLoss.ToString("0") + " dB",
                         band.defName);
                 obstruction = 0;
-                floorA = HfService.FloorWithAtmosphereDbm(floorAtA, band, ta, mode.bandwidthHz);
-                floorB = HfService.FloorWithAtmosphereDbm(floorAtB, band, tb, mode.bandwidthHz);
+                floorA = HfService.FloorWithAtmosphereDbm(floorAtA, band, ta, mode.bandwidthHz, a.NoiseToInputDb(band, sideA));
+                floorB = HfService.FloorWithAtmosphereDbm(floorAtB, band, tb, mode.bandwidthHz, b.NoiseToInputDb(band, sideB));
             }
             else
             {
@@ -217,9 +220,6 @@ public static class LinkBudgetService
                 if (band.Microwave && tileA is { } wetA && tileB is { } wetB) obstruction += BackboneWeather.FadeDb(band, wetA, wetB, distanceMetres, rules);
             }
             // Radio 0.75.0 (EW3): the jamming at each end, its map's jammers and any overhead, through its own antenna and cable.
-            // Radio 0.89.0: with what each end needs more or less in this mode.
-            var sideA = a.Side(band) with { NeedShiftDb = shiftA };
-            var sideB = b.Side(band) with { NeedShiftDb = shiftB };
             if (bearingAB is { } ab && a.Beam != null) sideA = sideA with { AntennaGainDbi = a.GainToward(band, ab) };
             if (bearingBA is { } ba && b.Beam != null) sideB = sideB with { AntennaGainDbi = b.GainToward(band, ba) };
             if (bearingAB != null && (a.Beam ?? b.Beam) is { } beam && Seen.Wants("radio.yagi-gain", beam.parent))
@@ -235,8 +235,11 @@ public static class LinkBudgetService
                 SkyHop hop = sky ?? SkyHop.None;
                 (sideA, figureA) = SkyAntennas.Toward(a, band, sideA, hop.ElevationARadians, rules);
                 (sideB, figureB) = SkyAntennas.Toward(b, band, sideB, hop.ElevationBRadians, rules);
-                if (figureA != a.NoiseFigureDb) floorA = NoiseFloor.TotalDbm(mode.bandwidthHz, figureA, heardA);
-                if (figureB != b.NoiseFigureDb) floorB = NoiseFloor.TotalDbm(mode.bandwidthHz, figureB, heardB);
+                // Radio 0.158.0: the colony's noise again by the side as it now is, for a preamplifier at the antenna makes up the cable's loss of it too.
+                heardA = Heard(a, localAtA, band, sideA);
+                heardB = Heard(b, localAtB, band, sideB);
+                floorA = NoiseFloor.TotalDbm(mode.bandwidthHz, figureA, heardA);
+                floorB = NoiseFloor.TotalDbm(mode.bandwidthHz, figureB, heardB);
                 obstruction = SkyAntennas.PolarisationDb(a, b, band, hop);
             }
             var forward = new LinkDirection(Inputs(sideA, sideB, pathLoss, obstruction, NoiseFloor.WithJammingDbm(floorB, jamAtB), mode));
@@ -273,6 +276,10 @@ public static class LinkBudgetService
         if (end.Thing is not { Spawned: true, Map: { } map }) return null;
         return RadioNet.For(map).LocalNoiseAt(end.Cell);
     }
+
+    /// <summary>That noise as it reaches the end's receiver on a band, in dBm, or −∞ away from any map.</summary>
+    static double Heard(RadioEndpoint end, LocalNoise? atAntenna, BandDef band, in EndSide side) =>
+        atAntenna is { } local ? end.HeardNoiseDbm(local, band, side) : double.NegativeInfinity;
 
     /// <summary>
     /// What distance and the ground cost a link between two tiles on one band, in dB: the sums every contact between tiles and the

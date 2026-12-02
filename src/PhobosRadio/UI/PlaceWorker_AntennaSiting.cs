@@ -20,7 +20,7 @@ public class PlaceWorker_AntennaSiting : PlaceWorker
         var height = Height(thingDef);
         var roof = center.GetRoof(map);
         var roofLoss = ObstructionService.RoofLossDb(map, center, rules);
-        var noise = RadioNet.For(map).NoiseAt(center);
+        (double lift, double noise) = NoiseText.At(map, center, thingDef);
 
         Text.Font = GameFont.Small;
         curY = Line(curX, curY, "PhobosRadio_SitingHeight".Translate(height.ToString("0.#").Named("HEIGHT")), Color.white);
@@ -33,9 +33,9 @@ public class PlaceWorker_AntennaSiting : PlaceWorker
             var colour = roof.isThickRoof ? Color.red : roof.isNatural ? Color.yellow : Color.white;
             curY = Line(curX, curY, "PhobosRadio_SitingRoof".Translate(roof.LabelCap.ToString().Named("ROOF"), roofLoss.ToString("0").Named("LOSS")), colour);
         }
-        curY = double.IsNegativeInfinity(noise)
-            ? Line(curX, curY, "PhobosRadio_SitingQuiet".Translate(), Color.white)
-            : Line(curX, curY, "PhobosRadio_SitingNoise".Translate(noise.ToString("0").Named("NOISE")), noise > -100 ? Color.yellow : Color.white);
+        // Radio 0.158.0: how far the colony lifts the noise here on this antenna's own band, and which machine to blame.
+        curY = Line(curX, curY, NoiseText.Line(lift, noise), NoiseText.Colour(lift));
+        if (NoiseText.Loudest(map, center, lift) is { } loudest) curY = Line(curX, curY, loudest, NoiseText.Colour(lift));
     }
 
     private static float Height(ThingDef def)

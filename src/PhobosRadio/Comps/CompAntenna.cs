@@ -128,6 +128,8 @@ public class CompAntenna : ThingComp
     {
         if (!parent.Spawned) return string.Empty;
         string line = RadioCoverage.For(parent.Map).InspectLine(parent) ?? string.Empty;
+        // Radio 0.158.0: how noisy its place is, and whose noise it is.
+        if (!Props.LooksUp) line = line.Length == 0 ? UI.NoiseText.Inspect(parent) : line + "\n" + UI.NoiseText.Inspect(parent);
         if (!Props.LooksUp) return line;
         string sky = SkyFault ?? "PhobosRadioSky_LooksUp".Translate().Resolve();
         return line.Length == 0 ? sky : line + "\n" + sky;

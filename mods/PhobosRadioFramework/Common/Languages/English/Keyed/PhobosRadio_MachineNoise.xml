@@ -9,7 +9,7 @@
   <PhobosRadio_MachineNoiseDepthUpToGroup>And machines by their build menu</PhobosRadio_MachineNoiseDepthUpToGroup>
   <PhobosRadio_MachineNoiseDepthUpToGroupDesc>Also every other machine in a build menu the radio knows: production, power, temperature, security, recreation and the like, each with the noise its kind of machine makes.</PhobosRadio_MachineNoiseDepthUpToGroupDesc>
   <PhobosRadio_MachineNoiseDepthEverything>Every powered machine (default)</PhobosRadio_MachineNoiseDepthEverything>
-  <PhobosRadio_MachineNoiseDepthEverythingDesc>Also every machine nothing else knows, counted only by the power it uses, at a low level: never louder than a machine the radio can judge. Noise is strongest beside a machine and fades within a few dozen steps, so a radio set away from the workshop hears better.</PhobosRadio_MachineNoiseDepthEverythingDesc>
+  <PhobosRadio_MachineNoiseDepthEverythingDesc>Also every machine nothing else knows, counted only by the power it uses, at a low level: never louder than a machine the radio can judge. Noise is strongest beside a machine and fades with distance, so an antenna well away from the workshop hears better.</PhobosRadio_MachineNoiseDepthEverythingDesc>
 
   <PhobosRadio_SettingGentlerMachineNoiseOnHf>Gentler machine noise on HF</PhobosRadio_SettingGentlerMachineNoiseOnHf>
   <PhobosRadio_SettingGentlerMachineNoiseOnHfDesc>Off by default. Machines are far noisier to the radio on the long-wave HF bands than on VHF and UHF, as measured in real towns: an HF antenna beside the workshop hears almost nothing. On: that difference is halved, so HF beside machinery is easier. Engines' clicks and the steady hiss of solar panels and lamps change with the band; computers' whistles are the same on every band.</PhobosRadio_SettingGentlerMachineNoiseOnHfDesc>
@@ -27,5 +27,8 @@
 
   <PhobosRadio_MachineNoisePlain>Radio noise: {KIND} from {WHY} while it runs.</PhobosRadio_MachineNoisePlain>
   <PhobosRadio_MachineNoiseLevel>Radio noise: {KIND} from {WHY}, {DBM} dBm at 1 m ({LAYER}).</PhobosRadio_MachineNoiseLevel>
+  <PhobosRadio_MachineNoiseStandby>Radio noise: {KIND} from {WHY}, {DBM} dBm at 1 m standing by; {MORE} dB louder at work ({LAYER}).</PhobosRadio_MachineNoiseStandby>
+  <PhobosRadio_MachineNoiseWorn>{DB} dB louder for its wear: repair it.</PhobosRadio_MachineNoiseWorn>
+  <PhobosRadio_MachineNoiseWornPlain>It is worn and arcing, so it is noisier than it should be: repair it.</PhobosRadio_MachineNoiseWornPlain>
   <PhobosRadio_MachineNoiseAtRest>Radio noise: {KIND} from {WHY} while it runs; quiet now ({LAYER}).</PhobosRadio_MachineNoiseAtRest>
 </LanguageData>

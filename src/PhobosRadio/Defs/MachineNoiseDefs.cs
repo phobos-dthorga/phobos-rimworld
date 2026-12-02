@@ -9,7 +9,7 @@ namespace Phobos.Radio;
 /// How the radio guesses a machine's noise when no tag of its own gives it (Radio 0.115.0; docs/development/radio-machine-noise.md, rows
 /// MN2 and MN8; the owner's four layers of 30 Nov 2026). One Def holds the rules: what a machine does (its comps and class), its
 /// Architect group, the stray's low figure, and each kind's noise per watt. Another mod adds a rule or a group with a patch, in XML. The
-/// figures are <b>authored</b>, set beside the five machines tagged by hand (a 1 kW chemfuel generator at −60 dBm is −90 dBm a watt).
+/// figures are <b>authored</b>; since Radio 0.158.0 they are set from real emission limits (the record's "The levels against real limits").
 /// </summary>
 public class RadioMachineNoiseDef : Def
 {
@@ -21,15 +21,20 @@ public class RadioMachineNoiseDef : Def
     public List<MachineNoiseFigures> kinds = new();
     /// <summary>A stray: the kind it is given and its own low figures, so a guess about nothing is never loud.</summary>
     public NoiseKind strayKind = NoiseKind.SteadyHash;
-    public float strayPerWattDbm = -100f;
-    public float strayCapDbm = -75f;
+    public float strayPerWattDbm = -122f;
+    public float strayCapDbm = -97f;
     /// <summary>The watts counted for a machine with no power trader of its own (a battery): a nominal figure. Authored.</summary>
     public float wattsWithoutTrader = 5f;
-    /// <summary>Reach from level: <see cref="radiusReferenceCells"/> at <see cref="radiusReferenceDbm"/>, held between the least and most.</summary>
-    public float radiusReferenceDbm = -70f;
-    public int radiusReferenceCells = 12;
+    /// <summary>Reach from level (Radio 0.158.0): a source is counted to where it falls to this, about a hand-held's own noise in a voice channel,
+    /// held between the least and the most cells.</summary>
+    public float reachFloorDbm = -125f;
     public int radiusLeastCells = 3;
-    public int radiusMostCells = 24;
+    public int radiusMostCells = 60;
+    /// <summary>The share of its power a machine at rest is counted at (<see cref="NoiseRest"/>; Radio 0.158.0): its standby electronics. Authored.</summary>
+    public float restShare = 0.05f;
+    /// <summary>A worn machine arcs (Radio 0.158.0, row MN11): louder below this share of its hit points, by up to so many dB at none. Authored.</summary>
+    public float wornBelowShare = 0.5f;
+    public float wornMostDb = 12f;
     /// <summary>Sources of one kind within a square this many cells across are summed as one (row MN6); under 2 merges nothing.</summary>
     public int mergeBlockCells = 8;
     /// <summary>A level change smaller than this does not redraw the noise picture.</summary>
@@ -80,7 +85,7 @@ public class RadioMachineNoiseDef : Def
         foreach (string error in base.ConfigErrors()) yield return error;
         foreach (MachineNoiseRule rule in function)
         {
-            if (rule.comp == null && rule.thingClass == null) yield return "a function rule names neither a comp nor a thingClass";
+            if (rule.comp == null && rule.thingClass == null && rule.things == null) yield return "a function rule names no comp, no thingClass and no things";
             if (rule.kind == NoiseKind.Unset) yield return "a function rule has no kind";
         }
         foreach (MachineNoiseGroup group in groups)
@@ -88,11 +93,33 @@ public class RadioMachineNoiseDef : Def
     }
 }
 
-/// <summary>One rule of what a machine does: a comp it has, or a class it is (each including anything built on them).</summary>
+/// <summary>When a machine that takes power all the time is only standing by, and so hardly heard (Radio 0.158.0).</summary>
+public enum NoiseRest
+{
+    /// <summary>It works whenever it has power.</summary>
+    Never,
+    /// <summary>Nearly always: a door, whose motor runs for a moment.</summary>
+    Mostly,
+    /// <summary>Unless somebody is working at it: a workbench.</summary>
+    Unattended,
+    /// <summary>Unless it has a target: a turret.</summary>
+    NoTarget,
+}
+
+/// <summary>
+/// One rule of what a machine does: a comp it has, or a class it is (each including anything built on them), or, since Radio 0.158.0, its very
+/// name, for a machine the rest would judge wrongly. A name from a mod that is not loaded matches nothing and is no error.
+/// </summary>
 public class MachineNoiseRule
 {
+    public List<string>? things;
     public Type? comp;
     public Type? thingClass;
+    /// <summary>Holds only for a machine that uses or makes no more than this many watts; 0 for any (Radio 0.158.0: a lamp is small, and a
+    /// machine with a light on it is no lamp).</summary>
+    public float mostWatts;
+    /// <summary>When it is only standing by.</summary>
+    public NoiseRest rest = NoiseRest.Never;
     /// <summary>Holds only if the machine also has this comp.</summary>
     public Type? with;
     /// <summary>Holds only if the machine lacks this comp.</summary>

@@ -10,7 +10,7 @@ public class MachineNoiseTests
     [Fact]
     public void TwiceThePowerIsThreeDecibelsMoreUpToTheCap()
     {
-        // The chemfuel generator's own tag is -60 dBm at 1 kW, which is -90 dBm a watt.
+        // Its arithmetic only: -90 dBm a watt is -60 dBm at 1 kW. The game's own figures are in MachineNoise.xml.
         Assert.Equal(-60.0, MachineNoise.LevelDbm(-90, 1000, -50), 6);
         Assert.Equal(-56.99, MachineNoise.LevelDbm(-90, 2000, -50), 2);
         Assert.Equal(-50.0, MachineNoise.LevelDbm(-90, 1_000_000, -50), 6);
@@ -26,12 +26,23 @@ public class MachineNoiseTests
     [Fact]
     public void ReachScalesWithLevelAndIsHeldInBounds()
     {
-        Assert.Equal(12, MachineNoise.RadiusCells(-70, -70, 12, 3, 24));
-        Assert.Equal(24, MachineNoise.RadiusCells(-64, -70, 12, 3, 24));   // 6 dB louder, twice as far
-        Assert.Equal(6, MachineNoise.RadiusCells(-76, -70, 12, 3, 24));
-        Assert.Equal(3, MachineNoise.RadiusCells(-100, -70, 12, 3, 24));
-        Assert.Equal(24, MachineNoise.RadiusCells(-30, -70, 12, 3, 24));
-        Assert.Equal(0, MachineNoise.RadiusCells(double.NegativeInfinity, -70, 12, 3, 24));
+        // To where it falls to a hand-held's own -125 dBm: 20 dB for each ten times the distance.
+        Assert.Equal(10, MachineNoise.RadiusCells(-105, -125, 1, 3, 60));
+        Assert.Equal(20, MachineNoise.RadiusCells(-99, -125, 1, 3, 60));   // 6 dB louder, twice as far
+        Assert.Equal(5, MachineNoise.RadiusCells(-105, -125, 2, 3, 60));   // a cell twice as wide, half the cells
+        Assert.Equal(3, MachineNoise.RadiusCells(-124, -125, 1, 3, 60));
+        Assert.Equal(60, MachineNoise.RadiusCells(-45, -125, 1, 3, 60));
+        Assert.Equal(0, MachineNoise.RadiusCells(double.NegativeInfinity, -125, 1, 3, 60));
+    }
+
+    [Fact]
+    public void AWornMachineArcsMoreTheMoreItIsWorn()
+    {
+        Assert.Equal(0.0, MachineNoise.WornDb(1.0, 0.5, 12));
+        Assert.Equal(0.0, MachineNoise.WornDb(0.5, 0.5, 12));
+        Assert.Equal(6.0, MachineNoise.WornDb(0.25, 0.5, 12), 6);
+        Assert.Equal(12.0, MachineNoise.WornDb(0.0, 0.5, 12), 6);
+        Assert.Equal(0.0, MachineNoise.WornDb(0.1, 0, 12));
     }
 
     [Fact]
@@ -58,21 +69,39 @@ public class MachineNoiseTests
     {
         var points = new List<NoisePoint>
         {
-            new(0, 0, 1.0, 5, NoiseKind.SteadyHash),
-            new(6, 0, 3.0, 9, NoiseKind.SteadyHash),
+            new(0, 0, 1.0, 5, NoiseKind.SteadyHash, 7),
+            new(6, 0, 3.0, 9, NoiseKind.SteadyHash, 8),
             new(2, 2, 2.0, 4, NoiseKind.Clicks),     // same block, other kind: kept apart
             new(9, 0, 1.0, 5, NoiseKind.SteadyHash), // next block
             new(-1, 0, 1.0, 5, NoiseKind.SteadyHash), // the block left of zero
         };
         var merged = new List<NoisePoint>();
-        MachineNoise.Merge(points, 8, merged, new Dictionary<(int, int, NoiseKind), (double, double, double, int)>());
+        MachineNoise.Merge(points, 8, merged, new Dictionary<(int, int, NoiseKind), NoiseMerge>());
         Assert.Equal(4, merged.Count);
         NoisePoint hash = merged.Find(p => p.Kind == NoiseKind.SteadyHash && p.X >= 0 && p.X < 8);
         Assert.Equal(4.0, hash.Milliwatts, 6);
         Assert.Equal(4, hash.X);                    // (0*1 + 6*3) / 4 = 4.5, rounded to even
         Assert.Equal(9, hash.RadiusCells);
+        Assert.Equal(8, hash.Machine);              // the loudest of the two
         Assert.Contains(merged, p => p.Kind == NoiseKind.Clicks && p.Milliwatts == 2.0);
         Assert.Contains(merged, p => p.X == -1);
+    }
+
+    [Fact]
+    public void AReachToBeWorkedOutStaysSoOnceMerged()
+    {
+        var points = new List<NoisePoint> { new(0, 0, 1, 9, NoiseKind.Clicks), new(1, 0, 1, 0, NoiseKind.Clicks), new(2, 0, 1, 9, NoiseKind.Clicks) };
+        var merged = new List<NoisePoint>();
+        MachineNoise.Merge(points, 8, merged, new Dictionary<(int, int, NoiseKind), NoiseMerge>());
+        Assert.Equal(0, Assert.Single(merged).RadiusCells);
+    }
+
+    [Fact]
+    public void ASoftwareRadioIsSparedTheWhistlesAlone()
+    {
+        var noise = LocalNoise.None.Plus(NoiseKind.Whistles, 1).Plus(NoiseKind.Clicks, 1);
+        Assert.Equal(0.14, noise.HeardDbm(Measured, 146, 0, 0, 15), 2);             // the clicks left, and a thirtieth of the whistles
+        Assert.Equal(-15.0, LocalNoise.None.Plus(NoiseKind.Whistles, 1).HeardDbm(Measured, 146, 0, 20, 15), 6);
     }
 
     static readonly NoiseSlopes Measured = new(146, 0.3, 250, 27.7, 27.7, 0, 1);
@@ -121,7 +150,7 @@ public class MachineNoiseTests
     {
         var points = new List<NoisePoint> { new(0, 0, 1, 5, NoiseKind.Clicks), new(0, 0, 1, 5, NoiseKind.Clicks) };
         var merged = new List<NoisePoint>();
-        MachineNoise.Merge(points, 1, merged, new Dictionary<(int, int, NoiseKind), (double, double, double, int)>());
+        MachineNoise.Merge(points, 1, merged, new Dictionary<(int, int, NoiseKind), NoiseMerge>());
         Assert.Equal(2, merged.Count);
     }
 }

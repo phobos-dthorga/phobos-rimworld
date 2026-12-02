@@ -98,29 +98,60 @@ public class NoiseFloorTests
         Assert.Equal(-90.0, NoiseFloor.TotalDbm(12500, 10, -90), 1);
     }
 
+    // One source's level at a distance and its fade, in dB, read out of the sum the game takes in milliwatts (Radio 0.158.0).
+    private static double AtDistanceDbm(double levelDbm, double metres) =>
+        Decibels.MilliwattsToDbm(NoiseFloor.ReachingMilliwatts(Decibels.ToMilliwatts(levelDbm), metres * metres, 1, 1e6, 1));
+
+    private static double FadeDb(double cells, double radius, double startFraction) =>
+        NoiseFloor.FadeWeight(cells, radius, startFraction) is > 0 and var kept ? 10 * Math.Log10(kept) : double.NegativeInfinity;
+
+    [Fact]
+    public void ASourceFadesWithinItsRadiusAndCountsCellsByTheirMetres()
+    {
+        double At(double cells, double metresPerCell) => NoiseFloor.ReachingMilliwatts(1, cells * cells, metresPerCell, 12, 2.0 / 3.0);
+        Assert.Equal(1.0, At(0.5, 1), 9);                                     // nearer than a metre counts as one
+        Assert.Equal(1.0 / 36, At(6, 1), 9);
+        Assert.Equal(1.0 / 144, At(6, 2), 9);
+        Assert.Equal(0.5 / 100, At(10, 1), 9);                                // half way through the fade
+        Assert.Equal(0.0, At(12, 1));
+    }
+
+    [Fact]
+    public void NoiseFromAllRoundGainsNothingFromAnAntennaAndLosesWhatTheCableTakes()
+    {
+        Assert.Equal(-3.0, NoiseFloor.ToInputDb(7, 3), 9);                    // a beam's gain one way is paid for the others
+        Assert.Equal(-8.0, NoiseFloor.ToInputDb(-5, 3), 9);                   // a stub gathers less of everything
+        Assert.Equal(0.0, NoiseFloor.ToInputDb(2, 0), 9);                     // a preamplifier at the antenna makes up its cable
+
+        // Under strong outside noise a lossy cable costs a receiver almost nothing; in quiet it costs its whole loss.
+        double Snr(double outsideDbm, double cableDb) => -100 - cableDb - NoiseFloor.TotalDbm(12500, 6, outsideDbm + NoiseFloor.ToInputDb(0, cableDb));
+        Assert.InRange(Snr(-85, 0) - Snr(-85, 6), 0.0, 0.1);
+        Assert.Equal(6.0, Snr(double.NegativeInfinity, 0) - Snr(double.NegativeInfinity, 6), 6);
+    }
+
     [Fact]
     public void NoiseFallsSixDbPerDoubling()
     {
-        Assert.Equal(-60.0, NoiseFloor.AtDistanceDbm(-60, 1), 6);
-        Assert.Equal(-66.02, NoiseFloor.AtDistanceDbm(-60, 2), 2);
-        Assert.Equal(-100.0, NoiseFloor.AtDistanceDbm(-60, 100), 2);
+        Assert.Equal(-60.0, AtDistanceDbm(-60, 1), 6);
+        Assert.Equal(-66.02, AtDistanceDbm(-60, 2), 2);
+        Assert.Equal(-100.0, AtDistanceDbm(-60, 100), 2);
     }
 
     [Fact]
     public void NoiseIsUntouchedInsideTheFade()
     {
-        Assert.Equal(0.0, NoiseFloor.FadeDb(0, 12, 2.0 / 3.0));
-        Assert.Equal(0.0, NoiseFloor.FadeDb(8, 12, 2.0 / 3.0));
+        Assert.Equal(0.0, FadeDb(0, 12, 2.0 / 3.0));
+        Assert.Equal(0.0, FadeDb(8, 12, 2.0 / 3.0));
     }
 
     [Fact]
     public void NoiseFadesSmoothlyToNothingAtTheRadius()
     {
         // Halfway through the fade the power weight is a half: −3 dB.
-        Assert.Equal(-3.01, NoiseFloor.FadeDb(10, 12, 2.0 / 3.0), 2);
-        Assert.True(NoiseFloor.FadeDb(11.9, 12, 2.0 / 3.0) < -20);
-        Assert.True(double.IsNegativeInfinity(NoiseFloor.FadeDb(12, 12, 2.0 / 3.0)));
-        Assert.True(double.IsNegativeInfinity(NoiseFloor.FadeDb(13, 12, 2.0 / 3.0)));
+        Assert.Equal(-3.01, FadeDb(10, 12, 2.0 / 3.0), 2);
+        Assert.True(FadeDb(11.9, 12, 2.0 / 3.0) < -20);
+        Assert.True(double.IsNegativeInfinity(FadeDb(12, 12, 2.0 / 3.0)));
+        Assert.True(double.IsNegativeInfinity(FadeDb(13, 12, 2.0 / 3.0)));
     }
 
     [Fact]
@@ -129,7 +160,7 @@ public class NoiseFloorTests
         var last = 0.0;
         for (var d = 0.0; d < 12; d += 0.25)
         {
-            var fade = NoiseFloor.FadeDb(d, 12, 2.0 / 3.0);
+            var fade = FadeDb(d, 12, 2.0 / 3.0);
             Assert.True(fade <= last + 1e-12, $"fade rose at {d}");
             last = fade;
         }
@@ -138,8 +169,8 @@ public class NoiseFloorTests
     [Fact]
     public void AFadeStartOfOneKeepsTheHardEdge()
     {
-        Assert.Equal(0.0, NoiseFloor.FadeDb(11.99, 12, 1.0));
-        Assert.True(double.IsNegativeInfinity(NoiseFloor.FadeDb(12, 12, 1.0)));
+        Assert.Equal(0.0, FadeDb(11.99, 12, 1.0));
+        Assert.True(double.IsNegativeInfinity(FadeDb(12, 12, 1.0)));
     }
 
     [Fact]

@@ -61,12 +61,21 @@ public static class StationBand
             return ((float)inputs.NoiseFloorDbm, (float)(inputs.NoiseFloorDbm + inputs.RequiredSnrDb), pairs[0].Band.centreMHz);
         }
         ModeDef mode = station.Mode;
-        double mhz = station.Props.bands.Count > 0 ? station.Props.bands[0].centreMHz : 146.0;
-        // With its preamplifier and noise blanker, as the net weighs its links (Radio 0.86.0); on its first band, the blanker cutting the clicks
-        // alone (Radio 0.117.0).
-        double heard = net.LocalNoiseAt(station.parent.Position).HeardDbm(NoiseService.Slopes, mhz, 0,
-            RadioUpgrades.Figure(station.parent, RadioUpgrades.NoiseBlankerDb, 0f));
-        float floor = (float)NoiseFloor.TotalDbm(mode.bandwidthHz, RadioUpgrades.NoiseFigureDb(station.parent, station.Props.noiseFigureDb), heard);
+        // Through its quietest antenna, on that antenna's first band, with its preamplifier, noise blanker and cable, as the net weighs its links
+        // (Radio 0.158.0; before, as if the station's own whip were all it had, so a mast in a quiet field showed the workshop's noise).
+        float floor = float.PositiveInfinity;
+        double mhz = 146.0;
+        foreach (RadioEndpoint end in RadioNet.StationEndpoints(station, RadioMod.Settings.metresPerCell))
+        {
+            if (end.Bands.Count == 0) continue;
+            BandDef band = end.Bands[0];
+            double heard = end.HeardNoiseDbm(net.LocalNoiseAt(end.Cell), band, end.Side(band));
+            float here = (float)NoiseFloor.TotalDbm(mode.bandwidthHz, end.NoiseFigureDb, heard);
+            if (here >= floor) continue;
+            floor = here;
+            mhz = band.centreMHz;
+        }
+        if (float.IsPositiveInfinity(floor)) floor = (float)NoiseFloor.ThermalDbm(mode.bandwidthHz, station.Props.noiseFigureDb);
         return (floor, floor + mode.requiredSnrDb, mhz);
     }
 }

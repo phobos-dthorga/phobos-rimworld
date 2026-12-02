@@ -129,7 +129,11 @@ def is_named(node, types, rules):
     return False
 
 
-def matches(rule, comp_classes, thing_class, group, types):
+def matches(rule, comp_classes, thing_class, group, types, name=None, watts=None):
+    if 'things' in rule and name not in rule['things']:
+        return False
+    if 'mostWatts' in rule and (watts or 0) > rule['mostWatts']:
+        return False
     if 'group' in rule and rule['group'] != group:
         return False
     if 'comp' in rule and not any(types.derives(c, rule['comp']) for c in comp_classes):
@@ -164,8 +168,8 @@ def classify(node, types, rules, unknown):
     if row['def'] in rules.get('ourTags', {}):  # tagged in our patches, which a patched-Defs file may predate
         return {**row, 'layer': 'named', **rules['ourTags'][row['def']]}
     for number, rule in enumerate(rules['function']):
-        if matches(rule, comp_classes, thing_class, group, types):
-            return {**row, 'layer': 'function', 'kind': rule['kind'], 'why': rule['why'], 'rule': number}
+        if matches(rule, comp_classes, thing_class, group, types, row['def'], watts):
+            return {**row, 'layer': 'function', 'kind': rule['kind'], 'why': rule['why'], 'rule': number, 'rest': rule.get('rest')}
     if group in rules['groups']:
         return {**row, 'layer': 'group', 'kind': rules['groups'][group]['kind'], 'why': rules['groups'][group]['why']}
     return {**row, 'layer': 'stray', 'kind': rules['stray']['kind'], 'why': rules['stray']['why']}
@@ -178,7 +182,11 @@ def load_rules(rules_file=RULES, tags_file=OUR_TAGS):
     node = next(child for child in root if child.tag.endswith('RadioMachineNoiseDef'))
     function = []
     for li in node.find('function'):
-        rule = {key: li.findtext(key).strip() for key in ('comp', 'thingClass', 'with', 'without', 'group') if li.find(key) is not None}
+        rule = {key: li.findtext(key).strip() for key in ('comp', 'thingClass', 'with', 'without', 'group', 'rest') if li.find(key) is not None}
+        if li.find('things') is not None:
+            rule['things'] = [name.text.strip() for name in li.find('things')]
+        if li.find('mostWatts') is not None:
+            rule['mostWatts'] = float(li.findtext('mostWatts'))
         function.append({**rule, 'kind': KINDS.get(li.findtext('kind'), li.findtext('kind')), 'why': li.findtext('why')})
     groups = {li.findtext('group'): {'kind': KINDS.get(li.findtext('kind'), li.findtext('kind')), 'why': li.findtext('why')}
               for li in node.find('groups')}
@@ -197,9 +205,12 @@ def load_rules(rules_file=RULES, tags_file=OUR_TAGS):
 
 def rule_label(rule):
     target = rule.get('comp') or rule.get('thingClass')
+    if target is None:
+        return ', '.join(rule['things'][:3]) + (f" and {len(rule['things']) - 3} more" if len(rule['things']) > 3 else '')
     extra = f" in {rule['group']}" if 'group' in rule else ''
     extra += f" with {rule['with'].rsplit('.', 1)[-1]}" if 'with' in rule else ''
     extra += f" without {rule['without'].rsplit('.', 1)[-1]}" if 'without' in rule else ''
+    extra += f" up to {rule['mostWatts']:g} W" if 'mostWatts' in rule else ''
     return f"{target.rsplit('.', 1)[-1]}{extra}"
 
 
@@ -303,7 +314,7 @@ def build_report(machines, rules, facts, unknown, unknown_rules, top):
     strays = [m for m in counted if m['layer'] == 'stray']
     stray_groups = Counter(m['group'] or '(none: not buildable)' for m in strays)
     report.section('Strays by Architect group', Bullets([
-        'A group no rule knows; adding it to config/machine-noise.json moves its strays to layer 3.']),
+        'A group no rule knows; adding it to the MachineNoise.xml of the radio moves its strays to layer 3.']),
         Table(['Architect group', 'Strays'], [[g, n] for g, n in stray_groups.most_common(top)], total=len(stray_groups)))
     report.section(LAYERS[3][1] + ', the biggest power first', Table(
         ['Def', 'Label', 'Mod', 'Watts', 'Architect group'],

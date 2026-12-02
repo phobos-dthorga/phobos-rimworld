@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.157.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.158.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -20,8 +20,8 @@ Version 0.157.0, built 3 December 2026 for House D'thorga. **Not yet tested in g
   file asks for that order, so RimSort sorts it for you. Harmony comes with D'thorga Framework.
 - **RimWorld 1.7 only.**
 - **From 0.115.0 every powered machine makes radio noise**, not only generators, batteries and the terminal: solar panels and lamps a
-  steady hiss, workbenches and heaters clicks, consoles whistles. **A colony's radios may hear less than before the update**: site
-  antennas away from the workshop and the solar field, or narrow which machines count with *Which machines make radio noise*.
+  steady hiss, workbenches and heaters clicks, consoles whistles. **Site antennas away from the workshop and the solar field**: a
+  selected antenna names its noisiest neighbour (0.158.0). Or narrow which machines count with *Which machines make radio noise*.
 - **From 0.117.0 machine noise depends on the band** (ITU-R P.372's slope): **about 36 dB worse on 40 m than on 2 m**, and HF links
   hear it at the station's antenna. Put HF antennas well away from machinery, fit a noise blanker for engines and motors (it does
   nothing against solar panels' hiss), or turn on *Gentler machine noise on HF*.
@@ -207,7 +207,7 @@ figures are here.
 | Compact ground-plane (the whip) | Architect → D'thorga → Radio, 15 steel | 1 × 1, 3 m high, no gain |
 | Full-size ground-plane (0.5.0) | Architect → D'thorga → Radio, 25 steel | 1 × 1, 3 m high, about 2 dBi: a full quarter-wave radiator |
 | Mast antenna | Architect → D'thorga → Radio, 60 steel + 1 component | 1 × 1, 10 m high, 3 dBi. Sees over walls |
-| Radio terminal (0.5.0) | Architect → D'thorga → Radio, 120 steel + 6 components + 1 advanced component | 3 × 2, 150 W, 10 W out, a 2 dB receiver, a weak stub antenna (about −5 dBi at 1 m); its computer makes noise out to 8 cells |
+| Radio terminal (0.5.0) | Architect → D'thorga → Radio, 120 steel + 6 components + 1 advanced component | 3 × 2, 150 W, 10 W out, a 2 dB receiver, a weak stub antenna (about −5 dBi at 1 m); its computer is noisy to antennas within a few cells, and it tunes beside other computers' whistles (15 dB off them, 0.158.0) |
 | Linear amplifier (0.5.0) | Architect → D'thorga → Radio, 40 steel + 2 components | 1 × 1, in the coax: ten times what the station sends, up to 100 W; 20 W on standby, more while sending; 0.5 dB lost on receive |
 | Numbered medical chest (0.23.0) | Drug lab, 20 steel + 15 cloth + 1 medicine | An item: carried, in a convoy or kept nearby, it lets advice by radio close a sixth more of the skill gap for medicine. Never used up |
 | Slow-scan camera kit (0.39.0) | Machining table, 15 steel + 3 components | An item: at hand, it lets advice by radio close a sixth more of the gap on a clean link, for tending, surgery and vehicle repairs. Never used up |
@@ -223,11 +223,12 @@ figures are here.
 - **Natural rock**, 30 dB a cell, whatever the heights.
 - **The roof over each antenna**: a built roof a little, thin mountain roof a lot, overhead mountain almost everything.
 - **Coax length**: 8 dB per 100 m on VHF, more on UHF, less on HF; 4.8, 2.65 or 1.45 dB with the three heavier cables (0.157.0).
-- **Your own machines** raise the noise near them, fading smoothly to nothing over the last third of their reach (an authored
-  simplification). From 0.115.0 every powered machine counts, by what the radio knows of it: its own figures (generators, batteries,
+- **Your own machines** raise the noise near them, weaker with distance and through the antenna's own cable, as signals are. From 0.115.0 every powered machine counts, by what the radio knows of it: its own figures (generators, batteries,
   the terminal and a dozen large machines from Rimatomics and The Dead Man's Switch), else what it does, else its build menu, else its
   power alone at a low level. Its noise grows with the power it uses now (twice the power, 3 dB more), and its reach with its noise,
-  3 to 24 cells. Machines close together are counted as one, so a big colony costs no more to work out. Selecting a machine shows its
+  3 to 60 cells. Its level is set from the limits for real equipment (47 CFR 15.109) since 0.158.0: 1 kW is about -87 dBm at 1 m in a
+  voice channel on 2 m. Doors, empty benches and idle turrets count a twentieth of their power; a machine under half its hit points is
+  up to 12 dB louder (both authored). Machines close together are counted as one, so a big colony costs no more to work out. Selecting a machine shows its
   noise at the foot of its inspect pane.
 
 **Coverage** counts every door as closed and takes the better of the VHF and UHF hand-helds on each spot. It costs nothing until

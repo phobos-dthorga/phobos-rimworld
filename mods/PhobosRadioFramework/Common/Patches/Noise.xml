@@ -1,17 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-  <!-- Colony noise sources: a level at one metre in dBm in a 12.5 kHz channel, falling by the inverse
-       square law, counted within radiusCells. Authored starting values: an engine-driven generator is
-       loud, a battery bank hums while it is on a net. A hand-held's thermal floor is about -125 dBm, so
-       a generator at -60 dBm at 1 m still raises the floor 40 dB at 10 m. -->
+  <!-- Colony noise sources: a level at one metre in dBm in a 12.5 kHz channel, falling by the inverse square law, counted to where it falls
+       to a hand-held's own noise, about -125 dBm (no radiusCells here since Radio 0.158.0). Authored, and since 0.158.0 set against the
+       limits for real equipment (MachineNoise.xml says which): an engine's ignition about the home limit, a battery's charger far
+       under the home one, and only what is built to spark or to throw power about over either. -->
 
   <Operation Class="PatchOperationAddModExtension">
     <xpath>Defs/ThingDef[defName="WoodFiredGenerator" or defName="ChemfuelPoweredGenerator"]</xpath>
     <value>
       <li Class="Phobos.Radio.RadioNoiseExtension">
-        <noiseDbmAt1m>-60</noiseDbmAt1m>
+        <noiseDbmAt1m>-80</noiseDbmAt1m>
         <kind>Clicks</kind>
-        <radiusCells>12</radiusCells>
         <noiseWhen>PowerOn</noiseWhen>
       </li>
     </value>
@@ -21,9 +20,8 @@
     <xpath>Defs/ThingDef[defName="GeothermalGenerator"]</xpath>
     <value>
       <li Class="Phobos.Radio.RadioNoiseExtension">
-        <noiseDbmAt1m>-55</noiseDbmAt1m>
+        <noiseDbmAt1m>-85</noiseDbmAt1m>
         <kind>SteadyHash</kind>
-        <radiusCells>16</radiusCells>
         <noiseWhen>PowerOn</noiseWhen>
       </li>
     </value>
@@ -33,9 +31,8 @@
     <xpath>Defs/ThingDef[defName="Battery"]</xpath>
     <value>
       <li Class="Phobos.Radio.RadioNoiseExtension">
-        <noiseDbmAt1m>-85</noiseDbmAt1m>
+        <noiseDbmAt1m>-110</noiseDbmAt1m>
         <kind>SteadyHash</kind>
-        <radiusCells>6</radiusCells>
         <noiseWhen>Connected</noiseWhen>
       </li>
     </value>
@@ -50,10 +47,9 @@
       <xpath>Defs/ThingDef[defName="RimatomicsShieldGenerator"]</xpath>
       <value>
         <li Class="Phobos.Radio.RadioNoiseExtension">
-          <noiseDbmAt1m>-45</noiseDbmAt1m>
+          <noiseDbmAt1m>-70</noiseDbmAt1m>
           <kind>SteadyHash</kind>
           <why>its shield's high-voltage supply</why>
-          <radiusCells>24</radiusCells>
         </li>
       </value>
     </match>
@@ -65,10 +61,9 @@
       <xpath>Defs/ThingDef[defName="PPCTeslaCoil"]</xpath>
       <value>
         <li Class="Phobos.Radio.RadioNoiseExtension">
-          <noiseDbmAt1m>-40</noiseDbmAt1m>
+          <noiseDbmAt1m>-45</noiseDbmAt1m>
           <kind>Clicks</kind>
           <why>its sparks</why>
-          <radiusCells>24</radiusCells>
         </li>
       </value>
     </match>
@@ -80,10 +75,9 @@
       <xpath>Defs/ThingDef[defName="PPCRailgun"]</xpath>
       <value>
         <li Class="Phobos.Radio.RadioNoiseExtension">
-          <noiseDbmAt1m>-55</noiseDbmAt1m>
+          <noiseDbmAt1m>-68</noiseDbmAt1m>
           <kind>Clicks</kind>
           <why>its capacitor chargers</why>
-          <radiusCells>16</radiusCells>
         </li>
       </value>
     </match>
@@ -95,10 +89,9 @@
       <xpath>Defs/ThingDef[defName="PPCMarauder"]</xpath>
       <value>
         <li Class="Phobos.Radio.RadioNoiseExtension">
-          <noiseDbmAt1m>-55</noiseDbmAt1m>
+          <noiseDbmAt1m>-68</noiseDbmAt1m>
           <kind>Clicks</kind>
           <why>its capacitor chargers</why>
-          <radiusCells>16</radiusCells>
         </li>
       </value>
     </match>
@@ -110,10 +103,9 @@
       <xpath>Defs/ThingDef[defName="PPCHEL"]</xpath>
       <value>
         <li Class="Phobos.Radio.RadioNoiseExtension">
-          <noiseDbmAt1m>-58</noiseDbmAt1m>
+          <noiseDbmAt1m>-78</noiseDbmAt1m>
           <kind>SteadyHash</kind>
           <why>its laser's power supply</why>
-          <radiusCells>14</radiusCells>
         </li>
       </value>
     </match>
@@ -125,10 +117,9 @@
       <xpath>Defs/ThingDef[defName="PPCObelisk"]</xpath>
       <value>
         <li Class="Phobos.Radio.RadioNoiseExtension">
-          <noiseDbmAt1m>-58</noiseDbmAt1m>
+          <noiseDbmAt1m>-78</noiseDbmAt1m>
           <kind>SteadyHash</kind>
           <why>its laser's power supply</why>
-          <radiusCells>14</radiusCells>
         </li>
       </value>
     </match>
@@ -140,10 +131,9 @@
       <xpath>Defs/ThingDef[defName="PPCADS"]</xpath>
       <value>
         <li Class="Phobos.Radio.RadioNoiseExtension">
-          <noiseDbmAt1m>-62</noiseDbmAt1m>
+          <noiseDbmAt1m>-82</noiseDbmAt1m>
           <kind>SteadyHash</kind>
           <why>its dish's power supply</why>
-          <radiusCells>12</radiusCells>
         </li>
       </value>
     </match>
@@ -155,10 +145,9 @@
       <xpath>Defs/ThingDef[defName="DMS_GestaltEngine"]</xpath>
       <value>
         <li Class="Phobos.Radio.RadioNoiseExtension">
-          <noiseDbmAt1m>-55</noiseDbmAt1m>
+          <noiseDbmAt1m>-82</noiseDbmAt1m>
           <kind>Whistles</kind>
           <why>its computers</why>
-          <radiusCells>16</radiusCells>
         </li>
       </value>
     </match>
@@ -170,10 +159,9 @@
       <xpath>Defs/ThingDef[defName="DMS_ZeroPointGenerator"]</xpath>
       <value>
         <li Class="Phobos.Radio.RadioNoiseExtension">
-          <noiseDbmAt1m>-50</noiseDbmAt1m>
+          <noiseDbmAt1m>-74</noiseDbmAt1m>
           <kind>SteadyHash</kind>
           <why>its power converters</why>
-          <radiusCells>20</radiusCells>
         </li>
       </value>
     </match>
@@ -185,10 +173,9 @@
       <xpath>Defs/ThingDef[defName="DMSE_SolarShield"]</xpath>
       <value>
         <li Class="Phobos.Radio.RadioNoiseExtension">
-          <noiseDbmAt1m>-52</noiseDbmAt1m>
+          <noiseDbmAt1m>-74</noiseDbmAt1m>
           <kind>SteadyHash</kind>
           <why>its shield's power supply</why>
-          <radiusCells>18</radiusCells>
         </li>
       </value>
     </match>
@@ -200,10 +187,9 @@
       <xpath>Defs/ThingDef[defName="DMSL_Building_IntegratedDetectionArray"]</xpath>
       <value>
         <li Class="Phobos.Radio.RadioNoiseExtension">
-          <noiseDbmAt1m>-58</noiseDbmAt1m>
+          <noiseDbmAt1m>-82</noiseDbmAt1m>
           <kind>Whistles</kind>
           <why>its signal processors</why>
-          <radiusCells>14</radiusCells>
         </li>
       </value>
     </match>
@@ -215,10 +201,39 @@
       <xpath>Defs/ThingDef[defName="DMS_Turret_GateKeeper"]</xpath>
       <value>
         <li Class="Phobos.Radio.RadioNoiseExtension">
-          <noiseDbmAt1m>-60</noiseDbmAt1m>
+          <noiseDbmAt1m>-78</noiseDbmAt1m>
           <kind>Clicks</kind>
           <why>its motors and chargers</why>
-          <radiusCells>12</radiusCells>
+        </li>
+      </value>
+    </match>
+  </Operation>
+
+  <!-- Radio 0.158.0: two more from the owner's colony. -->
+  <!-- The game's sun lamp, 2.9 kW: electronic ballasts for grow lights are among the neighbours radio amateurs complain of most. Authored, 5 dB under the industrial limit. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="SunLamp"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="SunLamp"]</xpath>
+      <value>
+        <li Class="Phobos.Radio.RadioNoiseExtension">
+          <noiseDbmAt1m>-72</noiseDbmAt1m>
+          <kind>SteadyHash</kind>
+          <why>its ballast, as loud as a whole workshop</why>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <!-- Electrofishing's High Voltage Electrofisher, 24 kW of pulses into the water. Authored. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="HighVoltageFisher"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/ThingDef[defName="HighVoltageFisher"]</xpath>
+      <value>
+        <li Class="Phobos.Radio.RadioNoiseExtension">
+          <noiseDbmAt1m>-65</noiseDbmAt1m>
+          <kind>Clicks</kind>
+          <why>its high-voltage pulses</why>
         </li>
       </value>
     </match>

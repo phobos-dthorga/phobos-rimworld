@@ -370,7 +370,7 @@ public sealed class RadioCoverage : MapComponent, ICellBoolGiver
             {
                 combo.PathLossDb = LinkBudgetService.PathLossDb(distanceMetres, combo.Band);
                 // Radio 0.45.0 (EW1): jamming at the cell on this combo's band, through the hand-held's antenna, as a link works it out.
-                var noiseAtCell = localAtCell.HeardDbm(slopes, combo.Band.centreMHz, 0, 0);
+                var noiseAtCell = localAtCell.HeardDbm(slopes, combo.Band.centreMHz, NoiseFloor.ToInputDb(combo.Kind.AntennaGainDbi, 0), 0, combo.Kind.WhistleCutDb);
                 combo.FloorAtCellDbm = NoiseFloor.WithJammingDbm(NoiseFloor.TotalDbm(combo.Kind.Mode.bandwidthHz, combo.Kind.NoiseFigureDb, noiseAtCell),
                     LinkBudgetService.JammingAtInputDbm(noise.JammingDbm(cell, metresPerCell, combo.Kind.Mode.bandwidthHz, combo.Band), combo.HandSide));
                 var open = Margin(combo, 0);
@@ -433,7 +433,7 @@ public sealed class RadioCoverage : MapComponent, ICellBoolGiver
                         stationSide: endpoint.Side(band),
                         // Radio 0.45.0 (EW1): jamming at the station's antenna on this band, through its gain and cable.
                         floorAtStationDbm: NoiseFloor.WithJammingDbm(NoiseFloor.TotalDbm(kind.Mode.bandwidthHz, endpoint.NoiseFigureDb,
-                                endpoint.HeardNoiseDbm(localAtEnd, band)),
+                                endpoint.HeardNoiseDbm(localAtEnd, band, endpoint.Side(band))),
                             LinkBudgetService.JammingAtInputDbm(noise.JammingDbm(endpoint.Cell, metresPerCell, kind.Mode.bandwidthHz, band), endpoint.Side(band)))));
                     picture.LeastBandFactor = first ? band.obstructionFactor : Mathf.Min(picture.LeastBandFactor, band.obstructionFactor);
                     first = false;
@@ -449,7 +449,7 @@ public sealed class RadioCoverage : MapComponent, ICellBoolGiver
     {
         if (kinds != null) return kinds;
         kinds = new List<Kind>();
-        var seen = new HashSet<(ModeDef, float, float, float, float)>();
+        var seen = new HashSet<(ModeDef, float, float, float, float, float)>();
         foreach (var def in DefDatabase<ThingDef>.AllDefsListForReading)
         {
             // Hand-helds only (fault-read 25 Nov 2026, F1): a vehicle's radio is a ThingDef too (Vehicle Framework's VehicleDefs are), given
@@ -458,7 +458,7 @@ public sealed class RadioCoverage : MapComponent, ICellBoolGiver
             var props = def.GetCompProperties<CompProperties_Radio>();
             if (props == null || props.isStation || props.mode == null || props.transmitPowerWatts <= 0) continue;
             // One kind for each set of figures, however many Defs share them: each kind costs a combination at every cell.
-            if (!seen.Add((props.mode, props.transmitPowerWatts, props.antennaGainDbi, props.antennaHeightMetres, props.noiseFigureDb))) continue;
+            if (!seen.Add((props.mode, props.transmitPowerWatts, props.antennaGainDbi, props.antennaHeightMetres, props.noiseFigureDb, props.whistleCutDb))) continue;
             kinds.Add(new Kind(props));
         }
         return kinds;
@@ -529,6 +529,7 @@ public sealed class RadioCoverage : MapComponent, ICellBoolGiver
         public readonly float AntennaGainDbi;
         public readonly float HeightMetres;
         public readonly float NoiseFigureDb;
+        public readonly float WhistleCutDb;
 
         public Kind(CompProperties_Radio props)
         {
@@ -538,6 +539,7 @@ public sealed class RadioCoverage : MapComponent, ICellBoolGiver
             AntennaGainDbi = props.antennaGainDbi;
             HeightMetres = props.antennaHeightMetres;
             NoiseFigureDb = props.noiseFigureDb;
+            WhistleCutDb = props.whistleCutDb;
         }
     }
 

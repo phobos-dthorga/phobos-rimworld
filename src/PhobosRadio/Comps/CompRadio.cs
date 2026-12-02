@@ -72,6 +72,9 @@ public class CompProperties_Radio : CompProperties
     public bool relayOnly;
     /// <summary>Every mode on its bands (Radio 0.89.0): a software radio, the radio terminal, has single sideband without the all-mode transceiver.</summary>
     public bool allMode;
+    /// <summary>How much of computers' whistles its operator is spared, in dB (Radio 0.158.0): a whistle stands on one frequency, and a software
+    /// radio shows it and tunes beside it. 0 for a set with no picture of the band. Authored.</summary>
+    public float whistleCutDb;
     /// <summary>The highest SWR its own tuner matches (Radio 0.97.0): the HF station's built-in tuner, 3:1 (common, unverified); 0 for a set
     /// with none, which pays every mismatch.</summary>
     public float tunerMaxSwr;

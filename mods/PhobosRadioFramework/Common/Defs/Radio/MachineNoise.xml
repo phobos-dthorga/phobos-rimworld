@@ -2,10 +2,12 @@
 <Defs>
   <!-- Every machine is radio noise (Radio 0.115.0; docs/development/radio-machine-noise.md; the owner's four layers of 30 Nov 2026): a
        machine's own tag first (RadioNoiseExtension), then what it does (function, first match wins), then its Architect group, and a
-       stray at a low figure by its power. Another mod adds a rule or a group with a patch. Every figure is authored, set beside the
-       machines tagged by hand: a 1 kW chemfuel generator at -60 dBm at 1 m is -90 dBm a watt, the radio terminal's 150 W at -75 is
-       about -97. The kinds and groups are the agent's draft and the owner's cards of 30 Nov 2026; scripts/machine-noise.py reports
-       which layer catches each machine in a mod list. -->
+       stray at a low figure by its power. Another mod adds a rule or a group with a patch. The kinds and groups are the agent's draft
+       and the owner's cards of 30 Nov 2026; scripts/machine-noise.py reports which layer catches each machine in a mod list.
+       Levels since Radio 0.158.0: authored from the limits for real equipment, 47 CFR 15.109 (about -77 dBm at 1 m in 12.5 kHz on 2 m for
+       a home's, -67 for an industrial one's; the record's "The levels against real limits"). A limit is for the worst spot of the spectrum,
+       and a machine near it there is far quieter elsewhere, so a steady 100 W is 20 dB under the home limit and 1 kW 20 dB under the
+       industrial one, which is also the cap. They were 25 dB louder a watt, and 37 dB at the cap, before. -->
   <Phobos.Radio.RadioMachineNoiseDef>
     <defName>PhobosRadio_MachineNoise</defName>
     <label>machine radio noise</label>
@@ -13,25 +15,43 @@
          Table 1 (city, residential and rural alike; valid 0.3 to 250 MHz). P.372 gives that slope for wideband noise only: clicks take
          the same and whistles none, both authored (the owner's card of 1 Dec 2026). -->
     <kinds>
-      <li><kind>SteadyHash</kind><perWattDbm>-92</perWattDbm><capDbm>-50</capDbm><slopeDbPerDecade>27.7</slopeDbPerDecade></li>
-      <li><kind>Clicks</kind><perWattDbm>-90</perWattDbm><capDbm>-50</capDbm><slopeDbPerDecade>27.7</slopeDbPerDecade></li>
-      <li><kind>Whistles</kind><perWattDbm>-97</perWattDbm><capDbm>-60</capDbm><slopeDbPerDecade>0</slopeDbPerDecade></li>
+      <li><kind>SteadyHash</kind><perWattDbm>-117</perWattDbm><capDbm>-87</capDbm><slopeDbPerDecade>27.7</slopeDbPerDecade></li>
+      <li><kind>Clicks</kind><perWattDbm>-115</perWattDbm><capDbm>-85</capDbm><slopeDbPerDecade>27.7</slopeDbPerDecade></li>
+      <li><kind>Whistles</kind><perWattDbm>-119</perWattDbm><capDbm>-90</capDbm><slopeDbPerDecade>0</slopeDbPerDecade></li>
     </kinds>
     <slopeReferenceMHz>146</slopeReferenceMHz>
     <slopeLowMHz>0.3</slopeLowMHz>
     <slopeHighMHz>250</slopeHighMHz>
     <gentlerSlopeScale>0.5</gentlerSlopeScale>
     <strayKind>SteadyHash</strayKind>
-    <strayPerWattDbm>-100</strayPerWattDbm>
-    <strayCapDbm>-75</strayCapDbm>
+    <strayPerWattDbm>-122</strayPerWattDbm>
+    <strayCapDbm>-97</strayCapDbm>
     <wattsWithoutTrader>5</wattsWithoutTrader>
-    <radiusReferenceDbm>-70</radiusReferenceDbm>
-    <radiusReferenceCells>12</radiusReferenceCells>
+    <!-- A source is counted to where it falls to a hand-held's own noise, no further than 60 cells (Radio 0.158.0). -->
+    <reachFloorDbm>-125</reachFloorDbm>
     <radiusLeastCells>3</radiusLeastCells>
-    <radiusMostCells>24</radiusMostCells>
+    <radiusMostCells>60</radiusMostCells>
+    <!-- A door, an empty bench and a turret with no target stand by at a twentieth of their power; a worn machine arcs, up to 12 dB louder.
+         Both authored (Radio 0.158.0). -->
+    <restShare>0.05</restShare>
+    <wornBelowShare>0.5</wornBelowShare>
+    <wornMostDb>12</wornMostDb>
     <mergeBlockCells>8</mergeBlockCells>
     <signatureStepDb>3</signatureStepDb>
     <function>
+      <!-- Machines by name (Radio 0.158.0), which the rest would judge wrongly, taken from the owner's own colony. A name from a mod that is
+           not loaded matches nothing. -->
+      <li><things><li>DMSE_SearchRadar</li><li>DMSE_FireControlRadar</li><li>DMSE_OTHWarningRadar</li><li>IRBM_AntiMissileRadar_Basic</li><li>IRBM_AntiMissileRadar_Advanced</li></things>
+        <kind>Clicks</kind><why>a radar's pulses</why></li>
+      <li><things><li>IRBM_CIWS_Guns</li></things><kind>Clicks</kind><rest>NoTarget</rest><why>traverse motors</why></li>
+      <li><things><li>HotTub</li></things><kind>Clicks</kind><why>a pump and a heater</why></li>
+      <li><things><li>CO_SolarArrayGenerator</li><li>SpaceshipSolarHull</li></things><kind>SteadyHash</kind><why>an inverter</why></li>
+      <li><things><li>VVE_GarageAutoDoorLarge</li></things><kind>Clicks</kind><rest>Mostly</rest><why>a door motor</why></li>
+      <li><things><li>PhobosVehicleHookUp</li></things><kind>SteadyHash</kind><why>a vehicle's charger</why></li>
+      <li><things><li>VFE_Hydroponics_Tilable</li><li>HydroponicsBasin</li></things><kind>Clicks</kind><why>a small pump</why></li>
+      <li><things><li>VacBarrier</li><li>VGE_VacBarrierTriple</li><li>GravshipShieldGenerator</li></things><kind>SteadyHash</kind><why>its field's power supply</why></li>
+      <li><things><li>PhobosRadio_BaseStation</li><li>PhobosRadio_HfStation</li></things><kind>Whistles</kind><why>its own synthesiser</why></li>
+      <li><thingClass>RimWorld.Building_Door</thingClass><kind>Clicks</kind><rest>Mostly</rest><why>a door motor</why></li>
       <!-- Radio 0.128.0 (RR12): our own radars' pulses, impulsive, so the noise blanker cuts them. Before the generators, as the first match
            decides. -->
       <li><comp>Phobos.Radio.CompRadar</comp><kind>Clicks</kind><why>a radar's pulses</why></li>
@@ -44,9 +64,12 @@
       <li><comp>RimWorld.CompTempControl</comp><kind>Clicks</kind><why>a compressor and a thermostat</why></li>
       <li><thingClass>RimWorld.Building_CommsConsole</thingClass><kind>Whistles</kind><why>digital electronics</why></li>
       <li><thingClass>RimWorld.Building_ResearchBench</thingClass><kind>Whistles</kind><why>digital electronics</why></li>
-      <li><thingClass>RimWorld.Building_TurretGun</thingClass><kind>Clicks</kind><why>traverse motors</why></li>
-      <li><thingClass>RimWorld.Building_WorkTable</thingClass><kind>Clicks</kind><why>motors</why></li>
-      <li><comp>Verse.CompGlower</comp><kind>SteadyHash</kind><why>a ballast or an LED driver</why></li>
+      <!-- Every turret since Radio 0.158.0, other mods' own kinds too (Combat Extended's are not built on the game's gun turret). -->
+      <li><thingClass>RimWorld.Building_Turret</thingClass><kind>Clicks</kind><rest>NoTarget</rest><why>traverse motors</why></li>
+      <li><thingClass>RimWorld.Building_WorkTableAutonomous</thingClass><kind>Clicks</kind><why>motors</why></li>
+      <li><thingClass>RimWorld.Building_WorkTable</thingClass><kind>Clicks</kind><rest>Unattended</rest><why>motors</why></li>
+      <!-- A lamp is small; a fridge or an oil well with a light on it is not one, and falls to its Architect group (Radio 0.158.0). -->
+      <li><comp>Verse.CompGlower</comp><mostWatts>120</mostWatts><kind>SteadyHash</kind><why>a ballast or an LED driver</why></li>
     </function>
     <groups>
       <li><group>Power</group><kind>SteadyHash</kind><why>power gear</why></li>
@@ -66,6 +89,26 @@
       <li><group>DMS_Category</group><kind>SteadyHash</kind><why>power electronics</why></li>
       <li><group>Rimatomics</group><kind>SteadyHash</kind><why>generators and high-voltage gear</why></li>
       <li><group>VFEFactory_Factories</group><kind>Clicks</kind><why>motors and conveyors</why></li>
+      <!-- Radio 0.158.0: the tabs holding the owner's remaining strays (3 Dec 2026), and our own. -->
+      <li><group>Rimefeller</group><kind>Clicks</kind><why>pumps and refinery motors</why></li>
+      <li><group>DMSE_BVRCategory</group><kind>Whistles</kind><why>missile electronics</why></li>
+      <li><group>IRBM</group><kind>Whistles</kind><why>missile electronics</why></li>
+      <li><group>VGE_Vacuum</group><kind>Clicks</kind><why>air pumps</why></li>
+      <li><group>VGE_Combat</group><kind>Clicks</kind><why>motors and chargers</why></li>
+      <li><group>VGE_Platform</group><kind>SteadyHash</kind><why>ship systems</why></li>
+      <li><group>BfG_AstroBiotech</group><kind>Whistles</kind><why>electronics</why></li>
+      <li><group>Ideology</group><kind>SteadyHash</kind><why>household electrics</why></li>
+      <li><group>cargoholds</group><kind>Clicks</kind><why>a compressor and a thermostat</why></li>
+      <li><group>ASFstorage</group><kind>Clicks</kind><why>a compressor and a thermostat</why></li>
+      <li><group>VF_Vehicles</group><kind>Clicks</kind><why>workshop motors</why></li>
+      <li><group>PhobosVehicles_MotorPool</group><kind>Clicks</kind><why>workshop motors</why></li>
+      <li><group>PhobosFarming_Architect</group><kind>Clicks</kind><why>farm motors</why></li>
+      <li><group>PhobosMedical_Architect</group><kind>Whistles</kind><why>medical electronics</why></li>
+      <li><group>VGE_Fuel</group><kind>Clicks</kind><why>pumps and refinery motors</why></li>
+      <li><group>CZF_Food</group><kind>Clicks</kind><why>food machinery</why></li>
+      <li><group>Anomaly</group><kind>Whistles</kind><why>electronics</why></li>
+      <li><group>Museum_Decoration</group><kind>Whistles</kind><why>screens and electronics</why></li>
+      <li><group>PhobosRadio_Architect</group><kind>SteadyHash</kind><why>its power supply</why></li>
     </groups>
   </Phobos.Radio.RadioMachineNoiseDef>
 </Defs>

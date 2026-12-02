@@ -19,6 +19,9 @@
   <PhobosRadio_ReasonTransmitFeed>a long or lossy cable at the transmitter</PhobosRadio_ReasonTransmitFeed>
   <PhobosRadio_ReasonReceiveFeed>a long or lossy cable at the receiver</PhobosRadio_ReasonReceiveFeed>
   <PhobosRadio_ReasonNoise>electrical noise near the receiver</PhobosRadio_ReasonNoise>
+  <PhobosRadio_ReasonNoiseFrom>electrical noise near the receiver, loudest from: {MACHINE}</PhobosRadio_ReasonNoiseFrom>
+  <PhobosRadio_SheetNoise>Machine noise reaching the receiver ({ANTENNA}): {NOISE} dBm in 12.5 kHz</PhobosRadio_SheetNoise>
+  <PhobosRadio_SheetNoiseFrom>Machine noise reaching the receiver ({ANTENNA}): {NOISE} dBm in 12.5 kHz, {SHARE}% of it from around the {MACHINE}</PhobosRadio_SheetNoiseFrom>
 
   <!-- Outcomes. -->
   <PhobosRadio_OutcomeNoContact>no contact</PhobosRadio_OutcomeNoContact>
