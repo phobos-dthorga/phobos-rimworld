@@ -34,6 +34,11 @@ Friendly towns by radio (the owner's reports and cards of 3 Dec 2026). Not yet t
 - **Call a friendly town from any vehicle convoy standing at it** (the owner's report: no option to trade anywhere at a town the trucks were
   simply driven to). A button on the world map calls a colonist to the radio, then opens the trade window. It works with nobody aboard, on a
   run or not, and one colonist speaks for every convoy there. Needs D'thorga Radio Framework.
+- **A friendly town's people move cargo between your vehicles** (the owner's request): a new button on a convoy there, Ask the townsfolk. Pick
+  any two vehicles at the town, of one convoy or two, towed trailers too, and goods go both ways in one order. It is free and takes a game hour
+  a tonne, at least a quarter hour; the vehicles must stay. A depot of yours at the town can be emptied into a vehicle the same way. Someone
+  aboard asks at the gate, or a colonist asks by radio.
+- **A supply run or an aircraft's round waits for the townsfolk** to finish before it leaves.
 
 ### Fixed
 

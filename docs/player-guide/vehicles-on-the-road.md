@@ -449,6 +449,19 @@ load as a gift** or only waits. **Start the run** and it goes round and round.
   says why. More in the radio chapter, [Trading by radio](radio.md#trading-by-radio-from-0136).
 - **Any convoy at a friendly town can call it** (from Framework 0.404.0, with D'thorga Radio Framework), not only one on a run: select it on the
   world map and press **Call**, with the town's name.
+
+### Help from a friendly town
+
+**The people of a friendly town work on your vehicles standing there, for nothing but time** (from Framework 0.404.0). Select a convoy there on the
+world map and press **Ask the townsfolk**.
+
+- **Somebody has to ask.** Anyone aboard who can talk does it at the gate. With nobody aboard, press **Call** first (with D'thorga Radio
+  Framework), and a colonist asks over the radio.
+- **The vehicles must stay until it is done.** Drive one off and the work stops with nothing done. A supply run waits by itself.
+- **Move cargo between vehicles**: pick any two there, from one convoy or two, towed trailers too, and how much goes each way. It takes about
+  **a game hour for 1,000 kg**, at least a quarter hour. No vehicle is loaded past what it carries. **Your depot** there (what a trade left over)
+  can be emptied into a vehicle the same way.
+- **The same button stops work in hand.**
 - **At a colony it parks to be loaded** (from Framework 0.335.0): beside the things on its loading list, or by your nearest
   stockpile when it delivers. **Its stops**, then the stop, then **Where it parks here**, picks the spot yourself. If it cannot get
   there, it waits where it stands.

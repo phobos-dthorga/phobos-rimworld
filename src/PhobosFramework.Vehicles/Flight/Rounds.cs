@@ -376,6 +376,8 @@ public sealed class CompPhobosRound : VehicleComp
         if (Vehicle.CompVehicleLauncher is not { } launcher) return "PhobosRound_WaitNoLauncher".Translate().Resolve();
         if (caravan != null && (caravan.LeadVehicle != Vehicle || caravan.VehiclesListForReading.Count > 1))
             return "PhobosRound_WaitCaravanOthers".Translate().Resolve();
+        // Framework 0.404.0: a friendly town's people are at work on it.
+        if (TownHelp.WaitFor(caravan) is { } help) return help;
         // With a pilot aboard the pilot flies; with nobody, its optionally piloted kit, if it works (Framework 0.310.0).
         bool before = crewless;
         crewless = false;

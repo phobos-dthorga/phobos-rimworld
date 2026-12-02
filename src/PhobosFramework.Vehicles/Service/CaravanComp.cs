@@ -153,6 +153,7 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
         if (runEngines != null) yield return runEngines;
         // Framework 0.404.0: the radio at a friendly town (docs/development/town-help-by-radio.md).
         foreach (Gizmo call in TownCalls.Gizmos(caravan)) yield return call;
+        if (TownHelp.Gizmo(caravan) is { } help) yield return help;
         // Framework 0.199.0: lay a depot here, swap with one, refuel from one (docs/development/vehicle-depots.md).
         foreach (Gizmo depot in DepotGizmos.For(caravan)) yield return depot;
     }

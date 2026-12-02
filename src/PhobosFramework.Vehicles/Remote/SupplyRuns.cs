@@ -292,8 +292,10 @@ public sealed class CompPhobosSupplyRun : VehicleComp
 
     /// <summary>Why it cannot set off now, or null: someone to drive (a driver, or the route kit working), fuel, and reach home for a crewless
     /// run on the world map (both settings ask it to set off in reach).</summary>
-    string? LeaveRefusal(Caravan? convoy)
+    string? LeaveRefusal(VehicleCaravan? convoy)
     {
+        // Framework 0.404.0: a friendly town's people are at work on it.
+        if (TownHelp.WaitFor(convoy) is { } help) return help;
         if (!RemoteControl.CrewDrives(Vehicle) && !RouteControl.KitWorks(Vehicle)) return "PhobosSupplyRun_WaitNoDriver".Translate().Resolve();
         if (Vehicle.CompFueledTravel is { EmptyTank: true }) return "PhobosSupplyRun_WaitNoFuel".Translate().Resolve();
         if (convoy != null && !RemoteControl.CrewDrives(Vehicle) && ConvoyRadio.Available && !ConvoyRadio.InTouch(convoy))

@@ -135,10 +135,11 @@ public static class TownCalls
     }
 }
 
-/// <summary>The game's own pictures for trading and for ending something, so each means here what it means elsewhere.</summary>
+/// <summary>The game's own pictures for trading, loading and ending something, so each means here what it means elsewhere.</summary>
 [StaticConstructorOnStartup]
 public static class TownCallIcons
 {
     public static readonly Texture2D Trade = SystemIcons.For("UI/Commands/Trade");
+    public static readonly Texture2D Help = SystemIcons.For("UI/Commands/LoadTransporter");
     public static readonly Texture2D End = SystemIcons.For("UI/Designators/Cancel");
 }

@@ -17,9 +17,7 @@ namespace Phobos.VehicleSystems;
 /// </summary>
 public class Dialog_PhobosDepot : Window
 {
-    const float RowHeight = 30f;
-    const float HeaderHeight = 28f;
-    const float CountWidth = 240f;
+    const float RowHeight = TransferRows.RowHeight;
 
     readonly VehicleCaravan caravan;
     readonly List<VehiclePawn> vehicles;
@@ -38,19 +36,8 @@ public class Dialog_PhobosDepot : Window
         doCloseX = true;
         forcePause = true;
         absorbInputAroundWindow = true;
-        foreach (Thing thing in CaravanInventoryUtility.AllInventoryItems(caravan)) Add(leaveItems, thing);
-        if (Depots.At(caravan.Tile) is { } depot) foreach (Thing thing in depot.Items) Add(takeItems, thing);
-    }
-
-    static void Add(List<TransferableOneWay> list, Thing thing)
-    {
-        TransferableOneWay? same = TransferableUtility.TransferableMatching(thing, list, TransferAsOneMode.Normal);
-        if (same == null)
-        {
-            same = new TransferableOneWay();
-            list.Add(same);
-        }
-        same.things.Add(thing);
+        foreach (Thing thing in CaravanInventoryUtility.AllInventoryItems(caravan)) TransferRows.Add(leaveItems, thing);
+        if (Depots.At(caravan.Tile) is { } depot) foreach (Thing thing in depot.Items) TransferRows.Add(takeItems, thing);
     }
 
     public override void DoWindowContents(Rect inRect)
@@ -81,7 +68,7 @@ public class Dialog_PhobosDepot : Window
         var view = new Rect(0f, 0f, outer.width - 16f, viewHeight);
         Widgets.BeginScrollView(outer, ref scroll, view);
         float y = 0f;
-        y = Section(y, view.width, "PhobosDepot_LeaveVehicles".Translate());
+        y = TransferRows.Section(y, view.width, "PhobosDepot_LeaveVehicles".Translate());
         foreach (VehiclePawn vehicle in vehicles)
         {
             var row = new Rect(0f, y, view.width, RowHeight);
@@ -95,12 +82,12 @@ public class Dialog_PhobosDepot : Window
             }
             y += RowHeight;
         }
-        y = Section(y + 6f, view.width, "PhobosDepot_LeaveItems".Translate());
-        y = ItemRows(y, view.width, leaveItems, "PhobosDepot_NothingToLeave");
+        y = TransferRows.Section(y + 6f, view.width, "PhobosDepot_LeaveItems".Translate());
+        y = TransferRows.Draw(y, view.width, leaveItems, "PhobosDepot_NothingToLeave".Translate());
         if (hasDepot)
         {
-            y = Section(y + 6f, view.width, "PhobosDepot_TakeItems".Translate());
-            y = ItemRows(y, view.width, takeItems, "PhobosDepot_NothingToTake");
+            y = TransferRows.Section(y + 6f, view.width, "PhobosDepot_TakeItems".Translate());
+            y = TransferRows.Draw(y, view.width, takeItems, "PhobosDepot_NothingToTake".Translate());
             using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, ColoredText.SubtleGrayColor))
             {
                 string note = "PhobosDepot_TakeVehiclesNote".Translate().Resolve();
@@ -131,38 +118,6 @@ public class Dialog_PhobosDepot : Window
     {
         int aboard = vehicle.AllPawnsAboard.Count;
         return aboard == 0 ? "" : " " + "PhobosDepot_RidersWalk".Translate(aboard.Named("COUNT")).Resolve();
-    }
-
-    static float Section(float y, float width, string label)
-    {
-        using (new TextBlock(GameFont.Small, TextAnchor.LowerLeft)) Widgets.Label(new Rect(0f, y, width, HeaderHeight), label);
-        Widgets.DrawLineHorizontal(0f, y + HeaderHeight, width);
-        return y + HeaderHeight + 4f;
-    }
-
-    static float ItemRows(float y, float width, List<TransferableOneWay> items, string emptyKey)
-    {
-        if (items.Count == 0)
-        {
-            using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft, ColoredText.SubtleGrayColor)) Widgets.Label(new Rect(4f, y, width, RowHeight), emptyKey.Translate());
-            return y + RowHeight;
-        }
-        int index = 0;
-        foreach (TransferableOneWay item in items.OrderBy(t => t.Label))
-        {
-            var row = new Rect(0f, y, width, RowHeight);
-            if (index % 2 == 1) Widgets.DrawLightHighlight(row);
-            Widgets.ThingIcon(new Rect(row.x + 2f, row.y + 3f, 24f, 24f), item.AnyThing);
-            using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft))
-            {
-                Widgets.Label(new Rect(row.x + 32f, row.y, row.width - CountWidth - 100f, row.height), item.LabelCap.Truncate(row.width - CountWidth - 100f));
-                Widgets.Label(new Rect(row.xMax - CountWidth - 64f, row.y, 60f, row.height), item.MaxCount.ToStringCached());
-            }
-            TransferableUIUtility.DoCountAdjustInterface(new Rect(row.xMax - CountWidth, row.y, CountWidth, row.height), item, index, 0, item.MaxCount);
-            y += RowHeight;
-            index++;
-        }
-        return y;
     }
 }
 

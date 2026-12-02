@@ -11,4 +11,39 @@
   <PhobosTownCall_EndDesc>End the radio call to {PLACE}, so the colonist can go back to their own work. You can call again.</PhobosTownCall_EndDesc>
   <PhobosTownCall_Ended>The radio call for {CARAVAN} is over.</PhobosTownCall_Ended>
   <PhobosTownCall_LeftOver>{COUNT} things bought by radio did not fit in {CARAVAN} and wait in a depot at {PLACE}.</PhobosTownCall_LeftOver>
+
+  <!-- What the town's people do for the vehicles there. -->
+  <PhobosTownHelp_Ask>Ask the townsfolk</PhobosTownHelp_Ask>
+  <PhobosTownHelp_AskDesc>Ask the people of {PLACE} to work on your vehicles standing there: they move cargo between any of them, from one convoy to another too. It costs nothing but time, and the vehicles must stay until it is done.\n\nSomeone aboard who can talk asks at the gate. With nobody aboard, a colonist asks over the radio.</PhobosTownHelp_AskDesc>
+  <PhobosTownHelp_CallFirst>Nobody here can talk to the townsfolk. Call {PLACE} by radio first.</PhobosTownHelp_CallFirst>
+  <PhobosTownHelp_NobodyAsks>Nobody aboard can talk to the people of {PLACE}.</PhobosTownHelp_NobodyAsks>
+  <PhobosTownHelp_Busy>{VEHICLE} is busy: {WORK}</PhobosTownHelp_Busy>
+  <PhobosTownHelp_NotThere>The vehicles are no longer at a friendly town.</PhobosTownHelp_NotThere>
+  <PhobosTownHelp_Started>The people of {PLACE} start {WORK}. It takes {TIME}; the vehicles must stay until then.</PhobosTownHelp_Started>
+  <PhobosTownHelp_Inspect>The people of {PLACE} are {WORK}: {SHARE} done.</PhobosTownHelp_Inspect>
+  <PhobosTownHelp_Left>The people of {PLACE} stop {WORK}: a vehicle has left, or the town is no longer friendly. Nothing was done.</PhobosTownHelp_Left>
+  <PhobosTownHelp_RunWaits>the people of {PLACE} are still {WORK}.</PhobosTownHelp_RunWaits>
+  <PhobosTownHelp_Stop>Stop {WORK}</PhobosTownHelp_Stop>
+  <PhobosTownHelp_Stopped>The people of {PLACE} stop {WORK}. Nothing was done.</PhobosTownHelp_Stopped>
+
+  <!-- Moving cargo. -->
+  <PhobosTownHelp_MenuCargo>Move cargo between vehicles</PhobosTownHelp_MenuCargo>
+  <PhobosTownHelp_OneVehicle>there is only one vehicle here, and no depot of yours.</PhobosTownHelp_OneVehicle>
+  <PhobosTownHelp_DoingCargo>moving cargo between {VEHICLE} and {OTHER}</PhobosTownHelp_DoingCargo>
+  <PhobosTownHelp_DoingDepot>loading {VEHICLE} from your depot</PhobosTownHelp_DoingDepot>
+  <PhobosTownHelp_CargoDone>The people of {PLACE} are done with the cargo: {COUNT} things moved.</PhobosTownHelp_CargoDone>
+  <PhobosTownHelp_CargoStayed>{COUNT} did not fit, or were gone, and stayed as they were.</PhobosTownHelp_CargoStayed>
+  <PhobosTownHelp_NothingChosen>Choose what to move.</PhobosTownHelp_NothingChosen>
+  <PhobosTownHelp_Overloads>{VEHICLE} cannot carry that much.</PhobosTownHelp_Overloads>
+  <PhobosTownHelp_CargoTitle>Move cargo at {PLACE}</PhobosTownHelp_CargoTitle>
+  <PhobosTownHelp_CargoHint>Pick two vehicles with the buttons, then how much goes each way. The townsfolk do both ways in one go.</PhobosTownHelp_CargoHint>
+  <PhobosTownHelp_PickVehicle>{VEHICLE} ({CARAVAN})</PhobosTownHelp_PickVehicle>
+  <PhobosTownHelp_Depot>Your depot here</PhobosTownHelp_Depot>
+  <PhobosTownHelp_CargoWay>From {FROM} to {TO}</PhobosTownHelp_CargoWay>
+  <PhobosTownHelp_CargoEmpty>{FROM} carries nothing.</PhobosTownHelp_CargoEmpty>
+  <PhobosTownHelp_All>All</PhobosTownHelp_All>
+  <PhobosTownHelp_None>None</PhobosTownHelp_None>
+  <PhobosTownHelp_CargoLoad>{VEHICLE} after this: {LOAD} of {CAPACITY}</PhobosTownHelp_CargoLoad>
+  <PhobosTownHelp_CargoTime>Takes {TIME}</PhobosTownHelp_CargoTime>
+  <PhobosTownHelp_CargoConfirm>Ask them to move it</PhobosTownHelp_CargoConfirm>
 </LanguageData>

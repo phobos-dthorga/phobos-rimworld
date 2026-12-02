@@ -35,6 +35,19 @@ public abstract class RoadHaltJob : IExposable
     /// <summary>The caravan's inspect line while it works.</summary>
     public abstract string InspectLine();
 
+    /// <summary>Whether its convoy and vehicle are still there to work with, looked up again where they may have changed; false drops it without
+    /// a word. The convoy's own work: the vehicle still in the convoy it began in.</summary>
+    public virtual bool Follow() =>
+        caravan is { Destroyed: false } && vehicle is { Destroyed: false } && TankLarder.Vehicles(caravan).Contains(vehicle);
+
+    /// <summary>Whether what it needs to stand still has left: it ends with <see cref="LeftText"/>.</summary>
+    public virtual bool Left() => VehicleMotion.Moving(caravan!);
+
+    /// <summary>Whether it keeps this vehicle busy, and whether this caravan's line says what it does.</summary>
+    public virtual bool Uses(VehiclePawn which) => which == vehicle;
+
+    public virtual bool Concerns(Caravan which) => which == caravan;
+
     /// <summary>After it ends, for whatever is still owed (the logbook).</summary>
     public virtual void Ended() { }
 
@@ -262,7 +275,7 @@ public sealed class WorldComponent_PhobosRoadWork : WorldComponent
     public T? JobOf<T>(Caravan caravan) where T : RoadHaltJob => Jobs.OfType<T>().FirstOrDefault(j => j.caravan == caravan);
 
     /// <summary>The job a vehicle is busy with, or null: one at a time.</summary>
-    public RoadHaltJob? JobOn(VehiclePawn vehicle) => Jobs.FirstOrDefault(j => j.vehicle == vehicle);
+    public RoadHaltJob? JobOn(VehiclePawn vehicle) => Jobs.FirstOrDefault(j => j.Uses(vehicle));
 
     public void Add(RoadHaltJob job)
     {
@@ -471,14 +484,12 @@ public static class RoadWork
     /// </summary>
     static void JobStep(WorldComponent_PhobosRoadWork work, RoadHaltJob job)
     {
-        Caravan? caravan = job.caravan;
-        VehiclePawn? vehicle = job.vehicle;
-        if (caravan == null || caravan.Destroyed || vehicle == null || vehicle.Destroyed || !TankLarder.Vehicles(caravan).Contains(vehicle))
+        if (!job.Follow() || job.caravan is not { } caravan)
         {
             work.Remove(job);
             return;
         }
-        if (VehicleMotion.Moving(caravan))
+        if (job.Left())
         {
             End(job, job.LeftText(), MessageTypeDefOf.CautionInput);
             return;
@@ -946,7 +957,7 @@ public static class RoadWork
         if (WorldComponent_PhobosRoadWork.Current is not { } work) yield break;
         foreach (RoadHaltJob job in work.Jobs)
         {
-            if (job.caravan != caravan) continue;
+            if (!job.Concerns(caravan)) continue;
             yield return job.heldUp != null ? "PhobosRoadWork_InspectJobHeldUp".Translate(job.heldUp.Named("REASON")).Resolve() : job.InspectLine();
         }
         if (work.ReadingAt(caravan.Tile) is { } reading) yield return "PhobosRoadWork_InspectReading".Translate(ReadingText(reading).Named("READING")).Resolve();

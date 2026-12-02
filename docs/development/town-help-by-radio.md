@@ -1,7 +1,7 @@
 # The radio at a friendly town: trade, cargo and help (3 Dec 2026)
 
-**Status:** TH1 (the supply run's faults) and TH2 (the radio button) are built (Framework 0.404.0, Radio 0.140.0). TH3 and TH4 are designed, for
-the same versions.
+**Status:** TH1 (the supply run's faults), TH2 (the radio button) and TH3 (moving cargo) are built (Framework 0.404.0, Radio 0.140.0). TH4 is
+designed, for the same versions.
 Nothing is tested in game.
 
 The owner, 3 Dec 2026:
@@ -66,7 +66,9 @@ The chosen option first; the others kept, so a later change of mind starts from 
 - **Bought goods** fill the vehicle with the most room first, then the others, each by its own room [A].
 - **At a town with nothing to trade** the line is still held when the player called [A]: its people may help.
 
-## TH3: the townsfolk move cargo
+## TH3: the townsfolk move cargo (built)
+
+**Ask the townsfolk**, a second button on the convoy, opens the list of what they can be asked for, and of the work in hand, which can be stopped.
 
 - **Between any of the player's vehicles standing at that town** [O], of one convoy or several, towed trailers too. A depot of the player's on
   the town's tile (a trade's overflow) can be emptied into a vehicle [A].
@@ -75,6 +77,7 @@ The chosen option first; the others kept, so a later change of mind starts from 
 - **Time by weight, no fee** [O]: a game hour per 1,000 kg, at least a quarter hour. The goods change vehicles when it is done.
 - **The vehicles must stay** [O]: a supply run waits for it by itself; a convoy ordered away ends the work, nothing moved, and the player is
   told so.
+- **One piece of work at a time on a vehicle** [A]. Splitting or joining convoys at the town does not disturb it.
 
 ## TH4: the other help
 
