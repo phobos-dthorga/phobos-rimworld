@@ -25,6 +25,25 @@ tested in game unless an entry says the owner tested it.
 
 
 
+## [0.404.0] - 2026-12-03 - Draft
+
+Friendly towns by radio (the owner's reports and cards of 3 Dec 2026). Not yet tested in game.
+
+### Fixed
+
+- **A truck sent back to one of its stops stays there** (the owner's report: sent back to a town three times, it turned for home each time).
+  With its supply run still running, it took itself as stopped short of the stop it was making for and drove on at once. Now it has arrived,
+  and it waits and works as that stop is set.
+- **A changed wait counts at once.** Changing a supply run's wait while the truck stands at that stop left its stay as it was.
+- **A truck with nobody aboard no longer runs its battery flat at a halt.** A crewless convoy standing on the world map runs its engine while
+  its battery is below a quarter, until it is half full, and for a while when its air brakes have leaked down. Its panel says so.
+- **A held truck says when its battery is flat**, rather than speaking only of radio reach.
+
+### Changed
+
+- **A trade stop waits a game day by default** (the owner's card, "Longer wait, then go on"), not an hour, on supply runs and aircraft rounds.
+  Stops already planned keep the wait they have.
+
 ## [0.403.1] - 2026-12-03 - Draft
 
 ### Changed

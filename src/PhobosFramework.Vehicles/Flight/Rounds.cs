@@ -158,6 +158,8 @@ public sealed class CompPhobosRound : VehicleComp
     public void AddStop(PlanetTile tile, MapParent? parent, IntVec3 cell, Rot4 rot)
     {
         stops.Add(new RoundStop { tile = tile, parent = parent, cell = cell, rot = rot });
+        // Framework 0.404.0: a town stop trades by default, and waits a game day for it, as a supply run's does.
+        if (stops[stops.Count - 1].Town != null) stops[stops.Count - 1].waitTicks = RoundRule.WaitTicks(RoundRule.DefaultTradeWaitHours);
         Messages.Message("PhobosRound_StopAdded".Translate(Vehicle.LabelShort.Named("VEHICLE"), stops.Count.Named("INDEX"), stops[stops.Count - 1].Label.Named("PLACE")),
             MessageTypeDefOf.SilentInput, false);
     }
@@ -184,7 +186,9 @@ public sealed class CompPhobosRound : VehicleComp
     {
         if (index < 0 || index >= stops.Count) return;
         stops[index].waitTicks = RoundRule.WaitTicks(hours);
-        if (index == at && waitUntil >= 0) waitUntil = Find.TickManager.TicksGame + stops[index].waitTicks;
+        if (index != at || waitUntil < 0) return;
+        waitUntil = Find.TickManager.TicksGame + stops[index].waitTicks;
+        if (tradeAsk != null) tradeAsk.UntilTick = waitUntil;
     }
 
     /// <summary>Why the round cannot be flown, or null.</summary>

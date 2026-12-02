@@ -26,10 +26,18 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
     /// <summary>Whether the convoy runs its engines while it stands (Framework 0.397.0); <see cref="CaravanIdling"/> decides and sets it. Saved.</summary>
     public bool RunEngines;
 
+    /// <summary>With nobody aboard, it switched them on itself (Framework 0.404.0, <see cref="CaravanIdling.KeepReady"/>). Saved.</summary>
+    public bool RunBySelf;
+
+    /// <summary>How long it has run them at this halt because its route waits on something but its battery. Saved.</summary>
+    public int BlockedTicks;
+
     public override void PostExposeData()
     {
         base.PostExposeData();
         Scribe_Values.Look(ref RunEngines, "PhobosCaravan_RunEngines");
+        Scribe_Values.Look(ref RunBySelf, "PhobosCaravan_RunBySelf");
+        Scribe_Values.Look(ref BlockedTicks, "PhobosCaravan_BlockedTicks");
     }
 
     static IEnumerable<CompPhobosVehicleSystems> Comps(VehicleCaravan caravan) =>
@@ -71,7 +79,7 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
             lines.AddRange(RoadWork.InspectLines(caravan));
         }
         // Framework 0.397.0: running its engines at a halt.
-        if (RunEngines) lines.Add("PhobosVehicleSystems_CaravanRunEnginesLine".Translate().Resolve());
+        if (RunEngines) lines.Add((RunBySelf ? "PhobosVehicleSystems_CaravanRunEnginesSelfLine" : "PhobosVehicleSystems_CaravanRunEnginesLine").Translate().Resolve());
         foreach (CompPhobosVehicleSystems comp in Comps(caravan))
         {
             if (comp.MoveRefusal != null)
@@ -144,6 +152,8 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
         using (PhobosTiming.Measure("caravan refuel from cargo")) CargoRefuel.Tick(caravan);
         // Framework 0.397.0: a convoy that ran its engines at a halt lets the switch go once it moves.
         if (RunEngines) CaravanIdling.Look(caravan);
+        // Framework 0.404.0: with nobody aboard, it keeps its battery up by itself.
+        if (caravan.Faction == Faction.OfPlayer) CaravanIdling.KeepReady(caravan, this);
     }
 }
 

@@ -50,8 +50,8 @@ public sealed class RemoteTradeAsk
     /// <summary>What letters and messages name and point at (the vehicle).</summary>
     public Thing Shown { get; }
 
-    /// <summary>The tick its wait ends.</summary>
-    public int UntilTick { get; }
+    /// <summary>The tick its wait ends; its poster may move it (Framework 0.404.0: the stop's wait changed while it stands there).</summary>
+    public int UntilTick { get; set; }
 
     /// <summary>Puts as much of a bought thing in with the goods as fits; returns the rest, or null when all of it went in.</summary>
     public Func<Thing, Thing?> Stow { get; }

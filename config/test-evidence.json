@@ -191,6 +191,8 @@
     "1007": {"parts": {"a faction called from aboard": [{"key": "radio.parked-call", "variant": "aboard"}]}},
     "1008": {"parts": {"a faction called beside the vehicle": [{"key": "radio.parked-call", "variant": "beside"}],
       "a hostile faction called from a vehicle": ["radio.parked-parley"]}},
+    "1009": [{"key": "vehicles.supply-run", "variant": "sent-back"}],
+    "1010": [{"key": "vehicles.caravan-run-engines", "variant": "by-itself"}],
     "1001": {"parts": {"a call passed on by a repeater beside the dual-band radio": ["radio.road-repeater"]}},
     "999": {"parts": {"peace agreed": [{"key": "radio.parley", "variant": "peace"}],
       "raiders paid to leave": [{"key": "radio.parley", "variant": "payoff"}],

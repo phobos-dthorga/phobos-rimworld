@@ -434,6 +434,10 @@ load as a gift** or only waits. **Start the run** and it goes round and round.
 - **With D'thorga Radio Framework**, a crewless run is driven by radio: **Crewless supply runs need radio reach** (Remote section) asks for
   reach **all the way** (the default; relays stretch it) or only **to set off and at stops**. **A crewless supply truck out of reach**
   **holds** where it is (the default), **carries on** or **turns back**.
+- **Send it back by hand and it stays** (from Framework 0.404.0): driven to any of its own stops, it waits there as that stop is set. A
+  **town stop waits a game day** unless you choose otherwise, and a wait you change counts at once.
+- **With nobody aboard it looks after its battery** (from Framework 0.404.0): standing on the world map it runs its engine while the battery is
+  below a quarter, until it is half full. That burns a little fuel.
 - **It drives to the edge of the map** before it leaves a colony, as any convoy does (from Framework 0.332.0).
 - **At a colony, give its stop a loading list** (in **Its stops**, pick the stop, then **Loading list**): your people carry those
   things to it while it waits, less what it already carries. **It leaves as soon as all of it is loaded, or with part of it when its

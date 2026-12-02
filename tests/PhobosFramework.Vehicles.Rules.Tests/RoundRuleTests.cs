@@ -13,6 +13,7 @@ public class RoundRuleTests
         Assert.Equal(0, RoundRule.WaitTicks(-3f));
         Assert.Equal(RoundRule.WaitTicks(RoundRule.DefaultWaitHours), RoundRule.WaitTicks(1f));
         Assert.Contains(RoundRule.DefaultWaitHours, RoundRule.WaitChoices);
+        Assert.Contains(RoundRule.DefaultTradeWaitHours, RoundRule.WaitChoices);
     }
 
     [Fact]
@@ -57,4 +58,11 @@ public class RoundRuleTests
         Assert.False(RoundRule.Flyable(2, lastIsFirst: true));
         Assert.True(RoundRule.Flyable(3, lastIsFirst: true));
     }
+
+    [Theory]
+    [InlineData(2, false, true)]    // sent back by hand to one of its stops
+    [InlineData(2, true, false)]    // still on the tile it is leaving
+    [InlineData(-1, false, false)]  // stopped short on the road
+    public void ASentBackTruckArrives(int standsOn, bool stillWhereItLeft, bool arrived) =>
+        Assert.Equal(arrived, RoundRule.ArrivedAtAnother(standsOn, stillWhereItLeft));
 }

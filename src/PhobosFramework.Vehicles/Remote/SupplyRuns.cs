@@ -114,6 +114,8 @@ public sealed class CompPhobosSupplyRun : VehicleComp
     bool crewless;
     bool heldForLink;
     string? waitingWhy;
+    /// <summary>The tile it set off from, until it has been seen on another (Framework 0.404.0): told from one sent back there by hand.</summary>
+    PlanetTile leaving = PlanetTile.Invalid;
     /// <summary>The edge cell it drives to before leaving a colony's map (Framework 0.332.0), or invalid.</summary>
     IntVec3 exitCell = IntVec3.Invalid;
     /// <summary>Whether colonists are loading it from its stop's list.</summary>
@@ -173,7 +175,7 @@ public sealed class CompPhobosSupplyRun : VehicleComp
         stops.Add(new SupplyStop { tile = tile, place = place is Caravan ? null : place });
         // Framework 0.400.0: a town stop trades by radio where it can, else only waits until the player sets it.
         if (stops[stops.Count - 1].Town != null)
-            stops[stops.Count - 1].action = ActionRefusal(stops.Count - 1, SupplyStopAction.Trade) == null ? SupplyStopAction.Trade : SupplyStopAction.Wait;
+            SetAction(stops.Count - 1, ActionRefusal(stops.Count - 1, SupplyStopAction.Trade) == null ? SupplyStopAction.Trade : SupplyStopAction.Wait);
         Messages.Message("PhobosRound_StopAdded".Translate(Vehicle.LabelShort.Named("VEHICLE"), stops.Count.Named("INDEX"), stops[stops.Count - 1].Label.Named("PLACE")),
             MessageTypeDefOf.SilentInput, false);
     }
@@ -194,6 +196,9 @@ public sealed class CompPhobosSupplyRun : VehicleComp
     public void SetAction(int index, SupplyStopAction action)
     {
         if (index < 0 || index >= stops.Count || ActionRefusal(index, action) != null) return;
+        // Framework 0.404.0: a stop set to trade waits a game day, unless its wait was already chosen.
+        if (action == SupplyStopAction.Trade && stops[index].action != action && stops[index].waitTicks == RoundRule.WaitTicks(RoundRule.DefaultWaitHours))
+            SetWait(index, RoundRule.DefaultTradeWaitHours);
         stops[index].action = action;
     }
 
@@ -201,6 +206,10 @@ public sealed class CompPhobosSupplyRun : VehicleComp
     {
         if (index < 0 || index >= stops.Count) return;
         stops[index].waitTicks = RoundRule.WaitTicks(hours);
+        // Framework 0.404.0: the stay it is in too, counted from now, as an aircraft's round does; its trade by radio is held as long.
+        if (index != at || waitUntil < 0) return;
+        waitUntil = Find.TickManager.TicksGame + stops[index].waitTicks;
+        if (tradeAsk != null) tradeAsk.UntilTick = waitUntil;
     }
 
     /// <summary>Why this stop can have no loading list, or null: colonists load only at a colony of the player's.</summary>
@@ -288,9 +297,12 @@ public sealed class CompPhobosSupplyRun : VehicleComp
         if (!RemoteControl.CrewDrives(Vehicle) && !RouteControl.KitWorks(Vehicle)) return "PhobosSupplyRun_WaitNoDriver".Translate().Resolve();
         if (Vehicle.CompFueledTravel is { EmptyTank: true }) return "PhobosSupplyRun_WaitNoFuel".Translate().Resolve();
         if (convoy != null && !RemoteControl.CrewDrives(Vehicle) && ConvoyRadio.Available && !ConvoyRadio.InTouch(convoy))
-            return "PhobosSupplyRun_WaitNoReach".Translate().Resolve();
+            return (FlatBattery ? "PhobosSupplyRun_WaitFlat" : "PhobosSupplyRun_WaitNoReach").Translate().Resolve();
         return null;
     }
+
+    /// <summary>Its battery is too low to start its engine: what keeps a crewless truck silent as well, its radio dead with it.</summary>
+    bool FlatBattery => Vehicle.GetComp<CompPhobosVehicleSystems>() is { StartRefusal: not null } systems && systems.JumpStartNeed() != null;
 
     void LookOnMap()
     {
@@ -515,6 +527,7 @@ public sealed class CompPhobosSupplyRun : VehicleComp
         waitUntil = -1;
         waitingWhy = null;
         heldForLink = false;
+        leaving = convoy.Tile;
         convoy.vehiclePather.StartPath(stops[next].tile, null, repathImmediately: true);
         if (Seen.Wants("vehicles.supply-run", Vehicle, crewless ? "crewless" : "driven")) Seen.Note("vehicles.supply-run", Vehicle, stops[next].Label, crewless ? "crewless" : "driven");
     }
@@ -538,8 +551,22 @@ public sealed class CompPhobosSupplyRun : VehicleComp
             return;
         }
         if (at < 0 || at >= stops.Count) at = Mathf.Max(0, stops.FindIndex(s => s.tile == convoy.Tile));
-        SupplyStop target = stops[at];
         bool moving = convoy.vehiclePather.Moving;
+        if (convoy.Tile != leaving) leaving = PlanetTile.Invalid;
+        // Framework 0.404.0 (the owner's report of 3 Dec 2026): sent back by hand to one of its stops, it has arrived there and stays its time.
+        // Before, it was taken as stopped short of the stop it had been making for, and drove off again at once.
+        if (!moving && convoy.Tile != stops[at].tile)
+        {
+            int here = stops.FindIndex(s => s.tile == convoy.Tile);
+            if (RoundRule.ArrivedAtAnother(here, leaving == convoy.Tile))
+            {
+                at = here;
+                waitUntil = -1;
+                heldForLink = false;
+                if (Seen.Wants("vehicles.supply-run", Vehicle, "sent-back")) Seen.Note("vehicles.supply-run", Vehicle, stops[at].Label, "sent-back");
+            }
+        }
+        SupplyStop target = stops[at];
         // Radio reach for a crewless run (the owner's two settings): out of reach while driving, it holds, carries on or turns back.
         if (crewless && ConvoyRadio.Available && moving && VehicleSystemsMod.Settings.supplyRunRadio == SupplyRunRadio.AllTheWay && !ConvoyRadio.InTouch(convoy))
         {
@@ -562,7 +589,12 @@ public sealed class CompPhobosSupplyRun : VehicleComp
         }
         if (heldForLink)
         {
-            if (!ConvoyRadio.InTouch(convoy)) return;
+            if (!ConvoyRadio.InTouch(convoy))
+            {
+                // Framework 0.404.0: the battery, not the distance, when that is why nobody hears it.
+                if (FlatBattery) Waits("PhobosSupplyRun_WaitFlat".Translate().Resolve());
+                return;
+            }
             heldForLink = false;
             Messages.Message("PhobosSupplyRun_LinkBack".Translate(Vehicle.LabelShort.Named("VEHICLE")), convoy, MessageTypeDefOf.PositiveEvent, false);
             Head(convoy, at);
@@ -755,6 +787,7 @@ public sealed class CompPhobosSupplyRun : VehicleComp
         Scribe_Values.Look(ref loading, "PhobosRunLoading");
         Scribe_Values.Look(ref parkTarget, "PhobosRunParkTarget", IntVec3.Invalid);
         Scribe_Values.Look(ref parked, "PhobosRunParked");
+        Scribe_Values.Look(ref leaving, "PhobosRunLeaving", PlanetTile.Invalid);
         if (Scribe.mode == LoadSaveMode.PostLoadInit) stops ??= new List<SupplyStop>();
     }
 }

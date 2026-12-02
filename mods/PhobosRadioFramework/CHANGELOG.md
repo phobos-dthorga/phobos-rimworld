@@ -30,6 +30,16 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 
 
 
+## [0.140.0] - 2026-12-03 - Draft
+
+Friendly towns by radio (the owner's reports and cards of 3 Dec 2026). Not yet tested in game.
+
+### Fixed
+
+- **No more red errors from the HF search.** It asked the game how the player's own faction stands with itself, about a thousand errors in
+  one evening's log. Nothing else was wrong with its answers.
+- **A trade letter lasts as long as the vehicle waits**, also when its wait was made longer after the letter came.
+
 ## [0.139.0] - 2026-12-03 - Draft
 
 Every radio counts: aircraft, satellites and parked vehicles (the owner's cards of 2 Dec 2026). Not yet tested in game.

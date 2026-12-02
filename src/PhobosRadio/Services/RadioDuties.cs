@@ -343,7 +343,8 @@ public class ChoiceLetter_PhobosRadioTrade : ChoiceLetter
             from.Named("STATION"), (until - Find.TickManager.TicksGame).ToStringTicksToPeriod().Named("WAIT")).Resolve();
     }
 
-    private bool Expired => Find.TickManager.TicksGame >= untilTick;
+    /// <summary>While its trade is on the list, the trade's own end: the stop's wait may have been changed since the letter (Radio 0.140.0).</summary>
+    private bool Expired => Find.TickManager.TicksGame >= (RadioDuties.For(vehicle)?.Ask.UntilTick ?? untilTick);
 
     public override bool CanShowInLetterStack => base.CanShowInLetterStack && !Expired;
 

@@ -59,7 +59,8 @@ public static class HfReach
         double need = NeedOf(ours, mode);
         foreach (Settlement town in Find.WorldObjects.Settlements)
         {
-            if (town.Faction is not { } faction || (FactionDoctors.StandingOf(faction) == FactionStanding.Ally) != allies || !asks(faction)) continue;
+            // Our own homes first: the game has no relation between a faction and itself, and logs an error when asked (Radio 0.140.0).
+            if (town.Faction is not { IsPlayer: false } faction || (FactionDoctors.StandingOf(faction) == FactionStanding.Ally) != allies || !asks(faction)) continue;
             if (town.Tile == tile || !WorldPlaces.SameLayer(tile, town.Tile)) continue;
             float tiles = Find.WorldGrid.ApproxDistanceInTiles(tile, town.Tile);
             if (rules.hfSearchTiles > 0 && tiles > rules.hfSearchTiles) continue;

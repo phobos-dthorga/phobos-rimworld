@@ -444,6 +444,7 @@
   <!-- Framework 0.397.0: a halted convoy runs its engines on the world map, for the air brakes and the hydraulics. -->
   <PhobosVehicleSystems_CaravanRunEngines>Run engines</PhobosVehicleSystems_CaravanRunEngines>
   <PhobosVehicleSystems_CaravanRunEnginesDesc>Idle every vehicle's engine while the convoy stands, as a driver would before setting off: air brakes pump up, hydraulics come up to pressure, and fuel burns at idle. A vehicle whose engine will not start stays off. If the convoy has somewhere to go, it sets off by itself once nothing holds it back, and this switches off as it moves.</PhobosVehicleSystems_CaravanRunEnginesDesc>
+  <PhobosVehicleSystems_CaravanRunEnginesSelfLine>With nobody aboard, it is running its engine to keep its battery and brakes ready.</PhobosVehicleSystems_CaravanRunEnginesSelfLine>
   <PhobosVehicleSystems_CaravanRunEnginesLine>Engines running while it stands.</PhobosVehicleSystems_CaravanRunEnginesLine>
   <PhobosVehicleSystems_CaravanRunEnginesSetOff>{CARAVAN} has set off: its engines ran until nothing held it back.</PhobosVehicleSystems_CaravanRunEnginesSetOff>
   <PhobosVehicleSystems_CaravanCapExplanation>{VEHICLE} held to {CAP} of its speed by its engine or the ground</PhobosVehicleSystems_CaravanCapExplanation>

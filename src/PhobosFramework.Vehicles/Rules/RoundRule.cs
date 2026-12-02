@@ -15,6 +15,16 @@ public static class RoundRule
     /// <summary>The wait at a new stop, hours: an hour, as a loop's (authored).</summary>
     public const float DefaultWaitHours = 1f;
 
+    /// <summary>The wait at a new stop that trades by radio, hours (Framework 0.404.0; the owner's card of 3 Dec 2026, "Longer wait, then go on"):
+    /// a game day, so there is time to open the trade.</summary>
+    public const float DefaultTradeWaitHours = 24f;
+
+    /// <summary>
+    /// Whether a truck standing still, short of the stop it was making for, has arrived at another of its stops (Framework 0.404.0): it stands on
+    /// one, and it has been elsewhere since it last left there. The player sent it back by hand, so it stays its time rather than driving on at once.
+    /// </summary>
+    public static bool ArrivedAtAnother(int standsOnStop, bool stillWhereItLeft) => standsOnStop >= 0 && !stillWhereItLeft;
+
     /// <summary>The waits offered for a stop, hours, as preset buttons (the owner's card: set per stop; the choices authored).</summary>
     public static readonly IReadOnlyList<float> WaitChoices = new[] { 0f, 0.5f, 1f, 2f, 4f, 8f, 12f, 24f };
 
