@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.143.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.144.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -136,7 +136,10 @@ figures are here.
 - **Tinkering and the logbook (0.130.0)**: radio lovers tune stations up (+1 dB for three days); a kept logbook brings QSL cards by drop
   pod when no visitors come.
 - **Data links (0.142.0)**: the link sheet shows how fast data would run each way, by the signal and the modems at both ends; a data modem and a
-  wide data modem are station upgrades. Shown only: nothing is sent with them yet.
+  wide data modem are station upgrades.
+- **Satellite mail (0.144.0)**: a mail satellite takes letters, picture swaps and requests for scanned books to towns round the world and brings the answers
+  back; a transfer pauses when it sets and goes on at its next pass. **What is aboard when a satellite dies is lost.** The passes window shows each
+  satellite crossing your sky and what the pass carries.
 - **SSTV pictures (0.133.0)**: swap pictures with radio friends and settlements: their place or portrait, yours or a shot of your colony,
   spoiled by a weak link; an album, and prints to frame.
 - **Orbit bounce (0.132.0)**: with the digital interface and good kit, bounce off asteroids, stations and your satellites to reach far

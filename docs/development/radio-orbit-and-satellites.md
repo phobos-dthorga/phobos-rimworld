@@ -2,6 +2,8 @@
 
 **Status (30 Nov 2026):** step 1 built in Radio 0.100.0 (links between the ground and orbit; row 885); steps 2 and 3 built in
 Radio 0.101.0 (satellites from a launch silo relaying calls, and crosslinks between them; rows 886 and 887). None tested in game.
+**Since then (3 Dec 2026):** a satellite may carry mail as data, and the passes window draws the sky, both in Radio 0.144.0
+([data over the radio, slice 2](radio-data-links.md#slice-2-as-built-radio-framework-01440-3-dec-2026)).
 
 The owner asked, the night of 30 Nov 2026, whether radio between stations in space and on the ground is possible at all, wanting
 satellites "with realistic RF transmissions and the ability to relay between them over great distances, from the ground even", and
@@ -30,7 +32,7 @@ All from [OrbitRule](../../src/PhobosRadio/Physics/OrbitRule.cs): the planet is 
 | Horizon at 400 km | 19.8° of arc from the point beneath, about 2,290 km slant |
 | Minimum elevation [authored] | 5° (a common amateur station's mask), about 15° of arc |
 | Free-space loss on 2 m (145.8 MHz), overhead → mask | about 128 → 141 dB |
-| Doppler on 2 m / 70 cm (not modelled yet) | about ±3.4 kHz / ±10 kHz |
+| Doppler on 2 m / 70 cm (modelled since 0.105.0) | about ±3.4 kHz / ±10 kHz; the built rule gives 3.7 and 11.1 at the horizon, as it takes the whole orbital speed there |
 
 ## What each step lets, stops and changes (the three questions, and a fourth)
 

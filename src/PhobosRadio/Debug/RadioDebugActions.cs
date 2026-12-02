@@ -84,6 +84,10 @@ public static class RadioDebugActions
         Log.Message("[PhobosRadio] Net marked for recompute.");
     }
 
+    /// <summary>Radio 0.144.0: finishes the leg every piece of satellite mail is on, for testing.</summary>
+    [DebugAction(Category, "Satellite mail: finish this leg", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void FinishMailLegs() => Log.Message($"[PhobosRadio] Satellite mail moved on one leg; {SatelliteMail.FinishLegs()} piece(s) still under way.");
+
     /// <summary>Radio 0.36.0: a neighbour asks now, for testing, if any can (the letter, as by chance).</summary>
     [DebugAction(Category, "Neighbour asks for help now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void NeighbourAsksNow() => RadioNeighbours.TryAsk(forced: true);

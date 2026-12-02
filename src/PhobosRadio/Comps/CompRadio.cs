@@ -257,6 +257,8 @@ public class CompRadio : ThingComp
                 icon = Phobos.Radio.UI.RadioTextures.StandingOrders,
                 action = () => Find.WindowStack.Add(new Phobos.Radio.UI.Dialog_PhobosStandingOrders(this)),
             };
+            // Radio 0.144.0: mail by satellite, once one can be had.
+            if (Services.SatelliteMail.Offered) yield return Phobos.Radio.UI.Window_SatelliteMail.Button(parent.Map);
             // Radio 0.70.0: call a rare station on the air, from an HF station.
             if (RareStations.OnAir is { } rare && Bands.Any(b => b.path == BandPath.Hf))
                 yield return new Command_Action
@@ -342,6 +344,12 @@ public class CompRadio : ThingComp
         sb.Append(net.AntennaLine(parent));
         sb.AppendLine();
         sb.Append(LinkText.ChannelsLine(net.ChannelsOf(parent)));
+        // Radio 0.144.0: this home's mail by satellite, and the one thing it waits for.
+        if (Services.SatelliteMail.StationText(parent.Map) is { } mail)
+        {
+            sb.AppendLine();
+            sb.Append(mail);
+        }
         // Radio 0.97.0: the SWR meter, for a set with a tuner of its own (the HF station).
         if (Services.RadioTuner.MeterText(this) is { } meter)
         {

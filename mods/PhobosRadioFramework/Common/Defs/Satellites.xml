@@ -122,6 +122,60 @@
     </modExtensions>
   </ThingDef>
 
+  <!-- Radio 0.144.0 (docs/development/radio-data-links.md, DL13 and DL18): a mail satellite, after the amateurs' store-and-forward satellites of the
+       1980s and 1990s: a radio, modems and a memory, and no voice. It takes mail up over one place and gives it down over another. Its cost, work and
+       memory are authored, an agent default for the owner to revise. It uses the linear satellite's picture until it has one of its own. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosRadio_SatelliteMail</defName>
+    <label>mail satellite</label>
+    <description>A small satellite on its transport cradle with modems and a memory instead of a voice repeater. It takes letters, pictures and books up as it passes over one station, and gives them down as it passes over another, anywhere along its path round the planet. It passes no calls on. Load it into a launch silo to put it in orbit.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Satellites/SatelliteLinear</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <healthAffectsPrice>true</healthAffectsPrice>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Mass>60</Mass>
+      <Flammability>0.3</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+      <WorkToMake>28000</WorkToMake>
+    </statBases>
+    <costList>
+      <Plasteel>40</Plasteel>
+      <Gold>10</Gold>
+      <ComponentIndustrial>8</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
+      <Chemfuel>150</Chemfuel>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <recipeUsers>
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <researchPrerequisites>
+        <li>PhobosRadio_Satellites</li>
+      </researchPrerequisites>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <modExtensions>
+      <li Class="Phobos.Radio.Services.PhobosSatellitePayload">
+        <relaysCalls>false</relaysCalls>
+        <mailRadio>PhobosRadio_SatelliteMailRadio</mailRadio>
+        <memoryMegabytes>64</memoryMegabytes>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
   <!-- Radio 0.106.0 (slice 4): a geostationary satellite, 35,786 km over the equator, after the military UHF satellites reached with a
        manpack and a small folding yagi: always up over about a third of the world, never moving, but some 177 dB of path loss on UHF, so
        a hand-held cannot reach it and a station with a good aerial can [authored: 50 W, 13 dBi]. A bigger rocket: more fuel. -->
@@ -141,7 +195,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>PhobosRadio_SatelliteGeo</defName>
     <label>geostationary satellite</label>
-    <description>A large communications satellite on a long transport cradle: a big dish, long solar wings and its own engine to climb to a fixed place over the equator, where it never moves in the sky. It carries UHF calls, and aircraft on military UHF. Load it into a launch silo to put it in orbit.</description>
+    <description>A large communications satellite on a long transport cradle: a big dish, long solar wings and its own engine to climb to a fixed place over the equator, where it never moves in the sky. It carries UHF calls, aircraft on military UHF, and mail. Load it into a launch silo to put it in orbit.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/Satellites/SatelliteGeo</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -186,6 +240,9 @@
         <heightMetres>35786000</heightMetres>
         <geostationary>true</geostationary>
         <channels>4</channels>
+        <!-- Radio 0.144.0 (DL17): mail as well, steadily, for every town over a third of the world [authored: 256 MB]. -->
+        <mailRadio>PhobosRadio_SatelliteMailRadioGeo</mailRadio>
+        <memoryMegabytes>256</memoryMegabytes>
       </li>
     </modExtensions>
   </ThingDef>
@@ -253,6 +310,52 @@
     </comps>
   </ThingDef>
 
+  <!-- Radio 0.144.0: the mail radios aboard, never on a map: the low repeater's 5 W and 2 dBi, and the geostationary one's 50 W and 13 dBi, each with both
+       data modems. -->
+  <ThingDef ParentName="PhobosRadio_SatelliteTransponderBase">
+    <defName>PhobosRadio_SatelliteMailRadio</defName>
+    <label>satellite mail radio</label>
+    <description>The radio, modems and memory aboard a mail satellite in orbit. It never stands on a map.</description>
+    <comps Inherit="False">
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_VHF</li>
+          <li>PhobosRadio_UHF</li>
+        </bands>
+        <mode>PhobosRadio_VoiceFM</mode>
+        <modems>
+          <li>PhobosRadio_DataNarrow</li>
+          <li>PhobosRadio_DataWide</li>
+        </modems>
+        <transmitPowerWatts>5</transmitPowerWatts>
+        <noiseFigureDb>2</noiseFigureDb>
+        <antennaGainDbi>2</antennaGainDbi>
+        <antennaHeightMetres>0</antennaHeightMetres>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef ParentName="PhobosRadio_SatelliteTransponderBase">
+    <defName>PhobosRadio_SatelliteMailRadioGeo</defName>
+    <label>geostationary mail radio</label>
+    <description>The radio, modems and memory aboard a geostationary satellite, for its mail. It never stands on a map.</description>
+    <comps Inherit="False">
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_UHF</li>
+        </bands>
+        <mode>PhobosRadio_VoiceFM</mode>
+        <modems>
+          <li>PhobosRadio_DataNarrow</li>
+          <li>PhobosRadio_DataWide</li>
+        </modems>
+        <transmitPowerWatts>50</transmitPowerWatts>
+        <noiseFigureDb>2</noiseFigureDb>
+        <antennaGainDbi>13</antennaGainDbi>
+        <antennaHeightMetres>0</antennaHeightMetres>
+      </li>
+    </comps>
+  </ThingDef>
+
   <!-- The launch silo, 3 by 3, doors closed from above. Paid art (satellites-paid.json); the owner picks. -->
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosRadio_LaunchSilo</defName>
@@ -302,6 +405,7 @@
           <thingDefs>
             <li>PhobosRadio_Satellite</li>
             <li>PhobosRadio_SatelliteLinear</li>
+            <li>PhobosRadio_SatelliteMail</li>
             <li>PhobosRadio_SatelliteGeo</li>
           </thingDefs>
         </fuelFilter>
@@ -376,7 +480,7 @@
   <WorldObjectDef>
     <defName>PhobosRadio_SatelliteInOrbit</defName>
     <label>satellite</label>
-    <description>A communications satellite of yours, circling the planet as a radio repeater. Stations it passes over can talk through it, and it passes calls on to other satellites in its sight.</description>
+    <description>A communications satellite of yours in orbit. One with a repeater lets the stations it passes over talk through it, and passes calls on to other satellites in its sight. One that carries mail takes it up over one place and gives it down over another.</description>
     <worldObjectClass>Phobos.Radio.Services.WorldObject_PhobosSatellite</worldObjectClass>
     <texture>World/WorldObjects/Ambush</texture>
     <expandingIcon>true</expandingIcon>

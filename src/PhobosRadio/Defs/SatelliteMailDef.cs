@@ -1,0 +1,77 @@
+using System;
+using System.Collections.Generic;
+using Phobos.Radio.Services;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.Radio;
+
+/// <summary>
+/// One kind of thing sent to a town by satellite and answered (Radio 0.144.0; docs/development/radio-data-links.md, DL13): how big it is each way, how
+/// long the town takes over its answer, what it does to goodwill, and how often a faction will bother. What happens when it is sent and when the answer
+/// comes is its <see cref="workerClass"/>. A modder adds a kind in XML, with a worker of their own where the shipped ones do not fit.
+/// </summary>
+public class SatelliteMailDef : Def
+{
+    /// <summary>What sending and answering do.</summary>
+    public Type workerClass = typeof(SatelliteMailWorker);
+    /// <summary>What goes to the town, in kilobytes (1,000 bytes).</summary>
+    public float requestKilobytes = 2f;
+    /// <summary>What comes back, in kilobytes.</summary>
+    public float replyKilobytes = 2f;
+    /// <summary>How long the town takes over its answer, in game hours.</summary>
+    public FloatRange answerHours = new(4f, 16f);
+    /// <summary>Goodwill gained when the answer is home.</summary>
+    public int goodwillGain;
+    /// <summary>Goodwill asked for when it is sent; refused where that would take the faction below the rules' floor for favours by radio.</summary>
+    public int goodwillCost;
+    /// <summary>The fewest days between two of this kind to one faction.</summary>
+    public float everyDays = 1f;
+    /// <summary>Where it stands in the window's list, the lowest first.</summary>
+    public int order;
+    /// <summary>Its picture: a texture's path, or the picture of a thing.</summary>
+    public string? iconPath;
+    public ThingDef? iconThing;
+    /// <summary>What a town may write back, in its own words ({TOWN}, {HOME} and {FACTION} may be used).</summary>
+    [MustTranslate] public List<string> replies = new();
+    /// <summary>The books it may print, for a kind that brings one.</summary>
+    public List<ThingDef> books = new();
+
+    [Unsaved] SatelliteMailWorker? worker;
+    [Unsaved] Texture2D? icon;
+
+    public SatelliteMailWorker Worker
+    {
+        get
+        {
+            if (worker != null) return worker;
+            worker = (SatelliteMailWorker)Activator.CreateInstance(workerClass)!;
+            worker.Def = this;
+            return worker;
+        }
+    }
+
+    /// <summary>Its picture; the satellite passes' picture when its own is missing.</summary>
+    public Texture2D Icon => icon ??= (iconPath.NullOrEmpty() ? null : ContentFinder<Texture2D>.Get(iconPath, reportFailure: false))
+        ?? iconThing?.uiIcon ?? UI.SatelliteTextures.Passes;
+
+    public double RequestBits => requestKilobytes * 8000.0;
+    public double ReplyBits => replyKilobytes * 8000.0;
+
+    public override IEnumerable<string> ConfigErrors()
+    {
+        foreach (string error in base.ConfigErrors()) yield return error;
+        if (requestKilobytes <= 0f || replyKilobytes <= 0f) yield return "satellite mail needs a size each way";
+        if (!typeof(SatelliteMailWorker).IsAssignableFrom(workerClass)) yield return $"{workerClass} is not a SatelliteMailWorker";
+    }
+}
+
+[DefOf]
+public static class SatelliteMailDefOf
+{
+    /// <summary>Why a faction's goodwill changed: mail by satellite.</summary>
+    public static HistoryEventDef PhobosRadio_MailBySatellite = null!;
+
+    static SatelliteMailDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(SatelliteMailDefOf));
+}

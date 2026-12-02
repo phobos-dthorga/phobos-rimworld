@@ -132,6 +132,19 @@ public static class RadioData
         return new DataLink(forward, reverse, !shared ? NoData.NoneShared : forward.Bps <= 0 && reverse.Bps <= 0 ? NoData.TooWeak : NoData.None);
     }
 
+    /// <summary>The modems both ends of a link worked out overhead share, each with what its ends would hear in its own width (Radio 0.144.0): the second
+    /// end is the satellite, so "down" is heard by the first.</summary>
+    public static List<SkyModem> SkyModems(LinkEvaluation link)
+    {
+        var shared = new List<SkyModem>();
+        List<ModeDef> second = ModemsOf(link.B, link.Band);
+        foreach (ModeDef mode in ModemsOf(link.A, link.Band))
+            if (second.Contains(mode))
+                shared.Add(new SkyModem(mode.modem!.Figures(mode), SnrIn(link, link.Budget.Reverse, mode) - RadioDigital.NeedShiftDb(link.A, mode),
+                    SnrIn(link, link.Budget.Forward, mode) - RadioDigital.NeedShiftDb(link.B, mode)));
+        return shared;
+    }
+
     static double SnrIn(LinkEvaluation link, LinkDirection direction, ModeDef mode) =>
         OtherMode.SnrDb(direction.SnrDb, link.Mode.bandwidthHz, mode.bandwidthHz);
 
@@ -141,6 +154,16 @@ public static class RadioData
         if (bitsPerSecond >= 1e6) return "PhobosRadio_SpeedMega".Translate(Short(bitsPerSecond / 1e6).Named("SPEED")).Resolve();
         if (bitsPerSecond >= 1e3) return "PhobosRadio_SpeedKilo".Translate(Short(bitsPerSecond / 1e3).Named("SPEED")).Resolve();
         return "PhobosRadio_SpeedPlain".Translate(Short(bitsPerSecond).Named("SPEED")).Resolve();
+    }
+
+    /// <summary>A size as the player reads it, from bits: bytes, kB, MB or GB (1,000 each), two or three figures (Radio 0.144.0).</summary>
+    public static string Size(double bits)
+    {
+        double bytes = bits / 8.0;
+        if (bytes >= 1e9) return "PhobosRadio_SizeGiga".Translate(Short(bytes / 1e9).Named("SIZE")).Resolve();
+        if (bytes >= 1e6) return "PhobosRadio_SizeMega".Translate(Short(bytes / 1e6).Named("SIZE")).Resolve();
+        if (bytes >= 1e3) return "PhobosRadio_SizeKilo".Translate(Short(bytes / 1e3).Named("SIZE")).Resolve();
+        return "PhobosRadio_SizePlain".Translate(Short(bytes).Named("SIZE")).Resolve();
     }
 
     static string Short(double x) => x.ToString(x >= 99.95 ? "0" : "0.#");

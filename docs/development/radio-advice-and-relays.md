@@ -256,7 +256,8 @@ relays would carry vehicles' beacons as APRS digipeaters do.
 near home first, now from every antenna at once, then HF straight; it needs nothing new of them.
 **Leaned on by every radio counts** ([how a call finds its way](radio-everywhere.md#how-a-call-finds-its-way)): a vehicle's repeater kit passes
 on calls through every voice radio it carries, and a call to a far town books a satellite's channel when it is made.
-**Leaned on by data over the radio** ([research, with no part of it in the game](radio-data-links.md#group-c-microwave-relay-outposts-the-second-centre)):
+**Leaned on by data over the radio** ([research, the relays' part of it not in the game](radio-data-links.md#group-c-microwave-relay-outposts-the-second-centre);
+satellite mail, built in Radio 0.144.0, uses no relay: a satellite's own memory carries it):
 a chain of microwave relay outposts would run at its slowest hop, as a chain of relays is as good as its worst. It would need two new
 things of the relays: a way for a relay to say it carries data (today's are voice repeaters), and a hop limit of its own for a chain
 the player has built dish by dish.

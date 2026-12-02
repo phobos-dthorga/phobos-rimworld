@@ -17,6 +17,12 @@ Everything is a Def:
   `fixedBitsPerSecond` and `steps` (each a `snrDb` and its `bitsPerSecond`), one set of figures for each way the player may choose to work speeds
   out. With an `upgradeFigure` in it, an upgrade that sets that figure to 1 gives the modem to a station. A figure above Shannon's limit for the
   mode's `bandwidthHz` is a config error. `basicModem` on a voice mode is the modem every radio talking in it has.
+- **A kind of satellite mail** (0.144.0) is a `Phobos.Radio.SatelliteMailDef`: `requestKilobytes` and `replyKilobytes`, `answerHours`, `goodwillGain` or
+  `goodwillCost`, `everyDays`, a picture (`iconPath` or `iconThing`), its `replies` and `books`, and a `workerClass` (a
+  `Phobos.Radio.Services.SatelliteMailWorker`: `Refusal`, `Sent` and `Answered`). Shipped ones: `SatelliteMailLetter`, `SatelliteMailPicture` and
+  `SatelliteMailBook`.
+- **A satellite that carries mail**: its item's `Phobos.Radio.Services.PhobosSatellitePayload` names a `mailRadio` (a ThingDef with a radio and its
+  `modems`) and `memoryMegabytes`; `relaysCalls` false makes it carry mail alone. The silo's fuel filter lists what it can launch.
 - One `Phobos.Radio.RadioRulesDef`: the tuning values, including coverage's limits.
 - `Phobos.Radio.ChannelKindDef` (0.8.0): a kind of channel use, with a `label`, a `mode` and an `order` (lower is served first
   when channels are short), and `preempts` (0.9.0: when every station it reaches is full, it takes channels from the kinds

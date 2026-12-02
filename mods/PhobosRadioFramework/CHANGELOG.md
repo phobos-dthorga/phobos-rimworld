@@ -23,6 +23,40 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The README is slimmer**: what the mod needs, its real gotchas, what it adds with its figures, its settings and links; the
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
+## [0.144.0] - 2026-12-03 - Draft
+
+Satellites carry data: mail round the world, and the sky arc (the owner's "Go"; data over the radio, slice 2). Not yet tested in game.
+
+### Added
+
+- **The mail satellite**: a small satellite with modems and a memory of 64 MB instead of a voice repeater (40 plasteel, 10 gold, 8 components, 2
+  advanced components, 150 chemfuel). It takes mail up as it passes over your station, carries it round the world, and gives it down where it is going.
+- **Satellite mail**, a button on every radio station once communications satellites are researched. Send **a letter** (goodwill +2, every 4 days a
+  faction), swap **a picture** (for the album, with no snow on it), or ask for **a scanned book** (goodwill -12, every 15 days; printed beside the
+  station). Nobody sits at the desk. The window shows each satellite, the towns in reach, how long each thing would take, and everything under way.
+- **Transfers pause and pick up again.** A satellite that sets half-way leaves the rest for its next pass; what has crossed stays across. The station's
+  pane says what its mail waits for: the next pass, power, room in the satellite's memory, a clearer signal, their answer.
+- **Mail can be lost.** What is aboard a satellite when its battery dies is gone, and a letter says what it was.
+- **The geostationary satellite carries mail too**, steadily and all day, with 256 MB of memory.
+
+### Changed
+
+- **The passes window is now the sky over your home**: each satellite crossing it as an arc, moving as you watch, with the speed of its data beneath, how
+  high it climbs and what the pass carries each way. Put the soonest first, or those that carry most. A high pass carries about four times a low one.
+
+### Compatibility and limits
+
+- **Any station with a VHF or UHF antenna can use it**, by the slow modem every FM radio has; a data modem makes it some thirty times quicker. Satellite
+  tracking and a better antenna now show their worth in megabytes.
+- The mail takes no channel of the station's yet, and goes to other factions' towns only, not between your own colonies.
+- Every size, time, goodwill figure and memory is authored. The letters and notes from towns are the agent's own words, held for the owner's review.
+- The mail satellite uses the linear-transponder satellite's picture until it has its own.
+
+### For modders
+
+- A SatelliteMailDef adds a kind of mail in XML: its sizes, how long the town takes, goodwill, how often, and a worker class for what its answer does. A
+  satellite's payload takes mailRadio, memoryMegabytes and relaysCalls.
+
 ## [0.143.0] - 2026-12-03 - Draft
 
 The Net tab's new look

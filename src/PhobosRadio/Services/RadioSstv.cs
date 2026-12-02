@@ -157,16 +157,34 @@ public static class RadioSstv
         string text = "PhobosRadioSstv_Swapped".Translate(sender.LabelShort.Named("NAME"), (friend?.LabelShort ?? settlement.LabelCap.ToString()).Named("OTHER")).Resolve();
         RadioLog.Add(RadioLogKind.Friend, text);
         Messages.Message(text, new LookTargets(sender), MessageTypeDefOf.PositiveEvent, historical: false);
-        if (settlement.Faction is { } faction && FactionDoctors.Talks(faction)
-            && (!lastGoodwill.TryGetValue(faction, out int last) || Find.TickManager.TicksGame - last > GenDate.TicksPerDay))
-        {
-            lastGoodwill[faction] = Find.TickManager.TicksGame;
-            faction.TryAffectGoodwillWith(Faction.OfPlayer, rules.sstvGoodwill, canSendMessage: false, canSendHostilityLetter: false,
-                reason: RadioFriendDefOf.PhobosRadio_RadioFriendship);
-        }
+        SwapGoodwill(settlement);
         if (Seen.Wants("radio.sstv-swap", sender, shot ? "map shot" : "portrait"))
             Seen.Note("radio.sstv-swap", sender, settlement.LabelCap, shot ? "map shot" : "portrait", new[] { new KeyValuePair<string, double>("marginDb", marginDb) });
     }
+
+    /// <summary>A swap's goodwill, at most once a day a faction, however the pictures went (Radio 0.144.0: by satellite too).</summary>
+    private static void SwapGoodwill(Settlement settlement)
+    {
+        if (settlement.Faction is not { } faction || !FactionDoctors.Talks(faction)
+            || lastGoodwill.TryGetValue(faction, out int last) && Find.TickManager.TicksGame - last <= GenDate.TicksPerDay) return;
+        lastGoodwill[faction] = Find.TickManager.TicksGame;
+        faction.TryAffectGoodwillWith(Faction.OfPlayer, RadioRulesDef.Current.sstvGoodwill, canSendMessage: false, canSendHostilityLetter: false,
+            reason: RadioFriendDefOf.PhobosRadio_RadioFriendship);
+    }
+
+    /// <summary>Our picture goes out by satellite (Radio 0.144.0): a view of the colony's place. Not the screen, as the mail window is over it then.</summary>
+    public static void MailedOut(Map home) =>
+        Add(new SstvPicture { Kind = SstvKind.Place, Sent = true, From = home.Parent.Label, Call = QslCalls.Home(home.Tile), TileId = home.Tile.tileId });
+
+    /// <summary>A town's picture came by satellite (Radio 0.144.0): sent as data, it is as clean as it was taken.</summary>
+    public static void MailedBack(Settlement town)
+    {
+        Add(new SstvPicture { Kind = SstvKind.Place, From = town.Label, Call = QslCalls.Of(town), Settlement = town, TileId = town.Tile.tileId, MarginDb = CleanMarginDb });
+        SwapGoodwill(town);
+    }
+
+    /// <summary>A margin at which a picture shows no noise at all.</summary>
+    private const float CleanMarginDb = 60f;
 
     /// <summary>Once a game hour: by chance, a radio friend sends a picture while someone listens and the friend's people are in reach.</summary>
     public static void Hourly()

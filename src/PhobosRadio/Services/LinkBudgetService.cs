@@ -346,6 +346,14 @@ public static class LinkBudgetService
         return link;
     }
 
+    /// <summary>
+    /// A station or a town's set and a satellite as if it stood straight overhead, its carrier not shifted (Radio 0.144.0;
+    /// docs/development/radio-data-links.md, DL10): what a pass is summed from, as everything else about a moment of it is distance and shift.
+    /// Nothing is noted or booked. <paramref name="ground"/> is the first end.
+    /// </summary>
+    public static LinkEvaluation? EvaluateOverhead(RelayNode ground, RadioEndpoint satellite, double heightMetres, RadioRulesDef rules) =>
+        EvaluateWorld(ground.End, satellite, heightMetres, rules, ground.SiteMetres, 0, null, double.NegativeInfinity, null, null, space: true);
+
     private static readonly List<WorldRadioJammer> overheadScratch = new();
 
     /// <summary>

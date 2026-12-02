@@ -32,6 +32,23 @@ public class PhobosSatellitePayload : DefModExtension
     public float heightMetres;
     public bool geostationary;
     public int channels = 1;
+    /// <summary>Whether it passes calls on (Radio 0.144.0): a mail satellite does not.</summary>
+    public bool relaysCalls = true;
+    /// <summary>The radio it takes mail up and gives it down by (Radio 0.144.0): its bands, power, antenna and <c>modems</c>; none: it carries no mail.</summary>
+    public ThingDef? mailRadio;
+    /// <summary>How much mail its memory holds, in megabytes (1,000,000 bytes).</summary>
+    public float memoryMegabytes;
+
+    public bool CarriesMail => mailRadio != null && memoryMegabytes > 0f;
+    public double MemoryBits => memoryMegabytes * 8e6;
+
+    public override IEnumerable<string> ConfigErrors()
+    {
+        foreach (string error in base.ConfigErrors()) yield return error;
+        if (mailRadio != null && mailRadio.GetCompProperties<CompProperties_Radio>() == null) yield return $"mailRadio {mailRadio.defName} has no radio comp";
+        if (mailRadio != null && memoryMegabytes <= 0f) yield return "a mailRadio needs memoryMegabytes";
+        if (mailRadio == null && !relaysCalls) yield return "a satellite that neither passes calls on nor carries mail does nothing";
+    }
 
     /// <summary>The payload of an item Def, or the first satellite's (an FM repeater in a low orbit) when it carries none.</summary>
     public static PhobosSatellitePayload Of(ThingDef? item) => item?.GetModExtension<PhobosSatellitePayload>() ?? Default;
@@ -65,6 +82,9 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
     /// satellite is taken to be always in sunlight, a simplification: real ones pass through the shadow a few weeks a year).</summary>
     public bool Silent => life == SatelliteLife.Dead
         || ((life == SatelliteLife.Revived || battery < RadioRulesDef.Current.satelliteWornBattery) && InShadow);
+
+    /// <summary>Whether its battery has failed and nothing is heard from it (Radio 0.144.0): what its memory held is gone.</summary>
+    public bool Dead => life == SatelliteLife.Dead;
 
     bool InShadow => !Geostationary && Tile.Valid
         && GenCelestial.CelestialSunGlow(Tile, Find.TickManager.TicksAbs) < RadioRulesDef.Current.satelliteShadowGlow;
@@ -157,7 +177,7 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
     public int RelayChannels => Payload.channels * RelayLedger.PerUse;
 
     /// <summary>Its relay node: a repeater at its exact place, its transponder the hop's far end; none while it is silent.</summary>
-    public RelayNode? Node() => Silent ? null :
+    public RelayNode? Node() => Silent || !Payload.relaysCalls ? null :
         SettlementRadios.EndFor(Payload.transponder ?? RadioSatelliteDefOf.PhobosRadio_SatelliteTransponder) is { } end
             ? new RelayNode(end, Tile, Label, this, Repeater: true, Channels: RelayChannels, Airborne: true, Moving: Moves)
             : null;
@@ -168,7 +188,7 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
         // Radio 0.103.0: every satellite's passes in one window.
         yield return UI.Window_SatellitePasses.Button();
         // Radio 0.139.0 (RV5): the radio's button, to the home it hears best.
-        yield return SatelliteUsers.Button(this);
+        if (Payload.relaysCalls) yield return SatelliteUsers.Button(this);
     }
 
     public override string GetInspectString()
@@ -184,7 +204,9 @@ public class WorldObject_PhobosSatellite : WorldObject, ISpaceNode
         if (payloadDef != null) text.AppendLine(payloadDef.LabelCap);
         text.AppendLine(LifeText());
         // Radio 0.139.0 (RV5): who it hears, and the calls through it.
-        if (!Silent) text.AppendLine(SatelliteUsers.Text(this));
+        if (!Silent && Payload.relaysCalls) text.AppendLine(SatelliteUsers.Text(this));
+        // Radio 0.144.0: what its memory holds, for one that carries mail.
+        if (Payload.CarriesMail) text.AppendLine(SatelliteMail.MemoryText(this));
         text.Append(passCache);
         return text.ToString();
     }
@@ -241,6 +263,7 @@ public static class RadioSatelliteDefOf
     public static WorldObjectDef PhobosRadio_SatelliteInOrbit = null!;
     public static ThingDef PhobosRadio_RocketLeaving = null!;
     public static ThingDef PhobosRadio_Satellite = null!;
+    public static ResearchProjectDef PhobosRadio_Satellites = null!;
     static RadioSatelliteDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RadioSatelliteDefOf));
 }
 
@@ -287,7 +310,7 @@ public static class Satellites
         Find.LetterStack.ReceiveLetter("PhobosRadioSat_LaunchedLabel".Translate(sat.Label.Named("CALL")),
             "PhobosRadioSat_Launched".Translate(sat.Label.Named("CALL")), LetterDefOf.PositiveEvent, new GlobalTargetInfo(sat));
         if (Seen.Wants("radio.satellite-launch", silo)) Seen.Note("radio.satellite-launch", silo, sat.Label);
-        string kind = sat.Geostationary ? "geostationary" : sat.Payload.channels > 1 ? "linear" : "fm";
+        string kind = sat.Geostationary ? "geostationary" : !sat.Payload.relaysCalls ? "mail" : sat.Payload.channels > 1 ? "linear" : "fm";
         if (kind != "fm" && Seen.Wants("radio.satellite-kind", silo, kind)) Seen.Note("radio.satellite-kind", silo, sat.Label + ", " + payload.label, kind);
     }
 

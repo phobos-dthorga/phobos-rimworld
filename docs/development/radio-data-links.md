@@ -1,7 +1,8 @@
 # Data over the radio: bit rate, downloads and uploads (3 Dec 2026)
 
 **Status (3 Dec 2026):** slice 1 built in Radio Framework 0.142.0 ([as built](#slice-1-as-built-radio-framework-01420-3-dec-2026)): the speed
-rule, its setting and the first modems, shown on the link sheets. Not yet tested in game. The rest is research. A working mock-up page runs the
+rule, its setting and the first modems, shown on the link sheets; **slice 2 built in 0.144.0**
+([as built](#slice-2-as-built-radio-framework-01440-3-dec-2026)): satellites carry mail, and the sky arc. Not yet tested in game. The rest is research. A working mock-up page runs the
 idea on the mod's own link figures ([the mock-up page](#the-mock-up-page)). The owner has answered its six questions
 ([the answers](#questions-for-the-owner)), and said "Go ^ ^" to slices 1 and 2 the same day.
 
@@ -350,6 +351,42 @@ DL1 with its setting, DL8 and the test. **Shown, not yet used**: nothing in play
 - **Agent's choices, for the owner to revise:** both modem upgrades need only **local radio** researched; their costs; which towns have which; one
   figure for each modem rather than levels; data shown on a link voice cannot use (it needs less signal).
 
+## Slice 2, as built (Radio Framework 0.144.0, 3 Dec 2026)
+
+DL2 and DL3 (for satellite mail), DL6, DL10 to DL13, DL17 to DL19, DL53 and DL57.
+
+| Part | Where | As built |
+| --- | --- | --- |
+| A satellite's way across a sky | `src/PhobosRadio/Physics/SkyPass.cs`, `SkyTrack` | Game-free and exact: the planet does not turn, so each pass is the last one a lap later. Where it rises, sets and stands highest come from the place's angle off the orbit's plane; no sampling |
+| What a pass carries | `SkyLink` and `SkyFigures`, same file | The link worked out once as if overhead; each moment costs 20 log10 of how much farther it is, and the shift in its signal unless the station tracks it. Summed in steps of at most 10 ticks. Any stretch of time can be asked for, so a pass shorter than a look is never missed |
+| Store and forward | `src/PhobosRadio/Physics/MailRule.cs` | Game-free: five stages there and back, whole pieces only, what is across stays across, one link a place and satellite used in turn, and the finish worked out ahead |
+| Over a home or a town | `Services/SatelliteSky.cs` | The home's best powered antenna; a town's own set through the small beam it points at the sky. The mail, the passes window and the satellite's panel read the same figures |
+| The mail | `Services/SatelliteMail.cs`, `SatelliteMailWorkers.cs`; `SatelliteMailDef`; `Defs/Radio/SatelliteMail.xml` | Letter, picture, scanned book. The satellite that would have the answer home first is chosen by the sum, again once a game hour while a piece waits on the ground |
+| What carries it | `PhobosSatellitePayload`: `mailRadio`, `memoryMegabytes`, `relaysCalls` | A mail satellite (64 MB, low orbit, no calls); the geostationary satellite as well (256 MB). Voice satellites carry none (DL18) |
+| How it looks | `UI/SkyArc.cs`, `Window_SatellitePasses`, `Window_SatelliteMail` | The sky over each home by its own daylight, the arc with the satellite moving by the clock, marks running down and up the beam by speed, the speeds beneath with what has gone by filled in |
+
+**It agrees with the mock-up** ([what it found](#what-it-found)), held by tests (`SkyPassTests`, `MailRuleTests`): an overhead pass to a base station carries about 6.6 MB
+down, 10.5 MB with tracking and 11 MB with a beam; 2.2 MB by the one-speed rule and 8.8 MB in steps. A test compares the exact passes with the sampled
+orbit rule over two laps.
+
+- **Cost, as built.** Nothing while no mail is under way and no window is open, save a modulo a tick. With mail, every 250 ticks and for each piece (at most
+  eight a home): two lookups and, only while its satellite is up over the place in question, about 25 sums. One link budget for each antenna of a home, once
+  in 250 ticks, while something asks. Choosing a satellite is a few hundred sums for each that serves both places, when a piece is sent and once a game hour
+  while it waits. The passes window draws about two hundred small boxes and lines a card, only for cards on screen. **Not measured yet**: a recording before and after needs the owner's
+  word.
+- **Risk** (`designs.md`): low. Goodwill spent on a book, or a piece of mail, lost with a dead satellite. The satellites' aging setting already turns the cause
+  off, so no setting of its own.
+- **No value from nothing**: a book costs 12 goodwill and may be asked for once in 15 days; a letter earns 2 goodwill, once in four days a faction.
+- **Simplifications, labelled:** the station's link with a satellite is the same for a whole look (its noise and power are read every 250 ticks); a satellite gives and takes one piece
+  at a time at each place, whichever way; whether it is in shadow is read at the look, not at each moment; the signal's shift is taken as everywhere else in the mod.
+
+**Agent's choices, for the owner to revise:** a station button and no pawn work; the three kinds, their sizes, times, goodwill and how often; eight pieces a home; 64 MB and 256 MB;
+the mail satellite's cost and its sharing the first satellite's research; the picture we send being a view of our place, not of the screen (the window is over it); a piece
+may be called back until it has all gone up; what is lost may be asked for again at once; the mail satellite's borrowed picture.
+
+**Left for later:** a channel of the station's for data (DL7: the mail takes none); crosslinks between mail satellites (DL14); mail between the player's own colonies; weather and survey
+satellites (DL15, DL16); a dish that turns (DL20, DL54).
+
 ## The cards as put
 
 | Card | Options offered | Chosen |
@@ -378,7 +415,7 @@ The last answer says what comes first, not when: building waits for the owner's 
   satellites as the key; microwave relay outposts; that it be strikingly visual; and the six answers above, among them a choice of all
   three speed rules and that what the radio already does follows its link fully.
 - **The agent's, for the owner to revise:** "start from what is worth moving"; real rates with authored sizes; every size,
-  shortfall, top speed, step and microwave figure; about 12 hops as the higher limit; today's 625 ticks as a swap's time on a clean
+  shortfall, top speed, step and microwave figure; what slice 2 built of satellite mail, as its section lists; about 12 hops as the higher limit; today's 625 ticks as a swap's time on a clean
   link; the groups, the rows and their leans; the grades of risk; the order of slices.
 
 ## Commands to run again

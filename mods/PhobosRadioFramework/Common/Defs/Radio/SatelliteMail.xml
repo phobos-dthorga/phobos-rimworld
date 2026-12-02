@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    What can be sent to a town by satellite (Radio 0.144.0; docs/development/radio-data-links.md, DL13). Every size, time, goodwill figure and line of text
+    here is authored, an agent default for the owner to revise: a page of text is about 2 kB; a still picture is the record's 30 kB; a book scanned page
+    by page is 24 MB, about two or three good passes with a data modem. A modder adds a kind with a Def like these.
+  -->
+  <HistoryEventDef>
+    <defName>PhobosRadio_MailBySatellite</defName>
+    <label>mail by satellite</label>
+  </HistoryEventDef>
+
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_MailLetter</defName>
+    <label>letter</label>
+    <description>A page of news and good wishes. Small enough for any station with a modem, even the slow one every set has.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailLetter</workerClass>
+    <order>10</order>
+    <iconPath>UI/Letters/LetterUnopened</iconPath>
+    <requestKilobytes>2</requestKilobytes>
+    <replyKilobytes>2</replyKilobytes>
+    <answerHours>4~16</answerHours>
+    <goodwillGain>2</goodwillGain>
+    <everyDays>4</everyDays>
+    <replies>
+      <li>Your letter was read out at supper, twice. We had not thought of {HOME} as a place with people in it until now. Write again when you can.</li>
+      <li>All well here. The roof leaks, the children grow, and somebody has taught the dog to bark at satellites. We waved as yours went over.</li>
+      <li>We pinned your letter up by the well where everyone can see it. Old hands here say nobody has written to {TOWN} in years. Thank you.</li>
+      <li>It is a strange thing to hold words that came down out of the sky. Our operator has read them so often that the page is wearing thin.</li>
+      <li>The harvest is in, such as it was. If {HOME} ever has a lean season, say so. We know what they are like.</li>
+      <li>You asked how we are. Nobody asks. Tired, mostly, and glad of the letter.</li>
+      <li>Our operator says your station has a good clear signal and a careful hand on the key. From them, that is high praise.</li>
+      <li>We had a wedding the day your letter came, so it was read out there as well. {HOME} has been toasted, at some length.</li>
+    </replies>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_MailPicture</defName>
+    <label>picture</label>
+    <description>A view of your place for a view of theirs, for the picture album. Sent as data, it comes through clean.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailPicture</workerClass>
+    <order>20</order>
+    <iconThing>PhobosRadio_SstvPrint</iconThing>
+    <requestKilobytes>30</requestKilobytes>
+    <replyKilobytes>30</replyKilobytes>
+    <answerHours>2~10</answerHours>
+    <everyDays>2</everyDays>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_MailBook</defName>
+    <label>scanned book</label>
+    <description>Ask them to scan a book and send it page by page, to be printed and bound beside your station. A big download: with a data modem, days; without one, weeks.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailBook</workerClass>
+    <order>30</order>
+    <iconThing>Novel</iconThing>
+    <requestKilobytes>2</requestKilobytes>
+    <replyKilobytes>24000</replyKilobytes>
+    <answerHours>18~48</answerHours>
+    <goodwillCost>12</goodwillCost>
+    <everyDays>15</everyDays>
+    <books>
+      <li>Novel</li>
+      <li>TextBook</li>
+      <li>Schematic</li>
+    </books>
+    <replies>
+      <li>Scanned by lamplight over two evenings. If a thumb shows on page forty, that is ours.</li>
+      <li>This one has been borrowed by everybody here at least once. The stains are part of it.</li>
+      <li>We have two of these and only one reader. Enjoy it, and tell us what you made of the ending.</li>
+      <li>Please forgive the crooked pages. The scanner is older than the book.</li>
+    </replies>
+  </Phobos.Radio.SatelliteMailDef>
+</Defs>

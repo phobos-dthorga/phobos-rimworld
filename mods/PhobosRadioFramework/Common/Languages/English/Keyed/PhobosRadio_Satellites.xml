@@ -10,7 +10,7 @@
   <PhobosRadioSat_Roofed>The silo needs open sky: something roofs it over.</PhobosRadioSat_Roofed>
   <PhobosRadioSat_CallSign>DO-{NUMBER}</PhobosRadioSat_CallSign>
   <PhobosRadioSat_LaunchedLabel>{CALL} in orbit</PhobosRadioSat_LaunchedLabel>
-  <PhobosRadioSat_Launched>The satellite {CALL} is in orbit. It comes over the same places every lap; select it on the world map to see when it next passes over your homes. While it is over two stations they can talk through it, and satellites in sight of each other pass calls on.</PhobosRadioSat_Launched>
+  <PhobosRadioSat_Launched>The satellite {CALL} is in orbit. It comes over the same places every lap; select it on the world map to see when it next passes over your homes. If it passes calls on, two stations it is over can talk through it, and satellites in sight of each other pass calls on. If it carries mail, a station's Satellite mail button sends some.</PhobosRadioSat_Launched>
   <PhobosRadioSat_Hears>Hears now: {PLACES}.</PhobosRadioSat_Hears>
   <PhobosRadioSat_HearsOne>{PLACE} on {BAND} ({MARGIN} dB to spare)</PhobosRadioSat_HearsOne>
   <PhobosRadioSat_HearsMore>and {COUNT} more</PhobosRadioSat_HearsMore>
@@ -29,7 +29,7 @@
   <PhobosRadio_SettingSatelliteLap360>6 hours</PhobosRadio_SettingSatelliteLap360>
   <PhobosRadio_SettingSatelliteLap720>12 hours</PhobosRadio_SettingSatelliteLap720>
   <PhobosRadioSat_PassesLabel>Show passes</PhobosRadioSat_PassesLabel>
-  <PhobosRadioSat_PassesDesc>See when each of your satellites next comes over each of your homes, and for how long.</PhobosRadioSat_PassesDesc>
+  <PhobosRadioSat_PassesDesc>See each of your satellites crossing the sky over each of your homes: when it is next up, how high it climbs, and how much data it could carry.</PhobosRadioSat_PassesDesc>
   <PhobosRadioSat_PassesTitle>Satellite passes</PhobosRadioSat_PassesTitle>
   <PhobosRadioSat_PassesNone>No satellite of yours is in orbit yet. Launch one from a launch silo.</PhobosRadioSat_PassesNone>
   <PhobosRadioSat_PassAlways>Always over {HOME}: it never moves in the sky.</PhobosRadioSat_PassAlways>

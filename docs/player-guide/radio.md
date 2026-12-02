@@ -194,8 +194,8 @@ a bar for their size, and the margin lit in the link's colour.
 
 ### How fast data runs (from 0.142.0)
 
-**The link sheet's "Data, sending" and "Data, receiving" say how fast files would move over a link, each way.** Nothing is sent with
-them yet: they are there to look at and plan with.
+**The link sheet's "Data, sending" and "Data, receiving" say how fast files would move over a link, each way.** On the ground nothing
+is sent with them yet: they are there to look at and plan with. By satellite, [mail](#satellite-mail-from-01440) is.
 
 - **Both ends need the same kind of modem.** Every FM radio has a slow one (1,200 bit/s). The radio desk and the radio terminal take a
   **data modem** (up to 48 kbit/s), then a **wide data modem** (up to 400 kbit/s on a strong signal), from their **Upgrades** button.
@@ -910,17 +910,43 @@ beneath it; further out it is too low in the sky.
   names the satellite. It is used where no nearer way gives a clean line. **A satellite over both you and the town is needed at that
   moment**: look again after the next pass.
 - **Satellites in sight of each other pass calls on**, so several on different headings can carry a call round the world.
-- **Three kinds of satellite**: the first (an FM repeater: **one conversation at a time**, shared by up to five calls), the **linear-transponder** satellite (**8
+- **Four kinds of satellite**: the first (an FM repeater: **one conversation at a time**, shared by up to five calls), the **linear-transponder** satellite (**8
   conversations at once**), and, after its own research, the **geostationary** satellite: it hangs still over the equator and is **always up** for
   about a third of the world, but it is so far away that a **hand-held cannot reach it**; use a station with a good aerial. **An
   aircraft in flight reaches it with its own radio** (from 0.139.0), and so home from far beyond its own reach, as long as a UHF
-  station at home reaches the satellite. The silo launches whichever kind it was loaded with (its inspect text says which).
+  station at home reaches the satellite. The fourth, the **mail satellite** (from 0.144.0), passes no calls on: it carries [mail](#satellite-mail-from-01440). The
+  silo launches whichever kind it was loaded with (its inspect text says which).
 - **Satellites age** (a setting, on by default): batteries wear out over about a year. A worn satellite goes **quiet over the night
   side**; one may go **silent for good**, and very rarely a silent one **comes back**, working in sunlight only. Launch
   replacements as yours wear out. Turn it off in mod settings (Radar page, Satellites).
 - **Satellite tracking** (an upgrade for the VHF desk and radio terminal): a satellite's signal slides off frequency as it rises and
   sets (the Doppler shift), so without the upgrade it is heard a few decibels worse low in the sky. With it, the whole pass is clean.
 - **Gotcha:** the planet does not turn under a satellite, so a place far from its path never sees it. Launch more on other headings.
+- Not yet tested in game.
+
+### Satellite mail (from 0.144.0)
+
+1. Make a **mail satellite** at the fabrication bench (the same research as the first satellite) and launch it. The **geostationary satellite** carries
+   mail too.
+2. Press **Satellite mail** on any radio station. Pick a town, then **Send**. Nobody has to sit at the desk.
+
+| What you send | Size | What you get | How often |
+| --- | --- | --- | --- |
+| **Letter** | 2 kB each way | A letter back, and 2 goodwill | Every 4 days, each faction |
+| **Picture** | 30 kB each way | A view of their place in the picture album, with no snow on it; a little goodwill, once a day at most | Every 2 days |
+| **Scanned book** | 2 kB there, **24 MB back** | A novel, textbook or schematic, printed beside the station. **Costs 12 goodwill** | Every 15 days |
+
+- **The satellite must pass over both you and the town.** Only towns it does pass over are listed. It takes your mail up over your home, carries it in
+  its memory, gives it down over the town, and brings the answer back the same way on a later pass.
+- **A pass carries only so much.** If the satellite sets half-way, the rest goes at its next pass; nothing has to start again. The window says when each
+  answer should be home, and the station's pane says **the one thing it waits for**.
+- **To carry more in a pass:** a **data modem** (about thirty times faster than the slow modem every set has), a better antenna, **satellite tracking**,
+  and a satellite whose path runs nearly overhead. A high pass carries about four times a low one.
+- **Gotcha: mail can be lost.** What is in a satellite's memory when its battery fails is gone. A worn satellite also carries nothing over the night side.
+  Two mail satellites are safer than one.
+- **Show passes** (on the silo, on any satellite, or in the mail window) draws each satellite crossing your sky: the arc it takes, the speed of its data
+  beneath, and what the pass carries down and up. **Carries most first** puts the best passes at the top.
+- Mail goes to other factions' towns that are willing to talk, not yet between your own colonies.
 - Not yet tested in game.
 
 ## Bouncing off objects in orbit (from 0.132.0)

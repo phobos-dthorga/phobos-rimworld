@@ -597,6 +597,24 @@
     "946": [{"key": "radio.propaganda", "variant": "countered"}],
     "1025": [{"key": "radio.data-speed", "expect": {"sendingBps": "> 0"}}],
     "1026": {"parts": {"as clear as the signal": [{"key": "radio.data-speed", "variant": "Shannon"}], "in steps": [{"key": "radio.data-speed", "variant": "Steps"}], "one speed": [{"key": "radio.data-speed", "variant": "Fixed"}]}},
+    "1027": {"parts": {
+      "the mail satellite launched": [{"key": "radio.satellite-kind", "variant": "mail"}],
+      "the sky with what a pass carries": [{"key": "radio.sky-arc", "variant": "low", "expect": {"downMegabytes": "> 0", "upMegabytes": "> 0"}}]
+    }},
+    "1028": {"parts": {
+      "sent": [{"key": "radio.mail-sent", "variant": "PhobosRadio_MailLetter"}],
+      "answered": [{"key": "radio.mail-home", "variant": "PhobosRadio_MailLetter", "expect": {"hours": "> 0"}}]
+    }},
+    "1029": [{"key": "radio.mail-home", "variant": "PhobosRadio_MailPicture", "expect": {"hours": "> 0"}}],
+    "1030": [{"key": "radio.mail-home", "variant": "PhobosRadio_MailBook", "expect": {"hours": "> 0"}}],
+    "1031": {"parts": {
+      "waited for power": [{"key": "radio.mail-waits", "variant": "NoStation"}],
+      "lost with its satellite": ["radio.mail-lost"]
+    }},
+    "1032": {"parts": {
+      "its sky": [{"key": "radio.sky-arc", "variant": "geostationary"}],
+      "a piece home by it": ["radio.mail-geostationary"]
+    }},
     "1021": {"parts": {"a call passed on to a station in another room": ["radio.cross-band-link"]}},
     "1022": {"parts": {
       "a faction call through the home station": [{"key": "radio.call-through-home", "variant": "FactionCallOnTheGo"}],
