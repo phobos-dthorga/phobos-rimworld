@@ -129,19 +129,19 @@ Chosen by one test [A]: **nobody on the list grows it, and it does something no 
 | **1. The mill** | FP1 to FP3, FP5, FP13; grain wheat | The whole idea with one building and one crop. Real art first |
 | **2. The press and the feed** | FP4, FP6, FP7; soybean | Nothing wasted; animals join in |
 | **3. Customers** | FP15, FP14, FP17 | The farm meets the neighbours |
-| **4. Sweet and clean** | FP9, FP10, FP11; sugar beet, flax | Sugar, soap, wind |
-| Later | FP8, FP16; lucerne, barley; biodiesel with chemistry | Lucerne wants a mower |
+| **4. Sweet and clean** | FP9, FP10, FP11; sugar beet, flax, lucerne | Sugar, soap, wind, and the best hay. Lucerne and beet are cut by hand until a mower and a root lifter exist |
+| Later | FP8, FP16; barley; biodiesel with chemistry | Each on the owner's word |
 
 **Before slice 1 is designed in detail**, the rows 272 to 293 of the [test list](in-game-test-pass.md) (paddocks, the combine, the bins) want a first look in game: the mill drinks from the same holds.
 
 ## Cards for the owner
 
-Asked after this record was written. The agent's lean is first.
+Answered by card on 3 Dec 2026. The agent's lean is first in each row.
 
 | # | Question | Options | Answer |
 | --- | --- | --- | --- |
-| 1 | Which building first? | **Grain mill, with our own grain wheat** · Oil press, on the canola and sunflowers you have now (no new crop) · Feed mill, for the animals | Not yet |
-| 2 | Which of our own crops, after grain wheat? (several) | **Soybean** · Lucerne · Flax · Sugar beet | Not yet |
+| 1 | Which building first? | **Grain mill, with our own grain wheat** · Oil press, on the canola and sunflowers you have now (no new crop) · Feed mill, for the animals | **Grain mill, with grain wheat** (the lean) |
+| 2 | Which of our own crops, after grain wheat? (several) | **Soybean** · Lucerne · Flax · Sugar beet | **All four** |
 
 ## Limits and unknowns
 

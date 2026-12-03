@@ -89,7 +89,7 @@ at equilibrium by temperature and pressure) is still to be sourced.
 
 | # | Row | What it is | Lets · Stops · Changes · Who notices | Kind and cost | Risk |
 | --- | --- | --- | --- | --- | --- |
-| CH2 | **Pieces that touch are one plant** | Vessels placed side by side pass gases to each other: no gas pipes, no hauling of gas. Solids and liquids go in and out as goods. A clear picture shows what is joined | **Lets** a plant be built a piece at a time. **Changes** how a works is laid out. **Noticed by** the room it stands in | C#; joined pieces are worked out when one is built or removed, then kept | None |
+| CH2 | **One gas pipe, coloured by its gas** [O] | One kind of pipe joins the vessels. A run takes the gas, and the colour, of what feeds it ([below](#our-own-gas-pipes-ch2)). Solids and liquids go in and out as goods | **Lets** a works be spread out: the hot and smelly parts far from the beds. **Stops** joining two gases, and says why. **Changes** how a works is laid out. **Noticed by** whoever breaks one | C#; a run is worked out when a piece is built, removed or destroyed, then kept | Low, until leaks (CH17) |
 | CH3 | **Lime kiln** | Limestone chunks or blocks, and wood or chemfuel → **quicklime**, and carbon dioxide up the flue. Works with no power, so a tribe can burn lime | **Lets** any colony sweeten sour soil. **Changes** what limestone is worth. **Noticed by** Farming, the glass and concrete trades, anyone breathing beside it indoors (our carbon monoxide) | XML and the plant comp | Low: hot, and bad air indoors, as a stove's |
 | CH4 | **Hydrogen cell** | Water and much power → hydrogen, and oxygen to D'thorga Medical's stores or the air. Or chemfuel and steam → hydrogen and carbon dioxide, cheaper and dirtier [C] | **Lets** fertiliser be made from water and sunlight. **Changes** what spare power is for. **Noticed by** the grid, the hospital, the [weather balloons](weather-station.md) | Comp; the water by Dubs' pipes where active | Low. Hydrogen burns: fire near a damaged one is worse |
 | CH5 | **Air still** | Power → nitrogen out of the air (and a little argon, for later) | As CH4 | Comp | None |
@@ -98,8 +98,23 @@ at equilibrium by temperature and pressure) is still to be sourced.
 | CH8 | **The working chemist** | Someone sets the plant's pace, loads catalyst, takes samples, mends leaks. Runs alone between visits, worse the longer nobody looks [A]. Skill: Intellectual for running, Crafting for mending [A] | **Lets** a clever colonist matter outside the laboratory. **Changes** who is worth recruiting. **Noticed by** the chemist's log and records | One job giver; a look once a rare tick a plant | Low |
 | CH9 | **Upgrades** | A second converter bed; purge recovery (92% to 98%, as real plants have [S]); a heat exchanger that saves power; gas alarms; a bund, the low wall that holds a spill | **Lets** an old works get better. **Changes** what to spend on. **Noticed by** its picture, which must show them | Our building upgrades, as they are | None |
 
-**The gas handling is a question for the owner** ([cards](#cards-for-the-owner)): pieces that touch (the agent's lean), one building that grows by
-upgrades, or pipes.
+### Our own gas pipes (CH2)
+
+**The owner chose pipes of our own**, over pieces that join by touching (the agent's lean) and over one building that grows; and **one kind of pipe, coloured
+by its gas**, over a pipe for each gas and over pipes whose gases can mix (3 Dec 2026). The rest of this section is the agent's [A].
+
+- **Each vessel has marked ports**, one for each gas: the converter takes hydrogen at one, nitrogen at another, and gives ammonia at a third. The marks show while
+  placing it and while the gas view is on.
+- **A run is one gas.** An unfed run is grey. The first port that feeds it names it. **A piece that would join two gases cannot be placed**, and the message names both.
+- **Emptying a run** is one button on any of its pieces: it vents, loses its colour and can be used for another gas. Venting ammonia indoors is a leak (CH17).
+- **Pipes hold nothing.** The gas sits in the vessels and in a **gas holder**, a tank that evens out day and night. So a run saves only which gas it is, and breaking one
+  splits it cleanly.
+- **No pressure and no flow along the pipe**: what is made is shared among those who want it, as power is. A long run costs steel, not speed. A simplification, on purpose.
+- **A valve** shuts part of a run, by hand or with the gas alarm (CH9).
+- **A pipe under the floor**, as the game has hidden conduits, beside the ordinary one. Pipes pass under walls and doors.
+- **The network's code is ours, in D'thorga Framework**, so Chemistry needs no other mod. Vanilla Expanded Framework's Pipe System was the other way; it would add a
+  dependency. An adapter that lets its networks feed a vessel of ours (chemfuel, say) can come later.
+- **What a next game would need:** which pieces are joined and who shares what are game-free rules; a game brings its own map and pictures.
 
 ### The first chain, weighed (CH10)
 
@@ -279,8 +294,8 @@ Stated before anything is made; nothing is measured.
 
 | Work | How often | Cost |
 | --- | --- | --- |
-| A running plant | Once a rare tick (250 ticks) | A few sums for each joined plant, not each piece |
-| Which pieces are joined | When one is built, removed or destroyed | One walk over touching pieces |
+| A running plant | Once a rare tick (250 ticks) | A few sums for each vessel; a run of pipe costs nothing between changes |
+| Which pieces a run joins | When one is built, removed or destroyed | One walk along that run |
 | A plume at a place | When a well (every 1,500 ticks), a paddock (daily) or a sample asks | One equation for each plume, a handful on a map |
 | The overlay | Only while it is on | Your samples; contours redrawn when one is added |
 | **Every tick, every cell** | **Never** | None |
@@ -298,27 +313,31 @@ paddocks keep what was already spread.
 
 | Slice | What | Rows | Why then |
 | --- | --- | --- | --- |
-| **1. Lime for the paddock** | The kiln; lime; Farming's first two care steps by hand (lime and fertiliser, bought or made) and the soil-test kit | CH1, CH3, CH24; Farming's SL3 in part, SL6 | The smallest thing that is chemistry, farming and fun together |
-| **2. Urea** | Hydrogen cell, air still, converter, reactor, the chemist, the joined plant | CH2, CH4 to CH10 | The real works. Real art first |
-| **3. Nitrate in the ground** | The flow, the plume, samples, the analyser bench, wells, two cures (plant it, pump it) | CH19 to CH29, CH32, CH33; AB1 and AB2 | One contamination, from end to end |
-| **4. Leaks and the other kinds** | Leaks, acid, ammonium, oil, metals, the other cures | CH17, CH21, CH30, CH31 | Once nitrate has been played |
-| **5. Acid and phosphate** | Sulphur, sulphuric acid, superphosphate | CH11, CH12 | Finishes N, P and K |
-| **6. The world** | The river, old works, lost processes, water contracts | CH34 to CH37 | Wants the rest beneath it |
+| **1. Lime and urea** [O] | The kiln, hydrogen cell, air still, converter, reactor, gas pipes and holder, the chemist; lime and urea; Farming's first two care steps by hand (lime and fertiliser, bought or made) and the soil-test kit | CH1 to CH10, CH24; Farming's SL3 in part, SL6 | The whole first chain, from limestone and air to the paddock, as one release (the owner's card) |
+| **2. Nitrate in the ground** | The flow, the plume, samples, the analyser bench, wells, two cures (plant it, pump it) | CH19 to CH29, CH32, CH33; AB1 and AB2 | One contamination, from end to end |
+| **3. Leaks and the other kinds** | Leaks, acid, ammonium, oil, metals, the other cures | CH17, CH21, CH30, CH31 | Once nitrate has been played |
+| **4. Acid and phosphate** | Sulphur, sulphuric acid, superphosphate | CH11, CH12 | Finishes N, P and K |
+| **5. The world** | The river, old works, lost processes, water contracts | CH34 to CH37 | Wants the rest beneath it |
 | Later | Ammonium nitrate, sprays, soap and biodiesel, catalysts | CH13 to CH16, CH18 | Each on the owner's word |
 
-**Pictures**: about six buildings and six goods by slice 2, all seen in the world and so bought, one card each, under the
+**Inside slice 1**, built in this order and installed as one [A]: the reaction rule and its balance check; the goods and Farming's care steps; the kiln; the pipes; then the
+four vessels and the chemist. **Until slice 3 brings leaks**, emptying a run indoors only wastes the gas.
+
+**Pictures**: about seven buildings, the pipe and its colours, and six goods in slice 1, all seen in the world and so bought, one card each, under the
 [paid rules](paid-image-generation-rules.md). No stand-ins.
 
 ## Cards for the owner
 
-Asked after this record was written; the answers are added beside each. The agent's lean is first.
+Answered by card on 3 Dec 2026. The agent's lean is first in each row.
 
 | # | Question | Options | Answer |
 | --- | --- | --- | --- |
-| 1 | How should gases get from one vessel to the next? | **Pieces that touch are one plant** · One building that grows by upgrades · Pipes of our own | Not yet |
-| 2 | What should the first slice be? | **Lime and Farming's care steps, then urea** · Lime and urea together, one big first release · The ground first (samples and plumes), then the works | Not yet |
-| 3 | How should a plume be shown, at the default preset? | **Drawn once a sample has found it** · Only your own samples, ever · Always drawn once researched | Not yet |
-| 4 | The baby and the well (CH39)? | **Record only** · Build it later, off by default · Never | Not yet |
+| 1 | How should gases get from one vessel to the next? | **Pieces that touch are one plant** · One building that grows by upgrades · Pipes of our own | **Pipes of our own** |
+| 2 | What should the first slice be? | **Lime and Farming's care steps, then urea** · Lime and urea together, one big first release · The ground first (samples and plumes), then the works | **Lime and urea together** |
+| 3 | How should a plume be shown, at the default preset? | **Drawn once a sample has found it** · Only your own samples, ever · Always drawn once researched | **Drawn once sampled** (the lean) |
+| 4 | The baby and the well (CH39)? | **Record only** · Build it later, off by default · Never | **Record only** (the lean) |
+| 5 | How should our gas pipes work? | **One pipe, coloured by its gas** · A pipe for each gas · One pipe, and gases can mix | **One pipe, coloured by its gas** (the lean) |
+| 6 | Of the four records of 3 Dec 2026, which is built first, when the owner gives the word? | **Chemistry: lime and urea** · The weather station · Radio astronomy · The grain mill | **Chemistry: lime and urea** (the lean) |
 
 ## Limits and unknowns
 

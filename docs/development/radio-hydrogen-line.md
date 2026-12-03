@@ -119,12 +119,12 @@ them; claims are taken first all the same.
 
 ## Cards for the owner
 
-Asked after this record was written. The agent's lean is first.
+Answered by card on 3 Dec 2026. The agent's lean is first in each row.
 
 | # | Question | Options | Answer |
 | --- | --- | --- | --- |
-| 1 | Whose sky is it? | **This world's own galaxy, from its seed** · The real Milky Way, seen from elsewhere in it · A choice when a world begins | Not yet |
-| 2 | Does it give research? | **A trickle, and more for the great findings** · None: wonder and recreation only · A real source, as a research bench | Not yet |
+| 1 | Whose sky is it? | **This world's own galaxy, from its seed** · The real Milky Way, seen from elsewhere in it · A choice when a world begins | **This world's own** (the lean) |
+| 2 | Does it give research? | **A trickle, and more for the great findings** · None: wonder and recreation only · A real source, as a research bench | **A trickle** (the lean) |
 
 ## Limits and unknowns
 

@@ -116,11 +116,11 @@ longer fits. Over a season the mix should come out the same; a test is to compar
 
 ## Where it lives
 
-The agent's lean is **a small mod of its own, D'thorga Weather**, needing only D'thorga Framework, with the rule and the held weathers in the Framework.
+**A small mod of its own, D'thorga Weather** [O, by card, 3 Dec 2026], needing only D'thorga Framework, with the rule and the held weathers in the Framework.
 
 - **Not in Farming**, which needs Vehicle Framework: a player with no vehicles wants a forecast too.
 - **Not in the Radio**: a barometer needs no radio. The radio, Farming, Vehicles and Chemistry each add their part when present.
-- **Against it:** the rule of 7 Nov 2026, "fewer, broader mods". If the owner prefers that, the instruments go in **D'thorga Framework** itself, which is a library first. A [card](#cards-for-the-owner).
+- **Against it:** the rule of 7 Nov 2026, "fewer, broader mods". The owner's card said so, and they chose the small mod. The other way was to put the instruments in **D'thorga Framework** itself, which is a library first. A [card](#cards-for-the-owner).
 
 **What a next game would need:** the forecast rule is game-free (a list of outcomes, their odds, a skill). A game brings its own weather and its own instruments.
 
@@ -151,12 +151,12 @@ Stated first; nothing is measured.
 
 ## Cards for the owner
 
-Asked after this record was written. The agent's lean is first.
+Answered by card on 3 Dec 2026. The agent's lean is first in each row.
 
 | # | Question | Options | Answer |
 | --- | --- | --- | --- |
-| 1 | Where does it live? | **A small mod, D'thorga Weather** · In D'thorga Framework · In D'thorga Farming | Not yet |
-| 2 | Should a station ever be wrong? | **Yes, by honest odds** · Only vague, never wrong (it says less when unsure) · A setting for each | Not yet |
+| 1 | Where does it live? | **A small mod, D'thorga Weather** · In D'thorga Framework · In D'thorga Farming | **A small mod, D'thorga Weather** (the lean) |
+| 2 | Should a station ever be wrong? | **Yes, by honest odds** · Only vague, never wrong (it says less when unsure) · A setting for each | **Yes, by honest odds** (the lean) |
 
 ## Limits and unknowns
 
