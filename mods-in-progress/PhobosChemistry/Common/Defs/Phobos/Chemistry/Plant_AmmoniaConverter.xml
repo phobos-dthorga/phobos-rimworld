@@ -122,5 +122,10 @@
         <li><key>made</key><label>ammonia made</label><kind>MadePerDay</kind><vessel>bed</vessel><reaction>PhobosReaction_Ammonia</reaction><substance>PhobosMatter_Ammonia</substance><decimals>1</decimals><least>0</least><most>20</most></li>
       </readings>
     </plant>
+    <ports>
+      <li><vessel>hydrogen</vessel><gas>PhobosGas_Hydrogen</gas><role>Takes</role><cell>(-1,1)</cell><side>West</side></li>
+      <li><vessel>nitrogen</vessel><gas>PhobosGas_Nitrogen</gas><role>Takes</role><cell>(-1,-1)</cell><side>West</side></li>
+      <li><vessel>ammonia</vessel><gas>PhobosGas_Ammonia</gas><role>Gives</role><cell>(1,1)</cell><side>East</side></li>
+    </ports>
   </Phobos.Framework.Plants.PhobosPlantDef>
 </Defs>

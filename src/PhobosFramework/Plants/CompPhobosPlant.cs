@@ -72,6 +72,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     }
 
     public IReadOnlyList<ReadingSpec> Readings => Props.plant?.plant.readings ?? (IReadOnlyList<ReadingSpec>)Array.Empty<ReadingSpec>();
+    public IReadOnlyList<PlantPort> Ports => Props.plant?.ports ?? (IReadOnlyList<PlantPort>)Array.Empty<PlantPort>();
     /// <summary>How often the plant has been looked at since the game was loaded: what is shown need be made again only when this changes.</summary>
     public int Looks { get; private set; }
     /// <summary>Whether it has its electricity; a building that takes none always has.</summary>
@@ -135,11 +136,13 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         if (lookedTick >= 0 && ElapsedRule.Hours(Find.TickManager.TicksGame, lookedTick, double.MaxValue) > MostHours) Run?.GoCold(SurroundingsKelvin());
         if (lookedTick < 0 || !respawningAfterLoad) lookedTick = Find.TickManager.TicksGame;
         MapRegistry<ISteadyLook>.Add(parent.Map, this);
+        if (Ports.Count > 0) parent.Map.GetComponent<MapComponent_PhobosGasPipes>().Add(this);
     }
 
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
     {
         MapRegistry<ISteadyLook>.Remove(map, this);
+        if (Ports.Count > 0) map.GetComponent<MapComponent_PhobosGasPipes>().Remove(this);
         base.PostDeSpawn(map, mode);
     }
 
@@ -181,6 +184,12 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
 
     // ---- What it says ----
 
+    public override void PostDrawExtraSelectionOverlays()
+    {
+        base.PostDrawExtraSelectionOverlays();
+        foreach (PlantPort port in Ports) PipeMarks.Draw(port, parent.Position, parent.Rotation);
+    }
+
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
@@ -207,6 +216,14 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
             }
         }
         if (plant.WantsLighting()) text.AppendLine("PhobosPlant_WantsLighting".Translate().Resolve());
+        if (parent.Spawned && Ports.Count > 0)
+        {
+            MapComponent_PhobosGasPipes pipes = parent.Map.GetComponent<MapComponent_PhobosGasPipes>();
+            foreach (PlantPort port in Ports)
+            {
+                if (!pipes.IsJoined(this, port)) text.AppendLine("PhobosPipe_Unjoined".Translate(plant.Spec.vessels[plant.Spec.Vessel(port.vessel)].label.CapitalizeFirst().Named("PORT")).Resolve());
+            }
+        }
         return text.ToString().TrimEndNewlines();
     }
 

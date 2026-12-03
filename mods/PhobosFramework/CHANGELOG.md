@@ -16,6 +16,26 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.425.0] - 2026-12-03 - Draft
+
+Gas pipes between machines, for D'thorga Chemistry, which is being built. No building uses them yet. Not yet tested in game.
+
+### Added
+
+- **Gas pipes that take the colour of their gas.** One pipe serves for every gas: the machines joined to it name it. A pipe or a machine that would join two gases cannot be placed there, and the
+  message names both. Each machine's ports are marked while pipes or machines are placed, and while it is selected, with an arrow the way the gas goes.
+- **Two machines whose ports meet need no pipe between them.** A port joined to nothing is named in the machine's pane.
+- **A pipe shares its gas between the machines on it** every six game minutes, until they are as full as each other. It holds nothing, so one that is broken falls cleanly in two and lets nothing out.
+
+### For modders
+
+- PhobosGasDef names a gas, its colour and all that may come along in it; ports on PhobosPlantDef say which store joins which gas and where; PlaceWorker_PhobosPlantPorts goes on
+  the building. Building_PhobosGasPipe is the pipe, and one whose drawerType is None lies under the floor.
+
+### Save compatibility
+
+Safe to add. Pipes save nothing of their own.
+
 ## [0.424.0] - 2026-12-03 - Draft
 
 The window of a building with a plant in it, for D'thorga Chemistry, which is being built. No building uses it yet. Not yet tested in game.

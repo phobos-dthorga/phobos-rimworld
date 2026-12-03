@@ -66,12 +66,22 @@ public class PhobosPlantDef : Def
     public PlantSpec plant = new();
     /// <summary>The live picture in the building's window; none, and the window has its figures alone.</summary>
     public PlantViewSpec view = new();
+    /// <summary>Where its stores join our gas pipes.</summary>
+    public List<PlantPort> ports = new();
 
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         foreach (string problem in PlantCheck.Problems(plant, PhobosSubstanceDef.FiguresOf, PhobosReactionDef.FiguresOf)) yield return problem;
         foreach (string problem in view.Problems(plant)) yield return problem;
+        foreach (PlantPort port in ports)
+        {
+            int vessel = plant.Vessel(port.vessel);
+            if (vessel < 0 || !plant.vessels[vessel].store) yield return "a port is on " + port.vessel + ", which is no store of the plant";
+            if (port.gas == null) yield return "the port on " + port.vessel + " names no gas";
+            // What comes along a pipe is kept by name, so a port that did not know a part of the gas would lose it.
+            else if (port.gas.substances.FirstOrDefault(name => !plant.substances.Contains(name)) is { } unknown) yield return "the port on " + port.vessel + " joins " + port.gas.defName + ", but the plant has no " + unknown;
+        }
     }
 }
 
@@ -96,4 +106,35 @@ public class PhobosPlantChangesExtension : DefModExtension
             foreach (string problem in problems) yield return plant.defName + ": " + problem;
         }
     }
+}
+
+/// <summary>One gas our pipes carry (Framework 0.425.0): its name, its colour on the pipes, and all it may have in it.</summary>
+public class PhobosGasDef : Def
+{
+    public Color colour = Color.white;
+    /// <summary>The defNames of everything that may come along with it: argon in the nitrogen.</summary>
+    [NoTranslate] public List<string> substances = new();
+
+    public override IEnumerable<string> ConfigErrors()
+    {
+        foreach (string error in base.ConfigErrors()) yield return error;
+        if (substances.Count == 0) yield return "has no substances";
+        foreach (string name in substances)
+        {
+            if (PhobosSubstanceDef.FiguresOf(name) == null) yield return "no substance is called " + name;
+        }
+    }
+}
+
+/// <summary>A place on a building where one store joins a pipe: the cell of the building it is on, counted from its middle, and the side it looks out at.</summary>
+public class PlantPort
+{
+    [NoTranslate] public string vessel = "";
+    public PhobosGasDef? gas;
+    public PortRole role;
+    public IntVec2 cell;
+    public Rot4 side = Rot4.East;
+
+    public IntVec3 At(IntVec3 middle, Rot4 rotation) => middle + cell.ToIntVec3.RotatedBy(rotation);
+    public Rot4 Side(Rot4 rotation) => new(side.AsInt + rotation.AsInt);
 }

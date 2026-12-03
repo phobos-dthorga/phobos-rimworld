@@ -1,7 +1,7 @@
 # Working boats: the sea as a place to go and a trade (3 Dec 2026)
 
-**Status (3 Dec 2026):** design only. The owner answered the first fourteen cards the same day ([below](#cards-for-the-owner)); the record follows those
-answers, and three new cards wait. Each slice waits for the owner's word. Nothing here is tested in game.
+**Status (3 Dec 2026):** design only. The owner answered all seventeen cards the same day ([below](#cards-for-the-owner)), and the record follows those
+answers. Each slice waits for the owner's word. Nothing here is tested in game.
 
 **Where it came from:** the agent's suggestion of 3 Dec 2026, to which the owner said yes: "Working boats, on the surface rather than submarines. Think ferries,
 a small cargo coaster, a salvage tug, harbours, lighthouses and marine radio. Weather and waves would matter, and you'd never quite know what you'd find out
@@ -574,7 +574,7 @@ winches as parts first, a season's work in a shipyard. All [A]. **On the compute
 
 | Risk | What we would do |
 | --- | --- |
-| **Moving a hull this large is too slow** | Less likely than first written. Try other authors' ships first (card 16). Then 7 by 19 |
+| **Moving a hull this large is too slow** | Less likely than first written. Our own plain hull is measured first (card 16). Then 7 by 19 |
 | **She will not enter or leave some maps** | Boats that find no room at the edge are put on a random cell, with a warning [code]. She is refused a map that cannot take her, before she sails |
 | **A jetty pens her in.** Bridges are no longer water to a boat | The mooring shows her berth, her basin and her way out, and refuses a bad place |
 | **Open rooms are too dear** | Closed is the whole ship. Open stays for the mooring |
@@ -680,12 +680,11 @@ order, for the owner to revise.
 
 **The two measurements**, before a picture is paid for. Both need the owner's word first, since each is a recording of a running game:
 
-1. **A hull of her size on a coast map.** The owner answered card 10 with a mod in which such ships sail, read here as **"try those first"** [A]. They can stand
-   in, since moving a hull is Vehicle Framework's work for any vehicle. **In a small test colony with a short mod list, never the main save**: sail one from
-   berth to map's edge beside a Trawler, and read Vehicle Framework's share apart from the deck map's. **A plain hull of ours is needed only if the figures are
-   unclear.** Card 16 asks which ship.
+1. **A hull of her size on a coast map.** The owner chose **a plain hull of ours** (card 16): one bare shape, 9 by 25, made for this measurement and never
+   published. **In a small test colony with a short mod list, never the main save**: sail it from berth to map's edge beside a Trawler, and read Vehicle
+   Framework's share apart from the rest.
 2. **An open cabin.** The Osprey's, with somebody in it, as already promised in [its record](archive/vehicle-cabins.md): what a pocket map costs among the
-   owner's mods. A deck map from the first test is a hint, never the answer.
+   owner's mods. 
 
 **Before slice 1, three checks in the game**, short ones: does an ordinary Trawler trip across open sea work in the owner's game now, with Waves active; can a
 boat caravan carry somebody picked up on the way when every seat is taken; does a crew get on and off a coast map cleanly.
@@ -721,7 +720,7 @@ the list is final.
 
 ## Cards for the owner
 
-**Cards 1 to 14 were answered on 3 Dec 2026; 15 to 17 are new and open.** Every option stays as it was offered; the agent's lean is first in each row.
+**All seventeen cards were answered on 3 Dec 2026.** Every option stays as it was offered; the agent's lean is first in each row.
 
 | # | Question | Options | Answer |
 | --- | --- | --- | --- |
@@ -739,9 +738,9 @@ the list is final.
 | 12 | When are her rooms open? | **Only when you open them; they close when you say, when all have left, and when she sails off a map** · They open by themselves whenever somebody wants a bed or a meal at the mooring · Open all the time at home, closed at sea | **Only when you open them** |
 | 13 | What does she do first, beyond towing and rescue? | **Signals, then research**: the radio is there already, so it is the smaller step · Research, then signals · Both together, in one larger slice | **"Both together"**: one slice (slice 4) |
 | 14 | Armed strangers at sea, much later | **A switch that starts off**: how the agent read "Everything on" · On with the rest · Leave them out altogether | **A switch that starts off** |
-| 15 | Her rooms: ours, or Vehicle Map Framework's deck? | **Our own rooms, closed at any time; no other mod needed; nobody is seen on the open deck** · Ours now, and later perhaps a second ship with a deck to walk on, for those who have that framework · Build her on that framework: people seen at work on deck as she sails, but the deck always runs, can never be closed, and the ship is lost if the framework is removed | **Open** |
-| 16 | Which ships to try in a test colony, so we know how a hull her size behaves? You would subscribe to them for the test only | **Ocean Expansion's pontoon (16 by 16) and Map Vehicles' Pantodon (7 by 19)**: one above her size, one long and narrow, both ordinary boats to Vehicle Framework · The steel warship of the mod you named: about three times her area, so a hard test; whether it is steered about a map was not read · Neither: a plain hull of ours, for one measurement, never published | **Open** |
-| 17 | When somebody also plays with Ocean Expansion | **Our finds stay choices in a window, a little rarer; maps at sea are left to it, and ours (WB7) is made last or never** · Our finds and its finds both at full rate · Our finds switch themselves off; the waves, harbour, towing and rescue stay | **Open** |
+| 15 | Her rooms: ours, or Vehicle Map Framework's deck? | **Our own rooms, closed at any time; no other mod needed; nobody is seen on the open deck** · Ours now, and later perhaps a second ship with a deck to walk on, for those who have that framework · Build her on that framework: people seen at work on deck as she sails, but the deck always runs, can never be closed, and the ship is lost if the framework is removed | **Our own rooms** (the lean) |
+| 16 | Which ships to try in a test colony, so we know how a hull her size behaves? You would subscribe to them for the test only | **Ocean Expansion's pontoon (16 by 16) and Map Vehicles' Pantodon (7 by 19)**: one above her size, one long and narrow, both ordinary boats to Vehicle Framework · The steel warship of the mod you named: about three times her area, so a hard test; whether it is steered about a map was not read · Neither: a plain hull of ours, for one measurement, never published | **A plain hull of ours**, for one measurement, never published |
+| 17 | When somebody also plays with Ocean Expansion | **Our finds stay choices in a window, a little rarer; maps at sea are left to it, and ours (WB7) is made last or never** · Our finds and its finds both at full rate · Our finds switch themselves off; the waves, harbour, towing and rescue stay | **Share the sea** (the lean): our finds stay, a little rarer; maps at sea are left to Ocean Expansion, and ours are made last or never |
 
 ## Limits and unknowns
 

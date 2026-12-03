@@ -1,7 +1,7 @@
 # Building systems: works with parts, heat and real reactions (3 Dec 2026)
 
 **Status (3 Dec 2026):** the sums are built (D'thorga Framework 0.421.0), so are the plants, their parts' wear and the comp that runs one on a building (0.423.0),
-and so is the building's window, with the kiln's live picture (0.424.0). D'thorga Chemistry's five plants are data. **No building uses them yet**, nothing is installed, and nothing is tested in game. The owner chose how the window
+so is the building's window, with the kiln's live picture (0.424.0), and so are the gas pipes between them (0.425.0). D'thorga Chemistry's five plants are data. **No building uses them yet**, nothing is installed, and nothing is tested in game. The owner chose how the window
 looks ([below](#the-owners-choices)).
 
 **The owner's words**, 3 Dec 2026: "While working with the chemistry side-of-things, I want buildings to act similarly to our vehicles and their sub-systems so we
@@ -223,7 +223,7 @@ brings its own buildings, pictures and people. The Defs, the comp and the window
 | **2. The Defs and the comp** | BS1, BS2, BS13; the tests read the shipped XML; Chemistry's 14 substances, 8 reactions and 5 plants, with their sources | **Built** (0.423.0) |
 | **3. Parts and readings** | BS3, BS4, BS6 and BS7 are in the sums, and each reading keeps its stage and two days. Left: mending and service (BS5), the building's log, alerts (BS8) | Part built |
 | **4. The window** | BS9, BS10 | **Built** (0.424.0) for the kiln. The other four plants have their figures there and no picture yet |
-| **5. Pipes** | BS12. How a run shares its gas is built and tested; the pipe itself is not | |
+| **5. Pipes** | BS12 ([as CH2](chemistry.md#our-own-gas-pipes-ch2)) | **Built** (0.425.0): the pipe, the pipe under the floor, four gases and the five plants' ports. Left: the gas holder and the valve |
 | **6. The five buildings** | With their pictures, upgrades, sounds, parts bills and research, as one install with the [care steps in Farming](chemistry.md#an-order-of-slices-agents-default) | One test list for the owner |
 
 **Room heat** [A]: what a plant loses warms its room as the game's own electric smelter does (700 W, 9 a second), not as its little heater does, which is nearly ten times as

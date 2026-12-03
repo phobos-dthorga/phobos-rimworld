@@ -115,5 +115,9 @@
         <li><key>made</key><label>urea made</label><kind>FlowPerDay</kind><device>pour</device><substance>PhobosMatter_Urea</substance><decimals>1</decimals><least>0</least><most>30</most></li>
       </readings>
     </plant>
+    <ports>
+      <li><vessel>gas</vessel><gas>PhobosGas_CarbonDioxide</gas><role>Takes</role><cell>(-1,0)</cell><side>West</side></li>
+      <li><vessel>ammonia</vessel><gas>PhobosGas_Ammonia</gas><role>Takes</role><cell>(-1,-1)</cell><side>West</side></li>
+    </ports>
   </Phobos.Framework.Plants.PhobosPlantDef>
 </Defs>

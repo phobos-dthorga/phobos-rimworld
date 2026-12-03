@@ -229,6 +229,17 @@ def ring():
     return from_alpha(np.clip(1 - np.abs(np.hypot(x - 0.5, y - 0.5) - 0.4) * 14, 0, 1) ** 0.8)
 
 
+def port():
+    """A port's mark while something is placed: an arrow, pointing up, on a round plate."""
+    n = 128
+    image, draw = blank(n, n)
+    draw.ellipse((6 * S, 6 * S, (n - 6) * S, (n - 6) * S), fill=(150, 150, 150, 235), outline=LINE, width=7 * S)
+    points = [(64, 24), (100, 66), (78, 66), (78, 100), (50, 100), (50, 66), (28, 66)]
+    draw.polygon([(x * S, y * S) for x, y in points], fill=(255, 255, 255, 255))
+    draw.line([(x * S, y * S) for x, y in [*points, points[0], points[1]]], fill=LINE, width=5 * S, joint='curve')
+    return shrink(image)
+
+
 def button():
     """The button that opens the window: a bolted porthole with a fire behind its glass."""
     big, d = shapes.canvas()
@@ -252,7 +263,7 @@ def button():
 PIECES = {
     'GlowUp': glow_up, 'GlowRound': glow_round, 'Lump1': lambda: lump(21), 'Lump2': lambda: lump(34), 'Lump3': lambda: lump(57), 'Lump4': lambda: lump(90), 'Log': log,
     'Flame1': lambda: flame(2), 'Flame2': lambda: flame(8), 'Puff': puff, 'Bubble': bubble, 'Mark': mark, 'Wheel': wheel, 'Grain': grain, 'Frost': frost, 'Crack': crack,
-    'Ripple': ripple, 'Atom': atom, 'Ring': ring, 'Button': button,
+    'Ripple': ripple, 'Atom': atom, 'Ring': ring, 'Button': button, 'Port': port,
 }
 
 
@@ -265,7 +276,7 @@ def main(argv=None):
         path = args.out / f'{name}.png'
         draw().save(path, optimize=True)
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        use = 'The button that opens a plant\'s window.' if name == 'Button' else 'One of the little pictures a plant\'s live window is made of, tinted by the game.'
+        use = 'The button that opens a plant\'s window.' if name == 'Button' else 'The mark of a port of a machine, while pipes are laid.' if name == 'Port' else 'One of the little pictures a plant\'s live window is made of, tinted by the game.'
         text = (f'# {name}\n\nDrawn by `scripts/art/draw_plant_pieces.py`, every shape from that script: no AI and no other picture. {use}\n\n'
                 f'- `{path.name}`: SHA-256 `{digest}`\n')
         art_paths.record_path(path.with_name(name + '.record.md')).write_text(text, encoding='utf-8')

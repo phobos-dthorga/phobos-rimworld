@@ -1,0 +1,202 @@
+[
+ {
+  "name": "hydrogen-cell-map",
+  "title": "Hydrogen cell as it stands on the map (PhobosChemistry_HydrogenCell)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "assets/phobos-chemistry/generated/lime-kiln-map/lime-kiln-map-1.png",
+    "role": "our approved lime kiln of the same works, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the hydrogen cell, a 3 by 2 building; what moves and shines is drawn live by the game (docs/development/building-systems.md, BS11)",
+   "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/HydrogenCell.png",
+   "size": "a 3 by 2 building, about 400 px on its long side in game",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 3 Dec 2026 by card (\"Up to US$5, all four\")",
+   "note": "an upgrade goes on the empty square, or over the part it changes"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a colony's HYDROGEN CELL, which splits water into hydrogen and oxygen with electric current. Image 1 is our approved lime kiln of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nLandscape canvas, three wide by two high, plain pure white background, the machine filling about 92 percent of it, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs. THREE dominant shapes on it: (1) CENTRE, the largest: a long CELL STACK lying left to right, seen from above as a tight row of about fourteen upright square steel plates, edge on, pressed together between two thick steel end plates by four long tie rods with big nuts; two heavy copper bars run from its ends toward the top edge. (2) LEFT: the round domed lid of an upright water tank, painted a muted blue, with a bolted hatch. (3) BOTTOM RIGHT: a square cooler seen from above, a grille of thin fins over one round fan opening, dark and with its fan blades left out. Two thin steel pipes run from the stack to the right edge and end in a capped pipe flange pointing right. TOP RIGHT: an EMPTY square of concrete with four bolt studs, where something can be added later.\n\nMaterials: worn grey steel, copper bars, one muted blue tank lid, pale concrete, one small faded safety-orange band on the pipe flange.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "hydrogen-cell-cutaway",
+  "title": "Hydrogen cell cut open, for its window",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "assets/phobos-chemistry/generated/lime-kiln-cutaway/lime-kiln-cutaway-3.png",
+    "role": "our approved lime kiln of the same works, cut open: match its view, outline weight, shading, steel, concrete and its flat magenta hollows only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the hydrogen cell's cutaway, shown large in its window; levels, heat, bubbles and flow are drawn live in its hollow spaces (BS9)",
+   "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/HydrogenCell.png",
+   "size": "drawn at about 900 px wide in the window, more on a large screen; requested at 1536 x 1024",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 3 Dec 2026 by card (\"Up to US$5, all four\")",
+   "note": "the hollow spaces are asked for in flat pure magenta, so a script can find them exactly and clear them for the live layers"
+  },
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nCreate an ORIGINAL illustration of a colony's HYDROGEN CELL, which splits water into hydrogen and oxygen with electric current, cut open so that its inside can be seen. Image 1 is our approved lime kiln of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, plain pure white background, the machine filling about 92 percent of the width and height. From left to right: LEFT: an upright WATER TANK, as tall as two thirds of the picture, painted muted blue outside and cut open so its inside is seen; a thin pipe leaves its foot, passes a small closed round PUMP and enters the next vessel low down. CENTRE, the largest: a wide rectangular steel LYE TANK, cut open, twice as wide as it is high. Inside it hang TEN thin upright grey nickel plates in a row with equal gaps between them, not touching the floor or the lid; each alternate plate is joined at the top to one of two long copper bars above the lid. From the lid two steel pipes rise: the left one, a short chimney, goes straight up and is open at its top; the right one rises, turns right and runs to the right edge of the picture, ending in an open pipe flange at upper right. RIGHT, under that pipe: a square COOLER of thin upright fins with one round fan casing in its face, the casing empty of blades, joined to the lye tank by two thin pipes, one high and one low. All of it stands on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the water tank, and the inside of the lye tank all round and between its hanging plates. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: worn grey steel with rivets and bolted flanges, dull silver nickel plates, warm copper bars, one muted blue tank, pale concrete, one small faded safety-orange band on the gas pipe. Rich, careful detail in the bolts, flanges and fins.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object."
+ },
+ {
+  "name": "air-separator-map",
+  "title": "Air separator as it stands on the map (PhobosChemistry_AirSeparator)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "assets/phobos-chemistry/generated/lime-kiln-map/lime-kiln-map-1.png",
+    "role": "our approved lime kiln of the same works, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the air separator, a 3 by 2 building; what moves and shines is drawn live by the game (docs/development/building-systems.md, BS11)",
+   "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/AirSeparator.png",
+   "size": "a 3 by 2 building, about 400 px on its long side in game",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 3 Dec 2026 by card (\"Up to US$5, all four\")",
+   "note": "an upgrade goes on the empty square, or over the part it changes"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a colony's AIR SEPARATOR, which parts nitrogen from the air with beds of white sieve pellets. Image 1 is our approved lime kiln of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nLandscape canvas, three wide by two high, plain pure white background, the machine filling about 92 percent of it, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs. THREE dominant shapes on it: (1) CENTRE: the TWO round domed tops of a pair of tall equal pressure towers standing side by side, seen from straight above as two large pale cream-grey steel circles, each with a ring of bolts and a round flange in its middle, joined by a short pipe with a square valve block between them. (2) LEFT: an AIR COMPRESSOR: a ribbed steel motor body joined to a round casing, with a round drum-shaped air filter with pleats beside it. (3) LOWER RIGHT: the long rounded top of a small horizontal gas tank, muted green, with a capped pipe flange pointing right at the right edge. TOP RIGHT: an EMPTY square of concrete with four bolt studs, where something can be added later.\n\nMaterials: pale cream-grey towers, worn grey steel, one muted green tank, pale concrete, one small faded safety-orange band on the pipe flange.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "air-separator-cutaway",
+  "title": "Air separator cut open, for its window",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "assets/phobos-chemistry/generated/lime-kiln-cutaway/lime-kiln-cutaway-3.png",
+    "role": "our approved lime kiln of the same works, cut open: match its view, outline weight, shading, steel, concrete and its flat magenta hollows only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the air separator's cutaway, shown large in its window; levels, heat, bubbles and flow are drawn live in its hollow spaces (BS9)",
+   "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/AirSeparator.png",
+   "size": "drawn at about 900 px wide in the window, more on a large screen; requested at 1536 x 1024",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 3 Dec 2026 by card (\"Up to US$5, all four\")",
+   "note": "the hollow spaces are asked for in flat pure magenta, so a script can find them exactly and clear them for the live layers"
+  },
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nCreate an ORIGINAL illustration of a colony's AIR SEPARATOR, which parts nitrogen from the air with beds of white sieve pellets, cut open so that its inside can be seen. Image 1 is our approved lime kiln of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, plain pure white background, the machine filling about 92 percent of the width and height. From left to right: LEFT: a drum-shaped AIR FILTER with pleats on top of a round closed steel COMPRESSOR casing with a ribbed motor, standing on the slab; a pipe leaves it to the right, low down, and branches into the feet of the two towers through one closed square valve block. CENTRE, the largest: TWO tall equal upright PRESSURE TOWERS side by side with a clear gap between them, each with a rounded top and bottom, both cut open so that their thick steel walls and empty insides are seen; near the top and near the bottom of each lies a thin flat steel grid. A short pipe blows off between their feet through a small upright silencer, a steel cylinder with slots. From the tops of both towers pipes join to one pipe that runs right and goes down into the tank. RIGHT: a plump upright GAS TANK, half as tall as the towers, painted muted green and closed, with a pipe to an open flange at the right edge of the picture. All of it stands on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the whole inside of the left tower and the whole inside of the right tower. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: pale cream-grey towers, worn grey steel with rivets and bolted flanges, one muted green tank, pale concrete, one small faded safety-orange band on the gas pipe. Rich, careful detail in the bolts, flanges and ribs.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object."
+ },
+ {
+  "name": "ammonia-converter-map",
+  "title": "Ammonia converter as it stands on the map (PhobosChemistry_AmmoniaConverter)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "assets/phobos-chemistry/generated/lime-kiln-map/lime-kiln-map-1.png",
+    "role": "our approved lime kiln of the same works, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the ammonia converter, a 3 by 3 building; what moves and shines is drawn live by the game (docs/development/building-systems.md, BS11)",
+   "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/AmmoniaConverter.png",
+   "size": "a 3 by 3 building, about 400 px on its long side in game",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 3 Dec 2026 by card (\"Up to US$5, all four\")",
+   "note": "an upgrade goes on the empty square, or over the part it changes"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a colony's AMMONIA CONVERTER, where hydrogen and nitrogen go round a hot iron bed under great pressure and turn to ammonia. Image 1 is our approved lime kiln of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nSquare canvas, plain pure white background, the machine filling about 92 percent of it, squarish, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs. FOUR dominant shapes on it: (1) UPPER LEFT, the largest: the massive round head of an upright high-pressure CONVERTER, seen from straight above as a very thick dark steel disc with a ring of sixteen huge bolts and nuts and a thick pipe flange in its middle, with a collar of pale quilted heat lagging round it. (2) UPPER RIGHT: the smaller round head of the COLD SEPARATOR, pale blue-grey steel with eight bolts. A thick pipe joins the two heads in a smooth arch across the top. (3) LOWER LEFT: the heavy block of a two-cylinder COMPRESSOR lying left to right, with ribbed cylinders at each end and a big spoked flywheel seen edge on. (4) LOWER RIGHT: a small round circulating pump on the return pipe, and an EMPTY square of concrete with four bolt studs, where something can be added later. Two capped pipe flanges point left at the left edge and one points right at the right edge.\n\nMaterials: dark forged steel, worn grey steel, pale lagging, one pale blue-grey vessel head, pale concrete, one small faded safety-orange band on the right flange.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "ammonia-converter-cutaway",
+  "title": "Ammonia converter cut open, for its window",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "assets/phobos-chemistry/generated/lime-kiln-cutaway/lime-kiln-cutaway-3.png",
+    "role": "our approved lime kiln of the same works, cut open: match its view, outline weight, shading, steel, concrete and its flat magenta hollows only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the ammonia converter's cutaway, shown large in its window; levels, heat, bubbles and flow are drawn live in its hollow spaces (BS9)",
+   "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/AmmoniaConverter.png",
+   "size": "drawn at about 900 px wide in the window, more on a large screen; requested at 1536 x 1024",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 3 Dec 2026 by card (\"Up to US$5, all four\")",
+   "note": "the hollow spaces are asked for in flat pure magenta, so a script can find them exactly and clear them for the live layers"
+  },
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nCreate an ORIGINAL illustration of a colony's AMMONIA CONVERTER, where hydrogen and nitrogen go round a hot iron bed under great pressure and turn to ammonia, cut open so that its inside can be seen. Image 1 is our approved lime kiln of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, plain pure white background, the machine filling about 92 percent of the width and height. From left to right: LEFT: a heavy closed COMPRESSOR with two ribbed upright cylinders on a crankcase and a round flywheel casing, the casing empty of spokes; two thin pipes come in to it from the left edge of the picture and one pipe leaves it to the foot of the converter. CENTRE, the largest: a tall upright high-pressure CONVERTER cut open, with VERY THICK forged steel walls, a massive bolted lid with huge nuts, a jacket of pale quilted lagging round the outside, and one tall straight empty hollow inside. From the lid a thick pipe rises, turns right and goes down into the next vessel. RIGHT: the COLD SEPARATOR, an upright thick-walled steel vessel two thirds as tall, pale blue-grey, cut open, with one straight empty hollow; a coil of copper tube shows in front of the upper half of its hollow as five neat flat horizontal tubes joined at their ends. From its side near the top a thin short pipe with a small closed valve points up, open at its top. From its side halfway down a return pipe goes back to the left, through a small round closed CIRCULATING PUMP between the two vessels, into the converter's foot. From the separator's very bottom a thin pipe turns right and ends in an open flange at the right edge of the picture. All of it stands on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the one tall hollow of the converter, and the hollow of the cold separator behind and below its copper coil. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: dark forged steel, worn grey steel with bolted flanges, pale quilted lagging, a pale blue-grey vessel, copper coil, pale concrete, one small faded safety-orange band on the last pipe. Rich, careful detail in the nuts, flanges and lagging.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object."
+ },
+ {
+  "name": "urea-works-map",
+  "title": "Urea works as it stands on the map (PhobosChemistry_UreaWorks)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "assets/phobos-chemistry/generated/lime-kiln-map/lime-kiln-map-1.png",
+    "role": "our approved lime kiln of the same works, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the urea works, a 3 by 3 building; what moves and shines is drawn live by the game (docs/development/building-systems.md, BS11)",
+   "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/UreaWorks.png",
+   "size": "a 3 by 3 building, about 400 px on its long side in game",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 3 Dec 2026 by card (\"Up to US$5, all four\")",
+   "note": "an upgrade goes on the empty square, or over the part it changes"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a colony's UREA WORKS, where ammonia and carbon dioxide join under pressure to a melt that is dried to white urea. Image 1 is our approved lime kiln of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nSquare canvas, plain pure white background, the machine filling about 92 percent of it, squarish, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs dusted with white. FOUR dominant shapes on it: (1) UPPER LEFT: the thick round head of an upright REACTOR, dark steel with a ring of twelve big bolts and a collar of pale quilted heat lagging. (2) UPPER RIGHT: the smaller round head of the STRIPPER column, stainless steel, joined to the reactor by two parallel pipes. (3) LOWER RIGHT, the largest: a wide round open DRYING PAN of bright stainless steel with a rolled rim, seen from straight above, EMPTY and clean inside with a flat dark grey floor, and a short spout at its bottom edge that leans over a square open steel BIN. The bin is empty. (4) LOWER LEFT: two small pumps side by side with ribbed motors, with two capped pipe flanges pointing left at the left edge.\n\nMaterials: bright stainless steel, dark forged steel, worn grey steel, pale lagging, pale concrete, one small faded safety-orange band on one pump.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "urea-works-cutaway",
+  "title": "Urea works cut open, for its window",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "assets/phobos-chemistry/generated/lime-kiln-cutaway/lime-kiln-cutaway-3.png",
+    "role": "our approved lime kiln of the same works, cut open: match its view, outline weight, shading, steel, concrete and its flat magenta hollows only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the urea works's cutaway, shown large in its window; levels, heat, bubbles and flow are drawn live in its hollow spaces (BS9)",
+   "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/UreaWorks.png",
+   "size": "drawn at about 900 px wide in the window, more on a large screen; requested at 1536 x 1024",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 3 Dec 2026 by card (\"Up to US$5, all four\")",
+   "note": "the hollow spaces are asked for in flat pure magenta, so a script can find them exactly and clear them for the live layers"
+  },
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nCreate an ORIGINAL illustration of a colony's UREA WORKS, where ammonia and carbon dioxide join under pressure to a melt that is dried to white urea, cut open so that its inside can be seen. Image 1 is our approved lime kiln of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, plain pure white background, the machine filling about 92 percent of the width and height. Three vessels step down from left to right. LEFT: a tall upright REACTOR cut open, with thick dark forged steel walls, a bolted lid with big nuts, a jacket of pale quilted lagging, and one tall straight empty hollow; at its left foot two small closed PUMPS with ribbed motors, fed by two thin pipes from the left edge of the picture. CENTRE: the STRIPPER, an upright stainless steel vessel with thinner walls, half as tall as the reactor and cut open, with one straight empty hollow and one thin zigzag heating tube low in it; a pipe with a heavy closed let-down valve joins the reactor's foot to its side, and another pipe rises from its top and goes back left into the reactor's upper side. RIGHT: a WIDE LOW DRYING PAN with a lid, stainless steel, cut open, with one wide flat empty hollow and a heating plate under its floor; a pipe with a small closed valve comes to it from the stripper's foot, and from its lid a pipe rises to a small closed round VACUUM PUMP on a bracket at upper right whose short outlet is open at its top. UNDER the pan's right end a short spout opens over a square steel BIN, cut open, with an empty hollow. The pan stands on steel legs high enough for the bin. All of it stands on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the tall hollow of the reactor, the hollow of the stripper, the wide flat hollow of the pan, and the hollow of the bin. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: dark forged steel, bright stainless steel, worn grey steel with bolted flanges, pale quilted lagging, pale concrete dusted with white, one small faded safety-orange band on one pump. Rich, careful detail in the nuts, flanges and lagging.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object."
+ }
+]

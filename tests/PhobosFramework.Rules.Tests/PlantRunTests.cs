@@ -277,13 +277,11 @@ public class ShippedPlantTests
     {
         PlantRun kiln = LitKiln(), cell = ShippedPlants.Make(Cell), separator = ShippedPlants.Make(Separator), converter = ShippedPlants.Make(Converter), urea = ShippedPlants.Make(Urea);
         PlantRun[] works = { kiln, cell, separator, converter, urea };
-        var pipes = new[]
-        {
-            new[] { (kiln.VesselOf("gas"), PortRole.Gives), (urea.VesselOf("gas"), PortRole.Takes) },
-            new[] { (cell.VesselOf("gas"), PortRole.Gives), (converter.VesselOf("hydrogen"), PortRole.Takes) },
-            new[] { (separator.VesselOf("gas"), PortRole.Gives), (converter.VesselOf("nitrogen"), PortRole.Takes) },
-            new[] { (converter.VesselOf("ammonia"), PortRole.Gives), (urea.VesselOf("ammonia"), PortRole.Takes) },
-        };
+        // One pipe for each gas, joined to the ports the buildings ship with.
+        string[] names = { Kiln, Cell, Separator, Converter, Urea };
+        (ProcessVessel, PortRole)[][] pipes = ShippedPlants.Gases.Keys
+            .Select(gas => works.Zip(names).SelectMany(pair => ShippedPlants.Ports[pair.Second].Where(port => port.gas == gas).Select(port => (pair.First.VesselOf(port.vessel), port.role))).ToArray()).ToArray();
+        Assert.All(pipes, pipe => Assert.Equal(new[] { PortRole.Takes, PortRole.Gives }, pipe.Select(port => port.Item2).OrderBy(role => role)));
         double made = 0, power = 0;
         const int Days = 12, Counted = 4;
         for (int look = 0; look < Days * 24 / Look; look++)

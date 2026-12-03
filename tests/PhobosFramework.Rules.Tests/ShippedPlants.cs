@@ -22,6 +22,10 @@ public static class ShippedPlants
     /// <summary>The live picture of each plant that has one.</summary>
     public static readonly Dictionary<string, PlantViewSpec> Views = new();
     public static readonly Dictionary<string, SceneColour> Colours = new();
+    /// <summary>For each gas of the pipes, everything that may come along in it.</summary>
+    public static readonly Dictionary<string, List<string>> Gases = new();
+    /// <summary>For each plant, the stores that join a pipe, and which gas.</summary>
+    public static readonly Dictionary<string, List<(string vessel, string gas, PortRole role)>> Ports = new();
     /// <summary>For each upgrade, the plants it fits and what it changes.</summary>
     public static readonly Dictionary<string, (List<string> plants, List<PlantChange> changes)> Upgrades = new();
     /// <summary>What each named Def says its figures come from.</summary>
@@ -56,7 +60,11 @@ public static class ShippedPlants
                 break;
             case "Phobos.Framework.Plants.PhobosPlantDef":
                 Plants[name] = Read<PlantSpec>(def.Element("plant")!);
+                Ports[name] = def.Elements("ports").Elements("li").Select(li => (li.Element("vessel")!.Value, li.Element("gas")!.Value, Enum.Parse<PortRole>(li.Element("role")!.Value))).ToList();
                 if (def.Element("view") is { } view) Views[name] = Read<PlantViewSpec>(view);
+                break;
+            case "Phobos.Framework.Plants.PhobosGasDef":
+                Gases[name] = def.Element("substances")!.Elements("li").Select(li => li.Value).ToList();
                 break;
             default:
                 foreach (XElement extension in def.Descendants("li").Where(li => (string?)li.Attribute("Class") == "Phobos.Framework.Plants.PhobosPlantChangesExtension"))

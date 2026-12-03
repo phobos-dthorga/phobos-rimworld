@@ -105,13 +105,15 @@ by its gas**, over a pipe for each gas and over pipes whose gases can mix (3 Dec
 
 - **Each vessel has marked ports**, one for each gas: the converter takes hydrogen at one, nitrogen at another, and gives ammonia at a third. The marks show while
   placing it and while the gas view is on.
-- **A run is one gas.** An unfed run is grey. The first port that feeds it names it. **A piece that would join two gases cannot be placed**, and the message names both.
-- **Emptying a run** is one button on any of its pieces: it vents, loses its colour and can be used for another gas. Venting ammonia indoors is a leak (CH17).
-- **Pipes hold nothing.** The gas sits in the vessels and in a **gas holder**, a tank that evens out day and night. So a run saves only which gas it is, and breaking one
-  splits it cleanly.
+- **A run is one gas, and its machines name it.** A run that touches no machine is grey. **A piece that would join two gases cannot be placed**, and the message names both.
+  Should two meet all the same, nothing flows and the pipe says which two.
+- **Pipes hold nothing.** The gas sits in the vessels and in a **gas holder**, a tank that evens out day and night. So a run saves nothing at all, and breaking one
+  splits it cleanly. **There is no button to empty one** (Framework 0.425.0): with nothing in a pipe there is nothing to let out, and a run taken off its machines is free for another gas.
 - **No pressure and no flow along the pipe**: what is made is shared among those who want it, as power is. A long run costs steel, not speed. A simplification, on purpose.
 - **A valve** shuts part of a run, by hand or with the gas alarm (CH9).
 - **A pipe under the floor**, as the game has hidden conduits, beside the ordinary one. Pipes pass under walls and doors.
+- **Built** (Framework 0.425.0) [code], and not yet seen in the game: the joining, the sharing, the colours, the marks while placing, two machines whose ports meet with no pipe
+  between them, and the pipe under the floor. **Left for later**: the gas holder, the valve, and leaks.
 - **The network's code is ours, in D'thorga Framework**, so Chemistry needs no other mod. Vanilla Expanded Framework's Pipe System was the other way; it would add a
   dependency. An adapter that lets its networks feed a vessel of ours (chemfuel, say) can come later.
 - **What a next game would need:** which pieces are joined and who shares what are game-free rules; a game brings its own map and pictures.

@@ -83,6 +83,9 @@
         </li>
       </readings>
     </plant>
+    <ports>
+      <li><vessel>gas</vessel><gas>PhobosGas_Hydrogen</gas><role>Gives</role><cell>(1,1)</cell><side>East</side></li>
+    </ports>
   </Phobos.Framework.Plants.PhobosPlantDef>
 
   <Phobos.Framework.Plants.PhobosPlantDef>
@@ -133,5 +136,8 @@
         </li>
       </readings>
     </plant>
+    <ports>
+      <li><vessel>gas</vessel><gas>PhobosGas_Nitrogen</gas><role>Gives</role><cell>(1,0)</cell><side>East</side></li>
+    </ports>
   </Phobos.Framework.Plants.PhobosPlantDef>
 </Defs>

@@ -146,5 +146,8 @@
         <li><vessel>fire</vessel><label>fire box</label></li>
       </portholes>
     </view>
+    <ports>
+      <li><vessel>gas</vessel><gas>PhobosGas_CarbonDioxide</gas><role>Gives</role><cell>(1,0)</cell><side>East</side></li>
+    </ports>
   </Phobos.Framework.Plants.PhobosPlantDef>
 </Defs>

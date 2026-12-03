@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What the works' pipes carry, each with all that may come along in it. The colours are those of the window, a little stronger, so that a run can be told from across a yard. -->
+  <Phobos.Framework.Plants.PhobosGasDef>
+    <defName>PhobosGas_Hydrogen</defName>
+    <label>hydrogen</label>
+    <description>Burns easily. The ammonia converter wants three parts of it to one of nitrogen.</description>
+    <colour>(224, 86, 76)</colour>
+    <substances><li>PhobosMatter_Hydrogen</li></substances>
+  </Phobos.Framework.Plants.PhobosGasDef>
+  <Phobos.Framework.Plants.PhobosGasDef>
+    <defName>PhobosGas_Nitrogen</defName>
+    <label>nitrogen</label>
+    <description>Parted from the air, with a little argon in it, and oxygen too when the sieve pellets are worn.</description>
+    <colour>(104, 150, 196)</colour>
+    <substances><li>PhobosMatter_Nitrogen</li><li>PhobosMatter_Argon</li><li>PhobosMatter_Oxygen</li></substances>
+  </Phobos.Framework.Plants.PhobosGasDef>
+  <Phobos.Framework.Plants.PhobosGasDef>
+    <defName>PhobosGas_CarbonDioxide</defName>
+    <label>carbon dioxide</label>
+    <description>What limestone gives up in the kiln. The urea works joins it to ammonia.</description>
+    <colour>(150, 178, 120)</colour>
+    <substances><li>PhobosMatter_CarbonDioxide</li></substances>
+  </Phobos.Framework.Plants.PhobosGasDef>
+  <Phobos.Framework.Plants.PhobosGasDef>
+    <defName>PhobosGas_Ammonia</defName>
+    <label>ammonia</label>
+    <description>Sharp and poisonous. It goes through the pipe pressed to a liquid.</description>
+    <colour>(240, 200, 70)</colour>
+    <substances><li>PhobosMatter_LiquidAmmonia</li></substances>
+  </Phobos.Framework.Plants.PhobosGasDef>
+</Defs>

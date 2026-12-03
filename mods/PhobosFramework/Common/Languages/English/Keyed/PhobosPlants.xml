@@ -29,4 +29,11 @@
   <PhobosPlant_PortholeTitle>{VESSEL}: {HEAT}, {BAR} bar</PhobosPlant_PortholeTitle>
   <PhobosPlant_PortholeKey>{SUBSTANCE}: {SHARE}% of the molecules</PhobosPlant_PortholeKey>
   <PhobosPlant_PortholeRings>Each ring is a reaction. Orange gives heat; blue takes it.</PhobosPlant_PortholeRings>
+
+  <!-- Gas pipes (Framework 0.425.0). -->
+  <PhobosPipe_Carries>{GAS}, with {COUNT} machine ports on it</PhobosPipe_Carries>
+  <PhobosPipe_Unfed>Joined to no machine</PhobosPipe_Unfed>
+  <PhobosPipe_Clash>{ONE} and {OTHER} meet here, so nothing flows. Take out a piece between them.</PhobosPipe_Clash>
+  <PhobosPipe_WouldJoin>This would join {ONE} to {OTHER}.</PhobosPipe_WouldJoin>
+  <PhobosPipe_Unjoined>{PORT}: joined to nothing</PhobosPipe_Unjoined>
 </LanguageData>
