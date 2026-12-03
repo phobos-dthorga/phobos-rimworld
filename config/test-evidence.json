@@ -415,7 +415,19 @@
       "a better part kept in stock": [{"key": "medical.triage-part-grade", "variant": "better-kept"}],
       "a better part used when there is no other": [{"key": "medical.triage-part-grade", "variant": "better-used"}]
     }},
-    "1170": [{"key": "radio.sstv-data", "expect": {"ticks": "241..624"}}],
+    "1170": [{"key": "radio.sstv-data", "variant": "straight", "expect": {"ticks": "241..624"}}],
+    "1174": {"parts": {
+      "fitted at a mast": [{"key": "radio.data-relay", "variant": "mast"}],
+      "fitted at a post": [{"key": "radio.data-relay", "variant": "post"}]
+    }},
+    "1175": {"parts": {
+      "a way for data straight": [{"key": "radio.data-way", "variant": "straight", "expect": {"bps": ">= 100"}}],
+      "a way for data through relays": [{"key": "radio.data-way", "variant": "relays", "expect": {"bps": ">= 100"}}],
+      "something came by data radio": [{"key": "radio.home-data-way", "variant": "radio"}],
+      "its way drawn on the world map": ["radio.data-way-drawn"]
+    }},
+    "1176": [{"key": "radio.sstv-data", "variant": "relays", "expect": {"ticks": "241..624"}}],
+    "1177": [{"key": "radio.radar-as-data", "expect": {"bps": ">= 100"}}],
     "1171": [{"key": "radio.radar-age", "expect": {"everyTicks": "31..2500"}}],
     "1172": {"parts": {
       "a vehicle's picture goes coarse": [{"key": "radio.coarse-picture", "variant": "vehicle", "expect": {"share": "0.4..1"}}],

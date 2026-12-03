@@ -21,6 +21,10 @@ Everything is a Def:
 - **The radar data link's modem** (0.173.0) is the mode `radarPictureMode` names in the rules Def (`PhobosRadio_RadarPicture`): keep it as narrow as
   a voice channel, since relays pass it as speech. `radarPictureKilobytes` is a whole picture's size, and `radarPictureSlowestTicks` how often the plots
   alone come where no picture fits. `pictureShortfallDb`, `pictureLeastShare` and `pictureWorstAim` say how a remote gun's picture goes coarse.
+- **Relays that send data on** (0.174.0): `Phobos.Radio.Services.DataWays.Between(home, far)` is the fastest way for data from a home to another home or a town, over the stations and the
+  relays with a modem in `CompProperties_Radio.modems` (or a station's modem upgrade). A relay from your own `IRelaySource` counts if its radio has one, is not
+  `relayOnly`, and it is not a vehicle's or a satellite's. A world object that implements `IDataRelaySite` can offer the **Fit data relay** button with `DataRelays.ForCaravan`; a relay post's Def names the
+  radio it then has in `dataRadio`.
 - **A kind of satellite mail** (0.144.0) is a `Phobos.Radio.SatelliteMailDef`: `requestKilobytes` and `replyKilobytes`, `answerHours`, `goodwillGain` or
   `goodwillCost`, `everyDays`, a picture (`iconPath` or `iconThing`), its `replies` and `books`, and a `workerClass` (a
   `Phobos.Radio.Services.SatelliteMailWorker`: `Refusal`, `Sent` and `Answered`). Shipped ones: `SatelliteMailLetter`, `SatelliteMailPicture` and

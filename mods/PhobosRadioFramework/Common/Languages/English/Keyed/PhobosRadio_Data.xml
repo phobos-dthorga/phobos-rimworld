@@ -26,4 +26,14 @@
   <PhobosRadio_NoDataNoModem>No data: {NAME} has no modem that works on this band.</PhobosRadio_NoDataNoModem>
   <PhobosRadio_NoDataNoneShared>No data: the two ends have no modem in common.</PhobosRadio_NoDataNoneShared>
   <PhobosRadio_NoDataTooWeak>No data: the signal is too weak for any modem the two ends share, one way or the other.</PhobosRadio_NoDataTooWeak>
+
+  <!-- Data relays (Radio 0.174.0): a relay mast or a relay post that sends data on. -->
+  <PhobosRadio_DataRelayFit>Fit data relay</PhobosRadio_DataRelayFit>
+  <PhobosRadio_DataRelayFitDesc>Fit a data modem to the radio at {PLACE}, so that it sends data on as well as speech: pictures, books, lessons and radar pictures. It takes each piece in and sends it on afresh, so a way through relays runs at its slowest hop.\n\nBoth ends need a data modem too. It takes {COST} from what the caravan carries, and stays here.</PhobosRadio_DataRelayFitDesc>
+  <PhobosRadio_DataRelayFittedAlready>It has a data relay.</PhobosRadio_DataRelayFittedAlready>
+  <PhobosRadio_DataRelayResearch>Needs research: {RESEARCH}.</PhobosRadio_DataRelayResearch>
+  <PhobosRadio_DataRelayShort>The caravan needs to carry {COST}.</PhobosRadio_DataRelayShort>
+  <PhobosRadio_DataRelayFitted>{PLACE} now sends data on.</PhobosRadio_DataRelayFitted>
+  <PhobosRadio_DataRelayLine>Sends on speech and data.</PhobosRadio_DataRelayLine>
+  <PhobosRadio_DataRelayNone>Sends on speech only. A caravan here can fit a data relay.</PhobosRadio_DataRelayNone>
 </LanguageData>

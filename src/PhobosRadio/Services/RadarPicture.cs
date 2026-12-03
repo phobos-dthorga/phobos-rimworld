@@ -408,7 +408,13 @@ public class MapComponent_PhobosRadar : MapComponent
         (sent.Bps, sent.RefreshTicks) = (0, 0);
         if (RadioMod.Settings.dataSpeed != DataSpeedChoice.Shannon) return;
         double byRadio = way is { } found ? RelayNodes.CarriedBps(found.chain, found.nodes, rules.radarPictureMode, rules) : 0;
-        sent.Bps = Math.Max(byRadio, Backbone.Fastest(sent.Home.Parent, map.Parent)?.Worth ?? 0);
+        // Radio 0.174.0: and the stations' data modems, through relays that carry data, where those are faster than tones.
+        double asData = DataWays.Between(sent.Home, map.Parent)?.Speed.There ?? 0;
+        double beam = Backbone.Fastest(sent.Home.Parent, map.Parent)?.Worth ?? 0;
+        sent.Bps = Math.Max(Math.Max(byRadio, asData), beam);
+        if (asData > byRadio && asData > beam && Seen.Wants("radio.radar-as-data"))
+            Seen.Note("radio.radar-as-data", sent.Radars[0].parent, "to " + map.Parent.LabelCap, null,
+                new[] { new KeyValuePair<string, double>("bps", asData), new KeyValuePair<string, double>("tonesBps", byRadio) });
         sent.RefreshTicks = PictureRule.RefreshTicks(rules.radarPictureKilobytes * 8000.0, sent.Bps, rules.radarPictureSlowestTicks);
     }
 

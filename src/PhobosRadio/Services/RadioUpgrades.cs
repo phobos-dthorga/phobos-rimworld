@@ -111,5 +111,6 @@ public static class RadioUpgrades
         if (signal != CompPhobosBuildingUpgrades.ChangedSignal || !building.Spawned) return;
         RadioNet.For(building.Map).MarkDirty();
         RadioCoverage.For(building.Map).NotifyChanged();
+        DataWays.Forget();
     }
 }

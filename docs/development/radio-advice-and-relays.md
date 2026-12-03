@@ -272,6 +272,9 @@ chain runs at its slowest link. Voice repeaters still pass no data on the air: a
 ([slice 5](radio-data-links.md#slice-5-as-built-radio-framework-01530-3-dec-2026)) crosses those links, or a mail satellite's memory, and no voice relay.
 **Leaned on by the shared radar picture** ([slice 7, part 1](radio-data-links.md#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026), Radio 0.173.0): the one kind of data that voice relays
 pass, as tones in a voice channel. The chain's slowest hop says how often the picture comes; it needs nothing new of them.
+**Leaned on by data through relays** ([slice 7, part 2](radio-data-links.md#slice-7-part-2-as-built-radio-framework-01740-3-dec-2026), Radio 0.174.0): masts and posts
+take a data relay from a caravan, and then send data on; a home station does with the repeater and a data modem. Data has a search of its own, over the same relays and the same three hops, for the fastest way rather than
+the clearest. It books no channel at a relay and waits while calls fill it, so nothing here is changed for a call.
 
 A relay passes a call on, so two radios that cannot reach each other can still talk. The owner's own examples: Hiddensoul works his
 base radio from bed with a hand-held, and the owner's Zastone set does the same (cross-band repeat).

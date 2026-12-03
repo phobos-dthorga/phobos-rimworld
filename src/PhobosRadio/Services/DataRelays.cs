@@ -1,0 +1,76 @@
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Items;
+using Phobos.Framework.Upgrades;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.Radio.Services;
+
+/// <summary>A relay standing on the world map that can be given a data modem, so that it sends data on too.</summary>
+public interface IDataRelaySite
+{
+    /// <summary>Whether it has one.</summary>
+    bool CarriesData { get; }
+
+    /// <summary>Its radio is changed for the one with a modem.</summary>
+    void FitDataRelay();
+}
+
+/// <summary>
+/// The data relay (Radio 0.174.0; docs/development/radio-data-links.md, DL27): a relay mast or a relay post passes speech alone until a caravan on its tile
+/// fits it a data modem, for the goods and the research a station's data modem takes [authored: that upgrade's own cost, read from its Def]. It stays until the relay does not.
+/// A home station needs nothing of this kind: with the repeater and a data modem it sends data on by itself.
+/// </summary>
+public static class DataRelays
+{
+    static PhobosBuildingUpgradeDef Kit => RelayDefOf.PhobosRadio_UpgradeDataModem;
+
+    static IEnumerable<Thing> Carried(Caravan caravan, ThingDef what) => CaravanInventoryUtility.AllInventoryItems(caravan).Where(thing => thing.def == what);
+
+    /// <summary>Why a caravan cannot fit one now, or null.</summary>
+    public static string? Refusal(Caravan caravan, IDataRelaySite site)
+    {
+        if (site.CarriesData) return "PhobosRadio_DataRelayFittedAlready".Translate().Resolve();
+        if (!Kit.Researched) return "PhobosRadio_DataRelayResearch".Translate(Kit.researchPrerequisite!.LabelCap.Named("RESEARCH")).Resolve();
+        return Kit.Cost.Any(line => Stacks.Count(Carried(caravan, line.what)) < line.count)
+            ? "PhobosRadio_DataRelayShort".Translate(Kit.CostText.Named("COST")).Resolve() : null;
+    }
+
+    public static void Fit(Caravan caravan, IDataRelaySite site)
+    {
+        if (Refusal(caravan, site) is { } why)
+        {
+            Messages.Message(why, caravan, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        foreach ((ThingDef what, int count) in Kit.Cost) Stacks.Spend(Carried(caravan, what), count);
+        site.FitDataRelay();
+        DataWays.Forget();
+        var place = (WorldObject)site;
+        Messages.Message("PhobosRadio_DataRelayFitted".Translate(place.LabelCap.Named("PLACE")), place, MessageTypeDefOf.TaskCompletion, historical: false);
+        string at = place is WorldObject_PhobosRelayMast ? "mast" : "post";
+        if (Seen.Wants("radio.data-relay", null, at)) Seen.Note("radio.data-relay", null, place.Label, at);
+    }
+
+    /// <summary>The button a caravan of the colony's has on its tile; none once it is fitted.</summary>
+    public static IEnumerable<Gizmo> ForCaravan(Caravan caravan, IDataRelaySite site)
+    {
+        if (site.CarriesData || !caravan.IsPlayerControlled) yield break;
+        var fit = new Command_Action
+        {
+            defaultLabel = "PhobosRadio_DataRelayFit".Translate(),
+            defaultDesc = "PhobosRadio_DataRelayFitDesc".Translate(((WorldObject)site).LabelCap.Named("PLACE"), Kit.CostText.Named("COST")),
+            icon = UI.RadioTextures.Signal,
+            action = () => Fit(caravan, site),
+        };
+        if (Refusal(caravan, site) is { } why) fit.Disable(why);
+        yield return fit;
+    }
+
+    /// <summary>The relay's own line: whether it sends data on.</summary>
+    public static string Line(IDataRelaySite site) =>
+        (site.CarriesData ? "PhobosRadio_DataRelayLine" : "PhobosRadio_DataRelayNone").Translate().Resolve();
+}

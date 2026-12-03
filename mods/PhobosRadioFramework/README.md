@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.173.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.174.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -143,7 +143,8 @@ figures are here.
   pod when no visitors come.
 - **Data links (0.142.0)**: the link sheet shows how fast data would run each way, by the signal and the modems at both ends; a data modem and a
   wide data modem are station upgrades. From 0.173.0 **pictures go by that speed too**: swaps between two data modems, how fresh another colony's radar
-  picture is, and how well a remote gun aims through its camera on a weak signal.
+  picture is, and how well a remote gun aims through its camera on a weak signal. From 0.174.0 **relays can send data on** (a caravan fits a data relay
+  at a relay mast or a relay post), and your own homes send each other books, lessons and letters by data radio.
 - **Crewless trucks by radio (0.136.0, 0.146.0, 0.148.0)**, with Vehicle Framework: colonists trade at friendly towns for trucks with nobody aboard, and send them on their way, on a
   hand-held where they stand if a station carries it on. One without a route kit
   is driven by radio until it arrives, at a station or by a passenger in a convoy with the **slow-scan console** (0.149.0).
@@ -324,7 +325,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Run-down station batteries freeze | A lead-acid station battery left run down in a freezing room freezes, cracks over about half a day and is lost, with a warning as it starts | On |
 | The comms console needs radio reach | On, the comms console lists only the factions your stations reach by radio (through relays and, with HF, by the sky) | Off |
 | Rain weakens microwave links (0.151.0) | Rain over either end slows a link, and on the higher bands can cut it until it stops: 6 GHz hardly notices, 24 GHz most. Off, every link runs as if dry | On |
-| Show microwave links on the world map (0.151.0) | A beam along each link: blue at full speed, amber as rain slows it, broken red while down, with lights running along it while it carries a call | On |
+| Show microwave links and data on the world map (0.151.0) | A beam along each link: blue at full speed, amber as rain slows it, broken red while down, with lights running along it while it carries a call. From 0.174.0 also a thin green line where your homes' data crosses by radio | On |
 | Show the grey line on the world map | The day and night edge round the globe while your colony is selected; HF often opens along it at dawn and dusk | Off |
 | Show HF skip zones on the world map | A ring round your colony for each HF band, where the sky first brings it back down this hour | Off |
 | Show a solar flare's reach on the world map | During a solar flare, amber rings over the sunlit half of the planet, where HF is blacked out | Off |

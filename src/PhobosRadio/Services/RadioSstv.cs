@@ -64,8 +64,8 @@ public sealed class SstvPicture : IExposable
     }
 }
 
-/// <summary>How a swap goes over a link: how long it takes, in ticks, and whether as data or by slow-scan (Radio 0.173.0).</summary>
-public readonly record struct SstvWay(int Ticks, bool Data, double SendBps = 0, double HearBps = 0);
+/// <summary>How a swap goes over a link: how long it takes, in ticks, and whether as data or by slow-scan (Radio 0.173.0), through how many relays.</summary>
+public readonly record struct SstvWay(int Ticks, bool Data, double SendBps = 0, double HearBps = 0, int Relays = 0);
 
 /// <summary>
 /// SSTV picture swaps (Radio 0.133.0; docs/development/radio-eme-sstv-propaganda.md, SS1 to SS6; the owner's cards of 1 Dec 2026: "places,
@@ -108,32 +108,36 @@ public static class RadioSstv
     /// <summary>
     /// How a swap over this link would go (Radio 0.173.0; docs/development/radio-data-links.md, DL44): as data where both ends have a data modem and hear each
     /// other with nothing between, while speeds follow the signal, and only if that is quicker. Otherwise by slow-scan, whose time is fixed and whose picture
-    /// is as noisy as the line.
+    /// is as noisy as the line. Since Radio 0.174.0 relays that carry data pass it on too, from <paramref name="map"/>'s stations.
     /// </summary>
-    public static SstvWay WayOf(FactionDoctorLink? link)
+    public static SstvWay WayOf(FactionDoctorLink? link, Map? map)
     {
         var rules = RadioRulesDef.Current;
         var slow = new SstvWay(rules.sstvSendTicks, false);
-        if (RadioMod.Settings.dataSpeed != DataSpeedChoice.Shannon || link?.Direct is not { } direct
-            || !RadioData.HasFastModem(direct.A) || !RadioData.HasFastModem(direct.B)) return slow;
-        (double send, double hear) = RadioData.InOneChannel(direct);
+        if (RadioMod.Settings.dataSpeed != DataSpeedChoice.Shannon || link == null) return slow;
+        double send = 0, hear = 0;
+        if (link.Direct is { } direct && RadioData.HasFastModem(direct.A) && RadioData.HasFastModem(direct.B)) (send, hear) = RadioData.InOneChannel(direct);
+        int relays = 0;
+        if ((send <= 0 || hear <= 0) && map is { IsPlayerHome: true } && DataWays.Between(map, link.Settlement) is { } way)
+            ((send, hear), relays) = (way.Speed, way.Relays);
         return PictureRule.SwapTicks(rules.sstvTalkTicks, rules.sstvKilobytes * 8000.0, send, hear) is { } ticks && ticks < slow.Ticks
-            ? new SstvWay(ticks, true, send, hear) : slow;
+            ? new SstvWay(ticks, true, send, hear, relays) : slow;
     }
 
-    /// <summary>Seen in play (Radio 0.173.0, row 1170): a swap under way as data.</summary>
+    /// <summary>Seen in play (Radio 0.173.0, row 1170; through relays 0.174.0, row 1175): a swap under way as data.</summary>
     public static void NoteWay(Pawn sender, SstvWay way)
     {
-        if (way.Data && Seen.Wants("radio.sstv-data", sender))
-            Seen.Note("radio.sstv-data", sender, null, null, new[] { new KeyValuePair<string, double>("ticks", way.Ticks), new KeyValuePair<string, double>("sendBps", way.SendBps) });
+        string how = way.Relays > 0 ? "relays" : "straight";
+        if (way.Data && Seen.Wants("radio.sstv-data", sender, how))
+            Seen.Note("radio.sstv-data", sender, null, how, new[] { new KeyValuePair<string, double>("ticks", way.Ticks), new KeyValuePair<string, double>("sendBps", way.SendBps) });
     }
 
     /// <summary>How a swap with this settlement would go now, from this map's stations.</summary>
     public static SstvWay WayTo(Map map, Settlement settlement)
     {
-        if (settlement.Faction is not { } faction) return WayOf(null);
+        if (settlement.Faction is not { } faction) return WayOf(null, map);
         FactionDoctorLink? link = FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map), faction);
-        return WayOf(link?.Settlement == settlement ? link : null);
+        return WayOf(link?.Settlement == settlement ? link : null, map);
     }
 
     private static SstvPicture Add(SstvPicture picture)

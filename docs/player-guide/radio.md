@@ -273,16 +273,22 @@ a bar for their size, and the margin lit in the link's colour.
 
 ### How fast data runs (from 0.142.0)
 
-**The link sheet's "Data, sending" and "Data, receiving" say how fast files would move over a link, each way.** On the ground nothing
-is sent with them yet: they are there to look at and plan with. By satellite, [mail](#satellite-mail-from-01440) is.
+**The link sheet's "Data, sending" and "Data, receiving" say how fast files would move over a link, each way.** What uses them: what
+[your own homes send each other](#data-between-your-own-homes-from-01530), [picture swaps](#sstv-pictures-from-01330), [another colony's radar
+picture](#radar) and [satellite mail](#satellite-mail-from-01440).
 
 - **Both ends need the same kind of modem.** Every FM radio has a slow one (1,200 bit/s). The radio desk and the radio terminal take a
   **data modem** (up to 48 kbit/s), then a **wide data modem** (up to 400 kbit/s on a strong signal), from their **Upgrades** button.
   Industrial towns have the first, spacer towns and the Empire both.
 - **A clearer signal is faster**, so antennas, height and quiet surroundings count for data as for voice. The two ways often differ:
   a strong station is heard well by a hand-held, and hears it back less well.
-- **It says none when nothing gets through, and why** when you rest the pointer on it. Relay masts, relay posts and voice satellites
-  pass on calls only.
+- **It says none when nothing gets through, and why** when you rest the pointer on it. Voice satellites and vehicles' repeater kits
+  pass on calls only, and so do relay masts and relay posts until they have a **data relay**.
+- **Data relays** (from 0.174.0): with a caravan or convoy on a relay mast's or a relay post's tile, press **Fit data relay**. It takes **15 steel
+  and 2 components** from what they carry and stays there. A station of yours with the **repeater** upgrade and a **data modem** needs nothing more.
+  - **Every relay on the way needs one, and so does each end.** Up to two relays, as for calls.
+  - **The whole way runs at its slowest hop.** Put a relay on a hill half way rather than near one end.
+  - **Calls come first.** While calls fill a relay's channels, data through it waits.
 - **Choose how speeds are worked out** in the mod's settings (Radar page, **Data links**): smoothly with the signal (the default), in
   steps, or one speed for each modem. From 0.173.0 the default also decides how [picture swaps](#sstv-pictures-from-01330) are sent, how fresh
   [another colony's radar picture](#radar) is, and how sharp a remote gun's picture is; the other two leave those as they were.
@@ -390,7 +396,7 @@ Nobody needs to power it.
 - **Gotcha: a relay mast with dishes on it cannot be taken down** until a caravan takes them off. Raiders who knock a mast down destroy its dishes too.
 - **Gotcha: a dish at home under a roof does nothing.** The alert **Microwave link down** names what to mend.
 
-Today the links carry calls. Books, lessons and pictures between your own homes, and a satellite's mail from a far ground station, come later.
+The links carry calls, and [what your own homes send each other](#data-between-your-own-homes-from-01530). A satellite's mail from a far ground station comes later.
 
 ### Talking home from a camp or a site (from 0.25.0)
 
@@ -1006,7 +1012,7 @@ colony's heart.
   extractor** that identifies as a skilled watch would, and a **radar data link** that shares the radar's picture with another of your
   colonies your base stations reach by radio, relays and repeaters included.
 - **A far radar's picture is as fresh as its link** (from 0.173.0): about every 3 minutes of game time over a clean VHF link, 23 over a weak
-  HF one, all but live by [microwave](#microwave-links-from-01520), and once an hour by a bounce off something in orbit. The scope says which,
+  HF one, about every half a minute between data modems, through [data relays](#how-fast-data-runs-from-01420) too (0.174.0), all but live by [microwave](#microwave-links-from-01520), and once an hour by a bounce off something in orbit. The scope says which,
   and speeds are in the tip. **Between two pictures a contact only that colony sees stays where it was, and fades.** What your own radars see
   is always live. A raid only a far radar sees is warned of a picture later. **How fast a data link runs** on another choice makes it live again.
 - **Siting**: any roof over a station blinds it (an alert says so). A station on a hill, or on a tower, sees further; high ground
@@ -1396,7 +1402,13 @@ last letter.
 **You need a second home of your own, with a radio station that has power at both.** Press **Mail and data** on a station: your other homes are at the top of the list, marked **ours**.
 
 - **By microwave, at once**, where your [microwave links](#microwave-links-from-01520) join the two homes. No satellite is needed.
-- **By mail satellite otherwise**, if one passes over both homes: up from one, down to the other.
+- **By data radio** (from 0.174.0), where a station at each home has a **data modem** and they reach each other, straight or through up to two
+  [data relays](#how-fast-data-runs-from-01420). No satellite is needed. At a data modem's top speed (48 kbit/s) a lesson takes about 3 hours of game time, a book about 1,
+  drawings about 20 minutes; a weak way can take days.
+- **By mail satellite**, if one passes over both homes: up from one, down to the other.
+
+**The window picks** microwave if there is any, else the radio or a satellite, whichever is sooner, and says how long it will take. Data by radio uses one channel at each home, one piece at a time, and
+**gives way to calls**. If the radio falls out of touch half-way, what has crossed stays there and it goes on later. On the world map a thin green line with lights shows its way while it crosses.
 
 | What you send | Size | What it does there | What it costs |
 | --- | --- | --- | --- |
@@ -1475,8 +1487,8 @@ nearer: you need a lot of signal, because so little comes back.
 - **The link shows**: a picture over a weak link comes with noise, and over a very weak one the lines slip sideways and some are lost,
   as real SSTV does. A clean link gives a clean picture.
 - **As data, quicker and clean** (from 0.173.0): with a **data modem** on your station, and at the town (industrial ones and up), a swap goes as data:
-  about **6 minutes** of game time, and not a speck of noise. The menu says so. It needs the two in touch with no relay, dish or satellite between,
-  and **How fast a data link runs** on its default.
+  about **6 minutes** of game time, and not a speck of noise. The menu says so. It needs the two in touch straight or, from 0.174.0, through
+  [data relays](#how-fast-data-runs-from-01420) (not a satellite), and **How fast a data link runs** on its default.
 - **Friends send pictures too**, now and then, while someone is listening.
 - **The album**: the station's **Log** tab, **Pictures**: every picture sent and received, newest first. Click one to see it large,
   with the sender's callsign. **Print and frame** marks it: a colonist with **Radio watch** prints it at a station with the digital

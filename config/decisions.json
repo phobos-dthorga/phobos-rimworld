@@ -1,4 +1,31 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "town-mail-by-data-radio",
+      "asked": "2026-12-03",
+      "from": "docs/development/radio-data-links.md, slice 7, part 2, as built",
+      "question": "May mail to friendly towns, and research together with them, go by data radio as well as by satellite?",
+      "context": "From Radio 0.174.0 your own homes can send each other books and lessons by data radio, straight or through relays with a data relay. Towns still need a mail satellite, because you said satellites will be key here.",
+      "options": [
+        {
+          "id": "satellites-only",
+          "label": "No, towns need a satellite",
+          "detail": "As built in Radio 0.174.0. A mail satellite stays the way to write to towns and to research with them, anywhere on the planet."
+        },
+        {
+          "id": "letters-by-radio",
+          "label": "Letters and pictures only",
+          "detail": "Near towns with a data modem take letters and pictures by data radio. Books and research together still need a satellite."
+        },
+        {
+          "id": "all-by-radio",
+          "label": "Yes, all of it",
+          "detail": "Near towns with a data modem can be written to and researched with by data radio, so the first satellite matters less. Far towns still need one."
+        }
+      ],
+      "lean": "satellites-only",
+      "why": "Research together is the strongest reason to launch a mail satellite. Near towns by radio would give most of it for two modems."
+    }
+  ]
 }

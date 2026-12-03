@@ -47,6 +47,8 @@ Your colony is in the hills; a mining outpost (or a depot) is 35 tiles away, pas
   - **a truck left standing** at a depot with the **repeater kit** fitted (vehicle workshop);
   - **a radio relay post**: an outpost from **Create outpost** (120 steel, 8 components, one colonist); a 20 m mast and four channels;
   - **another colony's station** with the **repeater** upgrade, for a call meant for one colony.
+- **The same relays can send books and lessons between your homes** (Radio Framework 0.174.0): with a convoy at the mast or post, press **Fit data relay** (15 steel,
+  2 components). [How it works](radio.md#data-between-your-own-homes-from-01530).
 - **Put the relay on a hill.** Select it on the world map: the ring shows how far it reaches. Select the convoy: its chain home is drawn
   hop by hop, **the weakest hop in amber**.
 - **With Relay masts wear and can be raided on**, a mast wears out over a year until a convoy on its tile presses **Service the relay

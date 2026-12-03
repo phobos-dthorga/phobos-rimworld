@@ -355,8 +355,17 @@ public sealed class RelayMastSource : IRelaySource
 /// mast with a relay radio, built by a convoy at a halt, passing calls on until it is taken down. Its radio is a thing it holds (never on a
 /// map), so a hop to it goes through the one link budget like any other. No power, weather or wear: a simplification of this first slice.
 /// </summary>
-public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IDishSite
+public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IDishSite, IDataRelaySite
 {
+    // Radio 0.174.0 (docs/development/radio-data-links.md, DL27): with a data relay fitted it holds a radio of another Def, the same but with a modem.
+    public bool CarriesData => Radio is { Props.relayOnly: false };
+
+    public void FitDataRelay()
+    {
+        Held.ClearAndDestroyContents();
+        Held.TryAdd(ThingMaker.MakeThing(RelayDefOf.PhobosRadio_DataRelayUnit));
+    }
+
     ThingOwner<Thing>? held;
     /// <summary>The packed microwave dishes fitted to it (Radio 0.151.0; docs/development/radio-data-links.md, DL23).</summary>
     ThingOwner<Thing>? dishes;
@@ -444,6 +453,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IDishSite
     {
         foreach (Gizmo gizmo in base.GetCaravanGizmos(caravan)) yield return gizmo;
         foreach (Gizmo gizmo in UI.BackboneButtons.ForCaravan(caravan, this)) yield return gizmo;
+        foreach (Gizmo gizmo in DataRelays.ForCaravan(caravan, this)) yield return gizmo;
         if (!RelayMastLosses.On || caravan.Faction != Faction.OfPlayer) yield break;
         var service = new Command_Action
         {
@@ -502,6 +512,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IDishSite
     {
         string text = base.GetInspectString();
         string line = "PhobosRadio_RelayInspect".Translate((Radio?.Props.antennaHeightMetres ?? 0f).ToString("0").Named("METRES")).Resolve();
+        line += "\n" + DataRelays.Line(this);
         if (RelayMastLosses.On)
             line += "\n" + (Works ? "PhobosRadio_RelayCondition" : "PhobosRadio_RelayConditionWornOut").Translate(condition.ToStringPercent().Named("CONDITION")).Resolve();
         if (RelayNodes.UseLine(this, RadioRulesDef.Current.repeaterChannels) is { } use) line += "\n" + use;
@@ -531,6 +542,9 @@ public static class RelayDefOf
 {
     public static WorldObjectDef PhobosRadio_RelayMast = null!;
     public static ThingDef PhobosRadio_RelayUnit = null!;
+    public static ThingDef PhobosRadio_DataRelayUnit = null!;
+    /// <summary>The station's data modem, whose cost and research a data relay takes (<see cref="DataRelays"/>).</summary>
+    public static Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef PhobosRadio_UpgradeDataModem = null!;
 
     static RelayDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RelayDefOf));
 }

@@ -437,6 +437,9 @@ public static class Backbone
     /// <summary>The fastest way for data between two places, or null: its worth is its slowest link's slower way, in bits a second.</summary>
     public static BackboneWay? Fastest(WorldObject a, WorldObject b) => Between(a, b, fastest, link => link.SlowerWay);
 
+    /// <summary>The same between the places two relay nodes stand at (Radio 0.174.0), for data.</summary>
+    public static BackboneWay? Fastest(RelayNode a, RelayNode b) => links.Count == 0 ? null : Between(PlaceOf(a), PlaceOf(b), fastest, link => link.SlowerWay);
+
     /// <summary>The links a way crosses, in order, and whether each is crossed from its first end to its second.</summary>
     public static IEnumerable<(BackboneLink Link, bool Forward)> Links(BackboneWay way)
     {
@@ -465,9 +468,15 @@ public static class Backbone
     internal static void Carry(RelayNode a, RelayNode b, int until)
     {
         if (Between(a, b) is not { } way) return;
-        foreach ((BackboneLink link, _) in Links(way)) link.CarriesUntil = Math.Max(link.CarriesUntil, until);
+        Carry(way, until);
         if (Seen.Wants("radio.backbone-call", null))
             Seen.Note("radio.backbone-call", null, a.Label + " to " + b.Label, null, new[] { new KeyValuePair<string, double>("links", way.Hops) });
+    }
+
+    /// <summary>Something crosses a way until then, so its links are drawn carrying it.</summary>
+    internal static void Carry(BackboneWay way, int until)
+    {
+        foreach ((BackboneLink link, _) in Links(way)) link.CarriesUntil = Math.Max(link.CarriesUntil, until);
     }
 
     // ---- What the player does ----

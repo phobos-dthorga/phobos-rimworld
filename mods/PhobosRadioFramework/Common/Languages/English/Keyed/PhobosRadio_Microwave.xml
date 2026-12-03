@@ -97,6 +97,6 @@
   <!-- Settings -->
   <PhobosRadio_SettingRainFadesMicrowave>Rain weakens microwave links</PhobosRadio_SettingRainFadesMicrowave>
   <PhobosRadio_SettingRainFadesMicrowaveDesc>Rain over either end of a microwave link slows it, and on the higher bands can cut it until the rain stops. 6 GHz hardly notices; 24 GHz notices most. Off, every link runs as if it were dry.</PhobosRadio_SettingRainFadesMicrowaveDesc>
-  <PhobosRadio_SettingShowMicrowaveBeams>Show microwave links on the world map</PhobosRadio_SettingShowMicrowaveBeams>
-  <PhobosRadio_SettingShowMicrowaveBeamsDesc>Draws a beam along each of your microwave links: blue at full speed, amber as rain slows it, and broken red while it is down. Lights run along it while it carries a call.</PhobosRadio_SettingShowMicrowaveBeamsDesc>
+  <PhobosRadio_SettingShowMicrowaveBeams>Show microwave links and data on the world map</PhobosRadio_SettingShowMicrowaveBeams>
+  <PhobosRadio_SettingShowMicrowaveBeamsDesc>Draws a beam along each of your microwave links: blue at full speed, amber as rain slows it, and broken red while it is down. Lights run along it while it carries a call. While your homes send each other something by data radio, a thin green line with lights shows its way.</PhobosRadio_SettingShowMicrowaveBeamsDesc>
 </LanguageData>

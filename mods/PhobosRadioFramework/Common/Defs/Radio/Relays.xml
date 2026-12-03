@@ -52,4 +52,39 @@
       </li>
     </comps>
   </ThingDef>
+
+  <!-- Radio 0.174.0 (docs/development/radio-data-links.md, DL27): what a mast holds once a caravan has fitted it a data relay. The same radio with the narrow
+       data modem; a test keeps its other figures the same. Fitting it takes the station's data modem's cost and research (Upgrades.xml). -->
+  <ThingDef>
+    <defName>PhobosRadio_DataRelayUnit</defName>
+    <label>data relay radio</label>
+    <description>The relay radio inside a relay mast, with a data modem. It never stands on a map.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <graphicData>
+      <texPath>Phobos/Radio/World/RelayMast</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Never</tickerType>
+    <selectable>false</selectable>
+    <alwaysHaulable>false</alwaysHaulable>
+    <tradeability>None</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_VHF</li>
+        </bands>
+        <mode>PhobosRadio_ControlData</mode>
+        <modems>
+          <li>PhobosRadio_DataNarrow</li>
+        </modems>
+        <channelKind>PhobosRadio_KindVehicleControl</channelKind>
+        <transmitPowerWatts>25</transmitPowerWatts>
+        <noiseFigureDb>8</noiseFigureDb>
+        <antennaGainDbi>0</antennaGainDbi>
+        <antennaHeightMetres>10</antennaHeightMetres>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

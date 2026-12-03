@@ -75,8 +75,8 @@ public class Window_SatelliteMail : Window
             homes = places.Count;
             places.AddRange(SatelliteMail.Towns(home));
         }
-        // With microwave to another home, that no satellite serves this one is no fault to show.
-        refusal = SatelliteMail.HomeRefusal(home) ?? (places.Take(homes).Any(other => SatelliteMail.Way(home, other) != null) ? null : SatelliteMail.SatelliteRefusal(home));
+        // With microwave or data radio to another home, that no satellite serves this one is no fault to show.
+        refusal = SatelliteMail.HomeRefusal(home) ?? (places.Take(homes).Any(other => SatelliteMail.Joined(home, other)) ? null : SatelliteMail.SatelliteRefusal(home));
         if (place == null || place.Destroyed || !places.Contains(place))
         {
             place = places.FirstOrDefault();
@@ -103,7 +103,7 @@ public class Window_SatelliteMail : Window
 
     static string TitleOf(SatelliteMailItem item)
     {
-        string by = item.byMicrowave ? "PhobosRadioHomes_ByMicrowave".Translate().Resolve() : item.satellite?.Label ?? "PhobosRadioMail_NoneYet".Translate().Resolve();
+        string by = item.byMicrowave ? "PhobosRadioHomes_ByMicrowave".Translate().Resolve() : item.byRadio ? "PhobosRadioHomes_ByRadio".Translate().Resolve() : item.satellite?.Label ?? "PhobosRadioMail_NoneYet".Translate().Resolve();
         return item.content is { } content
             ? "PhobosRadioHomes_PieceThing".Translate(content.LabelNoCount.CapitalizeFirst().Named("THING"), item.townName.Named("HOME"), by.Named("CALL")).Resolve()
             : "PhobosRadioMail_Piece".Translate((item.def?.LabelCap ?? "?").Named("KIND"), item.townName.Named("TOWN"), by.Named("CALL")).Resolve();

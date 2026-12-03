@@ -28,6 +28,7 @@
         <!-- It makes nothing; a long cycle keeps the outposts code's production timer from doing anything often. -->
         <TicksPerProduction>3600000</TicksPerProduction>
         <radio>PhobosRadio_RelayPostUnit</radio>
+        <dataRadio>PhobosRadio_DataRelayPostUnit</dataRadio>
         <channels>4</channels>
       </li>
     </modExtensions>
@@ -56,6 +57,41 @@
         <mode>PhobosRadio_ControlData</mode>
         <!-- Radio 0.142.0: it passes calls and control on, and has no modem of its own. -->
         <relayOnly>true</relayOnly>
+        <channelKind>PhobosRadio_KindVehicleControl</channelKind>
+        <transmitPowerWatts>50</transmitPowerWatts>
+        <noiseFigureDb>8</noiseFigureDb>
+        <antennaGainDbi>0</antennaGainDbi>
+        <antennaHeightMetres>20</antennaHeightMetres>
+        <channels>4</channels>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- Radio 0.174.0: the post's radio once a data relay is fitted, as a mast's (Relays.xml). -->
+  <ThingDef>
+    <defName>PhobosRadio_DataRelayPostUnit</defName>
+    <label>data relay post radio</label>
+    <description>The relay radio inside a relay post, with a data modem. It never stands on a map.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <graphicData>
+      <texPath>Phobos/Radio/World/RelayMast</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Never</tickerType>
+    <selectable>false</selectable>
+    <alwaysHaulable>false</alwaysHaulable>
+    <tradeability>None</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_VHF</li>
+        </bands>
+        <mode>PhobosRadio_ControlData</mode>
+        <modems>
+          <li>PhobosRadio_DataNarrow</li>
+        </modems>
         <channelKind>PhobosRadio_KindVehicleControl</channelKind>
         <transmitPowerWatts>50</transmitPowerWatts>
         <noiseFigureDb>8</noiseFigureDb>

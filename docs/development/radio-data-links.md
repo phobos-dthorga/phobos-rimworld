@@ -6,11 +6,12 @@ rule, its setting and the first modems, shown on the link sheets; **slice 2 buil
 ([as built](#slice-3-as-built-radio-framework-01500-3-dec-2026)): data takes the channels its width needs; **slice 4 built in 0.151.0, its dishes in
 the game from 0.152.0** ([as built](#slice-4-as-built-radio-framework-01510-3-dec-2026)): microwave links; **slice 5 built in 0.153.0**
 ([as built](#slice-5-as-built-radio-framework-01530-3-dec-2026)): what the player's own homes send each other; **slice 7, part 1 built in 0.173.0**
-([as built](#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)): picture swaps, far radar pictures and remote guns' cameras by the link's speed. Not yet tested in game. The rest is research. A working mock-up page runs the
+([as built](#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)): picture swaps, far radar pictures and remote guns' cameras by the link's speed; **slice 7, part 2 built in 0.174.0**
+([as built](#slice-7-part-2-as-built-radio-framework-01740-3-dec-2026)): relays that send data on, and the homes' own mail by data radio. Not yet tested in game. The rest is research. A working mock-up page runs the
 idea on the mod's own link figures ([the mock-up page](#the-mock-up-page)). The owner has answered its six questions
 ([the answers](#questions-for-the-owner)), and said "Go ^ ^" to slices 1 and 2 the same day. **What comes next was chosen by card the same
 day** ([the second and third rounds](#the-cards-of-the-second-and-third-rounds)): the backbone, with data taking channels first (both built), then the
-owner's hard-core mode. Slice 6, and parts 2 and 3 of slice 7, are not built. **Joint research with friendly towns** (rows DL58 to DL81,
+owner's hard-core mode. Slice 6, and part 3 of slice 7, are not built. **Joint research with friendly towns** (rows DL58 to DL81,
 [its section](#joint-research-with-friendly-towns)) is the owner's idea of the same day, its ten cards answered and
 [its mock-up page](#the-joint-research-mock-up) made; **its first slice, J1, is built in 0.160.0**
 ([as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)), **and its second, J2, in 0.161.0** ([as built](#slice-j2-as-built-radio-framework-01610-3-dec-2026)): fields, papers and folders;
@@ -208,7 +209,7 @@ on the same search, and need the first of the two.
 | DL24 | **The microwave relay outpost.** A relay post [C: `RelayPostSource`, built] with dishes: a world object on a tile, best on high ground. It receives and sends on afresh, so **a chain runs at its slowest hop** | `RelayRule.Best`'s worst-hop result → a chain's speed | **Lets** two colonies, or a colony and its ground station, be joined by a fast link across the map. **Stops** nothing. **Changes** where outposts go: mountains ([F8](#what-it-found)). **Notices**: the world map (row DL55) | XML, C# and art. The relay search as built | Low: an outpost can be lost (DL28). **Take** |
 | DL25 | **Its own hop limit.** Three hops [D] is too few for a backbone ([F8](#what-it-found)) | A separate limit for microwave chains, about 12 hops [authored]; voice relays keep their 3 [O] | **Lets** a backbone cross flat country. **Notices**: nothing | A longer search, only for chains the player has built (each hop is a pair of aimed dishes, so there is one path, not a search) | None. **Take** with DL24 [O] |
 | DL26 | **The backbone carries speech too.** One 10 MHz link has room for hundreds of voice channels, so calls between two joined colonies stop taking repeater channels | The channel ledger at each end → calls routed over the backbone first | **Lets** busy colonies talk without "the net is busy". **Changes** what a backbone is worth to a player who never moves a file. **Notices**: every caller | C#, in the relay search | None. **Take** with DL24; the reason most players would build one |
-| DL27 | **Relays carry data only with data kit.** A voice repeater [C] passes no data. A relay mast, post or station needs a data relay upgrade; a microwave outpost has it built in | Relay Defs → whether a chain carries data | **Stops** data through a plain repeater. **Changes** which relays are upgraded first | XML | None. **Take** with DL7 |
+| DL27 | **Relays carry data only with data kit.** A voice repeater [C] passes no data. A relay mast, post or station needs a data relay upgrade; a microwave outpost has it built in | Relay Defs → whether a chain carries data | **Stops** data through a plain repeater. **Changes** which relays are upgraded first | XML | None. **Built** (0.174.0, [as built](#slice-7-part-2-as-built-radio-framework-01740-3-dec-2026)) |
 | DL28 | **Rain fades the high bands** ([F7](#what-it-found)). The form is ITU-R P.838's [S]; the stretch of a hop under heavy rain is authored | The weather at a hop's ends → dB on that hop | **Lets** a fair-weather link be fast and cheap. **Stops** 24 GHz in a storm. **Changes** band choice by climate. **Notices**: the world map dims the hop (row DL55) | C#. Weather is known only on maps the game has loaded [not read: whether a tile with no map has weather]; elsewhere a seeded chance from the tile's rainfall [authored]. Read when weather changes, never a tick | Low. **Take** with DL22; a harsh form is a setting |
 | DL29 | **An outpost needs power and care.** Solar and a battery [designed: [HF station upgrades](radio-hf-upgrades.md), off-grid solar] or fuel brought by vehicle; a breakdown waits for a visit | An outpost's state → whether its hops are up | **Lets** supply runs and crewless trucks [C: built] have somewhere to go. **Changes**: a backbone is kept up, not only built. **Notices**: the fleet board, a letter when a hop drops | C#, checked rarely | Moderate if upkeep is harsh. **Ask**: off by default if it can strand a colony's links |
 | DL30 | **Outposts can be raided.** A hostile faction takes or wrecks one; the chain breaks until it is retaken or rebuilt | The game's own site and raid systems [not read] → an outpost lost | **Lets** a backbone be something to defend. **Notices**: hostile factions, the colony's map of its own network | C# | **High** (a built thing lost at once): its own setting, **off** by default. **Ask** |
@@ -390,7 +391,7 @@ and 2). The order after that is the agent's.
 | 4 | **The microwave backbone**: three bands, rain, dish kits for masts, posts and a dish at home, calls carried first, the beams on the world map | DL22 to DL28, DL55 | **Built**, 0.151.0; its dishes from 0.152.0 |
 | 5 | **Data between the player's own colonies**: copies of books, recorded lessons, worked drawings, letters and pictures; by satellite or by backbone | [below](#what-your-own-colonies-send-each-other) | **Built**, 0.153.0 |
 | 6 | **The backbone's other loads**: satellite mail taken down at a far ground station, and far vehicles' pictures | DL24, DL26 | Next |
-| 7 | **The hard-core mode for what the radio already does** | [below](#the-hard-core-mode) | **Part 1, pictures, built** in 0.173.0 ([as built](#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)). Part 2, speeds through relay chains for the rest, and part 3, voice calls and advice, are not |
+| 7 | **The hard-core mode for what the radio already does** | [below](#the-hard-core-mode) | **Part 1, pictures, built** in 0.173.0 ([as built](#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)). **Part 2, speeds through relay chains, built** in 0.174.0 ([as built](#slice-7-part-2-as-built-radio-framework-01740-3-dec-2026)). Part 3, voice calls and advice, is not |
 
 ## The hard-core mode
 
@@ -435,7 +436,8 @@ again here, and each place is read afresh when its turn comes):
 
 **A gap to close first:** `RadioData.Of` gives a speed for one direct link. A chain through relays carries only its worst hop's margin, so nothing
 that goes through a relay has a speed yet. Slice 4 needs each hop's speed for the backbone, and slice 7 uses the same. **Closed for the radar picture alone** in
-0.173.0: `RelayNodes.CarriedBps` gives a chain already found the speed of its slowest hop. Part 2 of slice 7 is the rest.
+0.173.0: `RelayNodes.CarriedBps` gives a chain already found the speed of its slowest hop. **Closed for data in 0.174.0**: `DataWays.Between` finds the fastest way
+through relays that send data on ([as built](#slice-7-part-2-as-built-radio-framework-01740-3-dec-2026)).
 
 ## What your own colonies send each other
 
@@ -918,7 +920,7 @@ dishes). A lesson gives 500 experience an hour, what the game's legendary textbo
   Def's list when a piece of quality is finished. The map's things are gone through once when a player opens the list of masterworks. **Not measured yet.**
 - **Risk** (`designs.md`): low. Drawings aboard a satellite that dies are lost, with the aging setting to turn that off.
 - **Its pictures** are the game's own textbook, schematic and book pictures, used in place. Pictures of our own for the lesson and the drawings would be two paid pictures, not asked for yet.
-- **Left for later:** data straight between two homes' own VHF or HF stations, with no satellite or dish (DL39, DL48).
+- **Left for later:** data straight between two homes' own VHF or HF stations, with no satellite or dish (DL39, DL48). By VHF and UHF it was [built in 0.174.0](#slice-7-part-2-as-built-radio-framework-01740-3-dec-2026); by HF it waits for DL48.
 
 ## Why a satellite cannot be reached (Radio Framework 0.153.1, 3 Dec 2026)
 
@@ -974,6 +976,45 @@ With D'thorga Framework 0.422.0. Test rows 1170 to 1173. **Not yet tested in gam
 - **Risk** (`designs.md`): low. Warnings from a far radar come minutes later on a good link, and up to an hour later on the worst; the scope shows it coming, better gear shortens it, and the setting turns it off. A remote gun gains reach and
   loses aim at the edge.
 - **It leans on relays** ([relays](radio-advice-and-relays.md#relays)): the radar picture goes through them, and needs nothing new of them.
+
+## Slice 7, part 2, as built (Radio Framework 0.174.0, 3 Dec 2026)
+
+On the owner's "Go with Slice 7, part 2, please! ^ ^" [O]. The agent had put it as "speeds through relay chains, so part 1 works at a distance too". Test rows 1174 to 1177. **Not yet tested in game.**
+Nothing in this section was asked of the owner: **every choice and figure in it is the agent's** [A], for the owner to revise.
+
+| What | Before | Now | Where |
+| --- | --- | --- | --- |
+| **Relays that send data on** (DL27) | No relay passed data on the air, save the radar picture's tones | A relay mast or post does once a caravan fits a **data relay** there. A home station does with the repeater and a data modem | `DataRelays`, `IDataRelaySite`, `PhobosRadio_DataRelayUnit`, `PhobosRadio_DataRelayPostUnit` |
+| **The fastest way for data** | A speed for one straight link only | From a home to another home or a town, over the stations and the relays that send data on | `DataWays.Between`, `DataWayRule` |
+| **What the player's homes send each other** (slice 5) | By microwave, or by satellite | Also by data radio, straight or through relays, when that is sooner or there is nothing else | `SatelliteMail.ByRadio` |
+| **Picture swaps** (DL44) | As data only straight | As data through such relays too | `RadioSstv.WayOf` |
+| **The shared radar picture** (DL45) | Tones at 9.6 kbit/s at most through relays | As data where that is faster, up to 48 kbit/s through relays | `MapComponent_PhobosRadar.SetSpeed` |
+
+**How long things take** at the data modem's top speed of 48 kbit/s, worked out from the shipped sizes: a letter at once; drawings (8 MB) 22 minutes of game time; a book (24 MB) 1.1 hours; a lesson (60 MB) 2.8 hours. At 5 kbit/s the
+lesson takes 27 hours.
+
+- **The fastest way need not be the clearest.** A call wants the chain whose worst hop has the most to spare; data wants the one whose slowest hop is fastest, and past a modem's top speed more signal gains nothing. So data has a search of its own:
+  `RelayRule.Best`, the same one, over bits a second instead of decibels, with the same three hops [C]. Between equals it takes the fewer hops.
+- **Each relay takes a piece in and sends it on afresh**, so hops do not slow each other beyond the slowest. A real relay with one radio would hear and send by turns, and halve the speed [simplification]. A mast's two channels stand for a radio each way.
+- **A hop by microwave counts as one**, at its links' speed, so a way may go by dish to a post and by radio from there.
+- **A way is worth having from 100 bit/s** [authored]: below that even a letter takes most of an hour. A hop counts for its slower direction, as everything sent is answered for.
+- **The data relay costs what a station's data modem does** (15 steel, 2 components, the same research), read from that upgrade's Def, so the two cannot drift apart. It is no item of its own, so it needed no new picture. It is fitted at once, as
+  a relay mast is serviced, and cannot be taken off again. It has the narrow modem only: a wide one would win little, as data between places takes one channel.
+- **A fitted relay has the same radio with a modem**, a second Def that a test holds to the first. So its link sheets, its reach and its pictures on the world map work as they did, and the sheets now show a speed.
+- **Who does not send data on:** a vehicle's repeater kit and a voice satellite, which pass speech alone; a mail satellite, whose memory is its way of doing it.
+- **Data takes one channel** at each home, and one piece crosses between two homes at a time. It is served last, as satellite mail is: in the channels the calls leave, or their pauses, at both ends. At a relay it books nothing, and waits while calls hold every
+  channel there. On **One speed** no channel is counted, as elsewhere.
+- **Radio or satellite:** worked out when a piece is sent, and once a game hour from then on. The radio takes it where it would be across sooner, or where no satellite serves both homes. **What is across stays across** when the radio falls out of touch; a satellite that would
+  be sooner even from the start takes it over. Microwave comes before both, as before.
+- **All three choices of How fast a data link runs** work between homes, each by its own rule. Swaps and radar pictures follow the signal only on the default, as in part 1.
+- **HF carries none of this.** A data modem's channel is four times as wide as HF's. Files by HF are row DL48's.
+- **On the world map** a thin green line with lights runs along each hop on the air while something crosses; a microwave hop's own beam lights up. It has the microwave links' setting, whose label and words now say so.
+- **Cost, as built.** Nothing without a data modem at both ends. With them, one search kept a game hour for each pair of places: a link sum for each pair among the ends and the relays that send data on (about 15 for four such relays), and again whenever a modem is fitted
+  or something on the way fails. While something crosses: each 250 ticks, a lookup, the two stations' channel counts, and each relay's. The line on the map: a few short arcs a hop a frame, only while the world map is shown. **Not measured yet.**
+- **Risk** (`designs.md`): low. It gives a way with no satellite to what microwave and satellites already carry, for modems and relays that cost something and stand in the open. Nothing a player has now is slower.
+- **It leans on relays** ([relays](radio-advice-and-relays.md#relays)), and changes nothing for a call.
+- **Left for later:** towns' mail and joint research by data radio (both still need a satellite: [the question for the owner](#questions-for-the-owner)); files by HF (DL48); satellites passing live data on; far vehicles' cameras (slice 6). Slow-scan
+  driving from a convoy keeps its own rule.
 
 ## Slice J1, as built (Radio Framework 0.160.0, 3 Dec 2026)
 
@@ -1233,6 +1274,9 @@ radars' antennas do, needs fewer pictures and really points where it is aimed, s
 | Which slice comes first, when building opens? | **The speed rule, then satellites**; the weather satellite; the microwave backbone; not yet | **The speed rule, then satellites** |
 
 The last answer says what comes first, not when: building waits for the owner's word.
+
+**One more is open** (3 Dec 2026, on the Decisions page): may towns' mail and joint research go by data radio and relays too, or do they keep needing a satellite? The agent's lean is
+that they keep needing one, as the owner said satellites "will be key here".
 
 ## Who chose what
 

@@ -42,7 +42,7 @@
 
   <!-- The mail window. -->
   <PhobosRadioMail_Button>Mail and data</PhobosRadioMail_Button>
-  <PhobosRadioMail_ButtonDesc>Send letters, swap pictures and ask for books by satellite, with any town a mail satellite passes over. The satellite takes your mail up as it flies over, carries it round the world, and brings the answer back.\n\nBetween your own homes, send copies of books, recorded lessons and worked drawings as well: by microwave at once where your links join them, else by satellite. Nobody needs to sit at the desk.</PhobosRadioMail_ButtonDesc>
+  <PhobosRadioMail_ButtonDesc>Send letters, swap pictures and ask for books by satellite, with any town a mail satellite passes over. The satellite takes your mail up as it flies over, carries it round the world, and brings the answer back.\n\nBetween your own homes, send copies of books, recorded lessons and worked drawings as well: by microwave at once where your links join them, else by data radio or by satellite, whichever is sooner. Nobody needs to sit at the desk.</PhobosRadioMail_ButtonDesc>
   <PhobosRadioMail_Title>Mail and data from {HOME}</PhobosRadioMail_Title>
   <PhobosRadioMail_SectionSatellites>Satellites that carry mail</PhobosRadioMail_SectionSatellites>
   <PhobosRadioMail_SectionTowns>Homes and towns</PhobosRadioMail_SectionTowns>

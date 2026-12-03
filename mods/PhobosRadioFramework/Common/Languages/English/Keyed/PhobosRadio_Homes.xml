@@ -4,25 +4,31 @@
 
   <!-- The mail window. -->
   <PhobosRadioHomes_Ours>ours</PhobosRadioHomes_Ours>
-  <PhobosRadioHomes_HomeTip>{HOME}, a home of yours. Send letters, pictures, copies of books, lessons and drawings: by microwave at once where your links join the two homes, else by a mail satellite that passes over both.</PhobosRadioHomes_HomeTip>
+  <PhobosRadioHomes_HomeTip>{HOME}, a home of yours. Send letters, pictures, copies of books, lessons and drawings: by microwave at once where your links join the two homes. Otherwise by data radio or by a mail satellite, whichever is sooner.</PhobosRadioHomes_HomeTip>
   <PhobosRadioHomes_ByMicrowave>microwave</PhobosRadioHomes_ByMicrowave>
+  <PhobosRadioHomes_ByRadio>data radio</PhobosRadioHomes_ByRadio>
   <PhobosRadioHomes_PieceThing>{THING} to {HOME}, by {CALL}</PhobosRadioHomes_PieceThing>
   <PhobosRadioHomes_Left>there in about {TIME}</PhobosRadioHomes_Left>
   <PhobosRadioHomes_LegsTip>The bars: up from you, down to them. What has crossed stays across: if the satellite sets half-way, the rest goes at its next pass.</PhobosRadioHomes_LegsTip>
   <PhobosRadioHomes_Crossing>Crossing to {HOME} by microwave.</PhobosRadioHomes_Crossing>
+  <PhobosRadioHomes_CrossingRadio>Crossing to {HOME} by data radio, at {SPEED}.</PhobosRadioHomes_CrossingRadio>
+  <PhobosRadioHomes_CrossingRelays>Crossing to {HOME} by data radio, at {SPEED}, through {RELAYS}.</PhobosRadioHomes_CrossingRelays>
+  <PhobosRadioHomes_WaitRadio>Waits for data radio to reach {HOME} again. What has crossed stays there.</PhobosRadioHomes_WaitRadio>
+  <PhobosRadioHomes_CrossingChannel>Data radio to and from {HOME}</PhobosRadioHomes_CrossingChannel>
   <PhobosRadioHomes_PrintTitle>{THING}, from {FROM}</PhobosRadioHomes_PrintTitle>
   <PhobosRadioHomes_PrintWaits>Here. Waits for someone on radio watch to print it, with {COST} in one stack.</PhobosRadioHomes_PrintWaits>
 
   <!-- Why nothing can be sent. -->
   <PhobosRadioHomes_NoStationThere>No radio station at {HOME} has power.</PhobosRadioHomes_NoStationThere>
   <PhobosRadioHomes_TooSoon>{HOME} had one from you lately. Try again in {TIME}.</PhobosRadioHomes_TooSoon>
-  <PhobosRadioHomes_NoWay>Nothing joins the two homes: no microwave links between this home and {HOME}, and no mail satellite with enough memory that can talk to both.</PhobosRadioHomes_NoWay>
+  <PhobosRadioHomes_NoWay>Nothing joins the two homes: no microwave links between this home and {HOME}, no radio way for data, and no mail satellite with enough memory that can talk to both. For data by radio, each home needs a station with a data modem, and so does every relay between them: a caravan can fit a data relay at a relay mast or a relay post.</PhobosRadioHomes_NoWay>
   <PhobosRadioHomes_NoBook>There is no book here that can be copied. Copies cannot be copied again.</PhobosRadioHomes_NoBook>
   <PhobosRadioHomes_NoLesson>There is no recorded lesson here. Right-click a station with a colonist who knows a skill well, to record one.</PhobosRadioHomes_NoLesson>
   <PhobosRadioHomes_NoDrawings>There are no worked drawings here. Right-click a station with a skilled crafter or builder, to draw a masterwork up.</PhobosRadioHomes_NoDrawings>
 
   <!-- What happened. -->
   <PhobosRadioHomes_SentMicrowave>On its way to {HOME} by microwave: {KIND}.</PhobosRadioHomes_SentMicrowave>
+  <PhobosRadioHomes_SentRadio>On its way to {HOME} by data radio: {KIND}.</PhobosRadioHomes_SentRadio>
   <PhobosRadioHomes_Gone>The {KIND} for {TOWN} has been given up: that home is no longer there.</PhobosRadioHomes_Gone>
   <PhobosRadioHomes_Arrived>{THING} has reached {HOME} from {FROM}.</PhobosRadioHomes_Arrived>
   <PhobosRadioHomes_ToPrint>Someone on radio watch will print it, with {COST}.</PhobosRadioHomes_ToPrint>

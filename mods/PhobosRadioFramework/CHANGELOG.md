@@ -24,6 +24,33 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.174.0] - 2026-12-03 - Draft
+
+Data through relays: slice 7, part 2 of data over the radio (the owner, 3 Dec 2026: "Go with Slice 7, part 2, please!"). Needs D'thorga Framework 0.422.0, as before. Not yet tested in game.
+
+### Added
+
+- **Relay masts and relay posts can send data on.** A caravan or convoy standing at one presses **Fit data relay**: 15 steel and 2 components from what it carries, the same as a station's data modem. It stays
+  there, and goes with the mast if the mast is taken down or knocked down. The relay's pane says whether it sends on data or speech only. One of your stations with the **repeater** and a **data modem** does it too, with nothing more to fit.
+- **Your own homes send each other things by data radio**, with no satellite and no dish: letters, pictures, copies of books, lessons and drawings. Each home needs a station with a **data modem**, in reach of the
+  other straight or through up to two relays that send on data. At a data modem's top speed a lesson takes about 3 hours of game time and a book about 1. **Mail and data** picks the radio or a satellite, whichever is sooner, and
+  microwave before either. What has crossed stays across if the radio falls out of touch.
+- **While something crosses by data radio, a thin green line with lights shows its way on the world map.** It has the microwave links' own setting, which is now called **Show microwave links and data on the world map** (on, as before).
+
+### Changed
+
+- **Picture swaps go as data through data relays** as well as straight, so far towns with a data modem no longer mean slow-scan.
+- **Another colony's radar picture comes faster through data relays**: about every half a minute of game time at best, where tones through a speech relay bring one every 3 minutes.
+- **The mail window opens at homes joined by data radio alone**, before any satellite is researched.
+
+### Save compatibility
+
+- Safe to add. Relays standing now pass speech only until a data relay is fitted. Mail on its way to another home may change to data radio before it has left the ground, if that is sooner.
+
+### For modders
+
+- A world object of your own can take a data relay by implementing IDataRelaySite. PhobosRelayPostExtension has dataRadio. DataWays.Between gives the fastest way for data from a home to another home or a town.
+
 ## [0.173.0] - 2026-12-03 - Draft
 
 Pictures go by the link's speed: slice 7, part 1 of data over the radio (the owner, 3 Dec 2026: "Go with Slice 7, part 1, please!"). **All of it follows the setting How fast a data link

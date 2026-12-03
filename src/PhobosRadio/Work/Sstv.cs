@@ -40,7 +40,7 @@ public class JobDriver_PhobosSendSstv : JobDriver_PhobosAtDesk
         yield return GoToDesk();
         Toil send = Seated("PhobosRadio_SendSstv", begin: () =>
         {
-            SstvWay way = settlement == null ? RadioSstv.WayOf(null) : RadioSstv.WayTo(pawn.Map, settlement);
+            SstvWay way = settlement == null ? RadioSstv.WayOf(null, pawn.Map) : RadioSstv.WayTo(pawn.Map, settlement);
             (sendTicks, asData) = (way.Ticks, way.Data);
             ticksLeftThisToil = sendTicks;
             RadioSstv.NoteWay(pawn, way);
@@ -99,15 +99,15 @@ public static class SendSstvMenu
         var targets = new List<(string Label, Settlement Settlement, Pawn? Friend)>();
         if (RadioFriends.Of(pawn)?.Friend is { Dead: false, Faction: { } faction } friend
             && FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map), faction) is { } friendLink)
-            targets.Add(("PhobosRadioSstv_MenuFriend".Translate(friend.LabelShort.Named("FRIEND")).Resolve() + HowLong(friendLink), friendLink.Settlement, friend));
+            targets.Add(("PhobosRadioSstv_MenuFriend".Translate(friend.LabelShort.Named("FRIEND")).Resolve() + HowLong(friendLink, map), friendLink.Settlement, friend));
         foreach (FactionDoctorLink link in RadioDiplomacy.InReach(map).Take(6))
             targets.Add(("PhobosRadioSstv_MenuSettlement".Translate(link.Settlement.LabelCap.Named("SETTLEMENT"), link.Faction.Name.Named("FACTION")).Resolve()
-                + HowLong(link), link.Settlement, null));
+                + HowLong(link, map), link.Settlement, null));
         return targets;
     }
 
     /// <summary>"(as data, about 6 minutes)" after a target a data modem reaches (Radio 0.173.0); nothing for slow-scan.</summary>
-    static string HowLong(FactionDoctorLink link) => RadioSstv.WayOf(link) is { Data: true } way
+    static string HowLong(FactionDoctorLink link, Map map) => RadioSstv.WayOf(link, map) is { Data: true } way
         ? " " + "PhobosRadioSstv_MenuData".Translate(UnityEngine.Mathf.RoundToInt(way.Ticks * 60f / GenDate.TicksPerHour).Named("MINUTES")).Resolve() : "";
 }
 
