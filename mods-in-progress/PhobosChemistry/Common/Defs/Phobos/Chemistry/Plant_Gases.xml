@@ -86,6 +86,21 @@
     <ports>
       <li><vessel>gas</vessel><gas>PhobosGas_Hydrogen</gas><role>Gives</role><cell>(1,1)</cell><side>East</side></li>
     </ports>
+    <!-- Its own shallow well and pump (authored), so that it works on any ground and with no plumbing. -->
+    <wells>
+      <li><vessel>water</vessel><substance>PhobosMatter_Water</substance><kilogramsPerDay>20</kilogramsPerDay></li>
+    </wells>
+    <services>
+      <li>
+        <part>plates</part><costList><Steel>40</Steel><ComponentIndustrial>2</ComponentIndustrial></costList><work>2400</work><constructionSkill>7</constructionSkill><coolVessel>cell</coolVessel><coolBelow>45</coolBelow>
+      </li>
+      <li>
+        <part>cooler</part><costList><Steel>20</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1200</work><constructionSkill>5</constructionSkill>
+      </li>
+      <li>
+        <part>pump</part><costList><Steel>10</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>900</work><constructionSkill>5</constructionSkill>
+      </li>
+    </services>
   </Phobos.Framework.Plants.PhobosPlantDef>
 
   <Phobos.Framework.Plants.PhobosPlantDef>
@@ -139,5 +154,14 @@
     <ports>
       <li><vessel>gas</vessel><gas>PhobosGas_Nitrogen</gas><role>Gives</role><cell>(1,0)</cell><side>East</side></li>
     </ports>
+    <!-- Sieve pellets are an alkali and aluminium silicate: much the same things as glass. -->
+    <services>
+      <li>
+        <part>pellets</part><costList><PhobosGlassSand>20</PhobosGlassSand><PhobosPotash>10</PhobosPotash></costList><work>1500</work><constructionSkill>6</constructionSkill><whole>true</whole><givesBack>0</givesBack>
+      </li>
+      <li>
+        <part>compressor</part><costList><Steel>25</Steel><ComponentIndustrial>2</ComponentIndustrial></costList><work>1800</work><constructionSkill>6</constructionSkill>
+      </li>
+    </services>
   </Phobos.Framework.Plants.PhobosPlantDef>
 </Defs>

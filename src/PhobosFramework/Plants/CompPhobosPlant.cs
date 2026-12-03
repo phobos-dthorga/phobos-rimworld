@@ -56,10 +56,17 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     double[] readings = Array.Empty<double>();
     double demandKilowatts;
 
+    /// <summary>What the player has changed at the hatches from how they were made: a hatch by its vessel, one of its goods by the vessel and the thing.</summary>
+    List<string> switched = new();
+
     CompPowerTrader? power;
     CompPhobosBuildingUpgrades? upgrades;
 
     public CompProperties_PhobosPlant Props => (CompProperties_PhobosPlant)props;
+    /// <summary>The mending of its parts.</summary>
+    public readonly PlantMending Mending;
+
+    public CompPhobosPlant() => Mending = new PlantMending(this);
 
     /// <summary>The plant at work, or null where its Def is wrong (the log says how at startup).</summary>
     public PlantRun? Run
@@ -73,6 +80,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
 
     public IReadOnlyList<ReadingSpec> Readings => Props.plant?.plant.readings ?? (IReadOnlyList<ReadingSpec>)Array.Empty<ReadingSpec>();
     public IReadOnlyList<PlantPort> Ports => Props.plant?.ports ?? (IReadOnlyList<PlantPort>)Array.Empty<PlantPort>();
+    public IReadOnlyList<PlantHatch> Hatches => Props.plant?.hatches ?? (IReadOnlyList<PlantHatch>)Array.Empty<PlantHatch>();
     /// <summary>How often the plant has been looked at since the game was loaded: what is shown need be made again only when this changes.</summary>
     public int Looks { get; private set; }
     /// <summary>Whether it has its electricity; a building that takes none always has.</summary>
@@ -124,6 +132,20 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     /// <summary>Chooses a control's option.</summary>
     public void Choose(int control, int option) => Run?.Choose(control, option);
 
+    static string KeyOf(PlantHatch hatch, PlantGood good) => hatch.vessel + " " + good.thing!.defName;
+
+    /// <summary>Whether haulers see to this hatch by themselves.</summary>
+    public bool Keeps(PlantHatch hatch) => !switched.Contains(hatch.vessel);
+    /// <summary>Whether these goods are brought to it.</summary>
+    public bool Uses(PlantHatch hatch, PlantGood good) => good.startOff == switched.Contains(KeyOf(hatch, good));
+    public void SwitchKeeping(PlantHatch hatch) => Switch(hatch.vessel);
+    public void SwitchUse(PlantHatch hatch, PlantGood good) => Switch(KeyOf(hatch, good));
+
+    void Switch(string key)
+    {
+        if (!switched.Remove(key)) switched.Add(key);
+    }
+
     // ---- Its time ----
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
@@ -136,12 +158,17 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         if (lookedTick >= 0 && ElapsedRule.Hours(Find.TickManager.TicksGame, lookedTick, double.MaxValue) > MostHours) Run?.GoCold(SurroundingsKelvin());
         if (lookedTick < 0 || !respawningAfterLoad) lookedTick = Find.TickManager.TicksGame;
         MapRegistry<ISteadyLook>.Add(parent.Map, this);
+        MapRegistry<CompPhobosPlant>.Add(parent.Map, this);
+        MapRegistry<IBuildingWork>.Add(parent.Map, Mending);
         if (Ports.Count > 0) parent.Map.GetComponent<MapComponent_PhobosGasPipes>().Add(this);
     }
 
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
     {
         MapRegistry<ISteadyLook>.Remove(map, this);
+        MapRegistry<CompPhobosPlant>.Remove(map, this);
+        MapRegistry<IBuildingWork>.Remove(map, Mending);
+        Mending.StopWork(map);
         if (Ports.Count > 0) map.GetComponent<MapComponent_PhobosGasPipes>().Remove(this);
         base.PostDeSpawn(map, mode);
     }
@@ -158,13 +185,28 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         lookedTick = now;
         if (hours <= 0 || !parent.Spawned || Run is not { } plant) return;
         bool hasPower = HasPower;
+        foreach (PlantWell well in Props.plant!.wells)
+        {
+            if (hasPower || well.unpowered) plant.Put(plant.Spec.Vessel(well.vessel), plant.SubstanceOf(well.substance), well.kilogramsPerDay * hours / 24);
+        }
         plant.Advance(hours, SurroundingsKelvin(), hasPower);
         // With the power off it goes on asking for what it last used, so the grid does not see a works that wants nothing, start it, and fail again.
         if (hasPower) demandKilowatts = plant.Resting ? 0 : plant.Plant.Kilowatts();
         if (power != null) power.PowerOutput = -(power.Props.PowerConsumption + (float)(demandKilowatts * 1000 / PowerUnits.RealWattsPerGameWatt));
         if (plant.GivenOff != 0) GenTemperature.PushHeat(parent, (float)plant.GivenOff * Props.roomHeatPerWattSecond);
         for (int i = 0; i < readings.Length; i++) Look(plant, i);
+        Mending.Look();
         Looks++;
+    }
+
+    /// <summary>A blow to the building lands on one of its parts; a catalyst is safe in its vessel.</summary>
+    public override void PostPostApplyDamage(DamageInfo dinfo, float totalDamageDealt)
+    {
+        base.PostPostApplyDamage(dinfo, totalDamageDealt);
+        if (totalDamageDealt <= 0f || dinfo.Def == DamageDefOf.Deterioration || Run is not { } plant) return;
+        List<PartSpec> parts = plant.Spec.parts;
+        int hit = Rand.Range(0, parts.Count);
+        if (parts.Count > 0 && parts[hit].catalyst == "") plant.SetHealth(hit, PlantMendRule.AfterHit(plant.HealthOf(hit), totalDamageDealt, parent.MaxHitPoints));
     }
 
     void Look(PlantRun plant, int reading)
@@ -216,6 +258,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
             }
         }
         if (plant.WantsLighting()) text.AppendLine("PhobosPlant_WantsLighting".Translate().Resolve());
+        if (Mending.InspectLine() is { } mending) text.AppendLine(mending);
         if (parent.Spawned && Ports.Count > 0)
         {
             MapComponent_PhobosGasPipes pipes = parent.Map.GetComponent<MapComponent_PhobosGasPipes>();
@@ -234,6 +277,9 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         base.PostExposeData();
         Scribe_Values.Look(ref lookedTick, "PhobosPlant_looked", -1);
         Scribe_Values.Look(ref demandKilowatts, "PhobosPlant_demand");
+        Scribe_Collections.Look(ref switched, "PhobosPlant_switched", LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) switched ??= new List<string>();
+        Mending.ExposeData();
         List<string>? lines = Scribe.mode == LoadSaveMode.Saving && run != null ? PlantRecord.Write(run) : saved;
         Scribe_Collections.Look(ref lines, "PhobosPlant_state", LookMode.Value);
         if (Scribe.mode != LoadSaveMode.Saving) saved = lines;

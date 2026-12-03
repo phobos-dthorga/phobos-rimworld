@@ -68,12 +68,24 @@ public class PhobosPlantDef : Def
     public PlantViewSpec view = new();
     /// <summary>Where its stores join our gas pipes.</summary>
     public List<PlantPort> ports = new();
+    /// <summary>Where people bring goods and take them away, and which stores fill themselves (Framework 0.426.0).</summary>
+    public List<PlantHatch> hatches = new();
+    public List<PlantWell> wells = new();
+    /// <summary>What mending each part takes. A part with none could never be mended, so every one has it.</summary>
+    public List<PlantPartService> services = new();
 
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         foreach (string problem in PlantCheck.Problems(plant, PhobosSubstanceDef.FiguresOf, PhobosReactionDef.FiguresOf)) yield return problem;
         foreach (string problem in view.Problems(plant)) yield return problem;
+        foreach (string problem in hatches.SelectMany(hatch => hatch.ConfigErrors(plant))) yield return problem;
+        foreach (string problem in wells.SelectMany(well => well.ConfigErrors(plant))) yield return problem;
+        foreach (string problem in services.SelectMany(service => service.ConfigErrors(plant))) yield return problem;
+        foreach (PartSpec part in plant.parts)
+        {
+            if (!services.Any(service => service.part == part.key)) yield return "nothing says what mending the part " + part.key + " takes";
+        }
         foreach (PlantPort port in ports)
         {
             int vessel = plant.Vessel(port.vessel);

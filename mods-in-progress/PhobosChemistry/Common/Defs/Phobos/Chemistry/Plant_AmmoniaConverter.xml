@@ -127,5 +127,22 @@
       <li><vessel>nitrogen</vessel><gas>PhobosGas_Nitrogen</gas><role>Takes</role><cell>(-1,-1)</cell><side>West</side></li>
       <li><vessel>ammonia</vessel><gas>PhobosGas_Ammonia</gas><role>Gives</role><cell>(1,1)</cell><side>East</side></li>
     </ports>
+    <services>
+      <li>
+        <part>compressor</part><costList><Steel>40</Steel><ComponentIndustrial>3</ComponentIndustrial></costList><work>2400</work><constructionSkill>8</constructionSkill>
+      </li>
+      <li>
+        <part>circulator</part><costList><Steel>20</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1500</work><constructionSkill>7</constructionSkill>
+      </li>
+      <li>
+        <part>coil</part><costList><Steel>30</Steel></costList><work>1500</work><constructionSkill>6</constructionSkill>
+      </li>
+      <li>
+        <part>seals</part><costList><Steel>10</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1800</work><constructionSkill>8</constructionSkill><coolVessel>bed</coolVessel>
+      </li>
+      <li>
+        <part>iron</part><costList><Steel>60</Steel></costList><work>2400</work><constructionSkill>7</constructionSkill><coolVessel>bed</coolVessel><whole>true</whole><givesBack>0.75</givesBack>
+      </li>
+    </services>
   </Phobos.Framework.Plants.PhobosPlantDef>
 </Defs>

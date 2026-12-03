@@ -119,5 +119,22 @@
       <li><vessel>gas</vessel><gas>PhobosGas_CarbonDioxide</gas><role>Takes</role><cell>(-1,0)</cell><side>West</side></li>
       <li><vessel>ammonia</vessel><gas>PhobosGas_Ammonia</gas><role>Takes</role><cell>(-1,-1)</cell><side>West</side></li>
     </ports>
+    <hatches>
+      <li><vessel>sacks</vessel><substance>PhobosMatter_Urea</substance><gives>true</gives><goods><li><thing>PhobosUrea</thing></li></goods></li>
+    </hatches>
+    <services>
+      <li>
+        <part>pumps</part><costList><Steel>30</Steel><ComponentIndustrial>2</ComponentIndustrial></costList><work>1800</work><constructionSkill>7</constructionSkill>
+      </li>
+      <li>
+        <part>heaters</part><costList><Steel>20</Steel><ComponentIndustrial>2</ComponentIndustrial></costList><work>1500</work><constructionSkill>6</constructionSkill>
+      </li>
+      <li>
+        <part>valve</part><costList><Steel>20</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1500</work><constructionSkill>7</constructionSkill><coolVessel>reactor</coolVessel>
+      </li>
+      <li>
+        <part>vacuum</part><costList><Steel>15</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1200</work><constructionSkill>6</constructionSkill>
+      </li>
+    </services>
   </Phobos.Framework.Plants.PhobosPlantDef>
 </Defs>

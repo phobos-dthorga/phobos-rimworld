@@ -19,16 +19,6 @@ public static class BuildingUpgrades
     public static readonly Texture2D Icon = ContentFinder<Texture2D>.Get("Phobos/Framework/Upgrades/BuildingUpgrades", reportFailure: false)
         ?? BaseContent.BadTex;
 
-    /// <summary>The player's buildings on a map with work under way.</summary>
-    public static IEnumerable<CompPhobosBuildingUpgrades> WithOrders(Map map, Faction faction)
-    {
-        IReadOnlyList<CompPhobosBuildingUpgrades> all = MapRegistry<CompPhobosBuildingUpgrades>.On(map);
-        for (int i = 0; i < all.Count; i++)
-        {
-            if (all[i].Ordered != null && all[i].parent.Faction == faction) yield return all[i];
-        }
-    }
-
     // ---- What may be done ----
 
     /// <summary>Why this upgrade cannot be ordered now, in the player's words, or null.</summary>
@@ -90,7 +80,7 @@ public static class BuildingUpgrades
     public static void Cancel(CompPhobosBuildingUpgrades comp)
     {
         if (comp.Ordered is not { } def) return;
-        if (comp.parent.Spawned) PutDown(comp.ClearOrder(), comp.parent.Position, comp.parent.Map);
+        if (comp.parent.Spawned) BuildingWorks.PutDown(comp.ClearOrder(), comp.parent.Position, comp.parent.Map);
         else comp.ClearOrder();
         Messages.Message("PhobosUpgrade_Cancelled".Translate(def.label.Named("UPGRADE")).Resolve(), comp.parent, MessageTypeDefOf.SilentInput, historical: false);
     }
@@ -108,29 +98,18 @@ public static class BuildingUpgrades
 
     // ---- The colonists' work ----
 
-    /// <summary>Puts the carried material into the order, no more than is still wanted, and drops the rest. Returns how many went in.</summary>
-    public static int Deliver(Pawn pawn, CompPhobosBuildingUpgrades comp)
+    /// <summary>A material of the order was brought.</summary>
+    internal static void Brought(CompPhobosBuildingUpgrades comp, ThingDef what, int count)
     {
-        Thing? carried = pawn.carryTracker.CarriedThing;
-        if (carried == null) return 0;
-        int wanted = comp.Missing().Where(line => line.what == carried.def).Sum(line => line.count);
-        int moved = Mathf.Min(wanted, carried.stackCount);
-        if (moved > 0)
-        {
-            comp.AddDelivered(carried.def, moved);
-            Thing used = carried.SplitOff(moved);
-            if (!used.Destroyed) used.Destroy();
-            // The case is the upgrade's name (Framework 0.301.0), so each building's test row stands on its own upgrades.
-            string? upgrade = comp.Ordered?.defName;
-            if (Seen.Wants("framework.building-upgrade.delivered", comp.parent, upgrade))
-                Seen.Note("framework.building-upgrade.delivered", comp.parent, carried.def.label + " x" + moved, upgrade);
-        }
-        if (pawn.carryTracker.CarriedThing != null) pawn.carryTracker.TryDropCarriedThing(pawn.Position, ThingPlaceMode.Near, out _);
-        return moved;
+        comp.AddDelivered(what, count);
+        // The case is the upgrade's name (Framework 0.301.0), so each building's test row stands on its own upgrades.
+        string? upgrade = comp.Ordered?.defName;
+        if (Seen.Wants("framework.building-upgrade.delivered", comp.parent, upgrade))
+            Seen.Note("framework.building-upgrade.delivered", comp.parent, what.label + " x" + count, upgrade);
     }
 
     /// <summary>A colonist's work on the order this tick; returns true when it is done.</summary>
-    public static bool Work(Pawn pawn, CompPhobosBuildingUpgrades comp, float amount)
+    internal static bool Work(CompPhobosBuildingUpgrades comp, float amount)
     {
         if (!comp.ReadyForWork) return false;
         comp.AddWork(amount);
@@ -153,7 +132,7 @@ public static class BuildingUpgrades
                 int back = BuildingUpgradeRule.Refund(count, def.refundShare);
                 if (back > 0) refund[what] = back;
             }
-            if (comp.parent.Spawned) PutDown(refund, comp.parent.Position, comp.parent.Map);
+            if (comp.parent.Spawned) BuildingWorks.PutDown(refund, comp.parent.Position, comp.parent.Map);
             Messages.Message("PhobosUpgrade_Removed".Translate(def.label.Named("UPGRADE"), comp.parent.LabelShort.Named("BUILDING")).Resolve(),
                 comp.parent, MessageTypeDefOf.PositiveEvent, historical: false);
             Seen.Note("framework.building-upgrade.removed", comp.parent, def.label, def.defName);
@@ -162,22 +141,6 @@ public static class BuildingUpgrades
         Messages.Message("PhobosUpgrade_Fitted".Translate(def.label.Named("UPGRADE"), comp.parent.LabelShort.Named("BUILDING")).Resolve(),
             comp.parent, MessageTypeDefOf.PositiveEvent, historical: false);
         Seen.Note("framework.building-upgrade.fitted", comp.parent, def.label, variant: def.defName);
-    }
-
-    /// <summary>Puts materials down beside a place, as stacks.</summary>
-    public static void PutDown(Dictionary<ThingDef, int> materials, IntVec3 at, Map map)
-    {
-        foreach (KeyValuePair<ThingDef, int> line in materials)
-        {
-            int left = line.Value;
-            while (left > 0)
-            {
-                Thing thing = ThingMaker.MakeThing(line.Key, GenStuff.DefaultStuffFor(line.Key));
-                thing.stackCount = Mathf.Min(left, line.Key.stackLimit);
-                left -= thing.stackCount;
-                GenPlace.TryPlaceThing(thing, at, map, ThingPlaceMode.Near);
-            }
-        }
     }
 
     // ---- Words ----

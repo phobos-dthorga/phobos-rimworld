@@ -6,7 +6,7 @@
     Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades; each upgrade is a Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef in
     the folder of the mod whose building it fits. Builders bring the materials and do the work, as for a frame, under Construction: just
     after the game's own "deliver resources to frames" and "construct" (authored). With no upgrade ordered on a map, both are skipped at
-    once. Not yet tested in game.
+    once. Since Framework 0.426.0 the same two jobs mend the parts of a building with a plant in it. Not yet tested in game.
   -->
   <JobDef>
     <defName>PhobosFramework_DeliverUpgradeMaterials</defName>
@@ -24,7 +24,7 @@
 
   <WorkGiverDef>
     <defName>PhobosFramework_DeliverUpgradeMaterials</defName>
-    <label>bring materials for building upgrades</label>
+    <label>bring materials for upgrades and mending</label>
     <giverClass>Phobos.Framework.Upgrades.WorkGiver_PhobosDeliverUpgradeMaterials</giverClass>
     <workType>Construction</workType>
     <verb>bring materials for</verb>
@@ -37,11 +37,11 @@
 
   <WorkGiverDef>
     <defName>PhobosFramework_FitBuildingUpgrade</defName>
-    <label>fit building upgrades</label>
+    <label>fit upgrades and mend machines' parts</label>
     <giverClass>Phobos.Framework.Upgrades.WorkGiver_PhobosFitBuildingUpgrade</giverClass>
     <workType>Construction</workType>
-    <verb>fit an upgrade to</verb>
-    <gerund>fitting an upgrade to</gerund>
+    <verb>work on</verb>
+    <gerund>working on</gerund>
     <priorityInType>45</priorityInType>
     <requiredCapacities>
       <li>Manipulation</li>

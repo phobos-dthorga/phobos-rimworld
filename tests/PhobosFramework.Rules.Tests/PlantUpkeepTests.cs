@@ -1,0 +1,164 @@
+using System.Linq;
+using Xunit;
+
+namespace Phobos.Framework.Rules.Tests;
+
+/// <summary>What people carry to a plant and away, and the mending of its parts.</summary>
+public class PlantUpkeepTests
+{
+    [Theory]
+    [InlineData(22, 22, 1)]
+    [InlineData(21.9999999, 22, 1)]
+    [InlineData(21.5, 22, 0)]
+    [InlineData(100, 22, 4)]
+    [InlineData(-1, 22, 0)]
+    [InlineData(10, 0, 0)]
+    public void Only_whole_things_go_in(double room, double each, int fits) => Assert.Equal(fits, PlantGoodsRule.Whole(room, each));
+
+    [Fact]
+    public void More_is_brought_once_a_store_is_low_enough()
+    {
+        Assert.False(PlantGoodsRule.WorthBringing(70, 30, 1.5, 0.6, forced: false));
+        Assert.True(PlantGoodsRule.WorthBringing(60, 40, 1.5, 0.6, forced: false));
+        Assert.True(PlantGoodsRule.WorthBringing(70, 30, 1.5, 0.6, forced: true));
+        Assert.False(PlantGoodsRule.WorthBringing(80, 20, 22, 0.9, forced: true));
+    }
+
+    [Fact]
+    public void A_bin_is_emptied_by_the_load_or_when_it_is_full()
+    {
+        Assert.False(PlantGoodsRule.WorthEmptying(6, 50, 1, 10, forced: false));
+        Assert.True(PlantGoodsRule.WorthEmptying(6, 50, 1, 10, forced: true));
+        Assert.True(PlantGoodsRule.WorthEmptying(10, 46, 1, 10, forced: false));
+        Assert.True(PlantGoodsRule.WorthEmptying(6, 0.5, 1, 10, forced: false));
+        Assert.False(PlantGoodsRule.WorthEmptying(0.5, 0, 1, 10, forced: true));
+    }
+
+    [Fact]
+    public void Mending_takes_what_is_worn_and_never_less_for_being_done_often()
+    {
+        Assert.Equal(10, PlantMendRule.Needs(25, 0.6, whole: false));
+        Assert.Equal(25, PlantMendRule.Needs(25, 0, whole: false));
+        Assert.Equal(0, PlantMendRule.Needs(25, 1, whole: false));
+        Assert.Equal(25, PlantMendRule.Needs(25, 0.6, whole: true));
+        foreach (int count in new[] { 1, 2, 3, 25 })
+        {
+            Assert.True(2 * PlantMendRule.Needs(count, 0.5, false) >= PlantMendRule.Needs(count, 0, false));
+            Assert.True(4 * PlantMendRule.Needs(count, 0.75, false) >= PlantMendRule.Needs(count, 0, false));
+        }
+        Assert.Equal(400, PlantMendRule.Work(1000, 0.6, false), 6);
+        Assert.Equal(1000 * PlantMendRule.LeastWork, PlantMendRule.Work(1000, 0.99, false), 6);
+        Assert.Equal(1000, PlantMendRule.Work(1000, 0.99, true), 6);
+        Assert.Equal(45, PlantMendRule.GivesBack(60, 0.75));
+        Assert.Equal(0, PlantMendRule.GivesBack(10, 0));
+    }
+
+    [Fact]
+    public void A_blow_takes_a_share_of_one_part()
+    {
+        Assert.Equal(0.8, PlantMendRule.AfterHit(1, 20, 200), 9);
+        Assert.Equal(0, PlantMendRule.AfterHit(0.1, 200, 200), 9);
+        Assert.Equal(0.7, PlantMendRule.AfterHit(0.7, 0, 200), 9);
+    }
+
+    [Fact]
+    public void The_part_asked_for_comes_first_then_the_most_worn_and_a_hot_one_holds_up_nobody()
+    {
+        double[] health = { 0.4, 0.2, 0.9, 1 };
+        int Next(int asked = -1, int left = -1, int hot = -1, double above = 0.5) =>
+            PlantMendRule.Next(health.Length, part => health[part], part => part == asked, part => part == left, part => part != hot, above);
+        Assert.Equal(1, Next());
+        Assert.Equal(2, Next(asked: 2));
+        Assert.Equal(1, Next(asked: 3));
+        Assert.Equal(0, Next(left: 1));
+        Assert.Equal(0, Next(hot: 1));
+        Assert.Equal(0, Next(asked: 1, hot: 1));
+        Assert.Equal(-1, Next(above: 0));
+        Assert.Equal(1, Next(asked: 1, above: 0));
+    }
+
+    [Fact]
+    public void Goods_go_in_as_far_as_there_is_room_and_come_out_with_their_wet()
+    {
+        PlantRun kiln = ShippedPlants.Make("PhobosPlant_LimeKiln");
+        int wood = kiln.Spec.Vessel("wood"), log = kiln.SubstanceOf("PhobosMatter_Wood");
+        (double held, double room) = kiln.Stock(wood, log);
+        Assert.Equal(0, held);
+        Assert.InRange(room, 55, 75);
+        Assert.Equal(30, kiln.Put(wood, log, 30), 6);
+        Assert.Equal(room - 30, kiln.Put(wood, log, 1000), 6);
+        Assert.Equal(0, kiln.Put(wood, log, 1), 6);
+
+        PlantRun works = ShippedPlants.Make("PhobosPlant_UreaWorks");
+        int sacks = works.Spec.Vessel("sacks"), urea = works.SubstanceOf("PhobosMatter_Urea"), water = works.SubstanceOf("PhobosMatter_Water");
+        works.Put(sacks, urea, 20);
+        works.Put(sacks, water, 4);
+        Assert.Equal(5, works.Shovel(sacks, urea, 5), 6);
+        Assert.Equal(15, works.Stock(sacks, urea).held, 6);
+        Assert.Equal(3, works.Stock(sacks, water).held, 6);
+        Assert.Equal(15, works.Shovel(sacks, urea, 100), 6);
+    }
+
+    [Fact]
+    public void Every_shipped_part_can_be_mended_and_every_hatch_is_on_a_store_of_its_plant()
+    {
+        Assert.All(ShippedPlants.Plants, plant =>
+        {
+            Assert.Equal(plant.Value.parts.Select(part => part.key).OrderBy(key => key), ShippedPlants.Services[plant.Key].Select(service => service.part).OrderBy(key => key));
+            Assert.All(ShippedPlants.Services[plant.Key], service => Assert.True(service.cools == "" || plant.Value.Vessel(service.cools) >= 0, plant.Key + " waits for " + service.cools));
+            // A catalyst is changed, never mended, and is in the heat of its vessel.
+            Assert.All(plant.Value.parts.Where(part => part.catalyst != ""), part =>
+                Assert.Contains((part.key, part.catalyst, true), ShippedPlants.Services[plant.Key]));
+            Assert.All(ShippedPlants.Hatches[plant.Key], hatch =>
+            {
+                Assert.True(plant.Value.vessels[plant.Value.Vessel(hatch.vessel)].store);
+                Assert.Contains(hatch.substance, plant.Value.substances);
+            });
+        });
+    }
+
+    /// <summary>
+    /// The kiln as a colony keeps it, by the hatches' own rules: logs and chunks in when it is low, lime out by the load, and the fire lit once. It is the whole of a kiln's
+    /// keep, and so the figures the guide may give.
+    /// </summary>
+    [Fact]
+    public void A_kiln_kept_by_hand_runs_for_days_on_about_twenty_logs_and_a_chunk_and_a_bit()
+    {
+        PlantRun kiln = ShippedPlants.Make("PhobosPlant_LimeKiln");
+        int wood = kiln.Spec.Vessel("wood"), stone = kiln.Spec.Vessel("stone"), bin = kiln.Spec.Vessel("lime");
+        int log = kiln.SubstanceOf("PhobosMatter_Wood"), lump = kiln.SubstanceOf("PhobosMatter_Limestone"), lime = kiln.SubstanceOf("PhobosMatter_Quicklime");
+        int logs = 0, chunks = 0, sacks = 0, lit = 0;
+        for (int look = 0; look < 8 * 240; look++)
+        {
+            if (look == 2 * 240) logs = chunks = sacks = 0;
+            Bring(wood, log, 1.5, ref logs);
+            Bring(stone, lump, 22, ref chunks);
+            (double held, double room) = kiln.Stock(bin, lime);
+            if (PlantGoodsRule.WorthEmptying(held, room, 1, 10, false)) sacks += (int)(kiln.Shovel(bin, lime, PlantGoodsRule.Whole(held, 1)) + 0.5);
+            if (kiln.WantsLighting())
+            {
+                kiln.Light();
+                lit++;
+            }
+            kiln.Advance(0.1, PlantSpec.Kelvin(15), true);
+            // The pipe takes the gas away.
+            kiln.VesselOf("gas").Moles[kiln.SubstanceOf("PhobosMatter_CarbonDioxide")] = 0;
+        }
+        Assert.Equal(1, lit);
+        Assert.InRange(logs / 6.0, 17, 23);
+        Assert.InRange(chunks / 6.0, 1, 1.6);
+        Assert.InRange(sacks / 6.0, 13, 17);
+
+        void Bring(int vessel, int substance, double each, ref int count)
+        {
+            (double held, double room) = kiln.Stock(vessel, substance);
+            while (PlantGoodsRule.WorthBringing(held, room, each, 0.6, false))
+            {
+                int fits = each > 10 ? 1 : PlantGoodsRule.Whole(room, each);
+                kiln.Put(vessel, substance, fits * each);
+                count += fits;
+                (held, room) = kiln.Stock(vessel, substance);
+            }
+        }
+    }
+}

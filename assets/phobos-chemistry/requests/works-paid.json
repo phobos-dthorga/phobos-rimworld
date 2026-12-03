@@ -7,7 +7,8 @@
   "width": 1536,
   "height": 1024,
   "seeds": [
-   1
+   1,
+   2
   ],
   "references": [
    {
@@ -32,7 +33,8 @@
   "width": 1536,
   "height": 1024,
   "seeds": [
-   1
+   1,
+   2
   ],
   "references": [
    {
@@ -57,7 +59,9 @@
   "width": 1536,
   "height": 1024,
   "seeds": [
-   1
+   1,
+   2,
+   3
   ],
   "references": [
    {
@@ -72,7 +76,7 @@
    "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 3 Dec 2026 by card (\"Up to US$5, all four\")",
    "note": "an upgrade goes on the empty square, or over the part it changes"
   },
-  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a colony's AIR SEPARATOR, which parts nitrogen from the air with beds of white sieve pellets. Image 1 is our approved lime kiln of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nLandscape canvas, three wide by two high, plain pure white background, the machine filling about 92 percent of it, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs. THREE dominant shapes on it: (1) CENTRE: the TWO round domed tops of a pair of tall equal pressure towers standing side by side, seen from straight above as two large pale cream-grey steel circles, each with a ring of bolts and a round flange in its middle, joined by a short pipe with a square valve block between them. (2) LEFT: an AIR COMPRESSOR: a ribbed steel motor body joined to a round casing, with a round drum-shaped air filter with pleats beside it. (3) LOWER RIGHT: the long rounded top of a small horizontal gas tank, muted green, with a capped pipe flange pointing right at the right edge. TOP RIGHT: an EMPTY square of concrete with four bolt studs, where something can be added later.\n\nMaterials: pale cream-grey towers, worn grey steel, one muted green tank, pale concrete, one small faded safety-orange band on the pipe flange.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a colony's AIR SEPARATOR, which parts nitrogen from the air with beds of white sieve pellets. Image 1 is our approved lime kiln of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nLandscape canvas, three wide by two high, plain pure white background, the machine filling about 92 percent of it, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs. THREE dominant shapes on it: (1) CENTRE: the TWO round domed tops of a pair of tall equal pressure towers standing side by side, seen from straight above as two large pale cream-grey steel circles, each with a ring of bolts and a round flange in its middle, joined by a short pipe with a square valve block between them. Each tower is ONE PERFECT CIRCLE: only its round top is seen, with no side wall, skirt, legs or feet below it. (2) LEFT: an AIR COMPRESSOR: a ribbed steel motor body joined to a round casing, with a round drum-shaped air filter with pleats beside it. (3) LOWER RIGHT: the long rounded top of a small horizontal gas tank, muted green, with a capped pipe flange pointing right at the right edge. TOP RIGHT: an EMPTY square of concrete with four bolt studs, where something can be added later.\n\nMaterials: pale cream-grey towers, worn grey steel, one muted green tank, pale concrete, one small faded safety-orange band on the pipe flange.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
  },
  {
   "name": "air-separator-cutaway",
@@ -82,7 +86,8 @@
   "width": 1536,
   "height": 1024,
   "seeds": [
-   1
+   1,
+   2
   ],
   "references": [
    {
@@ -107,7 +112,9 @@
   "width": 1024,
   "height": 1024,
   "seeds": [
-   1
+   1,
+   2,
+   3
   ],
   "references": [
    {
@@ -122,7 +129,7 @@
    "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 3 Dec 2026 by card (\"Up to US$5, all four\")",
    "note": "an upgrade goes on the empty square, or over the part it changes"
   },
-  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a colony's AMMONIA CONVERTER, where hydrogen and nitrogen go round a hot iron bed under great pressure and turn to ammonia. Image 1 is our approved lime kiln of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nSquare canvas, plain pure white background, the machine filling about 92 percent of it, squarish, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs. FOUR dominant shapes on it: (1) UPPER LEFT, the largest: the massive round head of an upright high-pressure CONVERTER, seen from straight above as a very thick dark steel disc with a ring of sixteen huge bolts and nuts and a thick pipe flange in its middle, with a collar of pale quilted heat lagging round it. (2) UPPER RIGHT: the smaller round head of the COLD SEPARATOR, pale blue-grey steel with eight bolts. A thick pipe joins the two heads in a smooth arch across the top. (3) LOWER LEFT: the heavy block of a two-cylinder COMPRESSOR lying left to right, with ribbed cylinders at each end and a big spoked flywheel seen edge on. (4) LOWER RIGHT: a small round circulating pump on the return pipe, and an EMPTY square of concrete with four bolt studs, where something can be added later. Two capped pipe flanges point left at the left edge and one points right at the right edge.\n\nMaterials: dark forged steel, worn grey steel, pale lagging, one pale blue-grey vessel head, pale concrete, one small faded safety-orange band on the right flange.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a colony's AMMONIA CONVERTER, where hydrogen and nitrogen go round a hot iron bed under great pressure and turn to ammonia. Image 1 is our approved lime kiln of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nSquare canvas, plain pure white background, the machine filling about 92 percent of it, squarish, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs. FOUR dominant shapes on it: (1) UPPER LEFT, the largest: the massive round head of an upright high-pressure CONVERTER, seen from straight above as a very thick dark steel disc with a ring of sixteen huge bolts and nuts and a thick pipe flange in its middle, with a collar of pale quilted heat lagging round it. (2) UPPER RIGHT: the smaller round head of the COLD SEPARATOR, pale blue-grey steel with eight bolts. ONE thick pipe starts ON TOP of the converter, at the flange in the exact middle of its disc, runs straight right over the bolts and ends at a flange in the exact middle of the cold separator's disc. Both heads are PERFECT CIRCLES: only their round tops are seen, with no side walls. (3) LOWER LEFT: the heavy block of a two-cylinder COMPRESSOR lying left to right, with ribbed cylinders at each end and, along its bottom side, its flywheel seen from straight above, exactly edge on, as one plain narrow flat steel bar with rounded ends, no spokes and no oval. (4) LOWER RIGHT: a small round circulating pump on the return pipe, and an EMPTY square of concrete with four bolt studs, where something can be added later. Two capped pipe flanges point left at the left edge and one points right at the right edge.\n\nMaterials: dark forged steel, worn grey steel, pale lagging, one pale blue-grey vessel head, pale concrete, one small faded safety-orange band on the right flange.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
  },
  {
   "name": "ammonia-converter-cutaway",
@@ -132,7 +139,8 @@
   "width": 1536,
   "height": 1024,
   "seeds": [
-   1
+   1,
+   2
   ],
   "references": [
    {
@@ -157,7 +165,9 @@
   "width": 1024,
   "height": 1024,
   "seeds": [
-   1
+   1,
+   2,
+   3
   ],
   "references": [
    {
@@ -172,7 +182,7 @@
    "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 3 Dec 2026 by card (\"Up to US$5, all four\")",
    "note": "an upgrade goes on the empty square, or over the part it changes"
   },
-  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a colony's UREA WORKS, where ammonia and carbon dioxide join under pressure to a melt that is dried to white urea. Image 1 is our approved lime kiln of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nSquare canvas, plain pure white background, the machine filling about 92 percent of it, squarish, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs dusted with white. FOUR dominant shapes on it: (1) UPPER LEFT: the thick round head of an upright REACTOR, dark steel with a ring of twelve big bolts and a collar of pale quilted heat lagging. (2) UPPER RIGHT: the smaller round head of the STRIPPER column, stainless steel, joined to the reactor by two parallel pipes. (3) LOWER RIGHT, the largest: a wide round open DRYING PAN of bright stainless steel with a rolled rim, seen from straight above, EMPTY and clean inside with a flat dark grey floor, and a short spout at its bottom edge that leans over a square open steel BIN. The bin is empty. (4) LOWER LEFT: two small pumps side by side with ribbed motors, with two capped pipe flanges pointing left at the left edge.\n\nMaterials: bright stainless steel, dark forged steel, worn grey steel, pale lagging, pale concrete, one small faded safety-orange band on one pump.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a colony's UREA WORKS, where ammonia and carbon dioxide join under pressure to a melt that is dried to white urea. Image 1 is our approved lime kiln of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nSquare canvas, plain pure white background, the machine filling about 92 percent of it, squarish, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs dusted with white. FOUR dominant shapes on it: (1) UPPER LEFT: the thick round head of an upright REACTOR, dark steel with a ring of twelve big bolts and a collar of pale quilted heat lagging. (2) UPPER RIGHT: the smaller round head of the STRIPPER column, stainless steel, joined to the reactor by two parallel pipes. (3) LOWER RIGHT, the largest: the wide round LID of a closed DRYING PAN of bright stainless steel, a PERFECT CIRCLE seen from straight above, with a ring of bolts, one large round dark glass window in its middle, and a small round VACUUM PUMP on its upper right joined to the lid by a short pipe. A short closed chute at its bottom edge leads into a square open steel BIN. The bin is empty. No pipe or flange touches the right edge of the picture. (4) LOWER LEFT: two small pumps side by side with ribbed motors, with two capped pipe flanges pointing left at the left edge.\n\nMaterials: bright stainless steel, dark forged steel, worn grey steel, pale lagging, pale concrete, one small faded safety-orange band on one pump.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
  },
  {
   "name": "urea-works-cutaway",
@@ -182,7 +192,9 @@
   "width": 1536,
   "height": 1024,
   "seeds": [
-   1
+   1,
+   2,
+   3
   ],
   "references": [
    {
@@ -197,6 +209,6 @@
    "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 3 Dec 2026 by card (\"Up to US$5, all four\")",
    "note": "the hollow spaces are asked for in flat pure magenta, so a script can find them exactly and clear them for the live layers"
   },
-  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nCreate an ORIGINAL illustration of a colony's UREA WORKS, where ammonia and carbon dioxide join under pressure to a melt that is dried to white urea, cut open so that its inside can be seen. Image 1 is our approved lime kiln of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, plain pure white background, the machine filling about 92 percent of the width and height. Three vessels step down from left to right. LEFT: a tall upright REACTOR cut open, with thick dark forged steel walls, a bolted lid with big nuts, a jacket of pale quilted lagging, and one tall straight empty hollow; at its left foot two small closed PUMPS with ribbed motors, fed by two thin pipes from the left edge of the picture. CENTRE: the STRIPPER, an upright stainless steel vessel with thinner walls, half as tall as the reactor and cut open, with one straight empty hollow and one thin zigzag heating tube low in it; a pipe with a heavy closed let-down valve joins the reactor's foot to its side, and another pipe rises from its top and goes back left into the reactor's upper side. RIGHT: a WIDE LOW DRYING PAN with a lid, stainless steel, cut open, with one wide flat empty hollow and a heating plate under its floor; a pipe with a small closed valve comes to it from the stripper's foot, and from its lid a pipe rises to a small closed round VACUUM PUMP on a bracket at upper right whose short outlet is open at its top. UNDER the pan's right end a short spout opens over a square steel BIN, cut open, with an empty hollow. The pan stands on steel legs high enough for the bin. All of it stands on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the tall hollow of the reactor, the hollow of the stripper, the wide flat hollow of the pan, and the hollow of the bin. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: dark forged steel, bright stainless steel, worn grey steel with bolted flanges, pale quilted lagging, pale concrete dusted with white, one small faded safety-orange band on one pump. Rich, careful detail in the nuts, flanges and lagging.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object."
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nCreate an ORIGINAL illustration of a colony's UREA WORKS, where ammonia and carbon dioxide join under pressure to a melt that is dried to white urea, cut open so that its inside can be seen. Image 1 is our approved lime kiln of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, plain pure white background, the machine filling about 92 percent of the width and height. Three vessels step down from left to right. LEFT: a tall upright REACTOR cut open, with thick dark forged steel walls, a bolted lid with big nuts, a jacket of pale quilted lagging, and one tall straight empty hollow; at its left foot two small closed PUMPS with ribbed motors, fed by two thin pipes from the left edge of the picture. CENTRE: the STRIPPER, an upright stainless steel vessel with thinner walls, half as tall as the reactor and cut open, with one straight empty hollow and one thin zigzag heating tube low in it; a pipe with a heavy closed let-down valve joins the reactor's foot to its side, and another pipe rises from its top and goes back left into the reactor's upper side. RIGHT: a WIDE LOW DRYING PAN with a lid, stainless steel, cut open, with one wide flat empty hollow and a heating plate under its floor; ONE unbroken pipe leaves the stripper's foot, passes a small closed valve, turns straight UP between the stripper and the pan, turns right above the pan and goes down through the pan's LID at its left end, so that it plainly opens into the pan; and from the right end of its lid a pipe rises to a small closed round VACUUM PUMP on a bracket at upper right whose short outlet is open at its top. UNDER the pan's right end a short spout opens over a square steel BIN, cut open, with an empty hollow. The pan stands on steel legs high enough for the bin. All of it stands on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the tall hollow of the reactor, the hollow of the stripper, the wide flat hollow of the pan, and the hollow of the bin. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: dark forged steel, bright stainless steel, worn grey steel with bolted flanges, pale quilted lagging, pale concrete dusted with white, one small faded safety-orange band on one pump. Rich, careful detail in the nuts, flanges and lagging.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object."
  }
 ]

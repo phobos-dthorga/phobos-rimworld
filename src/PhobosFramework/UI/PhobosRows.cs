@@ -131,6 +131,9 @@ public static class PhobosRows
         return !lit && Widgets.ButtonInvisible(rect);
     }
 
+    /// <summary>One button that is on or off by itself, lit while on (Framework 0.426.0). True when the player presses it, either way.</summary>
+    public static bool Switch(Rect rect, string label, bool on, string? tip = null) => Toggle(rect, label, on, tip) || (on && Widgets.ButtonInvisible(rect));
+
     /// <summary>A figure in a small dark tile, its label in tiny capitals above it (Framework 0.394.0): the link sheet's margin, distance and
     /// the like.</summary>
     public static void Tile(Rect rect, string label, string value, Color valueColour, string? tip = null)

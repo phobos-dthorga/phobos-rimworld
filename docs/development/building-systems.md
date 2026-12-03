@@ -1,7 +1,7 @@
 # Building systems: works with parts, heat and real reactions (3 Dec 2026)
 
 **Status (3 Dec 2026):** the sums are built (D'thorga Framework 0.421.0), so are the plants, their parts' wear and the comp that runs one on a building (0.423.0),
-so is the building's window, with the kiln's live picture (0.424.0), and so are the gas pipes between them (0.425.0). D'thorga Chemistry's five plants are data. **No building uses them yet**, nothing is installed, and nothing is tested in game. The owner chose how the window
+so is the building's window, with the kiln's live picture (0.424.0), so are the gas pipes between them (0.425.0), and so is the work of people's hands at them (0.426.0). D'thorga Chemistry's five plants are data. **No building uses them yet**, nothing is installed, and nothing is tested in game. The owner chose how the window
 looks ([below](#the-owners-choices)).
 
 **The owner's words**, 3 Dec 2026: "While working with the chemistry side-of-things, I want buildings to act similarly to our vehicles and their sub-systems so we
@@ -190,6 +190,30 @@ out by hand but where each space is. White closed in between the shaft and its p
 **What is authored in it, by eye:** a thing begins to glow at about 380 °C and is white at about 1,180 °C, which is cooler than the eye would have it; the lumps of one heap
 differ by up to 85 °C either way in sight, though the sums know one heat for the whole heap; and an atom's size and the number of rings are for seeing, not for measuring.
 
+## What people do at one
+
+**Built** (Framework 0.426.0) [code], and not yet seen in the game. All of it goes on by itself, and the player may stop or steer each piece in the window.
+
+| Work | Who does it | How it goes |
+| --- | --- | --- |
+| **Bringing goods** | Haulers, and lifters | A store is filled once it is down to 60% [A]. The player can stop it, and choose what is brought: limestone to begin with, marble only when told |
+| **Emptying a bin** | Haulers, and lifters | By ten at a time, or when it is full [A]. What else lies in the bin comes out with it, so wet urea takes its water along |
+| **Lighting the fire** | Basic work | Whenever it is out, has fuel, and is not set to "out" |
+| **Mending a part** (BS5) | Builders | By themselves below 50% [A] (the player may choose 25%, 75% or "when told"), or when asked; the part asked for first, then the most worn |
+
+- **Mending takes the share that is worn**, rounded up, so mending often is never cheaper. **A catalyst or a bed of sieve pellets is changed whole**; the old iron gives three
+  quarters of its metal back [A].
+- **Some parts must cool first** [A]: the kiln's grate and firebrick, the hydrogen cell's plates, the converter's seals and iron, the urea works' valve. They wait for their
+  vessel to fall below 60 °C (the cell below 45 °C) and hold up no other part meanwhile. So a kiln is let go cold now and then, and each cold start cracks its brick a little
+  more: mend it in one go.
+- **A blow to the building lands on one of its parts** (BS4's third way): twice the share of hit points it took [A]. A catalyst is safe in its vessel.
+- **The same jobs fit upgrades and mend parts.** Both are one kind of work on a standing building (`IBuildingWork`), so the next such thing needs no new job.
+- **The hydrogen cell has its own shallow well** [A], 20 kg of water a day, about four times what it splits, so it works on any ground. Dubs Bad Hygiene's pipes instead of it, where that
+  mod is there, are left for later.
+
+**What a kiln eats in a day, kept so** [run, in the tests]: about 20 logs and a chunk and a quarter of limestone, for about 15 kg of quicklime. **A log stands for 1.5 kg of dry
+wood** [A], more than the game's own weight for it; by the game's weight it would be 75 logs.
+
 ## Cost to run
 
 | Work | How often | Cost |
@@ -221,7 +245,7 @@ brings its own buildings, pictures and people. The Defs, the comp and the window
 | --- | --- | --- |
 | **1. The sums** | Substances, reactions, vessels, devices, with their tests | **Built** (Framework 0.421.0) |
 | **2. The Defs and the comp** | BS1, BS2, BS13; the tests read the shipped XML; Chemistry's 14 substances, 8 reactions and 5 plants, with their sources | **Built** (0.423.0) |
-| **3. Parts and readings** | BS3, BS4, BS6 and BS7 are in the sums, and each reading keeps its stage and two days. Left: mending and service (BS5), the building's log, alerts (BS8) | Part built |
+| **3. Parts and readings** | BS3, BS4, BS6 and BS7 are in the sums, and each reading keeps its stage and two days. Mending, goods and lighting are [built](#what-people-do-at-one) (0.426.0). Left: the building's log and alerts (BS8) | Part built |
 | **4. The window** | BS9, BS10 | **Built** (0.424.0) for the kiln. The other four plants have their figures there and no picture yet |
 | **5. Pipes** | BS12 ([as CH2](chemistry.md#our-own-gas-pipes-ch2)) | **Built** (0.425.0): the pipe, the pipe under the floor, four gases and the five plants' ports. Left: the gas holder and the valve |
 | **6. The five buildings** | With their pictures, upgrades, sounds, parts bills and research, as one install with the [care steps in Farming](chemistry.md#an-order-of-slices-agents-default) | One test list for the owner |

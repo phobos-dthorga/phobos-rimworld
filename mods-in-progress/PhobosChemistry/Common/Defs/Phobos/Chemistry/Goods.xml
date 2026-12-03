@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What the works make. These move to D'thorga Framework before the mod is installed, so that Farming can buy and use them with no works at all
+       (docs/development/chemistry.md); they wait here until their pictures are drawn. Prices are authored. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosQuicklime</defName>
+    <label>quicklime</label>
+    <description>Limestone with its gas burned out of it, in white lumps. It sweetens sour soil. It also takes up water fiercely and grows hot as it does, so keep it dry.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Goods/Quicklime</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <soundInteract>Stone_Drop</soundInteract>
+    <soundDrop>Stone_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <MarketValue>2.5</MarketValue>
+      <Mass>1</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>4</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosUrea</defName>
+    <label>urea</label>
+    <description>White pellets, nearly half of them nitrogen by weight. The strongest solid feed there is for a crop, and safe to keep: it does not explode. Rain washes it away.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Goods/Urea</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <soundInteract>Standard_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <MarketValue>6</MarketValue>
+      <Mass>1</Mass>
+      <Flammability>0.2</Flammability>
+      <DeteriorationRate>6</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+</Defs>

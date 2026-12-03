@@ -149,5 +149,34 @@
     <ports>
       <li><vessel>gas</vessel><gas>PhobosGas_CarbonDioxide</gas><role>Gives</role><cell>(1,0)</cell><side>East</side></li>
     </ports>
+    <!-- A log stands for 1.5 kg of dry wood, not the game's 0.4 (authored): a whole tree weighs more than the game's logs from it. Marble is limestone that has been
+         squeezed and baked, and burns to the same lime. -->
+    <hatches>
+      <li><vessel>wood</vessel><substance>PhobosMatter_Wood</substance><goods><li><thing>WoodLog</thing><kilograms>1.5</kilograms></li></goods></li>
+      <li>
+        <vessel>stone</vessel><substance>PhobosMatter_Limestone</substance>
+        <goods>
+          <li><thing>ChunkLimestone</thing></li>
+          <li><thing>BlocksLimestone</thing></li>
+          <li><thing>ChunkMarble</thing><startOff>true</startOff></li>
+          <li><thing>BlocksMarble</thing><startOff>true</startOff></li>
+        </goods>
+      </li>
+      <li><vessel>lime</vessel><substance>PhobosMatter_Quicklime</substance><gives>true</gives><goods><li><thing>PhobosQuicklime</thing></li></goods></li>
+    </hatches>
+    <services>
+      <li>
+        <part>grate</part><costList><Steel>25</Steel></costList><work>1200</work><constructionSkill>4</constructionSkill><coolVessel>fire</coolVessel>
+      </li>
+      <li>
+        <part>lining</part><costList><PhobosGlassSand>40</PhobosGlassSand></costList><work>3000</work><constructionSkill>5</constructionSkill><coolVessel>fire</coolVessel>
+      </li>
+      <li>
+        <part>blower</part><costList><Steel>15</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1200</work><constructionSkill>5</constructionSkill>
+      </li>
+      <li>
+        <part>gate</part><costList><Steel>20</Steel></costList><work>900</work><constructionSkill>4</constructionSkill>
+      </li>
+    </services>
   </Phobos.Framework.Plants.PhobosPlantDef>
 </Defs>

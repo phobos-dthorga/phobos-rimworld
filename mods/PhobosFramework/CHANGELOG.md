@@ -16,6 +16,34 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.426.0] - 2026-12-03 - Draft
+
+People's hands at a machine, for D'thorga Chemistry, which is being built. No building uses it yet. Not yet tested in game.
+
+### Added
+
+- **Haulers feed a machine and empty its bin by themselves**, mechanoid lifters too. Its window has a row for each store, with a button to stop that and, where there is a choice, one for each thing
+  that may be brought.
+- **A fire that has gone out is lit again** by whoever does basic work, as long as it has fuel and is not set to out.
+- **Builders mend a machine's worn parts**: by themselves below 50%, or at the level chosen in its window, or only when told. Mending takes the share of the part's materials that is worn. A
+  catalyst is changed whole, and the old one gives some of its metal back.
+- **Some parts must cool before they can be touched**, and the window says which vessel they wait for. They hold up no other part meanwhile.
+- **Damage to the building lands on one of its parts.**
+
+### Changed
+
+- **The two builders' jobs for building upgrades also mend parts**, so in the work list they are now called bring materials for upgrades and mending, and fit upgrades and mend machines' parts.
+  Upgrades are ordered, brought and fitted as before.
+
+### For modders
+
+- hatches, wells and services on PhobosPlantDef say where goods go in and come out, which stores fill themselves, and what mending each part takes. A part without a service is a config error.
+- IBuildingWork is any piece of builders' work on a standing building: put one on the map's registry, and the two jobs do it.
+
+### Save compatibility
+
+Safe to add. An upgrade on order carries on.
+
 ## [0.425.0] - 2026-12-03 - Draft
 
 Gas pipes between machines, for D'thorga Chemistry, which is being built. No building uses them yet. Not yet tested in game.

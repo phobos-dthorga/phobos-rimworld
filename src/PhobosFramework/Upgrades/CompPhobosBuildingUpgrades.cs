@@ -24,7 +24,7 @@ public class CompProperties_PhobosBuildingUpgrades : CompProperties
 /// "what does this figure read" from a kept list, so nothing is worked out each tick. Buttons and the window read this and call
 /// <see cref="BuildingUpgrades"/>; nothing here changes the building's state but through it.
 /// </summary>
-public class CompPhobosBuildingUpgrades : ThingComp
+public class CompPhobosBuildingUpgrades : ThingComp, IBuildingWork
 {
     List<PhobosBuildingUpgradeDef> fitted = new();
     PhobosBuildingUpgradeDef? ordered;
@@ -86,6 +86,13 @@ public class CompPhobosBuildingUpgrades : ThingComp
 
     /// <summary>An order with everything brought, ready for a colonist to work.</summary>
     public bool ReadyForWork => ordered != null && Missing().Count == 0;
+
+    // ---- As the builders' jobs see it ----
+
+    ThingWithComps IBuildingWork.Building => parent;
+    int IBuildingWork.SkillNeeded => ordered?.constructionSkill ?? 0;
+    void IBuildingWork.Brought(ThingDef what, int count) => BuildingUpgrades.Brought(this, what, count);
+    bool IBuildingWork.Work(Pawn pawn, float amount) => BuildingUpgrades.Work(this, amount);
 
     // ---- Changed only through BuildingUpgrades ----
 
@@ -155,7 +162,7 @@ public class CompPhobosBuildingUpgrades : ThingComp
     {
         base.PostSpawnSetup(respawningAfterLoad);
         RebuildGrants();
-        MapRegistry<CompPhobosBuildingUpgrades>.Add(parent.Map, this);
+        MapRegistry<IBuildingWork>.Add(parent.Map, this);
         // A building put up with upgrades already on it was packed and moved, as a new one has none. A gravship's landing is no such move.
         if (!respawningAfterLoad && fitted.Count > 0 && !parent.BeingTransportedOnGravship && Seen.Wants("framework.upgraded-moved", parent, parent.def.defName))
             Seen.Note("framework.upgraded-moved", parent, parent.def.label + ", " + fitted.Count + " upgrades, " + parent.GetStatValue(StatDefOf.Mass).ToString("0.#") + " kg", parent.def.defName);
@@ -164,10 +171,10 @@ public class CompPhobosBuildingUpgrades : ThingComp
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
     {
         base.PostDeSpawn(map, mode);
-        MapRegistry<CompPhobosBuildingUpgrades>.Remove(map, this);
+        MapRegistry<IBuildingWork>.Remove(map, this);
         // Taken down, moved or destroyed with work under way: what was brought for it is put down where the building stood. Fitted
         // upgrades stay with the building, so a building moved keeps them.
-        if (ordered != null) BuildingUpgrades.PutDown(ClearOrder(), parent.Position, map);
+        if (ordered != null) BuildingWorks.PutDown(ClearOrder(), parent.Position, map);
     }
 
     public override void PostExposeData()

@@ -23,6 +23,28 @@
   <PhobosPlant_KilowattHoursPerKilogram>{VALUE} kWh for each kg</PhobosPlant_KilowattHoursPerKilogram>
   <PhobosPlant_Percent>{VALUE}%</PhobosPlant_Percent>
 
+  <!-- Goods, and the mending of parts (Framework 0.426.0). -->
+  <PhobosPlant_Hatches>Goods</PhobosPlant_Hatches>
+  <PhobosPlant_HatchAmount>{HELD} of {MOST} kg</PhobosPlant_HatchAmount>
+  <PhobosPlant_HatchFilled>Keep filled</PhobosPlant_HatchFilled>
+  <PhobosPlant_HatchFilledTip>Haulers bring more whenever it is getting low.</PhobosPlant_HatchFilledTip>
+  <PhobosPlant_HatchEmptied>Keep emptied</PhobosPlant_HatchEmptied>
+  <PhobosPlant_HatchEmptiedTip>Haulers take out what is ready. A full bin stops the machine.</PhobosPlant_HatchEmptiedTip>
+  <PhobosPlant_GoodTip>{GOOD}, {WEIGHT} kg each. Haulers bring it here while this is lit.</PhobosPlant_GoodTip>
+  <PhobosPlant_Mend>Mend</PhobosPlant_Mend>
+  <PhobosPlant_MendLeave>Leave it</PhobosPlant_MendLeave>
+  <PhobosPlant_MendBelow>Mend below</PhobosPlant_MendBelow>
+  <PhobosPlant_MendBelowTip>Builders mend a part by themselves once it is worn to this. Most parts begin to do less at 60%. A part that is mended sooner costs a little more in all.</PhobosPlant_MendBelowTip>
+  <PhobosPlant_MendByHand>when told</PhobosPlant_MendByHand>
+  <PhobosPlant_MendCost>Mending it now takes {MATERIALS}, and Construction level {LEVEL}.</PhobosPlant_MendCost>
+  <PhobosPlant_MendCostWhole>It is changed for a new one, which takes {MATERIALS}, and Construction level {LEVEL}. The old one gives some of its metal back.</PhobosPlant_MendCostWhole>
+  <PhobosPlant_MendMustCool>It can be touched only once the {VESSEL} is below {HEAT}.</PhobosPlant_MendMustCool>
+  <PhobosPlant_MendTooHot>Too hot to touch. Waiting for the {VESSEL} to fall below {HEAT}.</PhobosPlant_MendTooHot>
+  <PhobosPlant_MendNext>Waiting its turn</PhobosPlant_MendNext>
+  <PhobosPlant_MendWaiting>Waiting for {MATERIALS}</PhobosPlant_MendWaiting>
+  <PhobosPlant_MendWorking>Being mended: {DONE} done</PhobosPlant_MendWorking>
+  <PhobosPlant_MendLine>Mending the {PART}. {STATE}</PhobosPlant_MendLine>
+
   <!-- The porthole: the molecules in one space. -->
   <PhobosPlant_PortholeButton>Porthole: {VESSEL}</PhobosPlant_PortholeButton>
   <PhobosPlant_PortholeTip>See the molecules in there. There are far too many to show, so a few dozen stand for them all, in their true shares. The hotter it is, the faster they move.</PhobosPlant_PortholeTip>

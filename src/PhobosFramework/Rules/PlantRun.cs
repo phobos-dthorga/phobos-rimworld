@@ -375,6 +375,40 @@ public sealed class PlantRun
     /// <summary>Something was put in or taken out, by hand or by pipe: a plant at rest looks again.</summary>
     public void Touch() => Resting = false;
 
+    /// <summary>The kilograms of a substance a store holds, and the kilograms more it has room for.</summary>
+    public (double held, double room) Stock(int vessel, int substance)
+    {
+        ProcessVessel store = Plant.Vessels[vessel];
+        Substance what = Plant.Substances[substance];
+        return (what.Kilograms(store.Moles[substance]), double.IsInfinity(store.Room) ? double.PositiveInfinity : what.Kilograms(Math.Max(0, store.Room - store.AllMoles())));
+    }
+
+    /// <summary>Puts a substance into a store, by hand or from a well, as much as there is room for. Returns the kilograms that went in.</summary>
+    public double Put(int vessel, int substance, double kilograms)
+    {
+        double into = Math.Min(kilograms, Stock(vessel, substance).room);
+        if (into <= 0) return 0;
+        ProcessVessel store = Plant.Vessels[vessel];
+        store.Add(substance, into / Plant.Substances[substance].Kilograms(1), store.Kelvin);
+        Touch();
+        return into;
+    }
+
+    /// <summary>Takes a substance out of a store by the shovel, and the same share of whatever else lies in it: wet fertiliser is taken with its water.</summary>
+    public double Shovel(int vessel, int substance, double kilograms)
+    {
+        ProcessVessel store = Plant.Vessels[vessel];
+        double held = Stock(vessel, substance).held;
+        if (held <= 0 || kilograms <= 0) return 0;
+        double share = Math.Min(1, kilograms / held);
+        for (int i = 0; i < store.Moles.Length; i++)
+        {
+            if (store.Moles[i] > 0 && Plant.Substances[i].Phase != MatterPhase.Gas) store.Take(i, store.Moles[i] * share);
+        }
+        Touch();
+        return held * share;
+    }
+
     public void Advance(double hours, double airKelvin, bool hasPower)
     {
         if (hours <= 0) return;

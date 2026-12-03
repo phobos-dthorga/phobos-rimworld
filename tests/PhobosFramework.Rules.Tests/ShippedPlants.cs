@@ -26,6 +26,10 @@ public static class ShippedPlants
     public static readonly Dictionary<string, List<string>> Gases = new();
     /// <summary>For each plant, the stores that join a pipe, and which gas.</summary>
     public static readonly Dictionary<string, List<(string vessel, string gas, PortRole role)>> Ports = new();
+    /// <summary>For each plant, its hatches and wells: the store, the substance and whether goods come out of it.</summary>
+    public static readonly Dictionary<string, List<(string vessel, string substance, bool gives)>> Hatches = new();
+    /// <summary>For each plant, the parts that can be mended and the vessel each waits for to cool, or none.</summary>
+    public static readonly Dictionary<string, List<(string part, string cools, bool whole)>> Services = new();
     /// <summary>For each upgrade, the plants it fits and what it changes.</summary>
     public static readonly Dictionary<string, (List<string> plants, List<PlantChange> changes)> Upgrades = new();
     /// <summary>What each named Def says its figures come from.</summary>
@@ -61,6 +65,10 @@ public static class ShippedPlants
             case "Phobos.Framework.Plants.PhobosPlantDef":
                 Plants[name] = Read<PlantSpec>(def.Element("plant")!);
                 Ports[name] = def.Elements("ports").Elements("li").Select(li => (li.Element("vessel")!.Value, li.Element("gas")!.Value, Enum.Parse<PortRole>(li.Element("role")!.Value))).ToList();
+                Hatches[name] = def.Elements("hatches").Concat(def.Elements("wells")).Elements("li")
+                    .Select(li => (li.Element("vessel")!.Value, li.Element("substance")!.Value, li.Element("gives")?.Value == "true")).ToList();
+                Services[name] = def.Elements("services").Elements("li")
+                    .Select(li => (li.Element("part")!.Value, li.Element("coolVessel")?.Value ?? "", li.Element("whole")?.Value == "true")).ToList();
                 if (def.Element("view") is { } view) Views[name] = Read<PlantViewSpec>(view);
                 break;
             case "Phobos.Framework.Plants.PhobosGasDef":

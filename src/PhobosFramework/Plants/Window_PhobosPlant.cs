@@ -16,7 +16,7 @@ namespace Phobos.Framework.Plants;
 public sealed class Window_PhobosPlant : Window
 {
     const string GuardKey = "A plant's window";
-    const float TitleHeight = 32f, Gap = 10f, SideWidth = 330f, ControlHeight = 26f, ControlLabelWidth = 120f, OptionWidth = 92f, LeastGraph = 112f, ReadingHeight = 42f, PartHeight = 30f;
+    const float TitleHeight = 32f, Gap = 10f, SideWidth = 330f, ControlHeight = 26f, ControlLabelWidth = 120f, OptionWidth = 92f, LeastGraph = 112f, ReadingHeight = 42f, PartHeight = 30f, HatchHeight = 58f, MendWidth = 62f;
     const float TagHeight = 20f;
     const int HistoryHours = CompPhobosPlant.HistoryHours;
 
@@ -212,7 +212,14 @@ public sealed class Window_PhobosPlant : Window
         PhobosWidgets.Section(ref y, 0f, inner.width, "PhobosPlant_Readings".Translate());
         for (int i = 0; i < values.Length; i++) DrawReading(ref y, inner.width, i);
         y += Gap;
+        if (comp.Hatches.Count > 0)
+        {
+            PhobosWidgets.Section(ref y, 0f, inner.width, "PhobosPlant_Hatches".Translate());
+            foreach (PlantHatch hatch in comp.Hatches) DrawHatch(ref y, inner.width, hatch, run);
+            y += Gap;
+        }
         PhobosWidgets.Section(ref y, 0f, inner.width, "PhobosPlant_Parts".Translate());
+        DrawMendLevel(ref y, inner.width);
         for (int i = 0; i < def.plant.parts.Count; i++) DrawPart(ref y, inner.width, def.plant.parts[i], (float)run.HealthOf(i));
         sideHeight = y;
         Widgets.EndScrollView();
@@ -243,15 +250,85 @@ public sealed class Window_PhobosPlant : Window
         y += ReadingHeight;
     }
 
-    static void DrawPart(ref float y, float width, PartSpec part, float health)
+    // ---- What people bring and take ----
+
+    void DrawHatch(ref float y, float width, PlantHatch hatch, PlantRun run)
     {
-        var row = new Rect(0f, y, width, PartHeight - 2f);
+        int vessel = run.Spec.Vessel(hatch.vessel);
+        (double held, double room) = run.Stock(vessel, run.SubstanceOf(hatch.substance));
+        var row = new Rect(0f, y, width, HatchHeight - 4f);
+        Widgets.DrawHighlightIfMouseover(row);
+        string amount = "PhobosPlant_HatchAmount".Translate(held.ToString("F0").Named("HELD"), (held + room).ToString("F0").Named("MOST")).Resolve();
+        float amountWidth;
+        using (new TextBlock(GameFont.Small, TextAnchor.UpperRight))
+        {
+            amountWidth = Text.CalcSize(amount).x + 2f;
+            Widgets.Label(new Rect(width - amountWidth - 6f, row.y, amountWidth, 22f), amount);
+        }
+        using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft))
+            Widgets.Label(new Rect(8f, row.y, width - amountWidth - 20f, 22f), run.Spec.vessels[vessel].label.CapitalizeFirst().Truncate(width - amountWidth - 20f));
+        PhobosRows.ThinBar(new Rect(8f, row.y + 23f, width - 14f, 3f), (float)(held / Math.Max(1e-6, held + room)), PhobosWidgets.Good);
+        // What is brought, where there is a choice, and whether haulers see to it at all.
+        int buttons = 1 + (hatch.gives || hatch.goods.Count < 2 ? 0 : hatch.goods.Count);
+        float each = Mathf.Min(OptionWidth, (width - 14f) / buttons - 4f), x = 8f;
+        if (PhobosRows.Switch(new Rect(x, row.y + 30f, each, 20f), (hatch.gives ? "PhobosPlant_HatchEmptied" : "PhobosPlant_HatchFilled").Translate(), comp.Keeps(hatch),
+                (hatch.gives ? "PhobosPlant_HatchEmptiedTip" : "PhobosPlant_HatchFilledTip").Translate())) comp.SwitchKeeping(hatch);
+        if (buttons > 1)
+        {
+            foreach (PlantGood good in hatch.goods)
+            {
+                x += each + 4f;
+                string label = good.thing!.LabelCap;
+                using (new TextBlock(GameFont.Tiny))
+                {
+                    if (PhobosRows.Switch(new Rect(x, row.y + 30f, each, 20f), label.Truncate(each - 4f), comp.Uses(hatch, good),
+                            "PhobosPlant_GoodTip".Translate(label.Named("GOOD"), good.Kilograms.ToString("0.#").Named("WEIGHT")).Resolve())) comp.SwitchUse(hatch, good);
+                }
+            }
+        }
+        y += HatchHeight;
+    }
+
+    // ---- The parts, and their mending ----
+
+    void DrawMendLevel(ref float y, float width)
+    {
+        var label = new Rect(8f, y, 96f, 22f);
+        using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft)) Widgets.Label(label, "PhobosPlant_MendBelow".Translate());
+        TooltipHandler.TipRegion(label, "PhobosPlant_MendBelowTip".Translate());
+        float x = label.xMax, each = (width - x - 6f) / PlantMending.Levels.Length - 4f;
+        foreach (float level in PlantMending.Levels)
+        {
+            string words = level <= 0f ? "PhobosPlant_MendByHand".Translate() : level.ToStringPercent();
+            if (PhobosRows.Toggle(new Rect(x, y, each, 22f), words, Mathf.Approximately(comp.Mending.KeepAbove, level), "PhobosPlant_MendBelowTip".Translate())) comp.Mending.KeepAbove = level;
+            x += each + 4f;
+        }
+        y += 28f;
+    }
+
+    void DrawPart(ref float y, float width, PartSpec part, float health)
+    {
+        string? line = comp.Mending.PartLine(part.key, health);
+        var row = new Rect(0f, y, width, (line == null ? PartHeight : PartHeight + 16f) - 2f);
         Widgets.DrawHighlightIfMouseover(row);
         Color colour = PhobosWidgets.HealthColour(health);
-        using (new TextBlock(GameFont.Small, TextAnchor.UpperRight, colour)) Widgets.Label(new Rect(width - 66f, row.y, 60f, 22f), PhobosWidgets.HealthPercent(health));
-        using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft)) Widgets.Label(new Rect(8f, row.y, width - 80f, 22f), part.label.CapitalizeFirst().Truncate(width - 80f));
-        PhobosRows.ThinBar(new Rect(8f, row.yMax - 5f, width - 14f, 3f), health, colour);
-        if (Mouse.IsOver(row)) TooltipHandler.TipRegion(row, PartTip(part, health));
-        y += PartHeight;
+        bool wanted = comp.Mending.IsWanted(part.key, health);
+        var button = new Rect(width - MendWidth - 6f, row.y, MendWidth, 20f);
+        if (health < 1f && PhobosRows.Switch(button, (wanted ? "PhobosPlant_MendLeave" : "PhobosPlant_Mend").Translate(), wanted))
+        {
+            if (wanted) comp.Mending.Leave(part.key);
+            else comp.Mending.Ask(part.key);
+        }
+        using (new TextBlock(GameFont.Small, TextAnchor.UpperRight, colour)) Widgets.Label(new Rect(button.x - 58f, row.y, 52f, 22f), PhobosWidgets.HealthPercent(health));
+        using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft)) Widgets.Label(new Rect(8f, row.y, button.x - 70f, 22f), part.label.CapitalizeFirst().Truncate(button.x - 70f));
+        PhobosRows.ThinBar(new Rect(8f, row.y + PartHeight - 7f, width - 14f, 3f), health, colour);
+        if (line != null)
+            using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Faint)) Widgets.Label(new Rect(8f, row.y + PartHeight - 4f, width - 14f, 18f), line.Truncate(width - 14f));
+        if (Mouse.IsOver(row))
+        {
+            string tip = PartTip(part, health) + "\n\n" + comp.Mending.CostLine(part.key, health);
+            TooltipHandler.TipRegion(row, line == null ? tip : line + "\n\n" + tip);
+        }
+        y += row.height + 2f;
     }
 }

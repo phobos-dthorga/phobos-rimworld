@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Hands at a plant (D'thorga Framework 0.426.0; docs/development/building-systems.md): bringing goods, emptying bins and lighting fires. The mending of a plant's
+    parts is done by the builders' jobs in BuildingUpgrades.xml. With no plant on a map all three are skipped at once. Places in the order of work are authored:
+    feeding and emptying just below the game's own refuelling (140) and our topping up (139). Not yet tested in game.
+  -->
+  <JobDef>
+    <defName>PhobosFramework_FeedPlant</defName>
+    <driverClass>Phobos.Framework.Plants.JobDriver_PhobosFeedPlant</driverClass>
+    <reportString>bringing TargetA to TargetB.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>PhobosFramework_EmptyPlant</defName>
+    <driverClass>Phobos.Framework.Plants.JobDriver_PhobosEmptyPlant</driverClass>
+    <reportString>emptying TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>PhobosFramework_LightPlant</defName>
+    <driverClass>Phobos.Framework.Plants.JobDriver_PhobosLightPlant</driverClass>
+    <reportString>lighting TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>PhobosFramework_FeedPlant</defName>
+    <label>bring goods to working machines</label>
+    <giverClass>Phobos.Framework.Plants.WorkGiver_PhobosFeedPlant</giverClass>
+    <workType>Hauling</workType>
+    <verb>bring goods to</verb>
+    <gerund>bringing goods to</gerund>
+    <priorityInType>138</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PhobosFramework_EmptyPlant</defName>
+    <label>empty working machines</label>
+    <giverClass>Phobos.Framework.Plants.WorkGiver_PhobosEmptyPlant</giverClass>
+    <workType>Hauling</workType>
+    <verb>empty</verb>
+    <gerund>emptying</gerund>
+    <priorityInType>137</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PhobosFramework_LightPlant</defName>
+    <label>light machines' fires</label>
+    <giverClass>Phobos.Framework.Plants.WorkGiver_PhobosLightPlant</giverClass>
+    <workType>BasicWorker</workType>
+    <verb>light</verb>
+    <gerund>lighting</gerund>
+    <priorityInType>60</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+</Defs>

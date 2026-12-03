@@ -16,8 +16,8 @@ public static class UpgradeJobDefOf
 }
 
 /// <summary>
-/// Construction work: brings the materials an ordered upgrade still lacks to its building, one stack at a time, as the game's own builders
-/// bring materials to a frame. Skipped at once on a map with no upgrade ordered.
+/// Construction work: brings the materials a building's work still lacks (an ordered upgrade, or a plant's part to mend: <see cref="IBuildingWork"/>), one stack at a
+/// time, as the game's own builders bring materials to a frame. Skipped at once on a map with no such work.
 /// </summary>
 public class WorkGiver_PhobosDeliverUpgradeMaterials : WorkGiver_Scanner
 {
@@ -27,15 +27,15 @@ public class WorkGiver_PhobosDeliverUpgradeMaterials : WorkGiver_Scanner
 
     public override bool ShouldSkip(Pawn pawn, bool forced = false) => !Wanting(pawn).Any();
 
-    public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn) => Wanting(pawn).Select(comp => (Thing)comp.parent);
+    public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn) => Wanting(pawn).Select(work => (Thing)work.Building);
 
-    static IEnumerable<CompPhobosBuildingUpgrades> Wanting(Pawn pawn) =>
-        BuildingUpgrades.WithOrders(pawn.Map, pawn.Faction).Where(comp => !comp.Removing && comp.Missing().Count > 0);
+    static IEnumerable<IBuildingWork> Wanting(Pawn pawn) => BuildingWorks.On(pawn.Map, pawn.Faction).Where(work => work.Missing().Count > 0);
 
     public override Job? JobOnThing(Pawn pawn, Thing thing, bool forced = false)
     {
-        if (thing.TryGetComp<CompPhobosBuildingUpgrades>() is not { } comp || thing.IsForbidden(pawn) || !pawn.CanReach(thing, PathEndMode.Touch, Danger.Some)) return null;
-        foreach ((ThingDef what, int count) in comp.Missing())
+        if (BuildingWorks.At(thing, ready: false) is not { } work || thing.IsForbidden(pawn) || !pawn.CanReach(thing, PathEndMode.Touch, Danger.Some)) return null;
+        List<(ThingDef what, int count)> missing = work.Missing();
+        foreach ((ThingDef what, int count) in missing)
         {
             Thing? found = GenClosest.ClosestThingReachable(pawn.Position, pawn.Map, ThingRequest.ForDef(what), PathEndMode.ClosestTouch,
                 TraverseParms.For(pawn), 9999f, x => !x.IsForbidden(pawn) && pawn.CanReserve(x));
@@ -44,39 +44,41 @@ public class WorkGiver_PhobosDeliverUpgradeMaterials : WorkGiver_Scanner
             job.count = System.Math.Min(count, found.stackCount);
             return job;
         }
-        JobFailReason.Is("PhobosUpgrade_NoMaterial".Translate(comp.Missing()[0].what.label.Named("MATERIAL")));
+        JobFailReason.Is("PhobosUpgrade_NoMaterial".Translate(missing[0].what.label.Named("MATERIAL")));
         return null;
     }
 }
 
-/// <summary>Fetches one stack and puts it into the upgrade's order at the building.</summary>
+/// <summary>Fetches one stack and puts it into the work at the building.</summary>
 public class JobDriver_PhobosDeliverUpgradeMaterials : JobDriver
 {
     const TargetIndex Material = TargetIndex.A;
     const TargetIndex Building = TargetIndex.B;
 
-    CompPhobosBuildingUpgrades? Comp => job.GetTarget(Building).Thing?.TryGetComp<CompPhobosBuildingUpgrades>();
+    /// <summary>It has been put in: what is missing now is no failure.</summary>
+    bool delivered;
 
     public override bool TryMakePreToilReservations(bool errorOnFailed) => pawn.Reserve(job.GetTarget(Material), job, 1, -1, null, errorOnFailed);
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
         this.FailOnDespawnedNullOrForbidden(Building);
-        this.FailOn(() => Comp is not { Ordered: not null, Removing: false });
+        this.FailOn(() => !delivered && BuildingWorks.At(job.GetTarget(Building).Thing, ready: false) == null);
         yield return Toils_Goto.GotoThing(Material, PathEndMode.ClosestTouch).FailOnDespawnedNullOrForbidden(Material).FailOnSomeonePhysicallyInteracting(Material);
         yield return Toils_Haul.StartCarryThing(Material, putRemainderInQueue: false, subtractNumTakenFromJobCount: true);
         yield return Toils_Goto.GotoThing(Building, PathEndMode.Touch);
         Toil deliver = ToilMaker.MakeToil("PhobosUpgradeDeliver");
         deliver.initAction = () =>
         {
-            if (Comp is { } comp) BuildingUpgrades.Deliver(pawn, comp);
+            delivered = true;
+            BuildingWorks.Deliver(pawn, job.GetTarget(Building).Thing);
         };
         deliver.defaultCompleteMode = ToilCompleteMode.Instant;
         yield return deliver;
     }
 }
 
-/// <summary>Construction work: fits an upgrade whose materials are all brought, or takes one off, at the building.</summary>
+/// <summary>Construction work: fits an upgrade whose materials are all brought, takes one off, or mends a plant's part, at the building.</summary>
 public class WorkGiver_PhobosFitBuildingUpgrade : WorkGiver_Scanner
 {
     public override PathEndMode PathEndMode => PathEndMode.Touch;
@@ -85,14 +87,14 @@ public class WorkGiver_PhobosFitBuildingUpgrade : WorkGiver_Scanner
 
     public override bool ShouldSkip(Pawn pawn, bool forced = false) => !Ready(pawn).Any();
 
-    public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn) => Ready(pawn).Select(comp => (Thing)comp.parent);
+    public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn) => Ready(pawn).Select(work => (Thing)work.Building);
 
-    static IEnumerable<CompPhobosBuildingUpgrades> Ready(Pawn pawn) => BuildingUpgrades.WithOrders(pawn.Map, pawn.Faction).Where(comp => comp.ReadyForWork);
+    static IEnumerable<IBuildingWork> Ready(Pawn pawn) => BuildingWorks.On(pawn.Map, pawn.Faction).Where(work => work.ReadyForWork);
 
     public override Job? JobOnThing(Pawn pawn, Thing thing, bool forced = false)
     {
-        if (thing.TryGetComp<CompPhobosBuildingUpgrades>() is not { ReadyForWork: true } comp || thing.IsForbidden(pawn)) return null;
-        int needed = comp.Ordered!.constructionSkill;
+        if (BuildingWorks.At(thing, ready: true) is not { } work || thing.IsForbidden(pawn)) return null;
+        int needed = work.SkillNeeded;
         if (needed > 0 && (pawn.skills?.GetSkill(SkillDefOf.Construction).Level ?? 0) < needed)
         {
             JobFailReason.Is("PhobosUpgrade_SkillTooLow".Translate(needed.Named("LEVEL")));
@@ -103,7 +105,7 @@ public class WorkGiver_PhobosFitBuildingUpgrade : WorkGiver_Scanner
     }
 }
 
-/// <summary>Works the order at the building, at the colonist's construction speed, as the game's builders finish a frame.</summary>
+/// <summary>Does the work at the building, at the colonist's construction speed, as the game's builders finish a frame.</summary>
 public class JobDriver_PhobosFitBuildingUpgrade : JobDriver
 {
     /// <summary>The game's own multiplier from construction speed to frame work each tick (JobDriver_ConstructFinishFrame).</summary>
@@ -111,7 +113,7 @@ public class JobDriver_PhobosFitBuildingUpgrade : JobDriver
     /// <summary>Construction experience a tick of this work gives, as the game's frame work does.</summary>
     const float LearnPerTick = 0.25f;
 
-    CompPhobosBuildingUpgrades? Comp => TargetA.Thing?.TryGetComp<CompPhobosBuildingUpgrades>();
+    IBuildingWork? Order => BuildingWorks.At(TargetA.Thing, ready: true);
 
     /// <summary>The work finished this job: the order is gone then, and that is no failure.</summary>
     bool finished;
@@ -121,21 +123,21 @@ public class JobDriver_PhobosFitBuildingUpgrade : JobDriver
     protected override IEnumerable<Toil> MakeNewToils()
     {
         this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
-        this.FailOn(() => !finished && Comp is not { ReadyForWork: true });
+        this.FailOn(() => !finished && Order == null);
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
         Toil work = ToilMaker.MakeToil("PhobosUpgradeWork");
         work.tickIntervalAction = delta =>
         {
-            if (Comp is not { } comp) return;
+            if (Order is not { } order) return;
             float amount = work.actor.GetStatValue(StatDefOf.ConstructionSpeed) * WorkPerSpeed * delta;
             work.actor.skills?.Learn(SkillDefOf.Construction, LearnPerTick * delta);
-            if (!BuildingUpgrades.Work(work.actor, comp, amount)) return;
+            if (!order.Work(work.actor, amount)) return;
             finished = true;
             ReadyForNextToil();
         };
         work.defaultCompleteMode = ToilCompleteMode.Never;
         work.WithEffect(EffecterDefOf.ConstructMetal, TargetIndex.A);
-        work.WithProgressBar(TargetIndex.A, () => Comp?.Progress ?? 1f);
+        work.WithProgressBar(TargetIndex.A, () => Order?.Progress ?? 1f);
         work.activeSkill = () => SkillDefOf.Construction;
         yield return work;
     }
