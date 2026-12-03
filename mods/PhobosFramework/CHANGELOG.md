@@ -16,6 +16,17 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.421.0] - 2026-12-03 - Draft
+
+The sums behind chemical works, for D'thorga Chemistry, which is being built. Nothing in play uses them yet.
+
+### For modders
+
+- **Chemical plants, worked out from published figures**: substances (Substance), reactions (Reaction, ReactionRule), vessels (ProcessVessel) and a whole plant of
+  heaters, coolers, pumps, valves, burners and electric cells (ProcessPlant). A reaction's heat and the point where it stops are worked out from its substances, never typed in.
+  Matter and energy always balance, and 47 tests hold it to that and to measured figures. Game-free, like the rest of the rules. The design and its sources:
+  docs/development/building-systems.md.
+
 ## [0.420.0] - 2026-12-03 - Draft
 
 Water for whoever lies in a bed, for D'thorga Patches 0.56.0. Not yet tested in game.

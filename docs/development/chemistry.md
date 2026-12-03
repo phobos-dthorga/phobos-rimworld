@@ -1,11 +1,14 @@
 # D'thorga Chemistry: making things, and living with it (3 Dec 2026)
 
-**Status (3 Dec 2026):** design only, for the owner to steer. The owner asked for the record and for the tie-in with D'thorga Farming at the
-start; each slice waits for the owner's word. Nothing here is tested in game.
+**Status (3 Dec 2026):** slice 1 is being built, on the owner's word. The reaction sums are done (D'thorga Framework 0.421.0), checked against published figures;
+no building is in the game yet. How the buildings work is in [building systems](building-systems.md). Later slices each wait for the owner's word.
 
 **The owner's words**, 3 Dec 2026, on the agent's suggestion: "Oooh, and we could have the tie-in of Chemistry with our Farming, at least, for
 the start? Yes, write the design record for D'thorga Chemistry please! ^ ^" The mod itself has been planned since 11 Nov 2026, when the parts
-bills were made generic for "a later chemical industry mod" ([parts bills](archive/parts-bills.md)).
+bills were made generic for "a later chemical industry mod" ([parts bills](archive/parts-bills.md)). The go-ahead, the same day: "Yes please, start on Chemistry", with buildings whose
+sub-systems are modelled as the vehicles' are, in fine and "visually striking detail", and the shared code in D'thorga Framework.
+
+**Play with it:** [the fertiliser works mock-up](https://claude.ai/artifact/LC8YMWQZayEjvuiMjLo6FQ) (private to the owner) runs this first chain by the mod's own rules.
 
 **How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[code]** read in
 code; **[Defs]** from the Def tools on the owner's mod list, 3 Dec 2026; **[S]** a source read for this record; **[S, summary]** read only as a
@@ -60,13 +63,10 @@ A `PhobosReactionDef` [A, name] says what goes in, what comes out, how hot, at w
 carries its formula, and the gate refuses a reaction whose atoms do not balance**, by-products and all. It costs one small check, and no reaction can
 ship wrong by accident.
 
-The yield is one game-free rule, the same for every reaction [A, from standard kinetics C]:
-
-```text
-conversion = ceiling(temperature, pressure) x (1 - e^(-time / pace))
-pace       = slower when cold, faster when hot, slower as the catalyst tires
-product    = conversion x recovery (the chemist's skill, the upgrades)
-```
+**Built better than first written** (3 Dec 2026): this section had one yield formula, with a ceiling to be looked up in a table. Instead, the heat of each reaction and
+the point where it stops are **worked out from the substances' published figures**, and its speed from one measured speed and how that changes with heat. What is
+left over, how hot the vessel runs, its pressure and what it costs all follow ([what the sums do](building-systems.md#what-the-sums-already-do)). The table of ceilings is no
+longer needed; ours was checked against one.
 
 **The choice it makes** is real. Making ammonia gives off heat, so **running hotter is quicker but lowers the ceiling** [C]. The player picks a
 button: **Slow and thorough**, **Balanced** or **Fast and wasteful**, never a slider in degrees.
@@ -82,8 +82,8 @@ button: **Slow and thorough**, **Balanced** or **Fast and wasteful**, never a sl
 | Least heat for a kilogram of lime; a batch kiln's efficiency | 3.15 MJ; about 20% | The same [S] |
 | Sulphur dioxide to trioxide over vanadium oxide | About 450 °C, up to 99.8% with two stages | Wikipedia, "Contact process" [S] |
 
-**Wikipedia is a secondary source**: the figure a Def carries is read at a primary one first, as for every figure of ours. The ceiling's table (ammonia
-at equilibrium by temperature and pressure) is still to be sourced.
+**Wikipedia is a secondary source**: the figure a Def carries is read at a primary one first, as for every figure of ours. Those now used are named in
+[building systems](building-systems.md#where-the-figures-come-from).
 
 ### The plant (CH2 to CH9)
 
@@ -92,7 +92,7 @@ at equilibrium by temperature and pressure) is still to be sourced.
 | CH2 | **One gas pipe, coloured by its gas** [O] | One kind of pipe joins the vessels. A run takes the gas, and the colour, of what feeds it ([below](#our-own-gas-pipes-ch2)). Solids and liquids go in and out as goods | **Lets** a works be spread out: the hot and smelly parts far from the beds. **Stops** joining two gases, and says why. **Changes** how a works is laid out. **Noticed by** whoever breaks one | C#; a run is worked out when a piece is built, removed or destroyed, then kept | Low, until leaks (CH17) |
 | CH3 | **Lime kiln** | Limestone chunks or blocks, and wood or chemfuel → **quicklime**, and carbon dioxide up the flue. Works with no power, so a tribe can burn lime | **Lets** any colony sweeten sour soil. **Changes** what limestone is worth. **Noticed by** Farming, the glass and concrete trades, anyone breathing beside it indoors (our carbon monoxide) | XML and the plant comp | Low: hot, and bad air indoors, as a stove's |
 | CH4 | **Hydrogen cell** | Water and much power → hydrogen, and oxygen to D'thorga Medical's stores or the air. Or chemfuel and steam → hydrogen and carbon dioxide, cheaper and dirtier [C] | **Lets** fertiliser be made from water and sunlight. **Changes** what spare power is for. **Noticed by** the grid, the hospital, the [weather balloons](weather-station.md) | Comp; the water by Dubs' pipes where active | Low. Hydrogen burns: fire near a damaged one is worse |
-| CH5 | **Air still** | Power → nitrogen out of the air (and a little argon, for later) | As CH4 | Comp | None |
+| CH5 | **Air separator** (called an air still at first) | Power → nitrogen out of the air (and a little argon, for later) | As CH4 | Comp | None |
 | CH6 | **Ammonia converter** | Hydrogen and nitrogen, hot and pressed, over an iron catalyst that tires over years and is spoiled by dirty feed | **Lets** the rest of the nitrogen chain exist. **Stops** feeding it dirty gas for nothing. **Changes**: the heart of the works, worth guarding and keeping running. **Noticed by** raiders, the room, the chemist | Comp, its catalyst a part to replace | **Moderate**: a leak (CH17) |
 | CH7 | **Urea reactor** | Ammonia and carbon dioxide → **urea** prills in sacks: a 46% nitrogen fertiliser that keeps and does not explode | **Lets** nitrogen be stored, carted and sold. **Noticed by** Farming, traders, towns | Comp | Low |
 | CH8 | **The working chemist** | Someone sets the plant's pace, loads catalyst, takes samples, mends leaks. Runs alone between visits, worse the longer nobody looks [A]. Skill: Intellectual for running, Crafting for mending [A] | **Lets** a clever colonist matter outside the laboratory. **Changes** who is worth recruiting. **Noticed by** the chemist's log and records | One job giver; a look once a rare tick a plant | Low |
@@ -128,7 +128,7 @@ flowchart LR
   W["Water<br/>9.0 kg"] --> H[Hydrogen cell]
   H --> O["Oxygen<br/>8.0 kg"]
   H --> H2["Hydrogen<br/>1.0 kg"]
-  A[Air] --> S[Air still] --> N["Nitrogen<br/>4.7 kg"]
+  A[Air] --> S[Air separator] --> N["Nitrogen<br/>4.7 kg"]
   H2 --> C[Ammonia converter]
   N --> C --> NH["Ammonia<br/>5.7 kg"]
   NH --> U[Urea reactor]
@@ -285,6 +285,8 @@ another to be fun, and every link switches on only when both sides are there.
   mod since 11 Nov.
 - **Farming owns the goods it uses.** Lime, urea and the rest are D'thorga **Framework** Defs [A], so Farming alone can buy them from traders and make a little
   by simple bench recipes (as [SL6](farming-soil.md#fertiliser-and-the-chemistry-sl6) says), and Chemistry alone can sell them. With both, the simple recipes stand down.
+- **What any works shares is D'thorga Framework's** (the owner, 3 Dec 2026): the sums, parts and wear, the window, the pipes. Chemistry holds the substances, the
+  reactions, the buildings and their pictures ([building systems](building-systems.md)).
 - **Rules are game-free** (`ReactionRule`, `PlumeRule`, `CleanUpRule`), so another game of ours starts with the sums done: it would need its own buildings, its own
   ground and its own list of reactions.
 
@@ -313,15 +315,15 @@ paddocks keep what was already spread.
 
 | Slice | What | Rows | Why then |
 | --- | --- | --- | --- |
-| **1. Lime and urea** [O] | The kiln, hydrogen cell, air still, converter, reactor, gas pipes and holder, the chemist; lime and urea; Farming's first two care steps by hand (lime and fertiliser, bought or made) and the soil-test kit | CH1 to CH10, CH24; Farming's SL3 in part, SL6 | The whole first chain, from limestone and air to the paddock, as one release (the owner's card) |
+| **1. Lime and urea** [O] | The kiln, hydrogen cell, air separator, converter, reactor, gas pipes and holder, the chemist; lime and urea; Farming's first two care steps by hand (lime and fertiliser, bought or made) and the soil-test kit | CH1 to CH10, CH24; Farming's SL3 in part, SL6 | The whole first chain, from limestone and air to the paddock, as one release (the owner's card) |
 | **2. Nitrate in the ground** | The flow, the plume, samples, the analyser bench, wells, two cures (plant it, pump it) | CH19 to CH29, CH32, CH33; AB1 and AB2 | One contamination, from end to end |
 | **3. Leaks and the other kinds** | Leaks, acid, ammonium, oil, metals, the other cures | CH17, CH21, CH30, CH31 | Once nitrate has been played |
 | **4. Acid and phosphate** | Sulphur, sulphuric acid, superphosphate | CH11, CH12 | Finishes N, P and K |
 | **5. The world** | The river, old works, lost processes, water contracts | CH34 to CH37 | Wants the rest beneath it |
 | Later | Ammonium nitrate, sprays, soap and biodiesel, catalysts | CH13 to CH16, CH18 | Each on the owner's word |
 
-**Inside slice 1**, built in this order and installed as one [A]: the reaction rule and its balance check; the goods and Farming's care steps; the kiln; the pipes; then the
-four vessels and the chemist. **Until slice 3 brings leaks**, emptying a run indoors only wastes the gas.
+**Inside slice 1**, built in this order and installed as one [A]: the reaction sums (**done**); then [building systems' order of work](building-systems.md#an-order-of-work),
+which ends with the five buildings; the goods, Farming's care steps and the chemist beside it. **Until slice 3 brings leaks**, emptying a run indoors only wastes the gas.
 
 **Pictures**: about seven buildings, the pipe and its colours, and six goods in slice 1, all seen in the world and so bought, one card each, under the
 [paid rules](paid-image-generation-rules.md). No stand-ins.

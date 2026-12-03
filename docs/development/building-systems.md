@@ -1,0 +1,222 @@
+# Building systems: works with parts, heat and real reactions (3 Dec 2026)
+
+**Status (3 Dec 2026):** the sums are built and tested (D'thorga Framework 0.421.0); the buildings are designed here. Nothing is in the game yet.
+
+**The owner's words**, 3 Dec 2026: "While working with the chemistry side-of-things, I want buildings to act similarly to our vehicles and their sub-systems so we
+can model reactions, etc. in fine detail and in visually striking detail at that. It might be best to create a separate, own, Chemistry mod for this, actually,
+while the shared, upgradeable, building sim code and its reaction modelling that's similar to vehicle systems goes to Framework where appropriate for shared code."
+
+**How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[code]** read in our code; **[S]**
+a source named under Sources; **[run]** what the sums gave by themselves when run.
+
+**Play with it:** [the fertiliser works mock-up](https://claude.ai/artifact/LC8YMWQZayEjvuiMjLo6FQ) (private to the owner). It runs a copy of these same rules, checked
+figure for figure against ours. Its source is kept outside git, at `mockups/fertiliser-works` in the owner's folder for project data.
+
+## Read this first
+
+- **Nothing about a reaction is typed in.** Each substance carries its published figures; the heat a reaction gives and the point where it stops are worked out from
+  them. A new reaction needs its formula and how fast it goes, and the rest follows.
+- **No atom and no joule is ever lost.** What goes to the open air is counted. A test holds every plant to it.
+- **A building is a small plant**: vessels that hold things, and parts that heat, cool, pump, burn or split. A part that wears does less, and the plant answers by
+  itself. Nobody writes "a worn cooler costs 20%".
+- **Two mods.** D'thorga Framework holds the sums, the parts, the wear, the window and the pipes. **D'thorga Chemistry** holds the substances, the reactions, the
+  buildings and their pictures.
+- **The vehicles keep their own systems.** The two share what is the same (stages, failures, histories, the schematic's sums), moved to the Framework's core as the
+  buildings need each.
+- **It runs once every 250 ticks for each building**, never every tick, and a building left cold and off costs nothing.
+
+## What the sums already do
+
+Built and tested, game-free, in `src/PhobosFramework/Rules` [code]: `Substance`, `Reaction`, `ReactionRule`, `ProcessVessel`, `ProcessPlant`.
+
+| Piece | What it is |
+| --- | --- |
+| **Substance** | One state of one compound: formula, heat and entropy of forming, how its heat capacity changes. Water and steam are two, joined by a reaction called boiling |
+| **Reaction** | What goes in and out, how fast at one heat, how that changes with heat. **It refuses to be unbalanced** |
+| **Vessel** | Moles of each thing, one temperature, its walls; its pressure follows. Or a **store**: a tank at the weather's heat, part full |
+| **Heater, wall, chiller** | Put heat in to a setting; carry it across a wall (or a cooler with a thermostat); take it out below the weather's heat, for power |
+| **Mover, valve** | A pump or compressor with its own work; a valve, flue or relief that opens by itself |
+| **Cell** | Electricity drives a reaction uphill |
+| **Burner** | Fuel and outside air. It must be lit, goes out without fuel, and loses more up the flue the hotter it is |
+| **Catalyst** | Speeds one reaction, is blocked by poisons, dies slowly, and fast when too hot |
+
+**What they gave by themselves** [run], beside what is known:
+
+| What | Ours | Known |
+| --- | --- | --- |
+| Carbon dioxide's pressure over hot limestone | Within 0.008 of a logarithm | US Bureau of Mines, 1982 [S] |
+| Ammonia after one pass, 450 °C and 139 bar | 14.9% | About 15% [S] |
+| Batch kiln's efficiency | 23% | About 20% [S] |
+| Power for a kilogram of hydrogen | 52 kWh (set by us) | 51 kWh for the stack, 55 for the whole system [S] |
+| Carbamate that turns to urea in the reactor | 54 to 59% | 64 to 68% in industry, with more pressure [S] |
+
+## What the mock-up taught
+
+These came out of the sums; none was written for [run].
+
+- **The works has a bottleneck, and it moves.** The hydrogen cell sets the pace. A second stack alone gives 7.7 kg of ammonia a day for 6.1, because the iron bed is
+  then the limit. With a colder separator and more iron beside it, 12.2 kg. **That is an upgrade tree that makes its own sense.**
+- **Purging matters.** Nitrogen from the air brings argon. Shut the purge and after three weeks argon is half the loop's gas and the make is down by two thirds.
+- **A small fault reaches far.** Worn sieve pellets let oxygen through, which blocks the iron two buildings away.
+- **Weather matters.** At 40 °C outside the cold side cannot drain the ammonia so well, and the works makes a quarter less. Frost helps it, and cools the kiln.
+- **A power cut is a story**: the iron bed goes cold in hours, the kiln burns on, and everything comes back when the power does.
+- **Cold to full output takes about twelve hours**, so starting and stopping it is a choice with a cost.
+- **It found three faults of ours**, now cured and tested: two compressors on one vessel let the mixture drift at top pressure; a reactor could lock itself full of one
+  gas; a cell with no cooler boiled on for ever.
+
+## From vehicles to buildings
+
+| Vehicles have | Buildings get | Shared? |
+| --- | --- | --- |
+| Systems with quantities and stages ("Overheating") | **Readings** with stages, read from the plant | The stage rule moves to the core |
+| Flows between quantities | **The plant itself**: real flows of matter and heat | No: this is the new part |
+| Parts with health that are hit and knocked out | **Parts** with health, by wear, damage and bad treatment | The hit and failure sums move to the core |
+| Service jobs, spares, the diagnosis report | The same, at the building | The job's shape; the bills are ours already |
+| Fittings, tunes, upgrade trees | `PhobosBuildingUpgradeDef`, which changes the plant's figures | Already in the core |
+| Two-day histories and the graph window | The same | Already in the core |
+| The live schematic | **The cutaway**, live (BS9) | The sums are in the core; the drawing moves |
+| Events, the vehicle's own log | The building's log | The log's shape |
+
+## The rows
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Kind and cost | Risk |
+| --- | --- | --- | --- | --- | --- |
+| BS1 | **The plant Def** | `PhobosPlantDef` [A, name]: vessels, devices, parts, readings, controls, ports. `PhobosSubstanceDef` and `PhobosReactionDef` beside it. **The gate refuses a reaction that does not balance**, a port to no vessel, a part that drives nothing | **Lets** any mod make a works in XML. **Noticed by** other authors | C# to read them; a check in the gate | None |
+| BS2 | **The plant comp** | Runs a plant on a building: power, fuel, weather, the room it stands in. Its heat and its gas go **into that room** | **Changes** where a kiln stands: indoors it warms the room and fouls the air, by our own gas rules. **Noticed by** everybody in the room | C#, once every 250 ticks | Low |
+| BS3 | **Parts** | Each part has health, what it needs to be mended, and what it drives. Worn below 60% it begins to do less; at 5% it stops [A] | **Lets** a plant limp on, and be kept going by skill. **Stops** nothing at once. **Changes** which spares are kept. **Noticed by** the chemist's rounds | XML on C# | Low to moderate: a leak waits for CH17 |
+| BS4 | **What wears a part** | Hours at work, and how hard: heat for linings and iron, pressure for seals, starts for brickwork [A]. Being shot is the third way, and picks the part that was hit | **Changes** how hard it is run: the fast setting has a price in parts | C#, one sum a look | Low |
+| BS5 | **Mending and service** | A part is mended or changed as a vehicle's is: a bill, a time, a skill; a worn one gives some of its metal back | **Lets** a handy colonist save a works. **Noticed by** the stockpile | The vehicles' job shape | None |
+| BS6 | **Controls** | Buttons with round values: the fire out, banked or full; the bed's heat; the purge; **Slow and thorough, Balanced, Fast and wasteful** over them all | **Lets** the player choose between speed, yield and wear, and see each | XML | None |
+| BS7 | **Upgrades change the plant** | More iron, a colder separator, thicker brick, flue heat recovery, a second stack. Each moves a real figure, so its worth depends on what is holding the works back | **Changes** what to buy next: find the bottleneck. **Noticed by** its picture, which must show it | Our building upgrades, and a new kind of effect | None |
+| BS8 | **Readings, graphs and alarms** | Each reading with its stage and two days of history; an alert only for what needs somebody | **Lets** a fault be found by reading, not guessing | The Framework's own | None |
+| BS9 | **The cutaway** | A painted picture of the machine cut open, with live layers over it: glow by real heat, liquids at their level, bubbles by how fast it reacts, pipes in their gas's colour, numbers on the parts | **Lets** a player see what is wrong before reading a figure | C# drawing on bought pictures; drawn only while the window is open | None |
+| BS10 | **The porthole** | Molecules of the real mixture, moving faster when hotter, flashing as they react: orange for heat given, blue for heat taken | **Lets** a player see *why*: argon crowding the bed, oxygen sitting on the iron. **Changes** nothing else, and should not | C#, only while open | None |
+| BS11 | **On the map** | The building glows as hot as it is, smokes as it burns, steams as it dries, frosts as it chills; its fan turns only when it works; at night a running kiln lights its yard | **Lets** the works be read from across the map | Our effects and turning parts; small layers | Frame time, measured |
+| BS12 | **Gas pipes** | As [chemistry's CH2](chemistry.md#our-own-gas-pipes-ch2): one pipe, coloured by its gas. Each port is a small store in the plant; a run shares what its stores hold | As CH2 | C#, once every 250 ticks a run | As CH2 |
+| BS13 | **Cold, warm and lit** | A plant keeps its heat and its contents. It must be started, takes hours to warm, and a fire must be lit by somebody | **Stops** switching a works off each night for nothing. **Changes** how a power cut is prepared for: a standby generator is worth its place | In the sums | Low |
+| BS14 | **Our other machines, later** | Anything with heat, gas or parts can become a plant: Medical's oxygen maker, the autoclaves, glass furnaces, a boiler. **None is changed now** | Each on its own merits and the owner's word | XML, mostly | As each |
+
+## One building, one plant
+
+**Each building is its own plant, joined to the next by pipes** [A], not one great sum for the whole works. So:
+
+- A building can be taken down, moved or shot without upsetting the sums of another.
+- A works costs what its buildings cost, however they are laid out.
+- Between two looks (250 ticks, about 6 game minutes) gas waits in each port's small store. A vessel never starves for being far away.
+
+The plant's own steps are a game minute and a half, as the vehicles' are, so a building takes four or five steps at a look.
+
+```mermaid
+flowchart LR
+  subgraph Cell building
+    C[Lye tank] --> P1((hydrogen port))
+  end
+  subgraph Separator building
+    S[Sieve beds] --> P2((nitrogen port))
+  end
+  P1 -->|red pipe| Q1((port))
+  P2 -->|slate pipe| Q2((port))
+  subgraph Converter building
+    Q1 --> K[Compressor]
+    Q2 --> K
+    K --> B[Iron bed] --> D[Cold separator] --> B
+    D --> P3((ammonia port))
+  end
+```
+
+## The parts of slice 1
+
+What a worn part does follows from what it drives. Wear is authored [A], to be tuned in play.
+
+| Building | Parts | Upgrades to begin with |
+| --- | --- | --- |
+| **Lime kiln** | Fire grate, firebrick lining, gas blower, draw gate | Thicker firebrick; flue heat recovery (wood for half the days) |
+| **Hydrogen cell** | Cell plates, lye cooler, water pump | Second stack; nickel-iron plates |
+| **Air separator** | Sieve pellets, air compressor | Second pair of beds |
+| **Ammonia converter** | Make-up compressor, circulating pump, cooling coil, high-pressure seals, iron catalyst | Refrigerated separator; larger catalyst basket |
+| **Urea works** | Feed pumps, melt heaters, let-down valve, vacuum pump | Heat exchanger; larger reactor |
+
+**Air separator, not air still**: it parts air with sieve pellets and turns of pressure. The [chemistry record](chemistry.md) called it an air still; a still boils
+air apart, at a size no colony needs [A].
+
+## How it should look
+
+- **Two pictures for each machine**: one on the map, in the game's manner, and one large painted cutaway for its window. Upgrades are layers over both, drawn so the
+  mod's rule holds: what an upgrade adds is seen, and what is seen is there.
+- **The live layers are ours to draw**, over the painting: glow, level, bubbles, flames, gauges. They need the painting's empty spaces to sit in known places, so each is
+  asked for with its vessels empty and marked out afterwards, as the vehicles' paint regions are.
+- **No stand-ins.** The buildings wait for their pictures, as the vehicles do.
+- **Honest exaggerations**, said in the guide: iron at 450 °C does not glow to the eye and ours does a little; a few dozen molecules stand for all of them.
+
+## Cost to run
+
+| Work | How often | Cost |
+| --- | --- | --- |
+| The busiest building of the old sums (a loop of five vessels and ten devices) | Once every 250 ticks | 158 µs, **measured outside the game** on the owner's PC; the game's own runtime will differ |
+| A building cold and off | Once every 250 ticks | One comparison |
+| A pipe run | Once every 250 ticks | A few sums for each port |
+| The cutaway and porthole | Each frame **while that window is open** | To be measured in game |
+| Glow, smoke and turning parts on the map | Only on screen | Our existing effects, under their own limits |
+
+**Saved:** each vessel's moles by substance, its heat, each part's health, the settings and two days of readings: some hundreds of numbers a building. A substance is
+saved by its Def's name, so **a shipped name never changes**. **Removing the mod** takes its buildings and what is in them.
+
+## Settings
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **Parts wear** | Normal | Off, slow, normal, fast [A] |
+| **Chemical leaks** | On, from the slice that brings leaks (CH17) | As the chemistry record says |
+| **The porthole** | On | Off draws the cutaway without it |
+
+## What a next game would need
+
+The sums know no game: a list of substances and reactions, a plant's vessels and devices, the weather, and somebody to call `Advance` every few minutes. A next game
+brings its own buildings, pictures and people. The Defs, the comp and the window are RimWorld's.
+
+## An order of work
+
+| Step | What | State |
+| --- | --- | --- |
+| **1. The sums** | Substances, reactions, vessels, devices, with their tests | **Built** (Framework 0.421.0) |
+| **2. The Defs and the comp** | BS1, BS2, BS13; the gate's checks; Chemistry's substances and reactions with their sources | Next |
+| **3. Parts and readings** | BS3 to BS8; the vehicles' shared rules moved to the core as each is needed | |
+| **4. The window** | BS9, BS10 | Wants the first cutaway painting |
+| **5. Pipes** | BS12 | |
+| **6. The five buildings** | With their pictures, upgrades, sounds, parts bills and research, as one install with the [care steps in Farming](chemistry.md#an-order-of-slices-agents-default) | One test list for the owner |
+
+The owner prefers a whole to a part for a first test, so **nothing is installed until step 6** [A].
+
+## Where the figures come from
+
+**For substances** (heat and entropy of forming, heat capacities):
+
+- **J. D. Cox, D. D. Wagman and V. A. Medvedev**, [CODATA Key Values for Thermodynamics](https://www.codata.info/resources/databases/key1.html), 1989: nitrogen, hydrogen,
+  oxygen, argon, ammonia, carbon dioxide, water, steam, quicklime.
+- **M. W. Chase, Jr.**, NIST-JANAF Thermochemical Tables, 4th edition, 1998, by the [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/): how heat capacities change.
+  The WebBook also gives urea (Kabo and others, 1990; Andersson and others, 1993) and ammonia's vapour (Zander and Thomas, 1979; Stull, 1947).
+- **H. C. Ko, N. Ahmad and Y. A. Chang**, US Bureau of Mines, [Report of Investigations 8647](https://stacks.cdc.gov/view/cdc/201784), 1982: calcite, and the pressure over it.
+
+**For speeds and ceilings**:
+
+- **Nadiri and others**, ChemCatChem, 2024, e202400890: ammonia over magnetite-based iron (159.4 kJ/mol, order 0.654, in Dyson and Simon's form). How much a kilogram of our
+  iron makes is authored.
+- **Keestra, Slotboom, Rouwenhorst and Brilman** (University of Twente), ["A Century of Data"](https://doi.org/10.69997/sct.128811), Systems and Control Transactions 4, 2025:
+  ammonia's equilibrium, which ours was checked against.
+- **B. R. Stanmore and P. Gilot**, Fuel Processing Technology 86, 2005, 1707 to 1743, a review: limestone's speed, after Silcox.
+- **US patent 6,632,967** (DSM): the heats, pressures and conversions of urea making.
+- **US Department of Energy**, technical targets for liquid alkaline electrolysis: 51 and 55 kWh for a kilogram of hydrogen; a stack's life of 60,000 hours.
+- **Wikipedia** (secondary): [Haber process](https://en.wikipedia.org/wiki/Haber_process), [Lime kiln](https://en.wikipedia.org/wiki/Lime_kiln),
+  [Urea](https://en.wikipedia.org/wiki/Urea) (117 kJ given off, 15.5 taken in).
+
+**Authored, and labelled so in the code:** where the melts of carbamate and urea sit (placed so that those heats and conversions come out), wood as cellulose and its entropy,
+the heat capacities of liquid ammonia and the melts, the speed of every reaction not named above, the sizes of everything, and all wear.
+
+## Limits and unknowns
+
+- **One vessel, one temperature.** A real converter's bed is hotter at one end, and a real shaft is cold at the top. Ours are well stirred. Two vessels in a row can stand for
+  one that matters.
+- **Gases are ideal.** At 150 bar that is some per cent out, and our ceilings are a little off with it.
+- **Nitrogen's price** (1,420 kJ a kilogram at 99.9%) was seen only in a search summary. It is small beside the hydrogen's, and is to be read before it ships.
+- **Not measured in the game**: the time a look takes, the cost of the window, the cost of layers on the map.
+- **The owner is the chemist.** Where a figure or a behaviour looks wrong to them, it is.

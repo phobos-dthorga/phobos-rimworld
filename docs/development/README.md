@@ -71,6 +71,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [Parachute airdrops](airdrop.md) (25 Nov 2026): people, cargo and vehicles by parachute on the wind; the vehicle hold; the C-17's study. Built, untested.
 - [The Chinook and Caracal](transport-helicopters.md) (1 Dec 2026): two transport helicopters in the fold; real engines, hooks, bills. Built, untested.
 - [The C-27J Spartan](vehicle-c27j.md) (26 Nov 2026): our first aeroplane: a vehicle hold, drops, LAPES and four fits. Designed.
+- [Working boats](working-boats.md) (3 Dec 2026): waves that decide, finds at sea, salvage, passage, harbours, WB1 to WB31. Design only.
 - [The world map and the cab](vehicle-world-map-design.md) (8 Nov 2026): caravans, cab climate, booster packs, ground and cab moods. Built.
 - [Real figures for named vehicles](vehicle-real-figures-design.md) (8 Nov 2026): power, weights, gearboxes; kerb mass; class by empty mass. Built.
 
@@ -169,7 +170,8 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 
 ## New ground
 
-- [D'thorga Chemistry](chemistry.md) (3 Dec 2026): lime and urea for the fields, plumes in the ground, clean-up, CH1 to CH39. Design only.
+- [D'thorga Chemistry](chemistry.md) (3 Dec 2026): lime and urea, plumes in the ground, clean-up, CH1 to CH39. Its sums are built, no buildings yet.
+- [Building systems](building-systems.md) (3 Dec 2026): works with parts, heat and real reactions, BS1 to BS14, with a mock-up. The sums are built.
 - [The weather station](weather-station.md) (3 Dec 2026): forecasts with honest odds, frost warnings, balloons, WX1 to WX17. Design only.
 
 ## D'thorga Patches
