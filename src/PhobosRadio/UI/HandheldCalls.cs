@@ -69,7 +69,7 @@ public static class HandheldCalls
         {
             any = true;
             var to = target;
-            yield return Option(pawn, to.Label, RadioCallNeeds.Sstv, () => new SstvOnTheGo { settlement = to.Settlement, friend = to.Friend });
+            yield return Option(pawn, to.Label, RadioCallNeeds.Sstv, () => SstvOnTheGo.To(map, to.Settlement, to.Friend));
         }
         if (!any) yield return new FloatMenuOption("PhobosRadioCall_MenuNone".Translate(), null);
         foreach (FloatMenuOption cannot in FactionCallText.Unreached(calling, pawn, reached)) yield return cannot;

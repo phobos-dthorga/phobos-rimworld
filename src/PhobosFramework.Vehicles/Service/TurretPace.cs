@@ -27,7 +27,7 @@ public static class TurretPace
         public int tick = -RecheckTicks;
         public float traverse = 1f, aim = 1f, reload = 1f;
         /// <summary>The factor on the weapon's accuracy (Framework 0.119.0, T5 and T6): below 1 while it is cranked by hand on the move or in
-        /// poor visibility.</summary>
+        /// poor visibility, or aimed from a station through a coarse picture (0.422.0).</summary>
         public float accuracy = 1f;
         public bool damaged, gunnerHurt, handCranked;
         /// <summary>An autonomous weapon (no seat works it) with no power and nobody aboard to crank it: out of action until it has power
@@ -119,6 +119,15 @@ public static class TurretPace
             bool moving = vehicle.vehiclePather is { Moving: true } || comp.Moving;
             pace.accuracy = (float)TurretAimRule.Factor(true, moving, poor, rules.noStabiliserAccuracy, rules.noSightsAccuracy);
             if (pace.accuracy < 1f && Seen.Wants("vehicles.cranked-turret-aims-worse", vehicle)) Seen.Note("vehicles.cranked-turret-aims-worse", vehicle, turret.key + (moving ? " moving" : "") + (poor ? " dark" : ""));
+        }
+
+        // Framework 0.422.0: a remote gun aimed through a coarse picture aims worse (row 1172).
+        float through = RemoteGuns.PictureAim(vehicle, turret);
+        if (through < 1f)
+        {
+            pace.accuracy *= through;
+            if (Seen.Wants("vehicles.coarse-picture-aim", vehicle))
+                Seen.Note("vehicles.coarse-picture-aim", vehicle, turret.key, null, new[] { new KeyValuePair<string, double>("accuracy", through) });
         }
 
         // Avionics A10 and A11 (aircraft service-life upgrades, 21 Nov 2026): in the air, an aircraft's sight decides how well its weapons aim,

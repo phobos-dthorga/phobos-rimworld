@@ -120,7 +120,8 @@ public class Dialog_RadarScope : Window
             float r = Mathf.Min(1f, (float)(contact.RangeMetres / 1000.0 / maxKm)) * radius;
             Vector2 at = centre + Direction(contact.BearingDegrees) * r;
             float since = ((sweep - contact.BearingDegrees) % 360f + 360f) % 360f;
-            float glow = 1f - since / 360f * 0.75f;
+            // Radio 0.173.0: what comes by a slow data link fades as its picture grows old, to a third after an hour.
+            float glow = (1f - since / 360f * 0.75f) * Mathf.Lerp(1f, 0.33f, contact.AgeTicks / (float)GenDate.TicksPerHour);
             Color colour = RadarSymbols.ColourOf(contact.Identity);
             GUI.color = new Color(colour.r, colour.g, colour.b, glow);
             GUI.DrawTexture(new Rect(at.x - 7f, at.y - 7f, 14f, 14f), RadarSymbols.Blip(contact.Identity));
@@ -137,6 +138,17 @@ public class Dialog_RadarScope : Window
         int linked = picture.LinkedRadarCount;
         Widgets.Label(new Rect(rect.x, y, rect.width, 24f), "PhobosRadar_ScopeRadars".Translate(own.Named("OWN"), linked.Named("LINKED")));
         y += 24f;
+        foreach (FarRadarPicture sent in picture.Far)
+        {
+            if (sent.RefreshTicks <= 0) continue;
+            Rect line = new(rect.x, y, rect.width, 20f);
+            Text.Font = GameFont.Tiny;
+            Widgets.Label(line, (sent.Live ? "PhobosRadar_FarLive".Translate(sent.Home.Parent.LabelCap.Named("COLONY"))
+                : "PhobosRadar_FarEvery".Translate(sent.Home.Parent.LabelCap.Named("COLONY"), Minutes(sent.RefreshTicks).Named("MINUTES"))).Resolve());
+            Text.Font = GameFont.Small;
+            TooltipHandler.TipRegion(line, (sent.Bps > 0 ? "PhobosRadar_FarTip".Translate(RadioData.Speed(sent.Bps).Named("SPEED")) : "PhobosRadar_FarTipPlots".Translate()).Resolve());
+            y += 20f;
+        }
         int? skill = picture.WatchSkill();
         Widgets.Label(new Rect(rect.x, y, rect.width, 24f),
             skill == null ? "PhobosRadar_ScopeNoWatch".Translate() : "PhobosRadar_ScopeWatch".Translate(skill.Value.Named("SKILL")));
@@ -178,13 +190,17 @@ public class Dialog_RadarScope : Window
             string where = "PhobosRadar_ContactLine".Translate(("PhobosRadar_Identity" + contact.Identity).Translate().Named("IDENTITY"),
                 RadarWarning.CompassOf(contact.BearingDegrees).Named("BEARING"), Distance(contact.RangeMetres).Named("RANGE"),
                 contact.HeightMetres.ToString("0").Named("HEIGHT")).Resolve();
-            if (contact.Remote) where += " " + "PhobosRadar_ByDataLink".Translate();
+            if (contact.Remote) where += " " + (Minutes(contact.AgeTicks) is > 0 and var minutes
+                ? "PhobosRadar_ByDataLinkAged".Translate(minutes.Named("MINUTES")) : "PhobosRadar_ByDataLink".Translate());
             Widgets.Label(new Rect(line.x + 16f, line.y + 20f, line.width - 16f, 22f), where);
             Text.Font = GameFont.Small;
             row += 46f;
         }
         Widgets.EndScrollView();
     }
+
+    /// <summary>Ticks as minutes of the game's day.</summary>
+    private static int Minutes(int ticks) => Mathf.RoundToInt(ticks * 60f / GenDate.TicksPerHour);
 
     private static string Distance(double metres) => metres < 1000.0 ? metres.ToString("0") + " m" : (metres / 1000.0).ToString("0") + " km";
 

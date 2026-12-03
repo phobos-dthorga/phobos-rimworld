@@ -5,11 +5,12 @@ rule, its setting and the first modems, shown on the link sheets; **slice 2 buil
 ([as built](#slice-2-as-built-radio-framework-01440-3-dec-2026)): satellites carry mail, and the sky arc; **slice 3 built in 0.150.0**
 ([as built](#slice-3-as-built-radio-framework-01500-3-dec-2026)): data takes the channels its width needs; **slice 4 built in 0.151.0, its dishes in
 the game from 0.152.0** ([as built](#slice-4-as-built-radio-framework-01510-3-dec-2026)): microwave links; **slice 5 built in 0.153.0**
-([as built](#slice-5-as-built-radio-framework-01530-3-dec-2026)): what the player's own homes send each other. Not yet tested in game. The rest is research. A working mock-up page runs the
+([as built](#slice-5-as-built-radio-framework-01530-3-dec-2026)): what the player's own homes send each other; **slice 7, part 1 built in 0.173.0**
+([as built](#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)): picture swaps, far radar pictures and remote guns' cameras by the link's speed. Not yet tested in game. The rest is research. A working mock-up page runs the
 idea on the mod's own link figures ([the mock-up page](#the-mock-up-page)). The owner has answered its six questions
 ([the answers](#questions-for-the-owner)), and said "Go ^ ^" to slices 1 and 2 the same day. **What comes next was chosen by card the same
 day** ([the second and third rounds](#the-cards-of-the-second-and-third-rounds)): the backbone, with data taking channels first (both built), then the
-owner's hard-core mode. Slices 6 and 7 are not built. **Joint research with friendly towns** (rows DL58 to DL81,
+owner's hard-core mode. Slice 6, and parts 2 and 3 of slice 7, are not built. **Joint research with friendly towns** (rows DL58 to DL81,
 [its section](#joint-research-with-friendly-towns)) is the owner's idea of the same day, its ten cards answered and
 [its mock-up page](#the-joint-research-mock-up) made; **its first slice, J1, is built in 0.160.0**
 ([as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)), **and its second, J2, in 0.161.0** ([as built](#slice-j2-as-built-radio-framework-01610-3-dec-2026)): fields, papers and folders;
@@ -239,9 +240,9 @@ on the same search, and need the first of the two.
 
 | # | Row | Reads → changes | Lets · Stops · Changes · Who else notices | Kind and cost | Risk and lean |
 | --- | --- | --- | --- | --- | --- |
-| DL44 | **Picture swaps take what the link gives.** 625 ticks today [C] becomes the time on a clean link [A]; a faster modem is quicker, and a poor link is slower than today [O] | The swap's link → its time | **Lets** a modem show in something already played. **Stops** a quick swap over a poor link. **Changes** little on the ground, where links are clean to the horizon ([F1](#what-it-found)); most on HF, through a satellite, and under noise or jamming | C#, one sum a swap | Low: time only. **Later**, and the changelog must say that swaps can now take longer |
-| DL45 | **The radar picture is as fresh as its link.** The shared picture [C] updates at the link's speed: a slow link shows older tracks | The link's speed → the age of far tracks | **Changes**: a good link to the far radar gives earlier warning. **Notices**: raid warnings | C# | Low. **Later** |
-| DL46 | **The camera picture steps down before it drops.** Today the picture link is there or not [C]. With a speed, a weak link gives a coarse picture: aiming by hand is worse, not gone | The picture kind's link → a factor on remote aiming | **Lets** a vehicle be worked at the edge of cover. **Notices**: remote guns | C#, in the remote-gun rule | None. **Later** |
+| DL44 | **Picture swaps take what the link gives.** 625 ticks today [C] becomes the time on a clean link [A]; a faster modem is quicker, and a poor link is slower than today [O] | The swap's link → its time | **Lets** a modem show in something already played. **Stops** a quick swap over a poor link. **Changes** little on the ground, where links are clean to the horizon ([F1](#what-it-found)); most on HF, through a satellite, and under noise or jamming | C#, one sum a swap | Low: time only. **Built, otherwise than written** (0.173.0, [as built](#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)): slow-scan keeps its fixed time, and two data modems send the pictures as data |
+| DL45 | **The radar picture is as fresh as its link.** The shared picture [C] updates at the link's speed: a slow link shows older tracks | The link's speed → the age of far tracks | **Changes**: a good link to the far radar gives earlier warning. **Notices**: raid warnings | C# | Low. **Built** (0.173.0, [as built](#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)) |
+| DL46 | **The camera picture steps down before it drops.** Today the picture link is there or not [C]. With a speed, a weak link gives a coarse picture: aiming by hand is worse, not gone | The picture kind's link → a factor on remote aiming | **Lets** a vehicle be worked at the edge of cover. **Notices**: remote guns | C#, in the remote-gun rule | None. **Built** (0.173.0, [as built](#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)) |
 | DL47 | **The weak-signal mode carries what its speed allows** ([F11](#what-it-found)). "Short requests only" [C] becomes sizes: a request in minutes, a list in most of an hour, nothing larger | The mode's speed → what a contact can ask | **Changes** nothing the player sees, if sizes are chosen to match today | C# | None. **Later**; tidy, not needed |
 
 ### Group G. Networks and carried storage
@@ -389,7 +390,7 @@ and 2). The order after that is the agent's.
 | 4 | **The microwave backbone**: three bands, rain, dish kits for masts, posts and a dish at home, calls carried first, the beams on the world map | DL22 to DL28, DL55 | **Built**, 0.151.0; its dishes from 0.152.0 |
 | 5 | **Data between the player's own colonies**: copies of books, recorded lessons, worked drawings, letters and pictures; by satellite or by backbone | [below](#what-your-own-colonies-send-each-other) | **Built**, 0.153.0 |
 | 6 | **The backbone's other loads**: satellite mail taken down at a far ground station, and far vehicles' pictures | DL24, DL26 | Next |
-| 7 | **The hard-core mode for what the radio already does** | [below](#the-hard-core-mode) | The rule is reworded (3 Dec 2026); not built |
+| 7 | **The hard-core mode for what the radio already does** | [below](#the-hard-core-mode) | **Part 1, pictures, built** in 0.173.0 ([as built](#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)). Part 2, speeds through relay chains for the rest, and part 3, voice calls and advice, are not |
 
 ## The hard-core mode
 
@@ -430,10 +431,11 @@ again here, and each place is read afresh when its turn comes):
 | The world map | `WorldCover`; `WorldLinkPath`; `MapRelays` |
 | Vehicles | `OrderDuty` (slow-scan driving), `HomeReach`, `CaravanTouch`, `CrossBand`, `FlightRadio`, `VehicleRadios` |
 | Mood | `ThoughtWorker_RadioInTouch` |
-| Timed, not tested | A picture swap takes a fixed 625 ticks; `RadioSstv` spoils the picture by the margin |
+| Timed, not tested | A picture swap took a fixed 625 ticks; `RadioSstv` spoils the picture by the margin. Since 0.173.0 that is slow-scan alone ([as built](#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)) |
 
 **A gap to close first:** `RadioData.Of` gives a speed for one direct link. A chain through relays carries only its worst hop's margin, so nothing
-that goes through a relay has a speed yet. Slice 4 needs each hop's speed for the backbone, and slice 7 uses the same.
+that goes through a relay has a speed yet. Slice 4 needs each hop's speed for the backbone, and slice 7 uses the same. **Closed for the radar picture alone** in
+0.173.0: `RelayNodes.CarriedBps` gives a chain already found the speed of its slowest hop. Part 2 of slice 7 is the rest.
 
 ## What your own colonies send each other
 
@@ -926,6 +928,52 @@ The owner's word, after a geostationary satellite read only "No powered station 
   words in `SatelliteMail.WhyText`. The mail window, the passes window and waiting mail all read it. Tests in `SkyPassTests`.
 - **The station named** is the one that comes nearest, at the highest moment of a pass [A]. **Changes nothing about who hears whom.**
 - **Cost:** one link budget for each antenna, once a rare tick, only while such a window is open or mail waits on it. Not measured.
+
+## Slice 7, part 1, as built (Radio Framework 0.173.0, 3 Dec 2026)
+
+On the owner's "Go with Slice 7, part 1, please! ^ ^" [O], after the agent cut slice 7 into three parts: **pictures** (rows DL44 to DL46, this one), **speeds through relay chains**, and **voice calls and advice**.
+With D'thorga Framework 0.422.0. Test rows 1170 to 1173. **Not yet tested in game.**
+
+**All of it runs only while How fast a data link runs is As clear as the signal is**, the default. On **In steps** and **One speed** each of the three is exactly as it was.
+
+| What | Before, and by the other two choices | Now | Where |
+| --- | --- | --- | --- |
+| **Picture swaps** (DL44) | 625 ticks (15 minutes of game time), spoiled by the margin | Between two data modems in touch straight: 240 ticks of talk and two pictures of 30 kB at the link's speed, and clean. On VHF a data modem is at its top, so about 250 ticks, 6 minutes | `PictureRule.SwapTicks`, `RadioSstv.WayOf` |
+| **The shared radar picture** (DL45) | Live while linked | A whole picture of 200 kB takes as long as the link takes to carry it. What only a far radar sees is held as it was in the last one | `PictureRule.RefreshTicks`, `RelayNodes.CarriedBps`, `MapComponent_PhobosRadar` (`FarRadarPicture`) |
+| **A remote gun's camera** (DL46) | Whole at 15 dB or more, gone below | Whole at 15 dB or more, as before; below that coarse, down to 40% of its speed (about 7.5 dB), then gone. The gun keeps from all to half its accuracy | `PictureRule.Share` and `Aim`, `RadioNet.PictureAim`, `RemoteLink.PictureAim` |
+
+**How often a far radar picture comes**, worked out with the shipped figures:
+
+| The way | Speed | A new picture |
+| --- | --- | --- |
+| FM on VHF or UHF, clean or better | 9.6 kbit/s, its modem's top | About every 3 minutes |
+| FM, only workable | 5 kbit/s | About every 5 |
+| Single sideband on HF, clean | 5 kbit/s | About every 5 |
+| Single sideband on HF, only workable | 1.2 kbit/s | About every 23 |
+| Two data modems, straight, strong | 48 kbit/s | Every half a minute |
+| Microwave | Megabits | Live |
+| A bounce off something in orbit | Next to nothing | The plots alone, once an hour |
+
+- **Slow-scan keeps its time** [A], and this is not what row DL44 proposed. A slow-scan picture is sent line by line at a fixed pace whatever the signal: a weak one is a noisy picture and not a slower one, which
+  the mod already does. So what a speed can change is a picture sent as data, and that is what a pair of data modems now does.
+- **The radar link has a modem of its own** [A], tones 2.4 kHz wide, so that a repeater, a relay mast or an HF set passes it as it passes speech. So the radar picture is the one kind of data that voice relays carry.
+  It works at any signal two stations could already talk on, so **no link that shared a radar before has stopped**. Its shortfall, 20 dB, is large because nobody answers for a lost piece: each is sent more than once.
+- **Where two stations share a data modem and no relay stands between, that is used if it is faster**; so is a way by microwave.
+- **Your own radars always win.** Whatever they see is live, and a far picture is only asked about what they do not see. Of two far pictures the newer one is used.
+- **A missile or a shell seen only from afar** gives its letter when a far picture first holds it. **A raid** seen only from afar is held, and warned of, one picture's time later: its distance out is cut by how far it has come on
+  meanwhile.
+- **The scope** has a line for each linked colony with how often its picture comes (its speed in the tip). A contact from an old picture stays where it was, fades to a third over an hour, and says how many minutes old it is.
+  On the world map its line goes to where it was.
+- **The camera's edge stays inside the orders' edge** [A]: the least share is set so that the picture still goes before the control link does, and a test holds that.
+- **A base turret on coax is always sharp**, and a gun set to fire on its own does not look through the picture, so neither is changed.
+- **Authored figures** [A], all in `RadioRulesDef` and `Modes.xml`: the 240 ticks of talk; the 200 kB; the radar modem's shortfall and top speed; once an hour for the plots; the camera's 6 dB shortfall, 40% and one half.
+- **Simplifications, labelled.** A far picture shows the moment it was begun and arrives at once, so its age runs from nothing to one picture's time; a real one would be one picture older throughout. A radar picture takes none of a
+  station's channels, and neither does a swap as data, as before. A radio friend's own picture, sent of their own accord, is always slow-scan. The chain used is the clearest one, which is not always the fastest.
+- **Cost, as built.** The radar: one link budget for each hop of the chain already found, once a game hour for each linked colony; the far radars are then asked **less** often than before, once a picture rather than once every 30 ticks,
+  and still only while somebody looks. The camera: two logarithms for each camera too weak to be whole, at each of the net's passes; a lookup for each shot. A swap: one look at the link as it starts. **Not measured yet.**
+- **Risk** (`designs.md`): low. Warnings from a far radar come minutes later on a good link, and up to an hour later on the worst; the scope shows it coming, better gear shortens it, and the setting turns it off. A remote gun gains reach and
+  loses aim at the edge.
+- **It leans on relays** ([relays](radio-advice-and-relays.md#relays)): the radar picture goes through them, and needs nothing new of them.
 
 ## Slice J1, as built (Radio Framework 0.160.0, 3 Dec 2026)
 

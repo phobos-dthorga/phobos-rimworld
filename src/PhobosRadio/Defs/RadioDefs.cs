@@ -882,6 +882,9 @@ public class RadioRulesDef : Def
     // SSTV pictures (Radio 0.133.0; docs/development/radio-eme-sstv-propaganda.md, SS1 to SS6). Authored, for the owner to revise.
     /// <summary>How long a swap takes at the desk, in ticks (a quarter hour); the chance a picture back is a portrait; a swap's goodwill, once a day.</summary>
     public int sstvSendTicks = 625;
+    /// <summary>A swap sent as data (Radio 0.173.0; docs/development/radio-data-links.md, DL44): the talk round it, in ticks, and how big each picture is.</summary>
+    public int sstvTalkTicks = 240;
+    public float sstvKilobytes = 30f;
     public float sstvPortraitChance = 0.35f;
     public int sstvGoodwill = 1;
     /// <summary>Days on average between two pictures a radio friend sends by themselves, while someone listens.</summary>
@@ -956,6 +959,16 @@ public class RadioRulesDef : Def
     public int radarWatchKeepTicks = 2500;
     /// <summary>How long the data link's reach between two colonies is kept before it is asked again, in ticks (a game hour).</summary>
     public int radarDataLinkKeepTicks = 2500;
+    /// <summary>How another colony's radar picture crosses (Radio 0.173.0; docs/development/radio-data-links.md, DL45): the radar data link's own modem, how big
+    /// a whole picture is, and how often the plots alone come over a line too slow for it, in ticks [authored].</summary>
+    public ModeDef? radarPictureMode;
+    public float radarPictureKilobytes = 200f;
+    public int radarPictureSlowestTicks = 2500;
+    /// <summary>A machine's camera on a weak signal (Radio 0.173.0; DL46): how far its picture falls short of Shannon's limit, in dB; the least share of the
+    /// whole picture that is still served; and what that coarsest picture leaves of a gun's accuracy [authored].</summary>
+    public float pictureShortfallDb = 6f;
+    public float pictureLeastShare = 0.4f;
+    public float pictureWorstAim = 0.5f;
 
     // Radar slice 3 (Radio 0.79.0; RD4 and RD5; the owner's cards of 29 Nov 2026).
 

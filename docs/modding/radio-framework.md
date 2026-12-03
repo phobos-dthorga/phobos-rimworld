@@ -18,6 +18,9 @@ Everything is a Def:
   `fixedBitsPerSecond` and `steps` (each a `snrDb` and its `bitsPerSecond`), one set of figures for each way the player may choose to work speeds
   out. With an `upgradeFigure` in it, an upgrade that sets that figure to 1 gives the modem to a station. A figure above Shannon's limit for the
   mode's `bandwidthHz` is a config error. `basicModem` on a voice mode is the modem every radio talking in it has.
+- **The radar data link's modem** (0.173.0) is the mode `radarPictureMode` names in the rules Def (`PhobosRadio_RadarPicture`): keep it as narrow as
+  a voice channel, since relays pass it as speech. `radarPictureKilobytes` is a whole picture's size, and `radarPictureSlowestTicks` how often the plots
+  alone come where no picture fits. `pictureShortfallDb`, `pictureLeastShare` and `pictureWorstAim` say how a remote gun's picture goes coarse.
 - **A kind of satellite mail** (0.144.0) is a `Phobos.Radio.SatelliteMailDef`: `requestKilobytes` and `replyKilobytes`, `answerHours`, `goodwillGain` or
   `goodwillCost`, `everyDays`, a picture (`iconPath` or `iconThing`), its `replies` and `books`, and a `workerClass` (a
   `Phobos.Radio.Services.SatelliteMailWorker`: `Refusal`, `Sent` and `Answered`). Shipped ones: `SatelliteMailLetter`, `SatelliteMailPicture` and

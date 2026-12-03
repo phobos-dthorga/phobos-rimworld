@@ -43,7 +43,7 @@ Research **local radio** (after Microelectronics basics).
 | Coax feedline | Architect, D'thorga, Radio: 2 steel a cell | Laid like conduit, from the station to an antenna. Loses signal along its length; runs under walls. [Heavier cables](#which-coax-to-lay-from-01570) lose less |
 | Whip antenna | Architect, D'thorga, Radio: 15 steel | 3 m high. The cheap way to get the antenna outside |
 | Mast antenna | Architect, D'thorga, Radio: 60 steel, 1 component | 10 m high, with a little gain. **Sees over walls** |
-| Remote gun turret | Architect, D'thorga, Radio: 120 steel, 6 components, 1 advanced component; after **remote turrets** | A .50 that **fires only while a colonist at a station watches it**: connect it to the station **with coax**, or put it **within radio reach** of one (it then needs its picture through the air, so walls and distance count). That colonist can aim it. **While enemies are about, a colonist with Remote operation takes the console.** It takes one of their two hands, after any vehicles they drive. Haulers feed its belt with steel (**with Combat Extended, colonists reload it with .50 BMG**); it needs power |
+| Remote gun turret | Architect, D'thorga, Radio: 120 steel, 6 components, 1 advanced component; after **remote turrets** | A .50 that **fires only while a colonist at a station watches it**: connect it to the station **with coax**, or put it **within radio reach** of one (it then needs its picture through the air, so walls and distance count; from 0.173.0 a weak signal leaves the picture coarse and it aims worse, down to half as well, before the picture goes). That colonist can aim it. **While enemies are about, a colonist with Remote operation takes the console.** It takes one of their two hands, after any vehicles they drive. Haulers feed its belt with steel (**with Combat Extended, colonists reload it with .50 BMG**); it needs power |
 
 ### Moving antennas and stations (from 0.154.0)
 
@@ -284,7 +284,8 @@ is sent with them yet: they are there to look at and plan with. By satellite, [m
 - **It says none when nothing gets through, and why** when you rest the pointer on it. Relay masts, relay posts and voice satellites
   pass on calls only.
 - **Choose how speeds are worked out** in the mod's settings (Radar page, **Data links**): smoothly with the signal (the default), in
-  steps, or one speed for each modem.
+  steps, or one speed for each modem. From 0.173.0 the default also decides how [picture swaps](#sstv-pictures-from-01330) are sent, how fresh
+  [another colony's radar picture](#radar) is, and how sharp a remote gun's picture is; the other two leave those as they were.
 - Not yet tested in game.
 
 ## Convoys on the world map
@@ -1004,6 +1005,10 @@ colony's heart.
 - **Upgrades** (the Upgrades button on a station): a **lattice tower** or **tall tower** to see further, an **automatic plot
   extractor** that identifies as a skilled watch would, and a **radar data link** that shares the radar's picture with another of your
   colonies your base stations reach by radio, relays and repeaters included.
+- **A far radar's picture is as fresh as its link** (from 0.173.0): about every 3 minutes of game time over a clean VHF link, 23 over a weak
+  HF one, all but live by [microwave](#microwave-links-from-01520), and once an hour by a bounce off something in orbit. The scope says which,
+  and speeds are in the tip. **Between two pictures a contact only that colony sees stays where it was, and fades.** What your own radars see
+  is always live. A raid only a far radar sees is warned of a picture later. **How fast a data link runs** on another choice makes it live again.
 - **Siting**: any roof over a station blinds it (an alert says so). A station on a hill, or on a tower, sees further; high ground
   between it and the raid's way in cuts its warning short.
 - **Weather and jamming**: rain shortens a radar's reach, the small X-band gap-filler most and the long-range radar hardly at all; snow
@@ -1469,6 +1474,9 @@ nearer: you need a lot of signal, because so little comes back.
   biome, hills, sky and sea), or sometimes **their portrait**. A swap with a faction gives 1 goodwill, once a day.
 - **The link shows**: a picture over a weak link comes with noise, and over a very weak one the lines slip sideways and some are lost,
   as real SSTV does. A clean link gives a clean picture.
+- **As data, quicker and clean** (from 0.173.0): with a **data modem** on your station, and at the town (industrial ones and up), a swap goes as data:
+  about **6 minutes** of game time, and not a speck of noise. The menu says so. It needs the two in touch with no relay, dish or satellite between,
+  and **How fast a data link runs** on its default.
 - **Friends send pictures too**, now and then, while someone is listening.
 - **The album**: the station's **Log** tab, **Pictures**: every picture sent and received, newest first. Click one to see it large,
   with the sender's callsign. **Print and frame** marks it: a colonist with **Radio watch** prints it at a station with the digital

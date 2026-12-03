@@ -11,7 +11,7 @@ namespace Phobos.Radio.Work;
 /// <summary>
 /// Sending an SSTV picture from a station's desk (Radio 0.133.0; docs/development/radio-eme-sstv-propaganda.md, SS5): a few minutes (a Martin 1
 /// picture is about two minutes; ours and theirs, and the talk around them), then the swap. Whom to is handed over as the job starts and saved
-/// with it.
+/// with it. Radio 0.173.0: as long as its way takes (<see cref="RadioSstv.WayTo"/>), settled as the sending starts.
 /// </summary>
 public class JobDriver_PhobosSendSstv : JobDriver_PhobosAtDesk
 {
@@ -19,6 +19,8 @@ public class JobDriver_PhobosSendSstv : JobDriver_PhobosAtDesk
 
     private Settlement? settlement;
     private Pawn? friend;
+    private int sendTicks;
+    private bool asData;
 
     public override void Notify_Starting()
     {
@@ -30,20 +32,26 @@ public class JobDriver_PhobosSendSstv : JobDriver_PhobosAtDesk
     }
 
     public override string GetReport() =>
-        "PhobosRadioSstv_Report".Translate((friend?.LabelShort ?? settlement?.LabelCap.ToString() ?? "?").Named("OTHER")).Resolve();
+        (asData ? "PhobosRadioSstv_ReportData" : "PhobosRadioSstv_Report").Translate((friend?.LabelShort ?? settlement?.LabelCap.ToString() ?? "?").Named("OTHER")).Resolve();
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
         this.FailOn(() => settlement == null || settlement.Destroyed || !RadioFlare.Works(job.targetA.Thing));
         yield return GoToDesk();
-        Toil send = Seated("PhobosRadio_SendSstv");
+        Toil send = Seated("PhobosRadio_SendSstv", begin: () =>
+        {
+            SstvWay way = settlement == null ? RadioSstv.WayOf(null) : RadioSstv.WayTo(pawn.Map, settlement);
+            (sendTicks, asData) = (way.Ticks, way.Data);
+            ticksLeftThisToil = sendTicks;
+            RadioSstv.NoteWay(pawn, way);
+        });
         send.defaultCompleteMode = ToilCompleteMode.Delay;
         send.defaultDuration = RadioRulesDef.Current.sstvSendTicks;
-        send.WithProgressBarToilDelay(TargetIndex.A);
+        send.WithProgressBar(TargetIndex.A, () => 1f - (float)ticksLeftThisToil / System.Math.Max(1, sendTicks));
         yield return send;
         yield return Toils_General.Do(() =>
         {
-            if (settlement != null) RadioSstv.SendDone(pawn, job.targetA.Thing, settlement, friend);
+            if (settlement != null) RadioSstv.SendDone(pawn, job.targetA.Thing, settlement, friend, asData);
         });
     }
 
@@ -52,6 +60,8 @@ public class JobDriver_PhobosSendSstv : JobDriver_PhobosAtDesk
         base.ExposeData();
         Scribe_References.Look(ref settlement, "PhobosRadio_SstvSettlement");
         Scribe_References.Look(ref friend, "PhobosRadio_SstvFriend");
+        Scribe_Values.Look(ref sendTicks, "PhobosRadio_SstvTicks", RadioRulesDef.Current.sstvSendTicks);
+        Scribe_Values.Look(ref asData, "PhobosRadio_SstvData");
     }
 }
 
@@ -89,12 +99,16 @@ public static class SendSstvMenu
         var targets = new List<(string Label, Settlement Settlement, Pawn? Friend)>();
         if (RadioFriends.Of(pawn)?.Friend is { Dead: false, Faction: { } faction } friend
             && FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map), faction) is { } friendLink)
-            targets.Add(("PhobosRadioSstv_MenuFriend".Translate(friend.LabelShort.Named("FRIEND")).Resolve(), friendLink.Settlement, friend));
+            targets.Add(("PhobosRadioSstv_MenuFriend".Translate(friend.LabelShort.Named("FRIEND")).Resolve() + HowLong(friendLink), friendLink.Settlement, friend));
         foreach (FactionDoctorLink link in RadioDiplomacy.InReach(map).Take(6))
-            targets.Add(("PhobosRadioSstv_MenuSettlement".Translate(link.Settlement.LabelCap.Named("SETTLEMENT"), link.Faction.Name.Named("FACTION")).Resolve(),
-                link.Settlement, null));
+            targets.Add(("PhobosRadioSstv_MenuSettlement".Translate(link.Settlement.LabelCap.Named("SETTLEMENT"), link.Faction.Name.Named("FACTION")).Resolve()
+                + HowLong(link), link.Settlement, null));
         return targets;
     }
+
+    /// <summary>"(as data, about 6 minutes)" after a target a data modem reaches (Radio 0.173.0); nothing for slow-scan.</summary>
+    static string HowLong(FactionDoctorLink link) => RadioSstv.WayOf(link) is { Data: true } way
+        ? " " + "PhobosRadioSstv_MenuData".Translate(UnityEngine.Mathf.RoundToInt(way.Ticks * 60f / GenDate.TicksPerHour).Named("MINUTES")).Resolve() : "";
 }
 
 /// <summary>

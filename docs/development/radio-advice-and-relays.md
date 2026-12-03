@@ -270,6 +270,8 @@ satellite mail, built in Radio 0.144.0, uses no relay: a satellite's own memory 
 masts, posts and home stations are what microwave dishes join. Up to twelve links in a row count as one hop of a call's three, and the
 chain runs at its slowest link. Voice repeaters still pass no data on the air: a dish carries its own modem. What the player's own homes send each other
 ([slice 5](radio-data-links.md#slice-5-as-built-radio-framework-01530-3-dec-2026)) crosses those links, or a mail satellite's memory, and no voice relay.
+**Leaned on by the shared radar picture** ([slice 7, part 1](radio-data-links.md#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026), Radio 0.173.0): the one kind of data that voice relays
+pass, as tones in a voice channel. The chain's slowest hop says how often the picture comes; it needs nothing new of them.
 
 A relay passes a call on, so two radios that cannot reach each other can still talk. The owner's own examples: Hiddensoul works his
 base radio from bed with a hand-held, and the owner's Zastone set does the same (cross-band repeat).

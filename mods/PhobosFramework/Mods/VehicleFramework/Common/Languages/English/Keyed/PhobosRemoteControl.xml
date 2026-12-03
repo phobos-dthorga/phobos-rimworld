@@ -37,6 +37,7 @@
   <PhobosRemote_InspectUnlinked>Driven from a station: waiting for a station to reach it.</PhobosRemote_InspectUnlinked>
   <PhobosRemote_InspectLinked>Driven from a station: orders only, no picture.</PhobosRemote_InspectLinked>
   <PhobosRemote_InspectLinkedPicture>Driven from a station: orders and picture.</PhobosRemote_InspectLinkedPicture>
+  <PhobosRemote_InspectLinkedCoarse>Driven from a station: orders, and a coarse picture. Its guns aim worse through it.</PhobosRemote_InspectLinkedCoarse>
   <PhobosRemote_InspectWaiting>Driven from a station: link lost, carrying on for a few seconds.</PhobosRemote_InspectWaiting>
   <PhobosRemote_InspectHolding>Link lost: holding here until a station reaches it.</PhobosRemote_InspectHolding>
   <PhobosRemote_InspectComingBack>Link lost: coming back toward its station.</PhobosRemote_InspectComingBack>

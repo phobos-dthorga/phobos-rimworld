@@ -34,7 +34,9 @@ public class WorldComponent_PhobosRadarView : WorldComponent
         Vector3 home = Find.WorldGrid.GetTileCenter(parent.Tile);
         foreach (RadarContact contact in picture.Contacts())
         {
-            if (contact.Key is WorldObject target && !target.Destroyed) GenDraw.DrawWorldLineBetween(home, target.DrawPos, lineMat, 0.5f);
+            // Radio 0.173.0: what only another colony's last picture holds is where it was then.
+            if (contact.AgeTicks > 0 && contact.Tile.Valid) GenDraw.DrawWorldLineBetween(home, Find.WorldGrid.GetTileCenter(contact.Tile), lineMat, 0.25f);
+            else if (contact.Key is WorldObject target && !target.Destroyed) GenDraw.DrawWorldLineBetween(home, target.DrawPos, lineMat, 0.5f);
         }
     }
 }

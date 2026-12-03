@@ -23,6 +23,10 @@ public readonly record struct RemoteLink(bool Linked, IntVec3 Station, bool Pict
     /// property rather than a fourth position, so a source built against an older Framework still loads.
     /// </summary>
     public string? Why { get; init; }
+
+    /// <summary>What a gun's accuracy is multiplied by when it is aimed through this picture (Framework 0.422.0): 1 for a clear one, less for one a weak signal
+    /// leaves coarse.</summary>
+    public float PictureAim { get; init; } = 1f;
 }
 
 /// <summary>
@@ -179,6 +183,8 @@ public sealed class CompPhobosRemoteControl : VehicleComp
     IntVec3 comeBackCell = IntVec3.Invalid;
     /// <summary>Whether its station has its picture now (Framework 0.280.0). Derived from the link at each look; never saved.</summary>
     bool picture;
+    /// <summary>What that picture leaves of a gun's accuracy (Framework 0.422.0). Derived with it; never saved.</summary>
+    float pictureAim = 1f;
     /// <summary>What decided its remote guns at the last look (RemoteGuns.Inputs), so a change re-checks them (Framework 0.280.0). Never saved.</summary>
     int? gunInputs;
 
@@ -187,6 +193,9 @@ public sealed class CompPhobosRemoteControl : VehicleComp
 
     /// <summary>Whether a station drives it and has its picture: an operator can watch it and aim its guns (Framework 0.280.0).</summary>
     public bool HasPicture => picture && Drives;
+
+    /// <summary>What a gun aimed through its picture keeps of its accuracy (Framework 0.422.0): 1 with a clear picture, or with none.</summary>
+    public float PictureAim => HasPicture ? pictureAim : 1f;
 
     /// <summary>
     /// Whether it asks its station for a picture as well as orders (Framework 0.280.0; the record's kinds table: the picture is held while
@@ -276,6 +285,7 @@ public sealed class CompPhobosRemoteControl : VehicleComp
         if (!link.Linked && link.Why != null) lostWhy = link.Why;
         var hadPicture = picture;
         picture = link.Linked && link.Picture;
+        pictureAim = picture ? link.PictureAim : 1f;
         if (picture != hadPicture && Seen.Wants("vehicles.remote-picture", vehicle, picture ? "won" : "lost"))
         {
             Seen.Note("vehicles.remote-picture", vehicle, vehicle.LabelShort, picture ? "won" : "lost");
@@ -498,7 +508,7 @@ public sealed class CompPhobosRemoteControl : VehicleComp
         {
             RemoteState.Unlinked => "PhobosRemote_InspectUnlinked".Translate(),
             // Orders and picture, or orders only (Framework 0.280.0): in Plain display the record's words, never a figure.
-            RemoteState.Linked => picture ? "PhobosRemote_InspectLinkedPicture".Translate() : "PhobosRemote_InspectLinked".Translate(),
+            RemoteState.Linked => picture ? (pictureAim < 1f ? "PhobosRemote_InspectLinkedCoarse" : "PhobosRemote_InspectLinkedPicture").Translate() : "PhobosRemote_InspectLinked".Translate(),
             RemoteState.Waiting => "PhobosRemote_InspectWaiting".Translate(),
             RemoteState.Holding => "PhobosRemote_InspectHolding".Translate(),
             RemoteState.ComingBack => "PhobosRemote_InspectComingBack".Translate(),

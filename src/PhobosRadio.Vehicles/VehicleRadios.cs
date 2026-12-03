@@ -370,7 +370,7 @@ public sealed class RadioRemoteControl : IRemoteControlSource, IRemoteCoverSourc
             };
         }
         // And its picture, where the same station serves it (Radio 0.15.0, step 6).
-        return new RemoteLink(true, station.Position, net.HasPicture(vehicle));
+        return new RemoteLink(true, station.Position, net.HasPicture(vehicle)) { PictureAim = net.PictureAim(vehicle) };
     }
 
     public void WantChanged(VehiclePawn vehicle)

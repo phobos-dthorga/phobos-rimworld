@@ -49,7 +49,8 @@ public static class RadarGuns
 
 /// <summary>
 /// The game's own shot report for a radar-laid gun (Radio 0.96.0, RD13): a postfix that multiplies the weapon's part of the hit chance by
-/// the rules' factor when <see cref="RadarGuns.Laying"/> names a radar. It changes nothing for any other shot. Combat Extended's turrets
+/// the rules' factor when <see cref="RadarGuns.Laying"/> names a radar, and, since Radio 0.173.0, by what a coarse picture leaves of a base
+/// turret's aim (<see cref="CompRemoteTurret.PictureAim"/>). It changes nothing for any other shot. Combat Extended's turrets
 /// take their own report; the tie-in patches that.
 /// </summary>
 [HarmonyPatch(typeof(ShotReport), nameof(ShotReport.HitReportFor), new[] { typeof(Thing), typeof(Verb), typeof(LocalTargetInfo) })]
@@ -60,6 +61,8 @@ internal static class Patch_ShotReport_HitReportFor_RadarGuns
 
     public static void Postfix(Thing caster, LocalTargetInfo target, ref ShotReport __result)
     {
+        float picture = CompRemoteTurret.PictureAimOf(caster);
+        if (picture < 1f) FactorFromEquipment(ref __result) *= picture;
         if (RadarGuns.Laying(caster, target.Thing) is not { } control) return;
         FactorFromEquipment(ref __result) *= RadioRulesDef.Current.radarGunAccuracyFactor;
         if (Seen.Wants("radio.radar-gun", caster, "game")) Seen.Note("radio.radar-gun", caster, "laid by " + control.parent.LabelShort, "game");

@@ -296,6 +296,10 @@
     <!-- SSTV pictures (Radio 0.133.0; SS1 to SS6). Agent defaults, authored: a swap is a quarter hour at the desk; a third of pictures back
          are portraits; 1 goodwill a day for swaps with a faction; a friend's own picture about every 5 days; 60 pictures kept, 12 map shots. -->
     <sstvSendTicks>625</sstvSendTicks>
+    <!-- A swap as data (Radio 0.173.0; docs/development/radio-data-links.md, DL44). Authored: about six minutes of talk round it, and the record's
+         30 kB for a still picture, as satellite mail has. -->
+    <sstvTalkTicks>240</sstvTalkTicks>
+    <sstvKilobytes>30</sstvKilobytes>
     <sstvPortraitChance>0.35</sstvPortraitChance>
     <sstvGoodwill>1</sstvGoodwill>
     <sstvFriendMtbDays>5</sstvFriendMtbDays>
@@ -338,6 +342,17 @@
     <radarPlotExtractorSkill>8</radarPlotExtractorSkill>
     <radarWatchKeepTicks>2500</radarWatchKeepTicks>
     <radarDataLinkKeepTicks>2500</radarDataLinkKeepTicks>
+    <!-- Another colony's radar picture, by its link's speed (Radio 0.173.0; docs/development/radio-data-links.md, DL45). Authored: a whole picture
+         is 200 kB, so a clean FM line brings one about every three minutes of the game's day and a weak HF one every twenty or so; over anything slower the plots
+         alone come once a game hour. -->
+    <radarPictureMode>PhobosRadio_RadarPicture</radarPictureMode>
+    <radarPictureKilobytes>200</radarPictureKilobytes>
+    <radarPictureSlowestTicks>2500</radarPictureSlowestTicks>
+    <!-- A machine's camera on a weak signal (Radio 0.173.0; DL46). Authored: 6 dB short of Shannon's limit, as the data modems; served down to 40% of
+         the whole picture, which goes a little before the machine's orders do; a gun aimed through that hits half as often. -->
+    <pictureShortfallDb>6</pictureShortfallDb>
+    <pictureLeastShare>0.4</pictureLeastShare>
+    <pictureWorstAim>0.5</pictureWorstAim>
 
     <!-- Radar slice 3 (Radio 0.79.0; RD4 rain and clutter, RD5 jamming by the sum; the owner's cards of 29 Nov 2026). Rain: 6 mm/h for each
          unit of the game's rain rate, Atmosphere Overhaul's own figure (Acutus); none in snow or below freezing; over 20 km round the radar.

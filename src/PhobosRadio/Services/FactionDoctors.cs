@@ -32,6 +32,9 @@ public sealed record FactionDoctorLink(Faction Faction, Settlement Settlement, d
     /// <summary>Our own end of the first hop: the station and the antenna that carry it.</summary>
     public RadioEndpoint? Our { get; init; }
 
+    /// <summary>The whole link as one hop on the air (Radio 0.173.0), or null where relays, microwave or satellites carry it: what may carry data.</summary>
+    public LinkEvaluation? Direct { get; init; }
+
     /// <summary>The satellites a call to a far town goes through (Radio 0.139.0), or null for every other way.</summary>
     public SatelliteWay? Way { get; init; }
 
@@ -40,6 +43,7 @@ public sealed record FactionDoctorLink(Faction Faction, Settlement Settlement, d
     public FactionDoctorLink WithOurEnd(LinkEvaluation? first) => first == null ? this : this with
     {
         Our = first.A,
+        Direct = Relays == 0 ? first : null,
         ReceivedDbm = first.Budget.Reverse.ReceivedDbm,
         TransmitWatts = first.A.TransmitPowerWatts,
         RigWatts = first.A.Thing?.TryGetComp<CompRadio>()?.Props.transmitPowerWatts ?? 0f,

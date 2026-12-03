@@ -415,6 +415,13 @@
       "a better part kept in stock": [{"key": "medical.triage-part-grade", "variant": "better-kept"}],
       "a better part used when there is no other": [{"key": "medical.triage-part-grade", "variant": "better-used"}]
     }},
+    "1170": [{"key": "radio.sstv-data", "expect": {"ticks": "241..624"}}],
+    "1171": [{"key": "radio.radar-age", "expect": {"everyTicks": "31..2500"}}],
+    "1172": {"parts": {
+      "a vehicle's picture goes coarse": [{"key": "radio.coarse-picture", "variant": "vehicle", "expect": {"share": "0.4..1"}}],
+      "its gun aims worse": [{"key": "vehicles.coarse-picture-aim", "expect": {"accuracy": "0.5..0.9999"}}]
+    }},
+    "1173": [{"key": "radio.coarse-picture", "variant": "turret", "expect": {"share": "0.4..1"}}],
     "1167": {"parts": {
       "someone in a bed is given water by a dripper": [{"key": "hygiene.bed-water", "variant": "Beside"}, {"key": "hygiene.bed-water", "variant": "Bed"}]
     }},

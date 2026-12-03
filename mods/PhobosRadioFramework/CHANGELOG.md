@@ -24,6 +24,36 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.173.0] - 2026-12-03 - Draft
+
+Pictures go by the link's speed: slice 7, part 1 of data over the radio (the owner, 3 Dec 2026: "Go with Slice 7, part 1, please!"). **All of it follows the setting How fast a data link
+runs** (mod settings, Radar page, Data links) on **As clear as the signal is**, its default. On **In steps** or **One speed** everything here is as it was. Needs D'thorga Framework 0.422.0. Not yet
+tested in game.
+
+### Added
+
+- **Picture swaps go as data between two data modems**: about 6 minutes of game time at the desk instead of 15, and the picture comes through clean. It needs a data modem on your station and at the
+  town (industrial towns and up have one), in touch with no relay between. The menu says when a swap goes as data and how long it takes. Everywhere else a swap is slow-scan, as before: 15 minutes, and as noisy as the
+  line.
+
+### Changed
+
+- **Another colony's radar picture is as fresh as its data link.** A clean VHF link brings a new one about every 3 minutes of game time, a weak HF one about every 23, and microwave all but live.
+  Between two pictures, what only that colony's radars see stays where it was and fades; the scope says how many minutes old it is. **Contacts your own radars see are live, as before.**
+- **A raid only a far radar sees is warned of a little later**, by one picture's time. A link too faint for the picture sends what its crew sees once an hour, so there it can be up to an hour later.
+- **A remote gun's picture goes coarse before it goes.** On a weak signal the gun still fires, and aims worse the weaker it is, down to half as well; a little weaker still and the picture is lost. Before, the
+  picture was lost at once at the first of those signals, so **remote guns now work somewhat farther out**. The vehicle's and the turret's panes say when the picture is coarse. A turret on coax is always sharp, and
+  a gun that fires on its own is not affected.
+
+### Save compatibility
+
+- Safe to add. A picture swap under way as you update finishes as slow-scan.
+
+### For modders
+
+- RadioRulesDef has radarPictureMode, radarPictureKilobytes, radarPictureSlowestTicks, pictureShortfallDb, pictureLeastShare, pictureWorstAim, sstvTalkTicks and sstvKilobytes. A RadarContact has AgeTicks and the Tile it was seen
+  over.
+
 ## [0.172.0] - 2026-12-03 - Draft
 
 The big two for the sky, slice 3 of the gear for talking to orbit (the owner, 3 Dec 2026: "Go, pictures included"). Not yet tested in game.

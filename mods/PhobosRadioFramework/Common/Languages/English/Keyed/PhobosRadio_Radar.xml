@@ -27,6 +27,11 @@
   <PhobosRadar_ScopeEmpty>Nothing in sight.</PhobosRadar_ScopeEmpty>
   <PhobosRadar_ContactLine>{IDENTITY}, {BEARING}, {RANGE}, {HEIGHT} m up</PhobosRadar_ContactLine>
   <PhobosRadar_ByDataLink>(seen by another colony's radar)</PhobosRadar_ByDataLink>
+  <PhobosRadar_ByDataLinkAged>(where another colony's radar saw it {MINUTES} min ago)</PhobosRadar_ByDataLinkAged>
+  <PhobosRadar_FarLive>{COLONY}: its picture comes live</PhobosRadar_FarLive>
+  <PhobosRadar_FarEvery>{COLONY}: a new picture every {MINUTES} min</PhobosRadar_FarEvery>
+  <PhobosRadar_FarTip>How often its whole radar picture comes over the data link, at {SPEED}. Between two pictures, what only its radars see stays where it was, and fades. A clearer link brings them sooner, and microwave brings them all but live.</PhobosRadar_FarTip>
+  <PhobosRadar_FarTipPlots>This link is too faint for a whole radar picture: its crew sends only what they see, once an hour. A clearer link or microwave would bring the picture itself.</PhobosRadar_FarTipPlots>
   <PhobosRadar_IdentityUnknown>unknown</PhobosRadar_IdentityUnknown>
   <PhobosRadar_IdentityFriend>friend</PhobosRadar_IdentityFriend>
   <PhobosRadar_IdentityNeutral>neutral</PhobosRadar_IdentityNeutral>

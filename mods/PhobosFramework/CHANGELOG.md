@@ -30,6 +30,21 @@ Chemical plants become Defs a building can carry, for D'thorga Chemistry, which 
   cold, and works on without electricity where a part needs none.
 - **The stage and elapsed-time rules moved to the core** (StageRule, ElapsedRule, in Phobos.Framework.Rules), so buildings and vehicles share them.
 
+## [0.422.0] - 2026-12-03 - Draft
+
+### Added
+
+- **A remote gun aims worse through a coarse picture.** When the radio driving a vehicle says its signal leaves the picture coarse (D'thorga Radio Framework 0.173.0), the vehicle's pane says so, and the guns an operator aims
+  through it lose accuracy, at most half. Guns with a gunner aboard, and guns set to fire on their own, are not affected. Works with and without Combat Extended. Not yet tested in game.
+
+### Save compatibility
+
+- Safe to add.
+
+### For modders
+
+- RemoteLink has PictureAim: what a gun aimed through the picture keeps of its accuracy, 1 unless the link's source says less.
+
 ## [0.421.0] - 2026-12-03 - Draft
 
 The sums behind chemical works, for D'thorga Chemistry, which is being built. Nothing in play uses them yet.

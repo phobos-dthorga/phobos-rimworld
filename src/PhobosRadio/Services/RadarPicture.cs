@@ -88,6 +88,30 @@ public sealed class RadarContact
     public bool Remote;
     /// <summary>A held raid: the blurred count, "7 to 13".</summary>
     public string? Count;
+    /// <summary>How old another colony's picture of it is, in ticks (Radio 0.173.0): 0 for what is seen now. It is where <see cref="Tile"/> was then.</summary>
+    public int AgeTicks;
+    public PlanetTile Tile = PlanetTile.Invalid;
+}
+
+/// <summary>
+/// Another colony's radar picture as its link brings it (Radio 0.173.0; docs/development/radio-data-links.md, DL45): its radars, how fast the link is, how
+/// often a whole picture comes, and what the last one held. Derived, never saved.
+/// </summary>
+public sealed class FarRadarPicture
+{
+    public Map Home { get; }
+    public readonly List<CompRadar> Radars = new();
+    /// <summary>Bits a second; 0 where only the plots come now and then.</summary>
+    public double Bps;
+    /// <summary>How often a whole picture comes, in ticks; 0 where the player has links run without a speed of their own.</summary>
+    public int RefreshTicks;
+    public int TakenTick = -999999;
+    public readonly List<RadarTarget> Held = new();
+
+    public FarRadarPicture(Map home) => Home = home;
+
+    /// <summary>It comes as often as this colony looks, so it is as good as its own radars.</summary>
+    public bool Live => RefreshTicks <= RadioRulesDef.Current.radarLookTicks;
 }
 
 /// <summary>
@@ -249,6 +273,8 @@ public class MapComponent_PhobosRadar : MapComponent
     private int lookedOverMapTick = -999999;
     private int linkTick = -999999;
     private readonly List<CompRadar> linked = new();
+    private List<FarRadarPicture> far = new();
+    private DataSpeedChoice linkedBy;
     private int watchTick = -999999;
     private int watchSkill;
 
@@ -320,14 +346,18 @@ public class MapComponent_PhobosRadar : MapComponent
     /// The radars of the colony's other maps that share their picture with it (RD6's data link; the owner's card of 28 Nov 2026: "involving
     /// the rest of the colony's radio network (plus relays/repeaters too?)"): working, with the data link fitted, and on a map whose
     /// stations reach this map's stations by radio, relays and repeaters included (<see cref="RelayNodes.BestChain"/>, the search the
-    /// faction calls use). Asked at most once a game hour.
+    /// faction calls use). Asked at most once a game hour. Since Radio 0.173.0 each is also given its speed then (<see cref="Far"/>).
     /// </summary>
     public List<CompRadar> Linked()
     {
         int now = Find.TickManager.TicksGame;
-        if (now - linkTick < RadioRulesDef.Current.radarDataLinkKeepTicks && now >= linkTick) return linked;
+        if (now - linkTick < RadioRulesDef.Current.radarDataLinkKeepTicks && now >= linkTick && linkedBy == RadioMod.Settings.dataSpeed) return linked;
         linkTick = now;
+        linkedBy = RadioMod.Settings.dataSpeed;
         linked.Clear();
+        // A home still linked keeps the picture it last sent.
+        List<FarRadarPicture> before = far;
+        far = new List<FarRadarPicture>();
         List<RelayNode>? here = null;
         List<RelayNode>? relays = null;
         foreach (Map other in Find.Maps)
@@ -338,22 +368,48 @@ public class MapComponent_PhobosRadar : MapComponent
             here ??= FactionDoctors.StationEnds(map);
             if (here.Count == 0) return linked;
             relays ??= RelayNodes.All().ToList();
-            bool reached = false;
-            foreach (RelayNode from in FactionDoctors.StationEnds(other))
-            {
-                if (RelayNodes.BestChain(from, here, relays, leaseHolder: (this, "PhobosRadarDataLink")) != null)
-                {
-                    reached = true;
-                    break;
-                }
-            }
+            List<RelayNode> there = FactionDoctors.StationEnds(other);
+            var way = there.Count == 0 ? null : RelayNodes.BestChain(there, here, relays, leaseHolder: (this, "PhobosRadarDataLink"));
+            bool reached = way != null;
             // Radio 0.132.0 (EM6): or a bounce off an object in orbit the two colonies share.
             if (!reached && RadioEme.Linked(other, map)) reached = true;
             if (!reached) continue;
             linked.AddRange(sharing);
+            FarRadarPicture sent = before.FirstOrDefault(p => p.Home == other) ?? new FarRadarPicture(other);
+            sent.Radars.Clear();
+            sent.Radars.AddRange(sharing);
+            SetSpeed(sent, way);
+            far.Add(sent);
             if (Seen.Wants("radio.radar-datalink")) Seen.Note("radio.radar-datalink", sharing[0].parent, "to " + map.Parent.LabelCap);
         }
         return linked;
+    }
+
+    /// <summary>The colonies whose radars share their picture with this one, each with how often it comes (Radio 0.173.0).</summary>
+    public IReadOnlyList<FarRadarPicture> Far
+    {
+        get
+        {
+            Linked();
+            return far;
+        }
+    }
+
+    /// <summary>How often a colony's picture comes to this one, in ticks: 0 for its own, and where links run without a speed of their own.</summary>
+    public int RefreshTicksOf(Map home) => home == map ? 0 : Far.FirstOrDefault(p => p.Home == home)?.RefreshTicks ?? 0;
+
+    /// <summary>
+    /// A far picture's speed (Radio 0.173.0, DL45), while speeds follow the signal: the faster of the stations' own way, through its relays, and a way by
+    /// microwave. A bounce off something in orbit carries the plots alone. By the other choices the picture is live, as it was.
+    /// </summary>
+    private void SetSpeed(FarRadarPicture sent, (RelayRule.Chain chain, List<RelayNode> nodes)? way)
+    {
+        var rules = RadioRulesDef.Current;
+        (sent.Bps, sent.RefreshTicks) = (0, 0);
+        if (RadioMod.Settings.dataSpeed != DataSpeedChoice.Shannon) return;
+        double byRadio = way is { } found ? RelayNodes.CarriedBps(found.chain, found.nodes, rules.radarPictureMode, rules) : 0;
+        sent.Bps = Math.Max(byRadio, Backbone.Fastest(sent.Home.Parent, map.Parent)?.Worth ?? 0);
+        sent.RefreshTicks = PictureRule.RefreshTicks(rules.radarPictureKilobytes * 8000.0, sent.Bps, rules.radarPictureSlowestTicks);
     }
 
     /// <summary>A colonist is on watch at a console now, with this Intellectual skill.</summary>
@@ -400,7 +456,10 @@ public class MapComponent_PhobosRadar : MapComponent
 
     public IEnumerable<Thing> ConsoleThings => consoles.Where(c => c.Working).Select(c => (Thing)c.parent);
 
-    /// <summary>The contacts between world tiles the colony's radars see now, worked out at most once every look interval.</summary>
+    /// <summary>
+    /// The contacts between world tiles the colony's radars see now, worked out at most once every look interval. Since Radio 0.173.0 what only another
+    /// colony's radars see is as old as the last picture its link brought: a new one is taken when the last is across, and only while somebody looks.
+    /// </summary>
     public List<RadarContact> Contacts()
     {
         int now = Find.TickManager.TicksGame;
@@ -412,6 +471,7 @@ public class MapComponent_PhobosRadar : MapComponent
         if (eyes.Count == 0) return contacts;
         int? skill = WatchSkill();
         PlanetTile home = map.Tile;
+        eyes.RemoveAll(radar => radar.parent.Map != map && far.Any(p => p.Home == radar.parent.Map && !p.Live));
         foreach (RadarTarget target in RadarTargets.InFlight())
         {
             // Radio 0.97.1: a colony's picture holds only what flies on its own layer of the world; orbit is OrbitWatch's.
@@ -425,29 +485,68 @@ public class MapComponent_PhobosRadar : MapComponent
                 if (radar.parent.Map == map) remote = false;
                 if (!remote) break;
             }
-            if (!seen) continue;
-            if (!firstSeen.ContainsKey(target.Key))
-            {
-                firstSeen[target.Key] = now;
-                if (target.Inbound) InboundLetter(target, home, rules);
-            }
-            contacts.Add(new RadarContact
-            {
-                Key = target.Key,
-                Kind = target.Kind,
-                Identity = Identify(target.Faction, target.Transponder, now - firstSeen[target.Key], skill, rules),
-                Label = target.Label,
-                Faction = target.Faction,
-                BearingDegrees = home == target.Tile ? 0f : Find.WorldGrid.GetHeadingFromTo(home, target.Tile),
-                RangeMetres = Find.WorldGrid.ApproxDistanceInTiles(home, target.Tile) * rules.radarMetresPerWorldTile,
-                HeightMetres = target.HeightMetres,
-                Remote = remote,
-            });
+            if (seen) AddContact(target, home, now, skill, remote, 0, rules);
         }
+        AddFarContacts(home, now, skill, rules);
         GameComponent_PhobosRadarWarnings.Current?.AddContacts(map, contacts);
         if (firstSeen.Count > 256) firstSeen.Clear();
         if (contacts.Count > 0 && Seen.Wants("radio.radar-contact")) Seen.Note("radio.radar-contact", null, contacts.Count + " in sight of " + map.Parent.LabelCap);
         return contacts;
+    }
+
+    /// <summary>What the far pictures hold that this colony's own radars do not see now, the newest picture of each thing.</summary>
+    private void AddFarContacts(PlanetTile home, int now, int? skill, RadioRulesDef rules)
+    {
+        bool any = false;
+        foreach (FarRadarPicture sent in far)
+        {
+            if (sent.Live) continue;
+            any = true;
+            if (now - sent.TakenTick < sent.RefreshTicks && now >= sent.TakenTick) continue;
+            sent.TakenTick = now;
+            sent.Held.Clear();
+            foreach (RadarTarget target in RadarTargets.InFlight())
+                if (WorldPlaces.SameLayer(home, target.Tile) && sent.Radars.Any(r => r.Working && Sees(r, target.Tile, target.HeightMetres, target.SquareMetres, rules)))
+                    sent.Held.Add(target);
+        }
+        if (!any) return;
+        var held = new HashSet<object>(contacts.Select(c => c.Key));
+        foreach (FarRadarPicture sent in far.Where(p => !p.Live).OrderByDescending(p => p.TakenTick))
+        {
+            int age = now - sent.TakenTick;
+            foreach (RadarTarget target in sent.Held)
+            {
+                if (!held.Add(target.Key)) continue;
+                AddContact(target, home, now, skill, true, age, rules);
+                // Seen in play (Radio 0.173.0, row 1171): something on the scope where it was, not where it is.
+                if (age > rules.radarLookTicks && Seen.Wants("radio.radar-age", sent.Radars[0].parent))
+                    Seen.Note("radio.radar-age", sent.Radars[0].parent, "to " + map.Parent.LabelCap, null,
+                        new[] { new KeyValuePair<string, double>("ageTicks", age), new KeyValuePair<string, double>("everyTicks", sent.RefreshTicks) });
+            }
+        }
+    }
+
+    private void AddContact(RadarTarget target, PlanetTile home, int now, int? skill, bool remote, int age, RadioRulesDef rules)
+    {
+        if (!firstSeen.ContainsKey(target.Key))
+        {
+            firstSeen[target.Key] = now;
+            if (target.Inbound) InboundLetter(target, home, rules);
+        }
+        contacts.Add(new RadarContact
+        {
+            Key = target.Key,
+            Kind = target.Kind,
+            Identity = Identify(target.Faction, target.Transponder, now - firstSeen[target.Key], skill, rules),
+            Label = target.Label,
+            Faction = target.Faction,
+            BearingDegrees = home == target.Tile ? 0f : Find.WorldGrid.GetHeadingFromTo(home, target.Tile),
+            RangeMetres = Find.WorldGrid.ApproxDistanceInTiles(home, target.Tile) * rules.radarMetresPerWorldTile,
+            HeightMetres = target.HeightMetres,
+            Remote = remote,
+            AgeTicks = age,
+            Tile = target.Tile,
+        });
     }
 
     /// <summary>
@@ -510,7 +609,7 @@ public class MapComponent_PhobosRadar : MapComponent
         string text = "PhobosRadar_InboundText".Translate(map.Parent.LabelCap.Named("COLONY"), what.Named("WHAT"),
             RadarWarning.CompassOf(Find.WorldGrid.GetHeadingFromTo(home, target.Tile)).Named("BEARING"), km.ToString("0").Named("KM")).Resolve();
         Find.LetterStack.ReceiveLetter("PhobosRadar_InboundLabel".Translate(what.Named("WHAT")), text, LetterDefOf.ThreatBig,
-            target.Key is WorldObject place ? new LookTargets(new GlobalTargetInfo(place)) : new LookTargets(map.Parent));
+            target.Key is WorldObject { Destroyed: false } place ? new LookTargets(new GlobalTargetInfo(place)) : new LookTargets(map.Parent));
         if (Seen.Wants("radio.radar-inbound", null, target.Kind.ToString()))
             Seen.Note("radio.radar-inbound", null, what + ", " + km.ToString("0") + " km", target.Kind.ToString());
     }

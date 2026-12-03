@@ -46,6 +46,13 @@ public class CompRemoteTurret : ThingComp
 
     public bool MayFire => RemoteTurretRule.MayFire(Watched, RemoteTurrets.FireAlone);
 
+    /// <summary>What its accuracy is multiplied by now (Radio 0.173.0): below 1 while an operator aims it through a picture its radio's signal leaves coarse;
+    /// 1 by coax, and for a gun that fires on its own.</summary>
+    public float PictureAim => RemoteTurrets.FireAlone || Net is not { } net || !net.TurretWatched(parent) ? 1f : net.PictureAim(parent);
+
+    /// <summary>The same of whatever fires, for a shot's report: 1 for anything but a base turret.</summary>
+    public static float PictureAimOf(Thing? gun) => gun is Building_Turret ? gun.TryGetComp<CompRemoteTurret>()?.PictureAim ?? 1f : 1f;
+
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
         base.PostSpawnSetup(respawningAfterLoad);
@@ -66,7 +73,7 @@ public class CompRemoteTurret : ThingComp
         {
             return RemoteTurrets.FireAlone ? "PhobosRadio_TurretFiresAlone".Translate() : "PhobosRadio_TurretNoStation".Translate();
         }
-        if (Watched) return "PhobosRadio_TurretWatched".Translate(station.LabelShort.Named("STATION"));
+        if (Watched) return (PictureAim < 1f ? "PhobosRadio_TurretWatchedCoarse" : "PhobosRadio_TurretWatched").Translate(station.LabelShort.Named("STATION"));
         if (RemoteTurrets.FireAlone) return "PhobosRadio_TurretFiresAlone".Translate();
         return net.OperatorAt(station) == null
             ? "PhobosRadio_TurretNoOperator".Translate(station.LabelShort.Named("STATION"))

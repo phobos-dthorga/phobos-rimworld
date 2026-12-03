@@ -529,8 +529,23 @@ public sealed class SstvOnTheGo : RadioCallOnTheGo
     public Settlement? settlement;
     public Pawn? friend;
 
+    int sendTicks;
+    bool asData;
+
+    /// <summary>A picture to this settlement through a map's stations (Radio 0.173.0): as long as its way takes, as at the desk.</summary>
+    public static SstvOnTheGo To(Map map, Settlement settlement, Pawn? friend)
+    {
+        SstvWay way = RadioSstv.WayTo(map, settlement);
+        return new SstvOnTheGo { settlement = settlement, friend = friend, sendTicks = way.Ticks, asData = way.Data, way = way };
+    }
+
+    SstvWay way;
+
     public override CallNeeds Needs => RadioCallNeeds.Sstv;
-    public override int OrderedLength => RadioRulesDef.Current.sstvSendTicks;
+    public override int OrderedLength => sendTicks > 0 ? sendTicks : RadioRulesDef.Current.sstvSendTicks;
+
+    protected internal override void Began() => RadioSstv.NoteWay(caller, way);
+
     public override string Label =>
         "PhobosRadioGo_LabelSstv".Translate((friend?.LabelShort ?? settlement?.LabelCap.ToString() ?? "?").Named("OTHER")).Resolve();
 
@@ -538,7 +553,7 @@ public sealed class SstvOnTheGo : RadioCallOnTheGo
 
     protected internal override void Ended(bool done)
     {
-        if (done && settlement != null && carrier != null) RadioSstv.SendDone(caller, carrier, settlement, friend);
+        if (done && settlement != null && carrier != null) RadioSstv.SendDone(caller, carrier, settlement, friend, asData);
     }
 
     public override void ExposeData()
@@ -546,5 +561,6 @@ public sealed class SstvOnTheGo : RadioCallOnTheGo
         base.ExposeData();
         Scribe_References.Look(ref settlement, "PhobosRadio_SstvSettlement");
         Scribe_References.Look(ref friend, "PhobosRadio_SstvFriend");
+        Scribe_Values.Look(ref asData, "PhobosRadio_SstvData");
     }
 }

@@ -180,6 +180,23 @@ public static class RelayNodes
         Backbone.Between(a, b) != null ? null : LinkBudgetService.EvaluateWorld(a, b, rules);
 
     /// <summary>
+    /// How fast a chain already found carries a picture from its start to its end, in bits a second (Radio 0.173.0; docs/development/radio-data-links.md,
+    /// DL45): its slowest hop. <paramref name="carried"/> is the modem whose tones pass any voice line. One look at each hop the search just weighed.
+    /// </summary>
+    public static double CarriedBps(RelayRule.Chain chain, IReadOnlyList<RelayNode> nodes, ModeDef? carried, RadioRulesDef rules)
+    {
+        double slowest = double.PositiveInfinity;
+        for (int hop = 0; hop + 1 < chain.Path.Count; hop++)
+        {
+            RelayNode a = nodes[chain.Path[hop]], b = nodes[chain.Path[hop + 1]];
+            double here = Backbone.Between(a, b) is { } way ? Backbone.Links(way).Select(crossed => crossed.Link.SlowerWay).DefaultIfEmpty(0).Min()
+                : OnAir(a, b, rules) is { } link ? RadioData.InOneChannel(link, carried, passedOn: chain.Relays > 0).There : 0;
+            slowest = System.Math.Min(slowest, here);
+        }
+        return double.IsPositiveInfinity(slowest) ? 0 : slowest;
+    }
+
+    /// <summary>
     /// What a call that has reached this relay has to spare from here to any of the targets, through the other relays, in at most
     /// <paramref name="hops"/> hops; null when it reaches none (Radio 0.43.0, for the whole network's picture on the world map). The same
     /// search as <see cref="BestChain"/> and the same hops, but it only looks: it books no channel, plays no tone and notes nothing, and it

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -63,6 +64,9 @@ public sealed class SstvPicture : IExposable
     }
 }
 
+/// <summary>How a swap goes over a link: how long it takes, in ticks, and whether as data or by slow-scan (Radio 0.173.0).</summary>
+public readonly record struct SstvWay(int Ticks, bool Data, double SendBps = 0, double HearBps = 0);
+
 /// <summary>
 /// SSTV picture swaps (Radio 0.133.0; docs/development/radio-eme-sstv-propaganda.md, SS1 to SS6; the owner's cards of 1 Dec 2026: "places,
 /// portraits, map shots" and "album, and print to frame"). A colonist at a station with the digital interface sends a picture to a radio
@@ -101,6 +105,37 @@ public static class RadioSstv
     /// <summary>Whether a station can send and take SSTV: the digital interface (a computer on the radio).</summary>
     public static bool CanSend(Thing station) => RadioDigital.Can(station);
 
+    /// <summary>
+    /// How a swap over this link would go (Radio 0.173.0; docs/development/radio-data-links.md, DL44): as data where both ends have a data modem and hear each
+    /// other with nothing between, while speeds follow the signal, and only if that is quicker. Otherwise by slow-scan, whose time is fixed and whose picture
+    /// is as noisy as the line.
+    /// </summary>
+    public static SstvWay WayOf(FactionDoctorLink? link)
+    {
+        var rules = RadioRulesDef.Current;
+        var slow = new SstvWay(rules.sstvSendTicks, false);
+        if (RadioMod.Settings.dataSpeed != DataSpeedChoice.Shannon || link?.Direct is not { } direct
+            || !RadioData.HasFastModem(direct.A) || !RadioData.HasFastModem(direct.B)) return slow;
+        (double send, double hear) = RadioData.InOneChannel(direct);
+        return PictureRule.SwapTicks(rules.sstvTalkTicks, rules.sstvKilobytes * 8000.0, send, hear) is { } ticks && ticks < slow.Ticks
+            ? new SstvWay(ticks, true, send, hear) : slow;
+    }
+
+    /// <summary>Seen in play (Radio 0.173.0, row 1170): a swap under way as data.</summary>
+    public static void NoteWay(Pawn sender, SstvWay way)
+    {
+        if (way.Data && Seen.Wants("radio.sstv-data", sender))
+            Seen.Note("radio.sstv-data", sender, null, null, new[] { new KeyValuePair<string, double>("ticks", way.Ticks), new KeyValuePair<string, double>("sendBps", way.SendBps) });
+    }
+
+    /// <summary>How a swap with this settlement would go now, from this map's stations.</summary>
+    public static SstvWay WayTo(Map map, Settlement settlement)
+    {
+        if (settlement.Faction is not { } faction) return WayOf(null);
+        FactionDoctorLink? link = FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map), faction);
+        return WayOf(link?.Settlement == settlement ? link : null);
+    }
+
     private static SstvPicture Add(SstvPicture picture)
     {
         var rules = RadioRulesDef.Current;
@@ -118,7 +153,7 @@ public static class RadioSstv
     /// A picture's sending has finished (Radio 0.135.0: one ending for the desk and the hand-held): the swap, when the stations still reach that
     /// settlement; else the sender is told it was lost.
     /// </summary>
-    public static void SendDone(Pawn sender, Thing station, Settlement settlement, Pawn? friend)
+    public static void SendDone(Pawn sender, Thing station, Settlement settlement, Pawn? friend, bool asData)
     {
         if (settlement.Faction is not { } faction || station.Map is not { } map) return;
         FactionDoctorLink? link = FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map), faction);
@@ -128,14 +163,14 @@ public static class RadioSstv
                 historical: false);
             return;
         }
-        Swapped(sender, station, settlement, friend, (float)link.MarginDb);
+        Swapped(sender, station, settlement, friend, (float)link.MarginDb, asData);
     }
 
     /// <summary>
     /// A swap done at a desk: ours sent (a map shot when the colony's map is on screen, else the sender's portrait), and theirs received
-    /// (their place, or now and then their portrait), spoiled by the link's margin.
+    /// (their place, or now and then their portrait), spoiled by the link's margin, or clean where it came as data (Radio 0.173.0).
     /// </summary>
-    public static void Swapped(Pawn sender, Thing station, Settlement settlement, Pawn? friend, float marginDb)
+    public static void Swapped(Pawn sender, Thing station, Settlement settlement, Pawn? friend, float marginDb, bool asData)
     {
         var rules = RadioRulesDef.Current;
         string ourCall = RadioOperators.CallsignOf(sender) ?? QslCalls.Home(station.Map.Tile);
@@ -152,9 +187,9 @@ public static class RadioSstv
             Settlement = settlement,
             TileId = settlement.Tile.tileId,
             Subject = portrait ? friend : null,
-            MarginDb = marginDb,
+            MarginDb = asData ? CleanMarginDb : marginDb,
         });
-        string text = "PhobosRadioSstv_Swapped".Translate(sender.LabelShort.Named("NAME"), (friend?.LabelShort ?? settlement.LabelCap.ToString()).Named("OTHER")).Resolve();
+        string text = (asData ? "PhobosRadioSstv_SwappedData" : "PhobosRadioSstv_Swapped").Translate(sender.LabelShort.Named("NAME"), (friend?.LabelShort ?? settlement.LabelCap.ToString()).Named("OTHER")).Resolve();
         RadioLog.Add(RadioLogKind.Friend, text);
         Messages.Message(text, new LookTargets(sender), MessageTypeDefOf.PositiveEvent, historical: false);
         SwapGoodwill(settlement);

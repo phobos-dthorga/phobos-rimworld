@@ -162,6 +162,30 @@
     </modem>
   </Phobos.Radio.ModeDef>
 
+  <!-- The radar data link's own modem (Radio 0.173.0; docs/development/radio-data-links.md, DL45): tones in a voice channel's 2.4 kHz, so that whatever
+       passes speech, a repeater or a relay, passes the radar picture too. Radar plots were sent over voice channels in just that way for decades. It is
+       heard one way and nobody answers for a lost piece, so it sends each piece more than once: a large shortfall. Every figure authored. -->
+  <Phobos.Radio.ModeDef>
+    <defName>PhobosRadio_RadarPicture</defName>
+    <label>radar picture</label>
+    <description>A radar's picture sent as tones through any voice line, relays and repeaters included. The clearer the line, the sooner each whole picture is across.</description>
+    <bandwidthHz>2400</bandwidthHz>
+    <requiredSnrDb>10</requiredSnrDb>
+    <dutyCycle>1</dutyCycle>
+    <transmitEfficiency>0.5</transmitEfficiency>
+    <modem>
+      <shortfallDb>20</shortfallDb>
+      <topBitsPerSecond>9600</topBitsPerSecond>
+      <fixedBitsPerSecond>2400</fixedBitsPerSecond>
+      <steps>
+        <li><snrDb>10</snrDb><bitsPerSecond>1200</bitsPerSecond></li>
+        <li><snrDb>18</snrDb><bitsPerSecond>2400</bitsPerSecond></li>
+        <li><snrDb>26</snrDb><bitsPerSecond>4800</bitsPerSecond></li>
+        <li><snrDb>34</snrDb><bitsPerSecond>9600</bitsPerSecond></li>
+      </steps>
+    </modem>
+  </Phobos.Radio.ModeDef>
+
   <Phobos.Radio.ModeDef>
     <defName>PhobosRadio_PictureVideo</defName>
     <label>picture</label>

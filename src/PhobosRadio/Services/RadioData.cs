@@ -145,6 +145,30 @@ public static class RadioData
         return shared;
     }
 
+    /// <summary>
+    /// How fast a link carries a picture in one channel of its band each way, in bits a second, by Shannon's limit (Radio 0.173.0): over the fastest modem
+    /// both ends share, narrowed to that channel where it is wider, and over <paramref name="carried"/>, a modem that only needs to be heard.
+    /// <paramref name="passedOn"/>: relays pass the call on, and tones through a voice channel are all they pass.
+    /// </summary>
+    public static (double There, double Back) InOneChannel(LinkEvaluation link, ModeDef? carried = null, bool passedOn = false)
+    {
+        double there = 0, back = 0;
+        void Over(ModeDef mode, bool answered)
+        {
+            ModemFigures modem = mode.modem!.Figures(mode).Within(link.Band.ChannelWidthHz, out double gain);
+            double snrThere = SnrIn(link, link.Budget.Forward, mode) - RadioDigital.NeedShiftDb(link.B, mode) + gain;
+            double snrBack = SnrIn(link, link.Budget.Reverse, mode) - RadioDigital.NeedShiftDb(link.A, mode) + gain;
+            there = System.Math.Max(there, DataSpeed.AcknowledgedBps(modem, snrThere, answered ? snrBack : double.PositiveInfinity, DataSpeedChoice.Shannon));
+            back = System.Math.Max(back, DataSpeed.AcknowledgedBps(modem, snrBack, answered ? snrThere : double.PositiveInfinity, DataSpeedChoice.Shannon));
+        }
+        if (carried?.modem != null) Over(carried, answered: false);
+        if (passedOn) return (there, back);
+        List<ModeDef> second = ModemsOf(link.B, link.Band);
+        foreach (ModeDef mode in ModemsOf(link.A, link.Band))
+            if (second.Contains(mode)) Over(mode, answered: true);
+        return (there, back);
+    }
+
     static double SnrIn(LinkEvaluation link, LinkDirection direction, ModeDef mode) =>
         OtherMode.SnrDb(direction.SnrDb, link.Mode.bandwidthHz, mode.bandwidthHz);
 

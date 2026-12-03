@@ -188,7 +188,8 @@ public static class RadarWarning
     /// <summary>
     /// How far out the colony's radars see a raid coming in along a bearing, in metres; the radar that sees it farthest. A radar of the colony
     /// sees along the bearing as far as its sum and horizon allow, short of the first high ground standing over the line. A radar of another
-    /// colony, by data link, sees the part of the way in that passes within its reach (flat ground taken, an approximation [A]).
+    /// colony, by data link, sees the part of the way in that passes within its reach (flat ground taken, an approximation [A]), and since Radio
+    /// 0.173.0 tells of it a picture later, by how far the raid has come on meanwhile (DL45).
     /// </summary>
     public static double WarningMetres(MapComponent_PhobosRadar picture, Map map, float bearing, double squareMetres, double heightMetres,
         RadioRulesDef rules, out CompRadar? best)
@@ -226,6 +227,7 @@ public static class RadarWarning
                 double towards = apart * Math.Cos((Find.WorldGrid.GetHeadingFromTo(home, from) - bearing) * Mathf.Deg2Rad);
                 double spare = towards * towards - apart * apart + reach * reach;
                 along = spare < 0 ? 0 : towards + Math.Sqrt(spare);
+                along -= picture.RefreshTicksOf(radar.parent.Map) / (double)GenDate.TicksPerHour * rules.radarApproachKmPerGameHour * 1000.0;
             }
             if (along > farthest)
             {

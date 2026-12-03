@@ -10,6 +10,10 @@
   <PhobosRadioSstv_MenuSettlement>Send an SSTV picture to {SETTLEMENT} ({FACTION})</PhobosRadioSstv_MenuSettlement>
   <PhobosRadioSstv_NeedsInterface>needs the digital interface upgrade</PhobosRadioSstv_NeedsInterface>
   <PhobosRadioSstv_Report>swapping SSTV pictures with {OTHER}.</PhobosRadioSstv_Report>
+  <!-- As data (Radio 0.173.0; docs/development/radio-data-links.md, DL44). Agent-authored, for the owner's review. -->
+  <PhobosRadioSstv_MenuData>(as data, about {MINUTES} minutes)</PhobosRadioSstv_MenuData>
+  <PhobosRadioSstv_ReportData>swapping pictures with {OTHER} as data.</PhobosRadioSstv_ReportData>
+  <PhobosRadioSstv_SwappedData>{NAME} swapped pictures with {OTHER} as data: it came through without a speck of noise. See the station's Log: Pictures.</PhobosRadioSstv_SwappedData>
   <PhobosRadioSstv_Lost>{NAME} sent a picture, but the link went before one came back.</PhobosRadioSstv_Lost>
   <PhobosRadioSstv_Swapped>{NAME} swapped SSTV pictures with {OTHER}. See the station's Log: Pictures.</PhobosRadioSstv_Swapped>
   <PhobosRadioSstv_FriendSent>{FRIEND}, {COLONIST}'s radio friend, sent a picture by SSTV; {LISTENER} caught it. See the station's Log: Pictures.</PhobosRadioSstv_FriendSent>

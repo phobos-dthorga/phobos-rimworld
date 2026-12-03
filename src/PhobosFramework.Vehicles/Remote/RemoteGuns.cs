@@ -54,6 +54,13 @@ public static class RemoteGuns
         return RemoteGunRule.MayFire(KitFitted(vehicle, comp), Ours(turret), comp is { HasPicture: true }, FireAlone);
     }
 
+    /// <summary>
+    /// What a remote gun keeps of its accuracy while an operator aims it through the vehicle's picture (Framework 0.422.0): less than 1 only where a weak
+    /// signal leaves that picture coarse. A gun that fires on its own does not look through the picture.
+    /// </summary>
+    public static float PictureAim(VehiclePawn vehicle, VehicleTurret turret) =>
+        !FireAlone && vehicle.GetComp<CompPhobosRemoteControl>() is { PictureAim: < 1f } comp && IsRemoteGun(turret) ? comp.PictureAim : 1f;
+
     /// <summary>The station's kit only (Framework 0.281.0): a route has no picture to watch through, so a gun on it fires as its author built it [A].</summary>
     static bool KitFitted(VehiclePawn vehicle, CompPhobosRemoteControl? comp) => comp != null && RemoteControl.StationSource(vehicle) != null;
 

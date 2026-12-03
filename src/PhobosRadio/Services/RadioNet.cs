@@ -81,6 +81,8 @@ public sealed class RadioNet : MapComponent
     private readonly HashSet<Thing> wantsPicture = new();
     /// <summary>Those whose picture the station serving their orders also serves (Radio 0.15.0).</summary>
     private readonly HashSet<Thing> pictureServed = new();
+    /// <summary>The pictures served coarse (Radio 0.173.0): how much of the whole picture each signal carries, below 1.</summary>
+    private readonly Dictionary<Thing, double> coarsePictures = new();
     /// <summary>The picture kind's name: a vehicle's camera, two channels at once (Radio 0.9.0's ChannelKinds.xml).</summary>
     public const string PictureKindName = "PhobosRadio_KindVehiclePicture";
     /// <summary>The colonist working each station, at its console (Radio 0.12.0), counted at each pass.</summary>
@@ -235,6 +237,16 @@ public sealed class RadioNet : MapComponent
     {
         EnsureFresh();
         return pictureServed.Contains(vehicle);
+    }
+
+    /// <summary>What a gun's accuracy is multiplied by when it is aimed through this machine's picture (Radio 0.173.0; docs/development/radio-data-links.md,
+    /// DL46): 1 but for a picture the signal leaves coarse.</summary>
+    public float PictureAim(Thing machine)
+    {
+        EnsureFresh();
+        if (!coarsePictures.TryGetValue(machine, out double share)) return 1f;
+        var rules = RadioRulesDef.Current;
+        return (float)PictureRule.Aim(share, rules.pictureLeastShare, rules.pictureWorstAim);
     }
 
     /// <summary>A vehicle picture's id in the ledger: the radio's own, negated, so it never meets a thing's.</summary>
@@ -472,6 +484,7 @@ public sealed class RadioNet : MapComponent
         standingBy.Clear();
         wantsPicture.Clear();
         pictureServed.Clear();
+        coarsePictures.Clear();
         operatorAt.Clear();
         vehiclesOn.Clear();
         stationsWantingOperator.Clear();
@@ -728,7 +741,10 @@ public sealed class RadioNet : MapComponent
         }
         // A vehicle's picture (Radio 0.15.0, step 6): a second use of its radio, of the picture kind, offered to the stations where the
         // picture's margin on the same path holds, best first. Its id is the radio's, negated, so it never meets a thing's.
+        // Radio 0.173.0 (DL46): where speeds follow the signal, a picture too weak to be whole is served coarse, down to the rules' least share of it.
         var pictureKind = wantsPicture.Count == 0 ? null : DefDatabase<ChannelKindDef>.GetNamedSilentFail(PictureKindName);
+        var goesCoarse = RadioMod.Settings.dataSpeed == DataSpeedChoice.Shannon;
+        var pictureShares = new Dictionary<(Thing radio, int station), double>();
         if (pictureKind != null)
         {
             foreach (var (radio, _, links) in ordered)
@@ -739,7 +755,15 @@ public sealed class RadioNet : MapComponent
                 {
                     var pictureMargin = OtherMode.MarginDb(link.MarginDb, link.Mode.bandwidthHz, link.Mode.requiredSnrDb,
                         pictureKind.Mode.bandwidthHz, pictureKind.Mode.requiredSnrDb);
-                    if (pictureMargin >= 0) best.Add(link.B.Thing.thingIDNumber);
+                    if (pictureMargin < 0)
+                    {
+                        if (!goesCoarse) continue;
+                        var share = PictureRule.Share(pictureKind.Mode.requiredSnrDb + pictureMargin, pictureKind.Mode.bandwidthHz, pictureKind.Mode.requiredSnrDb,
+                            rules.pictureShortfallDb);
+                        if (share < rules.pictureLeastShare) continue;
+                        pictureShares[(radio, link.B.Thing.thingIDNumber)] = share;
+                    }
+                    best.Add(link.B.Thing.thingIDNumber);
                 }
                 if (best.Count > 0) candidates.Add(new ChannelCandidate(PictureId(radio), pictureKind.LedgerIndex, best));
             }
@@ -774,7 +798,14 @@ public sealed class RadioNet : MapComponent
             {
                 if (!served.TryGetValue(PictureId(radio), out var pictureStation)) continue;
                 picturesOn[pictureStation] = (picturesOn.TryGetValue(pictureStation, out var p) ? p : 0) + 1;
-                if (served.TryGetValue(radio.thingIDNumber, out var orderStation) && orderStation == pictureStation) pictureServed.Add(radio);
+                if (!served.TryGetValue(radio.thingIDNumber, out var orderStation) || orderStation != pictureStation) continue;
+                pictureServed.Add(radio);
+                if (!pictureShares.TryGetValue((radio, pictureStation), out var share)) continue;
+                coarsePictures[radio] = share;
+                // Seen in play (Radio 0.173.0, row 1172): a camera's picture served coarse.
+                var what = radio is Pawn ? "vehicle" : "turret";
+                if (Seen.Wants("radio.coarse-picture", radio, what))
+                    Seen.Note("radio.coarse-picture", radio, radio.LabelShort, what, new[] { new KeyValuePair<string, double>("share", share) });
             }
         }
         var kindOf = new Dictionary<Thing, int>();

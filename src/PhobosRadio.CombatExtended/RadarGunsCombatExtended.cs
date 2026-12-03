@@ -20,14 +20,17 @@ internal static class RadarGunsCombatExtended
 /// shot out from its own report, never the game's, so the radio's patch on the game's report does nothing for its turrets. This postfix
 /// on <c>Verb_LaunchProjectileCE.ShiftVecReportFor(LocalTargetInfo, IntVec3)</c> does the same job there: for a colony turret a working
 /// fire-control radar lays on an aircraft in the air or a falling thing (<see cref="RadarGuns.Laying"/>), the aiming accuracy is at least
-/// the rules' figure, and darkness and weather no longer shift the shot (a radar does not need to see) [authored]. Nothing else changes.
+/// the rules' figure, and darkness and weather no longer shift the shot (a radar does not need to see) [authored]. Since Radio 0.173.0 a base
+/// turret aimed through a coarse picture aims that much worse (<see cref="CompRemoteTurret.PictureAim"/>). Nothing else changes.
 /// </summary>
 [HarmonyPatch(typeof(Verb_LaunchProjectileCE), nameof(Verb_LaunchProjectileCE.ShiftVecReportFor), new[] { typeof(LocalTargetInfo), typeof(IntVec3) })]
 internal static class Patch_ShiftVecReportFor_RadarGuns
 {
     public static void Postfix(Verb_LaunchProjectileCE __instance, LocalTargetInfo target, ShiftVecReport __result)
     {
-        if (__result == null || RadarGuns.Laying(__instance.caster, target.Thing) is not { } control) return;
+        if (__result == null) return;
+        __result.aimingAccuracy *= CompRemoteTurret.PictureAimOf(__instance.caster);
+        if (RadarGuns.Laying(__instance.caster, target.Thing) is not { } control) return;
         __result.aimingAccuracy = Mathf.Max(__result.aimingAccuracy, RadioRulesDef.Current.radarGunAimingAccuracy);
         __result.lightingShift = 0f;
         __result.weatherShift = 0f;
