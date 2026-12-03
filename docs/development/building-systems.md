@@ -164,6 +164,12 @@ Answered by card on 3 Dec 2026. The agent's lean is first in each row.
 | The porthole onto the molecules | **Always shown** · Opened by a button in the window · None | **Opened by a button** |
 | Trial pictures for the kiln, before any other machine | **Up to US$2**, stopping there, and asking again before the next machine · Up to US$5 · Not yet | **Up to US$2** (the lean). **US$1.17 was spent**: three tries each of the map picture and the cutaway |
 
+| The kiln on the map | Try 3 (the lean) · **Try 1** · Try 2 · None of them | **Try 1** |
+| The kiln's cutaway | **Painting 3** (the lean) · Painting 1 · Painting 2 · None of them | **Painting 3** |
+
+**The kiln's pictures are cut** and wait with the mod: the map picture, its lime as a layer of its own that shows only when there is some, and the cutaway. The tools are
+`scripts/art/lift_layer.py` and `scripts/art/painted_cutaway.py`, which prints where each space lies for the XML.
+
 **The painted window works** [run]: the mock-up now draws the kiln live behind each painting. The picture is asked for with every space of the machine filled in flat
 magenta; those spaces are cut clear, and the glow, stones, flames and levels are drawn **behind** it, so they can never spill over the brickwork. Nothing has to be marked
 out by hand but where each space is. White closed in between the shaft and its pipes is cut clear too.

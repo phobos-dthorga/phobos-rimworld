@@ -1,0 +1,56 @@
+"""The building windows' paintings and the layers lifted off map pictures (3 Dec 2026), on synthetic pictures."""
+import importlib.util
+import sys
+import unittest
+from pathlib import Path
+
+ART = Path(__file__).resolve().parents[1] / 'scripts' / 'art'
+READY = all(importlib.util.find_spec(name) for name in ('PIL', 'numpy', 'scipy'))
+
+
+@unittest.skipUnless(READY, 'needs Pillow, numpy and scipy')
+class PaintedLayerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ART))
+        import lift_layer
+        import painted_cutaway
+        cls.lift_layer, cls.painted_cutaway = lift_layer, painted_cutaway
+
+    @classmethod
+    def tearDownClass(cls):
+        sys.path.remove(str(ART))
+
+    def test_spaces_and_the_outside_are_cut_clear_and_small_white_paint_stays(self):
+        from PIL import Image, ImageDraw
+        picture = Image.new('RGB', (300, 200), 'white')
+        draw = ImageDraw.Draw(picture)
+        draw.rectangle((20, 20, 279, 179), fill=(150, 80, 60), outline=(10, 10, 10), width=3)
+        draw.rectangle((60, 40, 119, 159), fill=(255, 0, 255))
+        draw.rectangle((200, 60, 239, 99), fill='white')  # Shut in by the machine: outside, seen between a pipe and a wall.
+        draw.rectangle((150, 120, 154, 124), fill='white')  # A shine on a rivet.
+        cut, spaces = self.painted_cutaway.cut(picture)
+        self.assertEqual(spaces, [(60, 40, 120, 160)])
+        alpha = cut.getchannel('A')
+        self.assertEqual([alpha.getpixel(at) for at in ((5, 5), (90, 100), (220, 80), (152, 122), (140, 60))], [0, 0, 0, 255, 255])
+        self.assertEqual(self.painted_cutaway.shares(spaces[0], picture.size), [0.2, 0.2, 0.2, 0.6])
+
+    def test_what_lies_in_a_box_lifts_off_and_goes_back_as_it_was(self):
+        from PIL import Image, ImageChops, ImageDraw
+        picture = Image.new('RGB', (200, 200), (70, 70, 72))
+        draw = ImageDraw.Draw(picture)
+        for x in range(70, 130, 12):
+            for y in range(110, 170, 12):
+                draw.ellipse((x, y, x + 13, y + 13), fill=(215, 210, 205), outline=(30, 28, 26))
+        empty, layer = self.lift_layer.lift(picture, (60, 100, 145, 185), (60, 20, 145, 90))
+        self.assertEqual(max(empty.getextrema()[0]), 70)
+        self.assertEqual(layer.getchannel('A').getpixel((100, 50)), 0)
+        self.assertEqual(layer.getchannel('A').getpixel((100, 140)), 255)
+        again = empty.copy()
+        again.paste(layer, (0, 0), layer)
+        # A soft rim may differ a little; nothing else may.
+        self.assertLess(max(high for _, high in ImageChops.difference(again, picture).getextrema()), 60)
+
+
+if __name__ == '__main__':
+    unittest.main()
