@@ -116,8 +116,8 @@
       </readings>
     </plant>
     <ports>
-      <li><vessel>gas</vessel><gas>PhobosGas_CarbonDioxide</gas><role>Takes</role><cell>(-1,0)</cell><side>West</side></li>
-      <li><vessel>ammonia</vessel><gas>PhobosGas_Ammonia</gas><role>Takes</role><cell>(-1,-1)</cell><side>West</side></li>
+      <li><vessel>gas</vessel><gas>PhobosGas_CarbonDioxide</gas><role>Takes</role><cell>(-1,0)</cell><side>West</side><flange>(-1.42,-0.59)</flange></li>
+      <li><vessel>ammonia</vessel><gas>PhobosGas_Ammonia</gas><role>Takes</role><cell>(-1,-1)</cell><side>West</side><flange>(-1.42,-0.98)</flange></li>
     </ports>
     <hatches>
       <li><vessel>sacks</vessel><substance>PhobosMatter_Urea</substance><gives>true</gives><goods><li><thing>PhobosUrea</thing></li></goods></li>

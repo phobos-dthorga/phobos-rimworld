@@ -1,0 +1,116 @@
+"""Cut a picture that holds several separate objects in a grid into one picture each, as the request's art_plan.pieces says.
+
+    python scripts/art/cut_sheet.py REQUEST.json NAME=TRY [--only PIECE] [--to FOLDER]
+
+art_plan.sheet is [columns, rows] and art_plan.pieces lists the objects left to right, top to bottom: each {"name", "ships_as", "size"} with its longer side in
+pixels, or null for one nobody wants. Colours are cut as painted_cutaway.py cuts them: white outside, and flat magenta spaces, become clear. White shut in by an object
+(a ring's hole) goes too, unless art_plan.white_goods is true, as for things that are white themselves. With "square": true a piece is centred in a square, as the
+game's items are; "clear" is a box, in shares of the piece, to leave out, where something of the machine lies over it. --to writes them all in a folder for looking at, with no records. The master is never changed.
+"""
+import argparse
+import datetime as _dt
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE))
+import art_paths  # noqa: E402
+import painted_cutaway  # noqa: E402
+import ship_picks  # noqa: E402
+
+FAINT = 24  # Alpha under this is dust left by the cut, and no part of an object's edge.
+CRUMBS = 5  # Shapes this many pixels apart, twice over, are one object.
+
+
+def objects(picture, columns, rows):
+    """What is in each square of the grid, left to right, top to bottom; None for an empty one. A shape belongs to the square its middle is in, as a painter keeps no
+    exact lines, and its crumbs go with it."""
+    alpha = np.asarray(picture)[..., 3]
+    labels, count = ndimage.label(ndimage.binary_dilation(alpha >= FAINT, iterations=CRUMBS))
+    squares = [[] for _ in range(columns * rows)]
+    for number, (down, across) in enumerate(ndimage.find_objects(labels), 1):
+        column = min(columns - 1, (across.start + across.stop) * columns // (2 * picture.width))
+        row = min(rows - 1, (down.start + down.stop) * rows // (2 * picture.height))
+        squares[row * columns + column].append(number)
+    found = []
+    for numbers in squares:
+        own = np.asarray(picture).copy()
+        own[..., 3] = np.where(np.isin(labels, numbers), alpha, 0)
+        bounds = Image.fromarray((own[..., 3] >= FAINT).astype(np.uint8) * 255).getbbox()
+        found.append(Image.fromarray(own).crop(bounds) if bounds else None)
+    return found
+
+
+def without(part, box):
+    """The piece with a box of it, in shares of its width and height, made clear."""
+    x, y, w, h = box
+    part = part.copy()
+    part.paste((0, 0, 0, 0), (round(x * part.width), round(y * part.height), round((x + w) * part.width), round((y + h) * part.height)))
+    return part
+
+
+def sized(part, size, square):
+    """Shrunk premultiplied to its longer side, so no white bleeds into an edge; in a square if it is an item."""
+    scale = min(1, size / max(part.size))
+    part = part.convert('RGBa').resize([max(1, round(side * scale)) for side in part.size], Image.LANCZOS).convert('RGBA')
+    if not square:
+        return part
+    canvas = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+    canvas.paste(part, ((size - part.width) // 2, (size - part.height) // 2))
+    return canvas
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('request')
+    parser.add_argument('pick', metavar='NAME=TRY')
+    parser.add_argument('--only')
+    parser.add_argument('--to', type=Path)
+    args = parser.parse_args(argv)
+    request_file = Path(args.request).resolve()
+    name, pick = args.pick.split('=', 1)
+    entry = next(e for e in json.loads(request_file.read_text(encoding='utf-8')) if e['name'] == name)
+    plan = entry['art_plan']
+    source = request_file.parent.parent / 'generated' / name / f'{name}-{pick}.png'
+    picture, _ = painted_cutaway.cut(Image.open(source), shut_in=not plan.get('white_goods'))
+    parts = objects(picture, *plan['sheet'])
+    if len(plan['pieces']) != len(parts):
+        raise SystemExit(f'{name} has {len(parts)} squares and art_plan.pieces names {len(plan["pieces"])}')
+    made = json.loads(source.with_suffix('.json').read_text(encoding='utf-8'))
+    for number, (piece, part) in enumerate(zip(plan['pieces'], parts), 1):
+        if piece is None or (args.only and args.only != piece['name']):
+            continue
+        if part is None:
+            raise SystemExit(f'square {number} is empty, and should hold {piece["name"]}')
+        if piece.get('clear'):
+            part = without(part, piece['clear'])
+        picture = sized(part, piece['size'], piece.get('square', False))
+        if args.to:
+            args.to.mkdir(parents=True, exist_ok=True)
+            picture.save(args.to / (piece['name'] + '.png'))
+            continue
+        target = ROOT / piece['ships_as']
+        target.parent.mkdir(parents=True, exist_ok=True)
+        picture.save(target, optimize=True)
+        record = {
+            'target': piece['ships_as'], 'source': source.relative_to(ROOT).as_posix(), 'source_sha256': ship_picks.sha(source), 'target_sha256': ship_picks.sha(target),
+            'size': list(picture.size), 'square': number, 'date': _dt.datetime.now().isoformat(timespec='seconds'), 'tool': 'cut_sheet.py: one object of a sheet, by colour alone',
+        }
+        art_paths.record_path(target.with_suffix('.export.json')).write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
+        text = ship_picks.record_text(name, pick, entry, request_file.relative_to(ROOT).as_posix(), made, source, target, piece['size'])
+        text = text.replace('Exported by `scripts/art/export_sprite.py`', f'Object {number} of its sheet, cut by `scripts/art/cut_sheet.py`').replace(
+            ' after the background AI had looked at the master, by `scripts/art/ship_picks.py`.', ' on its longer side, by colour alone.')
+        base = target.with_suffix('')
+        art_paths.record_path(base.with_name(base.name + '.record.md')).write_text(text, encoding='utf-8')
+        print('wrote', piece['ships_as'], picture.size)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

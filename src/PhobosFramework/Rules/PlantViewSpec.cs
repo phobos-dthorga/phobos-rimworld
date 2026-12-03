@@ -46,6 +46,8 @@ public enum ViewLayerKind
     Frost,
     /// <summary>Glowing cracks, as a lining's health falls.</summary>
     Cracks,
+    /// <summary>A painted piece, for what an upgrade adds to the machine.</summary>
+    Picture,
 }
 
 /// <summary>One layer. Those behind the painting show through its clear spaces; the rest lie over it.</summary>
@@ -72,6 +74,13 @@ public class ViewLayer
     /// <summary>A flow's pipe, corner by corner, in the direction it goes.</summary>
     public List<ViewPoint> path = new();
     public bool over;
+    /// <summary>A wheel in a dark opening, drawn pale; otherwise it is a shadow on its casing.</summary>
+    public bool pale;
+    /// <summary>The texture of a painted piece, and whether it is drawn turned round left to right.</summary>
+    public string picture = "";
+    public bool flip;
+    /// <summary>The upgrade that must be fitted for it to show, and the one that must not be, by their defNames.</summary>
+    public string with = "", without = "";
 }
 
 /// <summary>A figure or a part's light, set on the painting beside what it belongs to.</summary>
@@ -118,6 +127,7 @@ public class PlantViewSpec
             if (layer.kind is ViewLayerKind.Cracks or ViewLayerKind.Sieve && layer.part == "") problems.Add(who + " names no part");
             if (layer.kind == ViewLayerKind.Sieve && layer.substance == "") problems.Add(who + " names no substance to hold back");
             if (layer.kind == ViewLayerKind.Drips && (layer.reaction == "" ? layer.device == "" : layer.vessel == "")) problems.Add(who + " names neither a device nor a vessel with its reaction");
+            if ((layer.kind == ViewLayerKind.Picture) != (layer.picture != "")) problems.Add(who + (layer.picture == "" ? " names no picture" : " has a picture it never draws"));
             if (layer.turn is < 0 or > 2 || (layer.turn > 0 && layer.device == "")) problems.Add(who + " takes a turn that is neither first nor second, or names no device to turn with");
             if (layer.kind == ViewLayerKind.Flow ? layer.path.Count < 2 : layer.box.w <= 0 || layer.box.h <= 0) problems.Add(who + " has no place");
         }
@@ -136,7 +146,7 @@ public class PlantViewSpec
     static (bool vessel, bool device) Needs(ViewLayerKind kind) => kind switch
     {
         ViewLayerKind.Fire or ViewLayerKind.Smoke or ViewLayerKind.Flow or ViewLayerKind.Wheel or ViewLayerKind.Sieve => (false, true),
-        ViewLayerKind.Cracks or ViewLayerKind.Drips => (false, false),
+        ViewLayerKind.Cracks or ViewLayerKind.Drips or ViewLayerKind.Picture => (false, false),
         _ => (true, false),
     };
 }

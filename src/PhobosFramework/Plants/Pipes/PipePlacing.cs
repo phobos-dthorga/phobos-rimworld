@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Phobos.Framework.Rules;
+using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -21,6 +22,36 @@ public static class PipeMarks
         float turn = side.AsAngle + (port.role == PortRole.Takes ? 180f : 0f);
         Material material = MaterialPool.MatFrom(Arrow, ShaderDatabase.MetaOverlay, port.gas?.colour ?? Color.white);
         Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.AngleAxis(turn, Vector3.up), new Vector3(Size, 1f, Size)), material, 0);
+    }
+
+    // ---- The leg from a painted flange to the pipe ----
+
+    /// <summary>How wide the leg's pictures are, cells: the pipe's own width on the ground, with its outline.</summary>
+    const float LegWidth = 28f / 96f, JointWidth = 34f / 96f;
+    static readonly Texture2D Leg = ContentFinder<Texture2D>.Get("Phobos/Plants/PipeLeg", reportFailure: false) ?? BaseContent.BadTex;
+    static readonly Texture2D Joint = ContentFinder<Texture2D>.Get("Phobos/Plants/PipeJoint", reportFailure: false) ?? BaseContent.BadTex;
+
+    /// <summary>Prints the pipe from a machine's painted flange to the middle of the pipe's cell: straight out, then along. A pipe under the floor is met by one that goes down.</summary>
+    public static void PrintLeg(SectionLayer layer, PlantPort port, Thing machine, Building_PhobosGasPipe pipe)
+    {
+        float turn = machine.Rotation.AsAngle;
+        Vector3 from = machine.TrueCenter() + Quaternion.AngleAxis(turn, Vector3.up) * new Vector3(port.flange.x, 0f, port.flange.y), to = pipe.TrueCenter();
+        // Under the pipe's own joint, so that it lies over the leg's end.
+        from.y = to.y = AltitudeLayer.Conduits.AltitudeFor() - 0.01f;
+        Vector3 corner = port.Side(machine.Rotation).IsHorizontal ? new Vector3(to.x, to.y, from.z) : new Vector3(from.x, to.y, to.z);
+        Color colour = pipe.Gas?.colour ?? port.gas?.colour ?? Color.white;
+        Material leg = MaterialPool.MatFrom(Leg, ShaderDatabase.Transparent, colour), joint = MaterialPool.MatFrom(Joint, ShaderDatabase.Transparent, colour);
+        Length(layer, leg, from, corner);
+        if (!pipe.UnderFloor) Length(layer, leg, corner, to);
+        Printer_Plane.PrintPlane(layer, corner + new Vector3(0f, 0.004f, 0f), new Vector2(JointWidth, JointWidth), joint);
+    }
+
+    static void Length(SectionLayer layer, Material material, Vector3 from, Vector3 to)
+    {
+        Vector3 along = to - from;
+        if (along.sqrMagnitude < 0.0004f) return;
+        bool across = Mathf.Abs(along.x) > Mathf.Abs(along.z);
+        Printer_Plane.PrintPlane(layer, (from + to) / 2f, new Vector2(along.magnitude, LegWidth), material, across ? 0f : -90f);
     }
 
     /// <summary>A pipe under the floor, drawn over it.</summary>

@@ -1,7 +1,7 @@
 # Building systems: works with parts, heat and real reactions (3 Dec 2026)
 
 **Status (3 Dec 2026):** the sums are built (D'thorga Framework 0.421.0), so are the plants, their parts' wear and the comp that runs one on a building (0.423.0),
-so is the building's window, with the kiln's live picture (0.424.0) and the other four machines' (0.428.0), so are the gas pipes between them (0.425.0), and so is the work of people's hands at them (0.426.0). D'thorga Chemistry's five plants are data. **No building uses them yet**, nothing is installed, and nothing is tested in game. The owner chose how the window
+so is the building's window, with the kiln's live picture (0.424.0) and the other four machines' (0.428.0), so are the gas pipes between them (0.425.0), so is the work of people's hands at them (0.426.0), and so are their upgrades (0.431.0). D'thorga Chemistry's five buildings are written, with their plants, research and upgrades, and **wait in `mods-in-progress`**: nothing is installed, and nothing is tested in game. The owner chose how the window
 looks ([below](#the-owners-choices)).
 
 **The owner's words**, 3 Dec 2026: "While working with the chemistry side-of-things, I want buildings to act similarly to our vehicles and their sub-systems so we
@@ -59,7 +59,7 @@ These came out of the sums; none was written for [run].
 - **The works has a bottleneck, and it moves.** The hydrogen cell sets the pace. A second stack alone gives 7.7 kg of ammonia a day for 6.1, because the iron bed is
   then the limit. With a colder separator and more iron beside it, 12.2 kg. **That is an upgrade tree that makes its own sense.**
 - **Purging matters.** Nitrogen from the air brings argon. Shut the purge and after three weeks argon is half the loop's gas and the make is down by two thirds.
-- **A small fault reaches far.** Worn sieve pellets let oxygen through, which blocks the iron two buildings away.
+- **A small fault reaches far.** A worn charcoal sieve lets oxygen through, which blocks the iron two buildings away.
 - **Weather matters.** At 40 °C outside the cold side cannot drain the ammonia so well, and the works makes a quarter less. Frost helps it, and cools the kiln.
 - **A power cut is a story**: the iron bed goes cold in hours, the kiln burns on, and everything comes back when the power does.
 - **Cold to full output takes about twelve hours**, so starting and stopping it is a choice with a cost.
@@ -136,14 +136,37 @@ What a worn part does follows from what it drives. Wear is authored [A], to be t
 
 | Building | Parts | Upgrades to begin with |
 | --- | --- | --- |
-| **Lime kiln** | Fire grate, firebrick lining, gas blower, draw gate | Thicker firebrick; flue heat recovery (wood for half the days) |
-| **Hydrogen cell** | Cell plates, lye cooler, water pump | Second stack; nickel-iron plates |
-| **Air separator** | Sieve pellets, air compressor | Second pair of beds |
-| **Ammonia converter** | Make-up compressor, circulating pump, cooling coil, high-pressure seals, iron catalyst | Refrigerated separator; larger catalyst basket |
-| **Urea works** | Feed pumps, melt heaters, let-down valve, vacuum pump | Heat exchanger; larger reactor |
+| **Lime kiln** | Fire grate, firebrick lining, gas blower, draw gate | [Firebrick coat; flue heater](#the-six-upgrades) |
+| **Hydrogen cell** | Cell plates, lye cooler, water pump | [Second stack](#the-six-upgrades); later, nickel-iron plates |
+| **Air separator** | Charcoal sieve, air compressor | Later, a second pair of beds |
+| **Ammonia converter** | Make-up compressor, circulating pump, cooling coil, high-pressure seals, iron catalyst | [Refrigerator; longer iron bed; gas recovery pack](#the-six-upgrades) |
+| **Urea works** | Feed pumps, melt heaters, let-down valve, vacuum pump | Later, a heat exchanger; a larger reactor |
 
-**Air separator, not air still**: it parts air with sieve pellets and turns of pressure. The [chemistry record](chemistry.md) called it an air still; a still boils
+**Air separator, not air still**: it parts air with charcoal pellets and turns of pressure. The [chemistry record](chemistry.md) called it an air still; a still boils
 air apart, at a size no colony needs [A].
+
+### The six upgrades
+
+**Built** (Framework 0.431.0) [code], not yet seen in the game. Each changes the plant's own figures, and the worth is what the sums then give [run]:
+
+| Upgrade | What it changes | What it is worth |
+| --- | --- | --- |
+| **Firebrick coat** (kiln) | Half the heat through the walls [A] | A third less wood for a kilogram of lime, and half as much lime again in a day |
+| **Flue heater** (kiln) | The smoke gives back 40% of its heat [A]; a plain steel one gives back 30 to 50% | Half the wood. **With the brick too, little over a third** |
+| **Second stack** (hydrogen cell) | Twice the plates and twice the cooler | Twice the hydrogen, 2.2 kg a day, for 4.8 kW. One converter uses nearly all of it |
+| **Refrigerator** (converter) | The cold side is held at -25 °C instead of the weather's heat | A third more ammonia **where there is hydrogen to spare**; its coil grows frost |
+| **Longer iron bed** (converter) | Twice the iron | A seventh more, under the same condition. With one cell or two it only lowers the pressure |
+| **Gas recovery pack** (converter) | Nine tenths of the purge's hydrogen goes back [A]; real membranes win back 85 to 95% | A fifth more ammonia with the purge wide and one cell; 4% with it at "a little" |
+
+- **The recovery pack taught us something**: keeping the hydrogen alone made the works worse, by up to half, for nitrogen still went out with the argon and the loop drifted off three to one. So it
+  also lets in 2.5% more nitrogen [A], as an operator would.
+- **In what order to buy them** follows from the bottleneck: the kiln's two at any time; then the second stack; the cold and the iron after a third or a fourth stack's worth of hydrogen.
+- **Where they stand**: on the map as layers over the machine's picture, and in the window as painted pieces, the refrigerator's fan turning, the longer bed fuller of iron. A test holds every
+  upgrade to being seen in its machine's window.
+- **A machine is not turned** [A]: its picture is painted from straight above and lit from one side, with the flanges where the ports are. Where a flange was painted off the middle of its cell, a short
+  leg of pipe joins it to the pipe.
+- **The kiln is of stone blocks** (200 and 80 steel), so it can be built before there are components. The other four take steel and components [A], as plain costs: the parts bills' roles belong to the
+  vehicles.
 
 ## How it should look
 
@@ -177,6 +200,20 @@ The four machines' pictures, answered by card on 4 Dec 2026. "None of them" was 
 | Ammonia converter | **Try 3** (the lean) · tries 1 and 2 | **Painting 2** · painting 1 (the lean) |
 | Urea works | **Try 2** (the lean) · tries 1 and 3 | **Painting 2** (the lean) · paintings 1 and 3 |
 
+**Goods, gas holder and upgrades**, answered by card on 4 Dec 2026:
+
+| Question | Options | Answer |
+| --- | --- | --- |
+| Their pictures | **Up to US$5, all of them** (the lean) · Up to US$2, no upgrades yet · Not yet | **Up to US$5, all of them**. **US$1.53 was spent**, two tries of each of four sheets |
+| The air separator's sieve | **Charcoal sieve** (the lean) · The mineral pellets as they were | **Charcoal sieve** |
+| Which upgrades to build first | Kiln brick and flue heat · cell's second stack · converter's cold and iron · converter's purge recovery | **All four groups** |
+| The upgrades on the map | **Try 2** (the lean) · Try 1 · None | **Try 2** |
+| The upgrades cut open | **Try 1** (the lean) · Try 2 · None | **Try 1** |
+| Quicklime and urea | Try 2 (the lean) · **Try 1** · None | **Try 1** |
+| The gas holder | **Try 2** (the lean) · Try 1 · None | **Try 2**, on 3 by 3 squares, so that a pipe meets the middle of each side [A] |
+
+Several small objects share one sheet, which costs less; `scripts/art/cut_sheet.py` cuts them apart.
+
 **The kiln's pictures are cut** and wait with the mod: the map picture, its lime as a layer of its own that shows only when there is some, and the cutaway. The tools are
 `scripts/art/lift_layer.py` and `scripts/art/painted_cutaway.py`, which prints where each space lies for the XML.
 
@@ -188,8 +225,8 @@ out by hand but where each space is. White closed in between the shaft and its p
 
 - **The picture is a list of simple pieces**: a lump, a flame, a mark in a pipe, each with its place, size, turn and colour. Game-free rules make the list from the plant
   (`PlantScene`, `PortholeScene`), and the game only draws it. So `scripts/art/draw_plant_view.py` draws the very same picture with the game closed.
-- **A plant's own `<view>` in XML** says which space shows which vessel and which pipe follows which device, in the painting's pixels. Thirteen kinds of layer are ready: space,
-  lumps, liquid, fire, smoke, flow, wheel, grains, sieve, pellets, drips, frost and cracks.
+- **A plant's own `<view>` in XML** says which space shows which vessel and which pipe follows which device, in the painting's pixels. Fourteen kinds of layer are ready: space,
+  lumps, liquid, fire, smoke, flow, wheel, grains, sieve, pellets, drips, frost, cracks, and a painted piece for an upgrade.
 - **It opens by a button on the building** [A], in a window that can be moved and made larger: the machine with figures and parts' health set on it, its controls, the last
   two days of whichever reading is clicked, every reading with its stage, and every part.
 - **The porthole is a window of its own** [A], so it can stay open beside the first. A solid is shown as a crystal with its molecules trembling in their places, a liquid
@@ -205,14 +242,14 @@ differ by up to 85 °C either way in sight, though the sums know one heat for th
 | Machine | What moves |
 | --- | --- |
 | Hydrogen cell | The water's level, the lye round the plates with its bubbles, the cooler's fan, hydrogen to its pipe and oxygen out of the vent |
-| Air separator | **The two towers take turns.** Oxygen's red creeps up one while nitrogen leaves its head; then it is let down, and the oxygen goes out of the vent. As the pellets wear they turn dull, and the red creeps to the top: that is the oxygen that blocks the converter's iron |
+| Air separator | **The two towers take turns.** Oxygen's red creeps up one while nitrogen leaves its head; then it is let down, and the oxygen goes out of the vent. As the charcoal wears it turns dull, and the red creeps to the top: that is the oxygen that blocks the converter's iron |
 | Ammonia converter | The iron's glow, the gas going round the loop, ammonia dripping off the cold coil, frost on the coil when a refrigerator takes it below freezing |
 | Urea works | The melt in the reactor and the stripper, the unused gas going back, the pan drying, and white pellets heaping up in the bin |
 
 - **Hydrogen is white and oxygen red**, as chemists' models have them, in the window and on hydrogen's pipe [A]. They were two nearly equal reds.
 - **A tower's turn lasts nine seconds in sight** [A]; a true one lasts about a minute.
-- **Sieve pellets that hold oxygen back** are a real kind, though charcoal sieve is more usual for nitrogen, and most zeolites hold the nitrogen back instead. The owner may prefer charcoal: it would change
-  the pellets' bill and their colour, and nothing else.
+- **The sieve is charcoal** [O]: most real nitrogen works use it, for its finest pores let oxygen in faster than nitrogen, so the oxygen is what is held back. Most zeolites hold the nitrogen back instead;
+  a modified 4A (RS-10) is the known exception. Changing it takes 30 wood and 10 chemfuel [A], for real ones have a little hydrocarbon cracked in their pores to narrow them.
 
 ## What it tells the player
 
@@ -233,7 +270,7 @@ below 35% [A] that waits for the plant to be let go cold. What colonists do by t
 | **Lighting the fire** | Basic work | Whenever it is out, has fuel, and is not set to "out" |
 | **Mending a part** (BS5) | Builders | By themselves below 50% [A] (the player may choose 25%, 75% or "when told"), or when asked; the part asked for first, then the most worn |
 
-- **Mending takes the share that is worn**, rounded up, so mending often is never cheaper. **A catalyst or a bed of sieve pellets is changed whole**; the old iron gives three
+- **Mending takes the share that is worn**, rounded up, so mending often is never cheaper. **A catalyst or a charcoal sieve is changed whole**; the old iron gives three
   quarters of its metal back [A].
 - **Some parts must cool first** [A]: the kiln's grate and firebrick, the hydrogen cell's plates, the converter's seals and iron, the urea works' valve. They wait for their
   vessel to fall below 60 °C (the cell below 45 °C) and hold up no other part meanwhile. So a kiln is let go cold now and then, and each cold start cracks its brick a little
@@ -280,7 +317,7 @@ brings its own buildings, pictures and people. The Defs, the comp and the window
 | **3. Parts and readings** | BS3, BS4, BS6 and BS7 are in the sums, and each reading keeps its stage and two days. Mending, goods and lighting are [built](#what-people-do-at-one) (0.426.0). The log and the alert are [built](#what-it-tells-the-player) (0.427.0) | **Built** |
 | **4. The window** | BS9, BS10 | **Built** (0.424.0), and live for all five machines (0.428.0) |
 | **5. Pipes** | BS12 ([as CH2](chemistry.md#our-own-gas-pipes-ch2)) | **Built** (0.425.0): the pipe, the pipe under the floor, four gases and the five plants' ports. Left: the gas holder and the valve |
-| **6. The five buildings** | With their pictures, upgrades, sounds, parts bills and research, as one install with the [care steps in Farming](chemistry.md#an-order-of-slices-agents-default) | One test list for the owner |
+| **6. The five buildings** | Their pictures, upgrades, costs and research are **written** (with 0.431.0). Left: life on the map, sounds, guides and the test list, as one install with the [care steps in Farming](chemistry.md#an-order-of-slices-agents-default) | One test list for the owner |
 
 **Room heat** [A]: what a plant loses warms its room as the game's own electric smelter does (700 W, 9 a second), not as its little heater does, which is nearly ten times as
 strong for its power. **Gas let out into a room** waits for the leaks (CH17): it needs gases of our own with harm of their own.

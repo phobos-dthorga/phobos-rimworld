@@ -11,7 +11,7 @@
   <Phobos.Framework.Plants.PhobosGasDef>
     <defName>PhobosGas_Nitrogen</defName>
     <label>nitrogen</label>
-    <description>Parted from the air, with a little argon in it, and oxygen too when the sieve pellets are worn.</description>
+    <description>Parted from the air, with a little argon in it, and oxygen too when the charcoal sieve is worn.</description>
     <colour>(104, 150, 196)</colour>
     <substances><li>PhobosMatter_Nitrogen</li><li>PhobosMatter_Argon</li><li>PhobosMatter_Oxygen</li></substances>
   </Phobos.Framework.Plants.PhobosGasDef>

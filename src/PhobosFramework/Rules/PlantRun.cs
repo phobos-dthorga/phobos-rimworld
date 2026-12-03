@@ -149,7 +149,7 @@ public sealed class PlantRun
             InletBar = spec.inletBar, MostBar = spec.mostBar > 0 ? spec.mostBar : double.PositiveInfinity,
             MostMoles = spec.mostMoles > 0 ? spec.mostMoles : double.PositiveInfinity, MostFull = spec.mostFull > 0 ? spec.mostFull : double.PositiveInfinity,
             LeastMoles = spec.leastMoles, ExcessAir = spec.excessAir,
-            FlueRecovery = spec.flueRecovery, Together = spec.together, Efficiency = spec.efficiency, KilowattHoursPerMole = spec.kilowattHoursPerMole,
+            FlueRecovery = spec.flueRecovery, HeldBack = spec.heldBack, Together = spec.together, Efficiency = spec.efficiency, KilowattHoursPerMole = spec.kilowattHoursPerMole,
             SetKelvin = double.IsNaN(spec.setCelsius) ? 0 : PlantSpec.Kelvin(spec.setCelsius), Watch = spec.watch == "" ? -1 : plant.Vessel(spec.watch),
             Reaction = spec.reaction == "" ? -1 : plant.reactions.IndexOf(spec.reaction),
         };
@@ -160,6 +160,7 @@ public sealed class PlantRun
             device.Only = new int[spec.only.Count];
             for (int i = 0; i < spec.only.Count; i++) device.Only[i] = plant.substances.IndexOf(spec.only[i]);
         }
+        if (spec.holdsBack.Count > 0) device.HoldsBack = spec.holdsBack.ConvertAll(held => plant.substances.IndexOf(held)).ToArray();
         device.Outlets = new (int, int)[spec.outlets.Count];
         for (int i = 0; i < spec.outlets.Count; i++) device.Outlets[i] = (plant.substances.IndexOf(spec.outlets[i].substance), Place(plant, spec.outlets[i].vessel));
         return device;

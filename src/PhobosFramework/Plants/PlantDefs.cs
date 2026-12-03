@@ -146,7 +146,11 @@ public class PlantPort
     public PortRole role;
     public IntVec2 cell;
     public Rot4 side = Rot4.East;
+    /// <summary>Where the flange painted on the machine ends, in cells from the machine's middle, when that is not the middle of the port's cell: a short leg
+    /// of pipe is drawn from it to the pipe. None, and the pipe comes straight in.</summary>
+    public Vector2 flange;
 
+    public bool HasLeg => flange != Vector2.zero;
     public IntVec3 At(IntVec3 middle, Rot4 rotation) => middle + cell.ToIntVec3.RotatedBy(rotation);
     public Rot4 Side(Rot4 rotation) => new(side.AsInt + rotation.AsInt);
 }

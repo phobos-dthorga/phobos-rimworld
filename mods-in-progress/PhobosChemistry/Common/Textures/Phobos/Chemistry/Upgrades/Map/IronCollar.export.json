@@ -1,0 +1,13 @@
+{
+  "target": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/IronCollar.png",
+  "source": "assets/phobos-chemistry/generated/upgrade-pieces-map/upgrade-pieces-map-2.png",
+  "source_sha256": "ca52a6029f9a599379ef95300765563490ff0dc040bcc85475686cbb18575cd3",
+  "target_sha256": "351f6e4c0de15827f72f26c16581e4ac031d8ca11c1e6dfc38849964cbe2dc77",
+  "size": [
+    320,
+    319
+  ],
+  "square": 5,
+  "date": "2026-12-04T02:16:32",
+  "tool": "cut_sheet.py: one object of a sheet, by colour alone"
+}

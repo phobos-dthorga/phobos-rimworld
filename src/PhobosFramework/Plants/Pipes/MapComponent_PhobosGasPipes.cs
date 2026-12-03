@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Phobos.Framework.Environment;
 using Phobos.Framework.Rules;
 using RimWorld;
@@ -95,6 +96,11 @@ public sealed class MapComponent_PhobosGasPipes : MapComponent, ISteadyLook
         {
             if (laid.ContainsKey(place.Faces)) map.mapDrawer.MapMeshDirty(Cell(place.Faces), MapMeshFlagDefOf.Things);
         }
+        // And a pipe that came or went changes the leg of the machine it meets.
+        foreach (CompPhobosPlant machine in machines)
+        {
+            if (machine.Ports.Any(port => port.HasLeg)) machine.parent.DirtyMapMesh(map);
+        }
     }
 
     static PipePort PlaceOf(PlantPort port, IntVec3 middle, Rot4 rotation)
@@ -114,11 +120,19 @@ public sealed class MapComponent_PhobosGasPipes : MapComponent, ISteadyLook
         if (!to.InBounds(map) || !Open(a, b)) return false;
         if (laid.ContainsKey(b)) return true;
         if (dirty) Build();
-        foreach (PipePort place in places)
+        for (int i = 0; i < places.Count; i++)
         {
-            if (place.At == b && place.Faces == a) return true;
+            // A port with a leg of its own meets the pipe at the pipe's middle.
+            if (places[i].At == b && places[i].Faces == a && !ports[i].port.HasLeg) return true;
         }
         return false;
+    }
+
+    /// <summary>The pipe a machine's port meets, or null.</summary>
+    public Building_PhobosGasPipe? PipeAt(PlantPort port, IntVec3 middle, Rot4 rotation)
+    {
+        PipePort place = PlaceOf(port, middle, rotation);
+        return Open(place.At, place.Faces) ? laid.GetValueOrDefault(place.Faces) : null;
     }
 
     // ---- Where a new piece may go ----

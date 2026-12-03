@@ -14,3 +14,12 @@ record preparation, not Steam publication.
   before they are touched. Not yet tested in game.
 - **The pictures of all five machines, on the map and cut open**, as the owner picked them, and each one's live picture for its window: bubbles off the hydrogen cell's plates, the air separator's
   towers taking turns, ammonia dripping off the converter's cold coil, and urea heaping up in its bin. Hydrogen's colour is now white. Not yet tested in game.
+- **The five buildings, with their costs, their research and an Architect tab of their own**, and pictures for quicklime and urea. Lime burning comes first and needs no electricity; nitrogen fixing brings
+  the other four machines and the gas pipes; works refinement brings the finer upgrades. Not yet tested in game.
+- **Six upgrades, each one seen on its machine and in its window.** For the kiln a firebrick coat (a third less wood for the same lime) and a flue heater (half the wood). For the hydrogen cell a second
+  stack (twice the hydrogen, for twice the power). For the ammonia converter a refrigerator on its cold side (a third more ammonia) and a longer iron bed (a seventh more), both only where there is
+  hydrogen to spare, and a gas recovery pack (a fifth more ammonia when the purge is wide open and hydrogen is scarce). Not yet tested in game.
+
+### Changed
+
+- **The air separator works with a charcoal sieve**, as the owner chose and as most real ones do. Its bill is wood and chemfuel in place of glass sand and potash.

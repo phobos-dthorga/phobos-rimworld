@@ -15,9 +15,10 @@ public class PlantSceneTests
 
     static PlantRun AtWork(double hours, bool lit = true) => AtWork(Kiln, hours, lit);
 
-    static PlantRun AtWork(string plant, double hours, bool on = true)
+    static PlantRun AtWork(string plant, double hours, bool on = true, bool upgraded = false)
     {
         PlantRun run = ShippedPlants.Make(plant);
+        if (upgraded) run.Fit(ShippedPlants.Upgrades.Values.Where(upgrade => upgrade.plants.Contains(plant)).SelectMany(upgrade => upgrade.changes).ToList());
         double air = PlantSpec.Kelvin(15);
         for (double done = 0; done < hours; done += 0.1)
         {
@@ -28,7 +29,8 @@ public class PlantSceneTests
         return run;
     }
 
-    static PlantScene Scene(PlantRun run, string plant) => new(run, ShippedPlants.Views[plant], i => ShippedPlants.Colours[run.Spec.substances[i]]);
+    static PlantScene Scene(PlantRun run, string plant, bool upgraded = false) =>
+        new(run, ShippedPlants.Views[plant], i => ShippedPlants.Colours[run.Spec.substances[i]], _ => upgraded);
 
     public static TheoryData<string> Painted => new(ShippedPlants.Views.Keys.ToArray());
 
@@ -103,6 +105,33 @@ public class PlantSceneTests
         (bool left, bool right, double soundTop) = Watch(sound);
         Assert.True(left && right);
         Assert.True(Watch(worn).top > soundTop * 1.2);
+    }
+
+    /// <summary>An upgrade and its picture agree both ways: each is seen in its machine's window while it is fitted, and nothing of it is while it is not.</summary>
+    [Fact]
+    public void Every_upgrade_is_seen_in_its_machines_window()
+    {
+        Assert.NotEmpty(ShippedPlants.Upgrades);
+        foreach ((string name, (List<string> plants, _)) in ShippedPlants.Upgrades)
+        {
+            foreach (string plant in plants)
+            {
+                PlantRun run = AtWork(plant, 1);
+                // A piece of its own, or more of what is there already: a longer bed is more iron.
+                int Seen(bool fitted)
+                {
+                    var scene = new PlantScene(run, ShippedPlants.Views[plant], i => ShippedPlants.Colours[run.Spec.substances[i]], upgrade => fitted && upgrade == name);
+                    scene.Draw(0);
+                    List<ScenePiece> all = scene.Behind.Concat(scene.Over).ToList();
+                    return all.Any(piece => piece.Path != null) ? int.MaxValue : all.Count;
+                }
+                Assert.True(Seen(true) > Seen(false), name + " is not seen in the window of " + plant);
+            }
+        }
+        foreach ((string plant, PlantViewSpec view) in ShippedPlants.Views)
+        {
+            Assert.All(view.layers.SelectMany(layer => new[] { layer.with, layer.without }).Where(name => name != ""), name => Assert.Contains(plant, ShippedPlants.Upgrades[name].plants));
+        }
     }
 
     [Fact]
@@ -185,12 +214,13 @@ public class PlantSceneTests
             (Cell, "cold", 2.0, "", 0.0, "cell"), (Cell, "working", 40.0, "", 0.0, "cell"), (Separator, "cold", 1.0, "", 0.0, "gas"), (Separator, "working", 2.0, "", 0.0, "gas"),
             (Separator, "worn", 2.0, "pellets", 0.0, "gas"), (Converter, "cold", 1.0, "", 0.0, "bed"), (Converter, "working", 72.0, "", 0.0, "bed"),
             (Urea, "cold", 1.0, "", 0.0, "reactor"), (Urea, "working", 72.0, "", 1100.0, "reactor"),
+            (Kiln, "upgraded", 40.0, "", 0.0, "shaft"), (Cell, "upgraded", 40.0, "", 0.0, "cell"), (Converter, "upgraded", 72.0, "", 0.0, "bed"),
         })
         {
-            PlantRun run = AtWork(plant, hours, name != "cold");
+            PlantRun run = AtWork(plant, hours, name != "cold", name == "upgraded");
             if (worn != "") run.SetHealth(run.Spec.Part(worn), 0.2);
             if (bin > 0) run.VesselOf("sacks").Moles[run.SubstanceOf("PhobosMatter_Urea")] = bin;
-            PlantScene scene = Scene(run, plant);
+            PlantScene scene = Scene(run, plant, name == "upgraded");
             var porthole = new PortholeScene(run, run.Spec.Vessel(vessel));
             for (int i = 0; i < 120; i++)
             {
@@ -202,7 +232,7 @@ public class PlantSceneTests
             {
                 foreach (ScenePiece p in pieces)
                 {
-                    text.AppendLine(string.Join(' ', new object[] { layer, p.Picture, p.X, p.Y, p.W, p.H, p.Turn, p.Colour.R, p.Colour.G, p.Colour.B, p.Colour.A }
+                    text.AppendLine(string.Join(' ', new object[] { layer, p.Path == null ? p.Picture : p.Path + (p.Flip ? "|flip" : ""), p.X, p.Y, p.W, p.H, p.Turn, p.Colour.R, p.Colour.G, p.Colour.B, p.Colour.A }
                         .Select(value => Convert.ToString(value, CultureInfo.InvariantCulture))));
                 }
             }

@@ -42,7 +42,7 @@ public sealed class Window_PhobosPlant : Window
         if (def.view.Painted)
         {
             SceneColour[] colours = PlantPictures.ColoursOf(def.plant);
-            scene = new PlantScene(run, def.view, i => colours[i]);
+            scene = new PlantScene(run, def.view, i => colours[i], comp.Fitted);
             painting = ContentFinder<Texture2D>.Get(def.view.picture, reportFailure: false);
         }
         doCloseX = true;

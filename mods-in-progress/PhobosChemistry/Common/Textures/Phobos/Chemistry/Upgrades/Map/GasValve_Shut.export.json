@@ -1,0 +1,13 @@
+{
+  "target": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/GasValve_Shut.png",
+  "source": "assets/phobos-chemistry/generated/upgrade-pieces-map/upgrade-pieces-map-2.png",
+  "source_sha256": "ca52a6029f9a599379ef95300765563490ff0dc040bcc85475686cbb18575cd3",
+  "target_sha256": "543031fa70a35860b079b02c51e9fb6423a35153bc5009f00724bb9ab397a24b",
+  "size": [
+    128,
+    99
+  ],
+  "square": 8,
+  "date": "2026-12-04T02:05:30",
+  "tool": "cut_sheet.py: one object of a sheet, by colour alone"
+}

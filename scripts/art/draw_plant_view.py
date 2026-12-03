@@ -31,6 +31,12 @@ def lay(canvas, pieces, scale, pictures):
         if name == 'Solid':
             piece = Image.new('RGBA', size, (255, 255, 255, 255))
         else:
+            if '/' in name:
+                # A painted piece of the machine itself, by its texture path.
+                path, _, flip = name.partition('|')
+                pictures[name] = Image.open(next(ROOT.glob(f'mods*/*/Common/Textures/{path}.png'))).convert('RGBA')
+                if flip:
+                    pictures[name] = pictures[name].transpose(Image.FLIP_LEFT_RIGHT)
             piece = pictures[name].convert('RGBa').resize(size, Image.LANCZOS).convert('RGBA')
         piece = tinted(piece, colour)
         if turn:

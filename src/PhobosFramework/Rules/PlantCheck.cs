@@ -119,6 +119,8 @@ public static class PlantCheck
         CheckPlace(spec, device.to, who, problems);
         if (device.watch != "" && spec.Vessel(device.watch) < 0) problems.Add(who + " watches no vessel of the plant");
         foreach (string only in device.only) CheckSubstance(spec, only, who, problems);
+        foreach (string held in device.holdsBack) CheckSubstance(spec, held, who, problems);
+        if (device.heldBack is < 0 or > 1) problems.Add(who + " holds back a share that is not between 0 and 1");
         foreach (OutletSpec outlet in device.outlets)
         {
             CheckSubstance(spec, outlet.substance, who, problems);

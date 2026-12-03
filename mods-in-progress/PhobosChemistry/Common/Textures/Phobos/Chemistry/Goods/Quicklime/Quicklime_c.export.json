@@ -1,0 +1,13 @@
+{
+  "target": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Quicklime/Quicklime_c.png",
+  "source": "assets/phobos-chemistry/generated/goods/goods-1.png",
+  "source_sha256": "8ee95dd6ea2a3a69affc2bcdbb0853daef547a5602493de393c2372f6aa81ebb",
+  "target_sha256": "af473f58c401a95b7d3ea7f6138e929cdadb8b38f9d581f1c9b0564f2574b686",
+  "size": [
+    128,
+    128
+  ],
+  "square": 3,
+  "date": "2026-12-04T02:05:32",
+  "tool": "cut_sheet.py: one object of a sheet, by colour alone"
+}

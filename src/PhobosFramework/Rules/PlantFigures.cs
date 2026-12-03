@@ -21,6 +21,7 @@ public static class PlantFigures
         PlantFigure.Efficiency => device.efficiency,
         PlantFigure.ExcessAir => device.excessAir,
         PlantFigure.FlueRecovery => device.flueRecovery,
+        PlantFigure.HeldBack => device.heldBack,
         PlantFigure.KilowattHoursPerMole => device.kilowattHoursPerMole,
         PlantFigure.MostBar => device.mostBar,
         PlantFigure.MostMoles => device.mostMoles,
@@ -66,6 +67,9 @@ public static class PlantFigures
                 break;
             case PlantFigure.FlueRecovery:
                 device.FlueRecovery = value;
+                break;
+            case PlantFigure.HeldBack:
+                device.HeldBack = System.Math.Clamp(value, 0, 1);
                 break;
             case PlantFigure.KilowattHoursPerMole:
                 device.KilowattHoursPerMole = value;

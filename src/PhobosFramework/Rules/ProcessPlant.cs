@@ -45,6 +45,9 @@ public sealed class ProcessDevice
     public double Working = 1;
     /// <summary>The only substances a mover or valve takes; null for every gas.</summary>
     public int[]? Only;
+    /// <summary>Mover and valve: what a membrane holds back of all that would go through, and the share of it, 0 to 1.</summary>
+    public int[]? HoldsBack;
+    public double HeldBack;
     /// <summary>Heater and chiller: the heat it holds. Wall: it carries heat only while the hotter side is above this (a thermostat), 0 for always.</summary>
     public double SetKelvin;
     /// <summary>Valve: what it opens at.</summary>
@@ -371,7 +374,7 @@ public sealed class ProcessPlant
             if (device.Efficiency > 0 && up > 1) work += Reaction.GasConstant * KelvinAt(from) * Math.Log(up) / device.Efficiency;
         }
         if (moles <= 0) return;
-        Shift(device, from, to, moles / there);
+        moles = Shift(device, from, to, moles / there);
         device.Flow += moles;
         // The motor's work ends as heat in what it squeezed; a real machine sheds it through its own cooler, so it goes to the outside here.
         double joules = work * moles;
@@ -402,20 +405,21 @@ public sealed class ProcessPlant
         if (from != null) moles = Math.Min(moles, there);
         if (to is { Store: true }) moles = Math.Min(moles, Math.Max(0, to.Room - to.AllMoles()));
         if (moles <= 0) return;
-        Shift(device, from, to, moles / there);
-        device.Flow += moles;
+        device.Flow += Shift(device, from, to, moles / there);
     }
 
-    /// <summary>Moves a share of everything the device takes, with the heat it holds.</summary>
-    void Shift(ProcessDevice device, ProcessVessel? from, ProcessVessel? to, double share)
+    /// <summary>Moves a share of everything the device takes, with the heat it holds. Returns the moles that went.</summary>
+    double Shift(ProcessDevice device, ProcessVessel? from, ProcessVessel? to, double share)
     {
-        double kelvin = KelvinAt(from), heat = 0;
+        double kelvin = KelvinAt(from), heat = 0, gone = 0;
         double arriving = to is { Store: false } ? to.HeatContent() : 0;
         for (int i = 0; i < Substances.Count; i++)
         {
             if (!Takes(device, i)) continue;
             double moles = (from?.Moles[i] ?? Air[i]) * share;
+            if (device.HoldsBack != null && Array.IndexOf(device.HoldsBack, i) >= 0) moles *= 1 - device.HeldBack;
             if (moles <= 0) continue;
+            gone += moles;
             double joules = moles * Substances[i].Enthalpy(kelvin);
             if (from != null) moles = from.Take(i, moles);
             else
@@ -434,6 +438,7 @@ public sealed class ProcessPlant
             if (to is { Store: true }) LostJoules += moles * (Substances[i].Enthalpy(kelvin) - Substances[i].Enthalpy(to.Kelvin));
         }
         if (to is { Store: false }) to.SettleTo(arriving + heat);
+        return gone;
     }
 
     void Drive(ProcessDevice device, double dt)

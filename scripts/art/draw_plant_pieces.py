@@ -168,25 +168,30 @@ def grain():
 
 
 def frost():
+    """A patch of frost on cold metal: six-armed crystals close together, thinning out at the rim so that no edge of the picture shows."""
     n = 256
     image, draw = blank(n, n)
     rng = random.Random(11)
-    for _ in range(150):
-        # Needles grow from the edges inward, as on a window.
-        side, along = rng.randrange(4), rng.random() * n * S
-        x, y, way = ((along, 0, 90), (along, n * S, -90), (0, along, 0), (n * S, along, 180))[side]
-        length, way = rng.uniform(16, 62) * S, math.radians(way + rng.uniform(-38, 38))
-        ex, ey = x + math.cos(way) * length, y + math.sin(way) * length
-        draw.line((x, y, ex, ey), fill=(255, 255, 255, rng.randrange(130, 235)), width=int(rng.uniform(1.2, 2.6) * S))
-        for part in (0.4, 0.65, 0.85):
-            for turn in (-0.9, 0.9):
-                reach = length * 0.28 * (1 - part * 0.6)
-                bx, by = x + math.cos(way) * length * part, y + math.sin(way) * length * part
-                draw.line((bx, by, bx + math.cos(way + turn) * reach, by + math.sin(way + turn) * reach), fill=(255, 255, 255, 150), width=int(1.3 * S))
+    for _ in range(95):
+        # More of them, and larger, towards the middle.
+        cx, cy = (0.5 + rng.uniform(-0.42, 0.42) * rng.uniform(0.6, 1) for _ in 'xy')
+        near = 1 - max(abs(cx - 0.5), abs(cy - 0.5)) * 2
+        reach, start = (7 + 24 * near * rng.uniform(0.5, 1)) * S, rng.uniform(0, math.pi / 3)
+        light = int(110 + 130 * min(1, near * 2))
+        for arm in range(6):
+            way = start + arm * math.pi / 3
+            x, y = cx * n * S, cy * n * S
+            draw.line((x, y, x + math.cos(way) * reach, y + math.sin(way) * reach), fill=(255, 255, 255, light), width=int(1.6 * S))
+            for part in (0.45, 0.7):
+                bx, by = x + math.cos(way) * reach * part, y + math.sin(way) * reach * part
+                for turn in (-1, 1):
+                    draw.line((bx, by, bx + math.cos(way + turn) * reach * 0.3, by + math.sin(way + turn) * reach * 0.3), fill=(255, 255, 255, light * 3 // 4), width=int(1.1 * S))
     x, y = grid(n, n)
-    rim = np.clip(1 - np.minimum(np.minimum(x, 1 - x), np.minimum(y, 1 - y)) * 5, 0, 1) ** 1.4 * 0.5
-    needles = np.asarray(shrink(image).getchannel('A')).astype(np.float32) / 255
-    return from_alpha(1 - (1 - rim) * (1 - needles))
+    # A round-cornered haze, full over the middle and gone before the edge.
+    far = (np.abs(x - 0.5) ** 3 + np.abs(y - 0.5) ** 3) ** (1 / 3) * 2
+    haze = np.clip((0.98 - far) / 0.5, 0, 1) ** 1.3 * 0.38
+    crystals = np.asarray(shrink(image).getchannel('A')).astype(np.float32) / 255 * np.clip((1 - far) / 0.2, 0, 1)
+    return from_alpha(1 - (1 - haze) * (1 - crystals))
 
 
 def crack():

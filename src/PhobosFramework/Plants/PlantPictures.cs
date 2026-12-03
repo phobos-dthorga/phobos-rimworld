@@ -18,12 +18,21 @@ public static class PlantPictures
     static Texture2D[] Load()
     {
         string[] names = Enum.GetNames(typeof(ScenePicture));
+        // Painted has no picture of its own here: each such piece names its texture.
         var pictures = new Texture2D[names.Length];
         for (int i = 0; i < names.Length; i++)
         {
             pictures[i] = i == (int)ScenePicture.Solid ? BaseContent.WhiteTex : ContentFinder<Texture2D>.Get("Phobos/Plants/" + names[i], reportFailure: false) ?? BaseContent.ClearTex;
         }
         return pictures;
+    }
+
+    static readonly Dictionary<string, Texture2D> painted = new();
+
+    static Texture2D Painted(string path)
+    {
+        if (!painted.TryGetValue(path, out Texture2D? texture)) painted[path] = texture = ContentFinder<Texture2D>.Get(path, reportFailure: false) ?? BaseContent.BadTex;
+        return texture;
     }
 
     /// <param name="at">Where the pieces' own 0, 0 lies.</param>
@@ -38,7 +47,8 @@ public static class PlantPictures
             GUI.color = new Color((float)own.R, (float)own.G, (float)own.B, (float)own.A);
             float w = (float)piece.W * scale.x, h = (float)piece.H * scale.y;
             var rect = new Rect(at.x + (float)piece.X * scale.x - w / 2f, at.y + (float)piece.Y * scale.y - h / 2f, w, h);
-            Widgets.DrawTextureRotated(rect, Pictures[(int)piece.Picture], (float)piece.Turn);
+            if (piece.Path == null) Widgets.DrawTextureRotated(rect, Pictures[(int)piece.Picture], (float)piece.Turn);
+            else GUI.DrawTextureWithTexCoords(rect, Painted(piece.Path), piece.Flip ? new Rect(1f, 0f, -1f, 1f) : new Rect(0f, 0f, 1f, 1f));
         }
         GUI.color = before;
     }

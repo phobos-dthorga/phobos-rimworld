@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The machines of a works (docs/development/building-systems.md). What each does is in its plant; here is the building. Costs, work, weights and hit points are authored. The
+       pictures are painted from straight above and lit from one side, with their flanges and hatches where the plant has its ports, so they are not turned. A few watts run
+       their gauges; the rest of the power is what the works draws from moment to moment. -->
+  <ThingDef ParentName="BuildingBase" Name="PhobosChemistry_MachineBase" Abstract="True">
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.6</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <canOverlapZones>false</canOverlapZones>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <tickerType>Normal</tickerType>
+    <rotatable>false</rotatable>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>PhobosChemistry_Architect</designationCategory>
+    <statBases>
+      <Flammability>0.2</Flammability>
+      <Beauty>-5</Beauty>
+    </statBases>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <constructEffect>ConstructMetal</constructEffect>
+    <placeWorkers>
+      <li>Phobos.Framework.Plants.PlaceWorker_PhobosPlantPorts</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_LimeKiln</defName>
+    <label>lime kiln</label>
+    <description>A brick shaft with a fire box at its foot. Bring it wood, and limestone or marble, and light it: after some hours the stone gives up its gas and comes out as quicklime, which sweetens sour soil. A blower can draw the gas off for a urea works; without power the gas blows away and the lime is made all the same.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/LimeKiln</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.33,3.33)</drawSize>
+      <drawOffset>(0.081,0,-0.042)</drawOffset>
+      <ignoreThingDrawColor>true</ignoreThingDrawColor>
+    </graphicData>
+    <size>(3,3)</size>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <WorkToBuild>9000</WorkToBuild>
+      <Mass>900</Mass>
+    </statBases>
+    <stuffCategories><li>Stony</li></stuffCategories>
+    <costStuffCount>200</costStuffCount>
+    <costList><Steel>80</Steel></costList>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_LimeBurning</li></researchPrerequisites>
+    <uiOrder>10</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>10</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_LimeKiln</plant></li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li><with><li>PhobosChemistry_UpgradeKilnBrick</li></with><texPath>Phobos/Chemistry/Upgrades/Map/KilnBrick</texPath><drawSize>(1.951,1.944)</drawSize><drawOffset>(0.387,0,0.595)</drawOffset><altitude>0.02</altitude></li>
+          <li><with><li>PhobosChemistry_UpgradeFlueHeater</li></with><texPath>Phobos/Chemistry/Upgrades/Map/FlueHeater</texPath><drawSize>(0.793,0.962)</drawSize><drawOffset>(-0.992,0,0.543)</drawOffset><altitude>0.03</altitude></li>
+        </looks>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_HydrogenCell</defName>
+    <label>hydrogen cell</label>
+    <description>A stack of metal plates in hot lye. A strong current parts water into hydrogen, which goes down the pipe, and oxygen, which goes into the air. It draws its water from its own shallow well. Give it all the power you can spare: it sets the pace of the whole works.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/HydrogenCell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.262,2.175)</drawSize>
+      <drawOffset>(0.025,0,-0.014)</drawOffset>
+    </graphicData>
+    <size>(3,2)</size>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <WorkToBuild>12000</WorkToBuild>
+      <Mass>350</Mass>
+    </statBases>
+    <costList><Steel>160</Steel><ComponentIndustrial>5</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>7</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_NitrogenFixing</li></researchPrerequisites>
+    <uiOrder>20</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>20</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_HydrogenCell</plant></li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li><with><li>PhobosChemistry_UpgradeSecondStack</li></with><texPath>Phobos/Chemistry/Upgrades/Map/SecondStack</texPath><drawSize>(0.443,0.861)</drawSize><drawOffset>(-0.054,0,-0.478)</drawOffset><altitude>0.02</altitude></li>
+        </looks>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_AirSeparator</defName>
+    <label>air separator</label>
+    <description>A compressor and two towers of charcoal pellets that take turns. The charcoal holds the oxygen of the air back, and nitrogen with a little argon comes through. Change the charcoal when it tires: oxygen that slips past it blocks the iron of an ammonia converter.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/AirSeparator</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.272,2.181)</drawSize>
+      <drawOffset>(0.068,0,-0.006)</drawOffset>
+    </graphicData>
+    <size>(3,2)</size>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <WorkToBuild>10000</WorkToBuild>
+      <Mass>300</Mass>
+    </statBases>
+    <costList><Steel>140</Steel><ComponentIndustrial>4</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_NitrogenFixing</li></researchPrerequisites>
+    <uiOrder>30</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>20</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_AirSeparator</plant></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_AmmoniaConverter</defName>
+    <label>ammonia converter</label>
+    <description>Hydrogen and nitrogen go round and round at a great pressure, over hot iron and through a cold separator. Each time a little more turns to ammonia. It takes some hours to heat, and it dislikes oxygen. Choose how hot to run it and how much to let go with the argon.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/AmmoniaConverter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.315,3.315)</drawSize>
+      <drawOffset>(0.016,0,-0.016)</drawOffset>
+    </graphicData>
+    <size>(3,3)</size>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <WorkToBuild>16000</WorkToBuild>
+      <Mass>800</Mass>
+    </statBases>
+    <costList><Steel>280</Steel><ComponentIndustrial>8</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_NitrogenFixing</li></researchPrerequisites>
+    <uiOrder>40</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>20</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_AmmoniaConverter</plant></li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li><with><li>PhobosChemistry_UpgradeIronBed</li></with><texPath>Phobos/Chemistry/Upgrades/Map/IronCollar</texPath><drawSize>(1.735,1.729)</drawSize><drawOffset>(-0.489,0,0.605)</drawOffset><altitude>0.02</altitude></li>
+          <li><with><li>PhobosChemistry_UpgradeRefrigerator</li></with><texPath>Phobos/Chemistry/Upgrades/Map/Refrigerator</texPath><drawSize>(0.502,0.595)</drawSize><drawOffset>(1.097,0,-0.948)</drawOffset><altitude>0.02</altitude></li>
+          <li><with><li>PhobosChemistry_UpgradeGasRecovery</li></with><texPath>Phobos/Chemistry/Upgrades/Map/GasRecovery</texPath><drawSize>(0.451,0.725)</drawSize><drawOffset>(1.188,0,-0.275)</drawOffset><altitude>0.02</altitude></li>
+        </looks>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_UreaWorks</defName>
+    <label>urea works</label>
+    <description>Squeezes ammonia and carbon dioxide together until they turn to urea, then dries it and drops it as white pellets in a bin. Urea is the strongest solid feed there is for a crop. What has not turned is sent round again.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/UreaWorks</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.453,3.453)</drawSize>
+      <drawOffset>(0.02,0,-0.03)</drawOffset>
+    </graphicData>
+    <size>(3,3)</size>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <WorkToBuild>16000</WorkToBuild>
+      <Mass>700</Mass>
+    </statBases>
+    <costList><Steel>260</Steel><ComponentIndustrial>7</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_NitrogenFixing</li></researchPrerequisites>
+    <uiOrder>50</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>20</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_UreaWorks</plant></li>
+    </comps>
+  </ThingDef>
+</Defs>

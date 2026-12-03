@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What the machines of a works can be given (docs/development/building-systems.md, BS7): each changes real figures of the sums, so what it is worth depends on what holds the
+       works back. Each is seen on its machine (Buildings.xml) and in its window (the plants' views). The owner chose all six on 4 Dec 2026. Costs, work and skills are authored. -->
+  <!-- Insulating firebrick carries about a fifth of the heat dense brick does; half the loss is authored, as the mouth and the foot stay bare. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosChemistry_UpgradeKilnBrick</defName>
+    <label>firebrick coat</label>
+    <description>A thick coat of pale insulating brick round the shaft and the fire box, held by a steel hoop. Half as much heat gets out through the walls, so less wood is burned for the same lime, and a banked fire keeps the kiln hot far longer.</description>
+    <buildings><li>PhobosChemistry_LimeKiln</li></buildings>
+    <costList><PhobosGlassSand>60</PhobosGlassSand><Steel>30</Steel></costList>
+    <work>2400</work>
+    <constructionSkill>5</constructionSkill>
+    <researchPrerequisite>PhobosResearch_LimeBurning</researchPrerequisite>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPlantChangesExtension">
+        <plants><li>PhobosPlant_LimeKiln</li></plants>
+        <changes>
+          <li><at>fireLining</at><figure>Rating</figure><times>0.5</times></li>
+          <li><at>shaftLining</at><figure>Rating</figure><times>0.5</times></li>
+        </changes>
+      </li>
+    </modExtensions>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- A plain steel recuperator wins back 30 to 50 per cent of the flue heat; 0.4 is authored within that. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosChemistry_UpgradeFlueHeater</defName>
+    <label>flue heater</label>
+    <description>A finned box round the chimney. The smoke warms the air on its way to the fire instead of warming the sky, so the same wood burns hotter.</description>
+    <buildings><li>PhobosChemistry_LimeKiln</li></buildings>
+    <costList><Steel>60</Steel><ComponentIndustrial>1</ComponentIndustrial></costList>
+    <work>1800</work>
+    <constructionSkill>6</constructionSkill>
+    <researchPrerequisite>PhobosResearch_LimeBurning</researchPrerequisite>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPlantChangesExtension">
+        <plants><li>PhobosPlant_LimeKiln</li></plants>
+        <changes>
+          <li><at>burner</at><figure>FlueRecovery</figure><set>0.4</set></li>
+        </changes>
+      </li>
+    </modExtensions>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- Twice the plates for twice the current: the power for each kilogram stays as it was. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosChemistry_UpgradeSecondStack</defName>
+    <label>second cell stack</label>
+    <description>A second pack of plates beside the first, and a larger cooler behind its grille. It makes twice the hydrogen from twice the power, and one ammonia converter can use it all.</description>
+    <buildings><li>PhobosChemistry_HydrogenCell</li></buildings>
+    <costList><Steel>90</Steel><ComponentIndustrial>4</ComponentIndustrial></costList>
+    <work>3000</work>
+    <constructionSkill>7</constructionSkill>
+    <researchPrerequisite>PhobosResearch_WorksRefinement</researchPrerequisite>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPlantChangesExtension">
+        <plants><li>PhobosPlant_HydrogenCell</li></plants>
+        <changes>
+          <li><at>stack</at><figure>Rating</figure><times>2</times></li>
+          <li><at>cooler</at><figure>Rating</figure><times>2</times></li>
+        </changes>
+      </li>
+    </modExtensions>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- The refrigerator is in the plant already, switched off: -25 degrees, 1.5 kW of cold at 40 per cent of the best there could be. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosChemistry_UpgradeRefrigerator</defName>
+    <label>cold separator refrigerator</label>
+    <description>A refrigerator on the cold separator, in place of cooling by the air. Far more ammonia turns to liquid, the gas goes back to the iron with less ammonia in it, and the iron makes more where there is hydrogen for it. The coil grows frost.</description>
+    <buildings><li>PhobosChemistry_AmmoniaConverter</li></buildings>
+    <costList><Steel>50</Steel><ComponentIndustrial>3</ComponentIndustrial></costList>
+    <work>2400</work>
+    <constructionSkill>7</constructionSkill>
+    <researchPrerequisite>PhobosResearch_WorksRefinement</researchPrerequisite>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPlantChangesExtension">
+        <plants><li>PhobosPlant_AmmoniaConverter</li></plants>
+        <changes>
+          <li><at>coil</at><figure>Working</figure><set>0</set></li>
+          <li><at>refrigerator</at><figure>Working</figure><set>1</set></li>
+        </changes>
+      </li>
+    </modExtensions>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- Twice the iron. Given all the gas it wants, about a seventh more ammonia; with one or two cells, the same at a lower pressure. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosChemistry_UpgradeIronBed</defName>
+    <label>longer iron bed</label>
+    <description>A taller pressure vessel under a heavier bolted collar, with twice the iron in it. The gas stays with the iron longer, so it comes nearer to the most ammonia there can be at that heat. It makes more only where there is more hydrogen than the bed could use.</description>
+    <buildings><li>PhobosChemistry_AmmoniaConverter</li></buildings>
+    <costList><Steel>160</Steel><ComponentIndustrial>1</ComponentIndustrial></costList>
+    <work>3600</work>
+    <constructionSkill>8</constructionSkill>
+    <researchPrerequisite>PhobosResearch_WorksRefinement</researchPrerequisite>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPlantChangesExtension">
+        <plants><li>PhobosPlant_AmmoniaConverter</li></plants>
+        <changes>
+          <li><at>bed</at><figure>CatalystKg</figure><set>4</set></li>
+        </changes>
+      </li>
+    </modExtensions>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- Hydrogen membranes on real ammonia works win back 85 to 95 per cent of the hydrogen in the purge; the nitrogen and the argon go on out, so a little more nitrogen is let in and the loop keeps its three to one. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosChemistry_UpgradeGasRecovery</defName>
+    <label>gas recovery pack</label>
+    <description>Bundles of fine hollow threads in three steel tubes. Hydrogen slips through their walls and goes back to the loop; the argon goes on and out. It is worth most with the purge wide open, when hydrogen is scarce.</description>
+    <buildings><li>PhobosChemistry_AmmoniaConverter</li></buildings>
+    <costList><Steel>40</Steel><PhobosPlasticFilm>20</PhobosPlasticFilm><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <work>2000</work>
+    <constructionSkill>7</constructionSkill>
+    <researchPrerequisite>PhobosResearch_WorksRefinement</researchPrerequisite>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPlantChangesExtension">
+        <plants><li>PhobosPlant_AmmoniaConverter</li></plants>
+        <changes>
+          <li><at>purge</at><figure>HeldBack</figure><set>0.9</set></li>
+          <li><at>nitrogenFeed</at><figure>Rating</figure><times>1.025</times></li>
+        </changes>
+      </li>
+    </modExtensions>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+</Defs>

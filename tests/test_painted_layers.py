@@ -36,6 +36,22 @@ class PaintedLayerTests(unittest.TestCase):
         self.assertEqual([alpha.getpixel(at) for at in ((5, 5), (90, 100), (220, 80), (182, 122), (152, 122), (140, 60))], [0, 0, 0, 0, 255, 255])
         self.assertEqual(self.painted_cutaway.shares(spaces[0], picture.size), [0.2, 0.2, 0.2, 0.6])
 
+    def test_a_sheet_falls_apart_into_its_objects_and_a_piece_can_be_notched(self):
+        from PIL import Image, ImageDraw
+        import cut_sheet
+        sheet = Image.new('RGBA', (400, 200), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(sheet)
+        # The first crosses the line between the squares, and a crumb of it lies close by; the second is alone.
+        draw.rectangle((40, 60, 210, 139), fill=(90, 90, 92, 255))
+        draw.rectangle((215, 90, 220, 95), fill=(200, 120, 60, 255))
+        draw.ellipse((280, 60, 359, 139), fill=(150, 80, 60, 255))
+        first, second = cut_sheet.objects(sheet, 2, 1)
+        self.assertEqual((first.size, second.size), ((181, 80), (80, 80)))
+        notched = cut_sheet.without(second, (0.5, 0.4, 0.5, 0.2))
+        self.assertEqual((notched.getpixel((60, 40))[3], notched.getpixel((20, 40))[3]), (0, 255))
+        self.assertEqual(cut_sheet.sized(first, 64, True).size, (64, 64))
+        self.assertIsNone(cut_sheet.objects(Image.new('RGBA', (100, 50), (0, 0, 0, 0)), 2, 1)[0])
+
     def test_what_lies_in_a_box_lifts_off_and_goes_back_as_it_was(self):
         from PIL import Image, ImageChops, ImageDraw
         picture = Image.new('RGB', (200, 200), (70, 70, 72))

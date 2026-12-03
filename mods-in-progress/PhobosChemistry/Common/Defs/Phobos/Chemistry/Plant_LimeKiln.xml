@@ -111,6 +111,8 @@
       <width>1536</width>
       <height>1024</height>
       <layers>
+        <li><kind>Picture</kind><picture>Phobos/Chemistry/Upgrades/Cutaway/KilnBrick</picture><with>PhobosChemistry_UpgradeKilnBrick</with><box><x>1004</x><y>306</y><w>117</w><h>600</h></box></li>
+        <li><kind>Picture</kind><picture>Phobos/Chemistry/Upgrades/Cutaway/KilnBrick</picture><with>PhobosChemistry_UpgradeKilnBrick</with><flip>true</flip><box><x>14</x><y>536</y><w>73</w><h>372</h></box></li>
         <li><kind>Space</kind><vessel>fire</vessel><box><x>190</x><y>14</y><w>112</w><h>612</h></box></li>
         <li><kind>Space</kind><vessel>fire</vessel><box><x>146</x><y>616</y><w>448</w><h>272</h></box></li>
         <li><kind>Smoke</kind><device>burner</device><box><x>200</x><y>0</y><w>92</w><h>640</h></box></li>
@@ -130,6 +132,7 @@
           <path><li><x>1398</x><y>654</y></li><li><x>1478</x><y>654</y></li></path>
         </li>
         <li><kind>Wheel</kind><device>blower</device><over>true</over><box><x>1226</x><y>644</y><w>160</w><h>160</h></box></li>
+        <li><kind>Picture</kind><picture>Phobos/Chemistry/Upgrades/Cutaway/FlueHeater</picture><with>PhobosChemistry_UpgradeFlueHeater</with><over>true</over><box><x>130</x><y>66</y><w>192</w><h>452</h></box></li>
       </layers>
       <tags>
         <li><at><x>370</x><y>572</y></at><reading>fireBox</reading></li>
@@ -147,7 +150,7 @@
       </portholes>
     </view>
     <ports>
-      <li><vessel>gas</vessel><gas>PhobosGas_CarbonDioxide</gas><role>Gives</role><cell>(1,0)</cell><side>East</side></li>
+      <li><vessel>gas</vessel><gas>PhobosGas_CarbonDioxide</gas><role>Gives</role><cell>(1,0)</cell><side>East</side><flange>(1.71,0.44)</flange></li>
     </ports>
     <!-- A log stands for 1.5 kg of dry wood, not the game's 0.4 (authored): a whole tree weighs more than the game's logs from it. Marble is limestone that has been
          squeezed and baked, and burns to the same lime. -->

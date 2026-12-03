@@ -1,0 +1,236 @@
+[
+  {
+    "name": "upgrade-pieces-map",
+    "title": "Pieces that upgrades add to the machines, seen from above",
+    "engine": "openai",
+    "quality": "high",
+    "width": 1536,
+    "height": 1024,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "assets/phobos-chemistry/generated/ammonia-converter-map/ammonia-converter-map-3.png",
+        "role": "our approved ammonia converter, seen from above: match its camera, outline weight, shading, steel and lagging only; do not copy its shapes"
+      },
+      {
+        "image": "assets/phobos-chemistry/generated/lime-kiln-map/lime-kiln-map-1.png",
+        "role": "our approved lime kiln, seen from above: match its brick and chimney colours and size of detail only; do not copy its shapes"
+      }
+    ],
+    "art_plan": {
+      "item": "the pieces the first upgrades and the gas valve need on the map, cut apart by script; each must be seen on its machine (src/AGENTS.md, upgrades)",
+      "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map",
+      "size": "pieces of about half a cell to two cells, up to 200 px in game; each is near 380 px here",
+      "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 4 Dec 2026 by card (\"Up to US$5, all of them\")",
+      "note": "eight pieces on one sheet, to spend less; a script cuts them apart",
+      "sheet": [
+        4,
+        2
+      ],
+      "pieces": [
+        {
+          "name": "KilnBrick",
+          "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/KilnBrick.png",
+          "size": 320
+        },
+        {
+          "name": "FlueHeater",
+          "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/FlueHeater.png",
+          "size": 160
+        },
+        {
+          "name": "SecondStack",
+          "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/SecondStack.png",
+          "size": 200
+        },
+        {
+          "name": "Refrigerator",
+          "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/Refrigerator.png",
+          "size": 140
+        },
+        {
+          "name": "IronCollar",
+          "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/IronCollar.png",
+          "size": 320,
+          "clear": [
+            0.5,
+            0.43,
+            0.5,
+            0.085
+          ]
+        },
+        {
+          "name": "GasRecovery",
+          "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/GasRecovery.png",
+          "size": 180
+        },
+        {
+          "name": "GasValve_Open",
+          "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/GasValve_Open.png",
+          "size": 128
+        },
+        {
+          "name": "GasValve_Shut",
+          "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/GasValve_Shut.png",
+          "size": 128
+        }
+      ]
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. The camera is directly above and looks straight down at TOP SURFACES ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces, and no perspective.\n\nCreate ORIGINAL small pieces of works machinery, each one added to a bigger machine later. Images 1 and 2 are our approved machines: match their camera, outline weight, shading and materials only.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 8 SEPARATE OBJECTS in 4 equal columns and 2 equal rows. Each object is centred in its own square of the sheet, fills about 75 percent of it, and touches no other: wide clear white lies between them all. Nothing joins them. TOP ROW, left to right: (1) A wide flat RING of pale cream insulating firebricks, set like a wheel's rim in one circle of about twenty wedge-shaped blocks, held by one dark steel hoop round its outside. Its middle is a large EMPTY ROUND HOLE, plain white, two thirds as wide as the whole ring. (2) A square steel FLUE HEATER: a box of many thin parallel steel fins, seen from above, with one EMPTY ROUND HOLE, plain white, in its exact middle, half as wide as the box, and one short square duct leaving the middle of its bottom edge. (3) A small upright-standing CELL STACK: a tight row of about eight square steel plates, edge on, one above the other, pressed between a thick steel end plate at the top and another at the bottom by two tie rods with big nuts, with one copper bar down its left side. Taller than wide. (4) A small REFRIGERATION UNIT: a square pale blue-grey steel box seen from above, with a round dark opening under a wire guard in its middle, no fan blades, and two thin copper pipes curling from its top edge.\nBOTTOM ROW, left to right: (5) A thick forged dark steel COLLAR: one flat round ring carrying about sixteen very large hexagonal nuts. Its middle is a large EMPTY ROUND HOLE, plain white, three quarters as wide as the whole ring. (6) A GAS RECOVERY PACK: three long slim steel cylinders side by side, lying up and down the canvas, joined by one short pipe across their top ends and one across their bottom ends, held by two steel straps. Taller than wide. (7) A GAS VALVE in a pipe: a short straight steel pipe lying left to right with a bolted flange at each end, a square valve body in its middle, and on top of the body, turning on a round pivot in the body's exact middle, a flat lever handle of faded safety orange seen from straight above, lying ALONG the pipe: it covers the right half of the pipe. (8) The very same GAS VALVE again, the same size and shape in every way, but its orange lever handle, on the same pivot, lies ACROSS the pipe and points straight up.\n\nMaterials: worn grey steel, dark forged steel, copper, pale cream firebrick, pale blue-grey paint, a little faded safety orange on the two levers only.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects."
+  },
+  {
+    "name": "upgrade-pieces-cutaway",
+    "title": "Pieces that upgrades add to the cutaways",
+    "engine": "openai",
+    "quality": "high",
+    "width": 1536,
+    "height": 1024,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "assets/phobos-chemistry/generated/ammonia-converter-cutaway/ammonia-converter-cutaway-2.png",
+        "role": "our approved ammonia converter cut open: match its view, outline weight, shading, steel and copper only; do not copy its shapes"
+      },
+      {
+        "image": "assets/phobos-chemistry/generated/lime-kiln-cutaway/lime-kiln-cutaway-3.png",
+        "role": "our approved lime kiln cut open: match its brick and chimney only; do not copy its shapes"
+      }
+    ],
+    "art_plan": {
+      "item": "the same upgrades in the machines' windows, cut apart by script; what moves in them is drawn live (BS9)",
+      "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Cutaway",
+      "size": "pieces of 100 to 320 px in a painting 1536 px wide; each is near 500 px here",
+      "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 4 Dec 2026 by card (\"Up to US$5, all of them\")",
+      "note": "six pieces on one sheet, to spend less; the fan opening is asked for in flat magenta and cleared for the live fan",
+      "sheet": [
+        3,
+        2
+      ],
+      "pieces": [
+        {
+          "name": "KilnBrick",
+          "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Cutaway/KilnBrick.png",
+          "size": 460
+        },
+        {
+          "name": "FlueHeater",
+          "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Cutaway/FlueHeater.png",
+          "size": 460
+        },
+        {
+          "name": "SecondStack",
+          "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Cutaway/SecondStack.png",
+          "size": 400
+        },
+        {
+          "name": "Refrigerator",
+          "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Cutaway/Refrigerator.png",
+          "size": 400
+        },
+        {
+          "name": "GasRecovery",
+          "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Cutaway/GasRecovery.png",
+          "size": 400
+        },
+        null
+      ]
+    },
+    "prompt": "FLAT SIDE ELEVATION. The camera looks straight at each thing, level with it. No perspective, no tilt; upright edges are exactly vertical and floors exactly horizontal.\n\nCreate ORIGINAL pieces of works machinery, each one added to a bigger machine later. Images 1 and 2 are our approved machines, cut open: match their view, outline weight, shading and materials only.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 6 SEPARATE OBJECTS in 3 equal columns and 2 equal rows. Each object is centred in its own square of the sheet, fills about 75 percent of it, and touches no other: wide clear white lies between them all. Nothing joins them. TOP ROW, left to right: (1) A tall narrow upright STRIP OF WALL, cut through: pale cream insulating firebricks, one brick wide and about twelve bricks tall, with straight vertical sides, flat top and bottom, and a thin dark steel sheet along its right side only. Six times as tall as wide. (2) A FLUE HEATER: an upright steel box wrapped round a chimney, its front covered in neat horizontal steel fins, with a plain square steel duct that leaves its lower left side and points straight down. Taller than wide. (3) A closed CELL PACK hung in a steel frame: about nine thick upright steel plates pressed tight between two heavy end plates by long tie rods with big nuts, with two copper bars along its top and one thin pipe stub at its bottom.\nBOTTOM ROW, left to right: (4) A REFRIGERATION UNIT on a steel wall bracket: a pale blue-grey steel box with one big round opening on its front, the opening FILLED WITH ONE FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading; beside the opening a small black round compressor; two thin copper pipes leave its LEFT side and end there. (5) A GAS RECOVERY PACK: three slim upright steel cylinders side by side with rounded ends, joined by one thin pipe across their tops and one across their feet, held by two steel straps; one short thin pipe leaves the middle of its bottom, pointing down, and one leaves its top right, pointing up, open at its end. Taller than wide. (6) A thick CONCRETE AND STEEL DRIP TRAY seen from the side: a long low shallow trough of pale concrete with upturned ends and a thin steel rim. Much wider than tall.\n\nMaterials: worn grey steel, dark forged steel, copper, pale cream firebrick, pale blue-grey paint, pale concrete.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects."
+  },
+  {
+    "name": "goods",
+    "title": "Quicklime and urea, in three sizes of stack each",
+    "engine": "openai",
+    "quality": "high",
+    "width": 1536,
+    "height": 1024,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [],
+    "art_plan": {
+      "item": "the two goods of the fertiliser works (Goods.xml), each with a small, a middling and a full stack",
+      "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods",
+      "size": "items about 64 px in game; each is near 500 px here",
+      "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 4 Dec 2026 by card (\"Up to US$5, all of them\")",
+      "note": "six on one sheet, to spend less; exported as _a, _b and _c for a stack",
+      "sheet": [
+        3,
+        2
+      ],
+      "white_goods": true,
+      "pieces": [
+        {
+          "name": "Quicklime/Quicklime_a",
+          "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Quicklime/Quicklime_a.png",
+          "size": 128,
+          "square": true
+        },
+        {
+          "name": "Quicklime/Quicklime_b",
+          "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Quicklime/Quicklime_b.png",
+          "size": 128,
+          "square": true
+        },
+        {
+          "name": "Quicklime/Quicklime_c",
+          "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Quicklime/Quicklime_c.png",
+          "size": 128,
+          "square": true
+        },
+        {
+          "name": "Urea/Urea_a",
+          "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Urea/Urea_a.png",
+          "size": 128,
+          "square": true
+        },
+        {
+          "name": "Urea/Urea_b",
+          "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Urea/Urea_b.png",
+          "size": 128,
+          "square": true
+        },
+        {
+          "name": "Urea/Urea_c",
+          "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Urea/Urea_c.png",
+          "size": 128,
+          "square": true
+        }
+      ]
+    },
+    "prompt": "Create ORIGINAL item sprites for a colony's stores, seen from a high three-quarter view, as small things lying on the ground are drawn in the game RimWorld.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 6 SEPARATE OBJECTS in 3 equal columns and 2 equal rows. Each object is centred in its own square of the sheet, fills about 75 percent of it, and touches no other: wide clear white lies between them all. Nothing joins them. TOP ROW, QUICKLIME: rough chalky white lumps of burnt lime, like broken pale stone with soft grey-cream shadows and a little white powder clinging to them. Left: three lumps. Middle: a small heap of about seven lumps. Right: a large heap of about fifteen lumps.\nBOTTOM ROW, UREA: small round pure white fertiliser pellets in plain undyed woven sacks with a faded green band round the middle. Left: one open sack, its top rolled down, showing the pellets. Middle: one open sack with two tied ones beside it. Right: one open sack in front of a neat stack of five tied ones.\n\nThe two goods must be told apart at once when drawn only 64 pixels wide: the lime is all jagged lumps with no sack, the urea is always in sacks.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects."
+  },
+  {
+    "name": "gas-holder-map",
+    "title": "Gas holder as it stands on the map",
+    "engine": "openai",
+    "quality": "high",
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      1,
+      2
+    ],
+    "references": [
+      {
+        "image": "assets/phobos-chemistry/generated/ammonia-converter-map/ammonia-converter-map-3.png",
+        "role": "our approved ammonia converter, seen from above: match its camera, outline weight, shading, steel and lagging only; do not copy its shapes"
+      }
+    ],
+    "art_plan": {
+      "item": "the gas holder, a 3 by 3 building; how full it is and of which gas is drawn live in its window",
+      "ships_as": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/GasHolder.png",
+      "size": "a 3 by 3 building, about 400 px in game",
+      "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 4 Dec 2026 by card (\"Up to US$5, all of them\")",
+      "note": "the gauge window is asked for in flat magenta and cleared, so the fill is drawn behind it in the gas's own colour"
+    },
+    "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. The camera is directly above and looks straight down at TOP SURFACES ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces, and no perspective.\n\nCreate an ORIGINAL game building sprite of a colony's GAS HOLDER, a big tank that stores one gas for the works. Image 1 is our approved ammonia converter of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different thing.\n\nSquare canvas, plain pure white background, the holder filling about 94 percent of it. A low square base of pale concrete slabs. On it ONE dominant shape: the round domed top of a very wide upright steel tank, a PERFECT CIRCLE almost as wide as the base, painted a worn off-white, made of eight wedge-shaped steel plates that meet at a small bolted hatch in the exact middle, with a ring of bolts round its rim and a narrow steel walkway grating round that. Across the lower part of the dome, below the hatch, lies ONE long straight narrow GAUGE WINDOW, left to right, half as wide as the dome, with a thick dark steel frame and rounded ends. The inside of the gauge window is EMPTY and FILLED WITH ONE FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, glass or marks; magenta appears nowhere else. In the exact middle of each of the four sides of the base a short steel pipe comes out from under the tank and ends in a bolted flange at the very edge.\n\nMaterials: worn off-white painted steel, grey steel, pale concrete, one small faded safety-orange band on each of the four short pipes.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects."
+  }
+]

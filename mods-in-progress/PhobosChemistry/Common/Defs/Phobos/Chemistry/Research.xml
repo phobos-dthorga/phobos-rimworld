@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- D'thorga Chemistry's research, on the D'thorga tab (docs/development/building-systems.md). Costs and places authored, gameplay choices to tune in play. -->
+  <ResearchProjectDef>
+    <defName>PhobosResearch_LimeBurning</defName>
+    <label>lime burning</label>
+    <description>A shaft kiln that burns limestone or marble to quicklime over a wood fire. Lime sweetens sour soil, and the kiln needs no power.</description>
+    <tab>PhobosDthorga</tab>
+    <techLevel>Medieval</techLevel>
+    <baseCost>500</baseCost>
+    <researchViewX>10</researchViewX>
+    <researchViewY>3</researchViewY>
+    <prerequisites>
+      <li>Stonecutting</li>
+    </prerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosResearch_NitrogenFixing</defName>
+    <label>nitrogen fixing</label>
+    <description>Fertiliser from water, air and limestone: a hydrogen cell, an air separator, an ammonia converter and a urea works, with the gas pipes, valves and holders that join them.</description>
+    <tab>PhobosDthorga</tab>
+    <techLevel>Industrial</techLevel>
+    <baseCost>3200</baseCost>
+    <researchViewX>11</researchViewX>
+    <researchViewY>3</researchViewY>
+    <prerequisites>
+      <li>PhobosResearch_LimeBurning</li>
+      <li>MicroelectronicsBasics</li>
+    </prerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosResearch_WorksRefinement</defName>
+    <label>works refinement</label>
+    <description>Better use of heat, power and gas in a chemical works: a second cell stack, a refrigerated separator, a longer iron bed, and the recovery of gas that is let out.</description>
+    <tab>PhobosDthorga</tab>
+    <techLevel>Industrial</techLevel>
+    <baseCost>2400</baseCost>
+    <researchViewX>12</researchViewX>
+    <researchViewY>3</researchViewY>
+    <prerequisites>
+      <li>PhobosResearch_NitrogenFixing</li>
+    </prerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+</Defs>

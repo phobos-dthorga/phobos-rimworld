@@ -1,0 +1,13 @@
+{
+  "target": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/SecondStack.png",
+  "source": "assets/phobos-chemistry/generated/upgrade-pieces-map/upgrade-pieces-map-2.png",
+  "source_sha256": "ca52a6029f9a599379ef95300765563490ff0dc040bcc85475686cbb18575cd3",
+  "target_sha256": "8c3f19421e690803606bc1c56be9e06bc60b2c103fe39ad7fcb4e7e8952ea5f1",
+  "size": [
+    103,
+    200
+  ],
+  "square": 3,
+  "date": "2026-12-04T02:05:30",
+  "tool": "cut_sheet.py: one object of a sheet, by colour alone"
+}

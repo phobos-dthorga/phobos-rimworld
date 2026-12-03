@@ -33,6 +33,11 @@
     <passability>Standable</passability>
     <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
     <drawStyleCategory>Conduits</drawStyleCategory>
+    <designationCategory>PhobosChemistry_Architect</designationCategory>
+    <uiOrder>100</uiOrder>
+    <researchPrerequisites>
+      <li>PhobosResearch_NitrogenFixing</li>
+    </researchPrerequisites>
     <placeWorkers>
       <li>Phobos.Framework.Plants.PlaceWorker_PhobosGasPipe</li>
     </placeWorkers>

@@ -129,6 +129,9 @@ public class DeviceSpec
     /// <summary>It needs no electricity: a chute, a hand-worked gate. Heaters, cells, chillers and movers need it otherwise.</summary>
     public bool unpowered;
     public List<string> only = new();
+    /// <summary>What a membrane holds back, and the share of it, 0 to 1: what goes out through this device goes without that share of these.</summary>
+    public List<string> holdsBack = new();
+    public double heldBack;
     public double setCelsius = double.NaN;
     public double opensAtBar;
     public bool oneWay = true;
@@ -158,6 +161,7 @@ public enum PlantFigure
     Efficiency,
     ExcessAir,
     FlueRecovery,
+    HeldBack,
     KilowattHoursPerMole,
     MostBar,
     MostMoles,

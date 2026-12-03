@@ -130,6 +130,9 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         run.Fit(changes);
     }
 
+    /// <summary>Whether an upgrade is fitted, by its defName.</summary>
+    public bool Fitted(string upgrade) => upgrades?.Fitted.Any(def => def.defName == upgrade) == true;
+
     double SurroundingsKelvin() => PlantSpec.Kelvin(parent.Spawned ? Math.Clamp(parent.AmbientTemperature, LeastCelsius, MostCelsius) : 15f);
 
     // ---- The player's choices ----
@@ -261,6 +264,15 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         }
         int part = spec.Part(line.Key);
         return part < 0 ? null : "PhobosPlant_LogMended".Translate(spec.parts[part].label.Named("PART")).Resolve();
+    }
+
+    public override void PostPrintOnto(SectionLayer layer)
+    {
+        base.PostPrintOnto(layer);
+        foreach (PlantPort port in Ports)
+        {
+            if (port.HasLeg && parent.Map.GetComponent<MapComponent_PhobosGasPipes>().PipeAt(port, parent.Position, parent.Rotation) is { } pipe) PipeMarks.PrintLeg(layer, port, parent, pipe);
+        }
     }
 
     public override void PostDrawExtraSelectionOverlays()

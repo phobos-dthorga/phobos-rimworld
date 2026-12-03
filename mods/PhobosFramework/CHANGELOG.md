@@ -16,6 +16,25 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.431.0] - 2026-12-04 - Draft
+
+What the machines of D'thorga Chemistry need to take upgrades, which is being built. No building uses it yet. Not yet tested in game.
+
+### For modders
+
+- **An upgrade can show in a machine's live window**: a view's layer of the kind Picture draws a painted piece, and any layer may name an upgrade it shows with, or without.
+- **A membrane**: a plant's mover or valve may hold back a share of what it would let through (holdsBack and heldBack, and the figure HeldBack for an upgrade to change).
+- **A port may say where its painted flange ends** (flange). A short leg of pipe in the gas's colour then joins it to the pipe, so a machine's picture need not be painted to the cells.
+- A wheel is drawn pale only where its layer says so.
+
+### Changed
+
+- The frost of a machine's window is a patch of crystals with no edge, and the air separator's pellets are drawn as charcoal.
+
+### Save compatibility
+
+Safe to add. Nothing new is saved.
+
 ## [0.430.0] - 2026-12-04 - Draft
 
 For D'thorga Radio Framework 0.180.0, where home sees the road through a convoy's own camera. **Install both together.** Not yet tested in game.

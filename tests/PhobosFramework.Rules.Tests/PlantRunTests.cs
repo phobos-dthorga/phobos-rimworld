@@ -82,6 +82,104 @@ public class ShippedPlantTests
         kiln.VesselOf("gas").Moles[kiln.SubstanceOf("PhobosMatter_CarbonDioxide")] = 0;
     }
 
+    // ---- What the upgrades are worth ----
+
+    static PlantRun Fitted(string plant, params string[] upgrades)
+    {
+        PlantRun run = ShippedPlants.Make(plant);
+        run.Fit(upgrades.SelectMany(name => ShippedPlants.Upgrades["PhobosChemistry_Upgrade" + name].changes).ToList());
+        return run;
+    }
+
+    /// <summary>The lime made in a day by a hot kiln, kilograms, and the moles of wood burned for each.</summary>
+    static (double lime, double woodPerKilogram) BurnLime(params string[] upgrades)
+    {
+        PlantRun kiln = Fitted(Kiln, upgrades);
+        Feed(kiln);
+        kiln.Light();
+        Run(kiln, 48, each: Feed);
+        double lime = 0, wood = 0;
+        for (int i = 0; i < 240; i++)
+        {
+            Feed(kiln);
+            kiln.Advance(Look, PlantSpec.Kelvin(15), true);
+            lime += 0.05608 * kiln.VesselOf("lime").Moles[kiln.SubstanceOf("PhobosMatter_Quicklime")];
+            wood += 380 - kiln.VesselOf("wood").Moles[kiln.SubstanceOf("PhobosMatter_Wood")];
+        }
+        return (lime, wood / lime);
+    }
+
+    [Fact]
+    public void Brick_and_a_flue_heater_each_burn_less_wood_for_the_same_lime()
+    {
+        (double lime, double wood) = BurnLime();
+        (double brickLime, double brickWood) = BurnLime("KilnBrick");
+        (double flueLime, double flueWood) = BurnLime("FlueHeater");
+        (_, double bothWood) = BurnLime("KilnBrick", "FlueHeater");
+        Assert.True(brickLime > lime && flueLime > lime);
+        Assert.True(brickWood < 0.8 * wood && flueWood < 0.8 * wood && bothWood < Math.Min(brickWood, flueWood));
+    }
+
+    [Fact]
+    public void A_second_stack_makes_twice_the_hydrogen_for_twice_the_power_and_stays_as_cool()
+    {
+        PlantRun one = Fitted(Cell), two = Fitted(Cell, "SecondStack");
+        foreach (PlantRun cell in new[] { one, two }) Run(cell, 48, each: run => ShippedPlants.Feed(Cell, run));
+        Assert.Equal(2, Read(two, "made") / Read(one, "made"), 2);
+        Assert.Equal(2, Read(two, "power") / Read(one, "power"), 2);
+        Assert.Equal(Read(one, "lye"), Read(two, "lye"), 0);
+    }
+
+    /// <summary>The ammonia a converter makes in a day once it has settled, kilograms, given so much hydrogen an hour.</summary>
+    static (double made, PlantRun run) MakeAmmonia(double hydrogenPerHour, string purge, params string[] upgrades)
+    {
+        PlantRun converter = Fitted(Converter, upgrades);
+        Set(converter, "purge", purge);
+        int hydrogen = converter.SubstanceOf("PhobosMatter_Hydrogen");
+        void Give(PlantRun run)
+        {
+            double held = run.VesselOf("hydrogen").Moles[hydrogen];
+            ShippedPlants.Feed(Converter, run);
+            run.VesselOf("hydrogen").Moles[hydrogen] = Math.Min(100, held + hydrogenPerHour * Look);
+        }
+        Run(converter, 144, each: Give);
+        double made = 0;
+        for (int i = 0; i < 240; i++)
+        {
+            Give(converter);
+            converter.Advance(Look, PlantSpec.Kelvin(15), true);
+            made += 0.017031 * converter.VesselOf("ammonia").Moles[converter.SubstanceOf("PhobosMatter_LiquidAmmonia")];
+        }
+        return (made, converter);
+    }
+
+    /// <summary>What one cell makes, and more than any works will.</summary>
+    const double OneCell = 22.9 / 2, Plenty = 1e9;
+
+    [Fact]
+    public void Cold_and_iron_make_more_only_where_there_is_hydrogen_to_spare()
+    {
+        double plain = MakeAmmonia(Plenty, "little").made, iron = MakeAmmonia(Plenty, "little", "IronBed").made;
+        (double cold, PlantRun chilled) = MakeAmmonia(Plenty, "little", "Refrigerator");
+        double both = MakeAmmonia(Plenty, "little", "Refrigerator", "IronBed").made;
+        Assert.True(iron > 1.1 * plain && cold > 1.25 * plain && both > Math.Max(iron, cold));
+        // It freezes, so its coil is seen to frost over.
+        Assert.True(chilled.VesselOf("cold").Kelvin < PlantSpec.Kelvin(-15));
+        Assert.Equal(MakeAmmonia(OneCell, "little").made, MakeAmmonia(OneCell, "little", "Refrigerator", "IronBed").made, 1);
+    }
+
+    [Fact]
+    public void A_membrane_wins_back_the_hydrogen_of_a_wide_purge_and_lets_the_argon_go()
+    {
+        (double lost, PlantRun without) = MakeAmmonia(OneCell, "wide");
+        (double kept, PlantRun with) = MakeAmmonia(OneCell, "wide", "GasRecovery");
+        Assert.True(kept > 1.15 * lost);
+        Assert.True(Read(with, "argon") < 1.3 * Read(without, "argon"));
+        // The loop keeps about its three to one, as what is lost now is mostly nitrogen and a little more of it is let in.
+        Assert.True(MakeAmmonia(2 * OneCell, "little", "GasRecovery").made >= MakeAmmonia(2 * OneCell, "little").made);
+        Assert.True(MakeAmmonia(Plenty, "little", "GasRecovery").made > 0.9 * MakeAmmonia(Plenty, "little").made);
+    }
+
     [Fact]
     public void A_kiln_waits_to_be_lit_and_then_burns_lime()
     {

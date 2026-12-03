@@ -38,7 +38,7 @@
         <li><key>coil</key><kind>Wall</kind><from>cold</from><rating>0.5</rating></li>
         <li><key>refrigerator</key><kind>Chiller</kind><from>cold</from><rating>1.5</rating><working>0</working><setCelsius>-25</setCelsius><efficiency>0.4</efficiency></li>
         <li><key>drain</key><kind>Mover</kind><from>cold</from><to>ammonia</to><rating>400</rating><only><li>PhobosMatter_LiquidAmmonia</li></only></li>
-        <li><key>purge</key><kind>Mover</kind><from>cold</from><rating>0.8</rating></li>
+        <li><key>purge</key><kind>Mover</kind><from>cold</from><rating>0.8</rating><holdsBack><li>PhobosMatter_Hydrogen</li></holdsBack></li>
         <li><key>leak</key><kind>Valve</kind><from>bed</from><rating>0.06</rating></li>
       </devices>
       <parts>
@@ -123,9 +123,9 @@
       </readings>
     </plant>
     <ports>
-      <li><vessel>hydrogen</vessel><gas>PhobosGas_Hydrogen</gas><role>Takes</role><cell>(-1,1)</cell><side>West</side></li>
-      <li><vessel>nitrogen</vessel><gas>PhobosGas_Nitrogen</gas><role>Takes</role><cell>(-1,-1)</cell><side>West</side></li>
-      <li><vessel>ammonia</vessel><gas>PhobosGas_Ammonia</gas><role>Gives</role><cell>(1,1)</cell><side>East</side></li>
+      <li><vessel>hydrogen</vessel><gas>PhobosGas_Hydrogen</gas><role>Takes</role><cell>(-1,1)</cell><side>West</side><flange>(-1.57,0.64)</flange></li>
+      <li><vessel>nitrogen</vessel><gas>PhobosGas_Nitrogen</gas><role>Takes</role><cell>(-1,-1)</cell><side>West</side><flange>(-1.57,-0.61)</flange></li>
+      <li><vessel>ammonia</vessel><gas>PhobosGas_Ammonia</gas><role>Gives</role><cell>(1,1)</cell><side>East</side><flange>(1.6,0.66)</flange></li>
     </ports>
     <services>
       <li>
@@ -151,7 +151,8 @@
       <height>1024</height>
       <layers>
         <li><kind>Space</kind><vessel>bed</vessel><box><x>663</x><y>174</y><w>232</w><h>694</h></box></li>
-        <li><kind>Grains</kind><vessel>bed</vessel><grain>26</grain><box><x>667</x><y>236</y><w>224</w><h>628</h></box></li>
+        <li><kind>Grains</kind><vessel>bed</vessel><grain>26</grain><without>PhobosChemistry_UpgradeIronBed</without><box><x>667</x><y>380</y><w>224</w><h>484</h></box></li>
+        <li><kind>Grains</kind><vessel>bed</vessel><grain>26</grain><with>PhobosChemistry_UpgradeIronBed</with><box><x>667</x><y>236</y><w>224</w><h>628</h></box></li>
         <li><kind>Space</kind><vessel>cold</vessel><box><x>1184</x><y>296</y><w>104</w><h>60</h></box></li>
         <li><kind>Space</kind><vessel>cold</vessel><box><x>1148</x><y>340</y><w>182</w><h>472</h></box></li>
         <li><kind>Drips</kind><vessel>cold</vessel><reaction>PhobosReaction_AmmoniaBoiling</reaction><substance>PhobosMatter_LiquidAmmonia</substance><box><x>1166</x><y>390</y><w>146</w><h>400</h></box></li>
@@ -177,7 +178,11 @@
           <kind>Flow</kind><device>circulator</device><over>true</over>
           <path><li><x>1112</x><y>742</y></li><li><x>888</x><y>742</y></li></path>
         </li>
-        <li><kind>Smoke</kind><device>purge</device><over>true</over><box><x>1350</x><y>124</y><w>56</w><h>92</h></box></li>
+        <li><kind>Smoke</kind><device>purge</device><without>PhobosChemistry_UpgradeGasRecovery</without><over>true</over><box><x>1350</x><y>124</y><w>56</w><h>92</h></box></li>
+        <li><kind>Picture</kind><picture>Phobos/Chemistry/Upgrades/Cutaway/GasRecovery</picture><with>PhobosChemistry_UpgradeGasRecovery</with><over>true</over><box><x>1316</x><y>18</y><w>123</w><h>196</h></box></li>
+        <li><kind>Space</kind><vessel>cold</vessel><with>PhobosChemistry_UpgradeRefrigerator</with><over>true</over><box><x>1398</x><y>460</y><w>72</w><h>72</h></box></li>
+        <li><kind>Wheel</kind><device>refrigerator</device><pale>true</pale><with>PhobosChemistry_UpgradeRefrigerator</with><over>true</over><box><x>1400</x><y>462</y><w>68</w><h>68</h></box></li>
+        <li><kind>Picture</kind><picture>Phobos/Chemistry/Upgrades/Cutaway/Refrigerator</picture><with>PhobosChemistry_UpgradeRefrigerator</with><over>true</over><box><x>1351</x><y>432</y><w>184</w><h>195</h></box></li>
         <li>
           <kind>Flow</kind><device>drain</device><substance>PhobosMatter_LiquidAmmonia</substance><over>true</over>
           <path><li><x>1352</x><y>830</y></li><li><x>1466</x><y>830</y></li></path>
@@ -187,7 +192,7 @@
         <li><at><x>780</x><y>960</y></at><reading>bed</reading></li>
         <li><at><x>780</x><y>290</y></at><reading>pressure</reading></li>
         <li><at><x>1006</x><y>32</y></at><reading>share</reading></li>
-        <li><at><x>1420</x><y>560</y></at><reading>argon</reading></li>
+        <li><at><x>1420</x><y>700</y></at><reading>argon</reading></li>
         <li><at><x>1006</x><y>620</y></at><reading>oxygen</reading></li>
         <li><at><x>1420</x><y>900</y></at><reading>made</reading></li>
         <li><at><x>320</x><y>400</y></at><part>compressor</part></li>

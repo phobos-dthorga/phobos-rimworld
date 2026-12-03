@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Chemistry's own Architect tab, inside the D'thorga tab as the other mods' are (docs/development/architect-tabs.md). Two markers: D'thorga Framework's, and Vanilla Gravship
+       Expanded's, which lists it down the D'thorga tab's side while that mod is active. -->
+  <DesignationCategoryDef>
+    <defName>PhobosChemistry_Architect</defName>
+    <label>chemistry</label>
+    <description>the machines of a chemical works, and the gas pipes that join them.</description>
+    <order>30</order>
+    <specialDesignatorClasses>
+      <li>Designator_Cancel</li>
+      <li>Designator_Deconstruct</li>
+    </specialDesignatorClasses>
+    <modExtensions>
+      <li Class="Phobos.Framework.Interface.PhobosNestedCategoryExtension">
+        <parentCategory>PhobosDthorga</parentCategory>
+        <iconTexPath>Phobos/Chemistry/UI/Category</iconTexPath>
+      </li>
+      <li Class="VanillaGravshipExpanded.NestedCategoryExtension" MayRequire="vanillaexpanded.gravship">
+        <parentCategory>PhobosDthorga</parentCategory>
+        <iconTexPath>Phobos/Chemistry/UI/Category</iconTexPath>
+      </li>
+    </modExtensions>
+  </DesignationCategoryDef>
+</Defs>

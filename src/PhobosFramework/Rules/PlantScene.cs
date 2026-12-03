@@ -45,6 +45,8 @@ public enum ScenePicture
     Ripple,
     Atom,
     Ring,
+    /// <summary>A painted piece of its own: the piece says which.</summary>
+    Painted,
 }
 
 /// <summary>One picture to draw: its middle, its size, its turn in degrees and its tint.</summary>
@@ -54,8 +56,12 @@ public readonly struct ScenePiece
     public readonly double X, Y, W, H, Turn;
     public readonly SceneColour Colour;
 
-    public ScenePiece(ScenePicture picture, double x, double y, double w, double h, SceneColour colour, double turn = 0) =>
-        (Picture, X, Y, W, H, Colour, Turn) = (picture, x, y, w, h, colour, turn);
+    /// <summary>A painted piece's texture, and whether it is turned round left to right.</summary>
+    public readonly string? Path;
+    public readonly bool Flip;
+
+    public ScenePiece(ScenePicture picture, double x, double y, double w, double h, SceneColour colour, double turn = 0, string? path = null, bool flip = false) =>
+        (Picture, X, Y, W, H, Colour, Turn, Path, Flip) = (picture, x, y, w, h, colour, turn, path, flip);
 }
 
 /// <summary>
@@ -81,13 +87,14 @@ public sealed class PlantScene
     /// <summary>How far up a bed of sound pellets the gas it holds back has crept when its turn ends, and how much farther through worn ones: past 1, it slips through.</summary>
     const double HeldSound = 0.6, HeldWorn = 0.65;
 
-    static readonly SceneColour Dark = new(0.075, 0.07, 0.07), Ember = new(0.62, 0.07, 0.02), Orange = new(1, 0.42, 0.06), Yellow = new(1, 0.83, 0.38), White = new(1, 1, 0.93);
+    static readonly SceneColour Dark = new(0.075, 0.07, 0.07), Ember = new(0.62, 0.07, 0.02), Orange = new(1, 0.42, 0.06), Yellow = new(1, 0.83, 0.38), White = new(1, 1, 0.93), Plain = new(1, 1, 1);
     static readonly SceneColour Wood = new(0.42, 0.28, 0.17), Soot = new(0.35, 0.31, 0.28), Iron = new(0.36, 0.37, 0.4), Rust = new(0.5, 0.3, 0.2), Ice = new(0.86, 0.95, 1);
-    static readonly SceneColour Pellet = new(0.87, 0.83, 0.72), TiredPellet = new(0.5, 0.45, 0.37), Blade = new(0.6, 0.64, 0.68, 0.85), BladeShadow = new(0.06, 0.08, 0.09, 0.62);
+    static readonly SceneColour Charcoal = new(0.23, 0.23, 0.26), TiredCharcoal = new(0.46, 0.42, 0.38), Blade = new(0.6, 0.64, 0.68, 0.85), BladeShadow = new(0.06, 0.08, 0.09, 0.62);
 
     readonly PlantRun run;
     readonly PlantViewSpec view;
     readonly Func<int, SceneColour> colourOf;
+    readonly Func<string, bool>? fitted;
     /// <summary>How far each layer has moved on: kept, so a pump that slows does not make its marks jump back.</summary>
     readonly double[] moved;
     /// <summary>For each layer, how many turns its beds have taken: beds of one device keep step, as their layers count alike.</summary>
@@ -96,11 +103,13 @@ public sealed class PlantScene
 
     public readonly List<ScenePiece> Behind = new(), Over = new();
 
-    public PlantScene(PlantRun run, PlantViewSpec view, Func<int, SceneColour> colourOf)
+    /// <param name="fitted">Whether an upgrade is fitted, by its defName; null for a machine with none.</param>
+    public PlantScene(PlantRun run, PlantViewSpec view, Func<int, SceneColour> colourOf, Func<string, bool>? fitted = null)
     {
         this.run = run;
         this.view = view;
         this.colourOf = colourOf;
+        this.fitted = fitted;
         moved = new double[view.layers.Count];
         turns = new double[view.layers.Count];
     }
@@ -114,12 +123,15 @@ public sealed class PlantScene
         for (int i = 0; i < view.layers.Count; i++)
         {
             ViewLayer layer = view.layers[i];
+            if ((layer.with != "" && !Has(layer.with)) || (layer.without != "" && Has(layer.without))) continue;
             double work = layer.device == "" ? 0 : run.Duty(run.Spec.Device(layer.device));
             moved[i] += passed * Pace(layer, work);
             if (layer.turn > 0 && work > 0) turns[i] += passed * (0.3 + 0.7 * work) / TurnSeconds;
             Layer(layer, layer.over ? Over : Behind, work, moved[i], layer.turn == 0 ? 0 : (turns[i] + layer.turn - 1) % 2, i * 37);
         }
     }
+
+    bool Has(string upgrade) => fitted?.Invoke(upgrade) == true;
 
     double Pace(ViewLayer layer, double work) => layer.kind switch
     {
@@ -154,7 +166,7 @@ public sealed class PlantScene
                 Flow(layer, work, on, layer.turn == 0 ? 1 : Math.Clamp(12 * Math.Min(turn, 1 - turn), 0, 1), to);
                 break;
             case ViewLayerKind.Wheel:
-                to.Add(new ScenePiece(ScenePicture.Wheel, Middle(layer.box), Centre(layer.box), layer.box.w, layer.box.h, layer.over ? BladeShadow : Blade, on % 360));
+                to.Add(new ScenePiece(ScenePicture.Wheel, Middle(layer.box), Centre(layer.box), layer.box.w, layer.box.h, layer.pale ? Blade : BladeShadow, on % 360));
                 break;
             case ViewLayerKind.Grains:
                 Grains(layer, run.VesselOf(layer.vessel), seed, to);
@@ -174,6 +186,9 @@ public sealed class PlantScene
                 break;
             case ViewLayerKind.Cracks:
                 Cracks(layer, to);
+                break;
+            case ViewLayerKind.Picture:
+                to.Add(new ScenePiece(ScenePicture.Painted, Middle(layer.box), Centre(layer.box), layer.box.w, layer.box.h, Plain, 0, layer.picture, layer.flip));
                 break;
         }
     }
@@ -289,10 +304,10 @@ public sealed class PlantScene
     void Sieve(ViewLayer layer, double turn, int seed, List<ScenePiece> to)
     {
         double health = run.HealthOf(run.Spec.Part(layer.part)), crept = HeldSound + HeldWorn * (1 - health);
-        SceneColour own = TiredPellet.Towards(Pellet, health), held = colourOf(run.SubstanceOf(layer.substance));
+        SceneColour own = TiredCharcoal.Towards(Charcoal, health), held = colourOf(run.SubstanceOf(layer.substance));
         // At work the gas creeps up from the foot; at rest the bed is let down, and it goes out all along at once.
         double front = turn < 1 ? crept * turn : crept, left = turn < 1 ? 1 : Math.Max(0, 1 - 1.8 * (turn - 1));
-        Packed(layer, 1, seed, (up, chance) => own.Towards(held, 0.62 * left * Math.Clamp((front - up) / 0.14 + 0.4 * chance, 0, 1)), to);
+        Packed(layer, 1, seed, (up, chance) => own.Towards(held, 0.78 * left * Math.Clamp((front - up) / 0.14 + 0.4 * chance, 0, 1)), to);
     }
 
     void Pellets(ViewLayer layer, ProcessVessel vessel, int seed, List<ScenePiece> to)

@@ -40,8 +40,8 @@ def spaces_in(clear, least):
     return sorted(boxes)
 
 
-def cut(master):
-    """The picture with its spaces and its outside clear, and the spaces' boxes."""
+def cut(master, shut_in=True):
+    """The picture with its spaces and its outside clear, and the spaces' boxes. With shut_in False, white the thing shuts in is its own."""
     a = np.asarray(master.convert('RGB')).astype(np.float32)
     count = a.shape[0] * a.shape[1]
     magenta = np.clip((np.minimum(a[..., 0], a[..., 2]) - a[..., 1]) / 235, 0, 1)
@@ -51,7 +51,7 @@ def cut(master):
     edge = set(np.unique(np.concatenate([labels[0], labels[-1], labels[:, 0], labels[:, -1]]))) - {0}
     sizes = ndimage.sum_labels(white, labels, range(patches + 1))
     pale = ndimage.mean(a.mean(axis=2), labels, range(patches + 1))
-    outside = np.isin(labels, [n for n in range(1, patches + 1) if n in edge or (sizes[n] >= SHUT_IN_SHARE * count and pale[n] >= SHUT_IN_WHITE)])
+    outside = np.isin(labels, [n for n in range(1, patches + 1) if n in edge or (shut_in and sizes[n] >= SHUT_IN_SHARE * count and pale[n] >= SHUT_IN_WHITE)])
     # The rim beside white is the dark outline mixed with white: clear by how light it is, with the white taken out of what stays.
     rim = ndimage.binary_dilation(outside, iterations=2) & ~outside
     alpha = (1 - space) * np.where(outside, 0, np.where(rim, 1 - a.min(axis=2) / 255, 1))
