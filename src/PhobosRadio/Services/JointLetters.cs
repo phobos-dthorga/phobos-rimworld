@@ -146,6 +146,9 @@ public static class JointLetters
             void Says(string name, bool is_) => request.Constants[name] = is_ ? "true" : "false";
             request.Constants["trust"] = (partner.Trust < 0.34f ? 0 : partner.Trust < 1f ? 1 : 2).ToString();
             request.Constants["way"] = round.way switch { JointWay.Voice => "voice", JointWay.Road => "road", _ => "mail" };
+            // Radio 0.175.0: whether a satellite carried it, or would carry what they write first. By data radio, nobody speaks of one.
+            Says("sky", round.way == JointWay.Mail && (satellite != null
+                || kind == First && partner.town is { } writer && SatelliteMail.RadioWay(home, writer) == null));
             Says("elder", elder);
             Says("hasVisitor", round.visitor.Length > 0);
             Says("hasColonist", !colonist.NullOrEmpty());

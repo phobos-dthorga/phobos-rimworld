@@ -25,7 +25,7 @@ public sealed class SatelliteMailItem : IExposable, IMailPiece, ILoadReferenceab
     public Thing? content;
     /// <summary>Whether it crosses the colony's microwave links now, with no satellite.</summary>
     public bool byMicrowave;
-    /// <summary>Whether it crosses between the two homes' own stations by data radio (Radio 0.174.0), with no satellite.</summary>
+    /// <summary>Whether it crosses by data radio (Radio 0.174.0 between two homes, 0.175.0 to a town), with no satellite.</summary>
     public bool byRadio;
     /// <summary>The town's name when it was sent, for when the town is no more.</summary>
     public string townName = "?";
@@ -141,7 +141,8 @@ sealed class HomeMailLink(WorldObject_PhobosSatellite satellite, Map home) : Mai
 /// its next pass. What is aboard a satellite when it dies is lost (the owner's answer: data can be carried as a thing, and lost).
 /// <para>Between the colony's own homes (Radio 0.153.0, the record's "What your own colonies send each other") the same satellites carry books, lessons,
 /// drawings, letters and pictures; where microwave links join the two, those carry them at once instead. Since Radio 0.174.0 the two homes' own stations
-/// carry them too, straight or through relays that carry data (<see cref="DataWays"/>), whenever that is sooner than a satellite or there is none.</para>
+/// carry them too, straight or through relays that carry data (<see cref="DataWays"/>), whenever that is sooner than a satellite or there is none. Since
+/// Radio 0.175.0 a town's mail, and research together with one, go the same way (the owner's answer of 3 Dec 2026, "Yes, all of it").</para>
 /// <para>Cost: nothing while no mail is under way. With mail, every 250 ticks and for each piece (at most <see cref="MostUnderWay"/> a home): a lookup
 /// of two places' figures and, only while its satellite is up, a few dozen sums. Choosing a satellite, when a piece is sent and once a game hour while it
 /// waits on the ground: a few hundred sums for each satellite that serves both places.</para>
@@ -203,8 +204,11 @@ public static class SatelliteMail
             if (satellite.Payload.CarriesMail) yield return satellite;
     }
 
-    /// <summary>Whether a station offers its mail button: a satellite that carries mail is up or could be built, or a microwave link is aimed.</summary>
-    public static bool Offered => RadioSatelliteDefOf.PhobosRadio_Satellites.IsFinished || Backbone.All.Count > 0 || Carriers().Any();
+    /// <summary>Whether a station offers its mail button: a satellite that carries mail is up or could be built, a microwave link is aimed, or a home has a data modem.</summary>
+    public static bool Offered => BySatellite || Backbone.All.Count > 0 || DataWays.AnyHomeSends;
+
+    /// <summary>Whether a satellite that carries mail is up, or could be built.</summary>
+    public static bool BySatellite => RadioSatelliteDefOf.PhobosRadio_Satellites.IsFinished || Carriers().Any();
 
     /// <summary>The bits in a satellite's memory: whole pieces on their way down, and whole pieces that have begun to go up (their room is kept).</summary>
     public static double Held(WorldObject_PhobosSatellite satellite, SatelliteMailItem? besides = null)
@@ -238,11 +242,17 @@ public static class SatelliteMail
     public static BackboneWay? Way(Map home, MapParent? far) =>
         far != null && OwnHome(far) && Backbone.Fastest(home.Parent, far) is { Worth: > 0 } way && HasStation(home) && HasStation(far.Map) ? way : null;
 
-    /// <summary>The way by data radio between two homes that both have a station with power, or null (Radio 0.174.0).</summary>
-    public static DataRadioWay? RadioWay(Map home, MapParent? far) =>
-        far != null && far != home.Parent && OwnHome(far) && HasStation(home) && HasStation(far.Map) ? DataWays.Between(home, far) : null;
+    /// <summary>The way by data radio from a home to another that also has a station with power (Radio 0.174.0), or to a town that talks (Radio 0.175.0); or null.</summary>
+    public static DataRadioWay? RadioWay(Map home, MapParent? far)
+    {
+        if (far == null || far == home.Parent || !HasStation(home)) return null;
+        if (OwnHome(far)) return HasStation(far.Map) ? DataWays.Between(home, far) : null;
+        // No farther than a call by VHF, UHF and relays is ever looked for.
+        return far is Settlement { Destroyed: false, Faction: { } faction } town && FactionDoctors.Talks(faction)
+            && SpacePath.GroundTilesApart(home.Tile, town.Tile, RadioRulesDef.Current) <= RadioRulesDef.Current.factionSearchTiles ? DataWays.Between(home, town) : null;
+    }
 
-    /// <summary>Whether two homes are joined with no satellite: by microwave, or by data radio.</summary>
+    /// <summary>Whether a home is joined to a place with no satellite: by microwave, or by data radio.</summary>
     public static bool Joined(Map home, MapParent? far) => Way(home, far) != null || RadioWay(home, far) != null;
 
     static bool HasStation(Map map)
@@ -273,14 +283,14 @@ public static class SatelliteMail
         return Kinds.Where(kind => kind.betweenHomes == ours && !kind.fromItsOwnWindow);
     }
 
-    /// <summary>The towns a home's mail could go to now: those that talk and that some mail satellite also passes over, by the town's name.</summary>
+    /// <summary>The towns a home's mail could go to now: those that talk and that some mail satellite also passes over, or that data radio reaches; by the town's name.</summary>
     public static List<Settlement> Towns(Map home)
     {
         var found = new List<Settlement>();
         List<WorldObject_PhobosSatellite> serving = Carriers().Where(satellite => !satellite.Dead && SatelliteSky.Over(satellite, home) is { DownBits: > 0, UpBits: > 0 }).ToList();
-        if (serving.Count == 0) return found;
+        if (serving.Count == 0 && !DataWays.AnyHomeSends) return found;
         foreach (Settlement town in Find.WorldObjects.Settlements)
-            if (town.Faction is { } faction && FactionDoctors.Talks(faction) && serving.Any(satellite => SatelliteSky.Track(satellite, town.Tile) != null))
+            if (town.Faction is { } faction && FactionDoctors.Talks(faction) && (serving.Any(satellite => SatelliteSky.Track(satellite, town.Tile) != null) || RadioWay(home, town) != null))
                 found.Add(town);
         return found.OrderBy(town => town.Label).ToList();
     }
@@ -377,7 +387,7 @@ public static class SatelliteMail
     {
         if (HomeRefusal(home) is { } why) return why;
         if (OwnHome(far)) return HomeToHomeRefusal(def, home, far);
-        if (SatelliteRefusal(home) is { } none) return none;
+        if (NoWayAtAll(home, far) is { } none) return none;
         if (far is not Settlement town) return "PhobosRadioMail_WillNotTalk".Translate(far.LabelCap.Named("TOWN")).Resolve();
         if (town.Destroyed || town.Faction is not { } faction || !FactionDoctors.Talks(faction)) return "PhobosRadioMail_WillNotTalk".Translate(town.LabelCap.Named("TOWN")).Resolve();
         if (def.goodwillCost > 0 && faction.PlayerGoodwill - def.goodwillCost < RadioRulesDef.Current.factionGoodwillFloor)
@@ -386,6 +396,10 @@ public static class SatelliteMail
         if (wait > 0) return "PhobosRadioMail_TooSoon".Translate(faction.Name.Named("FACTION"), wait.ToStringTicksToPeriod().Named("TIME")).Resolve();
         return Estimate(def, home, town) == null ? "PhobosRadioMail_NoneServesBoth".Translate(town.LabelCap.Named("TOWN")).Resolve() : def.Worker.Refusal(home, town);
     }
+
+    /// <summary>Why nothing at all would take mail to a town: no satellite serves this home, and no data radio reaches the town. Or null.</summary>
+    static string? NoWayAtAll(Map home, MapParent far) =>
+        RadioWay(home, far) != null ? null : SatelliteRefusal(home) is { } none ? none + " " + "PhobosRadioMail_OrByRadio".Translate().Resolve() : null;
 
     static string? HomeToHomeRefusal(SatelliteMailDef def, Map home, MapParent far)
     {
@@ -445,14 +459,14 @@ public static class SatelliteMail
 
     /// <summary>
     /// Sends a town a piece of a size of its own, for a kind that keeps its own rules about when it may go (Radio 0.160.0: a round of joint research). The
-    /// piece, or null when no satellite would bring an answer back, or this home has too much under way. <paramref name="attached"/> goes there only.
+    /// piece, or null when nothing would bring an answer back, or this home has too much under way. <paramref name="attached"/> goes there only.
     /// </summary>
     public static SatelliteMailItem? SendSized(SatelliteMailDef def, Map home, Settlement town, float kilobytes, float answerHours, float attached = 0f) =>
         SizedRefusal(def, home, town, kilobytes, answerHours, attached) != null ? null : HandOverSized(Draft(def, home, town, answerHours, kilobytes, attached), home, town);
 
     /// <summary>
     /// The town's answer to what reached it some other way (Radio 0.168.0: research papers brought by road), of a size of its own: it goes up from the town as any answer
-    /// does. Null when no satellite would bring it, or the home could take no more.
+    /// does. Null when nothing would bring it, or the home could take no more.
     /// </summary>
     public static SatelliteMailItem? SendBack(SatelliteMailDef def, Map home, Settlement town, float kilobytes)
     {
@@ -480,7 +494,7 @@ public static class SatelliteMail
     static string? SizedRefusal(SatelliteMailItem draft, Map home, Settlement town)
     {
         if (HomeRefusal(home) is { } why) return why;
-        if (SatelliteRefusal(home) is { } none) return none;
+        if (NoWayAtAll(home, town) is { } none) return none;
         if (town.Destroyed || town.Faction is not { } faction || !FactionDoctors.Talks(faction)) return "PhobosRadioMail_WillNotTalk".Translate(town.LabelCap.Named("TOWN")).Resolve();
         return Estimate(draft, home, town) == null ? "PhobosRadioMail_NoneServesBoth".Translate(town.LabelCap.Named("TOWN")).Resolve() : null;
     }
@@ -614,13 +628,13 @@ public static class SatelliteMail
     }
 
     /// <summary>
-    /// Whether a piece between two homes crosses by their own stations' data radio (Radio 0.174.0). Chosen when it is sent and once a game hour from then on:
-    /// the radio where it would be across sooner than by satellite, or where no satellite serves both homes. What is across stays across while the radio is
+    /// Whether a piece crosses by data radio (Radio 0.174.0 between two homes, 0.175.0 to a town). Chosen when it is sent and once a game hour from then on:
+    /// the radio where it would be across sooner than by satellite, or where no satellite serves both places. What is across stays across while the radio is
     /// out of touch; a satellite that would be sooner even then takes the piece from its start.
     /// </summary>
     static bool ByRadio(SatelliteMailItem item, Map home)
     {
-        if (item.otherHome is not { } far || !MailRule.GoesUp(item.Stage)) return item.byRadio;
+        if (item.Far is not { } far || !MailRule.GoesUp(item.Stage)) return item.byRadio;
         // One with nothing to carry it looks every time, as it does for a satellite.
         bool carried = item.byRadio || item.satellite != null;
         if (carried && Find.TickManager.TicksGame - item.chosenTick < ChooseAgainTicks || !item.byRadio && !OnGround(item)) return item.byRadio;
@@ -640,20 +654,26 @@ public static class SatelliteMail
         return by;
     }
 
-    /// <summary>The pairs of homes something has crossed between by radio in this look: one channel between them, so one piece at a time.</summary>
+    /// <summary>The pairs of places something has crossed between by radio in this look: one channel between them, so one piece at a time.</summary>
     static readonly HashSet<(int, int)> crossing = new();
 
-    static (int, int) Pair(Map a, Map b) => a.uniqueID < b.uniqueID ? (a.uniqueID, b.uniqueID) : (b.uniqueID, a.uniqueID);
+    /// <summary>A home and where its mail goes, the same from either end. A town has a number below nought, so that it is never taken for a home's.</summary>
+    static (int, int) Pair(Map home, MapParent far)
+    {
+        int there = OwnHome(far) ? far.Map.uniqueID : -1 - far.ID;
+        return home.uniqueID < there ? (home.uniqueID, there) : (there, home.uniqueID);
+    }
 
     /// <summary>The bits a piece crossing by radio moves in a tick of this look: its way's, in the share the calls at both ends leave; and what it takes is noted.</summary>
     static double RadioBitsPerTick(SatelliteMailItem item, Map home)
     {
-        if (!MailRule.GoesUp(item.Stage) || item.FarMap is not { } there || RadioWay(home, item.otherHome) is not { } way || !crossing.Add(Pair(home, there))) return 0;
+        if (!MailRule.GoesUp(item.Stage) || item.Far is not { } far || RadioWay(home, far) is not { } way || !crossing.Add(Pair(home, far))) return 0;
         (double share, DataRoom first, DataRoom last) = DataWays.RoomOf(way);
         if (share <= 0) return 0;
         NoteChannel(way.First, first, item.townName);
-        NoteChannel(way.Last, last, home.Parent.Label);
-        DataWays.Carry(home, there.Parent, way, Find.TickManager.TicksGame + LookTicks * 2);
+        // A town's own channels are its own affair.
+        if (OwnHome(far)) NoteChannel(way.Last, last, home.Parent.Label);
+        DataWays.Carry(home, far, way, Find.TickManager.TicksGame + LookTicks * 2);
         return BitsPerTick(way) * share;
     }
 
@@ -757,8 +777,10 @@ public static class SatelliteMail
             faction.TryAffectGoodwillWith(Faction.OfPlayer, def.goodwillGain, canSendMessage: false, canSendHostilityLetter: false,
                 reason: SatelliteMailDefOf.PhobosRadio_MailBySatellite);
         def.Worker.Answered(item, home, town);
-        if (item.satellite is not { } satellite) return;
         double hours = (item.At - item.sentAt) / GenDate.TicksPerHour;
+        if (item.byRadio && Seen.Wants("radio.mail-radio", null, def.defName))
+            Seen.Note("radio.mail-radio", null, town.Label, def.defName, new[] { new KeyValuePair<string, double>("hours", hours) });
+        if (item.satellite is not { } satellite) return;
         if (Seen.Wants("radio.mail-home", null, def.defName))
             Seen.Note("radio.mail-home", null, town.Label + " by " + satellite.Label, def.defName, new[] { new KeyValuePair<string, double>("hours", hours) });
         if (satellite.Geostationary && Seen.Wants("radio.mail-geostationary"))
@@ -795,11 +817,11 @@ public static class SatelliteMail
 
     static MailWait RadioWaitOf(SatelliteMailItem item, Map home)
     {
-        if (RadioWay(home, item.otherHome) is not { } way || item.FarMap is not { } there) return MailWait.NoRadio;
+        if (item.Far is not { } far || RadioWay(home, far) is not { } way) return MailWait.NoRadio;
         foreach (SatelliteMailItem before in items)
         {
             if (before == item) break;
-            if (before.byRadio && MailRule.GoesUp(before.Stage) && before.HomeMap is { } from && before.FarMap is { } to && Pair(from, to) == Pair(home, there)) return MailWait.Turn;
+            if (before.byRadio && MailRule.GoesUp(before.Stage) && before.HomeMap is { } from && before.Far is { } to && Pair(from, to) == Pair(home, far)) return MailWait.Turn;
         }
         return DataWays.RoomOf(way, besidesData: true).Share > 0 ? MailWait.Radio : MailWait.Channels;
     }
@@ -807,8 +829,9 @@ public static class SatelliteMail
     /// <summary>How a piece crosses by data radio, in words: to where, through how many relays, how fast.</summary>
     static string CrossingText(SatelliteMailItem item)
     {
-        if (item.HomeMap is not { } home || RadioWay(home, item.otherHome) is not { } way) return "";
-        NamedArgument place = (item.Far?.Label ?? "?").Named("HOME"), speed = RadioData.Speed(way.Slower).Named("SPEED");
+        if (item.HomeMap is not { } home || RadioWay(home, item.Far) is not { } way) return "";
+        // An answer comes the other way.
+        NamedArgument place = (item.Stage == MailStage.UpFromTown ? home.Parent.Label : item.Far?.Label ?? "?").Named("HOME"), speed = RadioData.Speed(way.Slower).Named("SPEED");
         return way.Relays == 0 ? "PhobosRadioHomes_CrossingRadio".Translate(place, speed).Resolve()
             : "PhobosRadioHomes_CrossingRelays".Translate(place, speed, way.Through.Select(relay => relay.Label).ToCommaList(useAnd: true).Named("RELAYS")).Resolve();
     }

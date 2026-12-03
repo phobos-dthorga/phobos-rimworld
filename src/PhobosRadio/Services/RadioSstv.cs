@@ -118,7 +118,7 @@ public static class RadioSstv
         double send = 0, hear = 0;
         if (link.Direct is { } direct && RadioData.HasFastModem(direct.A) && RadioData.HasFastModem(direct.B)) (send, hear) = RadioData.InOneChannel(direct);
         int relays = 0;
-        if ((send <= 0 || hear <= 0) && map is { IsPlayerHome: true } && DataWays.Between(map, link.Settlement) is { } way)
+        if ((send <= 0 || hear <= 0) && map is { IsPlayerHome: true } && DataWays.Between(map, link.Settlement, called: true) is { } way)
             ((send, hear), relays) = (way.Speed, way.Relays);
         return PictureRule.SwapTicks(rules.sstvTalkTicks, rules.sstvKilobytes * 8000.0, send, hear) is { } ticks && ticks < slow.Ticks
             ? new SstvWay(ticks, true, send, hear, relays) : slow;

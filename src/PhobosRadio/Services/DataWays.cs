@@ -61,33 +61,36 @@ public static class DataWays
     const int KeepTicks = GenDate.TicksPerHour;
 
     static readonly TickCache<(Map Home, bool Called), List<RelayNode>> ends = new(GenTicks.TickRareInterval, 32);
-    static readonly TickCache<(Map Home, WorldObject Far, int Ends, DataSpeedChoice Choice), DataRadioWay?> ways = new(KeepTicks, 128);
-    static readonly TickCache<int, bool> joins = new(GenTicks.TickRareInterval, 4);
+    static readonly TickCache<(Map Home, WorldObject Far, int Ends, DataSpeedChoice Choice), DataRadioWay?> ways = new(KeepTicks, 512);
+    static readonly TickCache<int, bool> sends = new(GenTicks.TickRareInterval, 4);
 
     /// <summary>A modem or a data relay was fitted or taken away: every way is looked for again.</summary>
     public static void Forget()
     {
         ends.Empty();
         ways.Empty();
-        joins.Empty();
+        weighed.Clear();
+        sends.Empty();
     }
 
-    /// <summary>Whether two homes of the colony's each have a station with a data modem, so that the radio could join them: what offers the mail window.</summary>
-    public static bool HomesCouldJoin => joins.Get(0, static _ => Find.Maps.Count(map => map.IsPlayerHome && EndsOf(map, called: false).Count > 0) > 1);
+    /// <summary>Whether any home has a station that could send data: with one, the mail window is offered (Radio 0.175.0: to towns too, so one home is enough).</summary>
+    public static bool AnyHomeSends => sends.Get(0, static _ => Find.Maps.Any(map => map.IsPlayerHome && EndsOf(map, called: false).Count > 0));
 
-    /// <summary>The fastest way from a home to another home or to a town, or null when no radio way carries data. The way starts at <paramref name="home"/>.</summary>
-    public static DataRadioWay? Between(Map home, WorldObject far)
+    /// <summary>
+    /// The fastest way from a home to another home or to a town, or null when no radio way carries data. The way starts at <paramref name="home"/>.
+    /// <paramref name="called"/>: somebody at the desk calls that town, so a beam is turned to it. Mail goes with nobody there, and a beam stays as it points.
+    /// </summary>
+    public static DataRadioWay? Between(Map home, WorldObject far, bool called = false)
     {
-        // Between two homes nobody sits at the desk, so a beam stays as it points; for a call to a town it is turned there.
         bool town = far is not MapParent { HasMap: true, Map.IsPlayerHome: true };
-        List<RelayNode> here = EndsOf(home, called: town);
+        List<RelayNode> here = EndsOf(home, called: town && called);
         if (here.Count == 0) return null;
         List<RelayNode> there;
         if (far is MapParent { HasMap: true } parent && !town) there = EndsOf(parent.Map, called: false);
         else if (far is Settlement settlement && SettlementRadios.EndOf(settlement) is { } end && RadioData.HasFastModem(end.End)) there = new List<RelayNode> { end };
         else return null;
         if (there.Count == 0) return null;
-        var key = (home, far, Gen.HashCombineInt(Signature(here), town ? 0 : Signature(there)), RadioMod.Settings.dataSpeed);
+        var key = (home, far, Gen.HashCombineInt(Signature(here), town ? called ? 1 : 0 : Signature(there)), RadioMod.Settings.dataSpeed);
         if (ways.TryGet(key, out DataRadioWay? kept) && (kept == null || kept.Works)) return kept;
         DataRadioWay? found = Search(here, there, RadioRulesDef.Current);
         ways.Set(key, found);
@@ -155,8 +158,27 @@ public static class DataWays
         return hops.Count == chain.Path.Count - 1 ? new DataRadioWay(hops) : null;
     }
 
-    /// <summary>One hop's speed each way: by microwave where links join the two, else in one channel of the air between them by the player's chosen rule.</summary>
+    /// <summary>The hops between two relays, or from a home's station to one, weighed in this tick: a list of many towns asks for the same ones for each of them.</summary>
+    static readonly Dictionary<(object A, int AtA, object B, int AtB, DataSpeedChoice Choice), DataHop?> weighed = new();
+    static int weighedTick = -1;
+
     static DataHop? HopOf(RelayNode a, RelayNode b, RadioRulesDef rules)
+    {
+        if (b.Owner is Settlement) return WeighHop(a, b, rules);
+        if (weighedTick != Find.TickManager.TicksGame)
+        {
+            weighed.Clear();
+            weighedTick = Find.TickManager.TicksGame;
+        }
+        // A station has an end for each antenna, and a call's ends are the same ones with their beams turned.
+        static int At(RelayNode node) => Gen.HashCombineInt(node.End.Thing.thingIDNumber, node.End.Cell.GetHashCode(), node.End.Steered ? 1 : 0, (int)(node.End.AntennaHeightMetres * 10f));
+        var key = (a.Owner, At(a), b.Owner, At(b), RadioMod.Settings.dataSpeed);
+        if (!weighed.TryGetValue(key, out DataHop? hop)) weighed[key] = hop = WeighHop(a, b, rules);
+        return hop;
+    }
+
+    /// <summary>One hop's speed each way: by microwave where links join the two, else in one channel of the air between them by the player's chosen rule.</summary>
+    static DataHop? WeighHop(RelayNode a, RelayNode b, RadioRulesDef rules)
     {
         if (Backbone.Fastest(a, b) is { Worth: > 0 } beam) return new DataHop(a, b, beam.Worth, beam.Worth, true);
         if (LinkBudgetService.EvaluateWorld(a, b, rules) is not { } link) return null;
@@ -206,7 +228,12 @@ public static class DataWays
     }
 
     /// <summary>A new game, or another: nothing of the last one's is drawn.</summary>
-    public static void Clear() => carrying.Clear();
+    public static void Clear()
+    {
+        carrying.Clear();
+        weighed.Clear();
+        weighedTick = -1;
+    }
 
     static void NoteFound(Map home, WorldObject far, DataRadioWay way)
     {

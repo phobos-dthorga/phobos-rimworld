@@ -428,6 +428,9 @@
     }},
     "1176": [{"key": "radio.sstv-data", "variant": "relays", "expect": {"ticks": "241..624"}}],
     "1177": [{"key": "radio.radar-as-data", "expect": {"bps": ">= 100"}}],
+    "1178": [{"key": "radio.mail-radio", "variant": "PhobosRadio_MailLetter"}, {"key": "radio.mail-radio", "variant": "PhobosRadio_MailPicture"},
+      {"key": "radio.mail-radio", "variant": "PhobosRadio_MailBook"}],
+    "1179": [{"key": "radio.mail-radio", "variant": "PhobosRadio_MailResearch"}],
     "1171": [{"key": "radio.radar-age", "expect": {"everyTicks": "31..2500"}}],
     "1172": {"parts": {
       "a vehicle's picture goes coarse": [{"key": "radio.coarse-picture", "variant": "vehicle", "expect": {"share": "0.4..1"}}],

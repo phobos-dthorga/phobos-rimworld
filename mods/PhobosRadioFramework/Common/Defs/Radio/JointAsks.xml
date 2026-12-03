@@ -267,7 +267,9 @@
     <defName>PhobosRadio_AskSamplesWords</defName>
     <rulePack>
       <rulesStrings>
-        <li>ask(way==mail)->Here is something no satellite can bring: some of your [asked]. [count] would do. If anybody is coming this way, I am easy to find.</li>
+        <li>ask(sky==false,way==mail)->Here is something no radio can bring: some of your [asked]. [count] would do. If anybody is coming this way, I am easy to find.</li>
+        <li>ask(sky==true)->Here is something no satellite can bring: some of your [asked]. [count] would do. If anybody is coming this way, I am easy to find.</li>
+        <li>ask(sky==false,way==mail)->Here is something no radio can bring: some of your [asked]. [count] would do. If anybody is coming this way, I am easy to find.</li>
         <li>ask(way!=mail,first==false)->Since people of yours know the way here now: some of your [asked], the next time. [count] would do.</li>
         <li>ask(first==false)->In return I should like to hold your [asked] in my hand. Send [count] by whoever is travelling. There is no hurry, and the next round need not wait.</li>
         <li>ask->We have read about your [asked] and we have never had any. [count], by road or by air, when somebody has room for it?</li>

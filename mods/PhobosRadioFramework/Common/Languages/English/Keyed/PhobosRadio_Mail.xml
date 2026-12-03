@@ -42,14 +42,14 @@
 
   <!-- The mail window. -->
   <PhobosRadioMail_Button>Mail and data</PhobosRadioMail_Button>
-  <PhobosRadioMail_ButtonDesc>Send letters, swap pictures and ask for books by satellite, with any town a mail satellite passes over. The satellite takes your mail up as it flies over, carries it round the world, and brings the answer back.\n\nBetween your own homes, send copies of books, recorded lessons and worked drawings as well: by microwave at once where your links join them, else by data radio or by satellite, whichever is sooner. Nobody needs to sit at the desk.</PhobosRadioMail_ButtonDesc>
+  <PhobosRadioMail_ButtonDesc>Send letters, swap pictures and ask for books, with towns that will talk to you.\n\nA mail satellite reaches any town it passes over: it takes your mail up as it flies over, carries it round the world, and brings the answer back. Towns in range of data radio need no satellite: your station needs a data modem, and so does every relay on the way. Whichever is sooner is used.\n\nBetween your own homes, send copies of books, recorded lessons and worked drawings as well: by microwave at once where your links join them, else by data radio or by satellite, whichever is sooner. Nobody needs to sit at the desk.</PhobosRadioMail_ButtonDesc>
   <PhobosRadioMail_Title>Mail and data from {HOME}</PhobosRadioMail_Title>
   <PhobosRadioMail_SectionSatellites>Satellites that carry mail</PhobosRadioMail_SectionSatellites>
   <PhobosRadioMail_SectionTowns>Homes and towns</PhobosRadioMail_SectionTowns>
   <PhobosRadioMail_SectionSend>Send</PhobosRadioMail_SectionSend>
   <PhobosRadioMail_SectionSendTo>Send to {TOWN}</PhobosRadioMail_SectionSendTo>
   <PhobosRadioMail_SectionUnderWay>Under way</PhobosRadioMail_SectionUnderWay>
-  <PhobosRadioMail_NoTowns>Nowhere yet. Your other homes are listed here once you have one. For a town, a mail satellite must pass over both your home and the town, and the town must keep a radio and be willing to talk.</PhobosRadioMail_NoTowns>
+  <PhobosRadioMail_NoTowns>Nowhere yet. Your other homes are listed here once you have one. A town is listed when it keeps a radio and will talk to you, and either a mail satellite passes over both of you or data radio reaches it. For data radio your station needs a data modem, and so does every relay on the way.</PhobosRadioMail_NoTowns>
   <PhobosRadioMail_NoneUnderWay>Nothing is under way.</PhobosRadioMail_NoneUnderWay>
   <PhobosRadioMail_RowTip>When it next passes over this home, what a pass carries between it and your best station, and how full its memory is. Mail waits in its memory until it flies over where the mail is going.</PhobosRadioMail_RowTip>
   <PhobosRadioMail_RowDead>Silent: its battery has failed.</PhobosRadioMail_RowDead>
@@ -81,7 +81,7 @@
   <PhobosRadioMail_WaitPass>Waits for {CALL} to rise over {PLACE}, in {TIME}.</PhobosRadioMail_WaitPass>
   <PhobosRadioMail_WaitWriting>{TOWN} is working on its answer.</PhobosRadioMail_WaitWriting>
   <PhobosRadioMail_WaitStation>Waits for a powered station at {PLACE}.</PhobosRadioMail_WaitStation>
-  <PhobosRadioMail_WaitSatellite>Waits for a mail satellite that passes over both places.</PhobosRadioMail_WaitSatellite>
+  <PhobosRadioMail_WaitSatellite>Waits for something to carry it: a mail satellite that passes over both places, or data radio between them.</PhobosRadioMail_WaitSatellite>
   <PhobosRadioMail_WaitSilent>Waits for {CALL}, which is silent now.</PhobosRadioMail_WaitSilent>
   <PhobosRadioMail_WaitModem>Waits for a clearer signal: {CALL} and {PLACE} cannot hear each other well enough.</PhobosRadioMail_WaitModem>
   <PhobosRadioMail_WaitMemory>Waits for room in the memory of {CALL}.</PhobosRadioMail_WaitMemory>
@@ -92,7 +92,7 @@
   <PhobosRadioMail_Crossing>Satellite mail, by {CALL}.</PhobosRadioMail_Crossing>
 
   <!-- Why nothing can be sent. -->
-  <PhobosRadioMail_NotOnGround>Satellite mail works from the ground only.</PhobosRadioMail_NotOnGround>
+  <PhobosRadioMail_NotOnGround>Mail works from the ground only.</PhobosRadioMail_NotOnGround>
   <PhobosRadioMail_NoStation>No radio station here has power.</PhobosRadioMail_NoStation>
   <PhobosRadioMail_NoSatellite>No satellite of yours carries mail yet. Build a mail satellite and launch it from a launch silo. A geostationary satellite carries mail as well.</PhobosRadioMail_NoSatellite>
   <PhobosRadioMail_NonePasses>None of your mail satellites ever passes over this home. Launch one on another heading.</PhobosRadioMail_NonePasses>
@@ -105,21 +105,22 @@
   <PhobosRadioMail_WillNotTalk>{TOWN} will not talk to you now.</PhobosRadioMail_WillNotTalk>
   <PhobosRadioMail_GoodwillLow>{FACTION} would want {COST} goodwill for it, and has too little to spare for you.</PhobosRadioMail_GoodwillLow>
   <PhobosRadioMail_TooSoon>{FACTION} had one from you lately. Try again in {TIME}.</PhobosRadioMail_TooSoon>
-  <PhobosRadioMail_NoneServesBoth>No mail satellite with enough memory can talk to both this home and {TOWN}.</PhobosRadioMail_NoneServesBoth>
+  <PhobosRadioMail_NoneServesBoth>No mail satellite with enough memory can talk to both this home and {TOWN}, and data radio does not reach {TOWN} now.</PhobosRadioMail_NoneServesBoth>
+  <PhobosRadioMail_OrByRadio>A town in range can also be written to by data radio, with no satellite: your station needs a data modem, and so does every relay on the way. A caravan can fit a data relay at a relay mast or a relay post.</PhobosRadioMail_OrByRadio>
 
   <!-- What happened. -->
   <PhobosRadioMail_Sent>Ready to go up to {CALL}, for {TOWN}: {KIND}.</PhobosRadioMail_Sent>
   <PhobosRadioMail_Cancelled>That mail will not be sent.</PhobosRadioMail_Cancelled>
-  <PhobosRadioMail_TownGone>Satellite mail: the {KIND} with {TOWN} has been given up. The town is gone, or no longer talks to you.</PhobosRadioMail_TownGone>
+  <PhobosRadioMail_TownGone>Mail: the {KIND} with {TOWN} has been given up. The town is gone, or no longer talks to you.</PhobosRadioMail_TownGone>
   <PhobosRadioMail_LostLabel>Mail lost in orbit</PhobosRadioMail_LostLabel>
   <PhobosRadioMail_Lost>{CALL} has fallen silent with mail aboard, and what its memory held is gone:\n\n{LIST}\n\nYou can send again by another satellite.</PhobosRadioMail_Lost>
   <PhobosRadioMail_LostOne>{KIND} with {TOWN}</PhobosRadioMail_LostOne>
   <PhobosRadioMail_LostLog>{CALL} fell silent with mail aboard; pieces lost: {COUNT}.</PhobosRadioMail_LostLog>
   <PhobosRadioMail_LetterHomeLabel>Letter from {TOWN}</PhobosRadioMail_LetterHomeLabel>
-  <PhobosRadioMail_LetterHome>A letter from {TOWN} of {FACTION} has come down by satellite:\n\n"{REPLY}"</PhobosRadioMail_LetterHome>
-  <PhobosRadioMail_LetterLog>{TOWN} answered our letter by satellite.</PhobosRadioMail_LetterLog>
-  <PhobosRadioMail_PictureHome>A picture from {TOWN} has come down by satellite. It is in the station's picture album.</PhobosRadioMail_PictureHome>
-  <PhobosRadioMail_BookHomeLabel>Book by satellite</PhobosRadioMail_BookHomeLabel>
-  <PhobosRadioMail_BookHome>The last page is down. {TOWN} scanned {BOOK} for us, and it has been printed and bound beside the station.\n\nWith it came a note:\n\n"{REPLY}"</PhobosRadioMail_BookHome>
-  <PhobosRadioMail_BookLog>{TOWN} sent us {BOOK} by satellite.</PhobosRadioMail_BookLog>
+  <PhobosRadioMail_LetterHome>A letter from {TOWN} of {FACTION} has come:\n\n"{REPLY}"</PhobosRadioMail_LetterHome>
+  <PhobosRadioMail_LetterLog>{TOWN} answered our letter.</PhobosRadioMail_LetterLog>
+  <PhobosRadioMail_PictureHome>A picture from {TOWN} has come. It is in the station's picture album.</PhobosRadioMail_PictureHome>
+  <PhobosRadioMail_BookHomeLabel>Book from a town</PhobosRadioMail_BookHomeLabel>
+  <PhobosRadioMail_BookHome>The last page is here. {TOWN} scanned {BOOK} for us, and it has been printed and bound beside the station.\n\nWith it came a note:\n\n"{REPLY}"</PhobosRadioMail_BookHome>
+  <PhobosRadioMail_BookLog>{TOWN} sent us {BOOK}.</PhobosRadioMail_BookLog>
 </LanguageData>

@@ -275,6 +275,7 @@ pass, as tones in a voice channel. The chain's slowest hop says how often the pi
 **Leaned on by data through relays** ([slice 7, part 2](radio-data-links.md#slice-7-part-2-as-built-radio-framework-01740-3-dec-2026), Radio 0.174.0): masts and posts
 take a data relay from a caravan, and then send data on; a home station does with the repeater and a data modem. Data has a search of its own, over the same relays and the same three hops, for the fastest way rather than
 the clearest. It books no channel at a relay and waits while calls fill it, so nothing here is changed for a call.
+**Since 0.175.0 towns' mail and joint research go the same way** ([as built](radio-data-links.md#towns-by-data-radio-as-built-radio-framework-01750-3-dec-2026)).
 
 A relay passes a call on, so two radios that cannot reach each other can still talk. The owner's own examples: Hiddensoul works his
 base radio from bed with a hand-held, and the owner's Zastone set does the same (cross-band repeat).

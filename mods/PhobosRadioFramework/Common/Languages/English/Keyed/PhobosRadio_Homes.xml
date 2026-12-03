@@ -13,7 +13,7 @@
   <PhobosRadioHomes_Crossing>Crossing to {HOME} by microwave.</PhobosRadioHomes_Crossing>
   <PhobosRadioHomes_CrossingRadio>Crossing to {HOME} by data radio, at {SPEED}.</PhobosRadioHomes_CrossingRadio>
   <PhobosRadioHomes_CrossingRelays>Crossing to {HOME} by data radio, at {SPEED}, through {RELAYS}.</PhobosRadioHomes_CrossingRelays>
-  <PhobosRadioHomes_WaitRadio>Waits for data radio to reach {HOME} again. What has crossed stays there.</PhobosRadioHomes_WaitRadio>
+  <PhobosRadioHomes_WaitRadio>Waits for data radio between here and {HOME} to work again. What has crossed stays across.</PhobosRadioHomes_WaitRadio>
   <PhobosRadioHomes_CrossingChannel>Data radio to and from {HOME}</PhobosRadioHomes_CrossingChannel>
   <PhobosRadioHomes_PrintTitle>{THING}, from {FROM}</PhobosRadioHomes_PrintTitle>
   <PhobosRadioHomes_PrintWaits>Here. Waits for someone on radio watch to print it, with {COST} in one stack.</PhobosRadioHomes_PrintWaits>

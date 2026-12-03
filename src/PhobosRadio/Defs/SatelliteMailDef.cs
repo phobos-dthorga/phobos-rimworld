@@ -46,6 +46,8 @@ public class SatelliteMailDef : Def
     public ThingDef? iconThing;
     /// <summary>What a town may write back, in its own words ({TOWN}, {HOME} and {FACTION} may be used).</summary>
     [MustTranslate] public List<string> replies = new();
+    /// <summary>The same, only where the answer came by satellite (Radio 0.175.0): lines that speak of one.</summary>
+    [MustTranslate] public List<string> repliesBySatellite = new();
     /// <summary>The books it may print, for a kind that brings one.</summary>
     public List<ThingDef> books = new();
 

@@ -25,8 +25,8 @@ Everything is a Def:
   relays with a modem in `CompProperties_Radio.modems` (or a station's modem upgrade). A relay from your own `IRelaySource` counts if its radio has one, is not
   `relayOnly`, and it is not a vehicle's or a satellite's. A world object that implements `IDataRelaySite` can offer the **Fit data relay** button with `DataRelays.ForCaravan`; a relay post's Def names the
   radio it then has in `dataRadio`.
-- **A kind of satellite mail** (0.144.0) is a `Phobos.Radio.SatelliteMailDef`: `requestKilobytes` and `replyKilobytes`, `answerHours`, `goodwillGain` or
-  `goodwillCost`, `everyDays`, a picture (`iconPath` or `iconThing`), its `replies` and `books`, and a `workerClass` (a
+- **A kind of mail** (0.144.0), which goes by satellite or by data radio (0.175.0), is a `Phobos.Radio.SatelliteMailDef`: `requestKilobytes` and `replyKilobytes`, `answerHours`, `goodwillGain` or
+  `goodwillCost`, `everyDays`, a picture (`iconPath` or `iconThing`), its `replies`, `repliesBySatellite` (0.175.0: lines that speak of one) and `books`, and a `workerClass` (a
   `Phobos.Radio.Services.SatelliteMailWorker`: `Refusal`, `Sent` and `Answered`). Shipped ones: `SatelliteMailLetter`, `SatelliteMailPicture` and
   `SatelliteMailBook`.
 - **A kind of mail sent from a window of its own** (0.160.0) is the same Def with `fromItsOwnWindow`: the mail window does not offer it, and code sends it with
@@ -35,7 +35,7 @@ Everything is a Def:
 - **How a town's researcher writes** (0.160.0) is a `Phobos.Radio.JointMannerDef`: a `label`, a `commonality`, and `words`, a rule pack with their `opening`, `remark` and `closing`. The
   lines may use the round's facts (`[project]`, `[colonist]` and others) and ask about them (`trust==2`, `slow==true`); the Def's summary in the source lists both. Give six openings and six
   closings for each trust. `elder` (0.168.0) keeps a manner to towns with no radio, whose researchers have no other. A line may also ask `way==mail`, `way==voice` or `way==road` (how the round
-  went), `elder==true`, and `hasVisitor==true` with the fact `[visitor]` (who sat with them). **A line that speaks of satellites must ask `way==mail`**, and one that speaks of a station or an operator
+  went), `elder==true`, and `hasVisitor==true` with the fact `[visitor]` (who sat with them). **A line that speaks of satellites must ask `sky==true`** (from 0.175.0: it came by mail, and a satellite carried it; before, `way==mail`), and one that speaks of a station or an operator
   `elder==false`. **From 0.171.0 a manner needs three parts more**: `hello` (they write first), `quiet` (they ask whether anybody is there; it may use `[time]`) and `shut` (they close the file), three lines
   of each at least. A letter may now bring no notes, only thanks, so **a line that speaks of notes or papers must ask `notes==true`**. With it come `first` (they ask of their own accord), `favour` (thanks
   for that), `stood` and `ours` (figures that did not agree: let stand, or the colony's were right). **What a round is worth** and the rest of its figures are `jointWork`, `jointResearchGoodwillLeast`, `jointResearchGoodwill` and

@@ -7,7 +7,8 @@ rule, its setting and the first modems, shown on the link sheets; **slice 2 buil
 the game from 0.152.0** ([as built](#slice-4-as-built-radio-framework-01510-3-dec-2026)): microwave links; **slice 5 built in 0.153.0**
 ([as built](#slice-5-as-built-radio-framework-01530-3-dec-2026)): what the player's own homes send each other; **slice 7, part 1 built in 0.173.0**
 ([as built](#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)): picture swaps, far radar pictures and remote guns' cameras by the link's speed; **slice 7, part 2 built in 0.174.0**
-([as built](#slice-7-part-2-as-built-radio-framework-01740-3-dec-2026)): relays that send data on, and the homes' own mail by data radio. Not yet tested in game. The rest is research. A working mock-up page runs the
+([as built](#slice-7-part-2-as-built-radio-framework-01740-3-dec-2026)): relays that send data on, and the homes' own mail by data radio, **and in 0.175.0 towns' mail and joint research too**
+([as built](#towns-by-data-radio-as-built-radio-framework-01750-3-dec-2026)). Not yet tested in game. The rest is research. A working mock-up page runs the
 idea on the mod's own link figures ([the mock-up page](#the-mock-up-page)). The owner has answered its six questions
 ([the answers](#questions-for-the-owner)), and said "Go ^ ^" to slices 1 and 2 the same day. **What comes next was chosen by card the same
 day** ([the second and third rounds](#the-cards-of-the-second-and-third-rounds)): the backbone, with data taking channels first (both built), then the
@@ -1013,8 +1014,24 @@ lesson takes 27 hours.
   or something on the way fails. While something crosses: each 250 ticks, a lookup, the two stations' channel counts, and each relay's. The line on the map: a few short arcs a hop a frame, only while the world map is shown. **Not measured yet.**
 - **Risk** (`designs.md`): low. It gives a way with no satellite to what microwave and satellites already carry, for modems and relays that cost something and stand in the open. Nothing a player has now is slower.
 - **It leans on relays** ([relays](radio-advice-and-relays.md#relays)), and changes nothing for a call.
-- **Left for later:** towns' mail and joint research by data radio (both still need a satellite: [the question for the owner](#questions-for-the-owner)); files by HF (DL48); satellites passing live data on; far vehicles' cameras (slice 6). Slow-scan
+- **Left for later:** towns' mail and joint research by data radio (built since, [in 0.175.0](#towns-by-data-radio-as-built-radio-framework-01750-3-dec-2026)); files by HF (DL48); satellites passing live data on; far vehicles' cameras (slice 6). Slow-scan
   driving from a convoy keeps its own rule.
+
+## Towns by data radio, as built (Radio Framework 0.175.0, 3 Dec 2026)
+
+The owner's answer "Yes, all of it" [O], against the agent's lean. Test rows 1178 and 1179. **Not yet tested in game.** How it does it is the agent's [A].
+
+- **The same pieces, the same sums.** A town's mail and a round of joint research now use `DataWays.Between` as the homes' own mail does (`SatelliteMail.RadioWay`, `ByRadio`): chosen when sent and once a game hour, the radio where it would be home
+  sooner or where no satellite serves both. Sizes, the town's time over its answer, goodwill, how often, and the most a round holds are all unchanged.
+- **Which towns:** those that talk, keep a data modem (industrial and better, as their kits had), and stand within the tiles a call by VHF, UHF and relays is looked for (`factionSearchTiles`, 100) [C].
+- **Nobody is at the desk**, so a beam stays as it points, as between homes. A picture swap still turns it, as somebody calls.
+- **At the town's end** nothing is counted but its one channel: what else a town's radio does is its own affair [simplification].
+- **Satellites keep their place by reach**: a radio way ends at the third hop, and one satellite serves every town it passes over. What they lose is being the only way to the nearest towns.
+- **The letters** ask `sky==true` where they speak of a satellite, where they asked `way==mail`; three new lines are for the radio, and two of the towns' replies are for satellites alone (`repliesBySatellite`).
+- **Cost, as built.** While the mail window is open, once a game hour: a search for each town within the 100 tiles that talks. The hops between relays, and from home to them, are weighed once for all of them in that tick, so each town adds one link sum for each of the
+  home's ends and each relay that sends data on; most are past the horizon, where the ground between is not walked. The same, when a town is looked for to write first (joint research). While a piece crosses, as between homes. **Not measured yet.**
+- **Risk** (`designs.md`): low. Friendly towns near home are reached with two modems' worth of kit, and earlier than before.
+- **It leans on relays** ([relays](radio-advice-and-relays.md#relays)), as part 2 does.
 
 ## Slice J1, as built (Radio Framework 0.160.0, 3 Dec 2026)
 
@@ -1275,8 +1292,9 @@ radars' antennas do, needs fewer pictures and really points where it is aimed, s
 
 The last answer says what comes first, not when: building waits for the owner's word.
 
-**One more is open** (3 Dec 2026, on the Decisions page): may towns' mail and joint research go by data radio and relays too, or do they keep needing a satellite? The agent's lean is
-that they keep needing one, as the owner said satellites "will be key here".
+**A seventh, put and answered on the Decisions page the same day** [O]: may mail to friendly towns, and research together with them, go by data radio as well as by satellite? Offered: **no, towns need a
+satellite** (the agent's lean, as the owner said satellites "will be key here"); letters and pictures only; yes, all of it. The owner's answer: **"Yes, all of it"**. Built in
+[0.175.0](#towns-by-data-radio-as-built-radio-framework-01750-3-dec-2026).
 
 ## Who chose what
 

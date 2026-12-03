@@ -1169,6 +1169,8 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 
 ### Satellite mail (from 0.144.0)
 
+**Near towns need no satellite** (from 0.175.0): see [towns by data radio](#towns-by-data-radio-from-01750). For the rest:
+
 1. Make a **mail satellite** at the fabrication bench (the same research as the first satellite) and launch it. The **geostationary satellite** carries
    mail too.
 2. Press **Mail and data** on any radio station. Pick a town, then **Send**. Nobody has to sit at the desk.
@@ -1179,7 +1181,7 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 | **Picture** | 30 kB each way | A view of their place in the picture album, with no snow on it; a little goodwill, once a day at most | Every 2 days |
 | **Scanned book** | 2 kB there, **24 MB back** | A novel, textbook or schematic, printed beside the station. **Costs 12 goodwill** | Every 15 days |
 
-- **The satellite must pass over both you and the town.** Only towns it does pass over are listed. It takes your mail up over your home, carries it in
+- **The satellite must pass over both you and the town.** Only towns it does pass over are listed, and those in reach of data radio. It takes your mail up over your home, carries it in
   its memory, gives it down over the town, and brings the answer back the same way on a later pass.
 - **A pass carries only so much.** If the satellite sets half-way, the rest goes at its next pass; nothing has to start again. The window says when each
   answer should be home, and the station's pane says **the one thing it waits for**.
@@ -1212,9 +1214,23 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 - Mail goes to other factions' towns that are willing to talk, and [between your own homes](#data-between-your-own-homes-from-01530).
 - Not yet tested in game.
 
+### Towns by data radio (from 0.175.0)
+
+**Everything you can send a town by satellite also goes by data radio, with no satellite**: letters, pictures, scanned books, and the papers of
+[research together](#research-together-with-a-town-from-01600).
+
+- **Your station needs a data modem.** Industrial towns and better have one already.
+- **The town must be in reach by VHF or UHF**, straight or through up to two relays. **Every relay on the way needs a [data relay](#how-fast-data-runs-from-01420).**
+- **Press Mail and data on a station.** Towns in reach are in the list, and the window says how long each thing takes. Nobody has to sit at the desk.
+- **It picks the radio or a satellite**, whichever is sooner. If the radio falls out of touch half-way, what has crossed stays across.
+- **At a data modem's top speed (48 kbit/s)** a book takes about an hour of game time to cross once the town has scanned it, and a round of research from minutes to about 3 hours each way. A weak link can take days.
+- **Data uses one channel and gives way to calls**, one piece at a time between you and a town. A **beam antenna** stays as it points, because nobody is there to turn it.
+- **Far towns still need a satellite.** Tribes and medieval towns have no radio at all.
+- Not yet tested in game.
+
 ### Research together with a town (from 0.160.0)
 
-**You need a research bench with power, and a way to reach the town**: satellite mail (a satellite that passes over you both), or from 0.168.0
+**You need a research bench with power, and a way to reach the town**: [data radio](#towns-by-data-radio-from-01750) (from 0.175.0), satellite mail (a satellite that passes over you both), or from 0.168.0
 [a colonist who goes there](#towns-with-no-radio-and-papers-by-road-from-01680). The town's faction must have a goodwill of 10 or more.
 
 1. Press **Mail and data** on a station, then **Joint research**. (With no mail yet, **Joint research** is a button of its own on the station.)
@@ -1237,7 +1253,7 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 - **A faster link helps**: a **data modem**, a better antenna, or a second mail satellite. A colony that researches quickly needs it most.
 - **Nothing is lost if the link is broken.** Rounds wait. If a satellite fails with your papers aboard, the work in them is sent again.
 - **Work left over is kept**: what you had not sent yet, and points of theirs that came too late, go to the next project you share with the same researcher.
-- **If no satellite serves you both**, the window says so, and how long the other ways would take.
+- **If neither data radio nor a satellite joins you both**, the window says so, and how long the other ways would take.
 - **One project for each researcher, and one researcher for each project.** You may work with several towns at once.
 - **Which projects?** Any you could begin now at a bench of yours, from any mod, if the town's faction is at least as advanced as the project (towns with no radio know
   [more in their own fields](#towns-with-no-radio-and-papers-by-road-from-01680)). Anomaly's knowledge projects cannot be shared.
@@ -1284,7 +1300,7 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 2. Take it there with a caravan and press **Hand over the papers**. Or send it as a **gift** by drop pod, airdrop or a vehicle's supply run. **Do not sell it there.**
 3. When the notes are ready you get a letter. Press **Take the notes** with a caravan at the town. At any home of yours they are taken out of the case by themselves.
 
-- **You need not fetch them yourself** if somebody who stays there can read them home (up to 400 points), or if the town has a radio and a satellite serves you both: then they come by mail.
+- **You need not fetch them yourself** if somebody who stays there can read them home (up to 400 points), or if the town has a radio and data radio or a satellite joins you both: then they come by mail.
 - **The window says how long each way takes**, the quickest first. By road it reckons with people on foot, there and back: a truck is faster.
 - **A case can be lost**: burnt, taken with whoever carried it, or left behind. **Your own bench work never is lost**: it goes with the next papers. What the town had worked out is.
 - **Call it off** in the window stops a round by road or by voice, and throws its case away.
@@ -1330,7 +1346,7 @@ for what suits the town's own fields.
 - **You can answer later**, in the Joint research window, where the same two buttons stand.
 - **Once you have said yes**, do it as you would do [anything else they ask for](#what-a-town-asks-for-in-return-from-01650). Papers you share with them do not wait for it. Changing your mind costs
   the usual 3 goodwill.
-- **It goes to them by itself when it is ready**: with your next papers if you share a project, or else by satellite, or with somebody of yours who stays there. You can also **pack it for the road**.
+- **It goes to them by itself when it is ready**: with your next papers if you share a project, or else by mail, or with somebody of yours who stays there. You can also **pack it for the road**.
 
 | When they have it, you get | How much |
 | --- | --- |
@@ -1341,7 +1357,7 @@ for what suits the town's own fields.
 
 - **Who writes**: a town you could share research with, with goodwill 10 or more, and nothing between you just then. One that knows you writes three times as often. Nobody writes to a colony
   with no powered research bench.
-- **How it comes**: by satellite if one serves you both, or with a traveller if the town is within 60 tiles by land. So towns with no radio write too.
+- **How it comes**: by mail if data radio or a satellite joins you both, or with a traveller if the town is within 60 tiles by land. So towns with no radio write too.
 - **What they ask to be taught** is one step beyond what their people know, and in a field the town is good at. It is never the price of their notes.
 - Not yet tested in game.
 

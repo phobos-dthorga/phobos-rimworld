@@ -123,7 +123,7 @@ public static class JointInitiative
     /// <summary>Whether there is nothing between a town and the colony just now.</summary>
     static bool Idle(Settlement town) => JointResearch.PartnerOf(town) is null or { project: null, ask: null, met: null, round: null, lastWord: null };
 
-    /// <summary>A letter is small: a satellite that serves both brings it at once, and a traveller does from a town that people could walk from.</summary>
+    /// <summary>A letter is small: data radio or a satellite that serves both brings it at once, and a traveller does from a town that people could walk from.</summary>
     static JointWay? HowTheyWrite(Map home, Settlement town) =>
         !JointJourneys.NoRadio(town) && JointResearch.MailHours(0, 1, home, town) != null ? JointWay.Mail : JointJourneys.ByRoad(home, town) ? JointWay.Road : null;
 

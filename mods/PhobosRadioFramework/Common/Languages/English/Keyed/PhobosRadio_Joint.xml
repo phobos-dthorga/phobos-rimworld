@@ -3,7 +3,7 @@
   <!-- Research done together with a town (Radio 0.160.0; docs/development/radio-data-links.md, "Joint research with friendly towns"). Agent-authored, for the
        owner's review. The letters' own words are in Defs/Radio/JointResearch.xml, and the papers' in JointPapers.xml. -->
   <PhobosRadio_SettingJointResearch>Research together with friendly towns</PhobosRadio_SettingJointResearch>
-  <PhobosRadio_SettingJointResearchDesc>From a station you can share a research project with the researcher of a friendly town, even one that keeps no radio. The work your own people do at the bench goes to them as working papers: by satellite, read out by a colonist who visits them, or in a case taken there by road. The town works on it and sends back notes worth a part of it. In return they ask for something small: bench work, a log of your weather, a picture, a few samples. Now and then one writes to you first, to ask for help or to be taught something. Nothing is bought or sold. With this off, nothing more is sent, counted or asked; what was under way is kept.</PhobosRadio_SettingJointResearchDesc>
+  <PhobosRadio_SettingJointResearchDesc>From a station you can share a research project with the researcher of a friendly town, even one that keeps no radio. The work your own people do at the bench goes to them as working papers: by data radio or by satellite, read out by a colonist who visits them, or in a case taken there by road. The town works on it and sends back notes worth a part of it. In return they ask for something small: bench work, a log of your weather, a picture, a few samples. Now and then one writes to you first, to ask for help or to be taught something. Nothing is bought or sold. With this off, nothing more is sent, counted or asked; what was under way is kept.</PhobosRadio_SettingJointResearchDesc>
   <PhobosRadio_SettingJointGoingQuiet>Towns close the file if you go quiet</PhobosRadio_SettingJointGoingQuiet>
   <PhobosRadio_SettingJointGoingQuietDesc>A town that shares research with you, or waits for something you said yes to, writes after 15 days without a sign of life to ask whether you are still there. If it hears nothing for 10 days more, it closes the file: the project is yours alone again, and you lose 3 goodwill and a little of how well they know you. Towns with no radio wait twice as long. Any work you do for them starts the days again, and days on which nothing can get through do not count. No work is lost. With this off, they wait for ever.</PhobosRadio_SettingJointGoingQuietDesc>
 
@@ -21,7 +21,7 @@
   <PhobosRadioJoint_Who>{MANNER} · {TOWN}, {FACTION} · {CALL}</PhobosRadioJoint_Who>
   <PhobosRadioJoint_WhoElder>elder, {MANNER} · {TOWN}, {FACTION} · no radio</PhobosRadioJoint_WhoElder>
   <PhobosRadioJoint_ElderTip>{TOWN} keeps no radio, so no mail reaches it. A colonist of yours who stays there can read your papers out and the notes home again over your caravan's radio, up to {MOST} points a round, or a case of papers can go by road.\n\nThey help with what people of their own age of tools know, and with a good deal more in the fields they are good at.</PhobosRadioJoint_ElderTip>
-  <PhobosRadioJoint_NoTowns>No town yet. One is listed here when a mail satellite passes over both of you, when it is in reach by road, or while somebody of yours is there. It must not be hostile.</PhobosRadioJoint_NoTowns>
+  <PhobosRadioJoint_NoTowns>No town yet. One is listed here when a mail satellite passes over both of you, when data radio reaches it, when it is in reach by road, or while somebody of yours is there. It must not be hostile.</PhobosRadioJoint_NoTowns>
   <PhobosRadioJoint_Cost>{DONE} of {COST}</PhobosRadioJoint_Cost>
   <PhobosRadioJoint_Start>Begin together</PhobosRadioJoint_Start>
   <PhobosRadioJoint_Plan>{PROJECT} from here: about {ALONE} alone, {TOGETHER} together, in {ROUNDS} rounds, of which they would do {POINTS} points. Reckoned with your best researcher at the bench for {HOURS} hours a day.</PhobosRadioJoint_Plan>
@@ -31,14 +31,14 @@
   <PhobosRadioJoint_Gathered>Bench work to send: {WORK} points, {SIZE} each way. A round needs {LEAST}.</PhobosRadioJoint_Gathered>
   <PhobosRadioJoint_GatheredVoice>Bench work to send: {WORK} points. A round needs {LEAST}, and a voice carries {MOST} at most.</PhobosRadioJoint_GatheredVoice>
   <PhobosRadioJoint_Ways>A round there and back, the quickest way first: {WAYS}.</PhobosRadioJoint_Ways>
-  <PhobosRadioJoint_WayMail>{TIME} by satellite</PhobosRadioJoint_WayMail>
+  <PhobosRadioJoint_WayMail>{TIME} by mail</PhobosRadioJoint_WayMail>
   <PhobosRadioJoint_WayVoice>{TIME} read out by somebody who stays there</PhobosRadioJoint_WayVoice>
   <PhobosRadioJoint_WayRoad>{TIME} by road on foot</PhobosRadioJoint_WayRoad>
   <PhobosRadioJoint_Held>{POINTS} points of theirs were left over. They go in with the next notes.</PhobosRadioJoint_Held>
   <PhobosRadioJoint_SendsItself>Send rounds without asking</PhobosRadioJoint_SendsItself>
   <PhobosRadioJoint_SendsItselfTip>On: a round goes as soon as there is bench work enough for one, by mail or by the voice of somebody who is there. Off: it waits for you to press the button, so you can gather more first and choose when your link is busy.</PhobosRadioJoint_SendsItselfTip>
   <PhobosRadioJoint_SendNow>Send a round now</PhobosRadioJoint_SendNow>
-  <PhobosRadioJoint_SendMailTip>Send {RESEARCHER} the bench work gathered so far, by satellite.</PhobosRadioJoint_SendMailTip>
+  <PhobosRadioJoint_SendMailTip>Send {RESEARCHER} the bench work gathered so far by mail: by data radio or by satellite, whichever is sooner.</PhobosRadioJoint_SendMailTip>
   <PhobosRadioJoint_SendVoiceTip>Somebody of yours who is there reads the bench work gathered so far out to {RESEARCHER}, over your caravan's radio.</PhobosRadioJoint_SendVoiceTip>
   <PhobosRadioJoint_Pack>Pack for the road</PhobosRadioJoint_Pack>
   <PhobosRadioJoint_PackTip>Put all the bench work gathered so far in a case, beside the bench. It holds any amount, and whatever they asked for goes with it. Take it to {TOWN} with a caravan, or send it there as a gift by drop pod or supply run. If the case is lost, the work in it goes with your next papers.</PhobosRadioJoint_PackTip>
@@ -84,7 +84,7 @@
   <PhobosRadioJoint_WaitThere>{RESEARCHER} is working on your papers: {TIME} more.</PhobosRadioJoint_WaitThere>
   <PhobosRadioJoint_WaitNotes>{RESEARCHER}'s notes are ready and wait at {TOWN}. There are too many to read out: a caravan can take them.</PhobosRadioJoint_WaitNotes>
   <PhobosRadioJoint_WaitNotesVoice>{RESEARCHER}'s notes are ready and wait at {TOWN}. A caravan can take them, or somebody who stays there can read them home over a radio that reaches it.</PhobosRadioJoint_WaitNotesVoice>
-  <PhobosRadioJoint_WaitNotesMail>They also come by themselves with the next satellite that serves you both.</PhobosRadioJoint_WaitNotesMail>
+  <PhobosRadioJoint_WaitNotesMail>They also come by themselves as soon as data radio or a satellite joins you both.</PhobosRadioJoint_WaitNotesMail>
   <PhobosRadioJoint_WaitReturning>{RESEARCHER}'s notes are in a case, {WHERE}. It is opened once it is at one of your homes.</PhobosRadioJoint_WaitReturning>
   <PhobosRadioJoint_CaseAt>at {PLACE}</PhobosRadioJoint_CaseAt>
   <PhobosRadioJoint_CaseWith>with {CARRIER}</PhobosRadioJoint_CaseWith>
@@ -136,7 +136,7 @@
   <PhobosRadioJoint_AboutQuiet>Are you there?</PhobosRadioJoint_AboutQuiet>
   <PhobosRadioJoint_AboutClosed>File closed</PhobosRadioJoint_AboutClosed>
   <PhobosRadioJoint_FirstLabel>{RESEARCHER} writes</PhobosRadioJoint_FirstLabel>
-  <PhobosRadioJoint_FirstMail>{RESEARCHER}, who does the research at {TOWN}, has written to you of their own accord, by satellite.</PhobosRadioJoint_FirstMail>
+  <PhobosRadioJoint_FirstMail>{RESEARCHER}, who does the research at {TOWN}, has written to you of their own accord. The letter came by radio.</PhobosRadioJoint_FirstMail>
   <PhobosRadioJoint_FirstRoad>A traveller has brought you a letter from {RESEARCHER}, who thinks about things at {TOWN}.</PhobosRadioJoint_FirstRoad>
   <PhobosRadioJoint_FirstGives>If you do it, {RESEARCHER} knows you better and adds {MORE} more to the next papers you share, and their faction thinks better of you: {GOODWILL} goodwill. A no costs nothing.</PhobosRadioJoint_FirstGives>
   <PhobosRadioJoint_OfferYes>We will help</PhobosRadioJoint_OfferYes>
@@ -149,7 +149,7 @@
   <PhobosRadioJoint_LetterOwn>{RESEARCHER} of {TOWN} has what you did for them, and has written to thank you.</PhobosRadioJoint_LetterOwn>
   <PhobosRadioJoint_Repaid>They know you better for it. {RESEARCHER} will add {MORE} more to the next papers you send.</PhobosRadioJoint_Repaid>
   <PhobosRadioJoint_Bonus>{RESEARCHER} will add {MORE} more to your next papers, for what you did.</PhobosRadioJoint_Bonus>
-  <PhobosRadioJoint_OwnWaits>What {RESEARCHER} asked for is ready. It goes to {TOWN} with the next satellite that serves you both, or with somebody of yours who stays there. You can also send it by road.</PhobosRadioJoint_OwnWaits>
+  <PhobosRadioJoint_OwnWaits>What {RESEARCHER} asked for is ready. It goes to {TOWN} as soon as data radio or a satellite joins you both, or with somebody of yours who stays there. You can also send it by road.</PhobosRadioJoint_OwnWaits>
   <PhobosRadioJoint_OwnWaitsElder>What {RESEARCHER} asked for is ready. {TOWN} keeps no radio: somebody of yours who stays there can have it read out, or it can go by road.</PhobosRadioJoint_OwnWaitsElder>
   <PhobosRadioJoint_OwnPackTip>Put it in a case, beside a station. Take it to {TOWN} with a caravan, or send it there as a gift by drop pod or supply run.</PhobosRadioJoint_OwnPackTip>
   <PhobosRadioJoint_OwnPacked>What {RESEARCHER} of {TOWN} asked for is packed in a case. Take it there with a caravan, or send it there as a gift.</PhobosRadioJoint_OwnPacked>

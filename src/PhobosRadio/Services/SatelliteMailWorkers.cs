@@ -53,18 +53,19 @@ public class SatelliteMailWorker
     /// <summary>The other home's answer is here.</summary>
     public virtual void AnsweredHome(Map home, Map there) { }
 
-    /// <summary>A line they write back, of its Def's own; empty with none.</summary>
-    protected string Reply(Map home, MapParent town) =>
-        Def.replies.Count == 0 ? "" : Def.replies.RandomElement().Formatted(town.Label.Named("TOWN"), home.Parent.Label.Named("HOME"),
+    /// <summary>A line they write back, of its Def's own; empty with none. <paramref name="bySatellite"/>: one about the satellite will do as well.</summary>
+    protected string Reply(Map home, MapParent town, bool bySatellite = false) =>
+        (bySatellite ? Def.replies.Concat(Def.repliesBySatellite) : Def.replies).ToList() is not { Count: > 0 } lines ? "" : lines.RandomElement().Formatted(town.Label.Named("TOWN"), home.Parent.Label.Named("HOME"),
             (town.Faction?.Name ?? "").Named("FACTION")).Resolve();
 }
 
 /// <summary>A letter to a town and its answer: the words come as one of the game's letters, and goodwill with them.</summary>
 public sealed class SatelliteMailLetter : SatelliteMailWorker
 {
-    public override void Answered(Map home, Settlement town)
+    public override void Answered(SatelliteMailItem item, Map home, Settlement town)
     {
-        string text = "PhobosRadioMail_LetterHome".Translate(town.Label.Named("TOWN"), (town.Faction?.Name ?? "").Named("FACTION"), Reply(home, town).Named("REPLY")).Resolve();
+        string text = "PhobosRadioMail_LetterHome".Translate(town.Label.Named("TOWN"), (town.Faction?.Name ?? "").Named("FACTION"),
+            Reply(home, town, item.satellite != null).Named("REPLY")).Resolve();
         Find.LetterStack.ReceiveLetter("PhobosRadioMail_LetterHomeLabel".Translate(town.Label.Named("TOWN")), text, LetterDefOf.PositiveEvent, new GlobalTargetInfo(town), town.Faction);
         RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioMail_LetterLog".Translate(town.Label.Named("TOWN")).Resolve());
     }

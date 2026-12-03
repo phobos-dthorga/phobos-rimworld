@@ -38,6 +38,8 @@ public class Window_SatelliteMail : Window
     /// <summary>Where mail could go: the colony's other homes first, then the towns in reach.</summary>
     List<MapParent> places = new();
     int homes;
+    /// <summary>Whether some town in the list is reached by data radio, as it was when the list was made.</summary>
+    bool townByRadio;
     string? refusal;
     int readTick = -99999, kindsTick = -99999, townsTick = -99999;
     Vector2 townsScroll, kindsScroll, piecesScroll;
@@ -74,9 +76,10 @@ public class Window_SatelliteMail : Window
             places = SatelliteMail.Homes(home);
             homes = places.Count;
             places.AddRange(SatelliteMail.Towns(home));
+            townByRadio = places.Skip(homes).Any(town => SatelliteMail.Joined(home, town));
         }
-        // With microwave or data radio to another home, that no satellite serves this one is no fault to show.
-        refusal = SatelliteMail.HomeRefusal(home) ?? (places.Take(homes).Any(other => SatelliteMail.Joined(home, other)) ? null : SatelliteMail.SatelliteRefusal(home));
+        // With microwave or data radio to another home or to a town, that no satellite serves this one is no fault to show.
+        refusal = SatelliteMail.HomeRefusal(home) ?? (townByRadio || places.Take(homes).Any(other => SatelliteMail.Joined(home, other)) ? null : SatelliteMail.SatelliteRefusal(home));
         if (place == null || place.Destroyed || !places.Contains(place))
         {
             place = places.FirstOrDefault();

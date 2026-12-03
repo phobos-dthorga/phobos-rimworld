@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!--
-    What can be sent to a town by satellite (Radio 0.144.0; docs/development/radio-data-links.md, DL13). Every size, time, goodwill figure and line of text
+    What can be sent to a town, by satellite (Radio 0.144.0; docs/development/radio-data-links.md, DL13) or by data radio (0.175.0). Every size, time, goodwill figure and line of text
     here is authored, an agent default for the owner to revise: a page of text is about 2 kB; a still picture is the record's 30 kB; a book scanned page
     by page is 24 MB, about two or three good passes with a data modem. A modder adds a kind with a Def like these.
   -->
   <HistoryEventDef>
     <defName>PhobosRadio_MailBySatellite</defName>
-    <label>mail by satellite</label>
+    <label>mail</label>
   </HistoryEventDef>
 
   <Phobos.Radio.SatelliteMailDef>
@@ -24,14 +24,18 @@
     <everyDays>4</everyDays>
     <replies>
       <li>Your letter was read out at supper, twice. We had not thought of {HOME} as a place with people in it until now. Write again when you can.</li>
-      <li>All well here. The roof leaks, the children grow, and somebody has taught the dog to bark at satellites. We waved as yours went over.</li>
+      <li>All well here. The roof leaks, the children grow, and somebody has taught the dog to sit by the radio and look important.</li>
       <li>We pinned your letter up by the well where everyone can see it. Old hands here say nobody has written to {TOWN} in years. Thank you.</li>
-      <li>It is a strange thing to hold words that came down out of the sky. Our operator has read them so often that the page is wearing thin.</li>
+      <li>It is a strange thing to hold a letter that nobody carried here. Our operator has read it so often that the page is wearing thin.</li>
       <li>The harvest is in, such as it was. If {HOME} ever has a lean season, say so. We know what they are like.</li>
       <li>You asked how we are. Nobody asks. Tired, mostly, and glad of the letter.</li>
       <li>Our operator says your station has a good clear signal and a careful hand on the key. From them, that is high praise.</li>
       <li>We had a wedding the day your letter came, so it was read out there as well. {HOME} has been toasted, at some length.</li>
     </replies>
+    <repliesBySatellite>
+      <li>All well here. Somebody has taught the dog to bark at satellites. We waved as yours went over.</li>
+      <li>It is a strange thing to hold words that came down out of the sky. We went out afterwards and looked up for a while.</li>
+    </repliesBySatellite>
   </Phobos.Radio.SatelliteMailDef>
 
   <Phobos.Radio.SatelliteMailDef>

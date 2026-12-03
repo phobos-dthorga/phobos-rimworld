@@ -24,6 +24,30 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.175.0] - 2026-12-03 - Draft
+
+Towns by data radio (the owner, on the Decisions page, 3 Dec 2026: "Yes, all of it"). Needs D'thorga Framework 0.422.0, as before. Not yet tested in game.
+
+### Added
+
+- **Towns in reach take mail by data radio, with no satellite**: letters, pictures and scanned books, and the papers of research together. Your station needs a **data modem**, and so does every relay on the way (a caravan
+  fits a data relay at a relay mast or post); industrial towns and better have one already. **Mail and data** lists the towns in reach, says how long each thing takes, and uses the radio or a satellite, whichever is
+  sooner. Far towns still need a satellite.
+- **Letters from a town's researcher have lines of their own for the radio**, and speak of a satellite only when one carried them.
+
+### Changed
+
+- **Mail and data is offered as soon as one of your homes has a station with a data modem**, before any satellite is researched. The thin green line on the world map shows mail to towns too.
+- **A town's letter, picture or book no longer says it came by satellite**, as it may not have.
+
+### Save compatibility
+
+- Safe to add. Mail waiting on the ground for a satellite may go by data radio instead, if that is sooner. A round of research on its way is untouched.
+
+### For modders
+
+- Letter lines about satellites should ask sky==true, where they asked way==mail. SatelliteMailDef has repliesBySatellite. DataWays.Between takes called: true for a call with somebody at the desk.
+
 ## [0.174.0] - 2026-12-03 - Draft
 
 Data through relays: slice 7, part 2 of data over the radio (the owner, 3 Dec 2026: "Go with Slice 7, part 2, please!"). Needs D'thorga Framework 0.422.0, as before. Not yet tested in game.

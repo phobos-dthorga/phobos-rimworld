@@ -934,7 +934,7 @@ public static class JointResearch
             work => mail ? MailHours(work, project.Cost, home, town) : JointJourneys.VoiceHours(work, project.Cost), Figures, JointFields.ExtraFor(town, project), mail ? null : MostWork(JointWay.Voice));
     }
 
-    /// <summary>The hours a round by mail would be away; null when no satellite serves both places.</summary>
+    /// <summary>The hours a round by mail would be away; null when neither data radio nor a satellite joins the two.</summary>
     internal static double? MailHours(double work, double cost, Map home, Settlement town) =>
         SatelliteMail.Estimate(JointResearchDefOf.PhobosRadio_MailResearch, home, town, KilobytesOf((float)work), (float)JointWorkRule.PartnerHours(work, cost, Figures)) is { } ticks ? ticks / (double)GenDate.TicksPerHour : null;
 

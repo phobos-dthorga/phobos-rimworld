@@ -12,7 +12,7 @@
 
     Since 0.168.0 a round may go by a visitor's voice or in a case by road, to towns that keep no radio too, and three more questions say so: way (mail, voice or
     road), elder (the town keeps no radio) and hasVisitor (only then may a line use [visitor], whoever of the colony's sat with them or brought the case). A line about
-    satellites, the station or its operator must ask way==mail, and one about printing or long sums elder==false. A manner marked elder is only for those towns.
+    the station or its operator must ask way==mail, one about satellites sky==true (Radio 0.175.0: by mail, and a satellite carried it), and one about printing or long sums elder==false. A manner marked elder is only for those towns.
 
     What they ask for, and how they thank for it, comes from the kind of ask (JointAsks.xml, since 0.165.0): [ask] with [asked] and [count], and [thanks] with
     [gave]. The questions for those are asks, again (they asked before and still wait), hasThanks, and learnt (their own doctor or mechanic is the better for
@@ -212,15 +212,18 @@ If it is lost, the papers in it are lost. Your own bench work is not: it goes wi
         <li>want(again==true)->My bench has a clear space on it, for what I asked of you. It looks very empty. I say this without any pressure.</li>
 
         <!-- How it came, and how things are there. -->
-        <li>journey(way==mail)->Your papers came down whole, every page of them.</li>
-        <li>journey(way==mail)->[satellite] brought your papers over the hill, and we had the last page as it set.</li>
-        <li>journey(way==mail)->We stood outside to watch [satellite] go over. There was nothing to see. We waved anyway.</li>
+        <li>journey(sky==true)->Your papers came down whole, every page of them.</li>
+        <li>journey(sky==true)->[satellite] brought your papers over the hill, and we had the last page as it set.</li>
+        <li>journey(sky==true)->We stood outside to watch [satellite] go over. There was nothing to see. We waved anyway.</li>
         <li>journey(elder==false)->Your note says [weather] at [home]. I have written it in the margin, as I do with every set of figures.</li>
         <li>journey(way==mail)->From your bench to mine and back again will be [time], by my count. It is quicker than walking.</li>
         <li>journey(way==mail)->I printed your papers on the back of old ration lists, so if I quote you the price of beans, forgive me.</li>
         <li>journey(way==mail)->Half of [town] knew your papers were here before I did. Our operator is not a quiet person.</li>
-        <li>journey(high==true,way==mail)->[satellite] sits still in our sky all day, like a lamp somebody forgot. It makes writing to you very easy.</li>
-        <li>journey(high==false,way==mail)->[satellite] gives us a few minutes at a time, so your papers came in pieces. They went back together without a gap.</li>
+        <li>journey(sky==false,way==mail)->Your papers came in over the hills by radio, page after page. Our operator let me watch the counter go round.</li>
+        <li>journey(sky==false,way==mail)->I was told your papers would be a while, and put the kettle on. They were all here before it boiled.</li>
+        <li>journey(sky==false,way==mail)->Your antenna, ours, and the air between: nothing else had your papers on the way. I like that.</li>
+        <li>journey(high==true,sky==true)->[satellite] sits still in our sky all day, like a lamp somebody forgot. It makes writing to you very easy.</li>
+        <li>journey(high==false,sky==true)->[satellite] gives us a few minutes at a time, so your papers came in pieces. They went back together without a gap.</li>
         <li>journey(way==voice,hasVisitor==true)->[visitor] read your papers to me out loud, from the first page to the last. I shut my eyes for the tables. It helps.</li>
         <li>journey(way==voice,hasVisitor==true)->[visitor] has talked for so long that we brought out the honey, for the throat. Most of a jar is gone.</li>
         <li>journey(way==voice,hasVisitor==true)->Every word of this goes home through [visitor]. If a number looks odd, ask them before you ask me.</li>
@@ -322,7 +325,8 @@ If it is lost, the papers in it are lost. Your own bench work is not: it goes wi
         <li>opening(trust==0)->[you]. You write clearly. Good. So will I.</li>
         <li>opening(trust==0,notes==true)->To whoever keeps the bench at [home]: notes follow.</li>
         <li>opening(trust==1,notes==true)->[you]. Notes attached.</li>
-        <li>opening(trust==1,way==mail)->[you], quickly, while the satellite is up.</li>
+        <li>opening(trust==1,sky==true)->[you], quickly, while the satellite is up.</li>
+        <li>opening(trust==1,sky==false,way==mail)->[you], quickly, while the channel is free.</li>
         <li>opening(trust==1,way!=mail)->[you]. Read this before your supper.</li>
         <li>opening(trust==1,notes==true)->Good. More papers, [you]. I was running out.</li>
         <li>opening(trust==1)->[you]. I cleared the table when I heard.</li>
@@ -516,7 +520,8 @@ If it is lost, the papers in it are lost. Your own bench work is not: it goes wi
 
         <li>closing(trust==0)->Write soon! Write long!</li>
         <li>closing(trust==0)->With every good wish, and there are many.</li>
-        <li>closing(trust==0,way==mail)->Oh, they are telling me the satellite is going. Goodbye! Goodbye!</li>
+        <li>closing(trust==0,sky==false,way==mail)->Oh, they are telling me somebody else needs the radio. Goodbye! Goodbye!</li>
+        <li>closing(trust==0,sky==true)->Oh, they are telling me the satellite is going. Goodbye! Goodbye!</li>
         <li>closing(trust==0,way!=mail)->Oh, they are calling me to supper. Goodbye! Goodbye!</li>
         <li>closing(trust==0)->It is so good to have met you. I know we have not. You know what I mean.</li>
         <li>closing(trust==0)->Yours, and already thinking of what to say next.</li>

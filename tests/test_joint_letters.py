@@ -27,12 +27,14 @@ CHECK = 'PhobosRadio_AskCheck'
 TRUSTS = ('0', '1', '2')
 # Facts that may be missing, and the question a line must ask before it uses one.
 ONLY_IF = {'thing': ('hasThing', 'true'), 'colonist': ('hasColonist', 'true'), 'field': ('inField', 'true'), 'role': ('learnt', 'true'),
-           'helper': ('hasHelper', 'true'), 'noted': ('hasNoted', 'true'), 'satellite': ('way', 'mail'), 'visitor': ('hasVisitor', 'true')}
+           'helper': ('hasHelper', 'true'), 'noted': ('hasNoted', 'true'), 'satellite': ('sky', 'true'), 'visitor': ('hasVisitor', 'true')}
 # How a round went, whether the town keeps no radio, and whether somebody of the colony's was there: mail never reaches a town with none, and somebody reads what is read.
-JOURNEYS = [dict(way=way, elder=elder, hasVisitor=visitor) for way, elder, visitor in (
-    ('mail', 'false', 'false'), ('voice', 'false', 'true'), ('voice', 'true', 'true'), ('road', 'false', 'false'), ('road', 'false', 'true'), ('road', 'true', 'false'), ('road', 'true', 'true'))]
-# What an elder's letter, or any that did not come by mail, has no business speaking of.
-MAIL_ONLY = re.compile(r'\b(satellite|megabytes?|operator|antenna)\b', re.I)
+JOURNEYS = [dict(way=way, elder=elder, hasVisitor=visitor, sky=sky) for way, elder, visitor, sky in (
+    ('mail', 'false', 'false', 'true'), ('mail', 'false', 'false', 'false'), ('voice', 'false', 'true', 'false'), ('voice', 'true', 'true', 'false'), ('road', 'false', 'false', 'false'),
+    ('road', 'false', 'true', 'false'), ('road', 'true', 'false', 'false'), ('road', 'true', 'true', 'false'))]
+# What an elder's letter, or any that did not come by mail, has no business speaking of; and what only one that came by satellite has (Radio 0.175.0).
+MAIL_ONLY = re.compile(r'\b(megabytes?|operator|antenna)\b', re.I)
+SKY_ONLY = re.compile(r'\bsatellites?\b', re.I)
 # Facts a letter has only where it asks, or only where it thanks: no line but an ask's own, or a thanks', may use them.
 OWN_SYMBOL = {'asked': 'ask', 'count': 'ask', 'gave': 'thanks', 'helper': 'thanks', 'noted': 'thanks'}
 # The questions that change what a letter is made of. The others only choose among lines, so each is tried alone.
@@ -189,7 +191,9 @@ class JointLetters(Grammar):
                     continue
                 for word, asks, text in rules:
                     if MAIL_ONLY.search(SYMBOL.sub('', text)):
-                        self.assertIn(('way', '==', 'mail'), asks, f'{pack}: {text}')
+                        self.assertTrue({('way', '==', 'mail'), ('sky', '==', 'true')} & set(asks), f'{pack}: {text}')
+                    if SKY_ONLY.search(SYMBOL.sub('', text)):
+                        self.assertIn(('sky', '==', 'true'), asks, f'{pack}: {text}')
 
 
 class JointAsks(Grammar):

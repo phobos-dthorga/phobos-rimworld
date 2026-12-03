@@ -10,7 +10,7 @@
   <PhobosRadioSat_Roofed>The silo needs open sky: something roofs it over.</PhobosRadioSat_Roofed>
   <PhobosRadioSat_CallSign>DO-{NUMBER}</PhobosRadioSat_CallSign>
   <PhobosRadioSat_LaunchedLabel>{CALL} in orbit</PhobosRadioSat_LaunchedLabel>
-  <PhobosRadioSat_Launched>The satellite {CALL} is in orbit. It comes over the same places every lap; select it on the world map to see when it next passes over your homes. If it passes calls on, two stations it is over can talk through it, and satellites in sight of each other pass calls on. If it carries mail, a station's Satellite mail button sends some.</PhobosRadioSat_Launched>
+  <PhobosRadioSat_Launched>The satellite {CALL} is in orbit. It comes over the same places every lap; select it on the world map to see when it next passes over your homes. If it passes calls on, two stations it is over can talk through it, and satellites in sight of each other pass calls on. If it carries mail, a station's Mail and data button sends some.</PhobosRadioSat_Launched>
   <PhobosRadioSat_Hears>Hears now: {PLACES}.</PhobosRadioSat_Hears>
   <PhobosRadioSat_HearsOne>{PLACE} on {BAND} ({MARGIN} dB to spare)</PhobosRadioSat_HearsOne>
   <PhobosRadioSat_HearsMore>and {COUNT} more</PhobosRadioSat_HearsMore>
