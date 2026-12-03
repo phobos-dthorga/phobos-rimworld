@@ -86,6 +86,8 @@ Patches that add features or integrate mods, not fix faults: the factory belts' 
 
 **Crafting mechanoids at Rimefeller's autoclaves** (Patches 0.55.0) is an addition too: Rimefeller files that work under Hauling, which is a choice and not a fault. Two WorkGiverDefs name its `EmptyAutoclave` and `FillAutoclave`; if either name goes, the game reports a missing reference at start-up. It can go if Rimefeller gives crafting mechanoids that work itself, as it does its resource console (`DefExtensions.ResolveReferences`).
 
+**Water at nutrient paste drippers and feeding tubes** (Patches 0.56.0, [record](bed-water.md)) is an addition too: those devices were only ever meant to feed. It finds them by defName, `VNPE_NutrientPasteDripper` and every name beginning `VNPERP_NutrientPasteDripper` or `VNPERP_NutrientPasteFeedingTube`; if a name goes, that device simply gives no water. It can go if either author adds water of their own.
+
 ## How to use this
 
 - **A new patch for another author's fault gets a row here in the same change** (`AGENTS.md`).

@@ -186,6 +186,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Factory Additions](systems/factory.md) (24 Nov 2026): how belts, the output guard, bill repair, generated bills and piped water work now. Living.
 - [Universal hoppers](universal-hoppers.md) (17 Nov 2026): who reads a hopper, the bulk bunker, belts to vehicles, UH1 to UH16. Partly built.
 - [Water tap](water-tap.md) (4 Nov 2026): Dubs Bad Hygiene's bottles and water quality, and the split-stack fix. Built.
+- [Water in bed](bed-water.md) (3 Dec 2026): nutrient paste drippers and feeding tubes give water from Dubs' plumbing. Built, not yet tested in game.
 
 ## Radio
 

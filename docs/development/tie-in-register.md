@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **101 tie-in folders across eight mods** (recounted 3 Dec 2026: Vehicles 32, Patches 28, Factory Additions 16, Framework 10,
-  Medical 7, Farming 1, Radio Framework 6, Water Tap 1; 121 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **102 tie-in folders across eight mods** (recounted 3 Dec 2026: Vehicles 32, Patches 29, Factory Additions 16, Framework 10,
+  Medical 7, Farming 1, Radio Framework 6, Water Tap 1; 122 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -189,6 +189,7 @@ C# lives in `src/PhobosPatches.*`. Rows marked **fault** are in [patches for oth
 | Vanilla Expanded Framework outposts + Vehicle Framework | Refuses founding an outpost from a caravan holding a vehicle (a setting) | C# | `Mods/Outposts` |
 | RimMarket (`forti.rimmarket`) + Vehicle Framework | Aircraft in flight can land to help an ambushed trade convoy, as a ground caravan can (0.54.0; a bridge, not a fault) | C# + language | `Mods/RimMarket` |
 | Rimefeller (`dubwise.rimefeller`) + Biotech (`ludeon.rimworld.biotech`) | Crafting mechanoids load and empty its autoclaves (0.55.0; its two work givers offered again under Crafting through D'thorga Framework's `PhobosMechWork`; an addition, not a fault) | XML | `Mods/Rimefeller` |
+| Vanilla Nutrient Paste Expanded (`vanillaexpanded.vnutriente`) + Dubs Bad Hygiene (`Dubwise.DubsBadHygiene`) | Its drippers, and the drippers and feeding tubes of its Reimagined Progression (`mrhydralisk.vnpereimaginedprogression`, optional), give water from the plumbing through D'thorga Framework's `CompProperties_PhobosBedWater` (0.56.0; an addition, not a fault) | XML | `Mods/NutrientPaste` |
 
 ## Local only, outside the repository
 

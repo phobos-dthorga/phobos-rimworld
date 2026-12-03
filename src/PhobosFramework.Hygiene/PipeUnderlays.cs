@@ -69,11 +69,14 @@ public static class DubsPipes
 
 /// <summary>
 /// Gives a building its own Dubs Bad Hygiene plumbing beneath it (<see cref="CompPhobosPipeUnderlay"/>), so the pipes either side of
-/// it join through it. It has no fields. It lives in the Framework's Dubs Bad Hygiene assembly, so add it in a patch that runs only
+/// it join through it. It lives in the Framework's Dubs Bad Hygiene assembly, so add it in a patch that runs only
 /// with Dubs Bad Hygiene active, as our electrolyser, safety shower and conveyor oven do.
 /// </summary>
 public class CompProperties_PhobosPipeUnderlay : CompProperties
 {
+    /// <summary>For a building whose only use for water is drinking: nothing is laid while Dubs' thirst is off (Framework 0.420.0).</summary>
+    public bool onlyWithThirst;
+
     public CompProperties_PhobosPipeUnderlay() => compClass = typeof(CompPhobosPipeUnderlay);
 }
 
@@ -88,6 +91,7 @@ public class CompPhobosPipeUnderlay : ThingComp
     void Lay()
     {
         if (PlumbingFeed.LiteMode || !parent.Spawned) return;
+        if (((CompProperties_PhobosPipeUnderlay)props).onlyWithThirst && !DubsBadHygiene.Settings.ThirstNeed) return;
         Map map = parent.Map;
         int before = underlay.Changes;
         // Once, for a building saved before Framework 0.108.0: the hidden pipe its earlier versions laid, orphaned by 0.107.0's loading fault, is taken back.

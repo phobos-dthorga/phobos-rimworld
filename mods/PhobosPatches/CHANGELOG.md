@@ -21,6 +21,28 @@ says the owner tested it.
   page for this mod. The README and the Workshop draft now name the owner's later passes and the C-17. Nothing in play changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.56.0] - 2026-12-03 - Draft
+
+Nutrient paste drippers and feeding tubes give water
+
+### Added
+
+- **Nutrient paste drippers and feeding tubes also give water** (the owner's request of 3 Dec 2026), with Vanilla Nutrient Paste Expanded,
+  Dubs Bad Hygiene and its thirst on. Whoever one feeds is given a drink back to full when their thirst falls below 75%, asleep or awake, so
+  nobody in bed gets up for water and no carer has to bring it. **Lay plumbing with a water tower up to each**: it gets hidden plumbing
+  beneath it. It needs power, and works with the paste run out. Covers every dripper and feeding tube of Reimagined Progression. Not yet
+  tested in game: rows 1167 to 1169.
+
+### Compatibility and limits
+
+- **Needs D'thorga Framework 0.420.0 or later.**
+- Contaminated water is given only to someone parched; untreated water carries its usual small risk of illness at each drink.
+
+### Save compatibility
+
+- Safe to add to a running colony: drippers and tubes already built take it at the next load. Safe to remove; the hidden plumbing beneath
+  them stays as ordinary plumbing.
+
 ## [0.55.0] - 2026-12-03 - Draft
 
 Crafting mechanoids work the autoclaves

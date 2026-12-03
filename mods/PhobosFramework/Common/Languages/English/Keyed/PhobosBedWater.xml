@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Water given to whoever lies in a bed, from Dubs Bad Hygiene's plumbing (Framework 0.420.0; docs/development/bed-water.md). Shown only
+       on a building another mod's patch gives it to, and only while thirst is on. -->
+  <PhobosBedWater_Connected>Drinking water: connected. Whoever lies here is given a drink before they are thirsty.</PhobosBedWater_Connected>
+  <PhobosBedWater_NoPlumbing>Drinking water: none. Lay plumbing with a water tower up to it.</PhobosBedWater_NoPlumbing>
+  <PhobosBedWater_TowersEmpty>Drinking water: none. The water towers on its plumbing are empty.</PhobosBedWater_TowersEmpty>
+  <PhobosBedWater_Contaminated>Drinking water: contaminated. Only someone parched is given it.</PhobosBedWater_Contaminated>
+  <PhobosBedWater_Stat>Drinking water</PhobosBedWater_Stat>
+  <PhobosBedWater_StatValue>From plumbing</PhobosBedWater_StatValue>
+  <PhobosBedWater_StatDesc>Joined to plumbing with a water tower, and with power, it also gives water to whoever lies in the bed: a drink back to full whenever their thirst falls below {LEVEL}, asleep or awake. From parched to full takes {LITRES} L.\n\nIt works whether or not there is anything to feed them. Contaminated water is given only to someone parched, and untreated water carries its usual small risk of illness.</PhobosBedWater_StatDesc>
+</LanguageData>

@@ -251,6 +251,8 @@ D'thorga Patches' assemblies are not on the modders' reference site; each type l
   machines](power-and-machines.md), [framework services](framework-services.md)).
 - The Rimefeller folder uses D'thorga Framework's `WorkGiver_PhobosMechWork` with a `PhobosMechWork` extension: its autoclave work
   (Hauling) is offered again under Crafting, to mechanoids alone ([power, top-up and machines](power-and-machines.md)).
+- The NutrientPaste folder adds D'thorga Framework's `CompProperties_PhobosBedWater` and `CompProperties_PhobosPipeUnderlay` to Vanilla
+  Nutrient Paste Expanded's dripper and to Reimagined Progression's drippers and feeding tubes ([record](../bed-water.md)).
 - Two retired components, `WorldComponent_PhobosStrikeMemory` and `GameComponent_PhobosWarQuestCountdown`, stay public only so old
   saves load; each retires itself on load.
 
@@ -320,7 +322,7 @@ package ID: `potemkinvillager.av8bharrier`, `.mi24hindhelicopter`, `.mongooseatt
 `MK.SpaceshipTurretHull` with `CETeam.CombatExtended`; `CETeam.CombatExtended` (Simple Sidearms by name); `AOBA.Framework`;
 `kazepsi.irbm` (Dubs Rimatomics, RimPacts, Biotech and D'thorga Medical by name); `wowgag.RimPacts`;
 `ninagoblin.visitsettlements`; `OskarPotocki.VFE.Classical`; `andromeda.niceresearchtab`; Vanilla Expanded Framework with Vehicle
-Framework (outposts); `ludeon.rimworld.biotech`; and `dubwise.rimefeller` with Biotech.
+Framework (outposts); `ludeon.rimworld.biotech`; `dubwise.rimefeller` with Biotech; and `vanillaexpanded.vnutriente` with `Dubwise.DubsBadHygiene`.
 
 ## Performance
 

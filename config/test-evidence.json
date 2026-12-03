@@ -415,6 +415,12 @@
       "a better part kept in stock": [{"key": "medical.triage-part-grade", "variant": "better-kept"}],
       "a better part used when there is no other": [{"key": "medical.triage-part-grade", "variant": "better-used"}]
     }},
+    "1167": {"parts": {
+      "someone in a bed is given water by a dripper": [{"key": "hygiene.bed-water", "variant": "Beside"}, {"key": "hygiene.bed-water", "variant": "Bed"}]
+    }},
+    "1168": {"parts": {
+      "the one under a feeding tube is given water": [{"key": "hygiene.bed-water", "variant": "Above"}]
+    }},
     "1036": {"parts": {
       "a crafting mechanoid fills an autoclave": [{"key": "framework.mech-work", "variant": "PhobosPatches_MechsFillAutoclave"}],
       "a crafting mechanoid empties an autoclave": [{"key": "framework.mech-work", "variant": "PhobosPatches_MechsEmptyAutoclave"}]

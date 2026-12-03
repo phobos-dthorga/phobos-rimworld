@@ -16,6 +16,17 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.420.0] - 2026-12-03 - Draft
+
+Water for whoever lies in a bed, for D'thorga Patches 0.56.0. Not yet tested in game.
+
+### For modders
+
+- **A building linked to a bed can give water to whoever lies in it**, from Dubs Bad Hygiene's plumbing: CompProperties_PhobosBedWater, with
+  the thirst it acts below, the litres and whom it reaches. Nothing uses it without D'thorga Patches.
+- CompProperties_PhobosPipeUnderlay takes onlyWithThirst, so nothing is laid while thirst is off.
+- ISteadyLook: a comp looked at every 250 ticks whatever its building does with its own ticks, for a comp added to another author's building.
+
 ## [0.419.0] - 2026-12-03 - Draft
 
 The rules for a partner who disagrees, and for one who is kept waiting (for the radio's joint research, 3 Dec 2026). Not yet tested in game.

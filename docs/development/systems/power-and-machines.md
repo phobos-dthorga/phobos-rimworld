@@ -135,6 +135,15 @@ none, so a pipe touching any side connects and a run passes through.
   trailers](hitches-and-trailers.md).
 - **Older saves convert by themselves**: hidden pieces from early versions are adopted once and renewed.
 
+### Water for whoever lies in a bed
+
+`CompProperties_PhobosBedWater` on a building the game links to beds (`CompProperties_Facility`) gives those in the bed a drink from
+Dubs Bad Hygiene's plumbing, back to full, when their thirst falls below its mark. Contaminated plumbing is for the parched alone, as
+at Dubs' own fixtures; in Dubs' lite mode, which has no pipes, the water is free. It takes its turn from
+`MapComponent_PhobosSteadyLooks`, which looks at each `ISteadyLook` on the map once every 250 ticks, a few each tick, because the
+buildings it was made for pass their own rare tick on only while they have paste. User: D'thorga Patches, for nutrient paste drippers
+and feeding tubes ([record](../bed-water.md)).
+
 ### Building over what lies under the floor
 
 `BuildOver.Blocks` answers whether a building already on a cell stops something of ours being placed there by code. It follows
@@ -211,6 +220,8 @@ All under `src/PhobosFramework/` unless named.
 | `Rules/ResearchRules.cs`, `Rules/SetAsideRule.cs` | The grant decision, gate waits, field-laboratory research; set-aside |
 | `Persistence/PipeUnderlay.cs`, `Rules/UnderlayRule.cs` | The pieces a thing laid; when a vehicle lays them |
 | `src/PhobosFramework.Hygiene/PipeUnderlays.cs`, `PlumbingFeed.cs` | Dubs' pipes beneath buildings; drawing water |
+| `src/PhobosFramework.Hygiene/BedWater.cs`, `Rules/BedWaterRule.cs` | Water for whoever lies in a linked bed |
+| `Environment/MapComponent_PhobosSteadyLooks.cs`, `Rules/SteadyLookRule.cs` | A turn every 250 ticks for a comp whose building may not tick it |
 | `Buildings/BuildOver.cs`, `Buildings/LinksLike.cs` | Building over what lies under the floor; linking like another building |
 | `Bulk/BulkContents.cs`, `BulkPour.cs`, `CompPhobosBulkStore.cs`, `Rules/BulkHoldRule.cs` | Bulk holds, pouring, the building store |
 
@@ -233,6 +244,8 @@ The modders' types, linked to [the reference site](https://phobos-dthorga.github
 - **[`PhobosLinksLikeExtension`][r8]** (`like`, `missingStats`, `onlyStats`).
 - **[`PipeUnderlay`][r9]** for code that lays pieces; `CompProperties_PhobosPipeUnderlay` on a building, in the Dubs Bad Hygiene
   tie-in assembly, which the reference site does not cover (source: `src/PhobosFramework.Hygiene/PipeUnderlays.cs`).
+- **`CompProperties_PhobosBedWater`** (`drinkBelow`, `litresPerFullThirst`, `reach`), in the same tie-in assembly (source:
+  `src/PhobosFramework.Hygiene/BedWater.cs`).
 - **[`BuildOver`][r10]** for code that places buildings.
 - **[`CompProperties_PhobosBulkStore`][r11]** and **[`PhobosBulkGoodsExtension`][r12]**.
 

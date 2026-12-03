@@ -41,6 +41,10 @@ public sealed class PlumbingFeed
         return net.WaterStorage >= litres ? WaterDraw.Flowing : WaterDraw.TowersEmpty;
     }
 
+    /// <summary>Whether a draw of these litres would come from plumbing with a contaminated water tower on it, by Dubs' own test: the one that
+    /// keeps anyone but the desperate from drinking at a fixture (Framework 0.420.0).</summary>
+    public bool Contaminated(Thing building, float litres) => FindNet(building, litres) is { } net && net.IsNetContaminated();
+
     /// <summary>
     /// Draws the water from a net the caller already knows, such as a fixture's own pipe (D'thorga Water Tap's taps, which can adopt
     /// this when next touched), with the same three answers: no net or no tower is no plumbing, too little water is empty towers.

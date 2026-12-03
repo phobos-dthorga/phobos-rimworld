@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    Nutrient paste drippers and feeding tubes give water too (D'thorga Patches 0.56.0, D'thorga Framework 0.420.0; the owner, 3 Dec 2026;
+    docs/development/bed-water.md). Loaded only with Vanilla Nutrient Paste Expanded and Dubs Bad Hygiene. Each device waters exactly whom it
+    feeds, as read in both mods' code on 3 Dec 2026, and gets hidden plumbing beneath it so a pipe against any side joins it. An addition, not a
+    fix of a fault. Not yet tested in game.
+
+    The plain dripper feeds everyone in the bed it is linked to.
+  -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="VNPE_NutrientPasteDripper"]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="VNPE_NutrientPasteDripper"]/comps</xpath>
+      <value>
+        <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosBedWater">
+          <reach>Bed</reach>
+        </li>
+        <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosPipeUnderlay">
+          <onlyWithThirst>true</onlyWithThirst>
+        </li>
+      </value>
+    </match>
+  </Operation>
+
+  <!-- Reimagined Progression's drippers (diluted, simple, fine, lavish) feed only whoever lies with their head beside them. They do not take the
+       plain dripper's comps, so they are given their own; without that mod nothing matches. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[starts-with(defName, "VNPERP_NutrientPasteDripper")]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[starts-with(defName, "VNPERP_NutrientPasteDripper")]/comps</xpath>
+      <value>
+        <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosBedWater">
+          <reach>Beside</reach>
+        </li>
+        <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosPipeUnderlay">
+          <onlyWithThirst>true</onlyWithThirst>
+        </li>
+      </value>
+    </match>
+  </Operation>
+
+  <!-- Its feeding tubes stand on the bed and feed only the one person they stand over. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[starts-with(defName, "VNPERP_NutrientPasteFeedingTube")]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[starts-with(defName, "VNPERP_NutrientPasteFeedingTube")]/comps</xpath>
+      <value>
+        <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosBedWater">
+          <reach>Above</reach>
+        </li>
+        <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosPipeUnderlay">
+          <onlyWithThirst>true</onlyWithThirst>
+        </li>
+      </value>
+    </match>
+  </Operation>
+</Patch>

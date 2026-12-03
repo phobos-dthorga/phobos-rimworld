@@ -4,7 +4,7 @@
   <name>D'thorga Patches</name>
   <author>Phobos A. D'thorga</author>
   <url>https://github.com/phobos-dthorga/phobos-rimworld</url>
-  <modVersion>0.55.0</modVersion>
+  <modVersion>0.56.0</modVersion>
   <description>Fixes and patches for other authors' mods, each switched on only while that mod is active. It copies nothing from them. It replaces D'thorga Vehicle Patches and D'thorga Missile Patches: switch those off when you switch this on.
 
 Harrier VTOL Attack Aircraft:
@@ -52,6 +52,10 @@ Mech rechargers draw power by the size of the mech on them, from about 85 W for 
 Rimefeller and Biotech:
 
 Mechanoids that craft also load and empty autoclaves. Before, only a mechanoid that hauls would.
+
+Vanilla Nutrient Paste Expanded and Dubs Bad Hygiene:
+
+Nutrient paste drippers, and Reimagined Progression's feeding tubes, also give water to whoever lies in the bed, once plumbing reaches them.
 
 Vanilla Factions Expanded - Classical:
 
@@ -108,6 +112,9 @@ Community-created content by House D'thorga (also spelt dthorga). Portions of th
     <li>andromeda.niceresearchtab</li>
     <li>Srxf.DeadManSwitch.Legion</li>
     <li>dubwise.rimefeller</li>
+    <li>Dubwise.DubsBadHygiene</li>
+    <li>vanillaexpanded.vnutriente</li>
+    <li>mrhydralisk.vnpereimaginedprogression</li>
   </loadAfter>
   <!-- The two mods this one replaced (7 November 2026). Running either beside it would load the same patches twice. -->
   <incompatibleWith>

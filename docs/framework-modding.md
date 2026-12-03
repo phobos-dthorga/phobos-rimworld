@@ -341,11 +341,25 @@ fills while Defs load. The load line says how many buildings, facilities and sta
   `PlumbingFeed.LiteMode` is true in Dubs' lite mode, which has no plumbing at all. It only reads the plumbing: it is deliberately not
   one of Dubs' own pipe comps, which delete the plumbing under a building (on load too) and would leave gaps in the player's runs if a
   D'thorga mod were removed. D'thorga Factory Additions' machines and Medical's electrolyser use it.
-- **Pipes beneath a building**: give it `Phobos.Framework.Hygiene.CompProperties_PhobosPipeUnderlay` (no fields). Every cell of its
+- **Pipes beneath a building**: give it `Phobos.Framework.Hygiene.CompProperties_PhobosPipeUnderlay` (one optional field, `onlyWithThirst`: lay
+  nothing while Dubs' thirst is off, for a building whose only use for water is drinking). Every cell of its
   footprint that has no pipe gets Dubs' **hidden** plumbing, so a pipe touching any side connects and a run passes through. It never
   touches a pipe it did not lay; a piece the player removes is not laid again while the building stands; the pieces it lays give
   nothing back when taken apart; in lite mode it lays nothing; and if the mod is ever removed, what is left is ordinary hidden pipe. A
   save from before it converts at the building's next load. The service underneath is `Phobos.Framework.Persistence.PipeUnderlay`.
+- **Water for whoever lies in a bed** (Framework 0.420.0): give a building that is linked to beds (the game's `CompProperties_Facility`)
+  `Phobos.Framework.Hygiene.CompProperties_PhobosBedWater`, beside the pipes above. Below `drinkBelow` (0.75) someone in the bed is given a
+  drink back to full, at `litresPerFullThirst` (1.5) for a whole thirst, while the building has power, if it needs any. `reach` says whom:
+  `Bed` (everyone in the linked bed), `Beside` (a head against its side) or `Above` (the one it stands over). It does nothing while thirst
+  is off, and needs no tick of its own building's.
+
+  ```xml
+  <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosBedWater"><reach>Beside</reach></li>
+  <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosPipeUnderlay"><onlyWithThirst>true</onlyWithThirst></li>
+  ```
+- **A comp of yours on another author's building** can implement `Phobos.Framework.Environment.ISteadyLook` and join
+  `MapRegistry<ISteadyLook>` as it spawns (and leave it as it despawns): its map looks at it once every 250 ticks, whatever the building does
+  with its own ticks. This part is in the core and needs no Dubs Bad Hygiene.
 - **Vehicles** lay the same while parked: see [pipes beneath a vehicle](vehicle-systems-modding.md#pipes-beneath-a-vehicle).
 
 [Pipes and conduits beneath our things](development/archive/network-underlays.md) has the design, the owner's rules and every thing of ours
