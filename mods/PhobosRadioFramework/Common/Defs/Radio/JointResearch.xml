@@ -17,7 +17,17 @@
     What they ask for, and how they thank for it, comes from the kind of ask (JointAsks.xml, since 0.165.0): [ask] with [asked] and [count], and [thanks] with
     [gave]. The questions for those are asks, again (they asked before and still wait), hasThanks, and learnt (their own doctor or mechanic is the better for
     the finished project; only then may a line use [role]).
+
+    Since 0.171.0 a researcher also writes first (r_first), asks whether anybody is there (r_quiet) and closes the file (r_shut), and a letter may bring no notes but only
+    thanks for something they had asked for of their own accord (r_letter with notes==false). Each manner has three more parts for these: hello, quiet and shut, which may use
+    [time], how long they have heard nothing. A line that speaks of notes or papers that came with the letter must ask notes==true.
   -->
+  <!-- What a town's researcher asks, and the player may say yes or no to (0.171.0). -->
+  <LetterDef ParentName="CustomChoiceLetterBase">
+    <defName>PhobosRadio_JointOffer</defName>
+    <letterClass>Phobos.Radio.Services.ChoiceLetter_PhobosJointOffer</letterClass>
+  </LetterDef>
+
   <HistoryEventDef>
     <defName>PhobosRadio_JointResearch</defName>
     <label>research done together</label>
@@ -156,11 +166,34 @@ If it is lost, the papers in it are lost. Your own bench work is not: it goes wi
     <defName>PhobosRadio_JointLetter</defName>
     <rulePack>
       <rulesStrings>
-        <li>r_letter(asks==true,done==false)->[opening] [news]\n\n[finding] [remark]\n\n[want]\n\n[closing]</li>
-        <li>r_letter(asks==true,done==true,hasPaper==false)->[opening] [news]\n\n[finding]\n\n[ending] [remark]\n\n[want]\n\n[closing]</li>
-        <li>r_letter(asks==true,done==true,hasPaper==true)->[opening] [news]\n\n[finding]\n\n[ending] [paper]\n\n[want]\n\n[closing]</li>
-        <li>r_letter(asks==false,hasPaper==false)->[opening] [after]\n\n[ending] [remark]\n\n[closing]</li>
-        <li>r_letter(asks==false,hasPaper==true)->[opening] [after]\n\n[ending] [remark]\n\n[paper]\n\n[closing]</li>
+        <li>r_letter(notes==true,asks==true,done==false)->[opening] [news]\n\n[finding] [remark]\n\n[want]\n\n[closing]</li>
+        <li>r_letter(notes==true,asks==true,done==true,hasPaper==false)->[opening] [news]\n\n[finding]\n\n[ending] [remark]\n\n[want]\n\n[closing]</li>
+        <li>r_letter(notes==true,asks==true,done==true,hasPaper==true)->[opening] [news]\n\n[finding]\n\n[ending] [paper]\n\n[want]\n\n[closing]</li>
+        <li>r_letter(notes==true,asks==false,hasPaper==false)->[opening] [after]\n\n[ending] [remark]\n\n[closing]</li>
+        <li>r_letter(notes==true,asks==false,hasPaper==true)->[opening] [after]\n\n[ending] [remark]\n\n[paper]\n\n[closing]</li>
+
+        <!-- With no notes: thanks for what they had asked for. And what they write of their own accord. -->
+        <li>r_letter(notes==false)->[opening] [after]\n\n[owed] [remark]\n\n[closing]</li>
+        <li>r_first->[hello]\n\n[ask]\n\n[promise]\n\n[closing]</li>
+        <li>r_quiet->[quiet]</li>
+        <li>r_shut->[shut]</li>
+
+        <li>owed(favour==true)->You asked for nothing, so I will tell you what you have: the next papers you send will have two of us bent over them, and not one.</li>
+        <li>owed(favour==true)->There is a list here of people who helped when they need not have. It is short. You are on it.</li>
+        <li>owed(favour==true)->I cannot pay you for this. I can read your next papers as if they were my own, and I will.</li>
+        <li>owed(favour==true)->Send me your own work next. I have kept an evening for it already, and I mean to keep another.</li>
+        <li>owed(favour==true)->I told everyone at [town] what you did. When your next papers come, I am to have the good lamp.</li>
+        <li>owed(favour==true)->When your next papers come, I shall begin on them before the washing-up. Nobody here can promise more than that.</li>
+        <li>owed(favour==false)->That makes us even, I think. I had not been counting. I had, a little.</li>
+        <li>owed(favour==false)->Nothing is owed now, on either side. It is a light feeling.</li>
+        <li>owed(favour==false)->So that is settled, and we can talk about the work again whenever you like.</li>
+
+        <li>promise->I have nothing to pay you with, and I know it. But if you ever send me papers of your own, I will remember this when I read them.</li>
+        <li>promise->If you cannot, say so, and we are no worse friends for it. If you can, I shall owe you an evening over your next page.</li>
+        <li>promise->I work harder for people who have worked for me. I am not proud of it, but it is useful to know.</li>
+        <li>promise->There is no hurry, and there is no harm in a no.</li>
+        <li>promise->Say yes or say no. Either is better than my guessing.</li>
+        <li>promise->I would do the same for you. People say that. Try me.</li>
 
         <li>you(hasColonist==true)->[colonist]</li>
         <li>you(hasColonist==false)->colleague</li>
@@ -169,7 +202,7 @@ If it is lost, the papers in it are lost. Your own bench work is not: it goes wi
         <li>news(hasThanks==true)->[journey]\n\n[thanks]</li>
         <li>news(hasThanks==false)->[journey]</li>
         <li>after(hasThanks==true)->[thanks]</li>
-        <li>after(hasThanks==false)->I have kept this short, as the work itself is over.</li>
+        <li>after(hasThanks==false,notes==true)->I have kept this short, as the work itself is over.</li>
         <li>after(hasThanks==false)->There are no figures with this one. It feels odd to send you a page without any.</li>
         <li>after(hasThanks==false)->This is only a letter. I hope that is allowed.</li>
         <li>want(again==false)->[ask]</li>
@@ -282,53 +315,76 @@ If it is lost, the papers in it are lost. Your own bench work is not: it goes wi
     <defName>PhobosRadio_WordsBrisk</defName>
     <rulePack>
       <rulesStrings>
-        <li>opening(trust==0)->[home], this is [researcher] at [town].</li>
-        <li>opening(trust==0)->To [you] at [home]. We have not met. We can do that later.</li>
-        <li>opening(trust==0)->[researcher], [town]. I do the research here. All of it.</li>
-        <li>opening(trust==0)->Papers received, [home]. Let us begin.</li>
+        <li>opening(trust==0,notes==true)->[home], this is [researcher] at [town].</li>
+        <li>opening(trust==0,notes==true)->To [you] at [home]. We have not met. We can do that later.</li>
+        <li>opening(trust==0,notes==true)->[researcher], [town]. I do the research here. All of it.</li>
+        <li>opening(trust==0,notes==true)->Papers received, [home]. Let us begin.</li>
         <li>opening(trust==0)->[you]. You write clearly. Good. So will I.</li>
-        <li>opening(trust==0)->To whoever keeps the bench at [home]: notes follow.</li>
-        <li>opening(trust==1)->[you]. Notes attached.</li>
+        <li>opening(trust==0,notes==true)->To whoever keeps the bench at [home]: notes follow.</li>
+        <li>opening(trust==1,notes==true)->[you]. Notes attached.</li>
         <li>opening(trust==1,way==mail)->[you], quickly, while the satellite is up.</li>
         <li>opening(trust==1,way!=mail)->[you]. Read this before your supper.</li>
-        <li>opening(trust==1)->Good. More papers, [you]. I was running out.</li>
+        <li>opening(trust==1,notes==true)->Good. More papers, [you]. I was running out.</li>
         <li>opening(trust==1)->[you]. I cleared the table when I heard.</li>
         <li>opening(trust==1)->Straight to it, [you].</li>
-        <li>opening(trust==1)->[you]. Three things, in order of use.</li>
+        <li>opening(trust==1,notes==true)->[you]. Three things, in order of use.</li>
         <li>opening(trust==2)->[you], you again. Good.</li>
-        <li>opening(trust==2)->[you]. I saved you the interesting part for last.</li>
+        <li>opening(trust==2,notes==true)->[you]. I saved you the interesting part for last.</li>
         <li>opening(trust==2)->[you]. Yours went to the top of the pile. There is no pile. It would have, though.</li>
-        <li>opening(trust==2)->Old friend. Short letter, long notes.</li>
+        <li>opening(trust==2,notes==true)->Old friend. Short letter, long notes.</li>
         <li>opening(trust==2)->[you]. Sit down first. It is good news.</li>
         <li>opening(trust==2)->[you]. I stopped everything else for this. Do not tell the council.</li>
 
-        <li>remark->Keep the labels short. I lose the long ones.</li>
+        <li>remark(notes==true)->Keep the labels short. I lose the long ones.</li>
         <li>remark->You write a good table.</li>
         <li>remark->Number your pages. I dropped them.</li>
-        <li>remark->More of the same, please. It is going well.</li>
+        <li>remark(notes==true)->More of the same, please. It is going well.</li>
         <li>remark->Do not spend a day on making it neat. I can read it.</li>
-        <li>remark->I work best before anyone is up. So this was mostly me and the rooster.</li>
+        <li>remark(notes==true)->I work best before anyone is up. So this was mostly me and the rooster.</li>
         <li>remark(trust!=0)->You have got faster. So have I.</li>
         <li>remark(trust==2)->I have not said it before, so: this is the best work I do all week.</li>
 
         <li>closing(trust==0)->Back to work.</li>
         <li>closing(trust==0)->That is all.</li>
-        <li>closing(trust==0)->Next round when you are ready.</li>
-        <li>closing(trust==0)->End of notes.</li>
-        <li>closing(trust==0)->Send more.</li>
-        <li>closing(trust==0)->Good start.</li>
+        <li>closing(trust==0,notes==true)->Next round when you are ready.</li>
+        <li>closing(trust==0,notes==true)->End of notes.</li>
+        <li>closing(trust==0,notes==true)->Send more.</li>
+        <li>closing(trust==0,notes==true)->Good start.</li>
         <li>closing(trust==1)->Until the next.</li>
-        <li>closing(trust==1)->Good round. Again.</li>
-        <li>closing(trust==1)->Same again, please.</li>
-        <li>closing(trust==1)->Do not stop now.</li>
+        <li>closing(trust==1,notes==true)->Good round. Again.</li>
+        <li>closing(trust==1,notes==true)->Same again, please.</li>
+        <li>closing(trust==1,notes==true)->Do not stop now.</li>
         <li>closing(trust==1)->Eat something. Then go on.</li>
-        <li>closing(trust==1)->Well done. Next.</li>
+        <li>closing(trust==1,notes==true)->Well done. Next.</li>
         <li>closing(trust==2)->Look after yourself. I need you at that bench.</li>
         <li>closing(trust==2)->Yours. Busy.</li>
         <li>closing(trust==2)->Write soon. Write short. Write, though.</li>
         <li>closing(trust==2)->You know the rest.</li>
         <li>closing(trust==2)->Sleep. Then send me more.</li>
         <li>closing(trust==2)->Your friend, in a hurry.</li>
+
+        <li>hello(trust==0)->[home]. [researcher], [town]. I need something.</li>
+        <li>hello(trust==0)->To [home]. You do research. So do I. A question.</li>
+        <li>hello(trust==0)->You do not know me. [researcher], [town]. This is short.</li>
+
+        <li>hello(trust!=0)->[you]. My turn to write first.</li>
+        <li>hello(trust!=0)->[you]. No papers this time. A question.</li>
+        <li>hello(trust!=0)->[you]. A quick one.</li>
+
+        <li>quiet->[you]. Nothing for [time]. Are you there?</li>
+        <li>quiet->[home]. I have had nothing from you for [time]. A yes or a no would do.</li>
+        <li>quiet->[you]. It has been [time]. I have cleared the bench twice. Write, or say that you will not.</li>
+
+        <li>shut->[you]. I am closing this. The bench is wanted. Begin again when you can.</li>
+        <li>shut->File closed. No hard words. Some disappointment.</li>
+        <li>shut->[home]. I waited. I have stopped. You know where I am.</li>
+
+        <li>opening(notes==false)->[home]. It came. It works.</li>
+        <li>opening(notes==false)->[you]. You said that you would, and you did. That is rare.</li>
+        <li>opening(notes==false)->[you]. This is thanks, and it is short.</li>
+        <li>remark(notes==false)->I had a whole day marked for being stuck. I have used it for something else.</li>
+        <li>closing(notes==false)->That is all I wanted to say.</li>
+        <li>closing(notes==false)->Thank you. Back to work.</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>
@@ -345,36 +401,36 @@ If it is lost, the papers in it are lost. Your own bench work is not: it goes wi
     <defName>PhobosRadio_WordsCareful</defName>
     <rulePack>
       <rulesStrings>
-        <li>opening(trust==0)->Dear [you], we have not met, so I shall be plain about what I am sure of and what I am not.</li>
-        <li>opening(trust==0)->Dear colleague at [home], I have read your papers through twice before writing a word.</li>
-        <li>opening(trust==0)->Dear [you], I hope this is the right way to write to [home]. Please correct me if it is not.</li>
-        <li>opening(trust==0)->Dear [you], my name is [researcher]. I keep the notebooks at [town].</li>
-        <li>opening(trust==0)->Dear [you], thank you for trusting a stranger with your figures. I have treated them as if they were mine.</li>
+        <li>opening(trust==0,notes==true)->Dear [you], we have not met, so I shall be plain about what I am sure of and what I am not.</li>
+        <li>opening(trust==0,notes==true)->Dear colleague at [home], I have read your papers through twice before writing a word.</li>
+        <li>opening(trust==0,notes==true)->Dear [you], I hope this is the right way to write to [home]. Please correct me if it is not.</li>
+        <li>opening(trust==0,notes==true)->Dear [you], my name is [researcher]. I keep the notebooks at [town].</li>
+        <li>opening(trust==0,notes==true)->Dear [you], thank you for trusting a stranger with your figures. I have treated them as if they were mine.</li>
         <li>opening(trust==0)->Dear [you], I would rather be slow than wrong, so this has taken me a little time.</li>
-        <li>opening(trust==1)->Dear [you], I have checked each figure before sending.</li>
-        <li>opening(trust==1)->Dear [you], please read the second page before the first. You will see why.</li>
-        <li>opening(trust==1)->Dear [you], your last set was the cleanest yet.</li>
+        <li>opening(trust==1,notes==true)->Dear [you], I have checked each figure before sending.</li>
+        <li>opening(trust==1,notes==true)->Dear [you], please read the second page before the first. You will see why.</li>
+        <li>opening(trust==1,notes==true)->Dear [you], your last set was the cleanest yet.</li>
         <li>opening(trust==1)->Dear [you], I went over this with the lamp turned up.</li>
-        <li>opening(trust==1)->Dear [you], I found one slip of mine from last time. It is put right on page one, where you cannot miss it.</li>
-        <li>opening(trust==1)->Dear [you], everything below was done at least three times.</li>
+        <li>opening(trust==1,notes==true)->Dear [you], I found one slip of mine from last time. It is put right on page one, where you cannot miss it.</li>
+        <li>opening(trust==1,notes==true)->Dear [you], everything below was done at least three times.</li>
         <li>opening(trust==2)->My dear [you], I no longer check your sums. I hope you know what that means.</li>
         <li>opening(trust==2)->My dear [you], I kept this back a night, to be sure it was worthy of yours.</li>
-        <li>opening(trust==2)->My dear [you], I have left one page unfinished. I thought you might like to do it.</li>
+        <li>opening(trust==2,notes==true)->My dear [you], I have left one page unfinished. I thought you might like to do it.</li>
         <li>opening(trust==2)->My dear [you], I was going to apologise for the state of this, and then I remembered who I was writing to.</li>
         <li>opening(trust==2)->My dear [you], I have begun to guess what you will say, and to be pleased when I am wrong.</li>
-        <li>opening(trust==2)->My dear [you], there is one guess in here. I would not send a guess to anyone else.</li>
+        <li>opening(trust==2,notes==true)->My dear [you], there is one guess in here. I would not send a guess to anyone else.</li>
 
-        <li>remark->I have marked in the margin the three places where I may be wrong.</li>
+        <li>remark(notes==true)->I have marked in the margin the three places where I may be wrong.</li>
         <li>remark->Please tell me if my hand is hard to read. I can print.</li>
         <li>remark->I keep a copy of every page you send, in order.</li>
-        <li>remark->Where a number is underlined once I am fairly sure, and twice, quite sure. Nothing is underlined three times.</li>
-        <li>remark->I had someone who knows nothing of the work copy it out again, and compared the two. They agree.</li>
-        <li>remark->If any of this surprises you, please do it again before you believe me.</li>
+        <li>remark(notes==true)->Where a number is underlined once I am fairly sure, and twice, quite sure. Nothing is underlined three times.</li>
+        <li>remark(notes==true)->I had someone who knows nothing of the work copy it out again, and compared the two. They agree.</li>
+        <li>remark(notes==true)->If any of this surprises you, please do it again before you believe me.</li>
         <li>remark(trust!=0)->Your way of setting out a page has become mine. I hope you do not mind.</li>
         <li>remark(trust==2)->I have never worked with anybody I had to explain less to.</li>
 
         <li>closing(trust==0)->With respect, and some hope.</li>
-        <li>closing(trust==0)->Yours, with every figure checked.</li>
+        <li>closing(trust==0,notes==true)->Yours, with every figure checked.</li>
         <li>closing(trust==0)->I remain, carefully, yours.</li>
         <li>closing(trust==0)->With thanks, and apologies for the length.</li>
         <li>closing(trust==0)->Please be patient with me. It is worth it, I am told.</li>
@@ -391,6 +447,28 @@ If it is lost, the papers in it are lost. Your own bench work is not: it goes wi
         <li>closing(trust==2)->Your friend. Quite sure. Underlined twice.</li>
         <li>closing(trust==2)->Yours, and keep warm, and keep copies.</li>
         <li>closing(trust==2)->With all my good wishes, counted and correct.</li>
+
+        <li>hello(trust==0)->Dear colleague at [home], forgive me for writing to you unasked. My name is [researcher], and I look after the notebooks at [town].</li>
+        <li>hello(trust==0)->Dear [you], I have written this letter three times, and this is the shortest. I am [researcher], of [town].</li>
+        <li>hello(trust==0)->Dear colleague at [home], you have not heard of me. I have heard of you, from two people who do not know each other, so I believe it.</li>
+
+        <li>hello(trust!=0)->Dear [you], there is nothing to check in this one. I have only come to ask.</li>
+        <li>hello(trust!=0)->Dear [you], I hope I may ask you for something, this once, without having earned it first.</li>
+        <li>hello(trust!=0)->Dear [you], I looked for the answer everywhere else before I wrote, so that I could say so.</li>
+
+        <li>quiet->Dear [you], it has been [time]. I have gone through my last letter for anything that might have offended you, and found two commas.</li>
+        <li>quiet->Dear [you], there has been no word from [home] for [time]. I expect there is a good reason. I would feel better for knowing it.</li>
+        <li>quiet->Dear [you], after [time] I must ask as plainly as I can: are you well, and do you still want this?</li>
+
+        <li>shut->Dear [you], I have put our papers away, in order, with a ribbon round them. They are easy to take out again.</li>
+        <li>shut->Dear [you], I cannot go on holding the table for this, and I am sorry. I have written the date on the lid, and left room for another.</li>
+        <li>shut->Dear [you], I am closing the file today. I went to the gate once more first, to be sure.</li>
+
+        <li>opening(notes==false)->Dear [you], what you did for us is here, and I have written down the day that it came.</li>
+        <li>opening(notes==false)->Dear [you], I had not let myself count on it, so I was able to be properly surprised.</li>
+        <li>opening(notes==false)->Dear [you], I should like to thank you before I have had time to doubt it.</li>
+        <li>remark(notes==false)->I have told the person who said that you would not answer. I was polite about it.</li>
+        <li>remark(notes==false)->I had written a second letter, in case you said no. It was a nice letter. I have put it away.</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>
@@ -407,22 +485,22 @@ If it is lost, the papers in it are lost. Your own bench work is not: it goes wi
     <defName>PhobosRadio_WordsTalkative</defName>
     <rulePack>
       <rulesStrings>
-        <li>opening(trust==0)->Hello [home]! You would not believe how long it is since anyone sent us papers.</li>
+        <li>opening(trust==0,notes==true)->Hello [home]! You would not believe how long it is since anyone sent us papers.</li>
         <li>opening(trust==0)->Hello, hello, [you] is it? I have so many questions.</li>
-        <li>opening(trust==0)->Hello from [town]! I am [researcher], and I am told I go on a bit. You have been warned.</li>
-        <li>opening(trust==0)->Somebody new! [you], I have told everyone.</li>
+        <li>opening(trust==0,notes==true)->Hello from [town]! I am [researcher], and I am told I go on a bit. You have been warned.</li>
+        <li>opening(trust==0,notes==true)->Somebody new! [you], I have told everyone.</li>
         <li>opening(trust==0)->Oh, this is wonderful. A real bench, with real people at it, at [home]. Where are you? No, the work first.</li>
         <li>opening(trust==0)->Dear [you], may I say dear? I have said it now.</li>
         <li>opening(trust==1)->[you]! I was hoping it would be you.</li>
-        <li>opening(trust==1)->[you], sit down with something hot, this is a long one.</li>
+        <li>opening(trust==1,notes==true)->[you], sit down with something hot, this is a long one.</li>
         <li>opening(trust==1)->[you]! Everybody here asks after you now.</li>
         <li>opening(trust==1)->[you], I have been talking to myself about your last page for two days.</li>
-        <li>opening(trust==1)->Good news, [you], and then some more good news, and then a small thing that is not.</li>
+        <li>opening(trust==1,notes==true)->Good news, [you], and then some more good news, and then a small thing that is not.</li>
         <li>opening(trust==1)->There you are, [you]! I had your chair ready, so to speak.</li>
         <li>opening(trust==2,way==mail)->[you], you dear thing, I ran to the station when they said it was yours.</li>
         <li>opening(trust==2,way!=mail)->[you], you dear thing, I ran to the gate when they said it was from you.</li>
         <li>opening(trust==2)->[you]! I told the whole supper table what you found. They clapped. Politely, but they clapped.</li>
-        <li>opening(trust==2)->[you]! I have so much to tell you that I have put the work first, or we should never get to it.</li>
+        <li>opening(trust==2,notes==true)->[you]! I have so much to tell you that I have put the work first, or we should never get to it.</li>
         <li>opening(trust==2)->Dearest [you], the children have drawn you. They have given you wings. I said that was probably right.</li>
         <li>opening(trust==2)->[you]! I was in the middle of a sentence to you when yours arrived, so let me finish it.</li>
         <li>opening(trust==2)->[you], my favourite person I have never seen!</li>
@@ -444,7 +522,7 @@ If it is lost, the papers in it are lost. Your own bench work is not: it goes wi
         <li>closing(trust==0)->Yours, and already thinking of what to say next.</li>
         <li>closing(trust==0)->Waving, from [town].</li>
         <li>closing(trust==1)->With love from all of us and the dog.</li>
-        <li>closing(trust==1)->There is more, but the page has ended.</li>
+        <li>closing(trust==1,notes==true)->There is more, but the page has ended.</li>
         <li>closing(trust==1)->Tell me everything next time. Leave nothing out.</li>
         <li>closing(trust==1,way==mail)->Everyone says hello. I have left the names off, or it would be another megabyte.</li>
         <li>closing(trust==1,way!=mail)->Everyone says hello. I have left the names off, or we should be here until morning.</li>
@@ -457,6 +535,26 @@ If it is lost, the papers in it are lost. Your own bench work is not: it goes wi
         <li>closing(trust==2)->I will stop now. I will not stop. I have stopped.</li>
         <li>closing(trust==2)->Till the next one, and I am counting.</li>
         <li>closing(trust==2)->All my love, and the twins wave too.</li>
+
+        <li>hello(trust==0)->Hello [home]! You do not know me, and I am about to ask you for something. Is that not dreadful? I am [researcher], at [town].</li>
+        <li>hello(trust==0)->Hello! I have wanted to write to you for weeks and had no reason to, and now I have one!</li>
+        <li>hello(trust==0)->Dear people of [home], everybody who comes through here says how clever you are, so you have only yourselves to blame for this.</li>
+
+        <li>hello(trust!=0)->[you]! It is only me, and I want something!</li>
+        <li>hello(trust!=0)->[you], I could not wait for you to send something, so here I am.</li>
+        <li>hello(trust!=0)->[you]! No tables this time, just me, with my hand out.</li>
+
+        <li>quiet->[you]? It has been [time]! I have told everybody that you are only busy, and now they ask me every morning.</li>
+        <li>quiet->[you], are you there? Is it the weather? Is it us? It has been [time], and I have run out of nice reasons.</li>
+        <li>quiet->Hello? Hello, [home]? I make it [time]. I am not cross. I am a little cross. Mostly I want to know that you are all right.</li>
+
+        <li>shut->[you], they want the table back, and I have no more excuses to give them. I have put your papers in my own room, where nobody will tidy them.</li>
+        <li>shut->Oh, [you]. I have closed it. I said some things about you to the goat, and I take them back.</li>
+        <li>shut->[you], I am stopping here, and I hate stopping. If you ever write again, I shall say that this letter got lost.</li>
+
+        <li>opening(notes==false)->[you], you did it! I told everyone that you would, and I have told them again since.</li>
+        <li>opening(notes==false)->Oh, thank you, [you], thank you, and I shall say it a third time at the end.</li>
+        <li>opening(notes==false)->[you]! It came, it is here, I have it on my lap!</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>
@@ -474,16 +572,16 @@ If it is lost, the papers in it are lost. Your own bench work is not: it goes wi
     <rulePack>
       <rulesStrings>
         <li>opening(trust==0)->To whoever does the work at [home]: so this is what you people do all day.</li>
-        <li>opening(trust==0)->[home]. Your papers arrived. I had nothing else on.</li>
-        <li>opening(trust==0)->I am [researcher]. I am the research department at [town]. I am also the roof committee.</li>
-        <li>opening(trust==0)->[you]. I was told to expect papers from [home]. I was not told to expect good ones.</li>
-        <li>opening(trust==0)->[you]. Somebody here volunteered me for this. I have found out who.</li>
-        <li>opening(trust==0)->To [you], whom I do not know, about a subject nobody here has asked me about in nine years.</li>
+        <li>opening(trust==0,notes==true)->[home]. Your papers arrived. I had nothing else on.</li>
+        <li>opening(trust==0,notes==true)->I am [researcher]. I am the research department at [town]. I am also the roof committee.</li>
+        <li>opening(trust==0,notes==true)->[you]. I was told to expect papers from [home]. I was not told to expect good ones.</li>
+        <li>opening(trust==0,notes==true)->[you]. Somebody here volunteered me for this. I have found out who.</li>
+        <li>opening(trust==0,notes==true)->To [you], whom I do not know, about a subject nobody here has asked me about in nine years.</li>
         <li>opening(trust==1)->[you]. I read it. It was not a waste of my evening.</li>
-        <li>opening(trust==1)->[you]. I looked for a mistake and found only two. One of them was mine.</li>
+        <li>opening(trust==1,notes==true)->[you]. I looked for a mistake and found only two. One of them was mine.</li>
         <li>opening(trust==1)->[you]. Against my better judgement I am enjoying this.</li>
-        <li>opening(trust==1)->[you]. More papers. I shall try to contain myself.</li>
-        <li>opening(trust==1)->[you]. I see you are still alive. So is the project. Both are to your credit.</li>
+        <li>opening(trust==1,notes==true)->[you]. More papers. I shall try to contain myself.</li>
+        <li>opening(trust==1,notes==true)->[you]. I see you are still alive. So is the project. Both are to your credit.</li>
         <li>opening(trust==1)->[you]. I have been accused of smiling at your last page. I deny it.</li>
         <li>opening(trust==2)->[you]. I have started saying "we". Please do not mention it.</li>
         <li>opening(trust==2)->[you]. If you ever stop writing I shall have to talk to the people here.</li>
@@ -519,6 +617,26 @@ If it is lost, the papers in it are lost. Your own bench work is not: it goes wi
         <li>closing(trust==2)->Your friend, according to the form.</li>
         <li>closing(trust==2)->Regards, the good ones. I had been saving them.</li>
         <li>closing(trust==2)->Yours, whatever the weather does to the roof.</li>
+
+        <li>hello(trust==0)->To [home]. I am [researcher], of [town]. I am told that asking for help builds character. Let us see whose.</li>
+        <li>hello(trust==0)->[home]. You have never heard of me. That is about to be spoiled for you.</li>
+        <li>hello(trust==0)->To whoever opens the letters at [home]: I am the research department at [town], and I am stuck. Both are temporary, I am told.</li>
+
+        <li>hello(trust!=0)->[you]. I find that I need something, which is embarrassing for both of us.</li>
+        <li>hello(trust!=0)->[you]. This is not about the work. Try to hide your disappointment.</li>
+        <li>hello(trust!=0)->[you]. I am writing first. Note the date.</li>
+
+        <li>quiet->[you]. It has been [time]. I have begun to enjoy the quiet, so you see that it is serious.</li>
+        <li>quiet->[home]. Not a word for [time]. Either you are all dead or you have found somebody better to write to. I should like to know which to be sorry about.</li>
+        <li>quiet->[you]. People here ask whether I have heard from you. I say that I prefer it this way. After [time], nobody believes me.</li>
+
+        <li>shut->[you]. The file is closed. I closed it quietly, so as not to wake anyone.</li>
+        <li>shut->[you]. I have given our table to the roof committee. The roof committee is me. I shall be looking at it all the same.</li>
+        <li>shut->[you]. That is that, then. I would say that I saw it coming, but I had kept a chair.</li>
+
+        <li>opening(notes==false)->[you]. You were not obliged to do this. I looked for the catch, and there was none. I am still looking.</li>
+        <li>opening(notes==false)->[you]. I asked, and you did it. We have no form for that here.</li>
+        <li>opening(notes==false)->[home]. My thanks. I have had to borrow the word.</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>
@@ -536,29 +654,29 @@ If it is lost, the papers in it are lost. Your own bench work is not: it goes wi
     <defName>PhobosRadio_WordsStoryteller</defName>
     <rulePack>
       <rulesStrings>
-        <li>opening(trust==0)->[home], sit down. I will tell you who I am, and then about the work.</li>
-        <li>opening(trust==0)->To [you], whom I have not met. I am [researcher]. People here bring me what they cannot explain.</li>
+        <li>opening(trust==0,notes==true)->[home], sit down. I will tell you who I am, and then about the work.</li>
+        <li>opening(trust==0,notes==true)->To [you], whom I have not met. I am [researcher]. People here bring me what they cannot explain.</li>
         <li>opening(trust==0)->There was once somebody at [home] who wrote to a stranger. This is the stranger.</li>
         <li>opening(trust==0)->Word from [home] is a new thing in this house. I have given it the good chair.</li>
         <li>opening(trust==0)->My people say never to answer a letter in the rain. The rain has stopped, so: good day to you all at [home].</li>
         <li>opening(trust==0)->I knew somebody from near [home] when I was small. They could whistle through a blade of grass. Can you?</li>
-        <li>opening(trust==1)->[you], I have been waiting to tell you how it came out.</li>
+        <li>opening(trust==1,notes==true)->[you], I have been waiting to tell you how it came out.</li>
         <li>opening(trust==1)->[you], good. The fire is made up. Where did we leave it?</li>
-        <li>opening(trust==1)->Listen, [you]. This one begins badly and ends well.</li>
+        <li>opening(trust==1,notes==true)->Listen, [you]. This one begins badly and ends well.</li>
         <li>opening(trust==1)->[you], your work has become a thing that people here ask me about in the evening.</li>
-        <li>opening(trust==1)->Before the work, [you], a short story. There was a person who did not look in the second jar. That is the story.</li>
+        <li>opening(trust==1,notes==true)->Before the work, [you], a short story. There was a person who did not look in the second jar. That is the story.</li>
         <li>opening(trust==1)->[you], I told your last part to the whole house. They wanted to know who wins.</li>
-        <li>opening(trust==2)->[you], my friend. I have kept the end of it for you.</li>
+        <li>opening(trust==2,notes==true)->[you], my friend. I have kept the end of it for you.</li>
         <li>opening(trust==2)->There you are, [you]. I had begun to tell it to the dog.</li>
         <li>opening(trust==2)->[you], the children play at being you now. One of them is [home], and one of them is the rain.</li>
-        <li>opening(trust==2)->My friend [you], I am old, and you have given me something to get up for. Now, the work.</li>
+        <li>opening(trust==2,notes==true)->My friend [you], I am old, and you have given me something to get up for. Now, the work.</li>
         <li>opening(trust==2)->[you], when they tell the story of this house one day, you are in it already.</li>
         <li>opening(trust==2)->Come in, [you]. That is how we begin with a friend, even when the friend is far away.</li>
 
         <li>remark->There is a story here about a person who measured the river. The river let them.</li>
-        <li>remark->I have told you only the true parts. The other parts are better, and you may have them when you visit.</li>
-        <li>remark->My mother kept all of this in her head. Now it is in yours as well, which is safer.</li>
-        <li>remark->We have a bell here that nobody remembers hanging up. It has nothing to do with your question.</li>
+        <li>remark(notes==true)->I have told you only the true parts. The other parts are better, and you may have them when you visit.</li>
+        <li>remark(notes==true)->My mother kept all of this in her head. Now it is in yours as well, which is safer.</li>
+        <li>remark(notes==true)->We have a bell here that nobody remembers hanging up. It has nothing to do with your question.</li>
         <li>remark->When I was young I thought that old people knew everything. I can tell you now that we know where to look.</li>
         <li>remark->Somebody always asks me how a story ends. I say that it depends who is listening.</li>
         <li>remark(trust!=0)->You have begun to write a little as I talk. I am sorry, and I am pleased.</li>
@@ -568,13 +686,13 @@ If it is lost, the papers in it are lost. Your own bench work is not: it goes wi
         <li>closing(trust==0)->Go well, and tell me what happened next.</li>
         <li>closing(trust==0)->The fire is low, so I will stop.</li>
         <li>closing(trust==0)->May your roof be dry and your figures honest.</li>
-        <li>closing(trust==0)->I have told it as it was.</li>
+        <li>closing(trust==0,notes==true)->I have told it as it was.</li>
         <li>closing(trust==0)->From [researcher], who will be here when you have more.</li>
-        <li>closing(trust==1)->Keep the next part for me.</li>
+        <li>closing(trust==1,notes==true)->Keep the next part for me.</li>
         <li>closing(trust==1)->Go well. People here ask after you now.</li>
         <li>closing(trust==1)->I will hold your place by the fire.</li>
-        <li>closing(trust==1)->Here I stop, at the good part, so that you will write.</li>
-        <li>closing(trust==1)->Sleep well, and count in the morning.</li>
+        <li>closing(trust==1,notes==true)->Here I stop, at the good part, so that you will write.</li>
+        <li>closing(trust==1,notes==true)->Sleep well, and count in the morning.</li>
         <li>closing(trust==1)->May your winter be short.</li>
         <li>closing(trust==2)->Go well, my friend. The house says so too.</li>
         <li>closing(trust==2)->There is always more. That is why I like it.</li>
@@ -582,6 +700,29 @@ If it is lost, the papers in it are lost. Your own bench work is not: it goes wi
         <li>closing(trust==2)->I will say your name tonight with the others.</li>
         <li>closing(trust==2)->Come and hear the rest one day.</li>
         <li>closing(trust==2)->Until the next, and may there always be a next.</li>
+
+        <li>hello(trust==0)->[home], a stranger is at your door. The stranger is [researcher], of [town], and has wiped both feet.</li>
+        <li>hello(trust==0)->There was once a village with a question, and somebody said: there are people at [home] who know such things. So here is the question.</li>
+        <li>hello(trust==0)->I am [researcher]. I do not ask strangers for things. But everybody was a stranger once, and somebody asked.</li>
+
+        <li>hello(trust!=0)->[you], tonight I am the one who comes to your fire.</li>
+        <li>hello(trust!=0)->[you], here is a story without an end. I hope that you have the end.</li>
+        <li>hello(trust!=0)->[you], you have come to me often enough with a question. Move over. It is my turn.</li>
+
+        <li>quiet->[you], there is a story here about somebody who waited [time] for a letter. The children ask me how it ends.</li>
+        <li>quiet->[home], your place by the fire has been empty for [time]. Nobody has sat in it. The dog has thought about it.</li>
+        <li>quiet->When a friend has been quiet for [time], my people say, go and look. I am too old to go and look. So I am asking.</li>
+
+        <li>shut->[you], I have let this fire go out. That is not the end of it. One can always light a fire.</li>
+        <li>shut->Some stories stop in the middle. I have told this one here as far as it goes, and people were sorry.</li>
+        <li>shut->[you], I have waited as long as the story would let me. I have put it away with the others that want an ending.</li>
+
+        <li>opening(notes==false)->[you], I asked at your door, and you did not leave me standing there.</li>
+        <li>opening(notes==false)->Here is a short story, [you]. Somebody asked, and somebody did it. People here like that one.</li>
+        <li>opening(notes==false)->[you], it has come, and it has been passed round the whole house and back to me.</li>
+        <li>remark(notes==false)->I have put it with the things that we show to visitors.</li>
+        <li>closing(notes==false)->Go well, and sleep by a good fire.</li>
+        <li>closing(notes==false)->That is the whole of it. It was a good one, for a short one.</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>
@@ -599,45 +740,45 @@ If it is lost, the papers in it are lost. Your own bench work is not: it goes wi
     <defName>PhobosRadio_WordsFewWords</defName>
     <rulePack>
       <rulesStrings>
-        <li>opening(trust==0)->I am [researcher]. I know about this.</li>
+        <li>opening(trust==0,notes==true)->I am [researcher]. I know about this.</li>
         <li>opening(trust==0)->To [home]. We have talked about your work here.</li>
-        <li>opening(trust==0)->[you]. I do not write often. This is worth it.</li>
-        <li>opening(trust==0)->Good day to [home]. Here is what I know.</li>
-        <li>opening(trust==0)->I was asked if I would help. I said yes.</li>
-        <li>opening(trust==0)->You do not know me, [you]. The work will do for that.</li>
+        <li>opening(trust==0,notes==true)->[you]. I do not write often. This is worth it.</li>
+        <li>opening(trust==0,notes==true)->Good day to [home]. Here is what I know.</li>
+        <li>opening(trust==0,notes==true)->I was asked if I would help. I said yes.</li>
+        <li>opening(trust==0,notes==true)->You do not know me, [you]. The work will do for that.</li>
         <li>opening(trust==1)->[you]. It went well.</li>
         <li>opening(trust==1)->[you]. I thought about it while I walked.</li>
-        <li>opening(trust==1)->Good day, [you]. More.</li>
-        <li>opening(trust==1)->[you]. You did what I said. Good.</li>
-        <li>opening(trust==1)->[you]. I was wrong about one thing. It is put right below.</li>
+        <li>opening(trust==1,notes==true)->Good day, [you]. More.</li>
+        <li>opening(trust==1,notes==true)->[you]. You did what I said. Good.</li>
+        <li>opening(trust==1,notes==true)->[you]. I was wrong about one thing. It is put right below.</li>
         <li>opening(trust==1)->[you]. We use some of this here already.</li>
         <li>opening(trust==2)->[you]. Friend.</li>
         <li>opening(trust==2)->[you]. I was glad.</li>
         <li>opening(trust==2)->Good day, [you]. I have thought about you, and about the work.</li>
-        <li>opening(trust==2)->[you]. I kept this for you and showed it to nobody.</li>
+        <li>opening(trust==2,notes==true)->[you]. I kept this for you and showed it to nobody.</li>
         <li>opening(trust==2)->It is good to hear from you, [you]. That is a long speech, for me.</li>
         <li>opening(trust==2)->[you]. The others say that I talk about you. I have done it twice.</li>
 
-        <li>remark->Do it slowly.</li>
-        <li>remark->I have nothing to add. I have thought about it.</li>
-        <li>remark->Ask, if it is not clear. I will say it again, the same way.</li>
-        <li>remark->We did this before there were words for it.</li>
-        <li>remark->Do not tell me how quick it was. Tell me how it was a month later.</li>
-        <li>remark->I walked out to look at the thing itself. Do that too.</li>
+        <li>remark(notes==true)->Do it slowly.</li>
+        <li>remark(notes==true)->I have nothing to add. I have thought about it.</li>
+        <li>remark(notes==true)->Ask, if it is not clear. I will say it again, the same way.</li>
+        <li>remark(notes==true)->We did this before there were words for it.</li>
+        <li>remark(notes==true)->Do not tell me how quick it was. Tell me how it was a month later.</li>
+        <li>remark(notes==true)->I walked out to look at the thing itself. Do that too.</li>
         <li>remark(trust!=0)->You waste less than you did.</li>
         <li>remark(trust==2)->I do not say this to many people. You may ask me anything.</li>
 
-        <li>closing(trust==0)->That is what I know.</li>
+        <li>closing(trust==0,notes==true)->That is what I know.</li>
         <li>closing(trust==0)->Go well.</li>
-        <li>closing(trust==0)->Use it or do not. It is yours.</li>
-        <li>closing(trust==0)->There is more, if this is not enough.</li>
+        <li>closing(trust==0,notes==true)->Use it or do not. It is yours.</li>
+        <li>closing(trust==0,notes==true)->There is more, if this is not enough.</li>
         <li>closing(trust==0)->I have said it.</li>
         <li>closing(trust==0)->This is from all of us at [town].</li>
         <li>closing(trust==1)->Good work.</li>
         <li>closing(trust==1)->Go well, all of you.</li>
         <li>closing(trust==1)->I will wait for the next.</li>
         <li>closing(trust==1)->Rest. Then go on.</li>
-        <li>closing(trust==1)->You will see that it holds.</li>
+        <li>closing(trust==1,notes==true)->You will see that it holds.</li>
         <li>closing(trust==1)->It is enough for today.</li>
         <li>closing(trust==2)->Go well, friend.</li>
         <li>closing(trust==2)->Come here one day.</li>
@@ -645,6 +786,30 @@ If it is lost, the papers in it are lost. Your own bench work is not: it goes wi
         <li>closing(trust==2)->Keep warm. I mean it.</li>
         <li>closing(trust==2)->What is here is yours.</li>
         <li>closing(trust==2)->I will be here.</li>
+
+        <li>hello(trust==0)->I am [researcher]. I have a question for [home].</li>
+        <li>hello(trust==0)->You do not know me. I ask anyway.</li>
+        <li>hello(trust==0)->Good day to [home]. We need something, and you may have it.</li>
+
+        <li>hello(trust!=0)->[you]. I ask you for something. I do not do it often.</li>
+        <li>hello(trust!=0)->[you]. Today it is I who ask.</li>
+        <li>hello(trust!=0)->Good day, [you]. We need you for something.</li>
+
+        <li>quiet->[you]. It has been [time]. Are you well?</li>
+        <li>quiet->I have looked down the road for [time]. Nobody.</li>
+        <li>quiet->[home]. You have been quiet for [time]. I know about quiet. This is too much.</li>
+
+        <li>shut->[you]. I have stopped waiting.</li>
+        <li>shut->It is enough now. Go well.</li>
+        <li>shut->I have put it away. You may ask for it.</li>
+
+        <li>opening(notes==false)->[you]. It is here. Good.</li>
+        <li>opening(notes==false)->[home]. We asked, and you did it. We will remember.</li>
+        <li>opening(notes==false)->Thank you, [you].</li>
+        <li>remark(notes==false)->We do not forget such things.</li>
+        <li>remark(notes==false)->I showed it to the others. They were quiet. That is good, here.</li>
+        <li>remark(notes==false)->You will be let in here, at any hour.</li>
+        <li>closing(notes==false)->I am glad that we asked.</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>

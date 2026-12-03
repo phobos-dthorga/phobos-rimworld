@@ -97,6 +97,22 @@ public static class RadioDebugActions
     [DebugAction(Category, "Joint research: finish this step by road or voice", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void StepJointJourneys() => Log.Message($"[PhobosRadio] {JointJourneys.StepNow()} round(s) by road or voice moved on.");
 
+    /// <summary>Radio 0.171.0: a town's researcher writes first now, if any could.</summary>
+    [DebugAction(Category, "Joint research: a town writes first", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void JointTownWrites() => Log.Message("[PhobosRadio] " + (JointInitiative.WriteNow() ? "A town has written." : "No town could write: none in reach is free, friendly enough and able to."));
+
+    /// <summary>Radio 0.171.0: whoever waits for the colony asks whether anybody is there; and, pressed again, closes the file.</summary>
+    [DebugAction(Category, "Joint research: towns tire of waiting", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void JointTownsTire() => Log.Message($"[PhobosRadio] {JointInitiative.QuietNow()} town(s) had waited long enough.");
+
+    /// <summary>Radio 0.171.0: every set of notes that could be doubted is, until it is pressed again.</summary>
+    [DebugAction(Category, "Joint research: always disagree (on or off)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void JointAlwaysDoubts()
+    {
+        JointInitiative.AlwaysDoubts = !JointInitiative.AlwaysDoubts;
+        Log.Message("[PhobosRadio] Towns " + (JointInitiative.AlwaysDoubts ? "now doubt every set of notes they can: from the second round on, and never twice running." : "doubt notes by chance again."));
+    }
+
     /// <summary>Radio 0.160.0: writes two letters of every manner, at each degree of trust, to the log, so the words can be read without waiting for them.</summary>
     [DebugAction(Category, "Joint research: log sample letters", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void LogJointLetters() => Log.Message("[PhobosRadio]\n" + JointLetters.Samples(Find.CurrentMap));

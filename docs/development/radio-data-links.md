@@ -14,8 +14,9 @@ owner's hard-core mode. Slices 6 and 7 are not built. **Joint research with frie
 [its mock-up page](#the-joint-research-mock-up) made; **its first slice, J1, is built in 0.160.0**
 ([as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)), **and its second, J2, in 0.161.0** ([as built](#slice-j2-as-built-radio-framework-01610-3-dec-2026)): fields, papers and folders;
 **and its third, J3, in 0.165.0** ([as built](#slice-j3-as-built-radio-framework-01650-3-dec-2026)): what a town asks for, and what its people gain;
-**and its fourth, J4, in 0.168.0** ([as built](#slice-j4-as-built-radio-framework-01680-3-dec-2026)): towns with no radio, and papers by road. None is
-tested in game yet; J5 waits for the owner's word.
+**and its fourth, J4, in 0.168.0** ([as built](#slice-j4-as-built-radio-framework-01680-3-dec-2026)): towns with no radio, and papers by road;
+**and its fifth, J5, in 0.171.0** ([as built](#slice-j5-as-built-radio-framework-01710-3-dec-2026)): what towns do of their own accord. None is
+tested in game yet; rows DL75 to DL80 wait for the owner to pick from.
 
 The owner, 3 December 2026: "I want to explore the idea of adding bitrate, downloads, uploads, etc. to our radio mod for Rimworld but
 I'm not sure how to go about it. What can you suggest along these lines to help me explore how this could possibly work? This is
@@ -271,7 +272,8 @@ the radio's rule: **a picture that is off, or whose thing is not selected, costs
 Recorded on the owner's word of 3 Dec 2026. **DL58 to DL62, DL65 and DL66 are built** (Radio Framework 0.160.0,
 [as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)), **DL63, DL64, DL68 and DL81** (0.161.0, [as built](#slice-j2-as-built-radio-framework-01610-3-dec-2026)),
 **DL67 and DL69** (0.165.0, [as built](#slice-j3-as-built-radio-framework-01650-3-dec-2026)),
-**and DL70 and DL71** (0.168.0, [as built](#slice-j4-as-built-radio-framework-01680-3-dec-2026)); the rest is a proposal. The reasoning, the figures and what was read are in
+**DL70 and DL71** (0.168.0, [as built](#slice-j4-as-built-radio-framework-01680-3-dec-2026)),
+**and DL72 to DL74** (0.171.0, [as built](#slice-j5-as-built-radio-framework-01710-3-dec-2026)); the rest is a proposal. The reasoning, the figures and what was read are in
 [its section](#joint-research-with-friendly-towns). Two more marks are used in this group: **[G]** read from the game's own code for this
 record (build 1.7.9805), **[RC]** read from Research Commission's code and summarised in our words.
 
@@ -291,9 +293,9 @@ record (build 1.7.9805), **[RC]** read from Research Commission's code and summa
 | DL69 | **The town gains too, where it shows** [O: by card]. After a joint project in medicine the town's doctor by radio is better; in making, its mechanic [C: both built] | The project's field → a town's helper | **Lets** the player see the other side gain. **Notices**: every later call for that town's help | C#, read when help is asked | None. **Take**, in slice J3 |
 | DL70 | **Towns with no radio: a visitor relays home** [O: by card]. Tribes and medieval towns keep none [D: `PhobosRadio_KitNone`]. A colonist visiting such a town sits with its elder and relays home over the convoy's own radio [C: convoys' calls are built] | A convoy at a friendly town, in touch with home → rounds by voice, in the fields that town knows | **Lets** every friendly faction take part. **Stops** nothing. **Changes** why a colonist goes visiting. **Notices**: the town, the convoy's radio | C#, with convoys' calls | Low. **Take**, in slice J4 |
 | DL71 | **A round by carrier.** The papers in a storage case, by truck, caravan or drop pod (DL51), where the link is slow. The window says which is quicker ([F10](#what-it-found)) | A round's size, the link's speed, the road → a choice | **Lets** a colony with a poor link still work with a town. **Notices**: whoever robs the caravan | With DL51 | Moderate, as DL51. **Later** |
-| DL72 | **A town writes first.** Its researcher asks for help with the town's own work: bench hours and an ask. In return trust, and a better share next time, never points to keep. A town below a project's level may ask to be taught something the colony has finished (DL42) | The town's interest, goodwill → a letter the player may take up | **Lets** the colony be the one that helps. **Changes** who starts things. **Notices**: the faction | C#, a roll now and then | None. **Later** |
-| DL73 | **Going quiet: the file closes, and a little is lost** [O: by card]. A colony that leaves a round or an ask unanswered for long is warned, then finds the joint project closed | Days with no answer → a warning, then the project closed, a little trust and a little goodwill lost | **Stops** a town being kept waiting for nothing. **Notices**: the researcher, the faction | C#, looked at once a day | Low: seen coming, small. Its own setting, on |
-| DL74 | **A reply can disagree.** Now and then the notes say the two sets of figures do not agree. The player may have the work run again (bench hours, a larger share next round) or let it stand | A roll from the round's seed → a small choice in the letter | **Lets** the letters carry a decision now and then. **Notices**: the researcher | C#, in the reply | None. **Later** |
+| DL72 | **A town writes first.** Its researcher asks for help with the town's own work: bench hours and an ask. In return trust, and a better share next time, never points to keep. A town below a project's level may ask to be taught something the colony has finished (DL42) | The town's interest, goodwill → a letter the player may take up | **Lets** the colony be the one that helps. **Changes** who starts things. **Notices**: the faction | C#, a roll now and then | None. **Built** (0.171.0, [as built](#slice-j5-as-built-radio-framework-01710-3-dec-2026)) |
+| DL73 | **Going quiet: the file closes, and a little is lost** [O: by card]. A colony that leaves a round or an ask unanswered for long is warned, then finds the joint project closed | Days with no answer → a warning, then the project closed, a little trust and a little goodwill lost | **Stops** a town being kept waiting for nothing. **Notices**: the researcher, the faction | C#, looked at once an hour | Low: seen coming, small. Its own setting, on. **Built** (0.171.0, [as built](#slice-j5-as-built-radio-framework-01710-3-dec-2026)) |
+| DL74 | **A reply can disagree.** Now and then the notes say the two sets of figures do not agree. The player may have the work run again (bench hours, a larger share next round) or let it stand | A roll from the round's seed → a small choice in the letter | **Lets** the letters carry a decision now and then. **Notices**: the researcher | C#, in the reply | None. **Built** (0.171.0, [as built](#slice-j5-as-built-radio-framework-01710-3-dec-2026)) |
 | DL75 | **Experiments one site cannot do.** Sounding the HF path between two stations gives a better forecast of openings to that town [C: the HF forecast is built]. Two direction-finders place a hidden transmitter (DL36). Two dishes far apart listen more sharply (DL37) | Two stations' readings → a result that is not research points | **Lets** joint work give something neither side could make. **Notices**: the HF board, the world map | C#, each its own piece | None. **Record only** for now |
 | DL76 | **Review before the last step.** A project nearly done is sent to be checked. It costs a round; a checked project gives the next one in its field a small start [authored] | A finished round → a mark on the field | **Lets** care be worth something. **Changes**: finishing at once or finishing checked | C# | None. **Later** |
 | DL77 | **The research net.** A weekly round on the air where towns say what they are working on [C: nets and schedules are built]. Listening is enough (DL5) | The towns in reach → this season's interests, heard | **Lets** the player find a partner by ear. **Notices**: anyone listening | C#, once a week | None. **Later** |
@@ -671,7 +673,7 @@ game.
 
 | Kind | What the colony does | Size | Built already? |
 | --- | --- | --- | --- |
-| Bench hours | A researcher works some hours on the town's own problem, for nothing of the colony's own | Small | Since J1 |
+| Bench hours | A researcher works some hours on the town's own problem, for nothing of the colony's own | Small | Since J1; since J5 also to run the colony's own work again, or to write up a lesson |
 | A weather log | The home's weather over some days | Middling | The weather net is [C] |
 | A radar picture | Where a radar stands | Middling | The radar picture is [C] |
 | HF soundings | The bands logged over some days | Small | Beacons and the forecast are [C] |
@@ -692,7 +694,7 @@ Stated before anything is built, as the radio's rules ask; **nothing is measured
 | A round | When sent, and when its notes are read in | Two sums and one call to the game |
 | Rounds in flight | Mail's own look, once in 250 ticks [C] | As mail today |
 | A letter | Once, when a reply arrives | One run of the game's grammar |
-| Going quiet | Once a game day | A few numbers a joint project |
+| Going quiet | Once a game hour, as the rest of a joint project is | A few numbers a joint project |
 | A paper's figure, and a folder's list | Only while its window is open | A small drawing |
 
 **Saved:** each joint project (its project, town, rounds, the bench work counted so far, the points given, its ask and its seeds) and, for each
@@ -706,7 +708,7 @@ Graded as `external/phobos-modkit/rules/designs.md` asks; each grade is the agen
 | --- | --- | --- | --- |
 | Joint projects, rounds, letters, papers | Nothing: time on the air | None | One switch for the whole part |
 | A round aboard a satellite that dies, or in a case lost on the road | That round's papers; the bench work stays, and is sent again | Low | The built "Satellites age"; none for a case, which only the player sends |
-| Going quiet (DL73) | The joint project, a little trust or goodwill, seen coming | Low | Its own, on |
+| Going quiet (DL73, built) | The joint project, a quarter of a project's trust and 3 goodwill, seen coming 10 days before | Low | Its own, on |
 | A colonist away for a season (DL78) | A person | **High** | **Off**; record only |
 | Rounds overheard (DL79) | Whatever a hostile faction does with it | **High** | **Off**; record only |
 
@@ -724,7 +726,7 @@ Graded as `external/phobos-modkit/rules/designs.md` asks; each grade is the agen
 
 ### Joint research: an order of slices (agent's lean)
 
-Each waits for the owner's word. **J1 to J4 are built** ("Go ahead with the first slice", then three times "Go ahead with the next slice", 3 Dec 2026 [O]).
+Each waits for the owner's word. **J1 to J5 are built** ("Go ahead with the first slice", then four times "Go ahead with the next slice", 3 Dec 2026 [O]).
 
 | Slice | What | Rows |
 | --- | --- | --- |
@@ -1099,6 +1101,49 @@ DL70 and DL71, with as much of DL51 as they need: rounds by a visitor's voice, r
   road is kept an hour, and a journey's time a day. **Not measured yet.**
 - **Risk** (`designs.md`): moderate by road, as the record said, and only by the player's own hand: a case lost is the town's part of one round. None by voice.
 
+## Slice J5, as built (Radio Framework 0.171.0, 3 Dec 2026)
+
+DL72 to DL74: what a town's researcher does of their own accord. They write first, they disagree, and they give up waiting. **It leans on no relay of its own**: an answer goes as a round does, by mail or
+with a visitor, whose call is [carried by relays](radio-advice-and-relays.md#relays) as before.
+
+| Part | Where | As built |
+| --- | --- | --- |
+| The sums | `src/PhobosFramework/Rules/JointWorkRule.cs` (Framework 0.419.0) | Game-free, tested: whether the figures disagree, when a partner asks and when they close the file, and what that costs in trust |
+| All three behaviours | `Services/JointInitiative.cs` | Who writes and how it comes; offers and their answers; the doubt; whose turn it is |
+| What is asked | `Services/JointAsks.cs`, `Defs/Radio/JointAsks.xml` | The kinds there were, and two new ones: the work run again, and a lesson. Each kind says how often a town asks for it of its own accord |
+| What goes by itself | `JointResearch.ByItself` | A round with no project in it: what they asked for goes up, and only thanks come back |
+| The letters | `JointLetters.cs`, `JointResearch.xml` | Four shapes: an answer, one written first, one that asks whether anybody is there, and the last. `tests/test_joint_letters.py` reads each in every manner, and lets no letter without notes speak of them |
+| The choice | `ChoiceLetter_PhobosJointOffer`, `UI/Window_JointResearch.cs` | Two answers in the letter, the same two in the window, and a third to think it over |
+
+**The figures, all authored** [A]: one letter every 12 to 24 days from all towns together; an offer stands for 6 days; somebody who knows the colony writes three times as often; 4 hours at the bench; help is
+worth a quarter of a project in trust, 4 goodwill and 15 points of a hundred in the next share; 15 answers of a hundred disagree; 15 days to be asked, 10 more to a closed file, twice that for a town with no
+radio; a closed file costs a quarter of a project in trust and 3 goodwill.
+
+**The four questions** (`designs.md`):
+
+- **Lets**: the colony be the one that helps, and be asked by people it has never met; a letter carry a decision.
+- **Stops**: a town being kept waiting for ever, and nothing else.
+- **Changes**: who starts things; what a spare hour at the bench is for; whether a project left lying is let go or lost.
+- **Notices outside it**: the faction (goodwill, favours), its doctor or mechanic by radio, whoever stays in the town, and the next project's share.
+
+- **The agent's choices, for the owner to revise** [A]:
+  - **One clock for all towns**, so a large world writes no more often than a small one.
+  - **Only a town with nothing between it and the colony writes**, at goodwill 10 or more, and only to a colony with a research bench in use.
+  - **It is never points to keep**, as the record said: what helping gives is in the next project with them.
+  - **A lesson is one tech level beyond the town's people**, in a field it is good at, and each is asked for once. It makes that faction's helper by radio better, as a project together does.
+  - **A lesson is never the price of notes.** The owner wanted no plain exchange of research, so it is asked for only where nothing is given for it.
+  - **Figures disagree from the second round on, never twice running**, and never when the town has done its part of the project. It takes the place of any other ask, so a letter never asks two things.
+  - **Who was right is even odds, and pays the same**: both know more afterwards.
+  - **Letting it stand is free**, and remembered only in a line of the next letter.
+  - **Time stands still when it is nobody's fault**: papers on their way or with the town, or no way through to a town with a radio. A town with no radio has never had one and waits for people, so there
+    the days count, and are twice as many.
+  - **Any work at all starts the days again**, on the project or on what was asked.
+  - **A closed file keeps the colony's work**, as letting a project go does.
+- **Changed from the record, and why** [A]: going quiet is looked at once an hour and not once a day, because each town worked with is looked at then in any case.
+- **Cost, as built.** With nobody to write, one comparison of two numbers a game hour. When a town is to write, one walk over the towns in reach, every two weeks or so; with none that could, once a
+  day. For each town worked with, once a game hour, whose turn it is. **Not measured yet.**
+- **Risk** (`designs.md`): none for a letter or a doubt. Low for a closed file: small, told ten days before, and with its own setting, on, as the owner chose by card.
+
 ## The cards as put
 
 | Card | Options offered | Chosen |
@@ -1156,7 +1201,7 @@ The last answer says what comes first, not when: building waits for the owner's 
   mod's research; papers through a project's run and the folder for them; and the ten answers in [its cards](#the-cards-on-joint-research).
 - **The agent's, on joint research:** rounds, measured bench work, every figure and its correction after the mock-up, the fields, the checks against abuse, three papers a project, 2% a
   paper, 24 papers a folder, and the order of its slices.
-- **The agent's, in slices J1 to J4:** what their sections list as added, chosen and changed from the record.
+- **The agent's, in slices J1 to J5:** what their sections list as added, chosen and changed from the record.
 - **The agent's, in slice 5:** what its section lists as changed from the card; the levels of 8; four hours of desk work each; the paper; the sizes and the experience.
 
 ## Commands to run again

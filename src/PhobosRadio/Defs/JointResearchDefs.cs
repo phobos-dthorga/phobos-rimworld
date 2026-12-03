@@ -11,11 +11,12 @@ namespace Phobos.Radio;
 /// [time], [weather] and [asked], and ask about trust (0 a stranger, 1 known, 2 a friend), hasColonist, hasThing, cold, hot, high, slow, done and asks. Since
 /// Radio 0.161.0 also [field], for a line that asks inField==true (the project is in a field the town is good at), and hasPaper (its last paper comes with the letter).
 /// Since Radio 0.168.0 way (how the round went: mail, voice or road), elder (the town keeps no radio) and hasVisitor, for a line that uses [visitor] (who sat with them). A
-/// line that speaks of satellites must ask way==mail, and one that speaks of a station, an operator or printing elder==false.</para>
+/// line that speaks of satellites must ask way==mail, and one that speaks of a station, an operator or printing elder==false. Since Radio 0.171.0 notes (there are research notes with the letter, and not only thanks), and
+/// three parts more for each manner: hello (they write first), quiet (they ask whether anybody is there, after [time]) and shut (they close the file).</para>
 /// </summary>
 public class JointMannerDef : Def
 {
-    /// <summary>Their own words: opening, remark and closing, included with every letter's.</summary>
+    /// <summary>Their own words: opening, remark and closing, hello, quiet and shut, included with every letter's.</summary>
     public RulePackDef? words;
     /// <summary>How often a researcher is like this, beside the others.</summary>
     public float commonality = 1f;
@@ -50,6 +51,9 @@ public static class JointResearchDefOf
     public static JobDef PhobosRadio_TakeJointPicture = null!;
     /// <summary>Bench work on the town's own problem: what stands in for any other ask.</summary>
     public static JointAskDef PhobosRadio_AskBench = null!;
+    /// <summary>The same work run again, where the figures do not agree; and the letter that puts an offer to the player (Radio 0.171.0).</summary>
+    public static JointAskDef PhobosRadio_AskCheck = null!;
+    public static LetterDef PhobosRadio_JointOffer = null!;
     /// <summary>Why a faction's goodwill changed: research done together.</summary>
     public static HistoryEventDef PhobosRadio_JointResearch = null!;
 

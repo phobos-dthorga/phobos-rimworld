@@ -29,9 +29,20 @@ public sealed class JointAsk : IExposable
     /// <summary>What was seen while a log was kept, and for how many hours.</summary>
     public Dictionary<string, int> seen = new();
 
+    // Since Radio 0.171.0 (JointInitiative).
+    /// <summary>Asked, and the player has not said yes: nothing is done about it, and it is gone at <see cref="until"/>, in game ticks.</summary>
+    public bool offered;
+    public int until;
+    /// <summary>They asked for it of their own accord, and not in return for notes.</summary>
+    public bool first;
+    /// <summary>Of figures that did not agree: they were let stand; or they were run again, and the colony's were the right ones.</summary>
+    public bool stood, ours;
+    /// <summary>What they ask to be taught.</summary>
+    public ResearchProjectDef? lesson;
+
     public bool Met => done >= need;
-    /// <summary>The next round waits for it.</summary>
-    public bool Holds => !Met && rounds >= (def?.patience ?? 0);
+    /// <summary>The next round waits for it. What was asked as a favour holds nothing up.</summary>
+    public bool Holds => !Met && !offered && !first && rounds >= (def?.patience ?? 0);
     public float Part => need <= 0f ? 1f : Mathf.Clamp01(done / need);
     /// <summary>What was seen most while the log was kept; null with nothing.</summary>
     public string? Noted => seen.Count == 0 ? null : seen.MaxBy(pair => pair.Value).Key;
@@ -51,6 +62,12 @@ public sealed class JointAsk : IExposable
         Scribe_Values.Look(ref helper, "PhobosJointAskHelper", "");
         Scribe_Collections.Look(ref seen, "PhobosJointAskSeen", LookMode.Value, LookMode.Value);
         seen ??= new Dictionary<string, int>();
+        Scribe_Values.Look(ref offered, "PhobosJointAskOffered");
+        Scribe_Values.Look(ref until, "PhobosJointAskUntil");
+        Scribe_Values.Look(ref first, "PhobosJointAskFirst");
+        Scribe_Values.Look(ref stood, "PhobosJointAskStood");
+        Scribe_Values.Look(ref ours, "PhobosJointAskOurs");
+        Scribe_Defs.Look(ref lesson, "PhobosJointAskLesson");
     }
 }
 
@@ -71,6 +88,9 @@ public abstract class JointAskWorker
     public abstract string Amount(JointAsk ask, JointPartner partner, float amount);
     /// <summary>What it is, in words.</summary>
     public virtual string Asked(JointAsk ask, JointPartner partner) => Amount(ask, partner, ask.need);
+    /// <summary>It has just been done: what comes of it, in words, after the kind's own; "" for nothing (Radio 0.171.0).</summary>
+    public virtual string Done(JointAsk ask, JointPartner partner) => ask.sample != null ? ""
+        : (partner.project != null ? "PhobosRadioJoint_WithNext" : "PhobosRadioJoint_ByItself").Translate().Resolve();
 }
 
 /// <summary>Hours at a bench on the town's own problem: any home that does research can.</summary>
@@ -83,6 +103,25 @@ public class JointAskBench : JointAskWorker
     }
 
     public override string Amount(JointAsk ask, JointPartner partner, float amount) => JointResearch.HoursText(partner.HomeMap, partner.lastAbout, amount);
+}
+
+/// <summary>The same work run again at a bench, because the two sets of figures do not agree (Radio 0.171.0, DL74).</summary>
+public class JointAskCheck : JointAskBench
+{
+    public override string Done(JointAsk ask, JointPartner partner) => JointInitiative.Checked(partner, ask);
+}
+
+/// <summary>Something the colony has finished, written up at a bench for a town whose people do not know it yet (Radio 0.171.0, DL72).</summary>
+public class JointAskLesson : JointAskBench
+{
+    public override bool Fill(JointAsk ask, JointPartner partner, Map home)
+    {
+        ask.lesson = JointInitiative.Lesson(partner);
+        return ask.lesson != null && base.Fill(ask, partner, home);
+    }
+
+    public override bool Stands(JointAsk ask) => ask.lesson != null;
+    public override string Asked(JointAsk ask, JointPartner partner) => ask.lesson?.label ?? "?";
 }
 
 /// <summary>A log kept for some time: each hour counts while the station works and, where the Def names things, while one of them has power too.</summary>
@@ -230,25 +269,31 @@ public static class JointAsks
 
     // ---- Asking ----
 
-    /// <summary>What they ask for, for notes worth <paramref name="points"/> of bench work in return. <paramref name="saved"/> is what the notes saved, in hours at the bench.</summary>
-    internal static JointAsk New(JointPartner partner, Map home, float points, float saved)
+    /// <summary>
+    /// What they ask for, for notes worth <paramref name="points"/> of bench work in return. <paramref name="saved"/> is what the notes saved, in hours at the bench. With
+    /// <paramref name="first"/> it is in return for nothing: they ask of their own accord (Radio 0.171.0).
+    /// </summary>
+    internal static JointAsk New(JointPartner partner, Map home, float points, float saved, bool first = false)
     {
         bool radio = partner.faction is not { } asking || SettlementRadios.HasRadio(asking);
         var kinds = DefDatabase<JointAskDef>.AllDefsListForReading
-            .Where(kind => kind != partner.lastAsk && kind.leastHoursSaved <= saved && kind.commonality > 0f && (radio || !kind.needsRadio))
-            .Select(kind => (Kind: kind, Weight: kind.commonality * (Suits(kind, partner) ? 1f : Elsewhere))).ToList();
+            .Where(kind => kind != partner.lastAsk && kind.leastHoursSaved <= saved && kind.Commonality(first) > 0f && (radio || !kind.needsRadio))
+            .Select(kind => (Kind: kind, Weight: kind.Commonality(first) * (Suits(kind, partner) ? 1f : Elsewhere))).ToList();
         while (kinds.Count > 0)
         {
             var one = kinds.RandomElementByWeight(each => each.Weight);
             kinds.Remove(one);
             if (Try(one.Kind, partner, home, points) is not { } ask) continue;
             partner.lastAsk = one.Kind;
+            ask.first = first;
             if (Seen.Wants("radio.joint-ask", null, one.Kind.defName))
                 Seen.Note("radio.joint-ask", null, partner.townName + ": " + Asked(partner, ask), one.Kind.defName, new[] { new KeyValuePair<string, double>("need", ask.need) });
             return ask;
         }
         partner.lastAsk = JointResearchDefOf.PhobosRadio_AskBench;
-        return Bench(points);
+        JointAsk bench = Bench(points);
+        bench.first = first;
+        return bench;
     }
 
     static bool Suits(JointAskDef kind, JointPartner partner) =>
@@ -269,6 +314,11 @@ public static class JointAsks
     internal static void Hour(JointPartner partner)
     {
         if (partner.ask is not { } ask || partner.HomeMap is not { } home) return;
+        if (ask.offered)
+        {
+            if (Find.TickManager.TicksGame >= ask.until || ask.def is not { } offered || !offered.Worker.Stands(ask)) JointInitiative.Decline(partner, lapsed: true);
+            return;
+        }
         if (ask.def is not { } def || !def.Worker.Stands(ask))
         {
             string asked = Asked(partner, ask);
@@ -276,7 +326,9 @@ public static class JointAsks
             Messages.Message("PhobosRadioJoint_AskGone".Translate(partner.researcher.Named("RESEARCHER"), asked.Named("ASKED"), LeftText(partner).Named("HOURS")), MessageTypeDefOf.NeutralEvent, historical: false);
             return;
         }
+        float before = ask.done;
         def.Worker.Hour(ask, home);
+        if (ask.done > before) partner.Heard();
         if (ask.Met) Met(partner, "");
     }
 
@@ -288,7 +340,9 @@ public static class JointAsks
         if (helper.Length > 0) ask.helper = helper;
         partner.ask = null;
         partner.met = ask;
+        partner.Heard();
         string text = Words(def.metText, partner, ask);
+        if (def.Worker.Done(ask, partner) is { Length: > 0 } more) text += " " + more;
         RadioLog.Add(RadioLogKind.Diplomacy, text);
         Messages.Message(text, look ?? (LookTargets)new GlobalTargetInfo(partner.town!), MessageTypeDefOf.PositiveEvent, historical: false);
         if (Seen.Wants("radio.joint-ask-done", null, def.defName))
@@ -298,7 +352,7 @@ public static class JointAsks
     // ---- The player's other two answers ----
 
     /// <summary>Whether bench work could be done in its place.</summary>
-    public static bool CanInstead(JointPartner partner) => partner.ask is { } ask && ask.def != JointResearchDefOf.PhobosRadio_AskBench;
+    public static bool CanInstead(JointPartner partner) => partner.ask is { offered: false } ask && ask.def?.Worker is not JointAskBench;
 
     /// <summary>Bench work in its place, worth as much, with what is done of it counted.</summary>
     public static void Instead(JointPartner partner)
@@ -306,13 +360,22 @@ public static class JointAsks
         if (partner.ask is not { } ask || !CanInstead(partner)) return;
         partner.ask = Bench(ask.points, ask.Part);
         partner.ask.rounds = ask.rounds;
+        partner.ask.first = ask.first;
         if (Seen.Wants("radio.joint-ask-instead")) Seen.Note("radio.joint-ask-instead", null, partner.townName + ": " + (ask.def?.label ?? "?"));
     }
+
+    /// <summary>Whether saying no costs anything: an offer not taken up does not, and figures may always be let stand (Radio 0.171.0).</summary>
+    public static bool FreeToRefuse(JointPartner partner) => partner.ask is { offered: true } || JointInitiative.IsCheck(partner.ask);
 
     /// <summary>Turns it down: nothing more is owed, and the town's people think a little less of the colony.</summary>
     public static void Refuse(JointPartner partner)
     {
         if (partner.ask is not { } ask) return;
+        if (FreeToRefuse(partner))
+        {
+            JointInitiative.Decline(partner);
+            return;
+        }
         partner.ask = null;
         int cost = RadioRulesDef.Current.jointAskRefusedGoodwill;
         string text = "PhobosRadioJoint_Refused".Translate(partner.researcher.Named("RESEARCHER"), partner.townName.Named("TOWN"), cost.Named("GOODWILL")).Resolve();
@@ -334,6 +397,9 @@ public static class JointAsks
         if (Seen.Wants("radio.joint-samples", null, how))
             Seen.Note("radio.joint-samples", null, partner.townName + ": " + ask.sample!.label, how, new[] { new KeyValuePair<string, double>("count", count) });
         ask.done += count;
+        // Bringing them is a yes.
+        ask.offered = false;
+        partner.Heard();
         if (ask.Met) Met(partner, helper, look);
         else Messages.Message("PhobosRadioJoint_SamplesPart".Translate(partner.researcher.Named("RESEARCHER"), ask.sample!.label.Named("ASKED"), count.Named("COUNT"), LeftText(partner).Named("LEFT")), look,
             MessageTypeDefOf.PositiveEvent, historical: false);
@@ -395,7 +461,7 @@ public static class JointAsks
     {
         if (!JointResearch.On) return null;
         foreach (JointPartner partner in JointResearch.Partners)
-            if (partner.ask is { Met: false, subject: { Spawned: true } subject } && subject.Map == home && (of == null || of == subject)) return partner;
+            if (partner.ask is { Met: false, offered: false, subject: { Spawned: true } subject } && subject.Map == home && (of == null || of == subject)) return partner;
         return null;
     }
 
@@ -403,7 +469,7 @@ public static class JointAsks
     internal static IEnumerable<Thing> Subjects(Map home)
     {
         foreach (JointPartner partner in JointResearch.Partners)
-            if (partner.ask is { Met: false, subject: { Spawned: true } subject } && subject.Map == home) yield return subject;
+            if (partner.ask is { Met: false, offered: false, subject: { Spawned: true } subject } && subject.Map == home) yield return subject;
     }
 
     // ---- Words ----
@@ -427,6 +493,7 @@ public static class JointAsks
     public static string WaitText(JointPartner partner)
     {
         if (partner.ask is not { def: { } def } ask) return "";
+        if (ask.offered) return Words(def.asksText, partner, ask);
         bool stopped = def.stoppedText.Length > 0 && (partner.HomeMap is not { } home || def.Worker.Stopped(ask, home));
         return Words(stopped ? def.stoppedText : def.waitText, partner, ask);
     }
@@ -440,7 +507,7 @@ public static class JointAsks
         foreach (JointPartner partner in JointResearch.Partners)
         {
             if (partner.HomeMap is not { } home || Try(kind, partner, home, 60f) is not { } ask) continue;
-            partner.ask = ask;
+            partner.ask = JointInitiative.IsCheck(ask) ? JointInitiative.Offer(ask) : ask;
             asked++;
         }
         return asked;

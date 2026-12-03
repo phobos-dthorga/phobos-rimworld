@@ -23,6 +23,7 @@ ASK = re.compile(r'^\s*(\w+)\s*(==|!=)\s*(\w+)\s*$')
 SYMBOL = re.compile(r'\[(\w+)\]')
 A_BEFORE = re.compile(r'\b[Aa]n? \[(thing|project|weather|field|measure|against|asked|gave|noted)\]')
 COMMON = 'PhobosRadio_JointLetter'
+CHECK = 'PhobosRadio_AskCheck'
 TRUSTS = ('0', '1', '2')
 # Facts that may be missing, and the question a line must ask before it uses one.
 ONLY_IF = {'thing': ('hasThing', 'true'), 'colonist': ('hasColonist', 'true'), 'field': ('inField', 'true'), 'role': ('learnt', 'true'),
@@ -35,7 +36,9 @@ MAIL_ONLY = re.compile(r'\b(satellite|megabytes?|operator|antenna)\b', re.I)
 # Facts a letter has only where it asks, or only where it thanks: no line but an ask's own, or a thanks', may use them.
 OWN_SYMBOL = {'asked': 'ask', 'count': 'ask', 'gave': 'thanks', 'helper': 'thanks', 'noted': 'thanks'}
 # The questions that change what a letter is made of. The others only choose among lines, so each is tried alone.
-FRAME = ('asks', 'again', 'done', 'hasPaper', 'hasThanks', 'hasColonist', 'learnt')
+FRAME = ('notes', 'asks', 'again', 'done', 'hasPaper', 'hasThanks', 'hasColonist', 'learnt')
+# What they write of their own accord (Radio 0.171.0): nothing has been sent, so no line of these may speak of the work done.
+OWN_WORDS = ('hello', 'promise', 'quiet', 'shut', 'owed')
 PAPER_ONLY_IF = {'thing': ('hasThing', 'true'), 'field': ('hasField', 'true'), 'measure': ('hasField', 'true'), 'against': ('hasField', 'true')}
 
 
@@ -125,13 +128,43 @@ class JointLetters(Grammar):
                 for way, journey in itertools.product(ways, self.journeys(manner)):
                     self.check_resolves(manner, 'r_letter', rules, self.facts - set(OWN_SYMBOL), dict(way, trust=trust, **journey, **dict(zip(FRAME, values))))
 
+    def test_what_a_town_writes_of_its_own_accord_can_be_put_together(self):
+        for root in ('r_first', 'r_quiet', 'r_shut'):
+            self.assertIn(f'"{root}"', CODE.read_text(encoding='utf-8'))
+        facts = self.facts - set(OWN_SYMBOL) - {'project', 'thing', 'field', 'satellite', 'visitor', 'role'}
+        for manner, words in self.manners.items():
+            rules = self.packs[COMMON] + self.packs[words] + [('ask', [], ''), ('thanks', [], '')]
+            for trust, colonist, favour, root in itertools.product(TRUSTS, ('true', 'false'), ('true', 'false'), ('r_first', 'r_quiet', 'r_shut', 'r_letter')):
+                for journey in self.journeys(manner):
+                    state = dict.fromkeys(self.questions, 'false') | journey | dict(trust=trust, hasColonist=colonist, favour=favour, first=str(root == 'r_first').lower(), hasThanks=str(root == 'r_letter').lower())
+                    self.check_resolves(manner, root, rules, facts, state)
+
+    def test_there_is_enough_to_say_with_no_notes_in_it(self):
+        for manner, words in self.manners.items():
+            for trust, journey in itertools.product(TRUSTS, self.journeys(manner)):
+                for part, least in (('opening', 4), ('closing', 4), ('remark', 3)):
+                    lines = [text for word, asks, text in self.packs[words] if word == part and fits(asks, dict(journey, trust=trust, notes='false'))]
+                    self.assertGreaterEqual(len(lines), least, f'{manner}: {part}, trust {trust}, {journey}')
+                for part in ('hello', 'quiet', 'shut'):
+                    self.assertGreaterEqual(len([1 for word, asks, _ in self.packs[words] if word == part and fits(asks, dict(journey, trust=trust))]), 3, f'{manner}: {part}, trust {trust}')
+        for part, favour, least in (('promise', 'false', 6), ('owed', 'true', 6), ('owed', 'false', 3)):
+            self.assertGreaterEqual(len([1 for word, asks, _ in self.packs[COMMON] if word == part and fits(asks, dict(favour=favour))]), least, part)
+
+    def test_only_a_letter_with_notes_speaks_of_the_project(self):
+        for pack, rules in self.packs.items():
+            for word, _, text in rules:
+                if word in OWN_WORDS + ('opening', 'closing', 'remark', 'after'):
+                    self.assertNotIn('[project]', text, pack)
+                if word in OWN_WORDS and word not in ('quiet', 'shut'):
+                    self.assertNotIn('[time]', text, pack)
+
     def test_a_letter_asks_only_where_something_is_asked_and_thanks_only_where_something_was_given(self):
         rules = self.packs[COMMON]
         for word, asks, text in rules:
             if '[thanks]' in text:
                 self.assertIn(('hasThanks', '==', 'true'), asks, text)
             if '[ask]' in text:
-                self.assertIn(('again', '==', 'false'), asks, text)
+                self.assertTrue(('again', '==', 'false') in asks or word == 'r_first', text)
             if '[want]' in text:
                 self.assertIn(('asks', '==', 'true'), asks, text)
 
@@ -139,7 +172,7 @@ class JointLetters(Grammar):
         for manner, words in self.manners.items():
             for trust, journey in itertools.product(TRUSTS, self.journeys(manner)):
                 for part in ('opening', 'closing'):
-                    lines = [text for word, asks, text in self.packs[words] if word == part and fits(asks, dict(journey, trust=trust))]
+                    lines = [text for word, asks, text in self.packs[words] if word == part and fits(asks, dict(journey, trust=trust, notes='true'))]
                     self.assertGreaterEqual(len(lines), 6, f'{manner}: {part}, trust {trust}, {journey}')
 
     def test_there_is_enough_to_say_however_a_round_went(self):
@@ -180,6 +213,15 @@ class JointAsks(Grammar):
         self.assertLessEqual({'PhobosRadio_AskBench', 'PhobosRadio_AskWeather', 'PhobosRadio_AskSamples'}, without)
         self.assertNotIn('PhobosRadio_AskPicture', without)
 
+    def test_figures_that_do_not_agree_are_never_asked_about_by_chance(self):
+        self.assertEqual(('0', '0'), (self.kinds[CHECK].findtext('commonality'), self.kinds[CHECK].findtext('firstCommonality')))
+        # What the colony knows is never the price of notes: a town asks to be taught only when it writes first.
+        lesson = self.kinds['PhobosRadio_AskLesson']
+        self.assertEqual('0', lesson.findtext('commonality'))
+        self.assertGreater(float(lesson.findtext('firstCommonality')), 0)
+        for _, _, text in self.packs[lesson.findtext('words')]:
+            self.assertNotIn('[count]', text)
+
     def test_bench_work_is_always_there_to_fall_back_on(self):
         bench = self.kinds['PhobosRadio_AskBench']
         self.assertIsNone(bench.find('leastHoursSaved'))
@@ -190,9 +232,18 @@ class JointAsks(Grammar):
             asking, thanking = self.packs[kind.findtext('words')], self.packs[kind.findtext('thanks')]
             self.assertEqual({'ask'}, {word for word, _, _ in asking}, name)
             self.assertEqual({'thanks'}, {word for word, _, _ in thanking}, name)
-            self.assertGreaterEqual(len(asking), 6, name)
-            # Enough to thank with when nobody's name and nothing seen is known.
-            self.assertGreaterEqual(len([1 for _, asks, _ in thanking if not asks]), 3, name)
+            # In return for notes, and of their own accord, by each way it can come.
+            first = kind.findtext('firstCommonality')
+            for journey in JOURNEYS:
+                if journey['elder'] == 'true' and kind.findtext('needsRadio') == 'true':
+                    continue
+                if first != '0':
+                    self.assertGreaterEqual(len([1 for _, asks, _ in asking if fits(asks, dict(journey, first='true'))]), 4, f'{name}, first, {journey}')
+                if kind.findtext('commonality') != '0' or first == '0':
+                    self.assertGreaterEqual(len([1 for _, asks, _ in asking if fits(asks, dict(journey, first='false'))]), 6, f'{name}, in return, {journey}')
+            # Enough to thank with when nobody's name and nothing seen is known. Figures that did not agree were let stand, or either side's were right.
+            for stood, ours in (('true', 'false'), ('false', 'true'), ('false', 'false')) if name == CHECK else (('false', 'false'),):
+                self.assertGreaterEqual(len([1 for _, asks, _ in thanking if fits(asks, dict(stood=stood, ours=ours, hasHelper='false', hasNoted='false'))]), 3, f'{name}, {stood}, {ours}')
             for pack, rules in ((name + ' words', asking), (name + ' thanks', thanking)):
                 self.check_lines(pack, rules, self.questions, ONLY_IF)
 
@@ -202,7 +253,7 @@ class JointAsks(Grammar):
                 for word, _, text in rules:
                     for symbol in SYMBOL.findall(text):
                         self.assertEqual(OWN_SYMBOL.get(symbol, word), word, f'{pack}: {text}')
-                        self.assertIn(symbol, self.facts | {w for w, _, _ in packs(DEFS)[COMMON]} | {'opening', 'remark', 'closing', 'ask', 'thanks'}, f'{pack}: {text}')
+                        self.assertIn(symbol, self.facts | {w for w, _, _ in packs(DEFS)[COMMON]} | {'opening', 'remark', 'closing', 'hello', 'quiet', 'shut', 'ask', 'thanks'}, f'{pack}: {text}')
 
 
 class JointPapers(Grammar):

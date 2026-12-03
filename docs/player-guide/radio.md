@@ -1227,6 +1227,7 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 - **Only your own bench work counts.** Progress from a techprint, or research bought some other way, is never sent.
 - **Choose when to send**: untick **Send rounds without asking**, and press **Send a round now** when it suits you.
 - **The letters stay in the window**, up to 40 from each researcher.
+- **A town you keep waiting for long closes the file** (from 0.171.0): see [If you keep a town waiting](#if-you-keep-a-town-waiting-from-01710).
 - Turn it off in mod settings (Calling page, **Research together with friendly towns**). What was under way is kept.
 - Not yet tested in game.
 
@@ -1300,6 +1301,60 @@ for what suits the town's own fields.
 - **Their next letter thanks you**, by name where somebody did it.
 - **Their own people gain as well.** Each medical project you finish together makes that faction's **doctor by radio 2 levels better**, up to 4. Projects in **making and materials** or **engines and
   machines** do the same for its **mechanic**. Point at how well they know you, in the window, to read it.
+- Not yet tested in game.
+
+#### When a town writes to you first (from 0.171.0)
+
+**Every 12 to 24 days one friendly town's researcher may write to you of their own accord**, whether or not you have ever worked together. A letter comes with two answers: **We will help** and
+**Not this time**.
+
+- **They ask for one thing**: about four hours at a bench, a log, a picture, some samples, or **to be taught something you have finished**.
+- **A no costs nothing.** If you do not answer within **6 days** they find another way, and that costs nothing either.
+- **You can answer later**, in the Joint research window, where the same two buttons stand.
+- **Once you have said yes**, do it as you would do [anything else they ask for](#what-a-town-asks-for-in-return-from-01650). Papers you share with them do not wait for it. Changing your mind costs
+  the usual 3 goodwill.
+- **It goes to them by itself when it is ready**: with your next papers if you share a project, or else by satellite, or with somebody of yours who stays there. You can also **pack it for the road**.
+
+| When they have it, you get | How much |
+| --- | --- |
+| They know you better | As much as a quarter of a project together |
+| More in the next papers you share | **15% more**, once |
+| Goodwill | **4** (or [towards a favour](#favours-owed-to-you) at 100) |
+| If you taught them something in medicine, making and materials, or engines and machines | That faction's doctor or mechanic by radio gets better, as after a project together |
+
+- **Who writes**: a town you could share research with, with goodwill 10 or more, and nothing between you just then. One that knows you writes three times as often. Nobody writes to a colony
+  with no powered research bench.
+- **How it comes**: by satellite if one serves you both, or with a traveller if the town is within 60 tiles by land. So towns with no radio write too.
+- **What they ask to be taught** is one step beyond what their people know, and in a field the town is good at. It is never the price of their notes.
+- Not yet tested in game.
+
+#### When their figures and yours do not agree (from 0.171.0)
+
+**Now and then, from the second round on, a letter says that the two sets of figures do not agree.** It comes in place of anything else they would have asked for. You choose:
+
+| Choose | It costs | It gives |
+| --- | --- | --- |
+| **Run it again** | The same bench work as they would have asked for anyway. The next round waits for it | **15% more** in the next round, whoever was right |
+| **Let it stand** | Nothing | Nothing. Their next letter has something to say about it |
+
+- **The notes that came with the letter count either way.**
+- **If you do not choose**, the figures are let stand after 6 days, or when your next papers go.
+- It is as likely to be their slip as yours. The next letter says whose it was.
+- Not yet tested in game.
+
+#### If you keep a town waiting (from 0.171.0)
+
+**A town that shares research with you, or waits for something you said yes to, does not wait for ever.**
+
+1. After **15 days** without a sign of life from you, the researcher writes to ask whether you are still there. The letter says what they wait for, and how long you have left.
+2. After **10 days more** they close the file. You no longer share that project, and you lose **3 goodwill** and a little of how well they know you.
+
+- **Any work you do for it is enough** to start the days again: an hour at the bench on the project, work on what they asked for, sending papers, or reading their notes.
+- **Towns with no radio wait twice as long**: 30 days, and then 20.
+- **These days do not count**: while your papers are on their way or with the town, and while your work is ready but nothing can get through to a town with a radio.
+- **No work is lost.** Your own research keeps its points, bench work not yet sent goes to the next project with them, and so do notes that had come home. You may begin again at once.
+- **To stop without any of this**, let the project go in the window.
+- Turn it off in mod settings (Calling page, **Towns close the file if you go quiet**). Then they wait for ever.
 - Not yet tested in game.
 
 #### Papers, and the folders to keep them in (from 0.161.0)

@@ -29,9 +29,12 @@ Everything is a Def:
   lines may use the round's facts (`[project]`, `[colonist]` and others) and ask about them (`trust==2`, `slow==true`); the Def's summary in the source lists both. Give six openings and six
   closings for each trust. `elder` (0.168.0) keeps a manner to towns with no radio, whose researchers have no other. A line may also ask `way==mail`, `way==voice` or `way==road` (how the round
   went), `elder==true`, and `hasVisitor==true` with the fact `[visitor]` (who sat with them). **A line that speaks of satellites must ask `way==mail`**, and one that speaks of a station or an operator
-  `elder==false`. **What a round is worth** and the rest of its figures are `jointWork`, `jointResearchGoodwillLeast`, `jointResearchGoodwill` and
+  `elder==false`. **From 0.171.0 a manner needs three parts more**: `hello` (they write first), `quiet` (they ask whether anybody is there; it may use `[time]`) and `shut` (they close the file), three lines
+  of each at least. A letter may now bring no notes, only thanks, so **a line that speaks of notes or papers must ask `notes==true`**. With it come `first` (they ask of their own accord), `favour` (thanks
+  for that), `stood` and `ours` (figures that did not agree: let stand, or the colony's were right). **What a round is worth** and the rest of its figures are `jointWork`, `jointResearchGoodwillLeast`, `jointResearchGoodwill` and
   `jointBenchHoursADay` in `RadioRulesDef`. By voice and by road (0.168.0) they are `voiceMostWork` and `voicePointsPerHour` in `jointWork`, and `jointRoadTiles`, `jointElderMostTech` and
-  `jointVisitorLearning`.
+  `jointVisitorLearning`. What a town does of its own accord (0.171.0) is `disagreeChance`, `nextShare`, `favourHours`, `favourTrust`, `quietWarnDays`, `quietCloseDays`, `quietPatient` and `quietTrust` in
+  `jointWork`, and `jointWritesDays`, `jointFavourGoodwill` and `jointQuietGoodwill`.
 - **A field of research** (0.161.0) is a `Phobos.Radio.JointFieldDef`. Its `tests` are what puts a project in it: each has any of `kinds` (`Plant`, `Food`, `Medicine`, `Drug`, `BodyPart`,
   `Surgery`, `Weapon`, `Turret`, `Apparel`, `Power`, `Bench`, `Floor`, `Vehicle`), `categories`, `designations` (architect tabs), `words` (the beginnings of words in a name) and a `weight`.
   Everything a project unlocks goes by every field's tests and the highest sum wins; only where nothing it unlocks says anything do the `words` look at the project's own name and its tab's.
@@ -45,6 +48,9 @@ Everything is a Def:
   `samples` are the categories a town good at it asks for, and its `helperSkill` (`Medicine` or `Construction`) whose help by radio gets better; by how much is `helperLevels` and
   `helperMostLevels` in `jointWork`, and what saying no costs is `jointAskRefusedGoodwill` in `RadioRulesDef`.
   `needsRadio` (0.168.0) keeps it to towns with a radio, and off a round that is read out.
+  `firstCommonality` (0.171.0) is how often it is asked for when a town writes first, as `commonality` unless given. Lines for `ask` that speak of a return, or of papers that came with the letter, must ask
+  `first==false`, and some must be left that do not. `metText` no longer says how it goes to the town: the code adds that. Two more workers came with it: `JointAskCheck` (the work run again) and
+  `JointAskLesson` (something to be taught), and a worker's `Done` may say what came of it.
   **Changed for letters:** a manner's lines use `[asked]` where they used `[hours]`.
 - **What a joint paper says** (0.161.0) is the rule pack `PhobosRadio_JointPaperWords`, with `r_title` and `r_summary`; the comment at the top of `JointPapers.xml` lists its facts and questions.
   When papers are written, and how near counts as together, are `jointPaperFindingsAt`, `jointPaperMethodAt` and `paperReachCells` in `RadioRulesDef`; a paper's start and reading time, and a
@@ -503,7 +509,8 @@ With dev mode on, under **Actions → Phobos Radio**: log the selected pawns' sh
 now, and time one whole coverage pass of the selected station or antenna (it pauses the game while it runs). For joint research: gather
 a round's bench work at once, write sample letters of every manner to the log, list every project's field, make sample papers
 at a cell, have every town worked with ask for a kind you choose, meet what they ask, and
-finish what every round by road or by voice is doing now.
+finish what every round by road or by voice is doing now. From 0.171.0 also: have a town write first, have every
+town that waits for the colony tire of it (once to ask, once more to close the file), and have notes disagree whenever they can.
 
 ## Rebuilding
 

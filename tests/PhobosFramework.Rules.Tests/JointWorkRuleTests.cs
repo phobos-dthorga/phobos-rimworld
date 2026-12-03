@@ -200,4 +200,55 @@ public class JointWorkRuleTests
         Assert.True(plan.Rounds > 0);
         Assert.True(plan.Saves > 0);
     }
+
+    [Fact]
+    public void FiguresDisagreeNowAndThenAndOnlyWhereItCouldHelp()
+    {
+        Assert.True(JointWorkRule.Disagrees(2, false, 100, 0.1, Figures));
+        Assert.False(JointWorkRule.Disagrees(2, false, 100, 0.2, Figures));
+        // Not in the first round, not twice running, and not when they have done their part.
+        Assert.False(JointWorkRule.Disagrees(1, false, 100, 0, Figures));
+        Assert.False(JointWorkRule.Disagrees(5, true, 100, 0, Figures));
+        Assert.False(JointWorkRule.Disagrees(5, false, 0, 0, Figures));
+    }
+
+    [Fact]
+    public void RunningTheWorkAgainGivesMoreThanItCosts()
+    {
+        // The same round twice over: what the check takes at the bench, and what the next one gains by it.
+        double work = 100, cost = JointWorkRule.Ask(work * JointWorkRule.Share(1, Figures, JointWorkRule.Extra(true, true, Figures)), Figures);
+        Assert.True(work * Figures.nextShare > cost, $"{work * Figures.nextShare} for {cost}");
+        Assert.True(JointWorkRule.Share(1, Figures, JointWorkRule.Extra(true, true, Figures) + Figures.nextShare) < 1);
+    }
+
+    [Fact]
+    public void APartnerAsksBeforeTheyCloseTheFile()
+    {
+        Assert.Equal(JointQuiet.Waits, JointWorkRule.Quiet(14.9, null, false, Figures));
+        Assert.Equal(JointQuiet.Asks, JointWorkRule.Quiet(15, null, false, Figures));
+        // However long it has been, they ask first.
+        Assert.Equal(JointQuiet.Asks, JointWorkRule.Quiet(400, null, false, Figures));
+        Assert.Equal(JointQuiet.Waits, JointWorkRule.Quiet(400, 9.9, false, Figures));
+        Assert.Equal(JointQuiet.Closes, JointWorkRule.Quiet(25, 10, false, Figures));
+    }
+
+    [Fact]
+    public void OneUsedToSlowRoadsWaitsTwiceAsLong()
+    {
+        Assert.Equal(JointQuiet.Waits, JointWorkRule.Quiet(29, null, true, Figures));
+        Assert.Equal(JointQuiet.Asks, JointWorkRule.Quiet(30, null, true, Figures));
+        Assert.Equal(JointQuiet.Waits, JointWorkRule.Quiet(45, 15, true, Figures));
+        Assert.Equal(JointQuiet.Closes, JointWorkRule.Quiet(50, 20, true, Figures));
+        Assert.Equal(5, JointWorkRule.QuietLeft(15, true, Figures), 6);
+        Assert.Equal(0, JointWorkRule.QuietLeft(15, false, Figures), 6);
+    }
+
+    [Fact]
+    public void AClosedFileCostsALittleTrustAndNeverAllOfIt()
+    {
+        Assert.Equal(2.75, JointWorkRule.AfterQuiet(12, Figures), 6);
+        Assert.Equal(0.75, JointWorkRule.AfterQuiet(1, Figures), 6);
+        Assert.Equal(0, JointWorkRule.AfterQuiet(0.1, Figures), 6);
+        Assert.True(JointWorkRule.Trust(JointWorkRule.AfterQuiet(12, Figures), Figures) > 0.9);
+    }
 }

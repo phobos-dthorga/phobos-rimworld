@@ -130,6 +130,8 @@ public class RadioSettings : ModSettings
     /// towns"). Nothing but time on the air can be lost, so on.
     /// </summary>
     public bool jointResearch = true;
+    /// <summary>Whether a town kept waiting for long closes the file on joint research (Radio 0.171.0, DL73): small, and asked about first, so on.</summary>
+    public bool jointGoingQuiet = true;
     /// <summary>DX expeditions a year (Radio 0.118.0; the owner's card of 1 Dec 2026: rates as settings, the agent's defaults); 0 for none.</summary>
     public int expeditionsPerYear = 1;
     /// <summary>Contest weekends a year (Radio 0.119.0; the owner's card of 1 Dec 2026), 0 for none.</summary>
@@ -295,6 +297,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref rainFadesMicrowave, "rainFadesMicrowave", true);
         Scribe_Values.Look(ref showMicrowaveBeams, "showMicrowaveBeams", true);
         Scribe_Values.Look(ref jointResearch, "jointResearch", true);
+        Scribe_Values.Look(ref jointGoingQuiet, "jointGoingQuiet", true);
         Scribe_Values.Look(ref expeditionsPerYear, "expeditionsPerYear", 1);
         Scribe_Values.Look(ref contestsPerYear, "contestsPerYear", 4);
         Scribe_Values.Look(ref contestCrowding, "contestCrowding", true);
@@ -390,6 +393,7 @@ public class RadioMod : SettingsBookMod
         Tick("radio.rainFadesMicrowave", "PhobosRadio_SettingRainFadesMicrowave", () => Settings.rainFadesMicrowave, x => Settings.rainFadesMicrowave = x,
             defaults.rainFadesMicrowave);
         Tick("radio.jointResearch", "PhobosRadio_SettingJointResearch", () => Settings.jointResearch, x => Settings.jointResearch = x, defaults.jointResearch);
+        Tick("radio.jointGoingQuiet", "PhobosRadio_SettingJointGoingQuiet", () => Settings.jointGoingQuiet, x => Settings.jointGoingQuiet = x, defaults.jointGoingQuiet);
         Tick("radio.listenersAmbushTraders", "PhobosRadio_SettingListenersAmbushTraders", () => Settings.listenersAmbushTraders,
             x => Settings.listenersAmbushTraders = x, defaults.listenersAmbushTraders);
         Tick("radio.jammingReachesRadios", "PhobosRadio_SettingJammingReachesRadios", () => Settings.jammingReachesRadios,
@@ -580,6 +584,8 @@ public class RadioMod : SettingsBookMod
             "PhobosRadio_SettingForewarningsDesc".Translate());
         // Radio 0.160.0: research together with a town by mail, on until turned off.
         list.Check("PhobosRadio_SettingJointResearch".Translate(), ref s.jointResearch, Defaults.jointResearch, "PhobosRadio_SettingJointResearchDesc".Translate());
+        // Radio 0.171.0 (DL73): the one thing a town does that can cost the colony something, on until turned off.
+        list.Check("PhobosRadio_SettingJointGoingQuiet".Translate(), ref s.jointGoingQuiet, Defaults.jointGoingQuiet, "PhobosRadio_SettingJointGoingQuietDesc".Translate());
         // Radio 0.64.0: the comms console needs the radio's reach (S3), off until turned on.
         list.Check("PhobosRadio_SettingConsoleNeedsReach".Translate(), ref s.consoleNeedsReach, Defaults.consoleNeedsReach,
             "PhobosRadio_SettingConsoleNeedsReachDesc".Translate());

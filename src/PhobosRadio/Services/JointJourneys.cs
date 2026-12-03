@@ -44,7 +44,7 @@ public static class JointJourneys
     public static bool ByRoad(Map home, Settlement town, float mostTiles) => WorldPlaces.SameLayer(home.Tile, town.Tile)
         && Find.WorldGrid.ApproxDistanceInTiles(home.Tile, town.Tile) <= mostTiles && Find.WorldReachability.CanReach(home.Tile, town.Tile);
 
-    static bool ByRoad(Map home, Settlement town) => ByRoad(home, town, RadioRulesDef.Current.jointRoadTiles);
+    internal static bool ByRoad(Map home, Settlement town) => ByRoad(home, town, RadioRulesDef.Current.jointRoadTiles);
 
     /// <summary>The towns a home could share research with: those its mail reaches, those in reach by road, those somebody of the colony's stands in, and those worked with before.</summary>
     public static List<Settlement> Towns(Map home)
@@ -197,6 +197,7 @@ public static class JointJourneys
     {
         round.stage = JointRoundStage.There;
         round.hours = 0f;
+        partner.Heard();
         round.readyAt = Find.TickManager.TicksGame + (int)(TownHours(round) * GenDate.TicksPerHour);
         if (round.way == JointWay.Voice && Seen.Wants("radio.joint-voice", null, "out")) Seen.Note("radio.joint-voice", null, partner.townName + ", " + round.visitor, "out", new[] { new KeyValuePair<string, double>("work", round.work) });
     }

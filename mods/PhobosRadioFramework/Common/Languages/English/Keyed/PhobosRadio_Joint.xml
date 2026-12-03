@@ -3,7 +3,9 @@
   <!-- Research done together with a town (Radio 0.160.0; docs/development/radio-data-links.md, "Joint research with friendly towns"). Agent-authored, for the
        owner's review. The letters' own words are in Defs/Radio/JointResearch.xml, and the papers' in JointPapers.xml. -->
   <PhobosRadio_SettingJointResearch>Research together with friendly towns</PhobosRadio_SettingJointResearch>
-  <PhobosRadio_SettingJointResearchDesc>From a station you can share a research project with the researcher of a friendly town, even one that keeps no radio. The work your own people do at the bench goes to them as working papers: by satellite, read out by a colonist who visits them, or in a case taken there by road. The town works on it and sends back notes worth a part of it. In return they ask for something small: bench work, a log of your weather, a picture, a few samples. Nothing is bought or sold. With this off, nothing more is sent, counted or asked; what was under way is kept.</PhobosRadio_SettingJointResearchDesc>
+  <PhobosRadio_SettingJointResearchDesc>From a station you can share a research project with the researcher of a friendly town, even one that keeps no radio. The work your own people do at the bench goes to them as working papers: by satellite, read out by a colonist who visits them, or in a case taken there by road. The town works on it and sends back notes worth a part of it. In return they ask for something small: bench work, a log of your weather, a picture, a few samples. Now and then one writes to you first, to ask for help or to be taught something. Nothing is bought or sold. With this off, nothing more is sent, counted or asked; what was under way is kept.</PhobosRadio_SettingJointResearchDesc>
+  <PhobosRadio_SettingJointGoingQuiet>Towns close the file if you go quiet</PhobosRadio_SettingJointGoingQuiet>
+  <PhobosRadio_SettingJointGoingQuietDesc>A town that shares research with you, or waits for something you said yes to, writes after 15 days without a sign of life to ask whether you are still there. If it hears nothing for 10 days more, it closes the file: the project is yours alone again, and you lose 3 goodwill and a little of how well they know you. Towns with no radio wait twice as long. Any work you do for them starts the days again, and days on which nothing can get through do not count. No work is lost. With this off, they wait for ever.</PhobosRadio_SettingJointGoingQuietDesc>
 
   <!-- The window. -->
   <PhobosRadioJoint_Button>Joint research</PhobosRadioJoint_Button>
@@ -125,6 +127,46 @@
   <PhobosRadioJoint_HandOver>Hand over samples: {ASKED}</PhobosRadioJoint_HandOver>
   <PhobosRadioJoint_HandOverDesc>Give {RESEARCHER} of {TOWN} the samples they asked for: {ASKED}, up to {LEFT}. They are given, not sold.</PhobosRadioJoint_HandOverDesc>
   <PhobosRadioJoint_HandOverNone>This caravan carries none: {ASKED}.</PhobosRadioJoint_HandOverNone>
+
+  <!-- What they do of their own accord (Radio 0.171.0): they write first, they disagree, they give up waiting. -->
+  <PhobosRadioJoint_WithNext>It goes with your next papers.</PhobosRadioJoint_WithNext>
+  <PhobosRadioJoint_ByItself>It goes to them by itself, as soon as there is a way.</PhobosRadioJoint_ByItself>
+  <PhobosRadioJoint_AboutFirst>They wrote first</PhobosRadioJoint_AboutFirst>
+  <PhobosRadioJoint_AboutOwn>With thanks</PhobosRadioJoint_AboutOwn>
+  <PhobosRadioJoint_AboutQuiet>Are you there?</PhobosRadioJoint_AboutQuiet>
+  <PhobosRadioJoint_AboutClosed>File closed</PhobosRadioJoint_AboutClosed>
+  <PhobosRadioJoint_FirstLabel>{RESEARCHER} writes</PhobosRadioJoint_FirstLabel>
+  <PhobosRadioJoint_FirstMail>{RESEARCHER}, who does the research at {TOWN}, has written to you of their own accord, by satellite.</PhobosRadioJoint_FirstMail>
+  <PhobosRadioJoint_FirstRoad>A traveller has brought you a letter from {RESEARCHER}, who thinks about things at {TOWN}.</PhobosRadioJoint_FirstRoad>
+  <PhobosRadioJoint_FirstGives>If you do it, {RESEARCHER} knows you better and adds {MORE} more to the next papers you share, and their faction thinks better of you: {GOODWILL} goodwill. A no costs nothing.</PhobosRadioJoint_FirstGives>
+  <PhobosRadioJoint_OfferYes>We will help</PhobosRadioJoint_OfferYes>
+  <PhobosRadioJoint_OfferNo>Not this time</PhobosRadioJoint_OfferNo>
+  <PhobosRadioJoint_OfferTip>{RESEARCHER} wrote to you first. Nothing is owed until you say yes.</PhobosRadioJoint_OfferTip>
+  <PhobosRadioJoint_OfferNoTip>Turn it down. It costs nothing.</PhobosRadioJoint_OfferNoTip>
+  <PhobosRadioJoint_FavourTip>You said that you would do this for {RESEARCHER}. Papers you share do not wait for it.</PhobosRadioJoint_FavourTip>
+  <PhobosRadioJoint_OfferDeclined>You have told {RESEARCHER} of {TOWN} that you cannot help this time. They do not mind.</PhobosRadioJoint_OfferDeclined>
+  <PhobosRadioJoint_OfferLapsed>{RESEARCHER} of {TOWN} has found another way, and no longer needs what they wrote to you about.</PhobosRadioJoint_OfferLapsed>
+  <PhobosRadioJoint_LetterOwn>{RESEARCHER} of {TOWN} has what you did for them, and has written to thank you.</PhobosRadioJoint_LetterOwn>
+  <PhobosRadioJoint_Repaid>They know you better for it. {RESEARCHER} will add {MORE} more to the next papers you send.</PhobosRadioJoint_Repaid>
+  <PhobosRadioJoint_Bonus>{RESEARCHER} will add {MORE} more to your next papers, for what you did.</PhobosRadioJoint_Bonus>
+  <PhobosRadioJoint_OwnWaits>What {RESEARCHER} asked for is ready. It goes to {TOWN} with the next satellite that serves you both, or with somebody of yours who stays there. You can also send it by road.</PhobosRadioJoint_OwnWaits>
+  <PhobosRadioJoint_OwnWaitsElder>What {RESEARCHER} asked for is ready. {TOWN} keeps no radio: somebody of yours who stays there can have it read out, or it can go by road.</PhobosRadioJoint_OwnWaitsElder>
+  <PhobosRadioJoint_OwnPackTip>Put it in a case, beside a station. Take it to {TOWN} with a caravan, or send it there as a gift by drop pod or supply run.</PhobosRadioJoint_OwnPackTip>
+  <PhobosRadioJoint_OwnPacked>What {RESEARCHER} of {TOWN} asked for is packed in a case. Take it there with a caravan, or send it there as a gift.</PhobosRadioJoint_OwnPacked>
+  <PhobosRadioJoint_OwnCallOffTip>Stop sending it this way. It is ready to go again at once.</PhobosRadioJoint_OwnCallOffTip>
+  <PhobosRadioJoint_DoubtLabel>{RESEARCHER} disagrees</PhobosRadioJoint_DoubtLabel>
+  <PhobosRadioJoint_CheckYes>Run it again</PhobosRadioJoint_CheckYes>
+  <PhobosRadioJoint_CheckNo>Let it stand</PhobosRadioJoint_CheckNo>
+  <PhobosRadioJoint_CheckTip>The notes that came with it count either way. If you send the next papers without an answer, the figures are let stand.</PhobosRadioJoint_CheckTip>
+  <PhobosRadioJoint_CheckNoTip>Leave the two figures as they are. It costs nothing, and your next papers need not wait.</PhobosRadioJoint_CheckNoTip>
+  <PhobosRadioJoint_Stood>The two figures are let stand. {RESEARCHER} will have something to say about it.</PhobosRadioJoint_Stood>
+  <PhobosRadioJoint_CheckedOurs>Your own figures were right, and the slip is {RESEARCHER}'s. They will add {MORE} more to your next papers.</PhobosRadioJoint_CheckedOurs>
+  <PhobosRadioJoint_CheckedTheirs>{RESEARCHER} was right, and the slip is put right. They will add {MORE} more to your next papers.</PhobosRadioJoint_CheckedTheirs>
+  <PhobosRadioJoint_QuietAsksLabel>{RESEARCHER} asks if you are there</PhobosRadioJoint_QuietAsksLabel>
+  <PhobosRadioJoint_QuietAsks>{RESEARCHER} of {TOWN} has had no sign of life from you for {TIME}. If there is still none in {LEFT}, they will close the file: you no longer share a project, and you lose {GOODWILL} goodwill and a little of how well they know you. Any work you do for it is enough.</PhobosRadioJoint_QuietAsks>
+  <PhobosRadioJoint_QuietWaits>{RESEARCHER} has asked whether you are still there, and closes the file in {LEFT} unless something is done.</PhobosRadioJoint_QuietWaits>
+  <PhobosRadioJoint_QuietClosesLabel>{RESEARCHER} has closed the file</PhobosRadioJoint_QuietClosesLabel>
+  <PhobosRadioJoint_QuietCloses>{RESEARCHER} of {TOWN} has waited long enough. You no longer share a project with them, and nothing is owed: {GOODWILL} goodwill lost, and they know you a little less well. Your own work and any notes of theirs that had come are kept, and you may begin with them again.</PhobosRadioJoint_QuietCloses>
 
   <!-- What the town's own people gain from a project finished together (Radio 0.165.0). -->
   <PhobosRadioJoint_HelperBetter>{FACTION} has {ROLE} who learnt from your work together: their help by radio now counts as {SKILL} {LEVEL}, {MORE} more than it was before you began.</PhobosRadioJoint_HelperBetter>

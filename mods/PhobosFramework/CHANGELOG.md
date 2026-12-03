@@ -16,6 +16,19 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.419.0] - 2026-12-03 - Draft
+
+The rules for a partner who disagrees, and for one who is kept waiting (for the radio's joint research, 3 Dec 2026). Not yet tested in game.
+
+### Added
+
+- **For modders: shared work has rules for when two sets of figures do not agree**, what running the work again gives, and how long a partner waits before they ask and before they close the file.
+  D'thorga Radio Framework 0.171.0 uses them. Nothing in play changes by itself.
+
+### Save compatibility
+
+- Nothing is saved.
+
 ## [0.418.0] - 2026-12-03 - Draft
 
 A mount for a satellite dome on land vehicles and boats, and fittings that are drawn on any vehicle, for D'thorga Radio Framework 0.169.0. Not yet tested in game.

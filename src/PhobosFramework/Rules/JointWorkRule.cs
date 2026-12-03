@@ -42,7 +42,23 @@ public class JointWorkFigures
     /// <summary>The most work one round holds when it is read out by voice, and how much of it is read in an hour, either way (Framework 0.417.0).</summary>
     public float voiceMostWork = 400f;
     public float voicePointsPerHour = 100f;
+    /// <summary>How often a partner's answer finds that the two sets of figures do not agree, and what the next round gains once the work has been run again (Framework 0.419.0).</summary>
+    public float disagreeChance = 0.15f;
+    public float nextShare = 0.15f;
+    /// <summary>What a partner who asked for help of their own asks, in hours at the bench, and what giving it is worth in trust, in projects' worth of work.</summary>
+    public float favourHours = 4f;
+    public float favourTrust = 0.25f;
+    /// <summary>How long a partner waits for a sign of life before they write to ask, and how long after that before they close the file, in days.</summary>
+    public float quietWarnDays = 15f;
+    public float quietCloseDays = 10f;
+    /// <summary>How many times as long one waits who is used to slow roads.</summary>
+    public float quietPatient = 2f;
+    /// <summary>The trust a closed file costs, in projects' worth of work.</summary>
+    public float quietTrust = 0.25f;
 }
+
+/// <summary>What a partner who has heard nothing does about it (Framework 0.419.0).</summary>
+public enum JointQuiet { Waits, Asks, Closes }
 
 /// <summary>What a project would take alone and together, in hours, and how much of it the partner would do.</summary>
 public readonly record struct JointWorkPlan(double HoursAlone, double HoursTogether, double PartnerPoints, int Rounds)
@@ -129,6 +145,27 @@ public static class JointWorkRule
 
     /// <summary>How many levels better a person of theirs is, by the projects finished together in their field (Framework 0.414.0).</summary>
     public static int HelperLevels(int finished, JointWorkFigures figures) => Math.Clamp(finished * figures.helperLevels, 0, figures.helperMostLevels);
+
+    /// <summary>
+    /// Whether a partner's answer finds that the figures do not agree (Framework 0.419.0): now and then, by <paramref name="roll"/> (0 to 1), and only where a next round is to
+    /// come that could gain by it. Never in the first round with them, and never twice running.
+    /// </summary>
+    public static bool Disagrees(int rounds, bool lastTime, double roomAfter, double roll, JointWorkFigures figures) =>
+        rounds > 1 && !lastTime && roomAfter > 0 && roll < figures.disagreeChance;
+
+    /// <summary>What a partner does who has heard nothing for so many days (Framework 0.419.0). They always ask before they close the file, however long it has been.</summary>
+    public static JointQuiet Quiet(double days, double? sinceAsked, bool patient, JointWorkFigures figures)
+    {
+        double times = patient ? Math.Max(1, figures.quietPatient) : 1;
+        if (sinceAsked is { } since) return since >= figures.quietCloseDays * times ? JointQuiet.Closes : JointQuiet.Waits;
+        return days >= figures.quietWarnDays * times ? JointQuiet.Asks : JointQuiet.Waits;
+    }
+
+    /// <summary>The days left before a partner who has asked closes the file.</summary>
+    public static double QuietLeft(double sinceAsked, bool patient, JointWorkFigures figures) => Math.Max(0, figures.quietCloseDays * (patient ? Math.Max(1, figures.quietPatient) : 1) - sinceAsked);
+
+    /// <summary>Projects' worth of work a partner remembers after they closed a file: a little less, also for one who had long known all there is to know.</summary>
+    public static double AfterQuiet(double projectsSent, JointWorkFigures figures) => Math.Max(0, Math.Min(projectsSent, figures.trustProjects) - figures.quietTrust);
 
     /// <summary>
     /// What a project would take alone and together, an hour at a time, with rounds sent as soon as they can be. <paramref name="pointsPerHour"/> is at the

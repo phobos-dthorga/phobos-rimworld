@@ -24,6 +24,34 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.171.0] - 2026-12-03 - Draft
+
+Towns do things of their own accord: they write first, disagree, and give up waiting (slice J5 of joint research). Needs D'thorga Framework 0.419.0. Not yet tested in game.
+
+### Added
+
+- **A town's researcher may write to you first**, every 12 to 24 days, and ask for help: a few hours at a bench, a log, a picture, some samples. **No costs nothing, and so does no answer.** If you do
+  it they know you better, add 15% more to the next papers you share, and their faction thinks better of you (4 goodwill).
+- **A town may ask to be taught something you have finished.** A researcher writes it up at a bench. In medicine, making and machines, that faction's doctor or mechanic by radio gets better for it.
+- **What they asked for goes to them by itself** when you share no project: by satellite, or with somebody of yours who stays there. You can also pack it for the road.
+- **Now and then their figures and yours do not agree.** Have the work run again at a bench, and the next notes are worth 15% more, whoever was right. Or let it stand, which costs nothing. The notes
+  that came with it count either way.
+- **A town kept waiting asks whether you are still there**, after 15 days without a sign of life from you. After 10 days more it closes the file: the project is yours alone again, and you lose 3 goodwill
+  and a little of how well they know you. **No work is lost**, and you may begin again. Towns with no radio wait twice as long. Days on which nothing can get through do not count.
+- **New setting: Towns close the file if you go quiet** (Calling page, on).
+- **For modders:** how often each kind of thing is asked for when a town writes first, and new parts for a researcher's manner. See the modders' page.
+
+### Changed
+
+- **The message that something asked for is ready says how it goes to them.**
+
+The words and every figure are agent-authored and wait for the owner's review.
+
+### Save compatibility
+
+- Safe to add to a running colony. Research under way goes on as it was, and the days of waiting begin when the save is first loaded.
+- Before going back to an older version, answer what a town has asked of its own accord, or let it lapse.
+
 ## [0.170.0] - 2026-12-03 - Draft
 
 The satellite manpack and the satellite dome, with the owner's picked pictures. Not yet tested in game.

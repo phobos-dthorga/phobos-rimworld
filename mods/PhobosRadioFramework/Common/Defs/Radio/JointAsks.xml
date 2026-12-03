@@ -12,7 +12,11 @@
     thanks), which may use [gave]; [helper] in a line that asks hasHelper==true; and [noted] in one that asks hasNoted==true. Both may use [home], [town] and [you]
     as any letter may.
     needsRadio (since 0.168.0) marks what only a town with a radio can make use of, and what cannot be read out by voice.
+    Since 0.171.0 a town may ask of its own accord, in return for nothing: a line that speaks of a return, or of papers that came with the letter, must ask first==false, and
+    firstCommonality is how often a kind is asked for then (as often as in return, unless given). The last two kinds here are of that version: figures that do not agree,
+    whose thanks ask stood (they were let stand) and ours (the colony's were right), and something to be taught.
     The four texts may use {RESEARCHER}, {TOWN}, {ASKED}, {AMOUNT} and {LEFT}, and metText {HELPER} too.
+    When and how it goes to them is said after metText, so metText does not.
 
     To add a kind of log, no code is needed: the class Phobos.Radio.Services.JointAskWatch counts each hour in which the station works and any one of the things
     listed under things has power.
@@ -25,9 +29,9 @@
     <description>Hours at a research bench on a problem of the town's own.</description>
     <workerClass>Phobos.Radio.Services.JointAskBench</workerClass>
     <commonality>2</commonality>
-    <asksText>In return they ask for bench work on a problem of their own: {AMOUNT}. Your researchers do it before their next project work.</asksText>
+    <asksText>They ask for bench work on a problem of their own: {AMOUNT}. Your researchers do it before their next project work.</asksText>
     <waitText>{RESEARCHER} has asked for bench work on a problem of their own: {LEFT} more, by any researcher at a powered bench.</waitText>
-    <metText>{HELPER} has finished the bench work {RESEARCHER} of {TOWN} asked for. It goes with your next papers.</metText>
+    <metText>{HELPER} has finished the bench work {RESEARCHER} of {TOWN} asked for.</metText>
     <words>PhobosRadio_AskBenchWords</words>
     <thanks>PhobosRadio_AskBenchThanks</thanks>
   </Phobos.Radio.JointAskDef>
@@ -35,14 +39,16 @@
     <defName>PhobosRadio_AskBenchWords</defName>
     <rulePack>
       <rulesStrings>
-        <li>ask->In return: we have a problem of our own here, set out on the last pages. [asked] of somebody's time at a bench would move it along.</li>
-        <li>ask->Now it is your turn to help. On the last page is something that has beaten everyone in [town]. Would you give it [asked]?</li>
+        <li>ask(first==false)->In return: we have a problem of our own here, set out on the last pages. [asked] of somebody's time at a bench would move it along.</li>
+        <li>ask(first==false)->Now it is your turn to help. On the last page is something that has beaten everyone in [town]. Would you give it [asked]?</li>
         <li>ask->I would like [asked] of your bench for a question of ours. A second pair of eyes is what it wants, and ours are all the first pair.</li>
-        <li>ask->We have no silver to spend on this and I would not insult you with it. [asked] on our own work, when you can, and we are even.</li>
+        <li>ask(first==false)->We have no silver to spend on this and I would not insult you with it. [asked] on our own work, when you can, and we are even.</li>
         <li>ask->There is a small puzzle at the back, from our workshop. I make it [asked] for somebody like you. It would be a month for us.</li>
         <li>ask->Please look at the figures at the back. They are ours, they are wrong, and nobody here can see why. [asked] should do it.</li>
-        <li>ask->A favour for a favour: [asked] on the pump problem, which I have drawn as well as I can. People here would be very glad.</li>
-        <li>ask->I have added a question from our own bench. It should take [asked], and I will not send more until you have had time for it.</li>
+        <li>ask(first==false)->A favour for a favour: [asked] on the pump problem, which I have drawn as well as I can. People here would be very glad.</li>
+        <li>ask(first==false)->I have added a question from our own bench. It should take [asked], and I will not send more until you have had time for it.</li>
+        <li>ask(first==true)->We are stuck, and I am told that you are not people who stay stuck. It is one problem, it is ours, and it would take [asked] of somebody's time at a bench.</li>
+        <li>ask(first==true)->The pump here has a fault that nobody can find. I have drawn it from every side. Would somebody at [home] look at the drawing for [asked]?</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>
@@ -70,10 +76,10 @@
     <leastHoursSaved>2</leastHoursSaved>
     <hours>48</hours>
     <kilobytes>600</kilobytes>
-    <asksText>In return they ask for a log of your weather: {AMOUNT} of it. Your station keeps it by itself while it has power.</asksText>
+    <asksText>They ask for a log of your weather: {AMOUNT} of it. Your station keeps it by itself while it has power.</asksText>
     <waitText>Your station is keeping a log of the weather for {RESEARCHER}: {LEFT} more.</waitText>
     <stoppedText>The log of the weather {RESEARCHER} asked for stands still ({LEFT} more): no station here has power.</stoppedText>
-    <metText>The log of your weather is ready for {RESEARCHER} of {TOWN}. It goes with your next papers.</metText>
+    <metText>The log of your weather is ready for {RESEARCHER} of {TOWN}.</metText>
     <words>PhobosRadio_AskWeatherWords</words>
     <thanks>PhobosRadio_AskWeatherThanks</thanks>
   </Phobos.Radio.JointAskDef>
@@ -81,12 +87,13 @@
     <defName>PhobosRadio_AskWeatherWords</defName>
     <rulePack>
       <rulesStrings>
-        <li>ask->In return I would like your weather. Not the thing itself: [asked] of it, written down by the hour.</li>
+        <li>ask(first==false)->In return I would like your weather. Not the thing itself: [asked] of it, written down by the hour.</li>
         <li>ask->We are trying to learn where our storms come from. Would you keep a log of the sky at [home] for [asked]?</li>
         <li>ask->Something costs you nothing and is worth a great deal here: a weather log from [home], [asked] of it, dull hours and all.</li>
         <li>ask->I keep a map of the weather with a hole in it, and the hole is where you live. A log of [asked] would fill it.</li>
         <li>ask->Please write down what the sky does over [home] for [asked]. If it does nothing, write that down too.</li>
         <li>ask->Here is what we need from you: [asked] of weather. People in [town] have opinions about it, and I want numbers.</li>
+        <li>ask(first==true)->Our weather comes from your side of the world, and I should like to meet it earlier. Would you write down the sky over [home] for [asked], and let me have it?</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>
@@ -115,10 +122,10 @@
     <leastHoursSaved>2</leastHoursSaved>
     <hours>24</hours>
     <kilobytes>2000</kilobytes>
-    <asksText>In return they ask for a log of what your radar sees: {AMOUNT} of it. It is kept by itself while a radar and your station work.</asksText>
+    <asksText>They ask for a log of what your radar sees: {AMOUNT} of it. It is kept by itself while a radar and your station work.</asksText>
     <waitText>Your radar's pictures are being kept for {RESEARCHER}: {LEFT} more.</waitText>
     <stoppedText>The radar log {RESEARCHER} asked for stands still ({LEFT} more): a radar here must have power and open sky, and a station must have power.</stoppedText>
-    <metText>The radar log is ready for {RESEARCHER} of {TOWN}. It goes with your next papers.</metText>
+    <metText>The radar log is ready for {RESEARCHER} of {TOWN}.</metText>
     <words>PhobosRadio_AskRadarWords</words>
     <thanks>PhobosRadio_AskRadarThanks</thanks>
   </Phobos.Radio.JointAskDef>
@@ -127,9 +134,9 @@
     <rulePack>
       <rulesStrings>
         <li>ask->They say you have a radar at [home]. I have only ever read about them. May I have what it sees, for [asked]?</li>
-        <li>ask->In return: [asked] of your radar's picture, kept by the hour. We are learning to tell a cloud from a hill, and we need both.</li>
+        <li>ask(first==false)->In return: [asked] of your radar's picture, kept by the hour. We are learning to tell a cloud from a hill, and we need both.</li>
         <li>ask->I would dearly like a log from your radar, [asked] of it. Birds are welcome in it. Birds are why I ask.</li>
-        <li>ask->Your radar looks over a country that nobody here has walked. Keep its pictures for [asked], please, and send them with your next.</li>
+        <li>ask(first==false)->Your radar looks over a country that nobody here has walked. Keep its pictures for [asked], please, and send them with your next.</li>
         <li>ask->What we need is echoes. [asked] of them, from your radar, with the empty hours left in.</li>
         <li>ask->If your radar can spare [asked], write down what it sees. We will not ask what any of it is.</li>
       </rulesStrings>
@@ -159,10 +166,10 @@
     <leastHoursSaved>2</leastHoursSaved>
     <hours>24</hours>
     <kilobytes>300</kilobytes>
-    <asksText>In return they ask for a log of the HF beacons you hear: {AMOUNT} of it. Your beacon monitor keeps it by itself while its station has power.</asksText>
+    <asksText>They ask for a log of the HF beacons you hear: {AMOUNT} of it. Your beacon monitor keeps it by itself while its station has power.</asksText>
     <waitText>Your beacon monitor is keeping a log of the HF bands for {RESEARCHER}: {LEFT} more.</waitText>
     <stoppedText>The log of the HF bands {RESEARCHER} asked for stands still ({LEFT} more): a station here with a beacon monitor must have power.</stoppedText>
-    <metText>The log of the HF bands is ready for {RESEARCHER} of {TOWN}. It goes with your next papers.</metText>
+    <metText>The log of the HF bands is ready for {RESEARCHER} of {TOWN}.</metText>
     <words>PhobosRadio_AskSoundingsWords</words>
     <thanks>PhobosRadio_AskSoundingsThanks</thanks>
   </Phobos.Radio.JointAskDef>
@@ -170,7 +177,7 @@
     <defName>PhobosRadio_AskSoundingsWords</defName>
     <rulePack>
       <rulesStrings>
-        <li>ask->In return, listen for me. Which beacons can you hear at [home], and when? A log of [asked] would be plenty.</li>
+        <li>ask(first==false)->In return, listen for me. Which beacons can you hear at [home], and when? A log of [asked] would be plenty.</li>
         <li>ask->I am trying to draw the top of the sky, the part that sends our signals back. For that I need to know what you hear on HF for [asked].</li>
         <li>ask->Would you keep a list of the beacons you hear, hour by hour, for [asked]? An hour with nothing in it counts. Those are my favourites.</li>
         <li>ask->We hear one half of the world here and you hear the other. [asked] of your HF bands beside ours, and I could say how the two fit.</li>
@@ -202,10 +209,10 @@
     <needsRadio>true</needsRadio>
     <leastHoursSaved>2</leastHoursSaved>
     <kilobytes>30</kilobytes>
-    <asksText>In return they ask for a picture of {ASKED}. One of your researchers will go and take it.</asksText>
+    <asksText>They ask for a picture of {ASKED}. One of your researchers will go and take it.</asksText>
     <waitText>{RESEARCHER} has asked for a picture of {ASKED}. A researcher must go and take it.</waitText>
     <stoppedText>{RESEARCHER} has asked for a picture of {ASKED}, which is not standing at home just now. It can be taken once it is.</stoppedText>
-    <metText>{HELPER} has taken the picture of {ASKED} for {RESEARCHER} of {TOWN}. It goes with your next papers.</metText>
+    <metText>{HELPER} has taken the picture of {ASKED} for {RESEARCHER} of {TOWN}.</metText>
     <words>PhobosRadio_AskPictureWords</words>
     <thanks>PhobosRadio_AskPictureThanks</thanks>
   </Phobos.Radio.JointAskDef>
@@ -213,12 +220,14 @@
     <defName>PhobosRadio_AskPictureWords</defName>
     <rulePack>
       <rulesStrings>
-        <li>ask->In return I would like a picture. Of [asked], please. I have heard about it, and hearing is not seeing.</li>
-        <li>ask->Could somebody take a picture of [asked]? I work with you every day, and I have never seen one thing that you see.</li>
+        <li>ask(first==false)->In return I would like a picture. Of [asked], please. I have heard about it, and hearing is not seeing.</li>
+        <li>ask(first==false)->Could somebody take a picture of [asked]? I work with you every day, and I have never seen one thing that you see.</li>
         <li>ask->This is what I ask: one picture of [asked]. In good light, if you have any.</li>
         <li>ask->They tell me about [asked], and half of [town] does not believe it. Send a picture and settle it for us.</li>
-        <li>ask->There is a bare nail on my wall. A picture of [asked] would fit it, and we should be even.</li>
-        <li>ask->I know your figures better than my own, and I could not say what stands outside your door. A picture of [asked] would be a start.</li>
+        <li>ask(first==false)->There is a bare nail on my wall. A picture of [asked] would fit it, and we should be even.</li>
+        <li>ask(first==false)->I know your figures better than my own, and I could not say what stands outside your door. A picture of [asked] would be a start.</li>
+        <li>ask(first==true)->People who have been past [home] talk about [asked]. I am making a small book of things worth the walk, and I should like a picture for it.</li>
+        <li>ask(first==true)->It is an odd thing to ask for, and I shall ask it quickly. Could I have a picture of [asked]?</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>
@@ -248,7 +257,7 @@
     <worth>40</worth>
     <most>25</most>
     <mostTiles>60</mostTiles>
-    <asksText>In return they ask for samples: {ASKED}, {AMOUNT} in all, brought to {TOWN} by a caravan or sent as a gift by drop pod or supply run. They will not hold up the next round for it.</asksText>
+    <asksText>They ask for samples: {ASKED}, {AMOUNT} in all, brought to {TOWN} by a caravan or sent as a gift by drop pod or supply run. They will not hold up the next round for it.</asksText>
     <waitText>{RESEARCHER} has asked for samples: {ASKED}, {LEFT} more, brought to {TOWN} by a caravan or sent there as a gift.</waitText>
     <metText>{RESEARCHER} of {TOWN} has the samples: {ASKED}, {AMOUNT} in all.</metText>
     <words>PhobosRadio_AskSamplesWords</words>
@@ -259,12 +268,14 @@
     <rulePack>
       <rulesStrings>
         <li>ask(way==mail)->Here is something no satellite can bring: some of your [asked]. [count] would do. If anybody is coming this way, I am easy to find.</li>
-        <li>ask(way!=mail)->Since people of yours know the way here now: some of your [asked], the next time. [count] would do.</li>
-        <li>ask->In return I should like to hold your [asked] in my hand. Send [count] by whoever is travelling. There is no hurry, and the next round need not wait.</li>
+        <li>ask(way!=mail,first==false)->Since people of yours know the way here now: some of your [asked], the next time. [count] would do.</li>
+        <li>ask(first==false)->In return I should like to hold your [asked] in my hand. Send [count] by whoever is travelling. There is no hurry, and the next round need not wait.</li>
         <li>ask->We have read about your [asked] and we have never had any. [count], by road or by air, when somebody has room for it?</li>
         <li>ask->Would you spare some [asked] for my bench? [count] is enough to spoil some, learn something, and have one left for the shelf.</li>
-        <li>ask->I want to lay some of your [asked] beside ours and see. [count], wrapped well, please. Go on with the work meanwhile.</li>
-        <li>ask->My request is a heavy one this time: [asked], [count] in all. Our gate is the one with the bell.</li>
+        <li>ask(first==false)->I want to lay some of your [asked] beside ours and see. [count], wrapped well, please. Go on with the work meanwhile.</li>
+        <li>ask(first==false)->My request is a heavy one this time: [asked], [count] in all. Our gate is the one with the bell.</li>
+        <li>ask(first==true)->I am after some of your [asked]. [count] would be plenty. I can do nothing here until I have held some.</li>
+        <li>ask(first==true)->Somebody passed through here who talked of nothing but your [asked]. Could you spare [count], by whoever is coming this way?</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>
@@ -277,6 +288,98 @@
         <li>thanks->The [gave] you sent! Here, in my hand! I have put your name on the jar.</li>
         <li>thanks->Thank you for the [gave]. It is a strange thing to hold something that was at [home] last week.</li>
         <li>thanks(hasHelper==true)->Please thank [helper] for bringing the [gave] all this way. I hope they were given supper. If not, I shall ask some questions.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ==================== Figures that do not agree (0.171.0) ==================== -->
+  <Phobos.Radio.JointAskDef>
+    <defName>PhobosRadio_AskCheck</defName>
+    <label>work run again</label>
+    <description>The same bench work done once more, because the town's figures and the colony's do not agree. It may be let stand instead, at no cost.</description>
+    <workerClass>Phobos.Radio.Services.JointAskCheck</workerClass>
+    <!-- Never chosen among the others: a set of notes is doubted now and then, and then this is what its letter asks. -->
+    <commonality>0</commonality>
+    <firstCommonality>0</firstCommonality>
+    <asksText>Their figures and yours do not agree. You may have the work run again, {AMOUNT} at a bench, and the next notes will be worth more. Or let it stand: these notes count all the same, and nothing is owed.</asksText>
+    <waitText>Your researchers are to run the work again that {RESEARCHER} doubts: {LEFT} more, by any researcher at a powered bench.</waitText>
+    <metText>{HELPER} has run the work again that {RESEARCHER} of {TOWN} doubted.</metText>
+    <words>PhobosRadio_AskCheckWords</words>
+    <thanks>PhobosRadio_AskCheckThanks</thanks>
+  </Phobos.Radio.JointAskDef>
+  <RulePackDef>
+    <defName>PhobosRadio_AskCheckWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>ask->One thing more, and I have put it last on purpose. Your figures and mine do not agree. One of us is out by one part in thirty. Would you run it again? I make it [asked] at a bench.</li>
+        <li>ask->We do not agree, you and I. I did the sum six times and it comes out where it comes out. Could you do yours again, [asked] of it? Or shall we let it stand?</li>
+        <li>ask->There is a table in your papers that I cannot make again. It may be me. [asked] at your bench would say which of us it is.</li>
+        <li>ask->I have a quarrel to pick, a small one. My third column goes up where yours goes down. Run it once more, if you have [asked] to spare, and we shall both know.</li>
+        <li>ask->I have left your number and mine side by side on the last page, where they look at each other like two cats. [asked] of work would settle it. So would leaving them alone.</li>
+        <li>ask(elder==false)->Somebody's scales are lying, yours or ours. I have had ours apart. Would you give yours [asked]?</li>
+        <li>ask(elder==false)->Your last line and my last line are strangers to each other. [asked] at the bench, with fresh eyes, and I think one of them will own up.</li>
+        <li>ask(elder==true)->You say one thing, and the thing itself says another. Look again, for [asked]. Or leave it, and we will see what the year says.</li>
+        <li>ask(elder==true)->I counted it by hand with two others, and we did not come to your number. Count again, if you have [asked]. If not, we can live with two numbers. We have lived with worse.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+  <RulePackDef>
+    <defName>PhobosRadio_AskCheckThanks</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>thanks(stood==true)->You let our two figures stand. So have I. They are still standing.</li>
+        <li>thanks(stood==true)->About the figures that did not agree: you left them, and nothing has fallen down yet.</li>
+        <li>thanks(stood==true)->I see that you did not run it again. I did, twice more, and I still do not know. I have drawn a small cloud beside it.</li>
+        <li>thanks(stood==false,ours==true)->You were right about the table, and I was wrong. I had read a seven as a one. It was my own seven.</li>
+        <li>thanks(stood==false,ours==true)->It was my figure that was wrong. I have told everyone here, as they would have found out.</li>
+        <li>thanks(stood==false,ours==true)->Your second run came out like your first, so I looked at mine once more. There was a crumb under the scales. I am sorry, and the scales have been spoken to.</li>
+        <li>thanks(stood==false,ours==true,hasHelper==true)->Tell [helper] that they were right, both times. I have written their number over mine, in ink.</li>
+        <li>thanks(stood==false,ours==false)->So it was yours that was wrong. Please do not mind it. I have waited a year for it not to be me.</li>
+        <li>thanks(stood==false,ours==false)->Thank you for running it again. One slip, on one line, and now the whole page lies flat.</li>
+        <li>thanks(stood==false,ours==false)->Your new figure and mine are the same, to the last place. I put them beside each other and looked at them for a while.</li>
+        <li>thanks(stood==false,ours==false,hasHelper==true)->[helper] found it, then. It is always the line one was sure of. It is the same here.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ==================== Something to be taught (0.171.0) ==================== -->
+  <Phobos.Radio.JointAskDef>
+    <defName>PhobosRadio_AskLesson</defName>
+    <label>a lesson</label>
+    <description>Something the colony has finished and the town's people do not know yet, written up at a bench so that they can learn it.</description>
+    <workerClass>Phobos.Radio.Services.JointAskLesson</workerClass>
+    <!-- Only of their own accord: notes are never paid for with what the colony knows. -->
+    <commonality>0</commonality>
+    <firstCommonality>3</firstCommonality>
+    <kilobytes>400</kilobytes>
+    <asksText>They ask you to teach them something you have finished: {ASKED}. A researcher writes it up for them at a bench: {AMOUNT}.</asksText>
+    <waitText>{RESEARCHER} has asked you to teach them this: {ASKED}. It is written up at a powered bench by any researcher: {LEFT} more.</waitText>
+    <metText>{HELPER} has written up {ASKED} for {RESEARCHER} of {TOWN}.</metText>
+    <words>PhobosRadio_AskLessonWords</words>
+    <thanks>PhobosRadio_AskLessonThanks</thanks>
+  </Phobos.Radio.JointAskDef>
+  <RulePackDef>
+    <defName>PhobosRadio_AskLessonWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>ask->We hear that at [home] you understand [asked]. Nobody here does. Would somebody write it down for us, from the very beginning, as if for a child? I am the child.</li>
+        <li>ask->There is something I should like to learn while I can still use it, and it is [asked]. Would you teach it to me, on paper?</li>
+        <li>ask->Everybody who passes says that you have [asked] at [home], and that it is not hard once somebody has shown you. Would you show us?</li>
+        <li>ask->Our people tried to work out [asked] by themselves, and we have a shed without a roof to show for it. A few pages from you would save the next shed.</li>
+        <li>ask->Teach us [asked], if you are willing. I would copy it out fair and read it to everybody, and your name would be at the top.</li>
+        <li>ask->I am told that [asked] is only a few ideas in the right order. We have the ideas. Could you send the order?</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+  <RulePackDef>
+    <defName>PhobosRadio_AskLessonThanks</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>thanks->We have read your pages on [gave] out loud, twice. The second time, people brought something to write on.</li>
+        <li>thanks->I have copied your pages on [gave] three times: one to use, one to keep and one to lend. The one to lend has gone already.</li>
+        <li>thanks->There is a child of nine here who can explain [gave] better than I can. She learned it from your pages, and then she corrected my copy.</li>
+        <li>thanks->We have tried what you wrote about [gave]. It works here too. I do not know why that surprised me.</li>
+        <li>thanks(hasHelper==true)->Please tell [helper] that they explain things well. People have come here to explain things before, and we knew less when they left.</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>

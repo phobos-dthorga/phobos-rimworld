@@ -311,6 +311,24 @@
       "notes by their own mail": [{"key": "radio.joint-notes", "variant": "mail"}]
     }},
     "1129": ["radio.joint-case-lost"],
+    "1151": {"parts": {
+      "a letter by satellite": [{"key": "radio.joint-first", "variant": "mail"}],
+      "a letter by a traveller": [{"key": "radio.joint-first", "variant": "road"}],
+      "taken up, and they have it": [{"key": "radio.joint-offer", "variant": "taken"}, {"key": "radio.joint-favour", "expect": {"trust": "> 0"}}],
+      "turned down": [{"key": "radio.joint-offer", "variant": "declined"}],
+      "left unanswered": [{"key": "radio.joint-offer", "variant": "lapsed"}]
+    }},
+    "1152": ["radio.joint-lesson"],
+    "1154": {"parts": {
+      "the figures did not agree": ["radio.joint-doubt"],
+      "run again, the colony's right": [{"key": "radio.joint-checked", "variant": "ours"}],
+      "run again, the town's right": [{"key": "radio.joint-checked", "variant": "theirs"}],
+      "let stand": ["radio.joint-stood"]
+    }},
+    "1155": {"parts": {
+      "they asked": [{"key": "radio.joint-quiet", "variant": "asked", "expect": {"days": "> 0"}}],
+      "they closed the file": [{"key": "radio.joint-quiet", "variant": "closed"}]
+    }},
     "1064": {"parts": {"a door standing by": [{"key": "radio.machine-standby", "variant": "Mostly"}],
       "a bench with nobody at it": [{"key": "radio.machine-standby", "variant": "Unattended"}],
       "a turret with no target": [{"key": "radio.machine-standby", "variant": "NoTarget"}],

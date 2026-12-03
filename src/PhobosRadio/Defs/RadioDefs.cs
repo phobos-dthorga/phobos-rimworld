@@ -495,6 +495,10 @@ public class RadioRulesDef : Def
     public int jointResearchGoodwill = 6;
     /// <summary>What turning down something a town asked for in return costs (Radio 0.165.0).</summary>
     public int jointAskRefusedGoodwill = 3;
+    /// <summary>The days from one town's own letter to the next one's, whichever town it is (Radio 0.171.0); what helping them gives; and what it costs when they close a file.</summary>
+    public FloatRange jointWritesDays = new(12f, 24f);
+    public int jointFavourGoodwill = 4;
+    public int jointQuietGoodwill = 3;
     /// <summary>How far away a town may be, in tiles, to be listed for papers taken there by road (Radio 0.168.0).</summary>
     public float jointRoadTiles = 60f;
     /// <summary>The highest tech level of project a town with no radio helps with in the fields it is good at; in any other, its own level.</summary>
