@@ -1,0 +1,56 @@
+{
+  "file": "upgrade-pieces-map-2.png",
+  "sha256": "ca52a6029f9a599379ef95300765563490ff0dc040bcc85475686cbb18575cd3",
+  "date": "2026-12-04T01:27:11",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. The camera is directly above and looks straight down at TOP SURFACES ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces, and no perspective.\n\nCreate ORIGINAL small pieces of works machinery, each one added to a bigger machine later. Images 1 and 2 are our approved machines: match their camera, outline weight, shading and materials only.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 8 SEPARATE OBJECTS in 4 equal columns and 2 equal rows. Each object is centred in its own square of the sheet, fills about 75 percent of it, and touches no other: wide clear white lies between them all. Nothing joins them. TOP ROW, left to right: (1) A wide flat RING of pale cream insulating firebricks, set like a wheel's rim in one circle of about twenty wedge-shaped blocks, held by one dark steel hoop round its outside. Its middle is a large EMPTY ROUND HOLE, plain white, two thirds as wide as the whole ring. (2) A square steel FLUE HEATER: a box of many thin parallel steel fins, seen from above, with one EMPTY ROUND HOLE, plain white, in its exact middle, half as wide as the box, and one short square duct leaving the middle of its bottom edge. (3) A small upright-standing CELL STACK: a tight row of about eight square steel plates, edge on, one above the other, pressed between a thick steel end plate at the top and another at the bottom by two tie rods with big nuts, with one copper bar down its left side. Taller than wide. (4) A small REFRIGERATION UNIT: a square pale blue-grey steel box seen from above, with a round dark opening under a wire guard in its middle, no fan blades, and two thin copper pipes curling from its top edge.\nBOTTOM ROW, left to right: (5) A thick forged dark steel COLLAR: one flat round ring carrying about sixteen very large hexagonal nuts. Its middle is a large EMPTY ROUND HOLE, plain white, three quarters as wide as the whole ring. (6) A GAS RECOVERY PACK: three long slim steel cylinders side by side, lying up and down the canvas, joined by one short pipe across their top ends and one across their bottom ends, held by two steel straps. Taller than wide. (7) A GAS VALVE in a pipe: a short straight steel pipe lying left to right with a bolted flange at each end, a square valve body in its middle, and on top of the body, turning on a round pivot in the body's exact middle, a flat lever handle of faded safety orange seen from straight above, lying ALONG the pipe: it covers the right half of the pipe. (8) The very same GAS VALVE again, the same size and shape in every way, but its orange lever handle, on the same pivot, lies ACROSS the pipe and points straight up.\n\nMaterials: worn grey steel, dark forged steel, copper, pale cream firebrick, pale blue-grey paint, a little faded safety orange on the two levers only.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects.",
+  "seed": 2,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/pieces-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 2816,
+    "input_tokens_details": {
+      "image_tokens": 2048,
+      "text_tokens": 768
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 8304
+  },
+  "cost_usd": 0.1849,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 69.7,
+  "references": [
+    {
+      "image": "assets/phobos-chemistry/generated/ammonia-converter-map/ammonia-converter-map-3.png",
+      "sha256": "97673ab76ce9481738c9644fa181c785682e944377847e06cdbf909cc8998c8d",
+      "role": "our approved ammonia converter, seen from above: match its camera, outline weight, shading, steel and lagging only; do not copy its shapes"
+    },
+    {
+      "image": "assets/phobos-chemistry/generated/lime-kiln-map/lime-kiln-map-1.png",
+      "sha256": "6ee88b1cc397c1cd14edf90d847db949a787d03c826fcbea5b66151424c5ed21",
+      "role": "our approved lime kiln, seen from above: match its brick and chimney colours and size of detail only; do not copy its shapes"
+    }
+  ]
+}

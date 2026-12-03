@@ -1,0 +1,56 @@
+{
+  "file": "upgrade-pieces-cutaway-1.png",
+  "sha256": "01b4c03480b7585b9eb5c186a452f6e58fe5d5a9793578b48c043d85064784fe",
+  "date": "2026-12-04T01:22:52",
+  "prompt": "FLAT SIDE ELEVATION. The camera looks straight at each thing, level with it. No perspective, no tilt; upright edges are exactly vertical and floors exactly horizontal.\n\nCreate ORIGINAL pieces of works machinery, each one added to a bigger machine later. Images 1 and 2 are our approved machines, cut open: match their view, outline weight, shading and materials only.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 6 SEPARATE OBJECTS in 3 equal columns and 2 equal rows. Each object is centred in its own square of the sheet, fills about 75 percent of it, and touches no other: wide clear white lies between them all. Nothing joins them. TOP ROW, left to right: (1) A tall narrow upright STRIP OF WALL, cut through: pale cream insulating firebricks, one brick wide and about twelve bricks tall, with straight vertical sides, flat top and bottom, and a thin dark steel sheet along its right side only. Six times as tall as wide. (2) A FLUE HEATER: an upright steel box wrapped round a chimney, its front covered in neat horizontal steel fins, with a plain square steel duct that leaves its lower left side and points straight down. Taller than wide. (3) A closed CELL PACK hung in a steel frame: about nine thick upright steel plates pressed tight between two heavy end plates by long tie rods with big nuts, with two copper bars along its top and one thin pipe stub at its bottom.\nBOTTOM ROW, left to right: (4) A REFRIGERATION UNIT on a steel wall bracket: a pale blue-grey steel box with one big round opening on its front, the opening FILLED WITH ONE FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading; beside the opening a small black round compressor; two thin copper pipes leave its LEFT side and end there. (5) A GAS RECOVERY PACK: three slim upright steel cylinders side by side with rounded ends, joined by one thin pipe across their tops and one across their feet, held by two steel straps; one short thin pipe leaves the middle of its bottom, pointing down, and one leaves its top right, pointing up, open at its end. Taller than wide. (6) A thick CONCRETE AND STEEL DRIP TRAY seen from the side: a long low shallow trough of pale concrete with upturned ends and a thin steel rim. Much wider than tall.\n\nMaterials: worn grey steel, dark forged steel, copper, pale cream firebrick, pale blue-grey paint, pale concrete.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/pieces-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 3714,
+    "input_tokens_details": {
+      "image_tokens": 3072,
+      "text_tokens": 642
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 9202
+  },
+  "cost_usd": 0.1924,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 71.0,
+  "references": [
+    {
+      "image": "assets/phobos-chemistry/generated/ammonia-converter-cutaway/ammonia-converter-cutaway-2.png",
+      "sha256": "19c9f67441a02414da4b97d535a28147eda9c070e7864a305fd57aad9dbac20b",
+      "role": "our approved ammonia converter cut open: match its view, outline weight, shading, steel and copper only; do not copy its shapes"
+    },
+    {
+      "image": "assets/phobos-chemistry/generated/lime-kiln-cutaway/lime-kiln-cutaway-3.png",
+      "sha256": "94722ba4c2d15089a0833c34678b0ad6497ef1d5b5fd083a38844428f42b6f22",
+      "role": "our approved lime kiln cut open: match its brick and chimney only; do not copy its shapes"
+    }
+  ]
+}
