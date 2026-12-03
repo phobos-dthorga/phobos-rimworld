@@ -1,0 +1,44 @@
+{
+  "file": "goods-2.png",
+  "sha256": "b52355b92cc7957593167a7a1bdb62652ca68fcd963091378412d7f75818c384",
+  "date": "2026-12-04T01:29:26",
+  "prompt": "Create ORIGINAL item sprites for a colony's stores, seen from a high three-quarter view, as small things lying on the ground are drawn in the game RimWorld.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 6 SEPARATE OBJECTS in 3 equal columns and 2 equal rows. Each object is centred in its own square of the sheet, fills about 75 percent of it, and touches no other: wide clear white lies between them all. Nothing joins them. TOP ROW, QUICKLIME: rough chalky white lumps of burnt lime, like broken pale stone with soft grey-cream shadows and a little white powder clinging to them. Left: three lumps. Middle: a small heap of about seven lumps. Right: a large heap of about fifteen lumps.\nBOTTOM ROW, UREA: small round pure white fertiliser pellets in plain undyed woven sacks with a faded green band round the middle. Left: one open sack, its top rolled down, showing the pellets. Middle: one open sack with two tied ones beside it. Right: one open sack in front of a neat stack of five tied ones.\n\nThe two goods must be told apart at once when drawn only 64 pixels wide: the lime is all jagged lumps with no sack, the urea is always in sacks.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects.",
+  "seed": 2,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/pieces-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/generations",
+  "usage": {
+    "input_tokens": 374,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 374
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 5862
+  },
+  "cost_usd": 0.1665,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 66.7
+}

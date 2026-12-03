@@ -1,0 +1,51 @@
+{
+  "file": "gas-holder-map-1.png",
+  "sha256": "e621dec8560f7fc9602cfde4c298114c98eec8034d9235b97896778f6bda64dd",
+  "date": "2026-12-04T01:25:42",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. The camera is directly above and looks straight down at TOP SURFACES ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces, and no perspective.\n\nCreate an ORIGINAL game building sprite of a colony's GAS HOLDER, a big tank that stores one gas for the works. Image 1 is our approved ammonia converter of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different thing.\n\nSquare canvas, plain pure white background, the holder filling about 94 percent of it. A low square base of pale concrete slabs. On it ONE dominant shape: the round domed top of a very wide upright steel tank, a PERFECT CIRCLE almost as wide as the base, painted a worn off-white, made of eight wedge-shaped steel plates that meet at a small bolted hatch in the exact middle, with a ring of bolts round its rim and a narrow steel walkway grating round that. Across the lower part of the dome, below the hatch, lies ONE long straight narrow GAUGE WINDOW, left to right, half as wide as the dome, with a thick dark steel frame and rounded ends. The inside of the gauge window is EMPTY and FILLED WITH ONE FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, glass or marks; magenta appears nowhere else. In the exact middle of each of the four sides of the base a short steel pipe comes out from under the tank and ends in a bolted flange at the very edge.\n\nMaterials: worn off-white painted steel, grey steel, pale concrete, one small faded safety-orange band on each of the four short pipes.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/pieces-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1485,
+    "input_tokens_details": {
+      "image_tokens": 1024,
+      "text_tokens": 461
+    },
+    "output_tokens": 7024,
+    "output_tokens_details": {
+      "image_tokens": 7024,
+      "text_tokens": 0
+    },
+    "total_tokens": 8509
+  },
+  "cost_usd": 0.2212,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 100.1,
+  "references": [
+    {
+      "image": "assets/phobos-chemistry/generated/ammonia-converter-map/ammonia-converter-map-3.png",
+      "sha256": "97673ab76ce9481738c9644fa181c785682e944377847e06cdbf909cc8998c8d",
+      "role": "our approved ammonia converter, seen from above: match its camera, outline weight, shading, steel and lagging only; do not copy its shapes"
+    }
+  ]
+}
