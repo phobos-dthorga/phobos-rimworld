@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Voice by the words that get through (Radio 0.177.0; docs/development/radio-data-links.md, slice 7 part 3). -->
+  <PhobosRadioSpeech_Greeting>About {WORDS} words in 100 get through. The more that do, the less goodwill a request costs.</PhobosRadioSpeech_Greeting>
+  <PhobosRadioSpeech_Misheard>A request may be misheard (about {CHANCE} of the time), the goodwill spent all the same.</PhobosRadioSpeech_Misheard>
+  <PhobosRadioSpeech_SayingAgain>{PAWN} has {SETTLEMENT} on a weak line and is saying things again (about {TIME}).</PhobosRadioSpeech_SayingAgain>
+  <PhobosRadioSpeech_Tile>Words heard</PhobosRadioSpeech_Tile>
+  <PhobosRadioSpeech_InHundred>{WORDS} in 100</PhobosRadioSpeech_InHundred>
+  <PhobosRadioSpeech_TileTip>How many spoken words get through, in the weaker direction. Lost words have to be said again: advice teaches less and the work it guides goes slower, calls take longer, a request costs more goodwill, and it may be misheard. A radio's narrow channel loses about one word in 100 even on the clearest line.</PhobosRadioSpeech_TileTip>
+</LanguageData>

@@ -153,11 +153,12 @@ public static class RelayNodes
 
     /// <summary>
     /// What one hop between two nodes has to spare, or null when they are not in touch (Radio 0.41.0: through the tiles' own link budget,
-    /// high ground between them included). The one hop both searches below ask.
+    /// high ground between them included). The one hop both searches below ask. <paramref name="leastDb"/> (Radio 0.177.0) lets a fainter one
+    /// count, for a voice call with no better way.
     /// </summary>
-    static double? HopMargin(RelayNode a, RelayNode b, RadioRulesDef rules) =>
+    static double? HopMargin(RelayNode a, RelayNode b, RadioRulesDef rules, double? leastDb = null) =>
         Backbone.Between(a, b) is { } way ? Joined(way, rules)
-        : LinkBudgetService.EvaluateWorld(a, b, rules) is { InTouch: true } link ? link.MarginDb : null;
+        : LinkBudgetService.EvaluateWorld(a, b, rules) is { } link && (leastDb is { } least ? link.MarginDb >= least : link.InTouch) ? link.MarginDb : null;
 
     /// <summary>What a hop by microwave has to spare (Radio 0.151.0; docs/development/radio-data-links.md, DL24): the call crosses as data, so it is as clean
     /// as speech can be while the links hold, however many there are, and has the weakest one's spare on top.</summary>
@@ -240,7 +241,7 @@ public static class RelayNodes
     /// weighed once. The node at the chain's start is the end it uses. <paramref name="froms"/> share one owner and one tile.
     /// </summary>
     public static (RelayRule.Chain chain, List<RelayNode> nodes)? BestChain(IReadOnlyList<RelayNode> froms, IReadOnlyList<RelayNode> targets,
-        IEnumerable<RelayNode> relays, object? leaseHolder = null)
+        IEnumerable<RelayNode> relays, object? leaseHolder = null, double? leastDb = null)
     {
         RelayNode from = froms[0];
         var rules = RadioRulesDef.Current;
@@ -261,11 +262,11 @@ public static class RelayNodes
         var firstHopFrom = new Dictionary<int, RelayNode>();
         double? Hop(int a, int b)
         {
-            if (a != 0 || froms.Count == 1) return HopMargin(nodes[a], nodes[b], rules);
+            if (a != 0 || froms.Count == 1) return HopMargin(nodes[a], nodes[b], rules, leastDb);
             double? best = null;
             foreach (RelayNode end in froms)
             {
-                if (HopMargin(end, nodes[b], rules) is not { } margin || best is { } held && margin <= held) continue;
+                if (HopMargin(end, nodes[b], rules, leastDb) is not { } margin || best is { } held && margin <= held) continue;
                 best = margin;
                 firstHopFrom[b] = end;
             }

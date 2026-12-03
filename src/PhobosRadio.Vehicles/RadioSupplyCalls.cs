@@ -21,7 +21,7 @@ public static class RadioSupplyCalls
     {
         // Radio 0.95.0: a caller on the road asks for the colony nearest them, as for a trader or help.
         if (GameComponent_PhobosSupplyDrops.Current is not { } drops || RadioDiplomacy.HomeFor(negotiator) is not { } map) return null;
-        int cost = RadioDiplomacy.SupplyGoodwill(RadioDiplomacy.Line(link), GameComponent_PhobosSupplyDrops.GoodwillCost);
+        int cost = RadioDiplomacy.SupplyGoodwill(link, GameComponent_PhobosSupplyDrops.GoodwillCost);
         var option = new DiaOption("PhobosSupply_Option".Translate(cost.Named("GOODWILL")));
         if (drops.Refusal(faction, map) is { } refused)
         {
@@ -42,13 +42,12 @@ public static class RadioSupplyCalls
         return option;
     }
 
-    /// <summary>Asks for the drop over this line: misheard now and then on a marginal line, the goodwill spent; else the Framework's drop at the line's price.</summary>
+    /// <summary>Asks for the drop over this line: misheard now and then on a weak line, the goodwill spent; else the Framework's drop at the line's price.</summary>
     public static string Request(Pawn negotiator, Map map, Faction faction, SupplyKind kind, FactionDoctorLink link)
     {
-        LinkOutcome line = RadioDiplomacy.Line(link);
-        int cost = RadioDiplomacy.SupplyGoodwill(line, GameComponent_PhobosSupplyDrops.GoodwillCost);
+        int cost = RadioDiplomacy.SupplyGoodwill(link, GameComponent_PhobosSupplyDrops.GoodwillCost);
         RadioDiplomacy.Called(negotiator, faction, link, "supply");
-        if (RadioDiplomacy.Misheard(line))
+        if (RadioDiplomacy.Misheard(link))
         {
             Faction.OfPlayer.TryAffectGoodwillWith(faction, -cost, canSendMessage: false, canSendHostilityLetter: true);
             return RadioDiplomacy.MisheardReply(faction);

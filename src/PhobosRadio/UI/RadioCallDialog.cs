@@ -44,7 +44,9 @@ public static class RadioCallDialog
         LinkOutcome line = RadioDiplomacy.Line(link);
         string greeting = "PhobosRadioCall_Greeting".Translate(link.Settlement.LabelCap.Named("SETTLEMENT"), faction.Name.Named("FACTION"),
             LinkText.OutcomeLabel(line).Named("LINE")).Resolve();
-        if (line == LinkOutcome.Marginal) greeting += "\n\n" + "PhobosRadioCall_MarginalWarning".Translate(Percent(RadioRulesDef.Current.radioMishearChance).Named("CHANCE")).Resolve();
+        // Radio 0.177.0: while words are counted, how many get through, and what that means for a request; else the line's name says it.
+        if (SpeechLines.Counts(link)) greeting += "\n\n" + Words(link);
+        else if (line == LinkOutcome.Marginal) greeting += "\n\n" + "PhobosRadioCall_MarginalWarning".Translate(Percent(RadioRulesDef.Current.radioMishearChance).Named("CHANCE")).Resolve();
         else if (line == LinkOutcome.Clean) greeting += "\n\n" + "PhobosRadioCall_CleanLine".Translate().Resolve();
         // Radio 0.89.0: by weak-signal digital only short requests go through; nothing a tie-in adds, which may be talk.
         bool digital = RadioDigital.IsDigital(link.Mode);
@@ -59,8 +61,8 @@ public static class RadioCallDialog
         if (!digital && TalkThroughOption(negotiator, faction) is { } through) root.options.Add(through);
         if (map != null)
         {
-            root.options.Add(TraderOption(negotiator, map, faction, link, line));
-            root.options.Add(AidOption(negotiator, map, faction, link, line));
+            root.options.Add(TraderOption(negotiator, map, faction, link));
+            root.options.Add(AidOption(negotiator, map, faction, link));
         }
         root.options.Add(CheckInOption(negotiator, faction, link));
         // Radio 0.138.0 (HP2): a regular call from a colony with stations; a caller on the road has none to take it, nor has one at a
@@ -99,9 +101,9 @@ public static class RadioCallDialog
         return option;
     }
 
-    static DiaOption TraderOption(Pawn negotiator, Map map, Faction faction, FactionDoctorLink link, LinkOutcome line)
+    static DiaOption TraderOption(Pawn negotiator, Map map, Faction faction, FactionDoctorLink link)
     {
-        int cost = -Faction.OfPlayer.CalculateAdjustedGoodwillChange(faction, -RadioDiplomacy.TraderGoodwill(line));
+        int cost = -Faction.OfPlayer.CalculateAdjustedGoodwillChange(faction, -RadioDiplomacy.TraderGoodwill(link));
         string time = RadioDiplomacy.TravelTicks(link.Settlement.Tile, map.Tile).ToStringTicksToPeriod();
         int owed = RadioFavours.Owed(faction);
         var option = new DiaOption((owed > 0 ? "PhobosRadioFavour_Trader".Translate(owed.Named("OWED"), time.Named("TIME"))
@@ -126,9 +128,9 @@ public static class RadioCallDialog
         return option;
     }
 
-    static DiaOption AidOption(Pawn negotiator, Map map, Faction faction, FactionDoctorLink link, LinkOutcome line)
+    static DiaOption AidOption(Pawn negotiator, Map map, Faction faction, FactionDoctorLink link)
     {
-        int cost = -Faction.OfPlayer.CalculateAdjustedGoodwillChange(faction, -RadioDiplomacy.AidGoodwill(line));
+        int cost = -Faction.OfPlayer.CalculateAdjustedGoodwillChange(faction, -RadioDiplomacy.AidGoodwill(link));
         var option = new DiaOption("RequestMilitaryAid".Translate(cost));
         if (RadioDiplomacy.AidRefusal(map, faction) is { } refused) option.Disable(refused);
         else option.linkLateBind = () => Reply(RadioDiplomacy.RequestAid(negotiator, map, faction, link));
@@ -160,6 +162,14 @@ public static class RadioCallDialog
         var node = new DiaNode(text);
         node.options.Add(new DiaOption("OK".Translate()) { resolveTree = true });
         return node;
+    }
+
+    /// <summary>How many words get through (Radio 0.177.0), and how often a request is misheard where that is one time in a hundred or more.</summary>
+    public static string Words(FactionDoctorLink link)
+    {
+        string text = "PhobosRadioSpeech_Greeting".Translate(SpeechLines.InHundred(link.MarginDb).Named("WORDS")).Resolve();
+        float chance = (float)SpeechLines.MishearChance(link);
+        return chance < 0.01f ? text : text + " " + "PhobosRadioSpeech_Misheard".Translate(Percent(chance).Named("CHANCE")).Resolve();
     }
 
     static string Percent(float share) => (share * 100f).ToString("0") + "%";

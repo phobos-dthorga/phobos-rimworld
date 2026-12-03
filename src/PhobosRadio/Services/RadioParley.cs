@@ -76,7 +76,7 @@ public static class RadioParley
         if (PeaceRefusal(map, faction) is { } refused) return refused;
         int price = PeacePrice(faction);
         RadioDiplomacy.Called(negotiator, faction, link, "peace");
-        if (RadioDiplomacy.Misheard(RadioDiplomacy.Line(link))) return "PhobosRadioParley_Misheard".Translate(faction.Name.Named("FACTION")).Resolve();
+        if (RadioDiplomacy.Misheard(link)) return "PhobosRadioParley_Misheard".Translate(faction.Name.Named("FACTION")).Resolve();
         nextPeace[faction] = Find.TickManager.TicksGame + Mathf.RoundToInt(rules.parleyWaitDays * GenDate.TicksPerDay);
         if (!Rand.Chance(Chance(negotiator))) return Refused(negotiator, faction, "peace refused");
         // Each step of goodwill is the game's own, with its pull toward the faction's natural level; a few make sure it comes up to nought.
@@ -114,7 +114,7 @@ public static class RadioParley
         if (PayoffRefusal(map, faction, raiders) is { } refused) return refused;
         int price = PayoffPrice(raiders);
         RadioDiplomacy.Called(negotiator, faction, link, "payoff");
-        if (RadioDiplomacy.Misheard(RadioDiplomacy.Line(link))) return "PhobosRadioParley_Misheard".Translate(faction.Name.Named("FACTION")).Resolve();
+        if (RadioDiplomacy.Misheard(link)) return "PhobosRadioParley_Misheard".Translate(faction.Name.Named("FACTION")).Resolve();
         nextPayoff[faction] = Find.TickManager.TicksGame + Mathf.RoundToInt(rules.payoffWaitHours * GenDate.TicksPerHour);
         if (!Rand.Chance(Chance(negotiator))) return Refused(negotiator, faction, "payoff refused");
         TradeUtility.LaunchSilver(map, price);

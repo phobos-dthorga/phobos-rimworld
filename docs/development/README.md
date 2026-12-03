@@ -228,7 +228,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Orbit bounce, SSTV, propaganda](radio-eme-sstv-propaganda.md) (1 Dec 2026): the owner's three of 1 Dec; all built (0.132.0 to 0.134.0).
 - [Code tidy, vehicles and Framework](code-tidy-2026-12-01.md) (1 Dec 2026): ten repeated rules and the owner's cards; first group built.
 - [Radio on the go](radio-on-the-go.md) (1 Dec 2026): hand-held calls while working, and one route for every call (OG1 to OG11); building in 0.135.0.
-- [Data over the radio](radio-data-links.md) (3 Dec 2026): speeds, satellites, microwave, joint research (DL1 to DL81). Built: 1 to 5, 7.1, 7.2, J1 to J5.
+- [Data over the radio](radio-data-links.md) (3 Dec 2026): speeds, satellites, microwave, joint research (DL1 to DL81). Built: 1 to 5, 7, J1 to J5.
 - [The hydrogen line](radio-hydrogen-line.md) (3 Dec 2026): radio astronomy with a horn, a galaxy from the world's seed, HL1 to HL15. Design only.
 
 ## Art and sound

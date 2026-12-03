@@ -24,6 +24,32 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.177.0] - 2026-12-03 - Draft
+
+Voice by the words that get through (the owner, 3 Dec 2026: "Go with Slice 7, part 3, please as well! ^ ^"). Needs D'thorga Framework 0.422.0, as before. Not yet tested in game.
+
+**All of this is for "How fast a data link runs" on "As clear as the signal is", the default.** On the setting's other two choices nothing changes.
+
+### Added
+
+- **The link sheet says how many words get through**: **Words heard**, about 81 in 100 on the weakest line that still counts, 95 on a fair one and 99 on a clear one. It is worked out from the signal, by measurements of real FM and single
+  sideband radios.
+- **A town too faint for a good line can be called.** It is the last thing tried before digital: after a good line, a satellite and Morse. Requests, help from a town's doctor or mechanic, and talks with a hostile faction may go
+  over it; chats and regular friends still wait for a good line.
+
+### Changed
+
+- **Advice by radio teaches by the words that get through**: half the skill gap on a clear line as before, nearer a third on the weakest (it was a quarter). The work goes slower as steps are said again.
+- **Calling another faction follows the line.** What a request costs rises smoothly, from 10 goodwill for a trader on a clear line to the comms console's 15 on the weakest. The call window says how many words get through and how often a request
+  is misheard: about one in four on the weakest line, one in 60 on a fair one, never on a clear one. A weak line takes up to a quarter of an hour longer. Morse loses nothing, as before.
+- **A neighbour's call is a little longer on a weak line.**
+- **Colonists' chats across the map are misheard by the words lost**, not only on a faint link, and so is a call for help one colonist passes on for another.
+- **The description of "How fast a data link runs" says that it covers speech.**
+
+### Fixed
+
+- **A request could never be misheard.** A call to a town was only ever made on a good line, and only a marginal one mishears. On the default choice faint lines now count, so it can happen, and the window warns of it.
+
 ## [0.176.0] - 2026-12-03 - Draft
 
 The weekly research net (the owner, 3 Dec 2026: "Go ahead with the weekly research net"). Needs D'thorga Framework 0.422.0, as before. Not yet tested in game.

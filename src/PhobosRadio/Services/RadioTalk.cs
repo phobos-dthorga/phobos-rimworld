@@ -130,8 +130,10 @@ public static class RadioTalk
         bool faint = Faint(pawn, net) || Faint(answer, net);
         // Radio 0.76.0 (RN10): a practised voice is misheard less; an abrasive one turns a clear chat sour now and then (a named roll); a kind
         // one smooths either over.
-        double mishear = TalkRule.MishearChance(rules.radioMishearChance, RadioOperators.Share(pawn), rules.practisedMishearFactor);
-        bool misheard = faint && Rand.Chance((float)mishear);
+        // Radio 0.177.0: by the words that get through the worse of their two links, where words are counted.
+        double chanceHere = SpeechLines.ChatMishearChance(System.Math.Min(SpareDb(pawn, net), SpareDb(answer, net)), faint, rules);
+        double mishear = TalkRule.MishearChance(chanceHere, RadioOperators.Share(pawn), rules.practisedMishearFactor);
+        bool misheard = mishear > 0 && Rand.Chance((float)mishear);
         bool abrasive = !misheard && (Has(pawn, TraitDefOf.Abrasive) || Has(answer, TraitDefOf.Abrasive)) && Rand.Chance(rules.abrasiveSlightChance);
         bool kind = Has(pawn, TraitDefOf.Kind) || Has(answer, TraitDefOf.Kind);
         bool slight = TalkRule.Slight(misheard, abrasive, kind);
@@ -151,6 +153,9 @@ public static class RadioTalk
 
     /// <summary>The game's own slight, for a chat misheard; the insult's memories if another mod has removed it.</summary>
     private static InteractionDef Slight => DefDatabase<InteractionDef>.GetNamedSilentFail("Slight") ?? InteractionDefOf.Insult;
+
+    /// <summary>What a colonist's own link has to spare, in dB; without one it costs a call nothing.</summary>
+    private static double SpareDb(Pawn pawn, RadioNet net) => net.TryGetBest(pawn, out var link) && link != null ? link.MarginDb : double.PositiveInfinity;
 
     private static bool Faint(Pawn pawn, RadioNet net) => net.TryGetBest(pawn, out var link) && link?.Outcome == LinkOutcome.Marginal;
 

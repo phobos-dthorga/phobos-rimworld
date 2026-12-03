@@ -83,11 +83,21 @@ public static class LinkSheetView
     public static SheetTile[] DataTiles(LinkEvaluation link, string first, string second, DisplayMode depth)
     {
         DataLink data = RadioData.Of(link);
-        return new[]
-        {
-            DataTile("PhobosRadio_SheetTileSending".Translate(), data.Forward, data.Why, first, second, first, second, depth),
-            DataTile("PhobosRadio_SheetTileReceiving".Translate(), data.Reverse, data.Why, second, first, first, second, depth),
-        };
+        SheetTile sending = DataTile("PhobosRadio_SheetTileSending".Translate(), data.Forward, data.Why, first, second, first, second, depth);
+        SheetTile receiving = DataTile("PhobosRadio_SheetTileReceiving".Translate(), data.Reverse, data.Why, second, first, first, second, depth);
+        return SpeechTile(link) is { } speech ? new[] { speech, sending, receiving } : new[] { sending, receiving };
+    }
+
+    /// <summary>How many words in a hundred get through (Radio 0.177.0; docs/development/radio-data-links.md, slice 7 part 3), in the direction that decides;
+    /// null where words are not counted, or the link carries no speech.</summary>
+    private static SheetTile? SpeechTile(LinkEvaluation link)
+    {
+        if (!SpeechLines.ByWords || link.Band.Microwave || !SpeechLines.Speech(link.Mode)) return null;
+        string label = "PhobosRadioSpeech_Tile".Translate();
+        string tip = "PhobosRadioSpeech_TileTip".Translate();
+        return link.Outcome == LinkOutcome.NoContact
+            ? new SheetTile(label, "PhobosRadio_DataNone".Translate(), ColoredText.SubtleGrayColor, tip)
+            : new SheetTile(label, "PhobosRadioSpeech_InHundred".Translate(SpeechLines.InHundred(link.MarginDb).Named("WORDS")), RadioPathView.OutcomeColor(link.Outcome), tip);
     }
 
     private static SheetTile DataTile(string label, DataWay way, NoData why, string from, string to, string first, string second, DisplayMode depth)

@@ -8,11 +8,12 @@ the game from 0.152.0** ([as built](#slice-4-as-built-radio-framework-01510-3-de
 ([as built](#slice-5-as-built-radio-framework-01530-3-dec-2026)): what the player's own homes send each other; **slice 7, part 1 built in 0.173.0**
 ([as built](#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)): picture swaps, far radar pictures and remote guns' cameras by the link's speed; **slice 7, part 2 built in 0.174.0**
 ([as built](#slice-7-part-2-as-built-radio-framework-01740-3-dec-2026)): relays that send data on, and the homes' own mail by data radio, **and in 0.175.0 towns' mail and joint research too**
-([as built](#towns-by-data-radio-as-built-radio-framework-01750-3-dec-2026)). Not yet tested in game. The rest is research. A working mock-up page runs the
+([as built](#towns-by-data-radio-as-built-radio-framework-01750-3-dec-2026)); **slice 7, part 3 built in 0.177.0** ([as built](#slice-7-part-3-as-built-radio-framework-01770-3-dec-2026)): voice by the words that get through.
+Not yet tested in game. The rest is research. A working mock-up page runs the
 idea on the mod's own link figures ([the mock-up page](#the-mock-up-page)). The owner has answered its six questions
 ([the answers](#questions-for-the-owner)), and said "Go ^ ^" to slices 1 and 2 the same day. **What comes next was chosen by card the same
 day** ([the second and third rounds](#the-cards-of-the-second-and-third-rounds)): the backbone, with data taking channels first (both built), then the
-owner's hard-core mode. Slice 6, and part 3 of slice 7, are not built. **Joint research with friendly towns** (rows DL58 to DL81,
+owner's hard-core mode. Slice 6 is not built. **Joint research with friendly towns** (rows DL58 to DL81,
 [its section](#joint-research-with-friendly-towns)) is the owner's idea of the same day, its ten cards answered and
 [its mock-up page](#the-joint-research-mock-up) made; **its first slice, J1, is built in 0.160.0**
 ([as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)), **and its second, J2, in 0.161.0** ([as built](#slice-j2-as-built-radio-framework-01610-3-dec-2026)): fields, papers and folders;
@@ -394,7 +395,7 @@ and 2). The order after that is the agent's.
 | 4 | **The microwave backbone**: three bands, rain, dish kits for masts, posts and a dish at home, calls carried first, the beams on the world map | DL22 to DL28, DL55 | **Built**, 0.151.0; its dishes from 0.152.0 |
 | 5 | **Data between the player's own colonies**: copies of books, recorded lessons, worked drawings, letters and pictures; by satellite or by backbone | [below](#what-your-own-colonies-send-each-other) | **Built**, 0.153.0 |
 | 6 | **The backbone's other loads**: satellite mail taken down at a far ground station, and far vehicles' pictures | DL24, DL26 | Next |
-| 7 | **The hard-core mode for what the radio already does** | [below](#the-hard-core-mode) | **Part 1, pictures, built** in 0.173.0 ([as built](#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)). **Part 2, speeds through relay chains, built** in 0.174.0 ([as built](#slice-7-part-2-as-built-radio-framework-01740-3-dec-2026)). Part 3, voice calls and advice, is not |
+| 7 | **The hard-core mode for what the radio already does** | [below](#the-hard-core-mode) | **Part 1, pictures, built** in 0.173.0 ([as built](#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)). **Part 2, speeds through relay chains, built** in 0.174.0 ([as built](#slice-7-part-2-as-built-radio-framework-01740-3-dec-2026)). **Part 3, voice calls and advice, built** in 0.177.0 ([as built](#slice-7-part-3-as-built-radio-framework-01770-3-dec-2026)) |
 
 ## The hard-core mode
 
@@ -418,7 +419,7 @@ in-place currently. I wish to implement actual downloading, uploading, bitrate, 
 - **Speech is not data.** FM voice and Morse are not sent as bits, so no bit rate describes them directly. The proposal [A]: everything said has a
   size in words, and a line passes words at a pace that falls as the signal does, because more is said again. A request of some length takes longer on a
   weak line, and only gets through where enough words do. The words, the pace and how it falls need a source or an "authored" label before
-  anything is built: [unverified].
+  anything is built. **Sources found and built in 0.177.0** ([as built](#slice-7-part-3-as-built-radio-framework-01770-3-dec-2026)).
 - **The radio's rule allows it** [O: by card, 3 Dec 2026]. The question: may the rule that player preferences are never physics be reworded, so that **How fast a data
   link runs** may decide how deeply a link is worked out? Offered: **yes, that one setting (picked; the agent's lean)**; yes, any realism setting; no, keep the rule.
   `src/PhobosRadio/AGENTS.md` names the exception. The display modes stay as they are: they change only what is shown.
@@ -1020,6 +1021,53 @@ lesson takes 27 hours.
 - **Left for later:** towns' mail and joint research by data radio (built since, [in 0.175.0](#towns-by-data-radio-as-built-radio-framework-01750-3-dec-2026)); files by HF (DL48); satellites passing live data on; far vehicles' cameras (slice 6). Slow-scan
   driving from a convoy keeps its own rule.
 
+## Slice 7, part 3, as built (Radio Framework 0.177.0, 3 Dec 2026)
+
+On the owner's "Go with Slice 7, part 3, please as well! ^ ^" [O]. Test rows 1180 to 1182, and 726 reworded. **Not yet tested in game.** It is for **As clear as the signal is** alone; the setting's other two choices keep marginal, workable and clean.
+That calls may become slower on a poor link is the owner's card, "Follows the link fully" [O]. **The rest of this section is the agent's** [A], for the owner to revise.
+
+**The rule** (`Physics/SpeechRule.cs`) is how people hear speech in noise, and not a speed in bits:
+
+1. What is heard is the share of speech's 30 dB of levels that stands above the noise [S28, equation 29].
+2. The chance a single sound is missed is 0.015 to the power of that share [S28, equations 30 and 31].
+3. A syllable is three sounds, all of them heard [S28, equation 32].
+4. Knowing what is talked about makes a word easier than a syllable: the chance of missing it is the syllable's, to a power [S28, equation 33].
+
+**Three figures fit it to a radio, each from a measurement:**
+
+| Figure | Value | Fitted to |
+| --- | --- | --- |
+| How much of the full range a radio's channel ever passes | 0.5655 | 90.7% heard rightly in the modified rhyme test over 12.5 kHz analogue FM, no noise in the room [S29, table 5]. The test's six words differ in one sound, so it scores single sounds [inferred] |
+| How far below a mode's need the last sound is lost | 16 dB | Two sources agree: 59.0% over a degraded FM channel, at 9.0 dB in 8.0 kHz [S29, tables 2 and 13], gives 16.2; single sideband's 10 dB with peaks 6 dB over the speech [S30, note 18] gives 16 |
+| What context does (the power in step 4) | 3.55 | Single sideband at 47 dB over the noise in 1 Hz is "just usable", with 90% of sentences understood [S30, table 1 and note 11]: 3.2 dB more than our mode needs |
+
+**What it gives:**
+
+| Signal to spare | Words heard | Said over | Advice closes | Pace of the work | Trader, aid | Misheard | A passed-on call for help loses its detail |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 dB | 81 in 100 | 1.51 times | 33% | 69% | 15, 25 | 25% | 46% |
+| 3 dB | 90 | 1.23 | 41% | 73% | 12, 25 | 7% | 27% |
+| 6 dB | 95 | 1.10 | 45% | 75% | 11, 22 | 1.7% | 13% |
+| 14 dB and over | 99 | once | 50% | 77% | 10, 20 | 0 | 0 |
+
+- **A thing is said over until both sides have it**: the question has to get there, and the answer back, so it is one over the share of words, squared. Advice teaches that much less, the work it guides is that much slower in the part that is spoken, and a
+  request costs that much more of their patience, up to the comms console's price.
+- **A request is misheard** when one of the words that matter is lost both times it is said: once, and read back. **Eight words** [authored] make the weakest line about as bad as the owner's own card for a marginal one, one in four [O].
+- **A call for help passed on by a colonist** is said once. **Three words** [authored] make the weakest hop lose about half, as before.
+- **A long talk is longer**: a request by up to 15 minutes of game time (half an hour's talk [authored], said over), a neighbour's call by its own length.
+- **What it found: no request was ever misheard.** Between tiles every hop had to be workable, 6 dB, and only a marginal line mishears [C]. So the owner's card of 27 Nov had never been in play.
+- **So faint lines count now**, from 0 dB, for a call to another faction: the last thing tried before weak-signal digital, after a workable line, a satellite and Morse, as Morse loses nothing. For requests, an agreed regular call, a parley and another faction's doctor or
+  mechanic. A talk for its own sake (a radio friend, a neighbour's call, the logbook's list of who is in reach) still wants a workable line.
+- **Not changed**: what is in touch at home, the way home from a convoy, relays' and satellites' own hops, the coverage maps, the mood of being in touch, the camera kit's picture (it is noise on a picture, and wants a clean line). Whether the rest
+  should count faint lines too is on the Decisions page (`faint-lines-everywhere`).
+- **A chain is as good as its worst hop**, as it was. Real repeaters add each hop's noise to the next [simplification].
+- **An operator's practice** shifts what Morse and single sideband need, so it moves the words with it [C]. A chat is misheard less by a practised voice, as before.
+- **One place decides** (`Services/SpeechLines.cs`): words or names, and nothing else asks the setting.
+- **Cost, as built.** Nothing each tick. A few powers for each answer, and an offer of advice keeps its pace. For a faction with no workable line and no Morse, one more search when a call menu opens, kept a game hour as the others are: the same chain search and the same
+  HF search with a lower least. **Not measured yet.**
+- **Risk** (`designs.md`): low. More can be asked for from further off, at the console's price and a one in four chance it is wasted, and the window says so before anything is spent.
+- **It leans on relays** ([relays](radio-advice-and-relays.md#relays)) and on [calling other factions](radio-comms-console.md).
+
 ## Towns by data radio, as built (Radio Framework 0.175.0, 3 Dec 2026)
 
 The owner's answer "Yes, all of it" [O], against the agent's lean. Test rows 1178 and 1179. **Not yet tested in game.** How it does it is the agent's [A].
@@ -1437,6 +1485,10 @@ inference, simplified models and authored figures are marked as such where they 
   Science Advances, 2019. [The copy at PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC6984970).
 - **S27 (secondary).** [Wikiquote](https://en.wikiquote.org/wiki/Andrew_S._Tanenbaum), citing Andrew Tanenbaum's "Computer Networks",
   third edition, page 83. The book was not opened: **[unverified]**.
+- **S28.** Jont B. Allen, "How Do Humans Process and Recognize Speech?", IEEE Transactions on Speech and Audio Processing 2(4), 1994, pages 567 to 577, equations 29 to 33.
+  [The author's copy](https://jontalle.web.engr.illinois.edu/Public/Allen-pdf/AllenHowDoHumans94.pdf).
+- **S29.** National Telecommunications and Information Administration (United States), [Technical Report TR-13-495](https://its.ntia.gov/publications/download/TR-13-495.pdf), 2013, tables 2, 5 and 13.
+- **S30.** International Telecommunication Union, [Recommendation ITU-R F.339-8](https://itu.int/dms_pubrec/itu-r/rec/f/R-REC-F.339-8-201302-I!!PDF-E.pdf), February 2013, table 1 and its notes 11 and 18.
 
 **Not found, and so not claimed:** the tones of the old packet modem; the signal the fastest HF modem speeds need; a primary source
 for the East–West route; a title for the ITU's recommendation on designing line-of-sight links.

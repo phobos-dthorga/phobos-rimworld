@@ -402,6 +402,17 @@ public class RadioRulesDef : Def
     public float radioSupplyGoodwillClean = 10f;
     /// <summary>The chance a request over a marginal line is misheard, the goodwill spent (the owner's card: one in four).</summary>
     public float radioMishearChance = 0.25f;
+    // Voice by the words that get through (Radio 0.177.0; docs/development/radio-data-links.md, slice 7 part 3), asked only while data links run as clear as
+    // the signal is. How many words get through is measured (SpeechRule); these four are authored, for the owner to revise.
+    /// <summary>The words of a request that must be right: what, how many, where to. Eight, so that the weakest line mishears about one in four, the
+    /// owner's own card for a marginal line.</summary>
+    public int requestKeyWords = 8;
+    /// <summary>How many times each is said: once, and read back.</summary>
+    public int requestTimesSaid = 2;
+    /// <summary>The words of a call for help that must be right, said once: three, so that the weakest hop loses about half, as personRelayMishearChance.</summary>
+    public int urgentKeyWords = 3;
+    /// <summary>How long a request takes to say and answer, in ticks: what is said again on a weak line is a part of this (half a game hour, as Morse's).</summary>
+    public int requestTalkTicks = 1250;
     /// <summary>A check-in's goodwill (B5), how often one faction can be checked in with, in days, and the goodwill above which it adds none.</summary>
     public int radioCheckInGoodwill = 2;
     public float radioCheckInDays = 5f;

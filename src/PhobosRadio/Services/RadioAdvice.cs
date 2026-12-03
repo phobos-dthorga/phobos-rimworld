@@ -97,8 +97,10 @@ public static class RemoteReach
 public sealed class AdviceOffer
 {
     public AdviceOffer(Pawn carer, Pawn adviser, RadioAdviceDef def, int level, LinkOutcome outcome, AdvicePlace place, Thing? station, string? aid,
-        Faction? faction = null, Settlement? settlement = null, double marginDb = 0.0, bool picture = false)
+        Faction? faction = null, Settlement? settlement = null, double marginDb = 0.0, bool picture = false, double speechDb = double.PositiveInfinity)
     {
+        WorkPace = SpeechLines.WorkPace(speechDb, RadioRulesDef.Current);
+        SpeechDb = speechDb;
         Picture = picture;
         Faction = faction;
         Settlement = settlement;
@@ -131,6 +133,10 @@ public sealed class AdviceOffer
     /// <summary>The settlement that faction's doctor answers from, and the link's margin (Radio 0.38.0: its QSL card).</summary>
     public Settlement? Settlement { get; }
     public double MarginDb { get; }
+    /// <summary>What the worse of the call's two links has to spare as speech (Radio 0.177.0): endless in person, and no number by Morse.</summary>
+    public double SpeechDb { get; }
+    /// <summary>The pace of the carer's work while talked through: every step is spoken, and on a weak line said again (Radio 0.177.0).</summary>
+    public float WorkPace { get; }
     /// <summary>The whole link to that settlement (Radio 0.62.0): its band, mode and relays, for the QSL card.</summary>
     public FactionDoctorLink? Link { get; init; }
 
@@ -255,7 +261,7 @@ public static class RadioAdvice
         int own = SkillLifts.OwnLevel(carer, def.skill);
         double aidShare = AidShare(carer, def, LinkOutcome.Clean, out string? aid, out bool picture);
         int level = AdviceRule.EffectiveLevel(own, SkillLifts.OwnLevel(healer, def.skill),
-            AdviceRule.Share(LinkOutcome.Clean, rules.adviceShareSolid, rules.adviceShareMarginal, aidShare));
+            SpeechLines.AdviceShare(LinkOutcome.Clean, double.PositiveInfinity, aidShare, rules));
         return level <= own ? null : new AdviceOffer(carer, healer, def, level, LinkOutcome.Clean, AdvicePlace.InPerson, null, aid, faction, picture: picture);
     }
 
@@ -270,7 +276,8 @@ public static class RadioAdvice
             {
                 Map map = carer.Map;
                 LinkOutcome own = link.Budget.Outcome;
-                return SeekAt(carer, def, map, own) ?? SeekFaction(carer, def, map, map.Tile, () => FactionDoctors.CallEnds(map), own);
+                double spare = link.MarginDb;
+                return SeekAt(carer, def, map, own, spare) ?? SeekFaction(carer, def, map, map.Tile, () => FactionDoctors.CallEnds(map), own, spare);
             }
             // Radio 0.25.0: no station of theirs serves them (a camp, a site): through a cross-band vehicle on the map, as from a convoy.
         }
@@ -283,14 +290,14 @@ public static class RadioAdvice
             if (remote.Digital) continue;
             LinkOutcome outcome = rules.MarginBands.Classify(remote.MarginDb);
             if (remote.Morse) outcome = AdviceRule.Worse(outcome, LinkOutcome.Marginal);
-            if (SeekAt(carer, def, remote.Home, outcome) is { } offer) return offer;
+            if (SeekAt(carer, def, remote.Home, outcome, remote.Morse ? double.NaN : remote.MarginDb) is { } offer) return offer;
         }
         // Radio 0.26.0: nobody at any colony in reach can help: another faction's doctor, from the convoy's radio or the cross-band vehicle.
         if (def.fromFactions && FactionDoctors.On && RemoteReach.WorldEndOf(carer) is { } end)
         {
             LinkOutcome hop = double.IsPositiveInfinity(end.HopMarginDb) ? LinkOutcome.Clean : rules.MarginBands.Classify(end.HopMarginDb);
             // Radio 0.92.0: from every end the carer has (a convoy's VHF radio, then its HF set), the first that reaches.
-            return SeekFaction(carer, def, end.End.Owner, end.End.Tile, () => RemoteReach.WorldEndsOf(carer) ?? new[] { end.End }, hop);
+            return SeekFaction(carer, def, end.End.Owner, end.End.Tile, () => RemoteReach.WorldEndsOf(carer) ?? new[] { end.End }, hop, end.HopMarginDb);
         }
         return null;
     }
@@ -300,7 +307,7 @@ public static class RadioAdvice
     /// radio whose faction would help now, a doctor made for it, free of another call, who knows more than the carer.
     /// </summary>
     private static AdviceOffer? SeekFaction(Pawn carer, RadioAdviceDef def, object origin, PlanetTile tile, System.Func<IReadOnlyList<RelayNode>> froms,
-        LinkOutcome carerOutcome)
+        LinkOutcome carerOutcome, double carerDb)
     {
         if (!def.fromFactions || !FactionDoctors.On || carerOutcome == LinkOutcome.NoContact) return null;
         if (FactionDoctors.Reach(origin, tile, froms) is not { } link || FactionDoctors.HelperOf(link.Faction, def.skill) is not { } doctor) return null;
@@ -308,21 +315,22 @@ public static class RadioAdvice
         var rules = RadioRulesDef.Current;
         int own = SkillLifts.OwnLevel(carer, def.skill);
         var outcome = AdviceRule.Worse(carerOutcome, rules.MarginBands.Classify(link.MarginDb));
+        double speechDb = SpeechRule.Worse(carerDb, SpeechLines.Speech(link.Mode) ? link.MarginDb : double.NaN);
         double aidShare = AidShare(carer, def, outcome, out string? aid, out bool picture);
         int level = AdviceRule.EffectiveLevel(own, FactionDoctors.Counted(link.Faction, SkillLifts.OwnLevel(doctor, def.skill), def.skill),
-            AdviceRule.Share(outcome, rules.adviceShareSolid, rules.adviceShareMarginal, aidShare));
+            SpeechLines.AdviceShare(outcome, speechDb, aidShare, rules));
         return level <= own ? null : new AdviceOffer(carer, doctor, def, level, outcome, AdvicePlace.Afar, null, aid, link.Faction, link.Settlement, link.MarginDb,
-            picture) { Link = link };
+            picture, speechDb) { Link = link };
     }
 
-    /// <summary>The best adviser at one colony for a carer whose own link there has this outcome, or null.</summary>
-    private static AdviceOffer? SeekAt(Pawn carer, RadioAdviceDef def, Map home, LinkOutcome carerOutcome)
+    /// <summary>The best adviser at one colony for a carer whose own link there has this outcome and this much to spare as speech, or null.</summary>
+    private static AdviceOffer? SeekAt(Pawn carer, RadioAdviceDef def, Map home, LinkOutcome carerOutcome, double carerDb)
     {
         var rules = RadioRulesDef.Current;
         if (carerOutcome == LinkOutcome.NoContact) return null;
         int own = SkillLifts.OwnLevel(carer, def.skill);
         // At most what every aid at hand could add on a clean link, for the first look over the colony (Radio 0.39.0: the picture too).
-        double mostShare = AidShare(carer, def, LinkOutcome.Clean, out _, out _);
+        double mostShare = SpeechLines.AdviceShare(LinkOutcome.Clean, double.PositiveInfinity, AidShare(carer, def, LinkOutcome.Clean, out _, out _), rules);
         var homeNet = RadioNet.For(home);
         AdviceOffer? best = null;
         float bestDistance = float.MaxValue;
@@ -330,14 +338,16 @@ public static class RadioAdvice
         {
             if (adviser == carer || !Eligible(adviser, def)) continue;
             int theirs = SkillLifts.OwnLevel(adviser, def.skill);
-            if (AdviceRule.EffectiveLevel(own, theirs, AdviceRule.Share(LinkOutcome.Clean, rules.adviceShareSolid, rules.adviceShareMarginal, mostShare)) <= own) continue;
+            if (AdviceRule.EffectiveLevel(own, theirs, mostShare) <= own) continue;
             AdvicePlace place;
             Thing? station = null;
             LinkOutcome theirOutcome;
+            double theirDb = double.PositiveInfinity;
             float distance = 0f;
             if (homeNet.ServedBy(adviser) != null && homeNet.TryGetBest(adviser, out var theirLink) && theirLink != null)
             {
                 theirOutcome = theirLink.Budget.Outcome;
+                theirDb = theirLink.MarginDb;
                 place = adviser.InBed() ? AdvicePlace.InBed : AdvicePlace.InPlace;
             }
             else if (!def.trade && !adviser.InBed() && Interruptible(adviser) && NearestDesk(adviser, homeNet) is { } desk)
@@ -351,10 +361,11 @@ public static class RadioAdvice
             else continue;
             var outcome = AdviceRule.Worse(carerOutcome, theirOutcome);
             double aidShare = AidShare(carer, def, outcome, out string? aid, out bool picture);
-            int level = AdviceRule.EffectiveLevel(own, theirs, AdviceRule.Share(outcome, rules.adviceShareSolid, rules.adviceShareMarginal, aidShare));
+            double speechDb = SpeechRule.Worse(carerDb, theirDb);
+            int level = AdviceRule.EffectiveLevel(own, theirs, SpeechLines.AdviceShare(outcome, speechDb, aidShare, rules));
             if (level <= own) continue;
             if (best != null && (level < best.Level || level == best.Level && distance >= bestDistance)) continue;
-            best = new AdviceOffer(carer, adviser, def, level, outcome, place, station, aid, picture: picture);
+            best = new AdviceOffer(carer, adviser, def, level, outcome, place, station, aid, picture: picture, speechDb: speechDb);
             bestDistance = distance;
         }
         return best;
@@ -590,6 +601,7 @@ public static class RadioAdvice
         SkillLifts.Teach(offer.Carer, offer.Def.skill, RadioRulesDef.Current.adviceLearnFactor);
         if (Seen.Wants("radio.elmer", offer.Carer, offer.Def.act)) Seen.Note("radio.elmer", offer.Carer, offer.Def.skill.label, offer.Def.act);
         string variant = offer.Def.act + (offer.Place == AdvicePlace.InPerson ? "-in-person" : offer.Faction != null ? "-faction" : "");
+        NoteWords(offer);
         if (offer.Picture && Seen.Wants("radio.advice-picture", offer.Carer, offer.Def.act)) Seen.Note("radio.advice-picture", offer.Carer, offer.Def.skill.label, offer.Def.act);
         if (Seen.Wants("radio.advice", offer.Adviser, variant))
             Seen.Note("radio.advice", offer.Adviser, offer.Carer.LabelShort + " at " + offer.Def.skill.label + " " + offer.Level + ", " + offer.Place, variant);
@@ -687,6 +699,7 @@ public static class RadioAdvice
             Worked(offer);
         }
         if (lastSaid.Count > 256) lastSaid.Clear();
+        NoteWords(offer);
         string variant = offer.Def.act + (offer.Place == AdvicePlace.InPerson ? "-in-person" : offer.Faction != null ? "-faction" : "") + (offer.Carer.Spawned ? "" : "-road");
         if (Seen.Wants("radio.advice", offer.Adviser, variant))
             Seen.Note("radio.advice", offer.Adviser, offer.Carer.LabelShort + " at " + offer.Def.skill.label + " " + offer.Level + (offer.Aid ? ", with the aid" : ""), variant);
@@ -722,6 +735,17 @@ public static class RadioAdvice
             offer.Def.skill.label.Named("SKILL"), offer.Level.Named("LEVEL"), SkillLifts.OwnLevel(offer.Carer, offer.Def.skill).Named("OWN")).Resolve();
         Messages.Message(text, new LookTargets(offer.Adviser.Spawned ? offer.Adviser : offer.Carer), type, historical: false);
         return text;
+    }
+
+    /// <summary>Seen in play (Radio 0.177.0): advice over a line that loses some of its words, with what that does to it.</summary>
+    private static void NoteWords(AdviceOffer offer)
+    {
+        if (!SpeechLines.ByWords || double.IsNaN(offer.SpeechDb) || SpeechRule.Through(offer.SpeechDb) >= 1.0 || !Seen.Wants("radio.advice-words", offer.Carer)) return;
+        Seen.Note("radio.advice-words", offer.Carer, offer.Def.skill.label + " " + offer.Level, null, new[]
+        {
+            new KeyValuePair<string, double>("marginDb", offer.SpeechDb), new KeyValuePair<string, double>("words", SpeechRule.Words(offer.SpeechDb)),
+            new KeyValuePair<string, double>("pace", offer.WorkPace),
+        });
     }
 
     /// <summary>The carer thinks the better of the adviser for it.</summary>
@@ -760,7 +784,7 @@ public static class RadioAdvice
         }
 
         private static SkillLift LiftOf(AdviceOffer offer, bool live) =>
-            new(offer.Level, System.Math.Min(1f, RadioRulesDef.Current.adviceWorkSpeedFactor * HamShack.Factor(offer.Station)), offer.Reason, Source,
+            new(offer.Level, System.Math.Min(1f, offer.WorkPace * HamShack.Factor(offer.Station)), offer.Reason, Source,
                 live, offer);
     }
 }

@@ -163,7 +163,7 @@ public static class RadioUrgent
         {
             // Radio 0.120.0 (RN19): set to set to the relay, on no station's channel; the relay takes it down and passes it on a look later.
             call.Relay = relay;
-            call.Garbled = way.Faint && Rand.Chance(rules.personRelayMishearChance);
+            call.Garbled = Rand.Chance((float)SpeechLines.RelayedLossChance(way, rules));
             // Radio 0.129.0 (RE12): with net control at a desk, passed on at once.
             call.PassOnAt = now + (NetControl(map) != null && Hostiles(map) ? 0 : rules.personRelayDelayTicks);
             RadioAir.Begin(new Over(pawn, relay, null, OverKind.Help, now, call.PassOnAt + rules.urgentOverTicks, way.Faint, System.Array.Empty<Thing>()));
@@ -479,7 +479,7 @@ public static class RadioUrgent
         if (way.Via is { } relay)
         {
             // Radio 0.120.0 (RN19): set to set to the relay, who passes it on at once over their own kit. A faint hop may lose which side.
-            bool garbled = way.Faint && Rand.Chance(rules.personRelayMishearChance);
+            bool garbled = Rand.Chance((float)SpeechLines.RelayedLossChance(way, rules));
             RadioAir.Begin(new Over(reporter, relay, null, OverKind.Sighting, now, now + rules.urgentOverTicks, way.Faint, System.Array.Empty<Thing>()));
             BeginUrgent(relay, OverKind.Sighting, net, rules, now);
             MapRelays.Pause(relay, rules.personRelayPauseTicks);

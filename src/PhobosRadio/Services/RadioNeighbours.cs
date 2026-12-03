@@ -207,7 +207,11 @@ public static class RadioNeighbours
         if (passTo != null) relayTo[colonist] = passTo;
         // Radio 0.68.0: a call from a ham shack goes a little faster.
         int ticks = passTo != null ? RadioRulesDef.Current.regionalCallTicks : RadioRulesDef.Current.neighbourCallTicks;
-        ticks = (int)(ticks / HamShack.Factor(desk ?? colonist));
+        // Radio 0.177.0: longer over a weak line, as things are said again.
+        Map here = colonist.Map;
+        FactionDoctorLink? reached = settlement == null ? null : FactionDoctors.ReachToTalk(here, here.Tile, () => FactionDoctors.CallEnds(here), faction);
+        if (reached?.Settlement != settlement) reached = null;
+        ticks = (int)(ticks * SpeechLines.TimesOver(reached) / HamShack.Factor(desk ?? colonist));
         if (onTheGo) RadioCallsOnTheGo.Start(new NeighbourCallOnTheGo(), colonist, carrier, ticks);
         else
         {
@@ -218,15 +222,7 @@ public static class RadioNeighbours
         // Radio 0.38.0: a call with a settlement earns its QSL card, the first time.
         // Radio 0.62.0: the link the stations hold to that faction, kept a while by the search, gives the card its band and mode.
         // Radio 0.94.0: and the log entry its contact's details, for the Log tab's logbook columns.
-        FactionDoctorLink? link = null;
-        if (settlement != null)
-        {
-            Map map = colonist.Map;
-            link = FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map), faction) is { } reached
-                && reached.Settlement == settlement
-                ? reached
-                : new FactionDoctorLink(faction, settlement, RadioRulesDef.Current.workableDb);
-        }
+        FactionDoctorLink? link = settlement == null ? null : reached ?? new FactionDoctorLink(faction, settlement, RadioRulesDef.Current.workableDb);
         string accepted = passTo != null
             ? "PhobosRadioRegional_Accepted".Translate(colonist.LabelShort.Named("COLONIST"), faction.Name.Named("FROM"), passTo.Name.Named("TO")).Resolve()
             : "PhobosRadioLog_NeighbourAccepted".Translate(colonist.LabelShort.Named("COLONIST"), faction.Name.Named("FACTION")).Resolve();

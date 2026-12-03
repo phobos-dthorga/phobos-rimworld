@@ -1,4 +1,31 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "faint-lines-everywhere",
+      "asked": "2026-12-03",
+      "from": "docs/development/radio-data-links.md, slice 7, part 3, as built",
+      "question": "Should faint voice lines count everywhere, as they now do for a call to a town?",
+      "context": "From Radio 0.177.0, on the default choice of How fast a data link runs, a town can be called over a faint line (0 to 6 dB to spare): slower, dearer and sometimes misheard. A hand-held at home, a convoy's way home, relays and satellites still need a workable line (6 dB) to be in touch. Counting faint ones would carry each of them further, up to about twice as far over open ground, with more words lost at the edge.",
+      "options": [
+        {
+          "id": "towns-only",
+          "label": "Only calls to towns",
+          "detail": "As built. Everybody else is in touch on a workable line, as the coverage maps show."
+        },
+        {
+          "id": "convoys-too",
+          "label": "Convoys' way home too",
+          "detail": "A convoy on a faint line can talk and take advice by the words that get through. Orders to crewless trucks and slow-scan driving still need a workable line."
+        },
+        {
+          "id": "everywhere",
+          "label": "Everywhere",
+          "detail": "Hand-helds, relays and satellites too, and the coverage maps show the wider reach. The most real, and every radio reaches further than it did."
+        }
+      ],
+      "lean": "towns-only",
+      "why": "Reach is what masts, relays and satellites are built for. Try how faint calls feel first; widening them later is easier than taking reach away."
+    }
+  ]
 }

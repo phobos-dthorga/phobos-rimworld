@@ -141,7 +141,9 @@ Each card as put, the chosen option first and marked.
   on the same method runs first; when it has skipped the incident, this does nothing.
 - **B5** [A]: +2 goodwill, every 5 days for each faction, none above 75, and 200 Social experience for the caller.
 - **B6**: the first call to a settlement earns its QSL card, as a neighbour's call does.
-- **Mishearing** [O]: one in four on a marginal line; the goodwill is spent and the cooldown is not.
+- **Mishearing** [O]: one in four on a marginal line; the goodwill is spent and the cooldown is not. **Found on 3 Dec 2026: it could not happen**, as a call between tiles was only
+  ever made on a workable line. From Radio 0.177.0, while links run as clear as the signal is, faint lines count, and the chance, the price and the time follow the words that get through
+  ([as built](radio-data-links.md#slice-7-part-3-as-built-radio-framework-01770-3-dec-2026)). On the setting's other two choices it stands as it was.
 - **Listeners** [O, A]: each hostile faction with a settlement within the rules' 100 tiles that hears one of the stations directly, at
   least faintly, adds a one-in-four chance [A] that a requested caravan is ambushed; ambushed, it is lost or arrives hurt, half and half
   [A]. Hurt: about half its people take a cut or two [A]. Setting "Hostile listeners can ambush a trader you ask for", on by default.

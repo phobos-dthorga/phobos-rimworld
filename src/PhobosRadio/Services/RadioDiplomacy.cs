@@ -115,8 +115,8 @@ public static class RadioDiplomacy
     public static LinkOutcome Line(FactionDoctorLink link) => RadioRulesDef.Current.MarginBands.Classify(link.MarginDb);
 
     /// <summary>The goodwill a request costs over this line (B2): less on a clean one, the console's price otherwise.</summary>
-    public static int TraderGoodwill(LinkOutcome line) => line == LinkOutcome.Clean ? Mathf.RoundToInt(RadioRulesDef.Current.radioTraderGoodwillClean) : ConsoleTraderGoodwill;
-    public static int AidGoodwill(LinkOutcome line) => line == LinkOutcome.Clean ? Mathf.RoundToInt(RadioRulesDef.Current.radioAidGoodwillClean) : ConsoleAidGoodwill;
+    public static int TraderGoodwill(FactionDoctorLink link) => SpeechLines.Goodwill(link, RadioRulesDef.Current.radioTraderGoodwillClean, ConsoleTraderGoodwill);
+    public static int AidGoodwill(FactionDoctorLink link) => SpeechLines.Goodwill(link, RadioRulesDef.Current.radioAidGoodwillClean, ConsoleAidGoodwill);
 
     // ---- What may be asked ----
 
@@ -159,12 +159,11 @@ public static class RadioDiplomacy
     /// </summary>
     public static string RequestTrader(Pawn negotiator, Map map, Faction faction, TraderKindDef kind, FactionDoctorLink link, bool asFavour)
     {
-        LinkOutcome line = Line(link);
         bool favour = asFavour && RadioFavours.Owed(faction) > 0;
         if (!favour)
-            Faction.OfPlayer.TryAffectGoodwillWith(faction, -TraderGoodwill(line), canSendMessage: false, canSendHostilityLetter: true, HistoryEventDefOf.RequestedTrader);
+            Faction.OfPlayer.TryAffectGoodwillWith(faction, -TraderGoodwill(link), canSendMessage: false, canSendHostilityLetter: true, HistoryEventDefOf.RequestedTrader);
         Called(negotiator, faction, link, "trader");
-        if (Misheard(line)) return favour ? "PhobosRadioFavour_Misheard".Translate(faction.Name.Named("FACTION")).Resolve() : MisheardReply(faction);
+        if (Misheard(link)) return favour ? "PhobosRadioFavour_Misheard".Translate(faction.Name.Named("FACTION")).Resolve() : MisheardReply(faction);
         if (favour) RadioFavours.Spend(faction);
         faction.lastTraderRequestTick = Find.TickManager.TicksGame;
         int arrive = Find.TickManager.TicksGame + TravelTicks(link.Settlement.Tile, map.Tile);
@@ -177,10 +176,9 @@ public static class RadioDiplomacy
     /// <summary>Military aid asked for by radio: as the console's call, at the line's price, misheard now and then on a marginal line.</summary>
     public static string RequestAid(Pawn negotiator, Map map, Faction faction, FactionDoctorLink link)
     {
-        LinkOutcome line = Line(link);
-        Faction.OfPlayer.TryAffectGoodwillWith(faction, -AidGoodwill(line), canSendMessage: false, canSendHostilityLetter: true, HistoryEventDefOf.RequestedMilitaryAid);
+        Faction.OfPlayer.TryAffectGoodwillWith(faction, -AidGoodwill(link), canSendMessage: false, canSendHostilityLetter: true, HistoryEventDefOf.RequestedMilitaryAid);
         Called(negotiator, faction, link, "aid");
-        if (Misheard(line)) return MisheardReply(faction);
+        if (Misheard(link)) return MisheardReply(faction);
         faction.lastMilitaryAidRequestTick = Find.TickManager.TicksGame;
         var parms = new IncidentParms
         {
@@ -208,16 +206,24 @@ public static class RadioDiplomacy
     // ---- The pieces ----
 
     /// <summary>A supply drop over this line (Radio 0.54.0, B2): cheaper on a clean one, the console's price otherwise.</summary>
-    public static int SupplyGoodwill(LinkOutcome line, int consolePrice) =>
-        line == LinkOutcome.Clean ? Mathf.Min(consolePrice, Mathf.RoundToInt(RadioRulesDef.Current.radioSupplyGoodwillClean)) : consolePrice;
+    public static int SupplyGoodwill(FactionDoctorLink link, int consolePrice) =>
+        SpeechLines.Goodwill(link, RadioRulesDef.Current.radioSupplyGoodwillClean, consolePrice);
 
-    /// <summary>Whether a request over this line is misheard: only on a marginal line, at the rules' chance (one in four).</summary>
-    public static bool Misheard(LinkOutcome line)
+    /// <summary>Whether a request over this line is misheard: the named roll at the line's chance (<see cref="SpeechLines.MishearChance"/>).</summary>
+    public static bool Misheard(FactionDoctorLink link)
     {
-        if (line != LinkOutcome.Marginal || !Rand.Chance(RadioRulesDef.Current.radioMishearChance)) return false;
-        if (Seen.Wants("radio.call-misheard", null)) Seen.Note("radio.call-misheard");
+        double chance = SpeechLines.MishearChance(link);
+        if (chance <= 0.0 || !Rand.Chance((float)chance)) return false;
+        if (Seen.Wants("radio.call-misheard", null)) Seen.Note("radio.call-misheard", null, link.Settlement.LabelCap, null, Figures(link, chance));
         return true;
     }
+
+    /// <summary>A voice line's figures for a sighting: what it has to spare, the share of words that get through, and the chance a request is misheard.</summary>
+    static KeyValuePair<string, double>[] Figures(FactionDoctorLink link, double chance) => new[]
+    {
+        new KeyValuePair<string, double>("marginDb", link.MarginDb), new KeyValuePair<string, double>("words", SpeechRule.Words(link.MarginDb)),
+        new KeyValuePair<string, double>("chance", chance),
+    };
 
     public static string MisheardReply(Faction faction) => "PhobosRadioCall_Misheard".Translate(faction.Name.Named("FACTION")).Resolve();
 
@@ -229,6 +235,9 @@ public static class RadioDiplomacy
         // Radio 0.92.0: a call from the road is worked from the caravan's own tile; from the air (0.139.0), from the tile beneath.
         RadioQsl.Worked(link, negotiator, RemoteReach.TileOf(negotiator), QslContact.FactionCall);
         if (Seen.Wants("radio.faction-call", negotiator, what)) Seen.Note("radio.faction-call", negotiator, faction.Name, what);
+        // Radio 0.177.0: a call too weak to be workable, which only counting words lets through.
+        if (SpeechLines.Counts(link) && link.MarginDb < RadioRulesDef.Current.workableDb && Seen.Wants("radio.faint-call", negotiator, what))
+            Seen.Note("radio.faint-call", negotiator, link.Settlement.LabelCap, what, Figures(link, SpeechLines.MishearChance(link)));
         if (RadioMorse.IsMorse(link.Mode) && Seen.Wants("radio.faction-morse", negotiator, what)) Seen.Note("radio.faction-morse", negotiator, faction.Name, what);
     }
 

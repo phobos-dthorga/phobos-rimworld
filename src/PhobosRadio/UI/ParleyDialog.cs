@@ -15,6 +15,7 @@ public static class ParleyDialog
     {
         string greeting = "PhobosRadioParley_Greeting".Translate(link.Settlement.LabelCap.Named("SETTLEMENT"), faction.Name.Named("FACTION"),
             LinkText.OutcomeLabel(RadioDiplomacy.Line(link)).Named("LINE")).Resolve();
+        if (SpeechLines.Counts(link)) greeting += "\n\n" + RadioCallDialog.Words(link);
         if (RadioMorse.IsMorse(link.Mode)) greeting += "\n\n" + "PhobosRadioCall_ByMorse".Translate().Resolve();
         var root = new DiaNode(greeting);
         // Held, not stood on: they may sit in a vehicle at home (Radio 0.139.0).

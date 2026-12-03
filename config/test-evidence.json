@@ -444,6 +444,8 @@
     "1177": [{"key": "radio.radar-as-data", "expect": {"bps": ">= 100"}}],
     "1178": [{"key": "radio.mail-radio", "variant": "PhobosRadio_MailLetter"}, {"key": "radio.mail-radio", "variant": "PhobosRadio_MailPicture"},
       {"key": "radio.mail-radio", "variant": "PhobosRadio_MailBook"}],
+    "1181": [{"key": "radio.advice-words", "expect": {"words": "0.5..0.99", "pace": "0.5..0.77"}}],
+    "1182": [{"key": "radio.faint-call", "expect": {"marginDb": "0..6", "words": "0.8..0.96"}}],
     "1179": [{"key": "radio.mail-radio", "variant": "PhobosRadio_MailResearch"}],
     "1171": [{"key": "radio.radar-age", "expect": {"everyTicks": "31..2500"}}],
     "1172": {"parts": {
@@ -941,7 +943,7 @@
       "it arrives": ["radio.trader-arrived"],
       "military aid": [{"key": "radio.faction-call", "variant": "aid"}],
       "a check-in": [{"key": "radio.faction-call", "variant": "check-in"}]}},
-    "726": ["radio.call-misheard"],
+    "726": [{"key": "radio.call-misheard", "expect": {"chance": "0.0001..0.3"}}],
     "727": {"parts": {"arrives hurt": [{"key": "radio.trader-ambushed", "variant": "hurt"}],
       "lost": [{"key": "radio.trader-ambushed", "variant": "lost"}]}},
     "728": ["radio.raid-warning"],

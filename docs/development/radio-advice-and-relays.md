@@ -79,6 +79,7 @@ gives medical advice by radio and telephone to people far from a doctor, who tre
 | --- | --- | --- |
 | Share of the gap closed on a workable or clean link | Half | [O] |
 | Share on a marginal link | A quarter | [O] |
+| Both, while links run as clear as the signal is (the default; Radio 0.177.0) | Half on a clear line, falling with the words that get through to about a third on the weakest ([as built](radio-data-links.md#slice-7-part-3-as-built-radio-framework-01770-3-dec-2026)) | [A], on the owner's "Follows the link fully" |
 | Where the adviser may be | Any radio in reach: the desk, or a hand-held that reaches a station, even from bed | [O] |
 | Work speed while talked through | About 30% slower | [A] |
 | What stays the carer's own | Manipulation and Sight: the game applies them after the skill | [A] |

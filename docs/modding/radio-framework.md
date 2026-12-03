@@ -21,6 +21,10 @@ Everything is a Def:
 - **The radar data link's modem** (0.173.0) is the mode `radarPictureMode` names in the rules Def (`PhobosRadio_RadarPicture`): keep it as narrow as
   a voice channel, since relays pass it as speech. `radarPictureKilobytes` is a whole picture's size, and `radarPictureSlowestTicks` how often the plots
   alone come where no picture fits. `pictureShortfallDb`, `pictureLeastShare` and `pictureWorstAim` say how a remote gun's picture goes coarse.
+- **Voice by the words that get through** (0.177.0): while the player has links run as clear as the signal is, `Phobos.Radio.Services.SpeechLines` decides what a voice line does to a request, a price, a
+  chat and advice, from `Phobos.Radio.Physics.SpeechRule`. A mode is speech when it has no `modem` and is not `keyed`. The rules Def's `requestKeyWords`, `requestTimesSaid`, `urgentKeyWords` and
+  `requestTalkTicks` are authored; `adviceShareSolid`, `radioTraderGoodwillClean` and the rest are what the clearest line gives. A call option of your own (`RadioCallDialog.Register`) asks
+  `RadioDiplomacy.Misheard(link)` and `SpeechLines.Goodwill(link, clean, console)`; both took the line's name before 0.177.0.
 - **Relays that send data on** (0.174.0): `Phobos.Radio.Services.DataWays.Between(home, far)` is the fastest way for data from a home to another home or a town, over the stations and the
   relays with a modem in `CompProperties_Radio.modems` (or a station's modem upgrade). A relay from your own `IRelaySource` counts if its radio has one, is not
   `relayOnly`, and it is not a vehicle's or a satellite's. A world object that implements `IDataRelaySite` can offer the **Fit data relay** button with `DataRelays.ForCaravan`; a relay post's Def names the
@@ -320,7 +324,8 @@ learns the skill faster. Each kind is a Def, so a new one is data.
 
 How much it lifts: on a clean or workable link the carer closes half the gap to the adviser's level; on a marginal link a quarter
 (the rules Def's `adviceShareSolid` 0.5 and `adviceShareMarginal` 0.25, the owner's figures). The aids add their shares to that, up to
-the whole gap, rounded down to a whole level. Slowed stats are multiplied by `adviceWorkSpeedFactor`, 0.77 (authored). A call held
+the whole gap, rounded down to a whole level. From 0.177.0 this is for the player's simpler two choices; on the default the share follows the words that
+get through, from `adviceShareSolid` on a clear line to about two thirds of it on the weakest. Slowed stats are multiplied by `adviceWorkSpeedFactor`, 0.77 (authored). A call held
 by Morse counts as marginal at best.
 
 From `mods/PhobosRadioFramework/Common/Defs/Radio/Advice.xml`, trimmed:

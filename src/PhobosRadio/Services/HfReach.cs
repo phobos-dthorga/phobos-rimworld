@@ -41,15 +41,17 @@ public static class HfReach
     /// <summary>
     /// The best settlement <paramref name="froms"/> reach by HF among the factions <paramref name="asks"/> lets through, or null: allies before
     /// the others, then the most to spare over every antenna. <paramref name="mode"/> is the stations' own voice, or Morse or digital.
+    /// <paramref name="leastDb"/> (Radio 0.177.0) is the least it must have to spare: workable, unless a fainter voice call is asked for.
     /// </summary>
-    public static FactionDoctorLink? Best(IReadOnlyList<RelayNode> froms, RadioRulesDef rules, System.Predicate<Faction> asks, ModeDef? mode = null)
+    public static FactionDoctorLink? Best(IReadOnlyList<RelayNode> froms, RadioRulesDef rules, System.Predicate<Faction> asks, ModeDef? mode = null,
+        double? leastDb = null)
     {
         List<RelayNode> ours = HfEnds(froms);
         if (ours.Count == 0) return null;
-        return Best(ours, rules, asks, mode, allies: true) ?? Best(ours, rules, asks, mode, allies: false);
+        return Best(ours, rules, asks, mode, leastDb, allies: true) ?? Best(ours, rules, asks, mode, leastDb, allies: false);
     }
 
-    static FactionDoctorLink? Best(List<RelayNode> ours, RadioRulesDef rules, System.Predicate<Faction> asks, ModeDef? mode, bool allies)
+    static FactionDoctorLink? Best(List<RelayNode> ours, RadioRulesDef rules, System.Predicate<Faction> asks, ModeDef? mode, double? leastDb, bool allies)
     {
         PlanetTile tile = ours[0].Tile;
         towns.Clear();
@@ -74,9 +76,10 @@ public static class HfReach
         if (towns.Count == 0) return null;
         FactionDoctorLink? found = null;
         double best = double.NegativeInfinity;
-        HfSearchRule.Best(System.Runtime.InteropServices.CollectionsMarshal.AsSpan(bounds), rules.workableDb, i =>
+        double least = leastDb ?? rules.workableDb;
+        HfSearchRule.Best(System.Runtime.InteropServices.CollectionsMarshal.AsSpan(bounds), least, i =>
         {
-            if (LinkTo(ours, ends[i], rules, mode) is not { InTouch: true } link) return null;
+            if (LinkTo(ours, ends[i], rules, mode) is not { } link || link.MarginDb < least) return null;
             if (link.MarginDb > best)
             {
                 best = link.MarginDb;

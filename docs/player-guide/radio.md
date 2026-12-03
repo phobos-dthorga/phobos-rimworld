@@ -129,8 +129,9 @@ standing orders too. Radar does not pack up.
   silver; they become neutral, not friends) or **pay their raiders on your map to leave**. **Silver is paid only if they agree**, and must
   lie near a powered **orbital trade beacon**. A better negotiator has the better chance. Some factions never make peace, but any takes
   silver to leave. A setting, **Dare hostile factions to attack** (off), adds a choice that **brings their raid within a day**.
-- **The line matters**: a **clean** line makes requests cheaper; on a **marginal** line one request in four is misheard, and the goodwill
-  is spent all the same. Raise a mast or use a relay first.
+- **The line matters**: a **clean** line makes requests cheaper. From 0.177.0 the call window says **how many words in 100 get through**, and the
+  price, the time a call takes and the chance a request is **misheard** (the goodwill spent all the same) go by that:
+  see [speech by the words that get through](#speech-by-the-words-that-get-through-from-01770). Raise a mast or use a relay first.
 - **Others listen**: a hostile settlement in reach of your stations may hear you ask for a trader and ambush the caravan. It arrives
   hurt, or not at all. A setting switches this off.
 - **Allies warn of raids**: with an ally's settlement in reach, raiders heading your way are reported by radio, and the raid comes
@@ -291,7 +292,29 @@ picture](#radar) and [satellite mail](#satellite-mail-from-01440).
   - **Calls come first.** While calls fill a relay's channels, data through it waits.
 - **Choose how speeds are worked out** in the mod's settings (Radar page, **Data links**): smoothly with the signal (the default), in
   steps, or one speed for each modem. From 0.173.0 the default also decides how [picture swaps](#sstv-pictures-from-01330) are sent, how fresh
-  [another colony's radar picture](#radar) is, and how sharp a remote gun's picture is; the other two leave those as they were.
+  [another colony's radar picture](#radar) is, and how sharp a remote gun's picture is; from 0.177.0 it decides
+  [how speech gets through](#speech-by-the-words-that-get-through-from-01770) as well. The other two leave those as they were.
+- Not yet tested in game.
+
+### Speech by the words that get through (from 0.177.0)
+
+With **How fast a data link runs** on **As clear as the signal is** (the default), a voice line is as good as the words that get through it. The link
+sheet shows it as **Words heard**.
+
+| Signal to spare | Words heard | Advice closes | A trader costs | A request is misheard | A request takes |
+| --- | --- | --- | --- | --- | --- |
+| 0 dB, the weakest that counts | 81 in 100 | 33% of the skill gap | 15 goodwill | about 1 in 4 | 15 minutes longer |
+| 3 dB | 90 | 41% | 12 | 1 in 14 | 7 minutes longer |
+| 6 dB, a fair line | 95 | 45% | 11 | 1 in 60 | 3 minutes longer |
+| 14 dB and over, a clear line | 99 | 50% | 10 | never | no longer |
+
+- **Faint towns can be called.** Where there is no good line, no satellite and no Morse, a town from 0 dB up is in the call menu, as a marginal line. Ask for
+  what you need, and expect to pay for it twice now and then.
+- **Radio friends, neighbours who call you and evening calls still want a good line.** An agreed regular call is kept over a faint one.
+- **Work goes slower too** while somebody is talked through it over a weak line: steps are said again.
+- **Morse loses no words.** It is slower on every line, and the better choice on a weak one.
+- **What helps**: height, a better antenna, less noise near the radio, a relay half way.
+- **On the setting's other two choices** a line is marginal, workable or clean, as it was: advice closes a quarter of the gap on a marginal one, and towns need a workable line.
 - Not yet tested in game.
 
 ## Convoys on the world map
@@ -418,8 +441,9 @@ trade talks. Nothing to press: it happens by itself when both are in radio touch
   (from 0.25.0) a colonist with a hand-held **on a camp, site or ambush map** within reach of a vehicle of yours with the **dual-band
   radio** fitted, when that vehicle reaches home, or (from 0.169.0) one there whose own
   [antenna for the sky](#satellites-on-the-road-from-01690) reaches it.
-- **How much**: the carer works as if **half the gap** to the adviser's skill were closed, a **quarter** on a marginal link, a little
-  slower while every step is spoken. A Medicine 3 colonist talked through by a Medicine 16 doctor works as Medicine 9. The carer's
+- **How much**: the carer works as if **half the gap** to the adviser's skill were closed, a little
+  slower while every step is spoken. On a weak link it is less, down to about a third of the gap
+  ([by the words that get through](#speech-by-the-words-that-get-through-from-01770), from 0.177.0); by Morse, a quarter. A Medicine 3 colonist talked through by a Medicine 16 doctor works as Medicine 9. The carer's
   stat card shows the help.
 - **A numbered medical chest** (drug lab, after local radio and medicine production: 20 steel, 15 cloth, 1 medicine), carried, in the
   convoy or kept nearby, closes **a sixth more** for medical advice. It is never used up.
@@ -519,7 +543,7 @@ talk on the radio by themselves** (on by default) switches it all off.
 
 - **Chats across the map**: a colonist in touch now and then calls another who is out of earshot, someone they like. **Working alone**
   (mining at the edge, hunting, a long haul) they call about **every three hours**; with others near, about every twelve. Both get the
-  game's usual chit-chat mood, and the chat shows in the social log. **On a faint link a chat can be misheard** and taken as a slight.
+  game's usual chit-chat mood, and the chat shows in the social log. **On a weak link a chat can be misheard** and taken as a slight.
 - **The evening call**: between **19:00 and 21:00**, someone at home calls their **partner, family or a friend who is away in a caravan**,
   once a day, from a hand-held or a station's desk. Through, both are cheered (**+4** for a partner, **+3** family, **+2** a friend).
   If the caravan has a radio but is out of reach, or the desk has no free channel, the caller **couldn't get through** (**-2**). Masts,
