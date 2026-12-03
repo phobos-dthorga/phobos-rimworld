@@ -79,7 +79,9 @@ The other routes weighed (Gemini, fal.ai, Midjourney and others, the view-angle 
    vehicles (north, east, south, masks, icon and a transform the overlays reuse); `scripts/art/export_overlay.py` for a building
    upgrade's overlay, cut from an edit of the building's picked master that adds only the upgrade (the paid edit route keeps the
    building in place; measure the edit's offset and pass `--shift`), framed as the building was so the two line up (21 Nov 2026,
-   the fuel pump's charging cable). Each writes an `.export.json` beside its output. **export_sprite warns when white it kept
+   the fuel pump's charging cable); `scripts/art/lift_layer.py` where something painted in a picture must come and go (the lime in the
+   kiln's chute), giving the picture without it and a layer in line with it; `scripts/art/painted_cutaway.py` for a building's window,
+   whose hollow spaces are asked for in flat magenta, cut clear and drawn live behind the painting. Each writes an `.export.json` beside its output. **export_sprite warns when white it kept
    inside the object looks like background** (21 Nov 2026: a large enclosed patch in the master's own flat background colour, such
    as a hole showing white); look at the sprite on coloured ground, and if it is a hole, export again with the `--hole X,Y` the
    warning names (that patch only, as far as the outline; `--all-white` clears every pale pixel, pale paint too). The record keeps the
