@@ -81,6 +81,18 @@ public class AmbushRuleTests
         Assert.True(AmbushRule.Chance(AmbushChoice.TurnBack, 1f, 1f, true) <= AmbushRule.Most);
     }
 
+    /// <summary>Home seeing the road through the convoy's camera adds to its warning, within the same limits, and never moves a stuck convoy.</summary>
+    [Fact]
+    public void HomeSeeingTheRoadAddsToItsWarning()
+    {
+        float warned = AmbushRule.Chance(AmbushChoice.TurnBack, 0f, 0f, true, warned: true), watched = AmbushRule.Chance(AmbushChoice.TurnBack, 0f, 0f, true, warned: true, watched: true);
+        Assert.Equal(AmbushRule.TurnBackBase + AmbushRule.WarnedBonus, warned, 3);
+        Assert.Equal(warned + AmbushRule.WatchedBonus, watched, 3);
+        Assert.Equal(AmbushRule.Most, AmbushRule.Chance(AmbushChoice.DriveThrough, 1f, 1f, true, true, true), 3);
+        Assert.Equal(0f, AmbushRule.Chance(AmbushChoice.DriveThrough, 1f, 1f, false, true, true));
+        Assert.Equal(0f, AmbushRule.Chance(AmbushChoice.Fight, 1f, 1f, true, true, true));
+    }
+
     [Theory]
     [InlineData(0f, 12f)]
     [InlineData(1f, 3f)]

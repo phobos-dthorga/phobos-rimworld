@@ -24,6 +24,25 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.180.0] - 2026-12-04 - Draft
+
+Road cameras: see the road through a convoy's own camera, from home (slice 6, part 2, on the owner's "Go with Slice 6, please! ^ ^"). **Needs D'thorga Framework 0.430.0: install both together.** Not yet tested in game. No setting is new or changed.
+
+### Added
+
+- **A convoy has a Road camera button on the world map**, when one of its vehicles has the remote control kit or a slow-scan console. It opens a live view of the road ahead, as home sees it: the hills, the trees and stones of the
+  biome, a dirt, stone or asphalt road or a railway, or open water for a boat, by the hour's own light and in the weather there, with the headlights on at night and a town's lamps when it is the next thing on the way.
+- **The picture must get home.** It needs a clear signal and two channels, straight to a home station or to a relay mast or relay post. A relay needs a data relay and microwave links to a home, and then the picture comes from as far as they reach. The window says which way
+  it comes, or what is missing.
+- **A weak signal makes it coarse and jerky before it goes**, with How fast a data link runs on Follows the signal. On its other choices the picture is whole or not there.
+- **Home sees an ambush coming through the camera**: each way out of it is 10 points likelier, besides the 10 for a warning by radio.
+- **At a halt the camera serves as the slow-scan camera kit** for advice by radio, while its picture gets home.
+- **On the world map the way the picture takes is drawn** while you watch it, under the same setting as the microwave links' beams.
+
+### For modders
+
+- RoadView paints the view and needs nothing of the game. BackboneWeather.Falling says what falls at a tile, rain or snow.
+
 ## [0.179.0] - 2026-12-04 - Draft
 
 Far ground stations: satellite mail goes up and comes down away from home (slice 6, part 1, on the owner's "Go with Slice 6, please! ^ ^"). Not yet tested in game. No setting is new or changed.

@@ -146,8 +146,12 @@ public static class AmbushChoices
         /// <summary>Who warned on the road channel (Framework 0.387.0, the radio's RN27), when home did not; null otherwise.</summary>
         public readonly string? WarnedOnRoadBy;
 
-        public Odds(float driveThrough, float turnBack, string? stuck, bool warned, string? warnedOnRoadBy = null)
+        /// <summary>Whether home saw it through the convoy's own camera (Framework 0.430.0).</summary>
+        public readonly bool Watched;
+
+        public Odds(float driveThrough, float turnBack, string? stuck, bool warned, string? warnedOnRoadBy = null, bool watched = false)
         {
+            Watched = watched;
             DriveThrough = driveThrough;
             TurnBack = turnBack;
             Stuck = stuck;
@@ -165,12 +169,14 @@ public static class AmbushChoices
         bool allMove = stuck == null;
         // Framework 0.325.0 (EM33): home, in radio reach, warns of trouble ahead; failing home, since 0.387.0 (the radio's RN27), other
         // travellers heard on the road channel do.
-        bool home = ConvoyRadio.InTouch(convoy);
+        // Since 0.430.0 home may see what lies ahead through a camera of the convoy's own, and then it warns as well.
+        bool watched = ConvoyRadio.SeenFromHome(convoy);
+        bool home = watched || ConvoyRadio.InTouch(convoy);
         string? road = home ? null : ConvoyRadio.RoadChannel(convoy);
         bool warned = home || road != null;
-        return new Odds(AmbushRule.Chance(AmbushChoice.DriveThrough, speed, armour, allMove, warned),
-            AmbushRule.Chance(AmbushChoice.TurnBack, speed, armour, allMove, warned),
-            stuck == null ? null : "PhobosAmbush_Stuck".Translate(stuck.LabelShort.Named("VEHICLE")).Resolve(), warned, road);
+        return new Odds(AmbushRule.Chance(AmbushChoice.DriveThrough, speed, armour, allMove, warned, watched),
+            AmbushRule.Chance(AmbushChoice.TurnBack, speed, armour, allMove, warned, watched),
+            stuck == null ? null : "PhobosAmbush_Stuck".Translate(stuck.LabelShort.Named("VEHICLE")).Resolve(), warned, road, watched);
     }
 
     /// <summary>The convoy's vehicles' mean sharp armour over their outer parts, Vehicle Framework's own ratings with upgrades.</summary>
@@ -242,6 +248,12 @@ public static class AmbushChoices
             text += "\n\n" + "PhobosAmbush_WarnedOnRoad".Translate(road.Named("WHO")).Resolve();
             if (Seen.Wants("vehicles.road-channel", convoy.VehiclesListForReading.FirstOrDefault(), "warned"))
                 Seen.Note("vehicles.road-channel", convoy.VehiclesListForReading.FirstOrDefault(), road, "warned");
+        }
+        else if (odds.Watched)
+        {
+            text += "\n\n" + "PhobosAmbush_Watched".Translate().Resolve();
+            if (Seen.Wants("vehicles.road-watched", convoy.VehiclesListForReading.FirstOrDefault()))
+                Seen.Note("vehicles.road-watched", convoy.VehiclesListForReading.FirstOrDefault(), odds.DriveThrough.ToStringPercent() + " to drive through");
         }
         else if (odds.Warned)
         {

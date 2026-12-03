@@ -167,6 +167,7 @@
   <PhobosRadioReach_NoRadioMod>There is no radio here to lift.</PhobosRadioReach_NoRadioMod>
   <PhobosRadioReach_NoRadio>No vehicle in the convoy has a radio fitted.</PhobosRadioReach_NoRadio>
   <PhobosAmbush_Warned>Home is in radio reach and warned of trouble on the road ahead: each way out is a little likelier.</PhobosAmbush_Warned>
+  <PhobosAmbush_Watched>Home saw it coming through the convoy's road camera and says where they lie: each way out is likelier.</PhobosAmbush_Watched>
   <PhobosAmbush_WarnedOnRoad>{WHO}, heard on the road channel, warned of trouble ahead: each way out is a little likelier.</PhobosAmbush_WarnedOnRoad>
 
   <!-- Trailer faults -->

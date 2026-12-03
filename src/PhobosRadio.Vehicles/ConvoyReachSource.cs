@@ -137,6 +137,9 @@ public sealed class ConvoyReachSource : IConvoyReachSource
 
     public void OpenTrade(Phobos.Framework.Trade.RemoteTradeAsk ask) => RadioDuties.OpenTrade(ask.Shown);
 
+    /// <summary>Radio 0.180.0: whether home sees the road through the convoy's camera, which D'thorga Framework asks as an ambush comes.</summary>
+    public bool SeenFromHome(Caravan convoy) => RoadCameras.SeenFromHome(convoy);
+
     static IReadOnlyList<RelayNode> TradeEnds(Phobos.Framework.Trade.RemoteTradeAsk ask)
     {
         var ends = new List<RelayNode>();
@@ -261,6 +264,8 @@ public sealed class ConvoyReachSource : IConvoyReachSource
 
     public IEnumerable<Gizmo> CaravanGizmos(Caravan convoy)
     {
+        // Radio 0.180.0: the road through the convoy's own camera, as home sees it; with the camera down too, to say so.
+        if (RoadCameras.Button(convoy) is { } camera) yield return camera;
         if (!HasVoice(convoy) && !VehicleHf.AnyIn(convoy)) yield break;
         var build = new Command_Action
         {

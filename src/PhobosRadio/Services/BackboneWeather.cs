@@ -27,16 +27,28 @@ public static class BackboneWeather
     /// <summary>The rain at a tile now, in mm an hour; none while the setting is off.</summary>
     public static double RainAt(PlanetTile tile, RadioRulesDef rules)
     {
-        if (!RadioMod.Settings.rainFadesMicrowave || !tile.Valid || !WorldPlaces.OnSurface(tile)) return 0.0;
+        if (!RadioMod.Settings.rainFadesMicrowave) return 0.0;
+        (double mm, bool freezing) = Falling(tile, rules);
+        return freezing ? 0.0 : mm;
+    }
+
+    /// <summary>What falls at a tile now, in mm an hour as water, and whether as snow (Radio 0.180.0): the same weather, for a camera there to see.</summary>
+    public static (double Mm, bool Freezing) Falling(PlanetTile tile, RadioRulesDef rules)
+    {
+        if (!tile.Valid || !WorldPlaces.OnSurface(tile)) return (0.0, false);
         foreach (Map map in Find.Maps)
-            if (map.Tile == tile) return RainRateOn(map) * rules.backboneRainMmPerRainRate;
-        if (GenTemperature.GetTemperatureFromSeasonAtTile(GenTicks.TicksAbs, tile) <= 0f) return 0.0;
+            if (map.Tile == tile)
+            {
+                bool snows = map.weatherManager.SnowRate > 0.01f || map.mapTemperature.OutdoorTemp <= 0f;
+                return (Math.Max(map.weatherManager.SnowRate, map.weatherManager.RainRate) * rules.backboneRainMmPerRainRate, snows);
+            }
+        bool freezing = GenTemperature.GetTemperatureFromSeasonAtTile(GenTicks.TicksAbs, tile) <= 0f;
         var place = Find.WorldGrid.LongLatOf(tile);
         int seed = Gen.HashCombineInt(Find.World.ConstantRandSeed, Salt);
         seed = Gen.HashCombineInt(seed, (int)Math.Floor(place.x / CellDegrees));
         seed = Gen.HashCombineInt(seed, (int)Math.Floor(place.y / CellDegrees));
         seed = Gen.HashCombineInt(seed, GenTicks.TicksAbs / HoldsTicks);
-        return BackboneRule.RainElsewhere(Find.WorldGrid[tile]?.rainfall ?? 0f, Rand.ValueSeeded(seed));
+        return (BackboneRule.RainElsewhere(Find.WorldGrid[tile]?.rainfall ?? 0f, Rand.ValueSeeded(seed)), freezing);
     }
 
     /// <summary>The rain that counts on a hop: the wetter end's, in mm an hour.</summary>

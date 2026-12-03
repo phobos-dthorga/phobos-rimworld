@@ -65,11 +65,15 @@ public static class AmbushRule
     /// <summary>What a warning by radio from home adds to each way out (Framework 0.325.0, EM33; agent's figure).</summary>
     public const float WarnedBonus = 0.1f;
 
+    /// <summary>What home seeing the road through the convoy's own camera adds besides (Framework 0.430.0; agent's figure): they see what lies ahead, not
+    /// only that something does.</summary>
+    public const float WatchedBonus = 0.1f;
+
     /// <summary>The chance the way out works; 0 to fight, and 0 when a vehicle of the convoy cannot move. A convoy warned by radio from home
-    /// gets <see cref="WarnedBonus"/> more, within the same limits.</summary>
-    public static float Chance(AmbushChoice choice, float speedTerm, float armourTerm, bool allCanMove, bool warned) =>
+    /// gets <see cref="WarnedBonus"/> more, and one whose camera home sees through <see cref="WatchedBonus"/> besides, within the same limits.</summary>
+    public static float Chance(AmbushChoice choice, float speedTerm, float armourTerm, bool allCanMove, bool warned, bool watched = false) =>
         choice is AmbushChoice.Fight or AmbushChoice.Pay || !allCanMove ? 0f
-            : Math.Clamp(Chance(choice, speedTerm, armourTerm, allCanMove) + (warned ? WarnedBonus : 0f), Least, Most);
+            : Math.Clamp(Chance(choice, speedTerm, armourTerm, allCanMove) + (warned ? WarnedBonus : 0f) + (watched ? WatchedBonus : 0f), Least, Most);
 
     /// <summary>The chance the way out works; 0 to fight, and 0 when a vehicle of the convoy cannot move.</summary>
     public static float Chance(AmbushChoice choice, float speedTerm, float armourTerm, bool allCanMove)

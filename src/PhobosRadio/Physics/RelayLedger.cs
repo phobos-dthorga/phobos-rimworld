@@ -136,10 +136,11 @@ public sealed class RelayLedger
     }
 
     /// <summary>How many calls pass through this relay now, and how many channels they hold there.</summary>
-    public (int Calls, int Channels) Use(object node, IReadOnlyList<KindShape> shapes, int now)
+    /// <remarks><paramref name="except"/> (Radio 0.180.0): leaving out this caller's own.</remarks>
+    public (int Calls, int Channels) Use(object node, IReadOnlyList<KindShape> shapes, int now, object? except = null)
     {
         var leases = Live(node, now);
-        var counts = Count(leases, shapes.Count, null);
+        var counts = Count(leases, shapes.Count, except);
         var atRelay = new KindShape[shapes.Count];
         for (var k = 0; k < shapes.Count; k++) atRelay[k] = AtRelay(shapes[k]);
         return (leases.Count, Channels.ChannelsHeld(counts, atRelay));

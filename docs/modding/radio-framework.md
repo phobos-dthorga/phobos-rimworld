@@ -30,6 +30,8 @@ Everything is a Def:
   relays with a modem in `CompProperties_Radio.modems` (or a station's modem upgrade). A relay from your own `IRelaySource` counts if its radio has one, is not
   `relayOnly`, and it is not a vehicle's or a satellite's. A world object that implements `IDataRelaySite` can offer the **Fit data relay** button with `DataRelays.ForCaravan`; a relay post's Def names the
   radio it then has in `dataRadio`.
+- **A road camera** (0.180.0): `Phobos.Radio.Physics.RoadView` paints what a camera on a road sees from a `RoadScene` (hills, ground, road, light, weather) into plain bytes, with nothing of the game in it.
+  Roads are read by the words in their Def's name: rail, asphalt, highway, glitter, concrete, stone; anything else is dirt. `BackboneWeather.Falling` says what falls at a tile. A relay of your own sends a convoy's picture on if it is an `IDataRelaySite` and an `IDishSite`.
 - **A far ground station** (0.179.0): a world object that implements `Phobos.Radio.Services.IGroundSite` (an `IDishSite` that can hold one packed antenna with `skyGainDbi`, and says whether its satellite
   radio is fitted) and offers `GroundStations.ForCaravan`'s buttons hears mail satellites for any home its microwave links reach. Any antenna of yours that looks up and can be packed will do.
 - **A kind of mail** (0.144.0), which goes by satellite or by data radio (0.175.0), is a `Phobos.Radio.SatelliteMailDef`: `requestKilobytes` and `replyKilobytes`, `answerHours`, `goodwillGain` or

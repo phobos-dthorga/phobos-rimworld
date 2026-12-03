@@ -111,6 +111,9 @@ public static class RelayNodes
     /// <summary>How many calls pass through the relay this owns now, and the channels they hold there.</summary>
     public static (int Calls, int Held) Use(object owner) => Ledger.Use(owner, Shapes, Find.TickManager.TicksGame);
 
+    /// <summary>The channels calls hold at a relay now, but for this caller's own (Radio 0.180.0).</summary>
+    public static int HeldByOthers(object owner, object caller) => Ledger.Use(owner, Shapes, Find.TickManager.TicksGame, caller).Channels;
+
     /// <summary>A relay's line for its inspect pane: the calls through it and its channels in use, or null with none.</summary>
     public static string? UseLine(object owner, int channels)
     {

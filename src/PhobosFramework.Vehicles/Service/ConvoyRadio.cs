@@ -38,6 +38,9 @@ public interface IConvoyReachSource
     /// </summary>
     string? RoadChannel(Caravan convoy) => null;
 
+    /// <summary>Whether home sees the road ahead of the convoy through a camera of its own (Framework 0.430.0, with Radio 0.180.0).</summary>
+    bool SeenFromHome(Caravan convoy) => false;
+
     /// <summary>
     /// Asks for someone on the radio to trade for a vehicle at a town (Framework 0.400.0, with Radio 0.136.0: trading by radio, the owner's
     /// cards of 1 Dec 2026). Null when it is asked (a colonist is called as one can be), else why it cannot be: the setting off, or no radio
@@ -112,6 +115,9 @@ public static class ConvoyRadio
 
     /// <summary>Whether a convoy with nobody aboard hears its orders from home.</summary>
     public static bool CarriesOrders(Caravan convoy) => Of(convoy) is { CarriesOrders: true };
+
+    /// <summary>Whether home sees the road ahead of the convoy through a camera of its own (Framework 0.430.0); never without the Radio Framework.</summary>
+    public static bool SeenFromHome(Caravan convoy) => source != null && convoy.Faction == Faction.OfPlayer && source.SeenFromHome(convoy);
 
     static readonly TickCache<Caravan, string?> roadCache = new(RoadWork.Interval, 64);
 

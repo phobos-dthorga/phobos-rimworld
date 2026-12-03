@@ -16,6 +16,19 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.430.0] - 2026-12-04 - Draft
+
+For D'thorga Radio Framework 0.180.0, where home sees the road through a convoy's own camera. **Install both together.** Not yet tested in game.
+
+### Added
+
+- **An ambush home saw through the convoy's road camera is easier to get away from.** Driving through and turning back are each 10 points likelier, besides the 10 for a warning by radio and within the same limits, and the choice says so. Without the Radio Framework
+  nothing changes.
+
+### For modders
+
+- IConvoyReachSource has SeenFromHome, false unless a source answers it, and ConvoyRadio.SeenFromHome(convoy) asks it. AmbushRule.Chance takes watched, worth WatchedBonus.
+
 ## [0.429.0] - 2026-12-04 - Draft
 
 For D'thorga Radio Framework 0.178.0, where faint voice lines count. **Install both together.** Not yet tested in game.

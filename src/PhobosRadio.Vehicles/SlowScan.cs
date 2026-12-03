@@ -48,12 +48,19 @@ public static class SlowScan
         return null;
     }
 
-    /// <summary>Whether a console's camera is at hand for someone, as the kit carried would be: in their convoy, in their vehicle, or parked close by.</summary>
+    /// <summary>Whether a console's camera is at hand for someone, as the kit carried would be: in their convoy, in their vehicle, or parked close by. Since
+    /// Radio 0.180.0 any camera in a convoy that has stopped serves too, while its moving picture comes home (<see cref="RoadCameras"/>).</summary>
     public static bool AtHand(Pawn pawn, ThingDef aid)
     {
         if (aid.defName != "PhobosRadio_SSTVKit") return false;
         if (pawn.GetCaravan() is { } caravan)
-            return caravan is VehicleCaravan convoy && convoy.VehiclesListForReading.Exists(v => Feeds.Works(v, Grant));
+        {
+            if (caravan is not VehicleCaravan convoy) return false;
+            if (convoy.VehiclesListForReading.Exists(v => Feeds.Works(v, Grant))) return true;
+            if (VehicleMotion.Moving(convoy) || !RoadCameras.SeenFromHome(convoy)) return false;
+            if (Seen.Wants("radio.road-camera-aid", pawn)) Seen.Note("radio.road-camera-aid", pawn, convoy.LabelCap);
+            return true;
+        }
         if (!pawn.Spawned) return pawn.ParentHolder is VehicleRoleHandler { vehicle: { } aboard } && Feeds.Works(aboard, Grant);
         foreach (Pawn other in pawn.Map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
             if (other is VehiclePawn vehicle && vehicle.Position.InHorDistOf(pawn.Position, AtHandCells) && Feeds.Works(vehicle, Grant)) return true;

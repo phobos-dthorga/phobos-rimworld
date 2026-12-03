@@ -331,7 +331,7 @@ antenna** reaches furthest. **For radio, a world tile counts as 1 km** (a gamepl
 tiles**, or **26 with a Datum's mast up** (Raise the mast, at a halt). **Distances are shown as a vehicle would drive them**, about 30 km
 a tile; where one is weighed against the horizon, the radio's own figure stands beside it, marked **on the radio's scale**. In reach:
 
-- **Home warns of ambushes** ahead: each way out is a little likelier.
+- **Home warns of ambushes** ahead: each way out is a little likelier, and likelier still when home sees the road through a [road camera](#road-cameras-from-01800).
 - **A caravan on foot can call home too** (from 0.44.0): by a **hand-held**, worn by anyone in it or **packed in its goods**, while
   someone there is awake enough to talk. A hand-held reaches a station's mast about **12 tiles** off on flat ground, further from a
   hill or through relays. In reach, the caravan's pane says so, an aircraft can drop supplies to it, it can call a **medevac**, and it
@@ -424,7 +424,29 @@ Nobody needs to power it.
 - **Gotcha: a relay mast with dishes on it cannot be taken down** until a caravan takes them off. Raiders who knock a mast down destroy its dishes too.
 - **Gotcha: a dish at home under a roof does nothing.** The alert **Microwave link down** names what to mend.
 
-The links carry calls, [what your own homes send each other](#data-between-your-own-homes-from-01530), and satellite mail from [a far ground station](#a-far-ground-station-from-01790).
+The links carry calls, [what your own homes send each other](#data-between-your-own-homes-from-01530), satellite mail from [a far ground station](#a-far-ground-station-from-01790), and the picture from [a convoy's road camera](#road-cameras-from-01800).
+
+### Road cameras (from 0.180.0)
+
+**See the road through a convoy's own camera, live, from home.** Select a convoy on the world map and press **Road camera**.
+
+- **You need** a vehicle in the convoy with the **remote control kit** or a [slow-scan console](#the-slow-scan-console). Their own cameras do it; there is nothing more to fit.
+- **You see** the country it is in: the hills, the biome's trees and stones, its road or railway (or open water, for a boat), the light of the hour and the weather there. The **headlights** come on at night, and a **town's lamps** show when
+  it is the next thing on the way. With the game paused the picture stands still.
+- **The picture needs more than speech does: a clear signal, and two channels at once.** So it reaches a little less far. It comes by one of two ways:
+
+  | Way | What it takes |
+  | --- | --- |
+  | **Straight home** | A powered station with **two channels free**. A base station has one, so fit it a **second transceiver** |
+  | **By a relay and microwave** | A relay mast or relay post near the convoy with a **data relay**, joined to a home by [microwave links](#microwave-links-from-01520), and a powered station at that home |
+
+- **The window says which way it comes, or what is missing**, with how many dB short the best place is.
+- **A weak signal makes it coarse and jerky, with blocks missing, before it goes**, with **How fast a data link runs** on **Follows the signal**. On the other choices it is whole or not there.
+- **An ambush is easier to get away from** while home sees the road: driving through and turning back are each **10 points likelier**, besides the 10 for a warning by radio. You need not have the window open.
+- **At a halt the camera serves as the slow-scan camera kit** for [advice by radio](#advice-by-radio), on a clean line home.
+- **Calls come first.** The picture takes only the channels they leave, so a busy relay has none for it.
+- **Next camera** goes round every convoy that has one. On the world map the way the picture takes is drawn while you watch.
+- Not yet tested in game.
 
 ### Talking home from a camp or a site (from 0.25.0)
 
@@ -454,7 +476,7 @@ trade talks. Nothing to press: it happens by itself when both are in radio touch
   convoy or kept nearby, closes **a sixth more** for medical advice. It is never used up.
 - **A slow-scan camera kit** (machining table, after local radio: 15 steel, 3 components), at hand the same way, sends the adviser a
   picture of the wound or the engine: **a sixth more** for tending, surgery and vehicle repairs, **on a clean link only**. With the
-  chest too, both add. A vehicle's [slow-scan console](#the-slow-scan-console) serves as the kit for its convoy, and close by it when parked.
+  chest too, both add. A vehicle's [slow-scan console](#the-slow-scan-console) serves as the kit for its convoy, and close by it when parked. So does a [road camera](#road-cameras-from-01800) at a halt, while its picture gets home.
 - **Repairs**: a repair that needs more Construction than your mechanic has can be done while someone better talks them through it,
   at home or with the convoy's repair button.
 - **On the road and in trade talks**, which have no job of their own, the adviser stays on the radio for a while afterwards: about

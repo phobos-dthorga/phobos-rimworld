@@ -31,6 +31,29 @@ public static class PictureRule
         return full <= 0 ? 0 : Math.Min(1.0, DataSpeed.LimitBps(widthHz, snrDb - shortfallDb) / full);
     }
 
+    /// <summary>
+    /// The share of the full picture that is sent on a signal so far above what the full picture needs, 0 for none (Radio 0.180.0, from the net's own sum of
+    /// 0.173.0): whole at that signal; below it nothing, or where pictures go coarse what gets through, down to the least share worth sending.
+    /// </summary>
+    public static double Served(double marginDb, double widthHz, double fullSnrDb, double shortfallDb, double leastShare, bool goesCoarse)
+    {
+        if (marginDb >= 0) return 1;
+        if (!goesCoarse || double.IsNaN(marginDb)) return 0;
+        double share = Share(fullSnrDb + marginDb, widthHz, fullSnrDb, shortfallDb);
+        return share < leastShare ? 0 : share;
+    }
+
+    /// <summary>The full picture's speed, in bits a second: what carries it on has to hold that.</summary>
+    public static double FullBps(double widthHz, double fullSnrDb, double shortfallDb) => DataSpeed.LimitBps(widthHz, fullSnrDb - shortfallDb);
+
+    /// <summary>The share that still comes through a way on of this speed (Radio 0.180.0): all that was served while the way holds it, else what it holds.</summary>
+    public static double Onward(double served, double wayBps, double fullBps, double leastShare, bool goesCoarse)
+    {
+        if (served <= 0 || wayBps >= served * fullBps) return served;
+        double share = fullBps <= 0 ? 0 : wayBps / fullBps;
+        return goesCoarse && share >= leastShare ? share : 0;
+    }
+
     /// <summary>What a gun's accuracy is multiplied by when it is aimed through this share of the picture: 1 with all of it, down to <paramref name="worst"/> at
     /// the least share a picture is served at.</summary>
     public static double Aim(double share, double leastShare, double worst) =>

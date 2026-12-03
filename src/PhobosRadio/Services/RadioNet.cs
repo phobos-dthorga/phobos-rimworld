@@ -755,14 +755,10 @@ public sealed class RadioNet : MapComponent
                 {
                     var pictureMargin = OtherMode.MarginDb(link.MarginDb, link.Mode.bandwidthHz, link.Mode.requiredSnrDb,
                         pictureKind.Mode.bandwidthHz, pictureKind.Mode.requiredSnrDb);
-                    if (pictureMargin < 0)
-                    {
-                        if (!goesCoarse) continue;
-                        var share = PictureRule.Share(pictureKind.Mode.requiredSnrDb + pictureMargin, pictureKind.Mode.bandwidthHz, pictureKind.Mode.requiredSnrDb,
-                            rules.pictureShortfallDb);
-                        if (share < rules.pictureLeastShare) continue;
-                        pictureShares[(radio, link.B.Thing.thingIDNumber)] = share;
-                    }
+                    var share = PictureRule.Served(pictureMargin, pictureKind.Mode.bandwidthHz, pictureKind.Mode.requiredSnrDb, rules.pictureShortfallDb,
+                        rules.pictureLeastShare, goesCoarse);
+                    if (share <= 0) continue;
+                    if (share < 1) pictureShares[(radio, link.B.Thing.thingIDNumber)] = share;
                     best.Add(link.B.Thing.thingIDNumber);
                 }
                 if (best.Count > 0) candidates.Add(new ChannelCandidate(PictureId(radio), pictureKind.LedgerIndex, best));

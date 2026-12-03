@@ -10,7 +10,8 @@ the game from 0.152.0** ([as built](#slice-4-as-built-radio-framework-01510-3-de
 ([as built](#slice-7-part-2-as-built-radio-framework-01740-3-dec-2026)): relays that send data on, and the homes' own mail by data radio, **and in 0.175.0 towns' mail and joint research too**
 ([as built](#towns-by-data-radio-as-built-radio-framework-01750-3-dec-2026)); **slice 7, part 3 built in 0.177.0** ([as built](#slice-7-part-3-as-built-radio-framework-01770-3-dec-2026)): voice by the words that get through, **and in 0.178.0 faint lines everywhere**
 ([as built](#faint-lines-everywhere-as-built-radio-framework-01780-4-dec-2026)); **slice 6, part 1 built in 0.179.0**
-([as built](#slice-6-part-1-as-built-radio-framework-01790-4-dec-2026)): satellite mail by a far ground station.
+([as built](#slice-6-part-1-as-built-radio-framework-01790-4-dec-2026)): satellite mail by a far ground station; **slice 6, part 2 built in 0.180.0**
+([as built](#slice-6-part-2-as-built-radio-framework-01800-4-dec-2026)): the road seen from home through a convoy's camera.
 Not yet tested in game. The rest is research. A working mock-up page runs the
 idea on the mod's own link figures ([the mock-up page](#the-mock-up-page)). The owner has answered its six questions
 ([the answers](#questions-for-the-owner)), and said "Go ^ ^" to slices 1 and 2 the same day. **What comes next was chosen by card the same
@@ -248,7 +249,7 @@ on the same search, and need the first of the two.
 | --- | --- | --- | --- | --- | --- |
 | DL44 | **Picture swaps take what the link gives.** 625 ticks today [C] becomes the time on a clean link [A]; a faster modem is quicker, and a poor link is slower than today [O] | The swap's link → its time | **Lets** a modem show in something already played. **Stops** a quick swap over a poor link. **Changes** little on the ground, where links are clean to the horizon ([F1](#what-it-found)); most on HF, through a satellite, and under noise or jamming | C#, one sum a swap | Low: time only. **Built, otherwise than written** (0.173.0, [as built](#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)): slow-scan keeps its fixed time, and two data modems send the pictures as data |
 | DL45 | **The radar picture is as fresh as its link.** The shared picture [C] updates at the link's speed: a slow link shows older tracks | The link's speed → the age of far tracks | **Changes**: a good link to the far radar gives earlier warning. **Notices**: raid warnings | C# | Low. **Built** (0.173.0, [as built](#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)) |
-| DL46 | **The camera picture steps down before it drops.** Today the picture link is there or not [C]. With a speed, a weak link gives a coarse picture: aiming by hand is worse, not gone | The picture kind's link → a factor on remote aiming | **Lets** a vehicle be worked at the edge of cover. **Notices**: remote guns | C#, in the remote-gun rule | None. **Built** (0.173.0, [as built](#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)) |
+| DL46 | **The camera picture steps down before it drops.** Today the picture link is there or not [C]. With a speed, a weak link gives a coarse picture: aiming by hand is worse, not gone | The picture kind's link → a factor on remote aiming | **Lets** a vehicle be worked at the edge of cover. **Notices**: remote guns | C#, in the remote-gun rule | None. **Built** (0.173.0, [as built](#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)); a road camera's steps down the same way (0.180.0) |
 | DL47 | **The weak-signal mode carries what its speed allows** ([F11](#what-it-found)). "Short requests only" [C] becomes sizes: a request in minutes, a list in most of an hour, nothing larger | The mode's speed → what a contact can ask | **Changes** nothing the player sees, if sizes are chosen to match today | C# | None. **Later**; tidy, not needed |
 
 ### Group G. Networks and carried storage
@@ -396,7 +397,7 @@ and 2). The order after that is the agent's.
 | 3 | **Data takes the channels its width needs.** A data kind in the ledger, served last; satellite mail is its first user. One setting drives both speed and channels | DL7 | **Built**, 0.150.0 |
 | 4 | **The microwave backbone**: three bands, rain, dish kits for masts, posts and a dish at home, calls carried first, the beams on the world map | DL22 to DL28, DL55 | **Built**, 0.151.0; its dishes from 0.152.0 |
 | 5 | **Data between the player's own colonies**: copies of books, recorded lessons, worked drawings, letters and pictures; by satellite or by backbone | [below](#what-your-own-colonies-send-each-other) | **Built**, 0.153.0 |
-| 6 | **The backbone's other loads**: satellite mail taken down at a far ground station, and far vehicles' pictures | DL20, DL24, DL26 | **Part 1, the far ground station, built** in 0.179.0 ([as built](#slice-6-part-1-as-built-radio-framework-01790-4-dec-2026)). Part 2, far vehicles' pictures, next |
+| 6 | **The backbone's other loads**: satellite mail taken down at a far ground station, and far vehicles' pictures | DL20, DL24, DL26 | **Part 1, the far ground station, built** in 0.179.0 ([as built](#slice-6-part-1-as-built-radio-framework-01790-4-dec-2026)). **Part 2, far vehicles' pictures, built** in 0.180.0 ([as built](#slice-6-part-2-as-built-radio-framework-01800-4-dec-2026)) |
 | 7 | **The hard-core mode for what the radio already does** | [below](#the-hard-core-mode) | **Part 1, pictures, built** in 0.173.0 ([as built](#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)). **Part 2, speeds through relay chains, built** in 0.174.0 ([as built](#slice-7-part-2-as-built-radio-framework-01740-3-dec-2026)). **Part 3, voice calls and advice, built** in 0.177.0 ([as built](#slice-7-part-3-as-built-radio-framework-01770-3-dec-2026)) |
 
 ## The hard-core mode
@@ -1020,7 +1021,7 @@ lesson takes 27 hours.
   or something on the way fails. While something crosses: each 250 ticks, a lookup, the two stations' channel counts, and each relay's. The line on the map: a few short arcs a hop a frame, only while the world map is shown. **Not measured yet.**
 - **Risk** (`designs.md`): low. It gives a way with no satellite to what microwave and satellites already carry, for modems and relays that cost something and stand in the open. Nothing a player has now is slower.
 - **It leans on relays** ([relays](radio-advice-and-relays.md#relays)), and changes nothing for a call.
-- **Left for later:** towns' mail and joint research by data radio (built since, [in 0.175.0](#towns-by-data-radio-as-built-radio-framework-01750-3-dec-2026)); files by HF (DL48); satellites passing live data on; far vehicles' cameras (slice 6). Slow-scan
+- **Left for later:** towns' mail and joint research by data radio (built since, [in 0.175.0](#towns-by-data-radio-as-built-radio-framework-01750-3-dec-2026)); files by HF (DL48); satellites passing live data on; far vehicles' cameras (built since, [in 0.180.0](#slice-6-part-2-as-built-radio-framework-01800-4-dec-2026)). Slow-scan
   driving from a convoy keeps its own rule.
 
 ## Slice 7, part 3, as built (Radio Framework 0.177.0, 3 Dec 2026)
@@ -1130,6 +1131,44 @@ of each one's way. A pass over one is summed once, as a home's is. On the world 
 **Risk** (`designs.md`): low. It adds to what there was and takes nothing away. A mast's antenna can be lost to raiders while that setting is on. Saved with the mast or post: the antenna as a thing, and whether the radio is fitted.
 
 It leans on relay masts and posts ([relays](radio-advice-and-relays.md#relays)).
+
+## Slice 6, part 2, as built (Radio Framework 0.180.0, 4 Dec 2026)
+
+The slice's other load: **far vehicles' pictures**, with D'thorga Framework 0.430.0. The owner chose the load by card and left the rest open, so **what follows is the agent's** [A]. Test rows 1198 to 1200. **Not yet tested in game.**
+
+**What it is.** The camera of a remote control kit or a slow-scan console, in a convoy on the world map, sends its moving picture home. The **Road camera** button opens a live view of the road ahead.
+
+| Question | Answer |
+| --- | --- |
+| What does it let the player do? | See the country a convoy drives through; judge how good a way home is by looking at it; send a picture with a call for advice from the road |
+| What can stop it? | A weak signal, too few channels, a relay with no data relay, no microwave way on, no powered station at home; the window says which |
+| What does it change elsewhere? | An ambush home saw coming is easier to get away from; at a halt the camera serves as the slow-scan camera kit. A relay near a road is worth a data relay and two dishes |
+| Who notices? | The ambush choice, the adviser, the world map |
+
+**How it gets home.** `RoadCameras.Search` weighs the convoy's own radios with every home station and every relay mast and post **in the picture mode a vehicle driven from a station uses** (50 kHz, 15 dB over the noise, two channels). Straight home wins a tie. A relay
+must have a data relay, and the microwave way on to a home with a powered station must hold the picture's speed: about 158 kbit/s for a whole one, which any link up does many times over. `PictureRule.Served` is the net's own rule for how much of a picture a signal carries,
+taken out of `RadioNet` so both read it: whole or nothing, and where speeds follow the signal down to 40% of it.
+
+**What is painted.** There is no map out there to film, so `RoadView` makes the view up from what the world map says: hilliness, biome, road, the sun's height, the weather that fades microwave links, winter's snow, the next tile's town, and the vehicle's own paint on
+its bonnet. The same tile looks the same each time. It draws 240 by 135 points twelve times a second for a whole picture; for a share of one, fewer points and fewer frames, each by its root, with blocks missing. **No art was made or bought.** Its button is the slow-scan
+camera kit's own picture.
+
+**Choices for the owner to revise** [A]:
+
+- **Any camera already fitted will do**; there is no new fitting and no research of its own.
+- **The picture books no channel**: it takes what calls leave, as data does. The convoy's own call at the same relay is not counted against it, as its speech goes with the picture.
+- **One radio hop, then microwave.** A picture does not cross from relay to relay by radio, nor by satellite, nor by a vehicle's repeater kit.
+- **Nobody need sit at the screen at home** for the warning, as for the warning by speech that came before it.
+- **10 points more** on each way out of an ambush (`AmbushRule.WatchedBonus`), besides the 10 for a warning, and never over 90%.
+- **It stands in for the camera kit only at a halt**, as the camera looks forward and somebody has to stand before it. A slow-scan console's still does on the move, as before.
+- **The road goes by on the screen for looks**: 5 to 16 m a second by how the convoy's speed compares with walking, whatever the game's speed.
+
+**Cost, as built.** Nothing until somebody asks: the button of a selected convoy, the window, an ambush, or advice by radio. Then one link sum for each pair of the convoy's radios (one to three) with the home stations' antennas and the relays, kept 250 ticks. The window paints up to
+twelve frames a second: one to two milliseconds each on the agent's bench, outside the game; with the game paused, one frame and no more. **Not measured in game yet.**
+
+**Risk** (`designs.md`): low. It adds to what there was, and saves nothing. The one change to play that could be felt is the ambush's odds.
+
+It leans on relays ([relays](radio-advice-and-relays.md#relays)).
 
 ## Towns by data radio, as built (Radio Framework 0.175.0, 3 Dec 2026)
 
