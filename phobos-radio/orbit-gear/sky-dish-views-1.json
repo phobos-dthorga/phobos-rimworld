@@ -1,0 +1,51 @@
+{
+  "file": "sky-dish-views-1.png",
+  "sha256": "98ff589f0984e3e2ee90deb8bc1ab6242a5e82137d9d82a423863555d346a5fb",
+  "date": "2026-12-03T12:32:54",
+  "prompt": "TWO SEPARATE FLAT VIEWS OF ONE OBJECT, side by side on one landscape canvas, like a technical model sheet. Each view is straight on, with no perspective and no tilt, so the object is a PERFECT CIRCLE in both.\n\nCreate ORIGINAL game sprites of the round reflector of a three-metre satellite dish in a hard-scrabble frontier colony. Image 1 is our approved small dish from the same game: match its outline weight, shading, palette and finish only.\n\nLEFT HALF: the dish's FRONT, looked at straight into the bowl. A perfect circle, its centre at the centre of the left half. A smooth off-white shallow bowl made of twelve equal wedge panels with thin dark seams running from the centre to the rim, softly shaded so it plainly curves inwards: darker towards the centre, a light band near the rim. A narrow steel rim all round with three small square brackets on it, at twelve, four and eight o'clock. A small plain round steel plate at the very centre. Nothing stands in front of the bowl: no arm, no struts, no horn.\n\nRIGHT HALF: the same dish's BACK, the same size, a perfect circle, its centre at the centre of the right half. Grey steel: twelve slim radial ribs running from a round dark hub at the centre to the rim, two thin steel hoops crossing them, and between the ribs plain mid-grey panels, shaded so the back plainly bulges towards us. One small safety-orange band round the hub.\n\nPlain pure white background. Each circle is about 88 percent of the canvas height, and a wide white gap separates them.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, off-white and muted greys with one small faded safety-orange accent, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo feed horn, arm, struts, tripod, stand, mount, people, text, letters, numbers, logos, labels, arrows, dividing line or lamps. No ground or shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/orbit-gear-3-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 707,
+    "input_tokens_details": {
+      "image_tokens": 256,
+      "text_tokens": 451
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 2079
+  },
+  "cost_usd": 0.0455,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 24.5,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Microwave/DishHead.png",
+      "sha256": "a8dcd7abb5667c41f3e15fa02c19d9153d2675787945149b5b28031d186a7bfb",
+      "role": "our approved microwave dish from the same game, seen from above: match its outline weight, shading, palette and finish only; do not copy its shape or its view"
+    }
+  ]
+}
