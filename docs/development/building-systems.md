@@ -1,7 +1,7 @@
 # Building systems: works with parts, heat and real reactions (3 Dec 2026)
 
-**Status (3 Dec 2026):** the sums are built (D'thorga Framework 0.421.0), and so are the plants, their parts' wear and the comp that runs one on a building (0.423.0),
-with D'thorga Chemistry's five plants as data. **No building uses them yet**, nothing is installed, and nothing is tested in game. The owner chose how the window
+**Status (3 Dec 2026):** the sums are built (D'thorga Framework 0.421.0), so are the plants, their parts' wear and the comp that runs one on a building (0.423.0),
+and so is the building's window, with the kiln's live picture (0.424.0). D'thorga Chemistry's five plants are data. **No building uses them yet**, nothing is installed, and nothing is tested in game. The owner chose how the window
 looks ([below](#the-owners-choices)).
 
 **The owner's words**, 3 Dec 2026: "While working with the chemistry side-of-things, I want buildings to act similarly to our vehicles and their sub-systems so we
@@ -174,6 +174,22 @@ Answered by card on 3 Dec 2026. The agent's lean is first in each row.
 magenta; those spaces are cut clear, and the glow, stones, flames and levels are drawn **behind** it, so they can never spill over the brickwork. Nothing has to be marked
 out by hand but where each space is. White closed in between the shaft and its pipes is cut clear too.
 
+**The window is built** (Framework 0.424.0) [code], and has not been seen in the game:
+
+- **The picture is a list of simple pieces**: a lump, a flame, a mark in a pipe, each with its place, size, turn and colour. Game-free rules make the list from the plant
+  (`PlantScene`, `PortholeScene`), and the game only draws it. So `scripts/art/draw_plant_view.py` draws the very same picture with the game closed.
+- **A plant's own `<view>` in XML** says which space shows which vessel and which pipe follows which device, in the painting's pixels. Ten kinds of layer are ready: space,
+  lumps, liquid, fire, smoke, flow, wheel, grains, frost and cracks. The other four machines need only their painting and their XML.
+- **It opens by a button on the building** [A], in a window that can be moved and made larger: the machine with figures and parts' health set on it, its controls, the last
+  two days of whichever reading is clicked, every reading with its stage, and every part.
+- **The porthole is a window of its own** [A], so it can stay open beside the first. A solid is shown as a crystal with its molecules trembling in their places, a liquid
+  jostles and a gas flies; speed goes as the square root of heat over mass. Up to 46 molecules stand for all there are, in their true shares, with the percentages under them.
+- **The notes that a feature was seen in play** come with its test rows, at step 6.
+- **It stands still while the game is paused**, and does not run faster at a faster game speed [A].
+
+**What is authored in it, by eye:** a thing begins to glow at about 380 °C and is white at about 1,180 °C, which is cooler than the eye would have it; the lumps of one heap
+differ by up to 85 °C either way in sight, though the sums know one heat for the whole heap; and an atom's size and the number of rings are for seeing, not for measuring.
+
 ## Cost to run
 
 | Work | How often | Cost |
@@ -206,7 +222,7 @@ brings its own buildings, pictures and people. The Defs, the comp and the window
 | **1. The sums** | Substances, reactions, vessels, devices, with their tests | **Built** (Framework 0.421.0) |
 | **2. The Defs and the comp** | BS1, BS2, BS13; the tests read the shipped XML; Chemistry's 14 substances, 8 reactions and 5 plants, with their sources | **Built** (0.423.0) |
 | **3. Parts and readings** | BS3, BS4, BS6 and BS7 are in the sums, and each reading keeps its stage and two days. Left: mending and service (BS5), the building's log, alerts (BS8) | Part built |
-| **4. The window** | BS9, BS10 | Next; the kiln's paintings wait for the owner's pick |
+| **4. The window** | BS9, BS10 | **Built** (0.424.0) for the kiln. The other four plants have their figures there and no picture yet |
 | **5. Pipes** | BS12. How a run shares its gas is built and tested; the pipe itself is not | |
 | **6. The five buildings** | With their pictures, upgrades, sounds, parts bills and research, as one install with the [care steps in Farming](chemistry.md#an-order-of-slices-agents-default) | One test list for the owner |
 

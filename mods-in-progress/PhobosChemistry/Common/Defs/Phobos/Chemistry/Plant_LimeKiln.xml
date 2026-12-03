@@ -105,5 +105,46 @@
         </li>
       </readings>
     </plant>
+    <view>
+      <!-- Places are pixels of the painting, from its top left. The spaces are those painted_cutaway.py printed, a little wider, so their edges lie under the lines. -->
+      <picture>Phobos/Chemistry/Cutaways/LimeKiln</picture>
+      <width>1536</width>
+      <height>1024</height>
+      <layers>
+        <li><kind>Space</kind><vessel>fire</vessel><box><x>190</x><y>14</y><w>112</w><h>612</h></box></li>
+        <li><kind>Space</kind><vessel>fire</vessel><box><x>146</x><y>616</y><w>448</w><h>272</h></box></li>
+        <li><kind>Smoke</kind><device>burner</device><box><x>200</x><y>0</y><w>92</w><h>640</h></box></li>
+        <li><kind>Fire</kind><device>burner</device><box><x>156</x><y>624</y><w>428</w><h>194</h></box></li>
+        <li><kind>Space</kind><vessel>shaft</vessel><box><x>686</x><y>182</y><w>252</w><h>648</h></box></li>
+        <li><kind>Lumps</kind><vessel>shaft</vessel><device>draw</device><fullMoles>125</fullMoles><box><x>690</x><y>190</y><w>244</w><h>634</h></box></li>
+        <li><kind>Space</kind><vessel>lime</vessel><box><x>708</x><y>866</y><w>208</w><h>60</h></box></li>
+        <li><kind>Lumps</kind><vessel>lime</vessel><device>draw</device><fullMoles>60</fullMoles><box><x>722</x><y>864</y><w>180</w><h>58</h></box></li>
+        <li><kind>Cracks</kind><part>lining</part><vessel>shaft</vessel><over>true</over><box><x>936</x><y>190</y><w>34</w><h>620</h></box></li>
+        <li><kind>Cracks</kind><part>lining</part><vessel>fire</vessel><over>true</over><box><x>592</x><y>620</y><w>28</w><h>264</h></box></li>
+        <li>
+          <kind>Flow</kind><device>blower</device><substance>PhobosMatter_CarbonDioxide</substance><over>true</over>
+          <path><li><x>980</x><y>262</y></li><li><x>1246</x><y>262</y></li><li><x>1290</x><y>282</y></li><li><x>1306</x><y>322</y></li><li><x>1306</x><y>604</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>blower</device><substance>PhobosMatter_CarbonDioxide</substance><over>true</over>
+          <path><li><x>1398</x><y>654</y></li><li><x>1478</x><y>654</y></li></path>
+        </li>
+        <li><kind>Wheel</kind><device>blower</device><over>true</over><box><x>1226</x><y>644</y><w>160</w><h>160</h></box></li>
+      </layers>
+      <tags>
+        <li><at><x>370</x><y>572</y></at><reading>fireBox</reading></li>
+        <li><at><x>812</x><y>118</y></at><reading>shaft</reading></li>
+        <li><at><x>812</x><y>968</y></at><reading>lime</reading></li>
+        <li><at><x>1150</x><y>330</y></at><reading>gas</reading></li>
+        <li><at><x>112</x><y>822</y></at><part>grate</part></li>
+        <li><at><x>1003</x><y>520</y></at><part>lining</part></li>
+        <li><at><x>960</x><y>848</y></at><part>gate</part></li>
+        <li><at><x>1306</x><y>890</y></at><part>blower</part></li>
+      </tags>
+      <portholes>
+        <li><vessel>shaft</vessel><label>shaft</label></li>
+        <li><vessel>fire</vessel><label>fire box</label></li>
+      </portholes>
+    </view>
   </Phobos.Framework.Plants.PhobosPlantDef>
 </Defs>

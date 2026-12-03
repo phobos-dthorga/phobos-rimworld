@@ -41,7 +41,9 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     const double MostHours = 1;
     /// <summary>The surroundings' heat the sums are given, whatever burns around the building, °C.</summary>
     const float LeastCelsius = -100f, MostCelsius = 150f;
-    const int LookTicks = 250, HistoryHours = 48;
+    const int LookTicks = 250;
+    /// <summary>How long each reading is remembered, hours.</summary>
+    public const int HistoryHours = 48;
     const int NoStage = -1, NotRead = -2;
 
     PlantRun? run;
@@ -70,6 +72,10 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     }
 
     public IReadOnlyList<ReadingSpec> Readings => Props.plant?.plant.readings ?? (IReadOnlyList<ReadingSpec>)Array.Empty<ReadingSpec>();
+    /// <summary>How often the plant has been looked at since the game was loaded: what is shown need be made again only when this changes.</summary>
+    public int Looks { get; private set; }
+    /// <summary>Whether it has its electricity; a building that takes none always has.</summary>
+    public bool HasPower => power == null || power.PowerOn;
     /// <summary>What a reading read at the last look.</summary>
     public double Reading(int reading) => reading < readings.Length ? readings[reading] : 0;
     public ReadingStage? Stage(int reading) => reading < stages.Length && stages[reading] >= 0 ? Readings[reading].stages[stages[reading]] : null;
@@ -148,13 +154,14 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         double hours = ElapsedRule.Hours(now, lookedTick, MostHours);
         lookedTick = now;
         if (hours <= 0 || !parent.Spawned || Run is not { } plant) return;
-        bool hasPower = power == null || power.PowerOn;
+        bool hasPower = HasPower;
         plant.Advance(hours, SurroundingsKelvin(), hasPower);
         // With the power off it goes on asking for what it last used, so the grid does not see a works that wants nothing, start it, and fail again.
         if (hasPower) demandKilowatts = plant.Resting ? 0 : plant.Plant.Kilowatts();
         if (power != null) power.PowerOutput = -(power.Props.PowerConsumption + (float)(demandKilowatts * 1000 / PowerUnits.RealWattsPerGameWatt));
         if (plant.GivenOff != 0) GenTemperature.PushHeat(parent, (float)plant.GivenOff * Props.roomHeatPerWattSecond);
         for (int i = 0; i < readings.Length; i++) Look(plant, i);
+        Looks++;
     }
 
     void Look(PlantRun plant, int reading)
@@ -173,6 +180,19 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     }
 
     // ---- What it says ----
+
+    public override IEnumerable<Gizmo> CompGetGizmosExtra()
+    {
+        foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
+        if (parent.Faction != Faction.OfPlayer || Run == null) yield break;
+        yield return new Command_Action
+        {
+            defaultLabel = "PhobosPlant_Button".Translate(),
+            defaultDesc = "PhobosPlant_ButtonDesc".Translate(),
+            icon = PlantPictures.Button,
+            action = () => Window_PhobosPlant.Toggle(this),
+        };
+    }
 
     /// <summary>Each reading that is not as it should be, and whether somebody must light it.</summary>
     public override string CompInspectStringExtra()

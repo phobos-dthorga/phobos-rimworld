@@ -19,6 +19,9 @@ public static class ShippedPlants
     public static readonly Dictionary<string, SubstanceFigures> Substances = new();
     public static readonly Dictionary<string, ReactionFigures> Reactions = new();
     public static readonly Dictionary<string, PlantSpec> Plants = new();
+    /// <summary>The live picture of each plant that has one.</summary>
+    public static readonly Dictionary<string, PlantViewSpec> Views = new();
+    public static readonly Dictionary<string, SceneColour> Colours = new();
     /// <summary>For each upgrade, the plants it fits and what it changes.</summary>
     public static readonly Dictionary<string, (List<string> plants, List<PlantChange> changes)> Upgrades = new();
     /// <summary>What each named Def says its figures come from.</summary>
@@ -45,12 +48,15 @@ public static class ShippedPlants
         {
             case "Phobos.Framework.Plants.PhobosSubstanceDef":
                 Substances[name] = Read<SubstanceFigures>(def.Element("figures")!);
+                double[] colour = def.Element("colour")!.Value.Trim('(', ')', ' ').Split(',').Select(part => double.Parse(part, CultureInfo.InvariantCulture) / 255).ToArray();
+                Colours[name] = new SceneColour(colour[0], colour[1], colour[2]);
                 break;
             case "Phobos.Framework.Plants.PhobosReactionDef":
                 Reactions[name] = Read<ReactionFigures>(def.Element("figures")!);
                 break;
             case "Phobos.Framework.Plants.PhobosPlantDef":
                 Plants[name] = Read<PlantSpec>(def.Element("plant")!);
+                if (def.Element("view") is { } view) Views[name] = Read<PlantViewSpec>(view);
                 break;
             default:
                 foreach (XElement extension in def.Descendants("li").Where(li => (string?)li.Attribute("Class") == "Phobos.Framework.Plants.PhobosPlantChangesExtension"))

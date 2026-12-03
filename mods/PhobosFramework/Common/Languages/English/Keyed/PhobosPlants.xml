@@ -3,4 +3,30 @@
   <!-- Buildings with a plant of vessels, parts and reactions (Framework 0.423.0). -->
   <PhobosPlant_ReadingLine>{READING}: {STAGE}</PhobosPlant_ReadingLine>
   <PhobosPlant_WantsLighting>Its fire is out. Somebody must light it.</PhobosPlant_WantsLighting>
+
+  <!-- The window (Framework 0.424.0): the machine cut open, its readings and its parts. -->
+  <PhobosPlant_Button>Look inside</PhobosPlant_Button>
+  <PhobosPlant_ButtonDesc>See this machine cut open and at work, with its controls, its readings over the last two days and the health of its parts.</PhobosPlant_ButtonDesc>
+  <PhobosPlant_StateAtWork>at work</PhobosPlant_StateAtWork>
+  <PhobosPlant_StateAtRest>cold and at rest</PhobosPlant_StateAtRest>
+  <PhobosPlant_StateNoPower>no power</PhobosPlant_StateNoPower>
+  <PhobosPlant_StateFireOut>its fire is out</PhobosPlant_StateFireOut>
+  <PhobosPlant_Readings>Readings</PhobosPlant_Readings>
+  <PhobosPlant_Parts>Parts</PhobosPlant_Parts>
+  <PhobosPlant_PartTip>{PART}: {HEALTH}\n\n{DESCRIPTION}</PhobosPlant_PartTip>
+  <PhobosPlant_GraphTitle>{READING}, last two days</PhobosPlant_GraphTitle>
+  <PhobosPlant_GraphEmpty>Nothing recorded yet.</PhobosPlant_GraphEmpty>
+  <PhobosPlant_Bar>{VALUE} bar</PhobosPlant_Bar>
+  <PhobosPlant_Kilograms>{VALUE} kg</PhobosPlant_Kilograms>
+  <PhobosPlant_KilogramsPerDay>{VALUE} kg a day</PhobosPlant_KilogramsPerDay>
+  <PhobosPlant_Kilowatts>{VALUE} kW</PhobosPlant_Kilowatts>
+  <PhobosPlant_KilowattHoursPerKilogram>{VALUE} kWh for each kg</PhobosPlant_KilowattHoursPerKilogram>
+  <PhobosPlant_Percent>{VALUE}%</PhobosPlant_Percent>
+
+  <!-- The porthole: the molecules in one space. -->
+  <PhobosPlant_PortholeButton>Porthole: {VESSEL}</PhobosPlant_PortholeButton>
+  <PhobosPlant_PortholeTip>See the molecules in there. There are far too many to show, so a few dozen stand for them all, in their true shares. The hotter it is, the faster they move.</PhobosPlant_PortholeTip>
+  <PhobosPlant_PortholeTitle>{VESSEL}: {HEAT}, {BAR} bar</PhobosPlant_PortholeTitle>
+  <PhobosPlant_PortholeKey>{SUBSTANCE}: {SHARE}% of the molecules</PhobosPlant_PortholeKey>
+  <PhobosPlant_PortholeRings>Each ring is a reaction. Orange gives heat; blue takes it.</PhobosPlant_PortholeRings>
 </LanguageData>

@@ -64,11 +64,14 @@ public class PhobosReactionDef : Def
 public class PhobosPlantDef : Def
 {
     public PlantSpec plant = new();
+    /// <summary>The live picture in the building's window; none, and the window has its figures alone.</summary>
+    public PlantViewSpec view = new();
 
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         foreach (string problem in PlantCheck.Problems(plant, PhobosSubstanceDef.FiguresOf, PhobosReactionDef.FiguresOf)) yield return problem;
+        foreach (string problem in view.Problems(plant)) yield return problem;
     }
 }
 

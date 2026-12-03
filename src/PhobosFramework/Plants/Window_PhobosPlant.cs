@@ -1,0 +1,257 @@
+using System;
+using System.Collections.Generic;
+using Phobos.Framework.Interface;
+using Phobos.Framework.Rules;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.Framework.Plants;
+
+/// <summary>
+/// A plant's window (Framework 0.424.0; docs/development/building-systems.md, BS9): the machine cut open and at work, its controls, every reading with its last two
+/// days, and the health of its parts. It shows what <see cref="CompPhobosPlant"/> holds and passes on the player's choices; it works nothing out. The picture is
+/// drawn only while the window is open, and stands still while the game is paused.
+/// </summary>
+public sealed class Window_PhobosPlant : Window
+{
+    const string GuardKey = "A plant's window";
+    const float TitleHeight = 32f, Gap = 10f, SideWidth = 330f, ControlHeight = 26f, ControlLabelWidth = 120f, OptionWidth = 92f, LeastGraph = 112f, ReadingHeight = 42f, PartHeight = 30f;
+    const float TagHeight = 20f;
+    const int HistoryHours = CompPhobosPlant.HistoryHours;
+
+    static readonly Color Ground = new(0.11f, 0.12f, 0.13f), TagGround = new(0.04f, 0.05f, 0.06f, 0.82f), TagEdge = new(1f, 1f, 1f, 0.22f), Faint = new(0.66f, 0.68f, 0.7f);
+
+    readonly CompPhobosPlant comp;
+    readonly PhobosPlantDef def;
+    readonly PlantScene? scene;
+    readonly Texture2D? painting;
+    /// <summary>The readings' figures in words, made again only when the plant has been looked at.</summary>
+    readonly string[] values;
+    int valuesOf = -1, chosen;
+    Vector2 scroll;
+    float sideHeight;
+
+    public override Vector2 InitialSize => new(Mathf.Min(1200f, UI.screenWidth - 20f), Mathf.Min(800f, UI.screenHeight - 60f));
+
+    Window_PhobosPlant(CompPhobosPlant comp, PlantRun run)
+    {
+        this.comp = comp;
+        def = comp.Props.plant!;
+        values = new string[def.plant.readings.Count];
+        if (def.view.Painted)
+        {
+            SceneColour[] colours = PlantPictures.ColoursOf(def.plant);
+            scene = new PlantScene(run, def.view, i => colours[i]);
+            painting = ContentFinder<Texture2D>.Get(def.view.picture, reportFailure: false);
+        }
+        doCloseX = true;
+        draggable = true;
+        resizeable = true;
+        preventCameraMotion = false;
+        absorbInputAroundWindow = false;
+        closeOnClickedOutside = false;
+    }
+
+    /// <summary>The button's press: opens this plant's window, or closes it when it is open.</summary>
+    public static void Toggle(CompPhobosPlant comp)
+    {
+        foreach (Window window in Find.WindowStack.Windows)
+        {
+            if (window is not Window_PhobosPlant open || open.comp != comp) continue;
+            open.Close();
+            return;
+        }
+        if (comp.Run is not { } run) return;
+        Find.WindowStack.Add(new Window_PhobosPlant(comp, run));
+    }
+
+    public override void DoWindowContents(Rect inRect)
+    {
+        if (UiGuard.Resting(GuardKey)) { UiGuard.Fallback(inRect); return; }
+        try { DrawInner(inRect); }
+        catch (Exception e) { UiGuard.Report(GuardKey, e); }
+    }
+
+    void DrawInner(Rect inRect)
+    {
+        if (!comp.parent.Spawned || comp.Run is not { } run)
+        {
+            Close();
+            return;
+        }
+        if (valuesOf != comp.Looks)
+        {
+            valuesOf = comp.Looks;
+            for (int i = 0; i < values.Length; i++) values[i] = PlantWords.Value(def.plant.readings[i], comp.Reading(i));
+        }
+        DrawTitle(new Rect(inRect.x, inRect.y, inRect.width - 30f, TitleHeight), run);
+        float top = inRect.y + TitleHeight + Gap, height = inRect.yMax - top;
+        var left = new Rect(inRect.x, top, inRect.width - SideWidth - Gap, height);
+        float controls = def.plant.controls.Count * (ControlHeight + 4f);
+        float picture = scene == null ? 0f : Mathf.Min(left.width * (float)(def.view.height / def.view.width), left.height - controls - LeastGraph - 2 * Gap);
+        if (scene != null) DrawPicture(new Rect(left.x, left.y, left.width, picture), run);
+        float y = left.y + picture + (picture > 0f ? Gap : 0f);
+        DrawControls(ref y, left, run);
+        DrawGraph(new Rect(left.x, y + 4f, left.width, left.yMax - y - 4f));
+        DrawSide(new Rect(left.xMax + Gap, top, SideWidth, height), run);
+    }
+
+    // ---- The title, with what the plant is doing and its portholes ----
+
+    void DrawTitle(Rect row, PlantRun run)
+    {
+        float right = row.xMax;
+        foreach (PortholeSpec porthole in def.view.portholes)
+        {
+            string label = "PhobosPlant_PortholeButton".Translate(porthole.label.Named("VESSEL"));
+            float width;
+            using (new TextBlock(GameFont.Tiny)) width = Text.CalcSize(label).x + 18f;
+            right -= width;
+            if (PhobosRows.Toggle(new Rect(right, row.y + 4f, width, 24f), label, Window_PhobosPorthole.Shows(comp, porthole.vessel), "PhobosPlant_PortholeTip".Translate()))
+                Window_PhobosPorthole.Open(comp, run, porthole);
+            right -= 6f;
+        }
+        string name = comp.parent.LabelCap;
+        float nameWidth;
+        using (new TextBlock(GameFont.Medium, TextAnchor.MiddleLeft))
+        {
+            nameWidth = Mathf.Min(Text.CalcSize(name).x + 14f, right - row.x);
+            Widgets.Label(new Rect(row.x, row.y, nameWidth, row.height), name.Truncate(nameWidth));
+        }
+        (string words, Color colour) = PlantWords.State(comp, run);
+        if (right - row.x - nameWidth > 60f) PhobosWidgets.WarningLight(new Rect(row.x + nameWidth, row.y, right - row.x - nameWidth, row.height), colour, words);
+    }
+
+    // ---- The machine cut open ----
+
+    void DrawPicture(Rect space, PlantRun run)
+    {
+        Widgets.DrawBoxSolid(space, Ground);
+        (double scale, double x, double y) = SchematicRule.Fit(def.view.width, def.view.height, space.width, space.height);
+        var picture = new Rect(space.x + (float)x, space.y + (float)y, (float)(def.view.width * scale), (float)(def.view.height * scale));
+        var by = new Vector2((float)scale, (float)scale);
+        if (Event.current.type == EventType.Repaint) scene!.Draw(PlantPictures.Passed);
+        PlantPictures.Draw(picture.position, by, scene!.Behind);
+        if (painting != null) GUI.DrawTexture(picture, painting);
+        PlantPictures.Draw(picture.position, by, scene.Over);
+        foreach (ViewTag tag in def.view.tags) DrawTag(tag, picture.position + new Vector2((float)tag.at.x, (float)tag.at.y) * (float)scale, run);
+    }
+
+    void DrawTag(ViewTag tag, Vector2 middle, PlantRun run)
+    {
+        int reading = tag.reading == "" ? -1 : def.plant.Reading(tag.reading);
+        int part = reading >= 0 ? -1 : def.plant.Part(tag.part);
+        float health = part < 0 ? 1f : (float)run.HealthOf(part);
+        string words = reading >= 0 ? values[reading] : PhobosWidgets.HealthPercent(health);
+        Color ink = reading >= 0 ? PlantWords.Colour(comp.Stage(reading)) : PhobosWidgets.HealthColour(health);
+        using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleCenter, ink))
+        {
+            float width = Text.CalcSize(words).x + 12f;
+            var rect = new Rect(middle.x - width / 2f, middle.y - TagHeight / 2f, width, TagHeight);
+            Widgets.DrawBoxSolid(rect, TagGround);
+            GUI.color = reading >= 0 && reading == chosen ? Color.white : TagEdge;
+            Widgets.DrawBox(rect);
+            GUI.color = ink;
+            Widgets.Label(rect, words);
+            if (!Mouse.IsOver(rect)) return;
+            TooltipHandler.TipRegion(rect, reading >= 0 ? ReadingTip(reading) : PartTip(def.plant.parts[part], health));
+            if (reading >= 0 && Widgets.ButtonInvisible(rect)) chosen = reading;
+        }
+    }
+
+    string ReadingTip(int reading)
+    {
+        string label = def.plant.readings[reading].label.CapitalizeFirst();
+        return comp.Stage(reading) is { } stage ? "PhobosPlant_ReadingLine".Translate(label.Named("READING"), stage.label.Named("STAGE")).Resolve() : label;
+    }
+
+    static string PartTip(PartSpec part, float health) =>
+        "PhobosPlant_PartTip".Translate(part.label.CapitalizeFirst().Named("PART"), PhobosWidgets.HealthPercent(health).Named("HEALTH"), part.description.Named("DESCRIPTION")).Resolve();
+
+    // ---- The controls, and the graph of the reading chosen ----
+
+    void DrawControls(ref float y, Rect left, PlantRun run)
+    {
+        for (int c = 0; c < def.plant.controls.Count; c++)
+        {
+            ControlSpec control = def.plant.controls[c];
+            var label = new Rect(left.x, y, ControlLabelWidth, ControlHeight);
+            using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft)) Widgets.Label(label, control.label.CapitalizeFirst().Truncate(ControlLabelWidth));
+            TooltipHandler.TipRegion(label, control.description);
+            float x = label.xMax, width = Mathf.Min(OptionWidth, (left.xMax - x) / Mathf.Max(1, control.options.Count) - 4f);
+            for (int o = 0; o < control.options.Count; o++, x += width + 4f)
+            {
+                if (PhobosRows.Toggle(new Rect(x, y, width, ControlHeight), control.options[o].label.CapitalizeFirst(), run.Chosen[c] == o, control.description)) comp.Choose(c, o);
+            }
+            y += ControlHeight + 4f;
+        }
+    }
+
+    void DrawGraph(Rect space)
+    {
+        if (values.Length == 0 || space.height < 60f) return;
+        ReadingSpec reading = def.plant.readings[chosen];
+        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Faint))
+            Widgets.Label(new Rect(space.x, space.y, space.width, 18f), "PhobosPlant_GraphTitle".Translate(reading.label.CapitalizeFirst().Named("READING")));
+        if (comp.History(chosen) is not { Count: > 1 } history)
+        {
+            using (new TextBlock(GameFont.Small, TextAnchor.MiddleCenter, Faint)) Widgets.Label(space, "PhobosPlant_GraphEmpty".Translate());
+            return;
+        }
+        PhobosWidgets.HistoryGraph(new Rect(space.x, space.y + 18f, space.width, space.height - 18f), history, (float)reading.least, (float)reading.most, PlantWords.Colour(comp.Stage(chosen)), HistoryHours);
+    }
+
+    // ---- The readings and the parts ----
+
+    void DrawSide(Rect space, PlantRun run)
+    {
+        var inner = new Rect(0f, 0f, space.width - (sideHeight > space.height ? GenUI.ScrollBarWidth : 0f), Mathf.Max(sideHeight, space.height));
+        Widgets.BeginScrollView(space, ref scroll, inner);
+        float y = 0f;
+        PhobosWidgets.Section(ref y, 0f, inner.width, "PhobosPlant_Readings".Translate());
+        for (int i = 0; i < values.Length; i++) DrawReading(ref y, inner.width, i);
+        y += Gap;
+        PhobosWidgets.Section(ref y, 0f, inner.width, "PhobosPlant_Parts".Translate());
+        for (int i = 0; i < def.plant.parts.Count; i++) DrawPart(ref y, inner.width, def.plant.parts[i], (float)run.HealthOf(i));
+        sideHeight = y;
+        Widgets.EndScrollView();
+    }
+
+    void DrawReading(ref float y, float width, int i)
+    {
+        ReadingSpec reading = def.plant.readings[i];
+        ReadingStage? stage = comp.Stage(i);
+        Color colour = PlantWords.Colour(stage);
+        var row = new Rect(0f, y, width, ReadingHeight - 2f);
+        if (i == chosen) Widgets.DrawLightHighlight(row);
+        Widgets.DrawHighlightIfMouseover(row);
+        if (stage is { level: not ReadingLevel.Fine }) PhobosRows.Edge(row, colour);
+        float valueWidth;
+        using (new TextBlock(GameFont.Small, TextAnchor.UpperRight, colour))
+        {
+            valueWidth = Text.CalcSize(values[i]).x + 2f;
+            Widgets.Label(new Rect(row.xMax - valueWidth - 6f, row.y + 1f, valueWidth, 22f), values[i]);
+        }
+        using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft))
+            Widgets.Label(new Rect(8f, row.y + 1f, width - valueWidth - 20f, 22f), reading.label.CapitalizeFirst().Truncate(width - valueWidth - 20f));
+        if (stage != null)
+            using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, Faint)) Widgets.Label(new Rect(8f, row.y + 21f, width * 0.5f - 8f, 18f), stage.label.Truncate(width * 0.5f - 8f));
+        if (comp.History(i) is { } history) PhobosWidgets.Sparkline(new Rect(width * 0.5f, row.y + 23f, width * 0.5f - 6f, 14f), history, (float)reading.least, (float)reading.most, colour);
+        if (Mouse.IsOver(row)) TooltipHandler.TipRegion(row, ReadingTip(i));
+        if (Widgets.ButtonInvisible(row)) chosen = i;
+        y += ReadingHeight;
+    }
+
+    static void DrawPart(ref float y, float width, PartSpec part, float health)
+    {
+        var row = new Rect(0f, y, width, PartHeight - 2f);
+        Widgets.DrawHighlightIfMouseover(row);
+        Color colour = PhobosWidgets.HealthColour(health);
+        using (new TextBlock(GameFont.Small, TextAnchor.UpperRight, colour)) Widgets.Label(new Rect(width - 66f, row.y, 60f, 22f), PhobosWidgets.HealthPercent(health));
+        using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft)) Widgets.Label(new Rect(8f, row.y, width - 80f, 22f), part.label.CapitalizeFirst().Truncate(width - 80f));
+        PhobosRows.ThinBar(new Rect(8f, row.yMax - 5f, width - 14f, 3f), health, colour);
+        if (Mouse.IsOver(row)) TooltipHandler.TipRegion(row, PartTip(part, health));
+        y += PartHeight;
+    }
+}

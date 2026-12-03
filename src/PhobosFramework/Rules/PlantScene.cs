@@ -1,0 +1,391 @@
+using System;
+using System.Collections.Generic;
+
+namespace Phobos.Framework.Rules;
+
+/// <summary>A colour, each part 0 to 1.</summary>
+public readonly struct SceneColour
+{
+    public readonly double R, G, B, A;
+
+    public SceneColour(double r, double g, double b, double a = 1) => (R, G, B, A) = (r, g, b, a);
+
+    public SceneColour Faded(double by) => new(R, G, B, A * by);
+
+    /// <summary>This colour with a share of another in it.</summary>
+    public SceneColour Towards(SceneColour other, double share)
+    {
+        share = Math.Clamp(share, 0, 1);
+        return new SceneColour(R + (other.R - R) * share, G + (other.G - G) * share, B + (other.B - B) * share, A + (other.A - A) * share);
+    }
+}
+
+/// <summary>The little pictures the live layers are made of; all but the flames are white, for the game to tint.</summary>
+public enum ScenePicture
+{
+    Solid,
+    /// <summary>Full at the foot and clear at the top.</summary>
+    GlowUp,
+    /// <summary>Full in the middle and clear at the rim.</summary>
+    GlowRound,
+    Lump1,
+    Lump2,
+    Lump3,
+    Lump4,
+    Log,
+    Flame1,
+    Flame2,
+    Puff,
+    Bubble,
+    Mark,
+    Wheel,
+    Grain,
+    Frost,
+    Crack,
+    Ripple,
+    Atom,
+    Ring,
+}
+
+/// <summary>One picture to draw: its middle, its size, its turn in degrees and its tint.</summary>
+public readonly struct ScenePiece
+{
+    public readonly ScenePicture Picture;
+    public readonly double X, Y, W, H, Turn;
+    public readonly SceneColour Colour;
+
+    public ScenePiece(ScenePicture picture, double x, double y, double w, double h, SceneColour colour, double turn = 0) =>
+        (Picture, X, Y, W, H, Colour, Turn) = (picture, x, y, w, h, colour, turn);
+}
+
+/// <summary>
+/// The moving picture of a plant at work (Framework 0.424.0; BS9): from what the vessels hold and the devices do, the list of pieces to draw behind and over the
+/// painting. It decides nothing and saves nothing. Game-free, so a test or a script can draw the very same picture the game shows.
+/// </summary>
+public sealed class PlantScene
+{
+    // Authored, all of them, by eye: how the true figures become something to look at.
+    /// <summary>Heat begins to show at this many kelvin and is white at that: iron at 450 °C glows a little here and does not to the eye (said in the guide).</summary>
+    const double GlowsFrom = 650, GlowsFull = 1450;
+    const double LumpSize = 46, LumpStep = 35, GrainSize = 21, GrainStep = 19, LogLength = 78, FlameWidth = 92, MarkStep = 44;
+    /// <summary>A device at full work moves its marks this far a second, and turns its wheel this many degrees.</summary>
+    const double MarkSpeed = 70, WheelSpeed = 420, RiseSpeed = 0.45;
+    const double FrostFromKelvin = PlantSpec.ZeroCelsius, FrostFullKelvin = PlantSpec.ZeroCelsius - 25;
+    const double CracksFrom = 0.6;
+    /// <summary>The sums know one heat for a whole heap; in sight its lumps differ by this many kelvin, so it looks like coals and not like paint.</summary>
+    const double HeatSpread = 170;
+    /// <summary>A reaction this fast, moles an hour for each litre, boils as hard as it can look.</summary>
+    const double HardBoil = 1.5;
+
+    static readonly SceneColour Dark = new(0.075, 0.07, 0.07), Ember = new(0.62, 0.07, 0.02), Orange = new(1, 0.42, 0.06), Yellow = new(1, 0.83, 0.38), White = new(1, 1, 0.93);
+    static readonly SceneColour Wood = new(0.42, 0.28, 0.17), Soot = new(0.35, 0.31, 0.28), Iron = new(0.36, 0.37, 0.4), Rust = new(0.5, 0.3, 0.2), Ice = new(0.86, 0.95, 1);
+
+    readonly PlantRun run;
+    readonly PlantViewSpec view;
+    readonly Func<int, SceneColour> colourOf;
+    /// <summary>How far each layer has moved on: kept, so a pump that slows does not make its marks jump back.</summary>
+    readonly double[] moved;
+    double seconds;
+
+    public readonly List<ScenePiece> Behind = new(), Over = new();
+
+    public PlantScene(PlantRun run, PlantViewSpec view, Func<int, SceneColour> colourOf)
+    {
+        this.run = run;
+        this.view = view;
+        this.colourOf = colourOf;
+        moved = new double[view.layers.Count];
+    }
+
+    /// <summary>Moves the picture on and makes its pieces again. Nothing moves when no time has passed.</summary>
+    public void Draw(double passed)
+    {
+        seconds += passed;
+        Behind.Clear();
+        Over.Clear();
+        for (int i = 0; i < view.layers.Count; i++)
+        {
+            ViewLayer layer = view.layers[i];
+            double work = layer.device == "" ? 0 : run.Duty(run.Spec.Device(layer.device));
+            moved[i] += passed * Pace(layer, work);
+            Layer(layer, layer.over ? Over : Behind, work, moved[i], i * 37);
+        }
+    }
+
+    double Pace(ViewLayer layer, double work) => layer.kind switch
+    {
+        // A trickle still creeps, so it can be told from nothing.
+        ViewLayerKind.Flow => work <= 0 ? 0 : MarkSpeed * (0.25 + 0.75 * work),
+        ViewLayerKind.Wheel => work <= 0 ? 0 : WheelSpeed * (0.2 + 0.8 * work),
+        ViewLayerKind.Lumps => work * 1.5,
+        _ => 1,
+    };
+
+    void Layer(ViewLayer layer, List<ScenePiece> to, double work, double on, int seed)
+    {
+        switch (layer.kind)
+        {
+            case ViewLayerKind.Space:
+                Space(layer.box, run.VesselOf(layer.vessel).Kelvin, to);
+                break;
+            case ViewLayerKind.Lumps:
+                Lumps(layer, run.VesselOf(layer.vessel), on, seed, to);
+                break;
+            case ViewLayerKind.Liquid:
+                Liquid(layer, run.VesselOf(layer.vessel), work, seed, to);
+                break;
+            case ViewLayerKind.Fire:
+                Fire(layer, run.DeviceOf(layer.device), work, seed, to);
+                break;
+            case ViewLayerKind.Smoke:
+                Smoke(layer, work, seed, to);
+                break;
+            case ViewLayerKind.Flow:
+                Flow(layer, work, on, to);
+                break;
+            case ViewLayerKind.Wheel:
+                to.Add(new ScenePiece(ScenePicture.Wheel, Middle(layer.box), Centre(layer.box), layer.box.w, layer.box.h, new SceneColour(0.06, 0.08, 0.09, 0.62), on % 360));
+                break;
+            case ViewLayerKind.Grains:
+                Grains(layer, run.VesselOf(layer.vessel), seed, to);
+                break;
+            case ViewLayerKind.Frost:
+                double cold = (FrostFromKelvin - run.VesselOf(layer.vessel).Kelvin) / (FrostFromKelvin - FrostFullKelvin);
+                if (cold > 0) to.Add(Whole(ScenePicture.Frost, layer.box, Ice.Faded(0.85 * Math.Min(1, cold))));
+                break;
+            case ViewLayerKind.Cracks:
+                Cracks(layer, to);
+                break;
+        }
+    }
+
+    // ---- Heat ----
+
+    /// <summary>How brightly a thing glows at a heat, 0 to 1.</summary>
+    public static double Glow(double kelvin) => Math.Clamp((kelvin - GlowsFrom) / (GlowsFull - GlowsFrom), 0, 1);
+
+    /// <summary>The colour of that glow: ember red, orange, yellow, near white.</summary>
+    public static SceneColour HotColour(double kelvin)
+    {
+        double glow = Glow(kelvin);
+        return glow < 0.4 ? Ember.Towards(Orange, glow / 0.4) : glow < 0.75 ? Orange.Towards(Yellow, (glow - 0.4) / 0.35) : Yellow.Towards(White, (glow - 0.75) / 0.25);
+    }
+
+    /// <summary>A thing's own colour as it is at a heat.</summary>
+    static SceneColour Heated(SceneColour own, double kelvin, double most = 0.85)
+    {
+        double glow = Glow(kelvin);
+        return own.Towards(HotColour(kelvin), glow <= 0 ? 0 : most * Math.Sqrt(glow));
+    }
+
+    static void Space(ViewBox box, double kelvin, List<ScenePiece> to)
+    {
+        double glow = Glow(kelvin);
+        // Hot air and far walls are lit by what burns: never past orange, or the yellow over the dark looks green.
+        SceneColour lit = Ember.Towards(Orange, glow * 1.1);
+        to.Add(Whole(ScenePicture.Solid, box, Dark.Towards(lit, glow * 0.4)));
+        if (glow > 0) to.Add(Whole(ScenePicture.GlowUp, box, lit.Faded(0.6 * Math.Sqrt(glow))));
+    }
+
+    // ---- What vessels hold ----
+
+    /// <summary>How much of a layer's box one phase fills.</summary>
+    static double Level(ViewLayer layer, ProcessVessel vessel, MatterPhase phase)
+    {
+        double moles = vessel.Total(phase);
+        if (moles <= 1e-6) return 0;
+        double level = layer.fullMoles > 0 ? moles / layer.fullMoles : vessel.Store ? PlantReading.Full(vessel) : vessel.Filled();
+        // A little always shows as a little.
+        return Math.Clamp(level, 0.03, 1);
+    }
+
+    /// <summary>The substance of one phase at a share of the way through all of it, in the plant's order.</summary>
+    static int Pick(ProcessVessel vessel, MatterPhase phase, double share)
+    {
+        double left = Math.Clamp(share, 0, 0.9999) * vessel.Total(phase);
+        int last = 0;
+        for (int i = 0; i < vessel.Moles.Length; i++)
+        {
+            if (vessel.Substances[i].Phase != phase || vessel.Moles[i] <= 0) continue;
+            last = i;
+            left -= vessel.Moles[i];
+            if (left < 0) return i;
+        }
+        return last;
+    }
+
+    /// <summary>The colour of everything of one phase, mixed.</summary>
+    SceneColour Mixed(ProcessVessel vessel, MatterPhase phase)
+    {
+        double all = vessel.Total(phase), r = 0, g = 0, b = 0;
+        if (all <= 0) return Iron;
+        for (int i = 0; i < vessel.Moles.Length; i++)
+        {
+            if (vessel.Substances[i].Phase != phase) continue;
+            SceneColour own = colourOf(i);
+            double share = vessel.Moles[i] / all;
+            r += own.R * share;
+            g += own.G * share;
+            b += own.B * share;
+        }
+        return new SceneColour(r, g, b);
+    }
+
+    void Lumps(ViewLayer layer, ProcessVessel vessel, double on, int seed, List<ScenePiece> to)
+    {
+        double level = Level(layer, vessel, MatterPhase.Solid);
+        if (level <= 0) return;
+        ViewBox box = layer.box;
+        int rows = Math.Max(1, (int)Math.Ceiling(box.h * level / LumpStep)), columns = Math.Max(1, (int)Math.Round(box.w / LumpStep));
+        double step = box.w / columns, sink = on % 1 * LumpStep;
+        int rowsGone = (int)on;
+        // From the top down, so each lump lies on those behind it.
+        for (int row = rows; row >= 0; row--)
+        {
+            // A heap sinks as it is drawn off at the foot: each row keeps its own lumps as it goes down.
+            double y = box.y + box.h - LumpStep * (row + 0.42) + sink;
+            if (y > box.y + box.h + LumpStep * 0.4 || y < box.y + box.h * (1 - level) - LumpStep * 0.2) continue;
+            for (int column = 0; column < columns; column++)
+            {
+                int lump = seed + (row + rowsGone) * 53 + column * 7;
+                double depth = 1 - (y - box.y) / box.h;
+                // What was put in first lies at the foot, with some mixing: the plant's order of substances is from what goes in to what comes out.
+                double share = 1 - Math.Clamp(depth / level, 0, 1) + 0.35 * (Random(lump) - 0.5);
+                SceneColour own = colourOf(Pick(vessel, MatterPhase.Solid, share));
+                own = new SceneColour(own.R * (0.86 + 0.18 * Random(lump + 1)), own.G * (0.86 + 0.18 * Random(lump + 1)), own.B * (0.86 + 0.18 * Random(lump + 1)));
+                double size = LumpSize * (0.9 + 0.42 * Random(lump + 2)), x = box.x + step * (column + 0.5 + (((row + rowsGone) & 1) - 0.5) * 0.5) + (Random(lump + 3) - 0.5) * 12;
+                x = Math.Clamp(x, box.x + size * 0.36, box.x + box.w - size * 0.36);
+                to.Add(new ScenePiece(ScenePicture.Lump1 + (int)(4 * Random(lump + 4)), x, y + (Random(lump + 5) - 0.5) * 15, size, size,
+                    Heated(own, vessel.Kelvin + HeatSpread * (Random(lump + 6) - 0.5)), (Random(lump + 7) - 0.5) * 50));
+            }
+        }
+    }
+
+    void Grains(ViewLayer layer, ProcessVessel vessel, int seed, List<ScenePiece> to)
+    {
+        ViewBox box = layer.box;
+        SceneColour own = Heated(Rust.Towards(Iron, vessel.CatalystActivity), vessel.Kelvin, 0.8);
+        int rows = (int)(box.h / GrainStep), columns = (int)(box.w / GrainStep);
+        for (int row = 0; row < rows; row++)
+        {
+            for (int column = 0; column < columns; column++)
+            {
+                int grain = seed + row * 41 + column * 3;
+                double light = 0.82 + 0.25 * Random(grain);
+                to.Add(new ScenePiece(ScenePicture.Grain, box.x + GrainStep * (column + 0.5 + (row & 1) * 0.4), box.y + GrainStep * (row + 0.5), GrainSize, GrainSize,
+                    new SceneColour(own.R * light, own.G * light, own.B * light)));
+            }
+        }
+    }
+
+    void Liquid(ViewLayer layer, ProcessVessel vessel, double work, int seed, List<ScenePiece> to)
+    {
+        double level = Level(layer, vessel, MatterPhase.Liquid);
+        if (level <= 0) return;
+        ViewBox box = layer.box;
+        double h = box.h * level, top = box.y + box.h - h;
+        SceneColour own = Heated(Mixed(vessel, MatterPhase.Liquid), vessel.Kelvin, 0.4);
+        to.Add(new ScenePiece(ScenePicture.Solid, Middle(box), top + h / 2, box.w, h, own.Faded(0.88)));
+        to.Add(new ScenePiece(ScenePicture.GlowUp, Middle(box), top + h / 2, box.w, h, new SceneColour(0, 0.03, 0.06, 0.4)));
+        double boil = layer.reaction == "" ? 0 : Math.Abs(run.Plant.Speeds[run.Spec.Vessel(layer.vessel), run.Spec.reactions.IndexOf(layer.reaction)]) / vessel.Litres / HardBoil;
+        boil = Math.Clamp(Math.Sqrt(Math.Max(boil, work)), 0, 1);
+        double wave = 2 + 5 * boil;
+        to.Add(new ScenePiece(ScenePicture.Ripple, Middle(box) + Math.Sin(seconds * 1.3 + seed) * wave, top + 3, box.w, 8 + wave, White.Towards(own, 0.35).Faded(0.7)));
+        int bubbles = (int)Math.Round(boil * box.w / 11);
+        for (int i = 0; i < bubbles; i++)
+        {
+            double up = Part(seconds * (RiseSpeed + 0.5 * Random(seed + i)) + Random(seed + i + 50)), size = 6 + 10 * Random(seed + i + 90) * (0.5 + up);
+            double x = box.x + size + (box.w - 2 * size) * Random(seed + i + 130) + Math.Sin(seconds * 3 + i) * 3;
+            to.Add(new ScenePiece(ScenePicture.Bubble, x, box.y + box.h - size - up * (h - size), size, size, White.Faded(0.75 * Math.Sin(Math.PI * Math.Min(1, up * 1.15)) + 0.05)));
+        }
+    }
+
+    // ---- What devices do ----
+
+    void Fire(ViewLayer layer, ProcessDevice burner, double work, int seed, List<ScenePiece> to)
+    {
+        ViewBox box = layer.box;
+        double kelvin = burner.To >= 0 ? run.Plant.Vessels[burner.To].Kelvin : 1000, foot = box.y + box.h;
+        double fuel = burner.From >= 0 ? PlantReading.Full(run.Plant.Vessels[burner.From]) : 1;
+        if (work > 0.01) to.Add(new ScenePiece(ScenePicture.GlowRound, Middle(box), foot - 10, box.w * 1.05, box.h * 1.5, Orange.Towards(Yellow, work * 0.5).Faded(0.32 + 0.3 * work)));
+        // A stick or two shows while there is any fuel at all; a full store lays two rows.
+        int logs = fuel <= 0 ? 0 : (int)Math.Ceiling(Math.Min(1, 0.25 + fuel * 1.5) * 2 * Math.Floor(box.w / (LogLength * 0.82)));
+        int across = Math.Max(1, (int)Math.Floor(box.w / (LogLength * 0.82)));
+        for (int i = 0; i < logs; i++)
+        {
+            int row = i / across, place = i % across;
+            double x = box.x + LogLength * 0.5 + place * (box.w - LogLength) / Math.Max(1, across - 1) + (row == 0 ? 0 : LogLength * 0.3 * (place < across / 2 ? 1 : -1));
+            SceneColour own = Heated(Wood, work > 0.01 ? Math.Max(kelvin, 950) - 250 * Random(seed + i) : 300, 0.75);
+            to.Add(new ScenePiece(ScenePicture.Log, x, foot - 14 - row * 24, LogLength, 30, own, (Random(seed + i + 9) - 0.5) * 12));
+        }
+        if (work <= 0.01) return;
+        int flames = Math.Max(2, (int)Math.Round(box.w / (FlameWidth * 0.55)));
+        for (int i = 0; i < flames; i++)
+        {
+            double beat = seconds * (5 + 3 * Random(seed + i)) + i * 2.1, lick = 0.82 + 0.13 * Math.Sin(beat) + 0.08 * Math.Sin(beat * 2.3);
+            double h = box.h * (0.4 + 0.55 * work) * lick * (0.75 + 0.35 * Random(seed + i + 20)), x = box.x + FlameWidth * 0.4 + (box.w - FlameWidth * 0.8) * i / (flames - 1);
+            to.Add(new ScenePiece(((int)beat + i) % 2 == 0 ? ScenePicture.Flame1 : ScenePicture.Flame2, x + Math.Sin(beat * 0.7) * 4, foot - 12 - h / 2, FlameWidth * (0.8 + 0.2 * lick), h,
+                new SceneColour(1, 1, 1, 0.82)));
+        }
+    }
+
+    void Smoke(ViewLayer layer, double work, int seed, List<ScenePiece> to)
+    {
+        if (work <= 0.01) return;
+        ViewBox box = layer.box;
+        SceneColour own = layer.substance == "" ? Soot : colourOf(run.SubstanceOf(layer.substance));
+        int puffs = Math.Max(4, (int)(box.h / 46));
+        for (int i = 0; i < puffs; i++)
+        {
+            double up = Part(seconds * RiseSpeed * (0.8 + 0.4 * work) + (double)i / puffs + 0.08 * Random(seed + i)), size = box.w * (0.65 + 0.5 * up);
+            double x = Middle(box) + (Random(seed + i + 30) - 0.5) * Math.Max(0, box.w - size) + Math.Sin(seconds * 1.7 + i * 2) * box.w * 0.06;
+            to.Add(new ScenePiece(ScenePicture.Puff, x, box.y + box.h * (1 - up), size, size, own.Faded(0.5 * (0.4 + 0.6 * work) * Math.Sin(Math.PI * Math.Min(1, 0.08 + up * 0.92))), i * 60 + seconds * 12));
+        }
+    }
+
+    void Flow(ViewLayer layer, double work, double on, List<ScenePiece> to)
+    {
+        if (work <= 0) return;
+        var path = new List<(double x, double y)>(layer.path.Count);
+        foreach (ViewPoint point in layer.path) path.Add((point.x, point.y));
+        ProcessDevice device = run.DeviceOf(layer.device);
+        SceneColour own = layer.substance != "" ? colourOf(run.SubstanceOf(layer.substance)) : device.From >= 0 ? Mixed(run.Plant.Vessels[device.From], MatterPhase.Gas) : Iron;
+        double length = SchematicRule.Length(path);
+        foreach (double at in SchematicRule.MarkDistances(length, MarkStep, on))
+        {
+            (double x, double y) = SchematicRule.PointAlong(path, at);
+            (double bx, double by) = SchematicRule.PointAlong(path, Math.Max(0, at - 6));
+            (double ax, double ay) = SchematicRule.PointAlong(path, Math.Min(length, at + 6));
+            double ends = Math.Min(1, Math.Min(at, length - at) / 18);
+            to.Add(new ScenePiece(ScenePicture.Mark, x, y, 30, 22, own.Towards(White, 0.45).Faded(0.9 * ends), Math.Atan2(ay - by, ax - bx) * 180 / Math.PI));
+        }
+    }
+
+    void Cracks(ViewLayer layer, List<ScenePiece> to)
+    {
+        double worn = (CracksFrom - run.HealthOf(run.Spec.Part(layer.part))) / CracksFrom;
+        if (worn <= 0) return;
+        double kelvin = layer.vessel == "" ? 300 : run.VesselOf(layer.vessel).Kelvin;
+        to.Add(Whole(ScenePicture.Crack, layer.box, new SceneColour(0.05, 0.04, 0.04).Towards(Orange.Towards(Yellow, 0.35), Glow(kelvin) * 2).Faded(0.6 + 0.4 * worn)));
+    }
+
+    // ---- Small sums ----
+
+    static double Middle(ViewBox box) => box.x + box.w / 2;
+    static double Centre(ViewBox box) => box.y + box.h / 2;
+    static ScenePiece Whole(ScenePicture picture, ViewBox box, SceneColour colour) => new(picture, Middle(box), Centre(box), box.w, box.h, colour);
+    static double Part(double value) => value - Math.Floor(value);
+
+    /// <summary>The same number from 0 to 1 for the same seed, always.</summary>
+    internal static double Random(int seed)
+    {
+        unchecked
+        {
+            uint x = (uint)seed * 2654435761u + 1013904223u;
+            x ^= x >> 15;
+            x *= 2246822519u;
+            x ^= x >> 13;
+            return x / 4294967296.0;
+        }
+    }
+}

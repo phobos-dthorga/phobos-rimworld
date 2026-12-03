@@ -16,6 +16,27 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.424.0] - 2026-12-03 - Draft
+
+The window of a building with a plant in it, for D'thorga Chemistry, which is being built. No building uses it yet. Not yet tested in game.
+
+### Added
+
+- **Look inside a machine at work.** A building with a plant has a button that opens it cut open: the heat glows as hot as it is, stones and liquids stand at their level, flames and
+  smoke follow the fire, marks drift along the pipes as fast as the gas moves, and a worn lining shows its cracks. Beside it are the controls, each reading with its last two days, and the
+  health of every part. It stands still while the game is paused.
+- **A porthole onto the molecules**, opened from that window: a few dozen stand for all there are, in their true shares, faster when hotter. A ring marks each reaction, orange where it gives heat and
+  blue where it takes it.
+
+### For modders
+
+- **A plant's live picture is XML**: a painting with its hollow spaces clear, and a view block on PhobosPlantDef that says what each space and pipe shows. A plant without one has its
+  readings, controls and parts in the window all the same.
+
+### Save compatibility
+
+Safe to add. The window saves nothing.
+
 ## [0.423.0] - 2026-12-03 - Draft
 
 Chemical plants become Defs a building can carry, for D'thorga Chemistry, which is being built. No building uses them yet. Not yet tested in game.
