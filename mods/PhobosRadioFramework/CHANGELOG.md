@@ -24,6 +24,31 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.172.0] - 2026-12-03 - Draft
+
+The big two for the sky, slice 3 of the gear for talking to orbit (the owner, 3 Dec 2026: "Go, pictures included"). Not yet tested in game.
+
+### Added
+
+- **The satellite dish**, three metres across on a 3 × 3 stand: the strongest antenna there is on 70 cm. With an antenna preamplifier it holds a geostationary satellite cleanly on a radio desk's
+  own power, with no amplifier, and it carries the most mail in a pass. On 2 m a tracking beam is a little stronger. After communications satellites; 260 steel, 10 components, 60 W.
+- **The bounce array**: four long beams on one mount, for bouncing weak-signal digital off things in orbit. They may stand lower in the sky than for any other antenna, so more far towns are in
+  reach. 2 m only. It turns by itself to what the best open bounce comes off, and its pane says what that is and whom it reaches. After communications satellites; 320 steel, 10 components, 80 W.
+- **Both are drawn as solid things that turn and tilt**: you see the dish's face or its back, its feed standing out in front, by where the satellite is.
+- **The antenna preamplifier** fits both.
+
+### Changed
+
+- **A tracking mount follows only satellites its antenna can work.** The tracking beams work every band a satellite has, so nothing changes for them.
+
+### Save compatibility
+
+- Safe to add.
+
+### For modders
+
+- A sky mount's head may be a list of parts, discs and rods, drawn as one solid thing; skyGainByBand gives a band its own gain toward the sky.
+
 ## [0.171.0] - 2026-12-03 - Draft
 
 Towns do things of their own accord: they write first, disagree, and give up waiting (slice J5 of joint research). Needs D'thorga Framework 0.419.0. Not yet tested in game.

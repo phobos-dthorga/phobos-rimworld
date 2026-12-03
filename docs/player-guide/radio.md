@@ -72,6 +72,7 @@ standing orders too. Radar does not pack up.
 | Linear amplifier, heavy linear amplifier | 21 kg, 43 kg | |
 | Sky antenna, large sky antenna | 8 kg, 21 kg | Antenna preamplifier 6 kg |
 | Tracking beam, heavy tracking beam | 52 kg, 124 kg | Antenna preamplifier 6 kg |
+| Satellite dish, bounce array | 136 kg, 166 kg | Antenna preamplifier 6 kg |
 
 ### Which coax to lay (from 0.157.0)
 
@@ -1069,7 +1070,7 @@ beneath it; further out it is too low in the sky.
 
 **What you build decides what you can reach in orbit.** Real upright antennas hear along the ground, and the more they gain there, the less they hear overhead.
 
-**If you already have satellites, your reach changed with this version**: a tall mast is weak toward one high overhead, and **only a tracking beam holds a geostationary one**. Build one,
+**If you already have satellites, your reach changed with this version**: a tall mast is weak toward one high overhead, and **only a tracking beam or a satellite dish holds a geostationary one**. Build one,
 or set **How fast a data link runs** to **One speed** to have it as before.
 
 | Antenna | Along the ground | Toward the sky | Good for |
@@ -1079,17 +1080,22 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 | **Sky antenna** | Very little | Good high up, less when low | Every low satellite. Very cheap, and needs no power |
 | **Large sky antenna** | Very little | Good over the whole sky | Low satellites from soon after they rise until they set, so more mail in each pass. No power |
 | **Tracking beam** (2 × 2, 30 W) | Very little | Strong: it follows each satellite | 70 cm from horizon to horizon; **it just holds a geostationary satellite** |
-| **Heavy tracking beam** (3 × 3, 60 W) | Very little | **The best**: twice as strong again | **A geostationary satellite with strength to spare**, and more bounces |
+| **Heavy tracking beam** (3 × 3, 60 W) | Very little | Twice as strong again | **A geostationary satellite with strength to spare**, and more bounces |
+| **Satellite dish** (3 × 3, 60 W; from 0.172.0) | Very little | **The best on 70 cm**; on 2 m a little weaker than a tracking beam | A geostationary satellite **cleanly, with no amplifier**; the most mail in each pass |
+| **Bounce array** (3 × 3, 80 W; from 0.172.0) | Very little | **The best on 2 m; nothing on 70 cm** | [Bounces](#bouncing-off-objects-in-orbit-from-01320) off things lower in the sky, so more of the world |
 
-- **What they need**: the sky antennas, **local radio**; the tracking beam, **software radio**; the heavy one, **communications satellites**. All four are in the radio tab, after
+- **What they need**: the sky antennas, **local radio**; the tracking beam, **software radio**; the heavy one, the dish and the array, **communications satellites**. All six are in the radio tab, after
   the mast, and pack up as other antennas do.
 
 - **Build one for the ground and one for the sky, on the same coax.** A station uses whichever is best for each call by itself.
-- **The geostationary satellite needs a tracking beam.** A mast, a whip or a sky antenna does not reach it. With the light beam keep the cable short, or fit the antenna preamplifier
+- **The geostationary satellite needs a tracking beam or a dish.** A mast, a whip or a sky antenna does not reach it. With the light beam keep the cable short, or fit the antenna preamplifier
   and an amplifier; the heavy one has room to spare.
-- **A tracking beam follows the satellite that carries your mail first**, then the highest one, and rests on a geostationary one between passes. Select it to see what it follows.
+- **Dish or heavy beam?** The dish for 70 cm, which the geostationary and linear satellites use. The heavy beam if one antenna must do both bands. **Fit the dish an antenna preamplifier**:
+  it is what makes it clean without an amplifier.
+- **You see the dish's face or its back, by where its satellite stands.** Its back shows only when the satellite is low in the north.
+- **A tracking beam or a dish follows the satellite that carries your mail first**, then the highest one, and rests on a geostationary one between passes. Select it to see what it follows.
   Without power, or under a roof, it hears next to nothing.
-- **The antenna preamplifier** (an upgrade for all four, and from 0.167.0 for both ground-planes and the mast too) boosts what arrives before the cable weakens it, so the antenna can stand
+- **The antenna preamplifier** (an upgrade for all six, and from 0.167.0 for both ground-planes and the mast too) boosts what arrives before the cable weakens it, so the antenna can stand
   far from your machines. It helps most on 70 cm. It takes the place of the desk's preamplifier; the two do not add up. **It gains nothing beside a loud machine**, whose noise arrives
   with the signal, and sending still loses what the cable takes.
 - **Hand-helds lose little**: whoever holds one tilts it at the satellite. Aircraft have an antenna of their own for it.
@@ -1426,7 +1432,9 @@ nearer: you need a lot of signal, because so little comes back.
 - **What you need**: a station with the **digital interface** upgrade (weak-signal digital) on a band that reaches orbit (VHF and up),
   and a lot of signal: the **400 W heavy linear amplifier**, the **longer collinear** on a mast and a short cable. The Yagi beam does not help: it is for HF, and a bounce is made on
   VHF and up. **A town turns its own beam up at what you both see** (from 0.155.0), which helps most. A [tracking beam](#antennas-for-the-sky-from-01630) makes
-  bounces easy, the heavy one most of all.
+  bounces easy, the heavy one more so.
+- **The bounce array** (from 0.172.0) is built for this. It gives 3 dB more than the heavy beam each way, so with 400 W an object may stand about 35 degrees up at both ends, where a light
+  tracking beam needs about 50. **It works on 2 m only**, and still wants an amplifier. It turns to whatever the best open bounce comes off; select it to see what, and whom it reaches.
 - **What you bounce off**: with **Odyssey**, the asteroids, stations and wrecks in orbit (big, and they stay put over the world, so a
   bounce off one holds while both ends see it); and **your own satellites** (small, and moving, so only in short passes and only with
   very good kit). Both ends must see the object at least 5° above their horizon.

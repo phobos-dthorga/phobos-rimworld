@@ -1,0 +1,24 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishBack.png",
+  "source": "assets/phobos-radio/generated/sky-heads/SatelliteDishBack-1.png",
+  "source_sha256": "6f966cc7013ab0ab430e25501dce49f299cfd8fd0ff923cfd22229f62bc1081d",
+  "target_sha256": "1c59751d8072156c71ee20d0cad59f33587ba94aa2ff240f9222859745211cb3",
+  "size": [
+    384,
+    384
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": null,
+  "holes": [],
+  "centre": [
+    358,
+    358
+  ],
+  "ai_off": true,
+  "white_left": [],
+  "date": "2026-12-03T12:49:18",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

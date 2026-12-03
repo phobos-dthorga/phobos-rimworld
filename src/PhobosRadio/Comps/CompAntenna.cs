@@ -45,6 +45,9 @@ public class CompProperties_Antenna : CompProperties
     public float? skyGainDbi;
     /// <summary>How much less such an antenna hears at the horizon than overhead, in dB; 0 for one that is turned to what it hears.</summary>
     public float skyEdgeLossDb;
+    /// <summary>Its gain toward the sky on bands where it differs (Radio 0.172.0: a dish gathers far more on 70 cm than on 2 m); the others take
+    /// <see cref="skyGainDbi"/>.</summary>
+    public List<BandGain> skyGainByBand = new();
 
     public bool LooksUp => skyGainDbi != null;
 
@@ -63,6 +66,8 @@ public class CompProperties_Antenna : CompProperties
         if (bands.Count == 0) yield return $"{parentDef.defName}: CompProperties_Antenna needs at least one band";
         if (heightMetres <= 0) yield return $"{parentDef.defName}: heightMetres must be positive";
         if (skyEdgeLossDb < 0) yield return $"{parentDef.defName}: skyEdgeLossDb must not be below 0";
+        if (skyGainByBand.Count > 0 && skyGainDbi == null) yield return $"{parentDef.defName}: skyGainByBand differs from skyGainDbi, and there is none";
+        if (skyGainByBand.Exists(entry => entry.band == null)) yield return $"{parentDef.defName}: an entry of skyGainByBand names no band";
     }
 }
 

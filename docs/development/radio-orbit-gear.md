@@ -2,7 +2,8 @@
 
 **Status (3 Dec 2026):** slice 1 (SG1 to SG5) is **in the game since Radio Framework 0.163.0**
 ([as built](#slice-1-as-built-radio-framework-01550-and-01630-3-dec-2026)), with the sky antenna and the tracking beam in two models each. **Slice 2 (SG6 to SG8) is built in 0.169.0**, the manpack and the dome in the game since 0.170.0 ([as built](#slice-2-as-built-radio-framework-01690-framework-04180-vehicles-01400-3-dec-2026)).
-SG9 to SG15 are designed and wanted soon; none is built. Nothing is tested in game.
+**Slice 3 (SG9 and SG11) is in the game since 0.172.0** ([as built](#slice-3-as-built-radio-framework-01720-3-dec-2026)); SG10, better coax, was built in 0.157.0 in three grades
+([machine noise](radio-machine-noise.md)). SG12 to SG15 are designed and wanted soon; none is built. Nothing is tested in game.
 
 The owner, 3 Dec 2026: **"We need gear/upgrades/equipment/etc that makes it easier to talk with orbital bodies!"** Then, to the agent's ten
 suggestions and its question whether antennas should hear differently overhead: **"I want all of these built! Regarding your question on
@@ -248,6 +249,36 @@ picture of the vehicle there is still open.
 
 **Tests in game**: rows 1132 to 1137 of the [test pass](in-game-test-pass.md).
 
+## Slice 3 as built (Radio Framework 0.172.0, 3 Dec 2026)
+
+The owner: **"Go, pictures included"** [O]. **SG10 was already there**: low-loss coax and two hardlines came in 0.157.0.
+
+| Part | Where | How it works |
+| --- | --- | --- |
+| The satellite dish (SG9) | `SkyGear/Defs/SkyGear.xml`, `PhobosRadio_SatelliteDish` | 3 × 3, 60 W, 260 steel, 10 components, after communications satellites. 20 dBi on 70 cm and 10.6 on 2 m; a test holds both to the formula for 3 m at 55% |
+| The bounce array (SG11) | `PhobosRadio_BounceArray` | 3 × 3, 80 W, 320 steel, 10 components, same research. 18 dBi, 2 m only |
+| A gain toward the sky by band | `skyGainByBand` on the antenna; `RadioEndpoint.PatternOn` | Read in the one place every link to orbit reads a gain by height |
+| A head seen as a solid thing | `Physics/SkySolid.cs`; `SkyPart` and `CompSkyMount.DrawParts` | Discs and rods with places of their own on the head. Each is turned, tilted and laid on the map's slant (`SkyAim.Slant`), the nearer over the farther. A disc shows its face or its back; one seen edge-on keeps an eighth of its width |
+| What the array follows | `SkyMounts.Target`, `followsBounces` | What the best open bounce comes off (`RadioEme.Open`); with none, a satellite that works 2 m |
+| What any mount follows | `SkyMounts.Works` | Only a satellite with a band its antenna has, so the array never rests on one it cannot hear |
+
+- **With an antenna preamplifier the dish has 15 to 19 dB to spare** to the geostationary satellite 40° up on a desk's 25 W through 20 m of ordinary coax, by a test on the shipped Defs. 15 is clean.
+- **On 2 m the dish is weaker than either tracking beam**, as a real one of its size is. That is the dish's price, beside its cost.
+- **Costs, work, weights, power, paces and the research** are all [A], and so is one stand for both buildings.
+
+**Cost to run** (by reading the code; not measured): while on screen, one mesh and a few sums a frame for each part: **seven for the dish, eight for the array**. What to follow, once a rare tick
+for a map and a kind of mount. The array asks for the open bounces, which are worked out once a game hour for a home, whether or not its pane is open. **Nothing runs every tick.**
+
+**Pictures** [O: about US$0.24]: `assets/phobos-radio/requests/orbit-gear-3-paid.json`; **US$0.148 was spent**. The dish's face and back are two halves of one picture, so they match, at two tries.
+The stand had one try, as the run stopped at its cap. The array's beams are put together from the picked heavy tracking beam, and the tubes and the dish's feed are drawn by script
+(`assets/phobos-radio/compose_sky_heads.py`), for nothing. The script also draws both heads as the game does (`--preview`).
+**The owner's answers, 3 Dec 2026, by card** [O]. Which dish? **Try 1 (the agent's lean)**; try 2. The array as it looks? **Yes, use it (the agent's lean)**; yes, but with a stand of its own, for about
+US$0.06 more; a note on the Picks page.
+
+**Risk**: none beyond their own cost. **No setting was added.**
+
+**Tests in game**: rows 1161 to 1163 of the [test pass](in-game-test-pass.md).
+
 ## Where it goes in the code
 
 | Part | Where | Note |
@@ -283,8 +314,7 @@ picture of the vehicle there is still open.
 ## Art
 
 **The tracking beam's and the sky antenna's pictures are made and in the game** (0.163.0). In-world art is paid, on the owner's word. The manpack's and the dome's are made
-(slice 2). The dish, array and big satellite each need a picture, at about US$0.12 for two tries: **about US$0.36 for the three**. The beam, dish and array need the part that turns apart from its stand. **Those
-three are not yet approved.**
+(slice 2). The dish's and the array's are made (slice 3). **The big satellite (SG12) still needs one**, at about US$0.12 for two tries, not yet approved.
 
 ## Choices
 

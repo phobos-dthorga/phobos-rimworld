@@ -226,6 +226,242 @@
     </comps>
   </ThingDef>
 
+  <!--
+    The big two (Radio 0.172.0, slice 3: SG9 and SG11). The dish's gain is its size's: 3 m across, gathering 55% of what falls on it (the usual share), so
+    20 dBi at 440 MHz and 10.6 at 146. The array's 18 dBi [authored] is four beams of about 12 dBi, each doubling of their number adding 3 dB less what the cables
+    between them lose. Both heads are drawn as solid things of discs and rods (CompSkyMount, Phobos.Radio.Physics.SkySolid); places along the head's own right, up
+    and ahead, in cells. They share one stand. Costs, work, weight, power and paces are authored.
+  -->
+  <ThingDef ParentName="PhobosRadio_AntennaBase">
+    <defName>PhobosRadio_SatelliteDish</defName>
+    <label>satellite dish</label>
+    <description>A dish three metres across on a mount that turns and tilts. On 70 cm it is the strongest antenna there is: with an antenna preamplifier it holds a satellite that stands still far above cleanly on a desk's own power, with no amplifier, and it carries the most mail in a pass. On 2 m a dish this small is weaker than a tracking beam. It follows each of your satellites by itself. Along the ground it hears little, so keep another antenna for that. Needs power and open sky. Connect it to a station with coax.</description>
+    <tickerType>Rare</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/SkyGear/SatelliteDishStand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+      <shadowData>
+        <volume>(2.2,0.8,2.2)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(3,3)</size>
+    <fillPercent>0.4</fillPercent>
+    <pathCost>50</pathCost>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>380</MaxHitPoints>
+      <WorkToBuild>6800</WorkToBuild>
+      <Flammability>0.2</Flammability>
+      <Mass>136</Mass>
+    </statBases>
+    <costList>
+      <Steel>260</Steel>
+      <ComponentIndustrial>10</ComponentIndustrial>
+    </costList>
+    <building>
+      <uninstallWork>1800</uninstallWork>
+    </building>
+    <uiIconPath>Phobos/Radio/Things/SkyGear/SatelliteDishIcon</uiIconPath>
+    <uiOrder>2113.5</uiOrder>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <researchPrerequisites Inherit="False">
+      <li>PhobosRadio_Satellites</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>60</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Radio.CompProperties_Antenna">
+        <bands>
+          <li>PhobosRadio_VHF</li>
+          <li>PhobosRadio_UHF</li>
+        </bands>
+        <gainDbi>-6</gainDbi>
+        <heightMetres>5</heightMetres>
+        <skyGainDbi>20</skyGainDbi>
+        <skyGainByBand>
+          <li><band>PhobosRadio_VHF</band><gainDbi>10.6</gainDbi></li>
+        </skyGainByBand>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_SkyMount">
+        <headOffset>(0,0,0.35)</headOffset>
+        <degreesPerTick>0.25</degreesPerTick>
+        <parts>
+          <li>
+            <texPath>Phobos/Radio/Things/SkyGear/SkyTube</texPath>
+            <width>0.5</width>
+            <from>(0,0,-0.55)</from>
+            <to>(0,0,-0.05)</to>
+          </li>
+          <li>
+            <kind>Disc</kind>
+            <texPath>Phobos/Radio/Things/SkyGear/SatelliteDishFace</texPath>
+            <backTexPath>Phobos/Radio/Things/SkyGear/SatelliteDishBack</backTexPath>
+            <width>3</width>
+            <at>(0,0,0)</at>
+          </li>
+          <li>
+            <texPath>Phobos/Radio/Things/SkyGear/SkyTube</texPath>
+            <width>0.11</width>
+            <from>(1.31,0,0)</from>
+            <to>(0,0,1.15)</to>
+          </li>
+          <li>
+            <texPath>Phobos/Radio/Things/SkyGear/SkyTube</texPath>
+            <width>0.11</width>
+            <from>(-1.31,0,0)</from>
+            <to>(0,0,1.15)</to>
+          </li>
+          <li>
+            <texPath>Phobos/Radio/Things/SkyGear/SkyTube</texPath>
+            <width>0.11</width>
+            <from>(0,1.31,0)</from>
+            <to>(0,0,1.15)</to>
+          </li>
+          <li>
+            <texPath>Phobos/Radio/Things/SkyGear/SkyTube</texPath>
+            <width>0.11</width>
+            <from>(0,-1.31,0)</from>
+            <to>(0,0,1.15)</to>
+          </li>
+          <li>
+            <kind>Disc</kind>
+            <texPath>Phobos/Radio/Things/SkyGear/SatelliteDishFeed</texPath>
+            <width>0.42</width>
+            <at>(0,0,1.15)</at>
+          </li>
+        </parts>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_FeedlinePort">
+        <pipeNet>PhobosRadio_FeedlineNet</pipeNet>
+      </li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_AntennaBase">
+    <defName>PhobosRadio_BounceArray</defName>
+    <label>bounce array</label>
+    <description>Four long beams for 2 m, side by side and one pair above the other, on a heavy mount. It is built to bounce weak-signal digital off things in orbit, and with it they may stand lower in the sky than for any other antenna, so more of the planet is in reach. It turns by itself to whatever the best bounce comes off, and follows satellites on 2 m when there is none. It does nothing on 70 cm, and along the ground it hears little. An amplifier helps it a great deal. Needs power and open sky. Connect it to a station with coax.</description>
+    <tickerType>Rare</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/SkyGear/SatelliteDishStand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+      <shadowData>
+        <volume>(2.2,0.8,2.2)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(3,3)</size>
+    <fillPercent>0.4</fillPercent>
+    <pathCost>50</pathCost>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <statBases>
+      <MaxHitPoints>360</MaxHitPoints>
+      <WorkToBuild>7600</WorkToBuild>
+      <Flammability>0.2</Flammability>
+      <Mass>166</Mass>
+    </statBases>
+    <costList>
+      <Steel>320</Steel>
+      <ComponentIndustrial>10</ComponentIndustrial>
+    </costList>
+    <building>
+      <uninstallWork>2000</uninstallWork>
+    </building>
+    <uiIconPath>Phobos/Radio/Things/SkyGear/BounceArrayIcon</uiIconPath>
+    <uiOrder>2113.6</uiOrder>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <researchPrerequisites Inherit="False">
+      <li>PhobosRadio_Satellites</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>80</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Radio.CompProperties_Antenna">
+        <bands>
+          <li>PhobosRadio_VHF</li>
+        </bands>
+        <gainDbi>-6</gainDbi>
+        <heightMetres>6</heightMetres>
+        <skyGainDbi>18</skyGainDbi>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_SkyMount">
+        <headOffset>(0,0,0.35)</headOffset>
+        <degreesPerTick>0.2</degreesPerTick>
+        <followsBounces>true</followsBounces>
+        <parts>
+          <li>
+            <texPath>Phobos/Radio/Things/SkyGear/SkyTube</texPath>
+            <width>0.24</width>
+            <from>(-1.05,0,0)</from>
+            <to>(1.05,0,0)</to>
+          </li>
+          <li>
+            <texPath>Phobos/Radio/Things/SkyGear/SkyTube</texPath>
+            <width>0.42</width>
+            <from>(-0.28,0,0.01)</from>
+            <to>(0.28,0,0.01)</to>
+          </li>
+          <li>
+            <texPath>Phobos/Radio/Things/SkyGear/SkyTube</texPath>
+            <width>0.2</width>
+            <from>(-1.05,-0.85,0)</from>
+            <to>(-1.05,0.85,0)</to>
+          </li>
+          <li>
+            <texPath>Phobos/Radio/Things/SkyGear/SkyTube</texPath>
+            <width>0.2</width>
+            <from>(1.05,-0.85,0)</from>
+            <to>(1.05,0.85,0)</to>
+          </li>
+          <li>
+            <texPath>Phobos/Radio/Things/SkyGear/BounceBeam</texPath>
+            <width>1.45</width>
+            <from>(-1.05,-0.85,-2.15)</from>
+            <to>(-1.05,-0.85,2.15)</to>
+            <shortest>0.45</shortest>
+          </li>
+          <li>
+            <texPath>Phobos/Radio/Things/SkyGear/BounceBeam</texPath>
+            <width>1.45</width>
+            <from>(-1.05,0.85,-2.15)</from>
+            <to>(-1.05,0.85,2.15)</to>
+            <shortest>0.45</shortest>
+          </li>
+          <li>
+            <texPath>Phobos/Radio/Things/SkyGear/BounceBeam</texPath>
+            <width>1.45</width>
+            <from>(1.05,-0.85,-2.15)</from>
+            <to>(1.05,-0.85,2.15)</to>
+            <shortest>0.45</shortest>
+          </li>
+          <li>
+            <texPath>Phobos/Radio/Things/SkyGear/BounceBeam</texPath>
+            <width>1.45</width>
+            <from>(1.05,0.85,-2.15)</from>
+            <to>(1.05,0.85,2.15)</to>
+            <shortest>0.45</shortest>
+          </li>
+        </parts>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_FeedlinePort">
+        <pipeNet>PhobosRadio_FeedlineNet</pipeNet>
+      </li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+    </comps>
+  </ThingDef>
+
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeAntennaPreamp</defName>
     <label>antenna preamplifier</label>
@@ -235,6 +471,8 @@
       <li>PhobosRadio_SkyAntennaLarge</li>
       <li>PhobosRadio_TrackingBeam</li>
       <li>PhobosRadio_TrackingBeamHeavy</li>
+      <li>PhobosRadio_SatelliteDish</li>
+      <li>PhobosRadio_BounceArray</li>
     </buildings>
     <costList>
       <Steel>10</Steel>

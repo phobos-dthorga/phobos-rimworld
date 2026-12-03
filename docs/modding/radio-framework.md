@@ -95,6 +95,10 @@ Everything is a Def:
   Give such a fitting a `Phobos.VehicleSystems.PhobosFittingPictureExtension` too, so it shows on the vehicle.
 - `Phobos.Radio.CompProperties_SkyMount` (0.155.0) beside it turns and tilts the antenna across the sky: `headTexPath` (a picture pointing up, turned about its middle),
   `headDrawSize`, `headOffset` and `degreesPerTick`. With a power comp, it needs power to hear the sky. `tickerType` Rare.
+- **A head drawn as a solid thing** (0.172.0): `parts` in place of `headTexPath`, a list of discs and rods the game turns, tilts and lays over each other. A place is `(right, up, ahead)` of where
+  the head turns, in cells. A **Disc** has `at`, `width`, `texPath`, `backTexPath` (its picture from behind) and `frontOnly`; a **Rod** has `from`, `to`, `width`, `texPath` (its top at `to`) and
+  `shortest`, the least share of its length it is drawn at. The satellite dish and the bounce array in `SkyGear.xml` are the examples. `followsBounces` points it at what the best bounce comes off.
+- **`skyGainByBand`** (0.172.0) beside `skyGainDbi` gives a band a gain of its own toward the sky, as `gainByBand` does along the ground: a dish gathers far more on 70 cm than on 2 m.
 - `Phobos.Radio.CompProperties_Amplifier` (`gainDb`, `ratedOutputWatts`, `lossDb`) plus `CompProperties_FeedlinePort` and a power
   comp, on an amplifier building (0.5.0): it counts for an antenna only when the cable path from the station passes through it.
 - Three `DefModExtension`s:

@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishStand.png",
+  "source": "assets/phobos-radio/generated/sky-dish-stand/sky-dish-stand-1.png",
+  "source_sha256": "171b2dc1665b2d2d647f74796188df50ca66e8b57bccc460a0352948ec990321",
+  "target_sha256": "291e2a747e1e8084c345a096287ed98103c8bc2a7a1b4b92fd7b645120445831",
+  "size": [
+    384,
+    384
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "171b2dc1665b2d2d647f74796188df50ca66e8b57bccc460a0352948ec990321",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-03T12:45:34",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

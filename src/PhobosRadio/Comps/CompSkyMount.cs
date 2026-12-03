@@ -3,10 +3,43 @@ using Phobos.Framework.Effects;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 
 namespace Phobos.Radio;
+
+/// <summary>What a part of a head is: a round plate across the way it looks, or a straight part between two places of it.</summary>
+public enum SkyPartKind { Disc, Rod }
+
+/// <summary>
+/// One part of a head drawn as a solid thing (Radio 0.172.0; docs/development/radio-orbit-gear.md, SG9 and SG11). Its places are the head's own: to its right, up
+/// it and ahead of it, in cells, from where it turns.
+/// </summary>
+public class SkyPart
+{
+    public SkyPartKind kind = SkyPartKind.Rod;
+    public string texPath = "";
+    /// <summary>A disc's picture from behind; none shows the same from both sides.</summary>
+    public string? backTexPath;
+    /// <summary>How wide its picture is drawn, in cells: a disc's across, a rod's from side to side.</summary>
+    public float width = 0.1f;
+    /// <summary>A disc's middle.</summary>
+    public Vector3 at = Vector3.zero;
+    /// <summary>A disc that is hidden when the head is seen from behind.</summary>
+    public bool frontOnly;
+    /// <summary>A rod's ends. Its picture's top is at the second.</summary>
+    public Vector3 from = Vector3.zero, to = Vector3.zero;
+    /// <summary>The least share of its length a rod is drawn at, for one seen end-on.</summary>
+    public float shortest;
+
+    Material? front, back;
+
+    /// <summary>Its picture, from either side.</summary>
+    public Material Picture(bool behind) => behind && backTexPath != null
+        ? back ??= MaterialPool.MatFrom(backTexPath, ShaderDatabase.Cutout)
+        : front ??= MaterialPool.MatFrom(texPath, ShaderDatabase.Cutout);
+}
 
 /// <summary>
 /// A mount that turns and tilts an antenna across the sky (Radio 0.155.0; docs/development/radio-orbit-gear.md, SG2). The antenna comp beside it says what it
@@ -21,24 +54,38 @@ public class CompProperties_SkyMount : CompProperties
     public Vector3 headOffset = Vector3.zero;
     /// <summary>How fast it turns and tilts, in degrees a tick, for looks: a link takes it as pointed.</summary>
     public float degreesPerTick = 0.4f;
+    /// <summary>The head as a solid thing of discs and rods (Radio 0.172.0), in place of <see cref="headTexPath"/>.</summary>
+    public List<SkyPart> parts = new();
+    /// <summary>It is built for bounces: it follows what the best open one comes off, and satellites only between them (Radio 0.172.0).</summary>
+    public bool followsBounces;
 
     public CompProperties_SkyMount() => compClass = typeof(CompSkyMount);
+
+    public override IEnumerable<string> ConfigErrors(ThingDef parentDef)
+    {
+        foreach (string error in base.ConfigErrors(parentDef)) yield return error;
+        if (parts.Exists(part => part.texPath.NullOrEmpty())) yield return $"{parentDef.defName}: a part of a sky mount's head has no texPath";
+        if (parts.Exists(part => part.width <= 0f)) yield return $"{parentDef.defName}: a part of a sky mount's head has no width";
+    }
 }
 
-/// <summary>What a mount follows, and whether it is up now.</summary>
-public sealed record SkyTarget(WorldObject_PhobosSatellite Satellite, bool Up, int RisesInTicks);
+/// <summary>What a mount follows: something in orbit, how high, whether it stands still in the sky, whether it is up now, and, where a bounce comes off it, whom
+/// the bounce reaches.</summary>
+public sealed record SkyTarget(WorldObject Object, string Label, double HeightMetres, bool Still, bool Up, int RisesInTicks, string? BounceTo = null);
 
 /// <summary>
 /// The turning mount of a tracking beam: it follows the satellite that passes over, the one with this home's mail first, then rests on a geostationary one, or
 /// waits where the next one rises. Without power it stays as it is, and its antenna hears only what its sides do.
 /// <para>A link to any satellite takes the beam as pointed at it [simplification]: a real one serves one satellite at a time.</para>
-/// <para>Cost: what to follow, once a rare tick for a map with one; the aim's few sines and one mesh a frame, only while it is on screen.</para>
+/// <para>Cost: what to follow, once a rare tick for a map and a kind of mount; the aim's few sines and one mesh a frame, only while it is on screen. A head of
+/// parts is one mesh and a few sums for each (seven for the dish, eight for the bounce array).</para>
 /// </summary>
 public class CompSkyMount : ThingComp
 {
     /// <summary>How high above the horizon it waits for a satellite to rise, in degrees.</summary>
     const float WaitingDegrees = 5f;
-    const float CloseDegrees = 4f;
+    /// <summary>How far each part of a head lies above the one behind it: far less than the game's own layers are apart.</summary>
+    const float PartStep = 0.004f;
 
     CompPowerTrader? power;
     Material? headMat;
@@ -65,17 +112,22 @@ public class CompSkyMount : ThingComp
     public override void CompTickRare()
     {
         base.CompTickRare();
-        if (!HasPower || SkyMounts.Target(parent.Map) is not { Up: true } target) return;
-        string kind = target.Satellite.Geostationary ? "geostationary" : "passing";
+        if (!HasPower || SkyMounts.Target(this) is not { Up: true } target) return;
+        string kind = target.BounceTo != null ? "bounce" : target.Still ? "geostationary" : "passing";
         if (!Seen.Wants("radio.sky-mount", parent, kind)) return;
-        (float at, float high) = SkyMounts.AimAt(parent.Map.Tile, target.Satellite);
-        Seen.Note("radio.sky-mount", parent, target.Satellite.Label, kind,
+        (float at, float high) = SkyMounts.AimAt(parent.Map.Tile, target);
+        Seen.Note("radio.sky-mount", parent, target.Label, kind,
             new[] { new KeyValuePair<string, double>("bearing", at), new KeyValuePair<string, double>("elevation", high) });
     }
 
     public override void PostDraw()
     {
         base.PostDraw();
+        if (Props.parts.Count > 0)
+        {
+            DrawParts();
+            return;
+        }
         if (Props.headTexPath.NullOrEmpty()) return;
         headMat ??= MaterialPool.MatFrom(Props.headTexPath, ShaderDatabase.Cutout);
         (float at, float high) = Turn();
@@ -87,24 +139,60 @@ public class CompSkyMount : ThingComp
             new Vector3(Props.headDrawSize.x, 1f, Props.headDrawSize.y * Mathf.Max(0.35f, (float)length))), headMat, 0);
     }
 
+    /// <summary>One frame's parts, the farthest first. Shared, as drawing is on one thread.</summary>
+    static readonly List<(SkyPlate Plate, Material Picture, bool Turned)> drawn = new();
+
+    /// <summary>Its head's parts as they show from here, the nearer over the farther.</summary>
+    void DrawParts()
+    {
+        (float at, float high) = Turn();
+        var head = new SkySolid(at, high);
+        drawn.Clear();
+        foreach (SkyPart part in Props.parts)
+        {
+            SkyPlate plate = part.kind == SkyPartKind.Disc ? head.Disc(part.at.x, part.at.y, part.at.z, part.width)
+                : head.Rod(part.from.x, part.from.y, part.from.z, part.to.x, part.to.y, part.to.z, part.width, part.shortest);
+            bool behind = part.kind == SkyPartKind.Disc && plate.Area > 0;
+            if (behind && part.frontOnly) continue;
+            int place = drawn.Count;
+            while (place > 0 && drawn[place - 1].Plate.Near > plate.Near) place--;
+            // A picture seen from its front would be a mirror image as the head's own sides run, so its right is turned round.
+            drawn.Insert(place, (plate, part.Picture(behind), plate.Area < 0));
+        }
+        Vector3 middle = parent.DrawPos + Props.headOffset;
+        float height = AltitudeLayer.BuildingOnTop.AltitudeFor();
+        for (int i = 0; i < drawn.Count; i++)
+        {
+            (SkyPlate plate, Material picture, bool turned) = drawn[i];
+            float right = turned ? -1f : 1f;
+            var matrix = Matrix4x4.identity;
+            matrix.SetColumn(0, new Vector4((float)plate.RightX * right, 0f, (float)plate.RightY * right, 0f));
+            matrix.SetColumn(2, new Vector4((float)plate.TopX, 0f, (float)plate.TopY, 0f));
+            matrix.SetColumn(3, new Vector4(middle.x + (float)plate.X, height + i * PartStep, middle.z + (float)plate.Y, 1f));
+            Graphics.DrawMesh(MeshPool.plane10, matrix, picture, 0);
+        }
+    }
+
     /// <summary>Where it points as drawn now: turned and tilted toward what it follows, its bearing and its height in degrees.</summary>
     (float Bearing, float Elevation) Turn()
     {
         // One that never had anything to follow rests where its own number says, so a row of them does not stand in step.
-        if (!HasPower || SkyMounts.Target(parent.Map) is not { } target) return (bearing.Rest(parent.thingIDNumber * 37f), elevation.Rest(WaitingDegrees));
-        (float at, float high) = target.Up ? SkyMounts.AimAt(parent.Map.Tile, target.Satellite) : (SkyMounts.RisesAt(parent.Map.Tile, target), WaitingDegrees);
+        if (!HasPower || SkyMounts.Target(this) is not { } target) return (bearing.Rest(parent.thingIDNumber * 37f), elevation.Rest(WaitingDegrees));
+        (float at, float high) = target.Up ? SkyMounts.AimAt(parent.Map.Tile, target) : (SkyMounts.RisesAt(parent.Map.Tile, target), WaitingDegrees);
         return (bearing.Follow(parent, at, Props.degreesPerTick), elevation.Follow(parent, high, Props.degreesPerTick));
     }
 
     public override string CompInspectStringExtra()
     {
         if (!parent.Spawned || parent.Faction is not { IsPlayer: true } || !HasPower) return string.Empty;
-        if (SkyMounts.Target(parent.Map) is not { } target) return "PhobosRadioSky_NothingPasses".Translate().Resolve();
-        NamedArgument call = target.Satellite.Label.Named("CALL");
+        if (SkyMounts.Target(this) is not { } target)
+            return (Props.followsBounces ? "PhobosRadioSky_NoBounce" : "PhobosRadioSky_NothingPasses").Translate().Resolve();
+        NamedArgument call = target.Label.Named("CALL");
         if (!target.Up) return "PhobosRadioSky_Waiting".Translate(call, target.RisesInTicks.ToStringTicksToPeriod().Named("TIME")).Resolve();
-        (float at, float high) = SkyMounts.AimAt(parent.Map.Tile, target.Satellite);
-        return (target.Satellite.Geostationary ? "PhobosRadioSky_RestsOn" : "PhobosRadioSky_Follows").Translate(call, RadarWarning.CompassOf(at).Named("DIRECTION"),
-            high.ToString("0").Named("DEGREES")).Resolve();
+        (float at, float high) = SkyMounts.AimAt(parent.Map.Tile, target);
+        NamedArgument direction = RadarWarning.CompassOf(at).Named("DIRECTION"), degrees = high.ToString("0").Named("DEGREES");
+        if (target.BounceTo is { } far) return "PhobosRadioSky_BouncesOff".Translate(call, direction, degrees, far.Named("PLACE")).Resolve();
+        return (target.Still ? "PhobosRadioSky_RestsOn" : "PhobosRadioSky_Follows").Translate(call, direction, degrees).Resolve();
     }
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()

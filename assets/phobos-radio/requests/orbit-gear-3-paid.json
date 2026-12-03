@@ -1,0 +1,54 @@
+[
+ {
+  "name": "sky-dish-views",
+  "title": "Satellite dish, its reflector from the front and from behind (PhobosRadio_SatelliteDish)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Microwave/DishHead.png",
+    "role": "our approved microwave dish from the same game, seen from above: match its outline weight, shading, palette and finish only; do not copy its shape or its view"
+   }
+  ],
+  "art_plan": {
+   "item": "the satellite dish's reflector, two views in one picture so they match; the game draws it tilted as a real disc, its front or its back showing (docs/development/radio-orbit-gear.md, SG9)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishFace.png",
+   "size": "a 3 m dish drawn at about 3 cells; requested at 1536 x 1024, a view in each half",
+   "why": "part of a building in the game world, so the paid service; approved by the owner on 3 Dec 2026 (\"Go, pictures included\"), about US$0.24 for slice 3",
+   "note": "each disc must be a perfect circle in the middle of its half. The feed and its three struts are drawn by the game, so neither view has them. The right half ships as SkyGear/SatelliteDishBack.png"
+  },
+  "prompt": "TWO SEPARATE FLAT VIEWS OF ONE OBJECT, side by side on one landscape canvas, like a technical model sheet. Each view is straight on, with no perspective and no tilt, so the object is a PERFECT CIRCLE in both.\n\nCreate ORIGINAL game sprites of the round reflector of a three-metre satellite dish in a hard-scrabble frontier colony. Image 1 is our approved small dish from the same game: match its outline weight, shading, palette and finish only.\n\nLEFT HALF: the dish's FRONT, looked at straight into the bowl. A perfect circle, its centre at the centre of the left half. A smooth off-white shallow bowl made of twelve equal wedge panels with thin dark seams running from the centre to the rim, softly shaded so it plainly curves inwards: darker towards the centre, a light band near the rim. A narrow steel rim all round with three small square brackets on it, at twelve, four and eight o'clock. A small plain round steel plate at the very centre. Nothing stands in front of the bowl: no arm, no struts, no horn.\n\nRIGHT HALF: the same dish's BACK, the same size, a perfect circle, its centre at the centre of the right half. Grey steel: twelve slim radial ribs running from a round dark hub at the centre to the rim, two thin steel hoops crossing them, and between the ribs plain mid-grey panels, shaded so the back plainly bulges towards us. One small safety-orange band round the hub.\n\nPlain pure white background. Each circle is about 88 percent of the canvas height, and a wide white gap separates them.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, off-white and muted greys with one small faded safety-orange accent, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo feed horn, arm, struts, tripod, stand, mount, people, text, letters, numbers, logos, labels, arrows, dividing line or lamps. No ground or shadow outside the object."
+ },
+ {
+  "name": "sky-dish-stand",
+  "title": "Satellite dish, its stand without the dish (PhobosRadio_SatelliteDish)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Microwave/DishBaseLarge.png",
+    "role": "our approved stand of a smaller dish from the same game: match its camera, outline weight, shading, palette and finish; draw a DIFFERENT, heavier stand"
+   }
+  ],
+  "art_plan": {
+   "item": "the satellite dish's stand, a 3 by 3 building; the dish is drawn over it by the game (SG9)",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishStand.png",
+   "size": "a 3 by 3 building, at most 384 px in game; requested at 1024",
+   "why": "a building in the game world, so the paid service; approved by the owner on 3 Dec 2026 (\"Go, pictures included\"), about US$0.24 for slice 3",
+   "note": "the round turntable must be at the canvas centre"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite for the stand of a large satellite dish in a hard-scrabble frontier colony. Image 1 is our approved stand of a smaller dish from the same game: match its camera, outline weight, shading, palette and finish. Draw a DIFFERENT, heavier stand.\n\nDraw the stand WITHOUT its dish: the dish is drawn separately and turns over it. Square canvas, plain pure white background, the stand filling about 92 percent of it. Seen from above: a thick round concrete footing, nearly a full circle, with a toothed steel ring lying on it like a large gear wheel; inside the ring, at the exact centre of the canvas, a round steel turntable with a ring of bolts and two stout upright brackets seen from above, one left and one right of the centre; four steel outrigger beams reaching from the ring to four small square concrete blocks at the corners of the canvas; a grey equipment cabinet with a vent grille standing on the lower right block, a thick black cable running from it to the turntable; one small motor gearbox against the ring at the upper left.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, off-white and muted greys with one small faded safety-orange accent, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo dish, antenna, people, text, letters, numbers, logos, dials or lamps. No grass, ground, shadow, perspective or tilt."
+ }
+]

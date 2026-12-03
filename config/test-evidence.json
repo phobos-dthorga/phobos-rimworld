@@ -342,6 +342,11 @@
     "1134": [{"key": "radio.sky-standing", "variant": "beam"}],
     "1135": [{"key": "radio.sky-road", "variant": "dome"}],
     "1136": [{"key": "vehicles.fitting-picture", "variant": "PhobosFitting_SatelliteDome"}],
+    "1161": {"parts": {
+      "it follows a satellite": [{"key": "radio.sky-mount", "detail": "satellite dish*"}],
+      "a link through it": [{"key": "radio.sky-antenna", "variant": "Even", "detail": "satellite dish*", "expect": {"marginDb": "> 0"}}]
+    }},
+    "1162": [{"key": "radio.sky-mount", "variant": "bounce"}],
     "1138": [{"key": "framework.turning-part", "expect": {"largestStepDegrees": "0.001..12"}}],
     "1087": [{"key": "radio.sky-antenna", "variant": "Domed", "detail": "large sky antenna*", "expect": {"marginDb": "> 0"}}],
     "1088": {"parts": {

@@ -82,6 +82,16 @@ public sealed class RadioEndpoint
     public Physics.SkyShape SkyShape { get; internal set; }
     /// <summary>Its antenna's gain toward the sky, in dBi, where it has one of its own (a sky antenna, an aircraft's on its back); null for its gain as it is.</summary>
     public float? SkyGainDbi { get; internal set; }
+    /// <summary>That gain on bands where it differs (Radio 0.172.0, a dish's); null for none.</summary>
+    public IReadOnlyList<BandGain>? SkyGainByBand { get; init; }
+
+    /// <summary>Its antenna's own gain toward the sky on a band, in dBi; null where it has none.</summary>
+    float? SkyGainOn(BandDef band)
+    {
+        if (SkyGainDbi == null || SkyGainByBand == null) return SkyGainDbi;
+        foreach (BandGain entry in SkyGainByBand) if (entry.band == band) return entry.gainDbi;
+        return SkyGainDbi;
+    }
     /// <summary>How much less a sky antenna hears at the horizon than overhead, in dB.</summary>
     public float SkyEdgeLossDb { get; init; }
     /// <summary>Whether its antenna sends and hears round waves, as satellites do, rather than straight ones.</summary>
@@ -115,7 +125,7 @@ public sealed class RadioEndpoint
     public Physics.SkyPattern PatternOn(BandDef band) => band.path == BandPath.Hf
         ? new Physics.SkyPattern(Horizontal ? Physics.SkyShape.HfFlat : Physics.SkyShape.HfUpright, GainOn(band), 0, AntennaHeightMetres, band.centreMHz,
             BeamWidthDegrees, FrontToBackDb, OverheadDb)
-        : new Physics.SkyPattern(SkyShape, SkyGainDbi is { } up ? up + TunedDb : GainOn(band), SkyEdgeLossDb);
+        : new Physics.SkyPattern(SkyShape, SkyGainOn(band) is { } up ? up + TunedDb : GainOn(band), SkyEdgeLossDb);
 
     /// <summary>
     /// What this end's gear spares it of the colony's noise (Radio 0.164.0): a noise blanker (Radio 0.86.0) cuts the clicks, a software radio
@@ -269,7 +279,7 @@ public sealed class RadioEndpoint
             Horizontal = figures.Horizontal, GainByBand = GainsByBand(figures, bands), OverheadDb = figures.OverheadDb,
             MatchLossByBand = MatchLossesByBand(station, antenna, bands, feedline, figures.TunerAtAntenna), AntennaNoiseExtraDb = figures.NoiseExtraDb,
             Beam = antenna.parent.TryGetComp<CompYagi>(), BeamWidthDegrees = figures.BeamWidthDegrees, FrontToBackDb = figures.FrontToBackDb,
-            SkyGainDbi = skyGain, SkyEdgeLossDb = antenna.Props.skyEdgeLossDb, Circular = antenna.Props.LooksUp, LooksUp = skyGain != null,
+            SkyGainDbi = skyGain, SkyGainByBand = antenna.Props.skyGainByBand.Count > 0 ? antenna.Props.skyGainByBand : null, SkyEdgeLossDb = antenna.Props.skyEdgeLossDb, Circular = antenna.Props.LooksUp, LooksUp = skyGain != null,
             // One that looks up and cannot (no power, a roof over it) hears the sky by its sides, as it hears along the ground.
             SkyShape = !antenna.Props.LooksUp ? Physics.SkyShape.Upright
                 : skyGain != null && antenna.Props.skyEdgeLossDb > 0 ? Physics.SkyShape.Domed : Physics.SkyShape.Even,

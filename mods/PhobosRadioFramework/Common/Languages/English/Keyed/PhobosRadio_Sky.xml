@@ -10,8 +10,12 @@
   <PhobosRadioSky_RestsOn>Rests on {CALL}: {DIRECTION}, {DEGREES} degrees up.</PhobosRadioSky_RestsOn>
   <PhobosRadioSky_Follows>Follows {CALL}: {DIRECTION}, {DEGREES} degrees up.</PhobosRadioSky_Follows>
 
+  <!-- The bounce array (Radio 0.172.0, SG11). -->
+  <PhobosRadioSky_BouncesOff>Pointed at {CALL}: {DIRECTION}, {DEGREES} degrees up. A bounce off it reaches {PLACE}.</PhobosRadioSky_BouncesOff>
+  <PhobosRadioSky_NoBounce>No bounce is open now, and no satellite of yours on its band passes over here. Bounces need weak-signal digital at the station.</PhobosRadioSky_NoBounce>
+
   <!-- Where an antenna that looks along the ground is what costs the most. -->
-  <PhobosRadioSky_LooksAlong>Its antenna looks along the ground. One that looks up, a sky antenna or a tracking beam, would hear it better.</PhobosRadioSky_LooksAlong>
+  <PhobosRadioSky_LooksAlong>Its antenna looks along the ground. One that looks up, such as a sky antenna or a tracking beam, would hear it better.</PhobosRadioSky_LooksAlong>
   <PhobosRadioSky_ReasonOverhead>The antenna looks along the ground, and is weak toward something so high. A sky antenna or a tracking beam is not, nor a satellite dome on a vehicle.</PhobosRadioSky_ReasonOverhead>
   <PhobosRadioSky_TermTransmitAntenna>Transmitting antenna gain, toward the other end's height</PhobosRadioSky_TermTransmitAntenna>
   <PhobosRadioSky_TermReceiveAntenna>Receiving antenna gain, toward the other end's height</PhobosRadioSky_TermReceiveAntenna>

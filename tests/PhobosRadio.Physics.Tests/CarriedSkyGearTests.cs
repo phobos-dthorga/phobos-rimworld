@@ -26,7 +26,7 @@ public class CarriedSkyGearTests
     }
 
     /// <summary>The geostationary satellite 40 degrees up.</summary>
-    static double Geostationary(double watts, double gain, double noiseFigure, bool circular)
+    internal static double Geostationary(double watts, double gain, double noiseFigure, bool circular)
     {
         const double height = 35_786_000;
         double angle = 0;

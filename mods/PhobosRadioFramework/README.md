@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.171.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.172.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -165,7 +165,8 @@ figures are here.
 - **Data between your own homes (0.153.0)**: copies of books, recorded lessons, drawings of a masterwork, letters and pictures, by microwave at once or by mail
   satellite. What arrives as data is printed by Radio watch work, with cloth or wood.
 - **Antennas for the sky (0.163.0)**: two sky antennas, and two tracking beams that turn and tilt to follow your satellites. **Masts hear poorly overhead, and only a
-  tracking beam holds a geostationary satellite**, unless **How fast a data link runs** is on **One speed**.
+  tracking beam or a satellite dish holds a geostationary satellite**, unless **How fast a data link runs** is on **One speed**.
+- **The satellite dish and the bounce array (0.172.0)**: a 3 m dish, the strongest antenna on 70 cm, and four long beams on one mount for bouncing signals off things in orbit, on 2 m only.
 - **Satellites on the road (0.169.0 and 0.170.0)**: a satellite manpack, a satellite dome for vehicles and boats, and a hand-pointed beam for a hand-held. **The manpack and the beam
   work only at rest, and home needs a tracking beam to meet them at a geostationary satellite** ([the guide](../../docs/player-guide/radio.md#satellites-on-the-road-from-01690)).
 - **SSTV pictures (0.133.0)**: swap pictures with radio friends and settlements: their place or portrait, yours or a shot of your colony,
@@ -255,7 +256,7 @@ something is selected; then it works for 1.5 ms of each frame, and again only wh
 | --- | --- | --- | --- |
 | Receive preamplifier | Radio desk | Its receiver from 6 dB to 3 dB of noise: hears faint hand-helds better where it is quiet | 10 steel, 1 component |
 | Taller pole | Whip | 3 m to 5 m: clears more walls | 20 steel |
-| Antenna preamplifier (0.167.0; sky antennas 0.163.0) | Both ground-planes, mast; sky antennas and tracking beams | A long cable costs nothing on receive; sending is unchanged; nothing gained beside a loud machine | 10 steel, 2 components |
+| Antenna preamplifier (0.167.0; sky antennas 0.163.0) | Both ground-planes, mast; sky antennas, tracking beams, satellite dish and bounce array | A long cable costs nothing on receive; sending is unchanged; nothing gained beside a loud machine | 10 steel, 2 components |
 | Telescopic mast, lattice tower (0.64.0) | Dipoles, inverted L; the telescopic one the long wire too (0.167.0) | 15 m or 25 m; what that does is worked out for the antenna in the window | 30 steel, or 200 and 2 components; twice that for two masts |
 | Upright feed (0.167.0) | 160 m and 80 m dipoles, flat and V | 0 dBi as an upright on its own band, low and far, 3 dB more of the colony's noise; a switch changes it back | 30 steel, 2 components |
 | Reflector wires (0.167.0) | 160 m and 80 m dipoles, flat and V | 0.2 dB (wet) to 1.9 dB (dry) more straight up | 40 steel |

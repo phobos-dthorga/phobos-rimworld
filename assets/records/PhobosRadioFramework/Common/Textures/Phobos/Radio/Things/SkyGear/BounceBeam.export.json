@@ -1,0 +1,24 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/BounceBeam.png",
+  "source": "assets/phobos-radio/generated/sky-heads/BounceBeam-1.png",
+  "source_sha256": "ee53073fb6f8b3107da8f3f49d9c475bb7b9ad6ff3bae064c72f29857cabb4c1",
+  "target_sha256": "42e6cf33025052c16293bfaaae95154fe35e15e4b72ea3ac72af5ffdf81ba8b2",
+  "size": [
+    128,
+    384
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": null,
+  "holes": [],
+  "centre": [
+    165,
+    482
+  ],
+  "ai_off": true,
+  "white_left": [],
+  "date": "2026-12-03T12:49:19",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}
