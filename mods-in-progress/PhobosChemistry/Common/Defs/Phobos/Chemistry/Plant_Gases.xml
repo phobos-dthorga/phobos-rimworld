@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The two machines that make the ammonia converter's gases. The hydrogen cell's current is set so that a kilogram takes 52 kWh, between the US Department of
+       Energy's 51 for a stack and 55 for a whole system; the air separator's power is authored. Sizes and wear are authored. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_HydrogenCell</defName>
+    <label>hydrogen cell</label>
+    <description>Splits water in hot lye with electric current. It is the hungriest machine of the works, and it sets the pace of the rest.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Water</li>
+        <li>PhobosMatter_Steam</li>
+        <li>PhobosMatter_Hydrogen</li>
+        <li>PhobosMatter_Oxygen</li>
+      </substances>
+      <reactions><li>PhobosReaction_WaterSplitting</li></reactions>
+      <vessels>
+        <li><key>water</key><label>water tank</label><litres>110</litres><store>true</store><room>6000</room></li>
+        <li><key>gas</key><label>hydrogen outlet</label><litres>250</litres><store>true</store><room>120</room><fullBar>12</fullBar></li>
+        <li><key>cell</key><label>lye tank</label><litres>25</litres><wallKj>20</wallKj></li>
+      </vessels>
+      <devices>
+        <li><key>fill</key><kind>Mover</kind><from>water</from><to>cell</to><rating>200</rating><only><li>PhobosMatter_Water</li></only><mostMoles>800</mostMoles></li>
+        <li>
+          <key>stack</key><kind>Cell</kind><from>cell</from><rating>2.4</rating><reaction>PhobosReaction_WaterSplitting</reaction><kilowattHoursPerMole>0.21</kilowattHoursPerMole>
+          <watch>cell</watch><watchBelow>98</watchBelow>
+          <outlets>
+            <li><substance>PhobosMatter_Hydrogen</substance><vessel>gas</vessel></li>
+            <li><substance>PhobosMatter_Oxygen</substance><vessel>air</vessel></li>
+          </outlets>
+        </li>
+        <li><key>cooler</key><kind>Wall</kind><from>cell</from><rating>0.05</rating><setCelsius>70</setCelsius></li>
+        <li><key>lagging</key><kind>Wall</kind><from>cell</from><rating>0.003</rating></li>
+      </devices>
+      <parts>
+        <li>
+          <key>plates</key><label>cell plates</label><description>Cost more power for each litre of gas as they wear, and at last make none.</description>
+          <wear><perDay>0.004</perDay><device>stack</device><vessel>cell</vessel><hardAbove>80</hardAbove><doublesEvery>10</doublesEvery></wear>
+          <does>
+            <li><at>stack</at><figure>Working</figure></li>
+            <li><at>stack</at><figure>KilowattHoursPerMole</figure><from>1</from><to>0</to><sound>1</sound><failed>1.5</failed></li>
+          </does>
+        </li>
+        <li>
+          <key>cooler</key><label>lye cooler</label><description>Carries the spare heat away. Without it the cell holds itself back as the lye nears boiling.</description>
+          <wear><perDay>0.006</perDay><device>stack</device></wear>
+          <does><li><at>cooler</at><figure>Rating</figure></li></does>
+        </li>
+        <li>
+          <key>pump</key><label>water pump</label><description>Tops up the lye.</description>
+          <wear><perDay>0.006</perDay><device>stack</device></wear>
+          <does><li><at>fill</at><figure>Working</figure></li></does>
+        </li>
+      </parts>
+      <controls>
+        <li>
+          <key>current</key><label>current</label><description>How hard the cell is driven.</description><start>full</start>
+          <options>
+            <li><key>off</key><label>off</label><changes><li><at>stack</at><figure>Working</figure><set>0</set></li></changes></li>
+            <li><key>half</key><label>half</label><changes><li><at>stack</at><figure>Rating</figure><times>0.5</times></li><li><at>stack</at><figure>KilowattHoursPerMole</figure><times>0.94</times></li></changes></li>
+            <li><key>full</key><label>full</label></li>
+          </options>
+        </li>
+      </controls>
+      <readings>
+        <li>
+          <key>lye</key><label>lye</label><kind>Celsius</kind><vessel>cell</vessel><least>-50</least><most>120</most>
+          <stages>
+            <li><to>88</to><label>safe</label><entered>The cell's lye is at a safe heat again.</entered></li>
+            <li><from>88</from><label>near boiling</label><level>Watch</level><entered>The cell's lye is near boiling, so the cell holds itself back.</entered></li>
+          </stages>
+        </li>
+        <li><key>made</key><label>hydrogen made</label><kind>FlowPerDay</kind><device>stack</device><substance>PhobosMatter_Hydrogen</substance><decimals>2</decimals><least>0</least><most>3</most></li>
+        <li><key>power</key><label>current drawn</label><kind>Kilowatts</kind><device>stack</device><decimals>2</decimals><least>0</least><most>6</most></li>
+        <li><key>perKilogram</key><label>power for a kilogram</label><kind>KilowattHoursPerKilogram</kind><device>stack</device><substance>PhobosMatter_Hydrogen</substance><least>0</least><most>100</most></li>
+        <li><key>oxygen</key><label>oxygen let out</label><kind>FlowPerDay</kind><device>stack</device><substance>PhobosMatter_Oxygen</substance><decimals>1</decimals><least>0</least><most>20</most></li>
+        <li>
+          <key>water</key><label>water left</label><kind>Kilograms</kind><vessel>water</vessel><substance>PhobosMatter_Water</substance><least>0</least><most>110</most>
+          <stages>
+            <li><to>0.1</to><label>none</label><level>Trouble</level></li>
+            <li><from>0.1</from><to>10</to><label>low</label><level>Watch</level></li>
+          </stages>
+        </li>
+      </readings>
+    </plant>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_AirSeparator</defName>
+    <label>air separator</label>
+    <description>Beds of sieve pellets take turns to hold oxygen back and let nitrogen through. Argon comes along with it, a little over a hundredth.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Nitrogen</li>
+        <li>PhobosMatter_Oxygen</li>
+        <li>PhobosMatter_Argon</li>
+      </substances>
+      <vessels>
+        <li><key>gas</key><label>nitrogen outlet</label><litres>180</litres><store>true</store><room>60</room><fullBar>8</fullBar></li>
+      </vessels>
+      <devices>
+        <li>
+          <key>beds</key><kind>Mover</kind><to>gas</to><rating>12</rating><kilowattHoursPerMole>0.011</kilowattHoursPerMole>
+          <only><li>PhobosMatter_Nitrogen</li><li>PhobosMatter_Argon</li></only>
+        </li>
+        <li><key>slip</key><kind>Mover</kind><to>gas</to><rating>0.6</rating><only><li>PhobosMatter_Oxygen</li></only></li>
+      </devices>
+      <parts>
+        <li>
+          <key>pellets</key><label>sieve pellets</label><description>Let oxygen slip through as they age, and oxygen blocks the ammonia converter's iron.</description>
+          <wear><perDay>0.005</perDay><device>beds</device></wear>
+          <does><li><at>slip</at><figure>Working</figure><from>0.8</from><to>0</to><sound>0</sound><failed>1</failed></li></does>
+        </li>
+        <li>
+          <key>compressor</key><label>air compressor</label><description>Feeds the beds.</description>
+          <wear><perDay>0.008</perDay><device>beds</device></wear>
+          <does>
+            <li><at>beds</at><figure>Working</figure></li>
+            <li><at>slip</at><figure>Working</figure></li>
+          </does>
+        </li>
+      </parts>
+      <readings>
+        <li><key>made</key><label>nitrogen made</label><kind>FlowPerDay</kind><device>beds</device><decimals>1</decimals><least>0</least><most>20</most></li>
+        <li><key>power</key><label>power drawn</label><kind>Kilowatts</kind><decimals>2</decimals><least>0</least><most>1</most></li>
+        <li><key>argon</key><label>argon in it</label><kind>GasShare</kind><vessel>gas</vessel><substance>PhobosMatter_Argon</substance><decimals>2</decimals><least>0</least><most>5</most></li>
+        <li>
+          <key>oxygen</key><label>oxygen in it</label><kind>GasShare</kind><vessel>gas</vessel><substance>PhobosMatter_Oxygen</substance><decimals>2</decimals><least>0</least><most>10</most>
+          <stages>
+            <li><to>0.05</to><label>clean</label><entered>The nitrogen is clean again.</entered></li>
+            <li><from>0.05</from><label>oxygen in the nitrogen</label><level>Trouble</level><entered>Oxygen is slipping through the sieve pellets into the nitrogen.</entered></li>
+          </stages>
+        </li>
+      </readings>
+    </plant>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

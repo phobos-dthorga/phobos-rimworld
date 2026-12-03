@@ -1,0 +1,210 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using Phobos.Framework.Environment;
+using Phobos.Framework.Persistence;
+using Phobos.Framework.Rules;
+using Phobos.Framework.Upgrades;
+using RimWorld;
+using Verse;
+
+namespace Phobos.Framework.Plants;
+
+/// <summary>Puts a plant (<see cref="PhobosPlantDef"/>) to work on a building. The building's own power comp, switch and upgrades are used where it has them.</summary>
+public class CompProperties_PhobosPlant : CompProperties
+{
+    public PhobosPlantDef? plant;
+    /// <summary>
+    /// The game's heat units given to the room for each watt-second the plant gives off. As the game's own electric smelter, which draws 700 W and gives 9 a
+    /// second: a works is a machine in a shed, not the little heater beside it, which the game makes nearly ten times as strong for its power.
+    /// </summary>
+    public float roomHeatPerWattSecond = 9f / 700f;
+
+    public CompProperties_PhobosPlant() => compClass = typeof(CompPhobosPlant);
+
+    public override IEnumerable<string> ConfigErrors(ThingDef parentDef)
+    {
+        foreach (string error in base.ConfigErrors(parentDef)) yield return error;
+        if (plant == null) yield return parentDef.defName + ": CompProperties_PhobosPlant names no plant";
+    }
+}
+
+/// <summary>
+/// A building's works, run once every 250 ticks (Framework 0.423.0; docs/development/building-systems.md, BS2 and BS13). The sums are <see cref="PlantRun"/>'s;
+/// this gives them the weather or the room's heat, the power, the fitted upgrades and their place in the save, and gives back to the room the heat they lose. A plant
+/// without power still keeps its heat and runs what needs none. It asks for no more power than it last used, so a works at rest takes only its idle draw.
+/// </summary>
+public class CompPhobosPlant : ThingComp, ISteadyLook
+{
+    /// <summary>How long a plant left unlooked at is worked out for at most, hours; longer away, it has gone cold (a building packed up and set down again).</summary>
+    const double MostHours = 1;
+    /// <summary>The surroundings' heat the sums are given, whatever burns around the building, °C.</summary>
+    const float LeastCelsius = -100f, MostCelsius = 150f;
+    const int LookTicks = 250, HistoryHours = 48;
+    const int NoStage = -1, NotRead = -2;
+
+    PlantRun? run;
+    bool tried;
+    List<string>? saved;
+    int lookedTick = -1;
+    HistoryRing?[] histories = Array.Empty<HistoryRing?>();
+    /// <summary>The stage each reading is in, and what it last read. Derived, never saved.</summary>
+    int[] stages = Array.Empty<int>();
+    double[] readings = Array.Empty<double>();
+    double demandKilowatts;
+
+    CompPowerTrader? power;
+    CompPhobosBuildingUpgrades? upgrades;
+
+    public CompProperties_PhobosPlant Props => (CompProperties_PhobosPlant)props;
+
+    /// <summary>The plant at work, or null where its Def is wrong (the log says how at startup).</summary>
+    public PlantRun? Run
+    {
+        get
+        {
+            if (!tried) Build();
+            return run;
+        }
+    }
+
+    public IReadOnlyList<ReadingSpec> Readings => Props.plant?.plant.readings ?? (IReadOnlyList<ReadingSpec>)Array.Empty<ReadingSpec>();
+    /// <summary>What a reading read at the last look.</summary>
+    public double Reading(int reading) => reading < readings.Length ? readings[reading] : 0;
+    public ReadingStage? Stage(int reading) => reading < stages.Length && stages[reading] >= 0 ? Readings[reading].stages[stages[reading]] : null;
+    /// <summary>Two days of a reading, a sample a look.</summary>
+    public HistoryRing? History(int reading) => reading < histories.Length ? histories[reading] : null;
+    /// <summary>Raised when a reading enters a stage that has something to say: the building's log and its alerts listen.</summary>
+    public event Action<ReadingSpec, ReadingStage>? Entered;
+
+    void Build()
+    {
+        tried = true;
+        if (Props.plant is not { } def) return;
+        run = PlantRun.Make(def.plant, PhobosSubstanceDef.FiguresOf, PhobosReactionDef.FiguresOf, SurroundingsKelvin(), out _);
+        if (run == null) return;
+        Refit();
+        if (saved != null) PlantRecord.Read(run, saved);
+        saved = null;
+        int count = def.plant.readings.Count;
+        if (histories.Length != count) histories = new HistoryRing?[count];
+        readings = new double[count];
+        stages = new int[count];
+        for (int i = 0; i < count; i++)
+        {
+            stages[i] = NotRead;
+            histories[i] ??= new HistoryRing(HistoryRing.SamplesFor(HistoryHours, LookTicks));
+        }
+    }
+
+    /// <summary>Gives the plant what the fitted upgrades change, all together.</summary>
+    void Refit()
+    {
+        if (run == null) return;
+        var changes = new List<PlantChange>();
+        foreach (PhobosBuildingUpgradeDef def in upgrades?.Fitted ?? (IReadOnlyList<PhobosBuildingUpgradeDef>)Array.Empty<PhobosBuildingUpgradeDef>())
+        {
+            if (def?.GetModExtension<PhobosPlantChangesExtension>() is { } extension && extension.plants.Contains(Props.plant!)) changes.AddRange(extension.changes);
+        }
+        run.Fit(changes);
+    }
+
+    double SurroundingsKelvin() => PlantSpec.Kelvin(parent.Spawned ? Math.Clamp(parent.AmbientTemperature, LeastCelsius, MostCelsius) : 15f);
+
+    // ---- The player's choices ----
+
+    /// <summary>Chooses a control's option.</summary>
+    public void Choose(int control, int option) => Run?.Choose(control, option);
+
+    // ---- Its time ----
+
+    public override void PostSpawnSetup(bool respawningAfterLoad)
+    {
+        base.PostSpawnSetup(respawningAfterLoad);
+        power = parent.GetComp<CompPowerTrader>();
+        upgrades = parent.GetComp<CompPhobosBuildingUpgrades>();
+        if (tried) Refit();
+        // Packed up and set down again long after: whatever was hot is not, and no fire was kept in.
+        if (lookedTick >= 0 && ElapsedRule.Hours(Find.TickManager.TicksGame, lookedTick, double.MaxValue) > MostHours) Run?.GoCold(SurroundingsKelvin());
+        if (lookedTick < 0 || !respawningAfterLoad) lookedTick = Find.TickManager.TicksGame;
+        MapRegistry<ISteadyLook>.Add(parent.Map, this);
+    }
+
+    public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
+    {
+        MapRegistry<ISteadyLook>.Remove(map, this);
+        base.PostDeSpawn(map, mode);
+    }
+
+    public override void ReceiveCompSignal(string signal)
+    {
+        if (signal == CompPhobosBuildingUpgrades.ChangedSignal) Refit();
+    }
+
+    public void SteadyLook()
+    {
+        int now = Find.TickManager.TicksGame;
+        double hours = ElapsedRule.Hours(now, lookedTick, MostHours);
+        lookedTick = now;
+        if (hours <= 0 || !parent.Spawned || Run is not { } plant) return;
+        bool hasPower = power == null || power.PowerOn;
+        plant.Advance(hours, SurroundingsKelvin(), hasPower);
+        // With the power off it goes on asking for what it last used, so the grid does not see a works that wants nothing, start it, and fail again.
+        if (hasPower) demandKilowatts = plant.Resting ? 0 : plant.Plant.Kilowatts();
+        if (power != null) power.PowerOutput = -(power.Props.PowerConsumption + (float)(demandKilowatts * 1000 / PowerUnits.RealWattsPerGameWatt));
+        if (plant.GivenOff != 0) GenTemperature.PushHeat(parent, (float)plant.GivenOff * Props.roomHeatPerWattSecond);
+        for (int i = 0; i < readings.Length; i++) Look(plant, i);
+    }
+
+    void Look(PlantRun plant, int reading)
+    {
+        ReadingSpec spec = plant.Spec.readings[reading];
+        double value = readings[reading] = PlantReading.Read(plant, spec);
+        histories[reading]!.Push((float)value);
+        int was = stages[reading], now = NoStage;
+        for (int s = 0; s < spec.stages.Count && now < 0; s++)
+        {
+            if (spec.stages[s].Holds(value)) now = s;
+        }
+        stages[reading] = now;
+        // The first look after a load finds the stage it was in; it does not enter it.
+        if (was != NotRead && now != was && now >= 0 && spec.stages[now].entered != "") Entered?.Invoke(spec, spec.stages[now]);
+    }
+
+    // ---- What it says ----
+
+    /// <summary>Each reading that is not as it should be, and whether somebody must light it.</summary>
+    public override string CompInspectStringExtra()
+    {
+        var text = new StringBuilder();
+        if (Run is not { } plant) return "";
+        for (int i = 0; i < stages.Length; i++)
+        {
+            if (Stage(i) is { level: not ReadingLevel.Fine } stage)
+            {
+                text.AppendLine("PhobosPlant_ReadingLine".Translate(Readings[i].label.CapitalizeFirst().Named("READING"), stage.label.Named("STAGE")).Resolve());
+            }
+        }
+        if (plant.WantsLighting()) text.AppendLine("PhobosPlant_WantsLighting".Translate().Resolve());
+        return text.ToString().TrimEndNewlines();
+    }
+
+    // ---- The save ----
+
+    public override void PostExposeData()
+    {
+        base.PostExposeData();
+        Scribe_Values.Look(ref lookedTick, "PhobosPlant_looked", -1);
+        Scribe_Values.Look(ref demandKilowatts, "PhobosPlant_demand");
+        List<string>? lines = Scribe.mode == LoadSaveMode.Saving && run != null ? PlantRecord.Write(run) : saved;
+        Scribe_Collections.Look(ref lines, "PhobosPlant_state", LookMode.Value);
+        if (Scribe.mode != LoadSaveMode.Saving) saved = lines;
+        IReadOnlyList<ReadingSpec> specs = Readings;
+        if (histories.Length != specs.Count) histories = new HistoryRing?[specs.Count];
+        for (int i = 0; i < specs.Count; i++)
+        {
+            ScribeHistory.Look(ref histories[i], "PhobosPlant_history_" + specs[i].key, HistoryRing.SamplesFor(HistoryHours, LookTicks), (float)specs[i].least, (float)specs[i].most);
+        }
+    }
+}

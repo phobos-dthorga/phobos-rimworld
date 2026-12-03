@@ -16,6 +16,20 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.423.0] - 2026-12-03 - Draft
+
+Chemical plants become Defs a building can carry, for D'thorga Chemistry, which is being built. No building uses them yet. Not yet tested in game.
+
+### For modders
+
+- **A whole works in XML**: PhobosSubstanceDef and PhobosReactionDef hold the published figures and where they come from, and PhobosPlantDef names a plant's vessels, devices,
+  parts, controls and readings. CompProperties_PhobosPlant puts it on a building and PhobosPlantChangesExtension lets a building upgrade change its figures.
+  A reaction that does not balance, or a device between vessels that are not there, is a config error in plain words.
+- **Parts wear by work, by heat and by starting from cold**, and a worn part only does less: what that costs is worked out, never written.
+- **A plant gives its lost heat to its room**, as the game's electric smelter does for its power, keeps its heat and contents in the save by name, rests for nothing once
+  cold, and works on without electricity where a part needs none.
+- **The stage and elapsed-time rules moved to the core** (StageRule, ElapsedRule, in Phobos.Framework.Rules), so buildings and vehicles share them.
+
 ## [0.421.0] - 2026-12-03 - Draft
 
 The sums behind chemical works, for D'thorga Chemistry, which is being built. Nothing in play uses them yet.

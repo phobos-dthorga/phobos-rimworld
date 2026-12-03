@@ -1,0 +1,414 @@
+using System;
+using System.Collections.Generic;
+
+namespace Phobos.Framework.Rules;
+
+/// <summary>
+/// One plant at work, made from its <see cref="PlantSpec"/>: the sums, with the parts' wear, the controls, the fitted upgrades and the power joined to
+/// them (Framework 0.423.0). A worn part never changes a result: it changes the device it is part of, and the plant answers by itself. Game-free; a game
+/// saves <see cref="Health"/>, <see cref="Chosen"/> and the vessels' contents and calls <see cref="Advance"/>.
+/// </summary>
+public sealed class PlantRun
+{
+    /// <summary>How far the outside's heat may drift before a plant at rest is worked out again, kelvin.</summary>
+    const double RestDrift = 1;
+    /// <summary>How near the outside's heat a vessel must be for the plant to rest, kelvin.</summary>
+    const double RestKelvin = 0.5;
+    /// <summary>The share of a part's starting heat its vessel must cool below before the next heating counts as a start.</summary>
+    const double CooledShare = 0.7;
+
+    /// <summary>One figure something may change, with what it is when nothing does.</summary>
+    sealed class Slot
+    {
+        public int Target;
+        public bool Vessel;
+        public PlantFigure Figure;
+        public double Base, Value;
+    }
+
+    readonly struct Change
+    {
+        public readonly int Slot;
+        public readonly double Set, Times;
+
+        public Change(int slot, double set, double times) => (Slot, Set, Times) = (slot, set, times);
+    }
+
+    public readonly PlantSpec Spec;
+    public readonly ProcessPlant Plant;
+    /// <summary>Each part's health, 1 sound to 0 gone. A catalyst's is its vessel's activity: read it with <see cref="HealthOf"/>.</summary>
+    public readonly double[] Health;
+    /// <summary>For each control, the option in use.</summary>
+    public readonly int[] Chosen;
+    /// <summary>How fast parts wear, as a setting: 0 not at all, 1 as written.</summary>
+    public double WearFactor = 1;
+    /// <summary>The joules given to the surroundings over the last <see cref="Advance"/>: walls, coolers and motors, not what went up a flue.</summary>
+    public double GivenOff { get; private set; }
+    /// <summary>Nothing is hot, moving or changing: it costs nothing until something is.</summary>
+    public bool Resting { get; private set; }
+
+    readonly List<Slot> slots = new();
+    readonly Change[][][] controls;
+    Change[] fitted = Array.Empty<Change>();
+    /// <summary>For each device: whether it is dead without electricity, and whether some change already switches it.</summary>
+    readonly bool[] needsPower, switched;
+    readonly (int slot, PartEffect effect)[][] effects;
+    readonly int[] partCatalyst, wearDevice, wearVessel;
+    readonly bool[] started;
+    bool powered = true;
+    double ranAirKelvin;
+
+    PlantRun(PlantSpec spec, ProcessPlant plant)
+    {
+        Spec = spec;
+        Plant = plant;
+        Health = new double[spec.parts.Count];
+        Array.Fill(Health, 1);
+        Chosen = new int[spec.controls.Count];
+        for (int i = 0; i < Chosen.Length; i++) Chosen[i] = spec.controls[i].Start;
+        needsPower = new bool[spec.devices.Count];
+        for (int i = 0; i < needsPower.Length; i++) needsPower[i] = NeedsPower(spec.devices[i]);
+        switched = new bool[spec.devices.Count];
+        controls = new Change[spec.controls.Count][][];
+        for (int c = 0; c < controls.Length; c++)
+        {
+            controls[c] = new Change[spec.controls[c].options.Count][];
+            for (int o = 0; o < controls[c].Length; o++) controls[c][o] = Resolve(spec.controls[c].options[o].changes);
+        }
+        effects = new (int, PartEffect)[spec.parts.Count][];
+        partCatalyst = new int[spec.parts.Count];
+        wearDevice = new int[spec.parts.Count];
+        wearVessel = new int[spec.parts.Count];
+        started = new bool[spec.parts.Count];
+        for (int p = 0; p < effects.Length; p++)
+        {
+            PartSpec part = spec.parts[p];
+            effects[p] = new (int, PartEffect)[part.does.Count];
+            for (int e = 0; e < effects[p].Length; e++) effects[p][e] = (SlotFor(part.does[e].at, part.does[e].figure), part.does[e]);
+            partCatalyst[p] = part.catalyst == "" ? -1 : spec.Vessel(part.catalyst);
+            wearDevice[p] = part.wear.device == "" ? -1 : spec.Device(part.wear.device);
+            wearVessel[p] = part.wear.vessel == "" ? -1 : spec.Vessel(part.wear.vessel);
+        }
+        NoteStarts();
+        Tune();
+    }
+
+    /// <summary>Whether a device is dead without electricity.</summary>
+    public static bool NeedsPower(DeviceSpec device) =>
+        !device.unpowered && (device.kind is ProcessDeviceKind.Heater or ProcessDeviceKind.Mover or ProcessDeviceKind.Cell or ProcessDeviceKind.Chiller);
+
+    /// <summary>A new plant, or null with the first thing wrong with its blueprint (<see cref="PlantCheck"/> says all of them).</summary>
+    public static PlantRun? Make(PlantSpec spec, Func<string, SubstanceFigures?> substance, Func<string, ReactionFigures?> reaction, double airKelvin, out string error)
+    {
+        List<string> problems = PlantCheck.Problems(spec, substance, reaction);
+        if (problems.Count > 0)
+        {
+            error = problems[0];
+            return null;
+        }
+        error = "";
+        var substances = new Substance[spec.substances.Count];
+        var air = new List<(int, double)>();
+        for (int i = 0; i < substances.Length; i++)
+        {
+            SubstanceFigures figures = substance(spec.substances[i])!;
+            substances[i] = figures.Build(spec.substances[i]);
+            if (figures.airShare > 0) air.Add((i, figures.airShare));
+        }
+        var reactions = new Reaction[spec.reactions.Count];
+        for (int i = 0; i < reactions.Length; i++) reactions[i] = reaction(spec.reactions[i])!.Build(spec.reactions[i], substances, out _)!;
+        var vessels = new ProcessVessel[spec.vessels.Count];
+        for (int i = 0; i < vessels.Length; i++) vessels[i] = Vessel(spec, spec.vessels[i], substances, airKelvin);
+        var devices = new ProcessDevice[spec.devices.Count];
+        for (int i = 0; i < devices.Length; i++) devices[i] = Device(spec, spec.devices[i]);
+        return new PlantRun(spec, new ProcessPlant(substances, reactions, vessels, devices, air.ToArray()) { AirKelvin = airKelvin });
+    }
+
+    static ProcessVessel Vessel(PlantSpec plant, VesselSpec spec, IReadOnlyList<Substance> substances, double airKelvin)
+    {
+        var vessel = new ProcessVessel(spec.key, substances, spec.litres, spec.wallKj * 1000, airKelvin, spec.store)
+        {
+            Room = spec.store && spec.room > 0 ? spec.room : double.PositiveInfinity, FullBar = spec.fullBar, CatalystKilograms = spec.catalystKg,
+        };
+        if (spec.catalystPerHour > 0)
+        {
+            vessel.Catalyst = new CatalystSpec
+            {
+                AgePerHour = spec.catalystPerHour, ReferenceKelvin = PlantSpec.Kelvin(spec.catalystCelsius), Activation = spec.catalystActivationKj * 1000,
+            };
+        }
+        foreach (SubstanceAmount held in spec.holds) vessel.Moles[plant.substances.IndexOf(held.substance)] = held.amount;
+        return vessel;
+    }
+
+    static ProcessDevice Device(PlantSpec plant, DeviceSpec spec)
+    {
+        var device = new ProcessDevice(spec.key, spec.kind)
+        {
+            From = Place(plant, spec.from), To = Place(plant, spec.to), Rating = spec.rating, OpensAtBar = spec.opensAtBar, OneWay = spec.oneWay,
+            InletBar = spec.inletBar, MostBar = spec.mostBar > 0 ? spec.mostBar : double.PositiveInfinity,
+            MostMoles = spec.mostMoles > 0 ? spec.mostMoles : double.PositiveInfinity, MostFull = spec.mostFull > 0 ? spec.mostFull : double.PositiveInfinity,
+            LeastMoles = spec.leastMoles, ExcessAir = spec.excessAir,
+            FlueRecovery = spec.flueRecovery, Together = spec.together, Efficiency = spec.efficiency, KilowattHoursPerMole = spec.kilowattHoursPerMole,
+            SetKelvin = double.IsNaN(spec.setCelsius) ? 0 : PlantSpec.Kelvin(spec.setCelsius), Watch = spec.watch == "" ? -1 : plant.Vessel(spec.watch),
+            Reaction = spec.reaction == "" ? -1 : plant.reactions.IndexOf(spec.reaction),
+        };
+        if (!double.IsNaN(spec.watchBelow)) device.WatchBelow = PlantSpec.Kelvin(spec.watchBelow);
+        if (!double.IsNaN(spec.watchAbove)) device.WatchAbove = PlantSpec.Kelvin(spec.watchAbove);
+        if (spec.only.Count > 0)
+        {
+            device.Only = new int[spec.only.Count];
+            for (int i = 0; i < spec.only.Count; i++) device.Only[i] = plant.substances.IndexOf(spec.only[i]);
+        }
+        device.Outlets = new (int, int)[spec.outlets.Count];
+        for (int i = 0; i < spec.outlets.Count; i++) device.Outlets[i] = (plant.substances.IndexOf(spec.outlets[i].substance), Place(plant, spec.outlets[i].vessel));
+        return device;
+    }
+
+    static int Place(PlantSpec plant, string vessel) => vessel == "" || vessel == PlantSpec.OpenAir ? ProcessDevice.Air : plant.Vessel(vessel);
+
+    public ProcessVessel VesselOf(string key) => Plant.Vessels[Spec.Vessel(key)];
+    public ProcessDevice DeviceOf(string key) => Plant.Devices[Spec.Device(key)];
+    public int SubstanceOf(string key) => Spec.substances.IndexOf(key);
+
+    // ---- The figures ----
+
+    int SlotFor(string at, PlantFigure figure)
+    {
+        bool vessel = PlantFigures.OfVessel(figure);
+        int target = vessel ? Spec.Vessel(at) : Spec.Device(at);
+        int found = slots.FindIndex(slot => slot.Target == target && slot.Vessel == vessel && slot.Figure == figure);
+        if (found >= 0) return found;
+        slots.Add(new Slot
+        {
+            Target = target, Vessel = vessel, Figure = figure,
+            Base = vessel ? PlantFigures.Written(Spec.vessels[target], figure) : PlantFigures.Written(Spec.devices[target], figure),
+        });
+        return slots.Count - 1;
+    }
+
+    Change[] Resolve(IReadOnlyList<PlantChange> changes)
+    {
+        var found = new Change[changes.Count];
+        for (int i = 0; i < found.Length; i++) found[i] = new Change(SlotFor(changes[i].at, changes[i].figure), changes[i].set, changes[i].times);
+        return found;
+    }
+
+    /// <summary>Sets what the fitted upgrades change. One that names what this plant has not is found by <see cref="PlantCheck.Changes"/>, not here.</summary>
+    public void Fit(IReadOnlyList<PlantChange> changes)
+    {
+        fitted = Resolve(changes);
+        Tune();
+    }
+
+    /// <summary>Chooses a control's option.</summary>
+    public void Choose(int control, int option)
+    {
+        Chosen[control] = option;
+        Tune();
+    }
+
+    /// <summary>Works every changed figure out again: the blueprint's, then what sets it (controls, then upgrades), then what multiplies it, then the power.</summary>
+    public void Tune()
+    {
+        foreach (Slot slot in slots) slot.Value = slot.Base;
+        for (int c = 0; c < controls.Length; c++) Set(controls[c][Chosen[c]]);
+        Set(fitted);
+        for (int c = 0; c < controls.Length; c++) Multiply(controls[c][Chosen[c]]);
+        Multiply(fitted);
+        for (int p = 0; p < effects.Length; p++)
+        {
+            double health = HealthOf(p);
+            foreach ((int slot, PartEffect effect) in effects[p]) slots[slot].Value *= Effect(effect, health);
+        }
+        Array.Clear(switched, 0, switched.Length);
+        foreach (Slot slot in slots)
+        {
+            if (slot.Vessel)
+            {
+                PlantFigures.Write(Plant.Vessels[slot.Target], slot.Figure, slot.Value);
+                continue;
+            }
+            if (slot.Figure == PlantFigure.Working)
+            {
+                switched[slot.Target] = true;
+                if (!powered && needsPower[slot.Target]) slot.Value = 0;
+            }
+            PlantFigures.Write(Plant.Devices[slot.Target], slot.Figure, slot.Value);
+        }
+        // A device nothing else switches is switched by the power alone.
+        for (int d = 0; d < switched.Length; d++)
+        {
+            if (!switched[d]) Plant.Devices[d].Working = powered || !needsPower[d] ? Spec.devices[d].working : 0;
+        }
+        Resting = false;
+    }
+
+    void Set(Change[] changes)
+    {
+        foreach (Change change in changes)
+        {
+            if (!double.IsNaN(change.Set)) slots[change.Slot].Value = change.Set;
+        }
+    }
+
+    void Multiply(Change[] changes)
+    {
+        foreach (Change change in changes) slots[change.Slot].Value *= change.Times;
+    }
+
+    /// <summary>What a part's health multiplies a figure by.</summary>
+    public static double Effect(PartEffect effect, double health)
+    {
+        if (health >= effect.from) return effect.sound;
+        if (health <= effect.to) return effect.failed;
+        return effect.failed + (effect.sound - effect.failed) * (health - effect.to) / (effect.from - effect.to);
+    }
+
+    // ---- The parts ----
+
+    public double HealthOf(int part) => partCatalyst[part] >= 0 ? Plant.Vessels[partCatalyst[part]].CatalystActivity : Health[part];
+
+    /// <summary>Mends a part, breaks it, or puts back what a save held.</summary>
+    public void SetHealth(int part, double health)
+    {
+        health = Math.Clamp(health, 0, 1);
+        if (partCatalyst[part] >= 0) Plant.Vessels[partCatalyst[part]].CatalystActivity = health;
+        else Health[part] = health;
+        Tune();
+    }
+
+    /// <summary>Notes which vessels are already past their parts' starting heat, so loading a save is not a start.</summary>
+    public void NoteStarts()
+    {
+        for (int p = 0; p < started.Length; p++)
+        {
+            double above = Spec.parts[p].wear.startAbove;
+            started[p] = wearVessel[p] >= 0 && !double.IsNaN(above) && Plant.Vessels[wearVessel[p]].Kelvin > PlantSpec.Kelvin(above);
+        }
+    }
+
+    /// <summary>How hard a device worked over the last <see cref="Advance"/>, 0 to 1.</summary>
+    public double Duty(int device)
+    {
+        ProcessDevice d = Plant.Devices[device];
+        if (d.Rating <= 0) return 0;
+        double share = d.Kind switch
+        {
+            ProcessDeviceKind.Mover => d.Flow / d.Rating,
+            ProcessDeviceKind.Heater or ProcessDeviceKind.Cell => d.Kilowatts / d.Rating,
+            ProcessDeviceKind.Chiller => d.HeatKilowatts / d.Rating,
+            ProcessDeviceKind.Burner => PlantReading.BurnedKilowatts(Plant, d) / d.Rating,
+            _ => d.HeatKilowatts != 0 || d.Flow > 0 ? 1 : 0,
+        };
+        return Math.Clamp(share, 0, 1);
+    }
+
+    void Wear(double hours)
+    {
+        for (int p = 0; p < Health.Length; p++)
+        {
+            WearSpec wear = Spec.parts[p].wear;
+            double lost = wear.perDay * hours / 24 * (wearDevice[p] < 0 ? 1 : Duty(wearDevice[p]));
+            if (wearVessel[p] >= 0)
+            {
+                double celsius = Plant.Vessels[wearVessel[p]].Kelvin - PlantSpec.ZeroCelsius;
+                if (!double.IsNaN(wear.hardAbove) && celsius > wear.hardAbove) lost *= Math.Pow(2, (celsius - wear.hardAbove) / wear.doublesEvery);
+                if (!double.IsNaN(wear.startAbove)) lost += Start(p, celsius, wear);
+            }
+            if (partCatalyst[p] < 0) Health[p] = Math.Max(0, Health[p] - lost * WearFactor);
+        }
+    }
+
+    double Start(int part, double celsius, WearSpec wear)
+    {
+        if (!started[part] && celsius > wear.startAbove)
+        {
+            started[part] = true;
+            return wear.perStart;
+        }
+        if (started[part] && celsius < wear.startAbove * CooledShare) started[part] = false;
+        return 0;
+    }
+
+    // ---- Its time ----
+
+    /// <summary>Lights every burner that is not shut off and has fuel.</summary>
+    public void Light()
+    {
+        foreach (ProcessDevice device in Plant.Devices)
+        {
+            if (Lightable(device)) device.Lit = true;
+        }
+        Resting = false;
+    }
+
+    /// <summary>Whether a burner is out, has fuel, and is not shut off: somebody should light it.</summary>
+    public bool WantsLighting()
+    {
+        foreach (ProcessDevice device in Plant.Devices)
+        {
+            if (!device.Lit && Lightable(device)) return true;
+        }
+        return false;
+    }
+
+    bool Lightable(ProcessDevice device)
+    {
+        if (device.Kind != ProcessDeviceKind.Burner || device.Working <= 0) return false;
+        foreach (ReactionTerm term in Plant.Reactions[device.Reaction].Terms)
+        {
+            if (term.Count < 0 && Plant.Air[term.Substance] <= 0 && Plant.Vessels[device.From].Moles[term.Substance] <= 0) return false;
+        }
+        return true;
+    }
+
+    /// <summary>It was taken down and set up again: every fire is out and everything in it is at the surroundings' heat.</summary>
+    public void GoCold(double airKelvin)
+    {
+        foreach (ProcessDevice device in Plant.Devices) device.Lit = false;
+        foreach (ProcessVessel vessel in Plant.Vessels) vessel.Kelvin = airKelvin;
+        NoteStarts();
+        Resting = false;
+    }
+
+    /// <summary>Something was put in or taken out, by hand or by pipe: a plant at rest looks again.</summary>
+    public void Touch() => Resting = false;
+
+    public void Advance(double hours, double airKelvin, bool hasPower)
+    {
+        if (hours <= 0) return;
+        if (Resting && hasPower == powered && Math.Abs(airKelvin - ranAirKelvin) < RestDrift)
+        {
+            GivenOff = 0;
+            return;
+        }
+        powered = hasPower;
+        ranAirKelvin = airKelvin;
+        Plant.AirKelvin = airKelvin;
+        Tune();
+        double before = Plant.LostJoules;
+        Plant.Advance(hours);
+        GivenOff = Plant.LostJoules - before;
+        Resting = Still();
+        if (!Resting) Wear(hours);
+    }
+
+    /// <summary>Whether the last step found nothing hot, nothing moving and nothing reacting.</summary>
+    bool Still()
+    {
+        foreach (ProcessDevice device in Plant.Devices)
+        {
+            if (device.Flow > 1e-6 || device.Kilowatts > 1e-6 || device.Lit) return false;
+        }
+        foreach (ProcessVessel vessel in Plant.Vessels)
+        {
+            if (!vessel.Store && Math.Abs(vessel.Kelvin - Plant.AirKelvin) > RestKelvin) return false;
+        }
+        foreach (double speed in Plant.Speeds)
+        {
+            if (Math.Abs(speed) > 1e-6) return false;
+        }
+        return true;
+    }
+}

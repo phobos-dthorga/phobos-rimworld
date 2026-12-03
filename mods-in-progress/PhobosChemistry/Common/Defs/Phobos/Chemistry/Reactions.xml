@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The reactions of D'thorga Chemistry. Each says what it uses and makes and how fast it goes; its heat, and how far it can go at any heat and pressure, are
+       worked out from the substances' own figures. One whose atoms do not balance is refused when the game starts. A rate is in moles of reaction an hour for
+       each litre, mole or kilogram of catalyst, with every pressure at 1 bar. -->
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_LimeBurning</defName>
+    <label>burning lime</label>
+    <description>Limestone gives up its carbon dioxide above about 850 °C, and takes in a great deal of heat to do it.</description>
+    <source>Silcox's law, by the review of Stanmore and Gilot, Fuel Processing Technology 86, 2005, pages 1707 to 1743: the reverse rate leans on 4026 K. The size of the rate, which is the size of the stones: authored.</source>
+    <figures>
+      <uses><li><substance>PhobosMatter_Limestone</substance></li></uses>
+      <makes>
+        <li><substance>PhobosMatter_Quicklime</substance></li>
+        <li><substance>PhobosMatter_CarbonDioxide</substance></li>
+      </makes>
+      <basis>Moles</basis>
+      <rate>1.2</rate>
+      <rateCelsius>900</rateCelsius>
+      <activationKj>33.4</activationKj>
+      <rateOfReverse>true</rateOfReverse>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_WoodBurning</defName>
+    <label>burning wood</label>
+    <description>A wood fire with air to spare. It happens only in a fire somebody has lit.</description>
+    <source>The balance of cellulose and oxygen; a fire's speed is the fire box's, not the reaction's.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_Wood</substance></li>
+        <li><substance>PhobosMatter_Oxygen</substance><amount>6</amount></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_CarbonDioxide</substance><amount>6</amount></li>
+        <li><substance>PhobosMatter_Steam</substance><amount>5</amount></li>
+      </makes>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_WaterSplitting</defName>
+    <label>splitting water</label>
+    <description>Electricity parts water into hydrogen and oxygen. It happens only between a cell's plates.</description>
+    <source>The balance of water; its speed is the current's.</source>
+    <figures>
+      <uses><li><substance>PhobosMatter_Water</substance><amount>2</amount></li></uses>
+      <makes>
+        <li><substance>PhobosMatter_Hydrogen</substance><amount>2</amount></li>
+        <li><substance>PhobosMatter_Oxygen</substance></li>
+      </makes>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_Ammonia</defName>
+    <label>making ammonia</label>
+    <description>Nitrogen and hydrogen join on hot iron. Hotter is quicker and gives less; more pressure gives more.</description>
+    <source>Nadiri and others, ChemCatChem, 2024, e202400890: 159.4 kJ/mol and an order of 0.654 over magnetite-based iron, in Dyson and Simon's form. What a kilogram of our iron makes, and how much oxygen and steam block it: authored.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_Nitrogen</substance></li>
+        <li><substance>PhobosMatter_Hydrogen</substance><amount>3</amount></li>
+      </uses>
+      <makes><li><substance>PhobosMatter_Ammonia</substance><amount>2</amount></li></makes>
+      <basis>Catalyst</basis>
+      <rate>35</rate>
+      <rateCelsius>450</rateCelsius>
+      <activationKj>159.4</activationKj>
+      <rateOfReverse>true</rateOfReverse>
+      <leansOn>
+        <li><substance>PhobosMatter_Nitrogen</substance><amount>1</amount></li>
+        <li><substance>PhobosMatter_Hydrogen</substance><amount>1.962</amount></li>
+        <li><substance>PhobosMatter_Ammonia</substance><amount>-1.308</amount></li>
+      </leansOn>
+      <blockedBy>
+        <li><substance>PhobosMatter_Oxygen</substance><amount>200</amount></li>
+        <li><substance>PhobosMatter_Steam</substance><amount>200</amount></li>
+      </blockedBy>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_AmmoniaBoiling</defName>
+    <label>ammonia boiling</label>
+    <description>Liquid ammonia boils, or its gas turns to liquid, until the two agree for the heat and the pressure.</description>
+    <source>Its balance is the substances' own. Its speed is authored: quick beside everything else in a plant.</source>
+    <figures>
+      <uses><li><substance>PhobosMatter_LiquidAmmonia</substance></li></uses>
+      <makes><li><substance>PhobosMatter_Ammonia</substance></li></makes>
+      <rate>50</rate>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_WaterBoiling</defName>
+    <label>water boiling</label>
+    <description>Water boils or steam turns to water, until the two agree for the heat and the pressure.</description>
+    <source>Its balance is the substances' own. Its speed is authored: quick beside everything else in a plant.</source>
+    <figures>
+      <uses><li><substance>PhobosMatter_Water</substance></li></uses>
+      <makes><li><substance>PhobosMatter_Steam</substance></li></makes>
+      <rate>50</rate>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_CarbamateJoining</defName>
+    <label>ammonia and carbon dioxide joining</label>
+    <description>Two parts of ammonia and one of carbon dioxide join to a melt, and give off a great deal of heat. At low pressure the melt falls apart again.</description>
+    <source>Its balance is the substances' own, checked against the 117 kJ/mol of Wikipedia's "Urea". Its speed is authored: quick, as it is in industry.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_Ammonia</substance><amount>2</amount></li>
+        <li><substance>PhobosMatter_CarbonDioxide</substance></li>
+      </uses>
+      <makes><li><substance>PhobosMatter_Carbamate</substance></li></makes>
+      <rate>5</rate>
+      <rateCelsius>180</rateCelsius>
+      <activationKj>40</activationKj>
+      <leansOn>
+        <li><substance>PhobosMatter_Ammonia</substance><amount>1</amount></li>
+        <li><substance>PhobosMatter_CarbonDioxide</substance><amount>0.5</amount></li>
+      </leansOn>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_UreaForming</defName>
+    <label>urea forming</label>
+    <description>The melt gives up water and becomes urea, slowly, and only about half of it before the two agree.</description>
+    <source>Its balance is the substances' own, checked against US patent 6,632,967 (DSM). Its speed is authored, from the half hour or so industry gives it.</source>
+    <figures>
+      <uses><li><substance>PhobosMatter_Carbamate</substance></li></uses>
+      <makes>
+        <li><substance>PhobosMatter_Urea</substance></li>
+        <li><substance>PhobosMatter_Water</substance></li>
+      </makes>
+      <basis>Moles</basis>
+      <rate>2</rate>
+      <rateCelsius>180</rateCelsius>
+      <activationKj>100</activationKj>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+</Defs>

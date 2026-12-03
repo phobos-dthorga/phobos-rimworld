@@ -1,0 +1,56 @@
+[
+ {
+  "name": "lime-kiln-map",
+  "title": "Lime kiln as it stands on the map (PhobosChemistry_LimeKiln)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishStand.png",
+    "role": "our approved outdoor machine stand from the same game, seen from above: match its camera, outline weight, shading and finish only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the lime kiln, a 3 by 3 building; glow, flame and smoke are drawn live by the game over the shaft's mouth, the fire door and the flue (docs/development/building-systems.md, BS11)",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/LimeKiln.png",
+   "size": "a 3 by 3 building, about 400 px in game; requested at 1024",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 3 Dec 2026 by card (\"Yes, up to US$2\"), as the pilot whose style the other machines follow",
+   "note": "the shaft's mouth, the flue's mouth and the fire door are dark and empty: the game lights them"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a colony's LIME KILN, which burns limestone to quicklime. Image 1 is our approved machine stand from the same game: match its camera, outline weight, shading and finish only; draw a completely different machine.\n\nSquare canvas, plain pure white background, the kiln filling about 92 percent of it, squarish, with the top edge as its back and the bottom edge as the side people work from. THREE dominant shapes: (1) UPPER RIGHT, the largest: the round top of a thick brick shaft, seen from straight above as a wide ring of warm red-brown firebricks laid in circles, bound by a riveted steel hoop, with a dark empty round mouth at its centre. (2) LOWER LEFT: the flat brick roof of a square fire box joined to the shaft, with two steel straps across it and, at its bottom edge, a heavy iron fire door seen from above as a dark horizontal slot with a hinge at each end. (3) UPPER LEFT: the round steel flue rising from the fire box, seen from above as a smaller steel ring with a dark empty mouth. Around them a low base of pale concrete slabs dusted with white lime. LOWER RIGHT: a short steel chute where finished lime is drawn out, with a little heap of white lumps at its end. On the RIGHT edge a small grey blower with a short capped pipe flange for gas pointing right.\n\nMaterials: warm firebrick, worn grey steel, pale concrete, white lime dust, and one small faded safety-orange band on the blower.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nThe three mouths are dark and empty: no fire, no glow, no smoke, no stones in them. No people, text, letters, numbers, logos, dials, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "lime-kiln-cutaway",
+  "title": "Lime kiln cut open, for its window",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishStand.png",
+    "role": "our approved outdoor machine stand from the same game: match its outline weight, shading, palette and finish only; do not copy its shape or its view"
+   }
+  ],
+  "art_plan": {
+   "item": "the lime kiln's cutaway, shown large in its window; fire, glow, stones, gas and levels are drawn live in its hollow spaces (BS9)",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/LimeKiln.png",
+   "size": "drawn at about 900 px wide in the window, more on a large screen; requested at 1536 x 1024",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service; approved by the owner on 3 Dec 2026 by card (\"Yes, up to US$2\"), as the pilot whose style the other machines follow",
+   "note": "the three hollow spaces are asked for in flat pure magenta, so a script can find them exactly and clear them for the live layers"
+  },
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nCreate an ORIGINAL illustration of a colony's LIME KILN cut open so that its inside can be seen. Image 1 is our approved machine from the same game: match its outline weight, shading and finish only.\n\nLandscape canvas, plain pure white background, the machine filling about 92 percent of the width and height. From left to right:\n\nLEFT THIRD: a square FIRE BOX with thick walls of firebrick, its bricks shown one by one where they are cut, and a slim iron grate low down inside it. From its roof at the left a tall round steel FLUE rises to the top of the picture, cut open as well. CENTRE, the largest: a tall straight SHAFT of firebrick, joined to the fire box by one shared brick wall, reaching almost the whole height of the picture, with a steel hopper shaped like a funnel on its top and a steel sliding gate at its bottom over a short chute. RIGHT: a gas pipe leaves the shaft near its top, turns down, passes through a round grey steel BLOWER with its casing closed, and ends in an open pipe flange at the right edge of the picture, at half height. All of it stands on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the fire box above and below the grate, the inside of the flue, and the inside of the shaft from the hopper down to the gate. Each hollow space is a clean simple shape with straight sides. Magenta appears nowhere else.\n\nMaterials: warm red-brown firebrick with a paler row nearest the heat, worn grey steel with rivets and bolted flanges, pale concrete with white lime dust, one small faded safety-orange band on the blower. Rich, careful detail in the brickwork, hoops, flanges and bolts.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, stones, gas, people, text, letters, numbers, labels, arrows, logos, dials or lamps. No sky, landscape or shadow outside the object."
+ }
+]

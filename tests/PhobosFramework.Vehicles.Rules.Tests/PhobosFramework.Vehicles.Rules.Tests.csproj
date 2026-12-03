@@ -16,6 +16,9 @@
     <Compile Include="../../src/PhobosFramework/Rules/PowerUnits.cs" Link="Rules/PowerUnits.cs" />
     <!-- Framework 0.360.0: the standard atmosphere, which the engine feed rule reads for the air at cruising height. -->
     <Compile Include="../../src/PhobosFramework/Rules/AirRule.cs" Link="Rules/AirRule.cs" />
+    <!-- Framework 0.423.0: the stages and the time since the last look, which buildings with parts use too. -->
+    <Compile Include="../../src/PhobosFramework/Rules/StageRule.cs" Link="Rules/StageRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/ElapsedRule.cs" Link="Rules/ElapsedRule.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />

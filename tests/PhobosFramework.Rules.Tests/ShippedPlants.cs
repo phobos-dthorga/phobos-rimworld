@@ -1,0 +1,95 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Xml.Linq;
+
+namespace Phobos.Framework.Rules.Tests;
+
+/// <summary>
+/// The substances, reactions and plants our mods ship, read from their own XML as the game would read them: so what is tested is what ships. A field the
+/// classes have not, or a number that is not one, fails the read.
+/// </summary>
+public static class ShippedPlants
+{
+    public static readonly Dictionary<string, SubstanceFigures> Substances = new();
+    public static readonly Dictionary<string, ReactionFigures> Reactions = new();
+    public static readonly Dictionary<string, PlantSpec> Plants = new();
+    /// <summary>For each upgrade, the plants it fits and what it changes.</summary>
+    public static readonly Dictionary<string, (List<string> plants, List<PlantChange> changes)> Upgrades = new();
+    /// <summary>What each named Def says its figures come from.</summary>
+    public static readonly Dictionary<string, string> Sources = new();
+
+    static ShippedPlants()
+    {
+        // A mod being built waits beside the finished ones (mods-in-progress/README.md), and its figures are held to the same.
+        foreach (string file in new[] { "mods", "mods-in-progress" }.Select(folder => Path.Combine(Root(), folder)).Where(Directory.Exists)
+                     .SelectMany(folder => Directory.EnumerateFiles(folder, "*.xml", SearchOption.AllDirectories)))
+        {
+            if (!file.Contains(Path.DirectorySeparatorChar + "Defs" + Path.DirectorySeparatorChar)) continue;
+            string text = File.ReadAllText(file);
+            if (!text.Contains("Phobos.Framework.Plants.")) continue;
+            foreach (XElement def in XDocument.Parse(text).Root!.Elements()) Def(def);
+        }
+    }
+
+    static void Def(XElement def)
+    {
+        string name = def.Element("defName")?.Value ?? "";
+        if (def.Element("source") is { } source) Sources[name] = source.Value;
+        switch (def.Name.LocalName)
+        {
+            case "Phobos.Framework.Plants.PhobosSubstanceDef":
+                Substances[name] = Read<SubstanceFigures>(def.Element("figures")!);
+                break;
+            case "Phobos.Framework.Plants.PhobosReactionDef":
+                Reactions[name] = Read<ReactionFigures>(def.Element("figures")!);
+                break;
+            case "Phobos.Framework.Plants.PhobosPlantDef":
+                Plants[name] = Read<PlantSpec>(def.Element("plant")!);
+                break;
+            default:
+                foreach (XElement extension in def.Descendants("li").Where(li => (string?)li.Attribute("Class") == "Phobos.Framework.Plants.PhobosPlantChangesExtension"))
+                {
+                    Upgrades[name] = (extension.Elements("plants").Elements("li").Select(li => li.Value).ToList(), Read<List<PlantChange>>(extension.Element("changes")!));
+                }
+                break;
+        }
+    }
+
+    public static PlantRun Make(string plant, double celsius = 15)
+    {
+        PlantRun? run = PlantRun.Make(Plants[plant], key => Substances.GetValueOrDefault(key), key => Reactions.GetValueOrDefault(key), PlantSpec.Kelvin(celsius), out string error);
+        return run ?? throw new InvalidOperationException(plant + ": " + error);
+    }
+
+    static T Read<T>(XElement element) => (T)Read(typeof(T), element);
+
+    static object Read(Type type, XElement element)
+    {
+        string text = element.Value.Trim();
+        if (type == typeof(string)) return text;
+        if (type == typeof(double)) return double.Parse(text, CultureInfo.InvariantCulture);
+        if (type == typeof(int)) return int.Parse(text, CultureInfo.InvariantCulture);
+        if (type == typeof(bool)) return bool.Parse(text);
+        if (type.IsEnum) return Enum.Parse(type, text);
+        object made = Activator.CreateInstance(type)!;
+        if (made is IList list)
+        {
+            foreach (XElement li in element.Elements()) list.Add(Read(type.GetGenericArguments()[0], li));
+            return made;
+        }
+        foreach (XElement child in element.Elements())
+        {
+            FieldInfo field = type.GetField(child.Name.LocalName) ?? throw new InvalidDataException(type.Name + " has no field called " + child.Name.LocalName);
+            field.SetValue(made, Read(field.FieldType, child));
+        }
+        return made;
+    }
+
+    static string Root([CallerFilePath] string here = "") => Path.GetFullPath(Path.Combine(Path.GetDirectoryName(here)!, "..", ".."));
+}

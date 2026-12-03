@@ -18,7 +18,8 @@ public sealed class ProcessVessel
     public readonly string Key;
     public readonly IReadOnlyList<Substance> Substances;
     public readonly double[] Moles;
-    public readonly double Litres;
+    /// <summary>Its size. Changed only by an upgrade that makes it larger.</summary>
+    public double Litres;
     /// <summary>The heat its own walls and packing take, joules a kelvin.</summary>
     public readonly double WallHeat;
     /// <summary>A store: kept at the outside temperature, nothing reacts in it, and it holds no more than <see cref="Room"/> moles.</summary>
@@ -61,13 +62,16 @@ public sealed class ProcessVessel
         return moles;
     }
 
-    /// <summary>The litres left to gas.</summary>
-    public double GasLitres()
+    /// <summary>The share of it that solids and liquids take up.</summary>
+    public double Filled()
     {
-        double free = Litres;
-        for (int i = 0; i < Moles.Length; i++) free -= Moles[i] * Substances[i].LitresPerMole;
-        return Math.Max(free, Litres * LeastGasShare);
+        double litres = 0;
+        for (int i = 0; i < Moles.Length; i++) litres += Moles[i] * Substances[i].LitresPerMole;
+        return litres / Litres;
     }
+
+    /// <summary>The litres left to gas.</summary>
+    public double GasLitres() => Litres * Math.Max(1 - Filled(), LeastGasShare);
 
     /// <summary>The bar one mole of gas makes here.</summary>
     public double BarPerMole() => GasConstantBarLitres * Kelvin / GasLitres();

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Buildings with a plant of vessels, parts and reactions (Framework 0.423.0). -->
+  <PhobosPlant_ReadingLine>{READING}: {STAGE}</PhobosPlant_ReadingLine>
+  <PhobosPlant_WantsLighting>Its fire is out. Somebody must light it.</PhobosPlant_WantsLighting>
+</LanguageData>

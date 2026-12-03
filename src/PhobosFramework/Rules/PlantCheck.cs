@@ -1,0 +1,177 @@
+using System;
+using System.Collections.Generic;
+
+namespace Phobos.Framework.Rules;
+
+/// <summary>
+/// What is wrong with a plant's blueprint, in words for whoever wrote it (Framework 0.423.0): a reaction that does not balance, a device between vessels
+/// that are not there, a part that drives nothing. The game asks when it loads Defs and the tests ask of the files we ship. Game-free.
+/// </summary>
+public static class PlantCheck
+{
+    public static List<string> Problems(PlantSpec spec, Func<string, SubstanceFigures?> substance, Func<string, ReactionFigures?> reaction)
+    {
+        var problems = new List<string>();
+        var substances = new List<Substance>();
+        double air = 0;
+        foreach (string key in spec.substances)
+        {
+            SubstanceFigures? figures = substance(key);
+            if (figures == null) problems.Add("no substance is called " + key);
+            else if (Make(key, figures, problems) is { } made)
+            {
+                substances.Add(made);
+                air += figures.airShare;
+            }
+        }
+        // Everything else names substances, so it is not worth reading before they are right.
+        if (problems.Count > 0) return problems;
+        foreach (string key in spec.reactions)
+        {
+            ReactionFigures? figures = reaction(key);
+            if (figures == null) problems.Add("no reaction is called " + key);
+            else CheckReaction(key, figures, substances, problems);
+        }
+        CheckKeys(spec, problems);
+        foreach (VesselSpec vessel in spec.vessels)
+        {
+            if (vessel.litres <= 0) problems.Add("the vessel " + vessel.key + " has no size");
+            foreach (SubstanceAmount held in vessel.holds) CheckSubstance(spec, held.substance, "the vessel " + vessel.key, problems);
+        }
+        foreach (DeviceSpec device in spec.devices) CheckDevice(spec, device, air, problems);
+        foreach (PartSpec part in spec.parts) CheckPart(spec, part, problems);
+        foreach (ControlSpec control in spec.controls)
+        {
+            string who = "the control " + control.key;
+            if (control.options.Count < 2) problems.Add(who + " has nothing to choose between");
+            if (!control.options.Exists(option => option.key == control.start)) problems.Add(who + " starts at no option of its own");
+            foreach (ControlOption option in control.options) CheckChanges(spec, option.changes, who, problems);
+        }
+        foreach (ReadingSpec reading in spec.readings) CheckReading(spec, reading, problems);
+        return problems;
+    }
+
+    /// <summary>The substance, or null with why its figures cannot make one.</summary>
+    public static Substance? Make(string key, SubstanceFigures figures, List<string> problems)
+    {
+        if (ChemicalFormula.Parse(figures.formula, out string error) == null) problems.Add(key + ": " + error);
+        else if (figures.heat.Count == 0) problems.Add(key + " has no heat capacity");
+        else if (figures.phase != MatterPhase.Gas && figures.density <= 0) problems.Add(key + " is a liquid or a solid with no density");
+        else return figures.Build(key);
+        return null;
+    }
+
+    /// <summary>What is wrong with one reaction over these substances: one that is missing, or atoms that do not balance.</summary>
+    public static void CheckReaction(string key, ReactionFigures figures, IReadOnlyList<Substance> substances, List<string> problems)
+    {
+        if (figures.uses.Count == 0 || figures.makes.Count == 0) problems.Add(key + " uses or makes nothing");
+        else if (figures.Build(key, substances, out string lacks) is not { } made) problems.Add(key + " needs " + lacks);
+        else if (made.Unbalanced() is { } unbalanced) problems.Add(unbalanced);
+    }
+
+    /// <summary>What changes to a plant, an upgrade's or a control's, name that it has not.</summary>
+    public static void CheckChanges(PlantSpec spec, IEnumerable<PlantChange> changes, string who, List<string> problems)
+    {
+        foreach (PlantChange change in changes) CheckTarget(spec, change.at, change.figure, who, problems);
+    }
+
+    static void CheckTarget(PlantSpec spec, string at, PlantFigure figure, string who, List<string> problems)
+    {
+        if ((PlantFigures.OfVessel(figure) ? spec.Vessel(at) : spec.Device(at)) < 0) problems.Add(who + " changes the " + figure + " of " + at + ", which the plant has not");
+    }
+
+    static void CheckKeys(PlantSpec spec, List<string> problems)
+    {
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (VesselSpec vessel in spec.vessels) CheckKey(vessel.key, seen, problems);
+        foreach (DeviceSpec device in spec.devices) CheckKey(device.key, seen, problems);
+        seen.Clear();
+        foreach (PartSpec part in spec.parts) CheckKey(part.key, seen, problems);
+        seen.Clear();
+        foreach (ControlSpec control in spec.controls) CheckKey(control.key, seen, problems);
+        seen.Clear();
+        foreach (ReadingSpec reading in spec.readings) CheckKey(reading.key, seen, problems);
+    }
+
+    static void CheckKey(string key, HashSet<string> seen, List<string> problems)
+    {
+        if (key == "" || key == PlantSpec.OpenAir) problems.Add("something has no name of its own, or is called air");
+        else if (!seen.Add(key)) problems.Add("two things are called " + key);
+    }
+
+    static void CheckSubstance(PlantSpec spec, string substance, string who, List<string> problems)
+    {
+        if (!spec.substances.Contains(substance)) problems.Add(who + " names the substance '" + substance + "', which is not on the plant's list");
+    }
+
+    static bool Air(string vessel) => vessel == "" || vessel == PlantSpec.OpenAir;
+
+    static void CheckPlace(PlantSpec spec, string vessel, string who, List<string> problems)
+    {
+        if (!Air(vessel) && spec.Vessel(vessel) < 0) problems.Add(who + " names " + vessel + ", which is no vessel of the plant");
+    }
+
+    static void CheckDevice(PlantSpec spec, DeviceSpec device, double air, List<string> problems)
+    {
+        string who = "the device " + device.key;
+        if (device.rating <= 0) problems.Add(who + " has no rating");
+        CheckPlace(spec, device.from, who, problems);
+        CheckPlace(spec, device.to, who, problems);
+        if (device.watch != "" && spec.Vessel(device.watch) < 0) problems.Add(who + " watches no vessel of the plant");
+        foreach (string only in device.only) CheckSubstance(spec, only, who, problems);
+        foreach (OutletSpec outlet in device.outlets)
+        {
+            CheckSubstance(spec, outlet.substance, who, problems);
+            CheckPlace(spec, outlet.vessel, who, problems);
+        }
+        // A flame's oxygen comes with the rest of the air, whose heat goes up the flue: with no nitrogen in the plant it would burn far too hot.
+        if (device.kind == ProcessDeviceKind.Burner && air < 0.9) problems.Add(who + " burns with air, but the plant's list holds only " + air.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + " of what air is");
+        switch (device.kind)
+        {
+            case ProcessDeviceKind.Cell or ProcessDeviceKind.Burner:
+                if (!spec.reactions.Contains(device.reaction)) problems.Add(who + " drives no reaction of the plant");
+                if (Air(device.from)) problems.Add(who + " takes from nothing");
+                if (device.kind == ProcessDeviceKind.Cell && device.kilowattHoursPerMole <= 0) problems.Add(who + " takes no electricity");
+                break;
+            case ProcessDeviceKind.Heater or ProcessDeviceKind.Chiller:
+                if (double.IsNaN(device.setCelsius)) problems.Add(who + " holds no heat: it has no setCelsius");
+                if (device.kind == ProcessDeviceKind.Chiller && device.efficiency <= 0) problems.Add(who + " has no efficiency");
+                break;
+            default:
+                if (Air(device.from) && Air(device.to)) problems.Add(who + " joins the open air to itself");
+                break;
+        }
+    }
+
+    static void CheckPart(PlantSpec spec, PartSpec part, List<string> problems)
+    {
+        string who = "the part " + part.key;
+        if (part.does.Count == 0 && part.catalyst == "") problems.Add(who + " drives nothing");
+        if (part.catalyst != "" && spec.Vessel(part.catalyst) < 0) problems.Add(who + " is a catalyst in no vessel");
+        foreach (PartEffect effect in part.does)
+        {
+            CheckTarget(spec, effect.at, effect.figure, who, problems);
+            if (effect.from <= effect.to) problems.Add(who + " has failed before it begins to");
+        }
+        if (part.wear.device != "" && spec.Device(part.wear.device) < 0) problems.Add(who + " wears with no device of the plant");
+        if (part.wear.vessel != "" && spec.Vessel(part.wear.vessel) < 0) problems.Add(who + " wears by no vessel of the plant");
+    }
+
+    static void CheckReading(PlantSpec spec, ReadingSpec reading, List<string> problems)
+    {
+        string who = "the reading " + reading.key;
+        bool vessel = reading.kind is PlantReadingKind.Celsius or PlantReadingKind.Bar or PlantReadingKind.Kilograms or PlantReadingKind.Full or PlantReadingKind.GasShare
+            or PlantReadingKind.MostGasShare or PlantReadingKind.MassShare or PlantReadingKind.Converted or PlantReadingKind.MadePerDay or PlantReadingKind.HoldsBar;
+        bool device = reading.kind is PlantReadingKind.FlowPerDay or PlantReadingKind.KilowattHoursPerKilogram or PlantReadingKind.HeatKept;
+        bool reaction = reading.kind is PlantReadingKind.MostGasShare or PlantReadingKind.MadePerDay or PlantReadingKind.HoldsBar;
+        bool substance = reading.kind is PlantReadingKind.GasShare or PlantReadingKind.MostGasShare or PlantReadingKind.MassShare or PlantReadingKind.Converted
+            or PlantReadingKind.MadePerDay or PlantReadingKind.KilowattHoursPerKilogram;
+        if ((vessel || reading.vessel != "") && spec.Vessel(reading.vessel) < 0) problems.Add(who + " reads no vessel of the plant");
+        if ((device || reading.device != "") && spec.Device(reading.device) < 0) problems.Add(who + " reads no device of the plant");
+        if ((reaction || reading.reaction != "") && !spec.reactions.Contains(reading.reaction)) problems.Add(who + " reads no reaction of the plant");
+        if (substance || reading.substance != "") CheckSubstance(spec, reading.substance, who, problems);
+        if (reading.kind == PlantReadingKind.Converted) CheckSubstance(spec, reading.second, who, problems);
+        if (reading.most <= reading.least) problems.Add(who + " has no range for its history");
+        if (!StageRule.Ordered(reading.stages.ConvertAll(stage => stage.from), reading.stages.ConvertAll(stage => stage.to))) problems.Add(who + " has stages that overlap or are out of order");
+    }
+}

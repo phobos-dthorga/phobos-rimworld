@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Rules;
 using Phobos.Framework.Vehicles.Rules;
 using Xunit;
 

@@ -1,6 +1,8 @@
 # Building systems: works with parts, heat and real reactions (3 Dec 2026)
 
-**Status (3 Dec 2026):** the sums are built and tested (D'thorga Framework 0.421.0); the buildings are designed here. Nothing is in the game yet.
+**Status (3 Dec 2026):** the sums are built (D'thorga Framework 0.421.0), and so are the plants, their parts' wear and the comp that runs one on a building (0.423.0),
+with D'thorga Chemistry's five plants as data. **No building uses them yet**, nothing is installed, and nothing is tested in game. The owner chose how the window
+looks ([below](#the-owners-choices)).
 
 **The owner's words**, 3 Dec 2026: "While working with the chemistry side-of-things, I want buildings to act similarly to our vehicles and their sub-systems so we
 can model reactions, etc. in fine detail and in visually striking detail at that. It might be best to create a separate, own, Chemistry mod for this, actually,
@@ -61,7 +63,11 @@ These came out of the sums; none was written for [run].
 - **Weather matters.** At 40 °C outside the cold side cannot drain the ammonia so well, and the works makes a quarter less. Frost helps it, and cools the kiln.
 - **A power cut is a story**: the iron bed goes cold in hours, the kiln burns on, and everything comes back when the power does.
 - **Cold to full output takes about twelve hours**, so starting and stopping it is a choice with a cost.
-- **It found three faults of ours**, now cured and tested: two compressors on one vessel let the mixture drift at top pressure; a reactor could lock itself full of one
+- **The five as separate buildings, joined by pipes** (a test runs them for twelve days from the XML we ship): about 10 kg of urea a day on 5.3 kW, from stone, wood, water and air.
+  It found two more traps, both cured. A reactor given one of its two feeds days before the other locked itself full of it, whichever came first. A kiln burned lime faster
+  than its gate let it out, and filled.
+- **More iron alone gives 8%, and with a colder separator over 30%.** The loop is held by where the reaction stops, until something takes the ammonia out sooner.
+- **The mock-up found three faults of ours**, now cured and tested: two compressors on one vessel let the mixture drift at top pressure; a reactor could lock itself full of one
   gas; a cell with no cooler boiled on for ever.
 
 ## From vehicles to buildings
@@ -90,7 +96,7 @@ These came out of the sums; none was written for [run].
 | BS7 | **Upgrades change the plant** | More iron, a colder separator, thicker brick, flue heat recovery, a second stack. Each moves a real figure, so its worth depends on what is holding the works back | **Changes** what to buy next: find the bottleneck. **Noticed by** its picture, which must show it | Our building upgrades, and a new kind of effect | None |
 | BS8 | **Readings, graphs and alarms** | Each reading with its stage and two days of history; an alert only for what needs somebody | **Lets** a fault be found by reading, not guessing | The Framework's own | None |
 | BS9 | **The cutaway** | A painted picture of the machine cut open, with live layers over it: glow by real heat, liquids at their level, bubbles by how fast it reacts, pipes in their gas's colour, numbers on the parts | **Lets** a player see what is wrong before reading a figure | C# drawing on bought pictures; drawn only while the window is open | None |
-| BS10 | **The porthole** | Molecules of the real mixture, moving faster when hotter, flashing as they react: orange for heat given, blue for heat taken | **Lets** a player see *why*: argon crowding the bed, oxygen sitting on the iron. **Changes** nothing else, and should not | C#, only while open | None |
+| BS10 | **The porthole** | Opened by a button in the window [O]. Molecules of the real mixture, moving faster when hotter, flashing as they react: orange for heat given, blue for heat taken | **Lets** a player see *why*: argon crowding the bed, oxygen sitting on the iron. **Changes** nothing else, and should not | C#, only while open | None |
 | BS11 | **On the map** | The building glows as hot as it is, smokes as it burns, steams as it dries, frosts as it chills; its fan turns only when it works; at night a running kiln lights its yard | **Lets** the works be read from across the map | Our effects and turning parts; small layers | Frame time, measured |
 | BS12 | **Gas pipes** | As [chemistry's CH2](chemistry.md#our-own-gas-pipes-ch2): one pipe, coloured by its gas. Each port is a small store in the plant; a run shares what its stores hold | As CH2 | C#, once every 250 ticks a run | As CH2 |
 | BS13 | **Cold, warm and lit** | A plant keeps its heat and its contents. It must be started, takes hours to warm, and a fire must be lit by somebody | **Stops** switching a works off each night for nothing. **Changes** how a power cut is prepared for: a standby generator is worth its place | In the sums | Low |
@@ -148,6 +154,20 @@ air apart, at a size no colony needs [A].
 - **No stand-ins.** The buildings wait for their pictures, as the vehicles do.
 - **Honest exaggerations**, said in the guide: iron at 450 °C does not glow to the eye and ours does a little; a few dozen molecules stand for all of them.
 
+### The owner's choices
+
+Answered by card on 3 Dec 2026. The agent's lean is first in each row.
+
+| Question | Options | Answer |
+| --- | --- | --- |
+| The building's window | **Painted and live** · Drawn by code, as the mock-up was · A schematic, as the vehicles have | **Painted and live** (the lean) |
+| The porthole onto the molecules | **Always shown** · Opened by a button in the window · None | **Opened by a button** |
+| Trial pictures for the kiln, before any other machine | **Up to US$2**, stopping there, and asking again before the next machine · Up to US$5 · Not yet | **Up to US$2** (the lean). **US$1.17 was spent**: three tries each of the map picture and the cutaway |
+
+**The painted window works** [run]: the mock-up now draws the kiln live behind each painting. The picture is asked for with every space of the machine filled in flat
+magenta; those spaces are cut clear, and the glow, stones, flames and levels are drawn **behind** it, so they can never spill over the brickwork. Nothing has to be marked
+out by hand but where each space is. White closed in between the shaft and its pipes is cut clear too.
+
 ## Cost to run
 
 | Work | How often | Cost |
@@ -167,7 +187,6 @@ saved by its Def's name, so **a shipped name never changes**. **Removing the mod
 | --- | --- | --- |
 | **Parts wear** | Normal | Off, slow, normal, fast [A] |
 | **Chemical leaks** | On, from the slice that brings leaks (CH17) | As the chemistry record says |
-| **The porthole** | On | Off draws the cutaway without it |
 
 ## What a next game would need
 
@@ -179,11 +198,16 @@ brings its own buildings, pictures and people. The Defs, the comp and the window
 | Step | What | State |
 | --- | --- | --- |
 | **1. The sums** | Substances, reactions, vessels, devices, with their tests | **Built** (Framework 0.421.0) |
-| **2. The Defs and the comp** | BS1, BS2, BS13; the gate's checks; Chemistry's substances and reactions with their sources | Next |
-| **3. Parts and readings** | BS3 to BS8; the vehicles' shared rules moved to the core as each is needed | |
-| **4. The window** | BS9, BS10 | Wants the first cutaway painting |
-| **5. Pipes** | BS12 | |
+| **2. The Defs and the comp** | BS1, BS2, BS13; the tests read the shipped XML; Chemistry's 14 substances, 8 reactions and 5 plants, with their sources | **Built** (0.423.0) |
+| **3. Parts and readings** | BS3, BS4, BS6 and BS7 are in the sums, and each reading keeps its stage and two days. Left: mending and service (BS5), the building's log, alerts (BS8) | Part built |
+| **4. The window** | BS9, BS10 | Next; the kiln's paintings wait for the owner's pick |
+| **5. Pipes** | BS12. How a run shares its gas is built and tested; the pipe itself is not | |
 | **6. The five buildings** | With their pictures, upgrades, sounds, parts bills and research, as one install with the [care steps in Farming](chemistry.md#an-order-of-slices-agents-default) | One test list for the owner |
+
+**Room heat** [A]: what a plant loses warms its room as the game's own electric smelter does (700 W, 9 a second), not as its little heater does, which is nearly ten times as
+strong for its power. **Gas let out into a room** waits for the leaks (CH17): it needs gases of our own with harm of their own.
+
+**Where it waits:** D'thorga Chemistry's files are in [`mods-in-progress`](../../mods-in-progress/README.md), where no installer looks, and move to `mods` at step 6.
 
 The owner prefers a whole to a part for a first test, so **nothing is installed until step 6** [A].
 

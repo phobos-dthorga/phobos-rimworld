@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The urea works: a hot pressed reactor where about half the melt turns to urea, a stripper that boils the rest back to gas and sends it round again, and a pan
+       that dries what is left. Each feed pump stops at its own amount, and both press harder than either feed does alone: otherwise a reactor
+       given one of them before the other had come would lock itself full of it. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_UreaWorks</defName>
+    <label>urea works</label>
+    <description>Ammonia and carbon dioxide join to a melt under pressure, and about half of it dries to urea. The rest is boiled off and goes round again.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Ammonia</li>
+        <li>PhobosMatter_CarbonDioxide</li>
+        <li>PhobosMatter_Steam</li>
+        <li>PhobosMatter_Water</li>
+        <li>PhobosMatter_LiquidAmmonia</li>
+        <li>PhobosMatter_Carbamate</li>
+        <li>PhobosMatter_Urea</li>
+      </substances>
+      <reactions>
+        <li>PhobosReaction_WaterBoiling</li>
+        <li>PhobosReaction_AmmoniaBoiling</li>
+        <li>PhobosReaction_CarbamateJoining</li>
+        <li>PhobosReaction_UreaForming</li>
+      </reactions>
+      <vessels>
+        <li><key>gas</key><label>carbon dioxide inlet</label><litres>350</litres><store>true</store><room>120</room><fullBar>8</fullBar></li>
+        <li><key>ammonia</key><label>ammonia inlet</label><litres>25</litres><store>true</store><room>800</room></li>
+        <li><key>sacks</key><label>bagging bin</label><litres>120</litres><store>true</store><room>2000</room></li>
+        <li><key>reactor</key><label>reactor</label><litres>6</litres><wallKj>25</wallKj></li>
+        <li><key>stripper</key><label>stripper</label><litres>15</litres><wallKj>12</wallKj></li>
+        <li><key>pan</key><label>drying pan</label><litres>200</litres><wallKj>10</wallKj></li>
+      </vessels>
+      <devices>
+        <li><key>gasPump</key><kind>Mover</kind><from>gas</from><to>reactor</to><rating>8.5</rating><only><li>PhobosMatter_CarbonDioxide</li></only><mostMoles>10</mostMoles><mostBar>190</mostBar><efficiency>0.5</efficiency></li>
+        <li><key>ammoniaPump</key><kind>Mover</kind><from>ammonia</from><to>reactor</to><rating>40</rating><only><li>PhobosMatter_LiquidAmmonia</li></only><mostMoles>45</mostMoles><mostBar>190</mostBar><efficiency>0.6</efficiency></li>
+        <li><key>reactorHeater</key><kind>Heater</kind><to>reactor</to><rating>2</rating><setCelsius>185</setCelsius></li>
+        <li><key>reactorCooler</key><kind>Wall</kind><from>reactor</from><rating>0.05</rating><setCelsius>190</setCelsius></li>
+        <li><key>exchanger</key><kind>Wall</kind><from>reactor</from><to>stripper</to><rating>0.05</rating><working>0</working><setCelsius>186</setCelsius></li>
+        <li><key>reactorLagging</key><kind>Wall</kind><from>reactor</from><rating>0.0006</rating></li>
+        <li>
+          <key>letDown</key><kind>Mover</kind><from>reactor</from><to>stripper</to><rating>60</rating><leastMoles>55</leastMoles><watch>reactor</watch><watchAbove>157</watchAbove><unpowered>true</unpowered>
+          <only><li>PhobosMatter_LiquidAmmonia</li><li>PhobosMatter_Carbamate</li><li>PhobosMatter_Urea</li><li>PhobosMatter_Water</li></only>
+        </li>
+        <li><key>stripperHeater</key><kind>Heater</kind><to>stripper</to><rating>2</rating><setCelsius>140</setCelsius></li>
+        <li><key>stripperLagging</key><kind>Wall</kind><from>stripper</from><rating>0.0006</rating></li>
+        <li><key>recycle</key><kind>Mover</kind><from>stripper</from><to>reactor</to><rating>200</rating><only><li>PhobosMatter_Ammonia</li><li>PhobosMatter_CarbonDioxide</li></only><mostBar>175</mostBar><inletBar>3</inletBar><efficiency>0.5</efficiency></li>
+        <li>
+          <key>over</key><kind>Mover</kind><from>stripper</from><to>pan</to><rating>60</rating><leastMoles>25</leastMoles><watch>stripper</watch><watchAbove>122</watchAbove><unpowered>true</unpowered>
+          <only><li>PhobosMatter_Carbamate</li><li>PhobosMatter_Urea</li><li>PhobosMatter_Water</li></only>
+        </li>
+        <li><key>panHeater</key><kind>Heater</kind><to>pan</to><rating>1.5</rating><setCelsius>135</setCelsius></li>
+        <li><key>panLagging</key><kind>Wall</kind><from>pan</from><rating>0.0005</rating></li>
+        <li><key>vacuum</key><kind>Mover</kind><from>pan</from><rating>90</rating><only><li>PhobosMatter_Steam</li><li>PhobosMatter_Ammonia</li><li>PhobosMatter_CarbonDioxide</li></only><inletBar>0.1</inletBar><efficiency>0.4</efficiency></li>
+        <li>
+          <key>pour</key><kind>Mover</kind><from>pan</from><to>sacks</to><rating>60</rating><leastMoles>30</leastMoles><watch>pan</watch><watchAbove>127</watchAbove><unpowered>true</unpowered>
+          <only><li>PhobosMatter_Urea</li><li>PhobosMatter_Water</li><li>PhobosMatter_Carbamate</li></only>
+        </li>
+      </devices>
+      <parts>
+        <li>
+          <key>pumps</key><label>feed pumps</label><description>Bring in the gas and the liquid ammonia, and send the unused gas round again.</description>
+          <wear><perDay>0.008</perDay><device>gasPump</device></wear>
+          <does>
+            <li><at>gasPump</at><figure>Working</figure></li>
+            <li><at>ammoniaPump</at><figure>Working</figure></li>
+            <li><at>recycle</at><figure>Working</figure></li>
+          </does>
+        </li>
+        <li>
+          <key>heaters</key><label>melt heaters</label><description>Keep the reactor, the stripper and the pan hot.</description>
+          <wear><perDay>0.004</perDay></wear>
+          <does>
+            <li><at>reactorHeater</at><figure>Working</figure></li>
+            <li><at>stripperHeater</at><figure>Working</figure></li>
+            <li><at>panHeater</at><figure>Working</figure></li>
+          </does>
+        </li>
+        <li>
+          <key>valve</key><label>let-down valve</label><description>Lets the melt out of the reactor, at a hundred and fifty times the air's pressure. The melt eats at it.</description>
+          <wear><perDay>0.01</perDay><device>gasPump</device></wear>
+          <does><li><at>letDown</at><figure>Working</figure></li></does>
+        </li>
+        <li>
+          <key>vacuum</key><label>vacuum pump</label><description>Dries the urea. Without it, it pours out wet.</description>
+          <wear><perDay>0.008</perDay></wear>
+          <does><li><at>vacuum</at><figure>Working</figure></li></does>
+        </li>
+      </parts>
+      <controls>
+        <li>
+          <key>run</key><label>works</label><description>Idling, the pans stay hot and nothing new is fed.</description><start>on</start>
+          <options>
+            <li><key>off</key><label>off</label><changes>
+              <li><at>gasPump</at><figure>Working</figure><set>0</set></li><li><at>ammoniaPump</at><figure>Working</figure><set>0</set></li>
+              <li><at>reactorHeater</at><figure>Working</figure><set>0</set></li><li><at>stripperHeater</at><figure>Working</figure><set>0</set></li><li><at>panHeater</at><figure>Working</figure><set>0</set></li>
+            </changes></li>
+            <li><key>idle</key><label>idling</label><changes><li><at>gasPump</at><figure>Working</figure><set>0</set></li><li><at>ammoniaPump</at><figure>Working</figure><set>0</set></li></changes></li>
+            <li><key>on</key><label>on</label></li>
+          </options>
+        </li>
+      </controls>
+      <readings>
+        <li>
+          <key>reactor</key><label>reactor</label><kind>Celsius</kind><vessel>reactor</vessel><least>-50</least><most>250</most>
+          <stages>
+            <li><to>160</to><label>below working heat</label><entered>The urea reactor is below working heat, and its valve is shut.</entered></li>
+            <li><from>160</from><label>working</label><entered>The urea reactor is at working heat.</entered></li>
+          </stages>
+        </li>
+        <li><key>pressure</key><label>reactor pressure</label><kind>Bar</kind><vessel>reactor</vessel><least>0</least><most>220</most></li>
+        <li><key>turned</key><label>melt turned to urea</label><kind>Converted</kind><vessel>reactor</vessel><substance>PhobosMatter_Carbamate</substance><second>PhobosMatter_Urea</second></li>
+        <li><key>round</key><label>gas sent round again</label><kind>FlowPerDay</kind><device>recycle</device><least>0</least><most>60</most></li>
+        <li><key>pure</key><label>urea in the bin</label><kind>MassShare</kind><vessel>pan</vessel><substance>PhobosMatter_Urea</substance><decimals>1</decimals></li>
+        <li><key>made</key><label>urea made</label><kind>FlowPerDay</kind><device>pour</device><substance>PhobosMatter_Urea</substance><decimals>1</decimals><least>0</least><most>30</most></li>
+      </readings>
+    </plant>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

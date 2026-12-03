@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The substances of D'thorga Chemistry (docs/development/building-systems.md). Each is one state of one compound with its measured figures: nothing about a
+       reaction is written anywhere else, as its heat and where it stops are worked out from these. Every figure's source is named beside it; a figure marked
+       authored is ours. Formation enthalpies are in kJ/mol and entropies in J/(mol K), at 25 °C and 1 bar; heat capacities are Shomate coefficients as the NIST
+       Chemistry WebBook prints them, over kelvin. A shipped name never changes: saves hold it. -->
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Nitrogen</defName>
+    <label>nitrogen</label>
+    <description>Four fifths of the air. It hardly reacts with anything, which is why plants starve in the middle of it.</description>
+    <source>Entropy: CODATA Key Values (Cox, Wagman and Medvedev, 1989). Heat capacity: Chase, NIST-JANAF tables, 1998. Share of dry air by volume: US Standard Atmosphere, 1976.</source>
+    <colour>(111, 134, 148)</colour>
+    <figures>
+      <formula>N2</formula>
+      <phase>Gas</phase>
+      <entropy>191.609</entropy>
+      <airShare>0.7808</airShare>
+      <heat>
+        <li><from>100</from><to>500</to><a>28.98641</a><b>1.853978</b><c>-9.647459</c><d>16.63537</d><e>0.000117</e></li>
+        <li><from>500</from><to>2000</to><a>19.50583</a><b>19.88705</b><c>-8.598535</c><d>1.369784</d><e>0.527601</e></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Oxygen</defName>
+    <label>oxygen</label>
+    <description>What fires and people breathe. It ruins an ammonia catalyst by sitting on the iron.</description>
+    <source>Entropy: CODATA Key Values, 1989. Heat capacity: Chase, NIST-JANAF tables, 1998. Share of dry air: US Standard Atmosphere, 1976.</source>
+    <colour>(230, 71, 60)</colour>
+    <figures>
+      <formula>O2</formula>
+      <phase>Gas</phase>
+      <entropy>205.152</entropy>
+      <airShare>0.2095</airShare>
+      <heat>
+        <li><from>100</from><to>700</to><a>31.32234</a><b>-20.23531</b><c>57.86644</c><d>-36.50624</d><e>-0.007374</e></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Argon</defName>
+    <label>argon</label>
+    <description>Nearly a hundredth of the air, and it reacts with nothing at all. It comes along with nitrogen, and gathers wherever gas goes round and round.</description>
+    <source>Entropy: CODATA Key Values, 1989. Heat capacity: five halves of the gas constant, as for any gas of single atoms. Share of dry air: US Standard Atmosphere, 1976.</source>
+    <colour>(69, 196, 200)</colour>
+    <figures>
+      <formula>Ar</formula>
+      <phase>Gas</phase>
+      <entropy>154.846</entropy>
+      <airShare>0.0093</airShare>
+      <heat>
+        <li><from>100</from><to>3000</to><a>20.786</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_CarbonDioxide</defName>
+    <label>carbon dioxide</label>
+    <description>What limestone gives up when it burns to lime, and what fires and people breathe out.</description>
+    <source>Formation and entropy: CODATA Key Values, 1989. Heat capacity: Chase, NIST-JANAF tables, 1998. Its share of the air is rounded.</source>
+    <colour>(169, 176, 174)</colour>
+    <figures>
+      <formula>CO2</formula>
+      <phase>Gas</phase>
+      <formationKj>-393.51</formationKj>
+      <entropy>213.785</entropy>
+      <airShare>0.0004</airShare>
+      <heat>
+        <li><from>298</from><to>1200</to><a>24.99735</a><b>55.18696</b><c>-33.69137</c><d>7.948387</d><e>-0.136638</e></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Hydrogen</defName>
+    <label>hydrogen</label>
+    <description>The lightest gas there is. Split from water with a great deal of electricity, and it burns back to water.</description>
+    <source>Entropy: CODATA Key Values, 1989. Heat capacity: Chase, NIST-JANAF tables, 1998.</source>
+    <colour>(224, 86, 76)</colour>
+    <figures>
+      <formula>H2</formula>
+      <phase>Gas</phase>
+      <entropy>130.680</entropy>
+      <heat>
+        <li><from>298</from><to>1000</to><a>33.066178</a><b>-11.363417</b><c>11.432816</c><d>-2.772874</d><e>-0.158558</e></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Ammonia</defName>
+    <label>ammonia</label>
+    <description>Nitrogen a plant can use, as a gas that takes the breath away long before it harms.</description>
+    <source>Formation and entropy: CODATA Key Values, 1989. Heat capacity: Chase, NIST-JANAF tables, 1998.</source>
+    <colour>(240, 200, 70)</colour>
+    <figures>
+      <formula>NH3</formula>
+      <phase>Gas</phase>
+      <formationKj>-45.94</formationKj>
+      <entropy>192.77</entropy>
+      <heat>
+        <li><from>298</from><to>1400</to><a>19.99563</a><b>49.77119</b><c>-15.37599</c><d>1.921168</d><e>0.189174</e></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_LiquidAmmonia</defName>
+    <label>liquid ammonia</label>
+    <description>Ammonia pressed and cooled until it runs like water.</description>
+    <source>From the gas above and the heat of its boiling: 22.7 kJ/mol at 35 °C (Zander and Thomas, 1979, by the NIST WebBook), placed to boil at 239.7 K and 1 bar. Heat capacity and density: authored, near the published ones.</source>
+    <colour>(240, 214, 120)</colour>
+    <figures>
+      <formula>NH3</formula>
+      <phase>Liquid</phase>
+      <formationKj>-68.94</formationKj>
+      <entropy>96.87</entropy>
+      <density>0.61</density>
+      <heat>
+        <li><from>200</from><to>400</to><a>80</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Water</defName>
+    <label>water</label>
+    <description>Water, as a liquid.</description>
+    <source>Formation and entropy: CODATA Key Values, 1989. Heat capacity: the usual 75.4 J/(mol K), held level.</source>
+    <colour>(77, 159, 214)</colour>
+    <figures>
+      <formula>H2O</formula>
+      <phase>Liquid</phase>
+      <formationKj>-285.830</formationKj>
+      <entropy>69.95</entropy>
+      <density>1.0</density>
+      <heat>
+        <li><from>298</from><to>500</to><a>75.4</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Steam</defName>
+    <label>steam</label>
+    <description>Water, as a gas.</description>
+    <source>Formation and entropy: CODATA Key Values, 1989. Heat capacity: Chase, NIST-JANAF tables, 1998.</source>
+    <colour>(214, 226, 232)</colour>
+    <figures>
+      <formula>H2O</formula>
+      <phase>Gas</phase>
+      <formationKj>-241.826</formationKj>
+      <entropy>188.835</entropy>
+      <heat>
+        <li><from>500</from><to>1700</to><a>30.09200</a><b>6.832514</b><c>6.793435</c><d>-2.534480</d><e>0.082139</e></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Limestone</defName>
+    <label>limestone</label>
+    <description>Old sea floor, and almost half carbon dioxide by weight.</description>
+    <source>Ko, Ahmad and Chang, US Bureau of Mines Report of Investigations 8647, 1982: calcite, and the pressure of gas over it.</source>
+    <colour>(206, 202, 188)</colour>
+    <figures>
+      <formula>CaCO3</formula>
+      <phase>Solid</phase>
+      <formationKj>-1206.85</formationKj>
+      <entropy>91.71</entropy>
+      <density>2.71</density>
+      <heat>
+        <li><from>298</from><to>1500</to><a>99.7389</a><b>26.8902</b><e>-2.15888</e></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Quicklime</defName>
+    <label>quicklime</label>
+    <description>Burned limestone. It sweetens sour soil, and it burns wet skin.</description>
+    <source>Formation and entropy: CODATA Key Values, 1989. Heat capacity: Chase, NIST-JANAF tables, 1998.</source>
+    <colour>(240, 240, 234)</colour>
+    <figures>
+      <formula>CaO</formula>
+      <phase>Solid</phase>
+      <formationKj>-634.92</formationKj>
+      <entropy>38.1</entropy>
+      <density>3.34</density>
+      <heat>
+        <li><from>298</from><to>3200</to><a>49.95403</a><b>4.887916</b><c>-0.352056</c><d>0.046187</d><e>-0.825097</e></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Wood</defName>
+    <label>wood</label>
+    <description>Dry wood, reckoned as the cellulose it mostly is.</description>
+    <source>Placed so that a kilogram gives 17.3 MJ, cellulose's heat of burning to liquid water. Entropy, heat capacity and density: authored.</source>
+    <colour>(150, 104, 62)</colour>
+    <figures>
+      <formula>C6H10O5</formula>
+      <phase>Solid</phase>
+      <formationKj>-985</formationKj>
+      <entropy>180</entropy>
+      <density>0.5</density>
+      <heat>
+        <li><from>298</from><to>900</to><a>200</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Carbamate</defName>
+    <label>ammonium carbamate</label>
+    <description>What ammonia and carbon dioxide make first: a melt on its way to being urea, and quick to fall back apart.</description>
+    <source>The melt is placed by two figures: turning to urea and water takes 15.5 kJ/mol (Wikipedia, "Urea"), and reaches about half at 185 °C (US patent 6,632,967, DSM). Heat capacity and density: authored.</source>
+    <colour>(226, 190, 128)</colour>
+    <figures>
+      <formula>NH4CO2NH2</formula>
+      <phase>Liquid</phase>
+      <formationKj>-619.8</formationKj>
+      <entropy>185.5</entropy>
+      <density>1.4</density>
+      <heat>
+        <li><from>298</from><to>600</to><a>215</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Urea</defName>
+    <label>urea</label>
+    <description>Nearly half nitrogen by weight, harmless to handle, and it keeps for years in a dry sack.</description>
+    <source>From the solid, -333.1 kJ/mol and 104.3 J/(mol K) (NIST WebBook: Kabo and others, 1990; Andersson and others, 1993), melting at 406 K with 14.6 kJ/mol. Heat capacity and density of the melt: authored.</source>
+    <colour>(244, 239, 226)</colour>
+    <figures>
+      <formula>CO(NH2)2</formula>
+      <phase>Liquid</phase>
+      <formationKj>-318.5</formationKj>
+      <entropy>140.2</entropy>
+      <density>1.25</density>
+      <heat>
+        <li><from>298</from><to>600</to><a>140</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+</Defs>

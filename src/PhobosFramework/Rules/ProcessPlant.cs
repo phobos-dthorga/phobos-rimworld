@@ -57,6 +57,8 @@ public sealed class ProcessDevice
     public double InletBar;
     /// <summary>Mover: it stops when what it fills holds this many moles of what it takes: a hopper's feed kept level.</summary>
     public double MostMoles = double.PositiveInfinity;
+    /// <summary>Mover: it stops when solids and liquids take up this share of what it fills, whatever they are: a shaft heaped to its mouth.</summary>
+    public double MostFull = double.PositiveInfinity;
     /// <summary>Mover: it leaves this many moles of what it takes behind: an overflow pipe at that level.</summary>
     public double LeastMoles;
     /// <summary>Burner: whether it is alight. Someone lights it; it goes out when its fuel runs out or it is shut off, not when it has banked itself by what it
@@ -361,6 +363,7 @@ public sealed class ProcessPlant
                 }
                 moles = Math.Min(moles, Math.Max(0, device.MostMoles - held));
             }
+            if (!double.IsInfinity(device.MostFull)) moles *= Math.Clamp((device.MostFull - to.Filled()) / (device.MostFull * PressureBand), 0, 1);
             if (to.Store) moles = Math.Min(moles, Math.Max(0, to.Room - to.AllMoles()));
             else if (device.Together == 0 && !double.IsInfinity(device.MostBar)) moles = Room(device, to, moles);
             double up = to.Bar() / Math.Max(1e-3, BarAt(from));

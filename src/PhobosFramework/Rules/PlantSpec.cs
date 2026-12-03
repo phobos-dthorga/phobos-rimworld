@@ -1,0 +1,323 @@
+using System;
+using System.Collections.Generic;
+
+namespace Phobos.Framework.Rules;
+
+// What a plant is, as plain data (Framework 0.423.0; docs/development/building-systems.md, BS1): the game reads these classes straight from a
+// mod's XML and the tests read the same files, so what is tested is what ships. Field names are the XML's, so they begin small and stay as they
+// are once shipped. Temperatures are written in °C and kept in kelvin.
+
+/// <summary>A heat capacity over a range, as the NIST Chemistry WebBook prints it (<see cref="HeatRange"/>); from and to are in kelvin, as there.</summary>
+public class HeatRangeSpec
+{
+    public double from, to, a, b, c, d, e;
+}
+
+/// <summary>A substance and a number of something: moles, a power, a share.</summary>
+public class SubstanceAmount
+{
+    public string substance = "";
+    public double amount = 1;
+}
+
+/// <summary>The measured figures of one state of one compound (<see cref="Substance"/>).</summary>
+public class SubstanceFigures
+{
+    public string formula = "";
+    public MatterPhase phase;
+    /// <summary>Formation enthalpy at 25 °C, kJ/mol.</summary>
+    public double formationKj;
+    /// <summary>Standard entropy at 25 °C and 1 bar, J/(mol K).</summary>
+    public double entropy;
+    /// <summary>Grams a cubic centimetre, for a liquid or a solid.</summary>
+    public double density;
+    public List<HeatRangeSpec> heat = new();
+    /// <summary>Its share of the open air, by moles.</summary>
+    public double airShare;
+
+    public Substance Build(string key)
+    {
+        var ranges = new HeatRange[heat.Count];
+        for (int i = 0; i < ranges.Length; i++) ranges[i] = new HeatRange(heat[i].from, heat[i].to, heat[i].a, heat[i].b, heat[i].c, heat[i].d, heat[i].e);
+        return new Substance(key, formula, phase, formationKj, entropy, density, ranges);
+    }
+}
+
+/// <summary>A reaction's own figures (<see cref="Reaction"/>): what it uses and makes, and how fast. Its heat and where it stops are worked out.</summary>
+public class ReactionFigures
+{
+    public List<SubstanceAmount> uses = new();
+    public List<SubstanceAmount> makes = new();
+    public RateBasis basis;
+    /// <summary>Moles of reaction an hour for each of the basis, at <see cref="rateCelsius"/> and 1 bar. 0 for one that happens only where a device drives it.</summary>
+    public double rate;
+    public double rateCelsius = 25;
+    public double activationKj;
+    /// <summary>The rate is the reverse reaction's (<see cref="Reaction.RateOfReverse"/>).</summary>
+    public bool rateOfReverse;
+    /// <summary>The power of each pressure or strength its speed leans on.</summary>
+    public List<SubstanceAmount> leansOn = new();
+    /// <summary>Gases that block its catalyst: how much each bar slows it.</summary>
+    public List<SubstanceAmount> blockedBy = new();
+
+    /// <summary>The reaction over a plant's substances, or null with the one it lacks.</summary>
+    public Reaction? Build(string key, IReadOnlyList<Substance> substances, out string lacks)
+    {
+        lacks = "";
+        var terms = new List<ReactionTerm>();
+        foreach (SubstanceAmount used in uses) terms.Add(new ReactionTerm(Find(substances, used.substance, ref lacks), -used.amount));
+        foreach (SubstanceAmount made in makes) terms.Add(new ReactionTerm(Find(substances, made.substance, ref lacks), made.amount));
+        var orders = new (int, double)[leansOn.Count];
+        for (int i = 0; i < orders.Length; i++) orders[i] = (Find(substances, leansOn[i].substance, ref lacks), leansOn[i].amount);
+        // A poison a plant never holds cannot reach it, so it is left out rather than asked for.
+        var blockers = new List<(int, double)>();
+        foreach (SubstanceAmount blocker in blockedBy)
+        {
+            string absent = "";
+            int at = Find(substances, blocker.substance, ref absent);
+            if (absent == "") blockers.Add((at, blocker.amount));
+        }
+        if (lacks != "") return null;
+        return new Reaction(key, substances, terms.ToArray())
+        {
+            Basis = basis, RateAt = rate, ReferenceKelvin = PlantSpec.Kelvin(rateCelsius), Activation = activationKj * 1000, RateOfReverse = rateOfReverse,
+            Orders = orders, Blockers = blockers.ToArray(),
+        };
+    }
+
+    static int Find(IReadOnlyList<Substance> substances, string key, ref string lacks)
+    {
+        for (int i = 0; i < substances.Count; i++)
+        {
+            if (substances[i].Key == key) return i;
+        }
+        lacks = key;
+        return 0;
+    }
+}
+
+/// <summary>A space in a plant (<see cref="ProcessVessel"/>).</summary>
+public class VesselSpec
+{
+    public string key = "", label = "";
+    public double litres = 1;
+    /// <summary>The heat its walls and packing take, kilojoules a kelvin.</summary>
+    public double wallKj;
+    /// <summary>A tank, hopper or holder: at the outside's heat, nothing reacts, <see cref="room"/> moles at most.</summary>
+    public bool store;
+    public double room;
+    /// <summary>For a gas store, the bar it reads when full.</summary>
+    public double fullBar = 1;
+    public double catalystKg;
+    /// <summary>The share of its activity a catalyst loses in an hour at <see cref="catalystCelsius"/>, and how steeply that rises with heat.</summary>
+    public double catalystPerHour, catalystCelsius = 450, catalystActivationKj;
+    /// <summary>What it holds when new, moles.</summary>
+    public List<SubstanceAmount> holds = new();
+}
+
+/// <summary>A working part of a plant (<see cref="ProcessDevice"/>). A figure left out has no effect.</summary>
+public class DeviceSpec
+{
+    public string key = "";
+    public ProcessDeviceKind kind;
+    /// <summary>The vessels it works between; none is the open air.</summary>
+    public string from = "", to = "";
+    /// <summary>Kilowatts for a heater, cell, burner or chiller; kilowatts a kelvin for a wall; moles an hour for a mover; moles an hour a bar for a valve.</summary>
+    public double rating;
+    /// <summary>1 works, 0 does not until something sets it.</summary>
+    public double working = 1;
+    /// <summary>It needs no electricity: a chute, a hand-worked gate. Heaters, cells, chillers and movers need it otherwise.</summary>
+    public bool unpowered;
+    public List<string> only = new();
+    public double setCelsius = double.NaN;
+    public double opensAtBar;
+    public bool oneWay = true;
+    public double mostBar, inletBar, mostMoles, mostFull, leastMoles;
+    public double excessAir = 1.5, flueRecovery;
+    public string watch = "";
+    public double watchBelow = double.NaN, watchAbove = double.NaN;
+    public int together;
+    public double efficiency;
+    public string reaction = "";
+    public double kilowattHoursPerMole;
+    /// <summary>Cell: where each thing it makes goes; a vessel named "air" is the open air. What is not named stays in the cell.</summary>
+    public List<OutletSpec> outlets = new();
+}
+
+public class OutletSpec
+{
+    public string substance = "", vessel = "";
+}
+
+/// <summary>A figure of a vessel or a device that a control, an upgrade or a worn part may change.</summary>
+public enum PlantFigure
+{
+    Working,
+    Rating,
+    SetCelsius,
+    Efficiency,
+    ExcessAir,
+    FlueRecovery,
+    KilowattHoursPerMole,
+    MostBar,
+    MostMoles,
+    LeastMoles,
+    WatchBelow,
+    WatchAbove,
+    /// <summary>A vessel's size.</summary>
+    Litres,
+    /// <summary>A store's room, moles.</summary>
+    Room,
+    CatalystKg,
+}
+
+/// <summary>One change to one figure: first whatever sets it, then whatever multiplies it.</summary>
+public class PlantChange
+{
+    /// <summary>The vessel or device.</summary>
+    public string at = "";
+    public PlantFigure figure;
+    public double set = double.NaN;
+    public double times = 1;
+}
+
+/// <summary>What a part's wear does: between two healths the figure is multiplied by something between two numbers.</summary>
+public class PartEffect
+{
+    public string at = "";
+    public PlantFigure figure;
+    /// <summary>The health below which it begins, and at which it is complete.</summary>
+    public double from = 0.6, to = 0.05;
+    /// <summary>What multiplies the figure while the part is sound, and once it has failed.</summary>
+    public double sound = 1, failed;
+}
+
+/// <summary>What wears a part: work, heat and starting from cold.</summary>
+public class WearSpec
+{
+    /// <summary>The share of its health lost in a day at full work.</summary>
+    public double perDay;
+    /// <summary>The device whose work counts; none wears it whenever the plant is hot or working.</summary>
+    public string device = "";
+    /// <summary>It wears faster when this vessel is hotter than <see cref="hardAbove"/>, twice as fast for every <see cref="doublesEvery"/> °C.</summary>
+    public string vessel = "";
+    public double hardAbove = double.NaN, doublesEvery = 50;
+    /// <summary>The share lost each time that vessel heats past <see cref="startAbove"/> from cold.</summary>
+    public double perStart;
+    public double startAbove = double.NaN;
+}
+
+/// <summary>A part with a health: what it is, what wears it and what it does as it wears.</summary>
+public class PartSpec
+{
+    public string key = "", label = "", description = "";
+    /// <summary>For a catalyst: the vessel it is in, whose activity is its health.</summary>
+    public string catalyst = "";
+    public WearSpec wear = new();
+    public List<PartEffect> does = new();
+}
+
+public class ControlOption
+{
+    public string key = "", label = "";
+    public List<PlantChange> changes = new();
+}
+
+/// <summary>A setting the player chooses by a row of buttons.</summary>
+public class ControlSpec
+{
+    public string key = "", label = "", description = "";
+    /// <summary>The option it starts at.</summary>
+    public string start = "";
+    public List<ControlOption> options = new();
+
+    public int Start => Math.Max(0, options.FindIndex(option => option.key == start));
+}
+
+/// <summary>What a reading reads.</summary>
+public enum PlantReadingKind
+{
+    /// <summary>A vessel's heat, °C.</summary>
+    Celsius,
+    /// <summary>A vessel's pressure, bar.</summary>
+    Bar,
+    /// <summary>The kilograms of a substance a vessel holds, or of everything.</summary>
+    Kilograms,
+    /// <summary>How full a store is, per cent.</summary>
+    Full,
+    /// <summary>A substance's share of a vessel's gas, per cent.</summary>
+    GasShare,
+    /// <summary>The share it would have were the reaction left to finish at this heat and pressure, per cent.</summary>
+    MostGasShare,
+    /// <summary>A substance's share of a vessel's liquid and solid, by weight, per cent.</summary>
+    MassShare,
+    /// <summary>How far a reaction that turns the first substance to the second has gone, per cent.</summary>
+    Converted,
+    /// <summary>Kilograms a day a device moves, makes or burns, of a substance or of everything.</summary>
+    FlowPerDay,
+    /// <summary>Kilograms a day of a substance a reaction makes in a vessel.</summary>
+    MadePerDay,
+    /// <summary>Electricity a device takes, or the whole plant, kilowatts.</summary>
+    Kilowatts,
+    /// <summary>Kilowatt-hours a device takes for a kilogram of a substance.</summary>
+    KilowattHoursPerKilogram,
+    /// <summary>The pressure of gas a reaction can hold at a vessel's heat, bar: limestone's, over lime.</summary>
+    HoldsBar,
+    /// <summary>The share of a burner's heat that stays, per cent.</summary>
+    HeatKept,
+}
+
+public enum ReadingLevel
+{
+    Fine,
+    /// <summary>Worth a look.</summary>
+    Watch,
+    /// <summary>Something is failing or being harmed.</summary>
+    Trouble,
+}
+
+public class ReadingStage
+{
+    public double from = double.NaN, to = double.NaN;
+    public string label = "";
+    public ReadingLevel level;
+    /// <summary>What the plant's log says as it enters this stage; nothing when left out.</summary>
+    public string entered = "";
+
+    public bool Holds(double value) => StageRule.Holds(value, from, to);
+}
+
+public class ReadingSpec
+{
+    public string key = "", label = "";
+    public PlantReadingKind kind;
+    public string vessel = "", device = "", reaction = "", substance = "", second = "";
+    public int decimals;
+    /// <summary>The range its history is kept over.</summary>
+    public double least, most = 100;
+    public List<ReadingStage> stages = new();
+}
+
+/// <summary>A whole plant: one building's works.</summary>
+public class PlantSpec
+{
+    public const double ZeroCelsius = 273.15;
+    /// <summary>The name that stands for the open air where a vessel is wanted.</summary>
+    public const string OpenAir = "air";
+
+    public List<string> substances = new();
+    public List<string> reactions = new();
+    public List<VesselSpec> vessels = new();
+    public List<DeviceSpec> devices = new();
+    public List<PartSpec> parts = new();
+    public List<ControlSpec> controls = new();
+    public List<ReadingSpec> readings = new();
+
+    public static double Kelvin(double celsius) => celsius + ZeroCelsius;
+
+    public int Vessel(string key) => vessels.FindIndex(vessel => vessel.key == key);
+    public int Device(string key) => devices.FindIndex(device => device.key == key);
+    public int Part(string key) => parts.FindIndex(part => part.key == key);
+    public int Control(string key) => controls.FindIndex(control => control.key == key);
+    public int Reading(string key) => readings.FindIndex(reading => reading.key == key);
+}
