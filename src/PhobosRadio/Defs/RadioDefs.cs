@@ -499,6 +499,14 @@ public class RadioRulesDef : Def
     public FloatRange jointWritesDays = new(12f, 24f);
     public int jointFavourGoodwill = 4;
     public int jointQuietGoodwill = 3;
+    /// <summary>The research net (Radio 0.176.0, DL77): the hour of each colony's evening it is on (below nought for never) and the days from one to the next; how many towns
+    /// are listened for besides those already reached, and how many are heard at most; how often a town asks for somebody to work with; and what listening teaches of research.</summary>
+    public int jointNetHour = 21;
+    public int jointNetEveryDays = 7;
+    public int jointNetTried = 24;
+    public int jointNetMostTowns = 7;
+    public float jointNetCallChance = 0.6f;
+    public float jointNetLearning = 200f;
     /// <summary>How far away a town may be, in tiles, to be listed for papers taken there by road (Radio 0.168.0).</summary>
     public float jointRoadTiles = 60f;
     /// <summary>The highest tech level of project a town with no radio helps with in the fields it is good at; in any other, its own level.</summary>

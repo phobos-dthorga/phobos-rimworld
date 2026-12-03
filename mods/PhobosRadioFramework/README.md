@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.175.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.176.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -162,6 +162,7 @@ figures are here.
   towns** can take part. **A case can be lost on the road**; your own bench work never is.
   From 0.171.0 towns also write to you first, and their figures may disagree with yours. **A town kept waiting for 15 days asks if you are still there, and closes the file 10 days later**:
   3 goodwill and a little trust lost, and no work (setting: **Towns close the file if you go quiet**).
+  From 0.176.0 the towns also hold a weekly **research net** at 21:00, where you hear what each is working on and who wants a partner. **Somebody must be listening at a radio; nobody is woken for it.**
 - **Microwave links (0.152.0)**: dishes aimed at each other join your homes, relay masts and relay posts, at up to 336 Mbit/s. Calls cross
   them clearly, and up to twelve links in a row count as one hop. **Rain slows the fast bands and can cut them.** One dish serves one other dish, so a place in the
   middle needs two.

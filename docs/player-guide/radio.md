@@ -1361,6 +1361,27 @@ for what suits the town's own fields.
 - **What they ask to be taught** is one step beyond what their people know, and in a field the town is good at. It is never the price of their notes.
 - Not yet tested in game.
 
+#### The weekly research net (from 0.176.0)
+
+**Once a week, at 21:00, the towns' researchers come on the air one after another and say what they are working on.** It is the easiest way to find somebody to work with.
+
+1. **Have somebody at a radio that evening**: keeping watch at a desk, or awake with a hand-held in touch. Nobody is woken for it. If nobody listens it is missed, and there is another one a week later.
+2. Press **Mail and data**, then **Joint research**, then **Research net**, to read what each town said and to see when the next one is.
+3. **If a town asks for somebody to work with, a letter says so.** Press **Look at the project** and begin it with them before the next net: they add **15% more** to your first papers.
+
+| What you see beside a town | What it means |
+| --- | --- |
+| **clear** | You hear each other |
+| **faint** | Part of what they said was lost. A better antenna brings in the rest |
+| **clear, cannot hear you** | You hear them, but your signal does not reach them. More power helps |
+
+- **Listening is enough.** Up to seven towns are heard: those you work with, some straight off the air, and some your radio already reaches. Better antennas and HF bring in more of them from farther away.
+- **If your listener can talk and is heard, they say what your colony is researching.** A town that is good at it may offer to do it with you. Towns that heard you also write to you first more often.
+- **Everybody who listens learns a little Intellectual.** A colonist a town speaks of by name is glad of it for four days.
+- Towns that keep no radio, and hostile ones, are never on it.
+- It comes and goes with **Research together with friendly towns** in mod settings (Calling page).
+- Not yet tested in game.
+
 #### When their figures and yours do not agree (from 0.171.0)
 
 **Now and then, from the second round on, a letter says that the two sets of figures do not agree.** It comes in place of anything else they would have asked for. You choose:

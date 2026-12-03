@@ -23,7 +23,7 @@ public static class JointInitiative
 {
     /// <summary>How long an offer waits for an answer before it is gone, in days.</summary>
     const int OfferDays = 6;
-    /// <summary>How much more often somebody writes who knows the colony.</summary>
+    /// <summary>How much more often somebody writes who knows the colony, or has heard it on the research net (Radio 0.176.0).</summary>
     const float KnownWeight = 3f;
 
     /// <summary>When the next town writes, in game ticks; 0 before it is settled.</summary>
@@ -107,7 +107,7 @@ public static class JointInitiative
             // Nobody asks a place that does no research.
             if (JointResearch.BestPerHour(home, null) <= 0f) continue;
             var towns = JointJourneys.Towns(home).Where(town => Idle(town) && JointResearch.TownRefusal(home, town) == null)
-                .Select(town => (Town: town, Weight: JointResearch.PartnerOf(town) != null ? KnownWeight : 1f)).ToList();
+                .Select(town => (Town: town, Weight: JointResearch.PartnerOf(town) != null || JointNet.HasHeardUs(town) ? KnownWeight : 1f)).ToList();
             while (towns.Count > 0)
             {
                 var one = towns.RandomElementByWeight(each => each.Weight);

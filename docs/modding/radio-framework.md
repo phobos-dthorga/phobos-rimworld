@@ -42,6 +42,9 @@ Everything is a Def:
   `jointBenchHoursADay` in `RadioRulesDef`. By voice and by road (0.168.0) they are `voiceMostWork` and `voicePointsPerHour` in `jointWork`, and `jointRoadTiles`, `jointElderMostTech` and
   `jointVisitorLearning`. What a town does of its own accord (0.171.0) is `disagreeChance`, `nextShare`, `favourHours`, `favourTrust`, `quietWarnDays`, `quietCloseDays`, `quietPatient` and `quietTrust` in
   `jointWork`, and `jointWritesDays`, `jointFavourGoodwill` and `jointQuietGoodwill`.
+- **What a researcher says on the research net** (0.176.0) is a manner's `netWords`, a rule pack with any of `goodEvening`, `hello`, `remark`, `wanted`, `answer` and `goodNight`. It may be left out: the lines
+  anybody may say (`PhobosRadio_NetWords`) do by themselves. The comment at the top of `JointNet.xml` lists the facts and questions. When it is on and who is heard are `jointNetHour` (below nought for
+  never), `jointNetEveryDays`, `jointNetTried`, `jointNetMostTowns`, `jointNetCallChance` and `jointNetLearning` in `RadioRulesDef`; what answering a call is worth is `nextShare` in `jointWork`.
 - **A field of research** (0.161.0) is a `Phobos.Radio.JointFieldDef`. Its `tests` are what puts a project in it: each has any of `kinds` (`Plant`, `Food`, `Medicine`, `Drug`, `BodyPart`,
   `Surgery`, `Weapon`, `Turret`, `Apparel`, `Power`, `Bench`, `Floor`, `Vehicle`), `categories`, `designations` (architect tabs), `words` (the beginnings of words in a name) and a `weight`.
   Everything a project unlocks goes by every field's tests and the highest sum wins; only where nothing it unlocks says anything do the `words` look at the project's own name and its tab's.
@@ -521,7 +524,8 @@ now, and time one whole coverage pass of the selected station or antenna (it pau
 a round's bench work at once, write sample letters of every manner to the log, list every project's field, make sample papers
 at a cell, have every town worked with ask for a kind you choose, meet what they ask, and
 finish what every round by road or by voice is doing now. From 0.171.0 also: have a town write first, have every
-town that waits for the colony tire of it (once to ask, once more to close the file), and have notes disagree whenever they can.
+town that waits for the colony tire of it (once to ask, once more to close the file), and have notes disagree whenever they can. From 0.176.0
+also: have the research net now, where a town asks for somebody to work with if one could.
 
 ## Rebuilding
 

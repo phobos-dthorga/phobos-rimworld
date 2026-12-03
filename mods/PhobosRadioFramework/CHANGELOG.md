@@ -24,6 +24,25 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.176.0] - 2026-12-03 - Draft
+
+The weekly research net (the owner, 3 Dec 2026: "Go ahead with the weekly research net"). Needs D'thorga Framework 0.422.0, as before. Not yet tested in game.
+
+### Added
+
+- **Once a week, at 21:00, the towns' researchers say on the air what they are working on**, each in a manner of their own. Somebody must be listening at a desk or on a hand-held; nobody is woken for it. You hear a town when its
+  signal reaches you, even if yours does not reach it, and a faint one loses part of what it said. Read it all under **Joint research**, then **Research net**.
+- **A town may ask for somebody to work with**, or answer when your listener says what you are researching. A letter says so. Begin that project with them before the next net and they add 15% more to your first papers.
+- **Everybody who listens learns a little Intellectual**, and a colonist a town speaks of by name is glad of it for four days. Towns that heard you write to you first more often.
+
+### Save compatibility
+
+- Safe to add. The first net is on within a week. Nothing to set: it comes with **Research together with friendly towns**.
+
+### For modders
+
+- JointMannerDef has netWords, and RadioRulesDef has six figures beginning jointNet.
+
 ## [0.175.0] - 2026-12-03 - Draft
 
 Towns by data radio (the owner, on the Decisions page, 3 Dec 2026: "Yes, all of it"). Needs D'thorga Framework 0.422.0, as before. Not yet tested in game.

@@ -113,6 +113,22 @@ public static class RadioDebugActions
         Log.Message("[PhobosRadio] Towns " + (JointInitiative.AlwaysDoubts ? "now doubt every set of notes they can: from the second round on, and never twice running." : "doubt notes by chance again."));
     }
 
+    /// <summary>Radio 0.176.0: the research net is on now at the map in view, and a town asks for somebody to work with if one could.</summary>
+    [DebugAction(Category, "Joint research: the research net, now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void ResearchNetNow()
+    {
+        JointNet.AlwaysCalls = true;
+        try
+        {
+            if (JointNet.Hear(Find.CurrentMap) is { } why) Messages.Message(why, MessageTypeDefOf.RejectInput, historical: false);
+            else UI.Window_ResearchNet.Open(Find.CurrentMap);
+        }
+        finally
+        {
+            JointNet.AlwaysCalls = false;
+        }
+    }
+
     /// <summary>Radio 0.160.0: writes two letters of every manner, at each degree of trust, to the log, so the words can be read without waiting for them.</summary>
     [DebugAction(Category, "Joint research: log sample letters", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void LogJointLetters() => Log.Message("[PhobosRadio]\n" + JointLetters.Samples(Find.CurrentMap));

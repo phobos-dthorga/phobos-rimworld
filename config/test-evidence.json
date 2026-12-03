@@ -319,6 +319,20 @@
       "left unanswered": [{"key": "radio.joint-offer", "variant": "lapsed"}]
     }},
     "1152": ["radio.joint-lesson"],
+    "1187": [{"key": "radio.joint-net", "expect": {"towns": ">= 2"}}],
+    "1188": {"parts": {
+      "a town asked": [{"key": "radio.joint-net", "variant": "asked"}],
+      "begun in time": [{"key": "radio.joint-net-taken", "variant": "asked"}]
+    }},
+    "1189": {"parts": {
+      "the colony spoke": ["radio.joint-net-spoke"],
+      "a town answered": [{"key": "radio.joint-net", "variant": "answered"}]
+    }},
+    "1190": {"parts": {
+      "a faint voice": ["radio.joint-net-faint"],
+      "heard, but not hearing the colony": ["radio.joint-net-one-way"]
+    }},
+    "1191": ["radio.joint-net-named"],
     "1154": {"parts": {
       "the figures did not agree": ["radio.joint-doubt"],
       "run again, the colony's right": [{"key": "radio.joint-checked", "variant": "ours"}],

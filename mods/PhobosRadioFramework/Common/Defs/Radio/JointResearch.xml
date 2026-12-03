@@ -312,6 +312,7 @@ If it is lost, the papers in it are lost. Your own bench work is not: it goes wi
     <label>brisk</label>
     <description>Short sentences, straight to the point, and back to work.</description>
     <words>PhobosRadio_WordsBrisk</words>
+    <netWords>PhobosRadio_NetWordsBrisk</netWords>
   </Phobos.Radio.JointMannerDef>
 
   <RulePackDef>
@@ -399,6 +400,7 @@ If it is lost, the papers in it are lost. Your own bench work is not: it goes wi
     <label>careful</label>
     <description>Checks every figure twice, and says which ones they are not sure of.</description>
     <words>PhobosRadio_WordsCareful</words>
+    <netWords>PhobosRadio_NetWordsCareful</netWords>
   </Phobos.Radio.JointMannerDef>
 
   <RulePackDef>
@@ -483,6 +485,7 @@ If it is lost, the papers in it are lost. Your own bench work is not: it goes wi
     <label>talkative</label>
     <description>Delighted to hear from you, and full of news about everyone in town.</description>
     <words>PhobosRadio_WordsTalkative</words>
+    <netWords>PhobosRadio_NetWordsTalkative</netWords>
   </Phobos.Radio.JointMannerDef>
 
   <RulePackDef>
@@ -570,6 +573,7 @@ If it is lost, the papers in it are lost. Your own bench work is not: it goes wi
     <label>dry</label>
     <description>Pretends not to be enjoying this at all.</description>
     <words>PhobosRadio_WordsDry</words>
+    <netWords>PhobosRadio_NetWordsDry</netWords>
   </Phobos.Radio.JointMannerDef>
 
   <RulePackDef>

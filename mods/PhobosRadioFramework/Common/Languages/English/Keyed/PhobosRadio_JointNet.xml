@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The research net (Radio 0.176.0; docs/development/radio-data-links.md, DL77). Agent-authored, for the owner's review. What the voices say is in Defs/Radio/JointNet.xml. -->
+
+  <!-- The window, and the way to it. -->
+  <PhobosRadioResearchNet_Button>Research net</PhobosRadioResearchNet_Button>
+  <PhobosRadioResearchNet_ButtonTip>Once a week the researchers of the towns say on the air what they are working on. Read what was heard last time, and see when the next one is.</PhobosRadioResearchNet_ButtonTip>
+  <PhobosRadioResearchNet_Title>The research net</PhobosRadioResearchNet_Title>
+  <PhobosRadioResearchNet_Intro>Somebody must be listening at a radio at that hour. Nobody is woken for it. You hear a town when its signal reaches you, even if yours does not reach it. Everybody who listens learns a little about research.</PhobosRadioResearchNet_Intro>
+  <PhobosRadioResearchNet_Next>The next one is in {TIME}, at {HOUR}:00.</PhobosRadioResearchNet_Next>
+  <PhobosRadioResearchNet_None>Nothing has been heard here yet.</PhobosRadioResearchNet_None>
+  <PhobosRadioResearchNet_LastHeard>{LISTENER} listened on {DATE}.</PhobosRadioResearchNet_LastHeard>
+  <PhobosRadioResearchNet_LastMissed>Nobody was listening on {DATE}, so it was missed.</PhobosRadioResearchNet_LastMissed>
+  <PhobosRadioResearchNet_Speaker>{WHO} · {FROM}</PhobosRadioResearchNet_Speaker>
+  <PhobosRadioResearchNet_Clear>clear</PhobosRadioResearchNet_Clear>
+  <PhobosRadioResearchNet_ClearTip>They came in clearly, and they can hear you too.</PhobosRadioResearchNet_ClearTip>
+  <PhobosRadioResearchNet_Faint>faint</PhobosRadioResearchNet_Faint>
+  <PhobosRadioResearchNet_FaintTip>They came in weakly, and part of what they said was lost. A better antenna or a quieter receiver would bring in the rest.</PhobosRadioResearchNet_FaintTip>
+  <PhobosRadioResearchNet_OneWay>clear, cannot hear you</PhobosRadioResearchNet_OneWay>
+  <PhobosRadioResearchNet_OneWayTip>You hear them, but your signal does not reach them. More power here would help.</PhobosRadioResearchNet_OneWayTip>
+
+  <!-- A town that wants somebody to work with. -->
+  <PhobosRadioResearchNet_Wanted>{TOWN} is looking for somebody to work on {PROJECT} with. Begin it with them within {TIME}, and they add {MORE} more to your first papers.</PhobosRadioResearchNet_Wanted>
+  <PhobosRadioResearchNet_Answered>{TOWN} heard that you are working on {PROJECT}, and would do it with you. Begin it with them within {TIME}, and they add {MORE} more to your first papers.</PhobosRadioResearchNet_Answered>
+  <PhobosRadioResearchNet_Tag>asked on the net</PhobosRadioResearchNet_Tag>
+  <PhobosRadioResearchNet_Open>Look at the project</PhobosRadioResearchNet_Open>
+  <PhobosRadioResearchNet_ReadAll>Read all that was said</PhobosRadioResearchNet_ReadAll>
+  <PhobosRadioResearchNet_LetterLabel>Research net: {TOWN}</PhobosRadioResearchNet_LetterLabel>
+  <PhobosRadioResearchNet_Said>{WHO}, {FROM}: "{WORDS}"</PhobosRadioResearchNet_Said>
+
+  <!-- The message, the letter's opening and the logbook. -->
+  <PhobosRadioResearchNet_Heard>{LISTENER} listened to the research net. Towns heard: {COUNT}.</PhobosRadioResearchNet_Heard>
+  <PhobosRadioResearchNet_HeardWhere>What they said can be read from a station's "Joint research" window.</PhobosRadioResearchNet_HeardWhere>
+  <PhobosRadioResearchNet_Log>{LISTENER} listened to the research net. Heard: {TOWNS}.</PhobosRadioResearchNet_Log>
+  <PhobosRadioResearchNet_TownAt>{TOWN} ({FIELD})</PhobosRadioResearchNet_TownAt>
+  <PhobosRadioResearchNet_Caller>the research net</PhobosRadioResearchNet_Caller>
+  <PhobosRadioResearchNet_What>what the towns are working on</PhobosRadioResearchNet_What>
+  <PhobosRadioResearchNet_Missed>The research net was on, but nobody was listening at a radio.</PhobosRadioResearchNet_Missed>
+  <PhobosRadioResearchNet_NoneInReach>No town with a researcher and a radio can be heard from here.</PhobosRadioResearchNet_NoneInReach>
+</LanguageData>

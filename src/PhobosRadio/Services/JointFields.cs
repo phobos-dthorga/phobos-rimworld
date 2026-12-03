@@ -137,7 +137,7 @@ public static class JointFields
 
     // ---- A town's ----
 
-    static int Quadrum => (int)(Find.TickManager.TicksAbs / GenDate.TicksPerQuadrum);
+    internal static int Quadrum => (int)(Find.TickManager.TicksAbs / GenDate.TicksPerQuadrum);
 
     /// <summary>The two or three fields a town is good at.</summary>
     public static List<JointFieldDef> Of(Settlement town)

@@ -64,7 +64,7 @@ public static class JointLetters
     const float SlowDays = 4f;
 
     /// <summary>Prefers the lines this researcher has used least. Facts (a name, a time) are not lines, and are not remembered.</summary>
-    sealed class Least(Dictionary<int, int> used, HashSet<string> facts) : GrammarRequest.ICustomizer
+    internal sealed class Least(Dictionary<int, int> used, HashSet<string> facts) : GrammarRequest.ICustomizer
     {
         static int KeyOf(Rule rule) => GenText.StableStringHash(rule.keyword + "|" + rule.Generate());
 

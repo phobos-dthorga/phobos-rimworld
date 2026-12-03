@@ -28,6 +28,8 @@ public class Window_JointResearch : Window
 
     readonly Map home;
     List<Settlement> towns = new();
+    /// <summary>The towns that asked for somebody to work with on the research net.</summary>
+    HashSet<Settlement> wanting = new();
     Settlement? town;
     JointResearcher? person;
     JointPartner? partner;
@@ -35,16 +37,17 @@ public class Window_JointResearch : Window
     ResearchProjectDef? project;
     JointWorkPlan? plan;
     string? refusal;
-    string wait = "", sendRefusal = "", packRefusal = "", ways = "", asks = "", helpers = "";
+    string wait = "", sendRefusal = "", packRefusal = "", ways = "", asks = "", helpers = "", call = "";
     JointWay sendWay;
     JointLetter? letter;
     int readTick = -99999, listTick = -99999;
     Vector2 townsScroll, projectsScroll, lettersScroll, textScroll;
 
-    public Window_JointResearch(Map home, Settlement? town = null)
+    public Window_JointResearch(Map home, Settlement? town = null, ResearchProjectDef? project = null)
     {
         this.home = home;
         this.town = town;
+        this.project = project;
         doCloseX = true;
         doCloseButton = true;
         draggable = true;
@@ -55,10 +58,10 @@ public class Window_JointResearch : Window
 
     public override Vector2 InitialSize => new(980f, 760f);
 
-    public static void Open(Map home, Settlement? town)
+    public static void Open(Map home, Settlement? town, ResearchProjectDef? project = null)
     {
         Find.WindowStack.TryRemove(typeof(Window_JointResearch), doCloseSound: false);
-        Find.WindowStack.Add(new Window_JointResearch(home, town));
+        Find.WindowStack.Add(new Window_JointResearch(home, town, project));
     }
 
     /// <summary>A station's own button, for a home that has no mail yet (Radio 0.168.0).</summary>
@@ -80,11 +83,13 @@ public class Window_JointResearch : Window
             listTick = now;
             towns = JointJourneys.Towns(home).OrderByDescending(each => JointResearch.PartnerOf(each)?.project != null).ThenByDescending(each => JointResearch.PartnerOf(each) != null).ThenBy(each => each.Label).ToList();
         }
+        wanting = towns.Where(each => JointNet.CallOf(each) != null).ToHashSet();
         if (town == null || town.Destroyed || !towns.Contains(town)) town = towns.FirstOrDefault();
         partner = town == null ? null : JointResearch.PartnerOf(town);
         person = town == null ? null : JointResearchers.Of(town);
         asks = partner == null ? "" : JointAsks.WaitText(partner);
         helpers = JointResearch.HelpersText(town?.Faction);
+        call = JointNet.CallText(town);
         if (letter == null || partner == null || !partner.letters.Contains(letter)) letter = partner?.letters.LastOrDefault();
         if (partner?.project != null)
         {
@@ -103,7 +108,12 @@ public class Window_JointResearch : Window
             if (lists || choices.Count == 0)
             {
                 choices = refusal == null ? JointResearch.Choices(home, town) : new List<JointChoice>();
-                if (choices.All(choice => choice.Project != project)) project = choices.FirstOrDefault(choice => choice.Refusal == null)?.Project;
+                if (choices.All(choice => choice.Project != project || choice.Refusal != null))
+                {
+                    // What they asked for on the research net, before anything else (Radio 0.176.0).
+                    ResearchProjectDef? wanted = JointNet.CallOf(town)?.wanted;
+                    project = (choices.FirstOrDefault(choice => choice.Refusal == null && choice.Project == wanted) ?? choices.FirstOrDefault(choice => choice.Refusal == null))?.Project;
+                }
             }
         }
         if (lists) ReadPlan();
@@ -139,6 +149,12 @@ public class Window_JointResearch : Window
         var papers = new Rect(inRect.xMax - 190f, inRect.y, 150f, 30f);
         TooltipHandler.TipRegion(papers, "PhobosRadioPapers_GizmoDesc".Translate());
         if (Widgets.ButtonText(papers, "PhobosRadioPapers_Gizmo".Translate())) Window_PapersAndFolders.Open(home);
+        if (JointNet.Offered(home))
+        {
+            var net = new Rect(papers.x - 156f, inRect.y, 150f, 30f);
+            TooltipHandler.TipRegion(net, "PhobosRadioResearchNet_ButtonTip".Translate());
+            if (Widgets.ButtonText(net, "PhobosRadioResearchNet_Button".Translate())) Window_ResearchNet.Open(home);
+        }
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(new Rect(inRect.x, inRect.y + 34f, inRect.width, 36f), "PhobosRadioJoint_Intro".Translate());
         var body = new Rect(inRect.x, inRect.y + 74f, inRect.width, inRect.height - 74f - CloseButSize.y - 8f);
         Towns(new Rect(body.x, body.y, TownsWidth, body.height));
@@ -184,6 +200,8 @@ public class Window_JointResearch : Window
             }
             using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft)) Widgets.Label(new Rect(34f, row.y + 2f, row.width - 76f, 22f), each.Label.Truncate(row.width - 78f));
             using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(new Rect(34f, row.y + 23f, row.width - 40f, 18f), JointResearchers.Of(each).Name.Truncate(row.width - 42f));
+            if (wanting.Contains(each))
+                using (new TextBlock(GameFont.Tiny, TextAnchor.UpperRight, Theirs)) Widgets.Label(new Rect(row.xMax - 124f, row.y + 23f, 120f, 18f), "PhobosRadioResearchNet_Tag".Translate());
             using (new TextBlock(GameFont.Tiny, TextAnchor.UpperRight, each.Faction?.PlayerRelationKind.GetColor() ?? Color.white))
                 Widgets.Label(new Rect(row.xMax - 44f, row.y + 4f, 40f, 18f), (each.Faction?.PlayerGoodwill ?? 0).ToStringWithSign());
             if (!Widgets.ButtonInvisible(row)) continue;
@@ -339,6 +357,8 @@ public class Window_JointResearch : Window
             y += Mathf.Max(high, beside > 0f ? 32f : 0f) + 4f;
         }
         if (partner is { held: >= 1f }) y += PhobosWidgets.WrappedLine(6f, y, rect.width - 12f, "PhobosRadioJoint_Held".Translate(partner.held.ToString("N0").Named("POINTS")).Resolve()) + 4f;
+        if (call.Length > 0)
+            using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Theirs)) y += PhobosWidgets.WrappedLine(6f, y, rect.width - 12f, call) + 4f;
         if (refusal != null || choices.Count == 0)
         {
             using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, PhobosWidgets.Caution))

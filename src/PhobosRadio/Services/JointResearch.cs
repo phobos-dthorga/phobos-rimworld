@@ -246,7 +246,7 @@ public enum JointWait { Bench, Round, Reading, Ask, TheirPart, Ready, None }
 /// or sold: the gain is always a part of the colony's own work, so there is no price to work round. A town adds more in a field it is good at
 /// (<see cref="JointFields"/>), and papers are written through a project's run (<see cref="JointPapers"/>; slice J2, Radio 0.161.0). Where mail is slow, or a town keeps no
 /// radio, a round goes by a visitor's voice or in a case by road (<see cref="JointJourneys"/>; slice J4, Radio 0.168.0). A town may write first, disagree, or tire of waiting
-/// (<see cref="JointInitiative"/>; slice J5, Radio 0.171.0).
+/// (<see cref="JointInitiative"/>; slice J5, Radio 0.171.0). Every seventh evening the towns say on the air what they are at (<see cref="JointNet"/>; Radio 0.176.0).
 /// <para>Any mod's research is handled by the game's own answers (<see cref="ResearchProjectDef.CanStartNow"/> and
 /// <see cref="ResearchProjectDef.CanBeResearchedAt"/>), asked again at every step; points go in by the game's own <see cref="ResearchManager.AddProgress"/> and
 /// nothing else.</para>
@@ -278,6 +278,7 @@ public static class JointResearch
         JointFields.Clear();
         JointPapers.Clear();
         JointInitiative.Clear();
+        JointNet.Clear();
     }
 
     public static void ExposeData()
@@ -287,6 +288,7 @@ public static class JointResearch
         Scribe_Values.Look(ref nextId, "PhobosJointNextId", 1);
         JointPapers.ExposeData();
         JointInitiative.ExposeData();
+        JointNet.ExposeData();
         partners ??= new List<JointPartner>();
         records ??= new Dictionary<string, float>();
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
@@ -361,7 +363,8 @@ public static class JointResearch
         partner.project = project;
         partner.given = 0f;
         partner.counted = Find.ResearchManager.GetProgress(project);
-        string text = "PhobosRadioJoint_Started".Translate(partner.researcher.Named("RESEARCHER"), partner.townName.Named("TOWN"), project.label.Named("PROJECT")).Resolve();
+        string text = "PhobosRadioJoint_Started".Translate(partner.researcher.Named("RESEARCHER"), partner.townName.Named("TOWN"), project.label.Named("PROJECT")).Resolve()
+            + JointNet.Begun(partner, project);
         RadioLog.Add(RadioLogKind.Diplomacy, text);
         Messages.Message(text, new GlobalTargetInfo(town), MessageTypeDefOf.TaskCompletion, historical: false);
         if (Seen.Wants("radio.joint-started")) Seen.Note("radio.joint-started", null, partner.researcher + ", " + partner.townName + ": " + project.label);
@@ -456,7 +459,11 @@ public static class JointResearch
 
     public static void Look()
     {
-        if (On) JointInitiative.Look();
+        if (On)
+        {
+            JointInitiative.Look();
+            JointNet.Look();
+        }
         if (partners.Count == 0) return;
         for (int i = partners.Count - 1; i >= 0; i--)
         {

@@ -158,15 +158,15 @@ public static class RadioWatch
     /// A call coming in to this map, from <paramref name="caller"/> about <paramref name="what"/>: the colonist who hears it, or null when
     /// nobody does (the call is missed, and logged so). With nobody listening, a station's selective call wakes the on-call colonist.
     /// <paramref name="kind"/> names the call for the seen-in-play note. <paramref name="notThis"/> (Radio 0.76.0): a colonist on the map
-    /// making the call, who cannot be its own listener.
+    /// making the call, who cannot be its own listener. Without <paramref name="wakes"/> (Radio 0.176.0) nobody is woken: what is said to everybody calls nobody.
     /// </summary>
-    public static Pawn? Hear(Map map, string caller, string what, string kind, Pawn? notThis = null)
+    public static Pawn? Hear(Map map, string caller, string what, string kind, Pawn? notThis = null, bool wakes = true)
     {
         RadioWatchState state = Of(map, fresh: true);
         Pawn? atDesk = state.AtDesks.FirstOrDefault(p => p != notThis);
         Pawn? listener = atDesk ?? state.OnHandhelds.FirstOrDefault(p => p != notThis);
         RadioWatchHow how = atDesk != null ? RadioWatchHow.Desk : RadioWatchHow.Handheld;
-        if (listener == null && state.SelectiveCallStation != null && state.OnCall is { } onCall)
+        if (wakes && listener == null && state.SelectiveCallStation != null && state.OnCall is { } onCall)
         {
             RestUtility.WakeUp(onCall);
             // The game's own memory for broken sleep.

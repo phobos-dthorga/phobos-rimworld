@@ -18,6 +18,8 @@ public class JointMannerDef : Def
 {
     /// <summary>Their own words: opening, remark and closing, hello, quiet and shut, included with every letter's.</summary>
     public RulePackDef? words;
+    /// <summary>What they say on the research net beside what anybody may (Radio 0.176.0): evening and night for whoever keeps it, hello, remark, wanting and answering. May be left out.</summary>
+    public RulePackDef? netWords;
     /// <summary>How often a researcher is like this, beside the others.</summary>
     public float commonality = 1f;
     /// <summary>Only for the elders of towns that keep no radio, who are never like the others (Radio 0.168.0).</summary>
@@ -42,6 +44,10 @@ public static class JointResearchDefOf
     public static ThingDef PhobosRadio_JointPaper = null!;
     public static ThingDef PhobosRadio_PaperFolder = null!;
     public static ThoughtDef PhobosRadio_NameOnPaper = null!;
+    /// <summary>The research net (Radio 0.176.0): what anybody may say on it, its letter, and the mood of a colonist a town speaks of.</summary>
+    public static RulePackDef PhobosRadio_NetWords = null!;
+    public static LetterDef PhobosRadio_ResearchNetLetter = null!;
+    public static ThoughtDef PhobosRadio_NamedOnNet = null!;
     /// <summary>A case of papers on its way to a town, or of its notes on their way home (Radio 0.168.0), and the mood of whoever sat with a researcher in their own town.</summary>
     public static ThingDef PhobosRadio_JointCase = null!;
     public static ThoughtDef PhobosRadio_SatWithResearcher = null!;

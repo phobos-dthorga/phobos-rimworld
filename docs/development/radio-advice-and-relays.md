@@ -248,6 +248,9 @@ The owner's cards are 11 to 14 in [the cards as put](#the-cards-as-put).
 
 ## Relays
 
+**Leaned on by the research net** ([DL77](radio-data-links.md#the-research-net-as-built-radio-framework-01760-3-dec-2026), built in 0.176.0): a town these relays or a satellite bring into reach by voice
+may be among those heard; it needs nothing new of them, and takes none of their room.
+
 **Leaned on by joint research** ([slice J4](radio-data-links.md#slice-j4-as-built-radio-framework-01680-3-dec-2026), built in 0.168.0):
 a colonist who stays in a town reads papers home through any relays here, as every caravan's call goes; it needs nothing new of them, but **a voice on every hop**.
 

@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The research net (Radio 0.176.0; docs/development/radio-data-links.md, DL77): every seventh evening the towns in reach say on the air what they are working on.
+       Its letter, the mood of a colonist who is named on it, and its words. When it is on and who is heard are figures in Rules.xml's Def (jointNet...).
+
+       A voice is put together by the game's grammar from the lines below and from those of the researcher's own manner (<netWords> of a JointMannerDef).
+       A line may use: [researcher] [town] [home] always; [field] only if hasField==true; [project] only if hasProject==true; [thing] only if hasThing==true;
+       [colonist] only if hasColonist==true; [other], the town that spoke before, only if hasOther==true.
+       A line may ask: along (0 the season's work has begun, 1 well under way, 2 nearly done), known (they have worked with the colony), faint, calls (they want somebody
+       to work with, and [project] is what on), withUs ([project] is shared with the colony), hasColonist, hasField, hasProject, hasThing, hasOther,
+       sameField (the town before is at the same field), cold, hot (the weather at their town).
+       Never "a" or "an" before [thing], [project] or [field]: a label may need the other, or neither. tests/test_joint_net.py checks all of this. -->
+
+  <LetterDef ParentName="CustomChoiceLetterBase">
+    <defName>PhobosRadio_ResearchNetLetter</defName>
+    <letterClass>Phobos.Radio.Services.ChoiceLetter_PhobosResearchNet</letterClass>
+  </LetterDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_NamedOnNet</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>named on the air</label>
+        <description>They said my name on the research net, and what we are working on together. Every town in reach was listening.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ==================== What anybody may say ==================== -->
+  <RulePackDef>
+    <defName>PhobosRadio_NetWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <!-- Whoever keeps the net opens it, and says their own piece first. -->
+        <li>r_keeps(faint==false)->[goodEvening] [order] [work]</li>
+        <li>r_keeps(faint==true)->[goodEvening] [work] [lost]</li>
+        <!-- Each town in turn. -->
+        <li>r_turn(faint==false,calls==false)->[hello] [work] [remark]</li>
+        <li>r_turn(faint==false,calls==false,hasOther==true)->[hello] [follow] [work]</li>
+        <li>r_turn(faint==false,calls==true)->[hello] [wanted]</li>
+        <li>r_turn(faint==true)->[hello] [work] [lost]</li>
+        <li>r_wanted->[wanted]</li>
+        <li>r_answer->[answer]</li>
+        <li>r_closes->[goodNight]</li>
+
+        <!-- The colony's own word, said by whoever listened. -->
+        <li>r_ours->This is [colonist] at [home]. We are working on [project]. If anybody has been there before us, we are listening.</li>
+        <li>r_ours->[home] here, [colonist] speaking. It is [project] for us at the moment, and we have questions.</li>
+        <li>r_ours->Good evening from [home]. My name is [colonist]. We are at [project], and getting on with it.</li>
+        <li>r_ours->[colonist], at [home]. We heard you all very well. Here the work is on [project].</li>
+        <li>r_ours->This is [home]. Our bench is busy with [project], and I would be glad to hear from anybody who knows it.</li>
+        <li>r_ours->[home] calling, with [colonist] at the microphone. We have begun on [project] and mean to finish it.</li>
+
+        <!-- How the keeper calls the evening to order. -->
+        <li>order->I shall call the towns one at a time. I begin with my own.</li>
+        <li>order->One at a time, please, and slowly for those far away.</li>
+        <li>order->Say who you are, where you are and what you are working on. I will show you how.</li>
+        <li>order->The order is the usual one, which is none. I go first.</li>
+        <li>order->If two of you speak at once, I will ask for both again. Here is ours.</li>
+        <li>order->Anybody who can only listen is welcome too. Our own news first.</li>
+
+        <!-- What they are working on: shared with the colony. -->
+        <li>work(withUs==true,hasColonist==true,hasProject==true)->We are working on [project] together with [home]. [colonist] there has sent us good notes.</li>
+        <li>work(withUs==true,hasColonist==true,hasProject==true)->Our work is [project], and half of it is done at [home]. I want to say [colonist]'s name on the air, because it belongs there.</li>
+        <li>work(withUs==true,hasColonist==true,hasProject==true)->It is [project] here, with [colonist] at [home]. If you want to know how a thing should be written down, ask [colonist].</li>
+        <li>work(withUs==true,hasColonist==true,hasProject==true)->[colonist] at [home] and I are doing [project] between us, and it goes faster than it did alone.</li>
+        <li>work(withUs==true,hasColonist==true,hasProject==true)->For those who asked last week: yes, the [project] work goes on. [colonist] at [home] does the other part of it.</li>
+        <li>work(withUs==true,hasProject==true)->We share [project] with the people at [home]. Two benches, one piece of work.</li>
+        <li>work(withUs==true,hasProject==true)->We are at [project] together with [home], and it is going well.</li>
+        <li>work(withUs==true,hasProject==true)->It is [project] for us, and not by ourselves: [home] is doing it with us.</li>
+        <li>work(withUs==true,hasProject==true)->[home] and [town] are working on [project] together. Papers go both ways.</li>
+
+        <!-- What they are working on: their own, a little way in, half way, nearly there. -->
+        <li>work(withUs==false,hasProject==true,hasField==true,along==0)->This season it is [field], and we have begun with [project].</li>
+        <li>work(withUs==false,hasProject==true,along==0)->We have just begun on [project]. So far we have a clean bench and a long list.</li>
+        <li>work(withUs==false,hasProject==true,along==0)->It is [project] from now on. Ask me next week whether that was wise.</li>
+        <li>work(withUs==false,hasProject==true,along==0)->Our new work is [project]. We are still reading what others wrote about it.</li>
+        <li>work(withUs==false,hasProject==true,hasThing==true,along==0)->We have begun on [project], because the whole town wants to see the [thing] with its own eyes.</li>
+        <li>work(withUs==false,hasProject==true,hasField==true,along==1)->We are in the middle of [project]. It is all [field] with us this season.</li>
+        <li>work(withUs==false,hasProject==true,along==1)->We are half way through [project], and the second half looks longer than the first.</li>
+        <li>work(withUs==false,hasProject==true,along==1)->Still [project]. Three tests out of four come out as they should now.</li>
+        <li>work(withUs==false,hasProject==true,along==1)->The work on [project] goes on. This week we learned mostly what it is not.</li>
+        <li>work(withUs==false,hasProject==true,hasThing==true,along==1)->We are well into [project]. There is a drawing of the [thing] on the wall, and it is wrong in two places that I know of.</li>
+        <li>work(withUs==false,hasProject==true,hasField==true,along==2)->We have nearly finished with [project], and with [field] for this season.</li>
+        <li>work(withUs==false,hasProject==true,along==2)->We are nearly done with [project]. I have said so before, but now I have figures.</li>
+        <li>work(withUs==false,hasProject==true,along==2)->We are writing up [project]. One more measurement, and then one more to check that one.</li>
+        <li>work(withUs==false,hasProject==true,along==2)->There is only the last part of [project] left to do, the part nobody here wanted to begin with.</li>
+        <li>work(withUs==false,hasProject==true,hasThing==true,along==2)->We are at the end of [project]. The [thing] worked yesterday, in front of people.</li>
+        <!-- A season's field, and nothing in it they could build. -->
+        <li>work(withUs==false,hasProject==false,hasField==true)->This season it is [field] for us. We are reading, mostly.</li>
+        <li>work(withUs==false,hasProject==false,hasField==true)->We are interested in [field], and we have more questions than tools.</li>
+        <li>work(withUs==false,hasProject==false,hasField==true)->Everybody here talks about [field] at the moment, and somebody has begun to write it down.</li>
+        <li>work(withUs==false,hasProject==false,hasField==true)->We would like to know more about [field], so we shall mostly be listening.</li>
+        <li>work(withUs==false,hasProject==false,hasField==false)->We have nothing new on the bench this week. We are putting the old notes in order.</li>
+        <li>work(withUs==false,hasProject==false,hasField==false)->There is no research here at the moment. There is a roof to mend first.</li>
+        <li>work(withUs==false,hasProject==false,hasField==false)->We have nothing to tell this week, and wanted to hear the rest of you.</li>
+
+        <!-- About the town that spoke before. -->
+        <li>follow(hasOther==true,sameField==true)->I heard [other], and we are at the same subject. We should compare notes.</li>
+        <li>follow(hasOther==true,sameField==true)->[other] has said half of what I was going to say.</li>
+        <li>follow(hasOther==true,sameField==true)->To [other]: if you find out first, please tell us, and we will do the same.</li>
+        <li>follow(hasOther==true,sameField==false)->Thank you, [other]. I wrote that down.</li>
+        <li>follow(hasOther==true,sameField==false)->I do not understand half of what [other] does, but I like to hear it.</li>
+        <li>follow(hasOther==true,sameField==false)->[other] comes in very well here tonight.</li>
+        <li>follow(hasOther==true,sameField==false)->After [other], ours will sound small.</li>
+        <li>follow(hasOther==true,sameField==false)->Good luck with that, [other].</li>
+
+        <!-- Where the rest of a faint voice went. -->
+        <li>lost->(The rest was lost in the noise.)</li>
+        <li>lost->(They went on, but only single words came through.)</li>
+        <li>lost->(There was more. It sank into the hiss, came up once, and was gone.)</li>
+        <li>lost->(Somebody else's static covered the end of it.)</li>
+        <li>lost->(The signal faded here, and did not come back.)</li>
+
+        <!-- What anybody may say where their own manner has no words for it. -->
+        <li>goodEvening->Good evening. This is the research net, and [researcher] at [town] is keeping it tonight.</li>
+        <li>goodEvening->This is [town], calling everybody who does research. My name is [researcher], and I keep the net this evening.</li>
+        <li>hello->This is [researcher] at [town].</li>
+        <li>hello->[town] here, [researcher] speaking.</li>
+        <li>remark->That is all from us.</li>
+        <li>remark->Back to you.</li>
+        <li>remark(cold==true)->It is freezing here, and so is the ink.</li>
+        <li>remark(hot==true)->It is so hot here that we work at night.</li>
+        <li>wanted->We want to begin on [project], and would rather not do it alone. If anybody would work on it with us, call before the next net.</li>
+        <li>wanted->We are looking for somebody to do [project] with. Until the next net, the place is free.</li>
+        <li>answer->[home], we know something about [project]. If you want to do it together, call us before the next net.</li>
+        <li>answer->That was [home], was it? We have done work like [project] here. Write to us, and we will do it with you.</li>
+        <li>goodNight->That was everybody. Good night from [town].</li>
+        <li>goodNight->The net is closed until next week. Good night, all of you.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ==================== Brisk ==================== -->
+  <RulePackDef>
+    <defName>PhobosRadio_NetWordsBrisk</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>goodEvening->[town]. [researcher]. I am keeping the net tonight. We start on time.</li>
+        <li>goodEvening->Research net. [town] keeping it. Pencils ready.</li>
+        <li>goodEvening->This is [researcher], [town]. Good evening. That was the greeting.</li>
+        <li>goodEvening->Net is open. [town] here. Keep it short, and I will too.</li>
+        <li>hello->[town]. [researcher].</li>
+        <li>hello->[researcher], [town]. Short report.</li>
+        <li>hello->[town] here. One thing to say.</li>
+        <li>hello->[researcher]. You know where I am.</li>
+        <li>hello->[town]. Good evening. To work.</li>
+        <li>hello(known==true)->[town]. [researcher]. Good evening to [home] as well.</li>
+        <li>remark->Nothing else.</li>
+        <li>remark->Figures on request.</li>
+        <li>remark->That was it. Next.</li>
+        <li>remark->Questions next week. I have a test running.</li>
+        <li>remark->If you need a figure, ask for the figure, not for the story.</li>
+        <li>remark->One bench, two people, no complaints.</li>
+        <li>remark(cold==true)->Below freezing here. The work goes on.</li>
+        <li>remark(hot==true)->Hot. We open the windows and carry on.</li>
+        <li>remark(known==true)->[home]: your last notes were good. That was all.</li>
+        <li>wanted->We need a second bench for [project]. Call before the next net. First one gets it.</li>
+        <li>wanted->[project]. Two can do it in half the time. Who is the other one?</li>
+        <li>wanted->Wanted: somebody for [project]. Must answer letters.</li>
+        <li>wanted->We begin [project] this week. Alone or not. Not would be better.</li>
+        <li>answer->[home]. [project]. We can help. Call us.</li>
+        <li>answer->[town] for [home]: yes, we know [project]. Let us do it together. Before the next net, please.</li>
+        <li>answer->[home], stop there. We have notes on [project]. Call [town].</li>
+        <li>goodNight->That was everybody. Back to work.</li>
+        <li>goodNight->Net closed. Same time next week.</li>
+        <li>goodNight->Done, and under the hour. Good night.</li>
+        <li>goodNight->Good. Useful. Good night.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ==================== Careful ==================== -->
+  <RulePackDef>
+    <defName>PhobosRadio_NetWordsCareful</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>goodEvening->Good evening. This is [researcher] at [town]. By our clock it is the hour, and I have checked the clock.</li>
+        <li>goodEvening->This is the research net. I am [researcher], at [town], and I shall write down everybody I hear, so please say your names clearly.</li>
+        <li>goodEvening->Good evening to everybody who can hear [town]. If you cannot hear me, please say so. No, forgive me, that will not work.</li>
+        <li>goodEvening->Good evening, colleagues. [town] has the net tonight. I have made a list, and I shall keep to it.</li>
+        <li>hello->Good evening. This is [researcher], and I am speaking from [town]. I will say that again at the end.</li>
+        <li>hello->This is [town], [researcher] speaking. I have written down what I want to say, so that it is right.</li>
+        <li>hello->[researcher], at [town]. I hope I am coming in well. I have tested the microphone twice.</li>
+        <li>hello->Good evening, all. [town] here. What I say now is true as far as we know.</li>
+        <li>hello->This is [researcher] at [town], with a short report and no guesses in it.</li>
+        <li>hello(known==true)->Good evening, and a good evening to our friends at [home] in particular. This is [researcher] at [town].</li>
+        <li>remark->I would not build anything on that yet.</li>
+        <li>remark->Last week I gave a figure on this net. It was right, but I have checked it again.</li>
+        <li>remark->We are sure of most of it. I will say which part when we are sure of that too.</li>
+        <li>remark->Please do not repeat this as a fact until next week.</li>
+        <li>remark->If anybody finds a mistake in what I said, I would be grateful to hear it first.</li>
+        <li>remark->We do each test three times. The third time is for me.</li>
+        <li>remark(cold==true)->It is very cold here, and I have had to allow for that in the figures.</li>
+        <li>remark(hot==true)->It is very hot here, and I do not trust any instrument after noon.</li>
+        <li>remark(known==true)->I can recommend the notes from [home]. I have found nothing wrong in them, and I did look.</li>
+        <li>wanted->We should like to begin on [project], and I do not like to begin alone, since nobody then checks my work. Would somebody do it with us? We can wait until the next net.</li>
+        <li>wanted->I am looking for a colleague for [project]: somebody who writes down what went wrong as well. Please call [town] before the next net.</li>
+        <li>wanted->[project] needs two people who do not know each other's results. May I ask whether anybody would be the second?</li>
+        <li>wanted->We have prepared everything for [project] except somebody to do it with. If that could be you, we will wait until next week.</li>
+        <li>answer->[home], if I heard you rightly, you said [project]. We have done some of that. I would be glad to go through it with you.</li>
+        <li>answer->This is [town], for [home]. We know [project] fairly well, and I do not say that often. Shall we do it together? Please let us know before the next net.</li>
+        <li>answer->May I come in there? [home], we have notes that may help with [project]. I would want to check them against yours.</li>
+        <li>goodNight->I have everybody's names now, and I believe they are spelled right. Good night.</li>
+        <li>goodNight->That was the last on my list. If I have missed anybody, I am sorry, and I will call you first next week. Good night.</li>
+        <li>goodNight->Thank you all. I shall read my notes through once more tonight. [town] is closing the net.</li>
+        <li>goodNight->The net is closed. Please switch off what should be off. Good night from [town].</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ==================== Talkative ==================== -->
+  <RulePackDef>
+    <defName>PhobosRadio_NetWordsTalkative</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>goodEvening->Good evening, good evening! It is [researcher] at [town], and I have looked forward to this all week.</li>
+        <li>goodEvening->Hello, everybody! [town] has the net tonight, which means I do, and there is cake here. I wish you could all have some.</li>
+        <li>goodEvening->Is it on? It is on. Good evening! This is the research net, and I am [researcher].</li>
+        <li>goodEvening->Welcome, all of you, wherever you are sitting. [town] here. Half the street is standing behind me.</li>
+        <li>hello->Hello, all of you! It is [researcher] at [town] again.</li>
+        <li>hello->Oh, is it us already? [town] here, [researcher] speaking, and the others say hello.</li>
+        <li>hello->Good evening! [researcher], [town]. I was told to keep this short, and I shall try.</li>
+        <li>hello->Hello from [town]! We have all been listening with our supper on our knees.</li>
+        <li>hello->It is [researcher]! At [town]! Can you hear the dog? That is our dog.</li>
+        <li>hello(known==true)->Hello, everybody, and hello [home]! It is [researcher] at [town].</li>
+        <li>remark->And the baker's twins have learned to walk, both on the same day. That has nothing to do with it.</li>
+        <li>remark->There is so much more to tell, but they are pointing at the clock.</li>
+        <li>remark->My neighbour says it will never work, and brings soup every day to see whether it has.</li>
+        <li>remark->If any of you are ever near [town], there is a chair for you, and you must see the bench.</li>
+        <li>remark->I could talk about it all night. Last week I did.</li>
+        <li>remark->We had a small fire, but a very interesting one, and everybody is well.</li>
+        <li>remark(cold==true)->We are all in one room because of the cold, so everybody does research now.</li>
+        <li>remark(hot==true)->It is so hot that we have moved the bench to the river, and the fish take no interest at all.</li>
+        <li>remark(known==true)->The people at [home] write lovely letters, by the way. I read them aloud here.</li>
+        <li>wanted->We are starting on [project], and it is so much nicer with somebody! Will anybody do it with us? You have until next week, and I will be sitting by the radio.</li>
+        <li>wanted->Now, who wants to do [project] with us? Do not be shy. We were terrible at it too, at first.</li>
+        <li>wanted->I have promised everybody here that I would find us a friend for [project]. Please do not make me go back and say nobody called.</li>
+        <li>wanted->We have the bench, we have the tea, we have [project]. All that is missing is you, whoever you are. Call [town] before the next net!</li>
+        <li>answer->[home]! Did you say [project]? We love [project]! Do it with us, please, and call before next week.</li>
+        <li>answer->Oh, [home], wait, do not go! We know about [project]. Well, two of us do, and they are both nodding.</li>
+        <li>answer->I nearly fell off the chair. [project], [home]? We have a whole shelf about it. Let us do it together!</li>
+        <li>goodNight->Is that everybody? It goes so quickly. Good night, good night, sleep well, all of you!</li>
+        <li>goodNight->That was a lovely one. Good night from [town], and from the dog.</li>
+        <li>goodNight->I do not want to switch off, but the lamp is nearly empty. Until next week!</li>
+        <li>goodNight->Good night, everybody! If you thought of something to say just now, write it down and tell us next time.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ==================== Dry ==================== -->
+  <RulePackDef>
+    <defName>PhobosRadio_NetWordsDry</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>goodEvening->Good evening. This is the research net. I lost the vote, so [town] is keeping it.</li>
+        <li>goodEvening->[researcher], [town]. Welcome to the one hour of the week in which nobody asks me to mend a pump.</li>
+        <li>goodEvening->This is [town]. I see you have all come back. I will try not to read anything into it.</li>
+        <li>goodEvening->Good evening. I am [researcher], and I have been told to sound pleased. Imagine it.</li>
+        <li>hello->[researcher], [town]. I am still here. So is the problem.</li>
+        <li>hello->[town]. Yes, the same one as last week.</li>
+        <li>hello->This is [researcher]. I was asked to say something encouraging, so I shall keep to the work.</li>
+        <li>hello->[town] here. Nobody has blown anything up. That was the good news.</li>
+        <li>hello->Good evening. [researcher], of the well known research department of [town], which is me.</li>
+        <li>hello(known==true)->[researcher], [town]. I notice that [home] is listening, so I will watch what I say.</li>
+        <li>remark->The town council has asked what it is for. I have asked the same about the council.</li>
+        <li>remark->I expect it will work just after we stop needing it.</li>
+        <li>remark->Nobody was hurt. One person was surprised.</li>
+        <li>remark->I have been asked to thank our helpers. He knows who he is.</li>
+        <li>remark->If you have the same trouble, I am sorry to hear it, and a little pleased.</li>
+        <li>remark->We have a new notebook. That is how good a week it was.</li>
+        <li>remark(cold==true)->It is so cold that the ink has stopped working. It is the first thing here that asked for a holiday and got it.</li>
+        <li>remark(hot==true)->It is hot enough here to do without the furnace. We have not told the furnace.</li>
+        <li>remark(known==true)->The people at [home] are not bad at this. They will be unbearable now that I have said it.</li>
+        <li>wanted->We are about to begin on [project]. I could do with somebody who knows what they are doing. Failing that, anybody. You have until the next net.</li>
+        <li>wanted->There is a place free beside me on [project]. The last one left to raise goats. I do not blame them.</li>
+        <li>wanted->I am told that research is better with company. [town] would like to test this, on [project]. Call before the next net.</li>
+        <li>wanted->Does anybody want to do [project] with us? I will now listen to the silence for a week.</li>
+        <li>answer->[home]. [project]. You poor people. We have been through that. Call us before next week, and you need not do it alone.</li>
+        <li>answer->[town], for [home]. As it happens, we know [project]. I had hoped nobody would ever ask.</li>
+        <li>answer->I was going to keep quiet. But [project] is a thing we can do, [home], so we may as well do it together.</li>
+        <li>goodNight->That was everybody. The world is no worse for it. Good night.</li>
+        <li>goodNight->The net is closed. You may all go back to pretending you were not listening.</li>
+        <li>goodNight->Good night from [town]. Next week it is somebody else's turn. I have made sure of that.</li>
+        <li>goodNight->That was not a waste of an evening. Do not tell anybody I said so.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+</Defs>

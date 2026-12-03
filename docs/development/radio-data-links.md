@@ -18,8 +18,9 @@ owner's hard-core mode. Slice 6, and part 3 of slice 7, are not built. **Joint r
 ([as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)), **and its second, J2, in 0.161.0** ([as built](#slice-j2-as-built-radio-framework-01610-3-dec-2026)): fields, papers and folders;
 **and its third, J3, in 0.165.0** ([as built](#slice-j3-as-built-radio-framework-01650-3-dec-2026)): what a town asks for, and what its people gain;
 **and its fourth, J4, in 0.168.0** ([as built](#slice-j4-as-built-radio-framework-01680-3-dec-2026)): towns with no radio, and papers by road;
-**and its fifth, J5, in 0.171.0** ([as built](#slice-j5-as-built-radio-framework-01710-3-dec-2026)): what towns do of their own accord. None is
-tested in game yet; rows DL75 to DL80 wait for the owner to pick from.
+**and its fifth, J5, in 0.171.0** ([as built](#slice-j5-as-built-radio-framework-01710-3-dec-2026)): what towns do of their own accord;
+**and the weekly research net** (DL77) in 0.176.0 ([as built](#the-research-net-as-built-radio-framework-01760-3-dec-2026)). None is
+tested in game yet; rows DL75, DL76 and DL78 to DL80 wait for the owner to pick from.
 
 The owner, 3 December 2026: "I want to explore the idea of adding bitrate, downloads, uploads, etc. to our radio mod for Rimworld but
 I'm not sure how to go about it. What can you suggest along these lines to help me explore how this could possibly work? This is
@@ -276,7 +277,8 @@ Recorded on the owner's word of 3 Dec 2026. **DL58 to DL62, DL65 and DL66 are bu
 [as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)), **DL63, DL64, DL68 and DL81** (0.161.0, [as built](#slice-j2-as-built-radio-framework-01610-3-dec-2026)),
 **DL67 and DL69** (0.165.0, [as built](#slice-j3-as-built-radio-framework-01650-3-dec-2026)),
 **DL70 and DL71** (0.168.0, [as built](#slice-j4-as-built-radio-framework-01680-3-dec-2026)),
-**and DL72 to DL74** (0.171.0, [as built](#slice-j5-as-built-radio-framework-01710-3-dec-2026)); the rest is a proposal. The reasoning, the figures and what was read are in
+**DL72 to DL74** (0.171.0, [as built](#slice-j5-as-built-radio-framework-01710-3-dec-2026)),
+**and DL77** (0.176.0, [as built](#the-research-net-as-built-radio-framework-01760-3-dec-2026)); the rest is a proposal. The reasoning, the figures and what was read are in
 [its section](#joint-research-with-friendly-towns). Two more marks are used in this group: **[G]** read from the game's own code for this
 record (build 1.7.9805), **[RC]** read from Research Commission's code and summarised in our words.
 
@@ -301,7 +303,7 @@ record (build 1.7.9805), **[RC]** read from Research Commission's code and summa
 | DL74 | **A reply can disagree.** Now and then the notes say the two sets of figures do not agree. The player may have the work run again (bench hours, a larger share next round) or let it stand | A roll from the round's seed → a small choice in the letter | **Lets** the letters carry a decision now and then. **Notices**: the researcher | C#, in the reply | None. **Built** (0.171.0, [as built](#slice-j5-as-built-radio-framework-01710-3-dec-2026)) |
 | DL75 | **Experiments one site cannot do.** Sounding the HF path between two stations gives a better forecast of openings to that town [C: the HF forecast is built]. Two direction-finders place a hidden transmitter (DL36). Two dishes far apart listen more sharply (DL37) | Two stations' readings → a result that is not research points | **Lets** joint work give something neither side could make. **Notices**: the HF board, the world map | C#, each its own piece | None. **Record only** for now |
 | DL76 | **Review before the last step.** A project nearly done is sent to be checked. It costs a round; a checked project gives the next one in its field a small start [authored] | A finished round → a mark on the field | **Lets** care be worth something. **Changes**: finishing at once or finishing checked | C# | None. **Later** |
-| DL77 | **The research net.** A weekly round on the air where towns say what they are working on [C: nets and schedules are built]. Listening is enough (DL5) | The towns in reach → this season's interests, heard | **Lets** the player find a partner by ear. **Notices**: anyone listening | C#, once a week | None. **Later** |
+| DL77 | **The research net.** A weekly round on the air where towns say what they are working on [C: nets and schedules are built]. Listening is enough (DL5) | The towns in reach → this season's interests, heard | **Lets** the player find a partner by ear. **Notices**: anyone listening | C#, once a week | None. **Built** in 0.176.0 ([as built](#the-research-net-as-built-radio-framework-01760-3-dec-2026)) |
 | DL78 | **A season away.** With enough trust a town sends a student to work at the colony's benches for a season, or takes one of the colony's | Trust → a guest, or a colonist away [G: the game's own guests and quests, not read] | **Lets** the friendship reach the map. **Notices**: the colony | C#, quests | Moderate: a colonist away can be lost. **Record only** |
 | DL79 | **Rounds overheard.** Papers sent in the clear on VHF or HF can be heard by a hostile faction in reach (DL38); a dish's beam and a satellite's are far harder to hear (DL31) | Who is in reach of the link → what they learn | **Changes** which link carries research. **Notices**: hostile factions | C# | **High** if they act on it: **off** by default. **Record only**, with electronic warfare |
 | DL80 | **Research Commission, side by side: left alone** [O: by card]. That mod sells research for silver and pays for research done; this is neither, and needs nothing from it. Its uploads and downloads (a fixed time of its own [RC]) could have taken our link's real time; the owner chose no tie-in | Nothing | **Notices**: nothing, by choice | None | None. **Not built** |
@@ -740,7 +742,8 @@ Each waits for the owner's word. **J1 to J5 are built** ("Go ahead with the firs
 | J3 | The other asks, and the town's gain | DL67, DL69 |
 | J4 | Towns with no radio, and rounds by carrier | DL70, DL71 |
 | J5 | A town writes first; going quiet; a reply can disagree | DL72 to DL74 |
-| Later | The rest, as the owner picks | DL75 to DL80 |
+| The research net | Built in 0.176.0, on the owner's "Go ahead with the weekly research net" (3 Dec 2026) | DL77 |
+| Later | The rest, as the owner picks | DL75, DL76, DL78 to DL80 |
 
 ### Real radio, for joint work
 
@@ -1105,7 +1108,7 @@ one through; +3 mood for five days for the colonist named on it; 3 silver; 24 pa
   - **A paper's words are kept as written**, not worked out again from its seed, as the letters' are: it reads the same after its lines are changed or a mod is gone.
   - **The folder weighs the same whatever is in it, and is worth nothing itself**: the game counts what is inside things when it adds up wealth, so a folder worth its papers would count them
     twice. A simplification, labelled.
-  - **The news and the research net** (DL77) do not speak of a town's interest yet.
+  - **The news** does not speak of a town's interest yet. The research net does, from 0.176.0 ([DL77](#the-research-net-as-built-radio-framework-01760-3-dec-2026)).
 - **Read in the game's code for this** [G]: a book burnt or destroyed is the folder's own doing, so its papers go with it; a shelf taken down drops its books, the folder among them; wealth counts
   what is inside. **Not tried in game:** a folder in a caravan.
 - **Found on the way:** every kind of book could be given to a new colonist as a belonging, so a recorded lesson or a printed copy could have been, blank. Closed for all four of ours.
@@ -1250,6 +1253,44 @@ radio; a closed file costs a quarter of a project in trust and 3 goodwill.
   day. For each town worked with, once a game hour, whose turn it is. **Not measured yet.**
 - **Risk** (`designs.md`): none for a letter or a doubt. Low for a closed file: small, told ten days before, and with its own setting, on, as the owner chose by card.
 
+## The research net, as built (Radio Framework 0.176.0, 3 Dec 2026)
+
+DL77, on the owner's "Go ahead with the weekly research net ^,==,^" (3 Dec 2026). Every seventh evening the researchers of the towns come on the air one after another and say what they are working
+on. **It leans on [relays and satellites](radio-advice-and-relays.md#relays) as calls do**: a town they bring into reach may be heard through them.
+
+| Part | Where | As built |
+| --- | --- | --- |
+| The sums | `src/PhobosRadio/Physics/JointNetRule.cs` | Game-free, tested: which evening, how a voice comes in by its margin, how far a season's work has come |
+| The evening | `Services/JointNet.cs` | Who is heard, who wants somebody, the order of voices, who learns, the letter and the logbook. The last evening of each home is saved as it was heard |
+| The words | `Services/JointNetWords.cs`, `Defs/Radio/JointNet.xml` | The game's grammar, as the letters: lines for anybody, and lines for each manner with a radio. `tests/test_joint_net.py` reads every part in every state, also for a manner with no words of its own |
+| The window | `UI/Window_ResearchNet.cs` | Every voice in order, with its field, how it came in and whether it hears the colony; the town that wants somebody has a button to the project |
+
+**The figures, all authored** [A]: 21:00 by the home's own clock, every 7 days; 7 towns at most; 24 towns tried off the air; 6 evenings of ten with a town that asks; 15 points of a hundred more in the first
+round; 200 points of Intellectual for each listener; mood +2 for 4 days. The margins are the radio's own: workable at 6 dB, clean at 15 dB.
+
+**The four questions** (`designs.md`):
+
+- **Lets**: the player find a partner by ear, and hear who is out there; a better antenna bring in more of the world each week.
+- **Stops**: nothing. A net nobody hears is only missed.
+- **Changes**: which town and which project to begin next; whether somebody is at the radio that evening.
+- **Notices outside it**: everybody listening (Intellectual); a colonist named on the air (mood); towns that heard the colony's word (they write first as often as friends do); the next project with whoever asked.
+
+- **The agent's choices, for the owner to revise** [A]:
+  - **Listening is enough** (DL5): a town is heard where its signal reaches the home, whether or not it could hear the home. A voice between workable and clean is faint, and part of it is lost.
+  - **Somebody must listen** (RN4), at a desk or on a hand-held, **and nobody is woken for it**: the selective call is for calls, and this one is to everybody.
+  - **Who is heard changes**: the towns worked with first; then, for about half the places left, towns straight off the air, a third of them the nearest and the rest from anywhere, so that the bands decide;
+    then those the radio already reaches.
+  - **What a town is at stays the same for a season**, and moves from begun to nearly done. A project shared with the colony is spoken of instead, with the colonist's name where it is known.
+  - **One call for a partner an evening at most.** If whoever listens can talk and is heard, they say what the colony is researching, and a town good at it answers. Otherwise a town may ask for help with
+    something in its season's field. Only a clear voice, and only a project that could really be begun.
+  - **What answering is worth** is the 15 points a favour gives, once, if the project is begun with them before the next net.
+  - **A letter only when a town calls**; otherwise a quiet message, and the window.
+  - **No new setting**: it is under **Research together with friendly towns**. A colony with no station, and one with that setting off, never hears of it.
+- **Simplifications** [A]: the net takes none of a station's channels and holds no antenna; an operator is taken to turn a beam to whoever speaks; the towns hear each other, whatever lies between them.
+- **Cost, as built.** A look at the hour, once a game hour for each home. Once in seven days: the list of towns in reach, which is kept anyway; one link sum for each of the station's antennas and each of up to
+  24 towns; one run of the grammar for each voice; and one walk over the research projects for each town heard. Its window works out the height of its texts when they change. **Not measured yet.**
+- **Risk** (`designs.md`): none.
+
 ## The cards as put
 
 | Card | Options offered | Chosen |
@@ -1311,7 +1352,7 @@ satellite** (the agent's lean, as the owner said satellites "will be key here");
   mod's research; papers through a project's run and the folder for them; and the ten answers in [its cards](#the-cards-on-joint-research).
 - **The agent's, on joint research:** rounds, measured bench work, every figure and its correction after the mock-up, the fields, the checks against abuse, three papers a project, 2% a
   paper, 24 papers a folder, and the order of its slices.
-- **The agent's, in slices J1 to J5:** what their sections list as added, chosen and changed from the record.
+- **The agent's, in slices J1 to J5 and the research net:** what their sections list as added, chosen and changed from the record.
 - **The agent's, in slice 5:** what its section lists as changed from the card; the levels of 8; four hours of desk work each; the paper; the sizes and the experience.
 
 ## Commands to run again

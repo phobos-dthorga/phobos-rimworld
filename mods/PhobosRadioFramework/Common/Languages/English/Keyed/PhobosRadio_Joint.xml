@@ -148,7 +148,7 @@
   <PhobosRadioJoint_OfferLapsed>{RESEARCHER} of {TOWN} has found another way, and no longer needs what they wrote to you about.</PhobosRadioJoint_OfferLapsed>
   <PhobosRadioJoint_LetterOwn>{RESEARCHER} of {TOWN} has what you did for them, and has written to thank you.</PhobosRadioJoint_LetterOwn>
   <PhobosRadioJoint_Repaid>They know you better for it. {RESEARCHER} will add {MORE} more to the next papers you send.</PhobosRadioJoint_Repaid>
-  <PhobosRadioJoint_Bonus>{RESEARCHER} will add {MORE} more to your next papers, for what you did.</PhobosRadioJoint_Bonus>
+  <PhobosRadioJoint_Bonus>{RESEARCHER} will add {MORE} more to your next papers than they usually would.</PhobosRadioJoint_Bonus>
   <PhobosRadioJoint_OwnWaits>What {RESEARCHER} asked for is ready. It goes to {TOWN} as soon as data radio or a satellite joins you both, or with somebody of yours who stays there. You can also send it by road.</PhobosRadioJoint_OwnWaits>
   <PhobosRadioJoint_OwnWaitsElder>What {RESEARCHER} asked for is ready. {TOWN} keeps no radio: somebody of yours who stays there can have it read out, or it can go by road.</PhobosRadioJoint_OwnWaitsElder>
   <PhobosRadioJoint_OwnPackTip>Put it in a case, beside a station. Take it to {TOWN} with a caravan, or send it there as a gift by drop pod or supply run.</PhobosRadioJoint_OwnPackTip>
