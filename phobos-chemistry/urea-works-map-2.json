@@ -1,0 +1,51 @@
+{
+  "file": "urea-works-map-2.png",
+  "sha256": "5e568d0dd4c66e1cbb80ae6f268b6e05dc6c7b44c115afb1ef63f3642d8900e0",
+  "date": "2026-12-03T21:35:34",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a colony's UREA WORKS, where ammonia and carbon dioxide join under pressure to a melt that is dried to white urea. Image 1 is our approved lime kiln of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nSquare canvas, plain pure white background, the machine filling about 92 percent of it, squarish, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs dusted with white. FOUR dominant shapes on it: (1) UPPER LEFT: the thick round head of an upright REACTOR, dark steel with a ring of twelve big bolts and a collar of pale quilted heat lagging. (2) UPPER RIGHT: the smaller round head of the STRIPPER column, stainless steel, joined to the reactor by two parallel pipes. (3) LOWER RIGHT, the largest: the wide round LID of a closed DRYING PAN of bright stainless steel, a PERFECT CIRCLE seen from straight above, with a ring of bolts, one large round dark glass window in its middle, and a small round VACUUM PUMP on its upper right joined to the lid by a short pipe. A short closed chute at its bottom edge leads into a square open steel BIN. The bin is empty. No pipe or flange touches the right edge of the picture. (4) LOWER LEFT: two small pumps side by side with ribbed motors, with two capped pipe flanges pointing left at the left edge.\n\nMaterials: bright stainless steel, dark forged steel, worn grey steel, pale lagging, pale concrete, one small faded safety-orange band on one pump.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt.",
+  "seed": 2,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/works-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1529,
+    "input_tokens_details": {
+      "image_tokens": 1024,
+      "text_tokens": 505
+    },
+    "output_tokens": 7024,
+    "output_tokens_details": {
+      "image_tokens": 7024,
+      "text_tokens": 0
+    },
+    "total_tokens": 8553
+  },
+  "cost_usd": 0.2214,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 100.2,
+  "references": [
+    {
+      "image": "assets/phobos-chemistry/generated/lime-kiln-map/lime-kiln-map-1.png",
+      "sha256": "6ee88b1cc397c1cd14edf90d847db949a787d03c826fcbea5b66151424c5ed21",
+      "role": "our approved lime kiln of the same works, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+    }
+  ]
+}

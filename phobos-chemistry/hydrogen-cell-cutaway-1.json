@@ -1,0 +1,51 @@
+{
+  "file": "hydrogen-cell-cutaway-1.png",
+  "sha256": "562d65e6cac03e21d997cfe21e8ed98d397ddd8b9b7cb401ae057f402704cd94",
+  "date": "2026-12-03T21:10:11",
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nCreate an ORIGINAL illustration of a colony's HYDROGEN CELL, which splits water into hydrogen and oxygen with electric current, cut open so that its inside can be seen. Image 1 is our approved lime kiln of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, plain pure white background, the machine filling about 92 percent of the width and height. From left to right: LEFT: an upright WATER TANK, as tall as two thirds of the picture, painted muted blue outside and cut open so its inside is seen; a thin pipe leaves its foot, passes a small closed round PUMP and enters the next vessel low down. CENTRE, the largest: a wide rectangular steel LYE TANK, cut open, twice as wide as it is high. Inside it hang TEN thin upright grey nickel plates in a row with equal gaps between them, not touching the floor or the lid; each alternate plate is joined at the top to one of two long copper bars above the lid. From the lid two steel pipes rise: the left one, a short chimney, goes straight up and is open at its top; the right one rises, turns right and runs to the right edge of the picture, ending in an open pipe flange at upper right. RIGHT, under that pipe: a square COOLER of thin upright fins with one round fan casing in its face, the casing empty of blades, joined to the lye tank by two thin pipes, one high and one low. All of it stands on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the water tank, and the inside of the lye tank all round and between its hanging plates. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: worn grey steel with rivets and bolted flanges, dull silver nickel plates, warm copper bars, one muted blue tank, pale concrete, one small faded safety-orange band on the gas pipe. Rich, careful detail in the bolts, flanges and fins.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/works-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 2170,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 634
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 7658
+  },
+  "cost_usd": 0.1801,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 69.6,
+  "references": [
+    {
+      "image": "assets/phobos-chemistry/generated/lime-kiln-cutaway/lime-kiln-cutaway-3.png",
+      "sha256": "94722ba4c2d15089a0833c34678b0ad6497ef1d5b5fd083a38844428f42b6f22",
+      "role": "our approved lime kiln of the same works, cut open: match its view, outline weight, shading, steel, concrete and its flat magenta hollows only; do not copy its shape"
+    }
+  ]
+}

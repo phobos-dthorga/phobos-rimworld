@@ -1,0 +1,51 @@
+{
+  "file": "ammonia-converter-cutaway-2.png",
+  "sha256": "19c9f67441a02414da4b97d535a28147eda9c070e7864a305fd57aad9dbac20b",
+  "date": "2026-12-03T21:33:54",
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nCreate an ORIGINAL illustration of a colony's AMMONIA CONVERTER, where hydrogen and nitrogen go round a hot iron bed under great pressure and turn to ammonia, cut open so that its inside can be seen. Image 1 is our approved lime kiln of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, plain pure white background, the machine filling about 92 percent of the width and height. From left to right: LEFT: a heavy closed COMPRESSOR with two ribbed upright cylinders on a crankcase and a round flywheel casing, the casing empty of spokes; two thin pipes come in to it from the left edge of the picture and one pipe leaves it to the foot of the converter. CENTRE, the largest: a tall upright high-pressure CONVERTER cut open, with VERY THICK forged steel walls, a massive bolted lid with huge nuts, a jacket of pale quilted lagging round the outside, and one tall straight empty hollow inside. From the lid a thick pipe rises, turns right and goes down into the next vessel. RIGHT: the COLD SEPARATOR, an upright thick-walled steel vessel two thirds as tall, pale blue-grey, cut open, with one straight empty hollow; a coil of copper tube shows in front of the upper half of its hollow as five neat flat horizontal tubes joined at their ends. From its side near the top a thin short pipe with a small closed valve points up, open at its top. From its side halfway down a return pipe goes back to the left, through a small round closed CIRCULATING PUMP between the two vessels, into the converter's foot. From the separator's very bottom a thin pipe turns right and ends in an open flange at the right edge of the picture. All of it stands on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the one tall hollow of the converter, and the hollow of the cold separator behind and below its copper coil. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: dark forged steel, worn grey steel with bolted flanges, pale quilted lagging, a pale blue-grey vessel, copper coil, pale concrete, one small faded safety-orange band on the last pipe. Rich, careful detail in the nuts, flanges and lagging.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "seed": 2,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/works-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 2230,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 694
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 7718
+  },
+  "cost_usd": 0.1804,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 68.9,
+  "references": [
+    {
+      "image": "assets/phobos-chemistry/generated/lime-kiln-cutaway/lime-kiln-cutaway-3.png",
+      "sha256": "94722ba4c2d15089a0833c34678b0ad6497ef1d5b5fd083a38844428f42b6f22",
+      "role": "our approved lime kiln of the same works, cut open: match its view, outline weight, shading, steel, concrete and its flat magenta hollows only; do not copy its shape"
+    }
+  ]
+}

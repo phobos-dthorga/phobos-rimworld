@@ -1,0 +1,51 @@
+{
+  "file": "air-separator-cutaway-1.png",
+  "sha256": "7f9922cdd7b6cb5bdeff7ce7dfbf18a96162016e9a1bc997c286e4772d2c5ed8",
+  "date": "2026-12-03T21:12:32",
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nCreate an ORIGINAL illustration of a colony's AIR SEPARATOR, which parts nitrogen from the air with beds of white sieve pellets, cut open so that its inside can be seen. Image 1 is our approved lime kiln of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, plain pure white background, the machine filling about 92 percent of the width and height. From left to right: LEFT: a drum-shaped AIR FILTER with pleats on top of a round closed steel COMPRESSOR casing with a ribbed motor, standing on the slab; a pipe leaves it to the right, low down, and branches into the feet of the two towers through one closed square valve block. CENTRE, the largest: TWO tall equal upright PRESSURE TOWERS side by side with a clear gap between them, each with a rounded top and bottom, both cut open so that their thick steel walls and empty insides are seen; near the top and near the bottom of each lies a thin flat steel grid. A short pipe blows off between their feet through a small upright silencer, a steel cylinder with slots. From the tops of both towers pipes join to one pipe that runs right and goes down into the tank. RIGHT: a plump upright GAS TANK, half as tall as the towers, painted muted green and closed, with a pipe to an open flange at the right edge of the picture. All of it stands on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the whole inside of the left tower and the whole inside of the right tower. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: pale cream-grey towers, worn grey steel with rivets and bolted flanges, one muted green tank, pale concrete, one small faded safety-orange band on the gas pipe. Rich, careful detail in the bolts, flanges and ribs.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/works-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 2141,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 605
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 7629
+  },
+  "cost_usd": 0.18,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 67.6,
+  "references": [
+    {
+      "image": "assets/phobos-chemistry/generated/lime-kiln-cutaway/lime-kiln-cutaway-3.png",
+      "sha256": "94722ba4c2d15089a0833c34678b0ad6497ef1d5b5fd083a38844428f42b6f22",
+      "role": "our approved lime kiln of the same works, cut open: match its view, outline weight, shading, steel, concrete and its flat magenta hollows only; do not copy its shape"
+    }
+  ]
+}

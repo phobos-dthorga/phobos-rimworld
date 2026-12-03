@@ -1,0 +1,51 @@
+{
+  "file": "urea-works-cutaway-2.png",
+  "sha256": "046d58c4d1b1d63766f01ac8e358249620afcd69b3743aaa3edfbfd95234a279",
+  "date": "2026-12-03T21:59:34",
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nCreate an ORIGINAL illustration of a colony's UREA WORKS, where ammonia and carbon dioxide join under pressure to a melt that is dried to white urea, cut open so that its inside can be seen. Image 1 is our approved lime kiln of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, plain pure white background, the machine filling about 92 percent of the width and height. Three vessels step down from left to right. LEFT: a tall upright REACTOR cut open, with thick dark forged steel walls, a bolted lid with big nuts, a jacket of pale quilted lagging, and one tall straight empty hollow; at its left foot two small closed PUMPS with ribbed motors, fed by two thin pipes from the left edge of the picture. CENTRE: the STRIPPER, an upright stainless steel vessel with thinner walls, half as tall as the reactor and cut open, with one straight empty hollow and one thin zigzag heating tube low in it; a pipe with a heavy closed let-down valve joins the reactor's foot to its side, and another pipe rises from its top and goes back left into the reactor's upper side. RIGHT: a WIDE LOW DRYING PAN with a lid, stainless steel, cut open, with one wide flat empty hollow and a heating plate under its floor; ONE unbroken pipe leaves the stripper's foot, passes a small closed valve, turns straight UP between the stripper and the pan, turns right above the pan and goes down through the pan's LID at its left end, so that it plainly opens into the pan; and from the right end of its lid a pipe rises to a small closed round VACUUM PUMP on a bracket at upper right whose short outlet is open at its top. UNDER the pan's right end a short spout opens over a square steel BIN, cut open, with an empty hollow. The pan stands on steel legs high enough for the bin. All of it stands on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the tall hollow of the reactor, the hollow of the stripper, the wide flat hollow of the pan, and the hollow of the bin. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: dark forged steel, bright stainless steel, worn grey steel with bolted flanges, pale quilted lagging, pale concrete dusted with white, one small faded safety-orange band on one pump. Rich, careful detail in the nuts, flanges and lagging.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "seed": 2,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/works-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 2275,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 739
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 7763
+  },
+  "cost_usd": 0.1806,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 70.3,
+  "references": [
+    {
+      "image": "assets/phobos-chemistry/generated/lime-kiln-cutaway/lime-kiln-cutaway-3.png",
+      "sha256": "94722ba4c2d15089a0833c34678b0ad6497ef1d5b5fd083a38844428f42b6f22",
+      "role": "our approved lime kiln of the same works, cut open: match its view, outline weight, shading, steel, concrete and its flat magenta hollows only; do not copy its shape"
+    }
+  ]
+}

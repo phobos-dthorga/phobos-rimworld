@@ -1,0 +1,51 @@
+{
+  "file": "hydrogen-cell-map-1.png",
+  "sha256": "7ce8a72f4848afae19ae81c5c2e2a9fcd5b35f0c77a5e840add8a158bc5a7459",
+  "date": "2026-12-03T21:09:01",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a colony's HYDROGEN CELL, which splits water into hydrogen and oxygen with electric current. Image 1 is our approved lime kiln of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nLandscape canvas, three wide by two high, plain pure white background, the machine filling about 92 percent of it, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs. THREE dominant shapes on it: (1) CENTRE, the largest: a long CELL STACK lying left to right, seen from above as a tight row of about fourteen upright square steel plates, edge on, pressed together between two thick steel end plates by four long tie rods with big nuts; two heavy copper bars run from its ends toward the top edge. (2) LEFT: the round domed lid of an upright water tank, painted a muted blue, with a bolted hatch. (3) BOTTOM RIGHT: a square cooler seen from above, a grille of thin fins over one round fan opening, dark and with its fan blades left out. Two thin steel pipes run from the stack to the right edge and end in a capped pipe flange pointing right. TOP RIGHT: an EMPTY square of concrete with four bolt studs, where something can be added later.\n\nMaterials: worn grey steel, copper bars, one muted blue tank lid, pale concrete, one small faded safety-orange band on the pipe flange.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/works-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1483,
+    "input_tokens_details": {
+      "image_tokens": 1024,
+      "text_tokens": 459
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 6971
+  },
+  "cost_usd": 0.1751,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 74.1,
+  "references": [
+    {
+      "image": "assets/phobos-chemistry/generated/lime-kiln-map/lime-kiln-map-1.png",
+      "sha256": "6ee88b1cc397c1cd14edf90d847db949a787d03c826fcbea5b66151424c5ed21",
+      "role": "our approved lime kiln of the same works, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+    }
+  ]
+}
