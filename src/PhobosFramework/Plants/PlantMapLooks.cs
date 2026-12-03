@@ -1,25 +1,38 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Effects;
 using Phobos.Framework.Rules;
+using RimWorld;
 using UnityEngine;
 using Verse;
 
 namespace Phobos.Framework.Plants;
 
 /// <summary>
-/// Draws what a plant shows on the map (Framework 0.432.0; docs/development/building-systems.md, BS11), from its <see cref="PlantMapSpec"/> and what its vessels hold now.
-/// Looks only: nothing in play reads it and nothing is saved. Drawn with the building, so a machine nobody is looking at costs nothing.
+/// Draws what a plant shows on the map (Framework 0.432.0; docs/development/building-systems.md, BS11), from its <see cref="PlantMapSpec"/> and what its vessels and devices do now.
+/// Looks only: nothing in play reads it and nothing is saved. Drawn with the building, and its smoke made by <see cref="MapComponent_PhobosFx"/>, so a machine nobody is
+/// looking at costs nothing.
 /// </summary>
-public sealed class PlantMapLooks
+public sealed class PlantMapLooks : IFxSource
 {
-    /// <summary>How far under the building's own picture a thing seen through its window lies.</summary>
-    const float Behind = -0.02f;
-    static readonly Color EmptyGauge = new(0.09f, 0.1f, 0.11f);
+    /// <summary>How far under the building's own picture a thing seen through its window lies, and how far over it and its upgrades' pieces the rest do, in this order.</summary>
+    const float Behind = -0.02f, HeapOver = 0.012f, FrostOver = 0.036f, GlowOver = 0.038f, FanOver = 0.04f;
+    /// <summary>Authored by eye: a glow's halo to its opening, its strength, how much a fire flickers, a fan's turns a minute at full work, and how many heights a heap is drawn at.</summary>
+    const float Halo = 3.4f, HaloStrength = 0.75f, Flicker = 0.14f, FanTurns = 38f;
+    const int HeapSteps = 24;
+    static readonly Color EmptyGauge = new(0.09f, 0.1f, 0.11f), Blades = new(0.7f, 0.74f, 0.78f, 0.3f), Ice = new(0.9f, 0.97f, 1f, 0.8f);
+    static readonly Color ColdSmoke = new(0.3f, 0.27f, 0.25f, 0.8f), HotSmoke = new(0.6f, 0.58f, 0.56f, 0.5f), Steam = new(0.95f, 0.97f, 1f, 0.5f);
+    static readonly MaterialPropertyBlock block = new();
+    static readonly int ColourId = Shader.PropertyToID("_Color");
+    static readonly Dictionary<(MapLook, int), Mesh> heaps = new();
 
     readonly CompPhobosPlant comp;
     readonly PlantMapSpec spec;
     /// <summary>A pixel of the picture in cells, and where the picture's middle lies from the building's.</summary>
     readonly Vector2 pixel;
     readonly Vector3 off;
+    readonly TurningPart?[] fans;
 
     public PlantMapLooks(CompPhobosPlant comp, PlantMapSpec spec)
     {
@@ -28,36 +41,133 @@ public sealed class PlantMapLooks
         GraphicData drawn = comp.parent.def.graphicData;
         pixel = new Vector2(drawn.drawSize.x / (float)spec.width, drawn.drawSize.y / (float)spec.height);
         off = drawn.drawOffset;
+        fans = spec.looks.Select(look => look.kind == MapLookKind.Fan ? new TurningPart() : null).ToArray();
     }
+
+    /// <summary>Whether any of it is made of puffs.</summary>
+    public bool Puffs => spec.looks.Any(Puffing);
+    static bool Puffing(MapLook look) => look.kind is MapLookKind.Smoke or MapLookKind.Steam;
+
+    bool Fitted(MapLook look) => (look.with == "" || comp.Fitted(look.with)) && (look.without == "" || !comp.Fitted(look.without));
 
     public void Draw(PlantRun run)
     {
-        foreach (MapLook look in spec.looks)
+        for (int i = 0; i < spec.looks.Count; i++)
         {
+            MapLook look = spec.looks[i];
+            if (Puffing(look) || !Fitted(look)) continue;
+            float shown = (float)look.Shown(run);
             switch (look.kind)
             {
                 case MapLookKind.Gauge:
-                    Gauge(look, run.VesselOf(look.vessel));
+                    Gauge(look, shown, run.VesselOf(look.vessel));
+                    break;
+                case MapLookKind.Heap when shown > 0.004f:
+                    Heap(look, shown);
+                    break;
+                case MapLookKind.Frost when shown > 0f:
+                    Plane(PlantPictures.Of(ScenePicture.Frost), Middle(look.box, FrostOver), Size(look.box), 0f, Faded(Ice, shown));
+                    break;
+                case MapLookKind.Glow when shown > 0f:
+                    Glow(look, shown, run.VesselOf(look.vessel).Kelvin, i);
+                    break;
+                case MapLookKind.Fan:
+                    float turn = shown > 0f ? fans[i]!.Spin(comp.parent, 0f, FanTurns * (0.3f + 0.7f * shown)) : fans[i]!.Rest(0f);
+                    Plane(PlantPictures.Of(ScenePicture.Wheel), Middle(look.box, FanOver), Size(look.box), turn, Blades);
                     break;
             }
         }
     }
 
-    void Gauge(MapLook look, ProcessVessel vessel)
+    public void Emit(Map map, int ticks)
+    {
+        if (comp.Run is not { } run || MapComponent_PhobosFx.For(map) is not { } fx) return;
+        foreach (MapLook look in spec.looks)
+        {
+            if (!Puffing(look) || !Fitted(look)) continue;
+            double shown = look.Shown(run);
+            int count = shown <= 0 ? 0 : FxRule.Count(look.puffs * (0.35 + 0.65 * shown), ticks, Rand.Value);
+            if (count == 0) continue;
+            Vector3 at = Middle(look.box, 0f) - comp.parent.DrawPos;
+            FxEmission puff = FxEmission.Of(FleckDefOf.Smoke, 0f, Size(look.box).x * (look.kind == MapLookKind.Smoke ? 2.6f : 1.9f));
+            puff.colour = look.kind == MapLookKind.Steam ? Steam : Color.Lerp(ColdSmoke, HotSmoke, look.vessel == "" ? 1f : (float)PlantScene.Glow(run.VesselOf(look.vessel).Kelvin) * 1.6f);
+            puff.forward = at.z;
+            puff.right = at.x;
+            puff.spread = Size(look.box).x * 0.2f;
+            puff.speed = 0.35f;
+            puff.drift = true;
+            for (int i = 0; i < count; i++) fx.Make(comp.parent, puff);
+        }
+    }
+
+    void Gauge(MapLook look, float full, ProcessVessel vessel)
     {
         Vector3 at = Middle(look.box, Behind);
-        var size = new Vector2((float)look.box.w * pixel.x, (float)look.box.h * pixel.y);
+        Vector2 size = Size(look.box);
         Bar(at, size, EmptyGauge);
-        float full = Math.Clamp((float)PlantReading.Full(vessel), 0f, 1f);
         if (full <= 0f || PhobosGasDef.Of(vessel) is not { } gas) return;
-        at += new Vector3((full - 1f) * size.x / 2f, 0.005f, 0f);
-        Bar(at, new Vector2(size.x * full, size.y), gas.colour);
+        Bar(at + new Vector3((full - 1f) * size.x / 2f, 0.005f, 0f), new Vector2(size.x * full, size.y), gas.colour);
     }
 
     static void Bar(Vector3 at, Vector2 size, Color colour) =>
         Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.identity, new Vector3(size.x, 1f, size.y)), SolidColorMaterials.SimpleSolidColorMaterial(colour), 0);
 
+    /// <summary>The heat itself in the opening, seen by day too, and its light on what is round it, over the night's darkness.</summary>
+    void Glow(MapLook look, float glow, double kelvin, int seed)
+    {
+        SceneColour hot = PlantScene.HotColour(kelvin);
+        float flicker = 1f - Flicker * Mathf.PerlinNoise(Find.TickManager.TicksGame * 0.035f, comp.parent.thingIDNumber % 997 + seed * 7.3f);
+        float strength = Mathf.Sqrt(glow) * flicker;
+        Vector2 size = Size(look.box);
+        Plane(PlantPictures.Of(ScenePicture.GlowRound), Middle(look.box, GlowOver), size, 0f, Colour(hot, strength));
+        PhobosGlow.Draw(Middle(look.box, 0f), Mathf.Sqrt(size.x * size.y) * Halo, Colour(hot, strength * HaloStrength));
+    }
+
+    /// <summary>The heap as high as the vessel is full, with its own rough top: the picture's upper part, set down on the floor of its box.</summary>
+    void Heap(MapLook look, float full)
+    {
+        int step = Mathf.Clamp(Mathf.CeilToInt(Mathf.Sqrt(full) * HeapSteps), 1, HeapSteps);
+        if (!heaps.TryGetValue((look, step), out Mesh? mesh)) heaps[(look, step)] = mesh = HeapMesh(look.box, (float)step / HeapSteps);
+        block.SetColor(ColourId, Color.white);
+        Vector2 size = Size(look.box);
+        Graphics.DrawMesh(mesh, Matrix4x4.TRS(Middle(look.box, HeapOver), Quaternion.identity, new Vector3(size.x, 1f, size.y)), MaterialPool.MatFrom(look.picture, ShaderDatabase.Transparent), 0, null, 0, block);
+    }
+
+    /// <summary>A flat piece of a box a cell across, as high as the share, with that much of the top of the box's part of the picture on it.</summary>
+    Mesh HeapMesh(ViewBox box, float share)
+    {
+        float left = (float)(box.x / spec.width), right = (float)((box.x + box.w) / spec.width);
+        float top = 1f - (float)(box.y / spec.height), foot = 1f - (float)((box.y + box.h * share) / spec.height), high = share - 0.5f;
+        var mesh = new Mesh { name = "PhobosPlantHeap" };
+        mesh.vertices = new[] { new Vector3(-0.5f, 0f, -0.5f), new Vector3(-0.5f, 0f, high), new Vector3(0.5f, 0f, high), new Vector3(0.5f, 0f, -0.5f) };
+        mesh.uv = new[] { new Vector2(left, foot), new Vector2(left, top), new Vector2(right, top), new Vector2(right, foot) };
+        mesh.triangles = new[] { 0, 1, 2, 0, 2, 3 };
+        mesh.RecalculateNormals();
+        mesh.RecalculateBounds();
+        return mesh;
+    }
+
+    static void Plane(Texture2D picture, Vector3 at, Vector2 size, float turn, Color colour)
+    {
+        block.SetColor(ColourId, colour);
+        Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.AngleAxis(turn, Vector3.up), new Vector3(size.x, 1f, size.y)), MaterialPool.MatFrom(picture, ShaderDatabase.Transparent, Color.white), 0, null, 0, block);
+    }
+
+    static Color Colour(SceneColour own, float alpha) => new((float)own.R, (float)own.G, (float)own.B, Mathf.Clamp01(alpha));
+    static Color Faded(Color own, float by) => new(own.r, own.g, own.b, own.a * by);
+
+    Vector2 Size(ViewBox box) => new((float)box.w * pixel.x, (float)box.h * pixel.y);
+
     /// <summary>Where the middle of a box of the picture lies on the map.</summary>
     Vector3 Middle(ViewBox box, float above) => comp.parent.DrawPos + off + new Vector3(
         (float)(box.x + box.w / 2 - spec.width / 2) * pixel.x, above, (float)(spec.height / 2 - box.y - box.h / 2) * pixel.y);
+}
+
+/// <summary>
+/// The light a plant sheds while it glows (Framework 0.433.0): the game's own glower, lit by the plant's heat. The game's own would go out with the building's power or
+/// its switch, and a fire does not.
+/// </summary>
+public class CompPhobosPlantGlower : CompGlower
+{
+    protected override bool ShouldBeLitNow => parent.Spawned && parent.GetComp<CompPhobosPlant>() is { Shines: true };
 }

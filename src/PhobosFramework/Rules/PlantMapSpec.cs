@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace Phobos.Framework.Rules;
@@ -10,6 +11,18 @@ public enum MapLookKind
 {
     /// <summary>How full a vessel is, as a bar from left to right behind a clear window in the building's picture, in the colour of its gas.</summary>
     Gauge,
+    /// <summary>An opening that glows as hot as its vessel is, and sheds that glow on what is round it.</summary>
+    Glow,
+    /// <summary>Smoke from a flue while a device works: thick and dark while the vessel it names is cold, thin and pale once it is hot.</summary>
+    Smoke,
+    /// <summary>White steam while a device works.</summary>
+    Steam,
+    /// <summary>A fan that turns while a device works.</summary>
+    Fan,
+    /// <summary>Frost on what is below freezing.</summary>
+    Frost,
+    /// <summary>A painted heap that rises in its box as its vessel fills. Its picture is as large as the building's, with the heap at its full height in the box.</summary>
+    Heap,
 }
 
 public class MapLook
@@ -18,6 +31,23 @@ public class MapLook
     public ViewBox box = new();
     /// <summary>The vessel it shows.</summary>
     public string vessel = "";
+    /// <summary>The device whose work moves it.</summary>
+    public string device = "";
+    /// <summary>A heap's texture.</summary>
+    public string picture = "";
+    /// <summary>Smoke and steam: puffs a game hour at full work.</summary>
+    public double puffs = 100;
+    /// <summary>The upgrade that must be fitted for it to show, and the one that must not be, by their defNames.</summary>
+    public string with = "", without = "";
+
+    /// <summary>How much of it there is to see now, 0 to 1.</summary>
+    public double Shown(PlantRun run) => kind switch
+    {
+        MapLookKind.Gauge or MapLookKind.Heap => Math.Clamp(PlantReading.Full(run.VesselOf(vessel)), 0, 1),
+        MapLookKind.Glow => PlantScene.Glow(run.VesselOf(vessel).Kelvin),
+        MapLookKind.Frost => PlantScene.Frosted(run.VesselOf(vessel).Kelvin),
+        _ => Math.Clamp(run.Duty(run.Spec.Device(device)), 0, 1),
+    };
 }
 
 public class PlantMapSpec
@@ -26,6 +56,19 @@ public class PlantMapSpec
     public double width = 512, height = 512;
     public List<MapLook> looks = new();
 
+    /// <summary>Whether it glows enough to light the ground round it.</summary>
+    public bool Shines(PlantRun run)
+    {
+        foreach (MapLook look in looks)
+        {
+            if (look.kind == MapLookKind.Glow && look.Shown(run) >= ShinesFrom) return true;
+        }
+        return false;
+    }
+
+    /// <summary>Authored: about 520 °C, a dull red.</summary>
+    const double ShinesFrom = 0.18;
+
     /// <summary>What is wrong with it, in words for whoever wrote it.</summary>
     public List<string> Problems(PlantSpec plant)
     {
@@ -33,8 +76,12 @@ public class PlantMapSpec
         foreach (MapLook look in looks)
         {
             string who = "the " + look.kind + " on the map";
-            if (look.vessel == "") problems.Add(who + " names no vessel");
-            else if (plant.Vessel(look.vessel) < 0) problems.Add(who + " shows " + look.vessel + ", which is no vessel of the plant");
+            bool works = look.kind is MapLookKind.Smoke or MapLookKind.Steam or MapLookKind.Fan;
+            if (!works && look.vessel == "") problems.Add(who + " names no vessel");
+            if (works && look.device == "") problems.Add(who + " names no device");
+            if (look.vessel != "" && plant.Vessel(look.vessel) < 0) problems.Add(who + " shows " + look.vessel + ", which is no vessel of the plant");
+            if (look.device != "" && plant.Device(look.device) < 0) problems.Add(who + " moves with " + look.device + ", which is no device of the plant");
+            if ((look.kind == MapLookKind.Heap) != (look.picture != "")) problems.Add(who + (look.picture == "" ? " names no picture" : " has a picture it never draws"));
             ViewBox box = look.box;
             if (box.w <= 0 || box.h <= 0) problems.Add(who + " has no place");
             else if (box.x < 0 || box.y < 0 || box.x + box.w > width || box.y + box.h > height) problems.Add(who + " is not on the building's picture");

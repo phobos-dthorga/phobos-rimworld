@@ -122,6 +122,13 @@
         <li><key>made</key><label>ammonia made</label><kind>MadePerDay</kind><vessel>bed</vessel><reaction>PhobosReaction_Ammonia</reaction><substance>PhobosMatter_Ammonia</substance><decimals>1</decimals><least>0</least><most>20</most></li>
       </readings>
     </plant>
+    <!-- Places are pixels of the picture of the building, from its top left. -->
+    <map>
+      <looks>
+        <li><kind>Frost</kind><vessel>cold</vessel><box><x>310</x><y>66</y><w>158</w><h>158</h></box></li>
+        <li><kind>Fan</kind><device>refrigerator</device><with>PhobosChemistry_UpgradeRefrigerator</with><box><x>400</x><y>385</y><w>46</w><h>46</h></box></li>
+      </looks>
+    </map>
     <ports>
       <li><vessel>hydrogen</vessel><gas>PhobosGas_Hydrogen</gas><role>Takes</role><cell>(-1,1)</cell><side>West</side><flange>(-1.57,0.64)</flange></li>
       <li><vessel>nitrogen</vessel><gas>PhobosGas_Nitrogen</gas><role>Takes</role><cell>(-1,-1)</cell><side>West</side><flange>(-1.57,-0.61)</flange></li>

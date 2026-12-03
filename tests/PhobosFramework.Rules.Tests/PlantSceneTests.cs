@@ -64,7 +64,53 @@ public class PlantSceneTests
     public void What_a_plant_shows_on_the_map_is_its_own()
     {
         Assert.Contains("PhobosPlant_GasHolder", ShippedPlants.Maps.Keys);
+        Assert.Equal(ShippedPlants.Plants.Keys.Order(), ShippedPlants.Maps.Keys.Order());
         Assert.All(ShippedPlants.Maps, map => Assert.Empty(map.Value.Problems(ShippedPlants.Plants[map.Key])));
+        Assert.All(ShippedPlants.Maps.Values.SelectMany(map => map.looks).Where(look => look.with + look.without != ""), look => Assert.Contains(look.with + look.without, ShippedPlants.Upgrades.Keys));
+    }
+
+    static double[] OnMap(PlantRun run, string plant, MapLookKind kind) => ShippedPlants.Maps[plant].looks.Where(look => look.kind == kind).Select(look => look.Shown(run)).ToArray();
+
+    [Fact]
+    public void A_kiln_glows_and_smokes_on_the_map_only_while_it_burns()
+    {
+        PlantRun cold = AtWork(2, lit: false), hot = AtWork(48);
+        Assert.All(OnMap(cold, Kiln, MapLookKind.Glow).Concat(OnMap(cold, Kiln, MapLookKind.Smoke)), shown => Assert.Equal(0, shown));
+        Assert.False(ShippedPlants.Maps[Kiln].Shines(cold));
+        Assert.All(OnMap(hot, Kiln, MapLookKind.Glow), shown => Assert.InRange(shown, 0.4, 1));
+        Assert.All(OnMap(hot, Kiln, MapLookKind.Smoke), shown => Assert.True(shown > 0));
+        Assert.True(ShippedPlants.Maps[Kiln].Shines(hot));
+        // Nobody has taken the lime away.
+        Assert.InRange(Assert.Single(OnMap(hot, Kiln, MapLookKind.Heap)), 0.02, 1);
+        // The wood runs out: no more smoke, and the glow goes out as it cools.
+        for (int look = 0; look < 1500; look++)
+        {
+            Array.Clear(hot.VesselOf("wood").Moles);
+            hot.Advance(0.1, PlantSpec.Kelvin(15), true);
+        }
+        Assert.All(OnMap(hot, Kiln, MapLookKind.Glow).Concat(OnMap(hot, Kiln, MapLookKind.Smoke)), shown => Assert.Equal(0, shown));
+        Assert.False(ShippedPlants.Maps[Kiln].Shines(hot));
+    }
+
+    [Fact]
+    public void Fans_turn_and_steam_rises_while_their_machines_work_and_frost_wants_the_refrigerator()
+    {
+        Assert.True(Assert.Single(OnMap(AtWork(Cell, 3), Cell, MapLookKind.Fan)) > 0.5);
+        Assert.Equal(0, Assert.Single(OnMap(AtWork(Cell, 3, on: false), Cell, MapLookKind.Fan)));
+        Assert.True(Assert.Single(OnMap(AtWork(Separator, 3), Separator, MapLookKind.Steam)) > 0.5);
+        PlantRun plain = AtWork(Converter, 48), chilled = AtWork(Converter, 48, upgraded: true);
+        Assert.Equal((0, 0), (Assert.Single(OnMap(plain, Converter, MapLookKind.Frost)), Assert.Single(OnMap(plain, Converter, MapLookKind.Fan))));
+        Assert.True(Assert.Single(OnMap(chilled, Converter, MapLookKind.Frost)) > 0.3);
+        Assert.True(Assert.Single(OnMap(chilled, Converter, MapLookKind.Fan)) > 0);
+        PlantRun urea = AtWork(Urea, 60);
+        double steam = 0;
+        for (int look = 0; look < 60; look++)
+        {
+            ShippedPlants.Feed(Urea, urea);
+            urea.Advance(0.1, PlantSpec.Kelvin(15), true);
+            steam = Math.Max(steam, Assert.Single(OnMap(urea, Urea, MapLookKind.Steam)));
+        }
+        Assert.True(steam > 0);
     }
 
     [Fact]

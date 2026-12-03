@@ -21,6 +21,8 @@ record preparation, not Steam publication.
   hydrogen to spare, and a gas recovery pack (a fifth more ammonia when the purge is wide open and hydrogen is scarce). Not yet tested in game.
 - **A gas holder and a gas valve.** The holder is a tank of 3 by 3 squares with a pipe to each side: it takes one gas, about three days of what one hydrogen cell makes, and its gauge shows how full it is,
   in the colour of the gas. It fills while the machine that uses the gas rests, or while a valve keeps it shut off. The valve has a lever somebody must go and turn. Not yet tested in game.
+- **The works are alive on the map.** A burning kiln glows in its mouth, its flue and under its fire door, smokes, and lights its yard at night; lime slides into its tray. The hydrogen cell's fan turns, the
+  air separator puffs as its towers change turns, the urea works steams and its bin fills with white pellets, and the converter's cold side grows frost once it has a refrigerator. Not yet tested in game.
 
 ### Changed
 

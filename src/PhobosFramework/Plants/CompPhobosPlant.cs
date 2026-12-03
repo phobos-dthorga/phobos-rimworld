@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Phobos.Framework.Effects;
 using Phobos.Framework.Environment;
 using Phobos.Framework.Persistence;
 using Phobos.Framework.Rules;
@@ -65,6 +66,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
 
     CompPowerTrader? power;
     PlantMapLooks? looks;
+    CompPhobosPlantGlower? glower;
     CompPhobosBuildingUpgrades? upgrades;
 
     public CompProperties_PhobosPlant Props => (CompProperties_PhobosPlant)props;
@@ -163,6 +165,9 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         run.Fit(changes);
     }
 
+    /// <summary>Whether it glows enough to light the ground round it.</summary>
+    public bool Shines => Run is { } plant && Props.plant!.map.Shines(plant);
+
     /// <summary>Whether an upgrade is fitted, by its defName.</summary>
     public bool Fitted(string upgrade) => upgrades?.Fitted.Any(def => def.defName == upgrade) == true;
 
@@ -194,6 +199,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         base.PostSpawnSetup(respawningAfterLoad);
         power = parent.GetComp<CompPowerTrader>();
         upgrades = parent.GetComp<CompPhobosBuildingUpgrades>();
+        glower = parent.GetComp<CompPhobosPlantGlower>();
         looks = Props.plant is { map.looks.Count: > 0 } def ? new PlantMapLooks(this, def.map) : null;
         if (tried) Refit();
         // Packed up and set down again long after: whatever was hot is not, and no fire was kept in.
@@ -203,6 +209,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         MapRegistry<CompPhobosPlant>.Add(parent.Map, this);
         MapRegistry<IBuildingWork>.Add(parent.Map, Mending);
         if (Ports.Count > 0) parent.Map.GetComponent<MapComponent_PhobosGasPipes>().Add(this);
+        if (looks is { Puffs: true }) MapComponent_PhobosFx.For(parent.Map)?.AddSource(parent, looks);
     }
 
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
@@ -212,6 +219,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         MapRegistry<IBuildingWork>.Remove(map, Mending);
         Mending.StopWork(map);
         if (Ports.Count > 0) map.GetComponent<MapComponent_PhobosGasPipes>().Remove(this);
+        MapComponent_PhobosFx.For(map)?.RemoveSource(parent);
         base.PostDeSpawn(map, mode);
     }
 
@@ -239,6 +247,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         for (int i = 0; i < readings.Length; i++) Look(plant, i);
         Mending.Look();
         Looks++;
+        if (glower is { } light && light.Glows != Shines) light.UpdateLit(parent.Map);
     }
 
     /// <summary>A blow to the building lands on one of its parts; a catalyst is safe in its vessel.</summary>

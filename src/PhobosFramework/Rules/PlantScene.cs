@@ -181,8 +181,8 @@ public sealed class PlantScene
                 Drips(layer, work, seed, to);
                 break;
             case ViewLayerKind.Frost:
-                double cold = (FrostFromKelvin - run.VesselOf(layer.vessel).Kelvin) / (FrostFromKelvin - FrostFullKelvin);
-                if (cold > 0) to.Add(Whole(ScenePicture.Frost, layer.box, Ice.Faded(0.85 * Math.Min(1, cold))));
+                double cold = Frosted(run.VesselOf(layer.vessel).Kelvin);
+                if (cold > 0) to.Add(Whole(ScenePicture.Frost, layer.box, Ice.Faded(0.85 * cold)));
                 break;
             case ViewLayerKind.Cracks:
                 Cracks(layer, to);
@@ -197,6 +197,9 @@ public sealed class PlantScene
 
     /// <summary>How brightly a thing glows at a heat, 0 to 1.</summary>
     public static double Glow(double kelvin) => Math.Clamp((kelvin - GlowsFrom) / (GlowsFull - GlowsFrom), 0, 1);
+
+    /// <summary>How white with frost a cold thing is, 0 to 1.</summary>
+    public static double Frosted(double kelvin) => Math.Clamp((FrostFromKelvin - kelvin) / (FrostFromKelvin - FrostFullKelvin), 0, 1);
 
     /// <summary>The colour of that glow: ember red, orange, yellow, near white.</summary>
     public static SceneColour HotColour(double kelvin)

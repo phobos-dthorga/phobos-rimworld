@@ -149,6 +149,16 @@
         <li><vessel>fire</vessel><label>fire box</label></li>
       </portholes>
     </view>
+    <!-- Places are pixels of the picture of the building, from its top left. -->
+    <map>
+      <looks>
+        <li><kind>Heap</kind><vessel>lime</vessel><picture>Phobos/Chemistry/Things/LimeKiln_Lime</picture><box><x>323</x><y>391</y><w>66</w><h>86</h></box></li>
+        <li><kind>Glow</kind><vessel>shaft</vessel><box><x>237</x><y>92</y><w>132</w><h>132</h></box></li>
+        <li><kind>Glow</kind><vessel>fire</vessel><box><x>61</x><y>126</y><w>60</w><h>60</h></box></li>
+        <li><kind>Glow</kind><vessel>fire</vessel><box><x>96</x><y>449</y><w>142</w><h>14</h></box></li>
+        <li><kind>Smoke</kind><device>burner</device><vessel>fire</vessel><puffs>240</puffs><box><x>64</x><y>129</y><w>54</w><h>54</h></box></li>
+      </looks>
+    </map>
     <ports>
       <li><vessel>gas</vessel><gas>PhobosGas_CarbonDioxide</gas><role>Gives</role><cell>(1,0)</cell><side>East</side><flange>(1.71,0.44)</flange></li>
     </ports>

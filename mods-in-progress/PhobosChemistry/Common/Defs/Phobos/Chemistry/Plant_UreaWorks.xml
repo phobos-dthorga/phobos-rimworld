@@ -115,6 +115,13 @@
         <li><key>made</key><label>urea made</label><kind>FlowPerDay</kind><device>pour</device><substance>PhobosMatter_Urea</substance><decimals>1</decimals><least>0</least><most>30</most></li>
       </readings>
     </plant>
+    <!-- Places are pixels of the picture of the building, from its top left. -->
+    <map>
+      <looks>
+        <li><kind>Heap</kind><vessel>sacks</vessel><picture>Phobos/Chemistry/Things/UreaWorks_Urea</picture><box><x>306</x><y>394</y><w>68</w><h>74</h></box></li>
+        <li><kind>Steam</kind><device>vacuum</device><puffs>130</puffs><box><x>441</x><y>197</y><w>34</w><h>34</h></box></li>
+      </looks>
+    </map>
     <ports>
       <li><vessel>gas</vessel><gas>PhobosGas_CarbonDioxide</gas><role>Takes</role><cell>(-1,0)</cell><side>West</side><flange>(-1.42,-0.59)</flange></li>
       <li><vessel>ammonia</vessel><gas>PhobosGas_Ammonia</gas><role>Takes</role><cell>(-1,-1)</cell><side>West</side><flange>(-1.42,-0.98)</flange></li>

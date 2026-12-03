@@ -18,6 +18,9 @@ public static class PlantPictures
 
     static readonly Texture2D[] Pictures = Load();
 
+    /// <summary>One of the little pictures, for what is drawn on the map.</summary>
+    public static Texture2D Of(ScenePicture picture) => Pictures[(int)picture];
+
     static Texture2D[] Load()
     {
         string[] names = Enum.GetNames(typeof(ScenePicture));

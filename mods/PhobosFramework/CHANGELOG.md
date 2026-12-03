@@ -16,6 +16,21 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.433.0] - 2026-12-04 - Draft
+
+A machine of D'thorga Chemistry, which is being built, now shows on the map what goes on inside it. No building uses this yet. Not yet tested in game.
+
+### For modders
+
+- **More that a plant can show on the map** (map, on the plant): an opening that glows as hot as its vessel is, by day and by night; smoke from a flue, dark while the fire is cold and pale once it is hot;
+  steam; a fan that turns while its device works; frost on what is below freezing; a painted heap that rises as its vessel fills. Each may name an upgrade it shows with, or without. Each follows the
+  plant's own sums, so nothing glows that is not hot.
+- **Firelight** (CompPhobosPlantGlower): the game's own light, lit while the plant glows, whatever the building's electricity does.
+
+### Save compatibility
+
+Safe to add. Nothing new is saved.
+
 ## [0.432.0] - 2026-12-04 - Draft
 
 A gas holder and a valve for the gas pipes of D'thorga Chemistry, which is being built. No building uses them yet. Not yet tested in game.

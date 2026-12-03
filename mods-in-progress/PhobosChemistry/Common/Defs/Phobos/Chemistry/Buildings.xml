@@ -55,6 +55,8 @@
       <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>10</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
       <li Class="CompProperties_Flickable" />
       <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_LimeKiln</plant></li>
+      <!-- Firelight while it is hot, whatever its electricity does. -->
+      <li Class="CompProperties_Glower"><compClass>Phobos.Framework.Plants.CompPhobosPlantGlower</compClass><glowRadius>6</glowRadius><glowColor>(255,146,64,0)</glowColor></li>
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
     </comps>
     <modExtensions>
