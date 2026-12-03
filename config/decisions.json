@@ -1,26 +1,4 @@
 {
   "schemaVersion": 1,
-  "decisions": [
-    {
-      "id": "fan-wires-on-160-m",
-      "asked": "2026-12-03",
-      "from": "docs/development/radio-upgrades-review.md, the low bands and the pictures",
-      "question": "Should the 160 m dipoles be offered fan wires?",
-      "context": "You ticked fan wires as one of the things that felt wrong on the 160 m dipole, and I took that to mean they should go. One that already has them keeps them, and the other dipoles still offer them.",
-      "options": [
-        {
-          "id": "no-longer-offered",
-          "label": "No, leave them off",
-          "detail": "As built in Radio 0.167.0. A 160 m dipole works 160 m, and a smaller one serves the bands above."
-        },
-        {
-          "id": "offer-again",
-          "label": "Yes, offer them again",
-          "detail": "One 160 m dipole can work every higher band again, each a little weaker than a dipole of its own."
-        }
-      ],
-      "lean": "no-longer-offered",
-      "why": "You said they felt wrong there, and such a tangle of nine wires on one feed is rare in real life."
-    }
-  ]
+  "decisions": []
 }

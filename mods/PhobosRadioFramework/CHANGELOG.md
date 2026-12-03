@@ -24,6 +24,24 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.170.0] - 2026-12-03 - Draft
+
+The satellite manpack and the satellite dome, with the owner's picked pictures. Not yet tested in game.
+
+### Added
+
+- **The satellite manpack**: a radio carried on the back whose antenna is set up once its user stops. It reaches a geostationary satellite, from a third of the world. After software radio.
+- **The satellite dome** for a land vehicle or boat of 2,000 kg and up with a dual-band radio, working on the move. It shows on the vehicle. Fitted under Fittings and tunes. After software radio.
+
+### Save compatibility
+
+- Safe to add.
+
+### Compatibility and limits
+
+- **Home needs a powered tracking beam** to answer through a geostationary satellite.
+- Where the dome sits was read from the pictures of 52 vehicles; on any other it has a place worked out for it, which may look odd.
+
 ## [0.169.0] - 2026-12-03 - Draft
 
 Satellites for people on the road (the owner, 3 Dec 2026: "Go for Slice 2"). Needs D'thorga Framework 0.418.0. Not yet tested in game.

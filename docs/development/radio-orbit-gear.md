@@ -1,7 +1,7 @@
 # Talking to orbit: antennas, sets and satellites (3 Dec 2026)
 
 **Status (3 Dec 2026):** slice 1 (SG1 to SG5) is **in the game since Radio Framework 0.163.0**
-([as built](#slice-1-as-built-radio-framework-01550-and-01630-3-dec-2026)), with the sky antenna and the tracking beam in two models each. **Slice 2 (SG6 to SG8) is built in 0.169.0**, the manpack and the dome waiting for the owner's picks of their pictures ([as built](#slice-2-as-built-radio-framework-01690-framework-04180-vehicles-01400-3-dec-2026)).
+([as built](#slice-1-as-built-radio-framework-01550-and-01630-3-dec-2026)), with the sky antenna and the tracking beam in two models each. **Slice 2 (SG6 to SG8) is built in 0.169.0**, the manpack and the dome in the game since 0.170.0 ([as built](#slice-2-as-built-radio-framework-01690-framework-04180-vehicles-01400-3-dec-2026)).
 SG9 to SG15 are designed and wanted soon; none is built. Nothing is tested in game.
 
 The owner, 3 Dec 2026: **"We need gear/upgrades/equipment/etc that makes it easier to talk with orbital bodies!"** Then, to the agent's ten
@@ -203,7 +203,7 @@ Each beam turns about its hub's place in its own try (`turns_about`), and their 
 
 ## Slice 2 as built (Radio Framework 0.169.0, Framework 0.418.0, Vehicles 0.140.0, 3 Dec 2026)
 
-**The manpack's and the dome's Defs are in folders of their own, `RoadSky` and `Mods/VehicleFramework/RoadSky`, which `LoadFolders.xml` lists once their pictures are in.** The beam is loaded.
+**The manpack's and the dome's Defs are in folders of their own, `RoadSky` and `Mods/VehicleFramework/RoadSky`, loaded since 0.170.0 with the owner's picks of their pictures [O]: the manpack's second try and the dome's first.** The beam came in 0.169.0.
 
 The owner: **"Go for Slice 2, and the US$0.24 is okay"** [O]. The figures are the table's above; a test holds the shipped Defs to the geostationary satellite 40° up: the manpack 9 to 11 dB to
 spare, the dome 7 to 9, the hand-held's beam short of 6 (`CarriedSkyGearTests`).

@@ -266,7 +266,7 @@ The owner sent the Upgrades window of a 160 m dipole (telescopic mast, lattice t
 **How the agent read the answers** [A], for the owner to revise:
 
 - **The masts stay, and are shown**: on the map, in the window, and with what they do for that very antenna.
-- **Fan wires are no longer offered on 160 m**, as the owner ticked them as feeling wrong. An antenna that has them keeps them.
+- **Fan wires are no longer offered on 160 m**, as the owner ticked them as feeling wrong, and confirmed by card on 3 Dec 2026: "No, leave them off" [O], over offering them again. An antenna that has them keeps them.
 - **An antenna with two masts pays for two.**
 
 ## Slice 2 as built (Radio 0.167.0)

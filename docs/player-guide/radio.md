@@ -1098,8 +1098,6 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 
 ### Satellites on the road (from 0.169.0)
 
-**The manpack and the dome are not in the game yet**: they come with their pictures. The hand-pointed beam is.
-
 **A traveller with the right antenna calls home by satellite, from far beyond any mast.** Nothing to press: the caravan's line says when home is in reach, and how.
 
 | What | For | Works | Reaches a geostationary satellite |

@@ -3,7 +3,7 @@
   <!--
     The satellite manpack (Radio 0.169.0; docs/development/radio-orbit-gear.md, SG6). Its antenna works only at rest: in a caravan that has stopped, or for somebody
     standing still in the open on a map no station serves (Phobos.Radio.Services.CaravanRadios.Ends, Phobos.Radio.Vehicles.StandingSets).
-    This folder is loaded once its picture, which the owner picks, is in.
+    Loaded since Radio 0.170.0, with the owner's picked picture.
 
     The 12 dBi with round waves is a real folding crossed Yagi's for UHF satellites (L3Harris's RF-3081-AT001 data sheet, 2.95 kg). Its 20 W, its 3 dB of noise
     figure and its short whip along the ground are authored, as are its weight, cost, work and skill. Not yet tested in game.

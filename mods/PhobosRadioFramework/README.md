@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.169.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.170.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -164,7 +164,7 @@ figures are here.
   satellite. What arrives as data is printed by Radio watch work, with cloth or wood.
 - **Antennas for the sky (0.163.0)**: two sky antennas, and two tracking beams that turn and tilt to follow your satellites. **Masts hear poorly overhead, and only a
   tracking beam holds a geostationary satellite**, unless **How fast a data link runs** is on **One speed**.
-- **Satellites on the road (0.169.0)**: a hand-pointed beam for a hand-held. A satellite manpack, and a satellite dome for vehicles and boats, are in the mod's files, and in the game once their pictures are in. **The manpack and the beam
+- **Satellites on the road (0.169.0 and 0.170.0)**: a satellite manpack, a satellite dome for vehicles and boats, and a hand-pointed beam for a hand-held. **The manpack and the beam
   work only at rest, and home needs a tracking beam to meet them at a geostationary satellite** ([the guide](../../docs/player-guide/radio.md#satellites-on-the-road-from-01690)).
 - **SSTV pictures (0.133.0)**: swap pictures with radio friends and settlements: their place or portrait, yours or a shot of your colony,
   spoiled by a weak link; an album, and prints to frame.
@@ -210,9 +210,9 @@ figures are here.
 | Thing | Where | What it is |
 | --- | --- | --- |
 | Hand-held radio (VHF) and (UHF) | Machining table, 20 steel + 1 component | 5 W, worn on the belt, ten to a stack. VHF reaches further outdoors; UHF copes better with walls |
-| Satellite manpack (waits for its picture) | Machining table, 50 steel + 5 components, after software radio | 20 W on 70 cm, 7 kg; 12 dBi toward the sky, at rest only |
+| Satellite manpack (0.170.0) | Machining table, 50 steel + 5 components, after software radio | 20 W on 70 cm, 7 kg; 12 dBi toward the sky, at rest only |
 | Hand-pointed beam (0.169.0) | Machining table, 20 steel, after local radio | 10 dBi toward the sky for a VHF or UHF hand-held, at rest and with both hands free |
-| Satellite dome (waits for its picture) | Fitting, 40 steel + 4 components, after software radio | 9 dBi toward the sky for a vehicle's dual-band radio, on the move; 30 kg, 5 A; vehicles of 2,000 kg and up |
+| Satellite dome (0.170.0) | Fitting, 40 steel + 4 components, after software radio | 9 dBi toward the sky for a vehicle's dual-band radio, on the move; 30 kg, 5 A; vehicles of 2,000 kg and up |
 | Radio base station | Architect → D'thorga → Radio, 100 steel + 3 components | 2 × 2, needs power (60 W idle, more while in use), both bands, built-in whip, 25 W |
 | Coax feedline | Architect → D'thorga → Radio, 2 steel per cell | Laid like power conduit, from the station to an antenna. Runs under walls |
 | Low-loss coax (0.157.0) | Architect → D'thorga → Radio, 4 steel per cell | 4.8 dB per 100 m at 146 MHz. Lay it straight over old coax |

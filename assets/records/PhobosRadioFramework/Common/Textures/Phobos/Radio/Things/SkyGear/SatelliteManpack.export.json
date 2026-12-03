@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteManpack.png",
+  "source": "assets/phobos-radio/generated/satellite-manpack/satellite-manpack-2.png",
+  "source_sha256": "bad04ef2ea691a23010676f3711feebdd37b48ffaa454311ceda2422ec864885",
+  "target_sha256": "2f5b36331e24f8b4e2b07965b699b8e356ef1c87c3520a18a3bb227afeb44b34",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "bad04ef2ea691a23010676f3711feebdd37b48ffaa454311ceda2422ec864885",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-03T12:26:02",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

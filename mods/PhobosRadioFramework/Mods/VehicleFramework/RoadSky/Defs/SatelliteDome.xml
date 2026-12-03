@@ -7,7 +7,7 @@
        Every figure is authored, for the owner to revise: 9 dBi with round waves, 3 dB of noise figure in its own receiving amplifier, 5 A at 12 V for that
        and the motors that hold it steady, 30 kg, cost, work and skill. Vehicles of 2,000 kg and up: a small one has no room for a metre of dome, and
        the flat antenna of SG12 is meant for those. Researched with software radio, as the tracking beam is.
-       This folder is loaded once the dome's picture, which the owner picks, is in. Not yet tested in game. -->
+       Loaded since Radio 0.170.0, with the owner's picked picture. Not yet tested in game. -->
   <Phobos.VehicleSystems.PhobosVehicleFittingDef>
     <defName>PhobosFitting_SatelliteDome</defName>
     <iconPath>Phobos/Radio/Fittings/SatelliteDome</iconPath>
