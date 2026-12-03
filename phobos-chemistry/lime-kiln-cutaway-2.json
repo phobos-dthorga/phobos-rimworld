@@ -1,0 +1,51 @@
+{
+  "file": "lime-kiln-cutaway-2.png",
+  "sha256": "658c606783ff5a56409487341736425608babb03fee5a7fa4d706752c84d42ab",
+  "date": "2026-12-03T13:45:59",
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nCreate an ORIGINAL illustration of a colony's LIME KILN cut open so that its inside can be seen. Image 1 is our approved machine from the same game: match its outline weight, shading and finish only.\n\nLandscape canvas, plain pure white background, the machine filling about 92 percent of the width and height. From left to right:\n\nLEFT THIRD: a square FIRE BOX with thick walls of firebrick, its bricks shown one by one where they are cut, and a slim iron grate low down inside it. From its roof at the left a tall round steel FLUE rises to the top of the picture, cut open as well. CENTRE, the largest: a tall straight SHAFT of firebrick, joined to the fire box by one shared brick wall, reaching almost the whole height of the picture, with a steel hopper shaped like a funnel on its top and a steel sliding gate at its bottom over a short chute. RIGHT: a gas pipe leaves the shaft near its top, turns down, passes through a round grey steel BLOWER with its casing closed, and ends in an open pipe flange at the right edge of the picture, at half height. All of it stands on a thick pale concrete slab.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the fire box above and below the grate, the inside of the flue, and the inside of the shaft from the hopper down to the gate. Each hollow space is a clean simple shape with straight sides. Magenta appears nowhere else.\n\nMaterials: warm red-brown firebrick with a paler row nearest the heat, worn grey steel with rivets and bolted flanges, pale concrete with white lime dust, one small faded safety-orange band on the blower. Rich, careful detail in the brickwork, hoops, flanges and bolts.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, smoke, stones, gas, people, text, letters, numbers, labels, arrows, logos, dials or lamps. No sky, landscape or shadow outside the object.",
+  "seed": 2,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/lime-kiln-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1131,
+    "input_tokens_details": {
+      "image_tokens": 576,
+      "text_tokens": 555
+    },
+    "output_tokens": 5488,
+    "output_tokens_details": {
+      "image_tokens": 5488,
+      "text_tokens": 0
+    },
+    "total_tokens": 6619
+  },
+  "cost_usd": 0.172,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 68.9,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishStand.png",
+      "sha256": "291e2a747e1e8084c345a096287ed98103c8bc2a7a1b4b92fd7b645120445831",
+      "role": "our approved outdoor machine stand from the same game: match its outline weight, shading, palette and finish only; do not copy its shape or its view"
+    }
+  ]
+}
