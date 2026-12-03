@@ -45,6 +45,16 @@
   <PhobosPlant_MendWorking>Being mended: {DONE} done</PhobosPlant_MendWorking>
   <PhobosPlant_MendLine>Mending the {PART}. {STATE}</PhobosPlant_MendLine>
 
+  <!-- The machine's log, and what people are called for (Framework 0.427.0). -->
+  <PhobosPlant_StateOff>shut off</PhobosPlant_StateOff>
+  <PhobosPlant_Log>What has happened</PhobosPlant_Log>
+  <PhobosPlant_LogAgo>({TIME} ago)</PhobosPlant_LogAgo>
+  <PhobosPlant_LogMended>The {PART} was mended.</PhobosPlant_LogMended>
+  <PhobosPlant_TroubleHot>{PART}: badly worn, and too hot to mend while it works</PhobosPlant_TroubleHot>
+  <PhobosPlant_AlertTrouble>Machine needs seeing to</PhobosPlant_AlertTrouble>
+  <PhobosPlant_AlertTroubleDesc>These machines will not come right by themselves:</PhobosPlant_AlertTroubleDesc>
+  <PhobosPlant_AlertTroubleLine>  - {BUILDING}. {TROUBLE}</PhobosPlant_AlertTroubleLine>
+
   <!-- The porthole: the molecules in one space. -->
   <PhobosPlant_PortholeButton>Porthole: {VESSEL}</PhobosPlant_PortholeButton>
   <PhobosPlant_PortholeTip>See the molecules in there. There are far too many to show, so a few dozen stand for them all, in their true shares. The hotter it is, the faster they move.</PhobosPlant_PortholeTip>

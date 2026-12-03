@@ -77,7 +77,7 @@
         <li>
           <key>heat</key><label>bed heat</label><description>Hotter is quicker, makes less of what goes in, and kills the iron.</description><start>c450</start>
           <options>
-            <li><key>off</key><label>off</label><changes><li><at>starter</at><figure>Working</figure><set>0</set></li><li><at>hydrogenFeed</at><figure>Working</figure><set>0</set></li><li><at>nitrogenFeed</at><figure>Working</figure><set>0</set></li></changes></li>
+            <li><key>off</key><label>off</label><off>true</off><changes><li><at>starter</at><figure>Working</figure><set>0</set></li><li><at>hydrogenFeed</at><figure>Working</figure><set>0</set></li><li><at>nitrogenFeed</at><figure>Working</figure><set>0</set></li></changes></li>
             <li><key>c400</key><label>400 °C</label><changes><li><at>starter</at><figure>SetCelsius</figure><set>400</set></li><li><at>bedCooler</at><figure>SetCelsius</figure><set>410</set></li></changes></li>
             <li><key>c450</key><label>450 °C</label></li>
             <li><key>c500</key><label>500 °C</label><changes><li><at>starter</at><figure>SetCelsius</figure><set>500</set></li><li><at>bedCooler</at><figure>SetCelsius</figure><set>510</set></li></changes></li>

@@ -91,7 +91,7 @@
         <li>
           <key>run</key><label>works</label><description>Idling, the pans stay hot and nothing new is fed.</description><start>on</start>
           <options>
-            <li><key>off</key><label>off</label><changes>
+            <li><key>off</key><label>off</label><off>true</off><changes>
               <li><at>gasPump</at><figure>Working</figure><set>0</set></li><li><at>ammoniaPump</at><figure>Working</figure><set>0</set></li>
               <li><at>reactorHeater</at><figure>Working</figure><set>0</set></li><li><at>stripperHeater</at><figure>Working</figure><set>0</set></li><li><at>panHeater</at><figure>Working</figure><set>0</set></li>
             </changes></li>

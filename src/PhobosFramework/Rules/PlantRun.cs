@@ -208,6 +208,19 @@ public sealed class PlantRun
         Tune();
     }
 
+    /// <summary>A control stands at an option that shuts the plant down.</summary>
+    public bool ShutOff
+    {
+        get
+        {
+            for (int c = 0; c < Chosen.Length; c++)
+            {
+                if (Spec.controls[c].options[Chosen[c]].off) return true;
+            }
+            return false;
+        }
+    }
+
     /// <summary>Works every changed figure out again: the blueprint's, then what sets it (controls, then upgrades), then what multiplies it, then the power.</summary>
     public void Tune()
     {

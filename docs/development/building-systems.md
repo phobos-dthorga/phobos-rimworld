@@ -190,6 +190,14 @@ out by hand but where each space is. White closed in between the shaft and its p
 **What is authored in it, by eye:** a thing begins to glow at about 380 °C and is white at about 1,180 °C, which is cooler than the eye would have it; the lumps of one heap
 differ by up to 85 °C either way in sight, though the sums know one heat for the whole heap; and an atom's size and the number of rings are for seeing, not for measuring.
 
+## What it tells the player
+
+**Built** (Framework 0.427.0, BS8) [code], and not yet seen in the game. Each machine keeps the last forty things that happened to it: a reading that came into a new stage, a part
+that was mended. They are at the foot of its window, newest first, and are saved by name, so they read in whatever language the game is in.
+
+**One alert**, "Machine needs seeing to", names each machine that will not come right by itself: a reading in its worst stage for over an hour [A] (no wood, oxygen on the iron), or a part
+below 35% [A] that waits for the plant to be let go cold. What colonists do by themselves raises none, and a machine set to off is left out.
+
 ## What people do at one
 
 **Built** (Framework 0.426.0) [code], and not yet seen in the game. All of it goes on by itself, and the player may stop or steer each piece in the window.
@@ -208,7 +216,7 @@ differ by up to 85 °C either way in sight, though the sums know one heat for th
   more: mend it in one go.
 - **A blow to the building lands on one of its parts** (BS4's third way): twice the share of hit points it took [A]. A catalyst is safe in its vessel.
 - **The same jobs fit upgrades and mend parts.** Both are one kind of work on a standing building (`IBuildingWork`), so the next such thing needs no new job.
-- **The hydrogen cell has its own shallow well** [A], 20 kg of water a day, about four times what it splits, so it works on any ground. Dubs Bad Hygiene's pipes instead of it, where that
+- **The hydrogen cell has its own shallow well** [A], 60 kg of water a day at most, where it splits about five, so it works on any ground. Dubs Bad Hygiene's pipes instead of it, where that
   mod is there, are left for later.
 
 **What a kiln eats in a day, kept so** [run, in the tests]: about 20 logs and a chunk and a quarter of limestone, for about 15 kg of quicklime. **A log stands for 1.5 kg of dry
@@ -245,7 +253,7 @@ brings its own buildings, pictures and people. The Defs, the comp and the window
 | --- | --- | --- |
 | **1. The sums** | Substances, reactions, vessels, devices, with their tests | **Built** (Framework 0.421.0) |
 | **2. The Defs and the comp** | BS1, BS2, BS13; the tests read the shipped XML; Chemistry's 14 substances, 8 reactions and 5 plants, with their sources | **Built** (0.423.0) |
-| **3. Parts and readings** | BS3, BS4, BS6 and BS7 are in the sums, and each reading keeps its stage and two days. Mending, goods and lighting are [built](#what-people-do-at-one) (0.426.0). Left: the building's log and alerts (BS8) | Part built |
+| **3. Parts and readings** | BS3, BS4, BS6 and BS7 are in the sums, and each reading keeps its stage and two days. Mending, goods and lighting are [built](#what-people-do-at-one) (0.426.0). The log and the alert are [built](#what-it-tells-the-player) (0.427.0) | **Built** |
 | **4. The window** | BS9, BS10 | **Built** (0.424.0) for the kiln. The other four plants have their figures there and no picture yet |
 | **5. Pipes** | BS12 ([as CH2](chemistry.md#our-own-gas-pipes-ch2)) | **Built** (0.425.0): the pipe, the pipe under the floor, four gases and the five plants' ports. Left: the gas holder and the valve |
 | **6. The five buildings** | With their pictures, upgrades, sounds, parts bills and research, as one install with the [care steps in Farming](chemistry.md#an-order-of-slices-agents-default) | One test list for the owner |

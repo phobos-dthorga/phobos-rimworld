@@ -220,6 +220,8 @@ public class PartSpec
 public class ControlOption
 {
     public string key = "", label = "";
+    /// <summary>The plant is meant to stand still with it: what it lacks then is no trouble.</summary>
+    public bool off;
     public List<PlantChange> changes = new();
 }
 

@@ -133,6 +133,7 @@ public sealed class PlantMending : IBuildingWork
         asked.Remove(service.part);
         left.Remove(service.part);
         delivered.Clear();
+        comp.Log.Add(Find.TickManager.TicksGame, service.part, -1);
         if (service.whole)
         {
             var back = new Dictionary<ThingDef, int>();

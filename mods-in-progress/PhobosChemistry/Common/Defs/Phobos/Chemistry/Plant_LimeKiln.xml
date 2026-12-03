@@ -70,7 +70,7 @@
         <li>
           <key>fire</key><label>fire</label><description>How hard the fire is kept.</description><start>full</start>
           <options>
-            <li><key>out</key><label>out</label><changes><li><at>burner</at><figure>Working</figure><set>0</set></li></changes></li>
+            <li><key>out</key><label>out</label><off>true</off><changes><li><at>burner</at><figure>Working</figure><set>0</set></li></changes></li>
             <li><key>banked</key><label>banked</label><changes><li><at>burner</at><figure>Rating</figure><set>3</set></li></changes></li>
             <li><key>full</key><label>full</label></li>
           </options>

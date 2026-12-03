@@ -221,6 +221,12 @@ public sealed class Window_PhobosPlant : Window
         PhobosWidgets.Section(ref y, 0f, inner.width, "PhobosPlant_Parts".Translate());
         DrawMendLevel(ref y, inner.width);
         for (int i = 0; i < def.plant.parts.Count; i++) DrawPart(ref y, inner.width, def.plant.parts[i], (float)run.HealthOf(i));
+        if (comp.Log.Lines.Count > 0)
+        {
+            y += Gap;
+            PhobosWidgets.Section(ref y, 0f, inner.width, "PhobosPlant_Log".Translate());
+            foreach (PlantLog.Line line in comp.Log.Lines) DrawLogLine(ref y, inner.width, line);
+        }
         sideHeight = y;
         Widgets.EndScrollView();
     }
@@ -248,6 +254,19 @@ public sealed class Window_PhobosPlant : Window
         if (Mouse.IsOver(row)) TooltipHandler.TipRegion(row, ReadingTip(i));
         if (Widgets.ButtonInvisible(row)) chosen = i;
         y += ReadingHeight;
+    }
+
+    void DrawLogLine(ref float y, float width, PlantLog.Line line)
+    {
+        if (comp.Words(line) is not { } words) return;
+        string ago = "PhobosPlant_LogAgo".Translate((Find.TickManager.TicksGame - line.Tick).ToStringTicksToPeriod(allowSeconds: false).Named("TIME")).Resolve();
+        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft))
+        {
+            string text = words + " " + ago.Colorize(Faint);
+            float height = Text.CalcHeight(text, width - 14f);
+            Widgets.Label(new Rect(8f, y, width - 14f, height), text);
+            y += height + 3f;
+        }
     }
 
     // ---- What people bring and take ----

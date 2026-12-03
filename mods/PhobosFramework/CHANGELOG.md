@@ -16,6 +16,24 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.427.0] - 2026-12-03 - Draft
+
+A machine's own log and its alert, for D'thorga Chemistry, which is being built. No building uses them yet. Not yet tested in game.
+
+### Added
+
+- **What has happened to a machine** is listed at the foot of its window: the last forty changes worth a line, and the parts that were mended, newest first.
+- **An alert, "Machine needs seeing to"**, for a machine that will not come right by itself: it has run out, something in it is being harmed, or a badly worn part waits for it to be let go cold. A
+  machine set to off raises none, and nor does anything colonists will see to by themselves.
+
+### For modders
+
+- An option with off set to true says that the plant is meant to stand still with it.
+
+### Save compatibility
+
+Safe to add.
+
 ## [0.426.0] - 2026-12-03 - Draft
 
 People's hands at a machine, for D'thorga Chemistry, which is being built. No building uses it yet. Not yet tested in game.

@@ -45,6 +45,10 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     /// <summary>How long each reading is remembered, hours.</summary>
     public const int HistoryHours = 48;
     const int NoStage = -1, NotRead = -2;
+    /// <summary>How long trouble lasts before anybody is called: a game hour.</summary>
+    const int TroubleTicks = GenDate.TicksPerHour;
+    /// <summary>The health below which a part that waits for the plant to cool is worth calling about: half way down its fall, by then it has done less for days.</summary>
+    const double BadlyWorn = 0.35;
 
     PlantRun? run;
     bool tried;
@@ -52,7 +56,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     int lookedTick = -1;
     HistoryRing?[] histories = Array.Empty<HistoryRing?>();
     /// <summary>The stage each reading is in, and what it last read. Derived, never saved.</summary>
-    int[] stages = Array.Empty<int>();
+    int[] stages = Array.Empty<int>(), stageSince = Array.Empty<int>();
     double[] readings = Array.Empty<double>();
     double demandKilowatts;
 
@@ -90,8 +94,8 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     public ReadingStage? Stage(int reading) => reading < stages.Length && stages[reading] >= 0 ? Readings[reading].stages[stages[reading]] : null;
     /// <summary>Two days of a reading, a sample a look.</summary>
     public HistoryRing? History(int reading) => reading < histories.Length ? histories[reading] : null;
-    /// <summary>Raised when a reading enters a stage that has something to say: the building's log and its alerts listen.</summary>
-    public event Action<ReadingSpec, ReadingStage>? Entered;
+    /// <summary>What has happened to it, newest first.</summary>
+    public readonly PlantLog Log = new();
 
     void Build()
     {
@@ -106,6 +110,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         if (histories.Length != count) histories = new HistoryRing?[count];
         readings = new double[count];
         stages = new int[count];
+        stageSince = new int[count];
         for (int i = 0; i < count; i++)
         {
             stages[i] = NotRead;
@@ -220,11 +225,43 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
             if (spec.stages[s].Holds(value)) now = s;
         }
         stages[reading] = now;
+        if (now != was) stageSince[reading] = lookedTick;
         // The first look after a load finds the stage it was in; it does not enter it.
-        if (was != NotRead && now != was && now >= 0 && spec.stages[now].entered != "") Entered?.Invoke(spec, spec.stages[now]);
+        if (was != NotRead && now != was && now >= 0 && spec.stages[now].entered != "") Log.Add(lookedTick, spec.key, now);
     }
 
     // ---- What it says ----
+
+    /// <summary>What is wrong that will not come right by itself, or null.</summary>
+    public string? Trouble()
+    {
+        if (Run is not { ShutOff: false } plant) return null;
+        for (int i = 0; i < stages.Length; i++)
+        {
+            if (Stage(i) is { level: ReadingLevel.Trouble } stage && Find.TickManager.TicksGame - stageSince[i] >= TroubleTicks)
+                return "PhobosPlant_ReadingLine".Translate(Readings[i].label.CapitalizeFirst().Named("READING"), stage.label.Named("STAGE")).Resolve();
+        }
+        for (int p = 0; p < plant.Spec.parts.Count; p++)
+        {
+            PartSpec part = plant.Spec.parts[p];
+            if (plant.HealthOf(p) < BadlyWorn && Mending.IsWanted(part.key, plant.HealthOf(p)) && !Mending.CanBeTouched(part.key))
+                return "PhobosPlant_TroubleHot".Translate(part.label.CapitalizeFirst().Named("PART")).Resolve();
+        }
+        return null;
+    }
+
+    /// <summary>A line of the log in words, or null for one about something the plant no longer has.</summary>
+    public string? Words(PlantLog.Line line)
+    {
+        PlantSpec spec = Props.plant!.plant;
+        if (line.Stage >= 0)
+        {
+            int reading = spec.Reading(line.Key);
+            return reading >= 0 && line.Stage < spec.readings[reading].stages.Count ? spec.readings[reading].stages[line.Stage].entered : null;
+        }
+        int part = spec.Part(line.Key);
+        return part < 0 ? null : "PhobosPlant_LogMended".Translate(spec.parts[part].label.Named("PART")).Resolve();
+    }
 
     public override void PostDrawExtraSelectionOverlays()
     {
@@ -280,6 +317,9 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         Scribe_Collections.Look(ref switched, "PhobosPlant_switched", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit) switched ??= new List<string>();
         Mending.ExposeData();
+        List<string>? log = Scribe.mode == LoadSaveMode.Saving ? Log.Write() : null;
+        Scribe_Collections.Look(ref log, "PhobosPlant_log", LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.LoadingVars && log != null) Log.Read(log);
         List<string>? lines = Scribe.mode == LoadSaveMode.Saving && run != null ? PlantRecord.Write(run) : saved;
         Scribe_Collections.Look(ref lines, "PhobosPlant_state", LookMode.Value);
         if (Scribe.mode != LoadSaveMode.Saving) saved = lines;

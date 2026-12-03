@@ -117,6 +117,31 @@ public class PlantUpkeepTests
         });
     }
 
+    [Fact]
+    public void The_log_keeps_the_newest_and_comes_back_from_a_save()
+    {
+        var log = new PlantLog();
+        for (int i = 0; i < PlantLog.Most + 5; i++) log.Add(i * 250, "shaft", i % 2);
+        log.Add(90000, "grate", -1);
+        Assert.Equal(PlantLog.Most, log.Lines.Count);
+        Assert.Equal(("grate", -1, 90000), (log.Lines[0].Key, log.Lines[0].Stage, log.Lines[0].Tick));
+        var back = new PlantLog();
+        back.Read(log.Write().Concat(new[] { "", "half a line", "x shaft 1" }).ToList());
+        Assert.Equal(log.Lines, back.Lines);
+    }
+
+    [Fact]
+    public void Every_plant_that_can_be_stopped_says_which_option_stops_it()
+    {
+        Assert.All(ShippedPlants.Plants.Where(plant => plant.Value.controls.Count > 0), plant =>
+        {
+            PlantRun run = ShippedPlants.Make(plant.Key);
+            Assert.False(run.ShutOff);
+            run.Choose(0, plant.Value.controls[0].options.FindIndex(option => option.off));
+            Assert.True(run.ShutOff);
+        });
+    }
+
     /// <summary>
     /// The kiln as a colony keeps it, by the hatches' own rules: logs and chunks in when it is low, lime out by the load, and the fire lit once. It is the whole of a kiln's
     /// keep, and so the figures the guide may give.
