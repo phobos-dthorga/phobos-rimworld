@@ -23,10 +23,10 @@ sys.path.insert(0, str(HERE))
 import art_paths  # noqa: E402
 import ship_picks  # noqa: E402
 
-# Every figure here is authored, from the kiln's three paintings (3 Dec 2026).
+# Every figure here is authored, from the kiln's three paintings (3 Dec 2026) and the other machines' four (4 Dec 2026).
 KEY_FROM, KEY_FULL = 0.12, 0.72  # How magenta a pixel must be to begin clearing, and to be wholly clear.
 WHITE_FROM = 238  # Background white, in every channel.
-SHUT_IN_SHARE = 0.0016  # White the machine shuts in is background from this share of the picture; less is paint (a rivet's shine).
+SHUT_IN_SHARE, SHUT_IN_WHITE = 0.00006, 249  # White the machine shuts in, as between a pump's feet, is background from this share of the picture and this pale; the rest is shine on paint.
 SPACE_SHARE = 0.001  # A magenta patch this large is a space to draw in; less is a gap in a grate.
 
 
@@ -50,7 +50,8 @@ def cut(master):
     labels, patches = ndimage.label(white)
     edge = set(np.unique(np.concatenate([labels[0], labels[-1], labels[:, 0], labels[:, -1]]))) - {0}
     sizes = ndimage.sum_labels(white, labels, range(patches + 1))
-    outside = np.isin(labels, [n for n in range(1, patches + 1) if n in edge or sizes[n] >= SHUT_IN_SHARE * count])
+    pale = ndimage.mean(a.mean(axis=2), labels, range(patches + 1))
+    outside = np.isin(labels, [n for n in range(1, patches + 1) if n in edge or (sizes[n] >= SHUT_IN_SHARE * count and pale[n] >= SHUT_IN_WHITE)])
     # The rim beside white is the dark outline mixed with white: clear by how light it is, with the white taken out of what stays.
     rim = ndimage.binary_dilation(outside, iterations=2) & ~outside
     alpha = (1 - space) * np.where(outside, 0, np.where(rim, 1 - a.min(axis=2) / 255, 1))

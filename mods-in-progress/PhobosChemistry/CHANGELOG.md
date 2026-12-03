@@ -12,3 +12,5 @@ record preparation, not Steam publication.
   stone, wood, water and air to fertiliser. There are no buildings yet to put them in. Not yet tested in game.
 - **Quicklime and urea as goods, and what each machine is fed and mended with.** The kiln takes logs, and limestone or marble, as chunks or blocks; every part has its bill, and the hottest must cool
   before they are touched. Not yet tested in game.
+- **The pictures of all five machines, on the map and cut open**, as the owner picked them, and each one's live picture for its window: bubbles off the hydrogen cell's plates, the air separator's
+  towers taking turns, ammonia dripping off the converter's cold coil, and urea heaping up in its bin. Hydrogen's colour is now white. Not yet tested in game.

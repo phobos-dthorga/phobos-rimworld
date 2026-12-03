@@ -10,21 +10,22 @@ namespace Phobos.Framework.Rules.Tests;
 
 public class PlantSceneTests
 {
-    const string Kiln = "PhobosPlant_LimeKiln";
+    const string Kiln = "PhobosPlant_LimeKiln", Cell = "PhobosPlant_HydrogenCell", Separator = "PhobosPlant_AirSeparator", Converter = "PhobosPlant_AmmoniaConverter",
+        Urea = "PhobosPlant_UreaWorks";
 
-    static PlantRun AtWork(double hours, bool lit = true)
+    static PlantRun AtWork(double hours, bool lit = true) => AtWork(Kiln, hours, lit);
+
+    static PlantRun AtWork(string plant, double hours, bool on = true)
     {
-        PlantRun kiln = ShippedPlants.Make(Kiln);
+        PlantRun run = ShippedPlants.Make(plant);
         double air = PlantSpec.Kelvin(15);
         for (double done = 0; done < hours; done += 0.1)
         {
-            kiln.VesselOf("stone").Moles[kiln.SubstanceOf("PhobosMatter_Limestone")] = 900;
-            kiln.VesselOf("wood").Moles[kiln.SubstanceOf("PhobosMatter_Wood")] = 380;
-            if (done == 0 && lit) kiln.Light();
-            kiln.Advance(0.1, air, true);
-            kiln.VesselOf("gas").Moles[kiln.SubstanceOf("PhobosMatter_CarbonDioxide")] = 0;
+            ShippedPlants.Feed(plant, run);
+            if (done == 0 && on && plant == Kiln) run.Light();
+            run.Advance(0.1, air, on);
         }
-        return kiln;
+        return run;
     }
 
     static PlantScene Scene(PlantRun run, string plant) => new(run, ShippedPlants.Views[plant], i => ShippedPlants.Colours[run.Spec.substances[i]]);
@@ -55,6 +56,81 @@ public class PlantSceneTests
         Assert.InRange(lumps.Count, 60, 200);
         // A picture is drawn each frame: it must stay a few hundred pieces.
         Assert.InRange(hot.Behind.Count + hot.Over.Count, 50, 450);
+    }
+
+    [Fact]
+    public void Every_plant_has_its_picture_and_it_stays_a_few_hundred_pieces()
+    {
+        Assert.Equal(ShippedPlants.Plants.Keys.Order(), ShippedPlants.Views.Keys.Order());
+        foreach (string plant in ShippedPlants.Plants.Keys)
+        {
+            PlantScene scene = Scene(AtWork(plant, 60), plant);
+            for (int i = 0; i < 20; i++)
+            {
+                scene.Draw(0.5);
+                Assert.InRange(scene.Behind.Count + scene.Over.Count, 20, 620);
+            }
+            Assert.Contains(scene.Over, piece => piece.Picture == ScenePicture.Mark);
+        }
+    }
+
+    [Fact]
+    public void The_separators_beds_take_turns_and_worn_pellets_let_the_oxygen_through()
+    {
+        // How red each tower's lowest and highest pellets are, over a while.
+        static (double left, double right, double top) Reddest(PlantScene scene)
+        {
+            static double Red(IEnumerable<ScenePiece> pieces) => pieces.Average(piece => piece.Colour.R / piece.Colour.G);
+            List<ScenePiece> grains = scene.Behind.Where(piece => piece.Picture == ScenePicture.Grain).ToList();
+            return (Red(grains.Where(g => g.X < 700 && g.Y > 640)), Red(grains.Where(g => g.X > 700 && g.Y > 640)), Red(grains.Where(g => g.X < 700 && g.Y < 240)));
+        }
+        static (bool leftFirst, bool rightFirst, double top) Watch(PlantRun run)
+        {
+            PlantScene scene = Scene(run, Separator);
+            (bool left, bool right, double top) = (false, false, 0);
+            for (int i = 0; i < 200; i++)
+            {
+                scene.Draw(0.1);
+                (double l, double r, double t) = Reddest(scene);
+                left |= l > r * 1.2;
+                right |= r > l * 1.2;
+                top = Math.Max(top, t);
+            }
+            return (left, right, top);
+        }
+        PlantRun sound = AtWork(Separator, 2), worn = AtWork(Separator, 2);
+        worn.SetHealth(worn.Spec.Part("pellets"), 0.1);
+        (bool left, bool right, double soundTop) = Watch(sound);
+        Assert.True(left && right);
+        Assert.True(Watch(worn).top > soundTop * 1.2);
+    }
+
+    [Fact]
+    public void Ammonia_drips_off_the_cold_coil_and_frost_comes_only_with_the_cold()
+    {
+        PlantRun converter = AtWork(Converter, 72);
+        PlantScene scene = Scene(converter, Converter);
+        scene.Draw(1);
+        Assert.Contains(scene.Behind, piece => piece.Picture == ScenePicture.Atom);
+        Assert.DoesNotContain(scene.Over, piece => piece.Picture == ScenePicture.Frost);
+        converter.VesselOf("cold").Kelvin = PlantSpec.Kelvin(-20);
+        scene.Draw(1);
+        Assert.Contains(scene.Over, piece => piece.Picture == ScenePicture.Frost);
+    }
+
+    [Fact]
+    public void A_bin_of_urea_is_a_heap_that_grows()
+    {
+        PlantRun works = AtWork(Urea, 1);
+        int Heap(double moles)
+        {
+            works.VesselOf("sacks").Moles[works.SubstanceOf("PhobosMatter_Urea")] = moles;
+            PlantScene scene = Scene(works, Urea);
+            scene.Draw(0.1);
+            return scene.Behind.Count(piece => piece.Picture == ScenePicture.Grain);
+        }
+        Assert.Equal(0, Heap(0));
+        Assert.True(Heap(20) > 0 && Heap(1900) > 5 * Heap(20));
     }
 
     [Fact]
@@ -102,13 +178,21 @@ public class PlantSceneTests
     {
         string? folder = Environment.GetEnvironmentVariable("PHOBOS_PLANT_VIEWS");
         if (string.IsNullOrEmpty(folder)) return;
-        foreach ((string name, double hours, double lining) in new[] { ("cold", 2.0, 1.0), ("warming", 7.0, 1.0), ("working", 40.0, 1.0), ("worn", 40.0, 0.2) })
+        // Each plant cold, at work in two ways, and with the part that shows its wear nearly gone; and what its porthole looks into.
+        foreach ((string plant, string name, double hours, string worn, double bin, string vessel) in new[]
         {
-            PlantRun kiln = AtWork(hours, name != "cold");
-            kiln.SetHealth(kiln.Spec.Part("lining"), lining);
-            PlantScene scene = Scene(kiln, Kiln);
-            var porthole = new PortholeScene(kiln, kiln.Spec.Vessel("shaft"));
-            for (int i = 0; i < 40; i++)
+            (Kiln, "cold", 2.0, "", 0.0, "shaft"), (Kiln, "warming", 7.0, "", 0.0, "shaft"), (Kiln, "working", 40.0, "", 0.0, "shaft"), (Kiln, "worn", 40.0, "lining", 0.0, "shaft"),
+            (Cell, "cold", 2.0, "", 0.0, "cell"), (Cell, "working", 40.0, "", 0.0, "cell"), (Separator, "cold", 1.0, "", 0.0, "gas"), (Separator, "working", 2.0, "", 0.0, "gas"),
+            (Separator, "worn", 2.0, "pellets", 0.0, "gas"), (Converter, "cold", 1.0, "", 0.0, "bed"), (Converter, "working", 72.0, "", 0.0, "bed"),
+            (Urea, "cold", 1.0, "", 0.0, "reactor"), (Urea, "working", 72.0, "", 1100.0, "reactor"),
+        })
+        {
+            PlantRun run = AtWork(plant, hours, name != "cold");
+            if (worn != "") run.SetHealth(run.Spec.Part(worn), 0.2);
+            if (bin > 0) run.VesselOf("sacks").Moles[run.SubstanceOf("PhobosMatter_Urea")] = bin;
+            PlantScene scene = Scene(run, plant);
+            var porthole = new PortholeScene(run, run.Spec.Vessel(vessel));
+            for (int i = 0; i < 120; i++)
             {
                 scene.Draw(0.05);
                 porthole.Draw(0.05, 1.5);
@@ -122,12 +206,12 @@ public class PlantSceneTests
                         .Select(value => Convert.ToString(value, CultureInfo.InvariantCulture))));
                 }
             }
-            foreach (ViewTag tag in ShippedPlants.Views[Kiln].tags)
+            foreach (ViewTag tag in ShippedPlants.Views[plant].tags)
             {
-                double value = tag.reading != "" ? PlantReading.Read(kiln, kiln.Spec.readings[kiln.Spec.Reading(tag.reading)]) : 100 * kiln.HealthOf(kiln.Spec.Part(tag.part));
+                double value = tag.reading != "" ? PlantReading.Read(run, run.Spec.readings[run.Spec.Reading(tag.reading)]) : 100 * run.HealthOf(run.Spec.Part(tag.part));
                 text.AppendLine(string.Create(CultureInfo.InvariantCulture, $"tag {(tag.reading != "" ? tag.reading : tag.part)} {tag.at.x} {tag.at.y} {value:F1}"));
             }
-            File.WriteAllText(Path.Combine(folder, Kiln + "-" + name + ".txt"), text.ToString());
+            File.WriteAllText(Path.Combine(folder, plant + "-" + name + ".txt"), text.ToString());
         }
     }
 }

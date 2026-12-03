@@ -1,7 +1,7 @@
 # Building systems: works with parts, heat and real reactions (3 Dec 2026)
 
 **Status (3 Dec 2026):** the sums are built (D'thorga Framework 0.421.0), so are the plants, their parts' wear and the comp that runs one on a building (0.423.0),
-so is the building's window, with the kiln's live picture (0.424.0), so are the gas pipes between them (0.425.0), and so is the work of people's hands at them (0.426.0). D'thorga Chemistry's five plants are data. **No building uses them yet**, nothing is installed, and nothing is tested in game. The owner chose how the window
+so is the building's window, with the kiln's live picture (0.424.0) and the other four machines' (0.428.0), so are the gas pipes between them (0.425.0), and so is the work of people's hands at them (0.426.0). D'thorga Chemistry's five plants are data. **No building uses them yet**, nothing is installed, and nothing is tested in game. The owner chose how the window
 looks ([below](#the-owners-choices)).
 
 **The owner's words**, 3 Dec 2026: "While working with the chemistry side-of-things, I want buildings to act similarly to our vehicles and their sub-systems so we
@@ -166,6 +166,16 @@ Answered by card on 3 Dec 2026. The agent's lean is first in each row.
 
 | The kiln on the map | Try 3 (the lean) · **Try 1** · Try 2 · None of them | **Try 1** |
 | The kiln's cutaway | **Painting 3** (the lean) · Painting 1 · Painting 2 · None of them | **Painting 3** |
+| Pictures for the other four machines | **Up to US$5, all four** (the lean) · Less · Not yet | **Up to US$5, all four**. **About US$3.83 was spent** in three rounds, with perhaps US$0.18 more for a call that was cut off |
+
+The four machines' pictures, answered by card on 4 Dec 2026. "None of them" was offered for each.
+
+| Machine | On the map | Cut open |
+| --- | --- | --- |
+| Hydrogen cell | **Try 1** · try 2 (the lean) | **Painting 1** (the lean) · painting 2 |
+| Air separator | **Try 2** (the lean) · tries 1 and 3 | **Painting 1** (the lean) · painting 2 |
+| Ammonia converter | **Try 3** (the lean) · tries 1 and 2 | **Painting 2** · painting 1 (the lean) |
+| Urea works | **Try 2** (the lean) · tries 1 and 3 | **Painting 2** (the lean) · paintings 1 and 3 |
 
 **The kiln's pictures are cut** and wait with the mod: the map picture, its lime as a layer of its own that shows only when there is some, and the cutaway. The tools are
 `scripts/art/lift_layer.py` and `scripts/art/painted_cutaway.py`, which prints where each space lies for the XML.
@@ -178,8 +188,8 @@ out by hand but where each space is. White closed in between the shaft and its p
 
 - **The picture is a list of simple pieces**: a lump, a flame, a mark in a pipe, each with its place, size, turn and colour. Game-free rules make the list from the plant
   (`PlantScene`, `PortholeScene`), and the game only draws it. So `scripts/art/draw_plant_view.py` draws the very same picture with the game closed.
-- **A plant's own `<view>` in XML** says which space shows which vessel and which pipe follows which device, in the painting's pixels. Ten kinds of layer are ready: space,
-  lumps, liquid, fire, smoke, flow, wheel, grains, frost and cracks. The other four machines need only their painting and their XML.
+- **A plant's own `<view>` in XML** says which space shows which vessel and which pipe follows which device, in the painting's pixels. Thirteen kinds of layer are ready: space,
+  lumps, liquid, fire, smoke, flow, wheel, grains, sieve, pellets, drips, frost and cracks.
 - **It opens by a button on the building** [A], in a window that can be moved and made larger: the machine with figures and parts' health set on it, its controls, the last
   two days of whichever reading is clicked, every reading with its stage, and every part.
 - **The porthole is a window of its own** [A], so it can stay open beside the first. A solid is shown as a crystal with its molecules trembling in their places, a liquid
@@ -189,6 +199,20 @@ out by hand but where each space is. White closed in between the shaft and its p
 
 **What is authored in it, by eye:** a thing begins to glow at about 380 °C and is white at about 1,180 °C, which is cooler than the eye would have it; the lumps of one heap
 differ by up to 85 °C either way in sight, though the sums know one heat for the whole heap; and an atom's size and the number of rings are for seeing, not for measuring.
+
+**All five machines are drawn live** (Framework 0.428.0) [code]. What each shows of its own work:
+
+| Machine | What moves |
+| --- | --- |
+| Hydrogen cell | The water's level, the lye round the plates with its bubbles, the cooler's fan, hydrogen to its pipe and oxygen out of the vent |
+| Air separator | **The two towers take turns.** Oxygen's red creeps up one while nitrogen leaves its head; then it is let down, and the oxygen goes out of the vent. As the pellets wear they turn dull, and the red creeps to the top: that is the oxygen that blocks the converter's iron |
+| Ammonia converter | The iron's glow, the gas going round the loop, ammonia dripping off the cold coil, frost on the coil when a refrigerator takes it below freezing |
+| Urea works | The melt in the reactor and the stripper, the unused gas going back, the pan drying, and white pellets heaping up in the bin |
+
+- **Hydrogen is white and oxygen red**, as chemists' models have them, in the window and on hydrogen's pipe [A]. They were two nearly equal reds.
+- **A tower's turn lasts nine seconds in sight** [A]; a true one lasts about a minute.
+- **Sieve pellets that hold oxygen back** are a real kind, though charcoal sieve is more usual for nitrogen, and most zeolites hold the nitrogen back instead. The owner may prefer charcoal: it would change
+  the pellets' bill and their colour, and nothing else.
 
 ## What it tells the player
 
@@ -254,7 +278,7 @@ brings its own buildings, pictures and people. The Defs, the comp and the window
 | **1. The sums** | Substances, reactions, vessels, devices, with their tests | **Built** (Framework 0.421.0) |
 | **2. The Defs and the comp** | BS1, BS2, BS13; the tests read the shipped XML; Chemistry's 14 substances, 8 reactions and 5 plants, with their sources | **Built** (0.423.0) |
 | **3. Parts and readings** | BS3, BS4, BS6 and BS7 are in the sums, and each reading keeps its stage and two days. Mending, goods and lighting are [built](#what-people-do-at-one) (0.426.0). The log and the alert are [built](#what-it-tells-the-player) (0.427.0) | **Built** |
-| **4. The window** | BS9, BS10 | **Built** (0.424.0) for the kiln. The other four plants have their figures there and no picture yet |
+| **4. The window** | BS9, BS10 | **Built** (0.424.0), and live for all five machines (0.428.0) |
 | **5. Pipes** | BS12 ([as CH2](chemistry.md#our-own-gas-pipes-ch2)) | **Built** (0.425.0): the pipe, the pipe under the floor, four gases and the five plants' ports. Left: the gas holder and the valve |
 | **6. The five buildings** | With their pictures, upgrades, sounds, parts bills and research, as one install with the [care steps in Farming](chemistry.md#an-order-of-slices-agents-default) | One test list for the owner |
 

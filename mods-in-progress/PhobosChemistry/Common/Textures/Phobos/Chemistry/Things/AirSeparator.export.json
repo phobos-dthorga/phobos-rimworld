@@ -1,0 +1,19 @@
+{
+  "target": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/AirSeparator.png",
+  "source": "assets/phobos-chemistry/generated/air-separator-map/air-separator-map-2.png",
+  "source_sha256": "1e5648cf76a45ed69be8e2cc10d5e64c617fd09c7ba9c340191d8e8e82b83e56",
+  "target_sha256": "d4761092e49817fbff2b9836a9f06ef995f7358dd648159e960808b8b985fefd",
+  "size": [
+    576,
+    384
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "1e5648cf76a45ed69be8e2cc10d5e64c617fd09c7ba9c340191d8e8e82b83e56",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-04T00:18:59",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

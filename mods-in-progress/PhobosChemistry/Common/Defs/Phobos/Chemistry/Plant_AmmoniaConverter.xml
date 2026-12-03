@@ -144,5 +144,62 @@
         <part>iron</part><costList><Steel>60</Steel></costList><work>2400</work><constructionSkill>7</constructionSkill><coolVessel>bed</coolVessel><whole>true</whole><givesBack>0.75</givesBack>
       </li>
     </services>
+    <view>
+      <!-- Places are pixels of the painting, from its top left. The spaces are those painted_cutaway.py printed, a little wider, so their edges lie under the lines. -->
+      <picture>Phobos/Chemistry/Cutaways/AmmoniaConverter</picture>
+      <width>1536</width>
+      <height>1024</height>
+      <layers>
+        <li><kind>Space</kind><vessel>bed</vessel><box><x>663</x><y>174</y><w>232</w><h>694</h></box></li>
+        <li><kind>Grains</kind><vessel>bed</vessel><grain>26</grain><box><x>667</x><y>236</y><w>224</w><h>628</h></box></li>
+        <li><kind>Space</kind><vessel>cold</vessel><box><x>1184</x><y>296</y><w>104</w><h>60</h></box></li>
+        <li><kind>Space</kind><vessel>cold</vessel><box><x>1148</x><y>340</y><w>182</w><h>472</h></box></li>
+        <li><kind>Drips</kind><vessel>cold</vessel><reaction>PhobosReaction_AmmoniaBoiling</reaction><substance>PhobosMatter_LiquidAmmonia</substance><box><x>1166</x><y>390</y><w>146</w><h>400</h></box></li>
+        <li><kind>Liquid</kind><vessel>cold</vessel><reaction>PhobosReaction_AmmoniaBoiling</reaction><fullMoles>20</fullMoles><box><x>1148</x><y>530</y><w>182</w><h>282</h></box></li>
+        <li><kind>Frost</kind><vessel>cold</vessel><over>true</over><box><x>1112</x><y>366</y><w>236</w><h>172</h></box></li>
+        <li>
+          <kind>Flow</kind><device>hydrogenFeed</device><substance>PhobosMatter_Hydrogen</substance><over>true</over>
+          <path><li><x>0</x><y>692</y></li><li><x>112</x><y>692</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>nitrogenFeed</device><substance>PhobosMatter_Nitrogen</substance><over>true</over>
+          <path><li><x>0</x><y>756</y></li><li><x>112</x><y>756</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>hydrogenFeed</device><substance>PhobosMatter_Hydrogen</substance><over>true</over>
+          <path><li><x>524</x><y>790</y></li><li><x>640</x><y>790</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>circulator</device><over>true</over>
+          <path><li><x>780</x><y>170</y></li><li><x>780</x><y>66</y></li><li><x>808</x><y>32</y></li><li><x>1200</x><y>32</y></li><li><x>1234</x><y>66</y></li><li><x>1234</x><y>276</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>circulator</device><over>true</over>
+          <path><li><x>1112</x><y>742</y></li><li><x>888</x><y>742</y></li></path>
+        </li>
+        <li><kind>Smoke</kind><device>purge</device><over>true</over><box><x>1350</x><y>124</y><w>56</w><h>92</h></box></li>
+        <li>
+          <kind>Flow</kind><device>drain</device><substance>PhobosMatter_LiquidAmmonia</substance><over>true</over>
+          <path><li><x>1352</x><y>830</y></li><li><x>1466</x><y>830</y></li></path>
+        </li>
+      </layers>
+      <tags>
+        <li><at><x>780</x><y>960</y></at><reading>bed</reading></li>
+        <li><at><x>780</x><y>290</y></at><reading>pressure</reading></li>
+        <li><at><x>1006</x><y>32</y></at><reading>share</reading></li>
+        <li><at><x>1420</x><y>560</y></at><reading>argon</reading></li>
+        <li><at><x>1006</x><y>620</y></at><reading>oxygen</reading></li>
+        <li><at><x>1420</x><y>900</y></at><reading>made</reading></li>
+        <li><at><x>320</x><y>400</y></at><part>compressor</part></li>
+        <li><at><x>1030</x><y>900</y></at><part>circulator</part></li>
+        <li><at><x>1234</x><y>250</y></at><part>coil</part></li>
+        <li><at><x>560</x><y>90</y></at><part>seals</part></li>
+        <li><at><x>780</x><y>560</y></at><part>iron</part></li>
+      </tags>
+      <portholes>
+        <li><vessel>bed</vessel><label>iron bed</label></li>
+        <li><vessel>cold</vessel><label>cold separator</label></li>
+      </portholes>
+    </view>
   </Phobos.Framework.Plants.PhobosPlantDef>
 </Defs>

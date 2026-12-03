@@ -89,6 +89,40 @@ public static class ShippedPlants
         return run ?? throw new InvalidOperationException(plant + ": " + error);
     }
 
+    /// <summary>Gives a plant all it wants and takes away what it makes, as a well-run colony would: what it keeps is what it holds itself.</summary>
+    public static void Feed(string plant, PlantRun run)
+    {
+        void Fill(string vessel, string substance, double moles) => run.VesselOf(vessel).Moles[run.SubstanceOf("PhobosMatter_" + substance)] = moles;
+        switch (plant)
+        {
+            case "PhobosPlant_LimeKiln":
+                Fill("stone", "Limestone", 900);
+                Fill("wood", "Wood", 380);
+                Fill("gas", "CarbonDioxide", 0);
+                break;
+            case "PhobosPlant_HydrogenCell":
+                Fill("water", "Water", 5500);
+                Fill("gas", "Hydrogen", 0);
+                break;
+            case "PhobosPlant_AirSeparator":
+                Array.Clear(run.VesselOf("gas").Moles);
+                break;
+            case "PhobosPlant_AmmoniaConverter":
+                Fill("hydrogen", "Hydrogen", 100);
+                Fill("nitrogen", "Nitrogen", 49.4);
+                Fill("nitrogen", "Argon", 0.6);
+                Fill("ammonia", "LiquidAmmonia", 0);
+                break;
+            case "PhobosPlant_UreaWorks":
+                Fill("gas", "CarbonDioxide", 110);
+                Fill("ammonia", "LiquidAmmonia", 700);
+                Array.Clear(run.VesselOf("sacks").Moles);
+                break;
+            default:
+                throw new InvalidOperationException("nobody has said how to feed " + plant);
+        }
+    }
+
     static T Read<T>(XElement element) => (T)Read(typeof(T), element);
 
     static object Read(Type type, XElement element)

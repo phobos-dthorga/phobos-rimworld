@@ -76,15 +76,22 @@ public sealed class PlantScene
     const double HeatSpread = 170;
     /// <summary>A reaction this fast, moles an hour for each litre, boils as hard as it can look.</summary>
     const double HardBoil = 1.5;
+    /// <summary>A bed's turn at full work, seconds. True ones last about a minute, which is too slow to watch.</summary>
+    const double TurnSeconds = 9;
+    /// <summary>How far up a bed of sound pellets the gas it holds back has crept when its turn ends, and how much farther through worn ones: past 1, it slips through.</summary>
+    const double HeldSound = 0.6, HeldWorn = 0.65;
 
     static readonly SceneColour Dark = new(0.075, 0.07, 0.07), Ember = new(0.62, 0.07, 0.02), Orange = new(1, 0.42, 0.06), Yellow = new(1, 0.83, 0.38), White = new(1, 1, 0.93);
     static readonly SceneColour Wood = new(0.42, 0.28, 0.17), Soot = new(0.35, 0.31, 0.28), Iron = new(0.36, 0.37, 0.4), Rust = new(0.5, 0.3, 0.2), Ice = new(0.86, 0.95, 1);
+    static readonly SceneColour Pellet = new(0.87, 0.83, 0.72), TiredPellet = new(0.5, 0.45, 0.37), Blade = new(0.6, 0.64, 0.68, 0.85), BladeShadow = new(0.06, 0.08, 0.09, 0.62);
 
     readonly PlantRun run;
     readonly PlantViewSpec view;
     readonly Func<int, SceneColour> colourOf;
     /// <summary>How far each layer has moved on: kept, so a pump that slows does not make its marks jump back.</summary>
     readonly double[] moved;
+    /// <summary>For each layer, how many turns its beds have taken: beds of one device keep step, as their layers count alike.</summary>
+    readonly double[] turns;
     double seconds;
 
     public readonly List<ScenePiece> Behind = new(), Over = new();
@@ -95,6 +102,7 @@ public sealed class PlantScene
         this.view = view;
         this.colourOf = colourOf;
         moved = new double[view.layers.Count];
+        turns = new double[view.layers.Count];
     }
 
     /// <summary>Moves the picture on and makes its pieces again. Nothing moves when no time has passed.</summary>
@@ -108,7 +116,8 @@ public sealed class PlantScene
             ViewLayer layer = view.layers[i];
             double work = layer.device == "" ? 0 : run.Duty(run.Spec.Device(layer.device));
             moved[i] += passed * Pace(layer, work);
-            Layer(layer, layer.over ? Over : Behind, work, moved[i], i * 37);
+            if (layer.turn > 0 && work > 0) turns[i] += passed * (0.3 + 0.7 * work) / TurnSeconds;
+            Layer(layer, layer.over ? Over : Behind, work, moved[i], layer.turn == 0 ? 0 : (turns[i] + layer.turn - 1) % 2, i * 37);
         }
     }
 
@@ -121,7 +130,8 @@ public sealed class PlantScene
         _ => 1,
     };
 
-    void Layer(ViewLayer layer, List<ScenePiece> to, double work, double on, int seed)
+    /// <param name="turn">Where a bed is: from 0 to 1 at work, from 1 to 2 at rest.</param>
+    void Layer(ViewLayer layer, List<ScenePiece> to, double work, double on, double turn, int seed)
     {
         switch (layer.kind)
         {
@@ -141,13 +151,22 @@ public sealed class PlantScene
                 Smoke(layer, work, seed, to);
                 break;
             case ViewLayerKind.Flow:
-                Flow(layer, work, on, to);
+                Flow(layer, work, on, layer.turn == 0 ? 1 : Math.Clamp(12 * Math.Min(turn, 1 - turn), 0, 1), to);
                 break;
             case ViewLayerKind.Wheel:
-                to.Add(new ScenePiece(ScenePicture.Wheel, Middle(layer.box), Centre(layer.box), layer.box.w, layer.box.h, new SceneColour(0.06, 0.08, 0.09, 0.62), on % 360));
+                to.Add(new ScenePiece(ScenePicture.Wheel, Middle(layer.box), Centre(layer.box), layer.box.w, layer.box.h, layer.over ? BladeShadow : Blade, on % 360));
                 break;
             case ViewLayerKind.Grains:
                 Grains(layer, run.VesselOf(layer.vessel), seed, to);
+                break;
+            case ViewLayerKind.Sieve:
+                Sieve(layer, turn, seed, to);
+                break;
+            case ViewLayerKind.Pellets:
+                Pellets(layer, run.VesselOf(layer.vessel), seed, to);
+                break;
+            case ViewLayerKind.Drips:
+                Drips(layer, work, seed, to);
                 break;
             case ViewLayerKind.Frost:
                 double cold = (FrostFromKelvin - run.VesselOf(layer.vessel).Kelvin) / (FrostFromKelvin - FrostFullKelvin);
@@ -214,14 +233,14 @@ public sealed class PlantScene
         return last;
     }
 
-    /// <summary>The colour of everything of one phase, mixed.</summary>
-    SceneColour Mixed(ProcessVessel vessel, MatterPhase phase)
+    /// <summary>The colour of everything of one phase, mixed; with none named, of all that is not gas.</summary>
+    SceneColour Mixed(ProcessVessel vessel, MatterPhase? phase = null)
     {
-        double all = vessel.Total(phase), r = 0, g = 0, b = 0;
+        double all = phase is { } one ? vessel.Total(one) : vessel.Total(MatterPhase.Solid) + vessel.Total(MatterPhase.Liquid), r = 0, g = 0, b = 0;
         if (all <= 0) return Iron;
         for (int i = 0; i < vessel.Moles.Length; i++)
         {
-            if (vessel.Substances[i].Phase != phase) continue;
+            if (phase is { } only ? vessel.Substances[i].Phase != only : vessel.Substances[i].Phase == MatterPhase.Gas) continue;
             SceneColour own = colourOf(i);
             double share = vessel.Moles[i] / all;
             r += own.R * share;
@@ -263,17 +282,44 @@ public sealed class PlantScene
 
     void Grains(ViewLayer layer, ProcessVessel vessel, int seed, List<ScenePiece> to)
     {
-        ViewBox box = layer.box;
         SceneColour own = Heated(Rust.Towards(Iron, vessel.CatalystActivity), vessel.Kelvin, 0.8);
-        int rows = (int)(box.h / GrainStep), columns = (int)(box.w / GrainStep);
+        Packed(layer, 1, seed, (_, _) => own, to);
+    }
+
+    void Sieve(ViewLayer layer, double turn, int seed, List<ScenePiece> to)
+    {
+        double health = run.HealthOf(run.Spec.Part(layer.part)), crept = HeldSound + HeldWorn * (1 - health);
+        SceneColour own = TiredPellet.Towards(Pellet, health), held = colourOf(run.SubstanceOf(layer.substance));
+        // At work the gas creeps up from the foot; at rest the bed is let down, and it goes out all along at once.
+        double front = turn < 1 ? crept * turn : crept, left = turn < 1 ? 1 : Math.Max(0, 1 - 1.8 * (turn - 1));
+        Packed(layer, 1, seed, (up, chance) => own.Towards(held, 0.62 * left * Math.Clamp((front - up) / 0.14 + 0.4 * chance, 0, 1)), to);
+    }
+
+    void Pellets(ViewLayer layer, ProcessVessel vessel, int seed, List<ScenePiece> to)
+    {
+        double moles = vessel.Total(MatterPhase.Solid) + vessel.Total(MatterPhase.Liquid);
+        if (moles <= 1e-6) return;
+        double level = Math.Clamp(layer.fullMoles > 0 ? moles / layer.fullMoles : PlantReading.Full(vessel), 0.06, 1);
+        SceneColour own = Mixed(vessel);
+        Packed(layer, level, seed, (_, _) => own, to);
+    }
+
+    /// <summary>Grains lying close in a box up to a level.</summary>
+    /// <param name="colour">A grain's colour by how far up the box it lies and a chance of its own, both 0 to 1.</param>
+    static void Packed(ViewLayer layer, double level, int seed, Func<double, double, SceneColour> colour, List<ScenePiece> to)
+    {
+        ViewBox box = layer.box;
+        double size = layer.grain > 0 ? layer.grain : GrainSize, step = size * GrainStep / GrainSize;
+        int rows = Math.Max(1, (int)Math.Ceiling(box.h * level / step)), columns = Math.Max(1, (int)(box.w / step));
+        double across = box.w / (columns + 0.4);
         for (int row = 0; row < rows; row++)
         {
             for (int column = 0; column < columns; column++)
             {
                 int grain = seed + row * 41 + column * 3;
-                double light = 0.82 + 0.25 * Random(grain);
-                to.Add(new ScenePiece(ScenePicture.Grain, box.x + GrainStep * (column + 0.5 + (row & 1) * 0.4), box.y + GrainStep * (row + 0.5), GrainSize, GrainSize,
-                    new SceneColour(own.R * light, own.G * light, own.B * light)));
+                double light = 0.82 + 0.25 * Random(grain), y = box.y + box.h - step * (row + 0.5);
+                SceneColour own = colour((box.y + box.h - y) / box.h, Random(grain + 1) - 0.5);
+                to.Add(new ScenePiece(ScenePicture.Grain, box.x + across * (column + 0.5 + (row & 1) * 0.4), y, size, size, new SceneColour(own.R * light, own.G * light, own.B * light)));
             }
         }
     }
@@ -287,16 +333,38 @@ public sealed class PlantScene
         SceneColour own = Heated(Mixed(vessel, MatterPhase.Liquid), vessel.Kelvin, 0.4);
         to.Add(new ScenePiece(ScenePicture.Solid, Middle(box), top + h / 2, box.w, h, own.Faded(0.88)));
         to.Add(new ScenePiece(ScenePicture.GlowUp, Middle(box), top + h / 2, box.w, h, new SceneColour(0, 0.03, 0.06, 0.4)));
-        double boil = layer.reaction == "" ? 0 : Math.Abs(run.Plant.Speeds[run.Spec.Vessel(layer.vessel), run.Spec.reactions.IndexOf(layer.reaction)]) / vessel.Litres / HardBoil;
-        boil = Math.Clamp(Math.Sqrt(Math.Max(boil, work)), 0, 1);
+        double boil = Rate(layer, work);
         double wave = 2 + 5 * boil;
         to.Add(new ScenePiece(ScenePicture.Ripple, Middle(box) + Math.Sin(seconds * 1.3 + seed) * wave, top + 3, box.w, 8 + wave, White.Towards(own, 0.35).Faded(0.7)));
-        int bubbles = (int)Math.Round(boil * box.w / 11);
+        int bubbles = (int)Math.Round(boil * Math.Max(box.w / 11, box.w * h / 2800));
         for (int i = 0; i < bubbles; i++)
         {
             double up = Part(seconds * (RiseSpeed + 0.5 * Random(seed + i)) + Random(seed + i + 50)), size = 6 + 10 * Random(seed + i + 90) * (0.5 + up);
             double x = box.x + size + (box.w - 2 * size) * Random(seed + i + 130) + Math.Sin(seconds * 3 + i) * 3;
             to.Add(new ScenePiece(ScenePicture.Bubble, x, box.y + box.h - size - up * (h - size), size, size, White.Faded(0.75 * Math.Sin(Math.PI * Math.Min(1, up * 1.15)) + 0.05)));
+        }
+    }
+
+    /// <summary>How hard a layer's reaction or device goes, 0 to 1, as it looks.</summary>
+    double Rate(ViewLayer layer, double work)
+    {
+        double speed = layer.reaction == "" ? 0 : Math.Abs(run.Plant.Speeds[run.Spec.Vessel(layer.vessel), run.Spec.reactions.IndexOf(layer.reaction)]) / run.VesselOf(layer.vessel).Litres / HardBoil;
+        return Math.Clamp(Math.Sqrt(Math.Max(speed, work)), 0, 1);
+    }
+
+    void Drips(ViewLayer layer, double work, int seed, List<ScenePiece> to)
+    {
+        double rate = Rate(layer, work);
+        if (rate <= 0.01) return;
+        ViewBox box = layer.box;
+        SceneColour own = (layer.substance != "" ? colourOf(run.SubstanceOf(layer.substance)) : Ice).Towards(White, 0.25);
+        int drops = Math.Max(2, (int)Math.Round(rate * box.w / 9));
+        for (int i = 0; i < drops; i++)
+        {
+            // Each falls faster as it goes, and the next hangs from another place.
+            double beat = seconds * (0.55 + 0.35 * Random(seed + i)) + Random(seed + i + 40), fall = Part(beat);
+            double x = box.x + 6 + (box.w - 12) * Random(seed + i * 17 + (int)beat * 5), size = 9 + 5 * Random(seed + i + 80);
+            to.Add(new ScenePiece(ScenePicture.Atom, x, box.y + box.h * fall * fall, size, size * (1 + 0.8 * fall), own.Faded(0.9 * Math.Min(1, 5 * fall))));
         }
     }
 
@@ -343,9 +411,10 @@ public sealed class PlantScene
         }
     }
 
-    void Flow(ViewLayer layer, double work, double on, List<ScenePiece> to)
+    /// <param name="open">How far the valve before it is open, 0 to 1.</param>
+    void Flow(ViewLayer layer, double work, double on, double open, List<ScenePiece> to)
     {
-        if (work <= 0) return;
+        if (work <= 0 || open <= 0) return;
         var path = new List<(double x, double y)>(layer.path.Count);
         foreach (ViewPoint point in layer.path) path.Add((point.x, point.y));
         ProcessDevice device = run.DeviceOf(layer.device);
@@ -357,7 +426,7 @@ public sealed class PlantScene
             (double bx, double by) = SchematicRule.PointAlong(path, Math.Max(0, at - 6));
             (double ax, double ay) = SchematicRule.PointAlong(path, Math.Min(length, at + 6));
             double ends = Math.Min(1, Math.Min(at, length - at) / 18);
-            to.Add(new ScenePiece(ScenePicture.Mark, x, y, 30, 22, own.Towards(White, 0.45).Faded(0.9 * ends), Math.Atan2(ay - by, ax - bx) * 180 / Math.PI));
+            to.Add(new ScenePiece(ScenePicture.Mark, x, y, 30, 22, own.Towards(White, 0.45).Faded(0.9 * ends * open), Math.Atan2(ay - by, ax - bx) * 180 / Math.PI));
         }
     }
 

@@ -80,7 +80,7 @@
     <label>hydrogen</label>
     <description>The lightest gas there is. Split from water with a great deal of electricity, and it burns back to water.</description>
     <source>Entropy: CODATA Key Values, 1989. Heat capacity: Chase, NIST-JANAF tables, 1998.</source>
-    <colour>(224, 86, 76)</colour>
+    <colour>(228, 233, 240)</colour>
     <figures>
       <formula>H2</formula>
       <phase>Gas</phase>

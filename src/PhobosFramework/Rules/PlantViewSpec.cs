@@ -36,6 +36,12 @@ public enum ViewLayerKind
     Wheel,
     /// <summary>A catalyst's grains: dull when dead or blocked, warm when hot.</summary>
     Grains,
+    /// <summary>Sieve pellets that hold one gas back: its colour creeps up the bed while air goes through, and goes out of it while the bed rests.</summary>
+    Sieve,
+    /// <summary>A heap of small pellets as high as the vessel is full, whether the sums count them solid or melted.</summary>
+    Pellets,
+    /// <summary>Drops falling while a device works, or while a reaction turns something to liquid.</summary>
+    Drips,
     /// <summary>Frost on what is below freezing.</summary>
     Frost,
     /// <summary>Glowing cracks, as a lining's health falls.</summary>
@@ -59,6 +65,10 @@ public class ViewLayer
     public double fullMoles;
     /// <summary>The substance whose colour a flow or smoke takes; none: of whatever there is.</summary>
     public string substance = "";
+    /// <summary>The width of one grain or pellet, pixels. 0: the ordinary one of its kind.</summary>
+    public double grain;
+    /// <summary>Beds that take turns: 1 for what goes on in the first's turn, 2 for the second's. 0: always.</summary>
+    public int turn;
     /// <summary>A flow's pipe, corner by corner, in the direction it goes.</summary>
     public List<ViewPoint> path = new();
     public bool over;
@@ -105,7 +115,10 @@ public class PlantViewSpec
             (bool vessel, bool device) = Needs(layer.kind);
             if (vessel && layer.vessel == "") problems.Add(who + " names no vessel");
             if (device && layer.device == "") problems.Add(who + " names no device");
-            if (layer.kind == ViewLayerKind.Cracks && layer.part == "") problems.Add(who + " names no part");
+            if (layer.kind is ViewLayerKind.Cracks or ViewLayerKind.Sieve && layer.part == "") problems.Add(who + " names no part");
+            if (layer.kind == ViewLayerKind.Sieve && layer.substance == "") problems.Add(who + " names no substance to hold back");
+            if (layer.kind == ViewLayerKind.Drips && (layer.reaction == "" ? layer.device == "" : layer.vessel == "")) problems.Add(who + " names neither a device nor a vessel with its reaction");
+            if (layer.turn is < 0 or > 2 || (layer.turn > 0 && layer.device == "")) problems.Add(who + " takes a turn that is neither first nor second, or names no device to turn with");
             if (layer.kind == ViewLayerKind.Flow ? layer.path.Count < 2 : layer.box.w <= 0 || layer.box.h <= 0) problems.Add(who + " has no place");
         }
         foreach (ViewTag tag in tags)
@@ -122,8 +135,8 @@ public class PlantViewSpec
 
     static (bool vessel, bool device) Needs(ViewLayerKind kind) => kind switch
     {
-        ViewLayerKind.Fire or ViewLayerKind.Smoke or ViewLayerKind.Flow or ViewLayerKind.Wheel => (false, true),
-        ViewLayerKind.Cracks => (false, false),
+        ViewLayerKind.Fire or ViewLayerKind.Smoke or ViewLayerKind.Flow or ViewLayerKind.Wheel or ViewLayerKind.Sieve => (false, true),
+        ViewLayerKind.Cracks or ViewLayerKind.Drips => (false, false),
         _ => (true, false),
     };
 }

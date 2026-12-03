@@ -16,6 +16,20 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.428.0] - 2026-12-04 - Draft
+
+More that a machine's window can show, for D'thorga Chemistry, which is being built. No building uses it yet. Not yet tested in game.
+
+### For modders
+
+- **Three more kinds of layer for a machine's live picture**: Sieve (pellets that hold one gas back, its colour creeping up the bed), Pellets (a heap as high as the vessel is full) and Drips.
+- **A layer's turn**, 1 or 2, makes beds and their pipes take turns; its grain sets how large its grains are drawn. A wheel behind the painting is drawn pale, as it lies in a dark opening.
+- A wide space of boiling liquid has more bubbles.
+
+### Save compatibility
+
+Safe to add.
+
 ## [0.427.0] - 2026-12-03 - Draft
 
 A machine's own log and its alert, for D'thorga Chemistry, which is being built. No building uses them yet. Not yet tested in game.

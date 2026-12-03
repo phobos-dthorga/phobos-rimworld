@@ -181,13 +181,7 @@ public class ShippedPlantTests
         Assert.Equal(0, Read(separator, "made"));
     }
 
-    static void Gases(PlantRun converter)
-    {
-        Fill(converter, "hydrogen", "PhobosMatter_Hydrogen", 100);
-        Fill(converter, "nitrogen", "PhobosMatter_Nitrogen", 49.4);
-        Fill(converter, "nitrogen", "PhobosMatter_Argon", 0.6);
-        Fill(converter, "ammonia", "PhobosMatter_LiquidAmmonia", 0);
-    }
+    static void Gases(PlantRun converter) => ShippedPlants.Feed(Converter, converter);
 
     [Fact]
     public void A_converter_with_all_the_gas_it_wants_is_held_back_by_its_iron()
@@ -264,12 +258,7 @@ public class ShippedPlantTests
         Assert.True(Read(works, "made") > 5);
     }
 
-    static void FeedUrea(PlantRun works)
-    {
-        Fill(works, "gas", "PhobosMatter_CarbonDioxide", 110);
-        Fill(works, "ammonia", "PhobosMatter_LiquidAmmonia", 700);
-        Array.Clear(works.VesselOf("sacks").Moles);
-    }
+    static void FeedUrea(PlantRun works) => ShippedPlants.Feed(Urea, works);
 
     /// <summary>The five buildings joined by their pipes, as a colony would have them, against the whole works worked out as one plant.</summary>
     [Fact]

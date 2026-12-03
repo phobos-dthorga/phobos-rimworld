@@ -47,7 +47,7 @@ def record_text(name: str, pick: str, entry: dict, request: str, try_record: dic
     refs = entry.get('references') or []
     ref_line = (' Its references were our own approved art, for style only; no game or other author\'s art was uploaded or used.'
                 if refs else '')
-    cut = ('by its white alone, as the background AI spoilt its outline' if int(pick) in plan.get('ai_off', [])
+    cut = ('by its white alone, as the background AI spoilt its outline' if pick in map(str, plan.get('ai_off', []))
            else 'after the background AI had looked at the master')
     lines = [f'# {target.stem}', '',
              f'{made_with(try_record)} {what}. Picked by the owner on the Picks page (try {pick}). The request is `{request}`.'
@@ -71,7 +71,7 @@ def extra_arguments(entry: dict, pick: str) -> list[str]:
     about = (entry.get('art_plan') or {}).get('turns_about')
     if about := about.get(pick) if isinstance(about, dict) else about:
         out += ['--centre', f'{about[0]},{about[1]}']
-    if int(pick) in (entry.get('art_plan') or {}).get('ai_off', []):
+    if pick in map(str, (entry.get('art_plan') or {}).get('ai_off', [])):
         out.append('--ai-off')
     return out
 

@@ -28,11 +28,12 @@ class PaintedLayerTests(unittest.TestCase):
         draw.rectangle((20, 20, 279, 179), fill=(150, 80, 60), outline=(10, 10, 10), width=3)
         draw.rectangle((60, 40, 119, 159), fill=(255, 0, 255))
         draw.rectangle((200, 60, 239, 99), fill='white')  # Shut in by the machine: outside, seen between a pipe and a wall.
-        draw.rectangle((150, 120, 154, 124), fill='white')  # A shine on a rivet.
+        draw.rectangle((180, 120, 184, 124), fill='white')  # A small gap, between a pump's feet.
+        draw.rectangle((150, 120, 154, 124), fill=(244, 244, 244))  # A shine on a rivet is never quite white.
         cut, spaces = self.painted_cutaway.cut(picture)
         self.assertEqual(spaces, [(60, 40, 120, 160)])
         alpha = cut.getchannel('A')
-        self.assertEqual([alpha.getpixel(at) for at in ((5, 5), (90, 100), (220, 80), (152, 122), (140, 60))], [0, 0, 0, 255, 255])
+        self.assertEqual([alpha.getpixel(at) for at in ((5, 5), (90, 100), (220, 80), (182, 122), (152, 122), (140, 60))], [0, 0, 0, 0, 255, 255])
         self.assertEqual(self.painted_cutaway.shares(spaces[0], picture.size), [0.2, 0.2, 0.2, 0.6])
 
     def test_what_lies_in_a_box_lifts_off_and_goes_back_as_it_was(self):

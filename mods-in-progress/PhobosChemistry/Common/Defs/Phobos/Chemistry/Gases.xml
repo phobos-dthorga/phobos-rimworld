@@ -5,7 +5,7 @@
     <defName>PhobosGas_Hydrogen</defName>
     <label>hydrogen</label>
     <description>Burns easily. The ammonia converter wants three parts of it to one of nitrogen.</description>
-    <colour>(224, 86, 76)</colour>
+    <colour>(228, 233, 240)</colour>
     <substances><li>PhobosMatter_Hydrogen</li></substances>
   </Phobos.Framework.Plants.PhobosGasDef>
   <Phobos.Framework.Plants.PhobosGasDef>

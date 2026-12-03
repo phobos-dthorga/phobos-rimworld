@@ -136,5 +136,71 @@
         <part>vacuum</part><costList><Steel>15</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1200</work><constructionSkill>6</constructionSkill>
       </li>
     </services>
+    <view>
+      <!-- Places are pixels of the painting, from its top left. The spaces are those painted_cutaway.py printed, a little wider, so their edges lie under the lines. -->
+      <picture>Phobos/Chemistry/Cutaways/UreaWorks</picture>
+      <width>1536</width>
+      <height>1024</height>
+      <layers>
+        <li><kind>Space</kind><vessel>reactor</vessel><box><x>331</x><y>99</y><w>151</w><h>722</h></box></li>
+        <li><kind>Liquid</kind><vessel>reactor</vessel><reaction>PhobosReaction_UreaForming</reaction><box><x>331</x><y>103</y><w>151</w><h>718</h></box></li>
+        <li><kind>Space</kind><vessel>stripper</vessel><box><x>643</x><y>424</y><w>144</w><h>380</h></box></li>
+        <li><kind>Liquid</kind><vessel>stripper</vessel><reaction>PhobosReaction_CarbamateJoining</reaction><fullMoles>60</fullMoles><box><x>643</x><y>430</y><w>144</w><h>374</h></box></li>
+        <li><kind>Space</kind><vessel>pan</vessel><box><x>936</x><y>635</y><w>480</w><h>83</h></box></li>
+        <li><kind>Liquid</kind><vessel>pan</vessel><reaction>PhobosReaction_WaterBoiling</reaction><fullMoles>60</fullMoles><box><x>936</x><y>641</y><w>480</w><h>77</h></box></li>
+        <li><kind>Space</kind><vessel>sacks</vessel><box><x>1302</x><y>778</y><w>130</w><h>144</h></box></li>
+        <li><kind>Pellets</kind><vessel>sacks</vessel><grain>13</grain><box><x>1304</x><y>786</y><w>126</w><h>134</h></box></li>
+        <li>
+          <kind>Flow</kind><device>gasPump</device><substance>PhobosMatter_CarbonDioxide</substance><over>true</over>
+          <path><li><x>0</x><y>760</y></li><li><x>110</x><y>760</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>ammoniaPump</device><substance>PhobosMatter_LiquidAmmonia</substance><over>true</over>
+          <path><li><x>0</x><y>800</y></li><li><x>110</x><y>800</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>gasPump</device><substance>PhobosMatter_CarbonDioxide</substance><over>true</over>
+          <path><li><x>236</x><y>772</y></li><li><x>320</x><y>772</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>letDown</device><substance>PhobosMatter_Carbamate</substance><over>true</over>
+          <path><li><x>500</x><y>772</y></li><li><x>632</x><y>772</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>recycle</device><over>true</over>
+          <path><li><x>716</x><y>380</y></li><li><x>716</x><y>232</y></li><li><x>690</x><y>196</y></li><li><x>556</x><y>196</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>over</device><substance>PhobosMatter_Urea</substance><over>true</over>
+          <path><li><x>800</x><y>798</y></li><li><x>876</x><y>798</y></li><li><x>876</x><y>318</y></li><li><x>892</x><y>302</y></li><li><x>1280</x><y>302</y></li><li><x>1296</x><y>318</y></li><li><x>1296</x><y>570</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>vacuum</device><substance>PhobosMatter_Steam</substance><over>true</over>
+          <path><li><x>1376</x><y>590</y></li><li><x>1376</x><y>400</y></li></path>
+        </li>
+        <li><kind>Smoke</kind><device>vacuum</device><substance>PhobosMatter_Steam</substance><over>true</over><box><x>1424</x><y>70</y><w>52</w><h>92</h></box></li>
+        <li>
+          <kind>Flow</kind><device>pour</device><substance>PhobosMatter_Urea</substance><over>true</over>
+          <path><li><x>1362</x><y>716</y></li><li><x>1362</x><y>792</y></li></path>
+        </li>
+      </layers>
+      <tags>
+        <li><at><x>406</x><y>40</y></at><reading>reactor</reading></li>
+        <li><at><x>406</x><y>460</y></at><reading>pressure</reading></li>
+        <li><at><x>406</x><y>900</y></at><reading>turned</reading></li>
+        <li><at><x>630</x><y>140</y></at><reading>round</reading></li>
+        <li><at><x>1366</x><y>960</y></at><reading>pure</reading></li>
+        <li><at><x>1180</x><y>580</y></at><reading>made</reading></li>
+        <li><at><x>150</x><y>620</y></at><part>pumps</part></li>
+        <li><at><x>1150</x><y>800</y></at><part>heaters</part></li>
+        <li><at><x>580</x><y>880</y></at><part>valve</part></li>
+        <li><at><x>1280</x><y>380</y></at><part>vacuum</part></li>
+      </tags>
+      <portholes>
+        <li><vessel>reactor</vessel><label>reactor</label></li>
+        <li><vessel>stripper</vessel><label>stripper</label></li>
+        <li><vessel>pan</vessel><label>drying pan</label></li>
+      </portholes>
+    </view>
   </Phobos.Framework.Plants.PhobosPlantDef>
 </Defs>

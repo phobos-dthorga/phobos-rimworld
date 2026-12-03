@@ -101,6 +101,54 @@
         <part>pump</part><costList><Steel>10</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>900</work><constructionSkill>5</constructionSkill>
       </li>
     </services>
+    <view>
+      <!-- Places are pixels of the painting, from its top left. The spaces are those painted_cutaway.py printed, a little wider, so their edges lie under the lines. -->
+      <picture>Phobos/Chemistry/Cutaways/HydrogenCell</picture>
+      <width>1536</width>
+      <height>1024</height>
+      <layers>
+        <li><kind>Space</kind><vessel>water</vessel><box><x>109</x><y>173</y><w>182</w><h>639</h></box></li>
+        <li><kind>Liquid</kind><vessel>water</vessel><box><x>109</x><y>181</y><w>182</w><h>631</h></box></li>
+        <li><kind>Space</kind><vessel>cell</vessel><box><x>454</x><y>292</y><w>677</w><h>536</h></box></li>
+        <li><kind>Liquid</kind><vessel>cell</vessel><device>stack</device><fullMoles>820</fullMoles><box><x>454</x><y>330</y><w>677</w><h>498</h></box></li>
+        <li><kind>Space</kind><vessel>water</vessel><box><x>1268</x><y>567</y><w>180</w><h>180</h></box></li>
+        <li><kind>Wheel</kind><device>cooler</device><box><x>1274</x><y>573</y><w>168</w><h>168</h></box></li>
+        <li>
+          <kind>Flow</kind><device>fill</device><substance>PhobosMatter_Water</substance><over>true</over>
+          <path><li><x>296</x><y>784</y></li><li><x>440</x><y>784</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>stack</device><substance>PhobosMatter_Oxygen</substance><over>true</over>
+          <path><li><x>586</x><y>244</y></li><li><x>586</x><y>88</y></li></path>
+        </li>
+        <li><kind>Smoke</kind><device>stack</device><substance>PhobosMatter_Oxygen</substance><over>true</over><box><x>558</x><y>0</y><w>56</w><h>90</h></box></li>
+        <li>
+          <kind>Flow</kind><device>stack</device><substance>PhobosMatter_Hydrogen</substance><over>true</over>
+          <path><li><x>1038</x><y>244</y></li><li><x>1038</x><y>130</y></li><li><x>1072</x><y>96</y></li><li><x>1470</x><y>96</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>cooler</device><substance>PhobosMatter_Water</substance><over>true</over>
+          <path><li><x>1132</x><y>568</y></li><li><x>1226</x><y>568</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>cooler</device><substance>PhobosMatter_Water</substance><over>true</over>
+          <path><li><x>1226</x><y>778</y></li><li><x>1132</x><y>778</y></li></path>
+        </li>
+      </layers>
+      <tags>
+        <li><at><x>200</x><y>100</y></at><reading>water</reading></li>
+        <li><at><x>792</x><y>880</y></at><reading>lye</reading></li>
+        <li><at><x>1250</x><y>150</y></at><reading>made</reading></li>
+        <li><at><x>792</x><y>200</y></at><reading>power</reading></li>
+        <li><at><x>690</x><y>60</y></at><reading>oxygen</reading></li>
+        <li><at><x>368</x><y>900</y></at><part>pump</part></li>
+        <li><at><x>792</x><y>700</y></at><part>plates</part></li>
+        <li><at><x>1358</x><y>860</y></at><part>cooler</part></li>
+      </tags>
+      <portholes>
+        <li><vessel>cell</vessel><label>lye tank</label></li>
+      </portholes>
+    </view>
   </Phobos.Framework.Plants.PhobosPlantDef>
 
   <Phobos.Framework.Plants.PhobosPlantDef>
@@ -163,5 +211,49 @@
         <part>compressor</part><costList><Steel>25</Steel><ComponentIndustrial>2</ComponentIndustrial></costList><work>1800</work><constructionSkill>6</constructionSkill>
       </li>
     </services>
+    <view>
+      <!-- Places are pixels of the painting, from its top left. The spaces are those painted_cutaway.py printed, a little wider, so their edges lie under the lines. -->
+      <picture>Phobos/Chemistry/Cutaways/AirSeparator</picture>
+      <width>1536</width>
+      <height>1024</height>
+      <layers>
+        <li><kind>Space</kind><vessel>gas</vessel><box><x>475</x><y>116</y><w>169</w><h>684</h></box></li>
+        <li><kind>Sieve</kind><device>beds</device><part>pellets</part><substance>PhobosMatter_Oxygen</substance><grain>27</grain><turn>1</turn><box><x>479</x><y>188</y><w>161</w><h>546</h></box></li>
+        <li><kind>Space</kind><vessel>gas</vessel><box><x>861</x><y>116</y><w>169</w><h>684</h></box></li>
+        <li><kind>Sieve</kind><device>beds</device><part>pellets</part><substance>PhobosMatter_Oxygen</substance><grain>27</grain><turn>2</turn><box><x>865</x><y>188</y><w>161</w><h>546</h></box></li>
+        <li>
+          <kind>Flow</kind><device>beds</device><substance>PhobosMatter_Nitrogen</substance><turn>1</turn><over>true</over>
+          <path><li><x>372</x><y>800</y></li><li><x>410</x><y>800</y></li><li><x>432</x><y>868</y></li><li><x>559</x><y>868</y></li><li><x>559</x><y>836</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>beds</device><substance>PhobosMatter_Nitrogen</substance><turn>2</turn><over>true</over>
+          <path><li><x>372</x><y>800</y></li><li><x>410</x><y>800</y></li><li><x>432</x><y>868</y></li><li><x>945</x><y>868</y></li><li><x>945</x><y>836</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>beds</device><substance>PhobosMatter_Nitrogen</substance><turn>1</turn><over>true</over>
+          <path><li><x>559</x><y>90</y></li><li><x>559</x><y>52</y></li><li><x>586</x><y>32</y></li><li><x>1218</x><y>32</y></li><li><x>1252</x><y>62</y></li><li><x>1252</x><y>396</y></li></path>
+        </li>
+        <li>
+          <kind>Flow</kind><device>beds</device><substance>PhobosMatter_Nitrogen</substance><turn>2</turn><over>true</over>
+          <path><li><x>945</x><y>90</y></li><li><x>945</x><y>52</y></li><li><x>972</x><y>36</y></li><li><x>1218</x><y>36</y></li><li><x>1252</x><y>62</y></li><li><x>1252</x><y>396</y></li></path>
+        </li>
+        <li><kind>Smoke</kind><device>beds</device><substance>PhobosMatter_Oxygen</substance><over>true</over><box><x>716</x><y>500</y><w>68</w><h>140</h></box></li>
+        <li>
+          <kind>Flow</kind><device>beds</device><substance>PhobosMatter_Nitrogen</substance><over>true</over>
+          <path><li><x>1362</x><y>716</y></li><li><x>1480</x><y>716</y></li></path>
+        </li>
+      </layers>
+      <tags>
+        <li><at><x>1390</x><y>790</y></at><reading>made</reading></li>
+        <li><at><x>290</x><y>380</y></at><reading>power</reading></li>
+        <li><at><x>1090</x><y>90</y></at><reading>argon</reading></li>
+        <li><at><x>1252</x><y>560</y></at><reading>oxygen</reading></li>
+        <li><at><x>752</x><y>400</y></at><part>pellets</part></li>
+        <li><at><x>240</x><y>960</y></at><part>compressor</part></li>
+      </tags>
+      <portholes>
+        <li><vessel>gas</vessel><label>nitrogen outlet</label></li>
+      </portholes>
+    </view>
   </Phobos.Framework.Plants.PhobosPlantDef>
 </Defs>
