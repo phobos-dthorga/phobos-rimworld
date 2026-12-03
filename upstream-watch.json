@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-02T13:51:29Z",
+ "checked": "2026-12-03T18:08:41Z",
  "clonesRead": 24,
  "days": 30,
  "findings": [
@@ -62,16 +62,6 @@
    "ours": "src/PhobosFramework/Health/SearchAndRescueRoles.cs:86",
    "repository": "https://github.com/CH4ACKO3/SearchAndRescue",
    "subject": "Support cross-floor rescue with Strata and As Above, So Below II"
-  },
-  {
-   "commit": "ef65f4b",
-   "date": "2026-11-03",
-   "link": "https://github.com/CH4ACKO3/SearchAndRescue/commit/ef65f4b",
-   "member": "CompatibilityRegistry.Initialize",
-   "mod": "Search and Rescue",
-   "ours": "src/PhobosFramework/Health/SearchAndRescueRoles.cs:86",
-   "repository": "https://github.com/CH4ACKO3/SearchAndRescue",
-   "subject": "Fix Dead Man's Switch II repair coordination"
   },
   {
    "commit": "6fc0644",
@@ -192,6 +182,46 @@
    "ours": "src/PhobosFactory/Patches/BillRepairPatches.cs:32",
    "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
    "subject": "Progress bar configurable via xml"
+  },
+  {
+   "commit": "e88d090e",
+   "date": "2026-12-02",
+   "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/e88d090e",
+   "member": "CompVehicleTurrets.turretQueue",
+   "mod": "Vehicle Framework",
+   "ours": "src/PhobosPatches.VehicleFramework/TurretQueueSave.cs:34",
+   "repository": "https://github.com/SmashPhil/Vehicle-Framework",
+   "subject": "(#390): Fix queued turret burst throwing on save."
+  },
+  {
+   "commit": "e88d090e",
+   "date": "2026-12-02",
+   "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/e88d090e",
+   "member": "CompVehicleTurrets.PostExposeData",
+   "mod": "Vehicle Framework",
+   "ours": "src/PhobosPatches.VehicleFramework/TurretQueueSave.cs:35",
+   "repository": "https://github.com/SmashPhil/Vehicle-Framework",
+   "subject": "(#390): Fix queued turret burst throwing on save."
+  },
+  {
+   "commit": "d14fed0e",
+   "date": "2026-12-01",
+   "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/d14fed0e",
+   "member": "VehicleCaravan_PathFollower.StartPath",
+   "mod": "Vehicle Framework",
+   "ours": "src/PhobosFramework.Vehicles/Remote/RoadOrders.cs:339",
+   "repository": "https://github.com/SmashPhil/Vehicle-Framework",
+   "subject": "VF-416: Refactor world path grid and reachability."
+  },
+  {
+   "commit": "ce880d2d",
+   "date": "2026-12-01",
+   "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/ce880d2d",
+   "member": "VehicleCaravan_PathFollower.StartPath",
+   "mod": "Vehicle Framework",
+   "ours": "src/PhobosFramework.Vehicles/Remote/RoadOrders.cs:339",
+   "repository": "https://github.com/SmashPhil/Vehicle-Framework",
+   "subject": "VF-416: Refactor world pathfinder to waylith jobs."
   },
   {
    "commit": "ce880d2d",
