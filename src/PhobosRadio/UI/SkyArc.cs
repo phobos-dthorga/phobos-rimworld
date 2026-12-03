@@ -10,7 +10,7 @@ using Verse;
 namespace Phobos.Radio.UI;
 
 /// <summary>
-/// One satellite over one home, ready to draw (Radio 0.144.0; docs/development/radio-data-links.md, DL53): its way across the sky, and the speeds along it
+/// One satellite over one home, or over a far ground station (Radio 0.179.0), ready to draw (Radio 0.144.0; docs/development/radio-data-links.md, DL53): its way across the sky, and the speeds along it
 /// for the pass under way or the next one. Worked out when the window reads afresh, so drawing only places points.
 /// </summary>
 public sealed class SkyCard
@@ -19,7 +19,11 @@ public sealed class SkyCard
     const int Points = 72;
 
     public readonly WorldObject_PhobosSatellite Satellite;
-    public readonly Map Home;
+    /// <summary>Where it is seen from, and that place's name.</summary>
+    public readonly PlanetTile Tile;
+    public readonly string Place;
+    /// <summary>For a far ground station: how its mail goes on, in one line (Radio 0.179.0).</summary>
+    public readonly string? OnBy;
     public readonly SkyTrack? Track;
     public readonly SkyFigures? Figures;
     /// <summary>For one that carries mail and cannot talk to this home: why, in one line (Radio 0.153.1).</summary>
@@ -27,24 +31,53 @@ public sealed class SkyCard
     /// <summary>For one whose mail it does hear: whether by an antenna that looks along the ground (Radio 0.155.0).</summary>
     public readonly bool AlongGround;
     /// <summary>The pass shown, in the satellite's own ticks.</summary>
-    public readonly double Rises, Sets;
+    public double Rises { get; private set; }
+    public double Sets { get; private set; }
     public readonly float Daylight;
-    public readonly Vector2[] Way = System.Array.Empty<Vector2>();
-    public readonly float[] Down = System.Array.Empty<float>(), Up = System.Array.Empty<float>();
-    public readonly double Top;
+    public Vector2[] Way { get; private set; } = System.Array.Empty<Vector2>();
+    public float[] Down { get; private set; } = System.Array.Empty<float>();
+    public float[] Up { get; private set; } = System.Array.Empty<float>();
+    public double Top { get; private set; }
 
-    public SkyCard(WorldObject_PhobosSatellite satellite, Map home)
+    SkyCard(WorldObject_PhobosSatellite satellite, PlanetTile tile, string place)
     {
         Satellite = satellite;
-        Home = home;
-        Track = SatelliteSky.Track(satellite, home.Tile);
-        Daylight = GenCelestial.CelestialSunGlow(home.Tile, Find.TickManager.TicksAbs);
+        Tile = tile;
+        Place = place;
+        Track = SatelliteSky.Track(satellite, tile);
+        Daylight = GenCelestial.CelestialSunGlow(tile, Find.TickManager.TicksAbs);
+    }
+
+    /// <summary>Over a far ground station, at no more than its best microwave way home passes on.</summary>
+    public SkyCard(WorldObject_PhobosSatellite satellite, IGroundSite site) : this(satellite, ((WorldObject)site).Tile, ((WorldObject)site).LabelCap)
+    {
+        if (Track == null || !satellite.Payload.CarriesMail) return;
+        (Map? home, BackboneWay? way) = GroundStations.HomeOf(site);
+        if (home == null || way == null) Why = "PhobosRadioGround_WhyNoWay".Translate().Resolve();
+        else if (!SatelliteMail.HasStation(home)) Why = "PhobosRadioMail_NoStation".Translate().Resolve();
+        else
+        {
+            Figures = SatelliteSky.Over(satellite, site, way);
+            if (Figures is not { DownBits: > 0, UpBits: > 0 }) Why = "PhobosRadioGround_WhyWeak".Translate().Resolve();
+            else OnBy = "PhobosRadioGround_NoteOn".Translate(home.Parent.LabelCap.Named("HOME"), RadioData.Speed(way.Worth).Named("SPEED")).Resolve();
+        }
+        Draw();
+    }
+
+    public SkyCard(WorldObject_PhobosSatellite satellite, Map home) : this(satellite, home.Tile, home.Parent.LabelCap)
+    {
         if (Track == null) return;
         Figures = satellite.Payload.CarriesMail ? SatelliteSky.Over(satellite, home) : null;
         if (satellite.Payload.CarriesMail && Figures is not { DownBits: > 0, UpBits: > 0 }) Why = SatelliteMail.WhyText(satellite, home);
         AlongGround = Why == null && Figures != null && SatelliteSky.AlongGround(satellite, home);
-        if (Track.Always) return;
-        (Rises, Sets) = Track.PassAt(SatelliteSky.Clock(satellite));
+        Draw();
+    }
+
+    /// <summary>The points of the pass under way, or the next.</summary>
+    void Draw()
+    {
+        if (Track!.Always) return;
+        (Rises, Sets) = Track.PassAt(SatelliteSky.Clock(Satellite));
         Way = new Vector2[Points];
         if (Figures != null) (Down, Up) = (new float[Points], new float[Points]);
         for (int i = 0; i < Points; i++)
@@ -111,7 +144,7 @@ public static class SkyArc
         if (dark > 0.1f)
             for (int i = 0; i < Stars; i++)
             {
-                int hash = Gen.HashCombineInt(card.Home.Tile.tileId, i * 7919);
+                int hash = Gen.HashCombineInt(card.Tile.tileId, i * 7919);
                 float x = (hash & 1023) / 1023f * rect.width, y = (hash >> 10 & 1023) / 1023f * (ground - 12f), size = (hash >> 20 & 3) == 0 ? 2f : 1f;
                 Widgets.DrawBoxSolid(new Rect(x, y, size, size), new Color(1f, 1f, 1f, dark * (0.25f + (hash >> 22 & 3) * 0.18f)));
             }

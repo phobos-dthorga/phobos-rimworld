@@ -125,6 +125,9 @@ public sealed record SkyLink(IReadOnlyList<SkyModem> Modems, double FrequencyMHz
     /// <summary>The share of the time the place may use it (Radio 0.150.0): less than 1 while it runs in the pauses between calls.</summary>
     public double Share { get; init; } = 1.0;
 
+    /// <summary>The most it can pass on each way, in bits a second (Radio 0.179.0, DL24): the microwave way home from a far ground station. No limit by default.</summary>
+    public double CapBps { get; init; } = double.PositiveInfinity;
+
     /// <summary>The same link in the room the place's channels leave for data (Radio 0.150.0): by Shannon's limit a modem wider than that narrows to it.</summary>
     public SkyLink Within(DataRoom room, double channelWidthHz, DataSpeedChoice choice)
     {
@@ -166,7 +169,7 @@ public sealed record SkyLink(IReadOnlyList<SkyModem> Modems, double FrequencyMHz
             down = Math.Max(down, downs);
             up = Math.Max(up, ups);
         }
-        return (down * Share, up * Share, width);
+        return (Math.Min(CapBps, down * Share), Math.Min(CapBps, up * Share), width);
     }
 
     /// <summary>
@@ -203,7 +206,7 @@ public sealed record SkyLink(IReadOnlyList<SkyModem> Modems, double FrequencyMHz
     /// <summary>Whether another link would carry the same, to a twentieth of a decibel: what is worked out from one then stands for the other.</summary>
     public bool SameAs(SkyLink other)
     {
-        if (Share != other.Share || Pattern != other.Pattern || Modems.Count != other.Modems.Count || Tracks != other.Tracks || FrequencyMHz != other.FrequencyMHz || DopplerCapDb != other.DopplerCapDb
+        if (Share != other.Share || CapBps != other.CapBps || Pattern != other.Pattern || Modems.Count != other.Modems.Count || Tracks != other.Tracks || FrequencyMHz != other.FrequencyMHz || DopplerCapDb != other.DopplerCapDb
             || SpeedMetresPerSecond != other.SpeedMetresPerSecond) return false;
         for (int i = 0; i < Modems.Count; i++)
             if (!Equals(Modems[i].Figures, other.Modems[i].Figures) || Math.Abs(Modems[i].DownSnrDb - other.Modems[i].DownSnrDb) > 0.05

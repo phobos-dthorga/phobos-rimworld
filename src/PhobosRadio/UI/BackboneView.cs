@@ -144,7 +144,8 @@ public static class BackboneButtons
 
 /// <summary>
 /// The colony's microwave links on the world map (Radio 0.151.0; docs/development/radio-data-links.md, DL55): a beam along each, the brighter the faster it
-/// runs, amber where rain holds it back, and broken where it is down; while a call or data crosses, a light runs along it each way.
+/// runs, amber where rain holds it back, and broken where it is down; while a call or data crosses, a light runs along it each way. Satellite mail is drawn going
+/// up and coming down too (Radio 0.179.0): three lines for each place it crosses at.
 /// <para>Cost: nothing unless the world map is shown, the setting is on and there are links; then about a dozen short lines a link each frame.</para>
 /// </summary>
 public sealed class WorldComponent_PhobosBackboneView : WorldComponent
@@ -181,6 +182,8 @@ public sealed class WorldComponent_PhobosBackboneView : WorldComponent
         if (!RadioMod.Settings.showMicrowaveBeams || !WorldRendererUtility.WorldSelected) return;
         // Radio 0.174.0: data crossing by radio, hop by hop, for as long as it crosses.
         foreach (DataHop hop in DataWays.Carrying()) DrawData(Find.WorldGrid.GetTileCenter(hop.A.Tile), Find.WorldGrid.GetTileCenter(hop.B.Tile));
+        // Radio 0.179.0: satellite mail going up and coming down, at whichever place it does.
+        foreach ((WorldObject_PhobosSatellite satellite, PlanetTile tile) in SatelliteSky.Carrying()) DrawSky(Find.WorldGrid.GetTileCenter(tile), satellite.DrawPos);
         foreach (BackboneLink link in Backbone.All)
         {
             if (link.a.place is not { Destroyed: false } a || link.b.place is not { Destroyed: false } b) continue;
@@ -218,6 +221,20 @@ public sealed class WorldComponent_PhobosBackboneView : WorldComponent
         RunLight(from, to, at, 0.6f);
         RunLight(to, from, (at + 0.5f) % 1f, 0.6f);
         if (Seen.Wants("radio.data-way-drawn")) Seen.Note("radio.data-way-drawn");
+    }
+
+    /// <summary>A straight line from a place up to the satellite over it, with a light each way; none while it has gone below the horizon since.</summary>
+    static void DrawSky(Vector3 ground, Vector3 satellite)
+    {
+        if (Vector3.Dot(satellite - ground, ground) <= 0f) return;
+        Vector3 from = ground * 1.001f;
+        GenDraw.DrawWorldLineBetween(from, satellite, For(Data), 0.45f);
+        float at = Time.realtimeSinceStartup / LightSeconds % 1f;
+        Light2(at);
+        Light2(1f - at);
+        if (Seen.Wants("radio.sky-mail-drawn")) Seen.Note("radio.sky-mail-drawn");
+
+        void Light2(float t) => GenDraw.DrawWorldLineBetween(Vector3.Lerp(from, satellite, t * (1f - LightShare)), Vector3.Lerp(from, satellite, t * (1f - LightShare) + LightShare), For(Light), 0.9f);
     }
 
     static void RunLight(Vector3 from, Vector3 to, float at, float width) =>

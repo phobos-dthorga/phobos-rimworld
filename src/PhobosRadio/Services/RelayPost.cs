@@ -24,7 +24,7 @@ public class PhobosRelayPostExtension : OutpostExtension
 /// produces nothing and passes radio calls on from its tile. Its relay radio is made from its Def when first asked for and never saved,
 /// since nothing about it changes (derived state). A post relays while anyone is there to keep it.
 /// </summary>
-public class Outpost_PhobosRelayPost : Outpost, IDishSite, IDataRelaySite
+public class Outpost_PhobosRelayPost : Outpost, IGroundSite, IDataRelaySite
 {
     // Radio 0.174.0 (docs/development/radio-data-links.md, DL27): a data relay stays with the post.
     bool dataRelay;
@@ -40,7 +40,16 @@ public class Outpost_PhobosRelayPost : Outpost, IDishSite, IDataRelaySite
     {
         base.ExposeData();
         Scribe_Values.Look(ref dataRelay, "PhobosRadio_DataRelay");
+        Scribe_Values.Look(ref groundRadio, "PhobosRadio_GroundRadio");
     }
+
+    // Radio 0.179.0 (docs/development/radio-data-links.md, DL24): a satellite radio stays with the post; its sky antenna is among its own things, as its dishes are.
+    bool groundRadio;
+    public bool GroundRadio => groundRadio;
+    public void FitGroundRadio() => groundRadio = true;
+    public Thing? PackedSky => GroundStations.Best(Things);
+    public void AddSky(Thing packed) => AddItem(packed);
+    public Thing? TakeSky() => PackedSky is { } packed ? TakeItem(packed) : null;
 
     // Radio 0.151.0 (docs/development/radio-data-links.md, DL23): its microwave dishes are among its own things, so they come home with it when it packs up,
     // and its own window gives and takes them too.
@@ -65,6 +74,7 @@ public class Outpost_PhobosRelayPost : Outpost, IDishSite, IDataRelaySite
         foreach (Gizmo gizmo in base.GetCaravanGizmos(caravan)) yield return gizmo;
         foreach (Gizmo gizmo in UI.BackboneButtons.ForCaravan(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in DataRelays.ForCaravan(caravan, this)) yield return gizmo;
+        foreach (Gizmo gizmo in GroundStations.ForCaravan(caravan, this)) yield return gizmo;
     }
 
     static readonly PhobosRelayPostExtension Defaults = new();
@@ -99,6 +109,7 @@ public class Outpost_PhobosRelayPost : Outpost, IDishSite, IDataRelaySite
         string line = "PhobosRadio_RelayPostLine".Translate((Radio?.Props.antennaHeightMetres ?? 0f).ToString("0").Named("METRES"),
             Figures.channels.Named("CHANNELS")).Resolve();
         line += "\n" + DataRelays.Line(this);
+        if (GroundStations.InspectLine(this) is { } ground) line += "\n" + ground;
         if (RelayNodes.UseLine(this, Figures.channels) is { } use) line += "\n" + use;
         return UI.BackboneText.Lines(this) is { } beams ? line + "\n" + beams : line;
     }

@@ -135,7 +135,7 @@ public sealed class RadioEndpoint
     /// <summary>How much less of that noise its ferrite chokes let in along its coax on HF, in dB (Radio 0.164.0, RU17): 0 without them.</summary>
     public float ChokeNoiseDb { get; }
     /// <summary>Whether this end follows a satellite's Doppler shift (Radio 0.105.0, the satellite tracking upgrade).</summary>
-    public bool TracksDoppler { get; }
+    public bool TracksDoppler { get; init; }
 
     /// <summary>
     /// The colony's machine noise at this end's antenna as its receiver hears it on a band (Radio 0.117.0, rows MN4 and MN5): each kind by

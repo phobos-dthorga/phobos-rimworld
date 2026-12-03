@@ -24,6 +24,24 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.179.0] - 2026-12-04 - Draft
+
+Far ground stations: satellite mail goes up and comes down away from home (slice 6, part 1, on the owner's "Go with Slice 6, please! ^ ^"). Not yet tested in game. No setting is new or changed.
+
+### Added
+
+- **A relay mast or a relay post can be a ground station for mail satellites.** Send a caravan there with one of your own packed sky antennas, tracking beams or satellite dishes, and press Set up ground station. The satellite radio
+  takes what a station's wide data modem takes (20 steel, 3 components and 1 advanced component) and stays there; the antenna can be taken down again.
+- **Satellites then have more passes to use.** Mail goes up and comes down over the ground station as well as over home, whichever is sooner, so answers come back earlier. A satellite that never passes over home can serve it too.
+- **None of your machines' noise reaches it**, and its mail takes none of your radio channels. A geostationary satellite that stands too low at home may stand high there.
+- **Microwave links carry the mail between it and home**, so it must be joined to a home by them. What it passes on is no faster than those links' slowest.
+- **The satellites' windows show it**: Show passes has a card for each satellite over each ground station, with its arc and speeds, and the mail window says by which place a satellite is used next.
+- **On the world map a thin green line runs up to a satellite while mail crosses**, at home, at a town or at a ground station, under the same setting as the microwave links' beams.
+
+### For modders
+
+- **A relay of your own on the world map** can be one too: implement IGroundSite (an IDishSite with an antenna and a radio) and offer GroundStations.ForCaravan's buttons.
+
 ## [0.178.0] - 2026-12-04 - Draft
 
 Faint voice lines count everywhere (the owner, on the Decisions page, 4 Dec 2026: "Everywhere"). **Needs D'thorga Framework 0.429.0: install both together.** Not yet tested in game.

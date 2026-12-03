@@ -424,7 +424,7 @@ Nobody needs to power it.
 - **Gotcha: a relay mast with dishes on it cannot be taken down** until a caravan takes them off. Raiders who knock a mast down destroy its dishes too.
 - **Gotcha: a dish at home under a roof does nothing.** The alert **Microwave link down** names what to mend.
 
-The links carry calls, and [what your own homes send each other](#data-between-your-own-homes-from-01530). A satellite's mail from a far ground station comes later.
+The links carry calls, [what your own homes send each other](#data-between-your-own-homes-from-01530), and satellite mail from [a far ground station](#a-far-ground-station-from-01790).
 
 ### Talking home from a camp or a site (from 0.25.0)
 
@@ -1241,6 +1241,25 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 - **Show passes** (on the silo, on any satellite, or in the mail window) draws each satellite crossing your sky: the arc it takes, the speed of its data
   beneath, and what the pass carries down and up. **Carries most first** puts the best passes at the top.
 - Mail goes to other factions' towns that are willing to talk, and [between your own homes](#data-between-your-own-homes-from-01530).
+- Not yet tested in game.
+
+### A far ground station (from 0.179.0)
+
+**Make a relay mast or a relay post a second place where satellites pick up and bring down your mail.** It has passes of its own, so answers come sooner, and none of your
+machines' noise reaches it.
+
+1. **Join it to a home by [microwave links](#microwave-links-from-01520).** The mail goes between the two by those.
+2. At home, uninstall an antenna that looks up: a **sky antenna**, a **tracking beam** or a **satellite dish**.
+3. Send a caravan with it and **20 steel, 3 components and 1 advanced component** for the satellite radio. On the place's tile, press **Set up ground station**.
+
+- **Nothing more to press.** Each piece of mail goes by whichever place has it across sooner, and its line says which.
+- **Where to put it:** far from home along the satellite's path, so that its pass falls between two of yours. For a **geostationary satellite**, anywhere it stands higher in the sky than at home.
+- **The better the antenna, the more a pass carries.** A tracking beam hears far more than a sky antenna. A geostationary satellite needs a tracking beam at least. An antenna keeps its **antenna preamplifier**.
+- **It runs no faster than the microwave links home.** Those carry megabits, so it is the satellite that sets the pace.
+- **Gotcha: home still needs a radio station with power.** It sends and keeps the mail.
+- **Gotcha: if a link on the way is down, so is the ground station.** Rain on a fast band can do that for a while.
+- **Gotcha: raiders who knock a mast down destroy its antenna too.** A mast with one on it cannot be taken down until a caravan takes the antenna off.
+- It carries mail, not calls. Calls go by satellite, or by the microwave links themselves.
 - Not yet tested in game.
 
 ### Towns by data radio (from 0.175.0)

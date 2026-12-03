@@ -101,6 +101,30 @@ public class MailRuleTests
     }
 
     [Fact]
+    public void ASecondGroundFarOffBringsItHomeSooner()
+    {
+        // The far station stands just past the town along the orbit, so the answer need not wait most of a lap for home.
+        SkyFigures home = Over(0), town = Over(2), station = Over(3.5);
+        var piece = new Piece();
+        double alone = MailRule.Finish(piece, Launched, home, town)!.Value;
+        double helped = MailRule.Finish(piece, Launched, new[] { home, station }, new[] { town })!.Value;
+        Assert.True(helped < alone - Lap / 4.0);
+        Assert.Equal(alone, MailRule.Finish(piece, Launched, new[] { home }, new[] { town })!.Value);
+        Assert.Null(MailRule.Finish(piece, Launched, Array.Empty<SkyFigures>(), new[] { town }));
+    }
+
+    [Fact]
+    public void AFarStationPassesOnNoMoreThanItsWayHomeCarries()
+    {
+        SkyFigures whole = Over(0);
+        (double down, double up) = whole.SpeedAt(whole.Track.HighestTick);
+        var capped = new SkyFigures(whole.Track, whole.Link with { CapBps = down / 2 }, DataSpeedChoice.Shannon);
+        Assert.Equal((down / 2, Math.Min(up, down / 2)), capped.SpeedAt(whole.Track.HighestTick));
+        Assert.True(capped.DownBits < whole.DownBits);
+        Assert.False(capped.Link.SameAs(whole.Link));
+    }
+
+    [Fact]
     public void BetweenPlacesJoinedDirectlyALegIsAcrossOnceItHasLeft()
     {
         // 8 Mbit/s is 11.52 million bits a tick: a 60 MB lesson takes 42 ticks.

@@ -9,12 +9,13 @@ the game from 0.152.0** ([as built](#slice-4-as-built-radio-framework-01510-3-de
 ([as built](#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)): picture swaps, far radar pictures and remote guns' cameras by the link's speed; **slice 7, part 2 built in 0.174.0**
 ([as built](#slice-7-part-2-as-built-radio-framework-01740-3-dec-2026)): relays that send data on, and the homes' own mail by data radio, **and in 0.175.0 towns' mail and joint research too**
 ([as built](#towns-by-data-radio-as-built-radio-framework-01750-3-dec-2026)); **slice 7, part 3 built in 0.177.0** ([as built](#slice-7-part-3-as-built-radio-framework-01770-3-dec-2026)): voice by the words that get through, **and in 0.178.0 faint lines everywhere**
-([as built](#faint-lines-everywhere-as-built-radio-framework-01780-4-dec-2026)).
+([as built](#faint-lines-everywhere-as-built-radio-framework-01780-4-dec-2026)); **slice 6, part 1 built in 0.179.0**
+([as built](#slice-6-part-1-as-built-radio-framework-01790-4-dec-2026)): satellite mail by a far ground station.
 Not yet tested in game. The rest is research. A working mock-up page runs the
 idea on the mod's own link figures ([the mock-up page](#the-mock-up-page)). The owner has answered its six questions
 ([the answers](#questions-for-the-owner)), and said "Go ^ ^" to slices 1 and 2 the same day. **What comes next was chosen by card the same
 day** ([the second and third rounds](#the-cards-of-the-second-and-third-rounds)): the backbone, with data taking channels first (both built), then the
-owner's hard-core mode. Slice 6 is not built. **Joint research with friendly towns** (rows DL58 to DL81,
+owner's hard-core mode, then slice 6. **Joint research with friendly towns** (rows DL58 to DL81,
 [its section](#joint-research-with-friendly-towns)) is the owner's idea of the same day, its ten cards answered and
 [its mock-up page](#the-joint-research-mock-up) made; **its first slice, J1, is built in 0.160.0**
 ([as built](#slice-j1-as-built-radio-framework-01600-3-dec-2026)), **and its second, J2, in 0.161.0** ([as built](#slice-j2-as-built-radio-framework-01610-3-dec-2026)): fields, papers and folders;
@@ -197,7 +198,7 @@ The mock-up runs the mod's rules. Checked outside the browser on 3 Dec 2026 ([th
 | DL17 | **The geostationary trunk.** Always there, far away, a steady speed with a beam and nothing useful without one ([F6](#what-it-found)) | The built satellite [D] → a steady data link over a third of the world | **Lets** a colony hold a link all day. **Stops** small antennas using wide modems. **Notices**: far factions and aircraft, as for its calls today | None new | None. **Take** with DL10 |
 | DL18 | **Satellites carry data only with a data payload.** Today's satellites repeat voice [C]. A data transponder is its own payload kind, or an upgrade to the linear one | The payload Def → whether data passes | **Stops** data through a voice satellite. **Changes** what is launched | XML | None. **Take** with DL13 |
 | DL19 | **A worn satellite sends only in sunlight.** Aging is built [C: `satellitesAge`]; a worn battery means night passes carry nothing | The built aging state → a pass's take | **Changes** which passes count as a satellite grows old. **Notices**: the passes window | None new | As aging's own setting. **Take** with DL10 |
-| DL20 | **A ground station is a place.** A dish that follows the satellite, its own building, beside a base station; the bigger the dish, the bigger the take, and it can stand far from home on a mountain and send its take home by the backbone (group C) | A new antenna Def with a high gain and tracking built in → the take | **Lets** the player build the striking thing: a dish that turns. **Changes** where a colony's best radio site is. **Notices**: the map, visitors | XML, art (in-world art is paid, the owner's rule), and row DL54 | None. **Later**, with art |
+| DL20 | **A ground station is a place.** A dish that follows the satellite, its own building, beside a base station; the bigger the dish, the bigger the take, and it can stand far from home on a mountain and send its take home by the backbone (group C) | A new antenna Def with a high gain and tracking built in → the take | **Lets** the player build the striking thing: a dish that turns. **Changes** where a colony's best radio site is. **Notices**: the map, visitors | XML, art (in-world art is paid, the owner's rule), and row DL54 | None. **Built** in 0.179.0 on a relay mast or post, with the antennas there are ([as built](#slice-6-part-1-as-built-radio-framework-01790-4-dec-2026)) |
 | DL21 | **A listening satellite** hears other factions' traffic along its track and brings it down: early word of raids being readied far away | The overheard-raiders rule [C: built] → the same, from orbit | **Lets** warning from further off. **Notices**: hostile factions, who may notice in turn (electronic warfare) | C# | Moderate. **Ask**; belongs with [electronic warfare](electronic-warfare.md) |
 
 ### Group C. Microwave relay outposts (the second centre)
@@ -395,7 +396,7 @@ and 2). The order after that is the agent's.
 | 3 | **Data takes the channels its width needs.** A data kind in the ledger, served last; satellite mail is its first user. One setting drives both speed and channels | DL7 | **Built**, 0.150.0 |
 | 4 | **The microwave backbone**: three bands, rain, dish kits for masts, posts and a dish at home, calls carried first, the beams on the world map | DL22 to DL28, DL55 | **Built**, 0.151.0; its dishes from 0.152.0 |
 | 5 | **Data between the player's own colonies**: copies of books, recorded lessons, worked drawings, letters and pictures; by satellite or by backbone | [below](#what-your-own-colonies-send-each-other) | **Built**, 0.153.0 |
-| 6 | **The backbone's other loads**: satellite mail taken down at a far ground station, and far vehicles' pictures | DL24, DL26 | Next |
+| 6 | **The backbone's other loads**: satellite mail taken down at a far ground station, and far vehicles' pictures | DL20, DL24, DL26 | **Part 1, the far ground station, built** in 0.179.0 ([as built](#slice-6-part-1-as-built-radio-framework-01790-4-dec-2026)). Part 2, far vehicles' pictures, next |
 | 7 | **The hard-core mode for what the radio already does** | [below](#the-hard-core-mode) | **Part 1, pictures, built** in 0.173.0 ([as built](#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)). **Part 2, speeds through relay chains, built** in 0.174.0 ([as built](#slice-7-part-2-as-built-radio-framework-01740-3-dec-2026)). **Part 3, voice calls and advice, built** in 0.177.0 ([as built](#slice-7-part-3-as-built-radio-framework-01770-3-dec-2026)) |
 
 ## The hard-core mode
@@ -1096,6 +1097,40 @@ the first found nothing. More far radios in touch means more hops for a relay se
 
 It leans on relays ([relays](radio-advice-and-relays.md#relays)).
 
+## Slice 6, part 1, as built (Radio Framework 0.179.0, 4 Dec 2026)
+
+On the owner's "Go with Slice 6, please! ^ ^" [O]. The slice's two loads are two parts: **satellite mail taken down at a far ground station** (this one), and **far vehicles' pictures**. Test rows 1196 and 1197. **Not yet tested in game.**
+
+**What it is.** A relay mast or a relay post, fitted by a caravan with one packed antenna that looks up and a satellite radio. A mail satellite passing over it takes mail up and gives it down as it does at home, and the
+microwave links carry it between there and home.
+
+| Question | Answer |
+| --- | --- |
+| What does it let the player do? | Get mail back sooner, reach a satellite that never passes home or is drowned by the colony's noise, and choose where a colony's best radio site is (DL20, "Changes") |
+| What can stop it? | No microwave way home, an unkept post, a worn-out mast, rain on a link, an antenna too weak for that satellite; each is said on the place's pane or its card |
+| What does it change elsewhere? | Joint research rounds by satellite take the same ways, so they come sooner too. Voice calls and the relay's own work do not change |
+| Who notices? | The mail window, the passes window, the piece's own line, the world map |
+
+**How it is worked out.** `SatelliteSky.Grounds` lists the places that hear a satellite for a home: its own best station, then each ground station with a microwave way to it. Each has its own track across the sky and its own link, the far
+ones' capped at the way's slowest link (`SkyLink.CapBps`). When mail moves, the ground that carried the most since the last look is used; when a time is foretold, each leg is taken at whichever has it across first (`MailRule.Finish`).
+What is across stays across when the ground changes, so a piece may start up over home and finish over the ground station.
+
+**The agent's, for the owner to revise** [A]:
+
+- **No new building and no new art.** DL20 asked for a dish of its own; the sky antennas, tracking beams and satellite dishes have come since ([radio orbit gear](radio-orbit-gear.md)), so a ground station holds one of those.
+- **The satellite radio**: 50 W, a 2 dB receiver, both bands and both modems, and it follows the satellite's shift. It takes the wide data modem's cost and research, and stays when the antenna goes.
+- **Its power is its own solar panel's**, a turning mount's motor and all [simplification], as a relay's dishes are.
+- **One antenna a place.** A post with several uses the best.
+- **Home's own station must have power**, as it sends and keeps the mail. It needs no antenna for satellites.
+- **Mail only.** A voice call through a satellite by way of a far ground station would want the relay search to know of it; calls already cross the microwave links themselves.
+
+**Cost, as built.** Nothing with no mail and the windows shut. One link budget for each ground station and kind of satellite, once a game hour. For each home and satellite in use, every 250 ticks: one walk over the world's places for ground stations and one lookup
+of each one's way. A pass over one is summed once, as a home's is. On the world map, three lines for each place mail crosses at. **Not measured yet.**
+
+**Risk** (`designs.md`): low. It adds to what there was and takes nothing away. A mast's antenna can be lost to raiders while that setting is on. Saved with the mast or post: the antenna as a thing, and whether the radio is fitted.
+
+It leans on relay masts and posts ([relays](radio-advice-and-relays.md#relays)).
+
 ## Towns by data radio, as built (Radio Framework 0.175.0, 3 Dec 2026)
 
 The owner's answer "Yes, all of it" [O], against the agent's lean. Test rows 1178 and 1179. **Not yet tested in game.** How it does it is the agent's [A].
@@ -1432,6 +1467,7 @@ satellite** (the agent's lean, as the owner said satellites "will be key here");
 - **The agent's, on joint research:** rounds, measured bench work, every figure and its correction after the mock-up, the fields, the checks against abuse, three papers a project, 2% a
   paper, 24 papers a folder, and the order of its slices.
 - **The agent's, in slices J1 to J5 and the research net:** what their sections list as added, chosen and changed from the record.
+- **The agent's, in slice 6:** what its sections list.
 - **The agent's, in slice 5:** what its section lists as changed from the card; the levels of 8; four hours of desk work each; the paper; the sizes and the experience.
 
 ## Commands to run again

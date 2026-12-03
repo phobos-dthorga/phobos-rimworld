@@ -357,7 +357,7 @@ public sealed class RelayMastSource : IRelaySource
 /// mast with a relay radio, built by a convoy at a halt, passing calls on until it is taken down. Its radio is a thing it holds (never on a
 /// map), so a hop to it goes through the one link budget like any other. No power, weather or wear: a simplification of this first slice.
 /// </summary>
-public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IDishSite, IDataRelaySite
+public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSite, IDataRelaySite
 {
     // Radio 0.174.0 (docs/development/radio-data-links.md, DL27): with a data relay fitted it holds a radio of another Def, the same but with a modem.
     public bool CarriesData => Radio is { Props.relayOnly: false };
@@ -371,6 +371,22 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IDishSite,
     ThingOwner<Thing>? held;
     /// <summary>The packed microwave dishes fitted to it (Radio 0.151.0; docs/development/radio-data-links.md, DL23).</summary>
     ThingOwner<Thing>? dishes;
+
+    // Radio 0.179.0 (docs/development/radio-data-links.md, DL24): the packed sky antenna of a far ground station, and whether its radio is fitted.
+    ThingOwner<Thing>? sky;
+    bool groundRadio;
+    ThingOwner<Thing> SkyHeld => sky ??= new ThingOwner<Thing>(this, oneStackOnly: true);
+    public bool GroundRadio => groundRadio;
+    public void FitGroundRadio() => groundRadio = true;
+    public Thing? PackedSky => SkyHeld.Count > 0 ? SkyHeld[0] : null;
+    public void AddSky(Thing packed) => SkyHeld.TryAdd(packed, canMergeWithExistingStacks: false);
+
+    public Thing? TakeSky()
+    {
+        Thing? packed = PackedSky;
+        if (packed != null) SkyHeld.Remove(packed);
+        return packed;
+    }
 
     ThingOwner<Thing> DishesHeld => dishes ??= new ThingOwner<Thing>(this, oneStackOnly: false);
 
@@ -424,6 +440,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IDishSite,
         if (raiders == null || !Rand.MTBEventOccurs((float)RelayMastRule.RaidMeanDays(nearest), GenDate.TicksPerDay, LookTicks)) return;
         TaggedString text = "PhobosRadio_RelayRaided".Translate(LabelCap.Named("MAST"), raiders.Name.Named("FACTION"));
         if (DishesHeld.Count > 0) text += "\n\n" + "PhobosRadioMw_RaidedDishes".Translate(DishesHeld.Count.Named("COUNT"));
+        if (PackedSky is { } antenna) text += "\n\n" + "PhobosRadioGround_Raided".Translate(antenna.LabelNoCount.Named("ANTENNA"));
         Find.LetterStack.ReceiveLetter("PhobosRadio_RelayRaidedLabel".Translate(), text, LetterDefOf.NegativeEvent, new GlobalTargetInfo(Tile));
         if (Seen.Wants("radio.relay-mast-lost", null, "raided")) Seen.Note("radio.relay-mast-lost", null, LabelCap, "raided");
         Destroy();
@@ -456,6 +473,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IDishSite,
         foreach (Gizmo gizmo in base.GetCaravanGizmos(caravan)) yield return gizmo;
         foreach (Gizmo gizmo in UI.BackboneButtons.ForCaravan(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in DataRelays.ForCaravan(caravan, this)) yield return gizmo;
+        foreach (Gizmo gizmo in GroundStations.ForCaravan(caravan, this)) yield return gizmo;
         if (!RelayMastLosses.On || caravan.Faction != Faction.OfPlayer) yield break;
         var service = new Command_Action
         {
@@ -507,6 +525,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IDishSite,
         };
         // Radio 0.151.0: never with dishes on it, which nobody there could bring home.
         if (DishesHeld.Count > 0) takeDown.Disable("PhobosRadioMw_MastHoldsDishes".Translate(DishesHeld.Count.Named("COUNT")));
+        else if (PackedSky is { } antenna) takeDown.Disable("PhobosRadioGround_MastHolds".Translate(antenna.LabelNoCount.Named("ANTENNA")));
         yield return takeDown;
     }
 
@@ -515,6 +534,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IDishSite,
         string text = base.GetInspectString();
         string line = "PhobosRadio_RelayInspect".Translate((Radio?.Props.antennaHeightMetres ?? 0f).ToString("0").Named("METRES")).Resolve();
         line += "\n" + DataRelays.Line(this);
+        if (GroundStations.InspectLine(this) is { } ground) line += "\n" + ground;
         if (RelayMastLosses.On)
             line += "\n" + (Works ? "PhobosRadio_RelayCondition" : "PhobosRadio_RelayConditionWornOut").Translate(condition.ToStringPercent().Named("CONDITION")).Resolve();
         if (RelayNodes.UseLine(this, RadioRulesDef.Current.repeaterChannels) is { } use) line += "\n" + use;
@@ -528,6 +548,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IDishSite,
     {
         ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, GetDirectlyHeldThings());
         ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, DishesHeld);
+        ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, SkyHeld);
     }
 
     public override void ExposeData()
@@ -536,6 +557,8 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IDishSite,
         Scribe_Deep.Look(ref held, "PhobosRadio_RelayHeld", this);
         Scribe_Values.Look(ref condition, "PhobosRadio_RelayCondition", 1f);
         Scribe_Deep.Look(ref dishes, "PhobosRadio_RelayDishes", this);
+        Scribe_Deep.Look(ref sky, "PhobosRadio_RelaySky", this);
+        Scribe_Values.Look(ref groundRadio, "PhobosRadio_GroundRadio");
     }
 }
 

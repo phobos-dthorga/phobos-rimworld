@@ -60,18 +60,25 @@ public class Window_SatellitePasses : Window
         readTick = Find.TickManager.TicksGame;
         cards.Clear();
         never.Clear();
+        List<IGroundSite> sites = GroundStations.Sites().ToList();
         foreach (WorldObject_PhobosSatellite satellite in Satellites.InOrbit())
+        {
             foreach (Map map in Find.Maps)
-            {
-                if (!map.IsPlayerHome || !WorldPlaces.OnSurface(map.Tile)) continue;
-                var card = new SkyCard(satellite, map);
-                if (card.Track != null) cards.Add(card);
-                else never.Add(satellite.Label + ": " + (satellite.Geostationary ? "PhobosRadioSat_PassNeverLow" : "PhobosRadioSat_PassNever").Translate(map.Parent.LabelCap.Named("HOME")).Resolve());
-            }
+                if (map.IsPlayerHome && WorldPlaces.OnSurface(map.Tile)) Add(new SkyCard(satellite, map));
+            // Radio 0.179.0: over each far ground station, for those that carry mail.
+            if (satellite.Payload.CarriesMail)
+                foreach (IGroundSite site in sites) Add(new SkyCard(satellite, site));
+        }
         Sort();
         if (cards.FirstOrDefault(card => card.Figures != null) is { Figures: { } figures } one && Seen.Wants("radio.sky-arc", null, one.Satellite.Geostationary ? "geostationary" : "low"))
-            Seen.Note("radio.sky-arc", null, one.Satellite.Label + " over " + one.Home.Parent.Label, one.Satellite.Geostationary ? "geostationary" : "low",
+            Seen.Note("radio.sky-arc", null, one.Satellite.Label + " over " + one.Place, one.Satellite.Geostationary ? "geostationary" : "low",
                 new[] { new KeyValuePair<string, double>("downMegabytes", figures.DownBits / 8e6), new KeyValuePair<string, double>("upMegabytes", figures.UpBits / 8e6) });
+    }
+
+    void Add(SkyCard card)
+    {
+        if (card.Track != null) cards.Add(card);
+        else never.Add(card.Satellite.Label + ": " + (card.Satellite.Geostationary ? "PhobosRadioSat_PassNeverLow" : "PhobosRadioSat_PassNever").Translate(card.Place.Named("HOME")).Resolve());
     }
 
     void Sort()
@@ -145,7 +152,7 @@ public class Window_SatellitePasses : Window
         float x = rect.x + 10f;
         using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft, new Color(1f, 0.85f, 0.5f)))
         {
-            string title = "PhobosRadioSat_CardTitle".Translate(card.Satellite.Label.Named("CALL"), card.Home.Parent.LabelCap.Named("HOME")).Resolve();
+            string title = "PhobosRadioSat_CardTitle".Translate(card.Satellite.Label.Named("CALL"), card.Place.Named("HOME")).Resolve();
             Widgets.Label(new Rect(x, rect.y, 420f, HeaderHeight), title.Truncate(420f));
             x += Mathf.Min(420f, Text.CalcSize(title).x) + 12f;
         }
@@ -195,6 +202,7 @@ public class Window_SatellitePasses : Window
         }
         string note = card.Why is { } why ? "PhobosRadioSat_NoteNoLink".Translate(why.Named("WHY")).Resolve()
             : (card.Satellite.Payload.CarriesMail ? "PhobosRadioSat_NoteMail" : "PhobosRadioSat_NoteVoice").Translate().Resolve();
+        if (card.OnBy != null) note = card.OnBy;
         if (card.AlongGround) note += " " + "PhobosRadioSky_LooksAlong".Translate().Resolve();
         float top = rect.y + (at + 1) / 2 * (High + Gap) + 2f;
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, new Color(0.74f, 0.77f, 0.79f))) Widgets.Label(new Rect(rect.x, top, rect.width, rect.yMax - top), note);

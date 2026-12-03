@@ -111,6 +111,7 @@ sealed class HomeMailLink(WorldObject_PhobosSatellite satellite, Map home) : Mai
     SkyFigures? sky;
     DataRoom room;
     Thing? station;
+    SkyGround? far;
     bool noted;
 
     public override SkyFigures? Sky
@@ -119,7 +120,7 @@ sealed class HomeMailLink(WorldObject_PhobosSatellite satellite, Map home) : Mai
         {
             if (asked) return sky;
             asked = true;
-            (sky, station, room) = SatelliteSky.Now(satellite, home);
+            (sky, station, room, far) = SatelliteSky.Now(satellite, home);
             return sky;
         }
     }
@@ -127,8 +128,19 @@ sealed class HomeMailLink(WorldObject_PhobosSatellite satellite, Map home) : Mai
     /// <summary>Once something has crossed it in this look, its channels are held until the next.</summary>
     public void NoteIfUsed()
     {
-        if (noted || BusyUntil <= 0 || sky == null || station == null || !room.Any) return;
+        if (noted || BusyUntil <= 0 || sky == null || !room.Any) return;
         noted = true;
+        int until = Find.TickManager.TicksGame + SatelliteMail.LookTicks * 2;
+        SatelliteSky.Carry(satellite, far?.Site is WorldObject site ? site.Tile : home.Tile, until);
+        // Radio 0.179.0: by a far ground station it goes on by microwave, and takes no channel at home.
+        if (far is { Way: { } way })
+        {
+            Backbone.Carry(way, until);
+            if (Seen.Wants("radio.ground-station-mail"))
+                Seen.Note("radio.ground-station-mail", null, satellite.Label + " by " + far.Label + " for " + home.Parent.Label, null, new[] { new KeyValuePair<string, double>("links", way.Hops) });
+            return;
+        }
+        if (station == null) return;
         double width = sky.Link.WidthAt(sky.Track, BusyUntil - satellite.LaunchedTick, sky.Choice);
         DataChannels.Note(station, width, room, "PhobosRadioMail_Crossing".Translate(satellite.Label.Named("CALL")).Resolve());
     }
@@ -169,6 +181,7 @@ public static class SatelliteMail
         items = new List<SatelliteMailItem>();
         turns = new List<SatelliteMailTurn>();
         nextId = 1;
+        SatelliteSky.Clear();
         DataChannels.Begin();
         DataWays.Clear();
     }
@@ -226,15 +239,22 @@ public static class SatelliteMail
         foreach (WorldObject_PhobosSatellite satellite in Carriers())
         {
             if (satellite.Dead || satellite.Payload.MemoryBits < System.Math.Max(item.RequestBits, item.ReplyBits)) continue;
-            if (MailRule.Finish(item, satellite.LaunchedTick, SatelliteSky.Over(satellite, home), Over(satellite, far)) is not { } finish) continue;
+            if (MailRule.Finish(item, satellite.LaunchedTick, Skies(satellite, home), Skies(satellite, far)) is not { } finish) continue;
             if (best == null || finish < best.Value.Item2) best = (satellite, finish);
         }
         return best;
     }
 
-    /// <summary>What a satellite can carry over a town, or over another home of the colony's.</summary>
-    static SkyFigures? Over(WorldObject_PhobosSatellite satellite, MapParent? far) =>
-        far != null && OwnHome(far) ? SatelliteSky.Over(satellite, far.Map) : far is Settlement { Destroyed: false } town ? SatelliteSky.Over(satellite, town) : null;
+    /// <summary>What a satellite can carry for a home, by each of its grounds (Radio 0.179.0).</summary>
+    static List<SkyFigures> Skies(WorldObject_PhobosSatellite satellite, Map home) => SatelliteSky.Grounds(satellite, home).ConvertAll(static ground => ground.Sky);
+
+    /// <summary>What it can carry over a town, or for another home of the colony's.</summary>
+    static List<SkyFigures> Skies(WorldObject_PhobosSatellite satellite, MapParent? far) =>
+        far != null && OwnHome(far) ? Skies(satellite, far.Map)
+            : far is Settlement { Destroyed: false } town && SatelliteSky.Over(satellite, town) is { } sky ? new List<SkyFigures> { sky } : new List<SkyFigures>();
+
+    /// <summary>Whether a home passes data to and from a satellite at all: by its own station, or by a far ground station.</summary>
+    public static bool Serves(WorldObject_PhobosSatellite satellite, Map home) => SatelliteSky.Grounds(satellite, home).Count > 0;
 
     // ---- Microwave, between homes (Radio 0.153.0) ----
 
@@ -255,7 +275,8 @@ public static class SatelliteMail
     /// <summary>Whether a home is joined to a place with no satellite: by microwave, or by data radio.</summary>
     public static bool Joined(Map home, MapParent? far) => Way(home, far) != null || RadioWay(home, far) != null;
 
-    static bool HasStation(Map map)
+    /// <summary>Whether a map has a station with power.</summary>
+    public static bool HasStation(Map map)
     {
         foreach (CompRadio station in RadioNet.For(map).Stations)
             if (RadioFlare.Works(station.parent)) return true;
@@ -287,7 +308,7 @@ public static class SatelliteMail
     public static List<Settlement> Towns(Map home)
     {
         var found = new List<Settlement>();
-        List<WorldObject_PhobosSatellite> serving = Carriers().Where(satellite => !satellite.Dead && SatelliteSky.Over(satellite, home) is { DownBits: > 0, UpBits: > 0 }).ToList();
+        List<WorldObject_PhobosSatellite> serving = Carriers().Where(satellite => !satellite.Dead && Serves(satellite, home)).ToList();
         if (serving.Count == 0 && !DataWays.AnyHomeSends) return found;
         foreach (Settlement town in Find.WorldObjects.Settlements)
             if (town.Faction is { } faction && FactionDoctors.Talks(faction) && (serving.Any(satellite => SatelliteSky.Track(satellite, town.Tile) != null) || RadioWay(home, town) != null))
@@ -331,7 +352,7 @@ public static class SatelliteMail
     {
         if (!Carriers().Any(satellite => !satellite.Dead)) return "PhobosRadioMail_NoSatellite".Translate().Resolve();
         List<WorldObject_PhobosSatellite> working = Carriers().Where(satellite => !satellite.Dead).ToList();
-        if (working.Any(satellite => SatelliteSky.Over(satellite, home) is { DownBits: > 0, UpBits: > 0 })) return null;
+        if (working.Any(satellite => Serves(satellite, home))) return null;
         // Radio 0.153.1: what keeps the one nearest to working from it, and what helps.
         WorldObject_PhobosSatellite? nearest = null;
         SkyWhy? least = null;
@@ -593,6 +614,7 @@ public static class SatelliteMail
                 else if (item.town is { Destroyed: false } there) town = LinkOf(satellite, there.Tile, SatelliteSky.Over(satellite, there));
             }
             MailRule.Advance(item, now, satellite?.LaunchedTick ?? 0, up, town, bits => satellite != null && Held(satellite, item) + bits <= satellite.Payload.MemoryBits);
+            if (satellite != null && item.town is { Destroyed: false } lit && town.BusyUntil > 0) SatelliteSky.Carry(satellite, lit.Tile, Find.TickManager.TicksGame + LookTicks * 2);
             (up as HomeMailLink)?.NoteIfUsed();
             (town as HomeMailLink)?.NoteIfUsed();
             Came(item, before);
@@ -799,13 +821,23 @@ public static class SatelliteMail
         if (item.byRadio) return (RadioWaitOf(item, home), 0);
         if (item.satellite is not { } satellite) return (MailWait.NoSatellite, 0);
         if (satellite.Silent) return (MailWait.Silent, 0);
-        SkyFigures? sky = atHome ? SatelliteSky.Over(satellite, home) : Over(satellite, item.Far);
-        if (sky == null || sky.PassBits(down: !MailRule.GoesUp(item.Stage)) <= 0) return (MailWait.NoModem, 0);
+        bool down = !MailRule.GoesUp(item.Stage);
+        Map? calling = atHome ? home : item.FarMap;
+        int off;
+        if (calling != null)
+        {
+            if (SatelliteSky.Next(satellite, calling, down) is not { } next) return (MailWait.NoModem, 0);
+            off = next.Ticks;
+        }
+        else
+        {
+            if (item.town is not { Destroyed: false } town || SatelliteSky.Over(satellite, town) is not { } sky || sky.PassBits(down) <= 0) return (MailWait.NoModem, 0);
+            double clock = SatelliteSky.Clock(satellite);
+            off = (int)System.Math.Max(0, sky.Track.PassAt(clock).Rises - clock);
+        }
         if (OnGround(item) && Held(satellite, item) + MailRule.Bits(item, item.Stage) > satellite.Payload.MemoryBits) return (MailWait.Memory, 0);
-        double clock = SatelliteSky.Clock(satellite);
-        double rises = sky.Track.PassAt(clock).Rises;
-        if (rises > clock) return (MailWait.Pass, (int)(rises - clock));
-        if ((atHome ? home : item.FarMap) is { } calling && !SatelliteSky.Now(satellite, calling, besidesData: true).Room.Any) return (MailWait.Channels, 0);
+        if (off > 0) return (MailWait.Pass, off);
+        if (calling != null && !SatelliteSky.Now(satellite, calling, besidesData: true).Room.Any) return (MailWait.Channels, 0);
         foreach (SatelliteMailItem before in items)
         {
             if (before == item) break;
@@ -840,7 +872,8 @@ public static class SatelliteMail
     public static string WaitText(SatelliteMailItem item)
     {
         (MailWait wait, int ticks) = WaitOf(item);
-        NamedArgument call = (item.satellite?.Label ?? "?").Named("CALL"), place = PlaceOf(item).Named("PLACE");
+        SkyGround? far = wait is MailWait.Moving or MailWait.Pass ? FarGround(item) : null;
+        NamedArgument call = (item.satellite?.Label ?? "?").Named("CALL"), place = (far?.Label ?? PlaceOf(item)).Named("PLACE");
         string text = wait switch
         {
             MailWait.Writing => "PhobosRadioMail_WaitWriting".Translate((item.Far?.Label ?? "?").Named("TOWN")).Resolve(),
@@ -861,9 +894,19 @@ public static class SatelliteMail
         };
         if (wait == MailWait.Moving && (MailRule.AtHome(item.Stage) ? item.HomeMap : item.FarMap) is { } ground && item.satellite is { } by
             && SatelliteSky.Now(by, ground, besidesData: true).Room.Pauses) text += " " + "PhobosRadioMail_InPauses".Translate().Resolve();
+        if (far != null) text += " " + (MailRule.GoesUp(item.Stage) ? "PhobosRadioGround_FromHome" : "PhobosRadioGround_OnToHome").Translate(PlaceOf(item).Named("HOME")).Resolve();
         if (wait is MailWait.Pass or MailWait.Memory or MailWait.Channels or MailWait.Silent or MailWait.NoStation or MailWait.NoRadio && Seen.Wants("radio.mail-waits", null, wait.ToString()))
             Seen.Note("radio.mail-waits", null, text, wait.ToString());
         return text;
+    }
+
+    /// <summary>The far ground station a piece at one of the colony's homes goes by now, or next; null for that home's own station, or at a town.</summary>
+    static SkyGround? FarGround(SatelliteMailItem item)
+    {
+        if (item.satellite is not { } satellite || (MailRule.AtHome(item.Stage) ? item.HomeMap : item.FarMap) is not { } ground) return null;
+        SkyNow now = SatelliteSky.Now(satellite, ground, besidesData: true);
+        if (now is { Sky: not null, Room.Any: true }) return now.Far;
+        return SatelliteSky.Next(satellite, ground, down: !MailRule.GoesUp(item.Stage)) is ({ Site: not null } next, _) ? next : null;
     }
 
     static string PlaceOf(SatelliteMailItem item) =>
@@ -875,7 +918,7 @@ public static class SatelliteMail
         if (item.HomeMap is not { } home || item.Far is not { } far) return null;
         double? finish = item.byMicrowave ? Way(home, far) is { } way ? MailRule.FinishDirect(item, BitsPerTick(way)) : null
             : item.byRadio ? RadioFinish(item, home, far)
-            : item.satellite is { } satellite ? MailRule.Finish(item, satellite.LaunchedTick, SatelliteSky.Over(satellite, home), Over(satellite, far)) : null;
+            : item.satellite is { } satellite ? MailRule.Finish(item, satellite.LaunchedTick, Skies(satellite, home), Skies(satellite, far)) : null;
         return finish is { } at ? Mathf.Max(0, (int)(at - Find.TickManager.TicksAbs)) : null;
     }
 

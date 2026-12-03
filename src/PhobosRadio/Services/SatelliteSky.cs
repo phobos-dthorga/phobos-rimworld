@@ -22,12 +22,23 @@ public sealed record HomeSky(SkyLink Link, Thing Station)
 public sealed record SkyWhy(SkyFault Fault, double ShortDb, double NoiseDb, Thing? Station, bool AlongGround = false);
 
 /// <summary>
+/// One place that hears a satellite for a home (Radio 0.179.0, DL24): the home's own best station, or a far ground station (<paramref name="Site"/>) with the
+/// microwave way its mail goes on by.
+/// </summary>
+public sealed record SkyGround(SkyFigures Sky, string Label, IGroundSite? Site = null, BackboneWay? Way = null);
+
+/// <summary>What a satellite carries for a home now: the figures (null for none), the station whose channels it uses and the room they leave, or the far ground station it goes by.</summary>
+public readonly record struct SkyNow(SkyFigures? Sky, Thing? Station, DataRoom Room, SkyGround? Far = null);
+
+/// <summary>
 /// What each satellite of the player's can carry over each place (Radio 0.144.0; docs/development/radio-data-links.md, DL10 to DL12 and DL17): its way
 /// across that place's sky, the link between the two worked out once as if it stood overhead, and from both what a pass carries. The mail, the passes
 /// window and the satellite's panel all read it here, so they cannot disagree.
 /// <para>Cost: nothing on its own. Asked, one link budget for each antenna of a home, once a rare tick a kind of satellite, and one for each kind of
 /// town set, once a game hour. A pass is summed (a few hundred logarithms) once, and again only when the link, the lap or the player's rule of speed
 /// changes. Nothing is saved.</para>
+/// <para>A home's far ground stations (Radio 0.179.0; <see cref="GroundStations"/>) add, for each, one link budget a game hour and kind of satellite, and a lookup
+/// of its microwave way every 250 ticks.</para>
 /// </summary>
 public static class SatelliteSky
 {
@@ -61,18 +72,113 @@ public static class SatelliteSky
         HomeLink(satellite, home) is { } sky ? Figures(satellite, home.Tile, sky.Link, DataChannels.Empty(sky.Station), sky.Station) : null;
 
     /// <summary>
-    /// What it carries over a home now, in the room that station's calls leave (Radio 0.150.0), with the station and the room; nothing to carry it with
+    /// What it carries over a home now by its own station, in the room that station's calls leave (Radio 0.150.0), with the station and the room; nothing to carry it with
     /// when there is none. The calls are asked about only while it is up, or was since the last look.
     /// </summary>
-    public static (SkyFigures? Sky, Thing? Station, DataRoom Room) Now(WorldObject_PhobosSatellite satellite, Map home, bool besidesData = false)
+    static SkyNow OwnNow(WorldObject_PhobosSatellite satellite, Map home, bool besidesData)
     {
-        if (HomeLink(satellite, home) is not { } sky) return (null, null, DataRoom.None);
+        if (HomeLink(satellite, home) is not { } sky) return new SkyNow(null, null, DataRoom.None);
         double clock = Clock(satellite);
-        if (Track(satellite, home.Tile) is not { } track) return (null, null, DataRoom.None);
-        if (track.PassAt(clock - WorldObject_PhobosSatellite.LookTicks).Rises > clock) return (Over(satellite, home), sky.Station, DataRoom.None);
+        if (Track(satellite, home.Tile) is not { } track) return new SkyNow(null, null, DataRoom.None);
+        if (track.PassAt(clock - WorldObject_PhobosSatellite.LookTicks).Rises > clock) return new SkyNow(Over(satellite, home), sky.Station, DataRoom.None);
         DataRoom room = DataChannels.Now(sky.Station, besidesData);
-        return (room.Any ? Figures(satellite, home.Tile, sky.Link, room, sky.Station) : null, sky.Station, room);
+        return new SkyNow(room.Any ? Figures(satellite, home.Tile, sky.Link, room, sky.Station) : null, sky.Station, room);
     }
+
+    /// <summary>
+    /// The same by whichever ground of the home's carried the most since the last look (Radio 0.179.0): its own station, or a far one the satellite is over, whose
+    /// channels serve nothing else.
+    /// </summary>
+    public static SkyNow Now(WorldObject_PhobosSatellite satellite, Map home, bool besidesData = false)
+    {
+        SkyNow best = OwnNow(satellite, home, besidesData);
+        double clock = Clock(satellite), from = clock - WorldObject_PhobosSatellite.LookTicks, most = -1;
+        foreach (SkyGround ground in Grounds(satellite, home))
+        {
+            if (ground.Site == null || ground.Sky.Track.PassAt(from).Rises > clock) continue;
+            if (most < 0) most = best is { Sky: { } own, Room.Any: true } ? Moved(own) : 0;
+            double here = Moved(ground.Sky);
+            if (here > most) (best, most) = (new SkyNow(ground.Sky, null, DataRoom.Unlimited, ground), here);
+        }
+        return best;
+
+        double Moved(SkyFigures sky) =>
+            sky.Carry(from, clock, double.PositiveInfinity, down: true).Bits + sky.Carry(from, clock, double.PositiveInfinity, down: false).Bits;
+    }
+
+    // ---- A home's grounds (Radio 0.179.0, DL24) ----
+
+    static readonly TickCache<(WorldObject_PhobosSatellite Satellite, Map Home, int Backbone), List<SkyGround>> grounds = new(HomeKeepTicks, 64);
+    static readonly TickCache<(IGroundSite Site, ThingDef Radio, double Height), SkyLink?> siteLinks = new(TownKeepTicks, 64);
+
+    /// <summary>Something about a far ground station changed: what the homes hear is worked out again.</summary>
+    public static void ForgetGrounds()
+    {
+        grounds.Empty();
+        siteLinks.Empty();
+    }
+
+    /// <summary>
+    /// Every place that passes a home data to and from a satellite, both ways, with that station's channels all free: the home's own best station first, then each
+    /// ground station its microwave links reach. None while the home has no station with power, which is what sends and keeps the mail.
+    /// </summary>
+    public static List<SkyGround> Grounds(WorldObject_PhobosSatellite satellite, Map home) => grounds.Get((satellite, home, Backbone.Version), static key =>
+    {
+        var found = new List<SkyGround>();
+        if (Over(key.Satellite, key.Home) is { DownBits: > 0, UpBits: > 0 } own) found.Add(new SkyGround(own, key.Home.Parent.Label));
+        if (Backbone.All.Count == 0 || !SatelliteMail.HasStation(key.Home)) return found;
+        foreach (IGroundSite site in GroundStations.Sites())
+            if (Backbone.Fastest((WorldObject)site, key.Home.Parent) is { Worth: > 0 } way && Over(key.Satellite, site, way) is { DownBits: > 0, UpBits: > 0 } sky)
+                found.Add(new SkyGround(sky, ((WorldObject)site).LabelCap, site, way));
+        return found;
+    });
+
+    /// <summary>What it can carry over a far ground station, at no more than the microwave way home passes on; null when it never passes or they cannot hear each other.</summary>
+    public static SkyFigures? Over(WorldObject_PhobosSatellite satellite, IGroundSite site, BackboneWay way)
+    {
+        if (satellite.Payload.mailRadio is not { } radio) return null;
+        SkyLink? link = siteLinks.Get((site, radio, satellite.HeightMetres), static key =>
+            GroundStations.EndOf(key.Site) is { } end && SettlementRadios.EndFor(key.Radio) is { } far ? Of(end, far, key.Height) : null);
+        return link == null ? null : Figures(satellite, ((WorldObject)site).Tile, link with { CapBps = way.Worth }, DataRoom.Unlimited, null);
+    }
+
+    /// <summary>The ground a home hears a satellite by next, one way, and how many ticks off that is: the fastest of those it is over now, else the next it rises over.</summary>
+    public static (SkyGround Ground, int Ticks)? Next(WorldObject_PhobosSatellite satellite, Map home, bool down)
+    {
+        (SkyGround, int)? best = null;
+        double clock = Clock(satellite), soonest = double.PositiveInfinity, fastest = -1;
+        foreach (SkyGround ground in Grounds(satellite, home))
+        {
+            if (ground.Sky.PassBits(down) <= 0) continue;
+            double off = System.Math.Max(0, ground.Sky.Track.PassAt(clock).Rises - clock), speed = 0;
+            if (off > soonest) continue;
+            if (off <= 0)
+            {
+                (double downs, double ups) = ground.Sky.SpeedAt(clock);
+                speed = down ? downs : ups;
+                if (soonest <= 0 && speed <= fastest) continue;
+            }
+            (best, soonest, fastest) = ((ground, (int)off), off, speed);
+        }
+        return best;
+    }
+
+    static readonly Dictionary<(WorldObject_PhobosSatellite Satellite, PlanetTile Tile), int> carrying = new();
+
+    /// <summary>Data crosses between a satellite and a place until then, for the world map's picture.</summary>
+    public static void Carry(WorldObject_PhobosSatellite satellite, PlanetTile tile, int until) => carrying[(satellite, tile)] = until;
+
+    /// <summary>The satellites and places data crosses between now.</summary>
+    public static IEnumerable<(WorldObject_PhobosSatellite Satellite, PlanetTile Tile)> Carrying()
+    {
+        if (carrying.Count == 0) yield break;
+        int now = Find.TickManager.TicksGame;
+        foreach (((WorldObject_PhobosSatellite satellite, PlanetTile tile), int until) in carrying)
+            if (now <= until && until - now <= 10000 && !satellite.Destroyed) yield return (satellite, tile);
+    }
+
+    /// <summary>A new game, or another: nothing of the last one's is drawn.</summary>
+    public static void Clear() => carrying.Clear();
 
     /// <summary>What it can carry over a town, by the town's own set pointed at the sky. A town's channels are its own business.</summary>
     public static SkyFigures? Over(WorldObject_PhobosSatellite satellite, Settlement town) =>

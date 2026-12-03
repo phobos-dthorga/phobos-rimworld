@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace Phobos.Radio.Physics;
 
@@ -150,9 +151,15 @@ public static class MailRule
     }
 
     /// <summary>The tick its answer would be home, were nothing in its way, or null when a leg never gets through.</summary>
-    public static double? Finish(IMailPiece piece, double launched, SkyFigures? home, SkyFigures? town)
+    public static double? Finish(IMailPiece piece, double launched, SkyFigures? home, SkyFigures? town) =>
+        home == null || town == null ? null : Finish(piece, launched, new[] { home }, new[] { town });
+
+    /// <summary>
+    /// The same where either end may have several grounds (Radio 0.179.0, DL24: a home's own antennas, and each far station its microwave links join): each leg is
+    /// taken at whichever has it across first.
+    /// </summary>
+    public static double? Finish(IMailPiece piece, double launched, IReadOnlyList<SkyFigures> home, IReadOnlyList<SkyFigures> town)
     {
-        if (home == null || town == null) return null;
         double at = piece.At, done = piece.Done;
         for (MailStage stage = piece.Stage; stage != MailStage.Home; stage = After(piece, stage), done = 0)
         {
@@ -161,8 +168,11 @@ public static class MailRule
                 at += piece.AnswerTicks - done;
                 continue;
             }
-            if ((AtHome(stage) ? home : town).FinishAfter(at - launched, Bits(piece, stage) - done, down: !GoesUp(stage)) is not { } finish) return null;
-            at = finish + launched;
+            double? soonest = null;
+            foreach (SkyFigures ground in AtHome(stage) ? home : town)
+                if (ground.FinishAfter(at - launched, Bits(piece, stage) - done, down: !GoesUp(stage)) is { } finish && (soonest == null || finish < soonest)) soonest = finish;
+            if (soonest is not { } across) return null;
+            at = across + launched;
         }
         return at;
     }

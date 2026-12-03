@@ -87,4 +87,41 @@
       </li>
     </comps>
   </ThingDef>
+
+  <!-- Radio 0.179.0 (docs/development/radio-data-links.md, DL24): the satellite radio of a far ground station, on a relay mast or at a relay post that holds a sky
+       antenna (Phobos.Radio.Services.GroundStations). The satellites' own two bands and both their modems; its power and its quiet receiver are authored, the
+       geostationary mail radio's own 50 W and 2 dB. Fitting it takes the wide data modem's cost and research (Upgrades.xml). -->
+  <ThingDef>
+    <defName>PhobosRadio_GroundStationUnit</defName>
+    <label>satellite ground radio</label>
+    <description>The radio of a far ground station, for mail satellites. It never stands on a map.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <graphicData>
+      <texPath>Phobos/Radio/World/RelayMast</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Never</tickerType>
+    <selectable>false</selectable>
+    <alwaysHaulable>false</alwaysHaulable>
+    <tradeability>None</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_VHF</li>
+          <li>PhobosRadio_UHF</li>
+        </bands>
+        <mode>PhobosRadio_VoiceFM</mode>
+        <modems>
+          <li>PhobosRadio_DataNarrow</li>
+          <li>PhobosRadio_DataWide</li>
+        </modems>
+        <transmitPowerWatts>50</transmitPowerWatts>
+        <noiseFigureDb>2</noiseFigureDb>
+        <antennaGainDbi>0</antennaGainDbi>
+        <antennaHeightMetres>3</antennaHeightMetres>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

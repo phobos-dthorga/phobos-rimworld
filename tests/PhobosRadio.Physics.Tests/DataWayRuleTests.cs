@@ -80,4 +80,16 @@ public class DataWayRuleTests
         after.Remove("modems");
         Assert.Equal(before.OrderBy(p => p.Key), after.OrderBy(p => p.Key));
     }
+
+    /// <summary>A far ground station (Radio 0.179.0) can talk to every mail satellite: its radio has each one's bands and modems.</summary>
+    [Fact]
+    public void AGroundStationHasEveryMailSatellitesBandsAndModems()
+    {
+        HashSet<string> List(XElement defs, string name, string list) =>
+            ShippedDefs.Def(defs, name).Element("comps")!.Element("li")!.Element(list)!.Elements("li").Select(li => li.Value).ToHashSet();
+        XElement ground = ShippedDefs.Load("Common", "Defs", "Radio", "Relays.xml"), satellites = ShippedDefs.Load("Common", "Defs", "Satellites.xml");
+        foreach (string mail in new[] { "PhobosRadio_SatelliteMailRadio", "PhobosRadio_SatelliteMailRadioGeo" })
+            foreach (string list in new[] { "bands", "modems" })
+                Assert.Subset(List(ground, "PhobosRadio_GroundStationUnit", list), List(satellites, mail, list));
+    }
 }

@@ -30,6 +30,8 @@ Everything is a Def:
   relays with a modem in `CompProperties_Radio.modems` (or a station's modem upgrade). A relay from your own `IRelaySource` counts if its radio has one, is not
   `relayOnly`, and it is not a vehicle's or a satellite's. A world object that implements `IDataRelaySite` can offer the **Fit data relay** button with `DataRelays.ForCaravan`; a relay post's Def names the
   radio it then has in `dataRadio`.
+- **A far ground station** (0.179.0): a world object that implements `Phobos.Radio.Services.IGroundSite` (an `IDishSite` that can hold one packed antenna with `skyGainDbi`, and says whether its satellite
+  radio is fitted) and offers `GroundStations.ForCaravan`'s buttons hears mail satellites for any home its microwave links reach. Any antenna of yours that looks up and can be packed will do.
 - **A kind of mail** (0.144.0), which goes by satellite or by data radio (0.175.0), is a `Phobos.Radio.SatelliteMailDef`: `requestKilobytes` and `replyKilobytes`, `answerHours`, `goodwillGain` or
   `goodwillCost`, `everyDays`, a picture (`iconPath` or `iconThing`), its `replies`, `repliesBySatellite` (0.175.0: lines that speak of one) and `books`, and a `workerClass` (a
   `Phobos.Radio.Services.SatelliteMailWorker`: `Refusal`, `Sent` and `Answered`). Shipped ones: `SatelliteMailLetter`, `SatelliteMailPicture` and
