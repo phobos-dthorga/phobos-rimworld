@@ -14,13 +14,13 @@ public static class PipeMarks
 
     static readonly Texture2D Arrow = ContentFinder<Texture2D>.Get("Phobos/Plants/Port", reportFailure: false) ?? BaseContent.BadTex;
 
-    public static void Draw(PlantPort port, IntVec3 middle, Rot4 rotation)
+    public static void Draw(PlantPort port, IntVec3 middle, Rot4 rotation, PhobosGasDef? gas)
     {
         Rot4 side = port.Side(rotation);
         Vector3 at = (port.At(middle, rotation) + side.FacingCell).ToVector3ShiftedWithAltitude(AltitudeLayer.MetaOverlays);
         // Towards the machine where it takes, away where it gives.
         float turn = side.AsAngle + (port.role == PortRole.Takes ? 180f : 0f);
-        Material material = MaterialPool.MatFrom(Arrow, ShaderDatabase.MetaOverlay, port.gas?.colour ?? Color.white);
+        Material material = MaterialPool.MatFrom(Arrow, ShaderDatabase.MetaOverlay, gas?.colour ?? Color.white);
         Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.AngleAxis(turn, Vector3.up), new Vector3(Size, 1f, Size)), material, 0);
     }
 
@@ -68,7 +68,8 @@ public class PlaceWorker_PhobosGasPipe : PlaceWorker
     public override AcceptanceReport AllowsPlacing(BuildableDef checkingDef, IntVec3 loc, Rot4 rot, Map map, Thing? thingToIgnore = null, Thing? thing = null)
     {
         MapComponent_PhobosGasPipes pipes = map.GetComponent<MapComponent_PhobosGasPipes>();
-        return pipes.HasPipe(loc) ? false : PipeMarks.Report(pipes.ClashAt(loc));
+        bool valve = typeof(Building_PhobosGasValve).IsAssignableFrom((checkingDef as ThingDef)?.thingClass);
+        return pipes.HasPipe(loc) ? false : PipeMarks.Report(pipes.ClashAt(loc, valve ? rot : null));
     }
 
     public override void DrawGhost(ThingDef def, IntVec3 center, Rot4 rot, Color ghostCol, Thing? thing = null) =>
@@ -87,6 +88,6 @@ public class PlaceWorker_PhobosPlantPorts : PlaceWorker
     public override void DrawGhost(ThingDef def, IntVec3 center, Rot4 rot, Color ghostCol, Thing? thing = null)
     {
         Find.CurrentMap.GetComponent<MapComponent_PhobosGasPipes>().DrawWhilePlacing();
-        foreach (PlantPort port in PortsOf(def)) PipeMarks.Draw(port, center, rot);
+        foreach (PlantPort port in PortsOf(def)) PipeMarks.Draw(port, center, rot, port.gas);
     }
 }

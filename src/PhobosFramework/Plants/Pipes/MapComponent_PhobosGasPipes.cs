@@ -78,10 +78,11 @@ public sealed class MapComponent_PhobosGasPipes : MapComponent, ISteadyLook
             foreach (PlantPort port in machine.Ports)
             {
                 ports.Add((machine, port));
-                places.Add(PlaceOf(port, machine.parent.Position, machine.parent.Rotation));
+                places.Add(PlaceOf(port, machine.parent.Position, machine.parent.Rotation, machine.GasAt(port)));
             }
         }
-        runs = PipeNetRule.Runs(new HashSet<PipeCell>(laid.Keys), places, Open);
+        var cells = new HashSet<PipeCell>(laid.Keys);
+        do runs = PipeNetRule.Runs(cells, places, Open); while (EmptyHoldersTakeTheirRunsGas());
         foreach (PipeRun run in runs)
         {
             PhobosGasDef? gas = Gas(run.Gas), clash = Gas(run.Clash);
@@ -103,21 +104,50 @@ public sealed class MapComponent_PhobosGasPipes : MapComponent, ISteadyLook
         }
     }
 
-    static PipePort PlaceOf(PlantPort port, IntVec3 middle, Rot4 rotation)
+    /// <summary>An empty holder stands between the runs at its ports, so the first gas that comes to one of them is the gas of them all: no second can be laid to its other side.</summary>
+    bool EmptyHoldersTakeTheirRunsGas()
     {
-        IntVec3 at = port.At(middle, rotation);
-        return new PipePort(Cell(at), Cell(at + port.Side(rotation).FacingCell), port.gas?.defName ?? "");
+        bool changed = false;
+        foreach (PipeRun run in runs)
+        {
+            if (run.Gas == "") continue;
+            foreach (int i in run.Ports)
+            {
+                if (places[i].Gas != "") continue;
+                for (int j = 0; j < ports.Count; j++)
+                {
+                    if (ports[j].machine != ports[i].machine || ports[j].port.vessel != ports[i].port.vessel || places[j].Gas != "") continue;
+                    places[j] = places[j] with { Gas = run.Gas };
+                    changed = true;
+                }
+            }
+        }
+        return changed;
     }
 
+    static PipePort PlaceOf(PlantPort port, IntVec3 middle, Rot4 rotation, PhobosGasDef? gas)
+    {
+        IntVec3 at = port.At(middle, rotation);
+        return new PipePort(Cell(at), Cell(at + port.Side(rotation).FacingCell), gas?.defName ?? "");
+    }
+
+    Building_PhobosGasValve? ValveAt(PipeCell cell) => laid.GetValueOrDefault(cell) as Building_PhobosGasValve;
+
+    /// <summary>Whether gas can go from one cell to the one beside it: they meet, and neither is a valve that is shut.</summary>
+    bool Open(PipeCell a, PipeCell b) => Meet(a, b) && ValveAt(a)?.Shut != true && ValveAt(b)?.Shut != true;
+
+    /// <summary>Whether two cells side by side are joined at all: a valve lies along its pipe and meets nothing at its sides.</summary>
+    bool Meet(PipeCell a, PipeCell b) => SameGround(a, b) && ValveAt(a)?.LiesAlong(Cell(b)) != false && ValveAt(b)?.LiesAlong(Cell(a)) != false;
+
     /// <summary>A gravship's floor and the ground beside it are never joined, as the game's own conduits are not: the ship would tear the pipe when it left.</summary>
-    bool Open(PipeCell a, PipeCell b) =>
+    bool SameGround(PipeCell a, PipeCell b) =>
         !ModsConfig.OdysseyActive || (map.terrainGrid.FoundationAt(Cell(a))?.IsSubstructure ?? false) == (Cell(b).InBounds(map) && (map.terrainGrid.FoundationAt(Cell(b))?.IsSubstructure ?? false));
 
     /// <summary>Whether the pipe on a cell has an arm towards the cell beside it.</summary>
     public bool Joined(IntVec3 from, IntVec3 to)
     {
         PipeCell a = Cell(from), b = Cell(to);
-        if (!to.InBounds(map) || !Open(a, b)) return false;
+        if (!to.InBounds(map) || !Meet(a, b)) return false;
         if (laid.ContainsKey(b)) return true;
         if (dirty) Build();
         for (int i = 0; i < places.Count; i++)
@@ -131,25 +161,28 @@ public sealed class MapComponent_PhobosGasPipes : MapComponent, ISteadyLook
     /// <summary>The pipe a machine's port meets, or null.</summary>
     public Building_PhobosGasPipe? PipeAt(PlantPort port, IntVec3 middle, Rot4 rotation)
     {
-        PipePort place = PlaceOf(port, middle, rotation);
-        return Open(place.At, place.Faces) ? laid.GetValueOrDefault(place.Faces) : null;
+        PipePort place = PlaceOf(port, middle, rotation, port.gas);
+        return Meet(place.At, place.Faces) ? laid.GetValueOrDefault(place.Faces) : null;
     }
 
     // ---- Where a new piece may go ----
 
     /// <summary>The two gases a pipe here would bring together, or null.</summary>
-    public (PhobosGasDef one, PhobosGasDef other)? ClashAt(IntVec3 cell)
+    /// <param name="valve">How a valve would be turned, if it is one: it brings together only what lies at its ends.</param>
+    public (PhobosGasDef one, PhobosGasDef other)? ClashAt(IntVec3 cell, Rot4? valve = null)
     {
         if (dirty) Build();
         PipeCell here = Cell(cell);
         var gases = new List<string>();
+        bool Ends(PipeCell there) => valve is not { } turned || Building_PhobosGasValve.LiesAlong(turned, cell, Cell(there));
         for (int side = 0; side < 4; side++)
         {
+            if (!Ends(here.Beside(side))) continue;
             if (runOf.TryGetValue(here.Beside(side), out PipeRun? run) && Open(here, here.Beside(side))) gases.Add(run.Gas);
         }
         foreach (PipePort place in places)
         {
-            if (place.Faces == here) gases.Add(place.Gas);
+            if (place.Faces == here && Ends(place.At)) gases.Add(place.Gas);
         }
         return Named(PipeNetRule.WouldClash(gases));
     }
@@ -158,16 +191,19 @@ public sealed class MapComponent_PhobosGasPipes : MapComponent, ISteadyLook
     public (PhobosGasDef one, PhobosGasDef other)? ClashAt(IReadOnlyList<PlantPort> machine, IntVec3 middle, Rot4 rotation)
     {
         if (dirty) Build();
+        // A holder must find one gas, or none, at all its ports together.
+        var held = new List<string>();
         foreach (PlantPort port in machine)
         {
-            PipePort place = PlaceOf(port, middle, rotation);
+            PipePort place = PlaceOf(port, middle, rotation, port.gas);
+            if (port.gas == null && runOf.TryGetValue(place.Faces, out PipeRun? beside)) held.Add(beside.Gas);
             if (runOf.TryGetValue(place.Faces, out PipeRun? run) && Named(PipeNetRule.WouldClash(new[] { place.Gas, run.Gas })) is { } clash) return clash;
             foreach (PipePort other in places)
             {
                 if (other.At == place.Faces && other.Faces == place.At && Named(PipeNetRule.WouldClash(new[] { place.Gas, other.Gas })) is { } meeting) return meeting;
             }
         }
-        return null;
+        return Named(PipeNetRule.WouldClash(held));
     }
 
     static (PhobosGasDef, PhobosGasDef)? Named((string one, string other)? clash) => clash is { } found && Gas(found.one) is { } one && Gas(found.other) is { } other ? (one, other) : null;
@@ -185,12 +221,23 @@ public sealed class MapComponent_PhobosGasPipes : MapComponent, ISteadyLook
             sharing.Clear();
             foreach (int i in run.Ports)
             {
-                if (ports[i].machine.Run is { } plant) sharing.Add((plant.VesselOf(ports[i].port.vessel), ports[i].port.role));
+                if (ports[i].machine.Run is not { } plant) continue;
+                (ProcessVessel store, PortRole role) end = (plant.VesselOf(ports[i].port.vessel), ports[i].port.role);
+                // A holder joined to one run at two of its sides is still one holder.
+                if (!sharing.Contains(end)) sharing.Add(end);
             }
             if (PipeRunRule.Share(sharing) <= 0) continue;
             foreach (int i in run.Ports) ports[i].machine.Run?.Touch();
         }
+        // A holder that was empty is now for the gas that came, or the other way round.
+        foreach (CompPhobosPlant machine in machines)
+        {
+            if (machine.HeldGasChanged()) Changed();
+        }
     }
+
+    /// <summary>What a holder is for has changed.</summary>
+    public void GasChanged() => Changed();
 
     /// <summary>Whether a machine's port is joined to another port, by a pipe or straight.</summary>
     public bool IsJoined(CompPhobosPlant machine, PlantPort port)
@@ -215,7 +262,7 @@ public sealed class MapComponent_PhobosGasPipes : MapComponent, ISteadyLook
         CellRect view = Find.CameraDriver.CurrentViewRect;
         foreach ((CompPhobosPlant machine, PlantPort port) in ports)
         {
-            if (machine.parent.Spawned && view.Contains(machine.parent.Position)) PipeMarks.Draw(port, machine.parent.Position, machine.parent.Rotation);
+            if (machine.parent.Spawned && view.Contains(machine.parent.Position)) PipeMarks.Draw(port, machine.parent.Position, machine.parent.Rotation, machine.GasAt(port));
         }
         foreach (Building_PhobosGasPipe pipe in laid.Values)
         {

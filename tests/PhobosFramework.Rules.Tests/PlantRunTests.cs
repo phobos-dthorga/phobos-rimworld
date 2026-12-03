@@ -36,7 +36,7 @@ public class ShippedPlantTests
     [Fact]
     public void Every_plant_has_nothing_wrong_with_it()
     {
-        Assert.Equal(5, ShippedPlants.Plants.Count);
+        Assert.Equal(6, ShippedPlants.Plants.Count);
         Assert.All(ShippedPlants.Plants, plant => Assert.Empty(PlantCheck.Problems(plant.Value, Substance, Reaction).Select(problem => plant.Key + ": " + problem)));
     }
 
@@ -390,6 +390,44 @@ public class ShippedPlantTests
         }
         Assert.InRange(made, 8, 14);
         Assert.InRange(power, 4, 7);
+    }
+
+    /// <summary>
+    /// One converter takes hydrogen faster than one cell makes it, so a holder fills while the converter rests: here for two days, as for a new lining or a shut valve. Then the
+    /// cell rests, and the converter works on from the holder alone.
+    /// </summary>
+    [Fact]
+    public void A_gas_holder_lets_one_machine_rest_while_the_other_works()
+    {
+        double without = AmmoniaAfterTheCellStops(holder: false, out _), with = AmmoniaAfterTheCellStops(holder: true, out double kept);
+        Assert.InRange(kept, 700, 1500);
+        Assert.True(with > 4 * without, $"{with:0} mol of ammonia with a holder, {without:0} without");
+        // Three of hydrogen make two of ammonia; some goes off with the argon and some waits in the loop.
+        Assert.InRange(with, 0.6 * kept * 2 / 3, kept * 2 / 3 + 150);
+    }
+
+    static double AmmoniaAfterTheCellStops(bool holder, out double kept)
+    {
+        PlantRun cell = ShippedPlants.Make(Cell), tank = ShippedPlants.Make("PhobosPlant_GasHolder"), converter = ShippedPlants.Make(Converter);
+        ProcessVessel ammonia = converter.VesselOf("ammonia");
+        var pipe = new List<(ProcessVessel, PortRole)> { (cell.VesselOf("gas"), PortRole.Gives), (converter.VesselOf("hydrogen"), PortRole.Takes) };
+        if (holder) pipe.Add((tank.VesselOf("gas"), PortRole.Holds));
+        double made = 0;
+        kept = 0;
+        for (int look = 0; look < 120 / Look; look++)
+        {
+            bool filling = look * Look < 48;
+            Fill(cell, "water", "PhobosMatter_Water", 5500);
+            Fill(converter, "nitrogen", "PhobosMatter_Nitrogen", 49.4);
+            Fill(converter, "nitrogen", "PhobosMatter_Argon", 0.6);
+            Array.Clear(ammonia.Moles);
+            if (filling) cell.Advance(Look, PlantSpec.Kelvin(15), true);
+            else converter.Advance(Look, PlantSpec.Kelvin(15), true);
+            PipeRunRule.Share(pipe);
+            if (filling) kept = tank.VesselOf("gas").AllMoles();
+            else made += ammonia.AllMoles();
+        }
+        return made;
     }
 }
 

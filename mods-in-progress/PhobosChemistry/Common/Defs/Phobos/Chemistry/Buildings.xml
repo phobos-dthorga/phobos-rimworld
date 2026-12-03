@@ -192,4 +192,29 @@
       <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_UreaWorks</plant></li>
     </comps>
   </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_GasHolder</defName>
+    <label>gas holder</label>
+    <description>A wide steel tank between the machine that makes a gas and the machine that uses it, so that one can rest while the other works. It takes the first gas that comes along its pipe, and is then for that gas until it is empty. The gauge in its roof shows how full it is, in the colour of the gas.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/GasHolder</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.36,3.36)</drawSize>
+      <drawOffset>(0.003,0,-0.049)</drawOffset>
+    </graphicData>
+    <size>(3,3)</size>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <WorkToBuild>6000</WorkToBuild>
+      <Mass>500</Mass>
+    </statBases>
+    <costList><Steel>220</Steel><ComponentIndustrial>1</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_NitrogenFixing</li></researchPrerequisites>
+    <uiOrder>60</uiOrder>
+    <comps>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_GasHolder</plant></li>
+    </comps>
+  </ThingDef>
 </Defs>

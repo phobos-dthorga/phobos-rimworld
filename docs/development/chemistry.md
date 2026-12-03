@@ -110,10 +110,26 @@ by its gas**, over a pipe for each gas and over pipes whose gases can mix (3 Dec
 - **Pipes hold nothing.** The gas sits in the vessels and in a **gas holder**, a tank that evens out day and night. So a run saves nothing at all, and breaking one
   splits it cleanly. **There is no button to empty one** (Framework 0.425.0): with nothing in a pipe there is nothing to let out, and a run taken off its machines is free for another gas.
 - **No pressure and no flow along the pipe**: what is made is shared among those who want it, as power is. A long run costs steel, not speed. A simplification, on purpose.
-- **A valve** shuts part of a run, by hand or with the gas alarm (CH9).
+- **A valve** shuts part of a run, by hand (built) or with the gas alarm (CH9).
 - **A pipe under the floor**, as the game has hidden conduits, beside the ordinary one. Pipes pass under walls and doors.
 - **Built** (Framework 0.425.0) [code], and not yet seen in the game: the joining, the sharing, the colours, the marks while placing, two machines whose ports meet with no pipe
-  between them, and the pipe under the floor. **Left for later**: the gas holder, the valve, and leaks.
+  between them, and the pipe under the floor. **The holder and the valve followed** (0.432.0, below). **Left for later**: leaks.
+
+#### The gas holder and the valve
+
+Built in Framework 0.432.0, with the holder the owner picked. Figures are authored [A].
+
+| | What it does |
+| --- | --- |
+| **Gas holder** | A plant with one store of 1,500 mol and nothing at work in it: 3 kg of hydrogen (a little under three days of one cell), 42 kg of nitrogen, 66 kg of carbon dioxide or 25 kg of ammonia. 3 by 3 squares, a port in the middle of each side |
+| **What gas it is for** | None while it is empty. The first that comes makes it that gas's, at all four sides at once, so no second can be laid to it. Less than 0.05 mol left in it counts as empty |
+| **Letting it out** | A button, with a question first: all of it goes to the open air at once, harmlessly. A simplification, as a pipe's is; hydrogen and ammonia in the air are for the dangers (CH9) |
+| **Gauge** | Drawn behind the clear window in its roof, in the gas's colour |
+| **Gas valve** | One square of pipe with a lever. The game's own switch: somebody goes and turns it. Shut, it parts the run, and each side has a gas of its own. It joins pipes at its two ends only |
+
+- **One converter takes hydrogen faster than one cell makes it** [run], so beside a working converter a holder stays nearly empty: it held 30 mol in three days of a cell that rested at night. It fills
+  while the converter is being mended, heated or is switched off, or behind a shut valve. Filled for two days it then keeps the converter going with no cell at all.
+- **A holder and its users come to be as full as each other**, so a tenth left in the holder still keeps a tenth in the converter's inlet, which is enough for it to go on at full speed.
 - **The network's code is ours, in D'thorga Framework**, so Chemistry needs no other mod. Vanilla Expanded Framework's Pipe System was the other way; it would add a
   dependency. An adapter that lets its networks feed a vessel of ours (chemfuel, say) can come later.
 - **What a next game would need:** which pieces are joined and who shares what are game-free rules; a game brings its own map and pictures.

@@ -50,6 +50,9 @@ class PaintedLayerTests(unittest.TestCase):
         notched = cut_sheet.without(second, (0.5, 0.4, 0.5, 0.2))
         self.assertEqual((notched.getpixel((60, 40))[3], notched.getpixel((20, 40))[3]), (0, 255))
         self.assertEqual(cut_sheet.sized(first, 64, True).size, (64, 64))
+        # A valve with its lever up: the square's middle falls on its pipe, three quarters down.
+        valve = cut_sheet.sized(Image.new('RGBA', (100, 80), (90, 90, 92, 255)), 100, 160, 0.75)
+        self.assertEqual((valve.size, valve.getbbox()), ((160, 160), (30, 20, 130, 100)))
         self.assertIsNone(cut_sheet.objects(Image.new('RGBA', (100, 50), (0, 0, 0, 0)), 2, 1)[0])
 
     def test_what_lies_in_a_box_lifts_off_and_goes_back_as_it_was(self):

@@ -24,7 +24,9 @@ public static class ShippedPlants
     public static readonly Dictionary<string, SceneColour> Colours = new();
     /// <summary>For each gas of the pipes, everything that may come along in it.</summary>
     public static readonly Dictionary<string, List<string>> Gases = new();
-    /// <summary>For each plant, the stores that join a pipe, and which gas.</summary>
+    /// <summary>What each plant that shows anything on the map shows there.</summary>
+    public static readonly Dictionary<string, PlantMapSpec> Maps = new();
+    /// <summary>For each plant, the stores that join a pipe, and which gas; "" for a holder's, which takes any.</summary>
     public static readonly Dictionary<string, List<(string vessel, string gas, PortRole role)>> Ports = new();
     /// <summary>For each plant, its hatches and wells: the store, the substance and whether goods come out of it.</summary>
     public static readonly Dictionary<string, List<(string vessel, string substance, bool gives)>> Hatches = new();
@@ -64,12 +66,13 @@ public static class ShippedPlants
                 break;
             case "Phobos.Framework.Plants.PhobosPlantDef":
                 Plants[name] = Read<PlantSpec>(def.Element("plant")!);
-                Ports[name] = def.Elements("ports").Elements("li").Select(li => (li.Element("vessel")!.Value, li.Element("gas")!.Value, Enum.Parse<PortRole>(li.Element("role")!.Value))).ToList();
+                Ports[name] = def.Elements("ports").Elements("li").Select(li => (li.Element("vessel")!.Value, li.Element("gas")?.Value ?? "", Enum.Parse<PortRole>(li.Element("role")!.Value))).ToList();
                 Hatches[name] = def.Elements("hatches").Concat(def.Elements("wells")).Elements("li")
                     .Select(li => (li.Element("vessel")!.Value, li.Element("substance")!.Value, li.Element("gives")?.Value == "true")).ToList();
                 Services[name] = def.Elements("services").Elements("li")
                     .Select(li => (li.Element("part")!.Value, li.Element("coolVessel")?.Value ?? "", li.Element("whole")?.Value == "true")).ToList();
                 if (def.Element("view") is { } view) Views[name] = Read<PlantViewSpec>(view);
+                if (def.Element("map") is { } map) Maps[name] = Read<PlantMapSpec>(map);
                 break;
             case "Phobos.Framework.Plants.PhobosGasDef":
                 Gases[name] = def.Element("substances")!.Elements("li").Select(li => li.Value).ToList();

@@ -66,6 +66,8 @@ public class PhobosPlantDef : Def
     public PlantSpec plant = new();
     /// <summary>The live picture in the building's window; none, and the window has its figures alone.</summary>
     public PlantViewSpec view = new();
+    /// <summary>What the building shows on the map while it works (Framework 0.432.0).</summary>
+    public PlantMapSpec map = new();
     /// <summary>Where its stores join our gas pipes.</summary>
     public List<PlantPort> ports = new();
     /// <summary>Where people bring goods and take them away, and which stores fill themselves (Framework 0.426.0).</summary>
@@ -79,6 +81,7 @@ public class PhobosPlantDef : Def
         foreach (string error in base.ConfigErrors()) yield return error;
         foreach (string problem in PlantCheck.Problems(plant, PhobosSubstanceDef.FiguresOf, PhobosReactionDef.FiguresOf)) yield return problem;
         foreach (string problem in view.Problems(plant)) yield return problem;
+        foreach (string problem in map.Problems(plant)) yield return problem;
         foreach (string problem in hatches.SelectMany(hatch => hatch.ConfigErrors(plant))) yield return problem;
         foreach (string problem in wells.SelectMany(well => well.ConfigErrors(plant))) yield return problem;
         foreach (string problem in services.SelectMany(service => service.ConfigErrors(plant))) yield return problem;
@@ -90,7 +93,14 @@ public class PhobosPlantDef : Def
         {
             int vessel = plant.Vessel(port.vessel);
             if (vessel < 0 || !plant.vessels[vessel].store) yield return "a port is on " + port.vessel + ", which is no store of the plant";
-            if (port.gas == null) yield return "the port on " + port.vessel + " names no gas";
+            if (port.gas == null)
+            {
+                if (port.role != PortRole.Holds) yield return "the port on " + port.vessel + " names no gas, and only a holder's may";
+                else foreach (PhobosGasDef gas in DefDatabase<PhobosGasDef>.AllDefsListForReading)
+                {
+                    if (gas.substances.Any(name => !plant.substances.Contains(name))) yield return "the port on " + port.vessel + " takes any gas, but the plant does not know all that comes in " + gas.defName;
+                }
+            }
             // What comes along a pipe is kept by name, so a port that did not know a part of the gas would lose it.
             else if (port.gas.substances.FirstOrDefault(name => !plant.substances.Contains(name)) is { } unknown) yield return "the port on " + port.vessel + " joins " + port.gas.defName + ", but the plant has no " + unknown;
         }
@@ -127,6 +137,17 @@ public class PhobosGasDef : Def
     /// <summary>The defNames of everything that may come along with it: argon in the nitrogen.</summary>
     [NoTranslate] public List<string> substances = new();
 
+    /// <summary>The gas a store holds, by what is in it; null for an empty one.</summary>
+    public static PhobosGasDef? Of(ProcessVessel store)
+    {
+        if (!PipeNetRule.HoldsAnything(store)) return null;
+        foreach (PhobosGasDef gas in DefDatabase<PhobosGasDef>.AllDefsListForReading)
+        {
+            if (PipeNetRule.IsAll(store, gas.substances)) return gas;
+        }
+        return null;
+    }
+
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
@@ -142,6 +163,7 @@ public class PhobosGasDef : Def
 public class PlantPort
 {
     [NoTranslate] public string vessel = "";
+    /// <summary>The gas it is for. None, for a holder: it takes whatever comes while it is empty, and then is for the gas it holds (Framework 0.432.0).</summary>
     public PhobosGasDef? gas;
     public PortRole role;
     public IntVec2 cell;

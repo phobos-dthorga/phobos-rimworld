@@ -68,6 +68,37 @@ public class PipeNetRuleTests
     }
 
     [Fact]
+    public void A_shut_valve_parts_a_run_and_an_open_one_joins_it()
+    {
+        // The valve lies in the middle of a row, at 3.
+        bool shut = true;
+        bool Open(PipeCell a, PipeCell b) => !shut || (a.X != 3 && b.X != 3);
+        PipePort[] ports = { Port(0, 0, 1, "hydrogen"), Port(6, 0, 3, "") };
+        List<PipeRun> parted = PipeNetRule.Runs(Row(1, 5), ports, Open);
+        Assert.Equal(new[] { "", "", "hydrogen" }, parted.Select(run => run.Gas).OrderBy(gas => gas));
+        shut = false;
+        Assert.Equal("hydrogen", Assert.Single(PipeNetRule.Runs(Row(1, 5), ports, Open)).Gas);
+    }
+
+    [Fact]
+    public void A_holder_is_for_the_gas_in_it_and_for_any_once_it_is_empty_but_for_dregs()
+    {
+        PlantRun holder = ShippedPlants.Make("PhobosPlant_GasHolder");
+        ProcessVessel tank = holder.VesselOf("gas");
+        string? Held() => !PipeNetRule.HoldsAnything(tank) ? null : ShippedPlants.Gases.First(gas => PipeNetRule.IsAll(tank, gas.Value)).Key;
+        Assert.Null(Held());
+        tank.Moles[holder.SubstanceOf("PhobosMatter_Nitrogen")] = 40;
+        tank.Moles[holder.SubstanceOf("PhobosMatter_Argon")] = 0.5;
+        Assert.Equal("PhobosGas_Nitrogen", Held());
+        // Nearly emptied, and hydrogen let in over what the nitrogen left behind.
+        tank.Moles[holder.SubstanceOf("PhobosMatter_Nitrogen")] = 0.03;
+        tank.Moles[holder.SubstanceOf("PhobosMatter_Argon")] = 0.01;
+        Assert.Null(Held());
+        tank.Moles[holder.SubstanceOf("PhobosMatter_Hydrogen")] = 12;
+        Assert.Equal("PhobosGas_Hydrogen", Held());
+    }
+
+    [Fact]
     public void Only_two_different_gases_are_refused()
     {
         Assert.Null(PipeNetRule.WouldClash(new[] { "", "hydrogen", "hydrogen", "" }));
@@ -84,7 +115,8 @@ public class PipeNetRuleTests
             foreach ((string vessel, string gas, _) in ports)
             {
                 Assert.True(spec.vessels.Single(v => v.key == vessel).store, plant + ": " + vessel);
-                Assert.All(ShippedPlants.Gases[gas], substance => Assert.Contains(substance, spec.substances));
+                // A holder's port is for whatever comes, so its tank knows everything that may.
+                Assert.All(gas == "" ? ShippedPlants.Gases.Values.SelectMany(all => all) : ShippedPlants.Gases[gas], substance => Assert.Contains(substance, spec.substances));
             }
         }
     }

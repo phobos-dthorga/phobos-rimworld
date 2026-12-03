@@ -61,10 +61,17 @@ public class PlantSceneTests
     }
 
     [Fact]
-    public void Every_plant_has_its_picture_and_it_stays_a_few_hundred_pieces()
+    public void What_a_plant_shows_on_the_map_is_its_own()
     {
-        Assert.Equal(ShippedPlants.Plants.Keys.Order(), ShippedPlants.Views.Keys.Order());
-        foreach (string plant in ShippedPlants.Plants.Keys)
+        Assert.Contains("PhobosPlant_GasHolder", ShippedPlants.Maps.Keys);
+        Assert.All(ShippedPlants.Maps, map => Assert.Empty(map.Value.Problems(ShippedPlants.Plants[map.Key])));
+    }
+
+    [Fact]
+    public void Every_plant_with_anything_at_work_has_its_picture_and_it_stays_a_few_hundred_pieces()
+    {
+        Assert.Equal(ShippedPlants.Plants.Where(plant => plant.Value.devices.Count > 0).Select(plant => plant.Key).Order(), ShippedPlants.Views.Keys.Order());
+        foreach (string plant in ShippedPlants.Views.Keys)
         {
             PlantScene scene = Scene(AtWork(plant, 60), plant);
             for (int i = 0; i < 20; i++)

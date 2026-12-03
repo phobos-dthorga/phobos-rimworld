@@ -89,4 +89,64 @@
       <canBeDamagedByAttacks>false</canBeDamagedByAttacks>
     </building>
   </ThingDef>
+
+  <!-- Its picture is a pipe with the valve on it, a cell wide, in a square a quarter wider, so that the lever has room when it stands across. Shut is GasValve_Off. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosChemistry_GasValve</defName>
+    <label>gas valve</label>
+    <description>A valve in a gas pipe, with a lever somebody must go and turn. Open, the gas goes through it. Shut, it parts the pipe in two, so a store can be kept for later or two runs of one gas kept apart. It joins pipes only at its two ends, and it must lie in the open, where its lever can be reached.</description>
+    <thingClass>Phobos.Framework.Plants.Building_PhobosGasValve</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/GasValve</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Transparent</shaderType>
+      <drawSize>(1.25,1.25)</drawSize>
+      <damageData>
+        <rect>(0,0.35,1,0.3)</rect>
+      </damageData>
+    </graphicData>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <isInert>true</isInert>
+      <isEdifice>false</isEdifice>
+      <canLandGravshipOn>true</canLandGravshipOn>
+    </building>
+    <altitudeLayer>Conduits</altitudeLayer>
+    <passability>Standable</passability>
+    <drawerType>MapMeshOnly</drawerType>
+    <tickerType>Never</tickerType>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <designationCategory>PhobosChemistry_Architect</designationCategory>
+    <uiOrder>101</uiOrder>
+    <researchPrerequisites>
+      <li>PhobosResearch_NitrogenFixing</li>
+    </researchPrerequisites>
+    <placeWorkers>
+      <li>Phobos.Framework.Plants.PlaceWorker_PhobosGasPipe</li>
+    </placeWorkers>
+    <rotatable>true</rotatable>
+    <selectable>true</selectable>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <constructEffect>ConstructMetal</constructEffect>
+    <clearBuildingArea>false</clearBuildingArea>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToBuild>500</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <costList>
+      <Steel>15</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Flickable">
+        <commandTexture>Phobos/Chemistry/Things/GasValve</commandTexture>
+        <commandLabelKey>PhobosPipe_ValveLabel</commandLabelKey>
+        <commandDescKey>PhobosPipe_ValveDesc</commandDescKey>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

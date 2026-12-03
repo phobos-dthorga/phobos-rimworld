@@ -64,6 +64,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     List<string> switched = new();
 
     CompPowerTrader? power;
+    PlantMapLooks? looks;
     CompPhobosBuildingUpgrades? upgrades;
 
     public CompProperties_PhobosPlant Props => (CompProperties_PhobosPlant)props;
@@ -96,6 +97,38 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     public HistoryRing? History(int reading) => reading < histories.Length ? histories[reading] : null;
     /// <summary>What has happened to it, newest first.</summary>
     public readonly PlantLog Log = new();
+
+    // ---- A holder of any gas ----
+
+    PhobosGasDef? held;
+
+    /// <summary>It has ports for whatever gas comes: a holder.</summary>
+    public bool HoldsAnyGas => Ports.Any(port => port.gas == null);
+
+    /// <summary>The gas a port is for now: its own, or what its store holds.</summary>
+    public PhobosGasDef? GasAt(PlantPort port) => port.gas ?? (Run is { } plant ? PhobosGasDef.Of(plant.VesselOf(port.vessel)) : null);
+
+    /// <summary>Whether what a holder is for has changed since this was last asked.</summary>
+    public bool HeldGasChanged()
+    {
+        if (Ports.Count == 0 || Ports[0].gas != null) return false;
+        PhobosGasDef? now = GasAt(Ports[0]);
+        if (now == held) return false;
+        held = now;
+        return true;
+    }
+
+    /// <summary>Lets all a holder has go to the open air.</summary>
+    public void LetGasOut()
+    {
+        if (Run is not { } plant) return;
+        foreach (PlantPort port in Ports)
+        {
+            if (port.gas == null) Array.Clear(plant.VesselOf(port.vessel).Moles);
+        }
+        plant.Touch();
+        if (parent.Spawned && HeldGasChanged()) parent.Map.GetComponent<MapComponent_PhobosGasPipes>().GasChanged();
+    }
 
     void Build()
     {
@@ -161,6 +194,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         base.PostSpawnSetup(respawningAfterLoad);
         power = parent.GetComp<CompPowerTrader>();
         upgrades = parent.GetComp<CompPhobosBuildingUpgrades>();
+        looks = Props.plant is { map.looks.Count: > 0 } def ? new PlantMapLooks(this, def.map) : null;
         if (tried) Refit();
         // Packed up and set down again long after: whatever was hot is not, and no fire was kept in.
         if (lookedTick >= 0 && ElapsedRule.Hours(Find.TickManager.TicksGame, lookedTick, double.MaxValue) > MostHours) Run?.GoCold(SurroundingsKelvin());
@@ -275,23 +309,52 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         }
     }
 
+    public override void PostDraw()
+    {
+        base.PostDraw();
+        if (looks != null && Run is { } plant) looks.Draw(plant);
+    }
+
     public override void PostDrawExtraSelectionOverlays()
     {
         base.PostDrawExtraSelectionOverlays();
-        foreach (PlantPort port in Ports) PipeMarks.Draw(port, parent.Position, parent.Rotation);
+        foreach (PlantPort port in Ports) PipeMarks.Draw(port, parent.Position, parent.Rotation, GasAt(port));
     }
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
         if (parent.Faction != Faction.OfPlayer || Run == null) yield break;
-        yield return new Command_Action
+        if (HoldsAnyGas)
+        {
+            yield return new Command_Action
+            {
+                defaultLabel = "PhobosPipe_LetOut".Translate(),
+                defaultDesc = "PhobosPipe_LetOutDesc".Translate(),
+                icon = PlantPictures.LetOut,
+                Disabled = GasAt(Ports[0]) == null,
+                disabledReason = "PhobosPipe_HolderEmpty".Translate(),
+                action = () => Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("PhobosPipe_LetOutConfirm".Translate(HeldText().Named("HELD")), LetGasOut, destructive: true)),
+            };
+        }
+        // A holder has nothing at work to look into.
+        if (Props.plant!.plant.devices.Count > 0) yield return new Command_Action
         {
             defaultLabel = "PhobosPlant_Button".Translate(),
             defaultDesc = "PhobosPlant_ButtonDesc".Translate(),
             icon = PlantPictures.Button,
             action = () => Window_PhobosPlant.Toggle(this),
         };
+    }
+
+    /// <summary>What a holder has, as "12 kg of nitrogen, 40% full".</summary>
+    string HeldText()
+    {
+        if (Run is not { } plant || GasAt(Ports[0]) is not { } gas) return "PhobosPipe_HolderEmpty".Translate().Resolve();
+        ProcessVessel store = plant.VesselOf(Ports[0].vessel);
+        double kilograms = 0;
+        for (int i = 0; i < store.Moles.Length; i++) kilograms += store.Substances[i].Kilograms(store.Moles[i]);
+        return "PhobosPipe_HolderHolds".Translate(kilograms.ToString(kilograms < 10 ? "0.0" : "0").Named("KG"), gas.label.Named("GAS"), ((float)PlantReading.Full(store)).ToStringPercent().Named("FULL")).Resolve();
     }
 
     /// <summary>Each reading that is not as it should be, and whether somebody must light it.</summary>
@@ -311,7 +374,12 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         if (parent.Spawned && Ports.Count > 0)
         {
             MapComponent_PhobosGasPipes pipes = parent.Map.GetComponent<MapComponent_PhobosGasPipes>();
-            foreach (PlantPort port in Ports)
+            if (HoldsAnyGas)
+            {
+                text.AppendLine(HeldText().CapitalizeFirst());
+                if (!Ports.Any(port => pipes.IsJoined(this, port))) text.AppendLine("PhobosPipe_HolderUnjoined".Translate().Resolve());
+            }
+            else foreach (PlantPort port in Ports)
             {
                 if (!pipes.IsJoined(this, port)) text.AppendLine("PhobosPipe_Unjoined".Translate(plant.Spec.vessels[plant.Spec.Vessel(port.vessel)].label.CapitalizeFirst().Named("PORT")).Resolve());
             }

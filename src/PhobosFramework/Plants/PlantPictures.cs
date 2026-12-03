@@ -13,6 +13,9 @@ public static class PlantPictures
     /// <summary>The button that opens a plant's window.</summary>
     public static readonly Texture2D Button = ContentFinder<Texture2D>.Get("Phobos/Plants/Button", reportFailure: false) ?? BaseContent.BadTex;
 
+    /// <summary>The button that empties a gas holder.</summary>
+    public static readonly Texture2D LetOut = ContentFinder<Texture2D>.Get("Phobos/Plants/LetOut", reportFailure: false) ?? BaseContent.BadTex;
+
     static readonly Texture2D[] Pictures = Load();
 
     static Texture2D[] Load()

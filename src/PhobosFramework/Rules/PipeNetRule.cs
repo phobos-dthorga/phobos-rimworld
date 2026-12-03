@@ -89,6 +89,24 @@ public static class PipeNetRule
         return runs;
     }
 
+    /// <summary>Less than this in a store is nothing, moles: a litre or so, which the next gas sweeps out with it.</summary>
+    const double Dregs = 0.05;
+
+    public static bool HoldsAnything(ProcessVessel store) => store.AllMoles() > Dregs;
+
+    /// <summary>Whether all a store holds is of these substances, but for dregs.</summary>
+    public static bool IsAll(ProcessVessel store, IReadOnlyList<string> substances)
+    {
+        double others = 0;
+        for (int i = 0; i < store.Moles.Length; i++)
+        {
+            bool one = false;
+            for (int s = 0; s < substances.Count; s++) one |= substances[s] == store.Substances[i].Key;
+            if (!one) others += store.Moles[i];
+        }
+        return others <= Dregs;
+    }
+
     /// <summary>The first two different gases a new piece would bring together, or null where it may be laid.</summary>
     public static (string one, string other)? WouldClash(IEnumerable<string> gases)
     {

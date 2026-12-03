@@ -5,7 +5,7 @@
 art_plan.sheet is [columns, rows] and art_plan.pieces lists the objects left to right, top to bottom: each {"name", "ships_as", "size"} with its longer side in
 pixels, or null for one nobody wants. Colours are cut as painted_cutaway.py cuts them: white outside, and flat magenta spaces, become clear. White shut in by an object
 (a ring's hole) goes too, unless art_plan.white_goods is true, as for things that are white themselves. With "square": true a piece is centred in a square, as the
-game's items are; "clear" is a box, in shares of the piece, to leave out, where something of the machine lies over it. --to writes them all in a folder for looking at, with no records. The master is never changed.
+game's items are, or in a larger one of that many pixels; "middle" is how far down the piece, as a share, the square's middle falls (a valve's pipe, not its lever); "clear" is a box, in shares of the piece, to leave out, where something of the machine lies over it. --to writes them all in a folder for looking at, with no records. The master is never changed.
 """
 import argparse
 import datetime as _dt
@@ -55,14 +55,18 @@ def without(part, box):
     return part
 
 
-def sized(part, size, square):
-    """Shrunk premultiplied to its longer side, so no white bleeds into an edge; in a square if it is an item."""
+def sized(part, size, square, middle=0.5):
+    """Shrunk premultiplied to its longer side, so no white bleeds into an edge; in a square of that size, or of `square` pixels, if it wants one."""
     scale = min(1, size / max(part.size))
     part = part.convert('RGBa').resize([max(1, round(side * scale)) for side in part.size], Image.LANCZOS).convert('RGBA')
     if not square:
         return part
-    canvas = Image.new('RGBA', (size, size), (0, 0, 0, 0))
-    canvas.paste(part, ((size - part.width) // 2, (size - part.height) // 2))
+    side = size if square is True else square
+    canvas = Image.new('RGBA', (side, side), (0, 0, 0, 0))
+    top = (side - part.height) // 2 if middle == 0.5 else round(side / 2 - part.height * middle)
+    if top < 0 or top + part.height > side:
+        raise SystemExit(f'a piece {part.height} high does not fit a square of {side} with its middle at {middle}')
+    canvas.paste(part, ((side - part.width) // 2, top))
     return canvas
 
 
@@ -90,7 +94,7 @@ def main(argv=None):
             raise SystemExit(f'square {number} is empty, and should hold {piece["name"]}')
         if piece.get('clear'):
             part = without(part, piece['clear'])
-        picture = sized(part, piece['size'], piece.get('square', False))
+        picture = sized(part, piece['size'], piece.get('square', False), piece.get('middle', 0.5))
         if args.to:
             args.to.mkdir(parents=True, exist_ok=True)
             picture.save(args.to / (piece['name'] + '.png'))

@@ -16,6 +16,22 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.432.0] - 2026-12-04 - Draft
+
+A gas holder and a valve for the gas pipes of D'thorga Chemistry, which is being built. No building uses them yet. Not yet tested in game.
+
+### For modders
+
+- **A port that takes any gas** (role Holds, with no gas named), for a holder. Empty, it takes the first gas that comes; then it is for that gas until it is empty again. No second gas can be laid to its
+  other side, and it can be emptied into the open air by a button.
+- **A valve in a pipe** (Building_PhobosGasValve, with the game's own switch comp). Somebody goes and turns it. Shut, it parts the pipe in two, and it joins pipes only at its two ends.
+- **What a building shows on the map** (map, on the plant): first a gauge behind a clear window in its picture, as full as a vessel and in the colour of its gas.
+- A plant with nothing at work in it, as a holder is, needs no window and has no button for one.
+
+### Save compatibility
+
+Safe to add. A valve saves how it stands; a holder saves what it holds, as every plant does.
+
 ## [0.431.0] - 2026-12-04 - Draft
 
 What the machines of D'thorga Chemistry need to take upgrades, which is being built. No building uses it yet. Not yet tested in game.

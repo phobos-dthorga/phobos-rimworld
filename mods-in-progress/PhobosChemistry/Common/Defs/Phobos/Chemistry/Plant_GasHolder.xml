@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The gas holder: one store and four ways into it. It knows everything our gases may have in them, takes the first that comes, and is then for that one until it is empty
+       (Framework's ports with no gas). Its size is authored: 1,500 mol is a little under three days of what one hydrogen cell makes, or 25 kg of ammonia. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_GasHolder</defName>
+    <label>gas holder</label>
+    <description>A tank for one gas, between the machine that makes it and the machine that uses it.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Hydrogen</li>
+        <li>PhobosMatter_Nitrogen</li>
+        <li>PhobosMatter_Argon</li>
+        <li>PhobosMatter_Oxygen</li>
+        <li>PhobosMatter_CarbonDioxide</li>
+        <li>PhobosMatter_LiquidAmmonia</li>
+      </substances>
+      <vessels>
+        <li><key>gas</key><label>tank</label><litres>4000</litres><store>true</store><room>1500</room></li>
+      </vessels>
+    </plant>
+    <map>
+      <looks>
+        <li><kind>Gauge</kind><vessel>gas</vessel><box><x>150</x><y>322</y><w>210</w><h>24</h></box></li>
+      </looks>
+    </map>
+    <ports>
+      <li><vessel>gas</vessel><role>Holds</role><cell>(1,0)</cell><side>East</side></li>
+      <li><vessel>gas</vessel><role>Holds</role><cell>(-1,0)</cell><side>West</side></li>
+      <li><vessel>gas</vessel><role>Holds</role><cell>(0,1)</cell><side>North</side></li>
+      <li><vessel>gas</vessel><role>Holds</role><cell>(0,-1)</cell><side>South</side></li>
+    </ports>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

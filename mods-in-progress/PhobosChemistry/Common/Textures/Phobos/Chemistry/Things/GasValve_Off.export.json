@@ -1,13 +1,13 @@
 {
-  "target": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/GasValve_Open.png",
+  "target": "mods-in-progress/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/GasValve_Off.png",
   "source": "assets/phobos-chemistry/generated/upgrade-pieces-map/upgrade-pieces-map-2.png",
   "source_sha256": "ca52a6029f9a599379ef95300765563490ff0dc040bcc85475686cbb18575cd3",
-  "target_sha256": "70dad76d5fb771b03e391e4b3c4c37d9c86a7465dea1fcf344ec81be2e369b14",
+  "target_sha256": "2b3f0be7d3025c7c86efde6728b691aee8a7609357058d706ce39ca0230e0098",
   "size": [
-    128,
-    49
+    160,
+    160
   ],
-  "square": 7,
-  "date": "2026-12-04T02:05:30",
+  "square": 8,
+  "date": "2026-12-04T02:31:07",
   "tool": "cut_sheet.py: one object of a sheet, by colour alone"
 }

@@ -67,5 +67,14 @@
   <PhobosPipe_Unfed>Joined to no machine</PhobosPipe_Unfed>
   <PhobosPipe_Clash>{ONE} and {OTHER} meet here, so nothing flows. Take out a piece between them.</PhobosPipe_Clash>
   <PhobosPipe_WouldJoin>This would join {ONE} to {OTHER}.</PhobosPipe_WouldJoin>
+  <PhobosPipe_ValveLabel>Open</PhobosPipe_ValveLabel>
+  <PhobosPipe_ValveDesc>Whether gas goes through. Somebody goes to turn it. Shut, it parts the pipe in two, and each side may carry a gas of its own.</PhobosPipe_ValveDesc>
+  <PhobosPipe_ValveShut>Shut</PhobosPipe_ValveShut>
+  <PhobosPipe_HolderHolds>{KG} kg of {GAS}, {FULL} full</PhobosPipe_HolderHolds>
+  <PhobosPipe_HolderEmpty>empty</PhobosPipe_HolderEmpty>
+  <PhobosPipe_HolderUnjoined>Joined to no machine</PhobosPipe_HolderUnjoined>
+  <PhobosPipe_LetOut>Let the gas out</PhobosPipe_LetOut>
+  <PhobosPipe_LetOutDesc>Let everything in it go to the open air, so that it can take another gas.</PhobosPipe_LetOutDesc>
+  <PhobosPipe_LetOutConfirm>It holds {HELD}. Let it all go?</PhobosPipe_LetOutConfirm>
   <PhobosPipe_Unjoined>{PORT}: joined to nothing</PhobosPipe_Unjoined>
 </LanguageData>

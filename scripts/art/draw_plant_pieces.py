@@ -265,10 +265,28 @@ def button():
     return big.resize((shapes.SIZE, shapes.SIZE), Image.LANCZOS)
 
 
+def let_out():
+    """The button that empties a gas holder: a tank with gas leaving the short vent pipe on its top."""
+    big, d = shapes.canvas()
+    s = shapes.SCALE
+    puffs = ((86, 34, 15, 225), (104, 22, 12, 205), (72, 18, 11, 240))
+    for edge in (3, 0):
+        for x, y, r, shade in puffs:
+            r += edge
+            d.ellipse(((x - r) * s, (y - r) * s, (x + r) * s, (y + r) * s), fill=shapes.OUTLINE if edge else (shade, shade + 5, shade + 10, 255))
+    d.rectangle((68 * s, 46 * s, 88 * s, 76 * s), fill=shapes.OUTLINE)
+    d.rectangle((72 * s, 50 * s, 84 * s, 76 * s), fill=(150, 154, 160, 255))
+    d.rounded_rectangle((12 * s, 66 * s, 106 * s, 122 * s), radius=18 * s, fill=shapes.OUTLINE)
+    d.rounded_rectangle((17 * s, 71 * s, 101 * s, 117 * s), radius=14 * s, fill=(206, 204, 194, 255))
+    d.rounded_rectangle((30 * s, 88 * s, 88 * s, 102 * s), radius=6 * s, fill=shapes.OUTLINE)
+    d.rectangle((35 * s, 92 * s, 52 * s, 98 * s), fill=(214, 112, 52, 255))
+    return big.resize((shapes.SIZE, shapes.SIZE), Image.LANCZOS)
+
+
 PIECES = {
     'GlowUp': glow_up, 'GlowRound': glow_round, 'Lump1': lambda: lump(21), 'Lump2': lambda: lump(34), 'Lump3': lambda: lump(57), 'Lump4': lambda: lump(90), 'Log': log,
     'Flame1': lambda: flame(2), 'Flame2': lambda: flame(8), 'Puff': puff, 'Bubble': bubble, 'Mark': mark, 'Wheel': wheel, 'Grain': grain, 'Frost': frost, 'Crack': crack,
-    'Ripple': ripple, 'Atom': atom, 'Ring': ring, 'Button': button, 'Port': port,
+    'Ripple': ripple, 'Atom': atom, 'Ring': ring, 'Button': button, 'Port': port, 'LetOut': let_out,
 }
 
 
@@ -281,7 +299,7 @@ def main(argv=None):
         path = args.out / f'{name}.png'
         draw().save(path, optimize=True)
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        use = 'The button that opens a plant\'s window.' if name == 'Button' else 'The mark of a port of a machine, while pipes are laid.' if name == 'Port' else 'One of the little pictures a plant\'s live window is made of, tinted by the game.'
+        use = 'The button that opens a plant\'s window.' if name == 'Button' else 'The button that lets the gas out of a holder.' if name == 'LetOut' else 'The mark of a port of a machine, while pipes are laid.' if name == 'Port' else 'One of the little pictures a plant\'s live window is made of, tinted by the game.'
         text = (f'# {name}\n\nDrawn by `scripts/art/draw_plant_pieces.py`, every shape from that script: no AI and no other picture. {use}\n\n'
                 f'- `{path.name}`: SHA-256 `{digest}`\n')
         art_paths.record_path(path.with_name(name + '.record.md')).write_text(text, encoding='utf-8')

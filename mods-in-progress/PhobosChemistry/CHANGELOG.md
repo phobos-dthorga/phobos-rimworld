@@ -19,6 +19,8 @@ record preparation, not Steam publication.
 - **Six upgrades, each one seen on its machine and in its window.** For the kiln a firebrick coat (a third less wood for the same lime) and a flue heater (half the wood). For the hydrogen cell a second
   stack (twice the hydrogen, for twice the power). For the ammonia converter a refrigerator on its cold side (a third more ammonia) and a longer iron bed (a seventh more), both only where there is
   hydrogen to spare, and a gas recovery pack (a fifth more ammonia when the purge is wide open and hydrogen is scarce). Not yet tested in game.
+- **A gas holder and a gas valve.** The holder is a tank of 3 by 3 squares with a pipe to each side: it takes one gas, about three days of what one hydrogen cell makes, and its gauge shows how full it is,
+  in the colour of the gas. It fills while the machine that uses the gas rests, or while a valve keeps it shut off. The valve has a lever somebody must go and turn. Not yet tested in game.
 
 ### Changed
 
