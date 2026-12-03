@@ -1,7 +1,7 @@
 # Working boats: the sea as a place to go and a trade (3 Dec 2026)
 
-**Status (3 Dec 2026):** design only. The owner answered the first eight cards the same day ([below](#cards-for-the-owner)); the record follows those answers,
-and six new cards wait. Each slice waits for the owner's word. Nothing here is tested in game.
+**Status (3 Dec 2026):** design only. The owner answered the first fourteen cards the same day ([below](#cards-for-the-owner)); the record follows those
+answers, and three new cards wait. Each slice waits for the owner's word. Nothing here is tested in game.
 
 **Where it came from:** the agent's suggestion of 3 Dec 2026, to which the owner said yes: "Working boats, on the surface rather than submarines. Think ferries,
 a small cargo coaster, a salvage tug, harbours, lighthouses and marine radio. Weather and waves would matter, and you'd never quite know what you'd find out
@@ -16,16 +16,19 @@ before a figure is used; **[C]** general knowledge, unsourced.
 
 - **The harbour comes first** [O]: a jetty that moors any boat, boats that stay where they are left, and a board that shows the sea outside. The sea cannot hurt
   anyone in that slice.
-- **Then the large workboat is the hero** [O: "A properly LARGE workboat"]. The lean is **9 by 25 cells**, four times the area of anything we have made, with a
+- **Then the large workboat is the hero** [O: "A properly LARGE workboat"]: **9 by 25 cells** [O], four times the area of anything we have made, with a
   laboratory, a radio room and other containers in places on her deck. [Her own part](#part-nine-the-large-workboat-wb29-wb34-to-wb39).
-- **Her rooms can be closed at any time** [O], and her work goes on without them. **What an open room costs has never been measured**, and neither has a hull
-  this size finding its way. Both are measured before a picture is bought.
+- **Her rooms can be closed at any time** [O], and her work goes on without them. They open only when the player opens them [O]. **What an open room costs has
+  never been measured.**
+- **Ships of her size do sail, in other mods** (read on the owner's pointer). They stand on **Vehicle Map Framework**, whose decks are maps that **always run
+  and cannot be closed**. So the lean is still rooms of our own, with nothing else needed ([weighed](#vehicle-map-framework-weighed)).
+- **Put right in this revision:** "no boat near this size exists" was true only of the mods on the owner's disk; and finding a way costs a large hull **no more
+  for each step** than a small one, because the path finder first read for this record is not the one Vehicle Framework uses.
 - **The sea is dangerous from the start** [O: "Everything on"]: boats and people can be lost. It always comes as a chain with warnings and choices, never as one
   roll. Switches stay, and begin on.
 - **A sinking is ours** [O], in place of Vehicle Framework's. Read again, its drowning roll drowns nobody: **the first draft of this record was wrong about
   that**. [The new one](#part-four-a-sinking-of-our-own-wb40-to-wb44).
-- **The sea is empty today.** No event in the game can happen to a caravan out at sea, and a map opened there comes out as **sand** [code]. Everything found out
-  there must be ours.
+- **The sea is empty without such mods.** No event in the game can happen to a caravan out at sea, and a map opened there comes out as **sand** [code].
 - **The boats already there serve first.** Vanilla Vehicles Expanded's **Dinghy** and **Trawler** cross oceans now, and our engines, marine radio, galley,
   halts, contracts and breakdowns work on them.
 - **One rule carries the whole idea: the waves.** Each sea tile has a wind and a wave height at each hour, worked out and never saved. Every boat has a wave
@@ -42,18 +45,26 @@ before a figure is used; **[C]** general knowledge, unsourced.
 | Mod | State | What it gives | What it leaves |
 | --- | --- | --- | --- |
 | [Vanilla Vehicles Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3014906877) (active) | 1.7, updated 14 Nov 2026 | **Two boats**: the **Dinghy** (2 x 4 cells, cargo 250) and the **Trawler** (2 x 5, cargo 750, **one driver and one passenger**) [Defs]. Its author, 26 Oct 2026: "I have no plans for more boats at the moment, simply because they have very niche uses as almost no maps player pick have bodies of water" | Everything round the boat: harbour, work, weather, finds |
-| [Alpha Vehicles - Age of Sail](https://steamcommunity.com/sharedfiles/filedetails/?id=3177395100) | 1.7, 14 Oct 2026 | Nine sailing ships | Modern boats, traders by sea. 15 Nov 2026: "Boats don't work anymore - when drafted they can't move anywhere on ocean tiles" [players] |
-| [Boats (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=3017479589) | 1.7, 16 Nov 2026 | Galleon, caravel, paddle steamer, fishing boat, rowing boat | Crews report being unable to get ashore or leave a map [players] |
-| [Fishing Boats (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=2932093144) | 1.7, 16 Nov 2026 | A sailing boat, a launch, harbour decorations | "Couldn't find a way to park the boat and continue on foot" [players] |
+| [Age of Sail](https://steamcommunity.com/sharedfiles/filedetails/?id=3177395100), [Boats (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=3017479589), [Fishing Boats (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=2932093144) | 1.7, Oct and Nov 2026 | Sailing ships, a paddle steamer, rowing and fishing boats, harbour decorations | Modern boats, work, weather. 15 Nov 2026, Age of Sail: "Boats don't work anymore - when drafted they can't move anywhere on ocean tiles"; crews of the others report being unable to get ashore or park [players] |
 | [RimShips](https://steamcommunity.com/sharedfiles/filedetails/?id=3689132119) (subscribed, switched off) | 1.7, 2 Dec 2026; needs Odyssey | **Ships you build and walk about on**, like a gravship: sea maps, fleets, docking at coastal towns | Says itself that it is mostly made by AI, with stand-in art, and to save before using any feature |
+| [Map Vehicles - Ocean Expansion](https://steamcommunity.com/sharedfiles/filedetails/?id=3842174841) (not subscribed) | 1.7 only, 1 Dec 2026; 12,166 subscribers; needs Vehicle Map Framework | **Wooden ships you walk on and build on**, up to 16 x 16, and a raft to 25 x 25. A lookout finds **castaways, wrecks, islands, a sea base**; sea traders; **attacks by boats and sea beasts**; **maps at sea that are water, not sand** [code, Defs] | Waves, limits, harbours, towing, rescue by radio, modern boats, and anything for Vehicle Framework's ordinary boats |
+| [Ocean Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3837470494) and [its vehicles](https://steamcommunity.com/sharedfiles/filedetails/?id=3847523765) (the owner's pointer, not subscribed) | 1.7, 2 and 1 Dec 2026; 3,879 and 1,337 subscribers; the ships need Vehicle Map Framework | **A colony on the sea floor.** Its vehicles add submarines, wooden ships and **steel warships you live on**, mooring at its own sea base, and **sea battles** with boarding (a switch) [S: its pages] | The same. **Other mods' boats do not work with it: "Not for now"** (its author) |
 | [RimWorld: Waves](https://steamcommunity.com/sharedfiles/filedetails/?id=3831078430) and [Living Waters](https://steamcommunity.com/sharedfiles/filedetails/?id=3834245888) (both active) | 1.7, 26 Nov 2026 for Waves | Waves: surf on the beach, and **swimming in deep water, with tiredness, cold and drowning** ([more](#what-rimworld-waves-already-does)). Living Waters: the look and sound of fresh water. Both **on a map** only | Nothing happens on a world-map trip. 22 Nov 2026, Waves: "Issue with VF and boats ... 10 jobs in one tick error" [players] |
 | Vanilla Fishing Expanded, Electrofishing, Fishing Is Fun (active) | Active in the owner's 1.7 game | Fishing from the shore, or by a powered machine | Boats |
 
-**The gaps, then:** nobody gives **waves that matter, anything to find at sea, salvage, ferries, a harbour you build, a lighthouse, or a modern working boat**.
-Among the owner's 389 active mods there is no jetty, dock, mooring, buoy or lighthouse building at all [Defs].
+**The gaps, then:** nobody gives **waves that matter, salvage for a reward, passage, a harbour you build on your own coast, a lighthouse, a call for help that
+is answered, or a modern working boat**. Among the owner's 389 active mods there is no jetty, dock, mooring, buoy or lighthouse building at all [Defs].
 
-**The proof that a sea map can work** is in an active mod: The Dead Man's Switch - Expedition has a **sea platform** and a **sea launch station**, each with a
-map generator of its own [Defs].
+**Our rows against theirs**, so that nothing is made twice. No tie-in is needed for either: our finds ask only whether a boat convoy is at sea.
+
+| Row | Ocean Expansion | Ocean Overhaul and its vehicles | Ours |
+| --- | --- | --- | --- |
+| **Passage** (WB18) | No | No | **Ours alone** |
+| **Finds** (WB4 to WB6) | Castaway, wreck, island, sea base: quests with a map to walk and often a fight | Wrecks and dead stations on the sea floor | **Kept**: a choice in a window, for any boat, with no map |
+| **Harbour** (WB16, WB17) | Rings and gangplanks between ships | Mooring at its own sea base only | **Ours alone**, on your own coast |
+| **Maps at sea** (WB7) | **Done there, and better than a first try of ours** | The sea floor | **Better left to them.** Ours stays last, perhaps never (card 17) |
+| **Battles** | Boats and sea beasts, about every four days out [Defs] | Enemy ships that fight and board | **Left to them.** Ours are only strangers who ask, switched off |
+| **Salvage** (WB13 to WB15) | A wreck's goods are taken by hand | Goods from the sea floor | **Ours alone**: the tow, the reward, the work from above |
 
 ### What boats can and cannot do now
 
@@ -66,8 +77,8 @@ map generator of its own [Defs].
 | **Trading** | **A crewed boat can trade at a coastal town.** It cannot attack one while it lies there | `Patch_CaravanHandling`, `Patch_Gizmos.NoAttackSettlementWhenDocked` [code] |
 | **Going ashore** | On a coast the crew can leave the boat as a place on the world map. **It is gone, cargo and all, after 15 to 30 days** | `StashedVehicle.Create` [code] |
 | **Leaving a boat at sea** | **Refused.** A boat out of fuel or broken at sea has no way out today, so far as the code shows [inferred] | The command is off where a tile is impassable on foot [code] |
-| **Events at sea** | **None.** Ambush, demand for goods, meeting another caravan: each lists the biomes it may happen in, and neither Ocean nor Lake is on any list | `StorytellerComp_CategoryIndividualMTBByBiome`, the incident Defs [code] |
-| **A map out at sea** | The Ocean biome has no ground of its own, so the generator logs an error and lays **sand**. Players saw exactly that [players] | `MapGenUtility.TerrainFrom` [code] |
+| **Events at sea** | **None in the game**: ambush, demand for goods, meeting another caravan each list the biomes they may happen in, and neither Ocean nor Lake is on any list. Ocean Expansion adds its own | `StorytellerComp_CategoryIndividualMTBByBiome`, the incident Defs [code] |
+| **A map out at sea** | The Ocean biome has no ground of its own, so the generator logs an error and lays **sand**, as players saw [players]. Ocean Expansion gives it water [Defs], and the active Dead Man's Switch - Expedition has sea platforms with map generators of their own [Defs] | `MapGenUtility.TerrainFrom` [code] |
 | **Weather at sea** | None. The world map has no weather; boats only get slower in winter | `WinterPathingHelper` [code] |
 | **Fishing from a boat** | Written (`FishingTracker`, `WorkGiver_FishWithVehicle`), and **on only in Vehicle Framework's test builds**. So Vanilla Vehicles Expanded's `<fishing>true</fishing>` does nothing yet | `FeatureFlags.InitDefault` [code] |
 | **Raiders by boat** | Off in the same way | The same flags [code] |
@@ -98,7 +109,7 @@ shore** [code].
 | **Townsfolk who help and move cargo, called by radio** | [Town help](town-help-by-radio.md) | A harbour town is one of them with a quay |
 
 **One gap of ours:** "what is lost stays" puts a lost convoy where it stopped. For a **boat** that is a water tile, so the small map opened there would be sand
-[inferred from the code, not tried]. WB7 is the cure; until then the place should be the nearest coast.
+[inferred from the code, not tried]. The place should be the nearest coast.
 
 ## The four questions, for the whole
 
@@ -155,9 +166,8 @@ working boats is a simplification [A].
 | Up to a quarter over | 45% | Heavy weather, WB8, about 12% a tile |
 | More | 25% | Heavy weather, about 30% a tile. The pane says it in red before she leaves |
 
-**This is not drag.** Vehicles have a rule against air and water resistance ("no drag or aerodynamics", owner, 13 Nov 2026). Waves slow a boat as a bad road
-slows a truck, because the skipper eases off. No fitting, upgrade or load changes her speed this way; load moves only what she can safely meet. It joins the
-speed caps a convoy already combines (`CaravanRules.CombineCaps`) [code].
+**This is not drag** ("no drag or aerodynamics", owner, 13 Nov 2026). Waves slow a boat as a bad road slows a truck, because the skipper eases off. No fitting,
+upgrade or load changes her speed this way. It joins the speed caps a convoy already combines (`CaravanRules.CombineCaps`) [code].
 
 **Who reads the sea.** Anyone sees the sea where they are. The hours ahead use the [weather station's honest odds](weather-station.md#honest-odds-wx1): a
 barometer sees the next change, a full station a day or two. **Here the forecast can be truly right or wrong, because the sea has a real future to read.**
@@ -169,7 +179,7 @@ barometer sees the next change, a full station a day or two. **Here the forecast
 | WB4 | **Finds at sea** | Entering a sea tile may bring something into sight. A window says what is seen, what can be done and the odds of each | **Lets** a trade run become a story. **Stops** nothing: sailing on is always there and costs nothing. **Changes** whether you leave fuel and room to spare. **Noticed by** whoever owned it, the crew's memories, the logbook | C# for the window (the ambush one's shape) and a Def for each find; text | Low: every risk is in a choice with its odds shown |
 | WB5 | **Somebody in the water** | A raft, a hull turned over, a light waved at night. Always a real person, with a faction, a past and wounds | **Lets** a life be saved with nothing to gain. **Changes** whether a seat is left free. **Noticed by** their people, the crew, and the crew again if you sail past | C#, the game's own person makers | Low |
 | WB6 | **Islands** | Land tiles with water all round them, which the world already has, become places: smoke, a wreck on the sand, a castaway, an old harbour, good fishing, nothing at all | **Lets** boats reach what no truck can. **Changes** the world map: it has corners now. **Noticed by** Odyssey's own island and harbour places, whose maps these are | C# to find them, site Defs, the game's map generators | As the game's own sites |
-| WB7 | **A map out at sea** | For a ship worth boarding: a small map of deep water with one hull in it, by a generator of ours | **Lets** people walk a listing deck. **Stops** the sand. **Noticed by** the boat alongside | The **dearest** row: C# generator, hull layouts, pictures | Moderate, and only in some hulls |
+| WB7 | **A map out at sea** | For a ship worth boarding: a small map of deep water with one hull in it, by a generator of ours | **Lets** people walk a listing deck. **Stops** the sand. **Noticed by** the boat alongside | The **dearest** row: C# generator, hull layouts, pictures | Moderate. **Last, if at all**: Ocean Expansion has it (card 17) |
 
 **Finds for the first slice [A].** About one every four days at sea; a setting makes that Off, Rare, Normal or Often.
 
@@ -212,7 +222,7 @@ starts off:
 | **Heavy weather harms boats** | On | Moderate: some cargo, some parts, warned by the pane before and at each step |
 | **Boats and people can be lost at sea** | **On [O]** | High: a whole boat at once, perhaps with people. Off, a boat past the last link is left adrift and leaking, and can always be mended or fetched; and a boat sunk on a map follows Vehicle Framework's rules |
 | **Boats can run aground** | On | Low: a few hours |
-| **Armed strangers at sea** | **Off** | High: goods at once, from a boat with nowhere to go. **How the agent read the owner:** the question was about the sea's own danger, so "Everything on" covers weather, grounding and loss. Strangers with guns are another thing and come much later. Card 14 asks, so this can be put right in a word |
+| **Armed strangers at sea** | **Off [O]** | High: goods at once, from a boat with nowhere to go. "A switch that starts off" (card 14); and they come much later |
 
 **What "on from the start" asks of the build:** nothing that can sink a boat goes into the game before the whole way out of it does: the warnings, the pumps,
 the raft, the people in the water, and somebody to fetch them. That is why [slice 2b](#an-order-of-slices-agents-default) is one piece.
@@ -224,28 +234,18 @@ ours.
 
 ### What happens today, read again
 
-**The first draft of this record was wrong about it.** It said a healthy person drowns 35 times in 100. The roll is there, but **nobody dies of it** [code, not
-tried in game]:
-
-1. A boat that loses her last hull point over deep water rolls for each person aboard. The roll favours the badly hurt, which looks upside down.
-2. Whoever "drowns" only has their name put in a letter. Whoever does not is put out of the boat at once.
-3. The boat is then removed, and its removal **puts out everyone still aboard**: those who "drowned".
-4. Each is set on a cell they can stand on beside the hull. If there is none, the game moves them to the nearest it can find within about 80 cells. **If it
-   finds none at all, it deletes them, with an error.**
-5. The boat and her cargo are gone. No wreck is left. The two letters that can follow look swapped.
-
-**On the world map a boat cannot sink at all**: her death is simply not handled there. So today a sinking is a jump ashore with a frightening letter. That is
-kinder than ours, and tells no story.
+**The first draft said a healthy person drowns 35 times in 100. The roll is there, but nobody dies of it** [code, not tried in game]. Over deep water a lost
+boat rolls for each person, and whoever "drowns" only has their name put in a letter. Her removal then puts everybody out onto the nearest cell they can stand
+on, within about 80 cells; **if there is none, they are deleted, with an error**. Boat and cargo are gone, with no wreck. **On the world map a boat cannot sink
+at all.** So a sinking today is a jump ashore with a frightening letter: kinder than ours, and it tells no story.
 
 ### What RimWorld: Waves already does
 
 [RimWorld: Waves](https://steamcommunity.com/sharedfiles/filedetails/?id=3831078430) (Patrick Schwarzer), active in the owner's game, is more than surf.
 **Colonists, their animals and mechs can swim in deep water.** They tire, they chill by the water's temperature, and **someone helpless in deep water drowns in
-one game hour**, with an alert, while others can swim out to fetch them; the helpless drift towards shore. It offers other mods a way to say that somebody is
-kept afloat, or is insulated [its published API and Defs, read].
-
-**So we do not write a second swimming.** On a map with Waves, our sinking puts people in the water and Waves carries on from there, with our jackets, suits and
-raft told to it by its own API. Without Waves, or on the world map, a small rule of ours does the work.
+one game hour**, with an alert, while others can swim out to fetch them. Other mods can tell it that somebody is kept afloat, or is insulated [its published API
+and Defs, read]. **So we do not write a second swimming**: with Waves, ours puts people in the water and tells it about jackets, suits and the raft. Without it,
+or on the world map, a small rule of ours does the work.
 
 ### The chain
 
@@ -260,9 +260,7 @@ flowchart TD
     Leave -->|jackets or suits| Afloat[In the water, held up: hours]
     Leave -->|nothing ready| Swim[In the water, swimming: minutes]
     Swim -->|something that floats| Afloat
-    Raft --> Fetch[Fetched, or ashore]
-    Afloat --> Fetch
-    Swim --> Fetch
+    Raft & Afloat & Swim --> Fetch[Fetched, or ashore]
     Fetch --> After[Warmed slowly, and watched for a day]
 ```
 
@@ -298,7 +296,7 @@ Transport Canada's *Survival in Cold Waters* (2003) names **four stages**, and s
 | Matter | How |
 | --- | --- |
 | **Before its sinking, not after it** | Vehicle Framework kills a vehicle in one method, which ours already watches and no other active mod changes [code]. On a boat afloat, our check there turns the last hit into WB40 and tells the method not to run. When the water wins, **our own ending** takes the people off, leaves the floating cargo and the mark, and only then removes an empty boat. Its roll has nobody to ask, and its letter is never written |
-| **Whose boats** | Any boat, from any mod and any faction. A Def can be opted out. Submersibles are left out |
+| **Whose boats** | Any boat, from any mod and any faction. A Def can be opted out. Left out: submersibles, and ships made with Vehicle Map Framework, which have an ending of their own ([there](#vehicle-map-framework-weighed)) |
 | **The switch off** | Nothing changed: Vehicle Framework's way, to the letter |
 | **Where people stand** | Without Waves nobody can stand in deep water. They are held by a thing that floats: the raft, a hatch cover, the boat's own planks. It drifts shorewards and a boat can reach it. There is always one, so **nobody is ever deleted for want of a cell** |
 | **What we must then do ourselves** | The losses in the game's records, the group's loss of a member, the storyteller's notice of a loss. Small, and each needs a test |
@@ -314,10 +312,10 @@ Transport Canada's *Survival in Cold Waters* (2003) names **four stages**, and s
 | WB14 | **The reward** | Bring in somebody's boat and they owe you a share; bring in nothing and they owe you nothing | **Lets** a trade exist on skill and nerve. **Changes** whether you go out in bad weather, because danger pays. **Noticed by** the owner's faction: goodwill, or a grudge if you keep her | A rule of one page, with tests | None |
 | WB15 | **Off the bottom** | A wreck you marked is worked from above: a grab and a winch, days of it, in calm seas only | **Lets** a mark in the logbook be a season's plan. **Noticed by** other salvors, if you take too long | A halt job with a store that runs down | Low |
 
-**How the reward is worked out** is real law and makes a better game than a price list. The International Convention on Salvage of 1989 says [S]:
-**no useful result, no pay** (article 12); what counts is the value saved, the danger, the skill, the time, the risks, how quickly you came and the gear you kept
-ready, and never more than was saved (article 13); **people owe nothing for being saved** (article 16), and every master must help anyone in danger of being lost
-at sea, so far as the ship is not in serious danger (article 10).
+**How the reward is worked out** is real law and makes a better game than a price list. The International Convention on Salvage of 1989 says [S]: **no useful
+result, no pay** (article 12); what counts is the value saved, the danger, the skill, the time, the risks, how quickly you came and the gear you kept ready, and
+never more than was saved (article 13); **people owe nothing for being saved** (article 16), and every master must help anyone in danger of being lost at sea,
+so far as the ship is not in serious danger (article 10).
 
 Ours [A]: **15% of the value saved, up to 50%**: more for a worse sea, for a casualty near the rocks, and for coming within a day. Example: a trawler and cargo
 worth 3,000 silver, brought in through a rough sea the same day, pays 1,100. A person pays nothing and is worth more: goodwill, and somebody who will tell the
@@ -339,22 +337,13 @@ her own limit is a reason everyone accepts [A].
 | WB33 | **A boat that calls** | Now and then a coastal friend's boat ties up at your jetty: goods, news, somebody who wants work or passage. Larger harbour, larger callers | **Lets** a harbour bring the world in. **Stops** nothing. **Changes** who reaches you when the roads are closed. **Noticed by** the town she is from; by raiders, perhaps, one day | C#: the game's trade visit, arriving by a boat we moor. Vehicle Framework's own raids by boat stay off | None as friends |
 | WB19 | **Work from coastal towns** | New kinds of the contracts there are: **cargo** by sea, **people** to carry, **a tow**, **a search** for a boat overdue, **stores to a lighthouse** | **Lets** a boat pay for herself. **Changes** who you know. **Noticed by** goodwill, the town's own shortages, the next offer | Def kinds in `PhobosContractDef`, and a check that the place is on a coast | As contracts; the search has the sea's |
 
-**What the first slice needs from the sea.** A harbour with no sea to look at is a parking place. The smallest true pieces [A]:
+**What the first slice needs from the sea** [A], since a harbour with no sea to look at is a parking place: **WB1 whole**, as everything later reads it; **WB2's
+reading and slowing only**, so nothing is harmed ("her limit is 4 metres; it is 2 now and 5 tonight"); **WB17**, or a boat that lands anywhere but home is lost
+in 15 to 30 days; and **cargo contracts from WB19**, so that there is work to sail for.
 
-| Piece | Why it must be there |
-| --- | --- |
-| **WB1, whole** | It cannot be halved: one rule with tests. Everything later reads it, so it is better settled early |
-| **WB2, the reading and the slowing only** | "Her limit is 4 metres; it is 2 now and 5 tonight" makes a harbour a place where one decides. Above her limit she only goes slowly. **Nothing is harmed in this slice** |
-| **WB17** | Without it a boat that lands anywhere but home is lost in 15 to 30 days, and the harbour has nowhere to sail to |
-| **WB19, cargo only** | One kind of contract, so that the boat has work to come home from. Deliveries exist; this adds "by sea, to a coast" |
-
-**What it does not need:** finds, storms that harm, a lighthouse, a boat of ours, or a town's harbour. Boats already arrive and trade at any coastal town, and
-Vehicle Framework can move towns nearer coasts as a world is made, by its own setting [code].
-
-**How far a jetty reaches.** With the game's own bridges, as far as the shallows do. That is enough: Vehicle Framework's boats float in any water, so a berth in
-the shallows takes the largest hull. Where another mod's bridge crosses deep water, ours may stand on it.
-
-**Seats decide the ferry.** The Trawler takes **one** passenger. People as a trade wait for our own boats (WB29, WB30).
+**What it does not need:** finds, storms that harm, a lighthouse, a boat of ours, or a town's harbour: boats already arrive and trade at any coastal town. **How
+far a jetty reaches:** as far as the shallows do, with the game's own bridges. That is enough, since a berth in the shallows takes the largest hull. **Seats
+decide the ferry:** the Trawler takes **one** passenger, so people as a trade wait for our own boats (WB29, WB30).
 
 ## Part seven: lights and voices (WB20 to WB24)
 
@@ -373,8 +362,8 @@ the shallows takes the largest hull. Where another mod's bridge crosses deep wat
 | **Buoys come in two opposite systems** | Region A (Europe, Africa, Australia) has red to port coming in; Region B (the Americas, Japan) red to starboard [S, summary]. Each planet's towns agree with each other, and a player's first wrong guess would be funny once [A] |
 | **Warnings have fixed steps** | The US National Weather Service calls 34 to 47 knots a gale and 48 to 63 a storm, and says there is **no precise definition of a small craft**: any boat the weather could hurt is one [S] |
 
-**A candid word on the lighthouse.** As a machine it does little. It is worth having for the keeper, for the castaway who saw it, and because a coast looks
-finished with one. It should come after there is something at sea to guide in.
+**A candid word on the lighthouse:** as a machine it does little. It is worth having for its keeper and the castaway who saw it, once there is something at sea
+to guide in.
 
 ## Part eight: living on the water (WB25 to WB28)
 
@@ -388,15 +377,11 @@ finished with one. It should come after there is something at sea to guide in.
 **Fishing from a boat on a map stays Vehicle Framework's.** Its code is there and will surely be switched on one day; ours would have to be taken out again.
 WB25 is on the **world map**, where its code does nothing [code]. With only the base game there is no fish to catch, so the job is not offered.
 
-**Walk-in rooms** for a boat of ours are WB35, in the next part.
-
 ## Part nine: the large workboat (WB29, WB34 to WB39)
 
-**The owner, 3 Dec 2026:** "I want this to be a hero feature in its own right" ([the whole answer](#cards-for-the-owner), card 6).
-
-**The short of it.** A working ship of **9 by 25 cells** [A], four times the area of anything we have made. She tows, lifts, carries and saves from her own
-deck. **Four container places** on that deck decide what she is this season: a laboratory, a radio room, a workshop, a sick bay, or room for cargo. Her rooms
-can be opened and walked in, and closed at any time, and **closing them never stops her work**.
+**The short of it.** "A hero feature in its own right" [O, [card 6](#cards-for-the-owner)]: a working ship of **9 by 25 cells** [O] that tows, lifts, carries
+and saves from her own deck. **Four container places** there decide what she is this season: a laboratory, a radio room, a workshop, a sick bay, or room for
+cargo. Her rooms can be opened and walked in, and closed at any time, and **closing them never stops her work**.
 
 ### How large she can be
 
@@ -405,36 +390,67 @@ sea is 37% of the map, three fifths of it shallow, in two separate stretches tha
 
 | Hull | Cells | Sea cells where she can lie | Deep water alone | Narrowest river | Verdict [A] |
 | --- | --- | --- | --- | --- | --- |
-| 3 x 7, the first draft | 21 | 89% | 87% | River | A boat, not a hero |
 | 5 x 11, as our C-27J | 55 | 81% | 76% | Large River | Our largest hull today |
-| 7 x 19 | 133 | 72% | 62% | Large River | **The fallback**: smaller maps, or a poor measurement |
-| **9 x 25** | **225** | **63%** | **51%** | **Large River** | **The lean** |
-| 11 x 31 | 341 | 54% | 40% | Huge River | One of the two stretches no longer lets her reach the map's edge |
-| 13 x 41 | 533 | 44% | 29% | Huge River | The same, and most of the sea is shut to her |
+| 7 x 19 | 133 | 72% | 62% | Large River | **The fallback**, for smaller maps or a poor measurement |
+| **9 x 25** | **225** | **63%** | **51%** | **Large River** | **Chosen [O]** |
+| 11 x 31 | 341 | 54% | 40% | Huge River | One of the two stretches no longer lets her reach the map's edge; wider still, most of the sea is shut |
 
 | Why 9 by 25 | |
 | --- | --- |
 | **It is a real ship's size** | At a cell to the metre, which is how the game's furniture and people look ([map scale](map-scale-research.md)), she is 25 metres by 9: a harbour tug or a small salvage vessel [C]. Nothing about her needs shrinking |
 | **The owner's sea takes her** | Both stretches, with room to turn, and every Large River. Two cells more in width lose one stretch and all rivers but the Huge |
 | **She shows what she carries** | Four containers of 2 by 4 cells, a crane, a winch and a working deck fit aft of her wheelhouse. On 7 by 19 only two do |
-| **She can be built** | As every Vehicle Framework boat, on shallow water, every cell of it [Defs]. The owner's coast has thousands of such places |
 | **Other maps** | The game offers sides of 200 to 325. If a coast keeps its shape, the widest open square would be about 58 cells at 250 and 47 at 200 [inferred by simple scaling], and she fits. **In a cove or a lake she may not**, and the build order must say so before anything is paid |
-| **Nobody has tried it** | **No boat near this size exists** [Defs]. The largest vehicle on the owner's disk is another author's C-17, 11 by 29, and it flies; our largest at sea are the submarines, 4 by 9 |
+
+**Ships of her size do sail, so she is middling on the Workshop.** None is an unarmed workboat, and none sails without Vehicle Map Framework:
+
+| Ship in another mod | Cells | How known |
+| --- | --- | --- |
+| Pantodon ([Map Vehicles](https://steamcommunity.com/sharedfiles/filedetails/?id=3426502635), 18,159 subscribers; water only) | 7 x 19 = **133** | [Defs] |
+| **Pontoon with both side decks** (Ocean Expansion) | 16 x 16 = **256**, more than hers | [Defs] |
+| Steel warship (Ocean Overhaul's vehicles) | About 17 x 39 = 660 | Measured off its own picture, not read |
+
+**A caution from the author of most of them:** "VF does not officially support massive vehicles that exceed 6 or 7. However, as some vehicles have already
+achieved this, it simply means that it is possible" (1 Aug 2026).
 
 ### What Vehicle Framework does with a hull this size [code]
 
 | What | How it works | What it means for her |
 | --- | --- | --- |
-| **Finding a way** | For every step it tries in each of eight directions, it looks at **every cell of the hull** | 225 looks where the Trawler needs 10. Rare, since she sails from her berth to the map's edge and back, but each order could cost over twenty times a Trawler's. **Unmeasured, and the first thing to measure** |
+| **Finding a way** | The release uses its newer path finder. It adds up the map's costs once for each order, then reads **any hull's footprint in a few looks**, as compiled work in the background | **Each step costs her what it costs a Trawler.** The first draft counted 225 looks a step: that was the old path finder, no longer used |
+| **Moving** | For each cell she moves, the cells she held are let go and claimed again, and the game's path costs under her are renewed | **This does grow with the hull**, some twenty times a Trawler's, once for each cell sailed on a map. Unmeasured |
 | **Regions** | Each map keeps a set of regions for each hull width | She is the only 9-wide hull, so one more set on each map she visits, made when first needed |
 | **Turning** | Each end position must fit; the swing between two headings is **not** checked | She may brush a jetty in turning and pass through its corner. Berths need a clear basin of about 27 cells, shown when the mooring is placed |
-| **The map's edge** | Her centre stays half her length from it | 12 cells, harmless on a coast |
-| **Her shape** | Always square to the map, though drawn at 45 degrees on a diagonal | Her bow may overlap a bank on a diagonal |
-| **Getting on and off** | From any standable cell that touches her | A jetty along one side is a gangway 25 cells long |
+| **On a diagonal** | The search and the claim turn her footprint by 45 degrees; some other checks still use a square one | Her bow may overlap a bank or a jetty's end [inferred] |
+| **The map's edge, getting on and off** | Her centre stays half her length from the edge. People board from any standable cell that touches her | 12 cells, harmless on a coast. A jetty along one side is a gangway 25 cells long |
 | **On the world map** | One icon, like any convoy | **Her size costs nothing there**, and that is where she spends her life |
+| **Depth of water** | None is read | **A kindness** [A]: a real ship her size would ground where the game's jetties can reach |
 
-**Her draught is a kindness** [A]: a real ship this size would ground in the game's shallows. She floats in any water, as Vehicle Framework's boats do, or no
-jetty on the game's bridges could reach her.
+### Vehicle Map Framework, weighed
+
+[Vehicle Map Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3426502333) (OELS; 116,018 subscribers; updated 30 Nov 2026) puts a real map on a
+vehicle's deck. People are seen walking and working on it while she moves. It is good work, well kept, and talked over with Vehicle Framework's author. Read
+from its source of 3 Dec 2026 and all 960 comments:
+
+| Question | Answer |
+| --- | --- |
+| **How a deck is made and kept** | Her first time on a map makes a game map of the deck's size, a pocket map, saved inside her. It stays until she is destroyed [code] |
+| **When it runs** | **Always**, as a colony's map does, at sea too: "The vehicle map during the caravan will progress normally" (its author, 24 Nov 2026) |
+| **Can it be collapsed?** | **No.** The only code that removes a deck runs when the ship is destroyed, and asking again makes an empty one [code]. This is the owner's one firm wish |
+| **What it changes in the game** | About **375 Harmony patches** in its main part, with more for other mods. They sit on the busiest methods there are: reaching, starting a path, looking for work, finding the nearest thing, reserving, choosing a target, drawing a map [code]. Most end early where no such ship is; a setting to add them only then is **off** as it comes |
+| **Performance and errors** [players] | "even without a map vehicle the mod still occupies a ton of ms per tick (5-10 on average)" (25 Feb 2026); 16 to 30 ticks a second against 180 to 250 (June 2025), which its author could not repeat, and later versions are faster. People gone from large decks between saves (Dec 2025, cause not found). **Nobody has measured it on a list as long as the owner's** |
+| **Sinking** | Over deep water, whoever drowns on deck is taken off the map and placed nowhere: **there they really are lost** [code, not tried] |
+| **Removal, and licence** | "Not at all recommended" (its author, 15 Dec 2025). Ocean Overhaul's vehicles say it plainly: the ships are lost, "and everyone on them". CC BY-NC-SA 4.0: needing it is fine, and none of its code may come into ours |
+
+| Way | What it gives | What it costs |
+| --- | --- | --- |
+| **(a) Our own closable rooms** [A: the lean] | Collapse at any time. Nothing running when closed. No other mod needed, and work that goes on through posts | We write the saved rooms and the order to close ourselves. **Nobody is ever seen on her open deck** |
+| **(b) She is built on it** | People seen on deck under way, free building, fights on deck, years of somebody else's work | **She can never be collapsed.** Every player carries the 375 patches and the deck map. Taking the mod out loses the ship |
+| **(c) Ours, with it as a tie-in later** | The walkable deck, for those who want it | A ship is one kind or the other from the day she is built, so this is **a second ship**: her own Def, layout, hold, sinking and tests. Not a small patch, and worth it only if many ask |
+
+**The agent's recommendation is (a), and it is not close.** The wish that shaped her was rooms that close, and this framework's decks cannot. What (a) truly
+gives up is the sight of a crew at work on deck; if that matters more to the owner than collapsing, (b) is the honest way to have it, and card 15 is where to
+say so. Either way **nothing of ours may break beside it**: WB40 leaves its ships alone, and no rule of ours assumes that a boat has no map.
 
 ### The rows
 
@@ -442,7 +458,7 @@ jetty on the game's bridges could reach her.
 | --- | --- | --- | --- | --- | --- |
 | WB29 | **The hull** | 9 by 25, category A, two to sail her and places for twelve. Towing post, a hold of 8 tonnes, a small crane, pumps. Unarmed, upgradeable from her first Def, to the [vehicle standard](vehicle-standard.md) | **Lets** every row above be done well: tow, lift, carry stores, fetch people. **Stops** at narrow rivers and small coves. **Changes** what a coastal colony is for. **Noticed by** towns, who ask for her by name | A vehicle, its tree and its pictures: **the largest single piece in this record** | WB40 |
 | WB34 | **Container places** | Four on the aft deck. Each takes a container, or cargo, or a vehicle up to 2 by 4. Swapped alongside a jetty by her crane in some hours | **Lets** one ship be several, in turn. **Stops** her being all of them at once: that is the choice. **Changes** what you plan before a voyage. **Noticed by** the jetty, where the others stand waiting | Our fittings, with a place of their own; containers are also things on a map | None |
-| WB35 | **Rooms that close** | Her rooms as one walkable plan, opened when wanted and **closed at any time**. [Below](#rooms-that-close-wb35) | **Lets** people live and work aboard, seen. **Stops** costing anything once closed. **Noticed by** moods, the sick, whoever is late to dinner | C# on our walk-in cabins; the hardest code here | Low: nothing in a room is ever lost by closing it |
+| WB35 | **Rooms that close** | Her rooms as one walkable plan, opened when the player says [O] and **closed at any time** [O]. [Below](#rooms-that-close-wb35) | **Lets** people live and work aboard, seen. **Stops** costing anything once closed. **Noticed by** moods, the sick, whoever is late to dinner | C# on our walk-in cabins; the hardest code here | Low: nothing in a room is ever lost by closing it |
 | WB36 | **Crew and watches** | Two to sail: the helm and the engine room. Others take a post: deck, laboratory, radio, sick bay. At sea by night the [night watches](systems/camping-and-life-aboard.md#driving-through-the-night) share the helm | **Lets** her sail on through the night. **Stops** one person taking her across an ocean. **Changes** whom you can spare. **Noticed by** the empty places at home | C#: posts on the seats there are | None |
 | WB37 | **Research afloat** | A chart, samples, weather and quiet, used at sea. [Below](#research-afloat-wb37) | **Lets** her learn what no town can. **Stops** nothing. **Changes** where you sail: to look, not only to arrive. **Noticed by** the forecast at home, the nets, towns that asked | Our vehicle laboratory, and halt jobs | None |
 | WB38 | **Signals afloat** | A high, quiet station that moves. [Below](#signals-afloat-wb38) | **Lets** her hear, pass on and find. **Stops** nothing. **Changes** where she lies at anchor. **Noticed by** far towns, ships, whoever is calling for help, and one day whoever would rather not be found | D'thorga Radio Framework, when it is there | None |
@@ -450,10 +466,10 @@ jetty on the game's bridges could reach her.
 
 ### Rooms that close (WB35)
 
-**What we have.** The Osprey's walk-in cabin is one of the game's own **pocket maps**, small maps that lie on no world tile. Ours is made when the first person
-walks in and removed soon after the last one leaves. It is laid out afresh from the vehicle's Def each time, so **nothing about the room is kept**, and anything
-left lying is set down beside the vehicle ([how](systems/camping-and-life-aboard.md#walk-in-cabins)) [code]. There is no order to close it, and at sea "beside
-the vehicle" is deep water. **Her rooms need three new things: memory, an order, and work that goes on without them.**
+**What we have.** The Osprey's walk-in cabin is a **pocket map**, one of the game's small maps that lie on no world tile. Ours is made when the first person
+walks in and removed soon after the last one leaves, laid out afresh from the Def each time, so **nothing about the room is kept**
+([how](systems/camping-and-life-aboard.md#walk-in-cabins)) [code]. There is no order to close it. **Her rooms need three new things: memory, an order, and work
+that goes on without them.**
 
 **"Collapsed at any time", taken literally [A]:** the ship holds her rooms as a list. A pocket map is only a way to look at that list and walk about in it.
 
@@ -470,7 +486,9 @@ the vehicle" is deep water. **Her rooms need three new things: memory, an order,
 
 | Rule | What it means |
 | --- | --- |
-| **The order is always there** | "Close the rooms". She also closes them when she leaves a map, when the last person walks out, and when her hull is in danger. A setting can close them after some minutes unwatched |
+| **They open only when you open them** [O] | Nobody opens a room by wanting a bed or a meal: closed, they sleep and eat at their berths |
+| **The order to close is always there** | "Close the rooms". They also close when all have left and when she sails off a map [O], and when her hull is in danger [A]. A setting can close them after some minutes unwatched |
+| **Fixed rooms, your furniture** [O] | Walls, doors, berths and benches come from her plan and her containers. The free floor is the player's. **Only furniture the game itself can pack up may be set there** [A]: a packed thing already keeps its quality, its wear and whatever another mod stored in it, so closing a room is packing it, and opening is setting it out again |
 | **What makes it wait**, with the reason shown | A fire, a fight, a mental break, an operation under way, a birth. It then closes by itself when that is over. **Abandoning ship waits for nothing** |
 | **If opening fails** | The game allows 127 maps in all, pocket maps included [code]. She says so, and works on closed |
 | **One plan, one map** | All her rooms are one deck plan of about 9 by 21 cells, with walls and doors, never a map for each room. A map costs much the same to run at any small size [inferred] |
@@ -486,9 +504,9 @@ the vehicle" is deep water. **Her rooms need three new things: memory, an order,
 | Hold | Cargo, as any vehicle's | No |
 | Workshop, laboratory, radio room, sick bay | The container's post | **Yes, while that container is aboard.** A container not aboard is a blank wall |
 
-**A candid word.** An open room costs a whole small map: wildlife, weather, power, gas and fire rules all run on it, and Vehicle Framework adds a part of its
-own [code]. **What even the Osprey's little cabin costs has never been measured.** That measurement is already promised there, and it comes before any of WB35.
-If it comes out dear, the ship is complete with her rooms closed, and the open plan becomes a treat at the mooring.
+**A candid word.** An open room costs a whole small map: wildlife, weather, power, gas and fire rules all run on it. **What even the Osprey's little cabin costs
+has never been measured**, and that comes before any of WB35. If it is dear, the ship is complete with her rooms closed, and the open plan is a treat at the
+mooring.
 
 ### What she can be given
 
@@ -549,30 +567,19 @@ half speed under way [code]. What the sea adds is **knowledge used at sea**, and
 
 ### What she costs to keep
 
-**Crew:** two to sail, four to work, twelve to live aboard. **Fuel:** about four times the Trawler's for a tile, so sailing empty is a decision. **To build:**
-engines, pumps, plates and winches as parts first, a season's work in a shipyard. All [A]. **To run on the computer:** [below](#cost-to-run); nothing is measured.
-
-### The four questions, for the hero
-
-| Question | Answer |
-| --- | --- |
-| **What she lets the player do** | Live and work at sea for a season; save people no small boat could reach; bring in wrecks; chart, study and listen where nobody has |
-| **What she stops them doing** | Having everything aboard at once. Going up small rivers. Sailing short-handed |
-| **How she changes the way they play** | The colony grows a waterfront and a second household. Voyages are planned: which containers, who goes, how much fuel |
-| **Who else notices** | Towns that ask for her; ships that know her call sign; those she saved; the people at home who watch for her light; a hostile coast that sees her coming |
+**Crew:** two to sail, four to work, twelve to live aboard. **Fuel:** about four times the Trawler's for a tile. **To build:** engines, pumps, plates and
+winches as parts first, a season's work in a shipyard. All [A]. **On the computer:** [below](#cost-to-run), unmeasured.
 
 ### What could make her not work
 
 | Risk | What we would do |
 | --- | --- |
-| **Finding a way is too slow at 225 cells** | Measure before any picture is bought (card 10). Then 7 by 19, or a search of ours from berth to edge, kept once found |
+| **Moving a hull this large is too slow** | Less likely than first written. Try other authors' ships first (card 16). Then 7 by 19 |
 | **She will not enter or leave some maps** | Boats that find no room at the edge are put on a random cell, with a warning [code]. She is refused a map that cannot take her, before she sails |
 | **A jetty pens her in.** Bridges are no longer water to a boat | The mooring shows her berth, her basin and her way out, and refuses a bad place |
 | **Open rooms are too dear** | Closed is the whole ship. Open stays for the mooring |
-| **Closing a room loses something** | The hundred-times test, the list written first, and no release without it |
-| **Other mods' furniture in her rooms** | Card 11 decides how much is let in |
+| **Closing a room loses something** | The hundred-times test on the owner's own mods, the list written first, and no release without it |
 | **She makes the small boats pointless** | Fuel, crew and creeks: the Dinghy and Trawler stay cheaper for anything small |
-| **A Vehicle Framework update breaks boats** | One player reported ships unable to move on ocean tiles since the November update [players]. The check in the game comes first |
 | **Nobody has a coast** | Passage (WB18) reaches the sea. **She herself is for coasts and Large Rivers, and the mod page must say so** |
 
 ## Part ten: the coaster and the ship's boat (WB30, WB31)
@@ -591,13 +598,11 @@ the [vehicle standard](vehicle-standard.md), and is unarmed, as the real ones ar
 
 | Left out | Why |
 | --- | --- |
-| **Ships you walk about on as you sail** | RimShips does it, at the cost of a live map for each ship, always. The owner turned that down for submarines for its performance (10 Nov 2026), and for this boat asked for rooms that **can be collapsed at any time** (3 Dec 2026). WB35 is that: no open deck to walk, and nothing running when closed |
-| **Fighting at sea** | No map to fight on, and it is not the idea. Armed strangers ask, and can be paid, outrun or refused, behind a switch that starts off |
-| **Boat fishing on a map** | Written already, by Vehicle Framework |
+| **Ships you walk about on as you sail** | Vehicle Map Framework's ships and RimShips do it, at the cost of a live map for each ship, always. The owner turned that down for submarines for its performance (10 Nov 2026), and for this boat asked for rooms that **can be collapsed at any time** (3 Dec 2026). WB35 is that: no open deck to walk, and nothing running when closed |
+| **Fighting at sea** | Ocean Expansion and Ocean Overhaul's vehicles do it, and it is not the idea here. Our armed strangers ask, and can be paid, outrun or refused, behind a switch that starts off [O] |
 | **True tides and currents** | One wait for the tide is enough. Real guidance for crossing a river bar is to go in on a rising tide and never on the ebb [S, summary]; a table of tides for each coast would be a chore to read for one decision |
 | **Storms that wreck a boat at her mooring** | A loss from an ordinary night, with nothing the player did. "Everything on" is read as the danger of going out, not of staying home [A] |
 | **Raiders arriving by boat on your map** | Vehicle Framework's own switch for raiders is off. A friend's boat at your jetty is now WB33, by a way of our own |
-| **More hulls for their own sake** | Age of Sail and Boats (Continued) have them, and the sea rules here work on any Vehicle Framework boat |
 | **Anything for submarines** | On the back burner, out of view (owner, 20 Nov 2026). WB1 and WB2 skip a submersible by its comp |
 
 **Where I would stop.** Before her first picture is bought, if the measurements of slice 3 come out badly; the harbour, the passage and the sea stand by
@@ -621,11 +626,10 @@ themselves. If the sea itself does not please, after slice 2: a large ship would
 | The sea rule, the salvage share, the odds of a find: game-free, with tests | **D'thorga Framework** |
 | Limits, finds, adrift, aground, foundering, towing, moorings, passage, contract kinds, rooms that close | **D'thorga Framework's vehicle part**, so they work on **any** Vehicle Framework boat |
 | Figures for the Dinghy and Trawler; the jetty and its board, the lighthouse, the large workboat and her containers | **D'thorga Vehicles** |
-| The watch on 16, ships on the air, the sea forecast | **D'thorga Radio Framework**, when both are there |
-| A better forecast | **D'thorga Weather**, if it is made |
+| The watch on 16, ships on the air, the sea forecast | **D'thorga Radio Framework**, when both are there; a better forecast in **D'thorga Weather**, if it is made |
 
-**Needs:** Vehicle Framework and one boat from anywhere. **Odyssey** for fish and for island and harbour maps; without it, plain coasts. **What a next game would
-need:** its own boats, map and finds. The sea, the salvage share and the clock of somebody in the water are game-free.
+**Needs:** Vehicle Framework and one boat from anywhere. **Odyssey** for fish and for island and harbour maps; without it, plain coasts. **What a next game
+would need:** its own boats, map and finds. The sea, the salvage share and the clock of somebody in the water are game-free.
 
 ## Cost to run
 
@@ -639,7 +643,7 @@ Stated first; nothing is measured.
 | Coast, island and lake lists | Once for each world, when first asked |
 | A route for passage; the harbour board | When the player opens the window, and once a game hour for a boat that is late |
 | The lighthouse and channel 16 | Once a game hour; nothing when no boat is out |
-| The large workboat finding a way on a map | Each order, and each time it is blocked. **Over twenty times the Trawler's looks for a step, unmeasured** |
+| The large workboat on a map | Finding a way: as for any boat. Moving: some twenty times the Trawler's cells let go and claimed at each cell sailed. **Unmeasured** |
 | Her rooms, open | One small map, as long as they are open. **Unmeasured** |
 | Her rooms, closed | Nothing of their own; her posts run on the steps vehicles have |
 | Nobody at sea | **Nothing at all** |
@@ -660,28 +664,28 @@ Stated first; nothing is measured.
 
 ## An order of slices (agent's default)
 
-The owner fixed two things: **harbour and jetty first**, and **passage in the second slice**. The rest is the agent's order, for the owner to revise.
+The owner fixed three things: **harbour and jetty first**, **passage in the second slice**, and **research and signals together**. The rest is the agent's
+order, for the owner to revise.
 
 | Slice | Rows | Why here |
 | --- | --- | --- |
 | **1. Harbour and jetty** | WB16, WB17, WB32, with WB1 whole, WB2's reading and slowing, WB3, and cargo from WB19 | [O]. A waterfront on the boats there are, safe landings elsewhere, work to sail for, and the sea to look at. **Nothing here can harm a boat** |
 | **2a. Passage, and what is out there** | WB18, WB4 (the first seven finds), WB5, WB9, WB12, WB24 | [O] for passage. The adventure, with adrift and being fetched as its gentlest trouble |
 | **2b. The sea's danger** | WB8, WB10, WB11, WB40, WB41, WB42, WB43 | **On from the start** [O], so the chain arrives whole, in one go |
-| **3. The large workboat** | **Two measurements first** (below), then WB29, WB31, WB36, WB13, WB14, and WB34 with the workshop, the sick bay and the rescue store | **The hero, as early as she has a sea to work in.** With her rooms closed she is complete. Towing and the reward are her first trade |
-| **4. Her rooms, her science, her voice** | WB35, WB37, WB38, WB39, WB22 | What the owner asked of her by name: rooms, research, signals |
+| **3. The large workboat** | **Two measurements first** (below), then WB29, WB31, WB36, WB13, WB14, and WB34 with the workshop, the sick bay and the rescue store | **The hero, as early as she has a sea to work in.** With her rooms closed she is complete. Towing and rescue are her first trades |
+| **4. Her rooms, her science and her voice, together** | WB35, WB37, WB38, WB39, WB22, with the laboratory and the radio room | [O: "Both together"] **One larger slice**, with signals and research in the same release. Rooms go first inside it, since both containers are also rooms |
 | **5. A busy coast** | WB33, WB19's other kinds, WB6, WB20, WB21, WB23 | Callers, islands, lights, ships met by name |
-| **6. Deeper** | WB7, WB15, WB44, WB25, WB26, WB27 | Boarding a ship; working a wreck; raising your own |
+| **6. Deeper** | WB15, WB44, WB25, WB26, WB27; **WB7 last, if at all** (card 17) | Working a wreck; raising your own |
 | **7. Perhaps** | WB30, WB28 | The coaster and the trailer |
 
-**Could she come sooner?** Yes: straight after slice 1, if the owner would rather have the ship than the passage. She would then sail a sea with nothing in it
-and nothing to fear. The agent's lean is the order above, with **her measurements and first pictures begun during slice 2**, so that she waits for nothing.
+**The two measurements**, before a picture is paid for. Both need the owner's word first, since each is a recording of a running game:
 
-**The two measurements**, before a picture is paid for:
-
-1. **A hull of 9 by 25 finding her way** on a coast map of 325 by 325, beside a Trawler and a 7 by 19 hull: a recording with the game's profiler, the owner's
-   word first. It needs a plain hull to sail (card 10).
+1. **A hull of her size on a coast map.** The owner answered card 10 with a mod in which such ships sail, read here as **"try those first"** [A]. They can stand
+   in, since moving a hull is Vehicle Framework's work for any vehicle. **In a small test colony with a short mod list, never the main save**: sail one from
+   berth to map's edge beside a Trawler, and read Vehicle Framework's share apart from the deck map's. **A plain hull of ours is needed only if the figures are
+   unclear.** Card 16 asks which ship.
 2. **An open cabin.** The Osprey's, with somebody in it, as already promised in [its record](archive/vehicle-cabins.md): what a pocket map costs among the
-   owner's mods.
+   owner's mods. A deck map from the first test is a hint, never the answer.
 
 **Before slice 1, three checks in the game**, short ones: does an ordinary Trawler trip across open sea work in the owner's game now, with Waves active; can a
 boat caravan carry somebody picked up on the way when every seat is taken; does a crew get on and off a coast map cleanly.
@@ -697,7 +701,7 @@ All in the world, so bought, one card each ([paid rules](paid-image-generation-r
 | 3 | **The large workboat** (below). The workshop, sick bay and rescue containers |
 | 4 | The laboratory and radio containers; furniture for her rooms only where the game has none that fits |
 | 5 | **The lighthouse**, lit and unlit; buoys of two colours |
-| 6 | A listing hull to board; its deck and inside; our own boats sunk in the shallows |
+| 6 | A listing hull to board, only if WB7 is made; our own boats sunk in the shallows |
 | 7 | The coaster, bare and in her ferry fit |
 
 **The large workboat's set, planned whole before the first picture:**
@@ -711,13 +715,13 @@ All in the world, so bought, one card each ([paid rules](paid-image-generation-r
 | **Damage looks, lights by night** | Three each | As the C-27J has |
 | **Low in the water** | None bought | Listing and settling (WB40) by tilting and shading what there is [A] |
 
-**Size is not the problem:** about 11 by 28 cells with her margin, at 128 pixels a cell, is 1,408 by 3,584, and the C-27J's picture, which we ship, is 4,080 by
-3,240. **Holding her together is:** around fifty pictures must agree with one hull, so the hull is chosen first, alone, at the size the game shows it. Small
-pieces go on small canvases, to spare video memory. **A cap on what she may cost is asked by card** once the list is final; none is guessed here.
+**Size is not the problem:** about 1,408 by 3,584 pixels with her margin, less than the C-27J's picture, which we ship. **Holding her together is:** around
+fifty pictures must agree with one hull, so the hull is chosen first, alone, at the size the game shows it. **A cap on what she may cost is asked by card** once
+the list is final.
 
 ## Cards for the owner
 
-**Answered on 3 Dec 2026.** Every option stays as it was offered; the agent's lean is first in each row.
+**Cards 1 to 14 were answered on 3 Dec 2026; 15 to 17 are new and open.** Every option stays as it was offered; the agent's lean is first in each row.
 
 | # | Question | Options | Answer |
 | --- | --- | --- | --- |
@@ -729,24 +733,23 @@ pieces go on small canvases, to spare video memory. **A cap on what she may cost
 | 6 | Our first own boat | **The workboat: tow, lift, rescue** · The coaster: cargo and people · A pilot or rescue launch, small and fast · None: the sea is enough | In the owner's own words: **"A properly LARGE workboat with perhaps some room for research and signals given the right upgrades. We'll even make use of pocket rooms that can be collapsed at any time for performance reasons. I want this to be a hero feature in its own right and given how large the coast can be on some maps, especially my current one, a VERY LARGE workboat is very workable."** |
 | 7 | Passage for colonies with no boat (WB18) | **Yes, in slice 2** · Yes, later · No: the sea is for those with boats | **Yes, in slice 2** |
 | 8 | Vehicle Framework's drowning roll | **Draft a report for the owner to post** · Leave it · First watch a boat sink in a test colony, then decide | **"Perhaps we can come up with our own solutions to this."** No report for now; [part four](#part-four-a-sinking-of-our-own-wb40-to-wb44) is the answer |
-
-**New, not yet answered.** The agent's lean is first in each row.
-
-| # | Question | Options | Answer |
-| --- | --- | --- | --- |
-| 9 | How large is she? | **9 by 25 cells**: both stretches of your sea, Large Rivers, four containers · 7 by 19: fits more coasts, lighter to run, two containers · 11 by 31: grander, Huge Rivers only, shut out of one stretch of your sea | |
-| 10 | Measuring her before paying for pictures. It bends your rule against stand-in boats | **A plain hull for one measurement on this PC, never installed for play and never published** · Estimate from a smaller vehicle, and accept the risk · Buy the hull picture first, then measure with it | |
-| 11 | Furnishing her rooms | **Fixed rooms from what is fitted, with free floor where you set your own furniture** · Fixed rooms only: simplest, and nothing can go missing · Free building inside, walls and all: most freedom, hardest to close safely | |
-| 12 | When are her rooms open? | **Only when you open them; they close when you say, when all have left, and when she sails off a map** · They open by themselves whenever somebody wants a bed or a meal at the mooring · Open all the time at home, closed at sea | |
-| 13 | What does she do first, beyond towing and rescue? | **Signals, then research**: the radio is there already, so it is the smaller step · Research, then signals · Both together, in one larger slice | |
-| 14 | Armed strangers at sea, much later | **A switch that starts off**: how the agent read "Everything on" · On with the rest · Leave them out altogether | |
+| 9 | How large is she? | **9 by 25 cells**: both stretches of your sea, Large Rivers, four containers · 7 by 19: fits more coasts, lighter to run, two containers · 11 by 31: grander, Huge Rivers only, shut out of one stretch of your sea | **9 by 25** |
+| 10 | Measuring her before paying for pictures. It bends your rule against stand-in boats | **A plain hull for one measurement on this PC, never installed for play and never published** · Estimate from a smaller vehicle, and accept the risk · Buy the hull picture first, then measure with it | In the owner's own words, in place of an option: **"There is this mod:"** [Ocean Overhaul - Vehicles](https://steamcommunity.com/sharedfiles/filedetails/?id=3847523765) **"Just be aware I haven't downloaded it myself."** Read as: try ships that exist first ([how](#an-order-of-slices-agents-default), card 16) |
+| 11 | Furnishing her rooms | **Fixed rooms from what is fitted, with free floor where you set your own furniture** · Fixed rooms only: simplest, and nothing can go missing · Free building inside, walls and all: most freedom, hardest to close safely | **Fixed rooms, your furniture** |
+| 12 | When are her rooms open? | **Only when you open them; they close when you say, when all have left, and when she sails off a map** · They open by themselves whenever somebody wants a bed or a meal at the mooring · Open all the time at home, closed at sea | **Only when you open them** |
+| 13 | What does she do first, beyond towing and rescue? | **Signals, then research**: the radio is there already, so it is the smaller step · Research, then signals · Both together, in one larger slice | **"Both together"**: one slice (slice 4) |
+| 14 | Armed strangers at sea, much later | **A switch that starts off**: how the agent read "Everything on" · On with the rest · Leave them out altogether | **A switch that starts off** |
+| 15 | Her rooms: ours, or Vehicle Map Framework's deck? | **Our own rooms, closed at any time; no other mod needed; nobody is seen on the open deck** · Ours now, and later perhaps a second ship with a deck to walk on, for those who have that framework · Build her on that framework: people seen at work on deck as she sails, but the deck always runs, can never be closed, and the ship is lost if the framework is removed | **Open** |
+| 16 | Which ships to try in a test colony, so we know how a hull her size behaves? You would subscribe to them for the test only | **Ocean Expansion's pontoon (16 by 16) and Map Vehicles' Pantodon (7 by 19)**: one above her size, one long and narrow, both ordinary boats to Vehicle Framework · The steel warship of the mod you named: about three times her area, so a hard test; whether it is steered about a map was not read · Neither: a plain hull of ours, for one measurement, never published | **Open** |
+| 17 | When somebody also plays with Ocean Expansion | **Our finds stay choices in a window, a little rarer; maps at sea are left to it, and ours (WB7) is made last or never** · Our finds and its finds both at full rate · Our finds switch themselves off; the waves, harbour, towing and rescue stay | **Open** |
 
 ## Limits and unknowns
 
 | Unknown | What it touches |
 | --- | --- |
 | **Nothing was tried in the game** | "Trades at a coastal town", "cannot leave a boat at sea", "everyone is put ashore from a sunk boat" and "a lost boat's place would open on sand" are read from code |
-| **The cost of a hull of 225 cells, and of an open room** | "Over twenty times the Trawler's looks" is counted from the code, not timed. Both are measured before slice 3 |
+| **The cost of moving 225 cells, and of an open room** | Counted from code, never timed. Both are measured before slice 3 |
+| **The other sea mods** | Ocean Expansion and Vehicle Map Framework were read in source and Defs; Ocean Overhaul and its vehicles only on their pages, with 50 of 166 comments of the first. **None was played.** They change weekly: look again before slices 2a and 3 |
 | **Only one coast was measured**, the owner's current map | What fits elsewhere was reckoned by scaling. Many colonies have no coast at all, and will meet this through passage, rivers and the radio |
 | **Turning a long hull in a harbour, boarding from a jetty, a floating holder on deep water** | Read or reasoned, never tried |
 | **How Waves and our sinking meet** | Planned from Waves' published API and Defs. Its author has not been asked, and its swimming was not tried with a boat's crew |
@@ -755,8 +758,6 @@ pieces go on small canvases, to spare video memory. **A cap on what she may cost
 | **Aircraft over water** | Whether a helicopter of ours could lift people from a boat at sea was not read. A fine rescue, not promised |
 | **The sea does not match the weather on a colony's own map** | The game chooses each map's weather alone. Raising the waves near a map in storm is a small kindness to try |
 | **All shares, odds, prices, crews, fuel, pump and sinking times** | Authored, outside what is marked [S]. A test should play some thousands of days and print the true mix |
-| **Ships of her own size** | Investigator is nearly four times her length. Harbour tugs of 25 by 9 metres are general knowledge, to be sourced before her art |
-| **The US Coast Guard's survival table** | Looked for, not found in a form that could be checked, so not used |
 
 ## Sources
 
@@ -774,7 +775,6 @@ pieces go on small canvases, to spare video memory. **A cap on what she may cost
 | Cold water, and the people in it | **Transport Canada**, *Survival in Cold Waters* (TP 13822, 2003), [chapter 1](https://bac-lac.wayback.archive-it.org/web/20061209225100/http:/www.tc.gc.ca/MarineSafety/tp/Tp13822/chapter-1.htm) and [chapter 2](https://bac-lac.wayback.archive-it.org/web/20061209225100/http:/www.tc.gc.ca/marinesafety/TP/Tp13822/chapter-2.htm), as kept by Library and Archives Canada: the four stages, the times at 5, 10 and 15 °C, deaths after rescue, and Wallingford and others' 889 metres as cited there [S]. The clocks for suits, rafts and the dark are ours. |
 | Cold water, and the people in it | **M. Ducharme and D. Lounsbury**, 2007, on self-rescue by swimming, through a [Government of Canada notice](https://www.canada.ca/en/news/archive/2007/06/to-swim-not-swim-safety-cold-water-that-is-question.html): decide early and keep to it [S, summary]. |
 | Working ships | **CSIRO, Marine National Facility**, [RV Investigator's specifications](https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator/Specifications): size, berths, winches, stern frame, weather radar [S]; up to 12 container laboratories [S, summary]. |
-| Code, summarised in our own words | **RimWorld 1.7** (Ludeon Studios): `MapGenUtility`, `StorytellerComp_CategoryIndividualMTBByBiome`, `TileMutatorWorker_Harbor`, `WaterBodyTracker`, `FishingUtility`, the Ocean and Lake biomes, the river Defs. |
-| Code, summarised in our own words | **Vehicle Framework** (Smash Phil), published source of 17 Nov 2026: `Ext_Vehicles.CoastalTravel`, `WorldVehiclePathGrid`, `EnterMapUtilityVehicles`, `Patch_CaravanHandling`, `StashedVehicle`, `FeatureFlags`, `VehiclePawn_Health`, `VehiclePawn_Handlers`, `HealthHelper`, `VehiclePathFinder`, `RegionSourceNormal`, `MapGridOwners`. |
-| Code, summarised in our own words | **RimWorld: Waves** (Patrick Schwarzer): its published API page, Defs and texts. |
-| Code, summarised in our own words | **Ours**: `RoadWork`, `RoadDangers`, `RoadGround`, `LostConvoys`, `CompPhobosHold`, `CaravanRules`, `RareStations`, `VehicleCabins`, `CabinLayoutRule`, `CompPhobosFieldLab`. |
+| Code, summarised in our own words | **RimWorld 1.7** (Ludeon Studios): `MapGenUtility`, `StorytellerComp_CategoryIndividualMTBByBiome`, `TileMutatorWorker_Harbor`, `WaterBodyTracker`, `FishingUtility`, the Ocean and Lake biomes, the river Defs. **RimWorld: Waves** (Patrick Schwarzer): its published API page, Defs and texts. |
+| Code, summarised in our own words | **Vehicle Framework** (Smash Phil), published source of 17 Nov 2026: `Ext_Vehicles.CoastalTravel`, `WorldVehiclePathGrid`, `EnterMapUtilityVehicles`, `Patch_CaravanHandling`, `StashedVehicle`, `FeatureFlags`, `VehiclePawn_Health`, `VehiclePawn_Handlers`, `HealthHelper`, `PathFinderManager`, `SumTableCostProvider`, `VehiclePathFollower`, `VehiclePositionManager`, `RegionSourceNormal`, `MapGridOwners`. |
+| Code, summarised in our own words | **Vehicle Map Framework** (OELS), published source of 3 Dec 2026: `VehiclePawnWithMap`, `UniqueVehicleUtility`, its patches and settings; **Map Vehicles** and **Map Vehicles - Ocean Expansion** (the same author), Defs and source of 1 Dec 2026. CC BY-NC-SA 4.0: read to understand, nothing copied. |
