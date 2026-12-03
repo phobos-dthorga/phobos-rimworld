@@ -104,7 +104,7 @@ public static class FlightRadio
     {
         List<RelayNode> starts = VoiceEnds(flight);
         if (starts.Count == 0) return VehicleHf.ReachHome(flight, sayWhy: true);
-        ConvoyReach reach = HomeReach.Work(vehicle, starts, voiceOnly => VehicleHf.ReachHome(flight, sayWhy: false, voiceOnly), otherwise: null);
+        ConvoyReach reach = HomeReach.Work(vehicle, starts, voiceOnly => VehicleHf.ReachHome(flight, sayWhy: false, voiceOnly), otherwise: null, unmanned: false);
         return reach;
     }
 
@@ -112,12 +112,12 @@ public static class FlightRadio
     public static AerialVehicleInFlight? FlightOf(Pawn pawn) => pawn.Spawned || pawn.MapHeld != null || pawn.GetVehicle() == null ? null : pawn.GetAerialVehicle();
 
     /// <summary>What someone aboard an aircraft in flight has to spare home, from its kept answer, or null: the in-touch mood reads it and never works
-    /// it out. In touch counts as workable at least (Morse is), short of it as faint at most, as on the road.</summary>
+    /// it out. Short of in touch it counts as faint at most, as on the road.</summary>
     internal static double? KeptMargin(Pawn pawn)
     {
         if (pawn.Spawned || pawn.MapHeld != null || pawn.GetVehicle() is not { } vehicle || !kept.TryGet(vehicle, out ConvoyReach? held) || held is not { } reach) return null;
         RadioRulesDef rules = RadioRulesDef.Current;
-        return reach.InTouch ? Math.Max(reach.MarginDb, rules.workableDb) : Math.Min(reach.MarginDb, rules.workableDb - 0.1);
+        return reach.InTouch ? reach.MarginDb : Math.Min(reach.MarginDb, rules.workableDb - 0.1);
     }
 
     /// <summary>A flight's buttons: the radio's, its bars by the way home, opening the path seen from the side; and Call a faction. None with no radio.</summary>

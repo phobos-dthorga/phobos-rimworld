@@ -45,7 +45,7 @@
   <PhobosSupplyRun_Fetch>{VEHICLE} fetched {COUNT} things from {PLACE}.</PhobosSupplyRun_Fetch>
   <PhobosSupplyRun_WaitNoDriver>nobody aboard to drive, and no working route kit.</PhobosSupplyRun_WaitNoDriver>
   <PhobosSupplyRun_WaitNoFuel>it is out of fuel.</PhobosSupplyRun_WaitNoFuel>
-  <PhobosSupplyRun_WaitNoReach>with nobody aboard, it sets off only in radio reach of home.</PhobosSupplyRun_WaitNoReach>
+  <PhobosSupplyRun_WaitNoReach>with nobody aboard, it sets off only in radio reach of home, over a line clear enough for orders.</PhobosSupplyRun_WaitNoReach>
   <PhobosSupplyRun_WaitFlat>its battery is flat, so it cannot start its engine and its own radio is silent. It needs a jump-start.</PhobosSupplyRun_WaitFlat>
   <PhobosSupplyRun_WaitCannotLeave>it could not find a way off the map.</PhobosSupplyRun_WaitCannotLeave>
   <PhobosSupplyRun_WaitOthers>other vehicles have joined its convoy; split them off to run it alone.</PhobosSupplyRun_WaitOthers>

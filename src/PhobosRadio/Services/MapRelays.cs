@@ -23,8 +23,8 @@ public enum RelayClass
     Person = 3,
 }
 
-/// <summary>A colonist's way home for a call: its class, the colonist relaying (for <see cref="RelayClass.Person"/>), and that hop's outcome and margin.</summary>
-public readonly record struct MapWayHome(RelayClass Class, Pawn? Via = null, LinkOutcome Hop = LinkOutcome.Workable, double HopMarginDb = 0)
+/// <summary>A colonist's way home for a call: its class, the colonist relaying (for <see cref="RelayClass.Person"/>), and that hop's outcome and margin; by kit, the caller's own line's margin.</summary>
+public readonly record struct MapWayHome(RelayClass Class, Pawn? Via = null, LinkOutcome Hop = LinkOutcome.Workable, double HopMarginDb = double.PositiveInfinity)
 {
     public bool Found => Class != RelayClass.None;
 
@@ -57,7 +57,15 @@ public static class MapRelays
     public static MapWayHome ForUrgent(Pawn caller, RadioNet net, RadioRulesDef rules)
     {
         RelayClass kit = ByKit(caller, net);
-        return kit != RelayClass.None ? new MapWayHome(kit) : PersonFor(caller, net, rules);
+        return kit != RelayClass.None ? new MapWayHome(kit, HopMarginDb: SpareByKit(caller, kit, net)) : PersonFor(caller, net, rules);
+    }
+
+    /// <summary>What a colonist's own line home by kit has to spare (Radio 0.178.0): to the station, or through the vehicle, whose whole way it is.</summary>
+    static double SpareByKit(Pawn caller, RelayClass kit, RadioNet net)
+    {
+        if (kit == RelayClass.Station) return net.TryGetBest(caller, out var link) && link != null ? link.MarginDb : double.PositiveInfinity;
+        foreach (RemoteHome home in RemoteReach.Of(caller)) return home.Speech ? home.MarginDb : double.PositiveInfinity;
+        return double.PositiveInfinity;
     }
 
     /// <summary>Whether this colonist could be asked for a person's relay at all: a hand-held of their own (the cheap test, before any search).</summary>

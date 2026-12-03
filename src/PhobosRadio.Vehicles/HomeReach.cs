@@ -23,8 +23,9 @@ public static class HomeReach
     /// <summary>
     /// The way home of <paramref name="caller"/>, whose links and picture are kept under its name. <paramref name="starts"/> are its voice radios,
     /// on one tile, owned by the caller. <paramref name="byHf"/> asks its HF (voice only, or any way); <paramref name="otherwise"/> is asked last.
+    /// <paramref name="unmanned"/> (Radio 0.178.0): nobody is there to talk, so Morse or digital, which carry an order whole, come before speech too faint for one.
     /// </summary>
-    public static ConvoyReach Work(object caller, IReadOnlyList<RelayNode> starts, Func<bool, ConvoyReach?> byHf, Func<ConvoyReach?>? otherwise)
+    public static ConvoyReach Work(object caller, IReadOnlyList<RelayNode> starts, Func<bool, ConvoyReach?> byHf, Func<ConvoyReach?>? otherwise, bool unmanned)
     {
         // Radio 0.100.0: every home is sought, one in orbit too (straight up through free space); the reasons speak of homes on the caller's own
         // layer, as Radio 0.97.1 kept them.
@@ -33,6 +34,11 @@ public static class HomeReach
         RadioRulesDef rules = RadioRulesDef.Current;
         if (RelayNodes.BestChain(starts, homes, RelayNodes.All().ToList()) is { } found)
         {
+            if (unmanned && found.chain.WorstMarginDb < rules.workableDb && Whole(byHf, otherwise) is { } whole)
+            {
+                if (found.chain.Relays > 0) RelayNodes.LetGo(starts[0].Owner);
+                return whole;
+            }
             // Radio 0.138.1: a way that is not clean is weighed against HF, and the better carries the call, as from home.
             if (found.chain.WorstMarginDb < rules.cleanDb && byHf(true) is { InTouch: true } hf && hf.MarginDb > found.chain.WorstMarginDb)
             {
@@ -45,6 +51,14 @@ public static class HomeReach
         // Radio 0.90.0: out of VHF's reach, an HF set may still get home: by voice, then by Morse, then by digital.
         return byHf(false) ?? otherwise?.Invoke() ?? OutOfReach(caller, starts, homes, rules);
     }
+
+    /// <summary>A way that carries an order: the HF set's, else the caller's last resort; null with neither.</summary>
+    static ConvoyReach? Whole(Func<bool, ConvoyReach?> byHf, Func<ConvoyReach?>? otherwise) =>
+        byHf(false) is { CarriesOrders: true } hf ? hf : otherwise?.Invoke() is { CarriesOrders: true } other ? other : null;
+
+    /// <summary>What the player reads where only faint speech gets home, after the line that says how (Radio 0.178.0); nothing for a better one.</summary>
+    internal static string FaintText(double marginDb) => marginDb >= RadioRulesDef.Current.workableDb ? ""
+        : " " + "PhobosRadioReach_Faint".Translate(SpeechLines.InHundred(marginDb).Named("WORDS")).Resolve();
 
     static ConvoyReach InTouch(object caller, RelayRule.Chain chain, List<RelayNode> nodes, RadioRulesDef rules)
     {
@@ -82,7 +96,10 @@ public static class HomeReach
         ReachDrawing.Keep(caller, hops);
         ConvoyLinks.Keep(caller, links);
         Note(start, chain, nodes);
-        return new ConvoyReach(true, metres / 1000.0, horizon / 1000.0, chain.WorstMarginDb, line, home.Tile);
+        if (chain.WorstMarginDb < rules.workableDb && Seen.Wants("radio.faint-home", start.End.Thing))
+            Seen.Note("radio.faint-home", start.End.Thing, start.Label, null, new[] { new KeyValuePair<string, double>("marginDb", chain.WorstMarginDb) });
+        return new ConvoyReach(true, metres / 1000.0, horizon / 1000.0, chain.WorstMarginDb, line + FaintText(chain.WorstMarginDb), home.Tile,
+            Faint: chain.WorstMarginDb < rules.workableDb);
     }
 
     static void Note(RelayNode start, RelayRule.Chain chain, List<RelayNode> nodes)
@@ -152,7 +169,7 @@ public static class HomeReach
         }
         double margin = direct.MarginDb;
         // Radio 0.41.0: inside the horizon, with high ground on the way costing more than the call is short by, the ground is the reason.
-        bool blocked = far <= reachable && blocking.Any && margin + blocking.LossDb(direct.Band) >= rules.workableDb;
+        bool blocked = far <= reachable && blocking.Any && margin + blocking.LossDb(direct.Band) >= SpeechLines.LeastDb(direct.Mode, rules);
         // Radio 0.48.0: the ground in the way is named with how far off it is, and a call past the horizon says when ground stands in the line too.
         NamedArgument ground = WorldTerrain.GroundLabel(blocking.Tile).Named("GROUND");
         NamedArgument away = (blocking.Any ? WorldDistance.Text(WorldDistance.Km(here, blocking.Tile)) : "0").Named("AWAY");

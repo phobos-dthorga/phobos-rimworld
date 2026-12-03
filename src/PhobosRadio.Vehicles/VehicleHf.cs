@@ -262,7 +262,7 @@ public static class VehicleHf
         : null;
 
     /// <summary>The best direct link from one end on a tile to a home station that passes <paramref name="suits"/>, in a mode.</summary>
-    static (RelayNode Home, LinkEvaluation Link)? BestHome(RelayNode start, ModeDef? mode, Func<CompRadio, bool>? suits, RadioRulesDef rules)
+    static (RelayNode Home, LinkEvaluation Link)? BestHome(RelayNode start, ModeDef? mode, Func<CompRadio, bool>? suits, RadioRulesDef rules, bool faint = true)
     {
         (RelayNode, LinkEvaluation)? best = null;
         foreach (Map map in Find.Maps)
@@ -274,7 +274,7 @@ public static class VehicleHf
                 if (!RadioFlare.Works(station.parent) || suits != null && !suits(station)) continue;
                 foreach (RadioEndpoint end in RadioNet.StationEndpoints(station, RadioMod.Settings.metresPerCell))
                 {
-                    if (LinkBudgetService.EvaluateWorld(start.End, start.Tile, start.SiteMetres, end, map.Tile, site, rules, out _, mode) is not { InTouch: true } link) continue;
+                    if (LinkBudgetService.EvaluateWorld(start.End, start.Tile, start.SiteMetres, end, map.Tile, site, rules, out _, mode) is not { } link || !(faint ? link.InTouch : link.Workable)) continue;
                     if (best is { } held && link.MarginDb <= held.Item2.MarginDb) continue;
                     best = (new RelayNode(end, map.Tile, map.Parent.LabelCap, map, SiteMetres: site), link);
                 }
@@ -285,14 +285,15 @@ public static class VehicleHf
 
     /// <summary>
     /// The best home station this HF end reaches, and how: by voice first, then by Morse where the set is keyed and a home station has a
-    /// key, then by weak-signal digital where the set has a modem and a home station can send it. Null with no way.
+    /// key, then by weak-signal digital where the set has a modem and a home station can send it. Null with no way. With nobody there to talk
+    /// (<paramref name="unmanned"/>, Radio 0.178.0) faint speech comes last, since it carries no order.
     /// </summary>
     static (RelayNode Home, LinkEvaluation Link)? Work(RelayNode start, VehiclePawn vehicle, VehicleHfSetDef set, RadioRulesDef rules, out ModeDef? worked,
-        out string how, bool voiceOnly = false)
+        out string how, bool voiceOnly = false, bool unmanned = false)
     {
         worked = null;
         how = "voice";
-        (RelayNode Home, LinkEvaluation Link)? found = BestHome(start, null, null, rules);
+        (RelayNode Home, LinkEvaluation Link)? found = BestHome(start, null, null, rules, faint: !unmanned || voiceOnly);
         if (voiceOnly) return found;
         if (found == null && Keyed(vehicle, set) && DefDatabase<ModeDef>.GetNamedSilentFail("PhobosRadio_CW") is { } cw)
         {
@@ -305,6 +306,12 @@ public static class VehicleHf
             found = BestHome(start, digital, station => RadioDigital.Can(station.parent), rules);
             worked = digital;
             how = "digital";
+        }
+        if (found == null && unmanned && SpeechLines.ByWords)
+        {
+            found = BestHome(start, null, null, rules);
+            worked = null;
+            how = "voice";
         }
         return found;
     }
@@ -357,7 +364,7 @@ public static class VehicleHf
             return new ConvoyReach(false, 0, 0, double.NegativeInfinity, Line(why));
         }
         var start = new RelayNode(hf.End, convoy.Tile, convoy.LabelCap, convoy, SiteMetres: RelayNode.SiteOf(convoy.Tile));
-        return ReachHome(convoy, start, hf.Vehicle, hf.Set, sayWhy, voiceOnly);
+        return ReachHome(convoy, start, hf.Vehicle, hf.Set, sayWhy, voiceOnly, convoy is VehicleCaravan vehicles && RoadOrders.NobodyAboard(vehicles));
     }
 
     /// <summary>
@@ -373,9 +380,10 @@ public static class VehicleHf
     }
 
     /// <summary>The way home of one HF end, its picture and its link sheet kept under <paramref name="caller"/>.</summary>
-    static ConvoyReach? ReachHome(object caller, RelayNode start, VehiclePawn vehicle, VehicleHfSetDef set, bool sayWhy, bool voiceOnly)
+    static ConvoyReach? ReachHome(object caller, RelayNode start, VehiclePawn vehicle, VehicleHfSetDef set, bool sayWhy, bool voiceOnly,
+        bool unmanned = false)
     {
-        if (Work(start, vehicle, set, RadioRulesDef.Current, out ModeDef? worked, out string how, voiceOnly) is not { } reached)
+        if (Work(start, vehicle, set, RadioRulesDef.Current, out ModeDef? worked, out string how, voiceOnly, unmanned) is not { } reached)
         {
             if (!sayWhy) return null;
             ReachDrawing.Keep(caller, null);
@@ -393,7 +401,9 @@ public static class VehicleHf
         }
         else if (Seen.Wants("radio.vehicle-hf-reach", vehicle, how)) Seen.Note("radio.vehicle-hf-reach", vehicle, set.label + ", " + seen, how);
         // No horizon on HF: the ground wave and the sky carry it past the curve of the world.
-        return new ConvoyReach(true, km, km, margin, LineFor(how, reached.Home, reached.Link), reached.Home.Tile, Morse: how == "morse", Digital: how == "digital");
+        bool faint = how == "voice" && !reached.Link.Workable;
+        return new ConvoyReach(true, km, km, margin, LineFor(how, reached.Home, reached.Link) + (faint ? HomeReach.FaintText(margin) : ""), reached.Home.Tile,
+            Morse: how == "morse", Digital: how == "digital", Faint: faint);
     }
 
     /// <summary>

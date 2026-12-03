@@ -312,7 +312,7 @@ public sealed class CompPhobosSupplyRun : VehicleComp
         if (TownHelp.WaitFor(convoy) is { } help) return help;
         if (!RemoteControl.CrewDrives(Vehicle) && !RouteControl.KitWorks(Vehicle)) return "PhobosSupplyRun_WaitNoDriver".Translate().Resolve();
         if (Vehicle.CompFueledTravel is { EmptyTank: true }) return "PhobosSupplyRun_WaitNoFuel".Translate().Resolve();
-        if (convoy != null && !RemoteControl.CrewDrives(Vehicle) && ConvoyRadio.Available && !ConvoyRadio.InTouch(convoy))
+        if (convoy != null && !RemoteControl.CrewDrives(Vehicle) && ConvoyRadio.Available && !ConvoyRadio.CarriesOrders(convoy))
             return RoadOrders.SilentWhy(Vehicle);
         return null;
     }
@@ -626,7 +626,7 @@ public sealed class CompPhobosSupplyRun : VehicleComp
         }
         SupplyStop target = stops[at];
         // Radio reach for a crewless run (the owner's two settings): out of reach while driving, it holds, carries on or turns back.
-        if (crewless && ConvoyRadio.Available && moving && VehicleSystemsMod.Settings.supplyRunRadio == SupplyRunRadio.AllTheWay && !ConvoyRadio.InTouch(convoy))
+        if (crewless && ConvoyRadio.Available && moving && VehicleSystemsMod.Settings.supplyRunRadio == SupplyRunRadio.AllTheWay && !ConvoyRadio.CarriesOrders(convoy))
         {
             switch (VehicleSystemsMod.Settings.supplyRunLostLink)
             {
@@ -648,7 +648,7 @@ public sealed class CompPhobosSupplyRun : VehicleComp
         }
         if (heldForLink)
         {
-            if (!ConvoyRadio.InTouch(convoy))
+            if (!ConvoyRadio.CarriesOrders(convoy))
             {
                 // Framework 0.404.0: the battery, not the distance, when that is why nobody hears it.
                 if (RoadOrders.FlatBattery(Vehicle)) Waits("PhobosSupplyRun_WaitFlat".Translate().Resolve());

@@ -16,6 +16,23 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.429.0] - 2026-12-04 - Draft
+
+For D'thorga Radio Framework 0.178.0, where faint voice lines count. **Install both together.** Not yet tested in game.
+
+### Changed
+
+- **A vehicle with nobody aboard takes orders only over a line clear enough for them.** A faint voice line home, which the Radio Framework now counts for talk and advice, does not send it off, drive it on or turn it round. With people aboard
+  a faint line does for a warning of an ambush, a medevac call or talking an airdrop in. Without the Radio Framework nothing changes.
+
+### For modders
+
+- ConvoyReach has Faint, and CarriesOrders (in touch, and not only faintly); ConvoyRadio.CarriesOrders(convoy) asks it beside InTouch.
+
+### Save compatibility
+
+Safe to add. Nothing new is saved.
+
 ## [0.428.0] - 2026-12-04 - Draft
 
 More that a machine's window can show, for D'thorga Chemistry, which is being built. No building uses it yet. Not yet tested in game.

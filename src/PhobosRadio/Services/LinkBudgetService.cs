@@ -52,7 +52,10 @@ public sealed class LinkEvaluation
 
     public LinkOutcome Outcome => Budget.Outcome;
     public double MarginDb => Budget.MarginDb;
-    public bool InTouch => Outcome >= LinkOutcome.Workable;
+    /// <summary>Whether the two ends are in touch: a workable line, or where spoken words are counted any that carries some (<see cref="SpeechLines.LeastDb"/>).</summary>
+    public bool InTouch => MarginDb >= SpeechLines.LeastDb(Mode, RadioRulesDef.Current);
+    /// <summary>In touch with no need to count words.</summary>
+    public bool Workable => Outcome >= LinkOutcome.Workable;
 
     /// <summary>Jamming at the receiver of the direction that limits this link, in dBm, or −∞.</summary>
     public double JammingAtLimitingReceiverDbm => Budget.ReverseLimits ? JammingAtADbm : JammingAtBDbm;

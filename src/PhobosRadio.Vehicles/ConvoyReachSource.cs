@@ -154,7 +154,8 @@ public sealed class ConvoyReachSource : IConvoyReachSource
         ConvoyReach reach = HomeReach.Work(convoy, starts, voiceOnly => VehicleHf.ReachHome(convoy, sayWhy: false, voiceOnly),
             // Radio 0.40.0: out of voice reach, but a Morse key at each end may still get through, directly. Radio 0.89.0: then weak-signal
             // digital, a modem at each end (docs/development/radio-hf-upgrades.md): in touch, but no speech or advice.
-            () => ByMorse(convoy, starts, rules) ?? ByDigital(convoy, rules));
+            () => ByMorse(convoy, starts, rules) ?? ByDigital(convoy, rules),
+            unmanned: convoy is VehicleCaravan vehicles && RoadOrders.NobodyAboard(vehicles));
         // Radio 0.169.0: out of reach on the move, with an antenna its people could point at the sky if they stopped.
         return !reach.InTouch && VehicleMotion.Moving(convoy) && CaravanRadios.HasSkyGear(convoy)
             ? reach with { Line = reach.Line + " " + "PhobosRadioSky_StopToSetUp".Translate().Resolve() } : reach;

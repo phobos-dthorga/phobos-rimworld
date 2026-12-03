@@ -95,7 +95,9 @@ public static class HfForecast
     static HfCarry Carry(double lossDb, Func<double, double> noiseDbm)
     {
         ModeDef speech = SpeechMode, morse = RadioMorse.Mode ?? speech;
-        return HfCarryRule.Of(lossDb, noiseDbm(speech.bandwidthHz), speech.requiredSnrDb, noiseDbm(morse.bandwidthHz), morse.requiredSnrDb, RadioRulesDef.Current.workableDb);
+        RadioRulesDef rules = RadioRulesDef.Current;
+        return HfCarryRule.Of(lossDb, noiseDbm(speech.bandwidthHz), speech.requiredSnrDb, noiseDbm(morse.bandwidthHz), morse.requiredSnrDb,
+            SpeechLines.LeastDb(speech, rules), SpeechLines.LeastDb(morse, rules));
     }
 
     /// <summary>HF's speech, SSB.</summary>

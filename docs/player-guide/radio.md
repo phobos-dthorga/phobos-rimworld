@@ -308,13 +308,18 @@ sheet shows it as **Words heard**.
 | 6 dB, a fair line | 95 | 45% | 11 | 1 in 60 | 3 minutes longer |
 | 14 dB and over, a clear line | 99 | 50% | 10 | never | no longer |
 
+- **Every radio reaches further** (from 0.178.0). A hand-held, a vehicle, a caravan, an aircraft, a relay, a satellite or a town is in touch from 0 dB up, where
+  it used to take 6. Over open ground that is up to twice as far. The [coverage maps](#convoys-on-the-world-map) count it.
 - **Faint towns can be called.** Where there is no good line, no satellite and no Morse, a town from 0 dB up is in the call menu, as a marginal line. Ask for
   what you need, and expect to pay for it twice now and then.
-- **Radio friends, neighbours who call you and evening calls still want a good line.** An agreed regular call is kept over a faint one.
+- **A convoy on a faint line** says so in its pane, with how many words in 100 get through. Talk, advice and lessons work, the poorer for it.
+- **Orders to a vehicle with nobody aboard want a good line** (6 dB), and so does slow-scan driving: an order is heard whole or not at all. Morse and digital carry one too.
+- **A call for help can lose its detail** on a colonist's own weak line, about one in ten at the very edge: you hear who called, but not what is wrong, and nobody is sent by
+  themselves. A sighting can lose which side.
 - **Work goes slower too** while somebody is talked through it over a weak line: steps are said again.
 - **Morse loses no words.** It is slower on every line, and the better choice on a weak one.
 - **What helps**: height, a better antenna, less noise near the radio, a relay half way.
-- **On the setting's other two choices** a line is marginal, workable or clean, as it was: advice closes a quarter of the gap on a marginal one, and towns need a workable line.
+- **On the setting's other two choices** a line is marginal, workable or clean, as it was: advice closes a quarter of the gap on a marginal one, and being in touch takes a workable line.
 - Not yet tested in game.
 
 ## Convoys on the world map

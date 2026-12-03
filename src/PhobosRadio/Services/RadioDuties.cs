@@ -384,7 +384,7 @@ public static class RadioDuties
         foreach (RadioEndpoint end in RadioNet.StationEndpoints(radio, RadioMod.Settings.metresPerCell))
         {
             var from = new RelayNode(end, map.Tile, map.Parent.LabelCap, station, SiteMetres: RelayNode.SiteOf(map.Tile));
-            if (RelayNodes.BestChain(from, targets, relays, (duty, "PhobosRadioTrade")) != null) return true;
+            if (RelayNodes.BestChain(new[] { from }, targets, relays, (duty, "PhobosRadioTrade"), duty.ByFaint) != null) return true;
         }
         return false;
     });
@@ -405,7 +405,7 @@ public static class RadioDuties
     static bool CaravanReaches(RadioDuty duty, Caravan caravan) => Kept(duty, caravan, () =>
     {
         if (CaravanEnds(caravan) is not { Count: > 0 } from || duty.FarEnds() is not { Count: > 0 } targets
-            || RelayNodes.BestChain(from, targets, RelayNodes.All().ToList(), (duty, "PhobosRadioTrade")) is not { } found) return false;
+            || RelayNodes.BestChain(from, targets, RelayNodes.All().ToList(), (duty, "PhobosRadioTrade"), duty.ByFaint) is not { } found) return false;
         if (found.chain.WorstMarginDb >= duty.CaravanMarginDb) return true;
         // Heard, but not clearly enough for it: its places at the relays go back.
         RelayNodes.LetGo((duty, "PhobosRadioTrade"));

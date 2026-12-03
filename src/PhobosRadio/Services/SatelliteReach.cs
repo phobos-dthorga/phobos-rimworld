@@ -33,32 +33,36 @@ public static class SatelliteReach
     sealed record Overhead(IReadOnlyList<RelayNode> Satellites, LinkEvaluation First, double MarginDb);
 
     static readonly Phobos.Framework.Persistence.TickCache<string, List<RelayNode>> inOrbit = new(KeepTicks, 1);
-    static readonly Phobos.Framework.Persistence.TickCache<object, List<Overhead>> overhead = new(KeepTicks, 64);
-    static readonly Phobos.Framework.Persistence.TickCache<(object Origin, Faction? Only, AskFor Ask), FactionDoctorLink?> found = new(KeepTicks, 256);
+    static readonly Phobos.Framework.Persistence.TickCache<(object Origin, bool Faint), List<Overhead>> overhead = new(KeepTicks, 128);
+    static readonly Phobos.Framework.Persistence.TickCache<(object Origin, Faction? Only, AskFor Ask, bool Faint), FactionDoctorLink?> found = new(KeepTicks, 256);
 
     /// <summary>Every satellite of the player's that works now.</summary>
     static List<RelayNode> InOrbit() => inOrbit.Get("", static _ => new SatelliteRelaySource().Nodes().ToList());
 
     /// <summary>
     /// The best town by satellite from this place among the factions <paramref name="asks"/> lets through, an ally before any other, or null.
-    /// <paramref name="origin"/> is what its answer is kept under; <paramref name="froms"/> its radios, asked only when there is a satellite.
+    /// <paramref name="origin"/> is what its answer is kept under; <paramref name="froms"/> its radios, asked only when there is a satellite. Every hop is workable, or with
+    /// <paramref name="faint"/> (Radio 0.178.0) in touch at all, where words are counted.
     /// </summary>
-    public static FactionDoctorLink? Best(object origin, System.Func<IReadOnlyList<RelayNode>> froms, Faction? only, AskFor ask, System.Predicate<Faction> asks)
+    public static FactionDoctorLink? Best(object origin, System.Func<IReadOnlyList<RelayNode>> froms, Faction? only, AskFor ask, System.Predicate<Faction> asks,
+        bool faint = false)
     {
         List<RelayNode> satellites = InOrbit();
         if (satellites.Count == 0) return null;
-        return found.Get((origin, only, ask), key =>
+        return found.Get((origin, only, ask, faint), key =>
         {
             object holder = (origin, "PhobosRadioSatellite");
             IReadOnlyList<RelayNode> ends = froms();
             if (ends.Count == 0) return null;
-            List<Overhead> ways = overhead.Get(origin, _ => Hear(ends, satellites, holder));
-            return ways.Count == 0 ? null : Search(ways, asks, holder, ends[0].End.Kind);
+            List<Overhead> ways = overhead.Get((origin, faint), _ => Hear(ends, satellites, holder, faint));
+            return ways.Count == 0 ? null : Search(ways, asks, holder, ends[0].End.Kind, faint);
         });
     }
 
+    static bool Carries(LinkEvaluation link, bool faint) => faint ? link.InTouch : link.Workable;
+
     /// <summary>The satellites these radios hear now, and those that one of them hears in turn.</summary>
-    static List<Overhead> Hear(IReadOnlyList<RelayNode> ends, List<RelayNode> satellites, object holder)
+    static List<Overhead> Hear(IReadOnlyList<RelayNode> ends, List<RelayNode> satellites, object holder, bool faint)
     {
         RadioRulesDef rules = RadioRulesDef.Current;
         ChannelKindDef kind = ends[0].End.Kind;
@@ -70,7 +74,7 @@ public static class SatelliteReach
             if (!RelayNodes.HasRoomFor(satellite, kind, holder)) continue;
             LinkEvaluation? up = null;
             foreach (RelayNode end in ends)
-                if (LinkBudgetService.EvaluateWorld(end, satellite, rules) is { InTouch: true } link && (up == null || link.MarginDb > up.MarginDb)) up = link;
+                if (LinkBudgetService.EvaluateWorld(end, satellite, rules) is { } link && Carries(link, faint) && (up == null || link.MarginDb > up.MarginDb)) up = link;
             if (up == null) continue;
             var way = new Overhead(new[] { satellite }, up, up.MarginDb);
             direct.Add(way);
@@ -82,7 +86,7 @@ public static class SatelliteReach
             foreach (RelayNode second in satellites)
             {
                 if (second.Owner == first.Owner || !RelayNodes.HasRoomFor(second, kind, holder)) continue;
-                if (LinkBudgetService.EvaluateWorld(first, second, rules) is not { InTouch: true } across) continue;
+                if (LinkBudgetService.EvaluateWorld(first, second, rules) is not { } across || !Carries(across, faint)) continue;
                 double margin = System.Math.Min(way.MarginDb, across.MarginDb);
                 if (best.TryGetValue(second.Owner, out Overhead? held) && held.MarginDb >= margin) continue;
                 best[second.Owner] = new Overhead(new[] { first, second }, way.First, margin);
@@ -91,7 +95,7 @@ public static class SatelliteReach
         return best.Values.ToList();
     }
 
-    static FactionDoctorLink? Search(List<Overhead> ways, System.Predicate<Faction> asks, object holder, ChannelKindDef kind)
+    static FactionDoctorLink? Search(List<Overhead> ways, System.Predicate<Faction> asks, object holder, ChannelKindDef kind, bool faint)
     {
         RadioRulesDef rules = RadioRulesDef.Current;
         var asked = new Dictionary<Faction, bool>();
@@ -104,11 +108,12 @@ public static class SatelliteReach
             if (!ring) continue;
             (FactionDoctors.StandingOf(faction) == FactionStanding.Ally ? allies : others).Add((town, Find.WorldGrid.GetTileCenter(town.Tile).normalized));
         }
-        return Through(ways, allies, rules, holder, kind) ?? Through(ways, others, rules, holder, kind);
+        return Through(ways, allies, rules, holder, kind, faint) ?? Through(ways, others, rules, holder, kind, faint);
     }
 
     /// <summary>The best town of these, each satellite asked only about the nearest beneath it.</summary>
-    static FactionDoctorLink? Through(List<Overhead> ways, List<(Settlement Town, Vector3 Up)> towns, RadioRulesDef rules, object holder, ChannelKindDef kind)
+    static FactionDoctorLink? Through(List<Overhead> ways, List<(Settlement Town, Vector3 Up)> towns, RadioRulesDef rules, object holder, ChannelKindDef kind,
+        bool faint)
     {
         FactionDoctorLink? best = null;
         if (towns.Count == 0) return null;
@@ -126,7 +131,7 @@ public static class SatelliteReach
                 nearest = town;
             }
             if (nearest == null || SettlementRadios.EndTowardSky(nearest) is not { } end) continue;
-            if (LinkBudgetService.EvaluateWorld(last, end, rules) is not { InTouch: true } down) continue;
+            if (LinkBudgetService.EvaluateWorld(last, end, rules) is not { } down || !Carries(down, faint)) continue;
             double margin = System.Math.Min(way.MarginDb, down.MarginDb);
             if (best != null && margin <= best.MarginDb) continue;
             best = new FactionDoctorLink(nearest.Faction, nearest, margin, way.First.Band, way.First.Mode, way.Satellites.Count).WithOurEnd(way.First).WithTheirEnd(down) with

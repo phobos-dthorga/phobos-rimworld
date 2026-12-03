@@ -234,7 +234,7 @@ public class ChannelTests
     public void AForecastCountsHowStrongTheSkyLeavesIt()
     {
         // Radio 0.147.0. 100 W and two dipoles arrive 54.3 dB over the loss. Speech in 2.4 kHz needs 10 dB, Morse in 500 Hz 3 dB, each with 6 to spare.
-        HfCarry Carry(double loss) => HfCarryRule.Of(loss, -107, 10, -113.8, 3, 6);
+        HfCarry Carry(double loss) => HfCarryRule.Of(loss, -107, 10, -113.8, 3, 6, 6);
         Assert.Equal(HfCarry.Speech, Carry(145));
         Assert.Equal(HfCarry.Morse, Carry(146));
         Assert.Equal(HfCarry.Morse, Carry(159));

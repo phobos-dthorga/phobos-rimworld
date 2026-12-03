@@ -153,12 +153,12 @@ public static class RelayNodes
 
     /// <summary>
     /// What one hop between two nodes has to spare, or null when they are not in touch (Radio 0.41.0: through the tiles' own link budget,
-    /// high ground between them included). The one hop both searches below ask. <paramref name="leastDb"/> (Radio 0.177.0) lets a fainter one
-    /// count, for a voice call with no better way.
+    /// high ground between them included). The one hop both searches below ask. Without <paramref name="faint"/> (Radio 0.178.0) a spoken hop must
+    /// be workable, whichever way the player has links run.
     /// </summary>
-    static double? HopMargin(RelayNode a, RelayNode b, RadioRulesDef rules, double? leastDb = null) =>
+    static double? HopMargin(RelayNode a, RelayNode b, RadioRulesDef rules, bool faint = true) =>
         Backbone.Between(a, b) is { } way ? Joined(way, rules)
-        : LinkBudgetService.EvaluateWorld(a, b, rules) is { } link && (leastDb is { } least ? link.MarginDb >= least : link.InTouch) ? link.MarginDb : null;
+        : LinkBudgetService.EvaluateWorld(a, b, rules) is { } link && (faint ? link.InTouch : link.Workable) ? link.MarginDb : null;
 
     /// <summary>What a hop by microwave has to spare (Radio 0.151.0; docs/development/radio-data-links.md, DL24): the call crosses as data, so it is as clean
     /// as speech can be while the links hold, however many there are, and has the weakest one's spare on top.</summary>
@@ -238,10 +238,11 @@ public static class RelayNodes
     /// <summary>
     /// The same from a place with several ends (Radio 0.137.0; docs/development/radio-hf-planet.md): every antenna the colony's stations have, or a
     /// convoy's radios, each first hop on whichever serves it best, so one search gives the best chain over them all and each hop between relays is
-    /// weighed once. The node at the chain's start is the end it uses. <paramref name="froms"/> share one owner and one tile.
+    /// weighed once. The node at the chain's start is the end it uses. <paramref name="froms"/> share one owner and one tile. Any hop in touch
+    /// counts, a faint spoken one too where words are counted, but for a caller that looks for a better way first (<paramref name="faint"/> false).
     /// </summary>
     public static (RelayRule.Chain chain, List<RelayNode> nodes)? BestChain(IReadOnlyList<RelayNode> froms, IReadOnlyList<RelayNode> targets,
-        IEnumerable<RelayNode> relays, object? leaseHolder = null, double? leastDb = null)
+        IEnumerable<RelayNode> relays, object? leaseHolder = null, bool faint = true)
     {
         RelayNode from = froms[0];
         var rules = RadioRulesDef.Current;
@@ -262,11 +263,11 @@ public static class RelayNodes
         var firstHopFrom = new Dictionary<int, RelayNode>();
         double? Hop(int a, int b)
         {
-            if (a != 0 || froms.Count == 1) return HopMargin(nodes[a], nodes[b], rules, leastDb);
+            if (a != 0 || froms.Count == 1) return HopMargin(nodes[a], nodes[b], rules, faint);
             double? best = null;
             foreach (RelayNode end in froms)
             {
-                if (HopMargin(end, nodes[b], rules, leastDb) is not { } margin || best is { } held && margin <= held) continue;
+                if (HopMargin(end, nodes[b], rules, faint) is not { } margin || best is { } held && margin <= held) continue;
                 best = margin;
                 firstHopFrom[b] = end;
             }

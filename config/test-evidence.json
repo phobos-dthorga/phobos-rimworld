@@ -445,6 +445,8 @@
     "1178": [{"key": "radio.mail-radio", "variant": "PhobosRadio_MailLetter"}, {"key": "radio.mail-radio", "variant": "PhobosRadio_MailPicture"},
       {"key": "radio.mail-radio", "variant": "PhobosRadio_MailBook"}],
     "1181": [{"key": "radio.advice-words", "expect": {"words": "0.5..0.99", "pace": "0.5..0.77"}}],
+    "1193": [{"key": "radio.faint-home", "expect": {"marginDb": "0..6"}}],
+    "1195": [{"key": "radio.urgent-lost", "expect": {"marginDb": "0..14"}}],
     "1182": [{"key": "radio.faint-call", "expect": {"marginDb": "0..6", "words": "0.8..0.96"}}],
     "1179": [{"key": "radio.mail-radio", "variant": "PhobosRadio_MailResearch"}],
     "1171": [{"key": "radio.radar-age", "expect": {"everyTicks": "31..2500"}}],

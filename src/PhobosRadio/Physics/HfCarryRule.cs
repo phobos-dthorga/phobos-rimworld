@@ -30,11 +30,12 @@ public static class HfCarryRule
         isotropicLossDb - 2 * Skywave.ElevationDb(true, HeightMetres, mhz, Skywave.TakeoffDegrees(km));
 
     /// <summary>What gets through, <paramref name="lossDb"/> taking in the antennas' height (<see cref="WithDipoles"/>): a mode does when it is at
-    /// least <paramref name="spareDb"/> over what it needs, above the noise in its own bandwidth.</summary>
-    public static HfCarry Of(double lossDb, double speechNoiseDbm, double speechNeedsDb, double morseNoiseDbm, double morseNeedsDb, double spareDb)
+    /// least its spare over what it needs, above the noise in its own bandwidth.</summary>
+    public static HfCarry Of(double lossDb, double speechNoiseDbm, double speechNeedsDb, double morseNoiseDbm, double morseNeedsDb, double speechSpareDb,
+        double morseSpareDb)
     {
         double arriving = 10 * Math.Log10(Watts * 1000) + 2 * DipoleDbi - lossDb;
-        if (arriving - speechNoiseDbm >= speechNeedsDb + spareDb) return HfCarry.Speech;
-        return arriving - morseNoiseDbm >= morseNeedsDb + spareDb ? HfCarry.Morse : HfCarry.None;
+        if (arriving - speechNoiseDbm >= speechNeedsDb + speechSpareDb) return HfCarry.Speech;
+        return arriving - morseNoiseDbm >= morseNeedsDb + morseSpareDb ? HfCarry.Morse : HfCarry.None;
     }
 }

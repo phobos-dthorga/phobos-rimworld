@@ -42,6 +42,9 @@ public sealed class OrderDuty : RadioDuty
 
     bool Drives => order.NeedsOperator;
 
+    /// <summary>An order is heard whole or not at all: it wants a workable line.</summary>
+    protected override bool ByFaint => false;
+
     protected override bool HoldsLine => Drives;
 
     protected override bool Moves => Drives;
@@ -103,7 +106,7 @@ public sealed class OrderDuty : RadioDuty
 
     /// <summary>The home station's kept reach to it counts too, however it is made: its HF set, and for a word from the desk by Morse or weak-signal digital.</summary>
     protected override bool AlsoReaches(Thing station, DutyWay way) =>
-        ConvoyRadio.Of(order.Convoy) is { InTouch: true } reach && station.Map is { } map && (int)map.Tile == reach.HomeTile
+        ConvoyRadio.Of(order.Convoy) is { CarriesOrders: true } reach && station.Map is { } map && (int)map.Tile == reach.HomeTile
         && (way == DutyWay.Desk && !Drives || !reach.Morse && !reach.Digital);
 
     protected override void Speak(Pawn pawn) => order.Give(pawn, From, WayKind);

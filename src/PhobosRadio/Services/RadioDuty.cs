@@ -89,6 +89,9 @@ public abstract class RadioDuty
     /// <summary>Why nobody is called for it now, in the player's words; null while someone is. Passed on to whoever posted it.</summary>
     protected internal abstract string? Why { set; }
 
+    /// <summary>Whether a faint spoken line will do, where words are counted (Radio 0.178.0): for talk, never for orders to a machine.</summary>
+    protected internal virtual bool ByFaint => true;
+
     /// <summary>The job of a colonist called to a desk for it.</summary>
     public abstract JobDef Job { get; }
 

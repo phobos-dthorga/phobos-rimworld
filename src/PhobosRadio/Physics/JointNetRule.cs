@@ -19,8 +19,8 @@ public static class JointNetRule
         return past == 0 ? 0 : every - past;
     }
 
-    public static NetHeard Heard(double marginDb, double workableDb, double cleanDb) =>
-        marginDb >= cleanDb ? NetHeard.Clear : marginDb >= workableDb ? NetHeard.Faint : NetHeard.No;
+    public static NetHeard Heard(double marginDb, double leastDb, double cleanDb) =>
+        marginDb >= cleanDb ? NetHeard.Clear : marginDb >= leastDb ? NetHeard.Faint : NetHeard.No;
 
     /// <summary>Whether a season's work has begun (0), is well under way (1) or is nearly done (2), by the part of the season that has passed.</summary>
     public static int Along(double part) => part < 1.0 / 3 ? 0 : part < 2.0 / 3 ? 1 : 2;

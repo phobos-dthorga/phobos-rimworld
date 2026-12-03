@@ -249,7 +249,7 @@ public static class WorldCover
     public static bool Working => working;
     public static float Progress => !working ? 1f : Mathf.Clamp01(done / (float)System.Math.Max(1, expected));
 
-    /// <summary>How many tiles the picture found a contact on (workable or better).</summary>
+    /// <summary>How many tiles the picture found a contact on (<see cref="SpeechLines.LeastDb"/>).</summary>
     public static int Reached => reached;
 
     /// <summary>How many places the picture was worked out from: one, or a colony and each relay that reaches home.</summary>
@@ -585,8 +585,9 @@ public static class WorldCover
         if (!working)
         {
             reached = 0;
+            double least = SpeechLines.LeastDb(combos.Count > 0 ? combos[0].Mode : kind.mode ?? kind.Radio?.mode, rules);
             foreach (int id in painted)
-                if (margins[id] >= rules.workableDb) reached++;
+                if (margins[id] >= least) reached++;
             Version++;
             if (network)
             {

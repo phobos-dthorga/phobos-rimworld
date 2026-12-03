@@ -26,10 +26,11 @@ public static class SpeechLines
     public static string InHundred(double marginDb) => (SpeechRule.Words(marginDb) * 100.0).ToString("0");
 
     /// <summary>
-    /// The least a voice call to another faction needs to spare when no better way is found: nothing, where words are counted, as the call is then as good
-    /// as the words that get through. Null where they are not: a call between tiles is workable or there is none.
+    /// The least a link in this mode has to spare for its two ends to be in touch (Radio 0.178.0; the owner's answer of 4 Dec 2026, "Everywhere"): nothing
+    /// for speech where words are counted, as the call is then as good as the words that get through. Morse, digital and orders to a machine, and speech
+    /// under the setting's other two choices, still want a workable line. The one place that says so.
     /// </summary>
-    public static double? FaintestDb(RadioRulesDef rules) => ByWords ? rules.marginalDb : null;
+    public static double LeastDb(ModeDef? mode, RadioRulesDef rules) => ByWords && Speech(mode) ? rules.marginalDb : rules.workableDb;
 
     /// <summary>The chance a request over this line is misheard.</summary>
     public static double MishearChance(FactionDoctorLink link)
@@ -44,10 +45,10 @@ public static class SpeechLines
         ByWords ? SpeechRule.Lost(marginDb, rules.requestKeyWords, rules.requestTimesSaid)
         : faint ? rules.radioMishearChance : 0.0;
 
-    /// <summary>The chance a call for help one colonist takes down for another loses its detail: said once, with no time to read it back.</summary>
-    public static double RelayedLossChance(MapWayHome way, RadioRulesDef rules) =>
-        way.Via == null ? 0.0
-        : ByWords ? SpeechRule.Lost(way.HopMarginDb, rules.urgentKeyWords, timesSaid: 1)
+    /// <summary>The chance a call for help or a sighting loses its detail: said once to a colonist who takes it down for them, with no time to read it
+    /// back. Where words are counted, over the caller's own line too (Radio 0.178.0), as a faint one carries it now; there it is read back.</summary>
+    public static double UrgentLossChance(MapWayHome way, RadioRulesDef rules) =>
+        ByWords ? SpeechRule.Lost(way.HopMarginDb, rules.urgentKeyWords, way.Via != null ? 1 : rules.requestTimesSaid)
         : way.Faint ? rules.personRelayMishearChance : 0.0;
 
     /// <summary>A request's goodwill over this line: <paramref name="clean"/> on the clearest, and never more than the comms console's.</summary>

@@ -229,8 +229,8 @@ public static class JointNet
                 hear = Math.Max(hear, way.Budget.Reverse.MarginDb);
                 heard = Math.Max(heard, way.Budget.Forward.MarginDb);
             }
-            NetHeard how = JointNetRule.Heard(hear, Rules.workableDb, Rules.cleanDb);
-            return how == NetHeard.No ? null : new Voice(town, how == NetHeard.Faint, heard >= Rules.workableDb);
+            NetHeard how = JointNetRule.Heard(hear, SpeechLines.LeastDb(there.End.Mode, Rules), Rules.cleanDb);
+            return how == NetHeard.No ? null : new Voice(town, how == NetHeard.Faint, heard >= SpeechLines.LeastDb(there.End.Mode, Rules));
         }
 
         var tried = new HashSet<Settlement>();

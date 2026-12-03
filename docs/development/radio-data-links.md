@@ -8,7 +8,8 @@ the game from 0.152.0** ([as built](#slice-4-as-built-radio-framework-01510-3-de
 ([as built](#slice-5-as-built-radio-framework-01530-3-dec-2026)): what the player's own homes send each other; **slice 7, part 1 built in 0.173.0**
 ([as built](#slice-7-part-1-as-built-radio-framework-01730-3-dec-2026)): picture swaps, far radar pictures and remote guns' cameras by the link's speed; **slice 7, part 2 built in 0.174.0**
 ([as built](#slice-7-part-2-as-built-radio-framework-01740-3-dec-2026)): relays that send data on, and the homes' own mail by data radio, **and in 0.175.0 towns' mail and joint research too**
-([as built](#towns-by-data-radio-as-built-radio-framework-01750-3-dec-2026)); **slice 7, part 3 built in 0.177.0** ([as built](#slice-7-part-3-as-built-radio-framework-01770-3-dec-2026)): voice by the words that get through.
+([as built](#towns-by-data-radio-as-built-radio-framework-01750-3-dec-2026)); **slice 7, part 3 built in 0.177.0** ([as built](#slice-7-part-3-as-built-radio-framework-01770-3-dec-2026)): voice by the words that get through, **and in 0.178.0 faint lines everywhere**
+([as built](#faint-lines-everywhere-as-built-radio-framework-01780-4-dec-2026)).
 Not yet tested in game. The rest is research. A working mock-up page runs the
 idea on the mod's own link figures ([the mock-up page](#the-mock-up-page)). The owner has answered its six questions
 ([the answers](#questions-for-the-owner)), and said "Go ^ ^" to slices 1 and 2 the same day. **What comes next was chosen by card the same
@@ -1058,8 +1059,8 @@ That calls may become slower on a poor link is the owner's card, "Follows the li
 - **What it found: no request was ever misheard.** Between tiles every hop had to be workable, 6 dB, and only a marginal line mishears [C]. So the owner's card of 27 Nov had never been in play.
 - **So faint lines count now**, from 0 dB, for a call to another faction: the last thing tried before weak-signal digital, after a workable line, a satellite and Morse, as Morse loses nothing. For requests, an agreed regular call, a parley and another faction's doctor or
   mechanic. A talk for its own sake (a radio friend, a neighbour's call, the logbook's list of who is in reach) still wants a workable line.
-- **Not changed**: what is in touch at home, the way home from a convoy, relays' and satellites' own hops, the coverage maps, the mood of being in touch, the camera kit's picture (it is noise on a picture, and wants a clean line). Whether the rest
-  should count faint lines too is on the Decisions page (`faint-lines-everywhere`).
+- **Not changed**: what is in touch at home, the way home from a convoy, relays' and satellites' own hops, the coverage maps, the mood of being in touch, the camera kit's picture (it is noise on a picture, and wants a clean line). The owner
+  has since had the rest count faint lines too ([0.178.0](#faint-lines-everywhere-as-built-radio-framework-01780-4-dec-2026)).
 - **A chain is as good as its worst hop**, as it was. Real repeaters add each hop's noise to the next [simplification].
 - **An operator's practice** shifts what Morse and single sideband need, so it moves the words with it [C]. A chat is misheard less by a practised voice, as before.
 - **One place decides** (`Services/SpeechLines.cs`): words or names, and nothing else asks the setting.
@@ -1067,6 +1068,33 @@ That calls may become slower on a poor link is the owner's card, "Follows the li
   HF search with a lower least. **Not measured yet.**
 - **Risk** (`designs.md`): low. More can be asked for from further off, at the console's price and a one in four chance it is wasted, and the window says so before anything is spent.
 - **It leans on relays** ([relays](radio-advice-and-relays.md#relays)) and on [calling other factions](radio-comms-console.md).
+
+## Faint lines everywhere, as built (Radio Framework 0.178.0, 4 Dec 2026)
+
+On the owner's answer on the Decisions page, **"Everywhere"** [O], against the agent's lean. With D'thorga Framework 0.429.0. Test rows 1192 to 1195. **Not yet tested in game.** It is for **As clear as the signal is** alone.
+
+| Question | Offered (the agent's lean in bold) | The owner's answer |
+| --- | --- | --- |
+| Should faint voice lines count everywhere, as they now do for a call to a town? | **Only calls to towns**; convoys' way home too (orders to crewless trucks and slow-scan driving still need a workable line); everywhere (hand-helds, relays and satellites too, and the coverage maps show the wider reach) | **Everywhere** |
+
+**The rule** is one line in one place (`SpeechLines.LeastDb`): speech is in touch from 0 dB, and everything else from 6 dB, as before. It is asked by every link budget, so a station and its hand-helds, caravans, aircraft, relays, satellites, HF, towns,
+the coverage maps and the HF forecast all follow it.
+
+**The agent's, for the owner to revise** [A]:
+
+- **Orders want a good line.** An order to a vehicle with nobody aboard is heard whole or not at all, so it keeps 6 dB, or Morse or digital. It is the option before the owner's, kept as a limit of theirs. Such a vehicle tries Morse and digital before a faint voice line.
+- **A call to a town keeps its order**: a good voice line, a satellite, Morse, a faint voice line, a faint satellite, digital. A talk for its own sake takes faint lines too now.
+- **A call for help or a sighting over a colonist's own line can lose its detail** (9.6% at 0 dB, 0.7% at 6 dB): three words that matter, each read back once. One passed on by another colonist is still said once. Before, such a caller was simply not heard.
+- **A relay's own hop is worked out by its own mode's figures**, as before, and the words counted are the caller's [simplification].
+
+**Found: 0.177.0 let a relay's data hop count from 0 dB** in its search for faint lines to towns. Speech at 0 dB can be followed; data at 0 dB below its need cannot. It wants 6 dB again.
+
+**Cost, as built.** Nothing each tick. A convoy's way home is one search, as before, and one more only for a crewless one whose best voice line is faint. Radio friends and neighbours work out one faction at a time in turn, as they did, with a second search where
+the first found nothing. More far radios in touch means more hops for a relay search to weigh. **Not measured yet.**
+
+**Risk** (`designs.md`): moderate. Every radio reaches further, so a mast, a relay or a satellite is needed a little later than it was; what they buy now is a clear line. The way back is the setting's other two choices, or **Convoys' way home too**.
+
+It leans on relays ([relays](radio-advice-and-relays.md#relays)).
 
 ## Towns by data radio, as built (Radio Framework 0.175.0, 3 Dec 2026)
 
@@ -1384,6 +1412,9 @@ The last answer says what comes first, not when: building waits for the owner's 
 **A seventh, put and answered on the Decisions page the same day** [O]: may mail to friendly towns, and research together with them, go by data radio as well as by satellite? Offered: **no, towns need a
 satellite** (the agent's lean, as the owner said satellites "will be key here"); letters and pictures only; yes, all of it. The owner's answer: **"Yes, all of it"**. Built in
 [0.175.0](#towns-by-data-radio-as-built-radio-framework-01750-3-dec-2026).
+
+**An eighth, put on 3 Dec and answered on 4 Dec 2026** [O]: should faint voice lines count everywhere? The owner's answer: **"Everywhere"**, against the lean. Built in
+[0.178.0](#faint-lines-everywhere-as-built-radio-framework-01780-4-dec-2026), where its options are.
 
 ## Who chose what
 

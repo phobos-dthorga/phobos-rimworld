@@ -119,8 +119,7 @@ public static class RadioUrgent
             if (nextCall.TryGetValue(pawn, out var last) && now < last.At && trouble <= last.Trouble) continue;
             if (!AbleToCall(pawn) || !Alone(pawn, map, rules.talkLoneCells)) continue;
             // Radio 0.120.0 (RN19): kit first (a station, then a cross-band vehicle); only when neither carries the call, a colonist who hears it.
-            MapWayHome way = MapRelays.ByKit(pawn, net) is var kit and not RelayClass.None ? new MapWayHome(kit)
-                : MapRelays.CouldAsk(pawn) ? MapRelays.PersonFor(pawn, net, rules) : default;
+            MapWayHome way = MapRelays.ForUrgent(pawn, net, rules);
             if (!way.Found)
             {
                 // Nobody to relay: look again only after the rules' wait, unless the trouble worsens. With no hand-held, nothing was searched.
@@ -159,11 +158,12 @@ public static class RadioUrgent
     {
         var call = new HelpCall(trouble);
         calling[pawn] = call;
+        // Radio 0.178.0: over the caller's own line too, where words are counted and it is a weak one.
+        call.Garbled = Rand.Chance((float)SpeechLines.UrgentLossChance(way, rules));
         if (way.Via is { } relay)
         {
             // Radio 0.120.0 (RN19): set to set to the relay, on no station's channel; the relay takes it down and passes it on a look later.
             call.Relay = relay;
-            call.Garbled = Rand.Chance((float)SpeechLines.RelayedLossChance(way, rules));
             // Radio 0.129.0 (RE12): with net control at a desk, passed on at once.
             call.PassOnAt = now + (NetControl(map) != null && Hostiles(map) ? 0 : rules.personRelayDelayTicks);
             RadioAir.Begin(new Over(pawn, relay, null, OverKind.Help, now, call.PassOnAt + rules.urgentOverTicks, way.Faint, System.Array.Empty<Thing>()));
@@ -176,8 +176,16 @@ public static class RadioUrgent
             Advance(pawn, call, map, net, rules, now);
             return;
         }
+        NoteLost(pawn, call.Garbled, way, "help");
         BeginUrgent(pawn, OverKind.Help, net, rules, now);
         Advance(pawn, call, map, net, rules, now);
+    }
+
+    /// <summary>For the seen-in-play notes: a caller's own faint line lost the detail (Radio 0.178.0).</summary>
+    private static void NoteLost(Pawn speaker, bool garbled, MapWayHome way, string what)
+    {
+        if (garbled && Seen.Wants("radio.urgent-lost", speaker, what))
+            Seen.Note("radio.urgent-lost", speaker, speaker.LabelShort, what, new[] { new KeyValuePair<string, double>("marginDb", way.HopMarginDb) });
     }
 
     /// <summary>An urgent over from a colonist in touch by kit, carried by the station that serves them (if one does yet).</summary>
@@ -476,10 +484,11 @@ public static class RadioUrgent
         string side = RadarWarning.CompassOf((float)SightingRule.Bearing(x / count - middle.x, z / count - middle.z));
         lastSide[(map.uniqueID, GroupKey(first))] = (side, now);
         string text;
+        // A faint hop may lose which side; since Radio 0.178.0 the reporter's own line may, where words are counted.
+        bool garbled = Rand.Chance((float)SpeechLines.UrgentLossChance(way, rules));
         if (way.Via is { } relay)
         {
-            // Radio 0.120.0 (RN19): set to set to the relay, who passes it on at once over their own kit. A faint hop may lose which side.
-            bool garbled = Rand.Chance((float)SpeechLines.RelayedLossChance(way, rules));
+            // Radio 0.120.0 (RN19): set to set to the relay, who passes it on at once over their own kit.
             RadioAir.Begin(new Over(reporter, relay, null, OverKind.Sighting, now, now + rules.urgentOverTicks, way.Faint, System.Array.Empty<Thing>()));
             BeginUrgent(relay, OverKind.Sighting, net, rules, now);
             MapRelays.Pause(relay, rules.personRelayPauseTicks);
@@ -491,8 +500,10 @@ public static class RadioUrgent
         }
         else
         {
+            NoteLost(reporter, garbled, way, "sighting");
             BeginUrgent(reporter, OverKind.Sighting, net, rules, now);
-            text = "PhobosRadioUrgent_Sighting".Translate(RadioOperators.Name(reporter).Named("REPORTER"), what.Named("WHAT"), side.Named("SIDE")).Resolve();
+            text = (garbled ? "PhobosRadioUrgent_SightingGarbled" : "PhobosRadioUrgent_Sighting").Translate(RadioOperators.Name(reporter).Named("REPORTER"),
+                what.Named("WHAT"), side.Named("SIDE")).Resolve();
         }
         Messages.Message(text, new LookTargets(reporter, first), MessageTypeDefOf.ThreatSmall, historical: false);
         RadioLog.Add(RadioLogKind.Urgent, text);

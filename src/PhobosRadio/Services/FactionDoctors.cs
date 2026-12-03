@@ -297,8 +297,12 @@ public static class FactionDoctors
             Faction faction = all[refreshNext];
             if (!Talks(faction)) continue;
             foreach (Map map in Find.Maps)
-                if (map.IsPlayerHome && RadioNet.For(map).Stations.Count > 0)
-                    WorkOut((map, faction, AskFor.Talk, ReachBy.Voice), map.Tile, CallEnds(map), RadioRulesDef.Current);
+            {
+                if (!map.IsPlayerHome || RadioNet.For(map).Stations.Count == 0) continue;
+                // Radio 0.178.0: and its faint line where it has no better, so that no list of every faction has them all to look for at once.
+                if (WorkOut((map, faction, AskFor.Talk, ReachBy.Voice), map.Tile, CallEnds(map), RadioRulesDef.Current) == null && SpeechLines.ByWords)
+                    WorkOut((map, faction, AskFor.Talk, ReachBy.Faint), map.Tile, CallEnds(map), RadioRulesDef.Current);
+            }
             return;
         }
     }
@@ -344,9 +348,12 @@ public static class FactionDoctors
         if (!Enough(voice, only, rules))
             voice = Better(voice, SatelliteReach.Best(origin, froms, only, ask, faction => Asks(faction, only, ask)), rules);
         if (voice != null) return voice;
-        if (by != ReachBy.Voice) return OverGround(origin, tile, froms, only, ask, by, rules);
-        // Radio 0.177.0: help and a parley may come over a line too weak to chat on; a talk for its own sake waits for a better one.
-        return ask == AskFor.Talk || !SpeechLines.ByWords ? null : OverGround(origin, tile, froms, only, ask, ReachBy.Faint, rules);
+        FactionDoctorLink? found = by != ReachBy.Voice ? OverGround(origin, tile, froms, only, ask, by, rules)
+            : SpeechLines.ByWords ? OverGround(origin, tile, froms, only, ask, ReachBy.Faint, rules) : null;
+        // Radio 0.178.0: a faint voice by satellite, before digital's few words at a time.
+        if (SpeechLines.ByWords && (found == null || found.Mode is { modem: not null }))
+            found = SatelliteReach.Best(origin, froms, only, ask, faction => Asks(faction, only, ask), faint: true) ?? found;
+        return found;
     }
 
     private static FactionDoctorLink? OverGround(object origin, PlanetTile tile, System.Func<IReadOnlyList<RelayNode>> froms, Faction? only, AskFor ask,
@@ -394,6 +401,8 @@ public static class FactionDoctors
         if (!Enough(found, faction, rules)) found = Better(found, SatelliteReach.Best((map, which), () => free, faction, ask, other => Asks(other, faction, ask)), rules);
         if (found == null && by == ReachBy.MorseThenDigital) found = SearchMorse(free, rules, faction, ask);
         found ??= SearchFaint((map, which), map.Tile, free, rules, faction, ask);
+        if (found == null && SpeechLines.ByWords)
+            found = SatelliteReach.Best((map, which), () => free, faction, ask, other => Asks(other, faction, ask), faint: true);
         if (found == null && by != ReachBy.Voice && ask == AskFor.Talk) found = SearchDigital(free, rules, faction);
         around.Set(key, found);
         return found;
@@ -435,10 +444,10 @@ public static class FactionDoctors
     /// near comes sooner; else the better of it and the best HF reaches anywhere, an ally before any other.
     /// </summary>
     private static FactionDoctorLink? SearchVoice(object origin, PlanetTile tile, IReadOnlyList<RelayNode> ends, RadioRulesDef rules, Faction? only, AskFor ask,
-        double? leastDb = null)
+        bool faint = false)
     {
-        FactionDoctorLink? near = Search(origin, tile, ends, rules, only, ask, leastDb);
-        return Enough(near, only, rules) ? near : Better(near, HfReach.Best(ends, rules, faction => Asks(faction, only, ask), leastDb: leastDb), rules);
+        FactionDoctorLink? near = Search(origin, tile, ends, rules, only, ask, faint);
+        return Enough(near, only, rules) ? near : Better(near, HfReach.Best(ends, rules, faction => Asks(faction, only, ask), faint: faint), rules);
     }
 
     /// <summary>
@@ -446,7 +455,7 @@ public static class FactionDoctors
     /// the call is then as good as the words that get through. Asked only when no better voice was found, so it costs one more search, kept as long.
     /// </summary>
     private static FactionDoctorLink? SearchFaint(object origin, PlanetTile tile, IReadOnlyList<RelayNode> ends, RadioRulesDef rules, Faction? only, AskFor ask) =>
-        SpeechLines.FaintestDb(rules) is { } least ? SearchVoice(origin, tile, ends, rules, only, ask, least) : null;
+        SpeechLines.ByWords ? SearchVoice(origin, tile, ends, rules, only, ask, faint: true) : null;
 
     /// <summary>
     /// The settlements a search near a place looks at: those within the rules' <see cref="RadioRulesDef.factionSearchTiles"/>; from an aircraft in
@@ -472,7 +481,7 @@ public static class FactionDoctors
     }
 
     private static FactionDoctorLink? Search(object origin, PlanetTile tile, IReadOnlyList<RelayNode> froms, RadioRulesDef rules, Faction? only, AskFor ask,
-        double? leastDb)
+        bool faint)
     {
         var allies = new List<RelayNode>();
         var others = new List<RelayNode>();
@@ -488,7 +497,7 @@ public static class FactionDoctors
         {
             if (targets.Count == 0) continue;
             // Radio 0.137.0: the best chain over every end at once, where it was the first end that reached at all.
-            if (RelayNodes.BestChain(froms, targets, relays, leaseHolder: holder, leastDb: leastDb) is not { } chain) continue;
+            if (RelayNodes.BestChain(froms, targets, relays, leaseHolder: holder, faint: faint) is not { } chain) continue;
             RelayNode reached = chain.nodes[chain.chain.Path[chain.chain.Path.Count - 1]];
             if (reached.Owner is not Settlement settlement || settlement.Faction is not { } faction) continue;
             // The first hop's band and mode, for the QSL card (Radio 0.62.0): one more look at a hop the search just weighed, once

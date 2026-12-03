@@ -31,6 +31,7 @@
   <PhobosRadioUrgent_SightAnimals>{COUNT} manhunting {KIND}</PhobosRadioUrgent_SightAnimals>
   <PhobosRadioUrgent_SightOthers>{COUNT} {KIND}</PhobosRadioUrgent_SightOthers>
   <PhobosRadioUrgent_Sighting>{REPORTER} on the radio: {WHAT}, on the {SIDE} side.</PhobosRadioUrgent_Sighting>
+  <PhobosRadioUrgent_SightingGarbled>{REPORTER} on the radio: {WHAT}. Which side was lost in the static.</PhobosRadioUrgent_SightingGarbled>
   <PhobosRadioUrgent_TookCover>On the sighting, {COUNT} who do not fight went indoors to take cover.</PhobosRadioUrgent_TookCover>
 
   <!-- A person as a relay (Radio 0.120.0, RN19). Agent-authored, for the owner's review. -->

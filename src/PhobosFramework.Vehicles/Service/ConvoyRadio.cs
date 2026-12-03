@@ -13,8 +13,13 @@ namespace Phobos.VehicleSystems;
 /// to a marginal link's share, and nothing that needs talk (a lesson, a chat) goes over it.</remarks>
 /// <para>Framework 0.391.0: <paramref name="Digital"/>, reached only by weak-signal digital (the radio's HF station upgrades): in touch, but
 /// with no speech and no advice.</para>
+/// <para>Framework 0.429.0: <paramref name="Faint"/>, reached only by speech too weak for every word: talk and advice by what gets through, and no orders.</para>
 public readonly record struct ConvoyReach(bool InTouch, double DistanceKm, double HorizonKm, double MarginDb, string Line, int HomeTile = -1, bool Morse = false,
-    bool Digital = false);
+    bool Digital = false, bool Faint = false)
+{
+    /// <summary>Whether an order to a vehicle with nobody aboard gets through: in touch, and not only by faint speech (Framework 0.429.0).</summary>
+    public bool CarriesOrders => InTouch && !Faint;
+}
 
 /// <summary>Something that can answer whether a convoy is in radio reach of home: the Radio Framework's tie-in, when it is installed.</summary>
 public interface IConvoyReachSource
@@ -104,6 +109,9 @@ public static class ConvoyRadio
     public static void Forget(Caravan convoy) => cache.Forget(convoy);
 
     public static bool InTouch(Caravan convoy) => Of(convoy) is { InTouch: true };
+
+    /// <summary>Whether a convoy with nobody aboard hears its orders from home.</summary>
+    public static bool CarriesOrders(Caravan convoy) => Of(convoy) is { CarriesOrders: true };
 
     static readonly TickCache<Caravan, string?> roadCache = new(RoadWork.Interval, 64);
 

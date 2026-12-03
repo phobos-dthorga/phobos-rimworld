@@ -86,5 +86,5 @@ public sealed class WorldLinkPath
 
     /// <summary>Whether the ground in the way is what loses this link: inside the horizon, not in touch, and in touch without the ground.</summary>
     public bool GroundLosesIt(RadioRulesDef rules) =>
-        Link != null && !Link.InTouch && !OverHorizon && TerrainLossDb > 0 && Link.MarginDb + TerrainLossDb >= rules.workableDb;
+        Link != null && !Link.InTouch && !OverHorizon && TerrainLossDb > 0 && Link.MarginDb + TerrainLossDb >= SpeechLines.LeastDb(Link.Mode, rules);
 }

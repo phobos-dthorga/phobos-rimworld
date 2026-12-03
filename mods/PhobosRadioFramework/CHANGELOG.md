@@ -24,6 +24,38 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.178.0] - 2026-12-04 - Draft
+
+Faint voice lines count everywhere (the owner, on the Decisions page, 4 Dec 2026: "Everywhere"). **Needs D'thorga Framework 0.429.0: install both together.** Not yet tested in game.
+
+**All of this is for "How fast a data link runs" on "As clear as the signal is", the default.** On the setting's other two choices nothing changes.
+
+### Changed
+
+- **Every radio that carries speech reaches further.** Two ends are in touch from 0 dB to spare, where it took 6: hand-helds and vehicles at home, caravans and aircraft on their way home, relays, satellites, HF, and calls to towns. Over open
+  ground 6 dB is up to twice the distance, where the curve of the world allows it. At the edge about 81 words in 100 get through, so advice teaches less and calls take longer, as 0.177.0 made them.
+- **The coverage maps count the faint reach too**, and the HF bands tab's forecast for speech.
+- **A convoy on a faint line says so**: its radio line tells how many words in 100 get through.
+- **Orders to a vehicle with nobody aboard still want a good line**, and so does slow-scan driving. Such a vehicle takes Morse or digital home before a faint voice line, so it loses no reach it had.
+- **Radio friends, neighbours' calls and the logbook's list of who is in reach count faint lines too**, which 0.177.0 had left out.
+- **A call for help or a sighting over a colonist's own weak line can lose its detail**: about one in ten on the weakest line, one in 140 on a fair one. Home then hears who called, but not what is wrong, or not from which side. Nobody is
+  sent by themselves for a call whose detail was lost, as with one passed on.
+- **The description of "How fast a data link runs" says all this.**
+
+### Fixed
+
+- **A call to a town could go over a relay too weak for it.** 0.177.0's search for faint lines counted every hop from 0 dB, a relay's own data hops among them, which need a stronger signal than speech does. They want 6 dB again.
+
+### For modders
+
+- LinkEvaluation.InTouch is from 0 dB for speech where words are counted; Workable is the old line. SpeechLines.LeastDb(mode, rules) is the one place that says how little counts.
+- RelayNodes.BestChain, HfReach.Best and SatelliteReach.Best take faint, in place of the first two's least margin of 0.177.0.
+- RadioDuty has ByFaint, true by default: whether a faint spoken line will do for it.
+
+### Save compatibility
+
+Safe to add. Nothing new is saved.
+
 ## [0.177.0] - 2026-12-03 - Draft
 
 Voice by the words that get through (the owner, 3 Dec 2026: "Go with Slice 7, part 3, please as well! ^ ^"). Needs D'thorga Framework 0.422.0, as before. Not yet tested in game.

@@ -24,7 +24,8 @@ Everything is a Def:
 - **Voice by the words that get through** (0.177.0): while the player has links run as clear as the signal is, `Phobos.Radio.Services.SpeechLines` decides what a voice line does to a request, a price, a
   chat and advice, from `Phobos.Radio.Physics.SpeechRule`. A mode is speech when it has no `modem` and is not `keyed`. The rules Def's `requestKeyWords`, `requestTimesSaid`, `urgentKeyWords` and
   `requestTalkTicks` are authored; `adviceShareSolid`, `radioTraderGoodwillClean` and the rest are what the clearest line gives. A call option of your own (`RadioCallDialog.Register`) asks
-  `RadioDiplomacy.Misheard(link)` and `SpeechLines.Goodwill(link, clean, console)`; both took the line's name before 0.177.0.
+  `RadioDiplomacy.Misheard(link)` and `SpeechLines.Goodwill(link, clean, console)`; both took the line's name before 0.177.0. **Faint lines count everywhere** (0.178.0): `SpeechLines.LeastDb(mode, rules)` is the least a link has to spare to be in touch, 0 dB for speech
+  while words are counted and `workableDb` for everything else, and `LinkEvaluation.InTouch` asks it. Ask `LinkEvaluation.Workable`, or a convoy's `ConvoyReach.CarriesOrders`, for what must be heard whole.
 - **Relays that send data on** (0.174.0): `Phobos.Radio.Services.DataWays.Between(home, far)` is the fastest way for data from a home to another home or a town, over the stations and the
   relays with a modem in `CompProperties_Radio.modems` (or a station's modem upgrade). A relay from your own `IRelaySource` counts if its radio has one, is not
   `relayOnly`, and it is not a vehicle's or a satellite's. A world object that implements `IDataRelaySite` can offer the **Fit data relay** button with `DataRelays.ForCaravan`; a relay post's Def names the

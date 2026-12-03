@@ -9,7 +9,7 @@ namespace Phobos.Radio.Vehicles;
 
 /// <summary>
 /// The in-touch mood on the road (Radio 0.44.0; the owner's card of 27 Nov 2026, for any caravan of the player's, on foot or in vehicles):
-/// a caravan's reach home as D'thorga Framework last kept it, as an outcome. In touch is workable or better (by Morse too); short of that,
+/// a caravan's reach home as D'thorga Framework last kept it, as an outcome. In touch is as good as what the way has to spare (by Morse too); short of that,
 /// the direct link's margin, which may be faint. The mood only reads it.
 /// </summary>
 public static class CaravanTouch
@@ -19,11 +19,10 @@ public static class CaravanTouch
         return ConvoyRadio.Kept(caravan) is { } reach ? OutcomeOf(reach) : null;
     }
 
-    /// <summary>A way home as an outcome: in touch is workable at least, short of it faint at most.</summary>
+    /// <summary>A way home as an outcome: short of in touch, faint at most.</summary>
     internal static LinkOutcome OutcomeOf(ConvoyReach reach)
     {
         LinkOutcome outcome = RadioRulesDef.Current.MarginBands.Classify(reach.MarginDb);
-        if (reach.InTouch && outcome < LinkOutcome.Workable) return LinkOutcome.Workable;
         if (!reach.InTouch && outcome >= LinkOutcome.Workable) return LinkOutcome.Marginal;
         return outcome;
     }

@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.177.0, built 3 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.178.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -145,7 +145,7 @@ figures are here.
   wide data modem are station upgrades. From 0.173.0 **pictures go by that speed too**: swaps between two data modems, how fresh another colony's radar
   picture is, and how well a remote gun aims through its camera on a weak signal. From 0.174.0 **relays can send data on** (a caravan fits a data relay
   at a relay mast or a relay post), and your own homes send each other books, lessons and letters by data radio. From 0.175.0 **towns in reach take mail and joint research
-  the same way**, with no satellite. From 0.177.0 **speech follows the signal too**: the link sheet says how many words in 100 get through, and advice, calls, prices and mishearing go by that.
+  the same way**, with no satellite. From 0.177.0 **speech follows the signal too**: the link sheet says how many words in 100 get through, and advice, calls, prices and mishearing go by that. From 0.178.0 **every radio that carries speech is in touch over a faint line too**, so each reaches further, with words lost at the edge; Morse, digital and orders to a vehicle with nobody aboard want a good line.
 - **Crewless trucks by radio (0.136.0, 0.146.0, 0.148.0)**, with Vehicle Framework: colonists trade at friendly towns for trucks with nobody aboard, and send them on their way, on a
   hand-held where they stand if a station carries it on. One without a route kit
   is driven by radio until it arrives, at a station or by a passenger in a convoy with the **slow-scan console** (0.149.0).
@@ -334,7 +334,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Radar warns of drop and air raids | When a radar station sees a drop-pod or air raid coming, the raid arrives later, by how far out the radar saw it (about an hour and a half for an air-search radar), and a letter warns of it, unknown at first and identified partway through. Raids that walk in are not held. Off, raids come as usual and the radars still show what they see. | On |
 | Time for a satellite to go round the planet | How long each of your satellites takes for one lap: 1½ hours as in real life (passes of about ten minutes), 3, 6 or 12 hours. Longer laps give longer passes | 6 hours |
 | Satellites age | Satellite batteries wear out over about a year: a worn one goes quiet over the night side, one may go silent for good, and very rarely one comes back working in sunlight only. Off: satellites never age | On |
-| How fast a data link runs | How the link sheet's data speeds are worked out: **as clear as the signal is** (smoothly, by Shannon's limit less what a modem falls short of it), **in steps** (each modem shifts between a few speeds), or **one speed** (a link carries data at it, or none). The first also covers picture swaps, other colonies' radar pictures, remote guns' cameras and, from 0.177.0, speech by the words that get through; the other two leave those simple | As clear as the signal is |
+| How fast a data link runs | How the link sheet's data speeds are worked out: **as clear as the signal is** (smoothly, by Shannon's limit less what a modem falls short of it), **in steps** (each modem shifts between a few speeds), or **one speed** (a link carries data at it, or none). The first also covers picture swaps, other colonies' radar pictures, remote guns' cameras and, from 0.177.0, speech by the words that get through, faint lines included; the other two leave those simple | As clear as the signal is |
 | DX expeditions a year | How often a radio expedition goes on the air from a far place for a few days, announced by a letter days ahead: none, 1, 2 or 4 a year | 1 |
 | Contest weekends a year | How often a radio contest runs, announced a few days ahead: none, 2, 4 or 8 a year | 4 |
 | Contests crowd the HF bands | While a contest runs, its bands carry about 3 dB more noise, so far calls on them are harder that weekend | On |

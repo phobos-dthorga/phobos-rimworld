@@ -108,7 +108,7 @@ public static class RoadOrders
     public static string SilentWhy(VehiclePawn vehicle) =>
         (FlatBattery(vehicle) ? "PhobosSupplyRun_WaitFlat" : "PhobosSupplyRun_WaitNoReach").Translate().Resolve();
 
-    static bool NobodyAboard(VehicleCaravan convoy) =>
+    public static bool NobodyAboard(VehicleCaravan convoy) =>
         convoy.PawnsListForReading.All(p => p is VehiclePawn) && convoy.VehiclesListForReading.All(v => v.AllPawnsAboard.Count == 0);
 
     /// <summary>The first vehicle in it that only an operator can drive, or null: one call is then enough.</summary>
@@ -130,7 +130,7 @@ public static class RoadOrders
         if (holder.SentByRadio)
         {
             holder.SentByRadio = RoadOrderRule.HeardOnTheMove(true, wasMoving, Operated(convoy) != null, holder.Order is { Operator: not null },
-                !ConvoyRadio.Available || ConvoyRadio.InTouch(convoy));
+                !ConvoyRadio.Available || ConvoyRadio.CarriesOrders(convoy));
             ClearTrip(holder);
             holder.SentFrom = convoy.Tile;
             // Somebody on the way to the old order's radio gives the new one.
@@ -193,7 +193,7 @@ public static class RoadOrders
             {
                 // Calling colonists is switched off: with a route kit it sets off by itself where a supply run would.
                 holder.Order = null;
-                if (operated == null && ConvoyRadio.InTouch(convoy)) SetOff(convoy, holder, null, "", "alone");
+                if (operated == null && ConvoyRadio.CarriesOrders(convoy)) SetOff(convoy, holder, null, "", "alone");
                 else Stands(convoy, holder, operated != null ? off : SilentWhy(order.Shown));
                 return;
             }
