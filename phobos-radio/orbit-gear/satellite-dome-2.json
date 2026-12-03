@@ -1,0 +1,44 @@
+{
+  "file": "satellite-dome-2.png",
+  "sha256": "f8b5024ba0551f6462a9ebd98cc7a4ff491590d1790eccbd747141c2c8849c94",
+  "date": "2026-12-03T10:09:48",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite for a satellite antenna dome that bolts to the roof of a truck or the mast of a boat, seen from straight above.\n\nSeen from above: one smooth closed off-white fibreglass dome, a perfect circle, its middle at the exact centre of the canvas, with two soft rings of shading and one small highlight that show it is rounded like half a ball; a thin dark seam all round near its edge; beneath it, showing only as a narrow border, a round grey steel mounting ring with eight evenly spaced bolts and four short square feet sticking out at the diagonals; one small faded safety-orange stripe on the ring at the top of the canvas. Square canvas, plain pure white background. The object is about 85 percent of the canvas width.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, off-white and muted greys with one small faded safety-orange accent, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo dish, rods, vehicle, roof, people, text, letters, numbers, logos, lamps or holes. No ground, shadow outside the object, perspective or tilt.",
+  "seed": 2,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/orbit-gear-2-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/generations",
+  "usage": {
+    "input_tokens": 301,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 301
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2057
+  },
+  "cost_usd": 0.0542,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 28.0
+}

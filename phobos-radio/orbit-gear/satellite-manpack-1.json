@@ -1,0 +1,51 @@
+{
+  "file": "satellite-manpack-1.png",
+  "sha256": "3e58bb1c08e51c2ee6c65b2240edb21e4dc7ad0992b6141742575db4f86dbaf3",
+  "date": "2026-12-03T10:08:22",
+  "prompt": "GAME ITEM SPRITE. One single object seen from above at a slight angle, centred, like an item lying on the ground in a top-down strategy game.\n\nCreate an ORIGINAL game item sprite for a military-style satellite radio carried on the back. Image 1 is our approved HF manpack radio from the same game: match its camera, outline weight, shading, palette and finish exactly, but draw a DIFFERENT, plainly distinguishable object.\n\nDraw ONLY the object, alone on a plain pure white background, filling about 80 percent of the canvas. Square canvas.\n\nA compact sand-tan radio box in a canvas carrying frame with two padded shoulder straps, with two round knobs and one connector on its front. Strapped upright along its right side and standing well above it: a small folding satellite antenna, one straight pale-grey boom with five pairs of short straight metal rods crossing it like plus signs, each pair smaller towards the top. Strapped along its left side: a small folded black tripod. A short coil of black cable joins the antenna to the box. One small faded safety-orange tag on the antenna's tip.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted sand, black and steel colours, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo dish, no telephone handset, no text, letters, numbers, logos, labels, people, animals or ground. No shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/orbit-gear-2-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 390,
+    "input_tokens_details": {
+      "image_tokens": 64,
+      "text_tokens": 326
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2146
+  },
+  "cost_usd": 0.0548,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 42.8,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Manpack.png",
+      "sha256": "f533c814d5067863be8a086bd45fb168dfc3bf801dfe66f62bf33cb5cd984c32",
+      "role": "our approved HF manpack radio from the same game: match its camera, outline weight, shading, palette and finish exactly; draw a DIFFERENT, smaller radio with a different antenna"
+    }
+  ]
+}
