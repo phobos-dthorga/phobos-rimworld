@@ -203,6 +203,8 @@ the hand soil test. **Not yet tested in game.** Weeds, rolling, mulching and the
 | What urea does where Dubs Bad Hygiene has its own fertiliser | Bigger harvest (recommended) · Dubs' faster growth · Both at once | **"Can the biosolids have their own NPK ratio?"** |
 | Nitrogen, phosphorus and potassium | Yes: one N-P-K soil (recommended) · Nutrients only, no faster growth · Biosolids for nitrogen only | **"On top of their own NPK, they should also add some carbon. How does that affect the outcome once more?"** |
 | Pictures for the kit and three buttons | Yes, up to US$1 (recommended) · The kit only · Not yet | **Yes, up to US$1** (US$0.43 spent) |
+| Which soil test kit | Try 2 (recommended) · Try 1 | **Try 2** |
+| Which three field buttons | Try 2 (recommended) · Try 1 · Mixed | **Try 2** |
 
 So biosolids keep Dubs' own effect, a square that grows faster, exactly as it is, **and** their nitrogen, phosphorus, potassium and carbon count in our soil. The answer to the second card, as built:
 
