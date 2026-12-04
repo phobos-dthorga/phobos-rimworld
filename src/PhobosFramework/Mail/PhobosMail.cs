@@ -206,6 +206,25 @@ public static class PhobosMail
         Letter_PhobosMail.Drop(message);
     }
 
+    /// <summary>
+    /// Lets go of all but the last few messages of one kind that share their <see cref="PhobosMessage.data"/> (Framework 0.470.0): for letters that go on and on between two people. Pinned
+    /// ones stay. Returns how many went.
+    /// </summary>
+    public static int KeepLast(PhobosMailKindDef kind, string data, int most)
+    {
+        List<PhobosMessage> same = messages.FindAll(message => message.kind == kind && message.data == data);
+        if (same.Count <= most) return 0;
+        List<int> go = MailboxRule.BeforeTheLast(same.ConvertAll(static message => message.pinned), most);
+        if (go.Count == 0) return 0;
+        foreach (int index in go)
+        {
+            messages.Remove(same[index]);
+            Letter_PhobosMail.Drop(same[index]);
+        }
+        Changed();
+        return go.Count;
+    }
+
     // ---- Many at once (Framework 0.464.0): one change of the mail, however many it is done to ----
 
     /// <summary>Marks many messages read or new, by their numbers. Returns how many changed.</summary>

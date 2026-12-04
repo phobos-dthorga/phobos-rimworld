@@ -53,6 +53,8 @@
       <li>DryadDied</li>
       <li>PsychicBondTorn</li>
       <li>RelicLost</li>
+      <li>PhobosRadio_PenLost</li>
+      <li>PhobosRadio_LostRadioFriend</li>
     </losses>
     <pains>
       <li>HarmedMe</li>
@@ -63,6 +65,7 @@
       <li>EnslavedChild</li>
     </pains>
     <quarrels>
+      <li>PhobosRadio_PenHurt</li>
       <li>InsultedMood</li>
       <li>HadAngeringFight</li>
       <li>BrokeUpWithMeMood</li>

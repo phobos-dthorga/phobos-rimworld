@@ -126,4 +126,16 @@ public class MailboxRuleTests
         Assert.Equal(4, MailboxRule.PlaceOf(waiting, MailGrade.Routine));
         Assert.Equal(0, MailboxRule.PlaceOf(new List<MailGrade>(), MailGrade.Routine));
     }
+
+    // ---- Only the last few of two people's letters stay (Framework 0.470.0) ----
+
+    [Fact]
+    public void TheOldestGo_AndAPinnedOneNeitherGoesNorCounts()
+    {
+        Assert.Empty(MailboxRule.BeforeTheLast(new[] { false, false }, 2));
+        Assert.Equal(new[] { 1, 0 }, MailboxRule.BeforeTheLast(new[] { false, false, false, false }, 2));
+        Assert.Equal(new[] { 2 }, MailboxRule.BeforeTheLast(new[] { true, true, false, false, false }, 2));
+        Assert.Empty(MailboxRule.BeforeTheLast(new[] { true, true, true }, 0));
+        Assert.Empty(MailboxRule.BeforeTheLast(System.Array.Empty<bool>(), 20));
+    }
 }

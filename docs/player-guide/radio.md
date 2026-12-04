@@ -22,6 +22,7 @@ noise decide who hears whom, as with real radios. From that first mast you can g
 | Write to towns, caravans and your other homes | [Mail and data](radio-mail.md) |
 | Share research with a town | [Research together](joint-research.md) |
 | Record a tape that helps somebody on a bad day | [Care letters and tapes](care-and-tapes.md) |
+| Let your people have friends out in the world | [Friends by letter](friends-by-letter.md) |
 | Collect QSL cards, swap pictures, enter contests | [The logbook, cards and pictures](radio-log.md) |
 
 ## Read this first (gotchas)

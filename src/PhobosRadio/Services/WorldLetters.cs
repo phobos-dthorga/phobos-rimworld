@@ -365,10 +365,7 @@ public class WorldLetterJoin : WorldLetterMet
 {
     public override bool Asks(WorldAffair affair) => base.Asks(affair) && affair.outcome.Length == 0;
 
-    static bool MayCome(Pawn? pawn) => pawn is { Dead: false, Destroyed: false, Spawned: false } && Find.WorldPawns.Contains(pawn) && !PawnUtility.IsFactionLeader(pawn) && !PawnUtility.IsKidnappedPawn(pawn)
-        && pawn.DevelopmentalStage.Adult() && !QuestUtility.IsReservedByQuestOrQuestBeingGenerated(pawn);
-
-    public override bool Begin(WorldAffair affair) => MayCome(affair.pawn) && base.Begin(affair);
+    public override bool Begin(WorldAffair affair) => ComesHere.MayStay(affair.pawn) && base.Begin(affair);
 
     public override void Came(WorldAffair affair, PhobosMessage message, Map home)
     {
@@ -392,15 +389,12 @@ public class WorldLetterJoin : WorldLetterMet
 
     public override void Due(WorldAffair affair)
     {
-        if (affair.HomeMap is not { } home || affair.pawn is not { } pawn || !MayCome(pawn)) return;
-        if (!CellFinder.TryFindRandomEdgeCellWith(cell => home.reachability.CanReachColony(cell) && !cell.Fogged(home), home, CellFinder.EdgeRoadChance_Neutral, out IntVec3 cell))
+        if (affair.HomeMap is not { } home || affair.pawn is not { } pawn || !ComesHere.MayStay(pawn)) return;
+        if (!ComesHere.ToStay(pawn, home))
         {
             affair.dueAt = Now + GenDate.TicksPerHour;
             return;
         }
-        Find.WorldPawns.RemovePawn(pawn);
-        pawn.SetFaction(Faction.OfPlayer);
-        GenSpawn.Spawn(pawn, cell, home);
         string text = "PhobosRadioWorldPost_Joined".Translate(affair.writer.Named("WRITER"), affair.townName.Named("TOWN")).Resolve();
         Find.LetterStack.ReceiveLetter("PhobosRadioWorldPost_JoinedLabel".Translate(affair.writer.Named("WRITER")), text, LetterDefOf.PositiveEvent, new LookTargets(pawn));
         RadioLog.Add(RadioLogKind.Diplomacy, text);

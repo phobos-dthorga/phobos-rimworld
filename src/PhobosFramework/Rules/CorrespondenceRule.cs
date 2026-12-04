@@ -63,6 +63,11 @@ public static class CorrespondenceRule
     /// <param name="outsider">It would go to somebody who is not the colony's.</param>
     public static bool MayByThemselves(bool on, WritersChoice choice, bool outsider) => on && choice != WritersChoice.Never && !(outsider && choice == WritersChoice.OwnPeople);
 
+    /// <summary>
+    /// How many there may be of something with so much writing going on (Framework 0.470.0): its own number times the share, and never fewer than one. 0 is no limit, and stays so.
+    /// </summary>
+    public static int Most(int most, float share) => most <= 0 ? 0 : Math.Max(1, (int)Math.Round(most * share, MidpointRounding.AwayFromZero));
+
     /// <summary>Whether another two may begin: not twice with the same one, and within the most for one person and for the colony. 0 is no limit.</summary>
     public static bool MayBegin(bool together, int own, int mostEach, int all, int mostAll) =>
         !together && (mostEach <= 0 || own < mostEach) && (mostAll <= 0 || all < mostAll);

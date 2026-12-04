@@ -98,6 +98,19 @@ public static class MailboxRule
     public static bool Takes(MailGrade grade, int left, int most) => grade != MailGrade.Routine || left < Math.Max(1, most);
 
     /// <summary>
+    /// Which of some messages go so that only the last few stay (Framework 0.470.0): the oldest first, and never one that is pinned, which does not count among the few either.
+    /// </summary>
+    /// <param name="pinned">Whether each is pinned, the oldest first.</param>
+    public static List<int> BeforeTheLast(IReadOnlyList<bool> pinned, int most)
+    {
+        var go = new List<int>();
+        int stay = 0;
+        for (int i = pinned.Count - 1; i >= 0; i--)
+            if (!pinned[i] && ++stay > most) go.Add(i);
+        return go;
+    }
+
+    /// <summary>
     /// Which messages are copies that may go (Framework 0.465.1): of each that came more than once, all but one. The one that stays is pinned if any is, else read if any is,
     /// else the first. A pinned one never goes.
     /// </summary>

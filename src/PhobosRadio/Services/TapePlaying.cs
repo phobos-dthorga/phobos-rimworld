@@ -460,6 +460,8 @@ public class GameComponent_PhobosCare : GameComponent
         TapePlaying.Clear();
         MailedTherapy.Clear();
         CareWriters.Clear();
+        // Radio 0.225.0: friends by letter.
+        PenPals.Clear();
     }
 
     public override void GameComponentTick()
@@ -474,5 +476,6 @@ public class GameComponent_PhobosCare : GameComponent
         TapePlaying.ExposeData();
         MailedTherapy.ExposeData();
         CareWriters.ExposeData();
+        PenPals.ExposeData();
     }
 }

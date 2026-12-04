@@ -27,6 +27,8 @@ public sealed class Window_PhobosWriters : Window
         public Pawn Pawn = null!;
         public string Name = "";
         public WritersChoice[] Chosen = Array.Empty<WritersChoice>();
+        /// <summary>Whom they write to, by kind; "" for nobody (Framework 0.470.0).</summary>
+        public string[] Writes = Array.Empty<string>();
     }
 
     readonly Map home;
@@ -79,8 +81,21 @@ public sealed class Window_PhobosWriters : Window
         (version, readAt) = (Correspondences.Version, Time.realtimeSinceStartup);
         rows.Clear();
         foreach (Pawn pawn in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists.Where(static pawn => !pawn.DevelopmentalStage.Baby()).OrderBy(static pawn => pawn.LabelShort))
-            rows.Add(new Row { Pawn = pawn, Name = pawn.LabelShortCap, Chosen = kinds.ConvertAll(def => Correspondences.ChoiceOf(def, pawn)).ToArray() });
+            rows.Add(new Row { Pawn = pawn, Name = pawn.LabelShortCap, Chosen = kinds.ConvertAll(def => Correspondences.ChoiceOf(def, pawn)).ToArray(), Writes = kinds.ConvertAll(def => WritesTo(def, pawn)).ToArray() });
         doing = kinds.ConvertAll(def => def.On ? def.Worker.Doing(home) : "PhobosWriters_SwitchedOff".Translate().Resolve()).ToArray();
+    }
+
+    static string WritesTo(PhobosCorrespondenceDef def, Pawn pawn)
+    {
+        var words = new System.Text.StringBuilder();
+        foreach (PhobosCorrespondence pair in Correspondences.All)
+        {
+            if (pair.def != def || pair.ours != pawn && !(def.mutual && pair.other == pawn)) continue;
+            if (words.Length == 0) words.Append("PhobosWriters_WritesTo".Translate(pawn.LabelShortCap.Named("PAWN")).Resolve());
+            string other = pair.ours == pawn ? pair.otherName : pair.ours?.LabelShortCap ?? "?";
+            words.Append("\n  - ").Append("PhobosWriters_WritesToLine".Translate(other.Named("OTHER"), pair.StageLabel.Named("STAGE"), pair.exchanges.Named("COUNT")).Resolve());
+        }
+        return words.ToString();
     }
 
     public override void DoWindowContents(Rect inRect)
@@ -119,7 +134,9 @@ public sealed class Window_PhobosWriters : Window
         for (int i = 0; i < kinds.Count; i++)
         {
             PhobosCorrespondenceDef def = kinds[i];
-            if (Widgets.ButtonText(new Rect(rect.x + NameWide + i * (ColumnWide + Gap), rect.y + 2f, ColumnWide, rect.height - 4f), Words(row.Chosen[i], def.On))) Offer(def, new List<Pawn> { row.Pawn });
+            var cell = new Rect(rect.x + NameWide + i * (ColumnWide + Gap), rect.y + 2f, ColumnWide, rect.height - 4f);
+            if (row.Writes[i].Length > 0) TooltipHandler.TipRegion(cell, row.Writes[i]);
+            if (Widgets.ButtonText(cell, Words(row.Chosen[i], def.On))) Offer(def, new List<Pawn> { row.Pawn });
         }
     }
 

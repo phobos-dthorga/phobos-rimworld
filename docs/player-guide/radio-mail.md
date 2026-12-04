@@ -30,7 +30,7 @@
 
 | Pane | What it is for |
 | --- | --- |
-| **Inbox** | Read, answer, pin and throw away. The folders above it are **Inbox** and [**Care**](care-and-tapes.md#the-care-folder) |
+| **Inbox** | Read, answer, pin and throw away. The folders above it are **Inbox**, [**Care**](care-and-tapes.md#the-care-folder) and [**Personal**](friends-by-letter.md) |
 | **Under way** | What is on its way, and the one thing each piece waits for. What has not left can be called back |
 | **Write** | Send from this home |
 | **Ask** | [Ask a town for something](#ask-a-town-for-something) |

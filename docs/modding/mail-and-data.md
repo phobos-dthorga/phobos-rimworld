@@ -126,7 +126,7 @@ public sealed class MyMail : SatelliteMailWorker
 ## Two people who write to each other (Framework 0.467.0)
 
 `Phobos.Framework.Correspondence` keeps pairs: one of the colony's people and somebody else, how far they trust each other, and how often they have exchanged something.
-It knows nothing of radio. A counsellor and a patient are the first kind; friends and frenemies by letter come later on the same footing.
+It knows nothing of radio. A counsellor and a patient are one kind, [friends by letter](#friends-by-letter-of-your-own-radio-02250) another.
 
 ```xml
 <Phobos.Framework.Correspondence.PhobosCorrespondenceDef>
@@ -174,8 +174,46 @@ It knows nothing of radio. A counsellor and a patient are the first kind; friend
 - **The player can always do it by hand.** The switch is only for what happens by itself.
 - `CounsellingWorker` and `CareWriters` in the Radio Framework are a whole example.
 
+**For two who write letters that travel** (Framework 0.470.0):
+
+| You want | Use |
+| --- | --- |
+| The same pair whichever of the two is asked about | `<mutual>true</mutual>` in the Def, as friends are and a counsellor and a patient are not |
+| Its numbers to follow the player's **How busy the mail is** | `<followsShare>true</followsShare>` |
+| More for one person than for another | Override `MostFor(Pawn pawn)` |
+| To send something | `MailCarriers.Send(pair, letter, fromOurs)`. False where nothing takes it now. Set what you keep **before** you send: a carrier may hand it over at once |
+| To know it has arrived, or never will | Override `Arrived(pair, letter, fromOurs, home)` and `Lost(pair, fromOurs)`. `home` is null where it came to somebody out in the world |
+| To keep something with the pair | `pair.SetFact("name", "value")` and `pair.Fact("name")`; for a time, `SetWhen`, `When` and `DaysSince` |
+| One kind to become another | `Correspondences.Become(pair, def)`. What is between them stays |
+
+**A way of your own for letters to travel**, such as a pigeon, is an `IMailCarrier`, registered once with `MailCarriers.Register(new MyPigeons())`. Its `Order` says when it is asked: a note at the same home is 0, the radio 100.
+When a letter is there, call `Correspondences.Arrived(id, letter, fromOurs, home)`, or `Lost(id, fromOurs)`.
+
 - **`Due` and `Ends` are asked in turn, four pairs each game hour.** With 40 pairs, one may wait ten hours. Do not count on the hour.
 - **A worker that throws** is named once in the log, and its kind rests until the game is started again.
+
+## Friends by letter of your own (Radio 0.225.0)
+
+**A new kind of friendship needs no code.** Write a `PhobosCorrespondenceDef` whose `workerClass` is `Phobos.Radio.Services.PenPalWorker`, and put a `Phobos.Radio.PenPalExtension` on it with your own words, mail kind,
+thoughts and figures. `PhobosRadio_PenPals` in the Radio Framework's `PenPals.xml` is the whole example, and the comment at its top says what a line of the words may ask and use.
+
+- **`topics`** are things worth writing about, each with the game's tales that are it, by name. A tale that is not in somebody's game is no error, so tales of any mod can stand there.
+- **`strangers`, `love` and `joins`** turn those parts off for your kind. Love is always held to our own rule first: both 18 or more, and never with a counsellor.
+- **Every state needs a line.** Copy `tests/test_pen_letters.py` if you write many: the game says so only in the log when nothing fits.
+
+**Other people to write to** take a small worker:
+
+```csharp
+public class OldComrades : PenPalWorker
+{
+    // Asked seldom, for one colonist. Whoever does not fit is left out afterwards.
+    protected override IEnumerable<PenPalPerson> Partners(Pawn ours, Map home)
+    {
+        foreach (PenPalPerson person in base.Partners(ours, home)) yield return person;
+        if (MyMod.ComradeOf(ours) is { } comrade) yield return new PenPalPerson(comrade, "visitor", 10f);   // who, how they know each other, how likely
+    }
+}
+```
 
 ## Tapes (Framework 0.466.0)
 

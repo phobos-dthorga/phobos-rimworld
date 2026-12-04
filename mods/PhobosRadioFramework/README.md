@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.224.0, built 5 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.225.0, built 5 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -164,6 +164,7 @@ figures are here.
 - **A counsellor by mail (0.222.0)**: write about somebody who is low, broken down or unconscious, to a friendly town or your other home. The same person answers each time, by letter, voice or video, whichever your link brings in time, and their words may end a breakdown ([the guide](../../docs/player-guide/care-and-tapes.md#somebodys-troubles-to-a-counsellor)). **One new setting**: the most a counsellor sends back.
 - **A tape shelf, a tape recorder and its camera (0.223.0)**: the shelf keeps 240 tapes or wallets on two cells, and looks as full as it is. The recorder records and plays with no radio and no power, and keeps four tapes by somebody's bed. With its camera, what is recorded has pictures ([the guide](../../docs/player-guide/care-and-tapes.md#the-shelf-the-recorder-and-its-camera)).
 - **People look after each other by mail (0.224.0)**: somebody low writes to a counsellor for themself, a friend or a doctor writes for one who has broken down, and a doctor sends the readings of a patient in danger. Tapes play by themselves in a breakdown, and people record them for each other in their own time. A setting turns it off, and each person has a choice of their own ([the guide](../../docs/player-guide/care-and-tapes.md#what-they-do-by-themselves)).
+- **Friends by letter (0.225.0)**: in their own time your people write to radio friends, visitors, family, their own at another home, or a stranger. The letters tell what really happened to them. Out of it come moods, small gifts, visits, quarrels, love by the game's own rules, and once in a long while somebody who asks to live with you. You read along in a quiet Personal folder ([the guide](../../docs/player-guide/friends-by-letter.md)).
 - **Mail across the planet by HF (0.188.0)**: with an **HF modem**, letters and pictures cross the world with no satellite and no relays, whenever a band opens. Friendly towns, your other homes and **mailboxes** on your masts and posts hold mail
   until it can go on. **Nothing over 120 kB goes by HF, and a station connects by itself only at the four hours you set**; somebody on radio watch is sooner
   ([the guide](../../docs/player-guide/radio-mail.md#by-hf-across-the-planet)).
@@ -417,6 +418,8 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | The most a counsellor sends back (0.222.0) | A letter (2 kB), their voice (90 kB) or a video (22 MB). A counsellor sends the best your link brings in time, up to this. A better one helps more and takes longer to cross | A video |
 | People look after each other by mail (0.224.0) | Your people write for help for themselves and each other, play tapes in a breakdown, and record them in their own time. At most one letter an hour is written at each home, and one of a sort every 5 days for each person. What each person may do is chosen in the mail window: the Care folder, **Who writes** | On |
 | The lowest goodwill they may spend down to (0.224.0) | Down to 0, 20, 40 or 60, or never any. For the letters they write by themselves; a faction that is not your ally asks 3 for an answer. What you send yourself is not held to it | Down to 20 |
+| People make friends by letter (0.225.0) | Your people find somebody to write to, and are written to. It costs no goodwill. What each person may do is chosen in the mail window: the Personal folder, **Who writes** | On |
+| How busy the mail is (0.225.0) | Quiet (about half as many friends), Normal, or Lively (about twice as many). Choose Quiet on a slower computer | Normal |
 | Show microwave links and data on the world map (0.151.0) | A beam along each link: blue at full speed, amber as rain slows it, broken red while down, with lights running along it while it carries a call. From 0.174.0 also a thin green line where mail crosses by data radio, from 0.179.0 up to a satellite while its mail crosses, from 0.180.0 where a road camera's picture crosses, and from 0.188.0 a thin amber line where mail crosses by HF | On |
 | Show the grey line on the world map | The day and night edge round the globe while your colony is selected; HF often opens along it at dawn and dusk | Off |
 | Show HF skip zones on the world map | A ring round your colony for each HF band, where the sky first brings it back down this hour | Off |

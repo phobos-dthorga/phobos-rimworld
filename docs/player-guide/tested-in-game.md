@@ -181,4 +181,5 @@ The owner has not yet passed anything in these chapters:
 - [Mail and data](radio-mail.md)
 - [Research together](joint-research.md)
 - [Care letters and tapes](care-and-tapes.md)
+- [Friends by letter](friends-by-letter.md)
 - [The logbook, cards and pictures](radio-log.md)

@@ -20,6 +20,20 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.470.0] - 2026-12-05 - Draft
+
+What friends by letter need, for D'thorga Radio Framework 0.225.0. Not yet tested in game (rows 1888 to 1900). Nothing a player sees changes by itself.
+
+### For modders
+
+- **Letters between two people are handed to carriers** (IMailCarrier): the radio is one, and a note between two at the same home another. A mod can add its own, such as a pigeon.
+- **A pair keeps its own facts and times**, two of the colony's people can write to each other, and one kind can become another without losing what is between the two.
+- **How many there may be follows the player's choice of how busy the mail is**, for a kind that says so: docs/modding/mail-and-data.md.
+
+### Save compatibility
+
+- **Safe to add to any save.**
+
 ## [0.469.0] - 2026-12-05 - Draft
 
 Kinds of writing that people take up by themselves, for D'thorga Radio Framework 0.224.0. Not yet tested in game (rows 1876 to 1880 and 1883 to 1887). The setting it keeps is shown with the radio's mail settings.

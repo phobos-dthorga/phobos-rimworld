@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Friends by letter (Radio 0.225.0; docs/development/radio-care-mail.md, CL36 to CL39). Who writes to whom, what it leaves them with, what may come of it, and the words. Every figure and every word
+    here is agent-authored, for the owner's review.
+
+    A mod's own kind of friendship needs a PhobosCorrespondenceDef with this worker and a PenPalExtension, as below, and a kind of mail. Nothing else has to be written in code.
+
+    How a letter's words are made: r_ours is a letter by one of the colony's people, r_theirs one by somebody out in the world, and r_condoles what a friend writes when the one of the colony's they
+    wrote to has died. What it is about is given as
+      [reader] [writer]    the two names; [place] is where the writer lives; [season] is the season there
+      [thing]              what it happened with: a beast, a project, something made or found. Only a line that asks hasthing==true may use it
+      [whom]               with whom it happened. Only a line that asks haswhom==true may use it
+      [news]               what is said where they live, as part of a sentence: "a baby was born in one of the towns"
+    and as questions a line may ask in brackets before its arrow:
+      first    whether it is the first this one writes to the other
+      how      how they come to know each other: stranger, healed, freed, traded, radio, visitor, family, partner or ours (a home of the same colony)
+      stage    0 to 3: how close they are
+      love     None, Courting or Sweethearts
+      mood     Low, Fair or Good: how the writer is
+      heard    what was in the other's last letter: none, a topic's name, or an event in small letters
+      topic    what they have to tell: one of the topics below, loss, or quiet (nothing much)
+      event    what a letter from out in the world brings: News, Comfort, Gift, Invites, Visits, Joins, Quarrel, MakesUp, Parts or Refused
+    Add lines freely. Every topic must keep at least one line that needs no [thing] and no [whom].
+  -->
+
+  <!-- ==================== Who writes to whom ==================== -->
+  <Phobos.Framework.Correspondence.PhobosCorrespondenceDef>
+    <defName>PhobosRadio_PenPals</defName>
+    <label>friends by letter</label>
+    <description>Two people who write to each other because they like to.</description>
+    <workerClass>Phobos.Radio.Services.PenPalWorker</workerClass>
+    <mutual>true</mutual>
+    <followsShare>true</followsShare>
+    <mostEach>2</mostEach>
+    <mostInAll>40</mostInAll>
+    <trustEachTime>0.06</trustEachTime>
+    <byThemselves>true</byThemselves>
+    <onAtFirst>true</onAtFirst>
+    <folder>PhobosRadio_Personal</folder>
+    <switchLabel>People make friends by letter</switchLabel>
+    <switchTip>In their own time, your people write to somebody: a friend from the radio, a visitor, somebody they healed, family out in the world, one of yours at another home, or a stranger who would like to have letters.
+
+- They write of what really happened to them, and are answered. You can read along in the mail window, in the Personal folder.
+- Letters lift their mood for 3 days, the more so the closer they are. A friend may send something small, write after a loss, ask them to visit, or come to visit.
+- Two who are both 18 or more may come to be more than friends, by the game's own rules of who likes whom.
+- Friends may fall out, and they may die.
+- Once in a long while one asks to come and live with you. You decide. A no costs nothing.
+
+It costs no goodwill. It needs a radio that carries mail. What each person may do can be chosen in the mail window: the Personal folder, "Who writes".</switchTip>
+    <stages>
+      <li>
+        <label>new to each other</label>
+        <trust>0</trust>
+      </li>
+      <li>
+        <label>friends</label>
+        <trust>0.3</trust>
+      </li>
+      <li>
+        <label>close friends</label>
+        <trust>0.6</trust>
+      </li>
+      <li>
+        <label>dear to each other</label>
+        <trust>0.85</trust>
+      </li>
+    </stages>
+    <modExtensions>
+      <li Class="Phobos.Radio.PenPalExtension">
+        <words>PhobosRadio_PenPalWords</words>
+        <mail>PhobosRadio_FriendsLetter</mail>
+        <letterThought>PhobosRadio_PenLetterRead</letterThought>
+        <comfortThought>PhobosRadio_PenComforted</comfortThought>
+        <opinionThought>PhobosRadio_PenFriend</opinionThought>
+        <quarrelThought>PhobosRadio_PenHurt</quarrelThought>
+        <quarrelOpinion>PhobosRadio_PenQuarrel</quarrelOpinion>
+        <metThought>PhobosRadio_PenMet</metThought>
+        <lostThought>PhobosRadio_PenLost</lostThought>
+        <gifts>
+          <Chocolate>4~10</Chocolate>
+          <Pemmican>10~20</Pemmican>
+          <InsectJelly>5~12</InsectJelly>
+          <RawBerries>15~30</RawBerries>
+          <Cloth>10~25</Cloth>
+          <WoolSheep>10~20</WoolSheep>
+          <MedicineHerbal>2~4</MedicineHerbal>
+          <ComponentIndustrial>1~1</ComponentIndustrial>
+        </gifts>
+        <!-- The game's own tales, by name: one that is not in a player's game is simply never told. -->
+        <topics>
+          <li>
+            <name>fight</name>
+            <tales>
+              <li>KilledMajorThreat</li>
+              <li>KilledLongRange</li>
+              <li>KilledMelee</li>
+              <li>KilledMortar</li>
+              <li>KilledCapacity</li>
+              <li>DefeatedHostileFactionLeader</li>
+              <li>CaravanAmbushDefeated</li>
+              <li>CaravanAssaultSuccessful</li>
+            </tales>
+          </li>
+          <li>
+            <name>hurt</name>
+            <tales>
+              <li>Wounded</li>
+              <li>Downed</li>
+            </tales>
+          </li>
+          <li>
+            <name>birth</name>
+            <tales>
+              <li>GaveBirth</li>
+            </tales>
+          </li>
+          <li>
+            <name>love</name>
+            <tales>
+              <li>BecameLover</li>
+              <li>Marriage</li>
+            </tales>
+          </li>
+          <li>
+            <name>parted</name>
+            <tales>
+              <li>Breakup</li>
+            </tales>
+          </li>
+          <li>
+            <name>grave</name>
+            <tales>
+              <li>VisitedGrave</li>
+              <li>BuriedCorpse</li>
+            </tales>
+          </li>
+          <li>
+            <name>beast</name>
+            <tales>
+              <li>TamedAnimal</li>
+              <li>BondedWithAnimal</li>
+              <li>TrainedAnimal</li>
+            </tales>
+          </li>
+          <li>
+            <name>hunt</name>
+            <tales>
+              <li>Hunted</li>
+            </tales>
+          </li>
+          <li>
+            <name>made</name>
+            <tales>
+              <li>CompletedLongCraftingProject</li>
+              <li>CraftedArt</li>
+              <li>CompletedLongConstructionProject</li>
+            </tales>
+          </li>
+          <li>
+            <name>found</name>
+            <tales>
+              <li>MinedValuable</li>
+              <li>StruckMineable</li>
+            </tales>
+          </li>
+          <li>
+            <name>learnt</name>
+            <tales>
+              <li>FinishedResearchProject</li>
+              <li>GainedMasterSkillWithPassion</li>
+              <li>GainedMasterSkillWithoutPassion</li>
+            </tales>
+          </li>
+          <li>
+            <name>trade</name>
+            <tales>
+              <li>TradedWith</li>
+            </tales>
+          </li>
+          <li>
+            <name>party</name>
+            <tales>
+              <li>AttendedParty</li>
+              <li>AttendedConcert</li>
+              <li>HeldConcert</li>
+            </tales>
+          </li>
+          <li>
+            <name>sky</name>
+            <tales>
+              <li>Aurora</li>
+              <li>Eclipse</li>
+            </tales>
+          </li>
+          <li>
+            <name>snow</name>
+            <tales>
+              <li>BuiltSnowman</li>
+            </tales>
+          </li>
+          <li>
+            <name>book</name>
+            <tales>
+              <li>ReadBook</li>
+            </tales>
+          </li>
+          <li>
+            <name>surgery</name>
+            <tales>
+              <li>DidSurgery</li>
+            </tales>
+          </li>
+          <li>
+            <name>ill</name>
+            <tales>
+              <li>IllnessRevealed</li>
+            </tales>
+          </li>
+          <li>
+            <name>fire</name>
+            <tales>
+              <li>WasOnFire</li>
+              <li>CollapseDodged</li>
+            </tales>
+          </li>
+          <li>
+            <name>journey</name>
+            <tales>
+              <li>CaravanFormed</li>
+              <li>CaravanMeeting</li>
+              <li>CaravanRemoteMining</li>
+            </tales>
+          </li>
+        </topics>
+      </li>
+    </modExtensions>
+  </Phobos.Framework.Correspondence.PhobosCorrespondenceDef>
+
+  <!-- ==================== In the mail ==================== -->
+  <!-- Quiet, as the Care folder is: its letters light no lamp and count in no alert. Somebody who asks to live here is told of loudly. -->
+  <Phobos.Framework.Mail.PhobosMailFolderDef>
+    <defName>PhobosRadio_Personal</defName>
+    <label>personal</label>
+    <description>What your people and their friends write to each other. They read their own; you can read along.</description>
+    <quiet>true</quiet>
+    <order>20</order>
+  </Phobos.Framework.Mail.PhobosMailFolderDef>
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_FriendsLetter</defName>
+    <label>a friend's letter</label>
+    <workerClass>Phobos.Radio.UI.RadioMailPenPal</workerClass>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+    <folder>PhobosRadio_Personal</folder>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <!-- What carries a letter of ours out into the world, as a piece of mail: never chosen by hand. Friends take no place from the colony's own business. -->
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_PenLetter</defName>
+    <label>letter to a friend</label>
+    <description>What one of your people has written to a friend out in the world.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailPenLetter</workerClass>
+    <oneWay>true</oneWay>
+    <fromItsOwnWindow>true</fromItsOwnWindow>
+    <uncounted>true</uncounted>
+    <order>97</order>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+    <requestKilobytes>2</requestKilobytes>
+    <replyKilobytes>2</replyKilobytes>
+    <everyDays>0</everyDays>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <!-- ==================== What it leaves people with ==================== -->
+  <ThoughtDef>
+    <defName>PhobosRadio_PenLetterRead</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>2</stackLimit>
+    <stackedEffectMultiplier>0.75</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>a letter for me</label>
+        <description>Somebody I hardly know sat down and wrote to me. I read it twice.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>a letter from my friend</label>
+        <description>My friend has written. It is good to know that somebody out there wonders how I am.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>a letter from my close friend</label>
+        <description>A whole letter, and I could hear the voice in every line of it.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>a letter from my dear friend</label>
+        <description>I kept it until I was by myself, and then I read it slowly, to make it last.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+      <li>
+        <label>a letter from my sweetheart</label>
+        <description>I have it with me. I know it by heart already, and I have it with me all the same.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_PenComforted</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a friend wrote about my loss</label>
+        <description>They did not try to make it better. They only said that they knew, and that they were there.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- What the two think of each other for it: each letter adds to it, up to the most, and a point of it goes each day. -->
+  <ThoughtDef>
+    <defName>PhobosRadio_PenFriend</defName>
+    <thoughtClass>Thought_MemorySocialCumulative</thoughtClass>
+    <stackLimit>300</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <maxCumulatedOpinionOffset>45</maxCumulatedOpinionOffset>
+    <stages>
+      <li>
+        <label>we write to each other</label>
+        <baseOpinionOffset>12</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_PenHurt</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a letter that hurt</label>
+        <description>One line of it was unkind, and it is the only line I remember.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+      <li>
+        <label>a friend will write no more</label>
+        <description>That was the last one. They said so. I keep thinking of what I should have written.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_PenQuarrel</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>20</durationDays>
+    <stackLimit>300</stackLimit>
+    <stackLimitForSameOtherPawn>2</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>fell out by letter</label>
+        <baseOpinionOffset>-15</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_PenMet</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>met the friend I write to</label>
+        <description>There they stood, taller than their letters. We laughed for a long time before either of us could say anything.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+      <li>
+        <label>met the friend I write to, as we said we would</label>
+        <description>We had planned it, page by page, and then it was the day. It was as good as the letters.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_PenLost</defName>
+    <durationDays>15</durationDays>
+    <stackLimit>2</stackLimit>
+    <stages>
+      <li>
+        <label>the friend I wrote to died</label>
+        <description>I still have every letter. There will not be another.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+      <li>
+        <label>my sweetheart out there died</label>
+        <description>We had a whole life on paper, and we were going to begin it. I have the letters, and nobody to send mine to.</description>
+        <baseMoodEffect>-12</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ==================== Writing ==================== -->
+  <JobDef>
+    <defName>PhobosRadio_WriteToFriend</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosWriteToFriend</driverClass>
+    <reportString>writing to a friend.</reportString>
+    <joyDuration>1250</joyDuration>
+    <joyMaxParticipants>1</joyMaxParticipants>
+    <joyKind>Social</joyKind>
+    <joySkill>Social</joySkill>
+    <joyXpPerTick>0.002</joyXpPerTick>
+  </JobDef>
+
+  <JoyGiverDef>
+    <defName>PhobosRadio_WriteToFriend</defName>
+    <giverClass>Phobos.Radio.Work.JoyGiver_PhobosWriteToFriend</giverClass>
+    <baseChance>2.5</baseChance>
+    <jobDef>PhobosRadio_WriteToFriend</jobDef>
+    <joyKind>Social</joyKind>
+    <requiredCapacities>
+      <li>Manipulation</li>
+      <li>Sight</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+</Defs>

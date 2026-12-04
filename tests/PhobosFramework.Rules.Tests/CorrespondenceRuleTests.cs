@@ -99,4 +99,15 @@ public class CorrespondenceRuleTests
         Assert.Equal(0.0, Kind(0.8, untouched: 0.8, lowest: 0.8));
         Assert.Equal(0.0, Kind(0.4, spacing: 0));
     }
+
+    // ---- How much writing there is (Framework 0.470.0) ----
+
+    [Theory]
+    [InlineData(2, 0.5f, 1)]
+    [InlineData(3, 0.5f, 2)]
+    [InlineData(1, 0.5f, 1)]
+    [InlineData(40, 2f, 80)]
+    [InlineData(1, 0.1f, 1)]
+    [InlineData(0, 2f, 0)]
+    public void ThereAreAsManyAsTheShareSays_NeverFewerThanOne_AndNoLimitStaysNone(int most, float share, int expected) => Assert.Equal(expected, CorrespondenceRule.Most(most, share));
 }

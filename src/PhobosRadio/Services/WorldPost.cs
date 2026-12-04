@@ -284,9 +284,9 @@ public static class WorldPost
     }
 
     /// <summary>Whether a town takes a letter in, and something would carry it home from there.</summary>
-    static bool Takes(Settlement at, Map home, float kilobytes) => !at.Destroyed && MailPlaces.Passes(at) && MailSteps.Due(at, home.Parent, kilobytes * 8000.0).At != null;
+    internal static bool Takes(Settlement at, Map home, float kilobytes) => !at.Destroyed && MailPlaces.Passes(at) && MailSteps.Due(at, home.Parent, kilobytes * 8000.0).At != null;
 
-    static void HandIn(PhobosMessage message, Settlement at, Map home)
+    internal static void HandIn(PhobosMessage message, Settlement at, Map home)
     {
         message.marks.Add(new MailPostmark(at.LabelCap, at.Tile, Now, message.marks.Count > 0 ? RadioMailDefOf.PhobosRadio_ByHand : null));
         SatelliteMail.LeaveAt(message, at, home);

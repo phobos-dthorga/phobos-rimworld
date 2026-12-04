@@ -50,6 +50,9 @@ public static class PeopleMet
     static List<MetPerson> people = new();
     static long Now => Find.TickManager.TicksAbs;
 
+    /// <summary>Everybody who is remembered (Radio 0.225.0), for whoever of the colony would like to write to somebody.</summary>
+    internal static IReadOnlyList<MetPerson> People => people;
+
     public static void Clear() => people = new List<MetPerson>();
 
     public static void ExposeData()

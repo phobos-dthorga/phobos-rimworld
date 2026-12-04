@@ -101,7 +101,8 @@ public static class RadioFriends
             return friend;
         }
         if (FactionDoctors.ReachToTalk(map, map.Tile, () => FactionDoctors.CallEnds(map)) is not { } link) return null;
-        if (FactionDoctors.MakePerson(link.Faction, null) is not { } made) return null;
+        // Radio 0.225.0: somebody of theirs the colonist writes to already is who they talk to, so that there is one friendship and not two.
+        if ((PenPals.FriendOf(colonist, link.Faction) ?? FactionDoctors.MakePerson(link.Faction, null)) is not { } made) return null;
         friendships[colonist] = new RadioFriendship { Friend = made };
         string madeText = "PhobosRadioFriend_Made".Translate(colonist.LabelShort.Named("COLONIST"), made.LabelShort.Named("FRIEND"),
             link.Faction.Name.Named("FACTION"), link.Settlement.LabelCap.Named("SETTLEMENT")).Resolve();
@@ -110,6 +111,12 @@ public static class RadioFriends
         RadioQsl.Worked(link, colonist, map.Tile, QslContact.Friend);
         if (Seen.Wants("radio.friend-made", colonist)) Seen.Note("radio.friend-made", colonist, made.LabelShort + ", " + link.Faction.Name);
         return made;
+    }
+
+    /// <summary>They have written to each other (Radio 0.225.0): worth some talking.</summary>
+    internal static void Wrote(Pawn colonist, Pawn friend, float hours)
+    {
+        if (Of(colonist) is { } held && held.Friend == friend) held.Hours += hours;
     }
 
     /// <summary>A chat tick: the friendship grows by the time spent.</summary>
@@ -130,6 +137,8 @@ public static class RadioFriends
         colonist.needs?.mood?.thoughts?.memories?.TryGainMemory(ThoughtMaker.MakeThought(RadioFriendDefOf.PhobosRadio_ChattedWithRadioFriend, stage));
         if (Seen.Wants("radio.friend-chat", colonist, stage.ToString()))
             Seen.Note("radio.friend-chat", colonist, held.Friend.LabelShort + ", " + held.Hours.ToString("0.0") + " h", stage.ToString());
+        // Radio 0.225.0: the same two may write to each other, and it is one friendship.
+        PenPals.Talked(colonist, held.Friend, ticks / (float)GenDate.TicksPerHour);
         // Radio 0.199.0: now and then they speak of a town of theirs, and what it has on the air.
         if (ticks >= GenDate.TicksPerHour && colonist.MapHeld is { } home && Rand.Chance(PhobosTownRadioRulesDef.Only.friendTellsChance)) TownRadios.Tell(held.Friend, faction, home, "friend");
         if (ticks < rules.friendGoodwillChatTicks || rules.friendGoodwillPerQuadrum <= 0 || !FactionDoctors.Talks(faction)) return;
@@ -216,13 +225,9 @@ public static class RadioFriends
     private static bool Flee(Pawn colonist, Pawn friend)
     {
         Map? map = colonist.MapHeld is { IsPlayerHome: true } home ? home : Find.AnyPlayerHomeMap;
-        if (map == null || friend.Spawned || !Find.WorldPawns.Contains(friend)) return false;
-        if (!CellFinder.TryFindRandomEdgeCellWith(c => map.reachability.CanReachColony(c) && !c.Fogged(map), map,
-                CellFinder.EdgeRoadChance_Neutral, out IntVec3 cell)) return false;
+        if (map == null) return false;
         string was = friend.Faction?.Name ?? "?";
-        Find.WorldPawns.RemovePawn(friend);
-        friend.SetFaction(Faction.OfPlayer);
-        GenSpawn.Spawn(friend, cell, map);
+        if (!ComesHere.ToStay(friend, map)) return false;
         Find.LetterStack.ReceiveLetter("PhobosRadioWorld_FriendFleesLabel".Translate(friend.LabelShort.Named("FRIEND")),
             "PhobosRadioWorld_FriendFlees".Translate(friend.LabelShort.Named("FRIEND"), colonist.LabelShort.Named("COLONIST"), was.Named("FACTION")),
             LetterDefOf.PositiveEvent, new LookTargets(friend));

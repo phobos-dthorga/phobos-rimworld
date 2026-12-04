@@ -162,6 +162,7 @@ the same way; each mod's README lists its own.
 | [Mail and data](radio-mail.md) | D'thorga Radio Framework | The inbox, writing and asking, reports from your own people, code books |
 | [Research together](joint-research.md) | D'thorga Radio Framework | Sharing research projects with towns' researchers |
 | [Care letters and tapes](care-and-tapes.md) | D'thorga Radio Framework | A far doctor's letter, and tapes for a bad day |
+| [Friends by letter](friends-by-letter.md) | D'thorga Radio Framework | Pen pals, gifts, visits, love, and somebody who asks to live with you |
 | [The logbook, cards and pictures](radio-log.md) | D'thorga Radio Framework | The Log tab, QSL cards, awards, contests and SSTV |
 
 ## Words this guide uses

@@ -29,6 +29,29 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.225.0] - 2026-12-05 - Draft
+
+Your people make friends by letter, with anybody in the world. Not yet tested in game (rows 1888 to 1900). **Two settings are new, under Mail: People make friends by letter (on) and How busy the mail is (Normal).** It needs D'thorga Framework 0.470.0.
+
+### Added
+
+- **Pen pals.** In their own time, your people write to a radio friend, a visitor, somebody they healed or traded with, family, one of your own at another home, or a stranger who would like to have letters. Each has two friends at most, or three if they are sociable.
+- **The letters tell what really happened to them**, and the friend answers it. The words are written by the agent and wait for the owner's review.
+- **The Personal folder**, where you can read along. It is quiet: no lamp and no alert.
+- **What comes of it**: a better mood for three days, small gifts, comfort after a loss, an invitation, a visit, a quarrel, making up, and mourning.
+- **Love by letter**, by the game's own rules of who likes whom. Both must be 18 or more, and never with a counsellor. They become lovers when they meet.
+- **Once in a long while a friend asks to live with you.** You decide, with buttons on the letter. A no costs nothing.
+- **People whose faction is at war with you**, where a neutral town passes letters on.
+
+### Changed
+
+- **A radio friend who also writes is one friend.** Letters count as talks, talks count towards the letters, and your colonist calls the friend they write to before making another.
+- **A friend's death counts as a loss** when a counsellor or a friend asks what weighs on somebody.
+
+### Save compatibility
+
+- **Safe to add to any save.** Turned off, nobody begins or writes any more, and the letters you have stay.
+
 ## [0.224.0] - 2026-12-05 - Draft
 
 Your people look after each other, with nobody telling them to. Not yet tested in game (rows 1876 to 1880 and 1883 to 1887). **Two settings are new, under Mail: People look after each other by mail (on) and The lowest goodwill they may spend down to (20).** It needs D'thorga Framework 0.469.0.

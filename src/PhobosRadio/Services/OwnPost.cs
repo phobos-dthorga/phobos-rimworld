@@ -32,6 +32,8 @@ public static class OwnPost
     internal static void Deliver(PhobosMessage message, Map home)
     {
         message.To(home.Parent);
+        // Radio 0.225.0: from one of two people who write to each other: what becomes of it is their own kind's to say.
+        if (RadioCarrier.Delivered(message, home)) return;
         if (message.kind == RoadDefOf.PhobosRadio_LetterHome) RoadLetters.Read(message, home);
         // Radio 0.196.0: what the world has written, with what it brings.
         WorldPost.Came(message, home);

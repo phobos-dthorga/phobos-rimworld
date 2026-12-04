@@ -139,6 +139,8 @@ public class RadioSettings : ModSettings
     public bool falseLetters;
     /// <summary>The most a counsellor sends back (Radio 0.222.0; docs/development/radio-care-mail.md, CL24; the owner's card: the best the link carries in time, with a cap of the player's).</summary>
     public Physics.TherapyForm mostTherapy = Physics.TherapyForm.Video;
+    // Radio 0.225.0 (docs/development/radio-care-mail.md): how many friends by letter there are, the owner's three buttons.
+    public Physics.MailBusy mailBusy = Physics.MailBusy.Normal;
     /// <summary>
     /// The lowest goodwill the colony's people may spend down to when they write for help by themselves (Radio 0.224.0; docs/development/radio-care-mail.md, CL32; the owner's card). Whether
     /// they do at all is the switch of <c>PhobosRadio_Counselling</c>, which the Framework keeps with every other kind's.
@@ -338,6 +340,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref enemiesReadMail, "enemiesReadMail");
         Scribe_Values.Look(ref falseLetters, "falseLetters");
         Scribe_Values.Look(ref mostTherapy, "mostTherapy", Physics.TherapyForm.Video);
+        Scribe_Values.Look(ref mailBusy, "mailBusy", Physics.MailBusy.Normal);
         Scribe_Values.Look(ref careGoodwillFloor, "careGoodwillFloor", Physics.CareMailRule.DefaultFloor);
         Scribe_Values.Look(ref telescopeResearch, "telescopeResearch", Services.TelescopeResearch.Strong);
         Scribe_Values.Look(ref radarSeesRocks, "radarSeesRocks", true);
@@ -462,6 +465,8 @@ public class RadioMod : SettingsBookMod
         Tick("radio.falseLetters", "PhobosRadio_SettingFalseLetters", () => Settings.falseLetters, x => Settings.falseLetters = x, defaults.falseLetters);
         Phobos.Framework.Setup.SetupSettings.Choice("radio.mostTherapy", this, () => "PhobosRadio_SettingMostTherapy".Translate(), () => "PhobosRadio_SettingMostTherapyDesc".Translate(),
             () => Settings.mostTherapy, x => Settings.mostTherapy = x, defaults.mostTherapy, (Physics.TherapyForm[])System.Enum.GetValues(typeof(Physics.TherapyForm)), x => ("PhobosRadio_MostTherapy" + x).Translate());
+        Phobos.Framework.Setup.SetupSettings.Choice("radio.mailBusy", this, () => "PhobosRadio_SettingMailBusy".Translate(), () => "PhobosRadio_SettingMailBusyDesc".Translate(),
+            () => Settings.mailBusy, x => Settings.mailBusy = x, defaults.mailBusy, (Physics.MailBusy[])System.Enum.GetValues(typeof(Physics.MailBusy)), x => ("PhobosRadio_MailBusy" + x).Translate());
         Tick("radio.rainFadesMicrowave", "PhobosRadio_SettingRainFadesMicrowave", () => Settings.rainFadesMicrowave, x => Settings.rainFadesMicrowave = x,
             defaults.rainFadesMicrowave);
         Tick("radio.jointResearch", "PhobosRadio_SettingJointResearch", () => Settings.jointResearch, x => Settings.jointResearch = x, defaults.jointResearch);
@@ -687,6 +692,9 @@ public class RadioMod : SettingsBookMod
         list.Check("PhobosRadio_SettingFalseLetters".Translate(), ref s.falseLetters, Defaults.falseLetters, "PhobosRadio_SettingFalseLettersDesc".Translate());
         // Radio 0.224.0: what people take up by themselves, a switch for each kind there is, made from its Def; and what it may cost.
         Phobos.Framework.Correspondence.CorrespondenceSwitches.Draw(list);
+        // Radio 0.225.0: how much of it there is.
+        list.Radio("PhobosRadio_SettingMailBusy".Translate(), ref s.mailBusy, Defaults.mailBusy, (Physics.MailBusy[])System.Enum.GetValues(typeof(Physics.MailBusy)),
+            x => ("PhobosRadio_MailBusy" + x).Translate(), x => ("PhobosRadio_MailBusy" + x + "Desc").Translate(), "PhobosRadio_SettingMailBusyDesc".Translate());
         list.Radio("PhobosRadio_SettingCareGoodwillFloor".Translate(), ref s.careGoodwillFloor, Defaults.careGoodwillFloor, Physics.CareMailRule.Floors,
             floor => (floor >= Physics.CareMailRule.NeverSpend ? "PhobosRadio_CareGoodwillNone".Translate() : "PhobosRadio_CareGoodwillDownTo".Translate(floor.Named("GOODWILL"))).Resolve(),
             tip: "PhobosRadio_SettingCareGoodwillFloorDesc".Translate(RadioRulesDef.Current.factionNeutralGoodwillCost.Named("COST")));

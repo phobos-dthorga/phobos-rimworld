@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    What friends by letter write (Radio 0.225.0; docs/development/radio-care-mail.md, CL36). How it is put together, and what a line may ask and use, is said at the top of PenPals.xml.
+    Every word is agent-authored, for the owner's review.
+  -->
+  <RulePackDef>
+    <defName>PhobosRadio_PenPalWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_ours(first==true)->[ourfirst] [told] [state] [closing]</li>
+        <li>r_ours(first==false,heard!=quarrel)->[greeting] [reply] [told] [state] [fond] [closing]</li>
+        <li>r_ours(first==false,heard==quarrel)->[greeting] [reply] [told] [closing]</li>
+        <li>r_theirs(first==true)->[theirfirst] [reply] [turn] [closing]</li>
+        <li>r_theirs(first==false,event!=Quarrel,event!=Parts)->[greeting] [reply] [turn] [fond] [closing]</li>
+        <li>r_theirs(first==false,event==Quarrel)->[reply] [turn] [writer]</li>
+        <li>r_theirs(first==false,event==Parts)->[turn] [writer]</li>
+        <li>r_condoles->[condole] [remember] [writer]</li>
+
+        <!-- ===== The first letter, by one of ours ===== -->
+        <li>ourfirst(how==stranger)->Dear [reader], you do not know me. Your notice said that you would like to have letters, and I would like to have somebody to write to. So here is one. I am [writer], and I live at [place].</li>
+        <li>ourfirst(how==stranger)->Hello, [reader]. I was told there is somebody by that name who answers. I am [writer], of [place], and this is my third try at a first line.</li>
+        <li>ourfirst(how==healed)->Dear [reader], it is [writer], from [place]. You lay here with your wounds, and then you were gone, and nobody told us how you got on. How did you get on?</li>
+        <li>ourfirst(how==healed)->[reader], you left [place] on your own two feet, and I was proud of that for a week. This is [writer]. Are they still holding you up?</li>
+        <li>ourfirst(how==freed)->Dear [reader], it is [writer], at [place]. You have more reason than most not to open this. I wanted to know whether you got home.</li>
+        <li>ourfirst(how==freed)->[reader], the gate stood open, and you went through it and looked back once. I have thought about that since. Please write, if you care to. [writer], [place].</li>
+        <li>ourfirst(how==traded)->Dear [reader], it is [writer], at [place], the one you talked into buying more than we needed. I have forgiven you. How is the road?</li>
+        <li>ourfirst(how==traded)->[reader], we did good business at [place], and then we talked for an hour about nothing, and that was the better part. This is [writer]. Let us go on with it.</li>
+        <li>ourfirst(how==radio)->[reader], it is [writer]. Yes, the very same. I thought you should see my handwriting, since you have put up with my voice so long.</li>
+        <li>ourfirst(how==radio)->Dear [reader], there are things one can say over the air, and things half the region need not hear. So now I write to you as well. Your [writer].</li>
+        <li>ourfirst(how==visitor)->Dear [reader], it is [writer], from [place]. You said I should write, and people always say that. I am the sort who does.</li>
+        <li>ourfirst(how==visitor)->[reader], the fire is the same here, but there is nobody at it who tells it as you did. Come by again. Until then, here is a letter. [writer].</li>
+        <li>ourfirst(how==family)->Dear [reader], it is [writer]. I should have written long ago. I have no reason that would look good on paper, so I shall begin at once.</li>
+        <li>ourfirst(how==family)->[reader], it is [writer], and I am well, and I live at [place]. Those are the three things they always ask first.</li>
+        <li>ourfirst(how==partner)->My [reader], it is [writer]. They have a radio here that takes letters. I had pen and paper before the operator had finished the sentence.</li>
+        <li>ourfirst(how==ours)->Dear [reader], it is [writer]. It is far too quiet at [place] since we went our two ways, so I shall bother you by mail.</li>
+        <li>ourfirst(how==ours)->[reader], do they feed you over there? This is [writer], at [place]. Somebody has to ask.</li>
+
+        <!-- ===== The first letter, by somebody out there: always an answer ===== -->
+        <li>theirfirst(how==stranger)->Dear [reader], you wrote! I had put up that notice so long ago that I had stopped looking. I am [writer]. You have my full attention, and half of [place] behind me, reading along.</li>
+        <li>theirfirst(how==stranger)->Dear [reader], so somebody reads those notices. I am [writer], at [place]. Ask me anything. I am told I answer at length.</li>
+        <li>theirfirst(how==healed)->Dear [reader], your letter found me at [place], on my feet, which is your people's doing. I never said a proper thank you. This is it.</li>
+        <li>theirfirst(how==freed)->[reader], I did not think I would ever answer anything that came from there. Then I read yours, and it was only a letter. I got home. [place] is well.</li>
+        <li>theirfirst(how==traded)->Dear [reader], you had a fair price and you know it. But I was glad of your letter. Not many write to the one behind the scales.</li>
+        <li>theirfirst(how==radio)->[reader], so that is how you write. Just as you talk, only that I can get a word in now.</li>
+        <li>theirfirst(how==visitor)->Dear [reader], you did write! I told them here that you would, and I have won a day off the dishes by it.</li>
+        <li>theirfirst(how==family)->[reader], we read it aloud at [place], and then I read it again by myself, quietly. You are well. You are well!</li>
+        <li>theirfirst(how==partner)->My [reader], I knew the hand before I had it unfolded. I had to go outside with it.</li>
+        <li>theirfirst(how==ours)->[reader], we are all still here, in case you wondered. And it is good to have it in your own hand.</li>
+
+        <!-- ===== Later greetings ===== -->
+        <li>greeting(love!=Sweethearts,stage==0)->Dear [reader],</li>
+        <li>greeting(love!=Sweethearts,stage==0)->Hello again, [reader].</li>
+        <li>greeting(love!=Sweethearts,stage==0)->Dear [reader], your letter came, and here is mine.</li>
+        <li>greeting(love!=Sweethearts,stage==1)->[reader], my friend,</li>
+        <li>greeting(love!=Sweethearts,stage==1)->There you are, [reader].</li>
+        <li>greeting(love!=Sweethearts,stage==1)->Dear [reader], I have kept a chair and an hour free for this.</li>
+        <li>greeting(love!=Sweethearts,stage==2)->[reader], at last.</li>
+        <li>greeting(love!=Sweethearts,stage==2)->Dear old [reader],</li>
+        <li>greeting(love!=Sweethearts,stage==2)->[reader], sit down, this one has a lot in it.</li>
+        <li>greeting(love!=Sweethearts,stage==3)->Dearest [reader],</li>
+        <li>greeting(love!=Sweethearts,stage==3)->[reader]. I only write your name like that, by itself, because I like to see it there.</li>
+        <li>greeting(love!=Sweethearts,stage==3)->My dear [reader], nobody else here gets a whole evening of me.</li>
+        <li>greeting(love==Sweethearts)->My [reader],</li>
+        <li>greeting(love==Sweethearts)->[reader], love,</li>
+        <li>greeting(love==Sweethearts)->Dearest, it is me.</li>
+
+        <!-- ===== To what the other wrote ===== -->
+        <li>reply(heard==none)->I have been wondering how you are.</li>
+        <li>reply(heard==none)->I had nothing to answer, so I shall just begin.</li>
+        <li>reply(heard==quiet)->You say that nothing happens where you are. Keep it that way as long as you can.</li>
+        <li>reply(heard==quiet)->I liked your letter about nothing. I could see the whole day in it.</li>
+        <li>reply(heard==quiet)->A dull week! You do not know how I envy you. Send me one.</li>
+        <li>reply(heard==loss)->I read what happened. I read it standing up, and then I had to sit down.</li>
+        <li>reply(heard==loss)->Your letter came, and I knew from how short it was. I am so sorry.</li>
+        <li>reply(heard==fight)->You wrote about the fight as if you had only been passing by. You are not to do that to me again, unless you must.</li>
+        <li>reply(heard==fight)->I read the part with the shooting with one hand over my eyes. I am glad there were more pages after it.</li>
+        <li>reply(heard==hurt)->Do as the doctor says. I know you. Do as the doctor says.</li>
+        <li>reply(heard==hurt)->I did not like to read that you were hurt. Is it healing clean? Tell me the truth, not what you tell the others.</li>
+        <li>reply(heard==birth)->A child! I told everybody here, and most of them do not even know you.</li>
+        <li>reply(heard==birth)->I have never been so glad about somebody I have not met. How is the little one? Who has whose ears?</li>
+        <li>reply(heard==love)->So that is who it is! I could tell from your last letters that there was somebody.</li>
+        <li>reply(heard==love)->I am happy for you both. Tell them from me that they have done well.</li>
+        <li>reply(heard==parted)->I am sorry that it ended. I shall say nothing bad of them, in case you make it up, and nothing good, in case you do not.</li>
+        <li>reply(heard==parted)->That is a hard thing to sleep beside, an empty place. Write as often as you like.</li>
+        <li>reply(heard==grave)->It was good of you to go out to the grave. They know, or they do not, but you do.</li>
+        <li>reply(heard==grave)->I thought of you standing out there. I hope that there was no wind.</li>
+        <li>reply(heard==beast)->I want to hear more of the animal. All of it. What does it eat, and has it eaten anything it should not?</li>
+        <li>reply(heard==beast)->You and that beast! It has chosen well, you may tell it so.</li>
+        <li>reply(heard==hunt)->Your hunt sounded cold and long. I hope that there was stew at the end of it.</li>
+        <li>reply(heard==hunt)->I could not do it, you know, the waiting. I would begin to hum.</li>
+        <li>reply(heard==made)->I should like to see what you made. Say that you are proud of it. Nobody is looking.</li>
+        <li>reply(heard==made)->All that work, and you gave it one line. I read it three times, to make up for that.</li>
+        <li>reply(heard==found)->You do find things! I have dug all my life, and I have mostly found more digging.</li>
+        <li>reply(heard==found)->So the hill had something in its pockets after all. Good.</li>
+        <li>reply(heard==learnt)->I did not understand the half of what you have worked out, and I was proud of you for all of it.</li>
+        <li>reply(heard==learnt)->Well done. I said it aloud as well, and somebody asked whom I was talking to.</li>
+        <li>reply(heard==trade)->I hope you counted your fingers after that trade. It sounds as if you came out of it well.</li>
+        <li>reply(heard==trade)->You drive a harder bargain than you look as if you would. I shall remember that.</li>
+        <li>reply(heard==party)->I could nearly hear the music. Did you dance? You did not say, so you did.</li>
+        <li>reply(heard==party)->Next time, sing one of them loudly, and I shall go outside and listen.</li>
+        <li>reply(heard==sky)->I went out to see whether we had your sky here too. We had clouds. Tell me again how it looked.</li>
+        <li>reply(heard==sky)->It is a good thing to know that you were looking up.</li>
+        <li>reply(heard==snow)->I laughed aloud about the snowman. Does it have a name? It must have a name.</li>
+        <li>reply(heard==snow)->You built a snowman. I have told the others here that I write to a serious person, and I take it back.</li>
+        <li>reply(heard==book)->I have asked everywhere for that book of yours. Tell me the end, and then I need not go on asking.</li>
+        <li>reply(heard==book)->You make me want to read again. I have been meaning to since I was ten.</li>
+        <li>reply(heard==surgery)->I could not do what you did with those hands. I went a little pale only from reading it.</li>
+        <li>reply(heard==surgery)->Somebody is alive because you did not look away. I hope they said so.</li>
+        <li>reply(heard==ill)->Are you over it? Stay in bed. The work was there before you, and it will wait.</li>
+        <li>reply(heard==ill)->I do not like that you are ill. I have decided against it.</li>
+        <li>reply(heard==fire)->You wrote that it was close, and you meant very close. I can read between lines, you know.</li>
+        <li>reply(heard==fire)->Please stay in one piece. I have nobody else who writes as you do.</li>
+        <li>reply(heard==journey)->I followed your journey with my finger on the old map we have. It goes off the edge, and so did you, for a while.</li>
+        <li>reply(heard==journey)->You have seen more of the world in a week than I in a year. Keep writing it down for me.</li>
+        <li>reply(heard==news)->Thank you for all the news. I have told it on at supper as if it were my own.</li>
+        <li>reply(heard==news)->It is odd to know so much about a place I have never seen. I would find my way there in the dark.</li>
+        <li>reply(heard==news)->I laughed about your neighbours. We have the same ones here, under other names.</li>
+        <li>reply(heard==comfort)->Your letter helped. I have read it every evening. I did not know what to write back, and I still do not, except thank you.</li>
+        <li>reply(heard==comfort)->You found the right words, and I had none. I keep yours by the bed.</li>
+        <li>reply(heard==gift)->You should not have sent anything, and I am very glad that you did.</li>
+        <li>reply(heard==gift)->It came, and it came whole. Now I have to think of something as good, and that will take me a while.</li>
+        <li>reply(heard==invites)->I have thought about nothing else since you asked me to come. I shall have to ask for it here. I do want to.</li>
+        <li>reply(heard==invites)->A visit! If they can spare me here, I shall stand at your door, and then you will have to feed me.</li>
+        <li>reply(heard==visits)->I had cleaned everything twice before I had read to the end that you were coming.</li>
+        <li>reply(heard==visits)->It is odd to write to somebody who may be at the table by the time that it is read.</li>
+        <li>reply(heard==joins)->What you asked is not for me to answer alone. But I know what I would say.</li>
+        <li>reply(heard==joins)->I have read your question to the others here. My ears were hot the whole time.</li>
+        <li>reply(heard==quarrel)->I was angry about your last letter for two days. Then I was only sad. I am writing all the same.</li>
+        <li>reply(heard==quarrel)->That was not a kind thing to write. I have thrown two answers away. This is the third, and it is the shortest.</li>
+        <li>reply(heard==makesup)->It is forgotten. No, it is not forgotten, but it is all right again.</li>
+        <li>reply(heard==makesup)->Thank you for writing that. I would have written it myself the next day, and now I need not.</li>
+        <li>reply(heard==refused)->I am sorry too. It was not I who said no. Please go on writing.</li>
+        <li>reply(heard==refused)->I had hoped for it as much as you did. We have the letters still.</li>
+        <li>reply(heard==parts)->I know that you said you would not write again. I have to answer all the same.</li>
+
+        <!-- ===== What really happened to them ===== -->
+        <li>told(topic==quiet)->There is nothing to tell from here. It is [season], things grow or they do not, and somebody has burnt the supper.</li>
+        <li>told(topic==quiet)->Not much has happened at [place]. I have mended a thing, broken another, and come out even.</li>
+        <li>told(topic==quiet)->I have tried to think of something that happened. The best I have is that there was a good smell from the kitchen on one of the days.</li>
+        <li>told(topic==quiet)->It is a slow [season] here. I have begun to know each of the stones on the way to work.</li>
+        <li>told(topic==loss,haswhom==true)->We have lost [whom]. I do not know how to write it so that it looks like anything. [whom] is dead.</li>
+        <li>told(topic==loss,haswhom==true)->I have to tell somebody about [whom], who died. Everybody here knew them already, so I cannot tell it to them.</li>
+        <li>told(topic==loss)->Somebody I was fond of is gone. The days go on as before, and I think that is rude of them.</li>
+        <li>told(topic==loss)->I have lost somebody, and I have no good words for it. Let me just say it to you, and then talk of other things.</li>
+        <li>told(topic==fight,haswhom==true)->There was a fight here, and I came out of it, and [whom] did not. I do not know whether I should be proud of that.</li>
+        <li>told(topic==fight)->We had trouble at [place], of the sort with guns in it. I did my part. My hands were steady until it was over.</li>
+        <li>told(topic==fight)->You may hear that there was shooting here. It is true, and I am whole, and they went away again, those who could.</li>
+        <li>told(topic==hurt,haswhom==true)->I have been hurt. It was [whom] who did it. It looks worse than it is, they say, and they say that to everyone.</li>
+        <li>told(topic==hurt)->I have been hurt, so forgive the hand. I am on the mend and in a bad temper, and I am told that one comes with the other.</li>
+        <li>told(topic==hurt)->They had to carry me in, some days ago. I remember the sky, and that somebody was swearing very kindly.</li>
+        <li>told(topic==birth)->There is a new person in the world, and I had something to do with it. Everything has ten fingers and is loud.</li>
+        <li>told(topic==birth)->I have had a child. I have written that line four times only to look at it.</li>
+        <li>told(topic==love,haswhom==true)->I have news, and you are to sit down: it is [whom] and I, now. The whole of [place] knew before we did.</li>
+        <li>told(topic==love)->There is somebody. I shall not go on about it for a page. I could.</li>
+        <li>told(topic==love)->I am happy, and it is another person's fault. There, I have told you.</li>
+        <li>told(topic==parted,haswhom==true)->It is over between [whom] and me. We are both very polite at breakfast.</li>
+        <li>told(topic==parted)->I am by myself again. It was the right thing, people tell me. They go home to somebody in the evening.</li>
+        <li>told(topic==parted)->Something has ended here that I had thought would not. I would rather hear about you.</li>
+        <li>told(topic==grave)->I went out to the graves the other day. I never know what to say there, so I tidy.</li>
+        <li>told(topic==grave)->I have stood at a grave this week. One comes back and is kinder to everybody for an hour.</li>
+        <li>told(topic==beast,hasthing==true)->I have made a new friend here, and it has fur or thereabouts: [thing]. Now I am followed about, and I have never been so important.</li>
+        <li>told(topic==beast,hasthing==true)->You should see me with [thing]. I speak, and it thinks it over, and now and then it agrees.</li>
+        <li>told(topic==beast)->I have been working with the animals. One of them trusts me now, and I have not yet told it how little I know.</li>
+        <li>told(topic==hunt,hasthing==true)->I was out hunting, and I came home with meat: [thing]. It was cold, and it was very quiet, and I liked that part best.</li>
+        <li>told(topic==hunt)->I have been out hunting. Hours of lying still, and then it is all over, and one carries it home and is thoughtful.</li>
+        <li>told(topic==made,hasthing==true)->I have finished it at last, the thing that I have been at for so long: [thing]. I keep walking past so that I can look at it as if by chance.</li>
+        <li>told(topic==made)->I have made something, and it is good. I would not say that to anybody here, but to you I can say it.</li>
+        <li>told(topic==made)->A long piece of work is done. My hands do not know what to do with themselves, so they write to you.</li>
+        <li>told(topic==found,hasthing==true)->I struck something in the rock: [thing]. I shouted, and everybody came running with guns.</li>
+        <li>told(topic==found)->I have been digging, and for once there was something there. I sat down on it and ate my lunch like a king.</li>
+        <li>told(topic==learnt,hasthing==true)->I have got to the bottom of something at last: [thing]. I have explained it to everyone, and they have begun to go round the other way.</li>
+        <li>told(topic==learnt)->I have learnt something that I had thought was beyond me. It turns out that it was only behind me, and I had to turn round.</li>
+        <li>told(topic==trade,haswhom==true)->I did the talking in a trade with [whom]. We smiled at each other the whole time, and neither of us meant it.</li>
+        <li>told(topic==trade)->There were traders, and I did the talking. I think that I won. I think that they think so too.</li>
+        <li>told(topic==party)->We had a party here. Somebody sang who should not, and then we all did.</li>
+        <li>told(topic==party)->There was music at [place], and for one evening nobody spoke of the walls or the stores.</li>
+        <li>told(topic==sky)->There was something in the sky, and we all stood outside with our mouths open, the hard ones too. I wished that you could see it. Perhaps you did.</li>
+        <li>told(topic==sky)->I have seen the sky do what it does only now and then. I have tried to draw it for you, and I shall spare you the drawing.</li>
+        <li>told(topic==snow)->I built a snowman. There was work to do, and I built a snowman, and it has better arms than I have.</li>
+        <li>told(topic==snow)->There is snow, and there is a snowman, and I shall not say who made it. It looks a little like you, as I imagine you.</li>
+        <li>told(topic==book,hasthing==true)->I have been reading: [thing]. I was rude to three people who wanted something of me in the middle of it.</li>
+        <li>told(topic==book)->I have been reading a book, a real one, and I forgot the lamp and the hour and my feet.</li>
+        <li>told(topic==surgery,haswhom==true)->I had to operate on [whom]. I am calm while I do it. It is afterwards that I have to hold on to the table.</li>
+        <li>told(topic==surgery)->I have had to cut somebody open to put them right. It went as it should. I have washed my hands ever since.</li>
+        <li>told(topic==ill)->I have been ill, so if this wanders, that is the fever and not I.</li>
+        <li>told(topic==ill)->They have found out what is wrong with me, and they have all begun to speak very gently. Please do not. Tell me something silly.</li>
+        <li>told(topic==fire)->I had a narrow escape, nearer than I care to write. I smell of smoke and dust, and I am very fond of everything today.</li>
+        <li>told(topic==fire)->Something nearly had me, and did not. I have thought of all the letters that I had not written yet. So here is one.</li>
+        <li>told(topic==journey)->I have been on the road. One walks and walks, and then there is a hill, and behind it there is more.</li>
+        <li>told(topic==journey)->I was away with a caravan. I have seen places that have no name, and I have blisters that should have one.</li>
+
+        <!-- ===== How they are ===== -->
+        <li>state(mood==Low)->I am not at my best, to tell the truth. You need not do anything about it. It helps to have said so.</li>
+        <li>state(mood==Low)->I sleep badly. At that hour I go through what I would write to you, and it is always better than this.</li>
+        <li>state(mood==Low)->Things weigh a good deal at the moment. But it is lighter by one page now.</li>
+        <li>state(mood==Fair)->Otherwise I cannot complain, and when I do, nobody listens.</li>
+        <li>state(mood==Fair)->We have a roof and something warm, and it is [season]. One could do worse.</li>
+        <li>state(mood==Fair)->I am well enough. I shall be better when there is a letter from you.</li>
+        <li>state(mood==Good)->I am in such good spirits that people have asked what I did.</li>
+        <li>state(mood==Good)->It is a good [season]. I have caught myself whistling at work.</li>
+        <li>state(mood==Good)->All is well with me. I put that in writing, so that I can look it up later.</li>
+
+        <!-- ===== What a letter from out there brings ===== -->
+        <li>turn(event==News)->You asked what goes on here. They say that [news]. I only pass it on.</li>
+        <li>turn(event==News)->As for [place]: it is [season], and [news]. You will have heard it already, everybody here has, twice.</li>
+        <li>turn(event==News)->The talk at the well is that [news]. I was not listening. I was only standing very near.</li>
+        <li>turn(event==News)->I am as I always am, and so is [place]. Except that [news], and that will last us until the next thing.</li>
+        <li>turn(event==Comfort)->I cannot do anything from here, and I hate that. If I were there I would carry the water, and make the fire, and say nothing. Think of me as doing that.</li>
+        <li>turn(event==Comfort)->You need not be brave in a letter. I have folded yours up small, and I carry it about, so that you are not alone with it.</li>
+        <li>turn(event==Comfort)->Tell me about them, when you can. Anything. How they laughed. I would like to have known them, and that is the only way left.</li>
+        <li>turn(event==Gift)->I have put something in with this. It is not much. I saw it and I thought of you, and then I could not give it to anybody else.</li>
+        <li>turn(event==Gift)->There is a little packet with this one, if nobody on the way was hungry or curious. It is for you, and not to be shared, unless you want to.</li>
+        <li>turn(event==Invites)->Now I shall ask you something. Come and see me. [place] is not much to look at, but I would show you all of it, and you would have the good chair.</li>
+        <li>turn(event==Invites)->If a caravan of yours should come this way, be in it. I shall be the one at the gate who pretends to have been there by chance.</li>
+        <li>turn(event==Visits)->And now the thing that I have kept for last: I am coming to see you. It is all arranged. Do not cook anything special. Cook something.</li>
+        <li>turn(event==Visits)->I have had enough of paper. I am coming over, and by the time that you read this I shall have packed and unpacked three times.</li>
+        <li>turn(event==Joins)->I have written this line in my head for a month. I do not want to write to you any more. I want to live where you live. Ask them there whether they would have me. I can work, and I do not snore much.</li>
+        <li>turn(event==Joins)->There is nothing that holds me at [place], and everything that I like to think about is where you are. Could there be a bed for me? Ask whoever it is that one has to ask. I shall be calm about the answer. I shall not be calm about the waiting.</li>
+        <li>turn(event==Quarrel)->I must say, though, that you always write about yourself. I have counted. I am in there twice, and once it is to ask whether I can send something.</li>
+        <li>turn(event==Quarrel)->And to be honest, it did not sound to me as though you had done so well there. Somebody ought to tell you. It is easy to be pleased with oneself when nobody is there to see it.</li>
+        <li>turn(event==Quarrel)->But I do not know why I tell you anything. You took two lines to answer what had cost me a night. Perhaps you have better things to do, and then you should do them.</li>
+        <li>turn(event==MakesUp)->I have to put something right. What I wrote last time was unkind, and it was not even true. I had a bad day, and you were the nearest, which is odd, as you are so far away. I am sorry.</li>
+        <li>turn(event==MakesUp)->About my last letter: I would give a good deal to have it back. You did not deserve it. Please write, even if it is only to be angry with me.</li>
+        <li>turn(event==Parts)->[reader], I have thought it over, and I think that we should leave it. We do each other no good. I wish you well, and I mean that. I shall not write again.</li>
+        <li>turn(event==Parts)->[reader], this is the last one. I do not want to quarrel on paper, where it stays. Keep well. Please do not answer.</li>
+        <li>turn(event==Refused)->So it is no. I had my things by the door, I may tell you that now. I have put them back, and I have hung up my coat. It is nobody's fault. I shall need a little while.</li>
+        <li>turn(event==Refused)->They told me that there is no room for me with you. I said that I quite understood, and I went for a long walk. Write to me about something else, please, something with no doors in it.</li>
+
+        <!-- ===== What they are to each other ===== -->
+        <li>fond(love==None,stage==0)->I do not know you well yet. I should like to.</li>
+        <li>fond(love==None,stage==0)->Tell me something that nobody else asks you.</li>
+        <li>fond(love==None,stage==1)->It is good to have you there, wherever there is.</li>
+        <li>fond(love==None,stage==1)->I caught myself today, saving something up to tell you.</li>
+        <li>fond(love==None,stage==2)->I tell you things that I have not told those I eat with every day. It must be the paper.</li>
+        <li>fond(love==None,stage==2)->If anybody had told me that one could miss somebody one only knows by their handwriting, I would have laughed.</li>
+        <li>fond(love==None,stage==3)->You are the best friend that I have. I thought that it ought to be written down somewhere.</li>
+        <li>fond(love==None,stage==3)->I have all of your letters in a box. If there is ever a fire, I know what I shall carry.</li>
+        <li>fond(love==Courting)->I read your letters more slowly than I need to. I wonder whether you know that.</li>
+        <li>fond(love==Courting)->Somebody asked me why I smile when the mail comes. I said that it was the weather. It was raining.</li>
+        <li>fond(love==Courting)->I should like to know what your voice does at the end of a sentence. That is all. I only wondered.</li>
+        <li>fond(love==Sweethearts)->I love you. There, I have written it, and the operator has read it, and now they know it too.</li>
+        <li>fond(love==Sweethearts)->One day there will be no paper between us. I have begun to count, and I do not even know to what.</li>
+        <li>fond(love==Sweethearts)->I said goodnight to you yesterday, aloud, in the direction that I think you are.</li>
+
+        <!-- ===== Closing ===== -->
+        <li>closing(love!=Sweethearts,stage==0)->With good wishes, [writer]</li>
+        <li>closing(love!=Sweethearts,stage==0)->Write again, if you like. [writer], [place]</li>
+        <li>closing(love!=Sweethearts,stage==1)->Your friend, [writer]</li>
+        <li>closing(love!=Sweethearts,stage==1)->Keep well, and keep writing. [writer]</li>
+        <li>closing(love!=Sweethearts,stage==2)->Yours, as ever, [writer]</li>
+        <li>closing(love!=Sweethearts,stage==2)->Look after yourself, or I shall come and do it. [writer]</li>
+        <li>closing(love!=Sweethearts,stage==3)->Always your friend, [writer]</li>
+        <li>closing(love!=Sweethearts,stage==3)->You know the rest. [writer]</li>
+        <li>closing(love==Sweethearts)->Yours, yours, yours, [writer]</li>
+        <li>closing(love==Sweethearts)->Come soon, or let me. [writer]</li>
+
+        <!-- ===== When the one they wrote to is dead ===== -->
+        <li>condole(love!=Sweethearts)->To whoever opens this at your end. They have told me that [reader] is dead. I had a letter half written. I do not know what one does with half a letter, so I am sending you this instead.</li>
+        <li>condole(love!=Sweethearts)->To the people [reader] lived with. Word has come to [place]. You do not know me, but I know all of you a little, from the letters. I am so very sorry.</li>
+        <li>condole(love==Sweethearts)->To those who were with [reader]. I have been told. We were going to meet. I am writing because I have nobody else to write to now, and my hand does not know it yet.</li>
+        <li>remember(love!=Sweethearts)->I was always told of you with affection, even of the burnt suppers. I thought that you might like to know that. I shall keep the letters. If you ever want to read them, they are yours as well.</li>
+        <li>remember(love!=Sweethearts)->There was a joke that we never finished. I finished it yesterday, by myself, and it was a good one. Please put something on the grave for me. It need not be much.</li>
+        <li>remember(love==Sweethearts)->Please tell me where the grave is, and which way it looks. I shall stand here of an evening and face that way. Look after each other. That is all that was ever asked of me, in every one of the letters.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+</Defs>

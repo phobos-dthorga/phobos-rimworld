@@ -9,5 +9,8 @@
   <PhobosWriters_FollowOff>As in the settings (off)</PhobosWriters_FollowOff>
   <PhobosWriters_OwnPeople>Only to our own people</PhobosWriters_OwnPeople>
   <PhobosWriters_Never>Never by themself</PhobosWriters_Never>
+  <PhobosWriters_NoCarrier>Nothing takes a letter from here to {OTHER}.</PhobosWriters_NoCarrier>
+  <PhobosWriters_WritesTo>{PAWN} writes to:</PhobosWriters_WritesTo>
+  <PhobosWriters_WritesToLine>{OTHER}, {STAGE}. Letters there and back: {COUNT}</PhobosWriters_WritesToLine>
   <PhobosWriters_SwitchedOff>Switched off in the settings, so nobody does this by themself.</PhobosWriters_SwitchedOff>
 </LanguageData>

@@ -1,6 +1,6 @@
 # Care, friends and frenemies by radio mail, with tapes and a recorder (5 Dec 2026)
 
-**Status (5 Dec 2026):** the design is approved by the owner, as four steps. **Step 1 is built** and not yet tested in game: the lists (CL1 to CL3, Framework 0.464.0 and Radio 0.219.0; recorded in [Radio mail](radio-mail.md#lists-that-can-be-searched-ordered-and-filtered)) and the Care folder (CL4, CL5, Framework 0.465.0 and Radio 0.220.0; [as built](#the-care-folder-as-built)). **Of step 2, the tapes are built** and not tested either (CL11, CL12, CL15, CL16, CL20 to CL22, CL28 and CL29, and the recording and playing of CL18 at the radio stations; Framework 0.466.0 and Radio 0.221.0; [as built](#tapes-as-built)), **and so are the shared correspondence and therapy by mail** (CL6 and CL7 as far as therapy needs them, CL23 to CL27 and CL30; Framework 0.467.0 and Radio 0.222.0; [as built](#therapy-as-built)). **The recorder, the camera and the tape shelf are built too** (CL13, CL14, CL17 to CL19; Framework 0.468.0 and Radio 0.223.0; [as built](#the-shelf-the-recorder-and-the-camera-as-built)), so step 2 is whole. **Step 3 is built** and not tested (CL10 and CL31 to CL35; Framework 0.469.0 and Radio 0.224.0; [as built](#by-themselves-as-built)). Step 4 is designed here and waits to be built.
+**Status (5 Dec 2026):** the design is approved by the owner, as four steps. **Step 1 is built** and not yet tested in game: the lists (CL1 to CL3, Framework 0.464.0 and Radio 0.219.0; recorded in [Radio mail](radio-mail.md#lists-that-can-be-searched-ordered-and-filtered)) and the Care folder (CL4, CL5, Framework 0.465.0 and Radio 0.220.0; [as built](#the-care-folder-as-built)). **Of step 2, the tapes are built** and not tested either (CL11, CL12, CL15, CL16, CL20 to CL22, CL28 and CL29, and the recording and playing of CL18 at the radio stations; Framework 0.466.0 and Radio 0.221.0; [as built](#tapes-as-built)), **and so are the shared correspondence and therapy by mail** (CL6 and CL7 as far as therapy needs them, CL23 to CL27 and CL30; Framework 0.467.0 and Radio 0.222.0; [as built](#therapy-as-built)). **The recorder, the camera and the tape shelf are built too** (CL13, CL14, CL17 to CL19; Framework 0.468.0 and Radio 0.223.0; [as built](#the-shelf-the-recorder-and-the-camera-as-built)), so step 2 is whole. **Step 3 is built** and not tested (CL10 and CL31 to CL35; Framework 0.469.0 and Radio 0.224.0; [as built](#by-themselves-as-built)). **Of step 4, friends and sweethearts are built** and not tested (CL9, CL36 to CL39 and the setting of card 6; Framework 0.470.0 and Radio 0.225.0; [as built](#friends-and-sweethearts-as-built)). Frenemies (CL40) and the last of what is opened to other modders (CL43, CL44) come next.
 
 **Where it came from:** the owner, on 4 Dec 2026: "I think one feature we can provide when it comes to mail and data, and a very useful one at this, also in addition to a patient's medical readings, is psychological therapy! And the value of what is given in reply can be adjusted by what the storyteller feels worthwhile at any given time. This will go towards potentially even breaking a pawn out of a mental state or even coma, instantaneously. I think too we could potentially open the door to having colonists manage some of these things to themselves, gated behind a setting [...] We'll also get to see the emails that are sent back and forth. I'm just wondering though, whether we should categorize such emails in their own folder" [O].
 
@@ -246,8 +246,9 @@ All authored by the agent [A], for the owner to revise.
 | --- | --- | --- | --- |
 | **People look after each other by mail** (built, Radio 0.224.0) | On | 3 | Risk low. It is the switch of the counselling kind, made from its Def |
 | **The lowest goodwill they may spend down to** (built, Radio 0.224.0) | 20, of 0, 20, 40, 60 and never any | 3 | Card 1 |
-| A switch for each kind of correspondence (friendship, frenemies) | On | 4 | Card 5; made from each kind's Def |
-| How busy the mail is | Normal, of Quiet, Normal, Lively | 4 | Card 6. Quiet is about half the pen pals and letters, Lively about double |
+| **People make friends by letter** (built, Radio 0.225.0) | On | 4 | Card 5; made from the kind's Def |
+| A switch for frenemies | On | 4 | Card 5; made from the kind's Def |
+| **How busy the mail is** (built, Radio 0.225.0) | Normal, of Quiet, Normal, Lively | 4 | Card 6. Quiet is about half the pen pals and letters, Lively about double |
 | **The most a counsellor sends back** (built, Radio 0.222.0) | A video, of A letter, Their voice, A video | 2 | Card 2: "the best the link carries in time; you can cap it" |
 
 Step 1 added no setting. Each list's order and ticks belong to the colony and are kept in the save.
@@ -470,6 +471,77 @@ Counting tests: `ALookAsksAboutAFewPlaces_HoweverManyThereAre_AndComesToAllInTur
 
 **Differences from the plan** [A]: it is the worker's `Look` at a home, and not its `Due` for a pair, as somebody who has never written has no pair; and a letter is **written by somebody at a desk**, not sent by itself.
 
+## Friends and sweethearts as built
+
+Framework 0.470.0 with Radio 0.225.0, 5 Dec 2026; test rows 1888 to 1900. **Not yet tested in game.** Two settings are new: **People make friends by letter**, on, and **How busy the mail is**, Normal.
+
+### How a letter goes (CL9)
+
+- **A carrier is asked, never the radio** (`IMailCarrier`, `MailCarriers`). The Framework has one for two people at the same home. The radio's (`RadioCarrier`) sends by whatever carries mail: between two of our homes, or by way of the friend's own town, else of one at war with neither. It asks three towns at most.
+- **One letter between two people at a time, and whose turn it is, is saved**, so nothing is written twice. What has not arrived after 20 days is given up and written again [A].
+- **At most 12 letters of this sort are under way at a home**, both ways together. The rest wait to be written [A].
+
+### Who writes to whom (CL36, CL37)
+
+- **Once an hour each home may have one look**, by chance, so that each person with room for a friend looks about once in 20 days [A]. Whom they know comes first: a radio friend or a caravan's, then family, lovers, people who were here, and those dear to them at another home. 15 in 100 look for a stranger all the same [A].
+- **A stranger is one of the game's own people** where the world holds one that fits, and is made only where it holds none. People of hostile factions answer a quarter as often [A].
+- **Young people write only to the young they know, or to family** [A]. Under 18, nobody writes to a stranger. Counsellors and faction leaders are nobody's pen pal [A].
+- **One friendship, not two.** `RadioFriends` and `RadioPenFriends` keep their own saved data. An hour's talk is worth a little trust, a letter is worth an hour's talk, and whoever calls a faction by radio asks for the friend they write to first.
+
+### What they write
+
+- **The colony's one writes by hand, in recreation time**, half an hour at a desk. What about: a loss first, then the last thing the game's own tales remember them by within 20 days that was not written of yet, then nothing much. Twenty topics stand in XML.
+- **The friend answers what was told.** Both letters come as one message.
+- **The words** are one pack in XML, agent-authored, for the owner's review. `tests/test_pen_letters.py` puts every state together.
+
+### What comes of it (CL38)
+
+| What | Figure [A] |
+| --- | --- |
+| Mood from a letter | +2, +3, +4, +5 by closeness, +6 from a sweetheart, 3 days; two letters at once at most |
+| What the two think of each other | +12 a letter, 45 at most, and a point goes each day |
+| Chance in one letter | Gift 12%, invitation 8%, visit 7%, asks to join 8%, quarrel 4% for two who get on neither well nor badly. The rest are only letters |
+| The least days between | Gifts 20, visits or invitations 30, somebody asking to join 60 for the whole colony |
+| Who may visit | Within 60 tiles by land, a faction not at war with you |
+| After a quarrel | Mood -3, opinion -15 for 20 days. The next letter makes up or ends it, by how the two get on |
+
+- **A visit is put off** while there is danger or weather that could harm them, and dropped after 15 days.
+- **A yes to somebody who asks to join needs no letter of its own.** A no brings one sad letter, and they do not ask again. No answer in 15 days is a no.
+- **Two who live at one home for 5 days stop writing**, quietly. **Stop their letters** is a button, and those two do not begin again.
+
+### Love (CL39)
+
+- **Our own rule is asked first, in one place** (`PenPalRule.MayLove`): both 18 or more, and neither is a counsellor of the other or of any faction. Then the game's own: attraction, traits, beliefs, blood.
+- **From friends on, each answer may bring them a step closer**, by the game's own chance, the smaller of the two ways. Two steps, and they are sweethearts on paper.
+- **They become the game's lovers only when they meet.** They are asked again then, as a letter may be a month old.
+- **Somebody with a partner** falls for nobody else by letter, unless their beliefs allow it [A].
+
+### What it costs to run
+
+[C], not measured.
+
+| When | What |
+| --- | --- |
+| **Each tick** | Nothing |
+| **Each game hour** | Four pairs, in turn; for each home a few reads for each pair, and the colonists counted who have room |
+| **About once in 20 days for each colonist with room** | One search for somebody to write to |
+| **Somebody looks for recreation** | A walk over the pairs, at most 40, and one look at the way where it is their turn. Where nothing would take it, that is not asked again for six hours |
+| **A letter** | One run of the grammar, one walk over the game's tales, three towns at most |
+| **Moods and opinions** | Memories, which end by themselves |
+| **Far people** | At most 40 kept by the game. Each is let go when it ends |
+| **Switched off** | Nobody looks and nobody writes. What was agreed before, such as a visit, still happens |
+
+Dev action **Friends by letter: fill to the caps**, for a recording at the worst case.
+
+| Question | Answer |
+| --- | --- |
+| What it lets the player do | Follow their people's own lives, and bring home somebody who is already loved there |
+| What it stops them doing | Nothing |
+| How it changes what they do | A caravan has a reason to pass one town and not another, and a neutral town between two enemies is worth keeping |
+| What outside it notices | Moods and opinions, the friend's own person in the world, caravans, guests, the colony's numbers, the radio log |
+
+**Differences from the plan** [A]: lively or quiet changes how many friends there are and how often people look for one, not how fast a letter is answered, as half the friends are half the letters already.
+
 ## Pictures
 
 **Seven were bought on 5 Dec 2026, one try of each, for US$0.38**, after the owner's card "Buy all 8, one try (Recommended)" (about US$0.50, never over 1.20). Offered beside it: the three sides of the shelf first, two tries each, or no pictures yet. They are the shelf from its front, back and end, the recorder, the camera, the wallet and a cassette. **The eighth, a tape's spine, was drawn by script for nothing** [A], and so are the rows of spines on the shelf and the tape and the wallet as they stand in a bookcase.
@@ -480,7 +552,7 @@ Counting tests: `ALookAsksAboutAFewPlaces_HoweverManyThereAre_AndComesToAllInTur
 
 - **Not tested in game.** Nothing here is.
 - **That 240 loose tapes cost nothing while they stand is read in the game's code, not measured.** The dev action **Tapes: fill to 240** fills a shelf for a recording.
-- **Whether the game's romance check can be asked for two people who have never stood on one map** is not read yet [unverified]. If it cannot, CL39 is narrowed and the owner is told.
+- **The game's romance check can be asked for two who have never met** [G, `InteractionWorker_RomanceAttempt.SuccessChance`, `RelationsUtility.RomanceEligible`]. It allows love from 16; ours asks 18 first.
 - **A hostile faction's person reached by a neutral town** needs a town that talks to both. Where there is none, such a pen pal cannot begin.
 - **No source on therapy by letter was read.** The figures are for play, not a model of any real treatment.
 

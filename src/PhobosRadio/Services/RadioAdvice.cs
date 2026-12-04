@@ -991,5 +991,8 @@ public static class RadioAdviceStartup
         // Radio 0.189.0: advice that came by mail, and the news any mod posts.
         SkillLifts.Register(MailedAdvice.Source);
         Phobos.Framework.Mail.PhobosReports.Carrier = HomeReports.Carrier;
+        // Radio 0.225.0: letters between two people who write to each other, of every kind there is.
+        Phobos.Framework.Correspondence.MailCarriers.Register(new RadioCarrier());
+        Phobos.Framework.Correspondence.Correspondences.ShareFrom = static () => Physics.PenPalRule.Share(RadioMod.Settings.mailBusy);
     }
 }

@@ -678,7 +678,7 @@ public static class SatelliteMail
 
     static string? SizedRefusal(SatelliteMailItem draft, Map home, Settlement town)
     {
-        if (HomeRefusal(home) is { } why) return why;
+        if ((draft.def is { uncounted: true } ? GroundRefusal(home) : HomeRefusal(home)) is { } why) return why;
         if (NoWayAtAll(home, town) is { } none) return none;
         if (town.Destroyed || town.Faction is not { } faction || !FactionDoctors.Talks(faction)) return "PhobosRadioMail_WillNotTalk".Translate(town.LabelCap.Named("TOWN")).Resolve();
         return Estimate(draft, home, town) == null ? NoEstimate(draft.RequestBits, draft.ReplyBits, home, town) ?? "PhobosRadioMail_NoneServesBoth".Translate(town.LabelCap.Named("TOWN")).Resolve() : null;

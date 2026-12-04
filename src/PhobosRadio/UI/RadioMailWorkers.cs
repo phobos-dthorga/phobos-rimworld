@@ -81,6 +81,27 @@ public sealed class RadioMailLetterHome : PhobosMailWorker
     }
 }
 
+/// <summary>A letter between two who write to each other (Radio 0.225.0; docs/development/radio-care-mail.md, CL38): an answer to whoever asks to come and live here, and the two themselves.</summary>
+public class RadioMailPenPal : PhobosMailWorker
+{
+    public override IEnumerable<MailAction> Actions(PhobosMessage message)
+    {
+        if (RadioCarrier.PairOf(message) is { def.Worker: PenPalWorker worker, ours: { } ours, other: { } other } pair)
+        {
+            if (PenPalWorker.Waits(pair, message))
+            {
+                yield return new MailAction("PhobosRadioPen_Yes".Translate().Resolve(), () => worker.Answer(pair, yes: true), null, "PhobosRadioPen_YesTip".Translate(pair.otherName.Named("OTHER")).Resolve());
+                yield return new MailAction("PhobosRadioPen_No".Translate().Resolve(), () => worker.Answer(pair, yes: false), null, "PhobosRadioPen_NoTip".Translate(pair.otherName.Named("OTHER")).Resolve());
+            }
+            if (!pair.BothOurs) yield return new MailAction("PhobosRadioPen_LookAt".Translate(pair.otherName.Named("OTHER")).Resolve(), () => Find.WindowStack.Add(new Dialog_InfoCard(other)));
+            yield return new MailAction("PhobosRadioPen_ShowOurs".Translate(ours.LabelShortCap.Named("OURS")).Resolve(), () => CameraJumper.TryJumpAndSelect(ours));
+            yield return new MailAction("PhobosRadioPen_Stop".Translate().Resolve(), () => Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
+                "PhobosRadioPen_StopSure".Translate(ours.LabelShortCap.Named("OURS"), pair.otherName.Named("OTHER")), () => PenPals.Stop(pair), destructive: true)), null, "PhobosRadioPen_StopTip".Translate().Resolve());
+        }
+        foreach (MailAction action in base.Actions(message)) yield return action;
+    }
+}
+
 /// <summary>Another home's report (Radio 0.189.0): a button for each thing it asks for, which puts that in a caravan's load.</summary>
 public sealed class RadioMailHomeReport : PhobosMailWorker
 {

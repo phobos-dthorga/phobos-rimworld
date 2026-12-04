@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Radio 0.225.0: friends by letter (docs/development/radio-care-mail.md). Agent-authored, for the owner's review. -->
+
+  <!-- Why a letter between two cannot go now. -->
+  <PhobosRadioPen_NothingHome>Nothing would bring a letter home from {TOWN} now.</PhobosRadioPen_NothingHome>
+  <PhobosRadioPen_NobodyBetween>No town passes letters between you and {OTHER}.</PhobosRadioPen_NobodyBetween>
+  <PhobosRadioPen_Away>{OURS} is not at a home of yours now.</PhobosRadioPen_Away>
+  <PhobosRadioPen_Enough>Enough letters between friends are under way. This one waits until some have arrived.</PhobosRadioPen_Enough>
+  <PhobosRadioPen_NoStation>Both homes need a radio station that carries mail.</PhobosRadioPen_NoStation>
+  <PhobosRadioPen_NothingThere>Nothing would bring a letter to {PLACE} now.</PhobosRadioPen_NothingThere>
+
+  <!-- It begins. -->
+  <PhobosRadioPen_Began>{OURS} means to write to {OTHER} ({PLACE}).</PhobosRadioPen_Began>
+  <PhobosRadioPen_BeganStranger>{OURS} has found somebody to write to: {OTHER} ({PLACE}), who would like to have letters.</PhobosRadioPen_BeganStranger>
+
+  <!-- The mail. The last part of each subject is an event's name in code. -->
+  <PhobosRadioPen_SubjectNews>{WRITER} to {READER}</PhobosRadioPen_SubjectNews>
+  <PhobosRadioPen_SubjectComfort>{WRITER} to {READER}, after the loss</PhobosRadioPen_SubjectComfort>
+  <PhobosRadioPen_SubjectGift>{WRITER} to {READER}, with something in it</PhobosRadioPen_SubjectGift>
+  <PhobosRadioPen_SubjectInvites>{WRITER} asks {READER} to visit</PhobosRadioPen_SubjectInvites>
+  <PhobosRadioPen_SubjectVisits>{WRITER} is coming to see {READER}</PhobosRadioPen_SubjectVisits>
+  <PhobosRadioPen_SubjectJoins>{WRITER} asks to live with you</PhobosRadioPen_SubjectJoins>
+  <PhobosRadioPen_SubjectQuarrel>{WRITER} to {READER}, in a bad temper</PhobosRadioPen_SubjectQuarrel>
+  <PhobosRadioPen_SubjectMakesUp>{WRITER} says sorry to {READER}</PhobosRadioPen_SubjectMakesUp>
+  <PhobosRadioPen_SubjectParts>{WRITER} will not write again</PhobosRadioPen_SubjectParts>
+  <PhobosRadioPen_SubjectRefused>{WRITER} to {READER}, about the answer</PhobosRadioPen_SubjectRefused>
+  <PhobosRadioPen_SubjectCondoles>To the people {READER} lived with</PhobosRadioPen_SubjectCondoles>
+  <PhobosRadioPen_Quoted>{OURS} had written:</PhobosRadioPen_Quoted>
+  <PhobosRadioPen_NoteGift>With it came {GOODS}.</PhobosRadioPen_NoteGift>
+  <PhobosRadioPen_NoteInvites>If {OURS} comes to {PLACE} with a caravan in the next {DAYS} days, the two meet as they planned.</PhobosRadioPen_NoteInvites>
+  <PhobosRadioPen_NoteVisits>{OTHER} comes within {DAYS} days, and later if it is dangerous here or the weather is bad.</PhobosRadioPen_NoteVisits>
+  <PhobosRadioPen_NoteJoins>{OTHER} is {AGE}. Best at: {SKILLS}. The buttons below answer for you. With no answer in {DAYS} days it counts as a no. A no costs nothing, and the two go on writing.</PhobosRadioPen_NoteJoins>
+  <PhobosRadioPen_NoteParts>{OTHER} and {OURS} write to each other no more.</PhobosRadioPen_NoteParts>
+  <PhobosRadioPen_NoteStage>{OURS} and {OTHER}: {STAGE}. Letters read here so far: {COUNT}.</PhobosRadioPen_NoteStage>
+  <PhobosRadioPen_Sweethearts>sweethearts</PhobosRadioPen_Sweethearts>
+
+  <!-- They meet. -->
+  <PhobosRadioPen_Met>{OURS} and {OTHER}, who write to each other, have met.</PhobosRadioPen_Met>
+  <PhobosRadioPen_MetLoversLabel>{OURS} and {OTHER}</PhobosRadioPen_MetLoversLabel>
+  <PhobosRadioPen_MetLovers>{OURS} and {OTHER} fell in love by letter. Now they have met, and they are lovers.</PhobosRadioPen_MetLovers>
+  <PhobosRadioPen_Visiting>{OTHER} has come to see {OURS}.</PhobosRadioPen_Visiting>
+
+  <!-- Somebody asks to live here. -->
+  <PhobosRadioPen_Yes>Let them come</PhobosRadioPen_Yes>
+  <PhobosRadioPen_YesTip>{OTHER} packs, comes here and joins you for good.</PhobosRadioPen_YesTip>
+  <PhobosRadioPen_No>Say no</PhobosRadioPen_No>
+  <PhobosRadioPen_NoTip>{OTHER} stays where they are and is sad for a while. It costs no goodwill, and the two go on writing.</PhobosRadioPen_NoTip>
+  <PhobosRadioPen_JoinsYes>{OTHER} has been told to come. They are here within {DAYS} days.</PhobosRadioPen_JoinsYes>
+  <PhobosRadioPen_JoinsNo>{OTHER} has been told that they cannot live here.</PhobosRadioPen_JoinsNo>
+  <PhobosRadioPen_JoinedLabel>{OTHER} has come to stay</PhobosRadioPen_JoinedLabel>
+  <PhobosRadioPen_Joined>{OTHER}, who wrote to {OURS}, has come to live with you.</PhobosRadioPen_Joined>
+
+  <PhobosRadioPen_Died>Word has come that {OTHER} ({PLACE}) is dead. {OURS} wrote to them.</PhobosRadioPen_Died>
+
+  <!-- Buttons on a letter. -->
+  <PhobosRadioPen_LookAt>Look at {OTHER}</PhobosRadioPen_LookAt>
+  <PhobosRadioPen_ShowOurs>Show {OURS}</PhobosRadioPen_ShowOurs>
+  <PhobosRadioPen_Stop>Stop their letters</PhobosRadioPen_Stop>
+  <PhobosRadioPen_StopTip>These two write to each other no more. To stop somebody writing to anybody, use "Who writes".</PhobosRadioPen_StopTip>
+  <PhobosRadioPen_StopSure>{OURS} and {OTHER} will not write to each other again, and neither will begin again by themself. The letters you have are kept. Stop them?</PhobosRadioPen_StopSure>
+
+  <PhobosRadioPen_WriteReport>writing to {OTHER}.</PhobosRadioPen_WriteReport>
+
+  <!-- What it is doing, in "Who writes". -->
+  <PhobosRadioPen_DoingNoStation>There is no radio station that carries mail at this home.</PhobosRadioPen_DoingNoStation>
+  <PhobosRadioPen_DoingNobody>Nobody here writes to a friend yet. They find one by themselves.</PhobosRadioPen_DoingNobody>
+  <PhobosRadioPen_Doing>Friendships here: {PAIRS}. Letters on their way: {WAYS}. Letters to be written in somebody's free time: {WRITE}.</PhobosRadioPen_Doing>
+
+  <!-- The setting. Its choices' names are put together in code. -->
+  <PhobosRadio_SettingMailBusy>How busy the mail is</PhobosRadio_SettingMailBusy>
+  <PhobosRadio_SettingMailBusyDesc>How many friends your people have by letter, and how often they look for a new one. Fewer friends mean fewer letters, and less for a slower computer to do. Friendships there are already go on either way.</PhobosRadio_SettingMailBusyDesc>
+  <PhobosRadio_MailBusyQuiet>Quiet</PhobosRadio_MailBusyQuiet>
+  <PhobosRadio_MailBusyQuietDesc>About half as many: 1 or 2 friends for each person, 20 in all.</PhobosRadio_MailBusyQuietDesc>
+  <PhobosRadio_MailBusyNormal>Normal</PhobosRadio_MailBusyNormal>
+  <PhobosRadio_MailBusyNormalDesc>2 friends for each person, 3 for a sociable one, 40 in all.</PhobosRadio_MailBusyNormalDesc>
+  <PhobosRadio_MailBusyLively>Lively</PhobosRadio_MailBusyLively>
+  <PhobosRadio_MailBusyLivelyDesc>About twice as many: 4 friends for each person, 6 for a sociable one, 80 in all.</PhobosRadio_MailBusyLivelyDesc>
+</LanguageData>

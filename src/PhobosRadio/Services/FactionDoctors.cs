@@ -233,6 +233,9 @@ public static class FactionDoctors
         return counsellors[faction] = made;
     }
 
+    /// <summary>Whether somebody answers for a faction in that way: nobody's friend by letter, and never more.</summary>
+    internal static bool IsCounsellor(Pawn pawn) => pawn.Faction is { } faction && counsellors.TryGetValue(faction, out Pawn? counsellor) && counsellor == pawn;
+
     /// <summary>Makes the helpers asked for since the last look. From the game's tick only.</summary>
     public static void MakeWanted()
     {

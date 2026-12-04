@@ -21,6 +21,10 @@ public class PhobosCorrespondenceDef : Def
     public Type workerClass = typeof(PhobosCorrespondenceWorker);
     /// <summary>How many of this kind one of the colony's people may have, and how many the whole colony may; 0 for no limit.</summary>
     public int mostEach, mostInAll;
+    /// <summary>The two are alike to each other, as friends are and a counsellor and a patient are not (Framework 0.470.0): whichever of them is asked about first, it is the same pair.</summary>
+    public bool mutual;
+    /// <summary>The numbers above go by how much writing the player wants (<see cref="Correspondences.Share"/>, Framework 0.470.0).</summary>
+    public bool followsShare;
     /// <summary>How much closer one exchange brings two people, on a scale of 0 to 1.</summary>
     public float trustEachTime = 0.1f;
     /// <summary>How close they may come, the least trust first.</summary>
@@ -95,6 +99,19 @@ public class PhobosCorrespondenceWorker
 
     /// <summary>The time set in <see cref="PhobosCorrespondence.dueAt"/> has come: set another, or it is asked no more.</summary>
     public virtual void Due(PhobosCorrespondence pair) { }
+
+    /// <summary>How many of this kind this one may have, before how much writing the player wants is counted (Framework 0.470.0); 0 for no limit.</summary>
+    public virtual int MostFor(Pawn pawn) => Def.mostEach;
+
+    /// <summary>
+    /// A letter between the two has reached whoever it was for (Framework 0.470.0), by a carrier (<see cref="IMailCarrier"/>).
+    /// </summary>
+    /// <param name="fromOurs">It is from <see cref="PhobosCorrespondence.ours"/>, to <see cref="PhobosCorrespondence.other"/>.</param>
+    /// <param name="home">The colony's home it came to; null where it came to somebody out in the world.</param>
+    public virtual void Arrived(PhobosCorrespondence pair, Mail.PhobosMessage? letter, bool fromOurs, Map? home) { }
+
+    /// <summary>A letter between the two will not arrive (Framework 0.470.0).</summary>
+    public virtual void Lost(PhobosCorrespondence pair, bool fromOurs) { }
 
     /// <summary>
     /// Once a game hour for each home of the colony, only for a kind people take up by themselves and only while its switch is on (Framework 0.469.0). Keep what is done here small and

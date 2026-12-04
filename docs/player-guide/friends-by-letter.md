@@ -1,0 +1,80 @@
+# Friends by letter
+
+**Your people make friends out in the world and write to them in their own time.** You read along, and now and then something comes of it: a gift, a visit, a quarrel, a love, somebody who wants to live with you. Part of D'thorga Radio Framework, with D'thorga Framework.
+[Back to Radio](radio.md).
+
+## Read this first (gotchas)
+
+- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
+- **You need a station that carries mail** ([radio mail](radio-mail.md)), and **recreation time**. Writing is recreation, half an hour at a desk.
+- **It is slow on purpose.** One letter goes each way about every 6 days.
+- **Their letters come to the Personal folder**, which is quiet. Only somebody who asks to live with you is told of loudly, with 15 days to answer.
+- **To hold it back**: the settings **People make friends by letter** and **How busy the mail is** (settings, Mail), or **Who writes** beside the Personal folder for one person.
+
+## Who writes to whom
+
+| Who | How it begins |
+| --- | --- |
+| **A radio friend, or a friend from a caravan** | The same person and the same friendship. A talk counts for the letters, and a letter for the talks |
+| **Family or a partner out in the world** | Closely from the start |
+| **Somebody who was here**: healed, freed, or a trader | They know each other a little |
+| **One of yours at another of your homes** | Family, partners and friends |
+| **A stranger** | Nobody has met them. They would like to have letters |
+
+- **Each person has 2 friends by letter, or 3** if they are kind or like talking. The whole colony has 40. [How busy the mail is](#how-busy-the-mail-is) halves or doubles that.
+- **People at war with you can be friends too**, where some town talks to both of you and passes letters on.
+- **Children write only to children they know, or to family.**
+- **Nobody writes to a faction's leader or to a counsellor** as a friend.
+
+## What they write
+
+**What really happened to them**: a fight, a birth, a beast they tamed, a thing they made, a grave they stood at, a book. A loss comes before anything else. The friend answers that, and writes of home. One message in the folder holds both letters.
+
+**Your people read their own letters**, as soon as they are home. You need do nothing.
+
+## What comes of it
+
+| What | When |
+| --- | --- |
+| **A better mood**, +2 to +5 for 3 days, +6 from a sweetheart | Each letter, the more the closer they are |
+| **Comfort**, +4 for 4 days | After they wrote of a loss |
+| **A small gift** | From friends on, at most every 20 days |
+| **An invitation** | Bring that person to the friend's town with a caravan within 15 days, and they meet |
+| **A visit** | The friend comes as a guest for a bit over a day. Never in danger or deadly weather |
+| **A quarrel** | Seldom, and more often between two who get on badly. They make up, or it ends |
+| **Mourning** | When the friend dies. If yours dies, the friend writes once more, to all of you |
+
+**How close they are** goes up with each letter: new to each other, friends, close friends, dear to each other. The letter's note says which.
+
+## Love
+
+- **The game's own rules decide**: whom they like, their traits, beliefs, age, and mods that change any of that.
+- **Both must be 18 or more**, and one is never the other's counsellor.
+- **Somebody with a partner falls for nobody else by letter**, unless their beliefs have room for it.
+- **They are sweethearts on paper, and become lovers when they meet**: on a visit, in the friend's town, or when one comes to stay.
+
+## Somebody asks to live with you
+
+**The letter says their age and what they do best, and has two buttons.** Let them come, and they walk in within a few days. Say no, or say nothing for 15 days, and they stay where they are. It costs no goodwill, and the two go on writing.
+
+- **Only somebody dear to one of yours asks**, and at most one in 60 days for the whole colony.
+
+## How busy the mail is
+
+| Choice | Friends for each person | In all |
+| --- | --- | --- |
+| **Quiet** | 1, or 2 | 20 |
+| **Normal** | 2, or 3 | 40 |
+| **Lively** | 4, or 6 | 80 |
+
+**Choose Quiet on a slower computer.** Friendships there are already go on either way.
+
+## To stop it
+
+- **Two people**: on one of their letters, **Stop their letters**. They do not begin again.
+- **One person**: the Personal folder, **Who writes**, then **never by themself** or **only to our own people**.
+- **Everybody**: the setting.
+
+Two who come to live at one home stop writing after 5 days, as they can talk.
+
+**Only the last 20 letters of each two are kept.** Pin one to keep it for good.
