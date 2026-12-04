@@ -15,7 +15,7 @@ namespace Phobos.Framework.Patching;
 /// docs/development/performance-savings.md). RimWorld 1.7's ThingWithComps.GetComp asks GenTypes.IsSealedWithCache each time a thing with three
 /// or more comps has not got the one asked for, and that method takes a lock and looks in a dictionary to learn what the runtime answers at
 /// once. Here its body asks the runtime instead, with nothing shared between threads.
-/// <para>Since 0.453.1 it also answers yes for a comp class that <b>no loaded class is built on</b> (<see cref="UnextendedRule"/>). Nobody else
+/// <para>Since 0.455.1 it also answers yes for a comp class that <b>no loaded class is built on</b> (<see cref="UnextendedRule"/>). Nobody else
 /// asks that method anything, and what GetComp wants to know of it is exactly this: having not found the class itself among the thing's comps,
 /// could one built on it be there? Where the answer is no, it gives up at once; where yes, it tries every comp in turn. So GetComp's answers stay
 /// the same, and only the trying goes. A class others build on (a power connection, a switch, a fuel tank) is still searched for in full.</para>

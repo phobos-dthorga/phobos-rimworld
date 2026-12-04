@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace Phobos.Framework.Rules;
 
 /// <summary>
-/// Which kinds have nothing built on them, game-free (Framework 0.453.1; first for <c>Patching.CompLookupLock</c>). A thing that has not got
+/// Which kinds have nothing built on them, game-free (Framework 0.455.1; first for <c>Patching.CompLookupLock</c>). A thing that has not got
 /// such a kind itself cannot have one of its descendants either, so the search through everything it has can be skipped.
 /// </summary>
 public static class UnextendedRule

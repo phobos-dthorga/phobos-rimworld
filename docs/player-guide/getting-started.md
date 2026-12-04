@@ -159,6 +159,10 @@ radioactive inside keeps itself hot, and a little of that heat becomes power, da
 - **The [cell in a radio station](radio.md) follows the same setting** (from 0.441.1): a station destroyed, or damaged below a third of its health, can crack it. That leaves dust in a cell or two,
   and a station still standing has lost the cell: fit another.
 
+## Power lines
+
+A home's power can be sent across the world map, to other homes of yours, far radar sites and towns that pay for it: [power lines](power-lines.md).
+
 ## Research
 
 Our research projects sit on their own **D'thorga** tab in the research window, and submarines on **D'thorga: Submarines**, which is

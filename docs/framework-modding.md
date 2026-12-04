@@ -1183,6 +1183,39 @@ PhobosReports.AddStanding("my mod's kilns", home => KilnsOutOfLime(home).Select(
 - **Never use it in place of an alert.** On the map the player is looking at, your alerts do this already, and the home that reads the reports writes none.
 - What the Framework says itself: crops killed by cold or by poison, and a works in trouble.
 
+## Power lines across the world map (Framework 0.455.0)
+
+**Your own far place takes power from a line** with two calls. `PowerLinePlaces.Register` says what a place wants, in watts; `At` its tile says what it gets. Register once, in a `[StaticConstructorOnStartup]` class:
+
+```csharp
+PowerLinePlaces.Register(place => place is MyStation station ? station.WattsWanted : 0f);
+
+float arrives = WorldComponent_PhobosPowerLines.Current?.At(Tile)?.Gets ?? 0f;
+```
+
+- **It is asked when something about the lines changes and once a game hour.** When what you want changes, call `WorldComponent_PhobosPowerLines.Current?.Changed()`, and it is worked out again within 250 ticks.
+- **What you want must leave out what the line brings**, or it would go on and off by itself. A source that throws is switched off with one warning.
+- **`PowerTowns.RegisterCaller(town => ...)`** is another way to talk to a town from home, besides a comms console.
+
+**Another wire** is a Def:
+
+```xml
+<Phobos.Framework.PowerLines.PhobosPowerWireDef>
+  <defName>MyMod_CopperWire</defName>
+  <label>copper wire</label>
+  <description>Copper, for whoever can afford it.</description>
+  <order>20</order>                              <!-- its place in the planning window -->
+  <ohmsPerKilometre>1.4</ohmsPerKilometre>       <!-- steel 11, aluminium 2.75 -->
+  <cost><Silver>60</Silver></cost>               <!-- for each tile -->
+  <partCost><ComponentIndustrial>1</ComponentIndustrial></partCost>
+  <partEvery>5</partEvery>                       <!-- the part is wanted at every fifth tile -->
+</Phobos.Framework.PowerLines.PhobosPowerWireDef>
+```
+
+**Every price, time, chance and goodwill** is in one Def, `PhobosFramework_PowerLineRules`: patch it. The voltage is `volts`.
+
+**Whether a caravan stands or travels** is a question with two answers, as Vehicle Framework moves a convoy by a pather of its own. `CaravanTravel.Halted`, `UnderWay` and `SendTo` (`Phobos.Framework.WorldMap`) answer for both, and `CaravanHands.All` counts a convoy's crews, who sit in its vehicles.
+
 ## What other factions send when asked (Framework 0.448.0)
 
 **A dispatch is one faction sending goods to a place.** A `PhobosDispatchDef` is a kind of dispatch. It shows on every comms console's call to a faction that is not hostile, and on a radio call with D'thorga Radio Framework (0.453.0), refused with its reason where it does not apply. From `mods/PhobosFramework/Common/Defs/Phobos/Dispatches.xml`, trimmed to one choice:

@@ -133,6 +133,7 @@ the same way; each mod's README lists its own.
 | [Vehicles on the road](vehicles-on-the-road.md) | D'thorga Framework, with VF | Grip, hills, fuel, the world map, depots, towing, parks and the yard |
 | [Aircraft and sling loads](aircraft-and-sling-loads.md) | D'thorga Framework, with VF | Take-off checks, fuel and height, the sling, air ambulance, air defence |
 | [Help from other factions](help-from-other-factions.md) | D'thorga Framework | Supply drops, and parts and fuel for a gravship, vehicle or convoy that cannot go on |
+| [Power lines](power-lines.md) | D'thorga Framework | Your power across the world map: to other homes, far radar sites and towns that pay; no vehicles needed |
 | [Setting up a supply network](supply-network.md) | D'thorga Framework and Radio Framework, with VF | A worked example: depots, supply runs, relays and radio reach, helicopter rounds with a cargo net |
 | [Camping and life on the road](camping.md) | D'thorga Framework and Vehicles | Tents, berths, camp gear, water, lights and the kitchen on a long trip |
 | [Working vehicles](working-vehicles.md) | D'thorga Vehicles | Trucks and trailers that find ore, drill and haul it, move fluids and power a camp |

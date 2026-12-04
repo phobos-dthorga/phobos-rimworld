@@ -1,6 +1,6 @@
 # Power for far places: lines, towers and what feeds them (4 Dec 2026)
 
-**Status (4 Dec 2026):** design only. **No line and no tower is built.** One small part exists already: the place in the code where such a line would plug in, and a tie with another author's power grid outposts, both made for [the over-the-horizon radar](radio-over-the-horizon.md#slices-1-and-2-as-built) (Radio 0.200.0). **The owner chose to build it** (4 Dec 2026, [every card](#the-owners-choices)): after the radar's noise, in two parts.
+**Status (5 Dec 2026):** **part 1 is built** (Framework 0.455.0 and Radio 0.206.0, [as built](#part-1-as-built)): RP1 to RP6, RP12 and the first half of RP9. Not yet tested in game: rows 1661 to 1677 of [the test pass](in-game-test-pass.md). **Part 2 is not built**: data on the wire, the hum on HF, fires, enemies who cut and tap, and the places that make power.
 
 **Where it came from:** the owner, 4 Dec 2026, asked what powers that radar's two sites: "Perhaps we can use our RTG design? It might need a few, but yeah. Or alternatively (or even as well), we can design a remote power solution and transmission towers. We can look to that Outpost mod and its code for inspiration."
 
@@ -13,6 +13,57 @@
 - **Australia already has the right kind of line**: one thin steel wire, with the ground itself as the way back. About 200,000 km of it feeds far farms [S].
 - **The loss is honest arithmetic and it makes the game**: little power goes very far; much power does not.
 - **It would be the first thing of yours that runs across the map.** That is what makes it interesting, and what an enemy can cut.
+
+## Part 1 as built
+
+Framework 0.455.0 and Radio 0.206.0, 5 Dec 2026. **Everything here that is not marked [O] is the agent's choice, for the owner to revise.** Every figure is in one Def, `Defs/Phobos/Framework/PowerLines.xml`.
+
+### What differs from the design
+
+| Design | As built | Why |
+| --- | --- | --- |
+| Steel wire at about 10 ohms a kilometre [unverified] | **11 ohms a kilometre at 20 °C**, galvanised steel of three strands of 2.75 mm | Read at [Olex's aerial catalogue](https://media.mmem.com.au/Datasheets/Olex/Olex_Aerial.pdf), 5 Dec 2026 |
+| `lost = power² × resistance ÷ voltage²`, with what is sent: 37% of 20,000 W over 300 km | **The same law with what arrives**, as real lines hold their voltage up along the way with regulators: `arrives = sent ÷ (1 + sent × ohms ÷ volts²)`. 500 W loses 1%, 3,600 W 7%, 20,000 W 29% | The first form says a line can lose more than is put into it |
+| No limit | **No place is brought more than `volts² ÷ (2 × ohms)`**, where half is lost | Beyond it a far user would take nearly all a near one lives on, for nearly nothing |
+| RP2: its button says what arrives | The **window** says it for every line, and the transformer's own text what it sends or takes | A line has many ends |
+| RP4: relay posts take power | **They want none**: a mast of ours runs on its own kit, by the owner's card. Only the radar's sites take it, and other mods' places may | Nothing of theirs has a use for it |
+| RP6: agreed by radio or on a visit | Also **by a comms console**, unless the radio's setting says that the console needs reach | The base game has no radio |
+| RP9: a storm brings it down | **A chance each day** for each tile, by its age, its rain and its trees, not the weather of the hour | A tile with no map has no weather |
+
+### The agent's choices
+
+| | |
+| --- | --- |
+| **Work** | 18 hours of one builder to lay a tile, 5 to mend, 1½ to go over, 6 to take down; up to 1.8 times as much in mountains |
+| **When there is not enough** | Towns that pay, then far places, then homes that take: a home takes all it is set to, and would leave nothing |
+| **What a town wants** | 12 W a person, 1,000 to 20,000 W; people of industry or later who are no enemies |
+| **What it pays** | 8 silver for each 1,000 W and day, an ally a quarter more. 5,000 W is 40 silver a day, 600 a quadrum |
+| **Notice** | 5 days |
+| **Anger** | After 12 hours in the dark, or 72 where a fallen wire is why: 6 goodwill, and 1 more for each 10 days it was relied on, 20 at the most. After 8 days they end it and keep what they owe |
+| **Their silver** | Every 15 days from 100 up, with 2 goodwill |
+| **Leave to pass** | 15 silver for each tile near the town, 50 at the least. Not asked: 8 goodwill, once |
+| **Falling** | 4 in 10,000 a day for a new tile with a metre of rain a year: a line of 20 falls about once in two years |
+| **Also there** | Going over a line so that it counts as new; taking it down for 60% of its metal; forks and lines that join |
+
+### In code
+
+- **`Rules/PowerLineRule`, `PowerFlowRule`, `TileRouteRule`, `PowerContractRule`**: the loss, who gets what from whom, the route and the money. Game-free, with tests.
+- **`PowerLines/WorldComponent_PhobosPowerLines`**: the stretches, jobs, leaves and contracts, all saved. `LineWork` is the caravans' work, `PowerTowns` the towns, `LineRoutes` the planning, `CompPhobosTransformer` the end at home, `WorldDrawLayer_PhobosPowerLines` the picture.
+- **`CaravanTravel`** asks whether a caravan or a convoy stands, and sends it on. The vehicles part fills it, as a convoy has a pather of its own. The radar sites use it now too.
+- **Radio**: `WorldObject_PhobosRadarSite.WantsFromLine` is what its other sources leave it short of its best, never less for what the line brings.
+
+**Cost in play:** nothing with no line and no transformer. Otherwise a look every 250 ticks at the caravans at work and the batteries; the whole sum when something changed and once a game hour; the drawing once when a line changes.
+
+### Pictures
+
+- **The poles, the planned and fallen lines and 11 buttons are drawn by script** (`assets/phobos-framework/draw_power_lines.py`), at no cost.
+- **The transformer has a script-drawn picture for now.** It stands in the world, so it is to be bought: the request, `line-transformer-paid.json`, waits for the owner on the art page, two tries at about US$0.06 each.
+
+### Found while building
+
+- **The game counts a home's power sources by the sign of a Def's figure.** A far home fed by a line alone would have had none, so the transformer's figure is below 0 and the line sets what it truly does.
+- **A transformer its home cannot feed must still show what it would draw**, or the home's net never switches it on again.
+- **A far user that asked too much of the wire starved a near one** in the first form of the sum. Hence the limit above, and a test.
 
 ## What the outposts mod does
 
@@ -94,7 +145,7 @@ All on 4 Dec 2026. Three were answered on the Decisions page, the rest as cards.
 | RP1 | **A line across the world map**, tile by tile, along a route planned first and then laid by a caravan or a convoy by itself [O]. Near a town, its leave is asked [O]. Drawn as a thin line with poles. About 50 steel a tile and 1 component for every 5 [A]; half a day's work a tile for three people [A]. Not over deep water or impassable mountains | **Lets** power go where no generator is. **Changes** the world map: something of yours is on it. **Noticed by** every faction whose land it crosses | None by itself |
 | RP2 | **The line's end at home**: a transformer building of 2 by 2 that takes a set number of watts from the grid, or gives it. Its button says what arrives at the other end after the loss | **Lets** a colony with power to spare use it elsewhere. **Stops** nothing. **Changes** what surplus is for | Low: it takes no more than it is set to |
 | RP3 | **The loss, by the real sum above**, for the wire chosen: steel, or aluminium at twice the price and a quarter of the loss [A]. Branches share what is sent. **Each line says whether home comes first** when the batteries run low, or it sends on [O] | **Changes** where a line is worth it | None |
-| RP4 | **Radar sites, relay posts and other far places take power from it.** The code has the place for this already: `SitePowers.Register` | **Lets** the sites do without generators, which go home again | None |
+| RP4 | **Radar sites, relay posts and other far places take power from it.** Built otherwise than through `SitePowers.Register`: what a line brings depends on what the others leave it short of | **Lets** the sites do without generators, which go home again | None |
 | RP5 | **Home to home**: one home's reactor feeds another's freezers | **Lets** a small outpost colony be small. **Changes** what it means to lose a home | Medium: cut, the far home goes dark. It gets what it can make itself |
 | RP6 | **Towns buy power**, by a contract [O]: watts and price agreed by radio or on a visit, silver by the day, kept at the town until fetched or sent. Cut off without notice, they are angry [O]: goodwill falls, more the longer they relied on it [A] | **Lets** a reactor earn. **Noticed by** the town, every day | Low |
 | RP7 | **The line carries a signal too.** Real ones do: a telephone and slow data on the same wire [unverified]. It counts as a slow data link between its ends that no weather touches and nobody overhears | **Lets** mail, books and radar pictures go by it | None |
@@ -159,5 +210,7 @@ Nothing: the three questions of the Decisions page and eight cards [are answered
 | Western Power, [distribution design catalogue, transformers](https://www.westernpower.com.au/siteassets/documents/documents-and-policies/distribution-design-catalogue/distribution-design-catalogue-transformers.pdf): 10 and 25 kVA | As a search summary |
 | Energy Safe Victoria, [Powerline Bushfire Safety Taskforce, final report, 2011](https://energysafe.vic.gov.au/sites/default/files/2022-12/PBST_final_report_30Sep2011.pdf), on recommendations 27 and 32 of the 2009 Royal Commission | As a search summary |
 | Victorian Government, [powerline bushfire safety programme, progress report 2012 to 2019](https://www.energy.vic.gov.au/__data/assets/pdf_file/0029/590564/Powerline-bushfire-safety-program-Progress-report-2012-19.pdf): 30,000 km | As a search summary |
+| Olex, [aerial catalogue](https://media.mmem.com.au/Datasheets/Olex/Olex_Aerial.pdf): galvanised steel conductor 3/2.75, 11 ohms a kilometre at 20 °C | **Read, 5 Dec 2026** |
+| That one such line in central Queensland supplies about 100 kW and may run more than 300 km | As a search summary, 5 Dec 2026; used for nothing |
 
-**Each figure marked [S] or [unverified] is read at a source before the row that uses it is built**, the wire's resistance first of all.
+**Each figure marked [S] or [unverified] is read at a source before the row that uses it is built.** The wire's resistance was.

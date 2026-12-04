@@ -1,6 +1,6 @@
 # Performance savings, December 2026
 
-**Status (5 Dec 2026):** the first round (Framework 0.442.1, Radio 0.189.1) and the game's lock (Framework 0.442.2) are built and [measured in the owner's game](#what-the-recordings-after-say-5-dec-2026): **our own code fell from 11.9% of ticking to about 6%**, and the lock's setting gains something like a tenth of a tick. [The constant lag](#the-constant-lag-5-dec-2026) was read next: Framework 0.453.1 and Patches 0.57.0 are built for it, not yet tested in game or measured.
+**Status (5 Dec 2026):** the first round (Framework 0.442.1, Radio 0.189.1) and the game's lock (Framework 0.442.2) are built and [measured in the owner's game](#what-the-recordings-after-say-5-dec-2026): **our own code fell from 11.9% of ticking to about 6%**, and the lock's setting gains something like a tenth of a tick. [The constant lag](#the-constant-lag-5-dec-2026) was read next: Framework 0.455.1 and Patches 0.57.0 are built for it, not yet tested in game or measured.
 
 The owner asked on 4 Dec 2026: "Are there any performance savings we can make throughout our code?" This record keeps the figures from before, what
 was changed, and what was left alone and why, so the next recording has something to stand against.
@@ -102,7 +102,7 @@ every pawn. Two things stood out that could be answered quicker with every answe
 
 After the lock was taken out, `GetComp` still had one slow step. When a thing has not got the comp asked for, it tries every comp in turn, in case one is built on the class it wants. Only for a sealed class does it know better, and most mods' comps are not sealed, though nothing is built on them.
 
-**Built in Framework 0.453.1**, in the same setting: the method that answers "is it sealed" also says yes for a comp class **no loaded class is built on**. Nobody but `GetComp` asks it, in the game or in any mod's code read here.
+**Built in Framework 0.455.1**, in the same setting: the method that answers "is it sealed" also says yes for a comp class **no loaded class is built on**. Nobody but `GetComp` asks it, in the game or in any mod's code read here.
 
 | In the owner's 391 mods | Kinds | What it means |
 | --- | --- | --- |

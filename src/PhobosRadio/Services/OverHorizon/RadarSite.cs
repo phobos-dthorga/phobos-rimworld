@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Outposts;
 using Phobos.Framework.Items;
+using Phobos.Framework.PowerLines;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
@@ -101,7 +102,7 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
             {
                 if (here.Faction != Faction.OfPlayer) continue;
                 if (here is Outpost outpost) people.AddRange(outpost.AllPawns.Where(CaravanHands.CanWork));
-                else if (here is Caravan caravan && RadarSites.Halted(caravan)) people.AddRange(RadarSites.Hands(caravan));
+                else if (here is Caravan caravan && CaravanTravel.Halted(caravan)) people.AddRange(CaravanHands.All(caravan));
             }
             return people;
         }
@@ -143,7 +144,7 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
         bool built = worked >= 1f;
         (done, worked, paid) = (done + 1, 0f, false);
         DataWays.Forget();
-        OverHorizon.Changed();
+        PowerChanged();
         Find.World.renderer.Notify_StaticWorldObjectPosChanged();
         if (quietly) return;
         string text = Finished ? "PhobosRadarSite_Done".Translate(Label.Named("SITE"), OverHorizon.NextStep(this).Named("NEXT")).Resolve()
@@ -197,7 +198,10 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
     // ---- Electricity ----
 
     /// <summary>What the site has now, in watts.</summary>
-    public float Watts
+    public float Watts => OwnWatts + LineWatts;
+
+    /// <summary>What it has without a power line: its own generators, and other mods' grids.</summary>
+    float OwnWatts
     {
         get
         {
@@ -206,13 +210,27 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
         }
     }
 
-    public IReadOnlyList<SitePower> Powers
+    /// <summary>What a power line brings it now (Radio 0.206.0; docs/development/remote-power.md, RP4).</summary>
+    float LineWatts => WorldComponent_PhobosPowerLines.Current?.At(Tile)?.Gets ?? 0f;
+
+    /// <summary>What it would take from a power line: what its own generators leave it short of its best.</summary>
+    public float WantsFromLine => Finished ? Mathf.Max(0f, Site.fullWatts - OwnWatts) : 0f;
+
+    public IEnumerable<SitePower> Powers
     {
         get
         {
             Power();
-            return powers;
+            return LineWatts > 0f ? powers.Append(new SitePower("PhobosRadarSite_PowerLine".Translate().Resolve(), LineWatts)) : powers;
         }
+    }
+
+    /// <summary>What it has or wants has changed: the radar is worked out again, and what the lines carry.</summary>
+    void PowerChanged()
+    {
+        powerTick = -999999;
+        OverHorizon.Changed();
+        WorldComponent_PhobosPowerLines.Current?.Changed();
     }
 
     void Power()
@@ -225,20 +243,19 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
             powers.Add(new SitePower(kind.Count() + " × " + kind.Key.label, kind.Sum(RadarSites.WattsOf)));
         SitePowers.Collect(this, powers);
         watts = powers.Sum(static power => power.Watts);
+        if (LineWatts > 0f && Seen.Wants("radio.radar-site", null, "line")) Seen.Note("radio.radar-site", null, LabelCap + ", " + LineWatts.ToString("0") + " W by the line", "line");
     }
 
     public void AddGenerator(Thing packed)
     {
         Generators.TryAdd(packed, canMergeWithExistingStacks: false);
-        powerTick = -999999;
-        OverHorizon.Changed();
+        PowerChanged();
     }
 
     public Thing? TakeGenerator(Thing packed)
     {
         if (!Generators.Remove(packed)) return null;
-        powerTick = -999999;
-        OverHorizon.Changed();
+        PowerChanged();
         return packed;
     }
 
@@ -317,7 +334,7 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
             var lines = new List<string> { Silent ?? OverHorizon.Doing(this) };
             if (Finished && Silent == null && OverHorizon.PartnerText(this) is { } partner) lines.Add(partner);
             if (Role == RadarSiteRole.Sender && Finished && Silent == null && RadarNoise.Line(this) is { } noise) lines.Add(noise);
-            if (Powers.Count > 0)
+            if (Watts > 0f)
                 lines.Add("PhobosRadarSite_Power".Translate(Watts.ToString("0").Named("WATTS"), Powers.Select(static power => power.Label + " (" + power.Watts.ToString("0") + " W)").ToCommaList().Named("FROM")).Resolve());
             if (People.Count > 0) lines.Add("PhobosRadarSite_Kept".Translate(People.Count.Named("COUNT")).Resolve());
             if (Role == RadarSiteRole.Receiver && Finished) lines.AddRange(OverHorizon.HomeLines(this));

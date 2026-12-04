@@ -90,6 +90,8 @@ public class FrameworkSettings : ModSettings
     public bool plantPartsWear = true;
     /// <summary>How fast, against what is written for each part (agent default: as written).</summary>
     public float plantWearPace = 1f;
+    /// <summary>Power lines across the world map wear, and storms bring them down (PowerLines/; the owner's card of 4 Dec 2026: on by default).</summary>
+    public bool powerLinesWear = true;
     /// <summary>Where the weather card stands, or that it does not (Forecasts/ForecastCard; docs/development/weather-station.md, WX9). Top right, agent default.</summary>
     public Forecasts.WeatherCardPlace weatherCard = Forecasts.WeatherCardPlace.TopRight;
     /// <summary>A letter the evening before a frost that would cost crops (Forecasts/FrostWarning, WX12). On by default, agent default: it only tells.</summary>
@@ -171,6 +173,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref rescues, "PhobosFramework_Rescues", true);
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
         Scribe_Values.Look(ref plantWearPace, "PhobosFramework_PlantWearPace", 1f);
+        Scribe_Values.Look(ref powerLinesWear, "PhobosFramework_PowerLinesWear", true);
         Scribe_Values.Look(ref weatherCard, "PhobosFramework_WeatherCard", Forecasts.WeatherCardPlace.TopRight);
         Scribe_Values.Look(ref frostWarnings, "PhobosFramework_FrostWarnings", true);
         Scribe_Collections.Look(ref setupSeen, "PhobosFramework_SetupSeen", LookMode.Value, LookMode.Value);
@@ -189,7 +192,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.453.1";
+    public const string ModVersion = "0.455.1";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -320,6 +323,9 @@ public class FrameworkMod : SettingsBookMod
         const string wrecks = "drone wrecks carried home and taken back into their platform's store";
         if (Settings.reclaimWrecks) report.On(wrecks);
         else report.Off(wrecks, "setting");
+        const string lines = "power lines on the world map wear and fall";
+        if (Settings.powerLinesWear) report.On(lines);
+        else report.Off(lines, "setting");
         string standby = Power.StandbyKinds.Describe() + ", standby draw " + Settings.standbyPercent + "%";
         if (Power.StandbyKinds.OtherModActive != null) report.Off(standby, Power.StandbyKinds.OtherModActive + " does the same job");
         else if (!Settings.standbyPower) report.Off(standby, "setting");
@@ -399,6 +405,9 @@ public class FrameworkMod : SettingsBookMod
 
         list.Section("PhobosFramework_SectionDispatches".Translate());
         list.Check("PhobosFramework_SettingRescues".Translate(), ref s.rescues, Defaults.rescues, "PhobosFramework_SettingRescuesDesc".Translate());
+
+        list.Section("PhobosFramework_SectionPowerLines".Translate());
+        list.Check("PhobosFramework_SettingPowerLinesWear".Translate(), ref s.powerLinesWear, Defaults.powerLinesWear, "PhobosFramework_SettingPowerLinesWearDesc".Translate());
 
         // Only where some mod brings such instruments (D'thorga Weather).
         if (Forecasts.WeatherInstruments.Exist)

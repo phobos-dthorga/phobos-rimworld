@@ -4,7 +4,7 @@ using Verse;
 namespace Phobos.Framework.Persistence;
 
 /// <summary>
-/// A map's or a game's own component, found once and then remembered (Framework 0.453.1; docs/development/performance-savings.md, the
+/// A map's or a game's own component, found once and then remembered (Framework 0.455.1; docs/development/performance-savings.md, the
 /// constant lag). The game's <c>GetComponent</c> walks every component on the list, and a large mod list puts hundreds there, so a question
 /// asked for each step, shot or person must not go through it each time.
 /// <para>
