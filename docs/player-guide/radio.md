@@ -118,6 +118,8 @@ standing orders too. Radar does not pack up.
 - **An HF antenna carries one call at a time** (from 0.138.0): while somebody is calling a faction, answering a neighbour, or working a
   contest or an expedition on it, the next call takes the next-best free one, or the menu says who is on it. **A second HF antenna is
   worth having** when your colonists like contests. Hand-helds and VHF are not affected.
+- **They may take a while to answer**: up to about two hours, while the beam antenna turns, the call is keyed by Morse (about half an hour), or things are said
+  again on a weak line. A bar fills over the caller, and their job line says which it is and how long is left. Then the call's window opens.
 - **On the call**: ask for a **trader caravan** (it comes from that settlement, so a near one arrives sooner than the console's two
   days), **military aid**, or **check in** for a little goodwill (every 5 days, up to 75).
 - **Agree a regular call** (from 0.138.0): on a call, choose **Agree to talk every 3 days at this hour**. From then on whoever is listening

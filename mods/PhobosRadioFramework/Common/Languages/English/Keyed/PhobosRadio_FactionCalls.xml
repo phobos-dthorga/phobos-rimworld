@@ -22,6 +22,12 @@
   <!-- Before they answer. -->
   <PhobosRadioCall_TurningBeam>{PAWN} is turning the {ANTENNA} toward {SETTLEMENT} (about {TIME}).</PhobosRadioCall_TurningBeam>
   <PhobosRadioCall_Keying>{PAWN} is calling {SETTLEMENT} by Morse (about {TIME}).</PhobosRadioCall_Keying>
+  <!-- The caller's job line, step by step. The first three are followed by the time left: "calling Ashford by Morse, about 20 minutes left." -->
+  <PhobosRadioCall_DoingTurning>turning the {ANTENNA} toward {SETTLEMENT}</PhobosRadioCall_DoingTurning>
+  <PhobosRadioCall_DoingKeying>calling {SETTLEMENT} by Morse</PhobosRadioCall_DoingKeying>
+  <PhobosRadioCall_DoingSayingAgain>saying things again to {SETTLEMENT} on a weak line</PhobosRadioCall_DoingSayingAgain>
+  <PhobosRadioCall_DoingWalking>calling {FACTION}: on the way to the {RADIO}.</PhobosRadioCall_DoingWalking>
+  <PhobosRadioCall_DoingTalking>on the line to {FACTION}.</PhobosRadioCall_DoingTalking>
   <PhobosRadioCall_OutOfReach>they are out of radio reach now</PhobosRadioCall_OutOfReach>
   <PhobosRadioCall_NoSeat>every seat is taken</PhobosRadioCall_NoSeat>
   <PhobosRadioCall_NoChannel>every channel is in use</PhobosRadioCall_NoChannel>
@@ -37,7 +43,7 @@
   <PhobosRadioCall_TitleNeeded>needs the title {TITLE}</PhobosRadioCall_TitleNeeded>
   <PhobosRadioCall_AidTooFar>{FACTION} cannot get anyone to you in time</PhobosRadioCall_AidTooFar>
   <PhobosRadioCall_CheckIn>Check in and pass the time of day (+{GOODWILL} goodwill)</PhobosRadioCall_CheckIn>
-  <PhobosRadioCall_CheckInFriends>you are already the best of friends with {FACTION}</PhobosRadioCall_CheckInFriends>
+  <PhobosRadioCall_CheckInFriends>already the best of friends</PhobosRadioCall_CheckInFriends>
 
   <PhobosRadioCall_TraderSent>{FACTION} will send a caravan from {SETTLEMENT}. It should arrive in about {TIME}.</PhobosRadioCall_TraderSent>
   <PhobosRadioCall_AidSent>{FACTION} is sending fighters.</PhobosRadioCall_AidSent>

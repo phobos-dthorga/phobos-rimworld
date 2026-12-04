@@ -29,6 +29,8 @@
 
   <!-- Children ask her crew (SG15). What is said itself is in Defs/Radio/Ships.xml. -->
   <PhobosRadioShips_MenuAsk>Ask the crew of {SHIP} questions</PhobosRadioShips_MenuAsk>
+  <!-- A job's line, followed by the time left. -->
+  <PhobosRadioShips_DoingHail>hailing {SHIP}</PhobosRadioShips_DoingHail>
   <PhobosRadioShips_AskReport>asking the crew of {SHIP} questions.</PhobosRadioShips_AskReport>
   <PhobosRadioShips_AlreadyAsked>a child has talked with this crew already</PhobosRadioShips_AlreadyAsked>
   <PhobosRadioShips_LeavingSoon>the ship will be gone before they are done</PhobosRadioShips_LeavingSoon>

@@ -31,6 +31,7 @@ public class JobDriver_PhobosWorkExpedition : JobDriver_PhobosAtDesk
         });
         call.defaultCompleteMode = ToilCompleteMode.Delay;
         call.defaultDuration = RadioExpeditions.SittingTicks;
+        call.WithProgressBarToilDelay(TargetIndex.A);
         call.AddFinishAction(() =>
         {
             RadioOnAir.Release(pawn);

@@ -37,6 +37,10 @@ public abstract class RadioCallOnTheGo : IExposable
     /// <summary>What the call is, for the hand-held's button and messages: "an evening call to Ann".</summary>
     public abstract string Label { get; }
 
+    /// <summary>What the caller waits for now and how long is left, as a job's line, or null (Radio 0.200.2). Built on each read, for the button's tip
+    /// and its menu: a call on the go has no job to show it.</summary>
+    public virtual string? Waiting => null;
+
     /// <summary>How long the call lasts when the player orders it from the hand-held's menu, in ticks (as long as at a desk).</summary>
     public virtual int OrderedLength => GenDate.TicksPerHour;
 
@@ -414,6 +418,8 @@ public sealed class FactionCallOnTheGo : RadioCallOnTheGo
     public override int OrderedLength => OnTheLineTicks;
     public override string Label => "PhobosRadioGo_LabelFaction".Translate((faction?.Name ?? "?").Named("FACTION")).Resolve();
 
+    public override string? Waiting => !opened && Link() is { } link && RadioCallSetup.Now(link, start) is { Left: > 0 } now ? RadioCallSetup.Line(now) : null;
+
     FactionDoctorLink? Link() => faction != null && CallMap is { } map ? RadioDiplomacy.RequestReach(map, faction, caller) : null;
 
     protected internal override void Began()
@@ -463,12 +469,15 @@ public sealed class HailShipOnTheGo : RadioCallOnTheGo
     public override int OrderedLength => RadioCallSetup.MostTicks;
     public override string Label => "PhobosRadioShips_LabelGo".Translate((ship?.name ?? "?").Named("SHIP")).Resolve();
 
+    public override string? Waiting => !opened && ship != null && carrier != null && Work.JobDriver_PhobosHailShip.WaitTicks(carrier, start) is > 0 and var left
+        ? Work.JobDriver_PhobosHailShip.Line(ship, left) : null;
+
     protected internal override string? Holds() => opened ? null
         : ship == null ? "PhobosRadioShips_Gone".Translate().Resolve() : OrbitShips.TradeRefusal(ship, caller);
 
     protected internal override void Step()
     {
-        if (opened || ship == null || carrier == null || Find.TickManager.TicksGame - start < Work.JobDriver_PhobosHailShip.HailTicks + OrbitShips.WaitTicks(carrier)) return;
+        if (opened || ship == null || carrier == null || Work.JobDriver_PhobosHailShip.WaitTicks(carrier, start) > 0) return;
         opened = true;
         end = Find.TickManager.TicksGame + FactionCallOnTheGo.OnTheLineTicks;
         OrbitShips.Open(ship, caller, carrier, handheld: true);

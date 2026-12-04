@@ -276,6 +276,7 @@ one patient stands beside advice by call, by the same rule.
 **Would be leaned on by a pocket terminal and a mobile phone** ([design only](radio-pocket-computers.md)): text to one person by the relays that carry data, and phone masts beside them.
 **Would be leaned on by a radio station** ([design only](radio-broadcast-station.md#callers-come-back-on-the-radios-you-already-have)): a relay repeats the programme onward, for a channel while it is on, and carries a caller home.
 **And by a living region** ([built in 0.199.0](living-region.md#a-each-town-its-own-mix)): with each town on bands of its own, a relay that changes bands is worth more; it needs nothing new of them.
+**Would be leaned on by rescue from a breakdown** ([dispatches](faction-dispatches.md), FD9, 4 Dec 2026): the call for help goes out as any call does, relays included; it needs nothing new of them.
 **Leaned on by HF across the planet** ([how a call finds its way](radio-hf-planet.md#how-a-call-finds-its-way)): a call tries relays
 near home first, now from every antenna at once, then HF straight; it needs nothing new of them.
 **Leaned on by every radio counts** ([how a call finds its way](radio-everywhere.md#how-a-call-finds-its-way)): a vehicle's repeater kit passes

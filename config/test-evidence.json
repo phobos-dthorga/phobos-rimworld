@@ -167,6 +167,11 @@
     "1579": [{"key": "radio.town-past-told", "variant": "friend"}],
     "1580": [{"key": "radio.town-past-told", "variant": "call"}],
     "1581": [{"key": "radio.town-past-told", "variant": "visit"}],
+    "1600": {"parts": {"by Morse": [{"key": "radio.call-progress", "variant": "Keying"}]}},
+    "1601": {"parts": {
+      "the beam turns": [{"key": "radio.call-progress", "variant": "TurningBeam"}],
+      "a weak line": [{"key": "radio.call-progress", "variant": "SayingAgain"}]
+    }},
     "1273": [{"key": "radio.mail-hf-hours", "variant": "open"}],
     "1274": {"parts": {
       "crossed by HF": [{"key": "radio.mail-step", "variant": "PhobosRadio_ByHF"}],

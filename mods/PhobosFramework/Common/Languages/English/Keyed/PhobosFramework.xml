@@ -2,6 +2,9 @@
 <LanguageData>
   <PhobosFramework_SettingsCategory>D'thorga Framework</PhobosFramework_SettingsCategory>
 
+  <!-- A colonist's job line while they wait for something; {DOING} starts in lower case, as a job's line does. -->
+  <PhobosFramework_WaitLine>{DOING}, about {TIME} left.</PhobosFramework_WaitLine>
+
   <PhobosFramework_SettingKeepOutOfBadAir>People keep out of smoke and carbon monoxide</PhobosFramework_SettingKeepOutOfBadAir>
   <PhobosFramework_SettingKeepOutOfBadAirDesc>On, nobody goes by themself to haul, work, eat or sleep where the smoke or carbon monoxide would harm them, anyone caught in it gets out, and an alert shows those places. A mask or sealed helmet that stops it lets them in. Firefighting, rescue and care go in all the same, and so does anyone you order there. Animals keep out too; insects hold their ground.</PhobosFramework_SettingKeepOutOfBadAirDesc>
   <PhobosFramework_SettingFiresNeedAir>Fires in closed rooms run out of air</PhobosFramework_SettingFiresNeedAir>

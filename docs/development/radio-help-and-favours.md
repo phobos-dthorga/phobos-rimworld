@@ -32,6 +32,8 @@ Every figure marked [A] is an agent default, authored, for the owner to revise; 
 
 ## Favours owed
 
+**A favour is also to pay for a rescue** from a breakdown ([dispatches](faction-dispatches.md#the-price), FD9; 4 Dec 2026; not built yet).
+
 - **Goodwill with no room is remembered** [A]. Every **12** of it (a journey's worth) is one favour; at most **3** are owed. This counts
   for help given in person, for neighbours' calls, for the regional net's messages and (since 0.166.0) for settlements' contracts. Small gifts (a chat, a check-in, a guest's call) do not count.
   Counting what does not fit, and not only goodwill at exactly 100, matters because goodwill above a faction's natural level sinks by itself: 99 is as

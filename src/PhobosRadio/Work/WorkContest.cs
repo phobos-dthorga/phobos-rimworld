@@ -27,6 +27,7 @@ public class JobDriver_PhobosWorkContest : JobDriver_PhobosAtDesk
         });
         work.defaultCompleteMode = ToilCompleteMode.Delay;
         work.defaultDuration = RadioContests.SittingTicks;
+        work.WithProgressBarToilDelay(TargetIndex.A);
         work.AddFinishAction(() => RadioContests.SittingEnded(pawn, made));
         yield return work;
     }

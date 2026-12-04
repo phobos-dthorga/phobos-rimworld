@@ -19,12 +19,14 @@ public class JobDriver_PhobosCallFaction : JobDriver_PhobosAtDesk, IRadioDeskCal
     const int OnTheLineTicks = FactionCallOnTheGo.OnTheLineTicks;
 
     private bool calling;
-    /// <summary>When the call began, for what it waits for; -1 before.</summary>
-    private int begun = -1;
+    /// <summary>What it waits for and how far it has come, as the bar and the job's line show it.</summary>
+    readonly CallProgress progress = new();
 
     public Thing? CallingFrom => calling ? job.targetA.Thing : null;
 
     Faction? Faction => job.commTarget as Faction;
+
+    public override string GetReport() => progress.Report(Faction, job.targetA.Thing) ?? base.GetReport();
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
@@ -43,15 +45,14 @@ public class JobDriver_PhobosCallFaction : JobDriver_PhobosAtDesk, IRadioDeskCal
             }
             if (Link() is not { } link) return;
             calling = true;
-            begun = Find.TickManager.TicksGame;
-            RadioCallSetup.Begin(pawn, link);
+            progress.Begin(pawn, link);
         }, _ =>
         {
-            if (Link() is { } link && RadioCallSetup.WaitTicks(link, begun) <= 0) ReadyForNextToil();
+            if (Link() is { } link && progress.Answered(link)) ReadyForNextToil();
         });
         setUp.defaultCompleteMode = ToilCompleteMode.Never;
         setUp.AddFinishAction(() => calling = false);
-        yield return setUp;
+        yield return progress.Show(setUp);
         Toil call = Seated("PhobosRadio_CallFaction", () =>
         {
             if (Link() is not { } link) return;
@@ -78,7 +79,7 @@ public class JobDriver_PhobosCallFaction : JobDriver_PhobosAtDesk, IRadioDeskCal
     {
         base.ExposeData();
         Scribe_Values.Look(ref calling, "PhobosRadio_Calling");
-        Scribe_Values.Look(ref begun, "PhobosRadio_CallBegun", -1);
+        progress.ExposeData();
     }
 }
 

@@ -45,6 +45,29 @@ What towns remember: the first step of towns with a history, on the owner's word
 - **Saves of 0.199.0 and 0.200.0 are read, and keep every town as it was.** A save made with this version and opened in an older one forgets what you had found out about towns' radios.
 - Nothing in a past ever changes a town. No war, death or deed of your colony is made up.
 
+## [0.200.2] - 2026-12-04 - Draft
+
+A call that is being set up says so. The owner took a colonist keying Morse beside a broken-down helicopter for one who was stuck (4 Dec 2026). It needs D'thorga Framework 0.447.1. Not yet tested in game (rows 1600 to 1602). **No setting is new or changed.**
+
+### Fixed
+
+- **A colonist waiting for an answer on the radio looks busy, not stuck.** The game's progress bar fills over them, at any zoom, and their job line says what they are doing and how long is left: turning the beam antenna, calling by Morse, or saying things again on a weak line. It holds at a desk, at a vehicle's radio, and for a ship overhead. The waits are as long as they were.
+- **A call made on a hand-held while working says the same** on its Radio calls button and in its menu.
+- **The other long sittings at a desk have the game's bar too**: an evening call, an hour for a neighbour, booked advice, a contest and a DX expedition.
+- **The check-in's refusal fits its window**: "already the best of friends", without the faction's name, which was cut off.
+
+### Dependencies
+
+- Needs D'thorga Framework 0.447.1 or later.
+
+## [0.200.1] - 2026-12-04 - Draft
+
+Pictures for the two things radio mail is carried in, picked by the owner. Not yet tested in game (rows 1507 and 1518 show them). **No setting is new or changed.**
+
+### Changed
+
+- **The mailbag and the code book have pictures of their own**: a canvas sack with a green stripe, and a red book with index tabs and a wax seal. They were the game's schematic in a colour of ours. Both are AI-generated (OpenAI gpt-image-2).
+
 ## [0.200.0] - 2026-12-04 - Draft
 
 A radar that sees over the horizon, slices 1 and 2 of 5, on the owner's word. It needs D'thorga Framework 0.447.0. Costs and figures are authored; the radar's power and gains are the Australian Jindalee's. Not yet tested in game (rows 1536 to 1552). **No setting is new, and no default changed. Two have new words**, under Changed.

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Radio.Services;
 using Phobos.Radio.UI;
+using Phobos.Radio.Work;
 using Phobos.VehicleSystems;
 using RimWorld;
 using Vehicles;
@@ -120,28 +121,29 @@ public class FloatMenuOptionProvider_PhobosCallAtVehicle : FloatMenuOptionProvid
 /// </summary>
 public class JobDriver_PhobosCallFactionAtVehicle : JobDriver
 {
-    /// <summary>When the call began, for what it waits for; -1 before.</summary>
-    int begun = -1;
+    /// <summary>What it waits for and how far it has come, as the bar and the job's line show it.</summary>
+    readonly CallProgress progress = new();
 
     VehiclePawn? Vehicle => job.targetA.Thing as VehiclePawn;
 
     // The vehicle is not booked: others may board it, load it or mend it meanwhile. Its HF antenna carries one call at a time (RadioOnAir).
     public override bool TryMakePreToilReservations(bool errorOnFailed) => true;
 
+    public override string GetReport() => progress.Report(job.commTarget as Faction, job.targetA.Thing) ?? base.GetReport();
+
     protected override IEnumerable<Toil> MakeNewToils()
     {
         this.FailOnDespawnedOrNull(TargetIndex.A);
         AddFinishAction(_ => RadioOnAir.Release(pawn));
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
-        yield return AtVehicle("PhobosRadio_CallSetupAtVehicle", () =>
+        yield return progress.Show(AtVehicle("PhobosRadio_CallSetupAtVehicle", () =>
         {
             if (Link() is not { } link) return;
-            begun = Find.TickManager.TicksGame;
-            RadioCallSetup.Begin(pawn, link);
+            progress.Begin(pawn, link);
         }, () =>
         {
-            if (Link() is { } link && RadioCallSetup.WaitTicks(link, begun) <= 0) ReadyForNextToil();
-        }, ToilCompleteMode.Never);
+            if (Link() is { } link && progress.Answered(link)) ReadyForNextToil();
+        }, ToilCompleteMode.Never));
         Toil call = AtVehicle("PhobosRadio_CallFactionAtVehicle", () =>
         {
             if (Link() is not { } link) return;
@@ -189,6 +191,6 @@ public class JobDriver_PhobosCallFactionAtVehicle : JobDriver
     public override void ExposeData()
     {
         base.ExposeData();
-        Scribe_Values.Look(ref begun, "PhobosRadio_CallBegun", -1);
+        progress.ExposeData();
     }
 }

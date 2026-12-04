@@ -22,6 +22,7 @@ public static class HandheldCalls
             defaultLabel = "PhobosRadioGo_Button".Translate(),
             defaultDesc = on != null
                 ? "PhobosRadioGo_ButtonDescOn".Translate(pawn.LabelShort.Named("PAWN"), on.Label.Named("CALL")).Resolve()
+                    + (on.Waiting is { } waiting ? "\n\n" + waiting.CapitalizeFirst() : "")
                 : "PhobosRadioGo_ButtonDesc".Translate(pawn.LabelShort.Named("PAWN")).Resolve(),
             icon = RadioTextures.RadioCalls,
             action = () => Find.WindowStack.Add(new FloatMenu(Options(pawn).ToList())),
@@ -32,6 +33,7 @@ public static class HandheldCalls
     {
         if (RadioCallsOnTheGo.Of(pawn) is { } on)
         {
+            if (on.Waiting is { } waiting) yield return new FloatMenuOption(waiting.CapitalizeFirst(), null);
             yield return new FloatMenuOption("PhobosRadioGo_HangUp".Translate(on.Label.Named("CALL")).Resolve(), () => RadioCallsOnTheGo.HangUp(pawn));
             yield break;
         }

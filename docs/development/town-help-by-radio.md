@@ -123,6 +123,8 @@ captured one is the player's and is served like any other.
 
 ## Where the code goes
 
+**A faction that flies out to you, rather than a convoy that talks to a town it stands in**, is [dispatches](faction-dispatches.md) (4 Dec 2026).
+
 | Piece | Where |
 | --- | --- |
 | The trade ask's settable end and its idle time | D'thorga Framework core (`Trade/RemoteTrader.cs`) |

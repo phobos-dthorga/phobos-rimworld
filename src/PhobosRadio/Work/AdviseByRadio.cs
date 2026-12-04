@@ -41,6 +41,7 @@ public class JobDriver_AdviseByRadio : JobDriver_PhobosAtDesk, IRadioDeskCall
         {
             talk.defaultCompleteMode = ToilCompleteMode.Delay;
             talk.defaultDuration = System.Math.Max(60, job.count);
+            talk.WithProgressBarToilDelay(DeskIndex);
         }
         else talk.defaultCompleteMode = ToilCompleteMode.Never;
         talk.AddFinishAction(() =>

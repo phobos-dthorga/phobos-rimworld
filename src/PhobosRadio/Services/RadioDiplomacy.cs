@@ -144,7 +144,7 @@ public static class RadioDiplomacy
     public static string? CheckInRefusal(Faction faction)
     {
         RadioRulesDef rules = RadioRulesDef.Current;
-        if (faction.PlayerGoodwill >= rules.radioCheckInGoodwillCap) return "PhobosRadioCall_CheckInFriends".Translate(faction.Name.Named("FACTION")).Resolve();
+        if (faction.PlayerGoodwill >= rules.radioCheckInGoodwillCap) return "PhobosRadioCall_CheckInFriends".Translate().Resolve();
         int wait = GameComponent_PhobosRadioDiplomacy.Current?.CheckInWait(faction) ?? 0;
         return wait > 0 ? "WaitTime".Translate(wait.ToStringTicksToPeriod()) : null;
     }
