@@ -163,6 +163,7 @@ The owner has not yet passed anything in these chapters:
 
 - [Help from other factions](help-from-other-factions.md)
 - [Power lines across the world map](power-lines.md)
+- [Setting up a supply network](supply-network.md)
 - [Camping and life on the road](camping.md)
 - [Submarines](submarines.md)
 - [Farming](farming.md)
