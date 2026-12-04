@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.200.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.201.0, built 5 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -168,6 +168,7 @@ figures are here.
   ([the guide](../../docs/player-guide/radio.md#the-world-writes-to-you-from-01960)).
 - **Towns of their own (0.199.0)**: each town has its own mix of radios, by its size, land and beliefs, and a **Radio** tab on the world map that fills in as you hear it
   ([the guide](../../docs/player-guide/radio.md#each-town-has-its-own-mix-from-01990)). **In a colony from before, the towns you have worked keep all they had.**
+- **What towns remember (0.201.0)**: each town has a past, told one thing at a time by visitors, friends on the radio, calls and your own people there, and kept on its **Radio** tab. It often says why they have the radios they have ([the guide](../../docs/player-guide/radio.md#what-a-town-remembers-from-02010)).
 - **Code books, meetings and mailbags (0.197.0)**: write a code book at a station, carry it to a town or another home, and what goes between you is **sealed**, with red wax. A town may ask to be met half-way to trade. What is too big for the air goes **by mailbag**, with a caravan.
   **Two dangers are there if you want them, and off at first**: enemies who read plain reports, and letters that are not from whom they say ([the guide](../../docs/player-guide/radio.md#sealed-letters-false-ones-and-mailbags-from-01970)).
 - **A radar that sees over the horizon (0.200.0)**: two far sites, founded by caravans and fed by radioisotope generators, that see aircraft, pods and shuttles **17 to 100 tiles away** on one side and warn of drop and air raids **up to a day ahead**.

@@ -24,6 +24,27 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.201.0] - 2026-12-05 - Draft
+
+What towns remember: the first step of towns with a history, on the owner's word. The 51 happenings, their words and their chances are agent-authored, for the owner to review. Not yet tested in game (rows 1577 to 1584). **No setting is new, and no default changed.**
+
+### Added
+
+- **Every town has a past**: how it began, its first radio, and a few things of your colony's own years. One of them usually says **why the town has the radios it has**. A village without HF may have let its mast fall; a harbour began its watch after a bad fog.
+- **You find it out one thing at a time.** Visitors, radio friends, about one ordinary call in three, and your own people in a town each tell one. Tribes tell theirs as well. What you were told is in the station's log, and on the town's **Radio** tab beside its radios.
+- **Neighbours remember the same hard years**: a great storm, a drought, a long winter.
+- **The day you first talked with a town** stands among the rest, from its first QSL card.
+
+### Changed
+
+- **Who speaks of a town tells of more than one.** Visitors and radio friends used to stop once the radios of every town of theirs were known. They choose a near town you know little of.
+- **What is kept of a town is one short line of the save**, some seven times smaller than before. For 485 towns that is about 80 KB at most.
+
+### Save compatibility
+
+- **Saves of 0.199.0 and 0.200.0 are read, and keep every town as it was.** A save made with this version and opened in an older one forgets what you had found out about towns' radios.
+- Nothing in a past ever changes a town. No war, death or deed of your colony is made up.
+
 ## [0.200.0] - 2026-12-04 - Draft
 
 A radar that sees over the horizon, slices 1 and 2 of 5, on the owner's word. It needs D'thorga Framework 0.447.0. Costs and figures are authored; the radar's power and gains are the Australian Jindalee's. Not yet tested in game (rows 1536 to 1552). **No setting is new, and no default changed. Two have new words**, under Changed.

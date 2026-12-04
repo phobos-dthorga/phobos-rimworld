@@ -162,6 +162,11 @@
     "1566": [{"key": "radio.town-told", "variant": "visitors"}],
     "1567": [{"key": "radio.town-told", "variant": "friend"}],
     "1568": [{"key": "radio.town-told", "variant": "seen on a visit"}],
+    "1577": [{"key": "radio.town-past", "variant": "both times"}],
+    "1578": [{"key": "radio.town-past-told", "variant": "visitors"}],
+    "1579": [{"key": "radio.town-past-told", "variant": "friend"}],
+    "1580": [{"key": "radio.town-past-told", "variant": "call"}],
+    "1581": [{"key": "radio.town-past-told", "variant": "visit"}],
     "1273": [{"key": "radio.mail-hf-hours", "variant": "open"}],
     "1274": {"parts": {
       "crossed by HF": [{"key": "radio.mail-step", "variant": "PhobosRadio_ByHF"}],

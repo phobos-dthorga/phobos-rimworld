@@ -33,6 +33,7 @@
       </points>
     </mastByPeople>
     <friendTellsChance>0.35</friendTellsChance>
+    <callTellsChance>0.3</callTellsChance>
   </Phobos.Radio.PhobosTownRadioRulesDef>
 
   <Phobos.Radio.PhobosTownRadioPartDef>

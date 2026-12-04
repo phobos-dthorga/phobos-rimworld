@@ -237,7 +237,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Radio mail](radio-mail.md) (4 Dec 2026): inbox, postmarks, mail that waits and crosses by HF. All 6 slices built (0.197.0), untested.
 - [A laptop, a pocket terminal and a phone](radio-pocket-computers.md) (4 Dec 2026): mail in the wild, text for people, cells. Design only.
 - [A radio station for music and talk](radio-broadcast-station.md) (4 Dec 2026): hosts, tapes, fans, crews, towns; BR1 to BR49. Design only.
-- [A living region](living-region.md) (4 Dec 2026): towns' own radios, air traffic, crossfire, the storyteller. Slice 1 (towns) built (0.199.0), untested.
+- [A living region](living-region.md) (4 Dec 2026): towns' own radios, air traffic, crossfire, the storyteller. Radios and pasts built (0.201.0), untested.
 
 ## Art and sound
 

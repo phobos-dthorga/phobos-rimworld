@@ -88,6 +88,8 @@ public class PhobosTownRadioRulesDef : Def
     public SimpleCurve mastByPeople = new();
     /// <summary>How likely a friend is to speak of a town of theirs in a chat of an hour or more.</summary>
     public float friendTellsChance = 0.35f;
+    /// <summary>How likely a call with a town is to bring something of its past (Radio 0.201.0), once a day at most.</summary>
+    public float callTellsChance = 0.3f;
 
     static PhobosTownRadioRulesDef? only;
     public static PhobosTownRadioRulesDef Only => only ??= DefDatabase<PhobosTownRadioRulesDef>.GetNamed("PhobosRadio_TownRules");

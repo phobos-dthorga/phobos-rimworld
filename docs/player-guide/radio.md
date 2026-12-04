@@ -577,6 +577,25 @@ Empire's** stations are the strongest of all. That is how strong a faction's set
 - **Settings** (Calling other people, under Other factions): **How much towns' radios differ** (Mixed at first; Alike is as it was before) and **All towns' radios known from the start** (off).
 - With **Custom Base Framework**, a town is the kind that mod builds there: a metropolis, a modern village, a vicus.
 
+### What a town remembers (from 0.201.0)
+
+**Every town has a past, and you hear it one thing at a time.** How it began, its first radio, and two to five things from the years your colony has been there. One of them usually says **why the town has the radios it has**.
+
+| Who tells you | When |
+| --- | --- |
+| **Visitors** at your home | Each group tells of one town of theirs, a near one you know little of |
+| **A radio friend** | Now and then, after an hour's chat |
+| **Anybody you call** who is not an enemy | About one call in three, at most one story a day |
+| **Your own people in the town** | One story a day while they are there. Enemies tell them nothing |
+
+**To read it**: select the town on the world map and open its **Radio** tab. The right side lists the years and what happened, and says whether there is more to hear. Each story is in the station's log as well.
+
+- **Tribes have pasts too**, though they keep no radio. Ask them by having them visit, or go there.
+- **Neighbours share their hard years.** If one town tells of a great storm, the next may have lost its mast in it.
+- **The day you first talked with a town** is in the list, if you have a QSL card from that day.
+- **A colony that began this year** hears only of the time before it.
+- **It changes nothing in play**, and it never makes up a war, a death or something your colony did.
+
 ### The main station
 
 **Each faction's oldest town is its main station** (from 0.137.0), with a far stronger HF transmitter and antenna than its other towns,

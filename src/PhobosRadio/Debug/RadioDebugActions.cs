@@ -234,6 +234,10 @@ public static class RadioDebugActions
     [DebugAction(Category, "Towns: list their kinds and radios", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void TownRadiosList() => Log.Message("[PhobosRadio] " + TownRadios.Everything());
 
+    /// <summary>Radio 0.201.0: the same, with what happened in each, whether or not the colony was told.</summary>
+    [DebugAction(Category, "Towns: list their pasts", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void TownPastsList() => Log.Message("[PhobosRadio] " + TownRadios.Everything(withPast: true));
+
     /// <summary>Radio 0.199.0: every town drawn again as a new colony would find it, even those worked; what is known is forgotten.</summary>
     [DebugAction(Category, "Towns: draw every radio mix again", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void TownRadiosAgain()

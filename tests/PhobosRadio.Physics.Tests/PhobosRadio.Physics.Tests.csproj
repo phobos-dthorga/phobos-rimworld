@@ -11,6 +11,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../src/PhobosRadio/Physics/*.cs" Link="Physics/%(Filename)%(Extension)" />
+    <!-- The Framework's game-free draws, which the towns' past is drawn by. -->
+    <Compile Include="../../src/PhobosFramework/Rules/SeededPickRule.cs" Link="Rules/SeededPickRule.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />

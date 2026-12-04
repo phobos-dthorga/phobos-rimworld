@@ -1,0 +1,713 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    What towns remember (Radio 0.201.0; docs/development/living-region.md, LR31; the owner, 4 Dec 2026: "should we generate a back-history for towns going back to the year from when you started the
+    game?"). Each town has a founding, a first radio if it has something to send on, and up to five things of the colony's own years. The words and how common each is are the agent's [A], for the owner to revise, and other writers may add more.
+
+    Rules for a line:
+    - {TOWN} is the town and {PERSON} somebody there. No he or she: the name may be anybody's.
+    - Say what happened, in the past. The town goes on living, and what is told must stay true.
+    - Never a war, a conquest, a death, or anything with the player's colony. Those happen in play, and an invented one could contradict them.
+    - It never changes what a town has. has and lacks (towns' radio parts, TownRadios.xml) choose the towns it is true of.
+    - Add new lines at the end, and never move or remove one: a save keeps a line by its place.
+
+    A HardYear is one for a whole part of the planet, so neighbours remember it alike. What came of it in one town names it in cameOf.
+  -->
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastFoundedMiners</defName>
+    <label>miners' camp</label>
+    <time>Founding</time>
+    <commonality>1</commonality>
+    <needsHills>true</needsHills>
+    <lines>
+      <li>Miners put up the first huts of {TOWN} beside a seam that ran out within ten years. They stayed all the same.</li>
+      <li>{TOWN} began as a mining camp. {PERSON} drove the first stake, and it stood by the well for years.</li>
+      <li>Somebody found ore here, and somebody else found water. {TOWN} grew up between the two.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastFoundedFishers</defName>
+    <label>fishers' landing</label>
+    <time>Founding</time>
+    <commonality>2</commonality>
+    <needsCoast>true</needsCoast>
+    <lines>
+      <li>A few fishing families pulled their boats up here for one winter. That was {TOWN}.</li>
+      <li>{PERSON} built a smokehouse on the shore, and {TOWN} grew up round the smell.</li>
+      <li>{TOWN} began as a landing for boats, with one rope and one lamp.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastFoundedFarmers</defName>
+    <label>farmers' settlement</label>
+    <time>Founding</time>
+    <commonality>2</commonality>
+    <temperature>-5~45</temperature>
+    <lines>
+      <li>Six families came with seed and two animals, and called it {TOWN}.</li>
+      <li>{PERSON} ploughed the first field. {TOWN} is still laid out along its furrows.</li>
+      <li>{TOWN} was settled by farmers who meant to go farther, and liked the soil.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastFoundedTraders</defName>
+    <label>traders' stop</label>
+    <time>Founding</time>
+    <commonality>2</commonality>
+    <lines>
+      <li>{TOWN} began as a well where caravans stopped. One trader stopped for good.</li>
+      <li>{PERSON} opened a store where two tracks met, and {TOWN} is what came of it.</li>
+      <li>Caravans camped here so often that somebody built them a roof. Then came the rest of {TOWN}.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastFoundedCrash</defName>
+    <label>wrecked ship</label>
+    <time>Founding</time>
+    <commonality>1</commonality>
+    <minTechLevel>Industrial</minTechLevel>
+    <lines>
+      <li>{TOWN} began with the people who walked away from a wrecked ship. Some of its hull is still in the walls.</li>
+      <li>A lifepod landed here with {PERSON} in it, and then others did. They built {TOWN} from what had come down.</li>
+      <li>The first roof in {TOWN} was a piece of a ship's hull. It did not leak.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastFoundedRefuge</defName>
+    <label>people looking for quiet</label>
+    <time>Founding</time>
+    <commonality>2</commonality>
+    <needsLonely>true</needsLonely>
+    <lines>
+      <li>{TOWN} was settled by people who wanted to be left alone. They mostly were.</li>
+      <li>{PERSON} walked until nobody was in sight, and then a day more. Others followed, and it became {TOWN}.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastFoundedHearth</defName>
+    <label>old hearth</label>
+    <time>Founding</time>
+    <commonality>2</commonality>
+    <maxTechLevel>Medieval</maxTechLevel>
+    <lines>
+      <li>The old people of {TOWN} say it began with one fire that was never let go out.</li>
+      <li>{PERSON} dreamed of a place with two streams, and led the others here. That was {TOWN}.</li>
+      <li>{TOWN} began as a summer camp. One summer nobody packed the tents.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastFoundedLandGrant</defName>
+    <label>planned town</label>
+    <time>Founding</time>
+    <commonality>2</commonality>
+    <minPeople>800</minPeople>
+    <minTechLevel>Industrial</minTechLevel>
+    <lines>
+      <li>{TOWN} was drawn on paper before anybody lived there. The streets are still straight.</li>
+      <li>{PERSON} sold the first plots of {TOWN} from a folding table.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastFirstRadioSalvage</defName>
+    <label>first radio, out of a wreck</label>
+    <time>FirstRadio</time>
+    <commonality>2</commonality>
+    <lines>
+      <li>Somebody brought home a radio out of a wreck. It took {PERSON} a year to make it talk.</li>
+      <li>Their first set came out of a crashed ship, and hummed whenever it rained.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastFirstRadioTrader</defName>
+    <label>first radio, bought</label>
+    <time>FirstRadio</time>
+    <commonality>2</commonality>
+    <lines>
+      <li>They bought their first radio from a trader, and paid too much for it.</li>
+      <li>Their first set cost them a whole harvest. Nobody spoke of it at meals for some time.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastFirstRadioBuilt</defName>
+    <label>first radio, built there</label>
+    <time>FirstRadio</time>
+    <commonality>2</commonality>
+    <lines>
+      <li>{PERSON} built their first set from scrap, and a chicken coop's wire was its antenna.</li>
+      <li>Their first radio was made in a kitchen. The first thing anybody heard on it was somebody else's weather.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastFirstRadioHf</defName>
+    <label>first radio, HF</label>
+    <time>FirstRadio</time>
+    <commonality>3</commonality>
+    <has>
+      <li>PhobosRadio_TownHF</li>
+    </has>
+    <lines>
+      <li>They strung a long wire between two trees and heard a voice from the other side of the planet. Half the town came to listen.</li>
+      <li>Their first set was an old HF one. On its first night {PERSON} did not go to bed at all.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastFirstRadioMarine</defName>
+    <label>first radio, for the boats</label>
+    <time>FirstRadio</time>
+    <commonality>4</commonality>
+    <has>
+      <li>PhobosRadio_TownMarine</li>
+    </has>
+    <lines>
+      <li>Their first set was for the boats, so that somebody on shore would know who was late.</li>
+      <li>They bought a marine set after a boat came home two days late.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastHardStorm</defName>
+    <label>great storm</label>
+    <time>HardYear</time>
+    <commonality>3</commonality>
+    <lines>
+      <li>A great storm took roofs all over the country. {TOWN} slept in the cellars for a week.</li>
+      <li>It was the year of the great storm. They still find other people's shingles in the fields.</li>
+      <li>The great storm came through at night. In the morning {TOWN} had a view it had not had before.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastHardWinter</defName>
+    <label>hard winter</label>
+    <time>HardYear</time>
+    <commonality>2</commonality>
+    <temperature>-1000~14</temperature>
+    <lines>
+      <li>It was the long winter. They burned the fences first, and then the dance floor.</li>
+      <li>The snow of that winter lay to the window sills. {PERSON} dug a tunnel to the store.</li>
+      <li>It was the winter when nobody could travel. Everybody in {TOWN} learned to play cards.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastHardDrought</defName>
+    <label>dry year</label>
+    <time>HardYear</time>
+    <commonality>2</commonality>
+    <temperature>10~1000</temperature>
+    <lines>
+      <li>It was the dry year. The well in {TOWN} was locked at night, and {PERSON} had the key.</li>
+      <li>No rain came that whole summer. They ate what they had dried the year before.</li>
+      <li>The streams stopped that year. They walked two hours for water, and told stories on the way.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastHardFires</defName>
+    <label>year of fires</label>
+    <time>HardYear</time>
+    <commonality>2</commonality>
+    <temperature>8~1000</temperature>
+    <lines>
+      <li>The hills burned that summer. All of {TOWN} stood on the roofs with wet sacks.</li>
+      <li>It was the year of the fires. They cut a break round {TOWN}, and it held.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastHardFever</defName>
+    <label>fever</label>
+    <time>HardYear</time>
+    <commonality>1.5</commonality>
+    <lines>
+      <li>A fever went round all the towns. In {TOWN} those who could stand cooked for those who could not.</li>
+      <li>It was the fever year. Nobody in {TOWN} died of it, and {PERSON} has not stopped saying so.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastHardFlare</defName>
+    <label>year of flares</label>
+    <time>HardYear</time>
+    <commonality>1.5</commonality>
+    <minTechLevel>Industrial</minTechLevel>
+    <lines>
+      <li>The sun threw flare after flare that year. {TOWN} lived by candles, and went to bed early.</li>
+      <li>It was the year of the flares. Every set in {TOWN} crackled for weeks.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastStormMast</defName>
+    <label>the storm took the VHF mast</label>
+    <time>Since</time>
+    <commonality>8</commonality>
+    <radio>true</radio>
+    <lacks>
+      <li>PhobosRadio_TownVHF</li>
+    </lacks>
+    <cameOf>PhobosRadio_PastHardStorm</cameOf>
+    <lines>
+      <li>The great storm took their VHF mast, and the set under it was crushed. There was no money for another.</li>
+      <li>The great storm laid their VHF mast across the road. The scrap went to mend roofs.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastStormWire</defName>
+    <label>the storm took the HF antenna</label>
+    <time>Since</time>
+    <commonality>8</commonality>
+    <radio>true</radio>
+    <lacks>
+      <li>PhobosRadio_TownHF</li>
+    </lacks>
+    <has>
+      <li>PhobosRadio_TownVHF</li>
+    </has>
+    <cameOf>PhobosRadio_PastHardStorm</cameOf>
+    <lines>
+      <li>The great storm wound their HF antenna round a barn. The far bands were quiet after that.</li>
+      <li>The great storm took down the long wire, and lightning went through the HF set on the same night.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastStormHeld</defName>
+    <label>the mast held</label>
+    <time>Since</time>
+    <commonality>5</commonality>
+    <radio>true</radio>
+    <has>
+      <li>PhobosRadio_TownVHF</li>
+    </has>
+    <cameOf>PhobosRadio_PastHardStorm</cameOf>
+    <lines>
+      <li>The great storm broke nearly everything in {TOWN} but the mast. {PERSON} had put in two more guy wires that autumn.</li>
+      <li>In the great storm their radio was the only thing that worked. {PERSON} sat at it for two nights.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastFlareDishes</defName>
+    <label>the flares burned out a set</label>
+    <time>Since</time>
+    <commonality>8</commonality>
+    <radio>true</radio>
+    <lacks>
+      <li>PhobosRadio_TownHF</li>
+    </lacks>
+    <cameOf>PhobosRadio_PastHardFlare</cameOf>
+    <lines>
+      <li>The year of the flares burned out their only HF set. {PERSON} kept the case.</li>
+      <li>In the year of the flares their HF set died with a bang and a smell.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastFlareHf</defName>
+    <label>the flares and the long silence</label>
+    <time>Since</time>
+    <commonality>6</commonality>
+    <radio>true</radio>
+    <has>
+      <li>PhobosRadio_TownHF</li>
+    </has>
+    <cameOf>PhobosRadio_PastHardFlare</cameOf>
+    <lines>
+      <li>The flares shut the far bands for weeks. {PERSON} called at the same hour every day until somebody answered.</li>
+      <li>In the year of the flares they heard nothing on HF for a month, and then everybody at once.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastFeverCalls</defName>
+    <label>doctors by radio</label>
+    <time>Since</time>
+    <commonality>5</commonality>
+    <radio>true</radio>
+    <has>
+      <li>PhobosRadio_TownVHF</li>
+    </has>
+    <cameOf>PhobosRadio_PastHardFever</cameOf>
+    <lines>
+      <li>In the fever year a doctor three towns off told them by radio what to do, every evening for two weeks.</li>
+      <li>In the fever year their radio was never off. {PERSON} wrote down what other towns had tried.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastWinterHf</defName>
+    <label>a voice in the long winter</label>
+    <time>Since</time>
+    <commonality>6</commonality>
+    <radio>true</radio>
+    <has>
+      <li>PhobosRadio_TownHF</li>
+    </has>
+    <cameOf>PhobosRadio_PastHardWinter</cameOf>
+    <lines>
+      <li>In the long winter HF was all the company they had. They sang to a town none of them had ever seen.</li>
+      <li>In the long winter {PERSON} read a book aloud on HF, a chapter a night. Nobody knows how many listened.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastBoughtHf</defName>
+    <label>an HF set bought</label>
+    <time>Since</time>
+    <commonality>2</commonality>
+    <radio>true</radio>
+    <has>
+      <li>PhobosRadio_TownHF</li>
+    </has>
+    <lines>
+      <li>They saved for three years and bought an HF set. {PERSON} carried it home on foot, so as not to shake it.</li>
+      <li>A trader could not pay a debt, and left them an HF set.</li>
+      <li>They put up a long wire for HF, and learned how large the planet is.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastBoughtUhf</defName>
+    <label>UHF for the streets</label>
+    <time>Since</time>
+    <commonality>1.5</commonality>
+    <radio>true</radio>
+    <has>
+      <li>PhobosRadio_TownUHF</li>
+    </has>
+    <minPeople>500</minPeople>
+    <lines>
+      <li>{TOWN} had grown so far that VHF no longer got through the walls. They bought UHF sets.</li>
+      <li>The watch in {TOWN} was given UHF sets. {PERSON} lost one in the first week.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastSoldHf</defName>
+    <label>the HF set sold</label>
+    <time>Since</time>
+    <commonality>2</commonality>
+    <radio>true</radio>
+    <lacks>
+      <li>PhobosRadio_TownHF</li>
+    </lacks>
+    <has>
+      <li>PhobosRadio_TownVHF</li>
+    </has>
+    <lines>
+      <li>They sold their HF set in a lean spring, to somebody who was only passing through.</li>
+      <li>The only one who could work HF moved away, and took the set along.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastVhfUseless</defName>
+    <label>hills in the way of VHF</label>
+    <time>Since</time>
+    <commonality>3</commonality>
+    <radio>true</radio>
+    <lacks>
+      <li>PhobosRadio_TownVHF</li>
+    </lacks>
+    <needsHills>true</needsHills>
+    <lines>
+      <li>They gave up on VHF. Every way they pointed it there was a hill.</li>
+      <li>They tried a VHF mast for a year, heard only themselves, and sold it.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastVhfBroken</defName>
+    <label>the VHF set worn out</label>
+    <time>Since</time>
+    <commonality>2</commonality>
+    <radio>true</radio>
+    <lacks>
+      <li>PhobosRadio_TownVHF</li>
+    </lacks>
+    <lines>
+      <li>Their VHF set wore out, and nobody had the parts.</li>
+      <li>Somebody spilled soup into the VHF set. Nobody has ever said who.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastAirfieldOpened</defName>
+    <label>an airfield</label>
+    <time>Since</time>
+    <commonality>4</commonality>
+    <radio>true</radio>
+    <has>
+      <li>PhobosRadio_TownAir</li>
+    </has>
+    <lines>
+      <li>They rolled a field flat and put up a windsock. They bought an air band set the same week.</li>
+      <li>An aircraft landed in their barley by mistake. The year after, they had an airfield.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastHarbourWatch</defName>
+    <label>a harbour watch</label>
+    <time>Since</time>
+    <commonality>4</commonality>
+    <radio>true</radio>
+    <has>
+      <li>PhobosRadio_TownMarine</li>
+    </has>
+    <lines>
+      <li>A boat was lost in fog within sight of the pier, and everybody got ashore. They began a harbour watch on marine VHF that week.</li>
+      <li>{PERSON} began to read out the weather to the boats every morning, and never stopped.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastNoHarbourSet</defName>
+    <label>a harbour without a set</label>
+    <time>Since</time>
+    <commonality>3</commonality>
+    <radio>true</radio>
+    <lacks>
+      <li>PhobosRadio_TownMarine</li>
+    </lacks>
+    <needsCoast>true</needsCoast>
+    <lines>
+      <li>They put up a lamp for the boats, as a marine set cost too much.</li>
+      <li>Their marine set fell into the harbour. {PERSON} dived for it, and it was no use.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastSatelliteHeard</defName>
+    <label>the first satellite</label>
+    <time>Since</time>
+    <commonality>3</commonality>
+    <radio>true</radio>
+    <has>
+      <li>PhobosRadio_TownSatellite</li>
+    </has>
+    <lines>
+      <li>{PERSON} heard a satellite go over with a beam made from a fence, and was believed only the second time.</li>
+      <li>They learned to work satellites. The children of {TOWN} know the times of the passes by heart.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastDataMail</defName>
+    <label>letters in seconds</label>
+    <time>Since</time>
+    <commonality>2.5</commonality>
+    <radio>true</radio>
+    <has>
+      <li>PhobosRadio_TownData</li>
+    </has>
+    <lines>
+      <li>They put in fast data. The first thing that was sent was a recipe.</li>
+      <li>They put in fast data, and the one who used to carry the letters took up gardening.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastOnlyListening</defName>
+    <label>only listening</label>
+    <time>Since</time>
+    <commonality>6</commonality>
+    <radio>true</radio>
+    <has>
+      <li>PhobosRadio_TownReceiver</li>
+    </has>
+    <lines>
+      <li>Their transmitter was taken apart for a pump. They kept the receiver, for the news.</li>
+      <li>They voted on a transmitter, and bought a roof. A receiver was what was left over.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastNoRadioLeft</defName>
+    <label>no radio</label>
+    <time>Since</time>
+    <commonality>5</commonality>
+    <radio>true</radio>
+    <lacks>
+      <li>PhobosRadio_TownVHF</li>
+      <li>PhobosRadio_TownUHF</li>
+      <li>PhobosRadio_TownHF</li>
+      <li>PhobosRadio_TownAir</li>
+      <li>PhobosRadio_TownMarine</li>
+      <li>PhobosRadio_TownReceiver</li>
+    </lacks>
+    <lines>
+      <li>They had a radio once. Somebody traded it for salt.</li>
+      <li>Whoever kept the radio moved on, and nobody had learned it from them.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastGoodOperator</defName>
+    <label>a good operator</label>
+    <time>Since</time>
+    <commonality>1.5</commonality>
+    <radio>true</radio>
+    <has>
+      <li>PhobosRadio_TownVHF</li>
+    </has>
+    <lines>
+      <li>{PERSON} took over the radio, and people began to call {TOWN} only to hear that voice.</li>
+      <li>{PERSON} came to the radio as a child, to sweep the floor, and was still there years later, as its operator.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastGoodHarvest</defName>
+    <label>a great harvest</label>
+    <time>Since</time>
+    <commonality>2</commonality>
+    <temperature>0~40</temperature>
+    <lines>
+      <li>They had so much grain that year that they stored it in the hall and danced outside.</li>
+      <li>It was their best harvest. {PERSON} grew a pumpkin that needed four people to lift it.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastFireAtStore</defName>
+    <label>the store burned</label>
+    <time>Since</time>
+    <commonality>1.5</commonality>
+    <lines>
+      <li>The store burned down. They built it again in a month, with a wider door.</li>
+      <li>A fire took the store and everybody's credit with it. {PERSON} said that was that.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastNewWell</defName>
+    <label>a new well</label>
+    <time>Since</time>
+    <commonality>1.5</commonality>
+    <lines>
+      <li>They dug a new well, and it was sweet at the third try.</li>
+      <li>{PERSON} said there was water under the square, and was right, to everybody's surprise.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastBridgeBuilt</defName>
+    <label>a bridge</label>
+    <time>Since</time>
+    <commonality>1.2</commonality>
+    <minPeople>150</minPeople>
+    <lines>
+      <li>They built a bridge. The year after, they built it again, higher.</li>
+      <li>The bridge was finished. {PERSON} walked over it first, and then back to fetch a hat.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastSchoolOpened</defName>
+    <label>a school</label>
+    <time>Since</time>
+    <commonality>1.5</commonality>
+    <minTechLevel>Medieval</minTechLevel>
+    <lines>
+      <li>They opened a school with nine children and one book.</li>
+      <li>{PERSON} began to teach in a shed. It became the school, and it still looks like a shed.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastBrewedWell</defName>
+    <label>a brewery</label>
+    <time>Since</time>
+    <commonality>1.2</commonality>
+    <minTechLevel>Medieval</minTechLevel>
+    <lines>
+      <li>Somebody in {TOWN} began to brew, and the caravans began to stay an extra night.</li>
+      <li>{PERSON} opened a brewery. The first barrel was terrible, and they drank it.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastMarketGrew</defName>
+    <label>a market day</label>
+    <time>Since</time>
+    <commonality>1.5</commonality>
+    <minPeople>300</minPeople>
+    <lines>
+      <li>They began a market day. By the end of that year people came from two days off.</li>
+      <li>The market was moved to the square, after the goats got into the hall.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastWedding</defName>
+    <label>a wedding of two towns</label>
+    <time>Since</time>
+    <commonality>1.2</commonality>
+    <lines>
+      <li>Half of {TOWN} married half of the next town, or so it felt that summer.</li>
+      <li>{PERSON} was married that spring, and the whole town had a headache.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastStrangeLight</defName>
+    <label>a light in the sky</label>
+    <time>Since</time>
+    <commonality>0.8</commonality>
+    <lines>
+      <li>A light stood over {TOWN} for an hour one night. Nobody has explained it, and everybody has tried.</li>
+      <li>Something fell from the sky beyond the fields. They found a hole, and nothing in it.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastTamedBeast</defName>
+    <label>a great animal</label>
+    <time>Since</time>
+    <commonality>1</commonality>
+    <lines>
+      <li>{PERSON} came home with an animal nobody else dared to go near. It slept by the gate for years.</li>
+      <li>A thrumbo walked through {TOWN} one morning, ate a hedge, and left.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastLampsLit</defName>
+    <label>electric light</label>
+    <time>Since</time>
+    <commonality>1.2</commonality>
+    <minTechLevel>Industrial</minTechLevel>
+    <minPeople>150</minPeople>
+    <lines>
+      <li>They put lamps along the street. Nobody slept well for a week.</li>
+      <li>The power came on in {TOWN}, went off, and came on again. {PERSON} took a bow.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastQuietYear</defName>
+    <label>a quiet year</label>
+    <time>Since</time>
+    <commonality>1.5</commonality>
+    <lines>
+      <li>Nothing at all happened that year. They speak of it fondly.</li>
+      <li>It was a quiet year. {PERSON} painted a fence.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+</Defs>

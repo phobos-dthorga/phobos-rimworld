@@ -1,6 +1,6 @@
 # A living region (4 Dec 2026)
 
-**Status (4 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0), not yet tested in game; [what differs from this design](#slice-1-as-built-4-dec-2026). **Nothing else here is built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
+**Status (4 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0), not yet tested in game; [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2 is begun**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010)) is built (Radio Framework 0.201.0), not yet tested in game. **The rest of slice 2 (LR3, LR4, LR29, LR30) and everything after it is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
 feel "eventually ... and soon".
 
 **Where it came from:** while [the radio station](radio-broadcast-station.md) was being planned, the owner wrote: "I do wish to eventually setup something that works more in-tune with the games' own storytellers, so some towns might end up with VHF and UHF transceivers of their own but not HF, and other towns could have a totally
@@ -12,7 +12,7 @@ approaching completely new territory." [O]
 ## Read this first
 
 - **The idea in one line** [A]: **you know the world only through what you have built to hear and see it.** A war is tracks crossing on your scope, then a town you used to talk to that does not answer.
-- **Each town has radios of its own mix** [O], since Radio Framework 0.199.0.
+- **Each town has radios of its own mix** [O], since Radio Framework 0.199.0, **and a past that explains them**, since 0.201.0.
 - **Towns have a kind and a size already, in the owner's game** [O, C]: "metropolis", "large town", "modern village", "vicus". All of them come from one mod, Custom Base Framework. We read it where it is installed, and have sizes of our own where it is not.
 - **Towns change hands by default where a mod does that** [O], and keep their radio, their voices and your fans. **Nothing of ours ever wipes a town off the map, not even a nuclear strike** [O]: it would cheat the player.
 - **A nuked town stays, too** [O, seen in play]: it usually passes to the owner's side or an ally's, with the ground polluted and radioactive. [Why, in the code](#what-becomes-of-a-beaten-or-a-nuked-town).
@@ -82,6 +82,7 @@ mods, which is why a label can end in "(VFE Classical)" or "(VFE Medieval 2)". I
 | LR28 | **A town's kind and size** [O, "We should absolutely take advantage of this, even as a soft-dependency"]. Read from Custom Base Framework where it is there; drawn by us from the faction's level where it is not. **It decides much**: how many people can listen, how many sets and how good, how soon something broken is mended, how many flights come and go. The table is [below](#how-many-people-live-there) | **Lets** "a metropolis" mean something on the radio. **Stops** every town from being the same size. **Changes** which town is worth a tall mast. **Noticed by** everything that asks about a town | One look for each town, kept, and taken again when its owner or its level changes. A small Def for each kind, so other mods' kinds can be added in XML | None |
 | LR29 | **Trade and gifts help a town along** [O, "Maybe trade or gifts can affect the outcome too?"]. Each town has **savings towards its next radio**. What you buy and sell there adds a little; a gift adds more; a raid on it takes some. When there is enough, it buys what it lacks most. Its card shows it: "saving for an HF set, about half-way" [A]. A gift may be **given for a purpose**: "for the mast" | **Lets** a trading partner grow in a way you can hear. **Stops** gifts from being only a goodwill number. **Changes** which of two markets you go to. **Noticed by** the town, which calls you first on the new set | One figure for each town, added to when a trade or a gift ends | None. Your enemies' towns save too, by their own trade, slowly |
 | LR30 | **Towns that change hands** [O, by default where a mod does it]. The set, the people and your fans there stay. **The voice you knew is still there**, under new owners [A]: they may speak less freely, whisper at night, or be gone and a stranger answers. Who may call whom follows the new owner. A conqueror may take the good set home, jam you, or play their own programme | **Lets** a war far off reach your own evening. **Stops** a conquest from being a colour on a map. **Changes** friendships: do you still talk to them? **Noticed by** your operator, at the next call | We follow the game's own change of owner, so any mod that does it that way is followed. Where a mod takes a town away and puts another on the same tile, it is matched by tile and name [A] | Moderate: a friend may be lost to you. It is another mod's event, and you are told. A setting to follow it or not, **on** |
+| LR31 | **What towns remember** [O, "should we generate a back-history for towns going back to the year from when you started the game?"]. How each began, its first radio, and a few things of the colony's own years, told piece by piece. **Built, Radio 0.201.0**: [below](#what-towns-remember-lr31-built-in-radio-02010) | **Lets** you know why a town is as it is, and gives slice 2 a past to go on from. **Stops** nothing. **Changes** nothing about a town. **Who notices**: you, through whoever tells | One draw a town, when somebody first tells; some 80 KB of a save at most | Low: an invented past could contradict what happened in play, so it never tells of wars, deaths or the colony. No setting |
 | LR5 | **What is in use is never cut** [A]. In a save that has friends, regular calls, mail or research partners, a town keeps every band it is being reached on. Its mix is drawn around that | **Stops** an update from taking a friend away | A look at the saved links, once | None. **This is a condition, not an option** |
 
 #### How many people live there
@@ -129,7 +130,48 @@ These ask `HasRadio(faction)` today [C], and each needs a look when towns differ
 
 **Cost:** nothing each tick. A town is drawn once, when first asked for (its tile, and one walk over the towns for how near the next one is), then a dictionary look-up. Once a game hour each caravan is looked at for the town it stands in; once a day the towns are walked for those that are gone. Not measured.
 
-**Left for slice 2:** no town's mix changes by itself (LR3), by trade (LR29) or by you (LR4). A town that is conquered keeps its parts, with the strength of its new owner's kit; what its voice is like then is LR30.
+**Left for the rest of slice 2:** no town's mix changes by itself (LR3), by trade (LR29) or by you (LR4). A town that is conquered keeps its parts, with the strength of its new owner's kit; what its voice is like then is LR30.
+
+#### What towns remember (LR31, built in Radio 0.201.0)
+
+The owner asked on 4 Dec 2026: "Before we go ahead with Slice #2, should we generate a back-history for towns going back to the year from when you started the game? What's your feel on that?", and to the agent's suggestions: "Alright, I agree with all of your suggestions, but how do we handle this when it comes to procedural generation, and what about save file bloat? Actually, on the latter, should we implement some kind of compression like LZMA?"
+
+**What was agreed** [O, on the agent's suggestions]:
+
+- **It explains the present and never changes it.** A village with no HF may have lost its mast; no past ever takes a mast down.
+- **Both stretches of time**: before the colony came, and the colony's own years. The owner's world is 18 years old, and all but 7 of its 485 settlements were there from the start [C, read in their save].
+- **Found out piece by piece**, as the radios are, and shown on the same tab.
+- **Never an invented war, conquest, death, or anything with the player's colony.** What has the player in it comes only from the save: the first QSL card.
+- **Two good lines, not long texts.**
+
+**How it is drawn** [A]: from the town's own number and the world's seed, so the same town always has the same past, in the same order. Hard years are drawn for a part of the planet, so neighbours share them (about one year in seven; seven in ten towns there remember it). The facts (year, happening, which wording, whose name) are separate from the words, which are XML and can be translated.
+
+| What | Figure [A] |
+| --- | --- |
+| How old a town is when the colony comes | 12 to about 40 years for a village, to about 145 for a city; twice that for tribes |
+| Things remembered of the colony's years | 2 to 5 in 18 years, none in the first |
+| A call tells one | 3 in 10, once a day a town; `callTellsChance` in `TownRadios.xml` |
+| Who is spoken of | The nearest town, each thing already known of it counting as 8 tiles farther |
+
+**When it is kept**: at the first telling, and (for the rest of slice 2) **just before anything in a town first changes**: `TownPast.Keep`. Until then it takes nothing in a save, and a better version may still draw it otherwise. After it, neither a new version nor a change in the town rewrites what a player was told.
+
+**Save size, measured on 4 Dec 2026** with a made-up past for 485 towns, every one of them told:
+
+| How it is kept | Size |
+| --- | --- |
+| As nested XML, with the words | about 660 KB |
+| As nested XML, facts only | about 390 KB |
+| **One readable line a town** (chosen) | **about 55 KB** |
+| The same, with deflate and Base64 | about 12 KB |
+| The same, with LZMA and Base64 | about 11 KB |
+
+- **So no compression** [A]: it would save some 43 KB of a save of 440 MB, and cost being able to read a town in a save, search it, or mend it by hand.
+- **The radios of 0.199.0 moved to the same line**: about 150 KB became about 22 KB. The older form is still read.
+- **What a save is really made of** [measured on the owner's]: about 105 MB of the 440 MB are the tabs at the start of lines, and about 6 MB are Base64. Our own named entries are about 6 MB. Compressing whole saves is another matter, and was left alone: the first 60 MB shrink to about 10 MB in a tenth of a second with deflate, and to about 5 MB in four seconds with LZMA.
+
+**Where it is**: `Services/TownPast.cs`, the game-free `Physics/TownPastRule.cs` and `Physics/TownLineRule.cs`, `PhobosTownEventDef`, and the 51 happenings in `Defs/Radio/TownPast.xml`, whose top says how a line is written.
+
+**Cost**: nothing each tick. A town's past is worked out once, from one pass over some fifty Defs a happening and one over the colony's years. Visitors and friends walk the list of towns once when they speak. Not measured.
 
 ### B. Traffic in the air
 
@@ -247,7 +289,7 @@ If a town is ever seen to vanish in play, that is the time to ask again, with th
 | Slice | Rows | What it gives |
 | --- | --- | --- |
 | 1. **Towns of their own** | LR1, LR2, LR5, LR28, and the list of who asks the faction | Each town has a kind, a size and a mix of radios, found out by listening. Everything the radio does today follows |
-| 2. **Towns with a history** | LR3, LR4, LR29, LR30 | Masts fall and are mended; trade and gifts buy radios; a town that is conquered still answers, differently |
+| 2. **Towns with a history** | LR31 (built, 0.201.0), LR3, LR4, LR29, LR30 | Towns have a past, told piece by piece. Masts fall and are mended; trade and gifts buy radios; a town that is conquered still answers, differently |
 | 3. **On the air** | Station: BR1, BR6 to BR11, BR13, BR15, BR32, BR33 | The desk's broadcast upgrade. Your people and crews listen, **and so do the towns, from the first evening**, since they are ready for it |
 | 4. **The sky** | LR6 to LR9, LR11 to LR13, LR16 | Flights on the scope and the air band, and crossfire between enemies. Together, because blips with no story would be ignored after a week |
 | 5. **The studio** | Station: BR2 to BR5, BR12, BR14, BR16 to BR23 | Rooms, gear, programmes, two hosts; callers from your own people and from towns, on what each of them has |
@@ -303,8 +345,8 @@ It is to be measured with `scripts/perf.py` before it is called cheap, and that 
 ## Who chose what
 
 - **[O]** Being in tune with the storytellers; towns with mixes of their own; local aircraft traffic by the radar you have; missiles between enemies; the feel, and that it is wanted soon. From the answers: towns first; radios that change by events and by the player, with trade and gifts; crossfire from both sources; towns changing
-  hands by default and never wiped out, not even by a nuclear strike; what becomes of a nuked town, as seen in play; the kinds of towns the mods give, as a soft tie.
-- **[A]** A record of its own; every row's shape, figure and default; finding out by listening; what is in use never being cut; light tracks; beats as world incidents; the speculative rows; the order after the first slice; how many people each kind of town has; savings towards a radio; what becomes of a conquered town's voice; what a nuked town is like on the air; no setting that wipes towns out.
+  hands by default and never wiped out, not even by a nuclear strike; what becomes of a nuked town, as seen in play; the kinds of towns the mods give, as a soft tie; a past for every town, and the five points agreed for it.
+- **[A]** A record of its own; every row's shape, figure and default; finding out by listening; what is in use never being cut; light tracks; beats as world incidents; the speculative rows; the order after the first slice; how many people each kind of town has; savings towards a radio; what becomes of a conquered town's voice; what a nuked town is like on the air; no setting that wipes towns out; every happening, its words and chances; who tells and how often; one readable line a town, with no compression.
 
 ## Commands to run again
 

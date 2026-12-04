@@ -13,7 +13,16 @@
   <PhobosRadioTown_HintListen>What is not heard yet may or may not be there. It fills in as you hear them or talk with them. Friends on the radio, visitors to your home and your own caravans in their town tell you the rest.</PhobosRadioTown_HintListen>
   <PhobosRadioTown_HintAll>You know all they have.</PhobosRadioTown_HintAll>
   <PhobosRadioTown_HintNothing>They have nothing on the air at all. Only people reach them.</PhobosRadioTown_HintNothing>
-  <PhobosRadioTown_Says>{TELLER} of {FACTION} speaks of {TOWN}. {RADIO}</PhobosRadioTown_Says>
+  <PhobosRadioTown_Says>{TELLER} of {FACTION} speaks of {TOWN}. {WHAT}</PhobosRadioTown_Says>
+  <PhobosRadioTown_HeardOnCall>{COLONIST} talks with {TOWN}, and hears how it was there. {WHAT}</PhobosRadioTown_HeardOnCall>
+  <PhobosRadioTown_HeardThere>Your people hear a story in {TOWN}. {WHAT}</PhobosRadioTown_HeardThere>
+  <PhobosRadioTown_PastSaid>In {YEAR}: {WHAT}</PhobosRadioTown_PastSaid>
+  <PhobosRadioTown_PastTitle>What you know of their past</PhobosRadioTown_PastTitle>
+  <PhobosRadioTown_PastNone>Nobody has told you anything yet. Friends on the radio, visitors, a call now and then and your own people in the town will.</PhobosRadioTown_PastNone>
+  <PhobosRadioTown_PastMore>There is more to hear.</PhobosRadioTown_PastMore>
+  <PhobosRadioTown_PastAll>That is all they remember.</PhobosRadioTown_PastAll>
+  <PhobosRadioTown_FirstTalk>{OPERATOR} of your colony first talked with them by radio.</PhobosRadioTown_FirstTalk>
+  <PhobosRadioTown_FirstTalkOn>{OPERATOR} of your colony first talked with them by radio, on {BAND}.</PhobosRadioTown_FirstTalkOn>
   <PhobosRadioTown_SaysHas>They have on the air: {PARTS}.</PhobosRadioTown_SaysHas>
   <PhobosRadioTown_SaysReceiver>They have a receiver there, and nothing to answer with.</PhobosRadioTown_SaysReceiver>
   <PhobosRadioTown_SaysNothing>They have no radio there at all.</PhobosRadioTown_SaysNothing>
