@@ -17,10 +17,27 @@ namespace Phobos.Radio.Services;
 /// </summary>
 public static class MailRoutes
 {
+    /// <summary>The answer is written: its kind may give it a size of its own. One that throws is named, and the answer goes as any other would.</summary>
+    static void Written(SatelliteMailItem item)
+    {
+        try
+        {
+            item.def?.Worker.Written(item);
+        }
+        catch (System.Exception error)
+        {
+            RadioMod.Logger.Error("The answer of " + item.townName + " (" + (item.def?.defName ?? "?") + ") could not be given its size; it goes at its kind's own.", error);
+        }
+    }
+
     /// <summary>A leg is across. Where a piece crosses with no satellite, its leg up is the whole way, and the one down nothing.</summary>
     internal static void Crossed(SatelliteMailItem item, MailStage leg)
     {
-        if (leg == MailStage.Answering) item.wayThere = Text(item.marks);
+        if (leg == MailStage.Answering)
+        {
+            item.wayThere = Text(item.marks);
+            Written(item);
+        }
         // By steps, each step has noted itself (Stepped).
         else if (item.bySteps) return;
         // A home that has flown on has its mail at whichever home takes it now.

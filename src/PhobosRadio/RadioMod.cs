@@ -137,6 +137,8 @@ public class RadioSettings : ModSettings
     public bool enemiesReadMail;
     /// <summary>Some of the letters that ask the colony to meet somebody are an enemy's (Radio 0.197.0, ML34).</summary>
     public bool falseLetters;
+    /// <summary>The most a counsellor sends back (Radio 0.222.0; docs/development/radio-care-mail.md, CL24; the owner's card: the best the link carries in time, with a cap of the player's).</summary>
+    public Physics.TherapyForm mostTherapy = Physics.TherapyForm.Video;
     /// <summary>Whether the colony's microwave links are drawn on the world map (Radio 0.151.0): a few lines a frame, only while it is shown, so on.</summary>
     public bool showMicrowaveBeams = true;
     /// <summary>
@@ -330,6 +332,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref strangersWrite, "strangersWrite", true);
         Scribe_Values.Look(ref enemiesReadMail, "enemiesReadMail");
         Scribe_Values.Look(ref falseLetters, "falseLetters");
+        Scribe_Values.Look(ref mostTherapy, "mostTherapy", Physics.TherapyForm.Video);
         Scribe_Values.Look(ref telescopeResearch, "telescopeResearch", Services.TelescopeResearch.Strong);
         Scribe_Values.Look(ref radarSeesRocks, "radarSeesRocks", true);
         Scribe_Values.Look(ref oddSignalDanger, "oddSignalDanger", true);
@@ -451,6 +454,8 @@ public class RadioMod : SettingsBookMod
         Tick("radio.strangersWrite", "PhobosRadio_SettingStrangersWrite", () => Settings.strangersWrite, x => Settings.strangersWrite = x, defaults.strangersWrite);
         Tick("radio.enemiesReadMail", "PhobosRadio_SettingEnemiesReadMail", () => Settings.enemiesReadMail, x => Settings.enemiesReadMail = x, defaults.enemiesReadMail);
         Tick("radio.falseLetters", "PhobosRadio_SettingFalseLetters", () => Settings.falseLetters, x => Settings.falseLetters = x, defaults.falseLetters);
+        Phobos.Framework.Setup.SetupSettings.Choice("radio.mostTherapy", this, () => "PhobosRadio_SettingMostTherapy".Translate(), () => "PhobosRadio_SettingMostTherapyDesc".Translate(),
+            () => Settings.mostTherapy, x => Settings.mostTherapy = x, defaults.mostTherapy, (Physics.TherapyForm[])System.Enum.GetValues(typeof(Physics.TherapyForm)), x => ("PhobosRadio_MostTherapy" + x).Translate());
         Tick("radio.rainFadesMicrowave", "PhobosRadio_SettingRainFadesMicrowave", () => Settings.rainFadesMicrowave, x => Settings.rainFadesMicrowave = x,
             defaults.rainFadesMicrowave);
         Tick("radio.jointResearch", "PhobosRadio_SettingJointResearch", () => Settings.jointResearch, x => Settings.jointResearch = x, defaults.jointResearch);
@@ -672,6 +677,9 @@ public class RadioMod : SettingsBookMod
         list.Check("PhobosRadio_SettingStrangersWrite".Translate(), ref s.strangersWrite, Defaults.strangersWrite, "PhobosRadio_SettingStrangersWriteDesc".Translate());
         list.Check("PhobosRadio_SettingEnemiesReadMail".Translate(), ref s.enemiesReadMail, Defaults.enemiesReadMail, "PhobosRadio_SettingEnemiesReadMailDesc".Translate());
         list.Check("PhobosRadio_SettingFalseLetters".Translate(), ref s.falseLetters, Defaults.falseLetters, "PhobosRadio_SettingFalseLettersDesc".Translate());
+        // Radio 0.222.0: what a counsellor sends back.
+        list.Radio("PhobosRadio_SettingMostTherapy".Translate(), ref s.mostTherapy, Defaults.mostTherapy, (Physics.TherapyForm[])System.Enum.GetValues(typeof(Physics.TherapyForm)),
+            x => ("PhobosRadio_MostTherapy" + x).Translate(), x => ("PhobosRadio_MostTherapy" + x + "Desc").Translate(), "PhobosRadio_SettingMostTherapyDesc".Translate());
     }
 
     static void DrawRadar(SettingsList list)

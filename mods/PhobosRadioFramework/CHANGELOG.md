@@ -29,6 +29,29 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.222.0] - 2026-12-05 - Draft
+
+Somebody's troubles by mail, to a counsellor who comes to know them. Not yet tested in game (rows 1853 to 1866). One setting is new. It needs D'thorga Framework 0.467.0.
+
+### Added
+
+- **Write about one of your people to a counsellor**: Mail and data, Write, a friendly town or your other home, **somebody's troubles**. The answer waits in the Care folder, about what truly weighs on them.
+- **The same counsellor answers each person every time**, and the more the two trust each other the more it helps.
+- **A letter, their voice or a video**, whichever is the best your link brings in time. Voices and videos are kept as tapes. A video is worth most in a room with a screen.
+- **It helps once it is read or heard to the end**: mood +2 to +6 for four days, more for a voice or a video. Now and then it ends a breakdown at once, or takes away the worst memory of somebody who is low. A harmless coma always gets shorter.
+- **It finds its own way to them.** Somebody well goes to read or hear it. Anybody else has it played in their room or over the radio they wear, or a friend or a doctor comes and reads it out. Nobody goes near somebody violent.
+- **A tape for a bad day**: ask a counsellor for one ahead of time, and keep it on a shelf.
+- **A tape with pictures can be sent to your other home**, as 22 MB.
+- **Setting: The most a counsellor sends back** (Mail): A letter, Their voice or A video. It starts at A video.
+
+### For modders
+
+- **A kind of mail can settle the size of its answer as it is written** (Written, SizeAnswer, EstimateBack), be told when it is sent to another home (SentHome), and be left out of the limit of eight (uncounted): docs/modding/mail-and-data.md.
+
+### Save compatibility
+
+- **Safe to add to any save.** Letters on their way, waiting answers and how far two people trust each other are saved.
+
 ## [0.221.0] - 2026-12-05 - Draft
 
 Tapes for a bad day. Not yet tested in game (rows 1841 to 1852). No setting is new. It needs D'thorga Framework 0.466.0.

@@ -115,9 +115,12 @@ public static class HomeDataDefOf
 }
 
 /// <summary>A copy of a tape to another home (Radio 0.221.0; docs/development/radio-care-mail.md, CL22): a voice, for whoever it was recorded for. The copy shares the tape's wear.</summary>
-public sealed class HomeDataTape : SatelliteMailWorker
+public class HomeDataTape : SatelliteMailWorker
 {
-    public override List<SatelliteMailChoice> Choices(Map home) => TapeArchive.At(home).Where(static place => !place.Tape.Pictures && !(place.Tape.Spawned && place.Tape.IsForbidden(Faction.OfPlayer)))
+    /// <summary>Which tapes it sends: those with pictures are far larger, so they are a kind of mail by themselves.</summary>
+    protected virtual bool Pictures => false;
+
+    public override List<SatelliteMailChoice> Choices(Map home) => TapeArchive.At(home).Where(place => place.Tape.Pictures == Pictures && !(place.Tape.Spawned && place.Tape.IsForbidden(Faction.OfPlayer)))
         .GroupBy(static place => place.Tape.Key).Select(static same => same.First().Tape).OrderBy(static tape => tape.ListenerName).ThenBy(static tape => tape.Title)
         .Select(static tape => new SatelliteMailChoice(tape.Title, tape)).ToList();
 
@@ -131,4 +134,11 @@ public sealed class HomeDataTape : SatelliteMailWorker
         HomePrinting.Take(item, there, Covering(item, there));
         if (Seen.Wants("radio.tape-sent-home")) Seen.Note("radio.tape-sent-home", null, title + " to " + there.Parent.Label);
     }
+}
+
+/// <summary>The same for a tape with pictures (Radio 0.222.0): a counsellor's video, sent on to wherever its listener is now.</summary>
+public sealed class HomeDataVideo : HomeDataTape
+{
+    protected override bool Pictures => true;
+    public override string NothingToSend => "PhobosRadioTapes_NoVideo".Translate().Resolve();
 }

@@ -21,6 +21,7 @@
   <PhobosRadioTapes_ListenerGone>{LISTENER} is no longer here to hear it.</PhobosRadioTapes_ListenerGone>
   <PhobosRadioTapes_NoneHere>There is no tape for {LISTENER} at this home</PhobosRadioTapes_NoneHere>
   <PhobosRadioTapes_NoTape>There is no tape here to copy. To record one, right-click a station with a colonist.</PhobosRadioTapes_NoTape>
+  <PhobosRadioTapes_NoVideo>There is no tape with pictures here.</PhobosRadioTapes_NoVideo>
 
   <PhobosRadioTapes_NotHere>{LISTENER} and the tape are not at the same home.</PhobosRadioTapes_NotHere>
   <PhobosRadioTapes_NotForThem>It was recorded for {LISTENER}.</PhobosRadioTapes_NotForThem>

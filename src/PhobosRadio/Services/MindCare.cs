@@ -1,3 +1,4 @@
+using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -31,6 +32,36 @@ public static class MindCare
 
     /// <summary>Whether they would hurt whoever came near.</summary>
     public static bool Violent(Pawn pawn) => pawn.InAggroMentalState;
+
+    /// <summary>Whether they are low: so near a breakdown that a small thing would do it.</summary>
+    public static bool Low(Pawn pawn) => !pawn.Dead && pawn.needs?.mood is { } mood && pawn.mindState?.mentalBreaker is { } breaker && mood.CurLevel < breaker.BreakThresholdMinor;
+
+    /// <summary>The hours a breakdown or a harmless coma has left at most; null where there is none, or it keeps no time.</summary>
+    public static double? HoursLeft(Pawn pawn)
+    {
+        if (pawn.Dead) return null;
+        if (pawn.MentalState is { causedByMood: true } state)
+        {
+            int most = state.forceRecoverAfterTicks > 0 ? Mathf.Min(state.forceRecoverAfterTicks, state.def.maxTicksBeforeRecovery) : state.def.maxTicksBeforeRecovery;
+            return Mathf.Max(0, most - state.Age) / (double)GenDate.TicksPerHour;
+        }
+        return (Flat(pawn) ?? Coma(pawn))?.TryGetComp<HediffComp_Disappears>() is { ticksToDisappear: > 0 } time ? time.ticksToDisappear / (double)GenDate.TicksPerHour : null;
+    }
+
+    /// <summary>What weighs most on somebody of what they remember, or null. What never fades is a part of them, and is left out.</summary>
+    public static Thought_Memory? WorstMemory(Pawn pawn)
+    {
+        if (pawn.needs?.mood?.thoughts?.memories is not { } memories) return null;
+        Thought_Memory? worst = null;
+        float least = 0f;
+        foreach (Thought_Memory memory in memories.Memories.ToList())
+        {
+            if (memory.permanent || memory.CurStage == null) continue;
+            float mood = memory.MoodOffset();
+            if (mood < least) (worst, least) = (memory, mood);
+        }
+        return worst;
+    }
 
     /// <summary>Ends a breakdown at once, as the game ends one: what it gives somebody who has come through is the game's own. Whether there was one to end.</summary>
     public static bool End(Pawn pawn)

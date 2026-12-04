@@ -157,7 +157,27 @@ public static class MailedAdvice
     }
 }
 
-/// <summary>A patient's readings to a town's doctor, on the terms a call would have: an ally's help is free, any other's costs goodwill.</summary>
+/// <summary>
+/// The terms on which a town helps somebody of ours by mail (gathered here in Radio 0.222.0, for a patient's readings and for somebody's troubles alike): those a call to their doctor
+/// would have. An ally's help is free, any other's costs goodwill, and a hostile one's is not to be had.
+/// </summary>
+internal static class MailedHelpTerms
+{
+    /// <summary>Why a town would not help, or null.</summary>
+    internal static string? Refusal(Faction faction) => !FactionDoctors.On ? "PhobosRadioAway_DoctorsOff".Translate().Resolve()
+        : FactionDoctors.TermsOf(faction) == FactionTerms.Refused ? "PhobosRadioAway_DoctorRefuses".Translate(faction.Name.Named("FACTION")).Resolve() : null;
+
+    /// <summary>Takes what it costs, and remembers it with the piece, so that it comes back if the piece is called back before it has left.</summary>
+    internal static void Charge(SatelliteMailItem item, Settlement town)
+    {
+        if (town.Faction is not { } faction || FactionDoctors.TermsOf(faction) != FactionTerms.Goodwill) return;
+        int cost = RadioRulesDef.Current.factionNeutralGoodwillCost;
+        faction.TryAffectGoodwillWith(Faction.OfPlayer, -cost, canSendMessage: true, canSendHostilityLetter: false, reason: RadioAdviceDefOf.PhobosRadio_DoctorByRadio);
+        item.goodwillSpent = cost;
+    }
+}
+
+/// <summary>A patient's readings to a town's doctor, on <see cref="MailedHelpTerms"/>.</summary>
 public sealed class SatelliteMailReadings : SatelliteMailWorker
 {
     public override bool ChoiceStays => true;
@@ -169,19 +189,11 @@ public sealed class SatelliteMailReadings : SatelliteMailWorker
         if (base.Refusal(home, far) is { } none) return none;
         if (far is not Settlement { Faction: { } faction } town)
             return MailedAdvice.LevelAt(far.Map) > MailedAdvice.LevelAt(home) ? null : "PhobosRadioAway_NoBetterDoctor".Translate(far.LabelCap.Named("PLACE")).Resolve();
-        if (!FactionDoctors.On) return "PhobosRadioAway_DoctorsOff".Translate().Resolve();
-        if (FactionDoctors.TermsOf(faction) == FactionTerms.Refused) return "PhobosRadioAway_DoctorRefuses".Translate(faction.Name.Named("FACTION")).Resolve();
+        if (MailedHelpTerms.Refusal(faction) is { } refuses) return refuses;
         return MailedAdvice.LevelAt(town) > MailedAdvice.LevelAt(home) ? null : "PhobosRadioAway_NoBetterDoctor".Translate(town.LabelCap.Named("PLACE")).Resolve();
     }
 
-    public override void Sent(SatelliteMailItem item, Map home, Settlement town)
-    {
-        if (town.Faction is not { } faction || FactionDoctors.TermsOf(faction) != FactionTerms.Goodwill) return;
-        int cost = RadioRulesDef.Current.factionNeutralGoodwillCost;
-        faction.TryAffectGoodwillWith(Faction.OfPlayer, -cost, canSendMessage: true, canSendHostilityLetter: false, reason: RadioAdviceDefOf.PhobosRadio_DoctorByRadio);
-        // Remembered with the piece, so that it comes back if the readings are called back before they have left.
-        item.goodwillSpent = cost;
-    }
+    public override void Sent(SatelliteMailItem item, Map home, Settlement town) => MailedHelpTerms.Charge(item, town);
 
     public override void Answered(SatelliteMailItem item, Map home, Settlement town)
     {

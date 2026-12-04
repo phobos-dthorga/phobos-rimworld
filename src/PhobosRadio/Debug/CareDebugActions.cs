@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using LudeonTK;
 using Phobos.Framework.Tapes;
+using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
 using Verse;
@@ -70,6 +71,36 @@ public static class CareDebugActions
         int over = TapePlaying.FinishAll();
         TapePlaying.ForgetWaits();
         Say("Tapes ending now: " + over + ". Nobody has to wait for the next.");
+    }
+
+    /// <summary>A counsellor's answer for each selected colonist, as if it had just come from the nearest town that gives one.</summary>
+    [DebugAction(Category, "Care: a counsellor's answer now (selected colonists)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    static void AnswerNow()
+    {
+        List<Pawn> people = Selected;
+        if (people.Count == 0) { Say("Select a colonist first."); return; }
+        var forms = new List<DebugMenuOption>
+        {
+            new("A letter", DebugMenuOptionMode.Action, () => Each(TherapyForm.Letter, false)),
+            new("A voice", DebugMenuOptionMode.Action, () => Each(TherapyForm.Voice, false)),
+            new("A video", DebugMenuOptionMode.Action, () => Each(TherapyForm.Video, false)),
+            new("A voice, for a bad day", DebugMenuOptionMode.Action, () => Each(TherapyForm.Voice, true)),
+            new("A video, for a bad day", DebugMenuOptionMode.Action, () => Each(TherapyForm.Video, true)),
+        };
+        Find.WindowStack.Add(new Dialog_DebugOptionListLister(forms));
+        void Each(TherapyForm form, bool badDay)
+        {
+            foreach (Pawn pawn in people)
+                if (MailedTherapy.AnswerNow(pawn, form, badDay) is { } why) { Say(why); return; }
+            Say("Answers for " + people.Count + ". Replies waiting: " + MailedTherapy.Waiting.Count);
+        }
+    }
+
+    [DebugAction(Category, "Care: log sample letters", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    static void SampleLetters()
+    {
+        RadioMod.Logger.Info("Sample counsellors' letters:\n" + CareLetters.Samples());
+        Say("A letter in every state is in the log.");
     }
 
     /// <summary>As if every recording had rested ten days.</summary>

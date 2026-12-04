@@ -1,21 +1,23 @@
 # Care letters and tapes
 
-**Help your people through hard days: a far doctor's advice by letter, and a friend's voice on tape that lifts somebody's mood or ends a breakdown.** Part of D'thorga Radio Framework, with D'thorga Framework.
+**Help your people through hard days: a far doctor's advice, a counsellor who comes to know them, and a friend's voice on tape that lifts somebody's mood or ends a breakdown.** Part of D'thorga Radio Framework, with D'thorga Framework.
 [Back to Radio](radio.md).
 
 ## Read this first (gotchas)
 
+- **Not yet tested in game**: the owner has passed nothing in this chapter yet ([what has been](tested-in-game.md)).
 - **Look in the Care folder now and then.** Its own number is the only sign of new mail there.
 - **Keep a hand-held radio on anybody who breaks down often**, and their tapes beside a station. Then a tape reaches them with nobody going near.
 - **A violent person hurts whoever comes into the room.** The tape list says who it is first.
-- **Nothing plays by itself.** A message tells you when somebody with a tape breaks down.
+- **Your own people's tapes never play by themselves.** A message tells you when somebody with one breaks down. A counsellor's answer does find its own way to them.
+- **Leave Patient work on for everybody.** It is how they go and read or hear their own answer.
 - **If a wallet burns, its tapes burn with it.** Send a copy of the one you could not bear to lose to another home.
 
 ## The Care folder
 
 **Above the inbox's list are two folders: Inbox and Care.** The number beside each is how many letters there you have not read.
 
-- **Care holds letters about your people's health.** More kinds come later.
+- **Care holds letters about your people's health**, body and mind.
 - **Care is quiet**: no lamp, no letter at the side of the screen, no alert.
 - **You are still told when it cannot wait**: an answer that comes when the patient has died, or is in danger of their life.
 - **When the mailbox is full, read Care letters go first.** Pin one to keep it.
@@ -30,6 +32,44 @@
 - **For three days, whoever tends or operates on that patient works as if that doctor talked them through it**, and no slower.
 - **A town asks what it would for [advice by radio](radio-people.md#advice-by-radio)**: nothing from an ally, goodwill from others. Readings called back before they leave give it back.
 - **A call helps at once but needs a good line. A letter needs only that mail gets through.**
+
+### Somebody's troubles, to a counsellor
+
+**Write about one of your people to somebody who listens. The answer lifts them for four days, and now and then ends a breakdown at once.**
+
+1. In **Mail and data**, **Write**, choose a friendly town or your other home, then **somebody's troubles**.
+2. Pick who it is about. Whoever is worst off is first.
+3. The answer comes some hours later, into Care. For somebody broken down it is written first, within three hours.
+
+- **The same counsellor answers each time.** The more letters, the more the two trust each other, and the more it helps.
+- **A town asks what it would for [advice by radio](radio-people.md#advice-by-radio)**: nothing from an ally, goodwill from others. Your other home is free, and needs somebody with **Social 4** or more.
+- **One at a time for each person.** It does not count towards the eight letters a home may have under way.
+
+**What comes back is the best your link brings in time:**
+
+| What | Size | What brings it | How much it helps |
+| --- | --- | --- | --- |
+| **A letter** | 2 kB | Anything that carries mail | Mood +2 to +6 |
+| **Their voice** | 90 kB | The same; HF just manages | A quarter more |
+| **A video** | 22 MB | A satellite, microwave or a fast data radio. Towns only | Three quarters more, **where there is a screen in the room** |
+
+**It helps once it has been read or heard to the end:**
+
+| Who it is for | What happens |
+| --- | --- |
+| **Somebody well** | They go and read it, or hear it, by themself |
+| **Broken down, unconscious or in bed** | A voice starts by itself, in their room or over the radio they wear. Otherwise a friend comes at once, or a doctor after an hour, and reads it out |
+| **Violent** | **Nobody goes near.** Only a voice reaches them, over their own radio or in their room |
+
+| Now and then it gets through | How often |
+| --- | --- |
+| **A breakdown ends at once** | 3 to 15 times in 100 for a letter. A video more, and more again after heavy losses. Never over 40 |
+| **Somebody who is only low loses their worst memory** | The same |
+| **A harmless coma** | Always shorter, by a tenth to a quarter of what is left. More for a voice |
+
+- **The answer waits 15 days.** If its tape burns, the words can still be read out.
+- **A tape for a bad day**, in the same list, is a voice or a video to keep on a shelf until you need it. Play it as any other, below.
+- **The most a counsellor sends back** is a setting, under Mail. Choose less if videos crowd your satellite.
 
 ## Tapes for a bad day
 
@@ -75,10 +115,6 @@
 - **All of one person's together** puts every tape for them in one wallet. Tapes nearby go in at once; the others are hauled.
 - **A tape in a wallet plays like any other.**
 - **The keyboard does it all**: Up and Down, Home and End, Space ticks.
-- **To another home**: **Mail and data**, your home, then **A tape** (90 kB, free).
+- **To another home**: **Mail and data**, your home, then **A tape** (90 kB, free). **A tape with pictures** is 22 MB, and HF never carries it.
 
 In a game already begun, bookcases that take all the game's own books take tapes too.
-
-## Tested in game
-
-Nothing on this page has been passed by the owner yet ([the test list](../development/in-game-test-pass.md)).

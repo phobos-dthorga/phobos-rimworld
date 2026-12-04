@@ -1,6 +1,6 @@
 # Care, friends and frenemies by radio mail, with tapes and a recorder (5 Dec 2026)
 
-**Status (5 Dec 2026):** the design is approved by the owner, as four steps. **Step 1 is built** and not yet tested in game: the lists (CL1 to CL3, Framework 0.464.0 and Radio 0.219.0; recorded in [Radio mail](radio-mail.md#lists-that-can-be-searched-ordered-and-filtered)) and the Care folder (CL4, CL5, Framework 0.465.0 and Radio 0.220.0; [as built](#the-care-folder-as-built)). **Of step 2, the tapes are built** and not tested either (CL11, CL12, CL15, CL16, CL20 to CL22, CL28 and CL29, and the recording and playing of CL18 at the radio stations; Framework 0.466.0 and Radio 0.221.0; [as built](#tapes-as-built)). The shared correspondence, therapy, the recorder, the camera, the tape shelf and steps 3 and 4 are designed here and wait to be built.
+**Status (5 Dec 2026):** the design is approved by the owner, as four steps. **Step 1 is built** and not yet tested in game: the lists (CL1 to CL3, Framework 0.464.0 and Radio 0.219.0; recorded in [Radio mail](radio-mail.md#lists-that-can-be-searched-ordered-and-filtered)) and the Care folder (CL4, CL5, Framework 0.465.0 and Radio 0.220.0; [as built](#the-care-folder-as-built)). **Of step 2, the tapes are built** and not tested either (CL11, CL12, CL15, CL16, CL20 to CL22, CL28 and CL29, and the recording and playing of CL18 at the radio stations; Framework 0.466.0 and Radio 0.221.0; [as built](#tapes-as-built)), **and so are the shared correspondence and therapy by mail** (CL6 and CL7 as far as therapy needs them, CL23 to CL27 and CL30; Framework 0.467.0 and Radio 0.222.0; [as built](#therapy-as-built)). The recorder, the camera, the tape shelf and steps 3 and 4 are designed here and wait to be built.
 
 **Where it came from:** the owner, on 4 Dec 2026: "I think one feature we can provide when it comes to mail and data, and a very useful one at this, also in addition to a patient's medical readings, is psychological therapy! And the value of what is given in reply can be adjusted by what the storyteller feels worthwhile at any given time. This will go towards potentially even breaking a pawn out of a mental state or even coma, instantaneously. I think too we could potentially open the door to having colonists manage some of these things to themselves, gated behind a setting [...] We'll also get to see the emails that are sent back and forth. I'm just wondering though, whether we should categorize such emails in their own folder" [O].
 
@@ -248,6 +248,7 @@ All authored by the agent [A], for the owner to revise.
 | The lowest goodwill they may spend down to | 20 | 3 | Card 1 |
 | A switch for each kind of correspondence (therapy, friendship, frenemies) | On | 2 to 4 | Card 5; made from each kind's Def |
 | How busy the mail is | Normal, of Quiet, Normal, Lively | 4 | Card 6. Quiet is about half the pen pals and letters, Lively about double |
+| **The most a counsellor sends back** (built, Radio 0.222.0) | A video, of A letter, Their voice, A video | 2 | Card 2: "the best the link carries in time; you can cap it" |
 
 Step 1 added no setting. Each list's order and ticks belong to the colony and are kept in the save.
 
@@ -312,6 +313,85 @@ Framework 0.466.0 with Radio 0.221.0, 5 Dec 2026; test rows 1841 to 1852. **Not 
 | How it changes what they do | Who wears a radio, and where tapes are kept, comes to matter. A friendship is worth something at the worst moment |
 | What outside it notices | The breakdown itself, the listener's mood, the radio log, the mail between homes, the haulers |
 
+## The shared correspondence as built
+
+Framework 0.467.0, 5 Dec 2026. **Not yet tested in game.** It is the part of CL6 to CL10 that therapy stands on, and no more: what only pen pals and frenemies need is built with them, in steps 3 and 4, when there is something to try it on [A].
+
+- **A kind is a Def** (`PhobosCorrespondenceDef`) with a worker. The Def says how many pairs there may be, how much closer one exchange brings two people, and the stages of trust by name. Nothing in it is about radio, therapy or friendship.
+- **A pair** is one of the colony's people and somebody else: their trust (0 to 1), how often they have exchanged something, when it began and was last used, when it is next due, what was told already, and a line of data for the kind's own use. All of it is saved.
+- **It ends** when either has died, or the colony's one has left, or the worker says so. A far person can be kept alive by the game for as long as the pair lasts, and is let go with it.
+- **A worker that throws** is named once in the log, and its kind is left alone for the rest of the session. The other kinds go on.
+- **Cost** [C], not measured: one look each game hour, at four pairs in turn, however many there are (`CorrespondenceRule.Turn`, with a counting test). With no pairs, it is a count.
+
+**Left for steps 3 and 4** [A]: who may be somebody's partner (`Partners`), who begins by themself, the settings and each person's choice made from the Defs (CL10), the carrier (CL9), and the last letters of each pair (part of CL8; the mail keeps a counsellor's answers until then).
+
+## Therapy as built
+
+Radio 0.222.0 with Framework 0.467.0, 5 Dec 2026; test rows 1853 to 1866. **Not yet tested in game.** One setting is new: **The most a counsellor sends back**.
+
+### Who writes, and who answers
+
+- **Four kinds of mail**: somebody's troubles, and a tape for a bad day, each to a town and to another home. A fifth sends a tape with pictures to another home.
+- **Free colonists at that home**, babies left out, the worst off first: broken down, unconscious, low, well enough. Each has at most one open at a time, and that is its whole limit: it never uses one of the eight letters a home may have under way (CL30).
+- **What they wrote is kept as it was when it was sent** [A]: how they were, and the memory that weighed most. So an answer never speaks of something that came after it was asked.
+- **The terms are those of a call to that faction's doctor** [A], from one place for both (`MailedHelpTerms`): nothing from an ally, goodwill from others, nothing at all from a hostile one. What was paid comes back when a piece is called back before it has left.
+- **The same counsellor each time.** Each faction has one, apart from its doctor and its mechanic, with Social at that faction's level. At another home it is whoever talks best, with Social 4 or more [A], and the same one again while they are there. If nobody there can answer by then, what comes back says so.
+
+### What comes back
+
+- **The form is chosen as the answer is written** (`TherapyFormRule`): a video if it would be here within 24 hours, else a voice within 12, else a letter. In a breakdown both may take twice as long, and never longer than the breakdown has left. A way whose time is not known counts as none.
+- **The setting is the most, and a tape for a bad day is always at least a voice** [A], as a letter could not be played.
+- **Another home sends at most a voice** until there is a camera (CL19).
+- **An answer about somebody broken down is written within 1 to 3 hours**, before all the others [A].
+- **It goes to Care.** It is told outside the folder when the patient has broken down as it comes, or has died [A].
+- **A voice or a video becomes a tape beside the station.** It is kept as any other.
+
+### How it reaches them (CL25)
+
+| Who | How |
+| --- | --- |
+| Somebody well | They go themself, as the game's own patient work, but never in great danger |
+| Broken down, unconscious, or in bed for their health, with a tape that can reach them | It starts by itself, in their room or over the radio they wear, or somebody takes it to a station |
+| The same, with a letter, or with nothing to play the tape on | Somebody fetches the page and **reads the words out to them** [A] |
+| Somebody violent | **Nobody goes near.** Only a tape from a distance, with no more than half the chance |
+
+- **Friends at once, whether they are doctors or haulers; other doctors after an hour** [A].
+- **Whoever reads follows a patient who wanders**, and goes on from where it stopped when they are called away. Nobody is booked by it, so the patient can be tended meanwhile.
+- **An answer waits for 15 days** [A], and the words of a burnt tape can still be read out.
+- **The voice of a counsellor who has died only comforts or hurts**, as any other (CL29).
+
+### What it is worth
+
+All authored [A], none of it a model of any treatment. They stand in `TherapyRule`, with tests.
+
+| What | Figure |
+| --- | --- |
+| How good a counsellor is to this patient | 70% their Social, 30% trust. Each exchange adds a tenth of the trust there can be |
+| Kind | Letter ×1, voice ×1.25, video ×1.75 with a screen |
+| Mood | +2 to +6, times the kind, for 4 days. A tape's freshness counts |
+| Words that get through | 3% to 15%, times the kind, and up to 15% more from a kind storyteller; never over 40%. Half for words heard before, or for somebody violent |
+| A harmless coma | 10 to 25% of what is left, times the kind |
+
+- **A breakdown ends at once**, and the game gives the calm it gives after any. For somebody who is only low, **their worst memory goes**, never one the game holds for good.
+- **The storyteller's kindness** (`StoryKindness`, CL26) is the twin of `StoryMercy`: there only after real losses, only where that storyteller eases off themself, and never twice within the days they leave between two threats. One roll decides, and the kindness counts as spent only where it made the difference. No storyteller is named, and where nothing is known of one, nothing is added.
+
+### The letters
+
+The game's grammar puts them together from `PhobosRadio_CounselWords`, with each patient's own worst memory in the game's words for it, how it was with them, how well the two know each other, and how skilled the writer is. `tests/test_care_letters.py` writes every state, sort and stage, and refuses one with a gap in it. **All the words are agent-authored and wait for the owner's review**, and none of them is advice for anybody's own life.
+
+### What it costs
+
+[C], not measured. With no answer waiting it is a count every 1,000 ticks, and a count when somebody looks for patient, doctor or hauling work. With some, only those few are looked at. Writing an answer costs two estimates of its way and one run of the grammar. No patch was added.
+
+| Question | Answer |
+| --- | --- |
+| What it lets the player do | Answer a breakdown or a black week instead of waiting it out, and have somebody far away who knows one of their people |
+| What it stops them doing | Nothing |
+| How it changes what they do | A fast link to a good town is worth something to a mind, not only to trade. Whoever talks well matters at the other home too |
+| What outside it notices | The breakdown, the mood, the coma, the town's goodwill, the Care folder, the radio log, doctors and haulers, the storyteller's pace |
+
+**Differences from the plan** [A]: therapy's worker is an ordinary kind of mail with the correspondence beneath it, so there is no `TherapyCorrespondence.cs`; the words are read out where there is nothing to play a tape on; and somebody with patient work switched off does not go for their own answer.
+
 ## Pictures
 
 Six are needed, all paid art: the recorder, the camera part, the tape shelf (from each side it can face), the wallet, a cassette and its spine. **None is bought before the owner says go by card, with the price.** Until then tapes and wallets use the game's textbook picture in colours of their own, as the manila folder does. The favourite star of step 1 is drawn in code and needs none.
@@ -342,4 +422,5 @@ No source outside the game and our own code was read for this record. Read on 4 
 
 - **[G] The game's code** (Ludeon Studios, RimWorld 1.7): `Widgets.Checkbox` and its painting, read; `WorldPawns.WorldPawnsTick`, read; `JobDriver_VisitSickPawn`, read for its chair and facing; the catatonic breakdown, read as far as that it only adds a condition. `RelationsUtility.RomanceEligible` is named from memory and not read yet.
 - **[G] For tapes**, read on 5 Dec 2026: `Book`, `Building_Bookcase`, `BookUtility.IsValidBook` and its callers, `ListerHaulables.HaulSourcesCheckTick`, `MentalState` (`causedByMood`, `RecoverFromState`) and `HediffComp_Disappears`.
+- **[G] For therapy**, read on 5 Dec 2026: `JobGiver_Work` as far as how it asks a work giver with no thing of its own, `MentalState.RecoverFromState`, `Thought_Memory.permanent`, and the thoughts on the game's `PawnRelationDef`s.
 - **[C] Our code**: `MailedAdvice`, `SatelliteMail`, `PhobosMail`, `MailboxRule`, `PaperFolder`, `JointPapers`, `RadioFriends`, `RadioPenFriends`, `PeopleMet`, `HfMail`, read where this record names them.

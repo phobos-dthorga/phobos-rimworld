@@ -85,6 +85,14 @@ public sealed record TapePlace(PhobosTape Tape, Building_Bookcase? Shelf, Phobos
 /// </summary>
 public static class TapeArchive
 {
+    /// <summary>Where one tape is, asked of the tape itself: nothing is searched (Framework 0.467.0). Null where it cannot be got at.</summary>
+    public static TapePlace? PlaceOf(PhobosTape? tape)
+    {
+        if (tape is not { Destroyed: false } || !BookHolders.Reachable(tape)) return null;
+        var wallet = tape.ParentHolder as PhobosTapeWallet;
+        return new TapePlace(tape, BookHolders.ShelfOf((Thing?)wallet ?? tape), wallet);
+    }
+
     /// <summary>Every tape at a home that can be got at, with where it is. Those in somebody's hands, fogged or in a caravan are left out.</summary>
     public static List<TapePlace> At(Map map)
     {

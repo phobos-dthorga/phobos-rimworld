@@ -20,6 +20,19 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.467.0] - 2026-12-05 - Draft
+
+Two people who write to each other, for D'thorga Radio Framework 0.222.0. Not yet tested in game (rows 1853, 1859 and 1865). No setting is new. Nothing changes in play by itself.
+
+### For modders
+
+- **PhobosCorrespondenceDef keeps two people who write to each other**, in the save: how far they trust each other, how often they have exchanged something, and when something is due. A Def, and a worker if it does something new: docs/modding/mail-and-data.md.
+- **StoryKindness is the kind twin of StoryMercy**: something good may be likelier after real losses, only where the storyteller eases off too, and never twice close together.
+
+### Save compatibility
+
+- **Safe to add to any save.**
+
 ## [0.466.0] - 2026-12-05 - Draft
 
 Tapes and the tape wallet, for D'thorga Radio Framework 0.221.0. Not yet tested in game (rows 1841 to 1852). No setting is new.

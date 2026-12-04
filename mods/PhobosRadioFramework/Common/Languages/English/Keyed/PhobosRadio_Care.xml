@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Radio 0.222.0: somebody's troubles by mail to a counsellor (docs/development/radio-care-mail.md). -->
+
+  <!-- Who can be written about: the states' names are put together in code. -->
+  <PhobosRadioCare_Patient>{PATIENT}: {STATE}</PhobosRadioCare_Patient>
+  <PhobosRadioCare_StateBroken>broken down</PhobosRadioCare_StateBroken>
+  <PhobosRadioCare_StateComa>unconscious</PhobosRadioCare_StateComa>
+  <PhobosRadioCare_StateLow>low</PhobosRadioCare_StateLow>
+  <PhobosRadioCare_StateWell>well enough</PhobosRadioCare_StateWell>
+  <PhobosRadioCare_NobodyToWrite>Nobody here needs to be written about: everybody has a letter on its way already, or an answer waiting for them.</PhobosRadioCare_NobodyToWrite>
+  <PhobosRadioCare_NoCounsellor>{PLACE} has no counsellor who answers by radio.</PhobosRadioCare_NoCounsellor>
+  <PhobosRadioCare_NobodyTalksWell>Nobody free at {PLACE} talks well enough to help: it takes Social {LEVEL}.</PhobosRadioCare_NobodyTalksWell>
+
+  <!-- The answer in the mail -->
+  <PhobosRadioCare_SubjectLetter>A letter for {PATIENT}</PhobosRadioCare_SubjectLetter>
+  <PhobosRadioCare_SubjectVoice>A voice for {PATIENT}</PhobosRadioCare_SubjectVoice>
+  <PhobosRadioCare_SubjectVideo>A video for {PATIENT}</PhobosRadioCare_SubjectVideo>
+  <PhobosRadioCare_FormLetter>a letter</PhobosRadioCare_FormLetter>
+  <PhobosRadioCare_FormVoice>their voice</PhobosRadioCare_FormVoice>
+  <PhobosRadioCare_FormVideo>a video</PhobosRadioCare_FormVideo>
+  <PhobosRadioCare_TooLate>Word has reached us that {PATIENT} died before this could be answered. We have put their page away with care, and we are sorry. If it would help any of you to write, write.</PhobosRadioCare_TooLate>
+  <PhobosRadioCare_Left>We are told that {PATIENT} is no longer with you. The answer we had written will keep until they write to us themself.</PhobosRadioCare_Left>
+  <PhobosRadioCare_NobodyCould>We have the page about {PATIENT}, and nobody at {PLACE} is able to answer it now. Please write again when somebody here can, or ask elsewhere.</PhobosRadioCare_NobodyCould>
+  <PhobosRadioCare_NoteLetter>{PATIENT} reads it at a station when they are free. If they cannot, somebody brings it and reads it out. It helps once it is read to the end.</PhobosRadioCare_NoteLetter>
+  <PhobosRadioCare_NoteVoice>It came as {COUNSELLOR}'s voice and is on a tape by the station. {PATIENT} goes to hear it when they are free. If they cannot, somebody plays it to them, or reads the words out where there is nothing to play it on. It helps once it is heard to the end.</PhobosRadioCare_NoteVoice>
+  <PhobosRadioCare_NoteVideo>It came as a video of {COUNSELLOR} and is on a tape by the station. It is worth most where there is a screen; elsewhere it counts as a voice. {PATIENT} goes to hear it when they are free. If they cannot, somebody plays it to them, or reads the words out where there is nothing to play it on.</PhobosRadioCare_NoteVideo>
+  <PhobosRadioCare_NoteBadDay>The tape is by the station. Keep it on a shelf or in a wallet until {PATIENT} has a bad day, and then play it with the button on them.</PhobosRadioCare_NoteBadDay>
+  <PhobosRadioCare_NoteTrust>{PATIENT} and {COUNSELLOR}: {STAGE}. Answers so far: {COUNT}. The more they trust each other, the more it helps.</PhobosRadioCare_NoteTrust>
+  <PhobosRadioCare_TapeTitle>{COUNSELLOR} to {PATIENT}, {DATE}</PhobosRadioCare_TapeTitle>
+  <PhobosRadioCare_Log>{COUNSELLOR} at {PLACE} answered {PATIENT}: {FORM}.</PhobosRadioCare_Log>
+
+  <!-- What it did -->
+  <PhobosRadioCare_Helped>{PATIENT} has taken in what {COUNSELLOR} sent, and feels better for it (mood +{MOOD} for some days).</PhobosRadioCare_Helped>
+  <PhobosRadioCare_HelpedComa>{PATIENT} cannot say whether they heard {COUNSELLOR}'s words, but their coma will end {HOURS} hours sooner.</PhobosRadioCare_HelpedComa>
+  <PhobosRadioCare_ThroughLabel>{PATIENT}: they got through</PhobosRadioCare_ThroughLabel>
+  <PhobosRadioCare_ThroughBroken>{COUNSELLOR}'s words got through to {PATIENT}. Their breakdown is over.</PhobosRadioCare_ThroughBroken>
+  <PhobosRadioCare_ThroughLow>{COUNSELLOR}'s words got through to {PATIENT}. What weighed on them most has let go of them: "{MEMORY}".</PhobosRadioCare_ThroughLow>
+
+  <!-- Work -->
+  <PhobosRadioCare_ReadReport>reading {COUNSELLOR}'s letter.</PhobosRadioCare_ReadReport>
+  <PhobosRadioCare_BringReport>bringing {COUNSELLOR}'s words to {PATIENT}.</PhobosRadioCare_BringReport>
+
+  <!-- Setting -->
+  <PhobosRadio_SettingMostTherapy>The most a counsellor sends back</PhobosRadio_SettingMostTherapy>
+  <PhobosRadio_SettingMostTherapyDesc>A counsellor sends the best that your link brings in time, up to this. A better one helps more, and takes longer to cross. A tape you ask for, for a bad day, is always at least a voice.</PhobosRadio_SettingMostTherapyDesc>
+  <PhobosRadio_MostTherapyLetter>A letter</PhobosRadio_MostTherapyLetter>
+  <PhobosRadio_MostTherapyLetterDesc>2 kB. Anything that carries mail brings it.</PhobosRadio_MostTherapyLetterDesc>
+  <PhobosRadio_MostTherapyVoice>Their voice</PhobosRadio_MostTherapyVoice>
+  <PhobosRadio_MostTherapyVoiceDesc>90 kB, kept as a tape. HF just carries it. Helps a quarter more than a letter.</PhobosRadio_MostTherapyVoiceDesc>
+  <PhobosRadio_MostTherapyVideo>A video</PhobosRadio_MostTherapyVideo>
+  <PhobosRadio_MostTherapyVideoDesc>22 MB, kept as a tape. A satellite, microwave or a fast data radio brings it. Helps three quarters more than a letter where there is a screen.</PhobosRadio_MostTherapyVideoDesc>
+</LanguageData>

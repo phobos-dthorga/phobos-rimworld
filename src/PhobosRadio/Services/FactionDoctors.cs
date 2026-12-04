@@ -83,6 +83,8 @@ public static class FactionDoctors
     private static Dictionary<Faction, Pawn> doctors = new();
     /// <summary>Each faction's mechanic (Radio 0.27.0), for vehicle repairs.</summary>
     private static Dictionary<Faction, Pawn> mechanics = new();
+    /// <summary>Each faction's counsellor (Radio 0.222.0; docs/development/radio-care-mail.md, CL23), who answers by mail and is never on a call.</summary>
+    private static Dictionary<Faction, Pawn> counsellors = new();
     private static Dictionary<Faction, int> lastOpened = new();
     private static Dictionary<Faction, int> lastUse = new();
     /// <summary>Each search's answer, kept for the rules' factionReachKeepTicks (passed at each ask, as the rules may change).</summary>
@@ -93,8 +95,8 @@ public static class FactionDoctors
     private static readonly Phobos.Framework.Persistence.TickCache<Map, List<RelayNode>> callEnds = new(EndsKeepTicks, 8);
     private static readonly HashSet<(Faction faction, SkillDef skill)> wanted = new();
     // Scribe's working lists for the dictionaries above: kept between its passes over a load.
-    private static List<Faction>? doctorKeys, mechanicKeys, openedKeys, useKeys;
-    private static List<Pawn>? doctorValues, mechanicValues;
+    private static List<Faction>? doctorKeys, mechanicKeys, counsellorKeys, openedKeys, useKeys;
+    private static List<Pawn>? doctorValues, mechanicValues, counsellorValues;
     private static List<int>? openedValues, useValues;
 
     /// <summary>Whether the player allows other factions' doctors (a setting, on by default).</summary>
@@ -104,6 +106,7 @@ public static class FactionDoctors
     {
         doctors = new Dictionary<Faction, Pawn>();
         mechanics = new Dictionary<Faction, Pawn>();
+        counsellors = new Dictionary<Faction, Pawn>();
         lastOpened = new Dictionary<Faction, int>();
         lastUse = new Dictionary<Faction, int>();
         reach.Empty();
@@ -117,16 +120,19 @@ public static class FactionDoctors
     {
         Scribe_Collections.Look(ref doctors, "PhobosRadioFactionDoctors", LookMode.Reference, LookMode.Reference, ref doctorKeys, ref doctorValues);
         Scribe_Collections.Look(ref mechanics, "PhobosRadioFactionMechanics", LookMode.Reference, LookMode.Reference, ref mechanicKeys, ref mechanicValues);
+        Scribe_Collections.Look(ref counsellors, "PhobosRadioFactionCounsellors", LookMode.Reference, LookMode.Reference, ref counsellorKeys, ref counsellorValues);
         Scribe_Collections.Look(ref lastOpened, "PhobosRadioFactionCallOpened", LookMode.Reference, LookMode.Value, ref openedKeys, ref openedValues);
         Scribe_Collections.Look(ref lastUse, "PhobosRadioFactionCallUsed", LookMode.Reference, LookMode.Value, ref useKeys, ref useValues);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             doctors ??= new Dictionary<Faction, Pawn>();
             mechanics ??= new Dictionary<Faction, Pawn>();
+            counsellors ??= new Dictionary<Faction, Pawn>();
             lastOpened ??= new Dictionary<Faction, int>();
             lastUse ??= new Dictionary<Faction, int>();
             doctors.RemoveAll(pair => pair.Key == null || pair.Value == null);
             mechanics.RemoveAll(pair => pair.Key == null || pair.Value == null);
+            counsellors.RemoveAll(pair => pair.Key == null || pair.Value == null);
             lastOpened.RemoveAll(pair => pair.Key == null);
             lastUse.RemoveAll(pair => pair.Key == null);
         }
@@ -214,6 +220,17 @@ public static class FactionDoctors
         if (helpers.TryGetValue(faction, out var helper) && !helper.Dead && !helper.Destroyed && helper.Faction == faction) return helper;
         wanted.Add((faction, skill));
         return null;
+    }
+
+    /// <summary>
+    /// Who answers for a faction when somebody's troubles are written to it (Radio 0.222.0): one and the same person for every patient, made the first time with Social at the faction's
+    /// level. Apart from its doctor and its mechanic, so that what they advise is as it was. Null for a faction with no radio. From the game's tick only.
+    /// </summary>
+    public static Pawn? CounsellorOf(Faction faction)
+    {
+        if (counsellors.TryGetValue(faction, out Pawn? known) && !known.Dead && !known.Destroyed && known.Faction == faction) return known;
+        if (faction.defeated || MakePerson(faction, SkillDefOf.Social) is not { } made) return null;
+        return counsellors[faction] = made;
     }
 
     /// <summary>Makes the helpers asked for since the last look. From the game's tick only.</summary>

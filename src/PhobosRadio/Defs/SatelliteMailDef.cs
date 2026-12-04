@@ -43,6 +43,8 @@ public class SatelliteMailDef : Def
     public List<int> repeatDays = new();
     /// <summary>How soon it may be sent again counts for each town by itself, and not for its whole faction.</summary>
     public bool perTown;
+    /// <summary>It is not among the few pieces a home may have under way (Radio 0.222.0), and takes no place from them: for a kind whose worker keeps a limit of its own.</summary>
+    public bool uncounted;
     /// <summary>It is sent from a window of its own (Radio 0.160.0: a round of joint research), so it is not among the kinds to choose from.</summary>
     public bool fromItsOwnWindow;
     /// <summary>Where it stands in the window's list, the lowest first.</summary>

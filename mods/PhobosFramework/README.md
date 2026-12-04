@@ -7,8 +7,8 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.466.0, built 5 December 2026 for House D'thorga. **Partly tested in game:** the owner has seen the gas layer and supplied
-oxygen working (5 November 2026) and a handful of vehicle features (listed at the end of each [vehicle chapter](../../docs/player-guide/vehicle-systems.md)).
+Version 0.467.0, built 5 December 2026 for House D'thorga. **Partly tested in game:** the owner has seen the gas layer and supplied
+oxygen working (5 November 2026) and a handful of vehicle features (listed on the guide's [Tested in game](../../docs/player-guide/tested-in-game.md) page).
 **Everything else, the health layer and most of the vehicle systems included, is not yet tested in game.**
 
 ## Read this first (gotchas)
@@ -16,8 +16,8 @@ oxygen working (5 November 2026) and a handful of vehicle features (listed at th
 - **Partly tested in game.** The owner has passed the gas layer and supplied oxygen (through D'thorga Medical, 5 November 2026),
   standby power, the settings pages, and about forty vehicle features, among them lights, low air, wet brakes, fittings and tunes,
   glass, fuel use, towing, trips to the dyno bay, the service yard, the fleet board, sling loads and aircraft fuel. The lists,
-  with dates and what passed only in part, end [Getting started](../../docs/player-guide/getting-started.md#tested-in-game) and
-  each vehicle chapter, from [vehicle systems](../../docs/player-guide/vehicle-systems.md#tested-in-game). **Everything else, the
+  with dates and what passed only in part, are on the guide's [Tested in game](../../docs/player-guide/tested-in-game.md) page,
+  from [Getting started](../../docs/player-guide/tested-in-game.md#getting-started) to the vehicle chapters. **Everything else, the
   health layer and most of the vehicle systems included, is not yet tested in game.**
 - **Needs Harmony**, which nearly every mod list already has.
 - **Load it before any D'thorga mod, and after The Dead Man's Switch - Expedition, Rimefeller and Vanilla Expanded Framework**

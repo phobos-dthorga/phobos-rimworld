@@ -415,7 +415,8 @@ public static class RadioAdvice
     /// The nearest powered station's desk the adviser can walk to, or null. Since Radio 0.51.0 only one with a seat free for them and a
     /// channel free for one more call.
     /// </summary>
-    public static Thing? NearestDesk(Pawn adviser, RadioNet net)
+    /// <param name="forCall">False for work at the desk that needs no channel (Radio 0.222.0: a letter read there).</param>
+    public static Thing? NearestDesk(Pawn adviser, RadioNet net, bool forCall = true)
     {
         Thing? nearest = null;
         float best = float.MaxValue;
@@ -425,7 +426,7 @@ public static class RadioAdvice
             if (!desk.Spawned || desk.Map != adviser.Map || !Phobos.Radio.Services.RadioFlare.Works(desk)) continue;
             float distance = adviser.Position.DistanceToSquared(desk.Position);
             if (distance >= best || desk.IsForbidden(adviser) || !adviser.CanReach(desk, PathEndMode.Touch, Danger.Some)) continue;
-            if (!RadioSeats.CanSit(adviser, desk) || !net.DeskHasRoom(desk)) continue;
+            if (!RadioSeats.CanSit(adviser, desk) || forCall && !net.DeskHasRoom(desk)) continue;
             best = distance;
             nearest = desk;
         }

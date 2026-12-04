@@ -37,7 +37,8 @@ public sealed class TapeRun : IExposable
 /// <summary>How a tape would reach its listener now, or why it cannot.</summary>
 /// <param name="Player">What would play it; null where nothing can.</param>
 /// <param name="Carrier">Who would be sent, for a way that sends somebody.</param>
-public readonly record struct TapePlan(TapeRoute Route, string? Refusal, Thing? Player, Pawn? Carrier);
+/// <param name="NoWay">There is nothing to play it on, or nobody to bring it: waiting would not help, as it would where they have only just heard another.</param>
+public readonly record struct TapePlan(TapeRoute Route, string? Refusal, Thing? Player, Pawn? Carrier, bool NoWay = false);
 
 /// <summary>
 /// Playing tapes (Radio 0.221.0; docs/development/radio-care-mail.md, CL18, CL28 and CL29): which way a tape takes to its listener, the ones playing now, and what a hearing does once it
@@ -100,7 +101,7 @@ public static class TapePlaying
     static IEnumerable<Thing> Players(Map map) => TapePlayers.On(map).Where(static player => player.parent.Faction is { IsPlayer: true } && PlaysTapes(player.parent)).Select(static player => player.parent);
 
     /// <summary>Well enough to be sent to hear a tape, or to fetch one for somebody else.</summary>
-    static bool Able(Pawn pawn) => RadioUsers.Able(pawn, talk: false) && pawn.IsColonistPlayerControlled && !pawn.InBed();
+    internal static bool Able(Pawn pawn) => RadioUsers.Able(pawn, talk: false) && pawn.IsColonistPlayerControlled && !pawn.InBed();
 
     /// <summary>Whether they could hear it at all. Somebody unconscious is given the benefit of the doubt: their hearing as the game counts it is gone with their consciousness.</summary>
     static bool Deaf(Pawn pawn) => !RadioUsers.Hears(pawn) && !pawn.Downed;
@@ -110,7 +111,8 @@ public static class TapePlaying
     internal static bool InRoom(Thing? thing, Room? room) => thing != null && room is { ProperRoom: true } && thing.GetRoom() == room;
 
     /// <summary>How this tape would reach this listener now.</summary>
-    public static TapePlan Plan(TapePlace place, Pawn listener, bool ordered)
+    /// <param name="by">Who would bring it, for one who has offered (Radio 0.222.0: somebody looking for work); with none given, whoever is nearest.</param>
+    public static TapePlan Plan(TapePlace place, Pawn listener, bool ordered, Pawn? by = null)
     {
         TapePlan No(string why) => new(TapeRoute.None, why, null, null);
         NamedArgument who = listener.LabelShortCap.Named("LISTENER");
@@ -127,7 +129,7 @@ public static class TapePlaying
         Thing? station = RadioUsers.InTouch(listener) ? RadioNet.For(map).ServedBy(listener) : null;
         if (station != null && !PlaysTapes(station)) station = null;
         bool able = Able(listener);
-        Pawn? carrier = able ? null : SendNearest.Find(at, pawn => pawn != listener && Carries(pawn), PathEndMode.Touch);
+        Pawn? carrier = able ? null : by == null ? SendNearest.Find(at, pawn => pawn != listener && Carries(pawn), PathEndMode.Touch) : Carries(by) && by.CanReach(at, PathEndMode.Touch, Danger.Some) ? by : null;
         var scene = new TapeScene(able, MindCare.Violent(listener), near != null && InRoom(at, room), station != null, station != null && InRoom(at, station.GetRoom()), carrier != null, near != null,
             players.Count > 0, ordered);
         (TapeRoute route, TapeWhyNot why) = TapeRouteRule.Choose(scene);
@@ -146,7 +148,7 @@ public static class TapePlaying
                     TapeWhyNot.NobodyToBringIt => "PhobosRadioTapes_NobodyToBringIt",
                     TapeWhyNot.WouldMeanGoingNear => "PhobosRadioTapes_WouldMeanGoingNear",
                     _ => "PhobosRadioTapes_NothingToPlayItOn",
-                }).Translate(who).Resolve());
+                }).Translate(who).Resolve()) with { NoWay = why != TapeWhyNot.WouldMeanGoingNear };
         }
     }
 
@@ -173,10 +175,17 @@ public static class TapePlaying
             Begin(place.Tape, listener, plan.Player!, plan.Route == TapeRoute.OwnRadio, ordered);
             return true;
         }
-        Job job = JobMaker.MakeJob(CareDefOf.PhobosRadio_PlayTape, place.At, plan.Player, listener);
-        job.targetQueueA = new List<LocalTargetInfo> { place.Tape };
+        Job job = JobFor(place, listener, plan);
         Pawn goes = plan.Carrier ?? listener;
         return ordered ? SendNearest.Order(goes, job) : goes.jobs.TryTakeOrderedJob(job, JobTag.Misc, requestQueueing: true);
+    }
+
+    /// <summary>The job of whoever goes for a tape, by a way that sends somebody.</summary>
+    internal static Job JobFor(TapePlace place, Pawn listener, TapePlan plan)
+    {
+        Job job = JobMaker.MakeJob(CareDefOf.PhobosRadio_PlayTape, place.At, plan.Player, listener);
+        job.targetQueueA = new List<LocalTargetInfo> { place.Tape };
+        return job;
     }
 
     /// <summary>A tape starts to play to somebody with nobody beside them.</summary>
@@ -306,18 +315,23 @@ public sealed class HomeTape : PhobosTapeWorker
 
     public override string? Refusal(PhobosTape tape, Pawn listener) => tape.IsFor(listener) ? null : "PhobosRadioTapes_NotForThem".Translate(tape.ListenerName.Named("LISTENER")).Resolve();
 
+    /// <summary>What the voice of somebody who has died does, whatever the tape was made for: a comfort or a hurt, and nothing else. Whether the speaker had died.</summary>
+    internal static bool PlayedDead(PhobosTape tape, Pawn listener)
+    {
+        if (!tape.SpeakerDied) return false;
+        DeadVoice lands = DeadVoiceOf(tape, listener);
+        if (lands != DeadVoice.Nothing && listener.needs?.mood?.thoughts?.memories is { } memories)
+            memories.TryGainMemory(ThoughtMaker.MakeThought(CareDefOf.PhobosRadio_HeardTheDead, (int)lands - 1));
+        Messages.Message(("PhobosRadioTapes_HeardDead" + lands).Translate(listener.LabelShortCap.Named("LISTENER"), tape.SpeakerName.Named("SPEAKER")).Resolve(), listener,
+            lands == DeadVoice.Comfort ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, historical: false);
+        if (Seen.Wants("radio.tape-dead-voice", listener, lands.ToString())) Seen.Note("radio.tape-dead-voice", listener, tape.Title, lands.ToString());
+        return true;
+    }
+
     public override void Played(PhobosTape tape, Pawn listener, TapeHearing hearing)
     {
         NamedArgument who = listener.LabelShortCap.Named("LISTENER"), voice = tape.SpeakerName.Named("SPEAKER");
-        if (tape.SpeakerDied)
-        {
-            DeadVoice lands = DeadVoiceOf(tape, listener);
-            if (lands != DeadVoice.Nothing && listener.needs?.mood?.thoughts?.memories is { } memories)
-                memories.TryGainMemory(ThoughtMaker.MakeThought(CareDefOf.PhobosRadio_HeardTheDead, (int)lands - 1));
-            Messages.Message(("PhobosRadioTapes_HeardDead" + lands).Translate(who, voice).Resolve(), listener, lands == DeadVoice.Comfort ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.NeutralEvent, historical: false);
-            if (Seen.Wants("radio.tape-dead-voice", listener, lands.ToString())) Seen.Note("radio.tape-dead-voice", listener, tape.Title, lands.ToString());
-            return;
-        }
+        if (PlayedDead(tape, listener)) return;
         // What was kept with the tape is how well they spoke; what the listener thinks of them is asked now.
         float strength = KinTapeRule.Strength(Opinion(tape, listener), Mathf.RoundToInt(tape.Strength * 20f));
         MindCare.Lift(listener, CareDefOf.PhobosRadio_HeardTape, tape.Speaker, KinTapeRule.Mood(strength, hearing.Kind, hearing.Worth));
@@ -348,12 +362,22 @@ public static class CareStartup
 public class GameComponent_PhobosCare : GameComponent
 {
     // Made once for each game, new or loaded: nothing of another game's stays.
-    public GameComponent_PhobosCare(Game game) => TapePlaying.Clear();
+    public GameComponent_PhobosCare(Game game)
+    {
+        TapePlaying.Clear();
+        MailedTherapy.Clear();
+    }
 
     public override void GameComponentTick()
     {
-        if (Find.TickManager.TicksGame % TapePlaying.LookTicks == 173) TapePlaying.Look();
+        int now = Find.TickManager.TicksGame;
+        if (now % TapePlaying.LookTicks == 173) TapePlaying.Look();
+        if (now % MailedTherapy.LookTicks == 797) MailedTherapy.Look();
     }
 
-    public override void ExposeData() => TapePlaying.ExposeData();
+    public override void ExposeData()
+    {
+        TapePlaying.ExposeData();
+        MailedTherapy.ExposeData();
+    }
 }

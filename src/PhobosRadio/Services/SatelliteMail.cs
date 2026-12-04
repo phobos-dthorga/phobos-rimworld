@@ -42,6 +42,8 @@ public sealed class SatelliteMailItem : IExposable, IMailPiece, ILoadReferenceab
 
     /// <summary>A size of its own each way, in kilobytes (Radio 0.160.0: a round of joint research is as big as its work); nought for its kind's.</summary>
     public float kilobytes;
+    /// <summary>A size of its own for the answer alone, set as it is written (Radio 0.222.0: a counsellor sends a letter, a voice or a video); nought for <see cref="kilobytes"/> or its kind's.</summary>
+    public float replyKilobytes;
     /// <summary>What goes with it on the way there only, in kilobytes (Radio 0.165.0: a log or a picture a town asked for).</summary>
     public float attached;
     /// <summary>
@@ -80,7 +82,7 @@ public sealed class SatelliteMailItem : IExposable, IMailPiece, ILoadReferenceab
     public string data = "";
 
     public double RequestBits => (kilobytes > 0f ? kilobytes * 8000.0 : def?.RequestBits ?? 0) + attached * 8000.0;
-    public double ReplyBits => kilobytes > 0f ? kilobytes * 8000.0 : def?.ReplyBits ?? 0;
+    public double ReplyBits => replyKilobytes > 0f ? replyKilobytes * 8000.0 : kilobytes > 0f ? kilobytes * 8000.0 : def?.ReplyBits ?? 0;
     public double AnswerTicks => answerTicks;
     public bool OneWay => def is { oneWay: true };
     public MailStage Stage { get => stage; set => stage = value; }
@@ -114,6 +116,7 @@ public sealed class SatelliteMailItem : IExposable, IMailPiece, ILoadReferenceab
         Scribe_Values.Look(ref answerTicks, "PhobosMailAnswerTicks");
         Scribe_Values.Look(ref sentAt, "PhobosMailSentAt");
         Scribe_Values.Look(ref kilobytes, "PhobosMailKilobytes");
+        Scribe_Values.Look(ref replyKilobytes, "PhobosMailReplyKilobytes");
         Scribe_Values.Look(ref attached, "PhobosMailAttached");
         Scribe_Values.Look(ref goodwillSpent, "PhobosMailGoodwillSpent");
         Scribe_Values.Look(ref stage, "PhobosMailStage");
@@ -412,6 +415,22 @@ public static class SatelliteMail
         return finish is { } at ? Mathf.Max(0, (int)(at - Find.TickManager.TicksAbs)) : null;
     }
 
+    /// <summary>When a piece's answer would be home were it this big and written now, in ticks from now; null when never, or while it cannot be said yet (Radio 0.222.0).</summary>
+    public static int? EstimateBack(SatelliteMailItem item, float answerKilobytes)
+    {
+        if (item.def is not { } def || item.HomeMap is not { } home || item.Far is not { } far) return null;
+        SatelliteMailItem draft = Draft(def, home, far, 0f);
+        (draft.replyKilobytes, draft.Stage, draft.grade) = (answerKilobytes, MailStage.UpFromTown, item.grade);
+        return Estimate(draft, home, far);
+    }
+
+    /// <summary>Gives an answer its size as it is written, and has what carries it chosen again: what would do for two kilobytes may not for twenty thousand.</summary>
+    public static void SizeAnswer(SatelliteMailItem item, float answerKilobytes)
+    {
+        item.replyKilobytes = answerKilobytes;
+        item.chosenTick = -99999;
+    }
+
     static double? RadioFinish(SatelliteMailItem item, Map home, MapParent far) =>
         RadioWay(home, far) is { } way ? MailRule.FinishDirect(item, BitsPerTick(way)) : null;
 
@@ -432,13 +451,17 @@ public static class SatelliteMail
         kilobytes = kilobytes, attached = attached, def = def, home = home.Parent, town = OwnHome(far) ? null : far as Settlement, otherHome = OwnHome(far) ? far : null, townName = far.Label, answerTicks = answerHours * GenDate.TicksPerHour, sentAt = Find.TickManager.TicksAbs, At = Find.TickManager.TicksAbs,
     };
 
-    /// <summary>Why a home cannot send anything now, or null. What is asked for is counted by itself (Radio 0.191.0), so that a list of orders leaves room for a letter.</summary>
-    public static string? HomeRefusal(Map home, bool asking = false)
-    {
-        if (!WorldPlaces.OnSurface(home.Tile)) return "PhobosRadioMail_NotOnGround".Translate().Resolve();
-        if (!HasStation(home)) return "PhobosRadioMail_NoStation".Translate().Resolve();
-        return items.Count(item => item.letter == null && item.def is { } def && def.asked == asking && item.HomeMap == home) >= MostUnderWay ? "PhobosRadioMail_TooMany".Translate(MostUnderWay.Named("MOST")).Resolve() : null;
-    }
+    /// <summary>
+    /// Why a home cannot send anything now, or null. What is asked for is counted by itself (Radio 0.191.0), so that a list of orders leaves room for a letter; a kind that
+    /// keeps a limit of its own is not counted at all (Radio 0.222.0, <see cref="SatelliteMailDef.uncounted"/>).
+    /// </summary>
+    public static string? HomeRefusal(Map home, bool asking = false) => GroundRefusal(home) ?? (items.Count(item => item.letter == null && item.def is { uncounted: false } def && def.asked == asking && item.HomeMap == home) >= MostUnderWay
+        ? "PhobosRadioMail_TooMany".Translate(MostUnderWay.Named("MOST")).Resolve() : null);
+
+    /// <summary>Why a home cannot send anything at all, however little is under way, or null.</summary>
+    static string? GroundRefusal(Map home) => !WorldPlaces.OnSurface(home.Tile) ? "PhobosRadioMail_NotOnGround".Translate().Resolve() : !HasStation(home) ? "PhobosRadioMail_NoStation".Translate().Resolve() : null;
+
+    static string? HomeRefusal(Map home, SatelliteMailDef def) => def.uncounted ? GroundRefusal(home) : HomeRefusal(home, def.asked);
 
     /// <summary>Why no satellite serves a home now, or null. Another home joined to it by microwave needs none.</summary>
     public static string? SatelliteRefusal(Map home)
@@ -499,7 +522,7 @@ public static class SatelliteMail
     /// <summary>Why this kind cannot go to this town, or this other home, now; or null.</summary>
     public static string? Refusal(SatelliteMailDef def, Map home, MapParent far)
     {
-        if (HomeRefusal(home, def.asked) is { } why) return why;
+        if (HomeRefusal(home, def) is { } why) return why;
         if (OwnHome(far)) return HomeToHomeRefusal(def, home, far);
         if (NoWayAtAll(home, far) is { } none) return none;
         if (far is not Settlement town) return "PhobosRadioMail_WillNotTalk".Translate(far.LabelCap.Named("TOWN")).Resolve();
@@ -574,7 +597,7 @@ public static class SatelliteMail
         HandOver(item, home, far);
         TakeTurn(def, far);
         MailTowns.Wrote(far);
-        if (ours) def.Worker.SentHome(home, far.Map);
+        if (ours) def.Worker.SentHome(item, home, far.Map);
         else if (far is Settlement town) def.Worker.Sent(item, home, town);
         string text = (item.byMicrowave ? "PhobosRadioHomes_SentMicrowave".Translate(def.label.Named("KIND"), far.LabelCap.Named("HOME"))
             : item.byRadio ? "PhobosRadioHomes_SentRadio".Translate(def.label.Named("KIND"), far.LabelCap.Named("HOME"))

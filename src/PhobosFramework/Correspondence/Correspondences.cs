@@ -1,0 +1,207 @@
+using System;
+using System.Collections.Generic;
+using Phobos.Framework.Debug;
+using Phobos.Framework.Persistence;
+using Phobos.Framework.Rules;
+using RimWorld;
+using Verse;
+
+namespace Phobos.Framework.Correspondence;
+
+/// <summary>Two people who write to each other: one of the colony's, and somebody else. Saved; both are the game's own people.</summary>
+public sealed class PhobosCorrespondence : IExposable
+{
+    public PhobosCorrespondenceDef? def;
+    public Pawn? ours, other;
+    /// <summary>The other's name, for when the game has let them go.</summary>
+    public string otherName = "?";
+    /// <summary>How close they are, 0 to 1. Moved with <see cref="Correspondences.Closer"/>.</summary>
+    public float trust;
+    /// <summary>How many times something has gone there and come back, and when the last did, as a tick since the world began.</summary>
+    public int exchanges;
+    public long begunAt, lastAt = -1;
+    /// <summary>When the worker is asked again (<see cref="PhobosCorrespondenceWorker.Due"/>), as such a tick; -1 for never.</summary>
+    public long dueAt = -1;
+    /// <summary>What was written of already, as the kind's own words for it, so that nothing is told twice.</summary>
+    public HashSet<string> told = new();
+    /// <summary>Whatever else the kind needs.</summary>
+    public string data = "";
+    /// <summary>The game was asked to keep the other alive for this, and has to be told when it is over.</summary>
+    internal bool kept;
+
+    public int Stage => def == null ? 0 : CorrespondenceRule.Stage(trust, def.StagesFrom);
+
+    /// <summary>What how close they are is called; "" for a kind with no stages.</summary>
+    public string StageLabel => def is { stages.Count: > 0 } kind ? kind.stages[Stage].label : "";
+
+    public void ExposeData()
+    {
+        Scribe_Defs.Look(ref def, "PhobosPair_Def");
+        Scribe_References.Look(ref ours, "PhobosPair_Ours");
+        Scribe_References.Look(ref other, "PhobosPair_Other");
+        Scribe_Values.Look(ref otherName, "PhobosPair_OtherName", "?");
+        Scribe_Values.Look(ref trust, "PhobosPair_Trust");
+        Scribe_Values.Look(ref exchanges, "PhobosPair_Exchanges");
+        Scribe_Values.Look(ref begunAt, "PhobosPair_BegunAt");
+        Scribe_Values.Look(ref lastAt, "PhobosPair_LastAt", -1);
+        Scribe_Values.Look(ref dueAt, "PhobosPair_DueAt", -1);
+        Scribe_Collections.Look(ref told, "PhobosPair_Told", LookMode.Value);
+        Scribe_Values.Look(ref data, "PhobosPair_Data", "");
+        Scribe_Values.Look(ref kept, "PhobosPair_Kept");
+        told ??= new HashSet<string>();
+    }
+}
+
+/// <summary>
+/// Who writes to whom (Framework 0.467.0; docs/development/radio-care-mail.md, CL6 to CL8), for every kind of correspondence there is. How a letter travels is not known here.
+/// <para>
+/// Cost: nothing with none. With some, once a game hour at most <see cref="CorrespondenceRule.EachLook"/> pairs are looked at, in turn, however many there are: a few reads each.
+/// </para>
+/// </summary>
+public static class Correspondences
+{
+    static GameComponent_PhobosCorrespondences? Kept => RememberedPart.Of<GameComponent_PhobosCorrespondences>(Current.Game);
+
+    /// <summary>Kinds whose worker has thrown, left alone for this session.</summary>
+    static readonly HashSet<PhobosCorrespondenceDef> faulty = new();
+
+    static long Now => Find.TickManager.TicksAbs;
+
+    /// <summary>Goes up whenever a pair begins, changes or ends, for whoever shows them.</summary>
+    public static int Version { get; private set; }
+
+    public static IReadOnlyList<PhobosCorrespondence> All => Kept?.pairs ?? (IReadOnlyList<PhobosCorrespondence>)Array.Empty<PhobosCorrespondence>();
+
+    /// <summary>Those two, in this kind, or null.</summary>
+    public static PhobosCorrespondence? Between(PhobosCorrespondenceDef def, Pawn ours, Pawn other)
+    {
+        foreach (PhobosCorrespondence pair in All)
+            if (pair.def == def && pair.ours == ours && pair.other == other) return pair;
+        return null;
+    }
+
+    /// <summary>
+    /// Those two, in this kind: as they are, or begun now. Null where one of them already has as many as may be, or the kind is faulty.
+    /// </summary>
+    /// <param name="keepOther">The other is somebody out in the world, and the game is asked to keep them until this ends.</param>
+    public static PhobosCorrespondence? Begin(PhobosCorrespondenceDef def, Pawn ours, Pawn other, bool keepOther)
+    {
+        if (Between(def, ours, other) is { } known) return known;
+        if (Kept is not { } kept || faulty.Contains(def)) return null;
+        int own = 0, all = 0;
+        foreach (PhobosCorrespondence pair in kept.pairs)
+        {
+            if (pair.def != def) continue;
+            all++;
+            if (pair.ours == ours) own++;
+        }
+        if (!CorrespondenceRule.MayBegin(false, own, def.mostEach, all, def.mostInAll)) return null;
+        var begun = new PhobosCorrespondence
+        {
+            def = def, ours = ours, other = other, otherName = other.LabelShortCap, begunAt = Now, kept = keepOther && Find.WorldPawns.ForcefullyKeptPawns.Add(other),
+        };
+        kept.pairs.Add(begun);
+        Version++;
+        return begun;
+    }
+
+    /// <summary>They have come closer, or farther apart with a number below nought.</summary>
+    public static void Closer(PhobosCorrespondence pair, float by)
+    {
+        pair.trust = CorrespondenceRule.Trust(pair.trust, by);
+        Version++;
+    }
+
+    /// <summary>Something has gone there and come back: it is counted, and they are a little closer for it.</summary>
+    public static void Exchanged(PhobosCorrespondence pair)
+    {
+        pair.exchanges++;
+        pair.lastAt = Now;
+        Closer(pair, pair.def?.trustEachTime ?? 0f);
+    }
+
+    /// <summary>It is over between them.</summary>
+    public static void End(PhobosCorrespondence pair)
+    {
+        if (Kept is not { } kept || !kept.pairs.Remove(pair)) return;
+        if (pair is { kept: true, other: { } other })
+        {
+            // Another pair may have the same one still.
+            PhobosCorrespondence? heir = kept.pairs.Find(each => each.other == other);
+            if (heir != null) heir.kept = true;
+            else Find.WorldPawns.ForcefullyKeptPawns.Remove(other);
+        }
+        Version++;
+        if (pair.def is { } def) Ask(def, () => def.Worker.Ended(pair));
+    }
+
+    /// <summary>Asks a kind's worker something. One that throws is named once, and its kind is left alone for the session.</summary>
+    static void Ask(PhobosCorrespondenceDef def, Action what)
+    {
+        if (faulty.Contains(def)) return;
+        try
+        {
+            using (PhobosTiming.Measure("Correspondence: " + def.defName)) what();
+        }
+        catch (Exception error)
+        {
+            faulty.Add(def);
+            FrameworkMod.Logger.Error("Correspondence: " + def.defName + " (from " + (def.modContentPack?.Name ?? "?") + ") has a fault and is left alone until the game is started again. The other kinds go on. " + error);
+        }
+    }
+
+    internal static void Reset()
+    {
+        faulty.Clear();
+        Version++;
+    }
+
+    /// <summary>The look each game hour, at a fixed few. How many were looked at.</summary>
+    internal static int Look(GameComponent_PhobosCorrespondences kept)
+    {
+        List<PhobosCorrespondence>? now = null;
+        foreach (int index in CorrespondenceRule.Turn(kept.pairs.Count, ref kept.next)) (now ??= new List<PhobosCorrespondence>()).Add(kept.pairs[index]);
+        if (now == null) return 0;
+        foreach (PhobosCorrespondence pair in now)
+        {
+            if (pair.def is not { } def || pair.ours is not { Dead: false, Discarded: false, Faction.IsPlayer: true } || pair.other is not { Dead: false, Discarded: false })
+            {
+                End(pair);
+                continue;
+            }
+            Ask(def, () =>
+            {
+                if (def.Worker.Ends(pair)) End(pair);
+                else if (pair.dueAt >= 0 && Now >= pair.dueAt)
+                {
+                    pair.dueAt = -1;
+                    def.Worker.Due(pair);
+                }
+            });
+        }
+        return now.Count;
+    }
+}
+
+/// <summary>Keeps who writes to whom with the game, and looks at a few of them each game hour: a modulo a tick.</summary>
+public sealed class GameComponent_PhobosCorrespondences : GameComponent
+{
+    internal List<PhobosCorrespondence> pairs = new();
+    internal int next;
+
+    public GameComponent_PhobosCorrespondences(Game game) => Correspondences.Reset();
+
+    public override void GameComponentTick()
+    {
+        if (pairs.Count > 0 && Find.TickManager.TicksGame % GenDate.TicksPerHour == 611) Correspondences.Look(this);
+    }
+
+    public override void ExposeData()
+    {
+        Scribe_Collections.Look(ref pairs, "PhobosPairs", LookMode.Deep);
+        Scribe_Values.Look(ref next, "PhobosPairs_Next");
+        pairs ??= new List<PhobosCorrespondence>();
+        // A kind whose mod is gone takes its pairs with it.
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) pairs.RemoveAll(static pair => pair?.def == null || pair.ours == null);
+    }
+}

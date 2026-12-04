@@ -52,7 +52,7 @@ public static class StoryMercy
 /// <summary>When such trouble last came, and the gaps the storyteller has left between large threats.</summary>
 public sealed class GameComponent_PhobosStoryMercy : GameComponent
 {
-    int last = -1;
+    int last = -1, lastKindness = -1;
     string? shownBy;
     List<float> gaps = [];
     Dictionary<int, int> threatAt = [];
@@ -63,6 +63,13 @@ public sealed class GameComponent_PhobosStoryMercy : GameComponent
     {
         get => last;
         set => last = value;
+    }
+
+    /// <summary>When a kindness of theirs last made the difference (Framework 0.467.0), for <see cref="StoryKindness"/>.</summary>
+    public int LastKindness
+    {
+        get => lastKindness;
+        set => lastKindness = value;
     }
 
     /// <summary>The gaps this storyteller has left, in days; none for one who has only just taken over.</summary>
@@ -90,6 +97,7 @@ public sealed class GameComponent_PhobosStoryMercy : GameComponent
     public override void ExposeData()
     {
         Scribe_Values.Look(ref last, "PhobosStory_LastTrouble", -1);
+        Scribe_Values.Look(ref lastKindness, "PhobosStory_LastKindness", -1);
         Scribe_Values.Look(ref shownBy, "PhobosStory_ShownBy");
         Scribe_Collections.Look(ref gaps, "PhobosStory_Gaps", LookMode.Value);
         Scribe_Collections.Look(ref threatAt, "PhobosStory_ThreatAt", LookMode.Value, LookMode.Value);

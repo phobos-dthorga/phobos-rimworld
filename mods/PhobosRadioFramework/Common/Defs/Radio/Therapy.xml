@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Somebody's troubles by mail to a counsellor, and what comes back (Radio 0.222.0; docs/development/radio-care-mail.md, CL23 to CL27). The figures stand with the other
+    care rules, in Tapes.xml. Every figure and every word here is agent-authored, for the owner's review. None of it is advice for anybody's own life.
+
+    How a letter's words are made: r_counsel is an answer, and r_badday a tape to be kept for a bad day. What it is about is given as [patient], [counsellor], [place] and
+    [worst] (the memory that weighs most, in the game's own words for it), and as questions a line may ask in brackets before its arrow:
+      state    Broken (broken down), Coma (unconscious), Low or Well: how it was with the patient when they were written of
+      sort     None, Loss, Pain, Quarrel or Other: what sort of memory [worst] is. With None there is no [worst] to speak of.
+      trust    0, 1 or 2: new to each other, some trust, deep trust
+      again    whether the two have written before
+      skilled  whether the counsellor knows the work well
+      spoken   whether it is said aloud, on a tape, and not written
+    Add lines freely. Every state must have at least one line that asks nothing it is not.
+  -->
+
+  <!-- ==================== Who writes to whom ==================== -->
+  <Phobos.Framework.Correspondence.PhobosCorrespondenceDef>
+    <defName>PhobosRadio_Counselling</defName>
+    <label>counselling</label>
+    <description>One of the colony's people and the counsellor who answers them.</description>
+    <trustEachTime>0.1</trustEachTime>
+    <stages>
+      <li>
+        <label>new to each other</label>
+        <trust>0</trust>
+      </li>
+      <li>
+        <label>some trust</label>
+        <trust>0.3</trust>
+      </li>
+      <li>
+        <label>deep trust</label>
+        <trust>0.7</trust>
+      </li>
+    </stages>
+  </Phobos.Framework.Correspondence.PhobosCorrespondenceDef>
+
+  <!-- ==================== What is sent ==================== -->
+  <!-- The answer's size is settled as it is written: a letter of 2 kB, a voice of 90 kB or a video of 22,000 kB, whichever is the best that comes in time. -->
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_Therapy</defName>
+    <label>somebody's troubles</label>
+    <description>Write to their counsellor about one of your people, who may be low, broken down or unconscious. The same counsellor answers each time and comes to know them. What comes back is a letter, their voice, or their voice and face: the best your link brings in time. It helps once it has been read or heard through, and somebody brings it to whoever cannot come for it. It costs what asking their doctor costs: nothing with an ally, goodwill with others.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailTherapy</workerClass>
+    <order>16</order>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+    <requestKilobytes>2</requestKilobytes>
+    <replyKilobytes>2</replyKilobytes>
+    <answerHours>3~9</answerHours>
+    <everyDays>0</everyDays>
+    <uncounted>true</uncounted>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_TherapyTape</defName>
+    <label>a tape for a bad day</label>
+    <description>Ask their counsellor for a tape for one of your people, to keep on a shelf until it is wanted. It is always at least their voice, so it needs a link that carries 90 kB. It costs what asking their doctor costs: nothing with an ally, goodwill with others.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailTherapy</workerClass>
+    <order>17</order>
+    <iconThing>Phobos_Tape</iconThing>
+    <requestKilobytes>2</requestKilobytes>
+    <replyKilobytes>90</replyKilobytes>
+    <answerHours>6~18</answerHours>
+    <everyDays>0</everyDays>
+    <uncounted>true</uncounted>
+    <modExtensions>
+      <li Class="Phobos.Radio.Services.TherapyMailExtension">
+        <forBadDay>true</forBadDay>
+      </li>
+    </modExtensions>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_HomeTherapy</defName>
+    <label>somebody's troubles</label>
+    <description>Write about one of your people to whoever talks best at your other home. The same one answers each time, while they are there. What comes back is a letter or their voice, whichever your link brings in time. It helps once it has been read or heard through, and somebody brings it to whoever cannot come for it.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailTherapy</workerClass>
+    <betweenHomes>true</betweenHomes>
+    <order>16</order>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+    <requestKilobytes>2</requestKilobytes>
+    <replyKilobytes>2</replyKilobytes>
+    <answerHours>2~5</answerHours>
+    <everyDays>0</everyDays>
+    <uncounted>true</uncounted>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_HomeTherapyTape</defName>
+    <label>a tape for a bad day</label>
+    <description>Ask whoever talks best at your other home for a tape for one of your people, to keep on a shelf until it is wanted. It needs a link that carries 90 kB.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailTherapy</workerClass>
+    <betweenHomes>true</betweenHomes>
+    <order>17</order>
+    <iconThing>Phobos_Tape</iconThing>
+    <requestKilobytes>2</requestKilobytes>
+    <replyKilobytes>90</replyKilobytes>
+    <answerHours>3~9</answerHours>
+    <everyDays>0</everyDays>
+    <uncounted>true</uncounted>
+    <modExtensions>
+      <li Class="Phobos.Radio.Services.TherapyMailExtension">
+        <forBadDay>true</forBadDay>
+      </li>
+    </modExtensions>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <!-- A tape with pictures, to another home: the same as a voice, and 250 times its size. -->
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_HomeVideo</defName>
+    <label>a tape with pictures</label>
+    <description>Send a copy of a tape with pictures to your other home, for whoever it was recorded for. It is large: a satellite, microwave or a fast data radio brings it, and HF never does. The tape itself stays here. The copy wears together with it.</description>
+    <workerClass>Phobos.Radio.Services.HomeDataVideo</workerClass>
+    <betweenHomes>true</betweenHomes>
+    <oneWay>true</oneWay>
+    <order>43</order>
+    <iconThing>Phobos_Tape</iconThing>
+    <requestKilobytes>22000</requestKilobytes>
+    <everyDays>0</everyDays>
+    <writes>
+      <li>This one has pictures. Find something with a screen, and somebody who knows how to switch it on.</li>
+      <li>From {TOWN}. It took all day to send, so kindly watch it to the end.</li>
+    </writes>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <!-- ==================== What comes back ==================== -->
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_CounsellorsAnswer</defName>
+    <label>counsellor's answer</label>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+    <folder>PhobosRadio_Care</folder>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Tapes.PhobosTapeKindDef>
+    <defName>PhobosRadio_CounsellorsTape</defName>
+    <label>from a counsellor</label>
+    <description>A counsellor's voice, or their voice and face, for one person.</description>
+    <workerClass>Phobos.Radio.Services.CounsellorsTape</workerClass>
+    <color>(92, 150, 168)</color>
+  </Phobos.Framework.Tapes.PhobosTapeKindDef>
+
+  <!-- Its size is worked out as it is given (2 to about 10), so the one here is 1. One at a time: the stronger stands. -->
+  <ThoughtDef>
+    <defName>PhobosRadio_Counselled</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>somebody listened</label>
+        <description>I said the worst of it, and somebody far away read every word and answered. It weighs a little less now that two of us are carrying it.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ==================== Work ==================== -->
+  <JobDef>
+    <defName>PhobosRadio_ReadReply</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosReadReply</driverClass>
+    <reportString>reading a counsellor's letter.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>PhobosRadio_BringReply</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosBringReply</driverClass>
+    <reportString>reading a counsellor's words to TargetB.</reportString>
+  </JobDef>
+
+  <!-- For themself: the game's patient work, which everybody has. -->
+  <WorkGiverDef>
+    <defName>PhobosRadio_OwnReply</defName>
+    <label>read or hear a counsellor's answer</label>
+    <giverClass>Phobos.Radio.Work.WorkGiver_PhobosOwnReply</giverClass>
+    <workType>Patient</workType>
+    <verb>read</verb>
+    <gerund>reading</gerund>
+  </WorkGiverDef>
+
+  <!-- For somebody who cannot come for it: doctors after an hour, friends at once, as doctors or haulers. -->
+  <WorkGiverDef>
+    <defName>PhobosRadio_BringReplyDoctor</defName>
+    <label>bring a counsellor's answer to a patient</label>
+    <giverClass>Phobos.Radio.Work.WorkGiver_PhobosBringReply</giverClass>
+    <workType>Doctor</workType>
+    <verb>bring a counsellor's answer to</verb>
+    <gerund>bringing a counsellor's answer to</gerund>
+    <priorityInType>25</priorityInType>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PhobosRadio_BringReplyFriend</defName>
+    <label>bring a counsellor's answer to a friend</label>
+    <giverClass>Phobos.Radio.Work.WorkGiver_PhobosBringReply</giverClass>
+    <workType>Hauling</workType>
+    <verb>bring a counsellor's answer to</verb>
+    <gerund>bringing a counsellor's answer to</gerund>
+    <priorityInType>120</priorityInType>
+  </WorkGiverDef>
+
+  <!-- ==================== A counsellor's words ==================== -->
+  <RulePackDef>
+    <defName>PhobosRadio_CounselWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_counsel->[greeting] [how] [weight] [counsel] [closing]</li>
+        <li>r_badday->[greeting] [keep] [counsel] [closing]</li>
+
+        <!-- ===== Opening ===== -->
+        <li>greeting(again==false)->[patient], my name is [counsellor]. I answer for [place] when somebody has nobody else to say it to. Now you have.</li>
+        <li>greeting(again==false)->Dear [patient]. We have not met. I am [counsellor], at [place], and I have read your page three times.</li>
+        <li>greeting(again==false)->[patient], this is [counsellor] at [place]. You do not know me, which is sometimes the best thing about me.</li>
+        <li>greeting(again==true,trust==0)->[patient], it is [counsellor] again. I hoped you would write.</li>
+        <li>greeting(again==true,trust==0)->Dear [patient]. Your page came to [place] this morning, and I put the rest of my work aside.</li>
+        <li>greeting(trust==1)->[patient], [counsellor] here. I know your hand by now, and I can see which lines you wrote fast.</li>
+        <li>greeting(trust==1)->Dear [patient]. It is good to have word of you, even such word as this.</li>
+        <li>greeting(trust==2)->[patient], my friend. It is [counsellor]. Sit somewhere warm and let us go through it, as we always do.</li>
+        <li>greeting(trust==2)->Dear [patient]. After all these pages I think I would know you in a crowd.</li>
+
+        <!-- ===== How it is with them ===== -->
+        <li>how(state==Broken)->Those around you wrote this time, as you could not. That is what they are for, so let them.</li>
+        <li>how(state==Broken)->They tell me you have come to the end of what you can carry. Most people who come to that place come back from it, and so shall you.</li>
+        <li>how(state==Broken,skilled==true)->Nothing has gone wrong with you. A mind that has held too much for too long puts it all down at once. That is all this is.</li>
+        <li>how(state==Coma)->They say you are asleep and cannot answer. Whoever is with you, take their hand. [patient], you need not answer. You only need to hear a voice and know the way back to it.</li>
+        <li>how(state==Coma)->I am told you cannot hear me. I have heard that said before of people who could tell me afterwards every word.</li>
+        <li>how(state==Low)->You say it is nothing much, and then it takes you a whole page. I read the page.</li>
+        <li>how(state==Low)->I can hear how tired you are. Tired people think that this is how it will always be. It is the tiredness that says so.</li>
+        <li>how(state==Low,skilled==true)->When the mood is this low it begins to argue, and it argues well. You need not win against it. You only need not to take its advice.</li>
+        <li>how(state==Well)->You sound steadier than most who write to me. It is wise to write on a good day. One sees farther.</li>
+        <li>how(state==Well)->There is no fire in this one, I am glad to see. Let us talk all the same.</li>
+
+        <!-- ===== What weighs most ===== -->
+        <li>weight(sort==Loss)->You wrote "[worst]". I shall not tell you it gets smaller. It does not. You grow round it, slowly, like a tree round a fence post.</li>
+        <li>weight(sort==Loss)->"[worst]". Two or three words, and the whole of it is in there. I am sorry, [patient]. Say the name aloud today, to somebody. Names like to be used.</li>
+        <li>weight(sort==Loss,skilled==true)->About "[worst]": you ask when you will be over it. People are not walls. You will not get over it. You will get through it, and you will take them with you.</li>
+        <li>weight(sort==Pain)->You wrote "[worst]". A body remembers what was done to it, and it is slower than you are. Be patient with it. It is on your side.</li>
+        <li>weight(sort==Pain)->"[worst]", you say, as if it were the weather. It was not the weather. It happened to you, and it was not right.</li>
+        <li>weight(sort==Quarrel)->As for "[worst]": I have not heard the other side, so I shall take yours. It hurt. You may say so to them, once, with no shouting, and then see what they do.</li>
+        <li>weight(sort==Quarrel)->"[worst]". I have had that one myself. I lay awake for a week making better and better answers, and nobody ever came to hear them.</li>
+        <li>weight(sort==Other)->You wrote "[worst]", and then you crossed it out, and then you wrote it again. So it matters. Leave it in.</li>
+        <li>weight(sort==Other)->I keep coming back to one thing on your page: "[worst]". You gave it half a line. I think it takes up more of your day than that.</li>
+        <li>weight(sort==None)->You could not say what it was that weighed on you. That happens. Some days it has no name, and it goes without one too.</li>
+        <li>weight(sort==None)->You looked for a reason and found none, and that troubled you more than a reason would have. It need not.</li>
+
+        <!-- ===== For a bad day ===== -->
+        <li>keep->If you are hearing this, the day has come that we made it for. Good. That means you did as I asked and went to the shelf.</li>
+        <li>keep->I am saying this on an ordinary day, for one that is not. So one of us at least is calm, and I have enough for two.</li>
+        <li>keep(trust==2)->We have talked of days like this one. You told me yourself how they end. I wrote it down: "I fell asleep, and in the morning it was only weather."</li>
+        <li>keep(skilled==true)->Whatever you mean to do about it, do it tomorrow. Nothing that is a good idea today will be a worse one after a night's sleep.</li>
+
+        <!-- ===== What they say to do ===== -->
+        <li>counsel->Do one small thing with your hands today, and finish it. It does not matter what. Finished is the part that helps.</li>
+        <li>counsel->Eat something, even if it tastes of nothing. Then go and stand outside for as long as it takes to count twenty.</li>
+        <li>counsel->Tell one person there the truth when they ask how you are. Only one, and only today.</li>
+        <li>counsel(spoken==true)->Now breathe with me. In while I count four. Hold it. And out, as slowly as you can. Again. There is nowhere else that either of us has to be.</li>
+        <li>counsel(spoken==true)->I shall be quiet for a little now. I am still here. You can hear the stove. Just sit with me.</li>
+        <li>counsel(spoken==false)->Keep this page. Fold it small. On a bad day, take it out and see that somebody sat down and wrote your name.</li>
+        <li>counsel(skilled==true)->When it comes, say what it is: this is fear, this is grief, this is only hunger. A thing with a name has edges.</li>
+        <li>counsel(skilled==true)->Pick the hour of the day that is worst and give it a job. Not a hard one. It should have something to do besides hurt you.</li>
+        <li>counsel(trust==1)->You did what we spoke of last time. I can tell, though you do not say so. Do it again.</li>
+        <li>counsel(trust==2)->You know what I am going to say. You could write my half of this by now. So say it to yourself, in your own voice, and for once believe it.</li>
+
+        <!-- ===== Closing ===== -->
+        <li>closing->Write to me again. I answer, every time. [counsellor]</li>
+        <li>closing->That is all I have today, and it is yours. [counsellor], [place]</li>
+        <li>closing(state==Broken)->Come back in your own time. We are in no hurry, and we are not going anywhere. [counsellor]</li>
+        <li>closing(state==Coma)->When you wake, somebody will tell you that I was here. [counsellor]</li>
+        <li>closing(trust==1)->Until the next page. [counsellor]</li>
+        <li>closing(trust==2)->I am glad there is a you to write to. [counsellor]</li>
+        <li>closing(spoken==true)->I'll let the tape run out by itself. Good night, [patient].</li>
+        <li>closing(spoken==false)->The operator says that I must keep it short, and I never have. Yours, [counsellor]</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+</Defs>

@@ -41,6 +41,12 @@ public class SatelliteMailWorker
     /// </summary>
     public virtual void Sent(SatelliteMailItem item, Map home, Settlement town) => Sent(home, town);
 
+    /// <summary>
+    /// The town, or the other home, has just finished its answer and is about to send it (Radio 0.222.0): the moment to give it a size of its own, in the piece's
+    /// <see cref="SatelliteMailItem.replyKilobytes"/>, by <see cref="SatelliteMail.SizeAnswer"/>.
+    /// </summary>
+    public virtual void Written(SatelliteMailItem item) { }
+
     /// <summary>Its answer is home.</summary>
     public virtual void Answered(Map home, Settlement town) { }
 
@@ -55,6 +61,9 @@ public class SatelliteMailWorker
 
     /// <summary>It was handed to the station, for another home.</summary>
     public virtual void SentHome(Map home, Map there) { }
+
+    /// <summary>The same, with the piece itself (Radio 0.222.0).</summary>
+    public virtual void SentHome(SatelliteMailItem item, Map home, Map there) => SentHome(home, there);
 
     /// <summary>The line that goes with a thing sent to another home; "" where whoever sent it is gone.</summary>
     protected string Covering(SatelliteMailItem item, Map there) => item.HomeMap is { } home ? Writes(home, there) : "";

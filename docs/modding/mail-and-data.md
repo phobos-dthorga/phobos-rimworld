@@ -6,8 +6,8 @@ dthorga). Players start at [the player guide](../player-guide/radio-mail.md#the-
 
 ## Read this first (gotchas)
 
-- **This guide grows with the mail.** Today it covers the lists, the folders, tapes and screens. Kinds of correspondence and buttons on letters come as they are
-  built, each with an example a test loads.
+- **This guide grows with the mail.** Today it covers the lists, the folders, kinds of mail, tapes, screens and kinds of correspondence. Buttons on letters come as they are
+  built, with an example a test loads.
 - **Add an order or a filter once, at start-up**, before any window is opened. A bar reads the orders added to its list when it is first made.
 - **The type you give must be the list's row type**, from the table below. With another type your order or filter is kept and never shown, with no error.
 - **A list's name and its row type are stable once released** ([stability](stability.md)); what a row's members hold may gain members, never lose them.
@@ -99,6 +99,63 @@ A folder is a Def, and a kind of mail names its folder. Both are D'thorga Framew
 
 What a kind's Def costs (`goodwillCost`) comes back by itself when a piece is called back before it has left. A worker that takes more, or by its own rule,
 overrides `SatelliteMailWorker.Sent(SatelliteMailItem item, Map home, Settlement town)` and writes what it took in `item.goodwillSpent`; that comes back in the same way.
+
+## A kind of mail whose answer is not always the same (Radio 0.222.0)
+
+A counsellor sends a letter, a voice or a video, whichever the link brings in time. Any kind of mail can do the same:
+
+```csharp
+public sealed class MyMail : SatelliteMailWorker
+{
+    // The far end has just finished writing, and the answer has not set out. Its size may still change.
+    public override void Written(SatelliteMailItem item)
+    {
+        int? ticks = SatelliteMail.EstimateBack(item, 22000f);             // how long 22 MB would take home from here; null where nothing brings it
+        SatelliteMail.SizeAnswer(item, ticks is { } t && t < 60000 ? 22000f : 2f);
+    }
+
+    // It has been sent to another home of the colony's. Sent(item, home, town) is the same for a town.
+    public override void SentHome(SatelliteMailItem item, Map home, Map there) => item.data = "what was true when it was sent";
+}
+```
+
+- **`item.data` is yours**, a saved line. Keep in it what was true when the letter was sent, if the answer speaks of it.
+- **`<uncounted>true</uncounted>`** on the Def keeps a kind out of the eight letters a home may have under way. **Give it a limit of its own**, or a player can send hundreds.
+- A `Written` that throws is logged, and the answer sets out at the size the Def gave it.
+
+## Two people who write to each other (Framework 0.467.0)
+
+`Phobos.Framework.Correspondence` keeps pairs: one of the colony's people and somebody else, how far they trust each other, and how often they have exchanged something.
+It knows nothing of radio. A counsellor and a patient are the first kind; friends and frenemies by letter come later on the same footing.
+
+```xml
+<Phobos.Framework.Correspondence.PhobosCorrespondenceDef>
+  <defName>MyMod_ChessByPost</defName>
+  <label>chess by post</label>
+  <description>Two people with one game between them.</description>
+  <workerClass>MyMod.ChessWorker</workerClass> <!-- leave it out if nothing has to happen by itself -->
+  <mostEach>1</mostEach>                       <!-- for one colonist; 0, the default, is no limit -->
+  <mostInAll>10</mostInAll>                    <!-- for the whole colony -->
+  <trustEachTime>0.05</trustEachTime>          <!-- 0 to 1; 0.1 if left out -->
+  <stages>                                     <!-- the least trust first -->
+    <li><label>polite</label><trust>0</trust></li>
+    <li><label>rivals</label><trust>0.5</trust></li>
+  </stages>
+</Phobos.Framework.Correspondence.PhobosCorrespondenceDef>
+```
+
+| You want | Use |
+| --- | --- |
+| The pair, as it is or begun now | `Correspondences.Begin(def, ours, other, keepOther)`. Null where there are too many. `keepOther` asks the game to keep a far person until it ends |
+| The pair if there is one | `Correspondences.Between(def, ours, other)` |
+| To count an exchange | `Correspondences.Exchanged(pair)`. For trust alone, up or down, `Closer(pair, by)` |
+| How close they are | `pair.Stage` (a number from 0), `pair.StageLabel` (its name), `pair.trust` |
+| Something to happen later | Set `pair.dueAt` and override `Due(pair)` in the worker. Set another time there, or it is not asked again |
+| Never to say one thing twice | `pair.told`, a saved set of words of your own |
+| To end it by a rule of yours | Override `Ends(pair)`. A death, or leaving the colony, always ends it |
+
+- **`Due` and `Ends` are asked in turn, four pairs each game hour.** With 40 pairs, one may wait ten hours. Do not count on the hour.
+- **A worker that throws** is named once in the log, and its kind rests until the game is started again.
 
 ## Tapes (Framework 0.466.0)
 

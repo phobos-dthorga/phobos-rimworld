@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.221.0, built 5 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.222.0, built 5 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -161,6 +161,7 @@ figures are here.
   ([the guide](../../docs/player-guide/radio-mail.md#search-order-and-filter-any-list)).
 - **A quiet Care folder (0.220.0)**: what a far doctor writes back about a patient waits in its own folder beside the inbox, with no lamp or alert unless it is grave ([the guide](../../docs/player-guide/care-and-tapes.md#the-care-folder)).
 - **Tapes for a bad day (0.221.0)**: colonists record a tape for each other, and it is played in a breakdown, over the listener's own radio where they wear one, so that nobody has to go near. A wallet holds 24 tapes in one place on a shelf ([the guide](../../docs/player-guide/care-and-tapes.md#tapes-for-a-bad-day)).
+- **A counsellor by mail (0.222.0)**: write about somebody who is low, broken down or unconscious, to a friendly town or your other home. The same person answers each time, by letter, voice or video, whichever your link brings in time, and their words may end a breakdown ([the guide](../../docs/player-guide/care-and-tapes.md#somebodys-troubles-to-a-counsellor)). **One new setting**: the most a counsellor sends back.
 - **Mail across the planet by HF (0.188.0)**: with an **HF modem**, letters and pictures cross the world with no satellite and no relays, whenever a band opens. Friendly towns, your other homes and **mailboxes** on your masts and posts hold mail
   until it can go on. **Nothing over 120 kB goes by HF, and a station connects by itself only at the four hours you set**; somebody on radio watch is sooner
   ([the guide](../../docs/player-guide/radio-mail.md#by-hf-across-the-planet)).
@@ -411,6 +412,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | All towns' radios known from the start (0.199.0) | Every town's Radio tab shows all it has. Off, it fills in as you hear and are told | Off |
 | Enemies may read plain mail (0.197.0) | An enemy town whose radio hears a plain report from the road or from another home may act on it: an ambush, or a raid on a home with few people. The letter says which report it was. Microwave and what goes by hand are never overheard; a code book seals the rest | Off |
 | False letters (0.197.0) | Some of the letters that ask you to meet a town's people half-way are an enemy's, who waits there. Each has something wrong with it that you can see. Off, every one is true | Off |
+| The most a counsellor sends back (0.222.0) | A letter (2 kB), their voice (90 kB) or a video (22 MB). A counsellor sends the best your link brings in time, up to this. A better one helps more and takes longer to cross | A video |
 | Show microwave links and data on the world map (0.151.0) | A beam along each link: blue at full speed, amber as rain slows it, broken red while down, with lights running along it while it carries a call. From 0.174.0 also a thin green line where mail crosses by data radio, from 0.179.0 up to a satellite while its mail crosses, from 0.180.0 where a road camera's picture crosses, and from 0.188.0 a thin amber line where mail crosses by HF | On |
 | Show the grey line on the world map | The day and night edge round the globe while your colony is selected; HF often opens along it at dawn and dusk | Off |
 | Show HF skip zones on the world map | A ring round your colony for each HF band, where the sky first brings it back down this hour | Off |

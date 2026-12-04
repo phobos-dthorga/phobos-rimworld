@@ -15,6 +15,63 @@
     <playHours>0.5</playHours>
     <daysBetweenTapes>10</daysBetweenTapes>
     <hoursBetweenPlays>4</hoursBetweenPlays>
+    <!-- Letters from a counsellor (Therapy.xml). -->
+    <readHours>0.5</readHours>
+    <letterKilobytes>2</letterKilobytes>
+    <voiceKilobytes>90</voiceKilobytes>
+    <videoKilobytes>22000</videoKilobytes>
+    <crisisAnswerHours>1~3</crisisAnswerHours>
+    <leastCounsellorSocial>4</leastCounsellorSocial>
+    <replyWaitsDays>15</replyWaitsDays>
+    <!-- What a memory is, for a counsellor's words. What is felt at a relation's death or loss needs no line here. -->
+    <losses>
+      <li>KnowColonistDied</li>
+      <li>KnowColonistExecuted</li>
+      <li>ColonistLost</li>
+      <li>ColonistLeftUnburied</li>
+      <li>ColonistBanished</li>
+      <li>ColonistBanishedToDie</li>
+      <li>PawnWithGoodOpinionDied</li>
+      <li>PawnWithGoodOpinionLost</li>
+      <li>BondedAnimalDied</li>
+      <li>BondedAnimalLost</li>
+      <li>BondedAnimalBanished</li>
+      <li>BondedAnimalReleased</li>
+      <li>SoldMyBondedAnimalMood</li>
+      <li>SoldMyLovedOne</li>
+      <li>OtherTravelerDied</li>
+      <li>OtherTravelerLeftBehind</li>
+      <li>Miscarried</li>
+      <li>PartnerMiscarried</li>
+      <li>Stillbirth</li>
+      <li>DeathMemory</li>
+      <li>DeathMemoryFamily</li>
+      <li>LostMemory</li>
+      <li>LostMemoryFamily</li>
+      <li>TameVeneratedAnimalDied</li>
+      <li>ConnectedTreeDied</li>
+      <li>DryadDied</li>
+      <li>PsychicBondTorn</li>
+      <li>RelicLost</li>
+    </losses>
+    <pains>
+      <li>HarmedMe</li>
+      <li>BotchedMySurgery</li>
+      <li>MyOrganHarvested</li>
+      <li>OtherTravelerSurgicallyViolated</li>
+      <li>ImprisonedWithEntity</li>
+      <li>EnslavedChild</li>
+    </pains>
+    <quarrels>
+      <li>InsultedMood</li>
+      <li>HadAngeringFight</li>
+      <li>BrokeUpWithMeMood</li>
+      <li>CheatedOnMeMood</li>
+      <li>DivorcedMeMood</li>
+      <li>RejectedMyProposalMood</li>
+      <li>RebuffedMyRomanceAttemptMood</li>
+      <li>IRejectedTheirProposal</li>
+    </quarrels>
     <!-- A breakdown that lays somebody flat. A state of mind that walks about needs no line: any the game says came of their own mood can end. -->
     <breakdowns>
       <li>CatatonicBreakdown</li>
