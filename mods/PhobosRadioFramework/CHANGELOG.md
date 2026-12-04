@@ -29,6 +29,21 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.220.1] - 2026-12-05 - Draft
+
+Mail that came dozens of times comes once. Not yet tested in game (rows 1881 and 1882). No setting is new. It works best with D'thorga Framework 0.465.1, which clears the copies already in your inbox.
+
+### Fixed
+
+- **A letter comes once, not dozens of times** (the owner's save: six answers had come as 252 letters). One price list failed to open, again and again for some seven game hours. Every answer behind it waited, and then came as often as it had waited.
+- **A price list from a town opens every time.** Choosing your best negotiator for it could fail when the game changed its own list of colonists in the middle.
+- **Mail that comes by steps, through places that hold mail, no longer comes twice** (since 0.188.0). Its goodwill, pictures, books and leads came twice as well.
+- **One letter that fails to open no longer stops the rest.** You are told that it came through garbled, and you can send for it again.
+
+### Save compatibility
+
+- **Copies of lines in the station's log go when a save is loaded.** The log keeps 200 lines, so older lines that the copies pushed out are lost. Pictures, books, quests and goodwill that came twice stay.
+
 ## [0.220.0] - 2026-12-05 - Draft
 
 A quiet Care folder in the mail. Not yet tested in game (rows 1839 and 1840). No setting is new. It needs D'thorga Framework 0.465.0.

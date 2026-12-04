@@ -450,7 +450,8 @@ public static class WorldPost
     internal static void Everybody(Map? home, ThoughtDef? thought)
     {
         if (home == null || thought == null) return;
-        foreach (Pawn pawn in home.mapPawns.FreeColonistsSpawned) pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(thought);
+        // From a copy: what a thought brings about may ask the game for the same list, which fills it afresh.
+        foreach (Pawn pawn in home.mapPawns.FreeColonistsSpawned.ToList()) pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(thought);
     }
 
     /// <summary>What came with a letter is set down where traders' goods land. [Simplification: whoever carried it is not seen.]</summary>

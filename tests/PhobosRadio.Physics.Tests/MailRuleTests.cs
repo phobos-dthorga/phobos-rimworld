@@ -209,4 +209,18 @@ public class MailRuleTests
         double alone = home.FinishAfter(0, second.ReplyBits, down: true)!.Value, behind = home.FinishAfter(0, second.ReplyBits * 2, down: true)!.Value;
         Assert.True(behind > alone);
     }
+
+    [Fact]
+    public void WhatIsHomeIsTakenOnceHoweverLongItWaited()
+    {
+        // The owner's save of 5 Dec 2026: one letter failed to open at 75 looks, and those behind it were noted as home again at each of them.
+        var first = new Piece { Stage = MailStage.Home };
+        var second = new Piece { Stage = MailStage.DownToHome };
+        var third = new Piece { Stage = MailStage.Home };
+        var underWay = new List<Piece> { first, second, third };
+        for (int look = 1; look <= 75; look++) MailRule.AdvanceDirect(first, Launched + 250 * look, 1e6);
+        Assert.Equal(new[] { first, third }, MailRule.TakeHome(underWay));
+        Assert.Equal(new[] { second }, underWay);
+        Assert.Empty(MailRule.TakeHome(underWay));
+    }
 }

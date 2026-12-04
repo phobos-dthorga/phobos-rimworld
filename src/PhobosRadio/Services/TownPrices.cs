@@ -186,7 +186,8 @@ public static class TownPrices
     }
 
     /// <summary>Whoever of a home's people trades best: whom a price is for.</summary>
-    static Pawn? Negotiator(Map home) => home.mapPawns.FreeColonistsSpawned.Where(static pawn => !pawn.Downed && !pawn.WorkTagIsDisabled(WorkTags.Social))
+    /// <remarks>From a copy (Radio 0.220.1): the game fills that one list afresh whenever anybody asks for it, and working out a stat may ask.</remarks>
+    static Pawn? Negotiator(Map home) => home.mapPawns.FreeColonistsSpawned.ToList().Where(static pawn => !pawn.Downed && !pawn.WorkTagIsDisabled(WorkTags.Social))
         .OrderByDescending(static pawn => pawn.GetStatValue(StatDefOf.TradePriceImprovement)).FirstOrDefault();
 
     static PriceSheet? Read(Map home, Settlement town)

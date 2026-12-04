@@ -498,6 +498,19 @@ design and on purpose for a reason?" It was not: the map framed itself, and movi
 - **A fault found on the way** [C]: the map stopped widening at half the globe from its middle to its sides. As it is more than five times as wide as high, places over some 54 degrees apart from north to south did not all fit. Such a place was never in view, so the ground was begun afresh at each look, once a second of play.
 - **Cost** [C], not measured: while it moves, the one texture it draws at rest. Afterwards, one painting, as when the window opens.
 
+## Mail that came many times
+
+Radio 0.220.1 with Framework 0.465.1, 5 Dec 2026; test rows 1881 and 1882. **Not yet tested in game.** The owner: "the recent mail I have received has been duplicated over not only dozens of times, but hundreds of times". Their save held
+254 letters, of which 252 had come in one tick. They were six answers, one of them 68 times. Read from the save, the log and the code [C]:
+
+1. **A price list failed to open at 75 looks in a row.** `TownPrices.Negotiator` went through `FreeColonistsSpawned` while working out a stat. The game keeps one such list and fills it afresh whenever anybody asks for it, so a question asked in the middle breaks it off. Who asked is not known. It now goes through a copy.
+2. **What was home was noted in a second list, which an error left uncleared.** Every look noted each waiting answer again, and the first look without an error opened them all. The counts fit: one copy for each look of 250 ticks an answer had waited. There is no second list now. `MailRule.TakeHome` takes what is home out of what is under way, so nothing can be taken twice.
+3. **What came by steps was noted twice even with no error**, once by its last step and once by the look itself, since slice 2. That is why the one price list that failed came twice.
+
+**One that fails to open is lost, and said to be** [A]: it is not tried again, as an error that stays would stop the player's mail for good. Whoever waited for it is told, as when a satellite dies with it aboard.
+
+**The copies go when a save is loaded.** Two are the same when they were written and came in the same ticks, by the same way, from the same sender, about the same thing. Their words may differ, as each opening chose its greeting again; only among the colony's own reports do the words count. Pictures, books and quests that came twice are things in the world, and stay.
+
 ## The mock-up page
 
 [Radio Mail Mock-up](https://claude.ai/artifact/47U22VnN3J82PFhAAYDUny), one file, made on 4 Dec 2026 and checked in a browser on a wide and a narrow screen.

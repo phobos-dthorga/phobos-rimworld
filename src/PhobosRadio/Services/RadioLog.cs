@@ -96,6 +96,9 @@ public static class RadioLog
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             entries ??= new List<RadioLogEntry>();
+            // The same words twice in one tick say nothing more: mail that came many times over wrote as many lines (before Radio 0.220.1).
+            var had = new HashSet<(int, RadioLogKind, string, string)>();
+            entries.RemoveAll(entry => entry == null || !had.Add((entry.Tick, entry.Kind, entry.Text, entry.Call)));
             Version++;
         }
     }

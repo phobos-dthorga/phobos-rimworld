@@ -102,6 +102,18 @@ public class MailboxRuleTests
     }
 
     [Fact]
+    public void OfManyCopiesOneStays()
+    {
+        static MailCopy Copy(string same, bool read = false, bool pinned = false) => new(same, read, pinned);
+        Assert.Empty(MailboxRule.Copies(new[] { Copy("a"), Copy("b"), Copy("c", read: true) }));
+        // The first, where none is read; the one that is read, where one is; and what is never taken for a copy stays, however many there are.
+        Assert.Equal(new[] { 2, 3, 4 }, MailboxRule.Copies(new[] { Copy("a"), Copy("b", read: true), Copy("a"), Copy("b"), Copy("a"), Copy(""), Copy("") }));
+        Assert.Equal(new[] { 0, 2 }, MailboxRule.Copies(new[] { Copy("a"), Copy("a", read: true), Copy("a", read: true) }));
+        // A pin is a promise, even on two of the same.
+        Assert.Equal(new[] { 0, 1 }, MailboxRule.Copies(new[] { Copy("a", read: true), Copy("a"), Copy("a", pinned: true), Copy("a", pinned: true) }));
+    }
+
+    [Fact]
     public void TheLimitIsOneOfItsOwnChoices() => Assert.Contains(MailboxRule.DefaultMost, MailboxRule.MostChoices);
 
     [Fact]

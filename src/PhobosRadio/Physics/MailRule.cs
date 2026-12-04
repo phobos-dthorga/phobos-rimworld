@@ -129,6 +129,19 @@ public static class MailRule
         return at;
     }
 
+    /// <summary>
+    /// Takes every piece that is home out of those under way, in their order, for each to be opened once (Radio 0.220.1). It goes by where a piece is and nothing else, so a
+    /// piece cannot be taken twice: one that was noted as home at every look, while an earlier one failed to open, was once opened 68 times.
+    /// </summary>
+    public static List<T> TakeHome<T>(List<T> underWay) where T : IMailPiece
+    {
+        var home = new List<T>();
+        foreach (T piece in underWay)
+            if (piece.Stage == MailStage.Home) home.Add(piece);
+        if (home.Count > 0) underWay.RemoveAll(static piece => piece.Stage == MailStage.Home);
+        return home;
+    }
+
     /// <summary>The leg after this one: an answer only where one is wanted.</summary>
     public static MailStage After(IMailPiece piece, MailStage stage) => piece.OneWay && stage >= MailStage.DownToTown ? MailStage.Home : stage + 1;
 

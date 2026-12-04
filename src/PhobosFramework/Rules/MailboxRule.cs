@@ -30,6 +30,9 @@ public enum MailTelling
 /// <summary>What the limit needs to know of a kept message. <paramref name="Quiet"/>: it is in a folder that tells nobody (Framework 0.465.0).</summary>
 public readonly record struct MailKept(MailGrade Grade, bool Read, bool Pinned, long At, bool Quiet = false);
 
+/// <summary>What tells a message from a copy of it. <paramref name="Same"/>: everything two copies share, in one text; "" for one that is never taken for a copy.</summary>
+public readonly record struct MailCopy(string Same, bool Read, bool Pinned);
+
 /// <summary>
 /// The mailbox's rules (Framework 0.439.0; docs/development/radio-mail.md, "How it tells you" and "How much is kept"): how a grade tells the player, what goes first
 /// when the mailbox is full, and which of two pieces goes on the air first. Game-free.
@@ -93,6 +96,22 @@ public static class MailboxRule
 
     /// <summary>Whether a new message is taken in once all that may go has gone: a routine one only where there is room, any other always.</summary>
     public static bool Takes(MailGrade grade, int left, int most) => grade != MailGrade.Routine || left < Math.Max(1, most);
+
+    /// <summary>
+    /// Which messages are copies that may go (Framework 0.465.1): of each that came more than once, all but one. The one that stays is pinned if any is, else read if any is,
+    /// else the first. A pinned one never goes.
+    /// </summary>
+    public static List<int> Copies(IReadOnlyList<MailCopy> kept)
+    {
+        static int Worth(MailCopy copy) => copy.Pinned ? 2 : copy.Read ? 1 : 0;
+        var stays = new Dictionary<string, int>();
+        for (int i = 0; i < kept.Count; i++)
+            if (kept[i].Same.Length > 0 && (!stays.TryGetValue(kept[i].Same, out int best) || Worth(kept[i]) > Worth(kept[best]))) stays[kept[i].Same] = i;
+        var go = new List<int>();
+        for (int i = 0; i < kept.Count; i++)
+            if (kept[i].Same.Length > 0 && !kept[i].Pinned && stays[kept[i].Same] != i) go.Add(i);
+        return go;
+    }
 
     /// <summary>Where a piece joins those waiting to go: behind all of its own grade and above, before the rest.</summary>
     public static int PlaceOf(IReadOnlyList<MailGrade> waiting, MailGrade grade)

@@ -760,7 +760,6 @@ public static class SatelliteMail
     // ---- Moving ----
 
     static readonly Dictionary<(int Satellite, PlanetTile Tile), MailLink> links = new();
-    static readonly List<SatelliteMailItem> finished = new();
     static readonly MailLink NoLink = new();
 
     /// <summary>Moves every piece on to now. Called every <see cref="LookTicks"/>.</summary>
@@ -791,7 +790,8 @@ public static class SatelliteMail
         foreach (SatelliteMailItem item in items)
         {
             Map? home = item.HomeMap;
-            if (MailSteps.Goes(item, home)) continue;
+            // One whose last step has brought it home has nothing more to do here but be opened, below.
+            if (MailSteps.Goes(item, home) || item.Stage == MailStage.Home) continue;
             MailStage before = item.Stage;
             if (item.otherHome != null && home != null && ByMicrowave(item, home) is { } way)
             {
@@ -829,14 +829,40 @@ public static class SatelliteMail
     /// <summary>A piece has changed how it goes or where it is: whoever shows it reads it again.</summary>
     internal static void Changed() => Version++;
 
+    /// <summary>
+    /// Opens what is home, each piece once. One that fails to open is lost, and holds up and repeats none of the others (Radio 0.220.1: before, an error in one letter kept
+    /// all those behind it waiting, and each came as often as it had waited).
+    /// </summary>
     static void LetGoOfFinished()
     {
-        foreach (SatelliteMailItem item in finished)
+        foreach (SatelliteMailItem item in MailRule.TakeHome(items))
         {
-            items.Remove(item);
-            Arrived(item);
+            Version++;
+            try
+            {
+                Arrived(item);
+            }
+            catch (System.Exception error)
+            {
+                Spoilt(item, error);
+            }
         }
-        finished.Clear();
+    }
+
+    /// <summary>A piece came home and could not be opened, through a fault of ours or another mod's: it counts as lost, so whoever waits for it stops, and it can be asked for again.</summary>
+    static void Spoilt(SatelliteMailItem item, System.Exception error)
+    {
+        RadioMod.Logger.Error("Mail from " + item.townName + " (" + (item.def?.defName ?? "?") + ") could not be opened and is lost; the rest of the mail goes on.", error);
+        turns.RemoveAll(turn => SameTurn(turn, item.def, item.Far));
+        Messages.Message("PhobosRadioMail_Spoilt".Translate((item.def?.label ?? "?").Named("KIND"), item.townName.Named("TOWN")).Resolve(), MessageTypeDefOf.NegativeEvent, historical: false);
+        try
+        {
+            item.def?.Worker.Lost(item);
+        }
+        catch (System.Exception second)
+        {
+            RadioMod.Logger.Error("What waited for that mail could not be told that it is lost.", second);
+        }
     }
 
     /// <summary>
@@ -909,12 +935,11 @@ public static class SatelliteMail
     static void NoteChannel(RelayNode end, DataRoom room, string other) => DataChannels.Note(end.End.Thing, DataChannels.WidthHz(end.End.Thing), room,
         "PhobosRadioHomes_CrossingChannel".Translate(other.Named("HOME")).Resolve());
 
-    /// <summary>What a piece's new stage brings: at the other home, what was sent there; at this one, that it is done.</summary>
+    /// <summary>What a piece's new stage brings at the other home: what was sent there. One that is home is opened at the end of the look (<see cref="LetGoOfFinished"/>).</summary>
     internal static void Came(SatelliteMailItem item, MailStage before)
     {
         if (item.Stage != before) Version++;
         if (item.otherHome != null && before < MailStage.Answering && item.Stage >= MailStage.Answering && item.FarMap is { } there) Reached(item, there);
-        if (item.Stage == MailStage.Home) finished.Add(item);
     }
 
     static void Reached(SatelliteMailItem item, Map there)

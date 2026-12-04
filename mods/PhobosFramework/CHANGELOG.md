@@ -20,6 +20,18 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.465.1] - 2026-12-05 - Draft
+
+Copies of letters are cleared from the mail. Not yet tested in game (row 1881). No setting is new.
+
+### Fixed
+
+- **Copies of a letter go when a save is loaded.** D'thorga Radio Framework before 0.220.1 could bring one letter dozens of times. One of each stays: a pinned one first, then one you have read. Pinned letters never go, and the game's log says how many went.
+
+### Save compatibility
+
+- **Safe for any save.** A mailbox without copies is left as it is.
+
 ## [0.465.0] - 2026-12-05 - Draft
 
 Folders for the mail, for D'thorga Radio Framework 0.220.0. Nothing in play changes by itself. No setting is new.

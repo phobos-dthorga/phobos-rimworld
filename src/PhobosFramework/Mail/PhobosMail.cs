@@ -65,6 +65,34 @@ public static class PhobosMail
 
     static void Changed() => Version++;
 
+    /// <summary>
+    /// Throws away copies that older versions put here (Framework 0.465.1): mail by radio could come many times over before Radio 0.220.1. Once for each game, when it is
+    /// loaded; a mailbox without copies is left as it is.
+    /// </summary>
+    internal static void DropCopies()
+    {
+        if (messages.Count < 2) return;
+        List<int> go = MailboxRule.Copies(messages.ConvertAll(static message => new MailCopy(SameOf(message), message.read, message.pinned)));
+        if (go.Count == 0) return;
+        var gone = go.Select(static index => messages[index]).ToHashSet();
+        messages.RemoveAll(gone.Contains);
+        foreach (PhobosMessage message in gone) Letter_PhobosMail.Drop(message);
+        Changed();
+        FrameworkMod.Logger.Info("Threw away " + gone.Count + " copies of letters that had come more than once; " + messages.Count + " letters are kept.");
+    }
+
+    /// <summary>
+    /// Everything two copies of one letter share; "" for one with no postmarks, which nothing carried here. They were written and came in the same ticks, about the same, with
+    /// the same thing or quest. Their words may differ, as each opening chose its greeting again; only among the colony's own reports, where one tick may bring several, do the words count.
+    /// </summary>
+    static string SameOf(PhobosMessage message)
+    {
+        if (message.marks.Count < 2) return "";
+        bool ours = SenderOf(message.sender) is { ours: true };
+        return string.Join("\n", message.sender, message.kind?.defName, message.home?.ID, message.arrivedAt, message.subject, message.data, message.thing?.ThingID,
+            string.Join(";", message.marks.Select(static mark => mark.place + "@" + mark.at)), ours ? message.words : "");
+    }
+
     // ---- Coming in ----
 
     /// <summary>
@@ -369,11 +397,14 @@ public static class PhobosMail
     }
 }
 
-/// <summary>Saves the colony's mail (Framework 0.439.0). Nothing is done in play.</summary>
+/// <summary>Saves the colony's mail (Framework 0.439.0), and tidies an older save's once. Nothing is done in play.</summary>
 public sealed class GameComponent_PhobosMail : GameComponent
 {
     // Made once for each game, new or loaded: nothing of another game's mail stays, even in a save from before this existed.
     public GameComponent_PhobosMail(Game game) => PhobosMail.Clear();
 
     public override void ExposeData() => PhobosMail.ExposeData();
+
+    // Only now is everything loaded that a letter refers to.
+    public override void FinalizeInit() => PhobosMail.DropCopies();
 }
