@@ -1,0 +1,51 @@
+{
+  "file": "radioisotope-large-1.png",
+  "sha256": "3bf7971b8a4eef9da14a74c04e67a7b4faaff2e842f31d91dbe8b8991f068880",
+  "date": "2026-12-04T18:14:52",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a large sealed heat generator, seen from straight above. Image 1 is our approved machine stand from the same game: match its camera, outline weight, shading and finish only; draw a completely different machine.\n\nSquare canvas, plain pure white background, the object filling about 92 percent of it, squarish. THREE dominant shapes: (1) two identical long thick cylinders lying side by side, each running from near the top of the canvas to near the bottom, seen from above. Each is dark gunmetal steel with a bolted round end cap at both ends, a narrow warm copper band near each end, and a full-length row of flat pale aluminium cooling fins sticking out to its left and to its right, evenly spaced like the teeth of a comb, with clear dark gaps between them. (2) A heavy olive-green steel skid frame under both cylinders, its straight rails showing along all four edges, with a sturdy lifting eye at each corner. (3) At the bottom edge, in the middle between the two cylinders, a square olive-green power box with a flat bolted lid and two short thick black cable sockets at its lower edge.\n\nMaterials: gunmetal steel, pale aluminium, warm copper, worn olive-green paint, and one narrow faded safety-yellow band painted round the middle of each cylinder.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn small.\n\nNo glow, steam, flame, people, text, letters, numbers, warning signs, logos, dials, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-framework/requests/radioisotope-generators-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1005,
+    "input_tokens_details": {
+      "image_tokens": 576,
+      "text_tokens": 429
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2761
+  },
+  "cost_usd": 0.0594,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 32.5,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishStand.png",
+      "sha256": "291e2a747e1e8084c345a096287ed98103c8bc2a7a1b4b92fd7b645120445831",
+      "role": "our approved outdoor machine stand from the same game, seen from above: match its camera, outline weight, shading and finish only; do not copy its shape"
+    }
+  ]
+}
