@@ -42,7 +42,7 @@ this work, listed at the end; **[W]** worked out here; **[C]** general knowledge
 
 ## The ties, as built (Radio Framework 0.195.0, 4 Dec 2026)
 
-**The owner's go, 4 Dec 2026**: "go ahead with the remaining mod ties too". All of them are in but Save Our Ship 2, which has no version for 1.7. **Not yet tested in game**: rows 1471 to 1481.
+**The owner's go, 4 Dec 2026**: "go ahead with the remaining mod ties too". All of them are in but Save Our Ship 2. **It was left out by mistake**: only its Steam version was looked at, which stops at 1.6. Its maintained version on GitHub (`Bqr1s/SaveOurShip2`, the same packageId) has a 1.7 build, and its README says that it works on 1.7 and that the Steam one does not. It waits for the owner's word. **Not yet tested in game**: rows 1471 to 1481.
 
 **How each is built.** Found by name, through `OptionalTie`: without the other mod it costs one check of a flag. With a version that lacks what the tie uses, or one that throws, the log says so once and that tie stays off until the game is started again; the telescopes go on. No assembly is linked. What is only data sits in three folders of the mod, loaded with the mod they are for.
 
@@ -245,7 +245,7 @@ Found by a research agent on 4 Dec 2026, from installed Defs, decompiled code an
 | **RimTalk** (1.7) | A public way to add to what colonists talk about [source] | They talk about last night's signal |
 | **Vanilla Achievements Expanded** (1.7) | Achievements in XML [source] | "First pulsar", "It was the oven" |
 | **Vanilla Books Expanded** (1.7) | Newspapers [source] | Your find is in the paper. Its players report errors reading them, so last |
-| **Save Our Ship 2** (1.6 only today) | Maydays and ships in orbit [source] | Heard first by the dish. **Waits for its 1.7** |
+| **Save Our Ship 2** (1.7 on GitHub only, `Bqr1s/SaveOurShip2`; Steam's stops at 1.6; looked at again 4 Dec 2026) | Maydays, derelicts and ships in orbit [source] | Heard first by the dish. **Not built yet**: it was first put down as waiting for its 1.7 |
 
 ### What to be careful of
 
