@@ -1,0 +1,51 @@
+{
+  "file": "harbour-post-steel-2.png",
+  "sha256": "980667b7e3451cc70c8758c56fd777862128e571f21c9a1c66b53987b842129f",
+  "date": "2026-12-04T20:01:10",
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, exactly as Image 1 is drawn and as the game RimWorld draws its standing lamps and signs: the object stands upright, its foot at the BOTTOM of the canvas and its top towards the TOP, facing us squarely. No isometric angle, no tilt, left and right symmetrical in view.\n\nCreate an ORIGINAL game building sprite of a modern steel double bollard with a service pedestal. Image 1 is our approved mast from the same game: match its camera, outline weight, shading and finish only; draw a completely different object.\n\nSquare canvas, plain pure white background, the object centred and filling about 88 percent of it. Two short thick round steel posts side by side on one heavy rectangular steel base plate with large bolts, each post with a flat wider cap. Between and just behind them stands a slim upright service box a little taller than the posts, with a covered power socket and one hose coupling on its front. Paint: grey-blue steel, with one muted orange band round each post and a muted orange lid on the service box; base plate bare dark steel.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals, birds or boats. No water, planks, ground or shadow outside the object.",
+  "seed": 2,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-vehicles/requests/harbour-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1041,
+    "input_tokens_details": {
+      "image_tokens": 704,
+      "text_tokens": 337
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2797
+  },
+  "cost_usd": 0.06,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 29.6,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Mast.png",
+      "sha256": "bd538397cac78e79d5c6897307349910f249fdeca835e425794503268d867bb6",
+      "role": "our approved radio mast from the same game: match its camera, outline weight, shading and finish; do not copy its shape"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "file": "harbour-fender-iron-1.png",
+  "sha256": "cb70b30fd3c2d904e73b581f64c030188032c74adc2b794c3b0300b4bfc9566a",
+  "date": "2026-12-04T20:01:59",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite of old tyres hung as boat fenders along the edge of a jetty, seen from straight above. Image 1 is our approved bench from the same game: match its camera, outline weight, shading and finish only; draw a completely different object.\n\nWide canvas, plain pure white background, the object filling about 92 percent of the width and 70 percent of the height. THREE worn black truck tyres hang side by side against a wall, so from straight above we see only their tread from the top: three equal wide rounded black blocks in a row, each with large simple tread grooves across it and a scuffed grey middle. One short thick chain runs up from each to the top edge of the object.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals, birds or boats. No water, planks, ground or shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1536,
+    512
+  ],
+  "request_file": "assets/phobos-vehicles/requests/harbour-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 633,
+    "input_tokens_details": {
+      "image_tokens": 336,
+      "text_tokens": 297
+    },
+    "output_tokens": 535,
+    "output_tokens_details": {
+      "image_tokens": 535,
+      "text_tokens": 0
+    },
+    "total_tokens": 1168
+  },
+  "cost_usd": 0.0202,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1536x512",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    512
+  ],
+  "seconds": 15.9,
+  "references": [
+    {
+      "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Stations/PartsBench.png",
+      "sha256": "67ac7e90566d266295400f8684a770a990aed414645bf3c1335efe2251f28785",
+      "role": "our approved vehicle parts bench from the same game, seen from straight above: match its camera, outline weight, shading and finish; do not copy its shape or contents"
+    }
+  ]
+}
