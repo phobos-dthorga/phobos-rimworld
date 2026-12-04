@@ -432,8 +432,8 @@ public class RadioRulesDef : Def
     public float radioTraderGoodwillClean = 10f;
     /// <summary>Military aid asked for over a clean line costs this much goodwill (B2), where the console takes 25.</summary>
     public float radioAidGoodwillClean = 20f;
-    /// <summary>An allied supply drop asked for over a clean line costs this much goodwill (Radio 0.54.0), where the console takes 15.</summary>
-    public float radioSupplyGoodwillClean = 10f;
+    /// <summary>The share of the console's price that anything a faction sends costs over a clean line (Radio 0.204.0): a supply drop 10 goodwill where the console takes 15, as from 0.54.0.</summary>
+    public float radioDispatchCleanShare = 2f / 3f;
     /// <summary>The chance a request over a marginal line is misheard, the goodwill spent (the owner's card: one in four).</summary>
     public float radioMishearChance = 0.25f;
     // Voice by the words that get through (Radio 0.177.0; docs/development/radio-data-links.md, slice 7 part 3), asked only while data links run as clear as

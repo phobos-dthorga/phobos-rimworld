@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- What a faction is told of a vehicle that cannot go on (Framework 0.452.0): why, a whole sentence each, beside the vehicle systems' own reasons. -->
+  <PhobosDispatch_VehicleFuel>It has no {FUEL} to go on.</PhobosDispatch_VehicleFuel>
+  <PhobosDispatch_VehiclePart>The {PART} is destroyed.</PhobosDispatch_VehiclePart>
+  <PhobosDispatch_VehicleCannotFly>It is too damaged to fly.</PhobosDispatch_VehicleCannotFly>
+  <PhobosDispatch_VehicleBattery>The battery is too weak to start the engine: it still needs a jump-start or a charge.</PhobosDispatch_VehicleBattery>
+</LanguageData>

@@ -153,8 +153,11 @@ a save does not hold, for phobos-modkit's mood report. It runs while the game wr
   plain data to whatever shows them; `GameComponent_PhobosDispatches` keeps the orders on their way, looks at them every 250 ticks, and has the
   first `PhobosCourierDef` that can go there bring the goods. A target is looked for on arrival, so a gravship is followed. The design is
   [dispatches](../faction-dispatches.md).
+- **`DispatchTalk`** (0.453.0) lays the pages out in a negotiation window: as it is for the comms console, and with the line's prices, favours and the
+  reading back for a radio call (the Radio Framework's `RadioDispatchTalk`).
 - **Help with a breakdown** (0.449.0) is a dispatch whose goods are worked out: each `PhobosTroubleSourceDef` says which of the player's things
-  cannot go on and what they lack (`DispatchTroubles`), asked only as a call opens. The gravship's is in the core.
+  cannot go on and what they lack (`DispatchTroubles`), asked only as a call opens. The gravship's is in the core;
+  the vehicles' (0.452.0) reads `VehicleStoppage`: every refusal to start, move or take off now in force, what puts each right, and the destroyed parts.
 - **`JobWait`**: a wait inside a colonist's job as the game's bar at any zoom and a job line with the time left; the share never falls (`WaitRule`).
 - **`MapProgressBar`**: the game's own work bar for work with no pawn's job to carry it (a tank filling, a load tipped), drawn
   directly at the same size and colours, only at the closest zoom and never in screenshot mode. `IDrawsOwnWorkBar` marks a job

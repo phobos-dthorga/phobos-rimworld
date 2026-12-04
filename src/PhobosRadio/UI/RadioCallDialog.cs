@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Dispatches;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -16,7 +17,7 @@ public static class RadioCallDialog
 {
     /// <summary>
     /// What a tie-in adds to the call (Radio 0.54.0): an option for this colonist, faction and line, or null; given the call's own root
-    /// to return to. The vehicles tie-in adds the allied supply drop.
+    /// to return to. What a faction sends needs none of this: a dispatch of D'thorga Framework's is on every call by itself (0.204.0).
     /// </summary>
     public delegate DiaOption? CallOption(Pawn negotiator, Faction faction, FactionDoctorLink link, System.Func<DiaNode> back);
 
@@ -64,6 +65,9 @@ public static class RadioCallDialog
             root.options.Add(TraderOption(negotiator, map, faction, link));
             root.options.Add(AidOption(negotiator, map, faction, link));
         }
+        // Radio 0.204.0: what they would send, by digital too, as a list suits a text line well; with no colony, help for something stuck all the same.
+        var talk = new RadioDispatchTalk(negotiator, faction, link, () => Root(negotiator, faction, link));
+        foreach (DispatchPage page in RadioDispatches.Pages(negotiator, faction, link)) root.options.Add(talk.Option(page));
         root.options.Add(CheckInOption(negotiator, faction, link));
         // Radio 0.138.0 (HP2): a regular call from a colony with stations; a caller on the road has none to take it, nor has one at a
         // vehicle's radio (0.139.0), which drives away.
@@ -169,7 +173,7 @@ public static class RadioCallDialog
     {
         string text = "PhobosRadioSpeech_Greeting".Translate(SpeechLines.InHundred(link.MarginDb).Named("WORDS")).Resolve();
         float chance = (float)SpeechLines.MishearChance(link);
-        return chance < 0.01f ? text : text + " " + "PhobosRadioSpeech_Misheard".Translate(Percent(chance).Named("CHANCE")).Resolve();
+        return chance < SpeechLines.WorthSaying ? text : text + " " + "PhobosRadioSpeech_Misheard".Translate(Percent(chance).Named("CHANCE")).Resolve();
     }
 
     static string Percent(float share) => (share * 100f).ToString("0") + "%";

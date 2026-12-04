@@ -7,7 +7,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.451.0, built 5 December 2026 for House D'thorga. **Partly tested in game:** the owner has seen the gas layer and supplied
+Version 0.453.0, built 5 December 2026 for House D'thorga. **Partly tested in game:** the owner has seen the gas layer and supplied
 oxygen working (5 November 2026) and a handful of vehicle features (listed at the end of each [vehicle chapter](../../docs/player-guide/vehicle-systems.md)).
 **Everything else, the health layer and most of the vehicle systems included, is not yet tested in game.**
 
@@ -125,7 +125,7 @@ offers to restart). RimWorld saves only what you change.
 | General | Lights go dark in empty rooms; Animals turn the lights on (under the one above) | An indoor light is lit only while someone awake is in its room; outdoor lights and sun lamps are left alone. With the second, animals count too | On; Off |
 | General | Workbenches, research benches and televisions; Turrets, hydroponics and monitors; Powered doors (under the one above) | One switch for each kind. A turret on standby still fires and a door still opens at once | On |
 | General | Power on standby (under the one above) | How much of its full power an idle building draws: 0%, 5%, 10%, 20% or 30% | 10% |
-| General | Other factions can be asked to help with a breakdown | When something of yours is stuck, such as a gravship with no fuel, a friendly faction can be asked on a call to bring what it lacks, for goodwill, with the price shown first. Off: the offer does not appear; help on its way still comes | On |
+| General | Other factions can be asked to help with a breakdown | When something of yours is stuck, such as a gravship with no fuel or a vehicle with a destroyed engine, a friendly faction can be asked on a call to bring what it lacks, for goodwill, with the price shown first. Off: the offer does not appear; help on its way still comes | On |
 | General | Parts of working machines wear | The parts of a lime kiln, a hydrogen cell and the like wear as they work, catalysts age and the machine's adjustment drifts, for builders and researchers to see to. Off: none of it happens. Shown while a mod has such a machine | On |
 | General | How fast they wear (under the one above) | Slow (half), normal or fast (twice) | Normal |
 | General | Rain soaks open fields | Rain wets the soil crops grow in outdoors within the hour, as it wets the ground under vehicles, and wet soil only ever helps crops. With Dubs Bad Hygiene it fills Dubs' own irrigation (needs its Rain irrigation option on), which Dubs dries; without it, soaked open ground is up to 1.8 times as fertile, falling back as the ground dries. Changes at once | Off |

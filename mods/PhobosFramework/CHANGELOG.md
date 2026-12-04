@@ -20,6 +20,33 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.453.0] - 2026-12-05 - Draft
+
+The ground for asking by radio (D'thorga Radio Framework 0.204.0) for what other factions send. Not yet tested in game (rows 731 and 1621 to 1625 of the test pass). **No setting is new or changed.**
+
+### Changed
+
+- **The comms console's call is up to date after you ask for something**: what was just asked for is greyed out at once, with its reason.
+
+### For modders
+
+- **A way of asking of your own**: DispatchTalk lays the offers out in the game's negotiation window, with your prices and your lines. DispatchWorker.Misheard says what somebody on a bad line takes down instead. See docs/framework-modding.md.
+- **A favour can pay for a dispatch**, and is given back through FactionThanks.GiveBack when it never arrives.
+
+## [0.452.0] - 2026-12-05 - Draft
+
+A faction can bring parts and fuel to a vehicle, an aircraft or a convoy that is stuck, as it does for a gravship. Not yet tested in game (rows 1615 to 1620 of the test pass). **No setting is new**: it goes with **Other factions can be asked to help with a breakdown** (General page), whose text now names vehicles.
+
+### Added
+
+- **Ask for help with a stuck vehicle or aircraft**, at any comms console: one that cannot start, move or take off. They bring what its destroyed parts cost to replace, what a service needs where that is what stops it, and half a tank of fuel for a dry one. Parts already aboard are left out, and so are parts lying on that map.
+- **Help reaches a convoy on the road too**, with no map open: the goods go straight into what the convoy carries, and its people can repair there.
+- **An aircraft with a tenth of a tank or less counts as out of fuel.**
+- **A battery too weak to start the engine is named as beyond them**: it still needs a jump-start or a charge. With nothing else wrong there is nothing to bring, so there is no offer.
+
+### For modders
+
+- **A way to bring goods can go to a convoy on the road**: road on a PhobosCourierDef. See docs/framework-modding.md.
 ## [0.451.0] - 2026-12-05 - Draft
 
 The weather a few days ahead, told with honest odds. It is the working half of D'thorga Weather, a small mod to come: until that mod's two instruments are there, **nothing here shows or runs in your game**. Not yet tested in game (rows 1641 to 1645 of the test pass). **Two settings are new**, and show only with such an instrument in the game: **Weather card** (top right to start) and **Warn of frost** (on to start), both on the General page under **Weather station**.

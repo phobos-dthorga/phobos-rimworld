@@ -1,6 +1,6 @@
 # Dispatches: help and goods sent by another faction (4 Dec 2026)
 
-**Status (5 Dec 2026):** designed, with the owner's answers in; being built in the [order below](#the-order-it-is-built-in). The call that shows what it waits for (FD1) is built in Radio Framework 0.200.2, not yet tested in game. The core and supply drops on it (FD2 to FD4, FD6, FD7) are built in Framework 0.448.0, not yet tested in game (rows 543 and 1603 to 1607). Parts and fuel for a grounded gravship (FD5, and FD8 for gravships) are built in Framework 0.449.0, not yet tested in game (rows 1608 to 1614). Of the rest, only what the order marks as built is in a mod.
+**Status (5 Dec 2026):** designed, with the owner's answers in; being built in the [order below](#the-order-it-is-built-in). The call that shows what it waits for (FD1) is built in Radio Framework 0.200.2, not yet tested in game. The core and supply drops on it (FD2 to FD4, FD6, FD7) are built in Framework 0.448.0, not yet tested in game (rows 543 and 1603 to 1607). Parts and fuel for a grounded gravship (FD5, and FD8 for gravships) are built in Framework 0.449.0, not yet tested in game (rows 1608 to 1614). The same for vehicles, aircraft and convoys (FD8) is built in Framework 0.452.0, not yet tested in game (rows 1615 to 1620). Asking by radio (FD9) is built in Radio Framework 0.204.0 with Framework 0.453.0, not yet tested in game (rows 731 and 1621 to 1625). Of the rest, only what the order marks as built is in a mod.
 
 **Where it came from.** A colonist beside a broken-down Hind looked stuck on the radio. He was keying a call by Morse, and nothing showed it. The owner then asked: "when you have a broken down vehicle, aircraft, etc. and no option for fixing it any other way and therefore getting back home, is that you request help from a friendly faction for maybe at the cost of some goodwill", who "come in with their own vehicle, aircraft, etc. with the needed replacement parts that have been communicated over said radio line, and either you or the friendly then does the fix". [O]
 
@@ -45,8 +45,8 @@
 | FD5 | **What is wrong, and what would it take** (`DispatchTrouble`): goods, tasks, hours, and what is beyond help. A mod adds a source for its own things (`PhobosTroubleSourceDef`) | [A] **Built**, 0.449.0, for goods and what is beyond help |
 | FD6 | **Couriers, in order of preference** (`PhobosCourierDef`): our aircraft, the game's shuttle, unseen parachutes, the game's drop pods, on foot. Each says where it can go and whether it carries goods, people or both | [A] **Built**, 0.448.0, for goods: our aircraft, parachutes, drop pods |
 | FD7 | **Supply drops become a dispatch.** The same offer, price and goods, on the new core. Players without Vehicle Framework get them too, by drop pods | [A] **Built**, 0.448.0 |
-| FD8 | **The rescue by parts**: gravships first, then vehicles, aircraft and convoys | [O] **Built** for gravships, 0.449.0 |
-| FD9 | **By radio**: the line's price, mishearing, favours | [O] |
+| FD8 | **The rescue by parts**: gravships first, then vehicles, aircraft and convoys | [O] **Built**: gravships 0.449.0, the rest 0.452.0 |
+| FD9 | **By radio**: the line's price, mishearing, favours | [O] **Built**, Radio 0.204.0 |
 | FD10 | **The visitor**: a mechanic who gets out, walks over, works through the tasks and leaves. Any dispatch with tasks uses the same behaviour | [O] |
 | FD11 | **Danger** (`PlaceDanger`): how dangerous a spot is *for a given faction*. A plain question any feature may ask | [O, A] |
 | FD12 | **Work for a convoy with no map**: a halt on the road, repairs finishing one by one | [A] |
@@ -68,6 +68,16 @@
 3. By radio they read the list back as they heard it. On a faint voice line one item may be wrong. Morse, digital lines and the console never mishear.
 4. They arrive after the flight. A letter says what came, or what went wrong.
 
+**By radio, as built in Radio 0.204.0 with Framework 0.453.0** [A, for the owner to revise]:
+
+- **Every kind of dispatch is on a radio call**, by voice, Morse and digital, with no code of the radio's own for any one of them (`RadioDispatches`). Another mod's kind is there as well.
+- **They read back only where words can go astray**: a voice line on which a request is misheard one time in a hundred or more. The same chance decides whether this list is wrong. **A supply drop is read back as well**, where before its goodwill was lost. Traders and soldiers keep the old rule.
+- **What can be wrong**: a supply drop becomes another load; a list loses one thing, or has half of it. The only thing on a list is never lost. The price goes by what they wrote down.
+- **You may have it said again as often as you like**, for nothing: what a weak line costs is your attention. Nothing is paid until you say yes.
+- **A favour** is a second line under each offer: it pays up to 12 and is used up whole. If they find nobody to bring it to, what it paid is remembered again, by the same share as goodwill returns.
+- **A caller with no colony** can still ask for help with something stuck, but not for supplies.
+- **It leans on relays** only as every call does: a town they bring into reach can be asked ([relays](radio-advice-and-relays.md#relays)).
+
 ### What they bring for a vehicle or an aircraft
 
 | Cause | What comes | Who can fix it |
@@ -79,6 +89,16 @@
 | Needs a tuning rig | The parts; the rest is named as beyond them | Nobody in the field |
 
 Fittings and services that don't stop it are left out. With "destroyed parts need supplies" off, destroyed parts are work only. A vehicle without our systems gets fuel, and repair of its own broken movement parts.
+
+**As built in 0.452.0** [A, for the owner to revise]:
+
+- **What stops it is asked of what stops it** (`VehicleStoppage`): each stage of our systems that refuses a start, a move or a take-off, damage that stops it, no flight speed left, and the tank.
+- **For a refusal, the cheapest service that puts that figure back.** A blocked fuel filter can be rinsed with nothing, so nothing is brought for it.
+- **With it come the destroyed parts that have a job in its machinery**, and any that move it or fly it. What nothing stops is never asked about.
+- **An aircraft with a tenth of a tank or less counts as dry.**
+- **Vehicle Framework's own refusals that damage can cause** are no speed on the ground and no flight speed [C]; both are read. Too heavy, roofed over and too few crew are not breakdowns.
+- **A vehicle without our systems** is brought fuel only: its repair costs nothing, so there is nothing to bring.
+- **What the parts are worth** [C]: a gas turbine 1,550 silver (31 goodwill), a piston engine 420, a reduction gearbox 570, a flight computer 385. The cap of 40 is reached only by two turbines, so it stands.
 
 ### What they bring for a gravship
 
@@ -177,17 +197,16 @@ The rescuers' aircraft is another faction's vehicle, crewed by its people, as a 
 | 2 | This record | Written 4 Dec 2026 |
 | 3 | The core, with supply drops moved onto it (FD2 to FD4, FD6, FD7) | Built, Framework 0.448.0 |
 | 4 | Rescue by parts, for gravships (FD5, FD8), and the first setting | Built, Framework 0.449.0 |
-| 5 | Rescue by parts, for vehicles, aircraft and convoys (FD8) | Next |
-| 6 | By radio (FD9), and the player guide | |
-| 7 | The visitor and danger (FD10, FD11), and the second setting | |
+| 5 | Rescue by parts, for vehicles, aircraft and convoys (FD8) | Built, Framework 0.452.0 |
+| 6 | By radio (FD9), and the player guide | Built, Radio 0.204.0 with Framework 0.453.0 |
+| 7 | The visitor and danger (FD10, FD11), and the second setting | Next |
 | 8 | A convoy on the road (FD12), and the page for other modders | |
 
 ## Still to find out
 
 | Question | If the answer is bad |
 | --- | --- |
-| Which of the Hind's own refusals stop it from flying, beside our systems' | Read those as well |
-| What the part items are worth, so the price's cap is fair | The cap moves |
+| Whether a visiting mechanic's work needs the thing to be of their faction (FD10) | A job of our own, which does not ask |
 
 ## Related records
 

@@ -3273,6 +3273,22 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         return null;
     }
 
+    /// <summary>Every stage now in force that keeps the vehicle from starting, moving or, for an aircraft, taking off, with its reason (Framework 0.452.0: what a faction is asked to bring).</summary>
+    internal IEnumerable<(string reason, SystemContext context, StageSpec stage)> RefusalsInForce()
+    {
+        if (states == null || Vehicle.Faction != Faction.OfPlayer) yield break;
+        bool flies = Vehicle.CompVehicleLauncher != null;
+        foreach ((SystemContext context, StageSpec stage, string _) in StagesInForce())
+        {
+            foreach (VehicleSystemEffect effect in stage.effects)
+            {
+                if (!effect.Active(context)) continue;
+                string? reason = effect.DraftRefusal(context) ?? effect.MoveRefusal(context) ?? (flies ? (effect as Effect_RefuseLaunch)?.Standing(context) : null);
+                if (reason != null) yield return (reason, context, stage);
+            }
+        }
+    }
+
     string? FirstWorkTripRefusal()
     {
         // As FirstRefusal: only the player's vehicles, so another faction's are never held back.

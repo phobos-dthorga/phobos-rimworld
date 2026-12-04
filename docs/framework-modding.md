@@ -1185,7 +1185,7 @@ PhobosReports.AddStanding("my mod's kilns", home => KilnsOutOfLime(home).Select(
 
 ## What other factions send when asked (Framework 0.448.0)
 
-**A dispatch is one faction sending goods to a place.** A `PhobosDispatchDef` is a kind of dispatch. It shows on every comms console's call to a faction that is not hostile, refused with its reason where it does not apply. From `mods/PhobosFramework/Common/Defs/Phobos/Dispatches.xml`, trimmed to one choice:
+**A dispatch is one faction sending goods to a place.** A `PhobosDispatchDef` is a kind of dispatch. It shows on every comms console's call to a faction that is not hostile, and on a radio call with D'thorga Radio Framework (0.453.0), refused with its reason where it does not apply. From `mods/PhobosFramework/Common/Defs/Phobos/Dispatches.xml`, trimmed to one choice:
 
 ```xml
 <Phobos.Framework.Dispatches.PhobosDispatchDef>
@@ -1218,10 +1218,12 @@ PhobosReports.AddStanding("my mod's kilns", home => KilnsOutOfLime(home).Select(
 | From C# | What it does |
 | --- | --- |
 | `workerClass` on the Def | A `DispatchWorker` of yours that works out what to offer. Its `Page(ask)` gives the text, the refusal and the offers, or null to say nothing |
+| `DispatchWorker.Misheard(offer)` | What somebody on a bad line takes down instead (0.453.0). By default one thing on the list is lost or halved; `What(key, goods)` says it in words |
+| `DispatchTalk` | Lays the pages out in the game's negotiation window (0.453.0). Override `Price`, `Lines` or `Ask` for a way of asking of your own |
 | `DispatchOffers.For(ask)` | Every kind's page for a call, as plain data, to show in a window of your own |
-| `GameComponent_PhobosDispatches.Current.Ask(offer, goodwill)` | Takes an offer up: pays, and it is on its way. `goodwill` is your own price, or leave it out |
+| `GameComponent_PhobosDispatches.Current.Ask(offer, goodwill, favour)` | Takes an offer up: pays, and it is on its way. `goodwill` is your own price, or leave it out; `favour` is what something else paid besides, given back through `FactionThanks.GiveBack` if they never find the place |
 | `GameComponent_PhobosDispatches.Current.Add(order)` | Sends a `DispatchOrder` as it is, nothing asked or paid. **Neither its sender nor its receiver need be the player** |
-| `PhobosCourierDef` with a `DispatchCourier` worker | A way to bring goods, for every kind of dispatch: `order` (the lowest goes first), `ground`, `space`. `Refusal` says why not now, an empty text for a reason not worth saying |
+| `PhobosCourierDef` with a `DispatchCourier` worker | A way to bring goods, for every kind of dispatch: `order` (the lowest goes first), `ground`, `space`, and `road` (0.452.0) for a convoy with no map, whose `DispatchPlace` has a `Road` and no `Map`. `Refusal` says why not now, an empty text for a reason not worth saying |
 | `DispatchTarget` | Where it goes, found as it arrives. `DispatchTarget_Colony` follows a gravship, and `DispatchTarget_Thing` (0.449.0) any thing that can be referred to in a save; a class of yours can follow anything. It is saved with the order |
 | `DispatchAim.Register(at, hint)` | A marker of yours that goods should come down by, and how the player is told of it |
 

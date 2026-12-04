@@ -39,6 +39,20 @@ public static class DispatchRule
     public static int JourneyTicks(double tiles, int perTile, int least, int most) =>
         (int)Math.Clamp(SetOutTicks + Math.Max(0.0, tiles) * perTile, least, Math.Max(least, most));
 
+    /// <summary>
+    /// A list as somebody on a bad line takes it down (Framework 0.453.0): how many of each, one of them lost or halved, the two rolls from 0 to 1 saying which and how. The only thing on a
+    /// list is never lost, so a single item is always heard right.
+    /// </summary>
+    public static int[] Misheard(int[] counts, double which, double how)
+    {
+        var heard = (int[])counts.Clone();
+        if (counts.Length == 0) return heard;
+        int one = Math.Min(counts.Length - 1, (int)(Math.Clamp(which, 0.0, 1.0) * counts.Length));
+        bool halved = counts.Length == 1 || how < 0.5 && counts[one] > 1;
+        heard[one] = halved ? Math.Max(1, counts[one] / 2) : 0;
+        return heard;
+    }
+
     /// <summary>Whether they have waited long enough: <paramref name="since"/> is when the place was first not to be reached, or negative when it never was.</summary>
     public static bool GivesUp(int since, int now) => since >= 0 && (long)now - since >= PatienceTicks;
 }
