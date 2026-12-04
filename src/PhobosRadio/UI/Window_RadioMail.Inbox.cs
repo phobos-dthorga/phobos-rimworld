@@ -19,34 +19,64 @@ namespace Phobos.Radio.UI;
 /// </summary>
 public sealed partial class Window_RadioMail
 {
-    enum Only { All, Unread, Pinned }
+    /// <summary>The inbox's name, as saves and other mods know it (<see cref="PhobosLists"/>); its rows are <see cref="PhobosMessage"/>.</summary>
+    public const string InboxList = "PhobosRadio.Mail.Inbox";
 
-    const float RowHigh = 50f, ListWidth = 372f, ButtonHigh = 28f;
+    const float RowHigh = 50f, ListWidth = 372f, ButtonHigh = 28f, TickWide = 22f, ManyHigh = 24f;
     /// <summary>How long a letter must be on screen to count as read, in real seconds: longer than it takes to click past it.</summary>
     const float ReadSeconds = 0.6f;
-    const int ActionTicks = 120;
+    const int ActionTicks = 120, RowWordsTicks = 250;
 
-    readonly QuickSearchWidget search = new();
-    readonly List<PhobosMessage> rows = new();
+    /// <summary>What a row says, made once and kept until the mail changes: its names cut to fit, how long ago it came, and its marks with their widths.</summary>
+    sealed class RowWords
+    {
+        public string From = "", When = "", Subject = "";
+        public readonly List<(string text, Color colour, float wide)> Marks = new();
+    }
+
+    readonly List<PhobosMessage> letters = new();
+    readonly List<int> shownIds = new();
+    readonly ListTicks<int> ticks = new();
+    readonly Dictionary<int, RowWords> rowWords = new();
     readonly List<MailAction> actions = new();
-    string searched = "";
-    Only filter;
-    bool onlyHere;
-    int rowsVersion = -1, actionsTick = -99999;
+    readonly Func<PhobosMessage, bool> isOpen;
+    PhobosListBar<PhobosMessage>? inboxBar;
+    (string label, string tip, float wide)[]? manyWords;
+    string keptWords = "", manyCountWords = "";
+    int manyCount = -1, lettersVersion = -1, homesShown = -1, openShown, keptCount = -1, keptMost = -1, rowWordsTick = -99999, actionsTick = -99999;
+    float rowWordsWide;
     PhobosMessage? selected;
     float openedAt;
     Vector2 rowsScroll, paperScroll, noteScroll;
 
+    /// <summary>The letters in the list, in its order.</summary>
+    IReadOnlyList<PhobosMessage> Rows => InboxBar.Shown;
+
+    PhobosListBar<PhobosMessage> InboxBar => inboxBar ??= new PhobosListBar<PhobosMessage>(InboxList, new ListOrder<PhobosMessage>[]
+        {
+            new("date", "PhobosRadioList_ByDate".Translate(), static (a, b) => a.arrivedAt.CompareTo(b.arrivedAt), reversedFirst: true),
+            new("sender", "PhobosRadioList_BySender".Translate(), static (a, b) => string.Compare(a.from, b.from, StringComparison.CurrentCultureIgnoreCase)),
+            new("urgency", "PhobosRadioList_ByUrgency".Translate(), static (a, b) => a.grade.CompareTo(b.grade), reversedFirst: true),
+            new("size", "PhobosRadioList_BySize".Translate(), static (a, b) => a.kilobytes.CompareTo(b.kilobytes), reversedFirst: true),
+            new("unread", "PhobosRadioList_ByUnread".Translate(), static (a, b) => a.read.CompareTo(b.read)),
+        },
+        static (message, looked) => ListViewRule.Matches(looked, message.from, message.fromWhere, message.subject, message.words, message.homeName, message.kind?.label, MailRoutes.Text(message.marks)),
+        // Of two the chosen order calls equal: the newest first, and of two that came together the more urgent.
+        static (a, b) => b.arrivedAt != a.arrivedAt ? b.arrivedAt.CompareTo(a.arrivedAt) : b.grade.CompareTo(a.grade),
+        () => rowsScroll = Vector2.zero);
+
+    int RowOf(int id)
+    {
+        IReadOnlyList<PhobosMessage> rows = Rows;
+        for (int i = 0; i < rows.Count; i++)
+            if (rows[i].id == id) return i;
+        return -1;
+    }
+
     void Select(PhobosMessage message)
     {
-        if (!rows.Contains(message))
-        {
-            // It may be hidden by what was looked for before: the letter asked for comes first.
-            filter = Only.All;
-            onlyHere = false;
-            search.Reset();
-            rowsVersion = -1;
-        }
+        // It may be hidden by what was looked for before: the letter asked for comes first. What is ticked stays as the player set it, and the letter is shown all the same.
+        if (RowOf(message.id) < 0) InboxBar.ResetSearch();
         selected = message;
         openedAt = Time.realtimeSinceStartup;
         string way = message.marks.Count == 0 ? "none" : message.marks.Any(mark => mark.way is { high: true }) ? "high" : "ground";
@@ -55,30 +85,90 @@ public sealed partial class Window_RadioMail
         paperScroll = noteScroll = Vector2.zero;
         actionsTick = readTick = -99999;
         ReadInbox();
-        int row = rows.FindIndex(each => each.id == message.id);
+        int row = RowOf(message.id);
         if (row >= 0 && (row * RowHigh < rowsScroll.y || (row + 1) * RowHigh > rowsScroll.y + 300f)) rowsScroll.y = Mathf.Max(0f, (row - 2) * RowHigh);
     }
 
+    /// <summary>
+    /// The list, worked out again only when the mail, the search, the order or a tick changed (<see cref="PhobosListBar{T}"/>): asked every frame, it costs a few comparisons.
+    /// The letter that is open is shown whatever is ticked, so one opened from an alert is there, and one just read does not vanish from under the player.
+    /// </summary>
     void ReadInbox()
     {
-        string looked = search.filter.Text;
-        if (rowsVersion == PhobosMail.Version && searched == looked) return;
-        rowsVersion = PhobosMail.Version;
-        searched = looked;
-        rows.Clear();
-        foreach (PhobosMessage message in PhobosMail.Messages.Concat(RadioMail.OldLetters()))
+        PhobosListBar<PhobosMessage> bar = InboxBar;
+        int homesNow = 0;
+        foreach (Map each in Find.Maps)
+            if (each.IsPlayerHome) homesNow++;
+        if (lettersVersion != PhobosMail.Version || homesShown != homesNow)
         {
-            if (filter == Only.Unread && message.read && message != selected || filter == Only.Pinned && !message.pinned || onlyHere && message.home != home.Parent) continue;
-            if (looked.Length > 0 && !MailboxRule.Matches(looked, message.from, message.fromWhere, message.subject, message.words, message.homeName, message.kind?.label, MailRoutes.Text(message.marks))) continue;
-            rows.Add(message);
+            (lettersVersion, homesShown) = (PhobosMail.Version, homesNow);
+            letters.Clear();
+            letters.AddRange(PhobosMail.Messages);
+            // Old letters are made afresh each time: the one that is open is found again by its number.
+            letters.AddRange(RadioMail.OldLetters());
+            bar.SetFilters(InboxFilters(homesNow), "kind", "sender", "home");
         }
-        // The newest first; of two that came together, the more urgent.
-        rows.SortByDescending(message => message.arrivedAt, message => (int)message.grade);
-        search.noResultsMatched = rows.Count == 0 && looked.Length > 0;
-        // Old letters are made afresh each time: the one that is open is found again by its number.
-        if (selected != null) selected = rows.FirstOrDefault(message => message.id == selected.id) ?? (PhobosMail.Messages.Contains(selected) ? selected : null);
-        if (selected != null && looked.Length > 0 && !rows.Contains(selected)) selected = null;
+        int open = selected?.id ?? 0;
+        if (open != openShown)
+        {
+            openShown = open;
+            bar.Stale();
+        }
+        if (!bar.Refresh(letters, lettersVersion, selected == null ? null : isOpen)) return;
+        rowWords.Clear();
+        shownIds.Clear();
+        foreach (PhobosMessage message in bar.Shown)
+            if (!RadioMail.IsOld(message)) shownIds.Add(message.id);
+        // A tick on a letter that is no longer shown goes, so nothing out of sight is ever thrown away.
+        ticks.KeepOnly(shownIds);
+        if (selected == null) return;
+        int row = RowOf(selected.id);
+        selected = row >= 0 ? bar.Shown[row] : bar.Looked.Length == 0 && PhobosMail.Messages.Contains(selected) ? selected : null;
     }
+
+    /// <summary>What can be ticked: each heading's ticks widen what is shown, and headings narrow each other. The kinds, senders and homes are those the mail holds now.</summary>
+    List<ListFilter<PhobosMessage>> InboxFilters(int homesNow)
+    {
+        var filters = new List<ListFilter<PhobosMessage>>();
+        string group = "PhobosRadioList_GroupRead".Translate();
+        filters.Add(new("read", group, "new", "PhobosRadioList_New".Translate(), static message => !message.read));
+        filters.Add(new("read", group, "read", "PhobosRadioList_Read".Translate(), static message => message.read));
+        group = "PhobosRadioList_GroupPinned".Translate();
+        filters.Add(new("pinned", group, "pinned", "PhobosRadioList_Pinned".Translate(), static message => message.pinned));
+        filters.Add(new("pinned", group, "loose", "PhobosRadioList_NotPinned".Translate(), static message => !message.pinned));
+        group = "PhobosRadioList_GroupUrgency".Translate();
+        foreach (MailGrade each in GradeSteps)
+        {
+            MailGrade grade = each;
+            filters.Add(new("urgency", group, grade.ToString(), GradeText(grade), message => message.grade == grade));
+        }
+        group = "PhobosRadioList_GroupFrom".Translate();
+        filters.Add(new("from", group, "known", "PhobosRadioList_Known".Translate(), static message => !Stranger(message)));
+        filters.Add(new("from", group, "stranger", "PhobosRadioList_Stranger".Translate(), static message => Stranger(message)));
+        group = "PhobosRadioList_GroupCode".Translate();
+        filters.Add(new("code", group, "sealed", "PhobosRadioList_Sealed".Translate(), static message => message.isSealed));
+        filters.Add(new("code", group, "plain", "PhobosRadioList_Plain".Translate(), static message => !message.isSealed));
+        if (homesNow > 1)
+        {
+            group = "PhobosRadioList_GroupHome".Translate();
+            foreach (Map each in Find.Maps)
+                if (each.IsPlayerHome && each.Parent is { } parent)
+                    filters.Add(new("home", group, "Place_" + parent.ID, parent.LabelCap, message => message.home == parent));
+        }
+        group = "PhobosRadioList_GroupKind".Translate();
+        foreach (PhobosMailKindDef kind in letters.Where(static message => message.kind != null).Select(static message => message.kind!).Distinct().OrderBy(static kind => kind.label))
+            filters.Add(new("kind", group, kind.defName, kind.LabelCap, message => message.kind == kind));
+        group = "PhobosRadioList_GroupSender".Translate();
+        foreach (IGrouping<string, PhobosMessage> sender in letters.Where(static message => message.sender.Length > 0).GroupBy(static message => message.sender).OrderBy(static sender => sender.First().from, StringComparer.CurrentCultureIgnoreCase))
+        {
+            string key = sender.Key;
+            filters.Add(new("sender", group, key, sender.First().from, message => message.sender == key));
+        }
+        return filters;
+    }
+
+    /// <summary>Whether a letter is the first from somebody the colony has not said it knows.</summary>
+    static bool Stranger(PhobosMessage message) => message.stranger && PhobosMail.SenderOf(message.sender) is { known: false };
 
     void Inbox(Rect rect)
     {
@@ -88,7 +178,7 @@ public sealed partial class Window_RadioMail
         if (selected == null)
         {
             using (new TextBlock(GameFont.Small, TextAnchor.MiddleCenter, Soft))
-                Widgets.Label(right.ContractedBy(40f), (PhobosMail.Messages.Count == 0 && rows.Count == 0 ? "PhobosRadioPost_Empty" : "PhobosRadioPost_PickOne").Translate());
+                Widgets.Label(right.ContractedBy(40f), (letters.Count == 0 ? "PhobosRadioPost_Empty" : "PhobosRadioPost_PickOne").Translate());
             return;
         }
         Letter(right, selected);
@@ -100,29 +190,28 @@ public sealed partial class Window_RadioMail
 
     void List(Rect rect)
     {
-        search.OnGUI(new Rect(rect.x, rect.y, rect.width, QuickSearchWidget.WidgetHeight), () => rowsScroll = Vector2.zero);
-        float y = rect.y + QuickSearchWidget.WidgetHeight + 4f, x = rect.x;
-        void Filter(Only which, string label)
-        {
-            if (PhobosRows.Toggle(new Rect(x, y, 76f, 22f), label, filter == which)) { filter = which; rowsVersion = -1; rowsScroll = Vector2.zero; }
-            x += 79f;
-        }
-        Filter(Only.All, "PhobosRadioPost_FilterAll".Translate());
-        Filter(Only.Unread, "PhobosRadioPost_FilterUnread".Translate());
-        Filter(Only.Pinned, "PhobosRadioPost_FilterPinned".Translate());
-        if (Find.Maps.Count(static each => each.IsPlayerHome) > 1
-            && PhobosRows.Switch(new Rect(x, y, rect.xMax - x, 22f), "PhobosRadioPost_FilterHere".Translate(), onlyHere, "PhobosRadioPost_FilterHereTip".Translate(home.Parent.LabelCap.Named("HOME"))))
-        {
-            onlyHere = !onlyHere;
-            rowsVersion = -1;
-        }
-        y += 27f;
+        PhobosListBar<PhobosMessage> bar = InboxBar;
+        float y = rect.y + bar.Draw(rect);
+        y = Many(new Rect(rect.x, y, rect.width, ManyHigh));
+        IReadOnlyList<PhobosMessage> rows = bar.Shown;
         var foot = new Rect(rect.x, rect.yMax - 18f, rect.width, 18f);
-        using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, Soft))
-            Widgets.Label(foot, "PhobosRadioPost_Kept".Translate(PhobosMail.Messages.Count.ToString("N0").Named("COUNT"), Phobos.Framework.FrameworkMod.Settings.mostMailKept.ToString("N0").Named("MOST")));
-        TooltipHandler.TipRegion(foot, "PhobosRadioPost_KeptTip".Translate());
+        int most = Phobos.Framework.FrameworkMod.Settings.mostMailKept;
+        if (keptCount != PhobosMail.Messages.Count || keptMost != most)
+        {
+            (keptCount, keptMost) = (PhobosMail.Messages.Count, most);
+            keptWords = "PhobosRadioPost_Kept".Translate(keptCount.ToString("N0").Named("COUNT"), most.ToString("N0").Named("MOST"));
+        }
+        using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, Soft)) Widgets.Label(foot, keptWords);
+        if (Mouse.IsOver(foot)) TooltipHandler.TipRegion(foot, "PhobosRadioPost_KeptTip".Translate());
         var outer = new Rect(rect.x, y, rect.width, foot.y - y - 2f);
         var view = new Rect(0f, 0f, rect.width - 16f, rows.Count * RowHigh);
+        int now = Find.TickManager.TicksGame;
+        // How long ago a letter came goes on changing; its other words only with the mail or the list's width.
+        if (now - rowWordsTick >= RowWordsTicks || now < rowWordsTick || rowWordsWide != view.width)
+        {
+            (rowWordsTick, rowWordsWide) = (now, view.width);
+            rowWords.Clear();
+        }
         Widgets.BeginScrollView(outer, ref rowsScroll, view);
         int first = Mathf.Max(0, (int)(rowsScroll.y / RowHigh)), last = Mathf.Min(rows.Count - 1, (int)((rowsScroll.y + outer.height) / RowHigh));
         PhobosMessage? picked = null;
@@ -134,38 +223,159 @@ public sealed partial class Window_RadioMail
         Select(picked);
     }
 
+    /// <summary>
+    /// One thing done to many letters (Radio 0.219.0): a box that ticks every letter shown, and for those ticked, read or new, pinned or not, and thrown away. Returns the y below it.
+    /// Presentation only: <see cref="PhobosMail"/> does each as one change.
+    /// </summary>
+    float Many(Rect rect)
+    {
+        bool all = ticks.AllOf(shownIds), was = all;
+        Widgets.Checkbox(rect.x + 5f, rect.y + 3f, ref all, 18f, disabled: shownIds.Count == 0);
+        var box = new Rect(rect.x, rect.y, TickWide + 6f, rect.height);
+        if (Mouse.IsOver(box)) TooltipHandler.TipRegion(box, "PhobosRadioPost_ManyAllTip".Translate());
+        if (all != was) ticks.SetAll(shownIds, all);
+        float x = box.xMax + 2f;
+        if (ticks.Count == 0)
+        {
+            using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, Soft)) Widgets.Label(new Rect(x, rect.y, rect.xMax - x, rect.height), "PhobosRadioPost_ManyHint".Translate());
+            return rect.yMax + 3f;
+        }
+        if (manyWords == null)
+        {
+            manyWords = new (string, string, float)[]
+            {
+                ("PhobosRadioPost_ManyRead".Translate(), "PhobosRadioPost_ManyReadTip".Translate(), 0f),
+                ("PhobosRadioPost_ManyUnread".Translate(), "PhobosRadioPost_ManyUnreadTip".Translate(), 0f),
+                ("PhobosRadioPost_Pin".Translate(), "PhobosRadioPost_ManyPinTip".Translate(), 0f),
+                ("PhobosRadioPost_Unpin".Translate(), "PhobosRadioPost_ManyUnpinTip".Translate(), 0f),
+                ("PhobosRadioPost_Throw".Translate(), "PhobosRadioPost_ManyThrowTip".Translate(), 0f),
+            };
+            using (new TextBlock(GameFont.Tiny))
+                for (int i = 0; i < manyWords.Length; i++) manyWords[i].wide = Text.CalcSize(manyWords[i].label).x + 12f;
+        }
+        // From the right, so the count takes what room is left.
+        float right = rect.xMax;
+        int pressed = -1;
+        for (int i = manyWords.Length - 1; i >= 0; i--)
+        {
+            right -= manyWords[i].wide;
+            if (PhobosRows.Toggle(new Rect(right, rect.y + 1f, manyWords[i].wide, rect.height - 2f), manyWords[i].label, false, manyWords[i].tip)) pressed = i;
+            right -= 3f;
+        }
+        if (manyCount != ticks.Count)
+        {
+            manyCount = ticks.Count;
+            manyCountWords = "PhobosRadioPost_ManyCount".Translate(manyCount.ToString("N0").Named("COUNT"));
+        }
+        if (right - x > 20f)
+            using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft)) Widgets.Label(new Rect(x, rect.y, right - x, rect.height), manyCountWords);
+        switch (pressed)
+        {
+            case 0: PhobosMail.SetRead(ticks.All, true); break;
+            case 1:
+                // The open one would be read again at once were it left open.
+                if (selected != null && ticks.Has(selected.id)) selected = null;
+                PhobosMail.SetRead(ticks.All, false);
+                break;
+            case 2: PhobosMail.SetPinned(ticks.All, true); break;
+            case 3: PhobosMail.SetPinned(ticks.All, false); break;
+            case 4: ThrowMany(); break;
+        }
+        if (pressed >= 0 && Seen.Wants("radio.mail-many", null, pressed.ToString())) Seen.Note("radio.mail-many", null, manyWords[pressed].label + ": " + ticks.Count, pressed.ToString());
+        return rect.yMax + 3f;
+    }
+
+    /// <summary>Asks before many letters go: how many, that pinned ones stay, and how many of them are not yet read.</summary>
+    void ThrowMany()
+    {
+        (int all, int pinned, int unread) = PhobosMail.CountOf(ticks.All);
+        int go = all - pinned;
+        if (go <= 0)
+        {
+            Messages.Message("PhobosRadioPost_ManyOnlyPinned".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        string ask = "PhobosRadioPost_ManyThrowAsk".Translate(go.ToString("N0").Named("COUNT"));
+        if (unread > 0) ask += "\n\n" + "PhobosRadioPost_ManyThrowUnread".Translate(unread.ToString("N0").Named("COUNT"));
+        if (pinned > 0) ask += "\n\n" + "PhobosRadioPost_ManyThrowPinned".Translate(pinned.ToString("N0").Named("COUNT"));
+        var chosen = new HashSet<int>(ticks.All);
+        Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(ask, () =>
+        {
+            int gone = PhobosMail.Discard(chosen);
+            ticks.Clear();
+            if (selected != null && chosen.Contains(selected.id) && !selected.pinned) selected = null;
+            Messages.Message("PhobosRadioPost_ManyThrown".Translate(gone.ToString("N0").Named("COUNT")), MessageTypeDefOf.TaskCompletion, historical: false);
+        }, destructive: true));
+    }
+
+    RowWords WordsOf(PhobosMessage message, float wide)
+    {
+        if (rowWords.TryGetValue(message.id, out RowWords? words)) return words;
+        words = new RowWords
+        {
+            When = ((int)Math.Max(0L, Find.TickManager.TicksAbs - message.arrivedAt)).ToStringTicksToPeriod(allowSeconds: false, shortForm: true),
+        };
+        float marks = 0f;
+        using (new TextBlock(GameFont.Tiny))
+        {
+            void Mark(string text, Color colour)
+            {
+                float markWide = Text.CalcSize(text).x + 10f;
+                words.Marks.Add((text, colour, markWide));
+                marks += markWide + 4f;
+            }
+            // At the right of the second line, in words: how urgent, kept by a pin, from somebody new.
+            if (message.grade > MailGrade.Routine) Mark(GradeText(message.grade), GradeColour(message.grade));
+            if (message.pinned) Mark("PhobosRadioPost_Pinned".Translate(), PhobosWidgets.Good);
+            if (Stranger(message)) Mark("PhobosRadioPost_Stranger".Translate(), PhobosWidgets.Caution);
+            words.Subject = message.subject.Truncate(wide - TickWide - 54f - marks);
+        }
+        using (new TextBlock(GameFont.Small)) words.From = (message.read ? message.from : "<b>" + message.from + "</b>").Truncate(wide - TickWide - 108f);
+        rowWords[message.id] = words;
+        return words;
+    }
+
     bool Row(Rect row, PhobosMessage message)
     {
+        RowWords words = WordsOf(message, row.width);
         Widgets.DrawBoxSolid(row, RowFill);
         if (selected != null && message.id == selected.id) Widgets.DrawHighlightSelected(row);
         Widgets.DrawHighlightIfMouseover(row);
         PhobosRows.Edge(row, message.read ? new Color(1f, 1f, 1f, 0.08f) : GradeColour(message.grade));
+        // Radio 0.219.0: the game's own box, so pressing one and dragging over the others ticks or unticks them all; Shift with a click ticks all between two. An old
+        // letter, kept with its researcher, can be neither pinned nor thrown away here, and has none.
+        if (!RadioMail.IsOld(message))
+        {
+            bool on = ticks.Has(message.id), was = on;
+            Widgets.Checkbox(row.x + 6f, row.y + (row.height - 18f) / 2f, ref on, 18f, paintable: true);
+            if (on != was)
+            {
+                if (on && Event.current.shift) ticks.Through(shownIds, message.id);
+                else ticks.Set(message.id, on);
+            }
+        }
+        float left = row.x + TickWide;
         GUI.color = message.read ? new Color(1f, 1f, 1f, 0.55f) : Color.white;
-        GUI.DrawTexture(new Rect(row.x + 9f, row.y + 9f, 28f, 28f), (message.kind?.Icon) ?? SatelliteTextures.Mail, ScaleMode.ScaleToFit);
+        GUI.DrawTexture(new Rect(left + 9f, row.y + 9f, 28f, 28f), (message.kind?.Icon) ?? SatelliteTextures.Mail, ScaleMode.ScaleToFit);
         GUI.color = Color.white;
         if (!message.read)
         {
             GUI.color = PhobosWidgets.Caution;
-            GUI.DrawTexture(new Rect(row.x + 31f, row.y + 5f, 9f, 9f), MailPaper.Disc);
+            GUI.DrawTexture(new Rect(left + 31f, row.y + 5f, 9f, 9f), MailPaper.Disc);
             GUI.color = Color.white;
         }
-        string when = ((int)Math.Max(0L, Find.TickManager.TicksAbs - message.arrivedAt)).ToStringTicksToPeriod(allowSeconds: false, shortForm: true);
         using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, message.read ? Soft : Color.white))
-            Widgets.Label(new Rect(row.x + 46f, row.y + 2f, row.width - 106f, 24f), (message.read ? message.from : "<b>" + message.from + "</b>").Truncate(row.width - 108f));
-        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperRight, Soft)) Widgets.Label(new Rect(row.xMax - 64f, row.y + 5f, 60f, 18f), when);
-        // At the right of the second line, in words: how urgent, kept by a pin, from somebody new.
+            Widgets.Label(new Rect(left + 46f, row.y + 2f, row.width - TickWide - 106f, 24f), words.From);
+        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperRight, Soft)) Widgets.Label(new Rect(row.xMax - 64f, row.y + 5f, 60f, 18f), words.When);
         float right = row.xMax - 4f;
-        void Mark(string text, Color colour)
+        foreach ((string text, Color colour, float wide) in words.Marks)
         {
-            using (new TextBlock(GameFont.Tiny)) right -= Text.CalcSize(text).x + 10f;
-            PhobosRows.Pill(right, row.y + 27f, text, colour);
+            right -= wide;
+            PhobosRows.Pill(new Rect(right, row.y + 27f, wide, PhobosRows.PillHeight), text, colour);
             right -= 4f;
         }
-        if (message.grade > MailGrade.Routine) Mark(GradeText(message.grade), GradeColour(message.grade));
-        if (message.pinned) Mark("PhobosRadioPost_Pinned".Translate().Resolve(), PhobosWidgets.Good);
-        if (message.stranger && PhobosMail.SenderOf(message.sender) is { known: false }) Mark("PhobosRadioPost_Stranger".Translate().Resolve(), PhobosWidgets.Caution);
-        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(new Rect(row.x + 46f, row.y + 26f, right - row.x - 48f, 20f), message.subject.Truncate(right - row.x - 50f));
-        return Widgets.ButtonInvisible(row);
+        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(new Rect(left + 46f, row.y + 26f, right - left - 48f, 20f), words.Subject);
+        return Widgets.ButtonInvisible(new Rect(left + 4f, row.y, row.width - TickWide - 4f, row.height));
     }
 
     // ---- The letter ----
@@ -266,11 +476,11 @@ public sealed partial class Window_RadioMail
     void Throw(PhobosMessage message)
     {
         // The next one down the list is opened, so that a full box can be gone through one after another.
-        int row = rows.IndexOf(message);
+        int row = RowOf(message.id);
         PhobosMail.Discard(message);
         selected = null;
         ReadInbox();
-        if (rows.Count > 0 && row >= 0) Select(rows[Mathf.Min(row, rows.Count - 1)]);
+        if (Rows.Count > 0 && row >= 0) Select(Rows[Mathf.Min(row, Rows.Count - 1)]);
     }
 
     static void Block(MailSender sender)

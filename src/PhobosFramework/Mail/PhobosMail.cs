@@ -176,6 +176,67 @@ public static class PhobosMail
         Letter_PhobosMail.Drop(message);
     }
 
+    // ---- Many at once (Framework 0.464.0): one change of the mail, however many it is done to ----
+
+    /// <summary>Marks many messages read or new, by their numbers. Returns how many changed.</summary>
+    public static int SetRead(IReadOnlyCollection<int> ids, bool read)
+    {
+        int done = 0;
+        foreach (PhobosMessage message in messages)
+        {
+            if (message.read == read || !ids.Contains(message.id)) continue;
+            message.read = read;
+            if (read) Letter_PhobosMail.Drop(message);
+            done++;
+        }
+        if (done > 0) Changed();
+        return done;
+    }
+
+    /// <summary>Pins or unpins many messages, by their numbers. Returns how many changed.</summary>
+    public static int SetPinned(IReadOnlyCollection<int> ids, bool pinned)
+    {
+        int done = 0;
+        foreach (PhobosMessage message in messages)
+        {
+            if (message.pinned == pinned || !ids.Contains(message.id)) continue;
+            message.pinned = pinned;
+            done++;
+        }
+        if (done > 0) Changed();
+        return done;
+    }
+
+    /// <summary>Throws many messages away, by their numbers. One that is pinned stays: a pin is a promise. Returns how many went.</summary>
+    public static int Discard(IReadOnlyCollection<int> ids)
+    {
+        int done = 0;
+        for (int i = messages.Count - 1; i >= 0; i--)
+        {
+            PhobosMessage message = messages[i];
+            if (message.pinned || !ids.Contains(message.id)) continue;
+            messages.RemoveAt(i);
+            Letter_PhobosMail.Drop(message);
+            done++;
+        }
+        if (done > 0) Changed();
+        return done;
+    }
+
+    /// <summary>Of many messages by their numbers: how many there are, how many are pinned and how many of the rest are new. For what is asked before they are thrown away.</summary>
+    public static (int All, int Pinned, int Unread) CountOf(IReadOnlyCollection<int> ids)
+    {
+        (int all, int pinned, int unread) = (0, 0, 0);
+        foreach (PhobosMessage message in messages)
+        {
+            if (!ids.Contains(message.id)) continue;
+            all++;
+            if (message.pinned) pinned++;
+            else if (!message.read) unread++;
+        }
+        return (all, pinned, unread);
+    }
+
     /// <summary>How many messages are new in all the colony's mail; one whose sender is set to the inbox only does not count.</summary>
     public static int Unread
     {

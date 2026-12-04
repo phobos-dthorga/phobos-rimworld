@@ -20,6 +20,26 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.464.0] - 2026-12-05 - Draft
+
+A bar to search, order and filter any list, for D'thorga Radio Framework 0.219.0. Nothing in play changes by itself. No setting is new.
+
+### Changed
+
+- **MailboxRule.Matches is ListViewRule.Matches now**, as every list uses it. Nothing is released yet, so the old name is not kept.
+
+### For modders
+
+- **PhobosListBar is a search box, an order and grouped tick boxes over any list**, remembered with the game under the list's name. Its rows are worked out only when they, the search or the choice changed.
+- **PhobosLists.AddOrder and AddFilter add an order or something to tick to a named list** of ours or of another mod.
+- **ListTicks keeps tick boxes for many rows**: one, a range to a second, all that are shown.
+- **PhobosMail.SetRead, SetPinned and Discard take many letters at once**, and CountOf says how many of them are pinned or unread.
+- **PhobosMarks.Star is a star drawn in code**, and PhobosRows.Pill can be given its place as a rectangle.
+
+### Save compatibility
+
+- **Safe to add to a save.** Each list's order and ticks are new saved data, and a save without them starts every list as it was.
+
 ## [0.463.0] - 2026-12-05 - Draft
 
 A flat map of the planet that can be moved by hand, for D'thorga Radio Framework 0.218.0. Nothing in play changes by itself. No setting is new.

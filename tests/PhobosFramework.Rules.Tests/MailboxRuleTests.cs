@@ -81,12 +81,4 @@ public class MailboxRuleTests
         Assert.Equal(4, MailboxRule.PlaceOf(waiting, MailGrade.Routine));
         Assert.Equal(0, MailboxRule.PlaceOf(new List<MailGrade>(), MailGrade.Routine));
     }
-
-    [Fact]
-    public void ASearchWantsEveryWordSomewhere()
-    {
-        Assert.True(MailboxRule.Matches("", "Saltmarsh"));
-        Assert.True(MailboxRule.Matches("salt roof", "Saltmarsh", null, "The Roof leaks."));
-        Assert.False(MailboxRule.Matches("salt goat", "Saltmarsh", "The roof leaks."));
-    }
 }

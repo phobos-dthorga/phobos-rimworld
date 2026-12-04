@@ -1,6 +1,6 @@
 # Radio mail: letters that wait, travel and arrive (4 Dec 2026)
 
-**Status (4 Dec 2026):** slice 1, the inbox (ML1 to ML6), is built in Framework 0.439.0 and Radio 0.184.0, and not yet tested in game ([as built](#slice-1-as-built)). Slice 2, across the planet (ML7 to ML11, ML14), is built in Radio 0.188.0, and not yet tested in game ([as built](#slice-2-as-built)). Slice 3, your own people (ML12, ML15 to ML21), is built in Radio 0.189.0 with Framework 0.442.0, Farming 0.10.0 and Medical 0.46.0, and not yet tested in game ([as built](#slice-3-as-built)). Slice 4, ask and it comes (ML22, ML23, ML25, ML26), is built in Radio 0.191.0, and not yet tested in game ([as built](#slice-4-as-built)); ML24 waits for the weather station. Slice 5, the world writes (ML29 to ML33, ML35), is built in Radio 0.196.0, and not yet tested in game ([as built](#slice-5-as-built)). Slice 6, eyes on the mail (ML13, ML27, ML28, ML34), is built in Radio 0.197.0 with Framework 0.444.1, and not yet tested in game ([as built](#slice-6-as-built)). **All six slices are built, but for ML24.**
+**Status (5 Dec 2026):** every list of the station can be searched, ordered and filtered since Radio 0.219.0 with Framework 0.464.0, not yet tested in game ([as built](#lists-that-can-be-searched-ordered-and-filtered)). Before that: slice 1, the inbox (ML1 to ML6), is built in Framework 0.439.0 and Radio 0.184.0, and not yet tested in game ([as built](#slice-1-as-built)). Slice 2, across the planet (ML7 to ML11, ML14), is built in Radio 0.188.0, and not yet tested in game ([as built](#slice-2-as-built)). Slice 3, your own people (ML12, ML15 to ML21), is built in Radio 0.189.0 with Framework 0.442.0, Farming 0.10.0 and Medical 0.46.0, and not yet tested in game ([as built](#slice-3-as-built)). Slice 4, ask and it comes (ML22, ML23, ML25, ML26), is built in Radio 0.191.0, and not yet tested in game ([as built](#slice-4-as-built)); ML24 waits for the weather station. Slice 5, the world writes (ML29 to ML33, ML35), is built in Radio 0.196.0, and not yet tested in game ([as built](#slice-5-as-built)). Slice 6, eyes on the mail (ML13, ML27, ML28, ML34), is built in Radio 0.197.0 with Framework 0.444.1, and not yet tested in game ([as built](#slice-6-as-built)). **All six slices are built, but for ML24.**
 
 **Where it came from:** asked what could come next for the radio, the agent listed slices. The owner: "Perhaps we can configure some of these (where appropriate and where it would make sense of
 course) to work with our email system? Maybe other things too outside of the scope mentioned here ^ ^". The agent found that our mail has no inbox, and named Winlink, email over amateur radio, as the
@@ -521,6 +521,118 @@ design and on purpose for a reason?" It was not: the map framed itself, and movi
 - **Whether old letters in a save move into the inbox.** Settled in slice 1: they are shown there, read and without postmarks, and stay with their partner.
 - **Amateurs may not hide their meaning** [S2]. Code books would not be allowed on real amateur bands. The rim has no such office [A].
 
+## Lists that can be searched, ordered and filtered
+
+Radio 0.219.0 with Framework 0.464.0, 5 Dec 2026; test rows 1828 to 1838. **Not yet tested in game.** No setting is new. It is the first part of step 1 of [care, friends and frenemies by mail](radio-care-mail.md) (its rows CL1 to CL3), and stands by itself.
+
+The owner, while that record was planned: "We need the ability to sort by various factors in other areas of Mail & Data, I have noticed. The ability to Filter might need expanding too from its very first inception. Can you do an analysis and see where we are falling short?" [O]
+
+### Where the lists fell short [C]
+
+Read in the code on 4 Dec 2026, before anything was changed.
+
+| List | Search | Order | Filters |
+| --- | --- | --- | --- |
+| Inbox | Yes | Newest first only | All, Unread, Pinned, and "Only here" |
+| Towns to write to and to ask | Yes | By name only, in a world with about 465 towns and bases | None |
+| Under way | No | As sent | None |
+| Who writes | No | Your own first | None |
+| What can be sent or asked | No | As listed | None |
+| Regular orders | No | As set up | None |
+| Places that hold mail | No | Chosen first | None |
+| Compare prices | Yes, of its own | Most towns first | None |
+| Joint research, towns | No | Work in hand first | None |
+| Station's Log | No | Newest first | None |
+| QSL album | No | Date, faction or distance, **sorted again every frame** | None |
+| Picture album | No | Newest first, **every picture drawn each frame, in view or not** | None |
+| Papers not in a folder | No | By shelf | None |
+
+**Each was written separately**, so each would have needed its own search, order and filters. One shared bar does it once.
+
+### The owner's choices
+
+Card 4 of that record. **(R)** marks the option the agent recommended.
+
+| Question | Options | The owner's answer |
+| --- | --- | --- |
+| Which lists get the bar | **All of mail and data (R)**: the mail window, Compare prices, joint research and tapes; the Log and albums later. **Everything on the radio station**: those and the Log, the QSL album, the picture album and the papers, in this round. **Only the worst two**: the towns and the inbox | Everything on the radio station |
+| How filters look and work | **One button, choices shown as tags (R)**. **Toggles always in view**, as All, Unread and Pinned were. **Typed words in the search**, such as from:saltmarsh | One button, choices shown as tags |
+| Many letters at once | **Yes, on whatever is shown (R)**. **Yes, with tick boxes**. **Only mark all as read** | "Yes, with tick boxes, and I absolutely love how the vanilla game lets you drag and (un)tick many things all at once. We should make use of that here." |
+| What a list remembers | **Order always, filters until you quit (R)**. **Both always**. **Neither** | "Both always, unless there's a strong reason to otherwise not do so :)" |
+
+**No strong reason was found against remembering both** [A]. The one danger, a forgotten tick hiding a letter weeks later, is met another way: see "Nothing is hidden unnoticed" below.
+
+| Question | Answer |
+| --- | --- |
+| What it lets the player do | Find one town among hundreds, one letter among a thousand, and deal with many letters in one go |
+| What it stops them doing | Nothing. Every list starts in the order it always had |
+| How it changes what they do | A list is asked a question ("who is nearest", "what is unread from this town") and not read from the top |
+| What outside it notices | Nothing, on purpose: it is a way of looking. Counts, the alert and the lamp never look at what is ticked |
+
+### How the bar works
+
+- **A search box** on the longer lists. It finds several words in any order.
+- **An order button**, and beside it a button that turns the order round.
+- **A Filter button** opens tick boxes in groups. **Ticks under one heading widen what is shown** (allies or neutral); **headings narrow each other** (allies, and holding your code book). The boxes there can be dragged across too.
+- **What is ticked stands as tags** above the list. A click on a tag removes it.
+- **Nothing is hidden unnoticed.** The bar says how many rows the ticks keep out of sight, with one press to show all. A letter opened from an alert is shown whatever is ticked, and the ticks stay. A town or place that is chosen stays in view too.
+- **Remembered with the game**, for each list by its name: a tick may name one colony's own faction or town. A tick whose faction, town or sender is gone drops out.
+- **Rows the chosen order calls equal keep a fixed second order**, so nothing jumps about.
+
+### Each list as built
+
+Each keeps the order it had as its first choice. **Bold** marks what the plan's table did not have.
+
+| List | Orders | What can be ticked |
+| --- | --- | --- |
+| Inbox | Date, sender, urgency, size, unread first | Read or not, pinned or not, urgency, somebody you know or a stranger, in a code or plain, sent to which home, sort of letter, sender |
+| Towns to write to and to ask | Name, nearest, goodwill, faction, last written to, quickest answer now | Your stars, ally or neutral, has your code book, holds your mail, faction |
+| Under way | As sent, soonest done, urgency, place | What it is doing; the way it goes |
+| Who writes | Your own first, name, most letters, last to write | Who they are; how their mail tells you |
+| What can be sent, and asked | As listed, quickest, smallest, least goodwill | Can go now or not; costs goodwill or not |
+| Regular orders | As set up, next due, town, what is asked | Held up or not |
+| Places that hold mail | Chosen first, nearest, name | Holds your mail or could; yours or another faction's |
+| Compare prices | Most towns first, name, best price, biggest gap between towns, most in store | In your store or not, **one town or several**, type of goods |
+| Joint research, towns | Work in hand first, name, nearest, most trust | Worked with before, a project under way, asking on the research net, field |
+| Station's Log | Date, **callsign** | Sort of line, with whom, **with a callsign or not**; **a search** |
+| QSL album | Date, faction, farthest, **callsign** | Kind of contact, faction, **band**; **a search** |
+| Picture album | Date, sender, **callsign** | Sent or received, to be printed or not, **what it shows**; **a search** |
+| Papers not in a folder | Where it is, project, stage, **field** | Its start used or not, **going into a folder or not**, field; **a search** |
+
+**Left out, and why** [A]:
+
+- **"Most hours open" for the places that hold mail.** The day's HF hours are worked out for a pair when asked, and the oldest answer is dropped to make room [C, `HfMail.Day`]. Asking for every place would cost many link sums and push out the answers the mail itself needs.
+- **"In a folder or not" for papers.** That list holds only papers in no folder; what is in a folder is listed under its folder. "Going into a folder or not" took its place.
+- **Tapes** come with step 2.
+
+**Differences from the plan** [A]:
+
+- **"Quickest answer now"** is worked out inside the window, a few towns a frame for 1.5 ms at most (`SliceBudgetRule`), and only while that order is chosen. The plan named the Framework's frame queue; this is simpler and stops with the window. An answer is worked out again once it is a game hour old, not "kept until the net changes".
+- **"Last written to" was kept nowhere**, by the game or by us. It is saved from this version on (`MailTowns`), so a town shows "never" until something is sent to it.
+- **The favourite star is drawn in code**, so it needs no picture.
+- **The old "Only here" switch** is the group "Sent to", shown with more than one home.
+- **Short lists** (what can be sent or asked, regular orders, under way) have no search box, and show the bar only with more than one or two rows.
+
+### Many letters at once
+
+- **A tick box on each letter**, with the game's own painting [G, `Widgets.Checkbox`]: press on one and go over the others to tick or untick them.
+- **Nothing needs a drag.** One box ticks everything shown, and Shift with a click ticks all between two letters, for days when dragging is too much.
+- **Read, Unread, Pin, Unpin, Throw away** for the ticked ones. Throwing away asks first, says how many, **leaves pinned letters**, and says how many are unread.
+- **A tick goes when its letter is no longer shown**, so nothing out of sight is ever thrown away.
+- The papers' tick boxes can be dragged across in the same way.
+
+### Cost [C], not measured
+
+- **Rows are put in order only when they, the search, the order or a tick changed.** A test counts it (`ListViewRuleTests`): asked twice with nothing changed, the work is done once.
+- **Only rows in view are drawn**, and an inbox row's words are made once and kept until the list changes.
+- **The QSL album sorted its cards every frame** before this, and **the picture album drew every picture each frame**. Both now work only on a change, and draw only what is in view.
+- **"Quickest answer now"** costs link sums: at most 1.5 ms a frame, only while chosen and the window is open.
+- **Nothing runs while no window is open.** The choices are a few words for each list in the save.
+
+### For other mods
+
+Each list has a name and a row type that other mods can rely on once released ([stability](../modding/stability.md)): `PhobosLists.AddOrder` and `PhobosLists.AddFilter` add to a list by its name, and another mod's own list can use `PhobosListBar` as ours do.
+
 ## Links with other records
 
 - **[Data over the radio](radio-data-links.md)**: this record takes over DL48 (a mailbox station) and DL51 (data carried by road), and gives DL33, DL34, DL36, DL39 to DL41 and DL49 a place to arrive.
@@ -529,6 +641,7 @@ design and on purpose for a reason?" It was not: the map framed itself, and movi
 - **[The fleet on the air](radio-fleet-ideas.md)**: beacons (its idea 1, built in slice 3), and listeners who wait on the road for what they heard (its idea 2) meet ML27.
 - **[A laptop, a pocket terminal and a phone](radio-pocket-computers.md)** (design only): this mail on other screens, and away from a desk.
 - **[The weather station](weather-station.md)**: the chart and the frost warning can be had by mail.
+- **[Care, friends and frenemies by mail](radio-care-mail.md)** (design approved; its lists are built here): therapy, tapes, pen pals and a Care folder build on this mail. Its step 1 is the section on lists above.
 
 ## Who chose what
 

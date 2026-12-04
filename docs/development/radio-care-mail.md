@@ -1,0 +1,283 @@
+# Care, friends and frenemies by radio mail, with tapes and a recorder (5 Dec 2026)
+
+**Status (5 Dec 2026):** the design is approved by the owner, as four steps. **Of step 1, the lists are built** (CL1 to CL3, Framework 0.464.0 and Radio 0.219.0), and not yet tested in game; they are recorded in [Radio mail](radio-mail.md#lists-that-can-be-searched-ordered-and-filtered). The Care folder (CL4, CL5) and steps 2 to 4 (CL6 to CL44) are designed here and wait to be built.
+
+**Where it came from:** the owner, on 4 Dec 2026: "I think one feature we can provide when it comes to mail and data, and a very useful one at this, also in addition to a patient's medical readings, is psychological therapy! And the value of what is given in reply can be adjusted by what the storyteller feels worthwhile at any given time. This will go towards potentially even breaking a pawn out of a mental state or even coma, instantaneously. I think too we could potentially open the door to having colonists manage some of these things to themselves, gated behind a setting [...] We'll also get to see the emails that are sent back and forth. I'm just wondering though, whether we should categorize such emails in their own folder" [O].
+
+It grew while it was planned, each time on the owner's word [O]:
+
+- "We could maybe reuse the tapes that are in the design record for the radio DJ ideas", and "We'll need to design a recorder, I think."
+- "I would like to design a specific tape shelf of our own design that has a much, much, higher capacity [...] unless we maybe copy that manilla folder idea all over again and adapt it to our needs here. We could even do that in addition. It'd be like those CD folders of years past".
+- "We need the ability to sort by various factors in other areas of Mail & Data, I have noticed. The ability to Filter might need expanding too from its very first inception."
+- "we should have colonists additionally make friends, pen pals, etc. autonomously with the Mail & Data feature [...] We should try and genericize this kind of 'general design' too so that others can implement their own, similar features and ideas too into Mail & Data whether it's the new code we are implementing, or pre-existing code."
+- "we need to take care of performance and its tuning at every turn. This has the potential to cripple computers less powerful than mine, very easily."
+- And once building had begun: **"I think, honestly, this is our biggest hero feature. It's a culmanation of nearly everything we've strived for in the past 1.5 months."**
+
+**How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]** read in our code; **[G]** read in the game's code; **[unverified]** a claim with no source read.
+
+## Read this first
+
+- **Four steps, each whole by itself**: (1) lists and the Care folder, (2) the shared correspondence, tapes, the recorder and therapy, (3) colonists arranging it by themselves, (4) friends, sweethearts and frenemies.
+- **It is tested in game once, at the end** [O]. **Performance recordings come after step 2 and after step 4** [O]; steps 1 and 3 are held to their counting tests until then.
+- **With every switch on and nothing happening, it must cost nothing each tick.** The owner minds constant lag most, and their computer is the best case.
+- **Nobody is ever sent near a violent person.** A tape reaches them by a recorder in the room or over their own radio.
+- **A dead person's voice is never played by itself.** Only on the player's order.
+- **Romance is only between adults of 18 or more, and never with a counsellor** [A, a guard of ours beside the game's own rules]. Children may have pen pals, as friends.
+- **The player always decides who comes or goes**, by a letter with buttons.
+- **Six pictures are paid art and wait for the owner's go by card, with the price.** Until then recording and playing work at the radio stations, and tapes sit in the game's bookcases.
+- **Every figure here is authored by the agent**, for the owner to revise.
+
+## What exists today [C]
+
+- **Nothing of ours touches a person's mind.** A patient's readings go to a far doctor by mail (`MailedAdvice`), and that is the pattern therapy is built on.
+- **The mail has one list of letters**, with a search and three switches (All, Unread, Pinned) until Radio 0.219.0.
+- **Two kinds of friend by radio exist already**: a radio friend (`RadioFriends`) and a caravan's pen friend (`RadioPenFriends`). Each keeps its own saved data. Neither writes letters the player can read.
+- **Tapes exist only as a design**: [the radio station for music and talk](radio-broadcast-station.md), rows BR25 to BR27, BR30 and BR31.
+- **A manila folder holds joint research papers** (`PaperFolder`, `JointPapers`): one thing on a shelf that holds many, names itself and can be renamed.
+- **The game's breakdown code is patched by nine of the owner's mods already**, ten patches in all on `TryStartMentalState` [C, by `scripts/query-patches.py` on 4 Dec 2026]. So this design adds none there.
+
+## The owner's choices
+
+Every card, with every option offered. **(R)** marks the one the agent recommended.
+
+### Card 1: the folder, the worth of a reply, comas, and what colonists may arrange
+
+| Question | Options | The owner's answer |
+| --- | --- | --- |
+| Where therapy letters and readings go | **A quiet Care folder (R)**: out of the inbox, its alert and its lamp, with its own count. **Care folder, normal alerts**. **A filter only**: one list, with a button to hide them. **A folder for every sort**: Care, Reports, Research, Towns, Strangers | "A quiet care folder, though I still think a filter as an idea is worth merit on its own grounds too." So both |
+| What a reply is worth | **Skill, plus rare breakthroughs (R)**: skill and trust decide the usual help, the storyteller the chance of a breakthrough. **The storyteller decides it all**. **Skill decides it all** | "Skill, plus rare breakthroughs, and I think the type of reply could have an effect too. When bandwidth is plentiful, and/or the situation dire enough, a video could be provided that has a much higher boost. You're free to expand on this too." |
+| Which comas a letter or voice may end | **Of the mind; others shortened (R)**. **Only the catatonic breakdown**. **Any coma, as a rare miracle** | Of the mind; others shortened |
+| What colonists may arrange by themselves | **Therapy and readings, free only (R)**: allies and other homes only. **The same, and may spend goodwill**, down to a limit. **Therapy only** | The same, and may spend goodwill |
+
+### Card 2: the kind of reply, how it reaches them, violent breakdowns, how much to build
+
+| Question | Options | The owner's answer |
+| --- | --- | --- |
+| Letter, voice or video | **Best the link carries, you may cap it (R)**. **You choose each time**. **The counsellor decides alone** | Best the link carries, you may cap it |
+| How a reply reaches the person | **Somebody brings it to them (R)**, and it works when they finish. **It works on arrival**. **On arrival in a crisis only** | Somebody brings it to them |
+| Violent breakdowns | **Yes, at a distance and less often (R)**: voice or video over their radio or a set in the room, half the chance. **No, only the harmless ones**. **Yes, the same as any other** | "Yes, at a distance and less often, though I think timing is important here. These events are often short but consequential in effect, so maybe the reuse of prior material is more important. You are free to expand on this" |
+| How much to build | **All of it, in three steps (R)**. **Folder and therapy first**. **Design record only** | All of it, in three steps. It has grown to four since |
+
+### Card 3: the recorder and video
+
+| Question | Options | The owner's answer |
+| --- | --- | --- |
+| What the recorder is | **A small set you place and can move (R)**. **A hand-held one that is carried**. **Both, as a ladder**: the placed set first, the hand-held one with the station's field tapes. **An upgrade for the radio station** | Both, as a ladder |
+| How video is watched and recorded | **Watch on any television; towns film (R)**. **The same, and colonists film too**: a camera upgrade on the recorder. **A screen built into the recorder** | "The same, and colonists film too. Though add the possibility for computers to do playback as well." |
+
+### Card 4: lists
+
+Recorded with its options in [Radio mail](radio-mail.md#lists-that-can-be-searched-ordered-and-filtered): the bar on everything on the radio station, one Filter button with tags, tick boxes that can be dragged across, and order and filters both remembered.
+
+### Card 5: friends
+
+| Question | Options | The owner's answer |
+| --- | --- | --- |
+| How far a friendship by letter may go | **Letters, gifts and visits (R)**. **The same, and romance**, by the game's own rules of attraction. **Letters and mood only** | The same, and romance |
+| Who colonists may write to by themselves | **Anybody they have a reason to know (R)**. **Only people they have met**. **Anybody at a friendly town** | "Anybody in the world, really! We could even expand to making individual frenemies between or own colonists" |
+| How it is switched on and off | **One for each kind (R)**, with each person's own choice. **One for everything** | One for each kind |
+
+### Card 6: performance
+
+| Question | Options | The owner's answer |
+| --- | --- | --- |
+| A setting for how busy the mail is | **Three buttons (R)**: Quiet, Normal, Lively. **Buttons, and the figures** behind an Advanced fold. **No setting** | "Three buttons and we'll determine by performance recordings I'll make whether more advanced settings for tuning are required." |
+| How often a recording is asked for | **After each step (R)**. **After steps 2 and 4**. **Once, at the end** | After steps 2 and 4 |
+
+## The four questions
+
+| Question | Answer |
+| --- | --- |
+| What it lets the player do | Help a mind as they help a body, prepare on calm days for bad ones, give fast links a human use, and watch their people make friends and rivals across the world |
+| What it stops them doing | Nothing |
+| How it changes what they do | A breakdown is something to answer, not only to wait out. A good link, a recorder in the right room and a shelf of tapes become worth planning for |
+| What outside it notices | The patient, whoever brings or records a tape, the town that answers, the far friend and their faction's goodwill, the radio log, the storyteller's pace, and the game's own relationships |
+
+**Risk: low** [A]. What can be lost is goodwill, down to a limit the player sets (20), and a tape shelf to fire, which the shelf says. So every switch starts **on**, by the shared rule.
+
+## How it plays
+
+- **A letter** (2 kB) goes by anything. **A voice recording** (90 kB) just fits HF. **A video** (22 MB) needs a satellite, microwave or fast data radio [A; HF carries 120 kB at most, C].
+- **The same counsellor** answers each person every time, and trust grows with each exchange. The letters quote that person's real worst memory.
+- **An ordinary reply** lifts mood for 4 days. **A breakthrough** ends a breakdown at once. For somebody who is only low, it cancels their worst memory.
+- **Voice and video replies are kept as tapes.** Tapes go stale when overplayed and freshen with rest. Copies share the wear.
+- **A tape can be asked for ahead of time**, "for a bad day". This is the owner's point about timing: a violent breakdown is short, so what helps is material already at hand.
+- **In a violent breakdown nobody has to walk in.** The tape plays on a recorder in their room, or over their own radio. Otherwise somebody takes the tape to the station first.
+- **Friends write of what really happened to them**, and answer each other. The player reads along in a quiet Personal folder.
+- **Frenemies** think much and little of each other at once. They tease, compete, send back each other's gifts and, when it matters, turn up.
+
+## The rows
+
+### A. Lists and folders (step 1)
+
+| Row | What | Built |
+| --- | --- | --- |
+| CL1 | **One shared bar on every list of the radio station**: search, order with its direction, a Filter button with grouped tick boxes, and what is ticked as tags | Radio 0.219.0, Framework 0.464.0 |
+| CL2 | **Order and filters remembered with the game**, for each list; a forgotten tick can never hide a row unnoticed | The same |
+| CL3 | **Tick boxes on letters that can be dragged across**, with read, unread, pin, unpin and throw away for many | The same |
+| CL4 | **A quiet Care folder**, with its own count; only a breakthrough or somebody getting worse tells you outside it | Waits |
+| CL5 | **Readings called back before they leave give their goodwill back**: a fault found on the way | Waits, with CL4 |
+
+### B. The shared correspondence (step 2, built first)
+
+| Row | What |
+| --- | --- |
+| CL6 | **One thing underneath**: two people who write to each other, grow closer and remember. A counsellor is one kind, a pen pal another, a frenemy a third. In the Framework, with nothing about radio, therapy or friendship in it (`PhobosCorrespondenceDef`) |
+| CL7 | **A worker for what XML cannot say**: who may be a partner, when a letter is due, what is true to write of, what an arrival does, when it ends. The shipped kinds are ordinary workers, with no private way in |
+| CL8 | **Each pair is kept in the save**: who, stage, trust, the last letters, what was told already. One look a game hour, spread over the pairs |
+| CL9 | **How a letter travels is asked of a carrier** (`IMailCarrier`). The Radio Framework gives one; a note between two people at one home needs none |
+| CL10 | **Settings and each person's choice are made from the Def**, so a kind another mod adds gets its own switch by itself |
+
+### C. Tapes, the shelf, the wallet and the recorder (step 2)
+
+| Row | What |
+| --- | --- |
+| CL11 | **A tape is a book** [G], so it sits in the game's bookcases from the first day. One small patch so nobody reads a tape as a novel |
+| CL12 | **A tape wallet holds 24 tapes in one place on any shelf**: a zip-up case with sleeves, after our manila folder. Costs nothing, names itself, can be renamed, loses nothing. One button gathers every tape for one person |
+| CL13 | **A tape shelf of our own holds 240 places** on two tiles: tapes, wallets and recorded lessons only. Full of wallets it would hold 5,760 tapes |
+| CL14 | **The shelf looks as full as it is**, in a few steps of fullness, never drawn spine by spine |
+| CL15 | **A window to find a tape**, on shelves, wallets and the recorder, with the shared bar. Keyboard throughout |
+| CL16 | **A tape in a wallet plays like any other.** Nobody takes it out first |
+| CL17 | **Fire takes the shelf and all in it**, and the shelf says so |
+| CL18 | **The recorder**: a small placed set that records a colonist's voice and plays any tape to the room. Runs on its own batteries, holds 4 tapes. The hand-held one comes with the station's field tapes |
+| CL19 | **The camera** is one upgrade, with its part drawn on the recorder. Colonists film for each other |
+| CL20 | **What counts as a screen is an XML list**: televisions, computers, comms consoles, hi-tech benches, our terminals. They must have power |
+| CL21 | **Tapes wear gently**: staler with each play, fresher with rest; copies share the wear (BR30) |
+| CL22 | **A tape goes to another home** by the mail, as data |
+
+### D. Therapy by mail (step 2)
+
+| Row | What |
+| --- | --- |
+| CL23 | **Therapy is the first kind of correspondence**: the counsellor, the trust and the cap are kept by it |
+| CL24 | **The best reply the link carries in time**, and the player may cap it: letter, voice or video |
+| CL25 | **Somebody brings it**, friends first, and it works when they finish. A person who is well reads theirs |
+| CL26 | **A breakthrough** ends a breakdown at once, paced by the storyteller's kindness (`StoryKindness`): only after real losses, only where the storyteller itself eases off, never several in a row |
+| CL27 | **Comas of the mind**: a catatonic breakdown can end; harmless timed comas get shorter. Organ failure, new genes and regeneration are left alone |
+| CL28 | **Violent breakdowns from a distance**, by a tape already at hand, at half the chance |
+| CL29 | **A dead speaker's tape** plays only on the player's order, and helps or hurts by who they were to the listener (BR26) |
+| CL30 | **Therapy never uses up the eight letters a home may have under way** |
+
+### E. By themselves (step 3)
+
+| Row | What |
+| --- | --- |
+| CL31 | **People look after each other by mail**: somebody under strain writes for themself, a friend or doctor for one who has broken down, a doctor sends a patient's readings |
+| CL32 | **They may spend goodwill down to a limit the player sets** (20) |
+| CL33 | **Tapes play by themselves in a breakdown** |
+| CL34 | **Recording in recreation time**, for a partner, parent, child or friend with no fresh tape |
+| CL35 | **Each person's own choice**: follow the setting, never, or only our own people |
+
+### F. Friends, sweethearts and frenemies (step 4)
+
+| Row | What |
+| --- | --- |
+| CL36 | **Pen pals with anybody in the world**: a radio friend, a visitor, somebody they healed, family, a colonist at another home, a researcher, a stranger who answers a notice. People in hostile factions too, by way of a neutral town that talks to both |
+| CL37 | **One friendship, not two**: a radio friend or caravan pen friend goes on by letter as the same person |
+| CL38 | **What comes of it**: mood, small gifts, comfort after a loss, visits, an invitation, falling out, mourning. Once in a long while one asks to join |
+| CL39 | **Romance by the game's own rules**, with our guard of 18 or more for both. A couple who meet by letter become the game's own lovers only when they meet in person |
+| CL40 | **Frenemies between your own colonists, and anybody else.** At one home by notes, with no radio. When one is in trouble the other helps first and complains later |
+
+### G. Open to other modders (all steps)
+
+| Row | What |
+| --- | --- |
+| CL41 | **A kind of correspondence is a Def**, with a worker if it does something new |
+| CL42 | **A folder, an order or a filter** can be added to a named list by one call. Built for orders and filters in step 1 |
+| CL43 | **Old code as well as new**: the road letters' manners, what a town can be asked and the researchers' letters are gone through once for what is closed without a reason |
+| CL44 | **A guide of its own**, `docs/modding/mail-and-data.md`, whose examples are real files a test loads |
+
+## Starting figures
+
+All authored by the agent [A], for the owner to revise.
+
+| What | Figure |
+| --- | --- |
+| Boost by kind of reply | Letter x1, voice x1.25, **video x1.75** (a video with no screen counts as voice) |
+| Mood from a reply | +2 to +6 by skill and trust, times the kind: at most about +10, for 4 days |
+| Breakthrough | 3% + up to 12% for skill and trust, times the kind, + up to 15% from a kind storyteller. Never over 40% |
+| Harmless comas | 10 to 25% of what is left, times the kind |
+| A replayed tape, or a violent breakdown | Half the chance, times how fresh the tape is |
+| Tape wear | A quarter staler each play; half of that is gone after 10 days; never worth under 20% |
+| A colonist's own tape | 60% what the listener thinks of the speaker, 40% Social skill. Breakthrough at most 10% |
+| Longest wait for a reply | Voice 12 h, video 24 h; double in a crisis, but never longer than the breakdown has left |
+| Recorder | 25 steel, 2 components, Construction 3, the local radio research. Holds 4 tapes |
+| Camera upgrade | 20 steel, 3 components, Construction 4, the software radio research |
+| Tape shelf | 240 places, 2 tiles. 60 steel and 20 wood, Construction 4, the local radio research |
+| Tape wallet | 24 tapes |
+| Pen pals for each colonist | 2, or 3 for a sociable one. 40 in all |
+| Letters between pen pals | One each way about every 6 days. The last 20 of each pair are kept; pinned ones always |
+| Mood from a friend's letter | +2 to +5 for 3 days by how close they are; a frenemy's barb is -2 for a day |
+| Asks to join | At most once in 60 days for the whole colony |
+| Frenemies | At most one for each colonist |
+| Letters colonists send by themselves | At most one an hour for each home, and one every 5 days for each person |
+| The lowest goodwill they may spend down to | 20 |
+
+## Cost
+
+**Every line is a reading of the code or a plan, not a measurement.** The radio's rule: a design states its cost before it is built.
+
+| Part | What it touches, and how often | What makes it run again |
+| --- | --- | --- |
+| **Anything not in use** | Nothing. Each part sleeps until it has something: a tape, an unread reply, a correspondence, an open window | A kind switched off runs nothing at all |
+| **Lists** (built) | The rows are put in order only on a change; only rows on screen are drawn; a row's words are made once | A new row, a search, an order, a tick |
+| **"Quickest answer now"** (built) | A few towns a frame, for 1.5 ms at most, only while that order is chosen and the window is open | The order chosen; an answer a game hour old |
+| **Noticing a breakdown** | Only people who have a tape or an unread reply waiting, every 250 ticks. Nobody when there is none | A tape made, a reply come |
+| **The hourly look** | A fixed 4 pairs each time, in turn, under a time limit. On a slow computer letters come a little later | The game hour |
+| **Letters' words** | Made once, when the letter is written | Never |
+| **Moods** | Memories only: given once, and they end by themselves. No thought the game asks about all day | Never |
+| **Shelves, rooms, links** | Searched only when a breakdown starts, a letter comes or a button is opened | Those |
+| **240 tapes on one shelf** | Each loose tape is a thing the map keeps. A wallet's 24 are not on the map, so they cost as one. What 240 loose things cost is read in the game's code before the figure is settled | The shelf's contents |
+| **The shelf's picture** | A few steps of fullness | Its contents |
+| **Far people kept** | A healthy far person is put to rest by the game within 15,000 ticks and then hardly looked at; one with a condition to follow is looked at every tick [G, `WorldPawns.WorldPawnsTick`]. So the caps stand | The game's own |
+| **Patches** | One new patch in all, a single test of a thing's type | How often the game calls it is read first |
+| **Other mods' kinds** | Each worker is timed by name in dev mode; a slow one is named once in the log | |
+| **Saves** | Letters and pen pals are capped. The agent's estimate, not measured: under 2 MB more at the caps | |
+
+**How it is kept honest:**
+
+- **Counting tests in the gate**, with no clocks: an order is not worked out twice when nothing changed (built, in `ListViewRuleTests`); the hourly look touches no more than its fixed number; the breakdown look touches nobody with no tapes or replies; a switched-off kind runs nothing.
+- **A dev action "fill to the caps"**, for a test colony: 40 pen pals, 800 letters, 240 tapes.
+- **The owner's recordings after steps 2 and 4.** A constant cost found is fixed before the next step starts.
+
+## Settings
+
+| Setting | Default | Step | Why |
+| --- | --- | --- | --- |
+| People look after each other by mail | On | 3 | Risk low |
+| The lowest goodwill they may spend down to | 20 | 3 | Card 1 |
+| A switch for each kind of correspondence (therapy, friendship, frenemies) | On | 2 to 4 | Card 5; made from each kind's Def |
+| How busy the mail is | Normal, of Quiet, Normal, Lively | 4 | Card 6. Quiet is about half the pen pals and letters, Lively about double |
+
+Step 1 added no setting. Each list's order and ticks belong to the colony and are kept in the save.
+
+## Pictures
+
+Six are needed, all paid art: the recorder, the camera part, the tape shelf (from each side it can face), the wallet, a cassette and its spine. **None is bought before the owner says go by card, with the price.** Until then tapes and wallets use the game's textbook picture in colours of their own, as the manila folder does. The favourite star of step 1 is drawn in code and needs none.
+
+## Limits and unknowns
+
+- **Not tested in game.** Nothing here is.
+- **What 240 loose things on one shelf cost the game is not read yet.** If it is too much, the shelf holds wallets and fewer loose tapes.
+- **Whether the game's romance check can be asked for two people who have never stood on one map** is not read yet [unverified]. If it cannot, CL39 is narrowed and the owner is told.
+- **A hostile faction's person reached by a neutral town** needs a town that talks to both. Where there is none, such a pen pal cannot begin.
+- **No source on therapy by letter was read.** The figures are for play, not a model of any real treatment.
+
+## Links with other records
+
+- **[Radio mail](radio-mail.md)**: the inbox, the mail's roads and the lists this builds on. Its section on lists holds step 1 as built.
+- **[A radio station for music and talk](radio-broadcast-station.md)**: tapes, the archive, wear and copies (BR25 to BR27, BR30, BR31) are built here first, in the Framework, for the station to use.
+- **[A laptop, a pocket terminal and a phone](radio-pocket-computers.md)** (design only): a screen for video by data alone (CL20).
+- **[Radio advice and relays](radio-advice-and-relays.md#relays)**: a reply's kind depends on the link, so a relay that brings a fast link to a far home is what brings it video. Nothing new is asked of relays.
+
+## Who chose what
+
+- **[O]** Therapy by mail, a folder, colonists by themselves behind a setting; the answers to the six cards; tapes from the station's design; a recorder; a shelf of far higher capacity and the wallet; lists across the station; friends, romance, anybody in the world, frenemies; open to other modders for old and new code; performance at every step; three buttons; recordings after steps 2 and 4.
+- **[A]** Every row, figure, size and default; the four steps and their order; the shared correspondence as one thing underneath; the guard of 18; how each part is kept cheap; the names in code.
+
+## Sources
+
+No source outside the game and our own code was read for this record. Read on 4 and 5 Dec 2026, by `scripts/query-code.py` and `scripts/query-patches.py`:
+
+- **[G] The game's code** (Ludeon Studios, RimWorld 1.7): `Widgets.Checkbox` and its painting, read; `WorldPawns.WorldPawnsTick`, read; `JobDriver_VisitSickPawn`, read for its chair and facing; the catatonic breakdown, read as far as that it only adds a condition. `RelationsUtility.RomanceEligible` is named from memory and not read yet.
+- **[C] Our code**: `MailedAdvice`, `SatelliteMail`, `PhobosMail`, `MailboxRule`, `PaperFolder`, `JointPapers`, `RadioFriends`, `RadioPenFriends`, `PeopleMet`, `HfMail`, read where this record names them.

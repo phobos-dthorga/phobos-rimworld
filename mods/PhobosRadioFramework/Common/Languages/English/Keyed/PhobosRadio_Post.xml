@@ -57,11 +57,22 @@ Click empty ground to bring it to the middle, or drag the map. It then stays whe
   <!-- The inbox. -->
   <PhobosRadioPost_Empty>No mail yet. Write to somebody, and what they answer is kept here.</PhobosRadioPost_Empty>
   <PhobosRadioPost_PickOne>Pick a letter on the left to read it.</PhobosRadioPost_PickOne>
-  <PhobosRadioPost_FilterAll>All</PhobosRadioPost_FilterAll>
-  <PhobosRadioPost_FilterUnread>Unread</PhobosRadioPost_FilterUnread>
-  <PhobosRadioPost_FilterPinned>Pinned</PhobosRadioPost_FilterPinned>
-  <PhobosRadioPost_FilterHere>Only here</PhobosRadioPost_FilterHere>
-  <PhobosRadioPost_FilterHereTip>Show only what was sent to {HOME}.</PhobosRadioPost_FilterHereTip>
+  <!-- One thing done to many letters (Radio 0.219.0). -->
+  <PhobosRadioPost_ManyAllTip>Tick every letter shown, or untick them all.\n\nOn a letter's own box: press and drag over other letters to tick or untick them too, or hold Shift and click to tick every letter between two.</PhobosRadioPost_ManyAllTip>
+  <PhobosRadioPost_ManyHint>Tick letters to do one thing to many.</PhobosRadioPost_ManyHint>
+  <PhobosRadioPost_ManyCount>{COUNT} ticked</PhobosRadioPost_ManyCount>
+  <PhobosRadioPost_ManyRead>Read</PhobosRadioPost_ManyRead>
+  <PhobosRadioPost_ManyReadTip>Mark every ticked letter as read.</PhobosRadioPost_ManyReadTip>
+  <PhobosRadioPost_ManyUnread>Unread</PhobosRadioPost_ManyUnread>
+  <PhobosRadioPost_ManyUnreadTip>Keep every ticked letter as one still to be read.</PhobosRadioPost_ManyUnreadTip>
+  <PhobosRadioPost_ManyPinTip>Pin every ticked letter. A pinned letter never goes to make room for another.</PhobosRadioPost_ManyPinTip>
+  <PhobosRadioPost_ManyUnpinTip>Take the pin from every ticked letter.</PhobosRadioPost_ManyUnpinTip>
+  <PhobosRadioPost_ManyThrowTip>Throw the ticked letters away. You are asked first, and pinned ones stay.</PhobosRadioPost_ManyThrowTip>
+  <PhobosRadioPost_ManyOnlyPinned>Every ticked letter is pinned, and this button leaves pinned letters where they are. Unpin them first.</PhobosRadioPost_ManyOnlyPinned>
+  <PhobosRadioPost_ManyThrowAsk>Letters to throw away: {COUNT}. They are gone for good.</PhobosRadioPost_ManyThrowAsk>
+  <PhobosRadioPost_ManyThrowUnread>Not yet read among them: {COUNT}.</PhobosRadioPost_ManyThrowUnread>
+  <PhobosRadioPost_ManyThrowPinned>Pinned letters that stay: {COUNT}.</PhobosRadioPost_ManyThrowPinned>
+  <PhobosRadioPost_ManyThrown>Letters thrown away: {COUNT}.</PhobosRadioPost_ManyThrown>
   <PhobosRadioPost_Kept>{COUNT} of {MOST} letters kept</PhobosRadioPost_Kept>
   <PhobosRadioPost_KeptTip>At this limit the oldest read letter goes first, routine ones before any other. One that is unread or pinned never goes. How many are kept is a setting: Most mail kept, in D'thorga Framework's settings.</PhobosRadioPost_KeptTip>
   <PhobosRadioPost_Pinned>pinned</PhobosRadioPost_Pinned>

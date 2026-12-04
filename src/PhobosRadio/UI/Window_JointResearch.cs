@@ -26,8 +26,14 @@ public class Window_JointResearch : Window
     static readonly Color Soft = new(0.74f, 0.77f, 0.79f), Paper = new(0.925f, 0.89f, 0.80f), Ink = new(0.15f, 0.13f, 0.11f);
     static readonly Color Ours = new(0.36f, 0.62f, 0.82f), Theirs = new(0.85f, 0.68f, 0.23f);
 
+    /// <summary>The name of the list of towns, as saves and other mods know it (<see cref="PhobosLists"/>). Its rows are <see cref="JointTownRow"/>.</summary>
+    public const string TownsList = "PhobosRadio.Joint.Towns";
+
     readonly Map home;
     List<Settlement> towns = new();
+    readonly List<JointTownRow> townRows = new();
+    PhobosListBar<JointTownRow>? townsBar;
+    int townRowsVersion;
     /// <summary>The towns that asked for somebody to work with on the research net.</summary>
     HashSet<Settlement> wanting = new();
     Settlement? town;
@@ -83,7 +89,10 @@ public class Window_JointResearch : Window
             listTick = now;
             towns = JointJourneys.Towns(home).OrderByDescending(each => JointResearch.PartnerOf(each)?.project != null).ThenByDescending(each => JointResearch.PartnerOf(each) != null).ThenBy(each => each.Label).ToList();
         }
+        HashSet<Settlement> before = wanting;
         wanting = towns.Where(each => JointNet.CallOf(each) != null).ToHashSet();
+        // The rows are made again with the towns, or when another town calls on the research net.
+        if (lists || !wanting.SetEquals(before)) ReadTownRows();
         if (town == null || town.Destroyed || !towns.Contains(town)) town = towns.FirstOrDefault();
         partner = town == null ? null : JointResearch.PartnerOf(town);
         person = town == null ? null : JointResearchers.Of(town);
@@ -120,6 +129,36 @@ public class Window_JointResearch : Window
     }
 
     static string Lines(params string[] lines) => string.Join("\n", lines.Where(line => line.Length > 0));
+
+    void ReadTownRows()
+    {
+        townRows.Clear();
+        foreach (Settlement each in towns)
+        {
+            JointPartner? known = JointResearch.PartnerOf(each);
+            townRows.Add(new JointTownRow(each, each.Label, JointResearchers.Of(each).Name, Find.WorldGrid.ApproxDistanceInTiles(home.Tile, each.Tile), known != null, known?.project != null,
+                known?.Trust ?? 0f, wanting.Contains(each), JointFields.Of(each)));
+        }
+        townRowsVersion++;
+        var filters = new List<ListFilter<JointTownRow>>();
+        ListViewRule.AddPair(filters, "partner", "PhobosRadioList_GroupPartner".Translate(), "PhobosRadioList_Partner".Translate(), "PhobosRadioList_NotPartner".Translate(), static row => row.Partner);
+        ListViewRule.AddPair(filters, "work", "PhobosRadioList_GroupWork".Translate(), "PhobosRadioList_Working".Translate(), "PhobosRadioList_NotWorking".Translate(), static row => row.Working);
+        ListViewRule.AddPair(filters, "net", "PhobosRadioList_GroupNet".Translate(), "PhobosRadioList_Calling".Translate(), "PhobosRadioList_NotCalling".Translate(), static row => row.Calling);
+        string group = "PhobosRadioList_GroupField".Translate();
+        foreach (JointFieldDef field in townRows.SelectMany(static row => row.Fields).Distinct().OrderBy(static field => field.label))
+            filters.Add(new ListFilter<JointTownRow>("field", group, field.defName, field.LabelCap, row => row.Fields.Contains(field)));
+        TownsBar.SetFilters(filters, "field");
+    }
+
+    PhobosListBar<JointTownRow> TownsBar => townsBar ??= new PhobosListBar<JointTownRow>(TownsList, new[]
+    {
+        // As it always was: work in hand first, then those worked with before, each by name.
+        ListOrder<JointTownRow>.Given("usual", "PhobosRadioList_WorkFirst".Translate()),
+        new("name", "PhobosRadioList_ByName".Translate(), static (a, b) => string.Compare(a.Name, b.Name, StringComparison.CurrentCultureIgnoreCase)),
+        new("nearest", "PhobosRadioList_ByNearest".Translate(), static (a, b) => a.Tiles.CompareTo(b.Tiles)),
+        new("trust", "PhobosRadioList_ByTrust".Translate(), static (a, b) => a.Trust.CompareTo(b.Trust), reversedFirst: true),
+    }, static (row, looked) => ListViewRule.Matches(looked, row.Name, row.Researcher, row.Town.Faction?.Name), static (a, b) => string.Compare(a.Name, b.Name, StringComparison.CurrentCultureIgnoreCase),
+        () => townsScroll = Vector2.zero);
 
     void ReadPlan()
     {
@@ -181,12 +220,22 @@ public class Window_JointResearch : Window
             Widgets.EndGroup();
             return;
         }
-        var view = new Rect(0f, 0f, rect.width - 16f, towns.Count * TownHeight);
+        PhobosListBar<JointTownRow> bar = TownsBar;
+        bar.Refresh(townRows, townRowsVersion);
+        IReadOnlyList<JointTownRow> shown = bar.Shown;
+        outer.yMin += bar.Draw(new Rect(0f, y, rect.width, 0f));
+        if (shown.Count == 0)
+        {
+            using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(outer.ContractedBy(6f), "PhobosRadioList_NoneShownRows".Translate());
+            Widgets.EndGroup();
+            return;
+        }
+        var view = new Rect(0f, 0f, rect.width - 16f, shown.Count * TownHeight);
         Widgets.BeginScrollView(outer, ref townsScroll, view);
-        int first = Mathf.Max(0, (int)(townsScroll.y / TownHeight)), last = Mathf.Min(towns.Count - 1, (int)((townsScroll.y + outer.height) / TownHeight));
+        int first = Mathf.Max(0, (int)(townsScroll.y / TownHeight)), last = Mathf.Min(shown.Count - 1, (int)((townsScroll.y + outer.height) / TownHeight));
         for (int i = first; i <= last; i++)
         {
-            Settlement each = towns[i];
+            Settlement each = shown[i].Town;
             var row = new Rect(0f, i * TownHeight, view.width, TownHeight - 3f);
             JointPartner? known = JointResearch.PartnerOf(each);
             if (each == town) Widgets.DrawHighlightSelected(row);
@@ -550,4 +599,41 @@ public class Window_JointResearch : Window
         }
         Widgets.EndGroup();
     }
+}
+
+/// <summary>
+/// One town in the joint research window's list (<see cref="Window_JointResearch.TownsList"/>). Public so that another mod can add an order or a filter to that list
+/// (<see cref="PhobosLists"/>); its figures are read once, when the list is.
+/// </summary>
+public sealed class JointTownRow
+{
+    public JointTownRow(Settlement town, string name, string researcher, float tiles, bool partner, bool working, float trust, bool calling, IReadOnlyList<JointFieldDef> fields) =>
+        (Town, Name, Researcher, Tiles, Partner, Working, Trust, Calling, Fields) = (town, name, researcher, tiles, partner, working, trust, calling, fields);
+
+    /// <summary>The town.</summary>
+    public Settlement Town { get; }
+
+    /// <summary>Its name.</summary>
+    public string Name { get; }
+
+    /// <summary>Who does its research.</summary>
+    public string Researcher { get; }
+
+    /// <summary>How far it is from the home, in world tiles.</summary>
+    public float Tiles { get; }
+
+    /// <summary>Whether you have worked with it before.</summary>
+    public bool Partner { get; }
+
+    /// <summary>Whether a project is under way with it now.</summary>
+    public bool Working { get; }
+
+    /// <summary>How far its researcher trusts you, from 0 to 1; 0 before any work together.</summary>
+    public float Trust { get; }
+
+    /// <summary>Whether it is asking for somebody on the research net.</summary>
+    public bool Calling { get; }
+
+    /// <summary>The fields it is good at.</summary>
+    public IReadOnlyList<JointFieldDef> Fields { get; }
 }

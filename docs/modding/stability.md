@@ -31,6 +31,7 @@ keep each of these once a save can hold it. **Renaming is presentation only: lab
 | **Saved (Scribe) keys** | They are how a save is read back | Stable, with older saves loaded through conversions that are safe to run twice (`src/AGENTS.md`, "Saves") |
 | **C# namespaces and class names** | Saves name a saved object's class; your XML names comps and Defs by full class name (`Class="Phobos.VehicleSystems.Effect_Message"`) | Prefixed and kept stable (`src/AGENTS.md`). When mods are merged, "a merge keeps every namespace, class name, defName, language key and saved key" |
 | **Translation keys** | Your translations and our language files name them | Prefixed `Phobos` and kept stable (`src/AGENTS.md`); "never translate defNames, saved keys or settings keys" |
+| **A list's name and its row type** (`PhobosRadio.Mail.Inbox`, `MailTownRow` and the others; from Framework 0.464.0) | Saves hold the player's order and ticks under the name; other mods add orders and filters by the name and the type | Kept once released; a row may gain members, never lose them ([mail and data](mail-and-data.md#the-lists)) |
 | **Display names** | Not stable | When an older Phobos-named mod takes its D'thorga name, "package IDs, internal identifiers, repository names and anything a save can hold stay as they are" (`external/phobos-modkit/rules/brand.md`) |
 
 **A class can even move without breaking saves.** Since Framework 0.309.0 a mod can register namespaces as one class family, so a

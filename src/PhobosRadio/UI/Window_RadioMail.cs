@@ -53,6 +53,8 @@ public sealed partial class Window_RadioMail : Window
     Window_RadioMail(Map home)
     {
         this.home = home;
+        isOpen = message => selected != null && message.id == selected.id;
+        isChosen = row => row.Town == place;
         doCloseX = true;
         draggable = true;
         closeOnClickedOutside = true;
@@ -157,6 +159,7 @@ public sealed partial class Window_RadioMail : Window
             homes = places.Count;
             places.AddRange(SatelliteMail.Towns(home, small: true));
             anyByRadio = places.Any(other => SatelliteMail.MayStep(home, other) || SatelliteMail.Joined(home, other));
+            ReadTowns();
         }
         // With microwave, data radio or HF to another home or to a town, that no satellite serves this one is no fault to show.
         refusal = Refusal(asking: false);

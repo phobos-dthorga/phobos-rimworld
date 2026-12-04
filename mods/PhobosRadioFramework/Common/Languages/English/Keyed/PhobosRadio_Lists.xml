@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- What the radio station's lists can be put in order by, and what can be ticked to show only some rows (Radio 0.219.0; docs/development/radio-mail.md,
+       "Lists that can be searched, ordered and filtered"). The bar itself is D'thorga Framework's, with its own words. -->
+
+  <!-- The inbox. -->
+  <PhobosRadioList_ByDate>Date</PhobosRadioList_ByDate>
+  <PhobosRadioList_BySender>Sender</PhobosRadioList_BySender>
+  <PhobosRadioList_ByUrgency>Urgency</PhobosRadioList_ByUrgency>
+  <PhobosRadioList_BySize>Size</PhobosRadioList_BySize>
+  <PhobosRadioList_ByUnread>Unread first</PhobosRadioList_ByUnread>
+  <PhobosRadioList_GroupRead>Read or not</PhobosRadioList_GroupRead>
+  <PhobosRadioList_New>Not yet read</PhobosRadioList_New>
+  <PhobosRadioList_Read>Read</PhobosRadioList_Read>
+  <PhobosRadioList_GroupPinned>Pinned or not</PhobosRadioList_GroupPinned>
+  <PhobosRadioList_Pinned>Pinned</PhobosRadioList_Pinned>
+  <PhobosRadioList_NotPinned>Not pinned</PhobosRadioList_NotPinned>
+  <PhobosRadioList_GroupUrgency>Urgency</PhobosRadioList_GroupUrgency>
+  <PhobosRadioList_GroupFrom>Written by</PhobosRadioList_GroupFrom>
+  <PhobosRadioList_Known>Somebody you know</PhobosRadioList_Known>
+  <PhobosRadioList_Stranger>A stranger</PhobosRadioList_Stranger>
+  <PhobosRadioList_GroupCode>Written in</PhobosRadioList_GroupCode>
+  <PhobosRadioList_Sealed>A code only you can read</PhobosRadioList_Sealed>
+  <PhobosRadioList_Plain>Plain words</PhobosRadioList_Plain>
+  <PhobosRadioList_GroupHome>Sent to</PhobosRadioList_GroupHome>
+  <PhobosRadioList_GroupKind>Sort of letter</PhobosRadioList_GroupKind>
+  <PhobosRadioList_GroupSender>Sender</PhobosRadioList_GroupSender>
+
+  <!-- The towns to write to and to ask. -->
+  <PhobosRadioList_ByName>Name</PhobosRadioList_ByName>
+  <PhobosRadioList_ByNearest>Nearest</PhobosRadioList_ByNearest>
+  <PhobosRadioList_ByGoodwill>Goodwill</PhobosRadioList_ByGoodwill>
+  <PhobosRadioList_ByFaction>Faction</PhobosRadioList_ByFaction>
+  <PhobosRadioList_ByWritten>Last written to</PhobosRadioList_ByWritten>
+  <PhobosRadioList_ByQuickest>Quickest answer now</PhobosRadioList_ByQuickest>
+  <PhobosRadioList_Tiles>{TILES} tiles</PhobosRadioList_Tiles>
+  <PhobosRadioList_Never>never</PhobosRadioList_Never>
+  <PhobosRadioList_NoneShown>None of the towns passes what is ticked or looked for.</PhobosRadioList_NoneShown>
+  <PhobosRadioList_GroupStar>Your stars</PhobosRadioList_GroupStar>
+  <PhobosRadioList_Starred>With a star</PhobosRadioList_Starred>
+  <PhobosRadioList_NotStarred>Without a star</PhobosRadioList_NotStarred>
+  <PhobosRadioList_StarOnTip>Give this town a star, to find it again quickly. Tick With a star under Filter to see only those.</PhobosRadioList_StarOnTip>
+  <PhobosRadioList_StarOffTip>Take this town's star away.</PhobosRadioList_StarOffTip>
+  <PhobosRadioList_GroupStanding>Standing with you</PhobosRadioList_GroupStanding>
+  <PhobosRadioList_Ally>Ally</PhobosRadioList_Ally>
+  <PhobosRadioList_Neutral>Neutral</PhobosRadioList_Neutral>
+  <PhobosRadioList_GroupBook>Code book</PhobosRadioList_GroupBook>
+  <PhobosRadioList_HasBook>Shares one with this home</PhobosRadioList_HasBook>
+  <PhobosRadioList_NoBook>Shares none</PhobosRadioList_NoBook>
+  <PhobosRadioList_GroupHolds>Your mail on its way</PhobosRadioList_GroupHolds>
+  <PhobosRadioList_Holds>Holds it</PhobosRadioList_Holds>
+  <PhobosRadioList_HoldsNot>Does not hold it</PhobosRadioList_HoldsNot>
+  <PhobosRadioList_GroupFaction>Faction</PhobosRadioList_GroupFaction>
+
+  <!-- Any list, when nothing passes. -->
+  <PhobosRadioList_NoneShownRows>Nothing here passes what is ticked or looked for.</PhobosRadioList_NoneShownRows>
+
+  <!-- What is under way. -->
+  <PhobosRadioList_AsSent>As sent</PhobosRadioList_AsSent>
+  <PhobosRadioList_BySoonest>Soonest done</PhobosRadioList_BySoonest>
+  <PhobosRadioList_ByPlace>Place</PhobosRadioList_ByPlace>
+  <PhobosRadioList_GroupDoing>What it is doing</PhobosRadioList_GroupDoing>
+  <PhobosRadioList_Waiting>Waiting for something</PhobosRadioList_Waiting>
+  <PhobosRadioList_Crossing>On its way</PhobosRadioList_Crossing>
+  <PhobosRadioList_Answering>Being answered</PhobosRadioList_Answering>
+  <PhobosRadioList_ByHand>Going by hand</PhobosRadioList_ByHand>
+  <PhobosRadioList_Printing>Waiting to be printed</PhobosRadioList_Printing>
+  <PhobosRadioList_GroupWay>The way it goes</PhobosRadioList_GroupWay>
+
+  <!-- Who writes. -->
+  <PhobosRadioList_Usual>Your own first</PhobosRadioList_Usual>
+  <PhobosRadioList_ByLetters>Most letters</PhobosRadioList_ByLetters>
+  <PhobosRadioList_ByLastWrote>Last to write</PhobosRadioList_ByLastWrote>
+  <PhobosRadioList_GroupWho>Who they are</PhobosRadioList_GroupWho>
+  <PhobosRadioList_Ours>Your own</PhobosRadioList_Ours>
+  <PhobosRadioList_GroupTelling>How their mail tells you</PhobosRadioList_GroupTelling>
+
+  <!-- What can be sent, and what can be asked. -->
+  <PhobosRadioList_AsListed>As listed</PhobosRadioList_AsListed>
+  <PhobosRadioList_ByQuickestKind>Quickest</PhobosRadioList_ByQuickestKind>
+  <PhobosRadioList_BySmallest>Smallest</PhobosRadioList_BySmallest>
+  <PhobosRadioList_ByCheapest>Least goodwill</PhobosRadioList_ByCheapest>
+  <PhobosRadioList_GroupCan>Right now</PhobosRadioList_GroupCan>
+  <PhobosRadioList_CanGo>Can go</PhobosRadioList_CanGo>
+  <PhobosRadioList_CannotGo>Cannot go</PhobosRadioList_CannotGo>
+  <PhobosRadioList_GroupCost>Goodwill</PhobosRadioList_GroupCost>
+  <PhobosRadioList_Free>Costs none</PhobosRadioList_Free>
+  <PhobosRadioList_Costs>Costs some</PhobosRadioList_Costs>
+
+  <!-- What is asked every few days. -->
+  <PhobosRadioList_AsSetUp>As set up</PhobosRadioList_AsSetUp>
+  <PhobosRadioList_ByNextDue>Next due</PhobosRadioList_ByNextDue>
+  <PhobosRadioList_ByTown>Town</PhobosRadioList_ByTown>
+  <PhobosRadioList_ByKind>What is asked</PhobosRadioList_ByKind>
+  <PhobosRadioList_GroupWaits>Held up</PhobosRadioList_GroupWaits>
+  <PhobosRadioList_WaitsFor>Waiting for something</PhobosRadioList_WaitsFor>
+  <PhobosRadioList_WaitsNot>Not held up</PhobosRadioList_WaitsNot>
+
+  <!-- The places that hold mail. -->
+  <PhobosRadioList_ChosenFirst>Chosen first</PhobosRadioList_ChosenFirst>
+  <PhobosRadioList_GroupChosen>Your mail on its way</PhobosRadioList_GroupChosen>
+  <PhobosRadioList_CouldHold>Could hold it</PhobosRadioList_CouldHold>
+  <PhobosRadioList_GroupWhose>Whose it is</PhobosRadioList_GroupWhose>
+  <PhobosRadioList_Towns>Another faction's</PhobosRadioList_Towns>
+
+  <!-- Orders several lists share. -->
+  <PhobosRadioList_ByCall>Callsign</PhobosRadioList_ByCall>
+  <PhobosRadioList_ByField>Field</PhobosRadioList_ByField>
+  <PhobosRadioList_GroupField>Field</PhobosRadioList_GroupField>
+
+  <!-- Comparing prices. -->
+  <PhobosRadioList_MostTowns>Most towns first</PhobosRadioList_MostTowns>
+  <PhobosRadioList_ByBestPrice>Best price</PhobosRadioList_ByBestPrice>
+  <PhobosRadioList_ByGap>Biggest gap between towns</PhobosRadioList_ByGap>
+  <PhobosRadioList_ByInStore>Most in store</PhobosRadioList_ByInStore>
+  <PhobosRadioList_GroupStore>In your store</PhobosRadioList_GroupStore>
+  <PhobosRadioList_InStore>You have some</PhobosRadioList_InStore>
+  <PhobosRadioList_NotInStore>You have none</PhobosRadioList_NotInStore>
+  <PhobosRadioList_GroupListed>Listed by</PhobosRadioList_GroupListed>
+  <PhobosRadioList_SeveralTowns>Two towns or more</PhobosRadioList_SeveralTowns>
+  <PhobosRadioList_OneTown>One town only</PhobosRadioList_OneTown>
+  <PhobosRadioList_GroupType>Type of goods</PhobosRadioList_GroupType>
+
+  <!-- Research with a town. -->
+  <PhobosRadioList_WorkFirst>Work in hand first</PhobosRadioList_WorkFirst>
+  <PhobosRadioList_ByTrust>Most trust</PhobosRadioList_ByTrust>
+  <PhobosRadioList_GroupPartner>Worked with before</PhobosRadioList_GroupPartner>
+  <PhobosRadioList_Partner>Yes</PhobosRadioList_Partner>
+  <PhobosRadioList_NotPartner>Not yet</PhobosRadioList_NotPartner>
+  <PhobosRadioList_GroupWork>A project together</PhobosRadioList_GroupWork>
+  <PhobosRadioList_Working>Under way</PhobosRadioList_Working>
+  <PhobosRadioList_NotWorking>None now</PhobosRadioList_NotWorking>
+  <PhobosRadioList_GroupNet>On the research net</PhobosRadioList_GroupNet>
+  <PhobosRadioList_Calling>Asking for somebody</PhobosRadioList_Calling>
+  <PhobosRadioList_NotCalling>Not asking</PhobosRadioList_NotCalling>
+
+  <!-- The station's log. -->
+  <PhobosRadioList_GroupLogKind>Sort of line</PhobosRadioList_GroupLogKind>
+  <PhobosRadioList_GroupWithWhom>With whom</PhobosRadioList_GroupWithWhom>
+  <PhobosRadioList_GroupContact>A contact</PhobosRadioList_GroupContact>
+  <PhobosRadioList_Contact>With a callsign</PhobosRadioList_Contact>
+  <PhobosRadioList_NoContact>Without one</PhobosRadioList_NoContact>
+
+  <!-- The QSL album. -->
+  <PhobosRadioList_ByDistance>Farthest</PhobosRadioList_ByDistance>
+  <PhobosRadioList_GroupContactKind>Kind of contact</PhobosRadioList_GroupContactKind>
+  <PhobosRadioList_GroupBand>Band</PhobosRadioList_GroupBand>
+  <PhobosRadioList_QslFirstContact>First contact</PhobosRadioList_QslFirstContact>
+  <PhobosRadioList_QslAdvice>Their advice to you</PhobosRadioList_QslAdvice>
+  <PhobosRadioList_QslFactionCall>Your call to them</PhobosRadioList_QslFactionCall>
+  <PhobosRadioList_QslFriend>A radio friend</PhobosRadioList_QslFriend>
+  <PhobosRadioList_QslNeighbour>Your help to them</PhobosRadioList_QslNeighbour>
+  <PhobosRadioList_QslRare>A rare station</PhobosRadioList_QslRare>
+  <PhobosRadioList_QslListener>Heard, not worked</PhobosRadioList_QslListener>
+  <PhobosRadioList_QslExpedition>An expedition</PhobosRadioList_QslExpedition>
+  <PhobosRadioList_QslBounce>By a bounce off orbit</PhobosRadioList_QslBounce>
+  <PhobosRadioList_QslShip>A ship overhead</PhobosRadioList_QslShip>
+
+  <!-- The picture album. -->
+  <PhobosRadioList_GroupSentOrNot>Sent or received</PhobosRadioList_GroupSentOrNot>
+  <PhobosRadioList_PictureSent>You sent it</PhobosRadioList_PictureSent>
+  <PhobosRadioList_PictureReceived>You received it</PhobosRadioList_PictureReceived>
+  <PhobosRadioList_GroupPrint>Printing</PhobosRadioList_GroupPrint>
+  <PhobosRadioList_ToPrint>To be printed</PhobosRadioList_ToPrint>
+  <PhobosRadioList_NotToPrint>Not to be printed</PhobosRadioList_NotToPrint>
+  <PhobosRadioList_GroupPictureKind>What it shows</PhobosRadioList_GroupPictureKind>
+  <PhobosRadioList_PicturePlace>A place</PhobosRadioList_PicturePlace>
+  <PhobosRadioList_PicturePortrait>A person</PhobosRadioList_PicturePortrait>
+  <PhobosRadioList_PictureMapShot>Your colony</PhobosRadioList_PictureMapShot>
+  <PhobosRadioList_PictureFind>Something a telescope found</PhobosRadioList_PictureFind>
+
+  <!-- Papers not in a folder. -->
+  <PhobosRadioList_ByWhere>Where it is</PhobosRadioList_ByWhere>
+  <PhobosRadioList_ByProject>Project</PhobosRadioList_ByProject>
+  <PhobosRadioList_ByStage>Stage</PhobosRadioList_ByStage>
+  <PhobosRadioList_GroupStart>Its start</PhobosRadioList_GroupStart>
+  <PhobosRadioList_StartKept>Still to be used</PhobosRadioList_StartKept>
+  <PhobosRadioList_StartSpent>Used already</PhobosRadioList_StartSpent>
+  <PhobosRadioList_GroupFiling>Going into a folder</PhobosRadioList_GroupFiling>
+  <PhobosRadioList_ToBeFiled>Somebody is to file it</PhobosRadioList_ToBeFiled>
+  <PhobosRadioList_NotToBeFiled>Staying where it is</PhobosRadioList_NotToBeFiled>
+</LanguageData>

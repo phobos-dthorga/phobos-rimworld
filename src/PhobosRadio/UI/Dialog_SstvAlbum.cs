@@ -1,4 +1,8 @@
+using System;
+using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Interface;
+using Phobos.Framework.Rules;
 using Phobos.Radio.Services;
 using RimWorld;
 using UnityEngine;
@@ -13,8 +17,43 @@ namespace Phobos.Radio.UI;
 /// </summary>
 public class Dialog_SstvAlbum : Window
 {
+    /// <summary>The name of the album's list, as saves and other mods know it (<see cref="PhobosLists"/>). Its rows are <see cref="SstvPicture"/>.</summary>
+    public const string PicturesList = "PhobosRadio.Station.Pictures";
+
     private Vector2 scroll;
     private SstvPicture? shown;
+    private PhobosListBar<SstvPicture>? bar;
+    private int filtersFor = -1;
+
+    private PhobosListBar<SstvPicture> Bar => bar ??= new PhobosListBar<SstvPicture>(PicturesList, new[]
+    {
+        new ListOrder<SstvPicture>("when", "PhobosRadioList_ByDate".Translate(), static (a, b) => a.Tick.CompareTo(b.Tick), reversedFirst: true),
+        new("sender", "PhobosRadioList_BySender".Translate(), static (a, b) => string.Compare(a.From, b.From, StringComparison.CurrentCultureIgnoreCase)),
+        new("call", "PhobosRadioList_ByCall".Translate(), static (a, b) => string.Compare(a.Call, b.Call, StringComparison.OrdinalIgnoreCase)),
+    }, static (picture, looked) => ListViewRule.Matches(looked, picture.From, picture.Call), static (a, b) => b.Id.CompareTo(a.Id), () => scroll = Vector2.zero);
+
+    /// <summary>The album has no count of changes of its own: how many pictures there are and the newest one's number says as much.</summary>
+    private static int VersionOf(IReadOnlyList<SstvPicture> album) => album.Count == 0 ? 0 : album.Count * 397 ^ album[album.Count - 1].Id;
+
+    /// <summary>What can be ticked: sent or received, to be printed or not, and the kinds of picture the album holds now.</summary>
+    private static List<ListFilter<SstvPicture>> Filters(IReadOnlyList<SstvPicture> album)
+    {
+        var filters = new List<ListFilter<SstvPicture>>();
+        ListViewRule.AddPair(filters, "way", "PhobosRadioList_GroupSentOrNot".Translate(), "PhobosRadioList_PictureSent".Translate(), "PhobosRadioList_PictureReceived".Translate(), static picture => picture.Sent);
+        ListViewRule.AddPair(filters, "print", "PhobosRadioList_GroupPrint".Translate(), "PhobosRadioList_ToPrint".Translate(), "PhobosRadioList_NotToPrint".Translate(), static picture => picture.ToPrint);
+        string kinds = "PhobosRadioList_GroupPictureKind".Translate();
+        foreach (SstvKind kind in album.Select(static picture => picture.Kind).Distinct().OrderBy(static kind => (int)kind))
+            filters.Add(new ListFilter<SstvPicture>("kind", kinds, kind.ToString(), KindLabel(kind), picture => picture.Kind == kind));
+        return filters;
+    }
+
+    private static string KindLabel(SstvKind kind) => kind switch
+    {
+        SstvKind.Place => "PhobosRadioList_PicturePlace".Translate(),
+        SstvKind.Portrait => "PhobosRadioList_PicturePortrait".Translate(),
+        SstvKind.MapShot => "PhobosRadioList_PictureMapShot".Translate(),
+        _ => "PhobosRadioList_PictureFind".Translate(),
+    };
     const float Thumb = 128f;
     const float ThumbHeight = Thumb * SstvArt.Height / SstvArt.Width;
     const float Gap = 10f;
@@ -32,9 +71,8 @@ public class Dialog_SstvAlbum : Window
     public override void DoWindowContents(Rect inRect)
     {
         using (new TextBlock(GameFont.Medium)) Widgets.Label(new Rect(0f, 0f, inRect.width, 34f), "PhobosRadioSstv_AlbumTitle".Translate());
-        var pictures = RadioSstv.Album.Reverse().ToList();
         Rect body = new(0f, 40f, inRect.width, inRect.height - 40f - CloseButSize.y - 10f);
-        if (pictures.Count == 0)
+        if (RadioSstv.Album.Count == 0)
         {
             using (new TextBlock(TextAnchor.MiddleCenter, ColoredText.SubtleGrayColor)) Widgets.Label(body, "PhobosRadioSstv_AlbumEmpty".Translate());
             return;
@@ -42,6 +80,21 @@ public class Dialog_SstvAlbum : Window
         if (shown != null)
         {
             DrawLarge(body, shown);
+            return;
+        }
+        PhobosListBar<SstvPicture> album = Bar;
+        int version = VersionOf(RadioSstv.Album);
+        if (filtersFor != version)
+        {
+            filtersFor = version;
+            album.SetFilters(Filters(RadioSstv.Album), "kind");
+        }
+        album.Refresh(RadioSstv.Album, version);
+        IReadOnlyList<SstvPicture> pictures = album.Shown;
+        body.yMin += album.Draw(new Rect(0f, body.y, Mathf.Min(inRect.width - 16f, 560f), 0f)) + 4f;
+        if (pictures.Count == 0)
+        {
+            using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, ColoredText.SubtleGrayColor)) Widgets.Label(body.ContractedBy(6f), "PhobosRadioList_NoneShownRows".Translate());
             return;
         }
         int perRow = Mathf.Max(1, (int)((body.width - 16f + Gap) / (Thumb + Gap)));
@@ -53,6 +106,8 @@ public class Dialog_SstvAlbum : Window
         {
             SstvPicture picture = pictures[i];
             Rect cell = new(i % perRow * (Thumb + Gap), i / perRow * rowHeight, Thumb, rowHeight - 4f);
+            // Only the pictures in view are drawn (Radio 0.219.0): each one is painted on first sight.
+            if (cell.yMax < scroll.y || cell.y > scroll.y + body.height) continue;
             Rect image = new(cell.x, cell.y, Thumb, ThumbHeight);
             GUI.DrawTexture(image, SstvArt.Picture(picture));
             Widgets.DrawBox(image);
@@ -85,7 +140,11 @@ public class Dialog_SstvAlbum : Window
         Rect bar = new(body.x, image.yMax + 10f, body.width, 30f);
         Caption(new Rect(bar.x, bar.y, 300f, 36f), picture);
         if (Widgets.ButtonText(new Rect(bar.xMax - 360f, bar.y, 170f, 30f), picture.ToPrint ? "PhobosRadioSstv_Unprint".Translate() : "PhobosRadioSstv_Print".Translate()))
+        {
             RadioSstv.MarkToPrint(picture, !picture.ToPrint);
+            // A picture marked or unmarked may pass a tick it did not before.
+            Bar.Stale();
+        }
         TooltipHandler.TipRegion(new Rect(bar.xMax - 360f, bar.y, 170f, 30f), "PhobosRadioSstv_PrintTip".Translate());
         if (Widgets.ButtonText(new Rect(bar.xMax - 180f, bar.y, 170f, 30f), "PhobosRadioSstv_Back".Translate())) shown = null;
     }

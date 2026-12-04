@@ -57,14 +57,20 @@ public static class PhobosRows
     /// <summary>An outlined pill of tiny text in a colour at (x, y). Returns its width.</summary>
     public static float Pill(float x, float y, string text, Color colour)
     {
+        float width;
+        using (new TextBlock(GameFont.Tiny)) width = Text.CalcSize(text).x + 10f;
+        Pill(new Rect(x, y, width, PillHeight), text, colour);
+        return width;
+    }
+
+    /// <summary>The same in a box the caller has measured already (Framework 0.464.0): a list that keeps its rows' widths asks the text's size once, not every frame.</summary>
+    public static void Pill(Rect rect, string text, Color colour)
+    {
         using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleCenter, colour))
         {
-            float width = Text.CalcSize(text).x + 10f;
-            var rect = new Rect(x, y, width, PillHeight);
             GUI.color = colour;
             Widgets.DrawBox(rect);
             Widgets.Label(rect, text);
-            return width;
         }
     }
 

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The bar over a list: its search box, order, filters and tags (Framework 0.464.0). -->
+  <PhobosList_Order>Order: {ORDER}</PhobosList_Order>
+  <PhobosList_OrderTip>Choose what this list is put in order by. It is remembered with this colony.</PhobosList_OrderTip>
+  <PhobosList_TurnTip>Turn the order the other way round.</PhobosList_TurnTip>
+  <PhobosList_Filter>Filter</PhobosList_Filter>
+  <PhobosList_FilterCount>Filter ({COUNT})</PhobosList_FilterCount>
+  <PhobosList_FilterTip>Tick what this list should show. Ticks under one heading widen it, and ticks under different headings narrow it. What you tick is remembered with this colony.</PhobosList_FilterTip>
+  <PhobosList_FilterTitle>Show only</PhobosList_FilterTitle>
+  <PhobosList_Untick>Untick all</PhobosList_Untick>
+  <PhobosList_Hidden>{COUNT} hidden</PhobosList_Hidden>
+  <PhobosList_ShowAll>Show all</PhobosList_ShowAll>
+  <PhobosList_ShowAllTip>Untick every filter of this list, so nothing is hidden.</PhobosList_ShowAllTip>
+  <PhobosList_Tag>{LABEL}  x</PhobosList_Tag>
+  <PhobosList_TagTip>{GROUP}: {LABEL}. Click to untick it.</PhobosList_TagTip>
+</LanguageData>

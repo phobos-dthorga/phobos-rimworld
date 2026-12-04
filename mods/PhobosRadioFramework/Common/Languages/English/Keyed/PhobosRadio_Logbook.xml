@@ -86,7 +86,4 @@
   <!-- Radio 0.71.0: the QSL album. -->
   <PhobosRadioQsl_OpenAlbum>Open the album</PhobosRadioQsl_OpenAlbum>
   <PhobosRadioQsl_AlbumTitle>QSL album: {COUNT} cards</PhobosRadioQsl_AlbumTitle>
-  <PhobosRadioQsl_AlbumSortDate>Newest first</PhobosRadioQsl_AlbumSortDate>
-  <PhobosRadioQsl_AlbumSortFaction>By faction</PhobosRadioQsl_AlbumSortFaction>
-  <PhobosRadioQsl_AlbumSortDistance>Farthest first</PhobosRadioQsl_AlbumSortDistance>
 </LanguageData>

@@ -290,6 +290,7 @@ Where this record's own rows stand in that order: **On the air** is slice 3, **T
 - **[Radio advice and relays](radio-advice-and-relays.md#relays)**: a relay repeats the programme onward, and carries a caller home. It needs of them a place for a one-way programme, which takes a channel on the relay while it is on.
 - **[Propaganda](radio-eme-sstv-propaganda.md#3-pirate-and-propaganda-stations-ideology)** (PP4): a station on all evening answers it, as RN12 does now.
 - **[The radio's upgrades](radio-upgrades-review.md#the-rows)** (RU22, RU23): the subpersona, and passive radar's best friend.
+- **[Care, friends and frenemies by mail](radio-care-mail.md#c-tapes-the-shelf-the-wallet-and-the-recorder-step-2)** (design approved 5 Dec 2026): the tape, its shelf, its wear and its copies (BR25 to BR27, BR30, BR31) are built there first, in the Framework, for this station to use.
 - **[Radio mail](radio-mail.md)**: fan letters. **[Parked vehicles](vehicle-parked-use.md#the-rows)** (PV1): listening in the cab. **[Working boats](working-boats.md)**: crews at sea, and the pirate.
 
 ## Who chose what

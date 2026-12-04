@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
@@ -14,18 +15,61 @@ public sealed partial class Window_RadioMail
 {
     const float SenderHigh = 34f;
 
-    sealed record SenderRow(MailSender Sender, int Letters);
+    /// <summary>The list of who writes' name, as saves and other mods know it (<see cref="PhobosLists"/>); its rows are <see cref="SenderRow"/>.</summary>
+    public const string SendersList = "PhobosRadio.Mail.Senders";
+
+    /// <summary>One who writes, with how many of their letters are kept and when the newest came (0 with none).</summary>
+    public sealed record SenderRow(MailSender Sender, int Letters, long LastAt);
 
     static readonly MailTelling?[] Tellings = { null, MailTelling.PopUp, MailTelling.Letter, MailTelling.Lamp, MailTelling.InboxOnly, MailTelling.Off };
 
     readonly List<SenderRow> senders = new();
+    PhobosListBar<SenderRow>? sendersBar;
+    int sendersVersion;
     Vector2 sendersScroll;
+
+    PhobosListBar<SenderRow> SendersBar
+    {
+        get
+        {
+            if (sendersBar != null) return sendersBar;
+            sendersBar = new PhobosListBar<SenderRow>(SendersList, new[]
+            {
+                // As it always was: the colony's own first, then by name, and those blocked last.
+                ListOrder<SenderRow>.Given("usual", "PhobosRadioList_Usual".Translate()),
+                new("name", "PhobosRadioList_ByName".Translate(), static (a, b) => string.Compare(a.Sender.name, b.Sender.name, StringComparison.CurrentCultureIgnoreCase)),
+                new("letters", "PhobosRadioList_ByLetters".Translate(), static (a, b) => a.Letters.CompareTo(b.Letters), reversedFirst: true),
+                new("last", "PhobosRadioList_ByLastWrote".Translate(), static (a, b) => a.LastAt.CompareTo(b.LastAt), reversedFirst: true),
+            }, static (row, looked) => ListViewRule.Matches(looked, row.Sender.name), changed: () => sendersScroll = Vector2.zero);
+            var filters = new List<ListFilter<SenderRow>>();
+            string group = "PhobosRadioList_GroupWho".Translate();
+            filters.Add(new("who", group, "ours", "PhobosRadioList_Ours".Translate(), static row => row.Sender is { ours: true, blocked: false }));
+            filters.Add(new("who", group, "known", "PhobosRadioPost_IsKnown".Translate().CapitalizeFirst(), static row => row.Sender is { ours: false, known: true, blocked: false }));
+            filters.Add(new("who", group, "stranger", "PhobosRadioPost_Stranger".Translate().CapitalizeFirst(), static row => row.Sender is { ours: false, known: false, blocked: false }));
+            filters.Add(new("who", group, "blocked", "PhobosRadioPost_IsBlocked".Translate().CapitalizeFirst(), static row => row.Sender.blocked));
+            group = "PhobosRadioList_GroupTelling".Translate();
+            foreach (MailTelling? each in Tellings)
+            {
+                MailTelling? telling = each;
+                filters.Add(new("telling", group, telling?.ToString() ?? "Grade", TellingText(telling), row => !row.Sender.blocked && row.Sender.Telling == telling));
+            }
+            sendersBar.SetFilters(filters);
+            return sendersBar;
+        }
+    }
 
     void ReadSenders()
     {
         senders.Clear();
-        Dictionary<string, int> counts = PhobosMail.Messages.GroupBy(message => message.sender).ToDictionary(group => group.Key, group => group.Count());
-        senders.AddRange(PhobosMail.Senders.OrderBy(sender => sender.blocked).ThenByDescending(sender => sender.ours).ThenBy(sender => sender.name).Select(sender => new SenderRow(sender, counts.GetValueOrDefault(sender.key))));
+        sendersVersion++;
+        var counts = new Dictionary<string, (int Letters, long LastAt)>();
+        foreach (PhobosMessage message in PhobosMail.Messages)
+        {
+            (int letters, long lastAt) = counts.GetValueOrDefault(message.sender);
+            counts[message.sender] = (letters + 1, Math.Max(lastAt, message.arrivedAt));
+        }
+        senders.AddRange(PhobosMail.Senders.OrderBy(sender => sender.blocked).ThenByDescending(sender => sender.ours).ThenBy(sender => sender.name)
+            .Select(sender => new SenderRow(sender, counts.GetValueOrDefault(sender.key).Letters, counts.GetValueOrDefault(sender.key).LastAt)));
     }
 
     static string TellingText(MailTelling? telling) => telling switch
@@ -64,11 +108,20 @@ public sealed partial class Window_RadioMail
             using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, Soft)) Widgets.Label(new Rect(rect.x + 4f, y, rect.width, 30f), "PhobosRadioPost_SendersNone".Translate());
             return;
         }
+        PhobosListBar<SenderRow> bar = SendersBar;
+        bar.Refresh(senders, sendersVersion);
+        IReadOnlyList<SenderRow> shown = bar.Shown;
+        y += bar.Draw(new Rect(rect.x, y, Mathf.Min(rect.width, 520f), 0f));
         var outer = new Rect(rect.x, y, rect.width, rect.yMax - y);
-        var view = new Rect(0f, 0f, rect.width - 16f, senders.Count * SenderHigh);
+        if (shown.Count == 0)
+        {
+            using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(outer.ContractedBy(6f), "PhobosRadioList_NoneShownRows".Translate());
+            return;
+        }
+        var view = new Rect(0f, 0f, rect.width - 16f, shown.Count * SenderHigh);
         Widgets.BeginScrollView(outer, ref sendersScroll, view);
-        int first = Mathf.Max(0, (int)(sendersScroll.y / SenderHigh)), last = Mathf.Min(senders.Count - 1, (int)((sendersScroll.y + outer.height) / SenderHigh));
-        for (int i = first; i <= last; i++) Sender(new Rect(0f, i * SenderHigh, view.width, SenderHigh - 4f), senders[i]);
+        int first = Mathf.Max(0, (int)(sendersScroll.y / SenderHigh)), last = Mathf.Min(shown.Count - 1, (int)((sendersScroll.y + outer.height) / SenderHigh));
+        for (int i = first; i <= last; i++) Sender(new Rect(0f, i * SenderHigh, view.width, SenderHigh - 4f), shown[i]);
         Widgets.EndScrollView();
     }
 

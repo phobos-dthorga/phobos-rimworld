@@ -1750,7 +1750,7 @@ Then you are asked whether to answer. **Answering may bring visitors some days l
 
 | Pane | What it is for |
 | --- | --- |
-| **Inbox** | Read what has come. Search it, show only the unread or the pinned, answer, pin, throw away |
+| **Inbox** | Read what has come. [Search, order and filter it](#search-order-and-filter-any-list-from-02190), answer, pin, throw away, one letter or many |
 | **Under way** | What is on its way and the one thing each piece waits for. Anything that has not left yet can be called back |
 | **Write** | Send from this home |
 | **Ask** (from 0.191.0) | [Ask a town for something](#ask-a-town-for-something-from-01910): prices, news, HF openings, a lead, a book. Once, or every few days |
@@ -1785,6 +1785,34 @@ Then you are asked whether to answer. **Answering may bring visitors some days l
 - **How much is kept:** 1,000 letters, by the setting **Most mail kept** (D'thorga Framework's settings, General, Mail). At the limit the oldest read routine letter goes first. **An unread or pinned letter never goes to make room**, so pin what you want to keep.
 - **Gotcha: if all that is kept is unread or pinned, new routine letters are turned away**, and you are told.
 - Letters that researchers wrote before this version are listed too, without postmarks. They cannot be pinned or thrown away.
+- Not yet tested in game.
+
+### Search, order and filter any list (from 0.219.0)
+
+**Every list of the radio station has the same bar above it**: the mail window's lists, **Compare prices**, the towns of joint research, the station's **Log**, the QSL album, the picture album, and the papers not in a folder.
+
+| On the bar | What it does |
+| --- | --- |
+| **The search box** (on the longer lists) | Shows rows that hold every word you type, in any order |
+| **Order: ...** | Choose what the list is ordered by. The small button beside it turns the order round |
+| **Filter** | Opens tick boxes under headings. Press on one and go over others to tick many |
+| **A tag** above the list | Something that is ticked. Click it to untick it |
+| **12 hidden**, **Show all** | How many rows your ticks keep out of sight, and one press to see them all |
+
+- **Ticks under one heading widen the list; headings narrow each other.** Tick **Ally** and **Neutral** to see both. Tick **Ally** and, under **Code book**, **Shares one with this home** to see only allies that share a code book with you.
+- **Each list remembers its order and ticks**, with your game. A new game starts every list as it always was.
+- **Gotcha: a list that looks short may have ticks on it.** Look for tags and for the count of hidden rows.
+- **A letter you open from an alert is always shown**, whatever is ticked. Counts, the alert and the lamp never look at ticks.
+- **Towns to write to** can be ordered by **nearest**, **goodwill**, **last written to** or **quickest answer now**. The last is worked out a few towns at a time while you look, so its figures fill in over a few seconds.
+- **Give a town a star** by the small star at the right of its row, then tick **With a star** to see your favourites only.
+
+**Many letters at once:**
+
+1. **Tick the box at the left of a letter.** Press on one box and go over the others to tick them too. No drag is needed: **Shift with a click** ticks every letter between two, and the box above the list ticks all that are shown.
+2. Press **Read**, **Unread**, **Pin**, **Unpin** or **Throw away**.
+
+- **Throw away asks first**, says how many, and how many of them you have not read. **Pinned letters stay.**
+- **A tick goes when its letter is no longer shown**, so nothing out of sight is thrown away.
 - Not yet tested in game.
 
 ### Mail across the planet by HF (from 0.188.0)
@@ -2439,7 +2467,7 @@ log, newest first: advice calls, other factions' help, friends made and lost, ra
   cards, as with a bookcase; colonists read them from there. A room with a radio station and a QSL wall is a **ham shack**: radio work
   there goes 10% faster, and radio operators enjoy a decent one (+2). Each award comes as a **framed certificate** to place;
   colonists admire it as art.
-- **The QSL album**: on the Log tab, **Open the album** shows every card, newest first, by faction or farthest first.
+- **The QSL album**: on the Log tab, **Open the album** shows every card. [Search, order and filter it](#search-order-and-filter-any-list-from-02190) by date, faction, distance, callsign, kind of contact or band.
 - **Rare stations**: now and then, by letter, a rare station is on the air for a few hours (a ship at sea, an expedition on the
   ice, a lone outpost). Select your HF station and press **Call** while a band is open to it, for a rare card.
 - **DX expeditions**: about once a year (the radio's settings: **DX expeditions a year**), a letter days ahead says a radio

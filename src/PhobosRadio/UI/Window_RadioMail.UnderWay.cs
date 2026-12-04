@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
@@ -19,13 +21,61 @@ public sealed partial class Window_RadioMail
     const float SatelliteHeight = 40f, PieceHeight = 50f;
 
     sealed record SatelliteRow(WorldObject_PhobosSatellite Satellite, double Held, string Pass, bool Serves);
-    sealed record PieceRow(SatelliteMailItem? Item, SatelliteMailDef? Def, string Title, string Doing, string Left);
+    /// <summary>The list of what is under way's name, as saves and other mods know it (<see cref="PhobosLists"/>); its rows are <see cref="PieceRow"/>.</summary>
+    public const string UnderWayList = "PhobosRadio.Mail.UnderWay";
+
+    public const string PieceWaiting = "waiting", PieceCrossing = "crossing", PieceAnswering = "answering", PieceByHand = "hand", PiecePrinting = "print";
+
+    /// <summary>One piece under way, as the list shows it.</summary>
+    /// <param name="State">What it is doing: one of the Piece words above.</param>
+    /// <param name="Way">The way it goes, where it goes by one.</param>
+    /// <param name="LeftTicks">How long until it is done; <see cref="int.MaxValue"/> where that is not known.</param>
+    public sealed record PieceRow(SatelliteMailItem? Item, SatelliteMailDef? Def, string Title, string Doing, string Left, string State = PieceWaiting, PhobosMailWayDef? Way = null, int LeftTicks = int.MaxValue);
 
     static readonly Color Writing = BudgetSteps.Needed;
 
     readonly List<SatelliteRow> satellites = new();
     readonly List<PieceRow> pieces = new();
+    PhobosListBar<PieceRow>? piecesBar;
+    int piecesVersion;
     Vector2 piecesScroll, satellitesScroll;
+
+    PhobosListBar<PieceRow> PiecesBar
+    {
+        get
+        {
+            if (piecesBar != null) return piecesBar;
+            piecesBar = new PhobosListBar<PieceRow>(UnderWayList, new[]
+            {
+                ListOrder<PieceRow>.Given("sent", "PhobosRadioList_AsSent".Translate()),
+                new("soonest", "PhobosRadioList_BySoonest".Translate(), static (a, b) => a.LeftTicks.CompareTo(b.LeftTicks)),
+                new("urgency", "PhobosRadioList_ByUrgency".Translate(), static (a, b) => (a.Item?.grade ?? MailGrade.Routine).CompareTo(b.Item?.grade ?? MailGrade.Routine), reversedFirst: true),
+                new("place", "PhobosRadioList_ByPlace".Translate(), static (a, b) => string.Compare(a.Item?.townName ?? "", b.Item?.townName ?? "", StringComparison.CurrentCultureIgnoreCase)),
+            }, changed: () => piecesScroll = Vector2.zero);
+            var filters = new List<ListFilter<PieceRow>>();
+            string group = "PhobosRadioList_GroupDoing".Translate();
+            filters.Add(new("doing", group, PieceWaiting, "PhobosRadioList_Waiting".Translate(), static row => row.State == PieceWaiting));
+            filters.Add(new("doing", group, PieceCrossing, "PhobosRadioList_Crossing".Translate(), static row => row.State == PieceCrossing));
+            filters.Add(new("doing", group, PieceAnswering, "PhobosRadioList_Answering".Translate(), static row => row.State == PieceAnswering));
+            filters.Add(new("doing", group, PieceByHand, "PhobosRadioList_ByHand".Translate(), static row => row.State == PieceByHand));
+            filters.Add(new("doing", group, PiecePrinting, "PhobosRadioList_Printing".Translate(), static row => row.State == PiecePrinting));
+            group = "PhobosRadioList_GroupWay".Translate();
+            foreach (PhobosMailWayDef each in DefDatabase<PhobosMailWayDef>.AllDefsListForReading)
+            {
+                PhobosMailWayDef way = each;
+                filters.Add(new("way", group, way.defName, way.LabelCap, row => row.Way == way));
+            }
+            piecesBar.SetFilters(filters);
+            return piecesBar;
+        }
+    }
+
+    static string StateOf(SatelliteMailItem item) => SatelliteMail.WaitOf(item).Wait switch
+    {
+        MailWait.Writing => PieceAnswering,
+        MailWait.Moving or MailWait.Microwave or MailWait.Radio or MailWait.Steps => PieceCrossing,
+        _ => PieceWaiting,
+    };
 
     void ReadPieces()
     {
@@ -37,20 +87,24 @@ public sealed partial class Window_RadioMail
                 satellites.Add(new SatelliteRow(satellite, SatelliteMail.Held(satellite), PassOf(satellite, ground), ground != null && !satellite.Silent));
             }
         pieces.Clear();
+        piecesVersion++;
         foreach (SatelliteMailItem item in SatelliteMail.Items)
             if (item.HomeMap == home)
-                pieces.Add(new PieceRow(item, item.def, TitleOf(item), SatelliteMail.WaitText(item), SatelliteMail.LeftTicks(item) is { } left
-                    ? (item.OneWay ? "PhobosRadioHomes_Left" : "PhobosRadioMail_Left").Translate(left.ToStringTicksToPeriod().Named("TIME")).Resolve() : ""));
+            {
+                int? left = SatelliteMail.LeftTicks(item);
+                pieces.Add(new PieceRow(item, item.def, TitleOf(item), SatelliteMail.WaitText(item), left is { } ticks
+                    ? (item.OneWay ? "PhobosRadioHomes_Left" : "PhobosRadioMail_Left").Translate(ticks.ToStringTicksToPeriod().Named("TIME")).Resolve() : "", StateOf(item), MailRoutes.WayOf(item), left ?? int.MaxValue));
+            }
         ReadRoadPieces();
         foreach (PrintWaiting print in HomePrinting.All)
             if (print is { def: { } def, content: { } content } && print.HomeMap == home)
                 pieces.Add(new PieceRow(null, def, "PhobosRadioHomes_PrintTitle".Translate(content.LabelNoCount.CapitalizeFirst().Named("THING"), print.from.Named("FROM")).Resolve(),
-                    "PhobosRadioHomes_PrintWaits".Translate(HomePrinting.CostText(def).Named("COST")).Resolve(), ""));
+                    "PhobosRadioHomes_PrintWaits".Translate(HomePrinting.CostText(def).Named("COST")).Resolve(), "", PiecePrinting));
         // Radio 0.197.0 (ML13): what goes by hand belongs to no one home until it is opened.
         foreach (BagWaiting bag in Mailbags.Waiting) pieces.Add(Hand(bag.def, Mailbags.Row(bag)));
         foreach (BagOut bag in Mailbags.Out) pieces.Add(Hand(bag.bag?.item?.def, Mailbags.Row(bag)));
 
-        static PieceRow Hand(SatelliteMailDef? def, (string Title, string State) row) => new(null, def, row.Title, row.State, "");
+        static PieceRow Hand(SatelliteMailDef? def, (string Title, string State) row) => new(null, def, row.Title, row.State, "", PieceByHand, RadioMailDefOf.PhobosRadio_ByHand);
     }
 
     static string TitleOf(SatelliteMailItem item)
@@ -134,14 +188,18 @@ public sealed partial class Window_RadioMail
     {
         Widgets.BeginGroup(rect);
         float y = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioMail_SectionUnderWay".Translate(), pieces.Count(piece => piece.Item is { letter: null }) + " / " + SatelliteMail.MostUnderWay);
+        PhobosListBar<PieceRow> bar = PiecesBar;
+        bar.Refresh(pieces, piecesVersion);
+        IReadOnlyList<PieceRow> shown = bar.Shown;
+        if (pieces.Count > 1 || bar.Hidden > 0) y += bar.Draw(new Rect(0f, y, rect.width, 0f));
         var outer = new Rect(0f, y, rect.width, rect.height - y);
-        if (pieces.Count == 0)
-            using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(outer.ContractedBy(6f), "PhobosRadioMail_NoneUnderWay".Translate());
-        var view = new Rect(0f, 0f, rect.width - 16f, pieces.Count * PieceHeight);
+        if (shown.Count == 0)
+            using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(outer.ContractedBy(6f), (pieces.Count == 0 ? "PhobosRadioMail_NoneUnderWay" : "PhobosRadioList_NoneShownRows").Translate());
+        var view = new Rect(0f, 0f, rect.width - 16f, shown.Count * PieceHeight);
         Widgets.BeginScrollView(outer, ref piecesScroll, view);
-        for (int i = 0; i < pieces.Count; i++)
+        for (int i = 0; i < shown.Count; i++)
         {
-            PieceRow piece = pieces[i];
+            PieceRow piece = shown[i];
             var row = new Rect(0f, i * PieceHeight, view.width, PieceHeight - 4f);
             Widgets.DrawBoxSolid(row, new Color(1f, 1f, 1f, 0.03f));
             if (piece.Def is { } def) GUI.DrawTexture(new Rect(6f, row.y + 8f, 28f, 28f), def.Icon, ScaleMode.ScaleToFit);

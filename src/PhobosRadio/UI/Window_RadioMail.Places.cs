@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Rules;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -21,9 +23,36 @@ public sealed partial class Window_RadioMail
 
     static readonly Color Shut = new(0.10f, 0.12f, 0.14f), NowEdge = new(1f, 0.90f, 0.62f);
 
-    sealed record PlaceRow(WorldObject Place, string Name, string State, bool Chosen, bool Passes);
+    /// <summary>The list of places that hold mail's name, as saves and other mods know it (<see cref="PhobosLists"/>); its rows are <see cref="PlaceRow"/>.</summary>
+    public const string PlacesList = "PhobosRadio.Mail.Places";
+
+    /// <param name="Chosen">It holds the colony's mail; one that is not could.</param>
+    /// <param name="Tiles">How far it is from the home whose desk this is.</param>
+    public sealed record PlaceRow(WorldObject Place, string Name, string State, bool Chosen, bool Passes, float Tiles);
 
     readonly List<PlaceRow> placeRows = new();
+    PhobosListBar<PlaceRow>? placesBar;
+    int placeRowsVersion;
+
+    PhobosListBar<PlaceRow> PlacesBar
+    {
+        get
+        {
+            if (placesBar != null) return placesBar;
+            placesBar = new PhobosListBar<PlaceRow>(PlacesList, new[]
+            {
+                // As it always was: those chosen first, then the colony's own, each by how near it is.
+                ListOrder<PlaceRow>.Given("usual", "PhobosRadioList_ChosenFirst".Translate()),
+                new("nearest", "PhobosRadioList_ByNearest".Translate(), static (a, b) => a.Tiles.CompareTo(b.Tiles)),
+                new("name", "PhobosRadioList_ByName".Translate(), static (a, b) => string.Compare(a.Name, b.Name, StringComparison.CurrentCultureIgnoreCase)),
+            }, static (row, looked) => ListViewRule.Matches(looked, row.Name, row.State), changed: () => holdersScroll = Vector2.zero);
+            var filters = new List<ListFilter<PlaceRow>>();
+            ListViewRule.AddPair(filters, "chosen", "PhobosRadioList_GroupChosen".Translate(), "PhobosRadioList_Holds".Translate(), "PhobosRadioList_CouldHold".Translate(), static row => row.Chosen);
+            ListViewRule.AddPair(filters, "whose", "PhobosRadioList_GroupWhose".Translate(), "PhobosRadioList_Ours".Translate(), "PhobosRadioList_Towns".Translate(), static row => row.Place.Faction is not { IsPlayer: false });
+            placesBar.SetFilters(filters);
+            return placesBar;
+        }
+    }
     /// <summary>The code books there are (Radio 0.197.0, ML28).</summary>
     readonly List<(CodePair Pair, string Title, string State)> codeRows = new();
     Vector2 holdersScroll, codesScroll;
@@ -31,6 +60,7 @@ public sealed partial class Window_RadioMail
     void ReadPlaces()
     {
         placeRows.Clear();
+        placeRowsVersion++;
         codeRows.Clear();
         foreach (CodePair pair in CodeBooks.All)
         {
@@ -50,7 +80,7 @@ public sealed partial class Window_RadioMail
             : "PhobosRadioSteps_KindHome".Translate().Resolve();
         if (held > 0) state += " " + "PhobosRadioSteps_Holds".Translate(held.Named("COUNT")).Resolve();
         if (chosen && !passes) state = "PhobosRadioSteps_NotNow".Translate().Resolve() + " " + state;
-        return new PlaceRow(place, place.LabelCap, state, chosen, passes);
+        return new PlaceRow(place, place.LabelCap, state, chosen, passes, Find.WorldGrid.ApproxDistanceInTiles(home.Tile, place.Tile));
     }
 
     void Places(Rect rect)
@@ -74,11 +104,21 @@ public sealed partial class Window_RadioMail
                     Widgets.Label(outer.ContractedBy(6f), "PhobosRadioSteps_NoPlaces".Translate(RadioRulesDef.Current.mailHolderGoodwill.Named("GOODWILL")));
                 return;
             }
-            var view = new Rect(0f, 0f, rect.width - 16f, placeRows.Count * HolderHigh);
+            PhobosListBar<PlaceRow> bar = PlacesBar;
+            bar.Refresh(placeRows, placeRowsVersion);
+            IReadOnlyList<PlaceRow> shown = bar.Shown;
+            float used = bar.Draw(new Rect(0f, y, Mathf.Min(rect.width, 520f), 0f));
+            outer.yMin += used;
+            if (shown.Count == 0)
+            {
+                using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(outer.ContractedBy(6f), "PhobosRadioList_NoneShownRows".Translate());
+                return;
+            }
+            var view = new Rect(0f, 0f, rect.width - 16f, shown.Count * HolderHigh);
             Widgets.BeginScrollView(outer, ref holdersScroll, view);
-            int first = Mathf.Max(0, (int)(holdersScroll.y / HolderHigh)), last = Mathf.Min(placeRows.Count - 1, (int)((holdersScroll.y + outer.height) / HolderHigh));
+            int first = Mathf.Max(0, (int)(holdersScroll.y / HolderHigh)), last = Mathf.Min(shown.Count - 1, (int)((holdersScroll.y + outer.height) / HolderHigh));
             for (int i = first; i <= last; i++)
-                if (Holder(new Rect(0f, i * HolderHigh, view.width, HolderHigh - 4f), placeRows[i])) break;
+                if (Holder(new Rect(0f, i * HolderHigh, view.width, HolderHigh - 4f), shown[i])) break;
             Widgets.EndScrollView();
         }
         finally

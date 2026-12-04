@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Rules;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -23,15 +24,15 @@ public sealed class Window_PriceList : Window
     const float NameWide = 250f, TownWide = 122f, RowHigh = 34f, HeadHigh = 78f;
     static readonly Color Soft = new(0.74f, 0.77f, 0.79f), RowFill = new(1f, 1f, 1f, 0.03f);
 
-    sealed record Row(ThingDef Thing, int Have, PriceLine?[] Lines, int Best, PriceTurn[] Turns);
+    /// <summary>The name of the list of things compared, as saves and other mods know it (<see cref="PhobosLists"/>). Its rows are <see cref="PriceRow"/>.</summary>
+    public const string ThingsList = "PhobosRadio.Prices.Things";
 
     readonly Map home;
-    readonly QuickSearchWidget search = new();
     readonly List<PriceSheet> towns = new();
-    readonly List<Row> rows = new();
+    readonly List<PriceRow> rows = new();
+    PhobosListBar<PriceRow>? bar;
     bool buying = true;
-    int readTick = -99999, version = -1;
-    string searched = "";
+    int readTick = -99999, version = -1, rowsVersion;
     Vector2 scroll;
     /// <summary>The thing whose earlier lists are shown below (Radio 0.216.0); null for none.</summary>
     ThingDef? picked;
@@ -69,24 +70,46 @@ public sealed class Window_PriceList : Window
     void Read()
     {
         int now = Find.TickManager.TicksGame;
-        string looked = search.filter.Text;
-        if (now - readTick < ReadTicks && now >= readTick && version == TownPrices.Version && searched == looked) return;
-        (readTick, version, searched) = (now, TownPrices.Version, looked);
+        if (now - readTick < ReadTicks && now >= readTick && version == TownPrices.Version) return;
+        (readTick, version) = (now, TownPrices.Version);
+        rowsVersion++;
         towns.Clear();
         towns.AddRange(TownPrices.Sheets.Where(static sheet => sheet.town is { Destroyed: false }).OrderBy(sheet => Find.WorldGrid.ApproxDistanceInTiles(home.Tile, sheet.town!.Tile)));
         rows.Clear();
         foreach (ThingDef thing in towns.SelectMany(sheet => sheet.Lines(buying)).Select(static line => line.thing!).Distinct())
         {
-            if (looked.Length > 0 && thing.label.IndexOf(looked, StringComparison.CurrentCultureIgnoreCase) < 0) continue;
             PriceLine?[] lines = towns.Select(sheet => sheet.Lines(buying).Find(line => line.thing == thing)).ToArray();
-            rows.Add(new Row(thing, HomeReports.InStore(home, thing), lines, AskedRule.Best(lines.Select(static line => line?.price ?? 0f).ToList(), buying),
+            rows.Add(new PriceRow(thing, HomeReports.InStore(home, thing), lines, AskedRule.Best(lines.Select(static line => line?.price ?? 0f).ToList(), buying),
                 towns.Select(sheet => TownPrices.PastOf(sheet.town!, buying)?.Turn(thing.defName) ?? PriceTurn.Same).ToArray()));
         }
-        // What can be compared first, and of that by name.
-        rows.SortBy(static row => -row.Lines.Count(static line => line != null), static row => row.Thing.label);
-        search.noResultsMatched = rows.Count == 0 && looked.Length > 0;
+        // What can be compared first, and of that by name: how the list starts, until another order is chosen.
+        rows.SortBy(static row => -row.Listed, static row => row.Name);
+        Bar.SetFilters(Filters(), "type");
         if (towns.Count > 1 && Seen.Wants("radio.price-compare", null, buying ? "sell" : "pay"))
             Seen.Note("radio.price-compare", null, towns.Count + " towns, " + rows.Count(static row => row.Best >= 0) + " with a best", buying ? "sell" : "pay", new[] { new KeyValuePair<string, double>("towns", towns.Count) });
+    }
+
+    PhobosListBar<PriceRow> Bar => bar ??= new PhobosListBar<PriceRow>(ThingsList, new[]
+    {
+        ListOrder<PriceRow>.Given("usual", "PhobosRadioList_MostTowns".Translate()),
+        new("name", "PhobosRadioList_ByName".Translate(), static (a, b) => string.Compare(a.Name, b.Name, StringComparison.CurrentCultureIgnoreCase)),
+        // The best price is the highest when selling and the lowest when buying, so the bar's turn button is what puts either end first.
+        new("best", "PhobosRadioList_ByBestPrice".Translate(), static (a, b) => a.BestPrice.CompareTo(b.BestPrice), reversedFirst: true),
+        new("gap", "PhobosRadioList_ByGap".Translate(), static (a, b) => a.Gap.CompareTo(b.Gap), reversedFirst: true),
+        new("store", "PhobosRadioList_ByInStore".Translate(), static (a, b) => a.Have.CompareTo(b.Have), reversedFirst: true),
+    }, static (row, looked) => ListViewRule.Matches(looked, row.Name, row.Type), static (a, b) => string.Compare(a.Name, b.Name, StringComparison.CurrentCultureIgnoreCase),
+        () => scroll = new Vector2(scroll.x, 0f));
+
+    /// <summary>What can be ticked: whether you have any, whether more than one town lists it, and the types of goods the lists hold now.</summary>
+    List<ListFilter<PriceRow>> Filters()
+    {
+        var filters = new List<ListFilter<PriceRow>>();
+        ListViewRule.AddPair(filters, "store", "PhobosRadioList_GroupStore".Translate(), "PhobosRadioList_InStore".Translate(), "PhobosRadioList_NotInStore".Translate(), static row => row.Have > 0);
+        ListViewRule.AddPair(filters, "listed", "PhobosRadioList_GroupListed".Translate(), "PhobosRadioList_SeveralTowns".Translate(), "PhobosRadioList_OneTown".Translate(), static row => row.Listed > 1);
+        string group = "PhobosRadioList_GroupType".Translate();
+        foreach (string type in rows.Select(static row => row.Type).Distinct().OrderBy(static type => type, StringComparer.CurrentCultureIgnoreCase))
+            filters.Add(new ListFilter<PriceRow>("type", group, type, type, row => row.Type == type));
+        return filters;
     }
 
     // ---- Drawing ----
@@ -94,6 +117,9 @@ public sealed class Window_PriceList : Window
     void Draw(Rect inRect)
     {
         Read();
+        PhobosListBar<PriceRow> things = Bar;
+        things.Refresh(rows, rowsVersion);
+        IReadOnlyList<PriceRow> shown = things.Shown;
         using (new TextBlock(GameFont.Medium)) Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width - 40f, 34f), "PhobosRadioAsk_PriceListTitle".Translate());
         float y = inRect.y + 38f, x = inRect.x;
         void Side(bool which, string label, string tip)
@@ -110,8 +136,9 @@ public sealed class Window_PriceList : Window
         }
         Side(true, "PhobosRadioAsk_SideSell".Translate().Resolve(), "PhobosRadioAsk_SideSellTip".Translate().Resolve());
         Side(false, "PhobosRadioAsk_SidePay".Translate().Resolve(), "PhobosRadioAsk_SidePayTip".Translate().Resolve());
-        search.OnGUI(new Rect(inRect.xMax - 220f, y, 220f, QuickSearchWidget.WidgetHeight), () => readTick = -99999);
-        y += 34f;
+        // The bar sits to the right of the two sides: its search box beside them, its order and what is ticked beneath.
+        float barWide = Mathf.Min(460f, inRect.xMax - x - 12f);
+        y += Mathf.Max(34f, things.Draw(new Rect(inRect.xMax - barWide, y, barWide, 0f)) + 4f);
         float below = picked != null ? PricePastView.Height + 6f : 0f;
         var body = new Rect(inRect.x, y, inRect.width, inRect.yMax - CloseButSize.y - 34f - y - below);
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(new Rect(inRect.x, body.yMax + below + 4f, inRect.width, 20f), "PhobosRadioAsk_PriceListFoot".Translate());
@@ -126,21 +153,23 @@ public sealed class Window_PriceList : Window
             using (new TextBlock(GameFont.Small, TextAnchor.MiddleCenter, Soft)) Widgets.Label(body.ContractedBy(40f), "PhobosRadioAsk_PriceListEmpty".Translate());
             return;
         }
+        if (shown.Count == 0 && rows.Count > 0)
+            using (new TextBlock(GameFont.Small, TextAnchor.MiddleCenter, Soft)) Widgets.Label(new Rect(body.x, body.y + HeadHigh, body.width, 60f), "PhobosRadioList_NoneShownRows".Translate());
         var outer = new Rect(body.x + NameWide, body.y + HeadHigh, body.width - NameWide, body.height - HeadHigh);
-        var view = new Rect(0f, 0f, Mathf.Max(towns.Count * TownWide, outer.width - 16f), rows.Count * RowHigh);
-        int first = Mathf.Max(0, (int)(scroll.y / RowHigh)), last = Mathf.Min(rows.Count - 1, (int)((scroll.y + outer.height) / RowHigh));
+        var view = new Rect(0f, 0f, Mathf.Max(towns.Count * TownWide, outer.width - 16f), shown.Count * RowHigh);
+        int first = Mathf.Max(0, (int)(scroll.y / RowHigh)), last = Mathf.Min(shown.Count - 1, (int)((scroll.y + outer.height) / RowHigh));
         // The towns along the top go sideways with the table, the things down its side up and down with it.
         Widgets.BeginGroup(new Rect(outer.x, body.y, outer.width - 16f, HeadHigh));
         for (int i = 0; i < towns.Count; i++) Town(new Rect(i * TownWide - scroll.x, 0f, TownWide - 4f, HeadHigh - 4f), towns[i]);
         Widgets.EndGroup();
         Widgets.BeginGroup(new Rect(body.x, outer.y, NameWide, outer.height - 16f));
-        for (int i = first; i <= last; i++) Thing(new Rect(0f, i * RowHigh - scroll.y, NameWide - 6f, RowHigh - 2f), rows[i]);
+        for (int i = first; i <= last; i++) Thing(new Rect(0f, i * RowHigh - scroll.y, NameWide - 6f, RowHigh - 2f), shown[i]);
         Widgets.EndGroup();
         Widgets.BeginScrollView(outer, ref scroll, view);
         for (int i = first; i <= last; i++)
         {
             Widgets.DrawBoxSolid(new Rect(0f, i * RowHigh, view.width, RowHigh - 2f), RowFill);
-            for (int t = 0; t < towns.Count; t++) Cell(new Rect(t * TownWide, i * RowHigh, TownWide - 4f, RowHigh - 2f), rows[i], t);
+            for (int t = 0; t < towns.Count; t++) Cell(new Rect(t * TownWide, i * RowHigh, TownWide - 4f, RowHigh - 2f), shown[i], t);
         }
         Widgets.EndScrollView();
     }
@@ -170,7 +199,7 @@ public sealed class Window_PriceList : Window
         if (Widgets.ButtonInvisible(rect)) CameraJumper.TryJumpAndSelect(town);
     }
 
-    void Thing(Rect rect, Row row)
+    void Thing(Rect rect, PriceRow row)
     {
         Widgets.DrawBoxSolid(rect, RowFill);
         if (row.Thing == picked) Widgets.DrawHighlightSelected(rect);
@@ -182,7 +211,7 @@ public sealed class Window_PriceList : Window
         if (Widgets.ButtonInvisible(rect)) picked = picked == row.Thing ? null : row.Thing;
     }
 
-    void Cell(Rect rect, Row row, int town)
+    void Cell(Rect rect, PriceRow row, int town)
     {
         if (row.Lines[town] is not { } line) return;
         bool old = TownPrices.AgeOf(towns[town]) == PriceAge.Old, best = row.Best == town;
@@ -213,4 +242,58 @@ public sealed class Window_PriceList : Window
         GUI.color = Color.white;
         TooltipHandler.TipRegion(mark.ExpandedBy(4f), (up ? "PhobosRadioPast_Dearer" : "PhobosRadioPast_Cheaper").Translate());
     }
+}
+
+/// <summary>
+/// One thing in the price comparison (<see cref="Window_PriceList.ThingsList"/>), with what each town charges or pays for it. Public so that another mod can add an
+/// order or a filter to that list (<see cref="PhobosLists"/>); its figures are worked out once, when the lists are read.
+/// </summary>
+public sealed class PriceRow
+{
+    public PriceRow(ThingDef thing, int have, PriceLine?[] lines, int best, PriceTurn[] turns)
+    {
+        (Thing, Have, Lines, Best, Turns) = (thing, have, lines, best, turns);
+        Name = thing.label ?? thing.defName;
+        Type = thing.FirstThingCategory?.LabelCap.Resolve() ?? "";
+        float low = float.MaxValue, high = 0f;
+        foreach (PriceLine? line in lines)
+        {
+            if (line == null) continue;
+            Listed++;
+            low = Mathf.Min(low, line.price);
+            high = Mathf.Max(high, line.price);
+        }
+        BestPrice = best >= 0 && lines[best] is { } won ? won.price : Listed > 0 ? high : 0f;
+        Gap = Listed > 1 ? high - low : 0f;
+    }
+
+    /// <summary>The thing.</summary>
+    public ThingDef Thing { get; }
+
+    /// <summary>Its name, as the list shows and orders it.</summary>
+    public string Name { get; }
+
+    /// <summary>The type of goods it is, by the game's first category for it; empty where it has none.</summary>
+    public string Type { get; }
+
+    /// <summary>How many of it the home has in store.</summary>
+    public int Have { get; }
+
+    /// <summary>Each town's line for it, in the window's order of towns; null where a town does not list it.</summary>
+    public PriceLine?[] Lines { get; }
+
+    /// <summary>Which town has the best price, or under 0 when there is nothing to compare.</summary>
+    public int Best { get; }
+
+    /// <summary>Whether each town's price went up or down since its list before.</summary>
+    public PriceTurn[] Turns { get; }
+
+    /// <summary>How many towns list it.</summary>
+    public int Listed { get; }
+
+    /// <summary>The best price for it, in silver: the highest paid when you sell, the lowest charged when you buy. The only price where one town lists it.</summary>
+    public float BestPrice { get; }
+
+    /// <summary>The silver between the dearest and the cheapest town; 0 where only one lists it.</summary>
+    public float Gap { get; }
 }

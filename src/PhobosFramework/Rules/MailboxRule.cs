@@ -88,17 +88,4 @@ public static class MailboxRule
         while (place > 0 && waiting[place - 1] < grade) place--;
         return place;
     }
-
-    /// <summary>Whether every word looked for is somewhere in what is given, large and small letters alike.</summary>
-    public static bool Matches(string looked, params string?[] texts)
-    {
-        foreach (string word in looked.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
-        {
-            bool found = false;
-            foreach (string? text in texts)
-                if (text != null && text.IndexOf(word, StringComparison.CurrentCultureIgnoreCase) >= 0) { found = true; break; }
-            if (!found) return false;
-        }
-        return true;
-    }
 }

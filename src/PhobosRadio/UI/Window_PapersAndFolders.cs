@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Rules;
 using Phobos.Radio.Services;
 using RimWorld;
 using UnityEngine;
@@ -22,9 +23,15 @@ public class Window_PapersAndFolders : Window
     const float RowHeight = 42f, PlaceHeight = 24f, FolderHeight = 32f, Gap = 12f, ButtonHeight = 32f;
     static readonly Color Soft = new(0.74f, 0.77f, 0.79f), Manila = new(0.85f, 0.72f, 0.45f);
 
+    /// <summary>The name of the list of papers, as saves and other mods know it (<see cref="PhobosLists"/>). Its rows are <see cref="PaperRow"/>.</summary>
+    public const string PapersList = "PhobosRadio.Papers.Loose";
+
     readonly Map home;
-    /// <summary>The papers in no folder, by where they are, with a row for each place.</summary>
-    readonly List<(string? Place, JointPaper? Paper, PaperFolder? GoesTo)> rows = new();
+    /// <summary>The papers in no folder, as read; and those shown, with a row for each place while they are in their usual order.</summary>
+    readonly List<PaperRow> papers = new();
+    readonly List<(string? Place, PaperRow? Row)> rows = new();
+    PhobosListBar<PaperRow>? bar;
+    int papersVersion;
     List<PaperFolder> folders = new();
     readonly HashSet<JointPaper> ticked = new();
     PaperFolder? folder;
@@ -59,15 +66,54 @@ public class Window_PapersAndFolders : Window
         List<JointPaper> papers = JointPapers.Papers(home);
         papersCount = papers.Count;
         ticked.RemoveWhere(paper => !papers.Contains(paper));
-        rows.Clear();
+        // As it always was: shelf by shelf, what lies about last, each by project and stage. That is how the list starts, until another order is chosen.
+        this.papers.Clear();
         foreach (IGrouping<Building_Bookcase?, JointPaper> place in papers.GroupBy(JointPapers.ShelfOf).OrderBy(place => place.Key == null).ThenBy(place => place.Key?.thingIDNumber))
         {
-            rows.Add((place.Key == null ? "PhobosRadioPapers_LyingAbout".Translate().Resolve() : place.Key.LabelCap.ToString(), null, null));
-            foreach (JointPaper paper in place.OrderBy(paper => paper.ProjectLabel).ThenBy(paper => paper.Stage)) rows.Add((null, paper, JointPapers.WaitedForBy(paper)));
+            string where = place.Key == null ? "PhobosRadioPapers_LyingAbout".Translate().Resolve() : place.Key.LabelCap.ToString();
+            foreach (JointPaper paper in place.OrderBy(paper => paper.ProjectLabel).ThenBy(paper => paper.Stage)) this.papers.Add(new PaperRow(paper, where, JointPapers.WaitedForBy(paper)));
         }
+        papersVersion++;
+        Bar.SetFilters(Filters(), "field");
         folders = JointPapers.Folders(home).OrderBy(each => each.RenamableLabel).ToList();
         // One in somebody's hands is not where it can be seen, and is still chosen when it is put back.
         if (folder == null || folder.Destroyed) folder = folders.FirstOrDefault();
+    }
+
+    PhobosListBar<PaperRow> Bar => bar ??= new PhobosListBar<PaperRow>(PapersList, new[]
+    {
+        ListOrder<PaperRow>.Given("where", "PhobosRadioList_ByWhere".Translate()),
+        new("project", "PhobosRadioList_ByProject".Translate(), static (a, b) => string.Compare(a.Project, b.Project, StringComparison.CurrentCultureIgnoreCase)),
+        new("stage", "PhobosRadioList_ByStage".Translate(), static (a, b) => a.Paper.Stage.CompareTo(b.Paper.Stage)),
+        new("field", "PhobosRadioList_ByField".Translate(), static (a, b) => string.Compare(a.Field, b.Field, StringComparison.CurrentCultureIgnoreCase)),
+    }, static (row, looked) => ListViewRule.Matches(looked, row.Paper.Title, row.Field, row.Paper.TownAuthor, row.Place), changed: () => papersScroll = Vector2.zero);
+
+    /// <summary>What can be ticked: whether a paper's start is still to be used, whether it waits to go into a folder, and the fields the papers hold now.</summary>
+    List<ListFilter<PaperRow>> Filters()
+    {
+        var filters = new List<ListFilter<PaperRow>>();
+        ListViewRule.AddPair(filters, "start", "PhobosRadioList_GroupStart".Translate(), "PhobosRadioList_StartKept".Translate(), "PhobosRadioList_StartSpent".Translate(), static row => !row.Paper.StartSpent);
+        ListViewRule.AddPair(filters, "filing", "PhobosRadioList_GroupFiling".Translate(), "PhobosRadioList_ToBeFiled".Translate(), "PhobosRadioList_NotToBeFiled".Translate(), static row => row.GoesTo != null);
+        string group = "PhobosRadioList_GroupField".Translate();
+        foreach (string field in papers.Select(static row => row.Field).Distinct().OrderBy(static field => field, StringComparer.CurrentCultureIgnoreCase))
+            filters.Add(new ListFilter<PaperRow>("field", group, field, field.CapitalizeFirst(), row => row.Field == field));
+        return filters;
+    }
+
+    /// <summary>The papers shown, with a heading wherever the place changes while they are in their usual order. A tick on a paper no longer shown is removed, so nothing unseen is ever put in a folder.</summary>
+    void LayOut()
+    {
+        PhobosListBar<PaperRow> list = Bar;
+        if (!list.Refresh(papers, papersVersion)) return;
+        rows.Clear();
+        bool places = list.OrderKey == "where";
+        string? place = null;
+        foreach (PaperRow row in list.Shown)
+        {
+            if (places && row.Place != place) rows.Add((place = row.Place, null));
+            rows.Add((null, row));
+        }
+        if (ticked.Count > 0) ticked.RemoveWhere(paper => !list.Shown.Any(row => row.Paper == paper));
     }
 
     public override void DoWindowContents(Rect inRect)
@@ -96,27 +142,33 @@ public class Window_PapersAndFolders : Window
         Widgets.BeginGroup(rect);
         float y = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioPapers_SectionPapers".Translate(), papersCount.ToString());
         var outer = new Rect(0f, y, rect.width, rect.height - y - ButtonHeight - 8f);
-        if (rows.Count == 0)
+        if (papers.Count == 0)
         {
             using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(outer.ContractedBy(6f), (folders.Count > 0 ? "PhobosRadioPapers_AllFiled" : "PhobosRadioPapers_None").Translate());
         }
         else
         {
-            var view = new Rect(0f, 0f, rect.width - 16f, rows.Sum(row => row.Paper == null ? PlaceHeight : RowHeight));
+            LayOut();
+            outer.yMin += Bar.Draw(new Rect(0f, y, rect.width, 0f));
+            if (rows.Count == 0)
+                using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(outer.ContractedBy(6f), "PhobosRadioList_NoneShownRows".Translate());
+            float high = 0f;
+            foreach ((string? place, PaperRow? _) in rows) high += place != null ? PlaceHeight : RowHeight;
+            var view = new Rect(0f, 0f, rect.width - 16f, high);
             Widgets.BeginScrollView(outer, ref papersScroll, view);
             float at = 0f;
-            foreach ((string? place, JointPaper? paper, PaperFolder? goesTo) in rows)
+            foreach ((string? place, PaperRow? paper) in rows)
             {
-                float high = paper == null ? PlaceHeight : RowHeight;
-                var row = new Rect(0f, at, view.width, high - 2f);
-                at += high;
+                float tall = paper == null ? PlaceHeight : RowHeight;
+                var row = new Rect(0f, at, view.width, tall - 2f);
+                at += tall;
                 if (row.yMax < papersScroll.y || row.y > papersScroll.y + outer.height) continue;
                 if (paper == null)
                 {
                     using (new TextBlock(GameFont.Tiny, TextAnchor.LowerLeft, Soft)) Widgets.Label(row, place);
                     continue;
                 }
-                changed |= Paper(row, paper, goesTo);
+                changed |= Paper(row, paper.Paper, paper.GoesTo);
             }
             Widgets.EndScrollView();
         }
@@ -147,7 +199,8 @@ public class Window_PapersAndFolders : Window
     {
         Widgets.DrawHighlightIfMouseover(row);
         bool tick = ticked.Contains(paper), was = tick;
-        Widgets.Checkbox(new Vector2(6f, row.y + 8f), ref tick, 24f);
+        // The game's own painting (Radio 0.219.0): press on one box and go over the others to tick or untick them too.
+        Widgets.Checkbox(new Vector2(6f, row.y + 8f), ref tick, 24f, paintable: true);
         if (tick != was && !ticked.Remove(paper)) ticked.Add(paper);
         var words = new Rect(38f, row.y, row.width - 38f, row.height);
         Line(words, paper, goesTo == null ? null : "PhobosRadioPapers_GoesTo".Translate(goesTo.RenamableLabel.Named("FOLDER")).Resolve());
@@ -314,4 +367,33 @@ public static class PaperShelfStartup
             button.ResolveReferences(def);
         }
     }
+}
+
+/// <summary>
+/// One paper not in a folder, in the papers and folders window's list (<see cref="Window_PapersAndFolders.PapersList"/>). Public so that another mod can add an order
+/// or a filter to that list (<see cref="PhobosLists"/>).
+/// </summary>
+public sealed class PaperRow
+{
+    public PaperRow(JointPaper paper, string place, PaperFolder? goesTo)
+    {
+        (Paper, Place, GoesTo) = (paper, place, goesTo);
+        Project = paper.ProjectLabel ?? "";
+        Field = paper.Field?.label ?? "PhobosRadioPapers_General".Translate().Resolve();
+    }
+
+    /// <summary>The paper.</summary>
+    public JointPaper Paper { get; }
+
+    /// <summary>Where it is: the shelf's name, or that it lies about.</summary>
+    public string Place { get; }
+
+    /// <summary>The folder somebody is to put it in, or null.</summary>
+    public PaperFolder? GoesTo { get; }
+
+    /// <summary>The project it is about, by name.</summary>
+    public string Project { get; }
+
+    /// <summary>Its field, by name; "general" where it has none.</summary>
+    public string Field { get; }
 }

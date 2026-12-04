@@ -3,6 +3,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using Phobos.Framework.Interface;
 using Phobos.Framework.Persistence;
+using Phobos.Framework.Rules;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -326,6 +327,34 @@ public class ITab_RadioLog : StationTab
     private static float soughtUntil;
     private static float? goTo;
 
+    /// <summary>The name of the log's list, as saves and other mods know it (<see cref="PhobosLists"/>). Its rows are <see cref="RadioLogEntry"/>.</summary>
+    public const string LogList = "PhobosRadio.Station.Log";
+
+    private static PhobosListBar<RadioLogEntry>? logBar;
+    private static int logFiltersVersion = -1;
+    private static Game? logFiltersGame;
+
+    private static PhobosListBar<RadioLogEntry> LogBar => logBar ??= new PhobosListBar<RadioLogEntry>(LogList, new[]
+    {
+        new ListOrder<RadioLogEntry>("when", "PhobosRadioList_ByDate".Translate(), static (a, b) => a.Tick.CompareTo(b.Tick), reversedFirst: true),
+        new("call", "PhobosRadioList_ByCall".Translate(), static (a, b) => string.Compare(a.Call, b.Call, System.StringComparison.OrdinalIgnoreCase)),
+    }, static (entry, looked) => ListViewRule.Matches(looked, entry.Text, entry.Call, entry.Faction?.Name), static (a, b) => b.Tick.CompareTo(a.Tick));
+
+    /// <summary>What can be ticked in the log: the sorts of line it holds now, and the factions they were with. Made again only when a line is written.</summary>
+    private static void LogFilters(PhobosListBar<RadioLogEntry> bar)
+    {
+        if (logFiltersVersion == RadioLog.Version && logFiltersGame == Current.Game) return;
+        (logFiltersVersion, logFiltersGame) = (RadioLog.Version, Current.Game);
+        var filters = new List<ListFilter<RadioLogEntry>>();
+        string kinds = "PhobosRadioList_GroupLogKind".Translate(), whom = "PhobosRadioList_GroupWithWhom".Translate();
+        foreach (RadioLogKind kind in RadioLog.Entries.Select(static entry => entry.Kind).Distinct().OrderBy(static kind => (int)kind))
+            filters.Add(new ListFilter<RadioLogEntry>("kind", kinds, kind.ToString(), RadioLogIcons.KindLabel(kind), entry => entry.Kind == kind));
+        foreach (Faction faction in RadioLog.Entries.Select(static entry => entry.Faction).OfType<Faction>().Distinct().OrderBy(static faction => faction.Name))
+            filters.Add(new ListFilter<RadioLogEntry>("whom", whom, faction.GetUniqueLoadID(), faction.Name, entry => entry.Faction == faction));
+        ListViewRule.AddPair(filters, "contact", "PhobosRadioList_GroupContact".Translate(), "PhobosRadioList_Contact".Translate(), "PhobosRadioList_NoContact".Translate(), static entry => entry.Call.Length > 0);
+        bar.SetFilters(filters, "kind", "whom");
+    }
+
     private static float Log(Thing station, float width, float y, float top, float bottom)
     {
         bool columns = RadioMod.Settings.logbookColumns;
@@ -341,12 +370,18 @@ public class ITab_RadioLog : StationTab
             RadioMod.RememberLogbookColumns(true);
         if (RadioLog.Entries.Count == 0) return StationPanel.DimLine(width, y, "PhobosRadioLog_NoEntries".Translate());
 
-        if (laidVersion != RadioLog.Version || laidWidth != width || laidColumns != columns || laidMap != station.Map) LayOut(station.Map, width, columns);
+        PhobosListBar<RadioLogEntry> bar = LogBar;
+        LogFilters(bar);
+        // A change of search, order or tick lays the log out again, as a new line does.
+        bool worked = bar.Refresh(RadioLog.Entries, RadioLog.Version);
+        y += bar.Draw(new Rect(0f, y, width, 0f));
+        if (worked || laidVersion != RadioLog.Version || laidWidth != width || laidColumns != columns || laidMap != station.Map) LayOut(station.Map, width, columns, bar.Shown);
         if (Seen.Wants("radio.log-tab-view", station, columns ? "columns" : "by-day"))
             Seen.Note("radio.log-tab-view", station, columns ? "logbook columns" : "by day", columns ? "columns" : "by-day");
         // Radio 0.217.0 (docs/development/history-views.md, HV7): the same lines as a strip of time.
         y = LogStripView.Draw(station.Map, width, y, out RadioLogEntry? clicked);
         if (clicked != null) (sought, soughtUntil) = (clicked, Time.realtimeSinceStartup + 4f);
+        if (bar.Shown.Count == 0) return StationPanel.DimLine(width, y, "PhobosRadioList_NoneShownRows".Translate());
         if (columns) y = ColumnHeadings(width, y);
         bool shaded = false;
         foreach (LogLine line in lines)
@@ -435,7 +470,7 @@ public class ITab_RadioLog : StationTab
 
     /// <summary>The log as lines, newest first: by day, a heading wherever the day changes (as it was where the station is), then each entry
     /// with its hour; as a logbook, each entry with its cells. Colonists' and factions' names are coloured as the game colours them.</summary>
-    private static void LayOut(Map map, float width, bool columns)
+    private static void LayOut(Map map, float width, bool columns, IReadOnlyList<RadioLogEntry> shown)
     {
         laidVersion = RadioLog.Version;
         laidWidth = width;
@@ -447,9 +482,8 @@ public class ITab_RadioLog : StationTab
         float remarksWidth = width - PhobosRows.EdgeWidth - 3f - ColumnWidths.Sum() - 4f;
         float textWidth = width - PhobosRows.EdgeWidth - 4f - HourWidth - 6f - KindIconSize - 6f - 4f;
         string? day = null;
-        for (int i = RadioLog.Entries.Count - 1; i >= 0; i--)
+        foreach (RadioLogEntry entry in shown)
         {
-            RadioLogEntry entry = RadioLog.Entries[i];
             long abs = GenDate.TickGameToAbs(entry.Tick);
             string text = names == null ? entry.Text : names.Replace(entry.Text, m => colours.TryGetValue(m.Value, out Color c) ? m.Value.Colorize(c) : m.Value);
             if (columns)

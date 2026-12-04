@@ -243,6 +243,7 @@ public static class SatelliteMail
         MailEyes.Clear();
         CodeBooks.Clear();
         Mailbags.Clear();
+        MailTowns.Clear();
     }
 
     public static void ExposeData()
@@ -257,6 +258,7 @@ public static class SatelliteMail
         MailEyes.ExposeData();
         CodeBooks.ExposeData();
         Mailbags.ExposeData();
+        MailTowns.ExposeData();
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         items ??= new List<SatelliteMailItem>();
         turns ??= new List<SatelliteMailTurn>();
@@ -565,6 +567,7 @@ public static class SatelliteMail
         else if (chosen != null && (item.content = def.Worker.Pack(chosen, home)) == null) return;
         HandOver(item, home, far);
         TakeTurn(def, far);
+        MailTowns.Wrote(far);
         if (ours) def.Worker.SentHome(home, far.Map);
         else if (far is Settlement town) def.Worker.Sent(home, town);
         string text = (item.byMicrowave ? "PhobosRadioHomes_SentMicrowave".Translate(def.label.Named("KIND"), far.LabelCap.Named("HOME"))

@@ -261,6 +261,9 @@ once any relays here bring its faction into reach by voice; it needs nothing new
 **Leaned on by what other factions send** ([dispatches by radio](faction-dispatches.md#the-rescue-from-your-side), built in Radio 0.204.0): a town these relays bring into reach can be asked for
 supplies or for help with a breakdown; it needs nothing new of them.
 
+**Leaned on by care by mail** ([care, friends and frenemies by mail](radio-care-mail.md#how-it-plays), designed 5 Dec 2026, not built): whether a counsellor's reply comes as a letter,
+a voice or a video depends on the link, so a relay that brings a fast link to a far home is what brings it video; it needs nothing new of them.
+
 **Leaned on by trading by radio** ([autonomous vehicles, step 11](autonomous-vehicles.md#step-11-trading-by-radio-designed-1-dec-2026)):
 a colonist's station or caravan radio reaches a town's radio, or a truck's at its gate, through any relays here; it needs nothing new of them.
 **And by driving a truck from a convoy** ([step 13](autonomous-vehicles.md#step-13-driving-from-a-convoy-the-slow-scan-console-3-dec-2026)): one call's room at each relay, and a clean signal on every hop.

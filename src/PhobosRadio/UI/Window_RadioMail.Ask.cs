@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Rules;
 using Phobos.Radio.Services;
 using RimWorld;
 using RimWorld.Planet;
@@ -17,9 +19,37 @@ public sealed partial class Window_RadioMail
 {
     const float AskHigh = 102f, OrderHigh = 26f;
 
-    sealed record AskRow(SatelliteMailDef Def, string? Refusal, string Takes, string Last, bool Bag, string? BagRefusal);
+    /// <summary>The lists of what can be asked and of what is asked every few days: their names, as saves and other mods know them (<see cref="PhobosLists"/>). Their rows are <see cref="AskRow"/> and <see cref="MailOrder"/>.</summary>
+    public const string AskList = "PhobosRadio.Mail.Ask", OrdersList = "PhobosRadio.Mail.Orders";
+
+    /// <param name="TakesTicks">How soon its answer would be home; <see cref="int.MaxValue"/> for never.</param>
+    public sealed record AskRow(SatelliteMailDef Def, string? Refusal, string Takes, string Last, bool Bag, string? BagRefusal, int TakesTicks = int.MaxValue);
 
     readonly List<AskRow> asks = new();
+    PhobosListBar<AskRow>? asksBar;
+    PhobosListBar<MailOrder>? ordersBar;
+    int asksVersion;
+
+    PhobosListBar<AskRow> AsksBar => asksBar ??= SendBar<AskRow>(AskList, static row => row.Def, static row => row.Refusal, static row => row.TakesTicks, () => asksScroll = Vector2.zero);
+
+    PhobosListBar<MailOrder> OrdersBar
+    {
+        get
+        {
+            if (ordersBar != null) return ordersBar;
+            ordersBar = new PhobosListBar<MailOrder>(OrdersList, new[]
+            {
+                ListOrder<MailOrder>.Given("set", "PhobosRadioList_AsSetUp".Translate()),
+                new("next", "PhobosRadioList_ByNextDue".Translate(), static (a, b) => a.nextAt.CompareTo(b.nextAt)),
+                new("town", "PhobosRadioList_ByTown".Translate(), static (a, b) => string.Compare(a.townName, b.townName, StringComparison.CurrentCultureIgnoreCase)),
+                new("kind", "PhobosRadioList_ByKind".Translate(), static (a, b) => string.Compare(a.def?.label ?? "", b.def?.label ?? "", StringComparison.CurrentCultureIgnoreCase)),
+            }, changed: () => ordersScroll = Vector2.zero);
+            var filters = new List<ListFilter<MailOrder>>();
+            ListViewRule.AddPair(filters, "waits", "PhobosRadioList_GroupWaits".Translate(), "PhobosRadioList_WaitsFor".Translate(), "PhobosRadioList_WaitsNot".Translate(), static order => order.waits != null);
+            ordersBar.SetFilters(filters);
+            return ordersBar;
+        }
+    }
     readonly HashSet<SatelliteMailDef> ticked = new();
     string? askRefusal;
     int asksTick = -99999;
@@ -40,13 +70,16 @@ public sealed partial class Window_RadioMail
         if (now - asksTick < KindsTicks && now >= asksTick) return;
         asksTick = now;
         asks.Clear();
+        asksVersion++;
         if (Asked is not { } town) return;
         foreach (SatelliteMailDef def in SatelliteMail.Asked)
         {
             bool bag = Mailbags.Offers(def, home, town);
-            asks.Add(new AskRow(def, SatelliteMail.Refusal(def, home, town), SatelliteMail.Estimate(def, home, town) is { } ticks
+            int? takes = SatelliteMail.Estimate(def, home, town);
+            asks.Add(new AskRow(def, SatelliteMail.Refusal(def, home, town), takes is { } ticks
                     ? "PhobosRadioMail_Takes".Translate(ticks.ToStringTicksToPeriod().Named("TIME")).Resolve() : "PhobosRadioMail_TakesNever".Translate().Resolve(),
-                SatelliteMail.LastSent(def, town) is { } last ? "PhobosRadioAsk_Last".Translate((now - last).ToStringTicksToPeriod(allowSeconds: false, shortForm: true).Named("TIME")).Resolve() : "", bag, bag ? Mailbags.Refusal(def, home, town) : null));
+                SatelliteMail.LastSent(def, town) is { } last ? "PhobosRadioAsk_Last".Translate((now - last).ToStringTicksToPeriod(allowSeconds: false, shortForm: true).Named("TIME")).Resolve() : "", bag, bag ? Mailbags.Refusal(def, home, town) : null,
+                takes ?? int.MaxValue));
         }
     }
 
@@ -67,7 +100,7 @@ public sealed partial class Window_RadioMail
             float x = TownsWidth + 10f, wide = rect.width - x;
             // The orders below, as many as there are up to a third of the height.
             int orders = MailOrders.Orders.Count;
-            float ordersHigh = orders == 0 ? 0f : Mathf.Min(30f + orders * OrderHigh, (rect.height - y) / 3f);
+            float ordersHigh = orders == 0 ? 0f : Mathf.Min(30f + orders * OrderHigh + (orders > 2 ? OrdersBar.Height(wide) : 0f), (rect.height - y) / 3f);
             Asks(new Rect(x, y, wide, rect.height - y - (ordersHigh > 0f ? ordersHigh + 8f : 0f)));
             if (ordersHigh > 0f) Orders(new Rect(x, rect.height - ordersHigh, wide, ordersHigh));
         }
@@ -96,10 +129,17 @@ public sealed partial class Window_RadioMail
             return;
         }
         y = Grades(y);
+        PhobosListBar<AskRow> bar = AsksBar;
+        // A tick on something that is no longer shown goes, so nothing out of sight is ever asked for.
+        if (bar.Refresh(asks, asksVersion)) ticked.RemoveWhere(def => !bar.Shown.Any(row => row.Def == def));
+        IReadOnlyList<AskRow> shown = bar.Shown;
+        if (asks.Count > 1) y += bar.Draw(new Rect(0f, y, rect.width, 0f));
         var outer = new Rect(0f, y, rect.width, rect.height - y - 40f);
-        var view = new Rect(0f, 0f, rect.width - 16f, asks.Count * AskHigh);
+        if (shown.Count == 0 && asks.Count > 0)
+            using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(outer.ContractedBy(6f), "PhobosRadioList_NoneShownRows".Translate());
+        var view = new Rect(0f, 0f, rect.width - 16f, shown.Count * AskHigh);
         Widgets.BeginScrollView(outer, ref asksScroll, view);
-        for (int i = 0; i < asks.Count; i++) Row(new Rect(0f, i * AskHigh, view.width, AskHigh - 6f), asks[i], town);
+        for (int i = 0; i < shown.Count; i++) Row(new Rect(0f, i * AskHigh, view.width, AskHigh - 6f), shown[i], town);
         Widgets.EndScrollView();
         Send(new Rect(0f, rect.height - 34f, rect.width, 32f), town);
         Widgets.EndGroup();
@@ -188,8 +228,12 @@ public sealed partial class Window_RadioMail
     void Orders(Rect rect)
     {
         Widgets.BeginGroup(rect);
-        IReadOnlyList<MailOrder> orders = MailOrders.Orders;
-        float y = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioAsk_SectionOrders".Translate().Resolve(), orders.Count + " / " + MailOrders.Most);
+        PhobosListBar<MailOrder> bar = OrdersBar;
+        // Why an order waits is found at each look, with nothing to say it changed: the list is put in order again as often as the window reads.
+        bar.Refresh(MailOrders.Orders, readTick ^ (MailOrders.Orders.Count << 20));
+        IReadOnlyList<MailOrder> orders = bar.Shown;
+        float y = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioAsk_SectionOrders".Translate().Resolve(), MailOrders.Orders.Count + " / " + MailOrders.Most);
+        if (MailOrders.Orders.Count > 2) y += bar.Draw(new Rect(0f, y, rect.width, 0f));
         var outer = new Rect(0f, y, rect.width, rect.height - y);
         var view = new Rect(0f, 0f, rect.width - 16f, orders.Count * OrderHigh);
         long now = Find.TickManager.TicksAbs;

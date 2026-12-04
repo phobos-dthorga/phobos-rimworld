@@ -29,6 +29,34 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.219.0] - 2026-12-05 - Draft
+
+Every list of the radio station can be searched, put in order and filtered, and many letters can be dealt with at once. Not yet tested in game (rows 1828 to 1838). No setting is new. It needs D'thorga Framework 0.464.0.
+
+### Added
+
+- **One bar over every list of the station**: a search box on the longer ones, an order with a button to turn it round, and a Filter button whose ticks stand as tags above the list. It is on the mail window's lists, Compare prices, the towns of joint research, the station's Log, both albums and the papers not in a folder.
+- **Each list remembers its order and ticks with your game.** The bar says how many rows the ticks hide, with one press to show all, and a letter opened from an alert is shown whatever is ticked.
+- **Towns to write to can be ordered by nearest, goodwill, faction, last written to or quickest answer now**, and given a star to find favourites among hundreds.
+- **Many letters at once**: tick boxes that can be dragged across as the game's own can, Shift with a click for all between two, and Read, Unread, Pin, Unpin and Throw away for the ticked ones. Throwing away asks first and leaves pinned letters.
+
+### Changed
+
+- **The inbox's switches All, Unread, Pinned and Only here are ticks under Filter now**, with many more beside them.
+- **The QSL album's three sort buttons are the bar's order now.**
+
+### Fixed
+
+- **The QSL album no longer sorts its cards every frame, and the picture album draws only the pictures in view.** Both did that work each frame while open, whether anything had changed or not.
+
+### For modders
+
+- **Each list has a name and a public row type**, and another mod can add an order or something to tick to it. The guide is docs/modding/mail-and-data.md.
+
+### Save compatibility
+
+- **Safe to add to a save.** A town shows never under last written to until something is sent to it, as that was kept nowhere before.
+
 ## [0.218.0] - 2026-12-05 - Draft
 
 The map in the mail window can be moved. Not yet tested in game (rows 1825 to 1827). No setting is new. It needs D'thorga Framework 0.463.0.
