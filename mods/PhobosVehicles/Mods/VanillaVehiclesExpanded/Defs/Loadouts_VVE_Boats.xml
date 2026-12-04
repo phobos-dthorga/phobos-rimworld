@@ -28,7 +28,6 @@
           <health>20</health>
           <depth>Internal</depth>
           <hitWeight>0.1</hitWeight>
-          <hitWeightCE>4</hitWeightCE>
           <cellsOf>Engine</cellsOf>
           <last>true</last>
         </add>
@@ -42,7 +41,6 @@
           <health>25</health>
           <depth>Internal</depth>
           <hitWeight>0.1</hitWeight>
-          <hitWeightCE>4</hitWeightCE>
           <cellsOf>Engine</cellsOf>
           <last>true</last>
         </add>
@@ -56,7 +54,6 @@
           <health>15</health>
           <depth>Internal</depth>
           <hitWeight>0.08</hitWeight>
-          <hitWeightCE>3</hitWeightCE>
           <cellsOf>Engine</cellsOf>
           <last>true</last>
         </add>
@@ -71,7 +68,6 @@
           <health>30</health>
           <depth>Internal</depth>
           <hitWeight>0.1</hitWeight>
-          <hitWeightCE>4</hitWeightCE>
           <cellsOf>Engine</cellsOf>
           <last>true</last>
         </add>

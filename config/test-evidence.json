@@ -435,6 +435,8 @@
     "1004": {"parts": {"home from the air through a satellite": [{"key": "radio.flight-satellite", "variant": "aviation"}]}},
     "1005": {"parts": {"a far town called through a satellite": ["radio.satellite-call"]}},
     "1006": {"parts": {"places a satellite hears, listed": ["radio.satellite-users"]}},
+    "1531": {"parts": {"fittings given back to a vehicle from an older save": ["vehicles.lost-fitting-returned"]}},
+    "1532": {"parts": {"a lost fitting ordered again by itself": ["vehicles.lost-fitting-ordered"]}},
     "1007": {"parts": {"a faction called from aboard": [{"key": "radio.parked-call", "variant": "aboard"}]}},
     "1008": {"parts": {"a faction called beside the vehicle": [{"key": "radio.parked-call", "variant": "beside"}],
       "a hostile faction called from a vehicle": ["radio.parked-parley"]}},

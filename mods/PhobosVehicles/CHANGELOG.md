@@ -17,6 +17,14 @@ tested in game unless an entry says the owner tested it.
   the guide's. The Workshop draft's tested line and trailers are brought into step. Nothing in play changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.140.2] - 2026-12-04 - Draft
+
+Small bays hit as rarely as they were meant to be. Not yet tested in game.
+
+### Fixed
+
+- **Radio bays, racks and trays are no longer among the first things hit under Combat Extended** on the Busbar generator set, the C-27J, the Osprey, the C-17, the A-10, the trains, the boats and the water bowser. D'thorga Framework 0.444.0 does the same for every other vehicle, and gives back what was lost.
+
 ## [0.140.1] - 2026-12-04 - Draft
 
 The steam locomotives' firebox warmth has its own picture. Not yet seen in game.

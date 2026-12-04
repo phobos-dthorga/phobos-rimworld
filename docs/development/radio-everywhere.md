@@ -107,7 +107,9 @@ first, and one link budget decides every contact.
 
 **As built (RV6):**
 
-- **Only the HF set and the dual-band radio**, as the card says: an aviation or marine radio alone gives a parked vehicle no calls.
+- **Only the HF set and the dual-band radio**, as the card says: an aviation or marine radio alone gave a parked vehicle no calls. **Changed in
+  Radio 0.196.1** (agent choice, after the owner's report of 4 Dec 2026 of a Mongoose with no radio button): every voice radio counts, as on the
+  road and in flight, and a vehicle that left the factory with a radio and has none shows the button greyed out, saying so.
 - **An HF set that needs an operator needs nobody aboard** when a colonist stands at it: they are the operator.
 - **The vehicle must stand still** for the colonist beside it; people aboard may call on the move, where the antenna allows.
 - **Where the vehicle stands counts now**: the machine noise at its own cell is heard, for these calls and for a hand-held's call it passes home.

@@ -288,6 +288,30 @@ three times). The Systems tab shows **Class: ...** beside the attention filter, 
 carries a "class" field. **The agent's view, recorded as the owner asked:** the agent leaned to rating those three military (real L-ATVs,
 MRAPs and Humvees are built military, gun or not); the owner chose the new class.
 
+## A radio kept, not only given (4 Dec 2026)
+
+**The owner, 4 Dec 2026**, with a picture of their Mongoose over an enemy settlement: "The radio is missing on the Mongoose despite REPEATED
+requests to make sure all vehicles have the appropriate radio facilities as it should be in the standard".
+
+**What happened.** The Mongoose had five radio fittings on 1 Dec 2026 and none from 2 Dec: the saves either side of one hard fight show it. VS3
+gives a radio once; nothing gave it back, and nothing said it was gone. The audit checks designs, never a real vehicle, so it found nothing below
+the standard. **No save caught the bays at zero**, so the fight is inferred from the saves' times and the fault below.
+
+**Why so easily.** Vehicle Framework hits a bigger weight more often; Combat Extended sorts by a random draw times the weight and hits the smallest.
+The small bays had been given Combat Extended weights by hand (2 for a radio bay), under the inverse of their own (20 for 0.05), so the parts meant
+to be hit least were hit nearly first.
+
+| Built (Framework 0.444.0, Vehicles 0.140.2, Radio 0.196.1) | What it does |
+| --- | --- |
+| The weights | 106 hand-given weights dropped, so the inverse stands; `tests/test_hit_weights.py` refuses the mistake |
+| Given back once | Each empty small bay on a player's vehicle from an older save gets what its logbook last says was fitted there, or its factory fitting, free (agent choice: our fault cost it). One the logbook says was taken off stays off |
+| Ordered again | A fitting lost with its part is remembered and ordered, at its usual cost, once the part is whole (agent choice; it keeps the owner's rule of 9 Nov 2026 that it is lost with its part) |
+| Said | Comms reads "radio: missing" in amber, and Call a faction stands greyed out, on a vehicle that left the factory with a radio and has none |
+| Checked on real vehicles | `python scripts/query-save.py checks --check vehicle-radio-missing` names the player's vehicles without one in any save |
+
+**Other factions' vehicles**: the weights and the factory radio are theirs too. Nothing is remembered, ordered or given back for them; one captured
+keeps what it has.
+
 ## Questions for the owner
 
 Put as cards on 27 Nov 2026 and answered that day. Each as put: every option, the agent's recommendation marked, then the answer.

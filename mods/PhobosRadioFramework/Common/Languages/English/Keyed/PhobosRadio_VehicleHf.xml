@@ -20,6 +20,7 @@
   <PhobosRadioConvoyCall_NoRadio>No radio here works now.</PhobosRadioConvoyCall_NoRadio>
   <!-- A vehicle standing on a map as a small station (Radio 0.139.0, RV6). -->
   <PhobosRadioParked_Order>Call a faction on the radio of {VEHICLE}</PhobosRadioParked_Order>
+  <PhobosRadioParked_Missing>Its radio is gone. Fit one on the Fittings tab.</PhobosRadioParked_Missing>
   <PhobosRadioParked_Moving>it must stand still</PhobosRadioParked_Moving>
   <PhobosRadioParked_Busy>{PAWN} is already calling on the HF antenna of {VEHICLE}.</PhobosRadioParked_Busy>
   <PhobosRadioCall_FromTheRoad>You are calling from away. A trader or help you ask for goes to {HOME}.</PhobosRadioCall_FromTheRoad>

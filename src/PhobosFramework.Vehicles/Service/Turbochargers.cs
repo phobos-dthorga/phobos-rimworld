@@ -49,7 +49,6 @@ public static class Turbochargers
             depth = VehicleComponent.VehiclePartDepth.Internal,
             // Bolted to the engine, inside the body: hit about as often as the radiator's core inside (authored).
             hitWeight = 0.1f,
-            hitWeightCE = 4f,
             cellsOf = "Engine",
             countsTowardDestruction = false,
         };

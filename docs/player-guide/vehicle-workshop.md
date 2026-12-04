@@ -20,6 +20,7 @@ road](vehicles-on-the-road.md). [Back to the guide](README.md).
    replacement part fitted there goes in at 60% health instead of 25%.
 5. **Fitting is real work**: materials are brought, a mechanic works for hours, and demanding work needs a minimum Construction
    skill. **Each part takes one fitting, and a fitting is lost if its part is destroyed.**
+   Once the part is whole again, the fitting is ordered again by itself (from 0.444.0); cancel it on the Fittings tab.
 6. **In Fittings and tunes, every row is a part, not a fitting.** The route kit is under **sensor bar**, the remote control kit under
    **control radio bay**, the house battery under **house battery tray**. [Which part takes which fitting](#which-part-takes-which-fitting)
    lists them all.
@@ -129,7 +130,8 @@ move down and scroll them.
 ### Fittings
 
 **A fitting goes on one part. An engine, a battery and every other part take one fitting each**, so choose: a snorkel or a
-heavy-duty air filter, a deep-cycle battery or a battery warmer. **A fitting is lost if its part is destroyed.**
+heavy-duty air filter, a deep-cycle battery or a battery warmer. **A fitting is lost if its part is destroyed**, and ordered again once the
+part is whole.
 
 | Fitting | Goes on | What it does |
 | --- | --- | --- |

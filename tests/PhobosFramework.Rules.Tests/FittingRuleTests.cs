@@ -170,4 +170,15 @@ public class FittingRuleTests
     [Fact]
     public void AKitShareOutsideNothingToFullIsHeldInside() =>
         Assert.Equal(0.5, FittingRule.CarriedShare(new[] { 1.5, -0.5 }, 1), 9);
+
+    static readonly string[] Put = { "fitting the dual-band radio to the voice radio bay", "fitting the marine radio to the voice radio bay" };
+    static readonly string[] Off = { "taking the dual-band radio off the voice radio bay", "taking the marine radio off the voice radio bay" };
+
+    [Fact]
+    public void TheLogbookSaysWhatABayLastCarried()
+    {
+        Assert.Equal(0, FittingRule.LastLogged(new[] { Put[1] + " (Construction 3)", Off[1], Put[0] + " (Construction 3)", "replacing the radiator" }, Put, Off));
+        Assert.Equal(FittingRule.TakenOff, FittingRule.LastLogged(new[] { Put[0], "replacing the radiator", Off[0] }, Put, Off));
+        Assert.Equal(FittingRule.NotLogged, FittingRule.LastLogged(new[] { "replacing the voice radio bay", "" }, Put, Off));
+    }
 }

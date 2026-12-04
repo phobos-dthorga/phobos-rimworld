@@ -121,7 +121,7 @@ made of several kinds of part), `categories` (stats the part feeds), a `depth`, 
 | --- | --- |
 | `key`, `label` | The part's identity and its in-world name. Prefix the key with your mod's prefix. |
 | `health`, `depth`, `hitWeight`, `efficiencyWeight` | As Vehicle Framework's own parts (defaults 20, Internal, 0.3, 1). Vehicle Framework hits a bigger `hitWeight` more often. |
-| `hitWeightCE` | The weight under Combat Extended, which sorts the other way (a smaller weight is hit more); left out, `hitWeight` is inverted there. |
+| `hitWeightCE` | The weight under Combat Extended, which sorts the other way (a smaller weight is hit more); left out, `hitWeight` is inverted there. **Leave it out** unless the part should be hit less than that: a radio bay at 0.05 and 2 was hit first of almost everything inside (2 is under the inverse, 20). |
 | `cells` or `cellsOf` | Explicit hitbox cells, or the cells (and armour) of the part bound to another role, usually `Engine`, so Combat Extended's shots can reach it. |
 | `categories`, `armor`, `tags` | As Vehicle Framework's own parts. |
 | `last` | (Framework 0.366.0) Appended at the very end, after every part the code adds. **Vehicle Framework saves parts by position, so any part added to a design that saves already hold takes `last`**; added in the middle, it would hand its place's saved health to the next part. |

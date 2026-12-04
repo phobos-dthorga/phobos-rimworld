@@ -20,6 +20,27 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.444.0] - 2026-12-04 - Draft
+
+Vehicles keep their radios (the owner's Mongoose, flying with none, 4 December 2026). Not yet tested in game (rows 1531 to 1533). **No setting is new or changed.**
+
+### Added
+
+- **A fitting lost with its part is ordered again once the part is whole**: the same materials and work as the first time, and you can cancel it on the Fittings tab. A message says so. Until now it was gone for good, the radio a vehicle came with included.
+
+### Fixed
+
+- **Radio bays and other small bays are no longer among the first things hit under Combat Extended.** Their hit weights were the wrong way round there: radio bays, fuel and oil pumps, racks, trays and some 60 other small parts were meant to be hit rarely and were hit more than almost anything else inside. Without Combat Extended nothing changes.
+- **Vehicles get back what that cost them, once and free**: the next time one of yours loads, each empty small bay gets the fitting its logbook last says was put there, or the one the vehicle came with. One you took off stays off, as far as the logbook remembers (its last 200 entries). A bay still broken gets it ordered once it is whole.
+
+### Save compatibility
+
+- Two new entries on each vehicle: what it lost with its parts, and whether the one-time return was done. No part moves.
+
+### For modders
+
+- **Leave hitWeightCE out of a part you add** unless Combat Extended should hit it less than the inverse of hitWeight. A test now holds our own to that.
+
 ## [0.442.2] - 2026-12-04 - Draft
 
 One of the game's own slow spots, put right for the game and every mod at once. Nothing in play changes but the time taken. Not yet tested in game, and not yet measured there. **One setting is new.**

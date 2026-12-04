@@ -688,7 +688,9 @@
   <PhobosVehicleSystems_FitAxleNote>Fitted to both wheels of an axle together, as a matched pair: ordering, cancelling or taking it off one wheel does the same to the other. An axle changes nothing until both its wheels carry it.</PhobosVehicleSystems_FitAxleNote>
   <PhobosVehicleSystems_SetWaiting>{LINE}, once the other {MISSING} carry it too: until then nothing changes</PhobosVehicleSystems_SetWaiting>
   <PhobosVehicleSystems_FitCancelledMessage>{WORK}: cancelled on the {VEHICLE}.</PhobosVehicleSystems_FitCancelledMessage>
-  <PhobosVehicleSystems_FitLost>The {VEHICLE} lost its {FITTING} with its {PART}.</PhobosVehicleSystems_FitLost>
+  <PhobosVehicleSystems_FitLost>The {VEHICLE} lost its {FITTING} with its {PART}. It is ordered again once the part is whole.</PhobosVehicleSystems_FitLost>
+  <PhobosVehicleSystems_FitLostOrdered>The {VEHICLE}'s broken parts are whole again: {FITTINGS} ordered again. Cancel it on the Fittings tab.</PhobosVehicleSystems_FitLostOrdered>
+  <PhobosVehicleSystems_FitLostReturned>The {VEHICLE} has its {FITTINGS} back. They had been lost too easily in fights.</PhobosVehicleSystems_FitLostReturned>
   <!-- Framework 0.369.0: the vehicle's class, on the Systems tab beside the attention filter. {CLASS}: one of the labels below. -->
   <PhobosVehicleSystems_SysClass>Class: {CLASS}</PhobosVehicleSystems_SysClass>
   <PhobosVehicleSystems_ClassCivilian>civilian</PhobosVehicleSystems_ClassCivilian>

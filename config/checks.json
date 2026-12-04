@@ -466,6 +466,24 @@
       },
       "row": "396",
       "why": "Figures for row 396. A sealed cab takes 80 C an hour from a full fire against the insulation's pull of 2 toward the air; with the glass gone, fireThroughGlass adds eight times that and brokenGlass eight times the pull (Systems_Cabin.xml), the same heat about 40 C above the air nine times as fast. The cab's steepest six-minute rise is set against the coolant's, which the same fire heats at 180 an hour (Systems_Cooling.xml): about 0.4 at most sealed, about 1.8 with the glass gone. Engine off, so the engine's heat does not swell the coolant's steps. The glass is read at the save: a fire wears it 0.6 of its health an hour (FireWear.xml), so a sealed cab left burning near two hours reads gone. Ranges: cab -60..80, coolant -60..200. The fire is read from its own saved history (Framework 0.346.0)."
+    },
+    {
+      "id": "vehicle-radio-missing",
+      "title": "A vehicle of ours that left the factory with a radio still has one",
+      "source": "save",
+      "level": "look",
+      "select": {"class": "*VehiclePawn"},
+      "read": {
+        "given": "PhobosVehicleSystems_FactoryGiven/li[*]",
+        "fitted": "PhobosVehicleSystems_Fitted/li[*]/def",
+        "ordered": "PhobosVehicleSystems_FitOrders/li[*]/fitting",
+        "lost": "PhobosVehicleSystems_FitLost/li[*]/def"
+      },
+      "when": "ofPlayer and (contains(given, 'PhobosFitting_AviationRadio') or contains(given, 'PhobosFitting_DualBandRadio') or contains(given, 'PhobosFitting_MarineRadio'))",
+      "fault": "not (contains(fitted, 'PhobosFitting_AviationRadio') or contains(fitted, 'PhobosFitting_DualBandRadio') or contains(fitted, 'PhobosFitting_MarineRadio') or contains(fitted, 'PhobosFitting_RemoteControlKit') or contains(fitted, 'PhobosFitting_HfCompactSet') or contains(fitted, 'PhobosFitting_HfMobileSet') or contains(fitted, 'PhobosFitting_HfRackSet'))",
+      "says": "no radio fitted; fittings ordered {ordered}, lost and waiting for their part {lost}",
+      "row": "1531",
+      "why": "The vehicle standard's VS3 says what a vehicle leaves the factory with; scripts/vehicle-bindings.py checks designs only, so it passed the owner's Mongoose while it flew without a radio (4 Dec 2026). A player may take a radio off, so this is worth a look, not a fault."
     }
   ]
 }

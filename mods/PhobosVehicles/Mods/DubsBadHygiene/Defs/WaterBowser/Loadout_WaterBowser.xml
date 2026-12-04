@@ -27,7 +27,6 @@
           <health>25</health>
           <depth>External</depth>
           <hitWeight>0.1</hitWeight>
-          <hitWeightCE>5</hitWeightCE>
           <cellsOf>Wheels</cellsOf>
         </add>
       </li>

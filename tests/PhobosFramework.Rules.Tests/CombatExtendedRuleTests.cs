@@ -18,6 +18,18 @@ public class CombatExtendedRuleTests
         Assert.Equal(0.2, CombatExtendedRules.HitWeight(0.2, 5, ceActive: false));
     }
 
+    [Theory]
+    [InlineData(0.02)]
+    [InlineData(0.05)]
+    [InlineData(0.1)]
+    [InlineData(0.15)]
+    public void ASmallBayIsHitLessThanAnOrdinaryPartUnderBoth(double weight)
+    {
+        // 4 Dec 2026: radio bays were given 2 under CE by hand, so they were hit before almost every other part inside.
+        Assert.True(CombatExtendedRules.HitWeight(weight, double.NaN, ceActive: false) < CombatExtendedRules.HitWeight(0.3, double.NaN, ceActive: false));
+        Assert.True(CombatExtendedRules.HitWeight(weight, double.NaN, ceActive: true) > CombatExtendedRules.HitWeight(0.3, double.NaN, ceActive: true));
+    }
+
     [Fact]
     public void BlastPenetrationFollowsTheScaleInUse()
     {

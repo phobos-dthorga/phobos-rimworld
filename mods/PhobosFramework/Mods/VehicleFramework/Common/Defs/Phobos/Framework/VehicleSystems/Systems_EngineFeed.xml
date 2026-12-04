@@ -41,7 +41,6 @@
         <health>15</health>
         <depth>Internal</depth>
         <hitWeight>0.05</hitWeight>
-        <hitWeightCE>2</hitWeightCE>
         <countsTowardDestruction>false</countsTowardDestruction>
       </add>
     </partPerEngine>
@@ -268,7 +267,6 @@
         <health>15</health>
         <depth>Internal</depth>
         <hitWeight>0.05</hitWeight>
-        <hitWeightCE>2</hitWeightCE>
         <countsTowardDestruction>false</countsTowardDestruction>
       </add>
     </partPerEngine>
