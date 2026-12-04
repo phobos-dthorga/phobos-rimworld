@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- What other factions send when asked (Framework 0.448.0). Each kind's own words are in its Def. {WHAT} is what was asked for: "medicine". -->
+  <PhobosDispatch_RefuseTech>{FACTION} has no way to send anything by air.</PhobosDispatch_RefuseTech>
+  <PhobosDispatch_RefuseOnItsWay>One from {FACTION} is already on its way.</PhobosDispatch_RefuseOnItsWay>
+  <PhobosDispatch_RefuseNoWay>{FACTION} has no way to bring it here.</PhobosDispatch_RefuseNoWay>
+  <PhobosDispatch_RefuseNoDeck>No open deck to land drop pods on: every spot is roofed, taken or out of your reach. A pod through the roof would let the air out.</PhobosDispatch_RefuseNoDeck>
+  <PhobosDispatch_NotComingLabel>It is not coming</PhobosDispatch_NotComingLabel>
+  <PhobosDispatch_NotFound>{FACTION} could not bring you the {WHAT} you asked for: there was nowhere to bring it. They take it home, and the {GOODWILL} goodwill is yours again.</PhobosDispatch_NotFound>
+  <PhobosDispatch_CalledOff>{FACTION} has called off the {WHAT} you asked for. They will not fly to an enemy.</PhobosDispatch_CalledOff>
+</LanguageData>

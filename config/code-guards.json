@@ -354,6 +354,19 @@
       "use": "TurningPart (src/PhobosFramework/Effects/TurningPart.cs)",
       "pattern": "(?:TicksGame|TicksAbs|\\bnow)\\s*\\*\\s*(?:Props\\.)?\\w*[Dd]egrees\\w*",
       "files": ["src/**/*.cs"]
+    },
+    {
+      "id": "console-call-options",
+      "rule": "What a faction can be asked for on a comms console's call is a dispatch: one patch of the game's dialog adds every kind's option.",
+      "use": "PhobosDispatchDef and DispatchOffers (src/PhobosFramework/Dispatches/)",
+      "pattern": "HarmonyPatch\\(typeof\\(FactionDialogMaker\\)",
+      "files": ["src/**/*.cs"],
+      "except": [
+        {
+          "path": "src/PhobosFramework/Dispatches/DispatchConsole.cs",
+          "why": "the shared place itself"
+        }
+      ]
     }
   ]
 }

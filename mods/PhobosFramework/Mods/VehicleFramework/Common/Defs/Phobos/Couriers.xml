@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- How what another faction sends gets here by air (Framework 0.448.0; docs/development/faction-dispatches.md): its own aircraft where it has one of ours, else parachutes from one unseen. -->
+  <Phobos.Framework.Dispatches.PhobosCourierDef>
+    <defName>PhobosCourier_Aircraft</defName>
+    <label>aircraft</label>
+    <description>A faction's aircraft crosses the map and drops the goods under parachutes.</description>
+    <workerClass>Phobos.VehicleSystems.DispatchCourier_Aircraft</workerClass>
+    <order>100</order>
+    <arrivalText>The bundles come down under parachutes, drifting with the wind; colonists will de-rig them where they land.</arrivalText>
+  </Phobos.Framework.Dispatches.PhobosCourierDef>
+
+  <Phobos.Framework.Dispatches.PhobosCourierDef>
+    <defName>PhobosCourier_Parachutes</defName>
+    <label>parachutes</label>
+    <description>Bundles under parachutes, from an aircraft too high to be seen.</description>
+    <workerClass>Phobos.VehicleSystems.DispatchCourier_Parachutes</workerClass>
+    <order>200</order>
+    <arrivalText>The bundles come down under parachutes, drifting with the wind; colonists will de-rig them where they land.</arrivalText>
+  </Phobos.Framework.Dispatches.PhobosCourierDef>
+</Defs>

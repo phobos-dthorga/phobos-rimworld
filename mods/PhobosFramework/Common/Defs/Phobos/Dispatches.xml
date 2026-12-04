@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    What other factions send when they are asked (Framework 0.448.0; docs/development/faction-dispatches.md). A PhobosDispatchDef is a kind of dispatch: whom one may ask, its price in goodwill, how
+    long it takes, what there is to choose from, and its words. Another mod adds a kind with a Def like the supply drop's; it then shows on every comms console. Prices and times are authored.
+  -->
+  <Phobos.Framework.Dispatches.PhobosDispatchDef>
+    <defName>PhobosDispatch_SupplyDrop</defName>
+    <label>supply drop</label>
+    <description>An ally sends food, medicine or materials by air within a few hours.</description>
+    <alliesOnly>true</alliesOnly>
+    <minTechLevel>Industrial</minTechLevel>
+    <!-- Less than military aid's 25, and once a day to a faction, as that is. -->
+    <goodwill>15</goodwill>
+    <cooldownTicks>60000</cooldownTicks>
+    <delayTicks>5000~10000</delayTicks>
+    <optionText>Request a supply drop ({GOODWILL} goodwill)</optionText>
+    <askText>{FACTION} can send about {VALUE} silver's worth of supplies by air within a few hours. What do you need?</askText>
+    <sentText>{FACTION} will send the supplies within a few hours.</sentText>
+    <letterLabel>Supply drop</letterLabel>
+    <letterText>{FACTION} is sending the {WHAT} you asked for.</letterText>
+    <choices>
+      <li>
+        <key>Food</key>
+        <label>food</label>
+        <valueSilver>800</valueSilver>
+        <goods>
+          <li><thing>MealSurvivalPack</thing></li>
+        </goods>
+      </li>
+      <li>
+        <key>Medicine</key>
+        <label>medicine</label>
+        <valueSilver>800</valueSilver>
+        <goods>
+          <li><thing>MedicineIndustrial</thing></li>
+        </goods>
+      </li>
+      <li>
+        <key>Materials</key>
+        <label>materials (steel and components)</label>
+        <valueSilver>800</valueSilver>
+        <goods>
+          <li><thing>Steel</thing><share>0.5</share></li>
+          <li><thing>ComponentIndustrial</thing><share>0.5</share></li>
+        </goods>
+      </li>
+    </choices>
+  </Phobos.Framework.Dispatches.PhobosDispatchDef>
+
+  <!-- How it gets there: the lowest order that can go first. The vehicle part adds an aircraft and parachutes before this one. -->
+  <Phobos.Framework.Dispatches.PhobosCourierDef>
+    <defName>PhobosCourier_DropPods</defName>
+    <label>drop pods</label>
+    <description>The game's own drop pods, to the ground or onto an open deck in orbit.</description>
+    <workerClass>Phobos.Framework.Dispatches.DispatchCourier_DropPods</workerClass>
+    <order>900</order>
+    <ground>true</ground>
+    <space>true</space>
+    <arrivalText>It comes down in drop pods.</arrivalText>
+  </Phobos.Framework.Dispatches.PhobosCourierDef>
+</Defs>

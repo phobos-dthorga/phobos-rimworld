@@ -19,7 +19,7 @@ tested in game**. Names may still change before the first public release; this p
 
 - **Load after D'thorga Framework** and list it in your `modDependencies`. It needs Harmony (since Framework 0.205.0), which
   nearly every mod list already has, and no other mod.
-- **The core patches only its own few places with Harmony** (the Architect's sub-tabs and the loop watch, since 0.205.0). Where a
+- **The core patches only its own few places with Harmony** (the Architect's sub-tabs and the loop watch, since 0.205.0; a comms console's call, since 0.448.0). Where a
   service needs a patch of the game (protective-gear lines), the consuming mod applies it and calls the core; see each section.
 - **Reuse what exists before adding a gas** (the owner's rule, 4 November 2026). Smoke is the game's or Combat Extended's; the
   framework carries its own gas only where nothing else does. Ask whether yours earns its place.
@@ -1182,6 +1182,52 @@ PhobosReports.AddStanding("my mod's kilns", home => KilnsOutOfLime(home).Select(
 - **Write it as the people there would**: one whole line, in the player's language, with no mod's name in it.
 - **Never use it in place of an alert.** On the map the player is looking at, your alerts do this already, and the home that reads the reports writes none.
 - What the Framework says itself: crops killed by cold or by poison, and a works in trouble.
+
+## What other factions send when asked (Framework 0.448.0)
+
+**A dispatch is one faction sending goods to a place.** A `PhobosDispatchDef` is a kind of dispatch. It shows on every comms console's call to a faction that is not hostile, refused with its reason where it does not apply. From `mods/PhobosFramework/Common/Defs/Phobos/Dispatches.xml`, trimmed to one choice:
+
+```xml
+<Phobos.Framework.Dispatches.PhobosDispatchDef>
+  <defName>PhobosDispatch_SupplyDrop</defName>
+  <label>supply drop</label>
+  <alliesOnly>true</alliesOnly>
+  <minTechLevel>Industrial</minTechLevel>
+  <goodwill>15</goodwill>              <!-- what asking costs -->
+  <cooldownTicks>60000</cooldownTicks> <!-- before the same faction may be asked again -->
+  <delayTicks>5000~10000</delayTicks>  <!-- how long it takes to come -->
+  <optionText>Request a supply drop ({GOODWILL} goodwill)</optionText>
+  <askText>{FACTION} can send about {VALUE} silver's worth of supplies by air within a few hours. What do you need?</askText>
+  <sentText>{FACTION} will send the supplies within a few hours.</sentText>
+  <letterLabel>Supply drop</letterLabel>
+  <letterText>{FACTION} is sending the {WHAT} you asked for.</letterText>
+  <choices>
+    <li>
+      <key>Materials</key>             <!-- saved, never shown: do not change it -->
+      <label>materials (steel and components)</label>
+      <valueSilver>800</valueSilver>   <!-- shared out among the goods by their shares -->
+      <goods>
+        <li><thing>Steel</thing><share>0.5</share></li>
+        <li><thing>ComponentIndustrial</thing><share>0.5</share></li>
+      </goods>
+    </li>
+  </choices>
+</Phobos.Framework.Dispatches.PhobosDispatchDef>
+```
+
+| From C# | What it does |
+| --- | --- |
+| `workerClass` on the Def | A `DispatchWorker` of yours that works out what to offer. Its `Page(ask)` gives the text, the refusal and the offers, or null to say nothing |
+| `DispatchOffers.For(ask)` | Every kind's page for a call, as plain data, to show in a window of your own |
+| `GameComponent_PhobosDispatches.Current.Ask(offer, goodwill)` | Takes an offer up: pays, and it is on its way. `goodwill` is your own price, or leave it out |
+| `GameComponent_PhobosDispatches.Current.Add(order)` | Sends a `DispatchOrder` as it is, nothing asked or paid. **Neither its sender nor its receiver need be the player** |
+| `PhobosCourierDef` with a `DispatchCourier` worker | A way to bring goods, for every kind of dispatch: `order` (the lowest goes first), `ground`, `space`. `Refusal` says why not now, an empty text for a reason not worth saying |
+| `DispatchTarget` | Where it goes, found as it arrives. `DispatchTarget_Colony` follows a gravship; a class of yours can follow anything. It is saved with the order |
+| `DispatchAim.Register(at, hint)` | A marker of yours that goods should come down by, and how the player is told of it |
+
+- **An order that finds no place, or no courier, waits two days** and then gives up: the goodwill returns and a letter says so.
+- **Save-safe:** an order whose Def, faction or target class is gone is dropped when the save loads.
+- The sums are in `Phobos.Framework.Rules.DispatchRule` and do not touch the game.
 
 ## Pictures, fades and progress bars
 
