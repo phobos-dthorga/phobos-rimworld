@@ -266,11 +266,11 @@ autonomous machine has no link to cut. The test for each row is "what does this 
 
 | # | Row | Reads → changes | Lets · Stops · Changes · Who else notices | Kind and cost | Risk and lean |
 | --- | --- | --- | --- | --- | --- |
-| RD32 | **Over-the-horizon radar** | A large HF array → contacts across a great part of the world map, poorly placed, by the HF tables (time of day, season, sunspots); and its signal as HF noise for every radio in reach, ours included | **Lets** a colony see far beyond its horizon. **Stops** quiet HF while it runs. **Changes** HF for everyone, as JORN and the Soviet Duga did for radio amateurs. **Noticed by** every HF radio, the colony's own included | C#: the radio's HF tables already exist (`HfService`, `HfTable` [C]); one look per hour of game time. Real basis: 1,000 to 3,000 km, placed to about 20 to 40 km; fails at sunrise, sunset and in solar storms (Wikipedia, on OTH radar and JORN [S]). The Duga's "10 Hz tapping" crossed the amateur bands for 13 years (Wikipedia; IARU [S]) | **Low**: its noise is a nuisance, not a loss. A setting for the noise, **on** (the owner's own choice in conversation, 28 Nov 2026). **Take** |
+| RD32 | **Over-the-horizon radar** ([its own record](radio-over-the-horizon.md), 4 Dec 2026: two sites away from home) | A large HF array → contacts across a great part of the world map, poorly placed, by the HF tables (time of day, season, sunspots); and its signal as HF noise for every radio in reach, ours included | **Lets** a colony see far beyond its horizon. **Stops** quiet HF while it runs. **Changes** HF for everyone, as JORN and the Soviet Duga did for radio amateurs. **Noticed by** every HF radio, the colony's own included | C#: the radio's HF tables already exist (`HfService`, `HfTable` [C]); one look per hour of game time. Real basis: 1,000 to 3,000 km, placed to about 20 to 40 km; fails at sunrise, sunset and in solar storms (Wikipedia, on OTH radar and JORN [S]). The Duga's "10 Hz tapping" crossed the amateur bands for 13 years (Wikipedia; IARU [S]) | **Low**: its noise is a nuisance, not a loss. A setting for the noise, **on** (the owner's own choice in conversation, 28 Nov 2026). **Take** |
 
 **What one sounds like.** The owner has a recording of an over-the-horizon radar on the 20 m amateur band: a continuous buzz at 12.0 sweeps
 a second, wider than the receiver's whole passband. Its sweep rate matches no catalogued radar exactly (IARU Region 1 Monitoring System
-[S]); it is a fair model for what RD32's noise should sound like, if the owner wants it used.
+[S]); it is a fair model for what RD32's noise should sound like, if the owner wants it used ([a question](radio-over-the-horizon.md#still-open) on the Decisions page).
 
 ## Other factions
 
@@ -370,7 +370,7 @@ Estimates, not measurements: nothing is built.
 | 8 | RD20, RD21, RD22, RD23 | Jamming against raids, sieges, calls, beacons and drones |
 | 9 | RD25, RD26, RD27 | Turrets and mechanoids, degraded and cut off |
 | 10 | RD28, RD29, RD30, RD31 | Radar in peacetime: weather, landings, boats, counter-battery |
-| 11 | RD32 | Over the horizon, on the HF tables |
+| 11 | RD32 | Over the horizon, on the HF tables: slices of its own in [its record](radio-over-the-horizon.md#an-order-of-slices) |
 
 The electronic-warfare record's own slices (4 to 7) stay in its order; rows that appear in both (EW12, EW13, EW15, EW19, EW20, EW22) are
 built once, in whichever slice the owner opens first.
@@ -605,7 +605,7 @@ work.
 | # | Question | Options, as put | Answer |
 | --- | --- | --- | --- |
 | 1 | How far is a world tile for radar? | 30 km, the planet's own scale, as HF uses (recommended) · 1 km, as VHF and UHF links use · A setting | **30 km**: radar uses the planet's own scale, as HF does; VHF and UHF links keep their 1 km |
-| 2 | May early warning hold a raid back, as the radio's allied warning does? | Yes, for drop and air raids only (recommended) · Yes, for every raid · No: warn only of what is already falling | **Drop and air raids only** |
+| 2 | May early warning hold a raid back, as the radio's allied warning does? | Yes, for drop and air raids only (recommended) · Yes, for every raid · No: warn only of what is already falling | **Drop and air raids only**. For [the over-the-horizon radar](radio-over-the-horizon.md) the owner chose a warning of **up to a day** (4 Dec 2026); every other radar keeps its four hours |
 | 3 | A raid can be held by our radio, Rimatomics and Fortified in turn. Should only one hold count? | One hold per raid: ours, if we held it (recommended) · Let each mod hold as it does now · Ours stands down when Rimatomics' or Fortified's radar runs | **One hold per raid** |
 | 4 | Our radar and Fortified's network | Join it where installed, and run alone where not (recommended) · Always run our own beside it · Leave air defence to Fortified when installed | **Join where installed**, alone where not |
 | 5 | Does jamming by the sum (RD5) replace today's flat jam radius for radar? | Yes (recommended) · Keep the flat radius as a setting | **Replace it**: burn-through by the sum, no setting for the flat radius |
