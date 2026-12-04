@@ -18,6 +18,40 @@
     "1767": ["sky.crash-hunted"],
     "1770": ["aircraft.enemy-sky-asked"],
     "1771": {"parts": {"heard": [{"key": "sky.learnt", "variant": "heard"}], "fired at": ["aircraft.enemy-sky"]}},
+    "1792": {"parts": {
+      "it flies": ["radio.sky-flight"],
+      "the radar follows it": [{"key": "radio.radar-tracks", "expect": {"tracks": ">= 1"}}]
+    }},
+    "1793": ["radio.radar-trails"],
+    "1794": ["radio.radar-rewind"],
+    "1795": ["radio.sky-world-map"],
+    "1796": ["radio.sky-heard"],
+    "1797": {"parts": {
+      "it did not come": [{"key": "radio.sky-route", "variant": "missed"}],
+      "it is back": [{"key": "radio.sky-route", "variant": "back"}]
+    }},
+    "1799": [{"key": "radio.sky-route", "variant": "ended"}],
+    "1800": {"parts": {
+      "by radar": [{"key": "radio.sky-lost-pilot", "variant": "by radar"}],
+      "without one": [{"key": "radio.sky-lost-pilot", "variant": "by skill"}, {"key": "radio.sky-lost-pilot", "variant": "no help"}]
+    }},
+    "1801": {"parts": {
+      "something is sent": [{"key": "radio.sky-exchange", "expect": {"sent": ">= 1"}}],
+      "one is seen stopped": ["radio.radar-burst"]
+    }},
+    "1802": {"parts": {
+      "who sent them": [{"key": "radio.sky-war-news", "variant": "boast"}],
+      "who was hit": [{"key": "radio.sky-war-news", "variant": "denial"}]
+    }},
+    "1803": {"parts": {
+      "they ask": [{"key": "radio.sky-war-news", "variant": "plea"}],
+      "it came": [{"key": "radio.sky-war-news", "variant": "medicine"}]
+    }},
+    "1804": {"parts": {
+      "on the scope": [{"key": "ui.what-is-new", "variant": "radar"}],
+      "on a town's tab": [{"key": "ui.what-is-new", "variant": "town"}]
+    }},
+    "1805": [{"key": "radio.sky-war-news", "variant": "road"}],
     "1774": ["radio.enemy-radar-shadowed"],
     "1775": ["radio.enemy-radar-heard"],
     "1777": ["radio.own-battery-mistake"],

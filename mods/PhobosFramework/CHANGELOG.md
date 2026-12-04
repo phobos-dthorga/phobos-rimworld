@@ -20,6 +20,22 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.461.0] - 2026-12-05 - Draft
+
+What changed since you last looked, and the tools for showing how things went. Not yet tested in game (row 1804 of the test pass). **One setting is new, on to start**, on the General page under **Windows and tabs**: **Mark what changed since you last looked**.
+
+### Added
+
+- **A small yellow dot beside a row that changed since you last had its window or tab open**, with what it said before in the tooltip. It goes once you have looked. D'thorga Radio Framework's radar scope and towns' Radio tabs use it first.
+
+### For modders
+
+- **WhatIsNew.Mark puts that dot on a row of your own**, with one line where the row is drawn.
+- **TimeStrip draws rows of marks over time**, for what happened when; an amount stays a graph.
+- **TrackLine keeps the way of something that moves over the globe** as its corners only, with a short text for a save.
+- **FactionWars says who is at war with whom**: by RimPacts' own list of wars where it is installed, and by hostility elsewhere.
+- **DispatchWays.Out gives the way an order takes**, for whoever shows it.
+
 ## [0.460.1] - 2026-12-05 - Draft
 
 The owner, on whether the dangers to flights follow the storyteller the player chose: "some storytellers ARE NOT kinder afterwards", and "you have to read for what a player might potentially have, which is anything". They did, but were kinder than some. Not yet tested in game (rows 1752 and 1761). No setting is new; three descriptions on the General page now say it.

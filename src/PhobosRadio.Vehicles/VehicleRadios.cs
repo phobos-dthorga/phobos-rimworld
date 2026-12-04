@@ -63,6 +63,8 @@ public static class VehicleRadios
         var radarAircraft = new AircraftRadarTargets();
         RadarTargets.Register((IRadarTargetSource)radarAircraft);
         RadarTargets.Register((IMapRadarTargetSource)radarAircraft);
+        // Radio 0.213.0 (docs/development/living-region.md, LR6): other factions' flights are named after the aircraft there are.
+        SkyCrafts.Register(SkyAircraft.For);
         // Radio 0.79.0 (RD5): D'thorga Framework's jam fields as radars meet them; the radius is the field's radar reach (a jet's share of its
         // pods on radar already counted, EW4).
         RadarTargets.RegisterJammers(map => JamFields.On(map).Where(f => f.radius > 0f)

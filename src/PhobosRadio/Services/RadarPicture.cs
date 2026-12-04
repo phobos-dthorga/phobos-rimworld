@@ -39,7 +39,17 @@ public enum RadarIdentity
 /// missile or shell heading for one of the player's places: the first radar to see it sends a letter.
 /// </summary>
 public readonly record struct RadarTarget(object Key, PlanetTile Tile, double HeightMetres, double SquareMetres, Faction? Faction, string Label,
-    RadarContactKind Kind, bool Transponder, bool Inbound = false);
+    RadarContactKind Kind, bool Transponder, bool Inbound = false)
+{
+    /// <summary>It answers everybody who asks (Radio 0.213.0), as civil aircraft do: known at first sight, whosever it is. An ordinary transponder answers friends only.</summary>
+    public bool Civil { get; init; }
+    /// <summary>Part of the sky's ordinary life: it never rings the watch's bell nor calls anybody to the scope.</summary>
+    public bool Ordinary { get; init; }
+    /// <summary>What it is called until it is identified; null for a source that has only the one name.</summary>
+    public string? Unknown { get; init; }
+    /// <summary>Where it is exactly, on the globe; null where only its tile is known.</summary>
+    public Vector3? At { get; init; }
+}
 
 /// <summary>
 /// A jammer on a map as a radar meets it (Radio 0.79.0, RD5): where it is, its radius in cells (the distance at which the reference radar
@@ -93,6 +103,13 @@ public sealed class RadarContact
     public PlanetTile Tile = PlanetTile.Invalid;
     /// <summary>Seen over the horizon (Radio 0.200.0): placed to about a tile, its height unknown.</summary>
     public bool Rough;
+    /// <summary>Part of the sky's ordinary life (Radio 0.213.0): nobody is called for it.</summary>
+    public bool Ordinary;
+    /// <summary>Where it is exactly, on the globe; null for a contact with no more than its tile, or only a bearing and a range.</summary>
+    public Vector3? At;
+
+    /// <summary>What it is called, with how many for a raid.</summary>
+    public string Title => Count != null ? Label + " (" + Count + ")" : Label;
 }
 
 /// <summary>A radar picture a link brings: how fast the link is, how often a whole picture comes, and what the last one held. Derived, never saved.</summary>
@@ -514,7 +531,7 @@ public class MapComponent_PhobosRadar : MapComponent
         if (GameComponent_PhobosRadarWarnings.Current?.AnyUnknownFor(map) == true) return true;
         // The last picture worked out, not a fresh one: colonists ask this whenever they look for work, and it must not make the radar
         // look on their account.
-        return contacts.Any(c => c.Identity == RadarIdentity.Unknown);
+        return contacts.Any(c => c.Identity == RadarIdentity.Unknown && !c.Ordinary);
     }
 
     public CompRadarConsole? FreeConsole(Pawn pawn) =>
@@ -616,15 +633,22 @@ public class MapComponent_PhobosRadar : MapComponent
             firstSeen[target.Key] = now;
             if (target.Inbound) InboundLetter(target, home, rules);
         }
+        RadarIdentity identity = target.Civil ? Standing(target.Faction) : Identify(target.Faction, target.Transponder, Mathf.RoundToInt((now - firstSeen[target.Key]) * (by?.Sooner ?? 1f)), skill, rules);
+        // A place known exactly moves over the scope smoothly, and not from tile to tile. What is only seen roughly has no such place.
+        Vector3? exact = by is { Rough: true } ? null : target.At;
+        (float bearing, float tiles) = exact is { } at ? RadarPlaces.From(Find.WorldGrid.GetTileCenter(home), at)
+            : (home == target.Tile ? 0f : Find.WorldGrid.GetHeadingFromTo(home, target.Tile), Find.WorldGrid.ApproxDistanceInTiles(home, target.Tile));
         contacts.Add(new RadarContact
         {
             Key = target.Key,
             Kind = target.Kind,
-            Identity = Identify(target.Faction, target.Transponder, Mathf.RoundToInt((now - firstSeen[target.Key]) * (by?.Sooner ?? 1f)), skill, rules),
-            Label = target.Label,
+            Identity = identity,
+            Label = identity == RadarIdentity.Unknown && target.Unknown is { } unknown ? unknown : target.Label,
             Faction = target.Faction,
-            BearingDegrees = home == target.Tile ? 0f : Find.WorldGrid.GetHeadingFromTo(home, target.Tile),
-            RangeMetres = Find.WorldGrid.ApproxDistanceInTiles(home, target.Tile) * rules.radarMetresPerWorldTile,
+            BearingDegrees = bearing,
+            RangeMetres = tiles * rules.radarMetresPerWorldTile,
+            Ordinary = target.Ordinary,
+            At = exact,
             HeightMetres = target.HeightMetres,
             Remote = remote,
             AgeTicks = age,
@@ -707,7 +731,7 @@ public class MapComponent_PhobosRadar : MapComponent
         return ring;
     }
 
-    private bool NewUnknown(RadarContact contact) => contact.Identity == RadarIdentity.Unknown && contact.Faction is not { IsPlayer: true }
+    private bool NewUnknown(RadarContact contact) => contact.Identity == RadarIdentity.Unknown && !contact.Ordinary && contact.Faction is not { IsPlayer: true }
         && contact.Kind is RadarContactKind.Aircraft or RadarContactKind.Missile or RadarContactKind.Shell && rungFor.Add(contact.Key);
 
     /// <summary>

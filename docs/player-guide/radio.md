@@ -170,6 +170,8 @@ hand-helds and a station's built-in whip cannot work them. To hear your aircraft
 
 A station with both shows the air band and military UHF on its Waterfall tab. **Jamming reaches these bands too.**
 
+**You hear other factions' pilots too** (from 0.213.0), with the same two fittings: [what flies over your part of the world](#what-flies-over-your-part-of-the-world-from-02130).
+
 ## Talking to boats
 
 **Boats talk on the marine band** (156 to 162 MHz), by FM voice. As with aircraft, your hand-helds and a station's built-in whip
@@ -1254,6 +1256,43 @@ colony's heart.
   by letter as they head for your lands; Fortified Features Framework's missiles and radars, and a Rimatomics radar dish, are listed too.
 - **Drop pods and shuttles on their way across the world** show on every radar in reach (from 0.200.0), yours and others'.
 - Setting: **Radar warns of drop and air raids**, on by default. Off, raids come as usual and the radars still show what they see.
+
+### What flies over your part of the world (from 0.213.0)
+
+**Other factions fly: trade, patrols, doctors, survey flights, and now and then somebody who is lost.** A radar sees them, and an air band radio hears them. They land nowhere near you and attack nobody. Not yet tested in game.
+
+| You have | You notice |
+| --- | --- |
+| **A radar** | Each flight near you, as far as its height lets your radar see it: a transport at 6,000 m far off, a light aeroplane only close by |
+| **An [air band radio](#talking-to-aircraft)** and somebody listening | Their pilots, as they pass within about 40 tiles: one line in the log each. Patrols speak on military UHF |
+| Both | Who it is, where from and where to, on the scope |
+
+- **Civil aircraft answer your radar** and are known at once. **Patrols are unknown** until somebody identifies them. Neither calls anybody to the scope nor rings the watch alarm.
+- **Some come again and again.** After three sightings you know a flight by its route. **When it does not come, you are told**: its town may be silent, or was struck, or it is the weather.
+- **A lost pilot** may ask the way. Somebody at a radio can talk them home. **A radar that sees them makes it certain**; without one, a good head for maps helps. It earns goodwill.
+- **Helpers you asked for** show on the radar on their way to you.
+- **With vehicle mods**, the flights are named after the aircraft in your game.
+
+**When two other factions are at war**, they now and then send a few missiles or an air strike at each other's towns. **Never at you.**
+
+- Your radar follows them, and sees some of them stopped on the way.
+- Afterwards you hear **what each side says of it, and the two do not agree**. Your own radar's count goes in the log too.
+- A town that is hit may lose a radio for some days. If they are no enemy of yours, **they may ask for medicine: bring or send 5 of any kind within 10 days**, as a gift. Some of their people may pass your home.
+- No town is wiped out and none changes hands by this.
+
+#### Looking back
+
+**The radar scope shows where things came from, and what you missed.**
+
+- **A trail** behind each contact: the last three hours.
+- **The slider below the scope winds the sky back, up to a day.** The buttons beside it do the same: an hour back, an hour on, play, and back to now. **The world map shows the same moment** while the scope is open.
+- **The strip at the bottom is the last 15 days**: a row for each regular flight, with a **?** where it did not come; then other aircraft, missiles, raids. **Click a mark of the last day** to wind back to it.
+- **Only what your radars saw is there.** A day without power is a gap.
+- **On the world map** the contacts and their trails show by themselves. Put the mouse on one to read what it is, or select your colony to read them all.
+
+**A small yellow dot** beside a row means that it changed since you last looked, and the tooltip says what it was before. It is on the strip and on towns' **Radio** tabs. It goes away once you have looked. D'thorga Framework's setting **Mark what changed since you last looked** turns it off.
+
+**Settings** (Radar, under The sky over the region): **Other factions' flights** (None, Few, **Some** at first, Many) and **Enemies of each other exchange missiles** (on).
 
 ### Seeing over the horizon (from 0.200.0)
 

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using LudeonTK;
@@ -268,6 +269,65 @@ public static class RadioDebugActions
         Find.WindowStack.Add(new FloatMenu(PhobosTownEventDef.All.Where(static def => def.time == TownEventTime.InPlay && def.commonality > 0f).Select(def => new FloatMenuOption(def.LabelCap, () =>
             Log.Message("[PhobosRadio] " + town.LabelCap + ": " + (TownHappenings.Happen(town, def)?.Words(town) ?? "nothing: it does not fit this town now (no radio to lose, no enemy near, nothing to save for, or research or mail under way)")))).ToList()));
     }
+
+    // ---- The sky (Radio 0.213.0; docs/development/living-region.md, slice 4) ----
+
+    private static void Sky(System.Func<GameComponent_PhobosSky, int, string> act)
+    {
+        if (GameComponent_PhobosSky.Current is { } sky) Log.Message("[PhobosRadio] " + act(sky, Find.TickManager.TicksGame));
+    }
+
+    private const string NobodyFlies = "nobody: no two towns within reach of a home fit, or the way is shot at. See whether a radar works, and where the towns are.";
+
+    /// <summary>A flight of the player's choosing sets out now.</summary>
+    [DebugAction(Category, "Sky: a flight sets out now...", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void SkyFlies() => Find.WindowStack.Add(new FloatMenu(DefDatabase<PhobosSkyTrafficDef>.AllDefsListForReading.Where(static def => def.commonality > 0f)
+        .Select(static def => new FloatMenuOption(def.LabelCap, () => Sky((sky, now) => sky.Single(now, def)?.Label(places: true) ?? NobodyFlies))).ToList()));
+
+    /// <summary>A regular flight begins, and is known at once.</summary>
+    [DebugAction(Category, "Sky: a regular flight begins, and is known", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void SkyRouteBegins() => Sky(static (sky, now) =>
+    {
+        if (sky.NewRoute(now) is not { } route) return NobodyFlies;
+        route.seen = Physics.SkyTrafficRule.KnownAfter;
+        sky.Fly(route, now);
+        return route.Label + ", every " + route.everyDays + " days; one is in the air now";
+    });
+
+    /// <summary>A regular flight of the player's choosing comes now, or fails to.</summary>
+    [DebugAction(Category, "Sky: a regular flight comes, or does not...", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void SkyRouteDue() => Sky(static (sky, now) =>
+    {
+        List<FloatMenuOption> options = new();
+        foreach (SkyRoute route in sky.Routes.Where(static each => each.ended < 0))
+        {
+            options.Add(new FloatMenuOption(route.Label + ": comes now", () => sky.Due(route, now, comes: true)));
+            options.Add(new FloatMenuOption(route.Label + ": does not come", () => sky.Due(route, now, comes: false)));
+        }
+        if (options.Count > 0) Find.WindowStack.Add(new FloatMenu(options));
+        return sky.Routes.Count + " regular flights, " + sky.Flights.Count + " flights now";
+    });
+
+    /// <summary>Two at war exchange something now.</summary>
+    [DebugAction(Category, "Sky: two at war exchange missiles or a strike now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void SkyExchanges() => Sky(static (sky, now) => SkyCrossfire.Begin(sky, now) is { } made ? made.fromName + " sends " + made.sent + " (" + made.craft + ") at " + made.targetName
+        : "nothing: no two at war near enough to a home");
+
+    /// <summary>What is still to be said of the exchanges that are over is said now.</summary>
+    [DebugAction(Category, "Sky: hear all the news of the exchanges now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void SkyNews() => Sky(static (sky, now) =>
+    {
+        SkyCrossfire.SayAllNow(sky, now);
+        return sky.Exchanges.Count + " exchanges; those over have said all they can where somebody hears them";
+    });
+
+    /// <summary>No flights, routes or exchanges, as on the first day.</summary>
+    [DebugAction(Category, "Sky: empty it", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void SkyEmpty() => Sky(static (sky, _) =>
+    {
+        sky.Empty();
+        return "the sky is empty; new flights come within hours";
+    });
 
     /// <summary>Radio 0.208.0: the selected town is given silver, as a gift of yours.</summary>
     [DebugAction(Category, "Towns: gift of 1,000 silver to the selected one", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]

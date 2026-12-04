@@ -24,6 +24,36 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.213.0] - 2026-12-05 - Draft
+
+The sky over your part of the world, and a radar that remembers. Needs Framework 0.461.0. Every figure is authored by the agent, for the owner to revise. Not yet tested in game (rows 1791 to 1809). **Two settings are new**, on the Radar page under **The sky over the region**: **Other factions' flights** (Some) and **Enemies of each other exchange missiles** (on).
+
+### Added
+
+- **Other factions fly over the region**: trade, patrols, doctors, survey flights. A radar sees them as far as their height allows, and they land nowhere near you and attack nobody. With vehicle mods they are named after the aircraft in your game.
+- **Their pilots are heard** with an air band or military UHF radio and somebody listening, as they pass within about 40 tiles: one line in the log each.
+- **Some flights come by timetable.** After three sightings you know one, and you are told when it does not come, when it is back and when it stops.
+- **A lost pilot may ask the way.** Somebody at a radio talks them home: for certain with a radar that sees them, otherwise by their Intellectual skill. It earns goodwill.
+- **Two other factions at war exchange missiles or an air strike** now and then, never at you. Your radar follows them and sees some stopped, and afterwards each side tells it its own way.
+- **A town that is hit may ask for medicine.** 5 of any kind as a gift within 10 days earns 8 goodwill beside the gift's own. Some of its people may pass your home.
+- **The radar scope shows trails**, and its slider and buttons wind the sky back up to a day. The world map shows the same moment meanwhile.
+- **A strip of the last 15 days under the scope**: a row for each regular flight, with a question mark where it did not come, then other aircraft, missiles and raids. A click on a mark of the last day winds back to it.
+- **Contacts and their trails show on the world map** by themselves; the mouse on one says what it is.
+- **Helpers you asked for show on the radar** on their way to you.
+- **A small dot marks what changed since you last looked**, on the strip and on towns' Radio tabs.
+
+### Changed
+
+- **The radars look by themselves now**, about every four seconds of play, where they used to look when a scope or the world map did. An unknown aircraft of another mod may call the radar watch sooner.
+
+### Fixed
+
+- **The line from a selected colony to each contact on the world map** is drawn above the planet's surface, as the game's own lines are, so that the ground does not cover it.
+
+### For modders
+
+- **PhobosSkyTrafficDef adds a sort of flight with no code**, and a radar target may say that it is civil, ordinary, what it is called before it is identified, and exactly where it is. The radio's modders' page has both.
+
 ## [0.212.0] - 2026-12-05 - Draft
 
 Needs Framework 0.460.0, whose settings for flights over the world map switch all of it on; they are off to start. Not yet tested in game (rows 1774 to 1777).

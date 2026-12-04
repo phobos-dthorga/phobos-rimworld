@@ -185,8 +185,10 @@ public static class TownSavings
     /// <summary>What came to a town, thing by thing: one of each kind of set it can use goes up, and the rest counts for what it is worth.</summary>
     internal static double WithoutSets(Settlement town, IEnumerable<(ThingDef Thing, int Count, float Worth)> things)
     {
+        List<(ThingDef Thing, int Count, float Worth)> came = things.ToList();
+        SkyCrossfire.Came(town, came);
         double value = 0;
-        foreach ((ThingDef thing, int count, float worth) in things) value += worth * (SetCame(town, thing) ? count - 1 : count);
+        foreach ((ThingDef thing, int count, float worth) in came) value += worth * (SetCame(town, thing) ? count - 1 : count);
         return value;
     }
 

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- What flies over the region (Radio 0.213.0). {CRAFT} is an aircraft's name, {WHAT} one of the lines above it. -->
+  <PhobosSkyTraffic_Craft>{CRAFT}, {FACTION}</PhobosSkyTraffic_Craft>
+  <PhobosSkyTraffic_CraftFrom>{WHAT}, from {FROM}</PhobosSkyTraffic_CraftFrom>
+  <PhobosSkyTraffic_CraftWay>{WHAT}, from {FROM} to {TO}</PhobosSkyTraffic_CraftWay>
+  <PhobosSkyTraffic_Helper>Help from {FACTION}: {WHAT}</PhobosSkyTraffic_Helper>
+  <PhobosSkyTraffic_Route>{FROM} to {TO}</PhobosSkyTraffic_Route>
+  <PhobosSkyTraffic_RouteRound>{CRAFT} from {FROM}</PhobosSkyTraffic_RouteRound>
+
+  <!-- A regular flight that did not come, came again, or has stopped -->
+  <PhobosSkyTraffic_Missed>The regular flight did not come today: {CRAFT}, {ROUTE}. {WHY}</PhobosSkyTraffic_Missed>
+  <PhobosSkyTraffic_Back>The regular flight is back: {CRAFT}, {ROUTE}.</PhobosSkyTraffic_Back>
+  <PhobosSkyTraffic_Ended>A regular flight has stopped: {CRAFT}, {ROUTE}. {WHY}</PhobosSkyTraffic_Ended>
+  <PhobosSkyTraffic_WhyStruck>Something came down on {TOWN} a few days ago.</PhobosSkyTraffic_WhyStruck>
+  <PhobosSkyTraffic_WhySilent>Nothing is heard from {TOWN} either.</PhobosSkyTraffic_WhySilent>
+  <PhobosSkyTraffic_WhyWeather>It may be no more than the weather, or a pilot with a cold.</PhobosSkyTraffic_WhyWeather>
+  <PhobosSkyTraffic_EndedFellOut>The two towns are enemies now.</PhobosSkyTraffic_EndedFellOut>
+  <PhobosSkyTraffic_EndedGone>One of its towns is gone, or has other owners.</PhobosSkyTraffic_EndedGone>
+  <PhobosSkyTraffic_EndedDone>Nothing is wrong: they have no more to carry that way.</PhobosSkyTraffic_EndedDone>
+
+  <!-- A lost pilot -->
+  <PhobosSkyLost_Label>Lost pilot</PhobosSkyLost_Label>
+  <PhobosSkyLost_Text>Somebody here could talk them home by what they say of the hills: the better at Intellectual, the likelier. A radar that sees them would make it certain. {FACTION} would think better of you: {GOODWILL} goodwill if it works, and a little for trying.</PhobosSkyLost_Text>
+  <PhobosSkyLost_TextRadar>Your radar sees them, so you can tell them exactly where they are. {FACTION} would think better of you: {GOODWILL} goodwill.</PhobosSkyLost_TextRadar>
+  <PhobosSkyLost_Yes>Talk them home</PhobosSkyLost_Yes>
+  <PhobosSkyLost_YesRadar>{COLONIST} talks them home by radar</PhobosSkyLost_YesRadar>
+  <PhobosSkyLost_YesChance>{COLONIST} talks them home from the map ({CHANCE})</PhobosSkyLost_YesChance>
+  <PhobosSkyLost_Nobody>nobody is at a radio now</PhobosSkyLost_Nobody>
+  <PhobosSkyLost_No>Keep the frequency clear</PhobosSkyLost_No>
+  <PhobosSkyLost_ByRadar>{COLONIST} finds the lost pilot of {FACTION} on the radar, gives them a heading, and stays with them until they see their own lights.</PhobosSkyLost_ByRadar>
+  <PhobosSkyLost_BySkill>{COLONIST} asks the lost pilot of {FACTION} what the hills look like, finds them on the map, and talks them home.</PhobosSkyLost_BySkill>
+  <PhobosSkyLost_Failed>{COLONIST} sends the lost pilot of {FACTION} the wrong way, politely. They find home by themselves, on the last of their fuel, and say thank you all the same.</PhobosSkyLost_Failed>
+
+  <!-- Two at war. {TARGET} is the town it came at, {SENT} how many set out, {COUNT} how many somebody says got through. -->
+  <PhobosSkyWar_NotHere>Radar: something from {FROM}, on its way to {TARGET}. It is not coming here.</PhobosSkyWar_NotHere>
+  <PhobosSkyWar_RadarCount>Your radar followed {SEEN} on the way to {TARGET}, and saw {STOPPED} of them stopped.</PhobosSkyWar_RadarCount>
+  <PhobosSkyWar_Says>{LISTENER} hears {TOWN}, of {FACTION}, say how it went over {TARGET}: {COUNT} of {SENT} got through.</PhobosSkyWar_Says>
+  <PhobosSkyWar_SaysNone>{LISTENER} hears {TOWN}, of {FACTION}, say how it went over {TARGET}: {SENT} came, and not one got through.</PhobosSkyWar_SaysNone>
+  <PhobosSkyWar_PleaLabel>{TOWN} asks for medicine</PhobosSkyWar_PleaLabel>
+  <PhobosSkyWar_Plea>{LISTENER} hears a call from {FROM}, on every frequency they have. Something came down on {TOWN}, and people are hurt.
+
+Bring or send {COUNT} medicine of any kind to {TOWN} within {DAYS} days, as a gift, and {FACTION} will not forget it: {GOODWILL} goodwill, beside what the gift itself is worth to them.</PhobosSkyWar_Plea>
+  <PhobosSkyWar_MedicineCame>The medicine has come to {TOWN}. Somebody there reads the name of your colony out by radio, slowly, so that everybody hears it.</PhobosSkyWar_MedicineCame>
+  <PhobosSkyWar_OnTheRoad>People from {TOWN} are on the road, away from what came down there. Some of them pass {COLONY}.</PhobosSkyWar_OnTheRoad>
+
+  <!-- The scope's trails, the sky wound back, and the strip of days below it -->
+  <PhobosRadar_WindLive>Now. Move this to look back.</PhobosRadar_WindLive>
+  <PhobosRadar_WindAgo>{TIME} ago</PhobosRadar_WindAgo>
+  <PhobosRadar_WindSky>The sky as you saw it {TIME} ago:</PhobosRadar_WindSky>
+  <PhobosRadar_WindBack>-1 h</PhobosRadar_WindBack>
+  <PhobosRadar_WindOn>+1 h</PhobosRadar_WindOn>
+  <PhobosRadar_WindTip>Wind the sky back, up to a day. The world map shows the same moment for as long as this window is open. Only what your radars saw is there.</PhobosRadar_WindTip>
+  <PhobosRadar_WindPlayTip>Play the past, about an hour in each second. From now, it begins a day ago. The game itself is not changed.</PhobosRadar_WindPlayTip>
+  <PhobosRadar_WindNowTip>Back to now.</PhobosRadar_WindNowTip>
+  <PhobosRadar_WindSkyOnly>The sky around can be wound back; what flies over the colony cannot.</PhobosRadar_WindSkyOnly>
+  <PhobosRadar_WindTooFar>That is more than a day ago: only that it was there is kept, not its way.</PhobosRadar_WindTooFar>
+  <PhobosRadar_Now>now</PhobosRadar_Now>
+  <PhobosRadar_DaysAgo>{DAYS} days ago</PhobosRadar_DaysAgo>
+  <PhobosRadar_StripTitle>Seen in the last {DAYS} days</PhobosRadar_StripTitle>
+  <PhobosRadar_StripEmpty>Your radars have seen nothing yet. Each aircraft, missile and raid they see leaves a mark here. A flight that comes again and again gets a row of its own, so you see at once when it does not come.</PhobosRadar_StripEmpty>
+  <PhobosRadar_StripAircraft>Other aircraft</PhobosRadar_StripAircraft>
+  <PhobosRadar_StripMissiles>Missiles and shells</PhobosRadar_StripMissiles>
+  <PhobosRadar_StripRaids>Raids</PhobosRadar_StripRaids>
+  <PhobosRadar_StripFalling>Falling from orbit</PhobosRadar_StripFalling>
+  <PhobosRadar_StripSeen>{WHAT}
+{DATE}. Nearest: {KM} km.</PhobosRadar_StripSeen>
+  <PhobosRadar_StripBurst>Your radar saw it stopped on its way.</PhobosRadar_StripBurst>
+  <PhobosRadar_StripClick>Click to see the sky as it was then.</PhobosRadar_StripClick>
+  <PhobosRadar_StripMissed>It should have come, and did not. {DATE}.</PhobosRadar_StripMissed>
+  <PhobosRadar_StripLast>The last one: {DATE}.</PhobosRadar_StripLast>
+  <PhobosRadar_RouteDaily>Comes every day.</PhobosRadar_RouteDaily>
+  <PhobosRadar_RouteComes>Comes about every {DAYS} days.</PhobosRadar_RouteComes>
+  <PhobosRadar_RouteMissed>Did not come. {DATE}.</PhobosRadar_RouteMissed>
+  <PhobosRadar_RouteEnded>Has stopped. {DATE}.</PhobosRadar_RouteEnded>
+
+  <!-- Settings, on the Radar page -->
+  <PhobosRadio_SectionSky>The sky over the region</PhobosRadio_SectionSky>
+  <PhobosRadio_SettingSkyTraffic>Other factions' flights</PhobosRadio_SettingSkyTraffic>
+  <PhobosRadio_SettingSkyTrafficDesc>Aircraft of other factions fly over your part of the world: trade, patrols, doctors, survey flights, and now and then somebody who has lost the way. A radar sees them, and an air band radio hears their pilots. They land nowhere near you and attack nobody. Nothing flies while you have neither a radar nor a station.</PhobosRadio_SettingSkyTrafficDesc>
+  <PhobosRadio_SkyTrafficNone>None</PhobosRadio_SkyTrafficNone>
+  <PhobosRadio_SkyTrafficNoneDesc>Only what other mods fly, and the helpers you ask for.</PhobosRadio_SkyTrafficNoneDesc>
+  <PhobosRadio_SkyTrafficFew>Few</PhobosRadio_SkyTrafficFew>
+  <PhobosRadio_SkyTrafficFewDesc>About three regular flights, and one other a day.</PhobosRadio_SkyTrafficFewDesc>
+  <PhobosRadio_SkyTrafficSome>Some</PhobosRadio_SkyTrafficSome>
+  <PhobosRadio_SkyTrafficSomeDesc>About six regular flights, and two others a day.</PhobosRadio_SkyTrafficSomeDesc>
+  <PhobosRadio_SkyTrafficMany>Many</PhobosRadio_SkyTrafficMany>
+  <PhobosRadio_SkyTrafficManyDesc>About ten regular flights, and four others a day.</PhobosRadio_SkyTrafficManyDesc>
+  <PhobosRadio_SettingSkyCrossfire>Enemies of each other exchange missiles</PhobosRadio_SettingSkyCrossfire>
+  <PhobosRadio_SettingSkyCrossfireDesc>About every eight days, two factions at war with each other send a few missiles or an air strike at one another's towns. Never at you. Your radar follows them, and afterwards you hear what each side says of it. A town that is hit may lose a radio for some days and some of its savings, and may ask you for medicine. It is never wiped out and never changes hands. With "How often towns' radios change by themselves" at Never, a town that is hit loses neither a radio nor savings.</PhobosRadio_SettingSkyCrossfireDesc>
+</LanguageData>

@@ -49,6 +49,7 @@ public static class RadarFounderStartup
         RadarTargets.Register(new TravellingPodTargets());
         // Radio 0.212.0 (docs/development/faction-dispatches.md, FD24): the radar sum for other factions' radars near the player's aircraft.
         EnemyRadars.Register();
+        RadarTargets.Register(new SkyTrafficTargets());
         // Radio 0.206.0 (docs/development/remote-power.md): what a finished site would take from a power line, and talking to a town about one by radio.
         PowerLinePlaces.Register(static place => place is WorldObject_PhobosRadarSite site ? site.WantsFromLine : 0f);
         PowerTowns.RegisterCaller(static town => Find.Maps.Exists(map => map.IsPlayerHome && RadioDiplomacy.InReach(map).Any(link => link.Faction == town.Faction)));

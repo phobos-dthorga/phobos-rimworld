@@ -98,6 +98,8 @@ public class FrameworkSettings : ModSettings
     /// <summary>The same air defences fire at the player's own aircraft in flight on the world map (Vehicle Framework's part, Flight/EnemySkies; RD14; the owner's card of 5 Dec 2026: "Yes, own setting,
     /// off"). Graded high: an aircraft and its crew can be lost at once.</summary>
     public bool aircraftShotAt;
+    /// <summary>A small dot on rows that changed since the player last looked (UI/WhatIsNew.cs; the owner's card of 5 Dec 2026: "Yes, a small mark", with a setting to turn it off).</summary>
+    public bool markWhatIsNew = true;
     /// <summary>Parts of a works' machines wear, and their adjustment drifts (Plants/; the owner's words of 4 Dec 2026: "put that behind a gated setting ... By default,
     /// parts should wear though"). Off, nothing wears and blows to a machine spare its parts; what is already worn stays so until it is mended.</summary>
     public bool plantPartsWear = true;
@@ -195,6 +197,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref friendlyFire, "PhobosFramework_FriendlyFire", false);
         Scribe_Values.Look(ref crashEnemies, "PhobosFramework_CrashEnemies", false);
         Scribe_Values.Look(ref aircraftShotAt, "PhobosFramework_AircraftShotAt", false);
+        Scribe_Values.Look(ref markWhatIsNew, "PhobosFramework_MarkWhatIsNew", true);
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
         Scribe_Values.Look(ref plantWearPace, "PhobosFramework_PlantWearPace", 1f);
         Scribe_Values.Look(ref powerLinesWear, "PhobosFramework_PowerLinesWear", true);
@@ -219,7 +222,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.460.1";
+    public const string ModVersion = "0.461.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -278,6 +281,8 @@ public class FrameworkMod : SettingsBookMod
             place => ("PhobosFramework_WeatherCard" + place).Translate());
         Setup.SetupSettings.Tick("framework.frostWarnings", this, () => "PhobosFramework_SettingFrostWarnings".Translate(), () => "PhobosFramework_SettingFrostWarningsDesc".Translate(),
             () => Settings.frostWarnings, v => Settings.frostWarnings = v, Defaults.frostWarnings);
+        Setup.SetupSettings.Tick("framework.markWhatIsNew", this, () => "PhobosFramework_SettingMarkWhatIsNew".Translate(), () => "PhobosFramework_SettingMarkWhatIsNewDesc".Translate(),
+            () => Settings.markWhatIsNew, x => Settings.markWhatIsNew = x, Defaults.markWhatIsNew);
         Setup.SetupSettings.Tick("framework.keepGameLogAlive", this, () => "PhobosFramework_SettingKeepGameLogAlive".Translate(),
             () => "PhobosFramework_SettingKeepGameLogAliveDesc".Translate(Rules.GameLogRule.MaxRevivals.Named("COUNT")),
             () => Settings.keepGameLogAlive, v => Settings.keepGameLogAlive = v, Defaults.keepGameLogAlive);
@@ -544,6 +549,9 @@ public class FrameworkMod : SettingsBookMod
         {
             Patching.CompLookupLock.Apply();
         }
+
+        list.Section("PhobosFramework_SectionWindows".Translate());
+        list.Check("PhobosFramework_SettingMarkWhatIsNew".Translate(), ref s.markWhatIsNew, Defaults.markWhatIsNew, "PhobosFramework_SettingMarkWhatIsNewDesc".Translate());
 
         list.Section("PhobosFramework_SectionMail".Translate());
         list.Radio("PhobosFramework_SettingMostMailKept".Translate(), ref s.mostMailKept, Defaults.mostMailKept, MailboxRule.MostChoices,

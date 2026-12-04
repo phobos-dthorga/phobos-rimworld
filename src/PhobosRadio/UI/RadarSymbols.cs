@@ -52,6 +52,22 @@ public static class RadarSymbols
         return mat;
     }
 
+    private const int TrailShades = 8;
+    private static readonly Dictionary<(RadarIdentity, int), Material> trailMats = new();
+
+    /// <summary>A trail's line on the world map (Radio 0.213.0): in its contact's colour, fainter with its age (0 to 1).</summary>
+    public static Material TrailMaterial(RadarIdentity identity, float age)
+    {
+        int shade = Mathf.Clamp((int)(age * TrailShades), 0, TrailShades - 1);
+        if (trailMats.TryGetValue((identity, shade), out var mat) && mat != null) return mat;
+        Color colour = ColourOf(identity);
+        colour.a = TrailAlpha(shade / (float)TrailShades);
+        return trailMats[(identity, shade)] = MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.WorldOverlayTransparent, colour, 3590);
+    }
+
+    /// <summary>How plainly a piece of a trail shows, by its age.</summary>
+    public static float TrailAlpha(float age) => Mathf.Lerp(0.7f, 0.08f, age);
+
     private static Texture2D MakeScopeIcon()
     {
         var tex = new Texture2D(IconSize, IconSize, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, name = "PhobosRadarScopeIcon" };

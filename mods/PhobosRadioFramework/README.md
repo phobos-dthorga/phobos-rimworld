@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.212.0, built 5 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.213.0, built 5 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -173,6 +173,10 @@ figures are here.
   ([the guide](../../docs/player-guide/radio.md#towns-that-change-from-02080)). **Two new settings**: how often they change by themselves (Sometimes at first), and following towns that change hands (on).
 - **Code books, meetings and mailbags (0.197.0)**: write a code book at a station, carry it to a town or another home, and what goes between you is **sealed**, with red wax. A town may ask to be met half-way to trade. What is too big for the air goes **by mailbag**, with a caravan.
   **Two dangers are there if you want them, and off at first**: enemies who read plain reports, and letters that are not from whom they say ([the guide](../../docs/player-guide/radio.md#sealed-letters-false-ones-and-mailbags-from-01970)).
+- **What flies over the region (0.213.0)**: other factions' trade flights, patrols, doctors and lost pilots, for your radar to see and an air band radio to hear. Some come by timetable, and you are told when one does not. Two factions at war exchange missiles now and then, **never at you**, and each tells it its own way
+  ([the guide](../../docs/player-guide/radio.md#what-flies-over-your-part-of-the-world-from-02130)). **Two new settings**: how much flies (Some at first), and the exchanges (on).
+- **The radar remembers (0.213.0)**: trails on the scope and the world map, the last day wound back with a slider, and a strip of the last 15 days with a question mark where a regular flight did not come
+  ([the guide](../../docs/player-guide/radio.md#looking-back)).
 - **A radar that sees over the horizon (0.200.0)**: two far sites, founded by caravans and fed by radioisotope generators, that see aircraft, pods and shuttles **17 to 100 tiles away** on one side and warn of drop and air raids **up to a day ahead**.
   **It sees nothing nearer than 17 tiles**, so it watches over a home best from behind it ([the guide](../../docs/player-guide/radio.md#seeing-over-the-horizon-from-02000)).
   A [power line](../../docs/player-guide/power-lines.md) from home can run its sites, and **carries data too (0.210.0)**: mail, and the radar's picture. Left alone for years, it hums on HF.
@@ -401,6 +405,8 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Show a solar flare's reach on the world map | During a solar flare, amber rings over the sunlit half of the planet, where HF is blacked out | Off |
 | Radar warns of drop and air raids | When a radar station sees a drop-pod or air raid coming, the raid arrives later, by how far out the radar saw it (about an hour and a half for an air-search radar, up to 4 hours for the best, and up to a day for one that sees over the horizon), and a letter warns of it, unknown at first and identified partway through. Raids that walk in are not held. Off, raids come as usual and the radars still show what they see. | On |
 | Time for a satellite to go round the planet | How long each of your satellites takes for one lap: 1½ hours as in real life (passes of about ten minutes), 3, 6 or 12 hours. Longer laps give longer passes | 6 hours |
+| Other factions' flights (0.213.0) | How many aircraft of other factions fly over your part of the world: none, few, some or many. A radar sees them and an air band radio hears their pilots. They attack nobody | Some |
+| Enemies of each other exchange missiles (0.213.0) | About every eight days two factions at war send a few missiles or an air strike at one another's towns, never at you. A town that is hit may lose a radio for some days and ask for medicine. None is wiped out or changes hands | On |
 | Satellites age | Satellite batteries wear out over about a year: a worn one goes quiet over the night side, one may go silent for good, and very rarely one comes back working in sunlight only. A big dish may stick for some days after launch. Off: satellites never age, and dishes open at once | On |
 | How fast a data link runs | How the link sheet's data speeds are worked out: **as clear as the signal is** (smoothly, by Shannon's limit less what a modem falls short of it), **in steps** (each modem shifts between a few speeds), or **one speed** (a link carries data at it, or none). The first also covers picture swaps, other colonies' radar pictures, remote guns' cameras and, from 0.177.0, speech by the words that get through, faint lines included; the other two leave those simple | As clear as the signal is |
 | Research from huge telescopes | How much a tape and a find help the project in hand. **Strong**: 100 points a tape, and a first of its kind finishes half of the project, to 2,000 points. **A trickle**: a quarter of that. **None**: finds, and no points | Strong |

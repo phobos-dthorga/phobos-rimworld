@@ -1,6 +1,6 @@
 # A living region (4 Dec 2026)
 
-**Status (5 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0), not yet tested in game; [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2, towns with a history, is built**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010), Radio Framework 0.201.0), and how they change (LR3, LR4, LR29 and LR30, Radio Framework 0.208.0; [what differs](#slice-2-as-built-radio-02080-5-dec-2026)), not yet tested in game. **Everything after it is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
+**Status (5 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0), not yet tested in game; [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2, towns with a history, is built**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010), Radio Framework 0.201.0), and how they change (LR3, LR4, LR29 and LR30, Radio Framework 0.208.0; [what differs](#slice-2-as-built-radio-02080-5-dec-2026)), not yet tested in game. **Slice 4, the sky, is built** (LR6 to LR9, LR11 to LR13 and LR16, Radio Framework 0.213.0 with Framework 0.461.0, on the owner's "Go for the sky"; [what differs](#slice-4-the-sky-as-built-radio-02130)), not yet tested in game. **The rest is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
 feel "eventually ... and soon".
 
 **Where it came from:** while [the radio station](radio-broadcast-station.md) was being planned, the owner wrote: "I do wish to eventually setup something that works more in-tune with the games' own storytellers, so some towns might end up with VHF and UHF transceivers of their own but not HF, and other towns could have a totally
@@ -16,8 +16,8 @@ approaching completely new territory." [O]
 - **Towns have a kind and a size already, in the owner's game** [O, C]: "metropolis", "large town", "modern village", "vicus". All of them come from one mod, Custom Base Framework. We read it where it is installed, and have sizes of our own where it is not.
 - **Towns change hands by default where a mod does that** [O], and keep their radio, their voices and your fans. **Nothing of ours ever wipes a town off the map, not even a nuclear strike** [O]: it would cheat the player.
 - **A nuked town stays, too** [O, seen in play]: it usually passes to the owner's side or an ally's, with the ground polluted and radioactive. [Why, in the code](#what-becomes-of-a-beaten-or-a-nuked-town).
-- **The radar is ready for other factions' aircraft.** The sky is empty because nobody sends any.
-- **Missiles between factions are there with the ballistic missile mod, but only in a nuclear war at its default settings**, which are the owner's today. So a small, ordinary crossfire would be new.
+- **Other factions fly**, since Radio Framework 0.213.0, and [the radar remembers what it saw](history-views.md).
+- **Missiles between factions are there with the ballistic missile mod, but only in a nuclear war at its default settings**, which are the owner's today. So our small, ordinary crossfire (0.213.0) was new.
 - **Your storyteller sets the pace** [O]. Nothing here is a second storyteller.
 - **A gotcha of our two scales**: in tiles, an air band radio hears aircraft **thirty times farther** than a radar sees them. [LR8](#b-traffic-in-the-air) says what to do about it.
 
@@ -242,13 +242,48 @@ So **traffic has to pass near you to be seen**. Flights are drawn for the region
 | LR14 | **A fate for towns.** Hurt, silent, mending. In our own events **a town is never wiped off the map, not even by a nuclear strike** [O]. **A town struck by one** [A]: it is silent at once, its masts down; few are left, and they ask for medicine and clean water; its people on the roads can be heard, and some come to you; its ground stays poisoned for years, so flights go round it; and the first voice back on the air, weeks later, may be the new owner's. Our events do not hand a town to another owner either [A]: that comes from a mod that runs conquests, and LR30 follows it | **Lets** your help matter. **Changes** the map over years. **Noticed by** everybody who traded there | A small state for each town hurt | Low to moderate: a friend may be hurt or silent for a season, never gone with the town. **No setting wipes towns out** [A, from the owner's words: "I feel we're cheating players especially if we do that"]. Other mods' own rules are theirs |
 | LR15 | **Something falls near you**, rarely: a stage, a wreck, a dud. Salvage, and somebody who wants it back | **Lets** a far war leave a thing in your field. **Noticed by** the owner of the missile | The game's own falling wrecks | Moderate. Never on a building of yours [A]. A setting, on |
 
+#### Slice 4, the sky, as built (Radio 0.213.0)
+
+The owner, 5 Dec 2026: "Go for the sky ^ ^" [O], with a worry about history that became [a record of its own](history-views.md). LR6 to LR9, LR11 to LR13 and LR16. Not yet tested in game.
+
+**Where it is:** `Services/LivingSky/` (`GameComponent_PhobosSky`, `SkyFlight`, `SkyPlans`, `SkyHearing`, `SkyCrossfire`, `RadarTracks`), the game-free `Physics/SkyTrafficRule.cs`, and the flights in `Defs/Radio/SkyTraffic.xml`. In the Framework: `FactionWars` (who is at war, RimPacts' own list where it is). The scope, the world map and the dots are in [the history record](history-views.md#hv1-hv2-and-hv6-as-built).
+
+| The design said | What was built, and why [A] |
+| --- | --- |
+| LR6: names of aircraft in your game | Each kind of flight lists aircraft by name; one the game has, and the faction's level allows, gives its name, height and size. Without any, "cargo aeroplane" and the like |
+| LR6: flies by its level | Industrial factions and above. Tribes fly nothing |
+| LR6: drawn for the region | Towns within 40 tiles of a home, and only ways that pass within 14. **Nothing flies while no home has a radar or a station**: nobody would notice |
+| LR6 | **Nobody flies by choice where they would be shot at**, where [the dangers of the sky](faction-dispatches.md#the-way-there-and-what-is-on-it) are switched on |
+| LR7: the radar's own sum | As it was, and unknown until it answers or is identified. Civil flights answer every radar. **The sky's ordinary life calls nobody to the scope and rings no bell** |
+| LR8: heard once, as a line | When it passes nearest to a home within 40 tiles, by the ordinary link sum, on the air band or military UHF. A regular flight is written down twice, and then everybody knows its voice |
+| LR9: one Thursday it does not come | After three sightings it is known. It fails to come 5 times in 100, and always while its town is silent or was struck within 3 days. A word when it does not, when it is back and when it stops. Regular flights last 20 to 45 days |
+| LR6: a lost pilot asks the way | A letter with a choice. A radar that sees them makes it certain; else 35 in 100 and 5 for each level of Intellectual. They get home either way |
+| LR11: one goes up, one comes to meet it | Two or three of ours at a time, with an interceptor for those that are met and for half of the others. One exchange at a time, every 8 days on average, between towns whose way passes within 20 tiles of a home |
+| LR12: no second war | Where RimPacts is, only its real wars count. Nothing changes hands and nothing is wiped out. The missile mod's own missiles show as they did |
+| LR13: two of them do not agree | The attacker says all got through but one at worst; the defender says one fewer than did. **Your radar is the third witness**, if it saw them. Each is heard only if a home's station hears that faction |
+| LR13: a plea, people on the road | 5 medicine of any kind within 10 days: 8 goodwill beside the gift's own. The road is the game's own passing travellers, 6 times in 10 |
+| LR11: a town hit | One of its radios is down for some days and 20 to 40 in 100 of its savings are gone, as after a storm, by [slice 2's rules](#slice-2-as-built-radio-02080-5-dec-2026): a town with research or mail under way keeps its radios, and with towns set never to change nothing is hurt |
+
+| Setting | Regular flights at a time | Others a day |
+| --- | --- | --- |
+| None | 0 | 0 |
+| Few | 3 | 1 |
+| **Some** | 6 | 2 |
+| Many | 10 | 4 |
+
+**Not built, and why:** what the missile mod's own strikes meant is not told by radio, since that mod was read only in its 1.6 build; a town it hits is missed like any other that falls silent. A flight in trouble (LR10) belongs to slice 7. A helper's way home does not show, only the way out: their order ends half way.
+
+**Reach is the station's own.** Which side is heard after an exchange depends on what a home hears, by the same links as any call, so a mast or [a relay](radio-advice-and-relays.md#relays) brings the second side of the story.
+
+**Cost:** a glance at a dozen records at most every 60 ticks, and one draw an hour. Where a flight is gets worked out for whoever looks: the radars, every 250 ticks (60 while a missile is up). One link sum as a flight passes. Not measured.
+
 ### D. In tune with the storyteller
 
 | Row | What | Lets, stops, changes; who notices | Cost |
 | --- | --- | --- | --- |
 | LR16 | **Background life** runs by itself: flights, chatter, a mast mended. It threatens nobody, so it needs nobody's leave | **Lets** a quiet day be alive | One draw an hour |
-| LR17 | **Beats are incidents, aimed at the world** [O, "in-tune with the games' own storytellers"]: a war opens, a strike, a town falls silent, a truce. **The storyteller you chose picks them, when it likes.** Cassandra's come in cycles, Phoebe's far apart, Randy's as they come. Other mods' storytellers use the same parts | **Changes** the region by whom you play with. **Noticed by** the storyteller, which counts it as something that happened | Nothing between. An incident Def for each |
-| LR18 | **It knows how your people are.** After a disaster of your own the region goes quiet, or somebody who heard calls to ask [A] | **Stops** it from piling on. **Noticed by** you, when a stranger's voice asks if you are still there | Reads the game's own figure |
+| LR17 | **Beats are incidents, aimed at the world** [O, "in-tune with the games' own storytellers"]: a war opens, a strike, a town falls silent, a truce. **The storyteller you chose picks them, when it likes.** Cassandra's come in cycles, Phoebe's far apart, Randy's as they come. Other mods' storytellers use the same parts. **Read before building it** [O, 5 Dec 2026]: "you can't design for a storyteller. You have to read for what a player might potentially have, which is anything". So no storyteller's name or part in code or in what the player reads: ordinary incidents any of them may pick, or `StoryMercy.Share()` | **Changes** the region by whom you play with. **Noticed by** the storyteller, which counts it as something that happened | Nothing between. An incident Def for each |
+| LR18 | **It knows how your people are.** After a disaster of your own the region goes quiet, or somebody who heard calls to ask [A]. **Only as kind as the chosen storyteller is** [O, 5 Dec 2026: "some storytellers ARE NOT kinder afterwards"]: the quiet comes from `StoryMercy.Share()`, never from a kindness of ours | **Stops** it from piling on. **Noticed by** you, when a stranger's voice asks if you are still there | Reads the game's own figure |
 | LR19 | **Each beat leads somewhere.** Tension, then flights stop, then a strike, then people on the road, then a truce, over weeks. You can step in at each | **Lets** a story have a middle. **Changes** when it is worth turning the radio on | One small state a war |
 
 **How the parts meet:**
@@ -329,7 +364,7 @@ If a town is ever seen to vanish in play, that is the time to ask again, with th
 | 1. **Towns of their own** | LR1, LR2, LR5, LR28, and the list of who asks the faction | Each town has a kind, a size and a mix of radios, found out by listening. Everything the radio does today follows |
 | 2. **Towns with a history** | LR31 (built, 0.201.0), LR3, LR4, LR29, LR30 (built, 0.208.0) | Towns have a past, told piece by piece. Masts fall and are mended; trade and gifts buy radios; a town that is conquered still answers, differently |
 | 3. **On the air** | Station: BR1, BR6 to BR11, BR13, BR15, BR32, BR33 | The desk's broadcast upgrade. Your people and crews listen, **and so do the towns, from the first evening**, since they are ready for it |
-| 4. **The sky** | LR6 to LR9, LR11 to LR13, LR16 | Flights on the scope and the air band, and crossfire between enemies. Together, because blips with no story would be ignored after a week |
+| 4. **The sky** (built, 0.213.0) | LR6 to LR9, LR11 to LR13, LR16 | Flights on the scope and the air band, and crossfire between enemies. Together, because blips with no story would be ignored after a week |
 | 5. **The studio** | Station: BR2 to BR5, BR12, BR14, BR16 to BR23 | Rooms, gear, programmes, two hosts; callers from your own people and from towns, on what each of them has |
 | 6. **Tapes** | Station: BR24 to BR31, BR40 | Sessions, the archive, the station that plans itself |
 | 7. **The storyteller's beats** | LR17 to LR19, LR10, LR14, LR15 | The whole thing in step with the story you chose: rescues, fates, wrecks |
@@ -345,7 +380,7 @@ If a town is ever seen to vanish in play, that is the time to ask again, with th
 | Part | When it costs | What |
 | --- | --- | --- |
 | A town's mix | Once each, when first asked | A seeded draw. How many towns the owner's world has was not counted; one faction of it has had over 80 |
-| Flights | Each radar look (every 30 ticks, only while a radar or the world map looks [C]) | One place worked out for each flight in the list, a dozen at most |
+| Flights | As built, each radar look: every 30 ticks while the scope or the world map is open, every 250 otherwise (60 while a missile is up) | One place worked out for each flight in the list, a dozen at most |
 | Background life | Once an hour | One draw |
 | A beat | When the storyteller picks it | One look over the factions |
 | Towns' states and savings | Once a day, and when a trade or a gift ends | As built, three passes over the towns, a few figures each |
@@ -374,6 +409,7 @@ It is to be measured with `scripts/perf.py` before it is called cheap, and that 
 ## Links with other records
 
 - **[Dispatches](faction-dispatches.md)** (4 Dec 2026): help and goods one faction sends another, with or without you at either end. What may happen to them on the way (FD20 to FD24) is built in part in Framework 0.458.0, for anything here that flies: the sites and the sums (`Skies`), and **the storyteller's say in trouble that is not on its own list (`StoryMercy`), which LR17 and LR18 should use**. **LR10's place exists** (0.459.0, `CrashSites.Make`): what is left of LR10 is the distress call and why it fell. [The way there](faction-dispatches.md#the-way-there-and-what-is-on-it).
+- **[How things changed](history-views.md)** (5 Dec 2026): what the radars remember, trails, and what is planned for towns, links, prices and the log.
 - **[The radio station](radio-broadcast-station.md)**: what towns hear, and who rings in.
 - **[Life on the air](radio-life-on-the-air.md#rn32-each-settlements-own-kit-built-radio-0770)** (RN32): towns' kits as they are.
 - **[Radar and air defence](radar-and-air-defence.md#part-2-what-a-radar-tells-the-colony)** (RD8, RD9): contacts, and friend or foe. Our own air defence, when it comes, must not shoot down the Thursday shuttle.
@@ -385,7 +421,7 @@ It is to be measured with `scripts/perf.py` before it is called cheap, and that 
 
 - **[O]** Being in tune with the storytellers; towns with mixes of their own; local aircraft traffic by the radar you have; missiles between enemies; the feel, and that it is wanted soon. From the answers: towns first; radios that change by events and by the player, with trade and gifts; crossfire from both sources; towns changing
   hands by default and never wiped out, not even by a nuclear strike; what becomes of a nuked town, as seen in play; the kinds of towns the mods give, as a soft tie; a past for every town, and the five points agreed for it.
-- **[A]** A record of its own; every row's shape, figure and default; finding out by listening; what is in use never being cut; light tracks; beats as world incidents; the speculative rows; the order after the first slice; how many people each kind of town has; savings towards a radio; what becomes of a conquered town's voice; every chance, price and time of slice 2, and the two settings' defaults but that following new owners is on, which is the owner's; what a nuked town is like on the air; no setting that wipes towns out; every happening, its words and chances; who tells and how often; one readable line a town, with no compression.
+- **[A]** A record of its own; every row's shape, figure and default; finding out by listening; what is in use never being cut; light tracks; beats as world incidents; the speculative rows; the order after the first slice; how many people each kind of town has; savings towards a radio; what becomes of a conquered town's voice; every chance, price and time of slices 2 and 4, and slice 4's two settings' defaults (some flights, and crossfire on, as the rows said); and the two settings' defaults but that following new owners is on, which is the owner's; what a nuked town is like on the air; no setting that wipes towns out; every happening, its words and chances; who tells and how often; one readable line a town, with no compression.
 
 ## Commands to run again
 

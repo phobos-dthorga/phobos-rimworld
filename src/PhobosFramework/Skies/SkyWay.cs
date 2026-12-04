@@ -82,10 +82,10 @@ public sealed class SkyWay
         return nearest * tilesToRadian;
     }
 
-    /// <summary>The tile beneath it at this share of the way.</summary>
-    public PlanetTile TileAt(double share)
+    /// <summary>The exact place on the globe at this share of the way (Framework 0.461.0); the way must be <see cref="Known"/>.</summary>
+    public GlobePoint PlaceAt(double share)
     {
-        if (!Known) return From;
+        if (points.Count == 0) return default;
         double left = Math.Clamp(share, 0.0, 1.0) * radians;
         GlobePoint at = points[points.Count - 1];
         for (int i = 1; i < points.Count; i++)
@@ -98,6 +98,14 @@ public sealed class SkyWay
             }
             left -= length;
         }
+        return at;
+    }
+
+    /// <summary>The tile beneath it at this share of the way.</summary>
+    public PlanetTile TileAt(double share)
+    {
+        if (!Known) return From;
+        GlobePoint at = PlaceAt(share);
         return TileAir.Beneath(From, new Vector3((float)at.X, (float)at.Y, (float)at.Z));
     }
 }

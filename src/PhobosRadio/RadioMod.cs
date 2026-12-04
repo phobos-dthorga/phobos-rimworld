@@ -247,6 +247,10 @@ public class RadioSettings : ModSettings
     public Physics.TownChanging townChanges = Physics.TownChanging.Sometimes;
     /// <summary>Whether a town that another mod hands to a new owner is followed on the air (Radio 0.208.0; LR30): its voice, its set, the news of it. Moderate risk (a friend may be lost): on, the owner's word.</summary>
     public bool followTownOwners = true;
+    /// <summary>How much of other factions' flies over the region, for a radar to see and an air band radio to hear (Radio 0.213.0; docs/development/living-region.md, LR6). No risk: it lands nowhere and attacks nobody.</summary>
+    public Physics.SkyTraffic skyTraffic = Physics.SkyTraffic.Some;
+    /// <summary>Whether factions at war with each other exchange missiles and air strikes now and then (LR11). Low risk (a town's radio is down for a while, and never the colony's loss): on, the record's choice.</summary>
+    public bool skyCrossfire = true;
 
     /// <summary>
     /// Whether, with Anomaly, a colonist listening at night may hear a signal that should not be there (Radio 0.124.0;
@@ -358,6 +362,8 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref townRadiosKnown, "townRadiosKnown", false);
         Scribe_Values.Look(ref townChanges, "townChanges", Physics.TownChanging.Sometimes);
         Scribe_Values.Look(ref followTownOwners, "followTownOwners", true);
+        Scribe_Values.Look(ref skyTraffic, "skyTraffic", Physics.SkyTraffic.Some);
+        Scribe_Values.Look(ref skyCrossfire, "skyCrossfire", true);
         Scribe_Values.Look(ref strangeSignals, "strangeSignals", false);
         Scribe_Values.Look(ref rollCall, "rollCall", true);
         Scribe_Values.Look(ref forewarnings, "forewarnings", true);
@@ -421,6 +427,10 @@ public class RadioMod : SettingsBookMod
             () => Settings.townChanges, x => Settings.townChanges = x, defaults.townChanges,
             (Physics.TownChanging[])System.Enum.GetValues(typeof(Physics.TownChanging)), x => ("PhobosRadio_TownChanging" + x).Translate());
         Tick("radio.followTownOwners", "PhobosRadio_SettingFollowTownOwners", () => Settings.followTownOwners, x => Settings.followTownOwners = x, defaults.followTownOwners);
+        Phobos.Framework.Setup.SetupSettings.Choice("radio.skyTraffic", this, () => "PhobosRadio_SettingSkyTraffic".Translate(), () => "PhobosRadio_SettingSkyTrafficDesc".Translate(),
+            () => Settings.skyTraffic, x => Settings.skyTraffic = x, defaults.skyTraffic,
+            (Physics.SkyTraffic[])System.Enum.GetValues(typeof(Physics.SkyTraffic)), x => ("PhobosRadio_SkyTraffic" + x).Translate());
+        Tick("radio.skyCrossfire", "PhobosRadio_SettingSkyCrossfire", () => Settings.skyCrossfire, x => Settings.skyCrossfire = x, defaults.skyCrossfire);
         Tick("radio.terminalNoise", "PhobosRadio_SettingTerminalNoise", () => Settings.terminalNoise, x => Settings.terminalNoise = x, defaults.terminalNoise);
         Tick("radio.strongSignalsSpoilTelevision", "PhobosRadio_SettingStrongSignalsSpoilTelevision", () => Settings.strongSignalsSpoilTelevision,
             x => Settings.strongSignalsSpoilTelevision = x, defaults.strongSignalsSpoilTelevision);
@@ -671,6 +681,11 @@ public class RadioMod : SettingsBookMod
         list.Section("PhobosRadio_SectionRadarWarning".Translate());
         list.Check("PhobosRadio_SettingRadarHoldsRaids".Translate(), ref s.radarHoldsRaids, Defaults.radarHoldsRaids,
             "PhobosRadio_SettingRadarHoldsRaidsDesc".Translate());
+        // Radio 0.213.0: what flies over the region, and what its enemies send at each other.
+        list.Section("PhobosRadio_SectionSky".Translate());
+        list.Radio("PhobosRadio_SettingSkyTraffic".Translate(), ref s.skyTraffic, Defaults.skyTraffic, (Physics.SkyTraffic[])System.Enum.GetValues(typeof(Physics.SkyTraffic)),
+            x => ("PhobosRadio_SkyTraffic" + x).Translate(), x => ("PhobosRadio_SkyTraffic" + x + "Desc").Translate(), "PhobosRadio_SettingSkyTrafficDesc".Translate());
+        list.Check("PhobosRadio_SettingSkyCrossfire".Translate(), ref s.skyCrossfire, Defaults.skyCrossfire, "PhobosRadio_SettingSkyCrossfireDesc".Translate());
         // Radio 0.85.0: missile batteries (slice 4). Firing at raids on their way in is on; firing before a contact is identified is off.
         list.Section("PhobosRadio_SectionAirDefence".Translate());
         list.Check("PhobosRadio_SettingAirDefenceEngagesInbound".Translate(), ref s.airDefenceEngagesInbound, Defaults.airDefenceEngagesInbound,

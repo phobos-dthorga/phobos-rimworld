@@ -221,7 +221,9 @@ a save does not hold, for phobos-modkit's mood report. It runs while the game wr
   it, and `WorldComponent_PhobosSkies` holds the factions' radar stations and what the player knows of. `SkyRule` is the sum, game-free. `SkySight` (0.460.0) is where a fuller radar sum near the player's
   aircraft joins. **`CrashSites`** (0.459.0) puts the
   place where a flight came down on the world map, with its people and goods. **`StoryMercy`** (0.458.0, `Incidents/`) is the
-  chosen storyteller's share in any chance of trouble that is not on its own list, as kind or unkind as that one is.
+  chosen storyteller's share in any chance of trouble that is not on its own list, as kind or unkind as that one is. **`FactionWars`** (0.461.0) says who is at war with whom: RimPacts' own list where it is, hostility elsewhere.
+- **How things changed** (0.461.0, [the record](../history-views.md)): `TrackLine` keeps a way on the globe as its corners, `TimeStrip` draws rows of marks over time, and `WhatIsNew.Mark` puts a dot
+  on a row that says something else than when the player last looked.
 - **`ItemFinder`** finds a tool a job needs, on the map or aboard a caravan; **`PackedThings`** lets a list of supplies name a
   building that packs up, found packed in storage or cargo. **`PawnGear`** (0.381.0) lists a comp's kind on what a pawn wears, then
   carries in their inventory (where a Combat Extended loadout puts kit), and names who carries a thing; **`PawnCommands`** adds a

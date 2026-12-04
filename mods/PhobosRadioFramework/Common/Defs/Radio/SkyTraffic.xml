@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    What flies over the region (Radio 0.213.0; docs/development/living-region.md, slice 4: LR6 to LR9, LR11 to LR13; the owner, 5 Dec 2026: "Go for the sky"). Each is a name, a height, a size and a
+    speed, with two places and two times: nothing is made and nothing moves by itself. Radars and air band radios notice it by their own sums. All figures are the agent's [A], authored, for the owner to
+    revise; the feel comes from real ones: a turboprop cruises near 6,000 m and a light aeroplane near 2,000 m; civil aircraft answer every radar that asks, and military ones their own side only; pilots
+    speak AM, the civil ones on 118 to 137 MHz and the military ones on 225 to 400 MHz.
+
+    A modder adds another sort here with no code. "vehicles" names aircraft by defName: those the game has give their own name, height and size; the others are passed over, so none is needed.
+    An aircraft's name may begin with any letter, so a line says "the {CRAFT}", never "a". In "heard": {LISTENER} is who sits at the radio, {CRAFT} what flies, {FACTION} whose it is, {FROM} and {TO} its towns.
+  -->
+
+  <!-- By themselves, some of them by timetable -->
+
+  <Phobos.Radio.PhobosSkyTrafficDef>
+    <defName>PhobosRadio_SkyTrade</defName>
+    <label>trade flight</label>
+    <description>Goods and people from one town to another that is no enemy of theirs.</description>
+    <reason>Trade</reason>
+    <commonality>4</commonality>
+    <regular>true</regular>
+    <everyDays>1~3</everyDays>
+    <metres>6000</metres>
+    <squareMetres>30</squareMetres>
+    <ticksPerTile>120</ticksPerTile>
+    <longestTiles>45</longestTiles>
+    <transponder>true</transponder>
+    <radio>PhobosRadio_PilotRadio</radio>
+    <unknown>large aircraft</unknown>
+    <vehicles>
+      <li>Phobos_C27J</li>
+      <li>C17_Globemaster</li>
+      <li>Chinook_Helicopter</li>
+      <li>Caracal_Helicopter</li>
+    </vehicles>
+    <craft>
+      <li>cargo aeroplane</li>
+      <li>old mail aeroplane</li>
+      <li>transport aeroplane</li>
+    </craft>
+    <heard>
+      <li>{LISTENER} hears a pilot of {FACTION}, with the {CRAFT} from {FROM} to {TO}. The weather is fine, the coffee is not.</li>
+      <li>{LISTENER} hears the {CRAFT} of {FACTION} call {TO}. They come from {FROM} with a full hold, and ask for somebody with a cart.</li>
+      <li>The {CRAFT} from {FROM} tells {TO} it will be late. {LISTENER} hears a goat in the background, and nobody on either side speaks of it.</li>
+      <li>{LISTENER} hears two pilots of {FACTION} talk about the price of cloth in {TO}.</li>
+    </heard>
+  </Phobos.Radio.PhobosSkyTrafficDef>
+
+  <Phobos.Radio.PhobosSkyTrafficDef>
+    <defName>PhobosRadio_SkyPatrol</defName>
+    <label>patrol</label>
+    <description>Out towards an enemy's nearest town, and home again.</description>
+    <reason>Patrol</reason>
+    <commonality>2</commonality>
+    <regular>true</regular>
+    <everyDays>1~2</everyDays>
+    <metres>7500</metres>
+    <squareMetres>5</squareMetres>
+    <ticksPerTile>90</ticksPerTile>
+    <longestTiles>50</longestTiles>
+    <radio>PhobosRadio_PilotRadioMilitary</radio>
+    <unknown>fast aircraft</unknown>
+    <vehicles>
+      <li>Harrier_Jet</li>
+      <li>Warthog_Jet</li>
+      <li>Frogfoot_Jet</li>
+      <li>Prowler_Jet</li>
+      <li>Hind_Helicopter</li>
+      <li>Mongoose_AttackHelicopter</li>
+    </vehicles>
+    <craft>
+      <li>jet fighter</li>
+      <li>patrol jet</li>
+    </craft>
+    <heard>
+      <li>{LISTENER} hears a patrol of {FACTION} out of {FROM}: a heading, a height, and "nothing seen".</li>
+      <li>{LISTENER} hears the {CRAFT} of {FACTION} turn for home. The pilot asks {FROM} what is for dinner, and is told to keep the frequency clear.</li>
+      <li>Two short words and a number on the military band. {LISTENER} writes down that {FACTION} flies a patrol from {FROM} today.</li>
+    </heard>
+  </Phobos.Radio.PhobosSkyTrafficDef>
+
+  <Phobos.Radio.PhobosSkyTrafficDef>
+    <defName>PhobosRadio_SkyDoctor</defName>
+    <label>medical flight</label>
+    <description>A doctor on the way to somebody, or somebody on the way to a doctor.</description>
+    <reason>Doctor</reason>
+    <commonality>1.5</commonality>
+    <metres>1500</metres>
+    <squareMetres>12</squareMetres>
+    <ticksPerTile>200</ticksPerTile>
+    <longestTiles>30</longestTiles>
+    <transponder>true</transponder>
+    <radio>PhobosRadio_PilotRadio</radio>
+    <unknown>slow aircraft</unknown>
+    <vehicles>
+      <li>RAH_Mi38_Vehicle</li>
+      <li>RAH_Ka27PS_Vehicle</li>
+      <li>UH60_Blackhawk</li>
+      <li>Phobos_Osprey</li>
+      <li>Caracal_Helicopter</li>
+    </vehicles>
+    <craft>
+      <li>air ambulance</li>
+      <li>rescue helicopter</li>
+    </craft>
+    <heard>
+      <li>{LISTENER} hears the {CRAFT} of {FACTION} on its way to {TO}, with a doctor aboard who asks for boiled water and a clean table.</li>
+      <li>{LISTENER} hears the {CRAFT} from {FROM}. A child was born aboard, somewhere over the hills, and nobody can agree which town it is from.</li>
+      <li>The {CRAFT} of {FACTION} asks everybody to keep the frequency clear. {LISTENER} listens until it is down at {TO}.</li>
+    </heard>
+  </Phobos.Radio.PhobosSkyTrafficDef>
+
+  <Phobos.Radio.PhobosSkyTrafficDef>
+    <defName>PhobosRadio_SkySurvey</defName>
+    <label>survey flight</label>
+    <description>Round in a loop, looking at the land: for water, ore, or somebody's lost cattle.</description>
+    <reason>Survey</reason>
+    <commonality>1</commonality>
+    <regular>true</regular>
+    <everyDays>4~7</everyDays>
+    <metres>2500</metres>
+    <squareMetres>3</squareMetres>
+    <ticksPerTile>300</ticksPerTile>
+    <longestTiles>24</longestTiles>
+    <transponder>true</transponder>
+    <radio>PhobosRadio_PilotRadio</radio>
+    <unknown>small aircraft</unknown>
+    <vehicles>
+      <li>VVE_Mosquito</li>
+    </vehicles>
+    <craft>
+      <li>light aeroplane</li>
+      <li>small survey aeroplane</li>
+    </craft>
+    <heard>
+      <li>{LISTENER} hears the {CRAFT} of {FACTION} read out the lie of the land to {FROM}, hill by hill.</li>
+      <li>{LISTENER} hears a pilot from {FROM} count somebody's cattle from the air. There are two more than there should be.</li>
+      <li>The {CRAFT} of {FACTION} has found a lake that is not on any map. {LISTENER} hears {FROM} ask them to wipe the window and look again.</li>
+    </heard>
+  </Phobos.Radio.PhobosSkyTrafficDef>
+
+  <Phobos.Radio.PhobosSkyTrafficDef>
+    <defName>PhobosRadio_SkyLost</defName>
+    <label>lost pilot</label>
+    <description>Somebody who has lost the way, and passes near the colony.</description>
+    <reason>Lost</reason>
+    <commonality>0.4</commonality>
+    <metres>2000</metres>
+    <squareMetres>3</squareMetres>
+    <ticksPerTile>350</ticksPerTile>
+    <longestTiles>60</longestTiles>
+    <radio>PhobosRadio_PilotRadio</radio>
+    <unknown>small aircraft</unknown>
+    <vehicles>
+      <li>VVE_Mosquito</li>
+    </vehicles>
+    <craft>
+      <li>light aeroplane</li>
+      <li>crop duster</li>
+    </craft>
+    <heard>
+      <li>{LISTENER} hears a pilot of {FACTION} who left {FROM} this morning and does not know where they are. The compass sits in a tin box, next to a magnet.</li>
+      <li>"Anybody on this frequency?" {LISTENER} hears somebody of {FACTION}, aboard their {CRAFT}. The map blew out of the window over a river, and there are three rivers.</li>
+      <li>{LISTENER} hears a young voice from {FROM}, alone in the {CRAFT} for the first time, with clouds below and no idea which way is home.</li>
+    </heard>
+  </Phobos.Radio.PhobosSkyTrafficDef>
+
+  <!-- Only in an exchange between two who are at war: never by themselves, and never at the colony -->
+
+  <Phobos.Radio.PhobosSkyTrafficDef>
+    <defName>PhobosRadio_SkyStrike</defName>
+    <label>air strike</label>
+    <description>At an enemy's town, with bombs.</description>
+    <reason>Strike</reason>
+    <commonality>0</commonality>
+    <metres>6000</metres>
+    <squareMetres>6</squareMetres>
+    <ticksPerTile>80</ticksPerTile>
+    <longestTiles>40</longestTiles>
+    <unknown>fast aircraft</unknown>
+    <vehicles>
+      <li>Harrier_Jet</li>
+      <li>Warthog_Jet</li>
+      <li>Frogfoot_Jet</li>
+    </vehicles>
+    <craft>
+      <li>attack jet</li>
+      <li>light bomber</li>
+    </craft>
+  </Phobos.Radio.PhobosSkyTrafficDef>
+
+  <Phobos.Radio.PhobosSkyTrafficDef>
+    <defName>PhobosRadio_SkyRocket</defName>
+    <label>rocket</label>
+    <description>One high arc, with nobody aboard.</description>
+    <reason>Missile</reason>
+    <commonality>0</commonality>
+    <path>Arc</path>
+    <metres>60000</metres>
+    <squareMetres>1</squareMetres>
+    <ticksPerTile>35</ticksPerTile>
+    <longestTiles>30</longestTiles>
+    <unknown>very fast, very high</unknown>
+    <craft>
+      <li>rocket</li>
+      <li>heavy rocket</li>
+    </craft>
+  </Phobos.Radio.PhobosSkyTrafficDef>
+
+  <Phobos.Radio.PhobosSkyTrafficDef>
+    <defName>PhobosRadio_SkyMissile</defName>
+    <label>cruise missile</label>
+    <description>Straight there at several times the speed of sound, with nobody aboard.</description>
+    <reason>Missile</reason>
+    <commonality>0</commonality>
+    <minTechLevel>Spacer</minTechLevel>
+    <metres>15000</metres>
+    <squareMetres>0.5</squareMetres>
+    <ticksPerTile>45</ticksPerTile>
+    <longestTiles>60</longestTiles>
+    <unknown>very fast, very small</unknown>
+    <craft>
+      <li>cruise missile</li>
+    </craft>
+  </Phobos.Radio.PhobosSkyTrafficDef>
+
+  <Phobos.Radio.PhobosSkyTrafficDef>
+    <defName>PhobosRadio_SkyInterceptor</defName>
+    <label>interceptor</label>
+    <description>Up from a town at something that comes for it.</description>
+    <reason>Interceptor</reason>
+    <commonality>0</commonality>
+    <path>Rise</path>
+    <metres>10000</metres>
+    <squareMetres>0.5</squareMetres>
+    <ticksPerTile>30</ticksPerTile>
+    <longestTiles>10</longestTiles>
+    <unknown>very fast, on the way up</unknown>
+    <craft>
+      <li>interceptor</li>
+    </craft>
+  </Phobos.Radio.PhobosSkyTrafficDef>
+
+  <!-- The pilots' radios. Real basis, for the feel: airliners' VHF sets send 25 W and light aeroplanes' 5 to 10 W, into aerials with no gain to speak of. -->
+
+  <ThingDef ParentName="PhobosRadio_SettlementRadioBase">
+    <defName>PhobosRadio_PilotRadio</defName>
+    <label>pilot's radio</label>
+    <description>The radio in another faction's aircraft. It never stands on a map.</description>
+    <comps Inherit="False">
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_Airband</li>
+        </bands>
+        <mode>PhobosRadio_VoiceAM</mode>
+        <transmitPowerWatts>10</transmitPowerWatts>
+        <noiseFigureDb>8</noiseFigureDb>
+        <antennaGainDbi>0</antennaGainDbi>
+        <antennaHeightMetres>2</antennaHeightMetres>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_SettlementRadioBase">
+    <defName>PhobosRadio_PilotRadioMilitary</defName>
+    <label>military pilot's radio</label>
+    <description>The radio in another faction's military aircraft. It never stands on a map.</description>
+    <comps Inherit="False">
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_MilitaryUHF</li>
+        </bands>
+        <mode>PhobosRadio_VoiceAM</mode>
+        <transmitPowerWatts>10</transmitPowerWatts>
+        <noiseFigureDb>8</noiseFigureDb>
+        <antennaGainDbi>0</antennaGainDbi>
+        <antennaHeightMetres>2</antennaHeightMetres>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <LetterDef ParentName="CustomChoiceLetterBase">
+    <defName>PhobosRadio_LostPilot</defName>
+    <letterClass>Phobos.Radio.Services.ChoiceLetter_PhobosLostPilot</letterClass>
+  </LetterDef>
+
+  <HistoryEventDef>
+    <defName>PhobosRadio_TalkedPilotHome</defName>
+    <label>helped a lost pilot</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>PhobosRadio_SentMedicine</defName>
+    <label>sent medicine after an attack</label>
+  </HistoryEventDef>
+</Defs>

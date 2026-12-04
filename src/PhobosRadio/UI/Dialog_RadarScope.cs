@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Interface;
 using Phobos.Radio.Services;
 using RimWorld;
 using UnityEngine;
@@ -12,12 +13,18 @@ namespace Phobos.Radio.UI;
 /// once every four seconds of real time, range rings in kilometres, and each contact as a diamond in its identity's colour, brightest just
 /// after the sweep passes it. Two scales: the sky around the colony, between world tiles; and over the colony itself, the map. A list of
 /// the contacts beside it says what each is. It only reads the colony's radar picture; nothing is worked out here.
-/// <para>Cost: nothing while closed. Open, it asks the picture for its contacts, which works them out at most every 30 ticks.</para>
+/// <para>Radio 0.213.0 (docs/development/history-views.md, HV2; the owner's card, "Trails and rewind"): a fading trail behind each contact, the last 24 hours wound back with a slider or its buttons, and
+/// a strip of the last fifteen days below. The world map shows the same moment while this is open.</para>
+/// <para>Cost: nothing while closed. Open, it asks the picture for its contacts, which works them out at most every 30 ticks, and the trails with them.</para>
 /// </summary>
 public class Dialog_RadarScope : Window
 {
     private const float SweepDegreesPerSecond = 90f;
-    private const float ScopeSize = 460f;
+    private const float LargestScope = 460f, SideWidth = 330f;
+    private const float TitleHeight = 36f, ButtonsHeight = 34f, WindHeight = 28f, StripHeight = 146f, Gap = 8f;
+
+    /// <summary>How much of the past goes by in a second of real time while it plays (authored).</summary>
+    private const float PlayTicksPerSecond = GenDate.TicksPerHour;
     private const int RingSegments = 72;
     private static readonly float[] RingStepsKm = { 5f, 10f, 25f, 50f, 100f, 200f, 400f, 800f };
     private static readonly Color Ring = new(0.35f, 1f, 0.45f, 0.35f);
@@ -26,6 +33,9 @@ public class Dialog_RadarScope : Window
     private bool overColony;
     private Vector2 listScroll;
     private readonly List<OtherRadar> others = new();
+    private readonly RadarStrip strip;
+    private bool playing;
+    private float played;
 
     public static void Open(Map map)
     {
@@ -41,6 +51,7 @@ public class Dialog_RadarScope : Window
     private Dialog_RadarScope(Map map)
     {
         this.map = map;
+        strip = new RadarStrip(map);
         doCloseX = true;
         draggable = true;
         forcePause = false;
@@ -49,7 +60,15 @@ public class Dialog_RadarScope : Window
         closeOnClickedOutside = false;
     }
 
-    public override Vector2 InitialSize => new(ScopeSize + 330f, ScopeSize + 110f);
+    /// <summary>All of it, or as much as the screen has room for: the scope itself gives way.</summary>
+    public override Vector2 InitialSize => new(LargestScope + SideWidth, Mathf.Min(Verse.UI.screenHeight - 40f, Margin * 2f + TitleHeight + ButtonsHeight + LargestScope + Gap + WindHeight + Gap + StripHeight));
+
+    /// <summary>The world map shows now again once nobody looks at the scope.</summary>
+    public override void PostClose()
+    {
+        base.PostClose();
+        if (map != null && Find.Maps.Contains(map) && RadarTracks.Of(map) is { } tracks) tracks.Wound = null;
+    }
 
     public override void DoWindowContents(Rect inRect)
     {
@@ -59,27 +78,97 @@ public class Dialog_RadarScope : Window
             return;
         }
         var picture = MapComponent_PhobosRadar.For(map);
+        RadarTracks? tracks = RadarTracks.Of(map);
+        int? then = overColony ? null : tracks?.Wound;
         Text.Font = GameFont.Medium;
         Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width - 30f, 32f), "PhobosRadar_ScopeTitle".Translate(map.Parent.LabelCap.Named("COLONY")));
         Text.Font = GameFont.Small;
 
-        Rect buttons = new(inRect.x, inRect.y + 36f, ScopeSize, 28f);
+        float size = Mathf.Min(LargestScope, inRect.height - TitleHeight - ButtonsHeight - Gap - WindHeight - Gap - StripHeight);
+        Rect buttons = new(inRect.x, inRect.y + TitleHeight, size, 28f);
         if (Widgets.ButtonText(buttons.LeftHalf().ContractedBy(2f, 0f), "PhobosRadar_ScaleSky".Translate(), active: overColony)) overColony = false;
         if (Widgets.ButtonText(buttons.RightHalf().ContractedBy(2f, 0f), "PhobosRadar_ScaleColony".Translate(), active: !overColony)) overColony = true;
 
-        List<RadarContact> contacts = overColony ? picture.OverMap() : picture.Contacts();
-        float maxKm = overColony ? ColonyRadiusKm() : SkyRadiusKm(picture, contacts);
-        Rect scope = new(inRect.x, buttons.yMax + 6f, ScopeSize, ScopeSize);
-        DrawScope(scope, contacts, maxKm);
+        List<RadarContact> contacts = overColony ? picture.OverMap() : then is { } past ? tracks!.Then(past) : picture.Contacts();
+        float maxKm = overColony ? ColonyRadiusKm() : SkyRadiusKm(picture, contacts, then == null ? 0f : tracks!.FarthestKm);
+        Rect scope = new(inRect.x, buttons.yMax + 6f, size, size);
+        DrawScope(scope, contacts, maxKm, overColony || tracks == null ? null : tracks.Trails(then ?? Find.TickManager.TicksGame, then == null ? contacts : null), then);
 
-        Rect side = new(scope.xMax + 12f, inRect.y + 36f, inRect.width - scope.width - 12f, inRect.height - 36f);
-        DrawSide(side, picture, contacts);
+        Rect side = new(scope.xMax + 12f, buttons.y, inRect.width - scope.width - 12f, scope.yMax - buttons.y);
+        DrawSide(side, picture, contacts, then);
+        if (tracks == null) return;
+        Rect wind = new(inRect.x, scope.yMax + Gap, inRect.width, WindHeight);
+        if (overColony)
+        {
+            GUI.color = ColoredText.SubtleGrayColor;
+            Widgets.Label(wind, "PhobosRadar_WindSkyOnly".Translate());
+            GUI.color = Color.white;
+        }
+        else DrawWind(wind, tracks, then);
+        if (strip.Draw(new Rect(inRect.x, wind.yMax + Gap, inRect.width, inRect.yMax - wind.yMax - Gap), tracks) is { } clicked) WindTo(tracks, clicked);
+    }
+
+    // ---- Winding back ----
+
+    private void WindTo(RadarTracks tracks, int tick)
+    {
+        playing = false;
+        if (tick < Find.TickManager.TicksGame - RadarTracks.RewindTicks)
+        {
+            Messages.Message("PhobosRadar_WindTooFar".Translate(), MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        overColony = false;
+        tracks.Wound = tick;
+        if (Seen.Wants("radio.radar-rewind")) Seen.Note("radio.radar-rewind", null, Ago(tick));
+    }
+
+    private static string Ago(int tick) => (Find.TickManager.TicksGame - tick).ToStringTicksToPeriod(allowSeconds: false);
+
+    /// <summary>An hour back, the slider, an hour on, play, and now.</summary>
+    private void DrawWind(Rect row, RadarTracks tracks, int? then)
+    {
+        const float step = 52f, icon = 28f;
+        int now = Find.TickManager.TicksGame, at = then ?? now;
+        if (playing && then == null) playing = false;
+        if (playing && Event.current.type == EventType.Repaint)
+        {
+            played += Time.deltaTime * PlayTicksPerSecond;
+            tracks.Wound = at += (int)played;
+            played -= (int)played;
+        }
+        if (Widgets.ButtonText(new Rect(row.x, row.y, step, row.height), "PhobosRadar_WindBack".Translate())) WindTo(tracks, Mathf.Max(at - GenDate.TicksPerHour, now - RadarTracks.RewindTicks));
+        Rect onward = new(row.xMax - step - icon * 2f - 8f, row.y, step, row.height);
+        if (Widgets.ButtonText(onward, "PhobosRadar_WindOn".Translate(), active: then != null)) WindTo(tracks, at + GenDate.TicksPerHour);
+        Rect play = new(onward.xMax + 4f, row.y, icon, icon), live = new(play.xMax + 4f, row.y, icon, icon);
+        TooltipHandler.TipRegion(play, "PhobosRadar_WindPlayTip".Translate());
+        if (Widgets.ButtonImage(play, playing ? TexButton.SpeedButtonTextures[0] : TexButton.SpeedButtonTextures[1]))
+        {
+            // From now there is nothing to play: it begins a day ago.
+            if (then == null) WindTo(tracks, now - RadarTracks.RewindTicks);
+            playing = !playing;
+            played = 0f;
+        }
+        TooltipHandler.TipRegion(live, "PhobosRadar_WindNowTip".Translate());
+        if (Widgets.ButtonImage(live, TexButton.SpeedButtonTextures[3]))
+        {
+            playing = false;
+            tracks.Wound = null;
+        }
+        Rect slide = new(row.x + step + 6f, row.y, onward.x - row.x - step - 12f, row.height);
+        TooltipHandler.TipRegion(slide, "PhobosRadar_WindTip".Translate());
+        float hours = (at - now) / (float)GenDate.TicksPerHour, least = -RadarTracks.RewindTicks / (float)GenDate.TicksPerHour;
+        float to = Widgets.HorizontalSlider(slide, hours, least, 0f, middleAlignment: false, then is { } tick ? "PhobosRadar_WindAgo".Translate(Ago(tick).Named("TIME")).Resolve() : "PhobosRadar_WindLive".Translate().Resolve(), null, null, 0.1f);
+        if (Mathf.Abs(to - hours) < 0.06f) return;
+        playing = false;
+        if (to > -0.05f) tracks.Wound = null;
+        else WindTo(tracks, now + Mathf.RoundToInt(to * GenDate.TicksPerHour));
     }
 
     /// <summary>The sky scale: the next ring step past the farthest contact, or past what the best radar sees of a fighter.</summary>
-    private static float SkyRadiusKm(MapComponent_PhobosRadar picture, List<RadarContact> contacts)
+    private static float SkyRadiusKm(MapComponent_PhobosRadar picture, List<RadarContact> contacts, float farthestKm)
     {
-        float want = contacts.Count == 0 ? 0f : (float)(contacts.Max(c => c.RangeMetres) / 1000.0) * 1.1f;
+        float want = Mathf.Max(farthestKm, contacts.Count == 0 ? 0f : (float)(contacts.Max(c => c.RangeMetres) / 1000.0)) * 1.1f;
         foreach (CompRadar radar in picture.Watching())
             if (radar.parent.Map == picture.map) want = Mathf.Max(want, (float)(radar.SeesMetres(5.0, 3000.0) / 1000.0));
         if (picture.OverHorizonPictures.Any(static far => far.Coming)) want = Mathf.Max(want, RadioRulesDef.Current.passiveRadarFarthestMetres / 1000f);
@@ -91,7 +180,7 @@ public class Dialog_RadarScope : Window
 
     private float ColonyRadiusKm() => Mathf.Max(map.Size.x, map.Size.z) * 0.5f * RadioMod.Settings.metresPerCell / 1000f;
 
-    private static void DrawScope(Rect rect, List<RadarContact> contacts, float maxKm)
+    private void DrawScope(Rect rect, List<RadarContact> contacts, float maxKm, IReadOnlyList<RadarTrail>? trails, int? then)
     {
         Vector2 centre = rect.center;
         float radius = rect.width / 2f - 4f;
@@ -111,7 +200,21 @@ public class Dialog_RadarScope : Window
         GUI.color = Color.white;
 
         float sweep = Time.realtimeSinceStartup * SweepDegreesPerSecond % 360f;
-        for (int trail = 0; trail < 12; trail++)
+        if (trails is { Count: > 0 })
+        {
+            if (Event.current.type == EventType.Repaint) DrawTrails(trails, centre, radius, maxKm);
+            if (Seen.Wants("radio.radar-trails")) Seen.Note("radio.radar-trails", null, map.Parent.LabelCap);
+        }
+        if (then is { } past)
+        {
+            // Nothing turns in a picture of the past.
+            Text.Font = GameFont.Small;
+            GUI.color = RadarSymbols.ColourOf(RadarIdentity.Unknown);
+            Widgets.Label(new Rect(rect.x + 8f, rect.yMax - 26f, rect.width - 16f, 24f), LastHeard.DayAndHour(GenDate.TickGameToAbs(past), map.Tile));
+            GUI.color = Color.white;
+            Text.Font = GameFont.Tiny;
+        }
+        for (int trail = 0; then == null && trail < 12; trail++)
         {
             float alpha = 0.5f * (1f - trail / 12f);
             Widgets.DrawLine(centre, centre + Direction(sweep - trail * 2.5f) * radius, new Color(0.35f, 1f, 0.45f, alpha), trail == 0 ? 2f : 3f);
@@ -123,17 +226,32 @@ public class Dialog_RadarScope : Window
             Vector2 at = centre + Direction(contact.BearingDegrees) * r;
             float since = ((sweep - contact.BearingDegrees) % 360f + 360f) % 360f;
             // Radio 0.173.0: what comes by a slow data link fades as its picture grows old, to a third after an hour.
-            float glow = (1f - since / 360f * 0.75f) * Mathf.Lerp(1f, 0.33f, contact.AgeTicks / (float)GenDate.TicksPerHour);
+            float glow = (then != null ? 1f : 1f - since / 360f * 0.75f) * Mathf.Lerp(1f, 0.33f, contact.AgeTicks / (float)GenDate.TicksPerHour);
             Color colour = RadarSymbols.ColourOf(contact.Identity);
             GUI.color = new Color(colour.r, colour.g, colour.b, glow);
             GUI.DrawTexture(new Rect(at.x - 7f, at.y - 7f, 14f, 14f), RadarSymbols.Blip(contact.Identity));
-            Widgets.Label(new Rect(at.x + 8f, at.y - 8f, 140f, 18f), contact.Count != null ? contact.Label + " (" + contact.Count + ")" : contact.Label);
+            Widgets.Label(new Rect(at.x + 8f, at.y - 8f, 140f, 18f), contact.Title.Truncate(140f));
         }
         GUI.color = Color.white;
         Text.Font = GameFont.Small;
     }
 
-    private void DrawSide(Rect rect, MapComponent_PhobosRadar picture, List<RadarContact> contacts)
+    private void DrawTrails(IReadOnlyList<RadarTrail> trails, Vector2 centre, float radius, float maxKm)
+    {
+        Vector3 home = Find.WorldGrid.GetTileCenter(map.Tile);
+        foreach (RadarTrail trail in trails)
+        {
+            (float fromBearing, float fromTiles) = RadarPlaces.From(home, trail.From);
+            (float toBearing, float toTiles) = RadarPlaces.From(home, trail.To);
+            float perTile = RadioRulesDef.Current.radarMetresPerWorldTile / 1000f / maxKm, from = fromTiles * perTile, to = toTiles * perTile;
+            if (from > 1f && to > 1f) continue;
+            Color colour = RadarSymbols.ColourOf(trail.Identity);
+            colour.a = RadarSymbols.TrailAlpha(trail.Age);
+            Widgets.DrawLine(centre + Direction(fromBearing) * (Mathf.Min(1f, from) * radius), centre + Direction(toBearing) * (Mathf.Min(1f, to) * radius), colour, 2f);
+        }
+    }
+
+    private void DrawSide(Rect rect, MapComponent_PhobosRadar picture, List<RadarContact> contacts, int? then)
     {
         float y = rect.y;
         int own = picture.WorkingRadarCount;
@@ -182,7 +300,14 @@ public class Dialog_RadarScope : Window
             y += 20f;
         }
         y += 6f;
-        if (own == 0 && linked == 0 && passive == 0 && picture.OverHorizonPictures.Count == 0)
+        if (then is { } past)
+        {
+            GUI.color = RadarSymbols.ColourOf(RadarIdentity.Unknown);
+            Widgets.Label(new Rect(rect.x, y, rect.width, 24f), "PhobosRadar_WindSky".Translate(Ago(past).Named("TIME")));
+            GUI.color = Color.white;
+            y += 24f;
+        }
+        else if (own == 0 && linked == 0 && passive == 0 && picture.OverHorizonPictures.Count == 0)
         {
             Widgets.Label(new Rect(rect.x, y, rect.width, 60f), "PhobosRadar_ScopeNoRadar".Translate());
             return;
@@ -202,8 +327,10 @@ public class Dialog_RadarScope : Window
             GUI.color = RadarSymbols.ColourOf(contact.Identity);
             GUI.DrawTexture(new Rect(line.x, line.y + 4f, 12f, 12f), RadarSymbols.Blip(contact.Identity));
             GUI.color = Color.white;
-            string title = contact.Count != null ? contact.Label + " (" + contact.Count + ")" : contact.Label;
-            Widgets.Label(new Rect(line.x + 16f, line.y, line.width - 16f, 22f), title);
+            Rect name = new(line.x + 16f, line.y, line.width - 16f, 22f);
+            string title = contact.Title;
+            Widgets.Label(name, title.Truncate(name.width));
+            if (Mouse.IsOver(line)) TooltipHandler.TipRegion(line, title);
             Text.Font = GameFont.Tiny;
             string where = (contact.Rough ? "PhobosRadar_ContactLineRough" : "PhobosRadar_ContactLine").Translate(("PhobosRadar_Identity" + contact.Identity).Translate().Named("IDENTITY"),
                 RadarWarning.CompassOf(contact.BearingDegrees).Named("BEARING"), Distance(contact.RangeMetres).Named("RANGE"),

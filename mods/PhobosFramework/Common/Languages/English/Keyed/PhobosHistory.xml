@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- What has changed since the player last looked (Framework 0.461.0). {BEFORE} is what the row said then. -->
+  <PhobosFramework_SectionWindows>Windows and tabs</PhobosFramework_SectionWindows>
+  <PhobosFramework_SettingMarkWhatIsNew>Mark what changed since you last looked</PhobosFramework_SettingMarkWhatIsNew>
+  <PhobosFramework_SettingMarkWhatIsNewDesc>A small yellow dot beside a row that says something else than when you last had that window or tab open. Hold the mouse over the row to read what it said before. The dots are gone the next time you open it.</PhobosFramework_SettingMarkWhatIsNewDesc>
+  <PhobosNew_Added>New since you last looked.</PhobosNew_Added>
+  <PhobosNew_Before>Changed since you last looked. Before: {BEFORE}</PhobosNew_Before>
+</LanguageData>

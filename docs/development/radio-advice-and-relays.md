@@ -308,6 +308,8 @@ post may run a troposcatter dish, and a relay mast may not, for want of power.
 
 **Since 0.208.0 towns change** ([a living region](living-region.md#slice-2-as-built-radio-02080-5-dec-2026)): a town's new set, its silence or a whisper from it is noticed only where a home's station hears the town. It needs nothing new of relays.
 
+**Since 0.213.0 others fly and fight** ([the sky](living-region.md#slice-4-the-sky-as-built-radio-02130)): which side of an exchange is heard afterwards depends on what a home hears, so a relay brings the second side of the story. A pilot is heard straight from the air. It needs nothing new of relays.
+
 **Since 0.175.0 towns' mail and joint research go the same way** ([as built](radio-data-links.md#towns-by-data-radio-as-built-radio-framework-01750-3-dec-2026)).
 
 A relay passes a call on, so two radios that cannot reach each other can still talk. The owner's own examples: Hiddensoul works his

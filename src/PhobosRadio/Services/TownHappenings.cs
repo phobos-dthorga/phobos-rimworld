@@ -53,10 +53,10 @@ public static class TownHappenings
         List<PhobosTownRadioPartDef> sends = TownRadios.PartsOf(town).Where(static part => part.bands.Count > 0).ToList();
         TownRadio held = TownRadios.Held(town);
         bool spared = sends.Count == 0 || JointResearch.Partners.Any(partner => partner.town == town) || SatelliteMail.Items.Any(item => item.town == town);
-        var fit = PhobosTownEventDef.All.Where(def => def.time == TownEventTime.InPlay && def.commonality > 0f && (only == null || def == only) && (def.breaks == TownBreaks.None || !spared)
+        var fit = PhobosTownEventDef.All.Where(def => def.time == TownEventTime.InPlay && (only == null ? def.commonality > 0f : def == only) && (def.breaks == TownBreaks.None || !spared)
             && (!def.needsEnemy || EnemyNear(town)) && (def.savings.max <= 0f || TownSavings.Next(town, held) != null)).ToList();
         if (fit.Count == 0) return null;
-        PhobosTownEventDef what = fit.RandomElementByWeight(static def => def.commonality);
+        PhobosTownEventDef what = only ?? fit.RandomElementByWeight(static def => def.commonality);
         // What was told of its past so far stays as it was told.
         TownPast.Keep(town, held);
         PhobosTownRadioPartDef? about = null;

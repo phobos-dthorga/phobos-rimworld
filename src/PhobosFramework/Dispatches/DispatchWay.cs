@@ -50,7 +50,7 @@ public sealed class DispatchWay : IExposable
     /// <summary>Whether they are on their way home from this one.</summary>
     public bool GoingHome => homeAt >= 0;
 
-    SkyWay To(DispatchOrder order, PlanetTile to) => new(order.def.Traveller(order.sender), from, to, round ? new GlobePoint(via.x, via.y, via.z).Unit : null);
+    internal SkyWay To(DispatchOrder order, PlanetTile to) => new(order.def.Traveller(order.sender), from, to, round ? new GlobePoint(via.x, via.y, via.z).Unit : null);
 
     /// <summary>What brought it down on the way out, once the time for it has come; null when nothing did, or not yet.</summary>
     internal (SkyThreat Threat, SkyWay Way)? Out(DispatchOrder order, int now)
@@ -110,6 +110,14 @@ public static class DispatchWays
 
     /// <summary>The chance of losing them: there, and home again where somebody comes to work.</summary>
     static double Chance(DispatchOffer offer, List<SkyThreat> threats) => Skies.Skies.Chance(offer.Visit != null ? threats.Concat(threats) : threats);
+
+    /// <summary>The way an order takes out (Framework 0.461.0), whether or not it can be lost on it; null once it is there, or where there is no ground under it. For whoever shows it.</summary>
+    public static SkyWay? Out(DispatchOrder order)
+    {
+        if (order.fate != DispatchFate.OnItsWay || order.waitingSince >= 0 || order.target?.Tile is not { Valid: true } to) return null;
+        SkyWay way = order.way?.To(order, to) ?? new SkyWay(order.def.Traveller(order.sender), new DispatchAsk(order.sender, null, null, order.receiver).StartFor(to), to);
+        return way.Known ? way : null;
+    }
 
     /// <summary>The offer with its way, straight there and nothing said of it: for whoever asks without asking about dangers.</summary>
     internal static DispatchWay? Plain(DispatchOffer offer) => FrameworkMod.Settings.helpersShotDown && Way(offer) is { Known: true } way ? new DispatchWay(way, StoryMercy.Share(), knew: false) : null;

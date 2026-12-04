@@ -129,4 +129,33 @@
       <li>The {SET} left on a cart with the new owners' mark on it. Its place by the window is still empty.</li>
     </lines>
   </Phobos.Radio.PhobosTownEventDef>
+
+  <!-- Radio 0.213.0 (docs/development/living-region.md, LR11): something came down on a town, in an exchange between two at war. -->
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastPlayStruck</defName>
+    <label>struck from the air</label>
+    <time>InPlay</time>
+    <commonality>0</commonality>
+    <radio>true</radio>
+    <breaks>One</breaks>
+    <savings>-0.4~-0.2</savings>
+    <lines>
+      <li>It came out of a clear sky, and took the {PART} mast with it. {TOWN} had a minute's warning, and used it.</li>
+      <li>One fell in the square of {TOWN}. The {PART} set jumped off its table and has not worked since.</li>
+      <li>The {PART} mast was hit. Everybody in {TOWN} knows whose it was, and nobody can prove it.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastPlayStruckNear</defName>
+    <label>struck nearby from the air</label>
+    <time>InPlay</time>
+    <commonality>0</commonality>
+    <savings>-0.3~-0.1</savings>
+    <lines>
+      <li>One came down by the mill of {TOWN}. {PERSON} has counted everybody twice, and everybody is there.</li>
+      <li>It missed {TOWN} and hit the good potato field. There was soup for a week, with bits in it.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
 </Defs>

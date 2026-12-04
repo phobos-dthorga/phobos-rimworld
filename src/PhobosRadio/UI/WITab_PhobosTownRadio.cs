@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Interface;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -64,6 +65,8 @@ public class WITab_PhobosTownRadio : WITab
                 Widgets.DrawHighlightIfMouseover(row);
                 TooltipHandler.TipRegion(row, parts[i].Part.description);
                 Text.Anchor = TextAnchor.MiddleLeft;
+                // Radio 0.213.0 (docs/development/history-views.md, HV6): a dot where a row says something else than when the player last had this tab open.
+                WhatIsNew.Mark(new Vector2(row.x - WhatIsNew.Size / 2f - 1f, row.center.y), row, ViewOf(town), parts[i].Part.defName, TextOf(parts[i].Known));
                 Widgets.Label(new Rect(row.x + 4f, row.y, row.width - StateWidth - 4f, row.height), parts[i].Part.LabelCap);
                 Text.Anchor = TextAnchor.MiddleRight;
                 GUI.color = ColourOf(parts[i].Known);
@@ -77,6 +80,8 @@ public class WITab_PhobosTownRadio : WITab
         if (TownRadios.CardOf(town).State is { Length: > 0 } state)
         {
             Paragraph(state, area, ref y);
+            // What they save for is the last line. How long something is silent yet changes by itself each day, and its own row above says that it is.
+            if (TownSavings.CardLine(town) is { } saving) WhatIsNew.Mark(new Vector2(area.x - WhatIsNew.Size / 2f - 1f, y - 11f), new Rect(area.x, y - 22f, area.width, 22f), ViewOf(town), "saving", saving);
             y += Gap;
         }
         if (Buttons(town))
@@ -87,7 +92,7 @@ public class WITab_PhobosTownRadio : WITab
         GUI.color = ColoredText.SubtleGrayColor;
         Paragraph(Hint(town), area, ref y);
         GUI.color = Color.white;
-        DrawPast(TownRadios.CardOf(town), new Rect(area.xMax + Between, area.y, RightWidth, area.height));
+        DrawPast(town, TownRadios.CardOf(town), new Rect(area.xMax + Between, area.y, RightWidth, area.height));
     }
 
     // ---- What the player may do (Radio 0.208.0) ----
@@ -120,7 +125,9 @@ public class WITab_PhobosTownRadio : WITab
         GUI.color = Color.white;
     }
 
-    static void DrawPast(TownRadios.Card card, Rect area)
+    static string ViewOf(Settlement town) => "town:" + town.ID;
+
+    static void DrawPast(Settlement town, TownRadios.Card card, Rect area)
     {
         Widgets.DrawLineVertical(area.x - Between / 2f, area.y, area.height);
         Text.Anchor = TextAnchor.LowerLeft;
@@ -133,6 +140,7 @@ public class WITab_PhobosTownRadio : WITab
             GUI.color = ColoredText.DateTimeColor;
             Widgets.Label(new Rect(area.x, y, YearWidth, Row), year.ToString());
             GUI.color = Color.white;
+            WhatIsNew.Mark(new Vector2(area.x - WhatIsNew.Size / 2f - 1f, y + 11f), new Rect(area.x, y, YearWidth, Row), ViewOf(town), "past" + year + "." + GenText.StableStringHash(words), year.ToString());
             Paragraph(words, new Rect(area.x + YearWidth, area.y, area.width - YearWidth, area.height), ref y);
             y += Gap;
         }
