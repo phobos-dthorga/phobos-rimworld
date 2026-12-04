@@ -1,0 +1,24 @@
+{
+  "game": "rimworld",
+  "avoid": [
+    {
+      "match": "\\(authored\\)|\\(approximate\\)",
+      "why": "a note of ours: say about, and keep the label in a comment beside the figure"
+    },
+    {
+      "match": "\\b(?:before|since|in|from) version \\d|\\(\\d+\\.\\d+\\.\\d+\\)",
+      "why": "players do not know our version numbers"
+    },
+    {
+      "match": "\\b(?:defName|modExtension|ThingComp|Harmony patch|gizmo)\\b",
+      "why": "a modder's word, not a player's"
+    }
+  ],
+  "names": [
+    "Area revealed",
+    "doctor care, but no medicine",
+    "no medical care",
+    "D'thorga Patches: Harrier disassembly",
+    "From"
+  ]
+}

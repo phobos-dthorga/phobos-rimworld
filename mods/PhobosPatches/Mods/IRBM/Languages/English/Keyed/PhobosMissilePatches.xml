@@ -43,7 +43,6 @@
   <PhobosMissilePatches_WarnFragmentsFull>About a hundred fragments per building, piling up while the game is paused until each one slows the next: a blast on a town can take tens of minutes.</PhobosMissilePatches_WarnFragmentsFull>
   <PhobosMissilePatches_FragmentsOffInCombatExtended>Wall fragments are switched off in Combat Extended's own settings, so this changes nothing.</PhobosMissilePatches_FragmentsOffInCombatExtended>
 
-  <PhobosMissilePatches_SectionAfterEffects>The blast, the heat and what follows</PhobosMissilePatches_SectionAfterEffects>
   <PhobosMissilePatches_SettingBlastModel>Fireball, blast and heat by distance from ground zero</PhobosMissilePatches_SettingBlastModel>
   <PhobosMissilePatches_SettingBlastModelDesc>For the extinction-class warhead: everything near the centre of the struck map is vaporised and the ground scoured; further out buildings fall and people burn; at the edges walls stand, plants wilt and fires start. Off, the warhead destroys everything on the map evenly.</PhobosMissilePatches_SettingBlastModelDesc>
   <PhobosMissilePatches_WarnBlastModelOff>Off: no burns, wilting, ash or pulse, and the warhead's fires light a fifth of every cell on the map in a single moment.</PhobosMissilePatches_WarnBlastModelOff>

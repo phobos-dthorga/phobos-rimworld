@@ -103,7 +103,7 @@
   <Phobos.Radio.ModeDef ParentName="PhobosRadio_MicrowaveModeBase">
     <defName>PhobosRadio_MicrowaveBeam6</defName>
     <label>6 GHz beam</label>
-    <description>Data on a 10 MHz beam, calls among it. Needs a signal about 8 dB above the noise (authored).</description>
+    <description>Data on a 10 MHz beam, calls among it. Needs a signal about 8 dB above the noise.</description>
     <bandwidthHz>10000000</bandwidthHz>
     <modem>
       <shortfallDb>6</shortfallDb>
@@ -121,7 +121,7 @@
   <Phobos.Radio.ModeDef ParentName="PhobosRadio_MicrowaveModeBase">
     <defName>PhobosRadio_MicrowaveBeam10</defName>
     <label>10 GHz beam</label>
-    <description>Data on a 28 MHz beam, calls among it. Needs a signal about 8 dB above the noise (authored).</description>
+    <description>Data on a 28 MHz beam, calls among it. Needs a signal about 8 dB above the noise.</description>
     <bandwidthHz>28000000</bandwidthHz>
     <modem>
       <shortfallDb>6</shortfallDb>
@@ -139,7 +139,7 @@
   <Phobos.Radio.ModeDef ParentName="PhobosRadio_MicrowaveModeBase">
     <defName>PhobosRadio_MicrowaveBeam24</defName>
     <label>24 GHz beam</label>
-    <description>Data on a 56 MHz beam, calls among it. Needs a signal about 8 dB above the noise (authored).</description>
+    <description>Data on a 56 MHz beam, calls among it. Needs a signal about 8 dB above the noise.</description>
     <bandwidthHz>56000000</bandwidthHz>
     <modem>
       <shortfallDb>6</shortfallDb>
@@ -157,7 +157,7 @@
   <Phobos.Radio.ModeDef ParentName="PhobosRadio_MicrowaveModeBase">
     <defName>PhobosRadio_MicrowaveScatter4</defName>
     <label>troposcatter beam</label>
-    <description>Data on a 2 MHz beam scattered off the air, calls among it. Needs a signal about 8 dB above the noise (authored).</description>
+    <description>Data on a 2 MHz beam scattered off the air, calls among it. Needs a signal about 8 dB above the noise.</description>
     <bandwidthHz>2000000</bandwidthHz>
     <modem>
       <shortfallDb>6</shortfallDb>

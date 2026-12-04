@@ -93,7 +93,7 @@
   <ThingDef ParentName="PhobosRadio_AntennaBase">
     <defName>PhobosRadio_WhipFullSize</defName>
     <label>full-size ground-plane</label>
-    <description>A ground-plane antenna with a full quarter-wave radiator and four radials, three metres up: about 2 dB more than the compact ground-plane on both bands (approximate), for a little more steel and work. Connect it to a station with coax.</description>
+    <description>A ground-plane antenna with a full quarter-wave radiator and four radials, three metres up: about 2 dB more than the compact ground-plane on both bands, for a little more steel and work. Connect it to a station with coax.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/WhipFullSize</texPath>
       <graphicClass>Graphic_Single</graphicClass>

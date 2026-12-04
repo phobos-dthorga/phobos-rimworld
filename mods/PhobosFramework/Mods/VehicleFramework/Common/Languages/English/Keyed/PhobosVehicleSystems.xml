@@ -321,10 +321,7 @@
   <PhobosVehicleSystems_DashCheckEngine>Check engine: it is at {HEALTH} health.</PhobosVehicleSystems_DashCheckEngine>
   <PhobosVehicleSystems_RefuseFuelPump>The {VEHICLE}'s fuel pump is ruined. Repair it before starting the engine.</PhobosVehicleSystems_RefuseFuelPump>
   <PhobosVehicleSystems_RefuseFuelGelled>The {VEHICLE}'s fuel has thickened in the cold. Warm the vehicle in a heated room, or wait for a warmer day.</PhobosVehicleSystems_RefuseFuelGelled>
-  <PhobosVehicleSystems_RefuseBrakesWorn>The {VEHICLE}'s brakes are worn through. A mechanic must fit new pads before it drives.</PhobosVehicleSystems_RefuseBrakesWorn>
-  <PhobosVehicleSystems_RefuseBrakesWrecked>The {VEHICLE}'s brakes are wrecked. Repair the vehicle before it drives.</PhobosVehicleSystems_RefuseBrakesWrecked>
   <!-- Framework 0.123.0: cross-links rounds two and three (T4, G6, G8, G12, G17). -->
-  <PhobosVehicleSystems_RefuseClutchWorn>The {VEHICLE}'s clutch is worn through and can no longer take up the drive. A mechanic must fit a new one before it drives.</PhobosVehicleSystems_RefuseClutchWorn>
   <PhobosVehicleSystems_MsgClutchSlipping>The {VEHICLE}'s clutch is wearing thin and slips on a hard pull. A mechanic can fit a new one with a clutch kit loaded aboard.</PhobosVehicleSystems_MsgClutchSlipping>
   <PhobosVehicleSystems_MsgBrakesWet>The {VEHICLE}'s brakes are wet from the water, and the driver is taking it gently until they dry.</PhobosVehicleSystems_MsgBrakesWet>
   <PhobosVehicleSystems_MsgAirFilterClogged>The {VEHICLE}'s air filter is clogged with dust: the engine is down on power and thirstier. An engine service fits a clean one.</PhobosVehicleSystems_MsgAirFilterClogged>
@@ -624,7 +621,7 @@
   <PhobosVehicleSystems_FitTimeStandard>Standard</PhobosVehicleSystems_FitTimeStandard>
   <PhobosVehicleSystems_FitTimeLong>Long (double)</PhobosVehicleSystems_FitTimeLong>
   <PhobosVehicleSystems_SettingFitMaterials>Materials to fit and tune</PhobosVehicleSystems_SettingFitMaterials>
-  <PhobosVehicleSystems_SettingFitMaterialsDesc>How much steel, components and chemfuel a fitting, a tune or an upgrade to one of our own vehicles takes. Light is about what fittings took before version 0.91.0. Work already waiting takes the new amounts.</PhobosVehicleSystems_SettingFitMaterialsDesc>
+  <PhobosVehicleSystems_SettingFitMaterialsDesc>How much steel, components and chemfuel a fitting, a tune or an upgrade to one of our own vehicles takes. Work already waiting takes the new amounts.</PhobosVehicleSystems_SettingFitMaterialsDesc>
   <PhobosVehicleSystems_FitMaterialsLight>Light (two fifths)</PhobosVehicleSystems_FitMaterialsLight>
   <PhobosVehicleSystems_FitMaterialsStandard>Standard</PhobosVehicleSystems_FitMaterialsStandard>
   <PhobosVehicleSystems_FitMaterialsHeavy>Heavy (half as much again)</PhobosVehicleSystems_FitMaterialsHeavy>
@@ -655,7 +652,6 @@
   <PhobosVehicleSystems_FitOrderedAxle>Waiting: {WORK}, on {COUNT} wheels</PhobosVehicleSystems_FitOrderedAxle>
   <PhobosVehicleSystems_TuneFigureFuelModel>fuel burned: worked out by the engine model from the revs</PhobosVehicleSystems_TuneFigureFuelModel>
   <PhobosVehicleSystems_FitPartNone>nothing fitted</PhobosVehicleSystems_FitPartNone>
-  <PhobosVehicleSystems_FitChange>Change</PhobosVehicleSystems_FitChange>
   <PhobosVehicleSystems_FitCancel>Cancel</PhobosVehicleSystems_FitCancel>
   <PhobosVehicleSystems_FitRemove>Take off the {FITTING}</PhobosVehicleSystems_FitRemove>
   <PhobosVehicleSystems_FitOrdered>Waiting: {WORK}</PhobosVehicleSystems_FitOrdered>

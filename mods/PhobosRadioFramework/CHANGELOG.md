@@ -24,6 +24,15 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.206.1] - 2026-12-05 - Draft
+
+Texts put right, found by the new check of every text a player reads. Not yet tested in game. No setting is new, and nothing is saved.
+
+### Fixed
+
+- **Nine radio modes and the full-size ground-plane antenna no longer say "(authored)" or "(approximate)" in their descriptions.** Those were
+  notes of ours; the words "about" stay, and the notes stand beside the figures in the files.
+
 ## [0.206.0] - 2026-12-05 - Draft
 
 The radar sites take power from a line. Needs D'thorga Framework 0.455.0. Not yet tested in game (row 1672 of the test pass). **No setting is new or changed.**

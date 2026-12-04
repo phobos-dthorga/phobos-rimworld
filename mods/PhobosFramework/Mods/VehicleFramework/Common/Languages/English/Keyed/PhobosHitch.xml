@@ -11,7 +11,6 @@
   <PhobosHitch_NotFitted>{TRACTOR} is not fitted to tow.</PhobosHitch_NotFitted>
   <PhobosHitch_AlreadyTowing>{TRACTOR} is already towing {TRAILER}.</PhobosHitch_AlreadyTowing>
   <PhobosHitch_NotItself>A vehicle cannot tow itself.</PhobosHitch_NotItself>
-  <PhobosHitch_NotATrailer>{TRAILER} is not a trailer.</PhobosHitch_NotATrailer>
   <PhobosHitch_NotOurs>{TRAILER} is not ours. Claim it first.</PhobosHitch_NotOurs>
   <PhobosHitch_TowedByOther>{TRAILER} is already hitched to {TRACTOR}.</PhobosHitch_TowedByOther>
   <PhobosHitch_NotHere>{TRAILER} is not here.</PhobosHitch_NotHere>
