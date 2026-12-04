@@ -1,0 +1,56 @@
+{
+  "file": "farming-soil-2.png",
+  "sha256": "f95ce7f8ec2ec466c52e856bf250f001df42e3344e4968e5e74cfdeb495462b6",
+  "date": "2026-12-04T13:50:04",
+  "prompt": "Create ORIGINAL sprites for a farming mod of the game RimWorld. Images 1 and 2 are our approved buttons: match their square field seen from straight above, their thick near-black outline and their flat colours only.\n\nSquare canvas, plain pure white background, holding a SHEET OF 4 SEPARATE OBJECTS in 2 equal columns and 2 equal rows. Each object is centred in its own quarter of the sheet, fills about 78 percent of it, and touches no other: wide clear white lies between them all. Nothing joins them.\n\nTOP LEFT, an item lying on the ground, seen from a high three-quarter view: a SOIL TEST KIT. An open hard case of dark green painted steel with a carrying handle, its lid standing up behind. In the case stand three small square bottles with black caps, one holding red liquid, one amber and one blue, beside a short rack of four glass test tubes whose liquids run red, orange, green and blue. Inside the lid, one plain strip of colour squares from red through yellow and green to blue.\n\nTOP RIGHT, a button, FEED THE CROP: a square field seen from straight above, with rows of rich green crop on dark brown soil, and lying large over its middle a plain undyed woven sack, tipped over towards the lower left, pouring a fan of small round pure white pellets over the rows.\n\nBOTTOM LEFT, a button, LIME THE SOIL: a square field seen from straight above, of bare brown ploughed soil in straight furrows with NO crop at all, its lower half dusted white, and lying large over its middle a steel hand scoop with a wooden handle, heaped with rough chalky white lumps and powder.\n\nBOTTOM RIGHT, a button, TEST THE SOIL: a square field seen from straight above, of bare brown soil in straight furrows, and standing large over its middle one big glass test tube with a round bottom, tilted a little, the lower third of it full of brown soil and the rest full of clear bright green liquid.\n\nThe three buttons are one family: the same square field of the same size with the same thick outline and slightly rounded corners. Each must be told from the others at once when drawn only 64 pixels wide: the sack and green rows, the white heap on a scoop, the green glass tube.\n\nStyle: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo people, hands, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, frame, grid lines or shadow outside the objects.",
+  "seed": 2,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-vehicles/requests/farming-soil-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 697,
+    "input_tokens_details": {
+      "image_tokens": 128,
+      "text_tokens": 569
+    },
+    "output_tokens": 7024,
+    "output_tokens_details": {
+      "image_tokens": 7024,
+      "text_tokens": 0
+    },
+    "total_tokens": 7721
+  },
+  "cost_usd": 0.2146,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 97.5,
+  "references": [
+    {
+      "image": "mods/PhobosFarming/Common/Textures/Phobos/Farming/UI/Harvest.png",
+      "sha256": "a0b2056d156f902e145129e3460e6f89ec38c3d28d7e4d9bfe2ed6f249c7c650",
+      "role": "our approved button for harvesting a field: match its square field seen from straight above, its outline weight and its flat colours"
+    },
+    {
+      "image": "mods/PhobosFarming/Common/Textures/Phobos/Farming/UI/Paddock.png",
+      "sha256": "f2e796a7e95acc9902131ba582f618f20bbf8216f142b464e9f74f0fb2c90414",
+      "role": "our approved button for marking a field: match its square field of green crop and its thick outline"
+    }
+  ]
+}
