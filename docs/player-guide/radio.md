@@ -647,6 +647,19 @@ Empire's** stations are the strongest of all. That is how strong a faction's set
 - **If the new owners are your enemies** the town will not answer you. But a careful voice may **whisper** to your station at night, for about a year and a half, and what it tells is true.
 - **Nothing in this mod takes a town or wipes one off the map.**
 
+**How it went over the years (0.214.0):** below all that, the tab has a strip of time, with now at the right.
+
+| Row | What its marks are |
+| --- | --- |
+| **Silent** | A bar for as long as something was off the air |
+| **Radios** | Sets they bought (blue), had with your help or from you (green), or lost to new owners (red) |
+| **Owners**, **From the air** | Who took it over, and what came down on it |
+| **From you** | Gifts and mending; a thin stroke for trade |
+| **Savings** | A line: up with gifts and trade, down when they buy |
+
+- **Hold the mouse over a mark** for what it was and the day. A row with nothing in it is not there.
+- **Only what you know shows.** Find out about a town's radio later, and it stands on the day it came.
+
 **Settings** (Calling other people, under Other factions): **How often towns' radios change by themselves** (Never, Seldom, **Sometimes** at first, Often) and **Follow towns that change hands** (on). With Never, your trade and gifts still count.
 
 ### The main station

@@ -89,7 +89,9 @@ public static class TownSavings
         PutUp(town, new List<PhobosTownRadioPartDef> { part });
         (held.saved, held.savedOn, held.helped) = (System.Math.Max(0.0, left), TownRadios.Today, System.Math.Max(0.0, held.helped - part.price));
         PhobosTownEventDef how = helped ? TownHappeningDefOf.PhobosRadio_PastPlayWithYourHelp : TownHappeningDefOf.PhobosRadio_PastPlayBought;
-        Announce(town, held, part, TownPast.Add(town, held, how, part.defName, told: false), helped);
+        TownEvent happened = TownPast.Add(town, held, how, part.defName, told: false);
+        Announce(town, held, part, happened, helped);
+        TownYears.Note(held, helped ? TownDid.Helped : TownDid.Bought, part.defName, happened.told);
     }
 
     static void PutUp(Settlement town, List<PhobosTownRadioPartDef> parts)
@@ -100,6 +102,7 @@ public static class TownSavings
         TownPast.Keep(town, held);
         if (first) (held.given, held.drawn, held.whole, held.parts) = (true, true, false, new List<PhobosTownRadioPartDef>());
         held.parts = PhobosTownRadioPartDef.InOrder.Where(part => !part.receiveOnly && (held.parts.Contains(part) || parts.Contains(part))).ToList();
+        TownYears.Over(held, held.down.Where(each => parts.Contains(each.part)));
         held.down.RemoveAll(each => parts.Contains(each.part));
         if (held.wish != null && parts.Contains(held.wish)) held.wish = null;
         TownRadios.Changed(held);
@@ -140,6 +143,7 @@ public static class TownSavings
         double silver = value * (away ? Rules.tradeShare : Rules.visitorShare);
         if (silver < 0.5 || !TownRadios.MayChange(town)) return;
         Put(town, TownRadios.Held(town), silver, ours: true);
+        TownYears.Note(TownRadios.Held(town), TownDid.Trade, silver);
         string how = away ? "in the town" : "with visitors";
         if (Seen.Wants("radio.town-savings", null, how)) Seen.Note("radio.town-savings", null, town.LabelCap, how, new[] { new KeyValuePair<string, double>("silver", silver) });
     }
@@ -149,6 +153,7 @@ public static class TownSavings
     {
         if (value < 0.5 || !CouldHave(town)) return;
         TownRadio held = TownRadios.Held(town);
+        TownYears.Note(held, TownDid.Gift, value);
         var said = new List<string>();
         if (TownHappenings.PaidFor(town, held, ref value) is { } mending) said.Add(mending);
         // Where nobody keeps radio a gift is for one only if the player says so.
@@ -175,6 +180,7 @@ public static class TownSavings
         foreach (PhobosTownRadioPartDef part in parts)
             if (!held.heard.Contains(part)) held.heard.Add(part);
         TownEvent happened = TownPast.Add(town, held, TownHappeningDefOf.PhobosRadio_PastPlayGiven, parts[0].defName, told: true);
+        foreach (PhobosTownRadioPartDef part in parts) TownYears.Note(held, TownDid.Given, part.defName);
         TownRadios.Say((first ? "PhobosRadioTown_FirstSet".Translate(town.LabelCap.Named("TOWN"), TownRadios.NamesOf(parts).Named("PARTS"))
             : "PhobosRadioTown_SetUp".Translate(happened.Words(town).Named("WHAT"), town.LabelCap.Named("TOWN"), TownRadios.NamesOf(parts).Named("PARTS"))).Resolve(), town, MessageTypeDefOf.PositiveEvent);
         string how = first ? "their first" : "another";
@@ -225,12 +231,16 @@ public static class TownSavings
     }).Resolve();
 
     /// <summary>What a town saves for and how far along it is, once the colony knows the town a little; null with nothing to say. Enemies do not tell.</summary>
-    internal static string? CardLine(Settlement town)
+    internal static string? CardLine(Settlement town) => Along(town) is not var (next, saved) ? null
+        : "PhobosRadioTown_Saving".Translate(next.SetLabel.Named("SET"), AlongText(saved, next.price).Named("ALONG")).Resolve();
+
+    /// <summary>The same as a part and the silver put by for it.</summary>
+    internal static (PhobosTownRadioPartDef Next, double Saved)? Along(Settlement town)
     {
         TownRadio? held = TownRadios.HeldOf(town);
         if (!CouldHave(town) || town.Faction.HostileTo(Faction.OfPlayer)) return null;
         if (!TownRadios.AllKnown(town) && held is not ({ heard.Count: > 0 } or { helped: > 0.0 }) || Next(town, held) is not { } next) return null;
-        return "PhobosRadioTown_Saving".Translate(next.SetLabel.Named("SET"), AlongText(held == null ? 0.0 : Now(town, held), next.price).Named("ALONG")).Resolve();
+        return (next, held == null ? 0.0 : Now(town, held));
     }
 
     /// <summary>What the colony's gifts to a town could be for; empty where they change nothing on the air.</summary>

@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.213.0, built 5 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.214.0, built 5 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -175,6 +175,8 @@ figures are here.
   **Two dangers are there if you want them, and off at first**: enemies who read plain reports, and letters that are not from whom they say ([the guide](../../docs/player-guide/radio.md#sealed-letters-false-ones-and-mailbags-from-01970)).
 - **What flies over the region (0.213.0)**: other factions' trade flights, patrols, doctors and lost pilots, for your radar to see and an air band radio to hear. Some come by timetable, and you are told when one does not. Two factions at war exchange missiles now and then, **never at you**, and each tells it its own way
   ([the guide](../../docs/player-guide/radio.md#what-flies-over-your-part-of-the-world-from-02130)). **Two new settings**: how much flies (Some at first), and the exchanges (on).
+- **A town's years (0.214.0)**: a strip of time on its Radio tab, with its silences, its sets, its owners and what you did for it, and its savings as a line below
+  ([the guide](../../docs/player-guide/radio.md#towns-that-change-from-02080)).
 - **The radar remembers (0.213.0)**: trails on the scope and the world map, the last day wound back with a slider, and a strip of the last 15 days with a question mark where a regular flight did not come
   ([the guide](../../docs/player-guide/radio.md#looking-back)).
 - **A radar that sees over the horizon (0.200.0)**: two far sites, founded by caravans and fed by radioisotope generators, that see aircraft, pods and shuttles **17 to 100 tiles away** on one side and warn of drop and air raids **up to a day ahead**.

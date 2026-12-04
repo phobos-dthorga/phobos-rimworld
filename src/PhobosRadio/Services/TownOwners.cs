@@ -66,6 +66,7 @@ public static class TownOwners
         if (!SettlementRadios.KeepsRadio(now) && held.drawn && held.parts.Exists(static part => part.bands.Count > 0)) held.given = true;
         TownRadios.Changed(held);
         TownPast.Add(town, held, TownHappeningDefOf.PhobosRadio_PastPlayNewOwners, now.Name, told: known);
+        TownYears.Note(held, TownDid.Owners, now.Name, known);
         var said = new List<string>
         {
             "PhobosRadioTown_NewOwners".Translate(town.LabelCap.Named("TOWN"), now.Name.Named("FACTION")).Resolve(),
@@ -93,6 +94,8 @@ public static class TownOwners
         if (sends.Count < 2) return null;
         PhobosTownRadioPartDef best = sends.MaxBy(static part => part.price)!;
         held.parts = held.parts.Where(part => part != best).ToList();
+        TownYears.Over(held, held.down.Where(each => each.part == best));
+        TownYears.Note(held, TownDid.Taken, best.defName, held.told || held.heard.Count > 0);
         held.down.RemoveAll(each => each.part == best);
         held.heard.Remove(best);
         TownRadios.Changed(held);

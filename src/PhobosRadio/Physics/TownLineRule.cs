@@ -34,6 +34,9 @@ public sealed record TownLine(int Id, bool Whole, bool Told, IReadOnlyList<strin
     /// <summary>The number of the faction that held it when last looked at, or -1.</summary>
     public int Owner { get; init; } = -1;
     public TownLineVoice? Voice { get; init; }
+    // Both since Radio 0.214.0: what its strip of years shows.
+    public IReadOnlyList<TownLineDid> Did { get; init; } = Array.Empty<TownLineDid>();
+    public TownLineCurve? Curve { get; init; }
 }
 
 /// <summary>
@@ -62,6 +65,8 @@ public static class TownLineRule
         if (town.Wish.Length > 0) text.Append("; wish ").Append(Short(town.Wish, PartPrefix));
         if (town.Owner >= 0) text.Append("; of ").Append(Number(town.Owner));
         if (town.Voice is { } voice) text.Append("; voice ").Append(voice.How).Append(' ').Append(Number(voice.Day)).Append(voice.Met ? "* " : " ").Append(Clean(voice.Name));
+        if (town.Did.Count > 0) text.Append("; did ").Append(TownYearsRule.Write(town.Did));
+        if (town.Curve is { Shares.Count: > 0 } curve) text.Append("; curve ").Append(TownYearsRule.Write(curve));
         if (town.Past != null)
             text.Append("; past ").Append(string.Join(", ", town.Past.Select(static each =>
                 each.Year.ToString(CultureInfo.InvariantCulture) + (each.Told ? "* " : " ") + Short(each.Name, EventPrefix) + " " + each.Wording.ToString(CultureInfo.InvariantCulture)
@@ -84,6 +89,8 @@ public static class TownLineRule
         int saved = 0, savedOn = -1, helped = 0, owner = -1;
         string wish = "";
         TownLineVoice? voice = null;
+        List<TownLineDid>? did = null;
+        TownLineCurve? curve = null;
         foreach (string field in fields.Skip(1))
         {
             int space = field.IndexOf(' ');
@@ -108,10 +115,13 @@ public static class TownLineRule
                     string[] said = rest.Split(' ', 3, StringSplitOptions.RemoveEmptyEntries);
                     if (said.Length >= 2 && Number(said[1].TrimEnd('*'), out int day)) voice = new TownLineVoice(said[0], day, said[1].EndsWith('*'), said.Length > 2 ? said[2] : "");
                     break;
+                case "did": did = TownYearsRule.Read(rest); break;
+                case "curve": curve = TownYearsRule.ReadCurve(rest); break;
                 case "past": past = rest.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).Select(Event).Where(static each => each != null).Select(static each => each!.Value).ToList(); break;
             }
         }
-        return new TownLine(id, whole, told, has, heard, past) { Given = given, Full = full, Down = down, Saved = saved, SavedOn = savedOn, Helped = helped, Wish = wish, Owner = owner, Voice = voice };
+        return new TownLine(id, whole, told, has, heard, past) { Given = given, Full = full, Down = down, Saved = saved, SavedOn = savedOn, Helped = helped, Wish = wish, Owner = owner, Voice = voice,
+            Did = did ?? new List<TownLineDid>(), Curve = curve };
     }
 
     static TownLineDown? Silent(string text) =>
@@ -139,5 +149,9 @@ public static class TownLineRule
 
     static string Full(string name, string prefix) => name.StartsWith('=') ? name[1..] : prefix + name;
 
-    static string Clean(string person) => person.Replace(';', ' ').Replace(',', ' ').Trim();
+    internal static string ShortPart(string name) => Short(name, PartPrefix);
+
+    internal static string FullPart(string name) => Full(name, PartPrefix);
+
+    internal static string Clean(string person) => person.Replace(';', ' ').Replace(',', ' ').Trim();
 }

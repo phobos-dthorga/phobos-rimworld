@@ -52,6 +52,7 @@
       "on a town's tab": [{"key": "ui.what-is-new", "variant": "town"}]
     }},
     "1805": [{"key": "radio.sky-war-news", "variant": "road"}],
+    "1810": [{"key": "radio.town-years", "expect": {"marks": ">= 1"}}],
     "1774": ["radio.enemy-radar-shadowed"],
     "1775": ["radio.enemy-radar-heard"],
     "1777": ["radio.own-battery-mistake"],

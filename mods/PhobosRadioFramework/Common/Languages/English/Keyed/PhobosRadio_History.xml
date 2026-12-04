@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- How things went over time (docs/development/history-views.md). {DATE} is a day, {TIME} how long. -->
+  <PhobosRadio_Ago>{TIME} ago</PhobosRadio_Ago>
+
+  <!-- A town's years, on its Radio tab (Radio 0.214.0) -->
+  <PhobosRadioTown_YearsTitle>What you know of its years</PhobosRadioTown_YearsTitle>
+  <PhobosRadioTown_YearsSilent>Silent</PhobosRadioTown_YearsSilent>
+  <PhobosRadioTown_YearsSets>Radios</PhobosRadioTown_YearsSets>
+  <PhobosRadioTown_YearsOwners>Owners</PhobosRadioTown_YearsOwners>
+  <PhobosRadioTown_YearsStruck>From the air</PhobosRadioTown_YearsStruck>
+  <PhobosRadioTown_YearsYours>From you</PhobosRadioTown_YearsYours>
+  <PhobosRadioTown_YearsSavings>Savings</PhobosRadioTown_YearsSavings>
+  <PhobosRadioTown_YearsSavingsTip>How far along they were with what they saved for. It rises with gifts and trade, and drops when they buy something.</PhobosRadioTown_YearsSavingsTip>
+  <PhobosRadioTown_YearsSaved>{DATE}: {ALONG}</PhobosRadioTown_YearsSaved>
+  <PhobosRadioTown_DidSilent>{PART} silent for {TIME}
+{DATE} to {UNTIL}</PhobosRadioTown_DidSilent>
+  <PhobosRadioTown_DidSilentStill>{PART} silent since {DATE}</PhobosRadioTown_DidSilentStill>
+  <PhobosRadioTown_DidBought>They bought the {SET} by themselves
+{DATE}</PhobosRadioTown_DidBought>
+  <PhobosRadioTown_DidHelped>They bought the {SET} with your help
+{DATE}</PhobosRadioTown_DidHelped>
+  <PhobosRadioTown_DidGiven>The {SET} came from you
+{DATE}</PhobosRadioTown_DidGiven>
+  <PhobosRadioTown_DidTaken>New owners took the {SET} away
+{DATE}</PhobosRadioTown_DidTaken>
+  <PhobosRadioTown_DidOwners>{WHO} hold it from here on
+{DATE}</PhobosRadioTown_DidOwners>
+  <PhobosRadioTown_DidStruck>Something of {WHO} came down on it
+{DATE}</PhobosRadioTown_DidStruck>
+  <PhobosRadioTown_DidGift>You gave them {SILVER} silver's worth
+{DATE}</PhobosRadioTown_DidGift>
+  <PhobosRadioTown_DidTrade>Your trade with them put {SILVER} silver towards their radio
+{DATE}</PhobosRadioTown_DidTrade>
+  <PhobosRadioTown_DidMended>{WHO} helped to put their radio right
+{DATE}</PhobosRadioTown_DidMended>
+</LanguageData>
