@@ -20,7 +20,7 @@ public sealed class RadioEndpoint
     public float AntennaGainDbi { get; }
     public IReadOnlyList<FeedSegment> Feedline { get; }
     /// <summary>What the station sends into its cable, after any amplifier in its run (Radio 0.5.0).</summary>
-    public float TransmitPowerWatts { get; }
+    public float TransmitPowerWatts { get; init; }
     /// <summary>What the amplifiers in its run cost on receive, switched out of the line, in dB (Radio 0.5.0).</summary>
     public float ReceiveThroughAmplifiersDb { get; }
     public float NoiseFigureDb { get; }
@@ -72,8 +72,14 @@ public sealed class RadioEndpoint
     /// Its antenna's gain on a band toward a bearing (degrees clockwise from north), in dBi (Radio 0.109.0): a beam's pattern off where it points
     /// (<see cref="Physics.BeamRule.GainDbi"/>), with its forward gain the antenna's own; every other antenna's gain alike every way.
     /// </summary>
-    public float GainToward(BandDef band, double bearing) => Beam == null || Steered ? GainOn(band)
+    public float GainToward(BandDef band, double bearing) => Beam == null || Steered ? LinkBeam?.GainToward(band, bearing, GainOn(band), TunedDb) ?? GainOn(band)
         : (float)Physics.BeamRule.GainDbi(GainOn(band), Beam.Bearing, bearing, BeamWidthDegrees, FrontToBackDb);
+
+    /// <summary>A small beam beside its antenna, aimed at one place (Radio 0.187.0, RU2); null for none.</summary>
+    public CompLinkBeam? LinkBeam { get; init; }
+
+    /// <summary>Whether it hears some ways better than others along the ground.</summary>
+    public bool Directional => Beam != null || LinkBeam != null;
 
     /// <summary>
     /// How its antenna hears what stands above it, on VHF and up (Radio 0.155.0; <see cref="SkyAntennas"/>): a radio worn or carried is tilted by whoever
@@ -309,6 +315,7 @@ public sealed class RadioEndpoint
         {
             Horizontal = figures.Horizontal, GainByBand = GainsByBand(figures, bands), OverheadDb = figures.OverheadDb,
             MatchLossByBand = MatchLossesByBand(station, antenna, bands, feedline, figures.TunerAtAntenna), AntennaNoiseExtraDb = figures.NoiseExtraDb,
+            LinkBeam = antenna.parent.TryGetComp<CompLinkBeam>() is { Works: true } aimed ? aimed : null,
             Beam = antenna.parent.TryGetComp<CompYagi>(), BeamWidthDegrees = figures.BeamWidthDegrees, FrontToBackDb = figures.FrontToBackDb,
             SkyGainDbi = skyGain, SkyGainByBand = antenna.Props.skyGainByBand.Count > 0 ? antenna.Props.skyGainByBand : null, SkyEdgeLossDb = antenna.Props.skyEdgeLossDb, Circular = antenna.Props.LooksUp, LooksUp = skyGain != null,
             // One that looks up and cannot (no power, a roof over it) hears the sky by its sides, as it hears along the ground.

@@ -177,6 +177,8 @@ the longer head's picture on the comp (`longHeadTexPath`, `longHeadWidthCells`, 
 a long wire across its top, so a taller mast makes it stronger. **The Upgrades window says what any of them does by the sky** by itself.
 **More figures for stations (0.186.0)**: `speechProcessorDb` is taken off what the other end needs to follow this one's speech; `diversityDb` off what this one needs, where the sky carries the signal and two of its
 antennas work the band; `harmonicFilter` 1, on an amplifier or a station, keeps its signal out of televisions; `standbySteadyWatts` is D'thorga Framework's, a source that never rests.
+**The link beam (0.187.0)**: `linkBeamDbi` on an antenna with `Phobos.Radio.CompProperties_LinkBeam`, which has the beam's `halfPowerWidthDegrees` and `frontToBackDb`, and its sixteen pictures in
+`texFolder` (00 north, then round by east), `drawCells` across and `heightCells` up (`raisedHeightCells` once `heightMetres` is above the antenna's own).
 `Common/Defs/Radio/Upgrades.xml` has ours.
 
 ## Microwave dishes and bands
@@ -188,7 +190,11 @@ From 0.151.0. Both are XML only; `Phobos.Radio.Services.Backbone` finds them by 
   24 GHz (above that the 24 GHz figures are used).
 - **A dish** is a building with `Phobos.Radio.CompProperties_MicrowaveDish`: `diameterMetres` (its gain on every band follows), `heightMetres` (its own mount's; on a mast or a
   post theirs counts), and `headTexPath`, `headDrawSize` and `headOffset` for the turning head, drawn facing north. It must have a `minifiedDef`, as caravans carry it packed.
-- **A place away from a map** that holds dishes implements `Phobos.Radio.Services.IDishSite`.
+- **A dish's upgrades** (0.187.0) are the framework's, on a dish with `CompProperties_PhobosBuildingUpgrades`: `heightMetres` (at home only; the head then turns at `towerHeadOffset`), `microwaveWatts`
+  in place of every ordinary band's own power, and `scatterSet` 1, which lets it work a band with `scatter`.
+- **A band past the horizon** (0.187.0) is a band with `microwaveRadio` and `<scatter>true</scatter>`. Its loss is the better of the direct way and ITU-R P.617-6's, both dishes need a `scatterSet`,
+  and a dish at home draws `scatterDrawWatts` more while a link is set to it.
+- **A place away from a map** that holds dishes implements `Phobos.Radio.Services.IDishSite`. Since 0.187.0 `TakeDish` takes the packed dish itself, and `PowersScatter` says whether it can run a troposcatter set.
 - **The figures** are in `RadioRulesDef`: `backboneMaxHops` (12), `backboneRainMmPerRainRate` (25), `backboneRainCellKm` (10), `backboneAimHours` (1), `backboneRefitHours` (4) and
   `backboneDishesPerMast` (4).
 - **A jammer that names no bands leaves microwave bands alone**, and no machine noise is counted on them.

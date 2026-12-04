@@ -896,6 +896,7 @@ Both ends send 0.1 W and have a 6 dB receiver; 8 dB over the noise is needed, an
 - **Its pictures** (the owner's picks of 3 Dec 2026 on the Picks page; shipped in 0.152.0). Of the stand: try 1, with "Maybe we can use both as two types of differing dishes?", so
   try 1 stands under the 60 cm dish and try 2 under the 1.2 m one [O]. The dish itself: try 1, the only one made before the paid credit ran out. Their Defs are in
   `mods/PhobosRadioFramework/Backbone/`, loaded since then.
+- **Since Radio 0.187.0** a dish takes upgrades: a tower, a one-watt radio and, on the large one, a troposcatter set for links past the horizon ([slice 4 of the upgrades](radio-upgrades-review.md#slice-4-as-built-radio-01870)).
 - **What a next user of it needs** (slices 5 and 6): `Backbone.Fastest` gives a way between two places and its slowest link's speed; `BackboneLink.CarriesUntil` lights its beams.
 
 ## Slice 5, as built (Radio Framework 0.153.0, 3 Dec 2026)

@@ -110,7 +110,7 @@ public class Window_Backbone : Window
         Widgets.DrawBoxSolid(card, new Color(1f, 1f, 1f, 0.03f));
         PhobosRows.Edge(card, PhobosWidgets.Off);
         using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft))
-            Widgets.Label(new Rect(12f, y, width - 200f, FreeHeight), "PhobosRadioMw_FreeDish".Translate(dish.Kind.LabelCap.Named("DISH"),
+            Widgets.Label(new Rect(12f, y, width - 200f, FreeHeight), "PhobosRadioMw_FreeDish".Translate(dish.Name.Named("DISH"),
                 dish.Figures.diameterMetres.ToString("0.#").Named("METRES")));
         var aim = new Rect(width - 168f, y + (FreeHeight - ButtonHeight) / 2f, 160f, ButtonHeight);
         if (Widgets.ButtonText(aim, "PhobosRadioMw_Aim".Translate())) Find.WindowStack.Add(new FloatMenu(AimOptions(dish)));
@@ -147,7 +147,7 @@ public class Window_Backbone : Window
         float x = 12f;
         using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft, new Color(1f, 0.85f, 0.5f)))
         {
-            string title = "PhobosRadioMw_CardTitle".Translate(link.Other(place).Label.Named("PLACE"), link.band!.LabelCap.Named("BAND"), dish.Kind.LabelCap.Named("DISH")).Resolve();
+            string title = "PhobosRadioMw_CardTitle".Translate(link.Other(place).Label.Named("PLACE"), link.band!.LabelCap.Named("BAND"), dish.Name.Named("DISH")).Resolve();
             Widgets.Label(new Rect(x, y, 520f, HeaderHeight), title.Truncate(520f));
             x += Mathf.Min(520f, Text.CalcSize(title).x) + 12f;
         }
@@ -220,8 +220,7 @@ public class Window_Backbone : Window
     {
         var options = new List<FloatMenuOption>();
         if (link.a.place == null || link.b.place == null || link.a.kind == null || link.b.kind == null) return options;
-        var from = new BackboneDish(link.a.place, link.a.building, link.a.kind, link);
-        var to = new BackboneDish(link.b.place, link.b.building, link.b.kind, link);
+        BackboneDish from = Backbone.DishAt(link.a, link), to = Backbone.DishAt(link.b, link);
         foreach (BandDef band in Backbone.Bands)
         {
             if (band == link.band)
@@ -229,6 +228,8 @@ public class Window_Backbone : Window
                 options.Add(new FloatMenuOption("PhobosRadioMw_BandNow".Translate(band.LabelCap.Named("BAND")), null));
                 continue;
             }
+            // Troposcatter is named once either dish has a set for it.
+            if (band.scatter && !from.Fit.Scatter && !to.Fit.Scatter) continue;
             BackbonePrediction would = Backbone.Predict(from, to, band);
             options.Add(would.State == BackboneState.Up
                 ? new FloatMenuOption("PhobosRadioMw_BandWould".Translate(band.LabelCap.Named("BAND"), BackboneText.Speed(would.DryBps).Named("DRY"),

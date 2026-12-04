@@ -3,6 +3,12 @@
   "doc": "docs/development/in-game-test-pass.md",
   "game": "rimworld",
   "rows": {
+    "1263": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeLinkBeam"}],
+    "1264": [{"key": "radio.link-beam", "expect": {"moreDb": "> 0"}}],
+    "1265": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeDishTower"}],
+    "1267": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeDishRadio"}],
+    "1268": [{"key": "radio.backbone-link", "variant": "PhobosRadio_Microwave4Scatter", "expect": {"megabitsPerSecond": "> 0"}}],
+    "1269": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeTroposcatter"}],
     "1255": [{"key": "framework.standby-battery.steady", "variant": "alone"}],
     "1256": [{"key": "framework.standby-battery.steady", "variant": "with battery"}],
     "1259": [{"key": "radio.speech-processor", "expect": {"helpDb": "= 3"}}],

@@ -24,6 +24,23 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.187.0] - 2026-12-04 - Draft
+
+Beams and dishes: four upgrades for the mast and the microwave dishes. Every figure not sourced in the docs is authored. Not yet tested in game. **No setting is new or changed.**
+
+### Added
+
+- **A link beam for the mast**: a small beam clamped under the antenna and aimed once, with its own button, at one far place. Along that way the mast sends and hears several times as strongly; every other way it is as it was. It is drawn on
+  the mast, pointing where you aimed it.
+- **A dish tower for both microwave dishes**: the dish stands 20 m up and sees farther over the planet's curve and over hills. The Upgrades window says how far, here.
+- **A one-watt radio for both microwave dishes**: ten times as strong on every band, for rain and for long links. It goes with the dish to a relay mast or post.
+- **A troposcatter set for the large microwave dish**: a link past the horizon with no relay between, about 120 world tiles on flat ground, at up to 6 megabits a second. Both dishes need a set. Hills weaken it and do not stop it. It draws 1,000
+  W more while aimed that way, and works from homes and relay posts, not relay masts. The link sheet draws the beam meeting high in the air.
+
+### Changed
+
+- **The microwave windows name what is fitted to a dish**, as two of a kind may now differ. Of several at a mast or a post, the best fitted serves a link first.
+
 ## [0.186.0] - 2026-12-04 - Draft
 
 Four upgrades for stations and amplifiers. **Needs D'thorga Framework 0.440.0.** Every figure is authored and labelled in the docs. Not yet tested in game. **No setting is new or changed.**

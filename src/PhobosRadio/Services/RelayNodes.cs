@@ -409,12 +409,8 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
     public BackboneState? DishFault => Works ? null : BackboneState.WornOut;
     public void AddDish(Thing packed) => DishesHeld.TryAdd(packed, canMergeWithExistingStacks: false);
 
-    public Thing? TakeDish(ThingDef kind)
-    {
-        Thing? packed = DishesHeld.FirstOrDefault(thing => Backbone.KindOf(thing) == kind);
-        if (packed != null) DishesHeld.Remove(packed);
-        return packed;
-    }
+    public Thing? TakeDish(Thing packed) => DishesHeld.Remove(packed) ? packed : null;
+    public bool PowersScatter => false;
     /// <summary>How sound the mast is, 1 new (Radio 0.37.0): it wears in the weather while the losses setting is on.</summary>
     float condition = 1f;
     /// <summary>Components a convoy spends to service it (authored).</summary>

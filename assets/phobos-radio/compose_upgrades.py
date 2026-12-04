@@ -1,5 +1,6 @@
 """What fitted upgrades look like on the radio's antennas (Radio 0.167.0; docs/development/radio-upgrades-review.md): a taller mast, a longer collinear, the
-aviation and marine antennas, a preamplifier's box, a taller ground-plane, more radials and a five-element beam. The owner, 3 Dec 2026, of a tower
+aviation and marine antennas, a preamplifier's box, a taller ground-plane, more radials and a five-element beam. Radio 0.187.0 adds the mast's link beam, one
+picture for each way it points, the microwave dishes' tower and the troposcatter set's cabinet. The owner, 3 Dec 2026, of a tower
 offered on an antenna that showed none: "The tower and any like it should resemble visually what the upgrades can offer and vice versa."
 
 Nothing is generated: every picture is put together from our own shipped pictures, which are the owner's picks, with thin wires and arms drawn by script.
@@ -12,7 +13,7 @@ import math
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
 THINGS = ROOT / "mods" / "PhobosRadioFramework" / "Common" / "Textures" / "Phobos" / "Radio" / "Things"
@@ -194,6 +195,105 @@ def long_beam():
     return out
 
 
+def link_beam(sixteenth):
+    """A small five-element beam clamped to a mast, pointing a sixteenth of a turn from north by east (Radio 0.187.0). Its elements stand upright and get
+    shorter forward. Straight up or down the picture they would hide each other, so there it is turned a little."""
+    k = 4
+    big = Image.new("RGBA", (256 * k, 256 * k))
+    draw = ImageDraw.Draw(big)
+    turn = math.radians({0: 14, 8: 166}.get(sixteenth, sixteenth * 22.5))
+    across, up = math.sin(turn), -0.8 * math.cos(turn)
+    at = lambda along: (128 * k + along * across * k, 128 * k + along * up * k)
+
+    def stick(points, width):
+        draw.line(points, fill=STEEL_DARK, width=round((width + 2.4) * k))
+        draw.line(points, fill=STEEL_LIGHT, width=round(width * k))
+
+    elements = [(10, 33), (34, 30), (54, 27.5), (77, 26), (102, 24.5)]
+    order = sorted(elements, key=lambda one: at(one[0])[1])     # the farthest up the picture first
+    boom = [at(0), at(106)]
+    if up > 0:
+        stick(boom, 3.4)
+    for along, half in order:
+        x, y = at(along)
+        stick([(x, y - half * k), (x, y + half * k)], 2.8)
+    if up <= 0:
+        stick(boom, 3.4)
+    r = 5 * k       # the clamp
+    draw.rounded_rectangle((128 * k - r, 128 * k - r, 128 * k + r, 128 * k + r), radius=2 * k, fill=STEEL, outline=STEEL_DARK, width=round(1.4 * k))
+    return big.resize((256, 256), Image.LANCZOS)
+
+
+# The dish's tower (Radio 0.187.0): our lattice tower without its pulley, at this many of its pixels to ours.
+TOWER_CUT, TOWER_SCALE = 143, 0.72
+
+
+def cable(size, points):
+    """A cable laid along smooth turns, over a clear picture."""
+    k, dots = 4, []
+    for i in range(41):
+        t, left = i / 40, list(points)
+        while len(left) > 1:
+            left = [(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) for a, b in zip(left, left[1:])]
+        dots.append((left[0][0] * k, left[0][1] * k))
+    big = Image.new("RGBA", (size[0] * k, size[1] * k))
+    draw = ImageDraw.Draw(big)
+    for fill, r in ((STEEL_DARK, 4 * k), (GUY, 2 * k)):
+        for x, y in dots:
+            draw.ellipse((x - r, y - r, x + r, y + r), fill=fill)
+        draw.line(dots, fill=fill, width=2 * r)
+    return big.resize(size, Image.LANCZOS)
+
+
+def bare_pad(name, cells, clean, box, rim):
+    """A dish's pad at 128 pixels a cell with its tripod painted out: the concrete of a clean part of it (a box, in its own pixels) laid over everything
+    inside its rim, mirrored there and back so no seam shows, and its control box kept."""
+    pad = load(name)
+    patch, tiled = pad.crop(clean), Image.new("RGBA", pad.size)
+    for row in range(pad.height // patch.height + 1):
+        for column in range(pad.width // patch.width + 1):
+            piece = patch.transpose(Image.FLIP_TOP_BOTTOM) if row % 2 else patch
+            piece = piece.transpose(Image.FLIP_LEFT_RIGHT) if column % 2 else piece
+            tiled.paste(piece, (column * patch.width, row * patch.height))
+    inside = pad.getchannel("A").point(lambda a: 255 if a > 250 else 0).filter(ImageFilter.MinFilter(2 * rim + 1)).filter(ImageFilter.GaussianBlur(0.8))
+    out = Image.composite(tiled, pad, inside)
+    out.paste(pad.crop(box), box[:2])
+    return out.resize((round(cells * CELL), round(cells * CELL)), Image.LANCZOS)
+
+
+def dish_tower(name, cells, clean, box, rim):
+    """A dish's pad with a lattice tower in its middle and the dish's own hub on top; how far over the pad's middle the hub is, in pixels, comes with it."""
+    pad = bare_pad(name, cells, clean, box, rim)
+    tower = load("HfParts/HfMastLattice")
+    tower = tower.crop((0, TOWER_CUT, tower.width, tower.height))
+    tower = tower.resize((round(tower.width * TOWER_SCALE), round(tower.height * TOWER_SCALE)), Image.LANCZOS)
+    hub = load("Microwave/DishBase").crop((88, 85, 168, 165))
+    round_hub = Image.new("L", (320, 320))
+    ImageDraw.Draw(round_hub).ellipse((2, 2, 317, 317), fill=255)
+    hub.putalpha(round_hub.resize((80, 80), Image.LANCZOS))
+    foot = round(0.42 * CELL)                       # the footing's front edge, below the pad's middle
+    head = tower.height - foot - 6                  # the hub's middle, over it
+    middle = head + 46
+    out = Image.new("RGBA", (pad.width, middle + pad.height // 2))
+    out.alpha_composite(pad, (0, middle - pad.height // 2))
+    # The cable from the control box goes under the tower's foot.
+    scale, top = pad.width / 256, middle - pad.height // 2
+    start = (box[2] * scale - 4, (box[1] + box[3]) / 2 * scale + top)
+    out.alpha_composite(cable(out.size, [start, (start[0] + 26, start[1]), (out.width // 2 - 10, start[1]), (out.width // 2 - 10, middle + foot - 20)]))
+    out.alpha_composite(tower, ((out.width - tower.width) // 2, middle + foot - tower.height))
+    out.alpha_composite(hub, (out.width // 2 - 40, 6))
+    print(f"{name}: the hub is {head / CELL:.3f} cells over the middle; draw {out.width / CELL:g} by {out.height / CELL:g}, "
+          f"moved up {(middle - out.height / 2) / CELL:.4f}")
+    return out
+
+
+def scatter_cabinet():
+    """The troposcatter set's cabinet at the free corner of the large dish's pad: our large amplifier's own picture, and its cable to the hub."""
+    out = cable((384, 384), [(304, 246), (304, 218), (280, 210), (242, 210)])
+    out.alpha_composite(load("HeavyLinearAmplifier").crop((8, 0, 120, 128)).resize((98, 112), Image.LANCZOS), (255, 238))
+    return out
+
+
 def build():
     mast = load("Mast")
     longer = longer_collinear(mast)
@@ -209,6 +309,11 @@ def build():
         "WhipPreamp": (preamp((96, 148, (192, 288)), 26), "HfParts/HfFeed"),
         "VerticalRadials": (radials(36, 2.2), None),
         "HfParts/HfYagiHeadLong": (long_beam(), "HfParts/HfYagiHead"),
+        **{f"MastLinkBeam/{i:02}": (link_beam(i), None) for i in range(16)},
+        "Microwave/DishTower": (dish_tower("Microwave/DishBase", 2, (166, 46, 212, 116), (57, 192, 111, 236), 10), "Microwave/DishBase.png`, `HfParts/HfMastLattice"),
+        "Microwave/DishTowerLarge": (dish_tower("Microwave/DishBaseLarge", 3, (186, 108, 226, 196), (33, 150, 84, 209), 14),
+                                     "Microwave/DishBaseLarge.png`, `Microwave/DishBase.png`, `HfParts/HfMastLattice"),
+        "Microwave/DishScatterCabinet": (scatter_cabinet(), "HeavyLinearAmplifier"),
     }
 
 
@@ -231,8 +336,9 @@ def main():
                 "with the thin arms and wires drawn by script. Nothing new was generated.")
         record = art_paths.record_path(target.with_suffix(".record.md"))
         record.parent.mkdir(parents=True, exist_ok=True)
+        since = "0.187.0" if name.startswith(("MastLinkBeam", "Microwave")) else "0.167.0"
         digest = hashlib.sha256(target.read_bytes()).hexdigest()
-        record.write_text(f"# {target.stem}\n\n{made} Made by `assets/phobos-radio/compose_upgrades.py` (Radio 0.167.0), for the look of a fitted upgrade.\n\n"
+        record.write_text(f"# {target.stem}\n\n{made} Made by `assets/phobos-radio/compose_upgrades.py` (Radio {since}), for the look of a fitted upgrade.\n\n"
                           f"- `{target.name}`: SHA-256 `{digest}`\n", encoding="utf-8", newline="\n")
 
 

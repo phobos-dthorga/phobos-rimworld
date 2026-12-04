@@ -81,7 +81,7 @@ public sealed class WorldLinkPath
         if (!edge.Any) return;
         EdgeIndex = edge.Index;
         EdgeFromAMetres = Metres * (edge.Index + 1) / (Ground.Count + 1);
-        if (Link != null && !OverHorizon) TerrainLossDb = Blocking.LossDb(Link.Band);
+        if (Link is { Scatter: null } && !OverHorizon) TerrainLossDb = Blocking.LossDb(Link.Band);
     }
 
     public static WorldLinkPath For(RelayNode a, RelayNode b, RadioRulesDef rules, ModeDef? mode = null) => new(a, b, rules, mode);

@@ -45,6 +45,8 @@ public static class BackboneText
         BackboneState.Ground => "PhobosRadioMw_ReasonGround".Translate(),
         BackboneState.Rain => "PhobosRadioMw_ReasonRain".Translate(),
         BackboneState.Weak => "PhobosRadioMw_ReasonWeak".Translate(),
+        BackboneState.NoSet => "PhobosRadioMw_ReasonNoSet".Translate(),
+        BackboneState.NoSetPower => "PhobosRadioMw_ReasonNoSetPower".Translate(),
         _ => "PhobosRadioMw_ReasonNone".Translate(),
     }).Resolve();
 
@@ -135,8 +137,8 @@ public static class BackboneButtons
             defaultDesc = "PhobosRadioMw_TakeDownDesc".Translate(place.LabelCap.Named("PLACE")),
             icon = BackboneTextures.TakeDown,
             action = () => Find.WindowStack.Add(new FloatMenu(dishes.Select(dish => new FloatMenuOption(dish.Link == null
-                    ? "PhobosRadioMw_TakeDownFree".Translate(dish.Kind.LabelCap.Named("DISH")).Resolve()
-                    : "PhobosRadioMw_TakeDownAimed".Translate(dish.Kind.LabelCap.Named("DISH"), dish.Link.Other(place).Label.Named("PLACE")).Resolve(),
+                    ? "PhobosRadioMw_TakeDownFree".Translate(dish.Name.Named("DISH")).Resolve()
+                    : "PhobosRadioMw_TakeDownAimed".Translate(dish.Name.Named("DISH"), dish.Link.Other(place).Label.Named("PLACE")).Resolve(),
                 () => Backbone.TakeDown(caravan, site, dish))).ToList())),
         };
     }

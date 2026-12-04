@@ -42,6 +42,11 @@ public static class WorldPathProfile
         // Where each tile on the way stands, and how high its ground is drawn: the planet's bulge there, then its hills.
         float highest = Mathf.Max((float)path.HeightAMetres, (float)path.HeightBMetres);
         for (int i = 0; i < between; i++) highest = Mathf.Max(highest, (float)(Bulge(path, i) + path.Ground[i]));
+        // Radio 0.187.0: past the horizon by the air, the two beams meet high over the middle of the way.
+        ScatterGeometry? round = path.Link?.Scatter?.Geometry;
+        double roundAt = round is { } met && path.Metres > 0 ? met.FromAMetres / path.Metres : 0.0;
+        double roundUp = round is { } over ? path.HeightAMetres + (path.HeightBMetres - path.HeightAMetres) * roundAt + over.OverLineMetres : 0.0;
+        highest = Mathf.Max(highest, (float)roundUp);
         float topMetres = Mathf.Max(MinScaleMetres, highest * 1.15f);
         float Y(double metres) => plot.yMax - Mathf.Clamp01((float)metres / topMetres) * plot.height;
         float X(double fraction) => plot.x + (float)fraction * plot.width;
@@ -76,7 +81,21 @@ public static class WorldPathProfile
         // The two ends on their own high ground, then the line between the aerials.
         Vector2 topA = End(X(0), plot, Y, path.A.Airborne ? 0 : path.A.SiteMetres, path.HeightAMetres, slot, path.A.Airborne);
         Vector2 topB = End(X(1), plot, Y, path.B.Airborne ? 0 : path.B.SiteMetres, path.HeightBMetres, slot, path.B.Airborne);
-        Widgets.DrawLine(topA, topB, RadioPathView.OutcomeColor(path.Outcome), 2f);
+        if (round is { } crossing)
+        {
+            var top = new Vector2(X(roundAt), Y(roundUp));
+            Widgets.DrawLine(topA, top, RadioPathView.OutcomeColor(path.Outcome), 2f);
+            Widgets.DrawLine(top, topB, RadioPathView.OutcomeColor(path.Outcome), 2f);
+            string high = "PhobosRadioMw_ProfileScatter".Translate(crossing.HeightMetres.ToString("0").Named("METRES"));
+            float wide = Text.CalcSize(high).x + 6f;
+            var label = new Rect(Mathf.Clamp(top.x - wide / 2f, plot.x, plot.xMax - wide), Mathf.Min(top.y + 6f, plot.yMax - 18f), wide, 16f);
+            Text.Anchor = TextAnchor.UpperCenter;
+            Widgets.DrawBoxSolid(label, new Color(0f, 0f, 0f, 0.6f));
+            GUI.color = Muted;
+            Widgets.Label(label, high);
+            GUI.color = Color.white;
+        }
+        else Widgets.DrawLine(topA, topB, RadioPathView.OutcomeColor(path.Outcome), 2f);
 
         if (depth == DisplayMode.Engineer && path.EdgeIndex >= 0 && path.TerrainLossDb > 0)
         {
@@ -160,6 +179,7 @@ public static class WorldLinkText
     {
         if (path.Sky is { } sky && double.IsInfinity(path.Metres)) return OutOfSight(path, sky, rules);
         if (path.Link == null) return "PhobosRadioWorld_ReasonBands".Translate();
+        if (path.Link.Scatter != null) return (path.Link.MarginDb >= 0 ? "PhobosRadioMw_ScatterWay" : "PhobosRadioMw_ScatterWeak").Translate().Resolve();
         // Radio 0.151.0: a microwave link carries data with any signal to spare at all, and rain may be what is in its way.
         if (path.Link.Band.Microwave && !path.OverHorizon)
         {

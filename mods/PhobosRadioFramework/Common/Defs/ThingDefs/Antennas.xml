@@ -275,6 +275,8 @@
       <li Class="Phobos.Radio.CompProperties_FeedlinePort">
         <pipeNet>PhobosRadio_FeedlineNet</pipeNet>
       </li>
+      <!-- Radio 0.187.0 (RU2): the small beam clamped to it, once that upgrade is fitted. -->
+      <li Class="Phobos.Radio.CompProperties_LinkBeam" />
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
     </comps>
   </ThingDef>

@@ -4,7 +4,8 @@
 cures; [as built](#slice-1-as-built-radio-01640); rows 1093 to 1096, not yet tested). RU10 became a heavier tracking beam of its own ([talking to orbit](radio-orbit-gear.md)).
 **Slice 2 is built in Radio 0.167.0** with the owner's low-band choices ([the low bands](#the-low-bands-and-the-pictures-owner-3-dec-2026), [as built](#slice-2-as-built-radio-01670);
 rows 1105 to 1111, not yet tested). **Slice 3 is built in Radio 0.186.0** (RU19 to RU21 and RU25; [as built](#slice-3-as-built-radio-01860); rows 1255 to 1262, not yet tested), on the owner's
-word of 4 Dec 2026, "Yes please, start on slice 3 and 4". The other slices are not built, and each waits for the owner's word.
+word of 4 Dec 2026, "Yes please, start on slice 3 and 4". **Slice 4 is built in Radio 0.187.0** (RU2, RU12 and RU13; [as built](#slice-4-as-built-radio-01870); rows 1263 to 1270, not yet
+tested). The other slices are not built, and each waits for the owner's word.
 
 **The owner's request**, 3 Dec 2026, on the offer of a noise canceller: "Yes, that would be a good station upgrade though, let's use this opportunity to reassess all upgrades,
 for stations, antennae, RADARs, and what other things remain. I feel for some objects, antennae especially, the upgrades available are not suitable for some in particular and
@@ -18,7 +19,7 @@ unless it says the page itself was opened; **each figure is read at its source b
 
 ## Read this first
 
-- **Slices 1 to 3 are built, and none of it is tested in game.**
+- **Slices 1 to 4 are built, and none of it is tested in game.**
 - **Every row is chosen, and each slice is built when the owner says so** ([build order](#build-order-a-each-slice-on-the-owners-word)).
 - **An upgrade that would be seen on the building is drawn on it**, and one that is not seen is not offered as if it were (the owner, 3 Dec 2026; a shared rule for every game since the same day, `rules/designs.md` in phobos-modkit). New carried things (RU32 to RU34) need pictures, and the paid picture credit has run out, so they wait.
 - **No row puts the player's people or things at risk**, so none needs a setting of its own by the shared rule. Each only adds or helps, except RU17, which changes what a built
@@ -222,7 +223,7 @@ One version a slice, so each can be installed and tested alone.
 | 1, **built** (0.164.0) | RU15 to RU18 | The noise cures: the noise canceller, the notch filter, chokes against machine noise, the terminal's Morse key and second receiver |
 | 2, **built** (0.167.0) | RU1, RU4 to RU7, RU9, and the low bands' two | Antenna fixes: the antenna preamplifier, radial fields, the long wire, the Yagi, capacity hats, fan wires |
 | 3, **built** (0.186.0) | RU19, RU20, RU25, then RU21 | Station and amplifier extras: speech processor, diversity, the harmonic filter; the stations' RTG cell, with the RTG's own record |
-| 4 | RU2, RU12, RU13 (RU10 is built) | Beams and dishes: the link beam, the dishes' tower and radio, troposcatter (after ITU-R P.617 is read) |
+| 4, **built** (0.187.0) | RU2, RU12, RU13 (RU10 was built before) | Beams and dishes: the link beam, the dishes' tower and radio, troposcatter |
 | 5 | RU26 to RU29, RU31, RU23 | Radar: moving-target filter, frequency agility, the watch alarm, the optical tracker, the ready rack, passive radar |
 | 6 | RU3, RU8, RU11, RU14, RU22 | The far future: adaptive array, superconducting coils, cooled preamplifier, laser head, subpersona operator, behind spacer research of their own |
 | Records first | RU30, the RTG building | The over-the-horizon radar and the RTG generator, each a design record with cards of its own |
@@ -320,3 +321,33 @@ With D'thorga Framework 0.440.0. Everything here sits inside a case, so by the s
 | Speech processor | HF station | 5 steel, 1 component | 500, 4 | HF radio |
 | Diversity reception | HF station, after its second transceiver | 10 steel, 2 components | 700, 5 | HF radio |
 | Harmonic filter | Both linear amplifiers, HF station | 10 steel, 1 component | 500, 4 | Linear amplifiers |
+
+## Slice 4 as built (Radio 0.187.0)
+
+What each of these shows from outside is drawn on the building, put together from our own pictures by `assets/phobos-radio/compose_upgrades.py`; nothing was generated. Costs, work and the figures not sourced below are authored [A].
+
+- **RU2, the link beam**: 10.5 dBi toward the place it is aimed at. DK7ZB's five-element beam for 2 m, on a 1.5 m boom, has 10.6 dBi, 51 degrees and 24 dB front to back
+  ([its page](https://www.qsl.net/dk7zb/PVC-Yagis/5-Ele-2m.htm), **read**). **The row said about 9 dB more; it is 7.5 over the mast's own antenna and 4.5 over the longer one** [C: `CompLinkBeam`]. The better of beam and mast
+  counts along each way, so it can only help. Simplified: one gain on VHF and UHF alike, no loss in joining the two, and it works the mast's own bands, not the aviation and marine antennas'.
+  Aimed by the player, at one of the colony's places or any tile, and kept so, even when the mast moves. Aiming is free and at once [A]. Its picture is one of sixteen.
+- **RU12, the tower**: 20 m for 6 or 8, so two small dishes see 37 tiles over flat ground and not 20. Away from home the mast's or the post's height counts, as before. **The radio**: 1 W for 0.1 on the three ordinary
+  bands. It is inside the dish's case and has no picture.
+- **RU13, troposcatter**. The sum is **ITU-R P.617-6 (09/2025), section 4.1, read in full** [C: `TroposcatterRule`]: the loss grows with the angle the wave must turn at, the distance and the frequency, with a penalty for narrow beams.
+  Checked by hand in its test, and against the older method it replaced (about 222 dB for 224, at 4.7 GHz and 250 km over a smooth planet). The horizon at each end is the planet's edge or the highest ground on the way, so **hills raise
+  the angle and cost, and do not block**. The direct way still counts where it loses less.
+  - *The set* [A]: 4.4 to 5 GHz, 2 MHz wide, 100 W, a 3 dB receiver, 1 to 6 Mbit/s. It draws 1,000 W more at home while a link is set to it, whether or not anything crosses.
+  - *The reach* [run]: 120 tiles between two large dishes on flat ground, 130 with towers, on the radio's squeezed kilometre a tile. That is about five times what they see, as with real ones, whose links are 50 to 250 km.
+  - *Simplified*: steady. It is planned for nine hours in ten; the real loss swings 5 to 10 dB through a summer's day and 10 to 15 through the year (P.617-6), and its fast fading is taken as evened out by the set. The air's two world maps are one figure each.
+  - **Homes and relay posts only.** A post's keepers are taken to run a generator, which is not modelled; a relay mast's panel could not give a kilowatt. It leans on the [relays](radio-advice-and-relays.md#relays) for the posts.
+- **Two dishes of a kind can now differ**, and a link away from home names only its dish's kind. So the best fitted serves a link first, and a troposcatter link chooses before the rest [A].
+- **The four questions** for troposcatter: it **lets** two homes be joined with nobody between; it **stops** a hill or a lost relay ending a link; it **changes** where a chain is worth building, as one hop is slow but goes five times as far;
+  **everyone who calls or gets mail** at either end notices.
+- **Cost** [not measured]: the link beam is one bearing when a link is worked out. A troposcatter link walks the ground between its ends once each time it is weighed, which is when something about it changes. The pictures are in the map's mesh, but for a dish's head, which was drawn each frame already.
+- **Risk**: none to people or things, and no setting.
+
+| Upgrade | Fits | Cost | Work and skill | After |
+| --- | --- | --- | --- | --- |
+| Link beam | Mast | 20 steel, 1 component | 900, 5 | Local radio |
+| Dish tower | Both microwave dishes | 120 steel, 1 component | 4,000, 8 | Microwave links |
+| One-watt radio | Both microwave dishes | 10 steel, 3 components | 1,200, 6 | Microwave links |
+| Troposcatter set | Large microwave dish | 60 steel, 8 components, 2 advanced components | 5,000, 8 | High-power amplifiers |

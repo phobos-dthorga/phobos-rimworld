@@ -290,6 +290,9 @@ goes from relay to relay by radio, which takes two channels in and two out, and 
 **Leaned on by far ground stations** ([slice 6, part 1](radio-data-links.md#slice-6-part-1-as-built-radio-framework-01790-4-dec-2026), Radio 0.179.0): a relay mast or post may hold a sky antenna and a
 satellite radio. It needs a microwave way to a home, and for mail nothing of the relay's own radio or channels. Since Radio 0.181.0 calls between such a relay and a satellite go by that antenna and radio, and take a place at the relay as any relayed call does.
 
+**Leaned on by the link beam and troposcatter** ([as built](radio-upgrades-review.md#slice-4-as-built-radio-01870), Radio 0.187.0): a mast's beam at home may be aimed at a relay, which hears it better and needs nothing new; a relay
+post may run a troposcatter dish, and a relay mast may not, for want of power.
+
 **Since 0.175.0 towns' mail and joint research go the same way** ([as built](radio-data-links.md#towns-by-data-radio-as-built-radio-framework-01750-3-dec-2026)).
 
 A relay passes a call on, so two radios that cannot reach each other can still talk. The owner's own examples: Hiddensoul works his

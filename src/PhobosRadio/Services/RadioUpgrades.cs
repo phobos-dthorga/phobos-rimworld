@@ -62,6 +62,12 @@ public static class RadioUpgrades
     public const string DiversityDb = "diversityDb";
     /// <summary>1 when what it sends on harmonics is filtered out, so it spoils no television (Radio 0.186.0, RU25; <see cref="RadioTvi"/>).</summary>
     public const string HarmonicFilter = "harmonicFilter";
+    /// <summary>What a microwave dish's radio sends with, in watts (Radio 0.187.0, RU12), in place of its band's own; never a scatter band's.</summary>
+    public const string MicrowaveWatts = "microwaveWatts";
+    /// <summary>1 when a dish has a troposcatter set (Radio 0.187.0, RU13): it may work a band that scatters past the horizon.</summary>
+    public const string ScatterSet = "scatterSet";
+    /// <summary>The gain of a small beam clamped under an antenna and aimed once at one place, in dBi (Radio 0.187.0, RU2; <see cref="CompLinkBeam"/>).</summary>
+    public const string LinkBeamDbi = "linkBeamDbi";
     /// <summary>The satellite tracking upgrade (Radio 0.105.0): 1 when the station follows a satellite's Doppler shift.</summary>
     public const string DopplerTracking = "dopplerTracking";
     /// <summary>The gain of a preamplifier at an antenna that looks up, in dB (Radio 0.155.0, SG3): what arrives is boosted before the cable weakens it. Its

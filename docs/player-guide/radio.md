@@ -64,7 +64,7 @@ standing orders too. Radar does not pack up.
 | Antenna | Weighs | Upgrades add |
 | --- | --- | --- |
 | Compact ground-plane, full-size ground-plane | 7.5 kg, 12.5 kg | Taller pole 10 kg; antenna preamplifier 6 kg |
-| Mast | 31 kg | Mast extension 20 kg; longer collinear 11 kg; aviation antennas 13 kg; marine antenna 8 kg; antenna preamplifier 6 kg |
+| Mast | 31 kg | Mast extension 20 kg; longer collinear 11 kg; aviation antennas 13 kg; marine antenna 8 kg; antenna preamplifier 6 kg; link beam 11 kg |
 | Trap vertical | 24 kg | Full radial field 20 kg |
 | Wire antennas | 11 kg (12 m inverted V) to 81 kg (160 m dipole) | Telescopic mast 15 kg and lattice tower 101 kg, twice that where there are two; fan wires 3 to 20 kg; the rest 5 to 20 kg each |
 | Yagi beam | 113 kg | Taller tower 61 kg; longer boom 41 kg |
@@ -73,6 +73,7 @@ standing orders too. Radar does not pack up.
 | Sky antenna, large sky antenna | 8 kg, 21 kg | Antenna preamplifier 6 kg |
 | Tracking beam, heavy tracking beam | 52 kg, 124 kg | Antenna preamplifier 6 kg |
 | Satellite dish, bounce array | 136 kg, 166 kg | Antenna preamplifier 6 kg |
+| Microwave dish, large microwave dish | 25 kg, 80 kg | Dish tower 61 kg; one-watt radio 7 kg; troposcatter set 36 kg |
 
 ### Which coax to lay (from 0.157.0)
 
@@ -224,6 +225,15 @@ misses; its little stub antenna works poorly, and its computer makes noise that 
 or mast a few metres away. A **linear amplifier** (up to 100 W) or **heavy linear amplifier** (up to 400 W) joined into the coax
 raises what either station sends, for the antennas whose cable runs through it, and draws power and warms its room while the
 station is sending. The **full-size ground-plane** is a slightly better whip.
+
+**The mast's link beam** (from 0.187.0; 20 steel, 1 component) is a small beam for one far place: a relay, another home, a town you talk to often.
+
+1. Fit it from the mast's **Upgrades**, then press **Aim the link beam** and pick one of your places, or any place on the world map.
+2. Along that way the mast sends and hears **several times as strongly** (7.5 dB; 4.5 with the longer collinear). Every other way it is as it was. **Aim it again whenever you like.**
+
+- **It does nothing until it is aimed.** The mast's pane says where it points, and so does its picture.
+- **It does not bend over the horizon**: where the curve of the planet or high ground is in the way, height helps more.
+- **It is about 50 degrees wide**, so a place 25 degrees off its way still has half of it.
 
 **Channels.** Each station has channels, 25 kHz each, as a trunked radio system does: the desk one, the terminal four. Radios
 share a channel by taking turns, five to a channel for voice. The station's text and **Net** tab say how many are in use and who is
@@ -423,6 +433,26 @@ Nobody needs to power it.
 - **On the world map** each link is a beam: blue at full speed, amber as rain slows it, broken red while it is down. Lights run along it while it carries a call.
 - **Gotcha: a relay mast with dishes on it cannot be taken down** until a caravan takes them off. Raiders who knock a mast down destroy its dishes too.
 - **Gotcha: a dish at home under a roof does nothing.** The alert **Microwave link down** names what to mend.
+
+**Upgrades for the dishes** (from 0.187.0; select one and press **Upgrades**):
+
+| Upgrade | Fits | What it does | Cost |
+| --- | --- | --- | --- |
+| **Dish tower** | Both dishes | Stands it 20 m up. Two small dishes on towers see about **37 tiles** over flat ground, where two without see 20. **Only at home**: on a relay mast or post that place's own height counts | 120 steel, 1 component |
+| **One-watt radio** | Both dishes | Ten times as strong on every band: faster on a long link, and far better in rain. **It helps what this dish sends, so fit one at both ends** | 10 steel, 3 components |
+| **Troposcatter set** (after high-power amplifiers) | Large dish | Works **past the horizon, with nothing between** | 60 steel, 8 components, 2 advanced components |
+
+**Links past the horizon, by troposcatter:**
+
+1. Fit a **troposcatter set** to a large dish at each end. **Both need one.**
+2. Aim them at each other as usual. Where they cannot see each other, the **troposcatter** band is picked by itself.
+
+- **It reaches about 120 world tiles** over flat ground, 130 with towers: five times as far as the same dishes see. Each points just over its horizon, and the air high between them turns a
+  little of the beam down. The **link sheet** draws where they meet.
+- **Hills weaken it and do not stop it.** Choose open ground in front of each dish.
+- **It is slow for microwave**: 1 to 6 Mbit/s. Plenty for calls, mail and a camera.
+- **It draws 1,000 W more** at each home, for as long as a link is set to it.
+- **A relay post can use one; a relay mast cannot**, as it has not the power.
 
 The links carry calls, [what your own homes send each other](#data-between-your-own-homes-from-01530), satellite mail from [a far ground station](#a-far-ground-station-from-01790), and the picture from [a convoy's road camera](#road-cameras-from-01800).
 

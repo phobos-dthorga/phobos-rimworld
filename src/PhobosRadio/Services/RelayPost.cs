@@ -61,7 +61,8 @@ public class Outpost_PhobosRelayPost : Outpost, IGroundSite, IDataRelaySite
     public BackboneState? DishFault => Manned ? null : BackboneState.Unmanned;
     public void AddDish(Thing packed) => AddItem(packed);
 
-    public Thing? TakeDish(ThingDef kind) => PackedDishes.FirstOrDefault(thing => Backbone.KindOf(thing) == kind) is { } packed ? TakeItem(packed) : null;
+    public Thing? TakeDish(Thing packed) => Things.Contains(packed) ? TakeItem(packed) : null;
+    public bool PowersScatter => true;
 
     public override IEnumerable<Gizmo> GetGizmos()
     {

@@ -11,6 +11,9 @@
     Their loss in rain is ITU-R P.838-3's (RadarRule.RainDbPerKm). Widths, speeds, power and receivers are authored: 0.1 W and a 6 dB receiver, as small
     outdoor link units have [unverified]. Each carries at most six bits a second for each hertz, and stays under Shannon's limit at every signal (the Def's
     own check holds it to that).
+
+    Radio 0.187.0 (docs/development/radio-upgrades-review.md, RU12 and RU13; the owner's card of 3 Dec 2026): a taller tower, a stronger radio, and for the large
+    dish a set that scatters its beam off the air, past the horizon.
   -->
 
   <ResearchProjectDef>
@@ -60,6 +63,21 @@
     <centreMHz>24000</centreMHz>
     <channelWidthHz>56000000</channelWidthHz>
     <microwaveRadio>PhobosRadio_Microwave24Unit</microwaveRadio>
+  </Phobos.Radio.BandDef>
+
+  <!-- Troposcatter (RU13). 4,400 to 5,000 MHz is where such sets have long worked [to the agent's knowledge, unverified]; its loss is ITU-R P.617-6's
+       (Phobos.Radio.Physics.TroposcatterRule). Power, width, speeds and the 3 dB receiver are authored. -->
+  <Phobos.Radio.BandDef>
+    <defName>PhobosRadio_Microwave4Scatter</defName>
+    <label>troposcatter (4.7 GHz)</label>
+    <shortLabel>scatter</shortLabel>
+    <description>A strong beam pointed just over the horizon, of which a trace is turned back down by the air high above the middle of the way. Slow beside the other microwave bands, but it needs no line of sight: hills and the curve of the planet only weaken it. Both dishes need a troposcatter set.</description>
+    <lowMHz>4400</lowMHz>
+    <highMHz>5000</highMHz>
+    <centreMHz>4700</centreMHz>
+    <channelWidthHz>2000000</channelWidthHz>
+    <microwaveRadio>PhobosRadio_Microwave4ScatterUnit</microwaveRadio>
+    <scatter>true</scatter>
   </Phobos.Radio.BandDef>
 
   <Phobos.Radio.ModeDef Name="PhobosRadio_MicrowaveModeBase" Abstract="True">
@@ -122,6 +140,24 @@
     </modem>
   </Phobos.Radio.ModeDef>
 
+  <Phobos.Radio.ModeDef ParentName="PhobosRadio_MicrowaveModeBase">
+    <defName>PhobosRadio_MicrowaveScatter4</defName>
+    <label>troposcatter beam</label>
+    <description>Data on a 2 MHz beam scattered off the air, calls among it. Needs a signal about 8 dB above the noise (authored).</description>
+    <bandwidthHz>2000000</bandwidthHz>
+    <modem>
+      <shortfallDb>6</shortfallDb>
+      <topBitsPerSecond>6000000</topBitsPerSecond>
+      <fixedBitsPerSecond>1000000</fixedBitsPerSecond>
+      <steps>
+        <li><snrDb>8</snrDb><bitsPerSecond>1000000</bitsPerSecond></li>
+        <li><snrDb>14</snrDb><bitsPerSecond>2000000</bitsPerSecond></li>
+        <li><snrDb>20</snrDb><bitsPerSecond>4000000</bitsPerSecond></li>
+        <li><snrDb>26</snrDb><bitsPerSecond>6000000</bitsPerSecond></li>
+      </steps>
+    </modem>
+  </Phobos.Radio.ModeDef>
+
   <!-- The radio behind a dish on each band: never on a map, never an item. Its antenna's gain is the dish's, worked out from its size. -->
   <ThingDef Name="PhobosRadio_MicrowaveUnitBase" Abstract="True">
     <thingClass>ThingWithComps</thingClass>
@@ -175,6 +211,20 @@
         <mode>PhobosRadio_MicrowaveBeam24</mode>
         <transmitPowerWatts>0.1</transmitPowerWatts>
         <noiseFigureDb>6</noiseFigureDb>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_MicrowaveUnitBase">
+    <defName>PhobosRadio_Microwave4ScatterUnit</defName>
+    <label>troposcatter radio unit</label>
+    <description>The strong radio of a troposcatter set. It never stands on a map.</description>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands><li>PhobosRadio_Microwave4Scatter</li></bands>
+        <mode>PhobosRadio_MicrowaveScatter4</mode>
+        <transmitPowerWatts>100</transmitPowerWatts>
+        <noiseFigureDb>3</noiseFigureDb>
       </li>
     </comps>
   </ThingDef>
@@ -234,6 +284,20 @@
     </costList>
     <uiIconPath>Phobos/Radio/Things/Microwave/DishIcon</uiIconPath>
     <uiOrder>2090</uiOrder>
+    <!-- Radio 0.187.0: put together from our own pictures (assets/phobos-radio/compose_upgrades.py), 128 pixels a cell. -->
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li>
+            <with><li>PhobosRadio_UpgradeDishTower</li></with>
+            <texPath>Phobos/Radio/Things/Microwave/DishTower</texPath>
+            <drawSize>(2,5.84375)</drawSize>
+            <drawOffset>(0,0,1.9219)</drawOffset>
+            <replaces>true</replaces>
+          </li>
+        </looks>
+      </li>
+    </modExtensions>
     <comps>
       <li Class="CompProperties_Power">
         <compClass>CompPowerTrader</compClass>
@@ -247,7 +311,9 @@
         <headTexPath>Phobos/Radio/Things/Microwave/DishHead</headTexPath>
         <headDrawSize>(1.9,1.9)</headDrawSize>
         <headOffset>(0,0,0.04)</headOffset>
+        <towerHeadOffset>(0,0,4.484)</towerHeadOffset>
       </li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
     </comps>
   </ThingDef>
 
@@ -277,6 +343,26 @@
     </costList>
     <uiIconPath>Phobos/Radio/Things/Microwave/DishLargeIcon</uiIconPath>
     <uiOrder>2095</uiOrder>
+    <!-- Radio 0.187.0: put together from our own pictures (assets/phobos-radio/compose_upgrades.py), 128 pixels a cell. -->
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li>
+            <with><li>PhobosRadio_UpgradeDishTower</li></with>
+            <texPath>Phobos/Radio/Things/Microwave/DishTowerLarge</texPath>
+            <drawSize>(3,6.34375)</drawSize>
+            <drawOffset>(0,0,1.6719)</drawOffset>
+            <replaces>true</replaces>
+          </li>
+          <li>
+            <with><li>PhobosRadio_UpgradeTroposcatter</li></with>
+            <texPath>Phobos/Radio/Things/Microwave/DishScatterCabinet</texPath>
+            <drawSize>(3,3)</drawSize>
+            <drawOffset>(0,0,0)</drawOffset>
+          </li>
+        </looks>
+      </li>
+    </modExtensions>
     <comps>
       <li Class="CompProperties_Power">
         <compClass>CompPowerTrader</compClass>
@@ -290,7 +376,73 @@
         <headTexPath>Phobos/Radio/Things/Microwave/DishHead</headTexPath>
         <headDrawSize>(2.8,2.8)</headDrawSize>
         <headOffset>(0,0,0.13)</headOffset>
+        <towerHeadOffset>(0,0,4.484)</towerHeadOffset>
+        <scatterDrawWatts>1000</scatterDrawWatts>
       </li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
     </comps>
   </ThingDef>
+
+  <!-- RU12. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeDishTower</defName>
+    <label>dish tower</label>
+    <description>A lattice tower under the dish, which then stands twenty metres up and sees farther over the curve of the planet and over hills. It counts only where the dish stands here: on a relay mast or at a relay post, the height is that place's own.</description>
+    <buildings>
+      <li>PhobosRadio_MicrowaveDish</li>
+      <li>PhobosRadio_MicrowaveDishLarge</li>
+    </buildings>
+    <costList>
+      <Steel>120</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <work>4000</work>
+    <constructionSkill>8</constructionSkill>
+    <researchPrerequisite>PhobosRadio_Microwave</researchPrerequisite>
+    <figures>
+      <li><name>heightMetres</name><value>20</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- RU12: ten times the 0.1 W, so 10 dB. Inside the dish's own case, so nothing new shows on it. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeDishRadio</defName>
+    <label>one-watt dish radio</label>
+    <description>A radio ten times as strong behind the dish, on every band it works. It stands up to rain better, runs faster on a long link, and reaches farther where nothing is in the way. It helps what this dish sends: fit one at both ends for both ways. It goes with the dish to a relay mast or a relay post.</description>
+    <buildings>
+      <li>PhobosRadio_MicrowaveDish</li>
+      <li>PhobosRadio_MicrowaveDishLarge</li>
+    </buildings>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <work>1200</work>
+    <constructionSkill>6</constructionSkill>
+    <researchPrerequisite>PhobosRadio_Microwave</researchPrerequisite>
+    <figures>
+      <li><name>microwaveWatts</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- RU13. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeTroposcatter</defName>
+    <label>troposcatter set</label>
+    <description>A cabinet beside the dish with a strong amplifier and a quiet receiver. The dish can then be aimed just over the horizon at another with a set of its own, and the air high between them turns a little of the beam down: several times farther than by sight, with hills in the way or not, at a few megabits a second. Aimed that way it draws a thousand watts more. It works from a home or a relay post; a relay mast has not the power.</description>
+    <buildings>
+      <li>PhobosRadio_MicrowaveDishLarge</li>
+    </buildings>
+    <costList>
+      <Steel>60</Steel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <work>5000</work>
+    <constructionSkill>8</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HighPowerAmplifiers</researchPrerequisite>
+    <figures>
+      <li><name>scatterSet</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 </Defs>

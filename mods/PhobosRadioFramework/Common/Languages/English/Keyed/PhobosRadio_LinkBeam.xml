@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The mast's link beam (Radio 0.187.0; docs/development/radio-upgrades-review.md, RU2). -->
+  <PhobosRadioBeam_Gizmo>Aim the link beam</PhobosRadioBeam_Gizmo>
+  <PhobosRadioBeam_GizmoDesc>Turn this mast's small beam to one far place. It sends and hears much more strongly that way, and as before every other way. Aim it again whenever you like.</PhobosRadioBeam_GizmoDesc>
+  <PhobosRadioBeam_OnTheMap>Pick a place on the world map...</PhobosRadioBeam_OnTheMap>
+  <PhobosRadioBeam_PlaceKm>{PLACE}, {KM}</PhobosRadioBeam_PlaceKm>
+  <PhobosRadioBeam_OpenCountry>open country</PhobosRadioBeam_OpenCountry>
+  <PhobosRadioBeam_Aimed>The link beam on {ANTENNA} is aimed at {PLACE}.</PhobosRadioBeam_Aimed>
+  <PhobosRadioBeam_RefusedHere>Pick somewhere other than this place.</PhobosRadioBeam_RefusedHere>
+  <PhobosRadioBeam_RefusedLayer>It can only be aimed along the ground it stands on.</PhobosRadioBeam_RefusedLayer>
+  <PhobosRadioBeam_Inspect>Link beam: aimed at {PLACE}, {DIRECTION}.</PhobosRadioBeam_Inspect>
+  <PhobosRadioBeam_InspectNone>Link beam: not aimed yet, so it does nothing.</PhobosRadioBeam_InspectNone>
+</LanguageData>

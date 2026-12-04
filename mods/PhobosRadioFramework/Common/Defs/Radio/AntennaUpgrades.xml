@@ -251,6 +251,26 @@
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
+  <!-- RU2 (Radio 0.187.0): DK7ZB's five-element beam for 2 m, 1.5 m long, has 10.6 dBi; 10.5 here. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeLinkBeam</defName>
+    <label>link beam</label>
+    <description>A small five-element beam clamped to the mast and aimed once, at one far place: a relay, another home, a town. Along that way the mast sends and hears several times as strongly; every other way it is as it was. Aim it with its own button.</description>
+    <buildings>
+      <li>PhobosRadio_Mast</li>
+    </buildings>
+    <costList>
+      <Steel>20</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <work>900</work>
+    <constructionSkill>5</constructionSkill>
+    <researchPrerequisite>PhobosRadio_LocalRadio</researchPrerequisite>
+    <figures>
+      <li><name>linkBeamDbi</name><value>10.5</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
   <!-- RU9: fan wires for the smaller dipoles too, as the larger ones take (Upgrades.xml). -->
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeFanDipole30</defName>

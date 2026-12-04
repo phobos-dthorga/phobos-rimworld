@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Upgrades;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
@@ -33,6 +34,10 @@ public enum BackboneState
     Rain,
     /// <summary>The signal is too weak for its distance.</summary>
     Weak,
+    /// <summary>A dish has no troposcatter set, and its band needs one at both ends (Radio 0.187.0).</summary>
+    NoSet,
+    /// <summary>A troposcatter set asks for more power than a relay mast has.</summary>
+    NoSetPower,
 }
 
 /// <summary>
@@ -46,10 +51,13 @@ public interface IDishSite
     int DishRoom { get; }
     IEnumerable<Thing> PackedDishes { get; }
     void AddDish(Thing packed);
-    /// <summary>Takes one of this kind off, or null when it holds none.</summary>
-    Thing? TakeDish(ThingDef kind);
+    /// <summary>Takes this one off, or null when it is not there.</summary>
+    Thing? TakeDish(Thing packed);
     /// <summary>What keeps all its dishes from working, or null.</summary>
     BackboneState? DishFault { get; }
+    /// <summary>Whether it has the power for a troposcatter set (Radio 0.187.0): a post's keepers run a generator [simplification, not modelled]; a mast's small
+    /// panel cannot.</summary>
+    bool PowersScatter { get; }
 }
 
 /// <summary>One end of a microwave link: the place, and the dish there. A home's dish is a building; a mast's and a post's are told apart only by kind. Saved.</summary>
@@ -132,10 +140,31 @@ public sealed class BackboneLink : IExposable
     }
 }
 
-/// <summary>One dish at a place, and the link it is aimed along, if any.</summary>
-public sealed record BackboneDish(WorldObject Place, Thing? Building, ThingDef Kind, BackboneLink? Link)
+/// <summary>One dish at a place, and the link it is aimed along, if any: a building at home, or packed on a mast or at a post.</summary>
+public sealed record BackboneDish(WorldObject Place, Thing? Building, ThingDef Kind, BackboneLink? Link, Thing? Packed = null)
 {
     public CompProperties_MicrowaveDish Figures => Kind.GetCompProperties<CompProperties_MicrowaveDish>()!;
+
+    /// <summary>What is fitted to it (Radio 0.187.0).</summary>
+    public DishFit Fit => DishFit.Of(Building ?? Packed);
+
+    /// <summary>Its name with what is fitted to it, as two of one kind may differ.</summary>
+    public string Name => Backbone.Inner(Building ?? Packed)?.TryGetComp<CompPhobosBuildingUpgrades>() is { Fitted.Count: > 0 } upgrades
+        ? "PhobosRadioMw_DishWith".Translate(Kind.LabelCap.Named("DISH"), upgrades.Fitted.Select(def => def.label).ToCommaList().Named("UPGRADES")).Resolve()
+        : Kind.LabelCap.Resolve();
+}
+
+/// <summary>
+/// What upgrades make of a dish (Radio 0.187.0, RU12 and RU13). It keeps them packed up; on a mast or at a post the place's height counts in place of its tower's.
+/// </summary>
+/// <param name="HeightMetres">Its tower's height, or 0 for its own.</param>
+/// <param name="Watts">What its radio sends with, or 0 for its band's own.</param>
+/// <param name="Scatter">Whether it has a troposcatter set.</param>
+public readonly record struct DishFit(float HeightMetres, float Watts, bool Scatter)
+{
+    public static DishFit Of(Thing? dish) => Backbone.Inner(dish)?.TryGetComp<CompPhobosBuildingUpgrades>() is { } upgrades
+        ? new DishFit(upgrades.Figure(RadioUpgrades.HeightMetres, 0f), upgrades.Figure(RadioUpgrades.MicrowaveWatts, 0f), upgrades.Figure(RadioUpgrades.ScatterSet, 0f) >= 1f)
+        : default;
 }
 
 /// <summary>What aiming two dishes at each other on a band would give: the link dry and in heavy rain, or why it would not work.</summary>
@@ -227,14 +256,7 @@ public static class Backbone
         var found = new List<BackboneDish>();
         if (place is IDishSite site)
         {
-            var aimed = links.Where(link => link.Has(place)).ToList();
-            foreach (Thing packed in site.PackedDishes)
-            {
-                if (KindOf(packed) is not { } kind) continue;
-                BackboneLink? link = aimed.FirstOrDefault(l => l.At(place).kind == kind);
-                if (link != null) aimed.Remove(link);
-                found.Add(new BackboneDish(place, null, kind, link));
-            }
+            foreach ((Thing packed, BackboneLink? link) in Shared(site)) found.Add(new BackboneDish(place, null, KindOf(packed)!, link, packed));
             return found;
         }
         if (place is MapParent { HasMap: true } home)
@@ -243,6 +265,35 @@ public static class Backbone
                     if (dish.Faction is { IsPlayer: true }) found.Add(new BackboneDish(place, dish, kind, LinkOf(dish)));
         return found;
     }
+
+    /// <summary>
+    /// A mast's or a post's dishes, each with the link it is aimed along. A link there names only its dish's kind, so of several of a kind the best fitted goes
+    /// to the links first, and a troposcatter link has the first choice (Radio 0.187.0).
+    /// </summary>
+    static List<(Thing Packed, BackboneLink? Link)> Shared(IDishSite site)
+    {
+        var place = (WorldObject)site;
+        List<BackboneLink> aimed = links.Where(link => link.Has(place)).OrderByDescending(link => link.band!.scatter).ToList();
+        var shared = new List<(Thing, BackboneLink?)>();
+        foreach (Thing packed in site.PackedDishes.Where(thing => KindOf(thing) != null)
+            .OrderByDescending(thing => DishFit.Of(thing).Scatter).ThenByDescending(thing => DishFit.Of(thing).Watts))
+        {
+            ThingDef kind = KindOf(packed)!;
+            BackboneLink? link = aimed.FirstOrDefault(l => l.At(place).kind == kind);
+            if (link != null) aimed.Remove(link);
+            shared.Add((packed, link));
+        }
+        return shared;
+    }
+
+    /// <summary>The dish at an end of a link: the building, or the packed one a mast or a post gives it; null when there is none.</summary>
+    static Thing? DishOf(BackboneEnd end, BackboneLink link) => end.building ?? (end.place is IDishSite site ? Shared(site).FirstOrDefault(pair => pair.Link == link).Packed : null);
+
+    /// <summary>An end of a link as a dish, for a prediction.</summary>
+    public static BackboneDish DishAt(BackboneEnd end, BackboneLink link) => new(end.place!, end.building, end.kind!, link, end.building == null ? DishOf(end, link) : null);
+
+    /// <summary>The building itself, standing or packed.</summary>
+    public static Thing? Inner(Thing? dish) => dish is MinifiedThing packed ? packed.InnerThing : dish;
 
     /// <summary>The link a dish on a map is aimed along, or null.</summary>
     public static BackboneLink? LinkOf(Thing dish)
@@ -270,13 +321,18 @@ public static class Backbone
     // ---- How links stand ----
 
     /// <summary>A dish as an end of the link budget, on a band.</summary>
-    static RelayNode NodeOf(WorldObject place, Thing? building, ThingDef kind, BandDef band)
+    static RelayNode NodeOf(WorldObject place, Thing? fitted, ThingDef kind, BandDef band)
     {
         CompProperties_MicrowaveDish dish = kind.GetCompProperties<CompProperties_MicrowaveDish>()!;
         CompRadio unit = UnitOf(band);
-        double metres = place is IDishSite site ? site.DishMetres : dish.heightMetres;
+        DishFit fit = DishFit.Of(fitted);
+        double metres = place is IDishSite site ? site.DishMetres : fit.HeightMetres > 0f ? fit.HeightMetres : dish.heightMetres;
         var end = new RadioEndpoint(unit.parent, IntVec3.Zero, unit, unit.Props.bands, (float)metres, (float)BackboneRule.DishGainDbi(dish.diameterMetres, band.centreMHz),
-            Array.Empty<FeedSegment>().ToList(), kind.LabelCap);
+            Array.Empty<FeedSegment>().ToList(), kind.LabelCap)
+        {
+            // Radio 0.187.0 (RU12): a stronger radio on any of its own bands; a troposcatter set has its own.
+            TransmitPowerWatts = fit.Watts > 0f && !band.scatter ? fit.Watts : unit.Props.transmitPowerWatts,
+        };
         return new RelayNode(end, place.Tile, place.LabelCap, place, Repeater: true, SiteMetres: RelayNode.SiteOf(place.Tile));
     }
 
@@ -288,19 +344,17 @@ public static class Backbone
     }
 
     /// <summary>What keeps one end from working, whatever the path, or null.</summary>
-    static BackboneState? FaultOf(BackboneEnd end)
+    static BackboneState? FaultOf(BackboneEnd end, BackboneLink link)
     {
-        if (end.building != null)
-            return end.building.Spawned ? end.building.TryGetComp<CompMicrowaveDish>()?.Fault : BackboneState.NoDish;
-        if (end.place is not IDishSite site) return BackboneState.NoDish;
-        int held = site.PackedDishes.Count(packed => KindOf(packed) == end.kind), before = 0;
-        foreach (BackboneLink link in links)
-        {
-            if (link.a == end || link.b == end) break;
-            if (link.a.place == end.place && link.a.kind == end.kind || link.b.place == end.place && link.b.kind == end.kind) before++;
-        }
-        return before >= held ? BackboneState.NoDish : site.DishFault;
+        if (DishOf(end, link) is not { } dish) return BackboneState.NoDish;
+        BackboneState? fault = end.building == null ? ((IDishSite)end.place!).DishFault
+            : dish.Spawned ? dish.TryGetComp<CompMicrowaveDish>()?.Fault : BackboneState.NoDish;
+        return fault ?? SetFault(end.place, dish, link.band!);
     }
+
+    /// <summary>What keeps a dish from working a band that needs a troposcatter set, or null.</summary>
+    static BackboneState? SetFault(WorldObject? place, Thing? dish, BandDef band) => !band.scatter ? null
+        : place is IDishSite { PowersScatter: false } ? BackboneState.NoSetPower : DishFit.Of(dish).Scatter ? null : BackboneState.NoSet;
 
     /// <summary>Whether an end is gone for good: its place off the world map, or its dish destroyed.</summary>
     static bool Gone(BackboneEnd end) => end.building != null ? end.building.Destroyed : end.place == null || end.place.Destroyed;
@@ -332,7 +386,7 @@ public static class Backbone
         if (link.a.building is { Spawned: true } dishA && dishA.Map.Parent is { } homeA) link.a.place = homeA;
         if (link.b.building is { Spawned: true } dishB && dishB.Map.Parent is { } homeB) link.b.place = homeB;
         BackboneState was = link.State;
-        BackboneState? faultA = FaultOf(link.a), faultB = FaultOf(link.b);
+        BackboneState? faultA = FaultOf(link.a, link), faultB = FaultOf(link.b, link);
         link.Fault = faultA != null ? link.a : faultB != null ? link.b : null;
         if ((faultA ?? faultB) is { } fault || link.a.place == null || link.b.place == null)
         {
@@ -358,9 +412,11 @@ public static class Backbone
         signature = Gen.HashCombineInt(signature, Gen.HashCombineInt(link.a.kind!.shortHash, link.b.kind!.shortHash));
         signature = Gen.HashCombineInt(signature, (int)Math.Round(rain * 2.0));
         signature = Gen.HashCombineInt(signature, (int)RadioMod.Settings.dataSpeed);
+        Thing? dishA = DishOf(link.a, link), dishB = DishOf(link.b, link);
+        signature = Gen.HashCombineInt(signature, Gen.HashCombineInt(DishFit.Of(dishA).GetHashCode(), DishFit.Of(dishB).GetHashCode()));
         if (signature == link.Signature && link.Evaluation != null) return false;
         link.Signature = signature;
-        RelayNode a = NodeOf(link.a.place, link.a.building, link.a.kind, link.band), b = NodeOf(link.b.place, link.b.building, link.b.kind, link.band);
+        RelayNode a = NodeOf(link.a.place, dishA, link.a.kind, link.band), b = NodeOf(link.b.place, dishB, link.b.kind, link.band);
         link.Nodes = (a, b);
         link.Evaluation = WorldPlaces.SameLayer(tileA, tileB) ? LinkBudgetService.EvaluateWorld(a, b, rules) : null;
         link.RainMm = rain;
@@ -376,6 +432,8 @@ public static class Backbone
     {
         DataLink data = RadioData.Of(link);
         if (data.Forward.Bps > 0 && data.Reverse.Bps > 0) return BackboneState.Up;
+        // A band that goes round by the air has no horizon to stop it, only its distance.
+        if (link.Band.scatter) return BackboneState.Weak;
         double heightA = a.End.AntennaHeightMetres + a.SiteMetres, heightB = b.End.AntennaHeightMetres + b.SiteMetres;
         if (link.DistanceMetres > Propagation.RadioHorizonMetres(heightA, heightB)) return BackboneState.Horizon;
         if (Crosses(link, rainDb)) return BackboneState.Rain;
@@ -485,7 +543,9 @@ public static class Backbone
     public static BackbonePrediction Predict(BackboneDish from, BackboneDish to, BandDef band)
     {
         RadioRulesDef rules = RadioRulesDef.Current;
-        RelayNode a = NodeOf(from.Place, from.Building, from.Kind, band), b = NodeOf(to.Place, to.Building, to.Kind, band);
+        if ((SetFault(from.Place, from.Building ?? from.Packed, band) ?? SetFault(to.Place, to.Building ?? to.Packed, band)) is { } missing)
+            return new BackbonePrediction(band, missing, 0, 0);
+        RelayNode a = NodeOf(from.Place, from.Building ?? from.Packed, from.Kind, band), b = NodeOf(to.Place, to.Building ?? to.Packed, to.Kind, band);
         if (LinkBudgetService.EvaluateWorld(a, b, rules) is not { } link) return new BackbonePrediction(band, BackboneState.Horizon, 0, 0);
         double rainDb = BackboneWeather.FadeDb(band, from.Place.Tile, to.Place.Tile, link.DistanceMetres, rules);
         (double dryThere, double dryBack) = SpeedWith(link, rainDb);
@@ -500,13 +560,17 @@ public static class Backbone
     {
         BackbonePrediction? best = null;
         BackboneState why = BackboneState.Weak;
+        bool round = false;
         foreach (BandDef band in Bands)
         {
             BackbonePrediction one = Predict(from, to, band);
+            if (one.State is BackboneState.NoSet or BackboneState.NoSetPower) continue;
+            round |= band.scatter;
             if (one.State != BackboneState.Up) why = one.State;
             else if (best == null || (one.HeavyRainBps, one.DryBps).CompareTo((best.HeavyRainBps, best.DryBps)) > 0) best = one;
         }
-        return (best, why);
+        // Where they were tried past the horizon too, it is the distance that stops them.
+        return (best, round ? BackboneState.Weak : why);
     }
 
     /// <summary>The places this dish could be aimed at, each with its best free dish, nearest first: those with one, on this one's layer, not linked to it already.</summary>
@@ -516,7 +580,10 @@ public static class Backbone
         foreach (WorldObject place in Places())
         {
             if (place == from.Place || !WorldPlaces.SameLayer(place.Tile, from.Place.Tile) || links.Any(link => link.Has(place) && link.Has(from.Place))) continue;
-            BackboneDish? free = Dishes(place).Where(dish => dish.Link == null).OrderByDescending(dish => dish.Figures.diameterMetres).FirstOrDefault();
+            // Radio 0.187.0: one with a troposcatter set goes to another with one, and else is kept back.
+            bool scatters = from.Fit.Scatter;
+            BackboneDish? free = Dishes(place).Where(dish => dish.Link == null).OrderByDescending(dish => scatters && dish.Fit.Scatter)
+                .ThenByDescending(dish => dish.Figures.diameterMetres).ThenBy(dish => dish.Fit.Scatter).ThenByDescending(dish => dish.Fit.Watts).FirstOrDefault();
             if (free != null) targets.Add(free);
         }
         return targets.OrderBy(dish => WorldPlaces.TilesApart(from.Place.Tile, dish.Place.Tile)).ToList();
@@ -582,7 +649,7 @@ public static class Backbone
     public static void TakeDown(Caravan caravan, IDishSite site, BackboneDish dish)
     {
         if (dish.Link != null) Release(dish.Link);
-        if (site.TakeDish(dish.Kind) is not { } packed) return;
+        if (dish.Packed == null || site.TakeDish(dish.Packed) is not { } packed) return;
         CaravanInventoryUtility.GiveThing(caravan, packed);
         MarkDirty();
         Messages.Message("PhobosRadioMw_TakenDown".Translate(dish.Kind.LabelCap.Named("DISH"), dish.Place.LabelCap.Named("PLACE")), caravan, MessageTypeDefOf.TaskCompletion, historical: false);

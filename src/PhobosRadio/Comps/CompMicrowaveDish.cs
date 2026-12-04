@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using Phobos.Framework.Effects;
+using Phobos.Framework.Upgrades;
+using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using Phobos.Radio.UI;
 using RimWorld;
@@ -24,6 +26,10 @@ public class CompProperties_MicrowaveDish : CompProperties
     public Vector2 headDrawSize = new(2f, 2f);
     /// <summary>Where the head turns, from the dish's centre, in cells.</summary>
     public Vector3 headOffset = Vector3.zero;
+    /// <summary>Where the head turns once it stands on a taller tower (Radio 0.187.0), from the dish's centre, in cells.</summary>
+    public Vector3 towerHeadOffset = new(0f, 0f, 4.3f);
+    /// <summary>What it draws while a troposcatter set sends, in watts, its own besides (Radio 0.187.0).</summary>
+    public float scatterDrawWatts = 1000f;
 
     public CompProperties_MicrowaveDish() => compClass = typeof(CompMicrowaveDish);
 
@@ -40,7 +46,7 @@ public class CompProperties_MicrowaveDish : CompProperties
 /// are <see cref="Backbone"/>'s.
 /// <para>Cost: a roof look over its footprint once a rare tick; one mesh a frame while on screen.</para>
 /// </summary>
-public class CompMicrowaveDish : ThingComp
+public class CompMicrowaveDish : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote
 {
     /// <summary>How fast the head turns, in degrees a tick (authored, for looks).</summary>
     const float TurnDegreesPerTick = 0.35f;
@@ -74,6 +80,15 @@ public class CompMicrowaveDish : ThingComp
     {
         base.CompTickRare();
         LookAtRoof();
+        LookAtPower();
+    }
+
+    /// <summary>A troposcatter set asks for its power for as long as a link is set to its band, whether or not anything crosses.</summary>
+    void LookAtPower()
+    {
+        if (power is not { PowerOn: true }) return;
+        float output = -power.Props.PowerConsumption - (Backbone.LinkOf(parent)?.band is { scatter: true } ? Props.scatterDrawWatts : 0f);
+        if (power.PowerOutput != output) power.PowerOutput = output;
     }
 
     public override void ReceiveCompSignal(string signal)
@@ -107,9 +122,32 @@ public class CompMicrowaveDish : ThingComp
         headMat ??= MaterialPool.MatFrom(Props.headTexPath, ShaderDatabase.Cutout);
         // A free dish rests where its own number says, so a row of them does not stand in step.
         float shown = Bearing is { } wanted ? turning.Follow(parent, wanted, TurnDegreesPerTick) : turning.Rest(parent.thingIDNumber * 37f);
-        Vector3 pos = parent.DrawPos + Props.headOffset;
-        pos.y = AltitudeLayer.BuildingOnTop.AltitudeFor();
+        bool tower = OnTower(UpgradeView.Now(parent));
+        Vector3 pos = parent.DrawPos + (tower ? Props.towerHeadOffset : Props.headOffset);
+        pos.y = tower ? AltitudeLayer.MetaOverlays.AltitudeFor() - 0.01f : AltitudeLayer.BuildingOnTop.AltitudeFor();
         Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, Quaternion.AngleAxis(shown, Vector3.up), new Vector3(Props.headDrawSize.x, 1f, Props.headDrawSize.y)), headMat, 0);
+    }
+
+    bool OnTower(UpgradeView view) => view.Figure(RadioUpgrades.HeightMetres, Props.heightMetres) > Props.heightMetres;
+
+    /// <summary>The head for the upgrades' window, facing north (Radio 0.187.0).</summary>
+    public bool AddPieces(UpgradeView view, List<UpgradePiece> pieces)
+    {
+        if (Props.headTexPath.NullOrEmpty()) return false;
+        headMat ??= MaterialPool.MatFrom(Props.headTexPath, ShaderDatabase.Cutout);
+        Vector3 at = OnTower(view) ? Props.towerHeadOffset : Props.headOffset;
+        pieces.Add(new UpgradePiece(headMat.mainTexture, new Vector2(at.x, at.z), Props.headDrawSize, 0f, Color.white));
+        return false;
+    }
+
+    /// <summary>What a taller tower does here: how far off a dish as built could stand over flat ground, with and without it.</summary>
+    public string? UpgradeNote(PhobosBuildingUpgradeDef def, UpgradeView without, UpgradeView with)
+    {
+        float before = without.Figure(RadioUpgrades.HeightMetres, Props.heightMetres), after = with.Figure(RadioUpgrades.HeightMetres, Props.heightMetres);
+        if (before == after || parent.MapHeld is not { } map) return null;
+        double site = RelayNode.SiteOf(map.Tile), tile = RadioRulesDef.Current.metresPerWorldTile;
+        string Tiles(float metres) => (Propagation.RadioHorizonMetres(metres + site, Props.heightMetres) / tile).ToString("0");
+        return "PhobosRadioMw_TowerNote".Translate(Tiles(before).Named("BEFORE"), Tiles(after).Named("AFTER")).Resolve();
     }
 
     public override string CompInspectStringExtra()

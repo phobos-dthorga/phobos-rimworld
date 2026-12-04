@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.186.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.187.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -285,6 +285,10 @@ something is selected; then it works for 1.5 ms of each frame, and again only wh
 | Fan wires (0.88.0; 30, 17, 15 and 12 m 0.167.0) | Flat and V dipoles, 80 m to 12 m | The higher bands too, 0.5 dB below a dipole of their own | 5 to 30 steel |
 | Mast extension | Mast | 10 m to 15 m: clears walls for longer | 40 steel |
 | Longer collinear | Mast | 3 dBi to 6 dBi of gain (approximate): about twice the signal both ways | 20 steel, 1 component |
+| Link beam (0.187.0) | Mast | 10.5 dBi toward one place you aim it at: 7.5 dB more than the mast alone, 4.5 more than with the longer collinear; every other way as before | 20 steel, 1 component |
+| Dish tower (0.187.0) | Both microwave dishes | 6 m or 8 m to 20 m up; counts at home only | 120 steel, 1 component |
+| One-watt dish radio (0.187.0) | Both microwave dishes | 0.1 W to 1 W, 10 dB, on every band | 10 steel, 3 components |
+| Troposcatter set (0.187.0) | Large microwave dish | Links past the horizon, about 120 tiles on flat ground, up to 6 Mbit/s; both dishes need one; 1,000 W more; homes and relay posts. After high-power amplifiers | 60 steel, 8 components, 2 advanced components |
 | Morse key (0.40.0; HF station 0.86.0; terminal 0.164.0) | Radio desk, HF station, terminal | Keeps a convoy in touch by Morse far beyond voice; the HF manpack has a key of its own | 8 steel, 1 component |
 | Second transceiver (HF station 0.86.0) | Radio desk, HF station | A second channel | 20 steel, 2 components |
 | Second software radio (0.164.0) | Radio terminal | Eight channels instead of four. After software radio | 10 steel, 3 components |

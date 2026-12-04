@@ -20,9 +20,15 @@
   <PhobosRadioMw_ReasonGround>High ground is in the way.</PhobosRadioMw_ReasonGround>
   <PhobosRadioMw_ReasonRain>Rain is in the way. It comes back by itself when the rain stops.</PhobosRadioMw_ReasonRain>
   <PhobosRadioMw_ReasonWeak>Too far for dishes of this size.</PhobosRadioMw_ReasonWeak>
+  <PhobosRadioMw_ReasonNoSet>Both dishes need a troposcatter set to work past the horizon.</PhobosRadioMw_ReasonNoSet>
+  <PhobosRadioMw_ReasonNoSetPower>A relay mast has not the power for a troposcatter set. Use a relay post or a home.</PhobosRadioMw_ReasonNoSetPower>
   <PhobosRadioMw_ReasonNone>Nothing is wrong.</PhobosRadioMw_ReasonNone>
   <PhobosRadioMw_Left>Ready in {TIME}.</PhobosRadioMw_Left>
   <PhobosRadioMw_LinkLost>The microwave link from {PLACE} is gone: the dish at {OTHER} no longer stands.</PhobosRadioMw_LinkLost>
+
+  <!-- What is fitted to a dish (0.187.0) -->
+  <PhobosRadioMw_DishWith>{DISH} with {UPGRADES}</PhobosRadioMw_DishWith>
+  <PhobosRadioMw_TowerNote>Over flat ground this dish sees another as it was built {BEFORE} tiles away without the tower, and {AFTER} with it.</PhobosRadioMw_TowerNote>
 
   <!-- Inspect panes -->
   <PhobosRadioMw_InspectFree>Not aimed at any other dish yet.</PhobosRadioMw_InspectFree>
@@ -93,6 +99,10 @@
   <!-- The link sheet -->
   <PhobosRadioMw_TermGround>High ground and rain</PhobosRadioMw_TermGround>
   <PhobosRadioMw_RainCosts>Rain is weakening this link now.</PhobosRadioMw_RainCosts>
+
+  <PhobosRadioMw_ProfileScatter>turned by the air {METRES} m up</PhobosRadioMw_ProfileScatter>
+  <PhobosRadioMw_ScatterWay>Past the horizon: the air high between the two turns a little of the beam down to the other.</PhobosRadioMw_ScatterWay>
+  <PhobosRadioMw_ScatterWeak>Past the horizon, and too little of the beam is turned down over this distance.</PhobosRadioMw_ScatterWeak>
 
   <!-- Settings -->
   <PhobosRadio_SettingRainFadesMicrowave>Rain weakens microwave links</PhobosRadio_SettingRainFadesMicrowave>

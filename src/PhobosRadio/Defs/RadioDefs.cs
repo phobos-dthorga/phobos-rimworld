@@ -35,6 +35,10 @@ public class BandDef : Def
     /// </summary>
     public ThingDef? microwaveRadio;
 
+    /// <summary>A microwave band that also goes past the horizon, scattered down by the air (Radio 0.187.0, RU13): both dishes need a troposcatter set
+    /// (<see cref="Services.RadioUpgrades.ScatterSet"/>).</summary>
+    public bool scatter;
+
     /// <summary>Whether only dishes work this band (Radio 0.151.0): rain weakens it, and no jammer or machine noise is counted on it yet.</summary>
     public bool Microwave => microwaveRadio != null;
 
@@ -68,6 +72,7 @@ public class BandDef : Def
         if (lowMHz <= 0 || highMHz <= lowMHz) yield return $"{defName}: lowMHz and highMHz must be positive and in order";
         if (obstructionFactor <= 0) yield return $"{defName}: obstructionFactor must be positive";
         if (channelWidthHz < 0) yield return $"{defName}: channelWidthHz must be 0 (the rules' width) or positive";
+        if (scatter && microwaveRadio == null) yield return $"{defName}: scatter is for a band with a microwaveRadio";
         if (microwaveRadio == null) yield break;
         if (microwaveRadio.GetCompProperties<CompProperties_Radio>() is not { } radio) yield return $"{defName}: microwaveRadio {microwaveRadio.defName} has no radio comp";
         else if (!radio.bands.Contains(this) || radio.mode?.modem == null)

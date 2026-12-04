@@ -43,6 +43,8 @@ public sealed class LinkEvaluation
     /// <summary>The noise figure each end's floor was worked out by, in dB: its receiver's, but for an antenna that looks up (Radio 0.155.0).</summary>
     public double NoiseFigureADb { get; init; }
     public double NoiseFigureBDb { get; init; }
+    /// <summary>The way round by the air, when that is what carries it past the horizon (Radio 0.187.0, RU13); null for any other link.</summary>
+    public ScatterPath? Scatter { get; init; }
     /// <summary>What the antenna of an end on the ground loses by looking along the ground and not up at the other, in dB (Radio 0.155.0); 0 on any other link.</summary>
     public double OverheadLossDb { get; init; }
 
@@ -200,7 +202,7 @@ public static class LinkBudgetService
         // Radio 0.109.0 (slice F): a beam's gain is toward the far end, on a link between two tiles of one layer; along the ground the
         // bearing from each end to the other (degrees clockwise from north).
         double? bearingAB = null, bearingBA = null;
-        if ((a.Beam != null || b.Beam != null) && tileA is { } fromTile && tileB is { } toTile && fromTile != toTile
+        if ((a.Directional || b.Directional) && tileA is { } fromTile && tileB is { } toTile && fromTile != toTile
             && Phobos.Framework.WorldMap.WorldPlaces.SameLayer(fromTile, toTile))
         {
             bearingAB = Find.WorldGrid.GetHeadingFromTo(fromTile, toTile);
@@ -216,6 +218,7 @@ public static class LinkBudgetService
             double floorAtA = NoiseFloor.TotalDbm(mode.bandwidthHz, a.NoiseFigureOn(band), heardA);
             double floorAtB = NoiseFloor.TotalDbm(mode.bandwidthHz, b.NoiseFigureOn(band), heardB);
             double pathLoss, obstruction, floorA = floorAtA, floorB = floorAtB, metres = distanceMetres;
+            ScatterPath? scattered = null;
             if (space)
             {
                 // Radio 0.100.0: ground to orbit is free space, with no ground wave, hills or horizon; HF only from the ionosphere's limit up.
@@ -258,12 +261,19 @@ public static class LinkBudgetService
             else
             {
                 WorldLosses(distanceMetres, band, heightA, heightB, terrainFigure, rules, out pathLoss, out obstruction);
+                // Radio 0.187.0 (RU13): or round by the air, where that loses less.
+                if (band.scatter && tileA is { } scatterA && tileB is { } scatterB && ScatterPaths.Between(scatterA, scatterB, band, distanceMetres, heightA, heightB,
+                        (siteAMetres + siteBMetres) / 2.0, sideA.AntennaGainDbi, sideB.AntennaGainDbi, rules) is { } round && round.LossDb < pathLoss + obstruction)
+                {
+                    scattered = round;
+                    (pathLoss, obstruction) = (round.LossDb, 0.0);
+                }
                 // Radio 0.151.0 (DL25): rain over either end weakens a dish's beam, the higher the band the more.
                 if (band.Microwave && tileA is { } wetA && tileB is { } wetB) obstruction += BackboneWeather.FadeDb(band, wetA, wetB, distanceMetres, rules);
             }
             // Radio 0.75.0 (EW3): the jamming at each end, its map's jammers and any overhead, through its own antenna and cable.
-            if (bearingAB is { } ab && a.Beam != null) sideA = sideA with { AntennaGainDbi = a.GainToward(band, ab) };
-            if (bearingBA is { } ba && b.Beam != null) sideB = sideB with { AntennaGainDbi = b.GainToward(band, ba) };
+            if (bearingAB is { } ab && a.Directional) sideA = sideA with { AntennaGainDbi = a.GainToward(band, ab) };
+            if (bearingBA is { } ba && b.Directional) sideB = sideB with { AntennaGainDbi = b.GainToward(band, ba) };
             if (bearingAB != null && (a.Beam ?? b.Beam) is { } beam && Seen.Wants("radio.yagi-gain", beam.parent))
                 Seen.Note("radio.yagi-gain", beam.parent, band.label, null, new[] { new System.Collections.Generic.KeyValuePair<string, double>("gainDbi",
                     a.Beam != null ? sideA.AntennaGainDbi : sideB.AntennaGainDbi) });
@@ -290,7 +300,7 @@ public static class LinkBudgetService
             if (best == null || budget.MarginDb > best.MarginDb)
                 best = new LinkEvaluation(a, b, band, mode, budget, metres, heardA, heardB, jamAtA, jamAtB)
                 {
-                    NoiseFigureADb = figureA, NoiseFigureBDb = figureB,
+                    NoiseFigureADb = figureA, NoiseFigureBDb = figureB, Scatter = scattered,
                     OverheadLossDb = sky is { } up ? System.Math.Max(SkyAntennas.OverheadLossDb(a, band, up.ElevationARadians), SkyAntennas.OverheadLossDb(b, band, up.ElevationBRadians)) : 0.0,
                 };
         }
@@ -299,6 +309,8 @@ public static class LinkBudgetService
                 best.Band.path == BandPath.Hf ? "hf" : "vhf");
         if (best != null)
         {
+            a.LinkBeam?.NoteUse(best.Band, bearingAB, a.GainOn(best.Band));
+            b.LinkBeam?.NoteUse(best.Band, bearingBA, b.GainOn(best.Band));
             NoteProcessor(a, best);
             NoteProcessor(b, best);
         }
