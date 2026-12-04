@@ -301,6 +301,58 @@
       ],
       "lean": "off",
       "why": "By your own rule a high risk starts off, with a setting of its own."
+    },
+    {
+      "id": "oth-sound",
+      "asked": "2026-12-04",
+      "from": "docs/development/radio-over-the-horizon.md, still open 1",
+      "question": "The over-the-horizon radar's buzz: is it made from your own recording?",
+      "context": "You recorded a real one on the 20 m band, at 12.0 sweeps a second. Ours needs a sound for the moments it spoils an HF call. Nothing is built yet.",
+      "options": [
+        {
+          "id": "modelled",
+          "label": "A made sound, modelled on it",
+          "detail": "Same 12 sweeps a second and the same character, made by us so that it loops cleanly and fades with the path."
+        },
+        {
+          "id": "recording",
+          "label": "The recording itself",
+          "detail": "The real thing. It holds whatever else was on the band, and needs cutting to loop."
+        },
+        {
+          "id": "none",
+          "label": "No sound",
+          "detail": "It only raises the noise, as a figure and on the waterfall."
+        }
+      ],
+      "lean": "modelled",
+      "why": "It keeps what makes yours real, and can be as faint or as strong as the path is."
+    },
+    {
+      "id": "oth-power",
+      "asked": "2026-12-04",
+      "from": "docs/development/radio-over-the-horizon.md, still open 2",
+      "question": "What powers the over-the-horizon radar's two sites?",
+      "context": "A real receiving site of the American kind has a 500 kVA supply. Ours are two places on the world map that run by themselves, with people there only if you wish.",
+      "options": [
+        {
+          "id": "own",
+          "label": "Their own kit, always",
+          "detail": "As relay masts have. A simplification, said plainly."
+        },
+        {
+          "id": "fuel",
+          "label": "Chemfuel brought by caravan",
+          "detail": "True to life. It falls silent when the tank is empty, so somebody must keep coming."
+        },
+        {
+          "id": "both",
+          "label": "Their own kit, and better with fuel",
+          "detail": "It always works at a lower power. With fuel it works at full power."
+        }
+      ],
+      "lean": "own",
+      "why": "The sites already ask for many loads to build. A journey for fuel every few days would become a chore."
     }
   ]
 }
