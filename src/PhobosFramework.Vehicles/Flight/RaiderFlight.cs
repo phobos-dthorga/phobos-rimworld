@@ -64,12 +64,13 @@ public static class RaiderFlight
 
     /// <summary>A raiders' aircraft for this faction, by weight, or null where none of ours suits it. An aeroplane that cannot drop is never
     /// one (Framework 0.316.0; docs/development/vehicle-c27j.md): it could neither land on a raid's spot nor hover for ropes.</summary>
-    public static VehicleDef? AircraftFor(Faction faction)
+    /// <param name="landing">Only one that can set down on a spot (Framework 0.454.0).</param>
+    public static VehicleDef? AircraftFor(Faction faction, bool landing = false)
     {
         var fit = DefDatabase<VehicleDef>.AllDefsListForReading
             .Where(d => d.GetModExtension<PhobosRaiderAircraftExtension>() is { } ext && faction.def.techLevel >= ext.minTechLevel
                 && d.comps.FirstOrDefault(c => c is CompProperties_PhobosFlight) is CompProperties_PhobosFlight props
-                && (props.canHover || d.GetModExtension<PhobosAirdropExtension>() is { onlyWithStockSetting: false }))
+                && (props.canHover || !landing && d.GetModExtension<PhobosAirdropExtension>() is { onlyWithStockSetting: false }))
             .ToList();
         return fit.Count == 0 ? null : fit.RandomElementByWeight(d => d.GetModExtension<PhobosRaiderAircraftExtension>()!.weight);
     }
@@ -272,6 +273,8 @@ public enum RaiderStage
     Inbound,
     Unloading,
     Leaving,
+    /// <summary>On the ground until whoever it brought comes back (Framework 0.454.0).</summary>
+    Waiting,
 }
 
 /// <summary>A raiders' aircraft's plan (Framework 0.157.0), saved on its flight comp.</summary>
@@ -281,6 +284,9 @@ public class RaiderPlan : IExposable
     public RaiderStage stage;
     public int tries;
     public float exitX, exitZ;
+    /// <summary>It brings somebody to work, not a raid (Framework 0.454.0): where.</summary>
+    public bool visit;
+    public IntVec3 near = IntVec3.Invalid;
 
     public void ExposeData()
     {
@@ -289,5 +295,7 @@ public class RaiderPlan : IExposable
         Scribe_Values.Look(ref tries, "tries");
         Scribe_Values.Look(ref exitX, "exitX");
         Scribe_Values.Look(ref exitZ, "exitZ");
+        Scribe_Values.Look(ref visit, "visit");
+        Scribe_Values.Look(ref near, "near", IntVec3.Invalid);
     }
 }

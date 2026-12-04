@@ -19,6 +19,17 @@
     <arrivalText>The bundles come down under parachutes, drifting with the wind; colonists will de-rig them where they land.</arrivalText>
   </Phobos.Framework.Dispatches.PhobosCourierDef>
 
+  <!-- Somebody who comes to work (Framework 0.454.0): before the shuttle, where the faction has a helicopter of ours and there is room for it. -->
+  <Phobos.Framework.Dispatches.PhobosCarrierDef>
+    <defName>PhobosCarrier_Aircraft</defName>
+    <label>helicopter</label>
+    <description>A faction's own helicopter that lands near the work, waits with its engines running, and takes whoever came in it home.</description>
+    <workerClass>Phobos.VehicleSystems.DispatchCarrier_Aircraft</workerClass>
+    <order>100</order>
+    <ground>true</ground>
+    <arrivalText>Their helicopter is coming in to land.</arrivalText>
+  </Phobos.Framework.Dispatches.PhobosCarrierDef>
+
   <!-- Vehicles, aircraft and convoys that cannot go on, for a faction to be asked about (Framework 0.452.0). -->
   <Phobos.Framework.Dispatches.PhobosTroubleSourceDef>
     <defName>PhobosTrouble_Vehicles</defName>

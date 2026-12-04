@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Dispatches;
 using Phobos.Framework.Rules;
 using RimWorld;
 using RimWorld.Planet;
@@ -72,21 +73,26 @@ public partial class CompPhobosFlight
             Seen.Note("aircraft.raider", v, variant: "parachute");
             return;
         }
-        orbitX = orbitZ = float.NaN;
-        if (raider.mode == RaidLanding.RopeClose)
+        if (raider.mode != RaidLanding.RopeClose) MakeFor(cell, rot);
+        else
         {
+            orbitX = orbitZ = float.NaN;
             landCell = IntVec3.Invalid;
             Vector3 over = cell.ToVector3Shifted();
             (targetX, targetZ) = Clamped(over.x, over.z);
         }
-        else
-        {
-            landCell = cell;
-            landRot = rot;
-            landRolling = false;
-            Vector3 c = Ext_Vehicles.TrueCenter(cell, new Rot8(rot), v.VehicleDef.Size, 0f);
-            (targetX, targetZ) = (c.x, c.z);
-        }
+        if (state is FlightState.Hover or FlightState.Orbit) state = FlightState.Moving;
+    }
+
+    /// <summary>On its way to land on this spot, facing this way.</summary>
+    void MakeFor(IntVec3 cell, Rot4 rot)
+    {
+        orbitX = orbitZ = float.NaN;
+        landCell = cell;
+        landRot = rot;
+        landRolling = false;
+        Vector3 c = Ext_Vehicles.TrueCenter(cell, new Rot8(rot), Vehicle.VehicleDef.Size, 0f);
+        (targetX, targetZ) = (c.x, c.z);
         if (state is FlightState.Hover or FlightState.Orbit) state = FlightState.Moving;
     }
 
@@ -102,6 +108,7 @@ public partial class CompPhobosFlight
             else if (state != FlightState.ComingDown) BeginFall("PhobosFlight_WhyCrewLost".Translate().Resolve());
             return;
         }
+        if (plan.visit && VisitThink(plan)) return;
         switch (plan.stage)
         {
             case RaiderStage.Inbound when !Airborne:
@@ -186,10 +193,12 @@ public partial class CompPhobosFlight
         // Fault-read R2 (Framework 0.163.0): raiders still aboard (it gave up) are put down at the edge and stay in their raid, walking in as
         // the game's own walk-in does; only its crew goes home with it.
         IntVec3 edge = new Vector3(raider!.exitX, 0f, raider.exitZ).ToIntVec3().ClampInsideMap(map);
-        foreach (Pawn pawn in Riders().ToList())
+        DispatchVisit? visit = raider.visit ? DispatchVisits.In(v) : null;
+        foreach (Pawn pawn in raider.visit ? StillToLand(visit) : Riders().ToList())
         {
             v.RemovePawn(pawn);
             GenSpawn.Spawn(pawn, CellFinder.RandomClosewalkCellNear(edge, map, 8), map);
+            visit?.OutOnFoot();
         }
         foreach (Pawn pawn in v.AllPawnsAboard.ToList())
         {

@@ -36,6 +36,13 @@ public class PhobosDispatchDef : Def
     public float allyShare = 1f;
     /// <summary>The share of the goodwill that returns if what it was for is gone when they get there.</summary>
     public float refundIfGone = 1f;
+    /// <summary>Above 0, somebody may be sent to do the work too, for this much more goodwill (Framework 0.454.0).</summary>
+    public int visitorGoodwill;
+    /// <summary>What it costs more to have them land among enemies, and what is lost besides if what they came in is destroyed.</summary>
+    public int dangerGoodwill = 10;
+    public int lostRideGoodwill = 15;
+    /// <summary>The player's setting that keeps visitors away, as <see cref="setting"/>.</summary>
+    public string visitorSetting = "";
     /// <summary>The player's setting that switches it off, by the name it is registered under (PatchFlags), read as a call opens. Empty for none.</summary>
     public string setting = "";
     /// <summary>What there is to choose from.</summary>
@@ -66,6 +73,13 @@ public class PhobosDispatchDef : Def
 
     /// <summary>Whether the player has it switched on.</summary>
     public bool On => setting.NullOrEmpty() || PatchFlags.IsOn(setting);
+
+    /// <summary>Whether somebody may be sent to do the work, not only the goods.</summary>
+    public bool SendsVisitors => visitorGoodwill > 0 && (visitorSetting.NullOrEmpty() || PatchFlags.IsOn(visitorSetting));
+
+    /// <summary>What a visitor costs beside the goods.</summary>
+    public int VisitorPrice(Faction sender, Faction receiver, bool danger) =>
+        Math.Max(1, (int)Math.Round((visitorGoodwill + (danger ? dangerGoodwill : 0)) * (sender.RelationKindWith(receiver) == FactionRelationKind.Ally ? allyShare : 1f), MidpointRounding.AwayFromZero));
 
     /// <summary>What these goods cost from this faction, in goodwill, over a comms console.</summary>
     public int Price(IEnumerable<ThingDefCountClass> goods, Faction sender, Faction receiver)

@@ -24,6 +24,12 @@ public class DispatchRuleTests
     [InlineData(9000, 40)] // over the most
     public void ThePriceGoesByWhatItIsWorth(double silver, int goodwill) => Assert.Equal(goodwill, DispatchRule.Goodwill(silver, 50, 5, 40, 1));
 
+    [Theory]
+    [InlineData(10, 25, 0.4f)]
+    [InlineData(10, 10, 1f)]
+    [InlineData(10, 0, 0f)]
+    public void AVisitorsPartOfThePriceIsAShareOfIt(int part, int whole, float share) => Assert.Equal(share, DispatchRule.Share(part, whole));
+
     [Fact]
     public void AnAllyAsksLess() => Assert.Equal(30, DispatchRule.Goodwill(9000, 50, 5, 40, 0.75));
 

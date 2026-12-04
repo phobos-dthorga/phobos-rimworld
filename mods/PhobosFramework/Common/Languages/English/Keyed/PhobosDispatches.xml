@@ -6,7 +6,8 @@
   <PhobosDispatch_RefuseNoWay>{FACTION} has no way to bring it here.</PhobosDispatch_RefuseNoWay>
   <PhobosDispatch_RefuseNoDeck>No open deck to land drop pods on: every spot is roofed, taken or out of your reach. A pod through the roof would let the air out.</PhobosDispatch_RefuseNoDeck>
   <PhobosDispatch_NotComingLabel>It is not coming</PhobosDispatch_NotComingLabel>
-  <PhobosDispatch_NotFound>{FACTION} could not bring you what you asked for ({WHAT}): there was nowhere to bring it. They take it home, and {GOODWILL} goodwill is yours again.</PhobosDispatch_NotFound>
+  <PhobosDispatch_NotFound>{FACTION} could not bring you what you asked for ({WHAT}): there was nowhere to bring it. They take it home.</PhobosDispatch_NotFound>
+  <PhobosDispatch_GoodwillBack>{GOODWILL} goodwill is yours again.</PhobosDispatch_GoodwillBack>
   <PhobosDispatch_FavourBack>They also remember the favour you used, {GOODWILL} goodwill's worth of it.</PhobosDispatch_FavourBack>
   <PhobosDispatch_CalledOff>{FACTION} has called off what you asked for ({WHAT}). They will not fly to an enemy.</PhobosDispatch_CalledOff>
 
@@ -15,10 +16,41 @@
   <PhobosDispatch_RefuseHelpOnItsWay>Help for {THING} is already on its way.</PhobosDispatch_RefuseHelpOnItsWay>
   <PhobosDispatch_RefuseNotReached>{THING} is where nobody can bring anything now.</PhobosDispatch_RefuseNotReached>
   <PhobosDispatch_RescueSeveral>Ask for help with a breakdown</PhobosDispatch_RescueSeveral>
-  <PhobosDispatch_RescueWhich>{FACTION} can bring parts to something of yours that is stuck. Which?</PhobosDispatch_RescueWhich>
+  <PhobosDispatch_RescueWhich>{FACTION} can help with something of yours that is stuck. Which?</PhobosDispatch_RescueWhich>
+  <PhobosDispatch_RescueParts>They can bring this, and your people do the work:\n{GOODS}</PhobosDispatch_RescueParts>
   <PhobosDispatch_RescueBeyond>What they cannot help with:\n{WHAT}</PhobosDispatch_RescueBeyond>
   <PhobosDispatch_GravshipBroken>The {PART} has broken down.</PhobosDispatch_GravshipBroken>
   <PhobosDispatch_GravshipFuel>It has {FUEL} for only {TILES} tiles of flight.</PhobosDispatch_GravshipFuel>
   <PhobosDispatch_GravshipBlocked>The {PART} is blocked or indoors: clear the space behind it.</PhobosDispatch_GravshipBlocked>
   <PhobosDispatch_GravshipUnclaimed>The {PART} on the deck is not yours yet: claim it first.</PhobosDispatch_GravshipUnclaimed>
+
+  <!-- Somebody who comes and does the work (0.454.0). {THING} is the name of the ship or vehicle, {VISITOR} the name of whoever came. -->
+  <PhobosDispatch_RescueOnlyWork>It lacks no parts, only work.</PhobosDispatch_RescueOnlyWork>
+  <PhobosDispatch_RescueMechanic>They can send a mechanic, who brings what it takes and does this:\n{TASKS}</PhobosDispatch_RescueMechanic>
+  <PhobosDispatch_RescueDanger>There are enemies of theirs near {THING}. A mechanic would land there only for more goodwill, and if {FACTION} lost what they came in, it would cost you another {GOODWILL}.</PhobosDispatch_RescueDanger>
+  <PhobosDispatch_RescueNoMechanic>They cannot send a mechanic. {WHY}</PhobosDispatch_RescueNoMechanic>
+  <PhobosDispatch_AMechanic>a mechanic</PhobosDispatch_AMechanic>
+  <PhobosDispatch_AMechanicWith>a mechanic with {GOODS}</PhobosDispatch_AMechanicWith>
+  <PhobosDispatch_VisitNoWay>{FACTION} has no way to send anybody there.</PhobosDispatch_VisitNoWay>
+  <PhobosDispatch_VisitNoDeck>There is no open deck with room for a shuttle (5 by 3 cells, no roof) within {CELLS} cells of it.</PhobosDispatch_VisitNoDeck>
+  <PhobosDispatch_VisitNoGround>There is no open ground to land on within {CELLS} cells of it.</PhobosDispatch_VisitNoGround>
+  <PhobosDispatch_VisitNoPath>Nobody could walk to it from the edge of the map.</PhobosDispatch_VisitNoPath>
+  <PhobosDispatch_VisitSent>{FACTION} is getting a mechanic ready, who will come to {THING}.</PhobosDispatch_VisitSent>
+  <PhobosDispatch_VisitComing>{FACTION}'s mechanic is here to work on {THING}.</PhobosDispatch_VisitComing>
+  <PhobosDispatch_VisitNotNeeded>{FACTION}'s mechanic found {THING} in order already, and has turned back.</PhobosDispatch_VisitNotNeeded>
+  <PhobosDispatch_VisitDanger>There are enemies near {THING}, so {FACTION}'s mechanic did not land.</PhobosDispatch_VisitDanger>
+  <PhobosDispatch_VisitNoLanding>{FACTION}'s mechanic found no way to get to {THING}.</PhobosDispatch_VisitNoLanding>
+  <PhobosDispatch_VisitDoing>helping with {THING}: {TASK}</PhobosDispatch_VisitDoing>
+  <PhobosDispatch_VisitDoneLabel>The work is done</PhobosDispatch_VisitDoneLabel>
+  <PhobosDispatch_VisitDone>{VISITOR} has finished work on {THING} and is leaving.</PhobosDispatch_VisitDone>
+  <PhobosDispatch_VisitPartLabel>Not all of it could be done</PhobosDispatch_VisitPartLabel>
+  <PhobosDispatch_VisitPart>{VISITOR} is leaving {THING} with this still to do:\n{LEFT}</PhobosDispatch_VisitPart>
+  <PhobosDispatch_VisitDid>What was done:\n{WHAT}</PhobosDispatch_VisitDid>
+  <PhobosDispatch_VisitLeftBehind>{FACTION} could not wait any longer for {VISITOR}, who is left behind here.</PhobosDispatch_VisitLeftBehind>
+  <PhobosDispatch_VisitLost>{FACTION}'s mechanic, sent to work on {THING}, is lost.</PhobosDispatch_VisitLost>
+  <PhobosDispatch_VisitRideLost>What {FACTION}'s mechanic came in was destroyed. It costs you {GOODWILL} goodwill.</PhobosDispatch_VisitRideLost>
+  <PhobosDispatch_ShuttleWaits>Waiting for {VISITOR}.</PhobosDispatch_ShuttleWaits>
+  <PhobosDispatch_GravshipVisitor>Somebody who came to help is still aboard, and would be carried off:</PhobosDispatch_GravshipVisitor>
+  <PhobosDispatch_TaskBreakdown>Repair the {PART}</PhobosDispatch_TaskBreakdown>
+  <PhobosDispatch_TaskFuel>Fill the tanks with {FUEL}</PhobosDispatch_TaskFuel>
 </LanguageData>

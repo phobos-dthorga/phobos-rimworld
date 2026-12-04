@@ -65,12 +65,17 @@
     <silverPerGoodwill>50</silverPerGoodwill>
     <allyShare>0.75</allyShare>
     <refundIfGone>0.5</refundIfGone>
+    <!-- Somebody who comes and does the work (0.454.0): 10 more, another 10 to land among enemies, and 15 lost besides if what they came in is destroyed. Authored. -->
+    <visitorGoodwill>10</visitorGoodwill>
+    <dangerGoodwill>10</dangerGoodwill>
+    <lostRideGoodwill>15</lostRideGoodwill>
+    <visitorSetting>PhobosFramework.rescueMechanics</visitorSetting>
     <cooldownTicks>60000</cooldownTicks>
     <!-- An hour to set out and 100 ticks a tile: two hours at the least, twelve at the most. -->
     <delayTicks>5000~30000</delayTicks>
     <ticksPerTile>100</ticksPerTile>
     <optionText>Ask for help with {THING}</optionText>
-    <askText>{THING} cannot go on:\n{CAUSES}\n\n{FACTION} can bring this to it in about {TIME}, and your people do the work:\n{GOODS}</askText>
+    <askText>{THING} cannot go on:\n{CAUSES}\n\n{FACTION} can be there in about {TIME}.</askText>
     <sentText>{FACTION} is getting it ready, and will bring it to {THING}.</sentText>
     <letterLabel>Help is here</letterLabel>
     <letterText>{FACTION} has brought the parts for {THING}: {WHAT}.</letterText>
@@ -78,6 +83,14 @@
       <li>
         <key>Parts</key>
         <label>Send the parts ({GOODWILL} goodwill)</label>
+      </li>
+      <li>
+        <key>Mechanic</key>
+        <label>Send a mechanic ({GOODWILL} goodwill)</label>
+      </li>
+      <li>
+        <key>MechanicAnyway</key>
+        <label>Send a mechanic all the same ({GOODWILL} goodwill)</label>
       </li>
     </choices>
   </Phobos.Framework.Dispatches.PhobosDispatchDef>

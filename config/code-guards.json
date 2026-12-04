@@ -367,6 +367,19 @@
           "why": "the shared place itself"
         }
       ]
+    },
+    {
+      "id": "gravship-launch-notes",
+      "rule": "What the window before a gravship launches should also say is added by one patch, so two notes never look for the window in two ways.",
+      "use": "GravshipLaunchNotes.Register (src/PhobosFramework/Dispatches/GravshipLaunchNotes.cs)",
+      "pattern": "nameof\\(GravshipUtility\\.PreLaunchConfirmation\\)",
+      "files": ["src/**/*.cs"],
+      "except": [
+        {
+          "path": "src/PhobosFramework/Dispatches/GravshipLaunchNotes.cs",
+          "why": "the shared place itself"
+        }
+      ]
     }
   ]
 }

@@ -1185,7 +1185,7 @@ PhobosReports.AddStanding("my mod's kilns", home => KilnsOutOfLime(home).Select(
 
 ## What other factions send when asked (Framework 0.448.0)
 
-**A dispatch is one faction sending goods to a place.** A `PhobosDispatchDef` is a kind of dispatch. It shows on every comms console's call to a faction that is not hostile, and on a radio call with D'thorga Radio Framework (0.453.0), refused with its reason where it does not apply. From `mods/PhobosFramework/Common/Defs/Phobos/Dispatches.xml`, trimmed to one choice:
+**A dispatch is one faction sending goods, or somebody who works, to a place.** A `PhobosDispatchDef` is a kind of dispatch. It shows on every comms console's call to a faction that is not hostile, and on a radio call with D'thorga Radio Framework (0.453.0), refused with its reason where it does not apply. From `mods/PhobosFramework/Common/Defs/Phobos/Dispatches.xml`, trimmed to one choice:
 
 ```xml
 <Phobos.Framework.Dispatches.PhobosDispatchDef>
@@ -1246,7 +1246,19 @@ PhobosReports.AddStanding("my mod's kilns", home => KilnsOutOfLime(home).Select(
 </Phobos.Framework.Dispatches.PhobosTroubleSourceDef>
 ```
 
-The class is a `DispatchTroubleSource`, whose `Find()` gives a `DispatchTrouble` for each of the player's things that cannot go on: the thing, its name, what is wrong in whole sentences, the goods that would mend it, and what nobody can bring. `DispatchTroubles.Lacking(map, needs)` takes off what the player has there. With no goods there is no offer. It is asked only as a call opens, so it keeps nothing. The price, the journey and the letters are the rescue's own.
+The class is a `DispatchTroubleSource`, whose `Find()` gives a `DispatchTrouble` for each of the player's things that cannot go on: the thing, its name, what is wrong in whole sentences, the goods that would mend it, and what nobody can bring. `DispatchTroubles.Lacking(map, needs)` takes off what the player has there. With no goods and no work there is no offer. It is asked only as a call opens, so it keeps nothing. The price, the journey and the letters are the rescue's own.
+
+**Somebody who comes and works** (0.454.0) is the same for every kind of dispatch:
+
+| From C# or XML | What it does |
+| --- | --- |
+| `DispatchTask` | One piece of work at a thing: `Label`, `WorkTicks`, `Wanted` (whether it still needs doing) and `Do(visit)`. A class of yours needs a constructor with nothing in it, as it is saved. `visit.Use(def, count)` takes what it needs from what was brought |
+| `DispatchTrouble.Tasks`, `WorkGoods`, `OnlyWork` | What a mechanic could do for a thing of yours, in order; what they bring for it; and what goods alone would not mend, said where nobody can come |
+| `DispatchOffer.Visit` | For an offer of your own worker: the tasks, the visitor's part of the price, and whether they land among enemies. `def.VisitorPrice(sender, receiver, danger)` is the price |
+| `visitorGoodwill`, `dangerGoodwill`, `lostRideGoodwill`, `visitorSetting` on a `PhobosDispatchDef` | What a visitor costs, what landing among enemies adds, what their lost ride costs, and the flag that switches them off |
+| `PhobosCarrierDef` with a `DispatchCarrier` worker | A way for people to come and go, as a courier is for goods: `Arrive`, `Board`, `Leave`, and `Fetch` for somebody whose own ride is gone |
+| `PlaceDanger.To(faction, place)` | The nearest enemy of a faction that could reach a spot, or null. For any use |
+| `GravshipLaunchNotes.Register(heading, names)` | A paragraph of yours in the window before a gravship launches, when you have something to name |
 
 - **An order that finds no place, or no courier, waits two days** and then gives up: the goodwill returns and a letter says so.
 - **Save-safe:** an order whose Def, faction or target class is gone is dropped when the save loads.

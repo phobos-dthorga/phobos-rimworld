@@ -34,6 +34,14 @@ public readonly record struct GravshipTank(ThingDef Fuel, float Held, float Room
         return Piped.Of(thing);
     }
 
+    /// <summary>Puts so many units into a tank that was found by <see cref="Of"/> and has the room.</summary>
+    public static void Fill(ThingWithComps thing, float units)
+    {
+        // The game's refuelling counts items, so a fuel that gives more than one unit each would be counted twice.
+        if (thing.DefComp<CompRefuelable>() is { } refuelable) refuelable.Refuel(units / Math.Max(0.01f, refuelable.Props.FuelMultiplierCurrentDifficulty));
+        else Piped.Fill(thing, units);
+    }
+
     /// <summary>A tank on a pipe network of Vanilla Expanded Framework's, read by name: the core refers to no other mod.</summary>
     static class Piped
     {
@@ -55,6 +63,11 @@ public readonly record struct GravshipTank(ThingDef Fuel, float Held, float Room
             foreach (DefModExtension extension in net?.modExtensions ?? Enumerable.Empty<DefModExtension>())
                 if (Read(extension, "resourceToRangeRatio") is float ratio && ratio > 0f) return ratio;
             return GamePerTile;
+        }
+
+        public static void Fill(ThingWithComps thing, float units)
+        {
+            if (Storage != null && thing.AllComps.Find(c => Storage.IsInstanceOfType(c)) is { } tank) AccessTools.Method(Storage, "AddResource")?.Invoke(tank, new object[] { units });
         }
 
         static object? Read(object? from, string field) => from == null ? null : AccessTools.Field(from.GetType(), field)?.GetValue(from);

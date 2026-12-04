@@ -31,6 +31,15 @@ public static class DispatchRule
     /// <summary>What comes back of a price: this share of it in whole points, rounded the player's way.</summary>
     public static int Back(int goodwill, double share) => (int)Math.Ceiling(Math.Max(0, goodwill) * Math.Clamp(share, 0.0, 1.0) - 1e-6);
 
+    /// <summary>What comes back when somebody who was sent finds nothing left to do: half, for their trouble (authored).</summary>
+    public const float NotNeededShare = 0.5f;
+
+    /// <summary>The least Construction of somebody sent to work (authored): what a friendly town's mechanic has, and enough for any work of ours in the field.</summary>
+    public const int VisitorSkill = 10;
+
+    /// <summary>One part of a price as a share of it.</summary>
+    public static float Share(int part, int whole) => whole <= 0 ? 0f : Math.Clamp((float)part / whole, 0f, 1f);
+
     /// <summary>Whether paying this much would make an enemy of a faction that thinks this of the player.</summary>
     public static bool WouldMakeAnEnemy(int theirGoodwill, int price) => theirGoodwill - price <= HostileAt;
 

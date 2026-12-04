@@ -14,6 +14,8 @@ public enum DispatchFate
     Arrived,
     TurnedBack,
     LostOnWay,
+    /// <summary>Somebody who came is at work there (Framework 0.454.0).</summary>
+    Working,
 }
 
 /// <summary>
@@ -38,6 +40,11 @@ public sealed class DispatchOrder : IExposable
     /// <summary>When they first found the place not to be reached, or -1.</summary>
     public int waitingSince = -1;
     public DispatchFate fate;
+    /// <summary>Who comes to do the work, where somebody does (Framework 0.454.0); else only the goods come.</summary>
+    public DispatchVisit? visit;
+
+    /// <summary>What was asked for, in words.</summary>
+    public string Says => def.Worker.What(key, goods);
 
     public void ExposeData()
     {
@@ -54,6 +61,8 @@ public sealed class DispatchOrder : IExposable
         Scribe_Values.Look(ref due, "due");
         Scribe_Values.Look(ref waitingSince, "waitingSince", -1);
         Scribe_Values.Look(ref fate, "fate");
+        Scribe_Deep.Look(ref visit, "visit");
+        visit?.Of(this);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         goods ??= new List<ThingDefCountClass>();
         goods.RemoveAll(g => g?.thingDef == null);
@@ -134,6 +143,7 @@ public sealed class GameComponent_PhobosDispatches : GameComponent
         NoteAsked(offer.Def, ask.Sender, now);
         Add(new DispatchOrder
         {
+            visit = offer.Visit is { } plan ? new DispatchVisit(plan.Tasks, DispatchRule.Share(plan.Goodwill, offer.Goodwill), plan.LandAnyway) : null,
             def = offer.Def, sender = ask.Sender, receiver = ask.Receiver, target = offer.Target, key = offer.Key, goods = offer.Goods, goodwill = price, favour = favour,
             asked = now, due = now + offer.DelayTicks,
         });
@@ -145,6 +155,7 @@ public sealed class GameComponent_PhobosDispatches : GameComponent
     public void Add(DispatchOrder order)
     {
         order.id = nextId++;
+        order.visit?.Of(order);
         orders.Add(order);
     }
 
@@ -164,8 +175,9 @@ public sealed class GameComponent_PhobosDispatches : GameComponent
         foreach (DispatchOrder order in orders.ToList())
         {
             if (order.due > now) continue;
-            Arrive(order, now);
-            if (order.fate != DispatchFate.OnItsWay) orders.Remove(order);
+            if (order.fate != DispatchFate.Working) Arrive(order, now);
+            else if (order.visit?.Look() != false) order.fate = DispatchFate.Arrived;
+            if (order.fate is not (DispatchFate.OnItsWay or DispatchFate.Working)) orders.Remove(order);
         }
     }
 
@@ -173,30 +185,69 @@ public sealed class GameComponent_PhobosDispatches : GameComponent
     {
         if (order.sender.defeated || order.sender.HostileTo(order.receiver))
         {
-            TurnBack(order, "PhobosDispatch_CalledOff".Translate(order.sender.Name.Named("FACTION"), order.def.Worker.What(order).Named("WHAT")).Resolve(), "called-off");
+            TurnBack(order, "PhobosDispatch_CalledOff".Translate(order.sender.Name.Named("FACTION"), order.Says.Named("WHAT")).Resolve(), "called-off");
             return;
         }
-        if (order.target.Find() is { } place && Deliver(order, place)) return;
+        if (order.target.Find() is { } place && (order.visit != null ? Visit(order, order.visit, place) : Deliver(order, place))) return;
         // A ship in flight, a map not open, a deck with no open spot: they wait, and then give up.
         if (order.waitingSince < 0) order.waitingSince = now;
         if (!order.target.Gone && !DispatchRule.GivesUp(order.waitingSince, now)) return;
         bool gone = order.target.Gone;
-        float share = gone ? order.def.refundIfGone : 1f;
-        int back = DispatchRule.Back(order.goodwill, share), favour = DispatchRule.Back(order.favour, share);
-        string text = "PhobosDispatch_NotFound".Translate(order.sender.Name.Named("FACTION"), order.def.Worker.What(order).Named("WHAT"), back.Named("GOODWILL")).Resolve();
-        if (order.receiver.IsPlayer)
-        {
-            if (back > 0) order.receiver.TryAffectGoodwillWith(order.sender, back, canSendMessage: false, canSendHostilityLetter: false);
-            if (favour > 0)
-            {
-                FactionThanks.GiveBack(order.sender, favour);
-                text += " " + "PhobosDispatch_FavourBack".Translate(favour.Named("GOODWILL")).Resolve();
-            }
-        }
-        TurnBack(order, text, gone ? "gone" : "not-found");
+        string back = GiveBack(order, gone ? order.def.refundIfGone : 1f);
+        TurnBack(order, "PhobosDispatch_NotFound".Translate(order.sender.Name.Named("FACTION"), order.Says.Named("WHAT")).Resolve() + back, gone ? "gone" : "not-found");
     }
 
-    static bool Deliver(DispatchOrder order, DispatchPlace place)
+    /// <summary>Gives back this share of the price, goodwill and favour alike, and says so, beginning with a space.</summary>
+    static string GiveBack(DispatchOrder order, float share)
+    {
+        if (!order.receiver.IsPlayer) return "";
+        int back = DispatchRule.Back(order.goodwill, share), favour = DispatchRule.Back(order.favour, share);
+        string text = "";
+        if (back > 0)
+        {
+            order.receiver.TryAffectGoodwillWith(order.sender, back, canSendMessage: false, canSendHostilityLetter: false);
+            text = " " + "PhobosDispatch_GoodwillBack".Translate(back.Named("GOODWILL")).Resolve();
+        }
+        if (favour > 0)
+        {
+            FactionThanks.GiveBack(order.sender, favour);
+            text += " " + "PhobosDispatch_FavourBack".Translate(favour.Named("GOODWILL")).Resolve();
+        }
+        return text;
+    }
+
+    /// <summary>Somebody comes to do the work (Framework 0.454.0). Where they cannot land, or will not for the enemies there, the goods come alone and their part of the price returns. False
+    /// when nothing could be done yet.</summary>
+    static bool Visit(DispatchOrder order, DispatchVisit visit, DispatchPlace place)
+    {
+        string thing = order.target.Label ?? "", sender = order.sender.Name;
+        if (!visit.tasks.Any(t => t.Wanted))
+        {
+            TurnBack(order, "PhobosDispatch_VisitNotNeeded".Translate(sender.Named("FACTION"), thing.Named("THING")).Resolve() + GiveBack(order, DispatchRule.NotNeededShare), "not-needed");
+            return true;
+        }
+        bool danger = !visit.landAnyway && PlaceDanger.To(order.sender, place) != null;
+        if (!danger && visit.Begin(place))
+        {
+            order.fate = DispatchFate.Working;
+            if (order.receiver.IsPlayer)
+                Find.LetterStack.ReceiveLetter(order.def.letterLabel, "PhobosDispatch_VisitComing".Translate(sender.Named("FACTION"), thing.Named("THING")).Resolve() + " " + visit.ArrivalText,
+                    LetterDefOf.PositiveEvent, place.Look, order.sender);
+            return true;
+        }
+        string why = (danger ? "PhobosDispatch_VisitDanger" : "PhobosDispatch_VisitNoLanding").Translate(sender.Named("FACTION"), thing.Named("THING")).Resolve();
+        if (order.goods.Count == 0)
+        {
+            TurnBack(order, why + GiveBack(order, 1f), danger ? "danger" : "no-landing");
+            return true;
+        }
+        if (!Deliver(order, place, why + " ")) return false;
+        if (Seen.Wants("dispatch.goods-instead", null, danger ? "danger" : "no-landing")) Seen.Note("dispatch.goods-instead", null, order.Says, danger ? "danger" : "no-landing");
+        return true;
+    }
+
+    /// <param name="instead">Why the goods come alone, where somebody was to come with them: their part of the price returns, and the letter says so.</param>
+    static bool Deliver(DispatchOrder order, DispatchPlace place, string instead = "")
     {
         foreach (PhobosCourierDef courier in DispatchCouriers.For(order.sender, place))
         {
@@ -208,10 +259,11 @@ public sealed class GameComponent_PhobosDispatches : GameComponent
                 continue;
             }
             order.fate = DispatchFate.Arrived;
-            if (Seen.Wants("dispatch.arrived", null, courier.defName)) Seen.Note("dispatch.arrived", null, order.def.Worker.What(order), courier.defName);
-            if (order.waitingSince >= 0 && Seen.Wants("dispatch.waited")) Seen.Note("dispatch.waited", null, order.def.Worker.What(order));
+            if (Seen.Wants("dispatch.arrived", null, courier.defName)) Seen.Note("dispatch.arrived", null, order.Says, courier.defName);
+            if (order.waitingSince >= 0 && Seen.Wants("dispatch.waited")) Seen.Note("dispatch.waited", null, order.Says);
             if (!order.receiver.IsPlayer) return true;
-            string text = order.def.letterText.Formatted(order.sender.Name.Named("FACTION"), order.def.Worker.What(order).Named("WHAT"), (order.target.Label ?? "").Named("THING")).Resolve() + " " + courier.arrivalText;
+            string text = instead + order.def.letterText.Formatted(order.sender.Name.Named("FACTION"), order.Says.Named("WHAT"), (order.target.Label ?? "").Named("THING")).Resolve() + " " + courier.arrivalText;
+            if (order.visit != null) text += GiveBack(order, order.visit.share);
             Find.LetterStack.ReceiveLetter(order.def.letterLabel, text, LetterDefOf.PositiveEvent, place.Look, order.sender);
             return true;
         }
@@ -219,7 +271,7 @@ public sealed class GameComponent_PhobosDispatches : GameComponent
     }
 
     /// <summary>The goods as things, in stacks of their own size.</summary>
-    static List<Thing> Make(List<ThingDefCountClass> goods)
+    internal static List<Thing> Make(List<ThingDefCountClass> goods)
     {
         var made = new List<Thing>();
         foreach (ThingDefCountClass good in goods)
