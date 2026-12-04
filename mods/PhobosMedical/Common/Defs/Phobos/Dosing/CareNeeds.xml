@@ -67,7 +67,7 @@
   <Phobos.Dosing.Defs.PhobosCareNeedDef>
     <defName>PhobosCare_Vacuum</defName>
     <label>caught in vacuum</label>
-    <description>Someone is caught in vacuum and harmed by it, and carries something that raises vacuum resistance. They take it themselves; no doctor goes in (0.30.0).</description>
+    <description>Someone is caught in vacuum and harmed by it, and carries something that raises vacuum resistance. They take it themselves; no doctor goes in.</description>
     <workerClass>Phobos.Dosing.Needs.CareNeedWorker_Vacuum</workerClass>
     <order>2</order>
     <seriousness>LifeThreatening</seriousness>
@@ -79,7 +79,7 @@
   <Phobos.Dosing.Defs.PhobosCareNeedDef>
     <defName>PhobosCare_Toxic</defName>
     <label>protection from toxins</label>
-    <description>Toxic buildup has begun and its source is still around the person: something in stock keeps toxins out while they are there (0.30.0).</description>
+    <description>Toxic buildup has begun and its source is still around the person: something in stock keeps toxins out while they are there.</description>
     <workerClass>Phobos.Dosing.Needs.CareNeedWorker_Toxic</workerClass>
     <order>38</order>
     <seriousness>Minor</seriousness>

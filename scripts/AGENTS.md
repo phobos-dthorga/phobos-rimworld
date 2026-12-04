@@ -45,6 +45,7 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
 | Everything a commit needs checked (the gate) | `check-all.py` | `gate.md` |
 | The radio's HF tables, from VOACAP and NTIA's LFMF in WSL (`run`, `pack`, `show`, `ground`, `ship`) | `hf-tables.py` | `docs/development/radio-hf.md` (this repository) |
 | Whether a fitting, tune or upgrade node declares a grant, figure, mount or key nothing reads | the kit's `effects` (gate step "declared effects") | `effects.md` |
+| What asks for each text a player reads, what looks wrong in it, and what was judged of it | the kit's `words` | `words.md` |
 | Harmony targets and by-name lookups | `check-targets.py` | `rimworld-targets.md` |
 | The generated tables in our docs: projects, Harmony patches, what each mod needs, each mod's settings | `doc-tables.py` | `doc-tables.md` |
 | What the tools, builds and tests left behind | `cleanup.py` | `cleanup.md` |
@@ -288,6 +289,12 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
   phobos-modkit's `effects check`, by this repository's `config/effects.json`. **A new fitting or node that fails it is finished, not
   excused**: add what reads it, or, only where the name is a deliberate marker, an `accepted` entry with why. A new kind of reader (a
   Def field naming a grant or a figure) goes in the table's `readers`. Run `effects list` for the whole picture.
+- **Every text a player reads can be checked** (the owner, 4 Dec 2026: "translatable strings are verified for their accuracy, notability,
+  etc."; kit 1.178.0, `external/phobos-modkit/docs/words.md`): from `external/phobos-modkit/python`, `python -m phobos_modkit words list
+  --root ../../..` gives the texts most worth a look, `show --id` one with the code beside it, and `judge` keeps an answer. **After adding
+  or changing texts, run `words list --in mods/<Mod> --finding nobody-asks --finding names-nothing --finding avoided`** and put right what is
+  ours. Judge only what you read against its code, by your session's name; `--by owner` is for the owner's own answer. A name of the
+  game's, and words our texts avoid, go in `config/words.json`.
 - **Every mod of ours has one fixed ID, in `config/products.json`** (the owner's choice of 5 Dec 2026, "Yes, a fixed ID each"; kit 1.177.0,
   `external/phobos-modkit/docs/products.md`), with its folder, package ID, changelog and every name it has had. **A new mod gets an entry
   in the commit that starts it**, with how the test list writes it before a version in `inRows`; a renamed one gets its new name first in

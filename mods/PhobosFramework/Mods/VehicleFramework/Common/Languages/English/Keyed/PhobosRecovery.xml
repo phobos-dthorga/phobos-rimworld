@@ -13,7 +13,6 @@
   <PhobosRecovery_LandOnly>Only a land vehicle can be towed or winched, and {TOWED} is not one.</PhobosRecovery_LandOnly>
   <PhobosRecovery_EngineOn>{TOWED} is ready to drive. Undraft it so it rolls free behind the tow bar.</PhobosRecovery_EngineOn>
   <PhobosRecovery_TowingSomething>{TOWED} is towing or winching something itself. Let that go first.</PhobosRecovery_TowingSomething>
-  <PhobosRecovery_TooHeavyToTow>{TOWED} weighs {WEIGHT} kg: too much for {TRACTOR} to tow, which can take up to {LIMIT} kg. Send a heavier vehicle.</PhobosRecovery_TooHeavyToTow>
   <PhobosRecovery_WinchBusy>{TRACTOR} is winching {TOWED}. Stop the winch first.</PhobosRecovery_WinchBusy>
   <PhobosRecovery_BeingTowed>{TRACTOR} is being towed by {TOW}.</PhobosRecovery_BeingTowed>
 

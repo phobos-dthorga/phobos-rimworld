@@ -21,6 +21,14 @@ says the owner tested it.
   page for this mod. The README and the Workshop draft now name the owner's later passes and the C-17. Nothing in play changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.57.1] - 2026-12-05 - Draft
+
+Texts put right, found by the new check of every text a player reads. Not yet tested in game. No setting is new, and nothing is saved.
+
+### Fixed
+
+- **A section heading that no settings page showed any more is gone** (in the nuclear missiles' texts). Nothing in play changes.
+
 ## [0.57.0] - 2026-12-05 - Draft
 
 Part of the work on the constant lag in a big colony. Not yet tested in game (rows 1703 and 1704 of the test pass). No setting is new, and nothing is saved.

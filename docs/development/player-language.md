@@ -68,6 +68,17 @@ It follows the Phobos Ostranauts and Phobos Kenshi guides, adapted to RimWorld.
 - **Creative text written by Claude** (contact stories, faction voices, letters) is labelled
   agent-written in the changelog, and held for the owner's review.
 
+## Checking the texts (5 Dec 2026)
+
+The owner asked for every translatable text to be checked "for their accuracy, notability, etc." The kit's `words` asks three things of each
+text: **is it true, is it worth saying, and is it plain?** It shows the code beside the text and keeps the answers
+([how](https://github.com/phobos-dthorga/phobos-modkit/blob/main/docs/words.md)). What the first look found, so that new texts avoid it:
+
+- **Our own notes in a player's text**: "(authored)", "(approximate)", a version number. "About" is enough for a player; the label goes in a
+  comment beside the figure. `config/words.json` now lists these as words to avoid.
+- **A quoted choice that is called something else**: quote the game's words as the game writes them.
+- **Texts left behind** when a refusal became a warning: take the text out in the commit that stops asking for it.
+
 ## Vehicle tabs (8 Nov 2026)
 
 The vehicle systems' two inspector tabs follow the display mode like everything else. **Dashboard** is for every mode: gauges,

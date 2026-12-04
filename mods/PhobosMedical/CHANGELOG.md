@@ -21,6 +21,16 @@ entry says the owner tested it.
   changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.46.1] - 2026-12-05 - Draft
+
+Texts put right, found by the new check of every text a player reads. Not yet tested in game. No setting is new, and nothing is saved.
+
+### Fixed
+
+- **The setting for the least medical care that is dosed now names the choices as the game does**: "doctor care, but no medicine", where it
+  said "No medicine", which no choice is called.
+- **Two care needs no longer end in a version number** (vacuum, and toxins that are still around).
+
 ## [0.46.0] - 2026-12-04 - Draft
 
 For the reports between your homes. Needs D'thorga Framework 0.442.0, and D'thorga Radio Framework 0.189.0 to carry them. Not yet tested in game (row 1310).

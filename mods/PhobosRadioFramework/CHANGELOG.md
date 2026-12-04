@@ -51,6 +51,15 @@ Every chance, price and time is authored. Not yet tested in game (rows 1731 to 1
 - **PhobosTownRadioPartDef has price, setLabel and sets**: what a town pays for it, what the thing is called, and which of the player's things bring it.
 - SettlementRadios.KeepsRadio(faction) says whether a faction keeps radio by itself; HasRadio(faction) is now also true where one of its towns was given one. KitOf takes a town as well.
 
+## [0.206.1] - 2026-12-05 - Draft
+
+Texts put right, found by the new check of every text a player reads. Not yet tested in game. No setting is new, and nothing is saved.
+
+### Fixed
+
+- **Nine radio modes and the full-size ground-plane antenna no longer say "(authored)" or "(approximate)" in their descriptions.** Those were
+  notes of ours; the words "about" stay, and the notes stand beside the figures in the files.
+
 ## [0.206.0] - 2026-12-05 - Draft
 
 The radar sites take power from a line. Needs D'thorga Framework 0.455.0. Not yet tested in game (row 1672 of the test pass). **No setting is new or changed.**

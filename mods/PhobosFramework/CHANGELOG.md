@@ -20,6 +20,16 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.456.3] - 2026-12-05 - Draft
+
+Texts put right, found by the new check of every text a player reads. Not yet tested in game. No setting is new, and nothing is saved.
+
+### Fixed
+
+- **"Materials to fit and tune" no longer speaks of a version number** in its tooltip, which meant nothing to a player.
+- **Seven texts that nothing showed any more are gone** (refusals for brakes, a clutch, a tow and a sling that have since become warnings or
+  other words), so translators have less to do. Nothing in play changes.
+
 ## [0.456.2] - 2026-12-05 - Draft
 
 A weather screen minds a heater beside it. Not yet tested in game (row 1642 of the test pass). The small mod with the two instruments, D'thorga Weather 0.1.0, is now whole, so the weather station of 0.451.0 now shows in a game that has it, with its two settings.
