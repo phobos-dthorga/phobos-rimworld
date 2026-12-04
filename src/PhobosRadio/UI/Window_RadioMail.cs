@@ -233,7 +233,7 @@ public sealed partial class Window_RadioMail : Window
         Read();
         using (new TextBlock(GameFont.Medium)) Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width - 260f, 34f), "PhobosRadioMail_Title".Translate(home.Parent.LabelCap.Named("HOME")));
         HomeButton(new Rect(inRect.xMax - 250f, inRect.y + 2f, 215f, 28f));
-        var top = new Rect(inRect.x, inRect.y + TitleHigh, inRect.width, mapHigh);
+        var top = new Rect(inRect.x, inRect.y + TitleHigh, inRect.width, mapHigh + MailMap.FootHigh);
         if (map.Draw(top, mapPlaces, mapWays, pane == Pane.Ask ? Asked : pane == Pane.Write && roadKey == null ? place : pane == Pane.Inbox ? selected?.place : null, shownWay, trail, pane == Pane.Write ? roadKey : null) is { } clicked) Clicked(clicked);
         var tabs = new Rect(inRect.x, top.yMax + Gap, inRect.width, TabsHigh);
         Tabs(tabs);

@@ -1772,6 +1772,16 @@ Then you are asked whether to answer. **Answering may bring visitors some days l
 - **Blocking costs you only the words.** Goodwill, notes, pictures and books still come.
 - **Every letter says the way it came**: the round postmarks on the paper, and under it each place in order with its time.
 - **The map across the top** shows your homes, the towns mail reaches, where it is night, and everything under way. **Click a town to write to it.**
+- **Moving the map** (from 0.218.0):
+
+  | Do this | And |
+  | --- | --- |
+  | Click empty ground | It comes to the middle |
+  | Drag the map | It comes along |
+  | Turn the mouse wheel over it, or press **+** and **-** under it | It comes closer, or shows more of the planet |
+  | Press **Fit** | It goes back to showing your homes, your mail and the nearest towns by itself |
+
+  It stays where you put it until you press **Fit** or close the window. Ground that is not painted yet is dark, and is painted once you stop moving. **If a box says it is still painting, pause the game for a moment**: it goes much faster then.
 - **How much is kept:** 1,000 letters, by the setting **Most mail kept** (D'thorga Framework's settings, General, Mail). At the limit the oldest read routine letter goes first. **An unread or pinned letter never goes to make room**, so pin what you want to keep.
 - **Gotcha: if all that is kept is unread or pinned, new routine letters are turned away**, and you are told.
 - Letters that researchers wrote before this version are listed too, without postmarks. They cannot be pinned or thrown away.

@@ -29,6 +29,23 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.218.0] - 2026-12-05 - Draft
+
+The map in the mail window can be moved. Not yet tested in game (rows 1825 to 1827). No setting is new. It needs D'thorga Framework 0.463.0.
+
+### Added
+
+- **Move the mail's map, and bring it closer**: click empty ground to bring it to the middle, drag the map, or use the mouse wheel or the + and - buttons under it. It stays where you put it until you press **Fit**.
+- **A box on the map when its ground is slow to come**, with how much is painted. It says to pause the game for a moment, and paused the map is painted at least five times as fast.
+
+### Changed
+
+- **What the colours mean stands under the map, no longer over it**, where it hid the places along the bottom edge.
+
+### Fixed
+
+- **Places very far apart from north to south all fit on the map.** It never showed more than about half the planet from its middle to its sides, so some could be cut off at the top and bottom, and the ground could be painted again and again for as long as the window was open.
+
 ## [0.217.0] - 2026-12-05 - Draft
 
 The station's log as one picture. Not yet tested in game (rows 1823 and 1824). No setting is new.

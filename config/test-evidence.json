@@ -62,6 +62,8 @@
     "1820": [{"key": "radio.price-past", "variant": "sell", "expect": {"lists": ">= 2"}}],
     "1821": [{"key": "radio.price-past", "variant": "pay", "expect": {"lists": ">= 2"}}],
     "1823": [{"key": "radio.log-strip", "expect": {"kinds": ">= 1"}}],
+    "1825": ["radio.mail-map-moved"],
+    "1826": ["radio.mail-map-slow"],
     "1774": ["radio.enemy-radar-shadowed"],
     "1775": ["radio.enemy-radar-heard"],
     "1777": ["radio.own-battery-mistake"],

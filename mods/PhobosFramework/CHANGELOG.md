@@ -20,6 +20,18 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.463.0] - 2026-12-05 - Draft
+
+A flat map of the planet that can be moved by hand, for D'thorga Radio Framework 0.218.0. Nothing in play changes by itself. No setting is new.
+
+### For modders
+
+- **FlatMapWindow is the part of a flat map that is looked at**, dragged and brought closer; FlatMapRule.Through makes the map that shows what the window does, to be painted afresh.
+
+### Fixed
+
+- **FlatMapRule.Holding keeps every place in a wide, low picture**, up to the whole globe. It stopped at half the globe from the middle to the sides, and cut off what lay beyond to the north and south.
+
 ## [0.462.1] - 2026-12-05 - Draft
 
 Enemies at your power lines follow the storyteller you chose. Not yet tested in game (row 1685 shows the new words). No setting is new and no default changed; **two descriptions on the General page say more**.

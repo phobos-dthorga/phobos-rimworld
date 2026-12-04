@@ -477,6 +477,27 @@ Each who hears it has 15 % to have somebody listening, three of them at most. [A
 - **If the mod is removed**, code books, mailbags and the place on the map go with it, as any mod's things do.
 - **Not yet measured in play** with `scripts/perf.py`: that asks the owner first. By reading, with both settings off it is nothing but one look an hour at whatever books, bags and meetings there are; with the first on, one evaluation of the links from a few enemy towns when a plain report crosses, which is some times a day.
 
+## Moving the map
+
+Radio 0.218.0 with Framework 0.463.0, 5 Dec 2026; test rows 1825 to 1827. **Not yet tested in game.** No setting is new. The owner, of the map in the mail window: "You're not able to scroll that lovely map above? Is that by
+design and on purpose for a reason?" It was not: the map framed itself, and moving it had never been thought of. Told how it could work, they said "Yup, we can absolutely do that" [O].
+
+| Question | Answer |
+| --- | --- |
+| What it lets the player do | Look at any part of the planet, tell apart towns that lie close together, and click one that was not in view |
+| What it stops them doing | Nothing. A drag that began on the map used to move the window; the rest of the window still does |
+| How it changes what they do | A town to write to can be found by where it is, not only by its name in a list |
+| What outside it notices | Nothing, on purpose: it is a way of looking |
+
+- **What is painted is slid and stretched while it moves**, and is dark where there is no paint yet. The owner: "The player can approximate where they need to go on the map by lining up non-rendered areas with areas that are already rendered. It's a compromise, but a necessary one" [O].
+- **It is painted afresh once it has been still for 0.2 s** [A], behind what is shown, and takes its place when done. The picture turns a little as it does: each has north up in its own middle.
+- **A box in the middle when the painting is slow**, saying to pause the game: the owner's idea, "It's something I already do" [O]. It comes after 0.35 s with half a second or more still to go [A], and then stays until it is done. **Paused, it paints for 10 ms a frame and not 2** [A], so that the advice is true.
+- **A click on empty ground is a way to move it with no drag**, and a press counts as a click until the mouse has gone 9 pixels, about twice the game's own distance [A]: for anyone whose hand is unsteady.
+- **By hand it comes to 8 tiles from its middle to its edge**, twice as close as by itself, and goes out to the whole globe [A].
+- **What the colours mean moved to a strip under the map**, with the buttons. Over the map it hid the places along its lower edge, as the owner's screenshot showed.
+- **A fault found on the way** [C]: the map stopped widening at half the globe from its middle to its sides. As it is more than five times as wide as high, places over some 54 degrees apart from north to south did not all fit. Such a place was never in view, so the ground was begun afresh at each look, once a second of play.
+- **Cost** [C], not measured: while it moves, the one texture it draws at rest. Afterwards, one painting, as when the window opens.
+
 ## The mock-up page
 
 [Radio Mail Mock-up](https://claude.ai/artifact/47U22VnN3J82PFhAAYDUny), one file, made on 4 Dec 2026 and checked in a browser on a wide and a narrow screen.

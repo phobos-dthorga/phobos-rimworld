@@ -33,6 +33,16 @@ Click to see the mail from here.</PhobosRadioPost_MapHomeTip>
 
 Click to write to it.</PhobosRadioPost_MapTownTip>
   <PhobosRadioPost_MapFarTip>{TOWN} of {FACTION}. Mail cannot reach it from this home now.</PhobosRadioPost_MapFarTip>
+  <PhobosRadioPost_MapCloser>+</PhobosRadioPost_MapCloser>
+  <PhobosRadioPost_MapCloserTip>Bring the map closer. The mouse wheel over the map does the same.</PhobosRadioPost_MapCloserTip>
+  <PhobosRadioPost_MapFurther>-</PhobosRadioPost_MapFurther>
+  <PhobosRadioPost_MapFurtherTip>Show more of the planet. The mouse wheel over the map does the same.</PhobosRadioPost_MapFurtherTip>
+  <PhobosRadioPost_MapFit>Fit</PhobosRadioPost_MapFit>
+  <PhobosRadioPost_MapFitTip>Show your homes, your mail under way and the nearest towns it reaches, and keep them in view. Lit while it is on.
+
+Click empty ground to bring it to the middle, or drag the map. It then stays where you put it until you press this.</PhobosRadioPost_MapFitTip>
+  <PhobosRadioPost_MapPainting>Painting the map: {SHARE}</PhobosRadioPost_MapPainting>
+  <PhobosRadioPost_MapPaintingPause>Pause the game for a moment and it catches up much faster.</PhobosRadioPost_MapPaintingPause>
   <PhobosRadioPost_TabInbox>Inbox</PhobosRadioPost_TabInbox>
   <PhobosRadioPost_TabInboxUnread>Inbox ({COUNT} new)</PhobosRadioPost_TabInboxUnread>
   <PhobosRadioPost_TabInboxTip>What has come, for all your homes together.</PhobosRadioPost_TabInboxTip>

@@ -58,7 +58,56 @@ public class FlatMapRuleTests
         Assert.Equal(0.05, FlatMapRule.Holding(new List<Globe3> { Place(100, 5) }, 3.5, 0.05).HalfWidth, 9);
         // Opposite sides of the planet still give a picture.
         FlatMapRule whole = FlatMapRule.Holding(new List<Globe3> { Place(0, 0), Place(180, 0) }, 2.0, 0.05);
-        Assert.True(whole.HalfWidth <= Math.PI);
+        Assert.True(whole.HalfWidth <= FlatMapRule.Widest(2.0));
+    }
+
+    [Fact]
+    public void AWideLowPictureHoldsPlacesFarApartFromNorthToSouth()
+    {
+        // The mail's map is more than five times as wide as it is high. Stopped at half the globe, these two were cut off it.
+        var places = new List<Globe3> { Place(10, 50), Place(20, -45) };
+        FlatMapRule map = FlatMapRule.Holding(places, 5.44, 0.05);
+        Assert.True(map.HalfWidth > Math.PI);
+        Assert.All(places, place => Assert.True(map.Shows(place, 0.03)));
+        // Asked again for the same places it is the same picture, so nothing is painted afresh.
+        Assert.True(map.Same(FlatMapRule.Holding(places, 5.44, 0.05)));
+        Assert.False(map.Same(FlatMapRule.Holding(new List<Globe3> { Place(10, 50), Place(20, -40) }, 5.44, 0.05)));
+    }
+
+    [Fact]
+    public void AWindowIsDraggedWithTheMouseAndComesCloserAboutIt()
+    {
+        (double atX, double atY) = FlatMapWindow.Whole.Seen(0.3, 0.8);
+        Assert.Equal(0.3, atX, 9);
+        Assert.Equal(0.8, atY, 9);
+        FlatMapWindow near = FlatMapWindow.Whole.Sized(0.25, 0.7, 0.2);
+        (double underX, double underY) = near.Under(0.7, 0.2);
+        Assert.Equal(0.7, underX, 9);
+        Assert.Equal(0.2, underY, 9);
+        // Dragged right by a tenth, a point is seen a tenth further right, however close the window is.
+        (double x, double y) = near.Dragged(0.1, -0.05).Seen(underX, underY);
+        Assert.Equal(0.8, x, 9);
+        Assert.Equal(0.15, y, 9);
+    }
+
+    [Fact]
+    public void APictureMadeThroughAWindowShowsWhatTheWindowDid()
+    {
+        var map = new FlatMapRule(Place(140, -37), 0.6, 5.0);
+        FlatMapWindow window = FlatMapWindow.Whole.Sized(0.5, 0.8, 0.5).Dragged(0.1, 0.2);
+        FlatMapRule own = map.Through(window)!;
+        Assert.Equal(0.3, own.HalfWidth, 9);
+        // The same place is in the middle of both.
+        (double x, double y) = map.At(own.Middle);
+        (double seenX, double seenY) = window.Seen(x, y);
+        Assert.Equal(0.5, seenX, 9);
+        Assert.Equal(0.5, seenY, 9);
+        FlatMapWindow back = map.WindowOn(own);
+        Assert.Equal(window.X, back.X, 9);
+        Assert.Equal(window.Y, back.Y, 9);
+        Assert.Equal(window.Size, back.Size, 9);
+        // Past the far side of the globe there is nothing to look at.
+        Assert.Null(new FlatMapRule(Place(0, 0), Math.PI, 1.0).Through(new FlatMapWindow(1.6, 0.5, 1)));
     }
 
     [Fact]

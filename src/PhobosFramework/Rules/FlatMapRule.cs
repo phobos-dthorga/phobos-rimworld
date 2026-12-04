@@ -16,6 +16,32 @@ public readonly record struct Globe3(double X, double Y, double Z)
 }
 
 /// <summary>
+/// The part of a flat picture that is looked at, moved and brought closer by hand (Framework 0.463.0): its middle, in shares of the picture from its left and from its top, and how
+/// much of the picture's width and height is seen. It may lie partly or wholly off the picture. Game-free.
+/// </summary>
+public readonly record struct FlatMapWindow(double X, double Y, double Size)
+{
+    /// <summary>All of the picture, and nothing else.</summary>
+    public static readonly FlatMapWindow Whole = new(0.5, 0.5, 1);
+
+    /// <summary>Where a point of the picture is seen, in shares of the window. Outside 0 to 1 it is not seen.</summary>
+    public (double X, double Y) Seen(double x, double y) => ((x - X) / Size + 0.5, (y - Y) / Size + 0.5);
+
+    /// <summary>The point of the picture seen at a place in the window.</summary>
+    public (double X, double Y) Under(double x, double y) => (X + (x - 0.5) * Size, Y + (y - 0.5) * Size);
+
+    /// <summary>What is seen dragged along by so much of the window's width and height: to the right shows more of what is on the left.</summary>
+    public FlatMapWindow Dragged(double right, double down) => this with { X = X - right * Size, Y = Y - down * Size };
+
+    /// <summary>The same with another size, where the point seen at a place in the window stays there.</summary>
+    public FlatMapWindow Sized(double size, double x, double y)
+    {
+        (double underX, double underY) = Under(x, y);
+        return new FlatMapWindow(underX - (x - 0.5) * size, underY - (y - 0.5) * size, size);
+    }
+}
+
+/// <summary>
 /// Part of the planet laid flat (Framework 0.439.0; docs/development/radio-mail.md, "How it looks"): everything stands in its true direction and at its true distance from the
 /// middle of the picture (the azimuthal equidistant projection), north up there. Figures are in radians: 1 is about 57 degrees of the globe. Game-free.
 /// </summary>
@@ -48,7 +74,8 @@ public sealed class FlatMapRule
     }
 
     /// <summary>
-    /// The picture that shows every one of some places, with room about them; never closer than <paramref name="least"/> radians across half of it.
+    /// The picture that shows every one of some places, with room about them; never closer than <paramref name="least"/> radians across half of it. A wide, low picture of places far
+    /// apart has nothing at its sides, past the far side of the globe (Framework 0.463.0; before, it stopped at half the globe, and what lay beyond was cut off).
     /// </summary>
     public static FlatMapRule Holding(IReadOnlyList<Globe3> places, double aspect, double least)
     {
@@ -77,10 +104,28 @@ public sealed class FlatMapRule
                 continue;
             }
             double wide = Math.Max(Math.Max(Math.Abs(left), Math.Abs(right)), Math.Max(Math.Abs(low), Math.Abs(high)) * aspect) * Margin;
-            return new FlatMapRule(middle, Math.Min(Math.PI, Math.Max(least, wide)), aspect);
+            return new FlatMapRule(middle, Math.Min(Widest(aspect), Math.Max(least, wide)), aspect);
         }
         return new FlatMapRule(middle, least, aspect);
     }
+
+    /// <summary>Radians from the middle to the right edge where the whole globe is in the picture.</summary>
+    public static double Widest(double aspect) => Math.PI * Math.Max(1, aspect);
+
+    /// <summary>Whether another picture is this one.</summary>
+    public bool Same(FlatMapRule other) =>
+        Math.Abs(HalfWidth - other.HalfWidth) < 1e-9 && Math.Abs(HalfHeight - other.HalfHeight) < 1e-9 && (middle + other.middle * -1.0).Length < 1e-9;
+
+    /// <summary>The window on this picture that shows about what another one does: its middle and its size truly, with what is far from the middle a little off.</summary>
+    public FlatMapWindow WindowOn(FlatMapRule other)
+    {
+        (double x, double y) = At(other.middle);
+        return new FlatMapWindow(x, y, other.HalfWidth / HalfWidth);
+    }
+
+    /// <summary>The picture of its own that shows about what a window on this one does, or null with the window's middle past the far side of the globe.</summary>
+    public FlatMapRule? Through(FlatMapWindow window) =>
+        From(window.X, window.Y) is { } at ? new FlatMapRule(at, HalfWidth * window.Size, HalfWidth / HalfHeight) : null;
 
     /// <summary>Where a place is, in radians east and north of the middle.</summary>
     (double X, double Y) Flat(Globe3 place)
