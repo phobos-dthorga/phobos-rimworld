@@ -113,7 +113,7 @@ public sealed class MapComponent_PhobosFx : MapComponent
 
     public MapComponent_PhobosFx(Map map) : base(map) { }
 
-    public static MapComponent_PhobosFx? For(Map? map) => map?.GetComponent<MapComponent_PhobosFx>();
+    public static MapComponent_PhobosFx? For(Map? map) => Persistence.RememberedPart.Of<MapComponent_PhobosFx>(map);
 
     /// <summary>Keeps a thing giving off this emission for <paramref name="ticks"/> more ticks, one per <paramref name="key"/>; asked again
     /// before it runs out, it simply carries on.</summary>

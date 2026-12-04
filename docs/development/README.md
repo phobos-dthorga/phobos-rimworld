@@ -263,7 +263,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [The AGENTS.md split](agents-split-2026-11-21.md) (21 Nov 2026): where each of the 99 rules went; the root 56 to 14 KB. Built.
 - [Smoke run on a lean profile](smoke-run-design.md) (18 Nov 2026): our mods alone on the quick-test map, spawned and ticked before an install. Design.
 - [Finding: patch XML kept in memory](patch-xml-kept-alive-2026-11-21.md) (21 Nov 2026): 453 MB held via VEF's settings code. Found; nothing changed.
-- [Performance savings](performance-savings.md) (4 Dec 2026): figures before and after, what changed, the game's lock, what was left. Built, measured.
+- [Performance savings](performance-savings.md) (5 Dec 2026): what changed, the game's lock, the constant lag, what was left. Built; the last not measured.
 - [Desktop front end for the Phobos tools](tools-desktop-research.md) (9 Nov 2026): the research behind D'thorga Companion. Research.
 
 ## Archive

@@ -54,7 +54,7 @@ public sealed class MapComponent_PhobosGroundWetness : MapComponent
     /// <summary>The map's figure for open ground, or 0 with no map.</summary>
     public static float OpenOn(Map? map) => For(map)?.wetness ?? 0f;
 
-    public static MapComponent_PhobosGroundWetness? For(Map? map) => map?.GetComponent<MapComponent_PhobosGroundWetness>();
+    public static MapComponent_PhobosGroundWetness? For(Map? map) => Persistence.RememberedPart.Of<MapComponent_PhobosGroundWetness>(map);
 
     /// <summary>The last map asked for and its component, together in one object so a reader never sees half of a pair.</summary>
     sealed class Last

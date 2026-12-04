@@ -3,6 +3,7 @@
   "doc": "docs/development/in-game-test-pass.md",
   "game": "rimworld",
   "rows": {
+    "1702": ["patching.comp-lookups-checked"],
     "1297": [{"key": "radio.beacon", "variant": "convoy"}],
     "1298": {"parts": {
       "on foot": [{"key": "radio.beacon", "variant": "foot"}],

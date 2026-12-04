@@ -58,7 +58,10 @@ its defaults.
 - **Settings that change Defs** are read by XML patches through `PatchFlags` (`PatchOperationPhobosFlag`), and take effect at the
   next start. A **switched patch** (`SwitchedPatch`) goes in and comes out with its setting while the game runs, so a busy method
   costs nothing until asked for (first used for rain soaking the fields). `CompLookupLock` is one, on by default: it takes the lock out of
-  the game's lookup of a thing's comps, for every mod ([performance savings](../performance-savings.md)).
+  the game's lookup of a thing's comps, for every mod, and spares the search for a comp class nothing is built on
+  ([performance savings](../performance-savings.md)).
+- **`RememberedPart`** finds a map's or a game's component once and keeps it, for questions asked each step or shot. The game's own
+  `GetComponent` walks every mod's. A service's `For(map)` goes through it.
 - **`SettingsImport`** carries a player's settings across a move of folder or Mod class, once, while the mod has no file of its
   own yet (the seven-to-one merges of 7 Nov 2026 used it).
 - **`DisplayMode`**: Plain, Operator or Engineer: the same reason at every depth; Plain never shows a decibel or a percentage.
@@ -285,6 +288,7 @@ All under `src/PhobosFramework/` unless named.
 | `FrameworkMod.cs` | `FrameworkSettings`, the load line, the settings pages |
 | `UI/SettingsBook.cs`, `SettingsImport.cs`, `DisplayMode.cs` | Books, pages, `SettingsList`, `SettingsBookMod`; settings moves; display depth |
 | `Patching/PatchFlags.cs`, `Patching/SwitchedPatch.cs`, `Patching/CompLookupLock.cs` | Settings read by XML patches; a patch a setting puts in and takes out; the game's comp lookup without its lock |
+| `Rules/UnextendedRule.cs`, `Persistence/RememberedPart.cs` | Which classes nothing is built on; a component found once |
 | `Logging/Logs.cs`, `HostLog.cs`, `GameLogKeeper.cs`, `ErrorNotes.cs` | The logger's host, our category, the keeper, error notes |
 | `Rules/GameLogRules.cs`, `Rules/ErrorAttributionRule.cs` | The revive cap; reading a trace for our code |
 | `LoadReport.cs`, `UI/UiGuard.cs` | The load line; the screen guard |

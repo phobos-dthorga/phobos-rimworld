@@ -20,6 +20,20 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.449.1] - 2026-12-05 - Draft
+
+Part of the work on the constant lag in a big colony. Nothing in play changes but the time it takes. Not yet tested in game (rows 1701 and 1702 of the test pass). **No setting is new**: **Quicker checks of what things can do** (General page, **Performance**, on as before) now does more.
+
+### Changed
+
+- **Quicker checks of what things can do: a "no" no longer looks through everything a thing has**, for each feature that no mod builds on. In the owner's list of mods that is about nine in ten of the features there are, though not some of the busiest, such as power and switches, which other mods do build on. Those are asked about as before. The answers are the same for every mod.
+- **Our own questions about a map are answered at once**: whether it has fallout, a room's gases, the lines for protective gear, the wind, the wetness of the ground, and who is visiting a vehicle. Each used to look through every mod's list for the map, each time.
+
+### For modders
+
+- **RememberedPart** (Phobos.Framework.Persistence): its Of, given a map or a game, finds your own MapComponent or GameComponent once and remembers it, safely from any thread.
+- A dev action, **Framework: check the quicker comp lookups**, goes through every thing on every map and says in the log whether any would be answered otherwise than by the game.
+
 ## [0.449.0] - 2026-12-05 - Draft
 
 A friendly faction can bring what a grounded gravship lacks. Not yet tested in game (rows 1608 to 1614 of the test pass). **One setting is new**: **Other factions can be asked to help with a breakdown** (General page, under **Other factions**), on to start.

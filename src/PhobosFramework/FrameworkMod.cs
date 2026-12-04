@@ -183,7 +183,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.449.0";
+    public const string ModVersion = "0.449.1";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -203,6 +203,7 @@ public class FrameworkMod : SettingsBookMod
         HarmonyPatchApplier.ApplyEach(new Harmony(PackageId), typeof(FrameworkMod).Assembly, LogPrefix);
         Patching.CompLookupLock.Apply();
         Logging.GameLogKeeper.Listen();
+        LongEventHandler.ExecuteWhenFinished(Patching.CompLookupLock.Sort);
         LongEventHandler.ExecuteWhenFinished(LogLoaded);
         // The owner's card of 28 Nov 2026, "Load checks": mistakes inside our Defs' nested objects, as config errors.
         LongEventHandler.ExecuteWhenFinished(Defs.NestedConfigChecks.Run);

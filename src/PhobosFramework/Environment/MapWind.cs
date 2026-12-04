@@ -110,7 +110,7 @@ public sealed class MapComponent_PhobosWind : MapComponent
         }
     }
 
-    public static MapComponent_PhobosWind? For(Map? map) => map?.GetComponent<MapComponent_PhobosWind>();
+    public static MapComponent_PhobosWind? For(Map? map) => Persistence.RememberedPart.Of<MapComponent_PhobosWind>(map);
 
     void Start()
     {
