@@ -20,6 +20,18 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.456.0] - 2026-12-05 - Draft
+
+The mechanic another faction sends can come to a convoy on the road. Not yet tested in game (rows 1638 to 1640 of the test pass). **No setting is new or changed.**
+
+### Added
+
+- **Send a mechanic to a convoy on the road**: they meet it where it stands and do one thing after another, for the same price as anywhere else. The convoy's own text names the work in hand and the time left. If the convoy moves on first, what is done stays done, and a letter says what is left.
+
+### For modders
+
+- **What other factions send has a page of its own**, with a whole example of a task: docs/modding/dispatches.md. A PhobosCarrierDef can go to the road.
+
 ## [0.454.0] - 2026-12-05 - Draft
 
 A faction can send a mechanic to something of yours that is stuck. Not yet tested in game (rows 1619 and 1626 to 1637 of the test pass). **One setting is new**: **A mechanic may land and work beside it** (General page, under **Other factions can be asked to help with a breakdown**), on to start.

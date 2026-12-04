@@ -91,7 +91,7 @@ public sealed class DispatchAsked : IExposable
 /// </summary>
 public sealed class GameComponent_PhobosDispatches : GameComponent
 {
-    const int LookTicks = 250;
+    internal const int LookTicks = 250;
 
     List<DispatchOrder> orders = new();
     List<DispatchAsked> asked = new();

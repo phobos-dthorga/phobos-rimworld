@@ -1,6 +1,6 @@
 # Dispatches: help and goods sent by another faction (4 Dec 2026)
 
-**Status (5 Dec 2026):** designed, with the owner's answers in; being built in the [order below](#the-order-it-is-built-in). The call that shows what it waits for (FD1) is built in Radio Framework 0.200.2, not yet tested in game. The core and supply drops on it (FD2 to FD4, FD6, FD7) are built in Framework 0.448.0, not yet tested in game (rows 543 and 1603 to 1607). Parts and fuel for a grounded gravship (FD5, and FD8 for gravships) are built in Framework 0.449.0, not yet tested in game (rows 1608 to 1614). The same for vehicles, aircraft and convoys (FD8) is built in Framework 0.452.0, not yet tested in game (rows 1615 to 1620). Asking by radio (FD9) is built in Radio Framework 0.204.0 with Framework 0.453.0, not yet tested in game (rows 731 and 1621 to 1625). The mechanic who comes, and danger (FD10, FD11), are built in Framework 0.454.0, not yet tested in game (rows 1619 and 1626 to 1637). Of the rest, only what the order marks as built is in a mod.
+**Status (5 Dec 2026):** designed, with the owner's answers in, and built in the [order below](#the-order-it-is-built-in). The call that shows what it waits for (FD1) is built in Radio Framework 0.200.2, not yet tested in game. The core and supply drops on it (FD2 to FD4, FD6, FD7) are built in Framework 0.448.0, not yet tested in game (rows 543 and 1603 to 1607). Parts and fuel for a grounded gravship (FD5, and FD8 for gravships) are built in Framework 0.449.0, not yet tested in game (rows 1608 to 1614). The same for vehicles, aircraft and convoys (FD8) is built in Framework 0.452.0, not yet tested in game (rows 1615 to 1620). Asking by radio (FD9) is built in Radio Framework 0.204.0 with Framework 0.453.0, not yet tested in game (rows 731 and 1621 to 1625). The mechanic who comes, and danger (FD10, FD11), are built in Framework 0.454.0, not yet tested in game (rows 1619 and 1626 to 1637). Work for a convoy on the road (FD12) is built in Framework 0.456.0, not yet tested in game (rows 1638 to 1640). **The rescue is whole; FD20 to FD24 are designed only.**
 
 **Where it came from.** A colonist beside a broken-down Hind looked stuck on the radio. He was keying a call by Morse, and nothing showed it. The owner then asked: "when you have a broken down vehicle, aircraft, etc. and no option for fixing it any other way and therefore getting back home, is that you request help from a friendly faction for maybe at the cost of some goodwill", who "come in with their own vehicle, aircraft, etc. with the needed replacement parts that have been communicated over said radio line, and either you or the friendly then does the fix". [O]
 
@@ -49,7 +49,7 @@
 | FD9 | **By radio**: the line's price, mishearing, favours | [O] **Built**, Radio 0.204.0 |
 | FD10 | **The visitor**: a mechanic who gets out, walks over, works through the tasks and leaves. Any dispatch with tasks uses the same behaviour | [O] **Built**, 0.454.0 |
 | FD11 | **Danger** (`PlaceDanger`): how dangerous a spot is *for a given faction*. A plain question any feature may ask | [O, A] **Built**, 0.454.0 |
-| FD12 | **Work for a convoy with no map**: a halt on the road, repairs finishing one by one | [A] |
+| FD12 | **Work for a convoy with no map**: a halt on the road, repairs finishing one by one | [A] **Built**, 0.456.0 |
 
 **The asking is separate from the dispatch.** The choices, prices and refusals are plain data (`DispatchOffers`); the console, a radio call, a quest or a button each show them their own way.
 
@@ -165,6 +165,12 @@ Read in the game, 4 Dec 2026 [C]:
 - **Danger** is any enemy of theirs that fights within 45 cells, or a gun in place within its own range. It is asked at the call and again as they arrive.
 - **The price for a mechanic is three quarters for an ally**, as for the goods.
 
+**On the road, as built in 0.456.0** [A, for the owner to revise]:
+
+- **The same visit and the same tasks, with nobody to be seen**: a `PhobosCarrierDef` that goes to the road, and the order's own look every 250 ticks in place of a walking person. The convoy is stopped as they meet it, and its own text says what they do and how long it still takes.
+- **Moving on ends it**, or being caught up in something on a map. What is done stays done, and a letter says what is left.
+- **No danger is asked of the road**: nothing there is known to be near until FD20.
+
 ## The price
 
 All [A], for the owner to revise.
@@ -215,7 +221,7 @@ The rescuers' aircraft is another faction's vehicle, crewed by its people, as a 
 | 5 | Rescue by parts, for vehicles, aircraft and convoys (FD8) | Built, Framework 0.452.0 |
 | 6 | By radio (FD9), and the player guide | Built, Radio 0.204.0 with Framework 0.453.0 |
 | 7 | The visitor and danger (FD10, FD11), and the second setting | Built, Framework 0.454.0 |
-| 8 | A convoy on the road (FD12), and the page for other modders | Next |
+| 8 | A convoy on the road (FD12), and [the page for other modders](../modding/dispatches.md) | Built, Framework 0.456.0 |
 
 ## Related records
 

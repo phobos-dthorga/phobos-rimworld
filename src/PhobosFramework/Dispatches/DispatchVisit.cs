@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Interface;
 using Phobos.Framework.Rules;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 using Verse.AI;
@@ -77,6 +79,8 @@ public sealed class DispatchVisit : IExposable
     PhobosCarrierDef? carrier;
     Pawn? visitor;
     Thing? ride;
+    Caravan? road;
+    bool onRoad;
     int mapId = -1;
     int since = -1, downedSince = -1, strandedSince = -1;
     float worked;
@@ -107,6 +111,9 @@ public sealed class DispatchVisit : IExposable
     /// <summary>What they came in, where it waits for them; null for one who walked.</summary>
     public Thing? Ride => ride;
 
+    /// <summary>The convoy they work at on the road, where there is no map to get out on (Framework 0.456.0); null otherwise.</summary>
+    public Caravan? Road => onRoad && stage == VisitStage.Working ? road : null;
+
     /// <summary>The share of the task at hand that is done.</summary>
     public float Progress(DispatchTask task) => Mathf.Clamp01(worked / Mathf.Max(1, task.WorkTicks));
 
@@ -118,7 +125,7 @@ public sealed class DispatchVisit : IExposable
         foreach (PhobosCarrierDef way in DispatchCarriers.For(order.sender, place))
         {
             carrier = way;
-            mapId = place.Map.uniqueID;
+            mapId = place.Road == null ? place.Map.uniqueID : -1;
             since = Find.TickManager.TicksGame;
             if (!way.Worker.Arrive(this, place))
             {
@@ -170,6 +177,14 @@ public sealed class DispatchVisit : IExposable
     {
         ride = null;
         Out();
+    }
+
+    /// <summary>The carrier's: they have met this convoy on the road and begin at once, with nobody to be seen (Framework 0.456.0).</summary>
+    public void OutOnRoad(Caravan convoy)
+    {
+        road = convoy;
+        onRoad = true;
+        stage = VisitStage.Working;
     }
 
     void GiveLord()
@@ -252,8 +267,31 @@ public sealed class DispatchVisit : IExposable
         return things;
     }
 
+    /// <summary>A step of the work on the road: one task after another, while the convoy stands.</summary>
+    bool LookOnRoad(int now)
+    {
+        bool there = road is { Destroyed: false } && order.target.Find()?.Road == road;
+        bool stands = there && carrier?.Worker.Stands(this) != false;
+        if (stands && !order.sender.HostileTo(order.receiver) && now - since <= LongestTicks && TaskOnRoad is { } task)
+        {
+            if (Work(task, GameComponent_PhobosDispatches.LookTicks)) carrier?.Worker.Worked(this);
+            return false;
+        }
+        if (!stands) Seen.Note("dispatch.road-left", null, order.sender.Name);
+        Finish(stands ? "" : "PhobosDispatch_VisitRoadLeft".Translate(order.sender.Name.Named("FACTION"), (order.target.Label ?? "").Named("THING")).Resolve() + "\n\n");
+        stage = VisitStage.Over;
+        return true;
+    }
+
+    DispatchTask? TaskOnRoad => tasks.Find(t => !t.done && t.Wanted);
+
+    /// <summary>What they are doing on the road and how long it still takes, for the convoy's own line.</summary>
+    public string? RoadLine => Road == null || TaskOnRoad is not { } task ? null
+        : JobWait.Line("PhobosDispatch_VisitRoadDoing".Translate(order.sender.Name.Named("FACTION"), task.Label.Named("TASK")).Resolve(), (int)(task.WorkTicks * (1f - Progress(task))));
+
     /// <summary>They have done what they can: the player is told, what is left over is put down, and they go.</summary>
-    void Finish()
+    /// <param name="why">Why they stop before they are done, with a blank line after it, or nothing.</param>
+    void Finish(string why = "")
     {
         stage = VisitStage.Leaving;
         worked = 0f;
@@ -264,13 +302,26 @@ public sealed class DispatchVisit : IExposable
         if (did.Count > 0) text += "\n\n" + "PhobosDispatch_VisitDid".Translate(did.ToLineList("  - ").Named("WHAT")).Resolve();
         PutDownGoods();
         if (!order.receiver.IsPlayer) return;
-        Find.LetterStack.ReceiveLetter(left.Count == 0 ? "PhobosDispatch_VisitDoneLabel".Translate() : "PhobosDispatch_VisitPartLabel".Translate(), text,
-            left.Count == 0 ? LetterDefOf.PositiveEvent : LetterDefOf.NeutralEvent, order.target.Subject is { Spawned: true } subject ? subject : visitor, order.sender);
+        Find.LetterStack.ReceiveLetter(left.Count == 0 ? "PhobosDispatch_VisitDoneLabel".Translate() : "PhobosDispatch_VisitPartLabel".Translate(), why + text,
+            left.Count == 0 ? LetterDefOf.PositiveEvent : LetterDefOf.NeutralEvent,
+            order.target.Subject is { Spawned: true } subject ? subject : onRoad ? order.target.Find()?.Look ?? LookTargets.Invalid : visitor, order.sender);
     }
 
     void PutDownGoods()
     {
-        if (Goods.Count == 0 || visitor is not { SpawnedOrAnyParentSpawned: true }) return;
+        if (Goods.Count == 0) return;
+        if (onRoad)
+        {
+            // With the convoy, or where its people are now.
+            if (order.target.Find() is not { } place) return;
+            foreach (Thing thing in TakeGoods())
+            {
+                if (place.Road != null) CaravanInventoryUtility.GiveThing(place.Road, thing);
+                else GenPlace.TryPlaceThing(thing, place.Near, place.Map, ThingPlaceMode.Near);
+            }
+            return;
+        }
+        if (visitor is not { SpawnedOrAnyParentSpawned: true }) return;
         Map map = visitor.MapHeld;
         IntVec3 at = visitor.PositionHeld;
         foreach (Thing thing in TakeGoods()) GenPlace.TryPlaceThing(thing, at, map, ThingPlaceMode.Near);
@@ -290,6 +341,7 @@ public sealed class DispatchVisit : IExposable
     {
         int now = Find.TickManager.TicksGame;
         if (stage == VisitStage.Over) return true;
+        if (onRoad) return LookOnRoad(now);
         bool rideGone = ride is { Destroyed: true } or Pawn { Dead: true };
         if (visitor == null || visitor.Destroyed || visitor.Dead)
         {
@@ -392,6 +444,8 @@ public sealed class DispatchVisit : IExposable
         Scribe_References.Look(ref visitor, "visitor", saveDestroyedThings: true);
         Scribe_References.Look(ref ride, "ride");
         Scribe_Values.Look(ref mapId, "mapId", -1);
+        Scribe_Values.Look(ref onRoad, "onRoad");
+        Scribe_References.Look(ref road, "road");
         Scribe_Values.Look(ref since, "since", -1);
         Scribe_Values.Look(ref downedSince, "downedSince", -1);
         Scribe_Values.Look(ref strandedSince, "strandedSince", -1);
@@ -412,6 +466,9 @@ public static class DispatchVisits
     public static DispatchVisit? Of(Pawn pawn) => All.FirstOrDefault(v => v.Visitor == pawn);
 
     public static DispatchVisit? In(Thing ride) => All.FirstOrDefault(v => v.Ride == ride);
+
+    /// <summary>Those at work on this convoy on the road (Framework 0.456.0).</summary>
+    public static DispatchVisit? On(Caravan road) => All.FirstOrDefault(v => v.Road == road);
 
     /// <summary>The visitors on their feet on this map.</summary>
     public static IEnumerable<Pawn> On(Map map) => All.Select(v => v.Visitor).Where(p => p is { Spawned: true } && p.Map == map).Select(p => p!);

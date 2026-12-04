@@ -49,6 +49,8 @@
   <PhobosDispatch_VisitLeftBehind>{FACTION} could not wait any longer for {VISITOR}, who is left behind here.</PhobosDispatch_VisitLeftBehind>
   <PhobosDispatch_VisitLost>{FACTION}'s mechanic, sent to work on {THING}, is lost.</PhobosDispatch_VisitLost>
   <PhobosDispatch_VisitRideLost>What {FACTION}'s mechanic came in was destroyed. It costs you {GOODWILL} goodwill.</PhobosDispatch_VisitRideLost>
+  <PhobosDispatch_VisitRoadDoing>{FACTION}'s mechanic: {TASK}</PhobosDispatch_VisitRoadDoing>
+  <PhobosDispatch_VisitRoadLeft>The convoy moved on before {FACTION}'s mechanic was done with {THING}.</PhobosDispatch_VisitRoadLeft>
   <PhobosDispatch_ShuttleWaits>Waiting for {VISITOR}.</PhobosDispatch_ShuttleWaits>
   <PhobosDispatch_GravshipVisitor>Somebody who came to help is still aboard, and would be carried off:</PhobosDispatch_GravshipVisitor>
   <PhobosDispatch_TaskBreakdown>Repair the {PART}</PhobosDispatch_TaskBreakdown>

@@ -25,7 +25,8 @@ public abstract class DispatchTask_Vehicle : DispatchTask
 
     protected CompPhobosVehicleSystems? Systems => Vehicle?.GetComp<CompPhobosVehicleSystems>() is { Usable: true } usable ? usable : null;
 
-    public override bool Wanted => Vehicle is { Spawned: true, Dead: false };
+    // On a map, or in a convoy on the road.
+    public override bool Wanted => Vehicle is { Dead: false, Destroyed: false } vehicle && (vehicle.Spawned || vehicle.GetVehicleCaravan() != null);
 
     /// <summary>How the vehicle's own messages name them.</summary>
     protected static string NameOf(DispatchVisit visit) => visit.Visitor?.LabelShort ?? visit.Order.sender.Name;

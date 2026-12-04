@@ -226,6 +226,8 @@
     "1633": {"parts": {"their ride destroyed": ["dispatch.ride-lost"]}},
     "1634": {"parts": {"named as the ship launches": ["dispatch.visitor-aboard"]}},
     "1635": [{"key": "dispatch.turned-back", "variant": "not-needed"}],
+    "1638": [{"key": "dispatch.visit", "variant": "PhobosCarrier_Road"}],
+    "1639": ["dispatch.road-left"],
     "1705": [{"key": "radio.radar-job", "variant": "Bands"}],
     "1706": [{"key": "radio.radar-bands-page", "expect": {"places": ">= 1"}}],
     "1709": [{"key": "radio.radar-bands-map", "expect": {"lines": ">= 1"}}],

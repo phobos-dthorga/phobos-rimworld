@@ -35,8 +35,7 @@ public sealed class DispatchTroubleSource_Vehicles : DispatchTroubleSource
         List<ThingDefCountClass> lacking = stoppage.Lacking().Select(n => new ThingDefCountClass(n.def, n.count)).ToList();
         return new DispatchTrouble(vehicle, DispatchTarget_Thing.NameOf(vehicle), stoppage.Causes, DispatchTroubles.Lacking(vehicle.Spawned ? vehicle.Map : null, lacking), stoppage.Beyond)
         {
-            // On the road there is no ground to get out on.
-            Tasks = vehicle.Spawned ? stoppage.Tasks : new List<DispatchTask>(),
+            Tasks = stoppage.Tasks,
             WorkGoods = lacking,
             OnlyWork = stoppage.OnlyWork,
         };

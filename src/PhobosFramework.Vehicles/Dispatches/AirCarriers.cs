@@ -2,6 +2,7 @@ using Phobos.Framework.Dispatches;
 using RimWorld;
 using UnityEngine;
 using Vehicles;
+using Vehicles.World;
 using Verse;
 using Verse.AI.Group;
 
@@ -57,4 +58,23 @@ public sealed class DispatchCarrier_Aircraft : DispatchCarrier
     }
 
     public override void Leave(DispatchVisit visit) => (visit.Ride as VehiclePawn)?.GetComp<CompPhobosFlight>()?.EndVisit();
+}
+
+/// <summary>
+/// People who meet a convoy on the road and work on it there (Framework 0.456.0; docs/development/faction-dispatches.md, FD12). There is no map, so nobody is seen: the convoy stands, its line
+/// says what they do, and one task is done after another. Driving on ends it, with what is done left done.
+/// </summary>
+public sealed class DispatchCarrier_Road : DispatchCarrier
+{
+    public override bool Arrive(DispatchVisit visit, DispatchPlace place)
+    {
+        if (place.Road is not { } convoy) return false;
+        if (convoy is VehicleCaravan { vehiclePather: { Moving: true } pather }) pather.StopDead();
+        visit.OutOnRoad(convoy);
+        return true;
+    }
+
+    public override bool Stands(DispatchVisit visit) => visit.Road is { } convoy && !VehicleMotion.Moving(convoy);
+
+    public override void Worked(DispatchVisit visit) => (visit.Road as VehicleCaravan)?.RecacheVehicles();
 }

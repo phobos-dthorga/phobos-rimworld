@@ -65,10 +65,11 @@ out, walk over and work through it one thing at a time, then leave the way they 
 - **With enemies near, the page warns you first.** **Send a mechanic all the same** costs more, and they land among them. If the enemies come
   only after the call, they do not land: the parts come down alone, and the mechanic's part of the price returns.
 - **If what they came in is destroyed, it costs you 15 goodwill more.**
-- **In orbit** they need open deck for the shuttle, 5 by 5 cells, that your people can walk to.
+- **In orbit** they need open deck for the shuttle, 5 by 3 cells, that your people can walk to.
 - **Before you launch a gravship**, the window names a mechanic who is still aboard, so you don't carry them off by accident.
 - **If you mend it first**, they turn back and half the goodwill returns.
-- **They do not come to a convoy on the road**: there, only parts.
+- **For a convoy on the road** nobody is seen: they meet it, and the convoy's own text names the work and the time left. **Keep it where it is** until
+  they are done; if it moves on, what is done stays done.
 
 ## What it costs, and how long it takes
 

@@ -17,6 +17,8 @@ public class PhobosCarrierDef : Def
     public int order = 100;
     public bool ground = true;
     public bool space;
+    /// <summary>To a convoy on the road, where there is no map to get out on (Framework 0.456.0).</summary>
+    public bool road;
     /// <summary>How they come, a whole sentence for the letter.</summary>
     [MustTranslate] public string arrivalText = "";
 
@@ -37,7 +39,7 @@ public class PhobosCarrierDef : Def
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         if (workerClass == null || !typeof(DispatchCarrier).IsAssignableFrom(workerClass) || workerClass.IsAbstract) yield return "workerClass is not a DispatchCarrier that can be made";
-        if (!ground && !space) yield return "it goes nowhere: neither ground nor space";
+        if (!ground && !space && !road) yield return "it goes nowhere: neither ground, space nor road";
     }
 }
 
@@ -59,6 +61,12 @@ public abstract class DispatchCarrier
     /// <summary>Leaves without them.</summary>
     public virtual void Leave(DispatchVisit visit) { }
 
+    /// <summary>On the road, whether the convoy still stands where it can be worked on (Framework 0.456.0).</summary>
+    public virtual bool Stands(DispatchVisit visit) => true;
+
+    /// <summary>On the road, a piece of work has just been done (Framework 0.456.0).</summary>
+    public virtual void Worked(DispatchVisit visit) { }
+
     /// <summary>Comes for somebody whose own ride is gone. False when this way cannot.</summary>
     public virtual bool Fetch(DispatchVisit visit, DispatchPlace place) => false;
 }
@@ -70,8 +78,7 @@ public static class DispatchCarriers
     static List<PhobosCarrierDef> Ordered =>
         ordered ??= DefDatabase<PhobosCarrierDef>.AllDefsListForReading.OrderBy(d => d.order).ThenBy(d => d.defName).ToList();
 
-    // A convoy on the road has no map to walk about on.
-    static bool Goes(PhobosCarrierDef carrier, DispatchPlace place) => place.Road == null && (place.Space ? carrier.space : carrier.ground);
+    static bool Goes(PhobosCarrierDef carrier, DispatchPlace place) => place.Road != null ? carrier.road : place.Space ? carrier.space : carrier.ground;
 
     /// <summary>Those that can come to this place now, the first choice first.</summary>
     public static IEnumerable<PhobosCarrierDef> For(Faction sender, DispatchPlace place) => Ordered.Where(d => Goes(d, place) && d.Worker.Refusal(sender, place) == null);
