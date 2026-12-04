@@ -614,6 +614,91 @@
       "candidate": "s129-trailer-legs/s129-trailer-legs-43.flac",
       "picked": "2026-11-17",
       "use": "A trailer's legs wound down or up (S129)"
+    },
+    {
+      "candidate": "n22-kiln-fire/n22-kiln-fire-223.flac",
+      "picked": "2026-12-04",
+      "use": "Lime kiln burning (loop) (S172)",
+      "notes": "Measured: the loop's level changes 8.5 dB and dips 3.9 dB at its repeat: the export must pick a better span or refuse it"
+    },
+    {
+      "candidate": "n22-hydrogen-cell/n22-hydrogen-cell-221.flac",
+      "picked": "2026-12-04",
+      "use": "Hydrogen cell splitting water (loop) (S173)"
+    },
+    {
+      "candidate": "n22-air-separator/n22-air-separator-223.flac",
+      "picked": "2026-12-04",
+      "use": "Air separator filling its beds (loop) (S174)"
+    },
+    {
+      "candidate": "n22-air-separator-change/n22-air-separator-change-223.flac",
+      "picked": "2026-12-04",
+      "use": "Air separator's towers changing over (S175)",
+      "notes": "Measured: a narrow tone near 4 kHz, 13 dB above the sound round it: consider a notch"
+    },
+    {
+      "candidate": "n22-ammonia-converter/n22-ammonia-converter-223.flac",
+      "picked": "2026-12-04",
+      "use": "Ammonia converter sending its gas round (loop) (S176)",
+      "notes": "Measured: the loop's level changes 6.4 dB and dips 5.2 dB at its repeat: the export must pick a better span or refuse it"
+    },
+    {
+      "candidate": "n22-urea-works/n22-urea-works-222.flac",
+      "picked": "2026-12-04",
+      "use": "Urea works at work (loop) (S177)",
+      "notes": "Measured: sharp attacks, 23 dB above its loudness"
+    },
+    {
+      "candidate": "n22-urea-pellets/n22-urea-pellets-223.flac",
+      "picked": "2026-12-04",
+      "use": "Finished urea falling into its bin (S178)",
+      "notes": "Measured: sharp attacks, 23 dB above its loudness"
+    },
+    {
+      "candidate": "n22-kiln-charge/n22-kiln-charge-223.flac",
+      "picked": "2026-12-04",
+      "use": "Limestone fed into the kiln by hand (S179)",
+      "notes": "Measured: sharp attacks, 24 dB above its loudness"
+    },
+    {
+      "candidate": "n22-kiln-draw/n22-kiln-draw-221.flac",
+      "picked": "2026-12-04",
+      "use": "Quicklime drawn from the kiln by hand (S180)",
+      "notes": "Measured: strong highs"
+    },
+    {
+      "candidate": "n22-kiln-light/n22-kiln-light-221.flac",
+      "picked": "2026-12-04",
+      "use": "Somebody lighting the kiln's fire (S181)"
+    },
+    {
+      "candidate": "n22-gas-valve/n22-gas-valve-223.flac",
+      "picked": "2026-12-04",
+      "use": "Gas valve opened or closed (S182)"
+    },
+    {
+      "candidate": "n22-gas-let-out/n22-gas-let-out-222.flac",
+      "picked": "2026-12-04",
+      "use": "Gas let out on purpose, or by a relief valve (S183)",
+      "notes": "Measured: strong highs and a narrow tone near 12.5 kHz, 14 dB above the sound round it: consider a notch"
+    },
+    {
+      "candidate": "n22-gas-leak/n22-gas-leak-222.flac",
+      "picked": "2026-12-04",
+      "use": "Machine leaking gas from a worn part (loop) (S184)",
+      "notes": "Measured: strong highs; the loop is 3.9 s"
+    },
+    {
+      "candidate": "n22-gas-holder/n22-gas-holder-223.flac",
+      "picked": "2026-12-04",
+      "use": "Gas holder's bell moving, now and then (S185)",
+      "notes": "Measured: a narrow tone near 10.5 kHz, 15 dB above the sound round it: consider a notch; sharp attacks"
+    },
+    {
+      "candidate": "n22-machine-trips/n22-machine-trips-223.flac",
+      "picked": "2026-12-04",
+      "use": "Works machine breaking down or cutting out (S186)"
     }
   ],
   "runners_up": [

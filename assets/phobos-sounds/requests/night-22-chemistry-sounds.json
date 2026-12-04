@@ -1,0 +1,242 @@
+[
+ {
+  "name": "n22-kiln-fire",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   221,
+   222,
+   223
+  ],
+  "loop": true,
+  "prompt": "A wood and charcoal fire burning steadily in the brick fire box of an old lime kiln: a deep, soft, even roar of draught with small muffled crackles behind a closed iron door and now and then a stone settling, heard from a few metres away. Low pitched, steady and unbroken, no wind, no voices. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "why": "S172, the lime kiln burning (loop), while its fire is lit (docs/development/building-systems.md, step 6). Candidates only, 4 Dec 2026: nothing is wired until the owner picks",
+   "sound": "S172"
+  }
+ },
+ {
+  "name": "n22-hydrogen-cell",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   221,
+   222,
+   223
+  ],
+  "loop": true,
+  "prompt": "An industrial water electrolysis cell at work: a low, steady electrical transformer hum with fine, gentle bubbling of liquid inside a closed steel tank and a slow soft cooling fan. Low pitched, even and unbroken, no high whine, no beeps. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "why": "S173, the hydrogen cell splitting water (loop) (docs/development/building-systems.md, step 6). Candidates only, 4 Dec 2026: nothing is wired until the owner picks",
+   "sound": "S173"
+  }
+ },
+ {
+  "name": "n22-air-separator",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   221,
+   222,
+   223
+  ],
+  "loop": true,
+  "prompt": "A small industrial air compressor feeding two steel towers: a low, even piston chug with a soft, steady rush of air through pellets, heard from a few metres away. Low pitched, regular and unbroken, no high whine, no alarm. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "why": "S174, the air separator filling its beds (loop) (docs/development/building-systems.md, step 6). Candidates only, 4 Dec 2026: nothing is wired until the owner picks",
+   "sound": "S174"
+  }
+ },
+ {
+  "name": "n22-air-separator-change",
+  "engine": "sa3-sfx",
+  "seconds": 3,
+  "seeds": [
+   221,
+   222,
+   223
+  ],
+  "loop": false,
+  "prompt": "Two pneumatic valves changing over on an industrial air dryer: one soft mechanical clunk, then a short, breathy puff of air let out through a silencer, dying away quickly. Dry and clean, mellow, no high whistle. Not loud, not alarming. Length: 3 seconds",
+  "art_plan": {
+   "why": "S175, the air separator's towers changing over, with the small puff it already shows on the map (docs/development/building-systems.md, step 6). Candidates only, 4 Dec 2026: nothing is wired until the owner picks",
+   "sound": "S175"
+  }
+ },
+ {
+  "name": "n22-ammonia-converter",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   221,
+   222,
+   223
+  ],
+  "loop": true,
+  "prompt": "A slow, heavy reciprocating gas compressor with a big iron flywheel: a deep, regular piston thump and turning flywheel with gas rushing softly through thick pipes, heard from a few metres away. Very low pitched, even and unbroken, no high whine, no rattling. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "why": "S176, the ammonia converter sending its gas round (loop) (docs/development/building-systems.md, step 6). Candidates only, 4 Dec 2026: nothing is wired until the owner picks",
+   "sound": "S176"
+  }
+ },
+ {
+  "name": "n22-urea-works",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   221,
+   222,
+   223
+  ],
+  "loop": true,
+  "prompt": "A small chemical works drying a thick hot liquid: a slow, steady plunger pump, thick liquid simmering in a closed steel pan and a small vacuum pump murmuring under it, heard from a few metres away. Low pitched, even and unbroken, no whistle, no alarm. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "why": "S177, the urea works at work (loop) (docs/development/building-systems.md, step 6). Candidates only, 4 Dec 2026: nothing is wired until the owner picks",
+   "sound": "S177"
+  }
+ },
+ {
+  "name": "n22-urea-pellets",
+  "engine": "sa3-sfx",
+  "seconds": 4,
+  "seeds": [
+   221,
+   222,
+   223
+  ],
+  "loop": false,
+  "prompt": "A stream of small hard fertiliser pellets pouring down a short metal chute into a half-full wooden bin: a soft, dry, granular rush that thins to a last few grains. Close, clean, nothing else. Not loud, not alarming. Length: 4 seconds",
+  "art_plan": {
+   "why": "S178, finished urea falling into its bin (docs/development/building-systems.md, step 6). Candidates only, 4 Dec 2026: nothing is wired until the owner picks",
+   "sound": "S178"
+  }
+ },
+ {
+  "name": "n22-kiln-charge",
+  "engine": "sa3-sfx",
+  "seconds": 4,
+  "seeds": [
+   221,
+   222,
+   223
+  ],
+  "loop": false,
+  "prompt": "A load of fist-sized limestone lumps tipped from a barrow into the top of a brick shaft: several dull stone knocks tumbling down and settling, with a little grit. Low and earthy, outdoors, nothing else. Not loud, not alarming. Length: 4 seconds",
+  "art_plan": {
+   "why": "S179, limestone fed into the kiln by hand (docs/development/building-systems.md, step 6). Candidates only, 4 Dec 2026: nothing is wired until the owner picks",
+   "sound": "S179"
+  }
+ },
+ {
+  "name": "n22-kiln-draw",
+  "engine": "sa3-sfx",
+  "seconds": 4,
+  "seeds": [
+   221,
+   222,
+   223
+  ],
+  "loop": false,
+  "prompt": "Burnt lime raked out of the bottom of a kiln with a long iron rake: two slow scrapes of iron over brick and light, chalky lumps tumbling into a metal tray. Dry and dusty, close, nothing else. Not loud, not alarming. Length: 4 seconds",
+  "art_plan": {
+   "why": "S180, quicklime drawn from the kiln by hand (docs/development/building-systems.md, step 6). Candidates only, 4 Dec 2026: nothing is wired until the owner picks",
+   "sound": "S180"
+  }
+ },
+ {
+  "name": "n22-kiln-light",
+  "engine": "sa3-sfx",
+  "seconds": 4,
+  "seeds": [
+   221,
+   222,
+   223
+  ],
+  "loop": false,
+  "prompt": "A fire being lit in a brick fire box: kindling catching with a few small crackles, a soft low whoomph as the draught takes it, then an iron door swung shut with a dull clank. Gentle, close, no explosion. Not loud, not alarming. Length: 4 seconds",
+  "art_plan": {
+   "why": "S181, somebody lighting the kiln's fire (docs/development/building-systems.md, step 6). Candidates only, 4 Dec 2026: nothing is wired until the owner picks",
+   "sound": "S181"
+  }
+ },
+ {
+  "name": "n22-gas-valve",
+  "engine": "sa3-sfx",
+  "seconds": 3,
+  "seeds": [
+   221,
+   222,
+   223
+  ],
+  "loop": false,
+  "prompt": "A heavy iron handwheel valve on an industrial gas pipe turned by hand: two or three slow, greased metal turns and a final firm, dull stop. Close to the listener, dry and clean, no squeal, nothing else. Not loud, not alarming. Length: 3 seconds",
+  "art_plan": {
+   "why": "S182, the gas valve opened or closed (docs/development/building-systems.md, step 6). Candidates only, 4 Dec 2026: nothing is wired until the owner picks",
+   "sound": "S182"
+  }
+ },
+ {
+  "name": "n22-gas-let-out",
+  "engine": "sa3-sfx",
+  "seconds": 5,
+  "seeds": [
+   221,
+   222,
+   223
+  ],
+  "loop": false,
+  "prompt": "Gas let out of a storage tank through a wide vent pipe: a soft, low, airy rush that swells gently and dies away to nothing over a few seconds. Breathy and mellow, no high whistle, no screech. Not loud, not alarming. Length: 5 seconds",
+  "art_plan": {
+   "why": "S183, gas let out of a machine or the gas holder on purpose, or by a relief valve (docs/development/building-systems.md, step 6). Candidates only, 4 Dec 2026: nothing is wired until the owner picks",
+   "sound": "S183"
+  }
+ },
+ {
+  "name": "n22-gas-leak",
+  "engine": "sa3-sfx",
+  "seconds": 8,
+  "seeds": [
+   221,
+   222,
+   223
+  ],
+  "loop": true,
+  "prompt": "A small gas leak at a flange on an industrial pipe: a quiet, steady, breathy hiss, mellow and low, with a faint flutter, heard from close by. Even and unbroken, no whistle, no alarm. Not loud, not alarming. Length: 8 seconds",
+  "art_plan": {
+   "why": "S184, a machine leaking gas from a worn part (loop) (docs/development/building-systems.md, step 6). Candidates only, 4 Dec 2026: nothing is wired until the owner picks",
+   "sound": "S184"
+  }
+ },
+ {
+  "name": "n22-gas-holder",
+  "engine": "sa3-sfx",
+  "seconds": 8,
+  "seeds": [
+   221,
+   222,
+   223
+  ],
+  "loop": false,
+  "prompt": "An old iron gas holder bell floating in its water tank as it slowly rises: two or three long, low, soft metal creaks and a little water lapping against iron. Deep and calm, spacious, no squeal, nothing else. Not loud, not alarming. Length: 8 seconds",
+  "art_plan": {
+   "why": "S185, the gas holder's bell moving, now and then (optional, the chemistry session's suggestion) (docs/development/building-systems.md, step 6). Candidates only, 4 Dec 2026: nothing is wired until the owner picks",
+   "sound": "S185"
+  }
+ },
+ {
+  "name": "n22-machine-trips",
+  "engine": "sa3-sfx",
+  "seconds": 3,
+  "seeds": [
+   221,
+   222,
+   223
+  ],
+  "loop": false,
+  "prompt": "A heavy industrial machine tripping out and stopping: one dull electrical contactor thud, then its heavy parts running down to rest over a moment. Low and solid, no explosion, no alarm, no beep. Not loud, not alarming. Length: 3 seconds",
+  "art_plan": {
+   "why": "S186, a works machine breaking down or cutting out (the chemistry session's suggestion) (docs/development/building-systems.md, step 6). Candidates only, 4 Dec 2026: nothing is wired until the owner picks",
+   "sound": "S186"
+  }
+ }
+]
