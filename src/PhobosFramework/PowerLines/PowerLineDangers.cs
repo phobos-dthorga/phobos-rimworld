@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Incidents;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using RimWorld;
@@ -11,6 +12,7 @@ namespace Phobos.Framework.PowerLines;
 /// <summary>
 /// What else can befall a line (Framework 0.457.0; docs/development/remote-power.md, RP9 and RP10; the owner's card of 4 Dec 2026: each with its own setting, and off at first): a fallen wire that sets dry country
 /// alight, and hostile towns that cut a line near them or take power from it. Nobody is told of a tap: it shows as a loss the wire does not explain, until somebody goes over the line.
+/// Since 0.462.1 the storyteller has a say in what enemies do (<see cref="StoryMercy"/>; the owner, 5 Dec 2026: "Have them follow the storyteller"), and none in a wire that falls or burns.
 /// <para>Cost: nothing with the settings off. Otherwise once a day, each hostile town against each stretch.</para>
 /// </summary>
 public static class PowerLineDangers
@@ -82,6 +84,9 @@ public static class PowerLineDangers
 
     static bool Hostile(Settlement town) => town.Faction is { IsPlayer: false, defeated: false } faction && faction.HostileTo(Faction.OfPlayer);
 
+    /// <summary>Whether it comes to it today. Asked of the storyteller each time, so that what one town has just done keeps the next from doing it the same day.</summary>
+    static bool Comes(float everyDays) => Rand.Chance(StoryMercy.Share() / everyDays);
+
     /// <summary>One day of every hostile town near a line or a power place.</summary>
     internal static void Day(WorldComponent_PhobosPowerLines lines)
     {
@@ -89,8 +94,8 @@ public static class PowerLineDangers
         foreach (Settlement town in Find.WorldObjects.Settlements.Where(Hostile).ToList())
         {
             List<PowerSpan> near = lines.Spans.Where(span => span.Live && WorldPlaces.TilesApart(span.a, town.Tile) <= Rules.enemyTiles).ToList();
-            if (Settings.powerLinesCut && Rand.Chance(1f / Rules.cutEveryDays)) Cut(lines, town, near);
-            if (Settings.powerLinesTapped && Rand.Chance(1f / Rules.tapEveryDays)) Tap(lines, town, near);
+            if (Settings.powerLinesCut && Comes(Rules.cutEveryDays) && Cut(lines, town, near)) StoryMercy.Note();
+            if (Settings.powerLinesTapped && Comes(Rules.tapEveryDays) && Tap(lines, town, near)) StoryMercy.Note();
         }
     }
 

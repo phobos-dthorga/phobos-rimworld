@@ -94,6 +94,8 @@ Three settings beside it, all **off** until you turn them on:
 | **Enemies cut power lines** | A hostile town within **5 tiles** cuts one about once in 30 days, or pulls down a power place nobody is at | Plan the line farther off. People on the spot keep them away |
 | **Enemies tap power lines** | They take 500 to 2,000 W, and **nobody tells you** | In the **Power lines** window, **Lost on the way** turns amber when the wire cannot explain it. **Go over this line** finds it |
 
+**Your storyteller has a say in what enemies do** (from 0.462.1). After a cut or a tap there is as much peace as yours leaves between two large threats, and some leave none. It is less often after losses of your own, as far as your difficulty allows for them. A storyteller who has sent no large threat in the first 60 days brings neither until they do, and nor does a difficulty without large threats. Falling and burning lines go by age, weather and country alone.
+
 ## Places that make power (from 0.457.0)
 
 **A place in the wilds that only makes power, for a line to take home.** Not yet tested in game.

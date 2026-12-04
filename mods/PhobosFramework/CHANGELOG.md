@@ -20,6 +20,14 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.462.1] - 2026-12-05 - Draft
+
+Enemies at your power lines follow the storyteller you chose. Not yet tested in game (row 1685 shows the new words). No setting is new and no default changed; **two descriptions on the General page say more**.
+
+### Changed
+
+- **Enemies cut and tap power lines as often as your storyteller allows**, with those settings on. After a cut or a tap there is as much peace as yours leaves between two large threats, and some leave none. It is less often after losses, as far as your difficulty allows for them, and a difficulty without large threats brings neither, nor does a storyteller who has sent none in the first 60 days. They had a steady pace of their own before. An enemy missile that hits a helper or an aircraft counts too, and the other way round.
+
 ## [0.462.0] - 2026-12-05 - Draft
 
 A line under a strip of time, for D'thorga Radio Framework 0.214.0. Nothing in play changes by itself. No setting is new.

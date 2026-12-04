@@ -72,7 +72,7 @@ public class PhobosPowerLineRulesDef : PhobosRulesDef
 
     // ---- Enemies (Framework 0.457.0), with their settings on ----
     public float enemyTiles = 5f;
-    /// <summary>How often a hostile town cuts a line or pulls down a power place near it, and how often it taps a line, in days on average.</summary>
+    /// <summary>How often a hostile town cuts a line or pulls down a power place near it, and how often it taps a line, in days on average where the storyteller allows all of it.</summary>
     public float cutEveryDays = 30f;
     public float tapEveryDays = 45f;
     /// <summary>How often they choose the power place where both are in reach.</summary>

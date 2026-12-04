@@ -60,7 +60,7 @@
     <fireSpots>4</fireSpots>
     <fireSize>0.6</fireSize>
     <fireGoodwill>-15</fireGoodwill>
-    <!-- Enemies who cut and tap (Framework 0.457.0; RP10), with their settings on: for each hostile town within so many tiles, in days on average. -->
+    <!-- Enemies who cut and tap (Framework 0.457.0; RP10), with their settings on: for each hostile town within so many tiles, in days on average where the storyteller allows all of it. -->
     <enemyTiles>5</enemyTiles>
     <cutEveryDays>30</cutEveryDays>
     <tapEveryDays>45</tapEveryDays>

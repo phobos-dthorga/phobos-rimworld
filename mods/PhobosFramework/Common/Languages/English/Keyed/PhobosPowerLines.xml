@@ -6,9 +6,9 @@
   <PhobosFramework_SettingPowerLinesBurn>Fallen power lines start fires</PhobosFramework_SettingPowerLinesBurn>
   <PhobosFramework_SettingPowerLinesBurnDesc>A line that comes down in hot, dry country while it carries power can set it alight. More of the line burns, a fire comes into a home of yours that it ends at, and a town close by holds it against you. A line that carries nothing starts no fire, so you can switch one off on the worst days.</PhobosFramework_SettingPowerLinesBurnDesc>
   <PhobosFramework_SettingPowerLinesCut>Enemies cut power lines</PhobosFramework_SettingPowerLinesCut>
-  <PhobosFramework_SettingPowerLinesCutDesc>A hostile town cuts a power line of yours that passes close to it, about once in thirty days, or pulls down a dam or another power place that nobody guards. They leave alone what your people stand beside.</PhobosFramework_SettingPowerLinesCutDesc>
+  <PhobosFramework_SettingPowerLinesCutDesc>A hostile town cuts a power line of yours that passes close to it, about once in thirty days, or pulls down a dam or another power place that nobody guards. They leave alone what your people stand beside. After either there is as much peace as your storyteller leaves between two large threats, and some leave none.</PhobosFramework_SettingPowerLinesCutDesc>
   <PhobosFramework_SettingPowerLinesTapped>Enemies tap power lines</PhobosFramework_SettingPowerLinesTapped>
-  <PhobosFramework_SettingPowerLinesTappedDesc>A hostile town may hang a wire of its own on a power line of yours close to it, and take part of what it carries. Nobody tells you. The line loses more than it should, which "Power lines" shows, until a caravan goes over it and takes the wire off.</PhobosFramework_SettingPowerLinesTappedDesc>
+  <PhobosFramework_SettingPowerLinesTappedDesc>A hostile town may hang a wire of its own on a power line of yours close to it, and take part of what it carries. Nobody tells you. The line loses more than it should, which "Power lines" shows, until a caravan goes over it and takes the wire off. After a tap there is as much peace as your storyteller leaves between two large threats, and some leave none.</PhobosFramework_SettingPowerLinesTappedDesc>
 
   <PhobosLine_Watts>{WATTS} W</PhobosLine_Watts>
   <PhobosLine_PerDay>{SILVER} silver a day</PhobosLine_PerDay>
