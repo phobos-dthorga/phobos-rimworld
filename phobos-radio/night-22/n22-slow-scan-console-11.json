@@ -1,0 +1,33 @@
+{
+  "file": "n22-slow-scan-console-11.png",
+  "sha256": "2e748e52fc4589d9e4424d3322522957a2d3b88c8afaad1275e4de9cfbbcea0b",
+  "date": "2026-12-04T14:18:11",
+  "generator": "ComfyUI 0.41.0, local, FLUX.2 Klein 4B base fp8 (Black Forest Labs, Apache 2.0)",
+  "engine": "klein-base",
+  "model": "flux-2-klein-base-4b-fp8.safetensors",
+  "model_sha256": "44bab3a86fe98b85d21dd2a4729ebdc3ae51fb8a39f76e457e18c724219e6840",
+  "prompt": "phobosdthorga, A squat metal control box with a small thick square monitor on top showing a simple picture of hills made of broad horizontal stripes, one large round knob on its front. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One object, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "negative_prompt": "",
+  "seed": 11,
+  "steps": 50,
+  "cfg": 4.0,
+  "sampler": "euler/flux2",
+  "request_file": "assets/phobos-radio/requests/day-22-borrowed-icons.json",
+  "size": [
+    1024,
+    1024
+  ],
+  "seconds": 151.7,
+  "references": [
+    {
+      "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Hitch/Hitch.png",
+      "sha256": "c221ed3553ef4d3e58d398e8bfb23d7f58c282d29dd8f0fe9f1b460fcfb8e15b"
+    },
+    {
+      "image": "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/DualBandRadio.png",
+      "sha256": "3e78d94da571e21b09380385d81f86abde2ebe9778ee06ba5fc68ca43435777a"
+    }
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "lora_strength": 1.0
+}
