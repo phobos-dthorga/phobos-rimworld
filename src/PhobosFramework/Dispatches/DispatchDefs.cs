@@ -1,6 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Patching;
+using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace Phobos.Framework.Dispatches;
@@ -20,8 +25,19 @@ public class PhobosDispatchDef : Def
     public int goodwill = 15;
     /// <summary>How long before the same faction may be asked for this again, in ticks.</summary>
     public int cooldownTicks = GenDate.TicksPerDay;
-    /// <summary>How long it takes to come, in ticks.</summary>
+    /// <summary>How long it takes to come, in ticks: somewhere between the two, or by the distance and never outside them.</summary>
     public IntRange delayTicks = new(5000, 10000);
+    /// <summary>Above 0, how long it takes goes by the distance: an hour to set out, and this many ticks a world tile.</summary>
+    public int ticksPerTile;
+    /// <summary>Above 0, the price goes by what is sent: a point of goodwill for this much silver's worth, between <see cref="goodwill"/> and <see cref="mostGoodwill"/>.</summary>
+    public float silverPerGoodwill;
+    public int mostGoodwill = 40;
+    /// <summary>An ally's share of a price by worth.</summary>
+    public float allyShare = 1f;
+    /// <summary>The share of the goodwill that returns if what it was for is gone when they get there.</summary>
+    public float refundIfGone = 1f;
+    /// <summary>The player's setting that switches it off, by the name it is registered under (PatchFlags), read as a call opens. Empty for none.</summary>
+    public string setting = "";
     /// <summary>What there is to choose from.</summary>
     public List<DispatchChoice> choices = new();
 
@@ -48,6 +64,27 @@ public class PhobosDispatchDef : Def
         }
     }
 
+    /// <summary>Whether the player has it switched on.</summary>
+    public bool On => setting.NullOrEmpty() || PatchFlags.IsOn(setting);
+
+    /// <summary>What these goods cost from this faction, in goodwill, over a comms console.</summary>
+    public int Price(IEnumerable<ThingDefCountClass> goods, Faction sender, Faction receiver)
+    {
+        if (silverPerGoodwill <= 0f) return goodwill;
+        float silver = goods.Sum(g => g.thingDef.BaseMarketValue * g.count);
+        return DispatchRule.Goodwill(silver, silverPerGoodwill, goodwill, mostGoodwill, sender.RelationKindWith(receiver) == FactionRelationKind.Ally ? allyShare : 1f);
+    }
+
+    /// <summary>How long it would take to come to a place on the world map, in ticks.</summary>
+    public int DelayFor(DispatchAsk ask, PlanetTile to)
+    {
+        if (ticksPerTile <= 0) return delayTicks.RandomInRange;
+        float tiles = ask.From is { } from
+            ? WorldPlaces.TilesApart(from, to)
+            : Find.WorldObjects.Settlements.Where(s => s.Faction == ask.Sender).Select(s => WorldPlaces.TilesApart(s.Tile, to)).DefaultIfEmpty(float.PositiveInfinity).Min();
+        return DispatchRule.JourneyTicks(tiles, ticksPerTile, delayTicks.min, delayTicks.max);
+    }
+
     public DispatchChoice? Choice(string key) => choices.Find(c => c.key == key);
 
     public override IEnumerable<string> ConfigErrors()
@@ -55,12 +92,13 @@ public class PhobosDispatchDef : Def
         foreach (string error in base.ConfigErrors()) yield return error;
         if (!typeof(DispatchWorker).IsAssignableFrom(workerClass) || workerClass.IsAbstract) yield return "workerClass is not a DispatchWorker that can be made";
         if (goodwill < 0) yield return "goodwill must not be below 0";
+        if (silverPerGoodwill > 0f && mostGoodwill < goodwill) yield return "mostGoodwill is below goodwill, the least it costs";
         if (workerClass == typeof(DispatchWorker_Choices) && choices.Count == 0) yield return "it offers nothing: it has no choices";
         var keys = new HashSet<string>();
         foreach (DispatchChoice choice in choices)
         {
             if (choice.key.NullOrEmpty() || !keys.Add(choice.key)) yield return "each choice needs a key of its own: '" + choice.key + "'";
-            if (choice.goods.Count == 0) yield return "the choice '" + choice.key + "' sends nothing";
+            if (workerClass == typeof(DispatchWorker_Choices) && choice.goods.Count == 0) yield return "the choice '" + choice.key + "' sends nothing";
         }
     }
 }

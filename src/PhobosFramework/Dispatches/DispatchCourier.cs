@@ -65,7 +65,8 @@ public sealed class DispatchCourier_DropPods : DispatchCourier
     {
         if (!place.Space)
         {
-            DropPodUtility.DropThingsNear(place.Near, place.Map, goods, forbid: false, faction: sender);
+            // Through a roof only where there is no open ground near, as the game then does by itself.
+            DropPodUtility.DropThingsNear(place.Near, place.Map, goods, canRoofPunch: false, forbid: false, faction: sender);
             return true;
         }
         IntVec3 cell = OpenDeck(place);

@@ -1222,8 +1222,29 @@ PhobosReports.AddStanding("my mod's kilns", home => KilnsOutOfLime(home).Select(
 | `GameComponent_PhobosDispatches.Current.Ask(offer, goodwill)` | Takes an offer up: pays, and it is on its way. `goodwill` is your own price, or leave it out |
 | `GameComponent_PhobosDispatches.Current.Add(order)` | Sends a `DispatchOrder` as it is, nothing asked or paid. **Neither its sender nor its receiver need be the player** |
 | `PhobosCourierDef` with a `DispatchCourier` worker | A way to bring goods, for every kind of dispatch: `order` (the lowest goes first), `ground`, `space`. `Refusal` says why not now, an empty text for a reason not worth saying |
-| `DispatchTarget` | Where it goes, found as it arrives. `DispatchTarget_Colony` follows a gravship; a class of yours can follow anything. It is saved with the order |
+| `DispatchTarget` | Where it goes, found as it arrives. `DispatchTarget_Colony` follows a gravship, and `DispatchTarget_Thing` (0.449.0) any thing that can be referred to in a save; a class of yours can follow anything. It is saved with the order |
 | `DispatchAim.Register(at, hint)` | A marker of yours that goods should come down by, and how the player is told of it |
+
+**More a Def can say** (0.449.0):
+
+| Field | What it does |
+| --- | --- |
+| `silverPerGoodwill`, `mostGoodwill`, `allyShare` | The price goes by what is sent: a point for so much silver's worth, between `goodwill` and `mostGoodwill`, and an ally pays this share. For a worker that calls `def.Price(goods, sender, receiver)` |
+| `ticksPerTile` | The time goes by the distance: an hour to set out and so many ticks a world tile, kept within `delayTicks`. Another layer of the world takes the longest |
+| `refundIfGone` | The share of the goodwill that returns when what it was for no longer exists |
+| `setting` | The name of a `PatchFlags` flag that switches the kind off, read each time a call opens |
+
+**Something of yours that can be stuck** joins the offer of help (0.449.0) with one Def and one class:
+
+```xml
+<Phobos.Framework.Dispatches.PhobosTroubleSourceDef>
+  <defName>MyMod_StrandedWalkers</defName>
+  <label>stranded walkers</label>
+  <workerClass>MyMod.TroubleSource_Walkers</workerClass>
+</Phobos.Framework.Dispatches.PhobosTroubleSourceDef>
+```
+
+The class is a `DispatchTroubleSource`, whose `Find()` gives a `DispatchTrouble` for each of the player's things that cannot go on: the thing, its name, what is wrong in whole sentences, the goods that would mend it, and what nobody can bring. `DispatchTroubles.Lacking(map, needs)` takes off what the player has there. With no goods there is no offer. It is asked only as a call opens, so it keeps nothing. The price, the journey and the letters are the rescue's own.
 
 - **An order that finds no place, or no courier, waits two days** and then gives up: the goodwill returns and a letter says so.
 - **Save-safe:** an order whose Def, faction or target class is gone is dropped when the save loads.

@@ -82,6 +82,9 @@ public class FrameworkSettings : ModSettings
     /// <summary>Opening the door on a starved, hot room can make it flare up (Gases/MapComponent_PhobosFlareUps). On by default: the owner's
     /// answer of 3 Dec 2026, over the same thing off by default, though it can badly burn whoever opens the door.</summary>
     public bool flareUps = true;
+    /// <summary>Other factions can be asked to help with a breakdown (Dispatches/; the owner's wish of 4 Dec 2026, docs/development/faction-dispatches.md). On by default: graded
+    /// low, as it costs goodwill only by the player's own choice with the price shown.</summary>
+    public bool rescues = true;
     /// <summary>Parts of a works' machines wear, and their adjustment drifts (Plants/; the owner's words of 4 Dec 2026: "put that behind a gated setting ... By default,
     /// parts should wear though"). Off, nothing wears and blows to a machine spare its parts; what is already worn stays so until it is mended.</summary>
     public bool plantPartsWear = true;
@@ -161,6 +164,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref firesNeedAir, "PhobosFramework_FiresNeedAir", true);
         Scribe_Values.Look(ref flareUps, "PhobosFramework_FlareUps", true);
         Scribe_Values.Look(ref quickCompLookups, "PhobosFramework_QuickCompLookups", true);
+        Scribe_Values.Look(ref rescues, "PhobosFramework_Rescues", true);
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
         Scribe_Values.Look(ref plantWearPace, "PhobosFramework_PlantWearPace", 1f);
         Scribe_Collections.Look(ref setupSeen, "PhobosFramework_SetupSeen", LookMode.Value, LookMode.Value);
@@ -179,7 +183,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.448.0";
+    public const string ModVersion = "0.449.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -193,6 +197,7 @@ public class FrameworkMod : SettingsBookMod
         Instance = this;
         AddSettingsPages();
         Settings = GetSettings<FrameworkSettings>();
+        Patching.PatchFlags.Register("PhobosFramework.rescues", () => Settings.rescues);
         // Framework 0.205.0: the core's own patches, each standing down by itself where it is not wanted (the Architect's sub-tabs when
         // another mod lists them; the loop watch while its setting is off).
         HarmonyPatchApplier.ApplyEach(new Harmony(PackageId), typeof(FrameworkMod).Assembly, LogPrefix);
@@ -294,6 +299,9 @@ public class FrameworkMod : SettingsBookMod
         else report.On(topUps);
         string drones = Recall.Recalls.KindCount + " kind(s) of drone";
         foreach (Recall.PhobosRecallDef broken in Recall.Recalls.Problems) drones += "; " + broken.defName + " stands down (" + broken.problem + ")";
+        const string rescues = "other factions can be asked to help with a breakdown";
+        if (Settings.rescues) report.On(rescues);
+        else report.Off(rescues, "setting");
         const string callHome = "drones called home while their power covers the walk";
         if (Settings.recallInTime) report.On(callHome + ": " + drones);
         else report.Off(callHome, "setting");
@@ -376,6 +384,9 @@ public class FrameworkMod : SettingsBookMod
                 list.Outdent();
             }
         }
+
+        list.Section("PhobosFramework_SectionDispatches".Translate());
+        list.Check("PhobosFramework_SettingRescues".Translate(), ref s.rescues, Defaults.rescues, "PhobosFramework_SettingRescuesDesc".Translate());
 
         list.Section("PhobosFramework_SectionStandby".Translate());
         if (Power.StandbyKinds.OtherModActive != null) list.Note("PhobosFramework_StandbyOtherMod".Translate(Power.StandbyKinds.OtherModActive.Named("MOD")));

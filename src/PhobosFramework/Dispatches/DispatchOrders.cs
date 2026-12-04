@@ -93,16 +93,22 @@ public sealed class GameComponent_PhobosDispatches : GameComponent
     // ---- Asking ----
 
     /// <summary>Why this faction will not be asked for this now, or null: who they are to the receiver, what they can do, and how lately they were asked.</summary>
-    public string? Refusal(PhobosDispatchDef def, Faction sender, Faction receiver)
+    /// <param name="goodwill">What it would cost, so that asking never makes an enemy of them.</param>
+    public string? Refusal(PhobosDispatchDef def, Faction sender, Faction receiver, int goodwill = 0)
     {
         if (def.alliesOnly && sender.RelationKindWith(receiver) != FactionRelationKind.Ally) return "MustBeAlly".Translate().Resolve();
         if (sender.def.techLevel < def.minTechLevel) return "PhobosDispatch_RefuseTech".Translate(sender.Name.Named("FACTION")).Resolve();
         // Before the wait: while one is on its way, that is the reason that helps.
         if (orders.Any(o => o.def == def && o.sender == sender && o.receiver == receiver))
             return "PhobosDispatch_RefuseOnItsWay".Translate(sender.Name.Named("FACTION")).Resolve();
-        if (asked.Find(a => a.def == def && a.faction == sender) is not { } last) return null;
-        int wait = last.tick + def.cooldownTicks - Find.TickManager.TicksGame;
-        return wait > 0 ? "WaitTime".Translate(wait.ToStringTicksToPeriod()).Resolve() : null;
+        if (asked.Find(a => a.def == def && a.faction == sender) is { } last)
+        {
+            int wait = last.tick + def.cooldownTicks - Find.TickManager.TicksGame;
+            if (wait > 0) return "WaitTime".Translate(wait.ToStringTicksToPeriod()).Resolve();
+        }
+        return goodwill > 0 && receiver.IsPlayer && DispatchRule.WouldMakeAnEnemy(sender.PlayerGoodwill, goodwill)
+            ? "PhobosDispatch_RefuseGoodwill".Translate(sender.Name.Named("FACTION"), goodwill.Named("GOODWILL")).Resolve()
+            : null;
     }
 
     /// <summary>
@@ -112,12 +118,12 @@ public sealed class GameComponent_PhobosDispatches : GameComponent
     public bool Ask(DispatchOffer offer, int? goodwill = null)
     {
         DispatchAsk ask = offer.Ask;
-        if (Refusal(offer.Def, ask.Sender, ask.Receiver) is { } refused)
+        int price = goodwill ?? offer.Goodwill;
+        if (Refusal(offer.Def, ask.Sender, ask.Receiver, price) is { } refused)
         {
             Messages.Message(refused, MessageTypeDefOf.RejectInput, historical: false);
             return false;
         }
-        int price = goodwill ?? offer.Goodwill;
         if (ask.Receiver.IsPlayer && price > 0) ask.Receiver.TryAffectGoodwillWith(ask.Sender, -price, canSendMessage: false, canSendHostilityLetter: true);
         int now = Find.TickManager.TicksGame;
         NoteAsked(offer.Def, ask.Sender, now);
@@ -169,10 +175,11 @@ public sealed class GameComponent_PhobosDispatches : GameComponent
         // A ship in flight, a map not open, a deck with no open spot: they wait, and then give up.
         if (order.waitingSince < 0) order.waitingSince = now;
         if (!order.target.Gone && !DispatchRule.GivesUp(order.waitingSince, now)) return;
-        if (order.receiver.IsPlayer && order.goodwill > 0)
-            order.receiver.TryAffectGoodwillWith(order.sender, order.goodwill, canSendMessage: false, canSendHostilityLetter: false);
-        TurnBack(order, "PhobosDispatch_NotFound".Translate(order.sender.Name.Named("FACTION"), order.def.Worker.What(order).Named("WHAT"), order.goodwill.Named("GOODWILL")).Resolve(),
-            "not-found");
+        bool gone = order.target.Gone;
+        int back = DispatchRule.Back(order.goodwill, gone ? order.def.refundIfGone : 1f);
+        if (order.receiver.IsPlayer && back > 0) order.receiver.TryAffectGoodwillWith(order.sender, back, canSendMessage: false, canSendHostilityLetter: false);
+        TurnBack(order, "PhobosDispatch_NotFound".Translate(order.sender.Name.Named("FACTION"), order.def.Worker.What(order).Named("WHAT"), back.Named("GOODWILL")).Resolve(),
+            gone ? "gone" : "not-found");
     }
 
     static bool Deliver(DispatchOrder order, DispatchPlace place)
@@ -190,7 +197,7 @@ public sealed class GameComponent_PhobosDispatches : GameComponent
             if (Seen.Wants("dispatch.arrived", null, courier.defName)) Seen.Note("dispatch.arrived", null, order.def.Worker.What(order), courier.defName);
             if (order.waitingSince >= 0 && Seen.Wants("dispatch.waited")) Seen.Note("dispatch.waited", null, order.def.Worker.What(order));
             if (!order.receiver.IsPlayer) return true;
-            string text = order.def.letterText.Formatted(order.sender.Name.Named("FACTION"), order.def.Worker.What(order).Named("WHAT")).Resolve() + " " + courier.arrivalText;
+            string text = order.def.letterText.Formatted(order.sender.Name.Named("FACTION"), order.def.Worker.What(order).Named("WHAT"), (order.target.Label ?? "").Named("THING")).Resolve() + " " + courier.arrivalText;
             Find.LetterStack.ReceiveLetter(order.def.letterLabel, text, LetterDefOf.PositiveEvent, new TargetInfo(place.Near, place.Map), order.sender);
             return true;
         }
