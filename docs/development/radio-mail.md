@@ -1,6 +1,6 @@
 # Radio mail: letters that wait, travel and arrive (4 Dec 2026)
 
-**Status (4 Dec 2026):** slice 1, the inbox (ML1 to ML6), is built in Framework 0.439.0 and Radio 0.184.0, and not yet tested in game ([as built](#slice-1-as-built)). Slice 2, across the planet (ML7 to ML11, ML14), is built in Radio 0.188.0, and not yet tested in game ([as built](#slice-2-as-built)). Slice 3, your own people (ML12, ML15 to ML21), is built in Radio 0.189.0 with Framework 0.442.0, Farming 0.10.0 and Medical 0.46.0, and not yet tested in game ([as built](#slice-3-as-built)). Slice 4, ask and it comes (ML22, ML23, ML25, ML26), is built in Radio 0.191.0, and not yet tested in game ([as built](#slice-4-as-built)); ML24 waits for the weather station. Slice 5, the world writes (ML29 to ML33, ML35), is built in Radio 0.196.0, and not yet tested in game ([as built](#slice-5-as-built)). Slice 6 follows on the owner's word.
+**Status (4 Dec 2026):** slice 1, the inbox (ML1 to ML6), is built in Framework 0.439.0 and Radio 0.184.0, and not yet tested in game ([as built](#slice-1-as-built)). Slice 2, across the planet (ML7 to ML11, ML14), is built in Radio 0.188.0, and not yet tested in game ([as built](#slice-2-as-built)). Slice 3, your own people (ML12, ML15 to ML21), is built in Radio 0.189.0 with Framework 0.442.0, Farming 0.10.0 and Medical 0.46.0, and not yet tested in game ([as built](#slice-3-as-built)). Slice 4, ask and it comes (ML22, ML23, ML25, ML26), is built in Radio 0.191.0, and not yet tested in game ([as built](#slice-4-as-built)); ML24 waits for the weather station. Slice 5, the world writes (ML29 to ML33, ML35), is built in Radio 0.196.0, and not yet tested in game ([as built](#slice-5-as-built)). Slice 6, eyes on the mail (ML13, ML27, ML28, ML34), is built in Radio 0.197.0 with Framework 0.444.1, and not yet tested in game ([as built](#slice-6-as-built)). **All six slices are built, but for ML24.**
 
 **Where it came from:** asked what could come next for the radio, the agent listed slices. The owner: "Perhaps we can configure some of these (where appropriate and where it would make sense of
 course) to work with our email system? Maybe other things too outside of the scope mentioned here ^ ^". The agent found that our mail has no inbox, and named Winlink, email over amateur radio, as the
@@ -417,6 +417,65 @@ On the owner's word of 4 Dec 2026: "Go with both Slice 5 and 6, please! ^ ^" [O]
   mail. This asks for a station that can take mail in.
 - **One Harmony patch**: a look at whoever walks off a home's map, before the game forgets how often they were tended. It changes nothing.
 - **Not yet measured in play** with `scripts/perf.py`: that asks the owner first. By reading, it is one look an hour at 12 matters and 12 people at most, and one walk over the settlements a day.
+
+## Slice 6 as built
+
+On the owner's word of 4 Dec 2026: "Go with both Slice 5 and 6, please! ^ ^" [O]. Radio 0.197.0 with Framework 0.444.1; test rows 1507 to 1521. **Not yet tested in game.** Two new settings, both **off**: **Enemies may read plain mail** and **False letters**. No picture was bought.
+
+| Part | Where | What it is |
+| --- | --- | --- |
+| Others may read it (ML27) | `Services/MailEyes.cs`, `Physics/MailEyesRule.cs` | One roll when a plain report crosses a hop on the air; what was read is saved, and acted on hours or days later |
+| Code books (ML28) | `Services/CodeBooks.cs`, `Things/CodeBook.cs`, `Work/CodeBookWork.cs` | Written at a radio station, carried by hand. `PhobosMessage.isSealed` is the Framework's part |
+| False letters (ML34) | `Services/WorldMeetings.cs` | One more letter of slice 5's kind, `PhobosRadio_TownMeeting`, which a town writes whatever the setting says |
+| The mailbag (ML13) | `Services/Mailbags.cs`, `Things/Mailbag.cs` | Too big for the air: packed, carried, and opened at home |
+| Where a thing is that is carried by hand | `Services/HandCarried.cs` | One rule for books, bags and [joint research](radio-data-links.md)'s cases, which had its own copy |
+| What is seen | `UI/MailPaper.cs`, `Window_RadioMail.*` | The red wax seal, drawn in code; **Sealed** and **Plain** where you write; **By mailbag**; the code books under **Places** |
+
+**Who can hear what:**
+
+| How it crosses | Who may read it |
+| --- | --- |
+| VHF and UHF (data radio, beacons' stations) | An enemy town whose radio has a real link to the sender |
+| HF | Up to three enemy towns with HF, as the sky carries it far [simplification] |
+| Satellite | Enemy towns within the rules' search of either end on the ground, at half the chance |
+| Microwave, light, by hand, by pod | Nobody |
+| Anything sealed | Nobody |
+
+Each who hears it has 15 % to have somebody listening, three of them at most. [Authored, as every figure in this slice is.]
+
+**What each does about it:**
+
+| | On the road | At a home |
+| --- | --- | --- |
+| **What is read** | A caravan's or a convoy's report | A home's report to another home, which says how many live there |
+| **What comes of it** | The game's own ambush, 3 to 10 hours after | The game's own raid, at three quarters of its strength, 1 to 3 days after |
+| **When nothing does** | They have turned aside, or are more than 10 tiles from where they said they would be | Many live there: 60 % with four people or fewer, 35 % to eight, 15 % above, and 20 more if something is wrong |
+| **At most** | One in 8 days | One in 20 days |
+| **What the player is told** | In the letter of the ambush: which report, when, and on which stretch | The same |
+
+**What differs from the design, or was settled while building [A]:**
+
+- **Only reports tell enemies anything.** Prices, orders, letters to towns and drawings do not: there is nothing in them to act on. A silver load is not read from them either.
+- **One thing read at a time of each sort.** While they are on their way for one report, the next is not rolled for.
+- **A vehicle convoy is asked first, as for any ambush**: that goes by [the rule vehicles already have](../player-guide/vehicles-on-the-road.md).
+- **A code book costs time alone**, about 4 hours at a station (rules Def, `codeBookHours`), and no material. The one who writes it needs no skill.
+- **One for the road** works for as long as a caravan or a convoy carries it, and any home reads what was written with it. It was not in the design: without it, a report from the road could not be sealed at all.
+- **A gift to a town hands its book over too**, so it can go by drop pod or a supply run.
+- **A lost book ends its pair at once.** The design had it read again by whoever took it; here the colony hears of the loss and stops using it [simplification].
+- **4 goodwill for a town that is trusted with one**, once for each town.
+- **A town really does ask to be met, setting or no setting.** The place is a free one near the middle of the caravan way, 0.6 to 7 days on foot, with at least three days to spare. Who comes trades from the town's own stock, for 4 goodwill the first time. If nobody goes, they write once that they waited,
+  and it costs nothing.
+- **With False letters on, two in five of them are false.** The words are the same. **Two things are wrong with each**: its first postmark is another town's, and its stamp's colour, its signature or its season does not fit. One who looks closely finds it at 25 % and 3.5 more for each level of Intellectual, once, 95 % at
+  most. Asking the town by mail is sure, and worth 2 goodwill.
+- **A town that has your code book never writes without it**, so a false letter in its name is seen through as it comes, and the letter says so.
+- **Who forges a letter is any enemy with a town**, and the town it is handed in at takes in anybody's letters [simplification].
+- **A meeting that is an ambush is the game's own ambush**, by a Def that nothing but the mail starts.
+- **Mailbags are offered only where nothing on the air would take it** and it is too big for HF: that is the only place where the design's "let the truck win" was missing, as a satellite or microwave is quicker than a caravan. A town is asked by a small letter, packs it in the time it would take to answer, and keeps it
+  until it is fetched.
+- **A bag between homes opens at the home it is for**, or at another if that one is no more. A town's bag opens at any home.
+- **Pictures:** the book and the bag have the game's own picture of a schematic in a colour of their own, and the place on the world map has the game's picture of peace talks. The design has the mailbag's picture **bought**; no money was spent on it, as no sum has been agreed. **It waits for the owner's word.**
+- **If the mod is removed**, code books, mailbags and the place on the map go with it, as any mod's things do.
+- **Not yet measured in play** with `scripts/perf.py`: that asks the owner first. By reading, with both settings off it is nothing but one look an hour at whatever books, bags and meetings there are; with the first on, one evaluation of the links from a few enemy towns when a plain report crosses, which is some times a day.
 
 ## The mock-up page
 

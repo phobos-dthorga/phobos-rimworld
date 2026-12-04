@@ -966,6 +966,10 @@ public class GameComponent_RadioAdvice : GameComponent
             FarPlaces.Hourly();
             // Radio 0.196.0 (slice 5): towns, people the colony has met, and strangers.
             WorldPost.Hourly();
+            // Radio 0.197.0 (slice 6): code books, mailbags, and whoever has read the colony's mail.
+            CodeBooks.Hourly();
+            Mailbags.Hourly();
+            MailEyes.Hourly();
         }
     }
 

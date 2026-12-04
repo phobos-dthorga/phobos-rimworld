@@ -513,6 +513,63 @@
     </rulePack>
   </RulePackDef>
 
+  <!--
+    A town asks to be met half-way (Radio 0.197.0, ML34). With False letters on, an enemy writes some of these, from the same words: so every way r_letter can be put together names
+    the [season], as a false one may have it wrong. What is written afterwards (r_yes, r_no, r_missed) must not: that is the town itself, and it may be another season by then.
+  -->
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_TownMeeting</defName>
+    <label>a meeting</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterMeeting</workerClass>
+    <from>Town</from>
+    <weight>2</weight>
+    <everyDays>15</everyDays>
+    <kind>PhobosRadio_TownAsks</kind>
+    <grade>Priority</grade>
+    <words>PhobosRadio_TownMeetingWords</words>
+    <facts><li>day</li><li>place</li></facts>
+    <topics><li>ford</li><li>road</li><li>camp</li></topics>
+    <goodwill>4</goodwill>
+  </Phobos.Radio.WorldLetterDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_TownMeetingWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject->Meet us half-way</li>
+        <li>r_subject->Come and trade, on the road</li>
+        <li>r_letter->[hello]\n\n[why] [where] [until]\n\n[bye]</li>
+        <li>why->It is [season], the stores are full of things we have too many of, and nobody here likes the whole way to [home].</li>
+        <li>why->Every [season] our people pack the animals and go looking for somebody to haggle with. This year we thought of you.</li>
+        <li>why->We have had a long [season] and we are tired of each other's prices. Yours may be worse, but they will be new.</li>
+        <li>where(topic==ford)->There is a place with water and grass, [place]. We will have a fire there.</li>
+        <li>where(topic==ford)->Look for the stream with flat stones in it, [place]. Our people stop there anyway, to argue about the map.</li>
+        <li>where(topic==road)->There is a piece of old road left, [place]. Some of it is still flat enough to put a cloth on and goods on the cloth.</li>
+        <li>where(topic==road)->We know a bend of an old road, [place], where you can see everybody who is coming. It saves embarrassment.</li>
+        <li>where(topic==camp)->Somebody camped [place] once and left a ring of stones. We will be the ones sitting in it.</li>
+        <li>where(topic==camp)->Our herders keep a camp [place]. It smells of herders. It is dry, though.</li>
+        <li>until->We stay until the end of [day], and then we go home, with your goods or with ours.</li>
+        <li>until->You will find us there until the end of [day]. Bring something worth carrying back.</li>
+        <li>until->Until [day] is over, whoever comes is welcome, and gets the prices we give at our own gate.</li>
+        <li>r_yessubject->Yes, that was us</li>
+        <li>r_yes->[hello]\n\n[yes]\n\n[bye]</li>
+        <li>yes->We wrote it. You are right to ask, and I am a little hurt. Come: there really is a fire.</li>
+        <li>yes->Yes, we asked you to meet us. Who else would put so much about the weather in a letter?</li>
+        <li>yes->It is ours, every word. Tell whoever checks your mail that we could use somebody like that.</li>
+        <li>r_nosubject->We wrote no such letter</li>
+        <li>r_no->[hello]\n\n[no]\n\n[bye]</li>
+        <li>no->We never wrote to you about a meeting. Nobody from here will be at that place. Somebody will be, I think, and I would not bring them goods.</li>
+        <li>no->That letter is not ours. We asked everybody who can write, which did not take long. Stay away from there, or go with guns.</li>
+        <li>no->No. We are all at home, and have been. Whoever used our name will not use it twice: we have told the towns around us. Thank you for asking first.</li>
+        <li>r_missedsubject->We waited</li>
+        <li>r_missed->[hello]\n\n[missed]\n\n[bye]</li>
+        <li>missed->Nobody came. We sold each other some blankets and went home. Another time, perhaps.</li>
+        <li>missed->We sat by that fire until the day was over, and then a little longer. No harm done. The dogs enjoyed it.</li>
+        <li>missed->You did not come, and we ate what we had brought for you. It was very good. I mention it only so that you know.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
   <Phobos.Radio.WorldLetterDef>
     <defName>PhobosRadio_TownQuarrel</defName>
     <label>a quarrel</label>

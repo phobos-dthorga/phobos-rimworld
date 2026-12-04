@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Eyes on the mail (Radio 0.197.0; docs/development/radio-mail.md, slice 6): code books that seal letters, mailbags for what is too big for the air, the place where somebody is to be
+    met, and the ambush that follows a letter an enemy read or wrote. Words and figures are agent-authored, for the owner's review. How long a code book takes is in the radio's rules
+    Def (codeBookHours); the chances are in src/PhobosRadio/Physics/MailEyesRule.cs.
+
+    Both things use pictures of the game's own in a colour of their own, for now.
+  -->
+
+  <ThingDef>
+    <defName>PhobosRadio_CodeBook</defName>
+    <label>code book</label>
+    <description>Page after page of numbers, written twice by hand: this is one copy, and its twin stays at the station. Whoever has this one can read what you write to them, and nobody else can.
+
+Take it to the place it is for with a caravan, or send it to a town in a gift. One written for the road works for as long as a caravan carries it. If it is lost on its way, write another: a code somebody else may have is worth nothing.</description>
+    <thingClass>Phobos.Radio.CodeBook</thingClass>
+    <category>Item</category>
+    <selectable>true</selectable>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Item</altitudeLayer>
+    <tickerType>Never</tickerType>
+    <alwaysHaulable>true</alwaysHaulable>
+    <useHitPoints>true</useHitPoints>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <burnableByRecipe>false</burnableByRecipe>
+    <graphicData>
+      <texPath>Things/Item/Book/Schematic/Schematic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(168, 48, 48)</color>
+      <drawSize>0.75</drawSize>
+    </graphicData>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <DeteriorationRate>2</DeteriorationRate>
+      <Mass>0.4</Mass>
+      <Flammability>1</Flammability>
+      <Beauty>0</Beauty>
+      <MarketValue>0</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef>
+    <defName>PhobosRadio_Mailbag</defName>
+    <label>mailbag</label>
+    <description>A stout bag with a label on it and something in it that no radio here could carry: a whole book, a lesson on tape, a set of drawings. It goes as fast as whoever carries it, and all of it comes at once.
+
+It is opened by itself once it lies at the home it is for. If it is lost, what was in it is lost too.</description>
+    <thingClass>Phobos.Radio.Mailbag</thingClass>
+    <category>Item</category>
+    <selectable>true</selectable>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Item</altitudeLayer>
+    <tickerType>Never</tickerType>
+    <alwaysHaulable>true</alwaysHaulable>
+    <useHitPoints>true</useHitPoints>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <burnableByRecipe>false</burnableByRecipe>
+    <graphicData>
+      <texPath>Things/Item/Book/Schematic/Schematic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(122, 128, 84)</color>
+      <drawSize>1.05</drawSize>
+    </graphicData>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <DeteriorationRate>1</DeteriorationRate>
+      <Mass>4</Mass>
+      <Flammability>0.8</Flammability>
+      <Beauty>0</Beauty>
+      <MarketValue>0</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+
+  <JobDef>
+    <defName>PhobosRadio_WriteCodeBook</defName>
+    <driverClass>Phobos.Radio.Work.JobDriver_PhobosWriteCodeBook</driverClass>
+    <reportString>writing a code book.</reportString>
+  </JobDef>
+
+  <!-- Asks a town to pack a mailbag: never chosen by hand. The bag itself is the answer, and is fetched. -->
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_BagAsk</defName>
+    <label>request for a mailbag</label>
+    <description>A line or two that asks a town to pack something for you to fetch. It is small enough for any way there is.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailBagAsk</workerClass>
+    <oneWay>true</oneWay>
+    <fromItsOwnWindow>true</fromItsOwnWindow>
+    <order>97</order>
+    <iconThing>PhobosRadio_Mailbag</iconThing>
+    <requestKilobytes>2</requestKilobytes>
+    <replyKilobytes>2</replyKilobytes>
+    <everyDays>0</everyDays>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <!-- Where a town has asked you to meet its people. The game's own pictures for talks, in the town's colour. A fight may happen there: somebody else may have written the letter. -->
+  <WorldObjectDef>
+    <defName>PhobosRadio_Meeting</defName>
+    <label>meeting place</label>
+    <description>Somebody has written that they will be here to meet you, until the end of the day they named. Send a caravan, and press Meet them once it has stopped here.</description>
+    <worldObjectClass>Phobos.Radio.Services.WorldObject_PhobosMeeting</worldObjectClass>
+    <texture>World/WorldObjects/PeaceTalks</texture>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>World/WorldObjects/Expanding/PeaceTalks</expandingIconTexture>
+    <expandingIconPriority>70</expandingIconPriority>
+    <allowCaravanIncidentsWhichGenerateMap>true</allowCaravanIncidentsWhichGenerateMap>
+  </WorldObjectDef>
+
+  <!-- The game's own ambush, by whoever read your mail or wrote a false letter. Nothing but the mail ever starts it. -->
+  <IncidentDef>
+    <defName>PhobosRadio_MailAmbush</defName>
+    <label>ambush</label>
+    <category>ThreatBig</category>
+    <targetTags>
+      <li>Caravan</li>
+    </targetTags>
+    <workerClass>Phobos.Radio.Services.IncidentWorker_MailAmbush</workerClass>
+    <letterLabel>Caravan ambushed</letterLabel>
+    <letterText>{0} has been ambushed by {1} from {2}!</letterText>
+    <letterDef>ThreatBig</letterDef>
+    <baseChance>0</baseChance>
+    <tale>CaravanAmbushedByHumanlike</tale>
+  </IncidentDef>
+</Defs>

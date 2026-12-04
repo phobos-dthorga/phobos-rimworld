@@ -24,11 +24,19 @@ public sealed partial class Window_RadioMail
     sealed record PlaceRow(WorldObject Place, string Name, string State, bool Chosen, bool Passes);
 
     readonly List<PlaceRow> placeRows = new();
-    Vector2 holdersScroll;
+    /// <summary>The code books there are (Radio 0.197.0, ML28).</summary>
+    readonly List<(CodePair Pair, string Title, string State)> codeRows = new();
+    Vector2 holdersScroll, codesScroll;
 
     void ReadPlaces()
     {
         placeRows.Clear();
+        codeRows.Clear();
+        foreach (CodePair pair in CodeBooks.All)
+        {
+            (string title, string state) = CodeBooks.Row(pair);
+            codeRows.Add((pair, title, state));
+        }
         foreach (WorldObject place in MailPlaces.Holders) placeRows.Add(RowOf(place, chosen: true));
         foreach (WorldObject place in MailPlaces.Candidates(home)) placeRows.Add(RowOf(place, chosen: false));
     }
@@ -54,6 +62,9 @@ public sealed partial class Window_RadioMail
             using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, Soft)) Widgets.Label(new Rect(6f, y, rect.width - HoursWide - 30f, 34f), "PhobosRadioSteps_HoursText".Translate());
             SetHours(new Rect(rect.width - HoursWide - 16f, y + 5f, HoursWide, 22f));
             y += 40f;
+            float codes = codeRows.Count == 0 ? PhobosRows.SectionHeight + 40f : Mathf.Min(PhobosRows.SectionHeight + 6f + codeRows.Count * CodeHigh, (rect.height - y) / 3f);
+            Codes(new Rect(0f, rect.height - codes, rect.width, codes));
+            rect.height -= codes + 8f;
             int chosen = MailPlaces.Holders.Count;
             y = PhobosRows.SectionBar(y, rect.width, null, "PhobosRadioSteps_SectionPlaces".Translate(), chosen + " / " + RadioRulesDef.Current.mailHolders);
             var outer = new Rect(0f, y, rect.width, rect.height - y);
@@ -74,6 +85,39 @@ public sealed partial class Window_RadioMail
         {
             Widgets.EndGroup();
         }
+    }
+
+    const float CodeHigh = 28f;
+
+    /// <summary>Who has a code book of the colony's, and where those are that are on their way; or how to come by one.</summary>
+    void Codes(Rect rect)
+    {
+        float y = PhobosRows.SectionBar(rect.y, rect.width, MailEyesDefOf.PhobosRadio_CodeBook.uiIcon, "PhobosRadioSeal_Section".Translate(), codeRows.Count.ToString());
+        var outer = new Rect(rect.x, y, rect.width, rect.yMax - y);
+        if (codeRows.Count == 0)
+        {
+            using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(outer.ContractedBy(6f, 2f), "PhobosRadioSeal_None".Translate());
+            return;
+        }
+        var view = new Rect(0f, 0f, rect.width - 16f, codeRows.Count * CodeHigh);
+        CodePair? done = null;
+        Widgets.BeginScrollView(outer, ref codesScroll, view);
+        for (int i = 0; i < codeRows.Count; i++)
+        {
+            (CodePair pair, string title, string state) = codeRows[i];
+            var row = new Rect(0f, i * CodeHigh, view.width, CodeHigh - 3f);
+            Widgets.DrawBoxSolid(row, RowFill);
+            PhobosRows.Edge(row, pair.inUse ? PhobosWidgets.Good : PhobosWidgets.Caution);
+            float left = row.width * 0.42f;
+            using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft)) Widgets.Label(new Rect(10f, row.y, left - 12f, row.height), title.Truncate(left - 14f));
+            using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, Soft)) Widgets.Label(new Rect(left, row.y, row.width - left - 100f, row.height), state.Truncate(row.width - left - 102f));
+            if (Mouse.IsOver(row)) TooltipHandler.TipRegion(row, title + "\n\n" + state + "\n\n" + "PhobosRadioSeal_RowTip".Translate().Resolve());
+            if (Widgets.ButtonText(new Rect(row.xMax - 92f, row.y + 1f, 88f, row.height - 2f), "PhobosRadioSeal_GiveUp".Translate())) done = pair;
+        }
+        Widgets.EndScrollView();
+        if (done == null) return;
+        CodeBooks.GiveUp(done);
+        readTick = -99999;
     }
 
     /// <summary>The hour of the day at this home's own clock now, and since the year nought.</summary>

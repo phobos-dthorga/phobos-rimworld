@@ -1666,6 +1666,64 @@ Expect a letter every few days.
 - The newsletter stops when you cancel it, or after six issues.
 - Not yet tested in game.
 
+### Sealed letters, false ones, and mailbags (from 0.197.0)
+
+**Write a code book, take it to a town or another home, and nobody on the way can read what you write to each other.** Besides that, towns may ask you to meet them half-way, and what is too big for the air can go by hand.
+
+**Gotchas first:**
+
+- **Two settings are off until you turn them on**, both in D'thorga Radio Framework's settings, Calling page, under Mail: **Enemies may read plain mail** and **False letters**. With both off, code books are worth the goodwill and a nice red seal, and no more.
+- **A code book works only once it is there.** Until then your mail is plain.
+- **A lost book is no use to anybody**: write another.
+- **A mailbag that is lost is lost with what is in it.**
+
+**Code books**
+
+1. Right-click a **radio station** with a colonist and choose **Write a code book...**, then whom it is for. It takes about 4 hours, and can be carried on with later.
+2. One copy stays. **Take the other there**: with a caravan (**Hand over code book** appears at the town), or as a gift by drop pod. At another home of yours it only has to lie there.
+3. **For the road** is the third choice: pack it with a caravan or a convoy, and what they write home is sealed for as long as they carry it.
+
+A sealed letter has **red wax** on it. Where you write, a small mark says **Sealed** or **Plain**. **Places** in the mail window lists your code books. A town that gets one thinks better of you: 4 goodwill, once.
+
+**Who may read what, with Enemies may read plain mail on**
+
+| It goes by | Who may read it |
+| --- | --- |
+| VHF or UHF data radio | Enemy towns whose radio hears it |
+| HF | A few enemy towns with HF, even far off |
+| Satellite | Enemy towns near either end, half as often |
+| **Microwave, light, by hand** | **Nobody** |
+| **Anything sealed** | **Nobody** |
+
+- Only **reports** tell them anything: from a caravan or convoy, which may then be **ambushed** some hours later, and from a home, which may be **raided** a day or more later if few people live there. Prices and orders do not.
+- **A caravan that turns aside is not found.** Go another way than you wrote.
+- The letter of the attack says **which report they read, when, and on which stretch**.
+- At most one ambush in 8 days and one raid in 20 come of it.
+
+**Meet us half-way**
+
+A town may ask you to meet its people on the way between you, until the end of a day it names. **Show the place** goes to it on the world map. A caravan that stands there presses **Meet them** and trades as if it were at the town. The first time is worth 4 goodwill. If you do not go, nothing is lost.
+
+**With False letters on, two in five of those are an enemy's, who waits there instead.** Each false one has **two** things wrong with it:
+
+| Look at | What is wrong |
+| --- | --- |
+| **The first postmark** | Always: it is from another town, not the one that says it wrote |
+| **One more** | The stamp has not their colour, or it is signed by nobody who writes for them, or it has the season wrong |
+
+- **Look at it closely** has your cleverest reader (Intellectual) go over it, once. Finding nothing proves nothing.
+- **Ask them whether they wrote** is sure, but takes as long as the mail both ways. They thank you for it: 2 goodwill.
+- **A town that has your code book never writes without it**, so a false letter in its name is seen through as it comes.
+
+**Mailbags**
+
+A whole book, a lesson on tape or a set of drawings is too big for HF. Where you have no satellite, microwave or data radio to the place, the mail window offers **By mailbag**:
+
+- **From a town** (in **Ask**): a small letter asks them to pack it. **Under way** says when it is ready. Send a caravan, press **Fetch the mailbag**, and bring it home: it opens by itself.
+- **To another home** (in **Write**): the bag is packed beside your station at once. Take it there by caravan or drop pod, and it opens there. **Unpack** takes everything out again while it is still at home.
+
+- Not yet tested in game.
+
 ### A far ground station (from 0.179.0)
 
 **Make a relay mast or a relay post a second place where satellites pick up and bring down your mail, and pass on your calls.** It has passes of its own, so answers come sooner, and none of your

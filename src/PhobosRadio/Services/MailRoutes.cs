@@ -31,9 +31,11 @@ public static class MailRoutes
             case MailStage.UpFromHome:
                 Begin(item, homeName, home, item.sentAt);
                 Left(item, home, item.Far, farName, back: false);
+                if (item.byRadio) MailEyes.Hop(item.letter, home, item.Far, WayOf(item));
                 break;
             case MailStage.DownToTown:
                 CameDown(item, item.Far, farName, item.FarMap);
+                if (!item.byMicrowave && !item.byRadio) MailEyes.Hop(item.letter, home, item.Far, RadioMailDefOf.PhobosRadio_BySatellite);
                 break;
             case MailStage.Answering:
                 Begin(item, farName, item.Far, item.At);
@@ -97,6 +99,8 @@ public static class MailRoutes
             foreach ((BackboneLink link, bool forward) in Backbone.Links(way))
                 if ((forward ? link.b.place : link.a.place) is { } site && site != to) item.marks.Add(new MailPostmark(site.LabelCap, TileOf(site), step.ends, step.way));
         item.marks.Add(new MailPostmark(step.toName, TileOf(step.to), step.ends, step.way ?? RadioMailDefOf.PhobosRadio_ByHF));
+        // Radio 0.197.0: whoever else heard it.
+        MailEyes.Hop(item.letter, from, step.to, step.satellite != null ? RadioMailDefOf.PhobosRadio_BySatellite : step.way ?? RadioMailDefOf.PhobosRadio_ByHF);
     }
 
     static void CameDown(SatelliteMailItem item, WorldObject? to, string toName, Map? home)

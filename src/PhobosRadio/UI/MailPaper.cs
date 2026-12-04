@@ -27,7 +27,10 @@ public static class MailPaper
     /// <summary>What another home of the colony's writes on, and anybody whose people have no stock of their own: typing paper.</summary>
     static readonly (Color Paper, Color Ink, Color Edge, int EdgeWidth) Typing = (new Color(0.914f, 0.875f, 0.776f), new Color(0.169f, 0.149f, 0.125f), new Color(0.70f, 0.64f, 0.52f), 1);
 
-    static Texture2D? ring, waves, perforated, disc;
+    static readonly Color Wax = new(0.55f, 0.07f, 0.08f);
+    const float SealSize = 66f;
+
+    static Texture2D? ring, waves, perforated, disc, wax, waxRim;
 
     /// <summary>The whole letter; it scrolls when it is long.</summary>
     public static void Draw(Rect rect, PhobosMessage message, ref Vector2 scroll)
@@ -41,7 +44,7 @@ public static class MailPaper
 
         Texture? picture = message.kind?.Worker.Picture(message);
         float wide = rect.width - Pad * 2f - 16f, pictureHigh = picture == null ? 0f : Mathf.Min(wide, 360f) * picture.height / picture.width;
-        float headHigh = MarkSize + 16f, wordsHigh, signHigh = message.signed.Length > 0 ? 52f : 0f;
+        float headHigh = MarkSize + 16f, wordsHigh, signHigh = message.isSealed ? SealSize + 8f : message.signed.Length > 0 ? 52f : 0f;
         using (new TextBlock(GameFont.Small)) wordsHigh = message.words.Length > 0 ? Text.CalcHeight(message.words, wide) : 0f;
         // Radio 0.191.0: what its kind draws under the words, such as a list of prices.
         var drawing = message.kind?.Worker as IMailDrawing;
@@ -76,6 +79,8 @@ public static class MailPaper
                 PenSignature.Draw(new Rect(Pad + 4f, y, 150f, 26f), message.signed, Faded(Inks[0], 0.85f));
                 using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Faded(ink, 0.75f))) Widgets.Label(new Rect(Pad, y + 28f, 260f, 20f), message.signed);
             }
+            // Radio 0.197.0 (ML28): nobody on its way could read it.
+            if (message.isSealed) Seal(new Rect(view.width - Pad - SealSize - 12f, y, SealSize, SealSize), message);
         }
         finally
         {
@@ -132,6 +137,40 @@ public static class MailPaper
             // Its value is what it cost to carry: how big it was.
             string worth = message.kilobytes > 0f ? RadioData.Size(message.kilobytes * 8000.0) : message.kind?.label ?? "";
             using (new TextBlock(GameFont.Tiny, TextAnchor.LowerCenter, Cream)) Widgets.Label(new Rect(face.x, face.yMax - 20f, face.width, 20f), worth);
+        });
+    }
+
+    // ---- The seal ----
+
+    /// <summary>Red wax, pressed with the sign of whoever wrote it, a little askew.</summary>
+    static void Seal(Rect rect, PhobosMessage message)
+    {
+        TooltipHandler.TipRegion(rect, "PhobosRadioSeal_PaperTip".Translate());
+        if (Event.current.type != EventType.Repaint) return;
+        Turned(rect.center, Gen.HashCombineInt(message.id, 271) % 31, () =>
+        {
+            wax ??= WaxBlob();
+            void Layer(Texture2D picture, Vector2 off, Color colour, float smaller = 0f)
+            {
+                GUI.color = colour;
+                GUI.DrawTexture(new Rect(rect.x + off.x + smaller, rect.y + off.y + smaller, rect.width - smaller * 2f, rect.height - smaller * 2f), picture);
+            }
+            Layer(wax, new Vector2(2f, 3f), new Color(0f, 0f, 0f, 0.35f));
+            Layer(wax, Vector2.zero, Wax * 0.72f + new Color(0f, 0f, 0f, 0.28f));
+            Layer(wax, new Vector2(-1f, -1.5f), Wax, 2f);
+            // The edge the stamp left: its far side in light, its near side in shade.
+            waxRim ??= WaxRim();
+            Layer(waxRim, new Vector2(1f, 1f), new Color(1f, 0.62f, 0.56f, 0.45f));
+            Layer(waxRim, Vector2.zero, new Color(0.25f, 0.02f, 0.03f, 0.8f));
+            if ((message.stamp?.FactionIcon ?? message.kind?.Icon) is { } sign)
+            {
+                Rect face = rect.ContractedBy(rect.width * 0.31f);
+                GUI.color = new Color(1f, 0.62f, 0.56f, 0.4f);
+                GUI.DrawTexture(new Rect(face.x + 1f, face.y + 1f, face.width, face.height), sign, ScaleMode.ScaleToFit);
+                GUI.color = new Color(0.25f, 0.02f, 0.03f, 0.85f);
+                GUI.DrawTexture(face, sign, ScaleMode.ScaleToFit);
+            }
+            GUI.color = Color.white;
         });
     }
 
@@ -250,6 +289,19 @@ public static class MailPaper
             return Mathf.Max(outer, inner) * Worn(x, y);
         });
     }
+
+    const int WaxSize = 128;
+
+    static float WaxOff(int x, int y) => Mathf.Sqrt((x - WaxSize / 2f + 0.5f) * (x - WaxSize / 2f + 0.5f) + (y - WaxSize / 2f + 0.5f) * (y - WaxSize / 2f + 0.5f));
+
+    /// <summary>A drop of wax as it ran: round, with a few bulges.</summary>
+    static Texture2D WaxBlob() => Make(WaxSize, WaxSize, (x, y) =>
+    {
+        float turn = Mathf.Atan2(y - WaxSize / 2f, x - WaxSize / 2f);
+        return WaxSize * 0.43f * (1f + 0.06f * Mathf.Sin(3f * turn + 1f) + 0.04f * Mathf.Sin(5f * turn + 2f) + 0.025f * Mathf.Sin(8f * turn)) - WaxOff(x, y);
+    });
+
+    static Texture2D WaxRim() => Make(WaxSize, WaxSize, (x, y) => 1.8f - Mathf.Abs(WaxOff(x, y) - WaxSize * 0.31f));
 
     static Texture2D Waves() => Make(128, 68, (x, y) =>
     {

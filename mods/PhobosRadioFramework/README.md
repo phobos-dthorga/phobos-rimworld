@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.196.1, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.197.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -166,6 +166,8 @@ figures are here.
   ([the guide](../../docs/player-guide/radio.md#ask-a-town-for-something-from-01910)).
 - **The world writes to you (0.196.0)**: towns with news, requests, quarrels and invitations; people you healed, freed or traded with, weeks later; a colonist's family; and strangers. **Most strangers are having you on, a few are not, and their letters read the same. An answer counts when it gets there**
   ([the guide](../../docs/player-guide/radio.md#the-world-writes-to-you-from-01960)).
+- **Code books, meetings and mailbags (0.197.0)**: write a code book at a station, carry it to a town or another home, and what goes between you is **sealed**, with red wax. A town may ask to be met half-way to trade. What is too big for the air goes **by mailbag**, with a caravan.
+  **Two dangers are there if you want them, and off at first**: enemies who read plain reports, and letters that are not from whom they say ([the guide](../../docs/player-guide/radio.md#sealed-letters-false-ones-and-mailbags-from-01970)).
 - **The far future (0.194.0)**, behind spacer research: a ring of antennas that beams at everyone, coils that lose nothing, a cooled preamplifier, microwave links on light, and **a small machine mind that keeps the radio watch while everyone sleeps**.
   What stands at an antenna takes its power up the coax. **Light stops in rain, snow, fog and smoke**, and the link falls back by itself ([the guide](../../docs/player-guide/radio.md#radio-watch-and-standing-orders-from-0730)).
 - **Radar upgrades (0.192.0)**: a camera and hopping against jammers, a rack of missiles beside each launcher, a bell on the radar console, and **passive radar**, which sees a raid coming by a town's broadcast with no radar at all.
@@ -378,6 +380,8 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | The comms console needs radio reach | On, the comms console lists only the factions your stations reach by radio (through relays and, with HF, by the sky) | Off |
 | Rain weakens microwave links (0.151.0) | Rain over either end slows a link, and on the higher bands can cut it until it stops: 6 GHz hardly notices, 24 GHz most. Off, every link runs as if dry | On |
 | Strangers write to you (0.196.0) | Now and then somebody you have never heard of writes: a prince with silver to move, a seller of oil for the knees, a parent whose child is ill. Most of it is nonsense, some is true, and it reads the same. Off, only towns, family and people you have met write | On |
+| Enemies may read plain mail (0.197.0) | An enemy town whose radio hears a plain report from the road or from another home may act on it: an ambush, or a raid on a home with few people. The letter says which report it was. Microwave and what goes by hand are never overheard; a code book seals the rest | Off |
+| False letters (0.197.0) | Some of the letters that ask you to meet a town's people half-way are an enemy's, who waits there. Each has something wrong with it that you can see. Off, every one is true | Off |
 | Show microwave links and data on the world map (0.151.0) | A beam along each link: blue at full speed, amber as rain slows it, broken red while down, with lights running along it while it carries a call. From 0.174.0 also a thin green line where mail crosses by data radio, from 0.179.0 up to a satellite while its mail crosses, from 0.180.0 where a road camera's picture crosses, and from 0.188.0 a thin amber line where mail crosses by HF | On |
 | Show the grey line on the world map | The day and night edge round the globe while your colony is selected; HF often opens along it at dawn and dusk | Off |
 | Show HF skip zones on the world map | A ring round your colony for each HF band, where the sky first brings it back down this hour | Off |

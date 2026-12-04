@@ -65,10 +65,10 @@ public static class DeskWork
     /// <summary>Adds work to it; the ticks done so far.</summary>
     public static float Work(string key, float ticks) => begun[key] = Done(key) + ticks;
 
-    public static void Finished(string key)
+    public static void Finished(string key, bool once = true)
     {
         begun.Remove(key);
-        made.Add(key);
+        if (once) made.Add(key);
     }
 
     // ---- Lessons studied ----

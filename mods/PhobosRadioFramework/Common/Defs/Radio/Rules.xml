@@ -334,6 +334,8 @@
     <trailPlaces>96</trailPlaces>
     <roadLetterEveryDays>3</roadLetterEveryDays>
     <roadLetterPersonDays>8</roadLetterPersonDays>
+    <!-- Writing two code books alike at a desk, in game hours (Radio 0.197.0). -->
+    <codeBookHours>4</codeBookHours>
     <roadLetterChance>0.3</roadLetterChance>
     <!-- What another home counts in its reports, and the least it would like to have: so many, and so many more a head. Below that, or going so fast that it lasts under eight days, it
          asks for more. Food is counted in days of meals, by the game's own 1.6 nutrition a head. -->

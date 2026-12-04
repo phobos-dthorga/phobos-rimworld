@@ -559,6 +559,8 @@ public class RadioRulesDef : Def
     /// <summary>The fewest days between two letters that people away write home, whoever writes; and between two from the same person.</summary>
     public float roadLetterEveryDays = 3f;
     public float roadLetterPersonDays = 8f;
+    /// <summary>How long writing two code books alike takes at a desk, in game hours (Radio 0.197.0).</summary>
+    public float codeBookHours = 4f;
     /// <summary>The chance, each evening hour at rest, that somebody sits down to write once it is time for one.</summary>
     public float roadLetterChance = 0.3f;
     /// <summary>The stores another home counts in its reports, with the least it would like to have of each.</summary>

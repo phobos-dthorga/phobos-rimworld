@@ -1146,6 +1146,7 @@ PhobosMail.Deliver(message);
 - A message takes about 2 to 3 kB in the save. The player's setting **Most mail kept** limits how many.
 - `Phobos.Framework.Rules.MailboxRule` has the grades, what goes first at the limit and what goes on the air first; `FlatMapRule` lays a piece of the planet out flat, for a map in a window. Neither touches the game.
 - **A kind may take a thing's picture** (0.442.0): `iconThing` in place of `iconPath`, for a picture that is a folder or changes with the number.
+- **A letter may be sealed** (0.444.1): `isSealed` on the message. The Framework only keeps it; D'thorga Radio Framework draws red wax on the paper.
 
 ### News of the colony's places (Framework 0.442.0)
 

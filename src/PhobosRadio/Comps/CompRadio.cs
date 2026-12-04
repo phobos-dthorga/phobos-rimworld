@@ -330,6 +330,8 @@ public class CompRadio : ThingComp
         foreach (FloatMenuOption option in Work.SendSstvMenu.For(this, selPawn)) yield return option;
         // Radio 0.153.0: record a lesson, or draw a masterwork up, for another home.
         foreach (FloatMenuOption option in Work.HomeDataMenu.For(this, selPawn)) yield return option;
+        // Radio 0.197.0: write a code book.
+        foreach (FloatMenuOption option in Work.CodeBookMenu.For(this, selPawn)) yield return option;
     }
 
     /// <summary>While a station is selected, the map shows its coverage (Radio 0.2.0); the picture's own service does the work.</summary>

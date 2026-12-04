@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Eyes on the mail (Radio 0.197.0; docs/development/radio-mail.md, slice 6). The letters that ask to meet are a rule pack, in Defs/Radio/WorldMail.xml. -->
+  <PhobosRadio_SettingEnemiesReadMail>Enemies may read plain mail</PhobosRadio_SettingEnemiesReadMail>
+  <PhobosRadio_SettingEnemiesReadMailDesc>An enemy town whose radio hears a report of yours may read it, and act on it: an ambush where a caravan said it was, or a raid on a home that wrote how few live there. The letter says which report it was, when, and on which stretch. Microwave and what goes by hand are never overheard, and what a code book has sealed cannot be read. Only reports from the road and from your other homes tell them anything.</PhobosRadio_SettingEnemiesReadMailDesc>
+  <PhobosRadio_SettingFalseLetters>False letters</PhobosRadio_SettingFalseLetters>
+  <PhobosRadio_SettingFalseLettersDesc>Towns now and then ask you to meet their people half-way and trade. With this on, some of those letters are an enemy's, who waits at the place instead. Each false one has something wrong with it that you can see for yourself: look at where its first postmark is from, the stamp, the signature and the season. You can also have it looked at closely, or ask the town by mail whether it wrote. A town that has a code book of yours never writes without it.</PhobosRadio_SettingFalseLettersDesc>
+
+  <!-- Others read it (ML27) -->
+  <PhobosRadioEyes_HowTheyKnew>They knew from your mail. {FACTION} read "{SUBJECT}" on {TIME}, as it crossed by {WAY} from {FROM} to {TO}, in plain writing. A code book would have kept it from them.</PhobosRadioEyes_HowTheyKnew>
+
+  <!-- Code books (ML28) -->
+  <PhobosRadioSeal_BookFor>code book for {PLACE}</PhobosRadioSeal_BookFor>
+  <PhobosRadioSeal_BookRoad>code book for the road ({HOME})</PhobosRadioSeal_BookRoad>
+  <PhobosRadioSeal_BookText>Take it to {PLACE}. Once it is there, all mail between {PLACE} and {HOME} is sealed.</PhobosRadioSeal_BookText>
+  <PhobosRadioSeal_BookRoadText>What the caravan that carries it writes home is sealed.</PhobosRadioSeal_BookRoadText>
+  <PhobosRadioSeal_BookOld>Nobody has its twin any more. It is waste paper.</PhobosRadioSeal_BookOld>
+  <PhobosRadioSeal_Menu>Write a code book...</PhobosRadioSeal_Menu>
+  <PhobosRadioSeal_ForRoad>For the road: works while a caravan carries it</PhobosRadioSeal_ForRoad>
+  <PhobosRadioSeal_HasOne>{PLACE} has one</PhobosRadioSeal_HasOne>
+  <PhobosRadioSeal_OneWritten>one is written for {PLACE} and not there yet</PhobosRadioSeal_OneWritten>
+  <PhobosRadioSeal_Report>writing a code book for {PLACE}.</PhobosRadioSeal_Report>
+  <PhobosRadioSeal_ReportRoad>writing a code book for the road.</PhobosRadioSeal_ReportRoad>
+  <PhobosRadioSeal_Written>{PAWN} has written two code books alike. One stays at the station; take the other to {PLACE}.</PhobosRadioSeal_Written>
+  <PhobosRadioSeal_WrittenRoad>{PAWN} has written two code books alike. One stays at the station; pack the other with a caravan, and what it writes home is sealed.</PhobosRadioSeal_WrittenRoad>
+  <PhobosRadioSeal_HandOver>Hand over code book</PhobosRadioSeal_HandOver>
+  <PhobosRadioSeal_HandOverDesc>Give {PLACE} its code book. From then on all mail between {PLACE} and {HOME} is sealed, and a letter in their name without it is not theirs. It is a sign of trust: goodwill {GOODWILL}, once for each town.</PhobosRadioSeal_HandOverDesc>
+  <PhobosRadioSeal_InUse>{PLACE} has its code book. All mail between {PLACE} and {HOME} is sealed from now on.</PhobosRadioSeal_InUse>
+  <PhobosRadioSeal_Trust>{FACTION} takes it as the trust it is ({GOODWILL} goodwill).</PhobosRadioSeal_Trust>
+  <PhobosRadioSeal_Lost>The code book for {PLACE} is lost. Nothing between you is sealed; write another to try again.</PhobosRadioSeal_Lost>
+  <PhobosRadioSeal_LostRoad>A code book for the road is lost. What was written with it stays safe; nothing new will be.</PhobosRadioSeal_LostRoad>
+  <PhobosRadioSeal_Over>The code book shared with {PLACE} is no use any more: they are gone, or no friends of yours.</PhobosRadioSeal_Over>
+  <PhobosRadioSeal_Section>Code books</PhobosRadioSeal_Section>
+  <PhobosRadioSeal_None>None yet. Right-click a radio station with a colonist and choose Write a code book. Take it to a town or another home, or along on the road: what is written with it nobody else can read.</PhobosRadioSeal_None>
+  <PhobosRadioSeal_Row>{HOME} and {PLACE}</PhobosRadioSeal_Row>
+  <PhobosRadioSeal_RowRoad>For the road, from {HOME}</PhobosRadioSeal_RowRoad>
+  <PhobosRadioSeal_RowTip>Give up: the two books are burned, and what you write to each other is plain again.</PhobosRadioSeal_RowTip>
+  <PhobosRadioSeal_GiveUp>Give up</PhobosRadioSeal_GiveUp>
+  <PhobosRadioSeal_StateInUse>In use: all mail between them is sealed.</PhobosRadioSeal_StateInUse>
+  <PhobosRadioSeal_StateOnWay>Not there yet: the book is {WHERE}.</PhobosRadioSeal_StateOnWay>
+  <PhobosRadioSeal_StateCarried>In use: {CARRIER} carries it.</PhobosRadioSeal_StateCarried>
+  <PhobosRadioSeal_StateLies>Not in use: the book is {WHERE}. Pack it with a caravan.</PhobosRadioSeal_StateLies>
+  <PhobosRadioSeal_PillSealed>Sealed</PhobosRadioSeal_PillSealed>
+  <PhobosRadioSeal_PillSealedTip>You share a code book with {PLACE}: nobody on the way can read what goes between you.</PhobosRadioSeal_PillSealedTip>
+  <PhobosRadioSeal_PillPlain>Plain</PhobosRadioSeal_PillPlain>
+  <PhobosRadioSeal_PillPlainTip>Anybody who hears it on the way can read it. To seal it, right-click a radio station with a colonist, write a code book for {PLACE}, and take it there.</PhobosRadioSeal_PillPlainTip>
+  <PhobosRadioSeal_PaperTip>Sealed: written with a code book that only its writer and you have. Nobody on its way could read it.</PhobosRadioSeal_PaperTip>
+
+  <!-- Meeting a town's people (ML34) -->
+  <PhobosRadioMeet_Note>{TOWN} will be at the place until the end of {DAY}: {LEFT} from now. It is marked on the world map. From here it is about {ROAD} on foot. A caravan that meets them there trades with {TOWN} as if it were at the town, and goodwill rises by {GOODWILL} the first time. If nobody goes, they write that they waited, and no more comes of it.</PhobosRadioMeet_Note>
+  <PhobosRadioMeet_TooLate>The day it names is past.</PhobosRadioMeet_TooLate>
+  <PhobosRadioMeet_NotSealed>{TOWN} has a code book of yours, and this came without it. It is not theirs.</PhobosRadioMeet_NotSealed>
+  <PhobosRadioMeet_Show>Show the place</PhobosRadioMeet_Show>
+  <PhobosRadioMeet_ShowTip>Goes to it on the world map.</PhobosRadioMeet_ShowTip>
+  <PhobosRadioMeet_Look>Look at it closely</PhobosRadioMeet_Look>
+  <PhobosRadioMeet_LookTip>{PAWN} (Intellectual {LEVEL}) goes over the postmarks, the stamp, the hand and the words, once. If something is wrong with it, they may find it. Finding nothing proves nothing.</PhobosRadioMeet_LookTip>
+  <PhobosRadioMeet_LookedAlready>Somebody has looked at it already.</PhobosRadioMeet_LookedAlready>
+  <PhobosRadioMeet_NobodyLooks>Nobody here is awake who could look at it.</PhobosRadioMeet_NobodyLooks>
+  <PhobosRadioMeet_Found>{PAWN} looked at it closely: it was handed in at {OTHER}, not at {TOWN}, and {CLUE}. {TOWN} never wrote this. Somebody else will be at that place.</PhobosRadioMeet_Found>
+  <PhobosRadioMeet_FoundNothing>{PAWN} looked at it closely, and found nothing wrong with it.</PhobosRadioMeet_FoundNothing>
+  <PhobosRadioMeet_ClueStamp>its stamp is not in the colour {FACTION} prints</PhobosRadioMeet_ClueStamp>
+  <PhobosRadioMeet_ClueSignature>nobody called {WRITER} writes letters for {TOWN}</PhobosRadioMeet_ClueSignature>
+  <PhobosRadioMeet_ClueSeason>it has the season at {TOWN} wrong</PhobosRadioMeet_ClueSeason>
+  <PhobosRadioMeet_ClueSeal>it came without the code book that {TOWN} has</PhobosRadioMeet_ClueSeal>
+  <PhobosRadioMeet_Ask>Ask them whether they wrote</PhobosRadioMeet_Ask>
+  <PhobosRadioMeet_AskTip>A small letter to {TOWN}, and its answer. It is sure, but it takes as long as the mail takes both ways.</PhobosRadioMeet_AskTip>
+  <PhobosRadioMeet_NotTheirs>The letter in {TOWN}'s name was false. They thank you for telling them (+{GOODWILL} goodwill).</PhobosRadioMeet_NotTheirs>
+  <PhobosRadioMeet_ToldNo>{TOWN} has answered: it never wrote this. Somebody else will be at that place.</PhobosRadioMeet_ToldNo>
+  <PhobosRadioMeet_ToldYes>{TOWN} has answered: the letter is theirs.</PhobosRadioMeet_ToldYes>
+  <PhobosRadioMeet_Here>People from {TOWN} are here, and have a fire going. {CARAVAN} can meet them now.</PhobosRadioMeet_Here>
+  <PhobosRadioMeet_Met>{CARAVAN} met them at the place.</PhobosRadioMeet_Met>
+  <PhobosRadioMeet_Sprung>Nobody from {TOWN} is here. The letter was false: {FACTION} wrote it, and waited.</PhobosRadioMeet_Sprung>
+  <PhobosRadioMeet_Place>meeting with {TOWN}</PhobosRadioMeet_Place>
+  <PhobosRadioMeet_PlaceUntil>They said they would be here for another {TIME}.</PhobosRadioMeet_PlaceUntil>
+  <PhobosRadioMeet_PlaceSeen>{TOWN} never wrote that letter. Whoever is here is not from there.</PhobosRadioMeet_PlaceSeen>
+  <PhobosRadioMeet_Meet>Meet them</PhobosRadioMeet_Meet>
+  <PhobosRadioMeet_MeetDesc>Go up to whoever waits here, and trade with {TOWN}. You can do so again until they leave.</PhobosRadioMeet_MeetDesc>
+  <PhobosRadioMeet_Moving>Stop here first.</PhobosRadioMeet_Moving>
+  <PhobosRadioMeet_NobodyTrades>Nobody in this caravan can trade with them now.</PhobosRadioMeet_NobodyTrades>
+  <PhobosRadioMeet_NobodyYet>Nobody is to be seen here yet.</PhobosRadioMeet_NobodyYet>
+
+  <!-- Mailbags (ML13) -->
+  <PhobosRadioBag_Label>mailbag ({WHAT}, for {PLACE})</PhobosRadioBag_Label>
+  <PhobosRadioBag_AnyHome>home</PhobosRadioBag_AnyHome>
+  <PhobosRadioBag_TextTown>From {FROM}. It is opened once it lies at any home of yours.</PhobosRadioBag_TextTown>
+  <PhobosRadioBag_TextHome>From {FROM}. Take it to {PLACE}: it is opened once it lies there.</PhobosRadioBag_TextHome>
+  <PhobosRadioBag_Empty>There is nothing in it.</PhobosRadioBag_Empty>
+  <PhobosRadioBag_Unpack>Unpack</PhobosRadioBag_Unpack>
+  <PhobosRadioBag_UnpackDesc>Nothing is sent to {PLACE} after all. What was packed itself comes back; a copy is thrown away.</PhobosRadioBag_UnpackDesc>
+  <PhobosRadioBag_Button>By mailbag</PhobosRadioBag_Button>
+  <PhobosRadioBag_ButtonTip>It is too big for any way there is by air. A small letter asks {PLACE} to pack it, and once it is ready a caravan of yours fetches it there. All of it comes at once, as fast as your caravan.</PhobosRadioBag_ButtonTip>
+  <PhobosRadioBag_ButtonHomeTip>It is too big for any way there is by air. It is packed here and now, beside the station: take the bag to {PLACE} with a caravan or a drop pod, and it is opened there.</PhobosRadioBag_ButtonHomeTip>
+  <PhobosRadioBag_OneWaits>{TOWN} is packing one for you already, or has it ready.</PhobosRadioBag_OneWaits>
+  <PhobosRadioBag_Asked>A letter to {TOWN} asks for a mailbag: {WHAT}. They begin once it is there.</PhobosRadioBag_Asked>
+  <PhobosRadioBag_Packing>{TOWN} is packing a mailbag for you ({WHAT}). It is ready in {TIME}: have a caravan fetch it there.</PhobosRadioBag_Packing>
+  <PhobosRadioBag_Fetch>Fetch the mailbag</PhobosRadioBag_Fetch>
+  <PhobosRadioBag_FetchDesc>Takes along what they packed for you: {WHAT}. It is opened once it lies at any home of yours.</PhobosRadioBag_FetchDesc>
+  <PhobosRadioBag_NotReady>It is ready in {TIME}.</PhobosRadioBag_NotReady>
+  <PhobosRadioBag_Fetched>{CARAVAN} has the {BAG}. Bring it home.</PhobosRadioBag_Fetched>
+  <PhobosRadioBag_Packed>A {BAG} is packed beside the station. Take it to {PLACE}.</PhobosRadioBag_Packed>
+  <PhobosRadioBag_TownGone>The mailbag from {TOWN} ({WHAT}) will not come: they are gone, or no friends of yours.</PhobosRadioBag_TownGone>
+  <PhobosRadioBag_Lost>Lost on its way, with all that was in it: {BAG}.</PhobosRadioBag_Lost>
+  <PhobosRadioBag_Nobody>The {BAG} is here. The town it came from is no more, and nobody can make out what they meant to send.</PhobosRadioBag_Nobody>
+  <PhobosRadioBag_Opened>Opened at {HOME}: {BAG}.</PhobosRadioBag_Opened>
+  <PhobosRadioBag_RowTown>Mailbag: {WHAT}, from {TOWN}</PhobosRadioBag_RowTown>
+  <PhobosRadioBag_StateReady>Ready: a caravan can fetch it there.</PhobosRadioBag_StateReady>
+  <PhobosRadioBag_StatePacking>Being packed there. Ready in {TIME}.</PhobosRadioBag_StatePacking>
+</LanguageData>

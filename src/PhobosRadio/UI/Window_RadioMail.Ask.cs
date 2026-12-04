@@ -17,7 +17,7 @@ public sealed partial class Window_RadioMail
 {
     const float AskHigh = 102f, OrderHigh = 26f;
 
-    sealed record AskRow(SatelliteMailDef Def, string? Refusal, string Takes, string Last);
+    sealed record AskRow(SatelliteMailDef Def, string? Refusal, string Takes, string Last, bool Bag, string? BagRefusal);
 
     readonly List<AskRow> asks = new();
     readonly HashSet<SatelliteMailDef> ticked = new();
@@ -42,9 +42,12 @@ public sealed partial class Window_RadioMail
         asks.Clear();
         if (Asked is not { } town) return;
         foreach (SatelliteMailDef def in SatelliteMail.Asked)
+        {
+            bool bag = Mailbags.Offers(def, home, town);
             asks.Add(new AskRow(def, SatelliteMail.Refusal(def, home, town), SatelliteMail.Estimate(def, home, town) is { } ticks
                     ? "PhobosRadioMail_Takes".Translate(ticks.ToStringTicksToPeriod().Named("TIME")).Resolve() : "PhobosRadioMail_TakesNever".Translate().Resolve(),
-                SatelliteMail.LastSent(def, town) is { } last ? "PhobosRadioAsk_Last".Translate((now - last).ToStringTicksToPeriod(allowSeconds: false, shortForm: true).Named("TIME")).Resolve() : ""));
+                SatelliteMail.LastSent(def, town) is { } last ? "PhobosRadioAsk_Last".Translate((now - last).ToStringTicksToPeriod(allowSeconds: false, shortForm: true).Named("TIME")).Resolve() : "", bag, bag ? Mailbags.Refusal(def, home, town) : null));
+        }
     }
 
     void Ask(Rect rect)
@@ -114,9 +117,9 @@ public sealed partial class Window_RadioMail
         GUI.DrawTexture(new Rect(row.x + 44f, row.y + 6f, 32f, 32f), def.Icon, ScaleMode.ScaleToFit);
         GUI.color = Color.white;
         using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, may ? Color.white : Soft)) Widgets.Label(new Rect(row.x + 84f, row.y + 3f, 260f, 24f), "<b>" + def.LabelCap + "</b>");
-        bool orders = def.repeatDays.Count > 0;
+        bool orders = def.repeatDays.Count > 0, side = orders || ask.Bag;
         // Why it cannot go now is worth more room than what it is.
-        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, may ? Soft : PhobosWidgets.Caution)) Widgets.Label(new Rect(row.x + 84f, row.y + 25f, row.width - 94f - (orders ? 150f : 0f), 48f), ask.Refusal ?? def.description);
+        using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, may ? Soft : PhobosWidgets.Caution)) Widgets.Label(new Rect(row.x + 84f, row.y + 25f, row.width - 94f - (side ? 150f : 0f), 48f), ask.Refusal ?? def.description);
         float x = row.x + 84f;
         void Pill(string text, Color colour) => x += PhobosRows.Pill(x, row.yMax - PhobosRows.PillHeight - 5f, text, colour) + 5f;
         Pill("PhobosRadioMail_PillSize".Translate(RadioData.Size(def.RequestBits).Named("THERE"), RadioData.Size(def.ReplyBits).Named("BACK")).Resolve(), SkyArc.DownColour);
@@ -124,7 +127,12 @@ public sealed partial class Window_RadioMail
         if (def.goodwillCost > 0) Pill("PhobosRadioMail_PillGoodwill".Translate((-def.goodwillCost).ToStringWithSign().Named("GOODWILL")).Resolve(), PhobosWidgets.Caution);
         if (ask.Last.Length > 0) Pill(ask.Last, Soft);
         if (orders) OrderButton(new Rect(row.xMax - 148f, row.y + 8f, 140f, 26f), def, town);
-        var rest = new Rect(row.x, row.y, row.width - (orders ? 154f : 0f), row.height);
+        if (ask.Bag && BagButton(new Rect(row.xMax - 148f, row.y + 40f, 140f, 26f), town, ask.BagRefusal))
+        {
+            Mailbags.AskFor(def, home, town);
+            asksTick = readTick = -99999;
+        }
+        var rest = new Rect(row.x, row.y, row.width - (side ? 154f : 0f), row.height);
         if (Mouse.IsOver(rest))
         {
             Widgets.DrawHighlight(rest);

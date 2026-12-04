@@ -20,6 +20,14 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.444.1] - 2026-12-04 - Draft
+
+A letter in the inbox remembers whether it was sealed, for D'thorga Radio Framework 0.197.0. Without it nothing in play changes. Not yet tested in game (row 1508). **No setting is new or changed.**
+
+### For modders
+
+- **A message may be sealed** (PhobosMessage.isSealed). It is saved with the letter; the radio draws the wax.
+
 ## [0.444.0] - 2026-12-04 - Draft
 
 Vehicles keep their radios (the owner's Mongoose, flying with none, 4 December 2026). Not yet tested in game (rows 1531 to 1533). **No setting is new or changed.**

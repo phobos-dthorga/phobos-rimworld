@@ -39,6 +39,8 @@ public sealed record RoadNow(string Key, string Name, WorldObject At, PlanetTile
     /// <summary>Its signal gets home, but too faintly for anything longer than where it is.</summary>
     public bool Faint { get; init; }
     public PhobosMailWayDef? Way { get; init; }
+    /// <summary>Its own radio, as it reaches home now (Radio 0.197.0): where others could hear it from.</summary>
+    public RelayNode? Radio { get; init; }
     public IReadOnlyList<(string Name, PlanetTile Tile)> Passed { get; init; } = Array.Empty<(string, PlanetTile)>();
     public bool Moving { get; init; }
     /// <summary>It has stopped, for the night or for good: its people have time to write.</summary>

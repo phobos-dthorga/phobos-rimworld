@@ -133,6 +133,10 @@ public class RadioSettings : ModSettings
     public bool rainFadesMicrowave = true;
     /// <summary>Whether strangers write to the colony (Radio 0.196.0): offers, newsletters and chain letters, most of them nonsense. Silver is lost only if the player sends it.</summary>
     public bool strangersWrite = true;
+    /// <summary>Enemies who hear a report of the colony's in plain writing may act on it (Radio 0.197.0, ML27). Off at first, the owner's card.</summary>
+    public bool enemiesReadMail;
+    /// <summary>Some of the letters that ask the colony to meet somebody are an enemy's (Radio 0.197.0, ML34).</summary>
+    public bool falseLetters;
     /// <summary>Whether the colony's microwave links are drawn on the world map (Radio 0.151.0): a few lines a frame, only while it is shown, so on.</summary>
     public bool showMicrowaveBeams = true;
     /// <summary>
@@ -306,6 +310,8 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref dataSpeed, "dataSpeed", Physics.DataSpeedChoice.Shannon);
         Scribe_Values.Look(ref rainFadesMicrowave, "rainFadesMicrowave", true);
         Scribe_Values.Look(ref strangersWrite, "strangersWrite", true);
+        Scribe_Values.Look(ref enemiesReadMail, "enemiesReadMail");
+        Scribe_Values.Look(ref falseLetters, "falseLetters");
         Scribe_Values.Look(ref telescopeResearch, "telescopeResearch", Services.TelescopeResearch.Strong);
         Scribe_Values.Look(ref radarSeesRocks, "radarSeesRocks", true);
         Scribe_Values.Look(ref oddSignalDanger, "oddSignalDanger", true);
@@ -406,6 +412,8 @@ public class RadioMod : SettingsBookMod
         Tick("radio.airDefenceFiresAtUnidentified", "PhobosRadio_SettingAirDefenceFiresAtUnidentified", () => Settings.airDefenceFiresAtUnidentified,
             x => Settings.airDefenceFiresAtUnidentified = x, defaults.airDefenceFiresAtUnidentified);
         Tick("radio.strangersWrite", "PhobosRadio_SettingStrangersWrite", () => Settings.strangersWrite, x => Settings.strangersWrite = x, defaults.strangersWrite);
+        Tick("radio.enemiesReadMail", "PhobosRadio_SettingEnemiesReadMail", () => Settings.enemiesReadMail, x => Settings.enemiesReadMail = x, defaults.enemiesReadMail);
+        Tick("radio.falseLetters", "PhobosRadio_SettingFalseLetters", () => Settings.falseLetters, x => Settings.falseLetters = x, defaults.falseLetters);
         Tick("radio.rainFadesMicrowave", "PhobosRadio_SettingRainFadesMicrowave", () => Settings.rainFadesMicrowave, x => Settings.rainFadesMicrowave = x,
             defaults.rainFadesMicrowave);
         Tick("radio.jointResearch", "PhobosRadio_SettingJointResearch", () => Settings.jointResearch, x => Settings.jointResearch = x, defaults.jointResearch);
@@ -615,6 +623,8 @@ public class RadioMod : SettingsBookMod
         // Radio 0.196.0 (docs/development/radio-mail.md, slice 5): who writes.
         list.Section("PhobosRadio_SectionMail".Translate());
         list.Check("PhobosRadio_SettingStrangersWrite".Translate(), ref s.strangersWrite, Defaults.strangersWrite, "PhobosRadio_SettingStrangersWriteDesc".Translate());
+        list.Check("PhobosRadio_SettingEnemiesReadMail".Translate(), ref s.enemiesReadMail, Defaults.enemiesReadMail, "PhobosRadio_SettingEnemiesReadMailDesc".Translate());
+        list.Check("PhobosRadio_SettingFalseLetters".Translate(), ref s.falseLetters, Defaults.falseLetters, "PhobosRadio_SettingFalseLettersDesc".Translate());
     }
 
     static void DrawRadar(SettingsList list)

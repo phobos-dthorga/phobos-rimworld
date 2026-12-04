@@ -21,7 +21,7 @@ public static class RadioMail
 
     /// <summary>A message that a piece of mail has brought, with the postmarks of its way.</summary>
     internal static PhobosMessage Brought(SatelliteMailItem item, PhobosMailKindDef kind, MapParent from, MapParent to, double bits, string subject, string words) =>
-        new PhobosMessage(kind, item.grade, subject, words) { kilobytes = (float)(bits / 8000.0), marks = item.marks.ToList() }.From(from).To(to);
+        new PhobosMessage(kind, item.grade, subject, words) { kilobytes = (float)(bits / 8000.0), marks = item.marks.ToList(), isSealed = CodeBooks.Between(from, to) }.From(from).To(to);
 
     /// <summary>A town's answer to a letter of the colony's.</summary>
     internal static void Letter(SatelliteMailItem item, Map home, Settlement town, string words)

@@ -274,22 +274,24 @@ public static class RadioDiplomacy
     public static List<Faction> Listeners(Map map)
     {
         var heard = new List<Faction>();
+        foreach (Settlement ear in Ears(FactionDoctors.StationEnds(map), map.Tile, heard)) heard.Add(ear.Faction);
+        return heard;
+    }
+
+    /// <summary>
+    /// The hostile settlements that hear any of some radios directly, at least faintly, within the rules' search (Radio 0.197.0, shared with <see cref="MailEyes"/>).
+    /// One of a faction in <paramref name="known"/>, which may grow as they come, is passed over.
+    /// </summary>
+    internal static IEnumerable<Settlement> Ears(List<RelayNode> radios, PlanetTile tile, List<Faction>? known = null)
+    {
+        if (radios.Count == 0) yield break;
         RadioRulesDef rules = RadioRulesDef.Current;
-        List<RelayNode> stations = FactionDoctors.StationEnds(map);
-        if (stations.Count == 0) return heard;
         foreach (Settlement settlement in Find.WorldObjects.Settlements)
         {
-            if (settlement.Faction is not { } faction || heard.Contains(faction) || !faction.HostileTo(Faction.OfPlayer)) continue;
-            if (SpacePath.GroundTilesApart(map.Tile, settlement.Tile, rules) > rules.factionSearchTiles) continue;
-            if (FactionDoctors.EndOf(settlement) is not { } ear) continue;
-            foreach (RelayNode station in stations)
-            {
-                if (LinkBudgetService.EvaluateWorld(station, ear, rules) is not { } link || link.Outcome < LinkOutcome.Marginal) continue;
-                heard.Add(faction);
-                break;
-            }
+            if (settlement.Faction is not { } faction || known?.Contains(faction) == true || !faction.HostileTo(Faction.OfPlayer)) continue;
+            if (SpacePath.GroundTilesApart(tile, settlement.Tile, rules) > rules.factionSearchTiles) continue;
+            if (FactionDoctors.EndOf(settlement) is { } ear && radios.Exists(radio => LinkBudgetService.EvaluateWorld(radio, ear, rules) is { Outcome: >= LinkOutcome.Marginal })) yield return settlement;
         }
-        return heard;
     }
 }
 

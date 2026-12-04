@@ -134,6 +134,7 @@ public static class WorldPost
     static void Close(WorldAffair affair)
     {
         affairs.Remove(affair);
+        affair.def?.Worker.Over(affair);
         PeopleMet.Over(affair);
         if (affair.def is { from: WorldWriter.Stranger }) PhobosMail.Forget(affair.sender);
     }
@@ -277,12 +278,36 @@ public static class WorldPost
     /// <summary>One of its letters is written, and handed in. False where nothing takes it home now.</summary>
     static bool Send(WorldAffair affair, string subject, string letter)
     {
-        if (affair is not { def: { } def, town: { Destroyed: false } town, HomeMap: { } home } || !MailPlaces.Passes(town) || MailSteps.Due(town, home.Parent, def.kilobytes * 8000.0).At == null) return false;
-        PhobosMessage message = Compose(affair, subject, letter);
-        message.marks.Add(new MailPostmark(town.LabelCap, town.Tile, Now, message.marks.Count > 0 ? RadioMailDefOf.PhobosRadio_ByHand : null));
-        SatelliteMail.LeaveAt(message, town, home);
+        if (affair is not { def: { } def, town: { Destroyed: false } } || affair.HomeMap is not { } home || def.Worker.HandedInAt(affair) is not { } at || !Takes(at, home, def.kilobytes)) return false;
+        HandIn(Compose(affair, subject, letter), at, home);
         return true;
     }
+
+    /// <summary>Whether a town takes a letter in, and something would carry it home from there.</summary>
+    static bool Takes(Settlement at, Map home, float kilobytes) => !at.Destroyed && MailPlaces.Passes(at) && MailSteps.Due(at, home.Parent, kilobytes * 8000.0).At != null;
+
+    static void HandIn(PhobosMessage message, Settlement at, Map home)
+    {
+        message.marks.Add(new MailPostmark(at.LabelCap, at.Tile, Now, message.marks.Count > 0 ? RadioMailDefOf.PhobosRadio_ByHand : null));
+        SatelliteMail.LeaveAt(message, at, home);
+    }
+
+    /// <summary>
+    /// Its town writes about it besides, and the letter itself stands as it did (Radio 0.197.0). False where nothing takes it now: it is tried again whenever its worker likes.
+    /// </summary>
+    internal static bool Aside(WorldAffair affair, string subject, string letter)
+    {
+        if (affair is not { def: { } def, town: { } town } || affair.HomeMap is not { } home || !Takes(town, home, def.kilobytes)) return false;
+        HandIn(new PhobosMessage(def.kind, def.grade, Words(affair, subject).CapitalizeFirst(), Words(affair, letter))
+        {
+            signed = JointResearchers.Of(town).Name, kilobytes = def.kilobytes, data = affair.id + ":" + AsideMark, isSealed = CodeBooks.Between(town, home.Parent),
+        }.From(town), town, home);
+        return true;
+    }
+
+    const string AsideMark = "besides";
+
+    internal static WorldAffair? WithId(int id) => affairs.Find(affair => affair.id == id);
 
     static PhobosMessage Compose(WorldAffair affair, string subject, string letter)
     {
@@ -292,6 +317,8 @@ public static class WorldPost
         string about = Words(affair, subject).CapitalizeFirst(), words = Words(affair, letter);
         (affair.came, affair.wroteAt, affair.answer, affair.answerSent, affair.until, affair.dueAt) = (false, Now, "", false, 0, 0);
         PhobosMessage message = new PhobosMessage(def.kind, def.grade, about, words) { signed = affair.writer, kilobytes = def.kilobytes, data = DataOf(affair) }.From(town);
+        // Radio 0.197.0 (ML28): a stranger has no code book of anybody's.
+        message.isSealed = def.from != WorldWriter.Stranger && CodeBooks.Between(town, affair.home);
         if (affair.sender != message.sender)
         {
             (message.sender, message.from) = (affair.sender, affair.writer);
@@ -328,6 +355,7 @@ public static class WorldPost
     /// <summary>A letter of the world's has come to a home, and is about to be put in the mail: what it brings is here.</summary>
     internal static void Came(PhobosMessage message, Map home)
     {
+        if (message.data.EndsWith(":" + AsideMark) && message.kind?.Worker is UI.RadioMailWorld && int.TryParse(message.data.Split(':')[0], out int besides) && WithId(besides) is { } about) about.def!.Worker.AsideCame(about, message);
         if (Of(message) is not { def: { } def } affair) return;
         affair.came = true;
         affair.home = home.Parent;
@@ -347,7 +375,7 @@ public static class WorldPost
 
     /// <summary>What the player can do about a letter, while anything can be.</summary>
     public static IEnumerable<MailAction> Choices(PhobosMessage message) =>
-        Of(message) is { Open: true, HomeMap: { } home } affair ? affair.def!.Worker.Choices(affair, message, home) : Enumerable.Empty<MailAction>();
+        Of(message) is { came: true, HomeMap: { } home } affair && (affair.Open || affair.def!.Worker.Stands(affair)) ? affair.def!.Worker.Choices(affair, message, home) : Enumerable.Empty<MailAction>();
 
     /// <summary>Why an answer cannot go to a town from a home now, or null.</summary>
     internal static string? AnswerRefusal(Map home, Settlement? to) => to is not { Destroyed: false } ? "PhobosRadioWorldPost_TownGone".Translate().Resolve()
@@ -531,6 +559,14 @@ public static class WorldPost
     internal static string OneOfEach(Map home) =>
         string.Join("\n", DefDatabase<WorldLetterDef>.AllDefsListForReading.Select(def => "  " + def.defName + ": " + (Sample(def, home) is { } affair ? ComesNow(affair, home) : "nobody could write it")));
 
+    /// <summary>For testing: one letter comes to a home now. What came, in words.</summary>
+    internal static string OneNow(WorldLetterDef def, Map home, System.Action<WorldAffair>? with = null)
+    {
+        if (Sample(def, home) is not { } affair) return "nobody could write it";
+        with?.Invoke(affair);
+        return ComesNow(affair, home) + ", " + affair.townName;
+    }
+
     static WorldAffair? Sample(WorldLetterDef def, Map home)
     {
         List<Settlement> towns = Nearest(home);
@@ -548,7 +584,7 @@ public static class WorldPost
     static string ComesNow(WorldAffair affair, Map home)
     {
         PhobosMessage message = Compose(affair, "r_subject", "r_letter");
-        message.marks.AddRange(MailRoutes.Straight(affair.town!, home.Parent, RadioMailDefOf.PhobosRadio_ByHF, Now - 7 * GenDate.TicksPerHour, Now));
+        message.marks.AddRange(MailRoutes.Straight(affair.def!.Worker.HandedInAt(affair) ?? affair.town!, home.Parent, RadioMailDefOf.PhobosRadio_ByHF, Now - 7 * GenDate.TicksPerHour, Now));
         affairs.Add(affair);
         OwnPost.Deliver(message, home);
         return message.subject;
@@ -595,6 +631,7 @@ public static class WorldDefOf
     public static WorldLetterDef PhobosRadio_TownLeader = null!;
     public static WorldLetterDef PhobosRadio_TownThanks = null!;
     public static WorldLetterDef PhobosRadio_LastLetter = null!;
+    public static WorldLetterDef PhobosRadio_TownMeeting = null!;
     public static ThoughtDef PhobosRadio_KindnessRemembered = null!;
 
     static WorldDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(WorldDefOf));

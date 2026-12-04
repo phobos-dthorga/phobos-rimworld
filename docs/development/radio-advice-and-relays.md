@@ -271,6 +271,7 @@ a mailbox in its cabinet, holds mail and sends it on by microwave, data radio or
 one patient stands beside advice by call, by the same rule.
 **And by its slice 4** ([ask, and it comes](radio-mail.md#slice-4-as-built), Radio 0.191.0): a question to a town and its answer go by the same relays and mailboxes as any letter; it needs nothing new of them.
 **And by its slice 5** ([the world writes](radio-mail.md#slice-5-as-built), Radio 0.196.0): what towns, people you have met and strangers write comes by the same, and so do your answers.
+**And by its slice 6** ([eyes on the mail](radio-mail.md#slice-6-as-built), Radio 0.197.0): a hop by VHF, UHF, HF or satellite may be overheard by enemies, with a setting that is off at first; a hop by microwave never is, which is one more reason to build a chain of relays.
 **Would be leaned on by a pocket terminal and a mobile phone** ([design only](radio-pocket-computers.md)): text to one person by the relays that carry data, and phone masts beside them.
 **Would be leaned on by a radio station** ([design only](radio-broadcast-station.md#callers-come-back-on-the-radios-you-already-have)): a relay repeats the programme onward, for a channel while it is on, and carries a caller home.
 **And by a living region** ([design only](living-region.md#a-each-town-its-own-mix)): with each town on bands of its own, a relay that changes bands is worth more; it needs nothing new of them.

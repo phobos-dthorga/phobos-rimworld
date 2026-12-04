@@ -125,6 +125,30 @@ public static class RadioDebugActions
     [DebugAction(Category, "Mail: log the world's letters", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void WorldWords() => Log.Message(Find.AnyPlayerHomeMap is { } home ? "[PhobosRadio] What the world might write:\n" + WorldPost.Samples(home) : "[PhobosRadio] No home to write to.");
 
+    /// <summary>Radio 0.197.0: a false letter comes now, whatever the setting says; only with an enemy on the world and another town that passes mail.</summary>
+    [DebugAction(Category, "Mail: a false letter", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void FalseLetter() => Log.Message(Find.AnyPlayerHomeMap is { } home ? "[PhobosRadio] Come, and false if it can be: " + WorldLetterMeeting.FalseNow(home) : "[PhobosRadio] No home to write to.");
+
+    /// <summary>Radio 0.197.0: the same letter as a town writes it.</summary>
+    [DebugAction(Category, "Mail: a town asks to meet you", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void TrueMeeting() => Log.Message(Find.AnyPlayerHomeMap is { } home ? "[PhobosRadio] Come: " + WorldPost.OneNow(WorldDefOf.PhobosRadio_TownMeeting, home) : "[PhobosRadio] No home to write to.");
+
+    /// <summary>Radio 0.197.0: an enemy has read of every caravan home has heard from, and ambushes it now. A real fight: save first.</summary>
+    [DebugAction(Category, "Mail: enemies have read of every caravan (ambush)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void ReadOfRoad() => Log.Message(Find.AnyPlayerHomeMap is { } home ? "[PhobosRadio] " + MailEyes.ReadNow(home) : "[PhobosRadio] No home.");
+
+    /// <summary>Radio 0.197.0: what enemies have really read is acted on now, not hours or days later.</summary>
+    [DebugAction(Category, "Mail: what was read is acted on now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void ReadIsDue() => Log.Message($"[PhobosRadio] Looked at; {MailEyes.AllDue()} thing(s) that were read still wait.");
+
+    /// <summary>Radio 0.197.0: a home shares code books with its other homes and the nearest towns, so that what they write from now on is sealed.</summary>
+    [DebugAction(Category, "Mail: code books with everybody near", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void CodesNow() => Log.Message(Find.AnyPlayerHomeMap is { } home ? "[PhobosRadio] In use with: " + CodeBooks.SomeNow(home) : "[PhobosRadio] No home.");
+
+    /// <summary>Radio 0.197.0: a mailbag from the nearest town lies at home, and whatever towns still pack is ready.</summary>
+    [DebugAction(Category, "Mail: a mailbag at home", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void BagNow() => Log.Message(Find.AnyPlayerHomeMap is { } home ? "[PhobosRadio] " + Mailbags.SomeNow(home) : "[PhobosRadio] No home.");
+
     /// <summary>Radio 0.189.0: everyone away who was heard is made to have been silent for four days, so that home misses them.</summary>
     [DebugAction(Category, "Away: make all overdue", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void MakeOverdue() => Log.Message($"[PhobosRadio] {LastHeard.MakeOverdue()} of {LastHeard.Tracks.Count} who are away are now overdue. The next hour's look hears them again if their radio gets home.");

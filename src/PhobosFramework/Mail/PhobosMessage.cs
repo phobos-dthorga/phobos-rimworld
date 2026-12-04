@@ -87,6 +87,9 @@ public sealed class PhobosMessage : IExposable
     /// <summary>Whatever else its kind needs to know it by, as it wishes.</summary>
     public string data = "";
 
+    /// <summary>It was written in a code that only its reader can read (Framework 0.444.1; docs/development/radio-mail.md, ML28): nobody on its way could.</summary>
+    public bool isSealed;
+
     public bool read, pinned;
     /// <summary>The first from somebody the colony does not know.</summary>
     public bool stranger;
@@ -149,6 +152,7 @@ public sealed class PhobosMessage : IExposable
         Scribe_Collections.Look(ref marks, "PhobosMarks", LookMode.Deep);
         Scribe_References.Look(ref thing, "PhobosThing");
         Scribe_Values.Look(ref data, "PhobosData", "");
+        Scribe_Values.Look(ref isSealed, "PhobosSealed");
         Scribe_Values.Look(ref read, "PhobosRead");
         Scribe_Values.Look(ref pinned, "PhobosPinned");
         Scribe_Values.Look(ref stranger, "PhobosStranger");

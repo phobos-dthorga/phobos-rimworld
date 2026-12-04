@@ -20,5 +20,7 @@ public static class JointSamplesGiftPatch
         JointJourneys.FromGift(pods, giveTo);
         // Radio 0.196.0 (docs/development/radio-mail.md, ML29 and ML33): goods somebody there wrote for. They stay in the gift.
         WorldPost.FromGift(pods, giveTo);
+        // Radio 0.197.0 (ML28): a code book that is for them. Last, as it is used up.
+        CodeBooks.FromGift(pods, giveTo);
     }
 }

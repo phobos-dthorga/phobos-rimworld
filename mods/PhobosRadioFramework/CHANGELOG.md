@@ -24,6 +24,26 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.197.0] - 2026-12-04 - Draft
+
+Radio mail, the last of its 6 slices: who else reads your mail, on the owner's word. It needs D'thorga Framework 0.444.1. Every figure is authored. Not yet tested in game (rows 1507 to 1521). **Two settings are new, and both are off at first: Enemies may read plain mail, and False letters.**
+
+### Added
+
+- **Code books**: a colonist writes one at a radio station in about 4 hours, and you take it to a town, to another home, or along on the road. **What is written with it nobody on the way can read**, and it has a red wax seal. A town that is trusted with one gives 4 goodwill, once.
+- **Enemies may read plain mail** (a setting, off): an enemy whose radio hears a report of yours may act on it. A caravan may be ambushed, and a home that wrote how few live there may be raided. **The letter says which report they read, when, and on which stretch.** Microwave and what goes by hand are never overheard.
+- **Towns ask you to meet them half-way**: until a day they name, their people are at a place between you, and a caravan trades there as if it were at the town.
+- **False letters** (a setting, off): some of those letters are an enemy's, who waits there. **Each has two things wrong with it that you can see**: the first postmark, and the stamp, the signature or the season. Have it looked at closely, or ask the town by mail.
+- **Mailbags**: what is too big for HF, where you have nothing faster, goes by hand. A town packs it for a caravan to fetch, or you pack it for another home. It opens by itself once it is there.
+
+### Changed
+
+- **The mail window says Sealed or Plain** where you write, and lists your code books under Places.
+
+### Dev actions
+
+- **Mail: a false letter**, **Mail: a town asks to meet you**, **Mail: enemies have read of every caravan (ambush)**, **Mail: what was read is acted on now**, **Mail: code books with everybody near** and **Mail: a mailbag at home**.
+
 ## [0.196.1] - 2026-12-04 - Draft
 
 A vehicle's radio is there to see and to use, or says it is gone. Not yet tested in game (rows 1533 to 1535). **No setting is new or changed.**

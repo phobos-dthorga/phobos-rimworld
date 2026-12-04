@@ -15,7 +15,8 @@ public sealed partial class Window_RadioMail
 {
     const float TownHeight = 30f, KindHeight = 118f, TownsWidth = 270f;
 
-    sealed record KindRow(SatelliteMailDef Def, string? Refusal, string Takes);
+    /// <param name="Bag">Nothing on the air takes it, and it could go by hand (Radio 0.197.0).</param>
+    sealed record KindRow(SatelliteMailDef Def, string? Refusal, string Takes, bool Bag, string? BagRefusal);
 
     readonly List<KindRow> kinds = new();
     MapParent? place;
@@ -40,8 +41,11 @@ public sealed partial class Window_RadioMail
         kinds.Clear();
         if (place != null)
             foreach (SatelliteMailDef def in SatelliteMail.KindsFor(place))
+            {
+                bool bag = Mailbags.Offers(def, home, place);
                 kinds.Add(new KindRow(def, SatelliteMail.Refusal(def, home, place), SatelliteMail.Estimate(def, home, place) is { } ticks
-                    ? "PhobosRadioMail_Takes".Translate(ticks.ToStringTicksToPeriod().Named("TIME")).Resolve() : "PhobosRadioMail_TakesNever".Translate().Resolve()));
+                    ? "PhobosRadioMail_Takes".Translate(ticks.ToStringTicksToPeriod().Named("TIME")).Resolve() : "PhobosRadioMail_TakesNever".Translate().Resolve(), bag, bag ? Mailbags.Refusal(def, home, place) : null));
+            }
     }
 
     void Write(Rect rect)
@@ -154,6 +158,9 @@ public sealed partial class Window_RadioMail
                 break;
             }
             TooltipHandler.TipRegion(kind.Refusal == null ? row : button, kind.Refusal ?? kind.Def.description);
+            if (!kind.Bag || !BagButton(new Rect(row.xMax - 96f, row.y + 43f, 88f, 30f), place, kind.BagRefusal)) continue;
+            Pack(kind.Def, place);
+            break;
         }
         Widgets.EndScrollView();
         Widgets.EndGroup();
@@ -176,24 +183,43 @@ public sealed partial class Window_RadioMail
             Widgets.DrawBoxSolid(new Rect(box.x, box.yMax - 3f, box.width, 3f), GradeColour(each));
             x += 96f;
         }
+        // Radio 0.197.0 (ML28): whether anybody on the way could read it.
+        if (place != null)
+        {
+            bool closed = CodeBooks.Between(home.Parent, place);
+            var pill = new Rect(x + 8f, y, 0f, 24f);
+            pill.width = PhobosRows.Pill(pill.x, y + (24f - PhobosRows.PillHeight) / 2f, (closed ? "PhobosRadioSeal_PillSealed" : "PhobosRadioSeal_PillPlain").Translate().Resolve(), closed ? PhobosWidgets.Good : Soft);
+            TooltipHandler.TipRegion(pill, (closed ? "PhobosRadioSeal_PillSealedTip" : "PhobosRadioSeal_PillPlainTip").Translate(place.LabelCap.Named("PLACE")).Resolve());
+        }
         return y + 32f;
     }
+
+    /// <summary>The button that sends something by hand instead (ML13), with why not.</summary>
+    static bool BagButton(Rect rect, MapParent far, string? why)
+    {
+        TooltipHandler.TipRegion(rect, why ?? (SatelliteMail.OwnHome(far) ? "PhobosRadioBag_ButtonHomeTip" : "PhobosRadioBag_ButtonTip").Translate(far.LabelCap.Named("PLACE")).Resolve());
+        return Widgets.ButtonText(rect, "PhobosRadioBag_Button".Translate(), active: why == null) && why == null;
+    }
+
+    void Pack(SatelliteMailDef def, MapParent far) => Choose(def, thing => Mailbags.PackFor(def, home, far, thing));
 
     static readonly MailGrade[] GradeSteps = { MailGrade.Routine, MailGrade.Priority, MailGrade.Immediate, MailGrade.Flash };
 
     /// <summary>Sends it; where its kind sends a thing, the things there are come up to choose from first.</summary>
-    void Send(SatelliteMailDef def, MapParent far)
+    void Send(SatelliteMailDef def, MapParent far) => Choose(def, thing => SatelliteMail.Send(def, home, far, thing, grade));
+
+    void Choose(SatelliteMailDef def, System.Action<Thing?> then)
     {
         if (def.Worker.Choices(home) is not { } choices)
         {
-            SatelliteMail.Send(def, home, far, grade: grade);
+            then(null);
             ReadAll();
             return;
         }
         if (choices.Count == 0) return;
         Find.WindowStack.Add(new FloatMenu(choices.Select(choice => new FloatMenuOption(choice.Label, () =>
         {
-            SatelliteMail.Send(def, home, far, choice.Thing, grade);
+            then(choice.Thing);
             ReadAll();
         }, choice.Thing, Color.white)).ToList()));
     }

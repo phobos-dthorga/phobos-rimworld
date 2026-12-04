@@ -46,6 +46,11 @@ public sealed partial class Window_RadioMail
             if (print is { def: { } def, content: { } content } && print.HomeMap == home)
                 pieces.Add(new PieceRow(null, def, "PhobosRadioHomes_PrintTitle".Translate(content.LabelNoCount.CapitalizeFirst().Named("THING"), print.from.Named("FROM")).Resolve(),
                     "PhobosRadioHomes_PrintWaits".Translate(HomePrinting.CostText(def).Named("COST")).Resolve(), ""));
+        // Radio 0.197.0 (ML13): what goes by hand belongs to no one home until it is opened.
+        foreach (BagWaiting bag in Mailbags.Waiting) pieces.Add(Hand(bag.def, Mailbags.Row(bag)));
+        foreach (BagOut bag in Mailbags.Out) pieces.Add(Hand(bag.bag?.item?.def, Mailbags.Row(bag)));
+
+        static PieceRow Hand(SatelliteMailDef? def, (string Title, string State) row) => new(null, def, row.Title, row.State, "");
     }
 
     static string TitleOf(SatelliteMailItem item)

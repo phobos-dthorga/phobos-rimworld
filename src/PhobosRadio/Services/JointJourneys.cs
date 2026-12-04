@@ -149,7 +149,7 @@ public static class JointJourneys
         switch (round.stage)
         {
             case JointRoundStage.Packed or JointRoundStage.Returning:
-                if (Gone(round.carried)) Lost(partner, round);
+                if (HandCarried.Gone(round.carried)) Lost(partner, round);
                 else if (round.stage == JointRoundStage.Returning && round.carried!.MapHeld is { IsPlayerHome: true } home) Open(partner, round, home);
                 return;
             case JointRoundStage.Away or JointRoundStage.Home:
@@ -263,15 +263,6 @@ public static class JointJourneys
     }
 
     // ---- A case lost ----
-
-    /// <summary>Whether a case is gone: destroyed, left on a map that is no more, or with somebody who was carried off.</summary>
-    static bool Gone(JointCase? papers)
-    {
-        if (papers is null or { Destroyed: true } or { Discarded: true }) return true;
-        for (IThingHolder? holder = papers.ParentHolder; holder != null; holder = holder.ParentHolder)
-            if (holder is Pawn_InventoryTracker { pawn: { } pawn } && (PawnUtility.IsKidnappedPawn(pawn) || pawn.Faction != null && !pawn.Faction.IsPlayer)) return true;
-        return false;
-    }
 
     static void Lost(JointPartner partner, JointRound round)
     {
@@ -425,23 +416,14 @@ public static class JointJourneys
                 if (partner.town == null || VisitRefusal(partner.town) is not { } why)
                     return (outward ? "PhobosRadioJoint_WaitReadingOut" : "PhobosRadioJoint_WaitReadingBack").Translate(round.visitor.Named("VISITOR"), researcher, left).Resolve();
                 return (outward ? "PhobosRadioJoint_WaitReadingOutStopped" : "PhobosRadioJoint_WaitReadingBackStopped").Translate(researcher, left, why.Named("WHY")).Resolve();
-            case JointRoundStage.Packed: return "PhobosRadioJoint_WaitPacked".Translate(town, researcher, WhereText(round.carried).Named("WHERE")).Resolve();
+            case JointRoundStage.Packed: return "PhobosRadioJoint_WaitPacked".Translate(town, researcher, HandCarried.WhereText(round.carried).Named("WHERE")).Resolve();
             case JointRoundStage.There:
                 return "PhobosRadioJoint_WaitThere".Translate(researcher, Period(Math.Max(0, round.readyAt - Find.TickManager.TicksGame) / (double)GenDate.TicksPerHour).Named("TIME")).Resolve();
             case JointRoundStage.Ready:
                 string text = (ByVoice(round) ? "PhobosRadioJoint_WaitNotesVoice" : "PhobosRadioJoint_WaitNotes").Translate(researcher, town).Resolve();
                 return NoRadio(partner.town) ? text : text + " " + "PhobosRadioJoint_WaitNotesMail".Translate().Resolve();
-            default: return "PhobosRadioJoint_WaitReturning".Translate(researcher, WhereText(round.carried).Named("WHERE")).Resolve();
+            default: return "PhobosRadioJoint_WaitReturning".Translate(researcher, HandCarried.WhereText(round.carried).Named("WHERE")).Resolve();
         }
-    }
-
-    /// <summary>Where a case is, in words.</summary>
-    static string WhereText(JointCase? papers)
-    {
-        if (papers?.MapHeld is { } map) return "PhobosRadioJoint_CaseAt".Translate(map.Parent.LabelCap.Named("PLACE")).Resolve();
-        for (IThingHolder? holder = papers?.ParentHolder; holder != null; holder = holder.ParentHolder)
-            if (holder is WorldObject carrier) return "PhobosRadioJoint_CaseWith".Translate(carrier.LabelCap.Named("CARRIER")).Resolve();
-        return "PhobosRadioJoint_CaseOnWay".Translate().Resolve();
     }
 
     /// <summary>What a case is for, under its name.</summary>

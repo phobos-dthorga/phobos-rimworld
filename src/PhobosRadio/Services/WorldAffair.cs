@@ -32,6 +32,17 @@ public sealed class WorldAffair : IExposable
     public int count, silver, paid;
     /// <summary>Whether it is all true. Settled when it is written, and told to nobody.</summary>
     public bool honest;
+    /// <summary>Where it asks somebody to be (Radio 0.197.0).</summary>
+    public PlanetTile tile = PlanetTile.Invalid;
+    /// <summary>Who really wrote it, for a false one, and what is wrong with it besides its postmark: stamp, signature, season or seal.</summary>
+    public Faction? forger;
+    public string clue = "";
+    /// <summary>Somebody here has looked at it closely; the colony knows it for a false one; it has been told that its caravan is there.</summary>
+    public bool looked, seen, told;
+    /// <summary>It is for testing, and goes on whatever the settings say.</summary>
+    public bool forced;
+    /// <summary>Whether the town it claims to be from has been asked.</summary>
+    public MeetingAsked asked;
     /// <summary>How many letters of it there have been: only the last can be answered.</summary>
     public int letters;
     /// <summary>Whether its last letter has come; until then nobody here knows of it.</summary>
@@ -78,6 +89,14 @@ public sealed class WorldAffair : IExposable
         Scribe_Values.Look(ref dueAt, "PhobosAffairDueAt");
         Scribe_Values.Look(ref until, "PhobosAffairUntil");
         Scribe_Values.Look(ref day, "PhobosAffairDay");
+        Scribe_Values.Look(ref tile, "PhobosAffairTile", PlanetTile.Invalid);
+        Scribe_References.Look(ref forger, "PhobosAffairForger");
+        Scribe_Values.Look(ref clue, "PhobosAffairClue", "");
+        Scribe_Values.Look(ref looked, "PhobosAffairLooked");
+        Scribe_Values.Look(ref seen, "PhobosAffairSeenThrough");
+        Scribe_Values.Look(ref told, "PhobosAffairToldHere");
+        Scribe_Values.Look(ref forced, "PhobosAffairForced");
+        Scribe_Values.Look(ref asked, "PhobosAffairAsked");
         say ??= new Dictionary<string, string>();
     }
 }

@@ -26,6 +26,11 @@ public class WorldLetterWorker
     /// <summary>Whether its town remembers that it was never answered.</summary>
     public virtual bool Minds => Def.from != WorldWriter.Stranger;
 
+    /// <summary>Whether something can still be done about it while an answer is under way (Radio 0.197.0).</summary>
+    public virtual bool Stands(WorldAffair affair) => false;
+    /// <summary>Where its letters are really handed in: where they say they are from, for all but a false one.</summary>
+    public virtual Settlement? HandedInAt(WorldAffair affair) => affair.town;
+
     /// <summary>Settles what it is about, and tells its words. False where there is no reason to write it.</summary>
     public virtual bool Begin(WorldAffair affair) => true;
     /// <summary>Changes how its letter looks: whom it is from.</summary>
@@ -33,7 +38,11 @@ public class WorldLetterWorker
     /// <summary>One of its letters has come, and is about to be read.</summary>
     public virtual void Came(WorldAffair affair, PhobosMessage message, Map home) { }
     public virtual void Hour(WorldAffair affair) { }
+    /// <summary>What its town wrote besides (<see cref="WorldPost.Aside"/>) has come, and is about to be read.</summary>
+    public virtual void AsideCame(WorldAffair affair, PhobosMessage message) { }
     public virtual IEnumerable<MailAction> Choices(WorldAffair affair, PhobosMessage message, Map home) => Enumerable.Empty<MailAction>();
+    /// <summary>Nothing more comes of it, or its letter was thrown away unread: whatever it put on the map goes.</summary>
+    public virtual void Over(WorldAffair affair) { }
     /// <summary>The colony's answer is there.</summary>
     public virtual void Answered(WorldAffair affair, string answer) { }
     /// <summary>The time has come for what was to come of it.</summary>

@@ -129,7 +129,11 @@ public static class RoadPost
     static void ByRadio(HeardTrack track, RoadNow road, bool reads)
     {
         PhobosMailWayDef way = road.Way ?? RadioMailDefOf.PhobosRadio_ByVoice;
-        foreach (PhobosMessage message in Take(track)) OwnPost.Deliver(message, road.Home!, way, road.Passed);
+        foreach (PhobosMessage message in Take(track))
+        {
+            MailEyes.Road(message, road, way);
+            OwnPost.Deliver(message, road.Home!, way, road.Passed);
+        }
         if (!reads) return;
         foreach (RoadLetter letter in WaitingFor(track).Where(static letter => letter.home is { Destroyed: false }).ToList()) Reads(letter, track, road, null);
     }
@@ -164,6 +168,8 @@ public static class RoadPost
     internal static void Wrote(HeardTrack track, RoadNow road, PhobosMessage message)
     {
         message.place = road.At;
+        // Radio 0.197.0: they carry a code book that a home of ours also has.
+        message.isSealed = CodeBooks.OnRoad(road.At);
         message.marks.Add(new MailPostmark(WorldDistance.Where(road.Tile), road.Tile, Now));
         track.waiting.Add(message);
         if (track.waiting.Count > MostWaiting) track.waiting.RemoveAt(0);

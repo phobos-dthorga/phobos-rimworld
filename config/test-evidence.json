@@ -104,6 +104,36 @@
       "sent on": [{"key": "radio.world-astray", "variant": "sent on"}, {"key": "radio.world-astray", "variant": "noticed"}]
     }},
     "1505": ["radio.world-last"],
+    "1507": {"parts": {
+      "a book was written": [{"key": "radio.code-written"}],
+      "the town has it": [{"key": "radio.code-in-use", "variant": "caravan"}, {"key": "radio.code-in-use", "variant": "gift"}]
+    }},
+    "1509": [{"key": "radio.code-in-use", "variant": "home"}],
+    "1511": [{"key": "radio.code-lost"}],
+    "1512": [{"key": "radio.meeting-met"}],
+    "1513": {"parts": {
+      "seen through": [{"key": "radio.meeting-looked", "variant": "found"}],
+      "asked by mail": [{"key": "radio.meeting-asked", "variant": "false"}]
+    }},
+    "1514": [{"key": "radio.meeting-sprung"}],
+    "1515": {"parts": {
+      "a report was read": [{"key": "radio.mail-read", "variant": "road"}],
+      "acted on": [{"key": "radio.mail-read-acted", "variant": "road"}]
+    }},
+    "1516": {"parts": {
+      "a report was read": [{"key": "radio.mail-read", "variant": "home"}],
+      "acted on": [{"key": "radio.mail-read-acted", "variant": "home"}]
+    }},
+    "1518": {"parts": {
+      "asked for": [{"key": "radio.mailbag-asked"}],
+      "fetched": [{"key": "radio.mailbag-packed", "variant": "town"}],
+      "opened at home": [{"key": "radio.mailbag-opened", "variant": "town"}]
+    }},
+    "1519": {"parts": {
+      "packed": [{"key": "radio.mailbag-packed", "variant": "home"}],
+      "opened at the other home": [{"key": "radio.mailbag-opened", "variant": "home"}]
+    }},
+    "1520": [{"key": "radio.mailbag-lost"}],
     "1273": [{"key": "radio.mail-hf-hours", "variant": "open"}],
     "1274": {"parts": {
       "crossed by HF": [{"key": "radio.mail-step", "variant": "PhobosRadio_ByHF"}],

@@ -51,7 +51,7 @@ class WorldLetters(Grammar):
     def setUpClass(cls):
         root = ET.parse(DEFS).getroot()
         cls.own, cls.packs = packs(root)
-        cls.code = (SERVICES / 'WorldLetters.cs').read_text(encoding='utf-8') + (SERVICES / 'WorldPost.cs').read_text(encoding='utf-8')
+        cls.code = ''.join((SERVICES / name).read_text(encoding='utf-8') for name in ('WorldLetters.cs', 'WorldPost.cs', 'WorldMeetings.cs'))
         cls.letters = []
         for each in root.iter('Phobos.Radio.WorldLetterDef'):
             worker = each.findtext('workerClass').rsplit('.', 1)[-1]
@@ -115,6 +115,13 @@ class WorldLetters(Grammar):
             for word, asks, text in self.packs[letter['words']]:
                 if word in FIRST or not word.startswith('r_'):
                     self.assertFalse({name for name, _, _ in asks} - {'topic'}, f'{letter["name"]}: {text}')
+
+    def test_every_letter_that_may_be_false_tells_the_season_and_nothing_after_it_does(self):
+        """A false one may have it wrong (Radio 0.197.0), so it must be there to be seen; what the town itself writes later is written in another season."""
+        rules = self.own[next(letter['words'] for letter in self.letters if letter['worker'] == 'WorldLetterMeeting')]
+        for word, _, text in rules:
+            self.assertEqual('[season]' in text, word == 'why', text)
+        self.assertTrue(all('[why]' in text for word, _, text in rules if word == 'r_letter'))
 
     def test_no_two_letters_read_alike(self):
         for letter in self.letters:
