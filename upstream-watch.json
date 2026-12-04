@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-03T18:08:41Z",
+ "checked": "2026-12-04T23:14:06Z",
  "clonesRead": 24,
  "days": 30,
  "findings": [
@@ -124,6 +124,16 @@
    "subject": "fixes"
   },
   {
+   "commit": "85d3f525",
+   "date": "2026-11-30",
+   "link": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework/commit/85d3f525",
+   "member": "Utils.RequirementsStringBase",
+   "mod": "Vanilla Expanded Framework",
+   "ours": "src/PhobosRadio/Services/ValleyTelescope.cs:339",
+   "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
+   "subject": "fixes"
+  },
+  {
    "commit": "d4bfdfd0",
    "date": "2026-11-21",
    "link": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework/commit/d4bfdfd0",
@@ -162,6 +172,16 @@
    "ours": "src/PhobosMedical/Equipment/Patches/MedicalPatches.cs:16",
    "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
    "subject": "Pipenet: stunned by EMP checks"
+  },
+  {
+   "commit": "6aa5dd0d",
+   "date": "2026-11-09",
+   "link": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework/commit/6aa5dd0d",
+   "member": "CompResourceStorage.AmountStored",
+   "mod": "Vanilla Expanded Framework",
+   "ours": "src/PhobosFramework/Dispatches/GravshipTank.cs:49",
+   "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
+   "subject": "Add configurable pipe net strings"
   },
   {
    "commit": "e38a1b01",
@@ -299,7 +319,7 @@
    "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/aaa6bd8c",
    "member": "CompUpgradeTree.upgrades",
    "mod": "Vehicle Framework",
-   "ours": "src/PhobosFramework.Vehicles/Systems/VehicleFittings.cs:1702",
+   "ours": "src/PhobosFramework.Vehicles/Systems/VehicleFittings.cs:1817",
    "repository": "https://github.com/SmashPhil/Vehicle-Framework",
    "subject": "VF-412: Add upgrade research prerequisite check.  Require research prerequisites to all be"
   },
