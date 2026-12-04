@@ -42,7 +42,7 @@ this work, listed at the end; **[W]** worked out here; **[C]** general knowledge
 
 ## The ties, as built (Radio Framework 0.195.0, 4 Dec 2026)
 
-**The owner's go, 4 Dec 2026**: "go ahead with the remaining mod ties too". All of them are in but Save Our Ship 2. **It was left out by mistake**: only its Steam version was looked at, which stops at 1.6. Its maintained version on GitHub (`Bqr1s/SaveOurShip2`, the same packageId) has a 1.7 build, and its README says that it works on 1.7 and that the Steam one does not. It waits for the owner's word. **Not yet tested in game**: rows 1471 to 1481.
+**The owner's go, 4 Dec 2026**: "go ahead with the remaining mod ties too". All of them are in but Save Our Ship 2. **It was left out by mistake**: only its Steam version was looked at, which stops at 1.6. Its maintained version on GitHub (`Bqr1s/SaveOurShip2`, the same packageId) has a 1.7 build, and its README says that it works on 1.7 and that the Steam one does not. [Its design](#save-our-ship-2-a-design-not-built) is below. **Not yet tested in game**: rows 1471 to 1481.
 
 **How each is built.** Found by name, through `OptionalTie`: without the other mod it costs one check of a flag. With a version that lacks what the tie uses, or one that throws, the log says so once and that tie stays off until the game is started again; the telescopes go on. No assembly is linked. What is only data sits in three folders of the mod, loaded with the mod they are for.
 
@@ -245,7 +245,31 @@ Found by a research agent on 4 Dec 2026, from installed Defs, decompiled code an
 | **RimTalk** (1.7) | A public way to add to what colonists talk about [source] | They talk about last night's signal |
 | **Vanilla Achievements Expanded** (1.7) | Achievements in XML [source] | "First pulsar", "It was the oven" |
 | **Vanilla Books Expanded** (1.7) | Newspapers [source] | Your find is in the paper. Its players report errors reading them, so last |
-| **Save Our Ship 2** (1.7 on GitHub only, `Bqr1s/SaveOurShip2`; Steam's stops at 1.6; looked at again 4 Dec 2026) | Maydays, derelicts and ships in orbit [source] | Heard first by the dish. **Not built yet**: it was first put down as waiting for its 1.7 |
+| **Save Our Ship 2** (1.7 on GitHub only, `Bqr1s/SaveOurShip2`; Steam's stops at 1.6; looked at again 4 Dec 2026) | Maydays, derelicts and ships in orbit [source] | Heard first by the dish. [A design, not built](#save-our-ship-2-a-design-not-built) |
+
+### Save Our Ship 2: a design, not built
+
+**On hold, by the owner (4 Dec 2026)**: "it might be better to just document the SoS2 tie-in for the moment". They cannot test it. Do not build it until they ask.
+
+**Which version.** `Bqr1s/SaveOurShip2` on GitHub, branch `super_unstable`, read at commit `6b7bfeb04` (14 to 23 Nov 2026). **Steam's copy stops at 1.6 and does not work on 1.7**, by the maintainer's README. Both are `kentington.saveourship2`, so a player has one or the other. On 1.7 it asks for the **development** version of Vehicle Framework (Workshop 3522907382); our vehicle mods are built against the normal one, and nobody has tried the two together. Its licence is CC BY-NC-SA 4.0: read it, copy nothing.
+
+**What is there to join** [source]. Its code is the namespace `SaveOurShip2`, in `ShipsHaveInsides.dll`.
+
+| Theirs | What it is | The tie [A] |
+| --- | --- | --- |
+| `SoSMayday`, a `QuestScriptDef` | A distress call that leads to a site. The storyteller picks it by itself, at weight 1 | A tape of the sky now and then holds one: the quest is made as any quest is. It needs no ship of the player's |
+| Incidents `ShipCombat` and `SpacePirates`, on maps tagged `Map_SpaceHome` | Somebody attacks the ship. Both refuse while a cloak is on, while a fight goes on, and for a time after one | A telescope's radar holds them back for its warning, by the storyteller's queue, as falling rocks are held |
+| Incident `SpaceDebris`, on the same maps | A debris field: engage engines or brace | The same warning. **The best first step** |
+| `CompShipScanner`, which finds derelicts, sites, traders and enemies | The ship's own scanner, worked by a person | A derelict heard first. The harder one: it makes them inside its own method, and nothing of its is made to be called |
+
+**What to settle before building.**
+
+1. **A ship is a map in orbit, and not `IsPlayerHome` for sure.** `SkyRocks.TryHold` asks for a home, and a telescope on the ground serves only its own map; the valley serves every home its radio reaches. So the debris and pirate warnings are first a rule about **which telescope watches over a ship**.
+2. **`SpaceDebris` and the two attacks need only a `SkyFallDef`** once that rule is there: it names incidents by defName, so with the mod absent nothing happens. An attack is not a rock, so it wants a letter of its own.
+3. **An attack held back must still be allowed when it comes**: the queue asks its worker again, and it may say no.
+4. **Whether a telescope's radar makes attacks likelier**, as with gravships. Their own setting for how often ships attack (`ModSettings_SoS.frequencySoS`) must still be able to stop them all.
+
+**An order** [A]: the distress call first, as it needs no rule about ships; then debris; then attacks; derelicts last, if at all. Tests need somebody with that mod and a ship in orbit.
 
 ### What to be careful of
 
