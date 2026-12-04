@@ -56,6 +56,23 @@
       "used": ["radio.mailed-advice-used"]
     }},
     "1314": [{"key": "radio.mailed-advice", "variant": "home"}],
+    "1316": [{"key": "radio.mail-asked", "expect": {"sent": "> 1"}}],
+    "1317": [{"key": "radio.mail-prices", "expect": {"sells": "> 0"}}],
+    "1319": {"parts": {
+      "what they sell": [{"key": "radio.price-compare", "variant": "sell", "expect": {"towns": "> 1"}}],
+      "what they pay": [{"key": "radio.price-compare", "variant": "pay", "expect": {"towns": "> 1"}}]
+    }},
+    "1321": [{"key": "radio.mail-news", "expect": {"lines": "> 1"}}],
+    "1322": [{"key": "radio.mail-openings", "expect": {"places": "> 0"}}],
+    "1324": {"parts": {
+      "the quest": ["radio.mail-lead"],
+      "the sketch": [{"key": "radio.mail-sketch", "expect": {"marks": "> 0"}}]
+    }},
+    "1325": [{"key": "radio.mail-action", "variant": "PhobosRadio_Lead"}],
+    "1326": {"parts": {
+      "ordered": [{"key": "radio.mail-order", "variant": "set"}],
+      "sent by itself": [{"key": "radio.mail-order", "variant": "sent"}]
+    }},
     "1273": [{"key": "radio.mail-hf-hours", "variant": "open"}],
     "1274": {"parts": {
       "crossed by HF": [{"key": "radio.mail-step", "variant": "PhobosRadio_ByHF"}],

@@ -14,8 +14,8 @@ namespace Phobos.Radio.UI;
 
 /// <summary>
 /// The colony's mail (Radio 0.184.0; docs/development/radio-mail.md, slice 1; before that the mail and data window of Radio 0.144.0): the map across the top, with every piece on
-/// its way, and beneath it one of five panes. <b>Inbox</b>: what has come, as a list and a letter on paper. <b>Under way</b>: what has been sent, what it waits for, and the satellites
-/// that carry it. <b>Write</b>: to whom, what, and how urgent. <b>Who writes</b>: how each sender's letters make themselves known, and whose are thrown away.
+/// its way, and beneath it one of six panes. <b>Inbox</b>: what has come, as a list and a letter on paper. <b>Under way</b>: what has been sent, what it waits for, and the satellites
+/// that carry it. <b>Write</b>: to whom, what, and how urgent. <b>Ask</b> (Radio 0.191.0): what a town can be asked for, once or every few days. <b>Who writes</b>: how each sender's letters make themselves known, and whose are thrown away.
 /// Those of the colony who are away are in a part of their own (Radio 0.189.0, Window_RadioMail.Road.cs).
 /// <b>Places and hours</b> (Radio 0.188.0): who holds the colony's mail on its way, and when its stations connect. A home with HF's modem has the radio strip along the bottom (<see cref="MailStrip"/>).
 /// Presentation only: <see cref="PhobosMail"/> keeps the mail, <see cref="SatelliteMail"/> carries it, and a letter's own buttons are its kind's worker's.
@@ -24,7 +24,7 @@ namespace Phobos.Radio.UI;
 /// </summary>
 public sealed partial class Window_RadioMail : Window
 {
-    enum Pane { Inbox, UnderWay, Write, Senders, Places }
+    enum Pane { Inbox, UnderWay, Write, Ask, Senders, Places }
 
     const string Key = "The mail window";
     const int ReadTicks = 60, KindsTicks = 250, TownsTicks = 2500;
@@ -121,13 +121,14 @@ public sealed partial class Window_RadioMail : Window
         map?.Free();
         map = null;
         strip.Free();
+        foreach (PhobosMailKindDef kind in DefDatabase<PhobosMailKindDef>.AllDefsListForReading) (kind.Worker as IMailDrawing)?.Free();
     }
 
     // ---- Reading ----
 
     void ReadAll()
     {
-        kindsTick = townsTick = readTick = -99999;
+        kindsTick = asksTick = townsTick = readTick = -99999;
     }
 
     void Read()
@@ -138,7 +139,7 @@ public sealed partial class Window_RadioMail : Window
         if (hfVersion != HfMail.Version && !HfMail.Working)
         {
             hfVersion = HfMail.Version;
-            kindsTick = readTick = -99999;
+            kindsTick = asksTick = readTick = -99999;
         }
         if (placesVersion != MailPlaces.Version)
         {
@@ -158,7 +159,7 @@ public sealed partial class Window_RadioMail : Window
             anyByRadio = places.Any(other => SatelliteMail.MayStep(home, other) || SatelliteMail.Joined(home, other));
         }
         // With microwave, data radio or HF to another home or to a town, that no satellite serves this one is no fault to show.
-        refusal = SatelliteMail.HomeRefusal(home) ?? (anyByRadio || places.Take(homes).Any(other => SatelliteMail.Joined(home, other)) ? null : SatelliteMail.SatelliteRefusal(home));
+        refusal = Refusal(asking: false);
         if (place == null || place.Destroyed || !places.Contains(place))
         {
             place = places.FirstOrDefault();
@@ -169,10 +170,14 @@ public sealed partial class Window_RadioMail : Window
         ReadRoad();
         ReadPieces();
         ReadInbox();
+        if (pane == Pane.Ask) ReadAsks();
         if (pane == Pane.Senders) ReadSenders();
         if (pane == Pane.Places) ReadPlaces();
         ReadMap();
     }
+
+    string? Refusal(bool asking) =>
+        SatelliteMail.HomeRefusal(home, asking) ?? (anyByRadio || places.Take(homes).Any(other => SatelliteMail.Joined(home, other)) ? null : SatelliteMail.SatelliteRefusal(home));
 
     void ReadMap()
     {
@@ -206,7 +211,7 @@ public sealed partial class Window_RadioMail : Window
         var tiles = new List<PlanetTile>(mapPlaces.Where(each => each.Ours || each.Road != null).Select(each => each.Tile));
         tiles.AddRange(trail);
         tiles.AddRange(mapWays.SelectMany(way => way.Legs).Concat(shownWay?.Legs ?? new List<MailMapLeg>()).SelectMany(leg => new[] { leg.From, leg.To }));
-        if (pane == Pane.Write && place != null) tiles.Add(place.Tile);
+        if (pane is Pane.Write or Pane.Ask && place != null) tiles.Add(place.Tile);
         tiles.AddRange(MailPlaces.Holders.Where(static held => !held.Destroyed).Select(static held => held.Tile));
         tiles.AddRange(places.Skip(homes).OrderBy(town => Find.WorldGrid.ApproxDistanceInTiles(home.Tile, town.Tile)).Take(12).Select(town => town.Tile));
         map?.Show(tiles);
@@ -229,7 +234,7 @@ public sealed partial class Window_RadioMail : Window
         using (new TextBlock(GameFont.Medium)) Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width - 260f, 34f), "PhobosRadioMail_Title".Translate(home.Parent.LabelCap.Named("HOME")));
         HomeButton(new Rect(inRect.xMax - 250f, inRect.y + 2f, 215f, 28f));
         var top = new Rect(inRect.x, inRect.y + TitleHigh, inRect.width, mapHigh);
-        if (map.Draw(top, mapPlaces, mapWays, pane == Pane.Write && roadKey == null ? place : pane == Pane.Inbox ? selected?.place : null, shownWay, trail, pane == Pane.Write ? roadKey : null) is { } clicked) Clicked(clicked);
+        if (map.Draw(top, mapPlaces, mapWays, pane == Pane.Ask ? Asked : pane == Pane.Write && roadKey == null ? place : pane == Pane.Inbox ? selected?.place : null, shownWay, trail, pane == Pane.Write ? roadKey : null) is { } clicked) Clicked(clicked);
         var tabs = new Rect(inRect.x, top.yMax + Gap, inRect.width, TabsHigh);
         Tabs(tabs);
         float bottom = inRect.yMax;
@@ -244,6 +249,7 @@ public sealed partial class Window_RadioMail : Window
             case Pane.Inbox: Inbox(body); break;
             case Pane.UnderWay: UnderWay(body); break;
             case Pane.Write: Write(body); break;
+            case Pane.Ask: Ask(body); break;
             case Pane.Senders: Senders(body); break;
             case Pane.Places: Places(body); break;
         }
@@ -281,6 +287,7 @@ public sealed partial class Window_RadioMail : Window
         Tab(Pane.Inbox, unread > 0 ? "PhobosRadioPost_TabInboxUnread".Translate(unread.Named("COUNT")).Resolve() : "PhobosRadioPost_TabInbox".Translate().Resolve(), "PhobosRadioPost_TabInboxTip".Translate().Resolve());
         Tab(Pane.UnderWay, under > 0 ? "PhobosRadioPost_TabUnderWayCount".Translate(under.Named("COUNT")).Resolve() : "PhobosRadioPost_TabUnderWay".Translate().Resolve(), "PhobosRadioPost_TabUnderWayTip".Translate().Resolve());
         Tab(Pane.Write, "PhobosRadioPost_TabWrite".Translate().Resolve(), "PhobosRadioPost_TabWriteTip".Translate().Resolve());
+        Tab(Pane.Ask, "PhobosRadioAsk_Tab".Translate().Resolve(), "PhobosRadioAsk_TabTip".Translate().Resolve());
         Tab(Pane.Senders, "PhobosRadioPost_TabSenders".Translate().Resolve(), "PhobosRadioPost_TabSendersTip".Translate().Resolve());
         Tab(Pane.Places, "PhobosRadioSteps_Tab".Translate().Resolve(), "PhobosRadioSteps_TabTip".Translate().Resolve());
     }
@@ -294,7 +301,12 @@ public sealed partial class Window_RadioMail : Window
             return;
         }
         if (clicked.Place is not MapParent at) return;
-        if (places.Contains(at)) WriteTo(at, MailGrade.Routine);
+        if (pane == Pane.Ask && places.IndexOf(at) >= homes)
+        {
+            place = at;
+            kindsTick = asksTick = readTick = -99999;
+        }
+        else if (places.Contains(at)) WriteTo(at, MailGrade.Routine);
         else if (at is { HasMap: true } && at.Map.IsPlayerHome) SetHome(at.Map);
         else Messages.Message("PhobosRadioMail_NoneServesBoth".Translate(at.LabelCap.Named("TOWN")), at, MessageTypeDefOf.RejectInput, historical: false);
     }

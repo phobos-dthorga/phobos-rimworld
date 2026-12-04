@@ -20,7 +20,7 @@ public static class RadioMail
     internal static void Know(MapParent place) => PhobosMail.Know(PhobosMail.KeyOf(place), place.LabelCap);
 
     /// <summary>A message that a piece of mail has brought, with the postmarks of its way.</summary>
-    static PhobosMessage Brought(SatelliteMailItem item, PhobosMailKindDef kind, MapParent from, MapParent to, double bits, string subject, string words) =>
+    internal static PhobosMessage Brought(SatelliteMailItem item, PhobosMailKindDef kind, MapParent from, MapParent to, double bits, string subject, string words) =>
         new PhobosMessage(kind, item.grade, subject, words) { kilobytes = (float)(bits / 8000.0), marks = item.marks.ToList() }.From(from).To(to);
 
     /// <summary>A town's answer to a letter of the colony's.</summary>

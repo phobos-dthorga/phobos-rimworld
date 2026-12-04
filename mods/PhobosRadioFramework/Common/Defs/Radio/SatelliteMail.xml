@@ -58,6 +58,7 @@
     <workerClass>Phobos.Radio.Services.SatelliteMailBook</workerClass>
     <order>30</order>
     <iconThing>Novel</iconThing>
+    <asked>true</asked>
     <requestKilobytes>2</requestKilobytes>
     <replyKilobytes>24000</replyKilobytes>
     <answerHours>18~48</answerHours>
@@ -103,5 +104,102 @@
     <replyKilobytes>0.4</replyKilobytes>
     <answerHours>0~0</answerHours>
     <everyDays>0</everyDays>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <!--
+    What can be asked of a town (Radio 0.191.0; docs/development/radio-mail.md, slice 4): `asked` puts a kind in the list of those, and only the asking goes there. `repeatDays` is how
+    often it can be ordered for good, and only for one that costs no goodwill; `perTown` lets each town of a faction be asked by itself. The scanned book above is one of them.
+    Sizes, hours, goodwill and lines authored, agent defaults for the owner to revise.
+  -->
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_AskPrices</defName>
+    <label>prices</label>
+    <description>What their trader has and asks for it, what they pay for what you have, and how much silver they have. Each town's last list is kept, so you can compare them before a caravan sets out.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailPrices</workerClass>
+    <order>110</order>
+    <iconThing>Silver</iconThing>
+    <asked>true</asked>
+    <perTown>true</perTown>
+    <repeatDays><li>3</li><li>7</li><li>15</li></repeatDays>
+    <requestKilobytes>0.2</requestKilobytes>
+    <replyKilobytes>4</replyKilobytes>
+    <answerHours>1~4</answerHours>
+    <everyDays>1</everyDays>
+    <replies>
+      <li>Our trader read this out and I typed it. If a figure looks wrong, it was me and not them.</li>
+      <li>As it stands today. Come soon, or somebody else will have the good things.</li>
+      <li>Here is the list. The trader says the prices are fair. The trader always says that.</li>
+      <li>You asked, so here it is, with nothing left out. {HOME} is welcome at our gate any day.</li>
+    </replies>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_AskNews</defName>
+    <label>news</label>
+    <description>How things stand where they are: the weather, what their trader has and lacks, when new stock comes, who else trades near them, and whom they are at war with.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailNews</workerClass>
+    <order>120</order>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+    <asked>true</asked>
+    <perTown>true</perTown>
+    <repeatDays><li>3</li><li>7</li><li>15</li></repeatDays>
+    <requestKilobytes>0.2</requestKilobytes>
+    <replyKilobytes>2</replyKilobytes>
+    <answerHours>2~8</answerHours>
+    <everyDays>1</everyDays>
+    <replies>
+      <li>You asked how things stand here. I will keep to what I have seen myself or heard from somebody I trust.</li>
+      <li>News from {TOWN}, such as it is.</li>
+      <li>Nobody here agrees about what counts as news, so this is what I would want to be told.</li>
+      <li>I asked round before I wrote this, and left out what nobody could swear to.</li>
+    </replies>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_AskOpenings</defName>
+    <label>HF openings</label>
+    <description>When HF will be open in the next seven days, hour by hour and band by band: to them, to whoever holds your mail, to your other homes and to the nearest towns. For a home and a town that both have an HF set.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailOpenings</workerClass>
+    <order>130</order>
+    <iconPath>Phobos/Radio/UI/WorldCover</iconPath>
+    <asked>true</asked>
+    <perTown>true</perTown>
+    <repeatDays><li>7</li><li>15</li></repeatDays>
+    <requestKilobytes>0.2</requestKilobytes>
+    <replyKilobytes>3</replyKilobytes>
+    <answerHours>1~4</answerHours>
+    <everyDays>1</everyDays>
+    <replies>
+      <li>Our operator has kept a book of the bands for years and is proud of it. This is their week ahead.</li>
+      <li>The bands as we expect them. If we are wrong about a morning, blame the sun.</li>
+      <li>Set your clock by this and not by hope. It has served us well.</li>
+      <li>Worked out by lamplight, with a ruler. Good listening to everybody at {HOME}.</li>
+    </replies>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <!-- With Odyssey a lead is one of the quests the game's own traders pass on, whatever mod adds them; `leads` is for a game without. -->
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_AskLead</defName>
+    <label>a lead</label>
+    <description>Ask whether they know of anywhere worth a journey near you. They tell you of one such place, with a sketch of the way. It is kept among your quests.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailLead</workerClass>
+    <order>140</order>
+    <iconPath>World/WorldObjects/Expanding/Sites/ItemStash</iconPath>
+    <asked>true</asked>
+    <requestKilobytes>0.2</requestKilobytes>
+    <replyKilobytes>30</replyKilobytes>
+    <answerHours>6~24</answerHours>
+    <goodwillCost>8</goodwillCost>
+    <everyDays>10</everyDays>
+    <leads>
+      <li>OpportunitySite_ItemStash</li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">OpportunitySite_AncientComplex</li>
+    </leads>
+    <replies>
+      <li>One of ours came back from that way with a story. I had them draw it before they forgot. It is nearer to you than to us.</li>
+      <li>We have known of this place for a while and never had the people to go. You might.</li>
+      <li>I cannot say what is still there. I can say where it is. Go with enough people to turn back safely.</li>
+      <li>The sketch is mine, and the hills are about where I have put them. The cross is where you want to be.</li>
+    </replies>
   </Phobos.Radio.SatelliteMailDef>
 </Defs>

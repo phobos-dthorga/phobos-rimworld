@@ -36,12 +36,8 @@ public sealed class MailMapPicture
     PlanetLayer? layer;
     FlatMapRule? frame;
 
-    // The tile the last point was in, and those around it: the next point is nearly always in one of them.
-    readonly List<PlanetTile> around = new();
-    readonly Globe3[] aroundAt = new Globe3[8];
-    int tile = -1, count;
-    Globe3 tileAt;
-    double spacing;
+    NearestTile? walker;
+    int coloured = -1;
     Color colour;
 
     public MailMapPicture(float aspect)
@@ -74,27 +70,22 @@ public sealed class MailMapPicture
     public void Show(IReadOnlyList<PlanetTile> places)
     {
         PlanetLayer surface = Find.WorldGrid.Surface;
-        List<Globe3> at = places.Where(place => place.Valid && place.Layer == surface).Select(AtOf).ToList();
+        List<Globe3> at = places.Where(place => place.Valid && place.Layer == surface).Select(NearestTile.AtOf).ToList();
         if (at.Count == 0 && frame != null) return;
         if (frame != null && layer == surface && at.All(place => frame.Shows(place, 0.03))) return;
         layer = surface;
         frame = FlatMapRule.Holding(at, aspect, LeastTiles * surface.AverageTileSize / surface.Radius);
-        tile = -1;
+        walker = new NearestTile(surface);
+        coloured = -1;
         row = 0;
         nightTick = -99999;
-    }
-
-    static Globe3 AtOf(PlanetTile tile)
-    {
-        Vector3 centre = Find.WorldGrid.GetTileCenter(tile);
-        return new Globe3(centre.x, centre.y, centre.z).Unit;
     }
 
     /// <summary>Where a tile is in a rectangle the map is drawn in, or null when it is not on the map.</summary>
     public Vector2? At(PlanetTile place, Rect rect)
     {
         if (frame == null || !place.Valid || place.Layer != layer) return null;
-        (double x, double y) = frame.At(AtOf(place));
+        (double x, double y) = frame.At(NearestTile.AtOf(place));
         return x < 0 || x > 1 || y < 0 || y > 1 ? null : new Vector2(rect.x + (float)x * rect.width, rect.y + (float)y * rect.height);
     }
 
@@ -130,49 +121,16 @@ public sealed class MailMapPicture
 
     Color32 Pixel(Globe3 at, double across)
     {
-        if (tile < 0) Enter(StartTile());
-        double own = at.Dot(tileAt), next;
-        // To the nearest tile, by way of nearer ones; the planet has no corner to be caught in.
-        for (int steps = 0; ; steps++)
+        if (walker == null || !walker.Reach(at)) return Nothing;
+        if (coloured != walker.Tile)
         {
-            int nearest = -1;
-            next = -2;
-            for (int i = 0; i < count; i++)
-            {
-                double dot = at.Dot(aroundAt[i]);
-                if (dot <= next) continue;
-                next = dot;
-                nearest = i;
-            }
-            if (nearest < 0 || next <= own || steps > 4000) break;
-            Enter(around[nearest].tileId);
-            own = at.Dot(tileAt);
+            coloured = walker.Tile;
+            colour = ColourOf(layer![coloured], coloured);
         }
-        // A world made in part ends somewhere: past its last tiles there is nothing.
-        double off = System.Math.Acos(System.Math.Min(1, own));
-        if (off > spacing * 0.75) return Nothing;
         // How far from the tile's edge, in pixels: a thin dark line along it, where a tile is large enough for one.
-        double toEdge = (own - next) / spacing / across, size = spacing / across;
+        double toEdge = (walker.Own - walker.Next) / walker.Spacing / across, size = walker.Spacing / across;
         float line = Mathf.Clamp01((float)(1.1 - toEdge)) * Mathf.Clamp01((float)((size - 4) / 8)) * 0.42f;
         return Color.Lerp(colour, new Color(0.03f, 0.04f, 0.05f), line);
-    }
-
-    int StartTile() => Find.Maps.FirstOrDefault(map => map.IsPlayerHome && map.Tile.Valid && map.Tile.Layer == layer)?.Tile.tileId ?? 0;
-
-    void Enter(int into)
-    {
-        tile = into;
-        tileAt = AtOf(new PlanetTile(into, layer));
-        layer!.GetTileNeighbors(into, around);
-        count = Mathf.Min(around.Count, aroundAt.Length);
-        spacing = 0;
-        for (int i = 0; i < count; i++)
-        {
-            aroundAt[i] = AtOf(around[i]);
-            spacing += System.Math.Acos(System.Math.Min(1, tileAt.Dot(aroundAt[i]))) / count;
-        }
-        if (spacing <= 0) spacing = layer.AverageTileSize / layer.Radius;
-        colour = ColourOf(layer[into], into);
     }
 
     static Color ColourOf(Tile ground, int id)

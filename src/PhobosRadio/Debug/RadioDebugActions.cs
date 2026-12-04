@@ -99,6 +99,15 @@ public static class RadioDebugActions
     private static void FillMail() =>
         Log.Message(Find.AnyPlayerHomeMap is { } home ? $"[PhobosRadio] {RadioMail.FillBox(home)} letter(s) posted; the mail holds {Phobos.Framework.Mail.PhobosMail.Messages.Count}." : "[PhobosRadio] No home to post to.");
 
+    /// <summary>Radio 0.191.0: what can be asked of a town, answered by the nearest that can, the prices by three; with no goodwill asked and nothing on the air.</summary>
+    [DebugAction(Category, "Mail: answers to everything asked", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void AnswerAsked() =>
+        Log.Message(Find.AnyPlayerHomeMap is { } home ? $"[PhobosRadio] Answered, to {home.Parent.Label}: " + SatelliteMail.AnswerAsked(home) : "[PhobosRadio] No home to answer to.");
+
+    /// <summary>Radio 0.191.0: every standing order is due now.</summary>
+    [DebugAction(Category, "Mail: standing orders due now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void OrdersDue() => Log.Message($"[PhobosRadio] {MailOrders.AllDue()} standing order(s) looked at as if they were due. One that still waits says why in the mail's Ask part.");
+
     /// <summary>Radio 0.189.0: everyone away who was heard is made to have been silent for four days, so that home misses them.</summary>
     [DebugAction(Category, "Away: make all overdue", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void MakeOverdue() => Log.Message($"[PhobosRadio] {LastHeard.MakeOverdue()} of {LastHeard.Tracks.Count} who are away are now overdue. The next hour's look hears them again if their radio gets home.");
