@@ -34,7 +34,11 @@ Nothing here changes a result; each does the same sum fewer times.
 - **Factory belts** (`TryPullFromDirPatch`, 0.154; `StuckBelts`, 0.065): VFE Factory already keeps each belt's neighbours. Keeping them again would save
   little and risk a belt using the wrong store.
 - **Medical's nearest helper** (0.100): nearly all of it is the game's own lock, below.
-- **The owner's own Crisis Prayer fix** (0.383): not a mod of ours that ships, so it is the owner's to decide.
+
+**The owner's own Crisis Prayer fix** (0.383) was left at first, as it does not ship, then changed at the owner's word the same day (its 0.2.0, kept
+outside git). Nearly all of it was Enhanced Ideology's search for a religious book, which lists the bookcases by going through every thing on the map
+(`ListerThings.GetThingsOfType`, about 53,000 things there). Asking for them by kind is the same search without the walk. **A lesson for our own code**:
+`GetThingsOfType` is a walk of the whole map, whatever it is asked for.
 
 ## The game's lock
 
