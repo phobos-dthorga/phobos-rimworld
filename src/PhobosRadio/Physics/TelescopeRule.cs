@@ -59,6 +59,11 @@ public static class TelescopeRule
     /// <summary>How many times over the noise an echo stands from <paramref name="km"/> off, when it is just seen from <paramref name="reachKm"/>.</summary>
     public static double EchoStands(double reachKm, double km) => km <= 0 ? double.PositiveInfinity : RadarSure * Math.Pow(reachKm / km, 4);
 
+    // ---- Something that sends, on the ground ----
+
+    /// <summary>How close a telescope places something that sends on the planet, in tiles: an authored figure, finer by the root of its width. 12 tiles at 13 m, 10 at 20 m, 3 at 200 m.</summary>
+    public static int PatchTiles(double litMetres) => Math.Max(2, (int)Math.Round(12 * Math.Sqrt(13 / Math.Max(1, litMetres))));
+
     // ---- Where it looks ----
 
     /// <summary>How far the sky has turned over a place, in radians: a sidereal day is one sixtieth shorter than the game's, as its year has sixty days, so each season has its own night sky.</summary>

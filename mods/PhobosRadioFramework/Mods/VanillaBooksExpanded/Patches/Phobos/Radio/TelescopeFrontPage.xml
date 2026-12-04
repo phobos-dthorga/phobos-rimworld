@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    A great find on the front page, only with Vanilla Books Expanded (Radio 0.195.0; docs/development/radio-huge-telescopes.md, "The ties"). A newspaper gets one line more to say, which comes first
+    while there is a find to tell of and cannot be said otherwise, so the paper then reads as it always did.
+  -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="VBE_Newspaper"]/comps/li[@Class="CompProperties_Book"]/doers</xpath>
+    <value>
+      <li Class="Phobos.Radio.Services.BookOutcomeProperties_PhobosFrontPage" />
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/RulePackDef[defName="ArtDescription_NewspaperDesc"]/rulePack/rulesStrings</xpath>
+    <value>
+      <li>desc(priority=1)->[phobosfrontpage]</li>
+    </value>
+  </Operation>
+</Patch>

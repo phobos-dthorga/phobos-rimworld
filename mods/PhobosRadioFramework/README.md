@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.194.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.195.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -62,7 +62,7 @@ Version 0.194.0, built 4 December 2026 for House D'thorga. **Not yet tested in g
   is cancelled. Radar does not pack up.
 - **Safe to add to a running colony.**
 - **Safe to remove once you deconstruct every radio building and drop every hand-held.** The first load afterwards shows one
-  harmless "could not find class" error. Every mod's steps are in [Removing a
+  harmless "could not find class" error. **With Vanilla Achievements Expanded**, our eight achievements leave empty cards in the save. Every mod's steps are in [Removing a
   mod](../../docs/player-guide/getting-started.md#removing-a-mod).
 
 ## What it adds
@@ -196,7 +196,7 @@ figures are here.
   modem and a researcher at a powered research bench**; each strip gives a few research points ([the guide](../../docs/player-guide/radio.md#a-radio-telescope-in-orbit-from-01850)).
 - **Huge radio telescopes (0.193.0)**: a dish of 13 m, a bowl in the ground, and a whole valley on its own world tile. They find pulsars, molecules between the stars and other galaxies, and **their radar sees a meteorite hours or days before
   it lands, and where**. Each tape gives research, and a first of its kind finishes half of the project in hand. **Build one far from your machines, and have a researcher and a powered research bench**
-  ([the guide](../../docs/player-guide/radio.md#huge-radio-telescopes-from-01930)).
+  ([the guide](../../docs/player-guide/radio.md#huge-radio-telescopes-from-01930)). **They work with twelve other mods (0.195.0)** where you have them: [what each adds](../../docs/player-guide/radio.md#with-other-mods-from-01950).
 - **The satellite dish and the bounce array (0.172.0)**: a 3 m dish, the strongest antenna on 70 cm, and four long beams on one mount for bouncing signals off things in orbit, on 2 m only.
 - **Satellites on the road (0.169.0 and 0.170.0)**: a satellite manpack, a satellite dome for vehicles and boats, and a hand-pointed beam for a hand-held. **The manpack and the beam
   work only at rest, and home needs a tracking beam to meet them at a geostationary satellite** ([the guide](../../docs/player-guide/radio.md#satellites-on-the-road-from-01690)).
@@ -386,6 +386,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Research from huge telescopes | How much a tape and a find help the project in hand. **Strong**: 100 points a tape, and a first of its kind finishes half of the project, to 2,000 points. **A trickle**: a quarter of that. **None**: finds, and no points | Strong |
 | Telescope radar sees what falls | While a huge telescope's radar watches, meteorites and other things that fall are held back until their warning has run. Off, they fall without a word | On |
 | Answering a signal from the stars may bring visitors | Some days after the colony answers a signal that is not natural, somebody may come, **friendly or not**; the letter warns before you answer. Off, nobody ever comes | On |
+| Telescope radar makes your gravship easier to find | **Only with Vanilla Gravship Expanded - Chapter 2.** While a huge telescope's radar watches, the ship's visibility rises each hour. Off, a telescope's radar never gives it away | On |
 | DX expeditions a year | How often a radio expedition goes on the air from a far place for a few days, announced by a letter days ahead: none, 1, 2 or 4 a year | 1 |
 | Contest weekends a year | How often a radio contest runs, announced a few days ahead: none, 2, 4 or 8 a year | 4 |
 | Contests crowd the HF bands | While a contest runs, its bands carry about 3 dB more noise, so far calls on them are harder that weekend | On |

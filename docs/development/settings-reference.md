@@ -397,11 +397,12 @@ Generated from the mod's source code and language files by `python scripts/doc-t
 | Research from huge telescopes | How much a tape and a find help the project in hand. Strong: 100 points for a tape, and a first of its kind finishes half of the project, up to 2,000 points. A trickle: a quarter of that. None: the telescopes still find things, and the project in hand gets nothing. | Strong | Radar | Huge telescopes |
 | Telescope radar sees what falls | While a huge telescope's radar watches, meteorites and other things that fall from the sky are held back until their warning has run. Off: they fall without a word, as they always did. | On | Radar | Huge telescopes |
 | Answering a signal from the stars may bring visitors | Somebody may come, friendly or not, some days after the colony answers a signal that is not natural. A warning says so before you answer. Off: nobody ever comes. | On | Radar | Huge telescopes |
+| Telescope radar makes your gravship easier to find | While a huge telescope's radar watches, its ship's visibility rises each hour, as it does with a scanner aboard. The radar starts off, and its button says so. Off: a telescope's radar never gives a gravship away. | On | Radar | Huge telescopes |
 | DX expeditions a year | How often a radio expedition goes on the air from a far place for a few days, announced by a letter days ahead. A year is 60 days. | 1 | Radar | Expeditions and contests |
 | Contest weekends a year | How often a radio contest runs, announced by a letter a few days ahead. Enter it from an HF station, or leave it be. A year is 60 days. | 4 | Radar | Expeditions and contests |
 | Contests crowd the HF bands | On by default. While a contest runs, its bands carry about 3 dB more noise, so far calls on them, a medevac included, are harder that weekend. The letter warns ahead. Off: contests only add stations and chances. | On | Radar | Expeditions and contests |
 
-55 settings, in the order the settings window draws them. **Default** is what the game uses until the setting is changed. A setting the window shows only in some games (another mod active, another setting on) is listed all the same.
+56 settings, in the order the settings window draws them. **Default** is what the game uses until the setting is changed. A setting the window shows only in some games (another mod active, another setting on) is listed all the same.
 
 Saved, but not found drawn in the window by the reader (kept by the window itself, or drawn by code it cannot follow): `adviceOff`, `ownCallsign`, `logbookColumns`.
 <!-- end generated -->

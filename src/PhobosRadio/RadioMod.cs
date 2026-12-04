@@ -124,6 +124,8 @@ public class RadioSettings : ModSettings
     public bool radarSeesRocks = true;
     /// <summary>Whether somebody may come once the signal that is not natural is answered (HT14; the owner's answer of 4 Dec 2026: "Danger may follow, on by default", with a warning first).</summary>
     public bool oddSignalDanger = true;
+    /// <summary>Whether a telescope's radar makes a gravship easier to find (Radio 0.195.0). Only with a mod that keeps count of that; the radar starts off, and its button says so, so on.</summary>
+    public bool radarShowsGravship = true;
     /// <summary>
     /// Whether rain weakens microwave links (Radio 0.151.0; docs/development/radio-data-links.md, DL25; the owner's card of 3 Dec 2026, "Three bands, real
     /// rain", with a switch). Low risk (a link slows or drops for a few hours, and the window says so beforehand), so on.
@@ -304,6 +306,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref telescopeResearch, "telescopeResearch", Services.TelescopeResearch.Strong);
         Scribe_Values.Look(ref radarSeesRocks, "radarSeesRocks", true);
         Scribe_Values.Look(ref oddSignalDanger, "oddSignalDanger", true);
+        Scribe_Values.Look(ref radarShowsGravship, "radarShowsGravship", true);
         Scribe_Values.Look(ref showMicrowaveBeams, "showMicrowaveBeams", true);
         Scribe_Values.Look(ref jointResearch, "jointResearch", true);
         Scribe_Values.Look(ref jointGoingQuiet, "jointGoingQuiet", true);
@@ -432,6 +435,8 @@ public class RadioMod : SettingsBookMod
             (Services.TelescopeResearch[])System.Enum.GetValues(typeof(Services.TelescopeResearch)), x => ("PhobosRadio_TelescopeResearch" + x).Translate());
         Tick("radio.radarSeesRocks", "PhobosRadio_SettingRadarSeesRocks", () => Settings.radarSeesRocks, x => Settings.radarSeesRocks = x, defaults.radarSeesRocks);
         Tick("radio.oddSignalDanger", "PhobosRadio_SettingOddSignalDanger", () => Settings.oddSignalDanger, x => Settings.oddSignalDanger = x, defaults.oddSignalDanger);
+        if (Services.TelescopeGravships.RadarCouldBeSeen)
+            Tick("radio.radarShowsGravship", "PhobosRadio_SettingRadarShowsGravship", () => Settings.radarShowsGravship, x => Settings.radarShowsGravship = x, defaults.radarShowsGravship);
         Tick("radio.strangeSignals", "PhobosRadio_SettingStrangeSignals", () => Settings.strangeSignals, x => Settings.strangeSignals = x, defaults.strangeSignals);
     }
 
@@ -645,6 +650,9 @@ public class RadioMod : SettingsBookMod
             tip: "PhobosRadio_SettingTelescopeResearchDesc".Translate());
         list.Check("PhobosRadio_SettingRadarSeesRocks".Translate(), ref s.radarSeesRocks, Defaults.radarSeesRocks, "PhobosRadio_SettingRadarSeesRocksDesc".Translate());
         list.Check("PhobosRadio_SettingOddSignalDanger".Translate(), ref s.oddSignalDanger, Defaults.oddSignalDanger, "PhobosRadio_SettingOddSignalDangerDesc".Translate());
+        // Of use only with Vanilla Gravship Expanded - Chapter 2, which counts how easily a gravship is found.
+        if (Services.TelescopeGravships.RadarCouldBeSeen)
+            list.Check("PhobosRadio_SettingRadarShowsGravship".Translate(), ref s.radarShowsGravship, Defaults.radarShowsGravship, "PhobosRadio_SettingRadarShowsGravshipDesc".Translate());
         // Radio 0.118.0: DX expeditions, by preset (docs/development/radio-contests-and-expeditions.md).
         list.Section("PhobosRadio_SectionOnTheAir".Translate());
         list.Radio("PhobosRadio_SettingExpeditions".Translate(), ref s.expeditionsPerYear, Defaults.expeditionsPerYear,

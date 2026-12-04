@@ -120,6 +120,8 @@ public interface ITelescope
     string? Stopped { get; }
     /// <summary>The home noise at it, in dBm as the net counts it, before its pit: −∞ for none.</summary>
     double NoiseDbm { get; }
+    /// <summary>Its full tapes stay with it, since somebody works them out there.</summary>
+    bool KeepsTapes => false;
     /// <summary>Its radar was turned on or off.</summary>
     void RadarChanged() { }
 }
@@ -128,6 +130,7 @@ public interface ITelescope
 public static class TelescopeDefOf
 {
     public static JobDef PhobosRadio_ReadTape = null!;
+    public static StatDef PhobosRadio_TapeSpeed = null!;
     public static RulePackDef PhobosRadio_TelescopeNames = null!;
     public static ThoughtDef PhobosRadio_FoundGreat = null!;
     public static ThoughtDef PhobosRadio_WasTheOven = null!;
@@ -189,8 +192,13 @@ public static class Telescopes
     public static void Hourly()
     {
         if (all.Count == 0) return;
-        foreach (ITelescope telescope in all.ToList()) Step(telescope);
+        foreach (ITelescope telescope in all.ToList())
+        {
+            Step(telescope);
+            if (telescope is Outpost_PhobosValley valley) TelescopeAstronomers.Hourly(valley);
+        }
         TelescopeGuests.Hourly();
+        TelescopeGravships.Hourly();
     }
 
     /// <summary>The sky over a telescope now: what stands straight overhead.</summary>
@@ -211,7 +219,7 @@ public static class Telescopes
         (state.now, state.idle) = (null, telescope.Stopped);
         if (state.idle != null) return;
         TelescopeRulesDef rules = TelescopeRulesDef.Current;
-        if (state.kept.Count > 0 && telescope.TapesGoTo is { } home) BringHome(telescope, home);
+        if (state.kept.Count > 0 && !telescope.KeepsTapes && telescope.TapesGoTo is { } home) BringHome(telescope, home);
         if (state.guestHours > 0f)
         {
             // A guest takes their answer along: no tape of ours, so it goes on with no room for more.
@@ -219,7 +227,7 @@ public static class Telescopes
             state.guestHours = Mathf.Max(0f, state.guestHours - hours);
             return;
         }
-        if (state.kept.Count >= rules.mostTapes || state.kept.Count == 0 && telescope.TapesGoTo is { } full && waiting.Count(tape => tape.home == full) >= rules.mostTapes)
+        if (state.kept.Count >= rules.mostTapes || state.kept.Count == 0 && !telescope.KeepsTapes && telescope.TapesGoTo is { } full && waiting.Count(tape => tape.home == full) >= rules.mostTapes)
         {
             state.idle = "PhobosRadioTelescope_Full".Translate(rules.mostTapes.Named("COUNT")).Resolve();
             return;
@@ -244,7 +252,7 @@ public static class Telescopes
         if (Seen.Wants("radio.telescope-tape", null, tape.subject.ToString()))
             Seen.Note("radio.telescope-tape", null, telescope.TelescopeLabel + ": " + TelescopeSky.JobText(tape.Job), tape.subject.ToString(),
                 new[] { new KeyValuePair<string, double>("systemK", tape.SystemK(SkySurveyRule.LineMHz)), new KeyValuePair<string, double>("hours", tape.hours) });
-        if (telescope.TapesGoTo is { } home) Arrive(telescope, tape, home);
+        if (!telescope.KeepsTapes && telescope.TapesGoTo is { } home) Arrive(telescope, tape, home);
         else state.kept.Add(tape);
     }
 

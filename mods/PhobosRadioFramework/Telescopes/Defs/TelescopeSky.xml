@@ -227,6 +227,21 @@
     </incidents>
   </Phobos.Radio.SkyFallDef>
 
+  <!--
+    What hides on the world map and is heard all the same (Radio 0.195.0): InterRim Ballistic Missile's relays, which direct the strikes of its hidden submarines. By name, so nothing without that mod.
+    {TELESCOPE} is the telescope that hears them, {COUNT} how many are new, and {KM} how wide a patch each is somewhere in.
+  -->
+  <Phobos.Radio.SkySenderDef>
+    <defName>PhobosRadio_SenderSubmarineRelay</defName>
+    <label>hidden relay</label>
+    <worldObjects>
+      <li>IRBM_HeisenbergRelay</li>
+    </worldObjects>
+    <letterLabel>Something is sending</letterLabel>
+    <letterText>The {TELESCOPE} hears short bursts that do not come from the sky. They come from this planet, from somewhere nothing is marked, and they sound as machines do when they talk to each other.\n\nNew places like that: {COUNT}. The world map now shows a ring for each, {KM} across. The sender is somewhere inside it. A bigger telescope draws a smaller ring.</letterText>
+    <movedMessage>The {TELESCOPE} hears a hidden sender from somewhere else now: the world map shows where.</movedMessage>
+  </Phobos.Radio.SkySenderDef>
+
   <Phobos.Radio.SkyFallDef>
     <defName>PhobosRadio_FallSmall</defName>
     <squareMetres>2</squareMetres>

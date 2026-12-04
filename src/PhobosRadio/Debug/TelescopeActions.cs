@@ -29,6 +29,13 @@ internal static class TelescopeActions
             ("Friendly visitors now", () => OddSignal.Force(OddStage.Answered, true)),
             ("Hostile visitors now", () => OddSignal.Force(OddStage.Answered, false)),
         }));
+        yield return Make("DEV: Other mods...", () => Menu(new (string, System.Action)[]
+        {
+            ("An old beacon leads to ruins", () => Say((telescope.TelescopeMap ?? Find.AnyPlayerHomeMap)?.mapPawns.FreeColonistsSpawned.FirstOrDefault() is { } reader
+                && TelescopeRuins.Hear(telescope.TelescopeLabel, reader) ? null : "No Real Ruins, or it is busy with one or knows of too few.")),
+            ("Every achievement", () => { foreach (string feat in TelescopeTales.Feats) TelescopeTales.Feat(feat); }),
+            ("A day's gravdata and radar", () => { for (int hour = 0; hour < GenDate.HoursPerDay; hour++) TelescopeGravships.Hourly(); }),
+        }));
         yield return Make("DEV: Somebody asks for hours", () => Say(TelescopeGuests.Ask() ? null : "Nobody friendly asks, or no telescope is free."));
     }
 

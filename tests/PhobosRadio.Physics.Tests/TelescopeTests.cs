@@ -40,6 +40,15 @@ public class TelescopeTests
     }
 
     [Fact]
+    public void ABiggerTelescopePlacesASenderCloser()
+    {
+        Assert.Equal(12, TelescopeRule.PatchTiles(Dish));
+        Assert.Equal(10, TelescopeRule.PatchTiles(Bowl));
+        Assert.Equal(3, TelescopeRule.PatchTiles(Valley));
+        Assert.Equal(2, TelescopeRule.PatchTiles(100000));
+    }
+
+    [Fact]
     public void WhatStandsOverheadIsStraightUpAndTheSkyTurnsWestwards()
     {
         foreach (double latitude in new[] { -60.0, 0, 25, 89 })

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Achievements for the huge telescopes, only with Vanilla Achievements Expanded (Radio 0.195.0; docs/development/radio-huge-telescopes.md, "The ties"). Their mod watches incidents that fire,
+    so each feat is an incident that does nothing, and that no storyteller picks: PhobosRadio_Feat and the kind of find. Pictures: our own, already shipped.
+  -->
+  <AchievementsExpanded.AchievementTabDef>
+    <defName>PhobosRadio_Achievements</defName>
+    <label>Telescopes</label>
+    <order>40</order>
+  </AchievementsExpanded.AchievementTabDef>
+
+  <IncidentDef Name="PhobosRadio_FeatBase" Abstract="True">
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>Phobos.Radio.Services.IncidentWorker_PhobosFeat</workerClass>
+    <baseChance>0</baseChance>
+  </IncidentDef>
+
+  <IncidentDef ParentName="PhobosRadio_FeatBase">
+    <defName>PhobosRadio_FeatPulsar</defName>
+    <label>better than any clock</label>
+  </IncidentDef>
+  <AchievementsExpanded.AchievementDef>
+    <defName>PhobosRadio_AchievementPulsar</defName>
+    <label>Better than any clock</label>
+    <description>Find a pulsar: a dead star that beats</description>
+    <tab>PhobosRadio_Achievements</tab>
+    <order>1</order>
+    <tracker Class="AchievementsExpanded.IncidentTracker">
+      <def>PhobosRadio_FeatPulsar</def>
+      <count>1</count>
+    </tracker>
+    <texPath>Phobos/Radio/UI/TelescopeOpen</texPath>
+    <points>10</points>
+  </AchievementsExpanded.AchievementDef>
+
+  <IncidentDef ParentName="PhobosRadio_FeatBase">
+    <defName>PhobosRadio_FeatRock</defName>
+    <label>caught before it fell</label>
+  </IncidentDef>
+  <AchievementsExpanded.AchievementDef>
+    <defName>PhobosRadio_AchievementRock</defName>
+    <label>Caught before it fell</label>
+    <description>Draw a falling rock by radar, before it lands</description>
+    <tab>PhobosRadio_Achievements</tab>
+    <order>2</order>
+    <tracker Class="AchievementsExpanded.IncidentTracker">
+      <def>PhobosRadio_FeatRock</def>
+      <count>1</count>
+    </tracker>
+    <texPath>Phobos/Radio/UI/TelescopeRadar</texPath>
+    <points>10</points>
+  </AchievementsExpanded.AchievementDef>
+
+  <IncidentDef ParentName="PhobosRadio_FeatBase">
+    <defName>PhobosRadio_FeatMolecule</defName>
+    <label>chemistry between the stars</label>
+  </IncidentDef>
+  <AchievementsExpanded.AchievementDef>
+    <defName>PhobosRadio_AchievementMolecule</defName>
+    <label>Chemistry between the stars</label>
+    <description>Find a molecule in a cloud between the stars</description>
+    <tab>PhobosRadio_Achievements</tab>
+    <order>3</order>
+    <tracker Class="AchievementsExpanded.IncidentTracker">
+      <def>PhobosRadio_FeatMolecule</def>
+      <count>1</count>
+    </tracker>
+    <texPath>Phobos/Radio/UI/TelescopeTape</texPath>
+    <points>10</points>
+  </AchievementsExpanded.AchievementDef>
+
+  <IncidentDef ParentName="PhobosRadio_FeatBase">
+    <defName>PhobosRadio_FeatOven</defName>
+    <label>it was the oven</label>
+  </IncidentDef>
+  <AchievementsExpanded.AchievementDef>
+    <defName>PhobosRadio_AchievementOven</defName>
+    <label>It was the oven</label>
+    <description>Find something very strange, and then find who was cooking</description>
+    <tab>PhobosRadio_Achievements</tab>
+    <order>4</order>
+    <tracker Class="AchievementsExpanded.IncidentTracker">
+      <def>PhobosRadio_FeatOven</def>
+      <count>1</count>
+    </tracker>
+    <texPath>Phobos/Radio/UI/TelescopeTape</texPath>
+    <points>10</points>
+  </AchievementsExpanded.AchievementDef>
+
+  <IncidentDef ParentName="PhobosRadio_FeatBase">
+    <defName>PhobosRadio_FeatGalaxy</defName>
+    <label>somewhere else entirely</label>
+  </IncidentDef>
+  <AchievementsExpanded.AchievementDef>
+    <defName>PhobosRadio_AchievementGalaxy</defName>
+    <label>Somewhere else entirely</label>
+    <description>Find another galaxy</description>
+    <tab>PhobosRadio_Achievements</tab>
+    <order>5</order>
+    <tracker Class="AchievementsExpanded.IncidentTracker">
+      <def>PhobosRadio_FeatGalaxy</def>
+      <count>1</count>
+    </tracker>
+    <texPath>Phobos/Radio/UI/TelescopeOpen</texPath>
+    <points>25</points>
+  </AchievementsExpanded.AchievementDef>
+
+  <IncidentDef ParentName="PhobosRadio_FeatBase">
+    <defName>PhobosRadio_FeatValley</defName>
+    <label>a valley that listens</label>
+  </IncidentDef>
+  <AchievementsExpanded.AchievementDef>
+    <defName>PhobosRadio_AchievementValley</defName>
+    <label>A valley that listens</label>
+    <description>Finish a valley telescope</description>
+    <tab>PhobosRadio_Achievements</tab>
+    <order>6</order>
+    <tracker Class="AchievementsExpanded.IncidentTracker">
+      <def>PhobosRadio_FeatValley</def>
+      <count>1</count>
+    </tracker>
+    <texPath>Phobos/Radio/UI/TelescopeOpen</texPath>
+    <points>50</points>
+  </AchievementsExpanded.AchievementDef>
+
+  <IncidentDef ParentName="PhobosRadio_FeatBase">
+    <defName>PhobosRadio_FeatClock</defName>
+    <label>time from dead stars</label>
+  </IncidentDef>
+  <AchievementsExpanded.AchievementDef>
+    <defName>PhobosRadio_AchievementClock</defName>
+    <label>Time from dead stars</label>
+    <description>Make a clock out of pulsars</description>
+    <tab>PhobosRadio_Achievements</tab>
+    <order>7</order>
+    <tracker Class="AchievementsExpanded.IncidentTracker">
+      <def>PhobosRadio_FeatClock</def>
+      <count>1</count>
+    </tracker>
+    <texPath>Phobos/Radio/UI/TelescopeOpen</texPath>
+    <points>50</points>
+  </AchievementsExpanded.AchievementDef>
+
+  <IncidentDef ParentName="PhobosRadio_FeatBase">
+    <defName>PhobosRadio_FeatOdd</defName>
+    <label>somebody is out there</label>
+  </IncidentDef>
+  <AchievementsExpanded.AchievementDef>
+    <defName>PhobosRadio_AchievementOdd</defName>
+    <label>Somebody is out there</label>
+    <description>Read a message that no star could have sent</description>
+    <tab>PhobosRadio_Achievements</tab>
+    <order>8</order>
+    <tracker Class="AchievementsExpanded.IncidentTracker">
+      <def>PhobosRadio_FeatOdd</def>
+      <count>1</count>
+    </tracker>
+    <texPath>Phobos/Radio/UI/TelescopeRadar</texPath>
+    <points>75</points>
+  </AchievementsExpanded.AchievementDef>
+</Defs>

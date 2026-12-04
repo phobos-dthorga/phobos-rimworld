@@ -36,9 +36,38 @@ this work, listed at the end; **[W]** worked out here; **[C]** general knowledge
 
 **The pictures**: eight bought from OpenAI gpt-image-2 at medium quality for **US$0.448** in all, against the US$0.30 to 0.60 asked for; each was good at its first try, so no second was bought. Their requests are `assets/phobos-radio/requests/huge-telescopes-paid.json` and `huge-telescopes-2-paid.json`, the originals are on the `art-masters` branch (`phobos-radio/huge-telescopes`), and `assets/phobos-radio/compose_telescopes.py` cuts them. The buttons, the tape case and the world icons are drawn by `assets/phobos-radio/draw_telescope_icons.py`.
 
-**Still open from slice 7**: InterRim Ballistic Missile's relays, Vanilla Gravship Expanded's visibility and gravdata, Research Commission, the astrology rite, Real Ruins, expertise, Vanilla Trading Expanded's prices, RimTalk, achievements and newspapers. Each is small and separate. **In already**: any quest tagged for Odyssey's orbital scanner, and what Vanilla Gravship Expanded, Vanilla Psycasts Expanded and Vanilla Events Expanded drop from the sky.
+**The ties of slice 7** came a version later: [the ties](#the-ties-as-built-radio-framework-01950-4-dec-2026). Already in 0.193.0: any quest tagged for Odyssey's orbital scanner, and what Vanilla Gravship Expanded, Vanilla Psycasts Expanded and Vanilla Events Expanded drop from the sky.
 
 **Not established**: nothing has been run in the game. Rows 1331 to 1362 of the test list.
+
+## The ties, as built (Radio Framework 0.195.0, 4 Dec 2026)
+
+**The owner's go, 4 Dec 2026**: "go ahead with the remaining mod ties too". All of them are in but Save Our Ship 2, which has no version for 1.7. **Not yet tested in game**: rows 1471 to 1481.
+
+**How each is built.** Found by name, through `OptionalTie`: without the other mod it costs one check of a flag. With a version that lacks what the tie uses, or one that throws, the log says so once and that tie stays off until the game is started again; the telescopes go on. No assembly is linked. What is only data sits in three folders of the mod, loaded with the mod they are for.
+
+| Mod | As built | The agent's choices, for the owner to revise |
+| --- | --- | --- |
+| **InterRim Ballistic Missile** | The sharpest telescope that works draws a ring on the world map round each hidden relay, 12 tiles out with the dish, 10 with the bowl and 3 with the valley. The relay is anywhere inside, and the ring stays put while the relay does, so waiting gives nothing more away | Always on, with no tape needed: they send, and it hears. Their quest still has to be done. A `SkySenderDef` names them, so any mod's hidden place can be heard |
+| **Vanilla Gravship Expanded 2** | While a telescope's radar watches, their count of how visible the ship is rises each hour: 320 for the dish (as their own scanner), 480 for the bowl, 960 for the valley. It fades by 112 an hour by itself, and they attack at 800,000 | **A setting, on.** The telescope does not name the threat that is coming: their own letter does already |
+| **Vanilla Gravship Expanded 1** | The pulsar clock gives a working black box 12 gravdata a day. Their navigators may study the stars at the dish and the bowl | Scales with the setting for research from telescopes. The real thing is a pulsar timing array, which did hear gravity's waves in 2023 [C]; one colony with four pulsars would not |
+| **Research Commission** | A faction with an open commission is four times likelier to ask for hours. Saying yes brings 600 points for that project, never more than half of it | They pay in what they know, not in silver: that mod has its own payment, and it still comes at the end |
+| **Vanilla Ideology Expanded: Memes** | Within 30 cells of a telescope that works, their rite to read the stars is no longer stopped by cloud, fog or rain | At a ritual spot, not at the telescope: the game counts who is there by who can reach the middle, and nobody can stand in the middle of one |
+| **Real Ruins** | 1 tape of the sky in 20 holds an old beacon on the ground, and their own search gives its own quest | Nothing while one of theirs is being worked out, or while it knows too few ruins |
+| **Vanilla Outposts Expanded** | A science outpost within 12 tiles of the valley works its tapes out, one an hour by day. The finder is one of its people | It takes the tapes even with a link home: whoever builds one there wants that. `astronomers` names such outposts, so another mod's can be added |
+| **Vanilla Skills Expanded** | An expertise, radio astronomy: 10% faster with tapes for each level | Twice their usual 5%, as their expertise in research speeds tapes and all else. It works on a new stat of ours, which any mod may use |
+| **Vanilla Trading Expanded** | A meteorite with any ore in it, of any mod, is news when radar sees it. The price of what is in it falls by about a sixth when it lands, and comes back 15 days later | Follows their own setting for how strongly news moves prices. The prices are moved when the rock lands, and what is to come back is kept in our save: a rock that never lands moves nothing, and their save holds only a line of text |
+| **RimTalk** | What colonists say may be about the newest great find, for 3 days | It asks nothing of its own: the game's letter and the finder's mood already reach that mod |
+| **Vanilla Achievements Expanded** | Eight, in a tab of their own, with our own pictures | Each hangs on an incident that does nothing. Records on colonists were refused: the game saves those by their place in a list, so adding some would move other mods' |
+| **Vanilla Books Expanded** | A newspaper printed within 10 days of a great find opens with it | One line more in their text; without a find the paper reads as it did |
+
+**What each lets, stops and changes for the player, and who notices.** The radar is the only one that can cost anything: whoever hunts gravships. Prices are the only one a player can play: sell before it lands. The rest add something to what was there.
+
+**Read by a second agent before the commit**, which found nine faults. The worst: the rite was to be held at the telescope itself, where nobody would have been counted as present; and the rings on the world map would have been painted over. All nine are put right.
+
+**Removing things.** Taking away one of these mods changes nothing of ours. Taking away our mod with Vanilla Achievements Expanded in the list leaves that mod eight empty cards in the save. Taking it away while a price is down leaves that price where it is, to move with the rest.
+
+**Where things are**: `src/PhobosRadio/Services/TelescopeTies`, the figures on `PhobosRadio_TelescopeRules`, the folders `Mods/VanillaSkillsExpanded`, `Mods/VanillaAchievementsExpanded` and `Mods/VanillaBooksExpanded`.
 
 ## Read this first
 
@@ -235,6 +264,7 @@ Found by a research agent on 4 Dec 2026, from installed Defs, decompiled code an
 | Great telescopes' research: off, a trickle, strong | 1, balance | Strong [O] |
 | Rocks held back by radar (when off, they fall as the game has it) | 1 | On |
 | Something may come after the odd one is answered | 3, dangerous | **On** [O], with a warning before the answer |
+| A telescope's radar makes a gravship easier to find (0.195.0, with Vanilla Gravship Expanded 2) | 2, danger made likelier | **On** [A]: the radar starts off, and its button says so |
 
 **Removing the mod** takes the telescopes, the valley and the finds with it. Research done stays.
 

@@ -117,6 +117,7 @@ The colony's own machines drown what it listens for, so build it well away from 
           <reachDegrees>59.5</reachDegrees>
           <topMHz>24500</topMHz>
           <radarWatts>20000</radarWatts>
+          <radarSeen>320</radarSeen>
           <stowsAtKmh>35</stowsAtKmh>
         </figures>
         <clearSquare>13</clearSquare>
@@ -234,6 +235,7 @@ Its walls keep out most of the colony's own noise, which a telescope in the open
           <topMHz>5000</topMHz>
           <shieldDb>10</shieldDb>
           <radarWatts>100000</radarWatts>
+          <radarSeen>480</radarSeen>
         </figures>
         <clearSquare>25</clearSquare>
         <radarDraw>2200</radarDraw>
@@ -395,6 +397,21 @@ Its walls keep out most of the colony's own noise, which a telescope in the open
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- How fast somebody works out a tape, beside how fast they research (Radio 0.195.0). Nothing of ours changes it: it is there for an expertise, and for any mod that wants to. -->
+  <StatDef>
+    <defName>PhobosRadio_TapeSpeed</defName>
+    <label>telescope tape speed</label>
+    <description>How fast this person works out what a radio telescope has heard, on top of how fast they research.</description>
+    <category>PawnWork</category>
+    <defaultBaseValue>1</defaultBaseValue>
+    <hideAtValue>1</hideAtValue>
+    <minValue>0.1</minValue>
+    <toStringStyle>PercentZero</toStringStyle>
+    <showOnAnimals>false</showOnAnimals>
+    <showOnMechanoids>false</showOnMechanoids>
+    <displayPriorityInCategory>4800</displayPriorityInCategory>
+  </StatDef>
 
   <!-- The names finders give. [finder] is the finder's short name. The player can change every one. -->
   <RulePackDef>

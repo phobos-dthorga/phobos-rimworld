@@ -138,16 +138,24 @@ public class GameComponent_PhobosTelescopes : GameComponent
         OddSignal.Clear();
         SkyRocks.Clear();
         TelescopeGuests.Clear();
+        TelescopeSenders.Clear();
+        TelescopeMarket.Clear();
+        TelescopeTales.Clear();
     }
+
+    public override void GameComponentUpdate() => TelescopeSenders.DrawRings();
 
     public override void GameComponentTick()
     {
         int now = Find.TickManager.TicksGame;
         if (now % 250 != 61) return;
         SkyRocks.Look();
+        TelescopeSenders.Look();
+        TelescopeMarket.Look();
         if (now % GenDate.TicksPerHour != 61 + 250 * 3) return;
         Telescopes.Hourly();
         OddSignal.Hourly();
+        TelescopeTales.Hourly();
     }
 
     public override void ExposeData()
@@ -157,5 +165,7 @@ public class GameComponent_PhobosTelescopes : GameComponent
         OddSignal.ExposeData();
         SkyRocks.ExposeData();
         TelescopeGuests.ExposeData();
+        TelescopeSenders.ExposeData();
+        TelescopeMarket.ExposeData();
     }
 }

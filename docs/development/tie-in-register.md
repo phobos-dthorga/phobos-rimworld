@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **105 tie-in folders across nine mods** (recounted 4 Dec 2026: Vehicles 32, Patches 29, Factory Additions 16, Framework 11,
-  Medical 7, Farming 1, Chemistry 1, Radio Framework 7, Water Tap 1; 126 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **108 tie-in folders across nine mods** (recounted 4 Dec 2026: Vehicles 32, Patches 29, Factory Additions 16, Framework 11,
+  Medical 7, Farming 1, Chemistry 1, Radio Framework 10, Water Tap 1; 129 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -159,6 +159,19 @@ Hard dependencies: D'thorga Framework and Vanilla Expanded Framework.
 | Fortified Features Framework (`AOBA.Framework`) | Radar (0.74.0): its missiles and drop-pod tracks on our scope and world map, its radars listed on our console; reading only, joining its network is radar slice 4; its own assembly, `src/PhobosRadio.Fortified` | `Mods/Fortified/1.7` |
 | Dubs Rimatomics (`Dubwise.Rimatomics`) | The stations' radioisotope cell (0.186.0) is made with 7 of its plutonium in place of 40 uranium ([radioisotope power](rtg.md)). XML only | `Mods/Rimatomics` |
 | Odyssey (`Ludeon.RimWorld.Odyssey`) | Space surveillance (0.96.0): a research project and an upgrade for the long-range radar that looks into the orbit Odyssey adds; with either orbital setting on, it finds and shows what is in orbit above it ([radar and air defence](radar-and-air-defence.md), RD33). XML only; the code is in the radio's own assembly and does nothing without the orbit. Since 0.193.0 also, by name and with no file of its own: a huge telescope's signal may lead to any quest tagged for the orbital scanner, and a landmark that is a basin or hollow saves the valley telescope's first stage ([huge radio telescopes](radio-huge-telescopes.md)) | `Mods/Odyssey` |
+| **The huge telescopes' ties (0.195.0)** | [The ties](radio-huge-telescopes.md#the-ties-as-built-radio-framework-01950-4-dec-2026) says what each does. All found by name (`OptionalTie` in `src/PhobosRadio/Services/TelescopeTies`), with no assembly of their own | |
+| InterRim Ballistic Missile (`kazepsi.irbm`) | Its hidden relays are placed by a telescope, as rings on the world map | `SkySenderDef` in `Telescopes/Defs/TelescopeSky.xml` (no folder) |
+| Vanilla Gravship Expanded - Chapter 2 (`vanillaexpanded.gravship2`) | A telescope's radar adds to the visibility of the colony's gravship, by `WorldComponent_GravshipCombat.AddVisibility`. Has a setting | C# only |
+| Vanilla Gravship Expanded - Chapter 1 (`vanillaexpanded.gravship`) | The pulsar clock gives its black box gravdata. A postfix on `CompAbilityAnalyzeTheStars.Valid`, so navigators may use our telescopes | C# only |
+| Research Commission (`mrk.researchcommission`) | A faction with an open commission asks for telescope time more often, and brings points for it | C# only |
+| Vanilla Ideology Expanded - Memes and Structures (`vanillaexpanded.vmemese`) | Near a telescope, cloud and rain no longer stop its rite to read the stars: two postfixes on `RitualObligationTargetWorker_DivineStars` | C# only |
+| Real Ruins (`woolstrand.realruins`) | Now and then a tape leads to one of its ruins, by its own search and quest | C# only |
+| Vanilla Outposts Expanded (`vanillaexpanded.outposts`) | A science outpost near the valley works its tapes out | `astronomers` on `PhobosRadio_ValleyTelescope`, by defName (no folder) |
+| Vanilla Skills Expanded (`vanillaexpanded.skills`) | An expertise in radio astronomy. XML only | `Mods/VanillaSkillsExpanded` |
+| Vanilla Trading Expanded (`VanillaExpanded.VanillaTradingExpanded`) | A meteorite seen by radar is news, and moves the price of what is in it when it lands, by `TradingManager.AffectPrice` | C# only |
+| Vanilla Achievements Expanded (`vanillaexpanded.achievements`) | Eight achievements, on incidents that do nothing. XML only | `Mods/VanillaAchievementsExpanded` |
+| Vanilla Books Expanded (`VanillaExpanded.VBooksE`) | A great find on a newspaper's front page. A patch on `VBE_Newspaper` and its text | `Mods/VanillaBooksExpanded` |
+| RimTalk (`cj.rimtalk`) | The newest great find is among what colonists may talk about, by its public `RimTalkPromptAPI` | C# only |
 
 ## D'thorga Water Tap
 

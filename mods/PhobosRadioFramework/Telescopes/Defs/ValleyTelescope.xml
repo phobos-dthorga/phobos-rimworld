@@ -36,7 +36,13 @@
           <reachDegrees>40</reachDegrees>
           <topMHz>3100</topMHz>
           <radarWatts>1000000</radarWatts>
+          <radarSeen>960</radarSeen>
         </figures>
+        <!-- Outposts near enough whose people work its tapes out, by name: Vanilla Outposts Expanded's. A mod may add its own. -->
+        <astronomers>
+          <li>Outpost_Science</li>
+        </astronomers>
+        <astronomerTiles>12</astronomerTiles>
         <stages>
           <li>
             <label>camp and earthworks</label>

@@ -158,8 +158,11 @@ Everything is a Def:
 - **A molecule of your own** is a `Phobos.Radio.SkyMoleculeDef`: its `notes` in MHz with how warm each stands in kelvin (below 0 for a dark one), its `chance` in a cloud, its `atoms` and `bonds` for the model, and `needles`, `five`, `thermometer` or `hands` where they fit. Which clouds hold it comes from the
   world's seed and its defName, so it moves none of the others.
 - **Something else that falls** is a `Phobos.Radio.SkyFallDef`: `incidents` by defName, `namesWith` for parts of names, and `squareMetres`, what it shows a radar. A name that is not loaded is no error.
+- **Something that hides on the world map and sends** (0.195.0) is a `Phobos.Radio.SkySenderDef`: `worldObjects` by defName, a `letterLabel`, a `letterText` with `{TELESCOPE}`, `{COUNT}` and `{KM}`, and a `movedMessage` with `{TELESCOPE}`. A telescope that works draws a ring round each.
+- **An outpost whose people work out the valley's tapes** (0.195.0): add its defName to `astronomers` in the valley's extension. `astronomerTiles` is how near it must be.
+- **How fast somebody works out a tape** (0.195.0) is the stat `PhobosRadio_TapeSpeed`, times their research speed. Give it from a gene, a trait, an expertise or gear.
 - **The figures of play** are on the `Phobos.Radio.TelescopeRulesDef` `PhobosRadio_TelescopeRules`: points, hours, how many pulsars make a clock, the oven, the signal, guests. The names finders give are the `RulePackDef` `PhobosRadio_TelescopeNames` (roots `r_rock` and `r_odd`, with the fact `[finder]`).
-  Dev buttons are on a selected telescope: **Fill tapes**, **Work out all tapes**, **Rock**, **Odd signal**, **Somebody asks for hours**.
+  Dev buttons are on a selected telescope: **Fill tapes**, **Work out all tapes**, **Rock**, **Odd signal**, **Other mods**, **Somebody asks for hours**.
 - `Phobos.Radio.CompProperties_SkyMount` (0.155.0) beside it turns and tilts the antenna across the sky: `headTexPath` (a picture pointing up, turned about its middle),
   `headDrawSize`, `headOffset` and `degreesPerTick`. With a power comp, it needs power to hear the sky. `tickerType` Rare.
 - **A head drawn as a solid thing** (0.172.0): `parts` in place of `headTexPath`, a list of discs and rods the game turns, tilts and lays over each other. A place is `(right, up, ahead)` of where

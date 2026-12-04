@@ -18,6 +18,8 @@ public class TelescopeFigures
     public float shieldDb;
     /// <summary>What its radar sends, in watts, for the sums.</summary>
     public float radarWatts = 20000f;
+    /// <summary>How much an hour of its radar adds to how easily a gravship of the colony's is found, where a mod keeps count of that (Radio 0.195.0).</summary>
+    public float radarSeen = 320f;
     /// <summary>How hard the wind may blow before it lies face up and waits, in km/h; 0 for one no wind moves.</summary>
     public float stowsAtKmh;
 
@@ -166,6 +168,23 @@ public class TelescopeRulesDef : Def
     public int guestGoodwill = 8;
     public float guestHours = 12f;
 
+    // The ties with other mods (Radio 0.195.0), each of use only with that mod.
+    /// <summary>How many times likelier a faction is to ask for hours when it pays the colony for research, and what they add to that research, in points.</summary>
+    public float commissionWeight = 4f;
+    public float commissionPoints = 600f;
+    /// <summary>The gravdata the pulsar clock gives a ship's black box in a day.</summary>
+    public float gravdataPerDay = 12f;
+    /// <summary>The chance that a tape of the sky has an old beacon of some ruins on it.</summary>
+    public float ruinsChance = 0.05f;
+    /// <summary>How far the price of what a rock is made of falls when it lands (0.2: to 1 ÷ 1.2 of what it was), and for how many days.</summary>
+    public float rockPriceFall = 0.2f;
+    public float rockPriceDays = 15f;
+    /// <summary>How near a telescope a ritual spot must be for the stars to be read there through cloud, in cells.</summary>
+    public float riteCells = 30f;
+    /// <summary>For how many days colonists talk about a find, and newspapers print it.</summary>
+    public float talkDays = 3f;
+    public float newsDays = 10f;
+
     /// <summary>The valley's dish on 70 cm, for bounces, in dBi: 65% of the perfect figure for 200 m [the sum].</summary>
     public float valleyBounceDbi = 57.4f;
 
@@ -176,5 +195,27 @@ public class TelescopeRulesDef : Def
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         if (tapeHours <= 0f || readHours <= 0f || mostTapes < 1) yield return "needs tapeHours, readHours and mostTapes above 0";
+    }
+}
+
+/// <summary>
+/// Things on the world map that hide, and that a huge telescope hears all the same (Radio 0.195.0; docs/development/radio-huge-telescopes.md, "The ties"). By name, so what a mod that is not
+/// loaded would put there is no error. Another mod may add its own.
+/// </summary>
+public class SkySenderDef : Def
+{
+    /// <summary>The defNames of the world objects that send.</summary>
+    public List<string> worldObjects = new();
+    /// <summary>When they are first heard. {TELESCOPE}, {COUNT} and {KM}, how wide a patch each is somewhere in.</summary>
+    [MustTranslate] public string letterLabel = "";
+    [MustTranslate] public string letterText = "";
+    /// <summary>When they are heard from somewhere else than before. {TELESCOPE}.</summary>
+    [MustTranslate] public string movedMessage = "";
+
+    public override IEnumerable<string> ConfigErrors()
+    {
+        foreach (string error in base.ConfigErrors()) yield return error;
+        if (worldObjects.Count == 0) yield return "lists no worldObjects that send";
+        if (letterLabel.NullOrEmpty() || letterText.NullOrEmpty()) yield return "needs a letterLabel and a letterText";
     }
 }

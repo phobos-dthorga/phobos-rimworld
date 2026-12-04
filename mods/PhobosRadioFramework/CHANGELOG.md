@@ -24,6 +24,30 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.195.0] - 2026-12-04 - Draft
+
+The huge radio telescopes work with twelve other mods, each only where you have it. The owner's go of 4 Dec 2026: "go ahead with the remaining mod ties too". Every figure is authored. Not yet tested in game (rows 1471 to 1481). **One setting is new**, on the Radar page under Huge telescopes, and only with Vanilla Gravship Expanded - Chapter 2.
+
+### Added
+
+- **InterRim Ballistic Missile**: a telescope hears the hidden relays of its submarine quest, and the world map shows a ring round each. A bigger telescope draws a smaller one.
+- **Vanilla Gravship Expanded - Chapter 2**: while a telescope's radar watches, your gravship is found sooner. Listening gives nothing away. **New setting: "Telescope radar makes your gravship easier to find", on.**
+- **Vanilla Gravship Expanded - Chapter 1**: the pulsar clock gives a black box about 12 gravdata a day, and navigators can study the stars at the dish and the bowl.
+- **Research Commission**: whoever pays you for research asks for telescope time more often, and brings 600 points for it, never more than half of the project.
+- **Vanilla Outposts Expanded**: a science outpost within 12 tiles of the valley telescope works its tapes out.
+- **Vanilla Ideology Expanded - Memes and Structures**: cloud, fog and rain no longer stop the rite to read the stars at a ritual spot within 30 cells of a telescope that works.
+- **Real Ruins**: 1 tape of the sky in 20 holds an old beacon that leads to a ruin.
+- **Vanilla Skills Expanded**: an expertise in radio astronomy, 10% faster with tapes for each level.
+- **Vanilla Trading Expanded**: a meteorite with ore in it is news once your radar sees it. The price falls by about a sixth when it lands, and comes back 15 days later. Sell first.
+- **RimTalk**: colonists may talk about the newest great find, for three days.
+- **Vanilla Books Expanded**: a newspaper printed within ten days of a great find opens with it.
+- **Vanilla Achievements Expanded**: eight achievements, from the first pulsar to "It was the oven".
+- For modders: SkySenderDef for a hidden place that sends, astronomers on the valley, and the stat PhobosRadio_TapeSpeed. The modding guide says how.
+
+### Save compatibility
+
+- Safe to add to a colony, and any of the twelve may come or go. **Removing this mod while you keep Vanilla Achievements Expanded** leaves that mod eight empty cards in the save.
+
 ## [0.194.0] - 2026-12-04 - Draft
 
 The last slice of the upgrades the owner chose on 3 December: the far future, behind four new spacer research projects. Every figure is authored unless the record gives its source. Not yet tested in game (rows 1451 to 1461). **No setting is new**; the description of "Rain weakens microwave links" now covers the laser too.

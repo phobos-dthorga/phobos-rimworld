@@ -1423,6 +1423,23 @@ Then you are asked whether to answer. **Answering may bring visitors some days l
 - Colonists sit by one for **recreation**, as they do at the game's own telescope.
 - Not yet tested in game.
 
+#### With other mods (from 0.195.0)
+
+**None of these is needed, and each works by itself where you have the mod.**
+
+| With | You get |
+| --- | --- |
+| **InterRim Ballistic Missile** | A ring on the world map round each hidden relay of its submarine quest. The relay is somewhere inside. A bigger telescope draws a smaller ring |
+| **Vanilla Gravship Expanded - Chapter 2** | **Careful**: while a telescope's radar watches, your gravship is found sooner. Listening gives nothing away. There is a setting for it |
+| **Vanilla Gravship Expanded - Chapter 1** | The pulsar clock gives a black box about 12 gravdata a day. Navigators can study the stars at the dish and the bowl |
+| **Vanilla Trading Expanded** | Radar sees a meteorite of gold, and **the price of gold falls when it lands. Sell before that.** So with any other ore. It comes back about 15 days later |
+| **Research Commission** | Whoever pays you for research asks for telescope time more often. Say yes, and they bring points for that research |
+| **Vanilla Outposts Expanded** | A science outpost within 12 tiles of the valley works its tapes out, so nobody at home has to |
+| **Vanilla Ideology Expanded - Memes and Structures** | The rite to read the stars, even under cloud or rain, at a ritual spot within 30 cells of a telescope that works |
+| **Real Ruins** | Now and then a tape holds an old beacon, and it leads to a ruin |
+| **Vanilla Skills Expanded** | An expertise in radio astronomy: 10% faster with tapes for each level |
+| **RimTalk, Vanilla Books Expanded, Vanilla Achievements Expanded** | Colonists talk of a great find, newspapers print it, and there are eight achievements |
+
 ### Satellite mail (from 0.144.0)
 
 **Near towns need no satellite** (from 0.175.0): see [towns by data radio](#towns-by-data-radio-from-01750). For the rest:

@@ -54,7 +54,7 @@ public class JobDriver_PhobosReadTape : JobDriver_PhobosAtResearchBench
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.InteractionCell);
         yield return AtBench("PhobosRadio_ReadTape", () => Telescopes.ById(job.count) == null || Bench?.GetComp<CompPowerTrader>() is { PowerOn: false }, delta =>
         {
-            done += delta * pawn.GetStatValue(StatDefOf.ResearchSpeed) * (Bench?.GetStatValue(StatDefOf.ResearchSpeedFactor) ?? 1f);
+            done += delta * pawn.GetStatValue(StatDefOf.ResearchSpeed) * pawn.GetStatValue(TelescopeDefOf.PhobosRadio_TapeSpeed) * (Bench?.GetStatValue(StatDefOf.ResearchSpeedFactor) ?? 1f);
             if (done < Ticks || Telescopes.ById(job.count) is not { } tape) return;
             Telescopes.Done(tape, pawn);
             EndJobWith(JobCondition.Succeeded);

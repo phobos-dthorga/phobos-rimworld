@@ -149,9 +149,10 @@ public static class SkyRocks
         coming.Add(rock);
         IntVec3 off = cell - map.Center;
         string where = RadarWarning.CompassOf(Mathf.Repeat(Mathf.Atan2(off.x, off.z) * Mathf.Rad2Deg, 360f));
+        string prices = TelescopeMarket.Announce(rock) is { } news ? "\n\n" + news : "";
         Find.LetterStack.ReceiveLetter("PhobosRadioRock_Label".Translate(rock.name.Named("NAME")), "PhobosRadioRock_Text".Translate(telescope.TelescopeLabel.Named("TELESCOPE"), rock.name.Named("NAME"),
             across.ToString("0.#").Named("METRES"), WorldDistance.Text(km).Named("KM"), rock.TicksLeft.ToStringTicksToPeriod().Named("TIME"), where.Named("WHERE"),
-            map.Parent.LabelCap.Named("COLONY"), rock.stuff.label.Named("STUFF")), LetterDefOf.NeutralEvent, new TargetInfo(cell, map));
+            map.Parent.LabelCap.Named("COLONY"), rock.stuff.label.Named("STUFF")) + prices, LetterDefOf.NeutralEvent, new TargetInfo(cell, map));
         if (Seen.Wants("radio.telescope-rock", null, "meteorite"))
             Seen.Note("radio.telescope-rock", null, rock.name + " in " + rock.TicksLeft.ToStringTicksToPeriod(), "meteorite",
                 new[] { new KeyValuePair<string, double>("hours", hours), new KeyValuePair<string, double>("metres", across) });
@@ -191,6 +192,7 @@ public static class SkyRocks
             "PhobosRadioRock_Landed".Translate(rock.name.Named("NAME"), rock.stuff!.label.Named("STUFF")), rock.stuff.building?.isResourceRock == true ? LetterDefOf.PositiveEvent : LetterDefOf.NeutralEvent,
             new TargetInfo(rock.cell, map));
         Record(rock.incident, map);
+        TelescopeMarket.Landed(rock);
         if (Seen.Wants("radio.telescope-rock", null, "landed")) Seen.Note("radio.telescope-rock", null, rock.name, "landed");
     }
 

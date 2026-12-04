@@ -755,6 +755,23 @@
       "answered": [{"key": "radio.odd-signal", "variant": "answered"}],
       "somebody came": [{"key": "radio.odd-signal", "variant": "came"}]
     }},
+    "1471": {"parts": {
+      "a ring": [{"key": "radio.telescope-sender", "variant": "heard"}],
+      "it moved": [{"key": "radio.telescope-sender", "variant": "moved"}]
+    }},
+    "1472": [{"key": "radio.telescope-gravship", "variant": "radar"}],
+    "1473": [{"key": "radio.telescope-gravship", "variant": "gravdata"}],
+    "1474": [{"key": "radio.telescope-gravship", "variant": "navigator"}],
+    "1475": [{"key": "radio.telescope-commission"}],
+    "1476": [{"key": "radio.telescope-rite"}],
+    "1477": [{"key": "radio.telescope-ruins"}],
+    "1478": [{"key": "radio.telescope-astronomers"}],
+    "1481": {"parts": {
+      "a price": [{"key": "radio.telescope-market"}],
+      "an achievement": [{"key": "radio.telescope-feat"}],
+      "talk": [{"key": "radio.telescope-talk"}],
+      "the paper": [{"key": "radio.telescope-newspaper"}]
+    }},
     "1226": {"parts": {
       "the telescope launched": [{"key": "radio.satellite-kind", "variant": "telescope"}],
       "its first strip heard": [{"key": "radio.sky-strip", "variant": "heard"}]

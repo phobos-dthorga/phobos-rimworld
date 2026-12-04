@@ -173,6 +173,7 @@ public class CompTelescope : ThingComp, ITelescope, ISkyAim
         if (Telescopes.TapesText(this) is { } tapes) text += "\n" + tapes;
         if (Stopped == null) text += "\n" + "PhobosRadioTelescope_Hears".Translate(Telescopes.SystemK(this, SkySurveyRule.LineMHz).ToString("N0").Named("KELVIN")).Resolve();
         if (state.radar && Stopped == null) text += "\n" + "PhobosRadioTelescope_RadarWatches".Translate(SkyRocks.WarningText(this).Named("TIME")).Resolve();
+        if (TelescopeSenders.Text(this) is { } senders) text += "\n" + senders;
         return text;
     }
 
@@ -197,7 +198,8 @@ public class CompTelescope : ThingComp, ITelescope, ISkyAim
     internal static Command_Toggle RadarButton(ITelescope telescope, float watts) => new()
     {
         defaultLabel = "PhobosRadioTelescope_Radar".Translate(),
-        defaultDesc = "PhobosRadioTelescope_RadarDesc".Translate(watts.ToString("N0").Named("WATTS"), TelescopeRulesDef.Current.radarShare.ToStringPercent().Named("SHARE")),
+        defaultDesc = "PhobosRadioTelescope_RadarDesc".Translate(watts.ToString("N0").Named("WATTS"), TelescopeRulesDef.Current.radarShare.ToStringPercent().Named("SHARE")).Resolve()
+            + (TelescopeGravships.RadarIsSeen ? "\n\n" + "PhobosRadioTelescope_RadarSeen".Translate().Resolve() : ""),
         icon = RadarIcon.Texture,
         isActive = () => telescope.State.radar,
         toggleAction = () => Telescopes.SetRadar(telescope, !telescope.State.radar),

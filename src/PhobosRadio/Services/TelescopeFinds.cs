@@ -131,6 +131,14 @@ public static class TelescopeFinds
         return null;
     }
 
+    /// <summary>True the first time in a game that it is asked about something, and never again.</summary>
+    internal static bool Once(string what)
+    {
+        if (firsts.Contains(what)) return false;
+        firsts.Add(what);
+        return true;
+    }
+
     public static bool Has(TelescopeFindKind kind, int number) => Of(kind, number) != null;
 
     public static bool Known(SkyMoleculeDef molecule)
@@ -212,6 +220,7 @@ public static class TelescopeFinds
         if (first) Find.LetterStack.ReceiveLetter("PhobosRadioTelescope_OvenLabel".Translate(), text + "\n\n" + "PhobosRadioTelescope_OvenQuiet".Translate().Resolve() + "\n\n" + given, LetterDefOf.NeutralEvent, reader);
         else Messages.Message(text, reader, MessageTypeDefOf.NeutralEvent, historical: false);
         RadioLog.Add(RadioLogKind.World, text);
+        TelescopeTales.Feat("Oven");
         if (Seen.Wants("radio.telescope-oven", reader)) Seen.Note("radio.telescope-oven", reader, tape.from);
     }
 
@@ -238,6 +247,7 @@ public static class TelescopeFinds
             if (first == "fast" && !firsts.Contains("pulsar")) firsts.Add("pulsar");
         }
         if (OddSignal.MayBegin(row)) OddSignal.Begin(tape, reader);
+        else TelescopeRuins.MayHear(tape, reader);
         return news;
     }
 
@@ -329,13 +339,14 @@ public static class TelescopeFinds
             Find.LetterStack.ReceiveLetter(label, text + "\n\n" + given, LetterDefOf.PositiveEvent, finder);
         }
         else if (key != null) Messages.Message("PhobosRadioTelescope_FoundMessage".Translate(find.finder.Named("PAWN"), find.Label.Named("FIND")).Resolve(), finder, MessageTypeDefOf.PositiveEvent, historical: false);
+        TelescopeTales.Feat(find.kind.ToString());
         if (Seen.Wants("radio.telescope-find", finder, find.kind + (first != null ? " first" : "")))
             Seen.Note("radio.telescope-find", finder, find.Label, find.kind + (first != null ? " first" : ""), new[] { new KeyValuePair<string, double>("figure", find.figure) });
     }
 
     // ---- Research ----
 
-    static float Share => RadioMod.Settings.telescopeResearch switch
+    internal static float Share => RadioMod.Settings.telescopeResearch switch
     {
         TelescopeResearch.Off => 0f,
         TelescopeResearch.Trickle => TelescopeRulesDef.Current.trickleShare,

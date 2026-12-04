@@ -40,5 +40,9 @@
     <li IfModActive="kazepsi.irbm">Mods/IRBM/1.7</li>
     <!-- Radio 0.74.0 (radar): Fortified Features Framework's missiles and drop-pod tracks on our scope, its radars on our console. -->
     <li IfModActive="AOBA.Framework">Mods/Fortified/1.7</li>
+    <!-- Radio 0.195.0 (the huge telescopes' ties): an expertise for whoever works out tapes; achievements; and great finds on the front page. -->
+    <li IfModActive="vanillaexpanded.skills">Mods/VanillaSkillsExpanded</li>
+    <li IfModActive="vanillaexpanded.achievements">Mods/VanillaAchievementsExpanded</li>
+    <li IfModActive="VanillaExpanded.VBooksE">Mods/VanillaBooksExpanded</li>
   </v1.7>
 </loadFolders>

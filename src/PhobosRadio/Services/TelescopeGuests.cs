@@ -33,8 +33,10 @@ public static class TelescopeGuests
     internal static bool Ask()
     {
         ITelescope? free = Free.RandomElementWithFallback();
-        Faction? asks = Find.FactionManager.AllFactionsVisible.Where(faction => !faction.IsPlayer && !faction.defeated && !faction.temporary && faction.def.humanlikeFaction
-            && !faction.HostileTo(Faction.OfPlayer) && faction.def.techLevel >= TechLevel.Industrial).RandomElementWithFallback();
+        // Somebody who pays the colony for research is the likelier to ask (TelescopeCommissions).
+        Find.FactionManager.AllFactionsVisible.Where(faction => !faction.IsPlayer && !faction.defeated && !faction.temporary && faction.def.humanlikeFaction
+            && !faction.HostileTo(Faction.OfPlayer) && faction.def.techLevel >= TechLevel.Industrial)
+            .TryRandomElementByWeight(static faction => TelescopeCommissions.For(faction!) == null ? 1f : TelescopeRulesDef.Current.commissionWeight, out Faction? asks);
         if (free == null || asks == null || LetterMaker.MakeLetter(DefDatabase<LetterDef>.GetNamed("PhobosRadio_TelescopeGuestLetter")) is not ChoiceLetter_PhobosTelescopeGuest letter) return false;
         quietUntil = Find.TickManager.TicksGame + 5 * GenDate.TicksPerDay;
         letter.Set(asks, free);
@@ -48,6 +50,7 @@ public static class TelescopeGuests
         telescope.State.guest = faction.Name;
         telescope.State.guestHours = rules.guestHours;
         faction.TryAffectGoodwillWith(Faction.OfPlayer, rules.guestGoodwill, canSendMessage: true, canSendHostilityLetter: false);
+        TelescopeCommissions.MoveOn(faction);
         if (Seen.Wants("radio.telescope-guest")) Seen.Note("radio.telescope-guest", null, faction.Name + ", " + telescope.TelescopeLabel);
     }
 }
@@ -70,6 +73,8 @@ public class ChoiceLetter_PhobosTelescopeGuest : ChoiceLetter
         Label = "PhobosRadioTelescope_GuestLabel".Translate(from.Name.Named("FACTION"));
         Text = "PhobosRadioTelescope_GuestText".Translate(from.Name.Named("FACTION"), telescope.TelescopeLabel.Named("TELESCOPE"), rules.guestHours.ToString("0").Named("HOURS"),
             rules.guestGoodwill.Named("GOODWILL"));
+        if (TelescopeCommissions.For(from) is { } research && TelescopeCommissions.Points(research) is > 0f and var points)
+            Text += "\n\n" + "PhobosRadioTelescope_GuestCommission".Translate(research.label.Named("PROJECT"), points.ToString("N0").Named("POINTS"));
     }
 
     bool Expired => Find.TickManager.TicksGame >= expiresAt;

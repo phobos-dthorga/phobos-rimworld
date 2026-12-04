@@ -114,6 +114,19 @@
   <PhobosRadioTelescope_LeftValley>{VALLEY}, deserted</PhobosRadioTelescope_LeftValley>
   <PhobosRadioTelescope_LeftStands>Stages that stand: {DONE} of {ALL}. Whoever founds a valley telescope here goes on from them.</PhobosRadioTelescope_LeftStands>
 
+  <!-- With other mods (Radio 0.195.0). No text names one. -->
+  <PhobosRadioTelescope_Senders>Hidden senders heard: {COUNT}, each somewhere in a ring {KM} across on the world map.</PhobosRadioTelescope_Senders>
+  <PhobosRadioTelescope_GravdataLabel>Gravity's own waves</PhobosRadioTelescope_GravdataLabel>
+  <PhobosRadioTelescope_Gravdata>The pulsar clock has shown something nobody looked for. Its pulsars beat a little early, then a little late, in step with each other. It is not the pulsars: the space between them and us stretches and shrinks, by a few metres, as gravity's own waves pass.\n\nThe {BOX} keeps that as gravdata, about {AMOUNT} a day for as long as the clock runs.</PhobosRadioTelescope_Gravdata>
+  <PhobosRadioTelescope_GuestCommission>They also pay the colony for {PROJECT}, and their astronomer brings what is known of it: {POINTS} points of that research, as soon as you say yes.</PhobosRadioTelescope_GuestCommission>
+  <PhobosRadioTelescope_GuestCommissionDone>{FACTION} brought what it knows of {PROJECT}: {POINTS} points of research.</PhobosRadioTelescope_GuestCommissionDone>
+  <PhobosRadioTelescope_Ruins>One signal in {PAWN}'s tape from the {TELESCOPE} came in from the side, from the ground: an old beacon, still running. {PAWN} is working out where.</PhobosRadioTelescope_Ruins>
+  <PhobosRadioTelescope_RitePlace>Within {CELLS} cells of a huge radio telescope that works, cloud, fog and rain do not matter.</PhobosRadioTelescope_RitePlace>
+  <PhobosRadioTelescope_RadarSeen>Whoever hunts for gravships hears it from very far away, and finds ours sooner.</PhobosRadioTelescope_RadarSeen>
+  <PhobosRadioTelescope_ValleyAstronomers>The people of {OUTPOST} work its tapes out here, by day.</PhobosRadioTelescope_ValleyAstronomers>
+  <PhobosRadioTelescope_Talk>News of the colony: {PAWN} made a great find with the {TELESCOPE}, {TIME} ago. {FIND}.</PhobosRadioTelescope_Talk>
+  <PhobosRadioTelescope_FrontPage>On the front page: {FIND}. {PAWN} found it with the {TELESCOPE}, and the paper has asked everybody what it means. Nobody knows, at some length.</PhobosRadioTelescope_FrontPage>
+
   <!-- The signal that is not natural -->
   <PhobosRadioOdd_HeardLabel>Something odd</PhobosRadioOdd_HeardLabel>
   <PhobosRadioOdd_Heard>{PAWN} stopped halfway through a tape from the {TELESCOPE}. One line in it is far too thin. Nothing in nature is that thin: gas and stars smear their radio over a wide band, and this is a single clean note.\n\nIt is most likely a machine of ours, or something in orbit. The telescope will listen there again to be sure.</PhobosRadioOdd_Heard>
@@ -144,6 +157,9 @@
   <PhobosRadioRock_Text>The radar of the {TELESCOPE} sees a rock on its way down to {COLONY}: {NAME}, {METRES} m wide, mostly {STUFF}, and still {KM} away.\n\nIt lands in {TIME}, in the {WHERE} of the map. The place is marked: keep people away from it, and take away what you would miss.\n\nThe telescope's window shows it coming.</PhobosRadioRock_Text>
   <PhobosRadioRock_LandedLabel>{NAME} has landed</PhobosRadioRock_LandedLabel>
   <PhobosRadioRock_Landed>{NAME} came down where the radar said it would. It is mostly {STUFF}.</PhobosRadioRock_Landed>
+
+  <PhobosRadioRock_Prices>Traders know of it too, but they wait until it is down. Then the price of {ORE} falls by {FALL}, for about {DAYS} days. What you have of it sells better now.</PhobosRadioRock_Prices>
+  <PhobosRadioRock_News>A rock {METRES} m wide, rich in {ORE}, is falling to {COLONY}. Its price will fall too.</PhobosRadioRock_News>
 
   <!-- The window -->
   <PhobosRadioTelescopeUi_Keys>Keys: 1 to 8 for the pages. Up and down pick a dial; left and right turn it, and with Shift ten steps at once.</PhobosRadioTelescopeUi_Keys>
@@ -351,4 +367,6 @@
   <PhobosRadio_SettingRadarSeesRocksDesc>While a huge telescope's radar watches, meteorites and other things that fall from the sky are held back until their warning has run. Off: they fall without a word, as they always did.</PhobosRadio_SettingRadarSeesRocksDesc>
   <PhobosRadio_SettingOddSignalDanger>Answering a signal from the stars may bring visitors</PhobosRadio_SettingOddSignalDanger>
   <PhobosRadio_SettingOddSignalDangerDesc>Somebody may come, friendly or not, some days after the colony answers a signal that is not natural. A warning says so before you answer. Off: nobody ever comes.</PhobosRadio_SettingOddSignalDangerDesc>
+  <PhobosRadio_SettingRadarShowsGravship>Telescope radar makes your gravship easier to find</PhobosRadio_SettingRadarShowsGravship>
+  <PhobosRadio_SettingRadarShowsGravshipDesc>While a huge telescope's radar watches, its ship's visibility rises each hour, as it does with a scanner aboard. The radar starts off, and its button says so. Off: a telescope's radar never gives a gravship away.</PhobosRadio_SettingRadarShowsGravshipDesc>
 </LanguageData>

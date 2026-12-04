@@ -150,12 +150,12 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosPatches.RimPacts` | 0 | 0 | 1 | 0 |
 | `PhobosPatches.VehicleFramework` | 5 | 0 | 0 | 0 |
 | `PhobosPatches.VisitSettlements` | 0 | 0 | 3 | 0 |
-| `PhobosRadio` | 15 | 0 | 0 | 0 |
+| `PhobosRadio` | 15 | 3 | 0 | 0 |
 | `PhobosRadio.CombatExtended` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 1 | 0 | 0 | 0 |
 
-242 patched methods named in attributes, 33 patch classes that find their target by name (`TargetMethod`), and 29 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+242 patched methods named in attributes, 36 patch classes that find their target by name (`TargetMethod`), and 29 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -549,7 +549,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosRadio</code>: 15 patched methods</summary>
+<details><summary><code>PhobosRadio</code>: 15 patched methods, 3 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosRadio/`) |
 | --- | --- | --- |
@@ -568,6 +568,8 @@ Every HarmonyPatch attribute was read.
 | `Storyteller.TryFire` | prefix | `Services/RadioNews.cs` |
 | `Utils.RequirementsStringBase` | postfix | `Services/ValleyTelescope.cs` |
 | `WorldObjectSelectionUtility.HiddenBehindTerrainNow` | postfix | `Services/OrbitWatch.cs` |
+| by name in TargetMethod | postfix | `Services/TelescopeTies/TelescopeGravships.cs` |
+| by name in TargetMethod (2 classes) | postfix | `Services/TelescopeTies/TelescopeRite.cs` |
 
 </details>
 

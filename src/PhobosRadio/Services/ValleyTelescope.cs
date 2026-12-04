@@ -27,12 +27,15 @@ public class ValleyStage
 /// <summary>A valley telescope's figures, from its Def (Radio 0.193.0; docs/development/radio-huge-telescopes.md). All authored.</summary>
 public class PhobosValleyExtension : PhobosRelayPostExtension
 {
-    public TelescopeFigures figures = new() { litMetres = 200f, reachDegrees = 40f, topMHz = 3100f, radarWatts = 1000000f };
+    public TelescopeFigures figures = new() { litMetres = 200f, reachDegrees = 40f, topMHz = 3100f, radarWatts = 1000000f, radarSeen = 960f };
     public List<ValleyStage> stages = new();
     public string finishedPicture = "";
     public ResearchProjectDef? research;
     /// <summary>Words in the name of a landmark that is a hollow already: the first stage's digging is done by nature.</summary>
     public List<string> hollows = new() { "Basin", "Hollow" };
+    /// <summary>The defNames of outposts whose people work its tapes out, and how near one must be, in tiles (Radio 0.195.0).</summary>
+    public List<string> astronomers = new() { "Outpost_Science" };
+    public float astronomerTiles = 12f;
     /// <summary>The radio its dish sends a bounce with: a ThingDef with a radio comp, never on a map.</summary>
     public ThingDef? bounceRadio;
 
@@ -92,6 +95,7 @@ public class Outpost_PhobosValley : Outpost_PhobosRelayPost, ITelescope
     Map? ITelescope.TelescopeMap => null;
     public GlobalTargetInfo Where => this;
     public double NoiseDbm => double.NegativeInfinity;
+    public bool KeepsTapes => TelescopeAstronomers.Of(this) != null;
 
     public string? Stopped => !Finished ? BuildingText() : !Manned ? "PhobosRadioTelescope_ValleyUnmanned".Translate().Resolve() : null;
 
@@ -211,6 +215,7 @@ public class Outpost_PhobosValley : Outpost_PhobosRelayPost, ITelescope
         Find.LetterStack.ReceiveLetter((Finished ? "PhobosRadioTelescope_ValleyDoneLabel" : "PhobosRadioTelescope_ValleyStageDoneLabel").Translate(LabelCap.Named("VALLEY")),
             (Finished ? "PhobosRadioTelescope_ValleyDone" : "PhobosRadioTelescope_ValleyStageDone").Translate(LabelCap.Named("VALLEY"), stage.label.Named("STAGE"),
             (Stage?.label ?? "").Named("NEXT"), (Stage is { } next ? CostText(next) : "").Named("COST")), LetterDefOf.PositiveEvent, this);
+        if (Finished) TelescopeTales.Feat("Valley");
         if (Seen.Wants("radio.telescope-valley", null, Finished ? "finished" : "stage")) Seen.Note("radio.telescope-valley", null, stage.label, Finished ? "finished" : "stage");
     }
 
@@ -248,9 +253,11 @@ public class Outpost_PhobosValley : Outpost_PhobosRelayPost, ITelescope
     {
         string text = Telescopes.Doing(this);
         if (Telescopes.TapesText(this) is { } tapes) text += "\n" + tapes;
-        if (Finished && Manned)
+        if (TelescopeAstronomers.Of(this) is { } near) text += "\n" + "PhobosRadioTelescope_ValleyAstronomers".Translate(near.LabelCap.Named("OUTPOST")).Resolve();
+        else if (Finished && Manned)
             text += "\n" + (TapesGoTo is { } home ? "PhobosRadioTelescope_ValleyLinked".Translate(home.LabelCap.Named("HOME")) : "PhobosRadioTelescope_ValleyNoLink".Translate()).Resolve();
         if (state.radar && Stopped == null) text += "\n" + "PhobosRadioTelescope_RadarWatches".Translate(SkyRocks.WarningText(this).Named("TIME")).Resolve();
+        if (TelescopeSenders.Text(this) is { } senders) text += "\n" + senders;
         return text + "\n" + base.ProductionString();
     }
 

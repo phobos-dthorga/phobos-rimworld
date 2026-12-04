@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    An expertise for whoever works out telescope tapes, only with Vanilla Skills Expanded (Radio 0.195.0; docs/development/radio-huge-telescopes.md, "The ties"). Twice what that mod gives for a
+    level elsewhere, as its own expertise in researching speeds tapes and everything else.
+  -->
+  <VSE.Expertise.ExpertiseDef>
+    <defName>PhobosRadio_RadioAstronomy</defName>
+    <label>Radio astronomy</label>
+    <skill>Intellectual</skill>
+    <description>An expertise in working out what a radio telescope has heard.</description>
+    <statOffsets>
+      <PhobosRadio_TapeSpeed>0.1</PhobosRadio_TapeSpeed>
+    </statOffsets>
+  </VSE.Expertise.ExpertiseDef>
+</Defs>
