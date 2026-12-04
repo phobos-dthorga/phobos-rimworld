@@ -1,6 +1,7 @@
 # The weather station: a forecast with honest odds (3 Dec 2026)
 
-**Status (3 Dec 2026):** design only, for the owner to steer; each slice waits for the owner's word. Nothing here is tested in game.
+**Status (5 Dec 2026):** slice 1 is coded in D'thorga Framework 0.451.0, with its rule tested outside the game. Its small mod waits for two pictures. Not tested in game: rows 1641 to 1645
+of [the test pass](in-game-test-pass.md). Slices 2 to 4 are not built. The owner, 5 Dec 2026: "do the weather as well, all step-wise if necessary ^ ^".
 
 **Where it came from:** the agent's suggestion of 3 Dec 2026, as new ground after the radio. The owner: "Do the design records for other new ground you
 suggested too!"
@@ -73,6 +74,27 @@ Every figure is the station's **skill**, authored [A], never the odds shown.
 **Giving way.** If a fire, a forced weather, a new condition or a sudden cold makes a held weather impossible, it is dropped and the game chooses afresh. **The forecast was
 wrong, and says so afterwards**: "a change nobody saw coming".
 
+**As built (5 Dec 2026): the odds are counted, not worked out from a formula.** The formula above was tested before anything was built on it, and it was not honest: the length of a held weather
+gives it away, as only fair weather lasts a whole day, so days it called 6% never came. Step 3 is now what a weather service does with its [ensemble](#sources):
+
+- The station sees the true weathers **up to some point**, and from there others that might as well have been. Its **skill** for a distance is the chance that it has not yet lost the thread
+  so far ahead. Where it loses it is rolled once for each change of the weather, and moves further off as time brings the true ones nearer.
+- **Two hundred plays**: each follows what the station sees until it loses the thread, and goes on from there by the place's own odds. The share with rain is the chance of rain.
+- **Tested over thousands of forecasts**, mild and wintry, for a barometer, a full station and a poor one: what was said and what came agree within a few points in every band. The mix of
+  weathers over 12,000 days is the same held early as chosen one by one. A better station is wrong less often.
+
+**Giving way, as built:** what is held is dropped by whether the **choice** has changed (the place's odds by more than 5%, or which weathers the temperature allows), never by which weather is
+held, so letting go favours none. A change of the odds lets go of all of it; a change of the temperature only of the first weather it touches and those after it.
+
+**Found by a second reading of the code before anything shipped, and mended (5 Dec 2026):**
+
+- **The game keeps rain out of droughts, out of the half day after a flashstorm, and storms out of a colony's first eight days.** Held weathers now keep to all three, also in what is foretold
+  for after them.
+- **A frost or a thaw ends a weather at a threshold**, and just below freezing it is too cold for rain and still too warm for snow. The end is now found to the tick: by the hour, about four in
+  ten of such changes would have been called a surprise (a simulation outside the game), and the test now allows one in a hundred.
+- **What was held outlives the instruments** until it has run out, so nobody can roll the weather again by taking a barometer down.
+- **A forced weather** (a weather controller, an unnatural fog) has no forecast, and the station says why.
+
 ## The instruments
 
 | # | Row | What it is | Lets · Stops · Changes · Who notices | Kind and cost |
@@ -137,6 +159,25 @@ Stated first; nothing is measured.
 | The card on the screen | Drawn from the kept forecast |
 
 **Saved:** the held weathers, the almanac's monthly figures, and forecasts not yet judged. **Removal:** the game goes back to choosing as each weather ends.
+
+## As built: slice 1 (Framework 0.451.0)
+
+Agent choices, for the owner to revise.
+
+| What | As built | Why |
+| --- | --- | --- |
+| **Where the code is** | All of it in D'thorga Framework (`Rules/ForecastRule`, `Forecasts/`). The small mod is Defs and pictures, as D'thorga Chemistry is | Another mod's instrument works the same, and farming, driving and radio can read the forecast later |
+| **The barometer** | On a small wooden stand, anywhere, not on a wall | One picture instead of a view for each wall. 15 wood, 10 steel, no research |
+| **The weather screen** | One cell, under the open sky; 60 wood, 20 steel, after Complex furniture. It reads by how open the ground is within four cells; something hot within six takes a third away and reads 2 °C too warm | Half the cells shut in is worth nothing, nearly all open is full |
+| **The reading** | Research work, 8 to 12, ten seconds, a little Intellectual learning. Three mornings make a full record; a missed one costs one | A station that is left alone falls back to its barometer in three days |
+| **The chance on a day** | Of rain, snow or thunder **at some time** in it | What a weather service means by it |
+| **The frost warning** | At six in the evening, for three plants or more. By each kind's own lowest temperature and the game's spread of 8 °C | Told by kind with about how many, as the design asks. Only plants that die of it count: healroot and trees come back |
+| **The weather card** | Four choices of place, one of them off | The owner's screen has its own layout |
+
+**Not in it:** the automatic recorder (an upgrade, which must show in the picture), and the weather-wise colonist's good eye. Both wait for a later slice.
+
+**Pictures:** two, left for the owner to run in D'thorga Companion's art plugin, or to say go: the screen and the barometer, two tries each, at most US$1.85 by the tool's own ceiling. The forecast's
+nine small pictures are drawn by script.
 
 ## An order of slices (agent's default)
 
