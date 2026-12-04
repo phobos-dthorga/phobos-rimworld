@@ -57,7 +57,8 @@ its defaults.
 - **The pages each mod has**: D'thorga Framework's are General, Log and reports, Detailed logs and Testing.
 - **Settings that change Defs** are read by XML patches through `PatchFlags` (`PatchOperationPhobosFlag`), and take effect at the
   next start. A **switched patch** (`SwitchedPatch`) goes in and comes out with its setting while the game runs, so a busy method
-  costs nothing until asked for (first used for rain soaking the fields).
+  costs nothing until asked for (first used for rain soaking the fields). `CompLookupLock` is one, on by default: it takes the lock out of
+  the game's lookup of a thing's comps, for every mod ([performance savings](../performance-savings.md)).
 - **`SettingsImport`** carries a player's settings across a move of folder or Mod class, once, while the mod has no file of its
   own yet (the seven-to-one merges of 7 Nov 2026 used it).
 - **`DisplayMode`**: Plain, Operator or Engineer: the same reason at every depth; Plain never shows a decibel or a percentage.
@@ -276,7 +277,7 @@ All under `src/PhobosFramework/` unless named.
 | --- | --- |
 | `FrameworkMod.cs` | `FrameworkSettings`, the load line, the settings pages |
 | `UI/SettingsBook.cs`, `SettingsImport.cs`, `DisplayMode.cs` | Books, pages, `SettingsList`, `SettingsBookMod`; settings moves; display depth |
-| `Patching/PatchFlags.cs`, `Patching/SwitchedPatch.cs` | Settings read by XML patches; a patch a setting puts in and takes out |
+| `Patching/PatchFlags.cs`, `Patching/SwitchedPatch.cs`, `Patching/CompLookupLock.cs` | Settings read by XML patches; a patch a setting puts in and takes out; the game's comp lookup without its lock |
 | `Logging/Logs.cs`, `HostLog.cs`, `GameLogKeeper.cs`, `ErrorNotes.cs` | The logger's host, our category, the keeper, error notes |
 | `Rules/GameLogRules.cs`, `Rules/ErrorAttributionRule.cs` | The revive cap; reading a trace for our code |
 | `LoadReport.cs`, `UI/UiGuard.cs` | The load line; the screen guard |
@@ -331,6 +332,7 @@ reference](../settings-reference.md#dthorga-framework-and-dthorga-vehicle-system
 | Carry drone wrecks home | On | General, Topping up |
 | Rain soaks open fields | Off | General, Fields |
 | Notice when a colonist keeps fetching and putting away the same thing | On | General, Colonists |
+| Quicker checks of what things can do | On | General, Performance |
 | D'thorga sounds volume | 100 % (0 to 200 %) | General, Sound |
 | Vehicle system sounds on other mods' vehicles too | On | Vehicle systems: Display, sound and stories, Sound |
 | Keep the game's log going after its message limit | On | Log and reports |

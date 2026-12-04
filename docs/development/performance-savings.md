@@ -1,6 +1,6 @@
 # Performance savings, December 2026
 
-**Status (4 Dec 2026):** the first round is built (Framework 0.442.1, Radio 0.189.1); the "after" recording is not made yet.
+**Status (4 Dec 2026):** the first round (Framework 0.442.1, Radio 0.189.1) and the game's lock (Framework 0.442.2) are built; no "after" recording yet.
 
 The owner asked on 4 Dec 2026: "Are there any performance savings we can make throughout our code?" This record keeps the figures from before, what
 was changed, and what was left alone and why, so the next recording has something to stand against.
@@ -41,3 +41,27 @@ Nothing here changes a result; each does the same sum fewer times.
 RimWorld 1.7's `ThingWithComps.GetComp` asks `GenTypes.IsSealedWithCache` whenever a thing with three or more comps has not got the one asked for. That
 method takes a lock and looks in a dictionary, to learn something the runtime answers at once (`Type.IsSealed`). In this recording it was 15% of our own
 time, through 43 of our methods, and up to about 40% of all ticking, the game's and every mod's together. **That second figure is an upper limit.**
+
+**Built in Framework 0.442.2** as `Patching/CompLookupLock`: the method's body becomes `return type.IsSealed`. It is the same answer for every type.
+
+| Threads asking at once | With the lock | Without |
+| --- | --- | --- |
+| 1 | 14.4 ns | 3.8 ns |
+| 2 | 64.9 ns | 4.7 ns |
+| 4 | 175.0 ns | 4.2 ns |
+
+These are from a small program of our own on the owner's PC, with a copy of the method's logic, not from the game.
+
+- **A setting, "Quicker checks of what things can do"** (General, Performance; on by default, agent default), puts the patch in and takes it out at once.
+  So one install gives both recordings: one with it on, one with it off.
+- **It stands down** where the method is gone, has another shape, or calls nothing in `System.Threading`; the load line says why.
+- **What it cannot help**: after the question is answered, a comp class that is not sealed is still looked for one by one.
+
+## Measuring it
+
+Same save (PG11), same view, zoom and speed, 60 seconds each, in D'thorga Companion:
+
+1. **With both updates and the setting on.** Against `20261204-191950` this shows everything together.
+2. **The same with the setting off**, straight after. Against the first, this shows the lock alone; against the old recording, our own savings alone.
+
+Then `python scripts/perf.py compare` on each pair.

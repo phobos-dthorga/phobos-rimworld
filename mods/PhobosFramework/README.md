@@ -7,7 +7,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.442.1, built 4 December 2026 for House D'thorga. **Partly tested in game:** the owner has seen the gas layer and supplied
+Version 0.442.2, built 4 December 2026 for House D'thorga. **Partly tested in game:** the owner has seen the gas layer and supplied
 oxygen working (5 November 2026) and a handful of vehicle features (listed at the end of each [vehicle chapter](../../docs/player-guide/vehicle-systems.md)).
 **Everything else, the health layer and most of the vehicle systems included, is not yet tested in game.**
 
@@ -130,6 +130,7 @@ offers to restart). RimWorld saves only what you change.
 | General | Radiation from antimatter blasts | Antigrain shells, traps, charges and warheads give a radiation dose at the flash, with no fallout. Needs D'thorga Medical's radiation model | On |
 | General | When a radioisotope generator or cell is broken | What may happen when a radioisotope generator, or a radio station with a radioisotope cell in it, is destroyed or damaged below a third of its health. **Mild**: the capsule always holds. **Realistic**: only an explosion or a fire over 1,000 °C can crack it, one time in ten. **Harsh**: breaking it always cracks it. A cracked one leaves radioactive dust and no fuel | Realistic |
 | General | Notice when a colonist keeps fetching and putting away the same thing | Tells you once, by name, when a colonist fetches the same thing and hauls it away again several times within a couple of hours: usually two orders disagree, such as their sidearms and their loadout. It never stops a job | On |
+| General | Quicker checks of what things can do | The game takes a lock each time it finds that a thing lacks a feature it asked about. This gives the same answer without the lock, for every mod's questions as well as the game's. Changes nothing in play but the time taken, and takes effect at once | On |
 | General | D'thorga sounds volume | Every D'thorga mod's sounds, from 0% (silent) to 200%; at 100% each matches a comparable game sound. Changes at once | 100% |
 | General | Most mail kept | How many letters the colony's mail keeps, in all its homes together: 250, 500, 1,000 or 2,500. At the limit the oldest read routine letter goes first; one that is unread or pinned never goes. Shown where a mod posts mail, as D'thorga Radio Framework does | 1,000 |
 | Log and reports | Keep the game's log going after its message limit | Turns the game's log back on when it stops at 10,000 messages, at most 25 times a session, with a line naming the message that filled it | On |

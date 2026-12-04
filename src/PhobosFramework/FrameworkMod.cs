@@ -87,6 +87,9 @@ public class FrameworkSettings : ModSettings
     public bool plantPartsWear = true;
     /// <summary>How fast, against what is written for each part (agent default: as written).</summary>
     public float plantWearPace = 1f;
+    /// <summary>The game's lookup of a thing's comps without its lock (Patching/CompLookupLock; Framework 0.442.2). On by default: it changes
+    /// nothing but the time taken, agent default. Changes at once: its patch goes in and comes out with it.</summary>
+    public bool quickCompLookups = true;
     /// <summary>"Seen in play" notes for testing (Framework 0.118.0; owner, 17 Nov 2026: off by default): Debug/SeenInPlay.cs.</summary>
     public bool noteSeenInPlay;
     /// <summary>With dev mode on, a message when a note stands for a test row still waiting (Framework 0.138.0; owner, 18 Nov 2026; off by
@@ -157,6 +160,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref keepOutOfBadAir, "PhobosFramework_KeepOutOfBadAir", true);
         Scribe_Values.Look(ref firesNeedAir, "PhobosFramework_FiresNeedAir", true);
         Scribe_Values.Look(ref flareUps, "PhobosFramework_FlareUps", true);
+        Scribe_Values.Look(ref quickCompLookups, "PhobosFramework_QuickCompLookups", true);
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
         Scribe_Values.Look(ref plantWearPace, "PhobosFramework_PlantWearPace", 1f);
         Scribe_Collections.Look(ref setupSeen, "PhobosFramework_SetupSeen", LookMode.Value, LookMode.Value);
@@ -175,7 +179,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.442.1";
+    public const string ModVersion = "0.442.2";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -192,6 +196,7 @@ public class FrameworkMod : SettingsBookMod
         // Framework 0.205.0: the core's own patches, each standing down by itself where it is not wanted (the Architect's sub-tabs when
         // another mod lists them; the loop watch while its setting is off).
         HarmonyPatchApplier.ApplyEach(new Harmony(PackageId), typeof(FrameworkMod).Assembly, LogPrefix);
+        Patching.CompLookupLock.Apply();
         Logging.GameLogKeeper.Listen();
         LongEventHandler.ExecuteWhenFinished(LogLoaded);
         // The owner's card of 28 Nov 2026, "Load checks": mistakes inside our Defs' nested objects, as config errors.
@@ -257,6 +262,9 @@ public class FrameworkMod : SettingsBookMod
         if (!Settings.keepGameLogAlive) report.Off(keeper, "setting");
         else if (Logging.GameLogKeeper.NotListening != null) report.On(keeper + ", without naming the loudest message: " + Logging.GameLogKeeper.NotListening);
         else report.On(keeper);
+        (string lookups, string? lookupsWhy) = Patching.CompLookupLock.Describe();
+        if (lookupsWhy == null) report.On(lookups);
+        else report.Off(lookups, lookupsWhy);
         const string notes = "a note after an error whose trace shows D'thorga code";
         if (!Settings.noteOurPartInErrors) report.Off(notes, "setting");
         else if (Logging.GameLogKeeper.NotListening != null) report.Off(notes, Logging.GameLogKeeper.NotListening);
@@ -414,6 +422,13 @@ public class FrameworkMod : SettingsBookMod
         list.Section("PhobosFramework_SectionColonists".Translate());
         list.Check("PhobosFramework_SettingNoticePickUpLoops".Translate(), ref s.noticePickUpLoops, Defaults.noticePickUpLoops,
             "PhobosFramework_SettingNoticePickUpLoopsDesc".Translate(Rules.LoopWatchRule.TurnsForLoop.Named("TURNS")));
+
+        list.Section("PhobosFramework_SectionPerformance".Translate());
+        if (list.Check("PhobosFramework_SettingQuickCompLookups".Translate(), ref s.quickCompLookups, Defaults.quickCompLookups,
+                "PhobosFramework_SettingQuickCompLookupsDesc".Translate()))
+        {
+            Patching.CompLookupLock.Apply();
+        }
 
         list.Section("PhobosFramework_SectionMail".Translate());
         list.Radio("PhobosFramework_SettingMostMailKept".Translate(), ref s.mostMailKept, Defaults.mostMailKept, MailboxRule.MostChoices,

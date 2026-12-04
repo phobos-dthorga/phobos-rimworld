@@ -14,17 +14,18 @@ public sealed class SwitchedPatch
 {
     readonly Harmony harmony;
     readonly Func<MethodBase?> findTarget;
-    readonly MethodInfo? prefix, postfix;
+    readonly MethodInfo? prefix, postfix, transpiler;
     MethodBase? target;
 
     /// <summary>A patch by <paramref name="harmony"/> on what <paramref name="findTarget"/> finds (write the target's full name in it, so
-    /// scripts/check-targets.py can read it). Give a prefix, a postfix or both.</summary>
-    public SwitchedPatch(Harmony harmony, Func<MethodBase?> findTarget, MethodInfo? prefix = null, MethodInfo? postfix = null)
+    /// scripts/check-targets.py can read it). Give at least one of a prefix, a postfix and a transpiler (0.442.2).</summary>
+    public SwitchedPatch(Harmony harmony, Func<MethodBase?> findTarget, MethodInfo? prefix = null, MethodInfo? postfix = null, MethodInfo? transpiler = null)
     {
         this.harmony = harmony;
         this.findTarget = findTarget;
         this.prefix = prefix;
         this.postfix = postfix;
+        this.transpiler = transpiler;
     }
 
     /// <summary>Whether the patch is in the game now.</summary>
@@ -47,13 +48,15 @@ public sealed class SwitchedPatch
                     Problem = "the method it patches was not found";
                     return false;
                 }
-                harmony.Patch(target, prefix: prefix == null ? null : new HarmonyMethod(prefix), postfix: postfix == null ? null : new HarmonyMethod(postfix));
+                harmony.Patch(target, prefix: prefix == null ? null : new HarmonyMethod(prefix), postfix: postfix == null ? null : new HarmonyMethod(postfix),
+                    transpiler: transpiler == null ? null : new HarmonyMethod(transpiler));
                 Applied = true;
             }
             else
             {
                 if (prefix != null) harmony.Unpatch(target, prefix);
                 if (postfix != null) harmony.Unpatch(target, postfix);
+                if (transpiler != null) harmony.Unpatch(target, transpiler);
                 Applied = false;
             }
             Problem = null;

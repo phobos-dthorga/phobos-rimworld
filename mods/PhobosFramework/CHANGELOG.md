@@ -16,6 +16,18 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.442.2] - 2026-12-04 - Draft
+
+One of the game's own slow spots, put right for the game and every mod at once. Nothing in play changes but the time taken. Not yet tested in game, and not yet measured there. **One setting is new.**
+
+### Added
+
+- **A setting, Quicker checks of what things can do, on by default** (General, Performance). The game takes a lock each time it finds that a thing lacks a feature it asked about, and this gives the same answer without it. Alone, the question takes about 4 billionths of a second in place of 14; with two threads asking at once, 5 in place of 65. Turning it off or on takes effect at once, so the two can be compared. It stands down by itself if an update of the game no longer takes the lock.
+
+### For modders
+
+- **SwitchedPatch takes a transpiler** as well as a prefix and a postfix.
+
 ## [0.442.1] - 2026-12-04 - Draft
 
 Less work for the same play, found in a recording of the owner's colony with the new savings report. Nothing in play changes. Not yet tested in game. **No setting is new or changed.**
