@@ -64,6 +64,8 @@
     "1823": [{"key": "radio.log-strip", "expect": {"kinds": ">= 1"}}],
     "1825": ["radio.mail-map-moved"],
     "1826": ["radio.mail-map-slow"],
+    "1839": [{"key": "radio.mail-folder", "variant": "PhobosRadio_Care"}],
+    "1840": [{"key": "radio.mail-goodwill-back", "expect": {"goodwill": ">= 1"}}],
     "1829": ["radio.mail-many"],
     "1774": ["radio.enemy-radar-shadowed"],
     "1775": ["radio.enemy-radar-heard"],

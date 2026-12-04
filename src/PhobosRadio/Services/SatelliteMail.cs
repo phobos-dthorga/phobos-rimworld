@@ -44,6 +44,11 @@ public sealed class SatelliteMailItem : IExposable, IMailPiece, ILoadReferenceab
     public float kilobytes;
     /// <summary>What goes with it on the way there only, in kilobytes (Radio 0.165.0: a log or a picture a town asked for).</summary>
     public float attached;
+    /// <summary>
+    /// Goodwill its kind's own worker took when it was sent (Radio 0.220.0), beside what the kind's Def costs: a patient's readings to a neutral doctor. Kept with the
+    /// piece so that exactly this comes back when it is called back before it has left (<see cref="SatelliteMail.Forgive(SatelliteMailItem)"/>).
+    /// </summary>
+    public int goodwillSpent;
 
     /// <summary>How urgent it is (Radio 0.184.0): the higher goes first on the air, and its answer is as urgent.</summary>
     public MailGrade grade;
@@ -110,6 +115,7 @@ public sealed class SatelliteMailItem : IExposable, IMailPiece, ILoadReferenceab
         Scribe_Values.Look(ref sentAt, "PhobosMailSentAt");
         Scribe_Values.Look(ref kilobytes, "PhobosMailKilobytes");
         Scribe_Values.Look(ref attached, "PhobosMailAttached");
+        Scribe_Values.Look(ref goodwillSpent, "PhobosMailGoodwillSpent");
         Scribe_Values.Look(ref stage, "PhobosMailStage");
         Scribe_Values.Look(ref done, "PhobosMailDone");
         Scribe_Values.Look(ref at, "PhobosMailAt");
@@ -569,7 +575,7 @@ public static class SatelliteMail
         TakeTurn(def, far);
         MailTowns.Wrote(far);
         if (ours) def.Worker.SentHome(home, far.Map);
-        else if (far is Settlement town) def.Worker.Sent(home, town);
+        else if (far is Settlement town) def.Worker.Sent(item, home, town);
         string text = (item.byMicrowave ? "PhobosRadioHomes_SentMicrowave".Translate(def.label.Named("KIND"), far.LabelCap.Named("HOME"))
             : item.byRadio ? "PhobosRadioHomes_SentRadio".Translate(def.label.Named("KIND"), far.LabelCap.Named("HOME"))
             : item.bySteps ? "PhobosRadioSteps_Sent".Translate(def.label.Named("KIND"), far.LabelCap.Named("TOWN"), MailSteps.Text(item).Named("DOING"))
@@ -724,7 +730,15 @@ public static class SatelliteMail
     }
 
     /// <summary>Nothing was asked of them after all, or they had nothing to give, so nothing is owed: the goodwill comes back and they may be written to at once.</summary>
-    internal static void Forgive(SatelliteMailItem item) => Forgive(item.def, item.Far);
+    internal static void Forgive(SatelliteMailItem item)
+    {
+        Forgive(item.def, item.Far);
+        // What its own worker took comes back too (Radio 0.220.0): before, a patient's readings called back cost their goodwill all the same.
+        if (item.goodwillSpent <= 0 || item.Far is not Settlement { Faction: { } faction }) return;
+        faction.TryAffectGoodwillWith(Faction.OfPlayer, item.goodwillSpent, canSendMessage: false, canSendHostilityLetter: false, reason: SatelliteMailDefOf.PhobosRadio_MailBySatellite);
+        if (Seen.Wants("radio.mail-goodwill-back")) Seen.Note("radio.mail-goodwill-back", null, item.def?.label + ", " + faction.Name + ": " + item.goodwillSpent, null, new[] { new KeyValuePair<string, double>("goodwill", item.goodwillSpent) });
+        item.goodwillSpent = 0;
+    }
 
     internal static void Forgive(SatelliteMailDef? def, MapParent? far)
     {

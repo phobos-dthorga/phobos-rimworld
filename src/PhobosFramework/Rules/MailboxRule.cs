@@ -27,8 +27,8 @@ public enum MailTelling
     Off,
 }
 
-/// <summary>What the limit needs to know of a kept message.</summary>
-public readonly record struct MailKept(MailGrade Grade, bool Read, bool Pinned, long At);
+/// <summary>What the limit needs to know of a kept message. <paramref name="Quiet"/>: it is in a folder that tells nobody (Framework 0.465.0).</summary>
+public readonly record struct MailKept(MailGrade Grade, bool Read, bool Pinned, long At, bool Quiet = false);
 
 /// <summary>
 /// The mailbox's rules (Framework 0.439.0; docs/development/radio-mail.md, "How it tells you" and "How much is kept"): how a grade tells the player, what goes first
@@ -53,12 +53,23 @@ public static class MailboxRule
         _ => MailTelling.Lamp,
     };
 
+    /// <summary>
+    /// The same for a message whose folder may be quiet (Framework 0.465.0): there it only waits in its folder, unless it is <paramref name="loud"/>, which tells the player as
+    /// any other message would. A sender whose mail is not kept stays not kept, in any folder and however loud.
+    /// </summary>
+    public static MailTelling Telling(MailGrade grade, MailTelling? chosen, bool quiet, bool loud)
+    {
+        if (chosen == MailTelling.Off) return MailTelling.Off;
+        return quiet && !loud ? MailTelling.InboxOnly : Telling(grade, chosen);
+    }
+
     /// <summary>Whether a message that opens by itself may pause the game too, where the player's own options pause it for a big threat.</summary>
     public static bool MayPause(MailGrade grade) => grade == MailGrade.Flash;
 
     /// <summary>
     /// Which messages go so that one more fits: the oldest read routine ones first, then the oldest read of any grade. One unread or pinned never goes. The list may be
-    /// shorter than is needed, and is empty while there is room.
+    /// shorter than is needed, and is empty while there is room. Since Framework 0.465.0 read mail of a quiet folder goes before all of those, in the same order among
+    /// itself: it was never what the player was told of.
     /// </summary>
     public static List<int> ToLetGo(IReadOnlyList<MailKept> kept, int most)
     {
@@ -69,6 +80,8 @@ public static class MailboxRule
             if (kept[i].Read && !kept[i].Pinned) go.Add(i);
         go.Sort((a, b) =>
         {
+            int quiet = (kept[a].Quiet ? 0 : 1).CompareTo(kept[b].Quiet ? 0 : 1);
+            if (quiet != 0) return quiet;
             int routine = (kept[a].Grade == MailGrade.Routine ? 0 : 1).CompareTo(kept[b].Grade == MailGrade.Routine ? 0 : 1);
             if (routine != 0) return routine;
             int age = kept[a].At.CompareTo(kept[b].At);

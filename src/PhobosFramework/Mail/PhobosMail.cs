@@ -26,7 +26,8 @@ public static class PhobosMail
 
     // What the alert and the lamps ask every frame or so, counted again only when something has changed.
     static readonly Dictionary<MapParent, int> unreadAt = new();
-    static int unread, unreadAnywhere;
+    static readonly Dictionary<PhobosMailFolderDef, int> unreadIn = new();
+    static int unread, unreadAnywhere, unreadInbox;
     static int counted = -1;
 
     /// <summary>Goes up whenever a message or what is settled about a sender changes: whoever shows them reads them again.</summary>
@@ -71,13 +72,14 @@ public static class PhobosMail
     /// box is full. What it stands for has happened all the same, and is the caller's to do.
     /// </summary>
     /// <param name="letter">The letter it shows as where it shows as one, for a message that has one of its own (with choices in it); otherwise it gets a plain one.</param>
-    public static bool Deliver(PhobosMessage message, Func<Letter>? letter = null)
+    /// <param name="loud">It tells the player as its grade says even from a quiet folder (Framework 0.465.0): for the few such messages that cannot wait to be found.</param>
+    public static bool Deliver(PhobosMessage message, Func<Letter>? letter = null, bool loud = false)
     {
         MailSender sender = SenderOf(message.sender, message.from);
         if (sender.blocked) return false;
         message.stranger = !sender.known && !messages.Any(other => other.sender == message.sender);
         message.grade = MailboxRule.GradeOf(message.grade, sender.known);
-        message.told = MailboxRule.Telling(message.grade, sender.Telling);
+        message.told = MailboxRule.Telling(message.grade, sender.Telling, message.kind?.folder is { quiet: true }, loud);
         if (message.told == MailTelling.Off) return false;
         if (!MakeRoom(message)) return false;
         message.id = nextId++;
@@ -94,7 +96,7 @@ public static class PhobosMail
     {
         int most = FrameworkMod.Settings.mostMailKept;
         if (messages.Count < most) return true;
-        List<int> go = MailboxRule.ToLetGo(messages.Select(kept => new MailKept(kept.grade, kept.read, kept.pinned, kept.arrivedAt)).ToList(), most);
+        List<int> go = MailboxRule.ToLetGo(messages.Select(kept => new MailKept(kept.grade, kept.read, kept.pinned, kept.arrivedAt, kept.kind?.folder is { quiet: true })).ToList(), most);
         if (go.Count > 0)
         {
             var gone = go.Select(index => messages[index]).ToHashSet();
@@ -247,6 +249,17 @@ public static class PhobosMail
         }
     }
 
+    /// <summary>
+    /// How many messages of one folder are still to be read (Framework 0.465.0); null is the inbox. Every unread one counts here, quiet or not: it is the folder's own
+    /// count, which the alert and the lamps never show. Counted with the others, only when the mail has changed.
+    /// </summary>
+    public static int UnreadIn(PhobosMailFolderDef? folder)
+    {
+        if (messages.Count == 0) return 0;
+        Count();
+        return folder == null ? unreadInbox : unreadIn.GetValueOrDefault(folder);
+    }
+
     /// <summary>The same at one of the colony's places. What came for a place that is no more is everybody's.</summary>
     public static int UnreadAt(MapParent? home)
     {
@@ -260,10 +273,14 @@ public static class PhobosMail
         if (counted == Version) return;
         counted = Version;
         unreadAt.Clear();
-        unread = unreadAnywhere = 0;
+        unreadIn.Clear();
+        unread = unreadAnywhere = unreadInbox = 0;
         foreach (PhobosMessage message in messages)
         {
-            if (message.read || message.told == MailTelling.InboxOnly) continue;
+            if (message.read) continue;
+            if (message.kind?.folder is { } folder) unreadIn[folder] = unreadIn.GetValueOrDefault(folder) + 1;
+            else unreadInbox++;
+            if (message.told == MailTelling.InboxOnly) continue;
             unread++;
             if (message.home is { Destroyed: false } home) unreadAt[home] = unreadAt.GetValueOrDefault(home) + 1;
             else unreadAnywhere++;

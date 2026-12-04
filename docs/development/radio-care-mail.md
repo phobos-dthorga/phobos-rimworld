@@ -1,6 +1,6 @@
 # Care, friends and frenemies by radio mail, with tapes and a recorder (5 Dec 2026)
 
-**Status (5 Dec 2026):** the design is approved by the owner, as four steps. **Of step 1, the lists are built** (CL1 to CL3, Framework 0.464.0 and Radio 0.219.0), and not yet tested in game; they are recorded in [Radio mail](radio-mail.md#lists-that-can-be-searched-ordered-and-filtered). The Care folder (CL4, CL5) and steps 2 to 4 (CL6 to CL44) are designed here and wait to be built.
+**Status (5 Dec 2026):** the design is approved by the owner, as four steps. **Step 1 is built** and not yet tested in game: the lists (CL1 to CL3, Framework 0.464.0 and Radio 0.219.0; recorded in [Radio mail](radio-mail.md#lists-that-can-be-searched-ordered-and-filtered)) and the Care folder (CL4, CL5, Framework 0.465.0 and Radio 0.220.0; [as built](#the-care-folder-as-built)). Steps 2 to 4 (CL6 to CL44) are designed here and wait to be built.
 
 **Where it came from:** the owner, on 4 Dec 2026: "I think one feature we can provide when it comes to mail and data, and a very useful one at this, also in addition to a patient's medical readings, is psychological therapy! And the value of what is given in reply can be adjusted by what the storyteller feels worthwhile at any given time. This will go towards potentially even breaking a pawn out of a mental state or even coma, instantaneously. I think too we could potentially open the door to having colonists manage some of these things to themselves, gated behind a setting [...] We'll also get to see the emails that are sent back and forth. I'm just wondering though, whether we should categorize such emails in their own folder" [O].
 
@@ -115,8 +115,8 @@ Recorded with its options in [Radio mail](radio-mail.md#lists-that-can-be-search
 | CL1 | **One shared bar on every list of the radio station**: search, order with its direction, a Filter button with grouped tick boxes, and what is ticked as tags | Radio 0.219.0, Framework 0.464.0 |
 | CL2 | **Order and filters remembered with the game**, for each list; a forgotten tick can never hide a row unnoticed | The same |
 | CL3 | **Tick boxes on letters that can be dragged across**, with read, unread, pin, unpin and throw away for many | The same |
-| CL4 | **A quiet Care folder**, with its own count; only a breakthrough or somebody getting worse tells you outside it | Waits |
-| CL5 | **Readings called back before they leave give their goodwill back**: a fault found on the way | Waits, with CL4 |
+| CL4 | **A quiet Care folder**, with its own count; only a breakthrough or somebody getting worse tells you outside it | Radio 0.220.0, Framework 0.465.0 |
+| CL5 | **Readings called back before they leave give their goodwill back**: a fault found on the way | The same |
 
 ### B. The shared correspondence (step 2, built first)
 
@@ -250,6 +250,28 @@ All authored by the agent [A], for the owner to revise.
 | How busy the mail is | Normal, of Quiet, Normal, Lively | 4 | Card 6. Quiet is about half the pen pals and letters, Lively about double |
 
 Step 1 added no setting. Each list's order and ticks belong to the colony and are kept in the save.
+
+## The Care folder as built
+
+Radio 0.220.0 with Framework 0.465.0, 5 Dec 2026; test rows 1839 and 1840. **Not yet tested in game.** No setting is new.
+
+- **A row of folders stands above the inbox's list**: Inbox, then Care, each with how many of its letters are still to be read. A folder is a Def in XML (`PhobosMailFolderDef`), and a kind of mail names its folder.
+- **Care is quiet**: its letters light no lamp, show no letter at the side and count in no alert. They wait in the folder, which shows its own count.
+- **A doctor's advice about a patient goes there.** Old advice letters move too, as a letter's folder is read from its kind.
+- **Each folder has its own order and ticks**, remembered with the game under its own list name [A]. The plan said only that the bar works the same in each; one shared choice would have lost a tick on a sort of letter the other folder does not hold.
+- **A letter opened from an alert or from a letter at the side changes to its folder.**
+- **When the mailbox is full, read mail of a quiet folder goes first**, before the inbox's read routine letters. Unread and pinned letters stay, as everywhere.
+- **Told outside the folder** [A, narrower than the plan]: advice that comes when **the patient has died, or is in danger of their life as it comes**. The plan said "since the letter was sent"; how the patient was when it was sent is not kept, and the state as it comes is what the player needs. A breakthrough comes with therapy, in step 2.
+- **A sender whose mail you set to "not kept" stays not kept**, in any folder. Any other choice for a sender gives way to a quiet folder.
+- **The goodwill fault** (CL5) [C]: a patient's readings to a neutral doctor took their goodwill through their own code, which the call-back knew nothing of. A piece of mail now remembers what its own kind took (`goodwillSpent`), and calling it back before it has left returns exactly that. Any kind another mod adds can use the same.
+- **Cost** [C], not measured: each folder's unread count is counted with the mail's other counts, only when the mail changes. The row's words are made again only then. Nothing runs while the window is shut.
+
+| Question | Answer |
+| --- | --- |
+| What it lets the player do | Keep letters about their people's health out of the way until they want them |
+| What it stops them doing | Being told of each such letter. They choose when to look, unless it is grave |
+| How it changes what they do | Routine care mail is read in one sitting, not letter by letter as it comes |
+| What outside it notices | The alert, the lamp and the letter stack no longer show quiet mail; the mailbox's limit lets it go first |
 
 ## Pictures
 

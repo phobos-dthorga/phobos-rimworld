@@ -35,6 +35,12 @@ public class SatelliteMailWorker
     /// <summary>It was handed to the station.</summary>
     public virtual void Sent(Map home, Settlement town) { }
 
+    /// <summary>
+    /// The same, with the piece itself (Radio 0.220.0): for a kind that takes goodwill of its own when sent. Write what was taken in the piece's
+    /// <see cref="SatelliteMailItem.goodwillSpent"/>, and it comes back if the piece is called back before it has left.
+    /// </summary>
+    public virtual void Sent(SatelliteMailItem item, Map home, Settlement town) => Sent(home, town);
+
     /// <summary>Its answer is home.</summary>
     public virtual void Answered(Map home, Settlement town) { }
 

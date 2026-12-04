@@ -30,6 +30,39 @@ public class MailboxRuleTests
     }
 
     [Fact]
+    public void AQuietFolderTellsNobodyUnlessTheMessageIsLoud()
+    {
+        foreach (MailGrade grade in System.Enum.GetValues<MailGrade>())
+        {
+            // In a quiet folder it only waits there, whatever its grade and whatever the player chose for its sender.
+            Assert.Equal(MailTelling.InboxOnly, MailboxRule.Telling(grade, null, quiet: true, loud: false));
+            Assert.Equal(MailTelling.InboxOnly, MailboxRule.Telling(grade, MailTelling.PopUp, quiet: true, loud: false));
+            // Loud, it tells as any other would.
+            Assert.Equal(MailboxRule.Telling(grade, null), MailboxRule.Telling(grade, null, quiet: true, loud: true));
+            Assert.Equal(MailTelling.Letter, MailboxRule.Telling(grade, MailTelling.Letter, quiet: true, loud: true));
+            // A folder that is not quiet changes nothing.
+            Assert.Equal(MailboxRule.Telling(grade, null), MailboxRule.Telling(grade, null, quiet: false, loud: false));
+            // A sender whose mail is not kept stays not kept, in any folder and however loud.
+            Assert.Equal(MailTelling.Off, MailboxRule.Telling(grade, MailTelling.Off, quiet: true, loud: true));
+            Assert.Equal(MailTelling.Off, MailboxRule.Telling(grade, MailTelling.Off, quiet: true, loud: false));
+        }
+    }
+
+    [Fact]
+    public void ReadMailOfAQuietFolderGoesBeforeAllOtherMail()
+    {
+        var kept = new List<MailKept>
+        {
+            Kept(0), Kept(5) with { Quiet = true }, Kept(3, MailGrade.Priority) with { Quiet = true }, Kept(1, read: false) with { Quiet = true }, Kept(2, pinned: true) with { Quiet = true },
+        };
+        // A quiet one first, though a routine letter of the inbox is far older; and of the quiet ones the routine before the more urgent, as for all mail.
+        Assert.Equal(new[] { 1 }, MailboxRule.ToLetGo(kept, 5));
+        Assert.Equal(new[] { 1, 2, 0 }, MailboxRule.ToLetGo(kept, 3));
+        // Unread or pinned, it stays like any other.
+        Assert.Equal(new[] { 1, 2, 0 }, MailboxRule.ToLetGo(kept, 1));
+    }
+
+    [Fact]
     public void AStrangersLetterIsOnlyEverRoutine()
     {
         Assert.Equal(MailGrade.Routine, MailboxRule.GradeOf(MailGrade.Flash, known: false));

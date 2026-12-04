@@ -20,6 +20,23 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.465.0] - 2026-12-05 - Draft
+
+Folders for the mail, for D'thorga Radio Framework 0.220.0. Nothing in play changes by itself. No setting is new.
+
+### Changed
+
+- **When the mailbox is full, read mail of a quiet folder goes first**, before read routine letters of the inbox. Unread and pinned mail stays, as before.
+
+### For modders
+
+- **PhobosMailFolderDef is a folder of the mail, in XML**: a kind of mail names its folder, and one with none is in the inbox. A quiet folder's mail tells nobody and counts in no alert or lamp.
+- **PhobosMail.Deliver can be told a message is loud**, so that it tells the player even from a quiet folder; PhobosMail.UnreadIn counts a folder's unread mail.
+
+### Save compatibility
+
+- **Safe to add to a save.** A message's folder is read from its kind, so nothing new is saved.
+
 ## [0.464.0] - 2026-12-05 - Draft
 
 A bar to search, order and filter any list, for D'thorga Radio Framework 0.219.0. Nothing in play changes by itself. No setting is new.

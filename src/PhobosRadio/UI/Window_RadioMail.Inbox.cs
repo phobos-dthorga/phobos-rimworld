@@ -22,7 +22,13 @@ public sealed partial class Window_RadioMail
     /// <summary>The inbox's name, as saves and other mods know it (<see cref="PhobosLists"/>); its rows are <see cref="PhobosMessage"/>.</summary>
     public const string InboxList = "PhobosRadio.Mail.Inbox";
 
-    const float RowHigh = 50f, ListWidth = 372f, ButtonHigh = 28f, TickWide = 22f, ManyHigh = 24f;
+    /// <summary>
+    /// The name of one folder's list (Radio 0.220.0): the inbox's own for no folder, and for a folder the inbox's with its defName after a dot, as in
+    /// "PhobosRadio.Mail.Inbox.PhobosRadio_Care". Each folder keeps its own order and ticks.
+    /// </summary>
+    public static string InboxListOf(PhobosMailFolderDef? folder) => folder == null ? InboxList : InboxList + "." + folder.defName;
+
+    const float RowHigh = 50f, ListWidth = 372f, ButtonHigh = 28f, TickWide = 22f, ManyHigh = 24f, FolderHigh = 24f;
     /// <summary>How long a letter must be on screen to count as read, in real seconds: longer than it takes to click past it.</summary>
     const float ReadSeconds = 0.6f;
     const int ActionTicks = 120, RowWordsTicks = 250;
@@ -40,7 +46,13 @@ public sealed partial class Window_RadioMail
     readonly Dictionary<int, RowWords> rowWords = new();
     readonly List<MailAction> actions = new();
     readonly Func<PhobosMessage, bool> isOpen;
-    PhobosListBar<PhobosMessage>? inboxBar;
+    readonly Dictionary<string, PhobosListBar<PhobosMessage>> inboxBars = new();
+    /// <summary>The folder shown, or null for the inbox; and the folders there are, in their order, read once.</summary>
+    PhobosMailFolderDef? folder;
+    bool folderRead;
+    static List<PhobosMailFolderDef>? folders;
+    readonly List<(PhobosMailFolderDef? folder, string words, float wide, string tip)> folderWords = new();
+    int folderWordsVersion = -1;
     (string label, string tip, float wide)[]? manyWords;
     string keptWords = "", manyCountWords = "";
     int manyCount = -1, lettersVersion = -1, homesShown = -1, openShown, keptCount = -1, keptMost = -1, rowWordsTick = -99999, actionsTick = -99999;
@@ -52,7 +64,20 @@ public sealed partial class Window_RadioMail
     /// <summary>The letters in the list, in its order.</summary>
     IReadOnlyList<PhobosMessage> Rows => InboxBar.Shown;
 
-    PhobosListBar<PhobosMessage> InboxBar => inboxBar ??= new PhobosListBar<PhobosMessage>(InboxList, new ListOrder<PhobosMessage>[]
+    static List<PhobosMailFolderDef> Folders => folders ??= DefDatabase<PhobosMailFolderDef>.AllDefsListForReading.OrderBy(static each => each.order).ThenBy(static each => each.defName).ToList();
+
+    /// <summary>The bar of the folder shown: each folder has its own, made when first looked at.</summary>
+    PhobosListBar<PhobosMessage> InboxBar
+    {
+        get
+        {
+            string list = InboxListOf(folder);
+            if (!inboxBars.TryGetValue(list, out PhobosListBar<PhobosMessage>? bar)) inboxBars[list] = bar = InboxBarFor(list);
+            return bar;
+        }
+    }
+
+    PhobosListBar<PhobosMessage> InboxBarFor(string list) => new(list, new ListOrder<PhobosMessage>[]
         {
             new("date", "PhobosRadioList_ByDate".Translate(), static (a, b) => a.arrivedAt.CompareTo(b.arrivedAt), reversedFirst: true),
             new("sender", "PhobosRadioList_BySender".Translate(), static (a, b) => string.Compare(a.from, b.from, StringComparison.CurrentCultureIgnoreCase)),
@@ -75,6 +100,8 @@ public sealed partial class Window_RadioMail
 
     void Select(PhobosMessage message)
     {
+        // One opened from an alert or a letter may lie in another folder than the one shown.
+        if (!RadioMail.IsOld(message)) ShowFolder(message.kind?.folder);
         // It may be hidden by what was looked for before: the letter asked for comes first. What is ticked stays as the player set it, and the letter is shown all the same.
         if (RowOf(message.id) < 0) InboxBar.ResetSearch();
         selected = message;
@@ -99,13 +126,14 @@ public sealed partial class Window_RadioMail
         int homesNow = 0;
         foreach (Map each in Find.Maps)
             if (each.IsPlayerHome) homesNow++;
-        if (lettersVersion != PhobosMail.Version || homesShown != homesNow)
+        if (lettersVersion != PhobosMail.Version || homesShown != homesNow || !folderRead)
         {
-            (lettersVersion, homesShown) = (PhobosMail.Version, homesNow);
+            (lettersVersion, homesShown, folderRead) = (PhobosMail.Version, homesNow, true);
             letters.Clear();
-            letters.AddRange(PhobosMail.Messages);
-            // Old letters are made afresh each time: the one that is open is found again by its number.
-            letters.AddRange(RadioMail.OldLetters());
+            foreach (PhobosMessage message in PhobosMail.Messages)
+                if (message.kind?.folder == folder) letters.Add(message);
+            // Old letters are made afresh each time: the one that is open is found again by its number. They are the inbox's.
+            if (folder == null) letters.AddRange(RadioMail.OldLetters());
             bar.SetFilters(InboxFilters(homesNow), "kind", "sender", "home");
         }
         int open = selected?.id ?? 0;
@@ -170,6 +198,59 @@ public sealed partial class Window_RadioMail
     /// <summary>Whether a letter is the first from somebody the colony has not said it knows.</summary>
     static bool Stranger(PhobosMessage message) => message.stranger && PhobosMail.SenderOf(message.sender) is { known: false };
 
+    /// <summary>Changes to a folder, or to the inbox with null: its own letters, order and ticks. What was ticked in the other goes, as it is no longer in view.</summary>
+    void ShowFolder(PhobosMailFolderDef? to)
+    {
+        if (to == folder) return;
+        folder = to;
+        folderRead = false;
+        ticks.Clear();
+        rowsScroll = Vector2.zero;
+        if (selected != null && (RadioMail.IsOld(selected) ? to != null : selected.kind?.folder != to)) selected = null;
+        if (to != null && Seen.Wants("radio.mail-folder", null, to.defName))
+            Seen.Note("radio.mail-folder", null, to.label + ": " + PhobosMail.UnreadIn(to) + " unread", to.defName, new[] { new KeyValuePair<string, double>("unread", PhobosMail.UnreadIn(to)) });
+    }
+
+    /// <summary>
+    /// The row of folders (Radio 0.220.0): the inbox, then each folder there is, each with how many of its letters are still to be read. Its words are made again only when
+    /// the mail changes. Returns the y below it; with no folder Def at all there is no row.
+    /// </summary>
+    float FolderRow(Rect rect)
+    {
+        List<PhobosMailFolderDef> all = Folders;
+        if (all.Count == 0) return rect.y;
+        if (folderWordsVersion != PhobosMail.Version)
+        {
+            folderWordsVersion = PhobosMail.Version;
+            folderWords.Clear();
+            using var block = new TextBlock(GameFont.Tiny);
+            void Add(PhobosMailFolderDef? each, string name)
+            {
+                int unread = PhobosMail.UnreadIn(each);
+                string words = unread > 0 ? "PhobosRadioPost_FolderCount".Translate(name.Named("FOLDER"), unread.ToString("N0").Named("COUNT")).Resolve() : name;
+                string tip = each == null ? "PhobosRadioPost_FolderInboxTip".Translate().Resolve()
+                    : (each.description.NullOrEmpty() ? name : each.description) + (each.quiet ? "\n\n" + "PhobosRadioPost_FolderQuietTip".Translate().Resolve() : "");
+                folderWords.Add((each, words, Text.CalcSize(words).x + 18f, tip));
+            }
+            Add(null, "PhobosRadioPost_FolderInbox".Translate().Resolve());
+            foreach (PhobosMailFolderDef each in all) Add(each, each.LabelCap.Resolve());
+        }
+        float x = rect.x;
+        foreach ((PhobosMailFolderDef? each, string words, float wide, string tip) in folderWords)
+        {
+            if (x + wide > rect.xMax) break;
+            if (PhobosRows.Toggle(new Rect(x, rect.y, wide, FolderHigh - 2f), words, each == folder, tip))
+            {
+                SoundDefOf.Click.PlayOneShotOnCamera();
+                ShowFolder(each);
+                ReadInbox();
+                break;
+            }
+            x += wide + 4f;
+        }
+        return rect.y + FolderHigh + 2f;
+    }
+
     void Inbox(Rect rect)
     {
         ReadInbox();
@@ -178,7 +259,8 @@ public sealed partial class Window_RadioMail
         if (selected == null)
         {
             using (new TextBlock(GameFont.Small, TextAnchor.MiddleCenter, Soft))
-                Widgets.Label(right.ContractedBy(40f), (letters.Count == 0 ? "PhobosRadioPost_Empty" : "PhobosRadioPost_PickOne").Translate());
+                Widgets.Label(right.ContractedBy(40f), letters.Count > 0 ? "PhobosRadioPost_PickOne".Translate()
+                    : folder == null ? "PhobosRadioPost_Empty".Translate() : "PhobosRadioPost_FolderEmpty".Translate(folder.LabelCap.Named("FOLDER")));
             return;
         }
         Letter(right, selected);
@@ -190,8 +272,9 @@ public sealed partial class Window_RadioMail
 
     void List(Rect rect)
     {
+        float y = FolderRow(rect);
         PhobosListBar<PhobosMessage> bar = InboxBar;
-        float y = rect.y + bar.Draw(rect);
+        y += bar.Draw(new Rect(rect.x, y, rect.width, 0f));
         y = Many(new Rect(rect.x, y, rect.width, ManyHigh));
         IReadOnlyList<PhobosMessage> rows = bar.Shown;
         var foot = new Rect(rect.x, rect.yMax - 18f, rect.width, 18f);

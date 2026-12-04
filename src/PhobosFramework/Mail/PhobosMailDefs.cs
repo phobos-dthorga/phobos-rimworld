@@ -21,10 +21,27 @@ public class PhobosMailWayDef : Def
 /// <summary>Something the player can do about a message: a button under it.</summary>
 public sealed record MailAction(string Label, Action Do, string? Refusal = null, string? Tip = null);
 
+/// <summary>
+/// A folder of the mail (Framework 0.465.0; docs/development/radio-care-mail.md, CL4): a place beside the inbox for kinds of message that would crowd it. A kind names its
+/// folder (<see cref="PhobosMailKindDef.folder"/>); a kind with none is in the inbox. In XML alone, so another mod adds a folder with a Def and puts its kinds in it.
+/// </summary>
+public class PhobosMailFolderDef : Def
+{
+    /// <summary>
+    /// Mail in it tells nobody by itself: no alert, no lamp, no letter at the side, and it counts toward none of them. It waits in its folder, which shows its own
+    /// count. A message delivered as loud (<see cref="PhobosMail.Deliver"/>) tells the player all the same. When the mailbox is full, read mail of a quiet folder goes first.
+    /// </summary>
+    public bool quiet;
+    /// <summary>Where it stands in the row of folders, lowest first; the inbox is always first of all. Its description is what the mouse over it says.</summary>
+    public int order;
+}
+
 /// <summary>A kind of message (Framework 0.439.0, ML1 and ML4): its picture in the list, and, by its worker, what can be done about one.</summary>
 public class PhobosMailKindDef : Def
 {
     public Type workerClass = typeof(PhobosMailWorker);
+    /// <summary>The folder its messages are kept in (Framework 0.465.0); none is the inbox. Read from the kind each time, so a kind moved to a folder takes its old messages along.</summary>
+    public PhobosMailFolderDef? folder;
     /// <summary>Its picture: a texture's path, or (since Framework 0.442.0) the picture of a thing.</summary>
     public string? iconPath;
     public ThingDef? iconThing;

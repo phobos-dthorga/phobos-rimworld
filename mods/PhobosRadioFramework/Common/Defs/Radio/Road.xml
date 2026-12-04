@@ -99,10 +99,21 @@
     <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
   </Phobos.Framework.Mail.PhobosMailKindDef>
 
+  <!-- Radio 0.220.0 (docs/development/radio-care-mail.md, CL4): the quiet folder for letters about your people's health, so that they do not crowd the inbox. Mail in it
+       lights no lamp and counts in no alert; the few that cannot wait are delivered loud by their own code. -->
+  <Phobos.Framework.Mail.PhobosMailFolderDef>
+    <defName>PhobosRadio_Care</defName>
+    <label>care</label>
+    <description>Letters about the health of your people: what a far doctor wrote back about a patient.</description>
+    <quiet>true</quiet>
+    <order>10</order>
+  </Phobos.Framework.Mail.PhobosMailFolderDef>
+
   <Phobos.Framework.Mail.PhobosMailKindDef>
     <defName>PhobosRadio_DoctorsAdvice</defName>
     <label>doctor's advice</label>
     <iconThing>MedicineIndustrial</iconThing>
+    <folder>PhobosRadio_Care</folder>
   </Phobos.Framework.Mail.PhobosMailKindDef>
 
   <ThoughtDef>

@@ -112,7 +112,8 @@ public static class MailedAdvice
             letters.Add(new AdviceLetter { patient = patient, doctor = doctor, place = from.LabelCap, level = level, until = Now + (long)(days * GenDate.TicksPerDay) });
             message.note = "PhobosRadioAway_AdviceNote".Translate(who, level.Named("LEVEL"), days.ToString("0.#").Named("DAYS")).Resolve();
         }
-        PhobosMail.Deliver(message);
+        // The advice waits in the quiet Care folder (Radio 0.220.0), unless it cannot wait: the patient has died, or is in danger of their life as it comes.
+        PhobosMail.Deliver(message, loud: patient.Dead || worst is { IsCurrentlyLifeThreatening: true });
         RadioLog.Add(RadioLogKind.FactionHelp, "PhobosRadioAway_AdviceLog".Translate(doctor.Named("DOCTOR"), from.LabelCap.Named("PLACE"), who).Resolve());
         if (Seen.Wants("radio.mailed-advice", patient, item.town != null ? "town" : "home")) Seen.Note("radio.mailed-advice", patient, doctor + ", level " + level, item.town != null ? "town" : "home");
     }
@@ -173,10 +174,13 @@ public sealed class SatelliteMailReadings : SatelliteMailWorker
         return MailedAdvice.LevelAt(town) > MailedAdvice.LevelAt(home) ? null : "PhobosRadioAway_NoBetterDoctor".Translate(town.LabelCap.Named("PLACE")).Resolve();
     }
 
-    public override void Sent(Map home, Settlement town)
+    public override void Sent(SatelliteMailItem item, Map home, Settlement town)
     {
         if (town.Faction is not { } faction || FactionDoctors.TermsOf(faction) != FactionTerms.Goodwill) return;
-        faction.TryAffectGoodwillWith(Faction.OfPlayer, -RadioRulesDef.Current.factionNeutralGoodwillCost, canSendMessage: true, canSendHostilityLetter: false, reason: RadioAdviceDefOf.PhobosRadio_DoctorByRadio);
+        int cost = RadioRulesDef.Current.factionNeutralGoodwillCost;
+        faction.TryAffectGoodwillWith(Faction.OfPlayer, -cost, canSendMessage: true, canSendHostilityLetter: false, reason: RadioAdviceDefOf.PhobosRadio_DoctorByRadio);
+        // Remembered with the piece, so that it comes back if the readings are called back before they have left.
+        item.goodwillSpent = cost;
     }
 
     public override void Answered(SatelliteMailItem item, Map home, Settlement town)

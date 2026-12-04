@@ -29,6 +29,27 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.220.0] - 2026-12-05 - Draft
+
+A quiet Care folder in the mail. Not yet tested in game (rows 1839 and 1840). No setting is new. It needs D'thorga Framework 0.465.0.
+
+### Added
+
+- **A row of folders above the inbox's list: Inbox and Care**, each with how many of its letters are not yet read. Care holds what a far doctor wrote back about a patient, and each folder has its own order and ticks.
+- **Care is quiet**: its letters light no lamp, show no letter at the side and count in no alert. You are still told when one cannot wait: the patient has died, or is in danger of their life as it comes.
+
+### Changed
+
+- **A doctor's advice by mail goes to Care**, and advice letters you have already are found there.
+
+### Fixed
+
+- **A patient's readings called back before they have left give their goodwill back.** A neutral doctor's price was taken when they were sent and kept when they were called back.
+
+### For modders
+
+- **A kind of mail that takes goodwill of its own when sent** writes it in the piece (SatelliteMailWorker.Sent with the piece), and it comes back on a call-back.
+
 ## [0.219.0] - 2026-12-05 - Draft
 
 Every list of the radio station can be searched, put in order and filtered, and many letters can be dealt with at once. Not yet tested in game (rows 1828 to 1838). No setting is new. It needs D'thorga Framework 0.464.0.

@@ -1787,6 +1787,20 @@ Then you are asked whether to answer. **Answering may bring visitors some days l
 - Letters that researchers wrote before this version are listed too, without postmarks. They cannot be pinned or thrown away.
 - Not yet tested in game.
 
+### Folders (from 0.220.0)
+
+**Above the inbox's list is a row of folders: Inbox and Care.** The number beside each is how many of its letters you have not read yet. Click one to see its letters.
+
+- **Care holds letters about your people's health**: what a far doctor wrote back about a patient. More kinds come with later versions.
+- **Care is quiet.** Its letters light no lamp, show no letter at the side of the screen and count in no alert. They wait until you look.
+- **Gotcha: look in Care now and then.** Its own number is the only sign of ordinary new mail there.
+- **You are still told when it cannot wait**: a doctor's answer that comes when the patient has died, or is in danger of their life.
+- **A letter you open from an alert or from the side of the screen opens in its own folder.**
+- **Each folder has its own order and ticks.**
+- **When the mailbox is full, read Care letters go first**, before the inbox's. **Pin** one to keep it.
+- Under **Who writes**, a sender set to **Not kept** stays so. Any other choice for a sender gives way to a quiet folder.
+- Not yet tested in game.
+
 ### Search, order and filter any list (from 0.219.0)
 
 **Every list of the radio station has the same bar above it**: the mail window's lists, **Compare prices**, the towns of joint research, the station's **Log**, the QSL album, the picture album, and the papers not in a folder.
@@ -1900,6 +1914,7 @@ someone they love, +4 from a friend, +2 read out to all) and answers by themself
 
 **A patient's readings.** With a patient in a bed beside a powered **vitals monitor**, choose **a patient's readings** under **Write**. A friendly town's doctor, or a better doctor at another home of yours, answers some hours later. **For three days whoever tends or operates on that patient works
 as if that doctor had talked them through it**, and no slower. A town asks what it would for [advice by radio](#advice-by-radio): nothing from an ally, goodwill from others. A call helps at once and needs a good line; a letter needs only that mail gets through.
+**The answer waits in the [Care folder](#folders-from-02200)** (from 0.220.0), with no lamp or alert, unless the patient has died or is in danger of their life as it comes. **Readings called back before they have left give their goodwill back** (from 0.220.0).
 
 **On the world map**, a selected caravan shows a thin blue line through the places home heard it from. Amber marks in the mail window are those overdue.
 

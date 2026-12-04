@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.219.0, built 5 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.220.0, built 5 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -159,6 +159,7 @@ figures are here.
 - **The mail's map moves (0.218.0)**: click empty ground, drag, or use the wheel or the buttons under it; **Fit** puts it back ([the guide](../../docs/player-guide/radio.md#the-inbox-from-01840)).
 - **Every list can be searched, ordered and filtered (0.219.0)**: one bar over the mail's lists, Compare prices, joint research, the Log, both albums and the papers. Each list remembers its choice with your game, and **many letters can be ticked and dealt with at once**
   ([the guide](../../docs/player-guide/radio.md#search-order-and-filter-any-list-from-02190)).
+- **A quiet Care folder (0.220.0)**: what a far doctor writes back about a patient waits in its own folder beside the inbox, with no lamp or alert unless it is grave ([the guide](../../docs/player-guide/radio.md#folders-from-02200)).
 - **Mail across the planet by HF (0.188.0)**: with an **HF modem**, letters and pictures cross the world with no satellite and no relays, whenever a band opens. Friendly towns, your other homes and **mailboxes** on your masts and posts hold mail
   until it can go on. **Nothing over 120 kB goes by HF, and a station connects by itself only at the four hours you set**; somebody on radio watch is sooner
   ([the guide](../../docs/player-guide/radio.md#mail-across-the-planet-by-hf-from-01880)).

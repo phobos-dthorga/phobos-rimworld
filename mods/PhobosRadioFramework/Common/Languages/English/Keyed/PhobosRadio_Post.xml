@@ -58,6 +58,12 @@ Click empty ground to bring it to the middle, or drag the map. It then stays whe
   <PhobosRadioPost_Empty>No mail yet. Write to somebody, and what they answer is kept here.</PhobosRadioPost_Empty>
   <PhobosRadioPost_PickOne>Pick a letter on the left to read it.</PhobosRadioPost_PickOne>
   <!-- One thing done to many letters (Radio 0.219.0). -->
+  <!-- Radio 0.220.0: the row of folders above the list. -->
+  <PhobosRadioPost_FolderInbox>Inbox</PhobosRadioPost_FolderInbox>
+  <PhobosRadioPost_FolderCount>{FOLDER} ({COUNT})</PhobosRadioPost_FolderCount>
+  <PhobosRadioPost_FolderInboxTip>Everything that has no folder of its own. The number is how many letters here you have not read yet.</PhobosRadioPost_FolderInboxTip>
+  <PhobosRadioPost_FolderQuietTip>A quiet folder: its letters light no lamp and count in no alert. They wait here, and the number is how many you have not read yet. If one cannot wait, such as word that a patient has died or is in danger of their life, you are told as for any other mail.</PhobosRadioPost_FolderQuietTip>
+  <PhobosRadioPost_FolderEmpty>Nothing in {FOLDER} yet.</PhobosRadioPost_FolderEmpty>
   <PhobosRadioPost_ManyAllTip>Tick every letter shown, or untick them all.\n\nOn a letter's own box: press and drag over other letters to tick or untick them too, or hold Shift and click to tick every letter between two.</PhobosRadioPost_ManyAllTip>
   <PhobosRadioPost_ManyHint>Tick letters to do one thing to many.</PhobosRadioPost_ManyHint>
   <PhobosRadioPost_ManyCount>{COUNT} ticked</PhobosRadioPost_ManyCount>
