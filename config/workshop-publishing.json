@@ -6,6 +6,7 @@
     "imageBase": "https://raw.githubusercontent.com/phobos-dthorga/phobos-rimworld/main/"
   },
   "mods": {
+    "PhobosWeather": {"itemId": null, "requires": ["PhobosFramework"], "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)"},
     "PhobosChemistry": {"itemId": null, "requires": ["PhobosFramework"], "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)"},
     "PhobosFactoryAdditions": {"itemId": null, "requires": ["PhobosFramework"], "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)"},
     "PhobosFarming": {"itemId": null, "requires": ["PhobosFramework"], "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)"},

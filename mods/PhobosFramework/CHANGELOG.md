@@ -20,6 +20,14 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.455.2] - 2026-12-05 - Draft
+
+A weather screen minds a heater beside it. Not yet tested in game (row 1642 of the test pass). The small mod with the two instruments, D'thorga Weather 0.1.0, is now whole, so the weather station of 0.451.0 now shows in a game that has it, with its two settings.
+
+### Fixed
+
+- **A heater or a cooler near a weather screen spoils what it reads**, as a campfire, a torch or a stove does. They warm the air by another part of the game and were not noticed.
+
 ## [0.455.1] - 2026-12-05 - Draft
 
 Part of the work on the constant lag in a big colony. Nothing in play changes but the time it takes. Not yet tested in game (rows 1701 and 1702 of the test pass). **No setting is new**: **Quicker checks of what things can do** (General page, **Performance**, on as before) now does more.

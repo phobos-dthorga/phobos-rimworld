@@ -7,9 +7,38 @@
     "med": "mods/PhobosMedical/Common/Textures/Phobos/",
     "rad": "mods/PhobosMedical/Mods/Rimatomics/Textures/Phobos/Medical/Protection/",
     "radio": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/",
-    "chem": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/"
+    "chem": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/",
+    "weather": "mods/PhobosWeather/Common/Textures/Phobos/Weather/",
+    "sky": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Weather/"
   },
   "figures": [
+    {
+      "name": "weather-instruments",
+      "kind": "layers",
+      "pixelsPerCell": 120,
+      "columns": 2,
+      "items": [
+        {"label": "Barometer (1 x 1)", "cells": [1.6, 1.6], "layers": ["weather:Things/Barometer.png"]},
+        {"label": "Weather screen (1 x 1)", "cells": [1.6, 1.6], "layers": ["weather:Things/Screen.png"]}
+      ]
+    },
+    {
+      "name": "weather-skies",
+      "kind": "icons",
+      "iconSize": 56,
+      "cardWidth": 112,
+      "columns": 4,
+      "items": [
+        {"label": "Fair", "icon": "sky:Fair.png"},
+        {"label": "Cloud", "icon": "sky:Cloud.png"},
+        {"label": "Fog", "icon": "sky:Fog.png"},
+        {"label": "Blowing sand", "icon": "sky:Dust.png"},
+        {"label": "Rain", "icon": "sky:Rain.png"},
+        {"label": "Snow", "icon": "sky:Snow.png"},
+        {"label": "Thunder", "icon": "sky:Storm.png"},
+        {"label": "Frost tonight", "icon": "sky:Frost.png"}
+      ]
+    },
     {
       "name": "chemistry-machines",
       "kind": "layers",

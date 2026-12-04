@@ -7,7 +7,6 @@
     "mods"
   ],
   "waiting": [
-    "assets/phobos-weather/requests/instruments-paid.json",
     "assets/phobos-framework/requests/line-transformer-paid.json"
   ],
   "sets": [
@@ -34,6 +33,12 @@
       "title": "Chemistry",
       "assets": "assets/phobos-chemistry",
       "textures": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Own"
+    },
+    {
+      "id": "phobos-weather",
+      "title": "Weather",
+      "assets": "assets/phobos-weather",
+      "textures": "mods/PhobosWeather/Common/Textures/Phobos/Weather/Own"
     },
     {
       "id": "phobos-framework",

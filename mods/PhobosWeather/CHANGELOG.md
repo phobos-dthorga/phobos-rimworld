@@ -1,0 +1,16 @@
+# D'thorga Weather changelog
+
+Maintained from 5 December 2026. Draft entries record preparation, not Steam publication; nothing is published yet. Not yet
+tested in game unless an entry says the owner tested it.
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-05 - Draft
+
+The first whole mod: a weather station of two instruments that tells the days ahead with honest odds. Not yet tested in game (rows 1641 to 1645 of the test pass). Needs D'thorga Framework 0.455.2, which does the work.
+
+### Added
+
+- **The barometer**: a brass dial on a small wooden stand, for 15 wood and 10 steel. It needs no power, no research and nobody's help, and tells what the weather does next and about when.
+- **The weather screen**: a white slatted box on legs with a rain gauge and a wind vane, for 60 wood and 20 steel, after Complex furniture. It stands under the open sky, and somebody who does research reads it each morning.
+- **Its pictures**, both the owner's picks, and a page in the setup wizard with the card's place and the frost warning.
