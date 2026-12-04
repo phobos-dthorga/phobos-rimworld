@@ -149,6 +149,7 @@ a save does not hold, for phobos-modkit's mood report. It runs while the game wr
 
 ### Pictures, progress bars and tabs
 
+- **`JobWait`**: a wait inside a colonist's job as the game's bar at any zoom and a job line with the time left; the share never falls (`WaitRule`).
 - **`MapProgressBar`**: the game's own work bar for work with no pawn's job to carry it (a tank filling, a load tipped), drawn
   directly at the same size and colours, only at the closest zoom and never in screenshot mode. `IDrawsOwnWorkBar` marks a job
   driver that draws the game's bar itself, so D'thorga Patches' Vehicle Framework bar patch leaves it alone.

@@ -20,6 +20,14 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.447.1] - 2026-12-04 - Draft
+
+A shared way for a job to show that it is waiting, for D'thorga Radio Framework 0.200.2. Without it nothing in play changes. **No setting is new or changed.**
+
+### For modders
+
+- **A wait inside a job can show itself**: JobWait gives the game's bar over the colonist at any zoom, which never runs backwards, and a job line with the time left.
+
 ## [0.447.0] - 2026-12-04 - Draft
 
 A packed radioisotope generator can say what it gives, for D'thorga Radio Framework 0.200.0's far radar sites. Without it nothing in play changes. Not yet tested in game (row 1539 of the test pass). **No setting is new or changed.**

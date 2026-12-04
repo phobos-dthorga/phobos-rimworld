@@ -42,6 +42,7 @@ public class JobDriver_PhobosNeighbourCall : JobDriver_PhobosAtDesk, IRadioDeskC
         }, hangsUpBusy: true);
         talk.defaultCompleteMode = ToilCompleteMode.Delay;
         talk.defaultDuration = System.Math.Max(60, job.count);
+        talk.WithProgressBarToilDelay(TargetIndex.A);
         talk.socialMode = RandomSocialMode.Off;
         yield return talk;
     }

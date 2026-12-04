@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Interface;
 using Phobos.Radio.Services;
 using RimWorld;
 using Verse;
@@ -18,10 +19,20 @@ public class JobDriver_PhobosHailShip : JobDriver_PhobosAtDesk, IRadioDeskCall
 
     private bool calling;
     private int begun = -1;
+    readonly JobWait wait = new();
 
     public Thing? CallingFrom => calling ? job.targetA.Thing : null;
 
     PassingShip? Ship => job.commTarget as PassingShip;
+
+    /// <summary>Radio 0.200.2: what the hail waits for, as a call to a faction says it.</summary>
+    public override string GetReport() => wait.Left > 0 && Ship is { } ship ? Line(ship, wait.Left) : base.GetReport();
+
+    /// <summary>Hailing her, and how long is left.</summary>
+    public static string Line(PassingShip ship, int left) => JobWait.Line("PhobosRadioShips_DoingHail".Translate(ship.name.Named("SHIP")).Resolve(), left);
+
+    /// <summary>How long until she answers a hail from this station begun at <paramref name="begun"/>, in ticks.</summary>
+    public static int WaitTicks(Thing station, int begun) => System.Math.Max(0, HailTicks + OrbitShips.WaitTicks(station) - (Find.TickManager.TicksGame - begun));
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
@@ -34,11 +45,12 @@ public class JobDriver_PhobosHailShip : JobDriver_PhobosAtDesk, IRadioDeskCall
             begun = Find.TickManager.TicksGame;
         }, _ =>
         {
-            if (Find.TickManager.TicksGame - begun >= HailTicks + OrbitShips.WaitTicks(job.targetA.Thing) && StillThere()) ReadyForNextToil();
+            wait.At(Find.TickManager.TicksGame - begun, WaitTicks(job.targetA.Thing, begun));
+            if (wait.Left <= 0 && StillThere()) ReadyForNextToil();
         }, hangsUpBusy: true);
         hail.defaultCompleteMode = ToilCompleteMode.Never;
         hail.AddFinishAction(() => calling = false);
-        yield return hail;
+        yield return hail.WithWaitBar(wait);
         Toil talk = Seated("PhobosRadio_HailShipTalk", () =>
         {
             if (!StillThere()) return;
@@ -66,6 +78,7 @@ public class JobDriver_PhobosHailShip : JobDriver_PhobosAtDesk, IRadioDeskCall
         base.ExposeData();
         Scribe_Values.Look(ref calling, "PhobosRadio_Calling");
         Scribe_Values.Look(ref begun, "PhobosRadio_CallBegun", -1);
+        wait.ExposeData("PhobosRadio_CallShare");
     }
 }
 

@@ -24,6 +24,21 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.200.2] - 2026-12-04 - Draft
+
+A call that is being set up says so. The owner took a colonist keying Morse beside a broken-down helicopter for one who was stuck (4 Dec 2026). It needs D'thorga Framework 0.447.1. Not yet tested in game (rows 1600 to 1602). **No setting is new or changed.**
+
+### Fixed
+
+- **A colonist waiting for an answer on the radio looks busy, not stuck.** The game's progress bar fills over them, at any zoom, and their job line says what they are doing and how long is left: turning the beam antenna, calling by Morse, or saying things again on a weak line. It holds at a desk, at a vehicle's radio, and for a ship overhead. The waits are as long as they were.
+- **A call made on a hand-held while working says the same** on its Radio calls button and in its menu.
+- **The other long sittings at a desk have the game's bar too**: an evening call, an hour for a neighbour, booked advice, a contest and a DX expedition.
+- **The check-in's refusal fits its window**: "already the best of friends", without the faction's name, which was cut off.
+
+### Dependencies
+
+- Needs D'thorga Framework 0.447.1 or later.
+
 ## [0.200.1] - 2026-12-04 - Draft
 
 Pictures for the two things radio mail is carried in, picked by the owner. Not yet tested in game (rows 1507 and 1518 show them). **No setting is new or changed.**
