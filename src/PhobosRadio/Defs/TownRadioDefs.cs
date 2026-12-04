@@ -42,6 +42,13 @@ public class PhobosTownRadioPartDef : Def
     /// <summary>What is added to the chance by the sea, in large hills and mountains, and where no other town is near.</summary>
     public float coastAdds, hillsAdds, lonelyAdds;
     public List<TownRadioBelief> beliefs = new();
+    /// <summary>What a town pays for it, in silver (Radio 0.208.0, LR29). With none, no town ever buys it.</summary>
+    public float price;
+    /// <summary>The thing itself, as in "they bought an HF set": without it, the label with "set" is never made up in code, so the label alone stands.</summary>
+    [MustTranslate] public string? setLabel;
+    public string SetLabel => setLabel ?? label;
+    /// <summary>The player's own things that put it on the air there, given or sold to a town (LR4).</summary>
+    public List<ThingDef> sets = new();
 
     /// <summary>Whether it brings a band that is not HF: what carries near, and up to a satellite.</summary>
     public bool Near => bands.Exists(static band => band.path != BandPath.Hf && !band.Microwave);
@@ -90,6 +97,27 @@ public class PhobosTownRadioRulesDef : Def
     public float friendTellsChance = 0.35f;
     /// <summary>How likely a call with a town is to bring something of its past (Radio 0.201.0), once a day at most.</summary>
     public float callTellsChance = 0.3f;
+
+    // ---- How towns change (Radio 0.208.0; LR3, LR4, LR29) ----
+
+    /// <summary>What a town of a faction that keeps no radio builds on once it was given one: how strong, how tall a mast.</summary>
+    public SettlementRadioKitDef? givenKit;
+    /// <summary>The share of what is bought and sold in a town that goes to its savings, and of a trade with its people at the player's home. A gift goes there whole.</summary>
+    public float tradeShare = 0.05f, visitorShare = 0.025f;
+    /// <summary>The silver each of its people puts by in a year, from the town's own trade.</summary>
+    public float ownPerPersonYear = 0.25f;
+    /// <summary>People against the days a fallen mast takes to mend.</summary>
+    public SimpleCurve mendDaysByPeople = new();
+    /// <summary>The longest a town the colony works with is silent, in days.</summary>
+    public int worstDaysInUse = 7;
+    /// <summary>What mending costs, as a share of the part's price.</summary>
+    public float mendCostShare = 0.4f;
+    /// <summary>How far an enemy's town may be, in tiles, and still send raiders.</summary>
+    public float enemyTiles = 40f;
+    /// <summary>The components a colonist uses to mend a town's radio on a visit, and the goodwill it earns.</summary>
+    public int mendComponents = 2, mendGoodwill = 8;
+    /// <summary>How many days a careful voice waits between whispers, on average.</summary>
+    public float whisperDays = 12f;
 
     static PhobosTownRadioRulesDef? only;
     public static PhobosTownRadioRulesDef Only => only ??= DefDatabase<PhobosTownRadioRulesDef>.GetNamed("PhobosRadio_TownRules");

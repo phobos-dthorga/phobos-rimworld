@@ -34,6 +34,26 @@
     </mastByPeople>
     <friendTellsChance>0.35</friendTellsChance>
     <callTellsChance>0.3</callTellsChance>
+    <!-- How towns change (Radio 0.208.0; LR3, LR4 and LR29), every figure [A]. Each part's price is below, with the sets of yours that bring it. A town's own trade puts by very little: a town
+         of 900 people some 225 silver a year, so an HF set takes it eleven years. Trade and gifts of yours are what it grows by. -->
+    <givenKit>PhobosRadio_KitIndustrial</givenKit>
+    <tradeShare>0.05</tradeShare>
+    <visitorShare>0.025</visitorShare>
+    <ownPerPersonYear>0.25</ownPerPersonYear>
+    <mendDaysByPeople>
+      <points>
+        <li>(100, 25)</li>
+        <li>(500, 16)</li>
+        <li>(1500, 9)</li>
+        <li>(4000, 4)</li>
+      </points>
+    </mendDaysByPeople>
+    <worstDaysInUse>7</worstDaysInUse>
+    <mendCostShare>0.4</mendCostShare>
+    <enemyTiles>40</enemyTiles>
+    <mendComponents>2</mendComponents>
+    <mendGoodwill>8</mendGoodwill>
+    <whisperDays>12</whisperDays>
   </Phobos.Radio.PhobosTownRadioRulesDef>
 
   <Phobos.Radio.PhobosTownRadioPartDef>
@@ -44,6 +64,12 @@
     <bands>
       <li>PhobosRadio_VHF</li>
     </bands>
+    <setLabel>VHF set</setLabel>
+    <price>800</price>
+    <sets>
+      <li>PhobosRadio_BaseStation</li>
+      <li>PhobosRadio_RadioTerminal</li>
+    </sets>
     <odds>
       <li>
         <minTechLevel>Industrial</minTechLevel>
@@ -90,6 +116,12 @@
     <bands>
       <li>PhobosRadio_UHF</li>
     </bands>
+    <setLabel>UHF set</setLabel>
+    <price>900</price>
+    <sets>
+      <li>PhobosRadio_BaseStation</li>
+      <li>PhobosRadio_RadioTerminal</li>
+    </sets>
     <odds>
       <li>
         <minTechLevel>Industrial</minTechLevel>
@@ -145,6 +177,12 @@
     <modems>
       <li>PhobosRadio_DataHf</li>
     </modems>
+    <setLabel>HF set</setLabel>
+    <price>2500</price>
+    <sets>
+      <li>PhobosRadio_HfStation</li>
+      <li>PhobosRadio_Manpack</li>
+    </sets>
     <odds>
       <li>
         <minTechLevel>Industrial</minTechLevel>
@@ -192,6 +230,8 @@
       <li>PhobosRadio_Airband</li>
       <li>PhobosRadio_MilitaryUHF</li>
     </bands>
+    <setLabel>air band set</setLabel>
+    <price>4000</price>
     <odds>
       <li>
         <minTechLevel>Industrial</minTechLevel>
@@ -227,6 +267,8 @@
       <li>PhobosRadio_Marine</li>
     </bands>
     <needsCoast>true</needsCoast>
+    <setLabel>marine VHF set</setLabel>
+    <price>900</price>
     <odds>
       <li>
         <minTechLevel>Industrial</minTechLevel>
@@ -257,6 +299,11 @@
     <description>Somebody there works satellites: a small beam turned up at them, on their own VHF or UHF.</description>
     <order>60</order>
     <satellites>true</satellites>
+    <setLabel>satellite antenna</setLabel>
+    <price>1800</price>
+    <sets>
+      <li>PhobosRadio_SatelliteManpack</li>
+    </sets>
     <odds>
       <li>
         <minTechLevel>Industrial</minTechLevel>
@@ -303,6 +350,8 @@
       <li>PhobosRadio_DataNarrow</li>
       <li>PhobosRadio_DataWide</li>
     </modems>
+    <setLabel>fast modem</setLabel>
+    <price>2200</price>
     <odds>
       <li>
         <minTechLevel>Industrial</minTechLevel>

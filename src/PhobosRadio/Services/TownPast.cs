@@ -15,19 +15,23 @@ public sealed class TownEvent
     public int year;
     public PhobosTownEventDef def = null!;
     public int wording;
-    /// <summary>Whom it was about; "" for nobody.</summary>
+    /// <summary>Whom it was about, or (in play, Radio 0.208.0) the Def's name of the radio it was about; "" for neither.</summary>
     public string person = "";
     /// <summary>Whether somebody has told the colony.</summary>
     public bool told;
 
     /// <summary>How it is told, without the year.</summary>
-    public string Words(Settlement town) =>
-        def.lines[UnityEngine.Mathf.Clamp(wording, 0, def.lines.Count - 1)].Formatted(town.Label.Named("TOWN"), person.Named("PERSON")).Resolve();
+    public string Words(Settlement town)
+    {
+        PhobosTownRadioPartDef? part = def.time == TownEventTime.InPlay ? DefDatabase<PhobosTownRadioPartDef>.GetNamedSilentFail(person) : null;
+        return def.lines[UnityEngine.Mathf.Clamp(wording, 0, def.lines.Count - 1)].Formatted(town.Label.Named("TOWN"), person.Named("PERSON"), (part?.label ?? person).Named("PART"),
+            (part?.SetLabel ?? person).Named("SET")).Resolve();
+    }
 }
 
 /// <summary>
 /// What towns remember (Radio 0.201.0; docs/development/living-region.md, LR31; the owner, 4 Dec 2026: "should we generate a back-history for towns going back to the year from when you started the
-/// game?"): how a town began, its first radio, and a few things of the colony's own years that explain what it has on the air now. Nothing in it changes the town.
+/// game?"): how a town began, its first radio, and a few things of the colony's own years that explain what it has on the air now. Nothing in it changes the town. What happens in play (0.208.0: <see cref="TownHappenings"/>) is remembered after it.
 /// <para>Worked out from the town's and the world's numbers, when somebody first tells of it, and kept from then on, so neither a new version nor a change in the town rewrites
 /// what the colony was told. A town nobody told of takes nothing in the save.</para>
 /// <para>Cost: nothing each tick. A town's past is worked out once: one pass over some forty Defs a happening, and one over the years since the colony began.</para>
@@ -66,7 +70,7 @@ public static class TownPast
         var past = new List<TownEvent>();
         if (TownKinds.Of(town) is not { } kind) return past;
         int seed = TownKinds.SeedOf(town);
-        var facts = new Facts(kind, town.Faction.def.techLevel, SettlementRadios.HasRadio(town.Faction), TownRadios.PartsOf(town), TownRadios.LandOf(town),
+        var facts = new Facts(kind, town.Faction.def.techLevel, SettlementRadios.KitOf(town) != null, TownRadios.OwnedBy(town), TownRadios.LandOf(town),
             WorldPlaces.OnSurface(town.Tile) ? Find.WorldGrid[town.Tile].temperature : 15f);
 
         void Add(int year, PhobosTownEventDef? def)
@@ -122,7 +126,7 @@ public static class TownPast
     }
 
     /// <summary>A name of somebody there, always the same for one happening. The game's own dice are left as they were.</summary>
-    static string NameOf(Faction faction, int seed)
+    internal static string NameOf(Faction faction, int seed)
     {
         Rand.PushState(Gen.HashCombineInt(seed, NameSalt));
         try
@@ -153,12 +157,31 @@ public static class TownPast
         int best = int.MaxValue;
         foreach (TownEvent each in Keep(town, held))
         {
-            int rank = (each.def.radio && each.def.time == TownEventTime.Since ? 0 : Rolls) + SeededPickRule.One(seed, GenText.StableStringHash(each.def.defName), Rolls);
+            int rank = (each.def.radio && each.def.time is TownEventTime.Since or TownEventTime.InPlay ? 0 : Rolls) + SeededPickRule.One(seed, GenText.StableStringHash(each.def.defName), Rolls);
             if (each.told || rank >= best) continue;
             best = rank;
             next = each;
         }
         return next;
+    }
+
+    /// <summary>The most things of play a town remembers: the oldest of them the colony was told goes first.</summary>
+    const int MostInPlay = 8;
+
+    /// <summary>Something happened in a town in play (Radio 0.208.0), and is remembered with the rest. <paramref name="about"/> is somebody, or a radio's Def name; null for somebody of theirs.</summary>
+    internal static TownEvent Add(Settlement town, TownRadio held, PhobosTownEventDef def, string? about, bool told)
+    {
+        List<TownEvent> past = Keep(town, held);
+        var now = new TownEvent { year = YearNow, def = def, wording = Rand.Range(0, def.lines.Count), person = about ?? NameOf(town.Faction, Rand.Int), told = told };
+        past.Add(now);
+        if (past.Count(static each => each.def.time == TownEventTime.InPlay) > MostInPlay)
+        {
+            int known = past.FindIndex(static each => each.def.time == TownEventTime.InPlay && each.told);
+            past.RemoveAt(known >= 0 ? known : past.FindIndex(static each => each.def.time == TownEventTime.InPlay));
+        }
+        TownRadios.Changed();
+        if (Seen.Wants("radio.town-happening", null, def.defName)) Seen.Note("radio.town-happening", null, town.LabelCap + ": " + now.Words(town), def.defName);
+        return now;
     }
 
     static readonly Dictionary<int, int> toldOn = new();

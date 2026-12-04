@@ -181,6 +181,40 @@
     "1579": [{"key": "radio.town-past-told", "variant": "friend"}],
     "1580": [{"key": "radio.town-past-told", "variant": "call"}],
     "1581": [{"key": "radio.town-past-told", "variant": "visit"}],
+    "1731": {"parts": {
+      "a storm": [{"key": "radio.town-happening", "variant": "PhobosRadio_PastPlayStorm"}],
+      "missed at home": [{"key": "radio.town-silent", "variant": "noticed"}],
+      "back on the air": [{"key": "radio.town-silent", "variant": "back"}]
+    }},
+    "1732": {"parts": {
+      "a burnt-out set": [{"key": "radio.town-happening", "variant": "PhobosRadio_PastPlayBurntOut"}],
+      "raiders": [{"key": "radio.town-happening", "variant": "PhobosRadio_PastPlayRaid"}],
+      "a good year": [{"key": "radio.town-happening", "variant": "PhobosRadio_PastPlayTrader"}]
+    }},
+    "1736": {"parts": {
+      "a trade in a town": [{"key": "radio.town-savings", "variant": "in the town", "expect": {"silver": "> 0"}}],
+      "a trade with visitors": [{"key": "radio.town-savings", "variant": "with visitors", "expect": {"silver": "> 0"}}]
+    }},
+    "1737": {"parts": {
+      "a purpose": ["radio.town-purpose"],
+      "a gift put by": [{"key": "radio.town-savings", "variant": "a gift", "expect": {"silver": "> 0"}}],
+      "bought with your help": [{"key": "radio.town-happening", "variant": "PhobosRadio_PastPlayWithYourHelp"}],
+      "they called first": [{"key": "radio.town-new-set", "variant": "called"}],
+      "or word came": [{"key": "radio.town-new-set", "variant": "word"}]
+    }},
+    "1738": [{"key": "radio.town-mended", "variant": "a gift", "expect": {"silver": "> 0"}}],
+    "1739": [{"key": "radio.town-given", "variant": "another"}],
+    "1740": [{"key": "radio.town-given", "variant": "their first"}],
+    "1741": [{"key": "radio.town-mended", "variant": "by radio"}],
+    "1743": [{"key": "radio.town-mended", "variant": "by hand"}],
+    "1744": [{"key": "radio.town-happening", "variant": "PhobosRadio_PastPlayNewOwners"}],
+    "1745": {"parts": {
+      "the voice you knew": [{"key": "radio.town-voice", "variant": "Stays"}],
+      "a careful one": [{"key": "radio.town-voice", "variant": "Careful"}],
+      "a stranger": [{"key": "radio.town-voice", "variant": "Gone"}]
+    }},
+    "1746": ["radio.town-whisper"],
+    "1747": ["radio.town-owners"],
     "1591": {"parts": {
       "any frequency": [{"key": "radio.radar-any-frequency", "variant": "any"}],
       "clear channels": [{"key": "radio.radar-any-frequency", "variant": "clear"}]

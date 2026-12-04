@@ -510,6 +510,7 @@ public static class RadioQsl
         // Radio 0.139.0: and one through satellites takes its channels there.
         RelayNodes.Book(link.Way);
         TownRadios.Heard(link);
+        TownOwners.Answered(settlement, colonist);
         if (kind is QslContact.FirstContact or QslContact.FactionCall or QslContact.Neighbour) TownRadios.Chatted(settlement, colonist);
         if (link.Way is { } way)
         {

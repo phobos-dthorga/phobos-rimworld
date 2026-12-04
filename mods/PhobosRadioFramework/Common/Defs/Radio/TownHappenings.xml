@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    What happens to towns' radios in play (Radio 0.208.0; docs/development/living-region.md, LR3, LR4, LR29 and LR30; the owner, 4 Dec 2026: "Yes, as events, and by what you do as well. Maybe trade or
+    gifts can affect the outcome too?"). How common each is, what it does and its words are the agent's [A], for the owner to revise, and other writers may add more.
+
+    The first group is drawn by chance, as often as the setting says: one happening falls to a town it fits. The second has a commonality of 0 and is never drawn: it is how something done is remembered.
+
+    Rules for a line, beside those of TownPast.xml: these things did happen in this game, so raiders and new owners may be named. {PART} is the radio it is about ("HF"), and {SET} the thing itself ("HF set"). Somebody is named only where no radio is. Add new lines at the end, and never
+    move or remove one: a save keeps a line by its place.
+  -->
+
+  <!-- Drawn by chance -->
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastPlayStorm</defName>
+    <label>a storm took the mast</label>
+    <time>InPlay</time>
+    <commonality>3</commonality>
+    <radio>true</radio>
+    <breaks>One</breaks>
+    <lines>
+      <li>A storm took their {PART} mast in the night. Half of it was found in the next field.</li>
+      <li>The wind brought down the {PART} antenna, and a good part of a roof with it.</li>
+      <li>Ice built up on the {PART} mast until it folded like a straw.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastPlayBurntOut</defName>
+    <label>a set burnt out</label>
+    <time>InPlay</time>
+    <commonality>2</commonality>
+    <radio>true</radio>
+    <breaks>One</breaks>
+    <mendFactor>0.5</mendFactor>
+    <lines>
+      <li>Their {PART} set burnt out. Somebody had been meaning to look at that smell.</li>
+      <li>Lightning came down the line and cooked the {PART} set. The operator was having tea.</li>
+      <li>Mice got into the {PART} set. There was a flash, and then there were fewer mice.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastPlayRaid</defName>
+    <label>raiders silenced the town</label>
+    <time>InPlay</time>
+    <commonality>1</commonality>
+    <radio>true</radio>
+    <needsEnemy>true</needsEnemy>
+    <breaks>All</breaks>
+    <mendFactor>1.4</mendFactor>
+    <savings>-0.6~-0.3</savings>
+    <lines>
+      <li>Raiders came through {TOWN}, cut the masts down, and took what they could carry.</li>
+      <li>Raiders shot the radio house to pieces. {PERSON} got the operator out by the back door.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastPlayTrader</defName>
+    <label>a good year for trade</label>
+    <time>InPlay</time>
+    <commonality>3</commonality>
+    <savings>0.25~0.7</savings>
+    <lines>
+      <li>A trader came by {TOWN}, bought nearly everything, and paid well.</li>
+      <li>The harvest sold for more than anybody had hoped, and {PERSON} spoke up for a better radio.</li>
+      <li>{PERSON} sold an old machine from the hills to a passing trader. The town has talked of the price since.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <!-- Noted when it is done -->
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastPlayBought</defName>
+    <label>they bought a radio</label>
+    <time>InPlay</time>
+    <commonality>0</commonality>
+    <radio>true</radio>
+    <lines>
+      <li>{TOWN} had saved enough at last, and bought its {SET}. Everybody wanted a turn.</li>
+      <li>The new {SET} came on a cart, wrapped in three blankets.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastPlayWithYourHelp</defName>
+    <label>they bought a radio with your help</label>
+    <time>InPlay</time>
+    <commonality>0</commonality>
+    <radio>true</radio>
+    <lines>
+      <li>{TOWN} bought its {SET}, and a good part of the money was yours. They say so to everybody.</li>
+      <li>The new {SET} went up in {TOWN}. Somebody painted your colony's name on it.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastPlayGiven</defName>
+    <label>a set from your colony</label>
+    <time>InPlay</time>
+    <commonality>0</commonality>
+    <radio>true</radio>
+    <lines>
+      <li>Your colony brought {TOWN} its {SET}. It has not been switched off since.</li>
+      <li>Your colony's {SET} went up in {TOWN}. They learnt it one wrong knob at a time.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastPlayNewOwners</defName>
+    <label>under others' rule</label>
+    <time>InPlay</time>
+    <commonality>0</commonality>
+    <lines>
+      <li>{TOWN} came under the rule of {PERSON}.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+
+  <Phobos.Radio.PhobosTownEventDef>
+    <defName>PhobosRadio_PastPlaySetTaken</defName>
+    <label>the new owners took a radio</label>
+    <time>InPlay</time>
+    <commonality>0</commonality>
+    <radio>true</radio>
+    <lines>
+      <li>The new owners took the {SET} home with them.</li>
+      <li>The {SET} left on a cart with the new owners' mark on it. Its place by the window is still empty.</li>
+    </lines>
+  </Phobos.Radio.PhobosTownEventDef>
+</Defs>

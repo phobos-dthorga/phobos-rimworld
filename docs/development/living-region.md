@@ -1,6 +1,6 @@
 # A living region (4 Dec 2026)
 
-**Status (4 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0), not yet tested in game; [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2 is begun**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010)) is built (Radio Framework 0.201.0), not yet tested in game. **The rest of slice 2 (LR3, LR4, LR29, LR30) and everything after it is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
+**Status (5 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0), not yet tested in game; [what differs from this design](#slice-1-as-built-4-dec-2026). **Slice 2, towns with a history, is built**: what towns remember ([LR31](#what-towns-remember-lr31-built-in-radio-02010), Radio Framework 0.201.0), and how they change (LR3, LR4, LR29 and LR30, Radio Framework 0.208.0; [what differs](#slice-2-as-built-radio-02080-5-dec-2026)), not yet tested in game. **Everything after it is not built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
 feel "eventually ... and soon".
 
 **Where it came from:** while [the radio station](radio-broadcast-station.md) was being planned, the owner wrote: "I do wish to eventually setup something that works more in-tune with the games' own storytellers, so some towns might end up with VHF and UHF transceivers of their own but not HF, and other towns could have a totally
@@ -12,7 +12,7 @@ approaching completely new territory." [O]
 ## Read this first
 
 - **The idea in one line** [A]: **you know the world only through what you have built to hear and see it.** A war is tracks crossing on your scope, then a town you used to talk to that does not answer.
-- **Each town has radios of its own mix** [O], since Radio Framework 0.199.0, **and a past that explains them**, since 0.201.0.
+- **Each town has radios of its own mix** [O], since Radio Framework 0.199.0, **and a past that explains them**, since 0.201.0. **They change**, by themselves and by what you do, since 0.208.0.
 - **Towns have a kind and a size already, in the owner's game** [O, C]: "metropolis", "large town", "modern village", "vicus". All of them come from one mod, Custom Base Framework. We read it where it is installed, and have sizes of our own where it is not.
 - **Towns change hands by default where a mod does that** [O], and keep their radio, their voices and your fans. **Nothing of ours ever wipes a town off the map, not even a nuclear strike** [O]: it would cheat the player.
 - **A nuked town stays, too** [O, seen in play]: it usually passes to the owner's side or an ally's, with the ground polluted and radioactive. [Why, in the code](#what-becomes-of-a-beaten-or-a-nuked-town).
@@ -130,7 +130,7 @@ These ask `HasRadio(faction)` today [C], and each needs a look when towns differ
 
 **Cost:** nothing each tick. A town is drawn once, when first asked for (its tile, and one walk over the towns for how near the next one is), then a dictionary look-up. Once a game hour each caravan is looked at for the town it stands in; once a day the towns are walked for those that are gone. Not measured.
 
-**Left for the rest of slice 2:** no town's mix changes by itself (LR3), by trade (LR29) or by you (LR4). A town that is conquered keeps its parts, with the strength of its new owner's kit; what its voice is like then is LR30.
+**Slice 2 has since made towns change**: [as built](#slice-2-as-built-radio-02080-5-dec-2026).
 
 #### What towns remember (LR31, built in Radio 0.201.0)
 
@@ -172,6 +172,44 @@ The owner asked on 4 Dec 2026: "Before we go ahead with Slice #2, should we gene
 **Where it is**: `Services/TownPast.cs`, the game-free `Physics/TownPastRule.cs` and `Physics/TownLineRule.cs`, `PhobosTownEventDef`, and the 51 happenings in `Defs/Radio/TownPast.xml`, whose top says how a line is written.
 
 **Cost**: nothing each tick. A town's past is worked out once, from one pass over some fifty Defs a happening and one over the colony's years. Visitors and friends walk the list of towns once when they speak. Not measured.
+
+#### Slice 2 as built (Radio 0.208.0, 5 Dec 2026)
+
+The owner: "Go for the next step of the living towns ^ ^" [O]. LR3, LR4, LR29 and LR30, on top of [LR31](#what-towns-remember-lr31-built-in-radio-02010). Not yet tested in game.
+
+**Where it is:** `Services/TownHappenings.cs` (what happens, and how it is put right), `Services/TownSavings.cs` (trade, gifts, sets), `Services/TownOwners.cs` (other owners, voices), the game-free `Physics/TownChangeRule.cs`, the happenings in `Defs/Radio/TownHappenings.xml` and the prices in `TownRadios.xml`. A town is still one readable line of the save.
+
+| The design said | What was built, and why [A] |
+| --- | --- |
+| LR3: a storm takes a mast | **A part falls silent and always comes back**; it is never lost. So a town can only grow, but for what conquerors take |
+| LR3: noticed by your net | Only what the station has **heard** there before is missed, a day or two later. Enemies give no reason |
+| LR5: what is in use is never cut | A town with research or mail under way is never struck; one the colony works with is silent 7 days at most; main stations, the Empire's towns and towns set Alike do not change |
+| LR4: a set at the town, with what it does | A base station or terminal brings VHF and UHF, an HF station or manpack HF, a satellite manpack satellites. Hand-helds bring nothing |
+| LR4: talk their own hands through it | An hour's call like a neighbour's, from the call with the faction. **Neighbours with a silent town ask for a builder first** |
+| LR4: a medieval town can be given one | It is made by the industrial kit, its faction can be called from then on, and **its raiders and travellers still have none**. Silver counts there only with a purpose chosen, so an ordinary gift to a tribe is an ordinary gift |
+| LR29: a raid takes some of the savings | 30 to 60 in 100 |
+| LR29: it buys what it lacks most | What towns like it most often have, by the same odds as the first draw; then the cheaper |
+| LR30: they may whisper at night | True news of their town, about every 12 days, between 22:00 and 04:00, for 90 days. Only where a home's station hears them |
+| LR30: a conqueror may jam you or play their own programme | **Not built.** A faction with another belief already has its propaganda station, and jamming by towns belongs to [electronic warfare](electronic-warfare.md) |
+
+**The figures, all [A]:**
+
+| What | Figure |
+| --- | --- |
+| Happenings a town and year | Never 0, Seldom 0.12, **Sometimes 0.3**, Often 0.75; 5 a day in the whole world at most |
+| How likely each is | Storm 3, good year 3, burnt-out set 2, raid 1 |
+| Days to put up a mast, by people | 100: 25; 500: 16; 1,500: 9; 4,000: 4; a third less to a third more. A burnt-out set half, a raid 1.4 times |
+| Savings | 5 in 100 of a trade in the town, 2.5 with visitors, a gift whole, 0.25 silver a person and year by themselves |
+| Prices | VHF 800, UHF 900, marine VHF 900, satellite antenna 1,800, fast modem 2,200, HF 2,500, air band 4,000 |
+| Mending | 40 in 100 of the price, or an hour's talk, or 2 components and somebody at the neighbours' Construction level |
+| The voice, after a conquest | Stays 35, careful 40, gone 25 in 100. By a friendly hand: 75, 10, 15 |
+| Conquerors take the dearest set | 3 in 10, never the last |
+
+**Seen by comparing the owner once a day**, not by a patch on the game's change of owner: RimPacts lends a town to another owner for a moment while it makes the map [C]. A town that another mod takes away and puts up anew on the same ground by the same name is taken for the same town; QSL cards from it still point at the old one.
+
+**Reach is the station's own.** Whether a new set, a whisper or a silent town matters depends on what a home hears, by the same links as any call. So a mast or [a relay](radio-advice-and-relays.md#relays) is what brings more of it.
+
+**Cost:** nothing each tick. Once a day three passes over the towns (for owners, happenings and savings; an offer of something to buy is worked out only for a town that could pay for something). Once an hour a look at each town with a careful voice. One sum when a trade or a gift ends. Not measured.
 
 ### B. Traffic in the air
 
@@ -289,7 +327,7 @@ If a town is ever seen to vanish in play, that is the time to ask again, with th
 | Slice | Rows | What it gives |
 | --- | --- | --- |
 | 1. **Towns of their own** | LR1, LR2, LR5, LR28, and the list of who asks the faction | Each town has a kind, a size and a mix of radios, found out by listening. Everything the radio does today follows |
-| 2. **Towns with a history** | LR31 (built, 0.201.0), LR3, LR4, LR29, LR30 | Towns have a past, told piece by piece. Masts fall and are mended; trade and gifts buy radios; a town that is conquered still answers, differently |
+| 2. **Towns with a history** | LR31 (built, 0.201.0), LR3, LR4, LR29, LR30 (built, 0.208.0) | Towns have a past, told piece by piece. Masts fall and are mended; trade and gifts buy radios; a town that is conquered still answers, differently |
 | 3. **On the air** | Station: BR1, BR6 to BR11, BR13, BR15, BR32, BR33 | The desk's broadcast upgrade. Your people and crews listen, **and so do the towns, from the first evening**, since they are ready for it |
 | 4. **The sky** | LR6 to LR9, LR11 to LR13, LR16 | Flights on the scope and the air band, and crossfire between enemies. Together, because blips with no story would be ignored after a week |
 | 5. **The studio** | Station: BR2 to BR5, BR12, BR14, BR16 to BR23 | Rooms, gear, programmes, two hosts; callers from your own people and from towns, on what each of them has |
@@ -310,7 +348,7 @@ If a town is ever seen to vanish in play, that is the time to ask again, with th
 | Flights | Each radar look (every 30 ticks, only while a radar or the world map looks [C]) | One place worked out for each flight in the list, a dozen at most |
 | Background life | Once an hour | One draw |
 | A beat | When the storyteller picks it | One look over the factions |
-| Towns' states and savings | Once a day, and when a trade or a gift ends | One pass over the towns, a few figures each |
+| Towns' states and savings | Once a day, and when a trade or a gift ends | As built, three passes over the towns, a few figures each |
 
 It is to be measured with `scripts/perf.py` before it is called cheap, and that asks the owner first.
 
@@ -347,7 +385,7 @@ It is to be measured with `scripts/perf.py` before it is called cheap, and that 
 
 - **[O]** Being in tune with the storytellers; towns with mixes of their own; local aircraft traffic by the radar you have; missiles between enemies; the feel, and that it is wanted soon. From the answers: towns first; radios that change by events and by the player, with trade and gifts; crossfire from both sources; towns changing
   hands by default and never wiped out, not even by a nuclear strike; what becomes of a nuked town, as seen in play; the kinds of towns the mods give, as a soft tie; a past for every town, and the five points agreed for it.
-- **[A]** A record of its own; every row's shape, figure and default; finding out by listening; what is in use never being cut; light tracks; beats as world incidents; the speculative rows; the order after the first slice; how many people each kind of town has; savings towards a radio; what becomes of a conquered town's voice; what a nuked town is like on the air; no setting that wipes towns out; every happening, its words and chances; who tells and how often; one readable line a town, with no compression.
+- **[A]** A record of its own; every row's shape, figure and default; finding out by listening; what is in use never being cut; light tracks; beats as world incidents; the speculative rows; the order after the first slice; how many people each kind of town has; savings towards a radio; what becomes of a conquered town's voice; every chance, price and time of slice 2, and the two settings' defaults but that following new owners is on, which is the owner's; what a nuked town is like on the air; no setting that wipes towns out; every happening, its words and chances; who tells and how often; one readable line a town, with no compression.
 
 ## Commands to run again
 

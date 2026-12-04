@@ -418,7 +418,7 @@ public static class RadioWordOfMouth
         foreach (RadioNewsItem item in news)
             RadioLog.Add(RadioLogKind.World, "PhobosRadioWorld_WordOfMouthLine".Translate(faction.Name.Named("FACTION"), item.Text.Named("NEWS")).Resolve());
         Messages.Message(text, teller, MessageTypeDefOf.NeutralEvent, historical: false);
-        string variant = SettlementRadios.HasRadio(faction) ? "radio faction" : "no radio";
+        string variant = SettlementRadios.KeepsRadio(faction) ? "radio faction" : "no radio";
         if (Seen.Wants("radio.word-of-mouth", teller, variant)) Seen.Note("radio.word-of-mouth", teller, faction.Name + ", " + news.Count + " items", variant);
         return true;
     }

@@ -301,7 +301,7 @@ public static class RadioOverheardRaiders
         if (!worker.CanFireNow(fi.parms) || !RadarWarning.Resolve(worker, fi.parms)) return false;
         PawnsArrivalModeDef mode = fi.parms.raidArrivalMode;
         if (!mode.walkIn && mode.defName != RadarWarning.AirAssaultMode) return false;
-        if (fi.parms.faction is not { } faction || !SettlementRadios.HasRadio(faction)) return false;
+        if (fi.parms.faction is not { } faction || !SettlementRadios.KeepsRadio(faction)) return false;
         RadioRulesDef rules = RadioRulesDef.Current;
         if (rules.fieldSet == null || SettlementRadios.EndFor(rules.fieldSet) is not { } set) return false;
         float bearing = RadarWarning.BearingOf(map, faction);

@@ -22,5 +22,7 @@ public static class JointSamplesGiftPatch
         WorldPost.FromGift(pods, giveTo);
         // Radio 0.197.0 (ML28): a code book that is for them. Last, as it is used up.
         CodeBooks.FromGift(pods, giveTo);
+        // Radio 0.208.0 (docs/development/living-region.md, LR4 and LR29): what is left is a radio for them, or silver towards one. It stays in the gift.
+        TownSavings.FromGift(pods, giveTo);
     }
 }

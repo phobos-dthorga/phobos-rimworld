@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.206.0, built 5 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.208.0, built 5 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -169,6 +169,8 @@ figures are here.
 - **Towns of their own (0.199.0)**: each town has its own mix of radios, by its size, land and beliefs, and a **Radio** tab on the world map that fills in as you hear it
   ([the guide](../../docs/player-guide/radio.md#each-town-has-its-own-mix-from-01990)). **In a colony from before, the towns you have worked keep all they had.**
 - **What towns remember (0.201.0)**: each town has a past, told one thing at a time by visitors, friends on the radio, calls and your own people there, and kept on its **Radio** tab. It often says why they have the radios they have ([the guide](../../docs/player-guide/radio.md#what-a-town-remembers-from-02010)).
+- **Towns that change (0.208.0)**: masts fall and are mended, towns save up for their next radio, and your trade and gifts help them along. Bring a set to a town that lacks it, a tribal one too. A town that another mod hands to new owners still answers, differently
+  ([the guide](../../docs/player-guide/radio.md#towns-that-change-from-02080)). **Two new settings**: how often they change by themselves (Sometimes at first), and following towns that change hands (on).
 - **Code books, meetings and mailbags (0.197.0)**: write a code book at a station, carry it to a town or another home, and what goes between you is **sealed**, with red wax. A town may ask to be met half-way to trade. What is too big for the air goes **by mailbag**, with a caravan.
   **Two dangers are there if you want them, and off at first**: enemies who read plain reports, and letters that are not from whom they say ([the guide](../../docs/player-guide/radio.md#sealed-letters-false-ones-and-mailbags-from-01970)).
 - **A radar that sees over the horizon (0.200.0)**: two far sites, founded by caravans and fed by radioisotope generators, that see aircraft, pods and shuttles **17 to 100 tiles away** on one side and warn of drop and air raids **up to a day ahead**.

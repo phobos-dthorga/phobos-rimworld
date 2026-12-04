@@ -101,11 +101,12 @@ public sealed class ConvoyReachSource : IConvoyReachSource
         }
         bool Near(PlanetTile tile) => WorldPlaces.TilesApart(convoy.Tile, tile) <= rules.roadChannelTiles;
         bool Talks(Faction? faction) => faction is { IsPlayer: false } && !faction.HostileTo(Faction.OfPlayer) && SettlementRadios.HasRadio(faction);
+        // People on the road have radios where their faction keeps them, not because one town was given one.
         if (field != null)
         {
             foreach (Caravan other in Find.WorldObjects.Caravans)
             {
-                if (other == convoy || !Talks(other.Faction) || !Near(other.Tile)) continue;
+                if (other == convoy || !Talks(other.Faction) || !SettlementRadios.KeepsRadio(other.Faction) || !Near(other.Tile)) continue;
                 Hear(new RelayNode(field, other.Tile, other.LabelCap, other, SiteMetres: RelayNode.SiteOf(other.Tile)), other.LabelCap);
             }
         }

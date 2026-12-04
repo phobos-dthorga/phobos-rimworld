@@ -8,8 +8,10 @@
   <PhobosRadioTown_Heard>heard</PhobosRadioTown_Heard>
   <PhobosRadioTown_Told>they have it</PhobosRadioTown_Told>
   <PhobosRadioTown_None>they have none</PhobosRadioTown_None>
+  <PhobosRadioTown_SilentNow>silent</PhobosRadioTown_SilentNow>
   <PhobosRadioTown_NotHeard>not heard yet</PhobosRadioTown_NotHeard>
   <PhobosRadioTown_NoRadio>They keep no radio. Nobody there can hear a call or make one.</PhobosRadioTown_NoRadio>
+  <PhobosRadioTown_HintFirst>They keep no radio. Bring them a set as a gift, or sell them one, and somebody there learns to use it: a base station, an HF station or a pack set. Or choose below what your gifts are for, and they buy one from them.</PhobosRadioTown_HintFirst>
   <PhobosRadioTown_HintListen>What is not heard yet may or may not be there. It fills in as you hear them or talk with them. Friends on the radio, visitors to your home and your own caravans in their town tell you the rest.</PhobosRadioTown_HintListen>
   <PhobosRadioTown_HintAll>You know all they have.</PhobosRadioTown_HintAll>
   <PhobosRadioTown_HintNothing>They have nothing on the air at all. Only people reach them.</PhobosRadioTown_HintNothing>
@@ -26,6 +28,62 @@
   <PhobosRadioTown_SaysHas>They have on the air: {PARTS}.</PhobosRadioTown_SaysHas>
   <PhobosRadioTown_SaysReceiver>They have a receiver there, and nothing to answer with.</PhobosRadioTown_SaysReceiver>
   <PhobosRadioTown_SaysNothing>They have no radio there at all.</PhobosRadioTown_SaysNothing>
+
+  <!-- How towns change (Radio 0.208.0) -->
+  <PhobosRadioTown_Silent>Nothing from {TOWN} on {PARTS} since {DATE}. {WHY}</PhobosRadioTown_Silent>
+  <PhobosRadioTown_NobodySaysWhy>Nobody says why.</PhobosRadioTown_NobodySaysWhy>
+  <PhobosRadioTown_Back>A weak signal, and then a clear one: {TOWN} is back on {PARTS}.</PhobosRadioTown_Back>
+  <PhobosRadioTown_SilentSince>Silent since {DATE}: {PARTS}.</PhobosRadioTown_SilentSince>
+  <PhobosRadioTown_SilentUntil>Silent since {DATE}: {PARTS}. They hope to be back in about {TIME}.</PhobosRadioTown_SilentUntil>
+  <PhobosRadioTown_Saving>Saving for: {SET}, {ALONG}.</PhobosRadioTown_Saving>
+  <PhobosRadioTown_Along0>just begun</PhobosRadioTown_Along0>
+  <PhobosRadioTown_Along1>about a quarter there</PhobosRadioTown_Along1>
+  <PhobosRadioTown_Along2>about half-way</PhobosRadioTown_Along2>
+  <PhobosRadioTown_Along3>about three quarters there</PhobosRadioTown_Along3>
+  <PhobosRadioTown_Along4>nearly there</PhobosRadioTown_Along4>
+  <PhobosRadioTown_GiftSaved>{TOWN} puts your gift by for this: {SET}, {ALONG}.</PhobosRadioTown_GiftSaved>
+  <PhobosRadioTown_GiftMends>Your gift pays for the mending of {PARTS}. They hope to be back in about {TIME}.</PhobosRadioTown_GiftMends>
+  <PhobosRadioTown_CallsFirst>{TOWN} calls you first on its new {SET}. {WHAT}</PhobosRadioTown_CallsFirst>
+  <PhobosRadioTown_WordOfSet>Word comes from {TOWN}. {WHAT}</PhobosRadioTown_WordOfSet>
+  <PhobosRadioTown_FirstSet>{TOWN} has a radio. Nobody there had ever seen one, and by evening somebody had learnt to call. On the air from now on: {PARTS}.</PhobosRadioTown_FirstSet>
+  <PhobosRadioTown_SetUp>{WHAT} {TOWN} now has on the air what it had not: {PARTS}.</PhobosRadioTown_SetUp>
+  <PhobosRadioTown_AskedAbout>It is about {TOWN}, which is silent: {PARTS}. They would like to be talked through the mending.</PhobosRadioTown_AskedAbout>
+  <PhobosRadioTown_TalkedThrough>{COLONIST} talked the people of {TOWN} through the mending, bolt by bolt. They expect to be back on {PARTS} by tomorrow.</PhobosRadioTown_TalkedThrough>
+  <PhobosRadioTown_MendedBy>{COLONIST} mended the radio in {TOWN}. They are back on {PARTS}.</PhobosRadioTown_MendedBy>
+  <PhobosRadioTown_Mend>Mend it</PhobosRadioTown_Mend>
+  <PhobosRadioTown_MendWho>{COLONIST} mends it</PhobosRadioTown_MendWho>
+  <PhobosRadioTown_MendTip>Somebody of yours who is in the town puts right all that is silent there. It takes {COUNT} of the caravan's components, and earns up to {GOODWILL} goodwill.</PhobosRadioTown_MendTip>
+  <PhobosRadioTown_MendNobodyThere>No caravan of yours is in {TOWN}.</PhobosRadioTown_MendNobodyThere>
+  <PhobosRadioTown_MendNoSkill>Nobody in the caravan is good enough at {SKILL}. It takes {LEVEL}.</PhobosRadioTown_MendNoSkill>
+  <PhobosRadioTown_MendShort>The caravan has too few. It takes {COUNT}: {THING}.</PhobosRadioTown_MendShort>
+  <PhobosRadioTown_GiftsFor>Gifts are for: {WHAT}</PhobosRadioTown_GiftsFor>
+  <PhobosRadioTown_GiftsForAnything>as they choose</PhobosRadioTown_GiftsForAnything>
+  <PhobosRadioTown_GiftsForTip>What your gifts to this town go towards. A gift counts for all it is worth, and a little of every trade counts too. Once you have helped, the town saves for what you choose here.</PhobosRadioTown_GiftsForTip>
+  <PhobosRadioTown_NewOwners>{TOWN} is now under the rule of {FACTION}.</PhobosRadioTown_NewOwners>
+  <PhobosRadioTown_NewOwnersHostile>They are your enemies, and the town will not answer you.</PhobosRadioTown_NewOwnersHostile>
+  <PhobosRadioTown_NewOwnersTalk>The town can still be called.</PhobosRadioTown_NewOwnersTalk>
+  <PhobosRadioTown_VoiceStays>{COLONIST} calls {TOWN}, and {NAME} answers as always. The flag over the door is another, and the kettle is the same.</PhobosRadioTown_VoiceStays>
+  <PhobosRadioTown_VoiceCareful>{COLONIST} calls {TOWN}. It is still {NAME} who answers, choosing every word. Somebody else is in the room. At night they may speak more freely.</PhobosRadioTown_VoiceCareful>
+  <PhobosRadioTown_VoiceGone>{COLONIST} calls {TOWN}, and a stranger answers. Nobody there will say where {NAME} went.</PhobosRadioTown_VoiceGone>
+  <PhobosRadioTown_Whisper>In the small hours {LISTENER} hears a whisper under the noise: {NAME}, from {TOWN}. {WHAT}</PhobosRadioTown_Whisper>
+  <PhobosRadioCall_MendTown>Talk them through mending the radio in {TOWN}: {PARTS} (an hour, up to {GOODWILL} goodwill)</PhobosRadioCall_MendTown>
+  <PhobosRadioCall_MendTownWho>{COLONIST} talks them through mending the radio in {TOWN}: {PARTS} (an hour, up to {GOODWILL} goodwill)</PhobosRadioCall_MendTownWho>
+  <PhobosRadio_SettingTownChanges>How often towns' radios change by themselves</PhobosRadio_SettingTownChanges>
+  <PhobosRadio_SettingTownChangesDesc>Storms take masts, sets burn out, raiders silence a town, and a good year brings a town nearer to its next radio. You are told when a town you have heard falls silent, and when it is back.
+
+Nothing is lost for good. A town you work with is silent for a week at most, and one with your research or mail under way never is. A gift, an hour on the radio or a visit puts it right sooner. Your own trade and gifts help towns along whatever you choose here.</PhobosRadio_SettingTownChangesDesc>
+  <PhobosRadio_TownChangingNever>Never</PhobosRadio_TownChangingNever>
+  <PhobosRadio_TownChangingNeverDesc>Only what you trade and give changes a town.</PhobosRadio_TownChangingNeverDesc>
+  <PhobosRadio_TownChangingSeldom>Seldom</PhobosRadio_TownChangingSeldom>
+  <PhobosRadio_TownChangingSeldomDesc>Something happens in each town about once in eight years.</PhobosRadio_TownChangingSeldomDesc>
+  <PhobosRadio_TownChangingSometimes>Sometimes</PhobosRadio_TownChangingSometimes>
+  <PhobosRadio_TownChangingSometimesDesc>About once in three years. With thirty towns around you, something happens near you every week or so.</PhobosRadio_TownChangingSometimesDesc>
+  <PhobosRadio_TownChangingOften>Often</PhobosRadio_TownChangingOften>
+  <PhobosRadio_TownChangingOftenDesc>Most years, in every town.</PhobosRadio_TownChangingOftenDesc>
+  <PhobosRadio_SettingFollowTownOwners>Follow towns that change hands</PhobosRadio_SettingFollowTownOwners>
+  <PhobosRadio_SettingFollowTownOwnersDesc>Where another mod lets factions conquer each other's towns, you hear of it on the air. The set and the people stay, but new owners may take the best radio home, and the voice you knew may be as open as before, careful, or gone.
+
+This only tells what happened: nothing here hands a town over. While it is off, a town simply has its new owner.</PhobosRadio_SettingFollowTownOwnersDesc>
   <PhobosRadio_SettingTownRadioMix>How much towns' radios differ</PhobosRadio_SettingTownRadioMix>
   <PhobosRadio_SettingTownRadioMixDesc>Whether each town has radios of its own: one only VHF, another HF and no VHF, a harbour marine VHF, a small village perhaps only a receiver. Its size, its land, its neighbours and its beliefs decide, and the same town always gives the same answer.\n\nA faction's main town always has everything, and the Empire's towns are always alike. Changing this in a colony never takes away a link in use: towns you have worked, written to or shared research with keep what they had.</PhobosRadio_SettingTownRadioMixDesc>
   <PhobosRadio_TownMixingAlike>Alike</PhobosRadio_TownMixingAlike>
