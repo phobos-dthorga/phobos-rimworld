@@ -24,6 +24,14 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.202.1] - 2026-12-05 - Draft
+
+A joke of the owner's. Not yet tested in game (row 1596 shows such letters). **No setting is new or changed.**
+
+### Added
+
+- **Now and then a town that complains of the radar's noise has a child who knows what it is.** About one such letter in eleven.
+
 ## [0.202.0] - 2026-12-05 - Draft
 
 The over-the-horizon radar is heard on HF: slice 3 of 5, on the owner's word. Every figure is authored. Not yet tested in game (rows 1591 to 1599). **One setting is new: Over-the-horizon radar fills HF with noise, on.**

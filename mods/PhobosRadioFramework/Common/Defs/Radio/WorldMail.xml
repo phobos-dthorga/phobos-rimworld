@@ -420,6 +420,8 @@
         <li>noise(topic==loud)->There is something on [band] that goes like a stick along a fence, twelve times a second, day and night. Our beam says [side]. Everybody says you.</li>
         <li>noise(topic==loud)->Since some days nobody here can work [band]. It sounds like a very large insect with a grudge, and it comes from the [side].</li>
         <li>noise(topic==loud)->Our operator has taken off the headphones and put them in a drawer. It is the buzzing on [band], from the [side], and we are told it is a radar of yours.</li>
+        <!-- Seldom (Radio 0.202.1): the owner's and their former partner's own joke. -->
+        <li>noise(topic==loud,p=0.3)->There is a noise on [band], from the [side], day and night. Our youngest has listened to it with great care, and is quite sure that it is a turkey. We have not had the heart to correct her. The rest of us think that it is a radar of yours.</li>
         <li>meaning(topic==loud)->We have people far away whom we hear only there. Could it go somewhere else?</li>
         <li>meaning(topic==loud)->I am sure it does something clever. Could it do it on a frequency that nobody uses?</li>
         <li>meaning(topic==loud)->[who] has threatened to send dots back at it until it goes away. I would like to say that I have stopped them.</li>
