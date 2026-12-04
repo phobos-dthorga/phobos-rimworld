@@ -71,7 +71,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [Parachute airdrops](airdrop.md) (25 Nov 2026): people, cargo and vehicles by parachute on the wind; the vehicle hold; the C-17's study. Built, untested.
 - [The Chinook and Caracal](transport-helicopters.md) (1 Dec 2026): two transport helicopters in the fold; real engines, hooks, bills. Built, untested.
 - [The C-27J Spartan](vehicle-c27j.md) (26 Nov 2026): our first aeroplane: a vehicle hold, drops, LAPES and four fits. Designed.
-- [Working boats](working-boats.md) (3 Dec 2026): waves that decide, finds at sea, salvage, passage, harbours, the large workboat, WB1 to WB44. Design only.
+- [Working boats](working-boats.md) (3 Dec 2026): waves, finds, salvage, passage, harbours, a large workboat. Slice 1's sums built, the rest design.
 - [The world map and the cab](vehicle-world-map-design.md) (8 Nov 2026): caravans, cab climate, booster packs, ground and cab moods. Built.
 - [Real figures for named vehicles](vehicle-real-figures-design.md) (8 Nov 2026): power, weights, gearboxes; kerb mass; class by empty mass. Built.
 

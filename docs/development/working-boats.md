@@ -1,7 +1,8 @@
 # Working boats: the sea as a place to go and a trade (3 Dec 2026)
 
-**Status (3 Dec 2026):** design only. The owner answered all seventeen cards the same day ([below](#cards-for-the-owner)), and the record follows those
-answers. Each slice waits for the owner's word. Nothing here is tested in game.
+**Status (4 Dec 2026):** slice 1, the harbour, has the owner's go. **Built, as tested sums with nothing in the game yet:** the wind and waves at any place and hour
+(`SeaRule`, WB1), what a boat can take and how the sea slows her (`SeakeepingRule`, WB2), and where her goods are put down (`QuaysideRule`, WB45). Its pictures are bought and wait
+for the owner's picks. The rest of slice 1 follows a Trawler trip in the owner's game. Everything else is design only. Nothing here is tested in game.
 
 **Where it came from:** the agent's suggestion of 3 Dec 2026, to which the owner said yes: "Working boats, on the surface rather than submarines. Think ferries,
 a small cargo coaster, a salvage tug, harbours, lighthouses and marine radio. Weather and waves would matter, and you'd never quite know what you'd find out
@@ -132,8 +133,8 @@ shore** [code].
 
 1. **Wind** comes from a smooth random pattern over the globe that moves with time, so a storm **travels**, has an edge, and passes. It blows harder in the
    middle latitudes and in winter, and less near the equator [C].
-2. **Waves** follow the wind late. The rule reads the wind now, 6 hours and 12 hours ago, and uses the common open-sea formula: wave height in metres is about
-   0.21 x wind² / 9.8, with the wind in metres a second [C: the Pierson-Moskowitz form, **to be sourced before building**]. Ten metres a second gives about 2 m.
+2. **Waves** follow the wind late. The rule reads the wind now, 6 hours ago and 12 hours ago, and uses the common open-sea formula: wave height in metres is
+   0.22 x wind² / 9.81, with the wind in metres a second, 10 m up [S: Pierson and Moskowitz, 1964, in Stewart's textbook]. Ten metres a second gives about 2.2 m.
 3. **Shelter**: a tile with land next to it on the side the wind comes from has half the waves. Hugging the coast becomes a real choice. A **lake** never passes
    1.25 m.
 4. **Nothing is saved, and nothing runs when nobody is at sea.** The same question always has the same answer.
@@ -344,6 +345,53 @@ in 15 to 30 days; and **cargo contracts from WB19**, so that there is work to sa
 **What it does not need:** finds, storms that harm, a lighthouse, a boat of ours, or a town's harbour: boats already arrive and trade at any coastal town. **How
 far a jetty reaches:** as far as the shallows do, with the game's own bridges. That is enough, since a berth in the shallows takes the largest hull. **Seats
 decide the ferry:** the Trawler takes **one** passenger, so people as a trade wait for our own boats (WB29, WB30).
+
+### Three posts and three boards (WB46, WB47)
+
+**The owner, 4 Dec 2026**, shown three styles of mooring post and three of harbour board: "Can all three be worked-out as possible options for the player to choose from? Maybe even
+as building upgrades?", and of the board, "Upgrades again here too? XD". So both are one building each, with two upgrades, through D'thorga Framework's own building upgrades
+(`PhobosBuildingUpgradeDef`): a mechanic fits them, half the materials come back, and the window shows the new picture before anything is paid. Each changes the whole picture, and
+**each does something**, so the picture and the upgrade agree. The abilities, costs and figures are [A].
+
+| # | Step | Picture | What it gives |
+| --- | --- | --- | --- |
+| WB46 | **The mooring post**, as built | A weathered timber pile, with a rope fender | Holds a hull of up to 5 cells long (the Dinghy, the Trawler). Cheap, and needs no research |
+| WB46 | **Cast-iron bollard** | A squat iron bollard on a timber base, with old tyres as fenders | Hulls of up to 11 cells. Loading beside it is quicker: there is something to swing a sling from |
+| WB46 | **Steel bollards and services** | Two steel bollards and a service box, with a rubber fender | Any hull, the 25-cell workboat included; **shore power, water and fuel** from our leads and pipes |
+| WB47 | **The harbour board**, as built | A chalkboard in a roofed case, with a barometer and a tide clock | The sea now, each boat's limit, who is out and when they are due; the next 12 hours, roughly |
+| WB47 | **Signal mast** | A white mast with a crossarm over the board. A black cone or ball is hoisted on it when the sea gets up (drawn by code, only while it is true) | The next 24 hours. **Seen by everyone on the map, and by a boat at sea within two tiles**: they know before they leave or come in |
+| WB47 | **Powered display** | A weatherproof cabinet with a lit screen and a wind gauge. Needs power | The next two days, and a letter when a boat is late. Without power it reads as the board it was |
+
+**The fender comes with its post** and is drawn on whichever side the berth lies. **A player who likes the timber pile keeps it**: no upgrade is ever needed for the boats there are.
+
+### Beside mods that change water (WB45)
+
+**The owner, 4 Dec 2026:** "you'll need to make it work with a few of my mods too that add/change behaviour of water and waves in my game (as a soft-dependency because these are
+semi-popular with the community too). Like, at least one of them cause objects that are placed/floating in water to wash up onto the shoreline with the waves." And after the code was read:
+"It still might be worthwhile to program defensively though."
+
+All 389 active mods were searched for water in their descriptions and code. Four matter: **RimWorld: Waves** and **RimWorld: Living Waters** (both Patrick Schwarzer) change what happens in water;
+**Quiet Wonders** and **Endless Horizon** only draw. No public source was found for the first two, so their 1.7 builds of 27 and 25 Nov 2026 were decompiled and read [code].
+
+| What they do | How | What it means for us |
+| --- | --- | --- |
+| **Loose goods drift** | Waves: in the sea, each thing of 30 kg or less, and any body, is moved a cell shorewards about every 11 game minutes (6 chances in 10). Living Waters: down a river faster, stranding on a bank or handed to the sea; and to the bank in a deep lake | **Never moved:** anything heavier, anything in storage, anything on a bridge, every building, **every vehicle**. So a jetty is safe ground |
+| **Helpless people drift** | Waves: the same, for anyone downed in the sea | Somebody in the water comes ashore by themselves in time (WB42) |
+| **Deep water can be walked on** | Waves: while swimming is on, it costs as much as deep mud | **The one clash.** Vehicle Framework puts a vehicle's cargo on any cell beside it that can be walked on. **With Waves, a boat's cargo may be put into the sea** |
+| **Raiders may swim** | A setting of Waves, off as it comes. **On in the owner's game** | A harbour has an open side. Nothing of ours assumes water keeps anyone out |
+| **Swimmers tire, chill and drown** | A setting of Waves, on as it comes. **Off in the owner's game** | On a map our water clock (WB42) follows that setting: a player who switched it off has said so. To be asked again with slice 2b |
+| **Surf follows the wind** | Both read the map's own wind | So can our board, for the water in front of it ([below](#limits-and-unknowns)) |
+| **Boats are left alone** | Both ask whether a pawn is Vehicle Framework's and skip it. Waves carries a test of its own that a boat lies still for 1,800 ticks | Nothing to do now |
+
+**The rules that follow, each written to hold for any water mod, and for what these two become:**
+
+1. **Ask what the cell is, never which mod is there.** Walkable, water, deep, bridged: read off the map at that moment.
+2. **Goods and people from a moored boat go on the jetty or dry land first, then the shallows, never the deep** (`QuaysideRule`, built and tested). With no such cell in reach they stay aboard, and she says why.
+3. **A mooring is a promise.** A moored boat found off her berth with no crew sailing her is put back, if the berth is clear. Nothing known moves one today.
+4. **Nothing of ours that must stay in the water is a light loose thing.** A raft or planks (WB41) are a building or a vehicle, so nobody's current takes them unless we mean it to.
+5. **No second drift.** Cargo thrown overboard on a map is left to whatever water mod is there; with none, it lies where it fell.
+6. **Waves' published doors are used where they say more than a guess**: staying afloat in a jacket (`AddKeepsAfloat`), warm suits (`Waves_WaterInsulation`), work in the water (`WavesWaterJob`). That is slice 2b, in an assembly of its own that
+   loads only with Waves. A door that is missing or throws means our own rule, with one line in the log.
 
 ## Part seven: lights and voices (WB20 to WB24)
 
@@ -669,7 +717,7 @@ order, for the owner to revise.
 
 | Slice | Rows | Why here |
 | --- | --- | --- |
-| **1. Harbour and jetty** | WB16, WB17, WB32, with WB1 whole, WB2's reading and slowing, WB3, and cargo from WB19 | [O]. A waterfront on the boats there are, safe landings elsewhere, work to sail for, and the sea to look at. **Nothing here can harm a boat** |
+| **1. Harbour and jetty** | WB16, WB17, WB32, WB45, WB46, WB47, with WB1 whole, WB2's reading and slowing, WB3, and cargo from WB19 | [O]. A waterfront on the boats there are, safe landings elsewhere, work to sail for, and the sea to look at. **Nothing here can harm a boat** |
 | **2a. Passage, and what is out there** | WB18, WB4 (the first seven finds), WB5, WB9, WB12, WB24 | [O] for passage. The adventure, with adrift and being fetched as its gentlest trouble |
 | **2b. The sea's danger** | WB8, WB10, WB11, WB40, WB41, WB42, WB43 | **On from the start** [O], so the chain arrives whole, in one go |
 | **3. The large workboat** | **Two measurements first** (below), then WB29, WB31, WB36, WB13, WB14, and WB34 with the workshop, the sick bay and the rescue store | **The hero, as early as she has a sea to work in.** With her rooms closed she is complete. Towing and rescue are her first trades |
@@ -695,7 +743,7 @@ All in the world, so bought, one card each ([paid rules](paid-image-generation-r
 
 | Slice | Pictures |
 | --- | --- |
-| 1 | **The mooring post and fenders; the harbour board.** A small world-map icon for a moored boat |
+| 1 | **Three mooring posts, their three fenders, three harbour boards**: bought on 4 Dec 2026 (`assets/phobos-vehicles/requests/harbour-paid.json`). The signal mast's cone and ball are drawn by script. A small world-map icon for a moored boat waits for a local night run |
 | 2a, 2b | Small icons: adrift, a find, passage, a raft. **The life raft and floating planks**, seen on a map |
 | 3 | **The large workboat** (below). The workshop, sick bay and rescue containers |
 | 4 | The laboratory and radio containers; furniture for her rooms only where the game has none that fits |
@@ -742,6 +790,15 @@ the list is final.
 | 16 | Which ships to try in a test colony, so we know how a hull her size behaves? You would subscribe to them for the test only | **Ocean Expansion's pontoon (16 by 16) and Map Vehicles' Pantodon (7 by 19)**: one above her size, one long and narrow, both ordinary boats to Vehicle Framework · The steel warship of the mod you named: about three times her area, so a hard test; whether it is steered about a map was not read · Neither: a plain hull of ours, for one measurement, never published | **A plain hull of ours**, for one measurement, never published |
 | 17 | When somebody also plays with Ocean Expansion | **Our finds stay choices in a window, a little rarer; maps at sea are left to it, and ours (WB7) is made last or never** · Our finds and its finds both at full rate · Our finds switch themselves off; the waves, harbour, towing and rescue stay | **Share the sea** (the lean): our finds stay, a little rarer; maps at sea are left to Ocean Expansion, and ours are made last or never |
 
+**Four more, answered on 4 Dec 2026**, when the owner asked for the next cards:
+
+| # | Question | Options | Answer |
+| --- | --- | --- | --- |
+| 18 | How should slice 1 start? | **The sea's sums now, the rest once a Trawler trip shows boats really sail** · The whole slice now, without waiting · After the radio work in hand · Not yet | **"Sea sums now, then the rest"**, and it must work with the owner's water and wave mods, [as soft dependencies](#beside-mods-that-change-water-wb45) |
+| 19 | What does the mooring post look like? | **Cast-iron bollard with tyres** · Timber pile with rope · Modern steel with rubber | **All three**, "maybe even as building upgrades" ([WB46](#three-posts-and-three-boards-wb46-wb47)) |
+| 20 | What does the harbour board look like? | **Chalkboard in a case** · Signal mast and board · Powered screen | **"Upgrades again here too? XD"** (WB47) |
+| 21 | May slice 1's pictures be bought? | **Up to US$2** · Up to US$5 · Show the prompts first · No pictures yet | **Up to US$5** |
+
 ## Limits and unknowns
 
 | Unknown | What it touches |
@@ -751,7 +808,7 @@ the list is final.
 | **The other sea mods** | Ocean Expansion and Vehicle Map Framework were read in source and Defs; Ocean Overhaul and its vehicles only on their pages, with 50 of 166 comments of the first. **None was played.** They change weekly: look again before slices 2a and 3 |
 | **Only one coast was measured**, the owner's current map | What fits elsewhere was reckoned by scaling. Many colonies have no coast at all, and will meet this through passage, rivers and the radio |
 | **Turning a long hull in a harbour, boarding from a jetty, a floating holder on deep water** | Read or reasoned, never tried |
-| **How Waves and our sinking meet** | Planned from Waves' published API and Defs. Its author has not been asked, and its swimming was not tried with a boat's crew |
+| **How Waves and our sinking meet** | Planned from Waves' published API, its Defs and, on 4 Dec 2026, its decompiled 1.7 build. Its author has not been asked, and its swimming was not tried with a boat's crew. **Cargo put into the sea with Waves active** is read from both mods' code, not seen |
 | **Boats that cannot move since Vehicle Framework's November update** | One person's report, about another mod's ships. It matters before anything here is worth building. Vehicle Framework's own comments cannot be read by visitors |
 | **Somebody rescued needs a seat** | Vehicle Framework refuses to form a caravan with people unseated [code]; what it does with one who joins a boat at sea was not read |
 | **Aircraft over water** | Whether a helicopter of ours could lift people from a boat at sea was not read. A fine rescue, not promised |
@@ -763,6 +820,7 @@ the list is final.
 | For | Source |
 | --- | --- |
 | The sea and boats | **NOAA, National Centers for Environmental Information**, [World Ocean Database, sea state (WMO code 3700)](https://www.nodc.noaa.gov/OC5/WOD/CODES/s_18_sea_state.html): names and heights [S]. |
+| The sea and boats | **R. H. Stewart, Texas A&M University**, *Introduction to Physical Oceanography*, [section 16.4, ocean-wave spectra](https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Physical_Oceanography_(Stewart)/16:_Ocean_Waves/16.4:_Ocean-Wave_Spectra): the height of a fully developed sea, 0.21 U²/g with the wind at 19.5 m or 0.22 U²/g at 10 m, after **W. J. Pierson and L. Moskowitz**, 1964 [S]. That a sea forgets its wind in 12 hours is ours [A]. |
 | The sea and boats | **European Union, Directive 2013/53/EU**, [Annex I, part A](https://www.legislation.gov.uk/eudr/2013/53/annex/I/division/A/2020-01-31) (as kept on legislation.gov.uk): the design categories; stability, load, life raft stowage, strong points for anchoring, mooring and towing [S]. |
 | The sea and boats | **National Weather Service**, [marine warning definitions](https://www.weather.gov/marine/cwd): small craft advisory, gale, storm [S]; [the Beaufort scale](https://www.weather.gov/mfl/beaufort): winds and how the sea looks [S]. |
 | The sea and boats | **A. Allen and J. Plourde, US Coast Guard Research and Development Center**, [*Review of Leeway: Field Experiments and Implementation*](https://apps.dtic.mil/sti/pdfs/ADA366414.pdf), CG-D-08-99, April 1999, and the Coast Guard's leeway field tests: a fishing vessel's 4% of the wind came from a 1994 test off Florida, seen in a search summary only, so **which report holds the figure must be checked** [S, summary]. |
@@ -774,6 +832,6 @@ the list is final.
 | Cold water, and the people in it | **Transport Canada**, *Survival in Cold Waters* (TP 13822, 2003), [chapter 1](https://bac-lac.wayback.archive-it.org/web/20061209225100/http:/www.tc.gc.ca/MarineSafety/tp/Tp13822/chapter-1.htm) and [chapter 2](https://bac-lac.wayback.archive-it.org/web/20061209225100/http:/www.tc.gc.ca/marinesafety/TP/Tp13822/chapter-2.htm), as kept by Library and Archives Canada: the four stages, the times at 5, 10 and 15 °C, deaths after rescue, and Wallingford and others' 889 metres as cited there [S]. The clocks for suits, rafts and the dark are ours. |
 | Cold water, and the people in it | **M. Ducharme and D. Lounsbury**, 2007, on self-rescue by swimming, through a [Government of Canada notice](https://www.canada.ca/en/news/archive/2007/06/to-swim-not-swim-safety-cold-water-that-is-question.html): decide early and keep to it [S, summary]. |
 | Working ships | **CSIRO, Marine National Facility**, [RV Investigator's specifications](https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator/Specifications): size, berths, winches, stern frame, weather radar [S]; up to 12 container laboratories [S, summary]. |
-| Code, summarised in our own words | **RimWorld 1.7** (Ludeon Studios): `MapGenUtility`, `StorytellerComp_CategoryIndividualMTBByBiome`, `TileMutatorWorker_Harbor`, `WaterBodyTracker`, `FishingUtility`, the Ocean and Lake biomes, the river Defs. **RimWorld: Waves** (Patrick Schwarzer): its published API page, Defs and texts. |
+| Code, summarised in our own words | **RimWorld 1.7** (Ludeon Studios): `MapGenUtility`, `StorytellerComp_CategoryIndividualMTBByBiome`, `TileMutatorWorker_Harbor`, `WaterBodyTracker`, `FishingUtility`, the Ocean and Lake biomes, the river Defs. **RimWorld: Waves** 1.5.1 and **RimWorld: Living Waters** 1.5.0 (Patrick Schwarzer): their published API pages, Defs and texts, and their 1.7 assemblies (`Swimming`, `RiverDrift`, `WavesVehicleCheck`). |
 | Code, summarised in our own words | **Vehicle Framework** (Smash Phil), published source of 17 Nov 2026: `Ext_Vehicles.CoastalTravel`, `WorldVehiclePathGrid`, `EnterMapUtilityVehicles`, `Patch_CaravanHandling`, `StashedVehicle`, `FeatureFlags`, `VehiclePawn_Health`, `VehiclePawn_Handlers`, `HealthHelper`, `PathFinderManager`, `SumTableCostProvider`, `VehiclePathFollower`, `VehiclePositionManager`, `RegionSourceNormal`, `MapGridOwners`. |
 | Code, summarised in our own words | **Vehicle Map Framework** (OELS), published source of 3 Dec 2026: `VehiclePawnWithMap`, `UniqueVehicleUtility`, its patches and settings; **Map Vehicles** and **Map Vehicles - Ocean Expansion** (the same author), Defs and source of 1 Dec 2026. CC BY-NC-SA 4.0: read to understand, nothing copied. |

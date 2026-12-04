@@ -16,6 +16,10 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+### For modders
+
+- **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
+
 ## [0.442.2] - 2026-12-04 - Draft
 
 One of the game's own slow spots, put right for the game and every mod at once. Nothing in play changes but the time taken. Not yet tested in game, and not yet measured there. **One setting is new.**

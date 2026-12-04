@@ -1,0 +1,227 @@
+[
+ {
+  "name": "harbour-post-iron",
+  "title": "Mooring post: cast-iron bollard",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Mast.png",
+    "role": "our approved radio mast from the same game: match its camera, outline weight, shading and finish; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the mooring post with its first upgrade (docs/development/working-boats.md, WB16, WB32 and WB45 to WB47)",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/PostIron.png",
+   "size": "a 1 by 1 building drawn about 1.3 cells wide and tall, 160 px or so; requested at 1024",
+   "why": "stands in the game world, so the paid service; the owner's cards of 4 Dec 2026: all three styles of each as upgrades, up to US$5"
+  },
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, exactly as Image 1 is drawn and as the game RimWorld draws its standing lamps and signs: the object stands upright, its foot at the BOTTOM of the canvas and its top towards the TOP, facing us squarely. No isometric angle, no tilt, left and right symmetrical in view.\n\nCreate an ORIGINAL game building sprite of a heavy cast-iron harbour bollard. Image 1 is our approved mast from the same game: match its camera, outline weight, shading and finish only; draw a completely different object.\n\nSquare canvas, plain pure white background, the object centred and filling about 88 percent of it. A squat, thick, waisted iron bollard: a broad round mushroom head, a narrower neck and a wide round flange bolted down with six large bolts to a square weathered timber base. Three fat turns of pale manila rope are wound round the neck, with one short neat coil lying on the base at the right. Black-painted iron, worn to dull grey on the rim of the head, a little rust brown at the bolts.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals, birds or boats. No water, planks, ground or shadow outside the object."
+ },
+ {
+  "name": "harbour-post-timber",
+  "title": "Mooring post: timber pile",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Mast.png",
+    "role": "our approved radio mast from the same game: match its camera, outline weight, shading and finish; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the mooring post as first built (docs/development/working-boats.md, WB16, WB32 and WB45 to WB47)",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/PostTimber.png",
+   "size": "a 1 by 1 building drawn about 1.3 cells wide and tall, 160 px or so; requested at 1024",
+   "why": "stands in the game world, so the paid service; the owner's cards of 4 Dec 2026: all three styles of each as upgrades, up to US$5"
+  },
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, exactly as Image 1 is drawn and as the game RimWorld draws its standing lamps and signs: the object stands upright, its foot at the BOTTOM of the canvas and its top towards the TOP, facing us squarely. No isometric angle, no tilt, left and right symmetrical in view.\n\nCreate an ORIGINAL game building sprite of a thick weathered timber mooring pile. Image 1 is our approved mast from the same game: match its camera, outline weight, shading and finish only; draw a completely different object.\n\nSquare canvas, plain pure white background, the object centred and filling about 88 percent of it. One very thick, short, round wooden post, silver-grey and brown with age, its flat top showing the cut end of the trunk with a few rings and one split; one broad dark iron band round it just under the top; three turns of pale rope round its middle with a short loose end; at its foot two short diagonal timber braces, left and right, each pinned with one iron bolt.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals, birds or boats. No water, planks, ground or shadow outside the object."
+ },
+ {
+  "name": "harbour-post-steel",
+  "title": "Mooring post: modern steel double bollard",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Mast.png",
+    "role": "our approved radio mast from the same game: match its camera, outline weight, shading and finish; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the mooring post with its second upgrade (docs/development/working-boats.md, WB16, WB32 and WB45 to WB47)",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/PostSteel.png",
+   "size": "a 1 by 1 building drawn about 1.3 cells wide and tall, 160 px or so; requested at 1024",
+   "why": "stands in the game world, so the paid service; the owner's cards of 4 Dec 2026: all three styles of each as upgrades, up to US$5"
+  },
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, exactly as Image 1 is drawn and as the game RimWorld draws its standing lamps and signs: the object stands upright, its foot at the BOTTOM of the canvas and its top towards the TOP, facing us squarely. No isometric angle, no tilt, left and right symmetrical in view.\n\nCreate an ORIGINAL game building sprite of a modern steel double bollard with a service pedestal. Image 1 is our approved mast from the same game: match its camera, outline weight, shading and finish only; draw a completely different object.\n\nSquare canvas, plain pure white background, the object centred and filling about 88 percent of it. Two short thick round steel posts side by side on one heavy rectangular steel base plate with large bolts, each post with a flat wider cap. Between and just behind them stands a slim upright service box a little taller than the posts, with a covered power socket and one hose coupling on its front. Paint: grey-blue steel, with one muted orange band round each post and a muted orange lid on the service box; base plate bare dark steel.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals, birds or boats. No water, planks, ground or shadow outside the object."
+ },
+ {
+  "name": "harbour-fender-timber",
+  "title": "Fender for the timber pile: rope",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1536,
+  "height": 512,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Stations/PartsBench.png",
+    "role": "our approved vehicle parts bench from the same game, seen from straight above: match its camera, outline weight, shading and finish; do not copy its shape or contents"
+   }
+  ],
+  "art_plan": {
+   "item": "the fender drawn on the berth side of a timber pile (docs/development/working-boats.md, WB16, WB32 and WB45 to WB47)",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/FenderTimber.png",
+   "size": "one cell of a jetty's edge, drawn about 1 by 0.33 cells and turned to any side by code; requested at 1536 by 512",
+   "why": "stands in the game world, so the paid service; the owner's cards of 4 Dec 2026: all three styles of each as upgrades, up to US$5"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite of a rope boat fender hanging along the edge of a jetty, seen from straight above. Image 1 is our approved bench from the same game: match its camera, outline weight, shading and finish only; draw a completely different object.\n\nWide canvas, plain pure white background, the object filling about 92 percent of the width and 70 percent of the height. One long fat sausage of thick plaited pale brown rope lying horizontally, its plaits large and clear, its ends rounded, held by two short dark ropes that run straight up from it to the top edge of the object, where each ends in a small iron ring.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals, birds or boats. No water, planks, ground or shadow outside the object."
+ },
+ {
+  "name": "harbour-fender-iron",
+  "title": "Fender for the cast-iron bollard: old tyres",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1536,
+  "height": 512,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Stations/PartsBench.png",
+    "role": "our approved vehicle parts bench from the same game, seen from straight above: match its camera, outline weight, shading and finish; do not copy its shape or contents"
+   }
+  ],
+  "art_plan": {
+   "item": "the fender drawn on the berth side of a cast-iron bollard (docs/development/working-boats.md, WB16, WB32 and WB45 to WB47)",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/FenderIron.png",
+   "size": "one cell of a jetty's edge, drawn about 1 by 0.33 cells and turned to any side by code; requested at 1536 by 512",
+   "why": "stands in the game world, so the paid service; the owner's cards of 4 Dec 2026: all three styles of each as upgrades, up to US$5"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite of old tyres hung as boat fenders along the edge of a jetty, seen from straight above. Image 1 is our approved bench from the same game: match its camera, outline weight, shading and finish only; draw a completely different object.\n\nWide canvas, plain pure white background, the object filling about 92 percent of the width and 70 percent of the height. THREE worn black truck tyres hang side by side against a wall, so from straight above we see only their tread from the top: three equal wide rounded black blocks in a row, each with large simple tread grooves across it and a scuffed grey middle. One short thick chain runs up from each to the top edge of the object.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals, birds or boats. No water, planks, ground or shadow outside the object."
+ },
+ {
+  "name": "harbour-fender-steel",
+  "title": "Fender for the steel bollards: rubber",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1536,
+  "height": 512,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Stations/PartsBench.png",
+    "role": "our approved vehicle parts bench from the same game, seen from straight above: match its camera, outline weight, shading and finish; do not copy its shape or contents"
+   }
+  ],
+  "art_plan": {
+   "item": "the fender drawn on the berth side of the steel bollards (docs/development/working-boats.md, WB16, WB32 and WB45 to WB47)",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/FenderSteel.png",
+   "size": "one cell of a jetty's edge, drawn about 1 by 0.33 cells and turned to any side by code; requested at 1536 by 512",
+   "why": "stands in the game world, so the paid service; the owner's cards of 4 Dec 2026: all three styles of each as upgrades, up to US$5"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game sprite of a modern dock fender along the edge of a jetty, seen from straight above. Image 1 is our approved bench from the same game: match its camera, outline weight, shading and finish only; draw a completely different object.\n\nWide canvas, plain pure white background, the object filling about 92 percent of the width and 70 percent of the height. One long smooth black rubber block with rounded corners along the bottom, and behind it, along the top, a narrow grey-blue steel backing beam of the same length with five evenly spaced bolts and a short muted orange patch at each end.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals, birds or boats. No water, planks, ground or shadow outside the object."
+ },
+ {
+  "name": "harbour-board-chalk",
+  "title": "Harbour board: chalkboard in a case",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Mast.png",
+    "role": "our approved radio mast from the same game: match its camera, outline weight, shading and finish; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the harbour board as first built (docs/development/working-boats.md, WB16, WB32 and WB45 to WB47)",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/BoardChalk.png",
+   "size": "a 2 by 1 building drawn about 2.2 cells wide and tall; requested at 1024",
+   "why": "stands in the game world, so the paid service; the owner's cards of 4 Dec 2026: all three styles of each as upgrades, up to US$5"
+  },
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, exactly as Image 1 is drawn and as the game RimWorld draws its standing lamps and signs: the object stands upright, its foot at the BOTTOM of the canvas and its top towards the TOP, facing us squarely. No isometric angle, no tilt, left and right symmetrical in view.\n\nCreate an ORIGINAL game building sprite of a harbour notice board. Image 1 is our approved mast from the same game: match its camera, outline weight, shading and finish only; draw a completely different object.\n\nSquare canvas, plain pure white background, the object centred and filling about 92 percent of the width. Two stout weathered timber posts hold a wide shallow wooden case with a small pitched shingle roof over it. In the case, on the left and taking two thirds of it, a dark slate chalkboard with three simple white chalk wave lines, one above another, and nothing else; on the right, one above the other, two round brass instruments with plain pale blank faces and one dark hand each. Under the board a narrow ledge with two pieces of chalk and a cloth.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals, birds or boats. No water, planks, ground or shadow outside the object."
+ },
+ {
+  "name": "harbour-board-mast",
+  "title": "Harbour board: signal mast and board",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1536,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Mast.png",
+    "role": "our approved radio mast from the same game: match its camera, outline weight, shading and finish; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the harbour board with its first upgrade (docs/development/working-boats.md, WB16, WB32 and WB45 to WB47)",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/BoardMast.png",
+   "size": "a 2 by 1 building drawn about 2.4 cells wide and 3.6 tall; requested at 1024 by 1536",
+   "why": "stands in the game world, so the paid service; the owner's cards of 4 Dec 2026: all three styles of each as upgrades, up to US$5"
+  },
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, exactly as Image 1 is drawn and as the game RimWorld draws its standing lamps and signs: the object stands upright, its foot at the BOTTOM of the canvas and its top towards the TOP, facing us squarely. No isometric angle, no tilt, left and right symmetrical in view.\n\nCreate an ORIGINAL game building sprite of a harbour signal mast with a notice board at its foot. Image 1 is our approved mast from the same game: match its camera, outline weight, shading and finish only; draw a completely different object.\n\nPortrait canvas, plain pure white background, the object centred, its height filling about 94 percent of the canvas. A tall white-painted timber pole with a small round ball cap, and, two thirds of the way up, one horizontal crossarm as wide as half the canvas. Two thin bare signal lines run from each end of the crossarm straight down to cleats at the foot. NOTHING hangs on the lines: no flags, balls, cones or lamps. At the foot, in front of the pole, a wide low wooden notice board on two stout timber posts with a small shingle roof, holding a dark slate chalkboard with three simple white chalk wave lines, and two round brass instruments with plain pale blank faces on its right.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals, birds or boats. No water, planks, ground or shadow outside the object."
+ },
+ {
+  "name": "harbour-board-screen",
+  "title": "Harbour board: powered screen",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Mast.png",
+    "role": "our approved radio mast from the same game: match its camera, outline weight, shading and finish; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the harbour board with its second upgrade (docs/development/working-boats.md, WB16, WB32 and WB45 to WB47)",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/BoardScreen.png",
+   "size": "a 2 by 1 building drawn about 2.2 cells wide and tall; requested at 1024",
+   "why": "stands in the game world, so the paid service; the owner's cards of 4 Dec 2026: all three styles of each as upgrades, up to US$5"
+  },
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, exactly as Image 1 is drawn and as the game RimWorld draws its standing lamps and signs: the object stands upright, its foot at the BOTTOM of the canvas and its top towards the TOP, facing us squarely. No isometric angle, no tilt, left and right symmetrical in view.\n\nCreate an ORIGINAL game building sprite of a weatherproof outdoor harbour display. Image 1 is our approved mast from the same game: match its camera, outline weight, shading and finish only; draw a completely different object.\n\nSquare canvas, plain pure white background, the object centred and filling about 92 percent of the width. Two short square steel legs on bolted feet hold a wide, deep, rounded weatherproof cabinet with a sloping rain hood. Its front is one large dark blank glass screen, switched off, with a plain thick frame and one soft diagonal reflection. On the roof, at the left, a small three-cup wind gauge on a short stalk; at the right, a short stubby aerial. One thick black cable runs down the right leg. Paint: grey-blue steel, a muted orange stripe along the rain hood.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals, birds or boats. No water, planks, ground or shadow outside the object."
+ }
+]
