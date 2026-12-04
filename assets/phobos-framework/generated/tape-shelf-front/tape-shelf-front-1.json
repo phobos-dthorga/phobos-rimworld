@@ -1,0 +1,51 @@
+{
+  "file": "tape-shelf-front-1.png",
+  "sha256": "d6c16c0231212fd3d0e1201c211543a485359bede342c3773993f1bb28adacd2",
+  "date": "2026-12-05T08:56:32",
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND IN FRONT, as the game RimWorld draws its furniture: the piece faces us squarely, its foot at the BOTTOM of the canvas, its flat top seen as a narrow band along the upper edge, its whole front face below that. No isometric angle, no tilt, left and right exactly symmetrical, all edges exactly horizontal or vertical.\n\nCreate an ORIGINAL game building sprite: a low, wide, empty cabinet for storing hundreds of small tape cassettes. Image 1 is our approved wooden board from the same game: match its dark brown wood, outline weight, flat shading and finish ONLY.\n\nThe cabinet is about one and a half times as wide as it is tall and fills about 92 percent of the canvas width. Its top is a plain board with rounded corners. Its front is an open frame of dark brown wood holding FOUR long shallow shelves, one above the other, all four exactly the same height, each running the full width, divided by ONE upright board in the exact middle: eight equal empty openings in all. Inside every opening is only a plain very dark brown back. Along the front edge of each shelf runs a thin dull brass rail. At each lower corner is a short dark grey metal foot. Nothing stands on the shelves and nothing stands on top: the cabinet is completely empty.\n\nPlain pure white background.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no wood grain noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo books, no tapes, no boxes, no doors, no drawers, no text, letters, numbers, logos, people, animals or plants. No ground, no scenery and no shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-framework/requests/tapes-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 568,
+    "input_tokens_details": {
+      "image_tokens": 176,
+      "text_tokens": 392
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 1940
+  },
+  "cost_usd": 0.0445,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 20.6,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/QslWall.png",
+      "sha256": "80d3d1fe5cfff806657623b6f7d81c3ef081c9be3335c152784672c93655113a",
+      "role": "our approved wooden wall board from the same game: match its wood, outline weight, flat shading and finish only; draw a completely different object"
+    }
+  ]
+}

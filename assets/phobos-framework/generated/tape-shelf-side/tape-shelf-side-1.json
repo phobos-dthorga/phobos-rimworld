@@ -1,0 +1,51 @@
+{
+  "file": "tape-shelf-side-1.png",
+  "sha256": "843eb014f717b53c565551ada10b177fd46fc98ecbe79b8c99960fa4335f348b",
+  "date": "2026-12-05T08:59:46",
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE, as the game RimWorld draws its furniture: we look down mostly on the TOP of the piece, and at the bottom of the canvas we see its near END as a short upright panel. No isometric angle, no tilt, all edges exactly horizontal or vertical.\n\nImage 1 is a wide wooden tape cabinet seen from its front. Draw the SAME cabinet turned a QUARTER, so that its long side runs from the TOP to the BOTTOM of the canvas and its open front faces to the RIGHT. Match its dark brown wood, outline weight and flat shading.\n\nThe whole piece is a narrow upright rectangle, about two and a half times as tall as it is wide, centred, filling about 90 percent of the canvas height. The upper four fifths of it is the top of the cabinet: a plain flat dark brown board with rounded corners on the left four fifths of the width, and along its whole right side a narrow, dark, empty, straight slot running from top to bottom, where one looks down past the edge of the board at the fronts of the empty shelves, closed on its outer side by one thin dull brass rail. The lowest fifth is the near end of the cabinet, a plain upright panel of the same wood, a little darker than the top, with a small empty dull brass card holder in its middle and two short dark grey metal feet below it.\n\nPlain pure white background.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline, soft flat cel shading with two or three tones per material, muted colours, no wood grain noise. Not a photograph, not a 3D render, not pixel art.\n\nNo books, no tapes, nothing on top, no text, letters, numbers, logos, people, animals or plants. No ground, no scenery and no shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1024,
+    1536
+  ],
+  "request_file": "assets/phobos-framework/requests/tapes-2-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1924,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 388
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 3296
+  },
+  "cost_usd": 0.0554,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1536",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1536
+  ],
+  "seconds": 21.9,
+  "references": [
+    {
+      "image": "assets/phobos-framework/generated/tape-shelf-front/tape-shelf-front-1.png",
+      "sha256": "d6c16c0231212fd3d0e1201c211543a485359bede342c3773993f1bb28adacd2",
+      "role": "the same cabinet seen from its front: match its wood, top board, brass, feet, outline weight and shading; it is turned a quarter here"
+    }
+  ]
+}

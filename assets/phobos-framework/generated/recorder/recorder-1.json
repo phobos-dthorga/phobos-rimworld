@@ -1,0 +1,51 @@
+{
+  "file": "recorder-1.png",
+  "sha256": "7689ad127c972e705ad53354785b3ef74c1c0dc56ab2fbf3377112931a62c340",
+  "date": "2026-12-05T08:57:08",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite: a sturdy portable cassette tape recorder lying flat on its back, with a small microphone in front of it. Image 1 is our approved radio desk from the same game: match its camera, outline weight, shading and finish ONLY. There is no desk, no board and no tray under the recorder.\n\nSquare canvas. The recorder is a wide box with rounded corners, dark olive green metal with dark grey edges, filling about 88 percent of the canvas width and about the MIDDLE HALF of its height; the top fifth of the canvas is left empty white. On the left two fifths of its top is a round speaker behind a grille of plain concentric slots. On the right is a large dark window with rounded corners, and behind it a pale cassette with its two round hubs. Below the window is a row of six chunky cream-coloured keys, the last one dull red. A folded dark carrying handle lies along the upper edge. Below the recorder, in the middle of the lower part of the canvas, stands a small round-based table microphone seen from above, joined to the recorder by a short coiled dark cord.\n\nPlain pure white background.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo lamps that are lit, no glowing screens, no text, letters, numbers, logos, people, animals or plants. No ground, no scenery and no shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-framework/requests/tapes-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 650,
+    "input_tokens_details": {
+      "image_tokens": 256,
+      "text_tokens": 394
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2406
+  },
+  "cost_usd": 0.0567,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 29.6,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/BaseStation.png",
+      "sha256": "abad7ab3723227773d45c89b0faa3eacff7843c3d79ff7011839cc79601af335",
+      "role": "our approved radio desk from the same game, seen from straight above: match its camera, outline weight, shading, finish and the look of its microphone only; draw a different object with no desk under it"
+    }
+  ]
+}
