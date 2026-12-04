@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/BoardMast.png",
+  "source": "assets/phobos-vehicles/generated/harbour-board-mast/harbour-board-mast-4.png",
+  "source_sha256": "e32d052e236f79cd1344557c4f0e741e5119ac05f8aa1e5845408449e7c2f03b",
+  "target_sha256": "67ed3ebe0e9a42dd614ae676fa31654149740a1e92482af8a27b9ac71ba7a3c4",
+  "size": [
+    256,
+    384
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "e32d052e236f79cd1344557c4f0e741e5119ac05f8aa1e5845408449e7c2f03b",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-04T21:32:48",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

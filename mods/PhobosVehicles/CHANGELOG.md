@@ -5,6 +5,10 @@ tested in game unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+### Added
+
+- **Nine pictures for a harbour to come**: three mooring posts with their fenders, and a chalkboard, a signal mast and a powered display. The owner picked each on the Picks page on 4 December 2026. AI-generated, as their records say. Nothing in the game uses them yet.
+
 ### Changed
 
 - **The README's link into the player guide follows its vehicle chapters**: Looking after vehicles became five chapters (vehicle systems, damage and repairs, the workshop, on the road, aircraft and sling loads). Docs only.

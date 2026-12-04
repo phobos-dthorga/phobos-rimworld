@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/PostIron.png",
+  "source": "assets/phobos-vehicles/generated/harbour-post-iron/harbour-post-iron-1.png",
+  "source_sha256": "791d03363e07e9541be28691adfa880f97d533080f67b7a01eb78968ff24c71b",
+  "target_sha256": "97182768ebcdec49c828a173c9b2a04372c9934a5b10f2ebc23495145f9cc793",
+  "size": [
+    160,
+    160
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "791d03363e07e9541be28691adfa880f97d533080f67b7a01eb78968ff24c71b",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-04T21:32:31",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/FenderIron.png",
+  "source": "assets/phobos-vehicles/generated/harbour-fender-iron/harbour-fender-iron-1.png",
+  "source_sha256": "cb70b30fd3c2d904e73b581f64c030188032c74adc2b794c3b0300b4bfc9566a",
+  "target_sha256": "d3825c253abe9796d17af7bbb70d6a29f1f290b8e15d20bbde26842a1513c0f0",
+  "size": [
+    576,
+    192
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "cb70b30fd3c2d904e73b581f64c030188032c74adc2b794c3b0300b4bfc9566a",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-04T21:32:37",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

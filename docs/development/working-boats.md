@@ -1,8 +1,8 @@
 # Working boats: the sea as a place to go and a trade (3 Dec 2026)
 
 **Status (4 Dec 2026):** slice 1, the harbour, has the owner's go. **Built, as tested sums with nothing in the game yet:** the wind and waves at any place and hour
-(`SeaRule`, WB1), what a boat can take and how the sea slows her (`SeakeepingRule`, WB2), and where her goods are put down (`QuaysideRule`, WB45). Its pictures are bought and wait
-for the owner's picks. The rest of slice 1 follows a Trawler trip in the owner's game. Everything else is design only. Nothing here is tested in game.
+(`SeaRule`, WB1), what a boat can take and how the sea slows her (`SeakeepingRule`, WB2), and where her goods are put down (`QuaysideRule`, WB45). Its pictures are
+picked and in the mod, with no building using them yet. The rest of slice 1 follows a Trawler trip in the owner's game. Everything else is design only. Nothing here is tested in game.
 
 **Where it came from:** the agent's suggestion of 3 Dec 2026, to which the owner said yes: "Working boats, on the surface rather than submarines. Think ferries,
 a small cargo coaster, a salvage tug, harbours, lighthouses and marine radio. Weather and waves would matter, and you'd never quite know what you'd find out
@@ -63,7 +63,7 @@ is answered, or a modern working boat**. Among the owner's 389 active mods there
 | **Passage** (WB18) | No | No | **Ours alone** |
 | **Finds** (WB4 to WB6) | Castaway, wreck, island, sea base: quests with a map to walk and often a fight | Wrecks and dead stations on the sea floor | **Kept**: a choice in a window, for any boat, with no map |
 | **Harbour** (WB16, WB17) | Rings and gangplanks between ships | Mooring at its own sea base only | **Ours alone**, on your own coast |
-| **Maps at sea** (WB7) | **Done there, and better than a first try of ours** | The sea floor | **Better left to them.** Ours stays last, perhaps never (card 17) |
+| **Maps at sea** (WB7) | **Done there, and better than a first try of ours** | The sea floor | **One of ours after all**: a ship's deck, opened only by the player's order (WB56, card 23). The rest is left to them |
 | **Battles** | Boats and sea beasts, about every four days out [Defs] | Enemy ships that fight and board | **Left to them.** Ours are only strangers who ask, switched off |
 | **Salvage** (WB13 to WB15) | A wreck's goods are taken by hand | Goods from the sea floor | **Ours alone**: the tow, the reward, the work from above |
 
@@ -180,7 +180,7 @@ barometer sees the next change, a full station a day or two. **Here the forecast
 | WB4 | **Finds at sea** | Entering a sea tile may bring something into sight. A window says what is seen, what can be done and the odds of each | **Lets** a trade run become a story. **Stops** nothing: sailing on is always there and costs nothing. **Changes** whether you leave fuel and room to spare. **Noticed by** whoever owned it, the crew's memories, the logbook | C# for the window (the ambush one's shape) and a Def for each find; text | Low: every risk is in a choice with its odds shown |
 | WB5 | **Somebody in the water** | A raft, a hull turned over, a light waved at night. Always a real person, with a faction, a past and wounds | **Lets** a life be saved with nothing to gain. **Changes** whether a seat is left free. **Noticed by** their people, the crew, and the crew again if you sail past | C#, the game's own person makers | Low |
 | WB6 | **Islands** | Land tiles with water all round them, which the world already has, become places: smoke, a wreck on the sand, a castaway, an old harbour, good fishing, nothing at all | **Lets** boats reach what no truck can. **Changes** the world map: it has corners now. **Noticed by** Odyssey's own island and harbour places, whose maps these are | C# to find them, site Defs, the game's map generators | As the game's own sites |
-| WB7 | **A map out at sea** | For a ship worth boarding: a small map of deep water with one hull in it, by a generator of ours | **Lets** people walk a listing deck. **Stops** the sand. **Noticed by** the boat alongside | The **dearest** row: C# generator, hull layouts, pictures | Moderate. **Last, if at all**: Ocean Expansion has it (card 17) |
+| WB7 | **A map out at sea** | For a ship worth boarding: a small map of deep water with one hull in it, by a generator of ours | **Lets** people walk a listing deck. **Stops** the sand. **Noticed by** the boat alongside | The **dearest** row: C# generator, hull layouts, pictures | Moderate. **To be made, with WB56** (card 23); it was last, if at all |
 
 **Finds for the first slice [A].** About one every four days at sea; a setting makes that Off, Rare, Normal or Often.
 
@@ -335,7 +335,7 @@ her own limit is a reason everyone accepts [A].
 | WB17 | **Left safely on a shore** | A command beside Vehicle Framework's: the boat is drawn up or anchored and **stays until you come back**. At a friendly coastal town, for a small fee, she is also watched, filled and mended | **Lets** a crew land and walk inland for a season. **Stops** the silent loss after 15 to 30 days. **Noticed by** the town | C#: the kind of place our [lost convoys and depots](vehicle-emergent-play.md) already are, which never runs out | None: it takes one away |
 | WB18 | **Passage** | At a coastal town, a caravan with no boat pays a skipper and is landed at another coastal town. It travels as a place on the map, meets the same sea, and may see the same things | **Lets** an **inland** colony use the sea, with no boat, no harbour and no research. **Stops** nobody: land vehicles wait for a ferry that can hold one. **Changes** which towns are near. **Noticed by** the town (trade), and the skipper, who has a name and opinions | C#, one travelling place; routes over water worked out when asked | As WB8, gentler: the skipper will not sail above the boat's limit |
 | WB32 | **The harbour board** | A board on the jetty, and the same card on any boat: **the sea now, the hours ahead, this boat's limit, who is out and when they are due** | **Lets** the player look at the sea before going, and see that a boat is late. **Changes** the morning of whoever runs the harbour. **Noticed by** everyone waiting for somebody | One building, bought art; a window on WB1, WB2 and the fleet board | None |
-| WB33 | **A boat that calls**, now [WB48 to WB51](#part-eleven-ships-that-call-ships-taken-and-ransoms-wb48-to-wb55) | Now and then a coastal friend's boat ties up at your jetty: goods, news, somebody who wants work or passage. Larger harbour, larger callers | **Lets** a harbour bring the world in. **Stops** nothing. **Changes** who reaches you when the roads are closed. **Noticed by** the town she is from; by raiders, perhaps, one day | C#: the game's trade visit, arriving by a boat we moor. Vehicle Framework's own raids by boat stay off | None as friends |
+| WB33 | **A boat that calls**, now [WB48 to WB51](#part-eleven-ships-that-call-ships-taken-and-ransoms-wb48-to-wb57) | Now and then a coastal friend's boat ties up at your jetty: goods, news, somebody who wants work or passage. Larger harbour, larger callers | **Lets** a harbour bring the world in. **Stops** nothing. **Changes** who reaches you when the roads are closed. **Noticed by** the town she is from; by raiders, perhaps, one day | C#: the game's trade visit, arriving by a boat we moor. Vehicle Framework's own raids by boat stay off | None as friends |
 | WB19 | **Work from coastal towns** | New kinds of the contracts there are: **cargo** by sea, **people** to carry, **a tow**, **a search** for a boat overdue, **stores to a lighthouse** | **Lets** a boat pay for herself. **Changes** who you know. **Noticed by** goodwill, the town's own shortages, the next offer | Def kinds in `PhobosContractDef`, and a check that the place is on a coast | As contracts; the search has the sea's |
 
 **What the first slice needs from the sea** [A], since a harbour with no sea to look at is a parking place: **WB1 whole**, as everything later reads it; **WB2's
@@ -584,6 +584,7 @@ Every row moves a figure that changes an outcome, and every one can be seen on h
 | **Workshop** | A broken part is made or mended at sea: the difference between adrift and late |
 | **Sick bay** | Two beds that hold the wounded steady on the way home |
 | **Rescue store** | A raft for twelve, a net, warm suits: more people brought out alive (WB43) |
+| **Passenger cabin** [O, card 24] | Eight seats under cover: guests, or a ferry's fares (WB57) |
 | **Empty place** | Cargo, or a vehicle up to 2 by 4 on deck, or room to set down a salvaged hull's goods |
 
 **The containers are real practice.** Australia's research ship Investigator (CSIRO, 93.9 by 18.5 metres, 60 berths [S]) carries up to 12 containers fitted as
@@ -642,13 +643,13 @@ the [vehicle standard](vehicle-standard.md), and is unarmed, as the real ones ar
 | WB30 | **The coaster** | A little cargo ship, about 4 x 10 [A]: a hold, a hatch, a wheelhouse aft. Her ferry fit has benches, or a ramp and **one vehicle** in the hold | **Lets** heavy trade and real ferry work. **Stops** at creeks. **Changes** a coastal colony's trade for good. **Noticed by** towns that live by what she brings | A vehicle and its pictures; `CompPhobosHold` for the vehicle | WB40 |
 | WB31 | **The ship's boat** | A small boat carried by the large workboat, put over the side to land people where there is no quay, and to pick them out of the water | **Lets** any beach be a landing. **Stops** nothing. **Changes** where she can be useful: she stands off, the boat goes in. **Noticed by** whoever is on that beach | Our hold again; whether it can take and launch a boat is not yet read. Vanilla Vehicles Expanded's Dinghy could be the boat, so no new picture | WB40 |
 
-**Is the coaster still worth making?** With a large workboat that carries containers, less so. She stays last, and may never be needed.
+**Is the coaster still worth making? Yes** [O, card 24]. She was last, and perhaps never. Now she is what tourists and larger traders arrive in, the first ship with a deck to fight on, and a prize worth having.
 
-## Part eleven: ships that call, ships taken, and ransoms (WB48 to WB55)
+## Part eleven: ships that call, ships taken, and ransoms (WB48 to WB57)
 
 **The owner, 4 Dec 2026:** "Maybe we can hook into some mods to have visitors/tourists and the like come visit via NPC ships?", "We could also have traders do the same; visiting cargo
 ships", and then "This would all open up the possibility for capturing NPC ships as well, and so much more from there. Ransoms, etc." This is WB33 grown up, and it takes WB33's place. **Design
-only**: the order and the figures are the agent's proposals [A], and three questions wait on D'thorga Companion's Decisions page.
+only**: the figures are the agent's proposals [A]. The owner answered its three questions the same day (cards 22 to 24).
 
 **The last message settles the first question by itself: a caller is a real boat.** A picture that glides in and fades out would be less work, but nobody could board it, rob it, sink it, or
 sail it away. A real vehicle of the other side's is all of that from the first day, because most of it is made already.
@@ -663,6 +664,8 @@ sail it away. A real vehicle of the other side's is all of that from the first d
 | WB53 | **A ship people know** | A taken ship keeps her name and her call sign. Sail her into a port of her owner's, or of their friends, and she may be recognised. **Repainting and renaming** help, and time does. Bringing her back of your own will counts for much | **Changes** a prize into a story and not only a vehicle. **Noticed by** towns, the radio, the harbour board | C#, a few saved facts; Vehicle Framework paints already | None |
 | WB54 | **Ransoms, both ways** | **Theirs:** prisoners taken from a ship may be offered back, by comms console or radio, for silver, goods, or **their own people in exchange**; the ship too. They may haggle, refuse, or pay and remember. They are fetched by boat, at your jetty. **Yours:** people lost at sea to armed strangers go into the game's own list of kidnapped, so **its own ransom letter works**, and so does any mod that reads that list | **Lets** a captive be worth more than a recruit or a sale. **Stops** a lost crew being simply gone. **Changes** what surrender is worth. **Noticed by** both sides' families | C#; the second half is mostly the game's | As taking prisoners now. Taking yours stays behind the armed strangers' switch (card 14) |
 | WB55 | **What grows from there** | In the contracts there are: **a prize** (a friend at war pays for an enemy's ship, so it is war and not theft); **take her back** (a friend's stolen ship, for a share, WB14); **an escort** for a trader; **a guarded ship** carrying something worth the trouble; and **a hunted harbour**, where the side you robbed comes for what is theirs | **Lets** a harbour choose what it is known for. **Noticed by** everyone above | Contract kinds | As contracts |
+| WB56 | **Boarding her at sea** [O] | A small map of her deck, with your boat alongside ([below](#boarding-her-at-sea-wb56)) | **Lets** a ship be won by people you know, on a deck you can see. **Stops** nothing: choices in a window stay for ships with no layout. **Changes** who you send to sea. **Noticed by** her side, at once if she gets a call out on the radio | C#: a generator, and one layout for each kind of ship. With WB7, the **dearest** row here | People lost or taken, by the player's own order |
+| WB57 | **Passengers** [O] | Two ships carry them: **the coaster with benches**, and **the large workboat with a passenger container** in one of her places (eight seats each). Yours or a caller's | **Lets** guests come in a group, and lets you run a ferry. **Stops** cargo going in that place. **Changes** what a harbour needs: the workboat fits few. **Noticed by** Hospitality, WB18's passages, people to carry (WB19) | A fit of the coaster; one more container and its picture | None |
 
 ```mermaid
 flowchart LR
@@ -677,6 +680,29 @@ flowchart LR
     X --> K[Keep her, return her,<br>or ransom ship and crew]
     K --> R[Their side remembers]
 ```
+
+### Boarding her at sea (WB56)
+
+**The owner's answer of 4 Dec 2026**: ships can be taken "At sea too, on a small map of her deck". It overrules the agent's lean, and it brings back WB7, which was last, if at all: **the map
+that holds a ship to fight for also holds a ship that is sinking**, so one generator serves both. The rest is [A].
+
+| Step | What happens |
+| --- | --- |
+| **She is sighted** | A choice in a window, as every find is (card 5): hail her, trade, follow, help, or **board her**. **It only ever starts by your order** |
+| **Getting alongside** | Her speed against yours, and the sea. Above about 2 m nobody can be put across. A faster ship gets away. The window says how likely it is before you choose |
+| **The map** | About 60 by 60 cells of deep water with two hulls in it: **hers as a deck to walk on**, with rails, a wheelhouse, a hatch, an engine space and bunks, and **your own boat tied alongside**, a real vehicle to fall back to. Her weather and daylight are those of the place |
+| **Her crew** | Where they would be at that hour: at the wheel, at the engine, asleep. They fight, or give up when far outnumbered (WB52) |
+| **She is yours** | She becomes a real boat with her goods, and with the damage the fight did. **A prize crew sails her home**, or you tow her (WB13), or you take the cargo and let her go |
+| **It goes wrong** | Whoever reaches your boat can cast off. Anyone left behind alive is **their prisoner**, so a ransom may follow (WB54). Casting off with people still aboard asks you twice |
+| **Afterwards** | The map is gone as soon as your people are off it. **One at a time, and nothing runs when it is closed** |
+
+**Why a map of the place and not a pocket map like our cabins'** [code]: a pocket map wants a map it belongs to, and a boat at sea is on none. The game makes a map for a caravan that is ambushed in any
+size asked for (75 to 110 cells across, when the game chooses), and takes it away afterwards. Ours is smaller, with water in place of the sand.
+
+**Her deck is larger than her vehicle.** A coaster is 4 by 10 cells as a boat, and nobody could fight in that. Her deck is laid out for people, as our cabins are, with the game's own prefabs, **one layout for each
+kind of ship**. A boat from another mod has none, so she is taken in harbour, or through choices in a window.
+
+**What stays out:** guns between boats. This is people on a deck, not a naval battle. **Beside Ocean Expansion**, card 17 still holds: its maps at sea are its own, and ours opens only on your order, for a ship of ours.
 
 ### What the code says [code, 4 Dec 2026]
 
@@ -696,7 +722,7 @@ flowchart LR
   as it stands: it looks unfinished, so nothing here leans on it.
 - **Without Hospitality** a visitor is the game's own: some hours near the colony, sometimes with a little to sell.
 - **Which boats come** is read from what is installed: any Vehicle Framework boat with the seats and the hold, so other authors' boats call too. Today that is **Vanilla Vehicles Expanded's
-  Trawler**: a fine trader with her hold, but with **one passenger she is no cruise ship**. Guests in number wait for a boat with benches, which gives the coaster (WB30) a reason to exist after all.
+  Trawler**: a fine trader with her hold, but with **one passenger she is no cruise ship**. Guests in number wait for the coaster and for the large workboat's passenger container (WB57).
 - **Nobody's people are invented twice.** A ship that calls stands in for a visit that would have come by land, so a harbour does not double the traders and guests of the game, or of a
   storyteller's mod. **More than that is a setting** [A].
 
@@ -705,7 +731,7 @@ flowchart LR
 | Left out | Why |
 | --- | --- |
 | **Ships you walk about on as you sail** | Vehicle Map Framework's ships and RimShips do it, at the cost of a live map for each ship, always. The owner turned that down for submarines for its performance (10 Nov 2026), and for this boat asked for rooms that **can be collapsed at any time** (3 Dec 2026). WB35 is that: no open deck to walk, and nothing running when closed |
-| **Fighting at sea** | Ocean Expansion and Ocean Overhaul's vehicles do it, and it is not the idea here. Our armed strangers ask, and can be paid, outrun or refused, behind a switch that starts off [O] |
+| **Fighting at sea** | Ocean Expansion and Ocean Overhaul's vehicles do it, and it is not the idea here. Our armed strangers ask, and can be paid, outrun or refused, behind a switch that starts off [O]. **Since 4 Dec 2026 a ship can be boarded at sea** [O, WB56]: people on a deck. Guns between boats stay out |
 | **True tides and currents** | One wait for the tide is enough. Real guidance for crossing a river bar is to go in on a rising tide and never on the ebb [S, summary]; a table of tides for each coast would be a chore to read for one decision |
 | **Storms that wreck a boat at her mooring** | A loss from an ordinary night, with nothing the player did. "Everything on" is read as the danger of going out, not of staying home [A] |
 | **Raiders arriving by boat on your map** | Vehicle Framework's own switch for raiders is off. A friend's boat at your jetty is WB48, by a way of our own. **A side whose ship you took may be the first to come by sea** (WB55), if that is ever made |
@@ -722,7 +748,7 @@ themselves. If the sea itself does not please, after slice 2: a large ship would
 | **Parked at a base we attack** | A boat there is a boat like any other; moorings of other factions' bases are not drawn. Holed over deep water, she founders as ours do (WB40), and her people are in the water: **helping them is a choice that their side remembers** |
 | **One we capture, or a derelict we keep** | She gets our systems as any vehicle does, with the faults she was found with. Keeping somebody's boat costs goodwill with them if they are alive to mind (WB14) |
 | **One that calls at our jetty** | A real boat of theirs, with her crew, fuel and goods aboard (WB48). She can be robbed, sunk or taken, and it is remembered (WB52) |
-| **At sea** | Other working boats are people met in a window, never vehicles that run. A derelict becomes a real vehicle only when taken in tow |
+| **At sea** | Other working boats are people met in a window, never vehicles that run. A derelict becomes a real vehicle only when taken in tow, and a ship boarded (WB56) only when she is won |
 
 ## Where it lives
 
@@ -777,14 +803,14 @@ order, for the owner to revise.
 | Slice | Rows | Why here |
 | --- | --- | --- |
 | **1. Harbour and jetty** | WB16, WB17, WB32, WB45, WB46, WB47, with WB1 whole, WB2's reading and slowing, WB3, and cargo from WB19 | [O]. A waterfront on the boats there are, safe landings elsewhere, work to sail for, and the sea to look at. **Nothing here can harm a boat** |
-| **1b. Ships that call** | WB48, WB49, WB51, and WB52 for an empty ship; WB50 with the first boat that has seats | **Proposed, not decided.** The Trawler can be the first trader, so it needs no picture, and a jetty is worth far more when somebody comes to it. It starts by trying whether another side's crew can sail in at all |
-| **2a. Passage, and what is out there** | WB18, WB4 (the first seven finds), WB5, WB9, WB12, WB24 | [O] for passage. The adventure, with adrift and being fetched as its gentlest trouble |
+| **2a. Passage, what is out there, and ships that call** | WB18, WB4 (the first seven finds), WB5, WB9, WB12, WB24; **WB48, WB49, WB51**, and WB52 for an empty ship | [O] for passage, and for ships that call (card 22). The adventure, with adrift and being fetched as its gentlest trouble. The first callers are traders in the Trawler, so they need no picture. **It starts by trying whether another side's crew can sail in at all** |
 | **2b. The sea's danger** | WB8, WB10, WB11, WB40, WB41, WB42, WB43 | **On from the start** [O], so the chain arrives whole, in one go |
 | **3. The large workboat** | **Two measurements first** (below), then WB29, WB31, WB36, WB13, WB14, and WB34 with the workshop, the sick bay and the rescue store | **The hero, as early as she has a sea to work in.** With her rooms closed she is complete. Towing and rescue are her first trades |
+| **3b. The coaster, and passengers** | WB30, WB50, WB57 | [O] for both ships carrying them (card 24); its place is [A]. Tourists at last, and cargo ships that look the part |
 | **4. Her rooms, her science and her voice, together** | WB35, WB37, WB38, WB39, WB22, with the laboratory and the radio room | [O: "Both together"] **One larger slice**, with signals and research in the same release. Rooms go first inside it, since both containers are also rooms |
-| **5. A busy coast** | WB52 whole, WB53, WB54, WB55, WB19's other kinds, WB6, WB20, WB21, WB23 | Prizes and ransoms, islands, lights, ships met by name |
-| **6. Deeper** | WB15, WB44, WB25, WB26, WB27; **WB7 last, if at all** (card 17) | Working a wreck; raising your own |
-| **7. Perhaps** | WB30, WB28 | The coaster and the trailer |
+| **5. A busy coast** | WB52 whole, **WB56 with WB7**, WB53, WB54, WB55, WB19's other kinds, WB6, WB20, WB21, WB23 | [O] for boarding at sea (card 23). Prizes and ransoms, islands, lights, ships met by name |
+| **6. Deeper** | WB15, WB44, WB25, WB26, WB27 | Working a wreck; raising your own |
+| **7. Perhaps** | WB28 | The trailer |
 
 **The two measurements**, before a picture is paid for. Both need the owner's word first, since each is a recording of a running game:
 
@@ -803,13 +829,14 @@ All in the world, so bought, one card each ([paid rules](paid-image-generation-r
 
 | Slice | Pictures |
 | --- | --- |
-| 1 | **Three mooring posts, their three fenders, three harbour boards**: bought on 4 Dec 2026 (`assets/phobos-vehicles/requests/harbour-paid.json`; the signal mast again in `harbour-mast-fix-paid.json`, as its first tries read as a cross over a shrine). The signal mast's cone and ball are drawn by script. A small world-map icon for a moored boat waits for a local night run |
+| 1 | **Three mooring posts, their three fenders, three harbour boards**: bought, picked by the owner and in D'thorga Vehicles on 4 Dec 2026, used by nothing yet (`assets/phobos-vehicles/requests/harbour-paid.json`; the signal mast again in `harbour-mast-fix-paid.json`, as its first tries read as a cross over a shrine). The signal mast's cone and ball are drawn by script. A small world-map icon for a moored boat waits for a local night run |
 | 2a, 2b | Small icons: adrift, a find, passage, a raft. **The life raft and floating planks**, seen on a map |
 | 3 | **The large workboat** (below). The workshop, sick bay and rescue containers |
 | 4 | The laboratory and radio containers; furniture for her rooms only where the game has none that fits |
 | 5 | **The lighthouse**, lit and unlit; buoys of two colours |
-| 6 | A listing hull to board, only if WB7 is made; our own boats sunk in the shallows |
-| 7 | The coaster, bare and in her ferry fit |
+| 3b | The coaster, bare and in her ferry fit; the passenger container |
+| 5 | Ship's rails, hatch and wheel for the decks (WB56), where the game has none that fits |
+| 6 | Our own boats sunk in the shallows |
 
 **The large workboat's set, planned whole before the first picture:**
 
@@ -859,6 +886,14 @@ the list is final.
 | 20 | What does the harbour board look like? | **Chalkboard in a case** · Signal mast and board · Powered screen | **"Upgrades again here too? XD"** (WB47) |
 | 21 | May slice 1's pictures be bought? | **Up to US$2** · Up to US$5 · Show the prompts first · No pictures yet | **Up to US$5** |
 
+**Three more, answered on 4 Dec 2026** on D'thorga Companion's Decisions page. The agent's lean is first in each row:
+
+| # | Question | Options | Answer |
+| --- | --- | --- | --- |
+| 22 | When should other sides' ships start calling at your jetty? | **Right after the harbour** · With passage and finds · Later, as first planned | **With passage and finds** (slice 2a) |
+| 23 | Where can you take another side's ship? | **In harbour and at bases first, at sea later** (choices in a window) · In harbour and at bases only · At sea too, on a small map of her deck | **At sea too, on a small map of her deck** ([WB56](#boarding-her-at-sea-wb56)). It brings back WB7, and changes card 17's "last or never" |
+| 24 | What do tourists arrive in? | **Our coaster, with benches** · The large workboat, fitted for passengers · Only boats other mods bring | In the owner's own words: **"Both the coaster and large workboat, with the latter when it's fitted for passengers?"** Yes (WB57) |
+
 ## Limits and unknowns
 
 | Unknown | What it touches |
@@ -868,6 +903,7 @@ the list is final.
 | **The other sea mods** | Ocean Expansion and Vehicle Map Framework were read in source and Defs; Ocean Overhaul and its vehicles only on their pages, with 50 of 166 comments of the first. **None was played.** They change weekly: look again before slices 2a and 3 |
 | **Only one coast was measured**, the owner's current map | What fits elsewhere was reckoned by scaling. Many colonies have no coast at all, and will meet this through passage, rivers and the radio |
 | **Ships that call, and everything built on them** | Read in the game's, Hospitality's and Vehicle Framework's code on 4 Dec 2026. No other side's boat has been seen to sail, moor or leave. Other mods' traders and guests were not read |
+| **A deck to fight on** (WB56) | A map smaller than the game's own at sea, two hulls on it, and a boat leaving it again: read in code, never made. How the crew fights on so small a deck is unknown |
 | **Turning a long hull in a harbour, boarding from a jetty, a floating holder on deep water** | Read or reasoned, never tried |
 | **How Waves and our sinking meet** | Planned from Waves' published API, its Defs and, on 4 Dec 2026, its decompiled 1.7 build. Its author has not been asked, and its swimming was not tried with a boat's crew. **Cargo put into the sea with Waves active** is read from both mods' code, not seen |
 | **Boats that cannot move since Vehicle Framework's November update** | One person's report, about another mod's ships. It matters before anything here is worth building. Vehicle Framework's own comments cannot be read by visitors |
