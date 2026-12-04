@@ -401,6 +401,7 @@ public static class RadioWordOfMouth
                 // Radio 0.81.0 (RN47): the group brings pen friends' letters, or the friend in person.
                 RadioPenFriends.GroupArrived(lord, faction, map);
                 Tell(teller, faction, map);
+                TownRadios.Tell(teller, faction, map, "visitors");
             }
         }
     }

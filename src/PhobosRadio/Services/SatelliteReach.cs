@@ -119,7 +119,7 @@ public static class SatelliteReach
         {
             if (town.Faction is not { } faction || !WorldPlaces.OnSurface(town.Tile)) continue;
             if (!asked.TryGetValue(faction, out bool ring)) asked[faction] = ring = asks(faction);
-            if (!ring) continue;
+            if (!ring || !SettlementRadios.WorksSatellites(town)) continue;
             (FactionDoctors.StandingOf(faction) == FactionStanding.Ally ? allies : others).Add((town, Find.WorldGrid.GetTileCenter(town.Tile).normalized));
         }
         return Through(ways, allies, rules, holder, kind, faint) ?? Through(ways, others, rules, holder, kind, faint);

@@ -20,6 +20,15 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.446.0] - 2026-12-04 - Draft
+
+Every town on the world map has a kind and a number of people, for D'thorga Radio Framework 0.199.0. Without it nothing in play changes. Every number of people is authored. Not yet tested in game (rows 1561 to 1563). **No setting is new or changed.**
+
+### For modders
+
+- **What a town is** (TownKinds.Of): a village, a town, a large town or a city, with how many live there. With Custom Base Framework it is the kind that mod builds (a metropolis, a vicus); without it, one drawn by the town's own number. Nothing is chosen for the other mod.
+- **Kinds are Defs** (PhobosTownKindDef), and another mod that plans its towns is read by a Def too (PhobosTownPlanSourceDef).
+
 ## [0.444.1] - 2026-12-04 - Draft
 
 A letter in the inbox remembers whether it was sealed, for D'thorga Radio Framework 0.197.0. Without it nothing in play changes. Not yet tested in game (row 1508). **No setting is new or changed.**

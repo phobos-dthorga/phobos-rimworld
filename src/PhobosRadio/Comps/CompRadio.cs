@@ -30,6 +30,18 @@ public class CompProperties_Radio : CompProperties
         return antennaGainDbi;
     }
     public float antennaHeightMetres = 1.5f;
+
+    /// <summary>These figures with a town's own bands, modems, power and mast (Radio 0.199.0; <see cref="Services.TownRadios"/>): a copy, so the Def's own stay as they are.</summary>
+    internal CompProperties_Radio For(List<BandDef> itsBands, List<ModeDef> itsModems, float watts, float mastMetres)
+    {
+        var copy = (CompProperties_Radio)MemberwiseClone();
+        copy.bands = itsBands;
+        copy.modems = itsModems;
+        copy.transmitPowerWatts = watts;
+        copy.antennaHeightMetres = mastMetres;
+        return copy;
+    }
+
     /// <summary>An antenna of its own for the sky, in dBi, with round waves (Radio 0.155.0): an aircraft's, on its back. None by default.</summary>
     public float? skyGainDbi;
     /// <summary>Its sky antenna is set up by hand and pointed (Radio 0.169.0, SG6: the satellite manpack), so it works only at rest; on the move its radio has

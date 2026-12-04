@@ -233,6 +233,13 @@ public class RadioSettings : ModSettings
     /// docs/development/radio-eme-sstv-propaganda.md, PP1 to PP5). Moderate risk (certainty slowly lost, seen in the Log): on, the owner's card.
     /// </summary>
     public bool propagandaOnAir = true;
+    /// <summary>
+    /// How far towns' radios differ from one another (Radio 0.199.0; docs/development/living-region.md, LR1; the owner, 4 Dec 2026: "other towns could have a totally different mix"). Towns the
+    /// colony has worked keep what they had, whatever is chosen.
+    /// </summary>
+    public Physics.TownMixing townRadioMix = Physics.TownMixing.Mixed;
+    /// <summary>Whether what every town has on the air is known from the start (LR2). Off: it is found out by listening.</summary>
+    public bool townRadiosKnown;
 
     /// <summary>
     /// Whether, with Anomaly, a colonist listening at night may hear a signal that should not be there (Radio 0.124.0;
@@ -339,6 +346,8 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref prisonerCalls, "prisonerCalls", false);
         Scribe_Values.Look(ref watchForEveryone, "watchForEveryone", true);
         Scribe_Values.Look(ref propagandaOnAir, "propagandaOnAir", true);
+        Scribe_Values.Look(ref townRadioMix, "townRadioMix", Physics.TownMixing.Mixed);
+        Scribe_Values.Look(ref townRadiosKnown, "townRadiosKnown", false);
         Scribe_Values.Look(ref strangeSignals, "strangeSignals", false);
         Scribe_Values.Look(ref rollCall, "rollCall", true);
         Scribe_Values.Look(ref forewarnings, "forewarnings", true);
@@ -394,6 +403,10 @@ public class RadioMod : SettingsBookMod
         Phobos.Framework.Setup.SetupSettings.Choice("radio.displayMode", this, () => "PhobosRadio_SettingDisplayMode".Translate(), null,
             () => Settings.displayMode, x => Settings.displayMode = x, defaults.displayMode,
             (DisplayMode[])System.Enum.GetValues(typeof(DisplayMode)), x => ("PhobosRadio_DisplayMode" + x).Translate());
+        Phobos.Framework.Setup.SetupSettings.Choice("radio.townRadioMix", this, () => "PhobosRadio_SettingTownRadioMix".Translate(), () => "PhobosRadio_SettingTownRadioMixDesc".Translate(),
+            () => Settings.townRadioMix, x => Settings.townRadioMix = x, defaults.townRadioMix,
+            (Physics.TownMixing[])System.Enum.GetValues(typeof(Physics.TownMixing)), x => ("PhobosRadio_TownMixing" + x).Translate());
+        Tick("radio.townRadiosKnown", "PhobosRadio_SettingTownRadiosKnown", () => Settings.townRadiosKnown, x => Settings.townRadiosKnown = x, defaults.townRadiosKnown);
         Tick("radio.terminalNoise", "PhobosRadio_SettingTerminalNoise", () => Settings.terminalNoise, x => Settings.terminalNoise = x, defaults.terminalNoise);
         Tick("radio.strongSignalsSpoilTelevision", "PhobosRadio_SettingStrongSignalsSpoilTelevision", () => Settings.strongSignalsSpoilTelevision,
             x => Settings.strongSignalsSpoilTelevision = x, defaults.strongSignalsSpoilTelevision);
@@ -591,6 +604,10 @@ public class RadioMod : SettingsBookMod
         list.Check("PhobosRadio_SettingFactionAdvice".Translate(), ref s.factionAdvice, Defaults.factionAdvice,
             "PhobosRadio_SettingFactionAdviceDesc".Translate());
         list.Section("PhobosRadio_SectionFactions".Translate());
+        // Radio 0.199.0: each town's own mix of radios, and whether it is known from the start.
+        list.Radio("PhobosRadio_SettingTownRadioMix".Translate(), ref s.townRadioMix, Defaults.townRadioMix, (Physics.TownMixing[])System.Enum.GetValues(typeof(Physics.TownMixing)),
+            x => ("PhobosRadio_TownMixing" + x).Translate(), x => ("PhobosRadio_TownMixing" + x + "Desc").Translate(), "PhobosRadio_SettingTownRadioMixDesc".Translate());
+        list.Check("PhobosRadio_SettingTownRadiosKnown".Translate(), ref s.townRadiosKnown, Defaults.townRadiosKnown, "PhobosRadio_SettingTownRadiosKnownDesc".Translate());
         // Radio 0.36.0: neighbours asking for help by radio, on until turned off.
         list.Check("PhobosRadio_SettingNeighbourCalls".Translate(), ref s.neighbourCalls, Defaults.neighbourCalls,
             "PhobosRadio_SettingNeighbourCallsDesc".Translate());

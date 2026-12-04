@@ -102,11 +102,11 @@ public static class MailEyes
     static MailAir AirOf(PhobosMailWayDef way) => way == RadioMailDefOf.PhobosRadio_BySatellite ? MailAir.Satellite
         : way == RadioMailDefOf.PhobosRadio_ByHF || way == RadioMailDefOf.PhobosRadio_ByDataRadio || way == RadioMailDefOf.PhobosRadio_ByVoice ? MailAir.Open : MailAir.Narrow;
 
-    /// <summary>The enemies' places that have a set at all. Machines and insects keep none.</summary>
+    /// <summary>The enemies' places that have a set at all: a receiver is enough. Machines and insects keep none.</summary>
     static IEnumerable<Settlement> Enemies()
     {
         foreach (Settlement settlement in Find.WorldObjects.Settlements)
-            if (settlement.Faction is { Hidden: false, deactivated: false } faction && faction.HostileTo(Faction.OfPlayer) && SettlementRadios.HasRadio(faction)) yield return settlement;
+            if (settlement.Faction is { Hidden: false, deactivated: false } faction && faction.HostileTo(Faction.OfPlayer) && SettlementRadios.Hears(settlement)) yield return settlement;
     }
 
     /// <summary>Those near enough to either end to lie under the same pass [authored: the rules' search].</summary>

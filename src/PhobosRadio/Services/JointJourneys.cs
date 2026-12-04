@@ -37,8 +37,8 @@ public static class JointJourneys
     public static bool Shares(Faction faction) =>
         !faction.IsPlayer && !faction.Hidden && !faction.defeated && faction.def.humanlikeFaction && FactionDoctors.StandingOf(faction) != FactionStanding.Hostile;
 
-    /// <summary>Whether a town's faction keeps no radio: its researcher is an elder, and nothing reaches them but people.</summary>
-    public static bool NoRadio(Settlement? town) => town?.Faction is { } faction && !SettlementRadios.HasRadio(faction);
+    /// <summary>Whether a town has nothing to send on, as a tribe's has not and, since Radio 0.199.0, some others': its researcher is an elder, and nothing reaches them but people.</summary>
+    public static bool NoRadio(Settlement? town) => town?.Faction != null && !SettlementRadios.Talks(town);
 
     /// <summary>Whether people could walk from a home to a town, not farther off than this, in tiles.</summary>
     public static bool ByRoad(Map home, Settlement town, float mostTiles) => WorldPlaces.SameLayer(home.Tile, town.Tile)
@@ -73,7 +73,7 @@ public static class JointJourneys
     public static bool Workable(Settlement town)
     {
         if (!JointResearch.On || town.Faction is not { } faction || !Shares(faction)) return false;
-        if (SettlementRadios.HasRadio(faction) && (SatelliteMail.BySatellite || Find.Maps.Any(map => map.IsPlayerHome && SatelliteMail.RadioWay(map, town) != null))) return true;
+        if (!NoRadio(town) && (SatelliteMail.BySatellite && SettlementRadios.WorksSatellites(town) || Find.Maps.Any(map => map.IsPlayerHome && SatelliteMail.RadioWay(map, town) != null))) return true;
         if (nearTown.TryGet(town.ID, out bool near)) return near;
         near = Find.Maps.Any(map => map.IsPlayerHome && ByRoad(map, town));
         nearTown.Set(town.ID, near);

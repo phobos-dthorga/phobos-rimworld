@@ -218,8 +218,11 @@ public class WorldObjectComp_PhobosRadioCover : WorldObjectComp
 
     public override IEnumerable<Gizmo> GetCaravanGizmos(Caravan caravan) => JointJourneys.Gizmos(parent, caravan).Concat(WorldPost.Gizmos(parent, caravan)).Concat(CodeBooks.Gizmos(parent, caravan)).Concat(Mailbags.Gizmos(parent, caravan));
 
-    public override string? CompInspectStringExtra() => WorldCoverGizmo.InspectLine(parent) is not { Length: > 0 } cover ? JointFields.PaneLine(parent)
-        : JointFields.PaneLine(parent) is { } fields ? cover + "\n" + fields : cover;
+    public override string? CompInspectStringExtra()
+    {
+        string lines = string.Join("\n", new[] { WorldCoverGizmo.InspectLine(parent), TownRadios.PaneLine(parent), JointFields.PaneLine(parent) }.Where(static line => !line.NullOrEmpty()));
+        return lines.Length > 0 ? lines : null;
+    }
 }
 
 public class WorldObjectCompProperties_PhobosRadioCover : WorldObjectCompProperties

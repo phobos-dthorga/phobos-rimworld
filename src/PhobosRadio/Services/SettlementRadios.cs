@@ -35,29 +35,50 @@ public static class SettlementRadios
     /// <summary>Whether this faction's settlements keep a radio at all.</summary>
     public static bool HasRadio(Faction faction) => KitOf(faction.def)?.radio != null;
 
-    /// <summary>A settlement's radio as the end of a search, on its tile, its site lifted by the tile's hills; null when it keeps none.</summary>
+    /// <summary>
+    /// A settlement's radio as the end of a search, on its tile, its site lifted by the tile's hills; null when it has nothing to send on. Since Radio 0.199.0 each town has
+    /// its own mix (<see cref="TownRadios"/>), so a faction that keeps radio may have towns that do not.
+    /// </summary>
     public static RelayNode? EndOf(Settlement settlement)
     {
         if (settlement.Faction is not { } faction || KitOf(faction.def) is not { radio: { } set } kit) return null;
         bool main = kit.mainRadio != null && MainOf(faction) == settlement.ID;
-        if (EndFor(main ? kit.mainRadio! : set) is not { } end) return null;
+        if ((!main && TownRadios.MixOf(settlement, kit) is { } mine ? TownRadios.SetOf(settlement, mine, set) : EndFor(main ? kit.mainRadio! : set)) is not { } end) return null;
         if (main && Seen.Wants("radio.main-station", variant: kit.defName)) Seen.Note("radio.main-station", null, faction.Name + ", " + settlement.LabelCap, kit.defName);
         if (Seen.Wants("radio.settlement-kit", variant: kit.defName)) Seen.Note("radio.settlement-kit", null, faction.Name + ", " + settlement.LabelCap, kit.defName);
         return new RelayNode(end, settlement.Tile, settlement.LabelCap, settlement, SiteMetres: RelayNode.SiteOf(settlement.Tile));
     }
 
-    static readonly Dictionary<ThingDef, RadioEndpoint?> skyEnds = new();
+    /// <summary>Whether a settlement can answer at all: it has something to send on (Radio 0.199.0).</summary>
+    public static bool Talks(Settlement settlement) => EndOf(settlement) != null;
+
+    /// <summary>Whether a settlement can at least hear: a receiver is enough.</summary>
+    public static bool Hears(Settlement settlement) =>
+        Talks(settlement) || settlement.Faction is { } faction && KitOf(faction.def) is { radio: not null } kit && TownRadios.MixOf(settlement, kit) is { parts.Count: > 0 };
+
+    /// <summary>Whether a settlement works HF.</summary>
+    public static bool HasHf(Settlement settlement) => EndOf(settlement)?.End.Bands.Any(static band => band.path == BandPath.Hf) == true;
+
+    /// <summary>Whether a settlement sends on a band that carries to the country around it, VHF and up.</summary>
+    public static bool SendsNearby(Settlement settlement) => EndOf(settlement)?.End.Bands.Any(static band => band.path != BandPath.Hf) == true;
+
+    /// <summary>Whether somebody in a settlement works satellites (Radio 0.199.0).</summary>
+    public static bool WorksSatellites(Settlement settlement) => SendsNearby(settlement)
+        && (IsMain(settlement) || settlement.Faction is { } faction && KitOf(faction.def) is { } kit && (TownRadios.MixOf(settlement, kit) is not { } mine || mine.parts.Exists(static part => part.satellites)));
+
+    static readonly Dictionary<Thing, RadioEndpoint?> skyEnds = new();
     static readonly List<FeedSegment> NoFeedline = new();
 
     /// <summary>
     /// A settlement's radio for a call through a satellite (Radio 0.139.0; docs/development/radio-everywhere.md, RV4): the same set through the small
     /// beam its operator points at the sky (the rules' <see cref="RadioRulesDef.townSatelliteGainDbi"/>), since the mast's antenna looks along the
-    /// ground. Null when it keeps no radio. One end a kind of set, made once.
+    /// ground. Null when nobody there works
+    /// satellites. One end a kind of set, made once.
     /// </summary>
     public static RelayNode? EndTowardSky(Settlement settlement)
     {
-        if (EndOf(settlement) is not { } ground) return null;
-        ThingDef set = ground.End.Thing.def;
+        if (!WorksSatellites(settlement) || EndOf(settlement) is not { } ground) return null;
+        Thing set = ground.End.Thing;
         if (!skyEnds.TryGetValue(set, out RadioEndpoint? sky))
         {
             if (ground.End.Thing.TryGetComp<CompRadio>() is { } radio)

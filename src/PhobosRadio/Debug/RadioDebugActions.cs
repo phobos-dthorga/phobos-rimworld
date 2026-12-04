@@ -230,6 +230,27 @@ public static class RadioDebugActions
         Log.Message("[PhobosRadio] Towns " + (JointInitiative.AlwaysDoubts ? "now doubt every set of notes they can: from the second round on, and never twice running." : "doubt notes by chance again."));
     }
 
+    /// <summary>Radio 0.199.0: every town's kind, people and parts, in the log.</summary>
+    [DebugAction(Category, "Towns: list their kinds and radios", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void TownRadiosList() => Log.Message("[PhobosRadio] " + TownRadios.Everything());
+
+    /// <summary>Radio 0.199.0: every town drawn again as a new colony would find it, even those worked; what is known is forgotten.</summary>
+    [DebugAction(Category, "Towns: draw every radio mix again", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void TownRadiosAgain()
+    {
+        TownRadios.DrawAgain();
+        Log.Message("[PhobosRadio] " + TownRadios.Everything());
+    }
+
+    /// <summary>Radio 0.199.0: a visitor on the map, or anybody of a town's, tells of the nearest town not yet known.</summary>
+    [DebugAction(Category, "Towns: somebody tells of the nearest", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void TownRadiosTell()
+    {
+        Map map = Find.CurrentMap;
+        bool told = map.mapPawns.AllPawnsSpawned.Any(pawn => WordOfMouth.Visitor(pawn) && TownRadios.Tell(pawn, pawn.Faction, map, "visitors"));
+        if (!told) Log.Message("[PhobosRadio] No friendly visitors here whose faction has a town nobody has told of.");
+    }
+
     /// <summary>Radio 0.176.0: the research net is on now at the map in view, and a town asks for somebody to work with if one could.</summary>
     [DebugAction(Category, "Joint research: the research net, now", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void ResearchNetNow()

@@ -1,6 +1,6 @@
 # A living region (4 Dec 2026)
 
-**Status (4 Dec 2026):** design only. **Nothing is built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
+**Status (4 Dec 2026):** slice 1, towns of their own (LR1, LR2, LR5 and LR28), is built, on the owner's "Go for slice 1, Towns of their own" (Radio Framework 0.199.0 with Framework 0.446.0), not yet tested in game; [what differs from this design](#slice-1-as-built-4-dec-2026). **Nothing else here is built.** The owner's answers are in (4 Dec 2026, [below](#the-owners-answers); none is open), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
 feel "eventually ... and soon".
 
 **Where it came from:** while [the radio station](radio-broadcast-station.md) was being planned, the owner wrote: "I do wish to eventually setup something that works more in-tune with the games' own storytellers, so some towns might end up with VHF and UHF transceivers of their own but not HF, and other towns could have a totally
@@ -12,7 +12,7 @@ approaching completely new territory." [O]
 ## Read this first
 
 - **The idea in one line** [A]: **you know the world only through what you have built to hear and see it.** A war is tracks crossing on your scope, then a town you used to talk to that does not answer.
-- **Each town would have radios of its own mix** [O]. Today every town of one kind has the same.
+- **Each town has radios of its own mix** [O], since Radio Framework 0.199.0.
 - **Towns have a kind and a size already, in the owner's game** [O, C]: "metropolis", "large town", "modern village", "vicus". All of them come from one mod, Custom Base Framework. We read it where it is installed, and have sizes of our own where it is not.
 - **Towns change hands by default where a mod does that** [O], and keep their radio, their voices and your fans. **Nothing of ours ever wipes a town off the map, not even a nuclear strike** [O]: it would cheat the player.
 - **A nuked town stays, too** [O, seen in play]: it usually passes to the owner's side or an ally's, with the ground polluted and radioactive. [Why, in the code](#what-becomes-of-a-beaten-or-a-nuked-town).
@@ -95,9 +95,9 @@ Every number is the agent's [A], for the owner to revise, and each town differs 
 | Large town | 1,800 | 1,500 | VHF and UHF, usually HF, sometimes air band |
 | Metropolis | 3,000 | 4,000 | Nearly everything, and a station of its own |
 | Mountain city | 3,000 | 1,800 | HF before VHF: the hills are in the way |
-| Village, market town (Medieval 2) | 300, 900 | 120, 450 | Nothing, until somebody brings it |
-| Large market town, fortress city (Medieval 2) | 1,800, 3,000 | 1,200, 1,600 | Nothing, until somebody brings it |
-| Vicus, urbs (Classical) | 300, 1,800 | 150, 900 | Nothing, until somebody brings it |
+| Village, market town (Medieval 2) | 300, 900 | 130, 450 | Nothing, until somebody brings it |
+| Large market town, fortress city (Medieval 2) | 1,800, 3,000 | 1,100, 1,600 | Nothing, until somebody brings it |
+| Vicus, urbs (Classical) | 300, 1,800 | 130, 1,100 | Nothing, until somebody brings it |
 
 **Without that mod**, or for a town it does not build, each town is a village, a town, a large town or a city of its faction's level, drawn once from its number, with the same figures. So the sizes are there for every player, and the mod's own names where it is installed.
 
@@ -112,6 +112,24 @@ These ask `HasRadio(faction)` today [C], and each needs a look when towns differ
 | `JointAsks`, `JointJourneys` | Whether a partner can be written to | The partner's own town |
 | `WordOfMouth`, `RadioWorld` | Whether news comes by radio or by foot | The town's own. More towns then live by word of mouth, which is a good thing |
 | `RadioNetwork`, `RadioGuests`, `ConvoyReachSource` | Raiders' and travellers' field sets | The faction's level, as now: people on the move carry their own |
+
+#### Slice 1 as built (4 Dec 2026)
+
+**Where it is:** the kinds and sizes are the Framework's (`WorldMap/TownKinds.cs`, `Rules/TownKindRule.cs`, `TownKinds.xml`). The mixes are the radio's (`Services/TownRadios.cs`, `Physics/TownMixRule.cs`, `Defs/Radio/TownRadios.xml`), and `SettlementRadios` stays the one answer to what a town has. Every chance is in that XML, [A].
+
+| The design said | What was built, and why [A] |
+| --- | --- |
+| LR1: worked out each time, saved only where it changed | **A town's parts are saved once drawn.** A later version's odds, or a new part, then change no town a player has learnt. It also gives LR3 and LR30 somewhere to write |
+| LR1: a faction's kit named in XML wins | So **the Empire's towns are all alike**, since its kit names it. A kit can say `mixed` to change that |
+| Nothing on main stations | **A faction's main station keeps its whole set**, so a faction that has radio can always be heard somewhere, and "does this faction have a radio" stays true |
+| LR5: a town keeps every band it is being reached on | **It keeps its whole set**, which is simpler and can cut nothing. Towns with a card, a shared project, mail under way or letters are kept, and the 3 nearest to each home of a faction with a radio friend or a regular call, since those belong to a faction and not to a town |
+| LR28: many sets and good ones in a big town | **Power and mast follow the size**: half of its kit's in a village, twice the power and a quarter more mast in a city, in steps of a quarter, so a few kinds of set serve every town |
+| LR2: "never on HF" | The card says **not heard yet**, which is all that silence proves; **they have none** is only for what was told or seen |
+| A town with no set: more live by word of mouth | The runner's letter, research by road and the mail ask the town. **Visitors' news still goes by the faction**, as the visitors may come from any of its towns |
+
+**Cost:** nothing each tick. A town is drawn once, when first asked for (its tile, and one walk over the towns for how near the next one is), then a dictionary look-up. Once a game hour each caravan is looked at for the town it stands in; once a day the towns are walked for those that are gone. Not measured.
+
+**Left for slice 2:** no town's mix changes by itself (LR3), by trade (LR29) or by you (LR4). A town that is conquered keeps its parts, with the strength of its new owner's kit; what its voice is like then is LR30.
 
 ### B. Traffic in the air
 

@@ -73,7 +73,7 @@ public static class RadioPropaganda
             {
                 if (settlement.Faction != faction || !WorldPlaces.SameLayer(settlement.Tile, map.Tile)) continue;
                 float tiles = WorldPlaces.TilesApart(settlement.Tile, map.Tile);
-                if (tiles > best) continue;
+                if (tiles > best || !SettlementRadios.SendsNearby(settlement)) continue;
                 best = tiles;
                 nearest = settlement;
             }
@@ -121,6 +121,7 @@ public static class RadioPropaganda
             float loss = rules.propagandaCertaintyPerHour * (1.5f - tracker.Certainty);
             tracker.OffsetCertainty(-loss);
         }
+        if (heard > 0) TownRadios.HeardNearby(station.Settlement);
         int day = GenDate.DaysPassed;
         if ((heard > 0 || jammed > 0) && (!loggedDay.TryGetValue(station.Faction, out int last) || last != day))
         {

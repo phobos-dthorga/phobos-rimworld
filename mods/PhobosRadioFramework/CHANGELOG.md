@@ -24,6 +24,36 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.199.0] - 2026-12-04 - Draft
+
+Towns of their own: the first slice of the living region, on the owner's word. It needs D'thorga Framework 0.446.0. Every chance and figure is authored. Not yet tested in game (rows 1561 to 1576). **Two settings are new: How much towns' radios differ (Mixed), and All towns' radios known from the start (off).**
+
+### Added
+
+- **Each town has radios of its own mix**: VHF, UHF, HF, the air band, marine VHF by the sea, satellites, fast data, only a receiver, or nothing. How many live there, the land, the neighbours and their beliefs decide, and a town always gives the same answer. A village's set is weaker than a city's.
+- **You find out by listening.** A town on the world map has a **Radio** tab: what kind of town it is, how many live there, and each thing as heard, told, none or not heard yet. Calls, beacons, contests, the research net and propaganda fill it in. Friends on the radio, visitors and your own caravans tell the rest.
+- **How much towns' radios differ** (a setting): Alike, Mixed or Very mixed.
+- **All towns' radios known from the start** (a setting, off).
+
+### Changed
+
+- **What is in use stays.** In a colony from before, every town you have worked, written to or shared research with keeps its whole set, and so do the 3 nearest towns of a faction you have a radio friend or a regular call in.
+- **A faction's main town keeps everything, and the Empire's towns stay alike.**
+- **Everything asks the town now, and not its faction.** Only a town with HF is a beacon or works a contest. Only one that sends VHF or up helps passive radar or carries propaganda. Mail and calls by satellite need somebody there who works satellites. A town with no set is reached on foot: a runner's offer, and research by road.
+- **An enemy with only a receiver can still read plain mail.**
+
+### For modders
+
+- **Parts of a town's radio are Defs** (PhobosTownRadioPartDef): bands, modems, odds by tech level and people, and what the land and beliefs add. A kit that names its factions is kept whole unless it says mixed.
+
+### Dev actions
+
+- **Towns: list their kinds and radios**, **Towns: draw every radio mix again** and **Towns: somebody tells of the nearest**.
+
+### Dependencies
+
+- Needs D'thorga Framework 0.446.0 or later.
+
 ## [0.197.0] - 2026-12-04 - Draft
 
 Radio mail, the last of its 6 slices: who else reads your mail, on the owner's word. It needs D'thorga Framework 0.444.1. Every figure is authored. Not yet tested in game (rows 1507 to 1521). **Two settings are new, and both are off at first: Enemies may read plain mail, and False letters.**

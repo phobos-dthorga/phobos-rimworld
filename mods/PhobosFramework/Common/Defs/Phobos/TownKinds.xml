@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    What kinds of town there are, and how many live in one (Framework 0.446.0; docs/development/living-region.md, LR28). Every number of people is the agent's, authored [A], for
+    the owner to revise; each town differs from it by up to a quarter, always by the same. The game keeps no such figure.
+
+    A town is of the kind that names its plan, where a mod gives it one; else one is drawn among those of its faction's level, by how common each is. Another modder adds a Def for a
+    kind of theirs, or patches a plan's defName into one of these. A plan whose mod is not active does nothing.
+  -->
+
+  <!-- Custom Base Framework (Evil Eye Guy): every place it can build has this part, whose method says which plan it has or would get, and chooses nothing. -->
+  <Phobos.Framework.WorldMap.PhobosTownPlanSourceDef>
+    <defName>PhobosTownPlans_CustomBaseFramework</defName>
+    <label>Custom Base Framework's plans</label>
+    <compClass>CustomBaseFramework.WorldObjectComp_Plan</compClass>
+    <planMethod>VoraussichtlicherPlan</planMethod>
+  </Phobos.Framework.WorldMap.PhobosTownPlanSourceDef>
+
+  <!-- Before machines -->
+  <Phobos.Framework.WorldMap.PhobosTownKindDef>
+    <defName>PhobosTown_OldVillage</defName>
+    <label>village</label>
+    <description>A village with no machines to speak of.</description>
+    <size>Village</size>
+    <people>130</people>
+    <maxTechLevel>Medieval</maxTechLevel>
+    <commonality>6</commonality>
+    <plans>
+      <li>CBF_Plan_VFEM2_Village</li>
+      <li>CBF_Plan_Classical_Vicus</li>
+    </plans>
+  </Phobos.Framework.WorldMap.PhobosTownKindDef>
+
+  <Phobos.Framework.WorldMap.PhobosTownKindDef>
+    <defName>PhobosTown_MarketTown</defName>
+    <label>market town</label>
+    <description>A town round its market.</description>
+    <size>Town</size>
+    <people>450</people>
+    <minTechLevel>Medieval</minTechLevel>
+    <maxTechLevel>Medieval</maxTechLevel>
+    <commonality>3</commonality>
+    <plans>
+      <li>CBF_Plan_VFEM2_MarketTown</li>
+    </plans>
+  </Phobos.Framework.WorldMap.PhobosTownKindDef>
+
+  <Phobos.Framework.WorldMap.PhobosTownKindDef>
+    <defName>PhobosTown_LargeMarketTown</defName>
+    <label>large market town</label>
+    <description>A large town, with more than one market.</description>
+    <size>LargeTown</size>
+    <people>1100</people>
+    <minTechLevel>Medieval</minTechLevel>
+    <maxTechLevel>Medieval</maxTechLevel>
+    <commonality>1</commonality>
+    <plans>
+      <li>CBF_Plan_VFEM2_MarketCity</li>
+      <li>CBF_Plan_Classical_Urbs</li>
+    </plans>
+  </Phobos.Framework.WorldMap.PhobosTownKindDef>
+
+  <Phobos.Framework.WorldMap.PhobosTownKindDef>
+    <defName>PhobosTown_FortressCity</defName>
+    <label>fortress city</label>
+    <description>A city inside its walls.</description>
+    <size>City</size>
+    <people>1600</people>
+    <minTechLevel>Medieval</minTechLevel>
+    <maxTechLevel>Medieval</maxTechLevel>
+    <commonality>0.4</commonality>
+    <plans>
+      <li>CBF_Plan_VFEM2_FortressCity</li>
+    </plans>
+  </Phobos.Framework.WorldMap.PhobosTownKindDef>
+
+  <!-- With machines -->
+  <Phobos.Framework.WorldMap.PhobosTownKindDef>
+    <defName>PhobosTown_Village</defName>
+    <label>village</label>
+    <description>A few streets and the fields round them.</description>
+    <size>Village</size>
+    <people>180</people>
+    <minTechLevel>Industrial</minTechLevel>
+    <commonality>5</commonality>
+    <plans>
+      <li>CBF_Plan_ModernVillage</li>
+    </plans>
+  </Phobos.Framework.WorldMap.PhobosTownKindDef>
+
+  <Phobos.Framework.WorldMap.PhobosTownKindDef>
+    <defName>PhobosTown_Town</defName>
+    <label>town</label>
+    <description>A town with shops, a works or two and a council.</description>
+    <size>Town</size>
+    <people>900</people>
+    <minTechLevel>Industrial</minTechLevel>
+    <commonality>4</commonality>
+    <plans>
+      <li>CBF_Plan_ModernCity</li>
+    </plans>
+  </Phobos.Framework.WorldMap.PhobosTownKindDef>
+
+  <Phobos.Framework.WorldMap.PhobosTownKindDef>
+    <defName>PhobosTown_LargeTown</defName>
+    <label>large town</label>
+    <description>A large town that the villages round it look to.</description>
+    <size>LargeTown</size>
+    <people>1500</people>
+    <minTechLevel>Industrial</minTechLevel>
+    <commonality>2</commonality>
+    <plans>
+      <li>CBF_Plan_City</li>
+    </plans>
+  </Phobos.Framework.WorldMap.PhobosTownKindDef>
+
+  <Phobos.Framework.WorldMap.PhobosTownKindDef>
+    <defName>PhobosTown_Metropolis</defName>
+    <label>metropolis</label>
+    <description>The largest towns this world has left.</description>
+    <size>City</size>
+    <people>4000</people>
+    <minTechLevel>Industrial</minTechLevel>
+    <commonality>0.7</commonality>
+    <plans>
+      <li>CBF_Plan_Metropolis</li>
+    </plans>
+  </Phobos.Framework.WorldMap.PhobosTownKindDef>
+
+  <!-- Only where a plan says so: it is cut into a mountain, which a draw could not know. -->
+  <Phobos.Framework.WorldMap.PhobosTownKindDef>
+    <defName>PhobosTown_MountainCity</defName>
+    <label>mountain city</label>
+    <description>A city cut into the rock.</description>
+    <size>City</size>
+    <people>1800</people>
+    <plans>
+      <li>CBF_Plan_Vanilla_MountainCity</li>
+    </plans>
+  </Phobos.Framework.WorldMap.PhobosTownKindDef>
+</Defs>

@@ -169,8 +169,8 @@ public static class RadioContests
             .Where(end => end.Bands.Any(def.bands.Contains) && RadioOnAir.UserOf(map, end, op) == null).ToList();
         if (ours.Count == 0) return 0;
         RadioEndpoint used = ours.MaxBy(end => end.Bands.Where(def.bands.Contains).Max(end.GainOn))!;
-        var towns = Find.WorldObjects.Settlements.Where(st => st.Faction is { IsPlayer: false } f && SettlementRadios.HasRadio(f)
-            && WorldPlaces.SameLayer(st.Tile, map.Tile) && !run.Worked.Contains(st.ID)).OrderBy(st => st.ID).ToList();
+        var towns = Find.WorldObjects.Settlements.Where(st => st.Faction is { IsPlayer: false } && WorldPlaces.SameLayer(st.Tile, map.Tile)
+            && !run.Worked.Contains(st.ID) && SettlementRadios.HasHf(st)).OrderBy(st => st.ID).ToList();
         int made = 0;
         for (int i = 0; i < System.Math.Min(TownsATry, towns.Count); i++)
         {
@@ -186,6 +186,7 @@ public static class RadioContests
                 }
             if (!through) continue;
             run.Worked.Add(town.ID);
+            TownRadios.Heard(town, far.Bands[0]);
             string area = QslCalls.AreaOf(town.Tile);
             if (area.Length > 0 && !run.Areas.Contains(area)) run.Areas.Add(area);
             made++;

@@ -1146,6 +1146,7 @@ PhobosMail.Deliver(message);
 - A message takes about 2 to 3 kB in the save. The player's setting **Most mail kept** limits how many.
 - `Phobos.Framework.Rules.MailboxRule` has the grades, what goes first at the limit and what goes on the air first; `FlatMapRule` lays a piece of the planet out flat, for a map in a window. Neither touches the game.
 - **A kind may take a thing's picture** (0.442.0): `iconThing` in place of `iconPath`, for a picture that is a folder or changes with the number.
+- **What a town is** (0.446.0): `Phobos.Framework.WorldMap.TownKinds.Of(settlement)` gives its `PhobosTownKindDef` (label, `size`) and how many `People` live there; null for the player's own and for machines and insects. A kind of your own is a Def with `size`, `people`, `minTechLevel`, `maxTechLevel` and `commonality` (0 for one only ever read from a plan). **A mod that plans its towns** is read by a `PhobosTownPlanSourceDef`: the world object comp's full name (`compClass`) and its public method that returns the plan's Def (`planMethod`); list the plans' defNames in a kind's `plans`.
 - **A letter may be sealed** (0.444.1): `isSealed` on the message. The Framework only keeps it; D'thorga Radio Framework draws red wax on the paper.
 
 ### News of the colony's places (Framework 0.442.0)

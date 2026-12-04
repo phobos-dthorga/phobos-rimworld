@@ -134,6 +134,15 @@
       "opened at the other home": [{"key": "radio.mailbag-opened", "variant": "home"}]
     }},
     "1520": [{"key": "radio.mailbag-lost"}],
+    "1561": {"parts": {
+      "a kind": ["world.town-kind"],
+      "a mix of its own": ["radio.town-mix"]
+    }},
+    "1564": [{"key": "radio.town-kept", "expect": {"kept": ">= 1"}}],
+    "1565": ["radio.town-heard"],
+    "1566": [{"key": "radio.town-told", "variant": "visitors"}],
+    "1567": [{"key": "radio.town-told", "variant": "friend"}],
+    "1568": [{"key": "radio.town-told", "variant": "seen on a visit"}],
     "1273": [{"key": "radio.mail-hf-hours", "variant": "open"}],
     "1274": {"parts": {
       "crossed by HF": [{"key": "radio.mail-step", "variant": "PhobosRadio_ByHF"}],

@@ -72,6 +72,9 @@ public static class RadioFriends
         }
     }
 
+    /// <summary>The factions the colony has radio friends in.</summary>
+    internal static IEnumerable<Faction?> Factions => friendships.Values.Select(static held => held.Friend?.Faction);
+
     /// <summary>A colonist's friendship, or null.</summary>
     public static RadioFriendship? Of(Pawn colonist) => friendships.TryGetValue(colonist, out var held) ? held : null;
 
@@ -127,6 +130,8 @@ public static class RadioFriends
         colonist.needs?.mood?.thoughts?.memories?.TryGainMemory(ThoughtMaker.MakeThought(RadioFriendDefOf.PhobosRadio_ChattedWithRadioFriend, stage));
         if (Seen.Wants("radio.friend-chat", colonist, stage.ToString()))
             Seen.Note("radio.friend-chat", colonist, held.Friend.LabelShort + ", " + held.Hours.ToString("0.0") + " h", stage.ToString());
+        // Radio 0.199.0: now and then they speak of a town of theirs, and what it has on the air.
+        if (ticks >= GenDate.TicksPerHour && colonist.MapHeld is { } home && Rand.Chance(PhobosTownRadioRulesDef.Only.friendTellsChance)) TownRadios.Tell(held.Friend, faction, home, "friend");
         if (ticks < rules.friendGoodwillChatTicks || rules.friendGoodwillPerQuadrum <= 0 || !FactionDoctors.Talks(faction)) return;
         int quadrum = (int)(Find.TickManager.TicksAbs / GenDate.TicksPerQuadrum);
         if (!goodwillQuadrum.TryGetValue(faction, out var lastQuadrum) || lastQuadrum != quadrum)

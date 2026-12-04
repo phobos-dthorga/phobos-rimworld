@@ -275,7 +275,7 @@ public static class JointAsks
     /// </summary>
     internal static JointAsk New(JointPartner partner, Map home, float points, float saved, bool first = false)
     {
-        bool radio = partner.faction is not { } asking || SettlementRadios.HasRadio(asking);
+        bool radio = !JointJourneys.NoRadio(partner.town);
         var kinds = DefDatabase<JointAskDef>.AllDefsListForReading
             .Where(kind => kind != partner.lastAsk && kind.leastHoursSaved <= saved && kind.Commonality(first) > 0f && (radio || !kind.needsRadio))
             .Select(kind => (Kind: kind, Weight: kind.Commonality(first) * (Suits(kind, partner) ? 1f : Elsewhere))).ToList();

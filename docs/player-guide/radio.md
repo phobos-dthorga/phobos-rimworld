@@ -544,7 +544,40 @@ trade talks. Nothing to press: it happens by itself when both are in radio touch
 **Each faction's towns keep a radio that suits them** (Radio Framework 0.77.0). Tribes and medieval towns keep **none**: they never
 hear you, help you or overhear you. Industrial towns keep a **base station on a 20 m mast** (VHF, UHF and HF). Spacer and more
 advanced towns keep a **stronger, quieter set on a 30 m mast**, on every band, so they are heard further away; with Royalty, **the
-Empire's** stations are the strongest of all. Every call, friend, doctor and neighbour below reaches only towns with a radio.
+Empire's** stations are the strongest of all. That is how strong a faction's sets are; **what each town has of them differs** (below). Every call, friend, doctor and neighbour reaches only towns with a radio.
+
+### Each town has its own mix (from 0.199.0)
+
+**One town has only VHF, another HF and no VHF, a harbour marine VHF, a small village perhaps only a receiver, or nothing.** The same town always has the same.
+
+| What decides | How |
+| --- | --- |
+| **How many live there** | A village of about 180 often has one set. A city of 4,000 has nearly everything, and a stronger set on a taller mast |
+| **The land** | In large hills and mountains more have HF and fewer VHF. Only towns by the sea have marine VHF |
+| **Neighbours** | A town with nobody within 5 tiles more often has HF |
+| **Beliefs** (Ideology) | Those who love machines have more, those who love wild nature less, and those who preach have HF |
+
+**To see it**: select a town on the world map and open its **Radio** tab. It says what kind of town it is and how many live there. Each thing is **heard**, **they have it**, **they have none**, or **not heard yet**.
+
+**It fills in as you go:**
+
+- **By radio**: calls with them, beacons, contests, the research net and their propaganda each show what they were heard on.
+- **By being told**: a group that visits your home tells of one town of theirs, and a radio friend may after an hour's chat. Your own caravan or people in a town see all of it.
+
+**What it means for you:**
+
+- **You need what they have.** A town with only HF does not hear your VHF mast, however near it is. A town with no set is reached on foot.
+- **Mail and calls by satellite** reach only towns where somebody works satellites. **Fast mail by data radio** needs their fast data.
+- **Passive radar** has fewer towns to listen by.
+
+**Gotchas:**
+
+- **A colony from before loses nothing it uses.** Every town you have worked, written to or shared research with keeps its whole set. So do the 3 nearest towns of a faction where you have a radio friend or a regular call.
+- **A faction's main town has everything, always.** The Empire's towns are all alike.
+- **Settings** (Calling other people, under Other factions): **How much towns' radios differ** (Mixed at first; Alike is as it was before) and **All towns' radios known from the start** (off).
+- With **Custom Base Framework**, a town is the kind that mod builds there: a metropolis, a modern village, a vicus.
+
+### The main station
 
 **Each faction's oldest town is its main station** (from 0.137.0), with a far stronger HF transmitter and antenna than its other towns,
 so it is often the one you hear from the other side of the planet. The call menu says when you are calling one. If it falls, their

@@ -73,7 +73,7 @@ public static class RadioBeacons
     }
 
     static bool CanBeBeacon(Settlement settlement) =>
-        settlement.Faction is { IsPlayer: false } faction && !faction.defeated && SettlementRadios.HasRadio(faction) && WorldPlaces.OnSurface(settlement.Tile);
+        settlement.Faction is { IsPlayer: false, defeated: false } && WorldPlaces.OnSurface(settlement.Tile) && SettlementRadios.HasHf(settlement);
 
     /// <summary>The chain's towns now, choosing or refilling it at most once a game hour.</summary>
     public static IReadOnlyList<Settlement> Chain()
@@ -192,6 +192,7 @@ public static class RadioBeacons
                 {
                     if (logged.Contains(h.Settlement.ID)) continue;
                     logged.Add(h.Settlement.ID);
+                    TownRadios.Heard(h.Settlement, h.Band);
                     RadioLog.Add(RadioLogKind.Watch, "PhobosRadioBeacon_Logged".Translate(h.Call.Named("CALL"), h.Settlement.LabelCap.Named("PLACE"),
                             h.Km.ToString("N0").Named("KM"), h.Band.label.Named("BAND"), Watts(h.WeakestWatts).Named("WATTS")).Resolve(),
                         new RadioLogContact(h.Call, h.Band, BeaconDef?.GetCompProperties<CompProperties_Radio>()?.mode,

@@ -473,7 +473,7 @@ public static class FactionDoctors
         {
             if (settlement.Faction is not { } faction || !asks(faction)) continue;
             float tiles = SpacePath.GroundTilesApart(tile, settlement.Tile, rules);
-            if (tiles <= reach) near.Add((settlement, tiles));
+            if (tiles <= reach && SettlementRadios.Talks(settlement)) near.Add((settlement, tiles));
         }
         return from.Airborne
             ? near.GroupBy(place => place.Town.Faction).SelectMany(towns => towns.OrderBy(place => place.Tiles).Take(rules.factionSearchAirTowns)).Select(place => place.Town)

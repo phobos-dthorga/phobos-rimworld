@@ -509,6 +509,7 @@ public static class RadioQsl
         RadioBeams.Heard(from, settlement.Tile, link.MarginDb);
         // Radio 0.139.0: and one through satellites takes its channels there.
         RelayNodes.Book(link.Way);
+        TownRadios.Heard(link);
         if (link.Way is { } way)
         {
             string how = way.Ground != null ? "ground station" : way.Satellites.Count == 1 ? "one" : "two";

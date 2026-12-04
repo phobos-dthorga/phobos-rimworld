@@ -422,8 +422,8 @@ public class ChoiceLetter_PhobosRunner : ChoiceLetter
                 },
                 resolveTree = true,
             };
-            // Radio 0.159.0: the middle way, for a faction that keeps a radio; a tribe's runner offers only the journey.
-            if (SettlementRadios.HasRadio(faction))
+            // Radio 0.159.0: the middle way, for a town that can be talked to; the runner of one with no radio offers only the journey.
+            if (SettlementRadios.Talks(settlement))
             {
                 (Pawn? helper, string? refused) = RadioRunners.ByRadio(faction, skill, minLevel);
                 var radio = new DiaOption(UI.RadioCallDialog.TalkThroughLabel(helper))

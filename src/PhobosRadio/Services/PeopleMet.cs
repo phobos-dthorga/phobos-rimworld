@@ -227,6 +227,9 @@ public static class LastLetters
     static int readTick = -99999;
     static long Now => Find.TickManager.TicksAbs;
 
+    /// <summary>The towns whose people write to the colony.</summary>
+    internal static IEnumerable<Settlement?> WrittenWith => towns.Select(static pen => pen.town);
+
     public static void Clear()
     {
         towns = new List<PenTown>();

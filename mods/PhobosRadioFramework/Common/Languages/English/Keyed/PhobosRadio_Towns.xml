@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Each town's own radios, and what is known of them (Radio 0.199.0). The card is a tab on the world map. -->
+  <PhobosRadioTown_Tab>Radio</PhobosRadioTown_Tab>
+  <PhobosRadioTown_About>{KIND}, about {PEOPLE} people.</PhobosRadioTown_About>
+  <PhobosRadioTown_Main>The main station of {FACTION}: their strongest set, on everything they have.</PhobosRadioTown_Main>
+  <PhobosRadioTown_Pane>On the air: {PARTS}</PhobosRadioTown_Pane>
+  <PhobosRadioTown_Heard>heard</PhobosRadioTown_Heard>
+  <PhobosRadioTown_Told>they have it</PhobosRadioTown_Told>
+  <PhobosRadioTown_None>they have none</PhobosRadioTown_None>
+  <PhobosRadioTown_NotHeard>not heard yet</PhobosRadioTown_NotHeard>
+  <PhobosRadioTown_NoRadio>They keep no radio. Nobody there can hear a call or make one.</PhobosRadioTown_NoRadio>
+  <PhobosRadioTown_HintListen>What is not heard yet may or may not be there. It fills in as you hear them or talk with them. Friends on the radio, visitors to your home and your own caravans in their town tell you the rest.</PhobosRadioTown_HintListen>
+  <PhobosRadioTown_HintAll>You know all they have.</PhobosRadioTown_HintAll>
+  <PhobosRadioTown_HintNothing>They have nothing on the air at all. Only people reach them.</PhobosRadioTown_HintNothing>
+  <PhobosRadioTown_Says>{TELLER} of {FACTION} speaks of {TOWN}. {RADIO}</PhobosRadioTown_Says>
+  <PhobosRadioTown_SaysHas>They have on the air: {PARTS}.</PhobosRadioTown_SaysHas>
+  <PhobosRadioTown_SaysReceiver>They have a receiver there, and nothing to answer with.</PhobosRadioTown_SaysReceiver>
+  <PhobosRadioTown_SaysNothing>They have no radio there at all.</PhobosRadioTown_SaysNothing>
+  <PhobosRadio_SettingTownRadioMix>How much towns' radios differ</PhobosRadio_SettingTownRadioMix>
+  <PhobosRadio_SettingTownRadioMixDesc>Whether each town has radios of its own: one only VHF, another HF and no VHF, a harbour marine VHF, a small village perhaps only a receiver. Its size, its land, its neighbours and its beliefs decide, and the same town always gives the same answer.\n\nA faction's main town always has everything, and the Empire's towns are always alike. Changing this in a colony never takes away a link in use: towns you have worked, written to or shared research with keep what they had.</PhobosRadio_SettingTownRadioMixDesc>
+  <PhobosRadio_TownMixingAlike>Alike</PhobosRadio_TownMixingAlike>
+  <PhobosRadio_TownMixingAlikeDesc>Every town of a faction has the same radios.</PhobosRadio_TownMixingAlikeDesc>
+  <PhobosRadio_TownMixingMixed>Mixed</PhobosRadio_TownMixingMixed>
+  <PhobosRadio_TownMixingMixedDesc>Small towns lack a good deal, cities little.</PhobosRadio_TownMixingMixedDesc>
+  <PhobosRadio_TownMixingVeryMixed>Very mixed</PhobosRadio_TownMixingVeryMixed>
+  <PhobosRadio_TownMixingVeryMixedDesc>More towns lack something, and more have no radio at all.</PhobosRadio_TownMixingVeryMixedDesc>
+  <PhobosRadio_SettingTownRadiosKnown>All towns' radios known from the start</PhobosRadio_SettingTownRadiosKnown>
+  <PhobosRadio_SettingTownRadiosKnownDesc>Every town's card on the world map shows all it has on the air. While this is off, the card fills in as you hear a town or talk with it, and as friends, visitors and your own caravans tell of it.</PhobosRadio_SettingTownRadiosKnownDesc>
+</LanguageData>

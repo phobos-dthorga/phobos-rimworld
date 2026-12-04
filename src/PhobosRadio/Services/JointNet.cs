@@ -223,13 +223,15 @@ public static class JointNet
             if (reached.TryGetValue(town, out FactionDoctorLink? link)) return new Voice(town, link.MarginDb < Rules.cleanDb, true);
             if (SettlementRadios.EndOf(town) is not { } there) return null;
             double hear = double.NegativeInfinity, heard = double.NegativeInfinity;
+            BandDef? on = null;
             foreach (RelayNode end in ends)
             {
                 if (LinkBudgetService.EvaluateWorld(end, there, Rules) is not { } way) continue;
-                hear = Math.Max(hear, way.Budget.Reverse.MarginDb);
+                if (way.Budget.Reverse.MarginDb > hear) (hear, on) = (way.Budget.Reverse.MarginDb, way.Band);
                 heard = Math.Max(heard, way.Budget.Forward.MarginDb);
             }
             NetHeard how = JointNetRule.Heard(hear, SpeechLines.LeastDb(there.End.Mode, Rules), Rules.cleanDb);
+            if (how != NetHeard.No) TownRadios.Heard(town, on);
             return how == NetHeard.No ? null : new Voice(town, how == NetHeard.Faint, heard >= SpeechLines.LeastDb(there.End.Mode, Rules));
         }
 

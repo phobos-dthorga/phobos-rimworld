@@ -23,6 +23,12 @@ public class SettlementRadioKitDef : Def
     /// <summary>The set a faction's main station keeps (Radio 0.137.0; docs/development/radio-hf-planet.md, the owner's card of 2 Dec 2026): its
     /// oldest standing town's. None: the same set as its other towns.</summary>
     public ThingDef? mainRadio;
+    /// <summary>
+    /// Whether each town of this kit has radios of its own mix (Radio 0.199.0; <see cref="PhobosTownRadioPartDef"/>), the kit giving how strong they are. Not said: yes for a kit chosen by
+    /// tech level, no for one that names its factions, whose towns all keep its set as it is.
+    /// </summary>
+    public bool? mixed;
+    public bool Mixes => mixed ?? factions.Count == 0;
 
     public override IEnumerable<string> ConfigErrors()
     {

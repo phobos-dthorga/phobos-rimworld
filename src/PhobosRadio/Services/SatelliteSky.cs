@@ -46,7 +46,7 @@ public static class SatelliteSky
 
     static readonly TickCache<(Map Home, ThingDef Radio, double Height), List<HomeSky>> homeLinks = new(HomeKeepTicks, 64);
     static readonly TickCache<(WorldObject_PhobosSatellite Satellite, Map Home), HomeSky?> homeBest = new(HomeKeepTicks, 64);
-    static readonly TickCache<(ThingDef Set, ThingDef Radio, double Height), SkyLink?> townLinks = new(TownKeepTicks, 64);
+    static readonly TickCache<(Thing Set, ThingDef Radio, double Height), SkyLink?> townLinks = new(TownKeepTicks, 64);
     static readonly TickCache<(WorldObject_PhobosSatellite Satellite, PlanetTile Tile, int Channels, double Share), SkyFigures> figures = new(FiguresKeepTicks, 1024);
 
     static readonly TickCache<(WorldObject_PhobosSatellite Satellite, Map Home), SkyWhy?> whys = new(HomeKeepTicks, 64);
@@ -280,7 +280,7 @@ public static class SatelliteSky
     static SkyLink? TownLink(WorldObject_PhobosSatellite satellite, Settlement town)
     {
         if (satellite.MailRadio is not { } radio || SettlementRadios.EndTowardSky(town) is not { } end) return null;
-        var key = (end.End.Thing.def, radio, satellite.HeightMetres);
+        var key = (end.End.Thing, radio, satellite.HeightMetres);
         if (townLinks.TryGet(key, out SkyLink? held)) return held;
         SkyLink? link = SettlementRadios.EndFor(radio) is { } far ? Of(end, far, satellite.HeightMetres) : null;
         townLinks.Set(key, link);

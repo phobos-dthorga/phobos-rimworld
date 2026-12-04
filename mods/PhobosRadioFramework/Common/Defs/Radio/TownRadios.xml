@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    What a town may have on the air (Radio 0.199.0; docs/development/living-region.md, LR1; the owner, 4 Dec 2026: "some towns might end up with VHF and UHF transceivers of their own but
+    not HF, and other towns could have a totally different mix to that"). A town's set is its faction's kit (SettlementKits.xml: how strong, how tall a mast) with the parts it has. Each
+    part is drawn by its own chance: by how many live there, for factions of a tech level and above, then what the sea, the hills, no neighbours and beliefs add. Every chance and every sum here is
+    the agent's, authored [A], for the owner to revise. The feel they stand on: small places keep one cheap set, VHF first; a harbour keeps marine VHF; people far from anybody,
+    or with hills about them, keep HF, as remote stations do; an airfield, a satellite operator and fast data come with size.
+
+    A faction's oldest town, its main station, keeps the kit's whole set, and so does every town of a kit that names its factions. Another modder adds a part, or patches these.
+  -->
+
+  <Phobos.Radio.PhobosTownRadioRulesDef>
+    <defName>PhobosRadio_TownRules</defName>
+    <label>towns' radios</label>
+    <lonelyTiles>5</lonelyTiles>
+    <!-- People against the share of its kit's power and of its mast's height [A]: a village has a smaller set on a lower mast, a city the reverse. To the nearest quarter. -->
+    <powerByPeople>
+      <points>
+        <li>(100, 0.5)</li>
+        <li>(500, 0.75)</li>
+        <li>(900, 1)</li>
+        <li>(1500, 1.25)</li>
+        <li>(4000, 2)</li>
+      </points>
+    </powerByPeople>
+    <mastByPeople>
+      <points>
+        <li>(100, 0.5)</li>
+        <li>(500, 0.75)</li>
+        <li>(900, 1)</li>
+        <li>(4000, 1.25)</li>
+      </points>
+    </mastByPeople>
+    <friendTellsChance>0.35</friendTellsChance>
+  </Phobos.Radio.PhobosTownRadioRulesDef>
+
+  <Phobos.Radio.PhobosTownRadioPartDef>
+    <defName>PhobosRadio_TownVHF</defName>
+    <label>VHF</label>
+    <description>A voice set for the country around, as most places have. Hills stop it.</description>
+    <order>10</order>
+    <bands>
+      <li>PhobosRadio_VHF</li>
+    </bands>
+    <odds>
+      <li>
+        <minTechLevel>Industrial</minTechLevel>
+        <byPeople>
+          <points>
+            <li>(100, 0.7)</li>
+            <li>(500, 0.9)</li>
+            <li>(1500, 1)</li>
+          </points>
+        </byPeople>
+      </li>
+      <li>
+        <minTechLevel>Spacer</minTechLevel>
+        <byPeople>
+          <points>
+            <li>(100, 0.85)</li>
+            <li>(500, 1)</li>
+          </points>
+        </byPeople>
+      </li>
+    </odds>
+    <hillsAdds>-0.35</hillsAdds>
+    <beliefs>
+      <li MayRequire="Ludeon.RimWorld.Ideology">
+        <meme>NaturePrimacy</meme>
+        <adds>-0.2</adds>
+      </li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">
+        <meme>TreeConnection</meme>
+        <adds>-0.15</adds>
+      </li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">
+        <meme>Transhumanist</meme>
+        <adds>0.15</adds>
+      </li>
+    </beliefs>
+  </Phobos.Radio.PhobosTownRadioPartDef>
+
+  <Phobos.Radio.PhobosTownRadioPartDef>
+    <defName>PhobosRadio_TownUHF</defName>
+    <label>UHF</label>
+    <description>A voice set for short ways and for getting through walls: a busy town's.</description>
+    <order>20</order>
+    <bands>
+      <li>PhobosRadio_UHF</li>
+    </bands>
+    <odds>
+      <li>
+        <minTechLevel>Industrial</minTechLevel>
+        <byPeople>
+          <points>
+            <li>(100, 0.25)</li>
+            <li>(500, 0.6)</li>
+            <li>(900, 0.75)</li>
+            <li>(1500, 0.95)</li>
+            <li>(4000, 1)</li>
+          </points>
+        </byPeople>
+      </li>
+      <li>
+        <minTechLevel>Spacer</minTechLevel>
+        <byPeople>
+          <points>
+            <li>(100, 0.5)</li>
+            <li>(500, 0.8)</li>
+            <li>(1500, 1)</li>
+          </points>
+        </byPeople>
+      </li>
+    </odds>
+    <beliefs>
+      <li MayRequire="Ludeon.RimWorld.Ideology">
+        <meme>NaturePrimacy</meme>
+        <adds>-0.2</adds>
+      </li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">
+        <meme>Transhumanist</meme>
+        <adds>0.15</adds>
+      </li>
+    </beliefs>
+  </Phobos.Radio.PhobosTownRadioPartDef>
+
+  <Phobos.Radio.PhobosTownRadioPartDef>
+    <defName>PhobosRadio_TownHF</defName>
+    <label>HF</label>
+    <description>A long-distance set, on the bands that bounce off the sky. It reaches far across the planet when a band is open, with slow data too.</description>
+    <order>30</order>
+    <bands>
+      <li>PhobosRadio_HF160</li>
+      <li>PhobosRadio_HF80</li>
+      <li>PhobosRadio_HF40</li>
+      <li>PhobosRadio_HF30</li>
+      <li>PhobosRadio_HF20</li>
+      <li>PhobosRadio_HF17</li>
+      <li>PhobosRadio_HF15</li>
+      <li>PhobosRadio_HF12</li>
+      <li>PhobosRadio_HF10</li>
+    </bands>
+    <modems>
+      <li>PhobosRadio_DataHf</li>
+    </modems>
+    <odds>
+      <li>
+        <minTechLevel>Industrial</minTechLevel>
+        <byPeople>
+          <points>
+            <li>(100, 0.2)</li>
+            <li>(900, 0.45)</li>
+            <li>(1500, 0.75)</li>
+            <li>(4000, 0.95)</li>
+          </points>
+        </byPeople>
+      </li>
+      <li>
+        <minTechLevel>Spacer</minTechLevel>
+        <byPeople>
+          <points>
+            <li>(100, 0.4)</li>
+            <li>(900, 0.7)</li>
+            <li>(1500, 0.9)</li>
+            <li>(4000, 1)</li>
+          </points>
+        </byPeople>
+      </li>
+    </odds>
+    <hillsAdds>0.35</hillsAdds>
+    <lonelyAdds>0.25</lonelyAdds>
+    <beliefs>
+      <li MayRequire="Ludeon.RimWorld.Ideology">
+        <meme>NaturePrimacy</meme>
+        <adds>-0.1</adds>
+      </li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">
+        <meme>Proselytizer</meme>
+        <adds>0.25</adds>
+      </li>
+    </beliefs>
+  </Phobos.Radio.PhobosTownRadioPartDef>
+
+  <Phobos.Radio.PhobosTownRadioPartDef>
+    <defName>PhobosRadio_TownAir</defName>
+    <label>air band</label>
+    <description>An airfield's sets, to talk to aircraft.</description>
+    <order>40</order>
+    <bands>
+      <li>PhobosRadio_Airband</li>
+      <li>PhobosRadio_MilitaryUHF</li>
+    </bands>
+    <odds>
+      <li>
+        <minTechLevel>Industrial</minTechLevel>
+        <byPeople>
+          <points>
+            <li>(100, 0)</li>
+            <li>(900, 0.05)</li>
+            <li>(1500, 0.25)</li>
+            <li>(4000, 0.85)</li>
+          </points>
+        </byPeople>
+      </li>
+      <li>
+        <minTechLevel>Spacer</minTechLevel>
+        <byPeople>
+          <points>
+            <li>(100, 0.1)</li>
+            <li>(900, 0.5)</li>
+            <li>(1500, 0.8)</li>
+            <li>(4000, 1)</li>
+          </points>
+        </byPeople>
+      </li>
+    </odds>
+  </Phobos.Radio.PhobosTownRadioPartDef>
+
+  <Phobos.Radio.PhobosTownRadioPartDef>
+    <defName>PhobosRadio_TownMarine</defName>
+    <label>marine VHF</label>
+    <description>A harbour's set, to talk to boats. Only towns by the sea have one.</description>
+    <order>50</order>
+    <bands>
+      <li>PhobosRadio_Marine</li>
+    </bands>
+    <needsCoast>true</needsCoast>
+    <odds>
+      <li>
+        <minTechLevel>Industrial</minTechLevel>
+        <byPeople>
+          <points>
+            <li>(100, 0.5)</li>
+            <li>(900, 0.8)</li>
+            <li>(4000, 1)</li>
+          </points>
+        </byPeople>
+      </li>
+      <li>
+        <minTechLevel>Spacer</minTechLevel>
+        <byPeople>
+          <points>
+            <li>(100, 0.6)</li>
+            <li>(900, 0.9)</li>
+            <li>(4000, 1)</li>
+          </points>
+        </byPeople>
+      </li>
+    </odds>
+  </Phobos.Radio.PhobosTownRadioPartDef>
+
+  <Phobos.Radio.PhobosTownRadioPartDef>
+    <defName>PhobosRadio_TownSatellite</defName>
+    <label>satellites</label>
+    <description>Somebody there works satellites: a small beam turned up at them, on their own VHF or UHF.</description>
+    <order>60</order>
+    <satellites>true</satellites>
+    <odds>
+      <li>
+        <minTechLevel>Industrial</minTechLevel>
+        <byPeople>
+          <points>
+            <li>(100, 0.1)</li>
+            <li>(900, 0.3)</li>
+            <li>(1500, 0.55)</li>
+            <li>(4000, 0.9)</li>
+          </points>
+        </byPeople>
+      </li>
+      <li>
+        <minTechLevel>Spacer</minTechLevel>
+        <byPeople>
+          <points>
+            <li>(100, 0.4)</li>
+            <li>(900, 0.7)</li>
+            <li>(1500, 0.9)</li>
+            <li>(4000, 1)</li>
+          </points>
+        </byPeople>
+      </li>
+    </odds>
+    <lonelyAdds>0.1</lonelyAdds>
+    <beliefs>
+      <li MayRequire="Ludeon.RimWorld.Ideology">
+        <meme>NaturePrimacy</meme>
+        <adds>-0.2</adds>
+      </li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">
+        <meme>Transhumanist</meme>
+        <adds>0.15</adds>
+      </li>
+    </beliefs>
+  </Phobos.Radio.PhobosTownRadioPartDef>
+
+  <Phobos.Radio.PhobosTownRadioPartDef>
+    <defName>PhobosRadio_TownData</defName>
+    <label>fast data</label>
+    <description>Modems that send mail and papers in seconds, over their VHF or UHF.</description>
+    <order>70</order>
+    <modems>
+      <li>PhobosRadio_DataNarrow</li>
+      <li>PhobosRadio_DataWide</li>
+    </modems>
+    <odds>
+      <li>
+        <minTechLevel>Industrial</minTechLevel>
+        <byPeople>
+          <points>
+            <li>(100, 0.15)</li>
+            <li>(900, 0.5)</li>
+            <li>(1500, 0.8)</li>
+            <li>(4000, 1)</li>
+          </points>
+        </byPeople>
+      </li>
+      <li>
+        <minTechLevel>Spacer</minTechLevel>
+        <byPeople>
+          <points>
+            <li>(100, 0.4)</li>
+            <li>(900, 0.8)</li>
+            <li>(1500, 1)</li>
+          </points>
+        </byPeople>
+      </li>
+    </odds>
+    <beliefs>
+      <li MayRequire="Ludeon.RimWorld.Ideology">
+        <meme>NaturePrimacy</meme>
+        <adds>-0.2</adds>
+      </li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">
+        <meme>Transhumanist</meme>
+        <adds>0.15</adds>
+      </li>
+    </beliefs>
+  </Phobos.Radio.PhobosTownRadioPartDef>
+
+  <Phobos.Radio.PhobosTownRadioPartDef>
+    <defName>PhobosRadio_TownReceiver</defName>
+    <label>a receiver only</label>
+    <description>They hear the country around and can answer nobody. News reaches them; a word from them comes on foot.</description>
+    <order>80</order>
+    <receiveOnly>true</receiveOnly>
+    <odds>
+      <li>
+        <minTechLevel>Industrial</minTechLevel>
+        <byPeople>
+          <points>
+            <li>(100, 0.8)</li>
+            <li>(900, 0.95)</li>
+          </points>
+        </byPeople>
+      </li>
+    </odds>
+  </Phobos.Radio.PhobosTownRadioPartDef>
+</Defs>

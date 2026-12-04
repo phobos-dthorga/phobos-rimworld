@@ -64,7 +64,7 @@ public static class HfOutlook
             bool keyed = HfReach.Best(ends.Where(end => RadioMorse.Can(end.End)).ToList(), rules, f => f == faction, morse) != null;
             return (keyed ? OutOfReach.NeedsOperator : OutOfReach.NeedsKey, 0);
         }
-        var towns = Find.WorldObjects.Settlements.Where(town => town.Faction == faction && WorldPlaces.SameLayer(map.Tile, town.Tile) && town.Tile != map.Tile)
+        var towns = Find.WorldObjects.Settlements.Where(town => town.Faction == faction && WorldPlaces.SameLayer(map.Tile, town.Tile) && town.Tile != map.Tile && SettlementRadios.HasHf(town))
             .OrderBy(town => WorldPlaces.TilesApart(map.Tile, town.Tile)).Take(Towns).Select(SettlementRadios.EndOf).Where(end => end != null).ToList();
         List<RelayNode> strongest = ends.OrderByDescending(Strength).Take(Antennas).ToList();
         for (int ahead = StepTicks; ahead <= DayTicks; ahead += StepTicks)

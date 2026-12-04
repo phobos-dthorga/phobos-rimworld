@@ -386,7 +386,7 @@ public static class SatelliteMail
         if (serving.Count == 0 && !DataWays.AnyHomeSends && !hf) return found;
         foreach (Settlement town in Find.WorldObjects.Settlements)
             if (town.Faction is { } faction && FactionDoctors.Talks(faction)
-                && (hf && HfMail.Has(town) || serving.Any(satellite => SatelliteSky.Track(satellite, town.Tile) != null) || RadioWay(home, town) != null))
+                && (hf && HfMail.Has(town) || SettlementRadios.WorksSatellites(town) && serving.Any(satellite => SatelliteSky.Track(satellite, town.Tile) != null) || RadioWay(home, town) != null))
                 found.Add(town);
         return found.OrderBy(town => town.Label).ToList();
     }
