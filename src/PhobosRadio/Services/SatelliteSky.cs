@@ -133,13 +133,13 @@ public static class SatelliteSky
         return found;
     });
 
-    /// <summary>What it can carry over a far ground station, at no more than the microwave way home passes on; null when it never passes or they cannot hear each other.</summary>
-    public static SkyFigures? Over(WorldObject_PhobosSatellite satellite, IGroundSite site, BackboneWay way)
+    /// <summary>What it can carry over a far ground station, at no more than the microwave way home passes on (with none, as fast as the two hear each other: Radio 0.188.0, for a mailbox there); null when it never passes or they cannot hear each other.</summary>
+    public static SkyFigures? Over(WorldObject_PhobosSatellite satellite, IGroundSite site, BackboneWay? way = null)
     {
         if (satellite.MailRadio is not { } radio) return null;
         SkyLink? link = siteLinks.Get((site, radio, satellite.HeightMetres), static key =>
             GroundStations.EndOf(key.Site) is { } end && SettlementRadios.EndFor(key.Radio) is { } far ? Of(end, far, key.Height) : null);
-        return link == null ? null : Figures(satellite, ((WorldObject)site).Tile, link with { CapBps = way.Worth }, DataRoom.Unlimited, null);
+        return link == null ? null : Figures(satellite, ((WorldObject)site).Tile, way == null ? link : link with { CapBps = way.Worth }, DataRoom.Unlimited, null);
     }
 
     /// <summary>The ground a home hears a satellite by next, one way, and how many ticks off that is: the fastest of those it is over now, else the next it rises over.</summary>

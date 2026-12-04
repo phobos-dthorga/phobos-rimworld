@@ -1,6 +1,6 @@
 # Radio mail: letters that wait, travel and arrive (4 Dec 2026)
 
-**Status (4 Dec 2026):** slice 1, the inbox (ML1 to ML6), is built in Framework 0.439.0 and Radio 0.184.0, and not yet tested in game ([as built](#slice-1-as-built)). Slices 2 to 6 are not built, and each waits for the owner's word.
+**Status (4 Dec 2026):** slice 1, the inbox (ML1 to ML6), is built in Framework 0.439.0 and Radio 0.184.0, and not yet tested in game ([as built](#slice-1-as-built)). Slice 2, across the planet (ML7 to ML11, ML14), is built in Radio 0.188.0, and not yet tested in game ([as built](#slice-2-as-built)). Slices 3 to 6 are not built, and each waits for the owner's word.
 
 **Where it came from:** asked what could come next for the radio, the agent listed slices. The owner: "Perhaps we can configure some of these (where appropriate and where it would make sense of
 course) to work with our email system? Maybe other things too outside of the scope mentioned here ^ ^". The agent found that our mail has no inbox, and named Winlink, email over amateur radio, as the
@@ -193,7 +193,7 @@ The owner's card 1: the three looks, each in its own place. One window, over the
 | Weather chart, picture | 30 kB | 43 seconds | For the band |
 | Book | 24 MB | 9½ hours | **Not by HF**: satellite, microwave, or the mailbag |
 
-**The speeds are for a steady signal.** [S4] measured its modes slower over a fading HF path. Whether our HF link sum should take some decibels off for that is [open](#limits-and-unknowns).
+**The speeds are for a steady signal.** [S4] measured its modes slower over a fading HF path. Ours takes 3 dB off for it [A] (settled in slice 2).
 
 ## Cost
 
@@ -273,6 +273,39 @@ On the owner's word of 4 Dec 2026: "Go with Slice 1, please! ^ ^" [O]. Framework
 - **The station's pane and the world map** are as they were; the radio strip is slice 2's.
 - **The map's picture and the lamp are not yet measured in play** with `scripts/perf.py`: that asks the owner first.
 
+## Slice 2 as built
+
+On the owner's word of 4 Dec 2026: "Go with Slice 2, please! ^ ^" [O]. Radio 0.188.0; test rows 1273 to 1284. **Not yet tested in game.** D'thorga Framework is as it was, and no setting is new.
+
+| Part | Where | What it is |
+| --- | --- | --- |
+| The HF modem (ML7) | `Defs/Radio/Modes.xml` (`PhobosRadio_DataHf`), two upgrades, research **HF data** | The [figures above](#the-hf-modem), and 3 dB off for fading. No message over 120 kB |
+| When HF is open | `Services/HfMail.cs` | For each pair of places, a day of 12 looks ahead, one look a tick and only for pairs somebody asks about. At most 64 pairs are kept, and none is saved |
+| The rule of steps (ML10) | `Physics/MailStepRule.cs` | When a message is across hour by hour, and the soonest way over a table of places. Tested without the game |
+| Who holds mail, and when (ML8, ML11) | `Services/MailPlaces.cs` | Up to three places and four hours, saved with the mail |
+| The mailbox (ML9) | `Services/MailPlaces.cs` (`Mailboxes`), the mast and the post | Fitted by a caravan for 25 steel and 3 components [A] |
+| A message on its way | `Services/MailSteps.cs` | What it is held at, the step it is on, the plan, and the sessions kept for the strip |
+| A person at the desk (ML11) | `Work/MailDesk.cs` | **Radio watch** work, about 35 minutes, offered only while they would be an hour sooner than the machine |
+| The echo (ML14) | `Defs/Radio/SatelliteMail.xml`, `SatelliteMailEcho` | One kind for towns and one for homes; nobody there writes, so it comes straight back |
+| **Places and hours** | `UI/Window_RadioMail.Places.cs` | The fifth tab: the hours set, the places chosen, and each place's day in 24 boxes |
+| The radio strip | `UI/MailStrip.cs` | Along the bottom of the mail window: a falling picture of the modem's 3 kHz, the message as blocks, and the last sessions, which play again on a click |
+| The maps | `UI/MailMap.cs`, `UI/BackboneView.cs` | Amber arcs, dotted with a time where the way is still shut; on the world map a thin amber line while a letter crosses |
+
+**What differs from the design, or was settled while building [A]:**
+
+- **When it goes by steps:** only where that is an hour sooner than a satellite or data radio straight there, or where nothing else would take it. A further stop must save an hour.
+- **Who calls whom:** a home calls at its set hours and answers at any. Towns call each other at any hour. One list of hours serves every home, each by its own clock.
+- **"Tries every band" became the best band of the hour now.** The machine's plan looks every two hours, so a person finds openings it would miss, on 3 dB less.
+- **A mailbox has no HF set.** It passes mail on by microwave, data radio or a satellite, as the place has. A far ground station is a mast or a post, so it takes one too.
+- **HF's channels are not counted for mail** [simplification]. A home's letters cross one after another.
+- **A mailbox is one of the places that hold mail as soon as it is fitted**, if there is room.
+- **An answer that has left a town comes home** even if that town turns hostile. A hostile town keeps what it holds until you are friends again, and then sends it on.
+- **A satellite takes a held letter whole**, from one pass to another, and it is lost only if it is aboard when the satellite dies.
+- **Joint research never goes by HF**: the smallest round is 1,000 kB.
+- **Working the mail gives a mood of +2 for a day**, the same however many went through.
+- **The falling picture is drawn for the look of it.** It measures nothing, and its tip says so.
+- **Not yet measured in play** with `scripts/perf.py`: that asks the owner first.
+
 ## The mock-up page
 
 [Radio Mail Mock-up](https://claude.ai/artifact/47U22VnN3J82PFhAAYDUny), one file, made on 4 Dec 2026 and checked in a browser on a wide and a narrow screen.
@@ -289,7 +322,7 @@ On the owner's word of 4 Dec 2026: "Go with Slice 1, please! ^ ^" [O]. Framework
 
 ## Limits and unknowns
 
-- **How much a fading HF path slows the modem** is not decided. The study's charts show it, and only its text was read [S4].
+- **How much a fading HF path slows the modem** is settled at 3 dB [A] in slice 2. The study's charts show the real figure, and only its text was read [S4].
 - **A town that holds your mail** is taken to keep its set on at all hours [A], as faction towns are for calls [C].
 - **Towns' own post**, between two towns that are not yours, is not worked out. Their letters start at the town that writes.
 - **Trade ships and people in orbit** as writers: talking to orbit is being built by itself ([gear for talking to orbit](radio-orbit-gear.md)), and its people could write later.

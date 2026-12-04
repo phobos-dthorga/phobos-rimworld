@@ -162,6 +162,36 @@
     </modem>
   </Phobos.Radio.ModeDef>
 
+  <!-- The HF modem (Radio 0.188.0; docs/development/radio-mail.md, ML7, "The HF modem"): data in one of HF's 3 kHz channels. Its least signal and its top speed are the
+       lowest and the fastest tested in the study that record names as S4 (44,400 bytes a minute at 30 dB); its width, shortfall, fading, fixed speed and steps are authored. The
+       largest message is the limit the same record names from S2. It works on HF alone. -->
+  <Phobos.Radio.ModeDef>
+    <defName>PhobosRadio_DataHf</defName>
+    <label>HF modem</label>
+    <description>Letters and small pictures as data in one narrow HF channel, as far as the sky carries them. It speeds up as the signal clears and slows down as it fades.</description>
+    <bandwidthHz>2400</bandwidthHz>
+    <requiredSnrDb>-5</requiredSnrDb>
+    <dutyCycle>1</dutyCycle>
+    <transmitEfficiency>0.5</transmitEfficiency>
+    <modem>
+      <shortfallDb>6</shortfallDb>
+      <topBitsPerSecond>5900</topBitsPerSecond>
+      <fixedBitsPerSecond>600</fixedBitsPerSecond>
+      <steps>
+        <li><snrDb>-5</snrDb><bitsPerSecond>300</bitsPerSecond></li>
+        <li><snrDb>0</snrDb><bitsPerSecond>1200</bitsPerSecond></li>
+        <li><snrDb>5</snrDb><bitsPerSecond>2400</bitsPerSecond></li>
+        <li><snrDb>10</snrDb><bitsPerSecond>3600</bitsPerSecond></li>
+        <li><snrDb>15</snrDb><bitsPerSecond>4800</bitsPerSecond></li>
+        <li><snrDb>20</snrDb><bitsPerSecond>5900</bitsPerSecond></li>
+      </steps>
+      <upgradeFigure>hfModem</upgradeFigure>
+      <hfOnly>true</hfOnly>
+      <fadingDb>3</fadingDb>
+      <largestKilobytes>120</largestKilobytes>
+    </modem>
+  </Phobos.Radio.ModeDef>
+
   <!-- The radar data link's own modem (Radio 0.173.0; docs/development/radio-data-links.md, DL45): tones in a voice channel's 2.4 kHz, so that whatever
        passes speech, a repeater or a relay, passes the radar picture too. Radar plots were sent over voice channels in just that way for decades. It is
        heard one way and nobody answers for a lost piece, so it sends each piece more than once: a large shortfall. Every figure authored. -->

@@ -32,6 +32,16 @@ public static class RadioMail
         PhobosMail.Deliver(message);
     }
 
+    /// <summary>An empty message has come back: the way it took each way, and how long it was away.</summary>
+    internal static void Echo(SatelliteMailItem item, Map home, MapParent from)
+    {
+        string away = ((int)(item.At - item.sentAt)).ToStringTicksToPeriod(), back = MailRoutes.Text(item.marks);
+        PhobosMail.Deliver(Brought(item, RadioMailDefOf.PhobosRadio_Letter, from, home.Parent, item.ReplyBits, "PhobosRadioSteps_EchoSubject".Translate(from.LabelCap.Named("PLACE")).Resolve(),
+            "PhobosRadioSteps_EchoWords".Translate(item.wayThere.Named("THERE"), back.Named("BACK"), away.Named("TIME")).Resolve()));
+        RadioLog.Add(SatelliteMail.LogKind(item), "PhobosRadioSteps_EchoLog".Translate(from.LabelCap.Named("PLACE"), away.Named("TIME")).Resolve());
+        if (Seen.Wants("radio.mail-echo")) Seen.Note("radio.mail-echo", null, item.wayThere + " / " + back, null, new[] { new KeyValuePair<string, double>("hours", (item.At - item.sentAt) / GenDate.TicksPerHour) });
+    }
+
     /// <summary>A picture that has come from a town or another home, and is in the album.</summary>
     internal static void Picture(SatelliteMailItem item, Map home, MapParent from, SstvPicture picture)
     {
@@ -208,6 +218,7 @@ public static class RadioMailDefOf
     public static PhobosMailWayDef PhobosRadio_BySatellite = null!;
     public static PhobosMailWayDef PhobosRadio_ByMicrowave = null!;
     public static PhobosMailWayDef PhobosRadio_ByDataRadio = null!;
+    public static PhobosMailWayDef PhobosRadio_ByHF = null!;
     public static PhobosMailWayDef PhobosRadio_ByVoice = null!;
     public static PhobosMailWayDef PhobosRadio_ByHand = null!;
 
@@ -217,6 +228,10 @@ public static class RadioMailDefOf
     public static PhobosMailKindDef PhobosRadio_ToPrint = null!;
     public static PhobosMailKindDef PhobosRadio_Research = null!;
     public static PhobosMailKindDef PhobosRadio_ResearchOffer = null!;
+
+    /// <summary>The modem mail crosses HF by, and what it needs (Radio 0.188.0).</summary>
+    public static ModeDef PhobosRadio_DataHf = null!;
+    public static ResearchProjectDef PhobosRadio_HfData = null!;
 
     static RadioMailDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RadioMailDefOf));
 }

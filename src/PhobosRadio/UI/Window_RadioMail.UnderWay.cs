@@ -49,7 +49,8 @@ public sealed partial class Window_RadioMail
 
     static string TitleOf(SatelliteMailItem item)
     {
-        string by = item.byMicrowave ? "PhobosRadioHomes_ByMicrowave".Translate().Resolve() : item.byRadio ? "PhobosRadioHomes_ByRadio".Translate().Resolve() : item.satellite?.Label ?? "PhobosRadioMail_NoneYet".Translate().Resolve();
+        string by = item.byMicrowave ? "PhobosRadioHomes_ByMicrowave".Translate().Resolve() : item.byRadio ? "PhobosRadioHomes_ByRadio".Translate().Resolve()
+            : item.bySteps ? MailSteps.ByText(item) : item.satellite?.Label ?? "PhobosRadioMail_NoneYet".Translate().Resolve();
         return item.content is { } content
             ? "PhobosRadioHomes_PieceThing".Translate(content.LabelNoCount.CapitalizeFirst().Named("THING"), item.townName.Named("HOME"), by.Named("CALL")).Resolve()
             : "PhobosRadioMail_Piece".Translate((item.def?.LabelCap ?? "?").Named("KIND"), item.townName.Named("TOWN"), by.Named("CALL")).Resolve();

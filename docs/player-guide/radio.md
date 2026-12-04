@@ -1355,6 +1355,7 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 | **Under way** | What is on its way and the one thing each piece waits for. Anything that has not left yet can be called back |
 | **Write** | Send from this home |
 | **Who writes** | Every sender: how their mail makes itself known, and whom you take none from |
+| **Places and hours** (from 0.188.0) | Who holds your mail on its way, and when your stations connect by [HF](#mail-across-the-planet-by-hf-from-01880) |
 
 **How urgent mail is, and what it does:**
 
@@ -1374,6 +1375,39 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 - **How much is kept:** 1,000 letters, by the setting **Most mail kept** (D'thorga Framework's settings, General, Mail). At the limit the oldest read routine letter goes first. **An unread or pinned letter never goes to make room**, so pin what you want to keep.
 - **Gotcha: if all that is kept is unread or pinned, new routine letters are turned away**, and you are told.
 - Letters that researchers wrote before this version are listed too, without postmarks. They cannot be pinned or thrown away.
+- Not yet tested in game.
+
+### Mail across the planet by HF (from 0.188.0)
+
+**Letters cross the world with no satellite and no relays.** They wait for a band to open, then go in seconds.
+
+1. Research **HF data** (after HF radio).
+2. Fit the **HF modem** (15 steel, 3 components) under **Upgrades** on an **HF station** or a **radio terminal**. A **radio desk** takes one too, after its **all-mode transceiver**. Each needs an HF antenna.
+3. Press **Mail and data**, then **Write**. Towns anywhere in the world that keep an HF set are in the list now, with how long each thing takes.
+
+**Gotchas first:**
+
+- **Nothing over 120 kB goes by HF.** Letters, pictures and echoes do. Books, lessons, drawings and research papers need a satellite, data radio or microwave.
+- **Your station connects by itself only at the hours you set**: 2, 8, 14 and 20 at first. Change them under **Places and hours**, four at most, to hours when the places you write to are open.
+- **What a mast's or a post's mailbox holds is lost if that place is destroyed.** A letter tells you what it was.
+
+**Somebody at the station is sooner than the machine.** Give a colonist **Radio watch**. When a letter waits that they could send or fetch now, they sit down and work the mail: in the hour it is, and with a signal 3 dB weaker than the machine needs. They have a word about
+it in the radio log, and a small good mood for a day.
+
+**Places that hold your mail** make a long way into shorter steps. A letter can go to a friendly town by day, wait there, and go on at night.
+
+| Who can hold it | What it needs |
+| --- | --- |
+| A friendly town | 20 goodwill, and an HF set (industrial towns and better) |
+| Another home of yours | A radio station with power |
+| A **relay mast** or a **relay post** | A **mailbox**: on its tile, a caravan presses **Fit mailbox** (25 steel, 3 components). It has no HF, and sends mail on by [microwave](#microwave-links-from-01520), [data radio](#how-fast-data-runs-from-01420) or [a satellite](#a-far-ground-station-from-01790) |
+
+- **Choose up to three** under **Places and hours**. The 24 boxes beside each are the hours of the day at your home: lit while HF reaches there, and with a taller bar the faster it is. **Pick one that is open when the others are not.**
+- **Nothing more to press.** Each letter takes the way that gets it there soonest, by HF, satellite, microwave or data radio, with three stops at most.
+- **An echo** is an empty message that comes straight back. It tells you which way your mail goes and how long it takes. It is free: use it before you count on a way.
+- **The strip along the bottom** of the window shows each crossing: the signal on a falling picture, and the letter block by block. Click a line at its right to see one again.
+- **On the map**, HF is amber. A dotted line is a way that is still shut; point at it to see when it opens.
+- A town that turns hostile keeps what it holds until you are friends again.
 - Not yet tested in game.
 
 ### A far ground station (from 0.179.0)
@@ -1408,7 +1442,7 @@ machines' noise reaches it.
 - **It picks the radio or a satellite**, whichever is sooner. If the radio falls out of touch half-way, what has crossed stays across.
 - **At a data modem's top speed (48 kbit/s)** a book takes about an hour of game time to cross once the town has scanned it, and a round of research from minutes to about 3 hours each way. A weak link can take days.
 - **Data uses one channel and gives way to calls**, one piece at a time between you and a town. A **beam antenna** stays as it points, because nobody is there to turn it.
-- **Far towns still need a satellite.** Tribes and medieval towns have no radio at all.
+- **Far towns need a satellite, or from 0.188.0 [an HF modem](#mail-across-the-planet-by-hf-from-01880).** Tribes and medieval towns have no radio at all.
 - Not yet tested in game.
 
 ### Research together with a town (from 0.160.0)

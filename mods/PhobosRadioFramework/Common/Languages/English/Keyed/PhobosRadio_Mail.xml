@@ -42,14 +42,14 @@
 
   <!-- The mail window. -->
   <PhobosRadioMail_Button>Mail and data</PhobosRadioMail_Button>
-  <PhobosRadioMail_ButtonDesc>Read the mail that has come, and send some: letters, pictures and books, with towns that will talk to you. Everything that comes is kept in the inbox until you throw it away.\n\nA mail satellite reaches any town it passes over: it takes your mail up as it flies over, carries it round the world, and brings the answer back. Towns in range of data radio need no satellite: your station needs a data modem, and so does every relay on the way. Whichever is sooner is used.\n\nBetween your own homes, send copies of books, recorded lessons and worked drawings as well: by microwave at once where your links join them, else by data radio or by satellite, whichever is sooner. Nobody needs to sit at the desk.</PhobosRadioMail_ButtonDesc>
+  <PhobosRadioMail_ButtonDesc>Read the mail that has come, and send some: letters, pictures and books, with towns that will talk to you. Everything that comes is kept in the inbox until you throw it away.\n\nA mail satellite reaches any town it passes over: it takes your mail up as it flies over, carries it round the world, and brings the answer back. Towns in range of data radio need no satellite: your station needs a data modem, and so does every relay on the way. HF reaches towns anywhere in the world: an HF station needs an HF modem, and letters wait for a band to open. Whichever is sooner is used.\n\nBetween your own homes, send copies of books, recorded lessons and worked drawings as well: by microwave at once where your links join them, else by data radio or by satellite, whichever is sooner. Nobody needs to sit at the desk, though somebody who does gets mail through by HF sooner.</PhobosRadioMail_ButtonDesc>
   <PhobosRadioMail_Title>Mail and data from {HOME}</PhobosRadioMail_Title>
   <PhobosRadioMail_SectionSatellites>Satellites that carry mail</PhobosRadioMail_SectionSatellites>
   <PhobosRadioMail_SectionTowns>Homes and towns</PhobosRadioMail_SectionTowns>
   <PhobosRadioMail_SectionSend>Send</PhobosRadioMail_SectionSend>
   <PhobosRadioMail_SectionSendTo>Send to {TOWN}</PhobosRadioMail_SectionSendTo>
   <PhobosRadioMail_SectionUnderWay>Under way</PhobosRadioMail_SectionUnderWay>
-  <PhobosRadioMail_NoTowns>Nowhere yet. Your other homes are listed here once you have one. A town is listed when it keeps a radio and will talk to you, and either a mail satellite passes over both of you or data radio reaches it. For data radio your station needs a data modem, and so does every relay on the way.</PhobosRadioMail_NoTowns>
+  <PhobosRadioMail_NoTowns>Nowhere yet. Your other homes are listed here once you have one. A town is listed when it keeps a radio and will talk to you, and one of these reaches it: a mail satellite that passes over both of you, data radio, or HF. For data radio your station needs a data modem, and so does every relay on the way. For HF, the far side of the world included, an HF station needs an HF modem.</PhobosRadioMail_NoTowns>
   <PhobosRadioMail_NoneUnderWay>Nothing is under way.</PhobosRadioMail_NoneUnderWay>
   <PhobosRadioMail_RowTip>When it next passes over this home, what a pass carries between it and your best station, and how full its memory is. Mail waits in its memory until it flies over where the mail is going.</PhobosRadioMail_RowTip>
   <PhobosRadioMail_RowDead>Silent: its battery has failed.</PhobosRadioMail_RowDead>
@@ -81,7 +81,7 @@
   <PhobosRadioMail_WaitPass>Waits for {CALL} to rise over {PLACE}, in {TIME}.</PhobosRadioMail_WaitPass>
   <PhobosRadioMail_WaitWriting>{TOWN} is working on its answer.</PhobosRadioMail_WaitWriting>
   <PhobosRadioMail_WaitStation>Waits for a powered station at {PLACE}.</PhobosRadioMail_WaitStation>
-  <PhobosRadioMail_WaitSatellite>Waits for something to carry it: a mail satellite that passes over both places, or data radio between them.</PhobosRadioMail_WaitSatellite>
+  <PhobosRadioMail_WaitSatellite>Waits for something to carry it: a mail satellite that passes over both places, data radio between them, or HF.</PhobosRadioMail_WaitSatellite>
   <PhobosRadioMail_WaitSilent>Waits for {CALL}, which is silent now.</PhobosRadioMail_WaitSilent>
   <PhobosRadioMail_WaitModem>Waits for a clearer signal: {CALL} and {PLACE} cannot hear each other well enough.</PhobosRadioMail_WaitModem>
   <PhobosRadioMail_WaitMemory>Waits for room in the memory of {CALL}.</PhobosRadioMail_WaitMemory>
@@ -105,8 +105,8 @@
   <PhobosRadioMail_WillNotTalk>{TOWN} will not talk to you now.</PhobosRadioMail_WillNotTalk>
   <PhobosRadioMail_GoodwillLow>{FACTION} would want {COST} goodwill for it, and has too little to spare for you.</PhobosRadioMail_GoodwillLow>
   <PhobosRadioMail_TooSoon>{FACTION} had one from you lately. Try again in {TIME}.</PhobosRadioMail_TooSoon>
-  <PhobosRadioMail_NoneServesBoth>No mail satellite with enough memory can talk to both this home and {TOWN}, and data radio does not reach {TOWN} now.</PhobosRadioMail_NoneServesBoth>
-  <PhobosRadioMail_OrByRadio>A town in range can also be written to by data radio, with no satellite: your station needs a data modem, and so does every relay on the way. A caravan can fit a data relay at a relay mast or a relay post.</PhobosRadioMail_OrByRadio>
+  <PhobosRadioMail_NoneServesBoth>No mail satellite with enough memory can talk to both this home and {TOWN}, and neither data radio nor HF reaches {TOWN} now.</PhobosRadioMail_NoneServesBoth>
+  <PhobosRadioMail_OrByRadio>A town in range can also be written to by data radio, with no satellite: your station needs a data modem, and so does every relay on the way. A caravan can fit a data relay at a relay mast or a relay post. An HF station with an HF modem reaches towns anywhere in the world, whenever a band opens, and needs no relays.</PhobosRadioMail_OrByRadio>
 
   <!-- What happened. -->
   <PhobosRadioMail_Sent>Ready to go up to {CALL}, for {TOWN}: {KIND}.</PhobosRadioMail_Sent>

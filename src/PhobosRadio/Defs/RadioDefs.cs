@@ -137,6 +137,12 @@ public class RadioModem
     public List<RadioModemStep> steps = new();
     /// <summary>The figure an upgrade sets to 1 to give it to a station, as a band's does; empty for a modem only built in.</summary>
     public string? upgradeFigure;
+    /// <summary>It works on HF alone (Radio 0.188.0; docs/development/radio-mail.md, ML7): elsewhere a wider modem is always the better one.</summary>
+    public bool hfOnly;
+    /// <summary>What a fading path takes off the signal on HF, in dB [authored for each modem]: the sky is never still.</summary>
+    public float fadingDb;
+    /// <summary>The largest message it carries, in kilobytes (1,000 bytes); 0 for any.</summary>
+    public float largestKilobytes;
 
     private Physics.ModemFigures? figures;
 
@@ -524,6 +530,19 @@ public class RadioRulesDef : Def
     public float drawingsHours = 4f;
     /// <summary>How long printing what came as data takes at the desk, in game hours.</summary>
     public float dataPrintHours = 1f;
+
+    // Mail across the planet (Radio 0.188.0; docs/development/radio-mail.md, ML7 to ML11). Every figure authored, for the owner to revise.
+    /// <summary>How many places may hold the colony's mail, how many times one piece may be held on one leg, and how many hours a day a station connects by itself.</summary>
+    public int mailHolders = 3;
+    public int mailMostStops = 3;
+    public int mailHours = 4;
+    /// <summary>The least goodwill at which a town holds the colony's mail.</summary>
+    public int mailHolderGoodwill = 20;
+    /// <summary>How much weaker a signal somebody at the desk works mail by, in dB, and how long they sit at it, in game hours.</summary>
+    public float mailDeskDb = 3f;
+    public float mailDeskHours = 0.6f;
+    /// <summary>What a mailbox at a relay mast or a relay post takes.</summary>
+    public List<ThingDefCountClass> mailboxCosts = new();
 
     // Joint research with towns (Radio 0.160.0; docs/development/radio-data-links.md, "Joint research: the figures"). Every figure authored, for the owner to revise.
     /// <summary>What each side does, how big a round is, how long it takes and what is asked back.</summary>

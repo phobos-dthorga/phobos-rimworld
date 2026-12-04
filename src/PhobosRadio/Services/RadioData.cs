@@ -67,7 +67,7 @@ public static class RadioData
         void Add(ModeDef? mode)
         {
             if (mode?.modem == null || found.Contains(mode)) return;
-            if (band.path == BandPath.Hf && mode.bandwidthHz > band.ChannelWidthHz) return;
+            if (band.path == BandPath.Hf ? mode.bandwidthHz > band.ChannelWidthHz : mode.modem.hfOnly) return;
             found.Add(mode);
         }
         if (end.Mode.modem != null) Add(end.Mode);
@@ -80,12 +80,12 @@ public static class RadioData
         return found;
     }
 
-    /// <summary>Whether an end has a modem faster than the basic one every FM radio carries: what a picture or a file needs.</summary>
+    /// <summary>Whether an end has a modem faster than the basic one every FM radio carries: what a picture or a file needs. HF's own is not one: it works nowhere else.</summary>
     public static bool HasFastModem(RadioEndpoint end)
     {
-        foreach (ModeDef mode in end.Radio.Props.modems) if (mode.modem != null) return true;
+        foreach (ModeDef mode in end.Radio.Props.modems) if (mode.modem is { hfOnly: false }) return true;
         if (!end.Radio.Props.isStation) return false;
-        foreach (ModeDef mode in UpgradeModems) if (RadioUpgrades.Figure(end.Thing, mode.modem!.upgradeFigure!, 0f) >= 1f) return true;
+        foreach (ModeDef mode in UpgradeModems) if (!mode.modem!.hfOnly && RadioUpgrades.Figure(end.Thing, mode.modem!.upgradeFigure!, 0f) >= 1f) return true;
         return false;
     }
 
@@ -122,15 +122,16 @@ public static class RadioData
             if (!second.Contains(mode)) continue;
             shared = true;
             ModemFigures modem = mode.modem!.Figures(mode);
-            // What each end needs more in this mode (an unsynced clock) is as good as that much less signal.
-            double there = SnrIn(link, link.Budget.Forward, mode) - RadioDigital.NeedShiftDb(link.B, mode);
-            double back = SnrIn(link, link.Budget.Reverse, mode) - RadioDigital.NeedShiftDb(link.A, mode);
+            (double there, double back) = SnrsIn(link, mode);
             double sends = DataSpeed.AcknowledgedBps(modem, there, back, choice), hears = DataSpeed.AcknowledgedBps(modem, back, there, choice);
             if (sends > forward.Bps) forward = new DataWay(sends, mode, DataSpeed.LimitBps(mode.bandwidthHz, there));
             if (hears > reverse.Bps) reverse = new DataWay(hears, mode, DataSpeed.LimitBps(mode.bandwidthHz, back));
         }
         return new DataLink(forward, reverse, !shared ? NoData.NoneShared : forward.Bps <= 0 && reverse.Bps <= 0 ? NoData.TooWeak : NoData.None);
     }
+
+    /// <summary>What HF's fading takes off a modem's signal on a band, in dB (Radio 0.188.0): the same on every HF path, by the ground too [simplification].</summary>
+    internal static double FadingDb(BandDef band, ModeDef mode) => band.path == BandPath.Hf ? mode.modem!.fadingDb : 0.0;
 
     /// <summary>The modems both ends of a link worked out overhead share, each with what its ends would hear in its own width (Radio 0.144.0): the second
     /// end is the satellite, so "down" is heard by the first.</summary>
@@ -156,8 +157,8 @@ public static class RadioData
         void Over(ModeDef mode, bool answered)
         {
             ModemFigures modem = mode.modem!.Figures(mode).Within(link.Band.ChannelWidthHz, out double gain);
-            double snrThere = SnrIn(link, link.Budget.Forward, mode) - RadioDigital.NeedShiftDb(link.B, mode) + gain;
-            double snrBack = SnrIn(link, link.Budget.Reverse, mode) - RadioDigital.NeedShiftDb(link.A, mode) + gain;
+            double snrThere = SnrIn(link, link.Budget.Forward, mode) - RadioDigital.NeedShiftDb(link.B, mode) - FadingDb(link.Band, mode) + gain;
+            double snrBack = SnrIn(link, link.Budget.Reverse, mode) - RadioDigital.NeedShiftDb(link.A, mode) - FadingDb(link.Band, mode) + gain;
             there = System.Math.Max(there, DataSpeed.AcknowledgedBps(modem, snrThere, answered ? snrBack : double.PositiveInfinity, DataSpeedChoice.Shannon));
             back = System.Math.Max(back, DataSpeed.AcknowledgedBps(modem, snrBack, answered ? snrThere : double.PositiveInfinity, DataSpeedChoice.Shannon));
         }
@@ -167,6 +168,22 @@ public static class RadioData
         foreach (ModeDef mode in ModemsOf(link.A, link.Band))
             if (second.Contains(mode)) Over(mode, answered: true);
         return (there, back);
+    }
+
+    /// <summary>What each end of a link hears of the other in a modem's width, in dB over the noise. What an end needs more in that mode (an unsynced clock), and what
+    /// HF's fading takes off, are as good as that much less signal.</summary>
+    static (double There, double Back) SnrsIn(LinkEvaluation link, ModeDef mode) =>
+        (SnrIn(link, link.Budget.Forward, mode) - RadioDigital.NeedShiftDb(link.B, mode) - FadingDb(link.Band, mode),
+            SnrIn(link, link.Budget.Reverse, mode) - RadioDigital.NeedShiftDb(link.A, mode) - FadingDb(link.Band, mode));
+
+    /// <summary>A link's speed each way by one modem that both ends have, in bits a second, with what each hears (Radio 0.188.0: mail by HF). <paramref name="betterDb"/>: what somebody at the desk gets out of it besides.</summary>
+    public static (double There, double Back, double ThereDb, double BackDb) By(LinkEvaluation link, ModeDef mode, double betterDb = 0)
+    {
+        ModemFigures modem = mode.modem!.Figures(mode);
+        (double there, double back) = SnrsIn(link, mode);
+        there += betterDb;
+        back += betterDb;
+        return (DataSpeed.AcknowledgedBps(modem, there, back, RadioMod.Settings.dataSpeed), DataSpeed.AcknowledgedBps(modem, back, there, RadioMod.Settings.dataSpeed), there, back);
     }
 
     static double SnrIn(LinkEvaluation link, LinkDirection direction, ModeDef mode) =>

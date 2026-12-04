@@ -76,6 +76,7 @@
         <modems>
           <li>PhobosRadio_DataNarrow</li>
           <li>PhobosRadio_DataWide</li>
+          <li>PhobosRadio_DataHf</li>
         </modems>
         <transmitPowerWatts>100</transmitPowerWatts>
         <noiseFigureDb>4</noiseFigureDb>
@@ -109,6 +110,7 @@
         <modems>
           <li>PhobosRadio_DataNarrow</li>
           <li>PhobosRadio_DataWide</li>
+          <li>PhobosRadio_DataHf</li>
         </modems>
         <transmitPowerWatts>250</transmitPowerWatts>
         <noiseFigureDb>3</noiseFigureDb>
@@ -139,6 +141,7 @@
         <mode>PhobosRadio_VoiceFM</mode>
         <modems>
           <li>PhobosRadio_DataNarrow</li>
+          <li>PhobosRadio_DataHf</li>
         </modems>
         <transmitPowerWatts>400</transmitPowerWatts>
         <noiseFigureDb>6</noiseFigureDb>
@@ -180,6 +183,7 @@
         <modems>
           <li>PhobosRadio_DataNarrow</li>
           <li>PhobosRadio_DataWide</li>
+          <li>PhobosRadio_DataHf</li>
         </modems>
         <transmitPowerWatts>1000</transmitPowerWatts>
         <noiseFigureDb>4</noiseFigureDb>
@@ -223,6 +227,7 @@
         <modems>
           <li>PhobosRadio_DataNarrow</li>
           <li>PhobosRadio_DataWide</li>
+          <li>PhobosRadio_DataHf</li>
         </modems>
         <transmitPowerWatts>1500</transmitPowerWatts>
         <noiseFigureDb>3</noiseFigureDb>

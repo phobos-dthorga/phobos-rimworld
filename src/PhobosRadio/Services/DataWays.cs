@@ -71,6 +71,8 @@ public static class DataWays
         ways.Empty();
         weighed.Clear();
         sends.Empty();
+        between.Empty();
+        HfMail.Forget();
     }
 
     /// <summary>Whether any home has a station that could send data: with one, the mail window is offered (Radio 0.175.0: to towns too, so one home is enough).</summary>
@@ -87,7 +89,7 @@ public static class DataWays
         if (here.Count == 0) return null;
         List<RelayNode> there;
         if (far is MapParent { HasMap: true } parent && !town) there = EndsOf(parent.Map, called: false);
-        else if (far is Settlement settlement && SettlementRadios.EndOf(settlement) is { } end && RadioData.HasFastModem(end.End)) there = new List<RelayNode> { end };
+        else if (EndOf(far) is { } end) there = new List<RelayNode> { end };
         else return null;
         if (there.Count == 0) return null;
         var key = (home, far, Gen.HashCombineInt(Signature(here), town ? called ? 1 : 0 : Signature(there)), RadioMod.Settings.dataSpeed);
@@ -96,6 +98,31 @@ public static class DataWays
         ways.Set(key, found);
         if (found != null) NoteFound(home, far, found);
         return found;
+    }
+
+    /// <summary>The end a place other than a home takes data by: a town's set, or (Radio 0.188.0, for a mailbox) a relay mast's or post's; null without a modem for it.</summary>
+    static RelayNode? EndOf(WorldObject place) => place switch
+    {
+        Settlement town when SettlementRadios.EndOf(town) is { } set && RadioData.HasFastModem(set.End) => set,
+        IMailboxSite site when site.Node() is { } node && CarriesData(node) => node,
+        _ => null,
+    };
+
+    static readonly TickCache<(int A, int B, DataSpeedChoice Choice), double> between = new(KeepTicks, 256);
+
+    /// <summary>
+    /// How fast data crosses between two places by radio, in bits a second, or nought (Radio 0.188.0): from a home by its fastest way, and straight between two of the others
+    /// that hold mail. No farther than a call by VHF, UHF and relays is ever looked for. The straight ones are kept a game hour.
+    /// </summary>
+    public static double SpeedBetween(WorldObject a, WorldObject b)
+    {
+        RadioRulesDef rules = RadioRulesDef.Current;
+        if (SpacePath.GroundTilesApart(a.Tile, b.Tile, rules) > rules.factionSearchTiles) return 0;
+        if (a is MapParent { HasMap: true, Map.IsPlayerHome: true } home) return Between(home.Map, b)?.Slower ?? 0;
+        if (b is MapParent { HasMap: true, Map.IsPlayerHome: true } there) return Between(there.Map, a)?.Slower ?? 0;
+        return between.Get((System.Math.Min(a.ID, b.ID), System.Math.Max(a.ID, b.ID), RadioMod.Settings.dataSpeed), _ =>
+            EndOf(a) is { } first && EndOf(b) is { } second && LinkBudgetService.EvaluateWorld(first, second, rules) is { Band.path: not BandPath.Hf } link && OverAir(link) is var (forth, back)
+                ? DataWayRule.Hop(forth, back) ?? 0 : 0);
     }
 
     /// <summary>A home's stations' ends that could send data now: with power, a data modem, and a band wide enough for one.</summary>
@@ -182,13 +209,16 @@ public static class DataWays
     {
         if (Backbone.Fastest(a, b) is { Worth: > 0 } beam) return new DataHop(a, b, beam.Worth, beam.Worth, true);
         if (LinkBudgetService.EvaluateWorld(a, b, rules) is not { } link) return null;
-        if (RadioMod.Settings.dataSpeed == DataSpeedChoice.Shannon)
-        {
-            (double there, double back) = RadioData.InOneChannel(link);
-            return new DataHop(a, b, there, back, false);
-        }
+        (double there, double back) = OverAir(link);
+        return new DataHop(a, b, there, back, false);
+    }
+
+    /// <summary>A link's speed each way in one channel of the air between its ends, by the player's chosen rule.</summary>
+    static (double There, double Back) OverAir(LinkEvaluation link)
+    {
+        if (RadioMod.Settings.dataSpeed == DataSpeedChoice.Shannon) return RadioData.InOneChannel(link);
         DataLink data = RadioData.Of(link);
-        return new DataHop(a, b, data.Forward.Bps, data.Reverse.Bps, false);
+        return (data.Forward.Bps, data.Reverse.Bps);
     }
 
     // ---- While something crosses ----

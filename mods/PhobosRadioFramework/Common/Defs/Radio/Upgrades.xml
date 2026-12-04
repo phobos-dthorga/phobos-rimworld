@@ -783,6 +783,47 @@ A radio desk needs nothing more. The HF station and the radio terminal draw more
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
+  <!-- The HF modem (Radio 0.188.0; docs/development/radio-mail.md, ML7): the same figure twice, as the desk needs its all-mode set first. Costs, work and skills authored. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeHfModem</defName>
+    <label>HF modem</label>
+    <description>A box that turns letters into tones an HF set can send. Mail then crosses the world with no satellite, whenever a band opens. Nobody needs to be at the desk: the station connects by itself at hours you set under Mail and data. No message over 120 kB goes by HF.</description>
+    <buildings>
+      <li>PhobosRadio_HfStation</li>
+      <li>PhobosRadio_RadioTerminal</li>
+    </buildings>
+    <costList>
+      <Steel>15</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <work>900</work>
+    <constructionSkill>5</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HfData</researchPrerequisite>
+    <figures>
+      <li><name>hfModem</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeHfModemDesk</defName>
+    <label>HF modem</label>
+    <description>A box that turns letters into tones the desk's all-mode set can send on HF. Mail then crosses the world with no satellite, whenever a band opens. The station connects by itself at hours you set under Mail and data. No message over 120 kB goes by HF. Needs the all-mode transceiver first, and an HF antenna.</description>
+    <buildings>
+      <li>PhobosRadio_BaseStation</li>
+    </buildings>
+    <costList>
+      <Steel>15</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <work>900</work>
+    <constructionSkill>5</constructionSkill>
+    <prerequisite>PhobosRadio_UpgradeAllModeTransceiver</prerequisite>
+    <researchPrerequisite>PhobosRadio_HfData</researchPrerequisite>
+    <figures>
+      <li><name>hfModem</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
   <!-- Ferrite chokes: the cure for RF in the radio room (Phobos.Radio.Services.RadioDigital.RfInShack), and since Radio 0.164.0 (RU17) for the noise the
        outside of the coax picks up on HF, 3 dB of it [authored] (Phobos.Radio.Services.RadioEndpoint.ChokedDb). -->
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>

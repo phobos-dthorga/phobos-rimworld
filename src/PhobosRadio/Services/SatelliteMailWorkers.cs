@@ -79,6 +79,16 @@ public sealed class SatelliteMailLetter : SatelliteMailWorker
     }
 }
 
+/// <summary>
+/// An echo (Radio 0.188.0; docs/development/radio-mail.md, ML14): an empty message that comes straight back with the way it took there and the way it took home, so that a player
+/// can try a way before they trust a letter to it. To a town or to another home.
+/// </summary>
+public sealed class SatelliteMailEcho : SatelliteMailWorker
+{
+    public override void Answered(SatelliteMailItem item, Map home, Settlement town) => RadioMail.Echo(item, home, town);
+    public override void AnsweredHome(SatelliteMailItem item, Map home, Map there) => RadioMail.Echo(item, home, there.Parent);
+}
+
 /// <summary>Pictures swapped by satellite: both go in the album, and theirs comes clean, as data does.</summary>
 public sealed class SatelliteMailPicture : SatelliteMailWorker
 {

@@ -75,4 +75,33 @@
       <li>Please forgive the crooked pages. The scanner is older than the book.</li>
     </replies>
   </Phobos.Radio.SatelliteMailDef>
+
+  <!-- An echo (Radio 0.188.0; docs/development/radio-mail.md, ML14): an empty message that the far station's modem sends straight back, so no goodwill is asked or given and nobody there
+       reads it. What comes home says which way it went each way and how long it was away. Sizes authored. -->
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_MailEcho</defName>
+    <label>echo</label>
+    <description>An empty message that their station sends straight back. It tells you which way your mail goes there and home again, and how long that takes.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailEcho</workerClass>
+    <order>90</order>
+    <iconPath>Phobos/Radio/UI/Signal</iconPath>
+    <requestKilobytes>0.2</requestKilobytes>
+    <replyKilobytes>0.4</replyKilobytes>
+    <answerHours>0~0</answerHours>
+    <everyDays>0</everyDays>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_HomeEcho</defName>
+    <label>echo</label>
+    <description>An empty message that your other home's station sends straight back. It tells you which way your mail goes there and back, and how long that takes.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailEcho</workerClass>
+    <betweenHomes>true</betweenHomes>
+    <order>90</order>
+    <iconPath>Phobos/Radio/UI/Signal</iconPath>
+    <requestKilobytes>0.2</requestKilobytes>
+    <replyKilobytes>0.4</replyKilobytes>
+    <answerHours>0~0</answerHours>
+    <everyDays>0</everyDays>
+  </Phobos.Radio.SatelliteMailDef>
 </Defs>

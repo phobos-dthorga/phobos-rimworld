@@ -18,6 +18,10 @@ Everything is a Def:
   `fixedBitsPerSecond` and `steps` (each a `snrDb` and its `bitsPerSecond`), one set of figures for each way the player may choose to work speeds
   out. With an `upgradeFigure` in it, an upgrade that sets that figure to 1 gives the modem to a station. A figure above Shannon's limit for the
   mode's `bandwidthHz` is a config error. `basicModem` on a voice mode is the modem every radio talking in it has.
+- **A mode for HF mail** (0.188.0) is a mode whose `modem` also has `hfOnly`, `fadingDb` (taken off every signal) and `largestKilobytes`. The radio uses `PhobosRadio_DataHf`; a station has it by the upgrade figure `hfModem`, and a town's
+  radio by listing the mode in its `modems`.
+- **Places that hold mail** (0.188.0): a world object that implements `Phobos.Radio.Services.IMailboxSite` (a relay that says whether it has a mailbox) and offers `Mailboxes.ForCaravan`'s button can be chosen to hold the colony's mail. The rules Def's `mailHolders`,
+  `mailMostStops`, `mailHours`, `mailHolderGoodwill`, `mailDeskDb`, `mailDeskHours` and `mailboxCosts` are authored. `Phobos.Radio.Physics.MailStepRule` finds the soonest way over any table of places, with nothing of the game in it.
 - **The radar data link's modem** (0.173.0) is the mode `radarPictureMode` names in the rules Def (`PhobosRadio_RadarPicture`): keep it as narrow as
   a voice channel, since relays pass it as speech. `radarPictureKilobytes` is a whole picture's size, and `radarPictureSlowestTicks` how often the plots
   alone come where no picture fits. `pictureShortfallDb`, `pictureLeastShare` and `pictureWorstAim` say how a remote gun's picture goes coarse.
@@ -47,7 +51,7 @@ Everything is a Def:
   come back (`Lost`). Shipped one: `SatelliteMailJointResearch`.
 - **What a kind of mail leaves in the inbox** (0.184.0): a worker posts with `Phobos.Framework.Mail.PhobosMail.Deliver` ([the colony's mail](../framework-modding.md#the-colonys-mail-framework-04390)), never with a game letter. The piece has its `grade`, and its
   `marks`: the postmarks of the legs it has crossed, for the message's own. `writes` on a `SatelliteMailDef` is a list of lines, one of which stands on the paper where what was sent has no words of its own (a picture, a book, a lesson).
-  The radio's ways (`PhobosRadio_BySatellite`, `_ByMicrowave`, `_ByDataRadio`, `_ByVoice`, `_ByHand`) are there for anyone's postmarks. A mod that carries mail of its own over the radio's rules hears of each leg by `IMailPiece.Crossed`.
+  The radio's ways (`PhobosRadio_BySatellite`, `_ByMicrowave`, `_ByDataRadio`, `_ByHF` from 0.188.0, `_ByVoice`, `_ByHand`) are there for anyone's postmarks. A mod that carries mail of its own over the radio's rules hears of each leg by `IMailPiece.Crossed`.
 - **A lamp for unread mail on a station of your own** (0.184.0): a mark of kind `MailLamp` in its `CompProperties_RadioMarks`, as the three stations in `Stations.xml` and `HF.xml` have. The building must draw in real time (`drawerType` `MapMeshAndRealTime`).
 - **How a town's researcher writes** (0.160.0) is a `Phobos.Radio.JointMannerDef`: a `label`, a `commonality`, and `words`, a rule pack with their `opening`, `remark` and `closing`. The
   lines may use the round's facts (`[project]`, `[colonist]` and others) and ask about them (`trust==2`, `slow==true`); the Def's summary in the source lists both. Give six openings and six

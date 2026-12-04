@@ -310,6 +310,18 @@
     <sstvPortraitChance>0.35</sstvPortraitChance>
     <sstvGoodwill>1</sstvGoodwill>
     <sstvFriendMtbDays>5</sstvFriendMtbDays>
+    <!-- Mail across the planet (Radio 0.188.0; docs/development/radio-mail.md, ML8 to ML11). Agent defaults, authored: three places hold mail, each with at least 20 goodwill where it is
+         a town; three held stops on one way; four hours a day; somebody at the desk works 3 dB weaker and sits for about 35 minutes; and what a mailbox costs. -->
+    <mailHolders>3</mailHolders>
+    <mailMostStops>3</mailMostStops>
+    <mailHours>4</mailHours>
+    <mailHolderGoodwill>20</mailHolderGoodwill>
+    <mailDeskDb>3</mailDeskDb>
+    <mailDeskHours>0.6</mailDeskHours>
+    <mailboxCosts>
+      <Steel>25</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </mailboxCosts>
     <sstvAlbumMax>60</sstvAlbumMax>
     <sstvMapShotsMax>12</sstvMapShotsMax>
     <!-- Pirate and propaganda stations (Radio 0.134.0; Ideology; PP1 to PP5). Agent defaults, authored: heard within 40 tiles, 19:00 to

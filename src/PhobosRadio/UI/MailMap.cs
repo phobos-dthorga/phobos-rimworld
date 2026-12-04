@@ -14,8 +14,11 @@ namespace Phobos.Radio.UI;
 /// <summary>A place on the mail's map: a home of the colony's, a town, or a relay a letter has passed.</summary>
 public sealed record MailMapPlace(WorldObject Place, string Label, Color Colour, bool Ours, int Unread, string Tip);
 
-/// <summary>One stretch of a letter's way between two tiles, in the colour of how it was covered; <see cref="High"/> where it went over the top, by a satellite.</summary>
-public readonly record struct MailMapLeg(PlanetTile From, PlanetTile To, Color Colour, bool High);
+/// <summary>
+/// One stretch of a letter's way between two tiles, in the colour of how it was covered; <see cref="High"/> where it went over the top, by a satellite. One that is shut now is drawn
+/// in dots, with when it opens (Radio 0.188.0): <paramref name="Opens"/> in short, and <paramref name="Tip"/> in full.
+/// </summary>
+public readonly record struct MailMapLeg(PlanetTile From, PlanetTile To, Color Colour, bool High, string? Opens = null, string? Tip = null);
 
 /// <summary>A letter's way on the map. Under way, <see cref="Item"/> says how far along it is; with none it is one that has come, and its way is run through over and over.</summary>
 public sealed record MailMapWay(List<MailMapLeg> Legs, SatelliteMailItem? Item, Texture2D Icon, string Tip);
@@ -67,6 +70,19 @@ public sealed class MailMap
     public static List<MailMapLeg> LegsOf(SatelliteMailItem item)
     {
         var legs = new List<MailMapLeg>();
+        if (item.bySteps && MailRule.GoesUp(item.Stage))
+        {
+            // Radio 0.188.0: where it has been, the step it is on, and the steps it would take from there.
+            legs.AddRange(LegsOf(item.marks));
+            foreach (MailStep step in item.step is { } on ? new[] { on }.Concat(item.plan ?? Enumerable.Empty<MailStep>()) : item.plan ?? Enumerable.Empty<MailStep>())
+            {
+                if (step.from is not { } one || step.to is not { } other || one.Tile == other.Tile) continue;
+                int off = (int)(step.begins - Find.TickManager.TicksAbs);
+                bool shut = step != item.step && off > SatelliteMail.LookTicks;
+                legs.Add(new MailMapLeg(one.Tile, other.Tile, step.way?.colour ?? Color.grey, step.way is { high: true }, shut ? off.ToStringTicksToPeriod(allowSeconds: false, shortForm: true) : null, shut ? MailSteps.OpensText(step) : null));
+            }
+            if (legs.Count > 0) return legs;
+        }
         if ((item.HomeMap?.Parent ?? item.home) is not { } home || item.Far is not { } far) return legs;
         PhobosMailWayDef way = MailRoutes.WayOf(item);
         PlanetTile from = home.Tile;
@@ -81,8 +97,15 @@ public sealed class MailMap
     }
 
     /// <summary>How far along its way a piece is, from its home at 0 to where it goes at 1: half-way while it is in a satellite's memory.</summary>
-    static float Along(SatelliteMailItem item)
+    static float Along(SatelliteMailItem item, int legs)
     {
+        if (item.bySteps && MailRule.GoesUp(item.Stage))
+        {
+            // It stands where it has come to, or along the step it is on.
+            float done = LegsOf(item.marks).Count;
+            if (item.step is { } step && step.ends > step.begins) done += Mathf.Clamp01((float)((Find.TickManager.TicksAbs - step.begins) / (step.ends - step.begins)));
+            return Mathf.Clamp01(done / legs);
+        }
         float share = SatelliteMail.LegShare(item);
         bool direct = item.byMicrowave || item.byRadio;
         return item.Stage switch
@@ -113,6 +136,7 @@ public sealed class MailMap
                 if (shown != null) Line(shown, inside, 1f);
             }
             clicked = Places(inside, places, chosen, shown);
+            foreach (MailMapWay way in ways) Opens(way, inside);
             foreach (MailMapWay way in ways)
                 if (way != shown) Envelope(way, inside, shown == null ? 1f : 0.6f);
             if (shown != null) Envelope(shown, inside, 1f);
@@ -149,8 +173,27 @@ public sealed class MailMap
             for (int i = 1; i <= Steps; i++)
             {
                 Vector2 next = Bow(from, to, leg.High, i / (float)Steps);
-                Widgets.DrawLine(last, next, colour, 1.4f);
+                // In dots while it is shut.
+                if (leg.Opens == null) Widgets.DrawLine(last, next, colour, 1.4f);
+                else if (i % 2 == 0) Widgets.DrawLine(Vector2.Lerp(last, next, 0.25f), next, colour, 1.2f);
                 last = next;
+            }
+        }
+    }
+
+    /// <summary>On each stretch that is shut now, when it opens.</summary>
+    void Opens(MailMapWay way, Rect inside)
+    {
+        foreach (MailMapLeg leg in way.Legs)
+        {
+            if (leg.Opens is not { } opens || picture.At(leg.From, inside) is not { } from || picture.At(leg.To, inside) is not { } to) continue;
+            using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleCenter, leg.Colour))
+            {
+                Vector2 middle = Bow(from, to, leg.High, 0.5f), size = Text.CalcSize(opens);
+                var box = new Rect(middle.x - size.x / 2f - 3f, middle.y - 8f, size.x + 6f, 16f);
+                Widgets.DrawBoxSolid(box, Shade);
+                Widgets.Label(box.ExpandedBy(2f), opens);
+                if (leg.Tip is { } tip) TooltipHandler.TipRegion(box, tip);
             }
         }
     }
@@ -159,7 +202,7 @@ public sealed class MailMap
     {
         if (way.Legs.Count == 0) return;
         // One that has come runs its way again, with a moment's rest at home.
-        float along = way.Item is { } item ? Along(item) : Mathf.Clamp01(Find.TickManager.TicksGame % RunTicks / (RunTicks * 0.82f));
+        float along = way.Item is { } item ? Along(item, way.Legs.Count) : Mathf.Clamp01(Find.TickManager.TicksGame % RunTicks / (RunTicks * 0.82f));
         float at = along * way.Legs.Count;
         int which = Mathf.Min(way.Legs.Count - 1, (int)at);
         MailMapLeg leg = way.Legs[which];
