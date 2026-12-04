@@ -8,8 +8,7 @@
   "width": 1024,
   "height": 1024,
   "seeds": [
-   1,
-   2
+   1
   ],
   "references": [
    {
@@ -21,7 +20,7 @@
    "item": "PhobosFramework_LineTransformer, 2 by 2 (docs/development/remote-power.md, RP12)",
    "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/PowerLines/LineTransformer.png",
    "size": "a 2 by 2 building drawn about 2.2 cells wide, 288 px; requested at 1024",
-   "why": "stands in the game world, so the paid service; the owner's power lines of 4 Dec 2026. It has a script-drawn stand-in until then. Two tries at about US$0.06 each"
+   "why": "stands in the game world, so the paid service; the owner's power lines of 4 Dec 2026. It has a script-drawn stand-in until then. One try at about US$0.06: the owner's choice of 5 Dec 2026, as tries of one request come out very similar"
   },
   "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a small country electrical transformer standing on the ground, seen from straight above. Image 1 is our approved machine stand from the same game: match its camera, outline weight, shading and finish only; draw a completely different machine.\n\nSquare canvas, plain pure white background, the object filling about 90 percent of it, centred. THREE dominant shapes on one square concrete slab: (1) the middle, a round dull green steel tank with a thick rim and a bolted lid, taking about half the width. (2) On the lid one large brown glazed ceramic insulator seen from its top, as four thick rings one inside the other with a pale metal cap at its centre, and one short thick bare steel wire running from the cap straight to the top edge of the slab. (3) On the left and right of the tank a bank of five straight pale grey cooling pipes each, evenly spaced, with clear dark gaps. At the lower right corner of the slab a small square grey switch box with one short thick black cable running into the tank.\n\nMaterials: weathered concrete, dull green painted steel, pale grey steel, glossy brown ceramic, and one narrow faded safety-yellow band round the tank.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn small.\n\nNo glow, steam, flame, people, text, letters, numbers, warning signs, logos, dials, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
  }

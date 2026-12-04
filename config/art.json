@@ -6,9 +6,7 @@
     "assets",
     "mods"
   ],
-  "waiting": [
-    "assets/phobos-framework/requests/line-transformer-paid.json"
-  ],
+  "waiting": [],
   "sets": [
     {
       "id": "phobos-radio",
