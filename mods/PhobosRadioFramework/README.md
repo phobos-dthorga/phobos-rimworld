@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.199.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.200.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -170,6 +170,8 @@ figures are here.
   ([the guide](../../docs/player-guide/radio.md#each-town-has-its-own-mix-from-01990)). **In a colony from before, the towns you have worked keep all they had.**
 - **Code books, meetings and mailbags (0.197.0)**: write a code book at a station, carry it to a town or another home, and what goes between you is **sealed**, with red wax. A town may ask to be met half-way to trade. What is too big for the air goes **by mailbag**, with a caravan.
   **Two dangers are there if you want them, and off at first**: enemies who read plain reports, and letters that are not from whom they say ([the guide](../../docs/player-guide/radio.md#sealed-letters-false-ones-and-mailbags-from-01970)).
+- **A radar that sees over the horizon (0.200.0)**: two far sites, founded by caravans and fed by radioisotope generators, that see aircraft, pods and shuttles **17 to 100 tiles away** on one side and warn of drop and air raids **up to a day ahead**.
+  **It sees nothing nearer than 17 tiles**, so it watches over a home best from behind it ([the guide](../../docs/player-guide/radio.md#seeing-over-the-horizon-from-02000)).
 - **The far future (0.194.0)**, behind spacer research: a ring of antennas that beams at everyone, coils that lose nothing, a cooled preamplifier, microwave links on light, and **a small machine mind that keeps the radio watch while everyone sleeps**.
   What stands at an antenna takes its power up the coax. **Light stops in rain, snow, fog and smoke**, and the link falls back by itself ([the guide](../../docs/player-guide/radio.md#radio-watch-and-standing-orders-from-0730)).
 - **Radar upgrades (0.192.0)**: a camera and hopping against jammers, a rack of missiles beside each launcher, a bell on the radar console, and **passive radar**, which sees a raid coming by a town's broadcast with no radar at all.
@@ -390,7 +392,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Show the grey line on the world map | The day and night edge round the globe while your colony is selected; HF often opens along it at dawn and dusk | Off |
 | Show HF skip zones on the world map | A ring round your colony for each HF band, where the sky first brings it back down this hour | Off |
 | Show a solar flare's reach on the world map | During a solar flare, amber rings over the sunlit half of the planet, where HF is blacked out | Off |
-| Radar warns of drop and air raids | When a radar station sees a drop-pod or air raid coming, the raid arrives later, by how far out the radar saw it (about an hour and a half for an air-search radar), and a letter warns of it, unknown at first and identified partway through. Raids that walk in are not held. Off, raids come as usual and the radars still show what they see. | On |
+| Radar warns of drop and air raids | When a radar station sees a drop-pod or air raid coming, the raid arrives later, by how far out the radar saw it (about an hour and a half for an air-search radar, up to 4 hours for the best, and up to a day for one that sees over the horizon), and a letter warns of it, unknown at first and identified partway through. Raids that walk in are not held. Off, raids come as usual and the radars still show what they see. | On |
 | Time for a satellite to go round the planet | How long each of your satellites takes for one lap: 1½ hours as in real life (passes of about ten minutes), 3, 6 or 12 hours. Longer laps give longer passes | 6 hours |
 | Satellites age | Satellite batteries wear out over about a year: a worn one goes quiet over the night side, one may go silent for good, and very rarely one comes back working in sunlight only. A big dish may stick for some days after launch. Off: satellites never age, and dishes open at once | On |
 | How fast a data link runs | How the link sheet's data speeds are worked out: **as clear as the signal is** (smoothly, by Shannon's limit less what a modem falls short of it), **in steps** (each modem shifts between a few speeds), or **one speed** (a link carries data at it, or none). The first also covers picture swaps, other colonies' radar pictures, remote guns' cameras and, from 0.177.0, speech by the words that get through, faint lines included; the other two leave those simple | As clear as the signal is |

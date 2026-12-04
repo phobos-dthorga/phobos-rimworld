@@ -528,4 +528,8 @@ public static class RadioDebugActions
         string? why = RadioRollCall.Call(Find.CurrentMap, RadioRulesDef.Current);
         Log.Message("[PhobosRadio] Roll call: " + (why ?? "made; see the station's Log tab."));
     }
+
+    /// <summary>Radio 0.200.0 (OH2): an over-the-horizon radar's two sites, finished and powered, behind this map's home and looking over it at the nearest enemy town.</summary>
+    [DebugAction(Category, "Over-the-horizon radar: both sites behind this home", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void OverHorizonPair() => Messages.Message(RadarSites.DevPair(Find.CurrentMap), MessageTypeDefOf.NeutralEvent, historical: false);
 }

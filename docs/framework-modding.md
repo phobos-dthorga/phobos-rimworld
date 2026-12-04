@@ -507,6 +507,13 @@ Gotchas:
   switch, on), **Lights go dark in empty rooms**, **Workbenches, research benches and televisions**, **Turrets, hydroponics and
   monitors**, **Powered doors** (each on), **Power on standby** (10%) and **Animals turn the lights on** (off).
 
+## What a radioisotope generator gives while it is packed (Framework 0.447.0)
+
+`CompPhobosRadioisotope.WattsNow` is what a generator makes at its age, in watts, **standing or packed**, and 0 once its capsule is cracked. Use it when a packed one works somewhere that is not a map: the Radio Framework's far radar sites
+do. Find the comp on the thing inside: `thing.GetInnerIfMinified().TryGetComp<CompPhobosRadioisotope>()`.
+
+---
+
 ## Lamps that wait for the dark, heaters that wait for the cold
 
 Two small comps for fuelled things that should burn only when wanted. Both need the game's `CompRefuelable` with

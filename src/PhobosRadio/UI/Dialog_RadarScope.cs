@@ -82,6 +82,7 @@ public class Dialog_RadarScope : Window
         float want = contacts.Count == 0 ? 0f : (float)(contacts.Max(c => c.RangeMetres) / 1000.0) * 1.1f;
         foreach (CompRadar radar in picture.Watching())
             if (radar.parent.Map == picture.map) want = Mathf.Max(want, (float)(radar.SeesMetres(5.0, 3000.0) / 1000.0));
+        if (picture.OverHorizonPictures.Any(static far => far.Coming)) want = Mathf.Max(want, RadioRulesDef.Current.passiveRadarFarthestMetres / 1000f);
         if (picture.Passive.Count > 0) want = Mathf.Max(want, RadioRulesDef.Current.passiveRadarFarthestMetres / 1000f);
         foreach (float step in RingStepsKm)
             if (step * 4f >= want) return step * 4f;
@@ -156,6 +157,15 @@ public class Dialog_RadarScope : Window
             Widgets.Label(new Rect(rect.x, y, rect.width, 24f), "PhobosRadar_ScopePassive".Translate(passive.Named("COUNT")));
             y += 24f;
         }
+        foreach (OverHorizonPicture sent in picture.OverHorizonPictures)
+        {
+            Rect line = new(rect.x, y, rect.width, 20f);
+            Text.Font = GameFont.Tiny;
+            Widgets.Label(line, OverHorizonLine(sent).Truncate(line.width));
+            Text.Font = GameFont.Small;
+            TooltipHandler.TipRegion(line, () => OverHorizonLine(sent) + "\n\n" + OverHorizon.NextStep(sent.Receiver), 61740198 + sent.Receiver.ID);
+            y += 20f;
+        }
         int? skill = picture.WatchSkill();
         Widgets.Label(new Rect(rect.x, y, rect.width, 24f),
             skill == null ? "PhobosRadar_ScopeNoWatch".Translate() : "PhobosRadar_ScopeWatch".Translate(skill.Value.Named("SKILL")));
@@ -171,7 +181,7 @@ public class Dialog_RadarScope : Window
             y += 20f;
         }
         y += 6f;
-        if (own == 0 && linked == 0 && passive == 0)
+        if (own == 0 && linked == 0 && passive == 0 && picture.OverHorizonPictures.Count == 0)
         {
             Widgets.Label(new Rect(rect.x, y, rect.width, 60f), "PhobosRadar_ScopeNoRadar".Translate());
             return;
@@ -194,9 +204,11 @@ public class Dialog_RadarScope : Window
             string title = contact.Count != null ? contact.Label + " (" + contact.Count + ")" : contact.Label;
             Widgets.Label(new Rect(line.x + 16f, line.y, line.width - 16f, 22f), title);
             Text.Font = GameFont.Tiny;
-            string where = "PhobosRadar_ContactLine".Translate(("PhobosRadar_Identity" + contact.Identity).Translate().Named("IDENTITY"),
+            string where = (contact.Rough ? "PhobosRadar_ContactLineRough" : "PhobosRadar_ContactLine").Translate(("PhobosRadar_Identity" + contact.Identity).Translate().Named("IDENTITY"),
                 RadarWarning.CompassOf(contact.BearingDegrees).Named("BEARING"), Distance(contact.RangeMetres).Named("RANGE"),
                 contact.HeightMetres.ToString("0").Named("HEIGHT")).Resolve();
+            if (contact.Rough) where += " " + (Minutes(contact.AgeTicks) is > 0 and var old
+                ? "PhobosRadarSite_ContactAged".Translate(old.Named("MINUTES")) : "PhobosRadarSite_Contact".Translate());
             if (contact.Remote) where += " " + (Minutes(contact.AgeTicks) is > 0 and var minutes
                 ? "PhobosRadar_ByDataLinkAged".Translate(minutes.Named("MINUTES")) : "PhobosRadar_ByDataLink".Translate());
             Widgets.Label(new Rect(line.x + 16f, line.y + 20f, line.width - 16f, 22f), where);
@@ -205,6 +217,13 @@ public class Dialog_RadarScope : Window
         }
         Widgets.EndScrollView();
     }
+
+    /// <summary>How an over-the-horizon radar's picture stands, in a line.</summary>
+    private static string OverHorizonLine(OverHorizonPicture sent) => (sent.LossDb == null ? "PhobosRadarSite_ScopeSilent".Translate(sent.Receiver.LabelCap.Named("SITE"))
+        : sent.By == RadarWayHome.None ? "PhobosRadarSite_ScopeNoWay".Translate(sent.Receiver.LabelCap.Named("SITE"))
+        : OverHorizon.Reach(sent.Receiver, OverHorizon.AirlinerSquareMetres).Km <= 0f ? "PhobosRadarSite_ScopeBlind".Translate(sent.Receiver.LabelCap.Named("SITE"))
+        : Minutes(sent.RefreshTicks) > 0 ? "PhobosRadarSite_ScopeEvery".Translate(sent.Receiver.LabelCap.Named("SITE"), Minutes(sent.RefreshTicks).Named("MINUTES"))
+        : "PhobosRadarSite_ScopeLive".Translate(sent.Receiver.LabelCap.Named("SITE"))).Resolve();
 
     /// <summary>Ticks as minutes of the game's day.</summary>
     private static int Minutes(int ticks) => Mathf.RoundToInt(ticks * 60f / GenDate.TicksPerHour);

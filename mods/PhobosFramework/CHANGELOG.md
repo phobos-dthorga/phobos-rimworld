@@ -20,6 +20,14 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.447.0] - 2026-12-04 - Draft
+
+A packed radioisotope generator can say what it gives, for D'thorga Radio Framework 0.200.0's far radar sites. Without it nothing in play changes. Not yet tested in game (row 1539 of the test pass). **No setting is new or changed.**
+
+### For modders
+
+- **What a radioisotope generator makes now, in watts, packed or standing**: CompPhobosRadioisotope.WattsNow. 0 once its capsule is cracked.
+
 ## [0.446.0] - 2026-12-04 - Draft
 
 Every town on the world map has a kind and a number of people, for D'thorga Radio Framework 0.199.0. Without it nothing in play changes. Every number of people is authored. Not yet tested in game (rows 1561 to 1563). **No setting is new or changed.**
@@ -4371,6 +4379,7 @@ The Busbar's ground jammer
 ### Added
 
 - **A ground jammer for the Busbar generator set** (with D'thorga Vehicles 0.100.0, its jammer mast upgrade; the owner's choice of 22 November 2026): while the set is set up and running, the mast jams within 18 cells, and inside that field other factions' vehicles lose their radar and warning receiver, as inside the EA-6B Prowler's. It takes 800 W off the top of the generator's 2,000 W, before any service lead and the grid, and burns fuel for it; with less than that to give, the mast falls silent. Its inspect line says which. A jamming fitting widens its field too. Figures authored. Not yet tested in game: row 345 of the test pass.
+
 ## [0.226.0] - 2026-11-22 - Draft
 
 A self-protection jamming pod for any aircraft
@@ -7887,6 +7896,7 @@ Cross-links, round three, the owner's first batch: a dry tank hurts the fuel pum
 ### Fixed
 
 - **The Harrier's flight-control rule no longer reaches other aircraft.** D'thorga Patches' rule refused take-off to any vehicle with a flight-control part while the Harrier mod was active, so it could ground the Frog, Toad, Smuggler, Warbird, Cherokee and Goliath. The Framework's one rule above replaces it and applies only to aircraft our systems run.
+
 ## [0.105.2] - 2026-11-13 - Draft
 
 Fixes from the owner's test of 13 November 2026: new tyres renew the tread, and work lamps start switched off

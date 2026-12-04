@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The over-the-horizon radar (Radio 0.200.0; docs/development/radio-over-the-horizon.md): its research, and its two sites, places on the world map of the relay
+       mast's kind, founded by a caravan and built in three stages from what caravans bring. Costs and times are authored, for the owner to revise. -->
+  <ResearchProjectDef>
+    <defName>PhobosRadio_OverTheHorizonRadar</defName>
+    <label>over-the-horizon radar</label>
+    <description>A radar that bounces its beam off the sky. It comes down hundreds of kilometres away, past every horizon, and hears what flies there by the same bounce. It needs two great sites in the wilds, a sender and a receiver some way apart. Unlocks founding them with a caravan.</description>
+    <baseCost>4000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_LongRangeRadar</li>
+      <li>PhobosRadio_HfRadio</li>
+    </prerequisites>
+    <researchViewX>14.00</researchViewX>
+    <researchViewY>7.20</researchViewY>
+  </ResearchProjectDef>
+
+  <WorldObjectDef Name="PhobosRadio_RadarSiteBase" Abstract="True">
+    <worldObjectClass>Phobos.Radio.Services.WorldObject_PhobosRadarSite</worldObjectClass>
+    <texture>World/WorldObjects/Ambush</texture>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconPriority>72</expandingIconPriority>
+    <canHaveFaction>false</canHaveFaction>
+    <comps>
+      <li Class="Phobos.Radio.UI.WorldObjectCompProperties_PhobosRadioCover" />
+    </comps>
+  </WorldObjectDef>
+
+  <WorldObjectDef ParentName="PhobosRadio_RadarSiteBase">
+    <defName>PhobosRadio_RadarSender</defName>
+    <label>radar sender</label>
+    <description>The half of an over-the-horizon radar that sends: a long row of tall masts. It never stops, so its receiver stands 3 to 6 tiles away, where it cannot drown out the echoes.</description>
+    <expandingIconTexture>Phobos/Radio/World/RadarSender1</expandingIconTexture>
+    <modExtensions>
+      <li Class="Phobos.Radio.PhobosRadarSiteExtension">
+        <role>Sender</role>
+        <research>PhobosRadio_OverTheHorizonRadar</research>
+        <serviceComponents>2</serviceComponents>
+        <!-- From 1,000 W, at its best with three of the largest radioisotope generators new. -->
+        <leastWatts>1000</leastWatts>
+        <fullWatts>3600</fullWatts>
+        <mostGenerators>12</mostGenerators>
+        <otherGenerators>
+          <li>RimatomicsRTG</li>
+        </otherGenerators>
+        <stages>
+          <li>
+            <label>camp, clearing and ground wires</label>
+            <cost>
+              <Steel>150</Steel>
+              <ComponentIndustrial>8</ComponentIndustrial>
+            </cost>
+            <personDays>6</personDays>
+            <picture>Phobos/Radio/World/RadarSender1</picture>
+          </li>
+          <li>
+            <label>masts</label>
+            <cost>
+              <Steel>600</Steel>
+              <ComponentIndustrial>10</ComponentIndustrial>
+            </cost>
+            <personDays>6</personDays>
+            <skill>6</skill>
+            <picture>Phobos/Radio/World/RadarSender2</picture>
+          </li>
+          <li>
+            <label>transmitters</label>
+            <cost>
+              <Steel>200</Steel>
+              <ComponentIndustrial>25</ComponentIndustrial>
+              <ComponentSpacer>6</ComponentSpacer>
+            </cost>
+            <personDays>6</personDays>
+            <skill>6</skill>
+            <picture>Phobos/Radio/World/RadarSender3</picture>
+          </li>
+        </stages>
+      </li>
+    </modExtensions>
+  </WorldObjectDef>
+
+  <WorldObjectDef ParentName="PhobosRadio_RadarSiteBase">
+    <defName>PhobosRadio_RadarReceiver</defName>
+    <label>radar receiver</label>
+    <description>The half of an over-the-horizon radar that listens: a very long line of small paired masts. It hears the sender's beam come back off the sky, works out what flew there, and sends the picture home by microwave, by data radio or by HF. It looks one way, chosen when it is founded.</description>
+    <expandingIconTexture>Phobos/Radio/World/RadarReceiver1</expandingIconTexture>
+    <modExtensions>
+      <li Class="Phobos.Radio.PhobosRadarSiteExtension">
+        <role>Receiver</role>
+        <research>PhobosRadio_OverTheHorizonRadar</research>
+        <serviceComponents>2</serviceComponents>
+        <leastWatts>500</leastWatts>
+        <fullWatts>500</fullWatts>
+        <mostGenerators>6</mostGenerators>
+        <otherGenerators>
+          <li>RimatomicsRTG</li>
+        </otherGenerators>
+        <hfRadio>PhobosRadio_RadarSiteHf</hfRadio>
+        <stages>
+          <li>
+            <label>camp, clearing and ground wires</label>
+            <cost>
+              <Steel>150</Steel>
+              <ComponentIndustrial>8</ComponentIndustrial>
+            </cost>
+            <personDays>6</personDays>
+            <picture>Phobos/Radio/World/RadarReceiver1</picture>
+          </li>
+          <li>
+            <label>masts</label>
+            <cost>
+              <Steel>500</Steel>
+              <ComponentIndustrial>10</ComponentIndustrial>
+            </cost>
+            <personDays>6</personDays>
+            <skill>6</skill>
+            <picture>Phobos/Radio/World/RadarReceiver2</picture>
+          </li>
+          <li>
+            <label>receivers</label>
+            <cost>
+              <Steel>100</Steel>
+              <ComponentIndustrial>15</ComponentIndustrial>
+              <ComponentSpacer>4</ComponentSpacer>
+            </cost>
+            <personDays>6</personDays>
+            <skill>6</skill>
+            <picture>Phobos/Radio/World/RadarReceiver3</picture>
+          </li>
+        </stages>
+      </li>
+    </modExtensions>
+  </WorldObjectDef>
+
+  <!-- The HF set a site sends its picture home by: 100 W and wires 10 m up, as a settlement's. Its modem is the mail's. Authored. -->
+  <ThingDef>
+    <defName>PhobosRadio_RadarSiteHf</defName>
+    <label>radar site HF set</label>
+    <description>The HF set inside a radar site. It never stands on a map.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <graphicData>
+      <texPath>Phobos/Radio/World/RelayMast</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Never</tickerType>
+    <selectable>false</selectable>
+    <alwaysHaulable>false</alwaysHaulable>
+    <tradeability>None</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_HF80</li>
+          <li>PhobosRadio_HF40</li>
+          <li>PhobosRadio_HF30</li>
+          <li>PhobosRadio_HF20</li>
+          <li>PhobosRadio_HF17</li>
+          <li>PhobosRadio_HF15</li>
+          <li>PhobosRadio_HF12</li>
+          <li>PhobosRadio_HF10</li>
+        </bands>
+        <mode>PhobosRadio_VoiceSSB</mode>
+        <modems>
+          <li>PhobosRadio_DataHf</li>
+        </modems>
+        <transmitPowerWatts>100</transmitPowerWatts>
+        <noiseFigureDb>8</noiseFigureDb>
+        <antennaGainDbi>2</antennaGainDbi>
+        <antennaHeightMetres>10</antennaHeightMetres>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

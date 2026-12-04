@@ -272,6 +272,7 @@ one patient stands beside advice by call, by the same rule.
 **And by its slice 4** ([ask, and it comes](radio-mail.md#slice-4-as-built), Radio 0.191.0): a question to a town and its answer go by the same relays and mailboxes as any letter; it needs nothing new of them.
 **And by its slice 5** ([the world writes](radio-mail.md#slice-5-as-built), Radio 0.196.0): what towns, people you have met and strangers write comes by the same, and so do your answers.
 **And by its slice 6** ([eyes on the mail](radio-mail.md#slice-6-as-built), Radio 0.197.0): a hop by VHF, UHF, HF or satellite may be overheard by enemies, with a setting that is off at first; a hop by microwave never is, which is one more reason to build a chain of relays.
+**Leaned on by the over-the-horizon radar** ([its slices 1 and 2](radio-over-the-horizon.md#slices-1-and-2-as-built), Radio 0.200.0): its two sites are built on the relay mast's own class, so they take dishes, masts for data and mailboxes, wear and are raided by the same setting, and send their picture home through the same relays.
 **Would be leaned on by a pocket terminal and a mobile phone** ([design only](radio-pocket-computers.md)): text to one person by the relays that carry data, and phone masts beside them.
 **Would be leaned on by a radio station** ([design only](radio-broadcast-station.md#callers-come-back-on-the-radios-you-already-have)): a relay repeats the programme onward, for a channel while it is on, and carries a caller home.
 **And by a living region** ([built in 0.199.0](living-region.md#a-each-town-its-own-mix)): with each town on bands of its own, a relay that changes bands is worth more; it needs nothing new of them.
@@ -538,8 +539,8 @@ setting **off by default** [O] (losing a whole mast at once is a high risk under
   level ground [A]; for a convoy, its chain home hop by hop, the weakest hop in amber. The chain is the one the convoy's reach check last
   found, with each hop's margin worked out there (three link budgets at most, once a tenth of an hour): **drawing never searches and never
   takes a channel**. Cost: only while the world map shows such a thing selected, a ring and up to three arcs a frame.
-- **Masts that are lost** (`RelayMastRule`, game-free, tested; `WorldObject_PhobosRelayMast`), with **Relay masts wear and can be raided**
-  on: a mast wears over 60 days [A] and passes nothing on below a tenth [A]; a convoy on its tile services it with one component [A]. A
+- **Masts that are lost** (`RelayMastRule`, game-free, tested; `WorldObject_PhobosRelayMast`), with **Relay masts and radar sites wear and can be raided**
+  on (named for relay masts alone until 0.200.0): a mast wears over 60 days [A] and passes nothing on below a tenth [A]; a convoy on its tile services it with one component [A]. A
   hostile settlement within 12 tiles [A] knocks it down now and then: on average every 20 days beside it, 120 at the edge of its reach [A],
   with a letter. Relay posts are left to the outposts mod's own raids. Cost: a modulo a tick per mast; once an hour, a walk over the world's
   settlements.

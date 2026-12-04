@@ -17,7 +17,7 @@ the radio parts also need **D'thorga Radio Framework**.
    net, a round waits and says why** rather than strain the hook.
 5. **Two settings to decide**: **Crewless supply runs need radio reach** (all the way, or only to set off and at stops) and **A crewless
    supply truck out of reach** (holds, carries on, or turns back): both in D'thorga Vehicle Systems settings, Remote section. With the
-   Radio Framework, **Relay masts wear and can be raided** starts **off**.
+   Radio Framework, **Relay masts and radar sites wear and can be raided** starts **off**.
 
 ## The example
 
@@ -51,7 +51,7 @@ Your colony is in the hills; a mining outpost (or a depot) is 35 tiles away, pas
   2 components). [How it works](radio.md#data-between-your-own-homes-from-01530).
 - **Put the relay on a hill.** Select it on the world map: the ring shows how far it reaches. Select the convoy: its chain home is drawn
   hop by hop, **the weakest hop in amber**.
-- **With Relay masts wear and can be raided on**, a mast wears out over a year until a convoy on its tile presses **Service the relay
+- **With Relay masts and radar sites wear and can be raided on**, a mast wears out over a year until a convoy on its tile presses **Service the relay
   mast** (one component), and raiders near their lands may knock it down.
 - **A colonist at the outpost with a hand-held** reaches home through a truck there with the **dual-band radio**, and gets the "in touch"
   mood. **A doctor at home can talk them through tending.**

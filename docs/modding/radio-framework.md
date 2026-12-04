@@ -595,6 +595,30 @@ vehicle](../vehicle-systems-modding.md#a-fitting-for-your-own-vehicle) and [Part
 
 ---
 
+## A radar that sees over the horizon (Radio 0.200.0)
+
+Two kinds of place on the world map, founded by a caravan. Everything is in XML; [the design](../development/radio-over-the-horizon.md) says where the figures come from.
+
+- **`Phobos.Radio.OverHorizonRulesDef`** (one, `PhobosRadio_OverHorizonRules`): power and gains in dB, the nearest and farthest kilometres, the width of its quarter, how far apart the halves stand, the longest warning in hours.
+- **`Phobos.Radio.PhobosRadarSiteExtension`** on a `WorldObjectDef` whose class is `Phobos.Radio.Services.WorldObject_PhobosRadarSite`. A third kind of site, or another author's, needs only this:
+
+| Field | What it is |
+| --- | --- |
+| `role` | `Sender` or `Receiver` |
+| `research` | What must be finished to found it |
+| `stages` | Each with `label`, `cost`, `personDays`, `skill` (Construction) and `picture` (the world map's, once it stands) |
+| `stagesThatStay` | How many stages raiders leave standing (1) |
+| `leastWatts`, `fullWatts`, `mostGenerators` | Its electricity, and the room for generators |
+| `otherGenerators` | Generators that need nothing, by defName, beside every one with the Framework's radioisotope comp. Each must be one that can be packed up |
+| `hfRadio` | A ThingDef with a radio comp it can send its picture home by; none, and it has no HF |
+| `serviceComponents` | What a service takes |
+
+**From C#:**
+
+- **`SitePowers.Register(place => ...)`** gives a far place electricity from something of yours: return a `SitePower(label, watts)` for each source. It is asked at most once every 250 ticks for each site. One that throws is switched off with one warning.
+- **`RadarTargets.Register(IRadarTargetSource)`**, as for every radar, makes a thing of yours in flight visible to this one too. Its size in square metres decides how far.
+- **`RadarSites.Aboard` and `RadarSites.Driving`** say who rides in a caravan's vehicles and whether it is moving, so that a convoy's crew counts as people at the site. The Vehicle Framework part sets both.
+
 ## Dev actions
 
 With dev mode on, under **Actions → Phobos Radio**: log the selected pawns' sheets, log the noise at a cell, recompute the net
@@ -604,6 +628,8 @@ at a cell, have every town worked with ask for a kind you choose, meet what they
 finish what every round by road or by voice is doing now. From 0.171.0 also: have a town write first, have every
 town that waits for the colony tire of it (once to ask, once more to close the file), and have notes disagree whenever they can. From 0.176.0
 also: have the research net now, where a town asks for somebody to work with if one could.
+From 0.200.0 also: **Over-the-horizon radar: both sites behind this home** (finished, with full power, looking at the nearest enemy town). With dev mode on a site has buttons of its own: finish this stage, full power, a drop
+raid from there, and raiders find it.
 
 ## Rebuilding
 

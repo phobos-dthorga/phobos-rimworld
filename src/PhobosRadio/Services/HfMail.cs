@@ -108,9 +108,13 @@ public static class HfMail
     public static HfHour Now(WorldObject from, WorldObject to, bool desk) =>
         from.ID < to.ID ? live.Get((from.ID, to.ID, desk), _ => Weigh(from, to, desk)) : live.Get((to.ID, from.ID, desk), _ => Weigh(to, from, desk)).Reversed;
 
-    static HfHour Weigh(WorldObject from, WorldObject to, bool desk)
+    /// <summary>How fast a set that stands somewhere in the wilds (a radar site's; Radio 0.200.0) sends to a home by HF now, in bits a second; nothing where the home has no set with the modem.</summary>
+    public static double FromSet(RelayNode set, Map home) => Weigh(Ends(home.Parent, desk: false), new List<RelayNode> { set }, desk: false) is { Open: true } way ? way.BackBps : 0;
+
+    static HfHour Weigh(WorldObject from, WorldObject to, bool desk) => Weigh(Ends(from, desk), Ends(to, desk), desk);
+
+    static HfHour Weigh(List<RelayNode> ours, List<RelayNode> theirs, bool desk)
     {
-        List<RelayNode> ours = Ends(from, desk), theirs = Ends(to, desk);
         LinkEvaluation? best = null;
         if (ours.Count > 0)
             foreach (RelayNode end in theirs)

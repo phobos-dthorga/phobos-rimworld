@@ -141,6 +141,8 @@ public class GameComponent_PhobosTelescopes : GameComponent
         TelescopeSenders.Clear();
         TelescopeMarket.Clear();
         TelescopeTales.Clear();
+        // Radio 0.200.0: the over-the-horizon radar's sites, which name themselves as they are spawned.
+        OverHorizon.Clear();
     }
 
     public override void GameComponentUpdate() => TelescopeSenders.DrawRings();

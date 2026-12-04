@@ -24,6 +24,39 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.200.0] - 2026-12-04 - Draft
+
+A radar that sees over the horizon, slices 1 and 2 of 5, on the owner's word. It needs D'thorga Framework 0.447.0. Costs and figures are authored; the radar's power and gains are the Australian Jindalee's. Not yet tested in game (rows 1536 to 1552). **No setting is new, and no default changed. Two have new words**, under Changed.
+
+### Added
+
+- **The over-the-horizon radar**: it bounces its beam off the sky and sees aircraft, drop pods and shuttles **500 to 3,000 km away (17 to 100 tiles)**, on one side of it. New research, 4,000 points, after long-range radar and HF radio.
+- **Two far sites, a sender and a receiver, founded by caravans** 3 to 6 tiles apart and built in three stages by whoever stays there. The world map shows what a receiver would watch before you pay, and the pictures grow with the stages.
+- **Its electricity is radioisotope generators**, carried there packed: 1,000 to 3,600 W for the sender, 500 W for the receiver. They can be taken back.
+- **Its picture comes home by microwave, data radio or HF**, and is shown on the radar console's scope and the world map. How far it sees follows the sky: the hour, the season, the sun's cycle and solar flares.
+- **Drop and air raids are warned of up to a day ahead**, for 4 hours by any other radar. The letter says whether it will follow them in or lose them. **It is blind nearer than 17 tiles**, so it watches over a home best from about 17 tiles behind it.
+- **People of yours at a site** stop its wear and keep raiders away, and at the receiver tell contacts apart twice as fast. A halted caravan, a convoy's crew or an outpost on the tile will do.
+- **With Vanilla Outposts Expanded: Power Grid**, an outpost of it that feeds no home gives power to a site its towers reach. Rimatomics' radioisotope generator works at a site as ours do.
+
+### Changed
+
+- **The setting Relay masts wear and can be raided is now Relay masts and radar sites wear and can be raided**, and covers the two sites. It is still off at first, and what you chose stays.
+- **The words of the setting Radar warns of drop and air raids** now give the hours: up to 4 for an ordinary radar, up to a day for this one.
+- **Every radar now sees drop pods and shuttles on their way across the world**, yours and others', while they are in its reach.
+- **A raid more than 4 hours out has an ordinary alert**, not the red one, and wakes nobody.
+
+### For modders
+
+- **The radar's figures, its sites and their electricity are open to others**: OverHorizonRulesDef, PhobosRadarSiteExtension (a site with its stages in XML) and SitePowers.Register (electricity for a far place from something of yours): see docs/modding/radio-framework.md.
+
+### Dev actions
+
+- **Over-the-horizon radar: both sites behind this home**, finished and powered. On a site, with dev mode: **Finish this stage**, **Full power**, **A drop raid from there** and **Raiders find it**.
+
+### Dependencies
+
+- Needs D'thorga Framework 0.447.0 or later.
+
 ## [0.199.0] - 2026-12-04 - Draft
 
 Towns of their own: the first slice of the living region, on the owner's word. It needs D'thorga Framework 0.446.0. Every chance and figure is authored. Not yet tested in game (rows 1561 to 1576). **Two settings are new: How much towns' radios differ (Mixed), and All towns' radios known from the start (off).**

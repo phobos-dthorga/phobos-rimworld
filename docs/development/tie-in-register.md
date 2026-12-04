@@ -167,6 +167,9 @@ Hard dependencies: D'thorga Framework and Vanilla Expanded Framework.
 | Vanilla Ideology Expanded - Memes and Structures (`vanillaexpanded.vmemese`) | Near a telescope, cloud and rain no longer stop its rite to read the stars: two postfixes on `RitualObligationTargetWorker_DivineStars` | C# only |
 | Real Ruins (`woolstrand.realruins`) | Now and then a tape leads to one of its ruins, by its own search and quest | C# only |
 | Vanilla Outposts Expanded (`vanillaexpanded.outposts`) | A science outpost near the valley works its tapes out | `astronomers` on `PhobosRadio_ValleyTelescope`, by defName (no folder) |
+| **The over-the-horizon radar's ties (0.200.0)** | [As built](radio-over-the-horizon.md#slices-1-and-2-as-built) | |
+| Vanilla Outposts Expanded: Power Grid (`MrHydralisk.VOEPowerGrid`) | An outpost of its that feeds no home gives power to a far radar site its towers reach, less its own loss. Found by name; nothing of it is changed | C# only: `PowerGridOutposts` in `src/PhobosRadio/Services/OverHorizon/SitePowers.cs` |
+| Dubs Rimatomics (`Dubwise.Rimatomics`) | Its radioisotope generator is taken at a far radar site as ours are | `otherGenerators` on the two sites, by defName (no folder) |
 | Vanilla Skills Expanded (`vanillaexpanded.skills`) | An expertise in radio astronomy. XML only | `Mods/VanillaSkillsExpanded` |
 | Vanilla Trading Expanded (`VanillaExpanded.VanillaTradingExpanded`) | A meteorite seen by radar is news, and moves the price of what is in it when it lands, by `TradingManager.AffectPrice` | C# only |
 | Vanilla Achievements Expanded (`vanillaexpanded.achievements`) | Eight achievements, on incidents that do nothing. XML only | `Mods/VanillaAchievementsExpanded` |

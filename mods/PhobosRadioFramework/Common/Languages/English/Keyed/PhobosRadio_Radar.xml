@@ -83,7 +83,7 @@
   <PhobosRadio_PageRadar>Radar</PhobosRadio_PageRadar>
   <PhobosRadio_SectionRadarWarning>Early warning</PhobosRadio_SectionRadarWarning>
   <PhobosRadio_SettingRadarHoldsRaids>Radar warns of drop and air raids</PhobosRadio_SettingRadarHoldsRaids>
-  <PhobosRadio_SettingRadarHoldsRaidsDesc>When a radar sees a drop-pod or air raid coming, the raid arrives later, by how far out the radar saw it, and a letter warns of it. Raids that walk in are not held. Off, raids arrive as usual and the radars still show what they see.</PhobosRadio_SettingRadarHoldsRaidsDesc>
+  <PhobosRadio_SettingRadarHoldsRaidsDesc>When a radar sees a drop-pod or air raid coming, the raid arrives later, by how far out the radar saw it, and a letter warns of it. An ordinary radar gives up to 4 hours' warning, one that sees over the horizon up to a day's. Raids that walk in are not held. Off, raids arrive as usual and the radars still show what they see.</PhobosRadio_SettingRadarHoldsRaidsDesc>
 
   <!-- The radar on the net (Radio 0.126.0, RR1 to RR3; docs/development/radio-everyday-and-radar.md). Agent-authored, for the owner's review. -->
   <PhobosRadarNet_Held>{CALLER} on the net: radar contact, {WHO}, {COUNT}, from the {SIDE}, about {TIME} out.</PhobosRadarNet_Held>

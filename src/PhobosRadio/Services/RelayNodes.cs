@@ -425,7 +425,19 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
     const int LookTicks = 2500;
 
     /// <summary>Whether it passes calls on: always, unless the losses setting is on and it is worn out.</summary>
-    public bool Works => !RelayMastLosses.On || RelayMastRule.Works(condition);
+    public virtual bool Works => !RelayMastLosses.On || RelayMastRule.Works(condition);
+
+    // What a place of the mast's kind does its own way (Radio 0.200.0: the over-the-horizon radar's two sites).
+    /// <summary>How many components a service takes.</summary>
+    public virtual int ServiceNeeds => ServiceComponents;
+    /// <summary>Whether somebody there keeps it mended, so that it does not wear.</summary>
+    protected virtual bool Kept => false;
+    /// <summary>Whether raiders would find anything there to take or knock down, with nobody in their way.</summary>
+    protected virtual bool WorthRaiding => true;
+    /// <summary>Why it cannot be taken down now, besides what any mast holds, or null.</summary>
+    protected virtual string? HoldsBack => null;
+    /// <summary>Its first line in the inspect pane.</summary>
+    protected virtual string WhatItIs => "PhobosRadio_RelayInspect".Translate((Radio?.Props.antennaHeightMetres ?? 0f).ToString("0").Named("METRES")).Resolve();
 
     /// <summary>
     /// Once a game hour, with the losses setting on (Radio 0.37.0; the owner's cards of 27 Nov 2026, "Raids and wear", off by default): it
@@ -437,12 +449,13 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         base.Tick();
         if (!RelayMastLosses.On || Destroyed || (Find.TickManager.TicksGame + ID) % LookTicks != 0) return;
         bool worked = RelayMastRule.Works(condition);
-        condition = (float)RelayMastRule.Worn(condition, LookTicks / (double)GenDate.TicksPerDay);
+        if (!Kept) condition = (float)RelayMastRule.Worn(condition, LookTicks / (double)GenDate.TicksPerDay);
         if (worked && !RelayMastRule.Works(condition))
         {
             Messages.Message("PhobosRadio_RelayWornOut".Translate(LabelCap.Named("MAST")), this, MessageTypeDefOf.NegativeEvent);
             if (Seen.Wants("radio.relay-mast-lost", null, "worn")) Seen.Note("radio.relay-mast-lost", null, LabelCap, "worn");
         }
+        if (!WorthRaiding) return;
         double nearest = double.MaxValue;
         Faction? raiders = null;
         foreach (Settlement town in Find.WorldObjects.Settlements)
@@ -454,20 +467,45 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
             raiders = town.Faction;
         }
         if (raiders == null || !Rand.MTBEventOccurs((float)RelayMastRule.RaidMeanDays(nearest), GenDate.TicksPerDay, LookTicks)) return;
-        TaggedString text = "PhobosRadio_RelayRaided".Translate(LabelCap.Named("MAST"), raiders.Name.Named("FACTION"));
+        Raided(raiders);
+    }
+
+    /// <summary>Raiders found it.</summary>
+    internal void Raided(Faction raiders)
+    {
+        TaggedString text = RaidedText(raiders);
         if (DishesHeld.Count > 0) text += "\n\n" + "PhobosRadioMw_RaidedDishes".Translate(DishesHeld.Count.Named("COUNT"));
         if (PackedSky is { } antenna) text += "\n\n" + "PhobosRadioGround_Raided".Translate(antenna.LabelNoCount.Named("ANTENNA"));
-        Find.LetterStack.ReceiveLetter("PhobosRadio_RelayRaidedLabel".Translate(), text, LetterDefOf.NegativeEvent, new GlobalTargetInfo(Tile));
+        Find.LetterStack.ReceiveLetter(RaidedLabel, text, LetterDefOf.NegativeEvent, new GlobalTargetInfo(Tile));
         if (Seen.Wants("radio.relay-mast-lost", null, "raided")) Seen.Note("radio.relay-mast-lost", null, LabelCap, "raided");
-        Destroy();
+        Wrecked();
     }
+
+    protected virtual string RaidedLabel => "PhobosRadio_RelayRaidedLabel".Translate();
+    protected virtual TaggedString RaidedText(Faction raiders) => "PhobosRadio_RelayRaided".Translate(LabelCap.Named("MAST"), raiders.Name.Named("FACTION"));
+
+    /// <summary>What is left of it when raiders go: of a mast, nothing.</summary>
+    protected virtual void Wrecked() => Destroy();
+
+    /// <summary>The dishes and the sky antenna on it are gone, and their links with them.</summary>
+    protected void LoseWhatItHolds()
+    {
+        DishesHeld.ClearAndDestroyContents();
+        SkyHeld.ClearAndDestroyContents();
+        groundRadio = false;
+        Backbone.MarkDirty();
+        DataWays.Forget();
+    }
+
+    /// <summary>As sound as when it was new.</summary>
+    protected void MakeSound() => condition = 1f;
 
     /// <summary>Why this convoy cannot service the mast now, or null.</summary>
     public string? ServiceRefusal(Caravan caravan)
     {
         if (condition >= 0.999f) return "PhobosRadio_RelayServiceNotNeeded".Translate().Resolve();
         int have = Stacks.Count(CaravanInventoryUtility.AllInventoryItems(caravan).Where(t => t.def == ThingDefOf.ComponentIndustrial));
-        return have < ServiceComponents ? "PhobosRadio_RelayServiceShort".Translate(ServiceComponents.Named("COUNT")).Resolve() : null;
+        return have < ServiceNeeds ? "PhobosRadio_RelayServiceShort".Translate(ServiceNeeds.Named("COUNT")).Resolve() : null;
     }
 
     /// <summary>A convoy on its tile services it: a component spent, the mast as new.</summary>
@@ -478,8 +516,8 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
             Messages.Message(why, caravan, MessageTypeDefOf.RejectInput, historical: false);
             return;
         }
-        Stacks.Spend(CaravanInventoryUtility.AllInventoryItems(caravan).Where(t => t.def == ThingDefOf.ComponentIndustrial), ServiceComponents);
-        condition = 1f;
+        Stacks.Spend(CaravanInventoryUtility.AllInventoryItems(caravan).Where(t => t.def == ThingDefOf.ComponentIndustrial), ServiceNeeds);
+        MakeSound();
         if (Seen.Wants("radio.relay-mast-lost", null, "serviced")) Seen.Note("radio.relay-mast-lost", null, LabelCap, "serviced");
         Messages.Message("PhobosRadio_RelayServiced".Translate(LabelCap.Named("MAST")), this, MessageTypeDefOf.TaskCompletion, historical: false);
     }
@@ -494,9 +532,9 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         if (!RelayMastLosses.On || caravan.Faction != Faction.OfPlayer) yield break;
         var service = new Command_Action
         {
-            defaultLabel = "PhobosRadio_RelayServiceGizmo".Translate(),
-            defaultDesc = "PhobosRadio_RelayServiceGizmoDesc".Translate(ServiceComponents.Named("COUNT")),
-            icon = ContentFinder<Texture2D>.Get("Phobos/Radio/World/RelayMast", reportFailure: false) ?? BaseContent.BadTex,
+            defaultLabel = "PhobosRadio_RelayServiceGizmo".Translate(def.label.Named("KIND")),
+            defaultDesc = "PhobosRadio_RelayServiceGizmoDesc".Translate(ServiceNeeds.Named("COUNT")),
+            icon = def.ExpandingIconTexture ?? BaseContent.BadTex,
             action = () => Service(caravan),
         };
         if (ServiceRefusal(caravan) is { } refused) service.Disable(refused);
@@ -531,8 +569,8 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         foreach (Gizmo gizmo in UI.BackboneButtons.ForPlace(this)) yield return gizmo;
         var takeDown = new Command_Action
         {
-            defaultLabel = "PhobosRadio_RelayTakeDown".Translate(),
-            defaultDesc = "PhobosRadio_RelayTakeDownDesc".Translate(),
+            defaultLabel = "PhobosRadio_RelayTakeDown".Translate(def.label.Named("KIND")),
+            defaultDesc = "PhobosRadio_RelayTakeDownDesc".Translate(def.label.Named("KIND")),
             icon = ContentFinder<Texture2D>.Get("UI/Designators/Deconstruct", reportFailure: false) ?? BaseContent.BadTex,
             action = () =>
             {
@@ -544,13 +582,14 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         if (DishesHeld.Count > 0) takeDown.Disable("PhobosRadioMw_MastHoldsDishes".Translate(DishesHeld.Count.Named("COUNT")));
         else if (PackedSky is { } antenna) takeDown.Disable("PhobosRadioGround_MastHolds".Translate(antenna.LabelNoCount.Named("ANTENNA")));
         else if (MailSteps.HeldAt(this) is > 0 and var mail) takeDown.Disable("PhobosRadioSteps_MastHoldsMail".Translate(mail.Named("COUNT")));
+        else if (HoldsBack is { } why) takeDown.Disable(why);
         yield return takeDown;
     }
 
     public override string GetInspectString()
     {
         string text = base.GetInspectString();
-        string line = "PhobosRadio_RelayInspect".Translate((Radio?.Props.antennaHeightMetres ?? 0f).ToString("0").Named("METRES")).Resolve();
+        string line = WhatItIs;
         line += "\n" + DataRelays.Line(this);
         if (GroundStations.InspectLine(this) is { } ground) line += "\n" + ground;
         if (Mailboxes.Line(this) is { } post) line += "\n" + post;
@@ -563,7 +602,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
 
     public ThingOwner GetDirectlyHeldThings() => Held;
 
-    public void GetChildHolders(List<IThingHolder> outChildren)
+    public virtual void GetChildHolders(List<IThingHolder> outChildren)
     {
         ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, GetDirectlyHeldThings());
         ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, DishesHeld);

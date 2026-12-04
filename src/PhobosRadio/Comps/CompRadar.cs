@@ -317,6 +317,7 @@ public class CompRadarConsole : ThingComp
         var picture = MapComponent_PhobosRadar.For(parent.Map);
         string text = "PhobosRadar_ConsoleInspect".Translate(picture.WorkingRadarCount.Named("RADARS"), picture.LinkedRadarCount.Named("LINKED"));
         if (picture.Passive.Count > 0) text += "\n" + "PhobosRadar_ScopePassive".Translate(picture.Passive.Count.Named("COUNT"));
+        if (picture.OverHorizonPictures.Count(static far => far.Coming) is > 0 and int far) text += "\n" + "PhobosRadarSite_ConsoleInspect".Translate(far.Named("COUNT"));
         return text;
     }
 

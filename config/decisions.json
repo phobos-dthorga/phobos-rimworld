@@ -2,58 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "oth-sound",
-      "asked": "2026-12-04",
-      "from": "docs/development/radio-over-the-horizon.md, still open 1",
-      "question": "The over-the-horizon radar's buzz: is it made from your own recording?",
-      "context": "You recorded a real one on the 20 m band, at 12.0 sweeps a second. Ours needs a sound for the moments it spoils an HF call. Nothing is built yet.",
-      "options": [
-        {
-          "id": "modelled",
-          "label": "A made sound, modelled on it",
-          "detail": "Same 12 sweeps a second and the same character, made by us so that it loops cleanly and fades with the path."
-        },
-        {
-          "id": "recording",
-          "label": "The recording itself",
-          "detail": "The real thing. It holds whatever else was on the band, and needs cutting to loop."
-        },
-        {
-          "id": "none",
-          "label": "No sound",
-          "detail": "It only raises the noise, as a figure and on the waterfall."
-        }
-      ],
-      "lean": "modelled",
-      "why": "It keeps what makes yours real, and can be as faint or as strong as the path is."
-    },
-    {
-      "id": "oth-power",
-      "asked": "2026-12-04",
-      "from": "docs/development/radio-over-the-horizon.md, still open 2",
-      "question": "What powers the over-the-horizon radar's two sites?",
-      "context": "A real receiving site of the American kind has a 500 kVA supply. Ours are two places on the world map that run by themselves, with people there only if you wish.",
-      "options": [
-        {
-          "id": "own",
-          "label": "Their own kit, always",
-          "detail": "As relay masts have. A simplification, said plainly."
-        },
-        {
-          "id": "fuel",
-          "label": "Chemfuel brought by caravan",
-          "detail": "True to life. It falls silent when the tank is empty, so somebody must keep coming."
-        },
-        {
-          "id": "both",
-          "label": "Their own kit, and better with fuel",
-          "detail": "It always works at a lower power. With fuel it works at full power."
-        }
-      ],
-      "lean": "own",
-      "why": "The sites already ask for many loads to build. A journey for fuel every few days would become a chore."
-    },
-    {
       "id": "mailbag-picture",
       "asked": "2026-12-04",
       "from": "docs/development/radio-mail.md, slice 6 as built",
@@ -78,6 +26,79 @@
       ],
       "lean": "bag",
       "why": "A red book already reads as a book; a bag that looks like papers does not read as a bag."
+    },
+    {
+      "id": "power-lines-when",
+      "asked": "2026-12-04",
+      "from": "docs/development/remote-power.md, still open 1",
+      "question": "Power lines across the world map: shall they be built, and when?",
+      "context": "You asked for a design of a remote power solution with transmission towers, for the over-the-horizon radar's far sites. The radar works already with radioisotope generators carried there. The design is modelled on Australia's single-wire lines to far farms.",
+      "options": [
+        {
+          "id": "later",
+          "label": "With the next thing that would use one",
+          "detail": "A second home, a harbour, a mine or a town that buys power. The radar gets it too."
+        },
+        {
+          "id": "now",
+          "label": "Now, for the radar's sites",
+          "detail": "It is a large piece of work: a thing that lies across tiles is new for us."
+        },
+        {
+          "id": "never",
+          "label": "Not at all",
+          "detail": "Generators are enough. The record stays as a record."
+        }
+      ],
+      "lean": "later",
+      "why": "For the radar alone, four generators in a caravan are cheaper and cannot be cut."
+    },
+    {
+      "id": "power-lines-drawn",
+      "asked": "2026-12-04",
+      "from": "docs/development/remote-power.md, still open 2",
+      "question": "If they are built: is a power line really on the map, or only a figure?",
+      "context": "Vanilla Outposts Expanded: Power Grid counts towers as a number: each adds a tile of reach, and nothing is drawn along the way.",
+      "options": [
+        {
+          "id": "laid",
+          "label": "Laid tile by tile",
+          "detail": "Caravans build it as they build roads. It is seen on the world map, crosses others' land, and can be worn, struck by lightning or cut."
+        },
+        {
+          "id": "figure",
+          "label": "Towers as a reach",
+          "detail": "Much less work. Nothing to see, and nothing that can happen along the way."
+        }
+      ],
+      "lean": "laid",
+      "why": "What happens along the way is most of what makes a line worth having."
+    },
+    {
+      "id": "power-lines-feeds",
+      "asked": "2026-12-04",
+      "from": "docs/development/remote-power.md, still open 3",
+      "question": "If they are built: what may a power line feed?",
+      "context": "The loss grows with the square of what is sent, so a line gives a radar site its power for next to nothing and struggles with a town.",
+      "options": [
+        {
+          "id": "sites",
+          "label": "Far sites only",
+          "detail": "Radar sites and relay posts."
+        },
+        {
+          "id": "homes",
+          "label": "Your homes too",
+          "detail": "One home's reactor feeds another's freezers. Cut, the far home goes dark."
+        },
+        {
+          "id": "towns",
+          "label": "Homes and towns",
+          "detail": "A friendly town pays by the day, and is cross if you cut it off without a word."
+        }
+      ],
+      "lean": "towns",
+      "why": "It makes a reactor earn, and gives a reason to stay friends along the way."
     }
   ]
 }

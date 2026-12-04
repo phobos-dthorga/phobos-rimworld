@@ -53,6 +53,9 @@ public class CompPhobosRadioisotope : CompPowerPlant
     /// <summary>The share of its first power and heat it still gives; none once cracked.</summary>
     public float Left => cracked ? 0f : (float)RadioisotopeRule.Left(Years);
 
+    /// <summary>What it makes now, in watts, packed or standing (Framework 0.447.0): a packed one can give a far site its power.</summary>
+    public float WattsNow => Mathf.Max(0f, -Props.PowerConsumption) * Left;
+
     protected override float DesiredPowerOutput => base.DesiredPowerOutput * Left;
 
     RadioisotopeCapsule Capsule => capsule ??= new RadioisotopeCapsule(parent);

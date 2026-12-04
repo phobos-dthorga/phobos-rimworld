@@ -23,6 +23,8 @@ namespace Phobos.Radio.Services;
 /// <para>To know drop from walk-in, the raid's faction, strategy and arrival mode are chosen now, by the game's own methods, into its
 /// parms; the game keeps values already set (<c>TryGenerateRaidInfo</c>, read 28 Nov 2026), so the raid that lands is the one announced. It
 /// comes from the bearing of its faction's nearest settlement [A]: the game does not say where raiders come from.</para>
+/// <para>Since Radio 0.200.0 a radar that sees over the horizon may see it first, up to a day out (docs/development/radio-over-the-horizon.md, OH6; the owner's card of 4 Dec 2026), and lose it
+/// again: then its blip stands where it should be by now, and it is no contact on the scope until something sees it again.</para>
 /// <para>Cost: one look each time the storyteller fires a raid on a colony with a radar; then the held raids (a few) once a rare tick.</para>
 /// </summary>
 public static class RadarWarning
@@ -48,11 +50,15 @@ public static class RadarWarning
         int count = Mathf.Max(1, Mathf.RoundToInt(fi.parms.points / Mathf.Max(1f, rules.radarPointsPerRaider)));
         double squareMetres = count * rules.radarDropPodSquareMetres;
         double height = air ? rules.radarAirRaidMetres : rules.radarDropCarrierMetres;
-        float bearing = BearingOf(map, fi.parms.faction);
+        float bearing = BearingOf(map, fi.parms.faction, out float fromKm);
         double metres = WarningMetres(picture, map, bearing, squareMetres, height, rules, out Thing? best);
-        if (best == null) return false;
-        float hours = Mathf.Min(rules.radarMaximumWarningHours, (float)(metres / 1000.0 / rules.radarApproachKmPerGameHour));
-        if (hours < rules.radarMinimumWarningHours) return false;
+        float hours = best == null ? 0f : Mathf.Min(rules.radarMaximumWarningHours, (float)(metres / 1000.0 / rules.radarApproachKmPerGameHour));
+        // Radio 0.200.0: the longer of that and what is seen over the horizon.
+        OverHorizonWarning? far = OverHorizon.Warn(picture.OverHorizonPictures, map, bearing, squareMetres, fromKm);
+        if (far is { } seen && seen.Watch.FirstHour > hours) (hours, metres) = (seen.Watch.FirstHour, seen.Watch.FirstHour * rules.radarApproachKmPerGameHour * 1000.0);
+        else far = null;
+        if (hours < rules.radarMinimumWarningHours || best == null && far == null) return false;
+        string radar = far?.Receiver.Label ?? best!.LabelShort;
 
         int now = Find.TickManager.TicksGame;
         int delay = Mathf.RoundToInt(hours * GenDate.TicksPerHour);
@@ -71,17 +77,32 @@ public static class RadarWarning
             countLow = Mathf.Max(1, Mathf.FloorToInt(count * (1f - rules.radarCountBlur * PulsarClock.BlurShare))),
             countHigh = Mathf.CeilToInt(count * (1f + rules.radarCountBlur * PulsarClock.BlurShare)),
             air = air,
-            remote = best.Map != map,
+            remote = far == null && best!.Map != map,
+            overHorizon = far != null,
+            squareMetres = (float)squareMetres,
         };
         GameComponent_PhobosRadarWarnings.Current?.Add(raid);
         raid.marker = WorldObject_PhobosRadarContact.Make(raid);
         string text = "PhobosRadar_WarningText".Translate(map.Parent.LabelCap.Named("COLONY"), raid.CountText.Named("COUNT"),
-            CompassOf(bearing).Named("BEARING"), delay.ToStringTicksToPeriod().Named("TIME"), best.LabelShort.Named("RADAR"),
+            CompassOf(bearing).Named("BEARING"), delay.ToStringTicksToPeriod().Named("TIME"), radar.Named("RADAR"),
             (air ? "PhobosRadar_KindAir" : "PhobosRadar_KindDrop").Translate().Named("KIND")).Resolve();
+        if (far is { } watched)
+            text += "\n\n" + (watched.Watch.UnseenHours == 0 ? "PhobosRadarSite_WarningFollowed" : watched.Watch.LastHour == 0 ? "PhobosRadarSite_WarningGaps" : "PhobosRadarSite_WarningLost")
+                .Translate(watched.Watch.UnseenHours.Named("UNSEEN"), watched.Watch.LastHour.Named("LAST")).Resolve();
         Find.LetterStack.ReceiveLetter("PhobosRadar_WarningLabel".Translate(), text, LetterDefOf.ThreatSmall,
             new LookTargets(raid.marker != null ? new GlobalTargetInfo(raid.marker) : new GlobalTargetInfo(map.Parent)));
         RadioLog.Add(RadioLogKind.Diplomacy, text);
-        if (best.TryGetComp<CompRadar>() == null && Seen.Wants("radio.passive-radar", best, "raid"))
+        if (far is { } early)
+        {
+            if (Seen.Wants("radio.over-horizon-raid"))
+                Seen.Note("radio.over-horizon-raid", null, raid.CountText + ", " + CompassOf(bearing) + ", " + radar, air ? "air" : "drop", new[]
+                {
+                    new KeyValuePair<string, double>("firstHour", early.Watch.FirstHour), new KeyValuePair<string, double>("lastHour", early.Watch.LastHour),
+                    new KeyValuePair<string, double>("unseenHours", early.Watch.UnseenHours),
+                });
+            return true;
+        }
+        if (best!.TryGetComp<CompRadar>() == null && Seen.Wants("radio.passive-radar", best, "raid"))
             Seen.Note("radio.passive-radar", best, raid.CountText + ", " + (metres / 1000.0).ToString("0") + " km", "raid");
         if (Seen.Wants("radio.radar-hold", best))
             Seen.Note("radio.radar-hold", best, raid.CountText + ", " + CompassOf(bearing) + ", " + delay.ToStringTicksToPeriod(),
@@ -165,8 +186,12 @@ public static class RadarWarning
     }
 
     /// <summary>The bearing the raid comes from: its faction's nearest settlement, else one of the compass's, the same for the same raid.</summary>
-    public static float BearingOf(Map map, Faction? faction)
+    public static float BearingOf(Map map, Faction? faction) => BearingOf(map, faction, out _);
+
+    /// <summary>The same, with how far off that settlement is, in km at the radars' own scale: nothing comes from farther.</summary>
+    public static float BearingOf(Map map, Faction? faction, out float km)
     {
+        km = float.PositiveInfinity;
         PlanetTile home = map.Tile;
         Settlement? nearest = null;
         float best = float.MaxValue;
@@ -183,7 +208,11 @@ public static class RadarWarning
                 }
             }
         }
-        if (nearest != null && nearest.Tile != home) return Find.WorldGrid.GetHeadingFromTo(home, nearest.Tile);
+        if (nearest != null && nearest.Tile != home)
+        {
+            km = best * RadioRulesDef.Current.radarMetresPerWorldTile / 1000f;
+            return Find.WorldGrid.GetHeadingFromTo(home, nearest.Tile);
+        }
         return Rand.RangeSeeded(0f, 360f, Gen.HashCombineInt(home.tileId, Find.TickManager.TicksGame / GenDate.TicksPerHour));
     }
 
@@ -313,6 +342,39 @@ public sealed class PhobosInboundRaid : IExposable
     /// <summary>How far out it is now, in metres: closing at a steady rate from where it was first seen.</summary>
     public double MetresOut => metres * (1f - Progress);
 
+    /// <summary>Radio 0.200.0: first seen over the horizon, so it may be out of sight on its way; and what it shows a radar, in square metres.</summary>
+    public bool overHorizon;
+    public float squareMetres;
+    private int sightTick = -999999;
+    private bool inSight = true;
+
+    /// <summary>Whether any radar of the colony's sees it where it is now. Asked again every 250 ticks. One that an ordinary radar warned of is seen all the way in.</summary>
+    public bool InSight
+    {
+        get
+        {
+            if (!overHorizon || map == null) return true;
+            int now = Find.TickManager.TicksGame;
+            if (now - sightTick < GenTicks.TickRareInterval && now >= sightTick) return inSight;
+            sightTick = now;
+            return inSight = LookForIt(map);
+        }
+    }
+
+    private bool LookForIt(Map home)
+    {
+        var rules = RadioRulesDef.Current;
+        var picture = MapComponent_PhobosRadar.For(home);
+        double away = MetresOut;
+        if (RadarWarning.WarningMetres(picture, home, bearing, squareMetres, air ? rules.radarAirRaidMetres : rules.radarDropCarrierMetres, rules, out _) >= away) return true;
+        UnityEngine.Vector3 at = OverHorizon.PointAt(Find.WorldGrid.GetTileCenter(home.Tile), bearing, (float)(away / 1000.0));
+        return picture.OverHorizonPictures.Any(far => OverHorizon.Sees(far, at, squareMetres));
+    }
+
+    /// <summary>With people at a radar that sees it over the horizon, it is told apart sooner.</summary>
+    public float Sooner => !overHorizon || map == null ? 1f
+        : MapComponent_PhobosRadar.For(map).OverHorizonPictures.Where(static far => far.Coming).Select(static far => far.Sooner).DefaultIfEmpty(1f).Max();
+
     public RadarIdentity Identity => identified ? MapComponent_PhobosRadar.Standing(faction) : RadarIdentity.Unknown;
 
     public void ExposeData()
@@ -329,6 +391,8 @@ public sealed class PhobosInboundRaid : IExposable
         Scribe_Values.Look(ref remote, "remote");
         Scribe_Values.Look(ref identified, "identified");
         Scribe_Values.Look(ref shotDown, "shotDown");
+        Scribe_Values.Look(ref overHorizon, "overHorizon");
+        Scribe_Values.Look(ref squareMetres, "squareMetres");
         Scribe_References.Look(ref marker, "marker");
         Scribe_Values.Look(ref announced, "announced");
         Scribe_Values.Look(ref landingCalled, "landingCalled");
@@ -389,7 +453,7 @@ public class GameComponent_PhobosRadarWarnings : GameComponent
         int now = Find.TickManager.TicksGame;
         foreach (PhobosInboundRaid raid in inbound)
         {
-            if (raid.map != map || now >= raid.fireTick) continue;
+            if (raid.map != map || now >= raid.fireTick || !raid.InSight) continue;
             into.Add(new RadarContact
             {
                 Key = raid,
@@ -401,6 +465,7 @@ public class GameComponent_PhobosRadarWarnings : GameComponent
                 RangeMetres = raid.MetresOut,
                 HeightMetres = raid.air ? RadioRulesDef.Current.radarAirRaidMetres : RadioRulesDef.Current.radarDropCarrierMetres,
                 Remote = raid.remote,
+                Rough = raid.overHorizon && raid.MetresOut > OverHorizonRulesDef.Current.nearestKm * 1000f,
                 Count = raid.CountText,
             });
         }
@@ -440,10 +505,10 @@ public class GameComponent_PhobosRadarWarnings : GameComponent
                 }
                 continue;
             }
-            if (!raid.identified)
+            if (!raid.identified && raid.InSight)
             {
                 int? skill = MapComponent_PhobosRadar.For(raid.map).WatchSkill();
-                if (now >= raid.heldTick + MapComponent_PhobosRadar.IdentifyShare(skill) * (raid.fireTick - raid.heldTick))
+                if (now >= raid.heldTick + MapComponent_PhobosRadar.IdentifyShare(skill) / raid.Sooner * (raid.fireTick - raid.heldTick))
                 {
                     raid.identified = true;
                     Identified(raid, skill);
@@ -562,6 +627,7 @@ public class WorldObject_PhobosRadarContact : WorldObject
         if (raid?.map == null) return text;
         string line = "PhobosRadar_ContactInspect".Translate(raid.CountText.Named("COUNT"), raid.map.Parent.LabelCap.Named("COLONY"),
             Mathf.Max(0, raid.fireTick - Find.TickManager.TicksGame).ToStringTicksToPeriod().Named("TIME")).Resolve();
+        if (!raid.InSight) line += "\n" + "PhobosRadarSite_ContactUnseen".Translate().Resolve();
         if (raid.shotDown > 0) line += "\n" + "PhobosAirDefence_ContactShotDown".Translate(raid.shotDown.Named("DOWN")).Resolve();
         return text.NullOrEmpty() ? line : text + "\n" + line;
     }

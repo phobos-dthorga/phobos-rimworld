@@ -134,6 +134,25 @@
       "opened at the other home": [{"key": "radio.mailbag-opened", "variant": "home"}]
     }},
     "1520": [{"key": "radio.mailbag-lost"}],
+    "1537": {"parts": {
+      "a sender founded": [{"key": "radio.radar-site", "variant": "Sender.founded"}],
+      "a receiver founded": [{"key": "radio.radar-site", "variant": "Receiver.founded"}]
+    }},
+    "1538": {"parts": {
+      "the sender's stages": [{"key": "radio.radar-site", "variant": "Sender.stage"}],
+      "the sender finished": [{"key": "radio.radar-site", "variant": "Sender.finished"}],
+      "the receiver's stages": [{"key": "radio.radar-site", "variant": "Receiver.stage"}],
+      "the receiver finished": [{"key": "radio.radar-site", "variant": "Receiver.finished"}]
+    }},
+    "1539": [{"key": "radio.radar-site", "variant": "power"}],
+    "1540": {"parts": {
+      "by HF": [{"key": "radio.over-horizon-home", "variant": "Hf", "expect": {"bps": "> 0"}}],
+      "by data radio": [{"key": "radio.over-horizon-home", "variant": "Data", "expect": {"bps": "> 0"}}],
+      "by microwave": [{"key": "radio.over-horizon-home", "variant": "Microwave", "expect": {"bps": "> 0"}}]
+    }},
+    "1541": ["radio.over-horizon-contact"],
+    "1542": [{"key": "radio.over-horizon-raid", "expect": {"firstHour": "1..24"}}],
+    "1550": ["radio.radar-site-grid"],
     "1561": {"parts": {
       "a kind": ["world.town-kind"],
       "a mix of its own": ["radio.town-mix"]

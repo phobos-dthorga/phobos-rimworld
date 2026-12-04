@@ -91,16 +91,13 @@ public sealed class RadarContact
     /// <summary>How old another colony's picture of it is, in ticks (Radio 0.173.0): 0 for what is seen now. It is where <see cref="Tile"/> was then.</summary>
     public int AgeTicks;
     public PlanetTile Tile = PlanetTile.Invalid;
+    /// <summary>Seen over the horizon (Radio 0.200.0): placed to about a tile, its height unknown.</summary>
+    public bool Rough;
 }
 
-/// <summary>
-/// Another colony's radar picture as its link brings it (Radio 0.173.0; docs/development/radio-data-links.md, DL45): its radars, how fast the link is, how
-/// often a whole picture comes, and what the last one held. Derived, never saved.
-/// </summary>
-public sealed class FarRadarPicture
+/// <summary>A radar picture a link brings: how fast the link is, how often a whole picture comes, and what the last one held. Derived, never saved.</summary>
+public abstract class SentPicture
 {
-    public Map Home { get; }
-    public readonly List<CompRadar> Radars = new();
     /// <summary>Bits a second; 0 where only the plots come now and then.</summary>
     public double Bps;
     /// <summary>How often a whole picture comes, in ticks; 0 where the player has links run without a speed of their own.</summary>
@@ -108,10 +105,29 @@ public sealed class FarRadarPicture
     public int TakenTick = -999999;
     public readonly List<RadarTarget> Held = new();
 
-    public FarRadarPicture(Map home) => Home = home;
-
     /// <summary>It comes as often as this colony looks, so it is as good as its own radars.</summary>
     public bool Live => RefreshTicks <= RadioRulesDef.Current.radarLookTicks;
+
+    /// <summary>Whether new ones come now. One that has stopped shows what it last held.</summary>
+    public virtual bool Coming => true;
+    /// <summary>Whether it places things only roughly.</summary>
+    public virtual bool Rough => false;
+    /// <summary>How many times sooner what it shows is told apart.</summary>
+    public virtual float Sooner => 1f;
+
+    public abstract bool Sees(RadarTarget target, RadioRulesDef rules);
+}
+
+/// <summary>Another colony's radar picture as its link brings it (Radio 0.173.0; docs/development/radio-data-links.md, DL45), with its radars.</summary>
+public sealed class FarRadarPicture : SentPicture
+{
+    public Map Home { get; }
+    public readonly List<CompRadar> Radars = new();
+
+    public FarRadarPicture(Map home) => Home = home;
+
+    public override bool Sees(RadarTarget target, RadioRulesDef rules) =>
+        Radars.Any(radar => radar.Working && MapComponent_PhobosRadar.Sees(radar, target.Tile, target.HeightMetres, target.SquareMetres, rules));
 }
 
 /// <summary>
@@ -340,8 +356,28 @@ public class MapComponent_PhobosRadar : MapComponent
     /// <summary>This map's stations that follow things by others' broadcasts now (Radio 0.192.0, RU23).</summary>
     public List<PassiveEye> Passive => PassiveRadar.On(map);
 
-    /// <summary>Whether anything at all watches this colony's sky: a radar of its own or by data link, or a passive one.</summary>
-    public bool AnyEyes => Watching().Count > 0 || Passive.Count > 0;
+    /// <summary>Whether anything at all watches this colony's sky: a radar of its own or by data link, a passive one, or one that sees over the horizon.</summary>
+    public bool AnyEyes => Watching().Count > 0 || Passive.Count > 0 || OverHorizonPictures.Any(static picture => picture.Coming);
+
+    private readonly List<OverHorizonPicture> overHorizon = new();
+    private static readonly List<OverHorizonPicture> NoPictures = new();
+    private int overHorizonTick = -999999;
+
+    /// <summary>The pictures the colony's over-the-horizon radars send this home (Radio 0.200.0): looked at again every 250 ticks. A working console reads them.</summary>
+    public List<OverHorizonPicture> OverHorizonPictures
+    {
+        get
+        {
+            if (OverHorizon.Sites.Count == 0 || !HasWorkingConsole) return NoPictures;
+            int now = Find.TickManager.TicksGame;
+            if (now - overHorizonTick < GenTicks.TickRareInterval && now >= overHorizonTick) return overHorizon;
+            overHorizonTick = now;
+            OverHorizon.Refresh(map, overHorizon);
+            return overHorizon;
+        }
+    }
+
+    public void ForgetOverHorizon() => overHorizonTick = -999999;
 
     /// <summary>The radars that watch this colony's sky: its own that work, and those of other colonies its data link reaches.</summary>
     public List<CompRadar> Watching()
@@ -486,7 +522,7 @@ public class MapComponent_PhobosRadar : MapComponent
         contacts.Clear();
         List<CompRadar> eyes = Watching();
         List<PassiveEye> passive = Passive;
-        if (eyes.Count == 0 && passive.Count == 0) return contacts;
+        if (eyes.Count == 0 && passive.Count == 0 && OverHorizonPictures.Count == 0) return contacts;
         int? skill = WatchSkill();
         PlanetTile home = map.Tile;
         eyes.RemoveAll(radar => radar.parent.Map != map && far.Any(p => p.Home == radar.parent.Map && !p.Live));
@@ -511,7 +547,7 @@ public class MapComponent_PhobosRadar : MapComponent
                 seen = true;
                 remote = false;
             }
-            if (seen) AddContact(target, home, now, skill, remote, 0, rules);
+            if (seen) AddContact(target, home, now, skill, remote, 0, rules, null);
         }
         AddFarContacts(home, now, skill, rules);
         GameComponent_PhobosRadarWarnings.Current?.AddContacts(map, contacts);
@@ -520,39 +556,47 @@ public class MapComponent_PhobosRadar : MapComponent
         return contacts;
     }
 
-    /// <summary>What the far pictures hold that this colony's own radars do not see now, the newest picture of each thing.</summary>
+    /// <summary>
+    /// What the far pictures hold that this colony's own radars do not see now, the newest picture of each thing: other colonies' (one that is live is looked through with its own radars), and
+    /// since Radio 0.200.0 those of the radars that see over the horizon.
+    /// </summary>
     private void AddFarContacts(PlanetTile home, int now, int? skill, RadioRulesDef rules)
     {
-        bool any = false;
-        foreach (FarRadarPicture sent in far)
+        List<SentPicture> all = far.Where(static sent => !sent.Live).Concat<SentPicture>(OverHorizonPictures).ToList();
+        if (all.Count == 0) return;
+        foreach (SentPicture sent in all)
         {
-            if (sent.Live) continue;
-            any = true;
+            if (!sent.Coming)
+            {
+                if (now - sent.TakenTick > OverHorizonRulesDef.Current.staleHours * GenDate.TicksPerHour) sent.Held.Clear();
+                continue;
+            }
             if (now - sent.TakenTick < sent.RefreshTicks && now >= sent.TakenTick) continue;
             sent.TakenTick = now;
             sent.Held.Clear();
             foreach (RadarTarget target in RadarTargets.InFlight())
-                if (WorldPlaces.SameLayer(home, target.Tile) && sent.Radars.Any(r => r.Working && Sees(r, target.Tile, target.HeightMetres, target.SquareMetres, rules)))
-                    sent.Held.Add(target);
+                if (WorldPlaces.SameLayer(home, target.Tile) && sent.Sees(target, rules)) sent.Held.Add(target);
         }
-        if (!any) return;
         var held = new HashSet<object>(contacts.Select(c => c.Key));
-        foreach (FarRadarPicture sent in far.Where(p => !p.Live).OrderByDescending(p => p.TakenTick))
+        foreach (SentPicture sent in all.OrderByDescending(static picture => picture.TakenTick))
         {
             int age = now - sent.TakenTick;
             foreach (RadarTarget target in sent.Held)
             {
                 if (!held.Add(target.Key)) continue;
-                AddContact(target, home, now, skill, true, age, rules);
+                AddContact(target, home, now, skill, sent is FarRadarPicture, age, rules, sent);
+                if (sent is OverHorizonPicture && Seen.Wants("radio.over-horizon-contact", null, target.Kind.ToString()))
+                    Seen.Note("radio.over-horizon-contact", null, target.Label + ", "
+                        + (Find.WorldGrid.ApproxDistanceInTiles(home, target.Tile) * rules.radarMetresPerWorldTile / 1000.0).ToString("0") + " km", target.Kind.ToString());
                 // Seen in play (Radio 0.173.0, row 1171): something on the scope where it was, not where it is.
-                if (age > rules.radarLookTicks && Seen.Wants("radio.radar-age", sent.Radars[0].parent))
-                    Seen.Note("radio.radar-age", sent.Radars[0].parent, "to " + map.Parent.LabelCap, null,
+                if (sent is FarRadarPicture other && age > rules.radarLookTicks && Seen.Wants("radio.radar-age", other.Radars[0].parent))
+                    Seen.Note("radio.radar-age", other.Radars[0].parent, "to " + map.Parent.LabelCap, null,
                         new[] { new KeyValuePair<string, double>("ageTicks", age), new KeyValuePair<string, double>("everyTicks", sent.RefreshTicks) });
             }
         }
     }
 
-    private void AddContact(RadarTarget target, PlanetTile home, int now, int? skill, bool remote, int age, RadioRulesDef rules)
+    private void AddContact(RadarTarget target, PlanetTile home, int now, int? skill, bool remote, int age, RadioRulesDef rules, SentPicture? by)
     {
         if (!firstSeen.ContainsKey(target.Key))
         {
@@ -563,7 +607,7 @@ public class MapComponent_PhobosRadar : MapComponent
         {
             Key = target.Key,
             Kind = target.Kind,
-            Identity = Identify(target.Faction, target.Transponder, now - firstSeen[target.Key], skill, rules),
+            Identity = Identify(target.Faction, target.Transponder, Mathf.RoundToInt((now - firstSeen[target.Key]) * (by?.Sooner ?? 1f)), skill, rules),
             Label = target.Label,
             Faction = target.Faction,
             BearingDegrees = home == target.Tile ? 0f : Find.WorldGrid.GetHeadingFromTo(home, target.Tile),
@@ -572,6 +616,7 @@ public class MapComponent_PhobosRadar : MapComponent
             Remote = remote,
             AgeTicks = age,
             Tile = target.Tile,
+            Rough = by is { Rough: true },
         });
     }
 

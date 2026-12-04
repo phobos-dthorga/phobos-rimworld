@@ -133,6 +133,7 @@ when one is taken down or destroyed with its capsule whole, and no new item or p
 
 - **Saves**: two values on each, the tick it was built and whether it cracked. Removing the mod removes the buildings and their fuel, as with any other.
 - **Cost** [not measured]: a power and a heat sum on the rare tick; for the dust, one look at the game's own list four times an hour, and a walk of its cells only where there is some.
+- **Also used by** the over-the-horizon radar's two far sites (Radio 0.200.0): generators are carried there packed and give the site what they still make (`WattsNow`, Framework 0.447.0).
 - **Code**: `Rules/RadioisotopeRule.cs` (tested), `Power/CompPhobosRadioisotope.cs`, `Power/RadioisotopeCapsule.cs`, `Power/MapComponent_PhobosHotDust.cs`.
 
 ## The cell can crack too

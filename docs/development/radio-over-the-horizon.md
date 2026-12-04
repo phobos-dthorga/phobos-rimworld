@@ -1,6 +1,6 @@
 # The over-the-horizon radar (4 Dec 2026)
 
-**Status (4 Dec 2026):** design only. **Nothing is built.** Building waits for the owner's word.
+**Status (4 Dec 2026):** slices 1 and 2 are built, in Radio Framework 0.200.0 with D'thorga Framework 0.447.0: the two sites, what flies far off, and raids up to a day ahead ([as built](#slices-1-and-2-as-built); rows 1536 to 1552, **not yet tested in game**). Slices 3 to 5 (its noise, the bands, the sea and ships) are designed and wait for the owner's word.
 
 **Where it came from:** row RU30 of [the radio's upgrades](radio-upgrades-review.md) and row RD32 of [radar and air defence](radar-and-air-defence.md#part-7-over-the-horizon) are the same radar. The owner chose both, and RU30 was to have a record of its own first. The owner, 4 Dec 2026: "Let's write the over-the-horizon radar design record next". While it was being planned they added: "As it loses maintenance, it could perhaps get noisier across the bands?" That is now [OH11](#c-its-noise).
 
@@ -15,7 +15,7 @@
 - **It warns of drop and air raids up to a day ahead** [O], where every radar stops at 4 hours today. **Raiders on foot are never seen.**
 - **It does one job at a time** [O]: air, ships, the sea, or the bands.
 - **It is loud.** A switch decides whether it keeps out of the way or sees its best and spoils HF for half a continent [O]. **A neglected one leaks across the bands even when it is polite** [O].
-- **Nothing is at risk unless you ask for it** [O]: the sites wear and can be raided only with **Relay masts wear and can be raided** on. That setting starts off.
+- **Nothing is at risk unless you ask for it** [O]: the sites wear and can be raided only with **Relay masts and radar sites wear and can be raided** on (until 0.200.0 its name spoke of relay masts alone). That setting starts off.
 
 ## The honest part
 
@@ -151,21 +151,21 @@ The handbook's HF radar equation [H] is used as it stands:
 
 **What it was really like.** The Soviet radar people called the Woodpecker ran from July 1976 to December 1989, mostly at 10 pulses a second between 7 and 19 MHz, about 40 kHz wide, and brought thousands of complaints [W]. Makers sold receivers with "Woodpecker blankers". Amateurs formed a hunting club, and sent dots back at its own rate to make it move. **Sources disagree on whether that worked** [ARRL, MH]. Ours may move off, or may not: a roll, and a line in the logbook either way [A].
 
-**Its sound.** The owner has their own recording of a modern one on the 20 m band, at 12.0 sweeps a second. It is a fair model, if they want it used. That is [a question](#still-open).
+**Its sound.** The owner has their own recording of a modern one on the 20 m band, at 12.0 sweeps a second. It is a fair model, if they want it used. **The owner chose a made sound, modelled on it** (4 Dec 2026), which comes with slice 3.
 
 ### D. Keeping it
 
 | Row | What | Lets, stops, changes; who notices | Risk |
 | --- | --- | --- | --- |
-| OH12 | **People there, or nobody** [O]. The sites run by themselves. **Keepers are any outpost of yours on the same tile, or a caravan halted there.** No new kind of place is needed: the outposts mod refuses a tile only for a settlement or another outpost on or beside it, and a place like ours does not count [C: `Outposts.Utils.CanSpawnOnWithExt`]. Keepers stop the wear and tell contacts apart in half the time [A]. **The setting Relay masts wear and can be raided covers the sites** [O] | **Lets** you leave it alone or live there. **Changes** what an outpost is for. **Noticed by** hostile towns within 12 tiles, with the setting on | **High** with the setting on: a whole site can be lost at once. So the setting starts **off**, as it does now |
+| OH12 | **People there, or nobody** [O]. The sites run by themselves. **Keepers are any outpost of yours on the same tile, or a caravan halted there.** No new kind of place is needed: the outposts mod refuses a tile only for a settlement or another outpost on or beside it, and a place like ours does not count [C: `Outposts.Utils.CanSpawnOnWithExt`]. Keepers stop the wear and tell contacts apart in half the time [A]. **The setting Relay masts and radar sites wear and can be raided covers the sites** [O] | **Lets** you leave it alone or live there. **Changes** what an outpost is for. **Noticed by** hostile towns within 12 tiles, with the setting on | **High** with the setting on: a whole site can be lost at once. So the setting starts **off**, as it does now |
 | OH13 | **The way home** [O]. The receiver needs a link: microwave hops, a data radio, or an HF modem. All three carry a colony's radar picture today, more slowly on a slower link [C: `Backbone`, `DataWays`, `FarRadarPicture`]. The sender needs only to be told its job, over any of them. **With HF as the way home, the receiver is deaf while it sends.** With no link, what was last seen stays on the map and grows old | **Lets** relays you have already built earn more. **Stops** nothing. **Changes** where you put masts. **Noticed by** the radar console | Low: the console says when it last heard |
 | OH14 | **When it fails.** Dawn and dusk, when the sky changes quickly. A solar flare, by day: minutes to an hour for the real one [BoM]; here for as long as the game's flare lasts, over the sunlit part of the quarter [C]. The quiet years of the sun. **Blind, not broken**: it comes back by itself | **Changes** whom you put on watch, and when. **Noticed by** the console, and an alert while raids are its job [A] | None |
 | OH15 | **Pictures.** The sender: a row of tall masts of several heights. The receiver: a long line of small paired masts. **Put together from our own masts and dipoles first, which costs nothing.** Each stage adds to the picture, so what is paid for is seen | | Bought pictures only on the owner's word, with the price |
 | OH16 | **Beside other mods.** The Dead Man's Switch - Expedition has an over-the-horizon warning radar of its own: one building, 5 by 5, 12,000 W, a flat 40 tiles, at any hour [D]. **It is left alone.** Theirs is sure, at home and shorter. Ours reaches farther, needs two far places, and depends on the sky. Both may run, and a raid is still held once | **Stops** nothing of theirs | None |
 
-**What happens at the two sites with the setting on**, by the relay mast's own rule [C]: they wear out in about 60 days unless somebody comes or stays; below 10% they fall silent; hostile towns within 12 tiles may wreck one, on average after 20 days beside such a town and 120 at the edge. **A wrecked site leaves its foundations** [A]: founding there again costs half. A radar with one half lost is silent, and the other half is unharmed.
+**What happens at the two sites with the setting on**, by the relay mast's own rule [C]: they wear out in about 60 days unless somebody comes or stays; below 10% they fall silent; hostile towns within 12 tiles may wreck one, on average after 20 days beside such a town and 120 at the edge. **A wrecked site leaves its foundations** [A]: [its first stage stays](#slices-1-and-2-as-built). A radar with one half lost is silent, and the other half is unharmed.
 
-**An outpost beside a site is raided by the outposts mod's own rules**, whatever our setting says, as any outpost is. **The setting's words must change when this is built**: they speak only of relay masts now [C].
+**An outpost beside a site is raided by the outposts mod's own rules**, whatever our setting says, as any outpost is. **The setting's name and words took in the radar's sites in 0.200.0.**
 
 ## What each lets, stops and changes, in short
 
@@ -180,10 +180,10 @@ The handbook's HF radar equation [H] is used as it stands:
 
 | Behaviour | What can be lost | Grade | Setting |
 | --- | --- | --- | --- |
-| A site is wrecked | Hundreds of steel and the components, at once | **High** | **Relay masts wear and can be raided**, there already, **off** [O]. Its name and words grow to take in the radar's sites |
+| A site is wrecked | Hundreds of steel and the components, at once | **High** | **Relay masts and radar sites wear and can be raided**, there already under a shorter name, **off** [O] |
 | A site wears out | The radar, until it is serviced. Slow, and shown | Low | The same one |
 | Its noise on HF | Worse calls and mail while it runs | Low | **Over-the-horizon radar fills HF with noise**, new, **on** [O, 28 Nov] |
-| A raid is held for up to a day | Nothing | None | **Radar warns of drop and air raids**, there already, on. Its words need this radar's day added |
+| A raid is held for up to a day | Nothing | None | **Radar warns of drop and air raids**, there already, on. Its words name this radar's day since 0.200.0 |
 
 ## What it costs
 
@@ -200,7 +200,7 @@ The handbook's HF radar equation [H] is used as it stands:
 - **Together:** 1,700 steel, 76 components and 10 advanced, in six stages. The steel alone is 850 kg, so it asks for a lorry or a long string of pack animals.
 - **Research:** `Over-the-horizon radar`, 4,000 points, after the long-range radar (3,000) and HF.
 - **Service:** 2 components a site, for a relay mast's 1.
-- **Electricity is [an open question](#still-open).** A receiving site of the American kind has a 500 kVA supply [FR]. Nobody will carry that in on a donkey.
+- **Electricity:** radioisotope generators carried there [O]: 1,000 to 3,600 W for the sender, 500 W for the receiver [A]. A receiving site of the American kind has a 500 kVA supply [FR], so this is a simplification. [Power lines](remote-power.md) are designed as another way.
 
 ### Cost in play
 
@@ -237,20 +237,60 @@ It is to be measured with `scripts/perf.py` before it is called cheap. That asks
 
 | Slice | Rows | What it gives |
 | --- | --- | --- |
-| **1. The sites, the sum and air** | OH1 to OH5, OH12 to OH16 | Two places on the map, and far contacts |
-| **2. Raids** | OH6 | A day's warning. **Test with slice 1** |
+| **1. The sites, the sum and air**: [built](#slices-1-and-2-as-built), 0.200.0 | OH1 to OH5, OH12 to OH16 | Two places on the map, and far contacts |
+| **2. Raids**: [built](#slices-1-and-2-as-built), 0.200.0 | OH6 | A day's warning. **Test with slice 1** |
 | **3. Noise and wear** | OH10, OH11 | The switch, the complaints, the dots, the rust |
 | **4. The bands** | OH9 | Where HF truly comes down today |
 | **5. The sea and ships** | OH7, OH8 | After the boats have been tried |
 
+## Slices 1 and 2 as built
+
+**Radio Framework 0.200.0 with D'thorga Framework 0.447.0, 4 Dec 2026**, on the owner's word: "Yes please, start on slices 1 and 2 together". **Not yet tested in game** (rows 1536 to 1552 of [the test pass](in-game-test-pass.md)).
+
+**What is there:** the research, the two sites in three stages each, the quarter chosen and shown before paying, generators, the three ways home, far contacts on the scope and the world map, and warnings up to a day ahead.
+
+### What differs from the rows, and why
+
+| Row | As designed | As built [A] |
+| --- | --- | --- |
+| Electricity | Open | **Radioisotope generators** [O], packed and carried there. The sender works from 1,000 W and is at its best with 3,600; the receiver needs 500. Room for 12 and for 6. They can be taken back. Rimatomics' own generator is taken too |
+| OH2 | The sender offers tiles that fit | Two rings show where the other half may stand, for a site without one. Either half may come first. A tile that would not work is said before paying, and still allowed |
+| OH4 | One job at a time, chosen at the console | **There is one job yet: air and raids.** The choice comes with the second job. The sender needs no link to be told |
+| OH5 | A heading and a rough speed | Neither: a place to about a tile, and no height. **Drop pods and shuttles in flight are now seen by every radar**, not only by this one |
+| OH6 | A raid is seen at the first hour it can be | As designed. The letter says whether it is followed all the way, lost and found again, or lost for the last hours. **A raid more than 4 hours out has an ordinary alert, and wakes nobody** |
+| OH10 | A switch | With slice 3. **Until then it is polite**: 3 dB less, and no noise for anybody |
+| OH12 | A wrecked site is founded again at half price | **The first stage stays** (camp and ground wires), and it is built up again from the second. Generators, dishes and masts are lost. The other half is unharmed |
+| OH12 | Keepers | An outpost on the tile, a halted caravan, or the crew of a halted convoy. They stop the wear, **raiders go by a site with people in it** (and one with nothing but its foundations), they tell contacts apart twice as fast, and it is they who build |
+| OH13 | Deaf while it sends by HF | **3 dB less** while HF is its only way home. After 12 hours with no way home, old contacts go |
+| OH14 | An alert while it is blind | **No alert**: it would nag every night. The scope and the site itself say it |
+| Cost in play | A fixed grid of 648 looks, once an hour | **Only the patches that something is in**, each once an hour. Nothing flying, nothing looked up |
+
+### In code
+
+- **`Physics/OverHorizonRule.cs`**: the sum, the patches and a raid followed hour by hour. Game-free, with tests.
+- **`Services/OverHorizon/`**: `WorldObject_PhobosRadarSite` is a relay mast with more to it, so relays, dishes, wear, raids and the world map's lines came with it. `OverHorizon` holds the pairs and the pictures, `RadarSites` the founding and the people, `SitePowers` the [electricity from elsewhere](remote-power.md), `TravellingPodTargets` the pods.
+- **`RadarPicture`**: a far picture is a `SentPicture`, whether another home's or this one's.
+- **`RadarWarning.TryHold`**: the four hours stand for every other radar. One hold for a raid, as before.
+- **Defs**: `OverHorizon/Defs/OverHorizonRules.xml` has every figure, `OverHorizonSites.xml` the research, stages and costs.
+- **Pictures**: three for each half, so each stage paid for is seen, and four buttons. All drawn by `assets/phobos-radio/draw_radar_sites.py`, at no cost.
+
+### Found while building
+
+- **A convoy's crew is not counted as being in its caravan**: they sit in the vehicles. `RadarSites.Aboard` asks the vehicles for them.
+- **A day of a red flashing alert** would have been the price of a day's warning. Hence the second, ordinary alert.
+
+### Not done yet
+
+Slice 3 (noise, wear that makes noise, and its sound), slice 4 (the bands) and slice 5 (the sea and ships).
+
 ## Still open
 
-Both stand on D'thorga Companion's **Decisions** page (`config/decisions.json`).
+Nothing. **Both questions were answered by the owner on 4 Dec 2026:**
 
-| | Question | The options | The agent's lean |
-| --- | --- | --- | --- |
-| 1 | Is its sound made from your own recording? | Yes, the recording itself · A made sound with its 12 sweeps a second · No sound, only the noise figure | **A made sound, modelled on it**: it can loop cleanly, be as faint or strong as the path is, and is ours without question |
-| 2 | What powers the sites? | Their own kit, always, as relay masts have · Chemfuel brought by caravan · Their own kit, or better with fuel | **Their own kit**: a simplification said plainly. A caravan for fuel every few days would make a chore of it |
+| | Question | The options, as put | The agent's lean | The answer |
+| --- | --- | --- | --- | --- |
+| 1 | Is its sound made from your own recording? | Yes, the recording itself · A made sound with its 12 sweeps a second · No sound, only the noise figure | **A made sound, modelled on it**: it can loop cleanly, be as faint or strong as the path is, and is ours without question | **A made sound, modelled on it**: "The former". For slice 3 |
+| 2 | What powers the sites? | Their own kit, always, as relay masts have · Chemfuel brought by caravan · Their own kit, or better with fuel | **Their own kit**: a simplification said plainly. A caravan for fuel every few days would make a chore of it | **None of these: our own radioisotope generators.** "Perhaps we can use our RTG design? It might need a few, but yeah. Or alternatively (or even as well), we can design a remote power solution and transmission towers." Built so; the power lines are [a record of their own](remote-power.md) |
 
 ## Links with other records
 
@@ -271,8 +311,8 @@ Both stand on D'thorga Companion's **Decisions** page (`config/decisions.json`).
 
 ## Who chose what
 
-- **[O]** Both halves away, by caravan; the relay setting covering them; the three ways home; a day's warning; all four jobs, one at a time; the switch; people or nobody; wear that makes noise; the noise setting that starts on.
-- **[A]** The quarter and its width; stages and costs; the sum's losses and threshold; the grid; every noise and wear figure; keepers by way of outposts and halted caravans; foundations left after a loss; which boats are seen; the order; the two questions and their leans.
+- **[O]** Both halves away, by caravan; the relay setting covering them; the three ways home; a day's warning; all four jobs, one at a time; the switch; people or nobody; wear that makes noise; the noise setting that starts on; radioisotope generators for its electricity; a made sound modelled on the recording.
+- **[A]** The quarter and its width; stages and costs; the sum's losses and threshold; the grid; every noise and wear figure; keepers by way of outposts and halted caravans; foundations left after a loss; which boats are seen; the order; the two questions and their leans; everything in [what differs](#what-differs-from-the-rows-and-why), the watts and the room for generators among them.
 
 ## Sources
 

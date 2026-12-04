@@ -389,7 +389,7 @@ a tile; where one is weighed against the horizon, the radio's own figure stands 
   post) paints every tile a new one would itself reach home from. Put it where the vehicle picture has a gap and the planner is bright.
 - **A full relay is marked** (from 0.48.0): the whole network's picture leaves out a relay with every channel in use, marks its tile
   **pink** and names it in the pane, as a new call would be refused there.
-- **Relay masts wear and can be raided** (from 0.37.0; a setting, **off by default**): on, a mast stops passing calls on after about a
+- **Relay masts and radar sites wear and can be raided** (from 0.37.0; a setting, **off by default**; until 0.200.0 its name spoke of relay masts alone): on, a mast stops passing calls on after about a
   year until a convoy on its tile presses **Service the relay mast** (one component), and raiders near their own lands may knock it
   down. **A worked example of the whole network:** [Setting up a supply network](supply-network.md).
 - **A radio relay post** (from 0.24.0): an outpost you found from **Create outpost** with **120 steel and 8 components**, leaving at
@@ -1181,7 +1181,50 @@ colony's heart.
   - The terminal has a **Scope** button, the same scope as the console's.
 - **With other mods**: InterRim Ballistic Missile's enemy missiles and Combat Extended's long-range shells show on the scope and warn you
   by letter as they head for your lands; Fortified Features Framework's missiles and radars, and a Rimatomics radar dish, are listed too.
+- **Drop pods and shuttles on their way across the world** show on every radar in reach (from 0.200.0), yours and others'.
 - Setting: **Radar warns of drop and air raids**, on by default. Off, raids come as usual and the radars still show what they see.
+
+### Seeing over the horizon (from 0.200.0)
+
+**A radar that bounces its beam off the sky.** It sees aircraft, drop pods and shuttles **500 to 3,000 km away (17 to 100 tiles)** on one side of it, and warns of drop and air raids **up to a day ahead**. Not yet tested in game.
+
+**Read this first:**
+
+- **It is two places, both away from home**: a **sender** and a **receiver**, 3 to 6 tiles apart. Caravans build them.
+- **It sees nothing nearer than 17 tiles.** Stand the receiver **about 17 tiles behind your home, looking over it**: then raids are followed almost to your door. Beside home the warning is longer, but a raid is out of its sight for the last 12 hours or so.
+- **It looks one way for good.** You choose the side when you found the receiver. The world map shows what it would watch, and the menu says how many enemy towns and which homes lie there.
+- **Raiders on foot are never seen**, nor anything small and far off.
+- **The sky decides how far it sees**, hour by hour. Dusk is best; summer noon and the quiet years of the sun are poor; a solar flare shuts it by day. It is blind then, not broken.
+
+**How to build one:**
+
+1. **Research over-the-horizon radar** (4,000 points), after long-range radar and HF radio.
+2. **Send a caravan to the place, stop it there and press Found a radar site.** Open land only. The window says what every stage takes before you pay.
+3. **Leave people there to build**, as a halted caravan or an outpost on the tile. Each of the three stages is about 2 days' work for three people, and the last two need **Construction 6**. Bring more with **Hand over materials**.
+4. **Bring electricity**: packed **radioisotope generators**, with **Set up a generator**. Ours and Rimatomics' will do.
+5. **Give the receiver a way home**, if it has none (below), and have a working **radar console** at home.
+
+| | The sender | The receiver |
+| --- | --- | --- |
+| 1. Camp, clearing and ground wires | 150 steel, 8 components | 150 steel, 8 components |
+| 2. Masts | 600 steel, 10 components | 500 steel, 10 components |
+| 3. The set | 200 steel, 25 components, 6 advanced | 100 steel, 15 components, 4 advanced |
+| Electricity | **1,000 W at least, 3,600 W at its best** | **500 W** |
+| Room for generators | 12 | 6 |
+
+**The way home.** The receiver sends its picture by the fastest there is: **microwave** (dishes, as on a relay mast), then **data radio**, then the **HF set it has by itself**, for which home needs an HF station with the HF modem. On HF it hears a little less, and a new picture comes less often. The scope and the site say which it is. **With no way home**, the scope keeps what it last had for 12 hours.
+
+**On the scope** a far contact is placed to about a tile, with no height, and says **(over the horizon)**.
+
+**A raid seen far out** comes with a letter that says whether this radar will follow it in or lose it, and when. More than 4 hours out it has an ordinary alert, not a red one, and nobody is woken for it.
+
+**People there, or nobody.** It runs by itself. With people of yours on the receiver's tile, contacts are told apart twice as fast, and neither half wears or is raided with people of its own.
+
+**If you ask for danger**: with **Relay masts and radar sites wear and can be raided** on (it starts **off**), a site wears out in about a year unless somebody stays or services it (2 components), and an enemy town within 12 tiles may find it. **Raiders take its generators, dishes and masts**, and leave the first stage standing.
+
+**With Vanilla Outposts Expanded: Power Grid**, an outpost of it that feeds no home gives its power to a site its towers reach.
+
+**Its noise on HF is not in yet**: for now it keeps to clear channels and bothers nobody.
 
 ### Missile batteries (from 0.91.0)
 

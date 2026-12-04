@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The over-the-horizon radar's figures (Radio 0.200.0; docs/development/radio-over-the-horizon.md). Its power and gains are Jindalee's second stage
+       [Engineers Australia]; the rest is authored, for the owner to revise. What each means: Phobos.Radio.OverHorizonRulesDef. A raid comes in at
+       radarApproachKmPerGameHour and a tile is radarMetresPerWorldTile, both in the radio's own rules, as for every radar. -->
+  <Phobos.Radio.OverHorizonRulesDef>
+    <defName>PhobosRadio_OverHorizonRules</defName>
+    <powerDbw>52</powerDbw>
+    <sendDbi>21</sendDbi>
+    <receiveDbi>32</receiveDbi>
+    <dwellSeconds>20</dwellSeconds>
+    <lossDb>10</lossDb>
+    <wantedDb>13</wantedDb>
+    <politeDb>3</politeDb>
+    <homeByHfDb>3</homeByHfDb>
+    <nearestKm>500</nearestKm>
+    <farthestKm>3000</farthestKm>
+    <quarterDegrees>90</quarterDegrees>
+    <patchDegrees>10</patchDegrees>
+    <patchKm>250</patchKm>
+    <leastTilesApart>3</leastTilesApart>
+    <mostTilesApart>6</mostTilesApart>
+    <mostWarningHours>24</mostWarningHours>
+    <keepersFaster>2</keepersFaster>
+    <staleHours>12</staleHours>
+    <shuttleSquareMetres>20</shuttleSquareMetres>
+  </Phobos.Radio.OverHorizonRulesDef>
+</Defs>
