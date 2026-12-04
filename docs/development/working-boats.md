@@ -335,7 +335,7 @@ her own limit is a reason everyone accepts [A].
 | WB17 | **Left safely on a shore** | A command beside Vehicle Framework's: the boat is drawn up or anchored and **stays until you come back**. At a friendly coastal town, for a small fee, she is also watched, filled and mended | **Lets** a crew land and walk inland for a season. **Stops** the silent loss after 15 to 30 days. **Noticed by** the town | C#: the kind of place our [lost convoys and depots](vehicle-emergent-play.md) already are, which never runs out | None: it takes one away |
 | WB18 | **Passage** | At a coastal town, a caravan with no boat pays a skipper and is landed at another coastal town. It travels as a place on the map, meets the same sea, and may see the same things | **Lets** an **inland** colony use the sea, with no boat, no harbour and no research. **Stops** nobody: land vehicles wait for a ferry that can hold one. **Changes** which towns are near. **Noticed by** the town (trade), and the skipper, who has a name and opinions | C#, one travelling place; routes over water worked out when asked | As WB8, gentler: the skipper will not sail above the boat's limit |
 | WB32 | **The harbour board** | A board on the jetty, and the same card on any boat: **the sea now, the hours ahead, this boat's limit, who is out and when they are due** | **Lets** the player look at the sea before going, and see that a boat is late. **Changes** the morning of whoever runs the harbour. **Noticed by** everyone waiting for somebody | One building, bought art; a window on WB1, WB2 and the fleet board | None |
-| WB33 | **A boat that calls** | Now and then a coastal friend's boat ties up at your jetty: goods, news, somebody who wants work or passage. Larger harbour, larger callers | **Lets** a harbour bring the world in. **Stops** nothing. **Changes** who reaches you when the roads are closed. **Noticed by** the town she is from; by raiders, perhaps, one day | C#: the game's trade visit, arriving by a boat we moor. Vehicle Framework's own raids by boat stay off | None as friends |
+| WB33 | **A boat that calls**, now [WB48 to WB51](#part-eleven-ships-that-call-ships-taken-and-ransoms-wb48-to-wb55) | Now and then a coastal friend's boat ties up at your jetty: goods, news, somebody who wants work or passage. Larger harbour, larger callers | **Lets** a harbour bring the world in. **Stops** nothing. **Changes** who reaches you when the roads are closed. **Noticed by** the town she is from; by raiders, perhaps, one day | C#: the game's trade visit, arriving by a boat we moor. Vehicle Framework's own raids by boat stay off | None as friends |
 | WB19 | **Work from coastal towns** | New kinds of the contracts there are: **cargo** by sea, **people** to carry, **a tow**, **a search** for a boat overdue, **stores to a lighthouse** | **Lets** a boat pay for herself. **Changes** who you know. **Noticed by** goodwill, the town's own shortages, the next offer | Def kinds in `PhobosContractDef`, and a check that the place is on a coast | As contracts; the search has the sea's |
 
 **What the first slice needs from the sea** [A], since a harbour with no sea to look at is a parking place: **WB1 whole**, as everything later reads it; **WB2's
@@ -642,6 +642,62 @@ the [vehicle standard](vehicle-standard.md), and is unarmed, as the real ones ar
 
 **Is the coaster still worth making?** With a large workboat that carries containers, less so. She stays last, and may never be needed.
 
+## Part eleven: ships that call, ships taken, and ransoms (WB48 to WB55)
+
+**The owner, 4 Dec 2026:** "Maybe we can hook into some mods to have visitors/tourists and the like come visit via NPC ships?", "We could also have traders do the same; visiting cargo
+ships", and then "This would all open up the possibility for capturing NPC ships as well, and so much more from there. Ransoms, etc." This is WB33 grown up, and it takes WB33's place. **Design
+only**: the order and the figures are the agent's proposals [A], and three questions wait on D'thorga Companion's Decisions page.
+
+**The last message settles the first question by itself: a caller is a real boat.** A picture that glides in and fades out would be less work, but nobody could board it, rob it, sink it, or
+sail it away. A real vehicle of the other side's is all of that from the first day, because most of it is made already.
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Kind and cost | Risk |
+| --- | --- | --- | --- | --- | --- |
+| WB48 | **A caller is a real boat** | A boat of a coastal friend's comes in from the map's edge, sails to a free berth that fits her, ties up, and leaves the way she came. Her crew, fuel and goods are really aboard. **No berth, no clear way in, or a sea above her limit: she does not come**, and the board says who turned back | **Lets** everything below. **Stops** nothing: callers by land come as before. **Changes** what the harbour is for. **Noticed by** the board (WB32), the operator, anyone fishing on the jetty | C#: a group order of ours on Vehicle Framework's own pieces for other sides' drivers | **Not tried:** whether those pieces sail a boat as they drive a car |
+| WB49 | **Traders by sea** | The trader stands on the jetty and the stock is in the hold. More weight than a pack train brings, heavy goods first: steel, stone, timber, chemicals, engine parts, a vehicle on deck one day. What you buy is put on the jetty, never in the sea (WB45) | **Lets** a coastal colony buy by the tonne. **Stops** nothing. **Changes** what is worth making for sale. **Noticed by** the towns she calls at next | C#: the hold itself is the trader, through the game's own trader interface, so no pack animals are pretended | None as friends |
+| WB50 | **Visitors and tourists by sea** | Guests come down the gangway and go up to the colony. **With Hospitality they are its guests**: its beds, its "are guests welcome", its safety question, its pay, its casino and spa. Without it, the game's own visitors | **Lets** a colony live off its harbour. **Stops** nothing. **Changes** who the guest rooms are for. **Noticed by** Hospitality and whatever is built on it | Almost no code for arriving (below); the way back aboard is ours | Low: as any guest |
+| WB51 | **Their way home** | When the stay is over they walk to their ship, and she waits for the last of them. **If she is gone**, sunk, taken, or unable to wait, **they leave over land as any visitor does**, and their side hears why | **Stops** anyone being stranded for ever by our doing. **Changes** what losing a guest's ship means. **Noticed by** their faction | C# | None: it is the safety net for WB48 to WB50 |
+| WB52 | **Taking a ship** | Colonists board her: an order on the boat. Whoever is aboard fights, or gives up if far outnumbered. Once nobody is left aboard to defend her, the claim we have already makes her yours, hold and all | **Lets** piracy, honestly. **Stops** friendship: taking a ship that came in peace makes that side an enemy, and **no friendly ship calls for a season** once word is out. **Changes** who comes to your harbour. **Noticed by** every coastal side, sooner with radio | The claim order is built; boarding somebody who resists is not | A war, by the player's own choice |
+| WB53 | **A ship people know** | A taken ship keeps her name and her call sign. Sail her into a port of her owner's, or of their friends, and she may be recognised. **Repainting and renaming** help, and time does. Bringing her back of your own will counts for much | **Changes** a prize into a story and not only a vehicle. **Noticed by** towns, the radio, the harbour board | C#, a few saved facts; Vehicle Framework paints already | None |
+| WB54 | **Ransoms, both ways** | **Theirs:** prisoners taken from a ship may be offered back, by comms console or radio, for silver, goods, or **their own people in exchange**; the ship too. They may haggle, refuse, or pay and remember. They are fetched by boat, at your jetty. **Yours:** people lost at sea to armed strangers go into the game's own list of kidnapped, so **its own ransom letter works**, and so does any mod that reads that list | **Lets** a captive be worth more than a recruit or a sale. **Stops** a lost crew being simply gone. **Changes** what surrender is worth. **Noticed by** both sides' families | C#; the second half is mostly the game's | As taking prisoners now. Taking yours stays behind the armed strangers' switch (card 14) |
+| WB55 | **What grows from there** | In the contracts there are: **a prize** (a friend at war pays for an enemy's ship, so it is war and not theft); **take her back** (a friend's stolen ship, for a share, WB14); **an escort** for a trader; **a guarded ship** carrying something worth the trouble; and **a hunted harbour**, where the side you robbed comes for what is theirs | **Lets** a harbour choose what it is known for. **Noticed by** everyone above | Contract kinds | As contracts |
+
+```mermaid
+flowchart LR
+    A[A friend's boat<br>is due] -->|Berth, way in<br>and sea are fit| B[She sails in<br>and ties up]
+    A -->|Not fit| N[She turns back;<br>the board says why]
+    B --> T[Trade from the hold]
+    B --> G[Guests ashore]
+    B --> X[You take her]
+    T --> H[She sails]
+    G --> H
+    G -->|Her ship is gone| L[They leave by land]
+    X --> K[Keep her, return her,<br>or ransom ship and crew]
+    K --> R[Their side remembers]
+```
+
+### What the code says [code, 4 Dec 2026]
+
+| Question | What was read | What follows |
+| --- | --- | --- |
+| **Can guests arrive at a jetty?** | The game's visitors and trader caravans choose a cell at the map's edge only when no place was given to them. Hospitality replaces the game's `VisitorGroup` event under the same name and keeps the same rule | **Start that event with the gangway as its place**, and the same call works with Hospitality and without it. No need to ask which is there |
+| **How many come?** | Hospitality honours a number of guests given to it; the game's own visitors go by points | A ship brings as many as she has seats for |
+| **How do they leave?** | Both walk to the map's edge. Nothing asks for a boat | Going aboard is ours to write, with the edge left as the way out when it fails (WB51) |
+| **Can a hold be a trader's stock?** | A caravan's goods are read from **pack animals**. A vehicle is not one | The boat is a trader of her own by the game's `ITrader`, as a ship in orbit is. No patch to the caravan's rules |
+| **Can another side sail a boat?** | Vehicle Framework has the orders for other sides' drivers: travel there, park, everyone out, board again. Its one whole use of them is a raid by land | Likely, and **the first thing to try** |
+| **Can she be taken?** | Vehicle Framework's own claim rule never runs, as no vehicle is marked for it. **Ours has been there since Framework 0.97.0**: unattended, nobody aboard, no armed owner within 12 cells, half an hour to six hours, and 30 goodwill lost with a side that was not an enemy | Taking an **empty** ship needs nothing new. For one that came in peace, 30 goodwill is far too cheap: WB52 says what it costs |
+| **What does the game do about ransoms?** | One way only. A side that holds a kidnapped colonist may ask for silver, with a powered comms console and a day to answer. **Each captive joins that side after 30 days on average** | Nothing sells captives back by agreement today: that half is new. For ours, the game's own list does the work |
+
+### Beside other mods
+
+- **Hospitality (Continued)**, with its Casino, Spa and Vending machines, is in the owner's game. It needs nothing from us but guests. It has a "space cruise" group of 10 to 30 that can never arrive
+  as it stands: it looks unfinished, so nothing here leans on it.
+- **Without Hospitality** a visitor is the game's own: some hours near the colony, sometimes with a little to sell.
+- **Which boats come** is read from what is installed: any Vehicle Framework boat with the seats and the hold, so other authors' boats call too. Today that is **Vanilla Vehicles Expanded's
+  Trawler**: a fine trader with her hold, but with **one passenger she is no cruise ship**. Guests in number wait for a boat with benches, which gives the coaster (WB30) a reason to exist after all.
+- **Nobody's people are invented twice.** A ship that calls stands in for a visit that would have come by land, so a harbour does not double the traders and guests of the game, or of a
+  storyteller's mod. **More than that is a setting** [A].
+
 ## What is left out, and why
 
 | Left out | Why |
@@ -650,7 +706,7 @@ the [vehicle standard](vehicle-standard.md), and is unarmed, as the real ones ar
 | **Fighting at sea** | Ocean Expansion and Ocean Overhaul's vehicles do it, and it is not the idea here. Our armed strangers ask, and can be paid, outrun or refused, behind a switch that starts off [O] |
 | **True tides and currents** | One wait for the tide is enough. Real guidance for crossing a river bar is to go in on a rising tide and never on the ebb [S, summary]; a table of tides for each coast would be a chore to read for one decision |
 | **Storms that wreck a boat at her mooring** | A loss from an ordinary night, with nothing the player did. "Everything on" is read as the danger of going out, not of staying home [A] |
-| **Raiders arriving by boat on your map** | Vehicle Framework's own switch for raiders is off. A friend's boat at your jetty is now WB33, by a way of our own |
+| **Raiders arriving by boat on your map** | Vehicle Framework's own switch for raiders is off. A friend's boat at your jetty is WB48, by a way of our own. **A side whose ship you took may be the first to come by sea** (WB55), if that is ever made |
 | **Anything for submarines** | On the back burner, out of view (owner, 20 Nov 2026). WB1 and WB2 skip a submersible by its comp |
 
 **Where I would stop.** Before her first picture is bought, if the measurements of slice 3 come out badly; the harbour, the passage and the sea stand by
@@ -663,6 +719,7 @@ themselves. If the sea itself does not please, after slice 2: a large ship would
 | **In a raid on us** | Nobody comes by boat today. If Vehicle Framework switches that on, nothing here changes it: our sea is on the world map only |
 | **Parked at a base we attack** | A boat there is a boat like any other; moorings of other factions' bases are not drawn. Holed over deep water, she founders as ours do (WB40), and her people are in the water: **helping them is a choice that their side remembers** |
 | **One we capture, or a derelict we keep** | She gets our systems as any vehicle does, with the faults she was found with. Keeping somebody's boat costs goodwill with them if they are alive to mind (WB14) |
+| **One that calls at our jetty** | A real boat of theirs, with her crew, fuel and goods aboard (WB48). She can be robbed, sunk or taken, and it is remembered (WB52) |
 | **At sea** | Other working boats are people met in a window, never vehicles that run. A derelict becomes a real vehicle only when taken in tow |
 
 ## Where it lives
@@ -718,11 +775,12 @@ order, for the owner to revise.
 | Slice | Rows | Why here |
 | --- | --- | --- |
 | **1. Harbour and jetty** | WB16, WB17, WB32, WB45, WB46, WB47, with WB1 whole, WB2's reading and slowing, WB3, and cargo from WB19 | [O]. A waterfront on the boats there are, safe landings elsewhere, work to sail for, and the sea to look at. **Nothing here can harm a boat** |
+| **1b. Ships that call** | WB48, WB49, WB51, and WB52 for an empty ship; WB50 with the first boat that has seats | **Proposed, not decided.** The Trawler can be the first trader, so it needs no picture, and a jetty is worth far more when somebody comes to it. It starts by trying whether another side's crew can sail in at all |
 | **2a. Passage, and what is out there** | WB18, WB4 (the first seven finds), WB5, WB9, WB12, WB24 | [O] for passage. The adventure, with adrift and being fetched as its gentlest trouble |
 | **2b. The sea's danger** | WB8, WB10, WB11, WB40, WB41, WB42, WB43 | **On from the start** [O], so the chain arrives whole, in one go |
 | **3. The large workboat** | **Two measurements first** (below), then WB29, WB31, WB36, WB13, WB14, and WB34 with the workshop, the sick bay and the rescue store | **The hero, as early as she has a sea to work in.** With her rooms closed she is complete. Towing and rescue are her first trades |
 | **4. Her rooms, her science and her voice, together** | WB35, WB37, WB38, WB39, WB22, with the laboratory and the radio room | [O: "Both together"] **One larger slice**, with signals and research in the same release. Rooms go first inside it, since both containers are also rooms |
-| **5. A busy coast** | WB33, WB19's other kinds, WB6, WB20, WB21, WB23 | Callers, islands, lights, ships met by name |
+| **5. A busy coast** | WB52 whole, WB53, WB54, WB55, WB19's other kinds, WB6, WB20, WB21, WB23 | Prizes and ransoms, islands, lights, ships met by name |
 | **6. Deeper** | WB15, WB44, WB25, WB26, WB27; **WB7 last, if at all** (card 17) | Working a wreck; raising your own |
 | **7. Perhaps** | WB30, WB28 | The coaster and the trailer |
 
@@ -807,6 +865,7 @@ the list is final.
 | **The cost of moving 225 cells, and of an open room** | Counted from code, never timed. Both are measured before slice 3 |
 | **The other sea mods** | Ocean Expansion and Vehicle Map Framework were read in source and Defs; Ocean Overhaul and its vehicles only on their pages, with 50 of 166 comments of the first. **None was played.** They change weekly: look again before slices 2a and 3 |
 | **Only one coast was measured**, the owner's current map | What fits elsewhere was reckoned by scaling. Many colonies have no coast at all, and will meet this through passage, rivers and the radio |
+| **Ships that call, and everything built on them** | Read in the game's, Hospitality's and Vehicle Framework's code on 4 Dec 2026. No other side's boat has been seen to sail, moor or leave. Other mods' traders and guests were not read |
 | **Turning a long hull in a harbour, boarding from a jetty, a floating holder on deep water** | Read or reasoned, never tried |
 | **How Waves and our sinking meet** | Planned from Waves' published API, its Defs and, on 4 Dec 2026, its decompiled 1.7 build. Its author has not been asked, and its swimming was not tried with a boat's crew. **Cargo put into the sea with Waves active** is read from both mods' code, not seen |
 | **Boats that cannot move since Vehicle Framework's November update** | One person's report, about another mod's ships. It matters before anything here is worth building. Vehicle Framework's own comments cannot be read by visitors |

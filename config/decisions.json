@@ -114,6 +114,84 @@
       ],
       "lean": "laptop",
       "why": "A laptop is packed on purpose for a journey. A small battery for every colonist would be a chore."
+    },
+    {
+      "id": "ships-call-when",
+      "asked": "2026-12-04",
+      "from": "docs/development/working-boats.md, part eleven",
+      "question": "When should other sides' ships start calling at your jetty?",
+      "context": "Your ideas of 4 Dec 2026: traders on cargo ships, visitors and tourists by sea. Designed, nothing built. The first step is to try whether another side's crew can sail a boat in at all.",
+      "options": [
+        {
+          "id": "after-harbour",
+          "label": "Right after the harbour",
+          "detail": "Traders first, in the Trawler you have. Guests follow with the first boat that has seats for them."
+        },
+        {
+          "id": "with-passage",
+          "label": "With passage and finds",
+          "detail": "Slice 2, together with the first things met at sea."
+        },
+        {
+          "id": "busy-coast",
+          "label": "Later, as first planned",
+          "detail": "Slice 5, after your own large workboat."
+        }
+      ],
+      "lean": "after-harbour",
+      "why": "A jetty is worth far more when somebody comes to it, and the first trader needs no new picture."
+    },
+    {
+      "id": "ships-taken-where",
+      "asked": "2026-12-04",
+      "from": "docs/development/working-boats.md, part eleven",
+      "question": "Where can you take another side's ship?",
+      "context": "Wherever it is, taking a ship that came in peace makes that side an enemy, and friendly ships stay away for a season.",
+      "options": [
+        {
+          "id": "harbour-then-sea",
+          "label": "In harbour and at bases first, at sea later",
+          "detail": "A ship at your jetty, or one at a base you attack. Ships met at sea come later, as choices in a window."
+        },
+        {
+          "id": "harbour-only",
+          "label": "In harbour and at bases only",
+          "detail": "The open sea stays a place for weather, wrecks and rescue."
+        },
+        {
+          "id": "sea-map",
+          "label": "At sea too, on a small map of her deck",
+          "detail": "A real fight aboard. The most work by far, and it overlaps Ocean Expansion, which you chose to leave maps at sea to."
+        }
+      ],
+      "lean": "harbour-then-sea",
+      "why": "The first half is nearly made: our claim order takes an empty ship already. Choices in a window is what you picked for the sea."
+    },
+    {
+      "id": "tourist-ship",
+      "asked": "2026-12-04",
+      "from": "docs/development/working-boats.md, part eleven",
+      "question": "What do tourists arrive in?",
+      "context": "The Trawler has one passenger seat, so a group of guests needs a boat with benches. A boat of ours means bought pictures, and I would show you the price first.",
+      "options": [
+        {
+          "id": "coaster",
+          "label": "Our coaster, with benches",
+          "detail": "The small cargo ship already in the design, about 4 by 10 cells. Callers use her, and you can build or capture one."
+        },
+        {
+          "id": "workboat",
+          "label": "The large workboat, fitted for passengers",
+          "detail": "No extra ship, but guests wait until she is made, and few harbours fit her."
+        },
+        {
+          "id": "others-boats",
+          "label": "Only boats other mods bring",
+          "detail": "No picture of ours. In your game today that means one guest at a time."
+        }
+      ],
+      "lean": "coaster",
+      "why": "She fits most harbours, and one ship serves traders, guests and you."
     }
   ]
 }
