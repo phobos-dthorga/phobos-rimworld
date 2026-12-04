@@ -125,8 +125,8 @@ public static class MailSteps
     /// <summary>How many pieces a place holds.</summary>
     public static int HeldAt(WorldObject place) => SatelliteMail.Items.Count(item => item.held == place);
 
-    /// <summary>Whether mail may go by steps at all: a home has the HF modem, or the player has chosen somewhere to hold it.</summary>
-    public static bool Possible => MailPlaces.Holders.Count > 0 || HfMail.AnyHomeSends;
+    /// <summary>Whether mail may go by steps at all: a home has the HF modem or a power line (Radio 0.207.0), or the player has chosen somewhere to hold it.</summary>
+    public static bool Possible => MailPlaces.Holders.Count > 0 || WireWays.AnyHomeSends || HfMail.AnyHomeSends;
 
     /// <summary>What a piece waiting does is thought about afresh at the next look.</summary>
     public static void LookAgain()
@@ -166,6 +166,7 @@ public static class MailSteps
             }
             else if (DataWays.SpeedBetween(from, to) is > 0 and var data && Offer(RadioMailDefOf.PhobosRadio_ByDataRadio, at, at + bits / (data * SkyFigures.SecondsPerTick)) is { } step) step.bps = (float)data;
         }
+        if (WireWays.SpeedBetween(from, to) is > 0 and var wire && Offer(RadioMailDefOf.PhobosRadio_ByWire, at, at + bits / (wire * SkyFigures.SecondsPerTick)) is { } along) along.bps = (float)wire;
         if (ByHf(from, to, at, bits) is { } hf && Offer(RadioMailDefOf.PhobosRadio_ByHF, hf.Carry.Begins, hf.Carry.Ends) is { } crossing)
             (crossing.band, crossing.snrDb, crossing.bps) = (hf.Look.Band, (float)hf.Look.SnrDb, (float)hf.Look.ThereBps);
         if (hfOnly) return best;

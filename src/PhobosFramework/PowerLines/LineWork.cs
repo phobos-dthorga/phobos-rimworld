@@ -62,7 +62,9 @@ public static class LineWork
     {
         LineWorkKind.Lay => !span.built,
         LineWorkKind.Mend => span.built && span.down && !span.takeDown,
-        LineWorkKind.Tend => span.Live && !span.takeDown && span.tendedTick < startedTick && startedTick - span.tendedTick > PhobosPowerLineRulesDef.Current.tendAfterDays * GenDate.TicksPerDay,
+        // One somebody has tapped is never too new to be looked at: nobody who goes over a line passes that by.
+        LineWorkKind.Tend => span.Live && !span.takeDown && span.tendedTick < startedTick
+            && (span.tappedBy != null || startedTick - span.tendedTick > PhobosPowerLineRulesDef.Current.tendAfterDays * GenDate.TicksPerDay),
         _ => span.built && span.takeDown,
     };
 
@@ -225,6 +227,7 @@ public static class LineWork
     static void Finish(WorldComponent_PhobosPowerLines lines, PowerSpan span, LineWorkKind kind, Caravan? caravan)
     {
         span.tendedTick = Find.TickManager.TicksGame;
+        PowerLineDangers.Look(lines, span);
         switch (kind)
         {
             case LineWorkKind.Lay:

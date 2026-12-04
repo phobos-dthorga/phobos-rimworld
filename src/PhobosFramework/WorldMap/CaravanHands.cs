@@ -29,6 +29,14 @@ public static class CaravanHands
     public static IEnumerable<Pawn> All(Caravan caravan) =>
         (CaravanTravel.Aboard is { } aboard ? caravan.PawnsListForReading.Concat(aboard(caravan)) : caravan.PawnsListForReading).Where(CanWork).Distinct();
 
+    /// <summary>The people of another kind of place of the colony's, such as another mod's outpost; null for one that is not its kind. Filled by whoever knows it.</summary>
+    public static Func<WorldObject, IEnumerable<Pawn>?>? Elsewhere;
+
+    /// <summary>The colony's people who stay at something on the world map and can be put to work (Framework 0.457.0): a caravan that has halted, or an outpost.</summary>
+    public static IEnumerable<Pawn> At(WorldObject here) => here.Faction != Faction.OfPlayer ? Enumerable.Empty<Pawn>()
+        : here is Caravan caravan ? CaravanTravel.Halted(caravan) ? All(caravan) : Enumerable.Empty<Pawn>()
+        : Elsewhere?.Invoke(here)?.Where(CanWork) ?? Enumerable.Empty<Pawn>();
+
     /// <summary>How much building a caravan's people do in an hour, in hours of one person of middling skill; nobody who cannot build counts.</summary>
     public static float BuildingPace(Caravan caravan) => All(caravan).Where(static pawn => pawn.skills != null && !pawn.WorkTypeIsDisabled(WorkTypeDefOf.Construction))
         .Sum(static pawn => 0.4f + 0.075f * pawn.skills.GetSkill(SkillDefOf.Construction).Level);

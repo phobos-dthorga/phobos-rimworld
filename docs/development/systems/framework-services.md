@@ -215,7 +215,8 @@ a save does not hold, for phobos-modkit's mood report. It runs while the game wr
   terrain from the game's Defs; **`TileAir`** gives a tile's height above the sea.
 - **Power lines** (0.455.0, `PowerLines/`, [the record](../remote-power.md)): `WorldComponent_PhobosPowerLines` holds the stretches, the caravans at work and the
   towns' contracts, and settles who gets what (`PowerFlowRule`, game-free) when something changed and once a game hour. **`CaravanTravel`** answers whether a
-  caravan or a convoy stands or travels, and sends either on.
+  caravan or a convoy stands or travels, and sends either on. From 0.457.0: **`SiteBuild`** (`WorldMap/`), a place on the world map built in stages from what caravans
+  bring, for the power places and the radio's radar sites; `PowerStations` and `PowerLineDangers`.
 - **`ItemFinder`** finds a tool a job needs, on the map or aboard a caravan; **`PackedThings`** lets a list of supplies name a
   building that packs up, found packed in storage or cargo. **`PawnGear`** (0.381.0) lists a comp's kind on what a pawn wears, then
   carries in their inventory (where a Combat Extended loadout puts kit), and names who carries a thing; **`PawnCommands`** adds a

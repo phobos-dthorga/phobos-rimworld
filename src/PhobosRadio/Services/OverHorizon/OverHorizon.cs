@@ -17,6 +17,7 @@ public enum RadarWayHome
     Microwave,
     Data,
     Hf,
+    Wire,
 }
 
 /// <summary>An over-the-horizon radar's picture as one home has it (Radio 0.200.0, OH13): its receiver, how it comes, and what the last one held. Derived, never saved.</summary>
@@ -218,6 +219,8 @@ public static class OverHorizon
         (RadarWayHome By, double Bps) best = (RadarWayHome.None, 0);
         if (Backbone.Fastest(receiver, home.Parent)?.Worth is { } beam && beam > 0) best = (RadarWayHome.Microwave, beam);
         if (DataWays.SpeedBetween(receiver, home.Parent) is var data && data > best.Bps) best = (RadarWayHome.Data, data);
+        // Radio 0.207.0: the power line it runs on carries its picture too.
+        if (WireWays.SpeedBetween(receiver, home.Parent) is var wire && wire > best.Bps) best = (RadarWayHome.Wire, wire);
         if (best.By != RadarWayHome.None || receiver.Site.hfRadio is not { } set || SettlementRadios.EndFor(set) is not { } end) return best;
         // HF is slow and shuts its ears while it sends, so it is the way only where there is no other.
         double hf = HfMail.FromSet(new RelayNode(end, receiver.Tile, receiver.LabelCap, receiver, SiteMetres: RelayNode.SiteOf(receiver.Tile)), home);

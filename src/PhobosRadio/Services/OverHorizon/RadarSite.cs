@@ -23,10 +23,7 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
     static readonly PhobosRadarSiteExtension Defaults = new();
     const int HourTicks = GenDate.TicksPerHour;
 
-    int done;
-    float worked;
-    bool paid;
-    List<ThingDefCountClass> brought = new();
+    SiteBuild? build;
     /// <summary>The way a receiver looks, in degrees clockwise from north.</summary>
     float facing;
     ThingOwner<Thing>? generators;
@@ -49,9 +46,10 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
     public PhobosRadarSiteExtension Site => def.GetModExtension<PhobosRadarSiteExtension>() ?? Defaults;
     public RadarSiteRole Role => Site.role;
     public float Facing => facing;
-    public int Done => done;
-    public bool Finished => done >= Site.stages.Count;
-    public RadarSiteStage? Stage => Finished ? null : Site.stages[done];
+    /// <summary>How it is built, in stages (Framework 0.457.0 has that now, as power places are built so too).</summary>
+    public SiteBuild Build => build ??= new SiteBuild(Site.stages, "PhobosRadarSite_");
+    public int Done => Build.Done;
+    public bool Finished => Build.Finished;
     ThingOwner<Thing> Generators => generators ??= new ThingOwner<Thing>(this, oneStackOnly: false);
     public IReadOnlyList<Thing> PackedGenerators => Generators.InnerListForReading;
     public int GeneratorRoom => Site.mostGenerators - Generators.Count;
@@ -60,7 +58,7 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
         ? "PhobosRadarSite_Label".Translate(def.label.Named("KIND"), RadarWarning.CompassOf(facing).Named("SIDE")).Resolve() : base.Label;
 
     /// <summary>Its camp and radio stand from its first stage on.</summary>
-    public override bool Works => done > 0 && base.Works;
+    public override bool Works => Done > 0 && base.Works;
 
     // ---- Founding ----
 
@@ -69,7 +67,7 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
         var site = (WorldObject_PhobosRadarSite)WorldObjectMaker.MakeWorldObject(kind);
         site.Tile = tile;
         site.facing = facing;
-        site.paid = true;
+        site.Build.Founded();
         site.FitDataRelay();
         Find.WorldObjects.Add(site);
         return site;
@@ -100,9 +98,7 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
             people.Clear();
             foreach (WorldObject here in Find.WorldObjects.ObjectsAt(Tile))
             {
-                if (here.Faction != Faction.OfPlayer) continue;
-                if (here is Outpost outpost) people.AddRange(outpost.AllPawns.Where(CaravanHands.CanWork));
-                else if (here is Caravan caravan && CaravanTravel.Halted(caravan)) people.AddRange(CaravanHands.All(caravan));
+                people.AddRange(CaravanHands.At(here));
             }
             return people;
         }
@@ -111,7 +107,7 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
     protected override bool Kept => People.Count > 0;
 
     /// <summary>Raiders go by a site with people in it, and one of which only the foundations are left.</summary>
-    protected override bool WorthRaiding => People.Count == 0 && (done > Site.stagesThatStay || Generators.Count > 0 || PackedDishes.Any() || brought.Count > 0);
+    protected override bool WorthRaiding => People.Count == 0 && (Done > Site.stagesThatStay || Generators.Count > 0 || PackedDishes.Any() || Build.HoldsGoods);
 
     // ---- Building ----
 
@@ -120,79 +116,23 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
         base.Tick();
         if (airAgainAt > 0 && !Destroyed && AirAgainTicks == 0) Take(RadarJob.Air);
         if (Destroyed || Finished || (Find.TickManager.TicksGame + ID) % HourTicks != 0) return;
-        Build(1f / GenDate.HoursPerDay);
-    }
-
-    static bool Builds(Pawn pawn) => pawn.skills != null && !pawn.WorkTypeIsDisabled(WorkTypeDefOf.Construction);
-    static int SkillOf(Pawn pawn) => pawn.skills.GetSkill(SkillDefOf.Construction).Level;
-
-    /// <summary>Whoever is there builds for some days, once what the stage takes has been brought.</summary>
-    internal void Build(float days)
-    {
-        if (Stage is not { } stage) return;
-        if (!paid && !Pay(stage)) return;
-        if (!People.Any(pawn => Builds(pawn) && SkillOf(pawn) >= stage.skill)) return;
-        // The valley telescope's own rule: one person of middling skill does about a day's work in a day.
-        worked += People.Where(Builds).Sum(pawn => 0.4f + 0.075f * SkillOf(pawn)) * days / stage.personDays;
-        if (worked >= 1f) FinishStage();
+        if (Build.Work(People, 1f / GenDate.HoursPerDay)) FinishStage(built: true);
     }
 
     /// <summary>A stage stands. Quietly, for a developer's whole radar at once: no letters.</summary>
-    internal void FinishStage(bool quietly = false)
+    internal void FinishStage(bool quietly = false, bool built = false)
     {
-        if (Stage is not { } stage) return;
-        bool built = worked >= 1f;
-        (done, worked, paid) = (done + 1, 0f, false);
+        if (Build.Stage is not { } stage) return;
+        Build.Finish();
         DataWays.Forget();
         PowerChanged();
         Find.World.renderer.Notify_StaticWorldObjectPosChanged();
         if (quietly) return;
         string text = Finished ? "PhobosRadarSite_Done".Translate(Label.Named("SITE"), OverHorizon.NextStep(this).Named("NEXT")).Resolve()
-            : "PhobosRadarSite_StageDone".Translate(Label.Named("SITE"), stage.label.Named("STAGE"), Stage!.label.Named("NEXT"), RadarSites.CostText(Stage).Named("COST")).Resolve();
+            : "PhobosRadarSite_StageDone".Translate(Label.Named("SITE"), stage.label.Named("STAGE"), Build.Stage!.label.Named("NEXT"), Build.Stage.CostText.Named("COST")).Resolve();
         Find.LetterStack.ReceiveLetter((Finished ? "PhobosRadarSite_DoneLabel" : "PhobosRadarSite_StageDoneLabel").Translate(Label.Named("SITE")), text, LetterDefOf.PositiveEvent, this);
         if (built && Seen.Wants("radio.radar-site", null, Role + (Finished ? ".finished" : ".stage")))
             Seen.Note("radio.radar-site", null, LabelCap + ", " + stage.label, Role + (Finished ? ".finished" : ".stage"));
-    }
-
-    int Brought(ThingDef what) => brought.FirstOrDefault(pile => pile.thingDef == what)?.count ?? 0;
-
-    void Put(ThingDef what, int count)
-    {
-        if (brought.FirstOrDefault(pile => pile.thingDef == what) is { } pile) pile.count += count;
-        else brought.Add(new ThingDefCountClass(what, count));
-    }
-
-    bool Pay(RadarSiteStage stage)
-    {
-        if (stage.cost.Any(cost => Brought(cost.thingDef) < cost.count)) return false;
-        foreach (ThingDefCountClass cost in stage.cost) Put(cost.thingDef, -cost.count);
-        brought.RemoveAll(static pile => pile.count <= 0);
-        return paid = true;
-    }
-
-    /// <summary>What the stages not yet begun still want, beyond what has been brought.</summary>
-    public IEnumerable<ThingDefCountClass> Wanting(bool nextStageOnly)
-    {
-        IEnumerable<RadarSiteStage> open = Site.stages.Skip(paid ? done + 1 : done);
-        if (nextStageOnly) open = open.Take(paid ? 0 : 1);
-        foreach (IGrouping<ThingDef, ThingDefCountClass> what in open.SelectMany(static stage => stage.cost).GroupBy(static cost => cost.thingDef))
-            if (what.Sum(static cost => cost.count) - Brought(what.Key) is > 0 and int more) yield return new ThingDefCountClass(what.Key, more);
-    }
-
-    /// <summary>A caravan hands over what it carries of it, for this stage and the next ones. Returns what it gave, in words, or null for nothing.</summary>
-    public string? HandOver(Caravan caravan)
-    {
-        var gave = new List<string>();
-        foreach (ThingDefCountClass want in Wanting(nextStageOnly: false).ToList())
-        {
-            int spent = Stacks.Spend(RadarSites.Carried(caravan, want.thingDef), want.count);
-            if (spent <= 0) continue;
-            Put(want.thingDef, spent);
-            gave.Add(spent + " " + want.thingDef.label);
-        }
-        if (gave.Count == 0) return null;
-        if (Stage is { } stage && !paid) Pay(stage);
-        return gave.ToCommaList(useAnd: true);
     }
 
     // ---- Electricity ----
@@ -308,23 +248,11 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
     {
         get
         {
-            if (!Finished) return StageText();
+            if (!Finished) return Build.StageText(People);
             if (!Works) return "PhobosRadarSite_WornOut".Translate().Resolve();
             return Watts < Site.leastWatts
                 ? "PhobosRadarSite_NoPower".Translate(Watts.ToString("0").Named("HAS"), Site.leastWatts.ToString("0").Named("LEAST"), Site.fullWatts.ToString("0").Named("FULL")).Resolve() : null;
         }
-    }
-
-    string StageText()
-    {
-        if (Stage is not { } stage) return "";
-        NamedArgument label = stage.label.Named("STAGE"), number = (done + 1).Named("NUMBER"), all = Site.stages.Count.Named("ALL");
-        if (!paid)
-            return "PhobosRadarSite_Lacks".Translate(label, number, all, Wanting(nextStageOnly: true).Select(static want => want.count + " " + want.thingDef.label).ToCommaList(useAnd: true).Named("MISSING")).Resolve();
-        if (!People.Any(Builds)) return "PhobosRadarSite_NoPeople".Translate(label, number, all, worked.ToStringPercent().Named("DONE")).Resolve();
-        if (!People.Any(pawn => Builds(pawn) && SkillOf(pawn) >= stage.skill))
-            return "PhobosRadarSite_NoSkill".Translate(label, number, all, stage.skill.Named("SKILL")).Resolve();
-        return "PhobosRadarSite_Building".Translate(label, number, all, worked.ToStringPercent().Named("DONE")).Resolve();
     }
 
     protected override string WhatItIs
@@ -345,7 +273,7 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
     // ---- Its picture on the world map ----
 
     /// <summary>The picture of what stands: each stage adds to it.</summary>
-    string Picture => Site.stages.Count == 0 ? "" : Site.stages[Mathf.Clamp(done - 1, 0, Site.stages.Count - 1)].picture;
+    string Picture => Build.Picture;
 
     public override Texture2D ExpandingIcon => (Picture.NullOrEmpty() ? null : ContentFinder<Texture2D>.Get(Picture, reportFailure: false)) ?? base.ExpandingIcon;
 
@@ -353,8 +281,8 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
     {
         get
         {
-            if (material != null && materialFor == done) return material;
-            materialFor = done;
+            if (material != null && materialFor == Done) return material;
+            materialFor = Done;
             return material = MaterialPool.MatFrom(ExpandingIcon, ShaderDatabase.WorldOverlayTransparentLit, Color.white, WorldMaterials.WorldObjectRenderQueue);
         }
     }
@@ -373,9 +301,7 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
     /// <summary>Its foundations stay; everything that can be carried off or knocked down is gone.</summary>
     protected override void Wrecked()
     {
-        done = Mathf.Min(done, Site.stagesThatStay);
-        (worked, paid) = (0f, false);
-        brought.Clear();
+        Build.FallBackTo(Site.stagesThatStay);
         Generators.ClearAndDestroyContents();
         powerTick = -999999;
         LoseWhatItHolds();
@@ -443,19 +369,13 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
     public override void ExposeData()
     {
         base.ExposeData();
-        Scribe_Values.Look(ref done, "PhobosRadarSite_Done");
-        Scribe_Values.Look(ref worked, "PhobosRadarSite_Worked");
-        Scribe_Values.Look(ref paid, "PhobosRadarSite_Paid");
+        Build.ExposeData();
         Scribe_Values.Look(ref facing, "PhobosRadarSite_Facing");
-        Scribe_Collections.Look(ref brought, "PhobosRadarSite_Brought", LookMode.Deep);
         Scribe_Deep.Look(ref generators, "PhobosRadarSite_Generators", this);
         Scribe_Values.Look(ref anyFrequency, "PhobosRadarSite_AnyFrequency");
         Scribe_Values.Look(ref movedOffUntil, "PhobosRadarSite_MovedOffUntil");
         Scribe_Values.Look(ref job, "PhobosRadarSite_Job");
         Scribe_Values.Look(ref jobFrom, "PhobosRadarSite_JobFrom");
         Scribe_Values.Look(ref airAgainAt, "PhobosRadarSite_AirAgainAt");
-        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
-        brought ??= new List<ThingDefCountClass>();
-        brought.RemoveAll(static pile => pile?.thingDef == null);
     }
 }

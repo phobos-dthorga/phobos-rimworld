@@ -80,6 +80,11 @@ public class Window_PhobosPowerLines : Window
         List<CompPhobosTransformer> homes = lines.Transformers.ToList();
         y = Section(y, width, "PhobosLine_SectionHomes", homes.Count, "PhobosLine_NoHomes");
         foreach (CompPhobosTransformer home in homes) y = HomeRow(home, width, y);
+        if (lines.Stations.Count > 0)
+        {
+            y = Section(y + CardGap, width, "PhobosLine_SectionStations", lines.Stations.Count, null);
+            foreach (WorldObject_PhobosPowerStation station in lines.Stations) y = StationRow(station, width, y);
+        }
         if (asks.Count > 0)
         {
             y = Section(y + CardGap, width, "PhobosLine_SectionAsk", asks.Count, null);
@@ -144,6 +149,19 @@ public class Window_PhobosPowerLines : Window
         return y + RowHeight + Gap;
     }
 
+    static float StationRow(WorldObject_PhobosPowerStation station, float width, float y)
+    {
+        bool makes = station.Build.Standing is { makes: > 0f };
+        Rect row = Row(y, width, RowHeight, !makes ? PhobosWidgets.Off : station.sends > 0f ? PhobosWidgets.Good : PhobosWidgets.Caution);
+        string what = makes ? "PhobosLine_StationMakes".Translate(LineText.Watts(station.Watts).Named("WATTS"), LineText.Watts(station.sends).Named("SENT")).Resolve()
+            : "PhobosLine_StationBuilding".Translate((station.Build.Done + 1).Named("NUMBER"), station.Kind.stages.Count.Named("ALL")).Resolve();
+        Words(12f, y, 190f, RowHeight, station.LabelCap);
+        Words(210f, y, width - 220f, RowHeight, what);
+        TooltipHandler.TipRegion(row, station.GetInspectString());
+        if (Widgets.ButtonInvisible(row)) CameraJumper.TryJumpAndSelect(station);
+        return y + RowHeight + Gap;
+    }
+
     static float AskRow(WorldComponent_PhobosPowerLines lines, Settlement town, int price, string? refusal, float width, float y)
     {
         Row(y, width, RowHeight, PhobosWidgets.Caution);
@@ -166,9 +184,9 @@ public class Window_PhobosPowerLines : Window
             .Translate(run.Fallen.Named("COUNT")).Resolve();
         PhobosRows.Pill(Mathf.Min(width - 170f, 20f + Text.CalcSize(title).x), y + (32f - PhobosRows.PillHeight) / 2f, state, colour);
         float at = y + 36f, x = 8f, wide = (width - 16f - 2f * ButtonWidth - 6f - 3f * Gap - 8f) / 3f;
-        void Tile(string label, string value, string? tip = null)
+        void Tile(string label, string value, string? tip = null, Color? ink = null)
         {
-            PhobosRows.Tile(new Rect(x, at, wide, TileHeight), label, value, Color.white, tip);
+            PhobosRows.Tile(new Rect(x, at, wide, TileHeight), label, value, ink ?? Color.white, tip);
             x += wide + Gap;
         }
         Tile("PhobosLine_TileWire".Translate(), "PhobosLine_TileWireValue".Translate(run.Spans.Count.Named("TILES"), run.First.wire!.label.Named("WIRE")).Resolve(),
@@ -177,7 +195,11 @@ public class Window_PhobosPowerLines : Window
         if (run.Built)
         {
             Tile("PhobosLine_TileInto".Translate(), LineText.Watts(run.Into), "PhobosLine_TileIntoTip".Translate().Resolve());
-            Tile("PhobosLine_TileLost".Translate(), carries ? LineText.Watts(run.Lost) : "-", "PhobosLine_TileLostTip".Translate(run.Spans.Max(static span => span.YearsUntended).ToString("0.0").Named("YEARS")).Resolve());
+            // More than the wire itself would lose: somebody may be helping themselves, and this is all the player is told of it.
+            bool odd = run.Lost > run.Warms + 1f;
+            string tip = "PhobosLine_TileLostTip".Translate(run.Spans.Max(static span => span.YearsUntended).ToString("0.0").Named("YEARS")).Resolve();
+            if (odd) tip += "\n\n" + "PhobosLine_TileLostOdd".Translate(LineText.Watts(run.Warms).Named("WARMS")).Resolve();
+            Tile("PhobosLine_TileLost".Translate(), carries ? LineText.Watts(run.Lost) : "-", tip, odd ? PhobosWidgets.Caution : null);
         }
         else
         {

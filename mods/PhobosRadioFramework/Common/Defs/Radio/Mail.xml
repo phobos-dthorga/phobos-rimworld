@@ -32,6 +32,13 @@
     <high>true</high>
   </Phobos.Framework.Mail.PhobosMailWayDef>
 
+  <!-- Along a power line (Radio 0.207.0; docs/development/remote-power.md, RP7). -->
+  <Phobos.Framework.Mail.PhobosMailWayDef>
+    <defName>PhobosRadio_ByWire</defName>
+    <label>power line</label>
+    <colour>(240, 214, 96)</colour>
+  </Phobos.Framework.Mail.PhobosMailWayDef>
+
   <!-- A researcher's letter that one of the colony's own people read out over the radio, from the town. -->
   <Phobos.Framework.Mail.PhobosMailWayDef>
     <defName>PhobosRadio_ByVoice</defName>

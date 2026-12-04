@@ -129,6 +129,7 @@ public static class MailPlaces
         var ways = new List<string>();
         if (Backbone.Fastest(home.Parent, place) is { Worth: > 0 }) ways.Add(RadioMailDefOf.PhobosRadio_ByMicrowave.label);
         else if (DataWays.SpeedBetween(home.Parent, place) > 0) ways.Add(RadioMailDefOf.PhobosRadio_ByDataRadio.label);
+        if (WireWays.SpeedBetween(home.Parent, place) > 0) ways.Add(RadioMailDefOf.PhobosRadio_ByWire.label);
         if (SatelliteMail.Carriers().Any(satellite => !satellite.Dead && SatelliteMail.Skies(satellite, home.Parent).Count > 0 && SatelliteMail.Skies(satellite, place).Count > 0))
             ways.Add(RadioMailDefOf.PhobosRadio_BySatellite.label);
         return ways.ToCommaList();

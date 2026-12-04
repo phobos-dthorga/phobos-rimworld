@@ -322,6 +322,13 @@
       <Steel>25</Steel>
       <ComponentIndustrial>3</ComponentIndustrial>
     </mailboxCosts>
+    <!-- Along a power line (Radio 0.207.0; docs/development/remote-power.md, RP7 and RP8). Agent defaults, authored: 1,200 bits a second; a line that was seen to is silent for half a
+         year, then 3 dB louder each year, 12 dB at most; whole up to 10 MHz, and half as much for each doubling of the frequency above. -->
+    <lineDataBps>1200</lineDataBps>
+    <lineHumQuietYears>0.5</lineHumQuietYears>
+    <lineHumDbPerYear>3</lineHumDbPerYear>
+    <lineHumMostDb>12</lineHumMostDb>
+    <lineHumWholeBelowMHz>10</lineHumWholeBelowMHz>
     <!-- Your own people by mail (Radio 0.189.0; docs/development/radio-mail.md, ML12 and ML15 to ML21). Agent defaults, authored. Somebody who was heard is overdue 12 hours after the
          hour they gave, and never within 6 hours of their last word; with no hour given, after a day on the move or three days standing. Home keeps 96 places of a trail (four days of
          hours). The colony writes a letter home every 3 days at the most and one person every 8, at three chances in ten an evening hour. -->

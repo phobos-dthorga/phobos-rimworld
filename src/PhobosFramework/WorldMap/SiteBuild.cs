@@ -1,0 +1,191 @@
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Items;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.Framework.WorldMap;
+
+/// <summary>One of the things a place on the world map is built by: what it takes, how long, and how it looks once it stands.</summary>
+public class SiteStage
+{
+    [MustTranslate] public string label = "";
+    public List<ThingDefCountClass> cost = new();
+    /// <summary>Its work, in days of one person of middling skill at building.</summary>
+    public float personDays = 6f;
+    /// <summary>The Construction somebody there must have.</summary>
+    public int skill;
+    /// <summary>The place's picture on the world map once this stands.</summary>
+    [NoTranslate] public string picture = "";
+    /// <summary>For a place that makes power: the share of all it can that it makes once this stands.</summary>
+    public float makes;
+
+    public string CostText => cost.Select(static one => one.count + " " + one.thingDef.label).ToCommaList(useAnd: true);
+
+    public static IEnumerable<string> Errors(List<SiteStage> stages)
+    {
+        if (stages.Count == 0) yield return "such a place needs stages";
+        if (stages.Exists(static stage => stage.personDays <= 0f || stage.cost.Count == 0)) yield return "each stage needs personDays above 0 and a cost";
+    }
+}
+
+/// <summary>
+/// A place on the world map that is built in stages from what caravans bring, by whoever is there (Framework 0.457.0; D'thorga Radio Framework's radar sites had it to themselves). The first stage is paid when
+/// the place is founded. The place owns one, asks it to <see cref="Work"/> now and then, and saves it under its own keys.
+/// </summary>
+public sealed class SiteBuild
+{
+    readonly List<SiteStage> stages;
+    readonly string saveAs;
+    int done;
+    float worked;
+    bool paid;
+    List<ThingDefCountClass> brought = new();
+
+    /// <param name="stages">The place's stages, from its Def.</param>
+    /// <param name="saveAs">What its saved keys begin with.</param>
+    public SiteBuild(List<SiteStage> stages, string saveAs) => (this.stages, this.saveAs) = (stages, saveAs);
+
+    public int Done => done;
+    public bool Finished => done >= stages.Count;
+    public SiteStage? Stage => Finished ? null : stages[done];
+    public bool HoldsGoods => brought.Count > 0;
+    /// <summary>The last stage that stands, or null.</summary>
+    public SiteStage? Standing => done == 0 ? null : stages[Mathf.Min(done, stages.Count) - 1];
+    /// <summary>The picture of what stands: each stage adds to it, and before the first one there is its own.</summary>
+    public string Picture => stages.Count == 0 ? "" : stages[Mathf.Clamp(done - 1, 0, stages.Count - 1)].picture;
+
+    /// <summary>It has been founded: what its first stage takes was paid.</summary>
+    public void Founded() => paid = true;
+
+    // ---- The work ----
+
+    static bool Builds(Pawn pawn) => pawn.skills != null && !pawn.WorkTypeIsDisabled(WorkTypeDefOf.Construction);
+    static int SkillOf(Pawn pawn) => pawn.skills.GetSkill(SkillDefOf.Construction).Level;
+
+    /// <summary>Whoever is there builds for some days, once what the stage takes has been brought. True when that finishes it: the place then calls <see cref="Finish"/>.</summary>
+    public bool Work(IReadOnlyList<Pawn> people, float days)
+    {
+        if (Stage is not { } stage || !paid && !Pay(stage) || !people.Any(pawn => Builds(pawn) && SkillOf(pawn) >= stage.skill)) return false;
+        // The valley telescope's own rule: one person of middling skill does about a day's work in a day.
+        worked += people.Where(Builds).Sum(static pawn => 0.4f + 0.075f * SkillOf(pawn)) * days / stage.personDays;
+        return worked >= 1f;
+    }
+
+    public void Finish() => (done, worked, paid) = (done + 1, 0f, false);
+
+    /// <summary>It is knocked down to its first stages, and what had been brought for the next is gone.</summary>
+    public void FallBackTo(int left)
+    {
+        done = Mathf.Min(done, left);
+        (worked, paid) = (0f, false);
+        brought.Clear();
+    }
+
+    // ---- What it takes ----
+
+    int Brought(ThingDef what) => brought.FirstOrDefault(pile => pile.thingDef == what)?.count ?? 0;
+
+    void Put(ThingDef what, int count)
+    {
+        if (brought.FirstOrDefault(pile => pile.thingDef == what) is { } pile) pile.count += count;
+        else brought.Add(new ThingDefCountClass(what, count));
+    }
+
+    bool Pay(SiteStage stage)
+    {
+        if (stage.cost.Any(cost => Brought(cost.thingDef) < cost.count)) return false;
+        foreach (ThingDefCountClass cost in stage.cost) Put(cost.thingDef, -cost.count);
+        brought.RemoveAll(static pile => pile.count <= 0);
+        return paid = true;
+    }
+
+    /// <summary>What the stages not yet begun still want, beyond what has been brought.</summary>
+    public IEnumerable<ThingDefCountClass> Wanting(bool nextStageOnly)
+    {
+        IEnumerable<SiteStage> open = stages.Skip(paid ? done + 1 : done);
+        if (nextStageOnly) open = open.Take(paid ? 0 : 1);
+        foreach (IGrouping<ThingDef, ThingDefCountClass> what in open.SelectMany(static stage => stage.cost).GroupBy(static cost => cost.thingDef))
+            if (what.Sum(static cost => cost.count) - Brought(what.Key) is > 0 and int more) yield return new ThingDefCountClass(what.Key, more);
+    }
+
+    static string Text(IEnumerable<ThingDefCountClass> goods) => goods.Select(static want => want.count + " " + want.thingDef.label).ToCommaList(useAnd: true);
+
+    public static IEnumerable<Thing> Carried(Caravan caravan, ThingDef what) => CaravanInventoryUtility.AllInventoryItems(caravan).Where(thing => thing.def == what);
+
+    /// <summary>Whether a caravan carries all that founding one takes.</summary>
+    public static bool CanPay(Caravan caravan, SiteStage first) => first.cost.All(cost => Stacks.Count(Carried(caravan, cost.thingDef)) >= cost.count);
+
+    public static void PayFirst(Caravan caravan, SiteStage first)
+    {
+        foreach (ThingDefCountClass cost in first.cost) Stacks.Spend(Carried(caravan, cost.thingDef), cost.count);
+    }
+
+    /// <summary>A caravan hands over what it carries of it, for this stage and the next ones. Returns what it gave, in words, or null for nothing.</summary>
+    public string? HandOver(Caravan caravan)
+    {
+        var gave = new List<string>();
+        foreach (ThingDefCountClass want in Wanting(nextStageOnly: false).ToList())
+        {
+            int spent = Stacks.Spend(Carried(caravan, want.thingDef), want.count);
+            if (spent <= 0) continue;
+            Put(want.thingDef, spent);
+            gave.Add(spent + " " + want.thingDef.label);
+        }
+        if (gave.Count == 0) return null;
+        if (Stage is { } stage && !paid) Pay(stage);
+        return gave.ToCommaList(useAnd: true);
+    }
+
+    // ---- What the player sees ----
+
+    /// <summary>The button of a caravan at the place, to hand over what it carries of what the place still wants; null when it wants nothing more.</summary>
+    public Command_Action? HandOverButton(Caravan caravan, WorldObject place, Texture2D icon)
+    {
+        List<ThingDefCountClass> wants = Wanting(nextStageOnly: false).ToList();
+        if (wants.Count == 0) return null;
+        var give = new Command_Action
+        {
+            defaultLabel = "PhobosSite_HandOver".Translate(),
+            defaultDesc = "PhobosSite_HandOverDesc".Translate(place.Label.Named("SITE"), Text(wants).Named("WANTS")),
+            icon = icon,
+            action = () =>
+            {
+                if (HandOver(caravan) is { } gave)
+                    Messages.Message("PhobosSite_HandedOver".Translate(gave.Named("GOODS"), place.Label.Named("SITE")), place, MessageTypeDefOf.TaskCompletion, historical: false);
+            },
+        };
+        if (!wants.Any(want => Carried(caravan, want.thingDef).Any())) give.Disable("PhobosSite_HandOverNone".Translate());
+        return give;
+    }
+
+    /// <summary>How the stage that is being built stands, or what it waits for.</summary>
+    public string StageText(IReadOnlyList<Pawn> people)
+    {
+        if (Stage is not { } stage) return "";
+        NamedArgument label = stage.label.Named("STAGE"), number = (done + 1).Named("NUMBER"), all = stages.Count.Named("ALL"), part = worked.ToStringPercent().Named("DONE");
+        if (!paid) return "PhobosSite_Lacks".Translate(label, number, all, Text(Wanting(nextStageOnly: true)).Named("MISSING")).Resolve();
+        if (!people.Any(Builds)) return "PhobosSite_NoPeople".Translate(label, number, all, part).Resolve();
+        return people.Any(pawn => Builds(pawn) && SkillOf(pawn) >= stage.skill) ? "PhobosSite_Building".Translate(label, number, all, part).Resolve()
+            : "PhobosSite_NoSkill".Translate(label, number, all, stage.skill.Named("SKILL")).Resolve();
+    }
+
+    /// <summary>The stages, a line each, for what is said before one is founded.</summary>
+    public static string StagesText(List<SiteStage> stages) => string.Concat(stages.Select(static stage => "\n  - " + "PhobosSite_FoundStage".Translate(stage.label.CapitalizeFirst().Named("STAGE"),
+        stage.CostText.Named("COST"), stage.personDays.ToString("0.#").Named("DAYS"), stage.skill.Named("SKILL")).Resolve()));
+
+    // ---- Saving ----
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref done, saveAs + "Done");
+        Scribe_Values.Look(ref worked, saveAs + "Worked");
+        Scribe_Values.Look(ref paid, saveAs + "Paid");
+        Scribe_Collections.Look(ref brought, saveAs + "Brought", LookMode.Deep);
+        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        brought ??= new List<ThingDefCountClass>();
+        brought.RemoveAll(static pile => pile?.thingDef == null);
+    }
+}

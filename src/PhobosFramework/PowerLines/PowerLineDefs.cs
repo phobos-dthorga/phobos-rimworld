@@ -57,6 +57,28 @@ public class PhobosPowerLineRulesDef : PhobosRulesDef
     // ---- Wear ----
     public float fallChancePerDay = 0.0004f;
 
+    // ---- A fallen wire that burns (Framework 0.457.0), with its setting on ----
+    /// <summary>No fire where the day stays cooler than this, the most at this heat, and how likely that is.</summary>
+    public float fireNoneBelowC = 25f;
+    public float fireMostAtC = 42f;
+    public float fireMostChance = 0.6f;
+    /// <summary>How many more stretches may come down with their poles alight, and the chance of each.</summary>
+    public int firePoles = 3;
+    public float firePoleChance = 0.5f;
+    /// <summary>At a home of ours: how many spots are lit at its edge, and how large.</summary>
+    public int fireSpots = 4;
+    public float fireSize = 0.6f;
+    public int fireGoodwill = -15;
+
+    // ---- Enemies (Framework 0.457.0), with their settings on ----
+    public float enemyTiles = 5f;
+    /// <summary>How often a hostile town cuts a line or pulls down a power place near it, and how often it taps a line, in days on average.</summary>
+    public float cutEveryDays = 30f;
+    public float tapEveryDays = 45f;
+    /// <summary>How often they choose the power place where both are in reach.</summary>
+    public float wreckRatherThanCut = 0.2f;
+    public IntRange tapWatts = new(500, 2000);
+
     // ---- Land near towns ----
     public float townTiles = 3f;
     public int leaveSilverPerTile = 15;
@@ -91,6 +113,7 @@ public class PhobosPowerLineRulesDef : PhobosRulesDef
         foreach (string error in base.ConfigErrors()) yield return error;
         if (volts <= 0f) yield return "volts must be above 0";
         if (transformerWatts.Count == 0 || transformerWatts.Any(static watts => watts <= 0)) yield return "transformerWatts needs figures above 0";
+        if (cutEveryDays < 1f || tapEveryDays < 1f) yield return "cutEveryDays and tapEveryDays must be at least 1";
         if (silverPerKilowattDay < 0f || townTiles < 0f) yield return "silverPerKilowattDay and townTiles must not be below 0";
     }
 }
@@ -101,6 +124,7 @@ public static class PowerLineDefOf
     public static HistoryEventDef PhobosFramework_PowerLineCrossed = null!;
     public static HistoryEventDef PhobosFramework_PowerCutOff = null!;
     public static HistoryEventDef PhobosFramework_PowerSteady = null!;
+    public static HistoryEventDef PhobosFramework_PowerLineFire = null!;
 
     static PowerLineDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(PowerLineDefOf));
 }

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Places on the world map that only make power (Framework 0.457.0): a dam, a wind ridge, a geothermal field, a solar field. -->
+
+  <!-- Founding one. -->
+  <PhobosPowerStation_Found>Found a power place</PhobosPowerStation_Found>
+  <PhobosPowerStation_FoundDesc>Start a place here that only makes power, for a power line to take where it is wanted: a dam on a river in hills, turbines on a windy ridge, a station over hot ground, or a field of solar panels on flat land.\n\nThe caravan pays for the first part now. People who stay here build it, and other caravans can bring the rest later.</PhobosPowerStation_FoundDesc>
+  <PhobosPowerStation_FoundConfirm>{CARAVAN} can start a {KIND} here.</PhobosPowerStation_FoundConfirm>
+  <PhobosPowerStation_FoundMakes>Finished, it makes about {AVERAGE} over a year, and {MOST} at its best.</PhobosPowerStation_FoundMakes>
+  <PhobosPowerStation_FoundGood>The ground is good for it: {FEATURE}.</PhobosPowerStation_FoundGood>
+  <PhobosPowerStation_FoundStages>It is built in this order. The first part is paid now.</PhobosPowerStation_FoundStages>
+  <PhobosPowerStation_FoundLine>It is of no use until a power line leads away from it. It needs a visit now and then, and nobody guards it.</PhobosPowerStation_FoundLine>
+  <PhobosPowerStation_Founded>{CARAVAN} has started a {SITE}. Stay to build it.</PhobosPowerStation_Founded>
+  <PhobosPowerStation_Research>needs the research {PROJECT}</PhobosPowerStation_Research>
+  <PhobosPowerStation_Moving>The caravan must stop first.</PhobosPowerStation_Moving>
+  <PhobosPowerStation_Taken>something else stands here already</PhobosPowerStation_Taken>
+  <PhobosPowerStation_Short>the first part takes {COST}, and the caravan carries less</PhobosPowerStation_Short>
+
+  <!-- The ground. -->
+  <PhobosPowerStation_NoLand>nothing can be built on this land</PhobosPowerStation_NoLand>
+  <PhobosPowerStation_NoRiver>no river runs here</PhobosPowerStation_NoRiver>
+  <PhobosPowerStation_NoValley>the river has no valley to dam: it must run through hills</PhobosPowerStation_NoValley>
+  <PhobosPowerStation_NoRidge>this land is not high enough for wind: it needs hills or mountains</PhobosPowerStation_NoRidge>
+  <PhobosPowerStation_NoOpenLand>other hills stand in the wind all round: it needs flat land or water beside it</PhobosPowerStation_NoOpenLand>
+  <PhobosPowerStation_NotFlat>this land is not flat</PhobosPowerStation_NotFlat>
+  <PhobosPowerStation_HeatAt>the ground is cold here. The nearest hot ground is {TILES} tiles to the {SIDE}</PhobosPowerStation_HeatAt>
+  <PhobosPowerStation_NoHeat>the ground is cold here, and for {TILES} tiles around</PhobosPowerStation_NoHeat>
+
+  <!-- What it makes. -->
+  <PhobosPowerStation_Makes>Makes {WATTS} now, of {MOST} at its best. The line takes {SENT}.</PhobosPowerStation_Makes>
+  <PhobosPowerStation_NoLine>No power line leads away from here yet.</PhobosPowerStation_NoLine>
+  <PhobosPowerStation_DamNow>The river runs as it does all year.</PhobosPowerStation_DamNow>
+  <PhobosPowerStation_DamFrost>Frost holds part of the river back.</PhobosPowerStation_DamFrost>
+  <PhobosPowerStation_WindCalm>Hardly any wind. It changes every few hours.</PhobosPowerStation_WindCalm>
+  <PhobosPowerStation_WindFair>A fair wind. It changes every few hours.</PhobosPowerStation_WindFair>
+  <PhobosPowerStation_WindStrong>A strong wind. It changes every few hours.</PhobosPowerStation_WindStrong>
+  <PhobosPowerStation_SunNight>The sun is down.</PhobosPowerStation_SunNight>
+  <PhobosPowerStation_SunNow>By the height of the sun, and the clouds of this land.</PhobosPowerStation_SunNow>
+  <PhobosPowerStation_HeatNow>The heat below never changes.</PhobosPowerStation_HeatNow>
+
+  <!-- Building and upkeep. -->
+  <PhobosPowerStation_StageDoneLabel>{KIND}: one part done</PhobosPowerStation_StageDoneLabel>
+  <PhobosPowerStation_StageDone>The {SITE} has its {STAGE}. {MAKES}\n\nNext comes the {NEXT}, which takes {COST}. A caravan at the place can hand it over.</PhobosPowerStation_StageDone>
+  <PhobosPowerStation_DoneLabel>{KIND} finished</PhobosPowerStation_DoneLabel>
+  <PhobosPowerStation_Done>The {SITE} is finished. {MAKES}\n\nNobody needs to stay. It makes less once nobody has seen to it for a month or two, and a caravan with a few components puts that right.</PhobosPowerStation_Done>
+  <PhobosPowerStation_MakesNow>It makes {WATTS} now.</PhobosPowerStation_MakesNow>
+  <PhobosPowerStation_Worn>Nobody has seen to it for long: it makes {SHARE} of what it could.</PhobosPowerStation_Worn>
+  <PhobosPowerStation_Service>Service it</PhobosPowerStation_Service>
+  <PhobosPowerStation_ServiceDesc>The caravan puts {COUNT} components into the {SITE}. It makes all it can again, for {DAYS} days at least.</PhobosPowerStation_ServiceDesc>
+  <PhobosPowerStation_ServiceNotNeeded>It makes all it can.</PhobosPowerStation_ServiceNotNeeded>
+  <PhobosPowerStation_ServiceShort>It takes {COUNT} components, and the caravan carries fewer.</PhobosPowerStation_ServiceShort>
+  <PhobosPowerStation_Serviced>{CARAVAN} has serviced the {SITE}.</PhobosPowerStation_Serviced>
+  <PhobosPowerStation_WreckedLabel>{KIND} wrecked</PhobosPowerStation_WreckedLabel>
+  <PhobosPowerStation_Wrecked>People of {FACTION} have pulled down what they could of the {SITE}. Nobody was there to stop them.\n\nWhat was built first still stands. Next comes the {NEXT}, which takes {COST}. People who stay there keep them off.</PhobosPowerStation_Wrecked>
+  <PhobosPowerStation_GiveUp>Give it up</PhobosPowerStation_GiveUp>
+  <PhobosPowerStation_GiveUpDesc>Leave the {SITE} for good. Nothing of it comes back. Lines that lead here stay.</PhobosPowerStation_GiveUpDesc>
+  <PhobosPowerStation_GiveUpConfirm>Give up the {SITE}? Nothing of what it took comes back.</PhobosPowerStation_GiveUpConfirm>
+</LanguageData>

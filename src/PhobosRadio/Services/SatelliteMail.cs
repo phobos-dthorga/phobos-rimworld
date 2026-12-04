@@ -283,8 +283,8 @@ public static class SatelliteMail
             if (satellite.Payload.CarriesMail) yield return satellite;
     }
 
-    /// <summary>Whether a station offers its mail button: a satellite that carries mail is up or could be built, a microwave link is aimed, or a home has a data modem or HF's.</summary>
-    public static bool Offered => BySatellite || Backbone.All.Count > 0 || DataWays.AnyHomeSends || HfMail.AnyHomeSends;
+    /// <summary>Whether a station offers its mail button: a satellite that carries mail is up or could be built, a microwave link is aimed, or a home has a data modem, HF's, or a power line.</summary>
+    public static bool Offered => BySatellite || Backbone.All.Count > 0 || DataWays.AnyHomeSends || WireWays.AnyHomeSends || HfMail.AnyHomeSends;
 
     /// <summary>Whether a satellite that carries mail is up, or could be built.</summary>
     public static bool BySatellite => RadioSatelliteDefOf.PhobosRadio_Satellites.IsFinished || Carriers().Any();
@@ -383,10 +383,10 @@ public static class SatelliteMail
         var found = new List<Settlement>();
         List<WorldObject_PhobosSatellite> serving = Carriers().Where(satellite => !satellite.Dead && Serves(satellite, home)).ToList();
         bool hf = small && (HfMail.Has(home.Parent) || MailPlaces.Holders.Count > 0);
-        if (serving.Count == 0 && !DataWays.AnyHomeSends && !hf) return found;
+        if (serving.Count == 0 && !DataWays.AnyHomeSends && !WireWays.AnyHomeSends && !hf) return found;
         foreach (Settlement town in Find.WorldObjects.Settlements)
             if (town.Faction is { } faction && FactionDoctors.Talks(faction)
-                && (hf && HfMail.Has(town) || SettlementRadios.WorksSatellites(town) && serving.Any(satellite => SatelliteSky.Track(satellite, town.Tile) != null) || RadioWay(home, town) != null))
+                && (hf && HfMail.Has(town) || SettlementRadios.WorksSatellites(town) && serving.Any(satellite => SatelliteSky.Track(satellite, town.Tile) != null) || RadioWay(home, town) != null || WireWays.Joins(home, town)))
                 found.Add(town);
         return found.OrderBy(town => town.Label).ToList();
     }
@@ -517,8 +517,8 @@ public static class SatelliteMail
         return MailSteps.StillThinking ? "PhobosRadioSteps_ThinkingFirst".Translate().Resolve() : "PhobosRadioSteps_NeverOpen".Translate(far.LabelCap.Named("TOWN")).Resolve();
     }
 
-    /// <summary>Whether mail between a home and a place may go by steps: by HF, or by whoever holds it on the way. Whether it would ever get there is for <see cref="Estimate(SatelliteMailDef, Map, MapParent)"/>.</summary>
-    public static bool MayStep(Map home, MapParent far) => MailPlaces.Holders.Count > 0 || HfMail.Has(home.Parent) && HfMail.Has(far);
+    /// <summary>Whether mail between a home and a place may go by steps: by HF, along a power line, or by whoever holds it on the way. Whether it would ever get there is for <see cref="Estimate(SatelliteMailDef, Map, MapParent)"/>.</summary>
+    public static bool MayStep(Map home, MapParent far) => MailPlaces.Holders.Count > 0 || WireWays.Joins(home, far) || HfMail.Has(home.Parent) && HfMail.Has(far);
 
     /// <summary>Why nothing at all would take mail to a town: no satellite serves this home, and no data radio or HF reaches the town. Or null.</summary>
     static string? NoWayAtAll(Map home, MapParent far) =>

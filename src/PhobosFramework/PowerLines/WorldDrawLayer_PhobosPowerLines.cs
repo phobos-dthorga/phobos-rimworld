@@ -24,6 +24,11 @@ public static class LineTextures
     public static readonly Texture2D Amount = Get("TransformerWatts") ?? Window;
     public static readonly Texture2D HomeFirst = Get("TransformerHomeFirst") ?? Window;
 
+    public static readonly Texture2D Found = Get("FoundPowerStation") ?? Window;
+    public static readonly Texture2D HandOver = Get("PowerStationHandOver") ?? Lay;
+    public static readonly Texture2D Service = Get("PowerStationService") ?? Tend;
+    public static readonly Texture2D GiveUp = Get("PowerStationGiveUp") ?? Stop;
+
     const string Wire = "Phobos/Framework/World/PowerLine", WirePlanned = "Phobos/Framework/World/PowerLinePlanned";
 
     public static readonly Material Standing = Make(Wire, new Color(0.93f, 0.90f, 0.78f, 0.95f));

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Outposts;
 using Phobos.Framework.PowerLines;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Services;
@@ -49,6 +50,7 @@ public static class RadarFounderStartup
         // Radio 0.206.0 (docs/development/remote-power.md): what a finished site would take from a power line, and talking to a town about one by radio.
         PowerLinePlaces.Register(static place => place is WorldObject_PhobosRadarSite site ? site.WantsFromLine : 0f);
         PowerTowns.RegisterCaller(static town => Find.Maps.Exists(map => map.IsPlayerHome && RadioDiplomacy.InReach(map).Any(link => link.Faction == town.Faction)));
+        CaravanHands.Elsewhere = static place => place is Outpost outpost ? outpost.AllPawns : null;
         PowerTowns.ConsoleCounts = static () => !RadioMod.Settings.consoleNeedsReach;
     }
 }
@@ -78,7 +80,7 @@ public static class RadarFounding
     {
         if (RadarSites.FoundRefusal(caravan, kind) is { } why) return new FloatMenuOption(kind.LabelCap + ": " + why, null);
         var site = kind.GetModExtension<PhobosRadarSiteExtension>();
-        return new FloatMenuOption(kind.LabelCap + " (" + RadarSites.CostText(site.stages[0]) + ")", () =>
+        return new FloatMenuOption(kind.LabelCap + " (" + site.stages[0].CostText + ")", () =>
         {
             if (site.role == RadarSiteRole.Sender) Confirm(caravan, kind, 0f, null);
             else Find.WindowStack.Add(new FloatMenu(Enumerable.Range(0, 8).Select(point => Side(caravan, kind, point * 45f)).ToList()));
@@ -112,9 +114,7 @@ public static class RadarFounding
         var text = new System.Text.StringBuilder("PhobosRadarSite_FoundConfirm".Translate(kind.label.Named("KIND"), caravan.LabelCap.Named("CARAVAN")).Resolve());
         if (side != null) text.Append("\n\n").Append(side);
         text.Append("\n\n").Append("PhobosRadarSite_FoundStages".Translate().Resolve());
-        foreach (RadarSiteStage stage in site.stages)
-            text.Append("\n  - ").Append("PhobosRadarSite_FoundStage".Translate(stage.label.CapitalizeFirst().Named("STAGE"), RadarSites.CostText(stage).Named("COST"),
-                stage.personDays.ToString("0.#").Named("DAYS"), stage.skill.Named("SKILL")).Resolve());
+        text.Append(SiteBuild.StagesText(site.stages));
         text.Append("\n\n").Append("PhobosRadarSite_FoundPower".Translate(site.leastWatts.ToString("0").Named("LEAST"), site.fullWatts.ToString("0").Named("FULL")).Resolve());
         text.Append("\n\n").Append(RadarSites.FoundWarning(caravan.Tile, kind) ?? "PhobosRadarSite_FoundApart".Translate(rules.leastTilesApart.ToString("0.#").Named("LEAST"),
             rules.mostTilesApart.ToString("0.#").Named("MOST")).Resolve());

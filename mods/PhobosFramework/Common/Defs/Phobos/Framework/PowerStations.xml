@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Places on the world map that only make power (Framework 0.457.0; docs/development/remote-power.md, RP11; the owner's card of 4 Dec 2026, "All four", and their words that the world map's own features should
+       say where one may stand). The ground is the base game's: rivers, hills, flat land. "better" lists features of a tile by defName, most of them Odyssey's, so that a game without them loses nothing: one
+       stands in for the shape of the land and adds to what is made. Every output, price, time and share is authored, for the owner to revise; the prices are near what the same power costs in the game's own
+       generators, and a line is wanted on top. -->
+  <WorldObjectDef Name="PhobosFramework_PowerStationBase" Abstract="True">
+    <worldObjectClass>Phobos.Framework.PowerLines.WorldObject_PhobosPowerStation</worldObjectClass>
+    <texture>World/WorldObjects/Ambush</texture>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconPriority>72</expandingIconPriority>
+  </WorldObjectDef>
+
+  <!-- The most work of the four, and the steadiest. -->
+  <WorldObjectDef ParentName="PhobosFramework_PowerStationBase">
+    <defName>PhobosFramework_PowerDam</defName>
+    <label>dam</label>
+    <description>A wall across a river in the hills, with a turbine house at its foot. It makes the same by day and by night, less in hard frost, and more where much rain falls.</description>
+    <expandingIconTexture>Phobos/Framework/World/PowerDam1</expandingIconTexture>
+    <modExtensions>
+      <li Class="Phobos.Framework.PowerLines.PhobosPowerStationExtension">
+        <kind>Dam</kind>
+        <order>10</order>
+        <research>WatermillGenerator</research>
+        <fullWatts>12000</fullWatts>
+        <rivers>
+          <li><river>HugeRiver</river><share>1</share></li>
+          <li><river>LargeRiver</river><share>0.75</share></li>
+          <li><river>River</river><share>0.5</share></li>
+          <li><river>Creek</river><share>0.25</share></li>
+        </rivers>
+        <better>
+          <li><feature>Headwater</feature><share>1</share></li>
+          <li><feature>RiverConfluence</feature><share>1.2</share></li>
+          <li><feature>Valley</feature><share>1.1</share></li>
+          <li><feature>Chasm</feature><share>1.2</share></li>
+        </better>
+        <stages>
+          <li>
+            <label>camp and coffer dam</label>
+            <cost><WoodLog>200</WoodLog><Steel>100</Steel></cost>
+            <personDays>6</personDays>
+            <picture>Phobos/Framework/World/PowerDam1</picture>
+          </li>
+          <li>
+            <label>wall</label>
+            <cost><Steel>450</Steel><ComponentIndustrial>2</ComponentIndustrial></cost>
+            <personDays>14</personDays>
+            <skill>6</skill>
+            <picture>Phobos/Framework/World/PowerDam2</picture>
+          </li>
+          <li>
+            <label>turbine house</label>
+            <cost><Steel>300</Steel><ComponentIndustrial>12</ComponentIndustrial></cost>
+            <personDays>8</personDays>
+            <skill>8</skill>
+            <picture>Phobos/Framework/World/PowerDam3</picture>
+            <makes>1</makes>
+          </li>
+        </stages>
+      </li>
+    </modExtensions>
+  </WorldObjectDef>
+
+  <!-- A third of its best on average over a year, as good wind farms are (Geoscience Australia and others; docs/development/remote-power.md). -->
+  <WorldObjectDef ParentName="PhobosFramework_PowerStationBase">
+    <defName>PhobosFramework_PowerWind</defName>
+    <label>wind ridge</label>
+    <description>Turbines along a high ridge with open land beside it. They make a great deal in a strong wind and nothing in a calm, and the wind changes every few hours.</description>
+    <expandingIconTexture>Phobos/Framework/World/PowerWind1</expandingIconTexture>
+    <modExtensions>
+      <li Class="Phobos.Framework.PowerLines.PhobosPowerStationExtension">
+        <kind>Wind</kind>
+        <order>20</order>
+        <research>Electricity</research>
+        <fullWatts>10000</fullWatts>
+        <better>
+          <li><feature>WindyMutator</feature><share>1.25</share></li>
+          <li><feature>Cliffs</feature><share>1.1</share></li>
+          <li><feature>Plateau</feature><share>1</share></li>
+        </better>
+        <stages>
+          <li>
+            <label>road and first turbines</label>
+            <cost><Steel>200</Steel><ComponentIndustrial>4</ComponentIndustrial></cost>
+            <personDays>6</personDays>
+            <skill>4</skill>
+            <picture>Phobos/Framework/World/PowerWind1</picture>
+            <makes>0.34</makes>
+          </li>
+          <li>
+            <label>more turbines</label>
+            <cost><Steel>200</Steel><ComponentIndustrial>4</ComponentIndustrial></cost>
+            <personDays>5</personDays>
+            <skill>4</skill>
+            <picture>Phobos/Framework/World/PowerWind2</picture>
+            <makes>0.67</makes>
+          </li>
+          <li>
+            <label>last turbines</label>
+            <cost><Steel>200</Steel><ComponentIndustrial>4</ComponentIndustrial></cost>
+            <personDays>5</personDays>
+            <skill>4</skill>
+            <picture>Phobos/Framework/World/PowerWind3</picture>
+            <makes>1</makes>
+          </li>
+        </stages>
+      </li>
+    </modExtensions>
+  </WorldObjectDef>
+
+  <!-- One tile in a hundred has the heat, by the planet itself, and any tile whose feature says so. -->
+  <WorldObjectDef ParentName="PhobosFramework_PowerStationBase">
+    <defName>PhobosFramework_PowerHeat</defName>
+    <label>geothermal field</label>
+    <description>Wells in hot ground, and a turbine house that runs on their steam. It makes the same at every hour of every season. Few places have the heat for it.</description>
+    <expandingIconTexture>Phobos/Framework/World/PowerHeat1</expandingIconTexture>
+    <modExtensions>
+      <li Class="Phobos.Framework.PowerLines.PhobosPowerStationExtension">
+        <kind>Heat</kind>
+        <order>30</order>
+        <research>GeothermalPower</research>
+        <fullWatts>8000</fullWatts>
+        <oneTileIn>100</oneTileIn>
+        <better>
+          <li><feature>SteamGeysers_Increased</feature><share>1.25</share></li>
+          <li><feature>HotSprings</feature><share>1</share></li>
+          <li><feature>LavaCrater</feature><share>1.25</share></li>
+          <li><feature>LavaFlow</feature><share>1.25</share></li>
+          <li><feature>LavaLake</feature><share>1.25</share></li>
+        </better>
+        <stages>
+          <li>
+            <label>camp and wells</label>
+            <cost><Steel>250</Steel><ComponentIndustrial>4</ComponentIndustrial></cost>
+            <personDays>10</personDays>
+            <skill>6</skill>
+            <picture>Phobos/Framework/World/PowerHeat1</picture>
+          </li>
+          <li>
+            <label>pipes</label>
+            <cost><Steel>300</Steel><ComponentIndustrial>2</ComponentIndustrial></cost>
+            <personDays>6</personDays>
+            <skill>4</skill>
+            <picture>Phobos/Framework/World/PowerHeat2</picture>
+          </li>
+          <li>
+            <label>turbine house</label>
+            <cost><Steel>350</Steel><ComponentIndustrial>14</ComponentIndustrial></cost>
+            <personDays>8</personDays>
+            <skill>8</skill>
+            <picture>Phobos/Framework/World/PowerHeat3</picture>
+            <makes>1</makes>
+          </li>
+        </stages>
+      </li>
+    </modExtensions>
+  </WorldObjectDef>
+
+  <!-- Quick to build, and no use at night without batteries at the other end. -->
+  <WorldObjectDef ParentName="PhobosFramework_PowerStationBase">
+    <defName>PhobosFramework_PowerSun</defName>
+    <label>solar field</label>
+    <description>Rows of solar panels on flat land. They make the most at noon and nothing at night, and less where it is often cloudy.</description>
+    <expandingIconTexture>Phobos/Framework/World/PowerSun1</expandingIconTexture>
+    <modExtensions>
+      <li Class="Phobos.Framework.PowerLines.PhobosPowerStationExtension">
+        <kind>Sun</kind>
+        <order>40</order>
+        <research>SolarPanels</research>
+        <fullWatts>10000</fullWatts>
+        <better>
+          <li><feature>SunnyMutator</feature><share>1.2</share></li>
+          <li><feature>DryLake</feature><share>1.1</share></li>
+          <li><feature>Dunes</feature><share>1.1</share></li>
+        </better>
+        <stages>
+          <li>
+            <label>road and first rows</label>
+            <cost><Steel>220</Steel><ComponentIndustrial>6</ComponentIndustrial></cost>
+            <personDays>5</personDays>
+            <skill>4</skill>
+            <picture>Phobos/Framework/World/PowerSun1</picture>
+            <makes>0.34</makes>
+          </li>
+          <li>
+            <label>more rows</label>
+            <cost><Steel>220</Steel><ComponentIndustrial>6</ComponentIndustrial></cost>
+            <personDays>4</personDays>
+            <skill>4</skill>
+            <picture>Phobos/Framework/World/PowerSun2</picture>
+            <makes>0.67</makes>
+          </li>
+          <li>
+            <label>last rows</label>
+            <cost><Steel>220</Steel><ComponentIndustrial>6</ComponentIndustrial></cost>
+            <personDays>4</personDays>
+            <skill>4</skill>
+            <picture>Phobos/Framework/World/PowerSun3</picture>
+            <makes>1</makes>
+          </li>
+        </stages>
+      </li>
+    </modExtensions>
+  </WorldObjectDef>
+</Defs>

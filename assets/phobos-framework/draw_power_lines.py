@@ -262,19 +262,19 @@ PICTURES = {
 
 RECORD = """# {name}
 
-Drawn by script (`assets/phobos-framework/draw_power_lines.py`): {what}. Nothing was generated.
+Drawn by script (`assets/phobos-framework/{script}`): {what}. Nothing was generated.
 
 - SHA-256: `{sha}`
 """
 
 
-def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+def main(argv=None, pictures=None, script="draw_power_lines.py", about=__doc__) -> int:
+    parser = argparse.ArgumentParser(description=about.splitlines()[0])
     parser.add_argument("--out", type=Path, help="write the pictures here, changing nothing that ships")
     parser.add_argument("--sheet", type=Path, help="also show them all, large and small")
     args = parser.parse_args(argv)
     made = []
-    for path, (draw, what) in PICTURES.items():
+    for path, (draw, what) in (pictures or PICTURES).items():
         target = (args.out / f"{Path(path).name}.png") if args.out else TEXTURES / f"{path}.png"
         target.parent.mkdir(parents=True, exist_ok=True)
         picture = draw()
@@ -283,7 +283,7 @@ def main(argv=None) -> int:
         if not args.out:
             record = art_paths.record_path(target.with_name(f"{target.stem}.record.md"))
             record.parent.mkdir(parents=True, exist_ok=True)
-            record.write_text(RECORD.format(name=target.stem, what=what, sha=hashlib.sha256(target.read_bytes()).hexdigest()), encoding="utf-8", newline="\n")
+            record.write_text(RECORD.format(name=target.stem, script=script, what=what, sha=hashlib.sha256(target.read_bytes()).hexdigest()), encoding="utf-8", newline="\n")
     if args.sheet:
         sheet = Image.new("RGBA", (5 * 220, -(-len(made) // 5) * 270), (84, 86, 66, 255))
         for i, picture in enumerate(made):

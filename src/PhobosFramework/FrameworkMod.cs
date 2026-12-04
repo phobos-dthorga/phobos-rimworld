@@ -94,6 +94,12 @@ public class FrameworkSettings : ModSettings
     public float plantWearPace = 1f;
     /// <summary>Power lines across the world map wear, and storms bring them down (PowerLines/; the owner's card of 4 Dec 2026: on by default).</summary>
     public bool powerLinesWear = true;
+    /// <summary>A fallen line may set dry country alight, at a home too (PowerLines/PowerLineDangers; the owner's card of 4 Dec 2026: off by default).</summary>
+    public bool powerLinesBurn;
+    /// <summary>Hostile towns cut lines near them and pull down power places nobody guards (the same card: off by default).</summary>
+    public bool powerLinesCut;
+    /// <summary>Hostile towns take power from lines near them on the quiet (the same card: off by default).</summary>
+    public bool powerLinesTapped;
     /// <summary>Where the weather card stands, or that it does not (Forecasts/ForecastCard; docs/development/weather-station.md, WX9). Top right, agent default.</summary>
     public Forecasts.WeatherCardPlace weatherCard = Forecasts.WeatherCardPlace.TopRight;
     /// <summary>A letter the evening before a frost that would cost crops (Forecasts/FrostWarning, WX12). On by default, agent default: it only tells.</summary>
@@ -177,6 +183,9 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
         Scribe_Values.Look(ref plantWearPace, "PhobosFramework_PlantWearPace", 1f);
         Scribe_Values.Look(ref powerLinesWear, "PhobosFramework_PowerLinesWear", true);
+        Scribe_Values.Look(ref powerLinesBurn, "PhobosFramework_PowerLinesBurn");
+        Scribe_Values.Look(ref powerLinesCut, "PhobosFramework_PowerLinesCut");
+        Scribe_Values.Look(ref powerLinesTapped, "PhobosFramework_PowerLinesTapped");
         Scribe_Values.Look(ref weatherCard, "PhobosFramework_WeatherCard", Forecasts.WeatherCardPlace.TopRight);
         Scribe_Values.Look(ref frostWarnings, "PhobosFramework_FrostWarnings", true);
         Scribe_Collections.Look(ref setupSeen, "PhobosFramework_SetupSeen", LookMode.Value, LookMode.Value);
@@ -195,7 +204,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.456.3";
+    public const string ModVersion = "0.457.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -333,6 +342,12 @@ public class FrameworkMod : SettingsBookMod
         const string lines = "power lines on the world map wear and fall";
         if (Settings.powerLinesWear) report.On(lines);
         else report.Off(lines, "setting");
+        foreach ((bool on, string what) in new[]
+                 {
+                     (Settings.powerLinesBurn, "fallen power lines start fires"), (Settings.powerLinesCut, "enemies cut power lines"), (Settings.powerLinesTapped, "enemies tap power lines"),
+                 })
+            if (on) report.On(what);
+            else report.Off(what, "setting");
         string standby = Power.StandbyKinds.Describe() + ", standby draw " + Settings.standbyPercent + "%";
         if (Power.StandbyKinds.OtherModActive != null) report.Off(standby, Power.StandbyKinds.OtherModActive + " does the same job");
         else if (!Settings.standbyPower) report.Off(standby, "setting");
@@ -421,6 +436,9 @@ public class FrameworkMod : SettingsBookMod
 
         list.Section("PhobosFramework_SectionPowerLines".Translate());
         list.Check("PhobosFramework_SettingPowerLinesWear".Translate(), ref s.powerLinesWear, Defaults.powerLinesWear, "PhobosFramework_SettingPowerLinesWearDesc".Translate());
+        list.Check("PhobosFramework_SettingPowerLinesBurn".Translate(), ref s.powerLinesBurn, Defaults.powerLinesBurn, "PhobosFramework_SettingPowerLinesBurnDesc".Translate());
+        list.Check("PhobosFramework_SettingPowerLinesCut".Translate(), ref s.powerLinesCut, Defaults.powerLinesCut, "PhobosFramework_SettingPowerLinesCutDesc".Translate());
+        list.Check("PhobosFramework_SettingPowerLinesTapped".Translate(), ref s.powerLinesTapped, Defaults.powerLinesTapped, "PhobosFramework_SettingPowerLinesTappedDesc".Translate());
 
         // Only where some mod brings such instruments (D'thorga Weather).
         if (Forecasts.WeatherInstruments.Exist)

@@ -9,9 +9,9 @@ using Verse;
 namespace Phobos.Radio.Services;
 
 /// <summary>One HF band as the board lists it: its place among the colony's HF bands (its colour), the forecast to each distance this hour, how far
-/// it is open now in its best direction (0 when shut every way), its day to the distance picked (null without one), this station's antennas for it, and the radar heard on it here.</summary>
+/// it is open now in its best direction (0 when shut every way), its day to the distance picked (null without one), this station's antennas for it, the radar heard on it here, and how far an old power line raises its noise.</summary>
 public sealed record HfBoardBand(BandDef Band, int Index, HfForecast.Outlook Outlook, int FarthestKm, HfForecast.DayOutlook? Day, OpenHours Open,
-    IReadOnlyList<string> Antennas, RadarHeard Radar);
+    IReadOnlyList<string> Antennas, RadarHeard Radar, double HumDb);
 
 /// <summary>A beacon the station's monitor hears this hour, with the weakest step heard on each of the chain's bands (0 where it is not heard).</summary>
 public sealed record HfBoardBeacon(Settlement Settlement, string Call, double Km, IReadOnlyList<double> WeakestWatts);
@@ -69,7 +69,7 @@ public static class HfBoard
             HfForecast.DayOutlook? day = days.FirstOrDefault(d => d.Band == band);
             bands.Add(new HfBoardBand(band, Math.Max(0, order.IndexOf(band)), outlook, roses.FirstOrDefault(r => r.Band == band)?.FarthestKm.Max() ?? 0, day,
                 HfDayRule.Longest(day?.ByHour ?? Array.Empty<double>(), HfForecast.OpenShare), antennas.Where(end => end.Bands.Contains(band)).Select(end => end.AntennaLabel).Distinct().ToList(),
-                RadarNoise.Heard(band, map.Tile)));
+                RadarNoise.Heard(band, map.Tile), LineHum.DbOn(band, map.Tile)));
         }
         bool works = RadioFlare.Works(station.parent);
         bool monitor = RadioUpgrades.Figure(station.parent, RadioDigital.BeaconMonitor, 0f) >= 1f;

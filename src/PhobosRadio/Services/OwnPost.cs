@@ -50,7 +50,7 @@ public static class OwnPost
     }
 
     /// <summary>
-    /// Sends what a place of ours has written home: at once by microwave or data radio, else by steps where the place passes the colony's mail on. False where nothing takes it now.
+    /// Sends what a place of ours has written home: at once by microwave, data radio or a power line, else by steps where the place passes the colony's mail on. False where nothing takes it now.
     /// </summary>
     internal static bool SendFrom(WorldObject place, PhobosMessage message, Map home)
     {
@@ -71,7 +71,8 @@ public static class OwnPost
     /// <summary>The way that joins a place of ours to a home at any moment, or null.</summary>
     internal static PhobosMailWayDef? Straight(WorldObject place, Map home) => !SatelliteMail.HasStation(home) ? null
         : Backbone.Fastest(place, home.Parent) is { Worth: > 0 } ? RadioMailDefOf.PhobosRadio_ByMicrowave
-        : DataWays.SpeedBetween(place, home.Parent) > 0 ? RadioMailDefOf.PhobosRadio_ByDataRadio : null;
+        : DataWays.SpeedBetween(place, home.Parent) > 0 ? RadioMailDefOf.PhobosRadio_ByDataRadio
+        : WireWays.SpeedBetween(place, home.Parent) > 0 ? RadioMailDefOf.PhobosRadio_ByWire : null;
 
     /// <summary>Whether what one of them sends is thrown away unread: then nobody sits down to write it.</summary>
     internal static bool Unwanted(MailSender sender) => sender.blocked || sender.Telling == MailTelling.Off;

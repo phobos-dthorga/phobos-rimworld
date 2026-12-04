@@ -51,6 +51,56 @@ public static class PowerLineDebugActions
         Say((way.Count - 1) + " tiles to " + town.LabelCap + ".");
     }
 
+    [DebugAction(DebugCategory.Name, "Power lines: one comes down and burns", allowedGameStates = AllowedGameStates.Playing)]
+    public static void Burn()
+    {
+        if (WorldComponent_PhobosPowerLines.Current is { } lines) Say(PowerLineDangers.DevBurn(lines));
+    }
+
+    [DebugAction(DebugCategory.Name, "Power lines: enemies cut one", allowedGameStates = AllowedGameStates.Playing)]
+    public static void Cut()
+    {
+        if (WorldComponent_PhobosPowerLines.Current is { } lines) Say(PowerLineDangers.DevCut(lines));
+    }
+
+    [DebugAction(DebugCategory.Name, "Power lines: enemies tap one", allowedGameStates = AllowedGameStates.Playing)]
+    public static void Tap()
+    {
+        if (WorldComponent_PhobosPowerLines.Current is not { } lines) return;
+        Say(PowerLineDangers.DevTap(lines));
+        lines.Settle();
+    }
+
+    [DebugAction(DebugCategory.Name, "Power lines: nobody has seen to them for 3 years", allowedGameStates = AllowedGameStates.Playing)]
+    public static void Age()
+    {
+        if (WorldComponent_PhobosPowerLines.Current is not { } lines) return;
+        foreach (PowerSpan span in lines.Spans) span.tendedTick = Find.TickManager.TicksGame - 3 * GenDate.TicksPerYear;
+        lines.Settle();
+        Say(lines.Spans.Count + " stretches are 3 years old.");
+    }
+
+    [DebugAction(DebugCategory.Name, "Power lines: a finished power place near home, with a line...", allowedGameStates = AllowedGameStates.Playing)]
+    public static void Station()
+    {
+        if (WorldComponent_PhobosPowerLines.Current is not { } lines || Find.AnyPlayerHomeMap is not { } home) return;
+        Find.WindowStack.Add(new FloatMenu(PowerStations.Kinds.Select(def => new FloatMenuOption(def.LabelCap, () => Station(lines, home, def))).ToList()));
+    }
+
+    static void Station(WorldComponent_PhobosPowerLines lines, Map home, WorldObjectDef def)
+    {
+        if (PowerStations.DevFound(def, home.Tile) is not { } station)
+        {
+            Say("No ground for one within 25 tiles.");
+            return;
+        }
+        if (LineRoutes.Between(home.Tile, station.Tile) is { } way) lines.Plan(way, PhobosPowerWireDef.All[0]);
+        LineWork.DevFinish(lines);
+        lines.Settle();
+        CameraJumper.TryJumpAndSelect(station);
+        Say(station.LabelCap + ", " + WorldMap.WorldPlaces.TilesApart(home.Tile, station.Tile).ToString("0") + " tiles away.");
+    }
+
     [DebugAction(DebugCategory.Name, "Power lines: every town pays what it owes", allowedGameStates = AllowedGameStates.Playing)]
     public static void Pay()
     {

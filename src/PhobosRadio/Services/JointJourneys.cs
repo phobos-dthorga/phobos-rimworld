@@ -73,7 +73,7 @@ public static class JointJourneys
     public static bool Workable(Settlement town)
     {
         if (!JointResearch.On || town.Faction is not { } faction || !Shares(faction)) return false;
-        if (!NoRadio(town) && (SatelliteMail.BySatellite && SettlementRadios.WorksSatellites(town) || Find.Maps.Any(map => map.IsPlayerHome && SatelliteMail.RadioWay(map, town) != null))) return true;
+        if (!NoRadio(town) && (SatelliteMail.BySatellite && SettlementRadios.WorksSatellites(town) || Find.Maps.Any(map => map.IsPlayerHome && (SatelliteMail.RadioWay(map, town) != null || WireWays.Joins(map, town))))) return true;
         if (nearTown.TryGet(town.ID, out bool near)) return near;
         near = Find.Maps.Any(map => map.IsPlayerHome && ByRoad(map, town));
         nearTown.Set(town.ID, near);

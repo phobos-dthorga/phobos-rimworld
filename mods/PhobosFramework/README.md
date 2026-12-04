@@ -7,7 +7,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.456.3, built 5 December 2026 for House D'thorga. **Partly tested in game:** the owner has seen the gas layer and supplied
+Version 0.457.0, built 5 December 2026 for House D'thorga. **Partly tested in game:** the owner has seen the gas layer and supplied
 oxygen working (5 November 2026) and a handful of vehicle features (listed at the end of each [vehicle chapter](../../docs/player-guide/vehicle-systems.md)).
 **Everything else, the health layer and most of the vehicle systems included, is not yet tested in game.**
 
@@ -75,7 +75,8 @@ oxygen working (5 November 2026) and a handful of vehicle features (listed at th
   D'thorga Medical ([triage](../../docs/player-guide/medical.md#triage)).
 - **Standby power**: idle buildings draw a tenth of their power and lights in empty rooms go dark ([standby
   power](../../docs/player-guide/getting-started.md#standby-power)).
-- **Power lines across the world map**: your power sent to another home, to far radar sites, and to towns that pay for it
+- **Power lines across the world map**: your power sent to another home, to far radar sites, and to towns that pay for it, and dams,
+  wind ridges, geothermal and solar fields to feed them
   ([power lines](../../docs/player-guide/power-lines.md)).
 - **The D'thorga tabs**: everything we build is in the Architect's **D'thorga** tab, in sub-tabs (Motor pool, Farming, Medical,
   Radio) as each mod adds them, and our research has its own tab
@@ -129,7 +130,10 @@ offers to restart). RimWorld saves only what you change.
 | General | Power on standby (under the one above) | How much of its full power an idle building draws: 0%, 5%, 10%, 20% or 30% | 10% |
 | General | Other factions can be asked to help with a breakdown | When something of yours is stuck, such as a gravship with no fuel or a vehicle with a destroyed engine, a friendly faction can be asked on a call to bring what it lacks, for goodwill, with the price shown first. Off: the offer does not appear; help on its way still comes | On |
 | General | A mechanic may land and work beside it (under the one above) | For more goodwill they can send somebody who lands near it, does the work and leaves. They can be shot at, losing what they came in costs more goodwill, and with enemies near you are warned and choose. Off: they only bring the parts | On |
-| General | Power lines wear, and storms bring them down | A power line on the world map can fall: seldom while it is new, more often each year nobody goes over it, where it rains much and under trees. Nothing goes through it until a caravan mends it. Off: no line falls by itself | On |
+| General | Power lines wear, and storms bring them down | A power line on the world map can fall: seldom while it is new, more often each year nobody goes over it, where it rains much and under trees. Nothing goes through it until a caravan mends it. Power places make less when nobody sees to them for long, and an old line hums on HF. Off: no line falls by itself | On |
+| General | Fallen power lines start fires | A live line that comes down in hot, dry country can burn: more of the line, the edge of a home it ends at, and goodwill with a town close by | Off |
+| General | Enemies cut power lines | A hostile town within 5 tiles cuts a line about once in 30 days, or pulls down a power place nobody guards | Off |
+| General | Enemies tap power lines | A hostile town takes part of what a line near it carries, and nobody tells you | Off |
 | General | Parts of working machines wear | The parts of a lime kiln, a hydrogen cell and the like wear as they work, catalysts age and the machine's adjustment drifts, for builders and researchers to see to. Off: none of it happens. Shown while a mod has such a machine | On |
 | General | How fast they wear (under the one above) | Slow (half), normal or fast (twice) | Normal |
 | General | Weather card | Where the small card with the days ahead stands: top right, top left beside the list of goods, the right edge, or off. Shown while a mod has a weather instrument (D'thorga Weather) | Top right |

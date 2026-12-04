@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.206.1, built 5 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.207.0, built 5 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -173,7 +173,7 @@ figures are here.
   **Two dangers are there if you want them, and off at first**: enemies who read plain reports, and letters that are not from whom they say ([the guide](../../docs/player-guide/radio.md#sealed-letters-false-ones-and-mailbags-from-01970)).
 - **A radar that sees over the horizon (0.200.0)**: two far sites, founded by caravans and fed by radioisotope generators, that see aircraft, pods and shuttles **17 to 100 tiles away** on one side and warn of drop and air raids **up to a day ahead**.
   **It sees nothing nearer than 17 tiles**, so it watches over a home best from behind it ([the guide](../../docs/player-guide/radio.md#seeing-over-the-horizon-from-02000)).
-  A [power line](../../docs/player-guide/power-lines.md) from home can run its sites.
+  A [power line](../../docs/player-guide/power-lines.md) from home can run its sites, and **carries data too (0.207.0)**: mail, and the radar's picture. Left alone for years, it hums on HF.
   **Its noise (0.202.0)**: let it send on any frequency and it sees its best, while HF buzzes with it far away. Friends complain, some send dots back, and rust makes it worse.
   **Its job (0.205.0)**: the air, or the HF bands. On the bands it shows which are truly open today, to whom and for how long, and your HF there is 3 dB better; **meanwhile it warns of no raids**.
 - **The far future (0.194.0)**, behind spacer research: a ring of antennas that beams at everyone, coils that lose nothing, a cooled preamplifier, microwave links on light, and **a small machine mind that keeps the radio watch while everyone sleeps**.

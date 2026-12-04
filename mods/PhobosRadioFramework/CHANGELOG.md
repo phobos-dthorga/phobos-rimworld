@@ -24,6 +24,19 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.207.0] - 2026-12-05 - Draft
+
+What a power line means to the radio. Needs D'thorga Framework 0.457.0. Not yet tested in game (rows 1691 to 1695 of the test pass). **No setting is new or changed.**
+
+### Added
+
+- **A power line carries data too**: 1,200 bits a second between its ends, whatever its length, with nothing to buy. Mail, a radar site's picture and the radar picture of another home go along it. No weather touches it but what brings the line down, no power need flow, and nobody overhears it. The ends are a home with a transformer, a radar site, a relay mast or post, and a town that takes your power.
+- **An old line hums on HF.** One that carries power and that nobody has seen to for half a year raises HF's noise at the places it ends at and passes: 3 dB more each year, 12 at most, worst on the lowest bands. The **HF bands** tab says so, and what stops it: a caravan that goes over the line.
+
+### Changed
+
+- **The over-the-horizon radar's sites are built by the Framework's shared part.** They look and cost the same, and a save's sites go on as they were.
+
 ## [0.206.1] - 2026-12-05 - Draft
 
 Texts put right, found by the new check of every text a player reads. Not yet tested in game. No setting is new, and nothing is saved.

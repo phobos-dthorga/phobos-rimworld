@@ -413,13 +413,14 @@ public class MapComponent_PhobosRadar : MapComponent
             List<CompRadar> sharing = picture.radars.Where(r => r.Working && r.HasDataLink).ToList();
             if (sharing.Count == 0) continue;
             here ??= FactionDoctors.StationEnds(map);
-            if (here.Count == 0) return linked;
             relays ??= RelayNodes.All().ToList();
             List<RelayNode> there = FactionDoctors.StationEnds(other);
-            var way = there.Count == 0 ? null : RelayNodes.BestChain(there, here, relays, leaseHolder: (this, "PhobosRadarDataLink"));
+            var way = there.Count == 0 || here.Count == 0 ? null : RelayNodes.BestChain(there, here, relays, leaseHolder: (this, "PhobosRadarDataLink"));
             bool reached = way != null;
             // Radio 0.132.0 (EM6): or a bounce off an object in orbit the two colonies share.
             if (!reached && RadioEme.Linked(other, map)) reached = true;
+            // Radio 0.207.0: or the power line between them.
+            if (!reached && WireWays.SpeedBetween(other.Parent, map.Parent) > 0) reached = true;
             if (!reached) continue;
             linked.AddRange(sharing);
             FarRadarPicture sent = before.FirstOrDefault(p => p.Home == other) ?? new FarRadarPicture(other);
@@ -446,8 +447,8 @@ public class MapComponent_PhobosRadar : MapComponent
     public int RefreshTicksOf(Map home) => home == map ? 0 : Far.FirstOrDefault(p => p.Home == home)?.RefreshTicks ?? 0;
 
     /// <summary>
-    /// A far picture's speed (Radio 0.173.0, DL45), while speeds follow the signal: the faster of the stations' own way, through its relays, and a way by
-    /// microwave. A bounce off something in orbit carries the plots alone. By the other choices the picture is live, as it was.
+    /// A far picture's speed (Radio 0.173.0, DL45), while speeds follow the signal: the fastest of the stations' own way, through its relays, a way by
+    /// microwave, and the power line between them. A bounce off something in orbit carries the plots alone. By the other choices the picture is live, as it was.
     /// </summary>
     private void SetSpeed(FarRadarPicture sent, (RelayRule.Chain chain, List<RelayNode> nodes)? way)
     {
@@ -458,7 +459,7 @@ public class MapComponent_PhobosRadar : MapComponent
         // Radio 0.174.0: and the stations' data modems, through relays that carry data, where those are faster than tones.
         double asData = DataWays.Between(sent.Home, map.Parent)?.Speed.There ?? 0;
         double beam = Backbone.Fastest(sent.Home.Parent, map.Parent)?.Worth ?? 0;
-        sent.Bps = Math.Max(Math.Max(byRadio, asData), beam);
+        sent.Bps = Math.Max(Math.Max(Math.Max(byRadio, asData), beam), WireWays.SpeedBetween(sent.Home.Parent, map.Parent));
         if (asData > byRadio && asData > beam && Seen.Wants("radio.radar-as-data"))
             Seen.Note("radio.radar-as-data", sent.Radars[0].parent, "to " + map.Parent.LabelCap, null,
                 new[] { new KeyValuePair<string, double>("bps", asData), new KeyValuePair<string, double>("tonesBps", byRadio) });

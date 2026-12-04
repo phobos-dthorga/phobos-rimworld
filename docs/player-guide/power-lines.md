@@ -84,15 +84,45 @@ for it. [Back to the guide](README.md).
 - **Go over a line before it falls**: a caravan standing on it has **Go over this line**. It costs nothing but time, and the line counts as new again.
 - **Take it down** in the window, then send a caravan: 60% of the metal comes back.
 
+### Dangers you can ask for
+
+Three settings beside it, all **off** until you turn them on:
+
+| Setting | What it does | What you can do |
+| --- | --- | --- |
+| **Fallen power lines start fires** | A live line that falls in hot, dry country may burn: up to 3 more tiles of it, a fire at the edge of a home it ends at, and 15 goodwill less with a town close by | Go over lines before the summer. Switch the transformer **off** on the worst days: a line that carries nothing starts no fire |
+| **Enemies cut power lines** | A hostile town within **5 tiles** cuts one about once in 30 days, or pulls down a power place nobody is at | Plan the line farther off. People on the spot keep them away |
+| **Enemies tap power lines** | They take 500 to 2,000 W, and **nobody tells you** | In the **Power lines** window, **Lost on the way** turns amber when the wire cannot explain it. **Go over this line** finds it |
+
+## Places that make power (from 0.457.0)
+
+**A place in the wilds that only makes power, for a line to take home.** Not yet tested in game.
+
+1. **Send a caravan there, stop it, and press Found a power place.** The menu has all four. One that cannot stand there says why, and for hot ground it says where the nearest is.
+2. **Read the window before you pay.** It says what the place would make **there**, on average over a year and at its best, and what each of the three parts takes.
+3. **Leave people there to build**, as a halted caravan. Bring more with **Hand over materials**. Later parts need **Construction 4 to 8**.
+4. **Plan a line** from the place's own button, and lay it. A home takes the power with a transformer set to **Takes power in**.
+
+| Place | Makes | Where | With Odyssey, better ground | Research |
+| --- | --- | --- | --- | --- |
+| **Dam** | Up to **12,000 W**, day and night. A creek makes a quarter of a huge river. Less in hard frost | A river in hills | Headwater, river confluence, valley, chasm | Watermill generator |
+| **Wind ridge** | Up to **10,000 W**, about a third of it on average. It changes every few hours | Hills or mountains beside flat land or water | Windy, cliffs, plateau | Electricity |
+| **Geothermal field** | **8,000 W**, always | Hot ground: about 1 tile in 100 | High geothermal activity, hot springs, lava | Geothermal power |
+| **Solar field** | Up to **10,000 W** at noon, nothing at night. Less in cloudy lands | Flat land | Sunny, dry lake, dunes | Solar panels |
+
+- **The wind ridge and the solar field make a third after their first part.** The other two make nothing until they are finished.
+- **Wind and sun want batteries at home.** A dam or hot ground does not.
+- **Nobody has to stay once it is finished.** After 30 days with no visit it makes less and less, down to two fifths. A caravan with **2 components** presses **Service it**. With the setting for wear off, it never needs to.
+
 ## The window
 
-Press **Power lines** at a transformer, at a home on the world map or at a caravan. It has your transformers, the towns to ask, every line with what goes in and what is lost on the way, the towns that take your power and those that would. **Show** moves the world map there.
+Press **Power lines** at a transformer, at a home on the world map or at a caravan. It has your transformers, the places that make power, the towns to ask, every line with what goes in and what is lost on the way, the towns that take your power and those that would. **Show** moves the world map there.
 
 On the world map a line that stands is drawn with its poles, a planned one broken and blue, a fallen one red, and one to be taken down orange.
 
 ## Other mods
 
-- **D'thorga Radio Framework**: the [over-the-horizon radar's sites](radio.md#seeing-over-the-horizon-from-02000) run on a line. Each takes what its own generators leave it short of.
+- **D'thorga Radio Framework**: the [over-the-horizon radar's sites](radio.md#seeing-over-the-horizon-from-02000) run on a line. Each takes what its own generators leave it short of. **The line carries data too** ([mail and radar pictures](radio.md#along-a-power-line-from-02070)), and **an old one hums on HF**.
 - **Vehicle Framework**: a convoy lays a line as a caravan on foot does, and its crews do the work.
 
 ## Tested in game

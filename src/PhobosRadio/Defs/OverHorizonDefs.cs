@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using Verse;
 
@@ -87,25 +88,12 @@ public enum RadarSiteRole
     Receiver,
 }
 
-/// <summary>One of the things a radar site is built by: what it takes, how long, and how it looks once it stands.</summary>
-public class RadarSiteStage
-{
-    [MustTranslate] public string label = "";
-    public List<ThingDefCountClass> cost = new();
-    /// <summary>Its work, in days of one person of middling skill at building.</summary>
-    public float personDays = 6f;
-    /// <summary>The Construction somebody there must have.</summary>
-    public int skill;
-    /// <summary>The site's picture on the world map once this stands.</summary>
-    [NoTranslate] public string picture = "";
-}
-
 /// <summary>What a kind of place on the world map is as a radar site (Radio 0.200.0). All authored.</summary>
 public class PhobosRadarSiteExtension : DefModExtension
 {
     public RadarSiteRole role;
     public ResearchProjectDef? research;
-    public List<RadarSiteStage> stages = new();
+    public List<SiteStage> stages = new();
     /// <summary>How many stages raiders cannot carry off: its foundations.</summary>
     public int stagesThatStay = 1;
     public int serviceComponents = 2;
@@ -122,8 +110,7 @@ public class PhobosRadarSiteExtension : DefModExtension
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
-        if (stages.Count == 0) yield return "a radar site needs stages";
-        if (stages.Exists(stage => stage.personDays <= 0f || stage.cost.Count == 0)) yield return "each stage of a radar site needs personDays above 0 and a cost";
+        foreach (string error in SiteStage.Errors(stages)) yield return error;
         if (leastWatts <= 0f || fullWatts < leastWatts) yield return "a radar site needs fullWatts of at least leastWatts, which is above 0";
     }
 }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Places on the world map built in stages (Framework 0.457.0): power places, and the radio's radar sites. -->
+  <PhobosSite_Lacks>Next, stage {NUMBER} of {ALL}, {STAGE}. Still to be brought: {MISSING}.</PhobosSite_Lacks>
+  <PhobosSite_NoPeople>Stage {NUMBER} of {ALL}, {STAGE}: {DONE} done. Nobody is here to build it.</PhobosSite_NoPeople>
+  <PhobosSite_NoSkill>Stage {NUMBER} of {ALL}, {STAGE}: nobody here has construction {SKILL}.</PhobosSite_NoSkill>
+  <PhobosSite_Building>Stage {NUMBER} of {ALL}, {STAGE}: {DONE} done.</PhobosSite_Building>
+  <PhobosSite_HandOver>Hand over materials</PhobosSite_HandOver>
+  <PhobosSite_HandOverDesc>Give the {SITE} what this caravan carries of what it still needs, for this stage and the next ones: {WANTS}.</PhobosSite_HandOverDesc>
+  <PhobosSite_HandOverNone>The caravan carries none of what it needs.</PhobosSite_HandOverNone>
+  <PhobosSite_HandedOver>Handed over to the {SITE}: {GOODS}.</PhobosSite_HandedOver>
+  <PhobosSite_FoundStage>{STAGE}: {COST}; {DAYS} days' work for one person; construction {SKILL} or better</PhobosSite_FoundStage>
+</LanguageData>

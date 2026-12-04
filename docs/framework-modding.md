@@ -1212,7 +1212,16 @@ float arrives = WorldComponent_PhobosPowerLines.Current?.At(Tile)?.Gets ?? 0f;
 </Phobos.Framework.PowerLines.PhobosPowerWireDef>
 ```
 
-**Every price, time, chance and goodwill** is in one Def, `PhobosFramework_PowerLineRules`: patch it. The voltage is `volts`.
+**Another power place** (0.457.0) is a `WorldObjectDef` with `<worldObjectClass>Phobos.Framework.PowerLines.WorldObject_PhobosPowerStation</worldObjectClass>` and a
+`Phobos.Framework.PowerLines.PhobosPowerStationExtension`: its `kind` (`Dam`, `Wind`, `Heat` or `Sun`), `research`, `fullWatts` and `stages`. Copy one from `Defs/Phobos/Framework/PowerStations.xml`. **Your landmark as
+good ground** is one line in a patch, by the defName of the tile's feature: `<li><feature>MyMod_Geysers</feature><share>1.25</share></li>` under `better`.
+
+**A place of your own that is built in stages**: `SiteBuild` (`Phobos.Framework.WorldMap`) keeps the stages, the goods, the work and the caravan's button. Make one with your Def's `List<SiteStage>` and a word that its
+saved keys begin with, call `Work` once an hour with whoever is there (`CaravanHands.At`) and `Finish` when it returns true, and `ExposeData` from your own.
+
+**Whether wire joins two places** (0.457.0): `WorldComponent_PhobosPowerLines.Current?.Joined(a, b)`, whether power flows or not.
+
+**Every price, time, chance and goodwill** of the lines is in one Def, `PhobosFramework_PowerLineRules`: patch it. The voltage is `volts`.
 
 **Whether a caravan stands or travels** is a question with two answers, as Vehicle Framework moves a convoy by a pather of its own. `CaravanTravel.Halted`, `UnderWay` and `SendTo` (`Phobos.Framework.WorldMap`) answer for both, and `CaravanHands.All` counts a convoy's crews, who sit in its vehicles.
 

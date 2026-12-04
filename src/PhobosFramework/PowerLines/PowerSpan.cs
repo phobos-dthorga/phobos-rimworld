@@ -24,6 +24,13 @@ public sealed class PowerSpan : IExposable
     /// <summary>When it was put up or last seen to.</summary>
     public int tendedTick;
 
+    /// <summary>Who takes power from it on the quiet, and how much they want, in watts (Framework 0.457.0, RP10).</summary>
+    public Faction? tappedBy;
+    public int tapWatts;
+
+    /// <summary>What they get now; written with <see cref="flow"/>, never saved.</summary>
+    public FlowUser? tap;
+
     /// <summary>What it carries now; written by <see cref="WorldComponent_PhobosPowerLines.Settle"/>, never saved.</summary>
     public FlowSpan? flow;
 
@@ -60,6 +67,8 @@ public sealed class PowerSpan : IExposable
         Scribe_Values.Look(ref down, "PhobosLineDown");
         Scribe_Values.Look(ref takeDown, "PhobosLineTakeDown");
         Scribe_Values.Look(ref tendedTick, "PhobosLineTended");
+        Scribe_References.Look(ref tappedBy, "PhobosLineTappedBy");
+        Scribe_Values.Look(ref tapWatts, "PhobosLineTapWatts");
     }
 }
 
@@ -97,7 +106,10 @@ public sealed record PowerRun(List<PowerSpan> Spans, PlanetTile From, PlanetTile
     public int Fallen => Spans.Count(static span => span.down);
     public double Ohms => Spans.Sum(static span => span.wire?.OhmsPerTile ?? 0);
     public float Into => (float)Spans.Select(static span => span.flow?.Flow ?? 0).DefaultIfEmpty(0).Max();
-    public float Lost => (float)Spans.Sum(static span => span.flow?.Lost ?? 0);
+    /// <summary>What the wire itself turns to heat.</summary>
+    public float Warms => (float)Spans.Sum(static span => span.flow?.Lost ?? 0);
+    /// <summary>What goes in and does not come out: the wire's own, and what somebody takes on the way.</summary>
+    public float Lost => Warms + (float)Spans.Sum(static span => span.tap?.Gets ?? 0);
 }
 
 /// <summary>
@@ -136,6 +148,6 @@ public static class PowerLinePlaces
     /// <summary>What stands at a tile, in words: a home, a town or another place by its name, or where it is.</summary>
     public static string Name(PlanetTile tile) =>
         Find.WorldObjects.ObjectsAt(tile).FirstOrDefault(static place => place is MapParent) is { } here ? here.LabelCap
-        : Find.WorldObjects.ObjectsAt(tile).FirstOrDefault(place => place is not Caravan && WantedAt(tile) > 0f) is { } far ? far.LabelCap
+        : Find.WorldObjects.ObjectsAt(tile).FirstOrDefault(place => place is WorldObject_PhobosPowerStation || place is not Caravan && WantedAt(tile) > 0f) is { } far ? far.LabelCap
         : WorldPlaces.Describe(tile).CapitalizeFirst();
 }

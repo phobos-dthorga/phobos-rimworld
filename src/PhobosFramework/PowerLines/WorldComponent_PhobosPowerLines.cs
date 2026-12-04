@@ -28,6 +28,8 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
 
     readonly HashSet<CompPhobosTransformer> transformers = new();
     readonly Dictionary<PlanetTile, PowerPlace> places = new();
+    List<WorldObject_PhobosPowerStation>? stations;
+    Dictionary<PlanetTile, int>? nets;
     bool changed = true;
 
     public WorldComponent_PhobosPowerLines(World world) : base(world) { }
@@ -50,8 +52,28 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
 
     public PowerSpan? Between(PlanetTile a, PlanetTile b) => spans.FirstOrDefault(span => span.Joins(a, b));
 
-    /// <summary>Whether a home has anything to do with lines: one stands or is planned, or a transformer is there to begin one.</summary>
-    public bool InUse => spans.Count > 0 || transformers.Count > 0;
+    /// <summary>The places that only make power (Framework 0.457.0).</summary>
+    public List<WorldObject_PhobosPowerStation> Stations => stations ??= Find.WorldObjects.AllWorldObjects.OfType<WorldObject_PhobosPowerStation>().Where(static station => !station.Destroyed).ToList();
+
+    /// <summary>Whether there is anything to do with lines: one stands or is planned, or a transformer or a power place is there to begin one.</summary>
+    public bool InUse => spans.Count > 0 || transformers.Count > 0 || Stations.Count > 0;
+
+    /// <summary>Whether standing wire joins two places (Framework 0.457.0, RP7). Power need not flow.</summary>
+    public bool Joined(PlanetTile a, PlanetTile b)
+    {
+        if (spans.Count == 0) return false;
+        nets ??= PowerLineLifeRule.Nets(spans.Where(static span => span.Live).Select(static span => (span.a, span.b)));
+        return nets.TryGetValue(a, out int one) && nets.TryGetValue(b, out int other) && one == other;
+    }
+
+    /// <summary>The years since anybody saw to the oldest stretch at a place that carries power now, and 0 where none does (Framework 0.457.0, RP8: an old line hums).</summary>
+    public float YearsUntendedAt(PlanetTile tile)
+    {
+        float years = 0f;
+        foreach (PowerSpan span in spans)
+            if (span.Touches(tile) && span.Live && span.flow is { Flow: > 0 }) years = Mathf.Max(years, span.YearsUntended);
+        return years;
+    }
 
     // ---- Changes ----
 
@@ -65,8 +87,16 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
     /// <summary>A stretch was put up, came down, was planned or taken away: drawn again too.</summary>
     public void LinesChanged()
     {
+        nets = null;
         Changed();
         foreach (PlanetLayer layer in spans.Select(static span => span.a.Layer).Append(Find.WorldGrid.Surface).Distinct()) Find.World.renderer.SetDirty<WorldDrawLayer_PhobosPowerLines>(layer);
+    }
+
+    /// <summary>A power place was founded, loaded or given up.</summary>
+    public void StationsChanged()
+    {
+        stations = null;
+        Changed();
     }
 
     public void Join(CompPhobosTransformer transformer)
@@ -122,12 +152,16 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
     public override void WorldComponentTick()
     {
         int now = Find.TickManager.TicksGame;
-        if (now % Step != 0 || spans.Count == 0 && contracts.Count == 0 && transformers.Count == 0) return;
+        if (now % Step != 0 || contracts.Count == 0 && !InUse) return;
         for (int i = jobs.Count - 1; i >= 0; i--) LineWork.Advance(this, jobs[i]);
         foreach (CompPhobosTransformer transformer in transformers)
             if (transformer.LookAtBatteries()) changed = true;
         bool hour = now % GenDate.TicksPerHour == 0;
-        if (hour && now % GenDate.TicksPerDay == 0) Weather();
+        if (hour && now % GenDate.TicksPerDay == 0)
+        {
+            Weather();
+            PowerLineDangers.Day(this);
+        }
         if (changed || hour) Settle();
         if (hour) PowerTowns.Hour(this);
     }
@@ -140,16 +174,21 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
             if (Rand.Chance((float)span.FallChance)) Fall(span);
     }
 
-    /// <summary>A stretch comes down: nothing goes through it until somebody mends it.</summary>
-    public void Fall(PowerSpan span)
+    /// <summary>A stretch comes down, by itself or cut by a town's people: nothing goes through it until somebody mends it. It may set the country alight (<see cref="PowerLineDangers"/>).</summary>
+    public void Fall(PowerSpan span, Settlement? cutBy = null, bool burns = false)
     {
         if (!span.Live) return;
+        bool carried = span.flow is { Flow: > 0 };
         span.down = true;
+        string? fire = PowerLineDangers.Burn(this, span, carried, certain: burns);
         LinesChanged();
         Settle();
-        Find.LetterStack.ReceiveLetter("PhobosLine_FellLabel".Translate(), "PhobosLine_Fell".Translate(WorldPlaces.Describe(span.a).Named("PLACE"),
-            LineText.Cost(PhobosPowerLineRulesDef.Current.mendCost).Named("COST")), LetterDefOf.NegativeEvent, new GlobalTargetInfo(span.a));
-        if (Seen.Wants("framework.power-line", null, "fell")) Seen.Note("framework.power-line", null, WorldPlaces.Describe(span.a), "fell");
+        NamedArgument place = WorldPlaces.Describe(span.a).Named("PLACE"), cost = LineText.Cost(PhobosPowerLineRulesDef.Current.mendCost).Named("COST");
+        string text = cutBy == null ? "PhobosLine_Fell".Translate(place, cost).Resolve() : "PhobosLine_Cut".Translate(place, cost, cutBy.LabelCap.Named("TOWN"), cutBy.Faction.Name.Named("FACTION")).Resolve();
+        Find.LetterStack.ReceiveLetter((fire != null ? "PhobosLine_FireLabel" : cutBy != null ? "PhobosLine_CutLabel" : "PhobosLine_FellLabel").Translate(), fire == null ? text : text + "\n\n" + fire,
+            LetterDefOf.NegativeEvent, new GlobalTargetInfo(span.a));
+        string how = cutBy == null ? "fell" : "cut";
+        if (Seen.Wants("framework.power-line", null, how)) Seen.Note("framework.power-line", null, WorldPlaces.Describe(span.a), how);
     }
 
     // ---- Who gets what ----
@@ -162,16 +201,18 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
         var number = new Dictionary<PlanetTile, int>();
         int Node(PlanetTile tile) => number.TryGetValue(tile, out int at) ? at : number[tile] = number.Count;
         var wires = new List<FlowSpan>();
+        var users = new List<FlowUser>();
         foreach (PowerSpan span in spans)
         {
-            span.flow = null;
+            (span.flow, span.tap) = (null, null);
             if (!span.Live || span.wire == null) continue;
             span.flow = new FlowSpan { A = Node(span.a), B = Node(span.b), Ohms = span.wire.OhmsPerTile };
             wires.Add(span.flow);
+            // Whoever hangs on the wire is served before anybody who was meant to be.
+            if (span.tappedBy != null && FrameworkMod.Settings.powerLinesTapped) users.Add(span.tap = new FlowUser { Node = span.flow.B, Wants = span.tapWatts, Rank = -1 });
         }
         List<CompPhobosTransformer> senders = transformers.Where(static transformer => transformer.Sends).ToList();
         places.Clear();
-        var users = new List<FlowUser>();
         foreach (PlanetTile tile in number.Keys.ToList())
         {
             // Towns that pay first, then far places, then homes: a home takes all it is set to take, and would leave nothing for the others.
@@ -184,8 +225,13 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
             if (home > 0f) users.Add(new FlowUser { Node = node, Wants = home, Rank = 2 });
             if (town + far + home > 0f || senders.Exists(sender => sender.Tile == tile)) places[tile] = new PowerPlace { Wants = town + far + home };
         }
+        // Places that only make power give first: what they make is there whether anybody takes it or not.
+        List<WorldObject_PhobosPowerStation> makers = Stations.Where(station => number.ContainsKey(station.Tile)).ToList();
+        foreach (WorldObject_PhobosPowerStation maker in makers)
+            if (!places.ContainsKey(maker.Tile)) places[maker.Tile] = new PowerPlace();
         List<FlowFeeder> Feeders(IEnumerable<CompPhobosTransformer> from) => from.Where(sender => number.ContainsKey(sender.Tile)).GroupBy(static sender => sender.Tile)
-            .Select(group => new FlowFeeder { Node = number[group.Key], Most = group.Sum(static sender => (double)sender.watts) }).ToList();
+            .Select(group => new FlowFeeder { Node = number[group.Key], Most = group.Sum(static sender => (double)sender.watts), Rank = 1 })
+            .Concat(makers.Select(maker => new FlowFeeder { Node = number[maker.Tile], Most = maker.Watts })).ToList();
 
         // A transformer its home cannot feed now still shows the home what it would draw, so that the home's own net switches it on again once there is enough; nothing is sent meanwhile.
         if (senders.Exists(static sender => !sender.PowerOn))
@@ -197,6 +243,12 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
         List<FlowFeeder> feeders = Feeders(senders.Where(static sender => sender.PowerOn));
         PowerFlowRule.Solve(wires, feeders, users, rules.volts);
         foreach (CompPhobosTransformer sender in senders.Where(static sender => sender.PowerOn)) sender.Draw(Share(feeders, sender, number));
+        foreach (WorldObject_PhobosPowerStation station in Stations)
+        {
+            station.sends = number.TryGetValue(station.Tile, out int at) ? (float)(feeders.FirstOrDefault(feeder => feeder.Node == at && feeder.Rank == 0)?.Sent ?? 0) : 0f;
+            string sends = station.Kind.kind + ".sends";
+            if (station.sends > 0f && Seen.Wants("framework.power-station", null, sends)) Seen.Note("framework.power-station", null, station.LabelCap + ", " + station.sends.ToString("0") + " W", sends);
+        }
         foreach (KeyValuePair<PlanetTile, PowerPlace> entry in places)
         {
             int node = number[entry.Key];
@@ -220,7 +272,7 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
     }
 
     static float Share(List<FlowFeeder> feeders, CompPhobosTransformer sender, Dictionary<PlanetTile, int> number) =>
-        number.TryGetValue(sender.Tile, out int node) && feeders.FirstOrDefault(feeder => feeder.Node == node) is { Most: > 0 } feeder ? (float)(feeder.Sent * sender.watts / feeder.Most) : 0f;
+        number.TryGetValue(sender.Tile, out int node) && feeders.FirstOrDefault(feeder => feeder.Node == node && feeder.Rank == 1) is { Most: > 0 } feeder ? (float)(feeder.Sent * sender.watts / feeder.Most) : 0f;
 
     void Note(List<FlowFeeder> feeders)
     {

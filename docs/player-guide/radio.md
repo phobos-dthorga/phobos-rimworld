@@ -1236,7 +1236,7 @@ colony's heart.
 | Electricity | **1,000 W at least, 3,600 W at its best** | **500 W** |
 | Room for generators | 12 | 6 |
 
-**The way home.** The receiver sends its picture by the fastest there is: **microwave** (dishes, as on a relay mast), then **data radio**, then the **HF set it has by itself**, for which home needs an HF station with the HF modem. On HF it hears a little less, and a new picture comes less often. The scope and the site say which it is. **With no way home**, the scope keeps what it last had for 12 hours.
+**The way home.** The receiver sends its picture by the fastest there is: **microwave** (dishes, as on a relay mast), then **data radio**, then a **power line** from home, then the **HF set it has by itself**, for which home needs an HF station with the HF modem. On HF it hears a little less, and a new picture comes less often. The scope and the site say which it is. **With no way home**, the scope keeps what it last had for 12 hours.
 
 **On the scope** a far contact is placed to about a tile, with no height, and says **(over the horizon)**.
 
@@ -1673,6 +1673,18 @@ Then you are asked whether to answer. **Answering may bring visitors some days l
 **Somebody at the station is sooner than the machine.** Give a colonist **Radio watch**. When a letter waits that they could send or fetch now, they sit down and work the mail: in the hour it is, and with a signal 3 dB weaker than the machine needs. They have a word about
 it in the radio log, and a small good mood for a day.
 
+#### Along a power line (from 0.207.0)
+
+**A [power line](power-lines.md) is a slow data link as well**, with nothing more to buy. Not yet tested in game.
+
+- **It joins its ends**: a home with a transformer, a radar site, a relay mast or post on its way, and a town that takes your power.
+- **1,200 bits a second**, whatever its length. A letter is there in seconds. A book takes far longer than by microwave, but it gets there.
+- **Nobody overhears it, and no weather stops it**, unless the line comes down. No power need flow.
+- **Mail takes it by itself** where it is the soonest way, and the postmark says **power line**.
+
+**An old line hums on HF.** One that carries power and that nobody has seen to for half a year spoils HF at every place it ends at or passes: 3 dB more each year, 12 at most, and worst on the lowest bands. The **HF bands**
+tab says so. Send a caravan along it with **Go over this line**, and it is silent again. With **Power lines wear, and storms bring them down** off, lines never hum.
+
 **Places that hold your mail** make a long way into shorter steps. A letter can go to a friendly town by day, wait there, and go on at night.
 
 | Who can hold it | What it needs |
@@ -1682,7 +1694,7 @@ it in the radio log, and a small good mood for a day.
 | A **relay mast** or a **relay post** | A **mailbox**: on its tile, a caravan presses **Fit mailbox** (25 steel, 3 components). It has no HF, and sends mail on by [microwave](#microwave-links-from-01520), [data radio](#how-fast-data-runs-from-01420) or [a satellite](#a-far-ground-station-from-01790) |
 
 - **Choose up to three** under **Places and hours**. The 24 boxes beside each are the hours of the day at your home: lit while HF reaches there, and with a taller bar the faster it is. **Pick one that is open when the others are not.**
-- **Nothing more to press.** Each letter takes the way that gets it there soonest, by HF, satellite, microwave or data radio, with three stops at most.
+- **Nothing more to press.** Each letter takes the way that gets it there soonest, by HF, satellite, microwave, data radio or a power line, with three stops at most.
 - **An echo** is an empty message that comes straight back. It tells you which way your mail goes and how long it takes. It is free: use it before you count on a way.
 - **The strip along the bottom** of the window shows each crossing: the signal on a falling picture, and the letter block by block. Click a line at its right to see one again.
 - **On the map**, HF is amber. A dotted line is a way that is still shut; point at it to see when it opens.

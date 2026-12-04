@@ -1,6 +1,6 @@
 # Power for far places: lines, towers and what feeds them (4 Dec 2026)
 
-**Status (5 Dec 2026):** **part 1 is built** (Framework 0.455.0 and Radio 0.206.0, [as built](#part-1-as-built)): RP1 to RP6, RP12 and the first half of RP9. Not yet tested in game: rows 1661 to 1677 of [the test pass](in-game-test-pass.md). **Part 2 is not built**: data on the wire, the hum on HF, fires, enemies who cut and tap, and the places that make power.
+**Status (5 Dec 2026):** **all of it is built.** [Part 1](#part-1-as-built) (Framework 0.455.0, Radio 0.206.0): RP1 to RP6, RP12 and the first half of RP9. [Part 2](#part-2-as-built) (Framework 0.457.0, Radio 0.207.0): RP7, RP8, the rest of RP9, RP10 and RP11. Not yet tested in game: rows 1661 to 1695 of [the test pass](in-game-test-pass.md).
 
 **Where it came from:** the owner, 4 Dec 2026, asked what powers that radar's two sites: "Perhaps we can use our RTG design? It might need a few, but yeah. Or alternatively (or even as well), we can design a remote power solution and transmission towers. We can look to that Outpost mod and its code for inspiration."
 
@@ -64,6 +64,49 @@ Framework 0.455.0 and Radio 0.206.0, 5 Dec 2026. **Everything here that is not m
 - **The game counts a home's power sources by the sign of a Def's figure.** A far home fed by a line alone would have had none, so the transformer's figure is below 0 and the line sets what it truly does.
 - **A transformer its home cannot feed must still show what it would draw**, or the home's net never switches it on again.
 - **A far user that asked too much of the wire starved a near one** in the first form of the sum. Hence the limit above, and a test.
+
+## Part 2 as built
+
+Framework 0.457.0 and Radio 0.207.0, 5 Dec 2026. **Everything here that is not marked [O] is the agent's choice, for the owner to revise.** The figures are in `PowerLines.xml` and `PowerStations.xml` (Framework) and in `Rules.xml` (Radio).
+
+### What lives along a line
+
+| Row | As built | Its figures [A] |
+| --- | --- | --- |
+| **RP7, data on the wire** | Standing wire joins its ends for data, whether power flows or not. Ends: a home with a transformer that is not broken down, a finished radar site, a relay mast or post that works, a town whose contract has begun. It is a way of its own for mail (**power line**, a straight yellow line on the mail's map), for a radar site's picture and for another home's radar picture. Nobody reads mail on it | 1,200 bit/s, whatever the length. Real signals on power lines ran at tens to hundreds of kHz, from a few tens of bits a second to 2 Mbit/s today [S] |
+| **RP8, the hum** | Every place the line ends at or passes has more noise on HF, if power flows and nobody has seen to that tile for long. The HF bands tab says which bands, how much, for how many years, and what stops it | Silent for half a year, then 3 dB a year, 12 dB at most. Whole up to 10 MHz, and half as much for each doubling above. Real line noise is also strongest on the lowest bands [S] |
+| **RP9, fire** | When a live stretch falls, a chance by the hottest hour of the coming day and by the land's rain. Up to 3 more stretches come down with burning poles. Where one ends at a home of ours, fire starts at that side of its map, if no rain falls. The people of a town near it think less of us. **Setting off at first** [O] | No fire below 25 °C, 60% at 42 °C in dry land, less with rain; 4 spots; 15 goodwill |
+| **RP10, cut** | A hostile town within reach cuts a stretch, or now and then pulls down a power place nobody is at. Never where a caravan or a map of ours is. **Off at first** [O] | 5 tiles; about once in 30 days for each town; a place 1 time in 5 |
+| **RP10, tap** | A hostile town takes power from a stretch that carries some, before anybody who was meant to have it. Nobody is told: the window shows the loss in the colour of a warning, with what the wire alone would lose. Going over or mending the tile finds it. **Off at first** [O] | 500 to 2,000 W; about once in 45 days for each town; one tap a people |
+
+### The places that make power
+
+| Place | Output | Where, in every game | Better ground, by defName | What it takes |
+| --- | --- | --- | --- | --- |
+| **Dam** | 12,000 W by the river (huge 1, large ¾, river ½, creek ¼) and the land's rain; two fifths in hard frost | A river in hills | Headwater, river confluence, valley, chasm | 200 wood, 850 steel, 14 components; 28 days of one person |
+| **Wind ridge** | 10,000 W at most, about a third on average | Hills or mountains beside flat land or water; small hills make three quarters | Windy, cliffs, plateau | 600 steel, 12 components; 16 days |
+| **Geothermal field** | 8,000 W, always | One tile in 100, by the planet itself | High geothermal activity, hot springs, lava crater, flow and lake | 900 steel, 20 components; 24 days |
+| **Solar field** | 10,000 W at noon, by the sun's height; less where much rain falls | Flat land | Sunny, dry lake, dunes | 660 steel, 18 components; 13 days |
+
+- **Each is built in three parts.** The wind ridge and the solar field make a third after the first and two thirds after the second. The other two make nothing until the last.
+- **A third on average is real**: good Australian wind farms make 30 to 35% of their best over a year [S].
+- **Hot ground is found by asking.** The caravan's menu says where the nearest lies, within 12 tiles. No survey was built: the menu does its work.
+- **Upkeep**: all it can for 30 days with nobody there, then less, down to two fifths after 150 days. Two components put it right. It goes with the setting for wear.
+- **What they make is used first**, before any home sends: it is there whether anybody takes it or not.
+- **The price is near what the same power costs in the game's own generators**, and a line is wanted on top. What you gain is ground you do not have at home.
+
+### In code
+
+- **`Rules/PowerStationRule`, `PowerLineLifeRule`** and Radio's **`Physics/LineHumRule`**: game-free, with tests.
+- **`WorldMap/SiteBuild`**: a place built in stages, taken out of the radar sites, which use it now with the same saved keys.
+- **`PowerLines/PowerStations`** says where and how much, `WorldObject_PhobosPowerStation` is the place, `PowerLineDangers` the fires and the enemies.
+- **Radio**: `WireWays` (who is joined, and how fast), `LineHum`, `LineHumView`.
+
+**Cost in play:** nothing with no line and no power place. A power place under work is looked at once a game hour. With the dangers on, each hostile town is held against each stretch once a day. The hum is read once in 250 ticks for each place asked about.
+
+### Pictures
+
+- **The four places, a picture for each part, and their four buttons are drawn by script** (`assets/phobos-framework/draw_power_places.py`), at no cost.
 
 ## What the outposts mod does
 
@@ -212,5 +255,9 @@ Nothing: the three questions of the Decisions page and eight cards [are answered
 | Victorian Government, [powerline bushfire safety programme, progress report 2012 to 2019](https://www.energy.vic.gov.au/__data/assets/pdf_file/0029/590564/Powerline-bushfire-safety-program-Progress-report-2012-19.pdf): 30,000 km | As a search summary |
 | Olex, [aerial catalogue](https://media.mmem.com.au/Datasheets/Olex/Olex_Aerial.pdf): galvanised steel conductor 3/2.75, 11 ohms a kilometre at 20 °C | **Read, 5 Dec 2026** |
 | That one such line in central Queensland supplies about 100 kW and may run more than 300 km | As a search summary, 5 Dec 2026; used for nothing |
+
+| ABB Review, [power line carrier](https://library.e.abb.com/public/e592d40970c750a8c12571930041e152/50-53%202M633_ENG72dpi.pdf), and Siemens, [PowerLink IP](https://www.siemens.com/en-gb/products/smart-communications/powerline-carrier-powerlink-ip/): signals on power lines at about 40 to 500 kHz, today up to 2 Mbit/s | As search summaries, 5 Dec 2026 |
+| Thompson, [QST](https://www.arrl.org/files/file/RFI/Thompson%20Noise.pdf), and Foerster, [QST, Feb 2015](https://www.arrl.org/files/file/RFI/FOESTER.PDF), on noise from power lines | As search summaries, 5 Dec 2026 |
+| [Wind power in Australia](https://www.wikipedia.org/wiki/Wind_power_in_Australia) and [Geoscience Australia](https://www.ga.gov.au/bigobj/GA17056.pdf): 30 to 35% over a year | As search summaries, 5 Dec 2026 |
 
 **Each figure marked [S] or [unverified] is read at a source before the row that uses it is built.** The wire's resistance was.

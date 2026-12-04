@@ -82,6 +82,8 @@ public class ITab_RadioHfBands : StationTab
                 y = Board(page, width, y);
                 // Radio 0.202.0: a radar that is heard on these bands, and whose it is.
                 y = RadarNoiseView.Panel(station, page.Bands, width, y);
+                // Radio 0.207.0: an old power line that hums here.
+                y = LineHumView.Panel(station, page.Bands, width, y);
                 y = Day(station.Map, page, width, y);
                 // Radio 0.205.0: what a radar hears of the same bands today.
                 y = RadarBandsView.Panel(station.Map, width, y);
@@ -219,7 +221,7 @@ public class ITab_RadioHfBands : StationTab
         if (!plain && !double.IsNaN(band.Outlook.NoiseDbm))
             tip.Append("\n\n").Append("PhobosRadioHf_TipNoise".Translate(StationPanel.ReadingText(SMeter.Read(band.Outlook.NoiseDbm, band.Band.centreMHz)).Named("READING"),
                 band.Outlook.NoiseDbm.ToString("0").Named("NOISE"), (band.Outlook.BandwidthHz / 1000.0).ToString("0.#").Named("KHZ")).Resolve());
-        TooltipHandler.TipRegion(rect, tip + RadarNoiseView.Tip(band.Radar));
+        TooltipHandler.TipRegion(rect, tip + RadarNoiseView.Tip(band.Radar) + LineHumView.Tip(band.HumDb));
     }
 
     private static string CellTip(BandDef band, HfForecast.Reach reach)

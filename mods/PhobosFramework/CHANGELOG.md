@@ -20,6 +20,24 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.457.0] - 2026-12-05 - Draft
+
+Power lines across the world map: the second of two parts, on the owner's word. Every price, output, distance and chance is authored by the agent, for the owner to revise. Not yet tested in game (rows 1678 to 1690 of the test pass). **Three settings are new, all off to start**, on the General page under **Power lines**: **Fallen power lines start fires**, **Enemies cut power lines** and **Enemies tap power lines**. **Power lines wear, and storms bring them down** now also covers power places and the hum on distant radio.
+
+### Added
+
+- **Four places that only make power**, founded by a caravan and built in three parts: a **dam** on a river in hills (up to 12,000 W, steady), a **wind ridge** (up to 10,000 W, a third of it on average), a **geothermal field** (8,000 W, always, where the ground is hot) and a **solar field** (up to 10,000 W at noon). A power line takes what they make. Before anything is paid, the caravan is told what it would make there over a year, and what each part takes.
+- **The land decides where.** Rivers, hills and flat land of the base game are enough for all four. With Odyssey, landmarks such as a windy place, a valley or a lava field are better ground. Where one cannot stand, the menu says why, and for hot ground where the nearest is.
+- **They want a visit now and then.** One that nobody sees to for a month makes less and less, down to two fifths. A caravan with two components puts it right.
+- **Fallen lines that start fires**, with a setting. In hot dry country a live wire on the ground burns more of the line, comes into a home it ends at, and angers a town close by. A line that carries nothing starts no fire.
+- **Enemies who cut lines**, with a setting: a hostile town within 5 tiles, about once in 30 days. Now and then they pull down a power place that nobody guards instead.
+- **Enemies who tap lines**, with a setting: they take part of what it carries, and nobody tells you. The window shows that the line loses more than its wire should, until a caravan goes over it.
+- **Five dev actions** to try all of it quickly.
+
+### For modders
+
+- **A place built in stages on the world map** from what caravans bring is now a shared part, which the Radio Framework's radar sites use too. Another power place is XML alone. See docs/framework-modding.md.
+
 ## [0.456.3] - 2026-12-05 - Draft
 
 Texts put right, found by the new check of every text a player reads. Not yet tested in game. No setting is new, and nothing is saved.

@@ -2,7 +2,13 @@
 <LanguageData>
   <!-- Power lines across the world map (Framework 0.455.0). A "stretch" is the line from one tile to the next. -->
   <PhobosFramework_SettingPowerLinesWear>Power lines wear, and storms bring them down</PhobosFramework_SettingPowerLinesWear>
-  <PhobosFramework_SettingPowerLinesWearDesc>A power line on the world map can fall: seldom while it is new, more often each year nobody goes over it, where it rains much and under trees. Nothing goes through it until a caravan mends it. Off: no line falls by itself. One that is down stays down until it is mended.</PhobosFramework_SettingPowerLinesWearDesc>
+  <PhobosFramework_SettingPowerLinesWearDesc>A power line on the world map can fall: seldom while it is new, more often each year nobody goes over it, where it rains much and under trees. Nothing goes through it until a caravan mends it. A dam or another power place makes less when nobody sees to it for long, and an old line can spoil distant radio near it.\n\nOff: no line falls by itself, and none of the rest happens. A line that is down stays down until it is mended.</PhobosFramework_SettingPowerLinesWearDesc>
+  <PhobosFramework_SettingPowerLinesBurn>Fallen power lines start fires</PhobosFramework_SettingPowerLinesBurn>
+  <PhobosFramework_SettingPowerLinesBurnDesc>A line that comes down in hot, dry country while it carries power can set it alight. More of the line burns, a fire comes into a home of yours that it ends at, and a town close by holds it against you. A line that carries nothing starts no fire, so you can switch one off on the worst days.</PhobosFramework_SettingPowerLinesBurnDesc>
+  <PhobosFramework_SettingPowerLinesCut>Enemies cut power lines</PhobosFramework_SettingPowerLinesCut>
+  <PhobosFramework_SettingPowerLinesCutDesc>A hostile town cuts a power line of yours that passes close to it, about once in thirty days, or pulls down a dam or another power place that nobody guards. They leave alone what your people stand beside.</PhobosFramework_SettingPowerLinesCutDesc>
+  <PhobosFramework_SettingPowerLinesTapped>Enemies tap power lines</PhobosFramework_SettingPowerLinesTapped>
+  <PhobosFramework_SettingPowerLinesTappedDesc>A hostile town may hang a wire of its own on a power line of yours close to it, and take part of what it carries. Nobody tells you. The line loses more than it should, which "Power lines" shows, until a caravan goes over it and takes the wire off.</PhobosFramework_SettingPowerLinesTappedDesc>
 
   <PhobosLine_Watts>{WATTS} W</PhobosLine_Watts>
   <PhobosLine_PerDay>{SILVER} silver a day</PhobosLine_PerDay>
@@ -72,6 +78,15 @@
   <PhobosLine_JobTakeDown>Taking a power line down: this tile {SHARE} done, {LEFT} to go.</PhobosLine_JobTakeDown>
   <PhobosLine_FellLabel>Power line down</PhobosLine_FellLabel>
   <PhobosLine_Fell>A power line has come down {PLACE}. Nothing goes through it until it is mended.\n\nSend a caravan with {COST}, select it on the world map and choose "Mend fallen lines".</PhobosLine_Fell>
+  <PhobosLine_CutLabel>Power line cut</PhobosLine_CutLabel>
+  <PhobosLine_Cut>People from {TOWN} ({FACTION}) have cut your power line {PLACE}. Nothing goes through it until it is mended.\n\nSend a caravan with {COST}, select it on the world map and choose "Mend fallen lines". A line that keeps farther from them is left alone.</PhobosLine_Cut>
+  <PhobosLine_FireLabel>Power line fire</PhobosLine_FireLabel>
+  <PhobosLine_Fire>It was live when it came down, and the dry country has caught fire. Tiles of line brought down: {COUNT}.</PhobosLine_Fire>
+  <PhobosLine_FireHome>The fire has reached {HOME}.</PhobosLine_FireHome>
+  <PhobosLine_FireRained>At {HOME} the rain put it out.</PhobosLine_FireRained>
+  <PhobosLine_FireTown>{TOWN} has had to fight it, and knows whose wire it was. Goodwill with {FACTION}: {GOODWILL}.</PhobosLine_FireTown>
+  <PhobosLine_TapFoundLabel>Somebody took your power</PhobosLine_TapFoundLabel>
+  <PhobosLine_TapFound>A wire that is not yours hung on the line {PLACE}: people of {FACTION} have been taking up to {WATTS}. It is off now.\n\nThey may try again, as long as the line passes close to them.</PhobosLine_TapFound>
 
   <!-- Towns. -->
   <PhobosLine_NobodyThere>Nobody there speaks for the place.</PhobosLine_NobodyThere>
@@ -114,7 +129,7 @@
   <PhobosLine_Ask>Ask ({SILVER} silver)</PhobosLine_Ask>
   <PhobosLine_AskTip>Ask {TOWN} to let the line pass, for good. Built without asking, it costs {GOODWILL} goodwill once.</PhobosLine_AskTip>
   <PhobosLine_SectionLines>Lines</PhobosLine_SectionLines>
-  <PhobosLine_NoLines>None yet. Plan one from a transformer, a home on the world map or a caravan.</PhobosLine_NoLines>
+  <PhobosLine_NoLines>None yet. Plan one from a transformer, a home or a power place on the world map, or a caravan.</PhobosLine_NoLines>
   <PhobosLine_RunTitle>{FROM} to {TO}</PhobosLine_RunTitle>
   <PhobosLine_RunPlanned>planned</PhobosLine_RunPlanned>
   <PhobosLine_RunFallen>fallen in {COUNT} place(s)</PhobosLine_RunFallen>
@@ -128,6 +143,7 @@
   <PhobosLine_TileIntoTip>What goes into the line at its sending end now.</PhobosLine_TileIntoTip>
   <PhobosLine_TileLost>Lost on the way</PhobosLine_TileLost>
   <PhobosLine_TileLostTip>What only warms the wire. Twice the power loses about four times as much, and twice the distance twice as much.\n\nIts oldest tile was last seen to {YEARS} years ago.</PhobosLine_TileLostTip>
+  <PhobosLine_TileLostOdd>The wire itself loses only {WARMS}. Something else on this line takes the rest. A caravan that goes over it will find out.</PhobosLine_TileLostOdd>
   <PhobosLine_TileNeeds>Still takes</PhobosLine_TileNeeds>
   <PhobosLine_TileNeedsTip>What a caravan must carry to lay all of it. It can also be laid a piece at a time.</PhobosLine_TileNeedsTip>
   <PhobosLine_Drop>Drop the plan</PhobosLine_Drop>
@@ -138,6 +154,9 @@
   <PhobosLine_KeepLineTip>It is not to be taken down after all.</PhobosLine_KeepLineTip>
   <PhobosLine_Show>Show</PhobosLine_Show>
   <PhobosLine_ShowTip>Show it on the world map.</PhobosLine_ShowTip>
+  <PhobosLine_SectionStations>Places that make power</PhobosLine_SectionStations>
+  <PhobosLine_StationMakes>makes {WATTS} now, and the line takes {SENT}</PhobosLine_StationMakes>
+  <PhobosLine_StationBuilding>being built: part {NUMBER} of {ALL}</PhobosLine_StationBuilding>
   <PhobosLine_SectionContracts>Towns that take your power</PhobosLine_SectionContracts>
   <PhobosLine_ContractTitle>{TOWN} ({FACTION})</PhobosLine_ContractTitle>
   <PhobosLine_ContractWaits>waits for the line</PhobosLine_ContractWaits>

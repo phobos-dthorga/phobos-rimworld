@@ -83,7 +83,7 @@
   <WorldObjectDef ParentName="PhobosRadio_RadarSiteBase">
     <defName>PhobosRadio_RadarReceiver</defName>
     <label>radar receiver</label>
-    <description>The half of an over-the-horizon radar that listens: a very long line of small paired masts. It hears the sender's beam come back off the sky, works out what flew there, and sends the picture home by microwave, by data radio or by HF. It looks one way, chosen when it is founded.</description>
+    <description>The half of an over-the-horizon radar that listens: a very long line of small paired masts. It hears the sender's beam come back off the sky, works out what flew there, and sends the picture home by microwave, by data radio, along a power line or by HF. It looks one way, chosen when it is founded.</description>
     <expandingIconTexture>Phobos/Radio/World/RadarReceiver1</expandingIconTexture>
     <modExtensions>
       <li Class="Phobos.Radio.PhobosRadarSiteExtension">

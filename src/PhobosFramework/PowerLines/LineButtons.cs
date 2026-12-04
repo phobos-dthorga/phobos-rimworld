@@ -18,7 +18,9 @@ public class WorldObjectComp_PhobosPowerLines : WorldObjectComp
 {
     public override IEnumerable<Gizmo> GetGizmos()
     {
-        if (parent.Faction != Faction.OfPlayer || WorldComponent_PhobosPowerLines.Current is not { InUse: true } lines || Find.WorldSelector.SingleSelectedObject != parent) yield break;
+        if (parent.Faction != Faction.OfPlayer || Find.WorldSelector.SingleSelectedObject != parent) yield break;
+        if (parent is Caravan { IsPlayerControlled: true } founder && PowerStations.Offered) yield return PowerStationFounding.Button(founder);
+        if (WorldComponent_PhobosPowerLines.Current is not { InUse: true } lines) yield break;
         if (parent is Caravan caravan)
         {
             foreach (Gizmo gizmo in LineButtons.ForCaravan(lines, caravan)) yield return gizmo;
@@ -130,6 +132,42 @@ public static class LineButtons
         float share = lines.Between(job.a, job.b) is { } span ? Mathf.Clamp01(job.done / LineWork.HoursOf(job.kind, span)) : 0f;
         return ("PhobosLine_Job" + job.kind).Translate(share.ToStringPercent().Named("SHARE"), lines.Spans.Count(one => LineWork.Wants(job, one)).Named("LEFT")).Resolve();
     }
+}
+
+/// <summary>
+/// Founding a place that only makes power, as the player does it (Framework 0.457.0, RP11): which, what it would make here and what it takes, before anything is paid. <see cref="PowerStations"/> decides.
+/// </summary>
+public static class PowerStationFounding
+{
+    public static Command_Action Button(Caravan caravan)
+    {
+        var command = new Command_Action
+        {
+            defaultLabel = "PhobosPowerStation_Found".Translate(),
+            defaultDesc = "PhobosPowerStation_FoundDesc".Translate(),
+            icon = LineTextures.Found,
+            action = () => Find.WindowStack.Add(new FloatMenu(PowerStations.Kinds.Select(def => Option(caravan, def)).ToList())),
+        };
+        if (!CaravanTravel.Halted(caravan)) command.Disable("PhobosPowerStation_Moving".Translate());
+        return command;
+    }
+
+    static FloatMenuOption Option(Caravan caravan, WorldObjectDef def) => PowerStations.FoundRefusal(caravan, def) is { } why ? new FloatMenuOption(def.LabelCap + ": " + why, null)
+        : new FloatMenuOption(def.LabelCap + " (" + def.GetModExtension<PhobosPowerStationExtension>().stages[0].CostText + ")", () => Confirm(caravan, def));
+
+    static void Confirm(Caravan caravan, WorldObjectDef def)
+    {
+        var kind = def.GetModExtension<PhobosPowerStationExtension>();
+        string text = "PhobosPowerStation_FoundConfirm".Translate(def.label.Named("KIND"), caravan.LabelCap.Named("CARAVAN")).Resolve()
+            + "\n\n" + "PhobosPowerStation_FoundMakes".Translate(LineText.Watts(Round(PowerStations.Average(kind, caravan.Tile))).Named("AVERAGE"),
+                LineText.Watts(Round(PowerStations.Most(kind, caravan.Tile))).Named("MOST")).Resolve()
+            + (Find.WorldGrid[caravan.Tile] is { } land && kind.BetterAt(land).Label is { } good ? " " + "PhobosPowerStation_FoundGood".Translate(good.Named("FEATURE")).Resolve() : "")
+            + "\n\n" + "PhobosPowerStation_FoundStages".Translate().Resolve() + SiteBuild.StagesText(kind.stages)
+            + "\n\n" + "PhobosPowerStation_FoundLine".Translate().Resolve();
+        Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(text, () => PowerStations.Found(caravan, def)));
+    }
+
+    static float Round(float watts) => Mathf.Round(watts / 100f) * 100f;
 }
 
 /// <summary>

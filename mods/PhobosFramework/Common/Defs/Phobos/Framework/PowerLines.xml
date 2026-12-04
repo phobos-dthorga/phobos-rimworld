@@ -51,6 +51,21 @@
     <sendDays>15</sendDays>
     <sendLeastSilver>100</sendLeastSilver>
     <thanksGoodwill>2</thanksGoodwill>
+    <!-- A live wire that falls in dry country (Framework 0.457.0; RP9), with its setting on. -->
+    <fireNoneBelowC>25</fireNoneBelowC>
+    <fireMostAtC>42</fireMostAtC>
+    <fireMostChance>0.6</fireMostChance>
+    <firePoles>3</firePoles>
+    <firePoleChance>0.5</firePoleChance>
+    <fireSpots>4</fireSpots>
+    <fireSize>0.6</fireSize>
+    <fireGoodwill>-15</fireGoodwill>
+    <!-- Enemies who cut and tap (Framework 0.457.0; RP10), with their settings on: for each hostile town within so many tiles, in days on average. -->
+    <enemyTiles>5</enemyTiles>
+    <cutEveryDays>30</cutEveryDays>
+    <tapEveryDays>45</tapEveryDays>
+    <wreckRatherThanCut>0.2</wreckRatherThanCut>
+    <tapWatts>500~2000</tapWatts>
   </Phobos.Framework.PowerLines.PhobosPowerLineRulesDef>
 
   <Phobos.Framework.PowerLines.PhobosPowerWireDef>
@@ -87,6 +102,10 @@
   <HistoryEventDef>
     <defName>PhobosFramework_PowerSteady</defName>
     <label>steady power supplied</label>
+  </HistoryEventDef>
+  <HistoryEventDef>
+    <defName>PhobosFramework_PowerLineFire</defName>
+    <label>fire from a fallen power line</label>
   </HistoryEventDef>
 
   <!-- A line's end at home. basePowerConsumption is below 0 so that the game counts a home's net as having a source where this is its only one; what it draws or gives is set by the line. -->

@@ -121,7 +121,7 @@ public static class RadioMail
     {
         JointWay.Road => RadioMailDefOf.PhobosRadio_ByHand,
         JointWay.Voice => RadioMailDefOf.PhobosRadio_ByVoice,
-        _ => SatelliteMail.RadioWay(home, town) != null ? RadioMailDefOf.PhobosRadio_ByDataRadio : RadioMailDefOf.PhobosRadio_BySatellite,
+        _ => SatelliteMail.RadioWay(home, town) != null ? RadioMailDefOf.PhobosRadio_ByDataRadio : WireWays.Joins(home, town) ? RadioMailDefOf.PhobosRadio_ByWire : RadioMailDefOf.PhobosRadio_BySatellite,
     };
 
     static string OfferData(JointPartner partner) => partner.id + ":" + (partner.ask?.until ?? 0);
@@ -219,6 +219,7 @@ public static class RadioMailDefOf
     public static PhobosMailWayDef PhobosRadio_ByMicrowave = null!;
     public static PhobosMailWayDef PhobosRadio_ByDataRadio = null!;
     public static PhobosMailWayDef PhobosRadio_ByHF = null!;
+    public static PhobosMailWayDef PhobosRadio_ByWire = null!;
     public static PhobosMailWayDef PhobosRadio_ByVoice = null!;
     public static PhobosMailWayDef PhobosRadio_ByHand = null!;
 

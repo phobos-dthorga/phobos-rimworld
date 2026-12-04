@@ -20,6 +20,8 @@ public sealed class FlowFeeder
 {
     public int Node;
     public double Most;
+    /// <summary>The lowest are asked first, however far they are (Framework 0.457.0): a place that only makes power, before a home that must burn or save for it.</summary>
+    public int Rank;
     /// <summary>What it sends.</summary>
     public double Sent;
 }
@@ -37,7 +39,7 @@ public sealed class FlowUser
 
 /// <summary>
 /// Who gets what on a network of lines (Framework 0.455.0; docs/development/remote-power.md, RP3). Each user is fed from the nearest feeder that has power left, "near" being the least ohms; the
-/// rest of what it wants comes from the next nearest. Branches share their wire, so what one user draws makes the others' losses larger. Where two feeders use the same stretch, each feeder's loss on
+/// rest of what it wants comes from the next nearest. Feeders of a lower rank come before all others. Branches share their wire, so what one user draws makes the others' losses larger. Where two feeders use the same stretch, each feeder's loss on
 /// it is worked out for itself (a simplification). Game-free.
 /// <para>Cost: one shortest-way search for each feeder, and some twenty walks over its tree for each rank of users that does not get all it wants. A hundred stretches take well under a
 /// millisecond.</para>
@@ -88,7 +90,8 @@ public static class PowerFlowRule
                     if (user.Wants - user.Gets < 0.5) continue;
                     Tree? nearest = null;
                     foreach (Tree tree in trees)
-                        if (!tree.Full && !asked.Contains((user, tree)) && tree.Ohms.TryGetValue(user.Node, out double ohms) && (nearest == null || ohms < nearest.Ohms[user.Node])) nearest = tree;
+                        if (!tree.Full && !asked.Contains((user, tree)) && tree.Ohms.TryGetValue(user.Node, out double ohms)
+                            && (nearest == null || (tree.Feeder.Rank, ohms).CompareTo((nearest.Feeder.Rank, nearest.Ohms[user.Node])) < 0)) nearest = tree;
                     if (nearest == null) continue;
                     if (!asking.TryGetValue(nearest, out List<FlowUser>? list)) asking[nearest] = list = new List<FlowUser>();
                     list.Add(user);

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Items;
 using Phobos.Framework.Power;
+using Phobos.Framework.PowerLines;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.UI;
 using RimWorld;
@@ -25,10 +26,6 @@ public static class RadarSites
     /// <summary>Whether a caravan is offered to found one at all.</summary>
     public static bool Offered => Kinds.Exists(static def => def.GetModExtension<PhobosRadarSiteExtension>().research is not { IsFinished: false });
 
-    public static string CostText(RadarSiteStage stage) => stage.cost.Select(static cost => cost.count + " " + cost.thingDef.label).ToCommaList(useAnd: true);
-
-    public static IEnumerable<Thing> Carried(Caravan caravan, ThingDef what) => CaravanInventoryUtility.AllInventoryItems(caravan).Where(thing => thing.def == what);
-
     static string Count(float tiles) => tiles.ToString("0.#");
 
     // ---- Founding ----
@@ -40,13 +37,13 @@ public static class RadarSites
         if (site.research is { IsFinished: false } research) return "PhobosRadarSite_Research".Translate(research.LabelCap.Named("PROJECT")).Resolve();
         if (!CaravanTravel.Halted(caravan)) return "PhobosRadarSite_Moving".Translate().Resolve();
         if (TileRefusal(caravan.Tile) is { } why) return why;
-        RadarSiteStage first = site.stages[0];
-        return first.cost.Any(cost => Stacks.Count(Carried(caravan, cost.thingDef)) < cost.count) ? "PhobosRadarSite_Short".Translate(CostText(first).Named("COST")).Resolve() : null;
+        SiteStage first = site.stages[0];
+        return SiteBuild.CanPay(caravan, first) ? null : "PhobosRadarSite_Short".Translate(first.CostText.Named("COST")).Resolve();
     }
 
     static string? TileRefusal(PlanetTile tile) =>
         !WorldPlaces.OnSurface(tile) || Find.WorldGrid[tile] is { WaterCovered: true } or { hilliness: Hilliness.Mountainous or Hilliness.Impassable } ? "PhobosRadarSite_Land".Translate().Resolve()
-        : Find.WorldObjects.ObjectsAt(tile).Any(static here => here is MapParent or WorldObject_PhobosRelayMast) ? "PhobosRadarSite_Taken".Translate().Resolve() : null;
+        : Find.WorldObjects.ObjectsAt(tile).Any(static here => here is MapParent or WorldObject_PhobosRelayMast or WorldObject_PhobosPowerStation) ? "PhobosRadarSite_Taken".Translate().Resolve() : null;
 
     /// <summary>What to know before paying, where the other half is missing or stands wrongly; null when the two would work together.</summary>
     public static string? FoundWarning(PlanetTile tile, WorldObjectDef kind)
@@ -74,7 +71,7 @@ public static class RadarSites
             Messages.Message(why, caravan, MessageTypeDefOf.RejectInput, historical: false);
             return;
         }
-        foreach (ThingDefCountClass cost in kind.GetModExtension<PhobosRadarSiteExtension>().stages[0].cost) Stacks.Spend(Carried(caravan, cost.thingDef), cost.count);
+        SiteBuild.PayFirst(caravan, kind.GetModExtension<PhobosRadarSiteExtension>().stages[0]);
         WorldObject_PhobosRadarSite site = WorldObject_PhobosRadarSite.Found(kind, caravan.Tile, facing);
         Messages.Message("PhobosRadarSite_Founded".Translate(caravan.LabelCap.Named("CARAVAN"), site.Label.Named("SITE")), site, MessageTypeDefOf.TaskCompletion, historical: false);
         if (Seen.Wants("radio.radar-site", null, site.Role + ".founded")) Seen.Note("radio.radar-site", null, site.LabelCap, site.Role + ".founded");
@@ -188,23 +185,7 @@ public static class RadarSites
 
     public static IEnumerable<Gizmo> ForCaravan(Caravan caravan, WorldObject_PhobosRadarSite site)
     {
-        if (site.Wanting(nextStageOnly: false).Any())
-        {
-            var give = new Command_Action
-            {
-                defaultLabel = "PhobosRadarSite_HandOver".Translate(),
-                defaultDesc = "PhobosRadarSite_HandOverDesc".Translate(site.Label.Named("SITE"),
-                    site.Wanting(nextStageOnly: false).Select(static want => want.count + " " + want.thingDef.label).ToCommaList(useAnd: true).Named("WANTS")),
-                icon = RadarSiteTextures.HandOver,
-                action = () =>
-                {
-                    if (site.HandOver(caravan) is { } gave)
-                        Messages.Message("PhobosRadarSite_HandedOver".Translate(gave.Named("GOODS"), site.Label.Named("SITE")), site, MessageTypeDefOf.TaskCompletion, historical: false);
-                },
-            };
-            if (!site.Wanting(nextStageOnly: false).Any(want => Carried(caravan, want.thingDef).Any())) give.Disable("PhobosRadarSite_HandOverNone".Translate());
-            yield return give;
-        }
+        if (site.Build.HandOverButton(caravan, site, RadarSiteTextures.HandOver) is { } give) yield return give;
         List<Thing> packs = CarriedGenerators(caravan, site);
         var set = new Command_Action
         {

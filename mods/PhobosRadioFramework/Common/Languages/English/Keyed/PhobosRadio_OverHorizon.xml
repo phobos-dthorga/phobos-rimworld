@@ -9,7 +9,6 @@
   <PhobosRadarSite_FoundConfirm>{CARAVAN} will found a {KIND} here.</PhobosRadarSite_FoundConfirm>
   <PhobosRadarSite_FoundSide>It will look {SIDE}, for good ({SEEN}). It sees nothing nearer than its near edge, so it watches over a home best from well behind it.</PhobosRadarSite_FoundSide>
   <PhobosRadarSite_FoundStages>It is built in stages by whoever stays here, a caravan or an outpost. The first is paid for now.</PhobosRadarSite_FoundStages>
-  <PhobosRadarSite_FoundStage>{STAGE}: {COST}; {DAYS} days' work for one person; construction {SKILL} or better</PhobosRadarSite_FoundStage>
   <PhobosRadarSite_FoundPower>Then it needs electricity: at least {LEAST} W, and {FULL} W to be at its best. Radioisotope generators are brought packed, or a power line brings it from home.</PhobosRadarSite_FoundPower>
   <PhobosRadarSite_FoundApart>The other half must stand {LEAST} to {MOST} tiles away.</PhobosRadarSite_FoundApart>
   <PhobosRadarSite_TooNear>{OTHER} stands {TILES} tiles away: too near. The two work together only {LEAST} to {MOST} tiles apart.</PhobosRadarSite_TooNear>
@@ -23,20 +22,12 @@
 
   <!-- Building it. -->
   <PhobosRadarSite_Label>{KIND} looking {SIDE}</PhobosRadarSite_Label>
-  <PhobosRadarSite_Lacks>Next, stage {NUMBER} of {ALL}, {STAGE}. Still to be brought: {MISSING}.</PhobosRadarSite_Lacks>
-  <PhobosRadarSite_NoPeople>Stage {NUMBER} of {ALL}, {STAGE}: {DONE} done. Nobody is here to build it.</PhobosRadarSite_NoPeople>
-  <PhobosRadarSite_NoSkill>Stage {NUMBER} of {ALL}, {STAGE}: nobody here has construction {SKILL}.</PhobosRadarSite_NoSkill>
-  <PhobosRadarSite_Building>Stage {NUMBER} of {ALL}, {STAGE}: {DONE} done.</PhobosRadarSite_Building>
   <PhobosRadarSite_StageDoneLabel>Radar site: a stage done</PhobosRadarSite_StageDoneLabel>
   <PhobosRadarSite_StageDone>At the {SITE}, this is finished: {STAGE}.\n\nNext: {NEXT}. It takes {COST}.</PhobosRadarSite_StageDone>
   <PhobosRadarSite_DoneLabel>Radar site finished</PhobosRadarSite_DoneLabel>
   <PhobosRadarSite_Done>The {SITE} stands finished.\n\n{NEXT}</PhobosRadarSite_Done>
 
   <!-- A caravan there. -->
-  <PhobosRadarSite_HandOver>Hand over materials</PhobosRadarSite_HandOver>
-  <PhobosRadarSite_HandOverDesc>Give the {SITE} what this caravan carries of what it still needs, for this stage and the next ones: {WANTS}.</PhobosRadarSite_HandOverDesc>
-  <PhobosRadarSite_HandOverNone>The caravan carries none of what it needs.</PhobosRadarSite_HandOverNone>
-  <PhobosRadarSite_HandedOver>Handed over to the {SITE}: {GOODS}.</PhobosRadarSite_HandedOver>
   <PhobosRadarSite_SetGenerator>Set up a generator</PhobosRadarSite_SetGenerator>
   <PhobosRadarSite_SetGeneratorDesc>Set up a packed generator this caravan carries at the {SITE}. It needs {LEAST} W to work, and is at its best with {FULL} W. A generator can be taken back.</PhobosRadarSite_SetGeneratorDesc>
   <PhobosRadarSite_AllGenerators>All {COUNT} of them</PhobosRadarSite_AllGenerators>
@@ -62,10 +53,11 @@
   <PhobosRadarSite_Blind>Looks {SIDE}. The sky brings nothing back at this hour.</PhobosRadarSite_Blind>
   <PhobosRadarSite_Watches>Looks {SIDE}, from {NEAREST} km out: now sees big aircraft to {BIG} km and raids of ten drop pods to {RAID} km, on {MHZ} MHz.</PhobosRadarSite_Watches>
   <PhobosRadarSite_WatchesBig>Looks {SIDE}, from {NEAREST} km out: now sees big aircraft to {BIG} km, on {MHZ} MHz. Ten drop pods are too small for it at this hour.</PhobosRadarSite_WatchesBig>
-  <PhobosRadarSite_NoWayHome>No way to send its picture to {HOME}: no microwave link, no data radio, and no HF set with the modem for it that it reaches now.</PhobosRadarSite_NoWayHome>
+  <PhobosRadarSite_NoWayHome>No way to send its picture to {HOME}: no microwave link, no data radio, no power line, and no HF set with the modem for it that it reaches now.</PhobosRadarSite_NoWayHome>
   <PhobosRadarSite_NoConsole>Its picture reaches {HOME}, where no radar console is working to show it.</PhobosRadarSite_NoConsole>
   <PhobosRadarSite_HomeMicrowave>Its picture goes to {HOME} by microwave, at {SPEED}.</PhobosRadarSite_HomeMicrowave>
   <PhobosRadarSite_HomeData>Its picture goes to {HOME} by data radio, at {SPEED}.</PhobosRadarSite_HomeData>
+  <PhobosRadarSite_HomeWire>Its picture goes to {HOME} along the power line, at {SPEED}.</PhobosRadarSite_HomeWire>
   <PhobosRadarSite_HomeHf>Its picture goes to {HOME} by HF, at {SPEED}. It hears less while it sends.</PhobosRadarSite_HomeHf>
 
   <!-- Raided. -->
@@ -125,7 +117,7 @@
   <PhobosRadarJob_BandsTip>It listens to the sky that HF is bent by. The HF bands tab of your HF stations then shows which bands are truly open to whom, for how long yet, and when the others open. Your own HF on those ways keeps to the clearest channel, and is {DB} dB better.\n\nMeanwhile nothing watches the air for you out there: no far aircraft, and no early warning of raids. A change of job takes {TIME}, in which it watches nothing.</PhobosRadarJob_BandsTip>
   <PhobosRadarJob_ForHours>{JOB}, for {HOURS} hours, then back to the air</PhobosRadarJob_ForHours>
   <PhobosRadarJob_Already>{JOB} (now)</PhobosRadarJob_Already>
-  <PhobosRadarJob_NobodyReachesIt>Nobody is there to change it, and no home of yours reaches it by radio.</PhobosRadarJob_NobodyReachesIt>
+  <PhobosRadarJob_NobodyReachesIt>Nobody is there to change it, and no home of yours reaches it by radio or by a power line.</PhobosRadarJob_NobodyReachesIt>
   <PhobosRadarJob_Changing>Changing over to {JOB}: {TIME} to go. It watches nothing until then.</PhobosRadarJob_Changing>
   <PhobosRadarJob_ListensToBands>Looks {SIDE}, and listens to the HF bands. It does not watch for aircraft or raids.</PhobosRadarJob_ListensToBands>
   <PhobosRadarJob_AirAgain>Back to the air in {TIME}.</PhobosRadarJob_AirAgain>
