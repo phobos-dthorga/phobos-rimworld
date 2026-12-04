@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace Phobos.Radio.Physics;
 
@@ -29,4 +30,15 @@ public static class StationExtrasRule
     /// </summary>
     public static bool RfInShack(double sendWatts, double antennaCells, bool chokes, double thresholdWatts, double nearCells) =>
         !chokes && sendWatts >= thresholdWatts && antennaCells <= nearCells;
+
+    /// <summary>The bands at least two of a station's antennas work, in the order they are met (Radio 0.186.0, RU20): the ones it can hear on two at once.</summary>
+    public static List<T> HeardTwice<T>(IEnumerable<IEnumerable<T>> antennas) where T : notnull
+    {
+        var once = new HashSet<T>();
+        var twice = new List<T>();
+        foreach (IEnumerable<T> bands in antennas)
+            foreach (T band in new HashSet<T>(bands))
+                if (!once.Add(band) && !twice.Contains(band)) twice.Add(band);
+        return twice;
+    }
 }

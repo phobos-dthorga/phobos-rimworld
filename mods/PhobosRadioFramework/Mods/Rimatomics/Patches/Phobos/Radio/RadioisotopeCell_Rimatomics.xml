@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The radioisotope cell with Dubs Rimatomics (Radio 0.186.0; docs/development/rtg.md; the owner, 3 Dec 2026: "we could still use their plutonium as a
+       soft-dep and fallback to uranium which is vanilla"). Plutonium is what real cells are made with. As much for each watt as their own generator takes:
+       120 for 1,200 W, so 7 for 70 W. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef[defName="PhobosRadio_UpgradeRadioisotopeCell"]/costList/Uranium</xpath>
+    <value>
+      <Plutonium>7</Plutonium>
+    </value>
+  </Operation>
+</Patch>

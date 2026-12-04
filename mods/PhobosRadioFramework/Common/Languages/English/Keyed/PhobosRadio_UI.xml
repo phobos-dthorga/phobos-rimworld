@@ -70,6 +70,8 @@
   <PhobosRadio_SwrAtAntenna>its own tuner matches it at the antenna</PhobosRadio_SwrAtAntenna>
   <PhobosRadio_SwrBeyondTuner>beyond the set's tuner: up to {PERCENT}% of the power comes back and is lost</PhobosRadio_SwrBeyondTuner>
   <PhobosRadio_StationRfInShack>RF from a nearby antenna is getting back into the radio room and locking up the digital computer while the set sends. Ferrite chokes on the cables, or the antenna further away, would cure it.</PhobosRadio_StationRfInShack>
+  <PhobosRadio_DiversityBands>Heard on two antennas: {BANDS}.</PhobosRadio_DiversityBands>
+  <PhobosRadio_DiversityNone>Diversity reception: connect a second HF antenna that works a band the first does.</PhobosRadio_DiversityNone>
   <PhobosRadio_StationWaitingPower>Waiting for power.</PhobosRadio_StationWaitingPower>
   <PhobosRadio_StationNoRadios>No hand-held radios worn on this map, and no vehicle with a radio.</PhobosRadio_StationNoRadios>
   <PhobosRadio_StationInTouch>In touch: {INTOUCH} of {TOTAL} radios.</PhobosRadio_StationInTouch>

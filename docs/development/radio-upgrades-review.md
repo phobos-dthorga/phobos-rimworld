@@ -3,7 +3,8 @@
 **Status (3 Dec 2026):** the owner chose every row by card ([the owner's choices](#the-owners-choices)). **Slice 1 is built in Radio 0.164.0** (RU15 to RU18, the noise
 cures; [as built](#slice-1-as-built-radio-01640); rows 1093 to 1096, not yet tested). RU10 became a heavier tracking beam of its own ([talking to orbit](radio-orbit-gear.md)).
 **Slice 2 is built in Radio 0.167.0** with the owner's low-band choices ([the low bands](#the-low-bands-and-the-pictures-owner-3-dec-2026), [as built](#slice-2-as-built-radio-01670);
-rows 1105 to 1111, not yet tested). The other slices are not built, and each waits for the owner's word.
+rows 1105 to 1111, not yet tested). **Slice 3 is built in Radio 0.186.0** (RU19 to RU21 and RU25; [as built](#slice-3-as-built-radio-01860); rows 1255 to 1262, not yet tested), on the owner's
+word of 4 Dec 2026, "Yes please, start on slice 3 and 4". The other slices are not built, and each waits for the owner's word.
 
 **The owner's request**, 3 Dec 2026, on the offer of a noise canceller: "Yes, that would be a good station upgrade though, let's use this opportunity to reassess all upgrades,
 for stations, antennae, RADARs, and what other things remain. I feel for some objects, antennae especially, the upgrades available are not suitable for some in particular and
@@ -17,7 +18,7 @@ unless it says the page itself was opened; **each figure is read at its source b
 
 ## Read this first
 
-- **Slices 1 and 2 are built, and none of it is tested in game.**
+- **Slices 1 to 3 are built, and none of it is tested in game.**
 - **Every row is chosen, and each slice is built when the owner says so** ([build order](#build-order-a-each-slice-on-the-owners-word)).
 - **An upgrade that would be seen on the building is drawn on it**, and one that is not seen is not offered as if it were (the owner, 3 Dec 2026; a shared rule for every game since the same day, `rules/designs.md` in phobos-modkit). New carried things (RU32 to RU34) need pictures, and the paid picture credit has run out, so they wait.
 - **No row puts the player's people or things at risk**, so none needs a setting of its own by the shared rule. Each only adds or helps, except RU17, which changes what a built
@@ -220,7 +221,7 @@ One version a slice, so each can be installed and tested alone.
 | --- | --- | --- |
 | 1, **built** (0.164.0) | RU15 to RU18 | The noise cures: the noise canceller, the notch filter, chokes against machine noise, the terminal's Morse key and second receiver |
 | 2, **built** (0.167.0) | RU1, RU4 to RU7, RU9, and the low bands' two | Antenna fixes: the antenna preamplifier, radial fields, the long wire, the Yagi, capacity hats, fan wires |
-| 3 | RU19, RU20, RU25, then RU21 | Station and amplifier extras: speech processor, diversity, the harmonic filter; the stations' RTG cell, with the RTG's own record |
+| 3, **built** (0.186.0) | RU19, RU20, RU25, then RU21 | Station and amplifier extras: speech processor, diversity, the harmonic filter; the stations' RTG cell, with the RTG's own record |
 | 4 | RU2, RU12, RU13 (RU10 is built) | Beams and dishes: the link beam, the dishes' tower and radio, troposcatter (after ITU-R P.617 is read) |
 | 5 | RU26 to RU29, RU31, RU23 | Radar: moving-target filter, frequency agility, the watch alarm, the optical tracker, the ready rack, passive radar |
 | 6 | RU3, RU8, RU11, RU14, RU22 | The far future: adaptive array, superconducting coils, cooled preamplifier, laser head, subpersona operator, behind spacer research of their own |
@@ -296,3 +297,26 @@ With D'thorga Framework 0.416.0. Costs and work are authored [A], and so is ever
 
 **Still to match, by the same rule** [C]: the radars' taller towers, the larger fire-control radars' phased array, and the preamplifier's box on the sky antennas and tracking beams are named by
 their upgrades and not drawn. The radars' go with slice 5. The box needs a small picture, and nothing stops it going sooner.
+
+## Slice 3 as built (Radio 0.186.0)
+
+With D'thorga Framework 0.440.0. Everything here sits inside a case, so by the shared rule none of it has a picture. Costs, work and the figures not sourced below are authored [A].
+
+- **RU19, the speech processor**: 3 dB, taken off what the **other end** needs to follow speech, as it makes this end's talk denser and changes nothing it hears. Elecraft measured about 4 dB more
+  average power from its best one ([its note](https://elecraft.com/blogs/elecraft-news/elecraft-k4-compression-with-cessb), a search summary), so 3 is modest. It does nothing for Morse or digital.
+  **For the HF station alone: the row was wrong about the desk and terminal** [C]. Nobody in this mod talks on single sideband on VHF or UHF, so there it would have done nothing.
+- **RU20, diversity reception**: 3 dB less needed by the station itself, on a band **at least two of its antennas work**, for a path the sky carries, as fading is the sky's doing. Beverage and Peterson of
+  RCA patented it in 1928 ([US 1,874,866](https://patents.google.com/patent/US1874866), a search summary): short waves faded differently on antennas a few hundred feet apart. No source read
+  gives a figure in decibels for two, so 3 dB stays authored, and **how far apart the two antennas stand is not asked** [A]. It needs the second transceiver, as that is the second receiver.
+  The station's pane names the bands it hears on two, or says it has none yet.
+- **RU25, the harmonic filter** on both linear amplifiers and the HF station. The signal is clean only when **every amplifier it goes through** has one, or, with none, the station has [C: `RadioEndpoint.Filtered`].
+  The amplifiers gained the Upgrades button with it.
+- **RU21, the radioisotope cell**: 70 W and not 60, with its reasons and the generator's design in [radioisotope power](rtg.md).
+- **Cost** [not measured]: two numbers more on an antenna's end of a link, and the list of doubled bands worked out when the net is.
+
+| Upgrade | Fits | Cost | Work and skill | After |
+| --- | --- | --- | --- | --- |
+| Radioisotope cell | Desk, terminal, HF station | 15 plasteel, 40 uranium (or 7 plutonium), 2 components | 2,400, 7 | Fabrication |
+| Speech processor | HF station | 5 steel, 1 component | 500, 4 | HF radio |
+| Diversity reception | HF station, after its second transceiver | 10 steel, 2 components | 700, 5 | HF radio |
+| Harmonic filter | Both linear amplifiers, HF station | 10 steel, 1 component | 500, 4 | Linear amplifiers |

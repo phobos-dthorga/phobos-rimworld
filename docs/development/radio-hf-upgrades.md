@@ -181,6 +181,7 @@ channel, as no digital use is counted on the map's ledger yet.
   room and a flat lead-acid battery become a thing to watch. Outside notices: the colony's calls for help during a blackout; a message
   when it runs low.
 - **Cost:** one sum a station each rare tick (every 250 ticks), only on stations with a battery fitted.
+- **Since Radio 0.186.0** a station may carry a radioisotope cell as well, and a battery that cut out waits for some charge before it gives power again ([radioisotope power](rtg.md)).
 
 ### Off-grid solar [O]
 
@@ -216,6 +217,7 @@ channel, as no digital use is counted on the map's ledger yet.
 - **Four questions.** Lets: nothing. Stops: nothing. Changes: where the radio room sits against the rec room. Outside notices: the
   colonists, by mood; the colony feels the station.
 - **Cost:** while a station sends at that power, a look every rare tick at the colonists watching television on its map.
+- **The cure (Radio 0.186.0):** a **harmonic filter** on every amplifier the signal goes through, or on the HF station where there is none ([slice 3](radio-upgrades-review.md#slice-3-as-built-radio-01860)).
 
 ### The operator's ear [O, with the agent's correction]
 

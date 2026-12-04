@@ -24,6 +24,22 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.186.0] - 2026-12-04 - Draft
+
+Four upgrades for stations and amplifiers. **Needs D'thorga Framework 0.440.0.** Every figure is authored and labelled in the docs. Not yet tested in game. **No setting is new or changed.**
+
+### Added
+
+- **A radioisotope cell for any station**: 70 watts day and night, for good, after Fabrication. A radio desk needs nothing else, ever. An HF station that only listens lasts days of power cut with it and a battery. It warms its room. It
+  takes uranium, or plutonium where Dubs Rimatomics is active.
+- **A speech processor for the HF station**: your speech is easier to follow at the far end.
+- **Diversity reception for the HF station**, after its second transceiver: it hears a band on two antennas at once, so one fills in as the other fades. It needs two antennas that both work that band, and the station's pane names the bands.
+- **A harmonic filter for both linear amplifiers and the HF station**: strong signals no longer spoil nearby television. Both amplifiers have an Upgrades button for it.
+
+### Changed
+
+- **A station battery that has cut out waits for some charge** before it starts the station again, so a station on its own solar panel no longer comes and goes with every little charge.
+
 ## [0.185.0] - 2026-12-04 - Draft
 
 A radio telescope in orbit. Every letter, name and text of it is agent-authored, for the owner's review.

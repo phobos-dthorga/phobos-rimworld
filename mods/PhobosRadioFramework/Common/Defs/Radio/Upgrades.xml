@@ -176,6 +176,100 @@
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
+  <!-- Our own radioisotope cell (Radio 0.186.0; docs/development/rtg.md and radio-upgrades-review.md, RU21; the owner's idea and cards of 3 Dec 2026): a
+       sealed source and thermocouples, as remote lighthouses and weather stations ran on. 70 W, so that a desk, which draws 68 W at its most, needs
+       nothing else. It stands inside the station, so it has no picture. With Rimatomics its heat is plutonium (Mods/Rimatomics); by itself it is uranium,
+       which really gives far too little heat for this. Every figure authored. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeRadioisotopeCell</defName>
+    <label>radioisotope cell</label>
+    <description>A sealed capsule of warm metal wrapped in thermocouples, shut inside the station. It gives 70 watts day and night, for longer than anybody will live, with nothing to fill, charge or wear out. It carries that much of what the station draws, grid or no grid, and whatever is left over charges the station's battery.
+
+A radio desk needs nothing more. The HF station and the radio terminal draw more than it gives, so beside a station battery it makes a power cut last far longer: days for an HF station that only listens. It also warms the room a little, all the time.</description>
+    <buildings>
+      <li>PhobosRadio_BaseStation</li>
+      <li>PhobosRadio_RadioTerminal</li>
+      <li>PhobosRadio_HfStation</li>
+    </buildings>
+    <costList>
+      <Plasteel>15</Plasteel>
+      <Uranium>40</Uranium>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <work>2400</work>
+    <constructionSkill>7</constructionSkill>
+    <researchPrerequisite>Fabrication</researchPrerequisite>
+    <figures>
+      <!-- Phobos.Framework.Power.CompPhobosStandbyBattery.SteadyFigure, in watts. -->
+      <li><name>standbySteadyWatts</name><value>70</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- More from an HF station (Radio 0.186.0; docs/development/radio-upgrades-review.md, RU19 and RU20; the owner's cards of 3 Dec 2026). Both are gear
+       inside the set. The processor is for the HF station alone: nothing on VHF or UHF is talked on one sideband here. 3 dB each, authored: a maker measured
+       about 4 dB more average power from its best processor, and no figure for two antennas was found. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeSpeechProcessor</defName>
+    <label>speech processor</label>
+    <description>A circuit between the microphone and the transmitter that lifts the quiet parts of speech to the level of the loud ones, so the set sends close to its full power all the time. Speech on HF is 3 dB stronger wherever it is heard, as if the station sent twice the power. It does nothing for Morse or digital, and nothing for what the station hears.</description>
+    <buildings>
+      <li>PhobosRadio_HfStation</li>
+    </buildings>
+    <costList>
+      <Steel>5</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <work>500</work>
+    <constructionSkill>4</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <figures>
+      <li><name>speechProcessorDb</name><value>3</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeDiversity</defName>
+    <label>diversity reception</label>
+    <description>The second transceiver listens to the same station as the first, on another antenna. Signals from the sky fade in and out, but seldom on two antennas at once, so one fills the other's gaps: speech and Morse that come by the sky need 3 dB less signal. It works on each band that two of the antennas on the station's coax can hear, and the station's pane lists them. It does nothing for a signal along the ground, which does not fade.</description>
+    <buildings>
+      <li>PhobosRadio_HfStation</li>
+    </buildings>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <work>700</work>
+    <constructionSkill>5</constructionSkill>
+    <researchPrerequisite>PhobosRadio_HfRadio</researchPrerequisite>
+    <prerequisite>PhobosRadio_UpgradeSecondTransceiver</prerequisite>
+    <figures>
+      <li><name>diversityDb</name><value>3</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- The cure for television interference (Radio 0.186.0; RU25; the owner's card of 3 Dec 2026): a low-pass filter. The last thing to amplify is what
+       needs it, so an amplifier's own, not its station's (Phobos.Radio.Services.RadioTvi). -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeHarmonicFilter</defName>
+    <label>harmonic filter</label>
+    <description>A low-pass filter in the output, which lets the signal through and stops its harmonics, the faint copies at twice and three times the frequency that land on television channels. Sending at high power no longer spoils the picture for anybody watching close to the antenna. Where an amplifier is at work it is the amplifier that needs the filter, not the station.</description>
+    <buildings>
+      <li>PhobosRadio_LinearAmplifier</li>
+      <li>PhobosRadio_HeavyLinearAmplifier</li>
+      <li>PhobosRadio_HfStation</li>
+    </buildings>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <work>500</work>
+    <constructionSkill>4</constructionSkill>
+    <researchPrerequisite>PhobosRadio_LinearAmplifiers</researchPrerequisite>
+    <figures>
+      <li><name>harmonicFilter</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeSecondTransceiver</defName>
     <label>second transceiver</label>

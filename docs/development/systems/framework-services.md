@@ -207,9 +207,11 @@ a save does not hold, for phobos-modkit's mood report. It runs while the game wr
   `MapRegistry` (a per-map list of comps, kept as they spawn).
 - **`CompPhobosStandbyBattery`** (0.389.0): a building's standby battery, fitted through a building upgrade that sets `standbyBattery`
   to a `PhobosBatteryChemistryDef`'s level (lead-acid 1, lithium 2), with an optional `standbySolarWatts` panel. The vehicles' house
-  battery model, game-free in `StorageBatteryRule`. Its building drives it: it calls `Step` on its rare tick with its load and whether
-  the grid carries it, adds `ChargerWallWatts` to its own draw, and asks `Supplies` when the grid is down. First used by the radio's
-  stations.
+  battery model, game-free in `StorageBatteryRule`. Its building drives it: it calls `Step` on its rare tick with its draw, whether
+  it runs off the grid and whether the grid could charge it, takes `GridWatts` from the grid, and asks `Carries(mostWatts)` when the grid
+  is down. First used by the radio's stations. **Since 0.440.0** the upgrade figure `standbySteadyWatts` is a source that never rests
+  (`SteadySourceRule`, [radioisotope power](../rtg.md)): it carries the draw first, charges with the rest, and warms the room; and a battery that cut
+  out waits until a tenth above its low warning.
 - **`RaidHolds`** (0.383.0): one hold per raid. A mod of ours that holds a raid back for a warning (the radio's allied warning;
   later the radar) calls `RaidHolds.MarkHeld(incident, fireTick)` as it queues it. While a held raid is let go (ours from the game's
   queue, Dubs Rimatomics' from its own), `RaidHolds.Releasing` is true and nothing holds it again: our holds check it, and the

@@ -967,6 +967,7 @@ public sealed class RadioNet : MapComponent
             end.TunedDb = tuned;
             if (end.Bands.Count > 0) ends.Add(end);
         }
+        RadioDiversity.Fit(station, ends);
         return ends;
     }
 }

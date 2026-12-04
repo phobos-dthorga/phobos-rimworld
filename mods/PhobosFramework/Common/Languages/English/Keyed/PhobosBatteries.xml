@@ -11,5 +11,6 @@
   <PhobosStandbyBattery_InspectCharging>Charging.</PhobosStandbyBattery_InspectCharging>
   <PhobosStandbyBattery_InspectOnBattery>Running on it now.</PhobosStandbyBattery_InspectOnBattery>
   <PhobosStandbyBattery_InspectCutOut>Run down: cut out.</PhobosStandbyBattery_InspectCutOut>
+  <PhobosStandbyBattery_InspectSteady>Radioisotope cell: {WATTS} W, day and night.</PhobosStandbyBattery_InspectSteady>
   <PhobosStandbyBattery_InspectWorn>Holds {SHARE} of new.</PhobosStandbyBattery_InspectWorn>
 </LanguageData>

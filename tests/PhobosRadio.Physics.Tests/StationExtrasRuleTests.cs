@@ -39,4 +39,12 @@ public class StationExtrasRuleTests
         double more = OtherMode.MarginDb(0, 2400, 10, 2500, -21);
         Assert.InRange(more, 30.5, 31);
     }
+
+    [Fact]
+    public void ABandIsHeardTwiceOnlyWithTwoAntennasForIt()
+    {
+        Assert.Equal(new[] { "40 m", "20 m" }, StationExtrasRule.HeardTwice(new[] { new[] { "80 m", "40 m", "20 m" }, new[] { "40 m" }, new[] { "20 m", "40 m" } }));
+        Assert.Empty(StationExtrasRule.HeardTwice(new[] { new[] { "40 m", "40 m" } }));     // one antenna that lists a band twice is still one
+        Assert.Empty(StationExtrasRule.HeardTwice(new string[0][]));
+    }
 }

@@ -3,6 +3,11 @@
   "doc": "docs/development/in-game-test-pass.md",
   "game": "rimworld",
   "rows": {
+    "1255": [{"key": "framework.standby-battery.steady", "variant": "alone"}],
+    "1256": [{"key": "framework.standby-battery.steady", "variant": "with battery"}],
+    "1259": [{"key": "radio.speech-processor", "expect": {"helpDb": "= 3"}}],
+    "1260": [{"key": "radio.diversity", "expect": {"helpDb": "= 3"}}],
+    "1261": [{"key": "radio.harmonic-filter"}],
     "1238": {"parts": {
       "fed": [{"key": "framework.plant-fed", "variant": "PhobosChemistry_LimeKiln"}],
       "lit": [{"key": "framework.plant-lit"}],

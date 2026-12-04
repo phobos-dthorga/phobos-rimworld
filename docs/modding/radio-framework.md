@@ -175,6 +175,8 @@ figures the radio reads, `heightMetres`, `gainDbi` and `antennaPreampDb` (0.155.
 it; `reflectorWires` 1 lays wires beneath a flat wire, worth what the tile's ground makes them; `beamWidthDegrees`, `frontToBackDb` and `boomElements` are a `CompProperties_Yagi`'s beam, with
 the longer head's picture on the comp (`longHeadTexPath`, `longHeadWidthCells`, `longPivot`), shown from five elements. `uprightWire` on `CompProperties_Antenna` says it is an upright wire with
 a long wire across its top, so a taller mast makes it stronger. **The Upgrades window says what any of them does by the sky** by itself.
+**More figures for stations (0.186.0)**: `speechProcessorDb` is taken off what the other end needs to follow this one's speech; `diversityDb` off what this one needs, where the sky carries the signal and two of its
+antennas work the band; `harmonicFilter` 1, on an amplifier or a station, keeps its signal out of televisions; `standbySteadyWatts` is D'thorga Framework's, a source that never rests.
 `Common/Defs/Radio/Upgrades.xml` has ours.
 
 ## Microwave dishes and bands

@@ -13,7 +13,7 @@ public enum StationPower
     Grid,
     /// <summary>The grid, cut only by the game's flare: the radio's own flare rule keeps it working.</summary>
     Flare,
-    /// <summary>Its standby battery, while the grid is down.</summary>
+    /// <summary>Its standby battery or its radioisotope cell, while the grid is down.</summary>
     Battery,
 }
 
@@ -86,7 +86,8 @@ public static class RadioFlare
             if (Seen.Wants("radio.flare-station-works", thing)) Seen.Note("radio.flare-station-works", thing, thing.LabelShort);
             return StationPower.Flare;
         }
-        if (Phobos.Framework.Power.CompPhobosStandbyBattery.For(thing) is { Supplies: true }) return StationPower.Battery;
+        // Radio 0.186.0: or a radioisotope cell that is enough for it alone.
+        if (Phobos.Framework.Power.CompPhobosStandbyBattery.For(thing) is { } own && own.Carries(thing.TryGetComp<CompRadio>()?.MostDrawWatts ?? float.MaxValue)) return StationPower.Battery;
         return StationPower.None;
     }
 

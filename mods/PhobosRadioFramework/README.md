@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.185.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.186.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -300,6 +300,10 @@ something is selected; then it works for 1.5 ms of each frame, and again only wh
 | Beacon monitor (0.89.0) | HF station, terminal, desk | Hears the planet's beacon chain (0.112.0): each beacon on 20 to 10 m with the weakest of its 100 to 0.1 W dashes heard; on the lower bands the towns each is open to; keeps the clock right for digital (else 3 dB worse) | 10 steel, 2 components |
 | Ferrite chokes (0.89.0) | HF station, terminal, desk | Stops RF from a near antenna locking up the digital computer at 100 W or more; from 0.164.0 also 3 dB less of the colony's noise on HF, along its coax | 5 steel |
 | Station solar panel (0.87.0) | Radio desk, terminal, HF station | 200 W charging the station's battery by day, with no grid. After Solar panels | 15 steel, 1 component |
+| Radioisotope cell (0.186.0) | Radio desk, terminal, HF station | 70 W day and night, for good: a desk needs nothing else; the HF station and the terminal need a battery beside it. Warms its room. After Fabrication | 15 plasteel, 40 uranium (7 plutonium with Dubs Rimatomics), 2 components |
+| Speech processor (0.186.0) | HF station | Its speech is 3 dB easier to follow at the far end; nothing for Morse or digital | 5 steel, 1 component |
+| Diversity reception (0.186.0) | HF station, after its second transceiver | Hears a band on two antennas at once, 3 dB easier; needs two antennas that work that band | 10 steel, 2 components |
+| Harmonic filter (0.186.0) | Both linear amplifiers, HF station | Strong signals no longer spoil nearby television; every amplifier on the way needs its own | 10 steel, 1 component |
 
 An upgrade can be taken off again for about half its materials back.
 

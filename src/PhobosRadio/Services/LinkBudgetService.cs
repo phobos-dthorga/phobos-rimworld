@@ -108,6 +108,18 @@ public static class LinkBudgetService
             Seen.Note("radio.chokes-noise", station.Thing, "colony noise cut", null, Db("cutDb", choked));
     }
 
+    private static void NoteDiversity(RadioEndpoint station, BandDef band, ModeDef mode)
+    {
+        if (station.DiversityOn(band, mode) is > 0f and var db && Seen.Wants("radio.diversity", station.Thing))
+            Seen.Note("radio.diversity", station.Thing, band.label + ", " + mode.label, null, Db("helpDb", db));
+    }
+
+    private static void NoteProcessor(RadioEndpoint station, LinkEvaluation link)
+    {
+        if (station.SpeechHelpDb(link.Mode) is > 0f and var db && link.InTouch && Seen.Wants("radio.speech-processor", station.Thing))
+            Seen.Note("radio.speech-processor", station.Thing, link.Band.label, null, Db("helpDb", db));
+    }
+
     private static KeyValuePair<string, double>[] Db(string figure, double db) => new[] { new KeyValuePair<string, double>(figure, db) };
 
     public static LinkEvaluation? Evaluate(Map map, RadioEndpoint a, RadioEndpoint b, NoiseService noise, RadioRulesDef rules,
@@ -182,7 +194,9 @@ public static class LinkBudgetService
         var localAtA = ColonyNoiseAt(a);
         var localAtB = ColonyNoiseAt(b);
         // Radio 0.90.0: and what a tie-in adds at an end of its own (a moving vehicle's engine noise at its HF set).
-        double shiftA = RadioDigital.NeedShiftDb(a, mode) + EndNeeds.Of(a, mode), shiftB = RadioDigital.NeedShiftDb(b, mode) + EndNeeds.Of(b, mode);
+        // Radio 0.186.0 (RU19): and what the other end's speech processor spares it.
+        double shiftA = RadioDigital.NeedShiftDb(a, mode) + EndNeeds.Of(a, mode) - b.SpeechHelpDb(mode),
+            shiftB = RadioDigital.NeedShiftDb(b, mode) + EndNeeds.Of(b, mode) - a.SpeechHelpDb(mode);
         // Radio 0.109.0 (slice F): a beam's gain is toward the far end, on a link between two tiles of one layer; along the ground the
         // bearing from each end to the other (degrees clockwise from north).
         double? bearingAB = null, bearingBA = null;
@@ -225,8 +239,17 @@ public static class LinkBudgetService
                     a.OverheadDb, b.OverheadDb);
                 if (groundWave is null && skywave is null) continue;
                 pathLoss = System.Math.Min(groundWave ?? double.PositiveInfinity, skywave ?? double.PositiveInfinity);
-                if (skywave is { } skyLoss && skyLoss < (groundWave ?? double.PositiveInfinity) && Seen.Wants("radio.hf-skywave", a.Thing, band.defName))
-                    Seen.Note("radio.hf-skywave", a.Thing, band.label + ", " + km.ToString("0") + " km by the sky, loss " + skyLoss.ToString("0") + " dB",
+                bool bySky = skywave is { } skyLoss && skyLoss < (groundWave ?? double.PositiveInfinity);
+                // Radio 0.186.0 (RU20): what comes by the sky fades, and seldom on two antennas at once.
+                if (bySky && (a.DiversityDb > 0f || b.DiversityDb > 0f))
+                {
+                    sideA = sideA with { NeedShiftDb = sideA.NeedShiftDb - a.DiversityOn(band, mode) };
+                    sideB = sideB with { NeedShiftDb = sideB.NeedShiftDb - b.DiversityOn(band, mode) };
+                    NoteDiversity(a, band, mode);
+                    NoteDiversity(b, band, mode);
+                }
+                if (bySky && Seen.Wants("radio.hf-skywave", a.Thing, band.defName))
+                    Seen.Note("radio.hf-skywave", a.Thing, band.label + ", " + km.ToString("0") + " km by the sky, loss " + pathLoss.ToString("0") + " dB",
                         band.defName);
                 obstruction = 0;
                 floorA = HfService.FloorWithAtmosphereDbm(floorAtA, band, ta, mode.bandwidthHz, a.NoiseToInputDb(band, sideA));
@@ -274,6 +297,11 @@ public static class LinkBudgetService
         if (best != null && !double.IsNegativeInfinity(best.LocalNoiseAtADbm) && Seen.Wants("radio.colony-noise-world", a.Thing, best.Band.path == BandPath.Hf ? "hf" : "vhf"))
             Seen.Note("radio.colony-noise-world", a.Thing, best.Band.label + ", colony noise " + best.LocalNoiseAtADbm.ToString("0") + " dBm heard",
                 best.Band.path == BandPath.Hf ? "hf" : "vhf");
+        if (best != null)
+        {
+            NoteProcessor(a, best);
+            NoteProcessor(b, best);
+        }
         if (best != null && localAtA is { } nearNoise) NoteCures(a, nearNoise, best.Band);
         if (best != null && localAtB is { } farNoise) NoteCures(b, farNoise, best.Band);
         if (best != null && (!double.IsNegativeInfinity(best.JammingAtADbm) || !double.IsNegativeInfinity(best.JammingAtBDbm)))

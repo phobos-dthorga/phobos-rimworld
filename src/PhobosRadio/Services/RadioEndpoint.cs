@@ -135,6 +135,20 @@ public sealed class RadioEndpoint
     public Physics.NoiseCuts NoiseCuts { get; }
     /// <summary>How much less of that noise its ferrite chokes let in along its coax on HF, in dB (Radio 0.164.0, RU17): 0 without them.</summary>
     public float ChokeNoiseDb { get; }
+    /// <summary>What its speech processor adds to its single-sideband speech where it is heard, in dB (Radio 0.186.0, RU19).</summary>
+    readonly float speechProcessorDb;
+    /// <summary>What this end's own processor adds at the other end in a mode, in dB: speech on one sideband only, never Morse, FM or digital.</summary>
+    public float SpeechHelpDb(ModeDef mode) => mode.byEar && !mode.keyed ? speechProcessorDb : 0f;
+
+    /// <summary>The HF bands its station hears on two antennas at once, and what that is worth (Radio 0.186.0, RU20; <see cref="RadioDiversity"/>); null for none.</summary>
+    internal IReadOnlyCollection<BandDef>? DiversityBands { get; set; }
+    internal float DiversityDb { get; set; }
+    /// <summary>How much less signal it needs by the sky on a band in a mode copied by ear, in dB: the two antennas seldom fade together.</summary>
+    public float DiversityOn(BandDef band, ModeDef mode) => mode.byEar && DiversityBands != null && System.Linq.Enumerable.Contains(DiversityBands, band) ? DiversityDb : 0f;
+
+    /// <summary>Whether what it sends is clean of harmonics (Radio 0.186.0, RU25): the amplifiers at work in its run are each filtered, or with none the station is.</summary>
+    public bool Filtered { get; }
+
     /// <summary>Whether this end follows a satellite's Doppler shift (Radio 0.105.0, the satellite tracking upgrade).</summary>
     public bool TracksDoppler { get; init; }
 
@@ -176,6 +190,8 @@ public sealed class RadioEndpoint
             RadioUpgrades.Figure(radio.parent, RadioUpgrades.NoiseCancellerDb, 0f));
         ChokeNoiseDb = RadioUpgrades.Figure(radio.parent, RadioUpgrades.ChokeNoiseDb, 0f);
         TracksDoppler = RadioUpgrades.Figure(radio.parent, RadioUpgrades.DopplerTracking, 0f) >= 1f;
+        speechProcessorDb = RadioUpgrades.Figure(radio.parent, RadioUpgrades.SpeechProcessorDb, 0f);
+        Filtered = FilteredThrough(radio, amplifiers);
         Bands = bands;
         Mode = radio.Mode;
         Kind = radio.Kind;
@@ -209,6 +225,20 @@ public sealed class RadioEndpoint
 
     /// <summary>What the antenna's match adds to the cable's loss on a band, in dB (Radio 0.97.0).</summary>
     public float MatchLossOn(BandDef band) => MatchLossByBand != null && MatchLossByBand.TryGetValue(band, out var loss) ? loss : 0f;
+
+    /// <summary>The last thing to amplify makes the harmonics that count, so a filter on the station does nothing for an amplifier after it.</summary>
+    static bool FilteredThrough(CompRadio radio, IReadOnlyList<CompAmplifier>? amplifiers)
+    {
+        bool amplified = false;
+        if (amplifiers != null)
+            foreach (CompAmplifier amplifier in amplifiers)
+            {
+                if (!amplifier.Powered) continue;
+                amplified = true;
+                if (RadioUpgrades.Figure(amplifier.parent, RadioUpgrades.HarmonicFilter, 0f) < 1f) return false;
+            }
+        return amplified || RadioUpgrades.Figure(radio.parent, RadioUpgrades.HarmonicFilter, 0f) >= 1f;
+    }
 
     /// <summary>
     /// The power a station sends through the amplifiers in its cable run, read as they are now (powered or not), and what they cost on

@@ -55,6 +55,13 @@ public static class RadioUpgrades
     public const string NoiseCancellerDb = "noiseCancellerDb";
     /// <summary>How much less of the colony's noise comes in along its coax on HF, in dB (Radio 0.164.0, RU17): the ferrite chokes.</summary>
     public const string ChokeNoiseDb = "chokeNoiseDb";
+    /// <summary>How much stronger a station's single-sideband speech is where it is heard, in dB (Radio 0.186.0, RU19): a speech processor.</summary>
+    public const string SpeechProcessorDb = "speechProcessorDb";
+    /// <summary>How much less signal HF speech and Morse need by the sky with a second receiver on a second antenna, in dB (Radio 0.186.0, RU20;
+    /// <see cref="RadioDiversity"/>).</summary>
+    public const string DiversityDb = "diversityDb";
+    /// <summary>1 when what it sends on harmonics is filtered out, so it spoils no television (Radio 0.186.0, RU25; <see cref="RadioTvi"/>).</summary>
+    public const string HarmonicFilter = "harmonicFilter";
     /// <summary>The satellite tracking upgrade (Radio 0.105.0): 1 when the station follows a satellite's Doppler shift.</summary>
     public const string DopplerTracking = "dopplerTracking";
     /// <summary>The gain of a preamplifier at an antenna that looks up, in dB (Radio 0.155.0, SG3): what arrives is boosted before the cable weakens it. Its

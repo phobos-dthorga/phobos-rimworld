@@ -193,6 +193,9 @@ public class CompRadio : ThingComp
     /// <summary>The extra draw while the station is in use: transmitter input power times the duty cycle.</summary>
     public float TransmitDrawWatts => Props.transmitPowerWatts / Mode.transmitEfficiency * Mode.dutyCycle;
 
+    /// <summary>The most a station ever draws, in watts (Radio 0.186.0): what it stands by on, and what sending takes.</summary>
+    public float MostDrawWatts => (parent.TryGetComp<CompPowerTrader>()?.props is CompProperties_Power own ? own.PowerConsumption : 0f) + TransmitDrawWatts;
+
     public float WasteHeatWatts => (Props.transmitPowerWatts / Mode.transmitEfficiency - Props.transmitPowerWatts) * Mode.dutyCycle;
 
     public override void CompTickRare()
@@ -219,9 +222,10 @@ public class CompRadio : ThingComp
             // Radio 0.87.0 (docs/development/radio-hf-upgrades.md): its standby battery carries that draw while the grid is down, and its
             // charger adds to the draw while the grid is up. Written only when it changes.
             var battery = Phobos.Framework.Power.CompPhobosStandbyBattery.For(parent);
-            battery?.Step(RareTicks / (float)GenDate.TicksPerHour, power == Services.StationPower.Battery ? draw : 0f, powerComp.PowerOn,
-                RadioMod.Settings.stationBatteriesWear, RadioMod.Settings.stationBatteriesFreeze);
-            var output = -(draw + (powerComp.PowerOn ? battery?.ChargerWallWatts ?? 0f : 0f));
+            battery?.Step(RareTicks / (float)GenDate.TicksPerHour, power == Services.StationPower.None ? 0f : draw, power == Services.StationPower.Battery,
+                powerComp.PowerOn, RadioMod.Settings.stationBatteriesWear, RadioMod.Settings.stationBatteriesFreeze);
+            // Radio 0.186.0: a radioisotope cell carries its share of the draw with the grid up too. A station that is off asks for what it would draw.
+            var output = -(battery == null ? draw : powerComp.PowerOn ? battery.GridWatts : System.Math.Max(0f, draw - battery.SteadyWatts));
             if (output != powerComp.PowerOutput) powerComp.PowerOutput = output;
         }
         // Started or ended only when the state changes; Set returns at once while it already matches.
@@ -372,6 +376,12 @@ public class CompRadio : ThingComp
         {
             sb.AppendLine();
             sb.Append(ships);
+        }
+        // Radio 0.186.0 (RU20): the bands it hears on two antennas.
+        if (RadioDiversity.InspectLine(this) is { } twice)
+        {
+            sb.AppendLine();
+            sb.Append(twice);
         }
         // Radio 0.97.0: the SWR meter, for a set with a tuner of its own (the HF station).
         if (Services.RadioTuner.MeterText(this) is { } meter)

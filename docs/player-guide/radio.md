@@ -68,8 +68,8 @@ standing orders too. Radar does not pack up.
 | Trap vertical | 24 kg | Full radial field 20 kg |
 | Wire antennas | 11 kg (12 m inverted V) to 81 kg (160 m dipole) | Telescopic mast 15 kg and lattice tower 101 kg, twice that where there are two; fan wires 3 to 20 kg; the rest 5 to 20 kg each |
 | Yagi beam | 113 kg | Taller tower 61 kg; longer boom 41 kg |
-| Radio desk, radio terminal, HF station | 52 kg, 64 kg, 63 kg | Batteries 7 to 11 kg; solar panel 8 kg; the rest 3 to 24 kg each |
-| Linear amplifier, heavy linear amplifier | 21 kg, 43 kg | |
+| Radio desk, radio terminal, HF station | 52 kg, 64 kg, 63 kg | Batteries 7 to 11 kg; solar panel 8 kg; radioisotope cell 45 kg; the rest 3 to 24 kg each |
+| Linear amplifier, heavy linear amplifier | 21 kg, 43 kg | Harmonic filter 6 kg |
 | Sky antenna, large sky antenna | 8 kg, 21 kg | Antenna preamplifier 6 kg |
 | Tracking beam, heavy tracking beam | 52 kg, 124 kg | Antenna preamplifier 6 kg |
 | Satellite dish, bounce array | 136 kg, 166 kg | Antenna preamplifier 6 kg |
@@ -823,12 +823,16 @@ no room is remembered, and **every 12 is one favour: a trader caravan for nothin
 | **Lead-acid station battery** | About 7.5 hours on the HF station, 10 on the desk; cuts out at half its charge | Drawn deep or left run down it wears; **run down in a freezing room it freezes and cracks** |
 | **Lithium station battery** (after Microelectronics) | About 13.5 hours on HF, down to a tenth | **Takes no charge in a room below 0 °C** |
 | **Station solar panel** (after Solar panels) | Charges the battery by day with no power line at all | Needs a battery; does nothing alone |
+| **Radioisotope cell** (after Fabrication, from 0.186.0) | 70 watts day and night, for good: **a radio desk needs nothing else, ever** | Dear: 15 plasteel, 40 uranium and 2 components (7 plutonium instead of the uranium with Dubs Rimatomics). It warms its room, summer too |
 
 - The battery charges from the grid while the power is on: the grid shows a little more draw until it is nearly full.
 - Messages say when the station goes onto its battery (with the hours left), runs low, cuts out, starts to freeze, cracks or wears.
   The station's inspect line shows the charge.
 - **A station with a battery and a solar panel needs no generator**, so a repeater at a far outpost keeps passing calls on through
   the night. Two settings, both on, switch off the lead-acid battery's wear and freezing.
+- **The cell alone is too little for the HF station (80 watts) and the terminal (150)**, so give those a battery as well. An HF station that
+  only listens then lasts about 4.5 days of power cut on the lithium battery, or 2.5 on the lead-acid.
+- **A battery that has cut out waits for some charge before it starts the station again**, so the station does not come and go.
 
 ## HF radio
 
@@ -918,6 +922,9 @@ voice) is the long-distance radio: along the ground a tile or two, and **round t
   | **Second transceiver** | Two channels instead of one, so it serves twice as many radios at once | 20 steel, 2 components |
   | **ALE controller** | A call nobody hears wakes the colonist on call, as the selective call does on the desk | 10 steel, 2 components |
   | **Noise blanker** | The colony's own machines' **clicks** (engines, motors, thermostats) almost silenced at its receiver; no help against a steady hiss (solar panels, lamps) or computers' whistles. It fits every station | 5 steel, 1 component |
+  | **Speech processor** (0.186.0) | Your **speech** is easier to follow at the far end, as if you sent with twice the power. Nothing for Morse or digital | 5 steel, 1 component |
+  | **Diversity reception** (0.186.0, after the second transceiver) | Hears the same band on **two antennas at once**, so one fills in as the other fades: 3 dB easier to hear. **It needs two antennas that both work that band**; the station's pane says which do | 10 steel, 2 components |
+  | **Harmonic filter** (0.186.0, after linear amplifiers) | Your strong signals no longer spoil nearby television. **With an amplifier, fit it on the amplifier instead**, on each one | 10 steel, 1 component |
 
   **No receive preamplifier on HF**: the sky's own hiss is far louder than any receiver's, so it would gain nothing. HF's channels are
   3 kHz wide, not VHF's 25 kHz. With "Show the waterfall on the radio desk" on, the HF station has a **Waterfall** tab too.
@@ -979,7 +986,8 @@ terminal; the radio desk needs the **all-mode transceiver** first.
 - **Keep antennas away from the radio room**, or fit **ferrite chokes**: at 100 W or more into an antenna within 10 cells, RF gets back
   in and locks up the digital computer while the set sends. The station's inspect text says so.
 - **Keep the rec room's television away from the antennas**: while a station sends 100 W or more, anyone watching a television within
-  15 cells of one of its antennas grumbles about the radio on the telly (a small mood hit; a setting turns it off).
+  15 cells of one of its antennas grumbles about the radio on the telly (a small mood hit; a setting turns it off). **A harmonic filter cures
+  it** (from 0.186.0): select the amplifier, or the HF station if it has none, and press **Upgrades**.
 - **Who listens matters**: by Morse and SSB, the colonist on radio watch with the most hours on the air copies weaker signals; a newcomer
   needs a little more. Digital is decoded by the computer.
 

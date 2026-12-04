@@ -16,6 +16,16 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.440.0] - 2026-12-04 - Draft
+
+What the radio stations' radioisotope cell needs. Nothing in play changes by itself. Not yet tested in game.
+
+### For modders
+
+- **A building's standby battery may have a source that never rests beside it** (the upgrade figure standbySteadyWatts): it carries the building's draw first, charges the battery with the rest, and warms the room.
+- **A battery that has cut out waits for some charge** before it gives power again, a tenth above its low warning.
+- **CompPhobosStandbyBattery.Step takes the building's whole draw and whether it runs off the grid**, in place of the load alone; ask Carries in place of Supplies, and take GridWatts from the grid.
+
 ## [0.439.0] - 2026-12-04 - Draft
 
 A mailbox any mod can post to. Not yet tested in game.

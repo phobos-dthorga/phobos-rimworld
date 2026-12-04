@@ -18,6 +18,10 @@ public class CompProperties_PhobosStandbyBattery : CompProperties
     public string solarFigure = CompPhobosStandbyBattery.SolarFigure;
     /// <summary>The share of a panel's watts its charge controller puts into the battery (the vehicles' panel's 0.85).</summary>
     public float solarControllerEfficiency = 0.85f;
+    /// <summary>The upgrade figure that gives the watts of a source that never rests, a radioisotope cell (0.440.0).</summary>
+    public string steadyFigure = CompPhobosStandbyBattery.SteadyFigure;
+    /// <summary>The heat such a source gives its room, whatever it is doing, in the game's units a second (a heater at full gives 21). Authored.</summary>
+    public float steadyHeatPerSecond = 5f;
 
     public CompProperties_PhobosStandbyBattery() => compClass = typeof(CompPhobosStandbyBattery);
 }
@@ -34,23 +38,33 @@ public class CompProperties_PhobosStandbyBattery : CompProperties
 public class CompPhobosStandbyBattery : ThingComp
 {
     /// <summary>The upgrade figures, as the radio's upgrades name them.</summary>
-    public const string ChemistryFigure = "standbyBattery", SolarFigure = "standbySolarWatts";
+    public const string ChemistryFigure = "standbyBattery", SolarFigure = "standbySolarWatts", SteadyFigure = "standbySteadyWatts";
 
     BatteryState state = BatteryState.New;
     int level;
     bool warnedLow, warnedFreezing, warnedWorn, onBattery;
-    float chargerWallWatts;
+    /// <summary>It cut out and waits for some charge before it gives power again (0.440.0).</summary>
+    bool recovering;
+    float chargerWallWatts, gridWatts;
+    /// <summary>The steady source's watts, read again when an upgrade changes; below 0 for not read yet.</summary>
+    float steadyWatts = -1f;
 
     public CompProperties_PhobosStandbyBattery Props => (CompProperties_PhobosStandbyBattery)props;
 
     /// <summary>The fitted chemistry, or null with no battery.</summary>
     public PhobosBatteryChemistryDef? Chemistry => PhobosBatteryChemistryDef.ForLevel(level);
 
-    /// <summary>Whether a battery is fitted and gives power now: above its cut-off and not cracked.</summary>
-    public bool Supplies => Chemistry is { } def && StorageBatteryRule.Supplies(state, def.Chemistry);
+    /// <summary>Whether a battery is fitted and gives power now: above its cut-off, not cracked, and not waiting for some charge after cutting out.</summary>
+    public bool Supplies => !recovering && Chemistry is { } def && StorageBatteryRule.Supplies(state, def.Chemistry);
 
-    /// <summary>What its charger draws from the grid now, in watts, for the building to add to its own draw.</summary>
-    public float ChargerWallWatts => chargerWallWatts;
+    /// <summary>The watts of its steady source, 0 for none (0.440.0).</summary>
+    public float SteadyWatts => steadyWatts >= 0f ? steadyWatts : steadyWatts = parent.TryGetComp<CompPhobosBuildingUpgrades>()?.Figure(Props.steadyFigure, 0f) ?? 0f;
+
+    /// <summary>Whether the building works with no grid (0.440.0): its battery gives power, or its steady source alone is enough for the most it ever draws.</summary>
+    public bool Carries(float mostWatts) => Supplies || SteadySourceRule.Carries(mostWatts, SteadyWatts);
+
+    /// <summary>What the building takes from the grid, in watts, as the last <see cref="Step"/> worked it out: its draw less its steady source's, and the charger's.</summary>
+    public float GridWatts => gridWatts;
 
     public BatteryState State => state;
 
@@ -64,7 +78,9 @@ public class CompPhobosStandbyBattery : ThingComp
 
     public override void ReceiveCompSignal(string signal)
     {
-        if (signal == CompPhobosBuildingUpgrades.ChangedSignal) Refresh();
+        if (signal != CompPhobosBuildingUpgrades.ChangedSignal) return;
+        steadyWatts = -1f;
+        Refresh();
     }
 
     /// <summary>Reads the fitted chemistry; a new one (fitted, changed or taken off) starts as a new battery, charged as it comes.</summary>
@@ -74,7 +90,7 @@ public class CompPhobosStandbyBattery : ThingComp
         if (now == level) return;
         level = now;
         state = BatteryState.New;
-        warnedLow = warnedFreezing = warnedWorn = onBattery = false;
+        warnedLow = warnedFreezing = warnedWorn = onBattery = recovering = false;
         chargerWallWatts = 0f;
     }
 
@@ -87,27 +103,39 @@ public class CompPhobosStandbyBattery : ThingComp
     }
 
     /// <summary>
-    /// One step, from the building's rare tick: <paramref name="loadWatts"/> is what the building draws from the battery (0 while the grid
-    /// or anything else carries it); <paramref name="gridCarries"/> runs the charger; <paramref name="wear"/> and <paramref name="freeze"/> are
-    /// the consumer's settings. Tells the player when it takes over, runs low, cuts out, freezes, cracks or wears.
+    /// One step, from the building's rare tick: <paramref name="drawWatts"/> is what the building draws now (0 while it is off), and
+    /// <paramref name="offGrid"/> whether it runs on this comp; <paramref name="gridCarries"/> runs the charger; <paramref name="wear"/> and
+    /// <paramref name="freeze"/> are the consumer's settings. Tells the player when it takes over, runs low, cuts out, freezes, cracks or wears.
     /// </summary>
-    public void Step(float hours, float loadWatts, bool gridCarries, bool wear, bool freeze)
+    public void Step(float hours, float drawWatts, bool offGrid, bool gridCarries, bool wear, bool freeze)
     {
+        (double shortWatts, double spare) = SteadySourceRule.Split(drawWatts, SteadyWatts);
+        gridWatts = (float)shortWatts;
+        if (SteadyWatts > 0f && parent.Spawned)
+        {
+            GenTemperature.PushHeat(parent, Props.steadyHeatPerSecond * hours * GenDate.TicksPerHour / GenTicks.TicksPerRealSecond);
+            if (drawWatts > 0f && offGrid && Seen.Wants("framework.standby-battery.steady", parent, shortWatts > 0 ? "with battery" : "alone"))
+                Seen.Note("framework.standby-battery.steady", parent, SteadyWatts.ToString("0") + " W", shortWatts > 0 ? "with battery" : "alone");
+        }
         if (Chemistry is not { } def || !parent.Spawned)
         {
             chargerWallWatts = 0f;
             return;
         }
+        float loadWatts = offGrid ? (float)shortWatts : 0f;
         BatteryChemistry chemistry = def.Chemistry;
         float celsius = parent.AmbientTemperature;
         double offered = gridCarries ? def.ChargerStoredWatts : 0;
         double solar = SolarWatts();
+        // What the cell has to spare goes in as the panel's does.
+        double own = solar + spare;
         double stored = StorageBatteryRule.StoredWatts(chemistry, state, offered, celsius);
         chargerWallWatts = (float)(stored / Mathf.Max(0.01f, def.chargerEfficiency));
-        bool supplied = StorageBatteryRule.Supplies(state, chemistry);
+        gridWatts += chargerWallWatts;
+        bool supplied = Supplies;
         double capacityBefore = state.Capacity;
 
-        state = StorageBatteryRule.Step(state, new BatteryStep(hours, loadWatts, offered, solar, def.NominalWattHours, celsius, wear, freeze), chemistry);
+        state = StorageBatteryRule.Step(state, new BatteryStep(hours, loadWatts, offered, own, def.NominalWattHours, celsius, wear, freeze), chemistry);
 
         if (stored > 0 && Seen.Wants("framework.standby-battery.charging", parent)) Seen.Note("framework.standby-battery.charging", parent, null, def.defName);
         if (solar > 0 && Seen.Wants("framework.standby-battery.solar", parent)) Seen.Note("framework.standby-battery.solar", parent);
@@ -120,7 +148,9 @@ public class CompPhobosStandbyBattery : ThingComp
         bool freeze)
     {
         string building = parent.LabelShort;
-        bool supplies = StorageBatteryRule.Supplies(state, chemistry);
+        if (!StorageBatteryRule.Supplies(state, chemistry)) recovering = true;
+        else if (state.Charge >= SteadySourceRule.RestartShare(chemistry)) recovering = false;
+        bool supplies = Supplies;
         // Taking over from the grid, once an outage.
         if (loadWatts > 0f && supplies && !onBattery)
         {
@@ -169,14 +199,15 @@ public class CompPhobosStandbyBattery : ThingComp
 
     public override string? CompInspectStringExtra()
     {
-        if (Chemistry is not { } def) return null;
+        string? cell = SteadyWatts > 0f ? "PhobosStandbyBattery_InspectSteady".Translate(SteadyWatts.ToString("0").Named("WATTS")).Resolve() : null;
+        if (Chemistry is not { } def) return cell;
         BatteryChemistry chemistry = def.Chemistry;
         string line = "PhobosStandbyBattery_Inspect".Translate(def.LabelCap.Named("KIND"), ((float)state.Charge).ToStringPercent().Named("CHARGE")).Resolve();
-        if (!StorageBatteryRule.Supplies(state, chemistry)) line += " " + "PhobosStandbyBattery_InspectCutOut".Translate().Resolve();
+        if (!Supplies) line += " " + "PhobosStandbyBattery_InspectCutOut".Translate().Resolve();
         else if (onBattery) line += " " + "PhobosStandbyBattery_InspectOnBattery".Translate().Resolve();
         else if (chargerWallWatts > 0f) line += " " + "PhobosStandbyBattery_InspectCharging".Translate().Resolve();
         if (state.Capacity < 0.995) line += " " + "PhobosStandbyBattery_InspectWorn".Translate(((float)state.Capacity).ToStringPercent().Named("SHARE")).Resolve();
-        return line;
+        return cell == null ? line : line + "\n" + cell;
     }
 
     public override void PostExposeData()
@@ -188,6 +219,7 @@ public class CompPhobosStandbyBattery : ThingComp
         Scribe_Values.Look(ref capacity, "PhobosStandbyBattery_Capacity", 1);
         Scribe_Values.Look(ref crack, "PhobosStandbyBattery_Crack", 0);
         Scribe_Values.Look(ref warnedWorn, "PhobosStandbyBattery_WarnedWorn", false);
+        Scribe_Values.Look(ref recovering, "PhobosStandbyBattery_Recovering", false);
         if (Scribe.mode == LoadSaveMode.LoadingVars) state = new BatteryState(charge, capacity, crack);
     }
 }
