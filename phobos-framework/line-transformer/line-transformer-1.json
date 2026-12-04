@@ -1,0 +1,51 @@
+{
+  "file": "line-transformer-1.png",
+  "sha256": "bcb62dae8fc7e3eed30e8b94973536e9d9ae039452fd3f861c9b7bbcd253177c",
+  "date": "2026-12-05T02:50:46",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game building sprite of a small country electrical transformer standing on the ground, seen from straight above. Image 1 is our approved machine stand from the same game: match its camera, outline weight, shading and finish only; draw a completely different machine.\n\nSquare canvas, plain pure white background, the object filling about 90 percent of it, centred. THREE dominant shapes on one square concrete slab: (1) the middle, a round dull green steel tank with a thick rim and a bolted lid, taking about half the width. (2) On the lid one large brown glazed ceramic insulator seen from its top, as four thick rings one inside the other with a pale metal cap at its centre, and one short thick bare steel wire running from the cap straight to the top edge of the slab. (3) On the left and right of the tank a bank of five straight pale grey cooling pipes each, evenly spaced, with clear dark gaps. At the lower right corner of the slab a small square grey switch box with one short thick black cable running into the tank.\n\nMaterials: weathered concrete, dull green painted steel, pale grey steel, glossy brown ceramic, and one narrow faded safety-yellow band round the tank.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn small.\n\nNo glow, steam, flame, people, text, letters, numbers, warning signs, logos, dials, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-framework/requests/line-transformer-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 982,
+    "input_tokens_details": {
+      "image_tokens": 576,
+      "text_tokens": 406
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2738
+  },
+  "cost_usd": 0.0593,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 32.1,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SkyGear/SatelliteDishStand.png",
+      "sha256": "291e2a747e1e8084c345a096287ed98103c8bc2a7a1b4b92fd7b645120445831",
+      "role": "our approved outdoor machine stand from the same game, seen from above: match its camera, outline weight, shading and finish only; do not copy its shape"
+    }
+  ]
+}
