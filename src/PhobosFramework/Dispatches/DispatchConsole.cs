@@ -21,12 +21,13 @@ public static class DispatchConsole
             return option;
         }
         var choose = new DiaNode(page.Text);
+        foreach (DispatchPage next in page.Pages) choose.options.Add(Option(next, choose));
         foreach (DispatchOffer offer in page.Offers)
         {
-            choose.options.Add(new DiaOption(offer.Label)
+            choose.options.Add(new DiaOption(offer.Option(offer.Goodwill))
             {
                 action = () => GameComponent_PhobosDispatches.Current?.Ask(offer),
-                link = new DiaNode(page.Sent()) { options = { new DiaOption("OK".Translate()) { link = back } } },
+                link = new DiaNode(page.Sent(offer)) { options = { new DiaOption("OK".Translate()) { link = back } } },
             });
         }
         choose.options.Add(new DiaOption("GoBack".Translate()) { link = back });

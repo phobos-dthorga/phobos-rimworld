@@ -192,6 +192,10 @@
     "1604": ["dispatch.waited"],
     "1605": {"parts": {"pods onto open deck": [{"key": "dispatch.arrived", "variant": "PhobosCourier_DropPods"}]}},
     "1606": [{"key": "dispatch.turned-back", "variant": "not-found"}],
+    "1608": {"parts": {
+      "asked for the parts": [{"key": "dispatch.asked", "variant": "Parts"}]
+    }},
+    "1611": [{"key": "dispatch.turned-back", "variant": "gone"}],
     "1273": [{"key": "radio.mail-hf-hours", "variant": "open"}],
     "1274": {"parts": {
       "crossed by HF": [{"key": "radio.mail-step", "variant": "PhobosRadio_ByHF"}],

@@ -20,6 +20,26 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.449.0] - 2026-12-05 - Draft
+
+A friendly faction can bring what a grounded gravship lacks. Not yet tested in game (rows 1608 to 1614 of the test pass). **One setting is new**: **Other factions can be asked to help with a breakdown** (General page, under **Other factions**), on to start.
+
+### Added
+
+- **Ask for help with a grounded gravship**, at any comms console, aboard or at home. Any faction that is not hostile, of industrial level or later, brings fuel for a short flight, or the components for a broken-down pilot console or thrusters, and your people do the work. It needs Odyssey, and nothing else.
+- **The call says what is wrong and what they would bring**, less what you already have on that map, with the price and the time. What nobody can bring is named too: a blocked thruster, or a part you have not claimed.
+- **It costs goodwill by what the parts are worth**: a point for each 50 silver, 5 at the least and 40 at the most, and three quarters of that from an ally. A request that would turn them into an enemy is refused.
+- **It goes to the ship**, wherever it stands when they get there, in orbit too. If the ship is lost first, half the goodwill returns.
+
+### Changed
+
+- **Drop pods come down beside a roof, not through it**, for a supply drop as well, wherever open ground is near.
+
+### For modders
+
+- **Say what else can be in trouble**: a PhobosTroubleSourceDef and one class put your own ships, machines or vehicles on the call. See docs/framework-modding.md.
+- **A dispatch can be priced by its goods and timed by the distance**, and can have a setting that switches it off, all in its Def.
+
 ## [0.448.0] - 2026-12-05 - Draft
 
 What an ally sends when you ask now runs on one shared core, the ground for the rescues to come. Not yet tested in game (rows 543 and 1603 to 1607 of the test pass). **No setting is new or changed.**

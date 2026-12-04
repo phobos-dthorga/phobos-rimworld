@@ -6,6 +6,18 @@
   <PhobosDispatch_RefuseNoWay>{FACTION} has no way to bring it here.</PhobosDispatch_RefuseNoWay>
   <PhobosDispatch_RefuseNoDeck>No open deck to land drop pods on: every spot is roofed, taken or out of your reach. A pod through the roof would let the air out.</PhobosDispatch_RefuseNoDeck>
   <PhobosDispatch_NotComingLabel>It is not coming</PhobosDispatch_NotComingLabel>
-  <PhobosDispatch_NotFound>{FACTION} could not bring you the {WHAT} you asked for: there was nowhere to bring it. They take it home, and the {GOODWILL} goodwill is yours again.</PhobosDispatch_NotFound>
-  <PhobosDispatch_CalledOff>{FACTION} has called off the {WHAT} you asked for. They will not fly to an enemy.</PhobosDispatch_CalledOff>
+  <PhobosDispatch_NotFound>{FACTION} could not bring you what you asked for ({WHAT}): there was nowhere to bring it. They take it home, and {GOODWILL} goodwill is yours again.</PhobosDispatch_NotFound>
+  <PhobosDispatch_CalledOff>{FACTION} has called off what you asked for ({WHAT}). They will not fly to an enemy.</PhobosDispatch_CalledOff>
+
+  <!-- Help with a breakdown (0.449.0). {THING} is the name of the ship or vehicle. -->
+  <PhobosDispatch_RefuseGoodwill>{FACTION} thinks too little of you: asking for {GOODWILL} goodwill's worth would make them your enemy.</PhobosDispatch_RefuseGoodwill>
+  <PhobosDispatch_RefuseHelpOnItsWay>Help for {THING} is already on its way.</PhobosDispatch_RefuseHelpOnItsWay>
+  <PhobosDispatch_RefuseNotReached>{THING} is where nobody can bring anything now.</PhobosDispatch_RefuseNotReached>
+  <PhobosDispatch_RescueSeveral>Ask for help with a breakdown</PhobosDispatch_RescueSeveral>
+  <PhobosDispatch_RescueWhich>{FACTION} can bring parts to something of yours that is stuck. Which?</PhobosDispatch_RescueWhich>
+  <PhobosDispatch_RescueBeyond>What they cannot help with:\n{WHAT}</PhobosDispatch_RescueBeyond>
+  <PhobosDispatch_GravshipBroken>The {PART} has broken down.</PhobosDispatch_GravshipBroken>
+  <PhobosDispatch_GravshipFuel>It has {FUEL} for only {TILES} tiles of flight.</PhobosDispatch_GravshipFuel>
+  <PhobosDispatch_GravshipBlocked>The {PART} is blocked or indoors: clear the space behind it.</PhobosDispatch_GravshipBlocked>
+  <PhobosDispatch_GravshipUnclaimed>The {PART} on the deck is not yours yet: claim it first.</PhobosDispatch_GravshipUnclaimed>
 </LanguageData>

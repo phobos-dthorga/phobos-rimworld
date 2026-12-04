@@ -378,6 +378,7 @@ food, medicine or materials, about 800 silver's worth. It comes a few hours late
 | On the ground, without it | The game's own drop pods, near your trade drop spot |
 | A gravship in orbit | Drop pods, **only onto open deck that your people can walk to**: one through the roof would let your air out. With no such spot the offer is greyed out |
 
+- **Other things a faction can be asked for** are in [help from other factions](help-from-other-factions.md).
 - **Asked for aboard a gravship, it follows the ship**, so you may fly on before it comes.
 - **If they can find nowhere to bring it for two days**, a letter says so and your goodwill comes back.
 

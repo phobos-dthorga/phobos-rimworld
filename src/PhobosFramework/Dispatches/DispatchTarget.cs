@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.WorldMap;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace Phobos.Framework.Dispatches;
@@ -27,6 +28,18 @@ public abstract class DispatchTarget : IExposable
 
     /// <summary>Whether it will never be found again.</summary>
     public virtual bool Gone => false;
+
+    /// <summary>The thing it is for, where it is for one.</summary>
+    public virtual Thing? Subject => null;
+
+    /// <summary>Its name, where it has one to say.</summary>
+    public virtual string? Label => null;
+
+    /// <summary>Where it is on the world map now; Invalid when that is not known.</summary>
+    public virtual PlanetTile Tile => Find()?.Map.Tile ?? PlanetTile.Invalid;
+
+    /// <summary>What to tell the player of where it will come down, beginning with a space; empty for nothing.</summary>
+    public virtual string Hint() => "";
 
     public abstract void ExposeData();
 }
@@ -70,6 +83,8 @@ public sealed class DispatchTarget_Colony : DispatchTarget
 
     public override bool Gone => ship is null or { Destroyed: true } && MapOf(mapId) == null;
 
+    public override string Hint() => DispatchAim.Hint();
+
     public override DispatchPlace? Find()
     {
         Map? map = aboard && ship is { Destroyed: false } ? ShipMap : MapOf(mapId) ?? ShipMap;
@@ -86,6 +101,37 @@ public sealed class DispatchTarget_Colony : DispatchTarget
         Scribe_References.Look(ref ship, "ship");
         Scribe_Values.Look(ref aboard, "aboard");
     }
+}
+
+/// <summary>A thing of somebody's, wherever it is when they get there: a ship, a vehicle (Framework 0.449.0).</summary>
+public sealed class DispatchTarget_Thing : DispatchTarget
+{
+    Thing? thing;
+
+    public DispatchTarget_Thing() { }
+
+    public DispatchTarget_Thing(Thing thing) => this.thing = thing;
+
+    public override Thing? Subject => thing;
+
+    public override bool Gone => thing is null or { Destroyed: true };
+
+    public override string? Label => thing == null ? null : NameOf(thing);
+
+    /// <summary>What the player calls it: a ship by its own name once it has one.</summary>
+    public static string NameOf(Thing thing) => thing is Building_GravEngine { nameHidden: false } engine ? engine.RenamableLabel : thing.LabelShortCap;
+
+    public override DispatchPlace? Find()
+    {
+        if (thing is not { Destroyed: false } || thing.SpawnedParentOrMe is not { } there) return null;
+        Map map = there.Map;
+        IntVec3 near = there.Position;
+        // Open ground beside it, not its own roof. In space a courier looks for open deck itself.
+        if (!DispatchPlace.IsSpace(map) && DropCellFinder.TryFindDropSpotNear(near, map, out IntVec3 open, allowFogged: false, canRoofPunch: false)) near = open;
+        return new DispatchPlace(map, near);
+    }
+
+    public override void ExposeData() => Scribe_References.Look(ref thing, "thing");
 }
 
 /// <summary>Spots the player has marked for goods from the air (Framework 0.448.0). A mod or part with markers of its own says where they are, and how to use them.</summary>

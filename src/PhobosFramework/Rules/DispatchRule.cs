@@ -15,6 +15,30 @@ public static class DispatchRule
     /// <summary>How many of a thing worth <paramref name="each"/> silver make up <paramref name="silver"/>: the nearest whole number, and one at least.</summary>
     public static int CountFor(double silver, double each) => Math.Max(1, (int)Math.Round(silver / Math.Max(0.1, each), MidpointRounding.ToEven));
 
+    /// <summary>At this goodwill or under, the game makes a neutral faction hostile.</summary>
+    public const int HostileAt = -75;
+
+    /// <summary>Ticks to make ready before they set out: a game hour (authored).</summary>
+    public const int SetOutTicks = 2500;
+
+    /// <summary>
+    /// The goodwill for goods worth <paramref name="silver"/>: a point for every <paramref name="silverPerPoint"/>, never under <paramref name="least"/> nor over
+    /// <paramref name="most"/>, and then the share this faction asks (an ally less), one point at the least.
+    /// </summary>
+    public static int Goodwill(double silver, double silverPerPoint, int least, int most, double share) =>
+        Math.Max(1, (int)Math.Round(Math.Clamp(silver / Math.Max(0.01, silverPerPoint), least, Math.Max(least, most)) * share, MidpointRounding.AwayFromZero));
+
+    /// <summary>What comes back of a price: this share of it in whole points, rounded the player's way.</summary>
+    public static int Back(int goodwill, double share) => (int)Math.Ceiling(Math.Max(0, goodwill) * Math.Clamp(share, 0.0, 1.0) - 1e-6);
+
+    /// <summary>Whether paying this much would make an enemy of a faction that thinks this of the player.</summary>
+    public static bool WouldMakeAnEnemy(int theirGoodwill, int price) => theirGoodwill - price <= HostileAt;
+
+    /// <summary>How long they take over so many world tiles, in ticks: an hour to set out and <paramref name="perTile"/> a tile, never outside the two limits. An
+    /// unknown distance (infinity: another layer of the world, or no town of theirs) takes the longest.</summary>
+    public static int JourneyTicks(double tiles, int perTile, int least, int most) =>
+        (int)Math.Clamp(SetOutTicks + Math.Max(0.0, tiles) * perTile, least, Math.Max(least, most));
+
     /// <summary>Whether they have waited long enough: <paramref name="since"/> is when the place was first not to be reached, or negative when it never was.</summary>
     public static bool GivesUp(int since, int now) => since >= 0 && (long)now - since >= PatienceTicks;
 }

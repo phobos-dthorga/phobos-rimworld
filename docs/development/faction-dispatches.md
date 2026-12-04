@@ -1,6 +1,6 @@
 # Dispatches: help and goods sent by another faction (4 Dec 2026)
 
-**Status (4 Dec 2026):** designed, with the owner's answers in; being built in the [order below](#the-order-it-is-built-in). The call that shows what it waits for (FD1) is built in Radio Framework 0.200.2, not yet tested in game. The core and supply drops on it (FD2 to FD4, FD6, FD7) are built in Framework 0.448.0, not yet tested in game (rows 543 and 1603 to 1607). Of the rest, only what the order marks as built is in a mod.
+**Status (5 Dec 2026):** designed, with the owner's answers in; being built in the [order below](#the-order-it-is-built-in). The call that shows what it waits for (FD1) is built in Radio Framework 0.200.2, not yet tested in game. The core and supply drops on it (FD2 to FD4, FD6, FD7) are built in Framework 0.448.0, not yet tested in game (rows 543 and 1603 to 1607). Parts and fuel for a grounded gravship (FD5, and FD8 for gravships) are built in Framework 0.449.0, not yet tested in game (rows 1608 to 1614). Of the rest, only what the order marks as built is in a mod.
 
 **Where it came from.** A colonist beside a broken-down Hind looked stuck on the radio. He was keying a call by Morse, and nothing showed it. The owner then asked: "when you have a broken down vehicle, aircraft, etc. and no option for fixing it any other way and therefore getting back home, is that you request help from a friendly faction for maybe at the cost of some goodwill", who "come in with their own vehicle, aircraft, etc. with the needed replacement parts that have been communicated over said radio line, and either you or the friendly then does the fix". [O]
 
@@ -39,13 +39,13 @@
 | Row | What | Marks |
 | --- | --- | --- |
 | FD1 | **A call shows what it waits for**: the game's bar over the caller, and the step and time left in their job's line | [O, "a vanilla progress bar"] **Built**, Radio 0.200.2 |
-| FD2 | **A kind of dispatch is a Def** (`PhobosDispatchDef`): its words, who may be asked, price figures, how long it takes, which couriers, the setting that switches it off. A new kind is often XML alone | [O, A] **Built**, 0.448.0: words, who, price, wait and choices; the setting comes with the rescue |
+| FD2 | **A kind of dispatch is a Def** (`PhobosDispatchDef`): its words, who may be asked, price figures, how long it takes, which couriers, the setting that switches it off. A new kind is often XML alone | [O, A] **Built**, 0.448.0: words, who, price, wait and choices; the setting, a price by worth and a time by distance, 0.449.0 |
 | FD3 | **An order is one saved shape** (`DispatchOrder`): sender, receiver, from, target, goods as asked and as heard, tasks, price, times, courier and fate. **Neither end has to be the player** | [A] **Built**, 0.448.0, without tasks and "as heard", which come with their rows |
-| FD4 | **A target is a thing, a cell on a map, or a place on the world map.** A thing is followed when it moves, so a ship that flies on is still found | [A] **Built**, 0.448.0, for a colony and its ship |
-| FD5 | **What is wrong, and what would it take** (`DispatchNeeds`): goods, tasks, hours, and what is beyond help. A mod registers a source for its own things | [A] |
+| FD4 | **A target is a thing, a cell on a map, or a place on the world map.** A thing is followed when it moves, so a ship that flies on is still found | [A] **Built**, 0.448.0, for a colony and its ship; any thing, 0.449.0 |
+| FD5 | **What is wrong, and what would it take** (`DispatchTrouble`): goods, tasks, hours, and what is beyond help. A mod adds a source for its own things (`PhobosTroubleSourceDef`) | [A] **Built**, 0.449.0, for goods and what is beyond help |
 | FD6 | **Couriers, in order of preference** (`PhobosCourierDef`): our aircraft, the game's shuttle, unseen parachutes, the game's drop pods, on foot. Each says where it can go and whether it carries goods, people or both | [A] **Built**, 0.448.0, for goods: our aircraft, parachutes, drop pods |
 | FD7 | **Supply drops become a dispatch.** The same offer, price and goods, on the new core. Players without Vehicle Framework get them too, by drop pods | [A] **Built**, 0.448.0 |
-| FD8 | **The rescue by parts**: gravships first, then vehicles, aircraft and convoys | [O] |
+| FD8 | **The rescue by parts**: gravships first, then vehicles, aircraft and convoys | [O] **Built** for gravships, 0.449.0 |
 | FD9 | **By radio**: the line's price, mishearing, favours | [O] |
 | FD10 | **The visitor**: a mechanic who gets out, walks over, works through the tasks and leaves. Any dispatch with tasks uses the same behaviour | [O] |
 | FD11 | **Danger** (`PlaceDanger`): how dangerous a spot is *for a given faction*. A plain question any feature may ask | [O, A] |
@@ -90,6 +90,15 @@ From the game's own check before a launch [C]:
 | **Not enough fuel** | Enough for the least launch and a short jump [A], less what is aboard |
 | A part **badly damaged** | Work only, as the game's own repair |
 | No thrusters, a blocked thruster, no floor, cooling down, or parts **not claimed** | Nothing they can bring. The call says which it is, and that unclaimed parts need **Claim** first |
+
+**As built in 0.449.0** [A, for the owner to revise]:
+
+- **Only what keeps it on the ground is brought.** With one pilot console and one thruster working, a second one that broke down is left for later. A fuel tank does not break down in the game, and its fuel counts.
+- **One component more than the breakdowns**, because the game's own repair can fail and use its component up.
+- **Too little fuel** means less than any flight costs (5 tiles of plain use). They bring it up to 15 tiles.
+- **Vanilla Gravship Expanded's tanks take astrofuel by hand**, so that is what comes, in the amounts its own Defs give. It is read by name; the core refers to no other mod.
+- **What lies on the ship's map for the colony to use is taken off the list**; what is forbidden is not.
+- A part that is only damaged stops no launch, so it waits for the mechanic (FD10).
 
 ## The journey
 
@@ -167,8 +176,8 @@ The rescuers' aircraft is another faction's vehicle, crewed by its people, as a 
 | 1 | The call shows what it waits for (FD1) | Built, Radio 0.200.2 |
 | 2 | This record | Written 4 Dec 2026 |
 | 3 | The core, with supply drops moved onto it (FD2 to FD4, FD6, FD7) | Built, Framework 0.448.0 |
-| 4 | Rescue by parts, for gravships (FD5, FD8), and the first setting | Next |
-| 5 | Rescue by parts, for vehicles, aircraft and convoys (FD8) | |
+| 4 | Rescue by parts, for gravships (FD5, FD8), and the first setting | Built, Framework 0.449.0 |
+| 5 | Rescue by parts, for vehicles, aircraft and convoys (FD8) | Next |
 | 6 | By radio (FD9), and the player guide | |
 | 7 | The visitor and danger (FD10, FD11), and the second setting | |
 | 8 | A convoy on the road (FD12), and the page for other modders | |
@@ -177,7 +186,6 @@ The rescuers' aircraft is another faction's vehicle, crewed by its people, as a 
 
 | Question | If the answer is bad |
 | --- | --- |
-| How fuel reaches a ship running Vanilla Gravship Expanded's astrofuel | Send what the ship can convert, or name fuel as beyond them |
 | Which of the Hind's own refusals stop it from flying, beside our systems' | Read those as well |
 | What the part items are worth, so the price's cap is fair | The cap moves |
 

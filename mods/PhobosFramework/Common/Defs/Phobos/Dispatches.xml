@@ -48,6 +48,47 @@
     </choices>
   </Phobos.Framework.Dispatches.PhobosDispatchDef>
 
+  <!--
+    Help for something that cannot go on (0.449.0): the parts it lacks, brought to it. What can be helped comes from the PhobosTroubleSourceDefs; another mod adds one with a class of its own.
+    The price goes by the parts' worth, 50 silver a point, about what the supply drop's 800 for 15 gives.
+  -->
+  <Phobos.Framework.Dispatches.PhobosDispatchDef>
+    <defName>PhobosDispatch_Rescue</defName>
+    <label>help with a breakdown</label>
+    <description>A faction brings the parts that something of yours lacks to get going again.</description>
+    <workerClass>Phobos.Framework.Dispatches.DispatchWorker_Rescue</workerClass>
+    <setting>PhobosFramework.rescues</setting>
+    <alliesOnly>false</alliesOnly>
+    <minTechLevel>Industrial</minTechLevel>
+    <goodwill>5</goodwill>
+    <mostGoodwill>40</mostGoodwill>
+    <silverPerGoodwill>50</silverPerGoodwill>
+    <allyShare>0.75</allyShare>
+    <refundIfGone>0.5</refundIfGone>
+    <cooldownTicks>60000</cooldownTicks>
+    <!-- An hour to set out and 100 ticks a tile: two hours at the least, twelve at the most. -->
+    <delayTicks>5000~30000</delayTicks>
+    <ticksPerTile>100</ticksPerTile>
+    <optionText>Ask for help with {THING}</optionText>
+    <askText>{THING} cannot go on:\n{CAUSES}\n\n{FACTION} can bring this to it in about {TIME}, and your people do the work:\n{GOODS}</askText>
+    <sentText>{FACTION} is getting it ready, and will bring it to {THING}.</sentText>
+    <letterLabel>Help is here</letterLabel>
+    <letterText>{FACTION} has brought the parts for {THING}: {WHAT}.</letterText>
+    <choices>
+      <li>
+        <key>Parts</key>
+        <label>Send the parts ({GOODWILL} goodwill)</label>
+      </li>
+    </choices>
+  </Phobos.Framework.Dispatches.PhobosDispatchDef>
+
+  <Phobos.Framework.Dispatches.PhobosTroubleSourceDef>
+    <defName>PhobosTrouble_Gravship</defName>
+    <label>grounded gravships</label>
+    <description>Gravships with no working pilot console, no working thruster or too little fuel.</description>
+    <workerClass>Phobos.Framework.Dispatches.DispatchTroubleSource_Gravship</workerClass>
+  </Phobos.Framework.Dispatches.PhobosTroubleSourceDef>
+
   <!-- How it gets there: the lowest order that can go first. The vehicle part adds an aircraft and parachutes before this one. -->
   <Phobos.Framework.Dispatches.PhobosCourierDef>
     <defName>PhobosCourier_DropPods</defName>
