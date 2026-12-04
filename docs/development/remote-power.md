@@ -57,7 +57,7 @@ Framework 0.455.0 and Radio 0.206.0, 5 Dec 2026. **Everything here that is not m
 ### Pictures
 
 - **The poles, the planned and fallen lines and 11 buttons are drawn by script** (`assets/phobos-framework/draw_power_lines.py`), at no cost.
-- **The transformer has a script-drawn picture for now.** A bought one is made (one try, US$0.059, on the owner's card of 5 Dec 2026: "one try, because they've all been VERY similar lately") and waits for their pick on the Picks page.
+- **The transformer has a picture of its own since Framework 0.461.1**, bought on the owner's card of 5 Dec 2026 ("one try, because they've all been VERY similar lately") and picked by them. It cost US$0.059. It had a script-drawn one before.
 
 ### Found while building
 
