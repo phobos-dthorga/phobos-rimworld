@@ -67,7 +67,7 @@ public static class ObstructionService
             if (!doorsClosed && edifice is Building_Door door && door.Open) continue;
             if (IsRock(edifice))
             {
-                var loss = edifice.def.GetModExtension<RadioObstructionExtension>()?.lossDb ?? rules.rockLossDb;
+                var loss = RockLossDb(edifice.def, rules);
                 natural += loss;
                 marks?.Add(new CrossingMark(i, last, cell, CrossingKind.Rock, loss, false));
             }
@@ -118,15 +118,34 @@ public static class ObstructionService
         return building != null && (building.isNaturalRock || building.isResourceRock);
     }
 
+    /// <summary>What each kind costs, worked out once a session (Radio 0.189.1): it comes from Defs alone, and every line between two antennas
+    /// asks it of each wall it meets.</summary>
+    private static readonly Dictionary<(ThingDef Kind, ThingDef? Stuff), float> builtLoss = new();
+    private static readonly Dictionary<ThingDef, float> rockLoss = new();
+
+    private static float RockLossDb(ThingDef kind, RadioRulesDef rules)
+    {
+        if (!rockLoss.TryGetValue(kind, out float loss))
+            rockLoss[kind] = loss = kind.GetModExtension<RadioObstructionExtension>()?.lossDb ?? rules.rockLossDb;
+        return loss;
+    }
+
     /// <summary>What one crossing of a built thing costs: its own extension, its stuff's, or a fill-scaled default.</summary>
     public static float CrossingLossDb(Building edifice, RadioRulesDef rules)
     {
-        var own = edifice.def.GetModExtension<RadioObstructionExtension>();
+        var kind = (edifice.def, edifice.Stuff);
+        if (!builtLoss.TryGetValue(kind, out float loss)) builtLoss[kind] = loss = LossOf(edifice.def, edifice.Stuff, rules);
+        return loss;
+    }
+
+    private static float LossOf(ThingDef def, ThingDef? stuffDef, RadioRulesDef rules)
+    {
+        var own = def.GetModExtension<RadioObstructionExtension>();
         if (own != null) return own.lossDb;
-        var stuff = edifice.Stuff?.GetModExtension<RadioObstructionExtension>();
+        var stuff = stuffDef?.GetModExtension<RadioObstructionExtension>();
         if (stuff != null) return stuff.lossDb;
-        var fill = edifice.def.fillPercent;
-        var isWall = edifice.def.building?.isWall == true;
+        var fill = def.fillPercent;
+        var isWall = def.building?.isWall == true;
         return isWall || fill >= 1f ? rules.defaultStuffLossDb : rules.defaultStuffLossDb * fill;
     }
 }

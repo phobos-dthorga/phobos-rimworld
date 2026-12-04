@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -24,7 +25,9 @@ public static class SeenInPlay
     /// <summary>The file the notes go to, in the game's own data folder beside the colony mood file.</summary>
     public static string OutputPath => Path.Combine(GenFilePaths.SaveDataFolderPath, Mood.ColonyMoodFile.FolderName, FileName);
 
-    static readonly HashSet<(string Key, string Variant, int Thing)> seenThisSession = new();
+    /// <summary>Read without a lock (Framework 0.442.1): code that runs every tick asks <see cref="Wants"/>, hundreds of times a second in a large
+    /// colony, and nearly always about something already seen.</summary>
+    static readonly ConcurrentDictionary<(string Key, string Variant, int Thing), bool> seenThisSession = new();
     static readonly HashSet<string> rowsSaidThisSession = new();
     static readonly object gate = new();
     static bool failureLogged;
@@ -41,7 +44,7 @@ public static class SeenInPlay
     public static bool Wants(string key, string? variant = null, Thing? on = null)
     {
         if (!FrameworkMod.Settings.noteSeenInPlay) return false;
-        lock (gate) return !seenThisSession.Contains(SeenLineRule.Identity(key, variant, on?.thingIDNumber));
+        return !seenThisSession.ContainsKey(SeenLineRule.Identity(key, variant, on?.thingIDNumber));
     }
 
     /// <summary>
@@ -54,10 +57,7 @@ public static class SeenInPlay
         IReadOnlyList<KeyValuePair<string, double>>? values = null)
     {
         if (!FrameworkMod.Settings.noteSeenInPlay) return;
-        lock (gate)
-        {
-            if (!seenThisSession.Add(SeenLineRule.Identity(key, variant, on?.thingIDNumber))) return;
-        }
+        if (!seenThisSession.TryAdd(SeenLineRule.Identity(key, variant, on?.thingIDNumber), true)) return;
         // Built only for a sighting that is new: a thing's ID is text the game puts together each time it is asked.
         string? id = on?.ThingID;
         string line = SeenLineRule.Line(DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture), key, mod, version, detail,

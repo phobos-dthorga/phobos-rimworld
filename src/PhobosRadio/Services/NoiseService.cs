@@ -74,6 +74,10 @@ public sealed class NoiseService
     private readonly List<Jam> jams = new();
     private readonly List<RadioJammer> collected = new();
     private float fadeStartFraction = 1f;
+    /// <summary>The noise at each antenna's cell asked about since the last snapshot, and the scale it was worked out at (Radio 0.189.1).</summary>
+    private readonly Dictionary<IntVec3, LocalNoise> atAntenna = new();
+    private float antennaScale = -1f;
+    private const int MostCellsKept = 2048;
 
     public int SourceCount => sources.Count;
 
@@ -124,6 +128,7 @@ public sealed class NoiseService
         sources.Clear();
         points.Clear();
         counted.Clear();
+        atAntenna.Clear();
         fadeStartFraction = rules.noiseFadeStartFraction;
         RadioMachineNoiseDef machines = RadioMachineNoiseDef.Current;
         NoiseGuessDepth depth = RadioMod.Settings.machineNoiseDepth;
@@ -251,6 +256,23 @@ public sealed class NoiseService
             if (milliwatts > 0) noise = noise.Plus(source.Kind, milliwatts);
         }
         return noise;
+    }
+
+    /// <summary>
+    /// <see cref="LocalNoiseAt"/> for a cell an antenna stands at, kept until the next snapshot (Radio 0.189.1): every radio on a map is weighed
+    /// against every antenna of every station, each time with the noise at both ends, so without this the same few cells were summed over every
+    /// source dozens of times a pass. A picture asking about each cell once asks <see cref="LocalNoiseAt"/>, and keeps nothing.
+    /// </summary>
+    public LocalNoise LocalNoiseAtAntenna(IntVec3 cell, float metresPerCell)
+    {
+        // A picture of a whole map's cover asks the link budget about thousands of cells: more than this are not worth keeping.
+        if (antennaScale != metresPerCell || atAntenna.Count >= MostCellsKept)
+        {
+            atAntenna.Clear();
+            antennaScale = metresPerCell;
+        }
+        if (atAntenna.TryGetValue(cell, out LocalNoise held)) return held;
+        return atAntenna[cell] = LocalNoiseAt(cell, metresPerCell);
     }
 
     /// <summary>

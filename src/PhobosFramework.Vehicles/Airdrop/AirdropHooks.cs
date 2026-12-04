@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework;
+using Phobos.Framework.Persistence;
 using RimWorld;
 using Vehicles;
 using Verse;
@@ -37,13 +38,26 @@ public static class AirdropHooks
 
     static bool Hostile(VehiclePawn v) => v.Faction != null && v.Faction.HostileTo(Faction.OfPlayer);
 
-    /// <summary>Cost: one pass over the map's spawned pawns, asked only when an air defence looks (every 15 ticks at most while one works).</summary>
-    static List<Thing> InAirOver(Map map)
+    const int LookEveryTicks = 15;
+    static readonly TickCache<int, List<VehiclePawn>> hostileOn = new(LookEveryTicks, 16);
+
+    /// <summary>
+    /// The hostile vehicles on the map that are in the air now. Cost: one pass over the map's spawned pawns every <see cref="LookEveryTicks"/>
+    /// ticks for the hostile vehicles, however many air defences ask and however often (each asks every tick while it has no target); whether
+    /// each is in the air is read at every asking, so one that takes off is seen at once (Framework 0.442.1).
+    /// </summary>
+    static IEnumerable<Thing> InAirOver(Map map)
     {
-        var found = new List<Thing>();
+        if (!hostileOn.TryGet(map.uniqueID, out List<VehiclePawn> hostile)) hostileOn.Set(map.uniqueID, hostile = HostileOn(map));
+        return hostile.Count == 0 ? Enumerable.Empty<Thing>() : hostile.Where(v => v.Spawned && v.Map == map && OnMapFlight.Airborne(v));
+    }
+
+    static List<VehiclePawn> HostileOn(Map map)
+    {
+        var found = new List<VehiclePawn>();
         foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
         {
-            if (pawn is VehiclePawn v && Hostile(v) && OnMapFlight.Airborne(v)) found.Add(v);
+            if (pawn is VehiclePawn v && Hostile(v)) found.Add(v);
         }
         return found;
     }

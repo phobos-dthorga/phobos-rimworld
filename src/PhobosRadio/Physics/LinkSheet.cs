@@ -79,7 +79,9 @@ public sealed class LinkDirection
     public const string KeyMargin = "PhobosRadio_TermMargin";
 
     public LinkInputs Inputs { get; }
-    public IReadOnlyList<LinkTerm> Terms { get; }
+    private IReadOnlyList<LinkTerm>? terms;
+    /// <summary>The sheet's lines, put together when first read: most links are weighed, beaten by a better one and never shown (Radio 0.189.1).</summary>
+    public IReadOnlyList<LinkTerm> Terms => terms ??= SheetOf();
     public double ReceivedDbm { get; }
     public double SnrDb { get; }
     public double MarginDb { get; }
@@ -90,7 +92,12 @@ public sealed class LinkDirection
         ReceivedDbm = LinkMath.ReceivedDbm(inputs);
         SnrDb = ReceivedDbm - inputs.NoiseFloorDbm;
         MarginDb = LinkMath.MarginDb(inputs);
-        Terms = new[]
+    }
+
+    private LinkTerm[] SheetOf()
+    {
+        LinkInputs inputs = Inputs;
+        return new[]
         {
             new LinkTerm(KeyTransmitPower, inputs.TransmitPowerDbm, IsLevel: true),
             new LinkTerm(KeyTransmitAntenna, inputs.TransmitAntennaGainDbi),

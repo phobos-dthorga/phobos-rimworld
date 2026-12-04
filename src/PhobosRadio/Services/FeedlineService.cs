@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using Phobos.Framework;
 using PipeSystem;
 using Verse;
 
@@ -54,7 +55,7 @@ public static class FeedlineService
         if (port.PipeNet == null) return result;
         foreach (var connector in port.PipeNet.connectors)
         {
-            var antenna = connector.parent.TryGetComp<CompAntenna>();
+            var antenna = connector.parent.DefComp<CompAntenna>();
             if (antenna != null) result.Add(antenna);
         }
         return result;

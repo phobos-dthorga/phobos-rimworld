@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using Phobos.Framework;
 using Phobos.Radio.Physics;
 using RimWorld;
 using Verse;
@@ -445,15 +446,12 @@ public sealed class RadioNet : MapComponent
         }
     }
 
-    private readonly Dictionary<IntVec3, Physics.LocalNoise> noiseAtCell = new();
-
     /// <summary>Local noise at a cell from the last snapshot, by kind at the reference frequency (Radio 0.117.0). Kept for the cell until the
     /// next snapshot (Radio 0.137.0): a call afar weighs the same few antennas against many places.</summary>
     public Physics.LocalNoise LocalNoiseAt(IntVec3 cell)
     {
         EnsureFresh();
-        if (noiseAtCell.TryGetValue(cell, out var held)) return held;
-        return noiseAtCell[cell] = noise.LocalNoiseAt(cell, RadioMod.Settings.metresPerCell);
+        return noise.LocalNoiseAtAntenna(cell, RadioMod.Settings.metresPerCell);
     }
 
     /// <summary>Local noise at a cell from the last snapshot, in dBm, or −∞ when nothing reaches it.</summary>
@@ -522,7 +520,6 @@ public sealed class RadioNet : MapComponent
         nextRecomputeTick = Find.TickManager.TicksGame + rules.recomputeIntervalTicks;
         Clear();
         noise.Snapshot(map, rules);
-        noiseAtCell.Clear();
         CollectStations();
         // Before the check below, so a vehicle's radio still shows "no station" (Radio 0.10.0).
         CollectMobileRadios();
@@ -534,12 +531,16 @@ public sealed class RadioNet : MapComponent
         }
 
         var metresPerCell = RadioMod.Settings.metresPerCell;
+        // Radio 0.189.1: each radio's own end is worked out once and weighed against every station, not once for each of them.
+        var mobileEnds = new List<(RadioEndpoint end, Pawn wearer)>(mobileRadios.Count);
+        foreach (var (handheld, wearer) in mobileRadios) mobileEnds.Add((RadioEndpoint.BuiltIn(handheld.parent, wearer.Position, handheld), wearer));
+        var fixedEnds = new List<RadioEndpoint>(fixedRadios.Count);
+        foreach (var fixedRadio in fixedRadios) fixedEnds.Add(RadioEndpoint.BuiltIn(fixedRadio.parent, fixedRadio.parent.Position, fixedRadio));
         foreach (var station in stations)
         {
             var stationEnds = StationEndpoints(station, metresPerCell);
-            foreach (var (handheld, wearer) in mobileRadios)
+            foreach (var (handheldEnd, wearer) in mobileEnds)
             {
-                var handheldEnd = RadioEndpoint.BuiltIn(handheld.parent, wearer.Position, handheld);
                 LinkEvaluation? link = null;
                 foreach (var stationEnd in stationEnds)
                 {
@@ -551,9 +552,8 @@ public sealed class RadioNet : MapComponent
                 if (!bestByPawn.TryGetValue(wearer, out var best) || link.MarginDb > best.MarginDb) bestByPawn[wearer] = link;
             }
             // Base turrets' own radios (Radio 0.20.0): fixed, so each is one more link per station, worked out as a hand-held's.
-            foreach (var fixedRadio in fixedRadios)
+            foreach (var fixedEnd in fixedEnds)
             {
-                var fixedEnd = RadioEndpoint.BuiltIn(fixedRadio.parent, fixedRadio.parent.Position, fixedRadio);
                 LinkEvaluation? link = null;
                 foreach (var stationEnd in stationEnds)
                 {
@@ -892,7 +892,7 @@ public sealed class RadioNet : MapComponent
     {
         foreach (var building in map.listerBuildings.allBuildingsColonist)
         {
-            var radio = building.TryGetComp<CompRadio>();
+            var radio = building.DefComp<CompRadio>();
             if (radio == null || !radio.Props.isStation) continue;
             // Flicked off, broken down or unwired: it reaches nobody. Since Radio 0.72.0 a solar flare alone does not stop it (the radio's own
             // flare, RadioFlare.Works).

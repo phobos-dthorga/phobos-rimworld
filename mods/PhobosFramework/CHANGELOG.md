@@ -16,6 +16,19 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.442.1] - 2026-12-04 - Draft
+
+Less work for the same play, found in a recording of the owner's colony with the new savings report. Nothing in play changes. Not yet tested in game. **No setting is new or changed.**
+
+### Changed
+
+- **Air defences look for hostile aircraft once every 15 ticks for a whole map**, not once for each turret each time it asks. Whether an aircraft is in the air is still read at every look, so one that takes off is seen at once.
+- **Testing notes cost less**: with Note features as they are seen working on, asking whether a thing has been noted already no longer takes a lock.
+
+### For modders
+
+- **DefComp asks a thing for a comp only if its kind can have one.** Asking the game for a comp that is not there is far dearer than finding one. It finds comps that Defs list, not one given to a single thing in play.
+
 ## [0.442.0] - 2026-12-04 - Draft
 
 What the colony's places have to say, for D'thorga Radio Framework 0.189.0 to carry. Without it nothing in play changes. Not yet tested in game (rows 1297 to 1299, 1308 and 1310).

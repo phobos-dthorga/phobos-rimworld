@@ -1194,6 +1194,7 @@ PhobosReports.AddStanding("my mod's kilns", home => KilnsOutOfLime(home).Select(
 | --- | --- |
 | `OptionalMods` | Active mods and Defs by name, cached; `StaticMember` and `SettingField` read another mod's setting by name |
 | `LoadReport` | The one load line, optionally naming the part of a mod it reports |
+| `DefComp<T>` (0.442.1) | `thing.DefComp<CompMine>()` in place of `TryGetComp`, where most of the things asked have no such comp: a kind whose Def lists none answers at once. It does not find a comp given to one thing in play |
 | `DisplayMode`, `SettingsUi.DrawDisplayMode` | The Plain, Operator and Engineer display mode |
 | `SettingsUi.Section`, `SettingsScroll` | Headings and a scrolling settings page |
 | `SettingsUi.Warning`, `SettingsUi.Choice` | A setting's cost in amber; a menu of preset choices |

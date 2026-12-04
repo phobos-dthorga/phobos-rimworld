@@ -24,6 +24,18 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.189.1] - 2026-12-04 - Draft
+
+Less work for the same play. In the owner's colony the radio net took about 1.1 ms of each tick, the dearest thing D'thorga mods do there. Every link, figure and reading comes out the same. **Needs D'thorga Framework 0.442.1: install both together.** Not yet tested in game. **No setting is new or changed.**
+
+### Changed
+
+- **The noise at an antenna is added up once a pass**, not again for every radio weighed against it.
+- **A hand-held's own end of a link is worked out once a pass**, not once for each station, and a radio that takes no upgrades is no longer asked for them.
+- **A link's sheet of figures is put together when it is read**, not for every link that is tried and beaten by a better one.
+- **What a wall or rock costs a signal is worked out once for each kind**, not for each line that crosses it.
+- **The Log tab looks for radio friends once a second while it is open**, not twice every time it is drawn.
+
 ## [0.189.0] - 2026-12-04 - Draft
 
 Your own people by mail, the third slice of radio mail. Needs D'thorga Framework 0.442.0. Every figure is authored. Not yet tested in game (rows 1297 to 1315). **No setting is new or changed.**

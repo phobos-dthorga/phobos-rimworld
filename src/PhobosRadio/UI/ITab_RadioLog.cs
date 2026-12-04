@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Phobos.Framework.Interface;
+using Phobos.Framework.Persistence;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -89,7 +90,7 @@ public class ITab_RadioLog : StationTab
         StationPanel.PowerLine(radio, StationPanel.DisplayLine(lcd));
         if (call.Length > 0 && Seen.Wants("radio.log-tab-panel", station)) Seen.Note("radio.log-tab-panel", station, call);
 
-        int friends = map.mapPawns.FreeColonists.Count(p => RadioFriends.Of(p) is { Friend: not null });
+        int friends = FriendsOf(map).Count(held => held.friendship.Friend != null);
         float countersEnd = StationPanel.Counters(lcd, lcd.yMax + 6f,
             (RadioQsl.Cards.Count, "PhobosRadioLog_CountCards".Translate(), Color.white),
             (awards, "PhobosRadioLog_CountAwards".Translate(), Color.white),
@@ -143,11 +144,23 @@ public class ITab_RadioLog : StationTab
 
     private const float FriendRowHeight = 42f;
 
-    private static float Friends(Map map, float width, float y)
+    /// <summary>The colonists with a radio friend, looked for once a game second while the tab is open (Radio 0.189.1). The game goes through
+    /// everything on the map that can hold a person each time it is asked for its colonists, and the tab asked twice every time it was drawn.</summary>
+    private static readonly TickCache<int, List<(Pawn colonist, RadioFriendship friendship)>> friendsOn = new(GenTicks.TicksPerRealSecond, 16);
+
+    private static List<(Pawn colonist, RadioFriendship friendship)> FriendsOf(Map map)
     {
-        var held = new List<(Pawn colonist, RadioFriendship friendship)>();
+        if (friendsOn.TryGet(map.uniqueID, out var held)) return held;
+        held = new List<(Pawn colonist, RadioFriendship friendship)>();
         foreach (Pawn colonist in map.mapPawns.FreeColonists)
             if (RadioFriends.Of(colonist) is { Friend: not null } friendship) held.Add((colonist, friendship));
+        friendsOn.Set(map.uniqueID, held);
+        return held;
+    }
+
+    private static float Friends(Map map, float width, float y)
+    {
+        var held = FriendsOf(map).Where(h => h.friendship.Friend != null).ToList();
         y = PhobosRows.SectionBar(y, width, RadioLogIcons.Friends, "PhobosRadioLog_Friends".Translate(), held.Count.ToString());
         if (held.Count == 0) return StationPanel.DimLine(width, y, "PhobosRadioLog_NoFriends".Translate());
         RadioRulesDef rules = RadioRulesDef.Current;

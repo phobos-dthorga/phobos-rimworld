@@ -130,8 +130,8 @@ public static class LinkBudgetService
         var mode = a.Mode;
         var distanceMetres = a.Cell.DistanceTo(b.Cell) * metresPerCell;
         // Radio 0.117.0 (rows MN4, MN5): the colony's noise at each antenna by kind, heard by band below, the blanker cutting the clicks.
-        var localAtA = noise.LocalNoiseAt(a.Cell, metresPerCell);
-        var localAtB = noise.LocalNoiseAt(b.Cell, metresPerCell);
+        var localAtA = noise.LocalNoiseAtAntenna(a.Cell, metresPerCell);
+        var localAtB = noise.LocalNoiseAtAntenna(b.Cell, metresPerCell);
         var bands = rules.MarginBands;
 
         LinkEvaluation? best = null;

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework;
 using Phobos.Framework.Upgrades;
 using Verse;
 
@@ -100,16 +101,17 @@ public static class RadioUpgrades
     {
         into.Clear();
         into.AddRange(own);
-        if (UpgradeBands.Count == 0 || building.TryGetComp<CompPhobosBuildingUpgrades>() is not { } upgrades) return;
+        if (UpgradeBands.Count == 0 || building.DefComp<CompPhobosBuildingUpgrades>() is not { } upgrades) return;
         foreach (var band in UpgradeBands)
         {
             if (!into.Contains(band) && upgrades.Figure(band.upgradeFigure!, 0f) >= 1f) into.Add(band);
         }
     }
 
-    /// <summary>A figure on a building: what its fitted upgrades set, else its own.</summary>
+    /// <summary>A figure on a building: what its fitted upgrades set, else its own. A hand-held has no upgrades, and is asked for about eight
+    /// figures each time its end of a link is worked out, so a kind that takes none answers at once (Radio 0.189.1).</summary>
     public static float Figure(Thing thing, string name, float own) =>
-        thing.TryGetComp<CompPhobosBuildingUpgrades>()?.Figure(name, own) ?? own;
+        thing.DefComp<CompPhobosBuildingUpgrades>()?.Figure(name, own) ?? own;
 
     /// <summary>A station's noise figure once its upgrades are fitted, never below 0 dB.</summary>
     public static float NoiseFigureDb(Thing station, float own) =>
