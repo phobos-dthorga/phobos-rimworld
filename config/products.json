@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "description": "Every mod this repository makes or made, each under one fixed ID (phobos-modkit docs/products.md). An ID never changes and is never shown to a person. A renamed mod gets its new name first in names, and keeps the old one after it. A merged mod stays here, with mergedInto. inRows is how the test list writes the mod before a version.",
+  "products": [
+    {"id": "rimworld-framework", "kind": "mod", "names": ["D'thorga Framework"], "folder": "PhobosFramework", "changelog": "mods/PhobosFramework/CHANGELOG.md", "packageIds": ["PhobosDthorga.Framework"], "inRows": ["Framework"]},
+    {"id": "rimworld-medical", "kind": "mod", "names": ["D'thorga Medical"], "folder": "PhobosMedical", "changelog": "mods/PhobosMedical/CHANGELOG.md", "packageIds": ["PhobosDthorga.Medical"], "inRows": ["Medical"]},
+    {"id": "rimworld-radio-framework", "kind": "mod", "names": ["D'thorga Radio Framework"], "folder": "PhobosRadioFramework", "changelog": "mods/PhobosRadioFramework/CHANGELOG.md", "packageIds": ["PhobosDthorga.RadioFramework"], "inRows": ["Radio Framework", "Radio"]},
+    {"id": "rimworld-vehicles", "kind": "mod", "names": ["D'thorga Vehicles"], "folder": "PhobosVehicles", "changelog": "mods/PhobosVehicles/CHANGELOG.md", "packageIds": ["PhobosDthorga.Vehicles"], "inRows": ["Vehicles"]},
+    {"id": "rimworld-patches", "kind": "mod", "names": ["D'thorga Patches", "D'thorga Vehicle Patches"], "folder": "PhobosPatches", "changelog": "mods/PhobosPatches/CHANGELOG.md", "packageIds": ["PhobosDthorga.Patches"], "inRows": ["Patches"]},
+    {"id": "rimworld-factory-additions", "kind": "mod", "names": ["D'thorga Factory Additions"], "folder": "PhobosFactoryAdditions", "changelog": "mods/PhobosFactoryAdditions/CHANGELOG.md", "packageIds": ["PhobosDthorga.FactoryAdditions"], "inRows": ["Factory Additions"]},
+    {"id": "rimworld-farming", "kind": "mod", "names": ["D'thorga Farming"], "folder": "PhobosFarming", "changelog": "mods/PhobosFarming/CHANGELOG.md", "packageIds": ["PhobosDthorga.Farming"], "inRows": ["Farming"]},
+    {"id": "rimworld-chemistry", "kind": "mod", "names": ["D'thorga Chemistry"], "folder": "PhobosChemistry", "changelog": "mods/PhobosChemistry/CHANGELOG.md", "packageIds": ["PhobosDthorga.Chemistry"], "inRows": ["Chemistry"]},
+    {"id": "rimworld-water-tap", "kind": "mod", "names": ["D'thorga Water Tap"], "folder": "PhobosWaterTap", "changelog": "mods/PhobosWaterTap/CHANGELOG.md", "packageIds": ["PhobosDthorga.WaterTap"], "inRows": ["Water Tap"]},
+    {"id": "rimworld-burns-and-smoke", "kind": "mod", "names": ["D'thorga Burns and Smoke"], "folder": "PhobosBurnsAndSmoke", "changelog": "mods/PhobosBurnsAndSmoke/CHANGELOG.md", "packageIds": ["PhobosDthorga.BurnsAndSmoke"], "mergedInto": "rimworld-medical"},
+    {"id": "rimworld-emergency-dosing", "kind": "mod", "names": ["D'thorga Emergency Dosing"], "folder": "PhobosDosing", "changelog": "mods/PhobosDosing/CHANGELOG.md", "packageIds": ["PhobosDthorga.Dosing"], "mergedInto": "rimworld-medical"},
+    {"id": "rimworld-medical-equipment", "kind": "mod", "names": ["D'thorga Medical Equipment"], "folder": "PhobosMedicalEquipment", "changelog": "mods/PhobosMedicalEquipment/CHANGELOG.md", "packageIds": ["PhobosDthorga.MedicalEquipment"], "mergedInto": "rimworld-medical"},
+    {"id": "rimworld-medical-save-bridge", "kind": "mod", "names": ["D'thorga Medical Save Bridge"], "folder": "PhobosMedicalSaveBridge", "changelog": "mods/PhobosMedicalSaveBridge/CHANGELOG.md", "packageIds": ["PhobosDthorga.MedicalSaveBridge"], "mergedInto": "rimworld-medical"},
+    {"id": "rimworld-triage", "kind": "mod", "names": ["D'thorga Triage"], "folder": "PhobosTriage", "changelog": "mods/PhobosTriage/CHANGELOG.md", "packageIds": ["PhobosDthorga.Triage"], "mergedInto": "rimworld-medical"},
+    {"id": "rimworld-missile-patches", "kind": "mod", "names": ["D'thorga Missile Patches"], "folder": "PhobosMissilePatches", "changelog": "mods/PhobosMissilePatches/CHANGELOG.md", "packageIds": ["PhobosDthorga.MissilePatches"], "mergedInto": "rimworld-patches"}
+  ]
+}

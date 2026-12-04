@@ -1295,8 +1295,8 @@
     "865": ["radio.rf-in-shack"],
     "866": [{"key": "radio.operator-ear", "expect": {"shiftDb": "-3..3"}}],
     "880": [{"key": "radio.swr-meter", "variant": "TunedBySet"}],
-    "881": [{"key": "radio.swr-meter", "variant": "AtAntenna"}],
-    "882": [{"key": "radio.swr-meter", "variant": "Matched"}],
+    "1723": [{"key": "radio.swr-meter", "variant": "AtAntenna"}],
+    "1724": [{"key": "radio.swr-meter", "variant": "Matched"}],
     "893": {"parts": {"it turns to the latest call": [{"key": "radio.yagi-turned", "variant": "LatestCall"}],
       "it turns to the weakest call": [{"key": "radio.yagi-turned", "variant": "StrongestNeed"}]}},
     "894": [{"key": "radio.yagi-gain", "expect": {"gainDbi": "-14..7.5"}}],
@@ -2560,12 +2560,6 @@
     "vehicles.upgrade-needs-research": "rows 26 and 195 both see an upgrade refused for unfinished research: 26 on our trucks with the research tree, 195 on every vehicle, the Harrier among them"
   },
   "unrowed": {},
-  "versionNames": {
-    "D'thorga Framework": "Framework",
-    "D'thorga Medical": "Medical",
-    "D'thorga Factory Additions": "Factory Additions",
-    "D'thorga Farming": "Farming"
-  },
   "prefixes": {
     "vehicles.feed-refused.": "the feed's electrical load or supply, from FeedSpec.load (winch, fieldLab, sonar, listening, tankPump)",
     "vehicles.stage.": "a notable stage entered, by the quantity's name (Framework 0.123.0)",
