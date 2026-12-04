@@ -140,6 +140,8 @@ The masts on the inverted L were looked at and **are kept** [A]: hanging an inve
 **An honest aside [A]:** our hand-held's own antenna counts 0 dBi [D]; a real short flexible one is several decibels worse [unverified]. Making it honest would make the long whip
 matter, and would shorten every hand-held's reach. It is not proposed here; say the word and it becomes a choice.
 
+**RU22 and RU23 are leaned on** by the design of [a radio station for music and talk](radio-broadcast-station.md) (4 Dec 2026): a subpersona that plays and reads the news, and a programme for passive radar to listen by all day.
+
 ## What each lets, stops and changes, and who notices
 
 By group, as the shared rule asks of a new behaviour. **Stops** is "nothing" throughout unless said: these only add.

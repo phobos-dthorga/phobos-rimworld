@@ -57,6 +57,8 @@ Figures marked **[A]** are authored starting values; **[I]** is our inference.
 **Players' seated riders are untouched**: only a visit ends by itself. Someone the player put aboard stays until the player takes them
 out, as now.
 
+**A station to listen to**, and crews of armed vehicles and aircraft hearing it on the radio they have, is designed in [a radio station for music and talk](radio-broadcast-station.md#b-listening) (4 Dec 2026, BR10).
+
 ## The three questions, and the fourth
 
 | Question | Answer |

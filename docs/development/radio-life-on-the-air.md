@@ -482,6 +482,7 @@ colonists keep chatting; **who notices**: every faction (by its kit), the radio 
   towns (100 W, 30 m, a quieter receiver, 6 dBi, every band including the aviation bands); and the **Empire's** (with Royalty: 250 W, 40 m),
   for "the Empire's licensed bands". A kit naming a faction wins over its tech level. Outposts and mining sites are not settlements in the
   game, so "they carry less" is not built.
+- **What may follow** [O, 4 Dec 2026]: each town with a mix of its own, not each kind of faction: [a living region](living-region.md#a-each-town-its-own-mix). Design only.
 - **What changes for a colony already playing**: a **hostile tribe or medieval town can no longer overhear** a trader request (before, any
   hostile settlement in reach could); **spacer and higher towns are heard further and hear further**, and the Empire's furthest. Tribes
   and medieval towns were already out of reach of every call, friend and doctor, so nothing they gave is taken away.
@@ -522,6 +523,7 @@ colonists keep chatting; **who notices**: every faction (by its kit), the radio 
   **listening** as recreation where they stand; the broadcaster's skill sets how much it lifts them [A]. When it ends, colonists **in a
   caravan the colony's stations reach** get a small "heard the broadcast" memory [A].
 - **Not built**: neighbours' goodwill for a good broadcast, ceremonies heard by radio, and the cab stereo or other mods' radios tuning in.
+  All three are in the design of [a whole radio station](radio-broadcast-station.md), which has this evening as its first rung.
 - **Cost**: the game's recreation pick asks two cheap questions (the hour, whether today's broadcast is done); the caravans' reach home is
   searched once when a broadcast ends.
 

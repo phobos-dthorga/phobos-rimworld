@@ -192,6 +192,193 @@
       ],
       "lean": "coaster",
       "why": "She fits most harbours, and one ship serves traders, guests and you."
+    },
+    {
+      "id": "station-first",
+      "asked": "2026-12-04",
+      "from": "docs/development/radio-broadcast-station.md, choice 1",
+      "question": "The radio station: which part comes first?",
+      "context": "You asked for a station with music and talk, hosts, and later a persona core. It is designed in six slices and nothing is built. Each slice waits for your word.",
+      "options": [
+        {
+          "id": "on-air",
+          "label": "On the air, small",
+          "detail": "The radio desk you have gets a broadcast upgrade. People, vehicles and aircraft listen, and you see the number of listeners and fans."
+        },
+        {
+          "id": "studio",
+          "label": "The studio at once",
+          "detail": "A room with a desk for two hosts, linked gear and a mast. Needs pictures bought first."
+        },
+        {
+          "id": "tapes",
+          "label": "Tapes first",
+          "detail": "Recording sessions, the archive and playlists, played from the desk you have."
+        },
+        {
+          "id": "towns",
+          "label": "The region's towns first",
+          "detail": "Each town gets radios of its own mix before there is a station for them to hear."
+        }
+      ],
+      "lean": "on-air",
+      "why": "It is the smallest part you can play with, and it shows whether the listening feels right before any picture is bought."
+    },
+    {
+      "id": "station-takes",
+      "asked": "2026-12-04",
+      "from": "docs/development/radio-broadcast-station.md, choice 2",
+      "question": "How should recording a tape go?",
+      "context": "A tape is made from something that really happened in your colony, such as 'The Night the Boomalopes Came, told by Twik'.",
+      "options": [
+        {
+          "id": "takes",
+          "label": "Takes: keep it, or go again",
+          "detail": "You read how a take went and choose. Another may be better, but the voice tires. When you leave it alone, the host decides."
+        },
+        {
+          "id": "one",
+          "label": "One take",
+          "detail": "It is what it is. Quicker, and no window to answer."
+        },
+        {
+          "id": "host",
+          "label": "The host always decides",
+          "detail": "You only pick who and what."
+        }
+      ],
+      "lean": "takes",
+      "why": "It is a small gamble with a story in it, and it never forces itself on you."
+    },
+    {
+      "id": "station-fan",
+      "asked": "2026-12-04",
+      "from": "docs/development/radio-broadcast-station.md, choice 3",
+      "question": "What does one fan stand for?",
+      "context": "The station shows how many are listening now, and how many fans you have in each town and in all. The game has no number of people for a town, so each would get one.",
+      "options": [
+        {
+          "id": "person",
+          "label": "One person in a town",
+          "detail": "'312 fans' means 312 people. A town has a few hundred at most."
+        },
+        {
+          "id": "share",
+          "label": "A share of each town, in percent",
+          "detail": "Easy to compare, harder to be fond of."
+        },
+        {
+          "id": "points",
+          "label": "Points, with no people behind them",
+          "detail": "It can grow without end, as a score does."
+        }
+      ],
+      "lean": "person",
+      "why": "A number of people is something to care about, and it tells you when a town has no more to win."
+    },
+    {
+      "id": "station-persona-will",
+      "asked": "2026-12-04",
+      "from": "docs/development/radio-broadcast-station.md, choice 4",
+      "question": "When a persona core runs the station, may it have a will of its own?",
+      "context": "The persona is a true host with a name, favourites and a following. This is about how far that goes.",
+      "options": [
+        {
+          "id": "moods",
+          "label": "Moods only",
+          "detail": "It sounds cheerful or low, and that is all."
+        },
+        {
+          "id": "wishes",
+          "label": "Wishes it asks for",
+          "detail": "It asks for a certain record, a better mast, or a guest. Granting them makes better radio. It never does harm."
+        },
+        {
+          "id": "will",
+          "label": "A will",
+          "detail": "It may refuse a programme, or fall silent until something is put right."
+        }
+      ],
+      "lean": "wishes",
+      "why": "It becomes somebody, and your station never stops because of it."
+    },
+    {
+      "id": "region-radios-change",
+      "asked": "2026-12-04",
+      "from": "docs/development/living-region.md, choice 1",
+      "question": "Should towns' radios change as the years go by?",
+      "context": "Each town would have its own mix: some VHF and UHF and no HF, others quite different. A friend's bands are never cut off by an update.",
+      "options": [
+        {
+          "id": "events",
+          "label": "Yes, as events",
+          "detail": "A storm takes a mast, a town buys an HF set, a raid silences one for weeks. You hear about it."
+        },
+        {
+          "id": "you",
+          "label": "Only by what you do",
+          "detail": "You sell, give or mend their radios. Nothing else changes them."
+        },
+        {
+          "id": "fixed",
+          "label": "No, fixed for the game",
+          "detail": "What a town has at the start, it keeps."
+        }
+      ],
+      "lean": "events",
+      "why": "It gives the towns a history, and gives you a reason to help. It would be slow, and you would be told."
+    },
+    {
+      "id": "region-crossfire",
+      "asked": "2026-12-04",
+      "from": "docs/development/living-region.md, choice 2",
+      "question": "Missiles between enemy factions: whose are they?",
+      "context": "InterRim Ballistic Missile can fire between factions, but at your settings (its defaults) only during its nuclear war. Those strikes destroy towns.",
+      "options": [
+        {
+          "id": "both",
+          "label": "Both",
+          "detail": "Its missiles when it fires them, and at other times small exchanges of our own that only radar and radio notice."
+        },
+        {
+          "id": "mod",
+          "label": "Only with that mod",
+          "detail": "Nothing of ours flies. The sky is quiet outside a nuclear war."
+        },
+        {
+          "id": "ours",
+          "label": "Only ours",
+          "detail": "We leave that mod's strikes to its own alerts."
+        }
+      ],
+      "lean": "both",
+      "why": "It gives you ordinary crossfire without a nuclear war, and works for players without the mod. The two never run for the same war."
+    },
+    {
+      "id": "region-towns-lost",
+      "asked": "2026-12-04",
+      "from": "docs/development/living-region.md, choice 3",
+      "question": "Can towns be lost for good in other factions' wars?",
+      "context": "A town that is lost takes its friends, traders and research partners with it. This is about our own events. Other mods keep their own rules.",
+      "options": [
+        {
+          "id": "off",
+          "label": "A setting that starts off",
+          "detail": "Strikes hurt and silence a town, and it mends. Players who want more switch it on."
+        },
+        {
+          "id": "on",
+          "label": "A setting that starts on",
+          "detail": "Wars have an end for some, unless a player switches it off."
+        },
+        {
+          "id": "never",
+          "label": "Never",
+          "detail": "Our events never end a town."
+        }
+      ],
+      "lean": "off",
+      "why": "By your own rule a high risk starts off, with a setting of its own."
     }
   ]
 }

@@ -410,6 +410,8 @@ All 389 active mods were searched for water in their descriptions and code. Four
 | **Buoys come in two opposite systems** | Region A (Europe, Africa, Australia) has red to port coming in; Region B (the Americas, Japan) red to starboard [S, summary]. Each planet's towns agree with each other, and a player's first wrong guess would be funny once [A] |
 | **Warnings have fixed steps** | The US National Weather Service calls 34 to 47 knots a gale and 48 to 63 a storm, and says there is **no precise definition of a small craft**: any boat the weather could hurt is one [S] |
 
+**The station, and its pirate:** crews hear [the colony's radio station](radio-broadcast-station.md#b-listening) on the set they have, and ring in on marine VHF; a station aboard the large workboat is its BR43 (design only).
+
 **A candid word on the lighthouse:** as a machine it does little. It is worth having for its keeper and the castaway who saw it, once there is something at sea
 to guide in.
 

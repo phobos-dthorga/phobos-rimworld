@@ -29,6 +29,8 @@ every row states its cost before it is built; nothing runs every tick for a whol
 
 ## Ideas: recreation (recorded only)
 
+**RE2 and RE6 are taken up** in the design of [a radio station for music and talk](radio-broadcast-station.md#b-listening) (4 Dec 2026), which would give them something to listen to.
+
 | # | Idea | What the player sees | Cost | Risk |
 | --- | --- | --- | --- | --- |
 | RE1 | **Scanning the bands** (shortwave listening) | A colonist turns the dial for fun at a desk or on a hand-held; no radio friend needed. They log what they hear (beacons, rare stations, an expedition, a weather bulletin) and now and then find something: a listener card, a station new to the Log, an overheard caravan. HF desks hear most | A joy giver, asked only when the game seeks recreation for a colonist; reads lists already kept (beacons, rare stations, the HF outlook) | None |
