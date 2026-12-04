@@ -290,6 +290,21 @@ on 8 Nov 2026 (`scripts/art/openai_images.py`, used by `scripts/generate-art.py`
 `tests/test_openai_images.py`. **First real images: the tanker pilot, 8 Nov 2026, four at US$0.0295 each** ([record](../../assets/phobos-vehicles/README.md)). The rules for using it, learnt in Phobos
 Ostranauts, are in [paid image generation rules](paid-image-generation-rules.md): read them before writing a request.
 
+### The model
+
+**GPT Image 2.6 Sunburst (`gpt-image-2.6-sunburst`) since 4 Dec 2026**: the owner left the choice to the agent ("Whichever one you suggest we
+should migrate towards, after deducing that it's a good fit, of course"). **No picture has been made with it yet; the owner's eye on the
+first one decides.**
+
+- OpenAI ends gpt-image-2 on 10 February 2027 and names two replacements at the same prices, Sunburst and Flare; Sunburst "where editing precision
+  matters most". Ours are nearly always drawn after references.
+- Sizes, qualities and references are asked for in the same way, so our wording carries over. A request may name
+  `gpt-image-2.6-flare` or `gpt-image-2` as its `"model"`.
+- **The look-ahead estimate is high on purpose, US$0.415 a picture at every quality**: OpenAI does not say how many tokens these models write.
+  Give `--max-usd` room for it, and **put the real figures in `openai_images.py` once the first records have them**.
+
+### How it runs
+
 - **The key** is read from the `OPENAI_API_KEY` environment variable only (the owner's user variable). It is never written to
   a file, record or report, and key-shaped text in an error is blanked. The owner's key is a restricted key: it may make
   images but not list models, which the engine never needs. On 8 Nov 2026 a deliberately invalid request (a 7 by 7 size)
@@ -300,7 +315,7 @@ Ostranauts, are in [paid image generation rules](paid-image-generation-rules.md)
   `{"image": path, "role": "what it is for"}`; the role is recorded and belongs in the prompt too. **A reference must be our
   own art** (under `assets/`, `mods/` or `.local/art/`): the engine refuses the game's extracted textures and other authors'
   art before anything is sent. `"seeds"` are attempt numbers that name the
-  files; the API has no seed, so a rerun differs. Local settings (`init`, `lora`, `steps`, `cfg`, `model`) are refused.
+  files; the API has no seed, so a rerun differs. Local settings (`init`, `lora`, `steps`, `cfg`) are refused.
 - **The cap:** `--max-usd` is required for any paid request (`"max_usd"` in a night step). Before each image the run checks
   that what is spent plus that image's highest estimate stays within the cap, and stops otherwise. The cost recorded is worked
   out from the token counts OpenAI returns, at the pricing page's rates; a call with no answer counts its estimate, because it

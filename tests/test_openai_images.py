@@ -119,6 +119,14 @@ class CostTests(unittest.TestCase):
     def test_no_usage_gives_no_cost(self):
         self.assertIsNone(paid.cost_usd(None))
 
+    def test_a_request_may_name_another_of_openais_models(self):
+        older = good_request(model='gpt-image-2')
+        self.assertEqual(paid.request_problems(older), [])
+        self.assertEqual(paid.generation_body(older)['model'], 'gpt-image-2')
+        self.assertIn('gpt-image-2 ', paid.record_fields(older)['generator'])
+        self.assertLess(paid.estimate_usd(older), paid.estimate_usd(good_request()))
+        self.assertTrue(paid.request_problems(good_request(model='gpt-image-9')))
+
     def test_the_estimate_grows_with_size_and_references(self):
         base = paid.estimate_usd(good_request())
         self.assertAlmostEqual(base, paid.ESTIMATE_PER_IMAGE['medium'])
@@ -146,7 +154,7 @@ class CallTests(unittest.TestCase):
         request = fake.requests[0]
         self.assertTrue(request.full_url.endswith('/images/generations'))
         body = json.loads(request.data)
-        self.assertEqual(body['model'], 'gpt-image-2')
+        self.assertEqual(body['model'], paid.MODEL)
         self.assertEqual(body['size'], '1024x1536')
         self.assertEqual(body['quality'], 'medium')
         self.assertNotIn('response_format', body)
@@ -172,7 +180,7 @@ class CallTests(unittest.TestCase):
         body = request.data
         self.assertEqual(body.count(b'name="image[]"'), 2)
         self.assertLess(body.index(b'north.png'), body.index(b'turned.png'))
-        self.assertIn(b'name="model"\r\n\r\ngpt-image-2', body)
+        self.assertIn(b'name="model"\r\n\r\n' + paid.MODEL.encode() + b'\r\n', body)
 
     def test_a_rate_limit_is_waited_out(self):
         fake = FakeOpenAI(http_error(429, 'rate_limit_exceeded'), image_reply())
@@ -262,7 +270,7 @@ class PaidRunTests(PaidRunCase):
 
     def test_the_cap_stops_the_run_before_an_image_that_could_pass_it(self):
         self.write(good_request(seeds=[1, 2, 3]))
-        result = self.run_paid(max_usd=0.10)  # Each may cost up to 0.053 and costs 0.04: 0.08 spent, and 0.133 would pass.
+        result = self.run_paid(max_usd=0.47)  # Each may cost up to 0.415 and costs 0.04: 0.08 spent, and 0.495 would pass.
         self.assertEqual(result['made'], 2)
         self.assertIn('cap', result['stopped'])
 
@@ -329,7 +337,7 @@ class ArtRunPaidTests(PaidRunCase):
         self.write(good_request())
         code, out = self.main('--dry-run')
         self.assertEqual(code, 0)
-        self.assertIn('US$0.11', out)
+        self.assertIn('US$0.83', out)
         self.assertEqual(self.calls, [])
 
     def test_a_dry_run_shows_what_would_be_refused(self):

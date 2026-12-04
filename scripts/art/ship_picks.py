@@ -15,6 +15,7 @@ somewhere else than ships_as because the owner kept two.
 import argparse
 import hashlib
 import json
+import math
 import subprocess
 import sys
 from pathlib import Path
@@ -76,6 +77,24 @@ def extra_arguments(entry: dict, pick: str) -> list[str]:
     return out
 
 
+def ship(entry: dict, pick: str, request: str, master: Path, size: int, note: str = '') -> Path:
+    """Exports one picked try to where it ships, with its record. The files land where art_paths.landing says; the place is returned."""
+    target = ROOT / target_of(entry, pick)
+    landed = art_paths.landing(target)
+    landed.parent.mkdir(parents=True, exist_ok=True)
+    # The request's own canvas gives the sprite's shape (28 Nov 2026: a 3:2 board shipped square without it).
+    w, h = int(entry.get('width', 1)), int(entry.get('height', 1))
+    aspect = f'{w // math.gcd(w, h)}:{h // math.gcd(w, h)}'
+    subprocess.run([sys.executable, str(HERE / 'export_sprite.py'), str(master), str(target), '--size', str(size), '--aspect', aspect,
+                    *extra_arguments(entry, pick)],
+                   check=True, stdout=subprocess.DEVNULL)
+    try_record = json.loads(master.with_suffix('.json').read_text(encoding='utf-8'))
+    text = record_text(entry['name'], pick, entry, request, try_record, master, landed, size, note)
+    base = target.with_suffix('')
+    art_paths.record_path(base.with_name(base.name + '.record.md')).write_text(text, encoding='utf-8')
+    return target
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('request')
@@ -95,19 +114,7 @@ def main(argv=None) -> int:
         if flags := sort_rules.flagged_in_record(master):
             print(f'refused {master.name}: near-copy flag against {", ".join(f["source"] for f in flags)}')
             return 1
-        target = ROOT / target_of(entry, pick)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        # The request's own canvas gives the sprite's shape (28 Nov 2026: a 3:2 board shipped square without it).
-        import math
-        w, h = int(entry.get('width', 1)), int(entry.get('height', 1))
-        aspect = f'{w // math.gcd(w, h)}:{h // math.gcd(w, h)}'
-        subprocess.run([sys.executable, str(HERE / 'export_sprite.py'), str(master), str(target), '--size', str(args.size), '--aspect', aspect,
-                        *extra_arguments(entry, pick)],
-                       check=True, stdout=subprocess.DEVNULL)
-        try_record = json.loads(master.with_suffix('.json').read_text(encoding='utf-8'))
-        text = record_text(name, pick, entry, request, try_record, master, target, args.size, notes.get(name, ''))
-        base = target.with_suffix('')
-        art_paths.record_path(base.with_name(base.name + '.record.md')).write_text(text, encoding='utf-8')
+        target = ship(entry, pick, request, master, args.size, notes.get(name, ''))
         print('shipped', target.relative_to(ROOT).as_posix())
     return 0
 

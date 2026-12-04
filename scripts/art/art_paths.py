@@ -69,6 +69,22 @@ def _central(key, environ):
     return Path(configured) if configured else None
 
 
+OUT_VAR = 'PHOBOS_ART_OUT'
+
+
+def landing(path, environ=None, root=ROOT):
+    """Where a file the exporters make is written: at `path`, or, while PHOBOS_ART_OUT names a folder, at the same place under that
+    folder. D'thorga Companion's art and sound plugin (bench.py, 4 Dec 2026) puts a pick in that way: every file is made apart, and the
+    Companion puts the planned ones in the repository. Records always name the real place. A path outside the repository is itself."""
+    out = (os.environ if environ is None else environ).get(OUT_VAR)
+    resolved = Path(path).resolve()
+    if not out or not resolved.is_relative_to(Path(root).resolve()):
+        return Path(path)
+    target = Path(out) / resolved.relative_to(Path(root).resolve())
+    target.parent.mkdir(parents=True, exist_ok=True)
+    return target
+
+
 def record_path(beside, root=ROOT, make=True):
     """Where a record goes, given the path it would have beside its picture or sound: the same place under assets/records/ for a
     file the mods ship (the owner's choice of 23 Nov 2026, so deploy no longer copies records into the game's Mods folder), else
@@ -85,6 +101,7 @@ def record_path(beside, root=ROOT, make=True):
         return beside
     target = Path(root) / artaudit.record_home(relative, artaudit.mirrors_of(root))
     if make:
+        target = landing(target, root=root)
         target.parent.mkdir(parents=True, exist_ok=True)
     return target
 

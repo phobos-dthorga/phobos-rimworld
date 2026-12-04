@@ -706,6 +706,21 @@ def offer_names(names):
     return found
 
 
+def pick_try(master):
+    """One candidate as a try on the Companion's Picks page: (its number, label, review copy, flags in words, what stands beside it).
+    Beside it are the listening aids that never ship: the copy with the highs moved down, the whine alone where there is one, the loop
+    going round, and the pictures of the sound (4 Dec 2026). None while its review copy is not made."""
+    paths = outputs_for(master)
+    if not paths['review'].is_file():
+        return None
+    measure = json.loads(paths['measure'].read_text(encoding='utf-8')) if paths['measure'].is_file() else {}
+    beside = [('High notes moved down', 'lowered'), ('The whine alone', 'whine'), ('Going round', 'loop'), ('Its picture: time to the right, pitch upwards', 'spectrogram'),
+              ('Played twice: a line down the middle is the join', 'seam')]
+    also = [(label, paths[key]) for label, key in beside if paths[key].is_file()][:4]
+    number = master.stem.rsplit('-', 1)[-1]
+    return number, f'Try {number}', paths['review'], ', '.join(key for key, _ in flags_for(measure)) or 'no flags', also
+
+
 def offer_picks(generated, folders, names, root=None):
     """Offers the named sounds on the Companion's Picks page (the owner's choice of 23 Nov 2026), each not yet picked: its review
     copies, all levelled to the same loudness, with each one's flags as its note. Returns the names that matched no sound folder."""
@@ -717,15 +732,7 @@ def offer_picks(generated, folders, names, root=None):
         masters = sorted(folder.glob('*' + MASTER_SUFFIX))
         if any(f'{folder.name}/{m.name}' in picked for m in masters):
             continue
-        tries = []
-        for master in masters:
-            review = outputs_for(master)['review']
-            if not review.is_file():
-                continue
-            measure_file = outputs_for(master)['measure']
-            measure = json.loads(measure_file.read_text(encoding='utf-8')) if measure_file.is_file() else {}
-            label = master.stem.rsplit('-', 1)[-1]
-            tries.append((label, f'Try {label}', review, ', '.join(key for key, _ in flags_for(measure)) or 'no flags'))
+        tries = [found for master in masters if (found := pick_try(master))]
         if tries:
             art_picks.offer(folder.name, folder.name, 'sound', tries, source=f'{Path(generated).name}/{folder.name}',
                             root=root or art_picks.ROOT)
