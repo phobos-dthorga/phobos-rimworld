@@ -73,6 +73,84 @@
       ],
       "lean": "towns",
       "why": "It makes a reactor earn, and gives a reason to stay friends along the way."
+    },
+    {
+      "id": "ground-listening-home",
+      "asked": "2026-12-05",
+      "from": "docs/development/ground-listening.md",
+      "question": "Listening to the ground: where should the instruments live?",
+      "context": "A design only: geophones and a seismograph that hear insects digging hours before they break through, and feel bombs far away. The rules go into D'thorga Framework either way.",
+      "options": [
+        {
+          "id": "own",
+          "label": "A small mod, D'thorga Underground",
+          "detail": "Needs only D'thorga Framework, as D'thorga Weather does. Whether the name is free is not checked yet."
+        },
+        {
+          "id": "weather",
+          "label": "In D'thorga Weather",
+          "detail": "One mod for a colony's instruments. Its name would no longer say all it does."
+        },
+        {
+          "id": "radio",
+          "label": "In D'thorga Radio Framework",
+          "detail": "Beside the telescopes and radar. Players who want it must take the whole radio mod."
+        }
+      ],
+      "lean": "own",
+      "why": "It is useful to a mountain colony with no radio at all, and a small mod is easy to take or leave."
+    },
+    {
+      "id": "ground-listening-hours",
+      "asked": "2026-12-05",
+      "from": "docs/development/ground-listening.md",
+      "question": "How long should insects be heard digging before they come up?",
+      "context": "Today the game gives 26 to 30 seconds. While a geophone string listens, the attack would be held and its place picked early.",
+      "options": [
+        {
+          "id": "hours",
+          "label": "6 to 24 hours",
+          "detail": "By how many they are. Time to move beds, build a wall and place guns."
+        },
+        {
+          "id": "short",
+          "label": "2 to 6 hours",
+          "detail": "Time to wake everybody and arm, not to build much."
+        },
+        {
+          "id": "setting",
+          "label": "A setting, starting at 6 to 24",
+          "detail": "Two or three preset lengths."
+        }
+      ],
+      "lean": "setting",
+      "why": "How much warning feels fair is taste, and presets are cheap."
+    },
+    {
+      "id": "ground-listening-when",
+      "asked": "2026-12-05",
+      "from": "docs/development/ground-listening.md",
+      "question": "Listening to the ground: when should its first slice be built?",
+      "context": "The first slice is geophone strings, the recorder with its drum, digging heard, the ring that tightens, and a button to hold still.",
+      "options": [
+        {
+          "id": "after-weather",
+          "label": "After the weather station's first slice",
+          "detail": "One new mod at a time."
+        },
+        {
+          "id": "later",
+          "label": "Later",
+          "detail": "The record waits."
+        },
+        {
+          "id": "never",
+          "label": "Not at all",
+          "detail": "The record stays as a record."
+        }
+      ],
+      "lean": "after-weather",
+      "why": "It reuses what the weather station builds: the page, the card at the top of the screen and the honest odds."
     }
   ]
 }
