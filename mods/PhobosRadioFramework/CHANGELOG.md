@@ -24,7 +24,7 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
-## [0.207.0] - 2026-12-05 - Draft
+## [0.210.0] - 2026-12-05 - Draft
 
 What a power line means to the radio. Needs D'thorga Framework 0.457.0. Not yet tested in game (rows 1691 to 1695 of the test pass). **No setting is new or changed.**
 
@@ -36,6 +36,33 @@ What a power line means to the radio. Needs D'thorga Framework 0.457.0. Not yet 
 ### Changed
 
 - **The over-the-horizon radar's sites are built by the Framework's shared part.** They look and cost the same, and a save's sites go on as they were.
+
+## [0.208.0] - 2026-12-05 - Draft
+
+Towns that change: the rest of towns with a history, on the owner's word ("Go for the next step of the living towns"). Towns fall silent and come back, save up for radios, are helped along by your trade and gifts, and go on answering, differently, when they change hands.
+Every chance, price and time is authored. Not yet tested in game (rows 1731 to 1750).
+
+**Two settings are new**, in **Calling other people**, under **Other factions**, and in the setup wizard: **How often towns' radios change by themselves** (Never, Seldom, Sometimes or Often; at first **Sometimes**) and **Follow towns that change hands** (at first **on**).
+
+### Added
+
+- **Things happen to towns' radios by themselves.** A storm takes a mast, a set burns out, raiders from an enemy's town silence everything, or a good year brings the next radio nearer. A small village takes weeks to mend, a city days.
+  If you have heard that town before, your station misses it a day or two later, and says when it is back. **Nothing is lost for good.** A town you work with is silent for 7 days at most, and one with your research or mail under way is never struck. A faction's main town and the Empire's towns do not change.
+- **Towns save up for their next radio**, and their Radio tab says for which and how far along they are. Five hundredths of what you buy and sell in a town goes there, half of that for a trade with its faction's visitors, and **a gift counts whole**. Their own trade adds very little.
+  With enough, they buy what towns like them most often have. If your station hears it, **they call you first on it**.
+- **Gifts for a purpose**: on a friendly town's Radio tab, **Gifts are for** says which radio your help goes towards.
+- **Bring a town a radio.** A base station or radio terminal brings VHF and UHF, an HF station or manpack brings HF, and a satellite manpack brings satellites. Given or sold to a town that lacks it, the set is on the air there at once.
+- **Tribal and medieval towns can have their first radio.** Bring them a set, or choose what your gifts are for. Somebody there learns to use it, and their faction can be called through that town.
+- **Put a silent town right**, in three ways: a gift pays for the mending first; someone good at Construction talks them through it by radio in an hour, from the call with their faction; or a colonist in a caravan there mends it by hand, with 2 components, for up to 8 goodwill. Neighbours with a silent town now ask for a builder first.
+- **Towns that change hands, where another mod does that.** You hear of it within a day. The set, the people and the town's past stay, though conquerors may take the best radio home. The voice you knew is still there, or careful, or gone, and your first call tells which.
+  A careful voice under your enemies may whisper true news of the town at night. **Nothing of ours ever takes a town or wipes one off the map.**
+- **The town's past goes on in play**: what happened to it, and what you did for it, joins the stories on its tab.
+
+### For modders
+
+- **PhobosTownEventDef has a new time, InPlay**, for what happens in play: breaks (None, One, All), mendFactor, savings and needsEnemy. With a commonality of 0 it is only noted, never drawn.
+- **PhobosTownRadioPartDef has price, setLabel and sets**: what a town pays for it, what the thing is called, and which of the player's things bring it.
+- SettlementRadios.KeepsRadio(faction) says whether a faction keeps radio by itself; HasRadio(faction) is now also true where one of its towns was given one. KitOf takes a town as well.
 
 ## [0.206.1] - 2026-12-05 - Draft
 

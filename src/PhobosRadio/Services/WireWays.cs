@@ -8,7 +8,7 @@ using Verse;
 namespace Phobos.Radio.Services;
 
 /// <summary>
-/// Data along a power line (Radio 0.207.0; docs/development/remote-power.md, RP7): standing wire between two places is a slow data link as well, as real lines carry their owners' signals. Every transformer,
+/// Data along a power line (Radio 0.210.0; docs/development/remote-power.md, RP7): standing wire between two places is a slow data link as well, as real lines carry their owners' signals. Every transformer,
 /// radar site and relay on the line has what it takes, and a town has it once its contract runs. Power need not flow. No weather but what brings the line down touches it, and nobody overhears it.
 /// <para>Cost: with no line a count is read. Otherwise a look at what stands at both ends, and at which wire touches which, which the lines keep. Nothing runs on its own or is saved.</para>
 /// </summary>

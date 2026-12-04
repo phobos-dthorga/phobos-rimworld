@@ -125,7 +125,7 @@ public static class MailSteps
     /// <summary>How many pieces a place holds.</summary>
     public static int HeldAt(WorldObject place) => SatelliteMail.Items.Count(item => item.held == place);
 
-    /// <summary>Whether mail may go by steps at all: a home has the HF modem or a power line (Radio 0.207.0), or the player has chosen somewhere to hold it.</summary>
+    /// <summary>Whether mail may go by steps at all: a home has the HF modem or a power line (Radio 0.210.0), or the player has chosen somewhere to hold it.</summary>
     public static bool Possible => MailPlaces.Holders.Count > 0 || WireWays.AnyHomeSends || HfMail.AnyHomeSends;
 
     /// <summary>What a piece waiting does is thought about afresh at the next look.</summary>

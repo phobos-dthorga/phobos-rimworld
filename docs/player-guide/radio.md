@@ -546,7 +546,7 @@ trade talks. Nothing to press: it happens by itself when both are in radio touch
 ## Who keeps a radio
 
 **Each faction's towns keep a radio that suits them** (Radio Framework 0.77.0). Tribes and medieval towns keep **none**: they never
-hear you, help you or overhear you. Industrial towns keep a **base station on a 20 m mast** (VHF, UHF and HF). Spacer and more
+hear you, help you or overhear you, until you [bring one a radio](#towns-that-change-from-02080). Industrial towns keep a **base station on a 20 m mast** (VHF, UHF and HF). Spacer and more
 advanced towns keep a **stronger, quieter set on a 30 m mast**, on every band, so they are heard further away; with Royalty, **the
 Empire's** stations are the strongest of all. That is how strong a faction's sets are; **what each town has of them differs** (below). Every call, friend, doctor and neighbour reaches only towns with a radio.
 
@@ -594,11 +594,58 @@ Empire's** stations are the strongest of all. That is how strong a faction's set
 
 **To read it**: select the town on the world map and open its **Radio** tab. The right side lists the years and what happened, and says whether there is more to hear. Each story is in the station's log as well.
 
-- **Tribes have pasts too**, though they keep no radio. Ask them by having them visit, or go there.
+- **Tribes have pasts too**, though most keep no radio. Ask them by having them visit, or go there.
 - **Neighbours share their hard years.** If one town tells of a great storm, the next may have lost its mast in it.
 - **The day you first talked with a town** is in the list, if you have a QSL card from that day.
 - **A colony that began this year** hears only of the time before it.
-- **It changes nothing in play**, and it never makes up a war, a death or something your colony did.
+- **These older stories change nothing in play**, and never make up a war, a death or something your colony did. What happens to a town [from now on](#towns-that-change-from-02080) joins them.
+
+### Towns that change (from 0.208.0)
+
+**Towns fall silent and come back, save up for radios, and change hands. You can help them along, or watch.** It all shows on the town's **Radio** tab, on the world map.
+
+**What happens by itself:**
+
+| What | What it does |
+| --- | --- |
+| **A storm, or a burnt-out set** | One of their radios is silent. A small village takes about three weeks to put up a mast, a city about four days; a burnt-out set takes half as long |
+| **Raiders** | Everything they send on is silent, and some of their savings are gone. Only where an enemy's town is within 40 tiles |
+| **A good year for trade** | Their next radio is a good deal nearer |
+
+- **You are told a day or two later**, if your station has heard them on that before, and again when they are back.
+- **Nothing is lost for good.** A town you work with is silent for **7 days at most**. One with your joint research or mail under way is never struck.
+- **A faction's main town, and the Empire's towns, do not change.**
+
+**How to help a silent town:**
+
+- **Give it something.** A gift pays for the mending first.
+- **Talk them through it.** Call their faction: with someone good at **Construction** at home, the call has the choice. An hour on the radio, and they are back within a day.
+- **Go there.** With **2 components** in the caravan and someone good at Construction, press the mending button on the town's **Radio** tab. They are back at once, for up to 8 goodwill.
+
+**How a town gets a new radio:**
+
+- **Savings.** The tab says what they save for and how far along they are. **A gift counts for all it is worth**; a twentieth of what you buy and sell there counts too, and half of that for a trade with their faction's visitors at your home. By their own trade alone it takes years.
+- **You may say what for.** The button **Gifts are for** on a friendly town's tab. It counts once you have helped.
+- **When they buy it**, and your station hears them on it, **they call you first**.
+- **Or bring them a set.** Given or sold to a town, by caravan, pods or an airdrop, it is on the air there at once:
+
+| You bring | They have from then on |
+| --- | --- |
+| A **base station** or a **radio terminal** | VHF and UHF |
+| An **HF station** or an **HF manpack** | HF |
+| A **satellite manpack** | Satellites, where they have VHF or UHF |
+
+- **Hand-helds bring nothing**: they do not reach out of a town.
+- **Tribal and medieval towns too.** Bring one a set, or choose what your gifts are for and give it silver. Then their faction can be called through that town. Silver given with no purpose chosen buys no radio there.
+
+**When a town changes hands** (RimPacts and others let factions take each other's towns):
+
+- **The radios, the people and what you know of the town stay.** Conquerors sometimes take the best radio home, never the last one.
+- **The voice you knew** is there as before, or is **careful**, or is gone and a stranger answers. Your first call tells you. A careful voice speaks freely only at night, between 22:00 and 04:00.
+- **If the new owners are your enemies** the town will not answer you. But a careful voice may **whisper** to your station at night, for about a year and a half, and what it tells is true.
+- **Nothing in this mod takes a town or wipes one off the map.**
+
+**Settings** (Calling other people, under Other factions): **How often towns' radios change by themselves** (Never, Seldom, **Sometimes** at first, Often) and **Follow towns that change hands** (on). With Never, your trade and gifts still count.
 
 ### The main station
 
@@ -1673,7 +1720,7 @@ Then you are asked whether to answer. **Answering may bring visitors some days l
 **Somebody at the station is sooner than the machine.** Give a colonist **Radio watch**. When a letter waits that they could send or fetch now, they sit down and work the mail: in the hour it is, and with a signal 3 dB weaker than the machine needs. They have a word about
 it in the radio log, and a small good mood for a day.
 
-#### Along a power line (from 0.207.0)
+#### Along a power line (from 0.210.0)
 
 **A [power line](power-lines.md) is a slow data link as well**, with nothing more to buy. Not yet tested in game.
 

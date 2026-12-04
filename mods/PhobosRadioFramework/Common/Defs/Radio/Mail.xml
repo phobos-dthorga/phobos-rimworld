@@ -32,7 +32,7 @@
     <high>true</high>
   </Phobos.Framework.Mail.PhobosMailWayDef>
 
-  <!-- Along a power line (Radio 0.207.0; docs/development/remote-power.md, RP7). -->
+  <!-- Along a power line (Radio 0.210.0; docs/development/remote-power.md, RP7). -->
   <Phobos.Framework.Mail.PhobosMailWayDef>
     <defName>PhobosRadio_ByWire</defName>
     <label>power line</label>

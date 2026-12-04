@@ -8,7 +8,7 @@ using Verse;
 
 namespace Phobos.Radio.UI;
 
-/// <summary>The power line's hum on the HF bands tab (Radio 0.207.0; docs/development/remote-power.md, RP8): which bands it spoils here, and what stops it. Presentation only: <see cref="LineHum"/> decides.</summary>
+/// <summary>The power line's hum on the HF bands tab (Radio 0.210.0; docs/development/remote-power.md, RP8): which bands it spoils here, and what stops it. Presentation only: <see cref="LineHum"/> decides.</summary>
 public static class LineHumView
 {
     static readonly Color Ink = new(0.95f, 0.80f, 0.35f);

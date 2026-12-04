@@ -322,7 +322,7 @@
       <Steel>25</Steel>
       <ComponentIndustrial>3</ComponentIndustrial>
     </mailboxCosts>
-    <!-- Along a power line (Radio 0.207.0; docs/development/remote-power.md, RP7 and RP8). Agent defaults, authored: 1,200 bits a second; a line that was seen to is silent for half a
+    <!-- Along a power line (Radio 0.210.0; docs/development/remote-power.md, RP7 and RP8). Agent defaults, authored: 1,200 bits a second; a line that was seen to is silent for half a
          year, then 3 dB louder each year, 12 dB at most; whole up to 10 MHz, and half as much for each doubling of the frequency above. -->
     <lineDataBps>1200</lineDataBps>
     <lineHumQuietYears>0.5</lineHumQuietYears>

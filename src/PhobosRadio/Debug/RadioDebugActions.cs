@@ -4,6 +4,7 @@ using LudeonTK;
 using Phobos.Radio.Services;
 using Phobos.Radio.UI;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace Phobos.Radio;
@@ -244,6 +245,70 @@ public static class RadioDebugActions
     {
         TownRadios.DrawAgain();
         Log.Message("[PhobosRadio] " + TownRadios.Everything());
+    }
+
+    /// <summary>The town picked on the world map, or said so.</summary>
+    private static Settlement? PickedTown()
+    {
+        if (Find.WorldSelector.SingleSelectedObject is Settlement { Faction.IsPlayer: false } town) return town;
+        Log.Message("[PhobosRadio] Select another faction's town on the world map first.");
+        return null;
+    }
+
+    /// <summary>Radio 0.208.0: something of the player's choosing happens in the town selected on the world map.</summary>
+    [DebugAction(Category, "Towns: make something happen in the selected one...", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void TownHappens()
+    {
+        if (PickedTown() is not { } town) return;
+        if (!TownRadios.MayChange(town))
+        {
+            Log.Message("[PhobosRadio] " + town.LabelCap + " never changes: a faction's main station, a town where all are alike, or one with no radio.");
+            return;
+        }
+        Find.WindowStack.Add(new FloatMenu(PhobosTownEventDef.All.Where(static def => def.time == TownEventTime.InPlay && def.commonality > 0f).Select(def => new FloatMenuOption(def.LabelCap, () =>
+            Log.Message("[PhobosRadio] " + town.LabelCap + ": " + (TownHappenings.Happen(town, def)?.Words(town) ?? "nothing: it does not fit this town now (no radio to lose, no enemy near, nothing to save for, or research or mail under way)")))).ToList()));
+    }
+
+    /// <summary>Radio 0.208.0: the selected town is given silver, as a gift of yours.</summary>
+    [DebugAction(Category, "Towns: gift of 1,000 silver to the selected one", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void TownGift()
+    {
+        if (PickedTown() is { } town) TownSavings.Given(town, 1000);
+    }
+
+    /// <summary>Radio 0.208.0: a week goes by for the towns at once: what is silent nears its mending, savings grow, and a day's changes are drawn.</summary>
+    [DebugAction(Category, "Towns: a week passes for their radios", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void TownsWeek()
+    {
+        TownRadios.DaysPass(7);
+        Log.Message("[PhobosRadio] " + TownRadios.Everything());
+    }
+
+    /// <summary>Radio 0.208.0: the selected town goes to another faction, as a conquest by another mod would do it. The next day's look notices.</summary>
+    [DebugAction(Category, "Towns: hand the selected one to...", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void TownHandOver()
+    {
+        if (PickedTown() is not { } town) return;
+        TownRadios.Held(town).owner = town.Faction.loadID;
+        Find.WindowStack.Add(new FloatMenu(Find.FactionManager.AllFactionsVisible.Where(faction => !faction.IsPlayer && faction != town.Faction && faction.def.humanlikeFaction).Select(faction => new FloatMenuOption(faction.Name, () =>
+        {
+            town.SetFaction(faction);
+            TownRadios.DayNow();
+        })).ToList()));
+    }
+
+    /// <summary>Radio 0.208.0: every careful voice under an enemy whispers now, whatever the hour.</summary>
+    [DebugAction(Category, "Towns: careful voices whisper", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void TownWhisper()
+    {
+        int heard = 0, voices = 0;
+        foreach (Settlement town in Find.WorldObjects.Settlements)
+            if (TownRadios.HeldOf(town)?.voice is { fate: Physics.TownVoiceFate.Careful } voice)
+            {
+                voices++;
+                if (TownOwners.Whisper(town, voice)) heard++;
+            }
+        Log.Message("[PhobosRadio] " + voices + " careful voice(s), " + heard + " heard at home.");
     }
 
     /// <summary>Radio 0.199.0: a visitor on the map, or anybody of a town's, tells of the nearest town not yet known.</summary>

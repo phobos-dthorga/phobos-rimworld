@@ -3,7 +3,7 @@ using Xunit;
 
 namespace Phobos.Radio.Physics.Tests;
 
-/// <summary>How far an old power line raises HF's noise (Radio 0.207.0; docs/development/remote-power.md, RP8), by the shipped figures.</summary>
+/// <summary>How far an old power line raises HF's noise (Radio 0.210.0; docs/development/remote-power.md, RP8), by the shipped figures.</summary>
 public class LineHumRuleTests
 {
     static double Db(double years, double mhz) => LineHumRule.Db(years, mhz, quietYears: 0.5, dbPerYear: 3, mostDb: 12, wholeBelowMHz: 10);

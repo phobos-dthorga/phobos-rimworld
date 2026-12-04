@@ -60,6 +60,7 @@ public static class RadioCallDialog
             greeting += "\n\n" + "PhobosRadioFavour_Greeting".Translate(faction.Name.Named("FACTION"), held.Named("HELD"), FavourRule.Worth.Named("WORTH")).Resolve();
         var root = new DiaNode(greeting);
         if (!digital && TalkThroughOption(negotiator, faction) is { } through) root.options.Add(through);
+        if (!digital && MendOption(negotiator, faction, map) is { } mend) root.options.Add(mend);
         if (map != null)
         {
             root.options.Add(TraderOption(negotiator, map, faction, link));
@@ -100,6 +101,26 @@ public static class RadioCallDialog
         option.action = () =>
         {
             if (RadioRunners.Talk(request, negotiator) is { } why) Messages.Message(why, MessageTypeDefOf.RejectInput, historical: false);
+        };
+        option.resolveTree = true;
+        return option;
+    }
+
+    /// <summary>A town of theirs is silent (Radio 0.208.0; LR4): someone could talk its people through the mending. Null with none silent.</summary>
+    static DiaOption? MendOption(Pawn negotiator, Faction faction, Map? map)
+    {
+        if (map == null || TownHappenings.CallOffer(faction, map.Tile, negotiator) is not { } offer) return null;
+        var option = new DiaOption((offer.Helper == null
+            ? "PhobosRadioCall_MendTown".Translate(offer.Town.LabelCap.Named("TOWN"), offer.Parts.Named("PARTS"), RadioRulesDef.Current.neighbourGoodwill.Named("GOODWILL"))
+            : "PhobosRadioCall_MendTownWho".Translate(offer.Helper.LabelShort.Named("COLONIST"), offer.Town.LabelCap.Named("TOWN"), offer.Parts.Named("PARTS"), RadioRulesDef.Current.neighbourGoodwill.Named("GOODWILL"))).Resolve());
+        if (offer.Refused != null)
+        {
+            option.Disable(offer.Refused);
+            return option;
+        }
+        option.action = () =>
+        {
+            if (TownHappenings.TalkThrough(offer.Town, negotiator) is { } why) Messages.Message(why, MessageTypeDefOf.RejectInput, historical: false);
         };
         option.resolveTree = true;
         return option;

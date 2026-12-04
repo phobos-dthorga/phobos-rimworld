@@ -124,6 +124,9 @@ public static class RadioNeighbours
                 bestLevel = record.Level;
             }
         }
+        // Radio 0.208.0 (LR4): with a town of theirs silent, they ask for a builder first.
+        Settlement? silent = TownHappenings.Broken(link.Faction, map.Tile);
+        if (silent != null && BestFree(map, SkillDefOf.Construction, rules.neighbourMinSkill) is { } builder) (best, bestSkill) = (builder, SkillDefOf.Construction);
         if (best == null || bestSkill == null) return null;
         // Radio 0.73.0 (RN4, RN4b): the call is heard only if someone listens; one nobody hears is missed, and tried once more later.
         if (RadioWatch.Hear(map, link.Faction.Name, "PhobosRadioWatch_WhatNeighbour".Translate().Resolve(), "neighbour") is not { } listener)
@@ -142,6 +145,7 @@ public static class RadioNeighbours
         }
         var letter = (ChoiceLetter_PhobosNeighbourCall)LetterMaker.MakeLetter(RadioNeighbourDefOf.PhobosRadio_NeighbourCall);
         letter.Set(link.Faction, link.Settlement, best, bestSkill, Find.TickManager.TicksGame + rules.neighbourExpiryTicks);
+        if (silent != null && bestSkill == SkillDefOf.Construction) letter.Text += "\n\n" + TownHappenings.AskedAbout(silent);
         Find.LetterStack.ReceiveLetter(letter);
         return true;
     }
@@ -262,6 +266,8 @@ public static class RadioNeighbours
         RadioFavours.Thank(call.faction, goodwill, RadioNeighbourDefOf.PhobosRadio_HelpedByRadio);
         RadioLog.Add(RadioLogKind.Neighbour, "PhobosRadioLog_NeighbourDone".Translate(colonist.LabelShort.Named("COLONIST"), call.faction.Name.Named("FACTION"),
             goodwill.Named("GOODWILL")).Resolve());
+        // Radio 0.208.0 (LR4): an hour's talk of building puts a silent town of theirs right.
+        if (call.skill == SkillDefOf.Construction) TownHappenings.TalkedThrough(call.faction, colonist);
         string variant = call.skill == SkillDefOf.Medicine ? "medicine" : "repairs";
         if (Seen.Wants("radio.neighbour-call", colonist, variant)) Seen.Note("radio.neighbour-call", colonist, call.faction.Name, variant);
     }

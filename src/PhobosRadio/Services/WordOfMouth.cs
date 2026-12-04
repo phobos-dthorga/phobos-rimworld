@@ -275,15 +275,18 @@ public static class RadioRunners
         if (request.Talking) return "PhobosRadioWoM_ByRadioAlready".Translate(request.talker!.LabelShort.Named("COLONIST")).Resolve();
         (Pawn? helper, string? refused) = ByRadio(faction, skill, request.minLevel, calling);
         if (helper == null) return refused;
-        if (helper == calling)
-        {
-            RadioCallsOnTheGo.Release(helper);
-            if (helper.jobs?.curDriver is IRadioDeskCall) helper.jobs.EndCurrentJob(JobCondition.Succeeded);
-        }
+        if (helper == calling) StayOn(helper);
         // Accept says why itself, if the colonist cannot take it after all.
         RadioNeighbours.Accept(faction, request.settlement, helper, skill);
         if (RadioNeighbours.OnCall(helper)) request.talker = helper;
         return null;
+    }
+
+    /// <summary>A colonist on a call with them ends it, to take another with them at once.</summary>
+    internal static void StayOn(Pawn calling)
+    {
+        RadioCallsOnTheGo.Release(calling);
+        if (calling.jobs?.curDriver is IRadioDeskCall) calling.jobs.EndCurrentJob(JobCondition.Succeeded);
     }
 
     /// <summary>
@@ -347,6 +350,8 @@ public static class RadioRunners
         int goodwill = FavourRule.StillEarned(paidByRadio);
         RadioFavours.Thank(faction, goodwill, WordOfMouthDefOf.PhobosRadio_HelpedInPerson);
         helper.skills?.Learn(skill, WorldRule.RunnerSkillXp, direct: true);
+        // Radio 0.208.0 (LR4): whoever came to build sees to their radio too.
+        if (skill == SkillDefOf.Construction) TownHappenings.MendedBy(town, helper);
         string text = "PhobosRadioWoM_RunnerArrived".Translate(helper.LabelShort.Named("COLONIST"), town.LabelCap.Named("SETTLEMENT"),
             faction.Name.Named("FACTION"), goodwill.Named("GOODWILL")).Resolve();
         Find.LetterStack.ReceiveLetter("PhobosRadioWoM_RunnerArrivedLabel".Translate(faction.Name.Named("FACTION")), text, LetterDefOf.PositiveEvent,

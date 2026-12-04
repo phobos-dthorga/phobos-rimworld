@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <!-- An old power line heard on HF (Radio 0.207.0). -->
+  <!-- An old power line heard on HF (Radio 0.210.0). -->
   <PhobosLineHum_Tip>An old power line hums here: {DB} dB more noise.</PhobosLineHum_Tip>
   <PhobosLineHum_Panel>A power line that nobody has seen to for {YEARS} years hums here: {BANDS}. Send a caravan to go over it ("Go over this line" on the world map), and it stops.</PhobosLineHum_Panel>
 </LanguageData>

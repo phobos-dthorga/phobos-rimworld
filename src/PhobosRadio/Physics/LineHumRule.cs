@@ -3,7 +3,7 @@ using System;
 namespace Phobos.Radio.Physics;
 
 /// <summary>
-/// The noise an old power line makes on HF (Radio 0.207.0; docs/development/remote-power.md, RP8). Real ones spark where insulators are cracked or hardware is loose, and the noise is strongest on the lowest bands and
+/// The noise an old power line makes on HF (Radio 0.210.0; docs/development/remote-power.md, RP8). Real ones spark where insulators are cracked or hardware is loose, and the noise is strongest on the lowest bands and
 /// fades as the frequency rises. How fast it grows, the most it comes to, and how it falls off over the bands are authored. Game-free.
 /// </summary>
 public static class LineHumRule

@@ -551,7 +551,7 @@ public class RadioRulesDef : Def
     /// <summary>What a mailbox at a relay mast or a relay post takes.</summary>
     public List<ThingDefCountClass> mailboxCosts = new();
 
-    // Along a power line (Radio 0.207.0; docs/development/remote-power.md, RP7 and RP8). Every figure authored, for the owner to revise.
+    // Along a power line (Radio 0.210.0; docs/development/remote-power.md, RP7 and RP8). Every figure authored, for the owner to revise.
     /// <summary>How fast data goes along a power line, in bits a second, whatever its length.</summary>
     public float lineDataBps = 1200f;
     /// <summary>An old line's hum on HF: how many years one that was seen to stays silent, how much louder it grows each year after, the most it comes to, and the frequency below which a band has all of it.</summary>

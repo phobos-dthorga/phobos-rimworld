@@ -19,6 +19,27 @@ public enum TownRadioKnown
     Told,
     /// <summary>Told, or seen on a visit, that they have none.</summary>
     None,
+    /// <summary>Known to have gone silent, and not back yet (Radio 0.208.0).</summary>
+    Silent,
+}
+
+/// <summary>A part of a town's radio that is silent until it is mended (Radio 0.208.0), by game days.</summary>
+public sealed class TownDown
+{
+    public PhobosTownRadioPartDef part = null!;
+    public int from, until;
+    /// <summary>Whether the colony noticed, or was told.</summary>
+    public bool known;
+}
+
+/// <summary>The voice a town had when it changed hands (Radio 0.208.0).</summary>
+public sealed class TownVoice
+{
+    public TownVoiceFate fate;
+    public int day;
+    /// <summary>Whether the colony has talked with the town since.</summary>
+    public bool met;
+    public string name = "";
 }
 
 /// <summary>
@@ -41,12 +62,41 @@ public sealed class TownRadio : IExposable
     /// <summary>What happened there (<see cref="TownPast"/>), oldest first; null while nobody has told of it.</summary>
     public List<TownEvent>? past;
 
+    // ---- How it changed (Radio 0.208.0) ----
+
+    /// <summary>It was given its radio, or kept it under owners who have none: it has what it has, whatever its faction keeps.</summary>
+    public bool given;
+    /// <summary>Its set is as strong as the kit's, whatever its size: the colony was already working it.</summary>
+    public bool full;
+    public readonly List<TownDown> down = new();
+    /// <summary>Silver put by as it stood on the game day <see cref="savedOn"/> (-1: it has not begun), and how much of it came of the colony's trade and gifts.</summary>
+    public double saved, helped;
+    public int savedOn = -1;
+    /// <summary>What the colony's gifts are for; null for whatever the town chooses.</summary>
+    public PhobosTownRadioPartDef? wish;
+    /// <summary>The number of the faction that held it when last looked at.</summary>
+    public int owner = -1;
+    public TownVoice? voice;
+    /// <summary>Where it stood and what it was called when last looked at, to know it again should another mod put a new one in its place. Not saved.</summary>
+    internal PlanetTile tile = PlanetTile.Invalid;
+    internal string name = "";
+
+    /// <summary>What it has that works now.</summary>
+    public List<PhobosTownRadioPartDef> Working => down.Count == 0 ? parts : parts.FindAll(part => !down.Exists(each => each.part == part));
+
+    /// <summary>Whether its radios are no longer as they were drawn, so they are never drawn again.</summary>
+    internal bool Played => given || full || down.Count > 0 || past != null && past.Exists(static each => each.def.time == TownEventTime.InPlay && each.def.radio);
+
     /// <summary>Its set, made when first asked for; null for a town that sends on nothing.</summary>
     internal RadioEndpoint? end;
     internal ThingDef? endOf;
 
     internal string Line() => TownLineRule.Write(new TownLine(id, whole, told, drawn ? parts.ConvertAll(static part => part.defName) : null, heard.ConvertAll(static part => part.defName),
-        past?.ConvertAll(static each => new TownLineEvent(each.year, each.def.defName, each.wording, each.person, each.told))));
+        past?.ConvertAll(static each => new TownLineEvent(each.year, each.def.defName, each.wording, each.person, each.told)))
+    {
+        Given = given, Full = full, Down = down.ConvertAll(static each => new TownLineDown(each.part.defName, each.from, each.until, each.known)), Saved = (int)saved, SavedOn = savedOn, Helped = (int)helped,
+        Wish = wish?.defName ?? "", Owner = owner, Voice = voice == null ? null : new TownLineVoice(voice.fate.ToString(), voice.day, voice.met, voice.name),
+    });
 
     /// <summary>The town a line is of. What is of a mod no longer there is left out.</summary>
     internal static TownRadio? Of(string? text)
@@ -54,12 +104,18 @@ public sealed class TownRadio : IExposable
         if (TownLineRule.Read(text) is not { } line) return null;
         static List<PhobosTownRadioPartDef> Parts(IReadOnlyList<string> names) =>
             names.Select(static name => DefDatabase<PhobosTownRadioPartDef>.GetNamedSilentFail(name)).Where(static part => part != null).ToList();
-        return new TownRadio
+        var town = new TownRadio
         {
             id = line.Id, whole = line.Whole, told = line.Told, drawn = line.Has != null, parts = Parts(line.Has ?? new List<string>()), heard = Parts(line.Heard),
             past = line.Past?.Select(static each => new TownEvent
                 { year = each.Year, def = DefDatabase<PhobosTownEventDef>.GetNamedSilentFail(each.Name), wording = each.Wording, person = each.Person, told = each.Told }).Where(static each => each.def != null).ToList(),
+            given = line.Given, full = line.Full, saved = line.Saved, savedOn = line.SavedOn, helped = line.Helped, owner = line.Owner,
+            wish = line.Wish.Length > 0 ? DefDatabase<PhobosTownRadioPartDef>.GetNamedSilentFail(line.Wish) : null,
+            voice = line.Voice is { } voice && System.Enum.TryParse(voice.How, out TownVoiceFate fate) ? new TownVoice { fate = fate, day = voice.Day, met = voice.Met, name = voice.Name } : null,
         };
+        foreach (TownLineDown each in line.Down)
+            if (DefDatabase<PhobosTownRadioPartDef>.GetNamedSilentFail(each.Name) is { } part) town.down.Add(new TownDown { part = part, from = each.From, until = each.Until, known = each.Known });
+        return town;
     }
 
     /// <summary>Only to read a save of Radio 0.199.0 or 0.200.0, which kept a town as a list of its own.</summary>
@@ -84,7 +140,7 @@ public sealed class TownRadio : IExposable
 /// can still be heard somewhere.
 /// <para><b>What was in use is never cut</b> (LR5): when towns are first given mixes in a save, or the setting changes, a town the colony has worked keeps what it had.</para>
 /// <para>Cost: a town is drawn once, when first asked for (a look at its kind, its tile, and once over the towns for how near the next one is), and kept; a dictionary look-up after that. Once a
-/// game hour, a look at each caravan for the town it stands in; once a day, one pass over the towns for those that are gone. A drawn town is one line of the save.</para>
+/// game hour, a look at each caravan for the town it stands in; once a day, a few passes over the towns: for those gone or in other hands, for what is mended, and for what one can buy. A drawn town is one line of the save.</para>
 /// </summary>
 public static class TownRadios
 {
@@ -106,11 +162,54 @@ public static class TownRadios
         lines = null;
         before201 = null;
         TownPast.Clear();
+        givenTo = null;
+        TownOwners.Clear();
         Changed();
     }
 
     /// <summary>Something here is not as it was: what is drawn of a town is worked out again.</summary>
     internal static void Changed() => Version++;
+
+    /// <summary>What a town has is not as it was (Radio 0.208.0). What others keep of a link to it is worked out again within the hour, as for anything else on the air.</summary>
+    internal static void Changed(TownRadio town)
+    {
+        town.endOf = null;
+        givenTo = null;
+        Version++;
+    }
+
+    /// <summary>The factions with a town that was given its radio, worked out when first asked for after a change.</summary>
+    static HashSet<Faction>? givenTo;
+
+    internal static bool WasGiven(Settlement town) => towns.TryGetValue(town.ID, out TownRadio? held) && held.given;
+
+    internal static bool GivenToAny(Faction faction)
+    {
+        if (Scribe.mode != LoadSaveMode.Inactive) return false;
+        givenTo ??= Find.WorldObjects.Settlements.Where(static town => town.Faction != null && WasGiven(town)).Select(static town => town.Faction).ToHashSet();
+        return givenTo.Contains(faction);
+    }
+
+    internal static TownRadio? HeldOf(Settlement town) => towns.TryGetValue(town.ID, out TownRadio? held) ? held : null;
+
+    internal static int Today => Find.TickManager.TicksGame / GenDate.TicksPerDay;
+
+    /// <summary>
+    /// Whether a town's radios may change (Radio 0.208.0): it has a mix of its own, or was given its radio. Not a faction's main station, nor where every town is alike.
+    /// </summary>
+    internal static bool MayChange(Settlement town) => town is { Destroyed: false, Faction: { IsPlayer: false, defeated: false } } && TownKinds.Of(town) != null && SettlementRadios.KitOf(town) is { } kit
+        && !SettlementRadios.IsMain(town) && (WasGiven(town) || kit.Mixes && RadioMod.Settings.townRadioMix != TownMixing.Alike);
+
+    /// <summary>A town whose radios are about to change, with its parts its own: one that kept its faction's whole set has the same from here on, as strong as before.</summary>
+    internal static TownRadio ToChange(Settlement town)
+    {
+        List<PhobosTownRadioPartDef> has = OwnedBy(town);
+        TownRadio held = Held(town);
+        if (!held.whole || held.given) return held;
+        (held.parts, held.whole, held.drawn, held.full) = (has.ToList(), false, true, true);
+        Changed(held);
+        return held;
+    }
 
     public static void ExposeData()
     {
@@ -137,13 +236,14 @@ public static class TownRadios
         // While a save is read nothing is drawn: what the colony has worked is not all there yet.
         if (Scribe.mode != LoadSaveMode.Inactive) return null;
         if (mixing != drawnFor) Follow(mixing);
+        if (towns.TryGetValue(town.ID, out TownRadio? given) && given.given) return given;
         if (mixing == TownMixing.Alike || !kit.Mixes || TownKinds.Of(town) is not { } kind) return null;
         TownRadio mine = Held(town);
         if (!mine.whole && !mine.drawn) Draw(town, mine, kind, mixing);
         return mine.whole ? null : mine;
     }
 
-    static TownRadio Held(Settlement town)
+    internal static TownRadio Held(Settlement town)
     {
         if (!towns.TryGetValue(town.ID, out TownRadio? held)) towns[town.ID] = held = new TownRadio { id = town.ID };
         return held;
@@ -182,10 +282,11 @@ public static class TownRadios
         return new Land(ground && Find.World.CoastDirectionAt(town.Tile).IsValid, ground && Find.WorldGrid[town.Tile].hilliness >= Hilliness.LargeHills, lonely);
     }
 
-    static double ChanceOf(PhobosTownRadioPartDef part, Settlement town, int people, Land land, TownMixing mixing)
+    internal static double ChanceOf(PhobosTownRadioPartDef part, Settlement town, int people, Land land, TownMixing mixing)
     {
         if (part.needsCoast && !land.Coast) return 0.0;
-        TechLevel tech = town.Faction.def.techLevel;
+        // A town that was given its radio (0.208.0) is weighed as the least of those that keep one.
+        TechLevel tech = (TechLevel)System.Math.Max((int)town.Faction.def.techLevel, (int)TechLevel.Industrial);
         TownRadioOdds? odds = null;
         foreach (TownRadioOdds each in part.odds)
             if (tech >= each.minTechLevel && (odds == null || each.minTechLevel > odds.minTechLevel)) odds = each;
@@ -202,14 +303,15 @@ public static class TownRadios
     {
         if (mine.endOf == kitSet) return mine.end;
         mine.endOf = kitSet;
-        return mine.end = Make(kitSet, mine.parts, TownKinds.Of(town)?.People ?? 0);
+        return mine.end = Make(kitSet, mine.Working, mine.full ? -1 : TownKinds.Of(town)?.People ?? 0);
     }
 
-    static RadioEndpoint? Make(ThingDef kitSet, List<PhobosTownRadioPartDef> parts, int people)
+    /// <summary>A kit's set with some parts, as strong as a town of so many people has it; below 0, as strong as the kit's own.</summary>
+    internal static RadioEndpoint? Make(ThingDef kitSet, List<PhobosTownRadioPartDef> parts, int people)
     {
         if (!parts.Exists(static part => part.bands.Count > 0)) return null;
         PhobosTownRadioRulesDef rules = PhobosTownRadioRulesDef.Only;
-        double power = TownMixRule.Step(rules.powerByPeople.Evaluate(people)), mast = TownMixRule.Step(rules.mastByPeople.Evaluate(people));
+        double power = people < 0 ? 1.0 : TownMixRule.Step(rules.powerByPeople.Evaluate(people)), mast = people < 0 ? 1.0 : TownMixRule.Step(rules.mastByPeople.Evaluate(people));
         long mask = 0;
         foreach (PhobosTownRadioPartDef part in parts) mask |= 1L << PhobosTownRadioPartDef.InOrder.IndexOf(part);
         var key = (kitSet, mask, (int)(power * 100), (int)(mast * 100));
@@ -226,12 +328,23 @@ public static class TownRadios
         return sets[key] = RadioEndpoint.BuiltIn(unit, IntVec3.Zero, radio);
     }
 
-    /// <summary>What a town has on the air, whatever is known of it: its own parts, or those its faction's whole set amounts to.</summary>
-    public static List<PhobosTownRadioPartDef> PartsOf(Settlement town)
+    /// <summary>What a town has on the air now, whatever is known of it: its own parts, or those its faction's whole set amounts to. What is silent is left out.</summary>
+    public static List<PhobosTownRadioPartDef> PartsOf(Settlement town) => PartsOf(town, silentToo: false);
+
+    /// <summary>The same with what is silent just now (Radio 0.208.0).</summary>
+    public static List<PhobosTownRadioPartDef> OwnedBy(Settlement town) => PartsOf(town, silentToo: true);
+
+    static List<PhobosTownRadioPartDef> PartsOf(Settlement town, bool silentToo)
     {
-        if (town.Faction is not { } faction || SettlementRadios.KitOf(faction.def) is not { radio: { } set } kit) return new List<PhobosTownRadioPartDef>();
-        if (!SettlementRadios.IsMain(town) && MixOf(town, kit) is { } mine) return mine.parts;
-        CompProperties_Radio props = (SettlementRadios.IsMain(town) ? kit.mainRadio! : set).GetCompProperties<CompProperties_Radio>();
+        if (SettlementRadios.KitOf(town) is not { radio: { } set } kit) return new List<PhobosTownRadioPartDef>();
+        if (!SettlementRadios.IsMain(town) && MixOf(town, kit) is { } mine) return silentToo ? mine.parts : mine.Working;
+        return AmountsTo(SettlementRadios.IsMain(town) ? kit.mainRadio! : set);
+    }
+
+    /// <summary>The parts a kit's whole set amounts to.</summary>
+    internal static List<PhobosTownRadioPartDef> AmountsTo(ThingDef set)
+    {
+        CompProperties_Radio props = set.GetCompProperties<CompProperties_Radio>();
         bool near = props.bands.Any(static band => band.path != BandPath.Hf);
         return PhobosTownRadioPartDef.InOrder.Where(part => !part.receiveOnly
             && (part.bands.Any(props.bands.Contains) || part.bands.Count == 0 && (part.satellites ? near : part.modems.Any(props.modems.Contains)))).ToList();
@@ -253,11 +366,11 @@ public static class TownRadios
             foreach (QslCard card in RadioQsl.Cards)
                 if (card.Settlement is { Destroyed: false } town && PhobosTownRadioPartDef.For(card.Band) is { } part && !Held(town).heard.Contains(part)) Held(town).heard.Add(part);
             foreach (Settlement town in Find.WorldObjects.Settlements)
-                if (worked.Contains(town.ID)) Held(town).whole = true;
+                if (worked.Contains(town.ID) && !Held(town).Played) Held(town).whole = true;
         }
         if (mixing != TownMixing.Alike)
             foreach (TownRadio town in towns.Values)
-                if (!town.whole && !worked.Contains(town.id)) town.drawn = false;
+                if (!town.whole && !town.Played && !worked.Contains(town.id)) town.drawn = false;
         int kept = towns.Values.Count(static town => town.whole);
         RadioMod.Logger.Info("Towns' radios are " + mixing + " (they were " + before + "); " + kept + " towns the colony has worked keep their whole set.");
         if (before == TownMixing.Alike && kept > 0 && Seen.Wants("radio.town-kept", null)) Seen.Note("radio.town-kept", null, kept + " towns", null, new[] { new KeyValuePair<string, double>("kept", kept) });
@@ -276,7 +389,7 @@ public static class TownRadios
     const int NearestKept = 3;
 
     /// <summary>The towns the colony has worked: a card, research together, mail, letters; and the nearest few of a faction it has a radio friend or a regular call in.</summary>
-    static HashSet<int> Worked()
+    internal static HashSet<int> Worked()
     {
         var found = new HashSet<int>();
         void Add(Settlement? town)
@@ -301,14 +414,14 @@ public static class TownRadios
     static List<(PhobosTownRadioPartDef, TownRadioKnown)> Known(Settlement town)
     {
         towns.TryGetValue(town.ID, out TownRadio? mine);
-        List<PhobosTownRadioPartDef> has = PartsOf(town);
+        List<PhobosTownRadioPartDef> has = OwnedBy(town);
         bool all = AllKnown(town);
         var known = new List<(PhobosTownRadioPartDef, TownRadioKnown)>();
         foreach (PhobosTownRadioPartDef part in PhobosTownRadioPartDef.InOrder)
         {
             bool there = has.Contains(part);
             if (part.receiveOnly && !(all && there) || part.needsCoast && all && !there) continue;
-            known.Add((part, there && mine != null && mine.heard.Contains(part) ? TownRadioKnown.Heard : !all ? TownRadioKnown.NotHeard : there ? TownRadioKnown.Told : TownRadioKnown.None));
+            known.Add((part, there && mine != null && mine.down.Exists(each => each.part == part && each.known) ? TownRadioKnown.Silent : there && mine != null && mine.heard.Contains(part) ? TownRadioKnown.Heard : !all ? TownRadioKnown.NotHeard : there ? TownRadioKnown.Told : TownRadioKnown.None));
         }
         return known;
     }
@@ -319,7 +432,7 @@ public static class TownRadios
 
     /// <summary>What a town's tab and pane show of it: worked out when it is looked at, and kept while nothing here has changed, an hour at most.</summary>
     public sealed record Card(int Town, int Version, int Hour, TownMixing Mixing, bool All, IReadOnlyList<(PhobosTownRadioPartDef Part, TownRadioKnown Known)> Parts, string? Pane,
-        IReadOnlyList<(int Year, string Words)> Past, bool MorePast);
+        IReadOnlyList<(int Year, string Words)> Past, bool MorePast, string? State);
 
     static Card? card;
 
@@ -336,12 +449,12 @@ public static class TownRadios
         if (TownPast.FirstTalk(town) is { } talk) past.Add(talk);
         // Read after the parts, which may have been drawn just now.
         return card = new Card(town.ID, Version, hour, settings.townRadioMix, settings.townRadiosKnown, parts, pane, past.OrderBy(static each => each.Year).ToList(),
-            mine?.past == null || mine.past.Exists(static each => !each.told));
+            mine?.past == null || mine.past.Exists(static each => !each.told), string.Join("\n", new[] { TownHappenings.CardLine(town), TownSavings.CardLine(town) }.Where(static line => line != null)));
     }
 
     /// <summary>The line on a town's pane on the world map: what it is known to have on the air; null while nothing is.</summary>
     public static string? PaneLine(WorldObject place) =>
-        place is Settlement { Faction.IsPlayer: false } town && SettlementRadios.HasRadio(town.Faction) && TownKinds.Of(town) != null ? CardOf(town).Pane : null;
+        place is Settlement { Faction.IsPlayer: false } town && SettlementRadios.KitOf(town) != null && TownKinds.Of(town) != null ? CardOf(town).Pane : null;
 
     /// <summary>A town was heard, or worked, on a band; by satellite too where <paramref name="sky"/>.</summary>
     public static void Heard(Settlement? town, BandDef? band, bool sky = false)
@@ -375,8 +488,9 @@ public static class TownRadios
     {
         if (AllKnown(town)) return false;
         Held(town).told = true;
+        foreach (TownDown each in Held(town).down) each.known = true;
         Version++;
-        if (Seen.Wants("radio.town-told", null, how)) Seen.Note("radio.town-told", null, town.LabelCap + ": " + NamesOf(PartsOf(town)), how);
+        if (Seen.Wants("radio.town-told", null, how)) Seen.Note("radio.town-told", null, town.LabelCap + ": " + NamesOf(OwnedBy(town)), how);
         return true;
     }
 
@@ -389,21 +503,20 @@ public static class TownRadios
     /// </summary>
     public static bool Tell(Pawn teller, Faction faction, Map home, string how)
     {
-        bool keeps = SettlementRadios.HasRadio(faction);
         Settlement? town = null;
         float best = float.MaxValue;
         foreach (Settlement each in Find.WorldObjects.Settlements)
         {
             if (each.Faction != faction || !WorldPlaces.SameLayer(home.Tile, each.Tile) || TownKinds.Of(each) == null) continue;
             int known = towns.TryGetValue(each.ID, out TownRadio? held) && held.past != null ? held.past.Count(static of => of.told) : 0;
-            if (held?.past != null && known == held.past.Count && (!keeps || AllKnown(each))) continue;
+            if (held?.past != null && known == held.past.Count && (SettlementRadios.KitOf(each) == null || AllKnown(each))) continue;
             float far = WorldPlaces.TilesApart(home.Tile, each.Tile) + KnownTiles * known;
             if (far >= best) continue;
             best = far;
             town = each;
         }
         if (town == null) return false;
-        string? radio = keeps && Told(town, how) ? Sentence(town) : null, past = TownPast.Tell(town, Held(town), how);
+        string? radio = SettlementRadios.KitOf(town) != null && Told(town, how) ? Sentence(town) : null, past = TownPast.Tell(town, Held(town), how);
         if (radio == null && past == null) return false;
         Say("PhobosRadioTown_Says".Translate(teller.LabelShort.Named("TELLER"), faction.Name.Named("FACTION"), town.LabelCap.Named("TOWN"),
             string.Join(" ", new[] { radio, past }.Where(static each => each != null)).Named("WHAT")).Resolve(), town);
@@ -413,7 +526,7 @@ public static class TownRadios
     /// <summary>After a call with a town, now and then, whoever talked heard something of its past (Radio 0.201.0). Once a day at most.</summary>
     public static void Chatted(Settlement? town, Pawn colonist)
     {
-        if (town is not { Destroyed: false, Faction.IsPlayer: false } || town.Faction.HostileTo(Faction.OfPlayer) || TownKinds.Of(town) == null || !Rand.Chance(PhobosTownRadioRulesDef.Only.callTellsChance)) return;
+        if (town is not { Destroyed: false, Faction.IsPlayer: false } || town.Faction.HostileTo(Faction.OfPlayer) || TownKinds.Of(town) == null || !TownOwners.SpeaksFreely(town) || !Rand.Chance(PhobosTownRadioRulesDef.Only.callTellsChance)) return;
         if (TownPast.Tell(town, Held(town), "call", onceADay: true) is { } past)
             Say("PhobosRadioTown_HeardOnCall".Translate(colonist.LabelShort.Named("COLONIST"), town.LabelCap.Named("TOWN"), past.Named("WHAT")).Resolve(), town);
     }
@@ -426,26 +539,27 @@ public static class TownRadios
             Say("PhobosRadioTown_HeardThere".Translate(town.LabelCap.Named("TOWN"), past.Named("WHAT")).Resolve(), town);
     }
 
-    static void Say(string text, Settlement town)
+    internal static void Say(string text, Settlement town, MessageTypeDef? how = null)
     {
         RadioLog.Add(RadioLogKind.World, text);
-        Messages.Message(text, new LookTargets(town), MessageTypeDefOf.SilentInput, historical: false);
+        Messages.Message(text, new LookTargets(town), how ?? MessageTypeDefOf.SilentInput, historical: false);
     }
 
     /// <summary>What a town has, as somebody would say it.</summary>
     static string Sentence(Settlement town)
     {
-        List<PhobosTownRadioPartDef> parts = PartsOf(town);
-        return parts.Count == 0 ? "PhobosRadioTown_SaysNothing".Translate().Resolve()
+        List<PhobosTownRadioPartDef> parts = OwnedBy(town);
+        string? silent = TownHappenings.CardLine(town);
+        return (silent == null ? "" : silent + " ") + (parts.Count == 0 ? "PhobosRadioTown_SaysNothing".Translate().Resolve()
             : parts.All(static part => part.receiveOnly) ? "PhobosRadioTown_SaysReceiver".Translate().Resolve()
-            : "PhobosRadioTown_SaysHas".Translate(NamesOf(parts).Named("PARTS")).Resolve();
+            : "PhobosRadioTown_SaysHas".Translate(NamesOf(parts).Named("PARTS")).Resolve());
     }
 
-    static string NamesOf(List<PhobosTownRadioPartDef> parts) => parts.Count == 0 ? "-" : parts.Select(static part => part.label).ToCommaList(useAnd: true);
+    internal static string NamesOf(IReadOnlyList<PhobosTownRadioPartDef> parts) => parts.Count == 0 ? "-" : parts.Select(static part => part.label).ToCommaList(useAnd: true);
 
     // ---- As the hours go by ----
 
-    /// <summary>Once a game hour: a caravan that stands in a town sees its masts. Once a day: towns that are gone are forgotten.</summary>
+    /// <summary>Once a game hour: a caravan that stands in a town sees its masts, and a careful voice may whisper. Once a day: towns that are gone are forgotten, and the rest may change (Radio 0.208.0).</summary>
     public static void Hourly()
     {
         foreach (Caravan caravan in Find.WorldObjects.Caravans)
@@ -453,17 +567,36 @@ public static class TownRadios
         foreach (Map map in Find.Maps)
             if (map.Parent is Settlement { Faction.IsPlayer: false } there && map.mapPawns.FreeColonistsSpawned.Count > 0 && !there.Faction.HostileTo(Faction.OfPlayer)) Visited(there);
             else if (map.Parent is Settlement { Faction.IsPlayer: false } taken && map.mapPawns.FreeColonistsSpawned.Count > 0) Told(taken, "seen on a visit");
-        if (Find.TickManager.TicksGame % GenDate.TicksPerDay != 0) return;
-        HashSet<int> standing = Find.WorldObjects.Settlements.Select(static town => town.ID).ToHashSet();
-        foreach (int gone in towns.Keys.Where(id => !standing.Contains(id)).ToList()) towns.Remove(gone);
+        TownOwners.Hourly(towns);
+        if (Find.TickManager.TicksGame % GenDate.TicksPerDay == 0) DayNow();
+    }
+
+    /// <summary>A day's look at the towns.</summary>
+    internal static void DayNow()
+    {
+        TownOwners.Daily(towns);
+        TownHappenings.Daily(towns);
+        TownSavings.Daily(towns);
     }
 
     // ---- Testing ----
+
+    /// <summary>For testing: days go by for the towns, and nobody else.</summary>
+    internal static void DaysPass(int days)
+    {
+        foreach (TownRadio held in towns.Values)
+        {
+            foreach (TownDown each in held.down) (each.from, each.until) = (each.from - days, each.until - days);
+            if (held.savedOn >= 0) held.savedOn = System.Math.Max(0, held.savedOn - days);
+        }
+        DayNow();
+    }
 
     /// <summary>For testing: every town drawn again as a new game would, what is known forgotten.</summary>
     internal static void DrawAgain()
     {
         towns.Clear();
+        givenTo = null;
         drawnFor = RadioMod.Settings.townRadioMix;
         Forget();
     }
@@ -476,12 +609,14 @@ public static class TownRadios
         var counts = new Dictionary<PhobosTownRadioPartDef, int>();
         foreach (Settlement town in all)
         {
-            List<PhobosTownRadioPartDef> parts = PartsOf(town);
+            List<PhobosTownRadioPartDef> parts = OwnedBy(town);
             foreach (PhobosTownRadioPartDef part in parts) counts[part] = counts.GetValueOrDefault(part) + 1;
             towns.TryGetValue(town.ID, out TownRadio? mine);
             TownKind? kind = TownKinds.Of(town);
             text.Append("  ").Append(town.Faction.Name).Append(", ").Append(town.LabelCap).Append(": ").Append(kind?.Def.label ?? "no kind").Append(" of ").Append(kind?.People ?? 0).Append("; ")
-                .Append(NamesOf(parts)).Append(SettlementRadios.IsMain(town) ? " (main station)" : mine is { whole: true } ? " (kept whole)" : "").AppendLine(mine is { told: true } ? " [known]" : "");
+                .Append(NamesOf(parts)).Append(SettlementRadios.IsMain(town) ? " (main station)" : mine is { whole: true } or { full: true } ? " (kept whole)" : "").Append(mine is { given: true } ? " (given)" : "")
+                .Append(mine is { down.Count: > 0 } ? "; silent: " + mine.down.Select(static each => each.part.label + " to day " + each.until + (each.known ? "*" : "")).ToCommaList() : "")
+                .Append(mine is { savedOn: >= 0 } ? "; " + (int)TownSavings.Now(town, mine) + " saved, " + (int)mine.helped + " of it ours" : "").AppendLine(mine is { told: true } ? " [known]" : "");
             if (withPast)
                 foreach (TownEvent each in mine?.past ?? TownPast.Make(town)) text.Append("      ").Append(each.year).Append(each.told ? "* " : "  ").AppendLine(each.Words(town));
         }

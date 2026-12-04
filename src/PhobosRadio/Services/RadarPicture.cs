@@ -419,7 +419,7 @@ public class MapComponent_PhobosRadar : MapComponent
             bool reached = way != null;
             // Radio 0.132.0 (EM6): or a bounce off an object in orbit the two colonies share.
             if (!reached && RadioEme.Linked(other, map)) reached = true;
-            // Radio 0.207.0: or the power line between them.
+            // Radio 0.210.0: or the power line between them.
             if (!reached && WireWays.SpeedBetween(other.Parent, map.Parent) > 0) reached = true;
             if (!reached) continue;
             linked.AddRange(sharing);

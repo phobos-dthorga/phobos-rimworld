@@ -32,8 +32,15 @@ public static class SettlementRadios
         return kit;
     }
 
-    /// <summary>Whether this faction's settlements keep a radio at all.</summary>
-    public static bool HasRadio(Faction faction) => KitOf(faction.def)?.radio != null;
+    /// <summary>Whether a faction keeps radio by itself: its raiders have them, and its towns, but for the odd one.</summary>
+    public static bool KeepsRadio(Faction faction) => KitOf(faction.def)?.radio != null;
+
+    /// <summary>Whether anybody in this faction has a radio to talk by: it keeps them, or (Radio 0.208.0) a town of theirs was given one.</summary>
+    public static bool HasRadio(Faction faction) => KeepsRadio(faction) || TownRadios.GivenToAny(faction);
+
+    /// <summary>The kit a town's radio is made by: its faction's, or the rules' for a town that was given a radio where its faction keeps none (Radio 0.208.0). Null for a town that has none.</summary>
+    public static SettlementRadioKitDef? KitOf(Settlement town) =>
+        town.Faction is not { } faction ? null : KitOf(faction.def) is { radio: not null } kit ? kit : TownRadios.WasGiven(town) ? PhobosTownRadioRulesDef.Only.givenKit : null;
 
     /// <summary>
     /// A settlement's radio as the end of a search, on its tile, its site lifted by the tile's hills; null when it has nothing to send on. Since Radio 0.199.0 each town has
@@ -41,8 +48,8 @@ public static class SettlementRadios
     /// </summary>
     public static RelayNode? EndOf(Settlement settlement)
     {
-        if (settlement.Faction is not { } faction || KitOf(faction.def) is not { radio: { } set } kit) return null;
-        bool main = kit.mainRadio != null && MainOf(faction) == settlement.ID;
+        if (settlement.Faction is not { } faction || KitOf(settlement) is not { radio: { } set } kit) return null;
+        bool main = IsMain(settlement);
         if ((!main && TownRadios.MixOf(settlement, kit) is { } mine ? TownRadios.SetOf(settlement, mine, set) : EndFor(main ? kit.mainRadio! : set)) is not { } end) return null;
         if (main && Seen.Wants("radio.main-station", variant: kit.defName)) Seen.Note("radio.main-station", null, faction.Name + ", " + settlement.LabelCap, kit.defName);
         if (Seen.Wants("radio.settlement-kit", variant: kit.defName)) Seen.Note("radio.settlement-kit", null, faction.Name + ", " + settlement.LabelCap, kit.defName);
@@ -54,7 +61,7 @@ public static class SettlementRadios
 
     /// <summary>Whether a settlement can at least hear: a receiver is enough.</summary>
     public static bool Hears(Settlement settlement) =>
-        Talks(settlement) || settlement.Faction is { } faction && KitOf(faction.def) is { radio: not null } kit && TownRadios.MixOf(settlement, kit) is { parts.Count: > 0 };
+        Talks(settlement) || KitOf(settlement) is { radio: not null } kit && TownRadios.MixOf(settlement, kit) is { Working.Count: > 0 };
 
     /// <summary>Whether a settlement works HF.</summary>
     public static bool HasHf(Settlement settlement) => EndOf(settlement)?.End.Bands.Any(static band => band.path == BandPath.Hf) == true;
@@ -64,7 +71,7 @@ public static class SettlementRadios
 
     /// <summary>Whether somebody in a settlement works satellites (Radio 0.199.0).</summary>
     public static bool WorksSatellites(Settlement settlement) => SendsNearby(settlement)
-        && (IsMain(settlement) || settlement.Faction is { } faction && KitOf(faction.def) is { } kit && (TownRadios.MixOf(settlement, kit) is not { } mine || mine.parts.Exists(static part => part.satellites)));
+        && (IsMain(settlement) || KitOf(settlement) is { } kit && (TownRadios.MixOf(settlement, kit) is not { } mine || mine.Working.Exists(static part => part.satellites)));
 
     static readonly Dictionary<Thing, RadioEndpoint?> skyEnds = new();
     static readonly List<FeedSegment> NoFeedline = new();

@@ -242,6 +242,11 @@ public class RadioSettings : ModSettings
     public Physics.TownMixing townRadioMix = Physics.TownMixing.Mixed;
     /// <summary>Whether what every town has on the air is known from the start (LR2). Off: it is found out by listening.</summary>
     public bool townRadiosKnown;
+    /// <summary>How often things happen to towns' radios by themselves (Radio 0.208.0; LR3): storms, burnt-out sets, raiders, a good year. Low risk (a friend is silent for a week at most, and you are told), so
+    /// sometimes. Trade and gifts change towns whatever is chosen.</summary>
+    public Physics.TownChanging townChanges = Physics.TownChanging.Sometimes;
+    /// <summary>Whether a town that another mod hands to a new owner is followed on the air (Radio 0.208.0; LR30): its voice, its set, the news of it. Moderate risk (a friend may be lost): on, the owner's word.</summary>
+    public bool followTownOwners = true;
 
     /// <summary>
     /// Whether, with Anomaly, a colonist listening at night may hear a signal that should not be there (Radio 0.124.0;
@@ -351,6 +356,8 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref propagandaOnAir, "propagandaOnAir", true);
         Scribe_Values.Look(ref townRadioMix, "townRadioMix", Physics.TownMixing.Mixed);
         Scribe_Values.Look(ref townRadiosKnown, "townRadiosKnown", false);
+        Scribe_Values.Look(ref townChanges, "townChanges", Physics.TownChanging.Sometimes);
+        Scribe_Values.Look(ref followTownOwners, "followTownOwners", true);
         Scribe_Values.Look(ref strangeSignals, "strangeSignals", false);
         Scribe_Values.Look(ref rollCall, "rollCall", true);
         Scribe_Values.Look(ref forewarnings, "forewarnings", true);
@@ -410,6 +417,10 @@ public class RadioMod : SettingsBookMod
             () => Settings.townRadioMix, x => Settings.townRadioMix = x, defaults.townRadioMix,
             (Physics.TownMixing[])System.Enum.GetValues(typeof(Physics.TownMixing)), x => ("PhobosRadio_TownMixing" + x).Translate());
         Tick("radio.townRadiosKnown", "PhobosRadio_SettingTownRadiosKnown", () => Settings.townRadiosKnown, x => Settings.townRadiosKnown = x, defaults.townRadiosKnown);
+        Phobos.Framework.Setup.SetupSettings.Choice("radio.townChanges", this, () => "PhobosRadio_SettingTownChanges".Translate(), () => "PhobosRadio_SettingTownChangesDesc".Translate(),
+            () => Settings.townChanges, x => Settings.townChanges = x, defaults.townChanges,
+            (Physics.TownChanging[])System.Enum.GetValues(typeof(Physics.TownChanging)), x => ("PhobosRadio_TownChanging" + x).Translate());
+        Tick("radio.followTownOwners", "PhobosRadio_SettingFollowTownOwners", () => Settings.followTownOwners, x => Settings.followTownOwners = x, defaults.followTownOwners);
         Tick("radio.terminalNoise", "PhobosRadio_SettingTerminalNoise", () => Settings.terminalNoise, x => Settings.terminalNoise = x, defaults.terminalNoise);
         Tick("radio.strongSignalsSpoilTelevision", "PhobosRadio_SettingStrongSignalsSpoilTelevision", () => Settings.strongSignalsSpoilTelevision,
             x => Settings.strongSignalsSpoilTelevision = x, defaults.strongSignalsSpoilTelevision);
@@ -613,6 +624,10 @@ public class RadioMod : SettingsBookMod
         list.Radio("PhobosRadio_SettingTownRadioMix".Translate(), ref s.townRadioMix, Defaults.townRadioMix, (Physics.TownMixing[])System.Enum.GetValues(typeof(Physics.TownMixing)),
             x => ("PhobosRadio_TownMixing" + x).Translate(), x => ("PhobosRadio_TownMixing" + x + "Desc").Translate(), "PhobosRadio_SettingTownRadioMixDesc".Translate());
         list.Check("PhobosRadio_SettingTownRadiosKnown".Translate(), ref s.townRadiosKnown, Defaults.townRadiosKnown, "PhobosRadio_SettingTownRadiosKnownDesc".Translate());
+        // Radio 0.208.0: what happens to towns' radios by itself, and towns that change hands.
+        list.Radio("PhobosRadio_SettingTownChanges".Translate(), ref s.townChanges, Defaults.townChanges, (Physics.TownChanging[])System.Enum.GetValues(typeof(Physics.TownChanging)),
+            x => ("PhobosRadio_TownChanging" + x).Translate(), x => ("PhobosRadio_TownChanging" + x + "Desc").Translate(), "PhobosRadio_SettingTownChangesDesc".Translate());
+        list.Check("PhobosRadio_SettingFollowTownOwners".Translate(), ref s.followTownOwners, Defaults.followTownOwners, "PhobosRadio_SettingFollowTownOwnersDesc".Translate());
         // Radio 0.36.0: neighbours asking for help by radio, on until turned off.
         list.Check("PhobosRadio_SettingNeighbourCalls".Translate(), ref s.neighbourCalls, Defaults.neighbourCalls,
             "PhobosRadio_SettingNeighbourCallsDesc".Translate());
