@@ -32,5 +32,9 @@
     <dotsDays>8</dotsDays>
     <movesOffChance>0.5</movesOffChance>
     <movedOffHours>8</movedOffHours>
+    <jobChangeHours>1</jobChangeHours>
+    <clearChannelDb>3</clearChannelDb>
+    <bandsHoursAhead>12</bandsHoursAhead>
+    <bandsMostPlaces>24</bandsMostPlaces>
   </Phobos.Radio.OverHorizonRulesDef>
 </Defs>

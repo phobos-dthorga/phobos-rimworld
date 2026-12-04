@@ -318,6 +318,7 @@ public class CompRadarConsole : ThingComp
         string text = "PhobosRadar_ConsoleInspect".Translate(picture.WorkingRadarCount.Named("RADARS"), picture.LinkedRadarCount.Named("LINKED"));
         if (picture.Passive.Count > 0) text += "\n" + "PhobosRadar_ScopePassive".Translate(picture.Passive.Count.Named("COUNT"));
         if (picture.OverHorizonPictures.Count(static far => far.Coming) is > 0 and int far) text += "\n" + "PhobosRadarSite_ConsoleInspect".Translate(far.Named("COUNT"));
+        if (picture.OverHorizonPictures.Count(static elsewhere => elsewhere.Reaches && !elsewhere.Coming) is > 0 and int busy) text += "\n" + "PhobosRadarJob_ConsoleInspect".Translate(busy.Named("COUNT"));
         return text;
     }
 
@@ -334,5 +335,8 @@ public class CompRadarConsole : ThingComp
         };
         if (!Working) command.Disable("PhobosRadar_ConsoleOff".Translate());
         yield return command;
+        // Radio 0.205.0 (OH4): what each radar that sees over the horizon watches.
+        if (Working)
+            foreach (Gizmo job in UI.RadarJobView.AtConsole(parent.Map)) yield return job;
     }
 }

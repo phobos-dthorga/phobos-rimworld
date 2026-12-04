@@ -32,6 +32,10 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
     /// <summary>For a sender: whether it may send on any frequency, and until when it keeps to clear channels all the same, as somebody has sent dots back at it.</summary>
     bool anyFrequency;
     int movedOffUntil;
+    /// <summary>For a receiver: what it watches, from when, and when it goes back to the air by itself (nought for never).</summary>
+    RadarJob job;
+    int jobFrom;
+    int airAgainAt;
 
     readonly List<Pawn> people = new();
     int peopleTick = -999999;
@@ -113,6 +117,7 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
     protected override void Tick()
     {
         base.Tick();
+        if (airAgainAt > 0 && !Destroyed && AirAgainTicks == 0) Take(RadarJob.Air);
         if (Destroyed || Finished || (Find.TickManager.TicksGame + ID) % HourTicks != 0) return;
         Build(1f / GenDate.HoursPerDay);
     }
@@ -258,6 +263,27 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
         OverHorizon.Changed();
     }
 
+    // ---- Its job (Radio 0.205.0; OH4) ----
+
+    /// <summary>What it has been told to watch. It does so once it has changed over.</summary>
+    public RadarJob Job => job;
+    public int ChangingTicks => Mathf.Max(0, jobFrom - Find.TickManager.TicksGame);
+    /// <summary>In how many ticks it goes back to the air by itself; nought for never.</summary>
+    public int AirAgainTicks => Mathf.Max(0, airAgainAt - Find.TickManager.TicksGame);
+
+    public bool Does(RadarJob what) => job == what && ChangingTicks == 0;
+
+    /// <summary>Gives it a job, for good or for some hours. A change takes a while, in which it watches nothing.</summary>
+    public void Take(RadarJob next, int hours = 0)
+    {
+        int now = Find.TickManager.TicksGame;
+        if (next != job) (job, jobFrom) = (next, now + Mathf.RoundToInt(OverHorizonRulesDef.Current.jobChangeHours * HourTicks));
+        airAgainAt = hours > 0 && next != RadarJob.Air ? Mathf.Max(now, jobFrom) + hours * HourTicks : 0;
+        RadioLog.Add(RadioLogKind.Watch, "PhobosRadarJob_Log".Translate(LabelCap.Named("SITE"), RadarJobs.Words(new RadarJobChoice(next, hours)).UncapitalizeFirst().Named("JOB")).Resolve());
+        OverHorizon.Changed();
+        if (Seen.Wants("radio.radar-job", null, hours > 0 ? next + " for hours" : next.ToString())) Seen.Note("radio.radar-job", null, LabelCap, hours > 0 ? next + " for hours" : next.ToString());
+    }
+
     // ---- How it stands ----
 
     /// <summary>Why it does not do its part now, or null while it does.</summary>
@@ -351,7 +377,18 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
     {
         foreach (Gizmo gizmo in base.GetGizmos()) yield return gizmo;
         if (UI.RadarNoiseView.Switch(this) is { } noisy) yield return noisy;
+        if (UI.RadarJobView.Button(this) is { } work) yield return work;
         if (!DebugSettings.ShowDevGizmos) yield break;
+        if (ChangingTicks > 0)
+            yield return new Command_Action
+            {
+                defaultLabel = "DEV: Job changed now",
+                action = () =>
+                {
+                    jobFrom = 0;
+                    OverHorizon.Changed();
+                },
+            };
         if (!Finished) yield return new Command_Action { defaultLabel = "DEV: Finish this stage", action = () => FinishStage() };
         if (Role == RadarSiteRole.Sender && Finished)
         {
@@ -397,6 +434,9 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
         Scribe_Deep.Look(ref generators, "PhobosRadarSite_Generators", this);
         Scribe_Values.Look(ref anyFrequency, "PhobosRadarSite_AnyFrequency");
         Scribe_Values.Look(ref movedOffUntil, "PhobosRadarSite_MovedOffUntil");
+        Scribe_Values.Look(ref job, "PhobosRadarSite_Job");
+        Scribe_Values.Look(ref jobFrom, "PhobosRadarSite_JobFrom");
+        Scribe_Values.Look(ref airAgainAt, "PhobosRadarSite_AirAgainAt");
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         brought ??= new List<ThingDefCountClass>();
         brought.RemoveAll(static pile => pile?.thingDef == null);

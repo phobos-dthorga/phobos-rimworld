@@ -208,6 +208,11 @@
     "1622": ["radio.dispatch-misheard"],
     "1623": ["radio.dispatch-favour"],
     "1624": [{"key": "radio.favour", "variant": "restored"}],
+    "1705": [{"key": "radio.radar-job", "variant": "Bands"}],
+    "1706": [{"key": "radio.radar-bands-page", "expect": {"places": ">= 1"}}],
+    "1709": [{"key": "radio.radar-bands-map", "expect": {"lines": ">= 1"}}],
+    "1710": [{"key": "radio.radar-job", "variant": "Bands for hours"}],
+    "1712": ["radio.radar-clear-channel"],
     "1273": [{"key": "radio.mail-hf-hours", "variant": "open"}],
     "1274": {"parts": {
       "crossed by HF": [{"key": "radio.mail-step", "variant": "PhobosRadio_ByHF"}],
