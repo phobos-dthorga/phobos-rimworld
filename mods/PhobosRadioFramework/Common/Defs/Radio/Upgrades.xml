@@ -185,7 +185,9 @@
     <label>radioisotope cell</label>
     <description>A sealed capsule of warm metal wrapped in thermocouples, shut inside the station. It gives 70 watts day and night, for longer than anybody will live, with nothing to fill, charge or wear out. It carries that much of what the station draws, grid or no grid, and whatever is left over charges the station's battery.
 
-A radio desk needs nothing more. The HF station and the radio terminal draw more than it gives, so beside a station battery it makes a power cut last far longer: days for an HF station that only listens. It also warms the room a little, all the time.</description>
+A radio desk needs nothing more. The HF station and the radio terminal draw more than it gives, so beside a station battery it makes a power cut last far longer: days for an HF station that only listens. It also warms the room a little, all the time.
+
+The capsule is strong, but a blast that wrecks the station can open it and scatter radioactive dust.</description>
     <buildings>
       <li>PhobosRadio_BaseStation</li>
       <li>PhobosRadio_RadioTerminal</li>

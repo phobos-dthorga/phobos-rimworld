@@ -211,7 +211,8 @@ a save does not hold, for phobos-modkit's mood report. It runs while the game wr
   it runs off the grid and whether the grid could charge it, takes `GridWatts` from the grid, and asks `Carries(mostWatts)` when the grid
   is down. First used by the radio's stations. **Since 0.440.0** the upgrade figure `standbySteadyWatts` is a source that never rests
   (`SteadySourceRule`, [radioisotope power](../rtg.md)): it carries the draw first, charges with the rest, and warms the room; and a battery that cut
-  out waits until a tenth above its low warning.
+  out waits until a tenth above its low warning. **Since 0.441.1** that source can crack when its building is wrecked (`RadioisotopeCapsule`, shared with the
+  generators); `steadyDustCells` 0 on the comp's properties is for a source that cannot.
 - **`RaidHolds`** (0.383.0): one hold per raid. A mod of ours that holds a raid back for a warning (the radio's allied warning;
   later the radar) calls `RaidHolds.MarkHeld(incident, fireTick)` as it queues it. While a held raid is let go (ours from the game's
   queue, Dubs Rimatomics' from its own), `RaidHolds.Releasing` is true and nothing holds it again: our holds check it, and the

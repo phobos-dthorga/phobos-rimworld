@@ -853,7 +853,7 @@ no room is remembered, and **every 12 is one favour: a trader caravan for nothin
 | **Lead-acid station battery** | About 7.5 hours on the HF station, 10 on the desk; cuts out at half its charge | Drawn deep or left run down it wears; **run down in a freezing room it freezes and cracks** |
 | **Lithium station battery** (after Microelectronics) | About 13.5 hours on HF, down to a tenth | **Takes no charge in a room below 0 °C** |
 | **Station solar panel** (after Solar panels) | Charges the battery by day with no power line at all | Needs a battery; does nothing alone |
-| **Radioisotope cell** (after Fabrication, from 0.186.0) | 70 watts day and night, for good: **a radio desk needs nothing else, ever** | Dear: 15 plasteel, 40 uranium and 2 components (7 plutonium instead of the uranium with Dubs Rimatomics). It warms its room, summer too |
+| **Radioisotope cell** (after Fabrication, from 0.186.0) | 70 watts day and night, for good: **a radio desk needs nothing else, ever** | Dear: 15 plasteel, 40 uranium and 2 components (7 plutonium instead of the uranium with Dubs Rimatomics). It warms its room, summer too. **A blast that wrecks the station can crack it**, rarely, and leave [radioactive dust](getting-started.md#radioisotope-generators) |
 
 - The battery charges from the grid while the power is on: the grid shows a little more draw until it is nearly full.
 - Messages say when the station goes onto its battery (with the hours left), runs low, cuts out, starts to freeze, cracks or wears.

@@ -22,6 +22,8 @@ public class CompProperties_PhobosStandbyBattery : CompProperties
     public string steadyFigure = CompPhobosStandbyBattery.SteadyFigure;
     /// <summary>The heat such a source gives its room, whatever it is doing, in the game's units a second (a heater at full gives 21). Authored.</summary>
     public float steadyHeatPerSecond = 5f;
+    /// <summary>The cells the dust of such a source lies in if its capsule cracks (0.441.1); 0 for a source with no capsule to crack.</summary>
+    public int steadyDustCells = 2;
 
     public CompProperties_PhobosStandbyBattery() => compClass = typeof(CompPhobosStandbyBattery);
 }
@@ -48,6 +50,11 @@ public class CompPhobosStandbyBattery : ThingComp
     float chargerWallWatts, gridWatts;
     /// <summary>The steady source's watts, read again when an upgrade changes; below 0 for not read yet.</summary>
     float steadyWatts = -1f;
+    RadioisotopeCapsule? capsule;
+    bool capsuleCracked;
+
+    RadioisotopeCapsule Capsule => capsule ??= new RadioisotopeCapsule(parent);
+    bool HasCapsule => Props.steadyDustCells > 0 && SteadyWatts > 0f;
 
     public CompProperties_PhobosStandbyBattery Props => (CompProperties_PhobosStandbyBattery)props;
 
@@ -82,6 +89,36 @@ public class CompPhobosStandbyBattery : ThingComp
         steadyWatts = -1f;
         Refresh();
     }
+
+    public override void PostPreApplyDamage(ref DamageInfo dinfo, out bool absorbed)
+    {
+        base.PostPreApplyDamage(ref dinfo, out absorbed);
+        if (HasCapsule) Capsule.BlowComing(dinfo);
+    }
+
+    /// <summary>A cell that cracks in a building still standing is lost from it, and another may be fitted.</summary>
+    public override void PostPostApplyDamage(DamageInfo dinfo, float totalDamageDealt)
+    {
+        base.PostPostApplyDamage(dinfo, totalDamageDealt);
+        if (!HasCapsule || !Capsule.CracksFromBlow()) return;
+        BuildingUpgrades.LoseSetting(parent.GetComp<CompPhobosBuildingUpgrades>(), Props.steadyFigure);
+        OpenCapsule(parent.Map);
+    }
+
+    public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
+    {
+        base.PostDeSpawn(map, mode);
+        capsuleCracked = HasCapsule && Capsule.CracksAtTheEnd(mode);
+    }
+
+    public override void PostDestroy(DestroyMode mode, Map previousMap)
+    {
+        base.PostDestroy(mode, previousMap);
+        if (capsuleCracked && previousMap != null) OpenCapsule(previousMap);
+    }
+
+    void OpenCapsule(Map map) => Capsule.Open(map, RadioisotopeDefOf.PhobosFramework_Filth_RadioisotopeDust, Props.steadyDustCells,
+        "PhobosFramework_CellCrackedText".Translate(parent.LabelNoCount.Named("THING")), "cell");
 
     /// <summary>Reads the fitted chemistry; a new one (fitted, changed or taken off) starts as a new battery, charged as it comes.</summary>
     void Refresh()

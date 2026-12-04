@@ -83,27 +83,6 @@
       ],
       "lean": "wonder",
       "why": "It keeps the telescope a happy thing, and the dark version is one switch away."
-    },
-    {
-      "id": "station-cell-can-crack",
-      "asked": "2026-12-04",
-      "from": "docs/development/rtg.md, questions",
-      "question": "Should a radio station's radioisotope cell be able to crack too, as the generators can?",
-      "context": "The generators (Framework 0.441.0) follow the setting When a radioisotope generator is broken: by default an explosion cracks the capsule one time in ten and leaves radioactive dust. The 70 W cell you can fit in a radio station (Radio 0.186.0) is the same thing, smaller, and today nothing happens to it when the station is destroyed.",
-      "options": [
-        {
-          "id": "same-setting",
-          "label": "Yes, under the same setting",
-          "detail": "A station destroyed with a cell in it runs the same small risk, with dust in a cell or two."
-        },
-        {
-          "id": "never",
-          "label": "No, the cell always holds",
-          "detail": "As built. It sits in the station's case and is too small to bother with."
-        }
-      ],
-      "lean": "same-setting",
-      "why": "One rule for one thing. It would be rare, and small: 70 W is under half of the smallest generator."
     }
   ]
 }

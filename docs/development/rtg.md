@@ -16,7 +16,7 @@ label. **RTG** is a radioisotope thermoelectric generator: something radioactive
   [from memory, unverified; a rough sum]. **Uranium as the fuel is a game simplification** [O],
   there so that nothing but the game is needed. With Dubs Rimatomics, plutonium takes its place, which is what the real ones use.
 - **The station's cell never wears and never runs down** [A]. A real one loses about 0.8% a year, and so do the generators [O].
-- **The cell gives no radiation** [A]: sealed, plutonium's alpha particles stop in its own case. A generator broken open can leave dust [O]; whether the cell may too is [still asked](#questions-for-the-owner).
+- **The cell gives no radiation** [A]: sealed, plutonium's alpha particles stop in its own case. Broken open, a generator or a cell can leave dust [O].
 
 ## What the real ones are
 
@@ -133,10 +133,18 @@ when one is taken down or destroyed with its capsule whole, and no new item or p
 
 - **Saves**: two values on each, the tick it was built and whether it cracked. Removing the mod removes the buildings and their fuel, as with any other.
 - **Cost** [not measured]: a power and a heat sum on the rare tick; for the dust, one look at the game's own list four times an hour, and a walk of its cells only where there is some.
-- **Code**: `Rules/RadioisotopeRule.cs` (tested), `Power/CompPhobosRadioisotope.cs`, `Power/MapComponent_PhobosHotDust.cs`.
+- **Code**: `Rules/RadioisotopeRule.cs` (tested), `Power/CompPhobosRadioisotope.cs`, `Power/RadioisotopeCapsule.cs`, `Power/MapComponent_PhobosHotDust.cs`.
+
+## The cell can crack too
+
+**Framework 0.441.1**, with Radio 0.188.1 for the cell's own description; row 1371, not yet tested in game. The owner, 4 Dec 2026: "Yes please, let the station cell crack too".
+
+- **One rule for both** [C: `Power/RadioisotopeCapsule.cs`]: the same setting, the same two chances (falling below a third of its health, and being destroyed). Here the health is the station's.
+- **The dust lies in 2 cells** [A], against 3 for the smallest generator.
+- **In a station still standing the cell is lost as an upgrade** [A], so the pane no longer lists it, its watts and warmth stop, and another can be fitted. Nothing new is saved.
+- **No fuel comes back from a wrecked station**, cracked or not: a station's upgrades have always been lost with it.
+- **Packed up, nothing happens to it**, as with the generators [simplification].
 
 ## Questions for the owner
 
-The first three are answered above. One is open, on the Decisions page (`config/decisions.json`, `station-cell-can-crack`):
-
-- **Should the stations' cell follow the same setting?** Then a station destroyed with a cell in it runs the same small risk. The agent's lean is yes.
+None is open: all four were answered on 4 Dec 2026.

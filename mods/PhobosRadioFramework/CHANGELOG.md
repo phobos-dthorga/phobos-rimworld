@@ -24,6 +24,14 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.188.1] - 2026-12-04 - Draft
+
+Not yet tested in game.
+
+### Changed
+
+- **The radioisotope cell's description warns that a blast can open it**: from D'thorga Framework 0.441.1 a cell may crack with its station, by the setting When a radioisotope generator or cell is broken.
+
 ## [0.188.0] - 2026-12-04 - Draft
 
 Mail across the planet, the second slice of radio mail. Every figure not sourced in the docs is authored. Not yet tested in game. **No setting is new or changed.**

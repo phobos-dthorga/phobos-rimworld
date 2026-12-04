@@ -155,7 +155,9 @@ radioactive inside keeps itself hot, and a little of that heat becomes power, da
 - **They weaken slowly**, by 0.8% a year: after 20 years a 1,200 W one gives about 1,020 W. The pane says how much is left. One built anew from old fuel starts afresh.
 - **They make no radio noise**, so they are the one power source to put beside an [antenna](radio.md).
 - **With Dubs Rimatomics** they take its plutonium instead: 15, 30, 60 and 120. They are much lighter then.
-- **What a break does is a setting**: Options > Mod settings > D'thorga Framework > General, Radiation, **When a radioisotope generator is broken**.
+- **What a break does is a setting**: Options > Mod settings > D'thorga Framework > General, Radiation, **When a radioisotope generator or cell is broken**.
+- **The [cell in a radio station](radio.md) follows the same setting** (from 0.441.1): a station destroyed, or damaged below a third of its health, can crack it. That leaves dust in a cell or two,
+  and a station still standing has lost the cell: fit another.
 
 ## Research
 

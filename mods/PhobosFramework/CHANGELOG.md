@@ -16,6 +16,19 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.441.1] - 2026-12-04 - Draft
+
+Not yet tested in game (row 1371).
+
+### Changed
+
+- **A radio station's radioisotope cell can crack too**, by the same setting as the generators. A station destroyed, or damaged below a third of its health, may leave dust in a cell or two. One still standing has lost the cell, and another can be fitted.
+- **The setting is now called When a radioisotope generator or cell is broken.** Its default is still Realistic.
+
+### For modders
+
+- **CompProperties_PhobosStandbyBattery has steadyDustCells** (2): 0 for a steady source with no capsule to crack.
+
 ## [0.441.0] - 2026-12-04 - Draft
 
 Radioisotope generators: power and warmth for a lifetime, with nothing to bring. Not yet tested in game (rows 1291 to 1296).

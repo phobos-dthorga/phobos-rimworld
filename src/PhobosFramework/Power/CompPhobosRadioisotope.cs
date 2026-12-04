@@ -40,15 +40,11 @@ public class CompProperties_PhobosRadioisotope : CompProperties_Power
 public class CompPhobosRadioisotope : CompPowerPlant
 {
     const float SecondsPerRareTick = GenTicks.TickRareInterval / (float)GenTicks.TicksPerRealSecond;
-    const int MaxLayers = 3;
 
     int builtTick = -1;
     bool cracked;
-    /// <summary>What the blow now landing is, for a blow that destroys it outright: the game tells a destroyed building nothing of its end.</summary>
-    bool blast;
     bool cracksAsItFalls;
-    float shareBefore = 1f;
-    float celsius;
+    RadioisotopeCapsule? capsule;
 
     new CompProperties_PhobosRadioisotope Props => (CompProperties_PhobosRadioisotope)props;
 
@@ -59,7 +55,7 @@ public class CompPhobosRadioisotope : CompPowerPlant
 
     protected override float DesiredPowerOutput => base.DesiredPowerOutput * Left;
 
-    float HealthShare => parent.MaxHitPoints <= 0 ? 1f : (float)parent.HitPoints / parent.MaxHitPoints;
+    RadioisotopeCapsule Capsule => capsule ??= new RadioisotopeCapsule(parent);
 
     public override void PostExposeData()
     {
@@ -97,16 +93,13 @@ public class CompPhobosRadioisotope : CompPowerPlant
     public override void PostPreApplyDamage(ref DamageInfo dinfo, out bool absorbed)
     {
         base.PostPreApplyDamage(ref dinfo, out absorbed);
-        blast = dinfo.Def?.isExplosive ?? false;
-        shareBefore = HealthShare;
-        if (parent.Spawned) celsius = parent.AmbientTemperature;
+        Capsule.BlowComing(dinfo);
     }
 
     public override void PostPostApplyDamage(DamageInfo dinfo, float totalDamageDealt)
     {
         base.PostPostApplyDamage(dinfo, totalDamageDealt);
-        if (!parent.Destroyed && parent.Spawned && RadioisotopeRule.FellToBadlyDamaged(shareBefore, HealthShare) && Cracks()) Crack(parent.Map);
-        blast = false;
+        if (Capsule.CracksFromBlow() && !cracked) Crack(parent.Map);
     }
 
     public override void Notify_KilledLeavingsLeft(List<Thing> leavings)
@@ -120,7 +113,7 @@ public class CompPhobosRadioisotope : CompPowerPlant
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
     {
         base.PostDeSpawn(map, mode);
-        if (mode == DestroyMode.KillFinalize && Cracks()) cracked = cracksAsItFalls = true;
+        if (!cracked && Capsule.CracksAtTheEnd(mode)) cracked = cracksAsItFalls = true;
     }
 
     public override void PostDestroy(DestroyMode mode, Map previousMap)
@@ -129,27 +122,12 @@ public class CompPhobosRadioisotope : CompPowerPlant
         if (cracksAsItFalls && previousMap != null) Crack(previousMap);
     }
 
-    bool Cracks() => !cracked && Rand.Chance((float)RadioisotopeRule.CrackChance(FrameworkMod.Settings.capsuleGrade, blast, celsius));
-
     /// <summary>Opens the capsule: dust round it, no more power or heat, and no fuel to take back.</summary>
     public void Crack(Map map)
     {
         cracked = true;
         if (parent.Spawned) UpdateDesiredPowerOutput();
-        int laid = 0;
-        foreach (IntVec3 cell in GenRadial.RadialCellsAround(parent.Position, 4.9f, true))
-        {
-            if (laid >= Props.dustCells) break;
-            if (!cell.InBounds(map) || cell.Impassable(map) || !GenSight.LineOfSight(parent.Position, cell, map, skipFirstCell: true)) continue;
-            // Thickest in the middle.
-            int layers = Math.Max(1, MaxLayers - Mathf.FloorToInt(cell.DistanceTo(parent.Position)));
-            if (FilthMaker.TryMakeFilth(cell, map, Props.dust, layers, FilthSourceFlags.None, shouldPropagate: false)) laid++;
-        }
-        if (parent.Faction == Faction.OfPlayerSilentFail || map.IsPlayerHome)
-            Find.LetterStack.ReceiveLetter("PhobosFramework_CapsuleCracked".Translate(), "PhobosFramework_CapsuleCrackedText".Translate(parent.LabelNoCount.CapitalizeFirst().Named("THING")),
-                LetterDefOf.NegativeEvent, new TargetInfo(parent.Position, map));
-        if (Seen.Wants("framework.radioisotope.cracked", parent))
-            Seen.Note("framework.radioisotope.cracked", parent, null, values: new List<KeyValuePair<string, double>> { new("cells", laid) });
+        Capsule.Open(map, Props.dust, Props.dustCells, "PhobosFramework_CapsuleCrackedText".Translate(parent.LabelNoCount.CapitalizeFirst().Named("THING")), "generator");
     }
 
     /// <summary>Takes its fuel out of what is left of it, and no more than it held: what is left may have joined a pile that lay there already.</summary>
