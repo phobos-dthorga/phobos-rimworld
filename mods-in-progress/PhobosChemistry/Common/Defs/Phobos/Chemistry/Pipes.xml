@@ -148,5 +148,8 @@
         <commandDescKey>PhobosPipe_ValveDesc</commandDescKey>
       </li>
     </comps>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosValveSoundExtension"><turned>PhobosChemistry_GasValve</turned></li>
+    </modExtensions>
   </ThingDef>
 </Defs>

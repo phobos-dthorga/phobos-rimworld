@@ -1,0 +1,95 @@
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Rules;
+using Phobos.Framework.Sounds;
+using RimWorld;
+using Verse;
+using Verse.Sound;
+
+namespace Phobos.Framework.Plants;
+
+/// <summary>One sound of a plant: when it is heard (<see cref="PlantSoundSpec"/>), and the game's sound for it.</summary>
+public class PlantSound : PlantSoundSpec
+{
+    public SoundDef? sound;
+
+    public IEnumerable<string> ConfigErrors(PlantSpec plant)
+    {
+        foreach (string problem in Problems(plant)) yield return problem;
+        if (sound == null) yield return "the sound for " + kind + " names no SoundDef, or one that is not there";
+        else if (sound.sustain != (kind == PlantSoundKind.Works)) yield return sound.defName + (sound.sustain ? " goes on, and is for a moment" : " does not go on, and is for a machine at work");
+    }
+}
+
+/// <summary>The sound of a gas valve's lever, on the valve's Def.</summary>
+public class PhobosValveSoundExtension : DefModExtension
+{
+    public SoundDef? turned;
+}
+
+/// <summary>Plays a plant's sounds (Framework 0.435.0) as it is looked at, once every 250 ticks. Nothing is saved: what goes on begins again at the first look after a load.</summary>
+public sealed class PlantSounds
+{
+    /// <summary>How hard the machine works, 0 to 1, for a SoundDef to map to its loudness or pitch.</summary>
+    const string WorkParam = "PhobosPlantWork";
+    static readonly List<int> sounded = new();
+
+    readonly ThingWithComps parent;
+    readonly List<PlantSound> sounds;
+    readonly PlantSoundRun run;
+    readonly SustainedSound?[] going;
+
+    public PlantSounds(ThingWithComps parent, List<PlantSound> sounds, PlantRun plant)
+    {
+        this.parent = parent;
+        this.sounds = sounds;
+        run = new PlantSoundRun(plant, sounds, Rand.ValueSeeded(parent.thingIDNumber));
+        going = sounds.Select(sound => sound.kind == PlantSoundKind.Works ? new SustainedSound() : null).ToArray();
+    }
+
+    public void Look(double hours)
+    {
+        for (int i = 0; i < going.Length; i++)
+        {
+            if (going[i] is not { } sound) continue;
+            double work = run.Work(i);
+            sound.Set(sounds[i].sound, work > 0, parent);
+            sound.SetParam(WorkParam, (float)work);
+        }
+        sounded.Clear();
+        run.Look(hours, sounded);
+        PlaySounded();
+    }
+
+    /// <summary>The electricity has gone: what needs it falls silent at once, not at the next look. Switched off by hand, it only stops.</summary>
+    public void PowerLost()
+    {
+        if (run.PoweredWork() && parent.GetComp<CompFlickable>() is not { SwitchIsOn: false }) Moment(PlantSoundKind.Trips);
+        for (int i = 0; i < going.Length; i++)
+        {
+            if (run.StopsWithPower(i)) going[i]?.End();
+        }
+    }
+
+    public void Moment(PlantSoundKind kind)
+    {
+        sounded.Clear();
+        run.Moment(kind, sounded);
+        PlaySounded();
+    }
+
+    void PlaySounded()
+    {
+        foreach (int i in sounded) Play(sounds[i].sound, parent);
+    }
+
+    public void End()
+    {
+        foreach (SustainedSound? sound in going) sound?.End();
+    }
+
+    public static void Play(SoundDef? sound, Thing at)
+    {
+        if (at.Spawned) sound?.PlayOneShot(new TargetInfo(at.Position, at.Map));
+    }
+}

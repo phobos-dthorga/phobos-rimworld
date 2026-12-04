@@ -305,25 +305,25 @@ weapons stay their authors' own: we never replace another mod's vehicle sounds.
 ## The fertiliser works (D'thorga Chemistry)
 
 Picked by the owner on the Picks page, 4 Dec 2026, from `assets/phobos-sounds/requests/night-22-chemistry-sounds.json` (three tries each).
-**None is exported or wired yet**: that comes with the works' sounds ([building systems](building-systems.md), step 6). What was measured is
-for the export to deal with; the picks stand.
+**All are exported and wired** (Framework 0.435.0; [when each is heard](building-systems.md#what-a-machine-sounds-like)), not yet heard in the game. Each is the try the owner picked; the last column says
+what was done about what had been measured on it.
 
-| ID | Sound | Picked | Measured on the pick |
+| ID | Sound | Picked | Measured on the pick, and what was done |
 | --- | --- | --- | --- |
-| S172 | Lime kiln burning (loop) | Try 223 | The loop's level changes 8.5 dB and dips 3.9 dB at its repeat: the export must pick a better span or refuse it |
+| S172 | Lime kiln burning (loop) | Try 223 | The loop's level changes 8.5 dB and dips 3.9 dB at its repeat; the export's own span joins cleanly |
 | S173 | Hydrogen cell splitting water (loop) | Try 221 | |
 | S174 | Air separator filling its beds (loop) | Try 223 | |
-| S175 | Air separator's towers changing over | Try 223 | A narrow tone near 4 kHz, 13 dB above the sound round it: consider a notch |
-| S176 | Ammonia converter sending its gas round (loop) | Try 223 | The loop's level changes 6.4 dB and dips 5.2 dB at its repeat: the export must pick a better span or refuse it |
+| S175 | Air separator's towers changing over | Try 223 | A narrow tone near 4 kHz, 13 dB above the sound round it; left in |
+| S176 | Ammonia converter sending its gas round (loop) | Try 223 | The loop's level changes 6.4 dB and dips 5.2 dB at its repeat. The recording swells by a decibel a second: levelled, and cut to 0.5 to 9.4 s |
 | S177 | Urea works at work (loop) | Try 222 | Sharp attacks, 23 dB above its loudness |
 | S178 | Finished urea falling into its bin | Try 223 | Sharp attacks, 23 dB above its loudness |
 | S179 | Limestone fed into the kiln by hand | Try 223 | Sharp attacks, 24 dB above its loudness |
 | S180 | Quicklime drawn from the kiln by hand | Try 221 | Strong highs |
 | S181 | Somebody lighting the kiln's fire | Try 221 | |
 | S182 | Gas valve opened or closed | Try 223 | |
-| S183 | Gas let out on purpose, or by a relief valve | Try 222 | Strong highs and a narrow tone near 12.5 kHz, 14 dB above the sound round it: consider a notch |
+| S183 | Gas let out on purpose, or by a relief valve | Try 222 | Strong highs and a narrow tone near 12.5 kHz, 14 dB above the sound round it; taken out with a low pass |
 | S184 | Machine leaking gas from a worn part (loop) | Try 222 | Strong highs; the loop is 3.9 s |
-| S185 | Gas holder's bell moving, now and then | Try 223 | A narrow tone near 10.5 kHz, 15 dB above the sound round it: consider a notch; sharp attacks |
+| S185 | Gas holder's bell moving, now and then | Try 223 | A narrow tone near 10.5 kHz, 15 dB above the sound round it, taken out with a low pass; sharp attacks |
 | S186 | Works machine breaking down or cutting out | Try 223 | |
 
 ## Planned, not built (sounds wait for the feature)

@@ -16,6 +16,15 @@ tested in game unless an entry says the owner tested it.
   has passed, the dyno bay trips and the service yard among them. Nothing in play changes.
 - **The fire timings in the gas rules' comments are in game minutes**: a gas pass is about 1.4 game minutes, not one, so a small fire fills a 20-cell room with carbon monoxide in about 72 game minutes, not 50. The owner chose to keep this pace (24 November 2026); nothing in play changes.
 
+## [0.435.0] - 2026-12-04 - Draft
+
+The sounds of D'thorga Chemistry's machines, which is being built. Nothing else changes in play. Not yet heard in game.
+
+### For modders
+
+- **A plant's sounds, as a list in its XML**: what goes on while a device works, softer the less hard it does; what comes now and then, when a device begins, as a vessel fills, when the machine cuts out, and
+  when what it holds is let out. A hatch, a fire that is lit and a gas valve may each have a sound too. Wrong names are said when the game starts.
+
 ## [0.434.1] - 2026-12-04 - Draft
 
 A depot has its own icon on the world map. Not yet seen in game.

@@ -91,6 +91,10 @@
         <li><kind>Fan</kind><device>stack</device><box><x>370</x><y>217</y><w>104</w><h>104</h></box></li>
       </looks>
     </map>
+    <sounds>
+      <li><kind>Works</kind><devices><li>stack</li></devices><sound>PhobosChemistry_HydrogenCell</sound></li>
+      <li><kind>Trips</kind><sound>PhobosChemistry_MachineTrips</sound></li>
+    </sounds>
     <ports>
       <li><vessel>gas</vessel><gas>PhobosGas_Hydrogen</gas><role>Gives</role><cell>(1,1)</cell><side>East</side><flange>(1.47,0.19)</flange></li>
     </ports>
@@ -216,6 +220,11 @@
         <li><kind>Steam</kind><device>beds</device><puffs>22</puffs><box><x>280</x><y>115</y><w>28</w><h>28</h></box></li>
       </looks>
     </map>
+    <sounds>
+      <li><kind>Works</kind><devices><li>beds</li></devices><sound>PhobosChemistry_AirSeparator</sound></li>
+      <li><kind>NowAndThen</kind><devices><li>beds</li></devices><everyHours>1.5</everyHours><sound>PhobosChemistry_AirSeparatorChange</sound></li>
+      <li><kind>Trips</kind><sound>PhobosChemistry_MachineTrips</sound></li>
+    </sounds>
     <ports>
       <li><vessel>gas</vessel><gas>PhobosGas_Nitrogen</gas><role>Gives</role><cell>(1,0)</cell><side>East</side></li>
     </ports>

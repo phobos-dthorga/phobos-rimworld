@@ -122,6 +122,11 @@
         <li><kind>Steam</kind><device>vacuum</device><puffs>130</puffs><box><x>441</x><y>197</y><w>34</w><h>34</h></box></li>
       </looks>
     </map>
+    <sounds>
+      <li><kind>Works</kind><devices><li>ammoniaPump</li><li>recycle</li><li>vacuum</li></devices><sound>PhobosChemistry_UreaWorks</sound></li>
+      <li><kind>NowAndThen</kind><devices><li>pour</li></devices><everyHours>0.3</everyHours><sound>PhobosChemistry_UreaPellets</sound></li>
+      <li><kind>Trips</kind><sound>PhobosChemistry_MachineTrips</sound></li>
+    </sounds>
     <ports>
       <li><vessel>gas</vessel><gas>PhobosGas_CarbonDioxide</gas><role>Takes</role><cell>(-1,0)</cell><side>West</side><flange>(-1.42,-0.59)</flange></li>
       <li><vessel>ammonia</vessel><gas>PhobosGas_Ammonia</gas><role>Takes</role><cell>(-1,-1)</cell><side>West</side><flange>(-1.42,-0.98)</flange></li>

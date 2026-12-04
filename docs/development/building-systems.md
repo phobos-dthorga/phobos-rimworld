@@ -325,6 +325,29 @@ BS11, built in Framework 0.433.0 and not yet seen in the game. All of it is work
 - **What it costs**: a few flat pictures a machine, drawn only while it is on screen, and smoke through the same emitter as the vehicles'. Frame time is to be measured in the game.
 - **A heap keeps its rough top**: the upper part of its picture is set down on the floor of the bin, so it rises rather than being cut off.
 
+## What a machine sounds like
+
+Built in Framework 0.435.0 and not yet heard in the game. The fifteen recordings are the owner's picks of 4 Dec 2026 (S172 to S186 in the [sound catalogue](sound-catalogue.md#the-fertiliser-works-dthorga-chemistry)).
+When each is heard is the agent's choice [A].
+
+| Machine | While it works | Moments |
+| --- | --- | --- |
+| **Lime kiln** | Its fire, with or without electricity | Limestone going in, lime coming out, the fire being lit, and its relief valve opening when nothing takes the gas |
+| **Hydrogen cell** | Its plates bubbling | Cutting out |
+| **Air separator** | Its compressor | Its towers changing over, every hour and a half of full work; cutting out |
+| **Ammonia converter** | Its circulator; **a hiss once its seals are worn below 60%**, louder the more they are worn | Cutting out |
+| **Urea works** | Its pumps | Pellets falling into the bin, about every two hours; cutting out |
+| **Gas holder** | Nothing | Its bell, each time it has come to hold 8% more or less; the rush of gas when it is let out |
+| **Gas valve** | Nothing | Its lever, with the game's own click |
+
+- **Nothing is told by sound alone**: what is wrong is also in the building's text, its window and the alert, so a player who cannot hear it misses nothing.
+- **They are quiet**: each is set against one of the game's own sounds, obeys our one volume setting, and is softer the less hard its machine works.
+- **Cutting out** is heard when the electricity fails while a machine works, or a reading comes to its worst stage; once an hour at most, so a failing grid does not rattle. Switched off by hand, a machine
+  only falls silent.
+- **What needs electricity falls silent the moment it goes**; all else is worked out once every 250 ticks, with the rest of the machine.
+- **Goods with no sound of their own** go in and out as they sound set down anywhere: logs, urea.
+- **It is a list in the plant's XML** (`<sounds>`): six kinds, each by its devices or vessel. The rule is game-free (`PlantSoundRun`); a next game needs only to play what it names.
+
 ## An order of work
 
 | Step | What | State |
@@ -334,7 +357,7 @@ BS11, built in Framework 0.433.0 and not yet seen in the game. All of it is work
 | **3. Parts and readings** | BS3, BS4, BS6 and BS7 are in the sums, and each reading keeps its stage and two days. Mending, goods and lighting are [built](#what-people-do-at-one) (0.426.0). The log and the alert are [built](#what-it-tells-the-player) (0.427.0) | **Built** |
 | **4. The window** | BS9, BS10 | **Built** (0.424.0), and live for all five machines (0.428.0) |
 | **5. Pipes** | BS12 ([as CH2](chemistry.md#our-own-gas-pipes-ch2)) | **Built** (0.425.0): the pipe, the pipe under the floor, four gases and the five plants' ports; the [gas holder and the valve](chemistry.md#the-gas-holder-and-the-valve) (0.432.0) |
-| **6. The five buildings** | Their pictures, upgrades, costs and research are **written** (with 0.431.0), and they are [alive on the map](#what-a-machine-shows-on-the-map) (0.433.0). The [care steps in Farming](farming-soil.md#field-care-as-built-sl3-4-dec-2026) are built (Farming 0.9.0). Left: sounds, guides and the test list, as one install with them | One test list for the owner |
+| **6. The five buildings** | Their pictures, upgrades, costs and research are **written** (with 0.431.0), and they are [alive on the map](#what-a-machine-shows-on-the-map) (0.433.0). The [care steps in Farming](farming-soil.md#field-care-as-built-sl3-4-dec-2026) are built (Farming 0.9.0). They have [sounds](#what-a-machine-sounds-like) (0.435.0). Left: guides and the test list, as one install with them | One test list for the owner |
 
 **Room heat** [A]: what a plant loses warms its room as the game's own electric smelter does (700 W, 9 a second), not as its little heater does, which is nearly ten times as
 strong for its power. **Gas let out into a room** waits for the leaks (CH17): it needs gases of our own with harm of their own.

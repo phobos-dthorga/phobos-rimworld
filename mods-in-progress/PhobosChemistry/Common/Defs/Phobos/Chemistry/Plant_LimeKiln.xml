@@ -159,6 +159,11 @@
         <li><kind>Smoke</kind><device>burner</device><vessel>fire</vessel><puffs>240</puffs><box><x>64</x><y>129</y><w>54</w><h>54</h></box></li>
       </looks>
     </map>
+    <sounds>
+      <li><kind>Works</kind><devices><li>burner</li></devices><sound>PhobosChemistry_KilnFire</sound></li>
+      <li><kind>Begins</kind><devices><li>relief</li></devices><restHours>6</restHours><sound>PhobosChemistry_GasLetOut</sound></li>
+    </sounds>
+    <lightSound>PhobosChemistry_KilnLight</lightSound>
     <ports>
       <li><vessel>gas</vessel><gas>PhobosGas_CarbonDioxide</gas><role>Gives</role><cell>(1,0)</cell><side>East</side><flange>(1.71,0.44)</flange></li>
     </ports>
@@ -167,7 +172,7 @@
     <hatches>
       <li><vessel>wood</vessel><substance>PhobosMatter_Wood</substance><goods><li><thing>WoodLog</thing><kilograms>1.5</kilograms></li></goods></li>
       <li>
-        <vessel>stone</vessel><substance>PhobosMatter_Limestone</substance>
+        <vessel>stone</vessel><substance>PhobosMatter_Limestone</substance><sound>PhobosChemistry_KilnCharge</sound>
         <goods>
           <li><thing>ChunkLimestone</thing></li>
           <li><thing>BlocksLimestone</thing></li>
@@ -175,7 +180,7 @@
           <li><thing>BlocksMarble</thing><startOff>true</startOff></li>
         </goods>
       </li>
-      <li><vessel>lime</vessel><substance>PhobosMatter_Quicklime</substance><gives>true</gives><goods><li><thing>PhobosQuicklime</thing></li></goods></li>
+      <li><vessel>lime</vessel><substance>PhobosMatter_Quicklime</substance><gives>true</gives><sound>PhobosChemistry_KilnDraw</sound><goods><li><thing>PhobosQuicklime</thing></li></goods></li>
     </hatches>
     <services>
       <li>

@@ -24,6 +24,10 @@
         <li><kind>Gauge</kind><vessel>gas</vessel><box><x>150</x><y>322</y><w>210</w><h>24</h></box></li>
       </looks>
     </map>
+    <sounds>
+      <li><kind>Fills</kind><vessel>gas</vessel><step>0.08</step><sound>PhobosChemistry_GasHolder</sound></li>
+      <li><kind>LetOut</kind><restHours>0</restHours><sound>PhobosChemistry_GasLetOut</sound></li>
+    </sounds>
     <ports>
       <li><vessel>gas</vessel><role>Holds</role><cell>(1,0)</cell><side>East</side></li>
       <li><vessel>gas</vessel><role>Holds</role><cell>(-1,0)</cell><side>West</side></li>

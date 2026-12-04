@@ -66,6 +66,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
 
     CompPowerTrader? power;
     PlantMapLooks? looks;
+    PlantSounds? sounds;
     CompPhobosPlantGlower? glower;
     CompPhobosBuildingUpgrades? upgrades;
 
@@ -129,6 +130,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
             if (port.gas == null) Array.Clear(plant.VesselOf(port.vessel).Moles);
         }
         plant.Touch();
+        sounds?.Moment(PlantSoundKind.LetOut);
         if (parent.Spawned && HeldGasChanged()) parent.Map.GetComponent<MapComponent_PhobosGasPipes>().GasChanged();
     }
 
@@ -202,6 +204,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         glower = parent.GetComp<CompPhobosPlantGlower>();
         looks = Props.plant is { map.looks.Count: > 0 } def ? new PlantMapLooks(this, def.map) : null;
         if (tried) Refit();
+        sounds = Props.plant is { sounds.Count: > 0 } heard && Run is { } plant ? new PlantSounds(parent, heard.sounds, plant) : null;
         // Packed up and set down again long after: whatever was hot is not, and no fire was kept in.
         if (lookedTick >= 0 && ElapsedRule.Hours(Find.TickManager.TicksGame, lookedTick, double.MaxValue) > MostHours) Run?.GoCold(SurroundingsKelvin());
         if (lookedTick < 0 || !respawningAfterLoad) lookedTick = Find.TickManager.TicksGame;
@@ -218,6 +221,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         MapRegistry<CompPhobosPlant>.Remove(map, this);
         MapRegistry<IBuildingWork>.Remove(map, Mending);
         Mending.StopWork(map);
+        sounds?.End();
         if (Ports.Count > 0) map.GetComponent<MapComponent_PhobosGasPipes>().Remove(this);
         MapComponent_PhobosFx.For(map)?.RemoveSource(parent);
         base.PostDeSpawn(map, mode);
@@ -226,6 +230,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     public override void ReceiveCompSignal(string signal)
     {
         if (signal == CompPhobosBuildingUpgrades.ChangedSignal) Refit();
+        else if (signal == CompPowerTrader.PowerTurnedOffSignal && parent.Spawned) sounds?.PowerLost();
     }
 
     public void SteadyLook()
@@ -245,6 +250,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         if (power != null) power.PowerOutput = -(power.Props.PowerConsumption + (float)(demandKilowatts * 1000 / PowerUnits.RealWattsPerGameWatt));
         if (plant.GivenOff != 0) GenTemperature.PushHeat(parent, (float)plant.GivenOff * Props.roomHeatPerWattSecond);
         for (int i = 0; i < readings.Length; i++) Look(plant, i);
+        sounds?.Look(hours);
         Mending.Look();
         Looks++;
         if (glower is { } light && light.Glows != Shines) light.UpdateLit(parent.Map);
@@ -273,7 +279,9 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         stages[reading] = now;
         if (now != was) stageSince[reading] = lookedTick;
         // The first look after a load finds the stage it was in; it does not enter it.
-        if (was != NotRead && now != was && now >= 0 && spec.stages[now].entered != "") Log.Add(lookedTick, spec.key, now);
+        if (was == NotRead || now == was || now < 0) return;
+        if (spec.stages[now].entered != "") Log.Add(lookedTick, spec.key, now);
+        if (spec.stages[now].level == ReadingLevel.Trouble && HasPower) sounds?.Moment(PlantSoundKind.Trips);
     }
 
     // ---- What it says ----

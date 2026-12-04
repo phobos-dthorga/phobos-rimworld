@@ -89,6 +89,7 @@ public static class PlantHands
                 Thing used = carried.SplitOff(moved);
                 if (!used.Destroyed) used.Destroy();
                 run.Put(run.Spec.Vessel(hatch.vessel), run.SubstanceOf(hatch.substance), moved * kind.Kilograms);
+                PlantSounds.Play(hatch.sound ?? kind.thing!.soundDrop, comp.parent);
                 break;
             }
         }
@@ -117,6 +118,7 @@ public static class PlantHands
         PlantGood good = hatch.goods[0];
         int count = Math.Min(PlantGoodsRule.Whole(Stock(comp, hatch).held, good.Kilograms), good.thing!.stackLimit);
         run.Shovel(run.Spec.Vessel(hatch.vessel), run.SubstanceOf(hatch.substance), count * good.Kilograms);
+        PlantSounds.Play(hatch.sound ?? good.thing.soundDrop, comp.parent);
         Thing made = ThingMaker.MakeThing(good.thing);
         made.stackCount = count;
         if (!GenPlace.TryPlaceThing(made, pawn.Position, pawn.Map, ThingPlaceMode.Near, out Thing placed) || placed == null) return;
@@ -126,5 +128,9 @@ public static class PlantHands
     // ---- The fire ----
 
     /// <summary>Lights every fire that has fuel and is not shut off.</summary>
-    public static void Light(CompPhobosPlant comp) => comp.Run?.Light();
+    public static void Light(CompPhobosPlant comp)
+    {
+        comp.Run?.Light();
+        PlantSounds.Play(comp.Props.plant?.lightSound, comp.parent);
+    }
 }

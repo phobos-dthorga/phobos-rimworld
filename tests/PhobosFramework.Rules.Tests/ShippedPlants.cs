@@ -26,6 +26,9 @@ public static class ShippedPlants
     public static readonly Dictionary<string, List<string>> Gases = new();
     /// <summary>What each plant that shows anything on the map shows there.</summary>
     public static readonly Dictionary<string, PlantMapSpec> Maps = new();
+    /// <summary>What each plant that sounds like anything sounds like, and the game's sounds it names, at its hatches and its fire too.</summary>
+    public static readonly Dictionary<string, List<PlantSoundSpec>> Sounds = new();
+    public static readonly HashSet<string> SoundDefs = new(), SoundsNamed = new();
     /// <summary>For each plant, the stores that join a pipe, and which gas; "" for a holder's, which takes any.</summary>
     public static readonly Dictionary<string, List<(string vessel, string gas, PortRole role)>> Ports = new();
     /// <summary>For each plant, its hatches and wells: the store, the substance and whether goods come out of it.</summary>
@@ -45,7 +48,7 @@ public static class ShippedPlants
         {
             if (!file.Contains(Path.DirectorySeparatorChar + "Defs" + Path.DirectorySeparatorChar)) continue;
             string text = File.ReadAllText(file);
-            if (!text.Contains("Phobos.Framework.Plants.")) continue;
+            if (!text.Contains("Phobos.Framework.Plants.") && !text.Contains("<SoundDef ")) continue;
             foreach (XElement def in XDocument.Parse(text).Root!.Elements()) Def(def);
         }
     }
@@ -73,6 +76,10 @@ public static class ShippedPlants
                     .Select(li => (li.Element("part")!.Value, li.Element("coolVessel")?.Value ?? "", li.Element("whole")?.Value == "true")).ToList();
                 if (def.Element("view") is { } view) Views[name] = Read<PlantViewSpec>(view);
                 if (def.Element("map") is { } map) Maps[name] = Read<PlantMapSpec>(map);
+                Sound(name, def);
+                break;
+            case "SoundDef":
+                SoundDefs.Add(name);
                 break;
             case "Phobos.Framework.Plants.PhobosGasDef":
                 Gases[name] = def.Element("substances")!.Elements("li").Select(li => li.Value).ToList();
@@ -84,6 +91,17 @@ public static class ShippedPlants
                 }
                 break;
         }
+    }
+
+    /// <summary>The game's sound beside each is the game side's to read (PlantSound).</summary>
+    static void Sound(string name, XElement def)
+    {
+        SoundsNamed.UnionWith(def.Descendants("sound").Where(sound => !sound.HasElements && sound.Parent!.Name.LocalName == "li" && sound.Parent.Parent!.Name.LocalName is "sounds" or "hatches")
+            .Concat(def.Elements("lightSound")).Select(sound => sound.Value));
+        if (def.Element("sounds") is not { } sounds) return;
+        var copy = new XElement(sounds);
+        copy.Elements("li").Elements("sound").Remove();
+        Sounds[name] = Read<List<PlantSoundSpec>>(copy);
     }
 
     public static PlantRun Make(string plant, double celsius = 15)

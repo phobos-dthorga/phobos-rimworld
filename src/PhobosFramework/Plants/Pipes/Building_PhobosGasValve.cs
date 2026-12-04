@@ -49,7 +49,9 @@ public class Building_PhobosGasValve : Building_PhobosGasPipe
     protected override void ReceiveCompSignal(string signal)
     {
         base.ReceiveCompSignal(signal);
-        if (Spawned && signal is CompFlickable.FlickedOnSignal or CompFlickable.FlickedOffSignal) Map.GetComponent<MapComponent_PhobosGasPipes>().GasChanged();
+        if (!Spawned || signal is not (CompFlickable.FlickedOnSignal or CompFlickable.FlickedOffSignal)) return;
+        PlantSounds.Play(def.GetModExtension<PhobosValveSoundExtension>()?.turned, this);
+        Map.GetComponent<MapComponent_PhobosGasPipes>().GasChanged();
     }
 
     public override string GetInspectString() => Shut ? "PhobosPipe_ValveShut".Translate().Resolve() : base.GetInspectString();

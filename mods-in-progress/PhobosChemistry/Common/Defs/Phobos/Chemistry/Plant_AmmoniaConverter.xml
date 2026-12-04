@@ -129,6 +129,11 @@
         <li><kind>Fan</kind><device>refrigerator</device><with>PhobosChemistry_UpgradeRefrigerator</with><box><x>400</x><y>385</y><w>46</w><h>46</h></box></li>
       </looks>
     </map>
+    <sounds>
+      <li><kind>Works</kind><devices><li>circulator</li></devices><sound>PhobosChemistry_AmmoniaConverter</sound></li>
+      <li><kind>Works</kind><devices><li>leak</li></devices><sound>PhobosChemistry_GasLeak</sound></li>
+      <li><kind>Trips</kind><sound>PhobosChemistry_MachineTrips</sound></li>
+    </sounds>
     <ports>
       <li><vessel>hydrogen</vessel><gas>PhobosGas_Hydrogen</gas><role>Takes</role><cell>(-1,1)</cell><side>West</side><flange>(-1.57,0.64)</flange></li>
       <li><vessel>nitrogen</vessel><gas>PhobosGas_Nitrogen</gas><role>Takes</role><cell>(-1,-1)</cell><side>West</side><flange>(-1.57,-0.61)</flange></li>

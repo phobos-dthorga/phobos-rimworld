@@ -23,6 +23,8 @@ record preparation, not Steam publication.
   in the colour of the gas. It fills while the machine that uses the gas rests, or while a valve keeps it shut off. The valve has a lever somebody must go and turn. Not yet tested in game.
 - **The works are alive on the map.** A burning kiln glows in its mouth, its flue and under its fire door, smokes, and lights its yard at night; lime slides into its tray. The hydrogen cell's fan turns, the
   air separator puffs as its towers change turns, the urea works steams and its bin fills with white pellets, and the converter's cold side grows frost once it has a refrigerator. Not yet tested in game.
+- **Every machine has its sound**, fifteen in all, the owner's picks. A kiln's fire burns, a hydrogen cell bubbles, the air separator's towers change over and urea patters into its bin. The converter hisses
+  once its seals are worn, louder the more they are, and a machine whose electricity fails is heard to cut out. All are quiet and follow the volume setting. Not yet heard in game.
 
 ### Changed
 

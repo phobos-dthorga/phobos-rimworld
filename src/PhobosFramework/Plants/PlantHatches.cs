@@ -34,6 +34,8 @@ public class PlantHatch
     public float askBelow = 0.6f;
     /// <summary>An outlet is emptied once this many are ready, or it is full.</summary>
     public int load = 10;
+    /// <summary>The sound of goods going in or coming out here; none, and they sound as they do set down anywhere.</summary>
+    public SoundDef? sound;
 
     public IEnumerable<string> ConfigErrors(PlantSpec plant)
     {

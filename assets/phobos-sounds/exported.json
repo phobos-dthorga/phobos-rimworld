@@ -8177,5 +8177,693 @@
       "cfg": 1.0,
       "prompt": "A two-way radio base station on a desk opening its squelch as the operator starts a call: a soft, warm burst of radio hiss from a larger desk speaker with a little room around it, closing again cleanly. Mellow and low, no voice, no beep. Not loud, not alarming. Length: 2 seconds"
     }
+  },
+  "KilnFire": {
+    "name": "KilnFire",
+    "target": "mods-in-progress/PhobosChemistry/Common/Sounds/Phobos/Chemistry/KilnFire.ogg",
+    "sha256": "88fae20676d8eb62943916a259a8309cc34ad1b90368b461a04e2ad8d9231321",
+    "master_sha256": "9d217528516ae48e9ed5e681b80eaf278402063c939bb999069546fd50a38e95",
+    "fingerprint": "45e475e9423fe91367582d08240ae27ad1fa55210e2a7d997db1533741facf9f",
+    "date": "2026-12-04",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        9.4328
+      ],
+      "loop_match": 0.22,
+      "loop_crossfade_s": 1.0,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "levelled_by": "loudness, to -20.78 LUFS",
+      "gain_db": 7.9
+    },
+    "reference": {
+      "defName": "WoodFiredGenerator_Ambience",
+      "effective": "-35.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        5.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -20.9,
+      "true_peak": -0.9,
+      "seconds": 8.23,
+      "flags": [],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 223,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A wood and charcoal fire burning steadily in the brick fire box of an old lime kiln: a deep, soft, even roar of draught with small muffled crackles behind a closed iron door and now and then a stone settling, heard from a few metres away. Low pitched, steady and unbroken, no wind, no voices. Not loud, not alarming. Length: 10 seconds"
+    }
+  },
+  "HydrogenCell": {
+    "name": "HydrogenCell",
+    "target": "mods-in-progress/PhobosChemistry/Common/Sounds/Phobos/Chemistry/HydrogenCell.ogg",
+    "sha256": "77534cf58b8985f25c935df460f22ccbed1609c2e910845a87645e4b060106b6",
+    "master_sha256": "f06f5516dd1fe92a6b617561c6d7fe7440d2433a93413d73b36a61b0ef42a74b",
+    "fingerprint": "d102447092c5a7b7e5d7652cdabce01f0850836772eb121e3cf2f420092246e3",
+    "date": "2026-12-04",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        9.1813
+      ],
+      "loop_match": 0.797,
+      "loop_crossfade_s": 0.5,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "levelled_by": "loudness, to -34.08 LUFS",
+      "gain_db": -11.08
+    },
+    "reference": {
+      "defName": "Hemopump_Ambience",
+      "effective": "-37.1 LUFS",
+      "volume": [
+        50.0,
+        50.0
+      ],
+      "distance": [
+        5.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -34.1,
+      "true_peak": -21.5,
+      "seconds": 8.48,
+      "flags": [],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 221,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "An industrial water electrolysis cell at work: a low, steady electrical transformer hum with fine, gentle bubbling of liquid inside a closed steel tank and a slow soft cooling fan. Low pitched, even and unbroken, no high whine, no beeps. Not loud, not alarming. Length: 10 seconds"
+    }
+  },
+  "AirSeparator": {
+    "name": "AirSeparator",
+    "target": "mods-in-progress/PhobosChemistry/Common/Sounds/Phobos/Chemistry/AirSeparator.ogg",
+    "sha256": "bdab5bf69c901504b8b637458dfea2c30bae20519a409184059b613c43d32052",
+    "master_sha256": "ce0a70c8a31b8a8f314c002bec86514637502814e6ebd79bdfb866bf69cbc3d4",
+    "fingerprint": "51d3eea69d5e6e3a16f0ea28cf5834da3bd5a790ed247f5671b8be82a7679a93",
+    "date": "2026-12-04",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        8.9004
+      ],
+      "loop_match": 0.793,
+      "loop_crossfade_s": 0.5,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "levelled_by": "loudness, to -24.78 LUFS",
+      "gain_db": 2.82
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -24.8,
+      "true_peak": -12.3,
+      "seconds": 8.2,
+      "flags": [],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 223,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A small industrial air compressor feeding two steel towers: a low, even piston chug with a soft, steady rush of air through pellets, heard from a few metres away. Low pitched, regular and unbroken, no high whine, no alarm. Not loud, not alarming. Length: 10 seconds"
+    }
+  },
+  "UreaWorks": {
+    "name": "UreaWorks",
+    "target": "mods-in-progress/PhobosChemistry/Common/Sounds/Phobos/Chemistry/UreaWorks.ogg",
+    "sha256": "8b1dad7efd757f63c264f63d2b62259d08ed5be28c09752e03f2c6ed9db04746",
+    "master_sha256": "cc3bae2bb18e4effe3756f50bfa4204b45ad67b9c6080d7e16d5dbd537520a0a",
+    "fingerprint": "cdeaf199956c60780d3ef77972aa64e4c825e5115cd73a57297f3ef32b7defe6",
+    "date": "2026-12-04",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        9.5598
+      ],
+      "loop_match": 0.132,
+      "loop_crossfade_s": 0.5,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "levelled_by": "loudness, to -21.78 LUFS",
+      "gain_db": 5.9
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -24.8,
+      "true_peak": -1.6,
+      "seconds": 8.86,
+      "flags": [
+        "highs",
+        "spiky"
+      ],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 222,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A small chemical works drying a thick hot liquid: a slow, steady plunger pump, thick liquid simmering in a closed steel pan and a small vacuum pump murmuring under it, heard from a few metres away. Low pitched, even and unbroken, no whistle, no alarm. Not loud, not alarming. Length: 10 seconds"
+    }
+  },
+  "GasLeak": {
+    "name": "GasLeak",
+    "target": "mods-in-progress/PhobosChemistry/Common/Sounds/Phobos/Chemistry/GasLeak.ogg",
+    "sha256": "e64a07ff7580e77ec0118fa77ef938f0f60a07b21bc452db9a265242e6253ac3",
+    "master_sha256": "27d64c0264af7b38a4b879adb2682fda73202404fee159f3a99760716e2782a9",
+    "fingerprint": "a47b08204f97521d78b2512e4fedf36ddb285f603674e8f8e70034a61b187a31",
+    "date": "2026-12-04",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        4.0495
+      ],
+      "loop_match": 0.139,
+      "loop_crossfade_s": 0.5,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "levelled_by": "true peak, to -4.72 dBTP",
+      "gain_db": 20.68
+    },
+    "reference": {
+      "defName": "HissSmall",
+      "effective": "peak -18.2 dB",
+      "volume": [
+        15.0,
+        15.0
+      ],
+      "distance": null,
+      "channels": 1
+    },
+    "result": {
+      "lufs": -20.0,
+      "true_peak": -5.9,
+      "seconds": 3.35,
+      "flags": [
+        "highs"
+      ],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 222,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A small gas leak at a flange on an industrial pipe: a quiet, steady, breathy hiss, mellow and low, with a faint flutter, heard from close by. Even and unbroken, no whistle, no alarm. Not loud, not alarming. Length: 8 seconds"
+    }
+  },
+  "AirSeparatorChange": {
+    "name": "AirSeparatorChange",
+    "target": "mods-in-progress/PhobosChemistry/Common/Sounds/Phobos/Chemistry/AirSeparatorChange.ogg",
+    "sha256": "819e026a9fe4c0c229b8db0cfbfdf983513502d6a070c64ddfa21a68f2bdb851",
+    "master_sha256": "7bfe2924ba65413352bebf5d2e1b1afa1c65a89fd768c23571e4d1b5584fb114",
+    "fingerprint": "cd8415b09505bbfe975c4cbd2b639f17a57d1a788244d0ba57aac6092499f7d3",
+    "date": "2026-12-04",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "true peak, to -4.72 dBTP",
+      "gain_db": 15.68
+    },
+    "reference": {
+      "defName": "HissSmall",
+      "effective": "peak -18.2 dB",
+      "volume": [
+        15.0,
+        15.0
+      ],
+      "distance": null,
+      "channels": 1
+    },
+    "result": {
+      "lufs": -13.1,
+      "true_peak": -4.8,
+      "seconds": 1.48,
+      "flags": [
+        "highs"
+      ],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 223,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "Two pneumatic valves changing over on an industrial air dryer: one soft mechanical clunk, then a short, breathy puff of air let out through a silencer, dying away quickly. Dry and clean, mellow, no high whistle. Not loud, not alarming. Length: 3 seconds"
+    }
+  },
+  "KilnCharge": {
+    "name": "KilnCharge",
+    "target": "mods-in-progress/PhobosChemistry/Common/Sounds/Phobos/Chemistry/KilnCharge.ogg",
+    "sha256": "5b2028b5da06f85fe69d973f9cb64db84bd0a3831aa124850ba92c54562a2b41",
+    "master_sha256": "eeaef16bfb0d757adea0996bc1e92a5f7ed0a0767b9f7661db9af46faa1324f6",
+    "fingerprint": "4e5fd459afb13b39530f8bac1bab2162e94f28242abf790d9be0e4d2ae0035bc",
+    "date": "2026-12-04",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "true peak, to -10.58 dBTP",
+      "gain_db": 0.62
+    },
+    "reference": {
+      "defName": "Metal_Drop",
+      "effective": "peak -22.7 dB",
+      "volume": [
+        25.0,
+        25.0
+      ],
+      "distance": null,
+      "channels": 1
+    },
+    "result": {
+      "lufs": -38.1,
+      "true_peak": -10.5,
+      "seconds": 4.06,
+      "flags": [
+        "spiky"
+      ],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 223,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A load of fist-sized limestone lumps tipped from a barrow into the top of a brick shaft: several dull stone knocks tumbling down and settling, with a little grit. Low and earthy, outdoors, nothing else. Not loud, not alarming. Length: 4 seconds"
+    }
+  },
+  "KilnDraw": {
+    "name": "KilnDraw",
+    "target": "mods-in-progress/PhobosChemistry/Common/Sounds/Phobos/Chemistry/KilnDraw.ogg",
+    "sha256": "21da8441f5db5d9c23e371601f3c0ed6ee329be5fe73b278a6eb970e36c106d8",
+    "master_sha256": "f4d354372b15947029e97758f410e3ff40f1019b45340717ef9b52d5ac0423e6",
+    "fingerprint": "b37d38df11d5d5a7b8a1fdac13010fc1541342f04680ebd9c312a4c2cd49b3ee",
+    "date": "2026-12-04",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "true peak, to -10.58 dBTP",
+      "gain_db": -7.58
+    },
+    "reference": {
+      "defName": "Metal_Drop",
+      "effective": "peak -22.7 dB",
+      "volume": [
+        25.0,
+        25.0
+      ],
+      "distance": null,
+      "channels": 1
+    },
+    "result": {
+      "lufs": -27.9,
+      "true_peak": -10.9,
+      "seconds": 4.06,
+      "flags": [
+        "highs"
+      ],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 221,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "Burnt lime raked out of the bottom of a kiln with a long iron rake: two slow scrapes of iron over brick and light, chalky lumps tumbling into a metal tray. Dry and dusty, close, nothing else. Not loud, not alarming. Length: 4 seconds"
+    }
+  },
+  "KilnLight": {
+    "name": "KilnLight",
+    "target": "mods-in-progress/PhobosChemistry/Common/Sounds/Phobos/Chemistry/KilnLight.ogg",
+    "sha256": "3e4f0652aa59132383dfd6baee5ad99ef3aee7a49606d8cd58a7d37b9f4827a6",
+    "master_sha256": "31dea97f3a1fd03391d733ee33f7680c921ac258b9fde28d6708e13f13a87d0f",
+    "fingerprint": "1a061c87842f487ea3f8f0648ffc8ccfd70f7f4ac11bed595476d92c9741a19d",
+    "date": "2026-12-04",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "true peak, to -10.66 dBTP",
+      "gain_db": -6.56
+    },
+    "reference": {
+      "defName": "Metal_Drop",
+      "effective": "peak -22.7 dB",
+      "volume": [
+        25.0,
+        25.0
+      ],
+      "distance": null,
+      "channels": 1
+    },
+    "result": {
+      "lufs": -32.7,
+      "true_peak": -10.7,
+      "seconds": 3.99,
+      "flags": [
+        "spiky"
+      ],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 221,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A fire being lit in a brick fire box: kindling catching with a few small crackles, a soft low whoomph as the draught takes it, then an iron door swung shut with a dull clank. Gentle, close, no explosion. Not loud, not alarming. Length: 4 seconds"
+    }
+  },
+  "UreaPellets": {
+    "name": "UreaPellets",
+    "target": "mods-in-progress/PhobosChemistry/Common/Sounds/Phobos/Chemistry/UreaPellets.ogg",
+    "sha256": "756eb7b4502f3d6f46aa0dcf93e0e827b01f586b7b505649b744977ece006152",
+    "master_sha256": "26d6f57532d78b4d9fb77ecab6d32f9f77d187edeafa348eff01bc93a9fd4c3c",
+    "fingerprint": "3b95dd12359145ee28b9acee74e76aeafe543b8f57cfeb1bc5f4c40ac7710c75",
+    "date": "2026-12-04",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "true peak, to -13.66 dBTP",
+      "gain_db": -12.06
+    },
+    "reference": {
+      "defName": "Metal_Drop",
+      "effective": "peak -22.7 dB",
+      "volume": [
+        25.0,
+        25.0
+      ],
+      "distance": null,
+      "channels": 1
+    },
+    "result": {
+      "lufs": -39.9,
+      "true_peak": -13.7,
+      "seconds": 3.83,
+      "flags": [
+        "spiky"
+      ],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 223,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A stream of small hard fertiliser pellets pouring down a short metal chute into a half-full wooden bin: a soft, dry, granular rush that thins to a last few grains. Close, clean, nothing else. Not loud, not alarming. Length: 4 seconds"
+    }
+  },
+  "GasValve": {
+    "name": "GasValve",
+    "target": "mods-in-progress/PhobosChemistry/Common/Sounds/Phobos/Chemistry/GasValve.ogg",
+    "sha256": "167a78f8fa2fb7bdf33917df622746063f254ebe2bc08a8cbc468c556676bc90",
+    "master_sha256": "1d9e118eff3e7457bcfd7a72e2e48b5e09e60acf27ece58727fa6725d1175994",
+    "fingerprint": "b1431080c71eae61c1976a1a733afe437d5fb5cc75ebbeae16b1e506de2499ba",
+    "date": "2026-12-04",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "true peak, to -16.66 dBTP",
+      "gain_db": -12.46
+    },
+    "reference": {
+      "defName": "Metal_Drop",
+      "effective": "peak -22.7 dB",
+      "volume": [
+        25.0,
+        25.0
+      ],
+      "distance": null,
+      "channels": 1
+    },
+    "result": {
+      "lufs": -36.1,
+      "true_peak": -16.6,
+      "seconds": 1.28,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 223,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A heavy iron handwheel valve on an industrial gas pipe turned by hand: two or three slow, greased metal turns and a final firm, dull stop. Close to the listener, dry and clean, no squeal, nothing else. Not loud, not alarming. Length: 3 seconds"
+    }
+  },
+  "MachineTrips": {
+    "name": "MachineTrips",
+    "target": "mods-in-progress/PhobosChemistry/Common/Sounds/Phobos/Chemistry/MachineTrips.ogg",
+    "sha256": "cfe44690f2ccd33d86bc41d96ebcd408f57ae7b81ae498516e6484d35f2b153a",
+    "master_sha256": "3e1394bbfca0a5cc8f2f2cabb9f3c2e174c25df27641df79b7f133f197098b05",
+    "fingerprint": "9facf50d7b89a0062f1f160c4c76a729446a0aab9b591b831e04ef0045588a91",
+    "date": "2026-12-04",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "true peak, to -7.58 dBTP",
+      "gain_db": -5.58
+    },
+    "reference": {
+      "defName": "Metal_Drop",
+      "effective": "peak -22.7 dB",
+      "volume": [
+        25.0,
+        25.0
+      ],
+      "distance": null,
+      "channels": 1
+    },
+    "result": {
+      "lufs": -28.1,
+      "true_peak": -7.3,
+      "seconds": 1.59,
+      "flags": [
+        "spiky"
+      ],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 223,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A heavy industrial machine tripping out and stopping: one dull electrical contactor thud, then its heavy parts running down to rest over a moment. Low and solid, no explosion, no alarm, no beep. Not loud, not alarming. Length: 3 seconds"
+    }
+  },
+  "AmmoniaConverter": {
+    "name": "AmmoniaConverter",
+    "target": "mods-in-progress/PhobosChemistry/Common/Sounds/Phobos/Chemistry/AmmoniaConverter.ogg",
+    "sha256": "8d26c3cc67b7fc4a4d0fb1a0c37cb403c1af128377a057839af9797ee3cc9cd4",
+    "master_sha256": "f5644501391213b6853e06f31497467a068c251ad4ba1e50221ba4b6c1dd009b",
+    "fingerprint": "c3a0597cbda36a5cc4f82731d75b50ac18afb89c27678d9d01ad69bf8efb249d",
+    "date": "2026-12-04",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.5,
+        9.3664
+      ],
+      "loop_match": 0.164,
+      "loop_crossfade_s": 1.0,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.28,
+      "filter": "volume=volume='pow(10,-0.05*t)':eval=frame",
+      "levelled_by": "loudness, to -18.78 LUFS",
+      "gain_db": 11.52
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -18.9,
+      "true_peak": -4.7,
+      "seconds": 7.87,
+      "flags": [],
+      "seam_dip_db": 0.35,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 223,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A slow, heavy reciprocating gas compressor with a big iron flywheel: a deep, regular piston thump and turning flywheel with gas rushing softly through thick pipes, heard from a few metres away. Very low pitched, even and unbroken, no high whine, no rattling. Not loud, not alarming. Length: 10 seconds"
+    }
+  },
+  "GasLetOut": {
+    "name": "GasLetOut",
+    "target": "mods-in-progress/PhobosChemistry/Common/Sounds/Phobos/Chemistry/GasLetOut.ogg",
+    "sha256": "67a90f50a4e59c69a8e25734d24fcacee1f88029fd6d6b910810cc1bbb5d7a2c",
+    "master_sha256": "ba42c82ede817a88f42a53e5b1b9d3804da703f956cac19d396d728631bbf499",
+    "fingerprint": "c312989ad0f11928afb50a8c0a148b05fc271890a490eacfad0025c7b8c095ff",
+    "date": "2026-12-04",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "filter": "lowpass=f=10000,lowpass=f=10000,lowpass=f=10000,lowpass=f=10000",
+      "levelled_by": "loudness, to -15.14 LUFS",
+      "gain_db": 25.8
+    },
+    "reference": {
+      "defName": "HissJet",
+      "effective": "-17.1 LUFS",
+      "volume": [
+        40.0,
+        40.0
+      ],
+      "distance": null,
+      "channels": 1
+    },
+    "result": {
+      "lufs": -17.4,
+      "true_peak": -0.6,
+      "seconds": 3.8,
+      "flags": [
+        "highs"
+      ],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 222,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "Gas let out of a storage tank through a wide vent pipe: a soft, low, airy rush that swells gently and dies away to nothing over a few seconds. Breathy and mellow, no high whistle, no screech. Not loud, not alarming. Length: 5 seconds"
+    }
+  },
+  "GasHolder": {
+    "name": "GasHolder",
+    "target": "mods-in-progress/PhobosChemistry/Common/Sounds/Phobos/Chemistry/GasHolder.ogg",
+    "sha256": "3880489e0261bfdc48aeeb6885490c3cee4631fc110df902eb8b715b426a30ac",
+    "master_sha256": "73606b477e19e719732cfd0d77c80b45f519b87f0542ac7ecdbf6e58af00d92d",
+    "fingerprint": "3bdf79990bc4ec6a1b9c422e18d437988c272c2ddc3908891910a8f84b5c31c9",
+    "date": "2026-12-04",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "filter": "lowpass=f=8000,lowpass=f=8000,lowpass=f=8000,lowpass=f=8000",
+      "levelled_by": "true peak, to -16.66 dBTP",
+      "gain_db": -0.36
+    },
+    "reference": {
+      "defName": "Metal_Drop",
+      "effective": "peak -22.7 dB",
+      "volume": [
+        25.0,
+        25.0
+      ],
+      "distance": null,
+      "channels": 1
+    },
+    "result": {
+      "lufs": -39.6,
+      "true_peak": -17.3,
+      "seconds": 6.44,
+      "flags": [
+        "highs",
+        "spiky"
+      ],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 223,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "An old iron gas holder bell floating in its water tank as it slowly rises: two or three long, low, soft metal creaks and a little water lapping against iron. Deep and calm, spacious, no squeal, nothing else. Not loud, not alarming. Length: 8 seconds"
+    }
   }
 }

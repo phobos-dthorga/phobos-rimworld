@@ -68,6 +68,9 @@ public class PhobosPlantDef : Def
     public PlantViewSpec view = new();
     /// <summary>What the building shows on the map while it works (Framework 0.432.0).</summary>
     public PlantMapSpec map = new();
+    /// <summary>What it sounds like (Framework 0.435.0), and the sound of somebody lighting its fire.</summary>
+    public List<PlantSound> sounds = new();
+    public SoundDef? lightSound;
     /// <summary>Where its stores join our gas pipes.</summary>
     public List<PlantPort> ports = new();
     /// <summary>Where people bring goods and take them away, and which stores fill themselves (Framework 0.426.0).</summary>
@@ -82,6 +85,7 @@ public class PhobosPlantDef : Def
         foreach (string problem in PlantCheck.Problems(plant, PhobosSubstanceDef.FiguresOf, PhobosReactionDef.FiguresOf)) yield return problem;
         foreach (string problem in view.Problems(plant)) yield return problem;
         foreach (string problem in map.Problems(plant)) yield return problem;
+        foreach (string problem in sounds.SelectMany(sound => sound.ConfigErrors(plant))) yield return problem;
         foreach (string problem in hatches.SelectMany(hatch => hatch.ConfigErrors(plant))) yield return problem;
         foreach (string problem in wells.SelectMany(well => well.ConfigErrors(plant))) yield return problem;
         foreach (string problem in services.SelectMany(service => service.ConfigErrors(plant))) yield return problem;
