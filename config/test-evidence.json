@@ -3,6 +3,20 @@
   "doc": "docs/development/in-game-test-pass.md",
   "game": "rimworld",
   "rows": {
+    "1702": ["patching.comp-lookups-checked"],
+    "1704": ["patches.repair-stations-asked"],
+    "1661": [{"key": "framework.power-line", "variant": "planned"}],
+    "1662": [{"key": "framework.power-line", "variant": "Lay"}],
+    "1664": {"parts": {"agreed": [{"key": "framework.power-contract", "variant": "agreed"}], "it arrives": [{"key": "framework.power-contract", "variant": "started"}], "it is carried": [{"key": "framework.power-line", "variant": "carries", "expect": {"sent": "> 0", "arrives": "> 0"}}]}},
+    "1666": [{"key": "framework.power-contract", "variant": "paid"}],
+    "1667": [{"key": "framework.power-contract", "variant": "cut off"}],
+    "1668": [{"key": "framework.power-contract", "variant": "ended"}],
+    "1669": {"parts": {"it falls": [{"key": "framework.power-line", "variant": "fell"}], "mended": [{"key": "framework.power-line", "variant": "Mend"}]}},
+    "1670": [{"key": "framework.power-line", "variant": "home first"}],
+    "1671": {"parts": {"asked": [{"key": "framework.power-line", "variant": "leave"}], "not asked": [{"key": "framework.power-line", "variant": "crossed"}]}},
+    "1672": [{"key": "radio.radar-site", "variant": "line"}],
+    "1673": [{"key": "framework.power-line", "variant": "home to home"}],
+    "1675": {"parts": {"gone over": [{"key": "framework.power-line", "variant": "Tend"}], "taken down": [{"key": "framework.power-line", "variant": "TakeDown"}]}},
     "1297": [{"key": "radio.beacon", "variant": "convoy"}],
     "1298": {"parts": {
       "on foot": [{"key": "radio.beacon", "variant": "foot"}],
@@ -1301,8 +1315,8 @@
     "865": ["radio.rf-in-shack"],
     "866": [{"key": "radio.operator-ear", "expect": {"shiftDb": "-3..3"}}],
     "880": [{"key": "radio.swr-meter", "variant": "TunedBySet"}],
-    "881": [{"key": "radio.swr-meter", "variant": "AtAntenna"}],
-    "882": [{"key": "radio.swr-meter", "variant": "Matched"}],
+    "1723": [{"key": "radio.swr-meter", "variant": "AtAntenna"}],
+    "1724": [{"key": "radio.swr-meter", "variant": "Matched"}],
     "893": {"parts": {"it turns to the latest call": [{"key": "radio.yagi-turned", "variant": "LatestCall"}],
       "it turns to the weakest call": [{"key": "radio.yagi-turned", "variant": "StrongestNeed"}]}},
     "894": [{"key": "radio.yagi-gain", "expect": {"gainDbi": "-14..7.5"}}],
@@ -2566,12 +2580,6 @@
     "vehicles.upgrade-needs-research": "rows 26 and 195 both see an upgrade refused for unfinished research: 26 on our trucks with the research tree, 195 on every vehicle, the Harrier among them"
   },
   "unrowed": {},
-  "versionNames": {
-    "D'thorga Framework": "Framework",
-    "D'thorga Medical": "Medical",
-    "D'thorga Factory Additions": "Factory Additions",
-    "D'thorga Farming": "Farming"
-  },
   "prefixes": {
     "vehicles.feed-refused.": "the feed's electrical load or supply, from FeedSpec.load (winch, fieldLab, sonar, listening, tankPump)",
     "vehicles.stage.": "a notable stage entered, by the quantity's name (Framework 0.123.0)",

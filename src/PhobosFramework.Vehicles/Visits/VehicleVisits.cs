@@ -138,7 +138,7 @@ public static class VehicleVisits
 
     public static bool Enabled => VehicleSystemsMod.Settings.parkedVehicleUse;
 
-    static GameComponent_PhobosVehicleVisits? Component => Current.Game?.GetComponent<GameComponent_PhobosVehicleVisits>();
+    static GameComponent_PhobosVehicleVisits? Component => Phobos.Framework.Persistence.RememberedPart.Of<GameComponent_PhobosVehicleVisits>(Current.Game);
 
     // ---- Who is visiting ----
 

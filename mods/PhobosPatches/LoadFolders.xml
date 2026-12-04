@@ -51,6 +51,8 @@
     <li IfModActive="OskarPotocki.VFE.Classical">Mods/Classical/1.7</li>
     <!-- Temporary: research projects' unlock lists read one at a time and kept free of blanks, so the research tab opens (docs/development/temporary-patches.md, row 23). -->
     <li IfModActive="andromeda.niceresearchtab">Mods/NiceResearchTab/1.7</li>
+    <!-- Temporary: the search for a mech's repair station looks at the stations, not at every building (docs/development/temporary-patches.md, row 30). -->
+    <li IfModActive="Mortis.ApexMechanoids">Mods/ApexMechanoids/1.7</li>
     <li IfModActiveAll="OskarPotocki.VanillaFactionsExpanded.Core,SmashPhil.VehicleFramework">Mods/Outposts</li>
     <li IfModActiveAll="OskarPotocki.VanillaFactionsExpanded.Core,SmashPhil.VehicleFramework">Mods/Outposts/1.7</li>
     <!-- 0.54.0: Vehicle Framework aircraft in flight can help RimMarket's ambushed trade convoys (a bridge, not a fault). -->

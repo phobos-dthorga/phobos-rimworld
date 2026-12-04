@@ -15,8 +15,8 @@ namespace Phobos.Radio.Services;
 public readonly record struct SitePower(string Label, float Watts);
 
 /// <summary>
-/// What gives a place in the wilds electricity besides the generators standing in it (Radio 0.200.0; docs/development/remote-power.md): other mods' power grids now, and power lines of our own
-/// if they are ever built. Each source is asked about a place at most once every 250 ticks; one that throws is switched off with one warning.
+/// What gives a place in the wilds electricity besides the generators standing in it (Radio 0.200.0; docs/development/remote-power.md): other mods' power grids. Power
+/// lines of our own are not among them: what one brings depends on what these leave the place short of (<see cref="WorldObject_PhobosRadarSite.WantsFromLine"/>). Each source is asked about a place at most once every 250 ticks; one that throws is switched off with one warning.
 /// </summary>
 public static class SitePowers
 {

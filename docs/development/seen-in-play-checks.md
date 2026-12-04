@@ -87,8 +87,9 @@ refuses any other: a generic note standing for two claims is how rows 121 and 12
 
 A row says which versions it was written for ("(Framework 0.120.0)", "Framework 0.137.3: ..."). A sighting from an older version of
 the same mod than the newest the row names is **seen before the row last changed**: listed apart, and not marked seen working.
-`versionNames` in the evidence map says how each mod is written in rows (`"D'thorga Framework": "Framework"`). A name directly after
-another capitalised word ("Vehicle Framework 1.7.2537") is someone else's and is ignored.
+Each mod's `inRows` in `config/products.json` says how the rows write it (`"inRows": ["Framework"]`; the evidence map's `versionNames`
+did until 5 Dec 2026, for four of the nine mods). A name directly after another capitalised word ("Vehicle Framework 1.7.2537") is
+someone else's and is ignored.
 
 ### E6. How widely it was seen
 
@@ -131,8 +132,7 @@ the file the message is not shown. *Limit:* the map is as fresh as the last inst
      "then": {"key": "vehicles.stage.turbineStart", "variant": "too weak to light"}}
   ],
   "shared": {"vehicles.turret-hand-cranked": "rows 124 and 137 both test a gun cranked by hand"},
-  "unrowed": {},
-  "versionNames": {"D'thorga Framework": "Framework"}
+  "unrowed": {}
 }
 ```
 

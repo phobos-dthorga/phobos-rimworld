@@ -24,6 +24,15 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.206.0] - 2026-12-05 - Draft
+
+The radar sites take power from a line. Needs D'thorga Framework 0.455.0. Not yet tested in game (row 1672 of the test pass). **No setting is new or changed.**
+
+### Added
+
+- **A power line from home can run the over-the-horizon radar's two sites.** Each takes what its own generators leave it short of its best, so the generators can go home again. The site says how much comes by the line.
+- **A town your radio reaches can be talked to about power and about a line near it**, with nobody sent there.
+
 ## [0.205.0] - 2026-12-05 - Draft
 
 The over-the-horizon radar can listen to the HF bands instead of watching the air: slice 4 of 5, on the owner's word. Figures are authored. Not yet tested in game (rows 1705 to 1713). **No setting is new or changed.**
@@ -2492,10 +2501,11 @@ A trap vertical, a long wire and an SWR meter (HF station upgrades, slice E)
   every HF band, on radials, so the HF station gets a real ground wave and a low angle for far places; 80 m costs it a little, and it
   hears the colony's noise a little more. Its picture is the owner's pick. Not yet tested in game: row 880.
 - **A long wire** with an automatic tuner on a post at its near end, fifteen cells to a pole: cheap, every band, a few decibels below a
-  dipole. Its tuner is the owner's pick. Row 881.
+  dipole. Its tuner is the owner's pick. Row 1723 (881 before 5 Dec 2026).
 - **The tuner and the SWR meter**: a multi-band antenna is not matched everywhere, and its cable then loses more (the mismatched-line
   loss); the HF station's own tuner matches up to 3:1, beyond which the reflected power is lost too, and a tuner at the antenna pays only
-  its own half decibel. The HF station's inspect text shows each antenna's SWR by band and what matches it. Row 882.
+  its own half decibel. The HF station's inspect text shows each antenna's SWR by band and what matches it. Row 1724 (882
+  before 5 Dec 2026).
 
 ## [0.96.0] - 2026-11-30 - Draft
 

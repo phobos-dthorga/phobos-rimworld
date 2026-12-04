@@ -75,6 +75,8 @@ oxygen working (5 November 2026) and a handful of vehicle features (listed at th
   D'thorga Medical ([triage](../../docs/player-guide/medical.md#triage)).
 - **Standby power**: idle buildings draw a tenth of their power and lights in empty rooms go dark ([standby
   power](../../docs/player-guide/getting-started.md#standby-power)).
+- **Power lines across the world map**: your power sent to another home, to far radar sites, and to towns that pay for it
+  ([power lines](../../docs/player-guide/power-lines.md)).
 - **The D'thorga tabs**: everything we build is in the Architect's **D'thorga** tab, in sub-tabs (Motor pool, Farming, Medical,
   Radio) as each mod adds them, and our research has its own tab
   ([research](../../docs/player-guide/getting-started.md#research)).
@@ -127,6 +129,7 @@ offers to restart). RimWorld saves only what you change.
 | General | Power on standby (under the one above) | How much of its full power an idle building draws: 0%, 5%, 10%, 20% or 30% | 10% |
 | General | Other factions can be asked to help with a breakdown | When something of yours is stuck, such as a gravship with no fuel or a vehicle with a destroyed engine, a friendly faction can be asked on a call to bring what it lacks, for goodwill, with the price shown first. Off: the offer does not appear; help on its way still comes | On |
 | General | A mechanic may land and work beside it (under the one above) | For more goodwill they can send somebody who lands near it, does the work and leaves. They can be shot at, losing what they came in costs more goodwill, and with enemies near you are warned and choose. Off: they only bring the parts | On |
+| General | Power lines wear, and storms bring them down | A power line on the world map can fall: seldom while it is new, more often each year nobody goes over it, where it rains much and under trees. Nothing goes through it until a caravan mends it. Off: no line falls by itself | On |
 | General | Parts of working machines wear | The parts of a lime kiln, a hydrogen cell and the like wear as they work, catalysts age and the machine's adjustment drifts, for builders and researchers to see to. Off: none of it happens. Shown while a mod has such a machine | On |
 | General | How fast they wear (under the one above) | Slow (half), normal or fast (twice) | Normal |
 | General | Rain soaks open fields | Rain wets the soil crops grow in outdoors within the hour, as it wets the ground under vehicles, and wet soil only ever helps crops. With Dubs Bad Hygiene it fills Dubs' own irrigation (needs its Rain irrigation option on), which Dubs dries; without it, soaked open ground is up to 1.8 times as fertile, falling back as the ground dries. Changes at once | Off |
@@ -134,7 +137,7 @@ offers to restart). RimWorld saves only what you change.
 | General | Radiation from antimatter blasts | Antigrain shells, traps, charges and warheads give a radiation dose at the flash, with no fallout. Needs D'thorga Medical's radiation model | On |
 | General | When a radioisotope generator or cell is broken | What may happen when a radioisotope generator, or a radio station with a radioisotope cell in it, is destroyed or damaged below a third of its health. **Mild**: the capsule always holds. **Realistic**: only an explosion or a fire over 1,000 °C can crack it, one time in ten. **Harsh**: breaking it always cracks it. A cracked one leaves radioactive dust and no fuel | Realistic |
 | General | Notice when a colonist keeps fetching and putting away the same thing | Tells you once, by name, when a colonist fetches the same thing and hauls it away again several times within a couple of hours: usually two orders disagree, such as their sidearms and their loadout. It never stops a job | On |
-| General | Quicker checks of what things can do | The game takes a lock each time it finds that a thing lacks a feature it asked about. This gives the same answer without the lock, for every mod's questions as well as the game's. Changes nothing in play but the time taken, and takes effect at once | On |
+| General | Quicker checks of what things can do | The game takes a lock each time it finds that a thing lacks a feature it asked about, and then looks through all the thing has. This gives the same answer without the lock, and without the looking for each feature no mod builds on, for every mod's questions as well as the game's. Changes nothing in play but the time taken, and takes effect at once | On |
 | General | D'thorga sounds volume | Every D'thorga mod's sounds, from 0% (silent) to 200%; at 100% each matches a comparable game sound. Changes at once | 100% |
 | General | Most mail kept | How many letters the colony's mail keeps, in all its homes together: 250, 500, 1,000 or 2,500. At the limit the oldest read routine letter goes first; one that is unread or pinned never goes. Shown where a mod posts mail, as D'thorga Radio Framework does | 1,000 |
 | Log and reports | Keep the game's log going after its message limit | Turns the game's log back on when it stops at 10,000 messages, at most 25 times a session, with a line naming the message that filled it | On |

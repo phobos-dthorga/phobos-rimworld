@@ -52,7 +52,7 @@ public sealed class MapComponent_PhobosRoomGases : MapComponent
 
     public MapComponent_PhobosRoomGases(Map map) : base(map) { }
 
-    public static MapComponent_PhobosRoomGases? For(Map? map) => map?.GetComponent<MapComponent_PhobosRoomGases>();
+    public static MapComponent_PhobosRoomGases? For(Map? map) => Persistence.RememberedPart.Of<MapComponent_PhobosRoomGases>(map);
 
     static int GasCount => DefDatabase<PhobosGasDef>.AllDefsListForReading.Count;
 

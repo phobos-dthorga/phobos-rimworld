@@ -22,6 +22,7 @@
         {"name": "upgrade trees", "run": ["{python}", "scripts/check-upgrade-trees.py"]},
         {"name": "declared effects", "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "effects", "check", "--root", "../../.."]},
         {"name": "code guards", "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "code", "guards", "--root", "../../.."]},
+        {"name": "products", "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "products", "check", "--root", "../../.."]},
         {"name": "vehicle armour", "run": ["{python}", "scripts/check-vehicle-armour.py"]},
         {"name": "research tree", "run": ["{python}", "scripts/check-research.py"]},
         {"name": "version copies", "run": ["{python}", "scripts/release.py", "constants", "--check"]},

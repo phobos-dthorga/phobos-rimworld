@@ -267,7 +267,7 @@ public static class FalloutFields
     /// </summary>
     public static void Lay(Map? map, float graysPerHourAtFirstHour, IntVec3 centre, PhobosFalloutPattern? pattern, float edge, string source)
     {
-        if (map?.GetComponent<MapComponent_PhobosFallout>() is not { } fallout || graysPerHourAtFirstHour <= 0f) return;
+        if (map == null || Persistence.RememberedPart.Of<MapComponent_PhobosFallout>(map) is not { } fallout || graysPerHourAtFirstHour <= 0f) return;
         float? wind = fallout.RecentWind();
         float heading = wind ?? Rand.Range(0f, 360f);
         FalloutShape shape = (pattern ?? PhobosFalloutPattern.Default).Shape(centre, heading, Math.Max(1f, edge), Rand.Int);
@@ -292,7 +292,7 @@ public static class FalloutFields
     /// </summary>
     public static void DriftIn(Map? map, float graysPerHourAtFirstHour, PlanetTile from, PhobosFalloutPattern? pattern, string source)
     {
-        if (map?.GetComponent<MapComponent_PhobosFallout>() is not { } fallout || graysPerHourAtFirstHour <= 0f) return;
+        if (map == null || Persistence.RememberedPart.Of<MapComponent_PhobosFallout>(map) is not { } fallout || graysPerHourAtFirstHour <= 0f) return;
         double toward = from.Valid && from != map.Tile ? Find.WorldGrid.GetHeadingFromTo(map.Tile, from) : Rand.Range(0f, 360f);
         IntVec3 middle = map.Center;
         (double x, double z) = FlightPathRule.EdgePoint(middle.x, middle.z, toward, 0, map.Size.x - 1, 0, map.Size.z - 1);
@@ -321,10 +321,10 @@ public static class FalloutFields
     }
 
     /// <summary>Whether a map has fallout of ours lying on it.</summary>
-    public static bool Active(Map? map) => map?.GetComponent<MapComponent_PhobosFallout>() is { Active: true };
+    public static bool Active(Map? map) => Persistence.RememberedPart.Of<MapComponent_PhobosFallout>(map) is { Active: true };
 
     /// <summary>The rate in the open on a cell, in grays an hour; 0 with no fallout.</summary>
-    public static double RateOn(Map? map, IntVec3 cell) => map?.GetComponent<MapComponent_PhobosFallout>() is { Active: true } fallout ? fallout.RateOn(cell) : 0;
+    public static double RateOn(Map? map, IntVec3 cell) => Persistence.RememberedPart.Of<MapComponent_PhobosFallout>(map) is { Active: true } fallout ? fallout.RateOn(cell) : 0;
 
     static void Logged(Map map, float rate, FalloutShape shape, string source, string where)
     {

@@ -29,7 +29,7 @@ public sealed class MapComponent_PhobosBadAir : MapComponent
         if (withBadAir.RemoveAll(other => other.game != game) > 0) Publish();
     }
 
-    public static MapComponent_PhobosBadAir? For(Map? map) => map?.GetComponent<MapComponent_PhobosBadAir>();
+    public static MapComponent_PhobosBadAir? For(Map? map) => Persistence.RememberedPart.Of<MapComponent_PhobosBadAir>(map);
 
     /// <summary>Whether this map has any bad air now.</summary>
     public bool HasBadAir => here.Count > 0;

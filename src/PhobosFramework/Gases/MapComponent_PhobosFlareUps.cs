@@ -30,7 +30,7 @@ public sealed class MapComponent_PhobosFlareUps : MapComponent
 
     public MapComponent_PhobosFlareUps(Map map) : base(map) { }
 
-    public static MapComponent_PhobosFlareUps? For(Map? map) => map?.GetComponent<MapComponent_PhobosFlareUps>();
+    public static MapComponent_PhobosFlareUps? For(Map? map) => Persistence.RememberedPart.Of<MapComponent_PhobosFlareUps>(map);
 
     /// <summary>A flare-up needs fires that run out of air, so it goes with that setting.</summary>
     public static bool On => FrameworkMod.Settings.flareUps && FrameworkMod.Settings.firesNeedAir;

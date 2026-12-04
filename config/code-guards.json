@@ -97,6 +97,16 @@
       ]
     },
     {
+      "id": "map-part-by-walk",
+      "rule": "A Framework service's own lookup of its map component is remembered, never a walk of every mod's components at each ask.",
+      "use": "Phobos.Framework.Persistence.RememberedPart.Of (src/PhobosFramework/Persistence/RememberedPart.cs)",
+      "pattern": "static\\s+[^;={]*=>\\s*[Mm]ap\\??\\.GetComponent<",
+      "files": [
+        "src/PhobosFramework/**/*.cs",
+        "src/PhobosFramework.Vehicles/**/*.cs"
+      ]
+    },
+    {
       "id": "hand-made-tick-cache",
       "rule": "An answer kept by game tick goes through TickCache, which ignores answers from a later tick and is emptied when a game starts or loads.",
       "use": "Phobos.Framework.Persistence.TickCache (src/PhobosFramework/Persistence/TickCache.cs)",

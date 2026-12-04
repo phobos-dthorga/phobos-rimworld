@@ -1,6 +1,6 @@
 # Performance savings, December 2026
 
-**Status (5 Dec 2026):** the first round (Framework 0.442.1, Radio 0.189.1) and the game's lock (Framework 0.442.2) are built and [measured in the owner's game](#what-the-recordings-after-say-5-dec-2026): **our own code fell from 11.9% of ticking to about 6%**, and the lock's setting gains something like a tenth of a tick.
+**Status (5 Dec 2026):** the first round (Framework 0.442.1, Radio 0.189.1) and the game's lock (Framework 0.442.2) are built and [measured in the owner's game](#what-the-recordings-after-say-5-dec-2026): **our own code fell from 11.9% of ticking to about 6%**, and the lock's setting gains something like a tenth of a tick. [The constant lag](#the-constant-lag-5-dec-2026) was read next: Framework 0.455.1 and Patches 0.57.0 are built for it, not yet tested in game or measured.
 
 The owner asked on 4 Dec 2026: "Are there any performance savings we can make throughout our code?" This record keeps the figures from before, what
 was changed, and what was left alone and why, so the next recording has something to stand against.
@@ -90,6 +90,57 @@ from the other two.
 | Factory belts (`TryPullFromDirPatch`) | 0.17 to 0.23 |
 | Storage by a belt (`BeltAccess.SwitchedOnStorage`) | 0.10 to 0.12 |
 | Where the fallout is (`FalloutFields.Active`) and the rooms' gases (`MapComponent_PhobosRoomGases.For`): both spend it in the game's search for a map component | up to about 0.1 each |
+
+## The constant lag (5 Dec 2026)
+
+The owner, of short freezes against steady slowness: "the real issue for me is the constant lag, which is always there. That's what irritates me." So the same recordings were read again for what costs a little in **every** tick, whoever's it is.
+
+**Why it is constant.** A tick takes 31 to 34 ms, and full speed leaves about 17. The main thread does nearly all of it. The owner's home map holds about 314 pawns, some 100 of them their own mechs, and a second map, another faction's base, holds about 100 more and 56,000 things. Nearly all the cost is spread thin: many small questions, each asked by or of
+every pawn. Two things stood out that could be answered quicker with every answer the same.
+
+### A "no" from a thing's comps
+
+After the lock was taken out, `GetComp` still had one slow step. When a thing has not got the comp asked for, it tries every comp in turn, in case one is built on the class it wants. Only for a sealed class does it know better, and most mods' comps are not sealed, though nothing is built on them.
+
+**Built in Framework 0.455.1**, in the same setting: the method that answers "is it sealed" also says yes for a comp class **no loaded class is built on**. Nobody but `GetComp` asks it, in the game or in any mod's code read here.
+
+| In the owner's 391 mods | Kinds | What it means |
+| --- | --- | --- |
+| Comp classes in all | 1,490 | |
+| Nothing built on them | 1,334 | A "no" is now one look in a table. Forbidding, quality, a mech's overseer, breakdowns, firing arcs |
+| Something built on them | 156 | As before, every comp is tried. **Some of the busiest are here**: power, switches, fuel, light, Combat Extended's ammunition |
+
+- **What it saves is not known yet.** The step was up to 10% of the main thread by samples, which is an upper limit twice over: samples land where the runtime can stop, and the busy kinds in the last row gain nothing.
+- **Why the answers stay the same**: the game has just looked for the class itself in the thing's table. If nothing is built on the class, there is nothing else to find. That rests on the table being right, as the game's own answer for sealed classes does. Of the mods read, only Hospitality swaps a comp in place, and it writes the table anew
+  itself.
+- **It minds later code**: should a mod load more code after the start, the set is emptied and every comp is tried again, with a line in the log.
+- **A dev action checks the promise** on every thing on every map: **Framework: check the quicker comp lookups**.
+
+### Our own map lookups
+
+`Map.GetComponent` walks every mod's map components, and there are hundreds. Ours asked it about 0.3 s in 60: where the fallout is, a room's gases, the protective gear lines, who is visiting a vehicle. `RememberedPart` finds each once. A [code guard](code-tidy-2026-12-01.md) keeps new ones from walking. **Left**: the radar's and the radar warnings' own (0.08 s in 60), as other sessions
+were at work in the radio.
+
+### Apex Mechanoids' search for its repair stations
+
+Apex Mechanoids asks whether a repair station has claimed a mech, each time the game asks whether that mech may be repaired: for the damaged mech alert and for repair work, of some 100 mechs. It answered by going through every building on the map. That was about 2.5 s in 60 of the main thread, and 44% of the time the game's alerts took, **with no
+repair station on the map**.
+
+**Patches 0.57.0** hands its own loop the map's repair stations instead, by their kinds. Its rules and its answers are its own. It is temporary and stands down by itself ([register](temporary-patches.md), row 30). The owner chose to patch it although its author is active.
+
+### What else the steady cost is made of
+
+Others' code, in ms a tick, as the two recordings with the setting on have it. Nothing here is changed.
+
+| What | ms a tick | Note |
+| --- | --- | --- |
+| The game: each pawn's health, where it copies its list of conditions | About 4 | By samples. Copying is where samples land, so the true figure may be far lower. Only a change and two recordings would tell |
+| The colonist bar's drawing | 1.4 | Once a frame |
+| Fortified Features Framework: mechs looking for bills they may do alone | 1.0 to 1.5 | |
+| Search and Rescue: its coordinator | 0.9 | |
+| Vanilla Furniture Expanded - Factory: conveyors | 0.8 | |
+| InterRim Ballistic Missile: whether a CIWS has power | 0.7 to 0.8 | |
+| RimPacts: looking for a grav engine | 0.4 | |
 
 ## Measuring it
 

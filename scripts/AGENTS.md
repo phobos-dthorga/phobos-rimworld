@@ -288,6 +288,13 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
   phobos-modkit's `effects check`, by this repository's `config/effects.json`. **A new fitting or node that fails it is finished, not
   excused**: add what reads it, or, only where the name is a deliberate marker, an `accepted` entry with why. A new kind of reader (a
   Def field naming a grant or a figure) goes in the table's `readers`. Run `effects list` for the whole picture.
+- **Every mod of ours has one fixed ID, in `config/products.json`** (the owner's choice of 5 Dec 2026, "Yes, a fixed ID each"; kit 1.177.0,
+  `external/phobos-modkit/docs/products.md`), with its folder, package ID, changelog and every name it has had. **A new mod gets an entry
+  in the commit that starts it**, with how the test list writes it before a version in `inRows`; a renamed one gets its new name first in
+  `names`; a merged one stays, with `mergedInto`. An ID never changes and is never shown to a player. The gate's "products" step checks it,
+  and `products which WORDS` says which mod any old name, folder or package ID is.
+- **A test row's number is used once**: the Python tests refuse a second row of the same number, and a row the evidence map names twice,
+  since four numbers once stood for two tests each (found 5 Dec 2026). Claim new numbers before writing rows.
 - **`python scripts/check-targets.py` checks what the compiler cannot** (owner, 9 Nov 2026; part of the gate): it says the
   Harmony and by-name targets still exist, never that the code still behaves. **Write a by-name tie-in so it can be read** (17
   Nov 2026, after the Mongoose crash fix had to be checked by hand): the full `"Namespace.Type:Member"` or a fixed type name

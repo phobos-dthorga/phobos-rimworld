@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using RimWorld.Planet;
@@ -23,4 +24,35 @@ public static class CaravanHands
         .Where(p => CanWork(p) && (skill == null || p.skills?.GetSkill(skill) is { TotallyDisabled: false }) && (also == null || also(p)))
         .OrderByDescending(p => skill == null ? 0 : p.skills!.GetSkill(skill).Level)
         .FirstOrDefault();
+
+    /// <summary>Everybody with a caravan who can be put to work, on foot or in a vehicle (Framework 0.455.0; D'thorga Radio Framework's radar sites had it to themselves).</summary>
+    public static IEnumerable<Pawn> All(Caravan caravan) =>
+        (CaravanTravel.Aboard is { } aboard ? caravan.PawnsListForReading.Concat(aboard(caravan)) : caravan.PawnsListForReading).Where(CanWork).Distinct();
+
+    /// <summary>How much building a caravan's people do in an hour, in hours of one person of middling skill; nobody who cannot build counts.</summary>
+    public static float BuildingPace(Caravan caravan) => All(caravan).Where(static pawn => pawn.skills != null && !pawn.WorkTypeIsDisabled(WorkTypeDefOf.Construction))
+        .Sum(static pawn => 0.4f + 0.075f * pawn.skills.GetSkill(SkillDefOf.Construction).Level);
+}
+
+/// <summary>
+/// Whether a caravan stands or travels, and sending it on (Framework 0.455.0). The game's own caravan does it by its pather; a convoy has another of its own, which the vehicles part says here.
+/// </summary>
+public static class CaravanTravel
+{
+    /// <summary>Who rides in a caravan's vehicles.</summary>
+    public static Func<Caravan, IEnumerable<Pawn>>? Aboard;
+    /// <summary>For a convoy: whether it moves now, whether it is on its way somewhere (asleep or waiting too), and sending it to a tile. Null for a caravan on foot.</summary>
+    public static Func<Caravan, bool?>? ConvoyMoving;
+    public static Func<Caravan, bool?>? ConvoyUnderWay;
+    public static Func<Caravan, PlanetTile, bool?>? SendConvoy;
+
+    /// <summary>Whether it stands still now: halted, waiting, or asleep on its way.</summary>
+    public static bool Halted(Caravan caravan) => !(ConvoyMoving?.Invoke(caravan) ?? caravan.pather is { MovingNow: true });
+
+    /// <summary>Whether it has somewhere to go, though it may be asleep for the night.</summary>
+    public static bool UnderWay(Caravan caravan) => ConvoyUnderWay?.Invoke(caravan) ?? caravan.pather is { Moving: true };
+
+    /// <summary>Sends it to a tile. False where it cannot get there.</summary>
+    public static bool SendTo(Caravan caravan, PlanetTile tile) =>
+        SendConvoy?.Invoke(caravan, tile) ?? Find.WorldReachability.CanReach(caravan, tile) && caravan.pather.StartPath(tile, null, repathImmediately: true);
 }

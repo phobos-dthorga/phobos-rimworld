@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Power lines across the world map (Framework 0.455.0). A "stretch" is the line from one tile to the next. -->
+  <PhobosFramework_SettingPowerLinesWear>Power lines wear, and storms bring them down</PhobosFramework_SettingPowerLinesWear>
+  <PhobosFramework_SettingPowerLinesWearDesc>A power line on the world map can fall: seldom while it is new, more often each year nobody goes over it, where it rains much and under trees. Nothing goes through it until a caravan mends it. Off: no line falls by itself. One that is down stays down until it is mended.</PhobosFramework_SettingPowerLinesWearDesc>
+
+  <PhobosLine_Watts>{WATTS} W</PhobosLine_Watts>
+  <PhobosLine_PerDay>{SILVER} silver a day</PhobosLine_PerDay>
+
+  <!-- The transformer at home. -->
+  <PhobosLine_ModeOff>Off</PhobosLine_ModeOff>
+  <PhobosLine_ModeSend>Sends power out</PhobosLine_ModeSend>
+  <PhobosLine_ModeTake>Takes power in</PhobosLine_ModeTake>
+  <PhobosLine_ModeDesc>Choose what this transformer does: send this home's power out along the line, take in what arrives, or neither.</PhobosLine_ModeDesc>
+  <PhobosLine_UpTo>Up to {WATTS}</PhobosLine_UpTo>
+  <PhobosLine_UpToDesc>The most it sends or takes. Sending, it draws only what the far ends use and what is lost on the way, never more than this. Taking, it takes this much if the line can bring it.</PhobosLine_UpToDesc>
+  <PhobosLine_KeepNone>Always sends</PhobosLine_KeepNone>
+  <PhobosLine_Keep>Home first below {SHARE}</PhobosLine_Keep>
+  <PhobosLine_KeepDesc>What happens when this home runs short. Always sending goes on until the batteries are flat. With home first, it stops while they hold less than the share you choose, and starts again once they are a tenth above it.\n\nA town you sell power to does not like the dark.</PhobosLine_KeepDesc>
+  <PhobosLine_StateOff>Switched off.</PhobosLine_StateOff>
+  <PhobosLine_StateNoLine>No line comes here yet. Plan one, and send a caravan to lay it.</PhobosLine_StateNoLine>
+  <PhobosLine_StateTakes>Takes {WATTS} of the {SET} it is set to.</PhobosLine_StateTakes>
+  <PhobosLine_StateHeld>Not sending: the batteries hold less than {SHARE}, and home comes first.</PhobosLine_StateHeld>
+  <PhobosLine_StateNoPower>Not sending: this home cannot spare the {WATTS} the line would draw.</PhobosLine_StateNoPower>
+  <PhobosLine_StateSends>Sends {WATTS} of the {SET} it may.</PhobosLine_StateSends>
+
+  <!-- Planning. -->
+  <PhobosLine_Open>Power lines</PhobosLine_Open>
+  <PhobosLine_OpenDesc>Every power line of yours: what goes into each and what is lost, what each home sends or takes, and the towns that buy power or would.</PhobosLine_OpenDesc>
+  <PhobosLine_Plan>Plan a power line</PhobosLine_Plan>
+  <PhobosLine_PlanDesc>Choose where a power line should go from here. The route is shown with what it takes before anything is decided. Then a caravan carrying the steel lays it.\n\nA line may end at a home of yours, at a far place of yours, at a town, or anywhere, to be carried on later. It follows lines that are there already for nothing.</PhobosLine_PlanDesc>
+  <PhobosLine_NoGround>There is no ground here for a line to stand on.</PhobosLine_NoGround>
+  <PhobosLine_NoRoute>No line can be strung to there: open water or mountains that cannot be crossed lie between.</PhobosLine_NoRoute>
+  <PhobosLine_LookAt>{TILES} tiles: {COST}</PhobosLine_LookAt>
+  <PhobosLine_RouteTitle>A power line</PhobosLine_RouteTitle>
+  <PhobosLine_Route>From {FROM} to {TO}: {DISTANCE}, and {TILES} tiles of new line. Three good builders lay it in about {DAYS} days of work, and the walk is on top of that.</PhobosLine_Route>
+  <PhobosLine_RouteWire>{WIRE}: {COST}.\nSent and arriving: {ARRIVES}.</PhobosLine_RouteWire>
+  <PhobosLine_RouteAsk>It passes close by {TOWNS}. Ask them first, for some silver: built without a word, it costs {GOODWILL} goodwill.</PhobosLine_RouteAsk>
+  <PhobosLine_RouteHostile>It passes close by {TOWNS}, who are your enemies.</PhobosLine_RouteHostile>
+  <PhobosLine_RoutePlan>Plan it with {WIRE}</PhobosLine_RoutePlan>
+  <PhobosLine_RouteGoOn>Go on from there to another place</PhobosLine_RouteGoOn>
+  <PhobosLine_RouteDrop>Leave it</PhobosLine_RouteDrop>
+  <PhobosLine_Planned>{TILES} tiles of power line planned. Send a caravan with the steel to lay it.</PhobosLine_Planned>
+
+  <!-- The work. -->
+  <PhobosLine_WorkLay>Lay the planned line</PhobosLine_WorkLay>
+  <PhobosLine_WorkLayDesc>The caravan goes to the nearest planned piece of line and lays it, tile after tile, with the steel it carries. It rests at night as it always does, and can be stopped and go on later.</PhobosLine_WorkLayDesc>
+  <PhobosLine_WorkMend>Mend fallen lines</PhobosLine_WorkMend>
+  <PhobosLine_WorkMendDesc>The caravan goes to the nearest fallen piece of line and puts it up again, then to the next.</PhobosLine_WorkMendDesc>
+  <PhobosLine_WorkTend>Go over this line</PhobosLine_WorkTend>
+  <PhobosLine_WorkTendDesc>The caravan walks along this line and sees to every pole and fastening. What has been seen to counts as new again, and falls seldom. Nothing is used up.</PhobosLine_WorkTendDesc>
+  <PhobosLine_WorkTakeDown>Take lines down</PhobosLine_WorkTakeDown>
+  <PhobosLine_WorkTakeDownDesc>The caravan takes down the lines you have marked for it, and carries off what can be used again.</PhobosLine_WorkTakeDownDesc>
+  <PhobosLine_Stop>Stop the line work</PhobosLine_Stop>
+  <PhobosLine_StopDesc>The caravan leaves the line as it is. What is planned stays planned.</PhobosLine_StopDesc>
+  <PhobosLine_NobodyBuilds>Nobody in the caravan can build.</PhobosLine_NobodyBuilds>
+  <PhobosLine_Nothing>There is nothing left of this to do.</PhobosLine_Nothing>
+  <PhobosLine_NothingHere>No line here wants seeing to.</PhobosLine_NothingHere>
+  <PhobosLine_Short>The next tile takes {COST}, and the caravan carries less.</PhobosLine_Short>
+  <PhobosLine_HeldUp>{CARAVAN} waits at the power line: {REASON}</PhobosLine_HeldUp>
+  <PhobosLine_NoWay>{CARAVAN} cannot get to where the line goes on, {PLACE}. The work stops here.</PhobosLine_NoWay>
+  <PhobosLine_Left>{CARAVAN} has left the power line.</PhobosLine_Left>
+  <PhobosLine_DoneLay>{CARAVAN} has laid the planned power line: {COUNT} tiles.</PhobosLine_DoneLay>
+  <PhobosLine_DoneMend>{CARAVAN} has mended the fallen power lines: {COUNT} tiles.</PhobosLine_DoneMend>
+  <PhobosLine_DoneTend>{CARAVAN} has gone over the power line: {COUNT} tiles.</PhobosLine_DoneTend>
+  <PhobosLine_DoneTakeDown>{CARAVAN} has taken the power line down: {COUNT} tiles.</PhobosLine_DoneTakeDown>
+  <PhobosLine_JobGoing>On its way along a power line: {WORK}.</PhobosLine_JobGoing>
+  <PhobosLine_JobHeld>Waits at a power line: {REASON}</PhobosLine_JobHeld>
+  <PhobosLine_JobLay>Laying a power line: this tile {SHARE} done, {LEFT} to go.</PhobosLine_JobLay>
+  <PhobosLine_JobMend>Mending a power line: this tile {SHARE} done, {LEFT} to go.</PhobosLine_JobMend>
+  <PhobosLine_JobTend>Going over a power line: this tile {SHARE} done, {LEFT} to go.</PhobosLine_JobTend>
+  <PhobosLine_JobTakeDown>Taking a power line down: this tile {SHARE} done, {LEFT} to go.</PhobosLine_JobTakeDown>
+  <PhobosLine_FellLabel>Power line down</PhobosLine_FellLabel>
+  <PhobosLine_Fell>A power line has come down {PLACE}. Nothing goes through it until it is mended.\n\nSend a caravan with {COST}, select it on the world map and choose "Mend fallen lines".</PhobosLine_Fell>
+
+  <!-- Towns. -->
+  <PhobosLine_NobodyThere>Nobody there speaks for the place.</PhobosLine_NobodyThere>
+  <PhobosLine_Hostile>{FACTION} is your enemy, and will hear of nothing.</PhobosLine_Hostile>
+  <PhobosLine_CannotTalk>Nobody can talk to {TOWN} now. Send a caravan there, or have a powered comms console at home.</PhobosLine_CannotTalk>
+  <PhobosLine_NoSilver>It costs {SILVER} silver: from a caravan at the town, or from near a powered orbital trade beacon at home.</PhobosLine_NoSilver>
+  <PhobosLine_LeaveGiven>{TOWN} lets your power line pass, for {SILVER} silver.</PhobosLine_LeaveGiven>
+  <PhobosLine_CrossedLabel>A line across their land</PhobosLine_CrossedLabel>
+  <PhobosLine_Crossed>{TOWN} has found your poles going up close by. Nobody asked them, and they mind.\n\nGoodwill with {FACTION}: {GOODWILL}. They will let the line stand.</PhobosLine_Crossed>
+  <PhobosLine_Agreed>{TOWN} will take {WATTS}, for {SILVER} silver a day from the day it arrives.</PhobosLine_Agreed>
+  <PhobosLine_Notice>{TOWN} knows that your power ends in {DAYS} days. Keep it up until then, and nobody will mind.</PhobosLine_Notice>
+  <PhobosLine_EndedBefore>The agreement with {TOWN} is dropped. It had not begun.</PhobosLine_EndedBefore>
+  <PhobosLine_EndedWell>Your power to {TOWN} has ended as agreed. They have settled what they owed.</PhobosLine_EndedWell>
+  <PhobosLine_EndedHostile>{TOWN} is your enemy now. They take no more power from you, and pay nothing more.</PhobosLine_EndedHostile>
+  <PhobosLine_EndedDark>{TOWN} has waited in the dark long enough. They want no more of your power, and keep what they owed you.</PhobosLine_EndedDark>
+  <PhobosLine_Lapsed>No line ever reached {TOWN}. They no longer count on your power.</PhobosLine_Lapsed>
+  <PhobosLine_TownGone>{TOWN} is no longer who you sold power to. That agreement is over.</PhobosLine_TownGone>
+  <PhobosLine_StartedLabel>Lights on in {TOWN}</PhobosLine_StartedLabel>
+  <PhobosLine_Started>Your power has reached {TOWN}: {WATTS}. They pay {SILVER} silver a day while they get all they agreed to, and less when they get less.\n\nThey will come to rely on it. If you want to stop, give them notice: cut off without a word, they will be angry, and the more so the longer they have had it.</PhobosLine_Started>
+  <PhobosLine_SilverSent>{TOWN} has sent {SILVER} silver for your power.</PhobosLine_SilverSent>
+  <PhobosLine_Collected>{CARAVAN} takes the {SILVER} silver owed for your power.</PhobosLine_Collected>
+  <PhobosLine_Dark>{TOWN} is in the dark: less than half of what you agreed arrives. They will be angry in {HOURS} hours.</PhobosLine_Dark>
+  <PhobosLine_DarkFallen>{TOWN} is in the dark: a line has fallen on the way. They can see why, and will wait {HOURS} hours for it to be mended.</PhobosLine_DarkFallen>
+  <PhobosLine_LitAgain>{TOWN} has its power again.</PhobosLine_LitAgain>
+  <PhobosLine_CutOffLabel>{TOWN} is angry</PhobosLine_CutOffLabel>
+  <PhobosLine_CutOff>{TOWN} has relied on your power for {DAYS} days, and sits in the dark with no word from you.\n\nGoodwill with {FACTION}: {GOODWILL}. Give them their power back before they look elsewhere for it.</PhobosLine_CutOff>
+  <PhobosLine_Offer>Offer power</PhobosLine_Offer>
+  <PhobosLine_OfferDesc>Agree with this town on how much power it takes and what it pays. They pay for what arrives, from the day it does. The silver adds up with them: a caravan can fetch it, and they send it now and then.</PhobosLine_OfferDesc>
+  <PhobosLine_OfferOf>{WATTS} for {SILVER} silver a day</PhobosLine_OfferOf>
+  <PhobosLine_Collect>Take the silver owed</PhobosLine_Collect>
+  <PhobosLine_CollectDesc>The town owes you {SILVER} silver for your power. The caravan takes it along.</PhobosLine_CollectDesc>
+  <PhobosLine_NothingOwed>They owe you nothing now.</PhobosLine_NothingOwed>
+
+  <!-- The window. -->
+  <PhobosLine_Title>Power lines</PhobosLine_Title>
+  <PhobosLine_SectionHomes>Transformers at home</PhobosLine_SectionHomes>
+  <PhobosLine_NoHomes>None yet. Build a line transformer: a line begins and ends at one.</PhobosLine_NoHomes>
+  <PhobosLine_SectionAsk>Ask before you build</PhobosLine_SectionAsk>
+  <PhobosLine_AskRow>{TOWN} ({FACTION}): a planned line passes close by</PhobosLine_AskRow>
+  <PhobosLine_Ask>Ask ({SILVER} silver)</PhobosLine_Ask>
+  <PhobosLine_AskTip>Ask {TOWN} to let the line pass, for good. Built without asking, it costs {GOODWILL} goodwill once.</PhobosLine_AskTip>
+  <PhobosLine_SectionLines>Lines</PhobosLine_SectionLines>
+  <PhobosLine_NoLines>None yet. Plan one from a transformer, a home on the world map or a caravan.</PhobosLine_NoLines>
+  <PhobosLine_RunTitle>{FROM} to {TO}</PhobosLine_RunTitle>
+  <PhobosLine_RunPlanned>planned</PhobosLine_RunPlanned>
+  <PhobosLine_RunFallen>fallen in {COUNT} place(s)</PhobosLine_RunFallen>
+  <PhobosLine_RunLeaving>to be taken down</PhobosLine_RunLeaving>
+  <PhobosLine_RunCarries>carries power</PhobosLine_RunCarries>
+  <PhobosLine_RunIdle>nothing through it</PhobosLine_RunIdle>
+  <PhobosLine_TileWire>Line</PhobosLine_TileWire>
+  <PhobosLine_TileWireValue>{TILES} tiles, {WIRE}</PhobosLine_TileWireValue>
+  <PhobosLine_TileWireTip>{DISTANCE}. The wire resists {OHMS} ohms over that length. It brings no more than {MOST} to its far end: beyond that, more than half would be lost.</PhobosLine_TileWireTip>
+  <PhobosLine_TileInto>Goes in</PhobosLine_TileInto>
+  <PhobosLine_TileIntoTip>What goes into the line at its sending end now.</PhobosLine_TileIntoTip>
+  <PhobosLine_TileLost>Lost on the way</PhobosLine_TileLost>
+  <PhobosLine_TileLostTip>What only warms the wire. Twice the power loses about four times as much, and twice the distance twice as much.\n\nIts oldest tile was last seen to {YEARS} years ago.</PhobosLine_TileLostTip>
+  <PhobosLine_TileNeeds>Still takes</PhobosLine_TileNeeds>
+  <PhobosLine_TileNeedsTip>What a caravan must carry to lay all of it. It can also be laid a piece at a time.</PhobosLine_TileNeedsTip>
+  <PhobosLine_Drop>Drop the plan</PhobosLine_Drop>
+  <PhobosLine_DropTip>This planned line is forgotten. Nothing has been spent on it.</PhobosLine_DropTip>
+  <PhobosLine_TakeDown>Take it down</PhobosLine_TakeDown>
+  <PhobosLine_TakeDownTip>Mark this line to be taken down. It carries power until a caravan does it, and {SHARE} of the metal comes back.</PhobosLine_TakeDownTip>
+  <PhobosLine_KeepLine>Keep it</PhobosLine_KeepLine>
+  <PhobosLine_KeepLineTip>It is not to be taken down after all.</PhobosLine_KeepLineTip>
+  <PhobosLine_Show>Show</PhobosLine_Show>
+  <PhobosLine_ShowTip>Show it on the world map.</PhobosLine_ShowTip>
+  <PhobosLine_SectionContracts>Towns that take your power</PhobosLine_SectionContracts>
+  <PhobosLine_ContractTitle>{TOWN} ({FACTION})</PhobosLine_ContractTitle>
+  <PhobosLine_ContractWaits>waits for the line</PhobosLine_ContractWaits>
+  <PhobosLine_ContractDark>in the dark for {TIME}</PhobosLine_ContractDark>
+  <PhobosLine_ContractEnds>ends in {TIME}</PhobosLine_ContractEnds>
+  <PhobosLine_ContractRuns>content</PhobosLine_ContractRuns>
+  <PhobosLine_TileGets>Gets</PhobosLine_TileGets>
+  <PhobosLine_TileGetsTip>They agreed to take {AGREED}. Less than half of that, and they count as in the dark.</PhobosLine_TileGetsTip>
+  <PhobosLine_TilePays>Pays</PhobosLine_TilePays>
+  <PhobosLine_TilePaysTip>For all they agreed to: {SILVER} silver for each 1,000 W and day. They pay for what arrives. So far they have paid {EARNED} silver.</PhobosLine_TilePaysTip>
+  <PhobosLine_TileOwed>Owes, in silver</PhobosLine_TileOwed>
+  <PhobosLine_TileOwedTip>They send it every {DAYS} days if it has come to {SILVER} silver or more. A caravan at the town can take it at any time.</PhobosLine_TileOwedTip>
+  <PhobosLine_GiveNotice>Give notice</PhobosLine_GiveNotice>
+  <PhobosLine_GiveNoticeTip>Tell them that it ends in {DAYS} days. Keep it up until then, and it costs no goodwill. An agreement no power has reached yet ends at once.</PhobosLine_GiveNoticeTip>
+  <PhobosLine_SectionBuyers>Towns that would buy</PhobosLine_SectionBuyers>
+  <PhobosLine_NoBuyers>No town close enough would buy power now. They need machines to run with it, and must not be your enemy.</PhobosLine_NoBuyers>
+  <PhobosLine_BuyerRow>{TOWN}: {TILES} tiles away, would take {WATTS} for {SILVER} silver a day</PhobosLine_BuyerRow>
+  <PhobosLine_PlanThere>Plan a line there</PhobosLine_PlanThere>
+  <PhobosLine_PlanThereTip>Shows the way there from the nearest transformer or line of yours, and what it takes.</PhobosLine_PlanThereTip>
+
+  <PhobosLine_Alert>Power line trouble</PhobosLine_Alert>
+  <PhobosLine_AlertText>Power does not get where it should. Open "Power lines" at a transformer or on the world map.</PhobosLine_AlertText>
+  <PhobosLine_AlertFallen>a line is down {PLACE}</PhobosLine_AlertFallen>
+  <PhobosLine_AlertDark>{TOWN} sits in the dark</PhobosLine_AlertDark>
+</LanguageData>

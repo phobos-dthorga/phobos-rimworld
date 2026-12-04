@@ -4,7 +4,7 @@ Fixes and patches for other authors' mods, each switched on only while that mod 
 **Harrier VTOL Attack Aircraft**, **Close Air Support: A-10 Warthog & Su-25 Frogfoot** and **Transport Helicopters: Chinook & Caracal** by potemkinvillager, **UH-60M Black
 Hawk** and **C-17 Globemaster III** by z3nt3, **InterRim Ballistic Missile** by Psionic Zephyr, **RimPacts**, **Visit
 Settlements** by Nina.Goblin, **Vehicle Framework**, **Vanilla Expanded Framework**'s outposts, **Vanilla Factions Expanded -
-Classical**, **Nice Research Tab** by Andromeda, **Spaceship Turret Hull** by MK and **Combat Extended** (with **Simple sidearms**
+Classical**, **Nice Research Tab** by Andromeda, **Apex Mechanoids** by Mortis, **Spaceship Turret Hull** by MK and **Combat Extended** (with **Simple sidearms**
 by PeteTimesSix), and RimThunder's heavy casting at The Dead Man's Switch's rotary forger. It also covers the **EA-6B Prowler**'s
 munitions, **Biotech**'s mech rechargers, **The Dead Man's Switch**'s drone platforms, **Rimefeller**'s autoclaves and **Vanilla
 Nutrient Paste Expanded**'s drippers.
@@ -12,7 +12,7 @@ Nutrient Paste Expanded**'s drippers.
 One of House D'thorga's mods (also spelt dthorga). It replaces two earlier mods, merged into it on 7 November 2026: **D'thorga
 Vehicle Patches** and **D'thorga Missile Patches** ([why](../../docs/development/mod-consolidation.md)).
 
-Version 0.56.0, built 3 December 2026 for House D'thorga. **Partly tested in game:** the Vehicle Framework fires part (owner,
+Version 0.57.0, built 5 December 2026 for House D'thorga. **Partly tested in game:** the Vehicle Framework fires part (owner,
 10 November 2026: the stuck fires went out), one missile strike on an earlier version (owner, 7 November 2026), the Prison Labor
 guard, drone platforms kept topped up and drones called home in time, soldiers going back to their own guns, sidearms that loop
 being stopped, mech rechargers drawing real power, and the Nice Research Tab guard. Everything else is not yet tested in game.
@@ -105,6 +105,8 @@ One line each; the guide's [Patches chapter](../../docs/player-guide/patches.md)
   give water to whoever lies in the bed. **Lay plumbing up to them.**
 - **Vanilla Factions Expanded - Classical**: a save made during a scorpion raid loads with the raid working (temporary).
 - **Nice Research Tab**: a blank entry can no longer stop the research tab opening (temporary).
+- **Apex Mechanoids**: its search for a mech's repair station looks at the repair stations, not at every building on the map, so a big
+  base with many mechs runs a little faster (temporary).
 - **Vehicle Framework**: fires a vehicle could never put out are put out, repairs and upgrades show a progress bar, and a vehicle
   saved mid-burst keeps itself, its crew and its cargo (temporary). **With Vanilla Expanded Framework**, a caravan with vehicles
   can't found an outpost and lose them.

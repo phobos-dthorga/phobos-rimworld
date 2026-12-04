@@ -1225,7 +1225,7 @@ colony's heart.
 1. **Research over-the-horizon radar** (4,000 points), after long-range radar and HF radio.
 2. **Send a caravan to the place, stop it there and press Found a radar site.** Open land only. The window says what every stage takes before you pay.
 3. **Leave people there to build**, as a halted caravan or an outpost on the tile. Each of the three stages is about 2 days' work for three people, and the last two need **Construction 6**. Bring more with **Hand over materials**.
-4. **Bring electricity**: packed **radioisotope generators**, with **Set up a generator**. Ours and Rimatomics' will do.
+4. **Bring electricity**: packed **radioisotope generators**, with **Set up a generator**. Ours and Rimatomics' will do. Or lay a **[power line](power-lines.md)** from home: 3,600 W over 10 tiles loses about a fifteenth of it.
 5. **Give the receiver a way home**, if it has none (below), and have a working **radar console** at home.
 
 | | The sender | The receiver |

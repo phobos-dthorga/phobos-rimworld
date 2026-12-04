@@ -58,7 +58,10 @@ its defaults.
 - **Settings that change Defs** are read by XML patches through `PatchFlags` (`PatchOperationPhobosFlag`), and take effect at the
   next start. A **switched patch** (`SwitchedPatch`) goes in and comes out with its setting while the game runs, so a busy method
   costs nothing until asked for (first used for rain soaking the fields). `CompLookupLock` is one, on by default: it takes the lock out of
-  the game's lookup of a thing's comps, for every mod ([performance savings](../performance-savings.md)).
+  the game's lookup of a thing's comps, for every mod, and spares the search for a comp class nothing is built on
+  ([performance savings](../performance-savings.md)).
+- **`RememberedPart`** finds a map's or a game's component once and keeps it, for questions asked each step or shot. The game's own
+  `GetComponent` walks every mod's. A service's `For(map)` goes through it.
 - **`SettingsImport`** carries a player's settings across a move of folder or Mod class, once, while the mod has no file of its
   own yet (the seven-to-one merges of 7 Nov 2026 used it).
 - **`DisplayMode`**: Plain, Operator or Engineer: the same reason at every depth; Plain never shows a decibel or a percentage.
@@ -210,6 +213,9 @@ a save does not hold, for phobos-modkit's mood report. It runs while the game wr
 - **`WorldPlaces`** names places in the player's words ("near Amber Anchorage", else the biome) and real distances (a tile about
   30 km, the owner's figure); **`WorldSeasons`** says when snow comes or lifts at a tile; **`BiomeGround`** reads a tile's typical
   terrain from the game's Defs; **`TileAir`** gives a tile's height above the sea.
+- **Power lines** (0.455.0, `PowerLines/`, [the record](../remote-power.md)): `WorldComponent_PhobosPowerLines` holds the stretches, the caravans at work and the
+  towns' contracts, and settles who gets what (`PowerFlowRule`, game-free) when something changed and once a game hour. **`CaravanTravel`** answers whether a
+  caravan or a convoy stands or travels, and sends either on.
 - **`ItemFinder`** finds a tool a job needs, on the map or aboard a caravan; **`PackedThings`** lets a list of supplies name a
   building that packs up, found packed in storage or cargo. **`PawnGear`** (0.381.0) lists a comp's kind on what a pawn wears, then
   carries in their inventory (where a Combat Extended loadout puts kit), and names who carries a thing; **`PawnCommands`** adds a
@@ -292,6 +298,7 @@ All under `src/PhobosFramework/` unless named.
 | `FrameworkMod.cs` | `FrameworkSettings`, the load line, the settings pages |
 | `UI/SettingsBook.cs`, `SettingsImport.cs`, `DisplayMode.cs` | Books, pages, `SettingsList`, `SettingsBookMod`; settings moves; display depth |
 | `Patching/PatchFlags.cs`, `Patching/SwitchedPatch.cs`, `Patching/CompLookupLock.cs` | Settings read by XML patches; a patch a setting puts in and takes out; the game's comp lookup without its lock |
+| `Rules/UnextendedRule.cs`, `Persistence/RememberedPart.cs` | Which classes nothing is built on; a component found once |
 | `Logging/Logs.cs`, `HostLog.cs`, `GameLogKeeper.cs`, `ErrorNotes.cs` | The logger's host, our category, the keeper, error notes |
 | `Rules/GameLogRules.cs`, `Rules/ErrorAttributionRule.cs` | The revive cap; reading a trace for our code |
 | `LoadReport.cs`, `UI/UiGuard.cs` | The load line; the screen guard |

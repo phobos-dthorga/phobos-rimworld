@@ -4,7 +4,7 @@
 channels; rows 850 to 852) and slice B in Radio 0.87.0 with Framework 0.389.0 (the station battery, both chemistries, its two settings,
 off-grid solar; rows 854 to 858) and slice C in Radio 0.88.0 (80, 15 and 10 m, seven dipoles, fan wires; rows 859 and 860) and slice D in
 Radio 0.89.0 with Framework 0.391.0 (digital, the all-mode desk, the beacon monitor, RF in the shack, the operator's ear; rows 861 to 866)
-and slice E in Radio 0.97.0 (the trap vertical, the long wire, the tuner and SWR meter; rows 880 to 882) and slice F in Radio 0.109.0
+and slice E in Radio 0.97.0 (the trap vertical, the long wire, the tuner and SWR meter; rows 880, 1723 and 1724) and slice F in Radio 0.109.0
 (the Yagi beam and its rotator; rows 893 and 894) and slice G in Radio 0.110.0 (TVI and its setting; row 895): every slice built, none
 tested in game. The owner chose every piece by card on 30 Nov 2026 ("I want to make some
 upgrades for the HF station! If anything beneficial happens to come out for all the other stations too, then more the merrier"); the

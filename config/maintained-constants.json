@@ -154,7 +154,7 @@
     "PhobosPatches.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.56.0",
+      "value": "0.57.0",
       "description": "D'thorga Patches's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -282,6 +282,14 @@
           "pattern": "\\bModVersion\\s*=\\s*\"(?P<value>[0-9.]+)\""
         },
         {
+          "path": "src/PhobosPatches.ApexMechanoids/PhobosPatches.ApexMechanoids.csproj",
+          "pattern": "<Version>(?P<value>[0-9.]+)</Version>"
+        },
+        {
+          "path": "src/PhobosPatches.ApexMechanoids/ApexMechanoidsPatchesMod.cs",
+          "pattern": "\\bModVersion\\s*=\\s*\"(?P<value>[0-9.]+)\""
+        },
+        {
           "path": "docs/README.md",
           "pattern": "\\| \\*\\*D'thorga\\ Patches\\*\\* \\| (?P<value>[0-9.]+) \\|"
         },
@@ -302,7 +310,7 @@
     "PhobosRadioFramework.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.205.0",
+      "value": "0.206.0",
       "description": "D'thorga Radio Framework's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {

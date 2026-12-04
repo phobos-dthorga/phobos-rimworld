@@ -63,9 +63,6 @@ public static class VehicleRadios
         var radarAircraft = new AircraftRadarTargets();
         RadarTargets.Register((IRadarTargetSource)radarAircraft);
         RadarTargets.Register((IMapRadarTargetSource)radarAircraft);
-        // Radio 0.200.0 (OH12): a convoy halted at a radar site: its crews sit in its vehicles.
-        RadarSites.Aboard = static caravan => caravan is VehicleCaravan convoy ? convoy.VehiclesListForReading.SelectMany(static vehicle => vehicle.AllPawnsAboard) : Enumerable.Empty<Pawn>();
-        RadarSites.Driving = VehicleMotion.Moving;
         // Radio 0.79.0 (RD5): D'thorga Framework's jam fields as radars meet them; the radius is the field's radar reach (a jet's share of its
         // pods on radar already counted, EW4).
         RadarTargets.RegisterJammers(map => JamFields.On(map).Where(f => f.radius > 0f)

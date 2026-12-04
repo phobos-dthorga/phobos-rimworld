@@ -32,6 +32,40 @@ The mechanic another faction sends can come to a convoy on the road. Not yet tes
 
 - **What other factions send has a page of its own**, with a whole example of a task: docs/modding/dispatches.md. A PhobosCarrierDef can go to the road.
 
+## [0.455.1] - 2026-12-05 - Draft
+
+Part of the work on the constant lag in a big colony. Nothing in play changes but the time it takes. Not yet tested in game (rows 1701 and 1702 of the test pass). **No setting is new**: **Quicker checks of what things can do** (General page, **Performance**, on as before) now does more.
+
+### Changed
+
+- **Quicker checks of what things can do: a "no" no longer looks through everything a thing has**, for each feature that no mod builds on. In the owner's list of mods that is about nine in ten of the features there are, though not some of the busiest, such as power and switches, which other mods do build on. Those are asked about as before. The answers are the same for every mod.
+- **Our own questions about a map are answered at once**: whether it has fallout, a room's gases, the lines for protective gear, the wind, the wetness of the ground, and who is visiting a vehicle. Each used to look through every mod's list for the map, each time.
+
+### For modders
+
+- **RememberedPart** (Phobos.Framework.Persistence): its Of, given a map or a game, finds your own MapComponent or GameComponent once and remembers it, safely from any thread.
+- A dev action, **Framework: check the quicker comp lookups**, goes through every thing on every map and says in the log whether any would be answered otherwise than by the game.
+
+## [0.455.0] - 2026-12-05 - Draft
+
+Power lines across the world map: the first of two parts, on the owner's word. Every price, time, distance and chance is authored by the agent, for the owner to revise. Not yet tested in game (rows 1661 to 1677 of the test pass). **One setting is new**: **Power lines wear, and storms bring them down** (General page, under **Power lines**), on to start.
+
+### Added
+
+- **The line transformer**: a building of 2 by 2, after Batteries. It sends your home's power out along a line, or takes in what arrives. You set how much, and whether your home comes first when its batteries run low.
+- **Lines you plan and then lay.** Choose where a line should go, from a transformer, a home or a caravan: the route is drawn, with what it takes, what would arrive, and whose land it passes. A caravan with the steel, on foot or in vehicles, then lays it by itself, tile after tile, and can stop and go on later.
+- **Two kinds of wire, with the real loss.** Steel wire is cheap. Aluminium takes twice the metal and loses a quarter as much. Little power goes very far; much power does not.
+- **What a line may feed**: another home of yours, a far place such as the Radio Framework's radar sites, and other factions' towns.
+- **Towns pay by the day**, for what arrives. Agree on how much with a visit, by a radio that reaches them, or at a comms console. The silver adds up with them until a caravan fetches it, or they send it. **They come to rely on it**: cut off without notice, they are angry, and the more so the longer they have had it.
+- **Asking first.** A line within 3 tiles of a neutral town wants its leave, for some silver. Built without a word, it costs 8 goodwill, once. Allies mind nothing.
+- **Lines wear, and come down**, with a setting. Seldom while new, sooner with age, rain and trees. A caravan mends a fallen piece, or goes over a line to make it as good as new. Lines can be taken down again for 60% of their metal.
+- **A window for all of it**: what goes into each line, what is lost, every home's transformer, the towns that buy and those that would. An alert names a line that is down and a town in the dark.
+- **Four dev actions** to try it quickly.
+
+### For modders
+
+- **Your own far places can take power from a line**, and another wire is a few lines of XML. Whether a caravan stands or travels, and sending it on, is asked in one place for caravans on foot and convoys alike. See docs/framework-modding.md.
+
 ## [0.454.0] - 2026-12-05 - Draft
 
 A faction can send a mechanic to something of yours that is stuck. Not yet tested in game (rows 1619 and 1626 to 1637 of the test pass). **One setting is new**: **A mechanic may land and work beside it** (General page, under **Other factions can be asked to help with a breakdown**), on to start.

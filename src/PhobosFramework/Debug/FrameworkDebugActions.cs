@@ -29,6 +29,10 @@ public static class FrameworkDebugActions
     [DebugAction(DebugCategory.Name, "Framework: list every parts bill", allowedGameStates = AllowedGameStates.Entry | AllowedGameStates.Playing)]
     public static void ListPartsBills() => Log.Message(FrameworkMod.LogPrefix + " " + Bills.PartsBills.Report());
 
+    /// <summary>Looks through every thing on every map for one the quicker comp lookups would answer wrongly, and says so in the log. Reads only.</summary>
+    [DebugAction(DebugCategory.Name, "Framework: check the quicker comp lookups", allowedGameStates = AllowedGameStates.Playing)]
+    public static void CheckCompLookups() => Log.Message(FrameworkMod.LogPrefix + " " + Patching.CompLookupLock.Check());
+
     /// <summary>Click a cell on the map: logs every gas there (the game's and other mods' kinds by density, the framework's own by
     /// room) and how enclosed the cell is. Reads only.</summary>
     [DebugAction(DebugCategory.Name, "Framework: log gases at cell", actionType = DebugActionType.ToolMap, allowedGameStates = AllowedGameStates.PlayingOnMap)]

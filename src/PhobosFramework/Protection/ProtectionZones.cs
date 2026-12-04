@@ -49,21 +49,9 @@ public sealed class ProtectionZones : MapComponent
     {
     }
 
-    static Map? lastMap;
-    static ProtectionZones? last;
-
-    /// <summary>The map's component. The game's allowed-area check calls this very often, and finding a component walks the map's
-    /// list, so the last answer is kept: almost every call asks about the map in view.</summary>
-    public static ProtectionZones? For(Map? map)
-    {
-        if (map == null) return null;
-        if (map != lastMap)
-        {
-            last = map.GetComponent<ProtectionZones>();
-            lastMap = map;
-        }
-        return last;
-    }
+    /// <summary>The map's component. The game's allowed-area check calls this very often, from its path-finding threads too, so it is
+    /// remembered for each map.</summary>
+    public static ProtectionZones? For(Map? map) => Persistence.RememberedPart.Of<ProtectionZones>(map);
 
     /// <summary>Whether this map has any line at all; every per-step check starts here, so a map without one costs a field read.</summary>
     public bool Active => anyPainted || points.Count > 0;
