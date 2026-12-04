@@ -15,13 +15,18 @@ still actively implementing new features."** New pictures go in where they help 
 python scripts/art-run.py night .local/art/night-24.json --stop-at HH:MM
 ```
 
-That plan holds two requests, heroes first. Its dry run passed: **96 pictures, about 20 minutes** by night 18's times (7 s a schnell
-picture, 20 s a Z-Image one; agent's estimate).
+That plan holds four requests, in this order. Its dry run passed: **176 pictures and 6 sounds, about three and a half hours** by earlier
+nights' times (7 s a schnell picture, 20 s a Z-Image one, 2.6 min an icon; agent's estimate). The scenes are done in the first half hour.
 
-| Request (`assets/phobos-previews/requests/`) | Pictures | What for |
+| Request | Tries | What for |
 | --- | --- | --- |
-| `night-24-heroes.json` | 24 | Chemistry and Weather, two wordings each. Both have a preview today, drawn by script from the mod's own sprites; every other mod has a painted scene |
-| `night-24-docs.json` | 72 | Twelve scenes for the guide, below |
+| `assets/phobos-previews/requests/night-24-heroes.json` | 36 | Chemistry, Weather and Radio, two wordings each. Chemistry's and Weather's previews are drawn by script from the mod's own sprites; every other mod has a painted scene. **Radio** (the owner's yes, 5 Dec 2026) is the darkest of the set, and keeps its picture unless the owner picks a new one |
+| `assets/phobos-previews/requests/night-24-docs.json` | 72 | Twelve scenes for the guide, below |
+| `assets/phobos-sounds/requests/night-24-sounds.json` | 6 | The hydraulic pump (S110) and the turbocharger (S114), in new wordings: night 12's tries were turned down |
+| `assets/phobos-radio/requests/night-24-icons.json` | 68 | Seventeen icons that borrow another picture today, four tries each: ten kinds of letter in the mail window, six telescope achievements, and the tanker's button that sells to a town |
+
+**The sounds and icons are the agent's addition**, to use the rest of a night the owner said would not be filled (5 Dec 2026). Take either
+step out of the plan to leave it. The power lines' buttons were looked at and left: they are drawn by script and read clearly.
 
 **Agent's choices, for the owner to revise:** the recipe is night 18's (six tries a wording: Flux.1-schnell four, Z-Image two; 1280 x
 720; words added later by script). Seeds 2 and 4 of schnell are left out, because they painted torn paper edges and false signatures
@@ -45,11 +50,13 @@ that night. Scenes are worded by plain shapes, not machine names (`assets/AGENTS
 ## After the run
 
 1. Contact sheets, then every scene offered on D'thorga Companion's Picks page, as night 18's were.
+   The icons go through the background masks and `review_cards.py sprites`, and the sounds through `sound_review.py --offer`.
 2. The picks are titled with `scripts/art/make_preview.py` and shipped with their records, as
-   `assets/phobos-previews/ship_night18_scenes.py` did. The two heroes replace `About/Preview.png` (a fix version of each mod), and the
+   `assets/phobos-previews/ship_night18_scenes.py` did. The picked heroes replace `About/Preview.png` (a fix version of each mod), and the
    guide's alt texts and the records of the drawn previews change with them.
 3. Every try goes to the art branches.
-4. **The writing begins.**
+4. The house style model's pick rate is counted again (`python scripts/art/lora_experiment.py tally`).
+5. **The writing begins.**
 
 ## What the writing should look at
 

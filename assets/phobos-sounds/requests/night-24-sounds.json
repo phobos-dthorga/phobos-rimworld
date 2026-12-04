@@ -1,0 +1,34 @@
+[
+  {
+    "name": "n24-hydraulic-pump",
+    "engine": "sa3-sfx",
+    "seconds": 10,
+    "seeds": [
+      241,
+      242,
+      243
+    ],
+    "loop": true,
+    "prompt": "A hydraulic power unit working under load in a machine shop: a deep, smooth, steady growl of gears turning in oil, with a soft rush of oil through a hose. Low pitched, even and unbroken, no beeps, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+    "art_plan": {
+      "why": "S110, the hydraulic pump: night 12's two tries, worded as a high whine, were turned down (23 Nov 2026), so this one is a low growl. Candidates only, 5 Dec 2026: nothing is wired until the owner picks",
+      "sound": "S110"
+    }
+  },
+  {
+    "name": "n24-turbo-rush",
+    "engine": "sa3-sfx",
+    "seconds": 10,
+    "seeds": [
+      241,
+      242,
+      243
+    ],
+    "loop": true,
+    "prompt": "The soft, breathy rush of air being drawn fast into a large truck engine through a pipe, a gentle steady blowing with only a faint airy note in it. Low pitched, even and unbroken, no beeps, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+    "art_plan": {
+      "why": "S114, the turbocharger over the engine: night 12's two tries, worded as a high whistle, were turned down with a dip at the seam (23 Nov 2026), so this one is a rush of air. Candidates only, 5 Dec 2026: nothing is wired until the owner picks",
+      "sound": "S114"
+    }
+  }
+]

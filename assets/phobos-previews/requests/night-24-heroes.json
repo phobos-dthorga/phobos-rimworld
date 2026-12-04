@@ -134,5 +134,73 @@
       "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
       "why": "the second wording for the same place: looking inside a machine, which is what the mod is about"
     }
+  },
+  {
+    "name": "hero-radio-hilltop",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: A lit wooden cabin on a hilltop under a glowing orange sunset, and through its big window a person with headphones talks into a table microphone at a desk of radio sets with amber lamps. Beside the cabin a tall steel lattice tower carries long thin rods and two small round dishes, dark against the bright sky, and a valley with a few far lights lies behind. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "mods/PhobosRadioFramework/About/Preview.png, then docs/player-guide/radio.md",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "the owner, 5 Dec 2026: new tries for the Radio hero, the darkest of the set. The picture it has now stays unless the owner picks one of these"
+    }
+  },
+  {
+    "name": "hero-radio-hilltop-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: A lit wooden cabin on a hilltop under a glowing orange sunset, and through its big window a person with headphones talks into a table microphone at a desk of radio sets with amber lamps. Beside the cabin a tall steel lattice tower carries long thin rods and two small round dishes, dark against the bright sky, and a valley with a few far lights lies behind. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "mods/PhobosRadioFramework/About/Preview.png, then docs/player-guide/radio.md",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "the owner, 5 Dec 2026: new tries for the Radio hero, the darkest of the set. The picture it has now stays unless the owner picks one of these"
+    }
+  },
+  {
+    "name": "hero-radio-road",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: Close in front, a person in a worn parka with a warmly lit face holds a chunky hand-held radio with a short aerial to their mouth, beside an old work truck with a long whip aerial and its headlights on. Far off across a wide valley, under a bright orange and teal evening sky, a tall lattice mast with a red lamp stands by a small lit settlement. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "mods/PhobosRadioFramework/About/Preview.png, then docs/player-guide/radio.md",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "the owner, 5 Dec 2026: new tries for the Radio hero, the darkest of the set. The picture it has now stays unless the owner picks one of these; the second wording: two people in touch"
+    }
+  },
+  {
+    "name": "hero-radio-road-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: Close in front, a person in a worn parka with a warmly lit face holds a chunky hand-held radio with a short aerial to their mouth, beside an old work truck with a long whip aerial and its headlights on. Far off across a wide valley, under a bright orange and teal evening sky, a tall lattice mast with a red lamp stands by a small lit settlement. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "mods/PhobosRadioFramework/About/Preview.png, then docs/player-guide/radio.md",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "the owner, 5 Dec 2026: new tries for the Radio hero, the darkest of the set. The picture it has now stays unless the owner picks one of these; the second wording: two people in touch"
+    }
   }
 ]
