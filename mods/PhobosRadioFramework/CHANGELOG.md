@@ -2501,10 +2501,11 @@ A trap vertical, a long wire and an SWR meter (HF station upgrades, slice E)
   every HF band, on radials, so the HF station gets a real ground wave and a low angle for far places; 80 m costs it a little, and it
   hears the colony's noise a little more. Its picture is the owner's pick. Not yet tested in game: row 880.
 - **A long wire** with an automatic tuner on a post at its near end, fifteen cells to a pole: cheap, every band, a few decibels below a
-  dipole. Its tuner is the owner's pick. Row 881.
+  dipole. Its tuner is the owner's pick. Row 1723 (881 before 5 Dec 2026).
 - **The tuner and the SWR meter**: a multi-band antenna is not matched everywhere, and its cable then loses more (the mismatched-line
   loss); the HF station's own tuner matches up to 3:1, beyond which the reflected power is lost too, and a tuner at the antenna pays only
-  its own half decibel. The HF station's inspect text shows each antenna's SWR by band and what matches it. Row 882.
+  its own half decibel. The HF station's inspect text shows each antenna's SWR by band and what matches it. Row 1724 (882
+  before 5 Dec 2026).
 
 ## [0.96.0] - 2026-11-30 - Draft
 

@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import _modkit  # noqa: E402  (the shared tools' import path)
 
 _modkit.ensure()
-from phobos_modkit import testpass  # noqa: E402
+from phobos_modkit import products, testpass  # noqa: E402
 
 NOTE = re.compile(r'\bSeen\.Note\(\s*"([^"]+)"')
 ROW = re.compile(r'^\| (\w+) \|', re.M)
@@ -88,11 +88,19 @@ class TestEvidenceMapTests(unittest.TestCase):
         stale = sorted(k for k in self.map.get('shared', {}) if len(rows_of.get(k, ())) < 2)
         self.assertEqual([], stale, 'keys listed under "shared" that no longer stand for more than one row')
 
-    def test_every_mod_in_version_names_writes_notes(self):
+    def test_every_mod_that_writes_notes_has_its_name_in_the_rows(self):
         mods = set(re.findall(r'const string Mod = "([^"]+)"', ''.join(
             p.read_text(encoding='utf-8') for p in (ROOT / 'src').rglob('Seen.cs'))))
-        mods.add("D'thorga Framework")
-        self.assertEqual([], sorted(m for m in self.map.get('versionNames', {}) if m not in mods | {"D'thorga Factory Additions"}))
+        self.assertTrue(mods)
+        self.assertEqual([], sorted(mods - set(products.row_names(products.load(ROOT)))),
+                         'mods with no inRows in config/products.json: a sighting from before their row changed would not be told apart')
+
+    def test_no_two_rows_share_a_number(self):
+        rows = testpass.parse_rows((ROOT / 'docs' / 'development' / 'in-game-test-pass.md').read_text(encoding='utf-8'))
+        self.assertEqual([], testpass.row_problems(rows))
+
+    def test_the_map_names_each_row_once(self):
+        self.assertEqual([], testpass.repeated_evidence(ROOT))
 
 
 if __name__ == '__main__':
