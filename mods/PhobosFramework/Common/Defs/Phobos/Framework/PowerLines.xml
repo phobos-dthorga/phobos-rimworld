@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Power lines across the world map (Framework 0.450.0; docs/development/remote-power.md, RP1 to RP6; the owner's cards of 4 Dec 2026). One wire with the ground as the way back, as far farms in Australia
+       are fed: 12,700 volts, and steel wire of three strands of 2.75 mm at 11 ohms a kilometre (Olex, Aerial catalogue, galvanised steel conductor 3/2.75, 20 degrees C; read 5 Dec 2026). Every price, time,
+       chance and goodwill is authored. -->
+  <Phobos.Framework.PowerLines.PhobosPowerLineRulesDef>
+    <defName>PhobosFramework_PowerLineRules</defName>
+    <label>power line rules</label>
+    <volts>12700</volts>
+    <transformerWatts>
+      <li>500</li>
+      <li>1000</li>
+      <li>2000</li>
+      <li>3500</li>
+      <li>5000</li>
+      <li>7500</li>
+      <li>10000</li>
+      <li>15000</li>
+      <li>25000</li>
+    </transformerWatts>
+    <!-- Hours of one person of middling skill: three of them lay a stretch in about half a working day. -->
+    <layHours>18</layHours>
+    <mendHours>5</mendHours>
+    <tendHours>1.5</tendHours>
+    <takeDownHours>6</takeDownHours>
+    <mendCost><Steel>10</Steel></mendCost>
+    <takeDownReturns>0.6</takeDownReturns>
+    <tendAfterDays>5</tendAfterDays>
+    <!-- For a new stretch where a metre of rain falls in a year: a line of 20 falls about once in two years, sooner with age, rain and trees. -->
+    <fallChancePerDay>0.0004</fallChancePerDay>
+    <!-- Near a town (the owner's card: within about 3 tiles, free from an ally, some silver from a neutral town). -->
+    <townTiles>3</townTiles>
+    <leaveSilverPerTile>15</leaveSilverPerTile>
+    <leaveLeastSilver>50</leaveLeastSilver>
+    <crossedGoodwill>-8</crossedGoodwill>
+    <!-- Towns that buy power. -->
+    <leastTech>Industrial</leastTech>
+    <wattsPerPerson>12</wattsPerPerson>
+    <leastWatts>1000</leastWatts>
+    <mostWatts>20000</mostWatts>
+    <silverPerKilowattDay>8</silverPerKilowattDay>
+    <allyPays>1.25</allyPays>
+    <noticeDays>5</noticeDays>
+    <darkHours>12</darkHours>
+    <darkHoursFallen>72</darkHoursFallen>
+    <darkDaysToEnd>8</darkDaysToEnd>
+    <angerFirst>6</angerFirst>
+    <angerDaysForOneMore>10</angerDaysForOneMore>
+    <angerMost>20</angerMost>
+    <lapseDays>60</lapseDays>
+    <sendDays>15</sendDays>
+    <sendLeastSilver>100</sendLeastSilver>
+    <thanksGoodwill>2</thanksGoodwill>
+  </Phobos.Framework.PowerLines.PhobosPowerLineRulesDef>
+
+  <Phobos.Framework.PowerLines.PhobosPowerWireDef>
+    <defName>PhobosFramework_PowerWireSteel</defName>
+    <label>steel wire</label>
+    <description>Three strands of galvanised steel. Cheap and strong, and it loses more than any other.</description>
+    <order>0</order>
+    <ohmsPerKilometre>11</ohmsPerKilometre>
+    <cost><Steel>50</Steel></cost>
+    <partCost><ComponentIndustrial>1</ComponentIndustrial></partCost>
+    <partEvery>5</partEvery>
+  </Phobos.Framework.PowerLines.PhobosPowerWireDef>
+
+  <!-- Aluminium over a steel heart. The game has no aluminium: its price is counted in steel. A quarter of the steel wire's resistance is authored (the owner's card); real ones range from a half to a tenth. -->
+  <Phobos.Framework.PowerLines.PhobosPowerWireDef>
+    <defName>PhobosFramework_PowerWireAluminium</defName>
+    <label>aluminium wire</label>
+    <description>Aluminium strands round a heart of steel. It takes twice as much metal and loses a quarter as much.</description>
+    <order>10</order>
+    <ohmsPerKilometre>2.75</ohmsPerKilometre>
+    <cost><Steel>100</Steel></cost>
+    <partCost><ComponentIndustrial>1</ComponentIndustrial></partCost>
+    <partEvery>5</partEvery>
+  </Phobos.Framework.PowerLines.PhobosPowerWireDef>
+
+  <HistoryEventDef>
+    <defName>PhobosFramework_PowerLineCrossed</defName>
+    <label>power line built nearby without asking</label>
+  </HistoryEventDef>
+  <HistoryEventDef>
+    <defName>PhobosFramework_PowerCutOff</defName>
+    <label>power cut off without notice</label>
+  </HistoryEventDef>
+  <HistoryEventDef>
+    <defName>PhobosFramework_PowerSteady</defName>
+    <label>steady power supplied</label>
+  </HistoryEventDef>
+
+  <!-- A line's end at home. basePowerConsumption is below 0 so that the game counts a home's net as having a source where this is its only one; what it draws or gives is set by the line. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosFramework_LineTransformer</defName>
+    <label>line transformer</label>
+    <description>The end of a power line at home. It stands where wire comes in from across the country, and either sends your power out along it or takes in what arrives.\n\nPlan a line from it on the world map, and send a caravan with steel to lay it. Lines feed your other homes, far places of yours, and towns that pay for power.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Phobos/Framework/PowerLines/LineTransformer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+      <damageData><rect>(0.15,0.15,1.7,1.7)</rect></damageData>
+    </graphicData>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <canOverlapZones>false</canOverlapZones>
+    <rotatable>false</rotatable>
+    <size>(2,2)</size>
+    <leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
+    <designationCategory>PhobosDthorga</designationCategory>
+    <uiOrder>2060</uiOrder>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsPower</li></thingCategories>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>6000</WorkToBuild>
+      <Mass>180</Mass>
+      <Flammability>0.4</Flammability>
+      <Beauty>-12</Beauty>
+    </statBases>
+    <costList><Steel>150</Steel><ComponentIndustrial>3</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <researchPrerequisites><li>Batteries</li></researchPrerequisites>
+    <building><destroySound>BuildingDestroyed_Metal_Medium</destroySound></building>
+    <constructEffect>ConstructMetal</constructEffect>
+    <comps>
+      <li Class="Phobos.Framework.PowerLines.CompProperties_PhobosTransformer">
+        <basePowerConsumption>-1</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+        <shortCircuitInRain>false</shortCircuitInRain>
+        <showPowerNeededIfOff>false</showPowerNeededIfOff>
+      </li>
+      <li Class="CompProperties_Breakdownable" />
+    </comps>
+  </ThingDef>
+</Defs>

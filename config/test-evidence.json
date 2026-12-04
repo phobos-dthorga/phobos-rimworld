@@ -3,6 +3,18 @@
   "doc": "docs/development/in-game-test-pass.md",
   "game": "rimworld",
   "rows": {
+    "1661": [{"key": "framework.power-line", "variant": "planned"}],
+    "1662": [{"key": "framework.power-line", "variant": "Lay"}],
+    "1664": {"parts": {"agreed": [{"key": "framework.power-contract", "variant": "agreed"}], "it arrives": [{"key": "framework.power-contract", "variant": "started"}], "it is carried": [{"key": "framework.power-line", "variant": "carries", "expect": {"sent": "> 0", "arrives": "> 0"}}]}},
+    "1666": [{"key": "framework.power-contract", "variant": "paid"}],
+    "1667": [{"key": "framework.power-contract", "variant": "cut off"}],
+    "1668": [{"key": "framework.power-contract", "variant": "ended"}],
+    "1669": {"parts": {"it falls": [{"key": "framework.power-line", "variant": "fell"}], "mended": [{"key": "framework.power-line", "variant": "Mend"}]}},
+    "1670": [{"key": "framework.power-line", "variant": "home first"}],
+    "1671": {"parts": {"asked": [{"key": "framework.power-line", "variant": "leave"}], "not asked": [{"key": "framework.power-line", "variant": "crossed"}]}},
+    "1672": [{"key": "radio.radar-site", "variant": "line"}],
+    "1673": [{"key": "framework.power-line", "variant": "home to home"}],
+    "1675": {"parts": {"gone over": [{"key": "framework.power-line", "variant": "Tend"}], "taken down": [{"key": "framework.power-line", "variant": "TakeDown"}]}},
     "1297": [{"key": "radio.beacon", "variant": "convoy"}],
     "1298": {"parts": {
       "on foot": [{"key": "radio.beacon", "variant": "foot"}],

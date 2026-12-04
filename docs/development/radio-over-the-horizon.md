@@ -200,7 +200,7 @@ The handbook's HF radar equation [H] is used as it stands:
 - **Together:** 1,700 steel, 76 components and 10 advanced, in six stages. The steel alone is 850 kg, so it asks for a lorry or a long string of pack animals.
 - **Research:** `Over-the-horizon radar`, 4,000 points, after the long-range radar (3,000) and HF.
 - **Service:** 2 components a site, for a relay mast's 1.
-- **Electricity:** radioisotope generators carried there [O]: 1,000 to 3,600 W for the sender, 500 W for the receiver [A]. A receiving site of the American kind has a 500 kVA supply [FR], so this is a simplification. [Power lines](remote-power.md) are designed as another way.
+- **Electricity:** radioisotope generators carried there [O]: 1,000 to 3,600 W for the sender, 500 W for the receiver [A]. A receiving site of the American kind has a 500 kVA supply [FR], so this is a simplification. [Power lines](remote-power.md) are another way, since Radio 0.203.0.
 
 ### Cost in play
 
@@ -276,7 +276,7 @@ It is to be measured with `scripts/perf.py` before it is called cheap. That asks
 
 ### Found while building
 
-- **A convoy's crew is not counted as being in its caravan**: they sit in the vehicles. `RadarSites.Aboard` asks the vehicles for them.
+- **A convoy's crew is not counted as being in its caravan**: they sit in the vehicles. `RadarSites.Aboard` asked the vehicles for them; since Framework 0.450.0 `CaravanHands.All` does, for everything.
 - **A day of a red flashing alert** would have been the price of a day's warning. Hence the second, ordinary alert.
 
 ## Slice 3 as built

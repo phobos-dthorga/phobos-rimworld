@@ -29,15 +29,6 @@ public static class RadarSites
 
     public static IEnumerable<Thing> Carried(Caravan caravan, ThingDef what) => CaravanInventoryUtility.AllInventoryItems(caravan).Where(thing => thing.def == what);
 
-    /// <summary>Who rides in a caravan's vehicles, and whether its vehicles are driving: the vehicles tie-in says so, as the game's own caravan knows neither.</summary>
-    public static Func<Caravan, IEnumerable<Pawn>>? Aboard;
-    public static Func<Caravan, bool>? Driving;
-
-    public static bool Halted(Caravan caravan) => caravan.pather is not { MovingNow: true } && Driving?.Invoke(caravan) != true;
-
-    /// <summary>Everybody with a caravan who can be put to work, on foot or in a vehicle.</summary>
-    public static IEnumerable<Pawn> Hands(Caravan caravan) => (Aboard is { } aboard ? caravan.PawnsListForReading.Concat(aboard(caravan)) : caravan.PawnsListForReading).Where(CaravanHands.CanWork).Distinct();
-
     static string Count(float tiles) => tiles.ToString("0.#");
 
     // ---- Founding ----
@@ -47,7 +38,7 @@ public static class RadarSites
     {
         var site = kind.GetModExtension<PhobosRadarSiteExtension>();
         if (site.research is { IsFinished: false } research) return "PhobosRadarSite_Research".Translate(research.LabelCap.Named("PROJECT")).Resolve();
-        if (!Halted(caravan)) return "PhobosRadarSite_Moving".Translate().Resolve();
+        if (!CaravanTravel.Halted(caravan)) return "PhobosRadarSite_Moving".Translate().Resolve();
         if (TileRefusal(caravan.Tile) is { } why) return why;
         RadarSiteStage first = site.stages[0];
         return first.cost.Any(cost => Stacks.Count(Carried(caravan, cost.thingDef)) < cost.count) ? "PhobosRadarSite_Short".Translate(CostText(first).Named("COST")).Resolve() : null;

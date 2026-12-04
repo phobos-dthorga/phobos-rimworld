@@ -10,7 +10,7 @@
   <PhobosRadarSite_FoundSide>It will look {SIDE}, for good ({SEEN}). It sees nothing nearer than its near edge, so it watches over a home best from well behind it.</PhobosRadarSite_FoundSide>
   <PhobosRadarSite_FoundStages>It is built in stages by whoever stays here, a caravan or an outpost. The first is paid for now.</PhobosRadarSite_FoundStages>
   <PhobosRadarSite_FoundStage>{STAGE}: {COST}; {DAYS} days' work for one person; construction {SKILL} or better</PhobosRadarSite_FoundStage>
-  <PhobosRadarSite_FoundPower>Then it needs electricity: at least {LEAST} W, and {FULL} W to be at its best. Radioisotope generators are brought packed.</PhobosRadarSite_FoundPower>
+  <PhobosRadarSite_FoundPower>Then it needs electricity: at least {LEAST} W, and {FULL} W to be at its best. Radioisotope generators are brought packed, or a power line brings it from home.</PhobosRadarSite_FoundPower>
   <PhobosRadarSite_FoundApart>The other half must stand {LEAST} to {MOST} tiles away.</PhobosRadarSite_FoundApart>
   <PhobosRadarSite_TooNear>{OTHER} stands {TILES} tiles away: too near. The two work together only {LEAST} to {MOST} tiles apart.</PhobosRadarSite_TooNear>
   <PhobosRadarSite_TooFar>{OTHER} stands {TILES} tiles away: too far. The two work together only {LEAST} to {MOST} tiles apart.</PhobosRadarSite_TooFar>
@@ -51,6 +51,7 @@
   <!-- How it stands. -->
   <PhobosRadarSite_WornOut>Worn out: silent until a caravan services it.</PhobosRadarSite_WornOut>
   <PhobosRadarSite_NoPower>Too little electricity: {HAS} W. It needs {LEAST} W, and is at its best with {FULL} W.</PhobosRadarSite_NoPower>
+  <PhobosRadarSite_PowerLine>the power line</PhobosRadarSite_PowerLine>
   <PhobosRadarSite_Power>Electricity: {WATTS} W, from {FROM}</PhobosRadarSite_Power>
   <PhobosRadarSite_Kept>Kept by {COUNT}: what it sees is told apart sooner, and it does not wear.</PhobosRadarSite_Kept>
   <PhobosRadarSite_NoReceiver>Ready, but nobody listens: no receiver stands {LEAST} to {MOST} tiles away.</PhobosRadarSite_NoReceiver>

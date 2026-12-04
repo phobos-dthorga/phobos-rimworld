@@ -28,6 +28,7 @@
   <PhobosFramework_SectionGases>Gases</PhobosFramework_SectionGases>
   <PhobosFramework_SectionBuildCosts>What things are built from</PhobosFramework_SectionBuildCosts>
   <PhobosFramework_SectionTopUp>Topping up</PhobosFramework_SectionTopUp>
+  <PhobosFramework_SectionPowerLines>Power lines</PhobosFramework_SectionPowerLines>
   <PhobosFramework_SectionPlants>Machines with working parts</PhobosFramework_SectionPlants>
   <PhobosFramework_SectionMail>Mail</PhobosFramework_SectionMail>
   <PhobosFramework_SectionSound>Sound</PhobosFramework_SectionSound>

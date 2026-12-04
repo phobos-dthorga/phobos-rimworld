@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.PowerLines;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -45,6 +46,10 @@ public static class RadarFounderStartup
             if (def.worldObjectClass != null && typeof(Caravan).IsAssignableFrom(def.worldObjectClass) && !def.comps.Exists(static comp => comp is WorldObjectCompProperties_PhobosRadarFounder))
                 def.comps.Add(new WorldObjectCompProperties_PhobosRadarFounder());
         RadarTargets.Register(new TravellingPodTargets());
+        // Radio 0.203.0 (docs/development/remote-power.md): what a finished site would take from a power line, and talking to a town about one by radio.
+        PowerLinePlaces.Register(static place => place is WorldObject_PhobosRadarSite site ? site.WantsFromLine : 0f);
+        PowerTowns.RegisterCaller(static town => Find.Maps.Exists(map => map.IsPlayerHome && RadioDiplomacy.InReach(map).Any(link => link.Faction == town.Faction)));
+        PowerTowns.ConsoleCounts = static () => !RadioMod.Settings.consoleNeedsReach;
     }
 }
 

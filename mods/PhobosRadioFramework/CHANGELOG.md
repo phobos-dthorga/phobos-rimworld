@@ -24,6 +24,15 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.203.0] - 2026-12-05 - Draft
+
+The radar sites take power from a line. Needs D'thorga Framework 0.450.0. Not yet tested in game (row 1672 of the test pass). **No setting is new or changed.**
+
+### Added
+
+- **A power line from home can run the over-the-horizon radar's two sites.** Each takes what its own generators leave it short of its best, so the generators can go home again. The site says how much comes by the line.
+- **A town your radio reaches can be talked to about power and about a line near it**, with nobody sent there.
+
 ## [0.202.1] - 2026-12-05 - Draft
 
 A joke of the owner's. Not yet tested in game (row 1596 shows such letters). **No setting is new or changed.**
