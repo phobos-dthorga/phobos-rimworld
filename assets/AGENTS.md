@@ -46,6 +46,14 @@ standing rules for every picture and sound the mods ship or the tools generate. 
   the local night run. **A part that sits on a vehicle and stands alone is drawn alone on white and laid on by script** (owner's
   review, 22 Nov 2026: parts lifted out of an edited vehicle came out "scrubbed out" and dithered): the sprite exporter then gives
   clean edges.
+- **Word a local picture by its plain shapes, not the machine's name** (owner, 4 Dec 2026, asking that this be kept for every later
+  session). Say what is seen: outline, material, parts, colours, what is open or lit. "Locomotive's firebox door" gave a grey box with a
+  flame on top three times; "a wide black cast iron oven front with a tall arched opening, a heap of glowing coals, a heavy iron door
+  swung open on hinges" gave a firebox every time.
+- **Choose reference pictures for their style, never with a strong shape the subject does not have** (the same day): the failed tries
+  copied the round hitch and cab heater icons they were given. Both changes were made together, on one icon, so how much each helped is
+  not known. **When every try of a subject fails the same way, change the wording and the references, not only the seeds**; if that
+  fails too, it goes to the paid route.
 - **Draw the owner's picture cards with `python scripts/art/review_cards.py`** (owner's yes, 22 Nov 2026, after cards drawn by hand
   hid ragged edges): `sprites REQUEST.json` exports every attempt as it would ship and shows it at three times without smoothing and at
   actual size, on soil and stone; `overlays --vehicle Folder/Name --candidate LABEL=PATH` lays exported gear on the vehicle, tinted in

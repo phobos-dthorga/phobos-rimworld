@@ -52,7 +52,9 @@ The other routes weighed (Gemini, fal.ai, Midjourney and others, the view-angle 
 ## The steps, in order
 
 1. **Request.** The owner gives the brief, the go and, for a local run, a stop time. The agent writes a request file in
-   `assets/<set>/requests/`: engine, prompt (the camera instruction first), size, seeds, and each reference with its role. Before a
+   `assets/<set>/requests/`: engine, prompt (the camera instruction first), size, seeds, and each reference with its role. **A local
+   picture is worded by its plain shapes, not the machine's name**, with references that lend no wrong shape
+   ([the art and sound rules](../../assets/AGENTS.md)). Before a
    vehicle's first picture, its size is measured against the biggest comparable vehicle and generated at 1.5 times or more
    ([the art and sound rules](../../assets/AGENTS.md)); one pilot picture comes before a family.
 2. **Generate with `scripts/art-run.py`.** `python scripts/art-run.py generate <requests.json> --stop-at HH:MM`, or
