@@ -1,6 +1,7 @@
 # A living region (4 Dec 2026)
 
-**Status (4 Dec 2026):** design only. **Nothing is built.** Each slice waits for the owner's word. The owner wants this feel "eventually ... and soon".
+**Status (4 Dec 2026):** design only. **Nothing is built.** The owner's three answers are in (4 Dec 2026, [below](#the-owners-answers)), and **the towns of this record come first**, before the radio station. Each slice waits for the owner's word. The owner wants this
+feel "eventually ... and soon".
 
 **Where it came from:** while [the radio station](radio-broadcast-station.md) was being planned, the owner wrote: "I do wish to eventually setup something that works more in-tune with the games' own storytellers, so some towns might end up with VHF and UHF transceivers of their own but not HF, and other towns could have a totally
 different mix to that. Also, depending on what RADAR you have setup, you might start to notice some local aircraft traffic in your region, for example, or even crossfire of missiles between one faction who is enemies with another. That's the sort of feel I wish to eventually go with, and soon." And then: "I think once again, we are
@@ -12,10 +13,11 @@ approaching completely new territory." [O]
 
 - **The idea in one line** [A]: **you know the world only through what you have built to hear and see it.** A war is tracks crossing on your scope, then a town you used to talk to that does not answer.
 - **Each town would have radios of its own mix** [O]. Today every town of one kind has the same.
+- **Towns have a kind and a size already, in the owner's game** [O, C]: "metropolis", "large town", "modern village", "vicus". All of them come from one mod, Custom Base Framework. We read it where it is installed, and have sizes of our own where it is not.
+- **Towns change hands by default where a mod does that** [O], and keep their radio, their voices and your fans. **Wiped off the map is strictly off** [O] in anything of ours.
 - **The radar is ready for other factions' aircraft.** The sky is empty because nobody sends any.
 - **Missiles between factions are there with the ballistic missile mod, but only in a nuclear war at its default settings**, which are the owner's today. So a small, ordinary crossfire would be new.
 - **Your storyteller sets the pace** [O]. Nothing here is a second storyteller.
-- **One thing starts switched off** [A]: towns that are lost for good in other factions' wars.
 - **A gotcha of our two scales**: in tiles, an air band radio hears aircraft **thirty times farther** than a radar sees them. [LR8](#b-traffic-in-the-air) says what to do about it.
 
 ## What exists today
@@ -39,7 +41,19 @@ approaching completely new territory." [O]
 - **It keeps its own time**, not the storyteller's: it looks once a day in peace and every hour in war, after 60 days, and only for a rich colony.
 - **Our radar already takes in every other faction's missile**, and tells that mod what it sees, so its own "missile passing by" alert should work from our radar too. Not seen in game.
 
-**RimPacts** keeps a list of which factions are at war with which, and lets them take towns from each other. Crossfire can follow its real wars. Without it, the game's own "hostile to each other" decides.
+**RimPacts**, read in its build of 16 Nov 2026, keeps a list of which factions are at war with which. Crossfire can follow its real wars. Without it, the game's own "hostile to each other" decides. Two things in how it ends a battle matter here:
+
+- **A town taken is the same town with another owner**: it calls the game's own `SetFaction` on it, and the town keeps its number. So everything we keep for a town by that number goes on.
+- **It also razes towns, by chance**, after some battles, and then the town is gone. Its settings have no switch for that that was found. [Decision 4](#the-choices-still-open) asks what we do about it.
+
+### Where "metropolis" and "vicus" come from [C]
+
+**One mod, Custom Base Framework** by Evil Eye Guy ([Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3813689040)), which builds the towns you visit. The owner thought they might be two mods, and half of that is right: it has plans of its own, and extra ones that load only beside other
+mods, which is why a label can end in "(VFE Classical)" or "(VFE Medieval 2)". It is kept up: updated 18 Nov 2026, and its author answered comments on 2 Dec 2026.
+
+- **Each town has a plan**, drawn by its faction and level from the town's own number. So it is the same every time, until the mod draws again because the faction's level no longer fits.
+- **The plan can be asked for without choosing it**: the part it puts on every settlement has a public method for the plan a town *would* get (`WorldObjectComp_Plan.VoraussichtlicherPlan`). The name is in the 1.7 build installed on 4 Dec 2026; its code was read in the build of late October.
+- **No plan says how many people live there.** They say how large the town is and how strong its garrison: from 300 points for a village to 3,000 for a metropolis. Our numbers of people go by its kind.
 
 ## The rows
 
@@ -49,9 +63,29 @@ approaching completely new territory." [O]
 | --- | --- | --- | --- | --- |
 | LR1 | **A town's kit is put together from parts** [O]: VHF, UHF, HF, air band, marine, satellite, a fast modem, listening only, or nothing. Its faction's level sets the odds; the coast, hills, distance from neighbours and its ideoligion lean on them [A]. **The same town gives the same answer in the same save.** A faction's kit named in XML still wins | **Lets** towns differ: the valley that only has VHF, the mountain town that lives by HF. **Stops** one HF station from reaching everybody. **Changes** what you build, and why. **Noticed by** every radio feature we have | Worked out once for each town, and kept. Not saved, but for what changed (LR3) | Low. A setting for how mixed: all alike as today, some, or very [A] |
 | LR2 | **You find out by listening.** A town's card fills in: "heard on VHF; never on HF; somebody there has a marine set". Friends and traders tell you too | **Lets** a watch at the radio discover something. **Stops** the player from reading the answer off a list. **Changes** the first season. **Noticed by** the operator | A few marks for each town, saved | None. An "all known" setting for those who do not care for it |
-| LR3 | **It changes, as a story** [A]. A storm takes a mast. A town buys an HF set after a trader came by. A raid silences one, and weeks later a weak signal is back | **Lets** the world have a history. **Changes** which friends you can reach. **Noticed by** your net: "nothing from Tarn Hollow since Friday" | One draw a day over all towns | Low: warned, and slow. [A choice](#the-choices) |
-| LR4 | **Sell, give or mend a town's radio.** Bring a set by caravan, or talk their own hands through it by radio | **Lets** you build the network you want, town by town. **Changes** what a relay or an HF set is worth in trade. **Noticed by** that town, for good | A trade or a job at the town, with what we have for [help by radio](radio-help-and-favours.md) | None |
+| LR3 | **It changes, as events** [O]. A storm takes a mast. A town buys an HF set after a trader came by. A raid silences one, and weeks later a weak signal is back | **Lets** the world have a history. **Changes** which friends you can reach. **Noticed by** your net: "nothing from Tarn Hollow since Friday" | One draw a day over all towns, until [the storyteller's beats](#d-in-tune-with-the-storyteller) take it over | Low: slow, and you are told. A setting for how often, with never among its steps |
+| LR4 | **And by what you do** [O]: sell, give or mend a town's radio. Bring a set by caravan, or talk their own hands through it by radio. **Even a medieval town can be given one**, and somebody there will learn to use it [A] | **Lets** you build the network you want, town by town. **Changes** what a relay or an HF set is worth in trade. **Noticed by** that town, for good | A trade or a job at the town, with what we have for [help by radio](radio-help-and-favours.md) | None |
+| LR28 | **A town's kind and size** [O, "We should absolutely take advantage of this, even as a soft-dependency"]. Read from Custom Base Framework where it is there; drawn by us from the faction's level where it is not. **It decides much**: how many people can listen, how many sets and how good, how soon something broken is mended, how many flights come and go. The table is [below](#how-many-people-live-there) | **Lets** "a metropolis" mean something on the radio. **Stops** every town from being the same size. **Changes** which town is worth a tall mast. **Noticed by** everything that asks about a town | One look for each town, kept, and taken again when its owner or its level changes. A small Def for each kind, so other mods' kinds can be added in XML | None |
+| LR29 | **Trade and gifts help a town along** [O, "Maybe trade or gifts can affect the outcome too?"]. Each town has **savings towards its next radio**. What you buy and sell there adds a little; a gift adds more; a raid on it takes some. When there is enough, it buys what it lacks most. Its card shows it: "saving for an HF set, about half-way" [A]. A gift may be **given for a purpose**: "for the mast" | **Lets** a trading partner grow in a way you can hear. **Stops** gifts from being only a goodwill number. **Changes** which of two markets you go to. **Noticed by** the town, which calls you first on the new set | One figure for each town, added to when a trade or a gift ends | None. Your enemies' towns save too, by their own trade, slowly |
+| LR30 | **Towns that change hands** [O, by default where a mod does it]. The set, the people and your fans there stay. **The voice you knew is still there**, under new owners [A]: they may speak less freely, whisper at night, or be gone and a stranger answers. Who may call whom follows the new owner. A conqueror may take the good set home, jam you, or play their own programme | **Lets** a war far off reach your own evening. **Stops** a conquest from being a colour on a map. **Changes** friendships: do you still talk to them? **Noticed by** your operator, at the next call | We follow the game's own change of owner, so any mod that does it that way is followed. Where a mod takes a town away and puts another on the same tile, it is matched by tile and name [A] | Moderate: a friend may be lost to you. It is another mod's event, and you are told. A setting to follow it or not, **on** |
 | LR5 | **What is in use is never cut** [A]. In a save that has friends, regular calls, mail or research partners, a town keeps every band it is being reached on. Its mix is drawn around that | **Stops** an update from taking a friend away | A look at the saved links, once | None. **This is a condition, not an option** |
+
+#### How many people live there
+
+Every number is the agent's [A], for the owner to revise, and each town differs from it by up to a quarter either way, always by the same amount. **The kinds in the first column are Custom Base Framework's** [C]. "Garrison" is its own figure, and is why they stand in this order.
+
+| Kind of town | Garrison, points [C] | People [A] | What it tends to have on the air [A] |
+| --- | --- | --- | --- |
+| Modern village | 300 | 180 | One VHF set, or only a receiver |
+| Modern town | 1,800 | 900 | VHF, UHF, and perhaps a marine or an HF set |
+| Large town | 1,800 | 1,500 | VHF and UHF, usually HF, sometimes air band |
+| Metropolis | 3,000 | 4,000 | Nearly everything, and a station of its own |
+| Mountain city | 3,000 | 1,800 | HF before VHF: the hills are in the way |
+| Village, market town (Medieval 2) | 300, 900 | 120, 450 | Nothing, until somebody brings it |
+| Large market town, fortress city (Medieval 2) | 1,800, 3,000 | 1,200, 1,600 | Nothing, until somebody brings it |
+| Vicus, urbs (Classical) | 300, 1,800 | 150, 900 | Nothing, until somebody brings it |
+
+**Without that mod**, or for a town it does not build, each town is a village, a town, a large town or a city of its faction's level, drawn once from its number, with the same figures. So the sizes are there for every player, and the mod's own names where it is installed.
 
 #### Who asks the faction, and not the town
 
@@ -91,9 +125,9 @@ So **traffic has to pass near you to be seen**. Flights are drawn for the region
 | Row | What | Lets, stops, changes; who notices | Cost | Risk and setting |
 | --- | --- | --- | --- | --- |
 | LR11 | **Missiles and air strikes between enemies** [O]. You see the tracks: one goes up, one comes to meet it, one of them is gone | **Lets** a war nearby be watched. **Stops** peace on your map from meaning peace. **Changes** where you send a caravan this week. **Noticed by** the radar crew; everyone, if it is close enough to hear | Two or three light tracks for some minutes of play | Low to you. A setting, on |
-| LR12 | **Whose missiles they are.** With the missile mod, its own, when it fires them. Besides, small exchanges of **our own light tracks**, which never destroy a town and which only radar and radio notice [A] | **Stops** two wars being run side by side | A tie-in that reads, and one source of ours | [A choice](#the-choices) |
+| LR12 | **Whose missiles they are.** With the missile mod, its own, when it fires them. Besides, small exchanges of **our own light tracks**, which never destroy a town and which only radar and radio notice [A] | **Stops** two wars being run side by side | A tie-in that reads, and one source of ours | None. **Both, by [the owner's answer](#the-owners-answers)** |
 | LR13 | **Then the radio tells you what it meant.** A town goes silent. A plea for medicine. People on the road. A boast from the other side. Nobody tells you everything, and two of them do not agree | **Lets** the player piece it together. **Changes** goodwill on both sides by whom you help. **Noticed by** friends in both places | Letters and calls, with what we have | None |
-| LR14 | **A fate for towns.** Hurt, silent, mending; **and lost, if you allow it** | **Lets** your help matter. **Changes** the map over years. **Noticed by** everybody who traded there | A small state for each town hurt | **High** when towns can be lost: friends, traders and partners go with them. **Its own setting, and it starts off**: then strikes hurt a town and never end it. Other mods' rules for their own strikes stay theirs |
+| LR14 | **A fate for towns.** Hurt, silent, mending. In our own events **a town is never wiped off the map** [O], unless the player says so. Our events do not hand a town to another owner either [A]: that comes from a mod that runs conquests, and LR30 follows it | **Lets** your help matter. **Changes** the map over years. **Noticed by** everybody who traded there | A small state for each town hurt | **High** where towns can be wiped out: friends, traders and partners go with them. **Its own setting, strictly off by default** [O]. Other mods' own rules: [decision 4](#the-choices-still-open) |
 | LR15 | **Something falls near you**, rarely: a stage, a wreck, a dud. Salvage, and somebody who wants it back | **Lets** a far war leave a thing in your field. **Noticed by** the owner of the missile | The game's own falling wrecks | Moderate. Never on a building of yours [A]. A setting, on |
 
 ### D. In tune with the storyteller
@@ -152,28 +186,45 @@ flowchart LR
 - **Nothing needed.** It works with the game alone. Each mod is a tie-in.
 - **The player's links are safe** (LR5).
 
-## The choices
+## The owner's answers
 
-These stand on D'thorga Companion's **Decisions** page (`config/decisions.json`), with the station's own four.
+Given on D'thorga Companion's Decisions page on 4 Dec 2026, with every option as it was offered. **Bold** is the choice.
+
+| Question | Offered | The owner's answer |
+| --- | --- | --- |
+| Should towns' radios change as the years go by? | Yes, as events (the agent's lean) · Only by what you do · No, fixed for the game | **In their own words:** "Yes, as events, and by what you do as well. Maybe trade or gifts can affect the outcome too?" → LR3, LR4, LR29 |
+| Missiles between enemy factions: whose are they? | **Both** (the agent's lean) · Only with that mod · Only ours | **Both** → LR12 |
+| Can towns be lost for good in other factions' wars? | A setting that starts off (the agent's lean) · A setting that starts on · Never | **In their own words:** "Depending on the mods you have, as a soft-dependency, like the ones I have, they should be able to change hands by default but when it comes to being wiped off the map, that itself is by default, strictly off." → LR14, LR30 |
+| From the station's questions: which part comes first? | On the air, small (the agent's lean) · The studio at once · Tapes first · **The region's towns first** | **The region's towns first** → [the order](#an-order-of-slices) |
+| From the station's questions: what does one fan stand for? | **One person in a town** (the agent's lean) · A share of each town · Points | **One person in a town**, and: "I have a feeling this might be due to mods I have, but on my global map and when you enter the settlements too, you have things like the following: * Metropolis (industrial) * Modern village (industrial) * Vicus (VFE Classical) * Large Town (industrial) And so on and so forth. We should absolutely take advantage of this, even as a soft-dependency." → LR28 |
+
+## The choices still open
+
+On D'thorga Companion's **Decisions** page.
 
 | | Question | The options | The agent's lean |
 | --- | --- | --- | --- |
-| 1 | Do towns' radios change as the years go by? | Yes, as events · Only by what you sell, give or mend · No, fixed for the game | **Yes, as events**, slowly and with word of it |
-| 2 | Whose missiles are the crossfire? | Both: the missile mod's, and light ones of ours · Only with that mod · Only ours | **Both**, and never both for the same war |
-| 3 | Can towns be lost for good? | A setting that starts off · A setting that starts on · Never | **A setting that starts off**, by the shared rule for high risks |
+| 4 | Other mods wipe towns out by their own rules. RimPacts razes some after a battle, and the missile mod's strategic strikes destroy one. What do we do? | Leave them alone, and tell the story · A setting that turns RimPacts' razing into a change of hands · The same, and the missiles' strikes too | **The setting for RimPacts' razing, and it starts off**: it changes another author's balance, so the player should ask for it. A warhead on a town is a thing the player can see coming |
 
 ## An order of slices
 
+**One order for this record and [the radio station](radio-broadcast-station.md)**, remade after the owner's answer that the towns come first. The order after the first is the agent's [A]. Each slice waits for the owner's word, and ends in something to play with.
+
 | Slice | Rows | What it gives |
 | --- | --- | --- |
-| 1. **Each town its own mix** | LR1, LR2, LR5, and the list of who asks the faction | Towns that differ, found out by listening. **Before the station's [fourth slice](radio-broadcast-station.md#an-order-of-slices)**, which needs it |
-| 2. **Traffic in the air** | LR6 to LR9, LR16 | Something on the scope, and on the air band |
-| 3. **Crossfire** | LR11 to LR13 | Wars seen and heard |
-| 4. **The storyteller's beats** | LR17 to LR19, LR3, LR4 | The whole thing in step with the story you chose |
-| 5. **What comes of it** | LR10, LR14, LR15, LR20 to LR23 | Rescues, fates, wrecks, and your own news |
-| On their own word | LR24 to LR27 | The speculative ones |
+| 1. **Towns of their own** | LR1, LR2, LR5, LR28, and the list of who asks the faction | Each town has a kind, a size and a mix of radios, found out by listening. Everything the radio does today follows |
+| 2. **Towns with a history** | LR3, LR4, LR29, LR30 | Masts fall and are mended; trade and gifts buy radios; a town that is conquered still answers, differently |
+| 3. **On the air** | Station: BR1, BR6 to BR11, BR13, BR15, BR32, BR33 | The desk's broadcast upgrade. Your people and crews listen, **and so do the towns, from the first evening**, since they are ready for it |
+| 4. **The sky** | LR6 to LR9, LR11 to LR13, LR16 | Flights on the scope and the air band, and crossfire between enemies. Together, because blips with no story would be ignored after a week |
+| 5. **The studio** | Station: BR2 to BR5, BR12, BR14, BR16 to BR23 | Rooms, gear, programmes, two hosts; callers from your own people and from towns, on what each of them has |
+| 6. **Tapes** | Station: BR24 to BR31, BR40 | Sessions, the archive, the station that plans itself |
+| 7. **The storyteller's beats** | LR17 to LR19, LR10, LR14, LR15 | The whole thing in step with the story you chose: rescues, fates, wrecks |
+| 8. **The world listens** | Station: BR34 to BR37; LR20 to LR23 | Fan clubs and visitors, goodwill, trade by air, taller masts, music across front lines |
+| 9. **Machines on the air** | Station: BR41, BR42, BR49 | A subpersona, then a persona with a will |
+| 10. **The wide world** | Station: shortwave and satellites, BR38, BR39 | The planet, and those who listen for other reasons |
+| On their own word | LR24 to LR27, BR43 to BR48 | The speculative ones |
 
-**A candid word:** slice 2 alone is pretty and thin. Blips with no story behind them would be ignored after a week. It should be tested together with slice 3, or at least with LR9's missing shuttle.
+**Slices 1, 2 and 4 need no bought picture.** Slice 3 needs a rec-room set, and may begin without it.
 
 ## Cost
 
@@ -183,7 +234,7 @@ These stand on D'thorga Companion's **Decisions** page (`config/decisions.json`)
 | Flights | Each radar look (every 30 ticks, only while a radar or the world map looks [C]) | One place worked out for each flight in the list, a dozen at most |
 | Background life | Once an hour | One draw |
 | A beat | When the storyteller picks it | One look over the factions |
-| Towns' states | Once a day | Only towns that are hurt |
+| Towns' states and savings | Once a day, and when a trade or a gift ends | One pass over the towns, a few figures each |
 
 It is to be measured with `scripts/perf.py` before it is called cheap, and that asks the owner first.
 
@@ -191,14 +242,16 @@ It is to be measured with `scripts/perf.py` before it is called cheap, and that 
 
 - **In the Radio Framework**: the mix (beside `SettlementRadios`, whose questions stay), and the flights as one more `IRadarTargetSource`.
 - **In the Framework's core**: what is going on between factions, and the beats as incidents, since nothing in them is about radio. A world component that other mods of ours can read.
-- **In tie-ins**: RimPacts' wars, and the missile mod's strikes. Both read only.
-- **Pictures**: none needed for slices 1 to 3. Contacts are drawn in code already.
+- **In tie-ins**: Custom Base Framework's town kinds, RimPacts' wars, and the missile mod's strikes. All read only. The change of owner needs no tie-in: it is the game's own.
+- **Pictures**: none for this record's own slices (1, 2, 4 and 7). Contacts are drawn in code already.
 
 ## Limits and unknowns
 
 - **Every figure is the agent's** and stands for revising in play.
 - **The missile mod was read in its 1.6 build** of October. The owner plays 1.7, where it runs without declaring it. Read it again before a tie-in.
 - **RimPacts changes often.** Its list of wars is public in its code today, which is not a promise.
+- **Custom Base Framework's method was read in an older build** than the one installed; only its name was found in the new one. Keep the mod's files in the assembly archive when the tie-in is written.
+- **A town's kind may be drawn again** when its faction's level changes, or its owner. So the kind is asked for, and what is ours (savings, radios, fans) is kept by us. Fans above the people of a smaller town would leave slowly.
 - **A world that is too busy is worse than an empty one.** How many flights and beats feel right can only be found in play.
 - **What counts as a region** (about 40 tiles round each colony) is a guess, made for the station's reach and the radar's.
 - **No mod was found that shows a world by what you built to see it.** That was not searched for properly, so it is an impression and not a finding.
@@ -214,8 +267,9 @@ It is to be measured with `scripts/perf.py` before it is called cheap, and that 
 
 ## Who chose what
 
-- **[O]** Being in tune with the storytellers; towns with mixes of their own; local aircraft traffic by the radar you have; missiles between enemies; the feel, and that it is wanted soon.
-- **[A]** A record of its own; every row's shape, figure and default; finding out by listening; what is in use never being cut; light tracks; beats as world incidents; the speculative rows; the order; the three questions and their leans.
+- **[O]** Being in tune with the storytellers; towns with mixes of their own; local aircraft traffic by the radar you have; missiles between enemies; the feel, and that it is wanted soon. From the answers: towns first; radios that change by events and by the player, with trade and gifts; crossfire from both sources; towns changing
+  hands by default and never wiped out by default; the kinds of towns the mods give, as a soft tie.
+- **[A]** A record of its own; every row's shape, figure and default; finding out by listening; what is in use never being cut; light tracks; beats as world incidents; the speculative rows; the order after the first slice; how many people each kind of town has; savings towards a radio; what becomes of a conquered town's voice; the question still open and its lean.
 
 ## Commands to run again
 
@@ -224,5 +278,7 @@ python scripts/query-code.py show Storyteller.MakeIncidentsForInterval --in full
 python scripts/query-code.py outline StoryWatcher_Adaptation --in full
 python scripts/query-defs.py show IRBM_AIFactionStrategicMissileStrike
 python scripts/mod-settings.py --mod "*irbm*"
+python scripts/query-defs.py sql "SELECT def_name,label,load_folder FROM def_view WHERE wins AND def_type LIKE '%SettlementPlanDef'"
+python scripts/query-defs.py show CBF_Plan_Metropolis
 grep -rn "SettlementRadios\." src --include=*.cs
 ```

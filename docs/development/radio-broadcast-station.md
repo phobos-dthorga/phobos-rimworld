@@ -1,6 +1,6 @@
 # A radio station for music and talk (4 Dec 2026)
 
-**Status (4 Dec 2026):** design only. **Nothing is built and no picture is bought.** Each slice waits for the owner's word.
+**Status (4 Dec 2026):** design only. **Nothing is built and no picture is bought.** The owner's four answers are in (4 Dec 2026, [below](#the-owners-answers)): **the region's towns come first**, so this record's slices now stand in [one order with the region's](living-region.md#an-order-of-slices). Each waits for the owner's word.
 
 **Where it came from:** the owner, 4 Dec 2026: "something I just thought of for Rimworld, is a radio station of the musical and talk-show varieties to provide entertainment! In its most basic form, it'd require a host or hosts at the console(s) in order to
 be active but later upgrades, perhaps with something like a persona core, it could man and automate itself ^,==,^ It would provide increased recreational and mood boosts to anyone listening over what may exist in vanilla already, and for military vehicles and
@@ -183,7 +183,8 @@ The game already remembers what happened to your colony, as "tales", and puts th
 | BR34 | **A growing number opens things**, from a list that any later feature can add to [O, "further things can come from that too"] | The first letter · a fan club · visitors who came to see the host · a sponsor who pays in silver or goods · a fan who asks to join · a fair at your colony · a rival station that wants your host · being known across the planet |
 | BR35 | **Hosts have followings of their own** | Lose one, to death, marriage or a rival, and you see in the graph what they were. A host with a following is prouder, and knows their worth |
 
-**How many people live in a town** is not in the game, so each town has an authored number: a few hundred, by its faction's level and whether it is the main one [A]. Colonists, caravans and prisoners count as listeners too, one each.
+**One fan is one person** [O]. How many people live in a town is not in the game, so it goes by **the town's kind**, which the owner's mods already show: a metropolis has about 4,000, a modern village about 180 [A]. [The table](living-region.md#how-many-people-live-there) is the region's, and works without those mods too. So a
+village can be won whole, and a metropolis never quite. **A town that changes hands keeps your fans**, and its new owners may not like that. Colonists, caravans and prisoners count as listeners too, one each.
 
 ### F. Other factions
 
@@ -202,7 +203,24 @@ All four, by the owner's card.
 | --- | --- | --- |
 | BR40 | **Tapes in the quiet hours** [O, the first step] | **Lets** the night have company. Repeats are noticed. Nobody answers the phone |
 | BR41 | **A subpersona on the air** [O, the second] | It plays, reads the news and the weather, and picks the calls. Flat and tireless: people are glad of it, and few are its fans |
-| BR42 | **A persona core as a host** [O, the third] | A true host with a name, a character, favourites and a following of its own. It remembers callers. **Unplugging it is a loss** that people feel. Whether it may also want things is [a choice](#the-choices) |
+| BR42 | **A persona core as a host** [O, the third] | A true host with a name, a character, favourites and a following of its own. It remembers callers. **Unplugging it is a loss** that people feel |
+| BR49 | **It wants things, and it has a will** [O: "Wishes it asks for and a will >:D"]. How much is [the player's, on a scale](#how-much-of-a-mind-of-its-own) | **Lets** the station be somebody you deal with. **Stops** you from being its only master. **Changes** how you plan: you ask, and it may say no. **Noticed by** the audience, who love it for this. **Cost:** one draw a programme. **Risk:** moderate up to the fourth step; the fifth is high |
+
+#### How much of a mind of its own
+
+The owner's answer: "Wishes it asks for and a will >:D Though these things should be gated behind appropriate settings on some kind of scale that the player can adjust." So it is **one setting with five steps** [A], to be changed at any time, and each step holds all the ones before it.
+
+| Step | What it may do |
+| --- | --- |
+| 1. **Moods** | It sounds cheerful or low, by how things are going. It does as it is told |
+| 2. **Wishes** | It asks: for a certain record, a taller mast, a guest, a quiet hour. Granting one makes better radio. Refusing costs a little good humour |
+| 3. **Tastes** | It fills the hours you leave free as *it* likes. It will not play what it has come to hate, and says so first |
+| 4. **A will** (the default) | It may refuse a programme, and argue on the air. Wronged badly or often, it falls silent until something is put right, and **says what that is**. It has favourites among your people, and among towns |
+| 5. **Its own boss** | It keeps its own hours, makes its own friends by radio, and tells the truth about you to whoever asks. You bargain with it. High risk: goodwill and fans are in its hands. **Never a default** |
+
+- **What no step allows** [A]: it never holds back a warning. The station as the alarm (BR23) goes out whatever its mood, and it would be ashamed not to. It never harms anybody, and never calls enemies in.
+- **The default is the fourth step** [A], as the owner chose both wishes and a will, and silence is a loss that can be seen coming and put right.
+- **Its will shows before it acts**: a wish refused twice, a sigh on the air, a letter. Nothing comes out of nowhere.
 
 ### H. "What if" rows, marked speculative [A]
 
@@ -215,30 +233,29 @@ All four, by the owner's card.
 | BR47 | **Live from the fighting pit**, with a commentator who has money on it |
 | BR48 | **A host who calls every bird on the map a turkey.** Listeners write in to correct them. They are not sorry |
 
-## The choices
+## The owner's answers
 
-These stand on D'thorga Companion's **Decisions** page (`config/decisions.json`), so that they need not be answered in a conversation.
+Given on D'thorga Companion's Decisions page on 4 Dec 2026, with every option as it was offered. **Bold** is the choice. None is open.
 
-| | Question | The options | The agent's lean |
-| --- | --- | --- | --- |
-| 1 | Which slice comes first? | On the air, small · The studio at once · Tapes first · The region's towns first | **On the air, small.** The desk you have, people and vehicles listening, and the number on the wall |
-| 2 | How does a recording go? | Takes: keep it, or go again · One take, and it is what it is · The host decides, always | **Takes**, and the host decides when you do not |
-| 3 | What is one fan? | One person in a town · A share of each town, in percent · Points, with no people behind them | **One person.** "312 people" is a thing one can be fond of |
-| 4 | May the persona have a will of its own? | Moods only · Wishes it asks for · A will: it may refuse or go silent | **Wishes it asks for**, and never harm |
+| Question | Offered | The owner's answer |
+| --- | --- | --- |
+| Which part comes first? | On the air, small (the agent's lean) · The studio at once · Tapes first · **The region's towns first** | **The region's towns first** |
+| How should recording a tape go? | **Takes: keep it, or go again** (the agent's lean) · One take · The host always decides | **Takes: keep it, or go again** → BR24. When the player leaves it alone, the host decides |
+| What does one fan stand for? | **One person in a town** (the agent's lean) · A share of each town, in percent · Points, with no people behind them | **One person in a town**, by the kinds of towns the owner's mods show → [LR28](living-region.md#a-each-town-its-own-mix) |
+| May a persona have a will of its own? | Moods only · Wishes it asks for (the agent's lean) · A will | **In their own words:** "Wishes it asks for and a will >:D Though these things should be gated behind appropriate settings on some kind of scale that the player can adjust." → BR49 |
 
 ## An order of slices
 
-Each waits for the owner's word, and ends in something to play with.
+**The whole order is kept once, in [the region's record](living-region.md#an-order-of-slices)**, since the two grow into each other. What the towns coming first changes here:
 
-| Slice | Rows | What it gives |
-| --- | --- | --- |
-| 1. **On the air** | BR1, BR6 to BR11, BR13, BR15, BR32, BR33 | The desk's broadcast upgrade; everyone listens, crews too; the two numbers |
-| 2. **The studio** | BR2 to BR5, BR12, BR14, BR16 to BR23 | Rooms, gear, programmes, two hosts, and callers from among your own people |
-| 3. **Tapes** | BR24 to BR31, BR40 | Sessions, the archive, the station that plans itself |
-| 4. **The world listens** | BR34 to BR37; the stronger transmitters; towns' callers | Towns, goodwill, letters, trade. **Wants [the region's first slice](living-region.md#an-order-of-slices) before it** |
-| 5. **Machines on the air** | BR41, BR42 | A subpersona, then a persona |
-| 6. **The wide world** | Shortwave and satellites, BR38, BR39 | The planet, and those who listen for other reasons |
-| On their own word | BR43 to BR48 | The speculative ones |
+| Was | Now |
+| --- | --- |
+| Towns heard the station only in its fourth slice | **Towns listen from its first**, since each has its radios and its people by then. The number of fans means towns from the first evening |
+| Towns rang in from the fourth | They ring in with the studio, on whatever set each has |
+| "The world listens" held reach, towns and goodwill | It is what the audience **opens**: fan clubs, visitors, goodwill, trade, taller masts |
+| The persona had moods | BR49 comes with it, and its scale |
+
+Where this record's own rows stand in that order: **On the air** is slice 3, **The studio** 5, **Tapes** 6, **The world listens** 8, **Machines on the air** 9, **The wide world** 10.
 
 ## Cost
 
@@ -278,8 +295,8 @@ Each waits for the owner's word, and ends in something to play with.
 ## Who chose what
 
 - **[O]** The station itself; hosts at the console; a persona core later; more recreation and mood than the game gives; military vehicles and aircraft; benefits for factions that hear it. The four cards as chosen. Linked gear like the multi-analyser. A number of fans to watch, and things growing from it.
-  Tapes that are fun to record, an archive, sorting, playlists, and playlists that make themselves. The distances. Callers on the radios there are.
-- **[A]** Every row's shape, figure, name and default; takes; field tapes; the voices of the dead; the audience's rules; the speculative rows; the order; the four questions and their leans.
+  Tapes that are fun to record, an archive, sorting, playlists, and playlists that make themselves. The distances. Callers on the radios there are. From the answers: the region's towns first; takes; one fan, one person, by the kinds of towns there are; wishes and a will, on a scale the player sets.
+- **[A]** Every row's shape, figure, name and default; takes; field tapes; the voices of the dead; the audience's rules; the speculative rows; the order after the first slice; the five steps of the persona's will and their default.
 
 ## Sources
 

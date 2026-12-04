@@ -1,6 +1,6 @@
 # A laptop, a pocket terminal and a mobile phone (4 Dec 2026)
 
-**Status (4 Dec 2026):** design only. **Nothing is built and no picture is bought.** Each slice waits for the owner's word.
+**Status (4 Dec 2026):** design only. **Nothing is built and no picture is bought.** The owner's four answers are in ([below](#the-owners-answers)): the laptop first. Each slice waits for the owner's word.
 
 **Where it came from:** with the go for [radio mail's fourth slice](radio-mail.md#slice-4-as-built) the owner wrote: "Maybe we could introduce a laptop and/or mobile phone (or PDA?) into the game too. I've been mulling that over for sometime now." [O]
 
@@ -32,7 +32,7 @@
 | --- | --- | --- | --- | --- |
 | PT1 | **A laptop** [A]: a case with a screen, about 2 kg, made at the fabrication bench. Carried in somebody's pack or a caravan's goods, or set down on any table | **Lets** the mail be read and written away from the desk. **Stops** nothing. **Changes** who deals with the mail: anyone with a quiet hour, in bed or at a halt. **Noticed by** its carrier, and by whoever robs the caravan | One thing and one comp. Nothing while shut | Low. No setting |
 | PT2 | **The mail desk of a caravan.** At a halt, with a laptop and a radio that carries data (a hand-held near home, a manpack by HF or satellite): the whole mail window, with the caravan as the desk | **Lets** somebody on the road ask a town ahead for its prices, and turn off towards the better market. **Changes** a trading journey: the route is chosen on the way. **Noticed by** the towns asked | The largest part of slice 1: today a piece of mail belongs to a home with a map [C], and would have to belong to a caravan too | Low |
-| PT3 | **Battery** [A]: a day and a half of use. Charged on a powered table, in a running vehicle, or by a folding solar panel | **Stops** endless use in the wild. **Changes** what is packed | One figure, worked out when it is used | Low. Off if the owner finds it a chore: [decision 4](#the-choices) |
+| PT3 | **Battery** [A]: a day and a half of use. Charged on a powered table, in a running vehicle, or by a folding solar panel | **Stops** endless use in the wild. **Changes** what is packed | One figure, worked out when it is used | Low. **The pocket terminal has one too**, by [the owner's answer](#the-owners-answers) |
 | PT4 | **Work that is only paper, anywhere.** Joint research reads and letters, price lists, the link sheet and the HF week, on the laptop | **Lets** a bedridden researcher still do something for the project. **Noticed by** the research | The windows are there. Research from bed needs a job of its own | Low |
 | PT5 | **A laptop that is lost takes its letters along.** Whoever takes it from a caravan can read the last of them | **Changes** what one writes before a dangerous journey. **Noticed by** raiders | Belongs to [radio mail's slice 6](radio-mail.md#an-order-of-slices), and waits for it | **High**: so its setting starts off, as the owner chose there |
 
@@ -60,16 +60,21 @@
 **"What if" rows, marked speculative [A]:** a wrong number from a town forty years gone, on a phone found in a ruin. A colonist whose phone holds pictures of people who are dead, and who will not have it repaired lest they be lost. A
 raider's phone taken in a fight, with the last message on it: where their camp is, and somebody asking when they will be home.
 
-## The choices
+## The owner's answers
 
-These stand on D'thorga Companion's **Decisions** page (`config/decisions.json`), so that they need not be answered in a conversation.
+Given on D'thorga Companion's Decisions page on 4 Dec 2026, with every option as it was offered. **Bold** is the choice. None is open.
 
-| | Question | The options | The agent's lean |
+| | Question | Offered | The owner's answer |
 | --- | --- | --- | --- |
-| 1 | Which comes first? | The laptop · The pocket terminal · The phone and its masts · All three together | **The laptop.** It gives the mail four slices' worth of use on the road at once, and asks for one item and no network |
-| 2 | What is a mobile phone here? | A real network of masts · Carried by the relays you have · Only a satellite phone · No phone | **A real network of masts**, and last of the three. Phones over the relays we have would be a second hand-held with another picture |
-| 3 | How is a pocket terminal carried? | In the pack, beside the radio · On the belt · Built into the hand-held as an upgrade | **In the pack.** The belt is where the hand-held is worn [C], and it needs that |
-| 4 | Does it need charging? | Yes, a day and a half · Yes, and only for laptops · No | **Only laptops.** A pocket terminal's small battery would be one more thing to watch for every colonist |
+| 1 | Which comes first? | **The laptop** (the agent's lean) · The pocket terminal · The phone and its masts · All three together | **The laptop** |
+| 2 | What is a mobile phone here? | A real network of masts (the agent's lean) · Carried by the relays you have · Only a satellite phone · No phone | **In their own words:** "A real network of masts with satellite phone offered as well; whatever's strongest and/or offers the most benefits for what's required in the moment. This is sort of what's happening now, too!" |
+| 3 | How is a pocket terminal carried? | **In the pack, beside the radio** (the agent's lean) · On the belt · Built into the hand-held as an upgrade | **In the pack, beside the radio** |
+| 4 | Do the laptop and the pocket terminal need charging? | **Yes, both** · Only the laptop (the agent's lean) · No | **Yes, both** |
+
+**What they change** [A, from the answers]:
+
+- **The satellite phone (PT16) joins the phone's slice.** One phone, or two kinds, is left for that slice. Either way **a call takes whichever way serves it best at that moment**, mast or satellite, without being told, as our calls choose among radios today.
+- **A pocket terminal has a battery too** (PT3 holds for both): about a day and a half. So that it is never a chore for each colonist, its owner puts it on charge at night by themselves, at any powered bed-side or table, and it warns before it is empty.
 
 ## An order of slices
 
@@ -78,8 +83,8 @@ These stand on D'thorga Companion's **Decisions** page (`config/decisions.json`)
 | 1. **A laptop in the wild** | PT1, PT2, PT3 | Mail, prices and leads from a halt |
 | 2. **Text for people** | PT6, PT7, PT8, PT10 | A terminal in the pocket, and a place on the air for those who cannot hear or speak |
 | 3. **Life with them** | PT4, PT9 | Paper work from bed, notes between friends |
-| 4. **The phone network** | PT11 to PT15 | Masts, cells, coverage, and what goes with it |
-| On their own word | PT5, PT16 | A lost laptop read by others (with radio mail's slice 6); the satellite phone |
+| 4. **The phone network** | PT11 to PT16 | Masts, cells, coverage, what goes with it, and the satellite phone |
+| On its own word | PT5 | A lost laptop read by others (with radio mail's slice 6) |
 
 ## Cost
 
@@ -112,7 +117,8 @@ These stand on D'thorga Companion's **Decisions** page (`config/decisions.json`)
 ## Who chose what
 
 - **[O]** That a laptop, a mobile phone or a PDA might come into the game.
-- **[A]** Every row, figure, name and default; the order; the four questions and their leans.
+- **[O]** By the answers: the laptop first; a network of masts with a satellite phone beside it, whichever serves best; the terminal in the pack; batteries in both.
+- **[A]** Every row, figure, name and default; the rest of the order.
 
 ## Sources
 

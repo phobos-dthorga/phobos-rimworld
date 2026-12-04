@@ -2,305 +2,35 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "pocket-first",
+      "id": "region-others-razing",
       "asked": "2026-12-04",
-      "from": "docs/development/radio-pocket-computers.md, choice 1",
-      "question": "Laptop, pocket terminal or mobile phone: which comes first?",
-      "context": "You were mulling over a laptop, a mobile phone or a PDA for the game. They are three different things: a desk you can carry, a screen for the radio you wear, and a network of masts. Nothing is built, and each needs a picture bought on your go.",
+      "from": "docs/development/living-region.md, decision 4",
+      "question": "Other mods wipe out towns by their own rules. What should we do about it?",
+      "context": "You want towns to change hands by default, and being wiped off the map to be strictly off. Our own events will keep to that. But RimPacts razes some towns after a battle, by chance, and the missile mod's strategic strikes destroy the town they hit. Those are their authors' rules, and they happen in your game.",
       "options": [
         {
-          "id": "laptop",
-          "label": "The laptop",
-          "detail": "With a portable radio, a caravan reads, writes and asks for prices from a halt."
+          "id": "leave",
+          "label": "Leave them alone, and tell the story",
+          "detail": "The town is gone, and your radio tells you how you heard of it."
         },
         {
-          "id": "terminal",
-          "label": "The pocket terminal (PDA)",
-          "detail": "A small screen in the pack that uses the hand-held radio: messages to one person, and text for those who cannot hear or speak."
+          "id": "rimpacts",
+          "label": "A setting for RimPacts' razing",
+          "detail": "When it is on, a town RimPacts would raze changes hands instead. It starts off, and you can switch it on for your game."
         },
         {
-          "id": "phone",
-          "label": "The phone and its masts",
-          "detail": "The largest: base stations, coverage to build, towns with their own network."
+          "id": "rimpacts-on",
+          "label": "The same setting, and it starts on",
+          "detail": "Nobody's towns are razed by RimPacts unless they ask for it. It changes another author's balance for every player."
         },
-        {
-          "id": "all",
-          "label": "All three together",
-          "detail": "One long piece of work, and one first test."
-        }
-      ],
-      "lean": "laptop",
-      "why": "It gives the mail you already have a use on the road, and asks for one item and no network."
-    },
-    {
-      "id": "phone-network",
-      "asked": "2026-12-04",
-      "from": "docs/development/radio-pocket-computers.md, choice 2",
-      "question": "What is a mobile phone in the game?",
-      "context": "A real phone works only where a mast gives it a cell.",
-      "options": [
-        {
-          "id": "cells",
-          "label": "A real network of masts",
-          "detail": "You build base stations and fill in the coverage. When the masts fail, the phones are silent."
-        },
-        {
-          "id": "relays",
-          "label": "Carried by the relays you have",
-          "detail": "Simple, but close to a second hand-held radio with another picture."
-        },
-        {
-          "id": "satellite",
-          "label": "Only a satellite phone",
-          "detail": "One dear set that works under the open sky with your own satellite. Close to the satellite manpack you have."
-        },
-        {
-          "id": "none",
-          "label": "No phone",
-          "detail": "The laptop and the pocket terminal are enough."
-        }
-      ],
-      "lean": "cells",
-      "why": "It is the only one of them that plays differently from the radios we have. It would come last of the three."
-    },
-    {
-      "id": "pocket-terminal-carried",
-      "asked": "2026-12-04",
-      "from": "docs/development/radio-pocket-computers.md, choice 3",
-      "question": "How is a pocket terminal carried?",
-      "context": "The hand-held radio is worn on the belt, and the terminal uses that radio.",
-      "options": [
-        {
-          "id": "pack",
-          "label": "In the pack, beside the radio",
-          "detail": "Colonists fetch one and keep it, as they do a hand-held in the pack."
-        },
-        {
-          "id": "belt",
-          "label": "On the belt",
-          "detail": "It would take the place of the hand-held it needs."
-        },
-        {
-          "id": "upgrade",
-          "label": "Built into the hand-held",
-          "detail": "An upgrade with no thing of its own to carry."
-        }
-      ],
-      "lean": "pack",
-      "why": "The belt is taken by the radio, and a thing of its own can be given, lost and traded."
-    },
-    {
-      "id": "pocket-charging",
-      "asked": "2026-12-04",
-      "from": "docs/development/radio-pocket-computers.md, choice 4",
-      "question": "Do the laptop and the pocket terminal need charging?",
-      "context": "A battery makes long journeys a question of what you pack. It is also one more thing to watch.",
-      "options": [
         {
           "id": "both",
-          "label": "Yes, both",
-          "detail": "About a day and a half of use, charged at a powered table, in a running vehicle or by a folding solar panel."
-        },
-        {
-          "id": "laptop",
-          "label": "Only the laptop",
-          "detail": "The pocket terminal just works."
-        },
-        {
-          "id": "none",
-          "label": "No",
-          "detail": "Neither ever runs down."
+          "label": "A setting for razing and for missiles",
+          "detail": "Towns also survive strategic warheads, badly hurt and silent. A nuclear war would then end fewer towns."
         }
       ],
-      "lean": "laptop",
-      "why": "A laptop is packed on purpose for a journey. A small battery for every colonist would be a chore."
-    },
-    {
-      "id": "station-first",
-      "asked": "2026-12-04",
-      "from": "docs/development/radio-broadcast-station.md, choice 1",
-      "question": "The radio station: which part comes first?",
-      "context": "You asked for a station with music and talk, hosts, and later a persona core. It is designed in six slices and nothing is built. Each slice waits for your word.",
-      "options": [
-        {
-          "id": "on-air",
-          "label": "On the air, small",
-          "detail": "The radio desk you have gets a broadcast upgrade. People, vehicles and aircraft listen, and you see the number of listeners and fans."
-        },
-        {
-          "id": "studio",
-          "label": "The studio at once",
-          "detail": "A room with a desk for two hosts, linked gear and a mast. Needs pictures bought first."
-        },
-        {
-          "id": "tapes",
-          "label": "Tapes first",
-          "detail": "Recording sessions, the archive and playlists, played from the desk you have."
-        },
-        {
-          "id": "towns",
-          "label": "The region's towns first",
-          "detail": "Each town gets radios of its own mix before there is a station for them to hear."
-        }
-      ],
-      "lean": "on-air",
-      "why": "It is the smallest part you can play with, and it shows whether the listening feels right before any picture is bought."
-    },
-    {
-      "id": "station-takes",
-      "asked": "2026-12-04",
-      "from": "docs/development/radio-broadcast-station.md, choice 2",
-      "question": "How should recording a tape go?",
-      "context": "A tape is made from something that really happened in your colony, such as 'The Night the Boomalopes Came, told by Twik'.",
-      "options": [
-        {
-          "id": "takes",
-          "label": "Takes: keep it, or go again",
-          "detail": "You read how a take went and choose. Another may be better, but the voice tires. When you leave it alone, the host decides."
-        },
-        {
-          "id": "one",
-          "label": "One take",
-          "detail": "It is what it is. Quicker, and no window to answer."
-        },
-        {
-          "id": "host",
-          "label": "The host always decides",
-          "detail": "You only pick who and what."
-        }
-      ],
-      "lean": "takes",
-      "why": "It is a small gamble with a story in it, and it never forces itself on you."
-    },
-    {
-      "id": "station-fan",
-      "asked": "2026-12-04",
-      "from": "docs/development/radio-broadcast-station.md, choice 3",
-      "question": "What does one fan stand for?",
-      "context": "The station shows how many are listening now, and how many fans you have in each town and in all. The game has no number of people for a town, so each would get one.",
-      "options": [
-        {
-          "id": "person",
-          "label": "One person in a town",
-          "detail": "'312 fans' means 312 people. A town has a few hundred at most."
-        },
-        {
-          "id": "share",
-          "label": "A share of each town, in percent",
-          "detail": "Easy to compare, harder to be fond of."
-        },
-        {
-          "id": "points",
-          "label": "Points, with no people behind them",
-          "detail": "It can grow without end, as a score does."
-        }
-      ],
-      "lean": "person",
-      "why": "A number of people is something to care about, and it tells you when a town has no more to win."
-    },
-    {
-      "id": "station-persona-will",
-      "asked": "2026-12-04",
-      "from": "docs/development/radio-broadcast-station.md, choice 4",
-      "question": "When a persona core runs the station, may it have a will of its own?",
-      "context": "The persona is a true host with a name, favourites and a following. This is about how far that goes.",
-      "options": [
-        {
-          "id": "moods",
-          "label": "Moods only",
-          "detail": "It sounds cheerful or low, and that is all."
-        },
-        {
-          "id": "wishes",
-          "label": "Wishes it asks for",
-          "detail": "It asks for a certain record, a better mast, or a guest. Granting them makes better radio. It never does harm."
-        },
-        {
-          "id": "will",
-          "label": "A will",
-          "detail": "It may refuse a programme, or fall silent until something is put right."
-        }
-      ],
-      "lean": "wishes",
-      "why": "It becomes somebody, and your station never stops because of it."
-    },
-    {
-      "id": "region-radios-change",
-      "asked": "2026-12-04",
-      "from": "docs/development/living-region.md, choice 1",
-      "question": "Should towns' radios change as the years go by?",
-      "context": "Each town would have its own mix: some VHF and UHF and no HF, others quite different. A friend's bands are never cut off by an update.",
-      "options": [
-        {
-          "id": "events",
-          "label": "Yes, as events",
-          "detail": "A storm takes a mast, a town buys an HF set, a raid silences one for weeks. You hear about it."
-        },
-        {
-          "id": "you",
-          "label": "Only by what you do",
-          "detail": "You sell, give or mend their radios. Nothing else changes them."
-        },
-        {
-          "id": "fixed",
-          "label": "No, fixed for the game",
-          "detail": "What a town has at the start, it keeps."
-        }
-      ],
-      "lean": "events",
-      "why": "It gives the towns a history, and gives you a reason to help. It would be slow, and you would be told."
-    },
-    {
-      "id": "region-crossfire",
-      "asked": "2026-12-04",
-      "from": "docs/development/living-region.md, choice 2",
-      "question": "Missiles between enemy factions: whose are they?",
-      "context": "InterRim Ballistic Missile can fire between factions, but at your settings (its defaults) only during its nuclear war. Those strikes destroy towns.",
-      "options": [
-        {
-          "id": "both",
-          "label": "Both",
-          "detail": "Its missiles when it fires them, and at other times small exchanges of our own that only radar and radio notice."
-        },
-        {
-          "id": "mod",
-          "label": "Only with that mod",
-          "detail": "Nothing of ours flies. The sky is quiet outside a nuclear war."
-        },
-        {
-          "id": "ours",
-          "label": "Only ours",
-          "detail": "We leave that mod's strikes to its own alerts."
-        }
-      ],
-      "lean": "both",
-      "why": "It gives you ordinary crossfire without a nuclear war, and works for players without the mod. The two never run for the same war."
-    },
-    {
-      "id": "region-towns-lost",
-      "asked": "2026-12-04",
-      "from": "docs/development/living-region.md, choice 3",
-      "question": "Can towns be lost for good in other factions' wars?",
-      "context": "A town that is lost takes its friends, traders and research partners with it. This is about our own events. Other mods keep their own rules.",
-      "options": [
-        {
-          "id": "off",
-          "label": "A setting that starts off",
-          "detail": "Strikes hurt and silence a town, and it mends. Players who want more switch it on."
-        },
-        {
-          "id": "on",
-          "label": "A setting that starts on",
-          "detail": "Wars have an end for some, unless a player switches it off."
-        },
-        {
-          "id": "never",
-          "label": "Never",
-          "detail": "Our events never end a town."
-        }
-      ],
-      "lean": "off",
-      "why": "By your own rule a high risk starts off, with a setting of its own."
+      "lean": "rimpacts",
+      "why": "It gives you what you asked for with one switch, and does not change another author's rules for players who never asked."
     }
   ]
 }
