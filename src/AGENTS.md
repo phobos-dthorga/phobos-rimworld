@@ -139,6 +139,11 @@ for word; the root's rules apply here too.
 - **Vanilla precedence.** Use the game's own systems instead of parallel ones: power through power comps,
   heat into rooms through the game's temperature system, weather, research, letters, quests, factions and
   goodwill. Hook or extend them; never replace them wholesale.
+- **Design for any storyteller, never for particular ones** (owner, 5 Dec 2026: "you can't design for a storyteller. You have to read for what
+  a player might potentially have, which is anything"). A player's storyteller may come from any mod, with parts of its own, and some are not
+  kinder after losses. Trouble paced by the storyteller is an ordinary incident any of them may pick, or a chance multiplied by
+  `StoryMercy.Share()` and told to `StoryMercy.Note()`, which go by what the storyteller does. **No storyteller's name or known part decides
+  anything in code, none is named in a text players read, and where nothing is known of one, no kindness of ours is added.**
 - **Cheap to run** (design principle 8). Recalculate when something changes, not every tick; cache and
   invalidate on events (hardware built or destroyed, weather, time-of-day band); use rare or long ticks.
   The owner's mod list is large, so a fraction of a millisecond per tick matters.
