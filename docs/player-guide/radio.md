@@ -1634,6 +1634,37 @@ next, or what it waits for.
 
 - Not yet tested in game.
 
+### The world writes to you (from 0.196.0)
+
+**Towns, people you have met and strangers write to you of their own accord.** You need only what any mail needs: a station that can take it in, and a way between a town and you ([satellite](#satellite-mail-from-01440), [HF](#mail-across-the-planet-by-hf-from-01880), [data radio](#towns-by-data-radio-from-01750)).
+Expect a letter every few days.
+
+**Gotchas first:**
+
+- **Your answer is mail too. It counts when it is there**, not when you press the button.
+- **You never have to answer.** Nothing is lost by it, but a town that is never answered writes less.
+- **Silver is lost only if you send it.** Most strangers are having you on. **A few are telling the truth, and their letters read just the same.**
+- **The sick child may be real.** If so, and nobody helps, that child dies.
+
+| Who | What they write | What you can do |
+| --- | --- | --- |
+| **A town** | Everyday news, thanks, a new leader | Send good wishes: a little goodwill |
+| **A town, after a raid on you** | Are you alive? | Say so: 2 goodwill |
+| **A town** | It needs something, and pays a fifth over its worth | Bring it: **Load a caravan** chooses the goods for you, and **Hand over** appears once the caravan stands at the town. 7 goodwill. A gift by drop pod with all of it inside counts too, unpaid |
+| **A town** | Come to our feast, on a day 11 to 16 days off | Have a caravan stand at the town that day: 8 goodwill, a good mood for days. **If you said you would come and nobody does, it costs 3** |
+| **A town** | It has fallen out with another | Stand by it, urge peace (your best talker's chance is shown), or stay out of it |
+| **Somebody you healed, let go or traded with** | What became of them. Perhaps a present | It comes by itself. Whoever was good to them is glad for days |
+| **The same people** | May I come and live with you? | **Yes** brings that very person, some days later. **Who is ...?** shows what they can do first |
+| **A colonist's own family** | A letter to them | Nothing. They are glad of it |
+| **Strangers** | Silver to move, oil for the knees, a map, a newsletter, a chain letter | Pay, cancel, send on, or throw it away |
+| **A stranger** | My child is ill | Bring medicine, or let a doctor of yours write what to do. If your doctor's letter is not enough, medicine still helps |
+| **Nobody you know** | A letter meant for somebody else | **Send it on** for a little goodwill with both towns, or **open it** and learn what is in it. If you do both, they may notice |
+
+- **A town that is wiped out** may have written to you before. That letter still comes.
+- **Too many strangers?** Block one under the letter, or turn **Strangers write to you** off (D'thorga Radio Framework's settings, Calling page, under Mail). Towns, family and people you have met write as before.
+- The newsletter stops when you cancel it, or after six issues.
+- Not yet tested in game.
+
 ### A far ground station (from 0.179.0)
 
 **Make a relay mast or a relay post a second place where satellites pick up and bring down your mail, and pass on your calls.** It has passes of its own, so answers come sooner, and none of your

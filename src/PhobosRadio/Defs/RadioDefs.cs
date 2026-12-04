@@ -569,6 +569,13 @@ public class RadioRulesDef : Def
     public float mailedAdviceDays = 3f;
     public double mailedAdviceShare = 0.5;
 
+    // The world writes (Radio 0.196.0; docs/development/radio-mail.md, slice 5). Every figure authored, for the owner to revise.
+    /// <summary>How many days pass, taken over a long time, between two letters from towns, and between two from strangers.</summary>
+    public float worldTownDays = 6f;
+    public float worldStrangerDays = 9f;
+    /// <summary>The chance that a faction the colony has done a favour writes to say thank you.</summary>
+    public float worldThanksChance = 0.35f;
+
     // Joint research with towns (Radio 0.160.0; docs/development/radio-data-links.md, "Joint research: the figures"). Every figure authored, for the owner to revise.
     /// <summary>What each side does, how big a round is, how long it takes and what is asked back.</summary>
     public Phobos.Framework.Rules.JointWorkFigures jointWork = new();

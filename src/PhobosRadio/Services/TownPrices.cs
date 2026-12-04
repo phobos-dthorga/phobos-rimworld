@@ -103,9 +103,7 @@ public static class TownPrices
                 "PhobosRadioAsk_PricesNone".Translate(town.LabelCap.Named("TOWN")).Resolve()));
             return;
         }
-        sheets.RemoveAll(other => other.town == town);
-        sheets.Add(sheet);
-        Version++;
+        Keep(sheet);
         PhobosMessage message = RadioMail.Brought(item, AskedDefOf.PhobosRadio_Prices, town, home.Parent, item.ReplyBits, "PhobosRadioAsk_PricesSubject".Translate().Resolve(), words);
         message.data = Text(sheet);
         message.note = (sheet.restockAt > 0 ? "PhobosRadioAsk_PricesNote" : "PhobosRadioAsk_PricesNoteNoDate").Translate(town.LabelCap.Named("TOWN"), sheet.silver.Named("SILVER"),
@@ -114,6 +112,21 @@ public static class TownPrices
         RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioAsk_PricesLog".Translate(town.Label.Named("TOWN")).Resolve());
         if (Seen.Wants("radio.mail-prices"))
             Seen.Note("radio.mail-prices", null, town.LabelCap, null, new[] { new KeyValuePair<string, double>("sells", sheet.sells.Count), new KeyValuePair<string, double>("pays", sheet.pays.Count) });
+    }
+
+    static void Keep(PriceSheet sheet)
+    {
+        sheets.RemoveAll(other => other.town == sheet.town);
+        sheets.Add(sheet);
+        Version++;
+    }
+
+    /// <summary>A town's prices have come to the colony by some other letter (Radio 0.196.0: one that was not for it). False where its trader has nothing to say.</summary>
+    internal static bool Learn(Map home, Settlement town)
+    {
+        if (Read(home, town) is not { } sheet) return false;
+        Keep(sheet);
+        return true;
     }
 
     /// <summary>Whoever of a home's people trades best: whom a price is for.</summary>

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Phobos.Framework.Interface;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
@@ -215,7 +216,7 @@ public class WorldObjectComp_PhobosRadioCover : WorldObjectComp
 {
     public override IEnumerable<Gizmo> GetGizmos() => WorldCoverGizmo.For(parent);
 
-    public override IEnumerable<Gizmo> GetCaravanGizmos(Caravan caravan) => JointJourneys.Gizmos(parent, caravan);
+    public override IEnumerable<Gizmo> GetCaravanGizmos(Caravan caravan) => JointJourneys.Gizmos(parent, caravan).Concat(WorldPost.Gizmos(parent, caravan));
 
     public override string? CompInspectStringExtra() => WorldCoverGizmo.InspectLine(parent) is not { Length: > 0 } cover ? JointFields.PaneLine(parent)
         : JointFields.PaneLine(parent) is { } fields ? cover + "\n" + fields : cover;

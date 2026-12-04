@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.195.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.196.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -164,6 +164,8 @@ figures are here.
   ([the guide](../../docs/player-guide/radio.md#your-own-people-by-mail-from-01890)).
 - **Ask a town for something by mail (0.191.0)**: its prices, its news, a week of HF openings, a lead with a sketch map, or a book. Once, or every few days by itself. Prices from several towns stand side by side. **The scanned book has moved from Write to Ask, and a lead costs 8 goodwill**
   ([the guide](../../docs/player-guide/radio.md#ask-a-town-for-something-from-01910)).
+- **The world writes to you (0.196.0)**: towns with news, requests, quarrels and invitations; people you healed, freed or traded with, weeks later; a colonist's family; and strangers. **Most strangers are having you on, a few are not, and their letters read the same. An answer counts when it gets there**
+  ([the guide](../../docs/player-guide/radio.md#the-world-writes-to-you-from-01960)).
 - **The far future (0.194.0)**, behind spacer research: a ring of antennas that beams at everyone, coils that lose nothing, a cooled preamplifier, microwave links on light, and **a small machine mind that keeps the radio watch while everyone sleeps**.
   What stands at an antenna takes its power up the coax. **Light stops in rain, snow, fog and smoke**, and the link falls back by itself ([the guide](../../docs/player-guide/radio.md#radio-watch-and-standing-orders-from-0730)).
 - **Radar upgrades (0.192.0)**: a camera and hopping against jammers, a rack of missiles beside each launcher, a bell on the radar console, and **passive radar**, which sees a raid coming by a town's broadcast with no radar at all.
@@ -375,6 +377,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Run-down station batteries freeze | A lead-acid station battery left run down in a freezing room freezes, cracks over about half a day and is lost, with a warning as it starts | On |
 | The comms console needs radio reach | On, the comms console lists only the factions your stations reach by radio (through relays and, with HF, by the sky) | Off |
 | Rain weakens microwave links (0.151.0) | Rain over either end slows a link, and on the higher bands can cut it until it stops: 6 GHz hardly notices, 24 GHz most. Off, every link runs as if dry | On |
+| Strangers write to you (0.196.0) | Now and then somebody you have never heard of writes: a prince with silver to move, a seller of oil for the knees, a parent whose child is ill. Most of it is nonsense, some is true, and it reads the same. Off, only towns, family and people you have met write | On |
 | Show microwave links and data on the world map (0.151.0) | A beam along each link: blue at full speed, amber as rain slows it, broken red while down, with lights running along it while it carries a call. From 0.174.0 also a thin green line where mail crosses by data radio, from 0.179.0 up to a satellite while its mail crosses, from 0.180.0 where a road camera's picture crosses, and from 0.188.0 a thin amber line where mail crosses by HF | On |
 | Show the grey line on the world map | The day and night edge round the globe while your colony is selected; HF often opens along it at dawn and dusk | Off |
 | Show HF skip zones on the world map | A ring round your colony for each HF band, where the sky first brings it back down this hour | Off |

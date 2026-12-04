@@ -46,6 +46,8 @@ public static class RadioFavours
     {
         if (!faction.CanChangeGoodwillFor(Faction.OfPlayer, goodwill)) return;
         int over = OverFor(faction, goodwill);
+        // Radio 0.196.0 (ML29): now and then they write to say so; not about a letter, or there would be no end to it.
+        if (reason != WorldDefOf.PhobosRadio_WorldMail && Rand.Chance(RadioRulesDef.Current.worldThanksChance)) WorldPost.Happened(WorldDefOf.PhobosRadio_TownThanks, null, faction, "");
         // Radio 0.166.0: with the game's letter when it makes them an ally, as its own trade requests have.
         faction.TryAffectGoodwillWith(Faction.OfPlayer, goodwill, canSendMessage: true, canSendHostilityLetter: true, reason: reason);
         if (over <= 0) return;

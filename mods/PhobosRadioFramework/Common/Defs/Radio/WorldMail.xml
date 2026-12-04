@@ -1,0 +1,1073 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The world writes (Radio 0.196.0; docs/development/radio-mail.md, slice 5): letters that towns, people the colony has met and strangers send of their own accord. Every word and
+    figure here is agent-authored, for the owner's review. How often anybody writes is in the radio's rules Def (worldTownDays, worldStrangerDays, worldThanksChance).
+
+    A letter is a WorldLetterDef with a rule pack of its own: r_subject is its one line in the list, r_letter the letter, and what its worker writes later has names of its own (r_end,
+    r_again, r_true ...). Every pack may use the parts and lines of PhobosRadio_WorldLetter too. What is really so is given as [writer] [home] [town] [faction] [season], as whatever
+    stands in the letter's <facts>, and as questions a line may ask in brackets before its arrow:
+
+      topic      one of the letter's <topics>; for people the colony has met: healed, freed or traded
+      outcome    how it ended, for what is written afterwards
+      friend     their faction thinks well of the colony (goodwill 40 or more)
+      helped     only a line that asks for this may use [helper]
+
+    A line is not used again until every other that fits has been. A stranger's letter must read the same whether it is true or not: nothing in r_letter or r_again may give it away.
+    Add lines freely; a new letter needs a shipped worker and new words, or a worker of its own.
+  -->
+
+  <!-- The colony's answer, as a piece of mail: never chosen by hand, and it has no answer of its own. -->
+  <Phobos.Radio.SatelliteMailDef>
+    <defName>PhobosRadio_WorldAnswer</defName>
+    <label>answer</label>
+    <description>The colony's answer to a letter somebody wrote to it. What comes of it is settled when it is there.</description>
+    <workerClass>Phobos.Radio.Services.SatelliteMailWorldAnswer</workerClass>
+    <oneWay>true</oneWay>
+    <fromItsOwnWindow>true</fromItsOwnWindow>
+    <order>96</order>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+    <requestKilobytes>2</requestKilobytes>
+    <replyKilobytes>2</replyKilobytes>
+    <everyDays>0</everyDays>
+  </Phobos.Radio.SatelliteMailDef>
+
+  <HistoryEventDef>
+    <defName>PhobosRadio_WorldMail</defName>
+    <label>letters</label>
+  </HistoryEventDef>
+
+  <!-- The kinds of message, each with a picture of the game's own or the radio's. -->
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_TownWrites</defName>
+    <label>a town writes</label>
+    <workerClass>Phobos.Radio.UI.RadioMailWorld</workerClass>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_TownAsks</defName>
+    <label>request</label>
+    <workerClass>Phobos.Radio.UI.RadioMailWorld</workerClass>
+    <iconPath>UI/Commands/Trade</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_MetWrites</defName>
+    <label>somebody you know</label>
+    <workerClass>Phobos.Radio.UI.RadioMailWorld</workerClass>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_StrangerWrites</defName>
+    <label>a stranger</label>
+    <workerClass>Phobos.Radio.UI.RadioMailWorld</workerClass>
+    <iconPath>UI/Letters/LetterUnopened</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_NotForYou</defName>
+    <label>not for you</label>
+    <workerClass>Phobos.Radio.UI.RadioMailWorld</workerClass>
+    <iconPath>UI/Letters/LetterUnopened</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <!-- How it is taken. Agent defaults. -->
+  <ThoughtDef>
+    <defName>PhobosRadio_KindnessRemembered</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>2</stackLimit>
+    <stages>
+      <li>
+        <label>a kindness remembered</label>
+        <description>Somebody I was good to once has written, after all this time. They did not forget.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_WentToFeast</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>guest at a feast</label>
+        <description>They had a table for us, and they knew our names from the letters. I ate far too much and I would do it again.</description>
+        <baseMoodEffect>7</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_PaidAPrince</defName>
+    <durationDays>7</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>we paid a prince</label>
+        <description>There was a letter. There was a prince in it. We sent him silver. I am going to bring this up at every meal until I die.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_PrinceWasReal</defName>
+    <durationDays>7</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>the prince was real</label>
+        <description>He was an actual prince. He had actual silver. He sent it back with a note. Nobody here knows what to believe any more, and it is wonderful.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_KneeOil</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>we bought knee oil</label>
+        <description>It arrived. It burns with a clean blue flame. Nobody is putting it on their knees.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_GoodBargain</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>an honest stranger</label>
+        <description>We sent silver to somebody we had never heard of, and they kept their word. It happens.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_MapToNowhere</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a map to nowhere</label>
+        <description>We paid for a map. The river on it runs uphill, and the lake is a coffee stain.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_ChainLetterFun</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>we passed the letter on</label>
+        <description>It is nonsense, of course. All the same, nobody here will be the one who broke it.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_ChildWell</defName>
+    <durationDays>7</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a child lived</label>
+        <description>There is a child out there who is climbing things again, because somebody here read a stranger's letter and believed it.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_ChildGone</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a letter we did not answer</label>
+        <description>It was true. It read like all the others, and it was true.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_ReadLastLetter</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>a last letter</label>
+        <description>They were telling us about the weather. It was already over when it got here.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- What any letter may use. -->
+  <RulePackDef>
+    <defName>PhobosRadio_WorldLetter</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>hello(friend==true)->To our friends at [home],</li>
+        <li>hello(friend==true)->Dear [home],</li>
+        <li>hello(friend==true)->Good day to everybody at [home]!</li>
+        <li>hello(friend==false)->To the people of [home],</li>
+        <li>hello(friend==false)->To whoever reads the mail at [home],</li>
+        <li>hello(friend==false)->Greetings from [town].</li>
+        <li>bye(friend==true)->Your place at our table is always laid.</li>
+        <li>bye(friend==true)->Keep well, all of you, and write when you can.</li>
+        <li>bye(friend==true)->Warm greetings from everybody here.</li>
+        <li>bye(friend==false)->With the respects of [faction].</li>
+        <li>bye(friend==false)->We hope this finds you well.</li>
+        <li>bye(friend==false)->Good luck to you out there.</li>
+        <li>unknown->You do not know me.</li>
+        <li>unknown->We have never met, and I am sorry to begin like this.</li>
+        <li>unknown->I had the name of your colony from a traveller.</li>
+        <li>unknown->Forgive a stranger for writing.</li>
+        <li>trust->I know how this must look.</li>
+        <li>trust->I swear to you that every word of it is so.</li>
+        <li>trust->You have no reason to believe me, and I would not blame you.</li>
+        <li>trust->Ask anybody who knows me.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ==== Towns ==== -->
+
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_TownNewsLetter</defName>
+    <label>everyday news</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterNews</workerClass>
+    <from>Town</from>
+    <weight>4</weight>
+    <everyDays>5</everyDays>
+    <kind>PhobosRadio_TownWrites</kind>
+    <words>PhobosRadio_TownNewsWords</words>
+    <facts><li>who</li><li>whom</li></facts>
+    <topics><li>wedding</li><li>birth</li><li>harvest</li><li>roof</li><li>dog</li><li>death</li><li>school</li><li>fair</li></topics>
+    <answerDays>8</answerDays>
+    <goodwill>1</goodwill>
+  </Phobos.Radio.WorldLetterDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_TownNewsWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject(topic==wedding)->A wedding at [town]</li>
+        <li>r_subject(topic==birth)->One more of us at [town]</li>
+        <li>r_subject(topic==harvest)->The harvest at [town]</li>
+        <li>r_subject(topic==roof)->About our roof</li>
+        <li>r_subject(topic==dog)->About the dog</li>
+        <li>r_subject(topic==death)->Sad news from [town]</li>
+        <li>r_subject(topic==school)->Our children have a question</li>
+        <li>r_subject(topic==fair)->The fair at [town]</li>
+        <li>r_letter->[hello]\n\n[news] [more]\n\n[bye]</li>
+
+        <li>news(topic==wedding)->[who] and [whom] were married here two days ago, which surprised nobody but the two of them.</li>
+        <li>news(topic==wedding)->We have had a wedding: [who] and [whom]. It rained on them, and they say that is lucky.</li>
+        <li>more(topic==wedding)->The dancing went on until the floor gave way in one corner, and then it went on around the hole.</li>
+        <li>more(topic==wedding)->There were speeches. There were far too many speeches.</li>
+        <li>more(topic==wedding)->If you know a good carpenter, they need a wider bed.</li>
+
+        <li>news(topic==birth)->[who] has a daughter, and the whole town has an opinion about her name.</li>
+        <li>news(topic==birth)->There is one more of us since this morning. [who] is well, the boy is well, and [whom], who is the father, had to lie down.</li>
+        <li>more(topic==birth)->She has a voice that carries further than our transmitter.</li>
+        <li>more(topic==birth)->We had no bell to ring, so we hit a pan.</li>
+        <li>more(topic==birth)->Nobody here has slept, and nobody minds yet.</li>
+
+        <li>news(topic==harvest)->The harvest is in, and for once the barn is too small instead of too big.</li>
+        <li>news(topic==harvest)->We have brought in what there was this [season]. It is enough, if nobody visits.</li>
+        <li>more(topic==harvest)->[who] grew a gourd the size of a child, and will not let anybody cook it.</li>
+        <li>more(topic==harvest)->Our backs are broken and our cellar is full, which is the right way round.</li>
+        <li>more(topic==harvest)->We thought of you out there, and hope your fields were kind as well.</li>
+
+        <li>news(topic==roof)->The roof of our meeting hall has come down. Nobody was under it, because nobody ever comes to meetings.</li>
+        <li>news(topic==roof)->We have put a new roof on the hall. It leaks in different places now.</li>
+        <li>more(topic==roof)->[who] says it was the wind, and [whom] says it was [who].</li>
+        <li>more(topic==roof)->We are told that a roof should last thirty years. Ours was two.</li>
+        <li>more(topic==roof)->If any of you passes by with a hammer, we will pretend it is a visit.</li>
+
+        <li>news(topic==dog)->A dog has walked in out of nowhere and made itself mayor.</li>
+        <li>news(topic==dog)->Our old dog went missing for nine days, and came back fatter than it left.</li>
+        <li>more(topic==dog)->It sleeps on [who]'s bed. [who] sleeps on the floor.</li>
+        <li>more(topic==dog)->It has bitten [whom] twice, and the town is divided about whether that counts against it.</li>
+        <li>more(topic==dog)->If it was yours, we are sorry, and you cannot have it back.</li>
+
+        <li>news(topic==death)->Old [who] died in the night, in bed, with the window open, as [whom] says it was always meant to be.</li>
+        <li>news(topic==death)->We have buried [who]. Everybody here under thirty learned to read from that voice.</li>
+        <li>more(topic==death)->We wanted somebody outside this valley to know the name.</li>
+        <li>more(topic==death)->The stories are longer already than they were when they happened.</li>
+        <li>more(topic==death)->It is very quiet by the stove.</li>
+
+        <li>news(topic==school)->Our children are learning about other places, and [who] told them to ask somebody who lives in one.</li>
+        <li>news(topic==school)->The little ones here have written down what they want to know about [home]. We have left out most of it.</li>
+        <li>more(topic==school)->They ask whether you have bears, whether the bears have you, and what you do on rest days.</li>
+        <li>more(topic==school)->The best question was whether it is lonely. We did not know what to tell them.</li>
+        <li>more(topic==school)->[whom], who is six, sends you a drawing of a house. It may be a horse.</li>
+
+        <li>news(topic==fair)->We have had our fair. [who] won the running, the throwing and the eating, and has gone to bed.</li>
+        <li>news(topic==fair)->There was a fair here yesterday, with music, if you are generous about what is music.</li>
+        <li>more(topic==fair)->A trader sold [whom] a hat that turned out to be a basket.</li>
+        <li>more(topic==fair)->We set a chair out for anybody who might come from far away, and a goat sat in it.</li>
+        <li>more(topic==fair)->Next time some of you should come and lose at something.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_TownThanks</defName>
+    <label>thanks</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterThanks</workerClass>
+    <from>Town</from>
+    <weight>0</weight>
+    <everyDays>0</everyDays>
+    <kind>PhobosRadio_TownWrites</kind>
+    <words>PhobosRadio_TownThanksWords</words>
+  </Phobos.Radio.WorldLetterDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_TownThanksWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject->Thank you, from [town]</li>
+        <li>r_subject->We have heard what you did</li>
+        <li>r_letter->[hello]\n\n[thanks] [more]\n\n[bye]</li>
+        <li>thanks->Word has reached [town] of what you did for [faction], and somebody ought to write it down and say thank you. So: thank you.</li>
+        <li>thanks->You helped our people, and you did not make a speech about it. We noticed both.</li>
+        <li>thanks->I was asked to thank you in the name of all of us at [town], and I would have done it without being asked.</li>
+        <li>more->People here say the name of [home] a little more kindly since.</li>
+        <li>more->We are not rich, and we are not many, but we have long memories.</li>
+        <li>more->Somebody proposed a statue. We have settled on this letter.</li>
+        <li>more->If you are ever in need and we are not, write.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_TownAlive</defName>
+    <label>are you alive?</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterAlive</workerClass>
+    <from>Town</from>
+    <weight>0</weight>
+    <everyDays>15</everyDays>
+    <kind>PhobosRadio_TownWrites</kind>
+    <grade>Priority</grade>
+    <words>PhobosRadio_TownAliveWords</words>
+    <facts><li>enemy</li></facts>
+    <answerDays>6</answerDays>
+    <goodwill>2</goodwill>
+  </Phobos.Radio.WorldLetterDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_TownAliveWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject->Are you alive?</li>
+        <li>r_subject->Is anybody there?</li>
+        <li>r_letter->[hello]\n\n[heard] [ask]\n\n[bye]</li>
+        <li>heard->We have heard that [enemy] came to your gate.</li>
+        <li>heard->A traveller says that there was shooting at [home], and that it was [enemy].</li>
+        <li>heard->Our operator heard your band go quiet, and then heard talk of [enemy].</li>
+        <li>ask->Nobody here can say how it ended. Are you alive?</li>
+        <li>ask->If somebody reads this, write back. One word will do.</li>
+        <li>ask->We have put a lamp in the window, which is foolish at this distance, and we will leave it there until you answer.</li>
+        <li>ask->[writer] has been sitting by the radio since and is bad company. Please write, if only for our sake.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_TownLeader</defName>
+    <label>a new leader</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterLeader</workerClass>
+    <from>Town</from>
+    <weight>0</weight>
+    <everyDays>0</everyDays>
+    <kind>PhobosRadio_TownWrites</kind>
+    <words>PhobosRadio_TownLeaderWords</words>
+    <facts><li>old</li><li>leader</li></facts>
+    <answerDays>8</answerDays>
+    <goodwill>3</goodwill>
+  </Phobos.Radio.WorldLetterDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_TownLeaderWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject->[leader] leads us now</li>
+        <li>r_subject->[faction] has a new leader</li>
+        <li>r_letter->[hello]\n\n[told] [more]\n\n[bye]</li>
+        <li>told->[old] no longer leads [faction]. From this [season] on it is [leader], and you should hear it from us before you hear it from a trader.</li>
+        <li>told->You will have dealt with [old], or heard the name. That time is over. [leader] speaks for us now.</li>
+        <li>more->Half of [town] is hopeful, and the other half is the half that always complains.</li>
+        <li>more->We do not expect much to change. We never do, and then it does.</li>
+        <li>more->A friendly word from outside would do no harm just now.</li>
+        <li>more->[leader] has promised better roads. They all do.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_TownRequest</defName>
+    <label>a request</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterRequest</workerClass>
+    <from>Town</from>
+    <weight>3</weight>
+    <everyDays>9</everyDays>
+    <kind>PhobosRadio_TownAsks</kind>
+    <grade>Priority</grade>
+    <words>PhobosRadio_TownRequestWords</words>
+    <facts><li>goods</li><li>days</li><li>price</li></facts>
+    <answerDays>15</answerDays>
+    <thenDays>1~3</thenDays>
+    <goodwill>7</goodwill>
+    <things>
+      <Pemmican>60~140</Pemmican>
+      <MealSurvivalPack>10~30</MealSurvivalPack>
+      <MedicineHerbal>15~35</MedicineHerbal>
+      <MedicineIndustrial>6~14</MedicineIndustrial>
+      <WoodLog>120~300</WoodLog>
+      <Steel>80~200</Steel>
+      <Cloth>80~200</Cloth>
+      <Beer>25~60</Beer>
+      <Chemfuel>60~160</Chemfuel>
+      <ComponentIndustrial>5~12</ComponentIndustrial>
+    </things>
+  </Phobos.Radio.WorldLetterDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_TownRequestWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject->We need [goods]</li>
+        <li>r_subject->Could you spare [goods]?</li>
+        <li>r_letter->[hello]\n\n[why] [ask]\n\n[bye]</li>
+        <li>why->A store of ours burned, and we only found out today what was in it.</li>
+        <li>why->We have counted what we have, and then counted again, and it did not help.</li>
+        <li>why->The trader we waited for went another way this [season].</li>
+        <li>why->We have more mouths here than we planned for, and they are all welcome, and they all need things.</li>
+        <li>why->Somebody left a door open, and I am not allowed to say who, but [writer] has a cousin.</li>
+        <li>ask->What we need is [goods]. If somebody of yours brings them within [days] days we will pay [price] silver, and be grateful besides.</li>
+        <li>ask->Can you bring us [goods]? We have [price] silver put by for it, and we can wait [days] days.</li>
+        <li>ask->We ask you for [goods], and not for nothing: [price] silver is in the box, for [days] days from when this reaches you.</li>
+        <li>r_endsubject->They are here, and so are we</li>
+        <li>r_endsubject->Thank you for [goods]</li>
+        <li>r_end->[hello]\n\n[glad] [gladmore]\n\n[bye]</li>
+        <li>glad->Your [goods] came. I do not think you know what that meant here.</li>
+        <li>glad->It has all been stacked and counted, and [writer] has stopped pacing.</li>
+        <li>gladmore->We have told the children that the world is mostly people like you. It is a lie, but they are small.</li>
+        <li>gladmore->When it is your store that burns, write to us first.</li>
+        <li>gladmore->I was told to keep this short, so that I would not cry on the operator.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_TownFeast</defName>
+    <label>an invitation</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterInvites</workerClass>
+    <from>Town</from>
+    <weight>2</weight>
+    <everyDays>20</everyDays>
+    <kind>PhobosRadio_TownAsks</kind>
+    <grade>Priority</grade>
+    <words>PhobosRadio_TownFeastWords</words>
+    <facts><li>day</li></facts>
+    <topics><li>harvest</li><li>founding</li><li>wedding</li></topics>
+    <goodwill>8</goodwill>
+    <gladThought>PhobosRadio_WentToFeast</gladThought>
+  </Phobos.Radio.WorldLetterDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_TownFeastWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject->Come to our feast</li>
+        <li>r_subject->You are invited: [day]</li>
+        <li>r_letter->[hello]\n\n[what] [come]\n\n[bye]</li>
+        <li>what(topic==harvest)->On [day] we feast the harvest, whether there is one or not.</li>
+        <li>what(topic==harvest)->We keep one day a year for eating everything that will not last. This year it is [day].</li>
+        <li>what(topic==founding)->It is the day [town] was founded, or near enough; the one who knew the date is dead. We keep it on [day].</li>
+        <li>what(topic==founding)->On [day] we drink to the first winter here, because nobody who was in it can believe it was survived.</li>
+        <li>what(topic==wedding)->There is to be a wedding here on [day], and the bride's mother has cooked for twice the town.</li>
+        <li>what(topic==wedding)->Two of ours are marrying on [day], and they asked for guests from far away, to make it look important.</li>
+        <li>come->Send somebody. Send anybody. We would like to see what the people at [home] look like.</li>
+        <li>come->There will be a table for you, and a roof, and somebody who sings badly until late.</li>
+        <li>come->Bring nothing but your boots and an appetite.</li>
+        <li>come->Tell us whether you can come, so that we know how many chairs to steal from the hall.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_TownQuarrel</defName>
+    <label>a quarrel</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterQuarrel</workerClass>
+    <from>Town</from>
+    <weight>2</weight>
+    <everyDays>20</everyDays>
+    <kind>PhobosRadio_TownWrites</kind>
+    <words>PhobosRadio_TownQuarrelWords</words>
+    <facts><li>other</li></facts>
+    <topics><li>water</li><li>goat</li><li>bell</li><li>bridge</li></topics>
+    <answerDays>8</answerDays>
+    <thenDays>1~3</thenDays>
+  </Phobos.Radio.WorldLetterDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_TownQuarrelWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject->Between us and [other]</li>
+        <li>r_subject->What would you say to this?</li>
+        <li>r_letter->[hello]\n\n[what] [want]\n\n[bye]</li>
+        <li>what(topic==water)->The people of [other] have dug a ditch, and our stream is now half a stream.</li>
+        <li>what(topic==water)->[other] says the spring between us is theirs. We say it is ours. The spring says nothing.</li>
+        <li>what(topic==goat)->A goat of ours was found at [other]. Then it was found in a pot at [other].</li>
+        <li>what(topic==goat)->Somebody from [other] swears that our goats ate their laundry. All of it. In one night.</li>
+        <li>what(topic==bell)->Somebody from [other] has taken the bell off our gate, and hung it on theirs, where we can hear it.</li>
+        <li>what(topic==bell)->[other] has put up a bell that they ring at four in the morning, when the wind stands towards us.</li>
+        <li>what(topic==bridge)->The bridge between us and [other] is down. We say they broke it, and they say it was ours to mend.</li>
+        <li>what(topic==bridge)->We built a bridge with [other]. They now ask us to pay for walking on it.</li>
+        <li>want->People here are looking for their guns, and I would like them to look at a letter instead. What would you say, from where you are?</li>
+        <li>want->It has come to shouting. A word from outside would weigh something: with us, or with them, or with both.</li>
+        <li>want->We ask you to stand by us in this. I was told to write that. Myself, I only want it over.</li>
+        <li>r_endsubject->How it ended with [other]</li>
+        <li>r_end->[hello]\n\n[end]\n\n[bye]</li>
+        <li>end(outcome==Backed)->We read your letter out in the hall, and then we sent a copy to [other]. They have given way. They have also asked us who you think you are.</li>
+        <li>end(outcome==Backed)->You stood by us, and it was enough. [other] will not forget it, and neither will we, each in our own way.</li>
+        <li>end(outcome==Peace)->I do not know how you did it. Both sides read your letter, both sides were a little ashamed, and then somebody from [other] laughed. It is settled.</li>
+        <li>end(outcome==Peace)->There was a long evening, with your letter on the table between us and [other]. We have an agreement, and a headache.</li>
+        <li>end(outcome==Failed)->We read your letter to them, and they read it back to us in a funny voice. Nothing is settled, and now both of us are cross with you as well.</li>
+        <li>end(outcome==Failed)->You meant well. It was taken badly, by both. It will go on until somebody forgets how it began.</li>
+        <li>end(outcome==Out)->You wrote that it was no business of yours, and you are right. It burned itself out in the end, as most things do.</li>
+        <li>end(outcome==Out)->It is over, in so far as everybody is tired. We do not hold it against you that you kept out of it.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_Astray</defName>
+    <label>not meant for you</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterAstray</workerClass>
+    <from>Town</from>
+    <weight>2</weight>
+    <everyDays>15</everyDays>
+    <kind>PhobosRadio_NotForYou</kind>
+    <words>PhobosRadio_AstrayWords</words>
+    <facts><li>other</li><li>who</li></facts>
+    <topics><li>prices</li><li>lead</li></topics>
+    <answerDays>10</answerDays>
+    <goodwill>3</goodwill>
+    <leads>
+      <li>OpportunitySite_ItemStash</li>
+    </leads>
+  </Phobos.Radio.WorldLetterDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_AstrayWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject->For [who], at [other]</li>
+        <li>r_letter->For [who], at [other]. From [town]. To be opened by nobody else.</li>
+        <li>r_letter->[who], at [other]. Private.\n\n(Somebody has written across the corner: "not known here, try [home]".)</li>
+        <li>r_letter->To [who], [other].\n\n(It has been sealed twice, and it has come to the wrong place.)</li>
+        <li>r_inside(topic==prices)->[who], here is the list you asked for: what our trader has, what it costs, and what we pay. Keep it to yourself, or everybody will want the same. [inend]</li>
+        <li>r_inside(topic==lead)->[who], I have drawn you the place I told you of. Nobody has been there yet, as far as I know, and I would go soon. [inend]</li>
+        <li>r_inside(topic==nothing)->[who], I miss you. That is all. I have written nine pages about the weather and thrown them away, because that was all that was in them. [inend]</li>
+        <li>inend->Burn this, and give my love to your mother.</li>
+        <li>inend->You still owe me a hat.</li>
+        <li>inend->Do not write back; my people read everything.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ==== People the colony has met ==== -->
+
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_MetThanks</defName>
+    <label>somebody remembers</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterMet</workerClass>
+    <from>Met</from>
+    <weight>5</weight>
+    <kind>PhobosRadio_MetWrites</kind>
+    <words>PhobosRadio_MetWords</words>
+    <facts><li>helper</li></facts>
+    <goodwill>3</goodwill>
+  </Phobos.Radio.WorldLetterDef>
+
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_MetPresent</defName>
+    <label>a present</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterMet</workerClass>
+    <from>Met</from>
+    <weight>3</weight>
+    <kind>PhobosRadio_MetWrites</kind>
+    <words>PhobosRadio_MetPresentWords</words>
+    <facts><li>helper</li><li>goods</li></facts>
+    <goodwill>3</goodwill>
+    <things>
+      <Chocolate>15~40</Chocolate>
+      <Beer>10~25</Beer>
+      <MealSurvivalPack>6~14</MealSurvivalPack>
+      <MedicineHerbal>8~16</MedicineHerbal>
+      <MedicineIndustrial>3~6</MedicineIndustrial>
+      <Cloth>40~90</Cloth>
+      <Silver>60~160</Silver>
+    </things>
+  </Phobos.Radio.WorldLetterDef>
+
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_MetJoin</defName>
+    <label>somebody asks to come</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterJoin</workerClass>
+    <from>Met</from>
+    <weight>2</weight>
+    <kind>PhobosRadio_MetWrites</kind>
+    <grade>Priority</grade>
+    <words>PhobosRadio_MetJoinWords</words>
+    <facts><li>helper</li></facts>
+    <answerDays>10</answerDays>
+    <thenDays>2~6</thenDays>
+  </Phobos.Radio.WorldLetterDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_MetWords</defName>
+    <include><li>PhobosRadio_MetShared</li></include>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject->Do you remember me?</li>
+        <li>r_subject->From [writer], who was at [home] once</li>
+        <li>r_letter->[met]\n\n[since] [kind]\n\n[metbye]</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_MetPresentWords</defName>
+    <include><li>PhobosRadio_MetShared</li></include>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject->Something for all of you</li>
+        <li>r_subject->It is not much</li>
+        <li>r_letter->[met]\n\n[kind] [present]\n\n[metbye]</li>
+        <li>present->Somebody who was going your way has [goods] for you, from me. It is not much, and it is not charity either: it is a debt.</li>
+        <li>present->With this come [goods]. Do not send them back; I would only send them again.</li>
+        <li>present->I have done well enough to send you [goods], and I want you to know that I could not have, if it were not for you.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_MetJoinWords</defName>
+    <include><li>PhobosRadio_MetShared</li></include>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject->May I come and live with you?</li>
+        <li>r_subject->A question, from [writer]</li>
+        <li>r_letter->[met]\n\n[kind] [ask]\n\n[metbye]</li>
+        <li>ask->I have thought about it since the [season] began, and I will just ask: is there room for me at [home]?</li>
+        <li>ask->There is nothing for me at [town] that I could not leave tonight. If you would have me, I would come, and I would work.</li>
+        <li>ask->I have a pack and two good boots, and I know the way. You need only say yes.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_MetShared</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>met(topic==healed)->I was carried through your door once, and I walked out of it again. You may not know my name, because I was not much use at talking then. It is [writer].</li>
+        <li>met(topic==healed)->You sewed me up at [home] and let me go, and nobody asked me for anything. I have told that story here so often that they finish it for me.</li>
+        <li>met(topic==freed)->You had me locked up at [home], and then you opened the door. I have thought about that door a great deal since.</li>
+        <li>met(topic==freed)->We met when I was your prisoner. I came to do you harm, you fed me, and then you let me walk home.</li>
+        <li>met(topic==traded)->We traded once, at [home]. You will have forgotten it. I have haggled with half the world since, and I remember you because you were fair.</li>
+        <li>met(topic==traded)->I came through [home] with a pack animal and a bad cough, and we did business. It was the best day of that whole road.</li>
+        <li>since->I am at [town] now. I have a bed, a trade, and a window that faces the right way.</li>
+        <li>since->Life has been ordinary since, and I recommend it.</li>
+        <li>since->I have a limp and a garden. The garden is doing better.</li>
+        <li>kind(helped==true)->Is [helper] still with you? Tell [helper] that I have not forgotten.</li>
+        <li>kind(helped==true)->I think of [helper] when things go wrong here, and ask myself what would be done at [home].</li>
+        <li>kind(helped==false)->I never learned who it was I have to thank, so I thank all of you.</li>
+        <li>kind(helped==false)->I do not know which of you are still there. Whoever is: it mattered.</li>
+        <li>metbye->Be well.</li>
+        <li>metbye->Think of me sometimes, as I do of you.</li>
+        <li>metbye->I hope this finds all of you, and I do mean all.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_KinWrites</defName>
+    <label>family</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterKin</workerClass>
+    <from>Met</from>
+    <weight>2</weight>
+    <everyDays>12</everyDays>
+    <kind>PhobosRadio_MetWrites</kind>
+    <words>PhobosRadio_KinWords</words>
+    <facts><li>reader</li><li>kin</li></facts>
+  </Phobos.Radio.WorldLetterDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_KinWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject->For [reader]</li>
+        <li>r_subject->For [reader], from your [kin]</li>
+        <li>r_letter->[dear]\n\n[found] [life]\n\n[kinbye]</li>
+        <li>dear->[reader], it is me, your [kin].</li>
+        <li>dear->Dear [reader],</li>
+        <li>dear->[reader]! If this is the right [home], and the right [reader], then it is [writer] who writes this.</li>
+        <li>found(topic==family)->Somebody said your name at [town], and I dropped what I was carrying.</li>
+        <li>found(topic==family)->I have asked every trader for a year whether they knew of you, and at last one did.</li>
+        <li>found(topic==family)->I was told that [home] takes letters, so I am writing one. You know how I hate writing.</li>
+        <li>found(topic==partner)->I was not going to write. I have not been going to write for a long time, and I am tired of it.</li>
+        <li>found(topic==partner)->I found something of yours in a coat today. I will not say what it was. You know what it was.</li>
+        <li>life->I am with [faction] now, and they treat me decently.</li>
+        <li>life->I am older, and no wiser, and I have all my teeth but one.</li>
+        <li>life->It is quiet here. I think you would like it, and then hate it, and then like it.</li>
+        <li>life->I still tell people the story about the ladder. I tell it so that you come out of it well.</li>
+        <li>kinbye->Eat something. You never eat.</li>
+        <li>kinbye->Write back, even if it is only one line, even if you are angry.</li>
+        <li>kinbye->I carry you with me, for what that is worth out here.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ==== Strangers ==== -->
+
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_Prince</defName>
+    <label>silver to move</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterPrince</workerClass>
+    <from>Stranger</from>
+    <weight>3</weight>
+    <everyDays>25</everyDays>
+    <kind>PhobosRadio_StrangerWrites</kind>
+    <words>PhobosRadio_PrinceWords</words>
+    <facts><li>silver</li></facts>
+    <topics><li>prince</li><li>widow</li><li>banker</li></topics>
+    <answerDays>8</answerDays>
+    <thenDays>2~4</thenDays>
+    <silver>100~220</silver>
+    <trueChance>0.17</trueChance>
+    <returns>5</returns>
+    <gladThought>PhobosRadio_PrinceWasReal</gladThought>
+    <sorryThought>PhobosRadio_PaidAPrince</sorryThought>
+  </Phobos.Radio.WorldLetterDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_PrinceWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject->A matter of great confidence</li>
+        <li>r_subject->URGENT: to the honoured leader of [home]</li>
+        <li>r_subject->Silver that is yours by right</li>
+        <li>r_letter->[unknown] [who] [matter]\n\n[price] [trust]\n\n[end]</li>
+        <li>who(topic==prince)->I am a prince of a house that you will have heard of, and I may not write its name.</li>
+        <li>who(topic==prince)->My father was the lord of nine moons, and his brother has eight of them now.</li>
+        <li>who(topic==widow)->I am the widow of a general, and I have not long to live.</li>
+        <li>who(topic==widow)->My late husband, the general, spoke on his last day of [home], and I do not know why.</li>
+        <li>who(topic==banker)->I keep the accounts of a bank that no longer stands.</li>
+        <li>who(topic==banker)->I am a clerk, and I have found a mistake in a ledger. It is a very large mistake.</li>
+        <li>matter->There is silver, more than one person can carry, and it must leave where it is before the end of the [season].</li>
+        <li>matter->A chest has been held at a customs house for eleven years for the want of one honest friend.</li>
+        <li>matter->The sum cannot be written here. It is the sort of sum that is weighed.</li>
+        <li>price->All that stands between us and it is a fee of [silver] silver. You shall have it back five times over.</li>
+        <li>price->The guards ask [silver] silver to look the other way. I have nothing left to pay them with. Whoever helps me shall have five for every one.</li>
+        <li>price->There is a stamp to be bought, and it costs [silver] silver. Send it, and a share is yours.</li>
+        <li>end->Tell nobody. Act today. God keep you.</li>
+        <li>end->I await your silver with tears of friendship.</li>
+        <li>end->You are the only one I have written to.</li>
+        <li>r_againsubject->We are so nearly there</li>
+        <li>r_againsubject->A small difficulty</li>
+        <li>r_again->[again1] [again2]\n\n[end]</li>
+        <li>again1->Your silver came, and I wept. Then the captain of the guard was replaced, and the new one has children.</li>
+        <li>again1->It is all arranged! The chest was on the cart! And then there was a tax.</li>
+        <li>again1->You will not believe what has happened with the stamp.</li>
+        <li>again2->It is only [silver] silver more, and then it is done. I give you my word, which is the word of a whole family.</li>
+        <li>again2->They want [silver] silver this time. After that there is nobody left who could ask for anything.</li>
+        <li>r_truesubject->As I promised</li>
+        <li>r_true->[true1]\n\n[true2]</li>
+        <li>true1->I wrote to four hundred people, and you are the one who answered. The chest is through, and here is your share.</li>
+        <li>true1->Nobody believed me. I would not have believed me. With this comes what I promised you, to the coin.</li>
+        <li>true2->I am going home now, to speak with my uncle. If you hear of a war, it was a short one.</li>
+        <li>true2->I shall never be able to explain to anybody how this was done, and neither will you. Good luck to us both.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_KneeOilLetter</defName>
+    <label>knee oil</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterSale</workerClass>
+    <from>Stranger</from>
+    <weight>2</weight>
+    <everyDays>30</everyDays>
+    <kind>PhobosRadio_StrangerWrites</kind>
+    <words>PhobosRadio_KneeOilWords</words>
+    <facts><li>silver</li></facts>
+    <answerDays>8</answerDays>
+    <thenDays>2~5</thenDays>
+    <silver>40~80</silver>
+    <trueChance>0.17</trueChance>
+    <things>
+      <Chemfuel>10~20</Chemfuel>
+    </things>
+    <trueThings>
+      <MedicineHerbal>12~20</MedicineHerbal>
+      <MedicineIndustrial>4~7</MedicineIndustrial>
+    </trueThings>
+    <gladThought>PhobosRadio_GoodBargain</gladThought>
+    <sorryThought>PhobosRadio_KneeOil</sorryThought>
+  </Phobos.Radio.WorldLetterDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_KneeOilWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject->Do your knees hurt?</li>
+        <li>r_subject->Doctors HATE this oil</li>
+        <li>r_subject->Your knees, and what to do about them</li>
+        <li>r_letter->[knee] [oil]\n\n[price] [trust]</li>
+        <li>knee->Do your knees hurt? Of course they do. You live on a rim world.</li>
+        <li>knee->My grandmother had the knees of a girl until she was a hundred and two, and then she was eaten by something.</li>
+        <li>knee->There are two kinds of people: those who know about the oil, and those who cannot get up from a chair.</li>
+        <li>oil->I press it myself, from something I find near the old wrecks. It warms. It tingles. It has a smell that you will get used to.</li>
+        <li>oil->The recipe is secret, and so is the main ingredient, and so is where I get it.</li>
+        <li>oil->One drop for a knee, two for a hip. Do not smoke while you use it.</li>
+        <li>price->A crate is [silver] silver, and the jars are yours to keep.</li>
+        <li>price->For [silver] silver I send a crate, and for nothing at all I throw in my good wishes.</li>
+        <li>r_sentsubject->Your oil is here!</li>
+        <li>r_sent->Dear customer! Here is your oil. Rub it in slowly, away from the stove, and tell your neighbours. [trust]</li>
+        <li>r_sent->It is here! Shake it first. Not near a fire. [trust]</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_MapLetter</defName>
+    <label>a map for sale</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterMap</workerClass>
+    <from>Stranger</from>
+    <weight>2</weight>
+    <everyDays>30</everyDays>
+    <kind>PhobosRadio_StrangerWrites</kind>
+    <words>PhobosRadio_MapWords</words>
+    <facts><li>silver</li></facts>
+    <answerDays>8</answerDays>
+    <thenDays>1~3</thenDays>
+    <silver>90~180</silver>
+    <trueChance>0.2</trueChance>
+    <gladThought>PhobosRadio_GoodBargain</gladThought>
+    <sorryThought>PhobosRadio_MapToNowhere</sorryThought>
+    <leads>
+      <li>OpportunitySite_ItemStash</li>
+    </leads>
+  </Phobos.Radio.WorldLetterDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_MapWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject->I know where it fell</li>
+        <li>r_subject->A map, for somebody with good legs</li>
+        <li>r_letter->[unknown] [what] [why]\n\n[price] [trust]</li>
+        <li>what->I have seen something in the hills that nobody has been to since it was left there.</li>
+        <li>what->There is a place, not far from you, where somebody once put a great deal and did not come back.</li>
+        <li>what->I worked for a man who buried things. He has no more use for them.</li>
+        <li>why->I cannot go myself: I have a bad leg, and people who know my face.</li>
+        <li>why->I would go, if there were two of me.</li>
+        <li>why->I am too old to dig, and my son is too honest.</li>
+        <li>price->I have drawn it all on one sheet, and the sheet costs [silver] silver.</li>
+        <li>price->For [silver] silver I send you the map, and I forget that I ever drew it.</li>
+        <li>r_sentsubject->The map</li>
+        <li>r_sent->Here it is. Go at dawn, keep the sun on your left, and do not dig where the stones are white. [trust]</li>
+        <li>r_sent->As agreed, the map. I drew it from memory. I have a very good memory, or I think I have. [trust]</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_Newsletter</defName>
+    <label>a newsletter</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterNewsletter</workerClass>
+    <from>Stranger</from>
+    <weight>2</weight>
+    <everyDays>60</everyDays>
+    <kind>PhobosRadio_StrangerWrites</kind>
+    <words>PhobosRadio_NewsletterWords</words>
+    <facts><li>who</li></facts>
+    <topics><li>moss</li><li>weather</li><li>recipe</li><li>letters</li><li>correction</li><li>stones</li></topics>
+    <answerDays>5</answerDays>
+    <thenDays>2~5</thenDays>
+  </Phobos.Radio.WorldLetterDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_NewsletterWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject(topic==moss)->THE MOSS GAZETTE: which way does it grow?</li>
+        <li>r_subject(topic==weather)->THE MOSS GAZETTE: special weather issue</li>
+        <li>r_subject(topic==recipe)->THE MOSS GAZETTE: the recipe page</li>
+        <li>r_subject(topic==letters)->THE MOSS GAZETTE: our readers write</li>
+        <li>r_subject(topic==correction)->THE MOSS GAZETTE: a correction</li>
+        <li>r_subject(topic==stones)->THE MOSS GAZETTE: are stones worth it?</li>
+        <li>r_letter->Welcome to another issue of THE MOSS GAZETTE, which you receive because you receive it!\n\n[page]\n\n[foot]</li>
+        <li>page(topic==moss)->It is said that moss grows on the north side. [who] has looked at four hundred trees, and reports that it grows where it likes.</li>
+        <li>page(topic==moss)->FIVE KINDS OF MOSS YOU ARE STANDING ON. Number three will not surprise you, as it is the same as number two.</li>
+        <li>page(topic==weather)->There has been weather. Our correspondent [who] stood in it, and describes it as "all over the place".</li>
+        <li>page(topic==weather)->This [season] will be followed by another. We shall report.</li>
+        <li>page(topic==recipe)->MOSS SOUP. Take moss. Take water. Take your time. [who] adds: take something else to eat.</li>
+        <li>page(topic==recipe)->This issue's recipe had to be left out, as [who] is still unwell.</li>
+        <li>page(topic==letters)->"Please stop sending me this", writes a reader. Thank you for writing! We love to hear from you, and have put you down for two.</li>
+        <li>page(topic==letters)->"Who are you?", asks a reader from [town]. What a good question. We may run a series.</li>
+        <li>page(topic==correction)->In our last issue we wrote that lichen is a moss. We have received one letter about this. It was forty pages long, and it was from [who].</li>
+        <li>page(topic==correction)->The picture in our last issue was printed upside down. Several readers preferred it.</li>
+        <li>page(topic==stones)->Some of our readers would like more about stones. [who] has resigned over it.</li>
+        <li>page(topic==stones)->STONES: FOR AND AGAINST. For: moss grows on them. Against: nothing was sent in.</li>
+        <li>foot->To receive THE MOSS GAZETTE for ever, do nothing.</li>
+        <li>foot->Not your sort of thing? Simply tell us, and we will be very hurt.</li>
+        <li>foot->Next issue: more.</li>
+        <li>r_endsubject->THE MOSS GAZETTE: thank you for renewing!</li>
+        <li>r_end->We have your letter! You have chosen the Cancelled Readers' Edition, which is this one page, and which comes only once.\n\nIt has been an honour to be ignored by you.</li>
+        <li>r_end->You have asked us to stop. [who] read it out, and it was very quiet in the office. So: goodbye, and may moss grow on you, in the nicest sense.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_ChainLetter</defName>
+    <label>a chain letter</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterChain</workerClass>
+    <from>Stranger</from>
+    <weight>1.5</weight>
+    <everyDays>40</everyDays>
+    <kind>PhobosRadio_StrangerWrites</kind>
+    <words>PhobosRadio_ChainWords</words>
+    <answerDays>6</answerDays>
+    <goodwill>-1</goodwill>
+    <gladThought>PhobosRadio_ChainLetterFun</gladThought>
+  </Phobos.Radio.WorldLetterDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_ChainWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject->DO NOT BREAK THIS LETTER</li>
+        <li>r_subject->This letter has been round the planet nine times</li>
+        <li>r_letter->[begin] [doom] [luck]\n\n[send]</li>
+        <li>begin->This letter has been round the planet nine times, and now it has found you.</li>
+        <li>begin->This letter was begun by a holy man who sat on a pole.</li>
+        <li>begin->DO NOT THROW THIS LETTER AWAY.</li>
+        <li>doom->A farmer near [town] threw it in the stove, and his hens have looked at him strangely since.</li>
+        <li>doom->One woman kept it in a drawer. The drawer is stuck now.</li>
+        <li>doom->A whole town laughed at it once. You have not heard of that town, and there is your answer.</li>
+        <li>luck->A soldier copied it out four times, and found a boot that fitted.</li>
+        <li>luck->A cook sent it on the same evening, and her bread has risen ever since.</li>
+        <li>send->Send it to four neighbours before the week is out, and something nice will happen. We cannot say what.</li>
+        <li>send->Four copies. Four towns. You know what to do. [trust]</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_SickChild</defName>
+    <label>a child is ill</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterChild</workerClass>
+    <from>Stranger</from>
+    <weight>2.5</weight>
+    <everyDays>20</everyDays>
+    <kind>PhobosRadio_StrangerWrites</kind>
+    <words>PhobosRadio_SickChildWords</words>
+    <facts><li>goods</li><li>days</li><li>child</li><li>helper</li></facts>
+    <answerDays>9</answerDays>
+    <thenDays>1~3</thenDays>
+    <goodwill>10</goodwill>
+    <trueChance>0.4</trueChance>
+    <things>
+      <MedicineIndustrial>3~6</MedicineIndustrial>
+      <MedicineHerbal>8~14</MedicineHerbal>
+    </things>
+    <gladThought>PhobosRadio_ChildWell</gladThought>
+    <sorryThought>PhobosRadio_ChildGone</sorryThought>
+  </Phobos.Radio.WorldLetterDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_SickChildWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject->Please read this</li>
+        <li>r_subject->It is about a child</li>
+        <li>r_subject->Is there a doctor at [home]?</li>
+        <li>r_letter->[unknown] [ill] [ask]\n\n[trust] [please]</li>
+        <li>ill->My [child] has had a fever for six days, and there is nobody at [town] who knows what it is.</li>
+        <li>ill->[child] is seven. [child] does not get up any more, and has stopped asking why.</li>
+        <li>ill->We came to [town] because we were told that there was a doctor here. There was, until the [season] before last.</li>
+        <li>ask->They say it wants [goods], and there is none to be had here for any silver. There may be [days] days left in which it would help.</li>
+        <li>ask->If somebody could bring [goods] to [town] within [days] days, or if somebody who knows about these things would only write and tell us what to do.</li>
+        <li>please->I have nothing to pay you with. I would owe it to you for as long as I live.</li>
+        <li>please->I have written this to everybody whose name I could find.</li>
+        <li>please->Please.</li>
+        <li>r_wellsubject->[child] is well</li>
+        <li>r_wellsubject->[child] asked for soup</li>
+        <li>r_well(helped==true)->We did everything that [helper] wrote, in the order it was written, and held the page over the bed all night. This morning [child] asked for soup, and then for more of it. [thank]</li>
+        <li>r_well(helped==false)->It worked. The fever broke in the night, and this morning [child] asked for soup, and then for more of it. [thank]</li>
+        <li>thank->I do not know how one thanks people for that. I am trying, and this is as far as I have got.</li>
+        <li>thank->You believed a letter from a stranger. I hope that nobody ever makes you sorry for it.</li>
+        <li>r_gonesubject->About [child]</li>
+        <li>r_gone->You do not need to look for medicine any more. [child] died on the second night after I wrote to you. I know that people get such letters every week, and that most of them are lies. I would not have believed it either.</li>
+        <li>r_gone->I wrote to you about [child]. It is over. I am writing to everybody I had asked, so that nobody sets out for nothing.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ==== The last letter ==== -->
+
+  <Phobos.Radio.WorldLetterDef>
+    <defName>PhobosRadio_LastLetter</defName>
+    <label>the last letter</label>
+    <workerClass>Phobos.Radio.Services.WorldLetterLast</workerClass>
+    <from>Town</from>
+    <weight>0</weight>
+    <everyDays>0</everyDays>
+    <kind>PhobosRadio_TownWrites</kind>
+    <words>PhobosRadio_LastWords</words>
+    <sorryThought>PhobosRadio_ReadLastLetter</sorryThought>
+  </Phobos.Radio.WorldLetterDef>
+
+  <RulePackDef>
+    <defName>PhobosRadio_LastWords</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_subject->Nothing much, from [town]</li>
+        <li>r_subject->News from [town]</li>
+        <li>r_letter->[quiet] [plan]\n\n[soon]</li>
+        <li>quiet->It is a quiet evening here at [town], so I thought I would write.</li>
+        <li>quiet->There is nothing to tell you. The weather has been kind, and the bread has been good.</li>
+        <li>quiet->I am on watch tonight, which at [town] means that I sit on the wall with a lamp and write letters.</li>
+        <li>plan->We are going to paint the hall when the [season] is over. Blue, I think. There has been a vote, and nobody will tell me how it went.</li>
+        <li>plan->I have planted the seeds. I will tell you what came up.</li>
+        <li>plan->The children have learned the whole alphabet, and they want to write to you next time.</li>
+        <li>soon->More soon.</li>
+        <li>soon->I will finish this tomorrow. There is somebody at the gate.</li>
+        <li>soon->Until next time, then.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+</Defs>

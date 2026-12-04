@@ -248,7 +248,8 @@ public sealed partial class Window_RadioMail
             actions.Add(new MailAction("PhobosRadioPost_Block".Translate().Resolve(), () => Block(sender), null, "PhobosRadioPost_BlockTip".Translate(message.from.Named("FROM")).Resolve()));
         }
         if (message.kind != null) actions.AddRange(message.kind.Worker.Actions(message));
-        if (message.place is MapParent { Destroyed: false } writer && writer != home.Parent && message.kind != RadioMailDefOf.PhobosRadio_Research && message.kind != RadioMailDefOf.PhobosRadio_ResearchOffer)
+        // What the world writes is answered in its own ways, or not at all.
+        if (message.kind?.Worker is not RadioMailWorld && message.place is MapParent { Destroyed: false } writer && writer != home.Parent && message.kind != RadioMailDefOf.PhobosRadio_Research && message.kind != RadioMailDefOf.PhobosRadio_ResearchOffer)
             actions.Insert(0, new MailAction("PhobosRadioPost_Answer".Translate().Resolve(), () => WriteTo(writer, message.grade),
                 places.Contains(writer) ? null : "PhobosRadioMail_NoneServesBoth".Translate(writer.LabelCap.Named("TOWN")).Resolve(), "PhobosRadioPost_AnswerTip".Translate(writer.LabelCap.Named("PLACE")).Resolve()));
         if (RadioMail.IsOld(message)) return;
