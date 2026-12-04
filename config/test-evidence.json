@@ -197,6 +197,14 @@
     "1608": {"parts": {
       "asked for the parts": [{"key": "dispatch.asked", "variant": "Parts"}]
     }},
+    "1641": [{"key": "framework.forecast-page"}],
+    "1642": [{"key": "framework.weather-read"}],
+    "1643": [{"key": "framework.forecast-judged"}],
+    "1644": [{"key": "framework.frost-warning"}],
+    "1645": {"parts": {
+      "a held weather came": [{"key": "framework.forecast-held"}],
+      "it gave way": [{"key": "framework.forecast-gave-way"}]
+    }},
     "1611": [{"key": "dispatch.turned-back", "variant": "gone"}],
     "1617": [{"key": "dispatch.arrived", "variant": "PhobosCourier_Road"}],
     "1622": ["radio.dispatch-misheard"],

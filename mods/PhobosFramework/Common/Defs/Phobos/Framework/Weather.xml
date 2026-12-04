@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The nine o'clock reading (D'thorga Framework 0.451.0; docs/development/weather-station.md, WX4): somebody walks out to the weather screen once a morning and writes
+    down what it shows. Research work, before the bench (100) as adjusting machines is: a short task, and the bench is there all day. With no screen on a map it is skipped at once.
+  -->
+  <JobDef>
+    <defName>PhobosFramework_ReadWeather</defName>
+    <driverClass>Phobos.Framework.Forecasts.JobDriver_PhobosReadWeather</driverClass>
+    <reportString>reading TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>PhobosFramework_ReadWeather</defName>
+    <label>read the weather</label>
+    <giverClass>Phobos.Framework.Forecasts.WorkGiver_PhobosReadWeather</giverClass>
+    <workType>Research</workType>
+    <verb>read</verb>
+    <gerund>reading</gerund>
+    <priorityInType>106</priorityInType>
+    <requiredCapacities>
+      <li>Sight</li>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+  </WorkGiverDef>
+</Defs>

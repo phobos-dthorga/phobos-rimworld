@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The setup wizard's page for this mod (docs/development/first-load-setup-wizard.md). Raise version when its choices change, so players see it again. -->
+  <Phobos.Framework.Setup.PhobosSetupPageDef>
+    <defName>PhobosSetup_Weather</defName>
+    <label>D'thorga Weather</label>
+    <description>A weather station: a barometer, and a weather screen that somebody reads each morning. It tells the days ahead with honest odds, and frost the evening before.</description>
+    <order>46</order>
+    <version>1</version>
+    <settings>
+      <li>framework.weatherCard</li>
+      <li>framework.frostWarnings</li>
+    </settings>
+    <guideUrl>https://github.com/phobos-dthorga/phobos-rimworld/blob/main/docs/player-guide/weather.md</guideUrl>
+  </Phobos.Framework.Setup.PhobosSetupPageDef>
+</Defs>

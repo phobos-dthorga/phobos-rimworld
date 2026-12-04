@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The weather station (Framework 0.451.0; docs/development/weather-station.md). -->
+  <PhobosForecast_KindFair>fair</PhobosForecast_KindFair>
+  <PhobosForecast_KindCloud>cloud</PhobosForecast_KindCloud>
+  <PhobosForecast_KindFog>fog</PhobosForecast_KindFog>
+  <PhobosForecast_KindDust>blowing sand</PhobosForecast_KindDust>
+  <PhobosForecast_KindRain>rain</PhobosForecast_KindRain>
+  <PhobosForecast_KindSnow>snow</PhobosForecast_KindSnow>
+  <PhobosForecast_KindStorm>thunder</PhobosForecast_KindStorm>
+
+  <PhobosForecast_Today>today</PhobosForecast_Today>
+  <PhobosForecast_Tomorrow>tomorrow</PhobosForecast_Tomorrow>
+  <PhobosForecast_DayAfter>day after</PhobosForecast_DayAfter>
+
+  <PhobosForecast_GlassFair>fair</PhobosForecast_GlassFair>
+  <PhobosForecast_GlassChanging>changing</PhobosForecast_GlassChanging>
+  <PhobosForecast_GlassStormy>stormy</PhobosForecast_GlassStormy>
+  <PhobosForecast_GlassLine>Outlook: {READING}. {CHANGE}.</PhobosForecast_GlassLine>
+  <PhobosForecast_ChangeWithin>The weather changes within {HOURS} hours</PhobosForecast_ChangeWithin>
+  <PhobosForecast_ChangeBetween>The weather changes in {SOONEST} to {LATEST} hours</PhobosForecast_ChangeBetween>
+
+  <PhobosForecast_NoWeatherHere>The sky here does not change, so there is nothing to foretell.</PhobosForecast_NoWeatherHere>
+  <PhobosForecast_Forced>Something unnatural holds the weather as it is. Nobody can say when it lets go, or what comes then.</PhobosForecast_Forced>
+  <PhobosForecast_ScreenRoofed>Under a roof: it must stand in the open</PhobosForecast_ScreenRoofed>
+  <PhobosForecast_ScreenShutIn>Walls or roofs stand too close on every side: it reads nothing true</PhobosForecast_ScreenShutIn>
+  <PhobosForecast_ScreenPlace>Open ground round it: reads {SHARE} true</PhobosForecast_ScreenPlace>
+  <PhobosForecast_ScreenHot>Something hot stands near: it reads {DEGREES} too warm</PhobosForecast_ScreenHot>
+  <PhobosForecast_PlaceHot>Something hot stands near, so it reads too warm.</PhobosForecast_PlaceHot>
+  <PhobosForecast_PlaceRoofed>It must stand under the open sky.</PhobosForecast_PlaceRoofed>
+  <PhobosForecast_Record>Mornings read: {READINGS} of {FULL}</PhobosForecast_Record>
+  <PhobosForecast_ReadingDue>Waits for this morning's reading, until noon</PhobosForecast_ReadingDue>
+  <PhobosForecast_TonightLine>Tonight's low: {LOW}</PhobosForecast_TonightLine>
+
+  <PhobosForecast_Open>Forecast</PhobosForecast_Open>
+  <PhobosForecast_OpenDesc>Open the weather station's page: the days ahead with their odds, hour by hour, and how often it has been right.</PhobosForecast_OpenDesc>
+
+  <PhobosForecast_CardLow>Tonight {LOW}</PhobosForecast_CardLow>
+  <PhobosForecast_CardTip>Each day's likeliest sky, and the chance of rain or snow at some time in it. The odds are true: of all the days given 70%, about seven in ten are wet.\n\nClick for the station's page. Where this card stands, or whether it is shown, is in the mod settings.</PhobosForecast_CardTip>
+  <PhobosForecast_CardNeedsScreen>A weather screen, read each morning, would show temperatures and see further ahead.</PhobosForecast_CardNeedsScreen>
+  <PhobosForecast_CardNeedsReading>The weather screen has not been read yet. Somebody who does research reads it between eight and noon.</PhobosForecast_CardNeedsReading>
+
+  <PhobosForecast_Title>Weather at {PLACE}</PhobosForecast_Title>
+  <PhobosForecast_Span>{LOW} to {HIGH}</PhobosForecast_Span>
+  <PhobosForecast_DayTip>{CHANCE}: the chance of rain, snow or thunder at some time in the day. The picture is the sky it is likeliest to show.</PhobosForecast_DayTip>
+  <PhobosForecast_NowLine>Now: {WEATHER}</PhobosForecast_NowLine>
+  <PhobosForecast_NoBarometer>A barometer would make it surer, most of all about the next change.</PhobosForecast_NoBarometer>
+  <PhobosForecast_Surprised>Within the last day the weather changed in a way nobody could have seen coming.</PhobosForecast_Surprised>
+  <PhobosForecast_SkillTip>How far this station sees: the next change rightly {NEXT} of the time, and a day ahead {DAY}. Where it loses the thread, it falls back on what is usual here. The odds it gives allow for that.\n\nMore instruments, a screen in open ground and a reading every morning make it see further.</PhobosForecast_SkillTip>
+  <PhobosForecast_Clock>{HOUR}h</PhobosForecast_Clock>
+  <PhobosForecast_HourTip>In {HOURS} hours:</PhobosForecast_HourTip>
+  <PhobosForecast_RecordNone>How its forecasts turned out will be shown here, from the first whole day on.</PhobosForecast_RecordNone>
+  <PhobosForecast_RecordHead>Right about rain and snow on {RIGHT} of the last {DAYS} days. Bars: the chance it gave the evening before. Below each: what came.</PhobosForecast_RecordHead>
+  <PhobosForecast_RecordCame>It gave {CHANCE}, and rain or snow came.</PhobosForecast_RecordCame>
+  <PhobosForecast_RecordDry>It gave {CHANCE}, and the day stayed dry.</PhobosForecast_RecordDry>
+  <PhobosForecast_RecordLow>Lowest: {LOW} foretold, {CAME} came.</PhobosForecast_RecordLow>
+
+  <PhobosForecast_FrostLabel>Frost tonight: {LOW}</PhobosForecast_FrostLabel>
+  <PhobosForecast_FrostText>The weather station expects {LOW} before the morning. In the open, about this many plants would be lost to the cold:\n\n{CROPS}\n\nWhat is ripe can be brought in tonight. A roof over a closed, heated space would save the rest.</PhobosForecast_FrostText>
+  <PhobosForecast_FrostCrop>{COUNT} of {CROP}</PhobosForecast_FrostCrop>
+  <PhobosForecast_FrostSafe>Safe at that temperature: {CROPS}.</PhobosForecast_FrostSafe>
+
+  <PhobosFramework_SectionWeather>Weather station</PhobosFramework_SectionWeather>
+  <PhobosFramework_SettingWeatherCard>Weather card</PhobosFramework_SettingWeatherCard>
+  <PhobosFramework_SettingWeatherCardDesc>A small card with the days ahead, on every map that has a barometer or a weather screen. Choose where it stands, or switch it off.</PhobosFramework_SettingWeatherCardDesc>
+  <PhobosFramework_WeatherCardTopRight>Top right</PhobosFramework_WeatherCardTopRight>
+  <PhobosFramework_WeatherCardTopLeft>Top left, beside the list of goods</PhobosFramework_WeatherCardTopLeft>
+  <PhobosFramework_WeatherCardRightEdge>Right edge, a third of the way down</PhobosFramework_WeatherCardRightEdge>
+  <PhobosFramework_WeatherCardOff>Off</PhobosFramework_WeatherCardOff>
+  <PhobosFramework_SettingFrostWarnings>Warn of frost</PhobosFramework_SettingFrostWarnings>
+  <PhobosFramework_SettingFrostWarningsDesc>The evening before a night cold enough to cost you crops, a letter says which, about how many, and which are safe. It needs a weather screen that is read in the mornings.</PhobosFramework_SettingFrostWarningsDesc>
+</LanguageData>

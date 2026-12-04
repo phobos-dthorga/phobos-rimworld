@@ -90,6 +90,10 @@ public class FrameworkSettings : ModSettings
     public bool plantPartsWear = true;
     /// <summary>How fast, against what is written for each part (agent default: as written).</summary>
     public float plantWearPace = 1f;
+    /// <summary>Where the weather card stands, or that it does not (Forecasts/ForecastCard; docs/development/weather-station.md, WX9). Top right, agent default.</summary>
+    public Forecasts.WeatherCardPlace weatherCard = Forecasts.WeatherCardPlace.TopRight;
+    /// <summary>A letter the evening before a frost that would cost crops (Forecasts/FrostWarning, WX12). On by default, agent default: it only tells.</summary>
+    public bool frostWarnings = true;
     /// <summary>The game's lookup of a thing's comps without its lock (Patching/CompLookupLock; Framework 0.442.2). On by default: it changes
     /// nothing but the time taken, agent default. Changes at once: its patch goes in and comes out with it.</summary>
     public bool quickCompLookups = true;
@@ -167,6 +171,8 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref rescues, "PhobosFramework_Rescues", true);
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
         Scribe_Values.Look(ref plantWearPace, "PhobosFramework_PlantWearPace", 1f);
+        Scribe_Values.Look(ref weatherCard, "PhobosFramework_WeatherCard", Forecasts.WeatherCardPlace.TopRight);
+        Scribe_Values.Look(ref frostWarnings, "PhobosFramework_FrostWarnings", true);
         Scribe_Collections.Look(ref setupSeen, "PhobosFramework_SetupSeen", LookMode.Value, LookMode.Value);
         if (Scribe.mode == LoadSaveMode.LoadingVars || Scribe.mode == LoadSaveMode.PostLoadInit) setupSeen ??= new Dictionary<string, int>();
         if (Scribe.mode == LoadSaveMode.PostLoadInit) standbyPercent = Rules.StandbyPowerRule.ClampPercent(standbyPercent);
@@ -236,6 +242,11 @@ public class FrameworkMod : SettingsBookMod
             }, Defaults.rainSoaksFields);
         Setup.SetupSettings.Tick("framework.plantPartsWear", this, () => "PhobosFramework_SettingPlantPartsWear".Translate(),
             () => "PhobosFramework_SettingPlantPartsWearDesc".Translate(), () => Settings.plantPartsWear, v => Settings.plantPartsWear = v, Defaults.plantPartsWear);
+        Setup.SetupSettings.Choice("framework.weatherCard", this, () => "PhobosFramework_SettingWeatherCard".Translate(), () => "PhobosFramework_SettingWeatherCardDesc".Translate(),
+            () => Settings.weatherCard, v => Settings.weatherCard = v, Defaults.weatherCard, (Forecasts.WeatherCardPlace[])System.Enum.GetValues(typeof(Forecasts.WeatherCardPlace)),
+            place => ("PhobosFramework_WeatherCard" + place).Translate());
+        Setup.SetupSettings.Tick("framework.frostWarnings", this, () => "PhobosFramework_SettingFrostWarnings".Translate(), () => "PhobosFramework_SettingFrostWarningsDesc".Translate(),
+            () => Settings.frostWarnings, v => Settings.frostWarnings = v, Defaults.frostWarnings);
         Setup.SetupSettings.Tick("framework.keepGameLogAlive", this, () => "PhobosFramework_SettingKeepGameLogAlive".Translate(),
             () => "PhobosFramework_SettingKeepGameLogAliveDesc".Translate(Rules.GameLogRule.MaxRevivals.Named("COUNT")),
             () => Settings.keepGameLogAlive, v => Settings.keepGameLogAlive = v, Defaults.keepGameLogAlive);
@@ -388,6 +399,16 @@ public class FrameworkMod : SettingsBookMod
 
         list.Section("PhobosFramework_SectionDispatches".Translate());
         list.Check("PhobosFramework_SettingRescues".Translate(), ref s.rescues, Defaults.rescues, "PhobosFramework_SettingRescuesDesc".Translate());
+
+        // Only where some mod brings such instruments (D'thorga Weather).
+        if (Forecasts.WeatherInstruments.Exist)
+        {
+            list.Section("PhobosFramework_SectionWeather".Translate());
+            list.Radio("PhobosFramework_SettingWeatherCard".Translate(), ref s.weatherCard, Defaults.weatherCard,
+                (Forecasts.WeatherCardPlace[])System.Enum.GetValues(typeof(Forecasts.WeatherCardPlace)), place => ("PhobosFramework_WeatherCard" + place).Translate(), null,
+                "PhobosFramework_SettingWeatherCardDesc".Translate());
+            list.Check("PhobosFramework_SettingFrostWarnings".Translate(), ref s.frostWarnings, Defaults.frostWarnings, "PhobosFramework_SettingFrostWarningsDesc".Translate());
+        }
 
         list.Section("PhobosFramework_SectionStandby".Translate());
         if (Power.StandbyKinds.OtherModActive != null) list.Note("PhobosFramework_StandbyOtherMod".Translate(Power.StandbyKinds.OtherModActive.Named("MOD")));
