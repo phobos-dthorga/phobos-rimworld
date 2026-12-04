@@ -938,6 +938,8 @@ public class GameComponent_RadioAdvice : GameComponent
             RareStations.Hourly();
             // Radio 0.112.0: the beacon monitors listen to the planet's beacon chain, and log a beacon heard the first time.
             RadioBeacons.Hourly();
+            // Radio 0.215.0 (docs/development/history-views.md, HV4): how the microwave links stand, written down.
+            SignalBook.Hourly();
             // Radio 0.117.0: DX expeditions announced, on the air and off again.
             RadioExpeditions.Hourly();
             // Radio 0.119.0: contests announced, running and scored.

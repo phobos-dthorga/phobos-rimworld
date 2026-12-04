@@ -38,6 +38,8 @@ public sealed record RoadNow(string Key, string Name, WorldObject At, PlanetTile
     public Map? Home { get; init; }
     /// <summary>Its signal gets home, but too faintly for anything longer than where it is.</summary>
     public bool Faint { get; init; }
+    /// <summary>By how many dB its signal gets home, over what it needs (Radio 0.215.0); null while it does not.</summary>
+    public double? MarginDb { get; init; }
     public PhobosMailWayDef? Way { get; init; }
     /// <summary>Its own radio, as it reaches home now (Radio 0.197.0): where others could hear it from.</summary>
     public RelayNode? Radio { get; init; }
@@ -244,6 +246,7 @@ public static class LastHeard
         track.people = road.People.ToList();
         PhobosMail.KnowOurs(track.key, track.name, MailOften.Daily);
         if (road.Home is { } home) Heard(track, road, home);
+        SignalBook.Note(SignalBook.Road(track), road.Home != null ? road.MarginDb : null);
         RoadPost.Pass(track, road);
         Miss(track);
     }
@@ -325,7 +328,7 @@ public static class LastHeard
         return new RoadNow(track.key, track.name, map.Parent, map.Tile, there)
         {
             Lead = track.lead, Home = heard ? reach!.Value.Home : null, Faint = heard && !reach!.Value.Morse && !reach.Value.Digital && reach.Value.MarginDb < rules.workableDb,
-            Way = RadioMailDefOf.PhobosRadio_ByVoice, Resting = there.Count > 0 && !there.Any(static pawn => pawn.Drafted),
+            MarginDb = heard ? reach!.Value.MarginDb : null, Way = RadioMailDefOf.PhobosRadio_ByVoice, Resting = there.Count > 0 && !there.Any(static pawn => pawn.Drafted),
         };
     }
 
@@ -344,6 +347,7 @@ public static class LastHeard
         Map? home = track.people.Select(static pawn => pawn.MapHeld).FirstOrDefault(static map => map is { IsPlayerHome: true }) ?? MapOf(track.lead);
         RoadPost.CameHome(track, home is { IsPlayerHome: true } ? home : null);
         PhobosMail.Forget(track.key);
+        SignalBook.Forget(SignalBook.Road(track));
     }
 
     // ---- Words ----

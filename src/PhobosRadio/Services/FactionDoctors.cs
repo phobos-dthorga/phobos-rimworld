@@ -427,6 +427,8 @@ public static class FactionDoctors
             };
         }
         reach.Set(key, found);
+        // Radio 0.215.0 (docs/development/history-views.md, HV4): what a home heard of a faction, as it was looked for anyway. A faint line counts as one.
+        if (key is { origin: Map home, only: { } faction, ask: AskFor.Talk, by: ReachBy.Voice or ReachBy.Faint }) SignalBook.Note(SignalBook.Town(home, faction), found?.MarginDb);
         return found;
     }
 

@@ -510,6 +510,27 @@ The links carry calls, [what your own homes send each other](#data-between-your-
 relay, as a real cross-band set does. **Your colonies' maps don't need it**: there, the station serves. **From 0.34.0** colonists there
 get the **in touch with home** mood through it, and the vehicle's pane says whom it passes calls home for.
 
+### How well you heard them (from 0.215.0)
+
+Small pictures show the last 15 days of a signal, with now at the right. **Nothing to build and nothing to press.**
+
+| Where | Whose signal |
+| --- | --- |
+| A station's **Log** tab, under each settlement in reach | The best you heard of that faction, over the ground or by HF |
+| The window of the **microwave links**, on each link | That link. Rain shows as a dip |
+| **Mail and data**, **Write**, somebody away from home | Their radio, from wherever they were |
+
+- **A column is an hour. The higher, the more signal there was to spare**, in the same colours as the radio's lines on the map.
+- **Red at the foot: nothing got through. Empty: nobody listened**, for example because the station had no power.
+- **Did the new mast help?** Look for a step up at the day you built it.
+- **Hold the mouse over it** for what each hour was, and how much of the time you were in touch.
+
+**When does HF open, really?** The **HF bands** tab has the forecast. With a **beacon monitor** fitted there is a second board right below it: **what your beacon monitors heard**, for the same hours of the day, over the last 15 days.
+The brighter a box, the more days a beacon came through at that hour. On the right is each band's best hour.
+
+- It fills as time goes by, from the day you install this version.
+- Not yet tested in game.
+
 ## Advice by radio
 
 **A more skilled colonist can talk another through their work by radio**: tending, an operation, a repair of one of our vehicles, or
@@ -2373,6 +2394,7 @@ log, newest first: advice calls, other factions' help, friends made and lost, ra
   **S-meter**: bars from S1 to S9 and beyond, as a receiver's meter reads them (each S-unit is 6 dB, as IARU Region 1's
   recommendation sets it). In the Plain display mode it says a word, such as strong, instead. **Click a settlement** to see it on
   the world map.
+- **Under each settlement, its last 15 days** (0.215.0): [how well you heard them](#how-well-you-heard-them-from-02150).
 - **The log by day or as a logbook**: **By day** gives each day a heading and each entry its hour, with a coloured edge and icon for
   its kind (red for urgent traffic, amber for radio watch, gold for cards). **Logbook** rules it into a station log's columns:
   date, UTC, call, band, mode, signal report, power and remarks. QSL cards, other factions' advice, calls to factions, new radio

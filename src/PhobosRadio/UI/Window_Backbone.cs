@@ -138,8 +138,8 @@ public class Window_Backbone : Window
     {
         RadioRulesDef rules = RadioRulesDef.Current;
         WorldLinkPath? path = PathOf(link);
-        bool reason = !link.Up;
-        float height = HeaderHeight + (path != null ? WorldPathProfile.Height + Gap : 0f) + (TileHeight + Gap) * 2f + (reason ? NoteHeight : 0f) + ButtonHeight + 10f;
+        bool reason = !link.Up, past = SignalPicture.Has(SignalBook.Link(link));
+        float height = HeaderHeight + (path != null ? WorldPathProfile.Height + Gap : 0f) + (TileHeight + Gap) * 2f + (reason ? NoteHeight : 0f) + (past ? SignalPicture.Height + Gap + 2f : 0f) + ButtonHeight + 10f;
         var card = new Rect(0f, y, width, height);
         Color colour = BackboneText.Colour(link.State);
         Widgets.DrawBoxSolid(card, new Color(1f, 1f, 1f, 0.03f));
@@ -194,6 +194,12 @@ public class Window_Backbone : Window
             using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft, colour)) Widgets.Label(new Rect(12f, at, width - 20f, NoteHeight), BackboneText.Reason(link).Truncate(width - 20f));
             TooltipHandler.TipRegion(new Rect(12f, at, width - 20f, NoteHeight), BackboneText.Reason(link));
             at += NoteHeight;
+        }
+        // Radio 0.215.0: the last fifteen days of it; the rain shows.
+        if (past)
+        {
+            SignalPicture.Draw(new Rect(8f, at, width - 16f, SignalPicture.Height), SignalBook.Link(link));
+            at += SignalPicture.Height + Gap + 2f;
         }
         if (link.RainDb > 0.5 && link.Up && Seen.Wants("radio.backbone-rain", null, "slowed"))
             Seen.Note("radio.backbone-rain", null, link.a.Label + " to " + link.b.Label, "slowed", new[] { new KeyValuePair<string, double>("rainMm", link.RainMm) });

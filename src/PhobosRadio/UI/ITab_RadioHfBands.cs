@@ -85,6 +85,8 @@ public class ITab_RadioHfBands : StationTab
                 // Radio 0.210.0: an old power line that hums here.
                 y = LineHumView.Panel(station, page.Bands, width, y);
                 y = Day(station.Map, page, width, y);
+                // Radio 0.215.0 (docs/development/history-views.md, HV4): under the forecast, what the beacon monitor really heard.
+                y = HeardByHourView.Panel(station.Map, page, width, y, NameWidth, HoursWidth);
                 // Radio 0.205.0: what a radar hears of the same bands today.
                 y = RadarBandsView.Panel(station.Map, width, y);
             }

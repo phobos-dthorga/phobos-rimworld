@@ -1,6 +1,6 @@
 # How things changed: history where the player already looks
 
-**Status (5 Dec 2026):** HV1, HV2 and HV6 are built, with the sky (Framework 0.461.0, Radio Framework 0.213.0), and HV3, a town's years (0.462.0, 0.214.0), all not yet tested in game. **HV4, HV5 and HV7 are designed only**, in the order the owner chose: links and signals, prices by mail, the station log. The owner's go for these, 5 Dec 2026: "Implement a few slices, step-wise if necessary".
+**Status (5 Dec 2026):** HV1, HV2 and HV6 are built, with the sky (Framework 0.461.0, Radio Framework 0.213.0), and HV3, a town's years (0.462.0, 0.214.0), and HV4, links and signals (Radio 0.215.0), all not yet tested in game. **HV5 and HV7 are designed only**, in the order the owner chose: prices by mail, the station log. The owner's go for these, 5 Dec 2026: "Implement a few slices, step-wise if necessary".
 
 **Where it came from:** with the go for [the sky](living-region.md#slice-4-the-sky-as-built-radio-02130), the owner wrote: "Although one thing I worry is that we are not providing the player with enough visual aids to track the history of things as they change over time. We are rich in information as it stands *currently* but not with how it has changed over time. What are your thoughts regarding this?" [O]
 
@@ -39,7 +39,7 @@ Three cards. Every option that was offered is here; what was chosen is bold.
 | **HV1** Built | **Tracks.** Each home's radars remember what they followed: its way over the last day, and for fifteen days that it was there, how near, what it was taken for, and whether it was seen to be stopped | **Lets** everything below be drawn. **Changes** the radar from a picture into a witness | A look at the home's own picture every 250 ticks, every 60 while a missile is up. A flight straight across is two points. 500 tracks a home at most, each a line of the save | None |
 | **HV2** Built | **Trails, rewind and the strip** [O] on the radar scope; the trails and the wound-back moment on the world map too | **Lets** the player see where something came from, and what they missed while asleep. **Stops** an absence from being invisible: a regular flight that did not come is a question mark. **Noticed by** whoever opens the scope | Only while the scope is open or the world map shown | None |
 | **HV3** Built | **A town's years** [O] on its Radio tab: a strip of years with silences as bars, new radios and new owners as marks; and a line for its savings | **Lets** the player see that their gifts did something. **Changes** a town from a state into a story | As built: one short entry when something happens, 60 a town at most, and one figure of the savings every fifth day, 72 at most: about 1 KB of the save for a busy town, nothing for one nobody knows | None |
-| **HV4** Design | **Links and signals** [O]: how well each town, home and convoy was heard, over days; HF by the hour of the day | **Lets** the player see what a new mast did, and when the band opens. **Noticed by** the operator | One figure an hour for each link already worked out; none worked out for this | None |
+| **HV4** Built | **Links and signals** [O]: how well each town, home and convoy was heard, over days; HF by the hour of the day | **Lets** the player see what a new mast did, and when the band opens. **Noticed by** the operator | As built: one letter an hour for each link already worked out, 360 at most, and none worked out for this. With 30 links about 11 KB of the save | None |
 | **HV5** Design | **Prices by mail** [O]: a town's older sheets are kept, with a small graph for each thing | **Lets** the player sell in the dear month | A sheet is a few hundred bytes; the last 12 of each town | None |
 | **HV6** Built, two places | **What is new** [O]: a small yellow dot on a row that says something else than when the player last looked, with what it said before. On the scope's strip and the towns' Radio tabs. **Other windows join by one line of code each** | **Lets** a glance do what reading did. **Stops** the player from comparing by memory | One look-up for each marked row of an open window | None. **Setting, on** |
 | **HV7** Design | **The station log as a strip** [O]: the same lines, a row for each kind, above the list; a click goes to the line | **Lets** a busy week be seen as one | Laid out when the log changes, while its tab is open | None |
@@ -79,6 +79,21 @@ Three cards. Every option that was offered is here; what was chosen is bold.
 | The times | A year at least, ten at most, and from a little before the first thing |
 | No dots | The past's lines beside it have them already, and say the same news |
 
+## HV4 as built (Radio 0.215.0)
+
+**Where it is.** `Physics/SignalLine.cs` (a letter an hour, game-free, with tests), `Services/SignalBook.cs` (whose, and saved), `UI/SignalPicture.cs` (the small picture), `UI/HeardByHourView.cs` (HF by the hour of the day).
+
+| What | How, and why [A] |
+| --- | --- |
+| Written down, never worked out | Each figure is noted where the game finds it anyway: a faction's where its reach is worked out in turn, a beacon's where the monitors listen, a caravan's with its hourly place, a microwave link's as it stands |
+| Fifteen days | A season, as on the radar's strip. An hour is one letter, in steps of 2 dB from -30 to +92 |
+| Three answers for an hour | So much to spare; nothing got through; **nobody listened**. The last is never drawn as a silence. A faction is asked after in turn, so what was last known stands for two hours more |
+| A faction, not a town | The best of its towns at that hour, as the Log tab's row is. Over the ground and by HF: a satellite's passes are left out, as they come and go by the minute |
+| Colours | Those of the radio's lines on the map, so they need no key of their own |
+| HF by the hour of the day | The best beacon of the chain on each band, over all monitors of the home, with the same columns as the forecast above it, so the two can be read against each other |
+| Homes among themselves | Their microwave links have the picture. A voice link between two homes is not worked out by the hour, so it has none |
+| A caravan that comes home | Its line goes with it, as its trail does |
+
 ## Cost
 
 | Part | When | What |
@@ -88,6 +103,7 @@ Three cards. Every option that was offered is here; what was chosen is bold.
 | The world map | While shown, and a home has a radar | Eight short lines and a blip for each contact a frame |
 | The dots | While a marked window is open | One look-up a row. **Nothing with the setting off** |
 | The save | | A line for each track. 500 of them are about 60 KB at most |
+| Signals (HV4) | An hour | A letter for each link there is, and a look through the microwave links. A picture is painted once an hour while it is looked at |
 
 Not measured yet. It is to be recorded with `python scripts/perf.py` before it is called cheap, and that asks the owner first.
 

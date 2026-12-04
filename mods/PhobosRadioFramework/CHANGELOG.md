@@ -29,6 +29,21 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
 - **The game's mod list opens D'thorga Framework's Steam page when the Framework is missing**, instead of GitHub, and Steam lists the
   Framework under Required items from the next upload. Nothing changes in play.
 
+## [0.215.0] - 2026-12-05 - Draft
+
+How well you heard everybody, over the last fifteen days. Every figure is authored by the agent, for the owner to revise. Not yet tested in game (rows 1815 to 1819). No setting is new.
+
+### Added
+
+- **A small picture of the last 15 days under each settlement in reach**, on a station's Log tab: a column for each hour, as high as there was signal to spare and in the colours of the radio's lines on the map. A new mast shows as a step up. The mouse on it says what each hour was.
+- **The same for each microwave link**, in the window of the links, where the rain shows, and for **each caravan, convoy and aircraft that is away**, in the mail window under Write.
+- **HF by the hour of the day, as it really was**, on the HF bands tab right under the forecast of the same hours: on how many of the last 15 days your beacon monitors heard a beacon in each hour, band by band. It needs a beacon monitor.
+- **An hour nobody listened in stays empty.** It is never shown as a silence. It all begins with this version.
+
+### For modders
+
+- **SignalBook.Note writes down how well something was heard this hour**, and SignalPicture.Draw shows its last fifteen days. RoadNow says by how much a radio gets home.
+
 ## [0.214.0] - 2026-12-05 - Draft
 
 A town's years, to see at a glance. Needs Framework 0.462.0. Every figure is authored by the agent, for the owner to revise. Not yet tested in game (rows 1810 to 1814). No setting is new.
