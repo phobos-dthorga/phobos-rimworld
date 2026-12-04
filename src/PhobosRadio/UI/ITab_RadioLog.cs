@@ -56,6 +56,12 @@ public class ITab_RadioLog : StationTab
             y = Reach(station.Map, width, y);
             y = Log(station, width, y, top, bottom);
             viewHeight = y + 10f;
+            // Radio 0.217.0: a mark on the log's strip was clicked; its line comes to the middle.
+            if (goTo is { } line)
+            {
+                scroll.y = Mathf.Clamp(line - outer.height / 2f, 0f, Mathf.Max(0f, viewHeight - outer.height));
+                goTo = null;
+            }
         }
         catch (System.Exception e) { UiGuard.Report(GuardKey, e); }
         finally
@@ -315,6 +321,11 @@ public class ITab_RadioLog : StationTab
     private static Map? laidMap;
     private static readonly List<LogLine> lines = new();
 
+    /// <summary>The line a click on the strip goes to, with how long it stands out (Radio 0.217.0), and where the tab should scroll to.</summary>
+    private static RadioLogEntry? sought;
+    private static float soughtUntil;
+    private static float? goTo;
+
     private static float Log(Thing station, float width, float y, float top, float bottom)
     {
         bool columns = RadioMod.Settings.logbookColumns;
@@ -333,6 +344,9 @@ public class ITab_RadioLog : StationTab
         if (laidVersion != RadioLog.Version || laidWidth != width || laidColumns != columns || laidMap != station.Map) LayOut(station.Map, width, columns);
         if (Seen.Wants("radio.log-tab-view", station, columns ? "columns" : "by-day"))
             Seen.Note("radio.log-tab-view", station, columns ? "logbook columns" : "by day", columns ? "columns" : "by-day");
+        // Radio 0.217.0 (docs/development/history-views.md, HV7): the same lines as a strip of time.
+        y = LogStripView.Draw(station.Map, width, y, out RadioLogEntry? clicked);
+        if (clicked != null) (sought, soughtUntil) = (clicked, Time.realtimeSinceStartup + 4f);
         if (columns) y = ColumnHeadings(width, y);
         bool shaded = false;
         foreach (LogLine line in lines)
@@ -351,7 +365,9 @@ public class ITab_RadioLog : StationTab
                 shaded = false;
                 continue;
             }
+            if (clicked != null && line.Entry == clicked) goTo = y + line.Height / 2f;
             if (inView) DrawEntry(line, width, y, shaded, columns);
+            if (inView && line.Entry == sought && Time.realtimeSinceStartup < soughtUntil) Widgets.DrawHighlightSelected(new Rect(0f, y, width, line.Height));
             shaded = !shaded;
             y += line.Height + 2f;
         }

@@ -64,4 +64,10 @@
   <PhobosRadioPast_Dearer>Dearer than on their earlier lists.</PhobosRadioPast_Dearer>
   <PhobosRadioPast_Cheaper>Cheaper than on their earlier lists.</PhobosRadioPast_Cheaper>
   <PhobosRadioPast_Silver>Silver on their lists so far: {SILVER}.</PhobosRadioPast_Silver>
+
+  <!-- The station's log as a strip (Radio 0.217.0). {WORDS} is the entry. -->
+  <PhobosRadioLog_StripTip>{DATE}, {HOUR}h
+{WORDS}
+
+Click to go to its line.</PhobosRadioLog_StripTip>
 </LanguageData>

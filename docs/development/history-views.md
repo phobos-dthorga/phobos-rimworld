@@ -1,6 +1,6 @@
 # How things changed: history where the player already looks
 
-**Status (5 Dec 2026):** HV1, HV2 and HV6 are built, with the sky (Framework 0.461.0, Radio Framework 0.213.0), and HV3, a town's years (0.462.0, 0.214.0), and HV4, links and signals (Radio 0.215.0), and HV5, prices by mail (0.216.0), all not yet tested in game. **HV7, the station log, is designed only.** The owner's go for these, 5 Dec 2026: "Implement a few slices, step-wise if necessary".
+**Status (5 Dec 2026):** HV1, HV2 and HV6 are built, with the sky (Framework 0.461.0, Radio Framework 0.213.0), and HV3, a town's years (0.462.0, 0.214.0), and HV4, links and signals (Radio 0.215.0), HV5, prices by mail (0.216.0), and HV7, the station log (0.217.0). **All seven rows are built, and not yet tested in game.** The owner's go for these, 5 Dec 2026: "Implement a few slices, step-wise if necessary".
 
 **Where it came from:** with the go for [the sky](living-region.md#slice-4-the-sky-as-built-radio-02130), the owner wrote: "Although one thing I worry is that we are not providing the player with enough visual aids to track the history of things as they change over time. We are rich in information as it stands *currently* but not with how it has changed over time. What are your thoughts regarding this?" [O]
 
@@ -42,7 +42,7 @@ Three cards. Every option that was offered is here; what was chosen is bold.
 | **HV4** Built | **Links and signals** [O]: how well each town, home and convoy was heard, over days; HF by the hour of the day | **Lets** the player see what a new mast did, and when the band opens. **Noticed by** the operator | As built: one letter an hour for each link already worked out, 360 at most, and none worked out for this. With 30 links about 11 KB of the save | None |
 | **HV5** Built | **Prices by mail** [O]: a town's older sheets are kept, with a small graph for each thing | **Lets** the player see who always has what, who has silver, and where a price has turned | As built: the last 12 lists of each town, about 10 KB of the save for a town asked 12 times, nothing for one never asked | None |
 | **HV6** Built, two places | **What is new** [O]: a small yellow dot on a row that says something else than when the player last looked, with what it said before. On the scope's strip and the towns' Radio tabs. **Other windows join by one line of code each** | **Lets** a glance do what reading did. **Stops** the player from comparing by memory | One look-up for each marked row of an open window | None. **Setting, on** |
-| **HV7** Design | **The station log as a strip** [O]: the same lines, a row for each kind, above the list; a click goes to the line | **Lets** a busy week be seen as one | Laid out when the log changes, while its tab is open | None |
+| **HV7** Built | **The station log as a strip** [O]: the same lines, a row for each kind, above the list; a click goes to the line | **Lets** a busy week be seen as one | Laid out when the log changes, while its tab is open | None |
 
 ## HV1, HV2 and HV6 as built
 
@@ -111,6 +111,18 @@ negotiator [C]. None of them has a season, and of the owner's active mods only C
 | An older save | Its last list of each town is the beginning |
 | A thing whose mod is gone | Stays in the text, and is never shown |
 
+## HV7 as built (Radio 0.217.0)
+
+**Where it is.** `UI/LogStripView.cs`, called by the Log tab right above its lines, in both of its views.
+
+| What | How, and why [A] |
+| --- | --- |
+| The rows | Only the kinds there are, the one written last at the top, with how many. Eight in view; with more the strip scrolls |
+| The colours | The log's own, so a faction's calls are in its colour |
+| The times | As far back as the log goes, a day at least |
+| A click | Brings the line to the middle of the tab and lights it for four seconds, as with two hundred lines the eye needs help |
+| Fewer than two entries | No strip |
+
 ## Cost
 
 | Part | When | What |
@@ -122,6 +134,7 @@ negotiator [C]. None of them has a season, and of the owner's active mods only C
 | The save | | A line for each track. 500 of them are about 60 KB at most |
 | Signals (HV4) | An hour | A letter for each link there is, and a look through the microwave links. A picture is painted once an hour while it is looked at |
 | Earlier prices (HV5) | When a list comes | One point for each of its lines. A graph is laid out when a thing is picked |
+| The log's strip (HV7) | While the Log tab is open | Laid out when an entry is written or an hour has gone by; up to 200 strokes a frame |
 
 Not measured yet. It is to be recorded with `python scripts/perf.py` before it is called cheap, and that asks the owner first.
 

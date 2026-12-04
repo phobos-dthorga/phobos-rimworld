@@ -2407,6 +2407,8 @@ log, newest first: advice calls, other factions' help, friends made and lost, ra
   date, UTC, call, band, mode, signal report, power and remarks. QSL cards, other factions' advice, calls to factions, new radio
   friends and neighbours' calls fill every column; entries with no one station at the far end, and older entries, leave dots. The
   tab remembers which you chose.
+- **The log at a glance** (0.217.0): above the lines is a strip of time, now at the right, with a row for each kind of entry and how many there are. A busy night is a cluster. Hold the mouse over a stroke to read it, and
+  **click it to go to its line**, which stands out for a few seconds. The log keeps its last 200 entries, and the strip shows as far back as they go.
 - **A card's signal report** (such as 57) reads its strength off the settlement's S-meter, the same scale as the Log tab's.
 
 - **QSL cards**: the first contact with each settlement (a faction's doctor or mechanic, a radio friend's chat, a neighbour's call)

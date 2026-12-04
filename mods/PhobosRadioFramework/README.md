@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.216.0, built 5 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.217.0, built 5 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -181,6 +181,7 @@ figures are here.
   ([the guide](../../docs/player-guide/radio.md#how-well-you-heard-them-from-02150)).
 - **Earlier price lists (0.216.0)**: click a thing in the price list for what each town asked, paid and had on its last 12 lists
   ([the guide](../../docs/player-guide/radio.md#ask-a-town-for-something-from-01910)).
+- **The log at a glance (0.217.0)**: a strip of time above a station's log, a row for each kind of entry; a click goes to the line ([the guide](../../docs/player-guide/radio.md#the-logbook-and-qsl-cards)).
 - **The radar remembers (0.213.0)**: trails on the scope and the world map, the last day wound back with a slider, and a strip of the last 15 days with a question mark where a regular flight did not come
   ([the guide](../../docs/player-guide/radio.md#looking-back)).
 - **A radar that sees over the horizon (0.200.0)**: two far sites, founded by caravans and fed by radioisotope generators, that see aircraft, pods and shuttles **17 to 100 tiles away** on one side and warn of drop and air raids **up to a day ahead**.
