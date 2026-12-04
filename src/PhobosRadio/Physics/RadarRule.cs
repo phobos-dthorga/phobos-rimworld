@@ -108,4 +108,10 @@ public static class RadarRule
             range = RangeAfterLossMetres(clearMetres, 2.0 * gamma * Math.Min(range, rainCellMetres) / 1000.0);
         return range;
     }
+
+    /// <summary>
+    /// How much farther a radar sees through jamming when the jammer must spread its power over a wider band (Radio 0.192.0, RU27): what reaches the radar's
+    /// own channel falls by <paramref name="spreadDb"/>, and an echo falls with the fourth power of the range.
+    /// </summary>
+    public static double SeesThroughFactor(double spreadDb) => Math.Pow(10.0, spreadDb / 40.0);
 }

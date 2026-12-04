@@ -475,7 +475,7 @@ public static class LinkBudgetService
     /// already holds nothing while the setting is off); any end hears a jammer flying over its tile, at the jammer's height above it. Cheap
     /// when nothing jams: the snapshot says so at once, and the jammers overhead are an empty list read at most every few seconds.
     /// </summary>
-    private static double WorldEndJammingDbm(RadioEndpoint end, RimWorld.Planet.PlanetTile? tile, BandDef band, double bandwidthHz, in EndSide side)
+    internal static double WorldEndJammingDbm(RadioEndpoint end, RimWorld.Planet.PlanetTile? tile, BandDef band, double bandwidthHz, in EndSide side)
     {
         if (!RadioMod.Settings.jammingReachesRadios || band.Microwave) return double.NegativeInfinity;
         double milliwatts = 0;

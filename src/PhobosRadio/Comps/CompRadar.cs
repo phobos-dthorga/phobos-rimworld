@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Phobos.Framework.Effects;
-using Phobos.Framework.Rules;
+using Phobos.Framework.Upgrades;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using Phobos.Radio.UI;
@@ -30,6 +30,8 @@ public class CompProperties_Radar : CompProperties
     public Vector2 antennaDrawSize = new(3f, 3f);
     /// <summary>Where the antenna turns, from the station's centre, in cells.</summary>
     public Vector3 antennaOffset = Vector3.zero;
+    /// <summary>Where it turns once a taller tower lifts it (Radio 0.192.0), from the station's centre, in cells.</summary>
+    public Vector3 towerAntennaOffset = new(0f, 0f, 3.6f);
     /// <summary>How fast it turns, in turns a real minute at every game speed (authored, for looks; a real air search radar turns 5 to 15 times).</summary>
     public float turnsPerMinute = 12f;
     /// <summary>A short word for the band, for the inspect line ("S band").</summary>
@@ -52,7 +54,7 @@ public class CompProperties_Radar : CompProperties
 /// <para>Cost: a roof look over its footprint once a rare tick; the antenna is one mesh drawn a frame while on screen; the sums are asked by
 /// the radar picture only.</para>
 /// </summary>
-public class CompRadar : ThingComp
+public class CompRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote
 {
     /// <summary>The taller tower's figure, the antenna's height in metres (RadioUpgrades.HeightMetres).</summary>
     public const string TowerFigure = RadioUpgrades.HeightMetres;
@@ -84,8 +86,9 @@ public class CompRadar : ThingComp
     public bool HasDataLink => RadioUpgrades.Figure(parent, DataLinkFigure, 0f) >= 1f;
 
     /// <summary>The antenna's height over the plain: its mast (a taller tower if fitted) and its tile's hills.</summary>
-    public double HeightMetres => RadioUpgrades.Figure(parent, TowerFigure, Props.mastMetres)
-        + (parent.Spawned ? RelayNode.SiteOf(parent.Map.Tile) : 0.0);
+    public double HeightMetres => HeightWith(RadioUpgrades.Figure(parent, TowerFigure, Props.mastMetres));
+
+    private double HeightWith(float mastMetres) => mastMetres + (parent.Spawned ? RelayNode.SiteOf(parent.Map.Tile) : 0.0);
 
     /// <summary>The noise its receiver hears, in dBm.</summary>
     public double FloorDbm => NoiseFloor.ThermalDbm(Props.bandwidthHz, Props.noiseFigureDb);
@@ -100,14 +103,18 @@ public class CompRadar : ThingComp
     /// How far it sees a target of this size at this height, in metres: the sum (a target among the ground's echoes needs more), the rain over
     /// its map out and back (RD4), the horizon, and no further than it sees through the jammers round it (RD5).
     /// </summary>
-    public double SeesMetres(double squareMetres, double targetMetres)
+    public double SeesMetres(double squareMetres, double targetMetres) =>
+        SeesMetres(squareMetres, targetMetres, HeightMetres, RadioUpgrades.Figure(parent, RadioUpgrades.MovingTargetFilter, 0f) >= 1f);
+
+    /// <summary>The same with an antenna this high, and with or without the moving-target filter (Radio 0.192.0, RU26).</summary>
+    private double SeesMetres(double squareMetres, double targetMetres, double heightMetres, bool tellsMoving)
     {
         var rules = RadioRulesDef.Current;
-        double needed = RadarRule.FluctuatingTargetSnrDb + (targetMetres < rules.radarClutterMetres ? rules.radarClutterDb : 0.0);
+        double needed = RadarRule.FluctuatingTargetSnrDb + (targetMetres < rules.radarClutterMetres && !tellsMoving ? rules.radarClutterDb : 0.0);
         double clear = RadarRule.DetectionRangeMetres(Decibels.FromWatts(Props.peakPowerWatts), Props.antennaGainDbi, Props.megahertz, squareMetres,
             FloorDbm, needed);
         double wet = RadarRule.RangeInRainMetres(clear, Props.megahertz, rainMmPerHour, rules.radarRainCellKm * 1000.0);
-        return Math.Min(RadarRule.SeenRangeMetres(wet, HeightMetres, targetMetres), burnThroughMetres);
+        return Math.Min(RadarRule.SeenRangeMetres(wet, heightMetres, targetMetres), burnThroughMetres);
     }
 
     /// <summary>
@@ -117,9 +124,9 @@ public class CompRadar : ThingComp
     public double ClearRangeMetres(double squareMetres) => RadarRule.DetectionRangeMetres(Decibels.FromWatts(Props.peakPowerWatts),
         Props.antennaGainDbi, Props.megahertz, squareMetres, FloorDbm, RadarRule.FluctuatingTargetSnrDb);
 
-    /// <summary>How much better than the reference radar it resists jamming (the fourth root of its power and gain over the reference's).</summary>
-    public double JamResistance => BurnThroughRule.PowerGainFactor(Props.peakPowerWatts, Props.antennaGainDbi,
-        RadioRulesDef.Current.radarReferencePeakWatts, RadioRulesDef.Current.radarReferenceGainDbi);
+    /// <summary>How much better than the reference radar it resists jamming (the fourth root of its power and gain over the reference's, and of how thin its
+    /// hopping spreads the jammer).</summary>
+    public double JamResistance => RadarJamming.Resistance(parent, Props.peakPowerWatts, Props.antennaGainDbi);
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
@@ -171,7 +178,9 @@ public class CompRadar : ThingComp
     {
         base.ReceiveCompSignal(signal);
         RadioUpgrades.Notice(parent, signal);
-        if (parent.Spawned) MapComponent_PhobosRadar.For(parent.Map).MarkDirty();
+        if (!parent.Spawned) return;
+        if (signal == CompPhobosBuildingUpgrades.ChangedSignal) LookAtWeatherAndJamming();
+        MapComponent_PhobosRadar.For(parent.Map).MarkDirty();
     }
 
     private void LookAtRoof()
@@ -198,10 +207,46 @@ public class CompRadar : ThingComp
         antennaMat ??= MaterialPool.MatFrom(Props.antennaTexPath, ShaderDatabase.Cutout);
         float startsAt = parent.thingIDNumber * 37f;
         float angle = Working ? turning.Spin(parent, startsAt, Props.turnsPerMinute) : turning.Rest(startsAt);
-        Vector3 pos = parent.DrawPos + Props.antennaOffset;
-        pos.y = AltitudeLayer.BuildingOnTop.AltitudeFor();
+        bool tower = OnTower(UpgradeView.Now(parent));
+        Vector3 pos = parent.DrawPos + (tower ? Props.towerAntennaOffset : Props.antennaOffset);
+        pos.y = tower ? AltitudeLayer.MetaOverlays.AltitudeFor() - 0.01f : AltitudeLayer.BuildingOnTop.AltitudeFor();
         var matrix = Matrix4x4.TRS(pos, Quaternion.AngleAxis(angle, Vector3.up), new Vector3(Props.antennaDrawSize.x, 1f, Props.antennaDrawSize.y));
         Graphics.DrawMesh(MeshPool.plane10, matrix, antennaMat, 0);
+    }
+
+    private bool OnTower(UpgradeView view) => view.Figure(TowerFigure, Props.mastMetres) > Props.mastMetres;
+
+    /// <summary>The antenna for the upgrades' window, on its own mast or the tower's top (Radio 0.192.0).</summary>
+    public bool AddPieces(UpgradeView view, List<UpgradePiece> pieces)
+    {
+        if (Props.antennaTexPath.NullOrEmpty()) return false;
+        antennaMat ??= MaterialPool.MatFrom(Props.antennaTexPath, ShaderDatabase.Cutout);
+        Vector3 at = OnTower(view) ? Props.towerAntennaOffset : Props.antennaOffset;
+        pieces.Add(new UpgradePiece(antennaMat.mainTexture, new Vector2(at.x, at.z), Props.antennaDrawSize, 0f, Color.white));
+        return false;
+    }
+
+    /// <summary>
+    /// What an upgrade does at this very station (Radio 0.192.0): how far off a low air raid is seen from a taller tower, or an aircraft among the ground's
+    /// echoes with the filter; and, while something jams it, how far it would see through that.
+    /// </summary>
+    public string? UpgradeNote(PhobosBuildingUpgradeDef def, UpgradeView without, UpgradeView with)
+    {
+        if (!parent.Spawned) return null;
+        var rules = RadioRulesDef.Current;
+        double size = rules.radarAircraftSquareMetresPerBodySize * 5.0;
+        double SeenAt(UpgradeView view, double targetMetres) =>
+            SeesMetres(size, targetMetres, HeightWith(view.Figure(TowerFigure, Props.mastMetres)), view.Figure(RadioUpgrades.MovingTargetFilter, 0f) >= 1f);
+        if (without.Figure(TowerFigure, Props.mastMetres) != with.Figure(TowerFigure, Props.mastMetres))
+            return "PhobosRadar_TowerNote".Translate(AirDefence.Distance(SeenAt(without, rules.radarAirRaidMetres)).Named("BEFORE"),
+                AirDefence.Distance(SeenAt(with, rules.radarAirRaidMetres)).Named("AFTER"), rules.radarAirRaidMetres.ToString("0").Named("HEIGHT")).Resolve();
+        if (without.Figure(RadioUpgrades.MovingTargetFilter, 0f) != with.Figure(RadioUpgrades.MovingTargetFilter, 0f))
+        {
+            double low = rules.radarClutterMetres * 0.5;
+            return "PhobosRadar_MovingTargetNote".Translate(AirDefence.Distance(SeenAt(without, low)).Named("BEFORE"),
+                AirDefence.Distance(SeenAt(with, low)).Named("AFTER"), low.ToString("0").Named("HEIGHT")).Resolve();
+        }
+        return RadarJamming.HoppingNote(parent, burnThroughMetres, without, with);
     }
 
     public override string CompInspectStringExtra()
@@ -216,11 +261,9 @@ public class CompRadar : ThingComp
             HeightMetres.ToString("0").Named("HEIGHT"));
         if (rainMmPerHour > 0f) text += "\n" + "PhobosRadar_InspectRain".Translate(rainMmPerHour.ToString("0").Named("RAIN"));
         if (!double.IsPositiveInfinity(burnThroughMetres))
-            text += "\n" + "PhobosRadar_InspectJammed".Translate(Distance(burnThroughMetres).Named("RANGE"));
+            text += "\n" + "PhobosRadar_InspectJammed".Translate(AirDefence.Distance(burnThroughMetres).Named("RANGE"));
         return text;
     }
-
-    private static string Distance(double metres) => metres < 1000.0 ? metres.ToString("0") + " m" : (metres / 1000.0).ToString("0.0") + " km";
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
@@ -252,6 +295,9 @@ public class CompRadarConsole : ThingComp
 
     public bool Working => parent.Spawned && (power == null || power.PowerOn) && !parent.IsBrokenDown();
 
+    /// <summary>A bell that rings for what nobody is at the scope to see (Radio 0.192.0, RU28).</summary>
+    public bool HasWatchAlarm => RadioUpgrades.Figure(parent, RadioUpgrades.WatchAlarm, 0f) >= 1f;
+
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
         base.PostSpawnSetup(respawningAfterLoad);
@@ -269,7 +315,9 @@ public class CompRadarConsole : ThingComp
     {
         if (!parent.Spawned) return string.Empty;
         var picture = MapComponent_PhobosRadar.For(parent.Map);
-        return "PhobosRadar_ConsoleInspect".Translate(picture.WorkingRadarCount.Named("RADARS"), picture.LinkedRadarCount.Named("LINKED"));
+        string text = "PhobosRadar_ConsoleInspect".Translate(picture.WorkingRadarCount.Named("RADARS"), picture.LinkedRadarCount.Named("LINKED"));
+        if (picture.Passive.Count > 0) text += "\n" + "PhobosRadar_ScopePassive".Translate(picture.Passive.Count.Named("COUNT"));
+        return text;
     }
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()

@@ -24,6 +24,25 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.192.0] - 2026-12-04 - Draft
+
+The radar slice of the upgrades the owner chose on 3 December. Every figure is authored unless the record gives its source. Not yet tested in game (rows 1391 to 1401). **No setting is new or changed.**
+
+### Added
+
+- **Passive radar, for the radio terminal**: it sees aircraft and drop raids to about 100 km by the echoes of a town's broadcasts, or of your own evening programme from another station, and sends nothing. **It needs a VHF antenna well away from your machines**; its pane says how far it follows a drop.
+- **Optical tracker, for the three fire-control radars**: a camera that follows a target through any jamming, day or night, about half as far as the missiles reach. Rain, snow and fog blind it.
+- **Ready rack, for the three launchers**: they hold twice as many missiles (8, 6 and 2) and take half as long between launches. Launchers have an Upgrades button now.
+- **Frequency agility, for the radars and fire-control radars**: they see about 1.4 times as far through a jammer.
+- **Moving-target filter, for the radars**: an aircraft below 100 m is seen as well as one in clear sky. Little in the game flies that low.
+- **Watch alarm, for the radar console**: a bell for an unknown aircraft, missile or shell when nobody is at the scope, once an hour at most. Raids the radar holds ring without it, as before.
+
+### Changed
+
+- **The radars' towers are drawn**: the antenna turns at the top of a lattice tower on every radar that has one, also those already built.
+- **The phased-array antenna is drawn**: an array with four sloping faces stands where the larger fire-control radars' dishes were, and nothing turns.
+- **The Upgrades window says what a radar's upgrade does at that very station**: how far off it sees without and with it.
+
 ## [0.191.0] - 2026-12-04 - Draft
 
 Ask, and it comes: the fourth slice of radio mail. Every size, hour and goodwill figure is authored. Not yet tested in game (rows 1316 to 1330). **No setting is new or changed.**

@@ -22,6 +22,11 @@ Everything is a Def:
   radio by listing the mode in its `modems`.
 - **Places that hold mail** (0.188.0): a world object that implements `Phobos.Radio.Services.IMailboxSite` (a relay that says whether it has a mailbox) and offers `Mailboxes.ForCaravan`'s button can be chosen to hold the colony's mail. The rules Def's `mailHolders`,
   `mailMostStops`, `mailHours`, `mailHolderGoodwill`, `mailDeskDb`, `mailDeskHours` and `mailboxCosts` are authored. `Phobos.Radio.Physics.MailStepRule` finds the soonest way over any table of places, with nothing of the game in it.
+- **A radar's upgrades** (0.192.0) are figures on any `PhobosBuildingUpgradeDef` for a building with our comps: `movingTargetFilter` (1), `jamSpreadDb` (how thin hopping spreads a jammer, in dB), `watchAlarm` (1, a console),
+  `opticalTracker` and `phasedArray` (1, a fire-control radar), `readyRack` (1, a launcher) and `passiveRadar` (1, a station with a VHF antenna).
+  - **A radar of your own**: `towerAntennaOffset` on `CompProperties_Radar` is where its antenna turns once a tower lifts it. A **fire-control radar** has `cameraMetres`, `cameraTexPath`, `cameraDrawSize` and `cameraOffset`; the array's own
+    picture is the upgrade's look. A **launcher** has `rackOffsets`, `rackAngle`, `rackMissileDrawSize` and `rackMissilesAPlace`, where the missiles on its rack are drawn. `readyRack` doubles the `fuelCapacity` of that one launcher.
+  - **What a passive radar hears** is in the rules Def: `passiveRadarTownWatts`, `passiveRadarTownMastMetres`, `passiveRadarTownTiles`, `passiveRadarTownsMost` and `passiveRadarFarthestMetres`. `radarAlarmQuietTicks` is the least time between two bells.
 - **The radar data link's modem** (0.173.0) is the mode `radarPictureMode` names in the rules Def (`PhobosRadio_RadarPicture`): keep it as narrow as
   a voice channel, since relays pass it as speech. `radarPictureKilobytes` is a whole picture's size, and `radarPictureSlowestTicks` how often the plots
   alone come where no picture fits. `pictureShortfallDb`, `pictureLeastShare` and `pictureWorstAim` say how a remote gun's picture goes coarse.

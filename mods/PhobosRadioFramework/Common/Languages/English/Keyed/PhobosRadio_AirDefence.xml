@@ -11,6 +11,9 @@
   <PhobosAirDefence_ControlGuns>Lays {GUNS} gun turrets near by on aircraft and falling pods, so they hit them more often.</PhobosAirDefence_ControlGuns>
   <PhobosAirDefence_HoldingFire>Holding fire.</PhobosAirDefence_HoldingFire>
   <PhobosAirDefence_Jammed>Jammed: it tracks only out to {RANGE}.</PhobosAirDefence_Jammed>
+  <PhobosAirDefence_CameraClear>Its camera tracks to {RANGE}, jammed or not.</PhobosAirDefence_CameraClear>
+  <PhobosAirDefence_CameraBlind>Its camera sees nothing in this weather.</PhobosAirDefence_CameraBlind>
+  <PhobosAirDefence_CameraNote>Here: it would follow a target to {RANGE} in clear weather, however the radar is jammed.</PhobosAirDefence_CameraNote>
   <PhobosAirDefence_HoldFire>Hold fire</PhobosAirDefence_HoldFire>
   <PhobosAirDefence_HoldFireDesc>While on, the launchers this radar guides fire at nothing. Turn it on to save missiles, or while friends you cannot be sure of are in the air.</PhobosAirDefence_HoldFireDesc>
   <PhobosAirDefence_LauncherInspect>Reaches targets from {MIN} to {MAX} away, between {LOW} and {HIGH} up.</PhobosAirDefence_LauncherInspect>

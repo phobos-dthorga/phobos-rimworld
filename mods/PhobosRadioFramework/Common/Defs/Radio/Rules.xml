@@ -417,6 +417,17 @@
     <radarReferenceGainDbi>30</radarReferenceGainDbi>
     <radarJamReachRadii>3</radarJamReachRadii>
 
+    <!-- The radar console's bell (Radio 0.192.0, RU28): no more than once a game hour. Authored. -->
+    <radarAlarmQuietTicks>2500</radarAlarmQuietTicks>
+
+    <!-- Passive radar (Radio 0.192.0; docs/development/radio-upgrades-review.md, RU23). Authored: a small town's FM station of 10 kW on a 100 m mast, up to
+         12 towns within 12 tiles (360 km), and nothing followed past 100 km. -->
+    <passiveRadarTownWatts>10000</passiveRadarTownWatts>
+    <passiveRadarTownMastMetres>100</passiveRadarTownMastMetres>
+    <passiveRadarTownTiles>12</passiveRadarTownTiles>
+    <passiveRadarTownsMost>12</passiveRadarTownsMost>
+    <passiveRadarFarthestMetres>100000</passiveRadarFarthestMetres>
+
     <!-- Ships passing overhead (Radio 0.182.0; docs/development/radio-orbit-gear.md, SG14 and SG15). Authored. A subject of the children's talk needs its questions (q_)
          and answers (a_) in PhobosRadio_ShipTalk (Ships.xml). -->
     <shipSet>PhobosRadio_ShipSet</shipSet>

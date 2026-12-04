@@ -277,6 +277,8 @@ public class MapComponent_PhobosRadar : MapComponent
     private DataSpeedChoice linkedBy;
     private int watchTick = -999999;
     private int watchSkill;
+    private readonly HashSet<object> rungFor = new();
+    private int nextRingTick = -999999;
 
     private static List<ThingDef>? fallingDefs;
 
@@ -331,6 +333,15 @@ public class MapComponent_PhobosRadar : MapComponent
     public int LinkedRadarCount => Linked().Count;
 
     public bool HasWorkingConsole => consoles.Any(c => c.Working);
+
+    /// <summary>A working console with a bell on it (Radio 0.192.0, RU28).</summary>
+    public bool HasWatchAlarm => consoles.Any(c => c.Working && c.HasWatchAlarm);
+
+    /// <summary>This map's stations that follow things by others' broadcasts now (Radio 0.192.0, RU23).</summary>
+    public List<PassiveEye> Passive => PassiveRadar.On(map);
+
+    /// <summary>Whether anything at all watches this colony's sky: a radar of its own or by data link, or a passive one.</summary>
+    public bool AnyEyes => Watching().Count > 0 || Passive.Count > 0;
 
     /// <summary>The radars that watch this colony's sky: its own that work, and those of other colonies its data link reaches.</summary>
     public List<CompRadar> Watching()
@@ -450,7 +461,7 @@ public class MapComponent_PhobosRadar : MapComponent
     /// <summary>Whether a colonist is wanted on watch: a console works, a radar watches, and something is still unknown.</summary>
     public bool WantsWatch()
     {
-        if (!HasWorkingConsole || Watching().Count == 0) return false;
+        if (!HasWorkingConsole || !AnyEyes) return false;
         if (GameComponent_PhobosRadarWarnings.Current?.AnyUnknownFor(map) == true) return true;
         // The last picture worked out, not a fresh one: colonists ask this whenever they look for work, and it must not make the radar
         // look on their account.
@@ -474,7 +485,8 @@ public class MapComponent_PhobosRadar : MapComponent
         lookedTick = now;
         contacts.Clear();
         List<CompRadar> eyes = Watching();
-        if (eyes.Count == 0) return contacts;
+        List<PassiveEye> passive = Passive;
+        if (eyes.Count == 0 && passive.Count == 0) return contacts;
         int? skill = WatchSkill();
         PlanetTile home = map.Tile;
         eyes.RemoveAll(radar => radar.parent.Map != map && far.Any(p => p.Home == radar.parent.Map && !p.Live));
@@ -490,6 +502,14 @@ public class MapComponent_PhobosRadar : MapComponent
                 seen = true;
                 if (radar.parent.Map == map) remote = false;
                 if (!remote) break;
+            }
+            if (remote && passive.Any(eye => PassiveRadar.Sees(eye, target.Tile, target.HeightMetres, target.SquareMetres, rules)))
+            {
+                if (!seen && Seen.Wants("radio.passive-radar", passive[0].Station.parent, "contact"))
+                    Seen.Note("radio.passive-radar", passive[0].Station.parent, target.Label + ", "
+                        + (Find.WorldGrid.ApproxDistanceInTiles(home, target.Tile) * rules.radarMetresPerWorldTile / 1000.0).ToString("0") + " km", "contact");
+                seen = true;
+                remote = false;
             }
             if (seen) AddContact(target, home, now, skill, remote, 0, rules);
         }
@@ -557,7 +577,8 @@ public class MapComponent_PhobosRadar : MapComponent
 
     /// <summary>
     /// The contacts over the map itself (the scope's second scale): aircraft over it, and anything falling. Seen while any radar of this map
-    /// works; on a map, range barely matters (the record's first gotcha), so the sum is not asked.
+    /// works; on a map, range barely matters (the record's first gotcha), so the sum is not asked. Since Radio 0.192.0 a passive radar's sum is, since its
+    /// broadcast is far off, and radar jamming does not touch it.
     /// </summary>
     public List<RadarContact> OverMap()
     {
@@ -566,7 +587,9 @@ public class MapComponent_PhobosRadar : MapComponent
         if (now - lookedOverMapTick < rules.radarLookTicks && now >= lookedOverMapTick) return overMap;
         lookedOverMapTick = now;
         overMap.Clear();
-        if (!radars.Any(r => r.Working)) return overMap;
+        List<PassiveEye> passive = Passive;
+        bool working = radars.Any(r => r.Working);
+        if (!working && passive.Count == 0) return overMap;
         int? skill = WatchSkill();
         mapTargets.Clear();
         RadarTargets.OverMap(map, mapTargets);
@@ -580,12 +603,16 @@ public class MapComponent_PhobosRadar : MapComponent
         double through = 0.0;
         foreach (CompRadar radar in radars)
             if (radar.Working) through = Math.Max(through, radar.BurnThroughMetres);
+        var defence = map.GetComponent<MapComponent_PhobosAirDefence>();
         foreach (MapRadarTarget target in mapTargets)
         {
             if (!target.Thing.Spawned) continue;
             // Radio 0.79.0 (RD5): a jammed radar sees over its map only within its burn-through range, from where it stands.
-            if (!double.IsPositiveInfinity(through) && radars.All(r => !r.Working || (r.parent.Position - target.Thing.Position).LengthHorizontal * metresPerCell > r.BurnThroughMetres))
-                continue;
+            bool seen = working && (double.IsPositiveInfinity(through)
+                || radars.Any(r => r.Working && (r.parent.Position - target.Thing.Position).LengthHorizontal * metresPerCell <= r.BurnThroughMetres));
+            // Radio 0.192.0: a battery's camera on what the jamming hides (RU29), or a passive radar (RU23).
+            if (!seen && !(working && defence?.CameraSees(target.Thing.Position) == true)
+                && !passive.Any(eye => PassiveRadar.SeesOver(eye, target.HeightMetres, target.SquareMetres, rules))) continue;
             if (!firstSeen.ContainsKey(target.Thing)) firstSeen[target.Thing] = now;
             Vector3 offset = (target.Thing.Position - centre).ToVector3();
             overMap.Add(new RadarContact
@@ -603,6 +630,27 @@ public class MapComponent_PhobosRadar : MapComponent
         }
         return overMap;
     }
+
+    /// <summary>
+    /// Whether a console's bell should ring now (Radio 0.192.0, RU28): an aircraft, missile or shell of somebody else's in sight, still unknown, that it has not
+    /// rung for, and no bell within the rules' quiet time. With somebody at the scope it does not, and counts what is in sight as seen. A raid the radar holds
+    /// back rings by itself (RR1).
+    /// </summary>
+    public bool RingsNow(bool watched)
+    {
+        int now = Find.TickManager.TicksGame;
+        if (now < nextRingTick && now >= nextRingTick - RadioRulesDef.Current.radarAlarmQuietTicks) return false;
+        bool ring = false;
+        if (rungFor.Count > 256) rungFor.Clear();
+        foreach (RadarContact contact in Contacts()) ring |= NewUnknown(contact);
+        foreach (RadarContact contact in OverMap()) ring |= NewUnknown(contact);
+        ring &= !watched;
+        if (ring) nextRingTick = now + RadioRulesDef.Current.radarAlarmQuietTicks;
+        return ring;
+    }
+
+    private bool NewUnknown(RadarContact contact) => contact.Identity == RadarIdentity.Unknown && contact.Faction is not { IsPlayer: true }
+        && contact.Kind is RadarContactKind.Aircraft or RadarContactKind.Missile or RadarContactKind.Shell && rungFor.Add(contact.Key);
 
     /// <summary>
     /// A missile or shell heading for one of the player's places, seen for the first time by this colony's radars: a letter, once a thing a

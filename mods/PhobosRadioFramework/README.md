@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.191.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.192.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -164,6 +164,8 @@ figures are here.
   ([the guide](../../docs/player-guide/radio.md#your-own-people-by-mail-from-01890)).
 - **Ask a town for something by mail (0.191.0)**: its prices, its news, a week of HF openings, a lead with a sketch map, or a book. Once, or every few days by itself. Prices from several towns stand side by side. **The scanned book has moved from Write to Ask, and a lead costs 8 goodwill**
   ([the guide](../../docs/player-guide/radio.md#ask-a-town-for-something-from-01910)).
+- **Radar upgrades (0.192.0)**: a camera and hopping against jammers, a rack of missiles beside each launcher, a bell on the radar console, and **passive radar**, which sees a raid coming by a town's broadcast with no radar at all.
+  Towers and phased arrays are now drawn on the radars that have them. **Passive radar is deaf beside your machines**: give it an antenna well away from them ([the guide](../../docs/player-guide/radio.md#radar)).
 - **Research together with friendly towns (0.160.0)**: share a project by mail (satellite, or data radio from 0.175.0) with a town's named researcher. They add to the bench work your
   people do and write letters as they go; in return they ask for something small (from 0.165.0 also a log, a picture or samples). Works with any mod's bench research
   ([the guide](../../docs/player-guide/radio.md#research-together-with-a-town-from-01600)). From 0.161.0 each town is good at two or three fields and helps more with those, and
@@ -297,6 +299,12 @@ something is selected; then it works for 1.5 ms of each frame, and again only wh
 | Dish tower (0.187.0) | Both microwave dishes | 6 m or 8 m to 20 m up; counts at home only | 120 steel, 1 component |
 | One-watt dish radio (0.187.0) | Both microwave dishes | 0.1 W to 1 W, 10 dB, on every band | 10 steel, 3 components |
 | Troposcatter set (0.187.0) | Large microwave dish | Links past the horizon, about 120 tiles on flat ground, up to 6 Mbit/s; both dishes need one; 1,000 W more; homes and relay posts. After high-power amplifiers | 60 steel, 8 components, 2 advanced components |
+| Frequency agility (0.192.0) | Radars, fire-control radars | Sees about 1.4 times as far through a jammer | 30 steel, 6 components, 1 advanced component |
+| Moving-target filter (0.192.0) | Radars | An aircraft below 100 m is seen as well as one in clear sky; little flies that low | 20 steel, 5 components |
+| Watch alarm (0.192.0) | Radar console | A bell for an unknown aircraft, missile or shell with nobody at the scope | 10 steel, 1 component |
+| Optical tracker (0.192.0) | Fire-control radars | A camera that tracks through any jamming to 3.4, 12.5 or 17.5 km; blind in rain, snow and fog | 40 steel, 5 components, 1 advanced component |
+| Ready rack (0.192.0) | Missile launchers | Twice the missiles held, half the time between launches | 100 steel, 2 components |
+| Passive radar (0.192.0) | Radio terminal | Sees aircraft and drops to about 100 km by a town's broadcast, sending nothing; needs a VHF antenna away from the machines | 20 steel, 6 components, 1 advanced component |
 | Morse key (0.40.0; HF station 0.86.0; terminal 0.164.0) | Radio desk, HF station, terminal | Keeps a convoy in touch by Morse far beyond voice; the HF manpack has a key of its own | 8 steel, 1 component |
 | Second transceiver (HF station 0.86.0) | Radio desk, HF station | A second channel | 20 steel, 2 components |
 | Second software radio (0.164.0) | Radio terminal | Eight channels instead of four. After software radio | 10 steel, 3 components |

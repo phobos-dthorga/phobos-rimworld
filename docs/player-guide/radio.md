@@ -1104,6 +1104,11 @@ colony's heart.
 - **Upgrades** (the Upgrades button on a station): a **lattice tower** or **tall tower** to see further, an **automatic plot
   extractor** that identifies as a skilled watch would, and a **radar data link** that shares the radar's picture with another of your
   colonies your base stations reach by radio, relays and repeaters included.
+- **From 0.192.0** the towers are drawn, with the antenna turning on top, and the window says what each upgrade does at that very station. Two more:
+  - **Frequency agility** (the fire-control radars take it too): sees about 1.4 times as far through a jammer, which must come twice as close to blind it.
+  - **Moving-target filter**: an aircraft below 100 m is seen as well as one in clear sky. **Little flies that low**, so buy it last.
+- **The watch alarm** (from 0.192.0, the console's own Upgrades button): a bell for any **aircraft, missile or shell** nobody has identified, when nobody is at the scope. It wakes whoever has Radar watch highest, once an
+  hour at most. **Raids the radar holds ring without it.**
 - **A far radar's picture is as fresh as its link** (from 0.173.0): about every 3 minutes of game time over a clean VHF link, 23 over a weak
   HF one, about every half a minute between data modems, through [data relays](#how-fast-data-runs-from-01420) too (0.174.0), all but live by [microwave](#microwave-links-from-01520), and once an hour by a bounce off something in orbit. The scope says which,
   and speeds are in the tip. **Between two pictures a contact only that colony sees stays where it was, and fades.** What your own radars see
@@ -1113,6 +1118,12 @@ colony's heart.
 - **Weather and jamming**: rain shortens a radar's reach, the small X-band gap-filler most and the long-range radar hardly at all; snow
   does not. A hostile jammer near a station blinds it to anything beyond how far it can see through the jamming, which is shorter the
   nearer the jammer; the bigger the radar, the further it sees through.
+- **Passive radar: seeing with no radar at all** (from 0.192.0): fit it to a **radio terminal**, after the radar research. It listens for other people's broadcasts coming back off aircraft, and warns of raids as a radar does,
+  to about 100 km. It sends nothing, so no radar jammer touches it.
+  - **It needs a broadcast**: a town with a radio within 12 tiles, friend or enemy, or your own evening programme from **another** station.
+  - **It needs a quiet antenna**: an ordinary VHF one that hears all round (not a beam), **well away from your machines**. Beside them it is deaf. Its pane says how far it follows a drop and what the noise costs it.
+  - A drop's carrier flies high and is seen far off; **a low air raid only by a town close by**.
+  - The terminal has a **Scope** button, the same scope as the console's.
 - **With other mods**: InterRim Ballistic Missile's enemy missiles and Combat Extended's long-range shells show on the scope and warn you
   by letter as they head for your lands; Fortified Features Framework's missiles and radars, and a Rimatomics radar dish, are listed too.
 - Setting: **Radar warns of drop and air raids**, on by default. Off, raids come as usual and the radars still show what they see.
@@ -1124,7 +1135,7 @@ way in.** Research **surface-to-air missiles** (after radar). A battery is three
 
 1. **A radar station** (above), which finds the targets.
 2. **A fire-control radar**, which guides the missiles. It handles **one target at a time**; the **second tracker** upgrade makes it
-   two, the **phased-array antenna** four.
+   two, the **phased-array antenna** four (four sloping faces in place of the dishes, drawn from 0.192.0).
 3. **One or more launchers of the same system**, within the fire-control radar's reach (select it to see the ring and the links).
 
 **Missiles are items**: make them at the **fabrication bench**, and colonists haul them to the launcher as they haul fuel.
@@ -1142,6 +1153,10 @@ way in.** Research **surface-to-air missiles** (after radar). A battery is three
   no warning are not fired on, unless you turn on **Air defence fires at unidentified contacts** (mod settings, Radar page). It
   never fires at friends or neutrals.
 - **Hold fire** on a fire-control radar stops its launchers, to save missiles.
+- **The ready rack** (from 0.192.0, the launchers' Upgrades button): a rack beside the rails. The launcher **holds twice as many missiles** (8, 6 and 2) and takes half as long between launches. Taken off, what the rails cannot hold
+  is put down beside it.
+- **The optical tracker** (from 0.192.0, on a fire-control radar): a camera that follows a target when jamming hides it, day or night, to 3.4, 12.5 or 17.5 km. **Rain, snow and fog blind it.** It helps against what is over the
+  colony; firing at raids still on their way in never minded jamming.
 - **Gun turrets near a fire-control radar aim better at aircraft and falling pods** (from 0.96.0): any gun turret within its
   ring, with the radar working. At raiders on the ground they aim as ever.
 - A launcher or radar **under any roof does nothing**; its inspect line says what it waits for.

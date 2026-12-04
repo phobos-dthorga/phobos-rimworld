@@ -69,6 +69,20 @@ public static class RadioUpgrades
     public const string ScatterSet = "scatterSet";
     /// <summary>The gain of a small beam clamped under an antenna and aimed once at one place, in dBi (Radio 0.187.0, RU2; <see cref="CompLinkBeam"/>).</summary>
     public const string LinkBeamDbi = "linkBeamDbi";
+    /// <summary>1 when a radar tells what moves from the ground's echoes (Radio 0.192.0, RU26): a low target is seen as one in clear sky.</summary>
+    public const string MovingTargetFilter = "movingTargetFilter";
+    /// <summary>How much a jammer's power is spread thin by a radar that hops between pulses, in dB (Radio 0.192.0, RU27).</summary>
+    public const string JamSpreadDb = "jamSpreadDb";
+    /// <summary>1 when a radar console rings for what nobody is there to see (Radio 0.192.0, RU28; <see cref="RadarOnTheNet.WatchAlarms"/>).</summary>
+    public const string WatchAlarm = "watchAlarm";
+    /// <summary>1 with a camera that tracks beside a fire-control radar (Radio 0.192.0, RU29).</summary>
+    public const string OpticalTracker = "opticalTracker";
+    /// <summary>1 when a flat array steers a fire-control radar's beam, so nothing turns (Radio 0.192.0).</summary>
+    public const string PhasedArray = "phasedArray";
+    /// <summary>1 with missiles kept beside a launcher's rails (Radio 0.192.0, RU31): as many again, and half the time between launches.</summary>
+    public const string ReadyRack = "readyRack";
+    /// <summary>1 when a terminal listens for the echoes of others' broadcasts (Radio 0.192.0, RU23; <see cref="Services.PassiveRadar"/>).</summary>
+    public const string PassiveRadar = "passiveRadar";
     /// <summary>The satellite tracking upgrade (Radio 0.105.0): 1 when the station follows a satellite's Doppler shift.</summary>
     public const string DopplerTracking = "dopplerTracking";
     /// <summary>The gain of a preamplifier at an antenna that looks up, in dB (Radio 0.155.0, SG3): what arrives is boosted before the cable weakens it. Its

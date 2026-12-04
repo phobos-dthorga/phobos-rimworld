@@ -59,4 +59,14 @@ public static class AirDefenceRule
     /// </summary>
     public static double PointsAfterHits(double points, int hits, double raidersPerHit, double pointsPerRaider) =>
         Math.Max(0.0, points - Math.Max(0, hits) * raidersPerHit * pointsPerRaider);
+
+    /// <summary>How many missiles a launcher has on its rails of those it holds (Radio 0.192.0, RU31): the rails are filled before its rack.</summary>
+    public static int OnRails(int held, int rails) => Math.Clamp(held, 0, Math.Max(0, rails));
+
+    /// <summary>How many places on its rack are drawn filled, with so many missiles to a place.</summary>
+    public static int FilledRackPlaces(int held, int rails, int places, int missilesAPlace)
+    {
+        int racked = Math.Max(0, held - Math.Max(0, rails));
+        return Math.Min(places, (racked + Math.Max(1, missilesAPlace) - 1) / Math.Max(1, missilesAPlace));
+    }
 }

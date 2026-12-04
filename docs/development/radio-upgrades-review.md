@@ -5,7 +5,8 @@ cures; [as built](#slice-1-as-built-radio-01640); rows 1093 to 1096, not yet tes
 **Slice 2 is built in Radio 0.167.0** with the owner's low-band choices ([the low bands](#the-low-bands-and-the-pictures-owner-3-dec-2026), [as built](#slice-2-as-built-radio-01670);
 rows 1105 to 1111, not yet tested). **Slice 3 is built in Radio 0.186.0** (RU19 to RU21 and RU25; [as built](#slice-3-as-built-radio-01860); rows 1255 to 1262, not yet tested), on the owner's
 word of 4 Dec 2026, "Yes please, start on slice 3 and 4". **Slice 4 is built in Radio 0.187.0** (RU2, RU12 and RU13; [as built](#slice-4-as-built-radio-01870); rows 1263 to 1270, not yet
-tested). The other slices are not built, and each waits for the owner's word.
+tested). **Slice 5 is built in Radio 0.192.0** (RU23, RU26 to RU29 and RU31; [as built](#slice-5-as-built-radio-01920); rows 1391 to 1401, not yet tested), on the owner's word of
+4 Dec 2026, "Yes please, start on radio upgrades slice 5". Slice 6 is not built, and waits for the owner's word.
 
 **The owner's request**, 3 Dec 2026, on the offer of a noise canceller: "Yes, that would be a good station upgrade though, let's use this opportunity to reassess all upgrades,
 for stations, antennae, RADARs, and what other things remain. I feel for some objects, antennae especially, the upgrades available are not suitable for some in particular and
@@ -19,7 +20,7 @@ unless it says the page itself was opened; **each figure is read at its source b
 
 ## Read this first
 
-- **Slices 1 to 4 are built, and none of it is tested in game.**
+- **Slices 1 to 5 are built, and none of it is tested in game.**
 - **Every row is chosen, and each slice is built when the owner says so** ([build order](#build-order-a-each-slice-on-the-owners-word)).
 - **An upgrade that would be seen on the building is drawn on it**, and one that is not seen is not offered as if it were (the owner, 3 Dec 2026; a shared rule for every game since the same day, `rules/designs.md` in phobos-modkit). New carried things (RU32 to RU34) need pictures, and the paid picture credit has run out, so they wait.
 - **No row puts the player's people or things at risk**, so none needs a setting of its own by the shared rule. Each only adds or helps, except RU17, which changes what a built
@@ -224,7 +225,7 @@ One version a slice, so each can be installed and tested alone.
 | 2, **built** (0.167.0) | RU1, RU4 to RU7, RU9, and the low bands' two | Antenna fixes: the antenna preamplifier, radial fields, the long wire, the Yagi, capacity hats, fan wires |
 | 3, **built** (0.186.0) | RU19, RU20, RU25, then RU21 | Station and amplifier extras: speech processor, diversity, the harmonic filter; the stations' RTG cell, with the RTG's own record |
 | 4, **built** (0.187.0) | RU2, RU12, RU13 (RU10 was built before) | Beams and dishes: the link beam, the dishes' tower and radio, troposcatter |
-| 5 | RU26 to RU29, RU31, RU23 | Radar: moving-target filter, frequency agility, the watch alarm, the optical tracker, the ready rack, passive radar |
+| 5, **built** (0.192.0) | RU26 to RU29, RU31, RU23 | Radar: moving-target filter, frequency agility, the watch alarm, the optical tracker, the ready rack, passive radar |
 | 6 | RU3, RU8, RU11, RU14, RU22 | The far future: adaptive array, superconducting coils, cooled preamplifier, laser head, subpersona operator, behind spacer research of their own |
 | Records first | RU30, the RTG building | The over-the-horizon radar and the RTG generator, each a design record with cards of its own |
 | With pictures | RU32 to RU34 | The carried gear, when its pictures can be paid for and picked |
@@ -296,8 +297,8 @@ With D'thorga Framework 0.416.0. Costs and work are authored [A], and so is ever
 - **Pictures**: all put together from our own shipped ones by `assets/phobos-radio/compose_upgrades.py`; nothing was generated.
 - **Cost** [not measured]: the pictures are in the map's mesh; a figure more is read when a link is worked out; the window works its pictures out only while open.
 
-**Still to match, by the same rule** [C]: the radars' taller towers, the larger fire-control radars' phased array, and the preamplifier's box on the sky antennas and tracking beams are named by
-their upgrades and not drawn. The radars' go with slice 5. The box needs a small picture, and nothing stops it going sooner.
+**Still to match, by the same rule** [C]: the preamplifier's box on the sky antennas and tracking beams is named by its upgrade and not drawn. It needs a small picture, and nothing stops it
+going sooner. The radars' taller towers and the larger fire-control radars' phased array were on this list too, and are drawn since slice 5.
 
 ## Slice 3 as built (Radio 0.186.0)
 
@@ -351,3 +352,56 @@ What each of these shows from outside is drawn on the building, put together fro
 | Dish tower | Both microwave dishes | 120 steel, 1 component | 4,000, 8 | Microwave links |
 | One-watt radio | Both microwave dishes | 10 steel, 3 components | 1,200, 6 | Microwave links |
 | Troposcatter set | Large microwave dish | 60 steel, 8 components, 2 advanced components | 5,000, 8 | High-power amplifiers |
+
+## Slice 5 as built (Radio 0.192.0)
+
+Costs, work and the figures not sourced below are authored [A], for the owner to revise. What shows from outside is drawn on the building, put together from our own pictures by
+`assets/phobos-radio/compose_radar.py`; nothing was generated or paid for.
+
+- **RU26, the moving-target filter**: below 100 m the ground's echoes cost a radar 10 dB, and with the filter nothing [C: `CompRadar.SeesMetres`]. Textbook filters are said to give 20 dB and more (search
+  summaries only), so 10 is modest. **Honest finding: little in the game flies that low.** Air raids come in at 300 m and nothing of ours cruises below 600, so it matters only for something that crosses high
+  ground low down, or another mod's low flyers. The description says it changes nothing higher up.
+- **RU27, frequency agility**: 6 dB, as the jammer must cover four times the band. A jammer that spreads over ten times the bandwidth puts about a tenth of its power in the channel
+  ([the US Air Force Academy's course](https://usafa-ece.github.io/ece-495-ew/block02/L17_ElectromagneticAttack_Reading.html), **read**), and four times is ours. A radar then sees 1.41 times as far through
+  the same jammer, which is what a jammer twice as far off would allow: the row's "twice as close" [C: `RadarRule.SeesThroughFactor`].
+- **RU28, the watch alarm**. **Honest finding: the radar alarm (RR1, 0.126.0) already rings for a raid the radar holds, free, at any working console.** So the bell is for what that leaves out: an aircraft,
+  a missile or a shell that is not ours and still unknown. Once a game hour at most [A], never while somebody is at a scope. What it has rung for is not saved, so it may ring once more after a load.
+- **RU29, the optical tracker**: a camera for heat and daylight on each fire-control radar, seeing half of its own missiles' reach: 3.4, 12.5 and 17.5 km. Crotale carries a thermal camera for 19 km and a
+  daylight one for 15 beside a 30 km radar, and Rapier began with an optical tracker for clear weather (Wikipedia on both, **read**). Day and night alike; rain, snow and fog blind it.
+  - It serves shots over the map, the guns a fire-control radar lays, and the scope, which shows what jamming hides from the radar while the camera sees it.
+  - **It changes nothing for raids still on their way in**: firing at those has never asked about jamming.
+  - **No switch to go silent** [A]. Nothing homes on a radar of the player's in the game today, so it would have done nothing.
+- **RU31, the ready rack**: half the time between launches, as the row says. **That alone was nearly worthless**, at 90 to 300 ticks, so it **also holds as many missiles again** [A]: 8, 6 and 2, for 4, 3 and 1.
+  Taken off, what the rails cannot hold is put down beside the launcher. The three launchers gained the Upgrades button with it.
+- **RU23, passive radar**, on the radio terminal. It is one more eye in the radar picture: it holds raids back, marks contacts and opens a scope of its own.
+  - *The sum* is the bistatic radar equation [C: `PassiveRadarRule`], with Howland, Maksimiuk and Reitsma's figures (*FM radio based bistatic radar*, IEE Proceedings 152(3), June 2005,
+    [the paper](https://theiet.org/media/11278/fm-radio-based-bistatic-radar.pdf), **read**): 96.8 MHz, 47 dB of gain from listening long, 15 dB wanted. Theirs followed aircraft to 150 km by a 50 kW station on a
+    375 m mast. With an authored 5 dB receiver our sum gives their result with about 11 dB in hand. **They give no noise figure**, and name the direct signal, up to 90 dB over the echo, as the true limit. We take it as cancelled.
+  - *The broadcast* [A]: any town with a radio within 12 tiles (360 km), hostile or not, counts as 10 kW on a 100 m mast, for a small town's. Or our own evening programme, from another station than the one listening.
+  - *The antenna*: any VHF one that hears all round; beams and those that look up are left out [simplification]. 100 km at most.
+  - *What spoils it*: the colony's own noise and a radio jammer. **A radar jammer does not touch it.** No data link carries it, and it has no ring on the world map, as it sees differently on every side.
+
+  | Ten-pod drop, best side and worst side, km [run] | No added noise | 20 dB | 30 dB | 40 dB |
+  | --- | --- | --- | --- | --- |
+  | Town 60 km off | 100, 100 | 100, 49 | 80, 20 | 9, 6 |
+  | Town 150 km off | 100, 100 | 64, 30 | 11, 9 | 0 |
+  | Town 300 km off | 100, 32 | 19, 16 | 3, 2 | 0 |
+
+  **So where the antenna stands decides it**, as the owner found for every other radio: beside the machines it is deaf. A low air raid (300 m) is seen only by a near town's broadcast, 84 and 52 km at 60 km off, and
+  not at all at 150: it is under the broadcast's horizon.
+- **The pictures that were owed**: the radars' towers, with the antenna turning at the top, and the larger fire-control radars' array, four sloping faces in place of their dishes. The window shows each before paying, and says how far a low
+  aircraft is seen from that very station without and with the tower.
+- **The four questions**: passive radar **lets** a colony watch its sky with no radar of its own; it **stops** a radar jammer blinding it altogether; it **changes** where an antenna is worth a long cable; **whoever is raided**
+  notices. The rest keep the radars and launchers working where a counter would have stopped them.
+- **Cost** [not measured]: a figure more at each radar's look. The watch alarm looks at the contacts every 250 ticks, only with one fitted. Passive radar weighs its station's few antennas every 250 ticks, lists the towns round it
+  once a game hour, and does one sum a broadcast for each thing in flight the picture looks at. Without the upgrades, one figure read a station and a console in that time. The pictures are in the map's mesh, but for the turning ones.
+- **Risk**: none to people or things, and no setting. The alarm costs a colonist a night's sleep, which is what it is for.
+
+| Upgrade | Fits | Cost | Work and skill | After |
+| --- | --- | --- | --- | --- |
+| Moving-target filter | The three radars | 20 steel, 5 components | 2,500, 7 | Radar |
+| Frequency agility | The three radars, the three fire-control radars | 30 steel, 6 components, 1 advanced component | 3,500, 8 | Radar |
+| Watch alarm | Radar console | 10 steel, 1 component | 500, 4 | Radar |
+| Passive radar | Radio terminal | 20 steel, 6 components, 1 advanced component | 3,000, 8 | Radar |
+| Optical tracker | The three fire-control radars | 40 steel, 5 components, 1 advanced component | 4,000, 8 | Surface-to-air missiles |
+| Ready rack | The three launchers | 100 steel, 2 components | 3,000, 6 | Surface-to-air missiles |

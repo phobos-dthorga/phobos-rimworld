@@ -38,7 +38,7 @@ public static class RadarWarning
         if (fi.def.Worker is not IncidentWorker_RaidEnemy worker || fi.parms.forced || fi.parms.quest != null) return false;
         if (fi.parms.target is not Map map || !map.IsPlayerHome) return false;
         var picture = MapComponent_PhobosRadar.For(map);
-        if (picture.Watching().Count == 0) return false;
+        if (!picture.AnyEyes) return false;
         if (!worker.CanFireNow(fi.parms) || !Resolve(worker, fi.parms)) return false;
         PawnsArrivalModeDef mode = fi.parms.raidArrivalMode;
         if (mode.walkIn || mode == PawnsArrivalModeDefOf.EmergeFromWater) return false;
@@ -49,7 +49,7 @@ public static class RadarWarning
         double squareMetres = count * rules.radarDropPodSquareMetres;
         double height = air ? rules.radarAirRaidMetres : rules.radarDropCarrierMetres;
         float bearing = BearingOf(map, fi.parms.faction);
-        double metres = WarningMetres(picture, map, bearing, squareMetres, height, rules, out CompRadar? best);
+        double metres = WarningMetres(picture, map, bearing, squareMetres, height, rules, out Thing? best);
         if (best == null) return false;
         float hours = Mathf.Min(rules.radarMaximumWarningHours, (float)(metres / 1000.0 / rules.radarApproachKmPerGameHour));
         if (hours < rules.radarMinimumWarningHours) return false;
@@ -71,18 +71,20 @@ public static class RadarWarning
             countLow = Mathf.Max(1, Mathf.FloorToInt(count * (1f - rules.radarCountBlur))),
             countHigh = Mathf.CeilToInt(count * (1f + rules.radarCountBlur)),
             air = air,
-            remote = best.parent.Map != map,
+            remote = best.Map != map,
         };
         GameComponent_PhobosRadarWarnings.Current?.Add(raid);
         raid.marker = WorldObject_PhobosRadarContact.Make(raid);
         string text = "PhobosRadar_WarningText".Translate(map.Parent.LabelCap.Named("COLONY"), raid.CountText.Named("COUNT"),
-            CompassOf(bearing).Named("BEARING"), delay.ToStringTicksToPeriod().Named("TIME"), best.parent.LabelShort.Named("RADAR"),
+            CompassOf(bearing).Named("BEARING"), delay.ToStringTicksToPeriod().Named("TIME"), best.LabelShort.Named("RADAR"),
             (air ? "PhobosRadar_KindAir" : "PhobosRadar_KindDrop").Translate().Named("KIND")).Resolve();
         Find.LetterStack.ReceiveLetter("PhobosRadar_WarningLabel".Translate(), text, LetterDefOf.ThreatSmall,
             new LookTargets(raid.marker != null ? new GlobalTargetInfo(raid.marker) : new GlobalTargetInfo(map.Parent)));
         RadioLog.Add(RadioLogKind.Diplomacy, text);
-        if (Seen.Wants("radio.radar-hold", best.parent))
-            Seen.Note("radio.radar-hold", best.parent, raid.CountText + ", " + CompassOf(bearing) + ", " + delay.ToStringTicksToPeriod(),
+        if (best.TryGetComp<CompRadar>() == null && Seen.Wants("radio.passive-radar", best, "raid"))
+            Seen.Note("radio.passive-radar", best, raid.CountText + ", " + (metres / 1000.0).ToString("0") + " km", "raid");
+        if (Seen.Wants("radio.radar-hold", best))
+            Seen.Note("radio.radar-hold", best, raid.CountText + ", " + CompassOf(bearing) + ", " + delay.ToStringTicksToPeriod(),
                 air ? "air" : "drop");
         return true;
     }
@@ -189,10 +191,11 @@ public static class RadarWarning
     /// How far out the colony's radars see a raid coming in along a bearing, in metres; the radar that sees it farthest. A radar of the colony
     /// sees along the bearing as far as its sum and horizon allow, short of the first high ground standing over the line. A radar of another
     /// colony, by data link, sees the part of the way in that passes within its reach (flat ground taken, an approximation [A]), and since Radio
-    /// 0.173.0 tells of it a picture later, by how far the raid has come on meanwhile (DL45).
+    /// 0.173.0 tells of it a picture later, by how far the raid has come on meanwhile (DL45). A passive radar (Radio 0.192.0, RU23) follows it as far out as a
+    /// broadcast's echo is heard the whole way in, short of the first high ground on its own side.
     /// </summary>
     public static double WarningMetres(MapComponent_PhobosRadar picture, Map map, float bearing, double squareMetres, double heightMetres,
-        RadioRulesDef rules, out CompRadar? best)
+        RadioRulesDef rules, out Thing? best)
     {
         best = null;
         double farthest = 0.0;
@@ -204,19 +207,7 @@ public static class RadarWarning
             double along;
             if (radar.parent.Map == map)
             {
-                along = reach;
-                int steps = Mathf.FloorToInt((float)(reach / tileMetres));
-                PlanetTile at = home;
-                for (int i = 1; i <= steps; i++)
-                {
-                    at = StepAlong(home, at, bearing);
-                    if (!at.Valid) break;
-                    if (MapComponent_PhobosRadar.Shadowed(home, at, radar.HeightMetres, heightMetres, i * tileMetres, rules))
-                    {
-                        along = Math.Min(along, (i - 0.5) * tileMetres);
-                        break;
-                    }
-                }
+                along = ShortOfHighGround(home, bearing, reach, radar.HeightMetres, heightMetres, rules);
             }
             else
             {
@@ -232,10 +223,34 @@ public static class RadarWarning
             if (along > farthest)
             {
                 farthest = along;
-                best = radar;
+                best = radar.parent;
             }
         }
+        foreach (PassiveEye eye in picture.Passive)
+        {
+            double along = PassiveRadar.AlongMetres(eye, bearing, heightMetres, squareMetres, rules);
+            if (along <= farthest) continue;
+            along = ShortOfHighGround(home, bearing, along, eye.HeightMetres, heightMetres, rules);
+            if (along <= farthest) continue;
+            farthest = along;
+            best = eye.Station.parent;
+        }
         return farthest;
+    }
+
+    /// <summary>A reach along a bearing from home, cut short half a tile before the first high ground that stands over the line.</summary>
+    private static double ShortOfHighGround(PlanetTile home, float bearing, double reach, double fromMetres, double heightMetres, RadioRulesDef rules)
+    {
+        double tileMetres = rules.radarMetresPerWorldTile;
+        int steps = Mathf.FloorToInt((float)(reach / tileMetres));
+        PlanetTile at = home;
+        for (int i = 1; i <= steps; i++)
+        {
+            at = StepAlong(home, at, bearing);
+            if (!at.Valid) break;
+            if (MapComponent_PhobosRadar.Shadowed(home, at, fromMetres, heightMetres, i * tileMetres, rules)) return Math.Min(reach, (i - 0.5) * tileMetres);
+        }
+        return reach;
     }
 
     /// <summary>One tile further out from home along a bearing: the neighbour that keeps closest to it.</summary>
@@ -398,6 +413,8 @@ public class GameComponent_PhobosRadarWarnings : GameComponent
         // Radio 0.128.0 (RR5): something falling alone on a home map, followed down.
         RadarLastTrack.Look();
         LookForInbound();
+        // Radio 0.192.0 (RU28): the console's bell.
+        RadarOnTheNet.WatchAlarms();
         if (inbound.Count == 0) return;
         for (int i = inbound.Count - 1; i >= 0; i--)
         {
@@ -446,7 +463,7 @@ public class GameComponent_PhobosRadarWarnings : GameComponent
         bool asked = false;
         foreach (Map map in Find.Maps)
         {
-            if (!map.IsPlayerHome || map.GetComponent<MapComponent_PhobosRadar>() is not { } picture || picture.Watching().Count == 0) continue;
+            if (!map.IsPlayerHome || map.GetComponent<MapComponent_PhobosRadar>() is not { } picture || !picture.AnyEyes) continue;
             if (!asked)
             {
                 if (!RadarTargets.AnyInbound()) return;

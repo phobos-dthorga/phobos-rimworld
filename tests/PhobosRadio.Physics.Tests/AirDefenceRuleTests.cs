@@ -48,4 +48,16 @@ public class AirDefenceRuleTests
         Assert.Equal(820, AirDefenceRule.PointsAfterHits(1000, 2, 1, 90), 6);
         Assert.Equal(0, AirDefenceRule.PointsAfterHits(100, 5, 1, 90), 6);
     }
+
+    /// <summary>Radio 0.192.0 (RU31): the rails are filled first, then the rack, two missiles to a place.</summary>
+    [Theory]
+    [InlineData(3, 4, 3, 0)]
+    [InlineData(5, 4, 4, 1)]
+    [InlineData(6, 4, 4, 1)]
+    [InlineData(8, 4, 4, 2)]
+    public void TheRackFillsAfterTheRails(int held, int rails, int onRails, int places)
+    {
+        Assert.Equal(onRails, AirDefenceRule.OnRails(held, rails));
+        Assert.Equal(places, AirDefenceRule.FilledRackPlaces(held, rails, 2, 2));
+    }
 }

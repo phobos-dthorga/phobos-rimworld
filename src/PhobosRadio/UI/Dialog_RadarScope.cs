@@ -82,6 +82,7 @@ public class Dialog_RadarScope : Window
         float want = contacts.Count == 0 ? 0f : (float)(contacts.Max(c => c.RangeMetres) / 1000.0) * 1.1f;
         foreach (CompRadar radar in picture.Watching())
             if (radar.parent.Map == picture.map) want = Mathf.Max(want, (float)(radar.SeesMetres(5.0, 3000.0) / 1000.0));
+        if (picture.Passive.Count > 0) want = Mathf.Max(want, RadioRulesDef.Current.passiveRadarFarthestMetres / 1000f);
         foreach (float step in RingStepsKm)
             if (step * 4f >= want) return step * 4f;
         return RingStepsKm[RingStepsKm.Length - 1] * 4f;
@@ -149,6 +150,12 @@ public class Dialog_RadarScope : Window
             TooltipHandler.TipRegion(line, (sent.Bps > 0 ? "PhobosRadar_FarTip".Translate(RadioData.Speed(sent.Bps).Named("SPEED")) : "PhobosRadar_FarTipPlots".Translate()).Resolve());
             y += 20f;
         }
+        int passive = picture.Passive.Count;
+        if (passive > 0)
+        {
+            Widgets.Label(new Rect(rect.x, y, rect.width, 24f), "PhobosRadar_ScopePassive".Translate(passive.Named("COUNT")));
+            y += 24f;
+        }
         int? skill = picture.WatchSkill();
         Widgets.Label(new Rect(rect.x, y, rect.width, 24f),
             skill == null ? "PhobosRadar_ScopeNoWatch".Translate() : "PhobosRadar_ScopeWatch".Translate(skill.Value.Named("SKILL")));
@@ -164,7 +171,7 @@ public class Dialog_RadarScope : Window
             y += 20f;
         }
         y += 6f;
-        if (own == 0 && linked == 0)
+        if (own == 0 && linked == 0 && passive == 0)
         {
             Widgets.Label(new Rect(rect.x, y, rect.width, 60f), "PhobosRadar_ScopeNoRadar".Translate());
             return;

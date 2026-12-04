@@ -86,6 +86,19 @@
       <ComponentIndustrial>5</ComponentIndustrial>
     </costList>
     <uiOrder>2200</uiOrder>
+    <!-- Radio 0.192.0: put together from our own pictures (assets/phobos-radio/compose_radar.py), 128 pixels a cell. -->
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li>
+            <with><li>PhobosRadio_UpgradeRadarTower</li></with>
+            <texPath>Phobos/Radio/Things/Radar/GapFillerTower</texPath>
+            <drawSize>(0.96875,4.3515625)</drawSize>
+            <drawOffset>(0,0,1.6289)</drawOffset>
+          </li>
+        </looks>
+      </li>
+    </modExtensions>
     <comps>
       <li Class="CompProperties_Power">
         <compClass>CompPowerTrader</compClass>
@@ -105,6 +118,7 @@
         <antennaTexPath>Phobos/Radio/Things/Radar/GapFillerAntenna</antennaTexPath>
         <antennaDrawSize>(2.6,2.6)</antennaDrawSize>
         <antennaOffset>(0,0,0.2)</antennaOffset>
+        <towerAntennaOffset>(0,0,3.5859)</towerAntennaOffset>
         <turnsPerMinute>15</turnsPerMinute>
       </li>
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
@@ -137,6 +151,27 @@
       <ComponentIndustrial>10</ComponentIndustrial>
     </costList>
     <uiOrder>2210</uiOrder>
+    <!-- Radio 0.192.0: put together from our own pictures (assets/phobos-radio/compose_radar.py), 128 pixels a cell. -->
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li>
+            <with><li>PhobosRadio_UpgradeRadarTower</li></with>
+            <texPath>Phobos/Radio/Things/Radar/AirSearchGround</texPath>
+            <drawSize>(5,5)</drawSize>
+            <drawOffset>(0,0,0)</drawOffset>
+            <replaces>true</replaces>
+          </li>
+          <li>
+            <with><li>PhobosRadio_UpgradeRadarTower</li></with>
+            <texPath>Phobos/Radio/Things/Radar/AirSearchTower</texPath>
+            <drawSize>(1.484375,6.65625)</drawSize>
+            <drawOffset>(0,0,2.5781)</drawOffset>
+            <altitude>0.03</altitude>
+          </li>
+        </looks>
+      </li>
+    </modExtensions>
     <comps>
       <li Class="CompProperties_Power">
         <compClass>CompPowerTrader</compClass>
@@ -156,6 +191,7 @@
         <antennaTexPath>Phobos/Radio/Things/Radar/AirSearchAntenna</antennaTexPath>
         <antennaDrawSize>(4.6,4.6)</antennaDrawSize>
         <antennaOffset>(0,0,0.4)</antennaOffset>
+        <towerAntennaOffset>(0,0,5.5859)</towerAntennaOffset>
         <turnsPerMinute>12</turnsPerMinute>
       </li>
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
@@ -190,6 +226,19 @@
       <ComponentSpacer>3</ComponentSpacer>
     </costList>
     <uiOrder>2220</uiOrder>
+    <!-- Radio 0.192.0: put together from our own pictures (assets/phobos-radio/compose_radar.py), 128 pixels a cell. -->
+    <modExtensions>
+      <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
+        <looks>
+          <li>
+            <with><li>PhobosRadio_UpgradeRadarTowerTall</li></with>
+            <texPath>Phobos/Radio/Things/Radar/LongRangeTower</texPath>
+            <drawSize>(2.34375,10.5078125)</drawSize>
+            <drawOffset>(0,0,3.9023)</drawOffset>
+          </li>
+        </looks>
+      </li>
+    </modExtensions>
     <comps>
       <li Class="CompProperties_Power">
         <compClass>CompPowerTrader</compClass>
@@ -209,6 +258,7 @@
         <antennaTexPath>Phobos/Radio/Things/Radar/LongRangeAntenna</antennaTexPath>
         <antennaDrawSize>(8.4,8.4)</antennaDrawSize>
         <antennaOffset>(0,0,0.8)</antennaOffset>
+        <towerAntennaOffset>(0,0,8.625)</towerAntennaOffset>
         <turnsPerMinute>6</turnsPerMinute>
       </li>
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
@@ -266,6 +316,7 @@
       <li Class="CompProperties_Flickable" />
       <li Class="CompProperties_Breakdownable" />
       <li Class="Phobos.Radio.CompProperties_RadarConsole" />
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
     </comps>
     <researchPrerequisites>
       <li>PhobosRadio_Radar</li>
@@ -353,6 +404,68 @@
     <researchPrerequisite>PhobosRadio_Radar</researchPrerequisite>
     <figures>
       <li><name>dataLink</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- Radio 0.192.0 (docs/development/radio-upgrades-review.md, slice 5: RU26, RU28 and RU23; the owner's cards of 3 Dec 2026). Costs, work and skills
+       authored. Hopping between pulses (RU27) is in AirDefence.xml, as it serves the fire-control radars too. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeRadarMovingTarget</defName>
+    <label>moving-target filter</label>
+    <description>Listens for what moves and forgets what stands still, by the small change in pitch a moving thing gives its echo. Hills, trees and buildings fade off the scope, so an aircraft skimming the ground is seen as well as one in clear sky. It changes nothing for anything flying higher.</description>
+    <buildings>
+      <li>PhobosRadio_RadarGapFiller</li>
+      <li>PhobosRadio_RadarAirSearch</li>
+      <li>PhobosRadio_RadarLongRange</li>
+    </buildings>
+    <costList>
+      <Steel>20</Steel>
+      <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <work>2500</work>
+    <constructionSkill>7</constructionSkill>
+    <researchPrerequisite>PhobosRadio_Radar</researchPrerequisite>
+    <figures>
+      <li><name>movingTargetFilter</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeRadarWatchAlarm</defName>
+    <label>watch alarm</label>
+    <description>A bell on the console that rings for any aircraft, missile or shell the radars do not know, when nobody is at the scope. It wakes the colonist with radar watch as their highest priority, who is none too pleased about it. It rings no more than once an hour. A console without one already rings when the radars pick up a raid on its way in.</description>
+    <buildings>
+      <li>PhobosRadio_RadarConsole</li>
+    </buildings>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <work>500</work>
+    <constructionSkill>4</constructionSkill>
+    <researchPrerequisite>PhobosRadio_Radar</researchPrerequisite>
+    <figures>
+      <li><name>watchAlarm</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradePassiveRadar</defName>
+    <label>passive radar</label>
+    <description>Teaches the terminal to listen for other people's broadcasts coming back off aircraft. It sends nothing, so nobody can tell it is there, and it follows what it hears to about 100 km. It needs a town that broadcasts within a few hundred kilometres, or an evening programme of your own from another station, and an ordinary antenna that hears all round, as far from the colony's machines as the cable allows: these echoes are very faint.</description>
+    <buildings>
+      <li>PhobosRadio_RadioTerminal</li>
+    </buildings>
+    <costList>
+      <Steel>20</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <work>3000</work>
+    <constructionSkill>8</constructionSkill>
+    <researchPrerequisite>PhobosRadio_Radar</researchPrerequisite>
+    <figures>
+      <li><name>passiveRadar</name><value>1</value></li>
     </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 

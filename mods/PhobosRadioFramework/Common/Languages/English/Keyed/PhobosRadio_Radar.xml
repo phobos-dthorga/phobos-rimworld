@@ -23,7 +23,7 @@
   <PhobosRadar_ScopeRadars>Radars watching: {OWN} here, {LINKED} by data link.</PhobosRadar_ScopeRadars>
   <PhobosRadar_ScopeNoWatch>Nobody on watch: unknown contacts take longer to identify.</PhobosRadar_ScopeNoWatch>
   <PhobosRadar_ScopeWatch>On watch: Intellectual {SKILL}.</PhobosRadar_ScopeWatch>
-  <PhobosRadar_ScopeNoRadar>No radar is watching: build a radar station under open sky and give it power, or link one from another colony with the data link.</PhobosRadar_ScopeNoRadar>
+  <PhobosRadar_ScopeNoRadar>No radar is watching: build a radar station under open sky and give it power, link one from another colony with the data link, or teach a radio terminal to listen by others' broadcasts.</PhobosRadar_ScopeNoRadar>
   <PhobosRadar_ScopeEmpty>Nothing in sight.</PhobosRadar_ScopeEmpty>
   <PhobosRadar_ContactLine>{IDENTITY}, {BEARING}, {RANGE}, {HEIGHT} m up</PhobosRadar_ContactLine>
   <PhobosRadar_ByDataLink>(seen by another colony's radar)</PhobosRadar_ByDataLink>
@@ -89,6 +89,17 @@
   <PhobosRadarNet_Held>{CALLER} on the net: radar contact, {WHO}, {COUNT}, from the {SIDE}, about {TIME} out.</PhobosRadarNet_Held>
   <PhobosRadarNet_Landing>{CALLER} on the net: they're coming down now, {SIDE} side. Get under cover.</PhobosRadarNet_Landing>
   <PhobosRadarNet_Alarm>The radar alarm woke {NAME}: something on the scope, and nobody watching.</PhobosRadarNet_Alarm>
+
+  <!-- The radar slice of the upgrades (Radio 0.192.0; RU23 and RU26 to RU28). Agent-authored, for the owner's review. -->
+  <PhobosRadar_TowerNote>Here: an aircraft coming in {HEIGHT} m up is seen {BEFORE} out without it, {AFTER} with it.</PhobosRadar_TowerNote>
+  <PhobosRadar_MovingTargetNote>Here: an aircraft only {HEIGHT} m up is seen {BEFORE} out without it, {AFTER} with it.</PhobosRadar_MovingTargetNote>
+  <PhobosRadar_HoppingNote>Jammed as it is now: it sees through to {BEFORE} without it, {AFTER} with it.</PhobosRadar_HoppingNote>
+  <PhobosRadarNet_WatchAlarm>The radar console's bell woke {NAME}: something in the sky the radars don't know, and nobody watching.</PhobosRadarNet_WatchAlarm>
+  <PhobosRadar_ScopePassive>Listening by others' broadcasts: {COUNT} here.</PhobosRadar_ScopePassive>
+  <PhobosRadar_PassiveInspect>Passive radar. Broadcasts in reach: {COUNT}. Follows a ten-pod drop to {LEAST} km on its worst side, {MOST} km on its best. The noise at its antenna costs it {NOISE} dB.</PhobosRadar_PassiveInspect>
+  <PhobosRadar_PassiveDeaf>Passive radar. Broadcasts in reach: {COUNT}, but the noise at its antenna costs it {NOISE} dB and buries their echoes. Stand an antenna further from the machines.</PhobosRadar_PassiveDeaf>
+  <PhobosRadar_PassiveNoTown>Passive radar: waiting for a broadcast. No town with a station is near enough.</PhobosRadar_PassiveNoTown>
+  <PhobosRadar_PassiveNoAntenna>Passive radar: waiting for a VHF antenna that hears all round, not a beam.</PhobosRadar_PassiveNoAntenna>
 
   <!-- The radar in everyday life (Radio 0.128.0, RR5, RR6, RR10). Agent-authored, for the owner's review. -->
   <PhobosRadarTrack_Landed>The radar followed it all the way down: {THING} came down on the {SIDE} side.</PhobosRadarTrack_Landed>

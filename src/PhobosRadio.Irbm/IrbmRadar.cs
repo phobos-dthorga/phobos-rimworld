@@ -39,7 +39,7 @@ public static class IrbmRadar
         bool seen = false;
         foreach (Map map in Find.Maps)
         {
-            if (!map.IsPlayerHome || map.GetComponent<MapComponent_PhobosRadar>() is not { } picture || picture.Watching().Count == 0) continue;
+            if (!map.IsPlayerHome || map.GetComponent<MapComponent_PhobosRadar>() is not { } picture || !picture.AnyEyes) continue;
             foreach (RadarContact contact in picture.Contacts())
             {
                 if (contact.Key != missile) continue;

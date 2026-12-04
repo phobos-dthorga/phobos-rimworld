@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
 using Phobos.Framework.Effects;
-using Phobos.Framework.Rules;
+using Phobos.Framework.Upgrades;
+using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using Phobos.Radio.UI;
 using RimWorld;
@@ -34,6 +35,12 @@ public class CompProperties_FireControlRadar : CompProperties
     public Vector3 dishOffset = Vector3.zero;
     /// <summary>How fast it scans with nothing to track, in turns a real minute at every game speed (authored, for looks).</summary>
     public float scanTurnsPerMinute = 10f;
+    /// <summary>How far a camera beside it tracks in clear weather, in metres (Radio 0.192.0, RU29): authored, half of its own missiles' reach.</summary>
+    public float cameraMetres = 3400f;
+    /// <summary>The camera's turning head, drawn with that upgrade and facing north as drawn; its stand is the upgrade's look.</summary>
+    public string? cameraTexPath;
+    public Vector2 cameraDrawSize = new(0.75f, 0.75f);
+    public Vector3 cameraOffset = Vector3.zero;
 
     public CompProperties_FireControlRadar() => compClass = typeof(CompFireControlRadar);
 
@@ -49,7 +56,7 @@ public class CompProperties_FireControlRadar : CompProperties
 /// <para>Cost: a roof look and a pass over the map's jammers once a rare tick; the dish is one mesh a frame while on screen. The firing
 /// itself is <see cref="MapComponent_PhobosAirDefence"/>'s.</para>
 /// </summary>
-public class CompFireControlRadar : ThingComp
+public class CompFireControlRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote
 {
     /// <summary>The upgrades' figure: how many targets it guides at once.</summary>
     public const string ChannelsFigure = "fireChannels";
@@ -63,7 +70,13 @@ public class CompFireControlRadar : ThingComp
     private float aimAngle;
     private int aimUntilTick = -1;
     private Material? dishMat;
+    private Material? cameraMat;
+    private bool clearForCamera;
     private readonly TurningPart turning = new();
+    private readonly TurningPart cameraTurning = new();
+
+    /// <summary>Weather that costs a gunner more of their aim than this leaves (fog, mostly) hides a target from a camera too [authored].</summary>
+    private const float ClearWeatherAccuracy = 0.95f;
 
     /// <summary>How fast a dish or a launcher's rails swing to a target, in degrees a tick (authored, for looks: the shot does not wait for them).</summary>
     internal const float AimDegreesPerTick = 3f;
@@ -78,6 +91,14 @@ public class CompFireControlRadar : ThingComp
 
     /// <summary>How far it tracks through the jammers round it, in metres; infinite when none jams it.</summary>
     public double BurnThroughMetres => burnThroughMetres;
+
+    public bool HasCamera => RadioUpgrades.Figure(parent, RadioUpgrades.OpticalTracker, 0f) >= 1f;
+
+    /// <summary>Whether its camera follows something this far off: clear weather, day or night, and no jamming touches it (Radio 0.192.0, RU29).</summary>
+    public bool CameraTracks(double metres) => clearForCamera && metres <= Props.cameraMetres && HasCamera;
+
+    /// <summary>Whether it can hold a track on something this far off: through the jamming round it, or by its camera.</summary>
+    public bool Tracks(double metres) => metres <= burnThroughMetres || CameraTracks(metres);
 
     public int Channels => Math.Max(1, Mathf.RoundToInt(RadioUpgrades.Figure(parent, ChannelsFigure, Props.channels)));
 
@@ -136,14 +157,16 @@ public class CompFireControlRadar : ThingComp
     {
         if (!parent.Spawned) return;
         roofed = AirDefence.AnyRoofOver(parent);
-        burnThroughMetres = RadarJamming.ThroughMetres(parent, BurnThroughRule.PowerGainFactor(Props.peakPowerWatts, Props.antennaGainDbi,
-            RadioRulesDef.Current.radarReferencePeakWatts, RadioRulesDef.Current.radarReferenceGainDbi));
+        burnThroughMetres = RadarJamming.ThroughMetres(parent, RadarJamming.Resistance(parent, Props.peakPowerWatts, Props.antennaGainDbi));
+        WeatherManager weather = parent.Map.weatherManager;
+        clearForCamera = weather.RainRate <= 0.01f && weather.SnowRate <= 0.01f && weather.CurWeatherAccuracyMultiplier >= ClearWeatherAccuracy;
     }
 
     public override void ReceiveCompSignal(string signal)
     {
         base.ReceiveCompSignal(signal);
         RadioUpgrades.Notice(parent, signal);
+        if (signal == CompPhobosBuildingUpgrades.ChangedSignal) Look();
     }
 
     public override void PostExposeData()
@@ -159,17 +182,54 @@ public class CompFireControlRadar : ThingComp
     public override void PostDraw()
     {
         base.PostDraw();
-        if (Props.dishTexPath.NullOrEmpty()) return;
-        dishMat ??= MaterialPool.MatFrom(Props.dishTexPath, ShaderDatabase.Cutout);
+        UpgradeView view = UpgradeView.Now(parent);
         float startsAt = parent.thingIDNumber * 37f;
-        float angle = !Working ? turning.Rest(startsAt)
-            : Find.TickManager.TicksGame <= aimUntilTick ? turning.Follow(parent, aimAngle, AimDegreesPerTick)
-            : turning.Spin(parent, startsAt, Props.scanTurnsPerMinute);
-        Vector3 pos = parent.DrawPos + Props.dishOffset;
-        pos.y = AltitudeLayer.BuildingOnTop.AltitudeFor();
-        var matrix = Matrix4x4.TRS(pos, Quaternion.AngleAxis(angle, Vector3.up), new Vector3(Props.dishDrawSize.x, 1f, Props.dishDrawSize.y));
-        Graphics.DrawMesh(MeshPool.plane10, matrix, dishMat, 0);
+        bool aiming = Working && Find.TickManager.TicksGame <= aimUntilTick;
+        if (ShowsDish(view))
+        {
+            dishMat ??= MaterialPool.MatFrom(Props.dishTexPath, ShaderDatabase.Cutout);
+            DrawTurned(dishMat, Props.dishOffset, Props.dishDrawSize, !Working ? turning.Rest(startsAt) : aiming ? turning.Follow(parent, aimAngle, AimDegreesPerTick)
+                : turning.Spin(parent, startsAt, Props.scanTurnsPerMinute));
+        }
+        if (!ShowsCamera(view)) return;
+        cameraMat ??= MaterialPool.MatFrom(Props.cameraTexPath, ShaderDatabase.Cutout);
+        // With nothing to follow it looks where it last did.
+        DrawTurned(cameraMat, Props.cameraOffset, Props.cameraDrawSize, cameraTurning.Follow(parent, aimAngle, AimDegreesPerTick));
     }
+
+    private void DrawTurned(Material mat, Vector3 offset, Vector2 size, float angle)
+    {
+        Vector3 pos = parent.DrawPos + offset;
+        pos.y = AltitudeLayer.BuildingOnTop.AltitudeFor();
+        Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, Quaternion.AngleAxis(angle, Vector3.up), new Vector3(size.x, 1f, size.y)), mat, 0);
+    }
+
+    /// <summary>The turning dish, but for a flat array, which turns nothing (Radio 0.192.0).</summary>
+    private bool ShowsDish(UpgradeView view) => !Props.dishTexPath.NullOrEmpty() && view.Figure(RadioUpgrades.PhasedArray, 0f) < 1f;
+
+    private bool ShowsCamera(UpgradeView view) => !Props.cameraTexPath.NullOrEmpty() && view.Figure(RadioUpgrades.OpticalTracker, 0f) >= 1f;
+
+    /// <summary>The dish and the camera for the upgrades' window, facing north (Radio 0.192.0).</summary>
+    public bool AddPieces(UpgradeView view, List<UpgradePiece> pieces)
+    {
+        if (ShowsDish(view))
+        {
+            dishMat ??= MaterialPool.MatFrom(Props.dishTexPath, ShaderDatabase.Cutout);
+            pieces.Add(new UpgradePiece(dishMat.mainTexture, new Vector2(Props.dishOffset.x, Props.dishOffset.z), Props.dishDrawSize, 0f, Color.white));
+        }
+        if (ShowsCamera(view))
+        {
+            cameraMat ??= MaterialPool.MatFrom(Props.cameraTexPath, ShaderDatabase.Cutout);
+            pieces.Add(new UpgradePiece(cameraMat.mainTexture, new Vector2(Props.cameraOffset.x, Props.cameraOffset.z), Props.cameraDrawSize, 0f, Color.white));
+        }
+        return false;
+    }
+
+    /// <summary>How far it would track through the jamming on it now by hopping, and how far a camera here would see (Radio 0.192.0).</summary>
+    public string? UpgradeNote(PhobosBuildingUpgradeDef def, UpgradeView without, UpgradeView with) =>
+        without.Figure(RadioUpgrades.OpticalTracker, 0f) != with.Figure(RadioUpgrades.OpticalTracker, 0f)
+            ? "PhobosAirDefence_CameraNote".Translate(AirDefence.Distance(Props.cameraMetres).Named("RANGE")).Resolve()
+            : RadarJamming.HoppingNote(parent, burnThroughMetres, without, with);
 
     public override void PostDrawExtraSelectionOverlays()
     {
@@ -196,12 +256,15 @@ public class CompFireControlRadar : ThingComp
         string text = "PhobosAirDefence_ControlInspect".Translate(Props.bandLabel.Named("BAND"),
             FreeChannels(Find.TickManager.TicksGame).Named("FREE"), channels.Named("CHANNELS"), launchers.Named("LAUNCHERS"), missiles.Named("MISSILES"));
         if (launchers == 0) text += "\n" + "PhobosAirDefence_ControlNoLauncher".Translate(Props.linkCells.ToString("0").Named("CELLS"));
-        else if (MapComponent_PhobosRadar.For(parent.Map).WorkingRadarCount == 0) text += "\n" + "PhobosAirDefence_NoSearchRadar".Translate();
+        else if (MapComponent_PhobosRadar.For(parent.Map) is { WorkingRadarCount: 0, Passive.Count: 0 }) text += "\n" + "PhobosAirDefence_NoSearchRadar".Translate();
         int guns = RadarGuns.GunsWithin(this);
         if (guns > 0) text += "\n" + "PhobosAirDefence_ControlGuns".Translate(guns.Named("GUNS"));
         if (holdFire) text += "\n" + "PhobosAirDefence_HoldingFire".Translate();
         if (!double.IsPositiveInfinity(burnThroughMetres))
             text += "\n" + "PhobosAirDefence_Jammed".Translate(AirDefence.Distance(burnThroughMetres).Named("RANGE"));
+        if (HasCamera)
+            text += "\n" + (clearForCamera ? "PhobosAirDefence_CameraClear".Translate(AirDefence.Distance(Props.cameraMetres).Named("RANGE"))
+                : "PhobosAirDefence_CameraBlind".Translate());
         return text;
     }
 
@@ -255,6 +318,12 @@ public class CompProperties_SamLauncher : CompProperties
     /// <summary>Where each loaded missile is drawn on the rails, from the rails' centre with the rails pointing north; one a missile loaded.</summary>
     public List<Vector3> missileOffsets = new();
     public Vector2 missileDrawSize = new(1f, 1f);
+    /// <summary>A ready rack's places (Radio 0.192.0, RU31), from the launcher's centre: each shows a missile while it holds any, at this angle clockwise from
+    /// north, and stands for this many. The rack itself is the upgrade's look.</summary>
+    public List<Vector3> rackOffsets = new();
+    public float rackAngle;
+    public Vector2 rackMissileDrawSize = new(1f, 1f);
+    public int rackMissilesAPlace = 2;
 
     public CompProperties_SamLauncher() => compClass = typeof(CompSamLauncher);
 
@@ -273,7 +342,7 @@ public class CompProperties_SamLauncher : CompProperties
 /// <summary>
 /// <para>Cost: a roof look once a rare tick; the rails and its loaded missiles are a few meshes a frame while on screen.</para>
 /// </summary>
-public class CompSamLauncher : ThingComp
+public class CompSamLauncher : ThingComp, IPhobosUpgradePicture
 {
     private CompPowerTrader? power;
     private CompFlickable? flick;
@@ -294,6 +363,9 @@ public class CompSamLauncher : ThingComp
     /// <summary>Missiles on its rails now.</summary>
     public int Missiles => missiles == null ? 0 : Mathf.FloorToInt(missiles.Fuel + 0.01f);
 
+    /// <summary>Missiles kept beside the rails (Radio 0.192.0, RU31).</summary>
+    public bool HasRack => RadioUpgrades.Figure(parent, RadioUpgrades.ReadyRack, 0f) >= 1f;
+
     public bool Ready(int now) => Working && Missiles > 0 && now >= nextLaunchTick;
 
     /// <summary>Whether it may fire over the colony's own map: only a system that arms within the map's stand-in distance (the rules').</summary>
@@ -303,8 +375,39 @@ public class CompSamLauncher : ThingComp
     public void Launched(int now, float angle)
     {
         missiles?.ConsumeFuel(1f);
-        nextLaunchTick = now + Props.reloadTicks;
+        bool racked = HasRack;
+        nextLaunchTick = now + (racked ? Props.reloadTicks / 2 : Props.reloadTicks);
         aimAngle = angle;
+        if (racked && Missiles >= Props.missileOffsets.Count && Seen.Wants("radio.rack-reload", parent, parent.def.defName))
+            Seen.Note("radio.rack-reload", parent, Missiles + " left", parent.def.defName);
+    }
+
+    /// <summary>
+    /// With a ready rack it holds as many missiles again: this launcher alone is given its own copy of the refuelling figures, so the game's hauling, gauge and
+    /// texts all follow. Taken off, what the rails cannot hold is put down beside it.
+    /// </summary>
+    private void FitRack()
+    {
+        if (missiles == null || parent.def.GetCompProperties<CompProperties_Refuelable>() is not { } own) return;
+        if (HasRack)
+        {
+            if (missiles.props != own) return;
+            CompProperties_Refuelable doubled = Gen.MemberwiseClone(own);
+            doubled.fuelCapacity = own.fuelCapacity * 2f;
+            missiles.props = doubled;
+            return;
+        }
+        missiles.props = own;
+        int over = Missiles - Mathf.RoundToInt(own.fuelCapacity);
+        if (over <= 0 || !parent.Spawned || own.fuelFilter.AnyAllowedDef is not { } missile) return;
+        missiles.ConsumeFuel(over);
+        BuildingWorks.PutDown(new Dictionary<ThingDef, int> { [missile] = over }, parent.Position, parent.Map);
+    }
+
+    public override void ReceiveCompSignal(string signal)
+    {
+        base.ReceiveCompSignal(signal);
+        if (signal == CompPhobosBuildingUpgrades.ChangedSignal) FitRack();
     }
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
@@ -313,6 +416,7 @@ public class CompSamLauncher : ThingComp
         power = parent.GetComp<CompPowerTrader>();
         flick = parent.GetComp<CompFlickable>();
         missiles = parent.GetComp<CompRefuelable>();
+        FitRack();
         roofed = AirDefence.AnyRoofOver(parent);
         MapComponent_PhobosAirDefence.For(parent.Map).Add(this);
     }
@@ -345,9 +449,19 @@ public class CompSamLauncher : ThingComp
         Vector3 pos = parent.DrawPos + Props.railsOffset;
         pos.y = AltitudeLayer.BuildingOnTop.AltitudeFor();
         Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, turn, new Vector3(Props.railsDrawSize.x, 1f, Props.railsDrawSize.y)), railsMat, 0);
-        int loaded = Math.Min(Missiles, Props.missileOffsets.Count);
-        if (loaded == 0 || Props.missileFlyingDef?.graphicData?.texPath is not { } missileTex) return;
+        int held = Missiles;
+        if (held == 0 || Props.missileFlyingDef?.graphicData?.texPath is not { } missileTex) return;
         missileMat ??= MaterialPool.MatFrom(missileTex, ShaderDatabase.Cutout);
+        int loaded = AirDefenceRule.OnRails(held, Props.missileOffsets.Count);
+        int racked = AirDefenceRule.FilledRackPlaces(held, Props.missileOffsets.Count, Props.rackOffsets.Count, Props.rackMissilesAPlace);
+        for (int i = 0; i < racked; i++)
+        {
+            // On the rack, which is in the map's own mesh just over the launcher, and under the rails.
+            Vector3 place = parent.DrawPos + Props.rackOffsets[i];
+            place.y = parent.DrawPos.y + 0.05f;
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(place, Quaternion.AngleAxis(Props.rackAngle, Vector3.up),
+                new Vector3(Props.rackMissileDrawSize.x, 1f, Props.rackMissileDrawSize.y)), missileMat, 0);
+        }
         var size = new Vector3(Props.missileDrawSize.x, 1f, Props.missileDrawSize.y);
         for (int i = 0; i < loaded; i++)
         {
@@ -355,6 +469,23 @@ public class CompSamLauncher : ThingComp
             at.y = pos.y + 0.01f;
             Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, turn, size), missileMat, 0);
         }
+    }
+
+    /// <summary>The rails and what is on them for the upgrades' window, facing north (Radio 0.192.0). The rack is a look; what it holds is stock, not shown.</summary>
+    public bool AddPieces(UpgradeView view, List<UpgradePiece> pieces)
+    {
+        if (Props.railsTexPath.NullOrEmpty()) return false;
+        railsMat ??= MaterialPool.MatFrom(Props.railsTexPath, ShaderDatabase.Cutout);
+        pieces.Add(new UpgradePiece(railsMat.mainTexture, new Vector2(Props.railsOffset.x, Props.railsOffset.z), Props.railsDrawSize, 0f, Color.white));
+        int loaded = AirDefenceRule.OnRails(Missiles, Props.missileOffsets.Count);
+        if (loaded == 0 || Props.missileFlyingDef?.graphicData?.texPath is not { } missileTex) return false;
+        missileMat ??= MaterialPool.MatFrom(missileTex, ShaderDatabase.Cutout);
+        for (int i = 0; i < loaded; i++)
+        {
+            Vector3 at = Props.railsOffset + Props.missileOffsets[i];
+            pieces.Add(new UpgradePiece(missileMat.mainTexture, new Vector2(at.x, at.z), Props.missileDrawSize, 0f, Color.white));
+        }
+        return false;
     }
 
     public override string CompInspectStringExtra()

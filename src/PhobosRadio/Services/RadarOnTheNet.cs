@@ -8,7 +8,8 @@ namespace Phobos.Radio.Services;
 /// The radar on the net (Radio 0.126.0; docs/development/radio-everyday-and-radar.md, RR1 to RR3). When the radar holds a raid, the radar
 /// alarm wakes the on-call watcher if nobody is at a scope (RR1), and whoever is listening puts it on the net as urgent traffic (RR2); when
 /// it lands, a second call sends those in touch who do not fight to cover, by the standing order (RR2), and those who heard the first call
-/// keep a good memory, while those caught outdoors with no radio are rattled (RR3).
+/// keep a good memory, while those caught outdoors with no radio are rattled (RR3). Since Radio 0.192.0 a console with a watch alarm rings for anything else
+/// unknown too (RU28).
 /// <para>Cost (the record's, stated before building): once a held raid, a walk over the map's free colonists for the alarm and for who
 /// heard; once a landing, one more walk. The warnings' own look (every 250 ticks) finds both moments.</para>
 /// </summary>
@@ -74,10 +75,28 @@ public static class RadarOnTheNet
     }
 
     /// <summary>
-    /// RR1, the radar alarm: with nobody at a scope, the colonist asleep with Radar watch at its highest priority who can hear is woken,
-    /// with the game's broken sleep, and goes to the scope as any watcher would.
+    /// The watch alarm (Radio 0.192.0; docs/development/radio-upgrades-review.md, RU28; the owner's card of 3 Dec 2026), from the warnings' look: a home map
+    /// whose console has one looks at its sky, and an aircraft, missile or shell still unknown with nobody at a scope rings it.
+    /// <para>Cost: without the upgrade, one pass over a map's consoles every 250 ticks. With it, the contacts once in that time, one sum for each thing in flight
+    /// and each radar.</para>
     /// </summary>
-    private static void Alarm(Map map)
+    public static void WatchAlarms()
+    {
+        foreach (Map map in Find.Maps)
+        {
+            if (!map.IsPlayerHome || map.GetComponent<MapComponent_PhobosRadar>() is not { HasWatchAlarm: true } picture || !picture.AnyEyes) continue;
+            if (picture.RingsNow(AtScope(map) != null)) Ring(map, "PhobosRadarNet_WatchAlarm", "watch");
+        }
+    }
+
+    /// <summary>RR1, the radar alarm: for a raid the radar has just held, with any working console.</summary>
+    private static void Alarm(Map map) => Ring(map, "PhobosRadarNet_Alarm", "raid");
+
+    /// <summary>
+    /// With nobody at a scope, the colonist asleep with Radar watch at its highest priority who can hear is woken, with the game's broken sleep, and goes to
+    /// the scope as any watcher would.
+    /// </summary>
+    private static void Ring(Map map, string key, string kind)
     {
         if (WatchRoster.RadarWork is not { } work || AtScope(map) != null || !MapComponent_PhobosRadar.For(map).HasWorkingConsole) return;
         Pawn? onCall = null;
@@ -94,10 +113,11 @@ public static class RadarOnTheNet
         if (onCall == null) return;
         RestUtility.WakeUp(onCall);
         onCall.needs?.mood?.thoughts?.memories?.TryGainMemory(ThoughtDefOf.SleepDisturbed);
-        string text = "PhobosRadarNet_Alarm".Translate(onCall.LabelShort.Named("NAME")).Resolve();
+        string text = key.Translate(onCall.LabelShort.Named("NAME")).Resolve();
         RadioLog.Add(RadioLogKind.Urgent, text);
         Messages.Message(text, new LookTargets(onCall), MessageTypeDefOf.NeutralEvent, historical: false);
-        if (Seen.Wants("radio.radar-alarm", onCall)) Seen.Note("radio.radar-alarm", onCall);
+        if (kind == "raid" && Seen.Wants("radio.radar-alarm", onCall)) Seen.Note("radio.radar-alarm", onCall);
+        if (kind == "watch" && Seen.Wants("radio.watch-alarm", onCall)) Seen.Note("radio.watch-alarm", onCall);
     }
 
     /// <summary>A colonist at a radar console now, or null.</summary>

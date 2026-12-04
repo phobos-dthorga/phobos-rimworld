@@ -27,9 +27,9 @@ public class WorldComponent_PhobosRadarView : WorldComponent
         double best = 0.0;
         foreach (CompRadar radar in picture.Radars)
             if (radar.Working) best = System.Math.Max(best, radar.SeesMetres(5.0, 3000.0));
-        if (best <= 0.0) return;
-        int tiles = Mathf.Max(1, Mathf.RoundToInt((float)(best / rules.radarMetresPerWorldTile)));
-        GenDraw.DrawWorldRadiusRing(parent.Tile, tiles);
+        if (best <= 0.0 && picture.Passive.Count == 0) return;
+        // A passive radar (Radio 0.192.0) has no ring: how far it sees is another thing on every bearing.
+        if (best > 0.0) GenDraw.DrawWorldRadiusRing(parent.Tile, Mathf.Max(1, Mathf.RoundToInt((float)(best / rules.radarMetresPerWorldTile))));
         lineMat ??= MaterialPool.MatFrom(GenDraw.LineTexPath, ShaderDatabase.WorldOverlayTransparent, new Color(0.35f, 1f, 0.45f, 0.6f));
         Vector3 home = Find.WorldGrid.GetTileCenter(parent.Tile);
         foreach (RadarContact contact in picture.Contacts())

@@ -82,4 +82,15 @@ public class RadarRuleTests
         Assert.Equal(239.0, RadarRule.SeenRangeMetres(1e6, 10, 3000) / 1000.0, 0);
         Assert.Equal(50000.0, RadarRule.SeenRangeMetres(50000, 10, 3000));
     }
+
+    /// <summary>Radio 0.192.0 (RU27): a jammer spread over four times the band, 6 dB, lets a radar see 1.41 times as far through it, which is what moving
+    /// the jammer twice as far off would do.</summary>
+    [Fact]
+    public void AJammerSpreadOverFourTimesTheBandMustComeTwiceAsClose()
+    {
+        double factor = RadarRule.SeesThroughFactor(6.02);
+        Assert.Equal(1.414, factor, 3);
+        // The range seen through a jammer grows with the square root of how far off it stands (Framework's BurnThroughRule).
+        Assert.Equal(2.0, factor * factor, 2);
+    }
 }

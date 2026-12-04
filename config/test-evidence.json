@@ -101,6 +101,29 @@
       "1,200 W": [{"key": "framework.radioisotope.gives", "variant": "PhobosFramework_Radioisotope1200W", "expect": {"watts": "> 1100"}}]
     }},
     "1294": [{"key": "framework.radioisotope.cracked", "variant": "generator", "expect": {"cells": "> 0"}}],
+    "1391": {"parts": {
+      "a small or middle radar on its tower": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeRadarTower"}],
+      "the long-range radar on its tower": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeRadarTowerTall"}]
+    }},
+    "1392": {"parts": {
+      "a flat array": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradePhasedArray"}],
+      "a camera": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeOpticalTracker"}]
+    }},
+    "1393": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeReadyRack"}],
+    "1394": {"parts": {
+      "short-range": [{"key": "radio.rack-reload", "variant": "PhobosRadio_LauncherShortRange"}],
+      "medium-range": [{"key": "radio.rack-reload", "variant": "PhobosRadio_LauncherMediumRange"}],
+      "long-range": [{"key": "radio.rack-reload", "variant": "PhobosRadio_LauncherLongRange"}]
+    }},
+    "1396": [{"key": "radio.camera-track", "variant": "missile"}],
+    "1397": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeFrequencyAgility"}],
+    "1398": ["radio.watch-alarm"],
+    "1399": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradePassiveRadar"}],
+    "1400": {"parts": {
+      "something in flight": [{"key": "radio.passive-radar", "variant": "contact"}],
+      "a raid held": [{"key": "radio.passive-radar", "variant": "raid"}]
+    }},
+    "1401": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeRadarMovingTarget"}],
     "1371": [{"key": "framework.radioisotope.cracked", "variant": "cell", "expect": {"cells": "> 0"}}],
     "1295": [{"key": "framework.radioisotope.dose"}],
     "1263": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeLinkBeam"}],

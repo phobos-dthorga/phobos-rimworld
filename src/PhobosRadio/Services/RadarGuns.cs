@@ -27,7 +27,7 @@ public static class RadarGuns
         foreach (CompFireControlRadar control in defence.Controls)
         {
             if (!control.Working || !gun.Position.InHorDistOf(control.parent.Position, control.Props.linkCells)) continue;
-            if ((control.parent.Position - target.Position).LengthHorizontal * metresPerCell > control.BurnThroughMetres) continue;
+            if (!control.Tracks((control.parent.Position - target.Position).LengthHorizontal * metresPerCell)) continue;
             return control;
         }
         return null;

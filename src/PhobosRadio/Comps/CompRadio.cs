@@ -262,6 +262,8 @@ public class CompRadio : ThingComp
         if (Props.isStation)
         {
             yield return SignalGizmo.ForStation(this, net);
+            // Radio 0.192.0 (RU23): a passive radar's scope.
+            if (PassiveRadar.ScopeButton(this) is { } scope) yield return scope;
             // Radio 0.73.0 (RN5): what the colonist listening may do unasked. Its own icon since the owner's pick of 30 Nov 2026.
             yield return new Command_Action
             {
@@ -382,6 +384,12 @@ public class CompRadio : ThingComp
         {
             sb.AppendLine();
             sb.Append(twice);
+        }
+        // Radio 0.192.0 (RU23): how far it follows things by others' broadcasts.
+        if (PassiveRadar.InspectLine(this) is { } passive)
+        {
+            sb.AppendLine();
+            sb.Append(passive);
         }
         // Radio 0.97.0: the SWR meter, for a set with a tuner of its own (the HF station).
         if (Services.RadioTuner.MeterText(this) is { } meter)

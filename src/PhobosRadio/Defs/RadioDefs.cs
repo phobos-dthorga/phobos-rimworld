@@ -1077,6 +1077,21 @@ public class RadioRulesDef : Def
     /// <summary>A jammer further than this many of its radii from a radar is left out of its sums [authored]: by then it barely matters.</summary>
     public float radarJamReachRadii = 3f;
 
+    /// <summary>The least time between two rings of a radar console's bell, in ticks (Radio 0.192.0, RU28) [authored: a game hour].</summary>
+    public int radarAlarmQuietTicks = 2500;
+
+    // Passive radar (Radio 0.192.0; docs/development/radio-upgrades-review.md, RU23). All authored.
+
+    /// <summary>What a town's broadcast station radiates, in watts, and how high its mast is, in metres: a small town's FM station.</summary>
+    public float passiveRadarTownWatts = 10000f;
+    public float passiveRadarTownMastMetres = 100f;
+    /// <summary>A town farther than this many radar tiles is not listened for, and no more than this many are: past it the curve of the planet hides even a
+    /// drop's carrier from the broadcast.</summary>
+    public float passiveRadarTownTiles = 12f;
+    public int passiveRadarTownsMost = 12;
+    /// <summary>How far out it follows anything at all, in metres (the review's "about 100 km").</summary>
+    public float passiveRadarFarthestMetres = 100000f;
+
     // Air defence (Radio 0.85.0; docs/development/radar-and-air-defence.md, slice 4: RD10 and RD11). Every figure authored unless it names a
     // source; each launcher's own envelope and kill probability are in its Def, with their sources in the record.
 

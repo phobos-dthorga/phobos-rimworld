@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Phobos.Framework.Rules;
+using Phobos.Framework.Upgrades;
 using Phobos.Radio.Physics;
 using Phobos.Radio.UI;
 using RimWorld;
@@ -13,6 +14,21 @@ namespace Phobos.Radio.Services;
 public static class RadarJamming
 {
     private static readonly List<RadarJamField> jammers = new();
+
+    /// <summary>How much better than the reference radar one of this power and gain resists jamming, with how it hops between pulses (Radio 0.192.0, RU27).</summary>
+    public static double Resistance(Thing radar, double peakWatts, double gainDbi) =>
+        BurnThroughRule.PowerGainFactor(peakWatts, gainDbi, RadioRulesDef.Current.radarReferencePeakWatts, RadioRulesDef.Current.radarReferenceGainDbi)
+        * RadarRule.SeesThroughFactor(RadioUpgrades.Figure(radar, RadioUpgrades.JamSpreadDb, 0f));
+
+    /// <summary>What hopping would do, or does, to the jamming on a radar now, for the upgrades' window; null where it changes nothing or nothing jams it.</summary>
+    public static string? HoppingNote(Thing radar, double throughMetres, UpgradeView without, UpgradeView with)
+    {
+        float before = without.Figure(RadioUpgrades.JamSpreadDb, 0f), after = with.Figure(RadioUpgrades.JamSpreadDb, 0f);
+        if (before == after || double.IsPositiveInfinity(throughMetres)) return null;
+        double bare = throughMetres / RadarRule.SeesThroughFactor(RadioUpgrades.Figure(radar, RadioUpgrades.JamSpreadDb, 0f));
+        return "PhobosRadar_HoppingNote".Translate(AirDefence.Distance(bare * RadarRule.SeesThroughFactor(before)).Named("BEFORE"),
+            AirDefence.Distance(bare * RadarRule.SeesThroughFactor(after)).Named("AFTER")).Resolve();
+    }
 
     /// <summary>
     /// Of the hostile jammers within the rules' reach of this radar, the shortest burn-through range, in metres; infinite when none jams it.
@@ -239,6 +255,15 @@ public class MapComponent_PhobosAirDefence : MapComponent
         Look(now);
     }
 
+    /// <summary>Whether a battery's camera sees this far from it what jamming hides from its radar (Radio 0.192.0, RU29).</summary>
+    public bool CameraSees(IntVec3 at)
+    {
+        float metresPerCell = RadioMod.Settings.metresPerCell;
+        foreach (CompFireControlRadar control in controls)
+            if (control.Working && control.CameraTracks((control.parent.Position - at).LengthHorizontal * metresPerCell)) return true;
+        return false;
+    }
+
     private bool AnyReadyOverMap(int now)
     {
         foreach (CompSamLauncher launcher in launchers)
@@ -272,7 +297,8 @@ public class MapComponent_PhobosAirDefence : MapComponent
         foreach (CompFireControlRadar control in controls)
         {
             if (!control.Working || control.HoldFire || control.FreeChannels(now) == 0) continue;
-            if ((control.parent.Position - target.Position).LengthHorizontal * metresPerCell > control.BurnThroughMetres) continue;
+            double away = (control.parent.Position - target.Position).LengthHorizontal * metresPerCell;
+            if (!control.Tracks(away)) continue;
             CompSamLauncher? pick = null;
             float nearest = float.MaxValue;
             foreach (CompSamLauncher launcher in launchers)
@@ -301,6 +327,8 @@ public class MapComponent_PhobosAirDefence : MapComponent
             string kind = aircraft ? "aircraft" : "pod";
             if (Seen.Wants("radio.sam-launch", pick.parent, kind))
                 Seen.Note("radio.sam-launch", pick.parent, "at " + target.LabelShort + ", chance " + chance.ToString("0.00"), kind);
+            if (away > control.BurnThroughMetres && Seen.Wants("radio.camera-track", control.parent, "missile"))
+                Seen.Note("radio.camera-track", control.parent, AirDefence.Distance(away) + " off, jammed past " + AirDefence.Distance(control.BurnThroughMetres), "missile");
             return true;
         }
         return false;
