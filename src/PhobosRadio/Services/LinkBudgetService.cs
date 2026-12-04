@@ -387,6 +387,8 @@ public static class LinkBudgetService
         // Radio 0.101.0: a hop to or between satellites is measured from their exact places, through free space.
         if (!SpacePath.HasSpaceNode(a, b)) return EvaluateTiles(a.End, a.Tile, a.SiteMetres, b.End, b.Tile, b.SiteMetres, rules, out _, mode, namesHills: false);
         if (SpacePath.NodeMetres(a, b, rules, out double elevation) is not { } metres) return null;
+        // Radio 0.181.0: a far ground station talks to it by its own radio and antenna.
+        (a, b) = (GroundStations.Facing(a, b), GroundStations.Facing(b, a));
         // Radio 0.105.0: a ground station that does not follow the satellite's Doppler shift loses some of the signal near the horizon.
         bool aSatellite = a.Owner is ISpaceNode, bSatellite = b.Owner is ISpaceNode;
         RadioEndpoint ground = aSatellite ? b.End : a.End;

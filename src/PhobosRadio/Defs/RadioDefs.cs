@@ -259,6 +259,28 @@ public class ChannelKindDef : Def
         }
     }
 
+    /// <summary>The defName of the road camera's kind (Radio 0.181.0; docs/development/radio-data-links.md, "More ways home").</summary>
+    public const string RoadPictureName = "PhobosRadio_KindRoadPicture";
+    private static ChannelKindDef? roadPicture;
+    private static bool roadPictureLooked;
+
+    /// <summary>
+    /// The road camera's kind (Radio 0.181.0): a picture from a convoy while somebody watches it at home. Served after urgent calls and the guard net, which may
+    /// push it aside, and before colonists talking at home. Null if another mod has removed it, when a picture holds no channel.
+    /// </summary>
+    public static ChannelKindDef? RoadPicture
+    {
+        get
+        {
+            if (!roadPictureLooked)
+            {
+                roadPicture = DefDatabase<ChannelKindDef>.GetNamedSilentFail(RoadPictureName);
+                roadPictureLooked = true;
+            }
+            return roadPicture;
+        }
+    }
+
     [Unsaved] private int ledgerIndex = -1;
 
     /// <summary>This kind's place in <see cref="InOrder"/>.</summary>

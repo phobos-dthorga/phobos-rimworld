@@ -499,9 +499,12 @@ public static class RadioQsl
         RadioBeams.Heard(from, settlement.Tile, link.MarginDb);
         // Radio 0.139.0: and one through satellites takes its channels there.
         RelayNodes.Book(link.Way);
-        if (link.Way is { } way && Seen.Wants("radio.satellite-call", colonist, way.Satellites.Count == 1 ? "one" : "two"))
-            Seen.Note("radio.satellite-call", colonist, settlement.LabelCap + " through " + way.Names + ", " + link.MarginDb.ToString("0") + " dB",
-                way.Satellites.Count == 1 ? "one" : "two");
+        if (link.Way is { } way)
+        {
+            string how = way.Ground != null ? "ground station" : way.Satellites.Count == 1 ? "one" : "two";
+            if (Seen.Wants("radio.satellite-call", colonist, how))
+                Seen.Note("radio.satellite-call", colonist, settlement.LabelCap + " through " + way.Names + ", " + link.MarginDb.ToString("0") + " dB" + (way.Ground is { } ground ? ", from " + ground.Label : ""), how);
+        }
         // Radio 0.70.0: a listener's card for a settlement does not stop it earning its worked card.
         // Radio 0.132.0: a bounce earns its own card once a settlement, beside any other.
         if (settlement.Faction is not { } faction

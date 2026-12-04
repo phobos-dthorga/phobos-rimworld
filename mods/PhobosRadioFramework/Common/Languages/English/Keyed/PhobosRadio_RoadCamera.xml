@@ -2,14 +2,15 @@
 <LanguageData>
   <!-- The road camera (Radio 0.180.0; docs/development/radio-data-links.md, slice 6 part 2) -->
   <PhobosRadioRoad_Button>Road camera</PhobosRadioRoad_Button>
-  <PhobosRadioRoad_ButtonDesc>See the road through this convoy's camera, as it arrives at home. A moving picture needs a clear signal and two channels at once, to a home station or to a relay with a data relay and a microwave way home.\n\nWhile home sees the road, an ambush is easier to get away from. At a halt the camera also serves as the slow-scan camera kit for advice by radio.\n\n{LINE}</PhobosRadioRoad_ButtonDesc>
+  <PhobosRadioRoad_ButtonDesc>See the road through this convoy's camera, as it arrives at home. A moving picture needs a clear signal and two channels, straight to a home station or through relays: masts and posts with a data relay, by radio or microwave, and satellites that pass on several calls at once. While you watch, it holds those channels, and only urgent calls, colonists in a fight and orders to vehicles can take them.\n\nWhile home sees the road, an ambush is easier to get away from. At a halt the camera also serves as the slow-scan camera kit for advice by radio.\n\n{LINE}</PhobosRadioRoad_ButtonDesc>
   <PhobosRadioRoad_Straight>The picture comes straight to {HOME}, at {SPEED}.</PhobosRadioRoad_Straight>
-  <PhobosRadioRoad_ByMicrowave>{PLACE} hears the convoy and sends the picture on to {HOME} by microwave, over {LINKS} link(s), at {SPEED}.</PhobosRadioRoad_ByMicrowave>
-  <PhobosRadioRoad_NothingHears>No home station with power, and no relay, hears the convoy.</PhobosRadioRoad_NothingHears>
+  <PhobosRadioRoad_Through>The picture comes to {HOME} through {PLACES}, at {SPEED}.</PhobosRadioRoad_Through>
+  <PhobosRadioRoad_Links>It crosses {LINKS} microwave link(s).</PhobosRadioRoad_Links>
+  <PhobosRadioRoad_NothingHears>No home station with power, no relay and no satellite hears the convoy.</PhobosRadioRoad_NothingHears>
   <PhobosRadioRoad_Weak>{PLACE} hears the convoy best, {DB} dB too weakly for a picture. Higher ground, a taller mast or a relay nearer by would help.</PhobosRadioRoad_Weak>
-  <PhobosRadioRoad_NoWayOn>{PLACE} hears the convoy well enough, and no microwave link fast enough joins it to a home with a working station.</PhobosRadioRoad_NoWayOn>
-  <PhobosRadioRoad_NoDataRelay>{PLACE} hears the convoy well enough and has a microwave way home. It needs a data relay to send the picture on.</PhobosRadioRoad_NoDataRelay>
-  <PhobosRadioRoad_NoRoom>{PLACE} hears the convoy well enough, and has fewer than {CHANNELS} channels free for a picture.</PhobosRadioRoad_NoRoom>
+  <PhobosRadioRoad_NoWayOn>{PLACE} hears the convoy well enough, and nothing carries the picture on from there to a home with a working station.</PhobosRadioRoad_NoWayOn>
+  <PhobosRadioRoad_NoDataRelay>There is a way home through {PLACE}, which needs a data relay to send the picture on.</PhobosRadioRoad_NoDataRelay>
+  <PhobosRadioRoad_NoRoom>There is a way home through {PLACE}, where the picture needs {CHANNELS} channels and {FREE} are free. A relay that takes it in and sends it on by radio needs channels for both.</PhobosRadioRoad_NoRoom>
   <PhobosRadioRoad_Share>picture {SHARE}</PhobosRadioRoad_Share>
   <PhobosRadioRoad_NoPicture>NO PICTURE</PhobosRadioRoad_NoPicture>
   <PhobosRadioRoad_CameraDown>The camera has no power, or its radio does not work.</PhobosRadioRoad_CameraDown>

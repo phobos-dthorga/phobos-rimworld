@@ -282,10 +282,12 @@ from 0 dB to spare, and a relay's own data hop from 6 dB as before. So a relay i
 take a data relay from a caravan, and then send data on; a home station does with the repeater and a data modem. Data has a search of its own, over the same relays and the same three hops, for the fastest way rather than
 the clearest. It books no channel at a relay and waits while calls fill it, so nothing here is changed for a call.
 **Leaned on by road cameras** ([slice 6, part 2](radio-data-links.md#slice-6-part-2-as-built-radio-framework-01800-4-dec-2026), Radio 0.180.0): a relay mast or post with a data relay and a microwave way home hears a convoy's
-moving picture and sends it on. It needs two of the relay's channels, whatever calls leave of them (the convoy's own call not counted), and holds none.
+moving picture and sends it on. It needs two of the relay's channels, whatever calls leave of them (the convoy's own call not counted). Since Radio 0.181.0 ([more ways home](radio-data-links.md#calls-by-ground-stations-and-more-ways-home-as-built-radio-framework-01810-4-dec-2026)) it also
+goes from relay to relay by radio, which takes two channels in and two out, and by satellite; and while somebody watches it holds its channels in the relays' own ledger, which orders to a vehicle and urgent calls may take back.
 
 **Leaned on by far ground stations** ([slice 6, part 1](radio-data-links.md#slice-6-part-1-as-built-radio-framework-01790-4-dec-2026), Radio 0.179.0): a relay mast or post may hold a sky antenna and a
-satellite radio. It needs a microwave way to a home, and nothing of the relay's own radio or channels.
+satellite radio. It needs a microwave way to a home, and for mail nothing of the relay's own radio or channels. Since Radio 0.181.0 calls between such a relay and a satellite go by that antenna and radio, and take a place at the relay as any relayed call does.
+
 **Since 0.175.0 towns' mail and joint research go the same way** ([as built](radio-data-links.md#towns-by-data-radio-as-built-radio-framework-01750-3-dec-2026)).
 
 A relay passes a call on, so two radios that cannot reach each other can still talk. The owner's own examples: Hiddensoul works his

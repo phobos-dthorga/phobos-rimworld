@@ -252,6 +252,16 @@ public sealed class RadioNet : MapComponent
     /// <summary>A vehicle picture's id in the ledger: the radio's own, negated, so it never meets a thing's.</summary>
     private static int PictureId(Thing radio) => -radio.thingIDNumber - 1;
 
+    /// <summary>The road cameras whose pictures this net's stations serve now (Radio 0.181.0; <see cref="PictureHolds"/>), each with its station.</summary>
+    private readonly HashSet<(Thing Camera, Thing Station)> roadPictures = new();
+
+    /// <summary>Whether this station holds its channels for this road camera's picture now.</summary>
+    public bool HoldsRoadPicture(Thing station, Thing camera)
+    {
+        EnsureFresh();
+        return roadPictures.Contains((camera, station));
+    }
+
     /// <summary>The colonist working this station now, or null (Radio 0.12.0).</summary>
     public Pawn? OperatorAt(Thing station)
     {
@@ -482,6 +492,7 @@ public sealed class RadioNet : MapComponent
         mobileRadios.Clear();
         carriers.Clear();
         standingBy.Clear();
+        roadPictures.Clear();
         wantsPicture.Clear();
         pictureServed.Clear();
         coarsePictures.Clear();
@@ -777,7 +788,19 @@ public sealed class RadioNet : MapComponent
             candidates = candidates.OrderBy(c => c.Kind).ToList();
         }
 
+        // A road camera's picture that somebody watches (Radio 0.181.0): one use of its own kind, at the station it comes in at.
+        var roadKind = ChannelKindDef.RoadPicture;
+        var watched = roadKind == null ? new List<(Thing Camera, Thing Station)>() : PictureHolds.At(map).Where(w => !wantsPicture.Contains(w.Camera)).ToList();
+        if (watched.Count > 0)
+        {
+            foreach (var (camera, station) in watched)
+                if (stationById.ContainsKey(station.thingIDNumber)) candidates.Add(new ChannelCandidate(PictureId(camera), roadKind!.LedgerIndex, new List<int> { station.thingIDNumber }));
+            candidates = candidates.OrderBy(c => c.Kind).ToList();
+        }
+
         var served = Channels.Allocate(channelsByStation, shapes, candidates, held);
+        foreach (var (camera, station) in watched)
+            if (served.TryGetValue(PictureId(camera), out var at) && at == station.thingIDNumber) roadPictures.Add((camera, station));
         // Desk calls served, by station; one the station had no room for is busy, and its colonist hangs up.
         var deskCallsOn = new Dictionary<int, int>();
         foreach (var (caller, desk) in deskCalls)
@@ -849,6 +872,8 @@ public sealed class RadioNet : MapComponent
             if (deskCallsOn.TryGetValue(station.parent.thingIDNumber, out var calls)) counts[voice.LedgerIndex] += calls;
             // Its pictures hold channels of their own kind too (Radio 0.15.0).
             if (pictureKind != null && picturesOn.TryGetValue(station.parent.thingIDNumber, out var pictures)) counts[pictureKind.LedgerIndex] += pictures;
+            // And the road cameras watched through it (Radio 0.181.0).
+            if (roadPictures.Count > 0) counts[roadKind!.LedgerIndex] += roadPictures.Count(w => w.Station == station.parent);
             var total = channelsByStation[station.parent.thingIDNumber];
             var ledgers = new KindLedger[kinds.Count];
             var start = 0;

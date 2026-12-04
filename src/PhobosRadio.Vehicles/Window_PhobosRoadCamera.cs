@@ -70,6 +70,7 @@ public sealed class Window_PhobosRoadCamera : Window
     public override void PostClose()
     {
         base.PostClose();
+        RoadCameras.StopWatching();
         if (screen != null) UnityEngine.Object.Destroy(screen);
         screen = null;
     }
@@ -88,6 +89,8 @@ public sealed class Window_PhobosRoadCamera : Window
         readTick = Find.TickManager.TicksGame;
         picture = RoadCameras.HasCamera(vehicle) ? RoadCameras.Of(convoy) : null;
         painted = false;
+        // Radio 0.181.0: while it is watched it holds its channels; with no picture they are free again.
+        RoadCameras.Watch(convoy, vehicle, picture);
         if (picture is not { Shown: true } shown)
         {
             view = null;
@@ -97,7 +100,6 @@ public sealed class Window_PhobosRoadCamera : Window
         float root = Mathf.Sqrt((float)shown.Share);
         view = new RoadView(RoadCameras.Scene(convoy, vehicle), Mathf.RoundToInt(FullWidth * root), Mathf.RoundToInt(FullHeight * root), points);
         points = view.Pixels;
-        RoadCameras.Watch(convoy, vehicle, shown);
     }
 
     public override void DoWindowContents(Rect inRect)
@@ -111,6 +113,7 @@ public sealed class Window_PhobosRoadCamera : Window
         if (Gone)
         {
             // Its convoy came home, broke up or was lost: another camera if there is one.
+            RoadCameras.StopWatching();
             List<(VehicleCaravan, VehiclePawn)> left = RoadCameras.All();
             if (left.Count == 0)
             {

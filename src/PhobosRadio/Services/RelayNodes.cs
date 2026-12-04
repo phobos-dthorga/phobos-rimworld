@@ -111,8 +111,13 @@ public static class RelayNodes
     /// <summary>How many calls pass through the relay this owns now, and the channels they hold there.</summary>
     public static (int Calls, int Held) Use(object owner) => Ledger.Use(owner, Shapes, Find.TickManager.TicksGame);
 
-    /// <summary>The channels calls hold at a relay now, but for this caller's own (Radio 0.180.0).</summary>
-    public static int HeldByOthers(object owner, object caller) => Ledger.Use(owner, Shapes, Find.TickManager.TicksGame, caller).Channels;
+    /// <summary>The channels a picture finds free at a relay now (Radio 0.181.0), its own and its convoy's call not counted against it.</summary>
+    public static int LeftFor(RelayNode relay, object watcher, object convoy) =>
+        Ledger.Left(relay.Owner, watcher, convoy, Shapes, relay.ChannelsOrRules, Find.TickManager.TicksGame);
+
+    /// <summary>A picture somebody watches holds these channels at each relay on its way until then (Radio 0.181.0; docs/development/radio-data-links.md).</summary>
+    public static void HoldPicture(object watcher, object convoy, ChannelKindDef kind, IReadOnlyDictionary<object, int> channelsAt, int until) =>
+        Ledger.HoldOwn(watcher, convoy, kind.LedgerIndex, channelsAt, Find.TickManager.TicksGame, until);
 
     /// <summary>A relay's line for its inspect pane: the calls through it and its channels in use, or null with none.</summary>
     public static string? UseLine(object owner, int channels)
@@ -149,9 +154,11 @@ public static class RelayNodes
     public static void Book(SatelliteWay? way)
     {
         if (way == null) return;
-        int now = Find.TickManager.TicksGame;
-        Ledger.Hold(way.Holder, way.Kind.LedgerIndex, way.Satellites.Select(satellite => satellite.Owner), Shapes,
-            owner => way.Satellites.First(satellite => satellite.Owner == owner).ChannelsOrRules, now, now + RadioRulesDef.Current.relayLeaseTicks);
+        int now = Find.TickManager.TicksGame, until = now + RadioRulesDef.Current.relayLeaseTicks;
+        Ledger.Hold(way.Holder, way.Kind.LedgerIndex, way.Relays.Select(relay => relay.Owner), Shapes,
+            owner => way.Relays.First(relay => relay.Owner == owner).ChannelsOrRules, now, until);
+        // Radio 0.181.0: by a far ground station, it crosses the microwave links to get there.
+        if (way.Ground is { } ground) Backbone.Carry(way.Home, ground, until);
     }
 
     /// <summary>
@@ -162,6 +169,9 @@ public static class RelayNodes
     static double? HopMargin(RelayNode a, RelayNode b, RadioRulesDef rules, bool faint = true) =>
         Backbone.Between(a, b) is { } way ? Joined(way, rules)
         : LinkBudgetService.EvaluateWorld(a, b, rules) is { } link && (faint ? link.InTouch : link.Workable) ? link.MarginDb : null;
+
+    /// <summary>What a call has to spare over the microwave links between two places (Radio 0.181.0), or null where none join them.</summary>
+    public static double? ByMicrowave(RelayNode a, RelayNode b, RadioRulesDef rules) => Backbone.Between(a, b) is { } way ? Joined(way, rules) : null;
 
     /// <summary>What a hop by microwave has to spare (Radio 0.151.0; docs/development/radio-data-links.md, DL24): the call crosses as data, so it is as clean
     /// as speech can be while the links hold, however many there are, and has the weakest one's spare on top.</summary>

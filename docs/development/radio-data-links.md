@@ -11,7 +11,8 @@ the game from 0.152.0** ([as built](#slice-4-as-built-radio-framework-01510-3-de
 ([as built](#towns-by-data-radio-as-built-radio-framework-01750-3-dec-2026)); **slice 7, part 3 built in 0.177.0** ([as built](#slice-7-part-3-as-built-radio-framework-01770-3-dec-2026)): voice by the words that get through, **and in 0.178.0 faint lines everywhere**
 ([as built](#faint-lines-everywhere-as-built-radio-framework-01780-4-dec-2026)); **slice 6, part 1 built in 0.179.0**
 ([as built](#slice-6-part-1-as-built-radio-framework-01790-4-dec-2026)): satellite mail by a far ground station; **slice 6, part 2 built in 0.180.0**
-([as built](#slice-6-part-2-as-built-radio-framework-01800-4-dec-2026)): the road seen from home through a convoy's camera.
+([as built](#slice-6-part-2-as-built-radio-framework-01800-4-dec-2026)): the road seen from home through a convoy's camera; **its cards answered in 0.181.0**
+([as built](#calls-by-ground-stations-and-more-ways-home-as-built-radio-framework-01810-4-dec-2026)): calls by ground stations, more ways home for the picture, and a picture that holds its channels.
 Not yet tested in game. The rest is research. A working mock-up page runs the
 idea on the mod's own link figures ([the mock-up page](#the-mock-up-page)). The owner has answered its six questions
 ([the answers](#questions-for-the-owner)), and said "Go ^ ^" to slices 1 and 2 the same day. **What comes next was chosen by card the same
@@ -1170,6 +1171,48 @@ twelve frames a second: one to two milliseconds each on the agent's bench, outsi
 
 It leans on relays ([relays](radio-advice-and-relays.md#relays)).
 
+## Calls by ground stations and more ways home, as built (Radio Framework 0.181.0, 4 Dec 2026)
+
+The owner asked for cards on four of the agent's choices in slice 6. Test rows 1201 to 1203. **Not yet tested in game.**
+
+| The card | Offered | The owner's answer [O] |
+| --- | --- | --- |
+| Should a far ground station carry voice calls by satellite too? | Mail only (the agent's lean); voice calls too | **Voice calls too** |
+| Should the road camera's picture have more ways home? | One radio hop, then microwave (the lean); add satellites; add radio relay chains; add both | **Add both** |
+| At a busy relay, do calls come before the picture? | Calls come first (the lean); the picture holds its channels while the window is open, and urgent calls still push it aside | **The picture holds its channels** |
+| Must somebody be at the radio for the ambush bonus? | Nobody needed (the lean); someone at a station; a smaller bonus unwatched | **Nobody needed**, as it was built |
+
+**Calls.** A ground station is a relay that faces a satellite with another antenna. `GroundStations.Facing` gives it that end wherever a hop has a satellite at the other side, inside the one link budget, so the relays' search, the world map's pictures and the link
+sheet all have it at once. Far towns by satellite (`SatelliteReach`) are looked for from each ground station that microwave joins to the home, besides the home's own antennas. A call by one takes a place at that relay and at each satellite.
+
+**The picture's way.** `PictureWayRule` tries every way of up to three hops through masts and posts with a data relay and through satellites. It is its own search because what a relay must have free depends on both the hops beside it:
+
+| The relay takes it in, and sends it on | Channels for a whole picture | A mast (2) | A relay post (4) | A linear satellite (16) | A geostationary one (8) | The first satellite (2) |
+| --- | --- | --- | --- | --- | --- | --- |
+| By radio, by radio | 4 | no | yes | yes | yes | no |
+| By radio, by microwave | 2 | yes | yes | | | |
+| From a satellite by a ground station, by microwave | 0 | yes | yes | | | |
+
+**Its channels.** At relays the picture is a lease in `RelayLedger` with channels of its own. At the home station it comes in at, it is one use of a new channel kind, `PhobosRadio_KindRoadPicture`, between the guard net and local voice. Both last until the next look, 250 ticks on,
+and go when the window closes. A kind that pre-empts takes them back; the window then finds another way, or says what it lacks.
+
+**The agent's, for the owner to revise** [A]:
+
+- **It holds only while the window is open.** The ambush bonus and the camera in advice by radio only ask whether a picture could get home, and hold nothing, or every convoy out would fill the relays for good.
+- **It takes only free channels to begin with.** Opening the window never cuts a call short.
+- **The convoy's own call shares its picture's channels**, as before, so watching a convoy never cuts it off.
+- **Half a picture through a relay with channels for no more**, where speeds follow the signal: one channel in and one out. Without it a mast could never pass a picture on by radio.
+- **The home's own station is kept for a call** while it hears the satellite cleanly, so that the links and the relay stay free.
+- **A call by a ground station takes the relay's own two channels**, though another radio does the work [simplification]: one count for everything that passes through a place. Mail and pictures from a satellite take none there.
+- **Satellites carry a picture by their channels alone**: those with four or more. There is no satellite of its own for pictures.
+
+**Cost, as built.** For calls: one link budget more for each ground station and satellite above it, only where a town is looked for by satellite, kept 250 ticks. For the picture: the convoy's link to each relay, satellite and home antenna as before, and then one for each pair of relays, satellites and
+homes that a way could still go by, kept 250 ticks and only while asked. A home with ten relays and three satellites is at most some 80 pairs, the ones past the horizon without a walk over the ground. **Not measured yet.**
+
+**Risk** (`designs.md`): low to medium. Nothing new is saved. A window left open can keep calls off a relay mast, which is what was asked for; the guide says to close it.
+
+It leans on relays ([relays](radio-advice-and-relays.md#relays)).
+
 ## Towns by data radio, as built (Radio Framework 0.175.0, 3 Dec 2026)
 
 The owner's answer "Yes, all of it" [O], against the agent's lean. Test rows 1178 and 1179. **Not yet tested in game.** How it does it is the agent's [A].
@@ -1506,7 +1549,8 @@ satellite** (the agent's lean, as the owner said satellites "will be key here");
 - **The agent's, on joint research:** rounds, measured bench work, every figure and its correction after the mock-up, the fields, the checks against abuse, three papers a project, 2% a
   paper, 24 papers a folder, and the order of its slices.
 - **The agent's, in slices J1 to J5 and the research net:** what their sections list as added, chosen and changed from the record.
-- **The agent's, in slice 6:** what its sections list.
+- **The owner's, on slice 6 (by card, 4 Dec 2026):** voice calls by far ground stations; satellites and radio relays for the road camera's picture; that the picture holds its channels while watched; nobody needed at the radio for the ambush bonus.
+- **The agent's, in slice 6:** what its sections list, but for those four.
 - **The agent's, in slice 5:** what its section lists as changed from the card; the levels of 8; four hours of desk work each; the paper; the sizes and the experience.
 
 ## Commands to run again

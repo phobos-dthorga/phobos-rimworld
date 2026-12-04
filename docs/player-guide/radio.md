@@ -252,7 +252,7 @@ use (local voice, guard, urgent, vehicle control and picture): how many channels
 - **The front panel**: the station's callsign, how many radios are on it, its antennas and the power it sends. **ON AIR** lights red while
   someone is talking through it. Under that, how many links are clean, workable, marginal or lost.
 - **The channels**, a block each, in the colour of what uses it: teal for colonists talking, amber for the guard net, red for urgent calls,
-  orange for vehicles' orders, violet for their pictures, grey when free. A slot is filled for each radio sharing it; while one is
+  orange for vehicles' orders, violet for their pictures, pink for a [road camera](#road-cameras-from-01800) you are watching, grey when free. A slot is filled for each radio sharing it; while one is
   talking, its slot lights and its name shows.
 - **The radios, in three lists**: on a channel here; in reach but not on a channel here (standing by, waiting for a free channel, or on
   another station); and too weak or out of reach, with the reason. Each has its S-meter: how strongly the station hears them.
@@ -433,18 +433,22 @@ The links carry calls, [what your own homes send each other](#data-between-your-
 - **You need** a vehicle in the convoy with the **remote control kit** or a [slow-scan console](#the-slow-scan-console). Their own cameras do it; there is nothing more to fit.
 - **You see** the country it is in: the hills, the biome's trees and stones, its road or railway (or open water, for a boat), the light of the hour and the weather there. The **headlights** come on at night, and a **town's lamps** show when
   it is the next thing on the way. With the game paused the picture stands still.
-- **The picture needs more than speech does: a clear signal, and two channels at once.** So it reaches a little less far. It comes by one of two ways:
+- **The picture needs more than speech does: a clear signal, and two channels at once.** So it reaches a little less far. Its ways home (three hops at most, and the microwave links between two places count as one):
 
   | Way | What it takes |
   | --- | --- |
-  | **Straight home** | A powered station with **two channels free**. A base station has one, so fit it a **second transceiver** |
+  | **Straight home** | A powered station with **two channels free**. **Hand-helds worn at home use channels too**, up to five of them to a channel, so a base station with its **second transceiver** has two free only while nobody there is on one. The **radio terminal** has four |
   | **By a relay and microwave** | A relay mast or relay post near the convoy with a **data relay**, joined to a home by [microwave links](#microwave-links-from-01520), and a powered station at that home |
+  | **Through relays by radio** (from 0.181.0) | Relay masts or posts with a **data relay**, each within a clear signal of the next. A relay that takes the picture in and sends it on by radio needs channels for both: **a relay post has the four it takes, a relay mast only two** |
+  | **By satellite** (from 0.181.0) | A **linear-transponder** or **geostationary** satellite over the convoy, and home or [a far ground station](#a-far-ground-station-from-01790) that hears it too. The first, one-channel satellite carries no picture. A **satellite dome** on the vehicle helps most |
 
 - **The window says which way it comes, or what is missing**, with how many dB short the best place is.
+- **A mast can still pass on half a picture by radio**, with **How fast a data link runs** on **Follows the signal**. It is coarser, and needs one channel in and one out.
 - **A weak signal makes it coarse and jerky, with blocks missing, before it goes**, with **How fast a data link runs** on **Follows the signal**. On the other choices it is whole or not there.
 - **An ambush is easier to get away from** while home sees the road: driving through and turning back are each **10 points likelier**, besides the 10 for a warning by radio. You need not have the window open.
 - **At a halt the camera serves as the slow-scan camera kit** for [advice by radio](#advice-by-radio), on a clean line home.
-- **Calls come first.** The picture takes only the channels they leave, so a busy relay has none for it.
+- **Gotcha: while the window is open, the picture holds its channels** (from 0.181.0), and a new call may find the relay or the station full. **Close the window to free them.** To start, it still needs channels that nobody is using.
+  **Urgent calls, colonists in a fight and orders to vehicles push it aside.** The convoy's own call goes with the picture and is never shut out by it.
 - **Next camera** goes round every convoy that has one. On the world map the way the picture takes is drawn while you watch.
 - Not yet tested in game.
 
@@ -1267,10 +1271,10 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 
 ### A far ground station (from 0.179.0)
 
-**Make a relay mast or a relay post a second place where satellites pick up and bring down your mail.** It has passes of its own, so answers come sooner, and none of your
+**Make a relay mast or a relay post a second place where satellites pick up and bring down your mail, and pass on your calls.** It has passes of its own, so answers come sooner, and none of your
 machines' noise reaches it.
 
-1. **Join it to a home by [microwave links](#microwave-links-from-01520).** The mail goes between the two by those.
+1. **Join it to a home by [microwave links](#microwave-links-from-01520).** Mail and calls go between the two by those.
 2. At home, uninstall an antenna that looks up: a **sky antenna**, a **tracking beam** or a **satellite dish**.
 3. Send a caravan with it and **20 steel, 3 components and 1 advanced component** for the satellite radio. On the place's tile, press **Set up ground station**.
 
@@ -1281,7 +1285,9 @@ machines' noise reaches it.
 - **Gotcha: home still needs a radio station with power.** It sends and keeps the mail.
 - **Gotcha: if a link on the way is down, so is the ground station.** Rain on a fast band can do that for a while.
 - **Gotcha: raiders who knock a mast down destroy its antenna too.** A mast with one on it cannot be taken down until a caravan takes the antenna off.
-- It carries mail, not calls. Calls go by satellite, or by the microwave links themselves.
+- **Calls go by it too** (from 0.181.0): from home to a far town, and between home and a convoy, through any satellite that passes calls on. The call menu says **by microwave to** that place, then through which satellite. Your own station is used while it hears the
+  satellite cleanly.
+- **Gotcha: a call takes two of that relay's channels**, and a relay mast has only two. Five calls can take turns on them. A relay post has four. Mail takes none.
 - Not yet tested in game.
 
 ### Towns by data radio (from 0.175.0)

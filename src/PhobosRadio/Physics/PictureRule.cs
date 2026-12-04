@@ -43,6 +43,19 @@ public static class PictureRule
         return share < leastShare ? 0 : share;
     }
 
+    /// <summary>
+    /// The share that is sent in half the picture's width (Radio 0.181.0), for a relay with channels for no more, 0 for none: at best half of it. The same power in half
+    /// the width stands 3 dB further over the noise, which wins back some of what the width loses, never all. Only where pictures go coarse.
+    /// </summary>
+    public static double ServedNarrow(double marginDb, double widthHz, double fullSnrDb, double shortfallDb, double leastShare, bool goesCoarse)
+    {
+        if (!goesCoarse || double.IsNaN(marginDb) || double.IsNegativeInfinity(marginDb)) return 0;
+        double full = FullBps(widthHz, fullSnrDb, shortfallDb);
+        if (full <= 0) return 0;
+        double share = Math.Min(0.5, DataSpeed.LimitBps(widthHz / 2, fullSnrDb + marginDb + 10 * Math.Log10(2) - shortfallDb) / full);
+        return share < leastShare ? 0 : share;
+    }
+
     /// <summary>The full picture's speed, in bits a second: what carries it on has to hold that.</summary>
     public static double FullBps(double widthHz, double fullSnrDb, double shortfallDb) => DataSpeed.LimitBps(widthHz, fullSnrDb - shortfallDb);
 

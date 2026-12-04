@@ -73,6 +73,22 @@
     </modExtensions>
   </Phobos.Radio.ChannelKindDef>
 
+  <!-- A convoy's road camera while somebody watches it at home (Radio 0.181.0; docs/development/radio-data-links.md, "More ways home"; the owner's card of
+       4 Dec 2026, "The picture holds its channels"). Served before the colonists talking at home, so a new call finds its channels taken; after urgent calls and
+       the guard net, which push it aside. -->
+  <Phobos.Radio.ChannelKindDef>
+    <defName>PhobosRadio_KindRoadPicture</defName>
+    <label>road camera</label>
+    <description>The picture from a convoy's road camera while somebody watches it. Holds its channels until the window is closed, or until an urgent call or a fight needs them.</description>
+    <mode>PhobosRadio_PictureVideo</mode>
+    <order>95</order>
+    <modExtensions>
+      <li Class="Phobos.Radio.ChannelKindLook">
+        <color>(0.86, 0.47, 0.78)</color>
+      </li>
+    </modExtensions>
+  </Phobos.Radio.ChannelKindDef>
+
   <Phobos.Radio.ChannelKindDef>
     <defName>PhobosRadio_KindLocalVoice</defName>
     <label>local voice</label>

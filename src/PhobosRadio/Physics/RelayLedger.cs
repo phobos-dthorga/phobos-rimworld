@@ -14,7 +14,9 @@ namespace Phobos.Radio.Physics;
 /// </summary>
 public sealed class RelayLedger
 {
-    readonly record struct Lease(object Caller, int Kind, int Until, int Since);
+    /// <summary>One caller's place at a relay. <paramref name="Own"/> (Radio 0.181.0): the channels it holds to itself, where it is no call but a picture, and
+    /// <paramref name="With"/> the caller whose own call shares them.</summary>
+    readonly record struct Lease(object Caller, int Kind, int Until, int Since, int Own = 0, object? With = null);
 
     readonly Dictionary<object, List<Lease>> byNode = new();
 
@@ -32,22 +34,61 @@ public sealed class RelayLedger
         return leases;
     }
 
+    /// <summary>The calls at a relay by kind, without this caller's; nor one that shares a picture's channels.</summary>
     static int[] Count(List<Lease> leases, int kinds, object? except)
     {
         var counts = new int[kinds];
         foreach (var lease in leases)
         {
-            if (except != null && Equals(lease.Caller, except)) continue;
+            if (lease.Own > 0 || except != null && Equals(lease.Caller, except)) continue;
+            if (leases.Exists(other => other.Own > 0 && Equals(other.With, lease.Caller))) continue;
             if (lease.Kind >= 0 && lease.Kind < kinds) counts[lease.Kind]++;
         }
         return counts;
     }
 
-    static int Room(int kind, int[] counts, IReadOnlyList<KindShape> shapes, int channels)
+    /// <summary>The channels pictures hold to themselves at a relay, but for this caller's own and one it shares.</summary>
+    static int Owned(List<Lease> leases, object? except)
+    {
+        var owned = 0;
+        foreach (var lease in leases)
+            if (except == null || !Equals(lease.Caller, except) && !Equals(lease.With, except)) owned += lease.Own;
+        return owned;
+    }
+
+    static KindShape[] AtRelay(IReadOnlyList<KindShape> shapes)
     {
         var atRelay = new KindShape[shapes.Count];
         for (var k = 0; k < shapes.Count; k++) atRelay[k] = AtRelay(shapes[k]);
-        return Channels.Room(kind, counts, atRelay, channels);
+        return atRelay;
+    }
+
+    static int Room(List<Lease> leases, object caller, int kind, IReadOnlyList<KindShape> shapes, int channels) =>
+        Channels.Room(kind, Count(leases, shapes.Count, caller), AtRelay(shapes), channels - Owned(leases, caller));
+
+    /// <summary>
+    /// The places that must go before this caller's call finds room: none where there is room already, null where nothing it may push aside would make any.
+    /// A kind that pre-empts takes from the kinds served last, the newest first.
+    /// </summary>
+    static List<Lease>? InTheWay(List<Lease> leases, object caller, int kind, IReadOnlyList<KindShape> shapes, int channels)
+    {
+        var stay = new List<Lease>(leases);
+        var gone = new List<Lease>();
+        while (Room(stay, caller, kind, shapes, channels) <= 0)
+        {
+            if (!shapes[kind].Preempts) return null;
+            var last = -1;
+            for (var i = 0; i < stay.Count; i++)
+            {
+                var lease = stay[i];
+                if (lease.Kind <= kind || lease.Kind >= shapes.Count || shapes[lease.Kind].Preempts) continue;
+                if (last < 0 || lease.Kind > stay[last].Kind || lease.Kind == stay[last].Kind && lease.Since > stay[last].Since) last = i;
+            }
+            if (last < 0) return null;
+            gone.Add(stay[last]);
+            stay.RemoveAt(last);
+        }
+        return gone;
     }
 
     /// <summary>Whether this caller holds a place at this relay already.</summary>
@@ -62,19 +103,30 @@ public sealed class RelayLedger
         if (kind < 0 || kind >= shapes.Count || channels <= 0) return false;
         var leases = Live(node, now);
         if (leases.Exists(l => Equals(l.Caller, caller))) return true;
-        var counts = Count(leases, shapes.Count, caller);
-        if (Room(kind, counts, shapes, channels) > 0) return true;
-        if (!shapes[kind].Preempts) return false;
-        for (var k = shapes.Count - 1; k > kind; k--)
+        return InTheWay(leases, caller, kind, shapes, channels) != null;
+    }
+
+    /// <summary>
+    /// The channels left at a relay for a picture (Radio 0.181.0): what no call holds, and no other picture. Its own convoy's call
+    /// (<paramref name="with"/>) is not counted, as the speech goes with it.
+    /// </summary>
+    public int Left(object node, object caller, object? with, IReadOnlyList<KindShape> shapes, int channels, int now)
+    {
+        var others = Live(node, now).FindAll(lease => !Equals(lease.Caller, caller) && (with == null || !Equals(lease.Caller, with)));
+        return Math.Max(0, channels - Owned(others, null) - Channels.ChannelsHeld(Count(others, shapes.Count, null), AtRelay(shapes)));
+    }
+
+    /// <summary>Holds these channels for a picture at each relay on its way until then, and lets go of its channels anywhere else. It pushes nobody aside.</summary>
+    public void HoldOwn(object caller, object? with, int kind, IReadOnlyDictionary<object, int> channelsAt, int now, int until)
+    {
+        Release(caller);
+        foreach (var (node, channels) in channelsAt)
         {
-            if (shapes[k].Preempts) continue;
-            while (counts[k] > 0)
-            {
-                counts[k]--;
-                if (Room(kind, counts, shapes, channels) > 0) return true;
-            }
+            if (channels <= 0) continue;
+            var leases = Live(node, now);
+            leases.Add(new Lease(caller, kind, until, now, channels, with));
+            byNode[node] = leases;
         }
-        return false;
     }
 
     /// <summary>
@@ -100,26 +152,7 @@ public sealed class RelayLedger
                 leases[mine] = leases[mine] with { Until = until, Kind = kind };
                 continue;
             }
-            var channels = channelsOf(node);
-            var counts = Count(leases, shapes.Count, null);
-            if (kind >= 0 && kind < shapes.Count && shapes[kind].Preempts)
-            {
-                for (var k = shapes.Count - 1; k > kind && Room(kind, counts, shapes, channels) <= 0; k--)
-                {
-                    if (shapes[k].Preempts) continue;
-                    while (counts[k] > 0 && Room(kind, counts, shapes, channels) <= 0)
-                    {
-                        var newest = -1;
-                        for (var i = 0; i < leases.Count; i++)
-                        {
-                            if (leases[i].Kind == k && (newest < 0 || leases[i].Since > leases[newest].Since)) newest = i;
-                        }
-                        if (newest < 0) break;
-                        leases.RemoveAt(newest);
-                        counts[k]--;
-                    }
-                }
-            }
+            if (kind >= 0 && kind < shapes.Count && InTheWay(leases, caller, kind, shapes, channelsOf(node)) is { } gone) leases.RemoveAll(gone.Contains);
             leases.Add(new Lease(caller, kind, until, now));
             byNode[node] = leases;
         }
@@ -135,15 +168,11 @@ public sealed class RelayLedger
         }
     }
 
-    /// <summary>How many calls pass through this relay now, and how many channels they hold there.</summary>
-    /// <remarks><paramref name="except"/> (Radio 0.180.0): leaving out this caller's own.</remarks>
-    public (int Calls, int Channels) Use(object node, IReadOnlyList<KindShape> shapes, int now, object? except = null)
+    /// <summary>How many calls and pictures pass through this relay now, and how many channels they hold there.</summary>
+    public (int Calls, int Channels) Use(object node, IReadOnlyList<KindShape> shapes, int now)
     {
         var leases = Live(node, now);
-        var counts = Count(leases, shapes.Count, except);
-        var atRelay = new KindShape[shapes.Count];
-        for (var k = 0; k < shapes.Count; k++) atRelay[k] = AtRelay(shapes[k]);
-        return (leases.Count, Channels.ChannelsHeld(counts, atRelay));
+        return (leases.Count, Owned(leases, null) + Channels.ChannelsHeld(Count(leases, shapes.Count, null), AtRelay(shapes)));
     }
 
     /// <summary>Forgets everything: a new game.</summary>

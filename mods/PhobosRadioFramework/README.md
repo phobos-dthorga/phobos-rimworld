@@ -5,7 +5,7 @@ Radio that works like radio: every contact is decided by a real link budget, and
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.180.1, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
+Version 0.181.0, built 4 December 2026 for House D'thorga. **Not yet tested in game.** It was built and deployed on 19 October
 2026, but the Def loading, the coax net, the gizmos and the mood have not been seen running.
 
 ## Read this first (gotchas)
@@ -166,8 +166,8 @@ figures are here.
 - **Microwave links (0.152.0)**: dishes aimed at each other join your homes, relay masts and relay posts, at up to 336 Mbit/s. Calls cross
   them clearly, and up to twelve links in a row count as one hop. **Rain slows the fast bands and can cut them.** One dish serves one other dish, so a place in the
   middle needs two.
-- **Road cameras (0.180.0)**: see the road ahead of a convoy through its own camera, live. **The vehicle needs the remote control kit or a slow-scan console**, and the picture a clear signal home or to a relay with a data relay and microwave links.
-- **Far ground stations (0.179.0)**: fit a relay mast or post with one of your sky antennas, and satellite mail goes up and comes down there too, clear of your machines' noise.
+- **Road cameras (0.180.0)**: see the road ahead of a convoy through its own camera, live. **The vehicle needs the remote control kit or a slow-scan console**, and the picture a clear signal home, or a way through relays with a data relay, microwave links or satellites (0.181.0). **While you watch, it holds its channels.**
+- **Far ground stations (0.179.0)**: fit a relay mast or post with one of your sky antennas, and satellite mail goes up and comes down there too, clear of your machines' noise. From 0.181.0 calls through satellites go by it as well.
   **It must be joined to a home by microwave links.**
 - **Data between your own homes (0.153.0)**: copies of books, recorded lessons, drawings of a masterwork, letters and pictures, by microwave at once or by mail
   satellite. What arrives as data is printed by Radio watch work, with cloth or wood.

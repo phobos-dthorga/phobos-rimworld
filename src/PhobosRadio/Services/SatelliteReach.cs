@@ -9,9 +9,15 @@ using Verse;
 
 namespace Phobos.Radio.Services;
 
-/// <summary>The satellites a call to a far town goes through, in order, and whose channels it takes there.</summary>
-public sealed record SatelliteWay(IReadOnlyList<RelayNode> Satellites, object Holder, ChannelKindDef Kind)
+/// <summary>
+/// The satellites a call to a far town goes through, in order, and whose channels it takes there. <paramref name="Ground"/> (Radio 0.181.0): the far ground station it goes
+/// up from, which microwave links join to <paramref name="Home"/>; null where our own radio hears the first satellite.
+/// </summary>
+public sealed record SatelliteWay(IReadOnlyList<RelayNode> Satellites, object Holder, ChannelKindDef Kind, RelayNode Home, RelayNode? Ground = null)
 {
+    /// <summary>Every relay it takes a channel at: the ground station first.</summary>
+    public IEnumerable<RelayNode> Relays => Ground == null ? Satellites : Satellites.Prepend(Ground);
+
     /// <summary>Their names, for a line to the player.</summary>
     public string Names => Satellites.Select(satellite => satellite.Label).ToCommaList(useAnd: true);
 }
@@ -22,7 +28,8 @@ public sealed record SatelliteWay(IReadOnlyList<RelayNode> Satellites, object Ho
 /// of it. The search near home (<see cref="FactionDoctors"/>) drops towns beyond its hundred tiles, so a satellite over both was never asked.
 /// <para>Cost: nothing with no satellite. Asked only where the ground has no clean line, and kept a tenth of a game hour, since a satellite moves
 /// on: for each place, one link budget an antenna a satellite above its horizon, and one a pair of satellites; for each faction, one sum of three
-/// products a town a satellite, then one link budget a satellite, to the nearest town beneath it.</para>
+/// products a town a satellite, then one link budget a satellite, to the nearest town beneath it. For a home, one link budget more for each of its far ground
+/// stations and each satellite above theirs (Radio 0.181.0).</para>
 /// </summary>
 public static class SatelliteReach
 {
@@ -30,7 +37,7 @@ public static class SatelliteReach
     const int KeepTicks = 250;
 
     /// <summary>What a place hears overhead: the satellites of one way up, our own first hop, and what the way has to spare at the last of them.</summary>
-    sealed record Overhead(IReadOnlyList<RelayNode> Satellites, LinkEvaluation First, double MarginDb);
+    sealed record Overhead(IReadOnlyList<RelayNode> Satellites, LinkEvaluation First, double MarginDb, RelayNode Home, RelayNode? Ground = null);
 
     static readonly Phobos.Framework.Persistence.TickCache<string, List<RelayNode>> inOrbit = new(KeepTicks, 1);
     static readonly Phobos.Framework.Persistence.TickCache<(object Origin, bool Faint), List<Overhead>> overhead = new(KeepTicks, 128);
@@ -67,7 +74,11 @@ public static class SatelliteReach
         RadioRulesDef rules = RadioRulesDef.Current;
         ChannelKindDef kind = ends[0].End.Kind;
         var best = new Dictionary<object, Overhead>();
-        var direct = new List<Overhead>();
+        // Radio 0.181.0: what the home's far ground stations hear, by the microwave links between.
+        var grounds = new List<(RelayNode Node, double SpareDb)>();
+        if (Backbone.All.Count > 0)
+            foreach (RelayNode ground in GroundStations.Relays())
+                if (RelayNodes.ByMicrowave(ends[0], ground, rules) is { } spare && RelayNodes.HasRoomFor(ground, kind, holder)) grounds.Add((ground, spare));
         foreach (RelayNode satellite in satellites)
         {
             // A satellite with every channel taken is passed over, as any full relay.
@@ -75,12 +86,15 @@ public static class SatelliteReach
             LinkEvaluation? up = null;
             foreach (RelayNode end in ends)
                 if (LinkBudgetService.EvaluateWorld(end, satellite, rules) is { } link && Carries(link, faint) && (up == null || link.MarginDb > up.MarginDb)) up = link;
-            if (up == null) continue;
-            var way = new Overhead(new[] { satellite }, up, up.MarginDb);
-            direct.Add(way);
-            best[satellite.Owner] = way;
+            Overhead? way = up == null ? null : new Overhead(new[] { satellite }, up, up.MarginDb, ends[0]);
+            // The home's own station while it hears well: the links and the relay stay free for others.
+            if (way == null || way.MarginDb < rules.cleanDb)
+                foreach ((RelayNode ground, double spare) in grounds)
+                    if (LinkBudgetService.EvaluateWorld(ground, satellite, rules) is { } far && Carries(far, faint) && System.Math.Min(spare, far.MarginDb) is var margin
+                        && (way == null || margin > way.MarginDb)) way = new Overhead(new[] { satellite }, far, margin, ends[0], ground);
+            if (way != null) best[satellite.Owner] = way;
         }
-        foreach (Overhead way in direct)
+        foreach (Overhead way in best.Values.ToList())
         {
             RelayNode first = way.Satellites[0];
             foreach (RelayNode second in satellites)
@@ -89,7 +103,7 @@ public static class SatelliteReach
                 if (LinkBudgetService.EvaluateWorld(first, second, rules) is not { } across || !Carries(across, faint)) continue;
                 double margin = System.Math.Min(way.MarginDb, across.MarginDb);
                 if (best.TryGetValue(second.Owner, out Overhead? held) && held.MarginDb >= margin) continue;
-                best[second.Owner] = new Overhead(new[] { first, second }, way.First, margin);
+                best[second.Owner] = way with { Satellites = new[] { first, second }, MarginDb = margin };
             }
         }
         return best.Values.ToList();
@@ -134,10 +148,10 @@ public static class SatelliteReach
             if (LinkBudgetService.EvaluateWorld(last, end, rules) is not { } down || !Carries(down, faint)) continue;
             double margin = System.Math.Min(way.MarginDb, down.MarginDb);
             if (best != null && margin <= best.MarginDb) continue;
-            best = new FactionDoctorLink(nearest.Faction, nearest, margin, way.First.Band, way.First.Mode, way.Satellites.Count).WithOurEnd(way.First).WithTheirEnd(down) with
-            {
-                Way = new SatelliteWay(way.Satellites, holder, kind),
-            };
+            var sent = new SatelliteWay(way.Satellites, holder, kind, way.Home, way.Ground);
+            // A call that leaves by microwave is on the air at the ground station, not here, as one through any relay so joined.
+            best = new FactionDoctorLink(nearest.Faction, nearest, margin, way.First.Band, way.First.Mode, sent.Relays.Count()).WithOurEnd(way.Ground == null ? way.First : null)
+                .WithTheirEnd(down) with { Way = sent };
         }
         return best;
     }

@@ -116,6 +116,57 @@ public class RelayLedgerTests
         Assert.False(ledger.HasRoom("mast", "convoy", Voice, Kinds, TwoChannels, 0));
     }
 
+    static void Watch(RelayLedger ledger, string convoy, int channels, int kind = Voice) =>
+        ledger.HoldOwn("window", convoy, kind, new Dictionary<object, int> { ["mast"] = channels }, 0, 100);
+
+    /// <summary>The owner's card of 4 Dec 2026, "The picture holds its channels" (Radio 0.181.0).</summary>
+    [Fact]
+    public void AWatchedPictureKeepsANewCallOut()
+    {
+        var ledger = new RelayLedger();
+        Assert.Equal(2, ledger.Left("mast", "window", "convoy", Kinds, TwoChannels, 0));
+        Watch(ledger, "convoy", 2);
+        Assert.False(ledger.HasRoom("mast", "other", Voice, Kinds, TwoChannels, 0));
+        Assert.True(ledger.HasRoom("mast", "other", Voice, Kinds, 4, 0));
+        Assert.Equal((1, 2), ledger.Use("mast", Kinds, 0));
+        ledger.Release("window");
+        Assert.True(ledger.HasRoom("mast", "other", Voice, Kinds, TwoChannels, 0));
+    }
+
+    [Fact]
+    public void ItsConvoysOwnCallGoesWithThePicture()
+    {
+        var ledger = new RelayLedger();
+        Hold(ledger, "convoy", Voice, "mast");
+        Assert.Equal(2, ledger.Left("mast", "window", "convoy", Kinds, TwoChannels, 0));
+        Assert.Equal(0, ledger.Left("mast", "window", "another", Kinds, TwoChannels, 0));
+        Watch(ledger, "convoy", 2);
+        Assert.Equal((2, 2), ledger.Use("mast", Kinds, 0));
+        var fresh = new RelayLedger();
+        Watch(fresh, "convoy", 2);
+        Assert.True(fresh.HasRoom("mast", "convoy", Voice, Kinds, TwoChannels, 0));
+    }
+
+    [Fact]
+    public void OrdersPushAWatchedPictureAsideAndTalkDoesNot()
+    {
+        var ledger = new RelayLedger();
+        Watch(ledger, "convoy", 2, Picture);
+        Assert.False(ledger.HasRoom("mast", "talker", Voice, Kinds, TwoChannels, 1));
+        Assert.True(ledger.HasRoom("mast", "truck", Control, Kinds, TwoChannels, 1));
+        Hold(ledger, "truck", Control, "mast", now: 1);
+        Assert.False(ledger.Holds("mast", "window", 1));
+        Assert.Equal(0, ledger.Left("mast", "window", "convoy", Kinds, TwoChannels, 1));
+    }
+
+    [Fact]
+    public void AHoldNobodyRenewsLapses()
+    {
+        var ledger = new RelayLedger();
+        Watch(ledger, "convoy", 2);
+        Assert.True(ledger.HasRoom("mast", "other", Voice, Kinds, TwoChannels, 101));
+    }
+
     [Fact]
     public void ReleaseFreesEveryPlace()
     {

@@ -7,6 +7,7 @@
   <PhobosRadioCall_How>on {BAND} with the {ANTENNA}</PhobosRadioCall_How>
   <PhobosRadioCall_HowRelayed>on {BAND} through relays ({RELAYS})</PhobosRadioCall_HowRelayed>
   <PhobosRadioCall_HowSatellite>on {BAND} through {SATELLITES}</PhobosRadioCall_HowSatellite>
+  <PhobosRadioCall_HowGroundStation>by microwave to {PLACE}, then on {BAND} through {SATELLITES}</PhobosRadioCall_HowGroundStation>
   <PhobosRadioCall_HowMode>by {MODE}</PhobosRadioCall_HowMode>
   <PhobosRadioCall_MenuNone>No faction in radio reach to call</PhobosRadioCall_MenuNone>
   <!-- A faction that cannot be called now, and why. -->

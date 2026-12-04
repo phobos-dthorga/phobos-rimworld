@@ -184,6 +184,7 @@ public static class SatelliteMail
         SatelliteSky.Clear();
         DataChannels.Begin();
         DataWays.Clear();
+        PictureHolds.Clear();
     }
 
     public static void ExposeData()

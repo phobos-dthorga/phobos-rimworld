@@ -181,9 +181,16 @@ public sealed class WorldComponent_PhobosBackboneView : WorldComponent
     {
         if (!RadioMod.Settings.showMicrowaveBeams || !WorldRendererUtility.WorldSelected) return;
         // Radio 0.174.0: data crossing by radio, hop by hop, for as long as it crosses.
-        foreach (DataHop hop in DataWays.Carrying()) DrawData(Find.WorldGrid.GetTileCenter(hop.A.Tile), Find.WorldGrid.GetTileCenter(hop.B.Tile));
+        foreach (DataHop hop in DataWays.Carrying())
+        {
+            // Radio 0.181.0: a road camera's picture may go by a satellite.
+            WorldObject_PhobosSatellite? up = hop.A.Owner as WorldObject_PhobosSatellite, down = hop.B.Owner as WorldObject_PhobosSatellite;
+            if (up == null && down == null) DrawData(Find.WorldGrid.GetTileCenter(hop.A.Tile), Find.WorldGrid.GetTileCenter(hop.B.Tile));
+            else if (up != null && down != null) GenDraw.DrawWorldLineBetween(up.DrawPos, down.DrawPos, For(Data), 0.45f);
+            else DrawSky(Find.WorldGrid.GetTileCenter(up == null ? hop.A.Tile : hop.B.Tile), (up ?? down)!.DrawPos, mail: false);
+        }
         // Radio 0.179.0: satellite mail going up and coming down, at whichever place it does.
-        foreach ((WorldObject_PhobosSatellite satellite, PlanetTile tile) in SatelliteSky.Carrying()) DrawSky(Find.WorldGrid.GetTileCenter(tile), satellite.DrawPos);
+        foreach ((WorldObject_PhobosSatellite satellite, PlanetTile tile) in SatelliteSky.Carrying()) DrawSky(Find.WorldGrid.GetTileCenter(tile), satellite.DrawPos, mail: true);
         foreach (BackboneLink link in Backbone.All)
         {
             if (link.a.place is not { Destroyed: false } a || link.b.place is not { Destroyed: false } b) continue;
@@ -224,7 +231,7 @@ public sealed class WorldComponent_PhobosBackboneView : WorldComponent
     }
 
     /// <summary>A straight line from a place up to the satellite over it, with a light each way; none while it has gone below the horizon since.</summary>
-    static void DrawSky(Vector3 ground, Vector3 satellite)
+    static void DrawSky(Vector3 ground, Vector3 satellite, bool mail)
     {
         if (Vector3.Dot(satellite - ground, ground) <= 0f) return;
         Vector3 from = ground * 1.001f;
@@ -232,7 +239,7 @@ public sealed class WorldComponent_PhobosBackboneView : WorldComponent
         float at = Time.realtimeSinceStartup / LightSeconds % 1f;
         Light2(at);
         Light2(1f - at);
-        if (Seen.Wants("radio.sky-mail-drawn")) Seen.Note("radio.sky-mail-drawn");
+        if (mail && Seen.Wants("radio.sky-mail-drawn")) Seen.Note("radio.sky-mail-drawn");
 
         void Light2(float t) => GenDraw.DrawWorldLineBetween(Vector3.Lerp(from, satellite, t * (1f - LightShare)), Vector3.Lerp(from, satellite, t * (1f - LightShare) + LightShare), For(Light), 0.9f);
     }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Persistence;
@@ -20,31 +21,41 @@ public enum RoadPictureState
 {
     /// <summary>Nothing hears it well enough for a picture.</summary>
     Weak,
-    /// <summary>A relay does, and no microwave link joins it to a home with a working station.</summary>
+    /// <summary>Something does, and nothing carries the picture on from there to a home with a working station.</summary>
     NoWayOn,
-    /// <summary>A relay does and has a way home, and no data relay to put the picture on it.</summary>
+    /// <summary>There is a way home, and a relay on it has no data relay to put the picture on the air or the microwave links.</summary>
     NoDataRelay,
-    /// <summary>Whatever hears it has too few channels, or too few that calls leave.</summary>
+    /// <summary>There is a way home, and something on it has too few channels, or too few that calls leave.</summary>
     NoRoom,
     Shown,
 }
 
 /// <summary>
-/// How a convoy's road camera gets home, or why it does not. <paramref name="Share"/> is how much of the full picture arrives, 0 to 1;
-/// <paramref name="At"/> what hears the convoy; <paramref name="ShortDb"/> how much more signal a picture would need there.
+/// How a convoy's road camera gets home, or why it does not. <paramref name="Share"/> is how much of the full picture arrives, 0 to 1; <paramref name="Hops"/> its way, the
+/// convoy first; <paramref name="At"/> the place the state speaks of; <paramref name="ShortDb"/> how much more signal a picture would need there;
+/// <paramref name="Needs"/> and <paramref name="Free"/> the channels it would take there and those it has.
 /// </summary>
-public sealed record RoadPicture(RoadPictureState State, double Share, double Bps, RelayNode? From, RelayNode? At, RelayNode? Home, BackboneWay? Way, double ShortDb, int Needs)
+public sealed record RoadPicture(RoadPictureState State, double Share, double Bps, IReadOnlyList<DataHop> Hops, RelayNode? At, double ShortDb, int Needs, int Free)
 {
     public bool Shown => State == RoadPictureState.Shown;
+    /// <summary>The home it arrives at, by the station's end it comes in at.</summary>
+    public RelayNode? Home => Hops.Count == 0 ? null : Hops[Hops.Count - 1].B;
+    /// <summary>The channels it takes at each relay of its way, and at the home's station; none where it crosses by microwave or a ground station's radio.</summary>
+    public IReadOnlyDictionary<RelayNode, int> Takes { get; init; } = new Dictionary<RelayNode, int>();
+    /// <summary>How many microwave links are on its way.</summary>
+    public int Links => Hops.Sum(hop => hop.Beam ? Backbone.Fastest(hop.A, hop.B)?.Hops ?? 0 : 0);
 }
 
 /// <summary>
-/// The road cameras (Radio 0.180.0; docs/development/radio-data-links.md, slice 6 part 2): the camera of a remote control kit, or of a slow-scan console,
-/// sends its moving picture home from the world map. The first hop is weighed in the picture mode a vehicle driven from a station uses, so it needs a
-/// clear signal and two channels: straight to a home station, or to a relay mast or post with a data relay, whose microwave links take it home. It asks
-/// for no channel: it takes what calls leave, as data does, and the convoy's own call goes with it.
-/// <para>Cost: nothing until somebody asks (the window, an ambush, advice by radio); then one link sum for each pair of the convoy's radios with a home
-/// station's antennas and the relays, kept <see cref="KeepTicks"/> ticks. Nothing runs on its own or is saved.</para>
+/// The road cameras (Radio 0.180.0; docs/development/radio-data-links.md, slice 6 part 2 and "More ways home"): the camera of a remote control kit, or of a slow-scan
+/// console, sends its moving picture home from the world map. Every hop by radio is weighed in the picture mode a vehicle driven from a station uses, so each needs a clear
+/// signal and two channels. It goes straight to a home station, or through relays (the owner's card of 4 Dec 2026, "Add both"): masts and posts with a data relay, by
+/// radio or by microwave, and satellites with channels enough (<see cref="PictureWayRule"/>). Where pictures go coarse, half of one goes through a relay with channels for no
+/// more.
+/// <para>While somebody watches it holds the channels it takes (the owner's card, "The picture holds its channels"): a new call may find them gone, and an urgent one, or
+/// orders to a vehicle, pushes it aside. An ambush and advice by radio only look, and hold nothing.</para>
+/// <para>Cost: nothing until somebody asks (the window, an ambush, advice by radio); then one link sum for each pair of the convoy's radios with a home station's antennas
+/// and the relays, and one for each pair of relays and homes that a way could still go by, kept <see cref="KeepTicks"/> ticks. Nothing runs on its own or is saved.</para>
 /// </summary>
 public static class RoadCameras
 {
@@ -73,73 +84,150 @@ public static class RoadCameras
     /// <summary>How a convoy's picture gets home now, or why not. The same for every camera in it: they share its radios.</summary>
     public static RoadPicture Of(VehicleCaravan convoy) => kept.Get(convoy, Search);
 
+    // ---- The way home ----
+
+    /// <summary>Who holds a watched picture's places at relays: there is one window, so one picture at a time.</summary>
+    static readonly object Watcher = new();
+    /// <summary>The convoy and the vehicle somebody watches now, or nobody.</summary>
+    static (VehicleCaravan Convoy, VehiclePawn Vehicle)? watched;
+
+    /// <summary>One hop as it was weighed: the convoy's end that serves it best, what it has to spare as a whole picture, and the microwave way where links join the two.</summary>
+    sealed record Weighed(RelayNode From, double MarginDb, double BeamBps);
+
     static RoadPicture Search(VehicleCaravan convoy)
     {
         RadioRulesDef rules = RadioRulesDef.Current;
-        var none = new RoadPicture(RoadPictureState.Weak, 0, 0, null, null, null, null, double.PositiveInfinity, 0);
+        var none = new RoadPicture(RoadPictureState.Weak, 0, 0, Array.Empty<DataHop>(), null, double.PositiveInfinity, 0, 0);
         if (DefDatabase<ChannelKindDef>.GetNamedSilentFail(RadioNet.PictureKindName)?.Mode is not { } mode) return none;
         List<RelayNode> starts = VehicleVoice.ConvoyNodes(convoy, ConvoyRadio.Mast(convoy)), homes = RelayNodes.HomeEnds();
         if (starts.Count == 0 || homes.Count == 0) return none;
         bool coarse = RadioMod.Settings.dataSpeed == DataSpeedChoice.Shannon;
         double full = PictureRule.FullBps(mode.bandwidthHz, mode.requiredSnrDb, rules.pictureShortfallDb);
-        RoadPicture best = none;
+        int whole = Channels.PerUse(mode.bandwidthHz, rules.channelWidthHz), half = Channels.PerUse(mode.bandwidthHz / 2, rules.channelWidthHz);
 
-        void Try(RelayNode at, bool relay)
+        // The convoy, then the relays, then the homes' antennas. A vehicle's repeater kit passes speech alone.
+        var nodes = new List<RelayNode> { starts[0] };
+        nodes.AddRange(RelayNodes.All().Where(node => node.Owner is IDataRelaySite or ISpaceNode));
+        int firstHome = nodes.Count;
+        nodes.AddRange(homes);
+
+        var weighed = new Dictionary<(int, int), Weighed>();
+        Weighed Weigh(int a, int b)
         {
-            RelayNode? from = null;
-            double margin = double.NegativeInfinity;
-            foreach (RelayNode start in starts)
-            {
-                if (LinkBudgetService.EvaluateWorld(start, at, rules, mode) is not { } link || link.MarginDb <= margin) continue;
-                margin = link.MarginDb;
-                from = start;
-            }
-            if (from == null) return;
-            double served = PictureRule.Served(margin, mode.bandwidthHz, mode.requiredSnrDb, rules.pictureShortfallDb, rules.pictureLeastShare, coarse);
-            int needs = Channels.PerUse(mode.bandwidthHz, relay ? rules.channelWidthHz : DataChannels.WidthHz(at.End.Thing));
-            RelayNode? home = relay ? null : at;
-            BackboneWay? way = null;
-            RoadPictureState state;
-            if (served <= 0) state = RoadPictureState.Weak;
-            else
-            {
-                if (relay)
-                {
-                    // One microwave hop after the other, at the slowest one's speed, to the home it reaches fastest.
-                    foreach (RelayNode end in homes)
-                        if (Backbone.Fastest(at, end) is { } one && one.Worth > (way?.Worth ?? 0)) (way, home) = (one, end);
-                    served = PictureRule.Onward(served, way?.Worth ?? 0, full, rules.pictureLeastShare, coarse);
-                }
-                int free = relay ? at.ChannelsOrRules - RelayNodes.HeldByOthers(at.Owner, convoy) : RadioNet.For((Map)at.Owner).ChannelsOf(at.End.Thing).Free;
-                state = way == null && relay || served <= 0 ? RoadPictureState.NoWayOn
-                    : relay && at.Owner is not IDataRelaySite { CarriesData: true } ? RoadPictureState.NoDataRelay
-                    : free < needs ? RoadPictureState.NoRoom : RoadPictureState.Shown;
-            }
-            double share = state == RoadPictureState.Shown ? served : 0, shortDb = System.Math.Max(0, -margin);
-            // The clearest picture, and straight home before a relay; with none, whatever comes nearest to one.
-            bool better = state != best.State ? state > best.State : state == RoadPictureState.Shown ? share > best.Share + 0.001 : shortDb < best.ShortDb;
-            if (better) best = new RoadPicture(state, share, share * full, from, at, home, way, shortDb, needs);
+            if (a > b) (a, b) = (b, a);
+            if (weighed.TryGetValue((a, b), out Weighed? held)) return held;
+            RelayNode from = nodes[a];
+            double margin = double.NegativeInfinity, beam = a == 0 ? 0 : Backbone.Fastest(nodes[a], nodes[b])?.Worth ?? 0;
+            foreach (RelayNode end in a == 0 ? starts : new List<RelayNode> { nodes[a] })
+                if (beam <= 0 && LinkBudgetService.EvaluateWorld(end, nodes[b], rules, mode) is { } link && link.MarginDb > margin) (margin, from) = (link.MarginDb, end);
+            return weighed[(a, b)] = new Weighed(from, margin, beam);
+        }
+        // Microwave carries it wherever links join the two, as it does a call.
+        PictureHop Hop(int a, int b, bool narrow)
+        {
+            Weighed one = Weigh(a, b);
+            if (one.BeamBps > 0) return new PictureHop(PictureRule.Onward(1, one.BeamBps, full, rules.pictureLeastShare, coarse), 0, 0);
+            double share = narrow ? PictureRule.ServedNarrow(one.MarginDb, mode.bandwidthHz, mode.requiredSnrDb, rules.pictureShortfallDb, rules.pictureLeastShare, coarse)
+                : PictureRule.Served(one.MarginDb, mode.bandwidthHz, mode.requiredSnrDb, rules.pictureShortfallDb, rules.pictureLeastShare, coarse);
+            int takes = narrow ? half : whole;
+            // A ground station's own radio hears a satellite, and the relay's channels are not asked for. A home's station gives a whole use of the kind.
+            return share <= 0 ? PictureHop.None
+                : new PictureHop(share, GroundStations.UsedFor(nodes[a], nodes[b]) != null ? 0 : takes, b >= firstHome ? whole : GroundStations.UsedFor(nodes[b], nodes[a]) != null ? 0 : takes);
         }
 
-        foreach (RelayNode end in homes) Try(end, relay: false);
-        foreach (RelayNode node in RelayNodes.All())
-            if (node.Owner is IDataRelaySite) Try(node, relay: true);
-        return best;
+        VehiclePawn? camera = watched is { } now && now.Convoy == convoy ? now.Vehicle : null;
+        object watcher = camera != null ? Watcher : convoy;
+        var room = new Dictionary<int, int>();
+        int Room(int node)
+        {
+            if (room.TryGetValue(node, out int held)) return held;
+            RelayNode at = nodes[node];
+            if (node < firstHome) return room[node] = RelayNodes.LeftFor(at, watcher, convoy);
+            // Data crossing a station makes way, as it does for a call.
+            RadioNet net = RadioNet.For((Map)at.Owner);
+            StationChannels channels = net.ChannelsOf(at.End.Thing);
+            return room[node] = camera != null && net.HoldsRoadPicture(at.End.Thing, camera) ? whole : channels.Channels - channels.Calls;
+        }
+        bool Sends(int node) => node >= firstHome || nodes[node].Owner is ISpaceNode or IDataRelaySite { CarriesData: true };
+
+        PictureWayRule.Way Best(bool narrow, Func<int, int> free) => PictureWayRule.Best(nodes.Count, firstHome, (a, b) => Hop(a, b, narrow), free, rules.maxRelayHops);
+
+        bool thin = false;
+        PictureWayRule.Way way = Best(false, node => Sends(node) ? Room(node) : 0);
+        if (coarse && way.Share < 0.5 && Best(true, node => Sends(node) ? Room(node) : 0) is { } thinner && thinner.Share > way.Share + PictureWayRule.Better) (way, thin) = (thinner, true);
+        if (way.Found) return Made(RoadPictureState.Shown, way, thin, null);
+
+        // Why not: the nearest to working first. Every hop these ask about has been weighed, or is the one that matters.
+        foreach (bool narrow in coarse ? new[] { true, false } : new[] { false })
+            if (Best(narrow, node => Sends(node) ? int.MaxValue : 0) is { Found: true } crowded) return Made(RoadPictureState.NoRoom, crowded, narrow, (node, needs) => needs > Room(node));
+        if (Best(false, _ => int.MaxValue) is { Found: true } dumb) return Made(RoadPictureState.NoDataRelay, dumb, false, (node, needs) => needs > 0 && !Sends(node));
+        int nearest = -1;
+        for (int i = 1; i < nodes.Count; i++)
+            if (nearest < 0 || Weigh(0, i).MarginDb > Weigh(0, nearest).MarginDb) nearest = i;
+        double margin = Weigh(0, nearest).MarginDb;
+        return double.IsNegativeInfinity(margin) ? none
+            : none with { State = Hop(0, nearest, false).Share > 0 ? RoadPictureState.NoWayOn : RoadPictureState.Weak, At = nodes[nearest], ShortDb = Math.Max(0, -margin) };
+
+        RoadPicture Made(RoadPictureState state, PictureWayRule.Way found, bool narrow, Func<int, int, bool>? culprit)
+        {
+            var hops = new List<DataHop>();
+            var takes = new Dictionary<RelayNode, int>();
+            RelayNode? at = null;
+            int needs = 0, free = 0;
+            for (int i = 1; i < found.Path.Count; i++)
+            {
+                int a = found.Path[i - 1], b = found.Path[i], here = PictureWayRule.ChannelsAt(found.Path, i, (x, y) => Hop(x, y, narrow));
+                Weighed one = Weigh(a, b);
+                double bps = one.BeamBps > 0 ? one.BeamBps : Hop(a, b, narrow).Share * full;
+                hops.Add(new DataHop(a == 0 ? one.From : nodes[a], nodes[b], bps, bps, one.BeamBps > 0));
+                if (here > 0) takes[nodes[b]] = here;
+                if (at == null && culprit?.Invoke(b, here) == true) (at, needs, free) = (nodes[b], here, Room(b));
+            }
+            double share = state == RoadPictureState.Shown ? found.Share : 0;
+            return new RoadPicture(state, share, share * full, hops, at, 0, needs, free) { Takes = takes };
+        }
     }
 
-    /// <summary>Somebody at home watches: the way there is drawn carrying it on the world map until it is looked at again.</summary>
-    public static void Watch(VehicleCaravan convoy, VehiclePawn vehicle, RoadPicture picture)
+    /// <summary>Somebody at home watches: until it is looked at again it holds its channels, and the way there is drawn carrying it on the world map.</summary>
+    public static void Watch(VehicleCaravan convoy, VehiclePawn vehicle, RoadPicture? picture)
     {
-        if (!picture.Shown || picture.From is not { } from || picture.At is not { } at || picture.Home is not { Owner: Map home } end) return;
-        var hops = new List<DataHop> { new(from, at, picture.Bps, picture.Bps, false) };
-        if (picture.Way is { } way) hops.Add(new DataHop(at, end, way.Worth, way.Worth, true));
-        DataWays.Carry(home, convoy, new DataRadioWay(hops), Find.TickManager.TicksGame + KeepTicks + 10);
-        string how = picture.Way == null ? "straight" : "microwave";
+        if (watched is { } before && before.Vehicle != vehicle) StopWatching();
+        if (picture is not { Shown: true, Home: { Owner: Map home } end })
+        {
+            StopWatching();
+            return;
+        }
+        // Held since the look before this one, so the calls have had to do without.
+        if (watched != null && ChannelKindDef.RoadPicture != null && picture.Takes.Count > 0 && Seen.Wants("radio.road-camera-held", vehicle))
+            Seen.Note("radio.road-camera-held", vehicle, string.Join(", ", picture.Takes.Select(one => one.Key.Label + " " + one.Value)), null,
+                new[] { new KeyValuePair<string, double>("channels", picture.Takes.Values.Sum()) });
+        watched = (convoy, vehicle);
+        int until = Find.TickManager.TicksGame + KeepTicks + 10, held = 0;
+        if (ChannelKindDef.RoadPicture is { } kind)
+        {
+            RelayNodes.HoldPicture(Watcher, convoy, kind, picture.Takes.Where(one => one.Key.Owner is not Map).ToDictionary(one => one.Key.Owner, one => one.Value), until);
+            // It comes in at a station only where radio brings it there.
+            if (picture.Takes.ContainsKey(end)) PictureHolds.Hold(vehicle, end.End.Thing, until);
+            else PictureHolds.Release(vehicle);
+            held = picture.Takes.Values.Sum();
+        }
+        DataWays.Carry(home, convoy, new DataRadioWay(picture.Hops), until);
+        int links = picture.Links;
+        string how = picture.Hops.Count == 1 ? "straight" : picture.Hops.Any(hop => hop.B.Owner is ISpaceNode) ? "satellite" : links > 0 ? "microwave" : "radio relays";
         if (Seen.Wants("radio.road-camera", vehicle, how))
-            Seen.Note("radio.road-camera", vehicle, convoy.LabelCap + " at " + at.Label, how, new[]
+            Seen.Note("radio.road-camera", vehicle, convoy.LabelCap + " by " + string.Join(", ", picture.Hops.Select(hop => hop.B.Label)), how, new[]
             {
-                new KeyValuePair<string, double>("share", picture.Share), new KeyValuePair<string, double>("microwaveLinks", picture.Way?.Hops ?? 0),
+                new KeyValuePair<string, double>("share", picture.Share), new KeyValuePair<string, double>("microwaveLinks", links), new KeyValuePair<string, double>("channels", held),
             });
+    }
+
+    /// <summary>The window was closed, or its picture lost: every channel it held is free again.</summary>
+    public static void StopWatching()
+    {
+        if (watched is not { } before) return;
+        watched = null;
+        RelayNodes.LetGo(Watcher);
+        PictureHolds.Release(before.Vehicle);
     }
 
     // ---- In words ----
@@ -148,17 +236,18 @@ public static class RoadCameras
     public static string Line(RoadPicture picture)
     {
         string at = picture.At?.Label ?? "", home = (picture.Home?.Owner as Map)?.Parent.LabelCap ?? "";
-        return (picture.State switch
+        string line = (picture.State switch
         {
-            RoadPictureState.Shown when picture.Way == null => "PhobosRadioRoad_Straight".Translate(at.Named("HOME"), RadioData.Speed(picture.Bps).Named("SPEED")),
-            RoadPictureState.Shown => "PhobosRadioRoad_ByMicrowave".Translate(at.Named("PLACE"), home.Named("HOME"), picture.Way!.Hops.Named("LINKS"),
+            RoadPictureState.Shown when picture.Hops.Count == 1 => "PhobosRadioRoad_Straight".Translate(home.Named("HOME"), RadioData.Speed(picture.Bps).Named("SPEED")),
+            RoadPictureState.Shown => "PhobosRadioRoad_Through".Translate(home.Named("HOME"), picture.Hops.Skip(1).Select(hop => hop.A.Label).ToCommaList(useAnd: true).Named("PLACES"),
                 RadioData.Speed(picture.Bps).Named("SPEED")),
             RoadPictureState.NoWayOn => "PhobosRadioRoad_NoWayOn".Translate(at.Named("PLACE")),
             RoadPictureState.NoDataRelay => "PhobosRadioRoad_NoDataRelay".Translate(at.Named("PLACE")),
-            RoadPictureState.NoRoom => "PhobosRadioRoad_NoRoom".Translate(at.Named("PLACE"), picture.Needs.Named("CHANNELS")),
+            RoadPictureState.NoRoom => "PhobosRadioRoad_NoRoom".Translate(at.Named("PLACE"), picture.Needs.Named("CHANNELS"), picture.Free.Named("FREE")),
             _ => picture.At == null ? "PhobosRadioRoad_NothingHears".Translate()
                 : "PhobosRadioRoad_Weak".Translate(at.Named("PLACE"), Mathf.CeilToInt((float)picture.ShortDb).Named("DB")),
         }).Resolve();
+        return picture is { Shown: true, Links: > 0 and var links } ? line + " " + "PhobosRadioRoad_Links".Translate(links.Named("LINKS")).Resolve() : line;
     }
 
     /// <summary>The button on a convoy with a camera, or null with none.</summary>

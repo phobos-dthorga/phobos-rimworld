@@ -15,6 +15,7 @@ public static class FactionCallText
     public static string Call(FactionDoctorLink link, RimWorld.Planet.PlanetTile from)
     {
         string how = link.Band == null ? ""
+            : link.Way is { Ground: { } ground } far ? "PhobosRadioCall_HowGroundStation".Translate(link.Band.label.Named("BAND"), far.Names.Named("SATELLITES"), ground.Label.Named("PLACE")).Resolve()
             : link.Way is { } way ? "PhobosRadioCall_HowSatellite".Translate(link.Band.label.Named("BAND"), way.Names.Named("SATELLITES")).Resolve()
             : link.Relays > 0
             ? "PhobosRadioCall_HowRelayed".Translate(link.Band.label.Named("BAND"), link.Relays.Named("RELAYS")).Resolve()

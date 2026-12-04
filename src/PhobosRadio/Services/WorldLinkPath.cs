@@ -55,6 +55,8 @@ public sealed class WorldLinkPath
 
     WorldLinkPath(RelayNode a, RelayNode b, RadioRulesDef rules, ModeDef? mode)
     {
+        // Radio 0.181.0: by a ground station's own antenna, where the other end is a satellite.
+        (a, b) = (GroundStations.Facing(a, b), GroundStations.Facing(b, a));
         A = a;
         B = b;
         HeightAMetres = a.End.AntennaHeightMetres + a.SiteMetres;

@@ -20,6 +20,8 @@ public interface IGroundSite : IDishSite
     Thing? PackedSky { get; }
     void AddSky(Thing packed);
     Thing? TakeSky();
+    /// <summary>It as a relay now, or null while it does not work.</summary>
+    RelayNode? Node();
 }
 
 /// <summary>
@@ -28,7 +30,9 @@ public interface IGroundSite : IDishSite
 /// microwave links carry it between there and home. <see cref="SatelliteSky"/> reads what each can do.
 /// <para>The radio: the satellites' own two bands and both data modems, 50 W, a quiet receiver, and it follows a satellite's shift [authored]. It takes what a
 /// station's wide data modem takes, read from that Def. Its power is the site's own solar panel's, a turning mount's too [simplification].</para>
-/// <para>Cost: nothing until asked; then one link budget a site and kind of satellite, once a game hour.</para>
+/// <para>Calls through satellites too, since Radio 0.181.0 (the owner's card of 4 Dec 2026, "Voice calls too"): between such a relay and a satellite a call goes by this
+/// radio and antenna, never by the relay's own (<see cref="Facing"/>), so every search for a way by relays finds them, and far towns are looked for from here as well.</para>
+/// <para>Cost: nothing until asked; then one link budget a site and kind of satellite, once a game hour for mail. A call's hops to satellites cost what they did.</para>
 /// </summary>
 public static class GroundStations
 {
@@ -76,6 +80,32 @@ public static class GroundStations
         return new RelayNode(end, place.Tile, place.LabelCap, place, SiteMetres: RelayNode.SiteOf(place.Tile));
     }
 
+    static readonly Phobos.Framework.Persistence.TickCache<IGroundSite, RelayNode?> ends = new(GenDate.TicksPerHour, 64);
+
+    /// <summary>
+    /// A place as it faces another (Radio 0.181.0): a ground station turns its own radio and antenna to a satellite with a band of theirs, and its relay's to anything else.
+    /// </summary>
+    public static RelayNode Facing(RelayNode node, RelayNode other) => UsedFor(node, other) is { } end ? node with { End = end } : node;
+
+    /// <summary>The ground station's end that a hop from here to there is made by, or null where the relay's own radio makes it.</summary>
+    public static RadioEndpoint? UsedFor(RelayNode node, RelayNode other) =>
+        other.Owner is ISpaceNode && node.Owner is IGroundSite { GroundRadio: true, PackedSky: not null } site && ends.Get(site, EndOf) is { } ground
+            && ground.End.Bands.Any(other.End.Bands.Contains) ? ground.End : null;
+
+    /// <summary>Every ground station that works as a relay now, as its relay.</summary>
+    public static IEnumerable<RelayNode> Relays()
+    {
+        foreach (IGroundSite site in Sites())
+            if (site.Node() is { } node) yield return node;
+    }
+
+    /// <summary>An antenna or a radio was fitted or taken away: what each hears is worked out again.</summary>
+    static void Changed()
+    {
+        ends.Empty();
+        SatelliteSky.ForgetGrounds();
+    }
+
     // ---- What a caravan does ----
 
     static List<Thing> Carried(Caravan caravan) => CaravanInventoryUtility.AllInventoryItems(caravan);
@@ -113,7 +143,7 @@ public static class GroundStations
             one.holdingOwner?.Remove(one);
             site.AddSky(one);
         }
-        SatelliteSky.ForgetGrounds();
+        Changed();
         var place = (WorldObject)site;
         Messages.Message("PhobosRadioGround_Fitted".Translate(place.LabelCap.Named("PLACE"), Line(site).Named("LINE")), place, MessageTypeDefOf.TaskCompletion, historical: false);
         string at = place is WorldObject_PhobosRelayMast ? "mast" : "post";
@@ -125,7 +155,7 @@ public static class GroundStations
         if (site.TakeSky() is not { } packed) return;
         string label = packed.LabelNoCount.CapitalizeFirst();
         CaravanInventoryUtility.GiveThing(caravan, packed);
-        SatelliteSky.ForgetGrounds();
+        Changed();
         Messages.Message("PhobosRadioMw_TakenDown".Translate(label.Named("DISH"), ((WorldObject)site).LabelCap.Named("PLACE")), caravan, MessageTypeDefOf.TaskCompletion, historical: false);
     }
 

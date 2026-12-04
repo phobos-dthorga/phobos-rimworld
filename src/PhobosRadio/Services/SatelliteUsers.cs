@@ -8,7 +8,7 @@ namespace Phobos.Radio.Services;
 
 /// <summary>
 /// Who one satellite of the player's serves now (Radio 0.139.0; docs/development/radio-everywhere.md, RV5; the owner's card of 2 Dec 2026, "Show who
-/// it serves"): each home, convoy and aircraft in touch with it, with what its best radio has to spare, the best first; and its buttons' path to the
+/// it serves"): each home, far ground station, convoy and aircraft in touch with it, with what its best radio has to spare, the best first; and its buttons' path to the
 /// home it hears best. Presentation reads it; it changes nothing and books nothing.
 /// <para>Cost: nothing unless a satellite is selected. Then once in 250 ticks, one link budget for each antenna, convoy's radio and aircraft's radio
 /// beneath it.</para>
@@ -39,6 +39,9 @@ public static class SatelliteUsers
         if (sat.Node() is not { } node) return users;
         foreach (Map map in Find.Maps)
             if (map.IsPlayerHome && Best(FactionDoctors.StationEnds(map), node, home: true) is { } home) users.Add(home);
+        // Radio 0.181.0: and the far ground stations that microwave links join to one.
+        foreach (RelayNode ground in GroundStations.Relays())
+            if (GroundStations.HomeOf((IGroundSite)ground.Owner).Home != null && Best(new[] { ground }, node, home: false) is { } far) users.Add(far);
         foreach (Func<IEnumerable<IReadOnlyList<RelayNode>>> source in sources)
             foreach (IReadOnlyList<RelayNode> place in source())
                 if (Best(place, node, home: false) is { } away) users.Add(away);

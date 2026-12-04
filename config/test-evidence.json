@@ -456,6 +456,12 @@
     }},
     "1199": [{"key": "vehicles.road-watched"}],
     "1200": [{"key": "radio.road-camera-aid"}],
+    "1201": [{"key": "radio.satellite-call", "variant": "ground station"}],
+    "1202": {"parts": {
+      "a picture comes through relays by radio": [{"key": "radio.road-camera", "variant": "radio relays", "expect": {"share": "0.4..1", "channels": "2..10"}}],
+      "a picture comes by satellite": [{"key": "radio.road-camera", "variant": "satellite", "expect": {"share": "0.4..1", "channels": "2..10"}}]
+    }},
+    "1203": [{"key": "radio.road-camera-held", "expect": {"channels": "2..10"}}],
     "1193": [{"key": "radio.faint-home", "expect": {"marginDb": "0..6"}}],
     "1195": [{"key": "radio.urgent-lost", "expect": {"marginDb": "0..14"}}],
     "1182": [{"key": "radio.faint-call", "expect": {"marginDb": "0..6", "words": "0.8..0.96"}}],

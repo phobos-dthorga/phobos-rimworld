@@ -24,6 +24,33 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.181.0] - 2026-12-04 - Draft
+
+Calls by far ground stations, and more ways home for a road camera: the owner's answers to four cards on 0.179.0 and 0.180.0 ("Voice calls too", "Add both", "The picture holds its channels", and nobody needed at the radio for the ambush bonus, which stays as it was).
+Not yet tested in game. No setting is new or changed.
+
+### Added
+
+- **Calls go by a far ground station too.** A relay mast or relay post with a satellite radio and a sky antenna now talks to satellites with those, and the microwave links join it to home. So home can call a far town, or be reached by a convoy, through
+  a satellite that only the ground station hears. The call menu names the place, and a satellite's own pane lists it among those it hears.
+- **A road camera's picture has more ways home.** It may go through relay masts and posts with a data relay by radio, and through satellites, as well as straight home or by microwave: three hops at most, the microwave links between two places counting as one.
+- **On Follows the signal, half the picture goes through a relay that has channels for no more.** A mast has two channels, so it can take in half a picture and send it on by radio.
+
+### Changed
+
+- **While you watch, the picture holds its channels.** It takes them when the window opens and gives them up when it closes. A new call may then find the relay or the station full. Urgent calls, colonists in a fight and orders to vehicles still push the picture
+  aside. With the window shut nothing is held, and the ambush bonus works as before.
+- **A relay that takes the picture in by radio and sends it on by radio needs channels for both**: four for a whole picture, which a relay post has. One that sends it on by microwave needs two, as before.
+- **Data crossing a home station makes way for the picture**, as it does for a call.
+- **A relay's pane says calls and pictures**, where it said calls.
+- **The guide says that hand-helds worn at home use channels too**, which matters to a picture that comes straight home: a base station with its second transceiver has two free only while nobody there is on one. The radio terminal has four.
+
+### For modders
+
+- **A new kind of channel use, PhobosRadio_KindRoadPicture**, order 95: served after the guard net and before colonists talking at home.
+- IGroundSite has a new member, Node(): the place as a relay, or null while it does not work.
+- PictureWayRule finds a picture's way through relays, and needs nothing of the game.
+
 ## [0.180.1] - 2026-12-04 - Draft
 
 Own pictures for the road camera, data relays, the slow-scan console and letters. Not yet seen in game. No setting is new or changed.

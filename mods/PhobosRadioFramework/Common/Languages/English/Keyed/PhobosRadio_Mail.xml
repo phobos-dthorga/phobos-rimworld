@@ -126,7 +126,7 @@
 
   <!-- Far ground stations (Radio 0.179.0; docs/development/radio-data-links.md, DL24) -->
   <PhobosRadioGround_Fit>Set up ground station</PhobosRadioGround_Fit>
-  <PhobosRadioGround_FitDesc>Make {PLACE} a ground station for mail satellites: one of the caravan's packed sky antennas, a tracking beam or a satellite dish, and a satellite radio. Satellites then take mail up and bring it down there as well as at home, on that place's own passes and far from your machines' noise. Microwave links must join it to a home, and the mail goes between them by those.\n\n{COST}</PhobosRadioGround_FitDesc>
+  <PhobosRadioGround_FitDesc>Make {PLACE} a ground station for satellites: one of the caravan's packed sky antennas, a tracking beam or a satellite dish, and a satellite radio. Satellites then take mail up and bring it down there as well as at home, and calls go through them from there, on that place's own passes and far from your machines' noise. Microwave links must join it to a home, and mail and calls go between them by those.\n\n{COST}</PhobosRadioGround_FitDesc>
   <PhobosRadioGround_FitCost>The radio takes {COST} from what the caravan carries, and stays here.</PhobosRadioGround_FitCost>
   <PhobosRadioGround_FitHasRadio>Its radio is here already, so it only needs an antenna.</PhobosRadioGround_FitHasRadio>
   <PhobosRadioGround_NoAntenna>This caravan carries no packed antenna that looks up. Uninstall a sky antenna, a tracking beam or a satellite dish at home and bring it.</PhobosRadioGround_NoAntenna>
@@ -138,7 +138,7 @@
   <PhobosRadioGround_LineNoAntenna>Ground station: needs a sky antenna, which a caravan can bring.</PhobosRadioGround_LineNoAntenna>
   <PhobosRadioGround_LineNoRadio>Holds a {ANTENNA}. A caravan here can fit a satellite radio and make it a ground station.</PhobosRadioGround_LineNoRadio>
   <PhobosRadioGround_LineNoWay>Ground station ({ANTENNA}): no microwave link joins it to a home, so it carries nothing yet.</PhobosRadioGround_LineNoWay>
-  <PhobosRadioGround_LineWorks>Ground station ({ANTENNA}): passes satellite mail on to and from {HOME} at up to {SPEED}.</PhobosRadioGround_LineWorks>
+  <PhobosRadioGround_LineWorks>Ground station ({ANTENNA}): passes satellite mail, and calls through satellites, on to and from {HOME} at up to {SPEED}.</PhobosRadioGround_LineWorks>
   <PhobosRadioGround_WhyNoWay>No microwave link joins this place to a home.</PhobosRadioGround_WhyNoWay>
   <PhobosRadioGround_WhyWeak>The antenna there is too weak for this satellite, or has none of its bands. A tracking beam or a satellite dish hears much better.</PhobosRadioGround_WhyWeak>
   <PhobosRadioGround_NoteOn>A ground station. Its mail goes on to and from {HOME} by microwave, at up to {SPEED}.</PhobosRadioGround_NoteOn>
