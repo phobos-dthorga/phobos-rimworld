@@ -83,6 +83,8 @@ public class ITab_RadioHfBands : StationTab
                 // Radio 0.202.0: a radar that is heard on these bands, and whose it is.
                 y = RadarNoiseView.Panel(station, page.Bands, width, y);
                 y = Day(station.Map, page, width, y);
+                // Radio 0.205.0: what a radar hears of the same bands today.
+                y = RadarBandsView.Panel(station.Map, width, y);
             }
             if (page.Works) y = Heard(page, width, y, scroll.y, scroll.y + outer.height);
             viewHeight = y + 10f;

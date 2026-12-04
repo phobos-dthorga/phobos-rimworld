@@ -161,7 +161,8 @@ public class Dialog_RadarScope : Window
         {
             Rect line = new(rect.x, y, rect.width, 20f);
             Text.Font = GameFont.Tiny;
-            Widgets.Label(line, OverHorizonLine(sent).Truncate(line.width));
+            Widgets.Label(line, OverHorizonLine(sent).Truncate(line.width - 22f));
+            if (sent.Reaches) RadarJobView.Small(new Rect(line.xMax - 20f, line.y, 18f, 18f), sent.Receiver);
             Text.Font = GameFont.Small;
             TooltipHandler.TipRegion(line, () => OverHorizonLine(sent) + "\n\n" + OverHorizon.NextStep(sent.Receiver), 61740198 + sent.Receiver.ID);
             y += 20f;
@@ -221,6 +222,7 @@ public class Dialog_RadarScope : Window
     /// <summary>How an over-the-horizon radar's picture stands, in a line.</summary>
     private static string OverHorizonLine(OverHorizonPicture sent) => (sent.LossDb == null ? "PhobosRadarSite_ScopeSilent".Translate(sent.Receiver.LabelCap.Named("SITE"))
         : sent.By == RadarWayHome.None ? "PhobosRadarSite_ScopeNoWay".Translate(sent.Receiver.LabelCap.Named("SITE"))
+        : !sent.Receiver.Does(RadarJob.Air) ? (sent.Receiver.ChangingTicks > 0 ? "PhobosRadarJob_ScopeChanging" : "PhobosRadarJob_ScopeBands").Translate(sent.Receiver.LabelCap.Named("SITE"))
         : OverHorizon.Reach(sent.Receiver, OverHorizon.AirlinerSquareMetres).Km <= 0f ? "PhobosRadarSite_ScopeBlind".Translate(sent.Receiver.LabelCap.Named("SITE"))
         : Minutes(sent.RefreshTicks) > 0 ? "PhobosRadarSite_ScopeEvery".Translate(sent.Receiver.LabelCap.Named("SITE"), Minutes(sent.RefreshTicks).Named("MINUTES"))
         : "PhobosRadarSite_ScopeLive".Translate(sent.Receiver.LabelCap.Named("SITE"))).Resolve();

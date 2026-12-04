@@ -115,4 +115,37 @@
   <PhobosRadarNoise_AnswerThanksTip>Nothing else comes of it. The noise stops when a caravan services the sender, or when people stay there.</PhobosRadarNoise_AnswerThanksTip>
   <PhobosRadio_SettingRadarNoiseOnHf>Over-the-horizon radar fills HF with noise</PhobosRadio_SettingRadarNoiseOnHf>
   <PhobosRadio_SettingRadarNoiseOnHfDesc>On by default. An over-the-horizon radar of yours has a switch: on clear channels it sees a little less and only HF sets near it hear it; on any frequency it sees its best, and makes far calls and mail by HF harder on the bands it uses, for others and for you. They may write to complain. Where its masts can wear, a worn one spreads over more bands. Off: nobody ever hears it, there is no switch, and it always sees its best.</PhobosRadio_SettingRadarNoiseOnHfDesc>
+
+  <!-- Its job, one at a time (Radio 0.205.0). -->
+  <PhobosRadarJob_Button>Radar's job: {JOB}</PhobosRadarJob_Button>
+  <PhobosRadarJob_ButtonDesc>It watches one thing at a time, until it is told otherwise.</PhobosRadarJob_ButtonDesc>
+  <PhobosRadarJob_Air>the air</PhobosRadarJob_Air>
+  <PhobosRadarJob_Bands>the HF bands</PhobosRadarJob_Bands>
+  <PhobosRadarJob_AirTip>It sees aircraft, drop pods and shuttles far off, and warns of drop and air raids up to a day ahead.\n\nA change of job takes {TIME}, in which it watches nothing.</PhobosRadarJob_AirTip>
+  <PhobosRadarJob_BandsTip>It listens to the sky that HF is bent by. The HF bands tab of your HF stations then shows which bands are truly open to whom, for how long yet, and when the others open. Your own HF on those ways keeps to the clearest channel, and is {DB} dB better.\n\nMeanwhile nothing watches the air for you out there: no far aircraft, and no early warning of raids. A change of job takes {TIME}, in which it watches nothing.</PhobosRadarJob_BandsTip>
+  <PhobosRadarJob_ForHours>{JOB}, for {HOURS} hours, then back to the air</PhobosRadarJob_ForHours>
+  <PhobosRadarJob_Already>{JOB} (now)</PhobosRadarJob_Already>
+  <PhobosRadarJob_NobodyReachesIt>Nobody is there to change it, and no home of yours reaches it by radio.</PhobosRadarJob_NobodyReachesIt>
+  <PhobosRadarJob_Changing>Changing over to {JOB}: {TIME} to go. It watches nothing until then.</PhobosRadarJob_Changing>
+  <PhobosRadarJob_ListensToBands>Looks {SIDE}, and listens to the HF bands. It does not watch for aircraft or raids.</PhobosRadarJob_ListensToBands>
+  <PhobosRadarJob_AirAgain>Back to the air in {TIME}.</PhobosRadarJob_AirAgain>
+  <PhobosRadarJob_Log>The {SITE} was given another job: {JOB}.</PhobosRadarJob_Log>
+  <PhobosRadarJob_ScopeBands>{SITE}: on the HF bands, not the air</PhobosRadarJob_ScopeBands>
+  <PhobosRadarJob_ScopeChanging>{SITE}: changing its job, sees nothing</PhobosRadarJob_ScopeChanging>
+  <PhobosRadarJob_ConsoleInspect>Over the horizon, but not watching the air: {COUNT}.</PhobosRadarJob_ConsoleInspect>
+
+  <!-- The HF bands as they truly are (Radio 0.205.0). -->
+  <PhobosRadarBands_Title>The true sky, by radar</PhobosRadarBands_Title>
+  <PhobosRadarBands_Count>open to {OPEN} of {ALL}</PhobosRadarBands_Count>
+  <PhobosRadarBands_WatchesAir>Your radar over the horizon watches the air. Put on the HF bands, it would show here which of them are truly open today, and to whom.</PhobosRadarBands_WatchesAir>
+  <PhobosRadarBands_None>Nobody with HF lies where the way there goes through the sky it listens to.</PhobosRadarBands_None>
+  <PhobosRadarBands_Key>Today as it is, not a chance. Filled: speech gets through now. Outlined: only Morse. The number: for how many hours yet. A grey +: opens in so many hours. Only ways through the sky the radar listens to are here; on those, your HF is {DB} dB better. A solar flare cannot be known beforehand.</PhobosRadarBands_Key>
+  <PhobosRadarBands_TipTitle>{BAND} to {PLACE}</PhobosRadarBands_TipTitle>
+  <PhobosRadarBands_TipSpeech>Open now, for speech.</PhobosRadarBands_TipSpeech>
+  <PhobosRadarBands_TipMorse>Open now, for Morse only.</PhobosRadarBands_TipMorse>
+  <PhobosRadarBands_TipLeft>It shuts in about {TIME}.</PhobosRadarBands_TipLeft>
+  <PhobosRadarBands_TipToTheEnd>It stays open for the next {TIME} at least.</PhobosRadarBands_TipToTheEnd>
+  <PhobosRadarBands_TipOpensSpeech>Shut now. It opens in about {TIME}, for speech.</PhobosRadarBands_TipOpensSpeech>
+  <PhobosRadarBands_TipOpensMorse>Shut now. It opens in about {TIME}, for Morse only.</PhobosRadarBands_TipOpensMorse>
+  <PhobosRadarBands_TipShut>Shut, and it stays so for the next {TIME}.</PhobosRadarBands_TipShut>
 </LanguageData>

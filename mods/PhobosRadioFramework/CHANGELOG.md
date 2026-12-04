@@ -33,6 +33,20 @@ The radar sites take power from a line. Needs D'thorga Framework 0.455.0. Not ye
 - **A power line from home can run the over-the-horizon radar's two sites.** Each takes what its own generators leave it short of its best, so the generators can go home again. The site says how much comes by the line.
 - **A town your radio reaches can be talked to about power and about a line near it**, with nobody sent there.
 
+## [0.205.0] - 2026-12-05 - Draft
+
+The over-the-horizon radar can listen to the HF bands instead of watching the air: slice 4 of 5, on the owner's word. Figures are authored. Not yet tested in game (rows 1705 to 1713). **No setting is new or changed.**
+
+### Added
+
+- **The radar's job, one at a time: the air, or the HF bands.** It is given at the receiver, at a radar console, on the radar scope or on the HF bands tab. A change takes an hour. **The HF bands for 3 or 6 hours** lets it go back to the air by itself.
+- **The true sky, by radar, on the HF bands tab**: for your own places and the towns with HF, each band as it is today, where the forecast gives only chances. Open now for speech or for Morse, for how many hours yet, or in how many it opens, 12 hours ahead. It tells of the places whose way from home goes through the sky the radar looks at.
+- **Your HF through that sky is 3 dB better**, calls, mail and data alike: the radar hears which channel is the clearest.
+- **On the world map**, with the receiver selected: the sky it listens to, and a line from home to each place open now, in the colour of the band to call on.
+
+### Changed
+
+- **While it is on the HF bands the radar sees no aircraft and warns of no raids.** The console, the scope and the receiver say so. One that is already built stays on the air until you choose.
 ## [0.204.0] - 2026-12-05 - Draft
 
 What other factions send can be asked for by radio. It needs D'thorga Framework 0.453.0. Not yet tested in game (rows 731 and 1621 to 1625 of the test pass). **No setting is new or changed.**

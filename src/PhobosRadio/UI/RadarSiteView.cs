@@ -147,7 +147,8 @@ public class WorldComponent_PhobosRadarSiteView : WorldComponent
         switch (Find.WorldSelector.FirstSelectedObject)
         {
             case WorldObject_PhobosRadarSite site:
-                if (site.Role == RadarSiteRole.Receiver) Watched(site.Tile, site.Facing);
+                if (site.Role == RadarSiteRole.Receiver && site.Does(RadarJob.Bands)) RadarBandsView.OnWorld(site);
+                else if (site.Role == RadarSiteRole.Receiver) Watched(site.Tile, site.Facing);
                 if (!OverHorizon.HasPartner(site)) Between(site.Tile);
                 break;
             case MapParent { HasMap: true } home when home.Map.IsPlayerHome && home.Map.GetComponent<MapComponent_PhobosRadar>() is { } picture:
@@ -175,11 +176,17 @@ public class WorldComponent_PhobosRadarSiteView : WorldComponent
     static void Watched(PlanetTile tile, float facing)
     {
         var rules = OverHorizonRulesDef.Current;
+        Sector(tile, facing, rules.nearestKm, rules.farthestKm, Line(ref watched, new Color(0.35f, 1f, 0.45f, 0.7f)));
+    }
+
+    /// <summary>A quarter of the planet's face from a place: its two sides, and its near and far edge.</summary>
+    internal static void Sector(PlanetTile tile, float facing, float nearKm, float farKm, Material line)
+    {
+        var rules = OverHorizonRulesDef.Current;
         Vector3 from = Find.WorldGrid.GetTileCenter(tile);
-        Material line = Line(ref watched, new Color(0.35f, 1f, 0.45f, 0.7f));
         float left = facing - rules.quarterDegrees / 2f, right = facing + rules.quarterDegrees / 2f;
-        foreach (float side in new[] { left, right }) WorldArcs.Arc(OverHorizon.PointAt(from, side, rules.nearestKm), OverHorizon.PointAt(from, side, rules.farthestKm), line, 0.8f);
-        foreach (float km in new[] { rules.nearestKm, rules.farthestKm })
+        foreach (float side in new[] { left, right }) WorldArcs.Arc(OverHorizon.PointAt(from, side, nearKm), OverHorizon.PointAt(from, side, farKm), line, 0.8f);
+        foreach (float km in new[] { nearKm, farKm })
         {
             const int Pieces = 18;
             Vector3 last = OverHorizon.PointAt(from, left, km);

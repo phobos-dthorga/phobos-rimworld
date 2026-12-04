@@ -100,6 +100,11 @@ public static class HfForecast
             SpeechLines.LeastDb(speech, rules), SpeechLines.LeastDb(morse, rules));
     }
 
+    /// <summary>What a band carries between two tiles now, by today's own roll and between two plain stations, with a flare's blackout.</summary>
+    internal static HfCarry CarryNow(BandDef band, PlanetTile a, PlanetTile b, double km) =>
+        HfService.SkywaveDb(band, a, b, km, HfCarryRule.HeightMetres, HfCarryRule.HeightMetres, true, true) is { } loss
+            ? Carry(loss, hz => HfService.NoiseDbm(band, a, hz) ?? double.PositiveInfinity) : HfCarry.None;
+
     /// <summary>
     /// What a band carries between two tiles at another time (Radio 0.191.0: a week of openings by mail), by that day's own roll and between two plain stations; and how far over the
     /// sky's noise it comes, in dB, to tell two bands apart. No flare is in it: that is asked only of the present.
@@ -223,8 +228,7 @@ public static class HfForecast
             var open = new List<string>();
             foreach (var (settlement, km) in places)
             {
-                if (HfService.SkywaveDb(band, map.Tile, settlement.Tile, km, HfCarryRule.HeightMetres, HfCarryRule.HeightMetres, true, true) is not { } loss
-                    || Carry(loss, hz => HfService.NoiseDbm(band, map.Tile, hz) ?? double.PositiveInfinity) == HfCarry.None) continue;
+                if (CarryNow(band, map.Tile, settlement.Tile, km) == HfCarry.None) continue;
                 open.Add(settlement.LabelCap);
                 if (open.Count >= HeardNowMost) break;
             }

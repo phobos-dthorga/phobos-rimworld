@@ -601,7 +601,7 @@ vehicle](../vehicle-systems-modding.md#a-fitting-for-your-own-vehicle) and [Part
 
 Two kinds of place on the world map, founded by a caravan. Everything is in XML; [the design](../development/radio-over-the-horizon.md) says where the figures come from.
 
-- **`Phobos.Radio.OverHorizonRulesDef`** (one, `PhobosRadio_OverHorizonRules`): power and gains in dB, the nearest and farthest kilometres, the width of its quarter, how far apart the halves stand, the longest warning in hours; and from 0.202.0 its noise on HF in dB (`noiseInViewDb`, `noiseElsewhereDb`, `noiseNearDb`, `noiseNearTiles`), how often towns write or send dots back (`complaintDays`, `dotsDays`, 0 for never), `movesOffChance` and `movedOffHours`.
+- **`Phobos.Radio.OverHorizonRulesDef`** (one, `PhobosRadio_OverHorizonRules`): power and gains in dB, the nearest and farthest kilometres, the width of its quarter, how far apart the halves stand, the longest warning in hours; and from 0.202.0 its noise on HF in dB (`noiseInViewDb`, `noiseElsewhereDb`, `noiseNearDb`, `noiseNearTiles`), how often towns write or send dots back (`complaintDays`, `dotsDays`, 0 for never), `movesOffChance` and `movedOffHours`. From 0.205.0 its jobs: `jobChangeHours`, and for the HF bands `clearChannelDb`, `bandsHoursAhead` and `bandsMostPlaces`.
 - **`Phobos.Radio.PhobosRadarSiteExtension`** on a `WorldObjectDef` whose class is `Phobos.Radio.Services.WorldObject_PhobosRadarSite`. A third kind of site, or another author's, needs only this:
 
 | Field | What it is |
@@ -632,7 +632,7 @@ finish what every round by road or by voice is doing now. From 0.171.0 also: hav
 town that waits for the colony tire of it (once to ask, once more to close the file), and have notes disagree whenever they can. From 0.176.0
 also: have the research net now, where a town asks for somebody to work with if one could.
 From 0.200.0 also: **Over-the-horizon radar: both sites behind this home** (finished, with full power, looking at the nearest enemy town). With dev mode on a site has buttons of its own: finish this stage, full power, a drop
-raid from there, and raiders find it. From 0.202.0 a sender also has: worn to 50% or 20%, somebody writes of its noise, and dots sent back.
+raid from there, and raiders find it. From 0.202.0 a sender also has: worn to 50% or 20%, somebody writes of its noise, and dots sent back. From 0.205.0 a receiver that changes its job also has: job changed now.
 
 ## Rebuilding
 

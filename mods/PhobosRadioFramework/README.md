@@ -175,6 +175,7 @@ figures are here.
   **It sees nothing nearer than 17 tiles**, so it watches over a home best from behind it ([the guide](../../docs/player-guide/radio.md#seeing-over-the-horizon-from-02000)).
   A [power line](../../docs/player-guide/power-lines.md) from home can run its sites.
   **Its noise (0.202.0)**: let it send on any frequency and it sees its best, while HF buzzes with it far away. Friends complain, some send dots back, and rust makes it worse.
+  **Its job (0.205.0)**: the air, or the HF bands. On the bands it shows which are truly open today, to whom and for how long, and your HF there is 3 dB better; **meanwhile it warns of no raids**.
 - **The far future (0.194.0)**, behind spacer research: a ring of antennas that beams at everyone, coils that lose nothing, a cooled preamplifier, microwave links on light, and **a small machine mind that keeps the radio watch while everyone sleeps**.
   What stands at an antenna takes its power up the coax. **Light stops in rain, snow, fog and smoke**, and the link falls back by itself ([the guide](../../docs/player-guide/radio.md#radio-watch-and-standing-orders-from-0730)).
 - **Radar upgrades (0.192.0)**: a camera and hopping against jammers, a rack of missiles beside each launcher, a bell on the radar console, and **passive radar**, which sees a raid coming by a town's broadcast with no radar at all.

@@ -1248,6 +1248,25 @@ colony's heart.
 
 **With Vanilla Outposts Expanded: Power Grid**, an outpost of it that feeds no home gives its power to a site its towers reach.
 
+#### Its job: the air, or the HF bands (from 0.205.0)
+
+**The radar does one thing at a time.** Use **Radar's job** at the receiver, at a radar console, or beside its line on the radar scope. Not yet tested in game.
+
+| Job | What you get | What you give up |
+| --- | --- | --- |
+| **The air** (as it starts) | Far aircraft, pods and shuttles, and raids by air up to a day ahead | |
+| **The HF bands** | The true HF sky of today, and HF that is 3 dB better through it | **No far aircraft and no early raid warnings.** Ordinary radars go on as ever |
+
+- **A change takes an hour**, in which it watches nothing.
+- **Give it the bands for 3 or 6 hours** and it goes back to the air by itself. That is the safe way to have a look before an evening of calls.
+- **Look at the HF bands tab** of an HF station at home, under the day's forecast: **The true sky, by radar**. The home needs a working radar console, as for the radar's picture.
+    - A row for each place and a box for each band. **Filled: speech gets through now. Outlined: only Morse.**
+    - **The number is for how many hours yet.** A grey **+3** says that it opens in three hours.
+- **The forecast above it gives chances. This is today as it is**, for 12 hours ahead. Only a solar flare can spoil it.
+- **Only some places are there**: those where the way from home goes through the sky that the radar looks at, about halfway. Select the receiver on the world map to see that sky in blue, and a line from home to everybody open now in the colour of the best band.
+- **Your own HF on those ways is 3 dB better**: calls, mail and data, as the radar hears which channel is the clearest.
+- **If the radar sends on any frequency, its own noise is still there**, whatever its job. For the quietest bands, turn that off too.
+
 #### Its noise on HF (from 0.202.0)
 
 **The radar sends where HF radio lives, so you choose who pays for what it sees.** Select the sender or the receiver and use **Any frequency**. Not yet tested in game.
