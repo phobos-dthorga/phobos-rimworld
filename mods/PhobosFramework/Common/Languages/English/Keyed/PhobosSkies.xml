@@ -7,6 +7,9 @@
   <PhobosFramework_SettingFriendlyFire>Air defences sometimes fire at friends by mistake</PhobosFramework_SettingFriendlyFire>
   <PhobosFramework_SettingFriendlyFireDesc>Factions that are no enemy of a flight have a small chance of shooting at it all the same.</PhobosFramework_SettingFriendlyFireDesc>
 
+  <PhobosFramework_SettingCrashEnemies>Enemies may go after those who came down</PhobosFramework_SettingCrashEnemies>
+  <PhobosFramework_SettingCrashEnemiesDesc>When help on its way to you is shot down, you can go to where it fell. With this on, whoever shot it down sometimes sends people there too, some hours after you arrive. You are told as you get there. The storyteller decides how often, and it is seldom after losses.</PhobosFramework_SettingCrashEnemiesDesc>
+
   <PhobosSky_SiteAtTown>{FACTION}'s {SITE} at {PLACE}</PhobosSky_SiteAtTown>
   <PhobosSky_SiteAlone>{FACTION}'s {SITE} {PLACE}</PhobosSky_SiteAlone>
   <PhobosSky_Learnt>You have found {SITE}.</PhobosSky_Learnt>
@@ -15,4 +18,16 @@
   <PhobosSky_StationInspectDown>Its radar is destroyed, and {FACTION}'s missiles here are no longer warned.</PhobosSky_StationInspectDown>
   <PhobosSky_StationDownLabel>Radar station destroyed</PhobosSky_StationDownLabel>
   <PhobosSky_StationDown>{FACTION}'s radar is destroyed. Their missiles within {DISTANCE} of here are no longer warned by it: they reach less far and miss more often.\n\nThey will put up another somewhere else in about {TIME}.</PhobosSky_StationDown>
+
+  <!-- Where a flight came down (0.459.0). {PERSON} and {PEOPLE} are names, {FACTION} whose people they are, {PLACE} "near Harrow". -->
+  <PhobosSky_CrashInvite>You can go to where it came down, if you are quick. Somebody may have lived through it, and some of what it carried may still be good. {FACTION}'s own people need about {TIME} to get there.</PhobosSky_CrashInvite>
+  <PhobosSky_CrashInviteHome>You can go to where it came down, if you are quick: somebody may have lived through it. {FACTION}'s own people need about {TIME} to get there.</PhobosSky_CrashInviteHome>
+  <PhobosSky_CrashNowhere>It came down where nobody could go.</PhobosSky_CrashNowhere>
+  <PhobosSky_CrashArrived>The flight lies in pieces. Those of {FACTION}'s people who lived through it cannot walk.\n\nDraft somebody who can treat them, and right-click one to do it. Or have somebody carry them to the edge of the map, where their own people will take them over, or put them on a vehicle's stretcher rack. Each one you save will be remembered.</PhobosSky_CrashArrived>
+  <PhobosSky_CrashHunted>You are not the only ones who saw it fall. {ENEMY} are on their way here, and will come within hours.</PhobosSky_CrashHunted>
+  <PhobosSky_CrashSafe>{PERSON} will live, thanks to you. {FACTION} will fetch them.</PhobosSky_CrashSafe>
+  <PhobosSky_CrashDied>{PERSON} of {FACTION} has died.</PhobosSky_CrashDied>
+  <PhobosSky_CrashLeft>{FACTION}'s own people found {PEOPLE} after you left.</PhobosSky_CrashLeft>
+  <PhobosSky_CrashOver>{FACTION}'s own people have fetched those who came down {PLACE}.</PhobosSky_CrashOver>
+  <PhobosSky_CarryOut>Carry {PERSON} to the edge, for their own people</PhobosSky_CarryOut>
 </LanguageData>

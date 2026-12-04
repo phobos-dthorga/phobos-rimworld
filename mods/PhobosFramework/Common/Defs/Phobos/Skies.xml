@@ -165,4 +165,51 @@
       <li Class="Phobos.Framework.Skies.CompProperties_PhobosWatchRadar"/>
     </comps>
   </ThingDef>
+
+  <!-- Where a flight came down (Framework 0.459.0, FD21). CrashSites.Make puts one on the world map. -->
+  <WorldObjectDef ParentName="Site">
+    <defName>PhobosSky_CrashSite</defName>
+    <label>crash site</label>
+    <worldObjectClass>Phobos.Framework.Skies.WorldObject_PhobosCrashSite</worldObjectClass>
+  </WorldObjectDef>
+
+  <SitePartDef>
+    <defName>PhobosSky_CrashPart</defName>
+    <label>crash site</label>
+    <description>A flight came down here. Somebody may have lived through it, and some of what it carried may still be good.</description>
+    <workerClass>Phobos.Framework.Skies.SitePartWorker_PhobosCrash</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>Phobos/Framework/World/CrashSite</expandingIconTexture>
+    <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
+    <showFactionInInspectString>true</showFactionInInspectString>
+    <requiresFaction>true</requiresFaction>
+    <approachOrderString>Go to the {0}</approachOrderString>
+    <approachingReportString>Going to the {0}.</approachingReportString>
+    <arrivedLetter>You have reached the crash site.</arrivedLetter>
+    <arrivedLetterDef>NeutralEvent</arrivedLetterDef>
+    <disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>PhobosSky_Crash</defName>
+    <linkWithSite>PhobosSky_CrashPart</linkWithSite>
+    <order>1600</order>
+    <genStep Class="Phobos.Framework.Skies.GenStep_PhobosCrash">
+      <count>1</count>
+      <nearMapCenter>true</nearMapCenter>
+    </genStep>
+  </GenStepDef>
+
+  <JobDef>
+    <defName>PhobosSky_CarryOut</defName>
+    <driverClass>Phobos.Framework.Skies.JobDriver_PhobosCarryOut</driverClass>
+    <reportString>carrying TargetA to the edge of the map.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <HistoryEventDef>
+    <defName>PhobosSky_Rescued</defName>
+    <label>rescued their people from a crash</label>
+  </HistoryEventDef>
 </Defs>

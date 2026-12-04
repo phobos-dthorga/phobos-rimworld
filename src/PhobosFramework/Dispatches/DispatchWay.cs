@@ -44,6 +44,9 @@ public sealed class DispatchWay : IExposable
 
     public bool Knew => knew;
 
+    /// <summary>The storyteller's share of the danger, as it was when they were asked.</summary>
+    public float StoryShare => share;
+
     /// <summary>Whether they are on their way home from this one.</summary>
     public bool GoingHome => homeAt >= 0;
 

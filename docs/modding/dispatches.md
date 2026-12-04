@@ -132,6 +132,7 @@ for it. It happens only where the player has turned it on. The types are in `Pho
 | `PhobosSkySiteDef` | **A kind of air defence, with no code**: `missileTiles`, `radarTiles`, `hitChance`, the tech levels, and either `townSizes` with `townChance`, or `townsForOne` for stations on their own. `warnsTiles` helps its side's missiles |
 | `PhobosSkyDangerDef` with a `SkyDanger` worker | A danger of your own (a storm, a blockade, a dragon): `Along(way)` gives a `SkyThreat` for each that the way passes, with its chance. `way.TilesFrom(tile, out share)` is how near it passes |
 | `Skies.Along(way, share)`, `Skies.Chance`, `Skies.Fly`, `Skies.Round` | For a flight of yours: what threatens it, the chance, flying it once, and the safest way round |
+| `CrashSites.Make(new CrashNews(faction, tile, people, goods))` (0.459.0) | Puts a crash site on the world map, with people to save and goods to find, or gives null over open sea. `ShotBy` is who may send people after them. You tell the player of it |
 | `StoryMercy.Share()` and `StoryMercy.Note()` (`Phobos.Framework.Incidents`) | The storyteller's say. Multiply any chance of trouble that is not an incident by the first; tell the second when it came to the player |
 
 A missile of your own at cities, whole:

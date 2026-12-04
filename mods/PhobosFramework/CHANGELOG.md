@@ -20,6 +20,20 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.459.0] - 2026-12-05 - Draft
+
+A crash site to go to, where a helper was shot down: the second of three steps. Every figure is authored by the agent, for the owner to revise. Not yet tested in game (rows 1762 to 1768 of the test pass). **One setting is new, off to start**, on the General page under **Flights over the world map**, shown once **Help from other factions can be shot down on its way** is on: **Enemies may go after those who came down**.
+
+### Added
+
+- **You can be the one who comes.** Where a helper's flight came down on land, a crash site stands on the world map for about 4 days. One or two people lie there, hurt, with part of what you had asked for.
+- **Each one you save is worth 10 goodwill**, or a favour with D'thorga Radio Framework. Treat their wounds where they lie, have somebody carry them to the edge of the map, or drive off with them on a vehicle's stretcher rack. Their own people do the rest.
+- **Enemies may go there too**, with the new setting on: whoever fired sometimes sends people, some hours after you arrive. You are told as you get there, and the storyteller keeps it seldom after losses.
+
+### For modders
+
+- **Any flight may end in a crash site**: CrashSites.Make takes whose it was, where, how many people and what goods.
+
 ## [0.458.0] - 2026-12-05 - Draft
 
 Help from other factions can be shot down on its way, on the owner's word ("Go ahead and build FD20 to FD24"): the first of three steps. Every reach, chance and time is authored by the agent, for the owner to revise. Not yet tested in game (rows 1751 to 1761 of the test pass). **Two settings are new, both off to start**, on the General page under **Flights over the world map**: **Help from other factions can be shot down on its way**, and under it **Air defences sometimes fire at friends by mistake**. With both off nothing changes.

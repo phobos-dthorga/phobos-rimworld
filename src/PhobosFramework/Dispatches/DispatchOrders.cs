@@ -223,7 +223,12 @@ public sealed class GameComponent_PhobosDispatches : GameComponent
             order.receiver.TryAffectGoodwillWith(order.sender, -loss, canSendMessage: false, canSendHostilityLetter: true);
             text += "\n\n" + "PhobosDispatch_LostBlame".Translate(loss.Named("GOODWILL")).Resolve();
         }
-        Find.LetterStack.ReceiveLetter("PhobosDispatch_LostLabel".Translate(), text, LetterDefOf.NegativeEvent, new LookTargets(new GlobalTargetInfo(tile)), order.sender);
+        // Those who come with parts are one or two; a mechanic has gone home with a pilot.
+        WorldObject_PhobosCrashSite? crash = CrashSites.Make(new CrashNews(order.sender, tile, order.visit != null ? 2 : Rand.RangeInclusive(1, 2), homeward ? null : order.goods,
+            homeward ? order.visit?.Visitor : null, threat.By, order.way?.StoryShare ?? 1f));
+        text += "\n\n" + (crash == null ? "PhobosSky_CrashNowhere".Translate() : (homeward ? "PhobosSky_CrashInviteHome" : "PhobosSky_CrashInvite").Translate(order.sender.Name.Named("FACTION"),
+            CrashSites.OwnPeopleTicks.ToStringTicksToPeriod().Named("TIME"))).Resolve();
+        Find.LetterStack.ReceiveLetter("PhobosDispatch_LostLabel".Translate(), text, LetterDefOf.NegativeEvent, crash != null ? new LookTargets(crash) : new LookTargets(new GlobalTargetInfo(tile)), order.sender);
         Seen.Note("dispatch.lost-on-way", null, order.Says, homeward ? "home" : "out");
     }
 

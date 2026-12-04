@@ -110,6 +110,16 @@ them on the way to you, and a mechanic on the way home as well.
 - **It does not pile up.** After a loss there is some days' peace, and the storyteller is kinder to a colony that has had a bad time. A peaceful
   difficulty has none of it.
 
+### Where they came down
+
+**The letter takes you to a crash site**, if it came down on land. You have **about 4 days** before their own people get there.
+
+- **Bring medicine, and somebody who can treat.** One or two people lie there and cannot walk. **Draft** your doctor and right-click one to treat them.
+- **Each one you save is worth 10 goodwill.** Treating all their wounds is enough; they need not come with you.
+- **In a hurry?** Right-click one and choose **Carry ... to the edge, for their own people**, or put them on a vehicle's stretcher rack and drive off.
+- **What you asked for is partly still there**, and yours.
+- **With Enemies may go after those who came down on**, whoever fired may come too, some hours after you. You are told as you arrive.
+
 ### Missiles and radar stations on the world map
 
 | What | Where | What it does |
@@ -150,6 +160,7 @@ They are on the General page of **D'thorga Framework**'s settings, under **Other
 | **A mechanic may land and work beside it** (under it) | Off, they only bring the parts. Somebody already here finishes | On |
 | **Help from other factions can be shot down on its way** | Enemies of those who help you may hit them on the way. Off, everything you ask for gets through | **Off** |
 | **Air defences sometimes fire at friends by mistake** (under it) | Factions that are no enemy of a flight have a small chance of shooting at it all the same | **Off** |
+| **Enemies may go after those who came down** (under it) | Whoever shot them down sometimes sends people to the crash site, some hours after you get there | **Off** |
 
 ## Tested in game
 

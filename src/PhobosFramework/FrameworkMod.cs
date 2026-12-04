@@ -92,6 +92,9 @@ public class FrameworkSettings : ModSettings
     public bool helpersShotDown;
     /// <summary>Air defences fire now and then at somebody who is no enemy of theirs (Skies/; FD22, the owner's "a small chance"). Off by default: graded high, as it takes lives by nobody's choice.</summary>
     public bool friendlyFire;
+    /// <summary>Whoever shoots a helper down may send people to where it fell (Skies/CrashSite; FD21; the owner's card of 5 Dec 2026: "Sometimes, own setting"). Off by default: graded high, as a
+    /// small party far from home can be caught.</summary>
+    public bool crashEnemies;
     /// <summary>Parts of a works' machines wear, and their adjustment drifts (Plants/; the owner's words of 4 Dec 2026: "put that behind a gated setting ... By default,
     /// parts should wear though"). Off, nothing wears and blows to a machine spare its parts; what is already worn stays so until it is mended.</summary>
     public bool plantPartsWear = true;
@@ -187,6 +190,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref rescueMechanics, "PhobosFramework_RescueMechanics", true);
         Scribe_Values.Look(ref helpersShotDown, "PhobosFramework_HelpersShotDown", false);
         Scribe_Values.Look(ref friendlyFire, "PhobosFramework_FriendlyFire", false);
+        Scribe_Values.Look(ref crashEnemies, "PhobosFramework_CrashEnemies", false);
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
         Scribe_Values.Look(ref plantWearPace, "PhobosFramework_PlantWearPace", 1f);
         Scribe_Values.Look(ref powerLinesWear, "PhobosFramework_PowerLinesWear", true);
@@ -211,7 +215,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.458.0";
+    public const string ModVersion = "0.459.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -345,6 +349,9 @@ public class FrameworkMod : SettingsBookMod
         else report.Off(shotDown, "setting");
         if (Settings.friendlyFire && Skies.WorldComponent_PhobosSkies.InUse) report.On(mistakes);
         else report.Off(mistakes, "setting");
+        const string hunted = "enemies may go to where a helper came down";
+        if (Settings.crashEnemies && Settings.helpersShotDown) report.On(hunted);
+        else report.Off(hunted, "setting");
         const string callHome = "drones called home while their power covers the walk";
         if (Settings.recallInTime) report.On(callHome + ": " + drones);
         else report.Off(callHome, "setting");
@@ -452,6 +459,7 @@ public class FrameworkMod : SettingsBookMod
         {
             list.Indent();
             list.Check("PhobosFramework_SettingFriendlyFire".Translate(), ref s.friendlyFire, Defaults.friendlyFire, "PhobosFramework_SettingFriendlyFireDesc".Translate());
+            list.Check("PhobosFramework_SettingCrashEnemies".Translate(), ref s.crashEnemies, Defaults.crashEnemies, "PhobosFramework_SettingCrashEnemiesDesc".Translate());
             list.Outdent();
         }
 

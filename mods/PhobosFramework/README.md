@@ -7,7 +7,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.458.0, built 5 December 2026 for House D'thorga. **Partly tested in game:** the owner has seen the gas layer and supplied
+Version 0.459.0, built 5 December 2026 for House D'thorga. **Partly tested in game:** the owner has seen the gas layer and supplied
 oxygen working (5 November 2026) and a handful of vehicle features (listed at the end of each [vehicle chapter](../../docs/player-guide/vehicle-systems.md)).
 **Everything else, the health layer and most of the vehicle systems included, is not yet tested in game.**
 
@@ -132,6 +132,7 @@ offers to restart). RimWorld saves only what you change.
 | General | A mechanic may land and work beside it (under the one above) | For more goodwill they can send somebody who lands near it, does the work and leaves. They can be shot at, losing what they came in costs more goodwill, and with enemies near you are warned and choose. Off: they only bring the parts | On |
 | General | Help from other factions can be shot down on its way | Enemies of those who help you have missiles at their larger towns, and radar stations that warn them. What you ask for may be lost on the way, with what you paid. You are told the danger first and can have them go round. Off: everything gets through | **Off** |
 | General | Air defences sometimes fire at friends by mistake (under the one above) | Factions that are no enemy of a flight have a small chance of shooting at it all the same | **Off** |
+| General | Enemies may go after those who came down (under the one above) | Whoever shot a helper down sometimes sends people to the crash site, some hours after you get there. You are told as you arrive | **Off** |
 | General | Power lines wear, and storms bring them down | A power line on the world map can fall: seldom while it is new, more often each year nobody goes over it, where it rains much and under trees. Nothing goes through it until a caravan mends it. Power places make less when nobody sees to them for long, and an old line hums on HF. Off: no line falls by itself | On |
 | General | Fallen power lines start fires | A live line that comes down in hot, dry country can burn: more of the line, the edge of a home it ends at, and goodwill with a town close by | Off |
 | General | Enemies cut power lines | A hostile town within 5 tiles cuts a line about once in 30 days, or pulls down a power place nobody guards | Off |

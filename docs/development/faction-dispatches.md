@@ -1,6 +1,6 @@
 # Dispatches: help and goods sent by another faction (4 Dec 2026)
 
-**Status (5 Dec 2026):** designed, with the owner's answers in, and built in the [order below](#the-order-it-is-built-in). The call that shows what it waits for (FD1) is built in Radio Framework 0.200.2, not yet tested in game. The core and supply drops on it (FD2 to FD4, FD6, FD7) are built in Framework 0.448.0, not yet tested in game (rows 543 and 1603 to 1607). Parts and fuel for a grounded gravship (FD5, and FD8 for gravships) are built in Framework 0.449.0, not yet tested in game (rows 1608 to 1614). The same for vehicles, aircraft and convoys (FD8) is built in Framework 0.452.0, not yet tested in game (rows 1615 to 1620). Asking by radio (FD9) is built in Radio Framework 0.204.0 with Framework 0.453.0, not yet tested in game (rows 731 and 1621 to 1625). The mechanic who comes, and danger (FD10, FD11), are built in Framework 0.454.0, not yet tested in game (rows 1619 and 1626 to 1637). Work for a convoy on the road (FD12) is built in Framework 0.456.0, not yet tested in game (rows 1638 to 1640). **The way there (FD20, FD23, FD24, and the other factions' half of FD22) is built in Framework 0.458.0 with Radio Framework 0.211.0**, not yet tested in game (rows 1751 to 1761); the crash site (FD21) and the rest of FD22 are next.
+**Status (5 Dec 2026):** designed, with the owner's answers in, and built in the [order below](#the-order-it-is-built-in). The call that shows what it waits for (FD1) is built in Radio Framework 0.200.2, not yet tested in game. The core and supply drops on it (FD2 to FD4, FD6, FD7) are built in Framework 0.448.0, not yet tested in game (rows 543 and 1603 to 1607). Parts and fuel for a grounded gravship (FD5, and FD8 for gravships) are built in Framework 0.449.0, not yet tested in game (rows 1608 to 1614). The same for vehicles, aircraft and convoys (FD8) is built in Framework 0.452.0, not yet tested in game (rows 1615 to 1620). Asking by radio (FD9) is built in Radio Framework 0.204.0 with Framework 0.453.0, not yet tested in game (rows 731 and 1621 to 1625). The mechanic who comes, and danger (FD10, FD11), are built in Framework 0.454.0, not yet tested in game (rows 1619 and 1626 to 1637). Work for a convoy on the road (FD12) is built in Framework 0.456.0, not yet tested in game (rows 1638 to 1640). **The way there (FD20, FD23, FD24, and the other factions' half of FD22) is built in Framework 0.458.0 with Radio Framework 0.211.0**, not yet tested in game (rows 1751 to 1761). **The crash site (FD21) is built in 0.459.0**, not yet tested in game (rows 1762 to 1768); your own aircraft over enemy sites and the rest of FD22 are next.
 
 **Where it came from.** A colonist beside a broken-down Hind looked stuck on the radio. He was keying a call by Morse, and nothing showed it. The owner then asked: "when you have a broken down vehicle, aircraft, etc. and no option for fixing it any other way and therefore getting back home, is that you request help from a friendly faction for maybe at the cost of some goodwill", who "come in with their own vehicle, aircraft, etc. with the needed replacement parts that have been communicated over said radio line, and either you or the friendly then does the fix". [O]
 
@@ -197,7 +197,7 @@ All [A], for the owner to revise.
 | Where do radar sites stand? | Towns and own stations · Towns only · Own stations only | **Towns and own stations**: bigger towns have radar and missiles, some factions also keep lone stations on high ground. Knocking one out makes that faction's missiles see far less there |
 | How do you come to know of them? | You find out · All shown at once · You find out, with a setting | **You find out**: a faction names it when asked for help, your radar or aircraft picks it up, you travel close by, or it fires at somebody |
 | Are they a danger to your own aircraft? | Yes, own setting, off · Only friendly mistakes · Not yet, only helpers | **Yes, with its own setting, off** (the third step below) |
-| Do enemies go to a crash site too? | Sometimes, own setting · Never · Always | **Sometimes, with its own setting, off** (the second step below) |
+| Do enemies go to a crash site too? | Sometimes, own setting · Never · Always | **Sometimes, with its own setting, off** |
 
 - **"They should probably have a more simplified version of their sim code ... for performance reasons."** [O] So a site is a few figures, asked only when a flight is looked at.
 - **"Perhaps we can have the full sim code for an NPC RADAR come in effect as you approach them?"** [O] Agreed: the simple sum for everybody's flights, and the radio's own radar sum for your aircraft near a site (the third step below).
@@ -244,6 +244,18 @@ All [A], for the owner to revise.
 - **The radar is what counts.** Destroyed, a letter says so, and that faction's missiles there are no longer warned by it. They put up another somewhere else in 60 days [A], and you find out again.
 - **A town's missiles** are in the town's own text once known, with a ring for their reach.
 
+### Where it came down (FD21)
+
+**As built in 0.459.0** [A but where marked, for the owner to revise]:
+
+- **The place is on the world map at once**, on land within 2 tiles of where it was hit. Over open sea there is none, and the letter says so. Their own people need 4 days to get there; then it is over.
+- **There:** the wreck, one or two people who cannot walk (two where a mechanic was on board, the one you met among them), and half to nine tenths of what it carried, which is yours.
+- **They don't bleed**, as people found hurt in the game don't [C], so a long way is no race with a wound.
+- **Each is safe** once every wound is treated, or once somebody has carried them to the edge of the map, or once they have left it alive in any way, a vehicle's stretcher rack included. **10 goodwill each**, or a favour with the radio mod.
+- **A caravan does not take them along**, since they have a purpose of their own; the game would otherwise list them to be captured. Who captures one on purpose gets no thanks.
+- **Enemies may go there** [O, "Sometimes, own setting"]: whoever fired, if they are your enemies too, half the time, times the storyteller's share. You are told as you arrive; they come 1.5 to 5 hours later, at 0.8 of what the game would send against those who are there.
+- **`CrashSites.Make` knows nothing of dispatches**: any flight may end in one, such as [a flight in trouble](living-region.md) (LR10).
+
 ### What it costs to run
 
 - **Every setting off: nothing.** No site is worked out or put down.
@@ -257,6 +269,7 @@ All [A], for the owner to revise.
 | A mechanic lands and works beside it | Goodwill, their people and their aircraft, by your own choice and with a warning | Moderate | **On** |
 | Help from other factions can be shot down on its way | The help you paid for, and lives you asked for; told first, with a way round where there is one | High | **Off** |
 | Air defences sometimes fire at friends by mistake | The same, by nobody's choice | High | **Off** |
+| Enemies may go after those who came down | A small party far from home; told as they arrive, hours ahead | High | **Off** |
 
 **Cost to run:** nothing with no order; one short list every 250 ticks with one. What is stuck, the danger and a landing spot are worked out only when an offer opens or on arrival.
 
@@ -269,7 +282,7 @@ The rescuers' aircraft is another faction's vehicle, crewed by its people, as a 
 | Row | What | Answers | State |
 | --- | --- | --- | --- |
 | FD20 | **Shot down on the way** [O]: each leg of any dispatch asks every sort of danger whether it gets through, so it holds for supply drops, doctors and other factions' flights alike | **Lets** you choose whom you ask, and by which way they come. **Changes** which friends are worth having. **Noticed by** the faction that lost people. High risk: off | **Built**, 0.458.0 |
-| FD21 | **The mirror** [A]: a helper who comes down is a flight in trouble (LR10), and you can be the one who comes | **Lets** you repay it in kind. **Noticed by** that faction, warmly | Not built |
+| FD21 | **The mirror** [A]: a helper who comes down is a flight in trouble (LR10), and you can be the one who comes | **Lets** you repay it in kind. **Noticed by** that faction, warmly | **Built**, 0.459.0 (`CrashSites`) |
 | FD22 | **Friendly fire** [O, "a small chance"]: both ways, less with identification gear and with somebody at the radio | **Changes** what your guns may do by themselves while friends are due | **Other factions' mistakes are built**, 0.458.0; your own batteries' are not |
 | FD23 | **The storyteller's part** [O]: it decides when trouble on the way is allowed, and is kinder after a disaster (LR17, LR18) | **Stops** it from piling on | **Built**, 0.458.0 (`StoryMercy`) |
 | FD24 | **Other factions' radar sites** [O, "if performance allows"]: places on the world map, asked only when a flight passes; nothing runs in between | **Lets** a route round them be worth planning, and a station be worth attacking | **Built**, 0.458.0; the radio's full sum near your own aircraft is not |
@@ -287,8 +300,8 @@ The rescuers' aircraft is another faction's vehicle, crewed by its people, as a 
 | 7 | The visitor and danger (FD10, FD11), and the second setting | Built, Framework 0.454.0 |
 | 8 | A convoy on the road (FD12), and [the page for other modders](../modding/dispatches.md) | Built, Framework 0.456.0 |
 | 9 | The way there: dangers, sites, the storyteller's part, the way round (FD20, FD23, FD24, and other factions' mistakes of FD22) | Built, Framework 0.458.0 with Radio 0.211.0 |
-| 10 | The crash site, and enemies who may go there (FD21) | Next |
-| 11 | Your own aircraft over enemy sites, the full radar sum near them, and your own batteries' mistakes (RD14's enemy batteries, FD22) | After it |
+| 10 | The crash site, and enemies who may go there (FD21) | Built, Framework 0.459.0 |
+| 11 | Your own aircraft over enemy sites, the full radar sum near them, and your own batteries' mistakes (RD14's enemy batteries, FD22) | Next |
 
 ## Related records
 
