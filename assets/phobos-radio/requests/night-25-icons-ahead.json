@@ -1,0 +1,922 @@
+[
+  {
+    "name": "n25-care-record",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A chunky microphone with a round silver head standing beside a plastic cassette tape, one big round red dot above them. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a chunky microphone with a round silver head standing beside a plastic cassette tape, one big round red dot above them",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      801,
+      802,
+      803
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Care/RecordTape.png",
+      "why": "radio-care-mail.md CL18: the button that records a tape; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-care-play",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A plastic cassette tape with two round white wheels, a big green triangle pointing right in front of it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a plastic cassette tape with two round white wheels, a big green triangle pointing right in front of it",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      804,
+      805,
+      806
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Care/PlayTape.png",
+      "why": "radio-care-mail.md CL16: the button that plays a tape to somebody; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-care-voice",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A cream envelope with a plastic cassette tape sticking half out of it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a cream envelope with a plastic cassette tape sticking half out of it",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      807,
+      808,
+      809
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Care/VoiceReply.png",
+      "why": "radio-care-mail.md CL24: a reply as a voice recording; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-care-video",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A chunky grey shoulder video camera seen from the side, with a thick round lens, a black rubber eyepiece and a small red lamp. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a chunky grey shoulder video camera seen from the side, with a thick round lens, a black rubber eyepiece and a small red lamp",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      810,
+      811,
+      812
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Care/VideoReply.png",
+      "why": "radio-care-mail.md CL19, CL24: a reply as a video; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-care-counsellor",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, Two soft armchairs, one green and one brown, facing each other, with a small round table and a steaming cup between them. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "two soft armchairs, one green and one brown, facing each other, with a small round table and a steaming cup between them",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      813,
+      814,
+      815
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Care/Counsellor.png",
+      "why": "radio-care-mail.md CL23: the counsellor; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-care-breakthrough",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A dark grey storm cloud split down the middle, with a bright yellow sun shining out between its halves. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a dark grey storm cloud split down the middle, with a bright yellow sun shining out between its halves",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      816,
+      817,
+      818
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Care/Breakthrough.png",
+      "why": "radio-care-mail.md CL26: a breakthrough; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-care-pen-pal",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, Two cream envelopes overlapping, one with a blue star on it and one with a green leaf on it, tied together with a red string. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "two cream envelopes overlapping, one with a blue star on it and one with a green leaf on it, tied together with a red string",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      819,
+      820,
+      821
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Care/PenPal.png",
+      "why": "radio-care-mail.md CL36: pen pals; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-care-sweetheart",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A pink envelope closed with a big red heart-shaped wax seal, a single red rose lying across it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a pink envelope closed with a big red heart-shaped wax seal, a single red rose lying across it",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      822,
+      823,
+      824
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Care/Sweetheart.png",
+      "why": "radio-care-mail.md CL39: sweethearts; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-care-frenemy",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A wrapped present with a red bow, with a lit black round bomb sitting on top of it like a joke. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a wrapped present with a red bow, with a lit black round bomb sitting on top of it like a joke",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      825,
+      826,
+      827
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Care/Frenemy.png",
+      "why": "radio-care-mail.md CL40: frenemies; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-care-find-tape",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A row of six plastic tape boxes of different muted colours standing on a wooden board, a big round magnifying glass in front of one. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a row of six plastic tape boxes of different muted colours standing on a wooden board, a big round magnifying glass in front of one",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      828,
+      829,
+      830
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Care/FindTape.png",
+      "why": "radio-care-mail.md CL15: the window that finds a tape; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-cast-on-air",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A big old round microphone on a short stand with a glowing red lamp on top and two thick red curved waves on each side. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a big old round microphone on a short stand with a glowing red lamp on top and two thick red curved waves on each side",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      831,
+      832,
+      833
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Station/OnAir.png",
+      "why": "radio-broadcast-station.md BR1: go on the air; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-cast-music",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A black round record with an orange middle, half out of a square blue cardboard sleeve. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a black round record with an orange middle, half out of a square blue cardboard sleeve",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      834,
+      835,
+      836
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Station/Music.png",
+      "why": "radio-broadcast-station.md BR13: music; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-cast-two-hosts",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, Two big microphones facing each other with one round empty white speech bubble over each. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "two big microphones facing each other with one round empty white speech bubble over each",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      837,
+      838,
+      839
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Station/TwoHosts.png",
+      "why": "radio-broadcast-station.md BR14: two hosts talking; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-cast-news",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A folded newspaper with one dark picture block, a big brass hand bell standing on it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a folded newspaper with one dark picture block, a big brass hand bell standing on it",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      840,
+      841,
+      842
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Station/News.png",
+      "why": "radio-broadcast-station.md BR15: the news; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-cast-doctor",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A black stethoscope curled round a big round microphone. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a black stethoscope curled round a big round microphone",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      843,
+      844,
+      845
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Station/DoctorsHour.png",
+      "why": "radio-broadcast-station.md BR16: the doctor's hour; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-cast-works",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A big steel hammer lying across a small wooden radio set with one round dial. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a big steel hammer lying across a small wooden radio set with one round dial",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      846,
+      847,
+      848
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Station/WorksProgramme.png",
+      "why": "radio-broadcast-station.md BR17: the works programme; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-cast-night",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A small wooden radio set with a glowing amber dial under a thick yellow crescent moon and two stars. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a small wooden radio set with a glowing amber dial under a thick yellow crescent moon and two stars",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      849,
+      850,
+      851
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Station/NightVoice.png",
+      "why": "radio-broadcast-station.md BR18: the night voice; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-cast-requests",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A black round record with a red bow tied round it like a present. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a black round record with a red bow tied round it like a present",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      852,
+      853,
+      854
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Station/Requests.png",
+      "why": "radio-broadcast-station.md BR19: requests and dedications; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-cast-serial",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A thick open book with a small castle and a ship standing up out of its pages. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a thick open book with a small castle and a ship standing up out of its pages",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      855,
+      856,
+      857
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Station/Serial.png",
+      "why": "radio-broadcast-station.md BR20: a serial; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-cast-call-in",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A chunky hand-held radio with a short aerial beside a big round microphone, one thick green arrow going from the first to the second. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a chunky hand-held radio with a short aerial beside a big round microphone, one thick green arrow going from the first to the second",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      858,
+      859,
+      860
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Station/CallIn.png",
+      "why": "radio-broadcast-station.md BR21: call-ins; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-cast-fans",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, Three small round badges in red, blue and yellow, each with a white star, pinned on a strip of cloth. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "three small round badges in red, blue and yellow, each with a white star, pinned on a strip of cloth",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      861,
+      862,
+      863
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Station/Fans.png",
+      "why": "radio-broadcast-station.md BR32, BR34: listeners and fans; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-cast-schedule",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A round wall clock ring cut into eight thick wedges of different muted colours. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a round wall clock ring cut into eight thick wedges of different muted colours",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      864,
+      865,
+      866
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Station/Day.png",
+      "why": "radio-broadcast-station.md BR28: the day as a strip; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-ground-hold-still",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A pair of brown boots standing side by side on the ground with a thick red flat stop bar in front of them. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a pair of brown boots standing side by side on the ground with a thick red flat stop bar in front of them",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      867,
+      868,
+      869
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosWeather/Common/Textures/Phobos/Weather/UI/HoldStill.png",
+      "why": "ground-listening.md GL7: holding still; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-ground-digging",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A cut block of brown earth with green grass on top, and a big dark beetle with large jaws digging upwards inside it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a cut block of brown earth with green grass on top, and a big dark beetle with large jaws digging upwards inside it",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      870,
+      871,
+      872
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosWeather/Common/Textures/Phobos/Weather/UI/DiggingBelow.png",
+      "why": "ground-listening.md GL5: something digs below; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-ground-shake",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A round drum wrapped in white paper with one thick jagged black line across it, a thin pen arm touching it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a round drum wrapped in white paper with one thick jagged black line across it, a thin pen arm touching it",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      873,
+      874,
+      875
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosWeather/Common/Textures/Phobos/Weather/UI/FarShake.png",
+      "why": "ground-listening.md GL10: a far shake; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-ground-hammer",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A big sledgehammer striking a flat steel plate, three thick curved lines going down from it to a lump of gold ore. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a big sledgehammer striking a flat steel plate, three thick curved lines going down from it to a lump of gold ore",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      876,
+      877,
+      878
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosWeather/Common/Textures/Phobos/Weather/UI/OreByHammer.png",
+      "why": "ground-listening.md GL13: ore by hammer; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-weather-balloon",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A big round pale balloon with a small white box hanging under it on a string. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a big round pale balloon with a small white box hanging under it on a string",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      879,
+      880,
+      881
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosWeather/Common/Textures/Phobos/Weather/UI/Balloon.png",
+      "why": "weather-station.md WX5: let a balloon go; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-weather-harvest",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A tied sheaf of golden wheat under a dark grey cloud with one thick yellow lightning bolt. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a tied sheaf of golden wheat under a dark grey cloud with one thick yellow lightning bolt",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      882,
+      883,
+      884
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosWeather/Common/Textures/Phobos/Weather/UI/HarvestBeforeStorm.png",
+      "why": "weather-station.md WX13: harvest before the storm; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-pocket-laptop",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A thick sturdy dark green laptop computer standing open, a cream envelope shown on its blue screen. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a thick sturdy dark green laptop computer standing open, a cream envelope shown on its blue screen",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      885,
+      886,
+      887
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Laptop.png",
+      "why": "radio-pocket-computers.md PT1: open the laptop; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-pocket-message",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A chunky grey pocket device with a small green screen and rows of round keys, one round empty white speech bubble over it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a chunky grey pocket device with a small green screen and rows of round keys, one round empty white speech bubble over it",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      888,
+      889,
+      890
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/PocketMessage.png",
+      "why": "radio-pocket-computers.md PT6: a message to a pocket; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-pocket-phone",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A chunky old grey mobile phone with a short thick aerial and round keys. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a chunky old grey mobile phone with a short thick aerial and round keys",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      891,
+      892,
+      893
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Phone.png",
+      "why": "radio-pocket-computers.md PT11: the phone; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-boat-moor",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A short thick iron post on wooden planks with a heavy yellow rope wound round it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a short thick iron post on wooden planks with a heavy yellow rope wound round it",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      894,
+      895,
+      896
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Boats/Moor.png",
+      "why": "working-boats.md WB16: moor here; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-boat-adrift",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A small wooden boat tilted to one side with a broken mast, on three thick blue waves. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a small wooden boat tilted to one side with a broken mast, on three thick blue waves",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      897,
+      898,
+      899
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Boats/Adrift.png",
+      "why": "working-boats.md WB40, its small icons: adrift; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-boat-find",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A wooden chest with iron bands floating half under thick blue waves. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a wooden chest with iron bands floating half under thick blue waves",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      900,
+      901,
+      902
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Boats/Find.png",
+      "why": "working-boats.md WB4 to WB7: something found at sea; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-boat-passage",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A small white passenger boat with a red funnel on thick blue waves, two silver coins in front of it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a small white passenger boat with a red funnel on thick blue waves, two silver coins in front of it",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      903,
+      904,
+      905
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Boats/Passage.png",
+      "why": "working-boats.md WB18: passage on somebody's boat; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-boat-raft",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A round orange rubber life raft with a small tent roof on thick blue waves. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a round orange rubber life raft with a small tent roof on thick blue waves",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      906,
+      907,
+      908
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Boats/Raft.png",
+      "why": "working-boats.md WB41 to WB43: a life raft; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-boat-tow",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A big iron hook with a thick steel cable, over two thick blue waves. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a big iron hook with a thick steel cable, over two thick blue waves",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      909,
+      910,
+      911
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Boats/Tow.png",
+      "why": "working-boats.md WB13: take in tow; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-boat-sea-forecast",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, One huge curling blue wave with a white crest under a small grey cloud and a yellow sun. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "one huge curling blue wave with a white crest under a small grey cloud and a yellow sun",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      912,
+      913,
+      914
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Boats/SeaForecast.png",
+      "why": "working-boats.md WB24, WB32: the sea now and ahead; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-boat-distress",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A red and white ring lifebuoy with a burning red flare standing in front of it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a red and white ring lifebuoy with a burning red flare standing in front of it",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      915,
+      916,
+      917
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Boats/Distress.png",
+      "why": "working-boats.md WB22: a call for help at sea; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-boat-anchor",
+    "engine": "klein-base",
+    "lora_comparison": false,
+    "prompt": "phobosdthorga, A big dark iron ship's anchor with a short thick chain. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+    "subject": "a big dark iron ship's anchor with a short thick chain",
+    "references": [
+      "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+      "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "seeds": [
+      918,
+      919,
+      920
+    ],
+    "lora": "phobos-private-house-v2.safetensors",
+    "art_plan": {
+      "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Boats/LieAtAnchor.png",
+      "why": "working-boats.md WB39: lie at anchor; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  }
+]

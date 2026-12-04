@@ -1,5 +1,169 @@
 [
   {
+    "name": "hero-weather-screen-again-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      317,
+      318
+    ],
+    "prompt": "Painted illustration: A person in a worn parka stands on an open grassy rise and opens the little door of a white wooden box with slatted sides, which stands on four tall wooden legs, to look at what is inside. Behind them a huge dark storm cloud with grey curtains of rain and one fork of lightning comes over a valley of fields and a small settlement with lit windows, while the other half of the sky still glows amber. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "mods/PhobosWeather/About/Preview.png, then docs/player-guide/weather.md",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "its preview is drawn by script from the mod's sprites (draw_weather_preview.py); every other mod opens with a painted scene (owner, 5 Dec 2026); again, as Z-Image painted a black bar over the lower third for night 24's first wording"
+    }
+  },
+  {
+    "name": "hero-weather-barometer-again-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      317,
+      318
+    ],
+    "prompt": "Painted illustration: Inside a lamplit wooden cabin a person in a worn jumper leans close to a round brass dial instrument with a single needle, standing on a table by a wide window. Outside the window a wall of dark storm cloud with slanting rain comes over golden fields, and a white wooden box with slatted sides stands on tall legs in the grass. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "mods/PhobosWeather/About/Preview.png, then docs/player-guide/weather.md",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "the second wording for the same place: the indoor instrument, with the storm seen through the window; again, as Z-Image painted a black bar over the lower third for night 24's first wording"
+    }
+  },
+  {
+    "name": "hero-chemistry-yard-again-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      317,
+      318
+    ],
+    "prompt": "Painted illustration: A small works yard on the frontier at dusk: a short round red brick furnace tower with iron bands, orange fire glowing in its open door, and a worker in a leather apron feeding it split logs. Beside it two tall dark steel cylinders with bolted lids and a wide round cream-coloured gas tank are joined by grey pipes, a little white steam drifts up, and a heap of white powder and a pile of pale stones lie on the ground. Ploughed fields stretch away behind. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "mods/PhobosChemistry/About/Preview.png, then docs/player-guide/chemistry.md",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "its preview is drawn by script from the kiln's cutaway (draw_chemistry_preview.py); every other mod opens with a painted scene (owner, 5 Dec 2026); again, as Z-Image painted a black bar over the lower third for night 24's first wording"
+    }
+  },
+  {
+    "name": "hero-chemistry-window-again-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      317,
+      318
+    ],
+    "prompt": "Painted illustration: Inside a brick works at night a person with goggles pushed up on their forehead bends to look through a small round glass window in a tall dark steel cylinder with a bolted lid, and the orange glow from inside lights their face. Thick grey pipes run along the wall, one of them white with frost, with round dials on them, and a mound of white grains lies under a metal chute. Through the open door a ploughed field under the evening sky. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "mods/PhobosChemistry/About/Preview.png, then docs/player-guide/chemistry.md",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "the second wording for the same place: looking inside a machine, which is what the mod is about; again, as Z-Image painted a black bar over the lower third for night 24's first wording"
+    }
+  },
+  {
+    "name": "hero-radio-hilltop-again-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      317,
+      318
+    ],
+    "prompt": "Painted illustration: A lit wooden cabin on a hilltop under a glowing orange sunset, and through its big window a person with headphones talks into a table microphone at a desk of radio sets with amber lamps. Beside the cabin a tall steel lattice tower carries long thin rods and two small round dishes, dark against the bright sky, and a valley with a few far lights lies behind. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "mods/PhobosRadioFramework/About/Preview.png, then docs/player-guide/radio.md",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "the owner, 5 Dec 2026: new tries for the Radio hero, the darkest of the set. The picture it has now stays unless the owner picks one of these; again, as Z-Image painted a black bar over the lower third for night 24's first wording"
+    }
+  },
+  {
+    "name": "hero-radio-road-again-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      317,
+      318
+    ],
+    "prompt": "Painted illustration: Close in front, a person in a worn parka with a warmly lit face holds a chunky hand-held radio with a short aerial to their mouth, beside an old work truck with a long whip aerial and its headlights on. Far off across a wide valley, under a bright orange and teal evening sky, a tall lattice mast with a red lamp stands by a small lit settlement. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "mods/PhobosRadioFramework/About/Preview.png, then docs/player-guide/radio.md",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "the owner, 5 Dec 2026: new tries for the Radio hero, the darkest of the set. The picture it has now stays unless the owner picks one of these; the second wording: two people in touch; again, as Z-Image painted a black bar over the lower third for night 24's first wording"
+    }
+  },
+  {
+    "name": "guide-care-tape",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: Inside a small wooden cabin on a rainy evening a person sits on the edge of a bed wrapped in a blanket, eyes closed and a small smile on their face, listening to an old grey tape recorder with two round reels turning on the table beside them. A warm lamp and a steaming mug stand next to it, and a friend sits quietly in a chair close by. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/player-guide/radio.md: the Care folder, tapes for a bad day, friends by mail",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "built since the queue was written (Radio 0.220.0 and 0.221.0); the owner, 5 Dec 2026: \"I think, honestly, this is our biggest hero feature\""
+    }
+  },
+  {
+    "name": "guide-care-tape-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: Inside a small wooden cabin on a rainy evening a person sits on the edge of a bed wrapped in a blanket, eyes closed and a small smile on their face, listening to an old grey tape recorder with two round reels turning on the table beside them. A warm lamp and a steaming mug stand next to it, and a friend sits quietly in a chair close by. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/player-guide/radio.md: the Care folder, tapes for a bad day, friends by mail",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "built since the queue was written (Radio 0.220.0 and 0.221.0); the owner, 5 Dec 2026: \"I think, honestly, this is our biggest hero feature\""
+    }
+  },
+  {
+    "name": "guide-care-recording",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: At a lamplit desk at night a kind-faced old doctor in a knitted jumper speaks softly into a table microphone, an old tape recorder with two round reels turning in front of them and a stack of flat square boxes tied with ribbon beside it. Through the window behind them a lattice mast stands under the stars. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/player-guide/radio.md: the Care folder, tapes for a bad day, friends by mail",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "built since the queue was written (Radio 0.220.0 and 0.221.0); the owner, 5 Dec 2026: \"I think, honestly, this is our biggest hero feature\"; the second wording: the one who speaks"
+    }
+  },
+  {
+    "name": "guide-care-recording-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: At a lamplit desk at night a kind-faced old doctor in a knitted jumper speaks softly into a table microphone, an old tape recorder with two round reels turning in front of them and a stack of flat square boxes tied with ribbon beside it. Through the window behind them a lattice mast stands under the stars. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/player-guide/radio.md: the Care folder, tapes for a bad day, friends by mail",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "built since the queue was written (Radio 0.220.0 and 0.221.0); the owner, 5 Dec 2026: \"I think, honestly, this is our biggest hero feature\"; the second wording: the one who speaks"
+    }
+  },
+  {
     "name": "guide-power-lines",
     "engine": "schnell",
     "width": 1280,
@@ -26,7 +190,7 @@
       315,
       316
     ],
-    "prompt": "Painted illustration: A line of tall wooden poles carrying three wires runs over rolling hills to a small town with lit windows far away. In front a worker sits high on the nearest pole fixing a wire, another below holds a big wooden drum of cable on a cart, and a pack animal waits beside them. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "prompt": "Painted illustration: A line of tall wooden poles carrying three wires runs over rolling hills to a small town with lit windows far away. In front a worker sits high on the nearest pole fixing a wire, another below holds a big wooden drum of cable on a cart, and a pack animal waits beside them. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
     "art_plan": {
       "for": "docs/player-guide/power-lines.md",
       "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
@@ -60,7 +224,7 @@
       315,
       316
     ],
-    "prompt": "Painted illustration: A broken-down old work truck with its bonnet up stands on an empty plain, two tired travellers sitting beside it on a crate. A small helicopter has just landed nearby, and a mechanic with a heavy red toolbox walks from it towards the truck, waving. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "prompt": "Painted illustration: A broken-down old work truck with its bonnet up stands on an empty plain, two tired travellers sitting beside it on a crate. A small helicopter has just landed nearby, and a mechanic with a heavy red toolbox walks from it towards the truck, waving. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
     "art_plan": {
       "for": "docs/player-guide/help-from-other-factions.md",
       "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
@@ -94,7 +258,7 @@
       315,
       316
     ],
-    "prompt": "Painted illustration: Inside a small wooden cabin at night a person with headphones sits at a desk with a large grey radio set with round dials and glowing amber lamps, holding a table microphone and smiling. A mug of tea steams beside them, a large map is pinned on the wall, and through the window a tall lattice mast stands against the last light. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "prompt": "Painted illustration: Inside a small wooden cabin at night a person with headphones sits at a desk with a large grey radio set with round dials and glowing amber lamps, holding a table microphone and smiling. A mug of tea steams beside them, a large map is pinned on the wall, and through the window a tall lattice mast stands against the last light. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
     "art_plan": {
       "for": "docs/player-guide/radio.md: working the radio at the desk, calls, evenings on the air",
       "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
@@ -128,7 +292,7 @@
       315,
       316
     ],
-    "prompt": "Painted illustration: A tall steel lattice tower on a hill carries a long horizontal pole with seven thin straight rods across it, like an enormous old television aerial, and a long thin wire slopes down from the tower to a wooden post. A small cabin with one lit window stands below, and a wide sky full of stars with a soft green aurora is above. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "prompt": "Painted illustration: A tall steel lattice tower on a hill carries a long horizontal pole with seven thin straight rods across it, like an enormous old television aerial, and a long thin wire slopes down from the tower to a wooden post. A small cabin with one lit window stands below, and a wide sky full of stars with a soft green aurora is above. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
     "art_plan": {
       "for": "docs/player-guide/radio.md: HF radio",
       "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
@@ -162,7 +326,7 @@
       315,
       316
     ],
-    "prompt": "Painted illustration: A wide curved lattice dish on a squat steel tower turns on a bare hilltop, and beside it a low launcher with four long boxes points up at the sky. Two people in worn coats stand by a small hut with a round green screen glowing inside, looking up at three tiny bright streaks falling far away. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "prompt": "Painted illustration: A wide curved lattice dish on a squat steel tower turns on a bare hilltop, and beside it a low launcher with four long boxes points up at the sky. Two people in worn coats stand by a small hut with a round green screen glowing inside, looking up at three tiny bright streaks falling far away. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
     "art_plan": {
       "for": "docs/player-guide/radio.md: radar, over-the-horizon radar, missile batteries, air defence",
       "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
@@ -196,7 +360,7 @@
       315,
       316
     ],
-    "prompt": "Painted illustration: An enormous white round dish on a tall steel frame stands alone in a quiet valley, tilted up at a brilliant band of stars across the night sky. One small person with a lantern stands at its foot looking up, which shows how huge the dish is. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "prompt": "Painted illustration: An enormous white round dish on a tall steel frame stands alone in a quiet valley, tilted up at a brilliant band of stars across the night sky. One small person with a lantern stands at its foot looking up, which shows how huge the dish is. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
     "art_plan": {
       "for": "docs/player-guide/radio.md: a radio telescope in orbit, huge radio telescopes",
       "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
@@ -230,7 +394,7 @@
       315,
       316
     ],
-    "prompt": "Painted illustration: A rugged work truck has stopped on a desert track at night. A person kneels on the sand beside it, turning a small round dish on a three-legged stand towards the sky, where one bright point of light crosses among the stars. A lamp glows in the open cab behind them. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "prompt": "Painted illustration: A rugged work truck has stopped on a desert track at night. A person kneels on the sand beside it, turning a small round dish on a three-legged stand towards the sky, where one bright point of light crosses among the stars. A lamp glows in the open cab behind them. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
     "art_plan": {
       "for": "docs/player-guide/radio.md: radio to and from orbit, satellites on the road",
       "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
@@ -264,7 +428,7 @@
       315,
       316
     ],
-    "prompt": "Painted illustration: A traveller on a tired horse at the door of a lit wooden cabin hands a bulging canvas sack closed with red wax down to a person on the step, while behind them in the window another person reads a sheet of paper by lamplight beside a radio set. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "prompt": "Painted illustration: A traveller on a tired horse at the door of a lit wooden cabin hands a bulging canvas sack closed with red wax down to a person on the step, while behind them in the window another person reads a sheet of paper by lamplight beside a radio set. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
     "art_plan": {
       "for": "docs/player-guide/radio.md: the inbox, mail across the planet, the world writes, mailbags",
       "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
@@ -298,7 +462,7 @@
       315,
       316
     ],
-    "prompt": "Painted illustration: A helicopter has landed on a rocky hillside with its side door open and warm light inside. Two people carry a wounded traveller on a stretcher towards it, heads bent under the turning blades, and a doctor with a bag kneels in the doorway reaching out to them. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "prompt": "Painted illustration: A helicopter has landed on a rocky hillside with its side door open and warm light inside. Two people carry a wounded traveller on a stretcher towards it, heads bent under the turning blades, and a doctor with a bag kneels in the doorway reaching out to them. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
     "art_plan": {
       "for": "docs/player-guide/aircraft-and-sling-loads.md: an air ambulance",
       "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
@@ -332,7 +496,7 @@
       315,
       316
     ],
-    "prompt": "Painted illustration: A helicopter flies low over a burning pine wood and empties a big orange bucket that hangs under it on a cable, a white sheet of water falling into the flames. On the near side a few people with shovels stand by a farmhouse and watch, smoke rolling away over the hills. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "prompt": "Painted illustration: A helicopter flies low over a burning pine wood and empties a big orange bucket that hangs under it on a cable, a white sheet of water falling into the flames. On the near side a few people with shovels stand by a farmhouse and watch, smoke rolling away over the hills. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
     "art_plan": {
       "for": "docs/player-guide/aircraft-and-sling-loads.md: fighting a fire from the air",
       "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
@@ -366,7 +530,7 @@
       315,
       316
     ],
-    "prompt": "Painted illustration: A wooden house burns at night, thick black smoke rolling out under the top of the open door. A person with a wet cloth over their mouth comes out bent low, holding up a coughing friend, and another runs towards them with a blanket and a small green gas bottle with a breathing mask. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "prompt": "Painted illustration: A wooden house burns at night, thick black smoke rolling out under the top of the open door. A person with a wet cloth over their mouth comes out bent low, holding up a coughing friend, and another runs towards them with a blanket and a small green gas bottle with a breathing mask. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
     "art_plan": {
       "for": "docs/player-guide/medical.md: burns and smoke, carbon monoxide",
       "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
@@ -400,7 +564,7 @@
       315,
       316
     ],
-    "prompt": "Painted illustration: A person in a full yellow protective suit with a round glass face plate walks along a rope fence with small yellow lamps, holding out a hand-held box with a dial towards a ruined concrete building. Behind them a second person in the same suit is being washed down under a shower in a small tent. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "prompt": "Painted illustration: A person in a full yellow protective suit with a round glass face plate walks along a rope fence with small yellow lamps, holding out a hand-held box with a dial towards a ruined concrete building. Behind them a second person in the same suit is being washed down under a shower in a small tent. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
     "art_plan": {
       "for": "docs/player-guide/medical.md: radiation, radiation control",
       "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",

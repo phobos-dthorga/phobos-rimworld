@@ -364,6 +364,51 @@ what was done about what had been measured on it.
 | S152 | A vehicle's drop platform landing | Airdrops (Framework 0.306.0) | Shipped: the owner's pick, try 152, level with Metal_Drop |
 | S127 | Radio phases 2 to 4 (HF static crashes, dish rotator, direction finding, moonbounce) | Back burner | radio-framework-design.md |
 
+## Made ahead of their features (night 25, 5 Dec 2026)
+
+Three tries each, asked for in `assets/phobos-sounds/requests/night-25-sounds-ahead.json` on the owner's word: "look into the design notes for a few slices ahead on
+everything". **Candidates only.** Nothing is wired. A session that builds a feature offers its sounds then, with `sound_review.py --offer`, and not before.
+
+| ID | Sound | Request | For |
+| --- | --- | --- | --- |
+| S210 | a tape put into the recorder | `n25-tape-put-in` | radio-care-mail.md CL18 |
+| S211 | play or record pressed | `n25-tape-play` | radio-care-mail.md CL18 |
+| S212 | the recorder running (loop) | `n25-tape-running` | radio-care-mail.md CL18 |
+| S213 | the tape runs out | `n25-tape-ends` | radio-care-mail.md CL18 |
+| S214 | winding back | `n25-tape-rewind` | radio-care-mail.md CL18 |
+| S215 | the wallet opened | `n25-tape-wallet` | radio-care-mail.md CL12 |
+| S216 | the camera filming (loop) | `n25-camera-running` | radio-care-mail.md CL19 |
+| S217 | the studio closed for a show | `n25-studio-door` | radio-broadcast-station.md BR2 |
+| S218 | a record put on | `n25-record-needle` | radio-broadcast-station.md BR13 |
+| S219 | turning the dial of a receiver | `n25-dial-tuning` | radio-everyday-and-radar.md RE1, RE2 |
+| S220 | the weather screen read (built, silent today) | `n25-screen-door` | weather-station.md WX3, WX4 |
+| S221 | the glass tapped (built, silent today) | `n25-barometer-tap` | weather-station.md WX2 |
+| S222 | a balloon filled | `n25-balloon-filling` | weather-station.md WX5 |
+| S223 | the line transformer at work (loop; built, silent today) | `n25-transformer-hum` | power-lines |
+| S224 | the great dish turning (loop; built, silent today) | `n25-dish-turning` | radio-huge-telescopes.md |
+| S225 | a tape worked out at a bench (loop; built, silent today) | `n25-telescope-tape` | radio-huge-telescopes.md |
+| S226 | the recorder (loop) | `n25-drum-pens` | ground-listening.md GL2 |
+| S227 | something is heard | `n25-pens-jump` | ground-listening.md GL2 |
+| S228 | insects digging, as a geophone hears them (loop) | `n25-digging-below` | ground-listening.md GL5 |
+| S229 | a charge goes off underground | `n25-charge-below` | ground-listening.md GL8 |
+| S230 | the hammer on its plate | `n25-hammer-plate` | ground-listening.md GL13 |
+| S231 | writing on the laptop (loop) | `n25-laptop-keys` | radio-pocket-computers.md PT1, PT2 |
+| S232 | opened | `n25-laptop-lid` | radio-pocket-computers.md PT1 |
+| S233 | a message comes | `n25-terminal-buzz` | radio-pocket-computers.md PT6 |
+| S234 | the large workboat idling (loop) | `n25-workboat-idle` | working-boats.md WB34 |
+| S235 | the large workboat working hard (loop) | `n25-workboat-load` | working-boats.md WB34 |
+| S236 | a ship announces herself | `n25-workboat-horn` | working-boats.md WB34, WB33 |
+| S237 | a boat moored (loop) | `n25-boat-moored` | working-boats.md WB16 |
+| S238 | made fast | `n25-mooring-rope` | working-boats.md WB16 |
+| S239 | the anchor let go | `n25-anchor-chain` | working-boats.md WB39 |
+| S240 | the pumps holding (loop) | `n25-bilge-pump` | working-boats.md WB40 |
+| S241 | the lighthouse in fog | `n25-foghorn` | working-boats.md WB20 |
+| S242 | a buoy (loop) | `n25-bell-buoy` | working-boats.md WB21 |
+| S243 | the grain mill (loop) | `n25-millstones` | farming-production.md FP5 |
+| S244 | the oil press (loop) | `n25-oil-press` | farming-production.md FP6 |
+| S245 | the windmill (loop) | `n25-windmill-sails` | farming-production.md FP11 |
+| S246 | the soap kettle (loop) | `n25-soap-kettle` | farming-production.md FP10 |
+
 ## Order of work (agent's proposal)
 
 1. **XML only, our vehicles' voices:** engines, doors, brakes, out of fuel and the shared nozzle for all seven (S3, S20 to S25,

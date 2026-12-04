@@ -1,6 +1,6 @@
 # Player docs refresh, with new pictures (5 Dec 2026)
 
-**Status (5 Dec 2026):** the pictures are queued and not made; the writing has not begun, and waits for the pictures' run (owner).
+**Status (5 Dec 2026):** the pictures' run began at 08:00 on the owner's go; a second, for features designed ahead, follows it by itself. The writing has not begun.
 
 The owner, 5 Dec 2026: queue hero pictures for **D'thorga Chemistry** and **D'thorga Weather**, then bring the player docs up to date:
 "more concise, relevant, and in-line with where we stand today". **"Don't begin this until the GPU queue actually runs, because I'm
@@ -15,13 +15,13 @@ still actively implementing new features."** New pictures go in where they help 
 python scripts/art-run.py night .local/art/night-24.json --stop-at HH:MM
 ```
 
-That plan holds four requests, in this order. Its dry run passed: **176 pictures and 6 sounds, about three and a half hours** by earlier
+That plan holds four requests, in this order. Its dry run passed: **200 pictures and 6 sounds, about three and a half hours** by earlier
 nights' times (7 s a schnell picture, 20 s a Z-Image one, 2.6 min an icon; agent's estimate). The scenes are done in the first half hour.
 
 | Request | Tries | What for |
 | --- | --- | --- |
 | `assets/phobos-previews/requests/night-24-heroes.json` | 36 | Chemistry, Weather and Radio, two wordings each. Chemistry's and Weather's previews are drawn by script from the mod's own sprites; every other mod has a painted scene. **Radio** (the owner's yes, 5 Dec 2026) is the darkest of the set, and keeps its picture unless the owner picks a new one |
-| `assets/phobos-previews/requests/night-24-docs.json` | 72 | Twelve scenes for the guide, below |
+| `assets/phobos-previews/requests/night-24-docs.json` | 96 | Fourteen scenes for the guide, below, and the six heroes again by Z-Image (it painted a black bar over the lower third for the first wording, so the rest were reworded as on night 18) |
 | `assets/phobos-sounds/requests/night-24-sounds.json` | 6 | The hydraulic pump (S110) and the turbocharger (S114), in new wordings: night 12's tries were turned down |
 | `assets/phobos-radio/requests/night-24-icons.json` | 68 | Seventeen icons that borrow another picture today, four tries each: ten kinds of letter in the mail window, six telescope achievements, and the tanker's button that sells to a town |
 
@@ -42,10 +42,33 @@ that night. Scenes are worded by plain shapes, not machine names (`assets/AGENTS
 | `guide-telescopes` | Radio: telescopes |
 | `guide-satellites` | Radio: to and from orbit |
 | `guide-radio-mail` | Radio: the inbox, letters and mailbags |
+| `guide-care-tape`, `guide-care-recording` | Radio: the Care folder and tapes, added just before the run. The owner: "I think, honestly, this is our biggest hero feature" |
 | `guide-air-rescue`, `guide-fire-from-the-air` | Aircraft: the air ambulance, and fires |
 | `guide-burns-and-smoke`, `guide-radiation` | Medical: those two parts |
 
 **Just before the run, look again**: a feature built since may want a scene, or a scene here may no longer be true.
+
+## Night 25: made ahead of their features
+
+The owner, as night 24 began: "We have tapes, camcorders, and oh so much more. So you might want to look into the design notes for a few
+slices ahead on everything", and "I'd rather waste electricity than time". `.local/art/night-25.json` starts when night 24 ends, and stops
+at 20:00 or when the game opens.
+
+| Request | Tries | What for |
+| --- | --- | --- |
+| `assets/phobos-previews/requests/night-25-scenes-ahead.json` | 144 | 24 scenes |
+| `assets/phobos-sounds/requests/night-25-sounds-ahead.json` | 111 | 37 sounds, S210 to S246 ([the catalogue](sound-catalogue.md#made-ahead-of-their-features-night-25-5-dec-2026)). Six are for things built and silent today: the weather screen, the barometer, the line transformer, the great dish, its tapes and the tape wallet |
+| `assets/phobos-radio/requests/night-25-icons-ahead.json` | 120 | 40 buttons and icons |
+
+**The designs they are for:** [care by mail](radio-care-mail.md), [the radio station for music and talk](radio-broadcast-station.md),
+[the living region](living-region.md), [listening to the ground](ground-listening.md), [laptop, pocket terminal and phone](radio-pocket-computers.md),
+[working boats](working-boats.md), [farm production](farming-production.md) and [the weather station](weather-station.md).
+
+- **They wait on the shelf.** Whoever builds one of these features looks here first, and offers its tries on the Picks page then. The owner
+  is not asked to choose art for what is not built.
+- **Nothing that stands in the game world is among them** (the recorder, the camera part, the tape shelf, a boat): those are bought, one
+  card each, by `assets/AGENTS.md`.
+- **Where each icon would ship is the agent's guess**, in its request's `art_plan`. The building session settles it.
 
 ## After the run
 

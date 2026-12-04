@@ -1,0 +1,818 @@
+[
+  {
+    "name": "ahead-care-camera",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: In a warm wooden kitchen one person holds a chunky old shoulder video camera with a glowing red lamp and films a laughing friend, who waves and holds up a freshly baked loaf. Evening light comes through the window, a tape recorder and flat plastic tape boxes lie on the table. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/radio-care-mail.md CL19; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-care-camera-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: In a warm wooden kitchen one person holds a chunky old shoulder video camera with a glowing red lamp and films a laughing friend, who waves and holds up a freshly baked loaf. Evening light comes through the window, a tape recorder and flat plastic tape boxes lie on the table. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/radio-care-mail.md CL19; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-care-watching",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: A tired traveller sits on a bunk in a dark cabin, their face lit blue-white by a small thick television on a crate, on which a smiling person waves from a sunny kitchen. Their hand is at their heart, rain runs down the window behind. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/radio-care-mail.md CL19, CL20; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-care-watching-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: A tired traveller sits on a bunk in a dark cabin, their face lit blue-white by a small thick television on a crate, on which a smiling person waves from a sunny kitchen. Their hand is at their heart, rain runs down the window behind. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/radio-care-mail.md CL19, CL20; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-tape-shelf",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: A person in a jumper stands before a tall wooden shelf packed with hundreds of small plastic tape boxes in many muted colours, lit by a hanging lamp, with an open zip-up case full of tapes in clear sleeves in their arms, choosing one. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/radio-care-mail.md CL12 to CL15; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-tape-shelf-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: A person in a jumper stands before a tall wooden shelf packed with hundreds of small plastic tape boxes in many muted colours, lit by a hanging lamp, with an open zip-up case full of tapes in clear sleeves in their arms, choosing one. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/radio-care-mail.md CL12 to CL15; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-pen-pal",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: A farmer sits on a fence at sunset reading a letter with a soft smile, an open envelope on their knee, a dog at their feet and a tractor standing behind. Far away on the other side of the valley one small window is lit. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/radio-care-mail.md CL36 to CL39; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-pen-pal-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: A farmer sits on a fence at sunset reading a letter with a soft smile, an open envelope on their knee, a dog at their feet and a tractor standing behind. Far away on the other side of the valley one small window is lit. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/radio-care-mail.md CL36 to CL39; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-frenemies",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: Two rivals in worn coats stand nose to nose across a table in a lamplit workshop, arms crossed, trying hard not to laugh, a badly wrapped present with a big bow between them. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/radio-care-mail.md CL40; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-frenemies-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: Two rivals in worn coats stand nose to nose across a table in a lamplit workshop, arms crossed, trying hard not to laugh, a badly wrapped present with a big bow between them. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/radio-care-mail.md CL40; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-studio",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: Two people with headphones sit facing each other at a desk in a small room with padded walls, each with a large microphone on a bent arm, one laughing with their head back. A red lamp glows over the door and a round record turns on a player. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/radio-broadcast-station.md BR2, BR14; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-studio-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: Two people with headphones sit facing each other at a desk in a small room with padded walls, each with a large microphone on a bent arm, one laughing with their head back. A red lamp glows over the door and a round record turns on a player. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/radio-broadcast-station.md BR2, BR14; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-listening",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: A dozen people of all ages sit close together on benches and cushions in a timber hall at night round one big wooden radio set with a glowing dial, all leaning in to listen, snow at the dark windows and a fire in the stove. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/radio-broadcast-station.md BR8, BR20; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-listening-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: A dozen people of all ages sit close together on benches and cushions in a timber hall at night round one big wooden radio set with a glowing dial, all leaning in to listen, snow at the dark windows and a fire in the stove. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/radio-broadcast-station.md BR8, BR20; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-night-voice",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: A guard in a heavy coat sits alone on a wall at three in the morning with a rifle across their knees and a small radio glowing beside them, smiling a little, a wide sleeping valley and a lit mast far off behind. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/radio-broadcast-station.md BR7, BR18; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-night-voice-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: A guard in a heavy coat sits alone on a wall at three in the morning with a rifle across their knees and a small radio glowing beside them, smiling a little, a wide sleeping valley and a lit mast far off behind. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/radio-broadcast-station.md BR7, BR18; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-persona-host",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: An empty radio studio at night: a large dark metal sphere with one softly glowing golden eye stands on the desk where a person would sit, a microphone on a bent arm before it, a record turning beside it, warm lamplight on padded walls. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/radio-broadcast-station.md BR42, BR49; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-persona-host-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: An empty radio studio at night: a large dark metal sphere with one softly glowing golden eye stands on the desk where a person would sit, a microphone on a bent arm before it, a record turning beside it, warm lamplight on padded walls. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/radio-broadcast-station.md BR42, BR49; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-region-scope",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: A person leans over a large round green glowing screen in a dark hut, its light on their face, small bright marks crossing it, while through the open door two tiny aircraft with lamps cross the dusk sky above far hills and a thin trail of smoke rises. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/living-region.md rows LR6 to LR16; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-region-scope-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: A person leans over a large round green glowing screen in a dark hut, its light on their face, small bright marks crossing it, while through the open door two tiny aircraft with lamps cross the dusk sky above far hills and a thin trail of smoke rises. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/living-region.md rows LR6 to LR16; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-crash-site",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: A crashed transport helicopter lies on its side in tall grass at dusk, smoke curling from it, and a rescue party with lanterns and a stretcher hurries towards a survivor who sits against a wheel and waves. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/living-region.md crossfire, and help-from-other-factions.md; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-crash-site-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: A crashed transport helicopter lies on its side in tall grass at dusk, smoke curling from it, and a rescue party with lanterns and a stretcher hurries towards a survivor who sits against a wheel and waves. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/living-region.md crossfire, and help-from-other-factions.md; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-digging-below",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: In a stone-walled room inside a mountain a person holds up a lantern and stares at a machine with a slowly turning paper drum, its thin pens drawing wild jagged lines. Under the floor, seen as if cut open, huge dark insects dig up through the earth towards the room. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/ground-listening.md GL2, GL5; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-digging-below-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: In a stone-walled room inside a mountain a person holds up a lantern and stares at a machine with a slowly turning paper drum, its thin pens drawing wild jagged lines. Under the floor, seen as if cut open, huge dark insects dig up through the earth towards the room. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/ground-listening.md GL2, GL5; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-geophones",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: A person kneels in the grass outside a wooden wall at night, pressing a short metal spike joined to a long wire into the soil, listening with headphones. In the far dark a line of tiny torches moves between the trees. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/ground-listening.md GL1, GL9; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-geophones-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: A person kneels in the grass outside a wooden wall at night, pressing a short metal spike joined to a long wire into the soil, listening with headphones. In the far dark a line of tiny torches moves between the trees. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/ground-listening.md GL1, GL9; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-ore-by-hammer",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: On a bare hillside one worker swings a big hammer down on a steel plate on the ground while another watches a small box with a trace on its screen. Under them, as if the hill were cut open, rings of sound spread down to a glowing vein of gold ore. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/ground-listening.md GL13; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-ore-by-hammer-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: On a bare hillside one worker swings a big hammer down on a steel plate on the ground while another watches a small box with a trace on its screen. Under them, as if the hill were cut open, rings of sound spread down to a glowing vein of gold ore. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/ground-listening.md GL13; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-laptop-camp",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: A traveller sits on a crate by a campfire in the hills, a thick sturdy laptop computer on their knees lighting their face, a hand-held radio joined to it by a curled wire, pack animals resting behind and a folding solar panel leaning on a pack. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/radio-pocket-computers.md PT1 to PT3; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-laptop-camp-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: A traveller sits on a crate by a campfire in the hills, a thick sturdy laptop computer on their knees lighting their face, a hand-held radio joined to it by a curled wire, pack animals resting behind and a folding solar panel leaning on a pack. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/radio-pocket-computers.md PT1 to PT3; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-phone-masts",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: A row of slim steel masts with three flat panels at each top marches over evening hills beside a road. In front a person in a coat leans on a truck, talking into a chunky mobile phone and laughing. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/radio-pocket-computers.md PT11 to PT13; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-phone-masts-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: A row of slim steel masts with three flat panels at each top marches over evening hills beside a road. In front a person in a coat leans on a truck, talking into a chunky mobile phone and laughing. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/radio-pocket-computers.md PT11 to PT13; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-harbour",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: A small wooden harbour at dusk: a fishing boat tied up to posts at a jetty, people handing crates up from its deck, coils of rope, a lit board on two poles, gulls, and a calm sea with the last light on it. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/working-boats.md WB16, WB32; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-harbour-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: A small wooden harbour at dusk: a fishing boat tied up to posts at a jetty, people handing crates up from its deck, coils of rope, a lit board on two poles, gulls, and a calm sea with the last light on it. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/working-boats.md WB16, WB32; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-workboat-storm",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: A large, strong, dark red and white workboat with a high wheelhouse forward, a long flat deck behind it with four big metal containers, and a small crane, climbs a huge wave in a storm, its searchlight shining through the spray. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/working-boats.md WB34 to WB39; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-workboat-storm-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: A large, strong, dark red and white workboat with a high wheelhouse forward, a long flat deck behind it with four big metal containers, and a small crane, climbs a huge wave in a storm, its searchlight shining through the spray. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/working-boats.md WB34 to WB39; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-salvage-tow",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: A sturdy tug-like workboat pulls a listing rusty cargo ship on a long taut cable through a grey choppy sea under a heavy sky with one band of amber light. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/working-boats.md WB13 to WB15; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-salvage-tow-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: A sturdy tug-like workboat pulls a listing rusty cargo ship on a long taut cable through a grey choppy sea under a heavy sky with one band of amber light. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/working-boats.md WB13 to WB15; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-life-raft",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: Three survivors in an orange rubber raft on a dark rolling sea, one holding up a burning red flare, and far off the searchlight of a ship turns towards them. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/working-boats.md WB40 to WB44; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-life-raft-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: Three survivors in an orange rubber raft on a dark rolling sea, one holding up a burning red flare, and far off the searchlight of a ship turns towards them. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/working-boats.md WB40 to WB44; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-lighthouse",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: A white stone lighthouse on a black rock shore at nightfall throws a broad golden beam over the sea, a keeper with a lantern climbs the steps to its door, and a small boat steers for the harbour below. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/working-boats.md WB20; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-lighthouse-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: A white stone lighthouse on a black rock shore at nightfall throws a broad golden beam over the sea, a keeper with a lantern climbs the steps to its door, and a small boat steers for the harbour below. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/working-boats.md WB20; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-mill",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: A tall timber windmill with four canvas sails turns over a golden grain field at sunset, its door open and warm inside, a miller white with flour carrying a sack to a cart. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/farming-production.md FP5 to FP11; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-mill-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: A tall timber windmill with four canvas sails turns over a golden grain field at sunset, its door open and warm inside, a miller white with flour carrying a sack to a cart. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/farming-production.md FP5 to FP11; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-harvest-supper",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: A long table of planks in a barn at night, hung with lanterns, people of all ages eating and laughing over loaves, pies and jugs, a big tractor standing in the shadow behind them. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/farming-production.md FP17; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-harvest-supper-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: A long table of planks in a barn at night, hung with lanterns, people of all ages eating and laughing over loaves, pies and jugs, a big tractor standing in the shadow behind them. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/farming-production.md FP17; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-weather-balloon",
+    "engine": "schnell",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "prompt": "Painted illustration: Two people on a windy hilltop at first light let go of a large pale round balloon with a small box hanging under it on a string, a little shed and a white slatted box on legs behind them. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/weather-station.md WX5; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "ahead-weather-balloon-zimage",
+    "engine": "zimage",
+    "width": 1280,
+    "height": 720,
+    "seeds": [
+      315,
+      316
+    ],
+    "prompt": "Painted illustration: Two people on a windy hilltop at first light let go of a large pale round balloon with a small box hanging under it on a string, a little shed and a white slatted box on legs behind them. Painterly but clean, flat shapes with dark outlines, muted earth tones with amber light, dark teal dusk sky, wide composition, the lower third darker and uncluttered. No text, no logos, no watermark.",
+    "art_plan": {
+      "for": "docs/development/weather-station.md WX5; later the guide chapter or Workshop card of the feature",
+      "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+      "why": "made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  }
+]

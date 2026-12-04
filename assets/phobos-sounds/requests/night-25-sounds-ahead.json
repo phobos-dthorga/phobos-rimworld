@@ -1,0 +1,594 @@
+[
+  {
+    "name": "n25-tape-put-in",
+    "engine": "sa3-sfx",
+    "seconds": 3,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": false,
+    "prompt": "A small plastic cassette tape slid into an old tape recorder and its plastic lid pressed shut with a soft click. Dry and clean, no voices, no music. Not loud, not alarming. Length: 3 seconds",
+    "art_plan": {
+      "sound": "S210",
+      "why": "S210, radio-care-mail.md CL18: a tape put into the recorder; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-tape-play",
+    "engine": "sa3-sfx",
+    "seconds": 2,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": false,
+    "prompt": "One chunky mechanical button pressed down on an old tape recorder: a solid, soft clunk, and the motor taking up. Dry and clean, no voices, no music. Not loud, not alarming. Length: 2 seconds",
+    "art_plan": {
+      "sound": "S211",
+      "why": "S211, radio-care-mail.md CL18: play or record pressed; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-tape-running",
+    "engine": "sa3-sfx",
+    "seconds": 10,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": true,
+    "prompt": "An old cassette recorder running with nothing on the tape: a faint soft tape hiss and the quiet, slow turning of its small wheels. Low pitched, even and unbroken, no beeps, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+    "art_plan": {
+      "sound": "S212",
+      "why": "S212, radio-care-mail.md CL18: the recorder running (loop); made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-tape-ends",
+    "engine": "sa3-sfx",
+    "seconds": 2,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": false,
+    "prompt": "An old cassette recorder reaching the end of its tape: the wheels stop and the button springs up with a clack. Dry and clean, no voices, no music. Not loud, not alarming. Length: 2 seconds",
+    "art_plan": {
+      "sound": "S213",
+      "why": "S213, radio-care-mail.md CL18: the tape runs out; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-tape-rewind",
+    "engine": "sa3-sfx",
+    "seconds": 5,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": false,
+    "prompt": "A cassette tape winding back quickly in an old recorder: a soft rising whirr that slows and stops with a click. Dry and clean, no voices, no music. Not loud, not alarming. Length: 5 seconds",
+    "art_plan": {
+      "sound": "S214",
+      "why": "S214, radio-care-mail.md CL18: winding back; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-tape-wallet",
+    "engine": "sa3-sfx",
+    "seconds": 4,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": false,
+    "prompt": "A zip-up fabric case opened with one long zip, then thick plastic sleeves leafed over. Dry and clean, no voices, no music. Not loud, not alarming. Length: 4 seconds",
+    "art_plan": {
+      "sound": "S215",
+      "why": "S215, radio-care-mail.md CL12: the wallet opened; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-camera-running",
+    "engine": "sa3-sfx",
+    "seconds": 8,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": true,
+    "prompt": "An old shoulder video camera filming: a quiet, smooth motor and tape mechanism turning inside a plastic case. Low pitched, even and unbroken, no beeps, no voices, no music. Not loud, not alarming. Length: 8 seconds",
+    "art_plan": {
+      "sound": "S216",
+      "why": "S216, radio-care-mail.md CL19: the camera filming (loop); made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-studio-door",
+    "engine": "sa3-sfx",
+    "seconds": 3,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": false,
+    "prompt": "A heavy padded door closing slowly and sealing a quiet room, the sound outside cut off with a soft thump. Dry and clean, no voices, no music. Not loud, not alarming. Length: 3 seconds",
+    "art_plan": {
+      "sound": "S217",
+      "why": "S217, radio-broadcast-station.md BR2: the studio closed for a show; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-record-needle",
+    "engine": "sa3-sfx",
+    "seconds": 5,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": false,
+    "prompt": "The needle of a record player set down on an old record: a soft bump, then gentle crackle in the groove, no music. Dry and clean, no voices, no music. Not loud, not alarming. Length: 5 seconds",
+    "art_plan": {
+      "sound": "S218",
+      "why": "S218, radio-broadcast-station.md BR13: a record put on; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-dial-tuning",
+    "engine": "sa3-sfx",
+    "seconds": 6,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": false,
+    "prompt": "The dial of an old shortwave radio turned slowly across the bands: soft static, a faint whistle sliding past and fading into static again. Dry and clean, no voices, no music. Not loud, not alarming. Length: 6 seconds",
+    "art_plan": {
+      "sound": "S219",
+      "why": "S219, radio-everyday-and-radar.md RE1, RE2: turning the dial of a receiver; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-screen-door",
+    "engine": "sa3-sfx",
+    "seconds": 3,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": false,
+    "prompt": "The small slatted wooden door of a weather box opened on a light brass hinge, and shut again with a wooden tap. Dry and clean, no voices, no music. Not loud, not alarming. Length: 3 seconds",
+    "art_plan": {
+      "sound": "S220",
+      "why": "S220, weather-station.md WX3, WX4: the weather screen read (built, silent today); made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-barometer-tap",
+    "engine": "sa3-sfx",
+    "seconds": 2,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": false,
+    "prompt": "A fingertip tapping twice on the thick glass of a brass barometer. Dry and clean, no voices, no music. Not loud, not alarming. Length: 2 seconds",
+    "art_plan": {
+      "sound": "S221",
+      "why": "S221, weather-station.md WX2: the glass tapped (built, silent today); made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-balloon-filling",
+    "engine": "sa3-sfx",
+    "seconds": 6,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": false,
+    "prompt": "A large rubber weather balloon being filled from a gas bottle: a steady soft hiss and the rubber stretching. Dry and clean, no voices, no music. Not loud, not alarming. Length: 6 seconds",
+    "art_plan": {
+      "sound": "S222",
+      "why": "S222, weather-station.md WX5: a balloon filled; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-transformer-hum",
+    "engine": "sa3-sfx",
+    "seconds": 10,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": true,
+    "prompt": "A large outdoor electrical transformer at work: a deep, smooth, steady hum. Low pitched, even and unbroken, no beeps, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+    "art_plan": {
+      "sound": "S223",
+      "why": "S223, power-lines: the line transformer at work (loop; built, silent today); made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-dish-turning",
+    "engine": "sa3-sfx",
+    "seconds": 10,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": true,
+    "prompt": "A huge steel dish turning very slowly on its track: deep, smooth electric motors and the low rumble of heavy wheels on a rail. Low pitched, even and unbroken, no beeps, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+    "art_plan": {
+      "sound": "S224",
+      "why": "S224, radio-huge-telescopes.md: the great dish turning (loop; built, silent today); made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-telescope-tape",
+    "engine": "sa3-sfx",
+    "seconds": 8,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": true,
+    "prompt": "A large reel-to-reel data tape machine from an old computer room turning, with short soft starts and stops of its big reels. Low pitched, even and unbroken, no beeps, no voices, no music. Not loud, not alarming. Length: 8 seconds",
+    "art_plan": {
+      "sound": "S225",
+      "why": "S225, radio-huge-telescopes.md: a tape worked out at a bench (loop; built, silent today); made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-drum-pens",
+    "engine": "sa3-sfx",
+    "seconds": 10,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": true,
+    "prompt": "A paper drum turning slowly by clockwork with fine pens drawing on it: a gentle steady scratching and a soft slow tick. Low pitched, even and unbroken, no beeps, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+    "art_plan": {
+      "sound": "S226",
+      "why": "S226, ground-listening.md GL2: the recorder (loop); made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-pens-jump",
+    "engine": "sa3-sfx",
+    "seconds": 4,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": false,
+    "prompt": "Fine pens on a turning paper drum suddenly scratching fast and wide, rattling on their arms, then calming down. Dry and clean, no voices, no music. Not loud, not alarming. Length: 4 seconds",
+    "art_plan": {
+      "sound": "S227",
+      "why": "S227, ground-listening.md GL2: something is heard; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-digging-below",
+    "engine": "sa3-sfx",
+    "seconds": 10,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": true,
+    "prompt": "Something large digging far below through packed earth and stones, heard through the ground: muffled scraping, crumbling soil and dull thuds. Low pitched, even and unbroken, no beeps, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+    "art_plan": {
+      "sound": "S228",
+      "why": "S228, ground-listening.md GL5: insects digging, as a geophone hears them (loop); made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-charge-below",
+    "engine": "sa3-sfx",
+    "seconds": 4,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": false,
+    "prompt": "An explosive charge going off deep underground: one heavy muffled thud, then earth and small stones settling. Dry and clean, no voices, no music. Not loud, not alarming. Length: 4 seconds",
+    "art_plan": {
+      "sound": "S229",
+      "why": "S229, ground-listening.md GL8: a charge goes off underground; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-hammer-plate",
+    "engine": "sa3-sfx",
+    "seconds": 2,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": false,
+    "prompt": "A heavy sledgehammer striking a thick steel plate that lies flat on the soil: one short dull clang. Dry and clean, no voices, no music. Not loud, not alarming. Length: 2 seconds",
+    "art_plan": {
+      "sound": "S230",
+      "why": "S230, ground-listening.md GL13: the hammer on its plate; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-laptop-keys",
+    "engine": "sa3-sfx",
+    "seconds": 8,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": true,
+    "prompt": "Somebody typing at an easy pace on the soft, deep keys of a sturdy old laptop computer. Low pitched, even and unbroken, no beeps, no voices, no music. Not loud, not alarming. Length: 8 seconds",
+    "art_plan": {
+      "sound": "S231",
+      "why": "S231, radio-pocket-computers.md PT1, PT2: writing on the laptop (loop); made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-laptop-lid",
+    "engine": "sa3-sfx",
+    "seconds": 3,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": false,
+    "prompt": "The lid of a thick rugged laptop computer unlatched and opened, then its small fan starting up softly. Dry and clean, no voices, no music. Not loud, not alarming. Length: 3 seconds",
+    "art_plan": {
+      "sound": "S232",
+      "why": "S232, radio-pocket-computers.md PT1: opened; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-terminal-buzz",
+    "engine": "sa3-sfx",
+    "seconds": 2,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": false,
+    "prompt": "A small pocket device buzzing twice, softly, inside a cloth pocket. Dry and clean, no voices, no music. Not loud, not alarming. Length: 2 seconds",
+    "art_plan": {
+      "sound": "S233",
+      "why": "S233, radio-pocket-computers.md PT6: a message comes; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-workboat-idle",
+    "engine": "sa3-sfx",
+    "seconds": 12,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": true,
+    "prompt": "The big slow diesel engines of a large workboat idling, heard from the jetty: a deep even throb, with exhaust water splashing. Low pitched, even and unbroken, no beeps, no voices, no music. Not loud, not alarming. Length: 12 seconds",
+    "art_plan": {
+      "sound": "S234",
+      "why": "S234, working-boats.md WB34: the large workboat idling (loop); made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-workboat-load",
+    "engine": "sa3-sfx",
+    "seconds": 12,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": true,
+    "prompt": "The big diesel engines of a large workboat working hard, heard from its deck: a deep strong steady roar, with water rushing along the hull. Low pitched, even and unbroken, no beeps, no voices, no music. Not loud, not alarming. Length: 12 seconds",
+    "art_plan": {
+      "sound": "S235",
+      "why": "S235, working-boats.md WB34: the large workboat working hard (loop); made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-workboat-horn",
+    "engine": "sa3-sfx",
+    "seconds": 5,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": false,
+    "prompt": "One long, very low ship's horn heard across a harbour, warm and distant. Dry and clean, no voices, no music. Not loud, not alarming. Length: 5 seconds",
+    "art_plan": {
+      "sound": "S236",
+      "why": "S236, working-boats.md WB34, WB33: a ship announces herself; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-boat-moored",
+    "engine": "sa3-sfx",
+    "seconds": 12,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": true,
+    "prompt": "A wooden boat tied up at a jetty on a calm evening: small waves lapping on the hull, ropes creaking slowly, a fender rubbing on a post. Low pitched, even and unbroken, no beeps, no voices, no music. Not loud, not alarming. Length: 12 seconds",
+    "art_plan": {
+      "sound": "S237",
+      "why": "S237, working-boats.md WB16: a boat moored (loop); made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-mooring-rope",
+    "engine": "sa3-sfx",
+    "seconds": 4,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": false,
+    "prompt": "A heavy wet rope thrown on a wooden jetty, pulled tight and wound round an iron post, creaking. Dry and clean, no voices, no music. Not loud, not alarming. Length: 4 seconds",
+    "art_plan": {
+      "sound": "S238",
+      "why": "S238, working-boats.md WB16: made fast; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-anchor-chain",
+    "engine": "sa3-sfx",
+    "seconds": 6,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": false,
+    "prompt": "A heavy anchor chain running out through an iron pipe into the sea, and stopping with a clank. Dry and clean, no voices, no music. Not loud, not alarming. Length: 6 seconds",
+    "art_plan": {
+      "sound": "S239",
+      "why": "S239, working-boats.md WB39: the anchor let go; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-bilge-pump",
+    "engine": "sa3-sfx",
+    "seconds": 10,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": true,
+    "prompt": "A bilge pump working inside a ship: a steady, low chugging motor and water poured out over the side. Low pitched, even and unbroken, no beeps, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+    "art_plan": {
+      "sound": "S240",
+      "why": "S240, working-boats.md WB40: the pumps holding (loop); made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-foghorn",
+    "engine": "sa3-sfx",
+    "seconds": 6,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": false,
+    "prompt": "An old lighthouse foghorn far across the water: one very deep, soft, long note that dies away over the sea. Dry and clean, no voices, no music. Not loud, not alarming. Length: 6 seconds",
+    "art_plan": {
+      "sound": "S241",
+      "why": "S241, working-boats.md WB20: the lighthouse in fog; made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-bell-buoy",
+    "engine": "sa3-sfx",
+    "seconds": 12,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": true,
+    "prompt": "A bell buoy rocking on slow waves: a soft iron bell struck now and then at uneven times, water washing round it. Low pitched, even and unbroken, no beeps, no voices, no music. Not loud, not alarming. Length: 12 seconds",
+    "art_plan": {
+      "sound": "S242",
+      "why": "S242, working-boats.md WB21: a buoy (loop); made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-millstones",
+    "engine": "sa3-sfx",
+    "seconds": 10,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": true,
+    "prompt": "Large millstones grinding grain inside a wooden mill: a low, even rumble, wooden gears turning and grain trickling. Low pitched, even and unbroken, no beeps, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+    "art_plan": {
+      "sound": "S243",
+      "why": "S243, farming-production.md FP5: the grain mill (loop); made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-oil-press",
+    "engine": "sa3-sfx",
+    "seconds": 10,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": true,
+    "prompt": "A screw press squeezing seeds for oil: a slow, low, heavy motor, a soft crunching, and oil dripping into a pan. Low pitched, even and unbroken, no beeps, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+    "art_plan": {
+      "sound": "S244",
+      "why": "S244, farming-production.md FP6: the oil press (loop); made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-windmill-sails",
+    "engine": "sa3-sfx",
+    "seconds": 12,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": true,
+    "prompt": "The big canvas sails of an old windmill passing one after another: a slow soft whoosh, and the wooden shaft creaking. Low pitched, even and unbroken, no beeps, no voices, no music. Not loud, not alarming. Length: 12 seconds",
+    "art_plan": {
+      "sound": "S245",
+      "why": "S245, farming-production.md FP11: the windmill (loop); made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  },
+  {
+    "name": "n25-soap-kettle",
+    "engine": "sa3-sfx",
+    "seconds": 8,
+    "seeds": [
+      251,
+      252,
+      253
+    ],
+    "loop": true,
+    "prompt": "A big iron kettle of thick soap simmering over a low fire: slow, heavy, soft bubbles and a wooden paddle stirring. Low pitched, even and unbroken, no beeps, no voices, no music. Not loud, not alarming. Length: 8 seconds",
+    "art_plan": {
+      "sound": "S246",
+      "why": "S246, farming-production.md FP10: the soap kettle (loop); made ahead of its feature, on the owner's word of 5 Dec 2026 (\"look into the design notes for a few slices ahead on everything\"; \"I'd rather waste electricity than time\"). Not for the Picks page until a session builds the feature"
+    }
+  }
+]
