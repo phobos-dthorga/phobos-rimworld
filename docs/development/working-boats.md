@@ -801,7 +801,7 @@ All in the world, so bought, one card each ([paid rules](paid-image-generation-r
 
 | Slice | Pictures |
 | --- | --- |
-| 1 | **Three mooring posts, their three fenders, three harbour boards**: bought on 4 Dec 2026 (`assets/phobos-vehicles/requests/harbour-paid.json`). The signal mast's cone and ball are drawn by script. A small world-map icon for a moored boat waits for a local night run |
+| 1 | **Three mooring posts, their three fenders, three harbour boards**: bought on 4 Dec 2026 (`assets/phobos-vehicles/requests/harbour-paid.json`; the signal mast again in `harbour-mast-fix-paid.json`, as its first tries read as a cross over a shrine). The signal mast's cone and ball are drawn by script. A small world-map icon for a moored boat waits for a local night run |
 | 2a, 2b | Small icons: adrift, a find, passage, a raft. **The life raft and floating planks**, seen on a map |
 | 3 | **The large workboat** (below). The workshop, sick bay and rescue containers |
 | 4 | The laboratory and radio containers; furniture for her rooms only where the game has none that fits |

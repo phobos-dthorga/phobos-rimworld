@@ -1,0 +1,27 @@
+[
+ {
+  "name": "harbour-board-mast",
+  "title": "Harbour board: signal mast and board (rigged like a ship's mast)",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1536,
+  "seeds": [
+   3,
+   4
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Mast.png",
+    "role": "our approved radio mast from the same game: match its camera, outline weight, shading and finish; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the harbour board with its first upgrade (docs/development/working-boats.md, WB16, WB32 and WB45 to WB47)",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/BoardMast.png",
+   "size": "a 2 by 1 building drawn about 2.4 cells wide and 3.6 tall; requested at 1024 by 1536",
+   "why": "stands in the game world, so the paid service; the owner's cards of 4 Dec 2026: all three styles of each as upgrades, up to US$5. Tries 1 and 2 (harbour-paid.json) read as a white cross over a small shrine; this is the one correction, with a different rig and no roof"
+  },
+  "prompt": "STEEP HIGH-ANGLE VIEW FROM ABOVE AND SLIGHTLY IN FRONT, exactly as Image 1 is drawn and as the game RimWorld draws its standing lamps and signs: the object stands upright, its foot at the BOTTOM of the canvas and its top towards the TOP, facing us squarely. No isometric angle, no tilt, left and right symmetrical in view.\n\nCreate an ORIGINAL game building sprite of a harbour signal station mast, rigged like the signal mast of an old steamship. Image 1 is our approved mast from the same game: match its camera, outline weight, shading and finish only; draw a completely different object.\n\nPortrait canvas, plain pure white background, the object centred, its height filling about 94 percent of the canvas. The mast must NOT look like a cross. It is made of two overlapping poles, as a ship's mast is: a thick varnished brown lower pole, and a thinner white upper pole fixed in front of it, the two overlapping for a short way between two black iron bands. At that overlap sits a small square wooden lookout platform with a low rail. From just under the platform ONE long slanting spar, a gaff, rises up and out to the RIGHT at forty-five degrees. Near the top of the upper pole are TWO short thin crossarms, one above the other, the lower one wider. Dark rope stays run from the platform down to the ground on both sides, spread wide like a narrow tent, with rope ladder rungs between the two stays on the left. Two thin bare signal lines hang from the lower crossarm to the platform rail. NOTHING hangs on the lines: no flags, balls, cones or lamps.\n\nAt the foot, in front of the lower pole, a wide LOW open blackboard in a plain thick wooden frame leans back on two short legs: no roof, no case, no box. It shows three simple white chalk wave lines and nothing else. Beside it, at the right, one round brass barometer with a plain pale blank face on a short post.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals, birds or boats. No water, planks, ground or shadow outside the object."
+ }
+]
