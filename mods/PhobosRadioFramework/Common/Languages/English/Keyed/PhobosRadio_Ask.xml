@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- What can be asked of a town by mail, and its answers (Radio 0.191.0; docs/development/radio-mail.md, slice 4). Agent-authored, for the owner's review. -->
+
+  <!-- The Ask part of the mail window. -->
+  <PhobosRadioAsk_Tab>Ask</PhobosRadioAsk_Tab>
+  <PhobosRadioAsk_TabTip>What you can ask a town for: its prices, its news, when HF will be open, somewhere worth a journey, a book. Once, or every few days.</PhobosRadioAsk_TabTip>
+  <PhobosRadioAsk_Section>What you can ask for</PhobosRadioAsk_Section>
+  <PhobosRadioAsk_SectionOf>What you can ask {TOWN} for</PhobosRadioAsk_SectionOf>
+  <PhobosRadioAsk_NoTowns>No town can be reached by mail from here. A satellite that carries mail, a data modem or the HF modem would change that.</PhobosRadioAsk_NoTowns>
+  <PhobosRadioAsk_Last>asked {TIME} ago</PhobosRadioAsk_Last>
+  <PhobosRadioAsk_Send>Ask for what is ticked ({COUNT})</PhobosRadioAsk_Send>
+  <PhobosRadioAsk_SendNone>Tick what you want</PhobosRadioAsk_SendNone>
+  <PhobosRadioAsk_Sent>{COUNT} question(s) to {TOWN} are with your station. The answers come in your mail.</PhobosRadioAsk_Sent>
+  <PhobosRadioAsk_TooSoon>You have asked {FACTION} already. You can ask again in {TIME}.</PhobosRadioAsk_TooSoon>
+  <PhobosRadioAsk_AgainLabel>Ask again</PhobosRadioAsk_AgainLabel>
+  <PhobosRadioAsk_AgainTip>Ask {TOWN} for the same again: {KIND}.</PhobosRadioAsk_AgainTip>
+
+  <!-- Standing orders. -->
+  <PhobosRadioAsk_SectionOrders>Asked for every few days</PhobosRadioAsk_SectionOrders>
+  <PhobosRadioAsk_Once>Only when asked</PhobosRadioAsk_Once>
+  <PhobosRadioAsk_OnceOption>Only when I ask</PhobosRadioAsk_OnceOption>
+  <PhobosRadioAsk_EveryDays>Every {DAYS} days</PhobosRadioAsk_EveryDays>
+  <PhobosRadioAsk_OrderTip>Your station can ask {TOWN} for this by itself every few days, with nobody at the desk. It costs no goodwill. Your homes can have {MOST} of these in all.</PhobosRadioAsk_OrderTip>
+  <PhobosRadioAsk_OrderSet>Your station will ask {TOWN} for this every {DAYS} days: {KIND}.</PhobosRadioAsk_OrderSet>
+  <PhobosRadioAsk_OrderEnded>Your station no longer asks {TOWN} for this by itself: {KIND}.</PhobosRadioAsk_OrderEnded>
+  <PhobosRadioAsk_OrdersFull>Your station already asks for {MOST} things by itself. Stop one of them first.</PhobosRadioAsk_OrdersFull>
+  <PhobosRadioAsk_OrderTownGone>{TOWN} is no more, so your station no longer asks it for this: {KIND}.</PhobosRadioAsk_OrderTownGone>
+  <PhobosRadioAsk_OrderUnderWay>The last one is still on its way.</PhobosRadioAsk_OrderUnderWay>
+  <PhobosRadioAsk_OrderLine>{KIND} from {TOWN}, every {DAYS} days</PhobosRadioAsk_OrderLine>
+  <PhobosRadioAsk_OrderNext>asked for next in {TIME}</PhobosRadioAsk_OrderNext>
+  <PhobosRadioAsk_OrderSoon>asked for within the hour</PhobosRadioAsk_OrderSoon>
+  <PhobosRadioAsk_OrderStop>Stop</PhobosRadioAsk_OrderStop>
+
+  <!-- Prices. -->
+  <PhobosRadioAsk_NoTrader>Nobody at {TOWN} trades.</PhobosRadioAsk_NoTrader>
+  <PhobosRadioAsk_PricesSubject>What we sell, and what we pay</PhobosRadioAsk_PricesSubject>
+  <PhobosRadioAsk_PricesNone>You asked {TOWN} for its prices. There is nothing here to sell at the moment, and nothing you have that our trader would take. Ask again when we have had new stock.</PhobosRadioAsk_PricesNone>
+  <PhobosRadioAsk_PricesNote>These are the prices your best negotiator would be given if they traded at {TOWN} now. The trader has {SILVER} silver to buy with. New stock comes in {TIME}: after that, prices and goods may be quite different.</PhobosRadioAsk_PricesNote>
+  <PhobosRadioAsk_PricesNoteNoDate>These are the prices your best negotiator would be given if they traded at {TOWN} now. The trader has {SILVER} silver to buy with.</PhobosRadioAsk_PricesNoteNoDate>
+  <PhobosRadioAsk_PricesLog>{TOWN} sent its prices by mail.</PhobosRadioAsk_PricesLog>
+  <PhobosRadioAsk_TheySell>We sell</PhobosRadioAsk_TheySell>
+  <PhobosRadioAsk_TheyPay>We pay you</PhobosRadioAsk_TheyPay>
+  <PhobosRadioAsk_NoLines>Nothing at the moment.</PhobosRadioAsk_NoLines>
+  <PhobosRadioAsk_Price>{PRICE}</PhobosRadioAsk_Price>
+  <PhobosRadioAsk_PriceFrom>from {PRICE}</PhobosRadioAsk_PriceFrom>
+  <PhobosRadioAsk_SellTip>{THING}: {PRICE} silver each. They had {COUNT}.</PhobosRadioAsk_SellTip>
+  <PhobosRadioAsk_PayTip>{THING}: they pay {PRICE} silver each. You had {COUNT}.</PhobosRadioAsk_PayTip>
+  <PhobosRadioAsk_CompareLabel>Compare prices</PhobosRadioAsk_CompareLabel>
+  <PhobosRadioAsk_CompareTip>The last prices each town has sent you, side by side.</PhobosRadioAsk_CompareTip>
+  <PhobosRadioAsk_PriceListTitle>Prices, town by town</PhobosRadioAsk_PriceListTitle>
+  <PhobosRadioAsk_PriceListEmpty>No town has sent you its prices yet. Ask one for them in the Ask part of your mail.</PhobosRadioAsk_PriceListEmpty>
+  <PhobosRadioAsk_PriceListFoot>In silver, each. A frame marks the best price in a row. "From" is the least they ask for a thing that comes in better and worse. The nearest town stands first.</PhobosRadioAsk_PriceListFoot>
+  <PhobosRadioAsk_SideSell>What they sell</PhobosRadioAsk_SideSell>
+  <PhobosRadioAsk_SideSellTip>What each town had for sale, and what it asks for it.</PhobosRadioAsk_SideSellTip>
+  <PhobosRadioAsk_SidePay>What they pay</PhobosRadioAsk_SidePay>
+  <PhobosRadioAsk_SidePayTip>What each town pays for what you have.</PhobosRadioAsk_SidePayTip>
+  <PhobosRadioAsk_YouHave>you have {COUNT}</PhobosRadioAsk_YouHave>
+  <PhobosRadioAsk_TownAway>{KM} km away</PhobosRadioAsk_TownAway>
+  <PhobosRadioAsk_TownSilver>{SILVER} silver</PhobosRadioAsk_TownSilver>
+  <PhobosRadioAsk_TownAge>{TIME} ago</PhobosRadioAsk_TownAge>
+  <PhobosRadioAsk_TownOld>old: {TIME} ago</PhobosRadioAsk_TownOld>
+  <PhobosRadioAsk_TownTip>{TOWN} sent these prices {TIME} ago, and has had no new stock since.\n\nClick to see the town on the world map.</PhobosRadioAsk_TownTip>
+  <PhobosRadioAsk_TownOldTip>{TOWN} sent these prices {TIME} ago and has had new stock since. What it has and what it asks may be quite different now: ask again before you set out.\n\nClick to see the town on the world map.</PhobosRadioAsk_TownOldTip>
+  <PhobosRadioAsk_BestBuyTip>The least any of these towns asks for it.</PhobosRadioAsk_BestBuyTip>
+  <PhobosRadioAsk_BestSellTip>The most any of these towns pays for it.</PhobosRadioAsk_BestSellTip>
+
+  <!-- News of a region: a town's operator writes it, and every line is so. -->
+  <PhobosRadioAsk_NewsSubject>How things stand at {TOWN}</PhobosRadioAsk_NewsSubject>
+  <PhobosRadioAsk_NewsLog>{TOWN} sent its news by mail.</PhobosRadioAsk_NewsLog>
+  <PhobosRadioAsk_NewsWeather>It is {SEASON} here, and {TEMPERATURE} at the door. {HOW}</PhobosRadioAsk_NewsWeather>
+  <PhobosRadioAsk_NewsBitter>Nobody stays out longer than they must.</PhobosRadioAsk_NewsBitter>
+  <PhobosRadioAsk_NewsCold>Cold enough to keep the stove lit.</PhobosRadioAsk_NewsCold>
+  <PhobosRadioAsk_NewsMild>Good weather for work, so everybody works.</PhobosRadioAsk_NewsMild>
+  <PhobosRadioAsk_NewsHot>Hot. We do the heavy work before breakfast.</PhobosRadioAsk_NewsHot>
+  <PhobosRadioAsk_NewsBurning>Too hot for people or animals. We sleep through the afternoon and work at night.</PhobosRadioAsk_NewsBurning>
+  <PhobosRadioAsk_NewsCondition>You will have it too, wherever you are: {CONDITION}.</PhobosRadioAsk_NewsCondition>
+  <PhobosRadioAsk_NewsTrade>Our trader ({TRADER}) has most of this: {PLENTY}. Hard to get here: {SHORT}.</PhobosRadioAsk_NewsTrade>
+  <PhobosRadioAsk_NewsRestock>New stock is due in {TIME}.</PhobosRadioAsk_NewsRestock>
+  <PhobosRadioAsk_NewsDeals>{TOWN} ({TRADER})</PhobosRadioAsk_NewsDeals>
+  <PhobosRadioAsk_NewsNeighbours>Others near us who trade: {LIST}.</PhobosRadioAsk_NewsNeighbours>
+  <PhobosRadioAsk_NewsEnemy>We keep a watch at night. The people of {FACTION} are no friends of ours, and {TOWN} is only {KM} km {BEARING} of us.</PhobosRadioAsk_NewsEnemy>
+  <PhobosRadioAsk_NewsRuin>There was a settlement {PLACE}. There is not any more.</PhobosRadioAsk_NewsRuin>
+  <PhobosRadioAsk_NewsWar>We are at war with {LIST}.</PhobosRadioAsk_NewsWar>
+  <PhobosRadioAsk_NewsAllies>We stand with {LIST}.</PhobosRadioAsk_NewsAllies>
+
+  <!-- A week of HF. -->
+  <PhobosRadioAsk_OpeningsNoHf>You have no HF station, so a week of HF would be no use to you.</PhobosRadioAsk_OpeningsNoHf>
+  <PhobosRadioAsk_OpeningsTownNoHf>{TOWN} has no HF set, so it knows nothing of the HF bands.</PhobosRadioAsk_OpeningsTownNoHf>
+  <PhobosRadioAsk_OpeningsSubject>HF for the coming week</PhobosRadioAsk_OpeningsSubject>
+  <PhobosRadioAsk_OpeningsLog>{TOWN} sent a week of HF openings by mail.</PhobosRadioAsk_OpeningsLog>
+  <PhobosRadioAsk_OpeningsNote>When each band will be open from {HOME}, by the clock of {HOME}, between two plain stations with a wire antenna each. Your own antennas may do better or worse. A solar flare shuts HF on the day side of the planet, whatever this says: nobody can tell of one a week before.</PhobosRadioAsk_OpeningsNote>
+  <PhobosRadioAsk_OpeningsLegend>Full box: speech gets through. Low bar: Morse only. Empty: shut. The number is the band in metres, the red frame is now.</PhobosRadioAsk_OpeningsLegend>
+  <PhobosRadioAsk_OpeningsPlace>To {PLACE}, {KM} km</PhobosRadioAsk_OpeningsPlace>
+  <PhobosRadioAsk_OpeningsWorking>Being worked out...</PhobosRadioAsk_OpeningsWorking>
+  <PhobosRadioAsk_OpeningsBest>Open longest: {DAY}, {HOURS}, on {BANDS}.</PhobosRadioAsk_OpeningsBest>
+  <PhobosRadioAsk_OpeningsBestMorse>Morse only. Open longest: {DAY}, {HOURS}, on {BANDS}.</PhobosRadioAsk_OpeningsBestMorse>
+  <PhobosRadioAsk_OpeningsNever>Not open again before the week is out.</PhobosRadioAsk_OpeningsNever>
+  <PhobosRadioAsk_OpeningsSpeechTip>{HOURS}: speech gets through to {PLACE} on {BAND}.</PhobosRadioAsk_OpeningsSpeechTip>
+  <PhobosRadioAsk_OpeningsMorseTip>{HOURS}: Morse gets through to {PLACE} on {BAND}, speech does not.</PhobosRadioAsk_OpeningsMorseTip>
+
+  <!-- A lead. The first of these is the game's own sentence going on: "... learned of" a place, told by this. -->
+  <PhobosRadioAsk_LeadDiscovered>A letter from {TOWN} told you of</PhobosRadioAsk_LeadDiscovered>
+  <PhobosRadioAsk_LeadSubject>Nothing worth a journey</PhobosRadioAsk_LeadSubject>
+  <PhobosRadioAsk_LeadNone>We asked everybody here, and nobody at {TOWN} knows of anything near you that would be worth the journey. We take nothing for that. Ask again another time.</PhobosRadioAsk_LeadNone>
+  <PhobosRadioAsk_LeadNote>A quest, kept with your others: {QUEST}.\n\n{DESCRIPTION}</PhobosRadioAsk_LeadNote>
+  <PhobosRadioAsk_LeadAccept>You have {TIME} to accept it.</PhobosRadioAsk_LeadAccept>
+  <PhobosRadioAsk_LeadLog>{TOWN} told you of something worth a journey: {QUEST}.</PhobosRadioAsk_LeadLog>
+  <PhobosRadioAsk_OpenQuestLabel>Open the quest</PhobosRadioAsk_OpenQuestLabel>
+  <PhobosRadioAsk_OpenQuestTip>See it among your quests.</PhobosRadioAsk_OpenQuestTip>
+  <PhobosRadioAsk_QuestGone>This quest is no longer among yours.</PhobosRadioAsk_QuestGone>
+  <PhobosRadioAsk_ShowSiteLabel>Show where it is</PhobosRadioAsk_ShowSiteLabel>
+  <PhobosRadioAsk_ShowSiteTip>See it on the world map: {PLACE}.</PhobosRadioAsk_ShowSiteTip>
+  <PhobosRadioAsk_Sketching>...</PhobosRadioAsk_Sketching>
+  <PhobosRadioAsk_North>N</PhobosRadioAsk_North>
+</LanguageData>

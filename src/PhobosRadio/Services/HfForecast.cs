@@ -100,6 +100,22 @@ public static class HfForecast
             SpeechLines.LeastDb(speech, rules), SpeechLines.LeastDb(morse, rules));
     }
 
+    /// <summary>
+    /// What a band carries between two tiles at another time (Radio 0.191.0: a week of openings by mail), by that day's own roll and between two plain stations; and how far over the
+    /// sky's noise it comes, in dB, to tell two bands apart. No flare is in it: that is asked only of the present.
+    /// </summary>
+    internal static (HfCarry Carry, double ClearDb) CarryAt(BandDef band, PlanetTile a, PlanetTile b, double km, long tick)
+    {
+        int ahead = (int)(tick - Find.TickManager.TicksAbs);
+        // At nought it would be the present, flare and all.
+        return HfService.Ahead(ahead == 0 ? 1 : ahead, () =>
+        {
+            if (HfService.SkywaveDb(band, a, b, km, HfCarryRule.HeightMetres, HfCarryRule.HeightMetres, true, true) is not { } loss) return (HfCarry.None, double.NegativeInfinity);
+            double Noise(double hz) => HfService.NoiseDbm(band, a, hz) ?? double.PositiveInfinity;
+            return (Carry(loss, Noise), -loss - Noise(SpeechMode.bandwidthHz));
+        });
+    }
+
     /// <summary>HF's speech, SSB.</summary>
     static ModeDef SpeechMode => DefDatabase<ModeDef>.GetNamedSilentFail("PhobosRadio_VoiceSSB") ?? DefDatabase<ModeDef>.AllDefsListForReading[0];
 

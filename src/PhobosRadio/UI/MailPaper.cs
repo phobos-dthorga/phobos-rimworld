@@ -43,7 +43,10 @@ public static class MailPaper
         float wide = rect.width - Pad * 2f - 16f, pictureHigh = picture == null ? 0f : Mathf.Min(wide, 360f) * picture.height / picture.width;
         float headHigh = MarkSize + 16f, wordsHigh, signHigh = message.signed.Length > 0 ? 52f : 0f;
         using (new TextBlock(GameFont.Small)) wordsHigh = message.words.Length > 0 ? Text.CalcHeight(message.words, wide) : 0f;
-        var view = new Rect(0f, 0f, rect.width - 16f, Mathf.Max(rect.height - 4f, headHigh + wordsHigh + pictureHigh + signHigh + 48f));
+        // Radio 0.191.0: what its kind draws under the words, such as a list of prices.
+        var drawing = message.kind?.Worker as IMailDrawing;
+        float drawnHigh = drawing?.High(message, wide) ?? 0f;
+        var view = new Rect(0f, 0f, rect.width - 16f, Mathf.Max(rect.height - 4f, headHigh + wordsHigh + pictureHigh + drawnHigh + signHigh + 48f));
         Widgets.BeginScrollView(rect, ref scroll, view);
         try
         {
@@ -62,6 +65,11 @@ public static class MailPaper
             {
                 using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft, ink)) Widgets.Label(new Rect(Pad, y, wide, wordsHigh + 4f), message.words);
                 y += wordsHigh + 8f;
+            }
+            if (drawnHigh > 0f)
+            {
+                drawing!.Draw(new Rect(Pad, y + 4f, wide, drawnHigh), message, ink, paper);
+                y += drawnHigh + 10f;
             }
             if (message.signed.Length > 0)
             {
@@ -204,7 +212,8 @@ public static class MailPaper
 
     static float LongitudeOf(PlanetTile tile) => tile.Valid ? Find.WorldGrid.LongLatOf(tile).x : Find.AnyPlayerHomeMap is { } home ? Find.WorldGrid.LongLatOf(home.Tile).x : 0f;
 
-    static string DayAt(long at, PlanetTile tile)
+    /// <summary>A day as its place's own clock had it: "5 Apr".</summary>
+    internal static string DayAt(long at, PlanetTile tile)
     {
         float longitude = LongitudeOf(tile);
         return "PhobosRadioPost_MarkDay".Translate((GenDate.DayOfQuadrum(at, longitude) + 1).Named("DAY"), GenDate.Quadrum(at, longitude).LabelShort().Named("QUADRUM")).Resolve();

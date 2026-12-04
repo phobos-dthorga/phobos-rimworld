@@ -69,26 +69,27 @@ public sealed partial class Window_RadioMail
         }
     }
 
-    void Towns(Rect rect)
+    /// <param name="from">Where in the list it begins: past the colony's own homes, where only a town will do.</param>
+    void Towns(Rect rect, int from = 0)
     {
         Widgets.BeginGroup(rect);
-        float y = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioMail_SectionTowns".Translate(), places.Count.ToString());
+        float y = PhobosRows.SectionBar(0f, rect.width, null, "PhobosRadioMail_SectionTowns".Translate(), (places.Count - from).ToString());
         var outer = new Rect(0f, y, rect.width, rect.height - y);
-        if (places.Count == 0)
+        if (places.Count <= from)
         {
             using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Soft)) Widgets.Label(outer.ContractedBy(6f), "PhobosRadioMail_NoTowns".Translate());
             Widgets.EndGroup();
             return;
         }
-        var view = new Rect(0f, 0f, rect.width - 16f, places.Count * TownHeight);
+        var view = new Rect(0f, 0f, rect.width - 16f, (places.Count - from) * TownHeight);
         Widgets.BeginScrollView(outer, ref townsScroll, view);
-        int first = Mathf.Max(0, (int)(townsScroll.y / TownHeight)), last = Mathf.Min(places.Count - 1, (int)((townsScroll.y + outer.height) / TownHeight));
+        int first = from + Mathf.Max(0, (int)(townsScroll.y / TownHeight)), last = Mathf.Min(places.Count - 1, from + (int)((townsScroll.y + outer.height) / TownHeight));
         for (int i = first; i <= last; i++)
         {
             MapParent each = places[i];
             bool ours = i < homes;
-            var row = new Rect(0f, i * TownHeight, view.width, TownHeight - 2f);
-            if (each == place && roadKey == null) Widgets.DrawHighlightSelected(row);
+            var row = new Rect(0f, (i - from) * TownHeight, view.width, TownHeight - 2f);
+            if (each == place && (roadKey == null || from > 0)) Widgets.DrawHighlightSelected(row);
             Widgets.DrawHighlightIfMouseover(row);
             if ((ours ? each.ExpandingIcon : each.Faction?.def.FactionIcon) is { } icon)
             {
@@ -107,7 +108,7 @@ public sealed partial class Window_RadioMail
             if (Mouse.IsOver(row)) TooltipHandler.TipRegion(row, ours ? "PhobosRadioHomes_HomeTip".Translate(each.LabelCap.Named("HOME")) : "PhobosRadioMail_TownTip".Translate(each.LabelCap.Named("TOWN"), (each.Faction?.Name ?? "").Named("FACTION"), goodwill.ToStringWithSign().Named("GOODWILL")));
             if (!Widgets.ButtonInvisible(row)) continue;
             (place, roadKey) = (each, null);
-            kindsTick = readTick = -99999;
+            kindsTick = asksTick = readTick = -99999;
             break;
         }
         Widgets.EndScrollView();

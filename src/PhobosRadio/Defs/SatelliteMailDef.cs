@@ -37,6 +37,12 @@ public class SatelliteMailDef : Def
     public int goodwillCost;
     /// <summary>The fewest days between two of this kind to one faction.</summary>
     public float everyDays = 1f;
+    /// <summary>It is asked for (Radio 0.191.0; docs/development/radio-mail.md, ML22): what goes is only the asking, and it stands in the list of what can be asked for instead of among what can be written.</summary>
+    public bool asked;
+    /// <summary>How often it may be ordered, in days, for one that can be ordered for good; none for one asked for each time.</summary>
+    public List<int> repeatDays = new();
+    /// <summary>How soon it may be sent again counts for each town by itself, and not for its whole faction.</summary>
+    public bool perTown;
     /// <summary>It is sent from a window of its own (Radio 0.160.0: a round of joint research), so it is not among the kinds to choose from.</summary>
     public bool fromItsOwnWindow;
     /// <summary>Where it stands in the window's list, the lowest first.</summary>
@@ -52,6 +58,8 @@ public class SatelliteMailDef : Def
     [MustTranslate] public List<string> writes = new();
     /// <summary>The books it may print, for a kind that brings one.</summary>
     public List<ThingDef> books = new();
+    /// <summary>The quests one of which a lead is, where the game has none of its own that traders pass on (Radio 0.191.0).</summary>
+    public List<QuestScriptDef> leads = new();
 
     [Unsaved] SatelliteMailWorker? worker;
     [Unsaved] Texture2D? icon;
@@ -79,6 +87,8 @@ public class SatelliteMailDef : Def
         foreach (string error in base.ConfigErrors()) yield return error;
         if (requestKilobytes <= 0f || !oneWay && replyKilobytes <= 0f) yield return "satellite mail needs a size each way";
         if (betweenHomes && (goodwillCost != 0 || goodwillGain != 0)) yield return "mail between homes has no goodwill";
+        if (asked && (betweenHomes || oneWay)) yield return "only a town is asked, and it answers";
+        if (repeatDays.Count > 0 && (!asked || goodwillCost > 0 || repeatDays.Exists(days => days < everyDays))) yield return "only what is asked for, costs no goodwill and may be sent that often can be ordered for good";
         if (!typeof(SatelliteMailWorker).IsAssignableFrom(workerClass)) yield return $"{workerClass} is not a SatelliteMailWorker";
     }
 }

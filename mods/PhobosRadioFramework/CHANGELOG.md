@@ -24,6 +24,31 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.191.0] - 2026-12-04 - Draft
+
+Ask, and it comes: the fourth slice of radio mail. Every size, hour and goodwill figure is authored. Not yet tested in game (rows 1316 to 1330). **No setting is new or changed.**
+
+### Added
+
+- **An Ask part in the mail window**: pick a town, tick what you want, and one press sends it all. Only the asking goes there, so it is small; the answer is what costs time on the air. Questions are counted by themselves, eight at a time for each home, so they never keep a letter waiting.
+- **Prices**: what a town's trader has and asks, what they pay for what you have, how much silver they have, and when new stock comes. They are the prices your best negotiator would be given there.
+- **Compare prices**: the last list from every town side by side, with a frame round the best price for each thing. A town that has had new stock since is marked old.
+- **News**: a few lines about how things stand there, every one of them true: the weather, what their trader has and lacks, who else trades near them, whom they are at war with, and what settlement near them is no more.
+- **HF openings**: a picture of the next seven days, for up to four places at once: which band opens, at which hours, and whether speech gets through or only Morse. It takes in the luck of each day, so it is what will be, but for solar flares.
+- **A lead**, for 8 goodwill: somewhere near you that is worth a journey, with a sketch map of the country between. It is one of the game's own quests and is kept among them. With Odyssey it is one of those that traders pass on. If they know of nothing, the goodwill comes back.
+- **Every few days by itself**: prices, news and HF openings can be asked for every 3, 7 or 15 days, with nobody at the desk. Up to 12 of these. One that cannot go says why.
+- **Ask again**, a button on each of these letters.
+
+### Changed
+
+- **The scanned book has moved from Write to Ask.** Its size, goodwill and wait are as before.
+
+### For modders
+
+- **More that can be asked for** is a SatelliteMailDef with asked set to true. repeatDays lets it be ordered, perTown counts the wait for each town by itself, and leads lists quests for a game without Odyssey.
+- **A kind of message can draw on the letter's paper**: its worker implements Phobos.Radio.UI.IMailDrawing.
+- **Dev actions**: Mail: answers to everything asked; Mail: standing orders due now.
+
 ## [0.189.1] - 2026-12-04 - Draft
 
 Less work for the same play. In the owner's colony the radio net took about 1.1 ms of each tick, the dearest thing D'thorga mods do there. Every link, figure and reading comes out the same. **Needs D'thorga Framework 0.442.1: install both together.** Not yet tested in game. **No setting is new or changed.**

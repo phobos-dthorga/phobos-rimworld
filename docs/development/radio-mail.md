@@ -1,6 +1,6 @@
 # Radio mail: letters that wait, travel and arrive (4 Dec 2026)
 
-**Status (4 Dec 2026):** slice 1, the inbox (ML1 to ML6), is built in Framework 0.439.0 and Radio 0.184.0, and not yet tested in game ([as built](#slice-1-as-built)). Slice 2, across the planet (ML7 to ML11, ML14), is built in Radio 0.188.0, and not yet tested in game ([as built](#slice-2-as-built)). Slice 3, your own people (ML12, ML15 to ML21), is built in Radio 0.189.0 with Framework 0.442.0, Farming 0.10.0 and Medical 0.46.0, and not yet tested in game ([as built](#slice-3-as-built)). Slices 4 to 6 are not built, and each waits for the owner's word.
+**Status (4 Dec 2026):** slice 1, the inbox (ML1 to ML6), is built in Framework 0.439.0 and Radio 0.184.0, and not yet tested in game ([as built](#slice-1-as-built)). Slice 2, across the planet (ML7 to ML11, ML14), is built in Radio 0.188.0, and not yet tested in game ([as built](#slice-2-as-built)). Slice 3, your own people (ML12, ML15 to ML21), is built in Radio 0.189.0 with Framework 0.442.0, Farming 0.10.0 and Medical 0.46.0, and not yet tested in game ([as built](#slice-3-as-built)). Slice 4, ask and it comes (ML22, ML23, ML25, ML26), is built in Radio 0.191.0, and not yet tested in game ([as built](#slice-4-as-built)); ML24 waits for the weather station. Slices 5 and 6 are not built, and each waits for the owner's word.
 
 **Where it came from:** asked what could come next for the radio, the agent listed slices. The owner: "Perhaps we can configure some of these (where appropriate and where it would make sense of
 course) to work with our email system? Maybe other things too outside of the scope mentioned here ^ ^". The agent found that our mail has no inbox, and named Winlink, email over amateur radio, as the
@@ -339,6 +339,38 @@ in game.** No setting is new or changed. No picture was bought.
 - **The far doctor sees what a vitals monitor sees**, so the patient must lie beside a powered one. The advice closes half the gap between the two doctors' levels for three days, for that patient only. A call does the same at its best, and slows the carer.
 - **Letters to and from the road do not count against the eight pieces** a home may have under way.
 - **Not yet measured in play** with `scripts/perf.py`: that asks the owner first. By reading, it is one look an hour for each who is away, and one a day for each place and home.
+
+## Slice 4 as built
+
+On the owner's word of 4 Dec 2026: "go with Slice 4, please!" [O]. Radio 0.191.0; test rows 1316 to 1330. **Not yet tested in game.** No setting is new or changed. No picture was bought. The Framework did not change.
+
+| Part | Where | What it is |
+| --- | --- | --- |
+| The list (ML22) | `UI/Window_RadioMail.Ask.cs`, `SatelliteMailDef.asked` | The **Ask** part: a town, ticks, one press. The scanned book moved here from **Write** |
+| Every few days (ML22) | `Services/MailOrders.cs`, `Physics/AskedRule.cs` | Standing orders, saved. One is looked at every 208 ticks, so each once an hour |
+| Prices (ML23, DL34) | `Services/TownPrices.cs`, `UI/Window_PriceList.cs` | The game's own two price sums for the home's best negotiator. The last list from each town is kept |
+| Regional news (ML22) | `Services/TownNews.cs` | Lines read from the world as it is: nothing is made up |
+| HF openings (ML25) | `Services/HfWeek.cs`, `HfForecast.CarryAt` | Seven days for up to four places, by the sky every HF contact is weighed by |
+| A lead (ML26, DL36) | `Services/TownLeads.cs`, `UI/SketchMap.cs`, `Physics/SketchMapArt.cs` | One of the game's own quests, told by our letter, with a sketch of the country |
+| Drawings in a letter | `UI/AskedLetters.cs`, `UI/MailPaper.cs` | `IMailDrawing`: a kind's worker may draw under the words |
+| One walk over the tiles | `UI/NearestTile.cs` | Taken out of the mail's map, and shared with the sketch |
+
+**What differs from the design, or was settled while building [A]:**
+
+- **Prices, news and HF openings cost no goodwill**, as they cost a town a few minutes. A lead costs 8 and a book 12 as before.
+- **An order may come every 3, 7 or 15 days**; the design said weekly. Only what is free can be ordered, so an order never spends goodwill unseen. There may be 12 in all.
+- **Questions are counted apart from letters**, eight at a time for each home, so that a round of orders leaves room to write.
+- **Prices are for each town, a book and a lead for each faction**: a new field, `perTown`.
+- **A price list is what was true when it was written.** It is called old once the town's own day for new stock has passed. Trade with them in between is not followed.
+- **What they pay** is asked for what the home counts as resources, with what the stores report and the trade net watch. Single weapons, clothes and works of art are left out: each has a price of its own.
+- **The "better sounder" of the design is not modelled.** Every town with an HF set can answer. What its letter has over the station's own forecast is **the luck of each day**: the station shows on how many days in a hundred a band opens, the letter on which. That luck is settled by the day, the band and the two
+  places [C], so it can be told before.
+- **A week of HF is not kept in the save.** The letter keeps where, from when and by which bands, and the picture is worked out again each time it is opened, one day of one place a frame. It comes out the same.
+- **A lead is a quest the game makes.** With Odyssey it is one that the game's traders pass on, from any mod; without it, an item stash, or with Ideology an ancient complex. It is near the home and not near the town, as the game places it.
+- **The letter takes the place of the game's own.** If the town is blocked or the box is full, the game's letter comes after all.
+- **If no quest can be made**, the letter says so, the goodwill comes back, and they can be asked again at once.
+- **ML24, the weather chart, is not built**: [the weather station](weather-station.md) has no slice yet.
+- **Not yet measured in play** with `scripts/perf.py`: that asks the owner first. By reading, it is nothing with no orders; one price list is about a hundred price sums when it comes; a sketch is 2 ms a frame for some ten frames, once.
 
 ## The mock-up page
 

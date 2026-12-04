@@ -1,0 +1,93 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Mail;
+using Phobos.Framework.WorldMap;
+using RimWorld;
+using RimWorld.Planet;
+using Verse;
+
+namespace Phobos.Radio.Services;
+
+/// <summary>
+/// News of a region by mail (Radio 0.191.0; docs/development/radio-mail.md, ML22): a few lines a town's operator writes about the place, and every one is so in this game: the weather at
+/// their door, what their trader has and lacks and when more comes, what their neighbours deal in, whom their people are at war with, and who near them is no more.
+/// <para>Cost: when an answer comes, one walk over the world's settlements and factions, and the trader's stock.</para>
+/// </summary>
+public static class TownNews
+{
+    /// <summary>How far a neighbour may live, and something be worth writing of, in tiles [authored].</summary>
+    const float NearTiles = 45f;
+    const int MostNeighbours = 3;
+
+    internal static void Answered(SatelliteMailItem item, Map home, Settlement town, string words)
+    {
+        List<string> lines = Lines(town);
+        PhobosMessage message = RadioMail.Brought(item, AskedDefOf.PhobosRadio_TownNews, town, home.Parent, item.ReplyBits, "PhobosRadioAsk_NewsSubject".Translate(town.LabelCap.Named("TOWN")).Resolve(),
+            (words.Length > 0 ? words + "\n\n" : "") + string.Join("\n", lines));
+        PhobosMail.Deliver(message);
+        RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioAsk_NewsLog".Translate(town.Label.Named("TOWN")).Resolve());
+        if (Seen.Wants("radio.mail-news")) Seen.Note("radio.mail-news", null, town.LabelCap + ": " + string.Join(" / ", lines), null, new[] { new KeyValuePair<string, double>("lines", lines.Count) });
+    }
+
+    internal static List<string> Lines(Settlement town)
+    {
+        var lines = new List<string> { Weather(town) };
+        foreach (GameCondition condition in Find.World.gameConditionManager.ActiveConditions.Where(static condition => !condition.hideSource && condition.def.displayOnUI && !condition.LabelCap.NullOrEmpty()))
+            lines.Add("PhobosRadioAsk_NewsCondition".Translate(condition.Label.Named("CONDITION")).Resolve());
+        Trade(town, lines);
+        Neighbours(town, lines);
+        Quarrels(town, lines);
+        return lines;
+    }
+
+    static string Weather(Settlement town)
+    {
+        float now = Find.World.tileTemperatures.GetOutdoorTemp(town.Tile);
+        string key = now <= -10f ? "bitter" : now < 5f ? "cold" : now < 26f ? "mild" : now < 36f ? "hot" : "burning";
+        string how = key switch
+        {
+            "bitter" => "PhobosRadioAsk_NewsBitter".Translate().Resolve(),
+            "cold" => "PhobosRadioAsk_NewsCold".Translate().Resolve(),
+            "mild" => "PhobosRadioAsk_NewsMild".Translate().Resolve(),
+            "hot" => "PhobosRadioAsk_NewsHot".Translate().Resolve(),
+            _ => "PhobosRadioAsk_NewsBurning".Translate().Resolve(),
+        };
+        return "PhobosRadioAsk_NewsWeather".Translate(GenLocalDate.Season(town.Tile).Label().Named("SEASON"), now.ToStringTemperature("F0").Named("TEMPERATURE"), how.Named("HOW")).Resolve();
+    }
+
+    static void Trade(Settlement town, List<string> lines)
+    {
+        if (TownPrices.Refusal(town) != null || town.trader is not { TraderKind: { } kind } trader) return;
+        if (RadioTradeNet.CallOut(town, RadioRulesDef.Current) is { } call)
+            lines.Add("PhobosRadioAsk_NewsTrade".Translate(kind.label.Named("TRADER"), call.Plenty.Named("PLENTY"), call.Short.Named("SHORT")).Resolve());
+        // Read once its stock has been: only then has the game settled when the next comes.
+        int more = trader.NextRestockTick - Find.TickManager.TicksGame;
+        if (more > 0) lines.Add("PhobosRadioAsk_NewsRestock".Translate(more.ToStringTicksToPeriod().Named("TIME")).Resolve());
+    }
+
+    static void Neighbours(Settlement town, List<string> lines)
+    {
+        var near = Find.WorldObjects.Settlements.Where(other => other != town && other.Faction is { IsPlayer: false, Hidden: false } && WorldPlaces.SameLayer(town.Tile, other.Tile))
+            .Select(other => (Town: other, Tiles: Find.WorldGrid.ApproxDistanceInTiles(town.Tile, other.Tile))).Where(static each => each.Tiles <= NearTiles).OrderBy(static each => each.Tiles).ToList();
+        List<string> deal = near.Where(static each => TownPrices.Refusal(each.Town) == null).Take(MostNeighbours)
+            .Select(static each => "PhobosRadioAsk_NewsDeals".Translate(each.Town.LabelCap.Named("TOWN"), each.Town.TraderKind.label.Named("TRADER")).Resolve()).ToList();
+        if (deal.Count > 0) lines.Add("PhobosRadioAsk_NewsNeighbours".Translate(deal.ToCommaList(useAnd: true).Named("LIST")).Resolve());
+        if (near.FirstOrDefault(each => each.Town.Faction.HostileTo(town.Faction)).Town is { } enemy)
+            lines.Add("PhobosRadioAsk_NewsEnemy".Translate(enemy.Faction.Name.Named("FACTION"), enemy.LabelCap.Named("TOWN"), WorldDistance.Text(WorldDistance.Km(town.Tile, enemy.Tile)).Named("KM"),
+                RadarWarning.CompassOf(Find.WorldGrid.GetHeadingFromTo(town.Tile, enemy.Tile)).Named("BEARING")).Resolve());
+        DestroyedSettlement? gone = Find.WorldObjects.AllWorldObjects.OfType<DestroyedSettlement>().Where(ruin => WorldPlaces.SameLayer(town.Tile, ruin.Tile))
+            .Select(ruin => (Ruin: ruin, Tiles: Find.WorldGrid.ApproxDistanceInTiles(town.Tile, ruin.Tile))).Where(static each => each.Tiles <= NearTiles).OrderBy(static each => each.Tiles).FirstOrDefault().Ruin;
+        if (gone != null) lines.Add("PhobosRadioAsk_NewsRuin".Translate(WorldDistance.Where(gone.Tile).Named("PLACE")).Resolve());
+    }
+
+    static void Quarrels(Settlement town, List<string> lines)
+    {
+        if (town.Faction is not { } faction) return;
+        List<Faction> others = Find.FactionManager.AllFactionsVisible.Where(other => other != faction && !other.IsPlayer && !other.defeated && other.def.humanlikeFaction).ToList();
+        List<string> war = others.Where(other => other.HostileTo(faction)).Select(static other => other.Name).Take(MostNeighbours).ToList();
+        if (war.Count > 0) lines.Add("PhobosRadioAsk_NewsWar".Translate(war.ToCommaList(useAnd: true).Named("LIST")).Resolve());
+        List<string> allies = others.Where(other => other.RelationKindWith(faction) == FactionRelationKind.Ally).Select(static other => other.Name).Take(MostNeighbours).ToList();
+        if (allies.Count > 0) lines.Add("PhobosRadioAsk_NewsAllies".Translate(allies.ToCommaList(useAnd: true).Named("LIST")).Resolve());
+    }
+}

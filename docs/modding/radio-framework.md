@@ -46,6 +46,10 @@ Everything is a Def:
   `goodwillCost`, `everyDays`, a picture (`iconPath` or `iconThing`), its `replies`, `repliesBySatellite` (0.175.0: lines that speak of one) and `books`, and a `workerClass` (a
   `Phobos.Radio.Services.SatelliteMailWorker`: `Refusal`, `Sent` and `Answered`). Shipped ones: `SatelliteMailLetter`, `SatelliteMailPicture` and
   `SatelliteMailBook`.
+- **Something that can be asked of a town** (0.191.0) is the same Def with `asked`: it stands under **Ask** instead of **Write**, and only the asking goes there, so keep `requestKilobytes` small. `repeatDays` is how often it can be ordered to come by itself, only for one with no
+  `goodwillCost`; `perTown` counts `everyDays` for each town and not for its faction; `leads` are the quests a lead is made from in a game without Odyssey (with it, the game's own quests that `givenBy` traders). Shipped workers: `SatelliteMailPrices`, `SatelliteMailNews`, `SatelliteMailOpenings`,
+  `SatelliteMailLead`. If you have nothing to answer with, say so in the letter and call nothing back: the shipped lead returns the goodwill.
+- **A letter that draws something on its paper** (0.191.0): let your kind's `PhobosMailWorker` implement `Phobos.Radio.UI.IMailDrawing`: `High` for a width, `Draw` in the paper's ink, and `Free`, called when the window shuts. `TownPrices.Sheets` has the last prices of each town for anyone who wants them.
 - **A kind of mail sent from a window of its own** (0.160.0) is the same Def with `fromItsOwnWindow`: the mail window does not offer it, and code sends it with
   `SatelliteMail.SendSized`, each piece of a size of its own. Its worker may act when an answer is home (`Answered` with the piece, the home and the town) and when a piece will not
   come back (`Lost`). Shipped one: `SatelliteMailJointResearch`.

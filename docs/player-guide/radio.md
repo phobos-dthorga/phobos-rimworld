@@ -1310,7 +1310,7 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 | --- | --- | --- | --- |
 | **Letter** | 2 kB each way | A letter back, and 2 goodwill | Every 4 days, each faction |
 | **Picture** | 30 kB each way | A view of their place in the picture album, with no snow on it; a little goodwill, once a day at most | Every 2 days |
-| **Scanned book** | 2 kB there, **24 MB back** | A novel, textbook or schematic, printed beside the station. **Costs 12 goodwill** | Every 15 days |
+| **Scanned book** (under **Ask** from 0.191.0) | 2 kB there, **24 MB back** | A novel, textbook or schematic, printed beside the station. **Costs 12 goodwill** | Every 15 days |
 
 - **The satellite must pass over both you and the town.** Only towns it does pass over are listed, and those in reach of data radio. It takes your mail up over your home, carries it in
   its memory, gives it down over the town, and brings the answer back the same way on a later pass.
@@ -1354,6 +1354,7 @@ or set **How fast a data link runs** to **One speed** to have it as before.
 | **Inbox** | Read what has come. Search it, show only the unread or the pinned, answer, pin, throw away |
 | **Under way** | What is on its way and the one thing each piece waits for. Anything that has not left yet can be called back |
 | **Write** | Send from this home |
+| **Ask** (from 0.191.0) | [Ask a town for something](#ask-a-town-for-something-from-01910): prices, news, HF openings, a lead, a book. Once, or every few days |
 | **Who writes** | Every sender: how their mail makes itself known, whom you take none from, and (from 0.189.0) [how often your own report](#your-own-people-by-mail-from-01890) |
 | **Places and hours** (from 0.188.0) | Who holds your mail on its way, and when your stations connect by [HF](#mail-across-the-planet-by-hf-from-01880) |
 
@@ -1452,6 +1453,41 @@ someone they love, +4 from a friend, +2 read out to all) and answers by themself
 as if that doctor had talked them through it**, and no slower. A town asks what it would for [advice by radio](#advice-by-radio): nothing from an ally, goodwill from others. A call helps at once and needs a good line; a letter needs only that mail gets through.
 
 **On the world map**, a selected caravan shows a thin blue line through the places home heard it from. Amber marks in the mail window are those overdue.
+
+- Not yet tested in game.
+
+### Ask a town for something (from 0.191.0)
+
+1. Press **Mail and data** on a radio station, then **Ask**. Pick a town at the left, or click one on the map.
+2. Tick what you want. A click anywhere on a row ticks it.
+3. Press **Ask for what is ticked**. The answers come into [the inbox](#the-inbox-from-01840).
+
+| Ask for | Size back | What comes | Costs | How often |
+| --- | --- | --- | --- | --- |
+| **Prices** | 4 kB | What they sell and what they pay for what you have, their silver, and when new stock comes | Nothing | Daily, each town |
+| **News** | 2 kB | The weather, their trader, who trades near them, whom they are at war with | Nothing | Daily, each town |
+| **HF openings** | 3 kB | The next seven days of HF, as a picture. You and the town both need an HF set | Nothing | Daily, each town |
+| **A lead** | 30 kB | Somewhere near you that is worth a journey, with a sketch map. It becomes a quest | **8 goodwill** | Every 10 days, each faction |
+| **Scanned book** | **24 MB** | A novel, textbook or schematic | **12 goodwill** | Every 15 days, each faction |
+
+**Gotchas first:**
+
+- **The scanned book is here now, and no longer under Write.**
+- **Prices go old.** When a town gets new stock, its list is marked **old**: what it has may be quite different. Ask again before a caravan sets out.
+- **The prices are for your best negotiator.** Somebody worse at trading will be given worse ones.
+- **What they pay is listed only for goods your colony counts as resources**, and not for single weapons, clothes or works of art.
+- **The week of HF knows nothing of solar flares.** One shuts HF on the day side of the planet, whatever the letter says.
+- **If they know of nowhere worth a journey**, a letter says so and the goodwill comes back.
+
+**Compare prices.** This button, on a price letter and in **Ask**, shows the last list from each town side by side, the nearest first. A green frame marks the best price in a row. **What they sell** and **What they pay** change the table over. Click a town to see it on the world map.
+
+**Read a week of HF.** Each row is a day and each box is two hours, by your home's clock. **A full box means speech gets through. A low bar means only Morse does. Empty means shut.** The number is the band in metres, and the red frame is now. The line above each picture says when it is open longest. It tells of the
+town you asked, whoever [holds your mail](#mail-across-the-planet-by-hf-from-01880), your other homes and the nearest towns, four places at most. It is worked out for a plain wire antenna at each end.
+
+**Every few days by itself.** The button at the right of prices, news and HF openings says **Only when asked**. Press it for every 3, 7 or 15 days. Your station then asks with nobody at the desk, and costs no goodwill by it. You can have 12 of these. The list at the bottom says when each is asked for
+next, or what it waits for.
+
+**A lead** comes as a letter at the side of the screen. **Open the quest** and **Show where it is** are under it. The sketch shows the real hills, woods and shores between your home and the place, with a dotted way and a red cross.
 
 - Not yet tested in game.
 

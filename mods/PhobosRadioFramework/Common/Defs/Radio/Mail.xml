@@ -85,6 +85,35 @@
     <iconPath>Things/Item/Book/Schematic/Schematic</iconPath>
   </Phobos.Framework.Mail.PhobosMailKindDef>
 
+  <!-- What a town answers when it is asked (Radio 0.191.0; slice 4). Each draws something of its own on the letter's paper, but for the news. -->
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_Prices</defName>
+    <label>prices</label>
+    <workerClass>Phobos.Radio.UI.RadioMailPrices</workerClass>
+    <iconThing>Silver</iconThing>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_TownNews</defName>
+    <label>news</label>
+    <workerClass>Phobos.Radio.UI.RadioMailNews</workerClass>
+    <iconPath>Phobos/Radio/UI/RadioLetter</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_Openings</defName>
+    <label>HF openings</label>
+    <workerClass>Phobos.Radio.UI.RadioMailOpenings</workerClass>
+    <iconPath>Phobos/Radio/UI/WorldCover</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
+  <Phobos.Framework.Mail.PhobosMailKindDef>
+    <defName>PhobosRadio_Lead</defName>
+    <label>lead</label>
+    <workerClass>Phobos.Radio.UI.RadioMailLead</workerClass>
+    <iconPath>World/WorldObjects/Expanding/Sites/ItemStash</iconPath>
+  </Phobos.Framework.Mail.PhobosMailKindDef>
+
   <!-- Working the mail at an HF station (Radio 0.188.0, ML11): Radio watch work, before keeping watch, as it is short and only offered while mail waits that a person
        could pass sooner than the machine. Priority, mood and words are agent defaults, authored. -->
   <JobDef>

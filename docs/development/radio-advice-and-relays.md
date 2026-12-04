@@ -269,6 +269,7 @@ relays carry them home as APRS digipeaters do, by the way home each convoy alrea
 a mailbox in its cabinet, holds mail and sends it on by microwave, data radio or satellite; data relays and their channels are used as they are.
 **And by its slice 3** ([your own people](radio-mail.md#slice-3-as-built), Radio 0.189.0): a mast or post with data gear tells home once a day how it is, and speaks for a depot or an outpost beside it. A far doctor's written advice on
 one patient stands beside advice by call, by the same rule.
+**And by its slice 4** ([ask, and it comes](radio-mail.md#slice-4-as-built), Radio 0.191.0): a question to a town and its answer go by the same relays and mailboxes as any letter; it needs nothing new of them.
 **Leaned on by HF across the planet** ([how a call finds its way](radio-hf-planet.md#how-a-call-finds-its-way)): a call tries relays
 near home first, now from every antenna at once, then HF straight; it needs nothing new of them.
 **Leaned on by every radio counts** ([how a call finds its way](radio-everywhere.md#how-a-call-finds-its-way)): a vehicle's repeater kit passes
