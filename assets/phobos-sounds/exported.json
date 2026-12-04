@@ -8865,5 +8865,45 @@
       "cfg": 1.0,
       "prompt": "An old iron gas holder bell floating in its water tank as it slowly rises: two or three long, low, soft metal creaks and a little water lapping against iron. Deep and calm, spacious, no squeal, nothing else. Not loud, not alarming. Length: 8 seconds"
     }
+  },
+  "RadarSweeps": {
+    "name": "RadarSweeps",
+    "target": "mods/PhobosRadioFramework/Common/Sounds/Phobos/Radio/RadarSweeps.ogg",
+    "sha256": "8e3be225c62a75da8744bb1edf58b7fac3ff5bdb000f3408a1a796fe8076e5e8",
+    "master_sha256": "e59cc1c9851e25df062c4a1cf2dd73f9d3b895f6b6842fb791ea00cf2c4f5009",
+    "fingerprint": "ec1293ad500da9c49bc59622975179f4e7559b39719ad88d86775d5b1dee1812",
+    "date": "2026-12-05",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "loudness, to -26.82 LUFS",
+      "gain_db": -3.52
+    },
+    "reference": {
+      "defName": "ScannerLongRangeMineral_Start",
+      "effective": "-35.9 LUFS",
+      "volume": [
+        20.0,
+        20.0
+      ],
+      "distance": [
+        10.0,
+        30.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -27.1,
+      "true_peak": -10.0,
+      "seconds": 3.34,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "kind": "synthesis",
+      "script": "assets/phobos-sounds/make_radar_sweeps.py",
+      "how": "12 falling chirps a second (2700 to 350 Hz in 14 ms), each again 3.1 ms later, with slow fading and pink noise",
+      "after": "the rate of the owner's own recording of a real radar on the 20 m band; no part of the recording is used"
+    }
   }
 }

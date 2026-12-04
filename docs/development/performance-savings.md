@@ -1,6 +1,6 @@
 # Performance savings, December 2026
 
-**Status (4 Dec 2026):** the first round (Framework 0.442.1, Radio 0.189.1) and the game's lock (Framework 0.442.2) are built; no "after" recording yet.
+**Status (5 Dec 2026):** the first round (Framework 0.442.1, Radio 0.189.1) and the game's lock (Framework 0.442.2) are built and [measured in the owner's game](#what-the-recordings-after-say-5-dec-2026): **our own code fell from 11.9% of ticking to about 6%**, and the lock's setting gains something like a tenth of a tick.
 
 The owner asked on 4 Dec 2026: "Are there any performance savings we can make throughout our code?" This record keeps the figures from before, what
 was changed, and what was left alone and why, so the next recording has something to stand against.
@@ -60,6 +60,36 @@ These are from a small program of our own on the owner's PC, with a copy of the 
   So one install gives both recordings: one with it on, one with it off.
 - **It stands down** where the method is gone, has another shape, or calls nothing in `System.Threading`; the load line says why.
 - **What it cannot help**: after the question is answered, a comp class that is not sealed is still looked for one by one.
+
+## What the recordings after say (5 Dec 2026)
+
+Three recordings by the owner, 60 seconds each, one game session, two maps and 416 to 419 pawns, Framework 0.442.2 and Radio 0.194.0. The owner meant the second to have the setting off and found it was still on, so it is a second look at "on". The report shows which is which: `IsSealedWithCache` is 39% of the samples in the third and absent
+from the other two.
+
+| | Before, `20261204-191950` | On, `20261204-235159` | On again, `20261204-235524` | Off, `20261205-000109` |
+| --- | --- | --- | --- | --- |
+| Ticking, ms a tick | 29.89 | 31.24 | 34.31 | 37.49 |
+| Pawns | 339 | 416 | 419 | 419 |
+| Ours, share of ticking | 11.9% | 6.2% | 6.5% | 6.1% |
+| **Ours, ms a tick** | **3.56** | **1.94** | **2.22** | **2.30** |
+| The radio net's pass, ms a tick | 1.079 | 0.292 | 0.294 | 0.413 |
+| The Radio Framework, share of ticking | 7.0% | 1.8% | 1.5% | 1.7% |
+
+- **Our own savings are clear.** Ours costs about a third to nearly half less a tick, with 80 more pawns on the maps and thirteen more versions of radio in it. The net's pass is down to between a quarter and two fifths.
+- **The lock's setting helps, by less than its share of samples.** Off against on is 37.49 against 31.24 and 34.31 ms: 3 to 6 ms, or about 8 to 17%. The 39% was the upper limit this record warned of.
+- **That second figure is a rough one.** The two recordings with it on differ from each other by 10%, and there is only one with it off. So it stays on by default, and no figure for it belongs in anything players read.
+- **The old recording's whole tick cannot be compared** with the new ones: 339 pawns against 416, and 389 mods against 392.
+- **The tool misread the third at first**: it took the engine's sound mixer for the main thread, and said the game had hardly ticked. Put right in phobos-modkit 1.176.1.
+
+**What is largest of ours now**, in ms a tick, as three recordings have it. None is changed by this round:
+
+| What | ms a tick |
+| --- | --- |
+| The radio net's pass (walls on a line, then the link itself) | 0.29 to 0.41 |
+| Builders loading an upgrade's materials (`WorkGiver_PhobosBuildersLoadUpgradeMaterials`): all of it is Vehicle Framework's own search, run once more for builders | 0.12 to 0.31 |
+| Factory belts (`TryPullFromDirPatch`) | 0.17 to 0.23 |
+| Storage by a belt (`BeltAccess.SwitchedOnStorage`) | 0.10 to 0.12 |
+| Where the fallout is (`FalloutFields.Active`) and the rooms' gases (`MapComponent_PhobosRoomGases.For`): both spend it in the game's search for a map component | up to about 0.1 each |
 
 ## Measuring it
 

@@ -970,6 +970,8 @@ public class GameComponent_RadioAdvice : GameComponent
             CodeBooks.Hourly();
             Mailbags.Hourly();
             MailEyes.Hourly();
+            // Radio 0.202.0 (docs/development/radio-over-the-horizon.md, OH10): whoever the colony's own radar disturbs writes, or sends dots back.
+            RadarNoise.Hourly();
         }
     }
 

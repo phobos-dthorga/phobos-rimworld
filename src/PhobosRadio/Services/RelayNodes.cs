@@ -500,6 +500,14 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
     /// <summary>As sound as when it was new.</summary>
     protected void MakeSound() => condition = 1f;
 
+    /// <summary>For testing.</summary>
+    protected void DevWear(float to)
+    {
+        condition = to;
+        if (!RelayMastLosses.On) Messages.Message("DEV: it wears only with the setting on, so this does nothing yet", this, MessageTypeDefOf.NeutralEvent, historical: false);
+        OverHorizon.Changed();
+    }
+
     /// <summary>Why this convoy cannot service the mast now, or null.</summary>
     public string? ServiceRefusal(Caravan caravan)
     {
@@ -518,6 +526,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         }
         Stacks.Spend(CaravanInventoryUtility.AllInventoryItems(caravan).Where(t => t.def == ThingDefOf.ComponentIndustrial), ServiceNeeds);
         MakeSound();
+        OverHorizon.Changed();
         if (Seen.Wants("radio.relay-mast-lost", null, "serviced")) Seen.Note("radio.relay-mast-lost", null, LabelCap, "serviced");
         Messages.Message("PhobosRadio_RelayServiced".Translate(LabelCap.Named("MAST")), this, MessageTypeDefOf.TaskCompletion, historical: false);
     }

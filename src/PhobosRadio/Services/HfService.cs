@@ -134,7 +134,8 @@ public static class HfService
         double floor = NoiseDbm(band, tile, bandwidthHz) is { } noise
             ? 10 * Math.Log10(Math.Pow(10, floorDbm / 10) + Math.Pow(10, (noise + toInputDb) / 10)) : floorDbm;
         // Radio 0.119.0: a running contest's crowd on its bands, while the setting allows (a simplification: the whole floor raised).
-        return floor + RadioContests.CrowdingDb(band);
+        // Radio 0.202.0 (docs/development/radio-over-the-horizon.md, OH10): and an over-the-horizon radar's noise, by the same simplification.
+        return floor + RadioContests.CrowdingDb(band) + RadarNoise.DbOn(band, tile, aheadTicks);
     }
 
     /// <summary>

@@ -79,6 +79,7 @@ public static class OverHorizon
         senders.Empty();
         patches.Empty();
         ways.Empty();
+        RadarNoise.Forget();
     }
 
     /// <summary>A site was founded, built on, powered or lost: the next look works out again what works.</summary>
@@ -86,6 +87,7 @@ public static class OverHorizon
     {
         senders.Empty();
         ways.Empty();
+        RadarNoise.Forget();
         foreach (Map map in Find.Maps ?? new List<Map>()) map.GetComponent<MapComponent_PhobosRadar>()?.ForgetOverHorizon();
     }
 
@@ -106,14 +108,14 @@ public static class OverHorizon
         WorldObject_PhobosRadarSite? sender = sites.Where(site => site.Role == RadarSiteRole.Sender && RightApart(WorldPlaces.TilesApart(site.Tile, receiver.Tile)))
             .OrderByDescending(Ready).ThenBy(site => WorldPlaces.TilesApart(site.Tile, receiver.Tile)).FirstOrDefault();
         double? loss = sender != null && Ready(sender) && Ready(receiver)
-            ? OverHorizonRule.PowerLossDb(sender.Watts, sender.Site.leastWatts, sender.Site.fullWatts) + OverHorizonRulesDef.Current.politeDb : null;
+            ? OverHorizonRule.PowerLossDb(sender.Watts, sender.Site.leastWatts, sender.Site.fullWatts) + (sender.Loud ? 0f : OverHorizonRulesDef.Current.politeDb) : null;
         return (sender, loss);
     });
 
     /// <summary>Whether a site has its other half at all, working or not.</summary>
     public static bool HasPartner(WorldObject_PhobosRadarSite site) => site.Role == RadarSiteRole.Receiver ? SenderOf(site) != null : ReceiversOf(site).Any();
 
-    static IEnumerable<WorldObject_PhobosRadarSite> ReceiversOf(WorldObject_PhobosRadarSite sender) => sites.Where(site => site.Role == RadarSiteRole.Receiver && SenderOf(site) == sender);
+    internal static IEnumerable<WorldObject_PhobosRadarSite> ReceiversOf(WorldObject_PhobosRadarSite sender) => sites.Where(site => site.Role == RadarSiteRole.Receiver && SenderOf(site) == sender);
 
     // ---- Where things are ----
 
@@ -160,6 +162,17 @@ public static class OverHorizon
         });
     }
 
+    /// <summary>The bands a receiver's radar works by, in kHz, along the middle of its view, now or some ticks from now: the best for each distance.</summary>
+    internal static void BandsInUse(WorldObject_PhobosRadarSite receiver, int ticksAhead, HashSet<int> into)
+    {
+        var rules = OverHorizonRulesDef.Current;
+        Vector3 from = Find.WorldGrid.GetTileCenter(receiver.Tile);
+        for (int deep = 0; deep < PatchesDeep; deep++)
+            if (Patch(receiver, PointAt(from, receiver.Facing + 0.1f, rules.nearestKm + (deep + 0.5f) * rules.patchKm), ticksAhead) is { KHz: > 0 } patch) into.Add(patch.KHz);
+    }
+
+    static int PatchesDeep => Mathf.CeilToInt((OverHorizonRulesDef.Current.farthestKm - OverHorizonRulesDef.Current.nearestKm) / OverHorizonRulesDef.Current.patchKm);
+
     static bool Sees(WorldObject_PhobosRadarSite receiver, double lossDb, Vector3 at, double squareMetres, int ticksAhead) =>
         Patch(receiver, at, ticksAhead) is { KHz: > 0 } patch && patch.MarginFor(squareMetres) >= lossDb;
 
@@ -173,7 +186,7 @@ public static class OverHorizon
         if (LossOf(receiver) is not { } loss) return (0f, 0);
         var rules = OverHorizonRulesDef.Current;
         Vector3 from = Find.WorldGrid.GetTileCenter(receiver.Tile);
-        for (int deep = Mathf.CeilToInt((rules.farthestKm - rules.nearestKm) / rules.patchKm) - 1; deep >= 0; deep--)
+        for (int deep = PatchesDeep - 1; deep >= 0; deep--)
         {
             OverHorizonPatch patch = Patch(receiver, PointAt(from, receiver.Facing + 0.1f, rules.nearestKm + (deep + 0.5f) * rules.patchKm), 0);
             if (patch.KHz > 0 && patch.MarginFor(squareMetres) >= loss) return (rules.nearestKm + (deep + 1) * rules.patchKm, patch.KHz);

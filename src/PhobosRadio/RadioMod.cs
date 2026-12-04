@@ -152,6 +152,8 @@ public class RadioSettings : ModSettings
     public int contestsPerYear = 4;
     /// <summary>A running contest crowds its HF bands, raising their noise (Radio 0.119.0; the owner's card: on, with a setting).</summary>
     public bool contestCrowding = true;
+    /// <summary>The colony's over-the-horizon radar is heard on HF (Radio 0.202.0; the owner's card of 28 Nov 2026): worse calls while it runs, and nothing lost, so on.</summary>
+    public bool radarNoiseOnHf = true;
 
     /// <summary>
     /// Whether a hostile settlement that hears a trader caravan asked for by radio may ambush it on its way (Radio 0.53.0; the owner's card of
@@ -329,6 +331,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref expeditionsPerYear, "expeditionsPerYear", 1);
         Scribe_Values.Look(ref contestsPerYear, "contestsPerYear", 4);
         Scribe_Values.Look(ref contestCrowding, "contestCrowding", true);
+        Scribe_Values.Look(ref radarNoiseOnHf, "radarNoiseOnHf", true);
         Scribe_Values.Look(ref listenersAmbushTraders, "listenersAmbushTraders", true);
         Scribe_Values.Look(ref jammingReachesRadios, "jammingReachesRadios", true);
         Scribe_Values.Look(ref machineNoiseDepth, "machineNoiseDepth", Physics.NoiseGuessDepth.Everything);
@@ -569,6 +572,8 @@ public class RadioMod : SettingsBookMod
         // Radio 0.110.0: TVI, a station's strong signal spoiling a nearby television; on until turned off.
         list.Check("PhobosRadio_SettingStrongSignalsSpoilTelevision".Translate(), ref s.strongSignalsSpoilTelevision,
             Defaults.strongSignalsSpoilTelevision, "PhobosRadio_SettingStrongSignalsSpoilTelevisionDesc".Translate());
+        // Radio 0.202.0: the colony's own over-the-horizon radar, heard on HF until turned off.
+        list.Check("PhobosRadio_SettingRadarNoiseOnHf".Translate(), ref s.radarNoiseOnHf, Defaults.radarNoiseOnHf, "PhobosRadio_SettingRadarNoiseOnHfDesc".Translate());
         // Radio 0.45.0: a jammer's noise drowns radios nearby, on until turned off.
         list.Check("PhobosRadio_SettingJammingReachesRadios".Translate(), ref s.jammingReachesRadios, Defaults.jammingReachesRadios,
             "PhobosRadio_SettingJammingReachesRadiosDesc".Translate());

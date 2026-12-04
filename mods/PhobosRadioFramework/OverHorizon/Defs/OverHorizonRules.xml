@@ -24,5 +24,13 @@
     <keepersFaster>2</keepersFaster>
     <staleHours>12</staleHours>
     <shuttleSquareMetres>20</shuttleSquareMetres>
+    <noiseInViewDb>12</noiseInViewDb>
+    <noiseElsewhereDb>4</noiseElsewhereDb>
+    <noiseNearDb>6</noiseNearDb>
+    <noiseNearTiles>3</noiseNearTiles>
+    <complaintDays>6</complaintDays>
+    <dotsDays>8</dotsDays>
+    <movesOffChance>0.5</movesOffChance>
+    <movedOffHours>8</movedOffHours>
   </Phobos.Radio.OverHorizonRulesDef>
 </Defs>

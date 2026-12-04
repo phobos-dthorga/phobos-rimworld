@@ -24,6 +24,19 @@ published yet. Not yet tested in game unless an entry says the owner tested it.
   notes for modders, the dev actions and the checks done are on the repository's modders' page for the radio. The Workshop
   draft now says it needs D'thorga Framework, as it has since 0.4.0, and names the upgrades. Nothing in play changes.
 
+## [0.202.0] - 2026-12-05 - Draft
+
+The over-the-horizon radar is heard on HF: slice 3 of 5, on the owner's word. Every figure is authored. Not yet tested in game (rows 1591 to 1599). **One setting is new: Over-the-horizon radar fills HF with noise, on.**
+
+### Added
+
+- **A switch at both radar sites, Any frequency.** Off, as it starts, the radar keeps to clear channels: it sees a little less, and only HF sets within 3 tiles of its sender hear it. On, it sees its best, and the HF bands it works by have 12 dB more noise on the side it looks at and 4 dB elsewhere, wherever the sky brings them down. Your own calls, mail and data by HF are in it too.
+- **The HF bands tab shows it**: marks on the spoilt bands, whose radar it is and why, the sound drawn as a receiver has it, and a button to hear it.
+- **As an HF call begins on such a band, the buzz comes from the set**, and words over the caller say which band. The sound is made by a script of ours: twelve falling sweeps a second, as in the owner's own recording of a real one.
+- **Towns that hear it write to complain**, about every 6 days. Promise to keep to clear channels, or say that it goes on. They mind a broken promise.
+- **Somebody may send dots back at its own rate**, as amateurs did to the real ones, about every 8 days. Half the time it moves off for 8 hours.
+- **Rust makes it noisy**, where relay masts and radar sites can wear (a setting that starts off). Under 60% it leaks into the bands beside its own, under 30% to twice its frequency too, even on clear channels. A service or people there cure it, and towns ask kindly whether you know.
+- **A setting: Over-the-horizon radar fills HF with noise**, on by default, under Stations and noise. Off, nobody hears it, there is no switch, and the radar always sees its best.
 ## [0.201.0] - 2026-12-05 - Draft
 
 What towns remember: the first step of towns with a history, on the owner's word. The 51 happenings, their words and their chances are agent-authored, for the owner to review. Not yet tested in game (rows 1577 to 1584). **No setting is new, and no default changed.**
