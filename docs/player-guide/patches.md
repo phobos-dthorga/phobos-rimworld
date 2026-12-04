@@ -40,6 +40,7 @@ from it; without the mods it patches, it does nothing. [Back to the guide](READM
 | **Visit Settlements** (Nina.Goblin) | A visited settlement's map stays open while any colonist of yours there is conscious, on foot or in a vehicle. Its food drops no longer fail every tick | Pawns already lost this way stay lost: load an earlier save |
 | **Vanilla Factions Expanded - Classical** (temporary) | A save made during a scorpion raid loads with the raid still working, instead of raiders who cannot act or leave and thousands of errors a minute | Nothing. **If you saved again after such a save loaded broken, load the save made before that.** |
 | **Nice Research Tab** (Andromeda; temporary) | A blank entry in a research project's unlock list can no longer stop the research tab opening, as it now and then did until a restart | Nothing. If the log shows a D'thorga Patches warning naming a research project, tell us which. |
+| **Apex Mechanoids** (Mortis; temporary) | Its search for a mech's repair station looks at the repair stations, not at every building on the map. A big base with many mechs runs a little faster | Nothing |
 | **Vanilla Expanded Framework** outposts, with **Vehicle Framework** | A caravan with vehicles can't found an outpost through "create outpost", which could lose them | Leave the vehicles first and come on foot. The setting **Refuse to found an outpost from a caravan with vehicles** turns this off |
 | **Vehicle Framework** | Fires a vehicle could never put out are put out; a vehicle leaving a map takes no fire with it. Repairs and upgrades show the game's progress bar | Nothing |
 | **The Dead Man's Switch** drone platforms (Fortified Features Framework) | Colonists refill the engineering drone bay, the trashpan and hound stations and the FPV nest with steel by themselves; a mechanitor refills the Hermit Crab and the Cluster Weaver | Nothing: keep steel in reach. [Drone platforms](#drone-platforms) |
@@ -449,6 +450,15 @@ patches change the lists as they are read. **Now only one reader at a time gets 
 - **Nothing to do.** It loads only while Nice Research Tab is active, adds no setting and saves nothing: safe to add or remove at any time.
 - **If the log ever shows a D'thorga Patches warning naming a research project**, a blank was taken out of that project's list. The
   tab still opens. Tell us the project: it says which mods put the blank there.
+
+## Apex Mechanoids
+
+The game asks, again and again, whether each mech may be repaired. Apex Mechanoids adds a question of its own: has a repair station
+claimed it? To answer, it went through **every building on the map**, so a big base with many mechs paid for it all the time, even
+with no repair station built. **Now it looks at the repair stations only** (temporary, until its author changes it).
+
+- **Nothing to do.** Mechs, the damaged mech alert and the repair stations themselves behave as before. It loads only while Apex
+  Mechanoids is active, adds no setting and saves nothing: safe to add or remove at any time.
 
 ## Outposts and caravans with vehicles
 

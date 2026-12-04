@@ -21,6 +21,14 @@ says the owner tested it.
   page for this mod. The README and the Workshop draft now name the owner's later passes and the C-17. Nothing in play changes.
 - **The README's version line names every test passed so far**, as its gotchas already did. Nothing in play changes.
 
+## [0.57.0] - 2026-12-05 - Draft
+
+Part of the work on the constant lag in a big colony. Not yet tested in game (rows 1703 and 1704 of the test pass). No setting is new, and nothing is saved.
+
+### Fixed
+
+- **With Apex Mechanoids, a big base with many mechs runs a little faster** (temporary, until its author changes it; the owner's word of 5 December 2026). Each time the game asked whether a mech may be repaired, Apex Mechanoids went through every building on the map to look for a repair station that had claimed it. The game asks that of each mech, over and over, for its damaged mech alert and for repair work. In the owner's recording that was about 2.5 seconds in 60, with no repair station on the map at all. Now it is given the map's repair stations only, and its own rules decide as before.
+
 ## [0.56.0] - 2026-12-03 - Draft
 
 Nutrient paste drippers and feeding tubes give water

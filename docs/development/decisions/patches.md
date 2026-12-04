@@ -132,6 +132,7 @@ without naming who made it. A later row that overturns an earlier one says so. A
 | 12 Nov | Progress bars wherever they belong (VF work bar, row 14) | owner | — | [tp], Temporary: comes out when the author fixes it |
 | 22 Nov | Mid-burst save fault reported to VF (issue #390) | owner | lost colony data | [tp], Temporary: comes out when the author fixes it |
 | 23 Nov | Nice Research Tab: this guard, no report | owner | offered once; owner chose | [tp], Temporary: comes out when the author fixes it |
+| 5 Dec | Apex Mechanoids: patch its repair station search, though its author is active | owner | constant lag | [tp], Temporary: comes out when the author fixes it |
 | 13 Nov | AD14: patch IRBM's CIWS for CE shells, temporary, setting on | owner | IRBM looks quiet | [ad], Questions for the owner |
 | 17 Nov | Countermeasures automatic on the world map, plus a Harrier map button | owner's card | — | [ad], Built: the aircraft batch (17 Nov 2026) |
 | 22 Nov | Vehicles' own route through a strike (NK1-NK6), as one piece | owner's card | — | [nk], The owner's answers (cards, 22 Nov 2026) |

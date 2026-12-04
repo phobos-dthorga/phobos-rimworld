@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **108 tie-in folders across nine mods** (recounted 4 Dec 2026: Vehicles 32, Patches 29, Factory Additions 16, Framework 11,
-  Medical 7, Farming 1, Chemistry 1, Radio Framework 10, Water Tap 1; 129 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **109 tie-in folders across nine mods** (recounted 5 Dec 2026: Vehicles 32, Patches 30, Factory Additions 16, Framework 11,
+  Medical 7, Farming 1, Chemistry 1, Radio Framework 10, Water Tap 1; 130 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -212,6 +212,7 @@ C# lives in `src/PhobosPatches.*`. Rows marked **fault** are in [patches for oth
 | Visit Settlements (`ninagoblin.visitsettlements`) | Visited map stays open during a battle (**fault**); food-drop guard (**fault**) | C# | `Mods/VisitSettlements/1.7` |
 | Vanilla Factions Expanded - Classical (`OskarPotocki.VFE.Classical`) | A scorpion raid saved mid-raid loads with its orders (**fault**) | C# | `Mods/Classical/1.7` |
 | Nice Research Tab (`andromeda.niceresearchtab`) | A lock and blank removal around its cached unlock list (**fault**) | C# | `Mods/NiceResearchTab/1.7` |
+| Apex Mechanoids (`Mortis.ApexMechanoids`) | Its search for a mech's repair station goes through the stations, not every building (0.57.0; **fault**, temporary) | C# | `Mods/ApexMechanoids/1.7` |
 | Biotech (`ludeon.rimworld.biotech`) | Mech rechargers draw real power by the mech's body size (a setting, off) | XML + C# | `Mods/Biotech` |
 | Fortified Features Framework (`AOBA.Framework`) | Haulers keep its drone platforms, and mechanitors its store-carrying mechanoids, topped up with steel (0.22.0, mechanoids with Framework 0.135.0; a `PhobosTopUpDef` naming three members of its platform comp, read by D'thorga Framework) | XML, by name | `Mods/Fortified` |
 | Vanilla Expanded Framework outposts + Vehicle Framework | Refuses founding an outpost from a caravan holding a vehicle (a setting) | C# | `Mods/Outposts` |

@@ -1,6 +1,6 @@
 # Performance savings, December 2026
 
-**Status (5 Dec 2026):** the first round (Framework 0.442.1, Radio 0.189.1) and the game's lock (Framework 0.442.2) are built and [measured in the owner's game](#what-the-recordings-after-say-5-dec-2026): **our own code fell from 11.9% of ticking to about 6%**, and the lock's setting gains something like a tenth of a tick. [The constant lag](#the-constant-lag-5-dec-2026) was read next: Framework 0.449.1 is built for it, not yet tested in game or measured.
+**Status (5 Dec 2026):** the first round (Framework 0.442.1, Radio 0.189.1) and the game's lock (Framework 0.442.2) are built and [measured in the owner's game](#what-the-recordings-after-say-5-dec-2026): **our own code fell from 11.9% of ticking to about 6%**, and the lock's setting gains something like a tenth of a tick. [The constant lag](#the-constant-lag-5-dec-2026) was read next: Framework 0.449.1 and Patches 0.57.0 are built for it, not yet tested in game or measured.
 
 The owner asked on 4 Dec 2026: "Are there any performance savings we can make throughout our code?" This record keeps the figures from before, what
 was changed, and what was left alone and why, so the next recording has something to stand against.
@@ -120,6 +120,13 @@ After the lock was taken out, `GetComp` still had one slow step. When a thing ha
 
 `Map.GetComponent` walks every mod's map components, and there are hundreds. Ours asked it about 0.3 s in 60: where the fallout is, a room's gases, the protective gear lines, who is visiting a vehicle. `RememberedPart` finds each once. A [code guard](code-tidy-2026-12-01.md) keeps new ones from walking. **Left**: the radar's and the radar warnings' own (0.08 s in 60), as other sessions
 were at work in the radio.
+
+### Apex Mechanoids' search for its repair stations
+
+Apex Mechanoids asks whether a repair station has claimed a mech, each time the game asks whether that mech may be repaired: for the damaged mech alert and for repair work, of some 100 mechs. It answered by going through every building on the map. That was about 2.5 s in 60 of the main thread, and 44% of the time the game's alerts took, **with no
+repair station on the map**.
+
+**Patches 0.57.0** hands its own loop the map's repair stations instead, by their kinds. Its rules and its answers are its own. It is temporary and stands down by itself ([register](temporary-patches.md), row 30). The owner chose to patch it although its author is active.
 
 ### What else the steady cost is made of
 
