@@ -20,6 +20,14 @@ tested in game unless an entry says the owner tested it.
 
 - **The sums for a sea with wind and waves, before anything uses them**: the wind and wave height at any place and hour from the world's seed, what a boat of a given size can take, and which cell beside a boat her goods belong on. Nothing in play changes yet. The design is docs/development/working-boats.md.
 
+## [0.461.1] - 2026-12-05 - Draft
+
+The line transformer's own picture, picked by the owner. Not yet tested in game (row 1661 of the test pass shows it). **No setting is new or changed.**
+
+### Changed
+
+- **The line transformer has a picture of its own**: a round green tank on a concrete slab, with a brown insulator on its lid, cooling pipes on both sides and a switch box. It was drawn by script before. The picture is AI-generated (OpenAI gpt-image-2).
+
 ## [0.461.0] - 2026-12-05 - Draft
 
 What changed since you last looked, and the tools for showing how things went. Not yet tested in game (row 1804 of the test pass). **One setting is new, on to start**, on the General page under **Windows and tabs**: **Mark what changed since you last looked**.
